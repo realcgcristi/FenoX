@@ -278,4 +278,5 @@
     <string name="folder_missing">Папка перемещена или удалена. Вернитесь и выберите другую папку.</string>
     <string name="folder_unreadable">Не удалось прочитать папку. Проверьте доступ или выберите другую папку.</string>
     <string name="folder_retry">Повторить</string>
+    <string name="restore">Восстановить</string>
 </resources>

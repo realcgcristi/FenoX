@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,7 +19,6 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -52,6 +50,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -208,16 +208,17 @@ fun TrashScreen(onBack: () -> Unit) {
                 Column {
                   Text(parent, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                   Text(date, style = MaterialTheme.typography.bodySmall)
+                  val label = stringResource(R.string.trash_restore_item, file.name)
+                  FilledTonalButton(
+                    modifier = Modifier.semantics { contentDescription = label },
+                    enabled = !busy,
+                    onClick = { refresh(Change(listOf(item), true)) },
+                  ) { Text(stringResource(R.string.restore)) }
                 }
               },
               trailingContent = {
-                Row {
-                  FilledTonalIconButton(enabled = !busy, onClick = { refresh(Change(listOf(item), true)) }) {
-                    Icon(Icons.Rounded.RestoreFromTrash, stringResource(R.string.trash_restore_item, file.name))
-                  }
-                  IconButton(enabled = !busy, onClick = { pending = Change(listOf(item), false) }) {
-                    Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_delete_item, file.name))
-                  }
+                IconButton(enabled = !busy, onClick = { pending = Change(listOf(item), false) }) {
+                  Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_delete_item, file.name))
                 }
               },
             ) {

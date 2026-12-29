@@ -260,4 +260,5 @@
     <string name="folder_missing">此文件夹已移动或删除，请返回选择其他文件夹。</string>
     <string name="folder_unreadable">无法读取此文件夹。请检查访问权限或选择其他文件夹。</string>
     <string name="folder_retry">重试</string>
+    <string name="restore">恢复</string>
 </resources>
