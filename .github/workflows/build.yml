@@ -51,6 +51,13 @@ jobs:
             ./gradlew --stop
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             python3 .github/screens.py
+      - name: emulator diagnostics
+        if: failure() && steps.apk.outcome == 'success'
+        run: |
+          free -mh
+          df -h /
+          sudo dmesg | grep -Ei 'killed process|oom-kill|qemu-system|out of memory' | tail -12
+          tail -50 /tmp/fenox-logcat.txt || true
       - if: "!cancelled() && steps.apk.outcome == 'success'"
         run: ./gradlew check --no-configuration-cache
       - uses: actions/upload-artifact@v4
