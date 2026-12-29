@@ -1,5 +1,7 @@
 package com.local.filemanager.ui.browser
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.net.Uri
 import android.os.Environment
@@ -39,6 +41,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.NoteAdd
@@ -325,6 +329,12 @@ fun BrowserScreen(
       onClearClipboard = { viewModel.clearClipboard() },
       onStartRename = { viewModel.startRename(it) },
       onShareSelected = { shareSelected() },
+      onCopyPath = { path ->
+        val manager = context.getSystemService(ClipboardManager::class.java)
+        manager?.setPrimaryClip(ClipData.newPlainText(resources.getString(R.string.properties_path), path))
+        viewModel.clearSelection()
+        if (android.os.Build.VERSION.SDK_INT < 33) showMessage(resources.getString(R.string.copied_path))
+      },
       onOpenSelectedWith = { state.selectedEntries.singleOrNull()?.let(::open) },
       onRenameInputChange = { viewModel.setRenameInput(it) },
       onConfirmRename = { viewModel.confirmRename() },
@@ -432,6 +442,7 @@ internal fun BrowserContent(
   onStartRename: (FileEntry) -> Unit = {},
   onShareSelected: () -> Unit = {},
   onOpenSelectedWith: () -> Unit = {},
+  onCopyPath: (String) -> Unit = {},
   onRenameInputChange: (String) -> Unit = {},
   onConfirmRename: () -> Unit = {},
   onDismissRename: () -> Unit = {},
@@ -689,6 +700,12 @@ internal fun BrowserContent(
           onDelete = onStartDelete,
           onQuickShare = onShareSelected,
           onOpenWith = onOpenSelectedWith,
+          onCopyPath = onCopyPath,
+          onLocate = { path ->
+            onClearSelection()
+            onOpenPath(path)
+          },
+          folder = state.path,
           onEdit = onEdit,
           onExtract = onExtract,
           onCompress = onCompressSelected,
@@ -940,6 +957,9 @@ private fun SelectionActionBar(
   onDelete: () -> Unit,
   onQuickShare: () -> Unit,
   onOpenWith: () -> Unit,
+  onCopyPath: (String) -> Unit,
+  onLocate: (String) -> Unit,
+  folder: String,
   onEdit: (String) -> Unit,
   onExtract: () -> Unit,
   onCompress: () -> Unit,
@@ -987,6 +1007,21 @@ private fun SelectionActionBar(
             enabled = single?.isDirectory == false,
             onClick = { run(onOpenWith) },
           )
+          if (single != null) {
+            val parent = File(single.path).parent
+            if (parent != null && parent != folder) {
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.open_location)) },
+                leadingIcon = { Icon(Icons.Rounded.FolderOpen, null) },
+                onClick = { run { onLocate(parent) } },
+              )
+            }
+            DropdownMenuItem(
+              text = { Text(stringResource(R.string.copy_path)) },
+              leadingIcon = { Icon(Icons.Rounded.Link, null) },
+              onClick = { run { onCopyPath(single.path) } },
+            )
+          }
           if (single != null && !single.isDirectory) {
             DropdownMenuItem(
               text = { Text(stringResource(R.string.edit_text_file)) },

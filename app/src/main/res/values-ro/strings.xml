@@ -273,4 +273,7 @@
     <string name="folder_unreadable">Nu se poate citi acest dosar. Verifică accesul sau alege alt dosar.</string>
     <string name="folder_retry">Încearcă din nou</string>
     <string name="restore">Restaurează</string>
+    <string name="copy_path">Copiază calea</string>
+    <string name="copied_path">Cale copiată</string>
+    <string name="open_location">Deschide dosarul părinte</string>
 </resources>

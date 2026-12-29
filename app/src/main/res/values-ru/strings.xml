@@ -279,4 +279,7 @@
     <string name="folder_unreadable">Не удалось прочитать папку. Проверьте доступ или выберите другую папку.</string>
     <string name="folder_retry">Повторить</string>
     <string name="restore">Восстановить</string>
+    <string name="copy_path">Скопировать путь</string>
+    <string name="copied_path">Путь скопирован</string>
+    <string name="open_location">Открыть папку файла</string>
 </resources>

@@ -261,4 +261,7 @@
     <string name="folder_unreadable">无法读取此文件夹。请检查访问权限或选择其他文件夹。</string>
     <string name="folder_retry">重试</string>
     <string name="restore">恢复</string>
+    <string name="copy_path">复制路径</string>
+    <string name="copied_path">已复制路径</string>
+    <string name="open_location">打开所在文件夹</string>
 </resources>
