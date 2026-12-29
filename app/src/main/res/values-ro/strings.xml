@@ -197,7 +197,7 @@
     <string name="language_system_desc">Urmează limba dispozitivului</string>
     <string name="settings_about">Despre</string>
     <string name="settings_version">Versiunea %1$s</string>
-    <string name="settings_made_by">Creat de Nighter</string>
+    <string name="settings_made_by">Creat de @realcgcristi</string>
     <string name="settings_privacy">Accesul la rețea este folosit pentru stocarea la distanță. Fără analiză de utilizare.</string>
 
     <!-- Built-in players -->
@@ -265,4 +265,6 @@
     <string name="bin_restored">Restaurat din coș</string>
     <string name="bin_failed">Nu s-au putut muta în coș %1$d elemente</string>
     <string name="bin_undo_failed">Nu s-au putut restaura %1$d elemente. Verifică coșul.</string>
+    <string name="settings_original">Original de @nighter000</string>
+    <string name="theme_system">Sistem</string>
 </resources>

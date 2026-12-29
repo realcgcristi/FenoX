@@ -4,6 +4,14 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,7 +34,9 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
-import androidx.compose.material3.RadioButton
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Switch
@@ -45,6 +55,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.AppLanguage
@@ -102,20 +113,22 @@ internal fun SettingsContent(
 
   SettingsPage(R.string.settings, onBack, modifier) {
     Heading(R.string.settings_appearance)
-    Column(Modifier.selectableGroup(), verticalArrangement = gap) {
+    Row(
+      Modifier.selectableGroup().height(IntrinsicSize.Min),
+      horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+    ) {
       themes.forEachIndexed { index, theme ->
-        val selected = theme.mode == themeMode
-        SegmentedListItem(
-          selected = selected,
-          onClick = { onSelectTheme(theme.mode) },
-          shapes = ListItemDefaults.segmentedShapes(index, themes.size),
-          colors = colors,
-          leadingContent = { Icon(theme.icon, null) },
-          supportingContent = { Text(stringResource(theme.description)) },
-          trailingContent = { RadioButton(selected, onClick = null) },
-        ) { Text(stringResource(theme.title)) }
+        Choice(index, themes.lastIndex, theme.mode == themeMode, stringResource(theme.title), theme.icon) {
+          onSelectTheme(theme.mode)
+        }
       }
     }
+    Text(
+      stringResource(themes.first { it.mode == themeMode }.description),
+      Modifier.padding(start = 8.dp, top = 8.dp),
+      style = MaterialTheme.typography.bodyMedium,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 
     Column(Modifier.padding(top = 20.dp), verticalArrangement = gap) {
       SegmentedListItem(
@@ -150,6 +163,7 @@ internal fun SettingsContent(
           Column {
             Text(stringResource(R.string.settings_version, versionName))
             Text(stringResource(R.string.settings_made_by))
+            Text(stringResource(R.string.settings_original))
           }
         },
       ) { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium) }
@@ -162,6 +176,40 @@ internal fun SettingsContent(
   }
 }
 
+@Composable
+private fun RowScope.Choice(
+  index: Int,
+  last: Int,
+  selected: Boolean,
+  label: String,
+  icon: ImageVector,
+  select: () -> Unit,
+) {
+  val colors = MaterialTheme.colorScheme
+  ToggleButton(
+    checked = selected,
+    onCheckedChange = { select() },
+    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 68.dp).semantics { role = Role.RadioButton },
+    shapes = when (index) {
+      0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+      last -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+      else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+    },
+    colors = ToggleButtonDefaults.colors(
+      containerColor = colors.surfaceContainer,
+      contentColor = colors.onSurface,
+      checkedContainerColor = colors.primary,
+      checkedContentColor = colors.onPrimary,
+    ),
+    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+  ) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      Icon(icon, null, Modifier.size(22.dp))
+      Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    }
+  }
+}
+
 private data class Theme(
   val mode: ThemeMode,
   @StringRes val title: Int,
@@ -170,7 +218,7 @@ private data class Theme(
 )
 
 private val themes = listOf(
-  Theme(ThemeMode.System, R.string.settings_theme_system, R.string.settings_theme_system_desc, Icons.Rounded.BrightnessAuto),
+  Theme(ThemeMode.System, R.string.theme_system, R.string.settings_theme_system_desc, Icons.Rounded.BrightnessAuto),
   Theme(ThemeMode.Light, R.string.settings_theme_light, R.string.settings_theme_light_desc, Icons.Rounded.LightMode),
   Theme(ThemeMode.Dark, R.string.settings_theme_dark, R.string.settings_theme_dark_desc, Icons.Rounded.DarkMode),
 )

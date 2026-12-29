@@ -203,7 +203,7 @@
     <string name="language_system_desc">Следовать языку устройства</string>
     <string name="settings_about">О приложении</string>
     <string name="settings_version">Версия %1$s</string>
-    <string name="settings_made_by">Создано Nighter</string>
+    <string name="settings_made_by">Автор @realcgcristi</string>
     <string name="settings_privacy">Сеть используется для удалённого хранилища. Без аналитики.</string>
 
     <!-- Built-in players -->
@@ -271,4 +271,6 @@
     <string name="bin_restored">Восстановлено из корзины</string>
     <string name="bin_failed">Не удалось переместить в корзину: %1$d</string>
     <string name="bin_undo_failed">Не удалось восстановить: %1$d. Проверьте корзину.</string>
+    <string name="settings_original">Оригинал от @nighter000</string>
+    <string name="theme_system">Система</string>
 </resources>

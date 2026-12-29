@@ -195,7 +195,7 @@
     <string name="language_russian" translatable="false">Русский</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version %1$s</string>
-    <string name="settings_made_by">Made by Nighter</string>
+    <string name="settings_made_by">Made by @realcgcristi</string>
     <string name="settings_privacy">Network access is used for remote storage. No analytics.</string>
 
     <!-- Built-in players -->
@@ -263,4 +263,6 @@
     <string name="bin_restored">Restored from Trash</string>
     <string name="bin_failed">Couldn’t move %1$d to Trash</string>
     <string name="bin_undo_failed">Couldn’t restore %1$d. Check Trash.</string>
+    <string name="settings_original">Original by @nighter000</string>
+    <string name="theme_system">System</string>
 </resources>
