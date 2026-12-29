@@ -141,7 +141,7 @@ fun Modifier.crystal(
     val tint = if (night) Color(0xFF252629) else Color.White
     val alpha = when {
       selected -> 0.96f
-      dark -> 0.79f
+      dark -> 0.90f
       night -> 0.64f
       else -> 0.57f
     }
@@ -194,7 +194,7 @@ internal fun actionColors(tonal: Boolean = false) = if (tonal) {
 @Composable
 internal fun Modifier.popup(shape: Shape): Modifier {
   if (!LocalGlass.current) return this
-  return background(MaterialTheme.colorScheme.surface.copy(alpha = 0.72f), shape).crystal(shape)
+  return background(MaterialTheme.colorScheme.surface.copy(alpha = 0.97f), shape).crystal(shape)
 }
 
 @Composable
