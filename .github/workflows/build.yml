@@ -44,7 +44,7 @@ jobs:
           target: default
           profile: pixel_6
           ram-size: 2048M
-          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -feature -Vulkan
+          emulator-options: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
           emulator-boot-timeout: 300
           script: |
             ./gradlew connectedDebugAndroidTest --no-configuration-cache
