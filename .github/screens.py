@@ -12,8 +12,40 @@ def adb(*args):
     return subprocess.check_output(["adb", *args])
 
 
+def window():
+    for _ in range(4):
+        dump = adb("shell", "uiautomator", "dump", "/sdcard/window.xml")
+        if b"dumped" not in dump:
+            time.sleep(1)
+            continue
+        tree = ElementTree.fromstring(adb("exec-out", "cat", "/sdcard/window.xml"))
+        labels = {node.get("text", ""): node for node in tree.iter("node")}
+        prompt = None
+        if any("Quickstep" in text and "responding" in text for text in labels):
+            prompt = labels.get("Close app")
+        if "Viewing full screen" in labels:
+            prompt = labels.get("Got it")
+        if prompt is None:
+            return tree
+        adb("shell", "input", "tap", *center(prompt))
+        time.sleep(2)
+    raise RuntimeError("The emulator window did not settle")
+
+
+def center(node):
+    left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
+    return [str((left + right) // 2), str((top + bottom) // 2)]
+
+
+def active():
+    windows = adb("shell", "dumpsys", "window", "windows").decode(errors="replace")
+    if any("mCurrentFocus" in line and ("ANR" in line or "Not Responding" in line) for line in windows.splitlines()):
+        window()
+
+
 def screen(name):
     time.sleep(2)
+    active()
     if not adb("shell", "pidof", package).strip():
         raise RuntimeError("FenoX stopped")
     Path(f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p"))
@@ -21,24 +53,9 @@ def screen(name):
 
 def find(label):
     for _ in range(5):
-        dump = adb("shell", "uiautomator", "dump", "/sdcard/window.xml")
-        if b"dumped" in dump:
-            tree = ElementTree.fromstring(adb("exec-out", "cat", "/sdcard/window.xml"))
-            labels = {node.get("text", ""): node for node in tree.iter("node")}
-            prompt = None
-            if any("Quickstep" in text and "responding" in text for text in labels):
-                prompt = labels.get("Wait")
-            if "Viewing full screen" in labels:
-                prompt = labels.get("Got it")
-            if prompt is not None:
-                left, top, right, bottom = map(int, re.findall(r"\d+", prompt.get("bounds")))
-                adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
-                time.sleep(2)
-                continue
-            for node in tree.iter("node"):
-                if label in (node.get("text"), node.get("content-desc")):
-                    left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
-                    return [str((left + right) // 2), str((top + bottom) // 2)]
+        for node in window().iter("node"):
+            if label in (node.get("text"), node.get("content-desc")):
+                return center(node)
         time.sleep(1)
     screen("missing")
     raise RuntimeError(f"Missing control {label}")
@@ -54,6 +71,7 @@ def tap(label, hold=False):
 
 
 def back():
+    active()
     adb("shell", "input", "keyevent", "BACK")
     time.sleep(1)
 
@@ -70,7 +88,7 @@ screen("home")
 tap("Settings")
 find("Appearance")
 screen("settings")
-back()
+tap("Navigate up")
 tap("Main storage")
 find("Download")
 screen("browser")
