@@ -1,0 +1,340 @@
+package com.local.filemanager.ui.home
+
+import android.app.Activity
+import android.content.ContentResolver
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.DocumentsContract
+import android.provider.DocumentsContract.Document
+import android.provider.OpenableColumns
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.LinkOff
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.icons.FileRowIcon
+import com.local.filemanager.ui.icons.FolderRowIcon
+import com.local.filemanager.ui.icons.fileKindFor
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private data class Item(
+  val uri: Uri,
+  val name: String,
+  val type: String,
+  val size: Long? = null,
+  val grant: Uri? = null,
+  val provider: String? = null,
+) {
+  val folder get() = type == Document.MIME_TYPE_DIR
+}
+
+private data class Page(val title: String?, val items: List<Item>, val writable: Boolean, val loading: Boolean = false)
+
+private fun ContentResolver.page(folder: Uri?, packages: PackageManager): Page {
+  val grants = persistedUriPermissions.filter { it.isReadPermission && DocumentsContract.isTreeUri(it.uri) }
+  val columns = arrayOf(Document.COLUMN_DISPLAY_NAME, Document.COLUMN_FLAGS)
+  if (folder == null) {
+    val roots = grants.map { grant ->
+      val tree = grant.uri
+      val uri = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+      val name = runCatching {
+        query(uri, columns, null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+      }.getOrNull()
+      val provider = tree.authority?.let { packages.resolveContentProvider(it, 0)?.loadLabel(packages)?.toString() }
+      Item(uri, name ?: tree.lastPathSegment.orEmpty(), Document.MIME_TYPE_DIR, grant = tree, provider = provider)
+    }
+    return Page(null, roots.sortedBy { it.name.lowercase() }, false)
+  }
+  val (title, flags) = checkNotNull(query(folder, columns, null, null, null)).use {
+    check(it.moveToFirst())
+    it.getString(0) to it.getInt(1)
+  }
+  val writable = flags and Document.FLAG_DIR_SUPPORTS_CREATE != 0 && grants.any {
+    it.isWritePermission && it.uri.authority == folder.authority &&
+      DocumentsContract.getTreeDocumentId(it.uri) == DocumentsContract.getTreeDocumentId(folder)
+  }
+  val children = DocumentsContract.buildChildDocumentsUriUsingTree(folder, DocumentsContract.getDocumentId(folder))
+  val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE, Document.COLUMN_SIZE)
+  return checkNotNull(query(children, projection, null, null, null)).use { cursor ->
+    check(!cursor.extras.containsKey(DocumentsContract.EXTRA_ERROR))
+    val items = buildList {
+      while (cursor.moveToNext()) {
+        val uri = DocumentsContract.buildDocumentUriUsingTree(folder, cursor.getString(0))
+        add(Item(uri, cursor.getString(1), cursor.getString(2), if (cursor.isNull(3)) null else cursor.getLong(3)))
+      }
+    }
+    val sorted = items.sortedWith(compareByDescending<Item> { it.folder }.thenBy { it.name.lowercase() })
+    Page(title, sorted, writable, cursor.extras.getBoolean(DocumentsContract.EXTRA_LOADING))
+  }
+}
+
+private fun ContentResolver.copy(source: Uri, target: Uri?, parent: Uri?) {
+  checkNotNull(openInputStream(source)).use { input ->
+    val destination = target ?: run {
+      val name = checkNotNull(query(source, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)).use {
+        check(it.moveToFirst())
+        it.getString(0)
+      }
+      require(name.isNotBlank() && name != "." && name != ".." && '/' !in name && '\\' !in name)
+      val type = getType(source) ?: "application/octet-stream"
+      checkNotNull(DocumentsContract.createDocument(this, checkNotNull(parent), type, name))
+    }
+    check(destination != source)
+    try {
+      checkNotNull(openOutputStream(destination)).use { output -> input.copyTo(output) }
+    } catch (error: Exception) {
+      if (target == null) runCatching { DocumentsContract.deleteDocument(this, destination) }
+      throw error
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun Providers(onBack: () -> Unit) {
+  val context = LocalContext.current
+  val resources = LocalResources.current
+  val resolver = context.contentResolver
+  val scope = rememberCoroutineScope()
+  val snackbar = remember { SnackbarHostState() }
+  var path by rememberSaveable { mutableStateOf(arrayListOf<Uri>()) }
+  val folder = path.lastOrNull()
+  var pending by rememberSaveable { mutableStateOf<Uri?>(null) }
+  var page by remember(folder) { mutableStateOf<Page?>(null) }
+  var failed by remember(folder) { mutableStateOf(false) }
+  var version by remember { mutableIntStateOf(0) }
+  var copying by remember { mutableStateOf(false) }
+  val permissions = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+  fun notify(message: Int) {
+    scope.launch { snackbar.showSnackbar(resources.getString(message)) }
+  }
+  fun back() {
+    if (path.isEmpty()) onBack() else path = ArrayList(path.dropLast(1))
+  }
+  BackHandler(enabled = folder != null) { back() }
+  LaunchedEffect(folder, version) {
+    failed = false
+    try {
+      do {
+        val result = withContext(Dispatchers.IO) { resolver.page(folder, context.packageManager) }
+        page = result
+        if (result.loading) delay(1500)
+      } while (result.loading)
+    } catch (error: CancellationException) {
+      throw error
+    } catch (_: Exception) {
+      failed = true
+    }
+  }
+  fun copy(source: Uri, destination: Uri?) {
+    copying = true
+    scope.launch {
+      try {
+        withContext(Dispatchers.IO) { resolver.copy(source, destination, folder) }
+        notify(R.string.provider_copied)
+      } catch (error: CancellationException) {
+        throw error
+      } catch (_: Exception) {
+        notify(R.string.provider_copy_failed)
+      } finally {
+        copying = false
+        version++
+      }
+    }
+  }
+  val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    val data = result.data ?: return@rememberLauncherForActivityResult
+    val uri = data.data
+    if (result.resultCode == Activity.RESULT_OK && uri != null) {
+      try {
+        resolver.takePersistableUriPermission(uri, data.flags and permissions)
+        val root = DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri))
+        path = arrayListOf(root)
+        version++
+      } catch (_: Exception) {
+        notify(R.string.provider_unavailable)
+      }
+    }
+  }
+  val sourcePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { source ->
+    if (source != null) copy(source, null)
+  }
+  val export = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    val source = pending
+    pending = null
+    if (result.resultCode == Activity.RESULT_OK && source != null) result.data?.data?.let { copy(source, it) }
+  }
+  val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+  Scaffold(
+    modifier = Modifier.nestedScroll(behavior.nestedScrollConnection),
+    snackbarHost = { SnackbarHost(snackbar) },
+    topBar = {
+      MediumFlexibleTopAppBar(
+        title = { Text(page?.title ?: stringResource(R.string.providers), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        navigationIcon = {
+          IconButton(onClick = ::back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.player_back)) }
+        },
+        actions = {
+          IconButton(onClick = { version++ }) { Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh)) }
+        },
+        scrollBehavior = behavior,
+      )
+    },
+  ) { padding ->
+    val current = page
+    key(folder) {
+      LazyColumn(
+        Modifier.padding(padding).fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+      ) {
+        if (folder == null) item {
+          Text(stringResource(R.string.provider_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (folder == null || current?.writable == true) item {
+          Button(
+            enabled = !copying,
+            modifier = Modifier.padding(vertical = 12.dp).heightIn(min = 48.dp),
+            onClick = {
+              try {
+                if (folder == null) picker.launch(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE))
+                else sourcePicker.launch(arrayOf("*/*"))
+              } catch (_: Exception) {
+                notify(R.string.provider_unavailable)
+              }
+            },
+          ) {
+            Icon(if (folder == null) Icons.Rounded.Add else Icons.Rounded.FileUpload, null)
+            Text(stringResource(if (folder == null) R.string.provider_add else R.string.provider_import), Modifier.padding(start = 8.dp))
+          }
+        }
+        if (failed) item { Text(stringResource(R.string.provider_unavailable)) }
+        if (copying || !failed && (current == null || current.loading)) item {
+          LinearProgressIndicator(Modifier.fillMaxWidth())
+        }
+        if (folder != null && !failed && current != null && current.items.isEmpty() && !current.loading) item {
+          Text(stringResource(R.string.empty_folder))
+        }
+        val items = current?.items.orEmpty()
+        itemsIndexed(items) { index, item ->
+          val top = if (index == 0) 24.dp else 4.dp
+          val bottom = if (index == items.lastIndex) 24.dp else 4.dp
+          Surface(
+            shape = RoundedCornerShape(top, top, bottom, bottom),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            onClick = {
+              if (item.folder) {
+                path = ArrayList(path + item.uri)
+              } else {
+                try {
+                  context.startActivity(Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(item.uri, item.type)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                  })
+                } catch (_: Exception) {
+                  notify(R.string.open_with_failed)
+                }
+              }
+            },
+          ) {
+            Row(
+              Modifier.fillMaxWidth().heightIn(min = 68.dp).padding(start = 14.dp, end = 6.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              if (item.folder) FolderRowIcon() else FileRowIcon(kind = fileKindFor(item.name))
+              Column(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 10.dp)) {
+                Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                val details = item.provider ?: item.size?.let(::formatSize)
+                if (details != null) {
+                  Text(details, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+              }
+              if (item.grant != null) {
+                IconButton(enabled = !copying, onClick = {
+                  try {
+                    resolver.releasePersistableUriPermission(item.grant, permissions)
+                    version++
+                  } catch (_: Exception) {
+                    notify(R.string.provider_unavailable)
+                  }
+                }) {
+                  Icon(Icons.Rounded.LinkOff, stringResource(R.string.provider_remove, item.name))
+                }
+              } else if (!item.folder) {
+                IconButton(enabled = !copying, onClick = {
+                  try {
+                    pending = item.uri
+                    export.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                      addCategory(Intent.CATEGORY_OPENABLE)
+                      type = item.type
+                      putExtra(Intent.EXTRA_TITLE, item.name)
+                    })
+                  } catch (_: Exception) {
+                    pending = null
+                    notify(R.string.provider_unavailable)
+                  }
+                }) {
+                  Icon(Icons.Rounded.Download, stringResource(R.string.provider_export, item.name))
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

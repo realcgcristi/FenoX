@@ -1,0 +1,11 @@
+<resources>
+    <string name="providers">已连接的文件夹</string>
+    <string name="provider_hint">在 Android 文件选择器中，从已安装的应用里选择文件夹。断开连接前，FenoX 会保留访问权限。</string>
+    <string name="provider_add">连接文件夹</string>
+    <string name="provider_import">复制文件到此处</string>
+    <string name="provider_export">保存“%1$s”的副本</string>
+    <string name="provider_remove">断开“%1$s”的连接</string>
+    <string name="provider_unavailable">文件夹不可用。请检查存储应用或重新连接文件夹。</string>
+    <string name="provider_copied">文件已复制</string>
+    <string name="provider_copy_failed">无法复制文件。请检查访问权限和剩余空间。</string>
+</resources>

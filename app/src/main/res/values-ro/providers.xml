@@ -1,0 +1,11 @@
+<resources>
+    <string name="providers">Dosare conectate</string>
+    <string name="provider_hint">Alege un dosar dintr-o aplicație din selectorul de fișiere Android. FenoX păstrează accesul până când deconectezi dosarul.</string>
+    <string name="provider_add">Conectează un dosar</string>
+    <string name="provider_import">Copiază un fișier aici</string>
+    <string name="provider_export">Salvează o copie a fișierului %1$s</string>
+    <string name="provider_remove">Deconectează %1$s</string>
+    <string name="provider_unavailable">Dosarul nu este disponibil. Verifică aplicația de stocare sau reconectează dosarul.</string>
+    <string name="provider_copied">Fișier copiat</string>
+    <string name="provider_copy_failed">Fișierul nu a putut fi copiat. Verifică accesul și spațiul disponibil.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="providers">Connected folders</string>
+    <string name="provider_hint">Choose a folder from an app in the Android file picker. FenoX keeps access until you disconnect it.</string>
+    <string name="provider_add">Connect a folder</string>
+    <string name="provider_import">Copy a file here</string>
+    <string name="provider_export">Save a copy of %1$s</string>
+    <string name="provider_remove">Disconnect %1$s</string>
+    <string name="provider_unavailable">Folder unavailable. Check the storage app or reconnect the folder.</string>
+    <string name="provider_copied">File copied</string>
+    <string name="provider_copy_failed">Couldn’t copy the file. Check access and available space.</string>
+</resources>

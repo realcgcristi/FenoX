@@ -1,0 +1,11 @@
+<resources>
+    <string name="providers">Подключённые папки</string>
+    <string name="provider_hint">Выберите папку из приложения в системном окне выбора файлов Android. FenoX сохранит доступ до отключения папки.</string>
+    <string name="provider_add">Подключить папку</string>
+    <string name="provider_import">Скопировать файл сюда</string>
+    <string name="provider_export">Сохранить копию «%1$s»</string>
+    <string name="provider_remove">Отключить «%1$s»</string>
+    <string name="provider_unavailable">Папка недоступна. Проверьте приложение хранилища или подключите папку заново.</string>
+    <string name="provider_copied">Файл скопирован</string>
+    <string name="provider_copy_failed">Не удалось скопировать файл. Проверьте доступ и свободное место.</string>
+</resources>
