@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
@@ -30,6 +31,7 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.Redo
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.FindReplace
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Save
@@ -37,6 +39,8 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
@@ -45,6 +49,8 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SplitButtonDefaults
+import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -135,6 +141,16 @@ fun editable(name: String): Boolean {
 private class TooLarge : IOException()
 private class Changed : IOException()
 
+private fun String.normalized() = replace("\r\n", "\n").replace('\r', '\n')
+
+private val newlines = InputTransformation {
+  if ('\r' in asCharSequence()) {
+    val cursor = asCharSequence().subSequence(0, selection.end).toString().normalized().length
+    replace(0, length, toString().normalized())
+    selection = TextRange(cursor)
+  }
+}
+
 private fun File.bytes(): ByteArray {
   val size = length()
   if (size > limit) throw TooLarge()
@@ -170,22 +186,28 @@ private class Document(val file: File, private val bytes: ByteArray) {
     val raw = charset.newDecoder().decode(ByteBuffer.wrap(bytes, prefix, bytes.size - prefix)).toString()
     if ('\u0000' in raw) throw CharacterCodingException()
     endings = Regex("\\r\\n?|\\n").findAll(raw).map { it.value }.toList()
-    text = raw.replace("\r\n", "\n").replace('\r', '\n')
-    val eol = when {
-      endings.any { it != endings.first() } -> "LF/CR"
-      endings.firstOrNull() == "\r\n" -> "CRLF"
-      endings.firstOrNull() == "\r" -> "CR"
-      else -> "LF"
-    }
+    text = raw.normalized()
+    val eol = endings.distinct().joinToString("/") {
+      when (it) {
+        "\r\n" -> "CRLF"
+        "\r" -> "CR"
+        else -> "LF"
+      }
+    }.ifEmpty { "LF" }
     format = "${charset.name()} · $eol"
   }
 
   fun write(value: String, copy: Boolean): Document {
     if (value.length > limit) throw TooLarge()
     val lines = value.split('\n')
+    val shift = lines.lastIndex - endings.size
+    val suffix = if (shift == 0) 0 else value.commonSuffixWith(text).count { it == '\n' }
     val raw = buildString {
       lines.forEachIndexed { index, line ->
-        if (index > 0) append(endings.getOrNull(index - 1) ?: endings.lastOrNull() ?: "\n")
+        if (index > 0) {
+          val original = if (index > lines.lastIndex - suffix) index - shift else index
+          append(endings.getOrNull(original - 1) ?: endings.lastOrNull() ?: "\n")
+        }
         append(line)
       }
     }
@@ -348,7 +370,7 @@ fun Editor(path: String, onBack: () -> Unit) {
       )
     },
     bottomBar = {
-      if (document != null) {
+      if (document != null && !searching) {
         Row(
           Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 6.dp),
           verticalAlignment = Alignment.CenterVertically,
@@ -445,6 +467,7 @@ private fun Find(input: TextFieldState): TextRange? {
   val context = LocalContext.current
   var query by remember { mutableStateOf("") }
   var replacement by remember { mutableStateOf("") }
+  var expanded by remember { mutableStateOf(false) }
   var index by remember(query) { mutableIntStateOf(0) }
   val focus = remember { FocusRequester() }
   LaunchedEffect(Unit) { focus.requestFocus() }
@@ -483,7 +506,11 @@ private fun Find(input: TextFieldState): TextRange? {
         modifier = Modifier.weight(1f).focusRequester(focus),
         singleLine = true,
         label = { Text(stringResource(R.string.search)) },
-        suffix = { if (query.isNotEmpty()) Text(if (match == null) "0" else "${current + 1}/${hits.size}") },
+        suffix = {
+          if (query.isNotEmpty()) {
+            Text(if (match == null) "0" else "${current + 1}/${hits.size}", style = MaterialTheme.typography.labelSmall)
+          }
+        },
       )
       IconButton(enabled = match != null, onClick = { index = (current + hits.size - 1) % hits.size }) {
         Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.editor_previous))
@@ -498,14 +525,32 @@ private fun Find(input: TextFieldState): TextRange? {
         onValueChange = { replacement = it },
         modifier = Modifier.weight(1f),
         singleLine = true,
-        label = { Text(stringResource(R.string.editor_replacement)) },
+        label = { Text(stringResource(R.string.editor_replacement), maxLines = 1, overflow = TextOverflow.Ellipsis) },
       )
-      TextButton(enabled = match != null, onClick = { replace(false) }) {
-        Text(stringResource(R.string.editor_replace))
-      }
-      TextButton(enabled = match != null, onClick = { replace(true) }) {
-        Text(stringResource(R.string.editor_all))
-      }
+      SplitButtonLayout(
+        modifier = Modifier.padding(start = 8.dp),
+        leadingButton = {
+          SplitButtonDefaults.LeadingButton(enabled = match != null, onClick = { replace(false) }) {
+            Icon(Icons.Rounded.FindReplace, stringResource(R.string.editor_replace))
+          }
+        },
+        trailingButton = {
+          Box {
+            SplitButtonDefaults.TrailingButton(enabled = match != null, onClick = { expanded = true }) {
+              Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.more_options))
+            }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.editor_all)) },
+                onClick = {
+                  expanded = false
+                  replace(true)
+                },
+              )
+            }
+          }
+        },
+      )
     }
   }
   return match
@@ -578,6 +623,7 @@ private fun Source(
     BasicTextField(
       state = input,
       readOnly = readOnly,
+      inputTransformation = newlines,
       modifier = Modifier.weight(1f).fillMaxHeight(),
       textStyle = MaterialTheme.typography.bodyMedium.copy(
         color = colors.onSurface,
