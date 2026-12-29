@@ -71,10 +71,7 @@ import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
-import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.ground
-import com.local.filemanager.ui.theme.rememberGlass
-import com.local.filemanager.ui.theme.source
 import java.text.NumberFormat
 
 @Composable
@@ -108,7 +105,6 @@ internal fun AudioPlayerContent(
   onCycleRepeat: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val backdrop = rememberGlass()
   val glass = LocalGlass.current
   Scaffold(
     modifier = modifier,
@@ -121,14 +117,14 @@ internal fun AudioPlayerContent(
           Text(stringResource(R.string.player_now_playing), maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
         navigationIcon = {
-          IconButton(onClick = onBack, modifier = Modifier.glass(backdrop).label(R.string.player_back)) { BackArrowGlyph() }
+          IconButton(onClick = onBack, modifier = Modifier.crystal().label(R.string.player_back)) { BackArrowGlyph() }
         },
-        actions = { Box(Modifier.glass(backdrop)) { Queue(state) } },
+        actions = { Box(Modifier.crystal()) { Queue(state) } },
       )
     },
   ) { padding ->
     BoxWithConstraints(
-      modifier = Modifier.fillMaxSize().source(backdrop).ground()
+      modifier = Modifier.fillMaxSize().ground()
         .padding(padding).padding(horizontal = 16.dp),
       contentAlignment = Alignment.Center,
     ) {
