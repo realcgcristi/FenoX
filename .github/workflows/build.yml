@@ -43,9 +43,12 @@ jobs:
           arch: x86_64
           target: default
           profile: pixel_6
+          ram-size: 2048M
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -feature -Vulkan
           emulator-boot-timeout: 300
           script: |
             ./gradlew connectedDebugAndroidTest --no-configuration-cache
+            ./gradlew --stop
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             python3 .github/screens.py
       - if: "!cancelled() && steps.apk.outcome == 'success'"

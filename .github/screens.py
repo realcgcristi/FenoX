@@ -46,9 +46,11 @@ def active():
 def screen(name):
     time.sleep(2)
     active()
-    if not adb("shell", "pidof", package).strip():
+    if subprocess.run(["adb", "shell", "pidof", package], stdout=subprocess.DEVNULL).returncode:
+        subprocess.run(["adb", "logcat", "-b", "crash", "-d", "-t", "60"])
         raise RuntimeError("FenoX stopped")
     Path(f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    print(name, flush=True)
 
 
 def find(label):
