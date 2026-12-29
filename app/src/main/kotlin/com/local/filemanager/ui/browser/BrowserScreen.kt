@@ -139,7 +139,7 @@ import com.local.filemanager.ui.icons.SortGlyph
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
-import com.local.filemanager.ui.theme.FmAccentRed
+import com.local.filemanager.ui.theme.FmError
 import com.local.filemanager.ui.theme.FmAppBar
 import com.local.filemanager.ui.theme.FmAppBarContent
 import com.local.filemanager.ui.theme.FmBarTrack
@@ -147,7 +147,7 @@ import com.local.filemanager.ui.theme.FmCardBg
 import com.local.filemanager.ui.theme.FmChipBorder
 import com.local.filemanager.ui.theme.FmDivider
 import com.local.filemanager.ui.theme.FmSearchHint
-import com.local.filemanager.ui.theme.FmTeal
+import com.local.filemanager.ui.theme.FmPrimary
 import com.local.filemanager.ui.theme.FmTextPrimary
 import com.local.filemanager.ui.theme.FmTextSecondary
 import com.local.filemanager.ui.viewer.viewable
@@ -669,7 +669,7 @@ internal fun BrowserContent(
           modifier = Modifier
             .fillMaxWidth()
             .height(3.dp),
-          color = FmTeal,
+          color = FmPrimary,
           trackColor = FmBarTrack,
         )
       }
@@ -876,7 +876,7 @@ private fun DeleteDialog(
           text = stringResource(R.string.action_delete),
           fontSize = 14.sp,
           fontWeight = FontWeight.SemiBold,
-          color = if (busy) FmAccentRed.copy(alpha = 0.5f) else FmAccentRed,
+          color = if (busy) FmError.copy(alpha = 0.5f) else FmError,
         )
       }
     },
@@ -913,7 +913,7 @@ private fun PropertiesDialog(
     text = {
       if (dialog.loading) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-          CircularProgressIndicator(modifier = Modifier.size(22.dp), color = FmTeal, strokeWidth = 2.5.dp)
+          CircularProgressIndicator(modifier = Modifier.size(22.dp), color = FmPrimary, strokeWidth = 2.5.dp)
           Spacer(Modifier.width(12.dp))
           Text(stringResource(R.string.loading), fontSize = 14.sp, color = FmTextSecondary)
         }
@@ -934,7 +934,7 @@ private fun PropertiesDialog(
           text = stringResource(R.string.properties_close),
           fontSize = 14.sp,
           fontWeight = FontWeight.SemiBold,
-          color = FmTeal,
+          color = FmPrimary,
         )
       }
     },
@@ -1064,11 +1064,11 @@ private fun RenameDialog(
             focusedTextColor = FmTextPrimary,
             unfocusedTextColor = FmTextPrimary,
             disabledTextColor = FmTextSecondary,
-            cursorColor = FmTeal,
-            focusedBorderColor = FmTeal,
+            cursorColor = FmPrimary,
+            focusedBorderColor = FmPrimary,
             unfocusedBorderColor = FmChipBorder,
             disabledBorderColor = FmDivider,
-            focusedLabelColor = FmTeal,
+            focusedLabelColor = FmPrimary,
             unfocusedLabelColor = FmTextSecondary,
             errorBorderColor = MaterialTheme.colorScheme.error,
             errorLabelColor = MaterialTheme.colorScheme.error,
@@ -1104,7 +1104,7 @@ private fun RenameDialog(
           text = stringResource(if (dialog.creating) R.string.create else R.string.rename_confirm),
           fontSize = 14.sp,
           fontWeight = FontWeight.SemiBold,
-          color = if (busy) FmTextSecondary.copy(alpha = 0.5f) else FmTeal,
+          color = if (busy) FmTextSecondary.copy(alpha = 0.5f) else FmPrimary,
         )
       }
     },

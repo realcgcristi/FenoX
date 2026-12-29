@@ -139,7 +139,7 @@ fun HomeScreen(
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
   val legacyPermissionLauncher = rememberLauncherForActivityResult(
-    ActivityResultContracts.RequestPermission()
+    ActivityResultContracts.RequestMultiplePermissions()
   ) { viewModel.refresh() }
 
   fun requestAccess() {
@@ -155,7 +155,7 @@ fun HomeScreen(
         context.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
       }
     } else {
-      legacyPermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+      legacyPermissionLauncher.launch(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE))
     }
   }
 
@@ -316,7 +316,7 @@ internal fun HomeContent(
             HomeCategory.Video to stats.video,
             HomeCategory.Audio to stats.audio,
           )
-          BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))) {
+          BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp, 24.dp, 6.dp, 6.dp))) {
             val width = maxWidth.value / LocalDensity.current.fontScale
             val columns = when {
               width >= 660 -> 6
@@ -415,11 +415,15 @@ private fun Shortcut(
     color = MaterialTheme.colorScheme.surfaceContainer,
     shape = if (first) RoundedCornerShape(24.dp, 24.dp, 6.dp, 6.dp) else RoundedCornerShape(6.dp, 6.dp, 24.dp, 24.dp),
   ) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
       icon(Modifier.size(24.dp))
-      Text(stringResource(label), Modifier.weight(1f).padding(horizontal = 12.dp), style = MaterialTheme.typography.titleSmall)
-      Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-      ChevronRightGlyph(Modifier.padding(start = 6.dp).size(18.dp))
+      Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+        Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
+        if (detail.isNotEmpty()) {
+          Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+      }
+      ChevronRightGlyph(Modifier.size(20.dp))
     }
   }
 }

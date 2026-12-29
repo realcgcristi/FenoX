@@ -22,10 +22,6 @@ class HomeViewModel(private val repository: FileRepository) : ViewModel() {
   private val _refreshing = MutableStateFlow(false)
   val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
 
-  init {
-    refresh()
-  }
-
   fun refresh() {
     viewModelScope.launch {
       _hasAccess.value = repository.hasStorageAccess()
