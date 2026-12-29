@@ -22,13 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -40,7 +38,6 @@ import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.highlight.Highlight
-import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
 
 val LocalGlass = staticCompositionLocalOf { false }
@@ -137,7 +134,7 @@ fun Modifier.crystal(
   }
   val rim = remember(night) {
     val edge = Color.White.copy(if (night) 0.43f else 0.98f)
-    val shade = if (night) Color.White.copy(0.08f) else Color.Black.copy(0.09f)
+    val shade = if (night) Color.White.copy(0.12f) else Color.Black.copy(0.12f)
     Brush.linearGradient(0f to edge, 0.36f to shade, 0.68f to shade, 1f to edge)
   }
   val glaze = remember(night, selected, dark) {
@@ -155,7 +152,7 @@ fun Modifier.crystal(
       1f to if (night) Color(0xFF353639).copy(alpha) else Color.White.copy(0.76f),
     )
   }
-  return shadow(2.dp, shape, clip = false).border(1.dp, rim, shape).clip(shape)
+  return border(1.dp, rim, shape).clip(shape)
     .background(glaze).reflection(night)
 }
 
@@ -175,14 +172,11 @@ fun Modifier.glass(
     backdrop = backdrop,
     shape = { shape },
     effects = {
-      blur(8.dp.toPx())
-      lens(11.dp.toPx(), 18.dp.toPx(), depthEffect = true)
+      blur(9.dp.toPx())
+      lens(10.dp.toPx(), 15.dp.toPx(), depthEffect = true)
     },
     highlight = { Highlight(width = 1.25.dp, alpha = if (dark) 0.66f else 1f) },
     shadow = { Shadow(radius = 13.dp, color = Color.Black.copy(alpha = if (dark) 0.3f else 0.14f)) },
-    innerShadow = {
-      InnerShadow(radius = 5.dp, offset = DpOffset(0.dp, 2.dp), color = Color.White.copy(if (dark) 0.14f else 0.54f))
-    },
     onDrawSurface = { drawRect(tint.copy(alpha = if (dark) 0.71f else 0.64f)) },
   ).clip(shape).reflection(dark)
 }
