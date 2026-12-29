@@ -189,10 +189,10 @@
     <string name="settings_language_note">The language changes only when you pick it here. System default follows your device language.</string>
     <string name="language_system">System default</string>
     <string name="language_system_desc">Follow the device language</string>
-    <string name="language_english">English</string>
-    <string name="language_chinese">简体中文</string>
-    <string name="language_romanian">Română</string>
-    <string name="language_russian">Русский</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_chinese" translatable="false">简体中文</string>
+    <string name="language_romanian" translatable="false">Română</string>
+    <string name="language_russian" translatable="false">Русский</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Made by Nighter</string>

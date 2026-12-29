@@ -73,6 +73,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -171,6 +172,7 @@ fun BrowserScreen(
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val clipboard by FileClipboard.state.collectAsStateWithLifecycle()
   val context = LocalContext.current
+  val resources = LocalResources.current
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
 
@@ -196,14 +198,14 @@ fun BrowserScreen(
   fun shareSelected() {
     val files = state.selectedEntries.filter { !it.isDirectory }.map { File(it.path) }
     if (files.isEmpty()) {
-      showMessage(context.getString(R.string.share_no_files))
+      showMessage(resources.getString(R.string.share_no_files))
       return
     }
     val intent = FileSharing.buildShareIntent(context, files)
     if (intent != null && runCatching { context.startActivity(intent) }.isSuccess) {
       viewModel.clearSelection()
     } else {
-      showMessage(context.getString(R.string.share_failed))
+      showMessage(resources.getString(R.string.share_failed))
     }
   }
 
@@ -213,7 +215,7 @@ fun BrowserScreen(
     if (intent != null && runCatching { context.startActivity(intent) }.isSuccess) {
       viewModel.clearSelection()
     } else {
-      showMessage(context.getString(R.string.open_with_failed))
+      showMessage(resources.getString(R.string.open_with_failed))
     }
   }
 
@@ -221,10 +223,10 @@ fun BrowserScreen(
   fun toggleBookmark() {
     if (isCurrentBookmarked) {
       onRemoveBookmark(state.path)
-      showMessage(context.getString(R.string.bookmark_removed))
+      showMessage(resources.getString(R.string.bookmark_removed))
     } else {
       onAddBookmark(state.path)
-      showMessage(context.getString(R.string.bookmark_added))
+      showMessage(resources.getString(R.string.bookmark_added))
     }
   }
 
