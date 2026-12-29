@@ -250,4 +250,5 @@
     <string name="remote_done">Передача завершена</string>
     <string name="remote_disconnect">Отключиться</string>
     <string name="providers_title">Облачные и сетевые хранилища</string>
+    <string name="folder_sizes">Размеры папок</string>
 </resources>

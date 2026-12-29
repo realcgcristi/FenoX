@@ -232,4 +232,5 @@
     <string name="remote_done">传输完成</string>
     <string name="remote_disconnect">断开连接</string>
     <string name="providers_title">云端和网络存储服务</string>
+    <string name="folder_sizes">文件夹大小</string>
 </resources>

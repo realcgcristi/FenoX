@@ -242,4 +242,5 @@
     <string name="remote_done">Transfer complete</string>
     <string name="remote_disconnect">Disconnect</string>
     <string name="providers_title">Cloud and network providers</string>
+    <string name="folder_sizes">Folder sizes</string>
 </resources>

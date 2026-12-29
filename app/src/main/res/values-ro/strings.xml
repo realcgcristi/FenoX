@@ -244,4 +244,5 @@
     <string name="remote_done">Transfer finalizat</string>
     <string name="remote_disconnect">Deconectare</string>
     <string name="providers_title">Furnizori cloud și de rețea</string>
+    <string name="folder_sizes">Dimensiunea dosarelor</string>
 </resources>

@@ -61,6 +61,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -102,6 +103,7 @@ import com.local.filemanager.data.EntryProperties
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
@@ -151,6 +153,8 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 
 @Composable
@@ -405,6 +409,7 @@ internal fun BrowserContent(
   modifier: Modifier = Modifier,
 ) {
   var searchActive by rememberSaveable { mutableStateOf(false) }
+  var sizes by rememberSaveable { mutableStateOf(false) }
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
 
@@ -551,6 +556,14 @@ internal fun BrowserContent(
                     },
                   )
                   DropdownMenuItem(
+                    text = { Text(stringResource(R.string.folder_sizes)) },
+                    trailingIcon = { Checkbox(checked = sizes, onCheckedChange = null) },
+                    onClick = {
+                      moreExpanded = false
+                      sizes = !sizes
+                    },
+                  )
+                  DropdownMenuItem(
                     text = { Text(stringResource(R.string.show_hidden)) },
                     trailingIcon = { Checkbox(checked = hidden, onCheckedChange = null) },
                     onClick = {
@@ -665,6 +678,7 @@ internal fun BrowserContent(
           items(state.entries, key = { it.path }) { entry ->
             FileRow(
               entry = entry,
+              sizes = sizes,
               selectionMode = selectionMode,
               selected = entry.path in state.selectedPaths,
               onClick = {
@@ -1136,6 +1150,7 @@ private fun BreadcrumbBar(
 @Composable
 private fun FileRow(
   entry: FileEntry,
+  sizes: Boolean,
   selected: Boolean,
   selectionMode: Boolean,
   onClick: () -> Unit,
@@ -1175,7 +1190,17 @@ private fun FileRow(
       Spacer(Modifier.height(1.dp))
       Text(
         text = if (entry.isDirectory) {
-          pluralStringResource(R.plurals.items_count, entry.itemCount, entry.itemCount)
+          val count = pluralStringResource(R.plurals.items_count, entry.itemCount, entry.itemCount)
+          if (sizes) {
+            val size by produceState<Long?>(null, entry) {
+              value = withContext(Dispatchers.IO) {
+                FileOperations.properties(listOf(entry.path)).firstOrNull()?.sizeBytes
+              }
+            }
+            "$count · " + (size?.let(::formatSize) ?: stringResource(R.string.loading))
+          } else {
+            count
+          }
         } else {
           formatSize(entry.sizeBytes)
         },
