@@ -27,13 +27,17 @@ android 7 or newer. allow file access if you want to browse local storage. you c
 ## stuff you can do
 
 - jump straight into downloads, documents, photos, videos, music or files modified in the last week
+- switch between a list and a grid with photo and video previews
+- search inside subfolders and see where each match lives
 - long press to select files, copy or move them, rename, share, zip or extract
 - open the folder menu to make a file or folder, show hidden files, check folder sizes or bookmark where you are
 - open a pdf, zoom into a photo or edit code with line numbers, syntax highlighting, find and replace and undo
 - play music in the background and move stuff around in the queue
 - see what's eating your storage and jump into app info from the apps list
 
-the editor handles files up to 256 KiB. long press a file and pick more, then open with if you want to use another app
+the editor handles files up to 256 KiB. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
+
+long press a file and pick more, then open with if you want to use another app
 
 ## remote storage
 
