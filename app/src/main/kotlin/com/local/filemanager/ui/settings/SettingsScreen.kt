@@ -160,7 +160,7 @@ internal fun SettingsContent(
       Choice(0, 1, !glass, "Material 3", Icons.Rounded.Category) { prefs.glass(false) }
       Choice(1, 1, glass, "Liquid Glass", Icons.Rounded.BlurOn) { prefs.glass(true) }
     }
-    Column(Modifier.padding(top = 16.dp), verticalArrangement = gap) {
+    Column(Modifier.padding(top = if (glass) 12.dp else 16.dp), verticalArrangement = gap) {
       if (glass) {
         SegmentedListItem(
           modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
@@ -243,7 +243,8 @@ private fun RowScope.Choice(
   ToggleButton(
     checked = selected,
     onCheckedChange = { select() },
-    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 68.dp).crystal(selected = selected).semantics { role = Role.RadioButton },
+    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = if (LocalGlass.current) 60.dp else 68.dp)
+      .crystal(selected = selected).semantics { role = Role.RadioButton },
     shapes = when (index) {
       0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
       last -> ButtonGroupDefaults.connectedTrailingButtonShapes()
@@ -255,7 +256,7 @@ private fun RowScope.Choice(
       checkedContainerColor = colors.primary.panel(),
       checkedContentColor = colors.onPrimary,
     ),
-    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+    contentPadding = PaddingValues(horizontal = 8.dp, vertical = if (LocalGlass.current) 6.dp else 10.dp),
   ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
       Icon(icon, null, Modifier.size(22.dp))
@@ -281,7 +282,7 @@ private val themes = listOf(
 private fun Heading(@StringRes title: Int) {
   Text(
     stringResource(title),
-    Modifier.padding(start = 8.dp, top = 20.dp, bottom = 10.dp).semantics { heading() },
+    Modifier.padding(start = 8.dp, top = if (LocalGlass.current) 12.dp else 20.dp, bottom = 10.dp).semantics { heading() },
     style = MaterialTheme.typography.titleMedium,
   )
 }
