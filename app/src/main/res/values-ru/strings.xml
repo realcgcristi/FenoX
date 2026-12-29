@@ -282,4 +282,6 @@
     <string name="copy_path">Скопировать путь</string>
     <string name="copied_path">Путь скопирован</string>
     <string name="open_location">Открыть папку файла</string>
+    <string name="video_lock">Заблокировать управление</string>
+    <string name="video_unlock">Разблокировать управление</string>
 </resources>

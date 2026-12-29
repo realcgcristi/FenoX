@@ -276,4 +276,6 @@
     <string name="copy_path">Copiază calea</string>
     <string name="copied_path">Cale copiată</string>
     <string name="open_location">Deschide dosarul părinte</string>
+    <string name="video_lock">Blochează comenzile</string>
+    <string name="video_unlock">Deblochează comenzile</string>
 </resources>

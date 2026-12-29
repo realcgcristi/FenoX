@@ -274,4 +274,6 @@
     <string name="copy_path">Copy path</string>
     <string name="copied_path">Path copied</string>
     <string name="open_location">Open containing folder</string>
+    <string name="video_lock">Lock controls</string>
+    <string name="video_unlock">Unlock controls</string>
 </resources>

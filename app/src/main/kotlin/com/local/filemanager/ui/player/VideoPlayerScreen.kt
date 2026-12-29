@@ -8,7 +8,9 @@ import android.content.res.Configuration
 import android.provider.Settings
 import android.view.TextureView
 import android.view.WindowManager
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -35,6 +37,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Forward10
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material3.CircularProgressIndicator
@@ -125,6 +129,7 @@ fun VideoPlayerScreen(
   var interaction by remember { mutableIntStateOf(0) }
   var choosing by remember { mutableStateOf(false) }
   var fill by rememberSaveable { mutableStateOf(false) }
+  var locked by rememberSaveable { mutableStateOf(false) }
 
   // Seek-bar scrubbing; non-null while the thumb is being dragged (0..1).
   var scrubFraction by remember { mutableStateOf<Float?>(null) }
@@ -141,7 +146,16 @@ fun VideoPlayerScreen(
     interaction++
   }
 
+  fun unlock() {
+    locked = false
+    hudVisible = true
+    touch()
+  }
+
+  BackHandler(enabled = locked) { unlock() }
+
   fun jump(forward: Boolean) {
+    if (locked) return
     if (!viewModel.state.value.seekable) return
     touch()
     viewModel.seekBy(if (forward) 10_000L else -10_000L)
@@ -163,7 +177,7 @@ fun VideoPlayerScreen(
 
   // Always show the HUD when playback ends or fails.
   LaunchedEffect(state.hasEnded, state.error) {
-    if (state.hasEnded || state.error) hudVisible = true
+    if (state.hasEnded || state.error) unlock()
   }
 
   LaunchedEffect(seekHint, interaction) {
@@ -240,16 +254,17 @@ fun VideoPlayerScreen(
             true
           }
         }
-        .pointerInput(Unit) {
+        .pointerInput(locked) {
           detectTapGestures(
             onTap = {
               hudVisible = !hudVisible
               if (hudVisible) interaction++
             },
-            onDoubleTap = { offset -> jump(offset.x >= size.width / 2f) },
+            onDoubleTap = if (locked) null else ({ offset -> jump(offset.x >= size.width / 2f) }),
           )
         }
-        .pointerInput(Unit) {
+        .pointerInput(locked) {
+          if (locked) return@pointerInput
           detectVerticalDragGestures(
             onDragStart = { offset ->
               dragSide = if (offset.x < size.width / 2f) DragSide.Brightness else DragSide.Volume
@@ -339,11 +354,24 @@ fun VideoPlayerScreen(
       }
     }
 
-    // Auto-hiding HUD.
     AnimatedVisibility(
-      visible = hudVisible,
+      visible = locked && hudVisible,
       enter = fadeIn(),
       exit = fadeOut(),
+      modifier = Modifier.align(Alignment.TopEnd).displayCutoutPadding().padding(12.dp),
+    ) {
+      TextButton(onClick = ::unlock, modifier = Modifier.background(Color.Black.copy(alpha = 0.72f), CircleShape)) {
+        Icon(Icons.Rounded.LockOpen, null, tint = Color.White)
+        Spacer(Modifier.width(6.dp))
+        Text(stringResource(R.string.video_unlock), color = Color.White)
+      }
+    }
+
+    // Auto-hiding HUD.
+    AnimatedVisibility(
+      visible = hudVisible && !locked,
+      enter = fadeIn(),
+      exit = if (locked) ExitTransition.None else fadeOut(),
       modifier = Modifier.fillMaxSize(),
     ) {
       BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -410,6 +438,17 @@ fun VideoPlayerScreen(
               .padding(horizontal = 4.dp),
           )
           if (wide && !state.error) controls()
+          if (!state.error && !state.hasEnded) {
+            IconButton(onClick = {
+              locked = true
+              touch()
+              seekHint = null
+              dragHint = null
+              dragSide = DragSide.None
+            }) {
+              Icon(Icons.Rounded.Lock, stringResource(R.string.video_lock), tint = Color.White)
+            }
+          }
           IconButton(
             modifier = Modifier.label(R.string.player_rotate),
             onClick = {

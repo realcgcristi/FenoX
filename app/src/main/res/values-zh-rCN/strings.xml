@@ -264,4 +264,6 @@
     <string name="copy_path">复制路径</string>
     <string name="copied_path">已复制路径</string>
     <string name="open_location">打开所在文件夹</string>
+    <string name="video_lock">锁定控件</string>
+    <string name="video_unlock">解锁控件</string>
 </resources>
