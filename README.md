@@ -41,6 +41,8 @@ material 3 is the default. if you like the way files looks on ios, go to setting
 
 the editor handles files up to 256 KiB. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
 
+cancel a copy or move and the finished files stay where they are. the rest stay on the clipboard so you can pick up where you left off
+
 downloads opens with the most recently modified files first. tap sort to change that or reset the folder view
 
 long press a file and pick more to copy its path, jump to its folder from search or open it in another app
