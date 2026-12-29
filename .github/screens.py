@@ -23,6 +23,13 @@ def find(label):
         dump = adb("shell", "uiautomator", "dump", "/sdcard/window.xml")
         if b"dumped" in dump:
             tree = ElementTree.fromstring(adb("exec-out", "cat", "/sdcard/window.xml"))
+            if any("Quickstep" in node.get("text", "") and "responding" in node.get("text", "") for node in tree.iter("node")):
+                print("Waiting for the emulator launcher")
+                wait = next(node for node in tree.iter("node") if node.get("text") == "Wait")
+                left, top, right, bottom = map(int, re.findall(r"\d+", wait.get("bounds")))
+                adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+                time.sleep(2)
+                continue
             for node in tree.iter("node"):
                 if label in (node.get("text"), node.get("content-desc")):
                     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
