@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 from xml.etree import ElementTree
 
-package = "com.local.filemanager"
+package = "com.realcgcristi.FenoX"
 
 
 def adb(*args):
@@ -46,13 +46,13 @@ def back():
     time.sleep(1)
 
 
-adb("shell", "am", "start", "-W", "-n", package + "/.MainActivity")
+adb("shell", "am", "start", "-W", "-n", package + "/com.local.filemanager.MainActivity")
 find("Grant access")
 screen("access")
 adb("shell", "appops", "set", package, "MANAGE_EXTERNAL_STORAGE", "allow")
 adb("shell", "mkdir", "-p", "/sdcard/Download")
 adb("shell", "am", "force-stop", package)
-adb("shell", "am", "start", "-W", "-n", package + "/.MainActivity")
+adb("shell", "am", "start", "-W", "-n", package + "/com.local.filemanager.MainActivity")
 find("Main storage")
 screen("home")
 tap("Settings")

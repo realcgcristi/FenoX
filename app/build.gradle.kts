@@ -8,7 +8,7 @@ android {
   namespace = "com.local.filemanager"
   compileSdk = 37
   defaultConfig {
-    applicationId = "com.local.filemanager"
+    applicationId = "com.realcgcristi.FenoX"
     minSdk = 24
     targetSdk = 37
     versionCode = 4
