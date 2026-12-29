@@ -1,0 +1,12 @@
+<resources>
+    <string name="queue_title">播放队列</string>
+    <string name="queue_options">“%1$s”的选项</string>
+    <string name="queue_up">上移</string>
+    <string name="queue_down">下移</string>
+    <string name="queue_remove">从队列中移除</string>
+    <string name="queue_shuffle">已开启随机播放，歌曲可能不会按列表顺序播放。</string>
+    <string name="player_repeat_one">单曲循环</string>
+    <string name="player_repeat_all">列表循环</string>
+    <string name="player_repeat_off">关闭循环</string>
+    <string name="player_seek">播放进度</string>
+</resources>

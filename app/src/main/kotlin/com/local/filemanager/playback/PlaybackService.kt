@@ -1,14 +1,24 @@
 package com.local.filemanager.playback
 
 import android.app.PendingIntent
+import android.content.ContentUris
 import android.content.Intent
+import android.net.Uri
+import android.provider.MediaStore
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.local.filemanager.MainActivity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Hosts the ExoPlayer instance and its MediaSession so audio keeps playing
@@ -18,6 +28,8 @@ import com.local.filemanager.MainActivity
 class PlaybackService : MediaSessionService() {
 
   private var mediaSession: MediaSession? = null
+  private val scope = MainScope()
+  private var artwork: Job? = null
 
   override fun onCreate() {
     super.onCreate()
@@ -31,6 +43,23 @@ class PlaybackService : MediaSessionService() {
       )
       .setHandleAudioBecomingNoisy(true)
       .build()
+
+    player.addListener(object : Player.Listener {
+      override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+        artwork?.cancel()
+        val item = mediaItem ?: return
+        if (item.mediaMetadata.artworkUri != null) return
+        val uri = item.localConfiguration?.uri ?: return
+        if (uri.scheme != "file") return
+        val path = uri.path ?: return
+        artwork = scope.launch {
+          val cover = withContext(Dispatchers.IO) { cover(path) } ?: return@launch
+          if (player.currentMediaItem != item) return@launch
+          val metadata = item.mediaMetadata.buildUpon().setArtworkUri(cover).build()
+          player.replaceMediaItem(player.currentMediaItemIndex, item.buildUpon().setMediaMetadata(metadata).build())
+        }
+      }
+    })
 
     // Tapping the notification brings the app back to the front.
     val sessionActivity = PendingIntent.getActivity(
@@ -49,6 +78,21 @@ class PlaybackService : MediaSessionService() {
 
   override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = mediaSession
 
+  // folder playback lacks the album uri supplied by the media gallery
+  private fun cover(path: String): Uri? {
+    val album = runCatching {
+      contentResolver.query(
+        MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+        arrayOf(MediaStore.Audio.AudioColumns.ALBUM_ID),
+        "${MediaStore.MediaColumns.DATA} = ?",
+        arrayOf(path),
+        null,
+      )?.use { if (it.moveToFirst()) it.getLong(0) else null }
+    }.getOrNull() ?: return null
+    if (album <= 0L) return null
+    return ContentUris.withAppendedId(Uri.parse("content://media/external/audio/albumart"), album)
+  }
+
   override fun onTaskRemoved(rootIntent: Intent?) {
     val player = mediaSession?.player
     // Background playback continues while playing; stop the service when the
@@ -62,6 +106,7 @@ class PlaybackService : MediaSessionService() {
   }
 
   override fun onDestroy() {
+    scope.cancel()
     mediaSession?.run {
       player.release()
       release()

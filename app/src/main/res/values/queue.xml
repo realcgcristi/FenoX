@@ -1,0 +1,12 @@
+<resources>
+    <string name="queue_title">Play queue</string>
+    <string name="queue_options">Options for %1$s</string>
+    <string name="queue_up">Move up</string>
+    <string name="queue_down">Move down</string>
+    <string name="queue_remove">Remove from queue</string>
+    <string name="queue_shuffle">Shuffle is on. Tracks may play out of order.</string>
+    <string name="player_repeat_one">Repeat one track</string>
+    <string name="player_repeat_all">Repeat all tracks</string>
+    <string name="player_repeat_off">Repeat off</string>
+    <string name="player_seek">Seek</string>
+</resources>

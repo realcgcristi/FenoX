@@ -1,28 +1,33 @@
 package com.local.filemanager.ui.player
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,15 +35,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.Player
 import com.local.filemanager.R
@@ -46,20 +47,9 @@ import com.local.filemanager.data.formatDuration
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
 import com.local.filemanager.ui.icons.BackArrowGlyph
+import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
-import com.local.filemanager.ui.theme.FmAppBar
-import com.local.filemanager.ui.theme.FmAppBarContent
-import com.local.filemanager.ui.theme.FmBarTrack
-import com.local.filemanager.ui.theme.FmScreenBg
-import com.local.filemanager.ui.theme.FmTeal
-import com.local.filemanager.ui.theme.FmTextPrimary
-import com.local.filemanager.ui.theme.FmTextSecondary
 
-/**
- * Full audio player HUD: cover art, title/artist, seek bar, previous/next,
- * shuffle and repeat. Playback itself lives in PlaybackService, so leaving
- * this screen keeps the music going and shows the mini player instead.
- */
 @Composable
 fun AudioPlayerScreen(
   onBack: () -> Unit,
@@ -79,7 +69,6 @@ fun AudioPlayerScreen(
   )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AudioPlayerContent(
   state: AudioPlaybackState,
@@ -92,226 +81,189 @@ internal fun AudioPlayerContent(
   onCycleRepeat: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  // Seek-bar scrubbing; non-null while the thumb is being dragged (0..1).
-  var scrubFraction by remember { mutableStateOf<Float?>(null) }
-
-  val hasTrack = state.hasTrack
-  val duration = state.durationMs
-  val position = scrubFraction?.let { (it * duration).toLong() } ?: state.positionMs
-  val progress = if (duration > 0L) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
-  val repeatOne = state.repeatMode == Player.REPEAT_MODE_ONE
-  val repeatActive = state.repeatMode != Player.REPEAT_MODE_OFF
-  val prevEnabled = hasTrack && state.hasPrevious
-  val nextEnabled = hasTrack && state.hasNext
-
   Scaffold(
     modifier = modifier,
-    containerColor = FmScreenBg,
     topBar = {
-      TopAppBar(
+      CenterAlignedTopAppBar(
         title = {
-          Text(
-            text = stringResource(R.string.player_now_playing),
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Medium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-          )
+          Text(stringResource(R.string.player_now_playing), maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
         navigationIcon = {
-          IconButton(onClick = onBack) { BackArrowGlyph() }
+          IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) { BackArrowGlyph() }
         },
-        colors = TopAppBarDefaults.topAppBarColors(
-          containerColor = FmAppBar,
-          titleContentColor = FmAppBarContent,
-          navigationIconContentColor = FmAppBarContent,
-          actionIconContentColor = FmAppBarContent,
-        ),
+        actions = { Queue(state) },
       )
     },
-  ) { innerPadding ->
-    Column(
-      modifier = Modifier
-        .fillMaxSize()
-        .padding(innerPadding)
-        .padding(horizontal = 24.dp),
-      horizontalAlignment = Alignment.CenterHorizontally,
+  ) { padding ->
+    BoxWithConstraints(
+      modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp),
+      contentAlignment = Alignment.Center,
     ) {
-      // Cover art fills the free space, kept square so it also fits in landscape.
-      BoxWithConstraints(
-        modifier = Modifier
-          .fillMaxWidth()
-          .weight(1f)
-          .padding(top = 14.dp, bottom = 18.dp),
-        contentAlignment = Alignment.Center,
-      ) {
-        val side = minOf(maxWidth, maxHeight)
-        AudioCoverArt(
-          artworkUri = if (hasTrack) state.artworkUri else null,
-          cornerRadius = 16.dp,
-          modifier = Modifier.size(side),
-        )
+      val controls = @Composable {
+        Controls(state, onTogglePlay, onPrevious, onNext, onSeek, onToggleShuffle, onCycleRepeat)
       }
-
-      Text(
-        text = if (hasTrack) {
-          state.title ?: stringResource(R.string.player_unknown_title)
-        } else {
-          stringResource(R.string.player_nothing_playing)
-        },
-        fontSize = 21.sp,
-        lineHeight = 26.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = FmTextPrimary,
-        textAlign = TextAlign.Center,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.fillMaxWidth(),
-      )
-      Spacer(Modifier.height(4.dp))
-      Text(
-        text = if (hasTrack) {
-          listOfNotNull(
-            state.artist ?: stringResource(R.string.player_unknown_artist),
-            state.album,
-          ).joinToString(" · ")
-        } else {
-          ""
-        },
-        fontSize = 14.5.sp,
-        lineHeight = 20.sp,
-        color = FmTextSecondary,
-        textAlign = TextAlign.Center,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier
-          .fillMaxWidth()
-          .height(20.dp),
-      )
-
-      Spacer(Modifier.height(10.dp))
-
-      Slider(
-        value = scrubFraction ?: progress,
-        onValueChange = { value ->
-          if (hasTrack && duration > 0L) scrubFraction = value
-        },
-        onValueChangeFinished = {
-          val fraction = scrubFraction
-          if (fraction != null && duration > 0L) onSeek((fraction * duration).toLong())
-          scrubFraction = null
-        },
-        enabled = hasTrack && duration > 0L,
-        colors = SliderDefaults.colors(
-          thumbColor = FmTeal,
-          activeTrackColor = FmTeal,
-          inactiveTrackColor = FmBarTrack,
-          disabledThumbColor = FmBarTrack,
-          disabledActiveTrackColor = FmBarTrack,
-          disabledInactiveTrackColor = FmBarTrack,
-        ),
-        modifier = Modifier.fillMaxWidth(),
-      )
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(horizontal = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-      ) {
-        Text(
-          text = formatDuration(position),
-          fontSize = 12.5.sp,
-          color = FmTextSecondary,
-        )
-        Text(
-          text = if (duration > 0L) formatDuration(duration) else "--:--",
-          fontSize = 12.5.sp,
-          color = FmTextSecondary,
-        )
-      }
-
-      Spacer(Modifier.height(8.dp))
-
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(horizontal = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
-      ) {
-        IconButton(
-          onClick = onToggleShuffle,
-          enabled = hasTrack,
-          modifier = Modifier.size(48.dp),
+      if (maxWidth >= 540.dp && maxWidth > maxHeight) {
+        Row(
+          Modifier.widthIn(max = 960.dp).fillMaxWidth(),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-          ShuffleGlyph(
-            modifier = Modifier.size(25.dp),
-            tint = if (state.shuffle) FmTeal else controlTint(hasTrack),
+          AudioCoverArt(
+            artworkUri = state.artworkUri,
+            cornerRadius = 32.dp,
+            modifier = Modifier.weight(0.9f).aspectRatio(1f, matchHeightConstraintsFirst = true),
           )
+          Box(Modifier.weight(1.1f).verticalScroll(rememberScrollState())) { controls() }
         }
-        IconButton(
-          onClick = onPrevious,
-          enabled = prevEnabled,
-          modifier = Modifier.size(56.dp),
+      } else {
+        Column(
+          Modifier.widthIn(max = 480.dp).fillMaxSize(),
+          horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-          SkipPreviousGlyph(
-            modifier = Modifier.size(34.dp),
-            tint = controlTint(prevEnabled),
-          )
-        }
-        Box(
-          modifier = Modifier
-            .size(74.dp)
-            .clip(CircleShape)
-            .background(if (hasTrack) FmTeal else FmBarTrack)
-            .clickable(enabled = hasTrack, onClick = onTogglePlay),
-          contentAlignment = Alignment.Center,
-        ) {
-          when {
-            hasTrack && state.isBuffering -> CircularProgressIndicator(
-              color = Color.White,
-              strokeWidth = 2.5.dp,
-              modifier = Modifier.size(30.dp),
+          Box(
+            modifier = Modifier.weight(1f).padding(vertical = 12.dp),
+            contentAlignment = Alignment.Center,
+          ) {
+            AudioCoverArt(
+              artworkUri = state.artworkUri,
+              cornerRadius = 32.dp,
+              modifier = Modifier.aspectRatio(1f),
             )
-            state.isPlaying -> PauseGlyph(modifier = Modifier.size(34.dp))
-            else -> PlayGlyph(modifier = Modifier.size(34.dp))
           }
-        }
-        IconButton(
-          onClick = onNext,
-          enabled = nextEnabled,
-          modifier = Modifier.size(56.dp),
-        ) {
-          SkipNextGlyph(
-            modifier = Modifier.size(34.dp),
-            tint = controlTint(nextEnabled),
-          )
-        }
-        IconButton(
-          onClick = onCycleRepeat,
-          enabled = hasTrack,
-          modifier = Modifier.size(48.dp),
-        ) {
-          RepeatGlyph(
-            modifier = Modifier.size(25.dp),
-            tint = if (repeatActive) FmTeal else controlTint(hasTrack),
-            one = repeatOne,
-          )
+          Box(Modifier.verticalScroll(rememberScrollState())) { controls() }
         }
       }
-
-      Spacer(Modifier.height(16.dp))
     }
   }
 }
 
 @Composable
-private fun controlTint(enabled: Boolean): Color =
-  if (enabled) FmTextPrimary else FmTextSecondary.copy(alpha = 0.45f)
+private fun Controls(
+  state: AudioPlaybackState,
+  onTogglePlay: () -> Unit,
+  onPrevious: () -> Unit,
+  onNext: () -> Unit,
+  onSeek: (Long) -> Unit,
+  onToggleShuffle: () -> Unit,
+  onCycleRepeat: () -> Unit,
+) {
+  val type = MaterialTheme.typography
+  val muted = MaterialTheme.colorScheme.onSurfaceVariant
+  var scrub by remember(state.currentIndex) { mutableStateOf<Float?>(null) }
+  val duration = state.durationMs
+  val position = scrub?.let { (it * duration).toLong() } ?: state.positionMs
+  val repeat = when (state.repeatMode) {
+    Player.REPEAT_MODE_ONE -> R.string.player_repeat_one
+    Player.REPEAT_MODE_ALL -> R.string.player_repeat_all
+    else -> R.string.player_repeat_off
+  }
+  Column(
+    modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+  ) {
+    Text(
+      text = when {
+        state.error -> stringResource(R.string.media_open_failed)
+        !state.hasTrack -> stringResource(R.string.player_nothing_playing)
+        else -> state.title ?: stringResource(R.string.player_unknown_title)
+      },
+      style = type.headlineSmall,
+      textAlign = TextAlign.Center,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis,
+    )
+    if (state.hasTrack) {
+      Text(
+        text = listOfNotNull(state.artist ?: stringResource(R.string.player_unknown_artist), state.album)
+          .joinToString(" · "),
+        style = type.bodyMedium,
+        color = muted,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+      )
+    }
+    Spacer(Modifier.height(12.dp))
+    Slider(
+      value = scrub ?: if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f,
+      onValueChange = { scrub = it },
+      onValueChangeFinished = {
+        scrub?.let { onSeek((it * duration).toLong()) }
+        scrub = null
+      },
+      enabled = state.hasTrack && duration > 0,
+      modifier = Modifier.fillMaxWidth().label(R.string.player_seek),
+    )
+    val time = type.labelMedium.copy(fontFeatureSettings = "tnum")
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+      Text(formatDuration(position), style = time, color = muted)
+      Text(if (duration > 0L) formatDuration(duration) else "--:--", style = time, color = muted)
+    }
+    Spacer(Modifier.height(16.dp))
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.SpaceEvenly,
+    ) {
+      FilledTonalIconToggleButton(
+        checked = state.shuffle,
+        onCheckedChange = { onToggleShuffle() },
+        enabled = state.hasTrack,
+        shapes = IconButtonDefaults.toggleableShapes(),
+        modifier = Modifier.label(R.string.player_shuffle),
+      ) { ShuffleGlyph(tint = LocalContentColor.current) }
+      IconButton(
+        onClick = onPrevious,
+        enabled = state.hasTrack && state.hasPrevious,
+        modifier = Modifier.label(R.string.player_previous),
+      ) { SkipPreviousGlyph(Modifier.size(32.dp), LocalContentColor.current) }
+      Playback(state, onTogglePlay)
+      IconButton(
+        onClick = onNext,
+        enabled = state.hasTrack && state.hasNext,
+        modifier = Modifier.label(R.string.player_next),
+      ) { SkipNextGlyph(Modifier.size(32.dp), LocalContentColor.current) }
+      IconButton(
+        onClick = onCycleRepeat,
+        enabled = state.hasTrack,
+        modifier = Modifier.label(repeat),
+        shapes = IconButtonDefaults.shapes(shape = RoundedCornerShape(14.dp)),
+        colors = if (state.repeatMode == Player.REPEAT_MODE_OFF) {
+          IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+        } else {
+          IconButtonDefaults.iconButtonColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+          )
+        },
+      ) {
+        RepeatGlyph(tint = LocalContentColor.current, one = state.repeatMode == Player.REPEAT_MODE_ONE)
+      }
+    }
+  }
+}
 
-// ---------------------------------------------------------------------------
-// Previews
-// ---------------------------------------------------------------------------
+@Composable
+internal fun Playback(state: AudioPlaybackState, onClick: () -> Unit, compact: Boolean = false) {
+  val size = if (compact) 48.dp else 68.dp
+  val glyph = Modifier.size(if (compact) 24.dp else 36.dp)
+  FilledIconButton(
+    onClick = onClick,
+    enabled = state.hasTrack,
+    modifier = Modifier.size(size).label(if (state.isPlaying) R.string.player_pause else R.string.player_play),
+    shapes = IconButtonDefaults.shapes(
+      shape = if (state.isPlaying) RoundedCornerShape(size / 3) else CircleShape,
+      pressedShape = RoundedCornerShape(size / 5),
+    ),
+  ) {
+    val tint = LocalContentColor.current
+    when {
+      state.isBuffering -> CircularProgressIndicator(modifier = glyph, color = tint, strokeWidth = 2.dp)
+      state.isPlaying -> PauseGlyph(glyph, tint)
+      else -> PlayGlyph(glyph, tint)
+    }
+  }
+}
 
 private val previewPlayingState = AudioPlaybackState(
   connected = true,

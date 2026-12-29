@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import androidx.core.content.ContextCompat
 import androidx.media3.common.C
+import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
@@ -37,6 +38,8 @@ data class AudioPlaybackState(
   val hasNext: Boolean = false,
   val hasPrevious: Boolean = false,
   val error: Boolean = false,
+  val queue: List<MediaItem> = emptyList(),
+  val currentIndex: Int = 0,
 )
 
 /**
@@ -60,7 +63,7 @@ object AudioPlayback {
 
   private val playerListener = object : Player.Listener {
     override fun onEvents(player: Player, events: Player.Events) {
-      refresh()
+      refresh(queueChanged = events.contains(Player.EVENT_TIMELINE_CHANGED))
     }
 
     override fun onPlayerError(error: PlaybackException) {
@@ -197,6 +200,25 @@ object AudioPlayback {
     refresh()
   }
 
+  fun play(index: Int) {
+    val c = controller ?: return
+    if (index !in 0 until c.mediaItemCount) return
+    c.seekToDefaultPosition(index)
+    if (c.playbackState == Player.STATE_IDLE) c.prepare()
+    c.play()
+  }
+
+  fun move(from: Int, to: Int) {
+    val c = controller ?: return
+    val indices = 0 until c.mediaItemCount
+    if (from in indices && to in indices) c.moveMediaItem(from, to)
+  }
+
+  fun remove(index: Int) {
+    val c = controller ?: return
+    if (index in 0 until c.mediaItemCount) c.removeMediaItem(index)
+  }
+
   /** Repeat cycles off → all → one → off. */
   fun cycleRepeat() {
     val c = controller ?: return
@@ -209,12 +231,12 @@ object AudioPlayback {
   }
 
   /** Copies the controller's current state into [state]. Must run on the main thread. */
-  private fun refresh() {
+  private fun refresh(queueChanged: Boolean = false) {
     val c = controller ?: return
     val count = c.mediaItemCount
-    val metadata = c.currentMediaItem?.mediaMetadata
+    val metadata = c.mediaMetadata
     val duration = c.duration.takeIf { it != C.TIME_UNSET && it > 0L } ?: 0L
-    _state.update {
+    _state.update { previous ->
       AudioPlaybackState(
         connected = true,
         hasTrack = count > 0 && c.currentMediaItem != null,
@@ -222,10 +244,12 @@ object AudioPlayback {
         isBuffering = c.playbackState == Player.STATE_BUFFERING,
         positionMs = c.currentPosition.coerceAtLeast(0L),
         durationMs = duration,
-        title = metadata?.title?.toString()?.takeIf { t -> t.isNotBlank() },
-        artist = metadata?.artist?.toString()?.takeIf { a -> a.isNotBlank() },
-        album = metadata?.albumTitle?.toString()?.takeIf { a -> a.isNotBlank() },
-        artworkUri = metadata?.artworkUri?.toString(),
+        title = metadata.title?.toString()?.takeIf { t -> t.isNotBlank() },
+        artist = metadata.artist?.toString()?.takeIf { a -> a.isNotBlank() },
+        album = metadata.albumTitle?.toString()?.takeIf { a -> a.isNotBlank() },
+        artworkUri = metadata.artworkUri?.toString(),
+        queue = if (queueChanged || previous.queue.size != count) List(count, c::getMediaItemAt) else previous.queue,
+        currentIndex = c.currentMediaItemIndex,
         shuffle = c.shuffleModeEnabled,
         repeatMode = c.repeatMode,
         hasNext = count > 0 && c.hasNextMediaItem(),

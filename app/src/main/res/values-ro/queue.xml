@@ -1,0 +1,12 @@
+<resources>
+    <string name="queue_title">Coada de redare</string>
+    <string name="queue_options">Opțiuni pentru %1$s</string>
+    <string name="queue_up">Mută mai sus</string>
+    <string name="queue_down">Mută mai jos</string>
+    <string name="queue_remove">Elimină din coadă</string>
+    <string name="queue_shuffle">Redarea aleatorie este activă. Piesele se pot reda în altă ordine.</string>
+    <string name="player_repeat_one">Repetă piesa curentă</string>
+    <string name="player_repeat_all">Repetă toate piesele</string>
+    <string name="player_repeat_off">Repetare dezactivată</string>
+    <string name="player_seek">Poziția de redare</string>
+</resources>

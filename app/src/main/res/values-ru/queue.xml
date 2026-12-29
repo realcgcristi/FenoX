@@ -1,0 +1,12 @@
+<resources>
+    <string name="queue_title">Очередь воспроизведения</string>
+    <string name="queue_options">Действия с треком «%1$s»</string>
+    <string name="queue_up">Переместить выше</string>
+    <string name="queue_down">Переместить ниже</string>
+    <string name="queue_remove">Убрать из очереди</string>
+    <string name="queue_shuffle">Треки воспроизводятся в случайном порядке.</string>
+    <string name="player_repeat_one">Повтор одного трека</string>
+    <string name="player_repeat_all">Повтор всех треков</string>
+    <string name="player_repeat_off">Повтор выключен</string>
+    <string name="player_seek">Позиция воспроизведения</string>
+</resources>

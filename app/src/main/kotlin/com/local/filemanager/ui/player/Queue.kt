@@ -1,0 +1,147 @@
+package com.local.filemanager.ui.player
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
+import androidx.compose.material.icons.rounded.Equalizer
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.RemoveCircleOutline
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.playback.AudioPlayback
+import com.local.filemanager.playback.AudioPlaybackState
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun Queue(state: AudioPlaybackState) {
+  val tracks = state.queue
+  var open by rememberSaveable(state.hasTrack) { mutableStateOf(false) }
+  val label = stringResource(R.string.queue_title)
+  IconButton(enabled = tracks.isNotEmpty(), onClick = { open = true }) {
+    Icon(Icons.AutoMirrored.Rounded.QueueMusic, label)
+  }
+  if (!open || tracks.isEmpty()) return
+  ModalBottomSheet(onDismissRequest = { open = false }) {
+    Text(label, Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleLarge)
+    if (state.shuffle) {
+      Text(
+        stringResource(R.string.queue_shuffle),
+        Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+        style = MaterialTheme.typography.bodyMedium,
+      )
+    }
+    LazyColumn(
+      state = rememberLazyListState(state.currentIndex.coerceIn(tracks.indices)),
+      modifier = Modifier.padding(12.dp),
+      verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+      itemsIndexed(tracks, key = { _, track -> track.mediaId }) { index, track ->
+        val current = index == state.currentIndex
+        val title = track.mediaMetadata.title?.toString() ?: stringResource(R.string.player_unknown_title)
+        val colors = MaterialTheme.colorScheme
+        Surface(
+          modifier = Modifier.animateItem(),
+          shape = RoundedCornerShape(18.dp),
+          color = if (current) colors.primaryContainer else colors.surface,
+        ) {
+          Row(
+            Modifier
+              .fillMaxWidth()
+              .selectable(selected = current) { AudioPlayback.play(index) }
+              .heightIn(min = 60.dp)
+              .padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Box(Modifier.width(40.dp), contentAlignment = Alignment.Center) {
+              if (current) {
+                Icon(Icons.Rounded.Equalizer, stringResource(R.string.player_now_playing))
+              } else {
+                Text((index + 1).toString(), style = MaterialTheme.typography.labelLarge)
+              }
+            }
+            Column(Modifier.weight(1f).padding(horizontal = 6.dp, vertical = 8.dp)) {
+              Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+              track.mediaMetadata.artist?.let {
+                Text(it.toString(), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+              }
+            }
+            Options(title, index, tracks.lastIndex)
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun Options(title: String, index: Int, last: Int) {
+  var open by remember { mutableStateOf(false) }
+  Box {
+    IconButton(onClick = { open = true }) {
+      Icon(Icons.Rounded.MoreVert, stringResource(R.string.queue_options, title))
+    }
+    DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+      if (index > 0) {
+        DropdownMenuItem(
+          text = { Text(stringResource(R.string.queue_up)) },
+          leadingIcon = { Icon(Icons.Rounded.KeyboardArrowUp, null) },
+          onClick = {
+            open = false
+            AudioPlayback.move(index, index - 1)
+          },
+        )
+      }
+      if (index < last) {
+        DropdownMenuItem(
+          text = { Text(stringResource(R.string.queue_down)) },
+          leadingIcon = { Icon(Icons.Rounded.KeyboardArrowDown, null) },
+          onClick = {
+            open = false
+            AudioPlayback.move(index, index + 1)
+          },
+        )
+      }
+      DropdownMenuItem(
+        text = { Text(stringResource(R.string.queue_remove)) },
+        leadingIcon = { Icon(Icons.Rounded.RemoveCircleOutline, null) },
+        onClick = {
+          open = false
+          AudioPlayback.remove(index)
+        },
+      )
+    }
+  }
+}

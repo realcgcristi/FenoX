@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,8 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -53,7 +52,7 @@ fun AudioCoverArt(
   Box(
     modifier = modifier
       .clip(RoundedCornerShape(cornerRadius))
-      .background(Brush.linearGradient(listOf(Color(0xFF2F6F7E), Color(0xFF17363F)))),
+      .background(MaterialTheme.colorScheme.surfaceContainer),
     contentAlignment = Alignment.Center,
   ) {
     val bmp = bitmap
@@ -69,7 +68,7 @@ fun AudioCoverArt(
         val glyphSize = minOf(maxWidth, maxHeight) * glyphFraction
         NoteGlyph(
           modifier = Modifier.size(glyphSize),
-          tint = Color.White.copy(alpha = 0.88f),
+          tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
       }
     }
