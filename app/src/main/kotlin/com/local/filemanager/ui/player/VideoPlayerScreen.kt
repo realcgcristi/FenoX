@@ -12,7 +12,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
@@ -32,7 +31,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -51,14 +54,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -69,7 +73,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.formatDuration
 import com.local.filemanager.ui.icons.BackArrowGlyph
-import com.local.filemanager.ui.theme.FmTeal
+import com.local.filemanager.ui.icons.label
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -116,10 +120,15 @@ fun VideoPlayerScreen(
     interaction++
   }
 
-  // Auto-hide the HUD while playing.
-  LaunchedEffect(hudVisible, interaction, state.isPlaying, scrubbing) {
+  val timeout = LocalAccessibilityManager.current?.calculateRecommendedTimeoutMillis(
+    originalTimeoutMillis = 3500L,
+    containsIcons = true,
+    containsText = true,
+    containsControls = true,
+  ) ?: 3500L
+  LaunchedEffect(hudVisible, interaction, state.isPlaying, scrubbing, timeout) {
     if (hudVisible && state.isPlaying && !scrubbing) {
-      delay(3500L)
+      delay(timeout)
       hudVisible = false
     }
   }
@@ -196,6 +205,13 @@ fun VideoPlayerScreen(
     Box(
       modifier = Modifier
         .fillMaxSize()
+        .label(R.string.player_video_title)
+        .semantics {
+          onClick {
+            hudVisible = !hudVisible
+            true
+          }
+        }
         .pointerInput(Unit) {
           detectTapGestures(
             onTap = {
@@ -241,7 +257,7 @@ fun VideoPlayerScreen(
     )
 
     // Buffering indicator.
-    if (state.isBuffering && !state.error) {
+    if (state.isBuffering && !state.error && !hudVisible) {
       CircularProgressIndicator(
         color = Color.White,
         strokeWidth = 3.dp,
@@ -261,14 +277,13 @@ fun VideoPlayerScreen(
         Box(
           modifier = Modifier
             .clip(RoundedCornerShape(28.dp))
-            .background(Color(0x99000000))
+            .background(Color.Black.copy(alpha = 0.72f))
             .padding(horizontal = 22.dp, vertical = 12.dp),
         ) {
           Text(
             text = hint.text,
             color = Color.White,
-            fontSize = 21.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.titleLarge,
           )
         }
       }
@@ -290,8 +305,7 @@ fun VideoPlayerScreen(
         Text(
           text = stringResource(R.string.player_video_error),
           color = Color.White,
-          fontSize = 18.sp,
-          fontWeight = FontWeight.SemiBold,
+          style = MaterialTheme.typography.titleLarge,
           textAlign = TextAlign.Center,
         )
         state.errorDetail?.let { detail ->
@@ -299,8 +313,7 @@ fun VideoPlayerScreen(
           Text(
             text = detail,
             color = Color.White.copy(alpha = 0.65f),
-            fontSize = 12.sp,
-            lineHeight = 16.sp,
+            style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             maxLines = 4,
             overflow = TextOverflow.Ellipsis,
@@ -323,14 +336,14 @@ fun VideoPlayerScreen(
             .align(Alignment.TopCenter)
             .fillMaxWidth()
             .height(104.dp)
-            .background(Brush.verticalGradient(listOf(Color(0xB3000000), Color.Transparent))),
+            .background(Brush.verticalGradient(0.55f to Color.Black.copy(alpha = 0.76f), 1f to Color.Transparent)),
         )
         Box(
           modifier = Modifier
             .align(Alignment.BottomCenter)
             .fillMaxWidth()
             .height(140.dp)
-            .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xB3000000)))),
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Black.copy(alpha = 0.76f))),
         )
 
         // Top bar: back, title, rotate.
@@ -342,21 +355,21 @@ fun VideoPlayerScreen(
             .padding(horizontal = 6.dp, vertical = 4.dp),
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          IconButton(onClick = { touch(); onBack() }) {
-            BackArrowGlyph()
+          IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) {
+            BackArrowGlyph(tint = Color.White)
           }
           Text(
             text = viewModel.title ?: stringResource(R.string.player_video_title),
             color = Color.White,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Medium,
+            style = MaterialTheme.typography.titleMedium,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            overflow = TextOverflow.MiddleEllipsis,
             modifier = Modifier
               .weight(1f)
               .padding(horizontal = 4.dp),
           )
           IconButton(
+            modifier = Modifier.label(R.string.player_rotate),
             onClick = {
               touch()
               // Force the orientation explicitly so the button also works when
@@ -372,25 +385,33 @@ fun VideoPlayerScreen(
           }
         }
 
-        // Center play / pause / replay button.
         if (!state.error) {
-          Box(modifier = Modifier.align(Alignment.Center), contentAlignment = Alignment.Center) {
-            Box(
-              modifier = Modifier
-                .size(68.dp)
-                .clip(CircleShape)
-                .background(Color(0x66000000))
-                .clickable {
-                  touch()
-                  if (state.hasEnded) viewModel.replay() else viewModel.togglePlayPause()
-                },
-              contentAlignment = Alignment.Center,
-            ) {
-              when {
-                state.hasEnded -> ReplayGlyph(modifier = Modifier.size(36.dp))
-                state.isPlaying -> PauseGlyph(modifier = Modifier.size(36.dp))
-                else -> PlayGlyph(modifier = Modifier.size(36.dp))
-              }
+          val action = when {
+            state.hasEnded -> R.string.player_replay
+            state.isPlaying -> R.string.player_pause
+            else -> R.string.player_play
+          }
+          FilledIconButton(
+            onClick = {
+              touch()
+              if (state.hasEnded) viewModel.replay() else viewModel.togglePlayPause()
+            },
+            modifier = Modifier.align(Alignment.Center).size(72.dp).label(action),
+            colors = IconButtonDefaults.filledIconButtonColors(
+              containerColor = Color.Black.copy(alpha = 0.72f),
+              contentColor = Color.White,
+            ),
+            shapes = IconButtonDefaults.shapes(
+              shape = if (state.isPlaying) RoundedCornerShape(22.dp) else CircleShape,
+              pressedShape = RoundedCornerShape(16.dp),
+            ),
+          ) {
+            val icon = Modifier.size(36.dp)
+            when {
+              state.isBuffering -> CircularProgressIndicator(modifier = icon, color = Color.White, strokeWidth = 3.dp)
+              state.hasEnded -> ReplayGlyph(icon)
+              state.isPlaying -> PauseGlyph(icon)
+              else -> PlayGlyph(icon)
             }
           }
         }
@@ -411,9 +432,9 @@ fun VideoPlayerScreen(
             Text(
               text = formatDuration(position),
               color = Color.White,
-              fontSize = 12.sp,
+              style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
               maxLines = 1,
-              modifier = Modifier.width(52.dp),
+              modifier = Modifier.padding(horizontal = 4.dp),
             )
             Slider(
               value = scrubFraction ?: progress,
@@ -436,15 +457,16 @@ fun VideoPlayerScreen(
                 activeTrackColor = Color.White,
                 inactiveTrackColor = Color.White.copy(alpha = 0.28f),
               ),
-              modifier = Modifier.weight(1f),
+              modifier = Modifier.weight(1f).label(R.string.player_seek),
+              enabled = duration > 0L,
             )
             Text(
               text = if (duration > 0L) formatDuration(duration) else "--:--",
               color = Color.White,
-              fontSize = 12.sp,
+              style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
               maxLines = 1,
               textAlign = TextAlign.End,
-              modifier = Modifier.width(52.dp),
+              modifier = Modifier.padding(horizontal = 4.dp),
             )
           }
         }
@@ -459,8 +481,8 @@ private fun DragHintOverlay(hint: DragHint, modifier: Modifier = Modifier) {
   val label = if (isBrightness) stringResource(R.string.player_brightness) else stringResource(R.string.player_volume)
   Column(
     modifier = modifier
-      .clip(RoundedCornerShape(14.dp))
-      .background(Color(0xB3000000))
+      .clip(RoundedCornerShape(24.dp))
+      .background(Color.Black.copy(alpha = 0.76f))
       .padding(horizontal = 20.dp, vertical = 14.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
@@ -470,26 +492,17 @@ private fun DragHintOverlay(hint: DragHint, modifier: Modifier = Modifier) {
       VolumeGlyph(muted = hint.value <= 0.001f, modifier = Modifier.size(30.dp))
     }
     Spacer(Modifier.height(9.dp))
-    Box(
-      modifier = Modifier
-        .width(130.dp)
-        .height(4.dp)
-        .clip(RoundedCornerShape(2.dp))
-        .background(Color(0x55FFFFFF)),
-    ) {
-      Box(
-        modifier = Modifier
-          .fillMaxWidth(hint.value.coerceIn(0f, 1f))
-          .fillMaxHeight()
-          .clip(RoundedCornerShape(2.dp))
-          .background(FmTeal),
-      )
-    }
+    LinearProgressIndicator(
+      progress = { hint.value },
+      modifier = Modifier.width(132.dp).height(8.dp),
+      color = Color.White,
+      trackColor = Color.White.copy(alpha = 0.3f),
+    )
     Spacer(Modifier.height(7.dp))
     Text(
       text = "$label  ${(hint.value * 100f).roundToInt()}%",
       color = Color.White,
-      fontSize = 13.sp,
+      style = MaterialTheme.typography.labelLarge,
       maxLines = 1,
     )
   }

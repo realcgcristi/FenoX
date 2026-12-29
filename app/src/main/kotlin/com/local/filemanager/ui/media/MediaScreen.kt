@@ -3,7 +3,6 @@ package com.local.filemanager.ui.media
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
@@ -15,24 +14,29 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -43,32 +47,35 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
-import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.MediaBucket
 import com.local.filemanager.data.MediaItem
 import com.local.filemanager.data.MediaKind
@@ -79,7 +86,6 @@ import com.local.filemanager.playback.AudioTrack
 import com.local.filemanager.playback.toAudioTrack
 import com.local.filemanager.ui.browser.SortOption
 import com.local.filemanager.ui.icons.BackArrowGlyph
-import com.local.filemanager.ui.icons.CategoryGlyph
 import com.local.filemanager.ui.icons.CheckGlyph
 import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.icons.CloseGlyph
@@ -90,18 +96,16 @@ import com.local.filemanager.ui.icons.MediaKindGlyph
 import com.local.filemanager.ui.icons.MoreGlyph
 import com.local.filemanager.ui.icons.SearchGlyph
 import com.local.filemanager.ui.icons.SortGlyph
+import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.FmAppBarContent
 import com.local.filemanager.ui.theme.FmMediaBg
 import com.local.filemanager.ui.theme.FmMediaBar
-import com.local.filemanager.ui.theme.FmMediaCrumb
-import com.local.filemanager.ui.theme.FmMediaCrumbText
 import com.local.filemanager.ui.theme.FmMediaDivider
 import com.local.filemanager.ui.theme.FmMediaLabel
 import com.local.filemanager.ui.theme.FmMediaSubLabel
 import com.local.filemanager.ui.theme.FmSearchHint
-import com.local.filemanager.ui.theme.FmTeal
-import com.local.filemanager.ui.theme.FmTextSecondary
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 @Composable
@@ -118,6 +122,8 @@ fun MediaScreen(
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val context = LocalContext.current
   val snackbarHostState = remember { SnackbarHostState() }
+  val scope = rememberCoroutineScope()
+  val openFailed = stringResource(R.string.media_open_failed)
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onResume() }
 
@@ -139,7 +145,9 @@ fun MediaScreen(
     onGridColumnsChange = onGridColumnsChange,
     onOpenItem = { item ->
       when (state.kind) {
-        MediaKind.Image -> openMedia(context, item, state.kind, snackbarHostState)
+        MediaKind.Image -> if (!openMedia(context, item)) {
+          scope.launch { snackbarHostState.showSnackbar(openFailed) }
+        }
         MediaKind.Video -> onPlayVideo(item.uri, item.name)
         MediaKind.Audio -> {
           // Queue = the items as currently displayed (sorted / filtered).
@@ -152,29 +160,14 @@ fun MediaScreen(
   )
 }
 
-private fun openMedia(
-  context: Context,
-  item: MediaItem,
-  kind: MediaKind,
-  snackbarHostState: SnackbarHostState,
-) {
-  val mime = item.mimeType ?: when (kind) {
-    MediaKind.Image -> "image/*"
-    MediaKind.Audio -> "audio/*"
-    MediaKind.Video -> "video/*"
-  }
+private fun openMedia(context: Context, item: MediaItem): Boolean {
   val intent = Intent(Intent.ACTION_VIEW).apply {
-    setDataAndType(Uri.parse(item.uri), mime)
+    setDataAndType(Uri.parse(item.uri), item.mimeType ?: "image/*")
     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
   }
-  try {
-    context.startActivity(intent)
-  } catch (_: Exception) {
-    Toast.makeText(context, R.string.media_open_failed, Toast.LENGTH_SHORT).show()
-  }
+  return runCatching { context.startActivity(intent) }.isSuccess
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MediaContent(
   state: MediaUiState,
@@ -195,7 +188,21 @@ internal fun MediaContent(
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
 
+  val folders = rememberLazyGridState()
+  val files = key(state.selectedBucket?.id) { rememberLazyGridState() }
   val inBucket = state.selectedBucket != null
+  val sort = if (inBucket && state.sort in listOf(SortOption.CountMost, SortOption.CountLeast)) {
+    SortOption.DateNewest
+  } else {
+    state.sort
+  }
+
+  fun closeSearch() {
+    onQueryChange("")
+    searchActive = false
+  }
+
+  BackHandler(enabled = searchActive) { closeSearch() }
   // The grid column setting is offered on the Videos and Audio categories only.
   val supportsGridSetting = state.kind == MediaKind.Video || state.kind == MediaKind.Audio
   val columns = if (supportsGridSetting) {
@@ -223,20 +230,22 @@ internal fun MediaContent(
         TopAppBar(
           title = {
             if (searchActive) {
+              val focus = remember { FocusRequester() }
+              LaunchedEffect(Unit) { focus.requestFocus() }
               BasicTextField(
                 value = state.query,
                 onValueChange = onQueryChange,
                 singleLine = true,
-                textStyle = TextStyle(color = FmAppBarContent, fontSize = 17.sp),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = FmAppBarContent),
                 cursorBrush = SolidColor(FmAppBarContent),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus).label(R.string.search),
                 decorationBox = { innerTextField ->
                   Box {
                     if (state.query.isEmpty()) {
                       Text(
                         text = stringResource(R.string.media_search_hint),
                         color = FmSearchHint,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.bodyLarge,
                       )
                     }
                     innerTextField()
@@ -246,39 +255,33 @@ internal fun MediaContent(
             } else {
               Text(
                 text = stringResource(mediaTitleRes(state.kind)),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Medium,
+                style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
             }
           },
           navigationIcon = {
-            IconButton(onClick = onBack) { BackArrowGlyph() }
+            IconButton(
+              onClick = { if (searchActive) closeSearch() else onBack() },
+              modifier = Modifier.label(R.string.navigate_up),
+            ) { BackArrowGlyph() }
           },
           actions = {
             if (searchActive) {
-              IconButton(
-                onClick = {
-                  onQueryChange("")
-                  searchActive = false
-                },
-              ) {
+              IconButton(onClick = { closeSearch() }, modifier = Modifier.label(R.string.clear_search)) {
                 CloseGlyph(tint = FmAppBarContent)
               }
             } else {
-              IconButton(onClick = { searchActive = true }) { SearchGlyph() }
+              IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) { SearchGlyph() }
               Box {
-                IconButton(onClick = { sortExpanded = true }) { SortGlyph() }
+                IconButton(onClick = { sortExpanded = true }, modifier = Modifier.label(R.string.sort)) { SortGlyph() }
                 DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
                   sortOptions.forEach { option ->
                     DropdownMenuItem(
-                      text = {
-                        Text(
-                          text = stringResource(sortLabelRes(option)),
-                          fontWeight = if (option == state.sort) FontWeight.SemiBold else FontWeight.Normal,
-                        )
-                      },
+                      text = { Text(stringResource(sortLabelRes(option))) },
+                      modifier = Modifier.semantics { selected = option == sort },
+                      trailingIcon = { if (option == sort) CheckGlyph() },
                       onClick = {
                         sortExpanded = false
                         onSortChange(option)
@@ -288,15 +291,13 @@ internal fun MediaContent(
                 }
               }
               Box {
-                IconButton(onClick = { moreExpanded = true }) { MoreGlyph() }
+                IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) { MoreGlyph() }
                 DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
                   if (supportsGridSetting) {
                     Text(
                       text = stringResource(R.string.media_grid_section),
-                      fontSize = 12.sp,
-                      fontWeight = FontWeight.Bold,
-                      letterSpacing = 0.8.sp,
-                      color = FmTextSecondary,
+                      style = MaterialTheme.typography.labelLarge,
+                      color = FmMediaSubLabel,
                       modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     )
                     for (option in SettingsStore.MIN_GRID_COLUMNS..SettingsStore.MAX_GRID_COLUMNS) {
@@ -306,14 +307,10 @@ internal fun MediaContent(
                           Text(
                             text = stringResource(R.string.media_grid_columns, option),
                             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                            color = if (selected) FmTeal else Color.Unspecified,
                           )
                         },
-                        trailingIcon = {
-                          if (selected) {
-                            CheckGlyph(modifier = Modifier.size(18.dp), tint = FmTeal)
-                          }
-                        },
+                        modifier = Modifier.semantics { this.selected = selected },
+                        trailingIcon = { if (selected) CheckGlyph() },
                         onClick = {
                           onGridColumnsChange(option)
                           moreExpanded = false
@@ -343,81 +340,40 @@ internal fun MediaContent(
             actionIconContentColor = FmAppBarContent,
           ),
         )
-        MediaBreadcrumbBar(
-          kind = state.kind,
-          bucketName = state.selectedBucket?.name,
-          onNavigateHome = onNavigateHome,
-          onCloseBucket = onCloseBucket,
-        )
+        if (state.selectedBucket != null && !searchActive) {
+          Breadcrumb(state.kind, state.selectedBucket.name, onNavigateHome, onCloseBucket)
+        }
+        if (state.loading) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
       }
     },
   ) { innerPadding ->
     Box(
-      modifier = Modifier
-        .fillMaxSize()
-        .padding(innerPadding)
-        .background(FmMediaBg),
+      modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding).imePadding(),
+      contentAlignment = Alignment.TopCenter,
     ) {
+      val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
       when {
         !state.hasAccess -> CenteredMessage(stringResource(R.string.permission_denied))
-        state.loading && state.buckets.isEmpty() && state.selectedBucket == null -> Box(
-          modifier = Modifier.fillMaxSize(),
-          contentAlignment = Alignment.Center,
+        empty && state.loading -> CenteredMessage(stringResource(R.string.loading))
+        empty && state.query.isNotBlank() -> CenteredMessage(stringResource(R.string.no_search_results, state.query))
+        empty -> CenteredMessage(stringResource(if (inBucket) R.string.media_empty_bucket else emptyRes(state.kind)))
+        else -> LazyVerticalGrid(
+          columns = if (supportsGridSetting) GridCells.Fixed(columns) else GridCells.Adaptive(96.dp),
+          state = if (inBucket) files else folders,
+          modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
+          contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-          CircularProgressIndicator(color = FmTeal, strokeWidth = 3.dp)
-        }
-        !inBucket -> {
-          if (state.buckets.isEmpty()) {
-            CenteredMessage(
-              if (state.query.isNotBlank()) {
-                stringResource(R.string.no_search_results, state.query)
-              } else {
-                stringResource(emptyRes(state.kind))
-              }
-            )
-          } else {
-            LazyVerticalGrid(
-              columns = GridCells.Fixed(columns),
-              modifier = Modifier.fillMaxSize(),
-              contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-              horizontalArrangement = Arrangement.spacedBy(3.dp),
-              verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-              items(state.buckets, key = { it.id }) { bucket ->
-                BucketCell(
-                  bucket = bucket,
-                  kind = state.kind,
-                  sizePx = thumbnailSizePx,
-                  onClick = { onOpenBucket(bucket.id) },
-                )
-              }
+          if (inBucket) {
+            items(state.items, key = { it.id }) { item ->
+              MediaCell(item, state.kind, thumbnailSizePx) { onOpenItem(item) }
             }
-          }
-        }
-        else -> {
-          if (state.items.isEmpty()) {
-            CenteredMessage(
-              if (state.query.isNotBlank()) {
-                stringResource(R.string.no_search_results, state.query)
-              } else {
-                stringResource(R.string.media_empty_bucket)
-              }
-            )
           } else {
-            LazyVerticalGrid(
-              columns = GridCells.Fixed(columns),
-              modifier = Modifier.fillMaxSize(),
-              contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-              horizontalArrangement = Arrangement.spacedBy(3.dp),
-              verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-              items(state.items, key = { it.id }) { item ->
-                MediaItemCell(
-                  item = item,
-                  kind = state.kind,
-                  sizePx = thumbnailSizePx,
-                  onClick = { onOpenItem(item) },
-                )
+            items(state.buckets, key = { it.id }) { bucket ->
+              MediaCell(bucket.cover, state.kind, thumbnailSizePx, bucket) {
+                if (searchActive) closeSearch()
+                onOpenBucket(bucket.id)
               }
             }
           }
@@ -428,149 +384,79 @@ internal fun MediaContent(
 }
 
 @Composable
-private fun MediaBreadcrumbBar(
+private fun Breadcrumb(kind: MediaKind, name: String, onHome: () -> Unit, onClose: () -> Unit) {
+  val scroll = rememberScrollState()
+  LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
+  Row(
+    modifier = Modifier.fillMaxWidth().horizontalScroll(scroll).padding(horizontal = 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    IconButton(onClick = onHome, modifier = Modifier.label(R.string.home)) { HomeBreadcrumbIcon() }
+    ChevronRightGlyph(tint = FmMediaSubLabel)
+    Surface(onClick = onClose, shape = RoundedCornerShape(24.dp), color = Color.Transparent) {
+      Text(
+        stringResource(mediaTitleRes(kind)),
+        Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
+        style = MaterialTheme.typography.labelLarge,
+      )
+    }
+    ChevronRightGlyph(tint = FmMediaSubLabel)
+    Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+      Text(name, Modifier.padding(horizontal = 12.dp, vertical = 14.dp), style = MaterialTheme.typography.labelLarge)
+    }
+  }
+}
+
+@Composable
+private fun MediaCell(
+  item: MediaItem,
   kind: MediaKind,
-  bucketName: String?,
-  onNavigateHome: () -> Unit,
-  onCloseBucket: () -> Unit,
+  sizePx: Int,
+  bucket: MediaBucket? = null,
+  onClick: () -> Unit,
 ) {
-  Surface(color = FmMediaCrumb) {
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .height(48.dp)
-        .padding(horizontal = 10.dp),
-      verticalAlignment = Alignment.CenterVertically,
+  Column(
+    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick),
+  ) {
+    Box(
+      Modifier.fillMaxWidth().aspectRatio(if (kind == MediaKind.Video) 1.4f else 1f)
+        .clip(RoundedCornerShape(if (bucket != null) 18.dp else 12.dp)),
     ) {
-      IconButton(onClick = onNavigateHome, modifier = Modifier.size(38.dp)) {
-        HomeBreadcrumbIcon(modifier = Modifier.size(28.dp))
-      }
-      ChevronRightGlyph(modifier = Modifier.size(14.dp), tint = FmMediaSubLabel)
-      Spacer(Modifier.width(6.dp))
-      if (bucketName == null) {
-        Box(modifier = Modifier.size(34.dp), contentAlignment = Alignment.Center) {
-          MediaKindGlyph(kind = kind, modifier = Modifier.size(23.dp))
-        }
-      } else {
-        Box(
-          modifier = Modifier
-            .size(34.dp)
-            .clip(RoundedCornerShape(4.dp))
-            .clickable(onClick = onCloseBucket),
-          contentAlignment = Alignment.Center,
-        ) {
-          MediaKindGlyph(kind = kind, modifier = Modifier.size(22.dp))
-        }
-        ChevronRightGlyph(modifier = Modifier.size(14.dp), tint = FmMediaSubLabel)
-        Spacer(Modifier.width(2.dp))
+      MediaThumbnail(item, kind, sizePx, Modifier.fillMaxSize())
+      if (bucket != null) {
+        MediaBadgeGlyph(
+          badge = badgeFor(bucket.name),
+          modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp).size(24.dp),
+        )
+      } else if (item.durationMs > 0) {
         Text(
-          text = bucketName,
-          color = FmMediaCrumbText,
-          fontSize = 14.sp,
+          text = formatDuration(item.durationMs),
+          color = Color.White,
+          style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
           maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-          modifier = Modifier
-            .weight(1f)
-            .padding(horizontal = 4.dp),
+          modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp)
+            .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(10.dp))
+            .padding(horizontal = 6.dp, vertical = 2.dp),
         )
       }
     }
-  }
-  HorizontalDivider(color = FmMediaDivider, thickness = 1.dp)
-}
-
-@Composable
-private fun BucketCell(bucket: MediaBucket, kind: MediaKind, sizePx: Int, onClick: () -> Unit) {
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .clickable(onClick = onClick)
-      .padding(bottom = 8.dp),
-  ) {
-    Box(
-      modifier = Modifier
-        .fillMaxWidth()
-        .aspectRatio(1f)
-        .clip(RoundedCornerShape(2.dp)),
-    ) {
-      MediaThumbnail(
-        item = bucket.cover,
-        kind = kind,
-        seed = bucket.id,
-        sizePx = sizePx,
-        modifier = Modifier.fillMaxSize(),
-      )
-      MediaBadgeGlyph(
-        badge = badgeFor(kind, bucket.name),
-        modifier = Modifier
-          .align(Alignment.BottomEnd)
-          .padding(5.dp)
-          .size(23.dp),
-      )
-    }
-    Spacer(Modifier.height(4.dp))
+    Spacer(Modifier.height(6.dp))
     Text(
-      text = stringResource(R.string.media_bucket_title, bucket.name, bucket.count),
+      text = bucket?.name ?: item.name,
       color = FmMediaLabel,
-      fontSize = 13.5.sp,
-      lineHeight = 17.sp,
+      style = MaterialTheme.typography.titleSmall,
       maxLines = 1,
-      overflow = TextOverflow.Ellipsis,
+      overflow = TextOverflow.MiddleEllipsis,
       modifier = Modifier.padding(horizontal = 4.dp),
     )
-  }
-}
-
-@Composable
-private fun MediaItemCell(item: MediaItem, kind: MediaKind, sizePx: Int, onClick: () -> Unit) {
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .clickable(onClick = onClick)
-      .padding(bottom = 8.dp),
-  ) {
-    Box(
-      modifier = Modifier
-        .fillMaxWidth()
-        .aspectRatio(1f)
-        .clip(RoundedCornerShape(2.dp)),
-    ) {
-      MediaThumbnail(
-        item = item,
-        kind = kind,
-        seed = item.bucketId,
-        sizePx = sizePx,
-        modifier = Modifier.fillMaxSize(),
+    if (bucket != null) {
+      Text(
+        text = pluralStringResource(R.plurals.items_count, bucket.count, bucket.count),
+        color = FmMediaSubLabel,
+        style = MaterialTheme.typography.bodySmall,
+        modifier = Modifier.padding(horizontal = 4.dp),
       )
-      if ((kind == MediaKind.Video || kind == MediaKind.Audio) && item.durationMs > 0L) {
-        Box(
-          modifier = Modifier
-            .align(Alignment.BottomEnd)
-            .padding(4.dp)
-            .clip(RoundedCornerShape(2.dp))
-            .background(Color(0xB3000000))
-            .padding(horizontal = 4.dp, vertical = 1.dp),
-        ) {
-          Text(
-            text = formatDuration(item.durationMs),
-            color = Color.White,
-            fontSize = 10.5.sp,
-            fontWeight = FontWeight.Medium,
-            maxLines = 1,
-          )
-        }
-      }
     }
-    Spacer(Modifier.height(4.dp))
-    Text(
-      text = item.name,
-      color = FmMediaLabel,
-      fontSize = 13.5.sp,
-      lineHeight = 17.sp,
-      maxLines = 1,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.padding(horizontal = 4.dp),
-    )
   }
 }
 
@@ -578,7 +464,6 @@ private fun MediaItemCell(item: MediaItem, kind: MediaKind, sizePx: Int, onClick
 private fun MediaThumbnail(
   item: MediaItem,
   kind: MediaKind,
-  seed: String,
   sizePx: Int,
   modifier: Modifier = Modifier,
 ) {
@@ -597,7 +482,7 @@ private fun MediaThumbnail(
   }
 
   Box(
-    modifier = modifier.background(placeholderBrush(kind, seed)),
+    modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest),
     contentAlignment = Alignment.Center,
   ) {
     val bmp: ImageBitmap? = bitmap
@@ -609,16 +494,7 @@ private fun MediaThumbnail(
         modifier = Modifier.fillMaxSize(),
       )
     } else {
-      Box(modifier = Modifier.size(44.dp)) {
-        CategoryGlyph(
-          category = when (kind) {
-            MediaKind.Image -> AnalysisCategory.Images
-            MediaKind.Audio -> AnalysisCategory.Audio
-            MediaKind.Video -> AnalysisCategory.Videos
-          },
-          modifier = Modifier.fillMaxSize(),
-        )
-      }
+      MediaKindGlyph(kind = kind, modifier = Modifier.size(36.dp))
     }
   }
 }
@@ -631,32 +507,11 @@ private fun CenteredMessage(text: String) {
       .padding(24.dp),
     contentAlignment = Alignment.Center,
   ) {
-    Text(text = text, fontSize = 15.sp, color = FmMediaSubLabel)
+    Text(text = text, style = MaterialTheme.typography.bodyLarge, color = FmMediaSubLabel)
   }
 }
 
-private fun placeholderBrush(kind: MediaKind, seed: String): Brush {
-  val palettes = when (kind) {
-    MediaKind.Audio -> listOf(
-      listOf(Color(0xFF2F6F7E), Color(0xFF17363F)),
-      listOf(Color(0xFF5B4B8A), Color(0xFF2B2347)),
-      listOf(Color(0xFF7A5A34), Color(0xFF3B2A17)),
-      listOf(Color(0xFF3E7A55), Color(0xFF1C3A29)),
-      listOf(Color(0xFF7A3E5E), Color(0xFF3B1C2D)),
-    )
-    else -> listOf(
-      listOf(Color(0xFF3C4A63), Color(0xFF1D2533)),
-      listOf(Color(0xFF3A5550), Color(0xFF1A2A27)),
-      listOf(Color(0xFF5A4733), Color(0xFF2C2218)),
-      listOf(Color(0xFF4A3A60), Color(0xFF221A2E)),
-      listOf(Color(0xFF2F4B5F), Color(0xFF152430)),
-    )
-  }
-  val index = (seed.hashCode() and 0x7FFFFFFF) % palettes.size
-  return Brush.linearGradient(palettes[index])
-}
-
-private fun badgeFor(kind: MediaKind, bucketName: String): MediaBadge {
+private fun badgeFor(bucketName: String): MediaBadge {
   val n = bucketName.lowercase(Locale.ROOT)
   return when {
     n.contains("whatsapp") || n.contains("telegram") || n.contains("messenger") || n.contains("chat") -> MediaBadge.Chat

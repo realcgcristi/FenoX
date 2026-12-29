@@ -120,15 +120,14 @@ internal fun AudioPlayerContent(
           Modifier.widthIn(max = 480.dp).fillMaxSize(),
           horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-          Box(
+          BoxWithConstraints(
             modifier = Modifier.weight(1f).padding(vertical = 12.dp),
             contentAlignment = Alignment.Center,
           ) {
-            AudioCoverArt(
-              artworkUri = state.artworkUri,
-              cornerRadius = 32.dp,
-              modifier = Modifier.aspectRatio(1f),
-            )
+            val side = minOf(maxWidth, maxHeight)
+            if (side > 0.dp) {
+              AudioCoverArt(state.artworkUri, Modifier.size(side), cornerRadius = 32.dp)
+            }
           }
           Box(Modifier.verticalScroll(rememberScrollState())) { controls() }
         }

@@ -1,34 +1,38 @@
 package com.local.filemanager.ui.analysis
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -39,17 +43,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -64,18 +65,9 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.CategoryGlyph
 import com.local.filemanager.ui.icons.FileRowIcon
-import com.local.filemanager.ui.icons.MoreGlyph
+import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.FileManagerTheme
-import com.local.filemanager.ui.theme.FmAppBar
-import com.local.filemanager.ui.theme.FmAppBarContent
-import com.local.filemanager.ui.theme.FmBarTrack
-import com.local.filemanager.ui.theme.FmCardBg
-import com.local.filemanager.ui.theme.FmScreenBg
-import com.local.filemanager.ui.theme.FmTeal
-import com.local.filemanager.ui.theme.FmTextPrimary
-import com.local.filemanager.ui.theme.FmTextSecondary
-import com.local.filemanager.ui.theme.FmTileBorder
 
 @Composable
 fun AnalysisScreen(
@@ -84,14 +76,14 @@ fun AnalysisScreen(
   modifier: Modifier = Modifier,
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
-  val context = LocalContext.current
+  val resources = LocalResources.current
   val snackbarHostState = remember { SnackbarHostState() }
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onResume() }
 
-  LaunchedEffect(Unit) {
+  LaunchedEffect(resources, viewModel) {
     viewModel.clearedEvents.collect { freed ->
-      snackbarHostState.showSnackbar(context.getString(R.string.analysis_cleared, formatSize(freed)))
+      snackbarHostState.showSnackbar(resources.getString(R.string.analysis_cleared, formatSize(freed)))
     }
   }
 
@@ -105,7 +97,6 @@ fun AnalysisScreen(
   )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AnalysisContent(
   state: AnalysisUiState,
@@ -115,222 +106,179 @@ internal fun AnalysisContent(
   onClearCache: (CacheEntry) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  var menuExpanded by remember { mutableStateOf(false) }
-
+  val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   Scaffold(
-    modifier = modifier,
-    containerColor = FmScreenBg,
+    modifier = modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
-      TopAppBar(
+      MediumFlexibleTopAppBar(
         title = {
-          Text(
-            text = stringResource(R.string.cat_storage_analysis),
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Medium,
-          )
+          Text(stringResource(R.string.cat_storage_analysis), maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
         navigationIcon = {
-          IconButton(onClick = onBack) { BackArrowGlyph() }
+          FilledTonalIconButton(onClick = onBack, modifier = Modifier.label(R.string.navigate_up)) { BackArrowGlyph() }
         },
         actions = {
-          IconButton(onClick = { menuExpanded = true }) { MoreGlyph() }
-          DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-            DropdownMenuItem(
-              text = { Text(stringResource(R.string.rescan)) },
-              onClick = {
-                menuExpanded = false
-                onRefresh()
-              },
-            )
+          FilledTonalIconButton(onClick = onRefresh, enabled = !state.loading && state.hasAccess) {
+            Icon(Icons.Rounded.Refresh, stringResource(R.string.rescan))
           }
         },
-        colors = TopAppBarDefaults.topAppBarColors(
-          containerColor = FmAppBar,
-          titleContentColor = FmAppBarContent,
-          navigationIconContentColor = FmAppBarContent,
-          actionIconContentColor = FmAppBarContent,
-        ),
+        scrollBehavior = behavior,
       )
     },
-  ) { innerPadding ->
-    val stats = state.stats
-    when {
-      state.loading && stats == null -> Box(
-        modifier = Modifier
-          .fillMaxSize()
-          .padding(innerPadding),
-        contentAlignment = Alignment.Center,
-      ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-          CircularProgressIndicator(color = FmTeal, strokeWidth = 3.dp)
-          Spacer(Modifier.height(14.dp))
-          Text(stringResource(R.string.analysis_scanning), fontSize = 14.sp, color = FmTextSecondary)
-        }
+  ) { padding ->
+    Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+      val stats = state.stats
+      when {
+        !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.align(Alignment.Center).padding(24.dp))
+        stats != null -> AnalysisBody(stats, onClearCache)
+        state.loading -> Text(stringResource(R.string.analysis_scanning), Modifier.align(Alignment.Center))
+        else -> Text(stringResource(R.string.analysis_failed), Modifier.align(Alignment.Center).padding(24.dp))
       }
-      !state.hasAccess -> CenteredMessage(stringResource(R.string.permission_denied), innerPadding)
-      stats == null -> CenteredMessage(stringResource(R.string.analysis_failed), innerPadding)
-      else -> AnalysisBody(stats = stats, innerPadding = innerPadding, onClearCache = onClearCache)
+      if (state.loading) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
     }
   }
 }
 
 @Composable
-private fun AnalysisBody(
-  stats: AnalysisStats,
-  innerPadding: PaddingValues,
-  onClearCache: (CacheEntry) -> Unit,
-) {
+private fun AnalysisBody(stats: AnalysisStats, onClearCache: (CacheEntry) -> Unit) {
   var moreCategories by rememberSaveable { mutableStateOf(false) }
   var moreLarge by rememberSaveable { mutableStateOf(false) }
   var moreCache by rememberSaveable { mutableStateOf(false) }
-
-  Column(
-    modifier = Modifier
-      .fillMaxSize()
-      .padding(innerPadding)
-      .verticalScroll(rememberScrollState())
-      .padding(horizontal = 8.dp, vertical = 8.dp),
-    verticalArrangement = Arrangement.spacedBy(8.dp),
-  ) {
-    SummaryCard(
-      stats = stats,
-      moreCategories = moreCategories,
-      onToggleMore = { moreCategories = !moreCategories },
-    )
-    LargeFilesCard(
-      files = stats.largeFiles,
-      totalBytes = stats.largeFilesTotal,
-      expanded = moreLarge,
-      onToggle = { moreLarge = !moreLarge },
-    )
-    CacheCard(
-      entries = stats.cacheEntries,
-      totalBytes = stats.cacheTotal,
-      expanded = moreCache,
-      onToggle = { moreCache = !moreCache },
-      onClearCache = onClearCache,
-    )
-    Spacer(Modifier.height(6.dp))
-  }
-}
-
-@Composable
-private fun SummaryCard(
-  stats: AnalysisStats,
-  moreCategories: Boolean,
-  onToggleMore: () -> Unit,
-) {
   val storage = stats.storage
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .cardStyle()
-      .padding(horizontal = 12.dp, vertical = 12.dp),
+  val categories = if (moreCategories) stats.categories + stats.extraCategories else stats.categories
+  val files = if (moreLarge) stats.largeFiles else stats.largeFiles.take(3)
+  val caches = if (moreCache) stats.cacheEntries else stats.cacheEntries.take(3)
+  val colors = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
+  val rows = ListItemDefaults.segmentedColors(containerColor = colors.surfaceContainer)
+  val sizeStyle = type.labelLarge.copy(fontFeatureSettings = "tnum")
+  LazyColumn(
+    modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
+    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+    verticalArrangement = Arrangement.spacedBy(2.dp),
   ) {
-    Row(verticalAlignment = Alignment.Bottom) {
-      Text(
-        text = stringResource(R.string.cat_internal_storage),
-        fontSize = 20.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = FmTextPrimary,
-      )
-      Spacer(Modifier.width(8.dp))
-      Text(
-        text = stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
-        fontSize = 14.sp,
-        color = FmTeal,
-        modifier = Modifier.padding(bottom = 2.dp),
-      )
-    }
-    Spacer(Modifier.height(10.dp))
-    Text(
-      text = "${storage.usedPercent}%",
-      fontSize = 23.sp,
-      fontWeight = FontWeight.Bold,
-      color = FmTextPrimary,
-      textAlign = TextAlign.Center,
-      modifier = Modifier.fillMaxWidth(),
-    )
-    Spacer(Modifier.height(8.dp))
-    UsageBar(fraction = storage.usedPercent / 100f)
-    Spacer(Modifier.height(8.dp))
-    CategoryGrid(stats.categories)
-    if (moreCategories && stats.extraCategories.isNotEmpty()) {
-      CategoryGrid(stats.extraCategories)
-    }
-    TextButton(
-      onClick = onToggleMore,
-      modifier = Modifier.fillMaxWidth(),
-      contentPadding = PaddingValues(vertical = 6.dp),
-    ) {
-      Text(
-        text = stringResource(if (moreCategories) R.string.analysis_less else R.string.analysis_more),
-        fontSize = 12.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.6.sp,
-        color = FmTextPrimary,
-      )
-    }
-  }
-}
-
-@Composable
-private fun UsageBar(fraction: Float, modifier: Modifier = Modifier) {
-  val clamped = fraction.coerceIn(0f, 1f)
-  Box(
-    modifier = modifier
-      .fillMaxWidth()
-      .height(6.dp)
-      .clip(RoundedCornerShape(3.dp))
-      .background(FmBarTrack),
-  ) {
-    if (clamped > 0f) {
-      Box(
-        modifier = Modifier
-          .fillMaxWidth(clamped.coerceAtLeast(0.015f))
-          .fillMaxHeight()
-          .clip(RoundedCornerShape(3.dp))
-          .background(FmTeal),
-      )
-    }
-  }
-}
-
-@Composable
-private fun CategoryGrid(items: List<AnalysisCategoryStat>) {
-  Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-    items.chunked(2).forEach { rowItems ->
-      Row(modifier = Modifier.fillMaxWidth()) {
-        rowItems.forEach { stat ->
-          Row(
-            modifier = Modifier
-              .weight(1f)
-              .padding(vertical = 5.dp, horizontal = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-          ) {
-            CategoryGlyph(stat.category, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(7.dp))
+    item {
+      Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
+        if (storage.totalBytes > 0) {
+          Text(
+            text = stringResource(R.string.storage_used_percent, storage.usedPercent),
+            style = type.displaySmall.copy(fontFeatureSettings = "tnum"),
+          )
+          LinearProgressIndicator(
+            progress = { storage.usedBytes.toFloat() / storage.totalBytes },
+            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp).height(18.dp),
+            trackColor = colors.outlineVariant,
+          )
+          FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
-              text = categoryLabel(stat.category),
-              fontSize = 13.sp,
-              color = FmTextPrimary,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis,
-              modifier = Modifier.weight(1f),
+              stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
+              style = sizeStyle,
             )
-            Spacer(Modifier.width(4.dp))
             Text(
-              text = formatSize(stat.sizeBytes),
-              fontSize = 13.sp,
-              color = FmTextPrimary,
-              maxLines = 1,
+              stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
+              style = sizeStyle,
+              color = colors.onSurfaceVariant,
+            )
+          }
+        } else {
+          Text(stringResource(R.string.unknown), style = type.titleMedium)
+        }
+      }
+    }
+    itemsIndexed(categories, key = { _, stat -> stat.category.name }, contentType = { _, _ -> "category" }) { index, stat ->
+      SegmentedListItem(
+        shapes = ListItemDefaults.segmentedShapes(index, categories.size),
+        colors = rows,
+        leadingContent = { CategoryGlyph(stat.category, Modifier.size(24.dp)) },
+      ) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(categoryLabel(stat.category), style = type.titleMedium)
+            Text(formatSize(stat.sizeBytes), style = sizeStyle, color = colors.onSurfaceVariant)
+          }
+          if (storage.totalBytes > 0) {
+            LinearProgressIndicator(
+              progress = { stat.sizeBytes.toFloat() / storage.totalBytes },
+              modifier = Modifier.fillMaxWidth(),
+              trackColor = colors.outlineVariant,
             )
           }
         }
-        if (rowItems.size == 1) Spacer(Modifier.weight(1f))
       }
     }
+    if (stats.extraCategories.isNotEmpty()) item {
+      MoreButton(moreCategories) { moreCategories = !moreCategories }
+    }
+    item {
+      Section(
+        stringResource(R.string.analysis_large_files),
+        formatSize(stats.largeFilesTotal),
+        stringResource(if (files.isEmpty()) R.string.analysis_no_large_files else R.string.analysis_large_files_desc),
+      )
+    }
+    itemsIndexed(files, key = { _, file -> file.path }, contentType = { _, _ -> "large" }) { index, file ->
+      SegmentedListItem(
+        shapes = ListItemDefaults.segmentedShapes(index, files.size),
+        colors = rows,
+        leadingContent = { FileRowIcon(Modifier.size(32.dp), fileKindFor(file.name)) },
+        supportingContent = {
+          Text(file.relativePath, style = type.bodySmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+        },
+        trailingContent = { Text(formatSize(file.sizeBytes), style = sizeStyle) },
+      ) {
+        Text(file.name, style = type.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+      }
+    }
+    if (stats.largeFiles.size > 3) item {
+      MoreButton(moreLarge) { moreLarge = !moreLarge }
+    }
+    item {
+      Section(
+        stringResource(R.string.analysis_cache_files),
+        formatSize(stats.cacheTotal),
+        stringResource(if (caches.isEmpty()) R.string.analysis_no_cache else R.string.analysis_cache_files_desc),
+      )
+    }
+    itemsIndexed(caches, key = { _, cache -> cache.packageName ?: cache.appName }, contentType = { _, _ -> "cache" }) { index, cache ->
+      SegmentedListItem(
+        shapes = ListItemDefaults.segmentedShapes(index, caches.size),
+        colors = rows,
+        leadingContent = { Icon(Icons.Rounded.Apps, null) },
+        supportingContent = { Text(formatSize(cache.sizeBytes), style = sizeStyle) },
+        trailingContent = {
+          if (cache.isOwn && cache.sizeBytes > 0) {
+            FilledTonalButton(onClick = { onClearCache(cache) }) { Text(stringResource(R.string.analysis_clear)) }
+          }
+        },
+      ) {
+        Text(cache.appName, style = type.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+    }
+    if (stats.cacheEntries.size > 3) item {
+      MoreButton(moreCache) { moreCache = !moreCache }
+    }
+  }
+}
+
+@Composable
+private fun Section(title: String, value: String, description: String) {
+  Column(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp)) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+      Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+      Text(value, style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"))
+    }
+    Spacer(Modifier.height(4.dp))
+    Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+  }
+}
+
+@Composable
+private fun MoreButton(expanded: Boolean, onClick: () -> Unit) {
+  TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    val label = stringResource(if (expanded) R.string.analysis_less else R.string.analysis_more)
+    Text(label.lowercase().replaceFirstChar { it.titlecase() })
+    Icon(if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown, null)
   }
 }
 
@@ -347,240 +295,6 @@ private fun categoryLabel(category: AnalysisCategory): String = stringResource(
     AnalysisCategory.Apks -> R.string.cat_apks
   }
 )
-
-@Composable
-private fun SectionTitle(title: String, value: String) {
-  Row(verticalAlignment = Alignment.Bottom) {
-    Text(
-      text = title,
-      fontSize = 19.sp,
-      fontWeight = FontWeight.SemiBold,
-      color = FmTextPrimary,
-    )
-    Spacer(Modifier.width(10.dp))
-    Text(
-      text = value,
-      fontSize = 14.sp,
-      color = FmTeal,
-      modifier = Modifier.padding(bottom = 2.dp),
-    )
-  }
-}
-
-@Composable
-private fun MoreButton(expanded: Boolean, onClick: () -> Unit) {
-  TextButton(
-    onClick = onClick,
-    modifier = Modifier.fillMaxWidth(),
-    contentPadding = PaddingValues(vertical = 6.dp),
-  ) {
-    Text(
-      text = stringResource(if (expanded) R.string.analysis_less else R.string.analysis_more),
-      fontSize = 12.sp,
-      fontWeight = FontWeight.Bold,
-      letterSpacing = 0.6.sp,
-      color = FmTextPrimary,
-    )
-  }
-}
-
-@Composable
-private fun LargeFilesCard(
-  files: List<LargeFile>,
-  totalBytes: Long,
-  expanded: Boolean,
-  onToggle: () -> Unit,
-) {
-  val collapsedCount = 3
-  val visible = if (expanded) files.take(MAX_EXPANDED_ROWS) else files.take(collapsedCount)
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .cardStyle()
-      .padding(horizontal = 12.dp, vertical = 12.dp),
-  ) {
-    SectionTitle(stringResource(R.string.analysis_large_files), formatSize(totalBytes))
-    Spacer(Modifier.height(2.dp))
-    Text(
-      text = stringResource(R.string.analysis_large_files_desc),
-      fontSize = 12.sp,
-      color = FmTextSecondary,
-    )
-    if (files.isEmpty()) {
-      Spacer(Modifier.height(10.dp))
-      Text(
-        text = stringResource(R.string.analysis_no_large_files),
-        fontSize = 13.sp,
-        color = FmTextSecondary,
-      )
-    } else {
-      Spacer(Modifier.height(12.dp))
-      Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
-        visible.forEach { file -> LargeFileRow(file) }
-      }
-      if (files.size > collapsedCount) {
-        Spacer(Modifier.height(2.dp))
-        MoreButton(expanded = expanded, onClick = onToggle)
-      }
-    }
-  }
-}
-
-@Composable
-private fun LargeFileRow(file: LargeFile) {
-  Row(verticalAlignment = Alignment.CenterVertically) {
-    FileRowIcon(kind = fileKindFor(file.name), modifier = Modifier.size(36.dp))
-    Spacer(Modifier.width(10.dp))
-    Column(modifier = Modifier.weight(1f)) {
-      Text(
-        text = file.name,
-        fontSize = 14.sp,
-        color = FmTextPrimary,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
-      Spacer(Modifier.height(1.dp))
-      Text(
-        text = file.relativePath,
-        fontSize = 12.sp,
-        color = FmTextSecondary,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
-    }
-    Spacer(Modifier.width(8.dp))
-    Text(
-      text = formatSize(file.sizeBytes),
-      fontSize = 13.sp,
-      fontWeight = FontWeight.Medium,
-      color = FmTextPrimary,
-      maxLines = 1,
-    )
-  }
-}
-
-@Composable
-private fun CacheCard(
-  entries: List<CacheEntry>,
-  totalBytes: Long,
-  expanded: Boolean,
-  onToggle: () -> Unit,
-  onClearCache: (CacheEntry) -> Unit,
-) {
-  val collapsedCount = 3
-  val visible = if (expanded) entries else entries.take(collapsedCount)
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .cardStyle()
-      .padding(horizontal = 12.dp, vertical = 12.dp),
-  ) {
-    SectionTitle(stringResource(R.string.analysis_cache_files), formatSize(totalBytes))
-    Spacer(Modifier.height(2.dp))
-    Text(
-      text = stringResource(R.string.analysis_cache_files_desc),
-      fontSize = 12.sp,
-      lineHeight = 16.sp,
-      color = FmTextSecondary,
-    )
-    if (entries.isEmpty()) {
-      Spacer(Modifier.height(10.dp))
-      Text(
-        text = stringResource(R.string.analysis_no_cache),
-        fontSize = 13.sp,
-        color = FmTextSecondary,
-      )
-    } else {
-      Spacer(Modifier.height(12.dp))
-      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        visible.forEach { entry ->
-          CacheRow(entry = entry, onClearCache = onClearCache)
-        }
-      }
-      if (entries.size > collapsedCount) {
-        Spacer(Modifier.height(2.dp))
-        MoreButton(expanded = expanded, onClick = onToggle)
-      }
-    }
-  }
-}
-
-@Composable
-private fun CacheRow(entry: CacheEntry, onClearCache: (CacheEntry) -> Unit) {
-  Row(verticalAlignment = Alignment.CenterVertically) {
-    AppInitialIcon(entry.appName)
-    Spacer(Modifier.width(10.dp))
-    Text(
-      text = entry.appName,
-      fontSize = 14.sp,
-      color = FmTextPrimary,
-      maxLines = 1,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.weight(1f),
-    )
-    Spacer(Modifier.width(8.dp))
-    Text(
-      text = formatSize(entry.sizeBytes),
-      fontSize = 13.sp,
-      fontWeight = FontWeight.Medium,
-      color = FmTextPrimary,
-      maxLines = 1,
-    )
-    if (entry.isOwn && entry.sizeBytes > 0L) {
-      Spacer(Modifier.width(4.dp))
-      TextButton(
-        onClick = { onClearCache(entry) },
-        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-      ) {
-        Text(
-          text = stringResource(R.string.analysis_clear),
-          fontSize = 12.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = FmTeal,
-        )
-      }
-    }
-  }
-}
-
-@Composable
-private fun AppInitialIcon(name: String) {
-  Box(
-    modifier = Modifier
-      .size(32.dp)
-      .clip(RoundedCornerShape(7.dp))
-      .background(Brush.linearGradient(listOf(Color(0xFF44A8C6), Color(0xFF1B6C8B)))),
-    contentAlignment = Alignment.Center,
-  ) {
-    Text(
-      text = name.trim().take(1).uppercase().ifEmpty { "?" },
-      color = Color.White,
-      fontSize = 15.sp,
-      fontWeight = FontWeight.Bold,
-    )
-  }
-}
-
-@Composable
-private fun CenteredMessage(text: String, innerPadding: PaddingValues) {
-  Box(
-    modifier = Modifier
-      .fillMaxSize()
-      .padding(innerPadding)
-      .padding(24.dp),
-    contentAlignment = Alignment.Center,
-  ) {
-    Text(text = text, fontSize = 15.sp, color = FmTextSecondary)
-  }
-}
-
-@Composable
-private fun Modifier.cardStyle(): Modifier = this
-  .clip(RoundedCornerShape(3.dp))
-  .background(FmCardBg)
-  .border(1.dp, FmTileBorder, RoundedCornerShape(3.dp))
-
-private const val MAX_EXPANDED_ROWS = 100
 
 private val previewStats = AnalysisStats(
   storage = StorageInfo(
@@ -607,7 +321,7 @@ private val previewStats = AnalysisStats(
     LargeFile("holiday-backup.zip", "/Download/holiday-backup.zip", 322_122_547L, "/storage/emulated/0/Download/holiday-backup.zip"),
   ),
   cacheEntries = listOf(
-    CacheEntry("Fenox", "com.local.filemanager", emptyList(), 52_428_800L, true),
+    CacheEntry("FenoX", "com.local.filemanager", emptyList(), 52_428_800L, true),
     CacheEntry("Gallery", "com.android.gallery", emptyList(), 31_457_280L, false),
     CacheEntry("Music", "com.android.music", emptyList(), 23_068_672L, false),
   ),
