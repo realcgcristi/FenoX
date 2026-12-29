@@ -1,0 +1,23 @@
+<resources>
+    <string name="editor_position">Line %1$d of %2$d · Col %3$d</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_saved">Saved %1$s</string>
+    <string name="editor_unsaved">Unsaved changes</string>
+    <string name="editor_undo">Undo</string>
+    <string name="editor_redo">Redo</string>
+    <string name="editor_previous">Previous match</string>
+    <string name="editor_next">Next match</string>
+    <string name="editor_replacement">Replace with</string>
+    <string name="editor_replace">Replace</string>
+    <string name="editor_all">Replace all</string>
+    <string name="editor_limit">The editor supports files up to 256 KiB.</string>
+    <string name="editor_encoding">Open binary files or text other than UTF-8 or UTF-16 with another app.</string>
+    <string name="editor_read">Couldn’t read this file. Check storage access and try again.</string>
+    <string name="editor_write">Check storage access and free space, then try again. Your edits are still here.</string>
+    <string name="editor_failed">Couldn’t save changes</string>
+    <string name="editor_leave">Save changes before leaving?</string>
+    <string name="editor_conflict">File changed outside the editor</string>
+    <string name="editor_changed">The original file changed or was removed. Save a separate copy to keep your edits.</string>
+    <string name="editor_copy">Save a copy</string>
+    <string name="editor_discard">Discard</string>
+</resources>

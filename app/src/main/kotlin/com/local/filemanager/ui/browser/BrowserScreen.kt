@@ -32,6 +32,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.NoteAdd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.AlertDialog
@@ -150,6 +151,7 @@ import com.local.filemanager.ui.theme.FmSearchHint
 import com.local.filemanager.ui.theme.FmPrimary
 import com.local.filemanager.ui.theme.FmTextPrimary
 import com.local.filemanager.ui.theme.FmTextSecondary
+import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.viewer.viewable
 import java.io.File
 import java.text.SimpleDateFormat
@@ -163,6 +165,7 @@ import kotlinx.coroutines.launch
 fun BrowserScreen(
   viewModel: BrowserViewModel,
   onPreview: (String) -> Unit,
+  onEdit: (String) -> Unit,
   hidden: Boolean,
   onToggleHidden: () -> Unit,
   onBack: () -> Unit,
@@ -259,8 +262,16 @@ fun BrowserScreen(
           val index = queue.indexOfFirst { it.uri == uri }
           if (index >= 0) onPlayAudio(queue, index)
         }
-        else -> if (viewable(entry.name)) onPreview(entry.path) else open(entry)
+        else -> when {
+          editable(entry.name) -> onEdit(entry.path)
+          viewable(entry.name) -> onPreview(entry.path)
+          else -> open(entry)
+        }
       }
+    },
+    onEdit = {
+      viewModel.clearSelection()
+      onEdit(it)
     },
     onCreate = viewModel::create,
     onSelectAll = viewModel::selectAll,
@@ -384,6 +395,7 @@ internal fun BrowserContent(
   onOpenFile: (FileEntry) -> Unit = {},
   hidden: Boolean = false,
   onToggleHidden: () -> Unit = {},
+  onEdit: (String) -> Unit = {},
   onCreate: (Boolean) -> Unit = {},
   onSelectAll: () -> Unit = {},
   onSelectEntry: (String) -> Unit = {},
@@ -630,6 +642,7 @@ internal fun BrowserContent(
           onDelete = onStartDelete,
           onQuickShare = onShareSelected,
           onOpenWith = onOpenSelectedWith,
+          onEdit = onEdit,
           onExtract = onExtract,
           onCompress = onCompressSelected,
           onProperties = onShowProperties,
@@ -759,6 +772,7 @@ private fun SelectionActionBar(
   onDelete: () -> Unit,
   onQuickShare: () -> Unit,
   onOpenWith: () -> Unit,
+  onEdit: (String) -> Unit,
   onExtract: () -> Unit,
   onCompress: () -> Unit,
   onProperties: () -> Unit,
@@ -796,6 +810,13 @@ private fun SelectionActionBar(
             enabled = single?.isDirectory == false,
             onClick = { run(onOpenWith) },
           )
+          if (single != null && !single.isDirectory) {
+            DropdownMenuItem(
+              text = { Text(stringResource(R.string.edit_text_file)) },
+              leadingIcon = { Icon(Icons.Rounded.Edit, null) },
+              onClick = { run { onEdit(single.path) } },
+            )
+          }
           if (single != null && !single.isDirectory && single.name.endsWith(".zip", ignoreCase = true)) {
             DropdownMenuItem(
               text = { Text(stringResource(R.string.extract)) },

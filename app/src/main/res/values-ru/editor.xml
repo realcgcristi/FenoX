@@ -1,0 +1,23 @@
+<resources>
+    <string name="editor_position">Строка %1$d из %2$d · Стлб. %3$d</string>
+    <string name="editor_save">Сохранить</string>
+    <string name="editor_saved">Сохранено в %1$s</string>
+    <string name="editor_unsaved">Изменения не сохранены</string>
+    <string name="editor_undo">Отменить</string>
+    <string name="editor_redo">Повторить</string>
+    <string name="editor_previous">Предыдущее совпадение</string>
+    <string name="editor_next">Следующее совпадение</string>
+    <string name="editor_replacement">Заменить на</string>
+    <string name="editor_replace">Заменить</string>
+    <string name="editor_all">Заменить все</string>
+    <string name="editor_limit">Редактор поддерживает файлы до 256 КиБ.</string>
+    <string name="editor_encoding">Для двоичных файлов и текста в кодировке, отличной от UTF-8 или UTF-16, используйте другое приложение.</string>
+    <string name="editor_read">Не удалось прочитать файл. Проверьте доступ к хранилищу и повторите попытку.</string>
+    <string name="editor_write">Проверьте доступ к хранилищу и свободное место, затем повторите попытку. Ваши правки остались в редакторе.</string>
+    <string name="editor_failed">Не удалось сохранить изменения</string>
+    <string name="editor_leave">Сохранить изменения перед выходом?</string>
+    <string name="editor_conflict">Файл изменён вне редактора</string>
+    <string name="editor_changed">Исходный файл изменён или удалён. Сохраните отдельную копию, чтобы не потерять правки.</string>
+    <string name="editor_copy">Сохранить копию</string>
+    <string name="editor_discard">Не сохранять</string>
+</resources>

@@ -247,4 +247,5 @@
     <string name="folder_sizes">Dimensiunea dosarelor</string>
     <string name="new_file">Fișier nou</string>
     <string name="file_failed">Nu s-a putut crea fișierul</string>
+    <string name="edit_text_file">Editează ca text</string>
 </resources>

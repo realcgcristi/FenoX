@@ -1,0 +1,23 @@
+<resources>
+    <string name="editor_position">第 %1$d 行，共 %2$d 行 · 第 %3$d 列</string>
+    <string name="editor_save">保存</string>
+    <string name="editor_saved">已保存 %1$s</string>
+    <string name="editor_unsaved">有未保存的更改</string>
+    <string name="editor_undo">撤销</string>
+    <string name="editor_redo">重做</string>
+    <string name="editor_previous">上一个匹配项</string>
+    <string name="editor_next">下一个匹配项</string>
+    <string name="editor_replacement">替换为</string>
+    <string name="editor_replace">替换</string>
+    <string name="editor_all">全部替换</string>
+    <string name="editor_limit">编辑器支持不超过 256 KiB 的文件。</string>
+    <string name="editor_encoding">请使用其他应用打开二进制文件或非 UTF-8、UTF-16 编码的文本。</string>
+    <string name="editor_read">无法读取文件。请检查存储权限并重试。</string>
+    <string name="editor_write">请检查存储权限和可用空间，然后重试。编辑内容仍在此处。</string>
+    <string name="editor_failed">无法保存更改</string>
+    <string name="editor_leave">退出前保存更改吗？</string>
+    <string name="editor_conflict">文件已在其他位置更改</string>
+    <string name="editor_changed">原文件已更改或删除。请另存副本以保留编辑内容。</string>
+    <string name="editor_copy">另存副本</string>
+    <string name="editor_discard">放弃更改</string>
+</resources>

@@ -253,4 +253,5 @@
     <string name="folder_sizes">Размеры папок</string>
     <string name="new_file">Новый файл</string>
     <string name="file_failed">Не удалось создать файл</string>
+    <string name="edit_text_file">Изменить как текст</string>
 </resources>

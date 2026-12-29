@@ -1,0 +1,23 @@
+<resources>
+    <string name="editor_position">Rând %1$d din %2$d · Col. %3$d</string>
+    <string name="editor_save">Salvează</string>
+    <string name="editor_saved">Am salvat %1$s</string>
+    <string name="editor_unsaved">Modificări nesalvate</string>
+    <string name="editor_undo">Anulează modificarea</string>
+    <string name="editor_redo">Refă modificarea</string>
+    <string name="editor_previous">Rezultatul anterior</string>
+    <string name="editor_next">Rezultatul următor</string>
+    <string name="editor_replacement">Înlocuiește cu</string>
+    <string name="editor_replace">Înlocuiește</string>
+    <string name="editor_all">Înlocuiește tot</string>
+    <string name="editor_limit">Editorul acceptă fișiere de până la 256 KiB.</string>
+    <string name="editor_encoding">Deschide fișierele binare sau textul în alte codificări decât UTF-8 și UTF-16 cu altă aplicație.</string>
+    <string name="editor_read">Fișierul nu poate fi citit. Verifică accesul la stocare și încearcă din nou.</string>
+    <string name="editor_write">Verifică accesul la stocare și spațiul liber, apoi încearcă din nou. Modificările sunt încă aici.</string>
+    <string name="editor_failed">Nu s-au putut salva modificările</string>
+    <string name="editor_leave">Salvezi modificările înainte să ieși?</string>
+    <string name="editor_conflict">Fișierul s-a modificat în afara editorului</string>
+    <string name="editor_changed">Fișierul original a fost modificat sau șters. Salvează o copie separată pentru a păstra modificările.</string>
+    <string name="editor_copy">Salvează o copie</string>
+    <string name="editor_discard">Renunță</string>
+</resources>
