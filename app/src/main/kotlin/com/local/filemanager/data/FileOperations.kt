@@ -120,7 +120,7 @@ data class EntryProperties(
   val lastModified: Long,
 )
 
-enum class PasteIssue { NotFound, IntoItself, PermissionDenied, Failed }
+enum class PasteIssue { NotFound, IntoItself, PermissionDenied, CannotMove, Failed }
 
 data class PasteFailure(val path: String, val issue: PasteIssue)
 
@@ -187,6 +187,7 @@ object FileOperations {
    * moved, items already in [destinationDir] are reported as unchanged, and a
    * folder can never be moved into itself.
    */
+  @Synchronized
   fun paste(paths: List<String>, destinationDir: File, cut: Boolean): PasteResult {
     val completedSources = ArrayList<String>()
     val completedDestinations = ArrayList<String>()
@@ -219,17 +220,18 @@ object FileOperations {
       val target = uniqueDestination(destinationDir, source.name, source.isDirectory)
       try {
         if (cut) {
-          if (!moveEntry(source, target)) throw IOException("Could not move ${source.name}")
+          if (!moveEntry(source, target)) {
+            failed += PasteFailure(raw, PasteIssue.CannotMove)
+            continue
+          }
         } else {
           copyEntry(source, target)
         }
         completedSources += raw
         completedDestinations += target.absolutePath
       } catch (_: SecurityException) {
-        runCatching { target.deleteRecursively() }
         failed += PasteFailure(raw, PasteIssue.PermissionDenied)
       } catch (_: Exception) {
-        runCatching { target.deleteRecursively() }
         failed += PasteFailure(raw, PasteIssue.Failed)
       }
     }
@@ -254,51 +256,37 @@ object FileOperations {
     return if (source.renameTo(target)) RenameResult.Success(target) else RenameResult.Failed
   }
 
-  /** Recursively copies [source] to [destination]; [destination] must not exist yet. */
-  fun copyEntry(source: File, destination: File) {
+  fun copyEntry(source: File, destination: File, sync: Boolean = false) {
     if (!source.exists()) throw IOException("Source does not exist")
-    if (source.isDirectory) {
-      if (!destination.mkdirs() && !destination.isDirectory) {
-        throw IOException("Could not create ${destination.name}")
-      }
-      val children = source.listFiles() ?: throw IOException("Could not read ${source.name}")
-      for (child in children) {
-        copyEntry(child, File(destination, child.name))
-      }
-      destination.setLastModified(source.lastModified())
-    } else {
-      FileInputStream(source).use { input ->
-        FileOutputStream(destination).use { output ->
-          val buffer = ByteArray(BUFFER_SIZE)
-          while (true) {
-            val read = input.read(buffer)
-            if (read < 0) break
-            output.write(buffer, 0, read)
+    val folder = source.isDirectory
+    val created = if (folder) destination.mkdir() else destination.createNewFile()
+    if (!created) throw IOException("Destination already exists")
+    try {
+      if (folder) {
+        val children = source.listFiles() ?: throw IOException("Could not read ${source.name}")
+        for (child in children) copyEntry(child, File(destination, child.name))
+      } else {
+        FileInputStream(source).use { input ->
+          FileOutputStream(destination).use { output ->
+            input.copyTo(output, BUFFER_SIZE)
+            if (sync) output.fd.sync()
           }
         }
       }
       destination.setLastModified(source.lastModified())
+    } catch (error: Exception) {
+      runCatching { destination.deleteRecursively() }
+      throw error
     }
   }
 
-  /**
-   * Moves [source] to [destination] with a rename, falling back to
-   * copy-then-delete when the rename fails (e.g. across mount points).
-   */
   fun moveEntry(source: File, destination: File): Boolean {
+    if (destination.exists()) return false
     if (source.renameTo(destination)) return true
-    return try {
-      copyEntry(source, destination)
-      if (source.deleteRecursively()) {
-        true
-      } else {
-        runCatching { destination.deleteRecursively() }
-        false
-      }
-    } catch (_: Exception) {
-      runCatching { destination.deleteRecursively() }
-      false
-    }
+    // a partial recursive delete would leave neither folder safe to roll back
+    if (!source.isFile) return false
+    copyEntry(source, destination, sync = true)
+    return source.delete() || !source.exists()
   }
 
   /**

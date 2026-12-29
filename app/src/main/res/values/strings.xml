@@ -276,4 +276,5 @@
     <string name="open_location">Open containing folder</string>
     <string name="video_lock">Lock controls</string>
     <string name="video_unlock">Unlock controls</string>
+    <string name="paste_cannot_move">Couldn’t move this item. Try copying it instead.</string>
 </resources>

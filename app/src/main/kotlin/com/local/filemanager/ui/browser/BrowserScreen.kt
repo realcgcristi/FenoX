@@ -395,6 +395,7 @@ private fun pasteResultMessage(context: Context, result: PasteResult): String {
     return when (result.failed.first().issue) {
       PasteIssue.NotFound -> context.getString(R.string.paste_error_not_found)
       PasteIssue.IntoItself -> context.getString(R.string.paste_error_into_itself)
+      PasteIssue.CannotMove -> context.getString(R.string.paste_cannot_move)
       PasteIssue.PermissionDenied -> context.getString(R.string.paste_error_permission)
       PasteIssue.Failed -> context.getString(R.string.paste_error_failed)
     }
