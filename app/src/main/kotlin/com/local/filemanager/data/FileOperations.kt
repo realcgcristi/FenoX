@@ -43,6 +43,14 @@ object FileClipboard {
     _state.value = if (list.isEmpty()) FileClipboardState() else FileClipboardState(ClipboardMode.Cut, list)
   }
 
+  fun renamed(before: String, after: String) {
+    _state.update { state ->
+      state.copy(paths = state.paths.map { path ->
+        if (path == before || path.startsWith("$before/")) after + path.removePrefix(before) else path
+      }.distinct())
+    }
+  }
+
   fun clear() {
     _state.value = FileClipboardState()
   }
@@ -120,7 +128,7 @@ data class EntryProperties(
   val lastModified: Long,
 )
 
-enum class PasteIssue { NotFound, IntoItself, PermissionDenied, CannotMove, Failed }
+enum class PasteIssue { DestinationMissing, NotFound, IntoItself, PermissionDenied, CannotMove, Failed }
 
 data class PasteFailure(val path: String, val issue: PasteIssue)
 
@@ -197,7 +205,7 @@ object FileOperations {
     val destDirCanonical = canonicalOrAbsolute(destinationDir)
     if (!destinationDir.exists() || !destinationDir.isDirectory) {
       return PasteResult(
-        failed = paths.map { PasteFailure(it, PasteIssue.NotFound) },
+        failed = paths.map { PasteFailure(it, PasteIssue.DestinationMissing) },
         cut = cut,
       )
     }

@@ -394,6 +394,7 @@ private fun compressResultMessage(context: Context, outcome: CompressOutcome): S
 private fun pasteResultMessage(context: Context, result: PasteResult): String {
   if (result.failedCount > 0 && result.pastedCount == 0 && result.unchanged.isEmpty()) {
     return when (result.failed.first().issue) {
+      PasteIssue.DestinationMissing -> context.getString(R.string.folder_missing)
       PasteIssue.NotFound -> context.getString(R.string.paste_error_not_found)
       PasteIssue.IntoItself -> context.getString(R.string.paste_error_into_itself)
       PasteIssue.CannotMove -> context.getString(R.string.paste_cannot_move)

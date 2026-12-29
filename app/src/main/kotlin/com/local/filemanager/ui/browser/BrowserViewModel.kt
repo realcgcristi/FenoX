@@ -356,7 +356,9 @@ class BrowserViewModel(
     }
     viewModelScope.launch {
       val result = withContext(Dispatchers.IO + NonCancellable) {
-        FileOperations.rename(source, newName)
+        FileOperations.rename(source, newName).also {
+          if (it is RenameResult.Success) FileClipboard.renamed(dialog.path, it.file.absolutePath)
+        }
       }
       when (result) {
         is RenameResult.Success -> {
