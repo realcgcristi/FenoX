@@ -50,6 +50,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -62,12 +63,16 @@ import com.local.filemanager.data.CacheEntry
 import com.local.filemanager.data.LargeFile
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.home.GlassBar
+import com.local.filemanager.ui.home.underlay
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.CategoryGlyph
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.FileManagerTheme
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.rememberGlass
 
 @Composable
 fun AnalysisScreen(
@@ -107,11 +112,18 @@ internal fun AnalysisContent(
   modifier: Modifier = Modifier,
 ) {
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+  val backdrop = rememberGlass().takeIf { state.hasAccess && state.stats != null }
   Scaffold(
-    modifier = modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (LocalGlass.current) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
-      MediumFlexibleTopAppBar(
+      if (LocalGlass.current) {
+        GlassBar(
+          backdrop, stringResource(R.string.cat_storage_analysis), onBack,
+          enabled = !state.loading && state.hasAccess, refreshLabel = stringResource(R.string.rescan),
+          onRefresh = onRefresh,
+        )
+      } else MediumFlexibleTopAppBar(
         title = {
           Text(stringResource(R.string.cat_storage_analysis), maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
@@ -127,21 +139,22 @@ internal fun AnalysisContent(
       )
     },
   ) { padding ->
-    Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+    val overlap = if (backdrop == null) 0.dp else padding.calculateTopPadding()
+    Box(Modifier.fillMaxSize().underlay(padding, backdrop), contentAlignment = Alignment.TopCenter) {
       val stats = state.stats
       when {
         !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.align(Alignment.Center).padding(24.dp))
-        stats != null -> AnalysisBody(stats, onClearCache)
+        stats != null -> AnalysisBody(stats, overlap, onClearCache)
         state.loading -> Text(stringResource(R.string.analysis_scanning), Modifier.align(Alignment.Center))
         else -> Text(stringResource(R.string.analysis_failed), Modifier.align(Alignment.Center).padding(24.dp))
       }
-      if (state.loading) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+      if (state.loading) LinearWavyProgressIndicator(Modifier.padding(top = overlap).fillMaxWidth())
     }
   }
 }
 
 @Composable
-private fun AnalysisBody(stats: AnalysisStats, onClearCache: (CacheEntry) -> Unit) {
+private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (CacheEntry) -> Unit) {
   var moreCategories by rememberSaveable { mutableStateOf(false) }
   var moreLarge by rememberSaveable { mutableStateOf(false) }
   var moreCache by rememberSaveable { mutableStateOf(false) }
@@ -155,7 +168,7 @@ private fun AnalysisBody(stats: AnalysisStats, onClearCache: (CacheEntry) -> Uni
   val sizeStyle = type.labelLarge.copy(fontFeatureSettings = "tnum")
   LazyColumn(
     modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = overlap + 8.dp, bottom = 24.dp),
     verticalArrangement = Arrangement.spacedBy(2.dp),
   ) {
     item {

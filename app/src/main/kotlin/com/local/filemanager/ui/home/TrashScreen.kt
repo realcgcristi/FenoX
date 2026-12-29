@@ -64,6 +64,8 @@ import com.local.filemanager.data.TrashItem
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.rememberGlass
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -122,11 +124,14 @@ fun TrashScreen(onBack: () -> Unit) {
   }
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh() }
+  val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
   Scaffold(
-    modifier = Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (LocalGlass.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      MediumFlexibleTopAppBar(
+      if (LocalGlass.current) {
+        GlassBar(backdrop, stringResource(R.string.trash), onBack, enabled = !busy) { refresh() }
+      } else MediumFlexibleTopAppBar(
         title = { Text(stringResource(R.string.trash)) },
         navigationIcon = {
           FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
@@ -142,8 +147,9 @@ fun TrashScreen(onBack: () -> Unit) {
       )
     },
   ) { padding ->
+    val overlap = if (backdrop == null) 0.dp else padding.calculateTopPadding()
     val entries = result?.getOrNull()
-    Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().underlay(padding, backdrop), contentAlignment = Alignment.Center) {
       when {
         result == null -> CircularProgressIndicator()
         entries == null || entries.isEmpty() -> Column(
@@ -163,7 +169,7 @@ fun TrashScreen(onBack: () -> Unit) {
         }
         else -> LazyColumn(
           modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-          contentPadding = PaddingValues(16.dp),
+          contentPadding = PaddingValues(start = 16.dp, top = overlap + 16.dp, end = 16.dp, bottom = 16.dp),
           verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
           item {
@@ -220,7 +226,7 @@ fun TrashScreen(onBack: () -> Unit) {
           }
         }
       }
-      if (busy && entries != null) LinearWavyProgressIndicator(modifier = Modifier.align(Alignment.TopCenter))
+      if (busy && entries != null) LinearWavyProgressIndicator(modifier = Modifier.align(Alignment.TopCenter).padding(top = overlap))
     }
   }
   pending?.let { change ->

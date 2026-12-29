@@ -67,6 +67,8 @@ import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.rememberGlass
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -237,11 +239,14 @@ fun Providers(onBack: () -> Unit) {
     if (result.resultCode == Activity.RESULT_OK && source != null) result.data?.data?.let { copy(source, it) }
   }
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+  val backdrop = rememberGlass()
   Scaffold(
-    modifier = Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (LocalGlass.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      MediumFlexibleTopAppBar(
+      if (LocalGlass.current) {
+        GlassBar(backdrop, page?.title ?: stringResource(R.string.providers), ::back) { version++ }
+      } else MediumFlexibleTopAppBar(
         title = { Text(page?.title ?: stringResource(R.string.providers), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         navigationIcon = {
           IconButton(onClick = ::back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.player_back)) }
@@ -253,11 +258,12 @@ fun Providers(onBack: () -> Unit) {
       )
     },
   ) { padding ->
+    val overlap = if (backdrop == null) 0.dp else padding.calculateTopPadding()
     val current = page
     key(folder) {
       LazyColumn(
-        Modifier.padding(padding).fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        Modifier.underlay(padding, backdrop).fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, top = overlap + 16.dp, end = 16.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
       ) {
         if (folder == null) item {

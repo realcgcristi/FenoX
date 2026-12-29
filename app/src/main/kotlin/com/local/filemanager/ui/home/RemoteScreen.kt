@@ -44,7 +44,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -207,7 +206,7 @@ internal fun RemoteScreen(onBack: () -> Unit) {
   Scaffold(
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      TopAppBar(
+      CompactBar(
         title = {
           Text(state.path.lastOrNull() ?: stringResource(R.string.cat_remote_storage),
             maxLines = 1, overflow = TextOverflow.MiddleEllipsis)

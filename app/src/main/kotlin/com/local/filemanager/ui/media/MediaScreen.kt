@@ -42,7 +42,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -85,6 +84,7 @@ import com.local.filemanager.data.formatDuration
 import com.local.filemanager.playback.AudioTrack
 import com.local.filemanager.playback.toAudioTrack
 import com.local.filemanager.ui.browser.SortOption
+import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.CheckGlyph
 import com.local.filemanager.ui.icons.ChevronRightGlyph
@@ -227,7 +227,7 @@ internal fun MediaContent(
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
       Column {
-        TopAppBar(
+        CompactBar(
           title = {
             if (searchActive) {
               val focus = remember { FocusRequester() }

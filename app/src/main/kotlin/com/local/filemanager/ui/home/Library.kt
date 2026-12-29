@@ -10,17 +10,26 @@ import android.provider.Settings
 import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
@@ -33,6 +42,8 @@ import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,25 +53,106 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.local.filemanager.R
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.AppsIcon
 import com.local.filemanager.ui.icons.Thumbnail
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.rememberGlass
+import com.local.filemanager.ui.theme.source
 import java.text.Collator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+@Composable
+internal fun CompactBar(
+  title: @Composable () -> Unit,
+  navigationIcon: @Composable () -> Unit,
+  actions: @Composable RowScope.() -> Unit,
+  colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
+) {
+  if (LocalGlass.current) {
+    TopAppBar(
+      title = title,
+      navigationIcon = { Box(Modifier.glass(null)) { navigationIcon() } },
+      actions = { Row(Modifier.glass(null), content = actions) },
+      colors = colors,
+      contentPadding = PaddingValues(horizontal = 12.dp),
+    )
+  } else {
+    TopAppBar(title = title, navigationIcon = navigationIcon, actions = actions, colors = colors)
+  }
+}
+
+@Composable
+internal fun GlassBar(
+  backdrop: LayerBackdrop?,
+  title: String,
+  onBack: () -> Unit,
+  subtitle: String? = null,
+  enabled: Boolean = true,
+  refreshLabel: String = stringResource(R.string.refresh),
+  onRefresh: () -> Unit,
+) {
+  val colors = MaterialTheme.colorScheme
+  val surface = colors.surface
+  val fade = if (backdrop == null) Modifier.background(surface) else Modifier.background(
+    Brush.verticalGradient(0f to surface, 0.75f to surface.copy(alpha = 0.94f), 1f to surface.copy(alpha = 0f)),
+  )
+  Row(
+    Modifier.fillMaxWidth().then(fade).semantics { isTraversalGroup = true }.pointerInput(Unit) {}
+      .windowInsetsPadding(TopAppBarDefaults.windowInsets).padding(horizontal = 16.dp, vertical = 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    IconButton(onClick = onBack, modifier = Modifier.glass(backdrop)) {
+      Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.navigate_up))
+    }
+    Column(Modifier.weight(1f).padding(horizontal = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+      Text(
+        title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium,
+        maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+      )
+      if (subtitle != null) {
+        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+          maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+    }
+    IconButton(onClick = onRefresh, enabled = enabled, modifier = Modifier.glass(backdrop)) {
+      Icon(Icons.Rounded.Refresh, refreshLabel)
+    }
+  }
+}
+
+@Composable
+internal fun Modifier.underlay(insets: PaddingValues, backdrop: LayerBackdrop?): Modifier {
+  if (backdrop == null) return padding(insets)
+  val direction = LocalLayoutDirection.current
+  return padding(
+    start = insets.calculateStartPadding(direction),
+    end = insets.calculateEndPadding(direction),
+    bottom = insets.calculateBottomPadding(),
+  ).source(backdrop).background(MaterialTheme.colorScheme.surface)
+}
 
 private data class Entry(
   val uri: Uri,
@@ -86,10 +178,17 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
     }
   }
 
+  val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
   Scaffold(
-    modifier = Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (LocalGlass.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     topBar = {
-      MediumFlexibleTopAppBar(
+      if (LocalGlass.current) {
+        GlassBar(
+          backdrop, stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files), onBack,
+          subtitle = stringResource(if (apps) R.string.installed_apps else R.string.last_week),
+          enabled = result != null,
+        ) { refresh++ }
+      } else MediumFlexibleTopAppBar(
         title = { Text(stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files)) },
         subtitle = { Text(stringResource(if (apps) R.string.installed_apps else R.string.last_week)) },
         navigationIcon = {
@@ -106,7 +205,8 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
       )
     },
   ) { padding ->
-    Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
+    val overlap = if (backdrop == null) 0.dp else padding.calculateTopPadding()
+    Box(Modifier.fillMaxSize().underlay(padding, backdrop), contentAlignment = Alignment.Center) {
       val entries = result?.getOrNull()
       when {
         result == null -> CircularProgressIndicator()
@@ -114,7 +214,7 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
         entries.isEmpty() -> Text(stringResource(if (apps) R.string.no_apps else R.string.no_recent_files))
         else -> LazyColumn(
           modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-          contentPadding = PaddingValues(16.dp),
+          contentPadding = PaddingValues(start = 16.dp, top = overlap + 16.dp, end = 16.dp, bottom = 16.dp),
           verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
           itemsIndexed(entries, key = { _, entry -> entry.uri.toString() }) { index, entry ->
