@@ -13,7 +13,7 @@ def adb(*args):
 
 
 def window():
-    for _ in range(4):
+    for _ in range(10):
         dump = adb("shell", "uiautomator", "dump", "/sdcard/window.xml")
         if b"dumped" not in dump:
             time.sleep(1)
@@ -29,6 +29,7 @@ def window():
             return tree
         adb("shell", "input", "tap", *center(prompt))
         time.sleep(2)
+    Path("missing.png").write_bytes(adb("exec-out", "screencap", "-p"))
     raise RuntimeError("The emulator window did not settle")
 
 
@@ -253,16 +254,21 @@ find("Unmute")
 screen("video")
 back()
 tap("Silence.wav")
+time.sleep(4)
+adb("shell", "input", "keyevent", "KEYCODE_MEDIA_PAUSE")
 find("Now playing")
+find("Play")
 tap("Forward 10 seconds")
 tap("Playback speed")
 tap("1.25×")
 tap("Sleep timer")
 tap("5 min")
+tap("Play")
+time.sleep(2)
 screen("audio")
+adb("shell", "input", "keyevent", "KEYCODE_MEDIA_PAUSE")
 tap("Sleep timer")
 tap("Cancel timer")
-tap("Pause")
 find("Play")
 screen("paused")
 diagnostics.terminate()
