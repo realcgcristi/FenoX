@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.settings
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,6 +24,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Animation
+import androidx.compose.material.icons.rounded.BlurOn
+import androidx.compose.material.icons.rounded.BlurOff
+import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Info
@@ -59,6 +64,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.AppLanguage
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalOpaque
+import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.source
+import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.data.ThemeMode
 import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.ui.icons.ChevronRightGlyph
@@ -110,6 +121,10 @@ internal fun SettingsContent(
   val colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
   val gap = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
   val fade = transitionMode == TransitionMode.Fade
+  val glass = LocalGlass.current
+  val opaque = LocalOpaque.current
+  val context = LocalContext.current
+  val prefs = remember(context) { SettingsStore.get(context) }
 
   SettingsPage(R.string.settings, onBack, modifier) {
     Heading(R.string.settings_appearance)
@@ -130,12 +145,32 @@ internal fun SettingsContent(
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 
-    Column(Modifier.padding(top = 20.dp), verticalArrangement = gap) {
+    Heading(R.string.interface_style)
+    Row(
+      Modifier.selectableGroup().height(IntrinsicSize.Min),
+      horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+    ) {
+      Choice(0, 1, !glass, "Material 3", Icons.Rounded.Category) { prefs.glass(false) }
+      Choice(1, 1, glass, "Liquid Glass", Icons.Rounded.BlurOn) { prefs.glass(true) }
+    }
+    Column(Modifier.padding(top = 16.dp), verticalArrangement = gap) {
+      if (glass && android.os.Build.VERSION.SDK_INT >= 31) {
+        SegmentedListItem(
+          modifier = Modifier.semantics { role = Role.Switch },
+          checked = opaque,
+          onCheckedChange = prefs::opaque,
+          shapes = ListItemDefaults.segmentedShapes(0, 3),
+          colors = colors,
+          leadingContent = { Icon(Icons.Rounded.BlurOff, null) },
+          trailingContent = { Switch(checked = opaque, onCheckedChange = null) },
+        ) { Text(stringResource(R.string.reduce_transparency)) }
+      }
       SegmentedListItem(
         modifier = Modifier.semantics { role = Role.Switch },
         checked = fade,
         onCheckedChange = { onSelectTransition(if (it) TransitionMode.Fade else TransitionMode.Instant) },
-        shapes = ListItemDefaults.segmentedShapes(0, 2),
+        shapes = if (glass && android.os.Build.VERSION.SDK_INT >= 31) ListItemDefaults.segmentedShapes(1, 3)
+          else ListItemDefaults.segmentedShapes(0, 2),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Animation, null) },
         supportingContent = {
@@ -241,10 +276,26 @@ internal fun SettingsPage(
   content: @Composable () -> Unit,
 ) {
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+  val glass = LocalGlass.current
+  val backdrop = rememberGlass()
   Scaffold(
     modifier = modifier.nestedScroll(behavior.nestedScrollConnection),
     topBar = {
-      MediumFlexibleTopAppBar(
+      if (glass) {
+        Row(
+          Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
+            .statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          IconButton(onClick = onBack, modifier = Modifier.glass(backdrop)) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
+          }
+          Text(
+            stringResource(title), Modifier.weight(1f).padding(end = 48.dp),
+            style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+          )
+        }
+      } else MediumFlexibleTopAppBar(
         title = { Text(stringResource(title)) },
         navigationIcon = {
           FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
@@ -255,10 +306,12 @@ internal fun SettingsPage(
       )
     },
   ) { padding ->
-    Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+    val top = padding.calculateTopPadding()
+    val inset = if (glass) Modifier.padding(bottom = padding.calculateBottomPadding()) else Modifier.padding(padding)
+    Box(Modifier.fillMaxSize().then(inset), contentAlignment = Alignment.TopCenter) {
       Column(
-        Modifier.widthIn(max = 640.dp).fillMaxWidth().verticalScroll(rememberScrollState())
-          .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+        Modifier.widthIn(max = 640.dp).fillMaxWidth().source(backdrop).verticalScroll(rememberScrollState())
+          .padding(start = 16.dp, end = 16.dp, top = if (glass) top else 0.dp, bottom = 24.dp),
       ) { content() }
     }
   }

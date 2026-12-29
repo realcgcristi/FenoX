@@ -267,4 +267,6 @@
     <string name="bin_undo_failed">Nu s-au putut restaura %1$d elemente. Verifică coșul.</string>
     <string name="settings_original">Original de @nighter000</string>
     <string name="theme_system">Sistem</string>
+    <string name="interface_style">Stilul interfeței</string>
+    <string name="reduce_transparency">Redu transparența</string>
 </resources>

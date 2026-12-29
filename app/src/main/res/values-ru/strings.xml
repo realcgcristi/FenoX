@@ -273,4 +273,6 @@
     <string name="bin_undo_failed">Не удалось восстановить: %1$d. Проверьте корзину.</string>
     <string name="settings_original">Оригинал от @nighter000</string>
     <string name="theme_system">Система</string>
+    <string name="interface_style">Стиль интерфейса</string>
+    <string name="reduce_transparency">Уменьшить прозрачность</string>
 </resources>

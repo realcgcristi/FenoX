@@ -50,6 +50,7 @@ dependencies {
   implementation("commons-net:commons-net:3.13.0")
   implementation("com.squareup.okhttp3:okhttp:5.3.2")
   implementation("dev.snipme:highlights:1.1.0")
+  implementation("io.github.kyant0:backdrop:2.0.1")
 
   val composeBom = platform(libs.androidx.compose.bom)
   implementation(composeBom)

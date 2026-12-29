@@ -62,7 +62,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
       }
 
-      FileManagerTheme(darkTheme = darkTheme) {
+      val glass by settings.glass.collectAsStateWithLifecycle()
+      val opaque by settings.opaque.collectAsStateWithLifecycle()
+      FileManagerTheme(darkTheme = darkTheme, glass = glass, opaque = opaque) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
           MainNavigation(settingsStore = settings)
         }

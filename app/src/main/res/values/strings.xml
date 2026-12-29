@@ -265,4 +265,6 @@
     <string name="bin_undo_failed">Couldn’t restore %1$d. Check Trash.</string>
     <string name="settings_original">Original by @nighter000</string>
     <string name="theme_system">System</string>
+    <string name="interface_style">Interface style</string>
+    <string name="reduce_transparency">Reduce transparency</string>
 </resources>

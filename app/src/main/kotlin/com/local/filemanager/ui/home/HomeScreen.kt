@@ -90,6 +90,7 @@ import com.local.filemanager.ui.icons.StorageAnalysisIcon
 import com.local.filemanager.ui.icons.StorageIcon
 import com.local.filemanager.ui.icons.VideoIcon
 import com.local.filemanager.ui.theme.FileManagerTheme
+import com.local.filemanager.ui.theme.LocalGlass
 import java.io.File
 
 enum class HomeCategory {
@@ -222,6 +223,26 @@ internal fun HomeContent(
   onRemoveBookmark: (String) -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
+  if (LocalGlass.current) {
+    GlassHome(
+      stats = stats,
+      hasAccess = hasAccess,
+      snackbarHostState = snackbarHostState,
+      onTileClick = onTileClick,
+      onGrantAccess = onGrantAccess,
+      onRefresh = onRefresh,
+      refreshing = refreshing,
+      onProviders = onProviders,
+      onTrash = onTrash,
+      onRemote = onRemote,
+      onOpenSettings = onOpenSettings,
+      bookmarks = bookmarks,
+      onOpenBookmark = onOpenBookmark,
+      onRemoveBookmark = onRemoveBookmark,
+      modifier = modifier,
+    )
+    return
+  }
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography

@@ -28,6 +28,21 @@ class SettingsStore private constructor(context: Context) {
   private val prefs = context.applicationContext
     .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
+  private val _glass = MutableStateFlow(prefs.getBoolean("liquid_glass", false))
+  val glass = _glass.asStateFlow()
+  private val _opaque = MutableStateFlow(prefs.getBoolean("reduce_transparency", false))
+  val opaque = _opaque.asStateFlow()
+
+  fun glass(enabled: Boolean) {
+    prefs.edit().putBoolean("liquid_glass", enabled).apply()
+    _glass.value = enabled
+  }
+
+  fun opaque(enabled: Boolean) {
+    prefs.edit().putBoolean("reduce_transparency", enabled).apply()
+    _opaque.value = enabled
+  }
+
   var syntaxColors: Boolean
     get() = prefs.getBoolean("syntax_colors", true)
     set(value) { prefs.edit().putBoolean("syntax_colors", value).apply() }
