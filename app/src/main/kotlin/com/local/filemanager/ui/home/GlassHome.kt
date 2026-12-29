@@ -240,7 +240,7 @@ private fun Group(@StringRes title: Int, action: @Composable (() -> Unit)? = nul
   val heading = @Composable {
     Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
   }
-  BoxWithConstraints(Modifier.fillMaxWidth().padding(start = 12.dp, top = 14.dp)) {
+  BoxWithConstraints(Modifier.fillMaxWidth().padding(start = 12.dp, top = 8.dp)) {
     if (action != null && maxWidth.value / LocalDensity.current.fontScale < 280) {
       Column {
         heading()
@@ -248,7 +248,7 @@ private fun Group(@StringRes title: Int, action: @Composable (() -> Unit)? = nul
       }
     } else {
       Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        Modifier.fillMaxWidth().heightIn(min = 40.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
@@ -283,7 +283,7 @@ private fun Entry(
   val type = MaterialTheme.typography
   Row(
     Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)
-      .heightIn(min = 54.dp).padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+      .heightIn(min = 50.dp).padding(start = 16.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Icon(icon, null, Modifier.size(24.dp))
