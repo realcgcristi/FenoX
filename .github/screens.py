@@ -24,10 +24,14 @@ def find(label):
         dump = adb("shell", "uiautomator", "dump", "/sdcard/window.xml")
         if b"dumped" in dump:
             tree = ElementTree.fromstring(adb("exec-out", "cat", "/sdcard/window.xml"))
-            if any("Quickstep" in node.get("text", "") and "responding" in node.get("text", "") for node in tree.iter("node")):
-                print("Waiting for the emulator launcher")
-                wait = next(node for node in tree.iter("node") if node.get("text") == "Wait")
-                left, top, right, bottom = map(int, re.findall(r"\d+", wait.get("bounds")))
+            labels = {node.get("text", ""): node for node in tree.iter("node")}
+            prompt = None
+            if any("Quickstep" in text and "responding" in text for text in labels):
+                prompt = labels.get("Wait")
+            if "Viewing full screen" in labels:
+                prompt = labels.get("Got it")
+            if prompt is not None:
+                left, top, right, bottom = map(int, re.findall(r"\d+", prompt.get("bounds")))
                 adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
                 time.sleep(2)
                 continue
@@ -168,7 +172,12 @@ with wave.open("/tmp/Silence.wav", "wb") as track:
     track.setparams((1, 2, 8000, 0, "NONE", "NONE"))
     track.writeframes(bytes(8000 * 2 * 120))
 adb("push", "/tmp/Silence.wav", "/sdcard/Download/Silence.wav")
-adb("shell", "screenrecord", "--size", "480x960", "--time-limit", "4", "/sdcard/Download/Screen.mp4")
+recording = subprocess.Popen(["adb", "shell", "screenrecord", "--size", "480x960", "--time-limit", "4", "/sdcard/Download/Screen.mp4"])
+time.sleep(1)
+adb("shell", "input", "swipe", "700", "1400", "700", "1000", "700")
+adb("shell", "input", "swipe", "700", "1000", "700", "1600", "700")
+if recording.wait(timeout=20):
+    raise RuntimeError("Could not record the playback sample")
 tap("Downloads")
 find("Screen.mp4")
 screen("media-previews")
