@@ -225,4 +225,7 @@
     <string name="move_here">Mută aici</string>
     <string name="show_hidden">Arată fișierele ascunse</string>
     <string name="select_all">Selectează tot</string>
+    <string name="new_folder">Dosar nou</string>
+    <string name="create">Creează</string>
+    <string name="create_failed">Nu s-a putut crea dosarul</string>
 </resources>

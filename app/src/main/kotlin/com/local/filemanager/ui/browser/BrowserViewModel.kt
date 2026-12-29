@@ -35,6 +35,7 @@ enum class RenameError { InvalidName, AlreadyExists, Failed }
 data class RenameDialogState(
   val path: String,
   val originalName: String,
+  val creating: Boolean = false,
   val input: String,
   val isDirectory: Boolean = false,
   val error: RenameError? = null,
@@ -219,6 +220,12 @@ class BrowserViewModel(
 
   // ---- Rename ----
 
+  fun create() {
+    _uiState.update {
+      it.copy(renameDialog = RenameDialogState(currentPath, "", creating = true, input = "", isDirectory = true))
+    }
+  }
+
   fun startRename(entry: FileEntry) {
     val state = _uiState.value
     if (state.busy || state.renameDialog != null) return
@@ -259,12 +266,32 @@ class BrowserViewModel(
       return
     }
     val newName = dialog.input.trim()
-    if (newName == dialog.originalName) {
+    if (!dialog.creating && newName == dialog.originalName) {
       _uiState.update { it.copy(renameDialog = null) }
       return
     }
     if (!FileOperations.isValidName(newName)) {
       updateRenameError(RenameError.InvalidName)
+      return
+    }
+    if (dialog.creating) {
+      _uiState.update { it.copy(busy = true, renameDialog = dialog.copy(busy = true)) }
+      viewModelScope.launch {
+        val error = withContext(Dispatchers.IO) {
+          val folder = File(source, newName)
+          when {
+            runCatching { folder.mkdir() }.getOrDefault(false) -> null
+            folder.exists() -> RenameError.AlreadyExists
+            else -> RenameError.Failed
+          }
+        }
+        if (error != null) {
+          updateRenameError(error)
+        } else {
+          _uiState.update { it.copy(busy = false, renameDialog = null) }
+          reload(showLoading = false)
+        }
+      }
       return
     }
     if (File(source.parentFile, newName).exists()) {

@@ -223,4 +223,7 @@
     <string name="move_here">Move here</string>
     <string name="show_hidden">Show hidden files</string>
     <string name="select_all">Select all</string>
+    <string name="new_folder">New folder</string>
+    <string name="create">Create</string>
+    <string name="create_failed">Couldn’t create the folder</string>
 </resources>
