@@ -48,13 +48,12 @@ fun FileManagerTheme(
   content: @Composable () -> Unit,
 ) {
   val base = if (darkTheme) dark else light
-  val colors = when {
-    !glass -> base
-    darkTheme -> base.copy(surface = Color.Black, background = Color.Black,
-      surfaceContainer = Color(0xFF1C1C1E), outlineVariant = Color(0xFF3A3A3C))
-    else -> base.copy(surface = Color(0xFFF2F2F4), background = Color(0xFFF2F2F4),
-      surfaceContainer = Color.White, outlineVariant = Color(0xFFD8D8DC))
-  }
+  val paper = if (darkTheme) Color(0xFF0D0D0D) else Color(0xFFE7E7E7)
+  val colors = if (glass) base.copy(
+    surface = paper, background = paper,
+    surfaceContainer = if (darkTheme) Color(0xFF222222) else Color.White,
+    outlineVariant = if (darkTheme) Color(0xFF3A3A3A) else Color(0xFFD8D8D8),
+  ) else base
   CompositionLocalProvider(LocalGlass provides glass, LocalOpaque provides opaque) {
     MaterialExpressiveTheme(colorScheme = colors, typography = Typography, content = content)
   }
