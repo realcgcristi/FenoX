@@ -254,4 +254,10 @@
     <string name="new_file">Новый файл</string>
     <string name="file_failed">Не удалось создать файл</string>
     <string name="edit_text_file">Изменить как текст</string>
+    <string name="remote_credentials">Не удалось войти. Проверьте имя и пароль.</string>
+    <string name="remote_certificate">Нет защищённого соединения. Проверьте имя и сертификат сервера.</string>
+    <string name="remote_address_error">Проверьте адрес и протокол сервера. Введите данные для входа отдельно.</string>
+    <string name="remote_unreachable">Сервер недоступен. Проверьте адрес и доступ к сети.</string>
+    <string name="remote_duplicate">Такое имя уже есть. Переименуйте файл перед загрузкой.</string>
+    <string name="remote_denied">Доступ запрещён. Проверьте права на эту папку.</string>
 </resources>

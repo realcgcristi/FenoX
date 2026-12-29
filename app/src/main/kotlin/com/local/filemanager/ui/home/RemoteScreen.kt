@@ -67,10 +67,15 @@ import com.local.filemanager.R
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.Remote
 import com.local.filemanager.data.RemoteEntry
+import com.local.filemanager.data.RemoteError
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
+import java.net.SocketException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -107,8 +112,19 @@ internal class Connection : ViewModel() {
         operation()
       } catch (cancelled: kotlinx.coroutines.CancellationException) {
         throw cancelled
-      } catch (_: Exception) {
-        message = R.string.remote_failed
+      } catch (error: Exception) {
+        message = when (error) {
+          is SSLException -> R.string.remote_certificate
+          is SocketException, is SocketTimeoutException, is UnknownHostException -> R.string.remote_unreachable
+          is IllegalArgumentException -> if (server == null) R.string.remote_address_error else R.string.remote_failed
+          is RemoteError -> when (error.status) {
+            401, 530 -> R.string.remote_credentials
+            412, 553 -> R.string.remote_duplicate
+            403, 550 -> R.string.remote_denied
+            else -> R.string.remote_failed
+          }
+          else -> R.string.remote_failed
+        }
       } finally {
         busy = false
       }

@@ -26,6 +26,8 @@ import org.apache.commons.net.ftp.FTPReply
 import org.apache.commons.net.ftp.FTPSClient
 import org.xmlpull.v1.XmlPullParser
 
+class RemoteError(val status: Int) : IOException()
+
 data class RemoteEntry(val name: String, val directory: Boolean, val size: Long)
 
 class Remote(val address: String, val username: String, private val password: String) {
@@ -50,7 +52,7 @@ class Remote(val address: String, val username: String, private val password: St
       .method("PROPFIND", properties)
       .build()
     http.newCall(request).execute().use { response ->
-      if (response.code != 207) throw IOException("WebDAV ${response.code}")
+      if (response.code != 207) throw RemoteError(response.code)
       return parse(request.url, response.body.byteStream())
     }
   }
@@ -59,7 +61,7 @@ class Remote(val address: String, val username: String, private val password: St
     require(path.isNotEmpty() && path.all(::valid))
     if (protocol == "https") {
       http.newCall(dav(path).build()).execute().use { response ->
-        if (response.code != 200) throw IOException("WebDAV ${response.code}")
+        if (response.code != 200) throw RemoteError(response.code)
         response.body.byteStream().copyTo(output)
       }
     } else {
@@ -79,12 +81,12 @@ class Remote(val address: String, val username: String, private val password: St
       }
       val request = dav(path).header("If-None-Match", "*").put(body).build()
       http.newCall(request).execute().use { response ->
-        if (!response.isSuccessful) throw IOException("WebDAV ${response.code}")
+        if (!response.isSuccessful) throw RemoteError(response.code)
       }
     } else {
       ftp(path.dropLast(1)) {
         val name = path.last()
-        if (entries().any { it.name.equals(name, ignoreCase = true) }) throw IOException("FTP 553")
+        if (entries().any { it.name.equals(name, ignoreCase = true) }) throw RemoteError(553)
         verify(storeFile(name, input))
       }
     }
@@ -95,7 +97,7 @@ class Remote(val address: String, val username: String, private val password: St
     if (protocol == "https") {
       val request = dav(path, directory = true).method("MKCOL", null).build()
       http.newCall(request).execute().use { response ->
-        if (!response.isSuccessful) throw IOException("WebDAV ${response.code}")
+        if (!response.isSuccessful) throw RemoteError(response.code)
       }
     } else {
       ftp(path.dropLast(1)) { verify(makeDirectory(path.last())) }
@@ -129,7 +131,7 @@ class Remote(val address: String, val username: String, private val password: St
   }
 
   private fun FTPClient.verify(success: Boolean) {
-    if (!success) throw IOException("FTP $replyCode")
+    if (!success) throw RemoteError(replyCode)
   }
 
   private fun FTPClient.entries(): List<RemoteEntry> {

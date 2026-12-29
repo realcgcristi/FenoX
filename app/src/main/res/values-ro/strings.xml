@@ -248,4 +248,10 @@
     <string name="new_file">Fișier nou</string>
     <string name="file_failed">Nu s-a putut crea fișierul</string>
     <string name="edit_text_file">Editează ca text</string>
+    <string name="remote_credentials">Autentificare eșuată. Verifică numele de utilizator și parola.</string>
+    <string name="remote_certificate">Conexiunea securizată a eșuat. Verifică numele și certificatul serverului.</string>
+    <string name="remote_address_error">Verifică adresa și protocolul serverului. Introdu datele de conectare separat.</string>
+    <string name="remote_unreachable">Server inaccesibil. Verifică adresa și permisiunile de rețea.</string>
+    <string name="remote_duplicate">Numele există deja. Redenumește fișierul înainte de încărcare.</string>
+    <string name="remote_denied">Acces refuzat. Verifică permisiunile pentru acest dosar.</string>
 </resources>

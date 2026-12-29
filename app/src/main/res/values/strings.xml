@@ -246,4 +246,10 @@
     <string name="new_file">New file</string>
     <string name="file_failed">Couldn’t create the file</string>
     <string name="edit_text_file">Edit as text</string>
+    <string name="remote_credentials">Sign-in failed. Check your username and password.</string>
+    <string name="remote_certificate">Secure connection failed. Check the server name and certificate.</string>
+    <string name="remote_address_error">Check the server address and protocol. Enter credentials separately.</string>
+    <string name="remote_unreachable">Server unreachable. Check the address and network permissions.</string>
+    <string name="remote_duplicate">That name is taken. Rename the file before uploading.</string>
+    <string name="remote_denied">Access denied. Check your permissions for this folder.</string>
 </resources>
