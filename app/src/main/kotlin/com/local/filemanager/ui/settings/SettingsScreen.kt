@@ -173,6 +173,7 @@ internal fun SettingsContent(
         leadingContent = { Icon(Icons.Rounded.Lock, null) },
       ) { Text(stringResource(R.string.settings_privacy), style = MaterialTheme.typography.bodyMedium) }
     }
+    Updates(versionName)
   }
 }
 

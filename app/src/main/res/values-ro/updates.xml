@@ -1,0 +1,17 @@
+<resources>
+    <string name="check_updates">Caută actualizări</string>
+    <string name="updates_private">Versiunile FenoX sunt private. Vezi-le într-un browser în care ești conectat la GitHub sau verifică aici cu un token cu permisiuni detaliate.</string>
+    <string name="updates_token">Token GitHub (opțional)</string>
+    <string name="updates_scope">Acordă acces doar la realcgcristi/FenoX, cu permisiunea Contents setată la Read-only. FenoX trimite tokenul doar către GitHub pentru această verificare și nu îl salvează.</string>
+    <string name="updates_browse">Vezi versiunile</string>
+    <string name="updates_check">Verifică</string>
+    <string name="updates_retry">Reîncearcă</string>
+    <string name="updates_checking">Se verifică versiunile de pe GitHub…</string>
+    <string name="updates_access">Verifică dacă tokenul are acces de citire la FenoX, apoi introdu-l din nou.</string>
+    <string name="updates_unavailable">Nu s-a putut accesa GitHub. Verifică conexiunea și încearcă din nou mai târziu.</string>
+    <string name="updates_invalid">Nu s-au putut compara versiunile. Vezi versiunile pe GitHub.</string>
+    <string name="updates_browser_error">Nu s-a putut deschide GitHub.</string>
+    <string name="updates_empty">Încă nu există versiuni stabile publicate pe GitHub.</string>
+    <string name="updates_new">FenoX %1$s este disponibil.</string>
+    <string name="updates_current">FenoX %1$s este la zi.</string>
+</resources>

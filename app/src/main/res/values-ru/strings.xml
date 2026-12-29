@@ -204,7 +204,7 @@
     <string name="settings_about">О приложении</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="settings_made_by">Автор @realcgcristi</string>
-    <string name="settings_privacy">Сеть используется для удалённого хранилища. Без аналитики.</string>
+    <string name="settings_privacy">Сеть используется для удалённого хранилища и ручной проверки обновлений. Без аналитики.</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">Видео</string>

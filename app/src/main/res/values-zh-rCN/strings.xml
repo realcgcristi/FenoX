@@ -186,7 +186,7 @@
     <string name="settings_about">关于</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_made_by">作者 @realcgcristi</string>
-    <string name="settings_privacy">仅在访问远程存储时联网。无分析追踪。</string>
+    <string name="settings_privacy">仅在访问远程存储和手动检查更新时联网。无分析追踪。</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">视频</string>
