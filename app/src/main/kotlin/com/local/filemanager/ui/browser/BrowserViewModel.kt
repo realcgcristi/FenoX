@@ -35,8 +35,8 @@ enum class RenameError { InvalidName, AlreadyExists, Failed }
 data class RenameDialogState(
   val path: String,
   val originalName: String,
-  val creating: Boolean = false,
   val input: String,
+  val creating: Boolean = false,
   val isDirectory: Boolean = false,
   val error: RenameError? = null,
   val busy: Boolean = false,
