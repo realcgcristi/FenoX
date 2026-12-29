@@ -55,6 +55,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -249,26 +250,18 @@ internal fun HomeContent(
         .padding(horizontal = 16.dp, vertical = 8.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-      Column(Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
-        if (!hasAccess) {
-          Surface(shape = RoundedCornerShape(28.dp), color = colors.surfaceContainer) {
-            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-              Icon(Icons.Rounded.FolderOpen, null, Modifier.size(44.dp))
-              Text(stringResource(R.string.permission_title), style = type.headlineSmall)
-              Text(stringResource(R.string.permission_body), style = type.bodyLarge, color = colors.onSurfaceVariant)
-              Button(onClick = onGrantAccess, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text(stringResource(R.string.permission_grant))
-              }
-            }
-          }
-        } else {
-          val storage = stats.storage
-          val ready = storage.totalBytes > 0L
+      BoxWithConstraints(Modifier.widthIn(max = 1080.dp).fillMaxWidth()) {
+        val wide = maxWidth >= 700.dp && hasAccess
+        val storage = stats.storage
+        val ready = storage.totalBytes > 0L
+        val night = colors.surface.luminance() < 0.5f
+        val foreground = if (night) colors.onSurface else colors.inverseOnSurface
+        val local = @Composable {
           Surface(
             onClick = { onTileClick(HomeCategory.InternalStorage) },
             shape = RoundedCornerShape(28.dp, 28.dp, 6.dp, 6.dp),
-            color = colors.inverseSurface,
-            contentColor = colors.inverseOnSurface,
+            color = if (night) colors.surfaceContainerHighest else colors.inverseSurface,
+            contentColor = foreground,
           ) {
             Column(Modifier.fillMaxWidth().padding(20.dp)) {
               Row(verticalAlignment = Alignment.CenterVertically) {
@@ -290,8 +283,8 @@ internal fun HomeContent(
                 LinearProgressIndicator(
                   progress = { storage.usedBytes.toFloat() / storage.totalBytes },
                   modifier = Modifier.fillMaxWidth().height(10.dp),
-                  color = colors.inverseOnSurface,
-                  trackColor = colors.inverseOnSurface.copy(alpha = 0.24f),
+                  color = foreground,
+                  trackColor = foreground.copy(alpha = 0.24f),
                   drawStopIndicator = {},
                 )
                 Spacer(Modifier.height(10.dp))
@@ -306,8 +299,9 @@ internal fun HomeContent(
           }
           Shortcut(R.string.cat_storage_analysis, if (ready) stringResource(R.string.storage_used_percent, storage.usedPercent) else "",
             onClick = { onTileClick(HomeCategory.StorageAnalysis) }) { StorageAnalysisIcon(it) }
-
-          Section(R.string.categories)
+        }
+        val categories = @Composable {
+          if (!wide) Section(R.string.categories)
           val items = listOf(
             HomeCategory.Downloads to stats.downloads,
             HomeCategory.Documents to stats.documents,
@@ -355,7 +349,8 @@ internal fun HomeContent(
           }
           Shortcut(R.string.cat_new_files, stringResource(R.string.size_with_count, formatSize(stats.newFiles.sizeBytes), stats.newFiles.count),
             onClick = { onTileClick(HomeCategory.NewFiles) }) { NewFilesIcon(it) }
-
+        }
+        val saved = @Composable {
           if (bookmarks.isNotEmpty()) {
             Section(R.string.bookmarks)
             Column(Modifier.clip(RoundedCornerShape(24.dp)), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -383,11 +378,45 @@ internal fun HomeContent(
             }
           }
         }
-        Section(R.string.cat_network)
-        Shortcut(R.string.providers_title, "", onProviders, first = true) { CloudIcon(it) }
-        Shortcut(R.string.cat_remote_storage, "WebDAV · FTP(S)", onRemote) { RemoteStorageIcon(it) }
-        Spacer(Modifier.height(20.dp))
+        val network = @Composable {
+          Section(R.string.cat_network)
+          Shortcut(R.string.providers_title, "", onProviders, first = true) { CloudIcon(it) }
+          Shortcut(R.string.cat_remote_storage, "WebDAV · FTP(S)", onRemote) { RemoteStorageIcon(it) }
+        }
+        if (wide) {
+          Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+            Column(Modifier.weight(1f)) {
+              local()
+              network()
+            }
+            Column(Modifier.weight(1.15f)) {
+              categories()
+              saved()
+            }
+          }
+        } else {
+          Column {
+            if (!hasAccess) {
+              Surface(shape = RoundedCornerShape(28.dp), color = colors.surfaceContainer) {
+                Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                  Icon(Icons.Rounded.FolderOpen, null, Modifier.size(44.dp))
+                  Text(stringResource(R.string.permission_title), style = type.headlineSmall)
+                  Text(stringResource(R.string.permission_body), style = type.bodyLarge, color = colors.onSurfaceVariant)
+                  Button(onClick = onGrantAccess, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Text(stringResource(R.string.permission_grant))
+                  }
+                }
+              }
+            } else {
+              local()
+              categories()
+              saved()
+            }
+            network()
+          }
+        }
       }
+      Spacer(Modifier.height(20.dp))
     }
   }
 }
