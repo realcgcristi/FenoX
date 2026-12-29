@@ -8,6 +8,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -568,6 +569,7 @@ private fun Source(
   val colors = MaterialTheme.colorScheme
   val text = input.text.toString()
   val scroll = rememberScrollState()
+  val horizontal = rememberScrollState()
   var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
   val page by remember {
     derivedStateOf {
@@ -618,13 +620,25 @@ private fun Source(
       scroll.scrollTo((top.toInt() - scroll.viewportSize / 3).coerceAtLeast(0))
     }
   }
+  LaunchedEffect(match, input.selection, layout) {
+    val result = layout ?: return@LaunchedEffect
+    if (language == null || horizontal.viewportSize <= 0) return@LaunchedEffect
+    val position = match?.start ?: input.selection.end
+    if (position > result.layoutInput.text.length) return@LaunchedEffect
+    val x = result.getCursorRect(position).left.toInt()
+    val margin = horizontal.viewportSize / 8
+    if (x < horizontal.value || x > horizontal.value + horizontal.viewportSize - margin) {
+      horizontal.scrollTo((x - horizontal.viewportSize / 2).coerceAtLeast(0))
+    }
+  }
   Row(Modifier.fillMaxSize().padding(top = 8.dp, bottom = 8.dp, end = 12.dp)) {
     Numbers(starts, line, layout, scroll)
     BasicTextField(
       state = input,
       readOnly = readOnly,
       inputTransformation = newlines,
-      modifier = Modifier.weight(1f).fillMaxHeight(),
+      modifier = Modifier.weight(1f).fillMaxHeight()
+        .then(if (language == null) Modifier else Modifier.horizontalScroll(horizontal)),
       textStyle = MaterialTheme.typography.bodyMedium.copy(
         color = colors.onSurface,
         fontFamily = FontFamily.Monospace,
