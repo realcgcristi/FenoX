@@ -55,6 +55,7 @@ data class RenameDialogState(
 data class DeleteDialogState(
   val paths: List<String>,
   val names: List<String>,
+  val includesFolders: Boolean,
 ) {
   /** Set when exactly one item is being deleted, so the dialog can name it. */
   val singleName: String? get() = if (paths.size == 1) names.firstOrNull() else null
@@ -105,19 +106,22 @@ data class BrowserUiState(
   val selectedEntries: List<FileEntry>
     get() = entries.filter { it.path in selectedPaths }
 
+  fun included(path: String): String? = if (recursive) path.ancestor(selectedPaths) else null
+
   val allSelected: Boolean
     get() = selectedPaths.isNotEmpty() && entries.all {
-      it.path in selectedPaths || recursive && it.path.covered(selectedPaths)
+      it.path in selectedPaths || included(it.path) != null
     }
 }
 
-private fun String.covered(paths: Set<String>): Boolean {
+private fun String.ancestor(paths: Set<String>): String? {
   var slash = lastIndexOf('/')
   while (slash > 0) {
-    if (substring(0, slash) in paths) return true
+    val parent = substring(0, slash)
+    if (parent in paths) return parent
     slash = lastIndexOf('/', slash - 1)
   }
-  return false
+  return null
 }
 
 class BrowserViewModel(
@@ -175,11 +179,11 @@ class BrowserViewModel(
   fun toggleEntry(path: String) {
     val state = _uiState.value
     if (state.busy || state.renameDialog != null || state.deleteDialog != null) return
-    if (state.entries.none { it.path == path }) return
+    if (state.included(path) != null || state.entries.none { it.path == path }) return
     val next = state.selectedPaths.toMutableSet()
     if (!next.remove(path)) {
       if (state.recursive) {
-        next.removeAll { it.startsWith("$path/") || path.startsWith("$it/") }
+        next.removeAll { it.startsWith("$path/") }
       }
       next.add(path)
     }
@@ -190,7 +194,7 @@ class BrowserViewModel(
     val state = _uiState.value
     if (state.busy || state.renameDialog != null || state.deleteDialog != null) return
     val paths = state.entries.mapTo(mutableSetOf()) { it.path }
-    val selection = if (state.recursive) paths.filterNotTo(mutableSetOf()) { it.covered(paths) } else paths
+    val selection = if (state.recursive) paths.filterNotTo(mutableSetOf()) { it.ancestor(paths) != null } else paths
     _uiState.update { it.copy(selectedPaths = selection) }
   }
 
@@ -390,6 +394,7 @@ class BrowserViewModel(
       it.copy(
         deleteDialog = DeleteDialogState(
           paths = entries.map { entry -> entry.path },
+          includesFolders = entries.any { entry -> entry.isDirectory },
           names = entries.map { entry -> entry.path.removePrefix("$currentPath/") },
         ),
       )

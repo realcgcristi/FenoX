@@ -277,4 +277,6 @@
     <string name="video_lock">Lock controls</string>
     <string name="video_unlock">Unlock controls</string>
     <string name="paste_cannot_move">Couldn’t move this item. Try copying it instead.</string>
+    <string name="included_in">Included with %1$s</string>
+    <string name="folder_contents">Selected folders include everything inside, even files outside these results.</string>
 </resources>

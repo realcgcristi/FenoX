@@ -102,6 +102,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
@@ -789,6 +790,13 @@ internal fun BrowserContent(
           Text(stringResource(R.string.search_truncated), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall)
         }
       }
+      if (deep && selectionMode && selectedEntries.any { it.isDirectory }) {
+        Text(
+          stringResource(R.string.folder_contents),
+          Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+          style = MaterialTheme.typography.bodyMedium,
+        )
+      }
       if (state.busy || state.searching) {
         LinearProgressIndicator(
           modifier = Modifier
@@ -848,7 +856,9 @@ internal fun BrowserContent(
           ),
         ) {
           items(state.entries, key = { it.path }) { entry ->
+            val ancestor = if (selectionMode) state.included(entry.path) else null
             FileRow(
+              included = ancestor?.let { stringResource(R.string.included_in, File(it).name) },
               entry = entry,
               grid = grid,
               parent = if (deep) {
@@ -857,7 +867,7 @@ internal fun BrowserContent(
               } else null,
               sizes = sizes,
               selectionMode = selectionMode,
-              selected = entry.path in state.selectedPaths,
+              selected = ancestor != null || entry.path in state.selectedPaths,
               onClick = {
                 if (!state.busy) {
                   when {
@@ -1106,10 +1116,10 @@ private fun DeleteDialog(
     },
     text = {
       Text(
-        text = if (single != null) {
-          stringResource(R.string.delete_message_single, single)
-        } else {
-          stringResource(R.string.delete_message_multiple, dialog.paths.size)
+        text = buildString {
+          append(if (single != null) stringResource(R.string.delete_message_single, single)
+            else stringResource(R.string.delete_message_multiple, dialog.paths.size))
+          if (dialog.includesFolders) append("\n\n" + stringResource(R.string.folder_contents))
         },
         fontSize = 14.5.sp,
         lineHeight = 20.sp,
@@ -1448,6 +1458,7 @@ private fun FileRow(
   entry: FileEntry,
   grid: Boolean,
   parent: String?,
+  included: String?,
   sizes: Boolean,
   selected: Boolean,
   selectionMode: Boolean,
@@ -1466,8 +1477,12 @@ private fun FileRow(
     tile.background(if (selected) highlight else FmCardBg)
   }
   val target = surface.fillMaxWidth()
-    .semantics { if (selectionMode) this.selected = selected }
+    .semantics {
+      if (selectionMode) this.selected = selected
+      if (included != null) stateDescription = included
+    }
     .combinedClickable(
+      enabled = included == null,
       onLongClickLabel = stringResource(R.string.select_item),
       onClick = onClick,
       onLongClick = {
@@ -1475,7 +1490,7 @@ private fun FileRow(
         onLongClick()
       },
     )
-  val detail = parent ?: if (entry.isDirectory) {
+  val detail = included ?: parent ?: if (entry.isDirectory) {
     val count = pluralStringResource(R.plurals.items_count, entry.itemCount, entry.itemCount)
     if (sizes) {
       val size by produceState<Long?>(null, entry) {
