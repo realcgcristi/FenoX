@@ -47,10 +47,12 @@ jobs:
             sleep 3
             adb exec-out screencap -p > access.png
             adb shell appops set com.local.filemanager MANAGE_EXTERNAL_STORAGE allow
+            adb shell mkdir -p /sdcard/Download
             adb shell am force-stop com.local.filemanager
             adb shell am start -W -n com.local.filemanager/.MainActivity
             sleep 4
             adb exec-out screencap -p > home.png
+            python3 .github/screens.py
             adb shell cmd uimode night yes
             sleep 3
             adb exec-out screencap -p > dark.png
