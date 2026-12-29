@@ -7,6 +7,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class Browser(val path: String? = null) : NavKey
 
+@Serializable data class PreviewFile(val path: String) : NavKey
+
 @Serializable data object Connections : NavKey
 
 @Serializable data object Server : NavKey

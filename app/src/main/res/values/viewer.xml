@@ -1,0 +1,6 @@
+<resources>
+    <string name="viewer_zoom">Zoom in</string>
+    <string name="viewer_fit">Fit to screen</string>
+    <string name="viewer_page">Page %1$d of %2$d</string>
+    <string name="viewer_failed">Couldn’t preview this file</string>
+</resources>

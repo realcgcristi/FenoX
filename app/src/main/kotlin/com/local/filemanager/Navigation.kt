@@ -51,6 +51,7 @@ import com.local.filemanager.ui.player.VideoPlayerScreen
 import com.local.filemanager.ui.player.VideoPlayerViewModel
 import com.local.filemanager.ui.settings.LanguageSettingsScreen
 import com.local.filemanager.ui.settings.SettingsScreen
+import com.local.filemanager.ui.viewer.Viewer
 
 @Composable
 fun MainNavigation(settingsStore: SettingsStore) {
@@ -130,6 +131,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
               val hidden by settingsStore.hidden.collectAsStateWithLifecycle()
               BrowserScreen(
                 hidden = hidden,
+                onPreview = { backStack.add(PreviewFile(it)) },
                 onToggleHidden = settingsStore::toggleHidden,
                 onBack = ::goBack,
                 viewModel = vm,
@@ -152,6 +154,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 onOpenSettings = { backStack.add(Settings) },
               )
             }
+            entry<PreviewFile> { key -> Viewer(key.path, ::goBack) }
             entry<Connections> { Providers(::goBack) }
             entry<Server> { RemoteScreen(::goBack) }
             entry<LibraryKey> { key -> Library(key.apps, ::goBack) }

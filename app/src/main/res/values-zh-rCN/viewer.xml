@@ -1,0 +1,6 @@
+<resources>
+    <string name="viewer_zoom">放大</string>
+    <string name="viewer_fit">适应屏幕</string>
+    <string name="viewer_page">第 %1$d 页，共 %2$d 页</string>
+    <string name="viewer_failed">无法预览此文件</string>
+</resources>

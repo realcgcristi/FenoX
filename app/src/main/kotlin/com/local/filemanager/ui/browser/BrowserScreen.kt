@@ -150,6 +150,7 @@ import com.local.filemanager.ui.theme.FmSearchHint
 import com.local.filemanager.ui.theme.FmTeal
 import com.local.filemanager.ui.theme.FmTextPrimary
 import com.local.filemanager.ui.theme.FmTextSecondary
+import com.local.filemanager.ui.viewer.viewable
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -161,6 +162,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun BrowserScreen(
   viewModel: BrowserViewModel,
+  onPreview: (String) -> Unit,
   hidden: Boolean,
   onToggleHidden: () -> Unit,
   onBack: () -> Unit,
@@ -257,7 +259,7 @@ fun BrowserScreen(
           val index = queue.indexOfFirst { it.uri == uri }
           if (index >= 0) onPlayAudio(queue, index)
         }
-        else -> open(entry)
+        else -> if (viewable(entry.name)) onPreview(entry.path) else open(entry)
       }
     },
     onCreate = viewModel::create,
