@@ -53,7 +53,7 @@ internal fun Locations(
           .filter { current == it || current.startsWith("$it/") }.maxByOrNull { it.length }
         val colors = MaterialTheme.colorScheme
         Column(
-          Modifier.width((maxWidth * 0.27f).coerceIn(208.dp, 320.dp)).fillMaxHeight()
+          Modifier.width((this@BoxWithConstraints.maxWidth * 0.27f).coerceIn(208.dp, 320.dp)).fillMaxHeight()
             .background(colors.surface).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp),
           verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
