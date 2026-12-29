@@ -509,7 +509,6 @@ internal fun BrowserContent(
       onNavigateHome = onNavigateHome,
       onSegmentClick = onOpenPath,
       searching = searchActive,
-      onSearch = if (glass && !selectionMode && !searchActive) ({ searchActive = true }) else null,
       backdrop = backdrop,
       grid = grid,
       onToggleGrid = onToggleGrid,
@@ -605,10 +604,8 @@ internal fun BrowserContent(
               }
             }
             else -> {
-              if (!glass || !state.isRoot) {
-                IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
-                  SearchGlyph()
-                }
+              IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
+                SearchGlyph()
               }
               Box {
                 val order = stringResource(sortLabelRes(state.sort))
@@ -937,7 +934,7 @@ internal fun BrowserContent(
               },
             )
           }
-          if (!selectionMode && !clipboard.isActive) {
+          if (!state.isRoot && !selectionMode && !clipboard.isActive) {
             item(span = { GridItemSpan(maxLineSpan) }) {
               Text(
                 stringResource(R.string.selection_hint),
@@ -1476,7 +1473,6 @@ private fun BreadcrumbBar(
   onNavigateHome: () -> Unit,
   onSegmentClick: (String) -> Unit,
   searching: Boolean,
-  onSearch: (() -> Unit)?,
   backdrop: LayerBackdrop?,
   grid: Boolean,
   onToggleGrid: () -> Unit,
@@ -1491,25 +1487,20 @@ private fun BreadcrumbBar(
     IconButton(onClick = onNavigateHome, modifier = Modifier.glass(backdrop).label(R.string.home)) {
       HomeBreadcrumbIcon()
     }
-    if (state.isRoot && onSearch != null) {
-      Row(
-        Modifier.weight(1f).padding(horizontal = 6.dp).glass(backdrop)
-          .clickable(onClick = onSearch, role = Role.Button).padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-      ) {
-        SearchGlyph()
-        Text(stringResource(R.string.search), style = MaterialTheme.typography.bodyLarge, color = FmTextPrimary)
-      }
-    } else Row(
+    Row(
       Modifier.weight(1f).then(if (LocalGlass.current) Modifier.padding(horizontal = 6.dp).glass(backdrop) else Modifier)
         .horizontalScroll(scroll),
       verticalAlignment = Alignment.CenterVertically,
     ) path@{
       if (state.isRoot) {
+        val total = state.entries.size
+        val count = pluralStringResource(R.plurals.items_count, total, total)
         Text(
-          if (searching) stringResource(R.string.internal_storage)
-          else pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
+          when {
+            searching || state.error != null || !state.hasAccess -> stringResource(R.string.internal_storage)
+            total == 0 || state.selectedPaths.isNotEmpty() || state.busy -> count
+            else -> count + " · " + stringResource(R.string.hold_to_select)
+          },
           if (LocalGlass.current) Modifier.padding(horizontal = 12.dp, vertical = 14.dp) else Modifier.padding(start = 4.dp),
           style = MaterialTheme.typography.labelLarge,
           color = FmTextSecondary,

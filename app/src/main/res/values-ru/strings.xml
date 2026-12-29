@@ -302,4 +302,5 @@
     <string name="file_size_smallest">Размер файла (сначала маленькие)</string>
     <string name="transfer_stopped">Передача остановлена</string>
     <string name="transfer_progress">Объект %1$d из %2$d</string>
+    <string name="hold_to_select">Удерживайте для выбора</string>
 </resources>
