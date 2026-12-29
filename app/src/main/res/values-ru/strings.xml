@@ -260,4 +260,7 @@
     <string name="remote_unreachable">Сервер недоступен. Проверьте адрес и доступ к сети.</string>
     <string name="remote_duplicate">Такое имя уже есть. Переименуйте файл перед загрузкой.</string>
     <string name="remote_denied">Доступ запрещён. Проверьте права на эту папку.</string>
+    <string name="select_item">Выбрать</string>
+    <string name="selection_hint">Нажмите и удерживайте файл или папку, чтобы выбрать</string>
+    <string name="source_folder">Из %1$s</string>
 </resources>

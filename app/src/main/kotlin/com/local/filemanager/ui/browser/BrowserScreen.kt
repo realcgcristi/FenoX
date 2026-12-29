@@ -43,6 +43,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -656,8 +657,25 @@ internal fun BrowserContent(
           IconButton(onClick = onClearClipboard, enabled = !state.busy, modifier = Modifier.label(R.string.action_clear_clipboard)) {
             CloseGlyph()
           }
-          Text(pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count),
-            modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+          val first = File(clipboard.paths.first())
+          Column(Modifier.weight(1f)) {
+            Text(
+              if (clipboard.count == 1) first.name else pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count),
+              style = MaterialTheme.typography.labelLarge,
+              maxLines = 1,
+              overflow = TextOverflow.MiddleEllipsis,
+            )
+            val root = Environment.getExternalStorageDirectory()
+            val source = if (first.parentFile == root) stringResource(R.string.internal_storage)
+              else first.parent.orEmpty().removePrefix(root.path)
+            Text(
+              stringResource(R.string.source_folder, source),
+              style = MaterialTheme.typography.bodySmall,
+              color = FmTextSecondary,
+              maxLines = 1,
+              overflow = TextOverflow.MiddleEllipsis,
+            )
+          }
           Button(onClick = onPasteHere, enabled = !state.busy) {
             PasteGlyph(Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
@@ -687,18 +705,31 @@ internal fun BrowserContent(
         )
       }
       when {
-        !state.hasAccess -> CenteredMessage(stringResource(R.string.permission_denied))
+        !state.hasAccess -> Column(
+          Modifier.fillMaxSize().padding(24.dp),
+          horizontalAlignment = Alignment.CenterHorizontally,
+          verticalArrangement = Arrangement.Center,
+        ) {
+          Text(stringResource(R.string.permission_denied))
+          Button(onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
+        }
         state.loading && state.entries.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
           CircularProgressIndicator()
         }
         state.error != null -> CenteredMessage(stringResource(R.string.error_listing, state.error))
-        state.entries.isEmpty() -> CenteredMessage(
+        state.entries.isEmpty() -> Column(
+          Modifier.fillMaxSize().padding(24.dp),
+          horizontalAlignment = Alignment.CenterHorizontally,
+          verticalArrangement = Arrangement.Center,
+        ) {
           if (state.query.isNotBlank()) {
-            stringResource(R.string.no_search_results, state.query)
+            Text(stringResource(R.string.no_search_results, state.query))
+            TextButton(onClick = { onQueryChange("") }) { Text(stringResource(R.string.clear_search)) }
           } else {
-            stringResource(R.string.empty_folder)
+            Text(stringResource(R.string.empty_folder))
+            TextButton(onClick = { onCreate(true) }, enabled = !state.busy) { Text(stringResource(R.string.new_folder)) }
           }
-        )
+        }
         else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
           items(state.entries, key = { it.path }) { entry ->
             FileRow(
@@ -726,6 +757,16 @@ internal fun BrowserContent(
               thickness = 1.dp,
               modifier = Modifier.padding(start = 70.dp),
             )
+          }
+          if (!selectionMode && !clipboard.isActive) {
+            item {
+              Text(
+                stringResource(R.string.selection_hint),
+                Modifier.padding(20.dp),
+                color = FmTextSecondary,
+                style = MaterialTheme.typography.bodySmall,
+              )
+            }
           }
         }
       }
@@ -781,7 +822,14 @@ private fun SelectionActionBar(
   var expanded by remember { mutableStateOf(false) }
   val canShare = selectedEntries.none { it.isDirectory }
   Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
-    HorizontalFloatingToolbar(expanded = true, contentPadding = PaddingValues(horizontal = 10.dp)) {
+    HorizontalFloatingToolbar(
+      expanded = true,
+      contentPadding = PaddingValues(horizontal = 10.dp),
+      colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
+        toolbarContainerColor = MaterialTheme.colorScheme.inverseSurface,
+        toolbarContentColor = MaterialTheme.colorScheme.inverseOnSurface,
+      ),
+    ) {
       SelectionAction(stringResource(R.string.action_copy), enabled, onCopy) { CopyGlyph() }
       SelectionAction(stringResource(R.string.action_cut), enabled, onCut) { CutGlyph() }
       SelectionAction(stringResource(R.string.action_delete), enabled, onDelete) { DeleteGlyph() }
@@ -1168,6 +1216,15 @@ private fun BreadcrumbBar(
     IconButton(onClick = onNavigateHome, modifier = Modifier.label(R.string.home)) {
       HomeBreadcrumbIcon()
     }
+    if (state.isRoot) {
+      Text(
+        pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
+        Modifier.padding(start = 4.dp),
+        style = MaterialTheme.typography.labelLarge,
+        color = FmTextSecondary,
+      )
+      return@Row
+    }
     val root = Environment.getExternalStorageDirectory().absolutePath
     val segments = listOf(BrowserSegment(stringResource(R.string.internal_storage), root)) + state.segments
     segments.forEachIndexed { index, segment ->
@@ -1205,6 +1262,7 @@ private fun FileRow(
       .background(if (selected) highlight else FmCardBg)
       .semantics { if (selectionMode) this.selected = selected }
       .combinedClickable(
+        onLongClickLabel = stringResource(R.string.select_item),
         onClick = onClick,
         onLongClick = {
           haptics.performHapticFeedback(HapticFeedbackType.LongPress)
