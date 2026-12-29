@@ -339,7 +339,7 @@ class BrowserViewModel(
   fun confirmRename() {
     val state = _uiState.value
     val dialog = state.renameDialog ?: return
-    if (state.busy || dialog.busy) return
+    if (state.busy || dialog.busy || state.searching) return
     if (!dialog.creating && dialog.path !in state.selectedPaths) return dismissRenameDialog()
     val source = File(dialog.path)
     if (!source.exists()) {
@@ -558,7 +558,7 @@ class BrowserViewModel(
     val access = if (refresh) repository.hasStorageAccess() else _uiState.value.hasAccess
     val deep = access && recursive && query.isNotBlank()
     val cache = rawEntries.takeIf { access && !deep }
-    val reset = clear || !access || deep
+    val reset = clear || !access
     _uiState.update { state ->
       state.copy(
         query = query,

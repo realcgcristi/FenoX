@@ -914,7 +914,8 @@ internal fun BrowserContent(
   if (renameDialog != null) {
     RenameDialog(
       dialog = renameDialog,
-      busy = state.busy,
+      parent = if (deep) File(renameDialog.path).parent?.removePrefix(state.path)?.trimStart('/') else null,
+      busy = state.busy || state.searching,
       onNameChange = onRenameInputChange,
       onConfirm = onConfirmRename,
       onDismiss = onDismissRename,
@@ -1272,6 +1273,7 @@ private fun formatDateTime(millis: Long): String =
 @Composable
 private fun RenameDialog(
   dialog: RenameDialogState,
+  parent: String?,
   busy: Boolean,
   onNameChange: (String) -> Unit,
   onConfirm: () -> Unit,
@@ -1286,7 +1288,8 @@ private fun RenameDialog(
     val name = dialog.originalName
     val dot = name.lastIndexOf('.')
     val selectEnd = if (!dialog.isDirectory && dot > 0) dot else name.length
-    mutableStateOf(TextFieldValue(dialog.input, selection = TextRange(0, selectEnd)))
+    val selection = if (dialog.input == name) TextRange(0, selectEnd) else TextRange(dialog.input.length)
+    mutableStateOf(TextFieldValue(dialog.input, selection = selection))
   }
 
   LaunchedEffect(Unit) {
@@ -1316,6 +1319,9 @@ private fun RenameDialog(
     },
     text = {
       Column {
+        if (!parent.isNullOrEmpty()) {
+          Text(parent, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+        }
         OutlinedTextField(
           value = value,
           onValueChange = { updated ->
