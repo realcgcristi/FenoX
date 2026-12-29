@@ -152,6 +152,7 @@ data class BrowserUiState(
   val renameDialog: RenameDialogState? = null,
   val deleteDialog: DeleteDialogState? = null,
   val propertiesDialog: PropertiesDialogState? = null,
+  val transfer: Int? = null,
 ) {
   val filtering get() = query.isNotBlank() || filters.active
 
@@ -198,6 +199,9 @@ class BrowserViewModel(
   private val savedSort = settings.order(currentPath)
   private var rawEntries: List<FileEntry>? = null
   private var lookup: Job? = null
+  @Volatile private var stopping = false
+
+  fun stop() { stopping = true }
 
   private val _uiState = MutableStateFlow(
     BrowserUiState(
@@ -332,18 +336,20 @@ class BrowserViewModel(
     val cut = clipboard.mode == ClipboardMode.Cut
     val sources = clipboard.paths
     val destination = File(currentPath)
-    _uiState.update { it.copy(busy = true, selectedPaths = emptySet()) }
+    stopping = false
+    _uiState.update { it.copy(busy = true, selectedPaths = emptySet(), transfer = 0) }
     viewModelScope.launch {
-      // Runs to completion even if the user leaves this folder mid-paste.
       val result = withContext(Dispatchers.IO + NonCancellable) {
-        val outcome = FileOperations.paste(sources, destination, cut)
+        val outcome = FileOperations.paste(sources, destination, cut, cancelled = { stopping }) { index ->
+          _uiState.update { it.copy(transfer = index) }
+        }
         FileClipboard.finish(clipboard, outcome)
         if (outcome.completedDestinations.isNotEmpty()) {
           repository.notifyFilesChanged(outcome.completedDestinations)
         }
         outcome
       }
-      _uiState.update { it.copy(busy = false) }
+      _uiState.update { it.copy(busy = false, transfer = null) }
       reload(showLoading = false)
       send(BrowserEvent.PasteFinished(result))
     }

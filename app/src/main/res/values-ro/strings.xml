@@ -294,4 +294,6 @@
     <string name="deselect_item">Deselectează</string>
     <string name="file_size_largest">Mărime fișier (descrescător)</string>
     <string name="file_size_smallest">Mărime fișier (crescător)</string>
+    <string name="transfer_stopped">Transfer oprit</string>
+    <string name="transfer_progress">Elementul %1$d din %2$d</string>
 </resources>

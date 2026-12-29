@@ -282,4 +282,6 @@
     <string name="deselect_item">取消选择</string>
     <string name="file_size_largest">文件大小（从大到小）</string>
     <string name="file_size_smallest">文件大小（从小到大）</string>
+    <string name="transfer_stopped">传输已停止</string>
+    <string name="transfer_progress">第 %1$d 项，共 %2$d 项</string>
 </resources>

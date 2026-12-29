@@ -341,6 +341,7 @@ fun BrowserScreen(
       onCopySelected = { viewModel.copySelected() },
       onCutSelected = { viewModel.cutSelected() },
       onPasteHere = { viewModel.pasteHere() },
+      onStop = viewModel::stop,
       onClearClipboard = { viewModel.clearClipboard() },
       onStartRename = { viewModel.startRename(it) },
       onShareSelected = { shareSelected() },
@@ -413,6 +414,7 @@ private fun pasteResultMessage(context: Context, result: PasteResult): String {
     File(item.path).name + " · " + reason
   }
   val parts = ArrayList<String>()
+  if (result.stopped) parts += context.getString(R.string.transfer_stopped)
   if (result.pastedCount > 0) {
     parts += context.resources.getQuantityString(
       if (result.cut) R.plurals.paste_moved_done else R.plurals.paste_copied_done,
@@ -460,6 +462,7 @@ internal fun BrowserContent(
   onCopySelected: () -> Unit = {},
   onCutSelected: () -> Unit = {},
   onPasteHere: () -> Unit = {},
+  onStop: () -> Unit = {},
   onClearClipboard: () -> Unit = {},
   onStartRename: (FileEntry) -> Unit = {},
   onShareSelected: () -> Unit = {},
@@ -760,10 +763,11 @@ internal fun BrowserContent(
           IconButton(onClick = onClearClipboard, enabled = !state.busy, modifier = Modifier.crystal().label(R.string.action_clear_clipboard)) {
             CloseGlyph()
           }
-          val first = File(clipboard.paths.first())
+          val index = state.transfer
+          val first = File(clipboard.paths.getOrNull(index ?: 0) ?: clipboard.paths.first())
           Column(Modifier.weight(1f)) {
             Text(
-              if (clipboard.count == 1) first.name else pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count),
+              if (clipboard.count == 1 || index != null) first.name else pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count),
               style = MaterialTheme.typography.labelLarge,
               maxLines = 1,
               overflow = TextOverflow.MiddleEllipsis,
@@ -775,14 +779,17 @@ internal fun BrowserContent(
               else -> first.parent.orEmpty().removePrefix(root.path)
             }
             Text(
-              stringResource(R.string.source_folder, source),
+              if (index != null) stringResource(R.string.transfer_progress, index + 1, clipboard.count)
+              else stringResource(R.string.source_folder, source),
               style = MaterialTheme.typography.bodySmall,
               color = if (glass) FmTextPrimary else FmTextSecondary,
               maxLines = 1,
               overflow = TextOverflow.MiddleEllipsis,
             )
           }
-          ActionButton(onClick = onPasteHere, enabled = writable) {
+          if (index != null) {
+            ActionButton(onClick = onStop) { Text(stringResource(R.string.rename_cancel)) }
+          } else ActionButton(onClick = onPasteHere, enabled = writable) {
             PasteGlyph(Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(if (clipboard.mode == ClipboardMode.Cut) R.string.move_here else R.string.copy_here))
