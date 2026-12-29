@@ -1,71 +1,52 @@
 package com.local.filemanager.ui.theme
 
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 
-private val LightColorScheme = lightColorScheme(
-  primary = primaryLight,
-  onPrimary = onPrimaryLight,
-  secondary = secondaryLight,
-  onSecondary = Color.White,
-  tertiary = tertiaryLight,
-  onTertiary = Color(0xFF3B2A00),
-  background = backgroundLight,
-  onBackground = onSurfaceLight,
-  surface = surfaceLight,
-  onSurface = onSurfaceLight,
-  surfaceVariant = surfaceVariantLight,
-  onSurfaceVariant = onSurfaceVariantLight,
-  outline = outlineLight,
-  error = errorLight,
-)
+private fun monochrome(dark: Boolean) = with(if (dark) darkColorScheme() else lightColorScheme()) {
+  fun tone(day: Int, night: Int) = (if (dark) night else day).let { Color(it, it, it) }
+  val paper = tone(244, 16)
+  val card = tone(255, 32)
+  val ink = tone(23, 245)
+  val muted = tone(85, 188)
+  val fill = tone(225, 58)
+  val strong = tone(48, 225)
+  copy(
+    primary = ink, onPrimary = paper, primaryContainer = fill, onPrimaryContainer = ink,
+    secondary = strong, onSecondary = paper, secondaryContainer = fill, onSecondaryContainer = ink,
+    tertiary = strong, onTertiary = paper, tertiaryContainer = fill, onTertiaryContainer = ink,
+    background = paper, onBackground = ink, surface = paper, onSurface = ink,
+    surfaceVariant = fill, onSurfaceVariant = muted, surfaceTint = Color.Transparent,
+    surfaceDim = tone(218, 16), surfaceBright = tone(255, 65),
+    surfaceContainerLowest = tone(255, 8), surfaceContainerLow = tone(250, 25),
+    surfaceContainer = card, surfaceContainerHigh = tone(237, 44), surfaceContainerHighest = fill,
+    inverseSurface = ink, inverseOnSurface = paper, inversePrimary = paper,
+    error = ink, onError = paper, errorContainer = fill, onErrorContainer = ink,
+    outline = tone(110, 150), outlineVariant = tone(210, 77), scrim = Color.Black,
+    primaryFixed = Color.LightGray, primaryFixedDim = Color.Gray,
+    onPrimaryFixed = Color.Black, onPrimaryFixedVariant = Color.DarkGray,
+    secondaryFixed = Color.LightGray, secondaryFixedDim = Color.Gray,
+    onSecondaryFixed = Color.Black, onSecondaryFixedVariant = Color.DarkGray,
+    tertiaryFixed = Color.LightGray, tertiaryFixedDim = Color.Gray,
+    onTertiaryFixed = Color.Black, onTertiaryFixedVariant = Color.DarkGray,
+  )
+}
 
-private val DarkColorScheme = darkColorScheme(
-  primary = Color(0xFF4DB6AC),
-  onPrimary = Color(0xFF00332E),
-  secondary = Color(0xFFB0BEC5),
-  onSecondary = Color(0xFF1C2A30),
-  tertiary = Color(0xFFF2B65A),
-  onTertiary = Color(0xFF3F2A00),
-  background = DarkPalette.screenBg,
-  onBackground = DarkPalette.textPrimary,
-  surface = DarkPalette.cardBg,
-  onSurface = DarkPalette.textPrimary,
-  surfaceVariant = Color(0xFF2A2A2A),
-  onSurfaceVariant = DarkPalette.textSecondary,
-  outline = Color(0xFF6F6F6F),
-  error = Color(0xFFF2B8B5),
-  onError = Color(0xFF601410),
-  surfaceContainerLowest = Color(0xFF0D0D0D),
-  surfaceContainerLow = Color(0xFF191919),
-  surfaceContainer = Color(0xFF1E1E1E),
-  surfaceContainerHigh = Color(0xFF282828),
-  surfaceContainerHighest = Color(0xFF333333),
-  surfaceBright = Color(0xFF383838),
-  surfaceDim = Color(0xFF121212),
-  inverseSurface = Color(0xFFEAEAEA),
-  inverseOnSurface = Color(0xFF1E1E1E),
-  inversePrimary = Color(0xFF1A7F74),
-)
+private val light = monochrome(false)
+private val dark = monochrome(true)
 
-/**
- * App theme. [darkTheme] is driven only by the user's Light/Dark choice in
- * Settings — the app never follows the system theme on its own.
- */
 @Composable
 fun FileManagerTheme(
-  darkTheme: Boolean = false,
+  darkTheme: Boolean = isSystemInDarkTheme(),
   content: @Composable () -> Unit,
 ) {
-  CompositionLocalProvider(LocalFmPalette provides if (darkTheme) DarkPalette else LightPalette) {
-    MaterialTheme(
-      colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
-      typography = Typography,
-      content = content,
-    )
-  }
+  MaterialExpressiveTheme(
+    colorScheme = if (darkTheme) dark else light,
+    typography = Typography,
+    content = content,
+  )
 }

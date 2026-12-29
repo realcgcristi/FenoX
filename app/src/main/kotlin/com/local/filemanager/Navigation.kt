@@ -36,6 +36,7 @@ import com.local.filemanager.ui.analysis.AnalysisScreen
 import com.local.filemanager.ui.analysis.AnalysisViewModel
 import com.local.filemanager.ui.browser.BrowserScreen
 import com.local.filemanager.ui.browser.BrowserViewModel
+import com.local.filemanager.ui.home.Library
 import com.local.filemanager.ui.home.HomeScreen
 import com.local.filemanager.ui.home.HomeViewModel
 import com.local.filemanager.ui.media.MediaScreen
@@ -100,6 +101,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               HomeScreen(
                 onOpenFolder = { path -> backStack.add(Browser(path)) },
+                onLibrary = { backStack.add(LibraryKey(it)) },
                 onOpenAnalysis = { backStack.add(Analysis) },
                 onOpenMedia = { kind -> backStack.add(Media(kind.name)) },
                 onOpenSettings = { backStack.add(Settings) },
@@ -116,9 +118,19 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               BrowserScreen(
+                onBack = ::goBack,
                 viewModel = vm,
                 onNavigateHome = { goHome() },
-                onOpenPath = { path -> backStack.add(Browser(path)) },
+                onOpenPath = { path ->
+                  val root = android.os.Environment.getExternalStorageDirectory().absolutePath
+                  val target = Browser(path.takeUnless { it == root })
+                  val index = backStack.indexOfLast { it == target }
+                  if (index < 0) {
+                    backStack.add(target)
+                  } else {
+                    while (backStack.lastIndex > index) goBack()
+                  }
+                },
                 onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
                 onPlayAudio = { tracks, index -> playAudio(tracks, index) },
                 bookmarkedPaths = bookmarks,
@@ -127,6 +139,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 onOpenSettings = { backStack.add(Settings) },
               )
             }
+            entry<LibraryKey> { key -> Library(key.apps, ::goBack) }
             entry<Analysis> {
               val vm: AnalysisViewModel = viewModel { AnalysisViewModel(FileRepository(appContext)) }
               AnalysisScreen(

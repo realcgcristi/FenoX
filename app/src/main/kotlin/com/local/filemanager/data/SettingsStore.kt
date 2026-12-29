@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 
-enum class ThemeMode { Light, Dark }
+enum class ThemeMode { System, Light, Dark }
 
 /** Screen transition style. [Instant] skips animations to save CPU on slower devices. */
 enum class TransitionMode { Fade, Instant }
@@ -23,10 +23,6 @@ enum class AppLanguage(val languageTag: String?) {
   Russian("ru"),
 }
 
-/**
- * Local-only user preferences stored in SharedPreferences.
- * The theme is chosen explicitly by the user and never changes on its own.
- */
 class SettingsStore private constructor(context: Context) {
 
   private val prefs = context.applicationContext
@@ -95,7 +91,7 @@ class SettingsStore private constructor(context: Context) {
 
   private fun readThemeMode(): ThemeMode {
     val stored = prefs.getString(KEY_THEME, null)
-    return ThemeMode.entries.firstOrNull { it.name == stored } ?: ThemeMode.Light
+    return ThemeMode.entries.firstOrNull { it.name == stored } ?: ThemeMode.System
   }
 
   private fun readTransitionMode(): TransitionMode {

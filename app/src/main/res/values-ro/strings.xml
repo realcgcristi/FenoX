@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Fenox</string>
+    <string name="app_name">FenoX</string>
 
     <!-- Home -->
     <string name="menu">Meniu</string>
@@ -34,7 +34,7 @@
 
     <!-- Permissions -->
     <string name="permission_title">Este necesar accesul la stocare</string>
-    <string name="permission_body">Pentru a răsfoi toate fișierele de pe acest dispozitiv, permite „Acces la toate fișierele” pentru Fenox.</string>
+    <string name="permission_body">Pentru a răsfoi toate fișierele de pe acest dispozitiv, permite „Acces la toate fișierele” pentru FenoX.</string>
     <string name="permission_grant">Acordă accesul</string>
     <string name="permission_granted">Acces la stocare acordat</string>
     <string name="permission_denied">Accesul la stocare este necesar pentru a răsfoi fișierele.</string>
@@ -184,12 +184,11 @@
     <string name="settings_theme_dark">Întunecat</string>
     <string name="settings_theme_light_desc">Fundal deschis cu text închis</string>
     <string name="settings_theme_dark_desc">Culori întunecate, potrivite pentru lumină slabă</string>
-    <string name="settings_theme_note">Tema se schimbă doar când o alegi aici. Nu comută niciodată automat.</string>
     <string name="settings_transitions">Tranziții</string>
     <string name="settings_transition_fade">Estompată</string>
     <string name="settings_transition_instant">Instant</string>
     <string name="settings_transition_fade_desc">Estompare lină între ecrane</string>
-    <string name="settings_transition_instant_desc">Fără animații — folosește mai puțin CPU pe dispozitivele mai lente</string>
+    <string name="settings_transition_instant_desc">Fără animații între ecrane</string>
     <string name="settings_transition_note">„Instant” omite animațiile ecranelor pentru a reduce utilizarea CPU pe dispozitivele mai slabe.</string>
     <string name="settings_language">Limbă</string>
     <string name="settings_languages_and_input">Limbi și introducere</string>
@@ -219,4 +218,9 @@
     <string name="player_rotate">Rotește ecranul</string>
     <string name="player_unknown_artist">Artist necunoscut</string>
     <string name="player_unknown_title">Titlu necunoscut</string>
+    <string name="settings_theme_system">Implicită</string>
+    <string name="settings_theme_system_desc">Urmează tema dispozitivului</string>
+    <string name="categories">Categorii</string>
+    <string name="copy_here">Copiază aici</string>
+    <string name="move_here">Mută aici</string>
 </resources>

@@ -2,8 +2,8 @@ package com.local.filemanager.ui.browser
 
 import android.content.Context
 import android.net.Uri
+import android.os.Environment
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,11 +12,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,7 +22,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -34,11 +31,13 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -75,26 +74,22 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntRect
-import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Popup
-import androidx.compose.ui.window.PopupPositionProvider
-import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.CompressOutcome
 import com.local.filemanager.data.DeleteIssue
 import com.local.filemanager.data.DeleteResult
@@ -110,6 +105,7 @@ import com.local.filemanager.data.formatDate
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.playback.AudioTrack
 import com.local.filemanager.playback.fileEntryToTrack
+import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.BookmarkGlyph
 import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.icons.CloseGlyph
@@ -123,7 +119,6 @@ import com.local.filemanager.ui.icons.FolderBadge
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.HomeBreadcrumbIcon
 import com.local.filemanager.ui.icons.InfoGlyph
-import com.local.filemanager.ui.icons.MenuGlyph
 import com.local.filemanager.ui.icons.MoreGlyph
 import com.local.filemanager.ui.icons.OpenWithGlyph
 import com.local.filemanager.ui.icons.PasteGlyph
@@ -133,34 +128,30 @@ import com.local.filemanager.ui.icons.SelectionCheckGlyph
 import com.local.filemanager.ui.icons.SettingsGlyph
 import com.local.filemanager.ui.icons.ShareGlyph
 import com.local.filemanager.ui.icons.SortGlyph
-import com.local.filemanager.ui.icons.StorageCrumbIcon
-import com.local.filemanager.ui.icons.UsagePieGlyph
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.FmAccentRed
 import com.local.filemanager.ui.theme.FmAppBar
 import com.local.filemanager.ui.theme.FmAppBarContent
 import com.local.filemanager.ui.theme.FmBarTrack
-import com.local.filemanager.ui.theme.FmBreadcrumbBg
 import com.local.filemanager.ui.theme.FmCardBg
-import com.local.filemanager.ui.theme.FmChipBg
 import com.local.filemanager.ui.theme.FmChipBorder
 import com.local.filemanager.ui.theme.FmDivider
 import com.local.filemanager.ui.theme.FmSearchHint
 import com.local.filemanager.ui.theme.FmTeal
 import com.local.filemanager.ui.theme.FmTextPrimary
 import com.local.filemanager.ui.theme.FmTextSecondary
-import com.local.filemanager.ui.theme.FmTileBorder
-import com.local.filemanager.ui.theme.LocalFmPalette
-import kotlinx.coroutines.launch
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 @Composable
 fun BrowserScreen(
   viewModel: BrowserViewModel,
+  onBack: () -> Unit,
   onNavigateHome: () -> Unit,
   onOpenPath: (String) -> Unit,
   onPlayVideo: (uri: String, title: String) -> Unit,
@@ -210,8 +201,7 @@ fun BrowserScreen(
     }
   }
 
-  fun openSelectedWith() {
-    val entry = state.selectedEntries.singleOrNull() ?: return
+  fun open(entry: FileEntry) {
     if (entry.isDirectory) return
     val intent = FileSharing.buildOpenIntent(context, File(entry.path))
     if (intent != null && runCatching { context.startActivity(intent) }.isSuccess) {
@@ -237,6 +227,7 @@ fun BrowserScreen(
     clipboard = clipboard,
     snackbarHostState = snackbarHostState,
     onOpenPath = onOpenPath,
+    onBack = onBack,
     onNavigateHome = onNavigateHome,
     onRefresh = { viewModel.refresh() },
     onQueryChange = { viewModel.setQuery(it) },
@@ -253,7 +244,7 @@ fun BrowserScreen(
           val index = queue.indexOfFirst { it.uri == uri }
           if (index >= 0) onPlayAudio(queue, index)
         }
-        else -> Unit
+        else -> open(entry)
       }
     },
     onSelectEntry = { viewModel.selectEntry(it) },
@@ -265,7 +256,7 @@ fun BrowserScreen(
     onClearClipboard = { viewModel.clearClipboard() },
     onStartRename = { viewModel.startRename(it) },
     onShareSelected = { shareSelected() },
-    onOpenSelectedWith = { openSelectedWith() },
+    onOpenSelectedWith = { state.selectedEntries.singleOrNull()?.let(::open) },
     onRenameInputChange = { viewModel.setRenameInput(it) },
     onConfirmRename = { viewModel.confirmRename() },
     onDismissRename = { viewModel.dismissRenameDialog() },
@@ -367,6 +358,7 @@ internal fun BrowserContent(
   onQueryChange: (String) -> Unit,
   onSortChange: (SortOption) -> Unit,
   clipboard: FileClipboardState = FileClipboardState(),
+  onBack: () -> Unit = onNavigateHome,
   onOpenFile: (FileEntry) -> Unit = {},
   onSelectEntry: (String) -> Unit = {},
   onToggleEntry: (String) -> Unit = {},
@@ -397,7 +389,7 @@ internal fun BrowserContent(
   var moreExpanded by remember { mutableStateOf(false) }
 
   val selectionMode = state.selectedPaths.isNotEmpty()
-  val selectedEntries = state.selectedEntries
+  val selectedEntries = if (selectionMode) state.selectedEntries else emptyList()
 
   BackHandler(enabled = selectionMode) { onClearSelection() }
   BackHandler(enabled = !selectionMode && searchActive) {
@@ -416,20 +408,21 @@ internal fun BrowserContent(
             selectionMode -> {
               Text(
                 text = stringResource(R.string.selected_count, state.selectedPaths.size),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Medium,
+                style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
             }
             searchActive -> {
+              val focus = remember { FocusRequester() }
+              LaunchedEffect(Unit) { focus.requestFocus() }
               BasicTextField(
                 value = state.query,
                 onValueChange = onQueryChange,
                 singleLine = true,
-                textStyle = TextStyle(color = FmAppBarContent, fontSize = 17.sp),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = FmAppBarContent),
                 cursorBrush = SolidColor(FmAppBarContent),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 decorationBox = { innerTextField ->
                   Box {
                     if (state.query.isEmpty()) {
@@ -447,8 +440,7 @@ internal fun BrowserContent(
             else -> {
               Text(
                 text = if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Medium,
+                style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
@@ -457,12 +449,18 @@ internal fun BrowserContent(
         },
         navigationIcon = {
           if (selectionMode) {
-            IconButton(onClick = onClearSelection) {
+            IconButton(onClick = onClearSelection, modifier = Modifier.label(R.string.rename_cancel)) {
               CloseGlyph(tint = FmAppBarContent)
             }
           } else {
-            IconButton(onClick = onNavigateHome) {
-              MenuGlyph()
+            IconButton(
+              onClick = if (searchActive) ({
+                onQueryChange("")
+                searchActive = false
+              }) else onBack,
+              modifier = Modifier.label(R.string.navigate_up),
+            ) {
+              BackArrowGlyph()
             }
           }
         },
@@ -471,6 +469,7 @@ internal fun BrowserContent(
             selectionMode -> Unit
             searchActive -> {
               IconButton(
+                modifier = Modifier.label(R.string.clear_search),
                 onClick = {
                   onQueryChange("")
                   searchActive = false
@@ -480,16 +479,11 @@ internal fun BrowserContent(
               }
             }
             else -> {
-              if (clipboard.isActive) {
-                IconButton(onClick = onPasteHere, enabled = !state.busy) {
-                  PasteGlyph(tint = if (state.busy) FmAppBarContent.copy(alpha = 0.4f) else FmAppBarContent)
-                }
-              }
-              IconButton(onClick = { searchActive = true }) {
+              IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
                 SearchGlyph()
               }
               Box {
-                IconButton(onClick = { sortExpanded = true }) {
+                IconButton(onClick = { sortExpanded = true }, modifier = Modifier.label(R.string.sort)) {
                   SortGlyph()
                 }
                 DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
@@ -512,28 +506,26 @@ internal fun BrowserContent(
                 }
               }
               Box {
-                IconButton(onClick = { moreExpanded = true }) {
+                IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) {
                   MoreGlyph()
                 }
                 DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
-                  if (clipboard.isActive) {
-                    DropdownMenuItem(
-                      text = { Text(stringResource(R.string.action_paste_here)) },
-                      enabled = !state.busy,
-                      onClick = {
-                        moreExpanded = false
-                        onPasteHere()
-                      },
-                    )
-                    DropdownMenuItem(
-                      text = { Text(stringResource(R.string.action_clear_clipboard)) },
-                      enabled = !state.busy,
-                      onClick = {
-                        moreExpanded = false
-                        onClearClipboard()
-                      },
-                    )
-                  }
+                  DropdownMenuItem(
+                    text = { Text(stringResource(if (isCurrentBookmarked) R.string.action_remove_bookmark else R.string.action_add_bookmark)) },
+                    leadingIcon = { BookmarkGlyph(filled = isCurrentBookmarked) },
+                    onClick = {
+                      moreExpanded = false
+                      onToggleBookmark()
+                    },
+                  )
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.settings)) },
+                    leadingIcon = { SettingsGlyph() },
+                    onClick = {
+                      moreExpanded = false
+                      onOpenSettings()
+                    },
+                  )
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.refresh)) },
                     onClick = {
@@ -559,18 +551,32 @@ internal fun BrowserContent(
         SelectionActionBar(
           selectedEntries = selectedEntries,
           enabled = !state.busy,
-          isBookmarked = isCurrentBookmarked,
           onCopy = onCopySelected,
           onCut = onCutSelected,
           onRename = { selectedEntries.singleOrNull()?.let(onStartRename) },
           onDelete = onStartDelete,
           onQuickShare = onShareSelected,
           onOpenWith = onOpenSelectedWith,
-          onToggleBookmark = onToggleBookmark,
           onCompress = onCompressSelected,
           onProperties = onShowProperties,
-          onOpenSettings = onOpenSettings,
         )
+      } else if (clipboard.isActive) {
+        Row(
+          Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          IconButton(onClick = onClearClipboard, enabled = !state.busy, modifier = Modifier.label(R.string.action_clear_clipboard)) {
+            CloseGlyph()
+          }
+          Text(pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count),
+            modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+          Button(onClick = onPasteHere, enabled = !state.busy) {
+            PasteGlyph(Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(if (clipboard.mode == ClipboardMode.Cut) R.string.move_here else R.string.copy_here))
+          }
+        }
       }
     },
   ) { innerPadding ->
@@ -672,213 +678,61 @@ internal fun BrowserContent(
 private fun SelectionActionBar(
   selectedEntries: List<FileEntry>,
   enabled: Boolean,
-  isBookmarked: Boolean,
   onCopy: () -> Unit,
   onCut: () -> Unit,
   onRename: () -> Unit,
   onDelete: () -> Unit,
   onQuickShare: () -> Unit,
   onOpenWith: () -> Unit,
-  onToggleBookmark: () -> Unit,
   onCompress: () -> Unit,
   onProperties: () -> Unit,
-  onOpenSettings: () -> Unit,
 ) {
   val single = selectedEntries.singleOrNull()
-  val hasSelection = selectedEntries.isNotEmpty()
-  val canCopyCut = enabled && hasSelection
-  val canRename = enabled && single != null
-  val canDelete = enabled && hasSelection
-  val canShare = enabled && selectedEntries.any { !it.isDirectory }
-  val canOpenWith = enabled && single != null && !single.isDirectory
-  val canCompress = enabled && hasSelection
-  var moreExpanded by remember { mutableStateOf(false) }
-
-  Surface(color = FmCardBg) {
-    Column {
-      HorizontalDivider(color = FmDivider, thickness = 1.dp)
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .navigationBarsPadding()
-          .height(62.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        SelectionAction(
-          label = stringResource(R.string.action_copy),
-          enabled = canCopyCut,
-          onClick = onCopy,
-          modifier = Modifier.weight(1f),
-        ) { tint -> CopyGlyph(modifier = Modifier.size(22.dp), tint = tint) }
-        SelectionAction(
-          label = stringResource(R.string.action_cut),
-          enabled = canCopyCut,
-          onClick = onCut,
-          modifier = Modifier.weight(1f),
-        ) { tint -> CutGlyph(modifier = Modifier.size(22.dp), tint = tint) }
-        SelectionAction(
-          label = stringResource(R.string.action_rename),
-          enabled = canRename,
-          onClick = onRename,
-          modifier = Modifier.weight(1f),
-        ) { tint -> RenameGlyph(modifier = Modifier.size(22.dp), tint = tint) }
-        SelectionAction(
-          label = stringResource(R.string.action_delete),
-          enabled = canDelete,
-          onClick = onDelete,
-          modifier = Modifier.weight(1f),
-        ) { tint -> DeleteGlyph(modifier = Modifier.size(22.dp), tint = tint) }
-        Box(
-          modifier = Modifier
-            .weight(1f)
-            .fillMaxHeight(),
-        ) {
-          SelectionAction(
-            label = stringResource(R.string.action_more),
-            enabled = enabled,
-            onClick = { moreExpanded = true },
-            modifier = Modifier.fillMaxSize(),
-          ) { tint -> MoreGlyph(modifier = Modifier.size(22.dp), tint = tint) }
-          SelectionMoreMenu(
-            expanded = moreExpanded,
-            onDismissRequest = { moreExpanded = false },
-          ) {
-            MoreMenuItem(
-              label = stringResource(R.string.action_quick_share),
-              enabled = canShare,
-              onClick = {
-                moreExpanded = false
-                onQuickShare()
-              },
-            ) { tint -> ShareGlyph(modifier = Modifier.size(20.dp), tint = tint) }
-            MoreMenuItem(
-              label = stringResource(
-                if (isBookmarked) R.string.action_remove_bookmark else R.string.action_add_bookmark
-              ),
-              enabled = enabled,
-              onClick = {
-                moreExpanded = false
-                onToggleBookmark()
-              },
-            ) { tint -> BookmarkGlyph(modifier = Modifier.size(20.dp), tint = tint, filled = isBookmarked) }
-            MoreMenuItem(
-              label = stringResource(R.string.action_compress),
-              enabled = canCompress,
-              onClick = {
-                moreExpanded = false
-                onCompress()
-              },
-            ) { tint -> CompressGlyph(modifier = Modifier.size(20.dp), tint = tint) }
-            MoreMenuItem(
-              label = stringResource(R.string.action_properties),
-              enabled = canCompress,
-              onClick = {
-                moreExpanded = false
-                onProperties()
-              },
-            ) { tint -> InfoGlyph(modifier = Modifier.size(20.dp), tint = tint) }
-            MoreMenuItem(
-              label = stringResource(R.string.action_open_with),
-              enabled = canOpenWith,
-              onClick = {
-                moreExpanded = false
-                onOpenWith()
-              },
-            ) { tint -> OpenWithGlyph(modifier = Modifier.size(20.dp), tint = tint) }
-            MoreMenuItem(
-              label = stringResource(R.string.settings),
-              enabled = true,
-              onClick = {
-                moreExpanded = false
-                onOpenSettings()
-              },
-            ) { tint -> SettingsGlyph(modifier = Modifier.size(20.dp), tint = tint) }
+  var expanded by remember { mutableStateOf(false) }
+  val canShare = selectedEntries.none { it.isDirectory }
+  Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
+    HorizontalFloatingToolbar(expanded = true, contentPadding = PaddingValues(horizontal = 10.dp)) {
+      SelectionAction(stringResource(R.string.action_copy), enabled, onCopy) { CopyGlyph() }
+      SelectionAction(stringResource(R.string.action_cut), enabled, onCut) { CutGlyph() }
+      SelectionAction(stringResource(R.string.action_delete), enabled, onDelete) { DeleteGlyph() }
+      Box {
+        SelectionAction(stringResource(R.string.action_more), enabled, { expanded = true }) { MoreGlyph() }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+          fun run(action: () -> Unit) {
+            expanded = false
+            action()
           }
+          DropdownMenuItem(
+            text = { Text(stringResource(R.string.action_rename)) },
+            leadingIcon = { RenameGlyph() },
+            enabled = single != null,
+            onClick = { run(onRename) },
+          )
+          DropdownMenuItem(
+            text = { Text(stringResource(R.string.action_share)) },
+            leadingIcon = { ShareGlyph() },
+            enabled = canShare,
+            onClick = { run(onQuickShare) },
+          )
+          DropdownMenuItem(
+            text = { Text(stringResource(R.string.action_open_with)) },
+            leadingIcon = { OpenWithGlyph() },
+            enabled = single?.isDirectory == false,
+            onClick = { run(onOpenWith) },
+          )
+          DropdownMenuItem(
+            text = { Text(stringResource(R.string.action_compress)) },
+            leadingIcon = { CompressGlyph() },
+            onClick = { run(onCompress) },
+          )
+          DropdownMenuItem(
+            text = { Text(stringResource(R.string.action_properties)) },
+            leadingIcon = { InfoGlyph() },
+            onClick = { run(onProperties) },
+          )
         }
       }
     }
-  }
-}
-
-/**
- * Popup menu for the More button. Sits flush on top of the selection bar, right-aligned with
- * the More column, and uses the app's own card color instead of Material's tinted surface.
- */
-@Composable
-private fun SelectionMoreMenu(
-  expanded: Boolean,
-  onDismissRequest: () -> Unit,
-  content: @Composable ColumnScope.() -> Unit,
-) {
-  if (!expanded) return
-  val positionProvider = remember { SelectionMenuPositionProvider() }
-  Popup(
-    popupPositionProvider = positionProvider,
-    onDismissRequest = onDismissRequest,
-    properties = PopupProperties(focusable = true),
-  ) {
-    Surface(
-      shape = RoundedCornerShape(6.dp),
-      color = FmCardBg,
-      contentColor = FmTextPrimary,
-      tonalElevation = 0.dp,
-      shadowElevation = 6.dp,
-      border = BorderStroke(1.dp, FmTileBorder),
-    ) {
-      Column(
-        modifier = Modifier
-          .padding(vertical = 6.dp)
-          .width(IntrinsicSize.Max)
-          .widthIn(min = 176.dp)
-          .verticalScroll(rememberScrollState()),
-        content = content,
-      )
-    }
-  }
-}
-
-/** Anchors the menu to the top edge of the bar (no gap) and to the right edge of the More button. */
-private class SelectionMenuPositionProvider : PopupPositionProvider {
-  override fun calculatePosition(
-    anchorBounds: IntRect,
-    windowSize: IntSize,
-    layoutDirection: LayoutDirection,
-    popupContentSize: IntSize,
-  ): IntOffset {
-    val x = (anchorBounds.right - popupContentSize.width)
-      .coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0))
-    val y = (anchorBounds.top - popupContentSize.height).coerceAtLeast(0)
-    return IntOffset(x, y)
-  }
-}
-
-@Composable
-private fun MoreMenuItem(
-  label: String,
-  enabled: Boolean,
-  onClick: () -> Unit,
-  icon: @Composable (Color) -> Unit,
-) {
-  val contentColor = if (enabled) FmTextPrimary else FmTextSecondary.copy(alpha = 0.38f)
-  Row(
-    modifier = Modifier
-      .fillMaxWidth()
-      .height(46.dp)
-      .clickable(enabled = enabled, onClick = onClick)
-      .padding(horizontal = 16.dp),
-    verticalAlignment = Alignment.CenterVertically,
-  ) {
-    Box(modifier = Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-      icon(contentColor)
-    }
-    Spacer(Modifier.width(14.dp))
-    Text(
-      text = label,
-      fontSize = 14.5.sp,
-      color = contentColor,
-      maxLines = 1,
-      softWrap = false,
-    )
   }
 }
 
@@ -887,29 +741,16 @@ private fun SelectionAction(
   label: String,
   enabled: Boolean,
   onClick: () -> Unit,
-  modifier: Modifier = Modifier,
-  icon: @Composable (Color) -> Unit,
+  icon: @Composable () -> Unit,
 ) {
-  val tint = if (enabled) FmTextPrimary else FmTextSecondary.copy(alpha = 0.4f)
   Column(
-    modifier = modifier
-      .fillMaxHeight()
-      .clickable(enabled = enabled, onClick = onClick)
-      .padding(horizontal = 2.dp),
+    modifier = Modifier.width(70.dp).height(56.dp).clip(RoundedCornerShape(20.dp))
+      .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
   ) {
-    icon(tint)
-    Spacer(Modifier.height(4.dp))
-    Text(
-      text = label,
-      fontSize = 11.sp,
-      lineHeight = 13.sp,
-      color = if (enabled) FmTextSecondary else FmTextSecondary.copy(alpha = 0.45f),
-      maxLines = 1,
-      softWrap = false,
-      overflow = TextOverflow.Ellipsis,
-    )
+    icon()
+    Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
 
@@ -926,7 +767,7 @@ private fun DeleteDialog(
     containerColor = FmCardBg,
     titleContentColor = FmTextPrimary,
     textContentColor = FmTextPrimary,
-    shape = RoundedCornerShape(8.dp),
+    shape = MaterialTheme.shapes.extraLarge,
     title = {
       Text(
         text = stringResource(R.string.delete_title),
@@ -978,7 +819,7 @@ private fun PropertiesDialog(
     containerColor = FmCardBg,
     titleContentColor = FmTextPrimary,
     textContentColor = FmTextPrimary,
-    shape = RoundedCornerShape(8.dp),
+    shape = MaterialTheme.shapes.extraLarge,
     title = {
       Text(
         text = stringResource(R.string.action_properties),
@@ -1109,7 +950,7 @@ private fun RenameDialog(
     containerColor = FmCardBg,
     titleContentColor = FmTextPrimary,
     textContentColor = FmTextPrimary,
-    shape = RoundedCornerShape(8.dp),
+    shape = MaterialTheme.shapes.extraLarge,
     title = {
       Text(
         text = stringResource(R.string.rename_title),
@@ -1129,7 +970,7 @@ private fun RenameDialog(
           enabled = !busy,
           isError = dialog.error != null,
           label = { Text(stringResource(R.string.rename_label)) },
-          textStyle = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Normal),
+          textStyle = MaterialTheme.typography.bodyLarge,
           keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
           keyboardActions = KeyboardActions(onDone = { if (!busy) onConfirm() }),
           colors = OutlinedTextFieldDefaults.colors(
@@ -1206,67 +1047,32 @@ private fun BreadcrumbBar(
   onNavigateHome: () -> Unit,
   onSegmentClick: (String) -> Unit,
 ) {
-  Surface(color = FmBreadcrumbBg) {
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .height(44.dp)
-        .padding(horizontal = 8.dp),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      Row(
-        modifier = Modifier
-          .weight(1f)
-          .horizontalScroll(rememberScrollState()),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        IconButton(onClick = onNavigateHome, modifier = Modifier.size(36.dp)) {
-          HomeBreadcrumbIcon()
-        }
-        ChevronRightGlyph()
-        if (state.segments.isEmpty()) {
-          Box(modifier = Modifier.size(32.dp), contentAlignment = Alignment.Center) {
-            StorageCrumbIcon()
-          }
-        } else {
-          state.segments.forEachIndexed { index, segment ->
-            if (index > 0) ChevronRightGlyph()
-            Text(
-              text = segment.name,
-              fontSize = 13.sp,
-              color = FmTextPrimary,
-              maxLines = 1,
-              modifier = Modifier
-                .clip(RoundedCornerShape(3.dp))
-                .clickable { onSegmentClick(segment.path) }
-                .padding(horizontal = 5.dp, vertical = 6.dp),
-            )
-          }
-        }
-      }
-      Spacer(Modifier.width(6.dp))
+  val scroll = rememberScrollState()
+  LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
+  Row(
+    modifier = Modifier.fillMaxWidth().background(FmAppBar).horizontalScroll(scroll).padding(horizontal = 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    IconButton(onClick = onNavigateHome, modifier = Modifier.label(R.string.home)) {
+      HomeBreadcrumbIcon()
+    }
+    val root = Environment.getExternalStorageDirectory().absolutePath
+    val segments = listOf(BrowserSegment(stringResource(R.string.internal_storage), root)) + state.segments
+    segments.forEachIndexed { index, segment ->
+      val current = index == segments.lastIndex
+      ChevronRightGlyph(tint = FmTextSecondary)
       Surface(
-        shape = RoundedCornerShape(3.dp),
-        color = FmChipBg,
-        border = BorderStroke(1.dp, FmChipBorder),
+        modifier = Modifier.padding(horizontal = 4.dp),
+        enabled = !current,
+        onClick = { onSegmentClick(segment.path) },
+        shape = RoundedCornerShape(24.dp),
+        color = if (current) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+        contentColor = FmTextPrimary,
       ) {
-        Row(
-          modifier = Modifier.padding(horizontal = 5.dp, vertical = 3.dp),
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          UsagePieGlyph()
-          Spacer(Modifier.width(4.dp))
-          Text(
-            text = stringResource(R.string.storage_used_percent, state.storage.usedPercent),
-            fontSize = 11.sp,
-            color = FmTextPrimary,
-            maxLines = 1,
-          )
-        }
+        Text(segment.name, Modifier.padding(horizontal = 12.dp, vertical = 14.dp), style = MaterialTheme.typography.labelLarge)
       }
     }
   }
-  HorizontalDivider(color = FmDivider, thickness = 1.dp)
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -1279,11 +1085,12 @@ private fun FileRow(
   onLongClick: () -> Unit,
 ) {
   val haptics = LocalHapticFeedback.current
-  val highlight = FmTeal.copy(alpha = if (LocalFmPalette.current.isDark) 0.24f else 0.12f)
+  val highlight = MaterialTheme.colorScheme.secondaryContainer
   Row(
     modifier = Modifier
       .fillMaxWidth()
       .background(if (selected) highlight else FmCardBg)
+      .semantics { if (selectionMode) this.selected = selected }
       .combinedClickable(
         onClick = onClick,
         onLongClick = {
@@ -1291,7 +1098,7 @@ private fun FileRow(
           onLongClick()
         },
       )
-      .padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
+      .padding(horizontal = 16.dp, vertical = 10.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     if (entry.isDirectory) {
@@ -1303,10 +1110,10 @@ private fun FileRow(
     Column(modifier = Modifier.weight(1f)) {
       Text(
         text = entry.name,
-        fontSize = 17.sp,
+        style = MaterialTheme.typography.titleMedium,
         color = FmTextPrimary,
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        overflow = TextOverflow.MiddleEllipsis,
       )
       Spacer(Modifier.height(1.dp))
       Text(
@@ -1315,7 +1122,7 @@ private fun FileRow(
         } else {
           formatSize(entry.sizeBytes)
         },
-        fontSize = 13.sp,
+        style = MaterialTheme.typography.bodySmall,
         color = FmTextSecondary,
       )
     }
@@ -1325,7 +1132,7 @@ private fun FileRow(
     } else {
       Text(
         text = formatDate(entry.lastModified),
-        fontSize = 13.sp,
+        style = MaterialTheme.typography.bodySmall,
         color = FmTextSecondary,
         maxLines = 1,
       )

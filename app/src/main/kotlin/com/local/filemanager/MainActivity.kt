@@ -9,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -37,8 +38,7 @@ class MainActivity : ComponentActivity() {
     super.onCreate(savedInstanceState)
     Locale.setDefault(attachedLanguage.defaultLocale())
 
-    // Dark status bar area with light icons; the dark app bar draws behind it.
-    enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
+    enableEdgeToEdge()
     val settings = SettingsStore.get(this)
     // Connect (or reconnect) to the background audio service so the mini
     // player shows the current session right away.
@@ -46,23 +46,20 @@ class MainActivity : ComponentActivity() {
     setContent {
       val themeMode by settings.themeMode.collectAsStateWithLifecycle()
       val appLanguage by settings.appLanguage.collectAsStateWithLifecycle()
-      val darkTheme = themeMode == ThemeMode.Dark
+      val darkTheme = when (themeMode) {
+        ThemeMode.System -> isSystemInDarkTheme()
+        ThemeMode.Light -> false
+        ThemeMode.Dark -> true
+      }
 
       // Language is applied in attachBaseContext, so a new choice rebuilds the activity.
       LaunchedEffect(appLanguage) {
         if (appLanguage != attachedLanguage) recreate()
       }
 
-      // System bars follow the user's theme choice (never the system dark mode).
       SideEffect {
-        enableEdgeToEdge(
-          statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-          navigationBarStyle = if (darkTheme) {
-            SystemBarStyle.dark(Color.TRANSPARENT)
-          } else {
-            SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-          },
-        )
+        val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme }
+        enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
       }
 
       FileManagerTheme(darkTheme = darkTheme) {

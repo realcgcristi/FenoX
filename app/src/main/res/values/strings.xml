@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Fenox</string>
+    <string name="app_name">FenoX</string>
 
     <!-- Home -->
     <string name="menu">Menu</string>
@@ -34,7 +34,7 @@
 
     <!-- Permissions -->
     <string name="permission_title">Storage access needed</string>
-    <string name="permission_body">To browse all files on this device, allow \"All files access\" for Fenox.</string>
+    <string name="permission_body">To browse all files on this device, allow \"All files access\" for FenoX.</string>
     <string name="permission_grant">Grant access</string>
     <string name="permission_granted">Storage access granted</string>
     <string name="permission_denied">Storage access is required to browse files.</string>
@@ -178,12 +178,11 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_light_desc">Bright background with dark text</string>
     <string name="settings_theme_dark_desc">Low-light friendly dark colors</string>
-    <string name="settings_theme_note">The theme changes only when you pick it here. It never switches automatically.</string>
     <string name="settings_transitions">Transitions</string>
     <string name="settings_transition_fade">Faded</string>
     <string name="settings_transition_instant">Instant</string>
     <string name="settings_transition_fade_desc">Smooth fade between screens</string>
-    <string name="settings_transition_instant_desc">No animations — uses less CPU on slower devices</string>
+    <string name="settings_transition_instant_desc">Skip screen animations</string>
     <string name="settings_transition_note">Instant skips screen animations to reduce CPU usage on lower-end devices.</string>
     <string name="settings_language">Language</string>
     <string name="settings_languages_and_input">Languages and input</string>
@@ -217,4 +216,9 @@
     <string name="player_rotate">Rotate screen</string>
     <string name="player_unknown_artist">Unknown artist</string>
     <string name="player_unknown_title">Unknown title</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_system_desc">Follow the device theme</string>
+    <string name="categories">Categories</string>
+    <string name="copy_here">Copy here</string>
+    <string name="move_here">Move here</string>
 </resources>

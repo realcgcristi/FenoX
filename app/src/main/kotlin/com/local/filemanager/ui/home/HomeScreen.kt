@@ -9,55 +9,62 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.items as lazyRowItems
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -69,33 +76,16 @@ import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.AppsIcon
 import com.local.filemanager.ui.icons.AudioIcon
-import com.local.filemanager.ui.icons.CloseGlyph
-import com.local.filemanager.ui.icons.CloudIcon
+import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.icons.DocumentsIcon
 import com.local.filemanager.ui.icons.DownloadIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.ImagesIcon
-import com.local.filemanager.ui.icons.MenuGlyph
-import com.local.filemanager.ui.icons.MoreGlyph
-import com.local.filemanager.ui.icons.NetworkAccessIcon
 import com.local.filemanager.ui.icons.NewFilesIcon
-import com.local.filemanager.ui.icons.RemoteStorageIcon
 import com.local.filemanager.ui.icons.StorageAnalysisIcon
 import com.local.filemanager.ui.icons.StorageIcon
 import com.local.filemanager.ui.icons.VideoIcon
 import com.local.filemanager.ui.theme.FileManagerTheme
-import com.local.filemanager.ui.theme.FmAppBar
-import com.local.filemanager.ui.theme.FmAppBarContent
-import com.local.filemanager.ui.theme.FmCardBg
-import com.local.filemanager.ui.theme.FmScreenBg
-import com.local.filemanager.ui.theme.FmTextPrimary
-import com.local.filemanager.ui.theme.FmTextSecondary
-import com.local.filemanager.ui.theme.FmTileBorder
-import com.local.filemanager.ui.theme.FmWarnBody
-import com.local.filemanager.ui.theme.FmWarnCardBg
-import com.local.filemanager.ui.theme.FmWarnCardBorder
-import com.local.filemanager.ui.theme.FmWarnTitle
-import kotlinx.coroutines.launch
 import java.io.File
 
 enum class HomeCategory {
@@ -108,9 +98,6 @@ enum class HomeCategory {
   Documents,
   Apps,
   NewFiles,
-  Cloud,
-  RemoteStorage,
-  Network,
 }
 
 @StringRes
@@ -124,9 +111,6 @@ private fun labelRes(category: HomeCategory): Int = when (category) {
   HomeCategory.Documents -> R.string.cat_documents
   HomeCategory.Apps -> R.string.cat_apps
   HomeCategory.NewFiles -> R.string.cat_new_files
-  HomeCategory.Cloud -> R.string.cat_cloud
-  HomeCategory.RemoteStorage -> R.string.cat_remote_storage
-  HomeCategory.Network -> R.string.cat_network
 }
 
 @Composable
@@ -135,6 +119,7 @@ fun HomeScreen(
   onOpenAnalysis: () -> Unit,
   onOpenMedia: (MediaKind) -> Unit,
   onOpenSettings: () -> Unit,
+  onLibrary: (Boolean) -> Unit,
   viewModel: HomeViewModel,
   bookmarks: List<String> = emptyList(),
   onOpenBookmark: (String) -> Unit = {},
@@ -143,9 +128,9 @@ fun HomeScreen(
 ) {
   val context = LocalContext.current
   val stats by viewModel.stats.collectAsStateWithLifecycle()
+  val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
   val hasAccess by viewModel.hasAccess.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
-  val scope = rememberCoroutineScope()
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
@@ -172,6 +157,7 @@ fun HomeScreen(
 
   HomeContent(
     stats = stats,
+    refreshing = refreshing,
     hasAccess = hasAccess,
     snackbarHostState = snackbarHostState,
     bookmarks = bookmarks,
@@ -200,10 +186,8 @@ fun HomeScreen(
         HomeCategory.Images -> if (hasAccess) onOpenMedia(MediaKind.Image) else requestAccess()
         HomeCategory.Audio -> if (hasAccess) onOpenMedia(MediaKind.Audio) else requestAccess()
         HomeCategory.Video -> if (hasAccess) onOpenMedia(MediaKind.Video) else requestAccess()
-        else -> scope.launch {
-          val label = context.getString(labelRes(category))
-          snackbarHostState.showSnackbar(context.getString(R.string.coming_soon, label))
-        }
+        HomeCategory.Apps -> onLibrary(true)
+        HomeCategory.NewFiles -> if (hasAccess) onLibrary(false) else requestAccess()
       }
     },
   )
@@ -218,186 +202,215 @@ internal fun HomeContent(
   onTileClick: (HomeCategory) -> Unit,
   onGrantAccess: () -> Unit,
   onRefresh: () -> Unit,
+  refreshing: Boolean = false,
   onOpenSettings: () -> Unit,
   bookmarks: List<String> = emptyList(),
   onOpenBookmark: (String) -> Unit = {},
   onRemoveBookmark: (String) -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
-  var menuExpanded by remember { mutableStateOf(false) }
-
+  val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+  val colors = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
   Scaffold(
-    modifier = modifier,
-    containerColor = FmScreenBg,
+    modifier = modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
-      TopAppBar(
-        title = {
-          Text(
-            text = stringResource(R.string.app_name),
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Medium,
-          )
-        },
-        navigationIcon = {
-          IconButton(onClick = onOpenSettings) {
-            MenuGlyph()
-          }
-        },
+      MediumFlexibleTopAppBar(
+        title = { Text(stringResource(R.string.app_name)) },
         actions = {
-          IconButton(onClick = { menuExpanded = true }) {
-            MoreGlyph()
+          if (hasAccess) {
+            IconButton(onClick = onRefresh, enabled = !refreshing) {
+              if (refreshing) {
+                CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+              } else {
+                Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh))
+              }
+            }
           }
-          DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-            DropdownMenuItem(
-              text = { Text(stringResource(R.string.settings)) },
-              onClick = {
-                menuExpanded = false
-                onOpenSettings()
-              },
-            )
-            DropdownMenuItem(
-              text = { Text(stringResource(R.string.refresh)) },
-              onClick = {
-                menuExpanded = false
-                onRefresh()
-              },
-            )
+          FilledTonalIconButton(onClick = onOpenSettings) {
+            Icon(Icons.Rounded.Settings, stringResource(R.string.settings))
           }
         },
-        colors = TopAppBarDefaults.topAppBarColors(
-          containerColor = FmAppBar,
-          titleContentColor = FmAppBarContent,
-          navigationIconContentColor = FmAppBarContent,
-          actionIconContentColor = FmAppBarContent,
-        ),
+        scrollBehavior = behavior,
       )
     },
-  ) { innerPadding ->
-    LazyVerticalGrid(
-      columns = GridCells.Fixed(3),
-      modifier = Modifier
-        .fillMaxSize()
-        .padding(innerPadding),
-      contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
-      horizontalArrangement = Arrangement.spacedBy(8.dp),
-      verticalArrangement = Arrangement.spacedBy(8.dp),
+  ) { padding ->
+    Column(
+      Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState())
+        .padding(horizontal = 16.dp, vertical = 8.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-      if (!hasAccess) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-          PermissionCard(onGrantAccess = onGrantAccess)
-        }
-      }
-      if (bookmarks.isNotEmpty()) {
-        item(span = { GridItemSpan(maxLineSpan) }, key = "bookmarks") {
-          BookmarksRow(
-            bookmarks = bookmarks,
-            onOpenBookmark = onOpenBookmark,
-            onRemoveBookmark = onRemoveBookmark,
+      Column(Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+        if (!hasAccess) {
+          Surface(shape = RoundedCornerShape(28.dp), color = colors.surfaceContainer) {
+            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+              Icon(Icons.Rounded.FolderOpen, null, Modifier.size(44.dp))
+              Text(stringResource(R.string.permission_title), style = type.headlineSmall)
+              Text(stringResource(R.string.permission_body), style = type.bodyLarge, color = colors.onSurfaceVariant)
+              Button(onClick = onGrantAccess, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                Text(stringResource(R.string.permission_grant))
+              }
+            }
+          }
+        } else {
+          val storage = stats.storage
+          val ready = storage.totalBytes > 0L
+          Surface(
+            onClick = { onTileClick(HomeCategory.InternalStorage) },
+            shape = RoundedCornerShape(28.dp, 28.dp, 6.dp, 6.dp),
+            color = colors.inverseSurface,
+            contentColor = colors.inverseOnSurface,
+          ) {
+            Column(Modifier.fillMaxWidth().padding(20.dp)) {
+              Row(verticalAlignment = Alignment.CenterVertically) {
+                StorageIcon(Modifier.size(24.dp))
+                Text(
+                  stringResource(R.string.cat_internal_storage),
+                  Modifier.weight(1f).padding(horizontal = 10.dp),
+                  style = type.titleMedium,
+                )
+                ChevronRightGlyph(Modifier.size(24.dp))
+              }
+              Spacer(Modifier.height(18.dp))
+              if (ready) {
+                Text(
+                  stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
+                  style = type.headlineLarge.copy(fontFeatureSettings = "tnum"),
+                )
+                Spacer(Modifier.height(10.dp))
+                LinearProgressIndicator(
+                  progress = { storage.usedBytes.toFloat() / storage.totalBytes },
+                  modifier = Modifier.fillMaxWidth().height(10.dp),
+                  color = colors.inverseOnSurface,
+                  trackColor = colors.inverseOnSurface.copy(alpha = 0.24f),
+                  drawStopIndicator = {},
+                )
+                Spacer(Modifier.height(10.dp))
+                Text(
+                  stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
+                  style = type.labelLarge.copy(fontFeatureSettings = "tnum"),
+                )
+              } else {
+                Text(stringResource(if (refreshing) R.string.loading else R.string.unknown))
+              }
+            }
+          }
+          Shortcut(R.string.cat_storage_analysis, if (ready) stringResource(R.string.storage_used_percent, storage.usedPercent) else "",
+            onClick = { onTileClick(HomeCategory.StorageAnalysis) }) { StorageAnalysisIcon(it) }
+
+          Section(R.string.categories)
+          val items = listOf(
+            HomeCategory.Downloads to stats.downloads,
+            HomeCategory.Documents to stats.documents,
+            HomeCategory.Apps to stats.apps,
+            HomeCategory.Images to stats.images,
+            HomeCategory.Video to stats.video,
+            HomeCategory.Audio to stats.audio,
           )
+          BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))) {
+            val width = maxWidth.value / LocalDensity.current.fontScale
+            val columns = when {
+              width >= 660 -> 6
+              width >= 306 -> 3
+              width >= 196 -> 2
+              else -> 1
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              items.chunked(columns).forEach { group ->
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                  group.forEach { (category, count) ->
+                    Surface(
+                      onClick = { onTileClick(category) },
+                      modifier = Modifier.weight(1f).fillMaxHeight(),
+                      color = colors.surfaceContainer,
+                      shape = RoundedCornerShape(6.dp),
+                    ) {
+                      Column(
+                        Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                      ) {
+                        CategoryIcon(category)
+                        Spacer(Modifier.height(8.dp))
+                        Text(stringResource(labelRes(category)), style = type.titleSmall, textAlign = TextAlign.Center)
+                        Text(
+                          if (refreshing && !ready) stringResource(R.string.loading) else formatSize(count.sizeBytes),
+                          style = type.bodySmall.copy(fontFeatureSettings = "tnum"),
+                          color = colors.onSurfaceVariant,
+                        )
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          Shortcut(R.string.cat_new_files, stringResource(R.string.size_with_count, formatSize(stats.newFiles.sizeBytes), stats.newFiles.count),
+            onClick = { onTileClick(HomeCategory.NewFiles) }) { NewFilesIcon(it) }
+
+          if (bookmarks.isNotEmpty()) {
+            Section(R.string.bookmarks)
+            Column(Modifier.clip(RoundedCornerShape(24.dp)), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              bookmarks.forEach { path ->
+                val folder = File(path)
+                Row(
+                  Modifier.fillMaxWidth().background(colors.surfaceContainer),
+                  verticalAlignment = Alignment.CenterVertically,
+                ) {
+                  Row(
+                    Modifier.weight(1f).clickable { onOpenBookmark(path) }.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                  ) {
+                    FolderRowIcon(Modifier.size(28.dp))
+                    Column(Modifier.padding(start = 16.dp)) {
+                      Text(folder.name, style = type.titleMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                      Text(path, style = type.bodySmall, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                    }
+                  }
+                  IconButton(onClick = { onRemoveBookmark(path) }) {
+                    Icon(Icons.Rounded.Bookmark, stringResource(R.string.action_remove_bookmark))
+                  }
+                }
+              }
+            }
+          }
         }
-      }
-      items(HomeCategory.entries.toList(), key = { it.name }) { category ->
-        CategoryTile(
-          label = stringResource(labelRes(category)),
-          stat = statTextFor(category, stats),
-          icon = { CategoryIcon(category) },
-          onClick = { onTileClick(category) },
-        )
+        Spacer(Modifier.height(20.dp))
       }
     }
   }
 }
 
 @Composable
-private fun BookmarksRow(
-  bookmarks: List<String>,
-  onOpenBookmark: (String) -> Unit,
-  onRemoveBookmark: (String) -> Unit,
-) {
-  Column {
-    Text(
-      text = stringResource(R.string.bookmarks).uppercase(),
-      fontSize = 12.sp,
-      fontWeight = FontWeight.Bold,
-      letterSpacing = 0.8.sp,
-      color = FmTextSecondary,
-      modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
-    )
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      lazyRowItems(bookmarks, key = { it }) { path ->
-        BookmarkCard(
-          path = path,
-          onClick = { onOpenBookmark(path) },
-          onRemove = { onRemoveBookmark(path) },
-        )
-      }
-    }
-  }
+private fun Section(@StringRes title: Int) {
+  Text(
+    stringResource(title),
+    Modifier.padding(start = 8.dp, top = 24.dp, bottom = 10.dp).semantics { heading() },
+    style = MaterialTheme.typography.titleMedium,
+  )
 }
 
 @Composable
-private fun BookmarkCard(
-  path: String,
+private fun Shortcut(
+  @StringRes label: Int,
+  detail: String,
   onClick: () -> Unit,
-  onRemove: () -> Unit,
+  icon: @Composable (Modifier) -> Unit,
 ) {
-  val rootPath = remember { Environment.getExternalStorageDirectory().absolutePath }
-  val displayName = File(path).name.ifEmpty { stringResource(R.string.internal_storage) }
-  val relativePath = path.removePrefix(rootPath).ifEmpty { "/" }
   Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(3.dp),
-    color = FmCardBg,
-    border = BorderStroke(1.dp, FmTileBorder),
+    modifier = Modifier.padding(top = 2.dp),
+    color = MaterialTheme.colorScheme.surfaceContainer,
+    shape = RoundedCornerShape(6.dp, 6.dp, 24.dp, 24.dp),
   ) {
-    Row(
-      modifier = Modifier.padding(start = 8.dp, end = 2.dp, top = 5.dp, bottom = 5.dp),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      FolderRowIcon(modifier = Modifier.size(26.dp))
-      Spacer(Modifier.width(6.dp))
-      Column(modifier = Modifier.widthIn(max = 190.dp)) {
-        Text(
-          text = displayName,
-          fontSize = 13.5.sp,
-          color = FmTextPrimary,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-        )
-        Text(
-          text = relativePath,
-          fontSize = 11.sp,
-          color = FmTextSecondary,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-        )
-      }
-      IconButton(onClick = onRemove, modifier = Modifier.size(30.dp)) {
-        CloseGlyph(modifier = Modifier.size(15.dp), tint = FmTextSecondary)
-      }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+      icon(Modifier.size(24.dp))
+      Text(stringResource(label), Modifier.weight(1f).padding(horizontal = 12.dp), style = MaterialTheme.typography.titleSmall)
+      Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+      ChevronRightGlyph(Modifier.padding(start = 6.dp).size(18.dp))
     }
   }
 }
-
-@Composable
-private fun statTextFor(category: HomeCategory, stats: HomeStats): String? = when (category) {
-  HomeCategory.InternalStorage ->
-    stringResource(R.string.storage_usage, formatSize(stats.storage.usedBytes), formatSize(stats.storage.totalBytes))
-  HomeCategory.Downloads -> formatSize(stats.downloads.sizeBytes)
-  HomeCategory.StorageAnalysis -> stringResource(R.string.storage_used_percent, stats.storage.usedPercent)
-  HomeCategory.Images -> sizeWithCount(stats.images)
-  HomeCategory.Audio -> sizeWithCount(stats.audio)
-  HomeCategory.Video -> sizeWithCount(stats.video)
-  HomeCategory.Documents -> sizeWithCount(stats.documents)
-  HomeCategory.Apps -> sizeWithCount(stats.apps)
-  HomeCategory.NewFiles -> sizeWithCount(stats.newFiles)
-  HomeCategory.Cloud, HomeCategory.RemoteStorage, HomeCategory.Network -> null
-}
-
-@Composable
-private fun sizeWithCount(stats: CategoryStats): String =
-  stringResource(R.string.size_with_count, formatSize(stats.sizeBytes), stats.count)
 
 @Composable
 private fun CategoryIcon(category: HomeCategory) {
@@ -411,90 +424,6 @@ private fun CategoryIcon(category: HomeCategory) {
     HomeCategory.Documents -> DocumentsIcon()
     HomeCategory.Apps -> AppsIcon()
     HomeCategory.NewFiles -> NewFilesIcon()
-    HomeCategory.Cloud -> CloudIcon()
-    HomeCategory.RemoteStorage -> RemoteStorageIcon()
-    HomeCategory.Network -> NetworkAccessIcon()
-  }
-}
-
-@Composable
-private fun CategoryTile(
-  label: String,
-  stat: String?,
-  icon: @Composable () -> Unit,
-  onClick: () -> Unit,
-  modifier: Modifier = Modifier,
-) {
-  Surface(
-    onClick = onClick,
-    modifier = modifier
-      .fillMaxWidth()
-      .height(148.dp),
-    shape = RoundedCornerShape(3.dp),
-    color = FmCardBg,
-    border = BorderStroke(1.dp, FmTileBorder),
-  ) {
-    Column(
-      modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
-      horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.Center,
-    ) {
-      icon()
-      Spacer(Modifier.height(4.dp))
-      Text(
-        text = label,
-        fontSize = if (label.length > 12) 11.5.sp else 14.sp,
-        color = FmTextPrimary,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
-      if (stat != null) {
-        Spacer(Modifier.height(2.dp))
-        Text(
-          text = stat,
-          fontSize = 11.sp,
-          lineHeight = 13.sp,
-          color = FmTextSecondary,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-        )
-      }
-    }
-  }
-}
-
-@Composable
-private fun PermissionCard(onGrantAccess: () -> Unit, modifier: Modifier = Modifier) {
-  Surface(
-    modifier = modifier.fillMaxWidth(),
-    color = FmWarnCardBg,
-    shape = RoundedCornerShape(4.dp),
-    border = BorderStroke(1.dp, FmWarnCardBorder),
-  ) {
-    Row(
-      modifier = Modifier.padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      Column(modifier = Modifier.weight(1f)) {
-        Text(
-          text = stringResource(R.string.permission_title),
-          fontSize = 14.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = FmWarnTitle,
-        )
-        Spacer(Modifier.height(2.dp))
-        Text(
-          text = stringResource(R.string.permission_body),
-          fontSize = 12.sp,
-          lineHeight = 16.sp,
-          color = FmWarnBody,
-        )
-      }
-      Spacer(Modifier.width(4.dp))
-      TextButton(onClick = onGrantAccess) {
-        Text(stringResource(R.string.permission_grant), fontSize = 13.sp)
-      }
-    }
   }
 }
 

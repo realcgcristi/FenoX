@@ -7,12 +7,14 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class Browser(val path: String? = null) : NavKey
 
+@Serializable data class LibraryKey(val apps: Boolean) : NavKey
+
 @Serializable data object Analysis : NavKey
 
 /** Media category grid. [kind] is a [com.local.filemanager.data.MediaKind] name: Image / Audio / Video. */
 @Serializable data class Media(val kind: String) : NavKey
 
-/** Settings: appearance (manual light/dark theme), transitions, language entry and about. */
+/** Settings: appearance (system, light or dark theme), transitions, language entry and about. */
 @Serializable data object Settings : NavKey
 
 /** Separate "Languages and input" menu for choosing the app display language. */

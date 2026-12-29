@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Fenox</string>
+    <string name="app_name">FenoX</string>
 
     <!-- Home -->
     <string name="menu">菜单</string>
@@ -34,7 +34,7 @@
 
     <!-- Permissions -->
     <string name="permission_title">需要存储权限</string>
-    <string name="permission_body">要浏览设备上的所有文件，请为“Fenox”开启“所有文件访问权限”。</string>
+    <string name="permission_body">要浏览设备上的所有文件，请为“FenoX”开启“所有文件访问权限”。</string>
     <string name="permission_grant">授予权限</string>
     <string name="permission_granted">已获得存储权限</string>
     <string name="permission_denied">需要存储权限才能浏览文件。</string>
@@ -172,12 +172,11 @@
     <string name="settings_theme_dark">深色</string>
     <string name="settings_theme_light_desc">明亮背景，深色文字</string>
     <string name="settings_theme_dark_desc">适合暗光环境的深色配色</string>
-    <string name="settings_theme_note">主题只会在你于此选择时切换，不会自动跟随系统。</string>
     <string name="settings_transitions">过渡动画</string>
     <string name="settings_transition_fade">淡入淡出</string>
     <string name="settings_transition_instant">即时</string>
     <string name="settings_transition_fade_desc">页面之间平滑淡入淡出</string>
-    <string name="settings_transition_instant_desc">无动画 — 在较低性能设备上减少 CPU 占用</string>
+    <string name="settings_transition_instant_desc">跳过界面切换动画</string>
     <string name="settings_transition_note">选择“即时”将跳过页面切换动画，以降低低端设备的 CPU 占用。</string>
     <string name="settings_language">语言</string>
     <string name="settings_languages_and_input">语言和输入法</string>
@@ -207,4 +206,9 @@
     <string name="player_rotate">旋转屏幕</string>
     <string name="player_unknown_artist">未知艺术家</string>
     <string name="player_unknown_title">未知标题</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_system_desc">使用设备的主题</string>
+    <string name="categories">分类</string>
+    <string name="copy_here">复制到此处</string>
+    <string name="move_here">移动到此处</string>
 </resources>

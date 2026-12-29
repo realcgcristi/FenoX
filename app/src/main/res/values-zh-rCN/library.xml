@@ -1,0 +1,8 @@
+<resources>
+    <string name="installed_apps">已安装的应用</string>
+    <string name="last_week">过去 7 天内修改的文件</string>
+    <string name="no_apps">未找到已安装的应用</string>
+    <string name="no_recent_files">过去 7 天内没有修改过的文件</string>
+    <string name="library_error">无法加载列表，请点按刷新重试。</string>
+    <string name="app_details_error">无法打开应用信息</string>
+</resources>

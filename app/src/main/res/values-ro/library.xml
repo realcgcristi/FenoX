@@ -1,0 +1,8 @@
+<resources>
+    <string name="installed_apps">Aplicații instalate</string>
+    <string name="last_week">Modificate în ultimele 7 zile</string>
+    <string name="no_apps">Nu s-au găsit aplicații instalate</string>
+    <string name="no_recent_files">Niciun fișier modificat în ultimele 7 zile</string>
+    <string name="library_error">Lista nu s-a încărcat. Apasă pe Reîmprospătare pentru a încerca din nou.</string>
+    <string name="app_details_error">Nu s-au putut deschide detaliile aplicației</string>
+</resources>

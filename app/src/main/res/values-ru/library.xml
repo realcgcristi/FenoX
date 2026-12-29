@@ -1,0 +1,8 @@
+<resources>
+    <string name="installed_apps">Установленные приложения</string>
+    <string name="last_week">Изменены за последние 7 дней</string>
+    <string name="no_apps">Установленных приложений нет</string>
+    <string name="no_recent_files">За последние 7 дней файлы не изменялись</string>
+    <string name="library_error">Не удалось загрузить список. Нажмите «Обновить», чтобы повторить попытку.</string>
+    <string name="app_details_error">Не удалось открыть сведения о приложении</string>
+</resources>

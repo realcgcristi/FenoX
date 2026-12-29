@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Fenox</string>
+    <string name="app_name">FenoX</string>
 
     <!-- Home -->
     <string name="menu">Меню</string>
@@ -34,7 +34,7 @@
 
     <!-- Permissions -->
     <string name="permission_title">Требуется доступ к памяти</string>
-    <string name="permission_body">Чтобы просматривать все файлы на устройстве, предоставьте Fenox «Доступ ко всем файлам».</string>
+    <string name="permission_body">Чтобы просматривать все файлы на устройстве, предоставьте FenoX «Доступ ко всем файлам».</string>
     <string name="permission_grant">Разрешить</string>
     <string name="permission_granted">Доступ к памяти предоставлен</string>
     <string name="permission_denied">Для просмотра файлов необходим доступ к памяти.</string>
@@ -190,12 +190,11 @@
     <string name="settings_theme_dark">Тёмная</string>
     <string name="settings_theme_light_desc">Светлый фон и тёмный текст</string>
     <string name="settings_theme_dark_desc">Тёмные цвета для слабого освещения</string>
-    <string name="settings_theme_note">Тема меняется только при выборе здесь. Она никогда не переключается автоматически.</string>
     <string name="settings_transitions">Переходы</string>
     <string name="settings_transition_fade">Плавные</string>
     <string name="settings_transition_instant">Мгновенные</string>
     <string name="settings_transition_fade_desc">Плавное затухание между экранами</string>
-    <string name="settings_transition_instant_desc">Без анимации — меньше нагрузка на ЦП на слабых устройствах</string>
+    <string name="settings_transition_instant_desc">Без анимации переходов</string>
     <string name="settings_transition_note">Режим «Мгновенные» отключает анимации экранов для снижения нагрузки на процессор на слабых устройствах.</string>
     <string name="settings_language">Язык</string>
     <string name="settings_languages_and_input">Языки и ввод</string>
@@ -225,4 +224,9 @@
     <string name="player_rotate">Повернуть экран</string>
     <string name="player_unknown_artist">Неизвестный исполнитель</string>
     <string name="player_unknown_title">Без названия</string>
+    <string name="settings_theme_system">Системная</string>
+    <string name="settings_theme_system_desc">Как на устройстве</string>
+    <string name="categories">Категории</string>
+    <string name="copy_here">Копировать сюда</string>
+    <string name="move_here">Переместить сюда</string>
 </resources>

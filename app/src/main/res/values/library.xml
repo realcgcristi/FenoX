@@ -1,0 +1,8 @@
+<resources>
+    <string name="installed_apps">Installed apps</string>
+    <string name="last_week">Modified in the last 7 days</string>
+    <string name="no_apps">No installed apps found</string>
+    <string name="no_recent_files">No files modified in the last 7 days</string>
+    <string name="library_error">Couldn’t load the list. Tap refresh to try again.</string>
+    <string name="app_details_error">Couldn’t open app info</string>
+</resources>
