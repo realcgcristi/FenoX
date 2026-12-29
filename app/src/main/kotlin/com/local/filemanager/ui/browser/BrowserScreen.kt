@@ -788,7 +788,8 @@ internal fun BrowserContent(
   ) { innerPadding ->
     val overlay = backdrop != null && state.entries.isNotEmpty() && !searchActive && !state.busy && state.hasAccess
     Column(
-      modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.ground().padding(innerPadding)),
+      modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.ground().padding(innerPadding))
+        .then(if (searchActive) Modifier.imePadding() else Modifier),
     ) {
       if (!glass) path()
       if (searchActive && !selectionMode) {
@@ -880,7 +881,7 @@ internal fun BrowserContent(
         else -> LazyVerticalGrid(
           state = list,
           columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
-          modifier = Modifier.fillMaxSize().then(if (searchActive) Modifier.imePadding() else Modifier).source(backdrop).then(if (glass) {
+          modifier = Modifier.fillMaxSize().source(backdrop).then(if (glass) {
             if (overlay) Modifier.ground() else Modifier
           } else Modifier.background(FmCardBg)),
           verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 0.dp),
