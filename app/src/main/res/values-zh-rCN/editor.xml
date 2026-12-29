@@ -20,4 +20,10 @@
     <string name="editor_changed">原文件已更改或删除。请另存副本以保留编辑内容。</string>
     <string name="editor_copy">另存副本</string>
     <string name="editor_discard">放弃更改</string>
+    <string name="editor_jump">跳转到行</string>
+    <string name="editor_language">语法</string>
+    <string name="editor_colors">语法配色</string>
+    <string name="editor_wrap">自动换行</string>
+    <string name="editor_plain">纯文本</string>
+    <string name="editor_generic">通用</string>
 </resources>

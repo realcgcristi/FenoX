@@ -160,6 +160,7 @@ import com.local.filemanager.ui.theme.FmPrimary
 import com.local.filemanager.ui.theme.FmTextPrimary
 import com.local.filemanager.ui.theme.FmTextSecondary
 import com.local.filemanager.ui.editor.editable
+import com.local.filemanager.ui.editor.typescript
 import com.local.filemanager.ui.viewer.viewable
 import java.io.File
 import java.text.SimpleDateFormat
@@ -263,7 +264,10 @@ fun BrowserScreen(
     onSortChange = { viewModel.setSort(it) },
     onOpenFile = { entry ->
       when (fileKindFor(entry.name)) {
-        FileKind.Video -> onPlayVideo(Uri.fromFile(File(entry.path)).toString(), entry.name)
+        FileKind.Video -> scope.launch {
+          if (entry.name.endsWith(".ts", true) && typescript(entry.path)) onEdit(entry.path)
+          else onPlayVideo(Uri.fromFile(File(entry.path)).toString(), entry.name)
+        }
         FileKind.Audio -> {
           // Queue = the audio files of this folder in the order they are shown.
           val queue = state.entries

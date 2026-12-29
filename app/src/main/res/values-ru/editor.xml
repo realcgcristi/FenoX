@@ -20,4 +20,10 @@
     <string name="editor_changed">Исходный файл изменён или удалён. Сохраните отдельную копию, чтобы не потерять правки.</string>
     <string name="editor_copy">Сохранить копию</string>
     <string name="editor_discard">Не сохранять</string>
+    <string name="editor_jump">Перейти к строке</string>
+    <string name="editor_language">Синтаксис</string>
+    <string name="editor_colors">Цветная подсветка</string>
+    <string name="editor_wrap">Перенос строк</string>
+    <string name="editor_plain">Текст</string>
+    <string name="editor_generic">Общий</string>
 </resources>

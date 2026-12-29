@@ -28,6 +28,10 @@ class SettingsStore private constructor(context: Context) {
   private val prefs = context.applicationContext
     .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
+  var syntaxColors: Boolean
+    get() = prefs.getBoolean("syntax_colors", true)
+    set(value) { prefs.edit().putBoolean("syntax_colors", value).apply() }
+
   private val _grid = MutableStateFlow(prefs.getBoolean("browser_grid", false))
   val grid = _grid.asStateFlow()
 

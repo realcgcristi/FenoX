@@ -20,4 +20,10 @@
     <string name="editor_changed">Fișierul original a fost modificat sau șters. Salvează o copie separată pentru a păstra modificările.</string>
     <string name="editor_copy">Salvează o copie</string>
     <string name="editor_discard">Renunță</string>
+    <string name="editor_jump">Mergi la linia</string>
+    <string name="editor_language">Sintaxă</string>
+    <string name="editor_colors">Culori de sintaxă</string>
+    <string name="editor_wrap">Încadrează liniile</string>
+    <string name="editor_plain">Text simplu</string>
+    <string name="editor_generic">General</string>
 </resources>

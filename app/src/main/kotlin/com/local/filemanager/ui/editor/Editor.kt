@@ -35,10 +35,12 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FindReplace
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -63,12 +65,15 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
@@ -81,6 +86,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -90,6 +96,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.FileSharing
 import dev.snipme.highlights.Highlights
 import dev.snipme.highlights.model.CodeStructure
@@ -137,6 +144,11 @@ private val plain = "txt text log md markdown csv tsv srt vtt rst env cfg gitign
 fun editable(name: String): Boolean {
   val ext = name.substringAfterLast('.').lowercase()
   return ext in languages || ext in plain || ext in listOf("readme", "license", "makefile", "dockerfile")
+}
+
+suspend fun typescript(path: String): Boolean = withContext(Dispatchers.IO) {
+  val file = File(path)
+  runCatching { Document(file, file.bytes()) }.isSuccess
 }
 
 private class TooLarge : IOException()
@@ -303,6 +315,13 @@ fun Editor(path: String, onBack: () -> Unit) {
   val text = input.text.toString()
   val dirty = document != null && text != document.text
   val undo = input.undoState
+  val prefs = remember { SettingsStore.get(context) }
+  var colorful by remember { mutableStateOf(prefs.syntaxColors) }
+  var language by rememberSaveable(path) { mutableStateOf(languages[file.extension.lowercase()]) }
+  var wrap by rememberSaveable(path) { mutableStateOf(language == null) }
+  var options by remember { mutableStateOf(false) }
+  var picking by remember { mutableStateOf(false) }
+  var jumping by remember { mutableStateOf(false) }
   var searching by remember { mutableStateOf(false) }
   var leaving by remember { mutableStateOf(false) }
   var afterSave by remember { mutableStateOf(false) }
@@ -348,7 +367,7 @@ fun Editor(path: String, onBack: () -> Unit) {
         title = { Text(file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
         subtitle = {
           if (document != null) {
-            val label = if (dirty) stringResource(R.string.editor_unsaved) else document.format
+            val label = if (dirty) stringResource(R.string.editor_unsaved) else display(language) + " · " + document.format
             Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
           }
         },
@@ -365,6 +384,59 @@ fun Editor(path: String, onBack: () -> Unit) {
             }
             FilledIconButton(onClick = { session.save() }, enabled = dirty && !session.busy) {
               Icon(Icons.Rounded.Save, stringResource(R.string.editor_save))
+            }
+            Box {
+              IconButton(onClick = { options = true }, enabled = !session.busy) {
+                Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
+              }
+              DropdownMenu(expanded = options, onDismissRequest = { options = false }) {
+                DropdownMenuItem(
+                  text = { Text(stringResource(R.string.editor_jump)) },
+                  onClick = {
+                    options = false
+                    searching = false
+                    jumping = true
+                  },
+                )
+                DropdownMenuItem(
+                  text = { Text(stringResource(R.string.editor_language)) },
+                  trailingIcon = { Text(display(language)) },
+                  onClick = {
+                    options = false
+                    picking = true
+                  },
+                )
+                DropdownMenuItem(
+                  text = { Text(stringResource(R.string.editor_colors)) },
+                  trailingIcon = { Checkbox(colorful, onCheckedChange = null) },
+                  enabled = language != null,
+                  onClick = {
+                    colorful = !colorful
+                    prefs.syntaxColors = colorful
+                    options = false
+                  },
+                )
+                DropdownMenuItem(
+                  text = { Text(stringResource(R.string.editor_wrap)) },
+                  trailingIcon = { Checkbox(wrap, onCheckedChange = null) },
+                  onClick = {
+                    wrap = !wrap
+                    options = false
+                  },
+                )
+              }
+              DropdownMenu(expanded = picking, onDismissRequest = { picking = false }) {
+                (listOf(null) + SyntaxLanguage.entries).forEach { mode ->
+                  DropdownMenuItem(
+                    text = { Text(display(mode), fontWeight = if (mode == language) FontWeight.Bold else FontWeight.Normal) },
+                    onClick = {
+                      picking = false
+                      language = mode
+                      wrap = mode == null
+                    },
+                  )
+                }
+              }
             }
           }
         },
@@ -402,7 +474,7 @@ fun Editor(path: String, onBack: () -> Unit) {
         document != null -> Column(Modifier.fillMaxSize()) {
           if (session.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
           val match = if (searching && !session.busy) Find(input) else null
-          Source(input, languages[file.extension.lowercase()], starts, line, match, session.busy)
+          Source(input, language, starts, line, match, session.busy, colorful, wrap)
         }
         session.failure == 0 -> CircularProgressIndicator()
         else -> Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -413,6 +485,39 @@ fun Editor(path: String, onBack: () -> Unit) {
     }
   }
 
+  if (jumping) {
+    var number by remember { mutableStateOf("") }
+    val target = number.toIntOrNull()?.takeIf { it in 1..starts.size }
+    val focus = remember { FocusRequester() }
+    AlertDialog(
+      onDismissRequest = { jumping = false },
+      title = { Text(stringResource(R.string.editor_jump)) },
+      text = {
+        LaunchedEffect(Unit) { focus.requestFocus() }
+        OutlinedTextField(
+          value = number,
+          onValueChange = { number = it.filter(Char::isDigit).take(7) },
+          modifier = Modifier.focusRequester(focus),
+          singleLine = true,
+          isError = number.isNotEmpty() && target == null,
+          label = { Text("1…${starts.size}") },
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        )
+      },
+      confirmButton = {
+        TextButton(
+          enabled = target != null,
+          onClick = {
+            if (target != null) input.edit { selection = TextRange(starts[target - 1]) }
+            jumping = false
+          },
+        ) { Text(stringResource(android.R.string.ok)) }
+      },
+      dismissButton = {
+        TextButton(onClick = { jumping = false }) { Text(stringResource(R.string.rename_cancel)) }
+      },
+    )
+  }
   if (leaving || session.conflict || (document != null && session.failure != 0)) {
     val failed = session.failure != 0
     val conflict = session.conflict
@@ -461,6 +566,19 @@ fun Editor(path: String, onBack: () -> Unit) {
       },
     )
   }
+}
+
+@Composable
+private fun display(language: SyntaxLanguage?): String = when (language) {
+  null -> stringResource(R.string.editor_plain)
+  SyntaxLanguage.DEFAULT -> stringResource(R.string.editor_generic)
+  SyntaxLanguage.CPP -> "C++"
+  SyntaxLanguage.CSHARP -> "C#"
+  SyntaxLanguage.COFFEESCRIPT -> "CoffeeScript"
+  SyntaxLanguage.JAVASCRIPT -> "JavaScript"
+  SyntaxLanguage.TYPESCRIPT -> "TypeScript"
+  SyntaxLanguage.PHP -> "PHP"
+  else -> language.name.lowercase().replaceFirstChar { it.uppercase() }
 }
 
 @Composable
@@ -565,6 +683,8 @@ private fun Source(
   line: Int,
   match: TextRange?,
   readOnly: Boolean,
+  colorful: Boolean,
+  wrap: Boolean,
 ) {
   val colors = MaterialTheme.colorScheme
   val text = input.text.toString()
@@ -580,6 +700,7 @@ private fun Source(
   val origin = ((page - 1) * 4096).coerceIn(0, text.length)
   val window = remember(text, origin) { text.substring(origin, minOf(origin + 12288, text.length)) }
   val syntax by produceState<Pair<String, CodeStructure>?>(null, window, language) {
+    value = null
     if (language != null) {
       delay(80)
       value = withContext(Dispatchers.Default) {
@@ -588,7 +709,10 @@ private fun Source(
     }
   }
   val tokens = syntax?.takeIf { it.first == window }?.second
-  val transform = remember(tokens, origin, colors, match) {
+  val transform = remember(tokens, origin, colors, colorful, match) {
+    val dark = colors.surface.luminance() < 0.5f
+    fun ink(day: Long, night: Long, mono: Color = colors.onSurface): Color =
+      if (!colorful) mono else Color(if (dark) night else day)
     OutputTransformation {
       fun style(ranges: Set<PhraseLocation>, span: SpanStyle) {
         for (range in ranges) {
@@ -598,12 +722,15 @@ private fun Source(
         }
       }
       if (tokens != null) {
-        val emphasis = SpanStyle(fontWeight = FontWeight.Bold)
+        val emphasis = SpanStyle(color = ink(0xFF5530A5, 0xFFCAB4FF), fontWeight = FontWeight.Bold)
         val comment = SpanStyle(color = colors.onSurfaceVariant, fontStyle = FontStyle.Italic)
         style(tokens.keywords, emphasis)
-        style(tokens.annotations, emphasis)
-        style(tokens.literals, SpanStyle(fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant))
-        style(tokens.strings, SpanStyle(background = colors.surfaceContainerHigh, color = colors.onSurfaceVariant))
+        style(tokens.annotations, SpanStyle(color = ink(0xFF075DA6, 0xFF98D3FF), fontWeight = FontWeight.Bold))
+        style(tokens.literals, SpanStyle(color = ink(0xFF963C06, 0xFFFFB784, colors.onSurfaceVariant), fontWeight = FontWeight.Bold))
+        style(tokens.strings, SpanStyle(
+          background = if (colorful) Color.Transparent else colors.surfaceContainerHigh,
+          color = ink(0xFF01644D, 0xFF76DAB8, colors.onSurfaceVariant),
+        ))
         style(tokens.comments, comment)
         style(tokens.multilineComments, comment)
       }
@@ -613,16 +740,19 @@ private fun Source(
     }
   }
 
-  LaunchedEffect(match, text) {
+  LaunchedEffect(match, input.selection, wrap) {
     val result = layout ?: return@LaunchedEffect
-    if (match != null && match.start <= result.layoutInput.text.length) {
-      val top = result.getLineTop(result.getLineForOffset(match.start))
-      scroll.scrollTo((top.toInt() - scroll.viewportSize / 3).coerceAtLeast(0))
+    val position = match?.start ?: input.selection.end
+    if (position <= result.layoutInput.text.length) {
+      val cursor = result.getCursorRect(position)
+      if (match != null || cursor.top < scroll.value || cursor.bottom > scroll.value + scroll.viewportSize) {
+        scroll.scrollTo((cursor.top.toInt() - scroll.viewportSize / 3).coerceAtLeast(0))
+      }
     }
   }
   LaunchedEffect(match, input.selection, layout) {
     val result = layout ?: return@LaunchedEffect
-    if (language == null || horizontal.viewportSize <= 0) return@LaunchedEffect
+    if (wrap || horizontal.viewportSize <= 0) return@LaunchedEffect
     val position = match?.start ?: input.selection.end
     if (position > result.layoutInput.text.length) return@LaunchedEffect
     val x = result.getCursorRect(position).left.toInt()
@@ -638,7 +768,7 @@ private fun Source(
       readOnly = readOnly,
       inputTransformation = newlines,
       modifier = Modifier.weight(1f).fillMaxHeight()
-        .then(if (language == null) Modifier else Modifier.horizontalScroll(horizontal)),
+        .then(if (wrap) Modifier else Modifier.horizontalScroll(horizontal)),
       textStyle = MaterialTheme.typography.bodyMedium.copy(
         color = colors.onSurface,
         fontFamily = FontFamily.Monospace,

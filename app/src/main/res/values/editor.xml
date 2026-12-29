@@ -20,4 +20,10 @@
     <string name="editor_changed">The original file changed or was removed. Save a separate copy to keep your edits.</string>
     <string name="editor_copy">Save a copy</string>
     <string name="editor_discard">Discard</string>
+    <string name="editor_jump">Go to line</string>
+    <string name="editor_language">Syntax</string>
+    <string name="editor_colors">Syntax colors</string>
+    <string name="editor_wrap">Wrap lines</string>
+    <string name="editor_plain">Plain text</string>
+    <string name="editor_generic">Generic</string>
 </resources>
