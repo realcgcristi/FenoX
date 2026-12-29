@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
@@ -15,6 +14,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.AppLanguage
 import com.local.filemanager.ui.theme.FileManagerTheme
 
@@ -43,12 +44,13 @@ internal fun LanguageSettingsContent(
   SettingsPage(R.string.settings_language, onBack, modifier) {
     Column(
       Modifier.padding(top = 16.dp).selectableGroup(),
-      verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+      verticalArrangement = Arrangement.spacedBy(if (LocalGlass.current) 5.dp else ListItemDefaults.SegmentedGap),
     ) {
-      val colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+      val colors = settingsColors()
       AppLanguage.entries.forEachIndexed { index, language ->
         val selected = appLanguage == language
         SegmentedListItem(
+          modifier = Modifier.crystal(rowShape),
           selected = selected,
           onClick = { onSelectLanguage(language) },
           shapes = ListItemDefaults.segmentedShapes(index, AppLanguage.entries.size),

@@ -20,8 +20,9 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -32,11 +33,13 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -52,6 +55,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -63,6 +67,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.theme.actionColors
+import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.Remote
 import com.local.filemanager.data.RemoteEntry
@@ -71,6 +78,9 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.ground
 import java.net.SocketException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
@@ -203,7 +213,10 @@ internal fun RemoteScreen(onBack: () -> Unit) {
   }
 
   BackHandler(enabled = connected) { back() }
+  val glass = LocalGlass.current
   Scaffold(
+    modifier = Modifier.ground(),
+    containerColor = MaterialTheme.colorScheme.background.panel(),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
       CompactBar(
@@ -243,11 +256,14 @@ internal fun RemoteScreen(onBack: () -> Unit) {
           )
           FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { upload.launch(arrayOf("*/*")) }) {
+            Button(
+              modifier = Modifier.crystal(selected = true), colors = actionColors(),
+              onClick = { upload.launch(arrayOf("*/*")) },
+            ) {
               Icon(Icons.Rounded.Upload, null)
               Text(stringResource(R.string.remote_upload))
             }
-            TextButton(onClick = { creating = true }) {
+            TextButton(modifier = Modifier.crystal(), onClick = { creating = true }) {
               Icon(Icons.Rounded.CreateNewFolder, null)
               Text(stringResource(R.string.new_folder))
             }
@@ -255,9 +271,16 @@ internal fun RemoteScreen(onBack: () -> Unit) {
           if (state.entries.isEmpty()) {
             Text(stringResource(R.string.empty_folder), Modifier.padding(24.dp))
           }
-          LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
-            items(state.entries) { item ->
+          LazyColumn(
+            contentPadding = PaddingValues(horizontal = if (glass) 16.dp else 0.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(if (glass) ListItemDefaults.SegmentedGap else 0.dp),
+          ) {
+            itemsIndexed(state.entries) { index, item ->
+              val shapes = if (glass) ListItemDefaults.segmentedShapes(index, state.entries.size) else ListItemDefaults.shapes()
               ListItem(
+                modifier = Modifier.crystal(shapes.shape),
+                shapes = shapes,
+                colors = if (glass) ListItemDefaults.segmentedColors(containerColor = Color.Transparent) else ListItemDefaults.colors(),
                 onClick = {
                   if (item.directory) {
                     state.browse(state.path + item.name)
@@ -283,6 +306,8 @@ internal fun RemoteScreen(onBack: () -> Unit) {
   if (creating) {
     var name by remember { mutableStateOf("") }
     AlertDialog(
+      modifier = Modifier.popup(AlertDialogDefaults.shape),
+      containerColor = AlertDialogDefaults.containerColor.panel(),
       onDismissRequest = { creating = false },
       title = { Text(stringResource(R.string.new_folder)) },
       text = {
@@ -290,6 +315,7 @@ internal fun RemoteScreen(onBack: () -> Unit) {
       },
       confirmButton = {
         TextButton(
+          modifier = Modifier.crystal(),
           enabled = FileOperations.isValidName(name),
           onClick = {
             creating = false
@@ -297,7 +323,7 @@ internal fun RemoteScreen(onBack: () -> Unit) {
           },
         ) { Text(stringResource(R.string.create)) }
       },
-      dismissButton = { TextButton(onClick = { creating = false }) { Text(stringResource(R.string.rename_cancel)) } },
+      dismissButton = { TextButton(modifier = Modifier.crystal(), onClick = { creating = false }) { Text(stringResource(R.string.rename_cancel)) } },
     )
   }
 }
@@ -305,8 +331,9 @@ internal fun RemoteScreen(onBack: () -> Unit) {
 @Composable
 private fun Login(state: Connection) {
   val context = LocalContext.current
+  val panel = if (LocalGlass.current) Modifier.crystal(RoundedCornerShape(24.dp)).padding(16.dp) else Modifier
   Column(
-    Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+    Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp).then(panel),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
     Text(stringResource(R.string.remote_address_hint), style = MaterialTheme.typography.bodyLarge)
@@ -333,10 +360,14 @@ private fun Login(state: Connection) {
       var allowed by remember { mutableStateOf(context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) }
       val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
       if (!allowed) {
-        TextButton(onClick = { request.launch(permission) }) { Text(stringResource(R.string.remote_local)) }
+        TextButton(modifier = Modifier.crystal(), onClick = { request.launch(permission) }) { Text(stringResource(R.string.remote_local)) }
       }
     }
-    Button(onClick = { state.browse() }, enabled = state.address.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
+    val ready = state.address.isNotBlank()
+    Button(
+      onClick = { state.browse() }, enabled = ready,
+      modifier = Modifier.fillMaxWidth().crystal(selected = ready), colors = actionColors(),
+    ) {
       Text(stringResource(R.string.remote_connect))
     }
   }

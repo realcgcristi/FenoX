@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -43,6 +45,7 @@ import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -58,7 +61,7 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -75,7 +78,9 @@ import com.local.filemanager.data.CategoryStats
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.ChevronRightGlyph
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.ui.theme.source
 import java.io.File
@@ -115,14 +120,14 @@ internal fun GlassHome(
       topBar = {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
           Box(page.padding(top = 6.dp), contentAlignment = Alignment.CenterEnd) {
-            Row(Modifier.glass(backdrop), verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
               if (hasAccess) {
-                IconButton(onClick = onRefresh, enabled = !refreshing) {
+                IconButton(onClick = onRefresh, modifier = Modifier.glass(backdrop), enabled = !refreshing) {
                   if (refreshing) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
                   else Icon(Icons.Outlined.Refresh, stringResource(R.string.refresh))
                 }
               }
-              IconButton(onClick = onOpenSettings) {
+              IconButton(onClick = onOpenSettings, modifier = Modifier.glass(backdrop)) {
                 Icon(Icons.Outlined.Settings, stringResource(R.string.settings))
               }
             }
@@ -132,24 +137,24 @@ internal fun GlassHome(
       bottomBar = {
         if (hasAccess) {
           Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
-            val width = 228.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
+            val width = 244.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
             Row(
-              Modifier.widthIn(max = width).fillMaxWidth().glass(backdrop).padding(5.dp),
-              verticalAlignment = Alignment.CenterVertically,
+              Modifier.widthIn(max = width).fillMaxWidth().height(IntrinsicSize.Min),
+              horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+              val action = Modifier.weight(1f).fillMaxHeight()
               Action(
-                R.string.cat_new_files, Icons.Outlined.History,
+                R.string.cat_new_files, Icons.Outlined.History, action.glass(backdrop),
                 stringResource(R.string.size_with_count, formatSize(stats.newFiles.sizeBytes), stats.newFiles.count),
               ) { onTileClick(HomeCategory.NewFiles) }
-              VerticalDivider(Modifier.height(32.dp), thickness = Dp.Hairline, color = colors.outline)
-              Action(R.string.trash, Icons.Outlined.Delete, onClick = onTrash)
+              Action(R.string.trash, Icons.Outlined.Delete, action.glass(backdrop), onClick = onTrash)
             }
           }
         }
       },
     ) { padding ->
       Column(
-        Modifier.fillMaxSize().source(backdrop).background(colors.surface)
+        Modifier.fillMaxSize().source(backdrop).ground()
           .verticalScroll(rememberScrollState()).padding(padding),
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
@@ -162,7 +167,7 @@ internal fun GlassHome(
           val device = @Composable {
             if (hasAccess) {
               Group(R.string.glass_device, action = {
-                TextButton(onClick = { onTileClick(HomeCategory.StorageAnalysis) }) {
+                TextButton(onClick = { onTileClick(HomeCategory.StorageAnalysis) }, modifier = Modifier.crystal()) {
                   Icon(Icons.Outlined.PieChart, null, Modifier.size(18.dp))
                   Spacer(Modifier.width(6.dp))
                   Text(stringResource(R.string.cat_storage_analysis), textAlign = TextAlign.End)
@@ -171,10 +176,10 @@ internal fun GlassHome(
                 Entry(
                   R.string.cat_internal_storage, Icons.Outlined.PhoneAndroid,
                   if (ready) stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)) else loading,
-                  progress = if (ready) storage.usedBytes.toFloat() / storage.totalBytes else null,
+                  primary = true, progress = if (ready) storage.usedBytes.toFloat() / storage.totalBytes else null,
                 ) { onTileClick(HomeCategory.InternalStorage) }
                 Line()
-                Entry(R.string.cat_downloads, Icons.Outlined.Download, size(stats.downloads)) {
+                Entry(R.string.cat_downloads, Icons.Outlined.Download, size(stats.downloads), primary = true) {
                   onTileClick(HomeCategory.Downloads)
                 }
               }
@@ -184,12 +189,26 @@ internal fun GlassHome(
           }
           val categories = @Composable {
             Group(R.string.categories) {
-              Entry(R.string.cat_images, Icons.Outlined.PhotoLibrary, size(stats.images)) { onTileClick(HomeCategory.Images) }
-              Line()
-              Entry(R.string.cat_video, Icons.Outlined.VideoLibrary, size(stats.video)) { onTileClick(HomeCategory.Video) }
-              Line()
-              Entry(R.string.cat_audio, Icons.Outlined.MusicNote, size(stats.audio)) { onTileClick(HomeCategory.Audio) }
-              Line()
+              BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (maxWidth.value / LocalDensity.current.fontScale >= 312) {
+                  Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+                    Media(R.string.cat_images, Icons.Outlined.PhotoLibrary, size(stats.images)) { onTileClick(HomeCategory.Images) }
+                    VerticalDivider(Modifier.height(52.dp), Dp.Hairline, colors.outlineVariant)
+                    Media(R.string.cat_video, Icons.Outlined.VideoLibrary, size(stats.video)) { onTileClick(HomeCategory.Video) }
+                    VerticalDivider(Modifier.height(52.dp), Dp.Hairline, colors.outlineVariant)
+                    Media(R.string.cat_audio, Icons.Outlined.MusicNote, size(stats.audio)) { onTileClick(HomeCategory.Audio) }
+                  }
+                } else {
+                  Column {
+                    Entry(R.string.cat_images, Icons.Outlined.PhotoLibrary, size(stats.images)) { onTileClick(HomeCategory.Images) }
+                    Line()
+                    Entry(R.string.cat_video, Icons.Outlined.VideoLibrary, size(stats.video)) { onTileClick(HomeCategory.Video) }
+                    Line()
+                    Entry(R.string.cat_audio, Icons.Outlined.MusicNote, size(stats.audio)) { onTileClick(HomeCategory.Audio) }
+                  }
+                }
+              }
+              HorizontalDivider(Modifier.padding(horizontal = 16.dp), Dp.Hairline, colors.outlineVariant)
               Entry(R.string.cat_documents, Icons.Outlined.Description, size(stats.documents)) { onTileClick(HomeCategory.Documents) }
               Line()
               Entry(R.string.cat_apps, Icons.Outlined.Apps, size(stats.apps)) { onTileClick(HomeCategory.Apps) }
@@ -240,9 +259,9 @@ private fun Group(@StringRes title: Int, action: @Composable (() -> Unit)? = nul
   val heading = @Composable {
     Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
   }
-  BoxWithConstraints(Modifier.fillMaxWidth().padding(start = 12.dp, top = 8.dp)) {
+  BoxWithConstraints(Modifier.fillMaxWidth().padding(start = 12.dp, top = 10.dp, bottom = 6.dp)) {
     if (action != null && maxWidth.value / LocalDensity.current.fontScale < 280) {
-      Column {
+      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         heading()
         action()
       }
@@ -257,8 +276,27 @@ private fun Group(@StringRes title: Int, action: @Composable (() -> Unit)? = nul
       }
     }
   }
-  Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.surfaceContainer)) {
+  Column(Modifier.fillMaxWidth().crystal(RoundedCornerShape(26.dp))) {
     content()
+  }
+}
+
+@Composable
+private fun RowScope.Media(@StringRes label: Int, icon: ImageVector, size: String, onClick: () -> Unit) {
+  val type = MaterialTheme.typography
+  Column(
+    Modifier.weight(1f).fillMaxHeight().clickable(role = Role.Button, onClick = onClick)
+      .padding(horizontal = 4.dp, vertical = 13.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.Center,
+  ) {
+    Icon(icon, null, Modifier.size(28.dp))
+    Spacer(Modifier.height(6.dp))
+    Text(stringResource(label), style = type.titleSmall, textAlign = TextAlign.Center)
+    Text(
+      size, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+      style = type.bodySmall.copy(fontFeatureSettings = "tnum"),
+    )
   }
 }
 
@@ -276,6 +314,7 @@ private fun Entry(
   @StringRes label: Int,
   icon: ImageVector,
   detail: String = "",
+  primary: Boolean = false,
   progress: Float? = null,
   onClick: () -> Unit,
 ) {
@@ -283,14 +322,18 @@ private fun Entry(
   val type = MaterialTheme.typography
   Row(
     Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)
-      .heightIn(min = 50.dp).padding(start = 16.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+      .heightIn(min = 50.dp).padding(start = 11.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
-    Icon(icon, null, Modifier.size(24.dp))
-    Spacer(Modifier.width(16.dp))
+    if (primary) {
+      Icon(icon, null, Modifier.size(34.dp).crystal(RoundedCornerShape(11.dp), selected = true).padding(6.dp), colors.onPrimary)
+    } else {
+      Icon(icon, null, Modifier.padding(5.dp).size(24.dp))
+    }
+    Spacer(Modifier.width(11.dp))
     BoxWithConstraints(Modifier.weight(1f)) {
       val stacked = maxWidth.value / LocalDensity.current.fontScale < 214
-      val name = @Composable { Text(stringResource(label), style = type.bodyLarge) }
+      val name = @Composable { Text(stringResource(label), style = if (primary) type.titleMedium else type.bodyLarge) }
       val info = @Composable {
         if (detail.isNotEmpty()) {
           Text(detail, color = colors.onSurfaceVariant, style = type.bodyMedium.copy(fontFeatureSettings = "tnum"))
@@ -340,18 +383,18 @@ private fun Bookmark(path: String, open: (String) -> Unit, remove: (String) -> U
         )
       }
     }
-    IconButton(onClick = { remove(path) }) {
+    IconButton(onClick = { remove(path) }, modifier = Modifier.crystal()) {
       Icon(Icons.Outlined.Bookmark, stringResource(R.string.action_remove_bookmark))
     }
   }
 }
 
 @Composable
-private fun RowScope.Action(@StringRes label: Int, icon: ImageVector, info: String? = null, onClick: () -> Unit) {
+private fun Action(@StringRes label: Int, icon: ImageVector, modifier: Modifier, info: String? = null, onClick: () -> Unit) {
   Column(
-    Modifier.weight(1f).clip(RoundedCornerShape(50)).clickable(role = Role.Button, onClick = onClick)
+    modifier.clickable(role = Role.Button, onClick = onClick)
       .semantics { if (info != null) stateDescription = info }
-      .heightIn(min = 56.dp).padding(horizontal = 6.dp, vertical = 5.dp),
+      .heightIn(min = 64.dp).padding(horizontal = 10.dp, vertical = 9.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
   ) {
@@ -364,14 +407,17 @@ private fun RowScope.Action(@StringRes label: Int, icon: ImageVector, info: Stri
 private fun Permission(grant: () -> Unit) {
   val colors = MaterialTheme.colorScheme
   Column(
-    Modifier.fillMaxWidth().padding(top = 18.dp).clip(RoundedCornerShape(24.dp)).background(colors.surfaceContainer)
-      .padding(22.dp),
+    Modifier.fillMaxWidth().padding(top = 18.dp).crystal(RoundedCornerShape(26.dp)).padding(22.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
     Icon(Icons.Outlined.FolderOpen, null, Modifier.size(38.dp))
     Text(stringResource(R.string.permission_title), style = MaterialTheme.typography.headlineSmall)
     Text(stringResource(R.string.permission_body), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
-    Button(onClick = grant, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+    Button(
+      onClick = grant,
+      modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).crystal(selected = true),
+      colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = colors.onPrimary),
+    ) {
       Text(stringResource(R.string.permission_grant))
     }
   }

@@ -39,10 +39,10 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import com.local.filemanager.ui.theme.ActionButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
+import com.local.filemanager.ui.theme.ActionMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalFloatingToolbar
@@ -94,6 +94,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.theme.actionColors
+import com.local.filemanager.ui.theme.panel
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.FloatingToolbarDefaults
+import com.local.filemanager.ui.theme.ground
+import com.local.filemanager.ui.theme.LocalGlass
+import androidx.compose.material3.AlertDialogDefaults
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.SettingsStore
@@ -360,10 +372,13 @@ fun Editor(path: String, onBack: () -> Unit) {
     if (afterSave && !dirty) onBack()
   }
 
+  val glass = LocalGlass.current
   Scaffold(
-    modifier = Modifier.imePadding(),
+    modifier = Modifier.imePadding().ground(),
+    containerColor = MaterialTheme.colorScheme.background.panel(),
     topBar = {
       TopAppBar(
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface.panel()),
         title = { Text(file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
         subtitle = {
           if (document != null) {
@@ -372,24 +387,28 @@ fun Editor(path: String, onBack: () -> Unit) {
           }
         },
         navigationIcon = {
-          IconButton(onClick = ::back, enabled = !session.busy) {
+          IconButton(modifier = Modifier.crystal(), onClick = ::back, enabled = !session.busy) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
           }
         },
         actions = {
           if (document != null) {
-            IconButton(onClick = { searching = !searching }, enabled = !session.busy) {
+            IconButton(modifier = Modifier.crystal(), onClick = { searching = !searching }, enabled = !session.busy) {
               if (searching) Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
               else Icon(Icons.Rounded.Search, stringResource(R.string.search))
             }
-            FilledIconButton(onClick = { session.save() }, enabled = dirty && !session.busy) {
+            FilledIconButton(
+              onClick = { session.save() }, enabled = dirty && !session.busy,
+              modifier = Modifier.crystal(selected = dirty && !session.busy),
+              colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color.Unspecified.panel()),
+            ) {
               Icon(Icons.Rounded.Save, stringResource(R.string.editor_save))
             }
             Box {
-              IconButton(onClick = { options = true }, enabled = !session.busy) {
+              IconButton(modifier = Modifier.crystal(), onClick = { options = true }, enabled = !session.busy) {
                 Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
               }
-              DropdownMenu(expanded = options, onDismissRequest = { options = false }) {
+              ActionMenu(expanded = options, onDismissRequest = { options = false }) {
                 DropdownMenuItem(
                   text = { Text(stringResource(R.string.editor_jump)) },
                   onClick = {
@@ -425,7 +444,7 @@ fun Editor(path: String, onBack: () -> Unit) {
                   },
                 )
               }
-              DropdownMenu(expanded = picking, onDismissRequest = { picking = false }) {
+              ActionMenu(expanded = picking, onDismissRequest = { picking = false }) {
                 (listOf(null) + SyntaxLanguage.entries).forEach { mode ->
                   DropdownMenuItem(
                     text = { Text(display(mode), fontWeight = if (mode == language) FontWeight.Bold else FontWeight.Normal) },
@@ -454,7 +473,13 @@ fun Editor(path: String, onBack: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
           )
-          HorizontalFloatingToolbar(expanded = true) {
+          HorizontalFloatingToolbar(
+            expanded = true,
+            modifier = Modifier.crystal(),
+            colors = if (glass) FloatingToolbarDefaults.standardFloatingToolbarColors(
+              toolbarContainerColor = Color.Transparent, toolbarContentColor = MaterialTheme.colorScheme.onSurface,
+            ) else FloatingToolbarDefaults.standardFloatingToolbarColors(),
+          ) {
             IconButton(onClick = undo::undo, enabled = undo.canUndo && !session.busy) {
               Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.editor_undo))
             }
@@ -471,7 +496,11 @@ fun Editor(path: String, onBack: () -> Unit) {
   ) { padding ->
     Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
       when {
-        document != null -> Column(Modifier.fillMaxSize()) {
+        document != null -> Column(
+          Modifier.fillMaxSize().then(if (glass) Modifier.padding(vertical = 8.dp, horizontal = 6.dp)
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f), RoundedCornerShape(20.dp))
+            .padding(vertical = 8.dp) else Modifier),
+        ) {
           if (session.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
           val match = if (searching && !session.busy) Find(input) else null
           Source(input, language, starts, line, match, session.busy, colorful, wrap)
@@ -479,7 +508,7 @@ fun Editor(path: String, onBack: () -> Unit) {
         session.failure == 0 -> CircularProgressIndicator()
         else -> Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
           Text(stringResource(session.failure))
-          Button(onClick = ::open) { Text(stringResource(R.string.action_open_with)) }
+          ActionButton(onClick = ::open) { Text(stringResource(R.string.action_open_with)) }
         }
       }
     }
@@ -490,6 +519,8 @@ fun Editor(path: String, onBack: () -> Unit) {
     val target = number.toIntOrNull()?.takeIf { it in 1..starts.size }
     val focus = remember { FocusRequester() }
     AlertDialog(
+      modifier = Modifier.popup(AlertDialogDefaults.shape),
+      containerColor = AlertDialogDefaults.containerColor.panel(),
       onDismissRequest = { jumping = false },
       title = { Text(stringResource(R.string.editor_jump)) },
       text = {
@@ -506,6 +537,7 @@ fun Editor(path: String, onBack: () -> Unit) {
       },
       confirmButton = {
         TextButton(
+          modifier = Modifier.crystal(),
           enabled = target != null,
           onClick = {
             if (target != null) input.edit { selection = TextRange(starts[target - 1]) }
@@ -514,7 +546,7 @@ fun Editor(path: String, onBack: () -> Unit) {
         ) { Text(stringResource(android.R.string.ok)) }
       },
       dismissButton = {
-        TextButton(onClick = { jumping = false }) { Text(stringResource(R.string.rename_cancel)) }
+        TextButton(modifier = Modifier.crystal(), onClick = { jumping = false }) { Text(stringResource(R.string.rename_cancel)) }
       },
     )
   }
@@ -528,6 +560,8 @@ fun Editor(path: String, onBack: () -> Unit) {
       afterSave = false
     }
     AlertDialog(
+      modifier = Modifier.popup(AlertDialogDefaults.shape),
+      containerColor = AlertDialogDefaults.containerColor.panel(),
       onDismissRequest = ::cancel,
       title = {
         Text(stringResource(when {
@@ -545,9 +579,9 @@ fun Editor(path: String, onBack: () -> Unit) {
       },
       confirmButton = {
         if (failed) {
-          TextButton(onClick = ::cancel) { Text(stringResource(android.R.string.ok)) }
+          TextButton(modifier = Modifier.crystal(), onClick = ::cancel) { Text(stringResource(android.R.string.ok)) }
         } else {
-          Button(onClick = {
+          ActionButton(onClick = {
             if (leaving) afterSave = true
             leaving = false
             session.save(copy = conflict)
@@ -558,9 +592,9 @@ fun Editor(path: String, onBack: () -> Unit) {
       },
       dismissButton = {
         if (!failed) {
-          TextButton(onClick = ::cancel) { Text(stringResource(R.string.rename_cancel)) }
+          TextButton(modifier = Modifier.crystal(), onClick = ::cancel) { Text(stringResource(R.string.rename_cancel)) }
           if (leaving) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.editor_discard)) }
+            TextButton(modifier = Modifier.crystal(), onClick = onBack) { Text(stringResource(R.string.editor_discard)) }
           }
         }
       },
@@ -631,10 +665,10 @@ private fun Find(input: TextFieldState): TextRange? {
           }
         },
       )
-      IconButton(enabled = match != null, onClick = { index = (current + hits.size - 1) % hits.size }) {
+      IconButton(modifier = Modifier.crystal(), enabled = match != null, onClick = { index = (current + hits.size - 1) % hits.size }) {
         Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.editor_previous))
       }
-      IconButton(enabled = match != null, onClick = { index = (current + 1) % hits.size }) {
+      IconButton(modifier = Modifier.crystal(), enabled = match != null, onClick = { index = (current + 1) % hits.size }) {
         Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.editor_next))
       }
     }
@@ -647,18 +681,18 @@ private fun Find(input: TextFieldState): TextRange? {
         label = { Text(stringResource(R.string.editor_replacement), maxLines = 1, overflow = TextOverflow.Ellipsis) },
       )
       SplitButtonLayout(
-        modifier = Modifier.padding(start = 8.dp),
+        modifier = Modifier.padding(start = 8.dp).crystal(selected = match != null),
         leadingButton = {
-          SplitButtonDefaults.LeadingButton(enabled = match != null, onClick = { replace(false) }) {
+          SplitButtonDefaults.LeadingButton(colors = actionColors(), enabled = match != null, onClick = { replace(false) }) {
             Icon(Icons.Rounded.FindReplace, stringResource(R.string.editor_replace))
           }
         },
         trailingButton = {
           Box {
-            SplitButtonDefaults.TrailingButton(enabled = match != null, onClick = { expanded = true }) {
+            SplitButtonDefaults.TrailingButton(colors = actionColors(), enabled = match != null, onClick = { expanded = true }) {
               Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.more_options))
             }
-            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            ActionMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
               DropdownMenuItem(
                 text = { Text(stringResource(R.string.editor_all)) },
                 onClick = {

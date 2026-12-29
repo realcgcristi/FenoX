@@ -17,7 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import com.local.filemanager.ui.theme.ActionButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -43,6 +43,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.theme.actionColors
+import com.local.filemanager.ui.theme.panel
+import androidx.compose.material3.AlertDialogDefaults
+import com.local.filemanager.ui.theme.crystal
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
@@ -125,7 +130,8 @@ fun Updates(versionName: String) {
   FilledTonalButton(
     onClick = { open = true },
     shapes = ButtonDefaults.shapes(),
-    modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 52.dp),
+    colors = actionColors(tonal = true),
+    modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 52.dp).crystal(),
   ) {
     Icon(Icons.Rounded.SystemUpdate, null)
     Text(stringResource(R.string.check_updates), Modifier.padding(start = 8.dp))
@@ -175,6 +181,8 @@ fun Updates(versionName: String) {
   val result = status
   val editable = !busy && (result == null || result.retry)
   AlertDialog(
+    modifier = Modifier.popup(AlertDialogDefaults.shape),
+    containerColor = AlertDialogDefaults.containerColor.panel(),
     properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
     onDismissRequest = { open = false },
     title = { Text(stringResource(R.string.check_updates)) },
@@ -200,7 +208,7 @@ fun Updates(versionName: String) {
           Text(stringResource(R.string.updates_scope), style = MaterialTheme.typography.bodySmall)
         }
         if (!busy) {
-          TextButton(onClick = {
+          TextButton(modifier = Modifier.crystal(), onClick = {
             token = TextFieldState()
             try {
               context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(releases)).addCategory(Intent.CATEGORY_BROWSABLE))
@@ -217,13 +225,13 @@ fun Updates(versionName: String) {
     },
     confirmButton = {
       if (editable) {
-        Button(onClick = ::submit, enabled = token.text.isNotBlank()) {
+        ActionButton(onClick = ::submit, enabled = token.text.isNotBlank()) {
           Text(stringResource(if (result?.retry == true) R.string.updates_retry else R.string.updates_check))
         }
       }
     },
     dismissButton = {
-      TextButton(onClick = { open = false }) {
+      TextButton(modifier = Modifier.crystal(), onClick = { open = false }) {
         Text(stringResource(if (busy) R.string.delete_cancel else R.string.properties_close))
       }
     },

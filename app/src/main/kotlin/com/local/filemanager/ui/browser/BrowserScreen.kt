@@ -49,9 +49,9 @@ import androidx.compose.material.icons.rounded.NoteAdd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Button
+import com.local.filemanager.ui.theme.ActionButton
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
+import com.local.filemanager.ui.theme.ActionMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -115,6 +115,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.CompressOutcome
 import com.local.filemanager.data.EntryProperties
@@ -158,6 +161,8 @@ import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.icons.label
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.local.filemanager.ui.theme.LocalGlass
+import androidx.compose.foundation.border
+import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.ui.theme.source
@@ -491,7 +496,7 @@ internal fun BrowserContent(
   }
   Scaffold(
     modifier = modifier,
-    containerColor = FmCardBg,
+    containerColor = if (glass) MaterialTheme.colorScheme.surface else FmCardBg,
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
       BrowserBar(
@@ -518,7 +523,7 @@ internal fun BrowserContent(
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = FmAppBarContent),
                 cursorBrush = SolidColor(FmAppBarContent),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                modifier = Modifier.fillMaxWidth().crystal().then(if (glass) Modifier.padding(horizontal = 12.dp, vertical = 13.dp) else Modifier).focusRequester(focus),
                 decorationBox = { innerTextField ->
                   Box {
                     if (state.query.isEmpty()) {
@@ -588,7 +593,7 @@ internal fun BrowserContent(
                 IconButton(onClick = { sortExpanded = true }, modifier = Modifier.label(R.string.sort)) {
                   SortGlyph()
                 }
-                DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
+                ActionMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
                   SortOption.entries
                     .filter { it != SortOption.CountMost && it != SortOption.CountLeast }
                     .forEach { option ->
@@ -613,7 +618,7 @@ internal fun BrowserContent(
                 IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) {
                   MoreGlyph()
                 }
-                DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                ActionMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.new_folder)) },
                     leadingIcon = { Icon(Icons.Rounded.CreateNewFolder, null) },
@@ -718,7 +723,7 @@ internal fun BrowserContent(
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          IconButton(onClick = onClearClipboard, enabled = !state.busy, modifier = Modifier.label(R.string.action_clear_clipboard)) {
+          IconButton(onClick = onClearClipboard, enabled = !state.busy, modifier = Modifier.crystal().label(R.string.action_clear_clipboard)) {
             CloseGlyph()
           }
           val first = File(clipboard.paths.first())
@@ -743,7 +748,7 @@ internal fun BrowserContent(
               overflow = TextOverflow.MiddleEllipsis,
             )
           }
-          Button(onClick = onPasteHere, enabled = writable) {
+          ActionButton(onClick = onPasteHere, enabled = writable) {
             PasteGlyph(Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(if (clipboard.mode == ClipboardMode.Cut) R.string.move_here else R.string.copy_here))
@@ -754,7 +759,7 @@ internal fun BrowserContent(
   ) { innerPadding ->
     val overlay = backdrop != null && state.entries.isNotEmpty() && !searchActive && !state.busy && state.hasAccess
     Column(
-      modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.padding(innerPadding)),
+      modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.ground().padding(innerPadding)),
     ) {
       if (!glass) path()
       if (searchActive && !selectionMode) {
@@ -764,6 +769,7 @@ internal fun BrowserContent(
           horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
           FilterChip(
+            modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
             selected = state.recursive,
             onClick = { onRecursive(!state.recursive) },
             label = { Text(stringResource(R.string.search_subfolders)) },
@@ -798,7 +804,7 @@ internal fun BrowserContent(
           verticalArrangement = Arrangement.Center,
         ) {
           Text(stringResource(R.string.permission_denied))
-          Button(onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
+          ActionButton(onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
         }
         state.searching -> Unit
         state.loading && state.entries.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -810,8 +816,8 @@ internal fun BrowserContent(
           verticalArrangement = Arrangement.Center,
         ) {
           Text(stringResource(if (state.error == FolderError.Missing) R.string.folder_missing else R.string.folder_unreadable))
-          Button(onClick = onRefresh, modifier = Modifier.padding(top = 16.dp)) { Text(stringResource(R.string.folder_retry)) }
-          TextButton(onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
+          ActionButton(onClick = onRefresh, modifier = Modifier.padding(top = 16.dp)) { Text(stringResource(R.string.folder_retry)) }
+          TextButton(modifier = Modifier.crystal(), onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
         }
         state.entries.isEmpty() -> Column(
           Modifier.fillMaxSize().padding(24.dp),
@@ -820,18 +826,22 @@ internal fun BrowserContent(
         ) {
           if (state.query.isNotBlank()) {
             Text(stringResource(R.string.no_search_results, state.query))
-            TextButton(onClick = { onQueryChange("") }) { Text(stringResource(R.string.clear_search)) }
+            TextButton(modifier = Modifier.crystal(), onClick = { onQueryChange("") }) { Text(stringResource(R.string.clear_search)) }
           } else {
             Text(stringResource(R.string.empty_folder))
-            TextButton(onClick = { onCreate(true) }, enabled = !state.busy) { Text(stringResource(R.string.new_folder)) }
+            TextButton(modifier = Modifier.crystal(), onClick = { onCreate(true) }, enabled = !state.busy) { Text(stringResource(R.string.new_folder)) }
           }
         }
         else -> LazyVerticalGrid(
           columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
-          modifier = Modifier.fillMaxSize().source(backdrop).background(FmCardBg),
+          modifier = Modifier.fillMaxSize().source(backdrop).then(if (glass) {
+            if (overlay) Modifier.ground() else Modifier
+          } else Modifier.background(FmCardBg)),
+          verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 0.dp),
+          horizontalArrangement = Arrangement.spacedBy(if (glass && grid) 8.dp else 0.dp),
           contentPadding = PaddingValues(
-            start = if (grid) 12.dp else 0.dp,
-            end = if (grid) 12.dp else 0.dp,
+            start = if (grid || glass) 12.dp else 0.dp,
+            end = if (grid || glass) 12.dp else 0.dp,
             top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else 10.dp,
             bottom = if (overlay) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
           ),
@@ -930,8 +940,8 @@ private fun BrowserBar(
     )
     return
   }
-  val surface = FmCardBg
-  val scrim = Brush.verticalGradient(listOf(surface, surface.copy(alpha = 0.97f), surface.copy(alpha = 0.95f)))
+  val surface = MaterialTheme.colorScheme.surface
+  val scrim = Brush.verticalGradient(listOf(surface, surface.copy(alpha = 0.89f), surface.copy(alpha = 0.79f)))
   val shade = if (backdrop == null) Modifier.background(surface) else Modifier.background(scrim)
   Column(Modifier.fillMaxWidth().then(shade).pointerInput(Unit) {}.statusBarsPadding()) {
     Row(
@@ -984,7 +994,7 @@ private fun SelectionActionBar(
       SelectionAction(stringResource(R.string.action_delete), enabled, onDelete) { DeleteGlyph() }
       Box {
         SelectionAction(stringResource(R.string.action_more), enabled, { expanded = true }) { MoreGlyph() }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        ActionMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
           fun run(action: () -> Unit) {
             expanded = false
             action()
@@ -1060,7 +1070,8 @@ private fun SelectionAction(
   icon: @Composable () -> Unit,
 ) {
   Column(
-    modifier = Modifier.widthIn(min = 60.dp).height(60.dp).clip(RoundedCornerShape(20.dp))
+    modifier = Modifier.widthIn(min = 60.dp).height(60.dp)
+      .then(if (LocalGlass.current) Modifier.padding(3.dp).crystal() else Modifier.clip(RoundedCornerShape(20.dp)))
       .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
@@ -1079,8 +1090,9 @@ private fun DeleteDialog(
 ) {
   val single = dialog.singleName
   AlertDialog(
+    modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
     onDismissRequest = { if (!busy) onDismiss() },
-    containerColor = FmCardBg,
+    containerColor = FmCardBg.panel(),
     titleContentColor = FmTextPrimary,
     textContentColor = FmTextPrimary,
     shape = MaterialTheme.shapes.extraLarge,
@@ -1104,7 +1116,7 @@ private fun DeleteDialog(
       )
     },
     confirmButton = {
-      TextButton(onClick = onConfirm, enabled = !busy) {
+      TextButton(modifier = Modifier.crystal(), onClick = onConfirm, enabled = !busy) {
         Text(
           text = stringResource(R.string.bin_move),
           fontSize = 14.sp,
@@ -1114,7 +1126,7 @@ private fun DeleteDialog(
       }
     },
     dismissButton = {
-      TextButton(onClick = onDismiss, enabled = !busy) {
+      TextButton(modifier = Modifier.crystal(), onClick = onDismiss, enabled = !busy) {
         Text(
           text = stringResource(R.string.delete_cancel),
           fontSize = 14.sp,
@@ -1131,8 +1143,9 @@ private fun PropertiesDialog(
   onDismiss: () -> Unit,
 ) {
   AlertDialog(
+    modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
     onDismissRequest = onDismiss,
-    containerColor = FmCardBg,
+    containerColor = FmCardBg.panel(),
     titleContentColor = FmTextPrimary,
     textContentColor = FmTextPrimary,
     shape = MaterialTheme.shapes.extraLarge,
@@ -1162,7 +1175,7 @@ private fun PropertiesDialog(
       }
     },
     confirmButton = {
-      TextButton(onClick = onDismiss) {
+      TextButton(modifier = Modifier.crystal(), onClick = onDismiss) {
         Text(
           text = stringResource(R.string.properties_close),
           fontSize = 14.sp,
@@ -1262,8 +1275,9 @@ private fun RenameDialog(
   }
 
   AlertDialog(
+    modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
     onDismissRequest = { if (!busy) onDismiss() },
-    containerColor = FmCardBg,
+    containerColor = FmCardBg.panel(),
     titleContentColor = FmTextPrimary,
     textContentColor = FmTextPrimary,
     shape = MaterialTheme.shapes.extraLarge,
@@ -1332,7 +1346,7 @@ private fun RenameDialog(
       }
     },
     confirmButton = {
-      TextButton(onClick = onConfirm, enabled = !busy) {
+      TextButton(modifier = Modifier.crystal(), onClick = onConfirm, enabled = !busy) {
         Text(
           text = stringResource(if (dialog.creating) R.string.create else R.string.rename_confirm),
           fontSize = 14.sp,
@@ -1342,7 +1356,7 @@ private fun RenameDialog(
       }
     },
     dismissButton = {
-      TextButton(onClick = onDismiss, enabled = !busy) {
+      TextButton(modifier = Modifier.crystal(), onClick = onDismiss, enabled = !busy) {
         Text(
           text = stringResource(R.string.rename_cancel),
           fontSize = 14.sp,
@@ -1371,7 +1385,7 @@ private fun BreadcrumbBar(
       .padding(start = 8.dp, end = 8.dp, bottom = 12.dp, top = 4.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
-    IconButton(onClick = onNavigateHome, modifier = Modifier.label(R.string.home)) {
+    IconButton(onClick = onNavigateHome, modifier = Modifier.glass(backdrop).label(R.string.home)) {
       HomeBreadcrumbIcon()
     }
     if (state.isRoot && onSearch != null) {
@@ -1384,12 +1398,16 @@ private fun BreadcrumbBar(
         SearchGlyph()
         Text(stringResource(R.string.search), style = MaterialTheme.typography.bodyLarge, color = FmTextPrimary)
       }
-    } else Row(Modifier.weight(1f).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) path@{
+    } else Row(
+      Modifier.weight(1f).then(if (LocalGlass.current) Modifier.padding(horizontal = 6.dp).glass(backdrop) else Modifier)
+        .horizontalScroll(scroll),
+      verticalAlignment = Alignment.CenterVertically,
+    ) path@{
       if (state.isRoot) {
         Text(
           if (searching) stringResource(R.string.internal_storage)
           else pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
-          Modifier.padding(start = 4.dp),
+          if (LocalGlass.current) Modifier.padding(horizontal = 12.dp, vertical = 14.dp) else Modifier.padding(start = 4.dp),
           style = MaterialTheme.typography.labelLarge,
           color = FmTextSecondary,
         )
@@ -1399,20 +1417,25 @@ private fun BreadcrumbBar(
       val segments = listOf(BrowserSegment(stringResource(R.string.internal_storage), root)) + state.segments
       segments.forEachIndexed { index, segment ->
         val current = index == segments.lastIndex
-        ChevronRightGlyph(tint = FmTextSecondary)
+        if (index != 0 || !LocalGlass.current) ChevronRightGlyph(tint = FmTextSecondary)
         Surface(
           modifier = Modifier.padding(horizontal = 4.dp),
           enabled = !current,
           onClick = { onSegmentClick(segment.path) },
           shape = RoundedCornerShape(24.dp),
-          color = if (current) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+          color = if (current && !LocalGlass.current) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
           contentColor = FmTextPrimary,
         ) {
-          Text(segment.name, Modifier.padding(horizontal = 12.dp, vertical = 14.dp), style = MaterialTheme.typography.labelLarge)
+          Text(
+            segment.name,
+            Modifier.padding(horizontal = if (LocalGlass.current) 8.dp else 12.dp, vertical = 14.dp),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = if (current && LocalGlass.current) FontWeight.Bold else null,
+          )
         }
       }
     }
-    IconButton(onClick = onToggleGrid, modifier = Modifier.label(if (grid) R.string.list_view else R.string.grid_view)) {
+    IconButton(onClick = onToggleGrid, modifier = Modifier.glass(backdrop).label(if (grid) R.string.list_view else R.string.grid_view)) {
       Icon(if (grid) Icons.AutoMirrored.Rounded.List else Icons.Rounded.GridView, null, tint = FmAppBarContent)
     }
   }
@@ -1432,9 +1455,16 @@ private fun FileRow(
 ) {
   val haptics = LocalHapticFeedback.current
   val highlight = MaterialTheme.colorScheme.secondaryContainer
-  val surface = if (grid) Modifier.padding(4.dp).clip(RoundedCornerShape(20.dp)) else Modifier
+  val glass = LocalGlass.current
+  val shape = RoundedCornerShape(if (grid) 24.dp else 22.dp)
+  val surface = if (glass) {
+    val ring = if (selected) Modifier.border(2.dp, FmPrimary, shape) else Modifier
+    Modifier.crystal(shape).then(ring)
+  } else {
+    val tile = if (grid) Modifier.padding(4.dp).clip(RoundedCornerShape(20.dp)) else Modifier
+    tile.background(if (selected) highlight else FmCardBg)
+  }
   val target = surface.fillMaxWidth()
-    .background(if (selected) highlight else FmCardBg)
     .semantics { if (selectionMode) this.selected = selected }
     .combinedClickable(
       onLongClickLabel = stringResource(R.string.select_item),
@@ -1459,7 +1489,7 @@ private fun FileRow(
   @Composable
   fun visual() {
     if (entry.isDirectory) {
-      FolderRowIcon(Modifier.size(if (grid) 60.dp else 40.dp), badgeFor(entry.name))
+      FolderRowIcon(Modifier.size(if (grid) 60.dp else if (glass) 44.dp else 40.dp), badgeFor(entry.name))
     } else {
       Thumbnail(entry, if (grid) Modifier.fillMaxSize() else Modifier.size(44.dp))
     }
@@ -1486,7 +1516,7 @@ private fun FileRow(
   }
 
   if (grid) {
-    Column(target.padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(target.padding(if (glass) 7.dp else 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
       Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
         visual()
         if (selectionMode) {
@@ -1498,7 +1528,10 @@ private fun FileRow(
     }
   } else {
     Column {
-      Row(target.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+      Row(
+        target.padding(horizontal = if (glass) 12.dp else 16.dp, vertical = if (glass) 9.dp else 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
         visual()
         Spacer(Modifier.width(12.dp))
         caption(Modifier.weight(1f))
@@ -1509,7 +1542,7 @@ private fun FileRow(
           Text(formatDate(entry.lastModified), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
         }
       }
-      HorizontalDivider(Modifier.padding(start = 68.dp), color = FmDivider)
+      if (!glass) HorizontalDivider(Modifier.padding(start = 68.dp), color = FmDivider)
     }
   }
 }

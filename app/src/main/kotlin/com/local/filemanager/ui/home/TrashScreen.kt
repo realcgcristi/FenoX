@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
@@ -58,6 +59,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.theme.actionColors
+import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
@@ -65,6 +69,7 @@ import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -163,7 +168,9 @@ fun TrashScreen(onBack: () -> Unit) {
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
           )
-          if (entries == null) FilledTonalButton(onClick = { refresh() }, enabled = !busy) {
+          if (entries == null) FilledTonalButton(
+            onClick = { refresh() }, enabled = !busy, modifier = Modifier.crystal(), colors = actionColors(tonal = true),
+          ) {
             Text(stringResource(R.string.refresh))
           }
         }
@@ -185,10 +192,13 @@ fun TrashScreen(onBack: () -> Unit) {
               modifier = Modifier.padding(bottom = 12.dp),
               horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-              FilledTonalButton(enabled = !busy, onClick = { pending = Change(entries, true) }) {
+              FilledTonalButton(
+                enabled = !busy, onClick = { pending = Change(entries, true) },
+                modifier = Modifier.crystal(), colors = actionColors(tonal = true),
+              ) {
                 Text(stringResource(R.string.trash_restore_all))
               }
-              TextButton(enabled = !busy, onClick = { pending = Change(entries, false) }) {
+              TextButton(enabled = !busy, modifier = Modifier.crystal(), onClick = { pending = Change(entries, false) }) {
                 Text(stringResource(R.string.trash_empty_action))
               }
             }
@@ -197,9 +207,11 @@ fun TrashScreen(onBack: () -> Unit) {
             val file = File(item.path.removePrefix(root))
             val parent = file.parent ?: stringResource(R.string.cat_internal_storage)
             val date = DateUtils.formatDateTime(context, item.deleted, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME)
+            val shapes = ListItemDefaults.segmentedShapes(index, entries.size)
             SegmentedListItem(
-              shapes = ListItemDefaults.segmentedShapes(index, entries.size),
-              colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+              modifier = Modifier.crystal(shapes.shape),
+              shapes = shapes,
+              colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer.panel()),
               leadingContent = {
                 if (item.isDirectory) FolderRowIcon(Modifier.size(32.dp))
                 else FileRowIcon(Modifier.size(32.dp), fileKindFor(file.name))
@@ -210,14 +222,15 @@ fun TrashScreen(onBack: () -> Unit) {
                   Text(date, style = MaterialTheme.typography.bodySmall)
                   val label = stringResource(R.string.trash_restore_item, file.name)
                   FilledTonalButton(
-                    modifier = Modifier.semantics { contentDescription = label },
+                    modifier = Modifier.crystal().semantics { contentDescription = label },
+                    colors = actionColors(tonal = true),
                     enabled = !busy,
                     onClick = { refresh(Change(listOf(item), true)) },
                   ) { Text(stringResource(R.string.restore)) }
                 }
               },
               trailingContent = {
-                IconButton(enabled = !busy, onClick = { pending = Change(listOf(item), false) }) {
+                IconButton(modifier = Modifier.crystal(), enabled = !busy, onClick = { pending = Change(listOf(item), false) }) {
                   Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_delete_item, file.name))
                 }
               },
@@ -237,6 +250,8 @@ fun TrashScreen(onBack: () -> Unit) {
       else -> R.string.trash_empty_action
     }
     AlertDialog(
+      modifier = Modifier.popup(AlertDialogDefaults.shape),
+      containerColor = AlertDialogDefaults.containerColor.panel(),
       onDismissRequest = { pending = null },
       title = { Text(stringResource(action)) },
       text = {
@@ -249,6 +264,8 @@ fun TrashScreen(onBack: () -> Unit) {
       },
       confirmButton = {
         Button(
+          modifier = Modifier.crystal(selected = !busy),
+          colors = actionColors(),
           enabled = !busy,
           onClick = {
             pending = null
@@ -257,7 +274,7 @@ fun TrashScreen(onBack: () -> Unit) {
         ) { Text(stringResource(if (change.restore) action else R.string.trash_permanent)) }
       },
       dismissButton = {
-        TextButton(onClick = { pending = null }) { Text(stringResource(R.string.delete_cancel)) }
+        TextButton(modifier = Modifier.crystal(), onClick = { pending = null }) { Text(stringResource(R.string.delete_cancel)) }
       },
     )
   }

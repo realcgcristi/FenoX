@@ -62,12 +62,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.actionColors
+import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -272,7 +275,8 @@ fun Providers(onBack: () -> Unit) {
         if (folder == null || current?.writable == true) item {
           Button(
             enabled = !copying,
-            modifier = Modifier.padding(vertical = 12.dp).heightIn(min = 48.dp),
+            modifier = Modifier.padding(vertical = 12.dp).heightIn(min = 48.dp).crystal(selected = !copying),
+            colors = actionColors(),
             onClick = {
               try {
                 if (folder == null) picker.launch(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE))
@@ -297,9 +301,11 @@ fun Providers(onBack: () -> Unit) {
         itemsIndexed(items) { index, item ->
           val top = if (index == 0) 24.dp else 4.dp
           val bottom = if (index == items.lastIndex) 24.dp else 4.dp
+          val shape = RoundedCornerShape(top, top, bottom, bottom)
           Surface(
-            shape = RoundedCornerShape(top, top, bottom, bottom),
-            color = MaterialTheme.colorScheme.surfaceContainer,
+            modifier = Modifier.crystal(shape),
+            shape = shape,
+            color = MaterialTheme.colorScheme.surfaceContainer.panel(),
             onClick = {
               if (item.folder) {
                 path = ArrayList(path + item.uri)
@@ -332,7 +338,7 @@ fun Providers(onBack: () -> Unit) {
                 }
               }
               if (item.grant != null) {
-                IconButton(enabled = !copying, onClick = {
+                IconButton(modifier = Modifier.crystal(), enabled = !copying, onClick = {
                   try {
                     resolver.releasePersistableUriPermission(item.grant, permissions)
                     version++
@@ -343,7 +349,7 @@ fun Providers(onBack: () -> Unit) {
                   Icon(Icons.Rounded.LinkOff, stringResource(R.string.provider_remove, item.name))
                 }
               } else if (!item.folder) {
-                IconButton(enabled = !copying, onClick = {
+                IconButton(modifier = Modifier.crystal(), enabled = !copying, onClick = {
                   try {
                     pending = item.uri
                     export.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {

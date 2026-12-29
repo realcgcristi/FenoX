@@ -54,6 +54,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -73,11 +74,14 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.AppsIcon
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.ui.theme.source
 import java.text.Collator
@@ -90,13 +94,16 @@ internal fun CompactBar(
   navigationIcon: @Composable () -> Unit,
   actions: @Composable RowScope.() -> Unit,
   colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
+  backdrop: LayerBackdrop? = null,
 ) {
   if (LocalGlass.current) {
     TopAppBar(
       title = title,
-      navigationIcon = { Box(Modifier.glass(null)) { navigationIcon() } },
-      actions = { Row(Modifier.glass(null), content = actions) },
-      colors = colors,
+      navigationIcon = { Box(Modifier.glass(backdrop)) { navigationIcon() } },
+      actions = { Row(Modifier.glass(backdrop), content = actions) },
+      colors = colors.copy(
+        containerColor = if (backdrop == null) Color.Transparent else MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+      ),
       contentPadding = PaddingValues(horizontal = 12.dp),
     )
   } else {
@@ -116,7 +123,7 @@ internal fun GlassBar(
 ) {
   val colors = MaterialTheme.colorScheme
   val surface = colors.surface
-  val fade = if (backdrop == null) Modifier.background(surface) else Modifier.background(
+  val fade = if (backdrop == null) Modifier else Modifier.background(
     Brush.verticalGradient(0f to surface, 0.75f to surface.copy(alpha = 0.94f), 1f to surface.copy(alpha = 0f)),
   )
   Row(
@@ -145,13 +152,13 @@ internal fun GlassBar(
 
 @Composable
 internal fun Modifier.underlay(insets: PaddingValues, backdrop: LayerBackdrop?): Modifier {
-  if (backdrop == null) return padding(insets)
+  if (backdrop == null) return ground().padding(insets)
   val direction = LocalLayoutDirection.current
   return padding(
     start = insets.calculateStartPadding(direction),
     end = insets.calculateEndPadding(direction),
     bottom = insets.calculateBottomPadding(),
-  ).source(backdrop).background(MaterialTheme.colorScheme.surface)
+  ).source(backdrop).ground()
 }
 
 private data class Entry(
@@ -218,9 +225,11 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
           verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
           itemsIndexed(entries, key = { _, entry -> entry.uri.toString() }) { index, entry ->
+            val shapes = ListItemDefaults.segmentedShapes(index, entries.size)
             SegmentedListItem(
-              shapes = ListItemDefaults.segmentedShapes(index, entries.size),
-              colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+              modifier = Modifier.crystal(shapes.shape),
+              shapes = shapes,
+              colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer.panel()),
               leadingContent = {
                 if (apps) AppIcon(entry.uri.schemeSpecificPart)
                 else Thumbnail(entry.uri, entry.name, entry.mime, entry.modified, entry.bytes)

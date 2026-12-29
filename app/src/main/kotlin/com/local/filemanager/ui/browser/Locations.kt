@@ -1,7 +1,6 @@
 package com.local.filemanager.ui.browser
 
 import android.os.Environment
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -26,6 +25,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import androidx.compose.ui.graphics.Color
+import com.local.filemanager.ui.theme.ground
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.icons.BookmarkGlyph
 import com.local.filemanager.ui.icons.DocumentsIcon
 import com.local.filemanager.ui.icons.DownloadIcon
@@ -54,17 +56,19 @@ internal fun Locations(
         val colors = MaterialTheme.colorScheme
         Column(
           Modifier.width((this@BoxWithConstraints.maxWidth * 0.27f).coerceIn(208.dp, 320.dp)).fillMaxHeight()
-            .background(colors.surface).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp),
+            .ground().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp),
           verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
           @Composable
           fun location(path: String, label: String, icon: @Composable (Modifier) -> Unit) {
             val selected = closest == path
             Surface(
+              modifier = Modifier.crystal(RoundedCornerShape(18.dp), selected),
               selected = selected,
               onClick = { if (path != current) navigate(path) },
               shape = RoundedCornerShape(18.dp),
-              color = if (selected) colors.secondaryContainer else colors.surface,
+              color = Color.Transparent,
+              contentColor = if (selected) colors.onPrimary else colors.onSurface,
             ) {
               Row(
                 Modifier.fillMaxWidth().padding(12.dp),

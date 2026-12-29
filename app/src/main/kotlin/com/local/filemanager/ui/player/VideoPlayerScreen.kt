@@ -95,6 +95,8 @@ import com.local.filemanager.R
 import com.local.filemanager.data.formatDuration
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 import java.text.NumberFormat
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
@@ -130,6 +132,7 @@ fun VideoPlayerScreen(
   var choosing by remember { mutableStateOf(false) }
   var fill by rememberSaveable { mutableStateOf(false) }
   var locked by rememberSaveable { mutableStateOf(false) }
+  val glass = LocalGlass.current
 
   // Seek-bar scrubbing; non-null while the thumb is being dragged (0..1).
   var scrubFraction by remember { mutableStateOf<Float?>(null) }
@@ -313,8 +316,7 @@ fun VideoPlayerScreen(
       ) {
         Box(
           modifier = Modifier
-            .clip(RoundedCornerShape(28.dp))
-            .background(Color.Black.copy(alpha = 0.72f))
+            .plate()
             .padding(horizontal = 22.dp, vertical = 12.dp),
         ) {
           Text(
@@ -360,7 +362,7 @@ fun VideoPlayerScreen(
       exit = fadeOut(),
       modifier = Modifier.align(Alignment.TopEnd).displayCutoutPadding().padding(12.dp),
     ) {
-      TextButton(onClick = ::unlock, modifier = Modifier.background(Color.Black.copy(alpha = 0.72f), CircleShape)) {
+      TextButton(onClick = ::unlock, modifier = Modifier.plate()) {
         Icon(Icons.Rounded.LockOpen, null, tint = Color.White)
         Spacer(Modifier.width(6.dp))
         Text(stringResource(R.string.video_unlock), color = Color.White)
@@ -378,6 +380,7 @@ fun VideoPlayerScreen(
         val wide = maxWidth >= 600.dp
         val controls = @Composable {
           Options(
+            embedded = wide && glass,
             muted = state.volume == 0f,
             speed = state.speed,
             looping = state.looping,
@@ -399,20 +402,20 @@ fun VideoPlayerScreen(
             onSpeed = viewModel::speed,
           )
         }
-        // Scrims for legibility over bright video.
+        val scrim = Color.Black.copy(alpha = if (glass) 0.20f else 0.76f)
         Box(
           modifier = Modifier
             .align(Alignment.TopCenter)
             .fillMaxWidth()
             .height(104.dp)
-            .background(Brush.verticalGradient(0.55f to Color.Black.copy(alpha = 0.76f), 1f to Color.Transparent)),
+            .background(Brush.verticalGradient(0.55f to scrim, 1f to Color.Transparent)),
         )
         Box(
           modifier = Modifier
             .align(Alignment.BottomCenter)
             .fillMaxWidth()
             .height(if (wide) 140.dp else 190.dp)
-            .background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Black.copy(alpha = 0.76f))),
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to scrim)),
         )
 
         // Top bar: back, title, rotate.
@@ -421,7 +424,8 @@ fun VideoPlayerScreen(
             .align(Alignment.TopCenter)
             .fillMaxWidth()
             .displayCutoutPadding()
-            .padding(horizontal = 6.dp, vertical = 4.dp),
+            .padding(horizontal = if (glass) 12.dp else 6.dp, vertical = if (glass) 10.dp else 4.dp)
+            .crystal(dark = true),
           verticalAlignment = Alignment.CenterVertically,
         ) {
           IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) {
@@ -473,9 +477,11 @@ fun VideoPlayerScreen(
             else -> R.string.player_play
           }
           val buttons = IconButtonDefaults.filledIconButtonColors(
-            containerColor = Color.Black.copy(alpha = 0.72f),
+            containerColor = if (glass) Color.Transparent else Color.Black.copy(alpha = 0.72f),
             contentColor = Color.White,
+            disabledContentColor = Color.White.copy(alpha = 0.48f),
           )
+          val playShape = if (state.isPlaying) RoundedCornerShape(22.dp) else CircleShape
           Row(
             modifier = Modifier.align(Alignment.Center).displayCutoutPadding().padding(bottom = if (wide) 0.dp else 48.dp),
             horizontalArrangement = Arrangement.spacedBy(20.dp),
@@ -484,7 +490,7 @@ fun VideoPlayerScreen(
             FilledIconButton(
               onClick = { jump(false) },
               enabled = state.seekable,
-              modifier = Modifier.size(52.dp),
+              modifier = Modifier.size(52.dp).crystal(dark = true),
               colors = buttons,
             ) {
               Icon(Icons.Rounded.Replay10, stringResource(R.string.video_back), Modifier.size(30.dp))
@@ -494,10 +500,10 @@ fun VideoPlayerScreen(
                 touch()
                 if (state.hasEnded) viewModel.replay() else viewModel.togglePlayPause()
               },
-              modifier = Modifier.size(72.dp).label(action),
+              modifier = Modifier.size(72.dp).crystal(playShape, dark = true).label(action),
               colors = buttons,
               shapes = IconButtonDefaults.shapes(
-                shape = if (state.isPlaying) RoundedCornerShape(22.dp) else CircleShape,
+                shape = playShape,
                 pressedShape = RoundedCornerShape(16.dp),
               ),
             ) {
@@ -512,7 +518,7 @@ fun VideoPlayerScreen(
             FilledIconButton(
               onClick = { jump(true) },
               enabled = state.seekable,
-              modifier = Modifier.size(52.dp),
+              modifier = Modifier.size(52.dp).crystal(dark = true),
               colors = buttons,
             ) {
               Icon(Icons.Rounded.Forward10, stringResource(R.string.video_forward), Modifier.size(30.dp))
@@ -530,7 +536,9 @@ fun VideoPlayerScreen(
               .align(Alignment.BottomCenter)
               .fillMaxWidth()
               .displayCutoutPadding()
-              .padding(start = 12.dp, end = 12.dp, bottom = if (wide) 6.dp else 64.dp),
+              .padding(start = 12.dp, end = 12.dp, bottom = if (wide) 8.dp else 64.dp)
+              .crystal(dark = true)
+              .padding(horizontal = if (glass) 10.dp else 0.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
             Text(
@@ -589,6 +597,7 @@ fun VideoPlayerScreen(
 
 @Composable
 private fun Options(
+  embedded: Boolean,
   muted: Boolean,
   speed: Float,
   looping: Boolean,
@@ -606,7 +615,7 @@ private fun Options(
   val current = rate(speed)
 
   Row(
-    modifier = Modifier.background(Color.Black.copy(alpha = 0.64f), CircleShape).padding(horizontal = 6.dp),
+    modifier = (if (embedded) Modifier else Modifier.plate()).padding(horizontal = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
@@ -623,6 +632,7 @@ private fun Options(
       DropdownMenu(
         expanded = choosing,
         onDismissRequest = { onMenu(false) },
+        modifier = Modifier.crystal(RoundedCornerShape(22.dp), dark = true),
         containerColor = Color(0xFF202020),
       ) {
         speeds.forEach { value ->
@@ -666,8 +676,7 @@ private fun DragHintOverlay(hint: DragHint, modifier: Modifier = Modifier) {
   val label = if (isBrightness) stringResource(R.string.player_brightness) else stringResource(R.string.player_volume)
   Column(
     modifier = modifier
-      .clip(RoundedCornerShape(24.dp))
-      .background(Color.Black.copy(alpha = 0.76f))
+      .plate(RoundedCornerShape(24.dp))
       .padding(horizontal = 20.dp, vertical = 14.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
@@ -692,6 +701,10 @@ private fun DragHintOverlay(hint: DragHint, modifier: Modifier = Modifier) {
     )
   }
 }
+
+@Composable
+private fun Modifier.plate(shape: RoundedCornerShape = RoundedCornerShape(50)): Modifier =
+  if (LocalGlass.current) crystal(shape, dark = true) else clip(shape).background(Color.Black.copy(alpha = 0.72f))
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {
   is Activity -> this

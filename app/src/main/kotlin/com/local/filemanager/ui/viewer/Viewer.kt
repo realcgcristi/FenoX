@@ -11,11 +11,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -26,6 +28,7 @@ import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -38,6 +41,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -68,6 +73,12 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.ThumbnailLoader
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.ground
+import com.local.filemanager.ui.theme.rememberGlass
+import com.local.filemanager.ui.theme.source
 import java.io.File
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -135,22 +146,42 @@ fun Viewer(path: String, onBack: () -> Unit) {
   }
 
   val image = frame
+  val glass = LocalGlass.current
+  val colors = MaterialTheme.colorScheme
+  val backdrop = rememberGlass()
   Scaffold(
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
       TopAppBar(
+        modifier = if (glass) {
+          Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets)
+            .padding(horizontal = 12.dp, vertical = 6.dp).glass(backdrop)
+        } else Modifier,
+        windowInsets = if (glass) WindowInsets(0, 0, 0, 0) else TopAppBarDefaults.windowInsets,
+        colors = if (glass) TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+          else TopAppBarDefaults.topAppBarColors(),
         title = { Text(file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
         navigationIcon = {
-          IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.player_back)) }
+          IconButton(onClick = onBack, modifier = Modifier.crystal()) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.player_back))
+          }
         },
         actions = {
           if (image != null) {
-            IconButton(onClick = {
-              zoom = if (zoom > 1f) 1f else 2f
-              offset = Offset.Zero
-            }) {
-              if (zoom > 1f) Icon(Icons.Rounded.FitScreen, stringResource(R.string.viewer_fit))
-              else Icon(Icons.Rounded.ZoomIn, stringResource(R.string.viewer_zoom))
+            val enlarged = zoom > 1f
+            IconButton(
+              modifier = if (enlarged) Modifier.crystal(selected = true) else Modifier,
+              onClick = {
+                zoom = if (enlarged) 1f else 2f
+                offset = Offset.Zero
+              },
+            ) {
+              if (enlarged) {
+                Icon(
+                  Icons.Rounded.FitScreen, stringResource(R.string.viewer_fit),
+                  tint = if (glass) colors.onPrimary else colors.onSurface,
+                )
+              } else Icon(Icons.Rounded.ZoomIn, stringResource(R.string.viewer_zoom))
             }
           }
           IconButton(onClick = { launch(true) }) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share)) }
@@ -159,10 +190,10 @@ fun Viewer(path: String, onBack: () -> Unit) {
       )
     },
     bottomBar = {
-      if (count > 0) Pages(page, count) { page = it }
+      if (count > 0) Pages(page, count, Modifier.glass(backdrop, RoundedCornerShape(32.dp))) { page = it }
     },
   ) { padding ->
-    Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().source(backdrop).ground().padding(padding), contentAlignment = Alignment.Center) {
       when {
         failed -> Column(
           Modifier.padding(24.dp),
@@ -170,7 +201,12 @@ fun Viewer(path: String, onBack: () -> Unit) {
           verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
           Text(stringResource(R.string.viewer_failed), style = MaterialTheme.typography.titleMedium)
-          Button(onClick = { launch(false) }) { Text(stringResource(R.string.action_open_with)) }
+          Button(
+            onClick = { launch(false) },
+            modifier = Modifier.crystal(selected = true),
+            colors = if (glass) ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = colors.onPrimary)
+              else ButtonDefaults.buttonColors(),
+          ) { Text(stringResource(R.string.action_open_with)) }
         }
         image == null -> CircularProgressIndicator()
         else -> {
@@ -187,7 +223,7 @@ fun Viewer(path: String, onBack: () -> Unit) {
             zoom = next
           }
           Box(
-            Modifier.fillMaxSize().clipToBounds()
+            Modifier.fillMaxSize().then(if (glass) Modifier else Modifier.clipToBounds())
               .onSizeChanged {
                 viewport = it
                 offset = Offset.Zero
@@ -218,18 +254,18 @@ fun Viewer(path: String, onBack: () -> Unit) {
 }
 
 @Composable
-private fun Pages(page: Int, count: Int, onPage: (Int) -> Unit) {
+private fun Pages(page: Int, count: Int, modifier: Modifier, onPage: (Int) -> Unit) {
   var preview by remember(page) { mutableIntStateOf(page) }
   val label = stringResource(R.string.viewer_page, preview + 1, count)
   Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
     Surface(
-      modifier = Modifier.widthIn(max = 520.dp),
+      modifier = Modifier.widthIn(max = 520.dp).then(modifier),
       shape = RoundedCornerShape(32.dp),
-      color = MaterialTheme.colorScheme.surfaceContainer,
+      color = if (LocalGlass.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
     ) {
       Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
         if (count > 1) {
-          IconButton(enabled = page > 0, onClick = { onPage(page - 1) }) {
+          IconButton(modifier = Modifier.crystal(), enabled = page > 0, onClick = { onPage(page - 1) }) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.player_previous))
           }
           Slider(
@@ -246,7 +282,7 @@ private fun Pages(page: Int, count: Int, onPage: (Int) -> Unit) {
           style = MaterialTheme.typography.labelLarge,
         )
         if (count > 1) {
-          IconButton(enabled = page + 1 < count, onClick = { onPage(page + 1) }) {
+          IconButton(modifier = Modifier.crystal(), enabled = page + 1 < count, onClick = { onPage(page + 1) }) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.player_next))
           }
         }

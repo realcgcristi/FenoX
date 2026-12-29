@@ -35,7 +35,8 @@ import com.local.filemanager.playback.AudioPlaybackState
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
-import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.ground
 
 @Composable
 fun MiniPlayerBar(
@@ -46,12 +47,12 @@ fun MiniPlayerBar(
   modifier: Modifier = Modifier,
 ) {
   Box(
-    modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
+    modifier.fillMaxWidth().ground().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
     contentAlignment = Alignment.Center,
   ) {
     val shape = RoundedCornerShape(32.dp)
     Surface(
-      modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().glass(null, shape),
+      modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().crystal(shape),
       onClick = onOpen,
       shape = shape,
       color = if (LocalGlass.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -103,11 +104,11 @@ fun MiniPlayerBar(
         }
         Playback(state, onTogglePlay, compact = true)
         if (!state.hasNext && state.seekable) {
-          IconButton(onClick = { AudioPlayback.skip(true) }, enabled = state.positionMs < state.durationMs) {
+          IconButton(modifier = Modifier.crystal(), onClick = { AudioPlayback.skip(true) }, enabled = state.positionMs < state.durationMs) {
             Icon(Icons.Rounded.Forward10, stringResource(R.string.audio_forward))
           }
         } else {
-          IconButton(onClick = onNext, enabled = state.hasNext, modifier = Modifier.label(R.string.player_next)) {
+          IconButton(onClick = onNext, enabled = state.hasNext, modifier = Modifier.crystal().label(R.string.player_next)) {
             SkipNextGlyph(tint = LocalContentColor.current)
           }
         }

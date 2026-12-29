@@ -37,6 +37,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -74,7 +75,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.MediaBucket
 import com.local.filemanager.data.MediaItem
 import com.local.filemanager.data.MediaKind
@@ -85,6 +89,7 @@ import com.local.filemanager.playback.AudioTrack
 import com.local.filemanager.playback.toAudioTrack
 import com.local.filemanager.ui.browser.SortOption
 import com.local.filemanager.ui.home.CompactBar
+import com.local.filemanager.ui.home.underlay
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.CheckGlyph
 import com.local.filemanager.ui.icons.ChevronRightGlyph
@@ -105,6 +110,10 @@ import com.local.filemanager.ui.theme.FmMediaDivider
 import com.local.filemanager.ui.theme.FmMediaLabel
 import com.local.filemanager.ui.theme.FmMediaSubLabel
 import com.local.filemanager.ui.theme.FmSearchHint
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.rememberGlass
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -221,6 +230,8 @@ internal fun MediaContent(
     SortOption.entries
   }
 
+  val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
+  val backdrop = rememberGlass().takeIf { state.hasAccess && !empty }
   Scaffold(
     modifier = modifier,
     containerColor = FmMediaBg,
@@ -228,17 +239,19 @@ internal fun MediaContent(
     topBar = {
       Column {
         CompactBar(
+          backdrop = backdrop,
           title = {
             if (searchActive) {
               val focus = remember { FocusRequester() }
               LaunchedEffect(Unit) { focus.requestFocus() }
+              val field = if (LocalGlass.current) Modifier.crystal().padding(horizontal = 12.dp, vertical = 10.dp) else Modifier
               BasicTextField(
                 value = state.query,
                 onValueChange = onQueryChange,
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = FmAppBarContent),
                 cursorBrush = SolidColor(FmAppBarContent),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus).label(R.string.search),
+                modifier = Modifier.fillMaxWidth().then(field).focusRequester(focus).label(R.string.search),
                 decorationBox = { innerTextField ->
                   Box {
                     if (state.query.isEmpty()) {
@@ -276,7 +289,10 @@ internal fun MediaContent(
               IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) { SearchGlyph() }
               Box {
                 IconButton(onClick = { sortExpanded = true }, modifier = Modifier.label(R.string.sort)) { SortGlyph() }
-                DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
+                DropdownMenu(
+                  expanded = sortExpanded, onDismissRequest = { sortExpanded = false },
+                  modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(),
+                ) {
                   sortOptions.forEach { option ->
                     DropdownMenuItem(
                       text = { Text(stringResource(sortLabelRes(option))) },
@@ -292,7 +308,10 @@ internal fun MediaContent(
               }
               Box {
                 IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) { MoreGlyph() }
-                DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                DropdownMenu(
+                  expanded = moreExpanded, onDismissRequest = { moreExpanded = false },
+                  modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(),
+                ) {
                   if (supportsGridSetting) {
                     Text(
                       text = stringResource(R.string.media_grid_section),
@@ -341,17 +360,17 @@ internal fun MediaContent(
           ),
         )
         if (state.selectedBucket != null && !searchActive) {
-          Breadcrumb(state.kind, state.selectedBucket.name, onNavigateHome, onCloseBucket)
+          Breadcrumb(state.kind, state.selectedBucket.name, backdrop, onNavigateHome, onCloseBucket)
         }
         if (state.loading) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
       }
     },
   ) { innerPadding ->
+    val overlap = if (backdrop == null) 0.dp else innerPadding.calculateTopPadding()
     Box(
-      modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding).imePadding(),
+      modifier = Modifier.fillMaxSize().underlay(innerPadding, backdrop).consumeWindowInsets(innerPadding).imePadding(),
       contentAlignment = Alignment.TopCenter,
     ) {
-      val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
       when {
         !state.hasAccess -> CenteredMessage(stringResource(R.string.permission_denied))
         empty && state.loading -> CenteredMessage(stringResource(R.string.loading))
@@ -361,7 +380,7 @@ internal fun MediaContent(
           columns = if (supportsGridSetting) GridCells.Fixed(columns) else GridCells.Adaptive(96.dp),
           state = if (inBucket) files else folders,
           modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-          contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+          contentPadding = PaddingValues(start = 12.dp, top = overlap + 8.dp, end = 12.dp, bottom = 8.dp),
           horizontalArrangement = Arrangement.spacedBy(8.dp),
           verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -384,11 +403,19 @@ internal fun MediaContent(
 }
 
 @Composable
-private fun Breadcrumb(kind: MediaKind, name: String, onHome: () -> Unit, onClose: () -> Unit) {
+private fun Breadcrumb(
+  kind: MediaKind,
+  name: String,
+  backdrop: LayerBackdrop?,
+  onHome: () -> Unit,
+  onClose: () -> Unit,
+) {
   val scroll = rememberScrollState()
   LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
+  val glass = LocalGlass.current
+  val strip = if (glass) Modifier.padding(horizontal = 12.dp, vertical = 4.dp).glass(backdrop) else Modifier
   Row(
-    modifier = Modifier.fillMaxWidth().horizontalScroll(scroll).padding(horizontal = 8.dp),
+    modifier = Modifier.fillMaxWidth().then(strip).horizontalScroll(scroll).padding(horizontal = 8.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     IconButton(onClick = onHome, modifier = Modifier.label(R.string.home)) { HomeBreadcrumbIcon() }
@@ -401,7 +428,11 @@ private fun Breadcrumb(kind: MediaKind, name: String, onHome: () -> Unit, onClos
       )
     }
     ChevronRightGlyph(tint = FmMediaSubLabel)
-    Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+    Surface(
+      modifier = Modifier.crystal(selected = true), shape = RoundedCornerShape(24.dp),
+      color = MaterialTheme.colorScheme.secondaryContainer.panel(),
+      contentColor = if (glass) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer,
+    ) {
       Text(name, Modifier.padding(horizontal = 12.dp, vertical = 14.dp), style = MaterialTheme.typography.labelLarge)
     }
   }
@@ -415,9 +446,11 @@ private fun MediaCell(
   bucket: MediaBucket? = null,
   onClick: () -> Unit,
 ) {
-  Column(
-    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick),
-  ) {
+  val tile = if (LocalGlass.current) {
+    Modifier.crystal(RoundedCornerShape(20.dp)).clickable(onClick = onClick)
+      .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 10.dp)
+  } else Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)
+  Column(modifier = Modifier.fillMaxWidth().then(tile)) {
     Box(
       Modifier.fillMaxWidth().aspectRatio(if (kind == MediaKind.Video) 1.4f else 1f)
         .clip(RoundedCornerShape(if (bucket != null) 18.dp else 12.dp)),
@@ -429,13 +462,14 @@ private fun MediaCell(
           modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp).size(24.dp),
         )
       } else if (item.durationMs > 0) {
+        val duration = if (LocalGlass.current) Modifier.crystal(dark = true)
+        else Modifier.background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(10.dp))
         Text(
           text = formatDuration(item.durationMs),
           color = Color.White,
           style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
           maxLines = 1,
-          modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp)
-            .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(10.dp))
+          modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp).then(duration)
             .padding(horizontal = 6.dp, vertical = 2.dp),
         )
       }
@@ -482,7 +516,7 @@ private fun MediaThumbnail(
   }
 
   Box(
-    modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest),
+    modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest.panel()),
     contentAlignment = Alignment.Center,
   ) {
     val bmp: ImageBitmap? = bitmap

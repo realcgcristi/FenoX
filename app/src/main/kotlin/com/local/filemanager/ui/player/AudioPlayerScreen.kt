@@ -28,7 +28,6 @@ import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
@@ -41,6 +40,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -66,9 +67,12 @@ import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
+import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.ui.theme.source
 import java.text.NumberFormat
@@ -105,10 +109,14 @@ internal fun AudioPlayerContent(
   modifier: Modifier = Modifier,
 ) {
   val backdrop = rememberGlass()
+  val glass = LocalGlass.current
   Scaffold(
     modifier = modifier,
     topBar = {
       CenterAlignedTopAppBar(
+        modifier = if (glass) Modifier.padding(horizontal = 10.dp) else Modifier,
+        colors = if (glass) TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+          else TopAppBarDefaults.topAppBarColors(),
         title = {
           Text(stringResource(R.string.player_now_playing), maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
@@ -120,7 +128,7 @@ internal fun AudioPlayerContent(
     },
   ) { padding ->
     BoxWithConstraints(
-      modifier = Modifier.fillMaxSize().source(backdrop).background(MaterialTheme.colorScheme.surface)
+      modifier = Modifier.fillMaxSize().source(backdrop).ground()
         .padding(padding).padding(horizontal = 16.dp),
       contentAlignment = Alignment.Center,
     ) {
@@ -177,7 +185,9 @@ private fun Controls(
   wide: Boolean,
 ) {
   val type = MaterialTheme.typography
-  val muted = MaterialTheme.colorScheme.onSurfaceVariant
+  val colors = MaterialTheme.colorScheme
+  val glass = LocalGlass.current
+  val muted = colors.onSurfaceVariant
   var scrub by remember(state.currentIndex) { mutableStateOf<Float?>(null) }
   val duration = state.durationMs
   val position = scrub?.let { (it * duration).toLong() } ?: state.positionMs
@@ -211,7 +221,7 @@ private fun Controls(
     }
     Spacer(Modifier.height(if (wide) 6.dp else 16.dp))
     Row(
-      modifier = Modifier.fillMaxWidth(),
+      modifier = Modifier.fillMaxWidth().crystal().padding(vertical = if (glass) 5.dp else 0.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
@@ -234,7 +244,7 @@ private fun Controls(
       ) { SkipNextGlyph(Modifier.size(32.dp), LocalContentColor.current) }
     }
     Spacer(Modifier.height(if (wide) 8.dp else 22.dp))
-    val rail = if (LocalGlass.current) Modifier.glass(null) else {
+    val rail = if (glass) Modifier.crystal() else {
       Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
     }
     Row(
@@ -246,16 +256,25 @@ private fun Controls(
         onCheckedChange = { onToggleShuffle() },
         enabled = state.hasTrack,
         shapes = IconButtonDefaults.toggleableShapes(),
-        modifier = Modifier.label(R.string.player_shuffle),
+        modifier = Modifier.crystal(selected = state.shuffle).label(R.string.player_shuffle),
+        colors = if (glass) IconButtonDefaults.filledTonalIconToggleButtonColors(
+          containerColor = Color.Transparent, contentColor = colors.onSurface,
+          checkedContainerColor = Color.Transparent, checkedContentColor = colors.onPrimary,
+        ) else IconButtonDefaults.filledTonalIconToggleButtonColors(),
       ) { ShuffleGlyph(tint = LocalContentColor.current) }
       Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Speed(state) }
       Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Timer(state) }
       IconButton(
         onClick = onCycleRepeat,
         enabled = state.hasTrack,
-        modifier = Modifier.label(repeat),
+        modifier = Modifier.crystal(selected = state.repeatMode != Player.REPEAT_MODE_OFF).label(repeat),
         shapes = IconButtonDefaults.shapes(shape = RoundedCornerShape(14.dp)),
-        colors = if (state.repeatMode == Player.REPEAT_MODE_OFF) {
+        colors = if (glass) {
+          IconButtonDefaults.iconButtonColors(
+            containerColor = Color.Transparent,
+            contentColor = if (state.repeatMode == Player.REPEAT_MODE_OFF) colors.onSurface else colors.onPrimary,
+          )
+        } else if (state.repeatMode == Player.REPEAT_MODE_OFF) {
           IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
         } else {
           IconButtonDefaults.iconButtonColors(
@@ -322,7 +341,7 @@ private fun Speed(state: AudioPlaybackState) {
       }
       Text(current, style = MaterialTheme.typography.labelLarge)
     }
-    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+    ActionMenu(expanded, { expanded = false }) {
       Text(title, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleMedium)
       for (step in 2..8) {
         val value = step / 4f
@@ -363,7 +382,7 @@ private fun Timer(state: AudioPlaybackState) {
         Text(remaining, style = time)
       }
     }
-    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+    ActionMenu(expanded, { expanded = false }) {
       Text(label, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleMedium)
       if (active) {
         DropdownMenuItem(
@@ -393,12 +412,18 @@ private fun Timer(state: AudioPlaybackState) {
 internal fun Playback(state: AudioPlaybackState, onClick: () -> Unit, compact: Boolean = false) {
   val size = if (compact) 48.dp else 68.dp
   val glyph = Modifier.size(if (compact) 24.dp else 36.dp)
+  val shape = if (state.isPlaying) RoundedCornerShape(size / 3) else CircleShape
   FilledIconButton(
     onClick = onClick,
     enabled = state.hasTrack,
-    modifier = Modifier.size(size).label(if (state.isPlaying) R.string.player_pause else R.string.player_play),
+    modifier = Modifier.size(size).crystal(shape, selected = state.hasTrack)
+      .label(if (state.isPlaying) R.string.player_pause else R.string.player_play),
+    colors = if (LocalGlass.current) IconButtonDefaults.filledIconButtonColors(
+      containerColor = Color.Transparent,
+      contentColor = MaterialTheme.colorScheme.onPrimary,
+    ) else IconButtonDefaults.filledIconButtonColors(),
     shapes = IconButtonDefaults.shapes(
-      shape = if (state.isPlaying) RoundedCornerShape(size / 3) else CircleShape,
+      shape = shape,
       pressedShape = RoundedCornerShape(size / 5),
     ),
   ) {

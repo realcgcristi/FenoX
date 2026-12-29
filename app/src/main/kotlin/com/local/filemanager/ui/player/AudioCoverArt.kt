@@ -5,8 +5,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -17,12 +22,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.ThumbnailLoader
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 
 /**
  * Album cover with a themed placeholder when no artwork is available.
@@ -49,10 +61,13 @@ fun AudioCoverArt(
     }
   }
 
+  val glass = LocalGlass.current
+  val shape = RoundedCornerShape(cornerRadius)
+  val frame = if (glass) {
+    modifier.crystal(shape).padding(if (cornerRadius > 24.dp) 6.dp else 2.dp)
+  } else modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceContainer)
   Box(
-    modifier = modifier
-      .clip(RoundedCornerShape(cornerRadius))
-      .background(MaterialTheme.colorScheme.surfaceContainer),
+    modifier = frame,
     contentAlignment = Alignment.Center,
   ) {
     val bmp = bitmap
@@ -61,16 +76,45 @@ fun AudioCoverArt(
         bitmap = bmp,
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().clip(shape),
       )
     } else {
       BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        val glyphSize = minOf(maxWidth, maxHeight) * glyphFraction
-        NoteGlyph(
-          modifier = Modifier.size(glyphSize),
-          tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        val side = minOf(maxWidth, maxHeight)
+        if (glass && side >= 120.dp) {
+          Record()
+        } else {
+          NoteGlyph(
+            modifier = Modifier.size(side * glyphFraction),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        }
       }
+    }
+  }
+}
+
+@Composable
+private fun Record() {
+  val sheen = remember {
+    val ink = Color(0xFF151517)
+    val shine = Color(0xFF57575B)
+    Brush.sweepGradient(listOf(ink, shine, ink, ink, ink, shine, ink, ink, ink))
+  }
+  Box(
+    Modifier.fillMaxSize(0.76f).shadow(8.dp, CircleShape).background(sheen).drawBehind {
+      val radius = size.minDimension / 2f
+      for (groove in 0..15) {
+        drawCircle(Color.White.copy(alpha = 0.075f), radius * (0.49f + groove * 0.032f), style = Stroke(1f))
+      }
+    },
+    contentAlignment = Alignment.Center,
+  ) {
+    Box(
+      Modifier.fillMaxSize(0.41f).background(MaterialTheme.colorScheme.surfaceContainer, CircleShape).crystal(),
+      contentAlignment = Alignment.Center,
+    ) {
+      Icon(Icons.Rounded.MusicNote, null, Modifier.fillMaxSize(0.54f))
     }
   }
 }

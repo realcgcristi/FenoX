@@ -64,6 +64,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.theme.ground
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.AppLanguage
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.theme.LocalGlass
@@ -119,11 +124,12 @@ internal fun SettingsContent(
   onBack: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-  val gap = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
   val fade = transitionMode == TransitionMode.Fade
   val glass = LocalGlass.current
   val opaque = LocalOpaque.current
+  val colors = settingsColors()
+  val gap = Arrangement.spacedBy(if (glass) 5.dp else ListItemDefaults.SegmentedGap)
+  val spacing = Arrangement.spacedBy(if (glass) 8.dp else ButtonGroupDefaults.ConnectedSpaceBetween)
   val context = LocalContext.current
   val prefs = remember(context) { SettingsStore.get(context) }
 
@@ -131,7 +137,7 @@ internal fun SettingsContent(
     Heading(R.string.settings_appearance)
     Row(
       Modifier.selectableGroup().height(IntrinsicSize.Min),
-      horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+      horizontalArrangement = spacing,
     ) {
       themes.forEachIndexed { index, theme ->
         Choice(index, themes.lastIndex, theme.mode == themeMode, stringResource(theme.title), theme.icon) {
@@ -149,15 +155,15 @@ internal fun SettingsContent(
     Heading(R.string.interface_style)
     Row(
       Modifier.selectableGroup().height(IntrinsicSize.Min),
-      horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+      horizontalArrangement = spacing,
     ) {
       Choice(0, 1, !glass, "Material 3", Icons.Rounded.Category) { prefs.glass(false) }
       Choice(1, 1, glass, "Liquid Glass", Icons.Rounded.BlurOn) { prefs.glass(true) }
     }
     Column(Modifier.padding(top = 16.dp), verticalArrangement = gap) {
-      if (glass && android.os.Build.VERSION.SDK_INT >= 31) {
+      if (glass) {
         SegmentedListItem(
-          modifier = Modifier.semantics { role = Role.Switch },
+          modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
           checked = opaque,
           onCheckedChange = prefs::opaque,
           shapes = ListItemDefaults.segmentedShapes(0, 3),
@@ -167,10 +173,10 @@ internal fun SettingsContent(
         ) { Text(stringResource(R.string.reduce_transparency)) }
       }
       SegmentedListItem(
-        modifier = Modifier.semantics { role = Role.Switch },
+        modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = fade,
         onCheckedChange = { onSelectTransition(if (it) TransitionMode.Fade else TransitionMode.Instant) },
-        shapes = if (glass && android.os.Build.VERSION.SDK_INT >= 31) ListItemDefaults.segmentedShapes(1, 3)
+        shapes = if (glass) ListItemDefaults.segmentedShapes(1, 3)
           else ListItemDefaults.segmentedShapes(0, 2),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Animation, null) },
@@ -180,6 +186,7 @@ internal fun SettingsContent(
         trailingContent = { Switch(checked = fade, onCheckedChange = null) },
       ) { Text(stringResource(R.string.settings_transitions)) }
       SegmentedListItem(
+        modifier = Modifier.crystal(rowShape),
         onClick = onOpenLanguages,
         shapes = ListItemDefaults.segmentedShapes(1, 2),
         colors = colors,
@@ -192,6 +199,7 @@ internal fun SettingsContent(
     Heading(R.string.settings_about)
     Column(verticalArrangement = gap) {
       SegmentedListItem(
+        modifier = Modifier.crystal(rowShape),
         shapes = ListItemDefaults.segmentedShapes(0, 2),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Info, null) },
@@ -204,6 +212,7 @@ internal fun SettingsContent(
         },
       ) { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium) }
       SegmentedListItem(
+        modifier = Modifier.crystal(rowShape),
         shapes = ListItemDefaults.segmentedShapes(1, 2),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Lock, null) },
@@ -212,6 +221,14 @@ internal fun SettingsContent(
     Updates(versionName)
   }
 }
+
+internal val rowShape = RoundedCornerShape(20.dp)
+
+@Composable
+internal fun settingsColors() = ListItemDefaults.segmentedColors(
+  containerColor = MaterialTheme.colorScheme.surfaceContainer.panel(),
+  selectedContainerColor = Color.Unspecified.panel(),
+)
 
 @Composable
 private fun RowScope.Choice(
@@ -226,16 +243,16 @@ private fun RowScope.Choice(
   ToggleButton(
     checked = selected,
     onCheckedChange = { select() },
-    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 68.dp).semantics { role = Role.RadioButton },
+    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 68.dp).crystal(selected = selected).semantics { role = Role.RadioButton },
     shapes = when (index) {
       0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
       last -> ButtonGroupDefaults.connectedTrailingButtonShapes()
       else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
     },
     colors = ToggleButtonDefaults.colors(
-      containerColor = colors.surfaceContainer,
+      containerColor = colors.surfaceContainer.panel(),
       contentColor = colors.onSurface,
-      checkedContainerColor = colors.primary,
+      checkedContainerColor = colors.primary.panel(),
       checkedContentColor = colors.onPrimary,
     ),
     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
@@ -280,7 +297,8 @@ internal fun SettingsPage(
   val glass = LocalGlass.current
   val backdrop = rememberGlass()
   Scaffold(
-    modifier = modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = modifier.nestedScroll(behavior.nestedScrollConnection).ground(),
+    containerColor = MaterialTheme.colorScheme.background.panel(),
     topBar = {
       if (glass) {
         Row(

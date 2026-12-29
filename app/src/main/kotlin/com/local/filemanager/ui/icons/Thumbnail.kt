@@ -3,6 +3,7 @@ package com.local.filemanager.ui.icons
 import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -30,6 +31,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.ThumbnailLoader
 
@@ -82,10 +85,13 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
     if (preview == null) {
       FileRowIcon(kind = kind)
     } else {
+      val glass = LocalGlass.current
+      val shape = RoundedCornerShape(20)
+      val frame = if (glass) Modifier.border(1.dp, Color.White.copy(0.52f), shape) else Modifier
       Image(
         bitmap = preview,
         contentDescription = null,
-        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(20)),
+        modifier = Modifier.fillMaxSize().then(frame).clip(shape),
         contentScale = ContentScale.Crop,
       )
       if (kind == FileKind.Video) {
@@ -93,7 +99,8 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
           Icons.Rounded.PlayArrow,
           null,
           Modifier.align(Alignment.BottomEnd).padding(3.dp).size(16.dp)
-            .background(Color.Black.copy(alpha = 0.7f), CircleShape).padding(1.dp),
+            .then(if (glass) Modifier.crystal(dark = true) else Modifier.background(Color.Black.copy(alpha = 0.7f), CircleShape))
+            .padding(1.dp),
           Color.White,
         )
       }

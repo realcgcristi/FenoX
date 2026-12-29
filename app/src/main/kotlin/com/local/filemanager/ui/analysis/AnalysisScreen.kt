@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -56,6 +57,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.actionColors
+import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.AnalysisCategoryStat
 import com.local.filemanager.data.AnalysisStats
@@ -72,6 +75,7 @@ import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 
 @Composable
@@ -164,7 +168,7 @@ private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (Cache
   val caches = if (moreCache) stats.cacheEntries else stats.cacheEntries.take(3)
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
-  val rows = ListItemDefaults.segmentedColors(containerColor = colors.surfaceContainer)
+  val rows = ListItemDefaults.segmentedColors(containerColor = colors.surfaceContainer.panel())
   val sizeStyle = type.labelLarge.copy(fontFeatureSettings = "tnum")
   LazyColumn(
     modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
@@ -172,7 +176,8 @@ private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (Cache
     verticalArrangement = Arrangement.spacedBy(2.dp),
   ) {
     item {
-      Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
+      val summary = if (LocalGlass.current) Modifier.crystal(RoundedCornerShape(24.dp)).padding(18.dp) else Modifier
+      Column(Modifier.fillMaxWidth().padding(bottom = 16.dp).then(summary)) {
         if (storage.totalBytes > 0) {
           Text(
             text = stringResource(R.string.storage_used_percent, storage.usedPercent),
@@ -200,8 +205,10 @@ private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (Cache
       }
     }
     itemsIndexed(categories, key = { _, stat -> stat.category.name }, contentType = { _, _ -> "category" }) { index, stat ->
+      val shapes = ListItemDefaults.segmentedShapes(index, categories.size)
       SegmentedListItem(
-        shapes = ListItemDefaults.segmentedShapes(index, categories.size),
+        modifier = Modifier.crystal(shapes.shape),
+        shapes = shapes,
         colors = rows,
         leadingContent = { CategoryGlyph(stat.category, Modifier.size(24.dp)) },
       ) {
@@ -231,8 +238,10 @@ private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (Cache
       )
     }
     itemsIndexed(files, key = { _, file -> file.path }, contentType = { _, _ -> "large" }) { index, file ->
+      val shapes = ListItemDefaults.segmentedShapes(index, files.size)
       SegmentedListItem(
-        shapes = ListItemDefaults.segmentedShapes(index, files.size),
+        modifier = Modifier.crystal(shapes.shape),
+        shapes = shapes,
         colors = rows,
         leadingContent = { FileRowIcon(Modifier.size(32.dp), fileKindFor(file.name)) },
         supportingContent = {
@@ -254,14 +263,18 @@ private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (Cache
       )
     }
     itemsIndexed(caches, key = { _, cache -> cache.packageName ?: cache.appName }, contentType = { _, _ -> "cache" }) { index, cache ->
+      val shapes = ListItemDefaults.segmentedShapes(index, caches.size)
       SegmentedListItem(
-        shapes = ListItemDefaults.segmentedShapes(index, caches.size),
+        modifier = Modifier.crystal(shapes.shape),
+        shapes = shapes,
         colors = rows,
         leadingContent = { Icon(Icons.Rounded.Apps, null) },
         supportingContent = { Text(formatSize(cache.sizeBytes), style = sizeStyle) },
         trailingContent = {
           if (cache.isOwn && cache.sizeBytes > 0) {
-            FilledTonalButton(onClick = { onClearCache(cache) }) { Text(stringResource(R.string.analysis_clear)) }
+            FilledTonalButton(
+              modifier = Modifier.crystal(), colors = actionColors(tonal = true), onClick = { onClearCache(cache) },
+            ) { Text(stringResource(R.string.analysis_clear)) }
           }
         },
       ) {
@@ -288,7 +301,7 @@ private fun Section(title: String, value: String, description: String) {
 
 @Composable
 private fun MoreButton(expanded: Boolean, onClick: () -> Unit) {
-  TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+  TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth().crystal()) {
     val label = stringResource(if (expanded) R.string.analysis_less else R.string.analysis_more)
     Text(label.lowercase().replaceFirstChar { it.titlecase() })
     Icon(if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown, null)

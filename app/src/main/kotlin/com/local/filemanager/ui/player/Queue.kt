@@ -20,7 +20,6 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -37,12 +36,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
+import com.local.filemanager.ui.theme.ActionMenu
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,6 +57,7 @@ internal fun Queue(state: AudioPlaybackState) {
     Icon(Icons.AutoMirrored.Rounded.QueueMusic, label)
   }
   if (!open || tracks.isEmpty()) return
+  val glass = LocalGlass.current
   ModalBottomSheet(onDismissRequest = { open = false }) {
     Text(label, Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleLarge)
     if (state.shuffle) {
@@ -66,16 +70,18 @@ internal fun Queue(state: AudioPlaybackState) {
     LazyColumn(
       state = rememberLazyListState(state.currentIndex.coerceIn(tracks.indices)),
       modifier = Modifier.padding(12.dp),
-      verticalArrangement = Arrangement.spacedBy(2.dp),
+      verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 2.dp),
     ) {
       itemsIndexed(tracks, key = { _, track -> track.mediaId }) { index, track ->
         val current = index == state.currentIndex
         val title = track.mediaMetadata.title?.toString() ?: stringResource(R.string.player_unknown_title)
         val colors = MaterialTheme.colorScheme
+        val shape = RoundedCornerShape(18.dp)
         Surface(
-          modifier = Modifier.animateItem(),
-          shape = RoundedCornerShape(18.dp),
-          color = if (current) colors.primaryContainer else colors.surface,
+          modifier = Modifier.animateItem().crystal(shape, selected = current),
+          shape = shape,
+          color = if (glass) Color.Transparent else if (current) colors.primaryContainer else colors.surface,
+          contentColor = if (glass && current) colors.onPrimary else colors.onSurface,
         ) {
           Row(
             Modifier
@@ -113,7 +119,7 @@ private fun Options(title: String, index: Int, last: Int) {
     IconButton(onClick = { open = true }) {
       Icon(Icons.Rounded.MoreVert, stringResource(R.string.queue_options, title))
     }
-    DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+    ActionMenu(open, { open = false }) {
       if (index > 0) {
         DropdownMenuItem(
           text = { Text(stringResource(R.string.queue_up)) },
