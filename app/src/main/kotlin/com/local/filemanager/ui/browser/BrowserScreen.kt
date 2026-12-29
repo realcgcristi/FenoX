@@ -31,6 +31,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -151,6 +152,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun BrowserScreen(
   viewModel: BrowserViewModel,
+  hidden: Boolean,
+  onToggleHidden: () -> Unit,
   onBack: () -> Unit,
   onNavigateHome: () -> Unit,
   onOpenPath: (String) -> Unit,
@@ -247,6 +250,9 @@ fun BrowserScreen(
         else -> open(entry)
       }
     },
+    onSelectAll = viewModel::selectAll,
+    hidden = hidden,
+    onToggleHidden = onToggleHidden,
     onSelectEntry = { viewModel.selectEntry(it) },
     onToggleEntry = { viewModel.toggleEntry(it) },
     onClearSelection = { viewModel.clearSelection() },
@@ -360,6 +366,9 @@ internal fun BrowserContent(
   clipboard: FileClipboardState = FileClipboardState(),
   onBack: () -> Unit = onNavigateHome,
   onOpenFile: (FileEntry) -> Unit = {},
+  hidden: Boolean = false,
+  onToggleHidden: () -> Unit = {},
+  onSelectAll: () -> Unit = {},
   onSelectEntry: (String) -> Unit = {},
   onToggleEntry: (String) -> Unit = {},
   onClearSelection: () -> Unit = {},
@@ -466,7 +475,10 @@ internal fun BrowserContent(
         },
         actions = {
           when {
-            selectionMode -> Unit
+            selectionMode -> TextButton(
+              enabled = !state.busy && state.selectedPaths.size < state.entries.size,
+              onClick = onSelectAll,
+            ) { Text(stringResource(R.string.select_all)) }
             searchActive -> {
               IconButton(
                 modifier = Modifier.label(R.string.clear_search),
@@ -510,6 +522,22 @@ internal fun BrowserContent(
                   MoreGlyph()
                 }
                 DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.select_all)) },
+                    enabled = state.entries.isNotEmpty() && !state.busy,
+                    onClick = {
+                      moreExpanded = false
+                      onSelectAll()
+                    },
+                  )
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.show_hidden)) },
+                    trailingIcon = { Checkbox(checked = hidden, onCheckedChange = null) },
+                    onClick = {
+                      moreExpanded = false
+                      onToggleHidden()
+                    },
+                  )
                   DropdownMenuItem(
                     text = { Text(stringResource(if (isCurrentBookmarked) R.string.action_remove_bookmark else R.string.action_add_bookmark)) },
                     leadingIcon = { BookmarkGlyph(filled = isCurrentBookmarked) },

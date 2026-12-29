@@ -221,4 +221,6 @@
     <string name="categories">Categories</string>
     <string name="copy_here">Copy here</string>
     <string name="move_here">Move here</string>
+    <string name="show_hidden">Show hidden files</string>
+    <string name="select_all">Select all</string>
 </resources>

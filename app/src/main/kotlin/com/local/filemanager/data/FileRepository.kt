@@ -105,14 +105,13 @@ class FileRepository(private val context: Context) {
     )
   }
 
-  /** Lists visible children of [dirPath]; hidden files (dot-prefixed) are skipped. */
-  fun listDirectory(dirPath: String): List<FileEntry> {
+  fun listDirectory(dirPath: String, hidden: Boolean = false): List<FileEntry> {
     val dir = File(dirPath)
     if (!dir.exists() || !dir.isDirectory) return emptyList()
     val children = dir.listFiles() ?: return emptyList()
     return children
       .asSequence()
-      .filter { !it.name.startsWith(".") }
+      .filter { hidden || !it.name.startsWith(".") }
       .map { file ->
         val isDir = file.isDirectory
         FileEntry(
@@ -121,7 +120,7 @@ class FileRepository(private val context: Context) {
           isDirectory = isDir,
           sizeBytes = if (isDir) 0L else file.length(),
           lastModified = file.lastModified(),
-          itemCount = if (isDir) countChildren(file) else 0,
+          itemCount = if (isDir) countChildren(file, hidden) else 0,
         )
       }
       .toList()
@@ -142,8 +141,8 @@ class FileRepository(private val context: Context) {
     return segments
   }
 
-  private fun countChildren(dir: File): Int =
-    dir.listFiles()?.count { !it.name.startsWith(".") } ?: 0
+  private fun countChildren(dir: File, hidden: Boolean): Int =
+    dir.listFiles()?.count { hidden || !it.name.startsWith(".") } ?: 0
 
   private fun mediaStats(uri: Uri): CategoryStats {
     var size = 0L

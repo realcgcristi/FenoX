@@ -94,6 +94,7 @@ data class BrowserUiState(
 class BrowserViewModel(
   private val repository: FileRepository,
   startPath: String?,
+  private val hidden: StateFlow<Boolean>,
 ) : ViewModel() {
 
   private val rootPath: String = repository.root.absolutePath
@@ -109,7 +110,7 @@ class BrowserViewModel(
   val events = _events.receiveAsFlow()
 
   init {
-    load()
+    viewModelScope.launch { hidden.collect { reload(showLoading = true) } }
   }
 
   fun refresh() = load(showLoading = false)
@@ -142,6 +143,12 @@ class BrowserViewModel(
       val next = it.selectedPaths.toMutableSet()
       if (!next.remove(path)) next.add(path)
       it.copy(selectedPaths = next)
+    }
+  }
+
+  fun selectAll() {
+    _uiState.update { state ->
+      if (state.busy) state else state.copy(selectedPaths = state.entries.mapTo(mutableSetOf()) { it.path })
     }
   }
 
@@ -392,8 +399,6 @@ class BrowserViewModel(
 
   // ---- Loading ----
 
-  private fun load() = load(showLoading = true)
-
   private fun load(showLoading: Boolean) {
     viewModelScope.launch { reload(showLoading) }
   }
@@ -408,7 +413,7 @@ class BrowserViewModel(
       }
     }
     val loaded = withContext(Dispatchers.IO) {
-      runCatching { repository.listDirectory(currentPath) }
+      runCatching { repository.listDirectory(currentPath, hidden.value) }
     }
     if (!hasAccess) {
       rawEntries = emptyList()

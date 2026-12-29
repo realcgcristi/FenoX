@@ -28,6 +28,15 @@ class SettingsStore private constructor(context: Context) {
   private val prefs = context.applicationContext
     .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
+  private val _hidden = MutableStateFlow(prefs.getBoolean("show_hidden", false))
+  val hidden = _hidden.asStateFlow()
+
+  fun toggleHidden() {
+    val show = !_hidden.value
+    prefs.edit().putBoolean("show_hidden", show).apply()
+    _hidden.value = show
+  }
+
   private val _themeMode = MutableStateFlow(readThemeMode())
   val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
 

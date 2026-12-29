@@ -229,4 +229,6 @@
     <string name="categories">Категории</string>
     <string name="copy_here">Копировать сюда</string>
     <string name="move_here">Переместить сюда</string>
+    <string name="show_hidden">Показать скрытые файлы</string>
+    <string name="select_all">Выбрать все</string>
 </resources>

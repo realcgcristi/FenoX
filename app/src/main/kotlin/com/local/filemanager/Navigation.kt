@@ -114,10 +114,13 @@ fun MainNavigation(settingsStore: SettingsStore) {
             entry<Browser> { key ->
               val vm: BrowserViewModel =
                 viewModel(key = "browser-${key.path ?: "root"}") {
-                  BrowserViewModel(FileRepository(appContext), key.path)
+                  BrowserViewModel(FileRepository(appContext), key.path, settingsStore.hidden)
                 }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
+              val hidden by settingsStore.hidden.collectAsStateWithLifecycle()
               BrowserScreen(
+                hidden = hidden,
+                onToggleHidden = settingsStore::toggleHidden,
                 onBack = ::goBack,
                 viewModel = vm,
                 onNavigateHome = { goHome() },

@@ -211,4 +211,6 @@
     <string name="categories">分类</string>
     <string name="copy_here">复制到此处</string>
     <string name="move_here">移动到此处</string>
+    <string name="show_hidden">显示隐藏文件</string>
+    <string name="select_all">全选</string>
 </resources>
