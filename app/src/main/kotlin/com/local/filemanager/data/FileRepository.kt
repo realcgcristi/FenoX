@@ -46,7 +46,7 @@ data class FileEntry(
   val isDirectory: Boolean,
   val sizeBytes: Long,
   val lastModified: Long,
-  val itemCount: Int = 0,
+  val itemCount: Int? = null,
 )
 
 data class SearchResult(val entries: List<FileEntry>, val truncated: Boolean = false)
@@ -130,7 +130,6 @@ class FileRepository(private val context: Context) {
           isDirectory = isDir,
           sizeBytes = if (isDir) 0L else file.length(),
           lastModified = file.lastModified(),
-          itemCount = if (isDir) countChildren(file, hidden) else 0,
         )
       }
       .toList()
@@ -196,9 +195,6 @@ class FileRepository(private val context: Context) {
     }
     return segments
   }
-
-  private fun countChildren(dir: File, hidden: Boolean): Int =
-    dir.listFiles()?.count { hidden || !it.name.startsWith(".") } ?: 0
 
   private fun mediaStats(uri: Uri): CategoryStats {
     var size = 0L

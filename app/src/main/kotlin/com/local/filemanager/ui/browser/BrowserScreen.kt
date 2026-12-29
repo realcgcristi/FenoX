@@ -866,6 +866,8 @@ internal fun BrowserContent(
                 relative.ifEmpty { if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName }
               } else null,
               sizes = sizes,
+              hidden = hidden,
+              revision = state.revision,
               selectionMode = selectionMode,
               selected = ancestor != null || entry.path in state.selectedPaths,
               onClick = {
@@ -1452,6 +1454,8 @@ private fun BreadcrumbBar(
   }
 }
 
+private val statistics = Dispatchers.IO.limitedParallelism(2)
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun FileRow(
@@ -1460,6 +1464,8 @@ private fun FileRow(
   parent: String?,
   included: String?,
   sizes: Boolean,
+  hidden: Boolean,
+  revision: Int,
   selected: Boolean,
   selectionMode: Boolean,
   onClick: () -> Unit,
@@ -1491,10 +1497,17 @@ private fun FileRow(
       },
     )
   val detail = included ?: parent ?: if (entry.isDirectory) {
-    val count = pluralStringResource(R.plurals.items_count, entry.itemCount, entry.itemCount)
+    val preview = LocalInspectionMode.current
+    val items by produceState(entry.itemCount, entry, hidden, revision) {
+      if (!preview) value = withContext(statistics) {
+        runCatching { File(entry.path).list()?.count { hidden || !it.startsWith(".") } }.getOrNull()
+      }
+    }
+    val count = items?.let { pluralStringResource(R.plurals.items_count, it, it) }
+      ?: stringResource(R.string.properties_type_folder)
     if (sizes) {
-      val size by produceState<Long?>(null, entry) {
-        value = withContext(Dispatchers.IO) {
+      val size by produceState<Long?>(null, entry, revision) {
+        value = withContext(statistics) {
           FileOperations.properties(listOf(entry.path)).firstOrNull()?.sizeBytes
         }
       }
