@@ -721,7 +721,7 @@ internal fun BrowserContent(
             Text(
               stringResource(R.string.source_folder, source),
               style = MaterialTheme.typography.bodySmall,
-              color = FmTextSecondary,
+              color = if (glass) FmTextPrimary else FmTextSecondary,
               maxLines = 1,
               overflow = TextOverflow.MiddleEllipsis,
             )
@@ -914,7 +914,7 @@ private fun BrowserBar(
     return
   }
   val surface = FmCardBg
-  val scrim = Brush.verticalGradient(listOf(surface, surface.copy(alpha = 0.94f), surface.copy(alpha = 0.82f)))
+  val scrim = Brush.verticalGradient(listOf(surface, surface.copy(alpha = 0.97f), surface.copy(alpha = 0.95f)))
   val shade = if (backdrop == null) Modifier.background(surface) else Modifier.background(scrim)
   Column(Modifier.fillMaxWidth().then(shade).pointerInput(Unit) {}.statusBarsPadding()) {
     Row(
@@ -1347,7 +1347,7 @@ private fun BreadcrumbBar(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
       ) {
         SearchGlyph()
-        Text(stringResource(R.string.search), style = MaterialTheme.typography.bodyLarge, color = FmSearchHint)
+        Text(stringResource(R.string.search), style = MaterialTheme.typography.bodyLarge, color = FmTextPrimary)
       }
     } else Row(Modifier.weight(1f).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) path@{
       if (state.isRoot) {
