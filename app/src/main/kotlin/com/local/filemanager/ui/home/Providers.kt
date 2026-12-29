@@ -201,7 +201,12 @@ fun Providers(onBack: () -> Unit) {
     val uri = data.data
     if (result.resultCode == Activity.RESULT_OK && uri != null) {
       try {
-        resolver.takePersistableUriPermission(uri, data.flags and permissions)
+        check(data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+        if (data.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION != 0) {
+          resolver.takePersistableUriPermission(uri, permissions)
+        } else {
+          resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
         val root = DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri))
         path = arrayListOf(root)
         version++
