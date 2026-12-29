@@ -10,6 +10,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Forward10
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -18,14 +23,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import com.local.filemanager.data.formatDuration
+import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.glass
 
 @Composable
 fun MiniPlayerBar(
@@ -39,23 +49,33 @@ fun MiniPlayerBar(
     modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
     contentAlignment = Alignment.Center,
   ) {
+    val shape = RoundedCornerShape(32.dp)
     Surface(
-      modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth(),
+      modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().glass(null, shape),
       onClick = onOpen,
-      shape = RoundedCornerShape(32.dp),
-      color = MaterialTheme.colorScheme.surfaceContainerHighest,
+      shape = shape,
+      color = if (LocalGlass.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHighest,
     ) {
       Row(
         modifier = Modifier.padding(8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        AudioCoverArt(
-          artworkUri = state.artworkUri,
-          cornerRadius = 24.dp,
-          glyphFraction = 0.48f,
-          modifier = Modifier.size(48.dp),
-        )
+        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+          AudioCoverArt(
+            artworkUri = state.artworkUri,
+            cornerRadius = 24.dp,
+            glyphFraction = 0.48f,
+            modifier = Modifier.size(40.dp),
+          )
+          if (state.durationMs > 0) {
+            CircularProgressIndicator(
+              progress = { (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) },
+              modifier = Modifier.size(48.dp),
+              strokeWidth = 2.dp,
+            )
+          }
+        }
         Column(Modifier.weight(1f)) {
           Text(
             text = state.title ?: stringResource(R.string.player_unknown_title),
@@ -63,17 +83,33 @@ fun MiniPlayerBar(
             maxLines = 1,
             overflow = TextOverflow.MiddleEllipsis,
           )
-          Text(
-            text = state.artist ?: stringResource(R.string.player_unknown_artist),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-          )
+          Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (state.sleepMs > 0L) {
+              Icon(Icons.Rounded.Bedtime, stringResource(R.string.audio_timer), Modifier.size(14.dp))
+              Text(
+                formatDuration(state.sleepMs + 999L),
+                style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                maxLines = 1,
+              )
+            }
+            Text(
+              text = state.artist ?: stringResource(R.string.player_unknown_artist),
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+            )
+          }
         }
         Playback(state, onTogglePlay, compact = true)
-        IconButton(onClick = onNext, enabled = state.hasNext, modifier = Modifier.label(R.string.player_next)) {
-          SkipNextGlyph(tint = LocalContentColor.current)
+        if (!state.hasNext && state.seekable) {
+          IconButton(onClick = { AudioPlayback.skip(true) }, enabled = state.positionMs < state.durationMs) {
+            Icon(Icons.Rounded.Forward10, stringResource(R.string.audio_forward))
+          }
+        } else {
+          IconButton(onClick = onNext, enabled = state.hasNext, modifier = Modifier.label(R.string.player_next)) {
+            SkipNextGlyph(tint = LocalContentColor.current)
+          }
         }
       }
     }

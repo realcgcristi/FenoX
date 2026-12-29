@@ -1,0 +1,8 @@
+<resources>
+    <string name="audio_rewind">Назад на 10 секунд</string>
+    <string name="audio_forward">Вперёд на 10 секунд</string>
+    <string name="audio_speed">Скорость воспроизведения</string>
+    <string name="audio_timer">Таймер сна</string>
+    <string name="audio_cancel_timer">Отменить таймер</string>
+    <string name="audio_minutes">%1$d мин</string>
+</resources>

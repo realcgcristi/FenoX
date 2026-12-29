@@ -1,0 +1,8 @@
+<resources>
+    <string name="audio_rewind">Back 10 seconds</string>
+    <string name="audio_forward">Forward 10 seconds</string>
+    <string name="audio_speed">Playback speed</string>
+    <string name="audio_timer">Sleep timer</string>
+    <string name="audio_cancel_timer">Cancel timer</string>
+    <string name="audio_minutes">%1$d min</string>
+</resources>

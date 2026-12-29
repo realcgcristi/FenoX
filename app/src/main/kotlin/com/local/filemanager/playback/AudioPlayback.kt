@@ -2,6 +2,7 @@ package com.local.filemanager.playback
 
 import android.content.ComponentName
 import android.content.Context
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -29,6 +30,10 @@ data class AudioPlaybackState(
   val isBuffering: Boolean = false,
   val positionMs: Long = 0L,
   val durationMs: Long = 0L,
+  val seekable: Boolean = false,
+  val speed: Float = 1f,
+  val adjustable: Boolean = false,
+  val sleepMs: Long = 0L,
   val title: String? = null,
   val artist: String? = null,
   val album: String? = null,
@@ -57,6 +62,7 @@ object AudioPlayback {
   private var tickerStarted = false
 
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+  internal val deadline = MutableStateFlow(0L)
 
   private val _state = MutableStateFlow(AudioPlaybackState())
   val state: StateFlow<AudioPlaybackState> = _state.asStateFlow()
@@ -82,7 +88,7 @@ object AudioPlayback {
       scope.launch {
         while (isActive) {
           val c = controller
-          if (c != null && c.isPlaying) refresh()
+          if (c != null && (c.isPlaying || _state.value.sleepMs > 0L)) refresh()
           delay(300L)
         }
       }
@@ -188,10 +194,29 @@ object AudioPlayback {
 
   fun seekTo(positionMs: Long) {
     val c = controller ?: return
-    val duration = _state.value.durationMs
+    if (!c.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM) || !c.isCurrentMediaItemSeekable) return
+    val duration = c.duration
     val target = if (duration > 0L) positionMs.coerceIn(0L, duration) else positionMs.coerceAtLeast(0L)
     c.seekTo(target)
     _state.update { it.copy(positionMs = target) }
+  }
+
+  fun skip(forward: Boolean) {
+    val c = controller ?: return
+    seekTo(c.currentPosition + if (forward) 10_000L else -10_000L)
+  }
+
+  fun speed(rate: Float) {
+    val c = controller ?: return
+    if (rate !in 0.5f..2f || !c.isCommandAvailable(Player.COMMAND_SET_SPEED_AND_PITCH)) return
+    c.setPlaybackSpeed(rate)
+    refresh()
+  }
+
+  fun sleep(minutes: Int) {
+    if (minutes !in 0..90 || (minutes > 0 && !_state.value.hasTrack)) return
+    deadline.value = if (minutes == 0) 0L else SystemClock.elapsedRealtime() + minutes * 60_000L
+    refresh()
   }
 
   fun toggleShuffle() {
@@ -244,6 +269,10 @@ object AudioPlayback {
         isBuffering = c.playbackState == Player.STATE_BUFFERING,
         positionMs = c.currentPosition.coerceAtLeast(0L),
         durationMs = duration,
+        seekable = c.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM) && c.isCurrentMediaItemSeekable,
+        speed = c.playbackParameters.speed,
+        adjustable = c.isCommandAvailable(Player.COMMAND_SET_SPEED_AND_PITCH),
+        sleepMs = (deadline.value - SystemClock.elapsedRealtime()).coerceAtLeast(0L),
         title = metadata.title?.toString()?.takeIf { t -> t.isNotBlank() },
         artist = metadata.artist?.toString()?.takeIf { a -> a.isNotBlank() },
         album = metadata.albumTitle?.toString()?.takeIf { a -> a.isNotBlank() },

@@ -1,26 +1,38 @@
 package com.local.filemanager.ui.player
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Forward10
+import androidx.compose.material.icons.rounded.Replay10
+import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
@@ -28,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,7 +48,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -49,6 +67,11 @@ import com.local.filemanager.playback.AudioPlaybackState
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.rememberGlass
+import com.local.filemanager.ui.theme.source
+import java.text.NumberFormat
 
 @Composable
 fun AudioPlayerScreen(
@@ -81,6 +104,7 @@ internal fun AudioPlayerContent(
   onCycleRepeat: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val backdrop = rememberGlass()
   Scaffold(
     modifier = modifier,
     topBar = {
@@ -89,30 +113,35 @@ internal fun AudioPlayerContent(
           Text(stringResource(R.string.player_now_playing), maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
         navigationIcon = {
-          IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) { BackArrowGlyph() }
+          IconButton(onClick = onBack, modifier = Modifier.glass(backdrop).label(R.string.player_back)) { BackArrowGlyph() }
         },
-        actions = { Queue(state) },
+        actions = { Box(Modifier.glass(backdrop)) { Queue(state) } },
       )
     },
   ) { padding ->
     BoxWithConstraints(
-      modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp),
+      modifier = Modifier.fillMaxSize().source(backdrop).background(MaterialTheme.colorScheme.surface)
+        .padding(padding).padding(horizontal = 16.dp),
       contentAlignment = Alignment.Center,
     ) {
+      val wide = maxWidth >= 540.dp && maxWidth > maxHeight
       val controls = @Composable {
-        Controls(state, onTogglePlay, onPrevious, onNext, onSeek, onToggleShuffle, onCycleRepeat)
+        Controls(state, onTogglePlay, onPrevious, onNext, onSeek, onToggleShuffle, onCycleRepeat, wide)
       }
-      if (maxWidth >= 540.dp && maxWidth > maxHeight) {
+      if (wide) {
         Row(
           Modifier.widthIn(max = 960.dp).fillMaxWidth(),
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-          AudioCoverArt(
-            artworkUri = state.artworkUri,
-            cornerRadius = 32.dp,
-            modifier = Modifier.weight(0.9f).aspectRatio(1f, matchHeightConstraintsFirst = true),
-          )
+          Column(Modifier.weight(0.9f), horizontalAlignment = Alignment.CenterHorizontally) {
+            BoxWithConstraints(Modifier.weight(1f).padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
+              val side = minOf(maxWidth, maxHeight)
+              if (side > 0.dp) AudioCoverArt(state.artworkUri, Modifier.size(side), cornerRadius = 24.dp)
+            }
+            Track(state)
+            Spacer(Modifier.height(8.dp))
+          }
           Box(Modifier.weight(1.1f).verticalScroll(rememberScrollState())) { controls() }
         }
       } else {
@@ -145,6 +174,7 @@ private fun Controls(
   onSeek: (Long) -> Unit,
   onToggleShuffle: () -> Unit,
   onCycleRepeat: () -> Unit,
+  wide: Boolean,
 ) {
   val type = MaterialTheme.typography
   val muted = MaterialTheme.colorScheme.onSurfaceVariant
@@ -157,9 +187,94 @@ private fun Controls(
     else -> R.string.player_repeat_off
   }
   Column(
-    modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+    modifier = Modifier.fillMaxWidth().padding(vertical = if (wide) 4.dp else 16.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
+    if (!wide) {
+      Track(state)
+      Spacer(Modifier.height(12.dp))
+    }
+    Slider(
+      value = scrub ?: if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f,
+      onValueChange = { scrub = it },
+      onValueChangeFinished = {
+        scrub?.let { onSeek((it * duration).toLong()) }
+        scrub = null
+      },
+      enabled = state.hasTrack && state.seekable && duration > 0,
+      modifier = Modifier.fillMaxWidth().label(R.string.player_seek),
+    )
+    val time = type.labelMedium.copy(fontFeatureSettings = "tnum")
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+      Text(formatDuration(position), style = time, color = muted)
+      Text(if (duration > 0L) formatDuration(duration) else "--:--", style = time, color = muted)
+    }
+    Spacer(Modifier.height(if (wide) 6.dp else 16.dp))
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.SpaceEvenly,
+    ) {
+      IconButton(
+        onClick = onPrevious,
+        enabled = state.hasTrack && (state.hasPrevious || state.seekable && position > 3_000L),
+        modifier = Modifier.label(R.string.player_previous),
+      ) { SkipPreviousGlyph(Modifier.size(32.dp), LocalContentColor.current) }
+      IconButton(onClick = { AudioPlayback.skip(false) }, enabled = state.seekable && position > 0L) {
+        Icon(Icons.Rounded.Replay10, stringResource(R.string.audio_rewind), Modifier.size(28.dp))
+      }
+      Playback(state, onTogglePlay)
+      IconButton(onClick = { AudioPlayback.skip(true) }, enabled = state.seekable && position < duration) {
+        Icon(Icons.Rounded.Forward10, stringResource(R.string.audio_forward), Modifier.size(28.dp))
+      }
+      IconButton(
+        onClick = onNext,
+        enabled = state.hasTrack && state.hasNext,
+        modifier = Modifier.label(R.string.player_next),
+      ) { SkipNextGlyph(Modifier.size(32.dp), LocalContentColor.current) }
+    }
+    Spacer(Modifier.height(if (wide) 8.dp else 22.dp))
+    val rail = if (LocalGlass.current) Modifier.glass(null) else {
+      Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
+    }
+    Row(
+      Modifier.widthIn(max = 400.dp).fillMaxWidth().then(rail).padding(horizontal = 6.dp, vertical = 4.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      FilledTonalIconToggleButton(
+        checked = state.shuffle,
+        onCheckedChange = { onToggleShuffle() },
+        enabled = state.hasTrack,
+        shapes = IconButtonDefaults.toggleableShapes(),
+        modifier = Modifier.label(R.string.player_shuffle),
+      ) { ShuffleGlyph(tint = LocalContentColor.current) }
+      Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Speed(state) }
+      Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Timer(state) }
+      IconButton(
+        onClick = onCycleRepeat,
+        enabled = state.hasTrack,
+        modifier = Modifier.label(repeat),
+        shapes = IconButtonDefaults.shapes(shape = RoundedCornerShape(14.dp)),
+        colors = if (state.repeatMode == Player.REPEAT_MODE_OFF) {
+          IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+        } else {
+          IconButtonDefaults.iconButtonColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+          )
+        },
+      ) {
+        RepeatGlyph(tint = LocalContentColor.current, one = state.repeatMode == Player.REPEAT_MODE_ONE)
+      }
+    }
+  }
+}
+
+@Composable
+private fun Track(state: AudioPlaybackState) {
+  val type = MaterialTheme.typography
+  val muted = MaterialTheme.colorScheme.onSurfaceVariant
+  Column(horizontalAlignment = Alignment.CenterHorizontally) {
     Text(
       text = when {
         state.error -> stringResource(R.string.media_open_failed)
@@ -182,61 +297,93 @@ private fun Controls(
         overflow = TextOverflow.Ellipsis,
       )
     }
-    Spacer(Modifier.height(12.dp))
-    Slider(
-      value = scrub ?: if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f,
-      onValueChange = { scrub = it },
-      onValueChangeFinished = {
-        scrub?.let { onSeek((it * duration).toLong()) }
-        scrub = null
-      },
-      enabled = state.hasTrack && duration > 0,
-      modifier = Modifier.fillMaxWidth().label(R.string.player_seek),
-    )
-    val time = type.labelMedium.copy(fontFeatureSettings = "tnum")
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-      Text(formatDuration(position), style = time, color = muted)
-      Text(if (duration > 0L) formatDuration(duration) else "--:--", style = time, color = muted)
-    }
-    Spacer(Modifier.height(16.dp))
-    Row(
-      modifier = Modifier.fillMaxWidth(),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.SpaceEvenly,
+  }
+}
+
+@Composable
+private fun Speed(state: AudioPlaybackState) {
+  var expanded by remember(state.hasTrack) { mutableStateOf(false) }
+  val locale = LocalConfiguration.current.locales[0]
+  val numbers = remember(locale) { NumberFormat.getNumberInstance(locale) }
+  fun rate(value: Float) = numbers.format(value.toDouble()) + "×"
+  val current = rate(state.speed)
+  val title = stringResource(R.string.audio_speed)
+  BoxWithConstraints {
+    val icon = maxWidth.value / LocalDensity.current.fontScale > 92
+    TextButton(
+      onClick = { expanded = true },
+      enabled = state.hasTrack && state.adjustable,
+      contentPadding = PaddingValues(horizontal = 4.dp),
+      modifier = Modifier.fillMaxWidth().label(R.string.audio_speed).semantics { stateDescription = current },
     ) {
-      FilledTonalIconToggleButton(
-        checked = state.shuffle,
-        onCheckedChange = { onToggleShuffle() },
-        enabled = state.hasTrack,
-        shapes = IconButtonDefaults.toggleableShapes(),
-        modifier = Modifier.label(R.string.player_shuffle),
-      ) { ShuffleGlyph(tint = LocalContentColor.current) }
-      IconButton(
-        onClick = onPrevious,
-        enabled = state.hasTrack && state.hasPrevious,
-        modifier = Modifier.label(R.string.player_previous),
-      ) { SkipPreviousGlyph(Modifier.size(32.dp), LocalContentColor.current) }
-      Playback(state, onTogglePlay)
-      IconButton(
-        onClick = onNext,
-        enabled = state.hasTrack && state.hasNext,
-        modifier = Modifier.label(R.string.player_next),
-      ) { SkipNextGlyph(Modifier.size(32.dp), LocalContentColor.current) }
-      IconButton(
-        onClick = onCycleRepeat,
-        enabled = state.hasTrack,
-        modifier = Modifier.label(repeat),
-        shapes = IconButtonDefaults.shapes(shape = RoundedCornerShape(14.dp)),
-        colors = if (state.repeatMode == Player.REPEAT_MODE_OFF) {
-          IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
-        } else {
-          IconButtonDefaults.iconButtonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-          )
-        },
-      ) {
-        RepeatGlyph(tint = LocalContentColor.current, one = state.repeatMode == Player.REPEAT_MODE_ONE)
+      if (icon) {
+        Icon(Icons.Rounded.Speed, null, Modifier.size(20.dp))
+        Spacer(Modifier.width(6.dp))
+      }
+      Text(current, style = MaterialTheme.typography.labelLarge)
+    }
+    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+      Text(title, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleMedium)
+      for (step in 2..8) {
+        val value = step / 4f
+        DropdownMenuItem(
+          text = { Text(rate(value)) },
+          trailingIcon = { if (state.speed == value) Icon(Icons.Rounded.Check, null) },
+          modifier = Modifier.semantics { selected = state.speed == value },
+          onClick = {
+            AudioPlayback.speed(value)
+            expanded = false
+          },
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun Timer(state: AudioPlaybackState) {
+  var expanded by remember(state.hasTrack) { mutableStateOf(false) }
+  val active = state.sleepMs > 0L
+  val label = stringResource(R.string.audio_timer)
+  val remaining = formatDuration(state.sleepMs + 999L)
+  val time = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum")
+  BoxWithConstraints {
+    val compact = maxWidth.value / LocalDensity.current.fontScale < 90
+    TextButton(
+      onClick = { expanded = true },
+      enabled = state.hasTrack,
+      contentPadding = PaddingValues(horizontal = 2.dp),
+      modifier = Modifier.fillMaxWidth().label(R.string.audio_timer).semantics {
+        if (active) stateDescription = remaining
+      },
+    ) {
+      if (!compact || !active) Icon(Icons.Rounded.Bedtime, null, Modifier.size(20.dp))
+      if (active) {
+        if (!compact) Spacer(Modifier.width(4.dp))
+        Text(remaining, style = time)
+      }
+    }
+    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+      Text(label, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleMedium)
+      if (active) {
+        DropdownMenuItem(
+          text = { Text(stringResource(R.string.audio_cancel_timer)) },
+          leadingIcon = { Icon(Icons.Rounded.Close, null) },
+          trailingIcon = { Text(remaining, style = time) },
+          onClick = {
+            AudioPlayback.sleep(0)
+            expanded = false
+          },
+        )
+      }
+      for (minutes in listOf(1, 5, 10, 15, 30, 45, 60, 90)) {
+        DropdownMenuItem(
+          text = { Text(stringResource(R.string.audio_minutes, minutes)) },
+          onClick = {
+            AudioPlayback.sleep(minutes)
+            expanded = false
+          },
+        )
       }
     }
   }
@@ -268,6 +415,8 @@ private val previewPlayingState = AudioPlaybackState(
   connected = true,
   hasTrack = true,
   isPlaying = true,
+  seekable = true,
+  adjustable = true,
   positionMs = 61_000L,
   durationMs = 243_000L,
   title = "Midnight City",

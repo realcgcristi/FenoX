@@ -1,0 +1,8 @@
+<resources>
+    <string name="audio_rewind">快退 10 秒</string>
+    <string name="audio_forward">快进 10 秒</string>
+    <string name="audio_speed">播放速度</string>
+    <string name="audio_timer">睡眠定时器</string>
+    <string name="audio_cancel_timer">取消定时器</string>
+    <string name="audio_minutes">%1$d 分钟</string>
+</resources>

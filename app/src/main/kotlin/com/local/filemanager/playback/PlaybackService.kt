@@ -4,6 +4,7 @@ import android.app.PendingIntent
 import android.content.ContentUris
 import android.content.Intent
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.MediaStore
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -17,6 +18,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -47,6 +50,7 @@ class PlaybackService : MediaSessionService() {
     player.addListener(object : Player.Listener {
       override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
         artwork?.cancel()
+        if (mediaItem == null) AudioPlayback.deadline.value = 0L
         val item = mediaItem ?: return
         if (item.mediaMetadata.artworkUri != null) return
         val uri = item.localConfiguration?.uri ?: return
@@ -74,6 +78,18 @@ class PlaybackService : MediaSessionService() {
     mediaSession = MediaSession.Builder(this, player)
       .setSessionActivity(sessionActivity)
       .build()
+
+    scope.launch {
+      AudioPlayback.deadline.collectLatest { deadline ->
+        if (deadline == 0L) return@collectLatest
+        while (true) {
+          val remaining = deadline - SystemClock.elapsedRealtime()
+          if (remaining <= 0L) break
+          delay(minOf(remaining, 1_000L))
+        }
+        if (AudioPlayback.deadline.compareAndSet(deadline, 0L)) player.pause()
+      }
+    }
   }
 
   override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = mediaSession
@@ -107,6 +123,7 @@ class PlaybackService : MediaSessionService() {
 
   override fun onDestroy() {
     scope.cancel()
+    AudioPlayback.deadline.value = 0L
     mediaSession?.run {
       player.release()
       release()

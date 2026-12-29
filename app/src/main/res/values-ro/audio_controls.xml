@@ -1,0 +1,8 @@
+<resources>
+    <string name="audio_rewind">Înapoi 10 secunde</string>
+    <string name="audio_forward">Înainte 10 secunde</string>
+    <string name="audio_speed">Viteză de redare</string>
+    <string name="audio_timer">Temporizator de somn</string>
+    <string name="audio_cancel_timer">Anulează temporizatorul</string>
+    <string name="audio_minutes">%1$d min</string>
+</resources>
