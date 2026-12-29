@@ -135,9 +135,14 @@ class FileRepository(private val context: Context) {
       .toList()
   }
 
-  suspend fun search(dirPath: String, query: String, hidden: Boolean): SearchResult {
+  suspend fun search(
+    dirPath: String,
+    query: String,
+    hidden: Boolean,
+    matches: (FileEntry) -> Boolean,
+    progress: suspend (List<FileEntry>) -> Unit,
+  ): SearchResult {
     val needle = query.trim()
-    if (needle.isEmpty()) return SearchResult(emptyList())
     val job = currentCoroutineContext()
     val folder = File(dirPath)
     require(folder.canonicalFile.startsWith(root.canonicalFile))
@@ -149,6 +154,8 @@ class FileRepository(private val context: Context) {
     seen.add(first.st_dev to first.st_ino)
     pending.addLast(folder)
     var examined = 0
+    var reported = 0
+    var next = android.os.SystemClock.elapsedRealtime() + 400
     while (pending.isNotEmpty()) {
       job.ensureActive()
       val dir = pending.removeFirst()
@@ -159,6 +166,11 @@ class FileRepository(private val context: Context) {
       }
       for (name in names) {
         job.ensureActive()
+        if (found.size != reported && android.os.SystemClock.elapsedRealtime() >= next) {
+          progress(found.toList())
+          reported = found.size
+          next = android.os.SystemClock.elapsedRealtime() + 400
+        }
         if (++examined > 50_000) return SearchResult(found, truncated = true)
         if (!hidden && name.startsWith('.')) continue
         val child = File(dir, name)
@@ -174,8 +186,10 @@ class FileRepository(private val context: Context) {
           pending.addLast(child)
         } else if (!OsConstants.S_ISREG(stat.st_mode)) continue
         if (!name.contains(needle, ignoreCase = true)) continue
+        val entry = FileEntry(name, child.path, directory, if (directory) 0L else stat.st_size, stat.st_mtime * 1000L)
+        if (!matches(entry)) continue
         if (found.size == 1_000) return SearchResult(found, truncated = true)
-        found.add(FileEntry(name, child.path, directory, if (directory) 0L else stat.st_size, stat.st_mtime * 1000L))
+        found.add(entry)
       }
     }
     return SearchResult(found)

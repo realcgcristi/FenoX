@@ -5,6 +5,9 @@ import android.icu.text.RuleBasedCollator
 import android.os.Environment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.local.filemanager.R
+import com.local.filemanager.ui.icons.FileKind
+import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.CompressOutcome
 import com.local.filemanager.data.Trash
@@ -38,6 +41,47 @@ import java.io.File
 import java.io.FileNotFoundException
 
 enum class SortOption { NameAsc, NameDesc, DateNewest, DateOldest, SizeLargest, SizeSmallest, CountMost, CountLeast }
+
+enum class SearchType(val label: Int) {
+  Any(R.string.properties_type),
+  Files(R.string.search_files),
+  Folders(R.string.search_folders),
+  Images(R.string.cat_images),
+  Video(R.string.cat_video),
+  Audio(R.string.cat_audio),
+  Documents(R.string.cat_documents),
+  Code(R.string.search_code),
+  Archives(R.string.cat_archives),
+  Packages(R.string.cat_apks),
+}
+
+enum class Modified(val label: Int, val days: Int) {
+  Anytime(R.string.properties_modified, 0),
+  Day(R.string.search_day, 1),
+  Week(R.string.search_week, 7),
+  Month(R.string.search_month, 30),
+}
+
+data class Filters(val type: SearchType = SearchType.Any, val modified: Modified = Modified.Anytime) {
+  val active get() = type != SearchType.Any || modified != Modified.Anytime
+
+  fun matches(entry: FileEntry, now: Long): Boolean {
+    if (modified.days > 0 && entry.lastModified < now - modified.days * 86_400_000L) return false
+    if (type == SearchType.Any) return true
+    if (entry.isDirectory) return type == SearchType.Folders
+    if (type == SearchType.Files) return true
+    return when (fileKindFor(entry.name)) {
+      FileKind.Image -> type == SearchType.Images
+      FileKind.Audio -> type == SearchType.Audio
+      FileKind.Video -> type == SearchType.Video
+      FileKind.Text, FileKind.Document, FileKind.Spreadsheet, FileKind.Presentation -> type == SearchType.Documents
+      FileKind.Code -> type == SearchType.Code
+      FileKind.Archive -> type == SearchType.Archives
+      FileKind.Apk -> type == SearchType.Packages
+      FileKind.Other -> false
+    }
+  }
+}
 
 data class BrowserSegment(val name: String, val path: String)
 
@@ -96,6 +140,7 @@ data class BrowserUiState(
   val error: FolderError? = null,
   val query: String = "",
   val recursive: Boolean = false,
+  val filters: Filters = Filters(),
   val searching: Boolean = false,
   val truncated: Boolean = false,
   val sort: SortOption = SortOption.NameAsc,
@@ -109,6 +154,8 @@ data class BrowserUiState(
   val deleteDialog: DeleteDialogState? = null,
   val propertiesDialog: PropertiesDialogState? = null,
 ) {
+  val filtering get() = query.isNotBlank() || filters.active
+
   val selectedEntries: List<FileEntry>
     get() = entries.filter { it.path in selectedPaths }
 
@@ -176,6 +223,15 @@ class BrowserViewModel(
 
   fun setQuery(query: String) {
     if (query != _uiState.value.query) browse(query, _uiState.value.recursive)
+  }
+
+  fun filter(filters: Filters) {
+    val state = _uiState.value
+    if (state.filters != filters) browse(state.query, state.recursive, filters = filters)
+  }
+
+  fun clearSearch() {
+    browse("", _uiState.value.recursive, filters = Filters())
   }
 
   fun recursive(enabled: Boolean) {
@@ -553,23 +609,31 @@ class BrowserViewModel(
     browse(state.query, state.recursive, refresh = true, clear = showLoading)
   }
 
-  private fun browse(query: String, recursive: Boolean, refresh: Boolean = false, clear: Boolean = true) {
+  private fun browse(
+    query: String,
+    recursive: Boolean,
+    refresh: Boolean = false,
+    clear: Boolean = true,
+    filters: Filters = _uiState.value.filters,
+  ) {
     lookup?.cancel()
     val access = if (refresh) repository.hasStorageAccess() else _uiState.value.hasAccess
-    val deep = access && recursive && query.isNotBlank()
+    val deep = access && recursive && (query.isNotBlank() || filters.active)
+    val now = System.currentTimeMillis()
     val cache = rawEntries.takeIf { access && !deep }
     val reset = clear || !access
     _uiState.update { state ->
       state.copy(
         query = query,
         recursive = recursive,
+        filters = filters,
         searching = deep,
         truncated = false,
         loading = access && !deep && cache == null && (reset || state.loading),
         hasAccess = access,
         error = null,
         entries = when {
-          cache != null -> filter(cache, query)
+          cache != null -> filter(cache, query, filters, now)
           reset -> emptyList()
           else -> state.entries
         },
@@ -587,7 +651,12 @@ class BrowserViewModel(
         val order = _uiState.value.sort
         val (result, storage) = withContext(Dispatchers.IO) {
           val result = if (deep) {
-            repository.search(currentPath, query, showHidden)
+            repository.search(currentPath, query, showHidden, { filters.matches(it, now) }) { batch ->
+              if (reset) {
+                val partial = sorted(batch, order)
+                withContext(Dispatchers.Main.immediate) { _uiState.update { it.copy(entries = partial) } }
+              }
+            }
           } else {
             SearchResult(repository.listDirectory(currentPath, showHidden))
           }
@@ -597,7 +666,7 @@ class BrowserViewModel(
         val rows = if (current == order) result.entries else sorted(result.entries, current)
         if (!deep) rawEntries = rows
         _uiState.update { state ->
-          val entries = if (deep) rows else filter(rows, query)
+          val entries = if (deep) rows else filter(rows, query, filters, now)
           val selected = entries.mapNotNullTo(mutableSetOf()) { it.path.takeIf(state.selectedPaths::contains) }
           val unchanged = selected == state.selectedPaths
           state.copy(
@@ -637,13 +706,10 @@ class BrowserViewModel(
     _events.trySend(event)
   }
 
-  private fun filter(entries: List<FileEntry>, query: String): List<FileEntry> {
+  private fun filter(entries: List<FileEntry>, query: String, filters: Filters, now: Long): List<FileEntry> {
     val needle = query.trim()
-    return if (needle.isEmpty()) {
-      entries
-    } else {
-      entries.filter { it.name.contains(needle, ignoreCase = true) }
-    }
+    if (needle.isEmpty() && !filters.active) return entries
+    return entries.filter { it.name.contains(needle, ignoreCase = true) && filters.matches(it, now) }
   }
 
   private fun sorted(entries: List<FileEntry>, sort: SortOption): List<FileEntry> {

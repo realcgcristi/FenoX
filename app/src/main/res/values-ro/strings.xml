@@ -282,4 +282,13 @@
     <string name="included_in">Inclus în %1$s</string>
     <string name="folder_contents">Dosarele selectate includ tot conținutul lor, chiar și fișierele care nu apar aici.</string>
     <string name="reset_layout">Resetează vizualizarea dosarului</string>
+    <string name="search_day">Ultimele 24 de ore</string>
+    <string name="search_week">Ultimele 7 zile</string>
+    <string name="search_month">Ultimele 30 de zile</string>
+    <string name="search_code">Cod</string>
+    <string name="search_files">Doar fișiere</string>
+    <string name="search_folders">Doar dosare</string>
+    <string name="search_all_types">Toate tipurile</string>
+    <string name="search_any_time">Oricând</string>
+    <string name="search_no_match">Niciun rezultat pentru aceste filtre</string>
 </resources>

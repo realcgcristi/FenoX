@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -43,6 +44,7 @@ import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.NoteAdd
@@ -291,6 +293,8 @@ fun BrowserScreen(
       onRefresh = { viewModel.refresh() },
       onQueryChange = { viewModel.setQuery(it) },
       onRecursive = viewModel::recursive,
+      onFilters = viewModel::filter,
+      onClearSearch = viewModel::clearSearch,
       onSortChange = viewModel::setSort,
       onReset = viewModel::reset,
       onOpenFile = { entry ->
@@ -433,6 +437,8 @@ internal fun BrowserContent(
   onBack: () -> Unit = onNavigateHome,
   onOpenFile: (FileEntry) -> Unit = {},
   onRecursive: (Boolean) -> Unit = {},
+  onFilters: (Filters) -> Unit = {},
+  onClearSearch: () -> Unit = {},
   grid: Boolean = false,
   onToggleGrid: () -> Unit = {},
   hidden: Boolean = false,
@@ -474,14 +480,14 @@ internal fun BrowserContent(
   val glass = LocalGlass.current
   val backdrop = rememberGlass()
   val keyboard = LocalSoftwareKeyboardController.current
-  val deep = state.recursive && state.query.isNotBlank()
+  val deep = state.recursive && state.filtering
   val selectionMode = state.selectedPaths.isNotEmpty()
-  val writable = !state.busy && !state.loading && state.hasAccess && state.error == null
+  val writable = !state.busy && !state.searching && !state.loading && state.hasAccess && state.error == null
   val selectedEntries = if (selectionMode) state.selectedEntries else emptyList()
 
   BackHandler(enabled = selectionMode) { onClearSelection() }
   BackHandler(enabled = !selectionMode && searchActive) {
-    onQueryChange("")
+    onClearSearch()
     searchActive = false
   }
 
@@ -559,7 +565,7 @@ internal fun BrowserContent(
           } else {
             IconButton(
               onClick = if (searchActive) ({
-                onQueryChange("")
+                onClearSearch()
                 searchActive = false
               }) else onBack,
               modifier = Modifier.label(R.string.navigate_up),
@@ -577,9 +583,9 @@ internal fun BrowserContent(
             searchActive -> {
               IconButton(
                 modifier = Modifier.label(R.string.clear_search),
-                enabled = state.query.isNotEmpty(),
+                enabled = state.query.isNotEmpty() || state.filters.active,
                 onClick = {
-                  onQueryChange("")
+                  onClearSearch()
                   keyboard?.show()
                 }
               ) {
@@ -709,7 +715,7 @@ internal fun BrowserContent(
         SelectionActionBar(
           backdrop = backdrop,
           selectedEntries = selectedEntries,
-          enabled = !state.busy,
+          enabled = !state.busy && !state.searching,
           onCopy = onCopySelected,
           onCut = onCutSelected,
           onRename = { selectedEntries.singleOrNull()?.let(onStartRename) },
@@ -775,9 +781,9 @@ internal fun BrowserContent(
       if (!glass) path()
       if (searchActive && !selectionMode) {
         Row(
-          Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+          Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
           verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(12.dp),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
           FilterChip(
             modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
@@ -786,14 +792,22 @@ internal fun BrowserContent(
             label = { Text(stringResource(R.string.search_subfolders)) },
             leadingIcon = { SelectionCheckGlyph(state.recursive, Modifier.size(18.dp)) },
           )
-          if (state.query.isNotBlank()) {
-            Text(
-              if (state.searching) stringResource(R.string.search_scanning)
-              else pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
-              style = MaterialTheme.typography.labelLarge,
-              color = FmTextSecondary,
-            )
+          val filters = state.filters
+          SearchChoice(SearchType.entries, filters.type, { it.label }, R.string.search_all_types) {
+            onFilters(filters.copy(type = it))
           }
+          SearchChoice(Modified.entries, filters.modified, { it.label }, R.string.search_any_time) {
+            onFilters(filters.copy(modified = it))
+          }
+        }
+        if (state.filtering) {
+          Text(
+            if (state.searching) stringResource(R.string.search_scanning)
+            else pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
+            Modifier.padding(start = 16.dp, top = 4.dp, bottom = 4.dp),
+            style = MaterialTheme.typography.labelLarge,
+            color = FmTextSecondary,
+          )
         }
         if (state.truncated) {
           Text(stringResource(R.string.search_truncated), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall)
@@ -824,7 +838,7 @@ internal fun BrowserContent(
           Text(stringResource(R.string.permission_denied))
           ActionButton(onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
         }
-        state.searching -> Unit
+        state.searching && state.entries.isEmpty() -> Unit
         state.loading && state.entries.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
           CircularProgressIndicator()
         }
@@ -842,9 +856,10 @@ internal fun BrowserContent(
           horizontalAlignment = Alignment.CenterHorizontally,
           verticalArrangement = Arrangement.Center,
         ) {
-          if (state.query.isNotBlank()) {
-            Text(stringResource(R.string.no_search_results, state.query))
-            TextButton(modifier = Modifier.crystal(), onClick = { onQueryChange("") }) { Text(stringResource(R.string.clear_search)) }
+          if (state.filtering) {
+            Text(if (state.query.isBlank()) stringResource(R.string.search_no_match)
+              else stringResource(R.string.no_search_results, state.query))
+            TextButton(modifier = Modifier.crystal(), onClick = { onClearSearch() }) { Text(stringResource(R.string.clear_search)) }
           } else {
             Text(stringResource(R.string.empty_folder))
             TextButton(modifier = Modifier.crystal(), onClick = { onCreate(true) }, enabled = !state.busy) { Text(stringResource(R.string.new_folder)) }
@@ -852,7 +867,7 @@ internal fun BrowserContent(
         }
         else -> LazyVerticalGrid(
           columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
-          modifier = Modifier.fillMaxSize().source(backdrop).then(if (glass) {
+          modifier = Modifier.fillMaxSize().then(if (searchActive) Modifier.imePadding() else Modifier).source(backdrop).then(if (glass) {
             if (overlay) Modifier.ground() else Modifier
           } else Modifier.background(FmCardBg)),
           verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 0.dp),
@@ -867,6 +882,7 @@ internal fun BrowserContent(
           items(state.entries, key = { it.path }) { entry ->
             val ancestor = if (selectionMode) state.included(entry.path) else null
             FileRow(
+              enabled = !state.busy && !state.searching,
               included = ancestor?.let { stringResource(R.string.included_in, File(it).name) },
               entry = entry,
               grid = grid,
@@ -938,6 +954,37 @@ internal fun BrowserContent(
       dialog = propertiesDialog,
       onDismiss = onDismissProperties,
     )
+  }
+}
+
+@Composable
+private fun <T> SearchChoice(options: List<T>, value: T, label: (T) -> Int, reset: Int, onSelect: (T) -> Unit) {
+  var expanded by remember { mutableStateOf(false) }
+  val keyboard = LocalSoftwareKeyboardController.current
+  Box {
+    FilterChip(
+      modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+      selected = value != options.first(),
+      onClick = {
+        keyboard?.hide()
+        expanded = true
+      },
+      label = { Text(stringResource(label(value))) },
+      trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null, Modifier.size(18.dp)) },
+    )
+    ActionMenu(expanded, { expanded = false }) {
+      options.forEachIndexed { index, option ->
+        DropdownMenuItem(
+          modifier = Modifier.semantics { selected = option == value },
+          text = { Text(stringResource(if (index == 0) reset else label(option))) },
+          trailingIcon = { if (option == value) CheckGlyph() },
+          onClick = {
+            expanded = false
+            onSelect(option)
+          },
+        )
+      }
+    }
   }
 }
 
@@ -1478,6 +1525,7 @@ private fun FileRow(
   grid: Boolean,
   parent: String?,
   included: String?,
+  enabled: Boolean,
   sizes: Boolean,
   hidden: Boolean,
   revision: Int,
@@ -1503,7 +1551,7 @@ private fun FileRow(
       if (included != null) stateDescription = included
     }
     .combinedClickable(
-      enabled = included == null,
+      enabled = enabled && included == null,
       onLongClickLabel = stringResource(R.string.select_item),
       onClick = onClick,
       onLongClick = {

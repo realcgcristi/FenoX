@@ -153,6 +153,8 @@ private val languages = buildMap<String, SyntaxLanguage> {
 
 private val plain = "txt text log md markdown csv tsv srt vtt rst env cfg gitignore".split(' ')
 
+fun code(name: String): Boolean = name.substringAfterLast('.').lowercase() in languages
+
 fun editable(name: String): Boolean {
   val ext = name.substringAfterLast('.').lowercase()
   return ext in languages || ext in plain || ext in listOf("readme", "license", "makefile", "dockerfile")

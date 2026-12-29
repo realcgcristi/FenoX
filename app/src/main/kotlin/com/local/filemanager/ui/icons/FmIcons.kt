@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.AudioFile
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Download
@@ -58,6 +59,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.MediaKind
+import com.local.filemanager.ui.editor.code
 import java.util.Locale
 
 @Composable
@@ -138,15 +140,16 @@ fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadg
   }
 }
 
-enum class FileKind { Image, Audio, Video, Document, Text, Spreadsheet, Presentation, Archive, Apk, Other }
+enum class FileKind { Code, Image, Audio, Video, Document, Text, Spreadsheet, Presentation, Archive, Apk, Other }
 
 fun fileKindFor(name: String): FileKind {
   val ext = name.substringAfterLast('.', "").lowercase(Locale.US)
+  if (ext != "ts" && ext != "svg" && code(name)) return FileKind.Code
   return when (ext) {
     "jpg", "jpeg", "avif", "png", "gif", "webp", "bmp", "heic", "heif", "tif", "tiff", "svg", "dng", "raw" -> FileKind.Image
     "mp3", "wav", "flac", "aac", "ogg", "oga", "opus", "m4a", "wma", "amr", "mid", "midi", "awb" -> FileKind.Audio
     "mp4", "mkv", "avi", "mov", "webm", "3gp", "3g2", "m4v", "flv", "wmv", "mpg", "mpeg", "ts", "m2ts", "mts" -> FileKind.Video
-    "txt", "md", "log", "json", "xml", "rtf" -> FileKind.Text
+    "txt", "md", "log", "rtf", "text", "markdown", "rst", "env", "cfg" -> FileKind.Text
     "csv", "xls", "xlsx", "ods" -> FileKind.Spreadsheet
     "ppt", "pptx", "odp" -> FileKind.Presentation
     "doc", "docx", "odt", "pdf", "epub", "html", "htm" -> FileKind.Document
@@ -159,6 +162,7 @@ fun fileKindFor(name: String): FileKind {
 @Composable
 fun FileRowIcon(modifier: Modifier = Modifier, kind: FileKind = FileKind.Other) {
   val symbol = when (kind) {
+    FileKind.Code -> Icons.Rounded.Code
     FileKind.Image -> Icons.Rounded.Image
     FileKind.Audio -> Icons.Rounded.AudioFile
     FileKind.Video -> Icons.Rounded.VideoFile

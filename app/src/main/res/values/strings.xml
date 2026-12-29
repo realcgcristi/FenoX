@@ -280,4 +280,13 @@
     <string name="included_in">Included with %1$s</string>
     <string name="folder_contents">Selected folders include everything inside, even files outside these results.</string>
     <string name="reset_layout">Reset folder view</string>
+    <string name="search_day">Last 24 hours</string>
+    <string name="search_week">Last 7 days</string>
+    <string name="search_month">Last 30 days</string>
+    <string name="search_code">Code</string>
+    <string name="search_files">Files only</string>
+    <string name="search_folders">Folders only</string>
+    <string name="search_all_types">All types</string>
+    <string name="search_any_time">Any time</string>
+    <string name="search_no_match">No matches for these filters</string>
 </resources>

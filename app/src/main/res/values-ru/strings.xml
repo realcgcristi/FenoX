@@ -288,4 +288,13 @@
     <string name="included_in">Входит в %1$s</string>
     <string name="folder_contents">Выбранные папки включают всё содержимое, в том числе файлы вне этого списка.</string>
     <string name="reset_layout">Сбросить вид папки</string>
+    <string name="search_day">За 24 часа</string>
+    <string name="search_week">За 7 дней</string>
+    <string name="search_month">За 30 дней</string>
+    <string name="search_code">Код</string>
+    <string name="search_files">Только файлы</string>
+    <string name="search_folders">Только папки</string>
+    <string name="search_all_types">Все типы</string>
+    <string name="search_any_time">За всё время</string>
+    <string name="search_no_match">Нет совпадений по этим фильтрам</string>
 </resources>

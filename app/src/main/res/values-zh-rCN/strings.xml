@@ -270,4 +270,13 @@
     <string name="included_in">包含在 %1$s 中</string>
     <string name="folder_contents">所选文件夹包含其中的所有内容，包括此列表以外的文件。</string>
     <string name="reset_layout">重置文件夹视图</string>
+    <string name="search_day">过去 24 小时</string>
+    <string name="search_week">过去 7 天</string>
+    <string name="search_month">过去 30 天</string>
+    <string name="search_code">代码</string>
+    <string name="search_files">仅文件</string>
+    <string name="search_folders">仅文件夹</string>
+    <string name="search_all_types">所有类型</string>
+    <string name="search_any_time">不限时间</string>
+    <string name="search_no_match">没有符合这些筛选条件的结果</string>
 </resources>
