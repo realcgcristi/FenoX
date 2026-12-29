@@ -216,4 +216,7 @@
     <string name="new_folder">新建文件夹</string>
     <string name="create">创建</string>
     <string name="create_failed">无法创建文件夹</string>
+    <string name="extract">解压到此处</string>
+    <string name="extracted">已解压到 %1$s</string>
+    <string name="extract_failed">无法解压 ZIP。请检查压缩包和剩余空间。</string>
 </resources>

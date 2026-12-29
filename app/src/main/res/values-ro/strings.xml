@@ -228,4 +228,7 @@
     <string name="new_folder">Dosar nou</string>
     <string name="create">Creează</string>
     <string name="create_failed">Nu s-a putut crea dosarul</string>
+    <string name="extract">Extrage aici</string>
+    <string name="extracted">Extras în %1$s</string>
+    <string name="extract_failed">Nu s-a putut extrage arhiva ZIP. Verifică arhiva și spațiul disponibil.</string>
 </resources>

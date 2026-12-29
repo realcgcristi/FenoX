@@ -275,6 +275,7 @@ fun BrowserScreen(
     onConfirmDelete = { viewModel.confirmDelete() },
     onDismissDelete = { viewModel.dismissDeleteDialog() },
     onToggleBookmark = { toggleBookmark() },
+    onExtract = viewModel::extract,
     onCompressSelected = { viewModel.compressSelected() },
     onShowProperties = { viewModel.showProperties() },
     onDismissProperties = { viewModel.dismissPropertiesDialog() },
@@ -297,6 +298,8 @@ private fun browserEventMessage(context: Context, event: BrowserEvent): String =
   is BrowserEvent.PasteFinished -> pasteResultMessage(context, event.result)
   is BrowserEvent.Renamed -> context.getString(R.string.renamed_to, event.newName)
   is BrowserEvent.Deleted -> deleteResultMessage(context, event.result)
+  is BrowserEvent.Extracted -> event.folder?.let { context.getString(R.string.extracted, it) }
+    ?: context.getString(R.string.extract_failed)
   is BrowserEvent.Compressed -> compressResultMessage(context, event.outcome)
 }
 
@@ -392,6 +395,7 @@ internal fun BrowserContent(
   onConfirmDelete: () -> Unit = {},
   onDismissDelete: () -> Unit = {},
   onToggleBookmark: () -> Unit = {},
+  onExtract: () -> Unit = {},
   onCompressSelected: () -> Unit = {},
   onShowProperties: () -> Unit = {},
   onDismissProperties: () -> Unit = {},
@@ -599,6 +603,7 @@ internal fun BrowserContent(
           onDelete = onStartDelete,
           onQuickShare = onShareSelected,
           onOpenWith = onOpenSelectedWith,
+          onExtract = onExtract,
           onCompress = onCompressSelected,
           onProperties = onShowProperties,
         )
@@ -726,6 +731,7 @@ private fun SelectionActionBar(
   onDelete: () -> Unit,
   onQuickShare: () -> Unit,
   onOpenWith: () -> Unit,
+  onExtract: () -> Unit,
   onCompress: () -> Unit,
   onProperties: () -> Unit,
 ) {
@@ -762,6 +768,13 @@ private fun SelectionActionBar(
             enabled = single?.isDirectory == false,
             onClick = { run(onOpenWith) },
           )
+          if (single != null && !single.isDirectory && single.name.endsWith(".zip", ignoreCase = true)) {
+            DropdownMenuItem(
+              text = { Text(stringResource(R.string.extract)) },
+              leadingIcon = { CompressGlyph() },
+              onClick = { run(onExtract) },
+            )
+          }
           DropdownMenuItem(
             text = { Text(stringResource(R.string.action_compress)) },
             leadingIcon = { CompressGlyph() },

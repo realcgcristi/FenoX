@@ -9,7 +9,9 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
+import java.util.zip.CRC32
 import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 
 /** Whether the clipboard holds items to copy or to move. */
@@ -368,6 +370,47 @@ object FileOperations {
       addedCount = added,
       failedCount = missing,
     )
+  }
+
+  fun extract(archive: File): File {
+    val directory = uniqueDestination(archive.parentFile!!, archive.nameWithoutExtension.ifBlank { "ZIP" }, true)
+    check(directory.mkdir())
+    try {
+      val root = directory.canonicalPath + File.separator
+      ZipFile(archive).use { zip ->
+        require(zip.size() <= 50_000)
+        val buffer = ByteArray(64 * 1024)
+        var remaining = directory.usableSpace - 16L * 1024 * 1024
+        for (entry in zip.entries()) {
+          val parts = entry.name.removeSuffix("/").split('/')
+          require(parts.size <= 64 && parts.all(::isValidName))
+          val file = File(directory, entry.name)
+          require(file.canonicalPath.startsWith(root))
+          val parent = if (entry.isDirectory) file else requireNotNull(file.parentFile)
+          check(parent.isDirectory || parent.mkdirs())
+          if (entry.isDirectory) continue
+          check(file.createNewFile())
+          val crc = CRC32()
+          zip.getInputStream(entry).use { input ->
+            file.outputStream().use { output ->
+              while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                remaining -= count
+                check(remaining >= 0)
+                output.write(buffer, 0, count)
+                crc.update(buffer, 0, count)
+              }
+            }
+          }
+          check(crc.value == entry.crc)
+        }
+      }
+      return directory
+    } catch (failure: Exception) {
+      directory.deleteRecursively()
+      throw failure
+    }
   }
 
   private fun addToZip(zip: ZipOutputStream, file: File, entryName: String) {

@@ -234,4 +234,7 @@
     <string name="new_folder">Новая папка</string>
     <string name="create">Создать</string>
     <string name="create_failed">Не удалось создать папку</string>
+    <string name="extract">Распаковать здесь</string>
+    <string name="extracted">Распаковано в %1$s</string>
+    <string name="extract_failed">Не удалось распаковать ZIP. Проверьте архив и свободное место.</string>
 </resources>

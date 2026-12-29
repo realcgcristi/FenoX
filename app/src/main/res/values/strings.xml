@@ -226,4 +226,7 @@
     <string name="new_folder">New folder</string>
     <string name="create">Create</string>
     <string name="create_failed">Couldn’t create the folder</string>
+    <string name="extract">Extract here</string>
+    <string name="extracted">Extracted to %1$s</string>
+    <string name="extract_failed">Couldn’t extract ZIP. Check the archive and available space.</string>
 </resources>

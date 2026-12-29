@@ -64,6 +64,7 @@ sealed interface BrowserEvent {
   data class PasteFinished(val result: PasteResult) : BrowserEvent
   data class Renamed(val newName: String) : BrowserEvent
   data class Deleted(val result: DeleteResult) : BrowserEvent
+  data class Extracted(val folder: String?) : BrowserEvent
   data class Compressed(val outcome: CompressOutcome) : BrowserEvent
   data object Busy : BrowserEvent
 }
@@ -395,6 +396,22 @@ class BrowserViewModel(
       _uiState.update { it.copy(busy = false) }
       reload(showLoading = false)
       send(BrowserEvent.Compressed(outcome))
+    }
+  }
+
+  fun extract() {
+    val state = _uiState.value
+    if (state.busy) return
+    val entry = state.selectedEntries.singleOrNull() ?: return
+    if (entry.isDirectory || !entry.name.endsWith(".zip", ignoreCase = true)) return
+    _uiState.update { it.copy(busy = true, selectedPaths = emptySet()) }
+    viewModelScope.launch {
+      val folder = withContext(Dispatchers.IO + NonCancellable) {
+        runCatching { FileOperations.extract(File(entry.path)) }.getOrNull()
+      }
+      _uiState.update { it.copy(busy = false, query = "") }
+      reload(showLoading = false)
+      send(BrowserEvent.Extracted(folder?.name))
     }
   }
 
