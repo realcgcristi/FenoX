@@ -231,7 +231,9 @@ fun BrowserScreen(
         val result = snackbarHostState.showSnackbar(
           message = browserEventMessage(context, event),
           actionLabel = undo?.let { resources.getString(R.string.editor_undo) },
-          duration = if (undo != null) SnackbarDuration.Long else SnackbarDuration.Short,
+          duration = if (undo != null || event is BrowserEvent.PasteFinished && event.result.failedCount > 0) {
+            SnackbarDuration.Long
+          } else SnackbarDuration.Short,
         )
         if (undo != null && result == SnackbarResult.ActionPerformed) viewModel.undo(undo)
       }
@@ -399,8 +401,8 @@ private fun compressResultMessage(context: Context, outcome: CompressOutcome): S
 }
 
 private fun pasteResultMessage(context: Context, result: PasteResult): String {
-  if (result.failedCount > 0 && result.pastedCount == 0 && result.unchanged.isEmpty()) {
-    return when (result.failed.first().issue) {
+  val failure = result.failed.firstOrNull()?.let { item ->
+    val reason = when (item.issue) {
       PasteIssue.DestinationMissing -> context.getString(R.string.folder_missing)
       PasteIssue.NotFound -> context.getString(R.string.paste_error_not_found)
       PasteIssue.IntoItself -> context.getString(R.string.paste_error_into_itself)
@@ -408,6 +410,7 @@ private fun pasteResultMessage(context: Context, result: PasteResult): String {
       PasteIssue.PermissionDenied -> context.getString(R.string.paste_error_permission)
       PasteIssue.Failed -> context.getString(R.string.paste_error_failed)
     }
+    File(item.path).name + " · " + reason
   }
   val parts = ArrayList<String>()
   if (result.pastedCount > 0) {
@@ -417,8 +420,9 @@ private fun pasteResultMessage(context: Context, result: PasteResult): String {
       result.pastedCount,
     )
   }
-  if (result.failedCount > 0) {
-    parts += context.getString(R.string.paste_partial_failed, result.failedCount)
+  if (failure != null) {
+    if (result.failedCount > 1) parts += context.getString(R.string.paste_partial_failed, result.failedCount)
+    parts += failure
   }
   if (result.unchanged.isNotEmpty()) {
     parts += context.getString(R.string.paste_unchanged, result.unchanged.size)

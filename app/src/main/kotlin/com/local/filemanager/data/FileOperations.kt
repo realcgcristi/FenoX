@@ -43,6 +43,15 @@ object FileClipboard {
     _state.value = if (list.isEmpty()) FileClipboardState() else FileClipboardState(ClipboardMode.Cut, list)
   }
 
+  fun finish(start: FileClipboardState, result: PasteResult) {
+    if (!result.cut && result.failed.isEmpty()) return
+    val done = result.completedSources.toMutableSet()
+    result.failed.filter { it.issue == PasteIssue.NotFound }.forEach { done += it.path }
+    val remaining = start.paths.filterNot { it in done }
+    val next = if (remaining.isEmpty()) FileClipboardState() else start.copy(paths = remaining)
+    _state.compareAndSet(start, next)
+  }
+
   fun renamed(before: String, after: String) {
     _state.update { state ->
       state.copy(paths = state.paths.map { path ->

@@ -17,7 +17,6 @@ import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
-import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.RenameResult
 import com.local.filemanager.data.SearchResult
@@ -338,11 +337,7 @@ class BrowserViewModel(
       // Runs to completion even if the user leaves this folder mid-paste.
       val result = withContext(Dispatchers.IO + NonCancellable) {
         val outcome = FileOperations.paste(sources, destination, cut)
-        if (cut) {
-          val finished = outcome.completedSources.toMutableSet()
-          outcome.failed.filter { it.issue == PasteIssue.NotFound }.forEach { finished += it.path }
-          FileClipboard.remove(finished)
-        }
+        FileClipboard.finish(clipboard, outcome)
         if (outcome.completedDestinations.isNotEmpty()) {
           repository.notifyFilesChanged(outcome.completedDestinations)
         }
