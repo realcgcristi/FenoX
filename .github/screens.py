@@ -1,6 +1,7 @@
 import re
 import subprocess
 import time
+import wave
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -153,3 +154,41 @@ tap("Downloads")
 find("FenoX.png")
 screen("glass-files")
 back()
+adb("shell", "wm", "size", "2200x1800")
+time.sleep(2)
+tap("Main storage")
+find("Download")
+screen("glass-wide")
+back()
+adb("shell", "wm", "size", "reset")
+time.sleep(2)
+find("Downloads")
+
+with wave.open("/tmp/Silence.wav", "wb") as track:
+    track.setparams((1, 2, 8000, 0, "NONE", "NONE"))
+    track.writeframes(bytes(8000 * 2 * 120))
+adb("push", "/tmp/Silence.wav", "/sdcard/Download/Silence.wav")
+adb("shell", "screenrecord", "--size", "480x960", "--time-limit", "4", "/sdcard/Download/Screen.mp4")
+tap("Downloads")
+find("Screen.mp4")
+screen("media-previews")
+tap("Screen.mp4")
+time.sleep(6)
+find("Mute")
+tap("Mute")
+find("Unmute")
+screen("video")
+back()
+tap("Silence.wav")
+find("Now playing")
+tap("Forward 10 seconds")
+tap("Playback speed")
+tap("1.25×")
+tap("Sleep timer")
+tap("5 min")
+screen("audio")
+tap("Sleep timer")
+tap("Cancel timer")
+tap("Pause")
+find("Play")
+screen("paused")
