@@ -48,6 +48,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.IconButton
@@ -258,6 +259,7 @@ fun BrowserScreen(
     onNavigateHome = onNavigateHome,
     onRefresh = { viewModel.refresh() },
     onQueryChange = { viewModel.setQuery(it) },
+    onRecursive = viewModel::recursive,
     onSortChange = { viewModel.setSort(it) },
     onOpenFile = { entry ->
       when (fileKindFor(entry.name)) {
@@ -404,6 +406,7 @@ internal fun BrowserContent(
   clipboard: FileClipboardState = FileClipboardState(),
   onBack: () -> Unit = onNavigateHome,
   onOpenFile: (FileEntry) -> Unit = {},
+  onRecursive: (Boolean) -> Unit = {},
   grid: Boolean = false,
   onToggleGrid: () -> Unit = {},
   hidden: Boolean = false,
@@ -441,6 +444,7 @@ internal fun BrowserContent(
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
 
+  val deep = state.recursive && state.query.isNotBlank()
   val selectionMode = state.selectedPaths.isNotEmpty()
   val selectedEntries = if (selectionMode) state.selectedEntries else emptyList()
 
@@ -520,7 +524,7 @@ internal fun BrowserContent(
         actions = {
           when {
             selectionMode -> TextButton(
-              enabled = !state.busy && state.selectedPaths.size < state.entries.size,
+              enabled = !state.busy && !state.allSelected,
               onClick = onSelectAll,
             ) { Text(stringResource(R.string.select_all)) }
             searchActive -> {
@@ -678,8 +682,11 @@ internal fun BrowserContent(
               overflow = TextOverflow.MiddleEllipsis,
             )
             val root = Environment.getExternalStorageDirectory()
-            val source = if (first.parentFile == root) stringResource(R.string.internal_storage)
-              else first.parent.orEmpty().removePrefix(root.path)
+            val source = when {
+              clipboard.paths.any { File(it).parent != first.parent } -> stringResource(R.string.multiple_folders)
+              first.parentFile == root -> stringResource(R.string.internal_storage)
+              else -> first.parent.orEmpty().removePrefix(root.path)
+            }
             Text(
               stringResource(R.string.source_folder, source),
               style = MaterialTheme.typography.bodySmall,
@@ -709,7 +716,32 @@ internal fun BrowserContent(
         grid = grid,
         onToggleGrid = onToggleGrid,
       )
-      if (state.busy) {
+      if (searchActive && !selectionMode) {
+        Row(
+          Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          FilterChip(
+            selected = state.recursive,
+            onClick = { onRecursive(!state.recursive) },
+            label = { Text(stringResource(R.string.search_subfolders)) },
+            leadingIcon = { SelectionCheckGlyph(state.recursive, Modifier.size(18.dp)) },
+          )
+          if (state.query.isNotBlank()) {
+            Text(
+              if (state.searching) stringResource(R.string.search_scanning)
+              else pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
+              style = MaterialTheme.typography.labelLarge,
+              color = FmTextSecondary,
+            )
+          }
+        }
+        if (state.truncated) {
+          Text(stringResource(R.string.search_truncated), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall)
+        }
+      }
+      if (state.busy || state.searching) {
         LinearProgressIndicator(
           modifier = Modifier
             .fillMaxWidth()
@@ -727,6 +759,7 @@ internal fun BrowserContent(
           Text(stringResource(R.string.permission_denied))
           Button(onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
         }
+        state.searching -> Unit
         state.loading && state.entries.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
           CircularProgressIndicator()
         }
@@ -753,6 +786,10 @@ internal fun BrowserContent(
             FileRow(
               entry = entry,
               grid = grid,
+              parent = if (deep) {
+                val relative = entry.path.removePrefix(state.path + "/").substringBeforeLast('/', "")
+                relative.ifEmpty { if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName }
+              } else null,
               sizes = sizes,
               selectionMode = selectionMode,
               selected = entry.path in state.selectedPaths,
@@ -1270,6 +1307,7 @@ private fun BreadcrumbBar(
 private fun FileRow(
   entry: FileEntry,
   grid: Boolean,
+  parent: String?,
   sizes: Boolean,
   selected: Boolean,
   selectionMode: Boolean,
@@ -1290,7 +1328,7 @@ private fun FileRow(
         onLongClick()
       },
     )
-  val detail = if (entry.isDirectory) {
+  val detail = parent ?: if (entry.isDirectory) {
     val count = pluralStringResource(R.plurals.items_count, entry.itemCount, entry.itemCount)
     if (sizes) {
       val size by produceState<Long?>(null, entry) {

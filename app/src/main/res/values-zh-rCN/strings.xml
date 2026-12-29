@@ -247,4 +247,5 @@
     <string name="source_folder">来自 %1$s</string>
     <string name="grid_view">网格视图</string>
     <string name="list_view">列表视图</string>
+    <string name="multiple_folders">多个文件夹</string>
 </resources>

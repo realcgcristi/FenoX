@@ -1,0 +1,5 @@
+<resources>
+    <string name="search_subfolders">Искать во вложенных папках</string>
+    <string name="search_scanning">Поиск во вложенных папках…</string>
+    <string name="search_truncated">Достигнут предел поиска. Уточните имя или выберите папку поменьше.</string>
+</resources>

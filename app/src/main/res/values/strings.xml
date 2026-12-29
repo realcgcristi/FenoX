@@ -257,4 +257,5 @@
     <string name="source_folder">From %1$s</string>
     <string name="grid_view">Grid view</string>
     <string name="list_view">List view</string>
+    <string name="multiple_folders">multiple folders</string>
 </resources>

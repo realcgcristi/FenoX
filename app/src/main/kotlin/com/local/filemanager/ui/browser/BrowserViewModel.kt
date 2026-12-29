@@ -13,15 +13,20 @@ import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.RenameResult
+import com.local.filemanager.data.SearchResult
 import com.local.filemanager.data.StorageInfo
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -79,6 +84,9 @@ data class BrowserUiState(
   val loading: Boolean = true,
   val error: String? = null,
   val query: String = "",
+  val recursive: Boolean = false,
+  val searching: Boolean = false,
+  val truncated: Boolean = false,
   val sort: SortOption = SortOption.NameAsc,
   val hasAccess: Boolean = true,
   /** Paths of the rows currently selected in multi-select mode. */
@@ -91,6 +99,20 @@ data class BrowserUiState(
 ) {
   val selectedEntries: List<FileEntry>
     get() = entries.filter { it.path in selectedPaths }
+
+  val allSelected: Boolean
+    get() = selectedPaths.isNotEmpty() && entries.all {
+      it.path in selectedPaths || recursive && it.path.covered(selectedPaths)
+    }
+}
+
+private fun String.covered(paths: Set<String>): Boolean {
+  var slash = lastIndexOf('/')
+  while (slash > 0) {
+    if (substring(0, slash) in paths) return true
+    slash = lastIndexOf('/', slash - 1)
+  }
+  return false
 }
 
 class BrowserViewModel(
@@ -100,12 +122,20 @@ class BrowserViewModel(
 ) : ViewModel() {
 
   private val rootPath: String = repository.root.absolutePath
-  private val currentPath: String =
-    if (startPath != null && startPath.startsWith(rootPath)) startPath else rootPath
+  private val currentPath = startPath?.let { File(it).normalize() }
+    ?.takeIf { it.startsWith(repository.root) }?.absolutePath ?: rootPath
 
-  private var rawEntries: List<FileEntry> = emptyList()
+  private var rawEntries: List<FileEntry>? = null
+  private var lookup: Job? = null
 
-  private val _uiState = MutableStateFlow(BrowserUiState(path = currentPath))
+  private val _uiState = MutableStateFlow(
+    BrowserUiState(
+      path = currentPath,
+      isRoot = currentPath == rootPath,
+      folderName = File(currentPath).name,
+      segments = repository.relativeSegments(currentPath).map { BrowserSegment(it.first, it.second) },
+    ),
+  )
   val uiState: StateFlow<BrowserUiState> = _uiState.asStateFlow()
 
   private val _events = Channel<BrowserEvent>(Channel.BUFFERED)
@@ -115,43 +145,48 @@ class BrowserViewModel(
     viewModelScope.launch { hidden.collect { reload(showLoading = true) } }
   }
 
-  fun refresh() = load(showLoading = false)
+  fun refresh() = reload(showLoading = false)
 
   fun setQuery(query: String) {
-    _uiState.update { state ->
-      state.copy(query = query, entries = sortAndFilter(rawEntries, query, state.sort))
-    }
+    if (query != _uiState.value.query) browse(query, _uiState.value.recursive)
+  }
+
+  fun recursive(enabled: Boolean) {
+    if (enabled != _uiState.value.recursive) browse(_uiState.value.query, enabled)
   }
 
   fun setSort(sort: SortOption) {
     _uiState.update { state ->
-      state.copy(sort = sort, entries = sortAndFilter(rawEntries, state.query, sort))
+      state.copy(sort = sort, entries = sortAndFilter(state.entries, "", sort))
     }
   }
 
   // ---- Selection & clipboard ----
 
   fun selectEntry(path: String) {
-    val state = _uiState.value
-    if (state.busy || state.renameDialog != null) return
-    if (rawEntries.none { it.path == path }) return
-    _uiState.update { it.copy(selectedPaths = it.selectedPaths + path) }
+    if (path !in _uiState.value.selectedPaths) toggleEntry(path)
   }
 
   fun toggleEntry(path: String) {
     val state = _uiState.value
-    if (state.busy || state.renameDialog != null) return
-    _uiState.update {
-      val next = it.selectedPaths.toMutableSet()
-      if (!next.remove(path)) next.add(path)
-      it.copy(selectedPaths = next)
+    if (state.busy || state.renameDialog != null || state.deleteDialog != null) return
+    if (state.entries.none { it.path == path }) return
+    val next = state.selectedPaths.toMutableSet()
+    if (!next.remove(path)) {
+      if (state.recursive) {
+        next.removeAll { it.startsWith("$path/") || path.startsWith("$it/") }
+      }
+      next.add(path)
     }
+    _uiState.update { it.copy(selectedPaths = next) }
   }
 
   fun selectAll() {
-    _uiState.update { state ->
-      if (state.busy) state else state.copy(selectedPaths = state.entries.mapTo(mutableSetOf()) { it.path })
-    }
+    val state = _uiState.value
+    if (state.busy || state.renameDialog != null || state.deleteDialog != null) return
+    val paths = state.entries.mapTo(mutableSetOf()) { it.path }
+    val selection = if (state.recursive) paths.filterNotTo(mutableSetOf()) { it.covered(paths) } else paths
+    _uiState.update { it.copy(selectedPaths = selection) }
   }
 
   fun clearSelection() {
@@ -168,7 +203,7 @@ class BrowserViewModel(
       send(BrowserEvent.Busy)
       return
     }
-    val entries = rawEntries.filter { it.path in state.selectedPaths }
+    val entries = state.selectedEntries
     if (entries.isEmpty()) return
     val paths = entries.map { it.path }
     if (cut) FileClipboard.cut(paths) else FileClipboard.copy(paths)
@@ -229,7 +264,7 @@ class BrowserViewModel(
 
   fun startRename(entry: FileEntry) {
     val state = _uiState.value
-    if (state.busy || state.renameDialog != null) return
+    if (state.busy || state.renameDialog != null || entry !in state.selectedEntries) return
     _uiState.update {
       it.copy(
         renameDialog = RenameDialogState(
@@ -261,6 +296,7 @@ class BrowserViewModel(
     val state = _uiState.value
     val dialog = state.renameDialog ?: return
     if (state.busy || dialog.busy) return
+    if (!dialog.creating && dialog.path !in state.selectedPaths) return dismissRenameDialog()
     val source = File(dialog.path)
     if (!source.exists()) {
       updateRenameError(RenameError.Failed)
@@ -341,13 +377,13 @@ class BrowserViewModel(
       send(BrowserEvent.Busy)
       return
     }
-    val entries = rawEntries.filter { it.path in state.selectedPaths }
+    val entries = state.selectedEntries
     if (entries.isEmpty()) return
     _uiState.update {
       it.copy(
         deleteDialog = DeleteDialogState(
           paths = entries.map { entry -> entry.path },
-          names = entries.map { entry -> entry.name },
+          names = entries.map { entry -> entry.path.removePrefix("$currentPath/") },
         ),
       )
     }
@@ -363,6 +399,7 @@ class BrowserViewModel(
     val dialog = state.deleteDialog ?: return
     if (state.busy) return
     val paths = dialog.paths
+    if (paths.toSet() != state.selectedPaths) return dismissDeleteDialog()
     _uiState.update { it.copy(busy = true, deleteDialog = null, selectedPaths = emptySet()) }
     viewModelScope.launch {
       // Runs to completion even if the user leaves this folder mid-delete.
@@ -388,7 +425,7 @@ class BrowserViewModel(
       send(BrowserEvent.Busy)
       return
     }
-    val paths = rawEntries.filter { it.path in state.selectedPaths }.map { it.path }
+    val paths = state.selectedEntries.map { it.path }
     if (paths.isEmpty()) return
     _uiState.update { it.copy(busy = true, selectedPaths = emptySet()) }
     viewModelScope.launch {
@@ -414,8 +451,8 @@ class BrowserViewModel(
         runCatching { FileOperations.extract(File(entry.path)) }.getOrNull()
       }
       _uiState.update { it.copy(busy = false, query = "") }
-      reload(showLoading = false)
-      send(BrowserEvent.Extracted(folder?.name))
+      reload(showLoading = true)
+      send(BrowserEvent.Extracted(folder?.relativeTo(File(currentPath))?.path))
     }
   }
 
@@ -426,13 +463,14 @@ class BrowserViewModel(
       send(BrowserEvent.Busy)
       return
     }
-    val paths = rawEntries.filter { it.path in state.selectedPaths }.map { it.path }
+    val paths = state.selectedEntries.map { it.path }
     if (paths.isEmpty()) return
-    _uiState.update { it.copy(propertiesDialog = PropertiesDialogState(loading = true)) }
+    val dialog = PropertiesDialogState(loading = true)
+    _uiState.update { it.copy(propertiesDialog = dialog) }
     viewModelScope.launch {
       val entries = withContext(Dispatchers.IO) { FileOperations.properties(paths) }
       _uiState.update { current ->
-        if (current.propertiesDialog == null) {
+        if (current.propertiesDialog !== dialog) {
           current
         } else {
           current.copy(propertiesDialog = PropertiesDialogState(entries = entries, loading = false))
@@ -447,69 +485,84 @@ class BrowserViewModel(
 
   // ---- Loading ----
 
-  private fun load(showLoading: Boolean) {
-    viewModelScope.launch { reload(showLoading) }
+  private fun reload(showLoading: Boolean) {
+    rawEntries = null
+    val state = _uiState.value
+    browse(state.query, state.recursive, refresh = true, clear = showLoading)
   }
 
-  private suspend fun reload(showLoading: Boolean) {
-    val hasAccess = repository.hasStorageAccess()
+  private fun browse(query: String, recursive: Boolean, refresh: Boolean = false, clear: Boolean = true) {
+    lookup?.cancel()
+    val access = if (refresh) repository.hasStorageAccess() else _uiState.value.hasAccess
+    val deep = access && recursive && query.isNotBlank()
+    val cache = rawEntries.takeIf { access && !deep }
+    val reset = clear || !access || deep
     _uiState.update { state ->
-      if (showLoading) {
-        state.copy(loading = true, error = null, hasAccess = hasAccess)
-      } else {
-        state.copy(error = null, hasAccess = hasAccess)
-      }
+      state.copy(
+        query = query,
+        recursive = recursive,
+        searching = deep,
+        truncated = false,
+        loading = access && !deep && cache == null && (reset || state.loading),
+        hasAccess = access,
+        error = null,
+        entries = when {
+          cache != null -> sortAndFilter(cache, query, state.sort)
+          reset -> emptyList()
+          else -> state.entries
+        },
+        selectedPaths = if (reset) emptySet() else state.selectedPaths,
+        deleteDialog = if (reset) null else state.deleteDialog,
+        renameDialog = if (reset && !state.busy) null else state.renameDialog,
+        propertiesDialog = if (reset) null else state.propertiesDialog,
+      )
     }
-    val loaded = withContext(Dispatchers.IO) {
-      runCatching { repository.listDirectory(currentPath, hidden.value) }
-    }
-    if (!hasAccess) {
-      rawEntries = emptyList()
-      val storage = withContext(Dispatchers.IO) { repository.storageInfo() }
-      _uiState.update { state ->
-        state.copy(
-          loading = false,
-          entries = emptyList(),
-          hasAccess = false,
-          selectedPaths = emptySet(),
-          storage = storage,
-          segments = repository.relativeSegments(currentPath).map { BrowserSegment(it.first, it.second) },
-          folderName = File(currentPath).name,
-          isRoot = currentPath == rootPath,
-        )
-      }
-      return
-    }
-    loaded.onSuccess { entries ->
-      rawEntries = entries
-      val storage = withContext(Dispatchers.IO) { repository.storageInfo() }
-      val validPaths = entries.mapTo(HashSet()) { it.path }
-      _uiState.update { state ->
-        state.copy(
-          loading = false,
-          entries = sortAndFilter(entries, state.query, state.sort),
-          selectedPaths = state.selectedPaths.filterTo(HashSet()) { it in validPaths },
-          error = null,
-          hasAccess = true,
-          storage = storage,
-          segments = repository.relativeSegments(currentPath).map { BrowserSegment(it.first, it.second) },
-          folderName = File(currentPath).name,
-          isRoot = currentPath == rootPath,
-        )
-      }
-    }.onFailure { throwable ->
-      rawEntries = emptyList()
-      _uiState.update { state ->
-        state.copy(
-          loading = false,
-          entries = emptyList(),
-          selectedPaths = emptySet(),
-          error = throwable.message ?: throwable.javaClass.simpleName,
-          hasAccess = true,
-          segments = repository.relativeSegments(currentPath).map { BrowserSegment(it.first, it.second) },
-          folderName = File(currentPath).name,
-          isRoot = currentPath == rootPath,
-        )
+    if (!access || cache != null) return
+    val showHidden = hidden.value
+    lookup = viewModelScope.launch {
+      if (!refresh) delay(if (deep) 240L else 100L)
+      try {
+        val (result, storage) = withContext(Dispatchers.IO) {
+          val result = if (deep) {
+            repository.search(currentPath, query, showHidden)
+          } else {
+            SearchResult(repository.listDirectory(currentPath, showHidden))
+          }
+          result to repository.storageInfo()
+        }
+        if (!deep) rawEntries = result.entries
+        _uiState.update { state ->
+          val entries = sortAndFilter(result.entries, if (deep) "" else query, state.sort)
+          val selected = entries.mapNotNullTo(mutableSetOf()) { it.path.takeIf(state.selectedPaths::contains) }
+          val unchanged = selected == state.selectedPaths
+          state.copy(
+            loading = false,
+            searching = false,
+            truncated = result.truncated,
+            entries = entries,
+            selectedPaths = selected,
+            deleteDialog = state.deleteDialog.takeIf { unchanged },
+            renameDialog = state.renameDialog.takeIf { unchanged || state.busy },
+            propertiesDialog = state.propertiesDialog.takeIf { unchanged },
+            storage = storage,
+          )
+        }
+      } catch (cancelled: CancellationException) {
+        throw cancelled
+      } catch (error: Exception) {
+        if (!isActive) return@launch
+        _uiState.update {
+          it.copy(
+            loading = false,
+            searching = false,
+            entries = emptyList(),
+            selectedPaths = emptySet(),
+            renameDialog = null,
+            deleteDialog = null,
+            propertiesDialog = null,
+            error = error.message ?: error.javaClass.simpleName,
+          )
+        }
       }
     }
   }

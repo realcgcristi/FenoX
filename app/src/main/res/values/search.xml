@@ -1,0 +1,5 @@
+<resources>
+    <string name="search_subfolders">Search subfolders</string>
+    <string name="search_scanning">Searching subfolders…</string>
+    <string name="search_truncated">Search limit reached. Try a more specific name or a smaller folder.</string>
+</resources>

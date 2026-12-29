@@ -259,4 +259,5 @@
     <string name="source_folder">Din %1$s</string>
     <string name="grid_view">Vizualizare grilă</string>
     <string name="list_view">Vizualizare listă</string>
+    <string name="multiple_folders">mai multe dosare</string>
 </resources>

@@ -265,4 +265,5 @@
     <string name="source_folder">Из %1$s</string>
     <string name="grid_view">Сетка</string>
     <string name="list_view">Список</string>
+    <string name="multiple_folders">нескольких папок</string>
 </resources>

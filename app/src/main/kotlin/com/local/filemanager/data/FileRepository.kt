@@ -10,6 +10,11 @@ import android.os.Build
 import android.os.Environment
 import android.os.StatFs
 import android.provider.MediaStore
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -42,6 +47,8 @@ data class FileEntry(
   val lastModified: Long,
   val itemCount: Int = 0,
 )
+
+data class SearchResult(val entries: List<FileEntry>, val truncated: Boolean = false)
 
 /** Formats a byte count compactly: "0 B", "2.6 MB", "32 GB". */
 fun formatSize(bytes: Long): String {
@@ -105,7 +112,8 @@ class FileRepository(private val context: Context) {
     )
   }
 
-  fun listDirectory(dirPath: String, hidden: Boolean = false): List<FileEntry> {
+  suspend fun listDirectory(dirPath: String, hidden: Boolean = false): List<FileEntry> {
+    val job = currentCoroutineContext()
     val dir = File(dirPath)
     if (!dir.exists() || !dir.isDirectory) return emptyList()
     val children = dir.listFiles() ?: return emptyList()
@@ -113,6 +121,7 @@ class FileRepository(private val context: Context) {
       .asSequence()
       .filter { hidden || !it.name.startsWith(".") }
       .map { file ->
+        job.ensureActive()
         val isDir = file.isDirectory
         FileEntry(
           name = file.name,
@@ -124,6 +133,47 @@ class FileRepository(private val context: Context) {
         )
       }
       .toList()
+  }
+
+  suspend fun search(dirPath: String, query: String, hidden: Boolean): SearchResult {
+    val needle = query.trim()
+    if (needle.isEmpty()) return SearchResult(emptyList())
+    val job = currentCoroutineContext()
+    val folder = File(dirPath)
+    require(folder.canonicalFile.startsWith(root.canonicalFile))
+    val pending = ArrayDeque<File>()
+    val seen = HashSet<Pair<Long, Long>>()
+    val found = ArrayList<FileEntry>()
+    val first = Os.lstat(folder.path)
+    require(OsConstants.S_ISDIR(first.st_mode))
+    seen.add(first.st_dev to first.st_ino)
+    pending.addLast(folder)
+    var examined = 0
+    while (pending.isNotEmpty()) {
+      job.ensureActive()
+      val dir = pending.removeFirst()
+      val names = dir.list() ?: continue
+      for (name in names) {
+        job.ensureActive()
+        if (++examined > 50_000) return SearchResult(found, truncated = true)
+        if (!hidden && name.startsWith('.')) continue
+        val child = File(dir, name)
+        val stat = try {
+          Os.lstat(child.path)
+        } catch (_: ErrnoException) {
+          continue
+        }
+        val directory = OsConstants.S_ISDIR(stat.st_mode)
+        if (directory) {
+          if (!seen.add(stat.st_dev to stat.st_ino)) continue
+          pending.addLast(child)
+        } else if (!OsConstants.S_ISREG(stat.st_mode)) continue
+        if (!name.contains(needle, ignoreCase = true)) continue
+        if (found.size == 1_000) return SearchResult(found, truncated = true)
+        found.add(FileEntry(name, child.path, directory, if (directory) 0L else stat.st_size, stat.st_mtime * 1000L))
+      }
+    }
+    return SearchResult(found)
   }
 
   /** (name, absolutePath) for each folder between the storage root and [path], inclusive. */

@@ -355,8 +355,12 @@ object FileOperations {
     var added = 0
     try {
       ZipOutputStream(BufferedOutputStream(FileOutputStream(target))).use { zip ->
+        val names = mutableSetOf<String>()
         for (entry in entries) {
-          addToZip(zip, entry, entry.name)
+          var name = entry.name
+          var index = 1
+          while (!names.add(name.lowercase())) name = numberedName(entry.name, entry.isDirectory, index++)
+          addToZip(zip, entry, name)
           added++
         }
       }
