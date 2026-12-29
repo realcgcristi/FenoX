@@ -257,4 +257,6 @@
     <string name="select_item">Selectează</string>
     <string name="selection_hint">Ține apăsat pe un fișier sau dosar pentru a-l selecta</string>
     <string name="source_folder">Din %1$s</string>
+    <string name="grid_view">Vizualizare grilă</string>
+    <string name="list_view">Vizualizare listă</string>
 </resources>

@@ -263,4 +263,6 @@
     <string name="select_item">Выбрать</string>
     <string name="selection_hint">Нажмите и удерживайте файл или папку, чтобы выбрать</string>
     <string name="source_folder">Из %1$s</string>
+    <string name="grid_view">Сетка</string>
+    <string name="list_view">Список</string>
 </resources>

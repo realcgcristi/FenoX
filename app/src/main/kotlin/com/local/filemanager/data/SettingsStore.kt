@@ -28,6 +28,14 @@ class SettingsStore private constructor(context: Context) {
   private val prefs = context.applicationContext
     .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
+  private val _grid = MutableStateFlow(prefs.getBoolean("browser_grid", false))
+  val grid = _grid.asStateFlow()
+
+  fun toggleGrid() {
+    _grid.value = !_grid.value
+    prefs.edit().putBoolean("browser_grid", _grid.value).apply()
+  }
+
   private val _hidden = MutableStateFlow(prefs.getBoolean("show_hidden", false))
   val hidden = _hidden.asStateFlow()
 

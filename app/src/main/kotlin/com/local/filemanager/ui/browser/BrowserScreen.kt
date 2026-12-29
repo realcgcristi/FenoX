@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,8 +23,10 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -31,6 +34,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.List
+import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.NoteAdd
@@ -77,6 +82,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -167,6 +173,8 @@ fun BrowserScreen(
   viewModel: BrowserViewModel,
   onPreview: (String) -> Unit,
   onEdit: (String) -> Unit,
+  grid: Boolean,
+  onToggleGrid: () -> Unit,
   hidden: Boolean,
   onToggleHidden: () -> Unit,
   onBack: () -> Unit,
@@ -276,6 +284,8 @@ fun BrowserScreen(
     },
     onCreate = viewModel::create,
     onSelectAll = viewModel::selectAll,
+    grid = grid,
+    onToggleGrid = onToggleGrid,
     hidden = hidden,
     onToggleHidden = onToggleHidden,
     onSelectEntry = { viewModel.selectEntry(it) },
@@ -394,6 +404,8 @@ internal fun BrowserContent(
   clipboard: FileClipboardState = FileClipboardState(),
   onBack: () -> Unit = onNavigateHome,
   onOpenFile: (FileEntry) -> Unit = {},
+  grid: Boolean = false,
+  onToggleGrid: () -> Unit = {},
   hidden: Boolean = false,
   onToggleHidden: () -> Unit = {},
   onEdit: (String) -> Unit = {},
@@ -694,6 +706,8 @@ internal fun BrowserContent(
         state = state,
         onNavigateHome = onNavigateHome,
         onSegmentClick = onOpenPath,
+        grid = grid,
+        onToggleGrid = onToggleGrid,
       )
       if (state.busy) {
         LinearProgressIndicator(
@@ -730,10 +744,15 @@ internal fun BrowserContent(
             TextButton(onClick = { onCreate(true) }, enabled = !state.busy) { Text(stringResource(R.string.new_folder)) }
           }
         }
-        else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
+        else -> LazyVerticalGrid(
+          columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
+          modifier = Modifier.fillMaxSize(),
+          contentPadding = PaddingValues(horizontal = if (grid) 12.dp else 0.dp, vertical = 10.dp),
+        ) {
           items(state.entries, key = { it.path }) { entry ->
             FileRow(
               entry = entry,
+              grid = grid,
               sizes = sizes,
               selectionMode = selectionMode,
               selected = entry.path in state.selectedPaths,
@@ -752,14 +771,9 @@ internal fun BrowserContent(
                 }
               },
             )
-            HorizontalDivider(
-              color = FmDivider,
-              thickness = 1.dp,
-              modifier = Modifier.padding(start = 70.dp),
-            )
           }
           if (!selectionMode && !clipboard.isActive) {
-            item {
+            item(span = { GridItemSpan(maxLineSpan) }) {
               Text(
                 stringResource(R.string.selection_hint),
                 Modifier.padding(20.dp),
@@ -1206,40 +1220,47 @@ private fun BreadcrumbBar(
   state: BrowserUiState,
   onNavigateHome: () -> Unit,
   onSegmentClick: (String) -> Unit,
+  grid: Boolean,
+  onToggleGrid: () -> Unit,
 ) {
   val scroll = rememberScrollState()
   LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
   Row(
-    modifier = Modifier.fillMaxWidth().background(FmAppBar).horizontalScroll(scroll).padding(horizontal = 8.dp),
+    modifier = Modifier.fillMaxWidth().background(FmAppBar).padding(start = 8.dp, end = 8.dp, bottom = 12.dp, top = 4.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     IconButton(onClick = onNavigateHome, modifier = Modifier.label(R.string.home)) {
       HomeBreadcrumbIcon()
     }
-    if (state.isRoot) {
-      Text(
-        pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
-        Modifier.padding(start = 4.dp),
-        style = MaterialTheme.typography.labelLarge,
-        color = FmTextSecondary,
-      )
-      return@Row
-    }
-    val root = Environment.getExternalStorageDirectory().absolutePath
-    val segments = listOf(BrowserSegment(stringResource(R.string.internal_storage), root)) + state.segments
-    segments.forEachIndexed { index, segment ->
-      val current = index == segments.lastIndex
-      ChevronRightGlyph(tint = FmTextSecondary)
-      Surface(
-        modifier = Modifier.padding(horizontal = 4.dp),
-        enabled = !current,
-        onClick = { onSegmentClick(segment.path) },
-        shape = RoundedCornerShape(24.dp),
-        color = if (current) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
-        contentColor = FmTextPrimary,
-      ) {
-        Text(segment.name, Modifier.padding(horizontal = 12.dp, vertical = 14.dp), style = MaterialTheme.typography.labelLarge)
+    Row(Modifier.weight(1f).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) path@{
+      if (state.isRoot) {
+        Text(
+          pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
+          Modifier.padding(start = 4.dp),
+          style = MaterialTheme.typography.labelLarge,
+          color = FmTextSecondary,
+        )
+        return@path
       }
+      val root = Environment.getExternalStorageDirectory().absolutePath
+      val segments = listOf(BrowserSegment(stringResource(R.string.internal_storage), root)) + state.segments
+      segments.forEachIndexed { index, segment ->
+        val current = index == segments.lastIndex
+        ChevronRightGlyph(tint = FmTextSecondary)
+        Surface(
+          modifier = Modifier.padding(horizontal = 4.dp),
+          enabled = !current,
+          onClick = { onSegmentClick(segment.path) },
+          shape = RoundedCornerShape(24.dp),
+          color = if (current) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+          contentColor = FmTextPrimary,
+        ) {
+          Text(segment.name, Modifier.padding(horizontal = 12.dp, vertical = 14.dp), style = MaterialTheme.typography.labelLarge)
+        }
+      }
+    }
+    IconButton(onClick = onToggleGrid, modifier = Modifier.label(if (grid) R.string.list_view else R.string.grid_view)) {
+      Icon(if (grid) Icons.AutoMirrored.Rounded.List else Icons.Rounded.GridView, null, tint = FmAppBarContent)
     }
   }
 }
@@ -1248,6 +1269,7 @@ private fun BreadcrumbBar(
 @Composable
 private fun FileRow(
   entry: FileEntry,
+  grid: Boolean,
   sizes: Boolean,
   selected: Boolean,
   selectionMode: Boolean,
@@ -1256,67 +1278,84 @@ private fun FileRow(
 ) {
   val haptics = LocalHapticFeedback.current
   val highlight = MaterialTheme.colorScheme.secondaryContainer
-  Row(
-    modifier = Modifier
-      .fillMaxWidth()
-      .background(if (selected) highlight else FmCardBg)
-      .semantics { if (selectionMode) this.selected = selected }
-      .combinedClickable(
-        onLongClickLabel = stringResource(R.string.select_item),
-        onClick = onClick,
-        onLongClick = {
-          haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-          onLongClick()
-        },
-      )
-      .padding(horizontal = 16.dp, vertical = 10.dp),
-    verticalAlignment = Alignment.CenterVertically,
-  ) {
+  val surface = if (grid) Modifier.padding(4.dp).clip(RoundedCornerShape(20.dp)) else Modifier
+  val target = surface.fillMaxWidth()
+    .background(if (selected) highlight else FmCardBg)
+    .semantics { if (selectionMode) this.selected = selected }
+    .combinedClickable(
+      onLongClickLabel = stringResource(R.string.select_item),
+      onClick = onClick,
+      onLongClick = {
+        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        onLongClick()
+      },
+    )
+  val detail = if (entry.isDirectory) {
+    val count = pluralStringResource(R.plurals.items_count, entry.itemCount, entry.itemCount)
+    if (sizes) {
+      val size by produceState<Long?>(null, entry) {
+        value = withContext(Dispatchers.IO) {
+          FileOperations.properties(listOf(entry.path)).firstOrNull()?.sizeBytes
+        }
+      }
+      "$count · " + (size?.let(::formatSize) ?: stringResource(R.string.loading))
+    } else count
+  } else formatSize(entry.sizeBytes)
+
+  @Composable
+  fun visual() {
     if (entry.isDirectory) {
-      FolderRowIcon(badge = badgeFor(entry.name))
+      FolderRowIcon(Modifier.size(if (grid) 60.dp else 40.dp), badgeFor(entry.name))
     } else {
-      FileRowIcon(kind = fileKindFor(entry.name))
+      FileRowIcon(Modifier.size(if (grid) 60.dp else 40.dp), fileKindFor(entry.name))
     }
-    Spacer(Modifier.width(10.dp))
-    Column(modifier = Modifier.weight(1f)) {
+  }
+
+  @Composable
+  fun caption(modifier: Modifier) {
+    Column(modifier, horizontalAlignment = if (grid) Alignment.CenterHorizontally else Alignment.Start) {
       Text(
-        text = entry.name,
-        style = MaterialTheme.typography.titleMedium,
+        entry.name,
+        style = if (grid) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleMedium,
         color = FmTextPrimary,
         maxLines = 1,
         overflow = TextOverflow.MiddleEllipsis,
       )
-      Spacer(Modifier.height(1.dp))
       Text(
-        text = if (entry.isDirectory) {
-          val count = pluralStringResource(R.plurals.items_count, entry.itemCount, entry.itemCount)
-          if (sizes) {
-            val size by produceState<Long?>(null, entry) {
-              value = withContext(Dispatchers.IO) {
-                FileOperations.properties(listOf(entry.path)).firstOrNull()?.sizeBytes
-              }
-            }
-            "$count · " + (size?.let(::formatSize) ?: stringResource(R.string.loading))
-          } else {
-            count
-          }
-        } else {
-          formatSize(entry.sizeBytes)
-        },
-        style = MaterialTheme.typography.bodySmall,
-        color = FmTextSecondary,
-      )
-    }
-    Spacer(Modifier.width(8.dp))
-    if (selectionMode) {
-      SelectionCheckGlyph(selected = selected)
-    } else {
-      Text(
-        text = formatDate(entry.lastModified),
+        detail,
         style = MaterialTheme.typography.bodySmall,
         color = FmTextSecondary,
         maxLines = 1,
+        overflow = TextOverflow.MiddleEllipsis,
       )
+    }
+  }
+
+  if (grid) {
+    Column(target.padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+      Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
+        visual()
+        if (selectionMode) {
+          SelectionCheckGlyph(selected, Modifier.align(Alignment.TopEnd).size(28.dp)
+            .background(FmCardBg, RoundedCornerShape(50)).padding(3.dp))
+        }
+      }
+      caption(Modifier.fillMaxWidth().padding(vertical = 6.dp))
+    }
+  } else {
+    Column {
+      Row(target.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        visual()
+        Spacer(Modifier.width(12.dp))
+        caption(Modifier.weight(1f))
+        Spacer(Modifier.width(8.dp))
+        if (selectionMode) {
+          SelectionCheckGlyph(selected = selected)
+        } else {
+          Text(formatDate(entry.lastModified), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
+        }
+      }
+      HorizontalDivider(Modifier.padding(start = 68.dp), color = FmDivider)
     }
   }
 }

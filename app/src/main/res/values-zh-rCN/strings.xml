@@ -245,4 +245,6 @@
     <string name="select_item">选择</string>
     <string name="selection_hint">长按文件或文件夹即可选择</string>
     <string name="source_folder">来自 %1$s</string>
+    <string name="grid_view">网格视图</string>
+    <string name="list_view">列表视图</string>
 </resources>

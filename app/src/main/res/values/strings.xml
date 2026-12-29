@@ -255,4 +255,6 @@
     <string name="select_item">Select</string>
     <string name="selection_hint">Touch and hold a file or folder to select it</string>
     <string name="source_folder">From %1$s</string>
+    <string name="grid_view">Grid view</string>
+    <string name="list_view">List view</string>
 </resources>
