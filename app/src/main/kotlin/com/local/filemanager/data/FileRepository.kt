@@ -16,6 +16,7 @@ import android.system.OsConstants
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.File
+import java.io.FileNotFoundException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -115,8 +116,8 @@ class FileRepository(private val context: Context) {
   suspend fun listDirectory(dirPath: String, hidden: Boolean = false): List<FileEntry> {
     val job = currentCoroutineContext()
     val dir = File(dirPath)
-    if (!dir.exists() || !dir.isDirectory) return emptyList()
-    val children = dir.listFiles() ?: return emptyList()
+    if (!dir.exists() || !dir.isDirectory) throw FileNotFoundException()
+    val children = dir.listFiles() ?: throw SecurityException()
     return children
       .asSequence()
       .filter { (hidden || !it.name.startsWith(".")) && (dir != root || !Trash.reserved(it.path)) }
@@ -152,7 +153,11 @@ class FileRepository(private val context: Context) {
     while (pending.isNotEmpty()) {
       job.ensureActive()
       val dir = pending.removeFirst()
-      val names = dir.list() ?: continue
+      val names = dir.list()
+      if (names == null) {
+        if (dir == folder) throw SecurityException()
+        continue
+      }
       for (name in names) {
         job.ensureActive()
         if (++examined > 50_000) return SearchResult(found, truncated = true)

@@ -275,4 +275,7 @@
     <string name="theme_system">Система</string>
     <string name="interface_style">Стиль интерфейса</string>
     <string name="reduce_transparency">Уменьшить прозрачность</string>
+    <string name="folder_missing">Папка перемещена или удалена. Вернитесь и выберите другую папку.</string>
+    <string name="folder_unreadable">Не удалось прочитать папку. Проверьте доступ или выберите другую папку.</string>
+    <string name="folder_retry">Повторить</string>
 </resources>

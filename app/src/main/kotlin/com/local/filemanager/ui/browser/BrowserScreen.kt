@@ -457,6 +457,7 @@ internal fun BrowserContent(
   val keyboard = LocalSoftwareKeyboardController.current
   val deep = state.recursive && state.query.isNotBlank()
   val selectionMode = state.selectedPaths.isNotEmpty()
+  val writable = !state.busy && !state.loading && state.hasAccess && state.error == null
   val selectedEntries = if (selectionMode) state.selectedEntries else emptyList()
 
   BackHandler(enabled = selectionMode) { onClearSelection() }
@@ -605,7 +606,7 @@ internal fun BrowserContent(
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.new_folder)) },
                     leadingIcon = { Icon(Icons.Rounded.CreateNewFolder, null) },
-                    enabled = !state.busy && state.hasAccess,
+                    enabled = writable,
                     onClick = {
                       moreExpanded = false
                       onCreate(true)
@@ -614,7 +615,7 @@ internal fun BrowserContent(
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.new_file)) },
                     leadingIcon = { Icon(Icons.Rounded.NoteAdd, null) },
-                    enabled = !state.busy && state.hasAccess,
+                    enabled = writable,
                     onClick = {
                       moreExpanded = false
                       onCreate(false)
@@ -725,7 +726,7 @@ internal fun BrowserContent(
               overflow = TextOverflow.MiddleEllipsis,
             )
           }
-          Button(onClick = onPasteHere, enabled = !state.busy) {
+          Button(onClick = onPasteHere, enabled = writable) {
             PasteGlyph(Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(if (clipboard.mode == ClipboardMode.Cut) R.string.move_here else R.string.copy_here))
@@ -786,7 +787,15 @@ internal fun BrowserContent(
         state.loading && state.entries.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
           CircularProgressIndicator()
         }
-        state.error != null -> CenteredMessage(stringResource(R.string.error_listing, state.error))
+        state.error != null -> Column(
+          Modifier.fillMaxSize().padding(24.dp),
+          horizontalAlignment = Alignment.CenterHorizontally,
+          verticalArrangement = Arrangement.Center,
+        ) {
+          Text(stringResource(if (state.error == FolderError.Missing) R.string.folder_missing else R.string.folder_unreadable))
+          Button(onClick = onRefresh, modifier = Modifier.padding(top = 16.dp)) { Text(stringResource(R.string.folder_retry)) }
+          TextButton(onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
+        }
         state.entries.isEmpty() -> Column(
           Modifier.fillMaxSize().padding(24.dp),
           horizontalAlignment = Alignment.CenterHorizontally,
@@ -1307,18 +1316,6 @@ private fun RenameDialog(
       }
     },
   )
-}
-
-@Composable
-private fun CenteredMessage(text: String) {
-  Box(
-    modifier = Modifier
-      .fillMaxSize()
-      .padding(24.dp),
-    contentAlignment = Alignment.Center,
-  ) {
-    Text(text = text, fontSize = 15.sp, color = FmTextSecondary)
-  }
 }
 
 @Composable

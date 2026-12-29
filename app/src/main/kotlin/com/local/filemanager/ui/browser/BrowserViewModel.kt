@@ -31,10 +31,13 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.FileNotFoundException
 
 enum class SortOption { NameAsc, NameDesc, DateNewest, DateOldest, SizeLargest, SizeSmallest, CountMost, CountLeast }
 
 data class BrowserSegment(val name: String, val path: String)
+
+enum class FolderError { Missing, Unreadable }
 
 enum class RenameError { InvalidName, AlreadyExists, Failed }
 
@@ -84,7 +87,7 @@ data class BrowserUiState(
   val entries: List<FileEntry> = emptyList(),
   val storage: StorageInfo = StorageInfo(0L, 0L, 0L),
   val loading: Boolean = true,
-  val error: String? = null,
+  val error: FolderError? = null,
   val query: String = "",
   val recursive: Boolean = false,
   val searching: Boolean = false,
@@ -226,6 +229,7 @@ class BrowserViewModel(
   /** Pastes the clipboard into the folder currently shown by this screen. */
   fun pasteHere() {
     val state = _uiState.value
+    if (!repository.hasStorageAccess() || state.error != null) return refresh()
     if (state.busy) {
       send(BrowserEvent.Busy)
       return
@@ -577,7 +581,7 @@ class BrowserViewModel(
             renameDialog = null,
             deleteDialog = null,
             propertiesDialog = null,
-            error = error.message ?: error.javaClass.simpleName,
+            error = if (error is FileNotFoundException) FolderError.Missing else FolderError.Unreadable,
           )
         }
       }

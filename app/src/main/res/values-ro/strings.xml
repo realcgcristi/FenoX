@@ -269,4 +269,7 @@
     <string name="theme_system">Sistem</string>
     <string name="interface_style">Stilul interfeței</string>
     <string name="reduce_transparency">Redu transparența</string>
+    <string name="folder_missing">Acest dosar a fost mutat sau șters. Revino pentru a alege alt dosar.</string>
+    <string name="folder_unreadable">Nu se poate citi acest dosar. Verifică accesul sau alege alt dosar.</string>
+    <string name="folder_retry">Încearcă din nou</string>
 </resources>
