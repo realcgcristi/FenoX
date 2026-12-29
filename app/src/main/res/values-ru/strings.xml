@@ -287,4 +287,5 @@
     <string name="paste_cannot_move">Не удалось переместить объект. Попробуйте скопировать его.</string>
     <string name="included_in">Входит в %1$s</string>
     <string name="folder_contents">Выбранные папки включают всё содержимое, в том числе файлы вне этого списка.</string>
+    <string name="reset_layout">Сбросить вид папки</string>
 </resources>

@@ -128,14 +128,11 @@ fun MainNavigation(settingsStore: SettingsStore) {
             entry<Browser> { key ->
               val vm: BrowserViewModel =
                 viewModel(key = "browser-${key.path ?: "root"}") {
-                  BrowserViewModel(FileRepository(appContext), key.path, settingsStore.hidden)
+                  BrowserViewModel(FileRepository(appContext), key.path, settingsStore)
                 }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               val hidden by settingsStore.hidden.collectAsStateWithLifecycle()
-              val grid by settingsStore.grid.collectAsStateWithLifecycle()
               BrowserScreen(
-                grid = grid,
-                onToggleGrid = settingsStore::toggleGrid,
                 hidden = hidden,
                 onEdit = { backStack.add(TextFile(it)) },
                 onPreview = { backStack.add(PreviewFile(it)) },

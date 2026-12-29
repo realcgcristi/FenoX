@@ -269,4 +269,5 @@
     <string name="paste_cannot_move">无法移动此项目，请尝试复制。</string>
     <string name="included_in">包含在 %1$s 中</string>
     <string name="folder_contents">所选文件夹包含其中的所有内容，包括此列表以外的文件。</string>
+    <string name="reset_layout">重置文件夹视图</string>
 </resources>

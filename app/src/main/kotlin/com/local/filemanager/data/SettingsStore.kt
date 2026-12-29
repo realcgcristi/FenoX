@@ -47,12 +47,17 @@ class SettingsStore private constructor(context: Context) {
     get() = prefs.getBoolean("syntax_colors", true)
     set(value) { prefs.edit().putBoolean("syntax_colors", value).apply() }
 
-  private val _grid = MutableStateFlow(prefs.getBoolean("browser_grid", false))
-  val grid = _grid.asStateFlow()
+  val defaultGrid get() = prefs.getBoolean("browser_grid", false)
 
-  fun toggleGrid() {
-    _grid.value = !_grid.value
-    prefs.edit().putBoolean("browser_grid", _grid.value).apply()
+  fun grid(path: String) = prefs.getBoolean("grid:$path", defaultGrid)
+
+  fun order(path: String) = prefs.getString("order:$path", null)
+
+  fun layout(path: String, grid: Boolean, order: String?) {
+    val editor = prefs.edit()
+    if (grid == defaultGrid) editor.remove("grid:$path")
+    else editor.putBoolean("grid:$path", grid)
+    editor.putString("order:$path", order).apply()
   }
 
   private val _hidden = MutableStateFlow(prefs.getBoolean("show_hidden", false))

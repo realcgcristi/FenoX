@@ -1,5 +1,8 @@
 package com.local.filemanager.ui.browser
 
+import android.icu.text.Collator
+import android.icu.text.RuleBasedCollator
+import android.os.Environment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.local.filemanager.data.ClipboardMode
@@ -16,6 +19,7 @@ import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.RenameResult
 import com.local.filemanager.data.SearchResult
 import com.local.filemanager.data.StorageInfo
+import com.local.filemanager.data.SettingsStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -95,6 +99,7 @@ data class BrowserUiState(
   val searching: Boolean = false,
   val truncated: Boolean = false,
   val sort: SortOption = SortOption.NameAsc,
+  val grid: Boolean = false,
   val hasAccess: Boolean = true,
   /** Paths of the rows currently selected in multi-select mode. */
   val selectedPaths: Set<String> = emptySet(),
@@ -128,19 +133,31 @@ private fun String.ancestor(paths: Set<String>): String? {
 class BrowserViewModel(
   private val repository: FileRepository,
   startPath: String?,
-  private val hidden: StateFlow<Boolean>,
+  private val settings: SettingsStore,
 ) : ViewModel() {
 
+  private val hidden = settings.hidden
   private val rootPath: String = repository.root.absolutePath
   private val currentPath = startPath?.let { File(it).normalize() }
     ?.takeIf { it.startsWith(repository.root) && !Trash.reserved(it.path) }?.absolutePath ?: rootPath
 
+  private val defaultSort = if (currentPath == File(rootPath, Environment.DIRECTORY_DOWNLOADS).path) {
+    SortOption.DateNewest
+  } else SortOption.NameAsc
+  private val names = Collator.getInstance().apply {
+    strength = Collator.SECONDARY
+    (this as? RuleBasedCollator)?.setNumericCollation(true)
+    freeze()
+  }
+  private val savedSort = settings.order(currentPath)
   private var rawEntries: List<FileEntry>? = null
   private var lookup: Job? = null
 
   private val _uiState = MutableStateFlow(
     BrowserUiState(
       path = currentPath,
+      grid = settings.grid(currentPath),
+      sort = SortOption.entries.firstOrNull { it.name == savedSort } ?: defaultSort,
       isRoot = currentPath == rootPath,
       folderName = File(currentPath).name,
       segments = repository.relativeSegments(currentPath).map { BrowserSegment(it.first, it.second) },
@@ -165,9 +182,25 @@ class BrowserViewModel(
     if (enabled != _uiState.value.recursive) browse(_uiState.value.query, enabled)
   }
 
+  fun toggleGrid() {
+    val state = _uiState.value
+    settings.layout(currentPath, !state.grid, state.sort.takeUnless { it == defaultSort }?.name)
+    _uiState.update { it.copy(grid = !state.grid) }
+  }
+
+  fun reset() {
+    if (_uiState.value.grid != settings.defaultGrid) toggleGrid()
+    setSort(defaultSort)
+  }
+
   fun setSort(sort: SortOption) {
+    if (sort == _uiState.value.sort) return
+    settings.layout(currentPath, _uiState.value.grid, sort.takeUnless { it == defaultSort }?.name)
+    val previous = rawEntries
+    rawEntries = previous?.let { sorted(it, sort) }
     _uiState.update { state ->
-      state.copy(sort = sort, entries = sortAndFilter(state.entries, "", sort))
+      val rows = if (state.entries === previous) rawEntries.orEmpty() else sorted(state.entries, sort)
+      state.copy(sort = sort, entries = rows)
     }
   }
 
@@ -536,7 +569,7 @@ class BrowserViewModel(
         hasAccess = access,
         error = null,
         entries = when {
-          cache != null -> sortAndFilter(cache, query, state.sort)
+          cache != null -> filter(cache, query)
           reset -> emptyList()
           else -> state.entries
         },
@@ -551,17 +584,20 @@ class BrowserViewModel(
     lookup = viewModelScope.launch {
       if (!refresh) delay(if (deep) 240L else 100L)
       try {
+        val order = _uiState.value.sort
         val (result, storage) = withContext(Dispatchers.IO) {
           val result = if (deep) {
             repository.search(currentPath, query, showHidden)
           } else {
             SearchResult(repository.listDirectory(currentPath, showHidden))
           }
-          result to repository.storageInfo()
+          result.copy(entries = sorted(result.entries, order)) to repository.storageInfo()
         }
-        if (!deep) rawEntries = result.entries
+        val current = _uiState.value.sort
+        val rows = if (current == order) result.entries else sorted(result.entries, current)
+        if (!deep) rawEntries = rows
         _uiState.update { state ->
-          val entries = sortAndFilter(result.entries, if (deep) "" else query, state.sort)
+          val entries = if (deep) rows else filter(rows, query)
           val selected = entries.mapNotNullTo(mutableSetOf()) { it.path.takeIf(state.selectedPaths::contains) }
           val unchanged = selected == state.selectedPaths
           state.copy(
@@ -601,14 +637,20 @@ class BrowserViewModel(
     _events.trySend(event)
   }
 
-  private fun sortAndFilter(entries: List<FileEntry>, query: String, sort: SortOption): List<FileEntry> {
+  private fun filter(entries: List<FileEntry>, query: String): List<FileEntry> {
     val needle = query.trim()
-    val filtered = if (needle.isEmpty()) {
+    return if (needle.isEmpty()) {
       entries
     } else {
       entries.filter { it.name.contains(needle, ignoreCase = true) }
     }
-    val byName = Comparator<FileEntry> { a, b -> a.name.compareTo(b.name, ignoreCase = true) }
+  }
+
+  private fun sorted(entries: List<FileEntry>, sort: SortOption): List<FileEntry> {
+    val byName = Comparator<FileEntry> { a, b ->
+      val order = names.compare(a.name, b.name)
+      if (order != 0) order else a.path.compareTo(b.path)
+    }
     val comparator: Comparator<FileEntry> = when (sort) {
       SortOption.NameAsc -> byName
       SortOption.NameDesc -> byName.reversed()
@@ -618,9 +660,10 @@ class BrowserViewModel(
       SortOption.SizeSmallest -> compareBy { it.sizeBytes }
       SortOption.CountMost, SortOption.CountLeast -> byName
     }
-    return filtered.sortedWith { a, b ->
+    val stable = comparator.then(byName)
+    return entries.sortedWith { a, b ->
       val folderOrder = (if (a.isDirectory) 0 else 1) - (if (b.isDirectory) 0 else 1)
-      if (folderOrder != 0) folderOrder else comparator.compare(a, b)
+      if (folderOrder != 0) folderOrder else stable.compare(a, b)
     }
   }
 }

@@ -281,4 +281,5 @@
     <string name="paste_cannot_move">Nu s-a putut muta acest element. Încearcă să-l copiezi.</string>
     <string name="included_in">Inclus în %1$s</string>
     <string name="folder_contents">Dosarele selectate includ tot conținutul lor, chiar și fișierele care nu apar aici.</string>
+    <string name="reset_layout">Resetează vizualizarea dosarului</string>
 </resources>

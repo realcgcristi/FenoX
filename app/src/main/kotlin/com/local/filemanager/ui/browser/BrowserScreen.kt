@@ -195,8 +195,6 @@ fun BrowserScreen(
   viewModel: BrowserViewModel,
   onPreview: (String) -> Unit,
   onEdit: (String) -> Unit,
-  grid: Boolean,
-  onToggleGrid: () -> Unit,
   hidden: Boolean,
   onToggleHidden: () -> Unit,
   onBack: () -> Unit,
@@ -293,7 +291,8 @@ fun BrowserScreen(
       onRefresh = { viewModel.refresh() },
       onQueryChange = { viewModel.setQuery(it) },
       onRecursive = viewModel::recursive,
-      onSortChange = { viewModel.setSort(it) },
+      onSortChange = viewModel::setSort,
+      onReset = viewModel::reset,
       onOpenFile = { entry ->
         when (fileKindFor(entry.name)) {
           FileKind.Video -> scope.launch {
@@ -322,8 +321,8 @@ fun BrowserScreen(
       },
       onCreate = viewModel::create,
       onSelectAll = viewModel::selectAll,
-      grid = grid,
-      onToggleGrid = onToggleGrid,
+      grid = state.grid,
+      onToggleGrid = viewModel::toggleGrid,
       hidden = hidden,
       onToggleHidden = onToggleHidden,
       onSelectEntry = { viewModel.selectEntry(it) },
@@ -429,6 +428,7 @@ internal fun BrowserContent(
   onRefresh: () -> Unit,
   onQueryChange: (String) -> Unit,
   onSortChange: (SortOption) -> Unit,
+  onReset: () -> Unit = {},
   clipboard: FileClipboardState = FileClipboardState(),
   onBack: () -> Unit = onNavigateHome,
   onOpenFile: (FileEntry) -> Unit = {},
@@ -615,6 +615,14 @@ internal fun BrowserContent(
                         },
                       )
                     }
+                  HorizontalDivider()
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.reset_layout)) },
+                    onClick = {
+                      sortExpanded = false
+                      onReset()
+                    },
+                  )
                 }
               }
               Box {
