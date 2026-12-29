@@ -5,6 +5,7 @@ import android.content.ContentResolver
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.OpenableColumns
@@ -64,6 +65,7 @@ import com.local.filemanager.R
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
+import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.fileKindFor
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -78,6 +80,8 @@ private data class Item(
   val size: Long? = null,
   val grant: Uri? = null,
   val provider: String? = null,
+  val modified: Long = 0L,
+  val thumbnail: Boolean = false,
 ) {
   val folder get() = type == Document.MIME_TYPE_DIR
 }
@@ -108,13 +112,22 @@ private fun ContentResolver.page(folder: Uri?, packages: PackageManager): Page {
       DocumentsContract.getTreeDocumentId(it.uri) == DocumentsContract.getTreeDocumentId(folder)
   }
   val children = DocumentsContract.buildChildDocumentsUriUsingTree(folder, DocumentsContract.getDocumentId(folder))
-  val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE, Document.COLUMN_SIZE)
+  val projection = arrayOf(
+    Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE,
+    Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED, Document.COLUMN_FLAGS,
+  )
   return checkNotNull(query(children, projection, null, null, null)).use { cursor ->
     check(!cursor.extras.containsKey(DocumentsContract.EXTRA_ERROR))
     val items = buildList {
       while (cursor.moveToNext()) {
         val uri = DocumentsContract.buildDocumentUriUsingTree(folder, cursor.getString(0))
-        add(Item(uri, cursor.getString(1), cursor.getString(2), if (cursor.isNull(3)) null else cursor.getLong(3)))
+        add(Item(
+          uri, cursor.getString(1), cursor.getString(2),
+          size = if (cursor.isNull(3)) null else cursor.getLong(3),
+          modified = cursor.getLong(4),
+          thumbnail = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            cursor.getInt(5) and Document.FLAG_SUPPORTS_THUMBNAIL != 0,
+        ))
       }
     }
     val sorted = items.sortedWith(compareByDescending<Item> { it.folder }.thenBy { it.name.lowercase() })
@@ -300,7 +313,11 @@ fun Providers(onBack: () -> Unit) {
               Modifier.fillMaxWidth().heightIn(min = 68.dp).padding(start = 14.dp, end = 6.dp),
               verticalAlignment = Alignment.CenterVertically,
             ) {
-              if (item.folder) FolderRowIcon() else FileRowIcon(kind = fileKindFor(item.name))
+              when {
+                item.folder -> FolderRowIcon()
+                item.thumbnail -> Thumbnail(item.uri, item.name, item.type, item.modified, item.size, providerOnly = true)
+                else -> FileRowIcon(kind = fileKindFor(item.name))
+              }
               Column(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 10.dp)) {
                 Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val details = item.provider ?: item.size?.let(::formatSize)

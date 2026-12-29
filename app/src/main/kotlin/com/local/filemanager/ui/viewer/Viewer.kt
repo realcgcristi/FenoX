@@ -1,11 +1,7 @@
 package com.local.filemanager.ui.viewer
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.ImageDecoder
-import android.graphics.Matrix
 import android.graphics.pdf.PdfRenderer
-import android.media.ExifInterface
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.compose.foundation.Image
@@ -71,9 +67,9 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.FileSharing
+import com.local.filemanager.data.ThumbnailLoader
 import java.io.File
 import kotlin.math.roundToInt
-import kotlin.math.sqrt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -87,58 +83,12 @@ fun viewable(name: String): Boolean = when (name.substringAfterLast('.', "").low
   else -> false
 }
 
-private fun scale(width: Int, height: Int, edge: Int): Float {
-  require(width > 0 && height > 0)
-  return minOf(edge.toFloat() / maxOf(width, height), sqrt(4_000_000f / width / height))
-}
-
-private fun image(file: File, edge: Int): Bitmap {
-  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-    return ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
-      val size = info.size
-      val ratio = scale(size.width, size.height, edge)
-      if (ratio < 1f) {
-        decoder.setTargetSize(
-          (size.width * ratio).roundToInt().coerceAtLeast(1),
-          (size.height * ratio).roundToInt().coerceAtLeast(1),
-        )
-      }
-    }
-  }
-  val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-  BitmapFactory.decodeFile(file.path, options)
-  val ratio = scale(options.outWidth, options.outHeight, edge)
-  options.inJustDecodeBounds = false
-  options.inSampleSize = 1
-  while (ratio * options.inSampleSize < 1f) options.inSampleSize *= 2
-  val bitmap = checkNotNull(BitmapFactory.decodeFile(file.path, options))
-  val orientation = runCatching { ExifInterface(file.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1) }.getOrNull()
-  val matrix = Matrix()
-  when (orientation) {
-    ExifInterface.ORIENTATION_ROTATE_90 -> matrix.setRotate(90f)
-    ExifInterface.ORIENTATION_ROTATE_180 -> matrix.setRotate(180f)
-    ExifInterface.ORIENTATION_ROTATE_270 -> matrix.setRotate(270f)
-    ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.setScale(-1f, 1f)
-    ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.setScale(1f, -1f)
-    ExifInterface.ORIENTATION_TRANSPOSE -> {
-      matrix.setRotate(90f)
-      matrix.postScale(-1f, 1f)
-    }
-    ExifInterface.ORIENTATION_TRANSVERSE -> {
-      matrix.setRotate(90f)
-      matrix.postScale(1f, -1f)
-    }
-    else -> return bitmap
-  }
-  return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
-}
-
 private fun render(file: File, index: Int, edge: Int): Pair<ImageBitmap, Int> {
-  if (!file.extension.equals("pdf", true)) return image(file, edge).asImageBitmap() to 0
+  if (!file.extension.equals("pdf", true)) return ThumbnailLoader.image(file, edge).asImageBitmap() to 0
   ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
     PdfRenderer(descriptor).use { document ->
       document.openPage(index).use { page ->
-        val ratio = scale(page.width, page.height, edge)
+        val ratio = ThumbnailLoader.scale(page.width, page.height, edge)
         val width = (page.width * ratio).roundToInt().coerceAtLeast(1)
         val height = (page.height * ratio).roundToInt().coerceAtLeast(1)
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)

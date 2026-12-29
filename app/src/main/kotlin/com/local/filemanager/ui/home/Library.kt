@@ -57,13 +57,19 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.AppsIcon
-import com.local.filemanager.ui.icons.FileRowIcon
-import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.icons.Thumbnail
 import java.text.Collator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private data class Entry(val uri: Uri, val name: String, val detail: String, val mime: String? = null)
+private data class Entry(
+  val uri: Uri,
+  val name: String,
+  val detail: String,
+  val mime: String? = null,
+  val modified: Long = 0L,
+  val bytes: Long = 0L,
+)
 
 @Composable
 fun Library(apps: Boolean, onBack: () -> Unit) {
@@ -116,7 +122,8 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
               shapes = ListItemDefaults.segmentedShapes(index, entries.size),
               colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
               leadingContent = {
-                if (apps) AppIcon(entry.uri.schemeSpecificPart) else FileRowIcon(kind = fileKindFor(entry.name))
+                if (apps) AppIcon(entry.uri.schemeSpecificPart)
+                else Thumbnail(entry.uri, entry.name, entry.mime, entry.modified, entry.bytes)
               },
               supportingContent = { Text(entry.detail, maxLines = 2, overflow = TextOverflow.Ellipsis) },
               onClick = {
@@ -175,8 +182,10 @@ private fun recent(context: Context): List<Entry> {
       while (it.moveToNext()) {
         val uri = MediaStore.Files.getContentUri("external", it.getLong(0))
         val name = it.getString(1) ?: continue
-        val date = DateUtils.formatDateTime(context, it.getLong(3) * 1000, flags)
-        add(Entry(uri, name, "$date · ${formatSize(it.getLong(4))}", it.getString(2)))
+        val modified = it.getLong(3) * 1000
+        val bytes = it.getLong(4)
+        val date = DateUtils.formatDateTime(context, modified, flags)
+        add(Entry(uri, name, "$date · ${formatSize(bytes)}", it.getString(2), modified, bytes))
       }
     }
   }

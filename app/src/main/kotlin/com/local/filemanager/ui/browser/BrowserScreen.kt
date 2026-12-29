@@ -131,7 +131,7 @@ import com.local.filemanager.ui.icons.CopyGlyph
 import com.local.filemanager.ui.icons.CutGlyph
 import com.local.filemanager.ui.icons.DeleteGlyph
 import com.local.filemanager.ui.icons.FileKind
-import com.local.filemanager.ui.icons.FileRowIcon
+import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.FolderBadge
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.HomeBreadcrumbIcon
@@ -1345,7 +1345,7 @@ private fun FileRow(
     if (entry.isDirectory) {
       FolderRowIcon(Modifier.size(if (grid) 60.dp else 40.dp), badgeFor(entry.name))
     } else {
-      FileRowIcon(Modifier.size(if (grid) 60.dp else 40.dp), fileKindFor(entry.name))
+      Thumbnail(entry, if (grid) Modifier.fillMaxSize() else Modifier.size(44.dp))
     }
   }
 
