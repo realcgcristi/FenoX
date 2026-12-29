@@ -32,6 +32,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.NoteAdd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
@@ -381,7 +382,7 @@ internal fun BrowserContent(
   onOpenFile: (FileEntry) -> Unit = {},
   hidden: Boolean = false,
   onToggleHidden: () -> Unit = {},
-  onCreate: () -> Unit = {},
+  onCreate: (Boolean) -> Unit = {},
   onSelectAll: () -> Unit = {},
   onSelectEntry: (String) -> Unit = {},
   onToggleEntry: (String) -> Unit = {},
@@ -544,7 +545,16 @@ internal fun BrowserContent(
                     enabled = !state.busy && state.hasAccess,
                     onClick = {
                       moreExpanded = false
-                      onCreate()
+                      onCreate(true)
+                    },
+                  )
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.new_file)) },
+                    leadingIcon = { Icon(Icons.Rounded.NoteAdd, null) },
+                    enabled = !state.busy && state.hasAccess,
+                    onClick = {
+                      moreExpanded = false
+                      onCreate(false)
                     },
                   )
                   DropdownMenuItem(
@@ -1024,7 +1034,11 @@ private fun RenameDialog(
     shape = MaterialTheme.shapes.extraLarge,
     title = {
       Text(
-        text = stringResource(if (dialog.creating) R.string.new_folder else R.string.rename_title),
+        text = stringResource(when {
+          !dialog.creating -> R.string.rename_title
+          dialog.isDirectory -> R.string.new_folder
+          else -> R.string.new_file
+        }),
         fontSize = 19.sp,
         fontWeight = FontWeight.SemiBold,
       )
@@ -1069,7 +1083,11 @@ private fun RenameDialog(
             text = when (error) {
               RenameError.InvalidName -> stringResource(R.string.rename_error_invalid)
               RenameError.AlreadyExists -> stringResource(R.string.rename_error_exists, value.text.trim())
-              RenameError.Failed -> stringResource(if (dialog.creating) R.string.create_failed else R.string.rename_error_failed)
+              RenameError.Failed -> stringResource(when {
+                !dialog.creating -> R.string.rename_error_failed
+                dialog.isDirectory -> R.string.create_failed
+                else -> R.string.file_failed
+              })
             },
             fontSize = 12.5.sp,
             lineHeight = 16.sp,

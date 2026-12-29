@@ -233,4 +233,6 @@
     <string name="remote_disconnect">断开连接</string>
     <string name="providers_title">云端和网络存储服务</string>
     <string name="folder_sizes">文件夹大小</string>
+    <string name="new_file">新建文件</string>
+    <string name="file_failed">无法创建文件</string>
 </resources>

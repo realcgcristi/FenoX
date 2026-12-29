@@ -251,4 +251,6 @@
     <string name="remote_disconnect">Отключиться</string>
     <string name="providers_title">Облачные и сетевые хранилища</string>
     <string name="folder_sizes">Размеры папок</string>
+    <string name="new_file">Новый файл</string>
+    <string name="file_failed">Не удалось создать файл</string>
 </resources>

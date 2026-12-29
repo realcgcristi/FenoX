@@ -221,9 +221,9 @@ class BrowserViewModel(
 
   // ---- Rename ----
 
-  fun create() {
+  fun create(directory: Boolean) {
     _uiState.update {
-      it.copy(renameDialog = RenameDialogState(currentPath, "", creating = true, input = "", isDirectory = true))
+      it.copy(renameDialog = RenameDialogState(currentPath, "", creating = true, input = "", isDirectory = directory))
     }
   }
 
@@ -279,16 +279,20 @@ class BrowserViewModel(
       _uiState.update { it.copy(busy = true, renameDialog = dialog.copy(busy = true)) }
       viewModelScope.launch {
         val error = withContext(Dispatchers.IO) {
-          val folder = File(source, newName)
+          val target = File(source, newName)
+          val created = runCatching {
+            if (dialog.isDirectory) target.mkdir() else target.createNewFile()
+          }.getOrDefault(false)
           when {
-            runCatching { folder.mkdir() }.getOrDefault(false) -> null
-            folder.exists() -> RenameError.AlreadyExists
+            created -> null
+            target.exists() -> RenameError.AlreadyExists
             else -> RenameError.Failed
           }
         }
         if (error != null) {
           updateRenameError(error)
         } else {
+          if (!dialog.isDirectory) repository.notifyFilesChanged(listOf(File(source, newName).absolutePath))
           _uiState.update { it.copy(busy = false, renameDialog = null) }
           reload(showLoading = false)
         }
