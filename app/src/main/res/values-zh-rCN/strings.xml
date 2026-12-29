@@ -94,7 +94,7 @@
     <string name="rename_label">新名称</string>
     <string name="rename_confirm">确定</string>
     <string name="rename_cancel">取消</string>
-    <string name="rename_error_invalid">请输入有效的名称</string>
+    <string name="rename_error_invalid">请改用不含斜杠、长度小于 256 字节的名称，不能使用 . 或 ..</string>
     <string name="rename_error_exists">已存在名为“%1$s”的项目</string>
     <string name="rename_error_failed">无法重命名此项目</string>
     <string name="renamed_to">已重命名为“%1$s”</string>

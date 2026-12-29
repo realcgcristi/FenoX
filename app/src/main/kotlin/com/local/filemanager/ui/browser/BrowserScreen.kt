@@ -104,6 +104,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.toggleableState
@@ -1383,6 +1384,16 @@ private fun RenameDialog(
         if (!parent.isNullOrEmpty()) {
           Text(parent, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
         }
+        val message = when (dialog.error) {
+          null -> null
+          RenameError.InvalidName -> stringResource(R.string.rename_error_invalid)
+          RenameError.AlreadyExists -> stringResource(R.string.rename_error_exists, value.text.trim())
+          RenameError.Failed -> stringResource(when {
+            !dialog.creating -> R.string.rename_error_failed
+            dialog.isDirectory -> R.string.create_failed
+            else -> R.string.file_failed
+          })
+        }
         OutlinedTextField(
           value = value,
           onValueChange = { updated ->
@@ -1412,21 +1423,13 @@ private fun RenameDialog(
           ),
           modifier = Modifier
             .fillMaxWidth()
-            .focusRequester(focusRequester),
+            .focusRequester(focusRequester)
+            .semantics { if (message != null) error(message) },
         )
-        val error = dialog.error
-        if (error != null) {
+        if (message != null) {
           Spacer(Modifier.height(6.dp))
           Text(
-            text = when (error) {
-              RenameError.InvalidName -> stringResource(R.string.rename_error_invalid)
-              RenameError.AlreadyExists -> stringResource(R.string.rename_error_exists, value.text.trim())
-              RenameError.Failed -> stringResource(when {
-                !dialog.creating -> R.string.rename_error_failed
-                dialog.isDirectory -> R.string.create_failed
-                else -> R.string.file_failed
-              })
-            },
+            text = message,
             fontSize = 12.5.sp,
             lineHeight = 16.sp,
             color = MaterialTheme.colorScheme.error,

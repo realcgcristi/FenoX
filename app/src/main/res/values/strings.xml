@@ -99,7 +99,7 @@
     <string name="rename_label">New name</string>
     <string name="rename_confirm">OK</string>
     <string name="rename_cancel">Cancel</string>
-    <string name="rename_error_invalid">Enter a valid name</string>
+    <string name="rename_error_invalid">Use a different name without slashes. Keep it under 256 bytes and avoid . or ..</string>
     <string name="rename_error_exists">An item named “%1$s” already exists</string>
     <string name="rename_error_failed">Couldn’t rename this item</string>
     <string name="renamed_to">Renamed to “%1$s”</string>

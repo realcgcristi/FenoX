@@ -104,7 +104,7 @@
     <string name="rename_label">Nume nou</string>
     <string name="rename_confirm">OK</string>
     <string name="rename_cancel">Anulează</string>
-    <string name="rename_error_invalid">Introdu un nume valid</string>
+    <string name="rename_error_invalid">Folosește alt nume fără bare oblice. Alege mai puțin de 256 de octeți și evită . sau ..</string>
     <string name="rename_error_exists">Există deja un element numit „%1$s”</string>
     <string name="rename_error_failed">Nu s-a putut redenumi acest element</string>
     <string name="renamed_to">Redenumit în „%1$s”</string>

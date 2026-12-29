@@ -109,7 +109,7 @@
     <string name="rename_label">Новое имя</string>
     <string name="rename_confirm">ОК</string>
     <string name="rename_cancel">Отмена</string>
-    <string name="rename_error_invalid">Введите корректное имя</string>
+    <string name="rename_error_invalid">Выберите другое имя без косых черт, короче 256 байт. Имена . и .. недопустимы.</string>
     <string name="rename_error_exists">Элемент «%1$s» уже существует</string>
     <string name="rename_error_failed">Не удалось переименовать элемент</string>
     <string name="renamed_to">Переименовано в «%1$s»</string>
