@@ -1,0 +1,328 @@
+package com.local.filemanager.ui.home
+
+import android.Manifest
+import android.content.ContentResolver
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.OpenableColumns
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Upload
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.local.filemanager.R
+import com.local.filemanager.data.FileOperations
+import com.local.filemanager.data.Remote
+import com.local.filemanager.data.RemoteEntry
+import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.icons.FileRowIcon
+import com.local.filemanager.ui.icons.FolderRowIcon
+import com.local.filemanager.ui.icons.fileKindFor
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+internal class Connection : ViewModel() {
+  var address by mutableStateOf("")
+  var username by mutableStateOf("")
+  var password by mutableStateOf("")
+  var server by mutableStateOf<Remote?>(null)
+    private set
+  var path by mutableStateOf(emptyList<String>())
+    private set
+  var entries by mutableStateOf(emptyList<RemoteEntry>())
+    private set
+  var busy by mutableStateOf(false)
+    private set
+  var message by mutableStateOf<Int?>(null)
+  var pending: String? = null
+
+  fun disconnect() {
+    server = null
+    password = ""
+    entries = emptyList()
+    path = emptyList()
+    pending = null
+    message = null
+  }
+
+  private fun execute(operation: suspend () -> Unit) {
+    if (busy) return
+    busy = true
+    viewModelScope.launch {
+      try {
+        operation()
+      } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        throw cancelled
+      } catch (_: Exception) {
+        message = R.string.remote_failed
+      } finally {
+        busy = false
+      }
+    }
+  }
+
+  private suspend fun children(client: Remote, target: List<String>) = withContext(Dispatchers.IO) {
+    client.list(target).sortedWith(compareByDescending<RemoteEntry> { it.directory }.thenBy { it.name.lowercase() })
+  }
+
+  fun browse(target: List<String> = path) = execute {
+    val client = server ?: Remote(address.trim(), username, password)
+    val result = children(client, target)
+    server = client
+    password = ""
+    path = target
+    entries = result
+  }
+
+  fun download(resolver: ContentResolver, uri: Uri) = execute {
+    val client = requireNotNull(server)
+    val target = path + requireNotNull(pending)
+    pending = null
+    withContext(Dispatchers.IO) {
+      requireNotNull(resolver.openOutputStream(uri)).use { client.download(target, it) }
+    }
+    message = R.string.remote_done
+  }
+
+  fun create(name: String) = change { it.mkdir(path + name) }
+
+  fun upload(resolver: ContentResolver, uri: Uri) = change { client ->
+    val column = OpenableColumns.DISPLAY_NAME
+    val name = resolver.query(uri, arrayOf(column), null, null, null)?.use {
+      if (it.moveToFirst()) it.getString(0) else null
+    }
+    require(!name.isNullOrBlank() && FileOperations.isValidName(name))
+    requireNotNull(resolver.openInputStream(uri)).use { client.upload(path + name, it) }
+  }
+
+  private fun change(action: (Remote) -> Unit) = execute {
+    val client = requireNotNull(server)
+    withContext(Dispatchers.IO) { action(client) }
+    message = R.string.remote_done
+    entries = children(client, path)
+  }
+}
+
+@Composable
+internal fun RemoteScreen(onBack: () -> Unit) {
+  val state: Connection = viewModel()
+  val context = LocalContext.current
+  val resolver = context.contentResolver
+  val resources = LocalResources.current
+  val snackbar = remember { SnackbarHostState() }
+  val connected = state.server != null
+  val upload = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+    if (uri != null && connected) state.upload(resolver, uri)
+  }
+  val download = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+    if (uri != null && connected) state.download(resolver, uri) else state.pending = null
+  }
+  var creating by remember { mutableStateOf(false) }
+  LaunchedEffect(state.message) {
+    val message = state.message ?: return@LaunchedEffect
+    snackbar.showSnackbar(resources.getString(message))
+    state.message = null
+  }
+
+  fun back() {
+    when {
+      state.busy -> onBack()
+      state.path.isNotEmpty() -> state.browse(state.path.dropLast(1))
+      connected -> state.disconnect()
+      else -> onBack()
+    }
+  }
+
+  BackHandler(enabled = connected) { back() }
+  Scaffold(
+    snackbarHost = { SnackbarHost(snackbar) },
+    topBar = {
+      TopAppBar(
+        title = {
+          Text(state.path.lastOrNull() ?: stringResource(R.string.cat_remote_storage),
+            maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+        },
+        navigationIcon = {
+          IconButton(onClick = ::back) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
+          }
+        },
+        actions = {
+          if (connected) {
+            IconButton(onClick = { state.browse() }, enabled = !state.busy) {
+              Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh))
+            }
+            IconButton(onClick = state::disconnect, enabled = !state.busy) {
+              Icon(Icons.AutoMirrored.Rounded.Logout, stringResource(R.string.remote_disconnect))
+            }
+          }
+        },
+      )
+    },
+  ) { padding ->
+    Box(Modifier.fillMaxSize().padding(padding).imePadding(), contentAlignment = Alignment.TopCenter) {
+      when {
+        state.busy -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+        !connected -> Login(state)
+        else -> Column(Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+          Text(
+            state.address.trimEnd('/') + "/" + state.path.joinToString("/"),
+            Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+          )
+          FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { upload.launch(arrayOf("*/*")) }) {
+              Icon(Icons.Rounded.Upload, null)
+              Text(stringResource(R.string.remote_upload))
+            }
+            TextButton(onClick = { creating = true }) {
+              Icon(Icons.Rounded.CreateNewFolder, null)
+              Text(stringResource(R.string.new_folder))
+            }
+          }
+          if (state.entries.isEmpty()) {
+            Text(stringResource(R.string.empty_folder), Modifier.padding(24.dp))
+          }
+          LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
+            items(state.entries) { item ->
+              ListItem(
+                onClick = {
+                  if (item.directory) {
+                    state.browse(state.path + item.name)
+                  } else {
+                    state.pending = item.name
+                    download.launch(item.name)
+                  }
+                },
+                leadingContent = {
+                  if (item.directory) FolderRowIcon() else FileRowIcon(kind = fileKindFor(item.name))
+                },
+                trailingContent = {
+                  if (!item.directory) Icon(Icons.Rounded.Download, stringResource(R.string.remote_download))
+                },
+                supportingContent = if (item.directory) null else ({ Text(formatSize(item.size)) }),
+              ) { Text(item.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) }
+            }
+          }
+        }
+      }
+    }
+  }
+  if (creating) {
+    var name by remember { mutableStateOf("") }
+    AlertDialog(
+      onDismissRequest = { creating = false },
+      title = { Text(stringResource(R.string.new_folder)) },
+      text = {
+        OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(stringResource(R.string.rename_label)) })
+      },
+      confirmButton = {
+        TextButton(
+          enabled = FileOperations.isValidName(name),
+          onClick = {
+            creating = false
+            state.create(name)
+          },
+        ) { Text(stringResource(R.string.create)) }
+      },
+      dismissButton = { TextButton(onClick = { creating = false }) { Text(stringResource(R.string.rename_cancel)) } },
+    )
+  }
+}
+
+@Composable
+private fun Login(state: Connection) {
+  val context = LocalContext.current
+  Column(
+    Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+  ) {
+    Text(stringResource(R.string.remote_address_hint), style = MaterialTheme.typography.bodyLarge)
+    OutlinedTextField(
+      state.address, { state.address = it }, Modifier.fillMaxWidth(),
+      label = { Text(stringResource(R.string.remote_address)) },
+      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), singleLine = true,
+    )
+    OutlinedTextField(
+      state.username, { state.username = it }, Modifier.fillMaxWidth(),
+      label = { Text(stringResource(R.string.remote_user)) }, singleLine = true,
+    )
+    OutlinedTextField(
+      state.password, { state.password = it }, Modifier.fillMaxWidth(),
+      visualTransformation = PasswordVisualTransformation(),
+      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+      label = { Text(stringResource(R.string.remote_pass)) }, singleLine = true,
+    )
+    if (state.address.trim().startsWith("ftp://", ignoreCase = true)) {
+      Text(stringResource(R.string.remote_plain), style = MaterialTheme.typography.titleMedium)
+    }
+    if (Build.VERSION.SDK_INT >= 37) {
+      val permission = Manifest.permission.ACCESS_LOCAL_NETWORK
+      var allowed by remember { mutableStateOf(context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) }
+      val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
+      if (!allowed) {
+        TextButton(onClick = { request.launch(permission) }) { Text(stringResource(R.string.remote_local)) }
+      }
+    }
+    Button(onClick = { state.browse() }, enabled = state.address.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
+      Text(stringResource(R.string.remote_connect))
+    }
+  }
+}

@@ -198,7 +198,7 @@
     <string name="settings_about">Despre</string>
     <string name="settings_version">Versiunea %1$s</string>
     <string name="settings_made_by">Creat de Nighter</string>
-    <string name="settings_privacy">Totul rămâne pe acest dispozitiv. Fără acces la rețea, fără analize.</string>
+    <string name="settings_privacy">Accesul la rețea este folosit pentru stocarea la distanță. Fără analiză de utilizare.</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">Video</string>
@@ -231,4 +231,17 @@
     <string name="extract">Extrage aici</string>
     <string name="extracted">Extras în %1$s</string>
     <string name="extract_failed">Nu s-a putut extrage arhiva ZIP. Verifică arhiva și spațiul disponibil.</string>
+    <string name="remote_address">Adresa serverului</string>
+    <string name="remote_user">Utilizator</string>
+    <string name="remote_pass">Parolă</string>
+    <string name="remote_connect">Conectare</string>
+    <string name="remote_address_hint">Folosește https:// pentru WebDAV, ftps:// pentru TLS explicit sau ftp:// pentru FTP simplu.</string>
+    <string name="remote_plain">FTP trimite fișierele și parolele fără criptare.</string>
+    <string name="remote_failed">Verifică adresa serverului, accesul și conexiunea, apoi încearcă din nou.</string>
+    <string name="remote_upload">Încarcă</string>
+    <string name="remote_download">Descarcă</string>
+    <string name="remote_local">Permite accesul la rețeaua locală</string>
+    <string name="remote_done">Transfer finalizat</string>
+    <string name="remote_disconnect">Deconectare</string>
+    <string name="providers_title">Furnizori cloud și de rețea</string>
 </resources>

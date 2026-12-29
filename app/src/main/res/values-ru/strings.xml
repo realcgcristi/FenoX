@@ -204,7 +204,7 @@
     <string name="settings_about">О приложении</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="settings_made_by">Создано Nighter</string>
-    <string name="settings_privacy">Всё остаётся на этом устройстве. Без доступа к сети и аналитики.</string>
+    <string name="settings_privacy">Сеть используется для удалённого хранилища. Без аналитики.</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">Видео</string>
@@ -237,4 +237,17 @@
     <string name="extract">Распаковать здесь</string>
     <string name="extracted">Распаковано в %1$s</string>
     <string name="extract_failed">Не удалось распаковать ZIP. Проверьте архив и свободное место.</string>
+    <string name="remote_address">Адрес сервера</string>
+    <string name="remote_user">Пользователь</string>
+    <string name="remote_pass">Пароль</string>
+    <string name="remote_connect">Подключиться</string>
+    <string name="remote_address_hint">Укажите https:// для WebDAV, ftps:// для явного TLS или ftp:// для обычного FTP.</string>
+    <string name="remote_plain">FTP передаёт файлы и пароли без шифрования.</string>
+    <string name="remote_failed">Проверьте адрес сервера, права доступа и подключение, затем повторите попытку.</string>
+    <string name="remote_upload">Загрузить</string>
+    <string name="remote_download">Скачать</string>
+    <string name="remote_local">Разрешить доступ к локальной сети</string>
+    <string name="remote_done">Передача завершена</string>
+    <string name="remote_disconnect">Отключиться</string>
+    <string name="providers_title">Облачные и сетевые хранилища</string>
 </resources>

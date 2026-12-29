@@ -37,6 +37,8 @@ import com.local.filemanager.ui.analysis.AnalysisViewModel
 import com.local.filemanager.ui.browser.BrowserScreen
 import com.local.filemanager.ui.browser.BrowserViewModel
 import com.local.filemanager.ui.home.Library
+import com.local.filemanager.ui.home.Providers
+import com.local.filemanager.ui.home.RemoteScreen
 import com.local.filemanager.ui.home.HomeScreen
 import com.local.filemanager.ui.home.HomeViewModel
 import com.local.filemanager.ui.media.MediaScreen
@@ -101,6 +103,8 @@ fun MainNavigation(settingsStore: SettingsStore) {
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               HomeScreen(
                 onOpenFolder = { path -> backStack.add(Browser(path)) },
+                onProviders = { backStack.add(Connections) },
+                onRemote = { backStack.add(Server) },
                 onLibrary = { backStack.add(LibraryKey(it)) },
                 onOpenAnalysis = { backStack.add(Analysis) },
                 onOpenMedia = { kind -> backStack.add(Media(kind.name)) },
@@ -142,6 +146,8 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 onOpenSettings = { backStack.add(Settings) },
               )
             }
+            entry<Connections> { Providers(::goBack) }
+            entry<Server> { RemoteScreen(::goBack) }
             entry<LibraryKey> { key -> Library(key.apps, ::goBack) }
             entry<Analysis> {
               val vm: AnalysisViewModel = viewModel { AnalysisViewModel(FileRepository(appContext)) }

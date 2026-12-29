@@ -77,6 +77,8 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.AppsIcon
 import com.local.filemanager.ui.icons.AudioIcon
 import com.local.filemanager.ui.icons.ChevronRightGlyph
+import com.local.filemanager.ui.icons.CloudIcon
+import com.local.filemanager.ui.icons.RemoteStorageIcon
 import com.local.filemanager.ui.icons.DocumentsIcon
 import com.local.filemanager.ui.icons.DownloadIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
@@ -119,6 +121,8 @@ fun HomeScreen(
   onOpenAnalysis: () -> Unit,
   onOpenMedia: (MediaKind) -> Unit,
   onOpenSettings: () -> Unit,
+  onProviders: () -> Unit,
+  onRemote: () -> Unit,
   onLibrary: (Boolean) -> Unit,
   viewModel: HomeViewModel,
   bookmarks: List<String> = emptyList(),
@@ -158,6 +162,8 @@ fun HomeScreen(
   HomeContent(
     stats = stats,
     refreshing = refreshing,
+    onProviders = onProviders,
+    onRemote = onRemote,
     hasAccess = hasAccess,
     snackbarHostState = snackbarHostState,
     bookmarks = bookmarks,
@@ -203,6 +209,8 @@ internal fun HomeContent(
   onGrantAccess: () -> Unit,
   onRefresh: () -> Unit,
   refreshing: Boolean = false,
+  onProviders: () -> Unit = {},
+  onRemote: () -> Unit = {},
   onOpenSettings: () -> Unit,
   bookmarks: List<String> = emptyList(),
   onOpenBookmark: (String) -> Unit = {},
@@ -375,6 +383,9 @@ internal fun HomeContent(
             }
           }
         }
+        Section(R.string.cat_network)
+        Shortcut(R.string.providers_title, "", onProviders, first = true) { CloudIcon(it) }
+        Shortcut(R.string.cat_remote_storage, "WebDAV · FTP(S)", onRemote) { RemoteStorageIcon(it) }
         Spacer(Modifier.height(20.dp))
       }
     }
@@ -395,13 +406,14 @@ private fun Shortcut(
   @StringRes label: Int,
   detail: String,
   onClick: () -> Unit,
+  first: Boolean = false,
   icon: @Composable (Modifier) -> Unit,
 ) {
   Surface(
     onClick = onClick,
     modifier = Modifier.padding(top = 2.dp),
     color = MaterialTheme.colorScheme.surfaceContainer,
-    shape = RoundedCornerShape(6.dp, 6.dp, 24.dp, 24.dp),
+    shape = if (first) RoundedCornerShape(24.dp, 24.dp, 6.dp, 6.dp) else RoundedCornerShape(6.dp, 6.dp, 24.dp, 24.dp),
   ) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
       icon(Modifier.size(24.dp))

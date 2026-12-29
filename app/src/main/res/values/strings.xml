@@ -196,7 +196,7 @@
     <string name="settings_about">About</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Made by Nighter</string>
-    <string name="settings_privacy">Everything stays on this device. No network access, no analytics.</string>
+    <string name="settings_privacy">Network access is used for remote storage. No analytics.</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">Video</string>
@@ -229,4 +229,17 @@
     <string name="extract">Extract here</string>
     <string name="extracted">Extracted to %1$s</string>
     <string name="extract_failed">Couldn’t extract ZIP. Check the archive and available space.</string>
+    <string name="remote_address">Server address</string>
+    <string name="remote_user">Username</string>
+    <string name="remote_pass">Password</string>
+    <string name="remote_connect">Connect</string>
+    <string name="remote_address_hint">Use https:// for WebDAV, ftps:// for explicit TLS or ftp:// for plain FTP.</string>
+    <string name="remote_plain">FTP sends files and passwords without encryption.</string>
+    <string name="remote_failed">Check the server address, access and connection, then try again.</string>
+    <string name="remote_upload">Upload</string>
+    <string name="remote_download">Download</string>
+    <string name="remote_local">Allow local network access</string>
+    <string name="remote_done">Transfer complete</string>
+    <string name="remote_disconnect">Disconnect</string>
+    <string name="providers_title">Cloud and network providers</string>
 </resources>
