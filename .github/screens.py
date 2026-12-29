@@ -4,6 +4,8 @@ import time
 from pathlib import Path
 from xml.etree import ElementTree
 
+package = "com.local.filemanager"
+
 
 def adb(*args):
     return subprocess.check_output(["adb", *args])
@@ -11,26 +13,32 @@ def adb(*args):
 
 def screen(name):
     time.sleep(2)
-    if not adb("shell", "pidof", "com.local.filemanager").strip():
+    if not adb("shell", "pidof", package).strip():
         raise RuntimeError("FenoX stopped")
     Path(f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p"))
 
 
-def tap(label, hold=False):
-    for _ in range(3):
-        adb("shell", "uiautomator", "dump", "/sdcard/window.xml")
-        tree = ElementTree.fromstring(adb("exec-out", "cat", "/sdcard/window.xml"))
-        for node in tree.iter("node"):
-            if label in (node.get("text"), node.get("content-desc")):
-                left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
-                point = [str((left + right) // 2), str((top + bottom) // 2)]
-                if hold:
-                    adb("shell", "input", "swipe", *point, *point, "800")
-                else:
-                    adb("shell", "input", "tap", *point)
-                return
+def find(label):
+    for _ in range(5):
+        dump = adb("shell", "uiautomator", "dump", "/sdcard/window.xml")
+        if b"dumped" in dump:
+            tree = ElementTree.fromstring(adb("exec-out", "cat", "/sdcard/window.xml"))
+            for node in tree.iter("node"):
+                if label in (node.get("text"), node.get("content-desc")):
+                    left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
+                    return [str((left + right) // 2), str((top + bottom) // 2)]
         time.sleep(1)
+    screen("missing")
     raise RuntimeError(f"Missing control {label}")
+
+
+def tap(label, hold=False):
+    point = find(label)
+    if hold:
+        adb("shell", "input", "swipe", *point, *point, "800")
+    else:
+        adb("shell", "input", "tap", *point)
+    time.sleep(1)
 
 
 def back():
@@ -38,18 +46,43 @@ def back():
     time.sleep(1)
 
 
+adb("shell", "am", "start", "-W", "-n", package + "/.MainActivity")
+find("Grant access")
+screen("access")
+adb("shell", "appops", "set", package, "MANAGE_EXTERNAL_STORAGE", "allow")
+adb("shell", "mkdir", "-p", "/sdcard/Download")
+adb("shell", "am", "force-stop", package)
+adb("shell", "am", "start", "-W", "-n", package + "/.MainActivity")
+find("Main storage")
+screen("home")
 tap("Settings")
+find("Appearance")
 screen("settings")
 back()
 tap("Main storage")
+find("Download")
 screen("browser")
 tap("Download", hold=True)
+find("Copy")
 screen("selection")
 back()
 back()
 adb("push", "app/src/main/kotlin/com/local/filemanager/ui/theme/Type.kt", "/sdcard/Download/Type.kt")
 tap("Downloads")
 tap("Type.kt")
+find("Undo")
 screen("editor")
 back()
 back()
+find("Main storage")
+adb("shell", "cmd", "uimode", "night", "yes")
+time.sleep(2)
+find("Main storage")
+screen("dark")
+adb("shell", "settings", "put", "system", "font_scale", "1.3")
+adb("shell", "wm", "size", "960x1920")
+time.sleep(2)
+find("Main storage")
+screen("large-text")
+adb("shell", "wm", "size", "2200x1800")
+screen("tablet")
