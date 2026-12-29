@@ -1,0 +1,94 @@
+package com.local.filemanager.ui.browser
+
+import android.os.Environment
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.ui.icons.BookmarkGlyph
+import com.local.filemanager.ui.icons.DocumentsIcon
+import com.local.filemanager.ui.icons.DownloadIcon
+import com.local.filemanager.ui.icons.StorageIcon
+import com.local.filemanager.ui.theme.LocalGlass
+import java.io.File
+
+@Composable
+internal fun Locations(
+  modifier: Modifier,
+  current: String,
+  bookmarks: List<String>,
+  navigate: (String) -> Unit,
+  content: @Composable () -> Unit,
+) {
+  BoxWithConstraints(modifier.fillMaxSize()) {
+    val wide = LocalGlass.current && maxWidth >= 740.dp
+    Row(Modifier.fillMaxSize()) {
+      if (wide) {
+        val root = Environment.getExternalStorageDirectory()
+        val downloads = File(root, Environment.DIRECTORY_DOWNLOADS)
+        val documents = File(root, Environment.DIRECTORY_DOCUMENTS)
+        val saved = bookmarks.filterNot { it == root.path || it == downloads.path || it == documents.path }
+        val closest = (saved + listOf(root.path, downloads.path, documents.path))
+          .filter { current == it || current.startsWith("$it/") }.maxByOrNull { it.length }
+        val colors = MaterialTheme.colorScheme
+        Column(
+          Modifier.width((maxWidth * 0.27f).coerceIn(208.dp, 320.dp)).fillMaxHeight()
+            .background(colors.surface).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp),
+          verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+          @Composable
+          fun location(path: String, label: String, icon: @Composable (Modifier) -> Unit) {
+            val selected = closest == path
+            Surface(
+              selected = selected,
+              onClick = { if (path != current) navigate(path) },
+              shape = RoundedCornerShape(18.dp),
+              color = if (selected) colors.secondaryContainer else colors.surface,
+            ) {
+              Row(
+                Modifier.fillMaxWidth().padding(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                icon(Modifier.size(24.dp))
+                Text(label, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+              }
+            }
+          }
+          Text(stringResource(R.string.app_name), Modifier.padding(12.dp), style = MaterialTheme.typography.headlineSmall)
+          location(root.path, stringResource(R.string.internal_storage)) { StorageIcon(it) }
+          location(downloads.path, stringResource(R.string.cat_downloads)) { DownloadIcon(it) }
+          location(documents.path, stringResource(R.string.cat_documents)) { DocumentsIcon(it) }
+          if (saved.isNotEmpty()) {
+            Text(stringResource(R.string.bookmarks), Modifier.padding(12.dp), style = MaterialTheme.typography.titleMedium)
+            saved.forEach { path ->
+              location(path, File(path).name) { BookmarkGlyph(it, filled = true) }
+            }
+          }
+        }
+      }
+      content()
+    }
+  }
+}

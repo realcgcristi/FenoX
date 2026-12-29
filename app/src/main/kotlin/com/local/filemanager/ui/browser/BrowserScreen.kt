@@ -266,77 +266,84 @@ fun BrowserScreen(
     }
   }
 
-  BrowserContent(
-    state = state,
-    clipboard = clipboard,
-    snackbarHostState = snackbarHostState,
-    onOpenPath = onOpenPath,
-    onBack = onBack,
-    onNavigateHome = onNavigateHome,
-    onRefresh = { viewModel.refresh() },
-    onQueryChange = { viewModel.setQuery(it) },
-    onRecursive = viewModel::recursive,
-    onSortChange = { viewModel.setSort(it) },
-    onOpenFile = { entry ->
-      when (fileKindFor(entry.name)) {
-        FileKind.Video -> scope.launch {
-          if (entry.name.endsWith(".ts", true) && typescript(entry.path)) onEdit(entry.path)
-          else onPlayVideo(Uri.fromFile(File(entry.path)).toString(), entry.name)
-        }
-        FileKind.Audio -> {
-          // Queue = the audio files of this folder in the order they are shown.
-          val queue = state.entries
-            .filter { !it.isDirectory && fileKindFor(it.name) == FileKind.Audio }
-            .map { fileEntryToTrack(it) }
-          val uri = Uri.fromFile(File(entry.path)).toString()
-          val index = queue.indexOfFirst { it.uri == uri }
-          if (index >= 0) onPlayAudio(queue, index)
-        }
-        else -> when {
-          editable(entry.name) -> onEdit(entry.path)
-          viewable(entry.name) -> onPreview(entry.path)
-          else -> open(entry)
-        }
-      }
-    },
-    onEdit = {
+  Locations(
+    modifier, state.path, bookmarkedPaths,
+    navigate = {
       viewModel.clearSelection()
-      onEdit(it)
+      onOpenPath(it)
     },
-    onCreate = viewModel::create,
-    onSelectAll = viewModel::selectAll,
-    grid = grid,
-    onToggleGrid = onToggleGrid,
-    hidden = hidden,
-    onToggleHidden = onToggleHidden,
-    onSelectEntry = { viewModel.selectEntry(it) },
-    onToggleEntry = { viewModel.toggleEntry(it) },
-    onClearSelection = { viewModel.clearSelection() },
-    onCopySelected = { viewModel.copySelected() },
-    onCutSelected = { viewModel.cutSelected() },
-    onPasteHere = { viewModel.pasteHere() },
-    onClearClipboard = { viewModel.clearClipboard() },
-    onStartRename = { viewModel.startRename(it) },
-    onShareSelected = { shareSelected() },
-    onOpenSelectedWith = { state.selectedEntries.singleOrNull()?.let(::open) },
-    onRenameInputChange = { viewModel.setRenameInput(it) },
-    onConfirmRename = { viewModel.confirmRename() },
-    onDismissRename = { viewModel.dismissRenameDialog() },
-    isCurrentBookmarked = isCurrentBookmarked,
-    onStartDelete = { viewModel.startDelete() },
-    onConfirmDelete = { viewModel.confirmDelete() },
-    onDismissDelete = { viewModel.dismissDeleteDialog() },
-    onToggleBookmark = { toggleBookmark() },
-    onExtract = viewModel::extract,
-    onCompressSelected = { viewModel.compressSelected() },
-    onShowProperties = { viewModel.showProperties() },
-    onDismissProperties = { viewModel.dismissPropertiesDialog() },
-    onOpenSettings = {
-      viewModel.clearSelection()
-      onOpenSettings()
-    },
-    modifier = modifier,
-  )
+  ) {
+    BrowserContent(
+      state = state,
+      clipboard = clipboard,
+      snackbarHostState = snackbarHostState,
+      onOpenPath = onOpenPath,
+      onBack = onBack,
+      onNavigateHome = onNavigateHome,
+      onRefresh = { viewModel.refresh() },
+      onQueryChange = { viewModel.setQuery(it) },
+      onRecursive = viewModel::recursive,
+      onSortChange = { viewModel.setSort(it) },
+      onOpenFile = { entry ->
+        when (fileKindFor(entry.name)) {
+          FileKind.Video -> scope.launch {
+            if (entry.name.endsWith(".ts", true) && typescript(entry.path)) onEdit(entry.path)
+            else onPlayVideo(Uri.fromFile(File(entry.path)).toString(), entry.name)
+          }
+          FileKind.Audio -> {
+            // Queue = the audio files of this folder in the order they are shown.
+            val queue = state.entries
+              .filter { !it.isDirectory && fileKindFor(it.name) == FileKind.Audio }
+              .map { fileEntryToTrack(it) }
+            val uri = Uri.fromFile(File(entry.path)).toString()
+            val index = queue.indexOfFirst { it.uri == uri }
+            if (index >= 0) onPlayAudio(queue, index)
+          }
+          else -> when {
+            editable(entry.name) -> onEdit(entry.path)
+            viewable(entry.name) -> onPreview(entry.path)
+            else -> open(entry)
+          }
+        }
+      },
+      onEdit = {
+        viewModel.clearSelection()
+        onEdit(it)
+      },
+      onCreate = viewModel::create,
+      onSelectAll = viewModel::selectAll,
+      grid = grid,
+      onToggleGrid = onToggleGrid,
+      hidden = hidden,
+      onToggleHidden = onToggleHidden,
+      onSelectEntry = { viewModel.selectEntry(it) },
+      onToggleEntry = { viewModel.toggleEntry(it) },
+      onClearSelection = { viewModel.clearSelection() },
+      onCopySelected = { viewModel.copySelected() },
+      onCutSelected = { viewModel.cutSelected() },
+      onPasteHere = { viewModel.pasteHere() },
+      onClearClipboard = { viewModel.clearClipboard() },
+      onStartRename = { viewModel.startRename(it) },
+      onShareSelected = { shareSelected() },
+      onOpenSelectedWith = { state.selectedEntries.singleOrNull()?.let(::open) },
+      onRenameInputChange = { viewModel.setRenameInput(it) },
+      onConfirmRename = { viewModel.confirmRename() },
+      onDismissRename = { viewModel.dismissRenameDialog() },
+      isCurrentBookmarked = isCurrentBookmarked,
+      onStartDelete = { viewModel.startDelete() },
+      onConfirmDelete = { viewModel.confirmDelete() },
+      onDismissDelete = { viewModel.dismissDeleteDialog() },
+      onToggleBookmark = { toggleBookmark() },
+      onExtract = viewModel::extract,
+      onCompressSelected = { viewModel.compressSelected() },
+      onShowProperties = { viewModel.showProperties() },
+      onDismissProperties = { viewModel.dismissPropertiesDialog() },
+      onOpenSettings = {
+        viewModel.clearSelection()
+        onOpenSettings()
+      },
+    )
+  }
 }
 
 private fun browserEventMessage(context: Context, event: BrowserEvent): String = when (event) {
