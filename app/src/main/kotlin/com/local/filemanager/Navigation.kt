@@ -39,6 +39,7 @@ import com.local.filemanager.ui.analysis.AnalysisViewModel
 import com.local.filemanager.ui.browser.BrowserScreen
 import com.local.filemanager.ui.browser.BrowserViewModel
 import com.local.filemanager.ui.home.Library
+import com.local.filemanager.ui.home.TrashScreen
 import com.local.filemanager.ui.home.Providers
 import com.local.filemanager.ui.home.RemoteScreen
 import com.local.filemanager.ui.home.HomeScreen
@@ -112,6 +113,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
               HomeScreen(
                 onOpenFolder = { path -> backStack.add(Browser(path)) },
                 onProviders = { backStack.add(Connections) },
+                onTrash = { backStack.add(Bin) },
                 onRemote = { backStack.add(Server) },
                 onLibrary = { backStack.add(LibraryKey(it)) },
                 onOpenAnalysis = { backStack.add(Analysis) },
@@ -162,6 +164,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
             entry<TextFile> { key -> Editor(key.path, ::goBack) }
             entry<PreviewFile> { key -> Viewer(key.path, ::goBack) }
             entry<Connections> { Providers(::goBack) }
+            entry<Bin> { TrashScreen(::goBack) }
             entry<Server> { RemoteScreen(::goBack) }
             entry<LibraryKey> { key -> Library(key.apps, ::goBack) }
             entry<Analysis> {

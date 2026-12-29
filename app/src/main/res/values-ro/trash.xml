@@ -1,0 +1,18 @@
+<resources>
+    <string name="trash">Coș de gunoi</string>
+    <string name="trash_hint">Elementele din coș ocupă în continuare spațiu. Rămân aici până când le restaurezi sau le ștergi definitiv.</string>
+    <string name="trash_empty">Coșul este gol</string>
+    <string name="trash_unavailable">Coșul nu poate fi deschis. Verifică accesul la stocare și încearcă din nou.</string>
+    <string name="trash_restore_item">Restaurează %1$s</string>
+    <string name="trash_delete_item">Șterge definitiv %1$s</string>
+    <string name="trash_restore_all">Restaurează tot</string>
+    <string name="trash_empty_action">Golește coșul</string>
+    <string name="trash_permanent">Șterge definitiv</string>
+    <string name="trash_restore_message">Elementele vor reveni în dosarele inițiale. Dacă un nume este deja folosit, elementul restaurat va fi redenumit.</string>
+    <string name="trash_delete_message">„%1$s” va fi șters definitiv. Acțiunea nu poate fi anulată.</string>
+    <string name="trash_empty_message">Toate fișierele și dosarele din coș vor fi șterse definitiv. Acțiunea nu poate fi anulată.</string>
+    <string name="trash_restored">Restaurat în %1$s</string>
+    <string name="trash_restored_all">Toate elementele au fost restaurate</string>
+    <string name="trash_deleted">Ștergere definitivă finalizată</string>
+    <string name="trash_failed">S-au procesat %1$d din %2$d. Verifică accesul la stocare și încearcă din nou.</string>
+</resources>

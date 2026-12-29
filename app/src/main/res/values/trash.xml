@@ -1,0 +1,18 @@
+<resources>
+    <string name="trash">Trash</string>
+    <string name="trash_hint">Items in Trash still use storage. They stay here until you restore or permanently delete them.</string>
+    <string name="trash_empty">Trash is empty</string>
+    <string name="trash_unavailable">Can’t open Trash. Check storage access and try again.</string>
+    <string name="trash_restore_item">Restore %1$s</string>
+    <string name="trash_delete_item">Permanently delete %1$s</string>
+    <string name="trash_restore_all">Restore all</string>
+    <string name="trash_empty_action">Empty Trash</string>
+    <string name="trash_permanent">Delete forever</string>
+    <string name="trash_restore_message">Items will return to their original folders. If a name is taken, the restored item will be renamed.</string>
+    <string name="trash_delete_message">“%1$s” will be permanently deleted. This can’t be undone.</string>
+    <string name="trash_empty_message">All files and folders in Trash will be permanently deleted. This can’t be undone.</string>
+    <string name="trash_restored">Restored to %1$s</string>
+    <string name="trash_restored_all">All items restored</string>
+    <string name="trash_deleted">Permanently deleted</string>
+    <string name="trash_failed">Completed %1$d of %2$d. Check storage access and try again.</string>
+</resources>

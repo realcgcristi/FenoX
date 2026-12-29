@@ -4,7 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.CompressOutcome
-import com.local.filemanager.data.DeleteResult
+import com.local.filemanager.data.Trash
+import com.local.filemanager.data.TrashItem
 import com.local.filemanager.data.EntryProperties
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileEntry
@@ -68,7 +69,8 @@ sealed interface BrowserEvent {
   data object ClipboardCleared : BrowserEvent
   data class PasteFinished(val result: PasteResult) : BrowserEvent
   data class Renamed(val newName: String) : BrowserEvent
-  data class Deleted(val result: DeleteResult) : BrowserEvent
+  data class Trashed(val items: List<TrashItem>, val failed: Int) : BrowserEvent
+  data class Restored(val failed: Int) : BrowserEvent
   data class Extracted(val folder: String?) : BrowserEvent
   data class Compressed(val outcome: CompressOutcome) : BrowserEvent
   data object Busy : BrowserEvent
@@ -123,7 +125,7 @@ class BrowserViewModel(
 
   private val rootPath: String = repository.root.absolutePath
   private val currentPath = startPath?.let { File(it).normalize() }
-    ?.takeIf { it.startsWith(repository.root) }?.absolutePath ?: rootPath
+    ?.takeIf { it.startsWith(repository.root) && !Trash.reserved(it.path) }?.absolutePath ?: rootPath
 
   private var rawEntries: List<FileEntry>? = null
   private var lookup: Job? = null
@@ -307,7 +309,8 @@ class BrowserViewModel(
       _uiState.update { it.copy(renameDialog = null) }
       return
     }
-    if (!FileOperations.isValidName(newName)) {
+    val parent = if (dialog.creating) source else source.parentFile
+    if (!FileOperations.isValidName(newName) || Trash.reserved(File(parent, newName).path)) {
       updateRenameError(RenameError.InvalidName)
       return
     }
@@ -402,19 +405,33 @@ class BrowserViewModel(
     if (paths.toSet() != state.selectedPaths) return dismissDeleteDialog()
     _uiState.update { it.copy(busy = true, deleteDialog = null, selectedPaths = emptySet()) }
     viewModelScope.launch {
-      // Runs to completion even if the user leaves this folder mid-delete.
-      val result = withContext(Dispatchers.IO + NonCancellable) {
-        val outcome = FileOperations.delete(paths)
-        if (outcome.deletedPaths.isNotEmpty()) {
-          FileClipboard.prune(outcome.deletedPaths)
-          // Rescan the folder too so MediaStore drops rows for deleted folders and their contents.
-          repository.notifyFilesChanged(outcome.deletedPaths + currentPath)
+      val moved = withContext(Dispatchers.IO + NonCancellable) {
+        val items = Trash.move(paths)
+        val removed = items.map { it.path }
+        if (removed.isNotEmpty()) {
+          FileClipboard.prune(removed)
+          repository.notifyFilesChanged(removed + currentPath)
         }
-        outcome
+        items
       }
       _uiState.update { it.copy(busy = false) }
       reload(showLoading = false)
-      send(BrowserEvent.Deleted(result))
+      send(BrowserEvent.Trashed(moved, paths.size - moved.size))
+    }
+  }
+
+  fun undo(items: List<TrashItem>) {
+    if (_uiState.value.busy) return send(BrowserEvent.Busy)
+    _uiState.update { it.copy(busy = true) }
+    viewModelScope.launch {
+      val restored = withContext(Dispatchers.IO + NonCancellable) {
+        val paths = items.mapNotNull { Trash.restore(it)?.path }
+        repository.notifyFilesChanged(paths)
+        paths.size
+      }
+      _uiState.update { it.copy(busy = false) }
+      reload(showLoading = false)
+      send(BrowserEvent.Restored(items.size - restored))
     }
   }
 

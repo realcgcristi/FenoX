@@ -119,7 +119,7 @@ class FileRepository(private val context: Context) {
     val children = dir.listFiles() ?: return emptyList()
     return children
       .asSequence()
-      .filter { hidden || !it.name.startsWith(".") }
+      .filter { (hidden || !it.name.startsWith(".")) && (dir != root || !Trash.reserved(it.path)) }
       .map { file ->
         job.ensureActive()
         val isDir = file.isDirectory
@@ -158,6 +158,7 @@ class FileRepository(private val context: Context) {
         if (++examined > 50_000) return SearchResult(found, truncated = true)
         if (!hidden && name.startsWith('.')) continue
         val child = File(dir, name)
+        if (dir == root && Trash.reserved(child.path)) continue
         val stat = try {
           Os.lstat(child.path)
         } catch (_: ErrnoException) {

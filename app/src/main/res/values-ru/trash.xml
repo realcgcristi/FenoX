@@ -1,0 +1,18 @@
+<resources>
+    <string name="trash">Корзина</string>
+    <string name="trash_hint">Файлы в корзине занимают место, пока вы не восстановите или не удалите их навсегда.</string>
+    <string name="trash_empty">Корзина пуста</string>
+    <string name="trash_unavailable">Не удалось открыть корзину. Проверьте доступ к хранилищу и повторите попытку.</string>
+    <string name="trash_restore_item">Восстановить «%1$s»</string>
+    <string name="trash_delete_item">Удалить «%1$s» навсегда</string>
+    <string name="trash_restore_all">Восстановить всё</string>
+    <string name="trash_empty_action">Очистить корзину</string>
+    <string name="trash_permanent">Удалить навсегда</string>
+    <string name="trash_restore_message">Файлы вернутся в исходные папки. Если имя уже занято, восстановленный файл получит новое имя.</string>
+    <string name="trash_delete_message">«%1$s» будет удалено навсегда. Это действие нельзя отменить.</string>
+    <string name="trash_empty_message">Все файлы и папки в корзине будут удалены навсегда. Это действие нельзя отменить.</string>
+    <string name="trash_restored">Восстановлено в %1$s</string>
+    <string name="trash_restored_all">Все объекты восстановлены</string>
+    <string name="trash_deleted">Удалено навсегда</string>
+    <string name="trash_failed">Выполнено %1$d из %2$d. Проверьте доступ к хранилищу и повторите попытку.</string>
+</resources>

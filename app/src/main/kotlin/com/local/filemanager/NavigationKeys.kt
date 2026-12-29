@@ -13,6 +13,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object Connections : NavKey
 
+@Serializable data object Bin : NavKey
+
 @Serializable data object Server : NavKey
 
 @Serializable data class LibraryKey(val apps: Boolean) : NavKey

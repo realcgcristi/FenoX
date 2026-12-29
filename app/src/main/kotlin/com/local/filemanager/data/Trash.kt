@@ -1,0 +1,193 @@
+package com.local.filemanager.data
+
+import android.os.Environment
+import android.system.Os
+import android.system.OsConstants
+import android.util.Base64
+import java.io.DataInputStream
+import java.io.DataOutputStream
+import java.io.File
+import java.security.MessageDigest
+
+data class TrashItem(
+  val id: String,
+  val path: String,
+  val isDirectory: Boolean,
+  val deleted: Long,
+  internal val snapshot: String = "",
+)
+
+object Trash {
+  private val root = Environment.getExternalStorageDirectory()
+  private val bin = File(root, ".FenoXTrash")
+  private val key = Regex("[A-Za-z0-9_-]{43}")
+  private const val format = "FenoX Trash 1"
+
+  fun reserved(path: String): Boolean =
+    path.equals(bin.path, ignoreCase = true) || path.startsWith("${bin.path}/", ignoreCase = true)
+
+  @Synchronized
+  fun move(paths: List<String>): List<TrashItem> = paths.distinct().sortedBy { it.length }.mapNotNull { path ->
+    runCatching {
+      val source = original(path)
+      val directory = inspect(source)
+      val item = record(path, directory, System.currentTimeMillis(), snapshot(source))
+      if (!bin.exists()) check(bin.mkdir())
+      check(inspect(bin))
+      val slot = File(bin, item.id)
+      check(slot.mkdir())
+      val metadata = File(slot, "metadata")
+      try {
+        check(inspect(slot) && metadata.createNewFile())
+        metadata.outputStream().use { stream ->
+          val out = DataOutputStream(stream)
+          out.writeUTF(format)
+          out.writeUTF(item.path)
+          out.writeBoolean(item.isDirectory)
+          out.writeLong(item.deleted)
+          out.writeUTF(item.snapshot)
+          stream.fd.sync()
+        }
+        check(read(slot) == item && slot.list()?.singleOrNull() == "metadata")
+        check(inspect(source) == directory)
+        Os.rename(source.path, File(slot, "data").path)
+        item
+      } catch (error: Exception) {
+        cleanup(slot, item)
+        throw error
+      }
+    }.getOrNull()
+  }
+
+  @Synchronized
+  fun list(): List<TrashItem> = runCatching {
+    check(inspect(bin))
+    bin.list().orEmpty().mapNotNull { id ->
+      runCatching { load(id) }.getOrNull()
+    }.sortedByDescending { it.deleted }
+  }.getOrDefault(emptyList())
+
+  @Synchronized
+  fun restore(item: TrashItem): File? = runCatching {
+    check(load(item.id) == item)
+    val source = original(item.path)
+    val slot = File(bin, item.id)
+    val data = File(slot, "data")
+    snapshot(data)
+    val parent = checkNotNull(source.parentFile)
+    var directory = root
+    for (name in parent.relativeTo(root).path.split('/').filter { it.isNotEmpty() }) {
+      directory = File(directory, name)
+      if (!directory.exists()) check(directory.mkdir())
+      check(inspect(directory))
+    }
+    val target = FileOperations.uniqueDestination(parent, source.name, item.isDirectory)
+    transfer(data, target, item.isDirectory)
+    cleanup(slot, item)
+    target
+  }.getOrNull()
+
+  @Synchronized
+  fun delete(item: TrashItem): Boolean = runCatching {
+    check(load(item.id) == item)
+    val slot = File(bin, item.id)
+    val data = File(slot, "data")
+    val entries = mutableListOf<File>()
+    check(snapshot(data, entries) == item.snapshot)
+    for (file in entries.asReversed()) {
+      inspect(file)
+      check(file.delete())
+    }
+    check(!data.exists())
+    cleanup(slot, item)
+    true
+  }.getOrDefault(false)
+
+  private fun original(path: String): File {
+    val file = File(path)
+    require(path.startsWith("${root.path}/") && !reserved(path))
+    require(path == file.path && file.normalize() == file && '\u0000' !in path && '\\' !in path)
+    require(file.canonicalFile == file)
+    return file
+  }
+
+  private fun inspect(file: File): Boolean {
+    val stat = Os.lstat(file.path)
+    check(file.canonicalFile == file && stat.st_dev == Os.lstat(root.path).st_dev)
+    if (OsConstants.S_ISDIR(stat.st_mode)) return true
+    check(OsConstants.S_ISREG(stat.st_mode) && stat.st_nlink == 1L)
+    return false
+  }
+
+  // refuse permanent deletion if names, sizes or timestamps changed
+  private fun snapshot(file: File, entries: MutableList<File>? = null): String {
+    val digest = MessageDigest.getInstance("SHA-256")
+    val pending = ArrayDeque<File>()
+    pending.addLast(file)
+    while (pending.isNotEmpty()) {
+      val node = pending.removeLast()
+      val directory = inspect(node)
+      entries?.add(node)
+      val relative = node.path.removePrefix(file.path)
+      digest.update("$relative\u0000".toByteArray())
+      if (directory) {
+        digest.update("dir\u0000".toByteArray())
+        pending.addAll(checkNotNull(node.listFiles()).sortedBy { it.name })
+      } else {
+        digest.update("${node.length()}:${node.lastModified()}\u0000".toByteArray())
+      }
+    }
+    return Base64.encodeToString(digest.digest(), Base64.NO_WRAP)
+  }
+
+  private fun record(path: String, directory: Boolean, deleted: Long, snapshot: String): TrashItem {
+    val fields = "$path\u0000$directory\u0000$deleted\u0000$snapshot"
+    val digest = MessageDigest.getInstance("SHA-256").digest(fields.toByteArray())
+    val id = Base64.encodeToString(digest, Base64.NO_WRAP or Base64.URL_SAFE or Base64.NO_PADDING)
+    return TrashItem(id, path, directory, deleted, snapshot)
+  }
+
+  private fun load(id: String): TrashItem {
+    require(key.matches(id))
+    val slot = File(bin, id)
+    check(inspect(bin) && inspect(slot))
+    check(slot.list()?.toSet() == setOf("metadata", "data"))
+    val item = read(slot)
+    original(item.path)
+    check(inspect(File(slot, "data")) == item.isDirectory)
+    return item
+  }
+
+  private fun read(slot: File): TrashItem {
+    val metadata = File(slot, "metadata")
+    check(!inspect(metadata) && metadata.length() in 1L..16_384L)
+    return DataInputStream(metadata.inputStream()).use { input ->
+      check(input.readUTF() == format)
+      val item = record(input.readUTF(), input.readBoolean(), input.readLong(), input.readUTF())
+      check(item.id == slot.name && item.deleted > 0L && input.read() == -1)
+      item
+    }
+  }
+
+  private fun transfer(source: File, target: File, directory: Boolean) {
+    // reserve the name exclusively before the same-volume rename
+    check(if (directory) target.mkdir() else target.createNewFile())
+    val reservation = Os.lstat(target.path)
+    fun owned() = inspect(target) == directory && Os.lstat(target.path).st_ino == reservation.st_ino &&
+      (if (directory) target.list()?.isEmpty() == true else target.length() == 0L)
+    try {
+      check(inspect(source) == directory && owned())
+      Os.rename(source.path, target.path)
+    } catch (error: Exception) {
+      if (owned()) target.delete()
+      throw error
+    }
+  }
+
+  private fun cleanup(slot: File, item: TrashItem) {
+    runCatching {
+      check(inspect(slot) && slot.list()?.singleOrNull() == "metadata")
+      if (read(slot) == item && File(slot, "metadata").delete()) slot.delete()
+    }
+  }
+}

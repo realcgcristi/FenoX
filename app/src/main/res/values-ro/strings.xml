@@ -113,9 +113,9 @@
     <string name="open_with_title">Deschide cu</string>
     <string name="open_with_failed">Nicio aplicație nu poate deschide acest fișier</string>
     <string name="share_failed">Nicio aplicație nu poate partaja acest fișier</string>
-    <string name="delete_title">Ștergi?</string>
-    <string name="delete_message_single">„%1$s” va fi șters definitiv. Această acțiune nu poate fi anulată.</string>
-    <string name="delete_message_multiple">%1$d elemente vor fi șterse definitiv. Această acțiune nu poate fi anulată.</string>
+    <string name="delete_title">Muți în coș?</string>
+    <string name="delete_message_single">Poți restaura „%1$s” din coș pe ecranul principal.</string>
+    <string name="delete_message_multiple">Poți restaura cele %1$d elemente din coș pe ecranul principal.</string>
     <string name="delete_cancel">Anulează</string>
     <plurals name="deleted_items">
         <item quantity="one">Șters %1$d element</item>
@@ -260,4 +260,9 @@
     <string name="grid_view">Vizualizare grilă</string>
     <string name="list_view">Vizualizare listă</string>
     <string name="multiple_folders">mai multe dosare</string>
+    <string name="bin_move">Mută în coș</string>
+    <string name="bin_moved">Mutat în coș</string>
+    <string name="bin_restored">Restaurat din coș</string>
+    <string name="bin_failed">Nu s-au putut muta în coș %1$d elemente</string>
+    <string name="bin_undo_failed">Nu s-au putut restaura %1$d elemente. Verifică coșul.</string>
 </resources>

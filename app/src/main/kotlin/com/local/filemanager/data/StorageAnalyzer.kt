@@ -64,6 +64,7 @@ class StorageAnalyzer(private val context: Context) {
         null
       } ?: continue
       for (child in children) {
+        if (dir == root && Trash.reserved(child.path)) continue
         try {
           if (child.isDirectory) {
             // Skip Android/data and Android/obb (app-private, unreadable on Android 11+).

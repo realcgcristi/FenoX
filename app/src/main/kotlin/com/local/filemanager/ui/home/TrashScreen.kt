@@ -1,0 +1,257 @@
+package com.local.filemanager.ui.home
+
+import android.text.format.DateUtils
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.DeleteForever
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.RestoreFromTrash
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import com.local.filemanager.R
+import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.Trash
+import com.local.filemanager.data.TrashItem
+import com.local.filemanager.ui.icons.FileRowIcon
+import com.local.filemanager.ui.icons.FolderRowIcon
+import com.local.filemanager.ui.icons.fileKindFor
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private data class Change(val items: List<TrashItem>, val restore: Boolean) {
+  fun apply(repository: FileRepository): List<String> {
+    val completed = items.mapNotNull { item ->
+      runCatching {
+        if (restore) Trash.restore(item)?.absolutePath
+        else item.path.takeIf { Trash.delete(item) }
+      }.getOrNull()
+    }
+    repository.notifyFilesChanged(if (restore) completed else emptyList())
+    return completed
+  }
+}
+
+@Composable
+fun TrashScreen(onBack: () -> Unit) {
+  val context = LocalContext.current
+  val resources = LocalResources.current
+  val repository = remember(context) { FileRepository(context.applicationContext) }
+  val root = remember(repository) { repository.root.absolutePath + "/" }
+  val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+  val snackbar = remember { SnackbarHostState() }
+  val scope = rememberCoroutineScope()
+  var result by remember { mutableStateOf<Result<List<TrashItem>>?>(null) }
+  var pending by remember { mutableStateOf<Change?>(null) }
+  var busy by remember { mutableStateOf(false) }
+
+  fun refresh(change: Change? = null) {
+    if (busy) return
+    busy = true
+    scope.launch {
+      val completed = withContext(Dispatchers.IO) { change?.apply(repository).orEmpty() }
+      result = withContext(Dispatchers.IO) {
+        runCatching {
+          check(repository.hasStorageAccess())
+          Trash.list()
+        }
+      }
+      busy = false
+      if (change != null) {
+        val message = when {
+          completed.size != change.items.size ->
+            resources.getString(R.string.trash_failed, completed.size, change.items.size)
+          !change.restore -> resources.getString(R.string.trash_deleted)
+          completed.size == 1 -> resources.getString(R.string.trash_restored, completed.single().removePrefix(root))
+          else -> resources.getString(R.string.trash_restored_all)
+        }
+        snackbar.currentSnackbarData?.dismiss()
+        snackbar.showSnackbar(message)
+      }
+    }
+  }
+
+  LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh() }
+  Scaffold(
+    modifier = Modifier.nestedScroll(behavior.nestedScrollConnection),
+    snackbarHost = { SnackbarHost(snackbar) },
+    topBar = {
+      MediumFlexibleTopAppBar(
+        title = { Text(stringResource(R.string.trash)) },
+        navigationIcon = {
+          FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
+          }
+        },
+        actions = {
+          IconButton(onClick = { refresh() }, enabled = !busy) {
+            Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh))
+          }
+        },
+        scrollBehavior = behavior,
+      )
+    },
+  ) { padding ->
+    val entries = result?.getOrNull()
+    Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
+      when {
+        result == null -> CircularProgressIndicator()
+        entries == null || entries.isEmpty() -> Column(
+          Modifier.padding(24.dp),
+          horizontalAlignment = Alignment.CenterHorizontally,
+          verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          Icon(Icons.Rounded.DeleteOutline, null, Modifier.size(48.dp))
+          Text(
+            stringResource(if (entries == null) R.string.trash_unavailable else R.string.trash_empty),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+          )
+          if (entries == null) FilledTonalButton(onClick = { refresh() }, enabled = !busy) {
+            Text(stringResource(R.string.refresh))
+          }
+        }
+        else -> LazyColumn(
+          modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
+          contentPadding = PaddingValues(16.dp),
+          verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+        ) {
+          item {
+            Text(
+              stringResource(R.string.trash_hint),
+              Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
+              style = MaterialTheme.typography.bodyMedium,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+          if (entries.size > 1) item {
+            FlowRow(
+              modifier = Modifier.padding(bottom = 12.dp),
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+              FilledTonalButton(enabled = !busy, onClick = { pending = Change(entries, true) }) {
+                Text(stringResource(R.string.trash_restore_all))
+              }
+              TextButton(enabled = !busy, onClick = { pending = Change(entries, false) }) {
+                Text(stringResource(R.string.trash_empty_action))
+              }
+            }
+          }
+          itemsIndexed(entries, key = { _, item -> item.id }) { index, item ->
+            val file = File(item.path.removePrefix(root))
+            val parent = file.parent ?: stringResource(R.string.cat_internal_storage)
+            val date = DateUtils.formatDateTime(context, item.deleted, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME)
+            SegmentedListItem(
+              shapes = ListItemDefaults.segmentedShapes(index, entries.size),
+              colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+              leadingContent = {
+                if (item.isDirectory) FolderRowIcon(Modifier.size(32.dp))
+                else FileRowIcon(Modifier.size(32.dp), fileKindFor(file.name))
+              },
+              supportingContent = {
+                Column {
+                  Text(parent, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                  Text(date, style = MaterialTheme.typography.bodySmall)
+                }
+              },
+              trailingContent = {
+                Row {
+                  FilledTonalIconButton(enabled = !busy, onClick = { refresh(Change(listOf(item), true)) }) {
+                    Icon(Icons.Rounded.RestoreFromTrash, stringResource(R.string.trash_restore_item, file.name))
+                  }
+                  IconButton(enabled = !busy, onClick = { pending = Change(listOf(item), false) }) {
+                    Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_delete_item, file.name))
+                  }
+                }
+              },
+            ) {
+              Text(file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            }
+          }
+        }
+      }
+      if (busy && entries != null) LinearWavyProgressIndicator(modifier = Modifier.align(Alignment.TopCenter))
+    }
+  }
+  pending?.let { change ->
+    val action = when {
+      change.restore -> R.string.trash_restore_all
+      change.items.size == 1 -> R.string.trash_permanent
+      else -> R.string.trash_empty_action
+    }
+    AlertDialog(
+      onDismissRequest = { pending = null },
+      title = { Text(stringResource(action)) },
+      text = {
+        val message = when {
+          change.restore -> stringResource(R.string.trash_restore_message)
+          change.items.size == 1 -> stringResource(R.string.trash_delete_message, change.items.single().path.removePrefix(root))
+          else -> stringResource(R.string.trash_empty_message)
+        }
+        Text(message, Modifier.verticalScroll(rememberScrollState()))
+      },
+      confirmButton = {
+        Button(
+          enabled = !busy,
+          onClick = {
+            pending = null
+            refresh(change)
+          },
+        ) { Text(stringResource(if (change.restore) action else R.string.trash_permanent)) }
+      },
+      dismissButton = {
+        TextButton(onClick = { pending = null }) { Text(stringResource(R.string.delete_cancel)) }
+      },
+    )
+  }
+}

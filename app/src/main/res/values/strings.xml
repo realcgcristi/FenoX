@@ -108,9 +108,9 @@
     <string name="open_with_title">Open with</string>
     <string name="open_with_failed">No app can open this file</string>
     <string name="share_failed">No app can share this file</string>
-    <string name="delete_title">Delete?</string>
-    <string name="delete_message_single">“%1$s” will be permanently deleted. This can’t be undone.</string>
-    <string name="delete_message_multiple">%1$d items will be permanently deleted. This can’t be undone.</string>
+    <string name="delete_title">Move to Trash?</string>
+    <string name="delete_message_single">You can restore “%1$s” from Trash on the home screen.</string>
+    <string name="delete_message_multiple">You can restore these %1$d items from Trash on the home screen.</string>
     <string name="delete_cancel">Cancel</string>
     <plurals name="deleted_items">
         <item quantity="one">Deleted %1$d item</item>
@@ -258,4 +258,9 @@
     <string name="grid_view">Grid view</string>
     <string name="list_view">List view</string>
     <string name="multiple_folders">multiple folders</string>
+    <string name="bin_move">Move to Trash</string>
+    <string name="bin_moved">Moved to Trash</string>
+    <string name="bin_restored">Restored from Trash</string>
+    <string name="bin_failed">Couldn’t move %1$d to Trash</string>
+    <string name="bin_undo_failed">Couldn’t restore %1$d. Check Trash.</string>
 </resources>

@@ -118,9 +118,9 @@
     <string name="open_with_title">Открыть с помощью</string>
     <string name="open_with_failed">Нет приложения для открытия этого файла</string>
     <string name="share_failed">Нет приложения для отправки этого файла</string>
-    <string name="delete_title">Удалить?</string>
-    <string name="delete_message_single">«%1$s» будет удалён безвозвратно. Это действие нельзя отменить.</string>
-    <string name="delete_message_multiple">%1$d элементов будут удалены безвозвратно. Это действие нельзя отменить.</string>
+    <string name="delete_title">Переместить в корзину?</string>
+    <string name="delete_message_single">«%1$s» можно восстановить из корзины на главном экране.</string>
+    <string name="delete_message_multiple">Можно восстановить элементы (%1$d) из корзины на главном экране.</string>
     <string name="delete_cancel">Отмена</string>
     <plurals name="deleted_items">
         <item quantity="one">Удалён %1$d элемент</item>
@@ -266,4 +266,9 @@
     <string name="grid_view">Сетка</string>
     <string name="list_view">Список</string>
     <string name="multiple_folders">нескольких папок</string>
+    <string name="bin_move">В корзину</string>
+    <string name="bin_moved">Перемещено в корзину</string>
+    <string name="bin_restored">Восстановлено из корзины</string>
+    <string name="bin_failed">Не удалось переместить в корзину: %1$d</string>
+    <string name="bin_undo_failed">Не удалось восстановить: %1$d. Проверьте корзину.</string>
 </resources>

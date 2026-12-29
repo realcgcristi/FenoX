@@ -60,6 +60,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -107,8 +108,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.CompressOutcome
-import com.local.filemanager.data.DeleteIssue
-import com.local.filemanager.data.DeleteResult
 import com.local.filemanager.data.EntryProperties
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileClipboardState
@@ -202,10 +201,15 @@ fun BrowserScreen(
   LaunchedEffect(viewModel) {
     viewModel.events.collect { event ->
       snackbarHostState.currentSnackbarData?.dismiss()
-      snackbarHostState.showSnackbar(
-        message = browserEventMessage(context, event),
-        duration = SnackbarDuration.Short,
-      )
+      launch {
+        val undo = (event as? BrowserEvent.Trashed)?.items?.takeIf { it.isNotEmpty() }
+        val result = snackbarHostState.showSnackbar(
+          message = browserEventMessage(context, event),
+          actionLabel = undo?.let { resources.getString(R.string.editor_undo) },
+          duration = if (undo != null) SnackbarDuration.Long else SnackbarDuration.Short,
+        )
+        if (undo != null && result == SnackbarResult.ActionPerformed) viewModel.undo(undo)
+      }
     }
   }
 
@@ -334,31 +338,13 @@ private fun browserEventMessage(context: Context, event: BrowserEvent): String =
   BrowserEvent.Busy -> context.getString(R.string.clipboard_busy)
   is BrowserEvent.PasteFinished -> pasteResultMessage(context, event.result)
   is BrowserEvent.Renamed -> context.getString(R.string.renamed_to, event.newName)
-  is BrowserEvent.Deleted -> deleteResultMessage(context, event.result)
+  is BrowserEvent.Trashed -> if (event.failed > 0) context.getString(R.string.bin_failed, event.failed)
+    else context.getString(R.string.bin_moved)
+  is BrowserEvent.Restored -> if (event.failed > 0) context.getString(R.string.bin_undo_failed, event.failed)
+    else context.getString(R.string.bin_restored)
   is BrowserEvent.Extracted -> event.folder?.let { context.getString(R.string.extracted, it) }
     ?: context.getString(R.string.extract_failed)
   is BrowserEvent.Compressed -> compressResultMessage(context, event.outcome)
-}
-
-private fun deleteResultMessage(context: Context, result: DeleteResult): String {
-  if (result.failedCount > 0 && result.deletedCount == 0) {
-    return when (result.failed.first().issue) {
-      DeleteIssue.PermissionDenied -> context.getString(R.string.delete_error_permission)
-      DeleteIssue.Failed -> context.getString(R.string.delete_error_failed)
-    }
-  }
-  val parts = ArrayList<String>()
-  if (result.deletedCount > 0) {
-    parts += context.resources.getQuantityString(
-      R.plurals.deleted_items,
-      result.deletedCount,
-      result.deletedCount,
-    )
-  }
-  if (result.failedCount > 0) {
-    parts += context.getString(R.string.delete_partial_failed, result.failedCount)
-  }
-  return if (parts.isEmpty()) context.getString(R.string.delete_error_failed) else parts.joinToString(", ")
 }
 
 private fun compressResultMessage(context: Context, outcome: CompressOutcome): String {
@@ -997,7 +983,7 @@ private fun DeleteDialog(
     confirmButton = {
       TextButton(onClick = onConfirm, enabled = !busy) {
         Text(
-          text = stringResource(R.string.action_delete),
+          text = stringResource(R.string.bin_move),
           fontSize = 14.sp,
           fontWeight = FontWeight.SemiBold,
           color = if (busy) FmError.copy(alpha = 0.5f) else FmError,

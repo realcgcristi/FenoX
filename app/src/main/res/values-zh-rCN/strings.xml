@@ -103,9 +103,9 @@
     <string name="open_with_title">打开方式</string>
     <string name="open_with_failed">没有可打开此文件的应用</string>
     <string name="share_failed">没有可分享此文件的应用</string>
-    <string name="delete_title">删除？</string>
-    <string name="delete_message_single">“%1$s”将被永久删除，且无法恢复。</string>
-    <string name="delete_message_multiple">%1$d 个项目将被永久删除，且无法恢复。</string>
+    <string name="delete_title">移至回收站？</string>
+    <string name="delete_message_single">可在主屏幕的回收站中恢复“%1$s”。</string>
+    <string name="delete_message_multiple">可在主屏幕的回收站中恢复这 %1$d 项。</string>
     <string name="delete_cancel">取消</string>
     <plurals name="deleted_items">
         <item quantity="other">已删除 %1$d 项</item>
@@ -248,4 +248,9 @@
     <string name="grid_view">网格视图</string>
     <string name="list_view">列表视图</string>
     <string name="multiple_folders">多个文件夹</string>
+    <string name="bin_move">移至回收站</string>
+    <string name="bin_moved">已移至回收站</string>
+    <string name="bin_restored">已从回收站恢复</string>
+    <string name="bin_failed">有 %1$d 项未能移至回收站</string>
+    <string name="bin_undo_failed">有 %1$d 项未能恢复。请检查回收站。</string>
 </resources>

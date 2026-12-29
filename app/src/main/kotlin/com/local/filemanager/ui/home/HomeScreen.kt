@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
@@ -125,6 +126,7 @@ fun HomeScreen(
   onProviders: () -> Unit,
   onRemote: () -> Unit,
   onLibrary: (Boolean) -> Unit,
+  onTrash: () -> Unit,
   viewModel: HomeViewModel,
   bookmarks: List<String> = emptyList(),
   onOpenBookmark: (String) -> Unit = {},
@@ -164,6 +166,7 @@ fun HomeScreen(
     stats = stats,
     refreshing = refreshing,
     onProviders = onProviders,
+    onTrash = onTrash,
     onRemote = onRemote,
     hasAccess = hasAccess,
     snackbarHostState = snackbarHostState,
@@ -211,6 +214,7 @@ internal fun HomeContent(
   onRefresh: () -> Unit,
   refreshing: Boolean = false,
   onProviders: () -> Unit = {},
+  onTrash: () -> Unit = {},
   onRemote: () -> Unit = {},
   onOpenSettings: () -> Unit,
   bookmarks: List<String> = emptyList(),
@@ -347,8 +351,27 @@ internal fun HomeContent(
               }
             }
           }
-          Shortcut(R.string.cat_new_files, stringResource(R.string.size_with_count, formatSize(stats.newFiles.sizeBytes), stats.newFiles.count),
-            onClick = { onTileClick(HomeCategory.NewFiles) }) { NewFilesIcon(it) }
+          Row(Modifier.height(IntrinsicSize.Min).padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            listOf(true, false).forEach { recent ->
+              Surface(
+                onClick = if (recent) ({ onTileClick(HomeCategory.NewFiles) }) else onTrash,
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                color = colors.surfaceContainer,
+                shape = if (recent) RoundedCornerShape(6.dp, 6.dp, 6.dp, 24.dp) else RoundedCornerShape(6.dp, 6.dp, 24.dp, 6.dp),
+              ) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                  if (recent) NewFilesIcon(Modifier.size(24.dp)) else Icon(Icons.Rounded.DeleteOutline, null)
+                  Column(Modifier.padding(start = 10.dp)) {
+                    Text(stringResource(if (recent) R.string.cat_new_files else R.string.trash), style = type.titleSmall)
+                    if (recent) {
+                      Text(stringResource(R.string.size_with_count, formatSize(stats.newFiles.sizeBytes), stats.newFiles.count),
+                        style = type.bodySmall, color = colors.onSurfaceVariant)
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
         val saved = @Composable {
           if (bookmarks.isNotEmpty()) {
