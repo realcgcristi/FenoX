@@ -29,19 +29,21 @@ material 3 is the default. if you like the way files looks on ios, go to setting
 ## stuff you can do
 
 - jump straight into downloads, documents, photos, videos, music or files modified in the last week
-- switch between a list and a grid with photo and video previews
-- search inside subfolders and see where each match lives
+- switch between a list and a grid with photo and video previews. each folder remembers its view and sort order
+- search by name, type or date, even inside subfolders. leave the name blank if all you remember is that it was a photo from last week
 - long press to select files, copy or move them, rename, share, zip or extract
 - open the folder menu to make a file or folder, show hidden files, check folder sizes or bookmark where you are
 - open a pdf, zoom into a photo or edit code with line numbers, syntax highlighting, find and replace and undo
 - undo a delete or restore files from trash. they use space until you delete them for good
 - play music in the background, rearrange the queue, change playback speed and set a sleep timer
-- skip 10 seconds either way, mute, loop or fit a video to your screen
+- skip 10 seconds either way, mute, loop or fit a video to your screen. lock the controls if you keep bumping them
 - see what's eating your storage and jump into app info from the apps list
 
 the editor handles files up to 256 KiB. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
 
-long press a file and pick more, then open with if you want to use another app
+downloads opens with the most recently modified files first. tap sort to change that or reset the folder view
+
+long press a file and pick more to copy its path, jump to its folder from search or open it in another app
 
 ## remote storage
 
