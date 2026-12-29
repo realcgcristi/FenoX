@@ -434,6 +434,7 @@ internal fun BrowserContent(
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
 
+  val keyboard = LocalSoftwareKeyboardController.current
   val deep = state.recursive && state.query.isNotBlank()
   val selectionMode = state.selectedPaths.isNotEmpty()
   val selectedEntries = if (selectionMode) state.selectedEntries else emptyList()
@@ -466,6 +467,8 @@ internal fun BrowserContent(
               BasicTextField(
                 value = state.query,
                 onValueChange = onQueryChange,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = FmAppBarContent),
                 cursorBrush = SolidColor(FmAppBarContent),
@@ -520,9 +523,10 @@ internal fun BrowserContent(
             searchActive -> {
               IconButton(
                 modifier = Modifier.label(R.string.clear_search),
+                enabled = state.query.isNotEmpty(),
                 onClick = {
                   onQueryChange("")
-                  searchActive = false
+                  keyboard?.show()
                 }
               ) {
                 CloseGlyph(tint = FmAppBarContent)
@@ -703,6 +707,7 @@ internal fun BrowserContent(
         state = state,
         onNavigateHome = onNavigateHome,
         onSegmentClick = onOpenPath,
+        searching = searchActive,
         grid = grid,
         onToggleGrid = onToggleGrid,
       )
@@ -1247,6 +1252,7 @@ private fun BreadcrumbBar(
   state: BrowserUiState,
   onNavigateHome: () -> Unit,
   onSegmentClick: (String) -> Unit,
+  searching: Boolean,
   grid: Boolean,
   onToggleGrid: () -> Unit,
 ) {
@@ -1262,7 +1268,8 @@ private fun BreadcrumbBar(
     Row(Modifier.weight(1f).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) path@{
       if (state.isRoot) {
         Text(
-          pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
+          if (searching) stringResource(R.string.internal_storage)
+          else pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
           Modifier.padding(start = 4.dp),
           style = MaterialTheme.typography.labelLarge,
           color = FmTextSecondary,
