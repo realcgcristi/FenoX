@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -80,9 +83,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -146,6 +151,11 @@ import com.local.filemanager.ui.icons.ShareGlyph
 import com.local.filemanager.ui.icons.SortGlyph
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.icons.label
+import com.kyant.backdrop.backdrops.LayerBackdrop
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.rememberGlass
+import com.local.filemanager.ui.theme.source
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.FmError
 import com.local.filemanager.ui.theme.FmAppBar
@@ -434,6 +444,8 @@ internal fun BrowserContent(
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
 
+  val glass = LocalGlass.current
+  val backdrop = rememberGlass()
   val keyboard = LocalSoftwareKeyboardController.current
   val deep = state.recursive && state.query.isNotBlank()
   val selectionMode = state.selectedPaths.isNotEmpty()
@@ -445,18 +457,32 @@ internal fun BrowserContent(
     searchActive = false
   }
 
+  val path = @Composable {
+    BreadcrumbBar(
+      state = state,
+      onNavigateHome = onNavigateHome,
+      onSegmentClick = onOpenPath,
+      searching = searchActive,
+      onSearch = if (glass && !selectionMode && !searchActive) ({ searchActive = true }) else null,
+      backdrop = backdrop,
+      grid = grid,
+      onToggleGrid = onToggleGrid,
+    )
+  }
   Scaffold(
     modifier = modifier,
     containerColor = FmCardBg,
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
-      TopAppBar(
+      BrowserBar(
+        backdrop = backdrop,
+        path = path,
         title = {
           when {
             selectionMode -> {
               Text(
                 text = stringResource(R.string.selected_count, state.selectedPaths.size),
-                style = MaterialTheme.typography.titleLarge,
+                style = if (glass) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
@@ -490,7 +516,7 @@ internal fun BrowserContent(
             else -> {
               Text(
                 text = if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
-                style = MaterialTheme.typography.titleLarge,
+                style = if (glass) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
@@ -533,8 +559,10 @@ internal fun BrowserContent(
               }
             }
             else -> {
-              IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
-                SearchGlyph()
+              if (!glass || !state.isRoot) {
+                IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
+                  SearchGlyph()
+                }
               }
               Box {
                 IconButton(onClick = { sortExpanded = true }, modifier = Modifier.label(R.string.sort)) {
@@ -634,17 +662,12 @@ internal fun BrowserContent(
             }
           }
         },
-        colors = TopAppBarDefaults.topAppBarColors(
-          containerColor = FmAppBar,
-          titleContentColor = FmAppBarContent,
-          navigationIconContentColor = FmAppBarContent,
-          actionIconContentColor = FmAppBarContent,
-        ),
       )
     },
     bottomBar = {
       if (selectionMode) {
         SelectionActionBar(
+          backdrop = backdrop,
           selectedEntries = selectedEntries,
           enabled = !state.busy,
           onCopy = onCopySelected,
@@ -660,7 +683,8 @@ internal fun BrowserContent(
         )
       } else if (clipboard.isActive) {
         Row(
-          Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp),
+          Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp).glass(backdrop)
+            .padding(if (glass) 6.dp else 0.dp),
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -698,19 +722,11 @@ internal fun BrowserContent(
       }
     },
   ) { innerPadding ->
+    val overlay = backdrop != null && state.entries.isNotEmpty() && !searchActive && !state.busy && state.hasAccess
     Column(
-      modifier = Modifier
-        .fillMaxSize()
-        .padding(innerPadding),
+      modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.padding(innerPadding)),
     ) {
-      BreadcrumbBar(
-        state = state,
-        onNavigateHome = onNavigateHome,
-        onSegmentClick = onOpenPath,
-        searching = searchActive,
-        grid = grid,
-        onToggleGrid = onToggleGrid,
-      )
+      if (!glass) path()
       if (searchActive && !selectionMode) {
         Row(
           Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -774,8 +790,13 @@ internal fun BrowserContent(
         }
         else -> LazyVerticalGrid(
           columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
-          modifier = Modifier.fillMaxSize(),
-          contentPadding = PaddingValues(horizontal = if (grid) 12.dp else 0.dp, vertical = 10.dp),
+          modifier = Modifier.fillMaxSize().source(backdrop).background(FmCardBg),
+          contentPadding = PaddingValues(
+            start = if (grid) 12.dp else 0.dp,
+            end = if (grid) 12.dp else 0.dp,
+            top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else 10.dp,
+            bottom = if (overlay) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
+          ),
         ) {
           items(state.entries, key = { it.path }) { entry ->
             FileRow(
@@ -850,7 +871,46 @@ internal fun BrowserContent(
 }
 
 @Composable
+private fun BrowserBar(
+  backdrop: LayerBackdrop?,
+  path: @Composable () -> Unit,
+  title: @Composable () -> Unit,
+  navigationIcon: @Composable () -> Unit,
+  actions: @Composable RowScope.() -> Unit,
+) {
+  if (!LocalGlass.current) {
+    TopAppBar(
+      title = title,
+      navigationIcon = navigationIcon,
+      actions = actions,
+      colors = TopAppBarDefaults.topAppBarColors(
+        containerColor = FmAppBar,
+        titleContentColor = FmAppBarContent,
+        navigationIconContentColor = FmAppBarContent,
+        actionIconContentColor = FmAppBarContent,
+      ),
+    )
+    return
+  }
+  val surface = FmCardBg
+  val scrim = Brush.verticalGradient(listOf(surface, surface.copy(alpha = 0.94f), surface.copy(alpha = 0.82f)))
+  val shade = if (backdrop == null) Modifier.background(surface) else Modifier.background(scrim)
+  Column(Modifier.fillMaxWidth().then(shade).pointerInput(Unit) {}.statusBarsPadding()) {
+    Row(
+      Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      Box(Modifier.glass(backdrop)) { navigationIcon() }
+      Box(Modifier.weight(1f).padding(horizontal = 10.dp), contentAlignment = Alignment.Center) { title() }
+      Row(Modifier.glass(backdrop), verticalAlignment = Alignment.CenterVertically, content = actions)
+    }
+    path()
+  }
+}
+
+@Composable
 private fun SelectionActionBar(
+  backdrop: LayerBackdrop?,
   selectedEntries: List<FileEntry>,
   enabled: Boolean,
   onCopy: () -> Unit,
@@ -867,13 +927,15 @@ private fun SelectionActionBar(
   val single = selectedEntries.singleOrNull()
   var expanded by remember { mutableStateOf(false) }
   val canShare = selectedEntries.none { it.isDirectory }
+  val glass = LocalGlass.current
   Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
     HorizontalFloatingToolbar(
       expanded = true,
-      contentPadding = PaddingValues(horizontal = 10.dp),
+      modifier = Modifier.glass(backdrop),
+      contentPadding = PaddingValues(horizontal = 8.dp),
       colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
-        toolbarContainerColor = MaterialTheme.colorScheme.inverseSurface,
-        toolbarContentColor = MaterialTheme.colorScheme.inverseOnSurface,
+        toolbarContainerColor = if (glass) Color.Transparent else MaterialTheme.colorScheme.inverseSurface,
+        toolbarContentColor = if (glass) FmTextPrimary else MaterialTheme.colorScheme.inverseOnSurface,
       ),
     ) {
       SelectionAction(stringResource(R.string.action_copy), enabled, onCopy) { CopyGlyph() }
@@ -942,13 +1004,13 @@ private fun SelectionAction(
   icon: @Composable () -> Unit,
 ) {
   Column(
-    modifier = Modifier.width(70.dp).height(56.dp).clip(RoundedCornerShape(20.dp))
+    modifier = Modifier.widthIn(min = 60.dp).height(60.dp).clip(RoundedCornerShape(20.dp))
       .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
   ) {
     icon()
-    Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(label, Modifier.padding(horizontal = 6.dp), style = MaterialTheme.typography.labelSmall, maxLines = 1)
   }
 }
 
@@ -1253,19 +1315,32 @@ private fun BreadcrumbBar(
   onNavigateHome: () -> Unit,
   onSegmentClick: (String) -> Unit,
   searching: Boolean,
+  onSearch: (() -> Unit)?,
+  backdrop: LayerBackdrop?,
   grid: Boolean,
   onToggleGrid: () -> Unit,
 ) {
   val scroll = rememberScrollState()
   LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
   Row(
-    modifier = Modifier.fillMaxWidth().background(FmAppBar).padding(start = 8.dp, end = 8.dp, bottom = 12.dp, top = 4.dp),
+    modifier = Modifier.fillMaxWidth().background(if (LocalGlass.current) Color.Transparent else FmAppBar)
+      .padding(start = 8.dp, end = 8.dp, bottom = 12.dp, top = 4.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     IconButton(onClick = onNavigateHome, modifier = Modifier.label(R.string.home)) {
       HomeBreadcrumbIcon()
     }
-    Row(Modifier.weight(1f).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) path@{
+    if (state.isRoot && onSearch != null) {
+      Row(
+        Modifier.weight(1f).padding(horizontal = 6.dp).glass(backdrop)
+          .clickable(onClick = onSearch, role = Role.Button).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        SearchGlyph()
+        Text(stringResource(R.string.search), style = MaterialTheme.typography.bodyLarge, color = FmSearchHint)
+      }
+    } else Row(Modifier.weight(1f).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) path@{
       if (state.isRoot) {
         Text(
           if (searching) stringResource(R.string.internal_storage)
