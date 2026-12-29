@@ -23,7 +23,8 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools platforms;android-37.0 build-tools;36.0.0
-      - run: ./gradlew check assembleDebug --no-configuration-cache
+      - id: apk
+        run: ./gradlew assembleDebug --no-configuration-cache
       - uses: actions/upload-artifact@v4
         with:
           name: FenoX
@@ -63,6 +64,8 @@ jobs:
             adb shell wm size 2200x1800
             sleep 3
             adb exec-out screencap -p > tablet.png
+      - if: "!cancelled() && steps.apk.outcome == 'success'"
+        run: ./gradlew check --no-configuration-cache
       - uses: actions/upload-artifact@v4
         if: always()
         with:
