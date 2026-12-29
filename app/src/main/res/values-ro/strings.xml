@@ -291,4 +291,7 @@
     <string name="search_all_types">Toate tipurile</string>
     <string name="search_any_time">Oricând</string>
     <string name="search_no_match">Niciun rezultat pentru aceste filtre</string>
+    <string name="deselect_item">Deselectează</string>
+    <string name="file_size_largest">Mărime fișier (descrescător)</string>
+    <string name="file_size_smallest">Mărime fișier (crescător)</string>
 </resources>

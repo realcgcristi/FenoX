@@ -33,6 +33,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -105,6 +106,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
@@ -474,6 +477,7 @@ internal fun BrowserContent(
 ) {
   var searchActive by rememberSaveable { mutableStateOf(false) }
   var sizes by rememberSaveable { mutableStateOf(false) }
+  val list = rememberLazyGridState()
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
 
@@ -599,7 +603,11 @@ internal fun BrowserContent(
                 }
               }
               Box {
-                IconButton(onClick = { sortExpanded = true }, modifier = Modifier.label(R.string.sort)) {
+                val order = stringResource(sortLabelRes(state.sort))
+                IconButton(
+                  onClick = { sortExpanded = true },
+                  modifier = Modifier.label(R.string.sort).semantics { stateDescription = order },
+                ) {
                   SortGlyph()
                 }
                 ActionMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
@@ -617,6 +625,7 @@ internal fun BrowserContent(
                         },
                         onClick = {
                           sortExpanded = false
+                          list.requestScrollToItem(0)
                           onSortChange(option)
                         },
                       )
@@ -626,6 +635,7 @@ internal fun BrowserContent(
                     text = { Text(stringResource(R.string.reset_layout)) },
                     onClick = {
                       sortExpanded = false
+                      list.requestScrollToItem(0)
                       onReset()
                     },
                   )
@@ -664,6 +674,7 @@ internal fun BrowserContent(
                   )
                   HorizontalDivider()
                   DropdownMenuItem(
+                    modifier = Modifier.semantics { toggleableState = ToggleableState(sizes) },
                     text = { Text(stringResource(R.string.folder_sizes)) },
                     trailingIcon = { Checkbox(checked = sizes, onCheckedChange = null) },
                     onClick = {
@@ -672,6 +683,7 @@ internal fun BrowserContent(
                     },
                   )
                   DropdownMenuItem(
+                    modifier = Modifier.semantics { toggleableState = ToggleableState(hidden) },
                     text = { Text(stringResource(R.string.show_hidden)) },
                     trailingIcon = { Checkbox(checked = hidden, onCheckedChange = null) },
                     onClick = {
@@ -866,6 +878,7 @@ internal fun BrowserContent(
           }
         }
         else -> LazyVerticalGrid(
+          state = list,
           columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
           modifier = Modifier.fillMaxSize().then(if (searchActive) Modifier.imePadding() else Modifier).source(backdrop).then(if (glass) {
             if (overlay) Modifier.ground() else Modifier
@@ -1552,7 +1565,7 @@ private fun FileRow(
     }
     .combinedClickable(
       enabled = enabled && included == null,
-      onLongClickLabel = stringResource(R.string.select_item),
+      onLongClickLabel = stringResource(if (selected) R.string.deselect_item else R.string.select_item),
       onClick = onClick,
       onLongClick = {
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -1659,8 +1672,8 @@ private fun sortLabelRes(option: SortOption): Int = when (option) {
   SortOption.NameDesc -> R.string.sort_name_desc
   SortOption.DateNewest -> R.string.sort_date_newest
   SortOption.DateOldest -> R.string.sort_date_oldest
-  SortOption.SizeLargest -> R.string.sort_size_largest
-  SortOption.SizeSmallest -> R.string.sort_size_smallest
+  SortOption.SizeLargest -> R.string.file_size_largest
+  SortOption.SizeSmallest -> R.string.file_size_smallest
   SortOption.CountMost -> R.string.sort_count_most
   SortOption.CountLeast -> R.string.sort_count_least
 }

@@ -154,6 +154,7 @@ fun TrashScreen(onBack: () -> Unit) {
   ) { padding ->
     val overlap = if (backdrop == null) 0.dp else padding.calculateTopPadding()
     val entries = result?.getOrNull()
+    val copies = remember(entries) { entries.orEmpty().groupingBy { File(it.path).name }.eachCount() }
     Box(Modifier.fillMaxSize().underlay(padding, backdrop), contentAlignment = Alignment.Center) {
       when {
         result == null -> CircularProgressIndicator()
@@ -207,6 +208,7 @@ fun TrashScreen(onBack: () -> Unit) {
             val file = File(item.path.removePrefix(root))
             val parent = file.parent ?: stringResource(R.string.cat_internal_storage)
             val date = DateUtils.formatDateTime(context, item.deleted, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME)
+            val target = if (copies[file.name] == 1) file.name else "${file.path}, $date"
             val shapes = ListItemDefaults.segmentedShapes(index, entries.size)
             SegmentedListItem(
               modifier = Modifier.crystal(shapes.shape),
@@ -220,7 +222,7 @@ fun TrashScreen(onBack: () -> Unit) {
                 Column {
                   Text(parent, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                   Text(date, style = MaterialTheme.typography.bodySmall)
-                  val label = stringResource(R.string.trash_restore_item, file.name)
+                  val label = stringResource(R.string.trash_restore_item, target)
                   FilledTonalButton(
                     modifier = Modifier.crystal().semantics { contentDescription = label },
                     colors = actionColors(tonal = true),
@@ -231,7 +233,7 @@ fun TrashScreen(onBack: () -> Unit) {
               },
               trailingContent = {
                 IconButton(modifier = Modifier.crystal(), enabled = !busy, onClick = { pending = Change(listOf(item), false) }) {
-                  Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_delete_item, file.name))
+                  Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_delete_item, target))
                 }
               },
             ) {

@@ -279,4 +279,7 @@
     <string name="search_all_types">所有类型</string>
     <string name="search_any_time">不限时间</string>
     <string name="search_no_match">没有符合这些筛选条件的结果</string>
+    <string name="deselect_item">取消选择</string>
+    <string name="file_size_largest">文件大小（从大到小）</string>
+    <string name="file_size_smallest">文件大小（从小到大）</string>
 </resources>

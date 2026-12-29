@@ -289,4 +289,7 @@
     <string name="search_all_types">All types</string>
     <string name="search_any_time">Any time</string>
     <string name="search_no_match">No matches for these filters</string>
+    <string name="deselect_item">Deselect</string>
+    <string name="file_size_largest">File size (largest first)</string>
+    <string name="file_size_smallest">File size (smallest first)</string>
 </resources>

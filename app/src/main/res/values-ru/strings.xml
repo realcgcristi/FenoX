@@ -297,4 +297,7 @@
     <string name="search_all_types">Все типы</string>
     <string name="search_any_time">За всё время</string>
     <string name="search_no_match">Нет совпадений по этим фильтрам</string>
+    <string name="deselect_item">Снять выделение</string>
+    <string name="file_size_largest">Размер файла (сначала большие)</string>
+    <string name="file_size_smallest">Размер файла (сначала маленькие)</string>
 </resources>
