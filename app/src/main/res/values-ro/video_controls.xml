@@ -1,0 +1,8 @@
+<resources>
+    <string name="video_back">Înapoi 10 secunde</string>
+    <string name="video_forward">Înainte 10 secunde</string>
+    <string name="video_mute">Oprește sunetul</string>
+    <string name="video_unmute">Pornește sunetul</string>
+    <string name="video_speed">Viteză de redare</string>
+    <string name="video_fill">Umple ecranul</string>
+</resources>

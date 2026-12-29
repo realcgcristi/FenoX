@@ -31,6 +31,9 @@ data class VideoPlayerUiState(
   val error: Boolean = false,
   val errorDetail: String? = null,
   val volume: Float = 1f,
+  val speed: Float = 1f,
+  val looping: Boolean = false,
+  val seekable: Boolean = false,
 )
 
 /** Owns the ExoPlayer instance for one built-in video playback screen. */
@@ -45,6 +48,7 @@ class VideoPlayerViewModel(
   val state: StateFlow<VideoPlayerUiState> = _state.asStateFlow()
 
   private var ticker: Job? = null
+  private var audible = 1f
 
   init {
     val audioAttributes = AudioAttributes.Builder()
@@ -54,18 +58,9 @@ class VideoPlayerViewModel(
     player.setAudioAttributes(audioAttributes, /* handleAudioFocus = */ true)
     player.setHandleAudioBecomingNoisy(true)
     player.addListener(object : Player.Listener {
-      override fun onIsPlayingChanged(isPlaying: Boolean) {
+      override fun onEvents(player: Player, events: Player.Events) {
         refresh()
         syncTicker()
-      }
-
-      override fun onPlaybackStateChanged(playbackState: Int) {
-        refresh()
-        syncTicker()
-      }
-
-      override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-        refresh()
       }
 
       override fun onVideoSizeChanged(videoSize: VideoSize) {
@@ -137,14 +132,32 @@ class VideoPlayerViewModel(
   }
 
   fun seekBy(deltaMs: Long) {
+    if (!player.isCurrentMediaItemSeekable) return
     val current = player.currentPosition.takeIf { it >= 0L } ?: _state.value.positionMs
     seekTo(current + deltaMs)
   }
 
-  fun setVolume(volume: Float) {
-    val clamped = volume.coerceIn(0f, 1f)
-    player.volume = clamped
-    _state.update { it.copy(volume = clamped) }
+  fun adjust(delta: Float): Float {
+    val volume = (player.volume + delta).coerceIn(0f, 1f)
+    player.volume = volume
+    return volume
+  }
+
+  fun mute() {
+    if (player.volume == 0f) {
+      player.volume = audible
+    } else {
+      audible = player.volume
+      player.volume = 0f
+    }
+  }
+
+  fun speed(value: Float) {
+    player.setPlaybackSpeed(value)
+  }
+
+  fun loop(enabled: Boolean) {
+    player.repeatMode = if (enabled) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
   }
 
   private fun refresh() {
@@ -156,6 +169,10 @@ class VideoPlayerViewModel(
         hasEnded = player.playbackState == Player.STATE_ENDED,
         positionMs = player.currentPosition.coerceAtLeast(0L),
         durationMs = duration,
+        volume = player.volume,
+        speed = player.playbackParameters.speed,
+        looping = player.repeatMode == Player.REPEAT_MODE_ONE,
+        seekable = player.isCurrentMediaItemSeekable,
       )
     }
   }

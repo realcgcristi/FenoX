@@ -1,0 +1,8 @@
+<resources>
+    <string name="video_back">后退 10 秒</string>
+    <string name="video_forward">前进 10 秒</string>
+    <string name="video_mute">静音</string>
+    <string name="video_unmute">取消静音</string>
+    <string name="video_speed">播放速度</string>
+    <string name="video_fill">填满屏幕</string>
+</resources>

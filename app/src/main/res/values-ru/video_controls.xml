@@ -1,0 +1,8 @@
+<resources>
+    <string name="video_back">Назад на 10 секунд</string>
+    <string name="video_forward">Вперёд на 10 секунд</string>
+    <string name="video_mute">Выключить звук</string>
+    <string name="video_unmute">Включить звук</string>
+    <string name="video_speed">Скорость воспроизведения</string>
+    <string name="video_fill">Заполнить экран</string>
+</resources>

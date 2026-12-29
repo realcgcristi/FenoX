@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -30,15 +31,26 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.FitScreen
+import androidx.compose.material.icons.rounded.Forward10
+import androidx.compose.material.icons.rounded.Replay10
+import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -47,19 +59,24 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,6 +91,7 @@ import com.local.filemanager.R
 import com.local.filemanager.data.formatDuration
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
+import java.text.NumberFormat
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -83,6 +101,8 @@ private data class DragHint(val kind: DragSide, val value: Float)
 
 /** Double-tap feedback, shown on the side of the screen that was tapped. */
 private data class SeekHint(val forward: Boolean, val text: String)
+
+private val speeds = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
 
 /**
  * Built-in video player: full-screen playback with an auto-hiding HUD,
@@ -103,6 +123,8 @@ fun VideoPlayerScreen(
   // HUD visibility: any interaction re-arms the auto-hide timer.
   var hudVisible by remember { mutableStateOf(true) }
   var interaction by remember { mutableIntStateOf(0) }
+  var choosing by remember { mutableStateOf(false) }
+  var fill by rememberSaveable { mutableStateOf(false) }
 
   // Seek-bar scrubbing; non-null while the thumb is being dragged (0..1).
   var scrubFraction by remember { mutableStateOf<Float?>(null) }
@@ -113,11 +135,17 @@ fun VideoPlayerScreen(
   var dragHint by remember { mutableStateOf<DragHint?>(null) }
 
   var brightness by remember { mutableFloatStateOf(readInitialBrightness(activity)) }
-  var volume by remember { mutableFloatStateOf(viewModel.state.value.volume) }
   var dragSide by remember { mutableStateOf(DragSide.None) }
 
   fun touch() {
     interaction++
+  }
+
+  fun jump(forward: Boolean) {
+    if (!viewModel.state.value.seekable) return
+    touch()
+    viewModel.seekBy(if (forward) 10_000L else -10_000L)
+    if (!hudVisible) seekHint = SeekHint(forward, if (forward) "+10s" else "−10s")
   }
 
   val timeout = LocalAccessibilityManager.current?.calculateRecommendedTimeoutMillis(
@@ -126,8 +154,8 @@ fun VideoPlayerScreen(
     containsText = true,
     containsControls = true,
   ) ?: 3500L
-  LaunchedEffect(hudVisible, interaction, state.isPlaying, scrubbing, timeout) {
-    if (hudVisible && state.isPlaying && !scrubbing) {
+  LaunchedEffect(hudVisible, interaction, state.isPlaying, scrubbing, choosing, timeout) {
+    if (hudVisible && state.isPlaying && !scrubbing && !choosing) {
       delay(timeout)
       hudVisible = false
     }
@@ -138,7 +166,7 @@ fun VideoPlayerScreen(
     if (state.hasEnded || state.error) hudVisible = true
   }
 
-  LaunchedEffect(seekHint) {
+  LaunchedEffect(seekHint, interaction) {
     if (seekHint != null) {
       delay(650L)
       seekHint = null
@@ -178,10 +206,10 @@ fun VideoPlayerScreen(
   LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.pause() }
 
   Box(modifier = modifier.fillMaxSize().background(Color.Black)) {
-    // Letterboxed video surface.
-    BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize().clipToBounds(), contentAlignment = Alignment.Center) {
       val aspect = state.videoAspect
-      val containerAspect = if (maxHeight > 0.dp) maxWidth / maxHeight else 16f / 9f
+      val containerAspect = if (maxHeight > 0.dp && maxWidth > 0.dp) maxWidth / maxHeight else aspect
+      val scale = if (fill) maxOf(aspect / containerAspect, containerAspect / aspect) else 1f
       val surfaceModifier = if (aspect >= containerAspect) {
         Modifier.fillMaxWidth().aspectRatio(aspect)
       } else {
@@ -196,7 +224,7 @@ fun VideoPlayerScreen(
           }
         },
         onRelease = { view -> viewModel.detachSurface(view) },
-        modifier = surfaceModifier,
+        modifier = surfaceModifier.graphicsLayer(scaleX = scale, scaleY = scale),
       )
     }
 
@@ -218,11 +246,7 @@ fun VideoPlayerScreen(
               hudVisible = !hudVisible
               if (hudVisible) interaction++
             },
-            onDoubleTap = { offset ->
-              val forward = offset.x >= size.width / 2f
-              viewModel.seekBy(if (forward) 10_000L else -10_000L)
-              seekHint = SeekHint(forward, if (forward) "+10s" else "−10s")
-            },
+            onDoubleTap = { offset -> jump(offset.x >= size.width / 2f) },
           )
         }
         .pointerInput(Unit) {
@@ -246,9 +270,7 @@ fun VideoPlayerScreen(
                 dragHint = DragHint(DragSide.Brightness, brightness)
               }
               DragSide.Volume -> {
-                volume = (volume + delta).coerceIn(0f, 1f)
-                viewModel.setVolume(volume)
-                dragHint = DragHint(DragSide.Volume, volume)
+                dragHint = DragHint(DragSide.Volume, viewModel.adjust(delta))
               }
               DragSide.None -> Unit
             }
@@ -289,11 +311,6 @@ fun VideoPlayerScreen(
       }
     }
 
-    // Brightness / volume swipe feedback.
-    dragHint?.let { hint ->
-      DragHintOverlay(hint = hint, modifier = Modifier.align(Alignment.Center))
-    }
-
     // Playback failure message.
     if (state.error) {
       Column(
@@ -329,7 +346,31 @@ fun VideoPlayerScreen(
       exit = fadeOut(),
       modifier = Modifier.fillMaxSize(),
     ) {
-      Box(modifier = Modifier.fillMaxSize()) {
+      BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val wide = maxWidth >= 600.dp
+        val controls = @Composable {
+          Options(
+            muted = state.volume == 0f,
+            speed = state.speed,
+            looping = state.looping,
+            fill = fill,
+            choosing = choosing,
+            onMute = {
+              touch()
+              viewModel.mute()
+            },
+            onLoop = {
+              touch()
+              viewModel.loop(it)
+            },
+            onFill = {
+              touch()
+              fill = !fill
+            },
+            onMenu = { choosing = it },
+            onSpeed = viewModel::speed,
+          )
+        }
         // Scrims for legibility over bright video.
         Box(
           modifier = Modifier
@@ -342,7 +383,7 @@ fun VideoPlayerScreen(
           modifier = Modifier
             .align(Alignment.BottomCenter)
             .fillMaxWidth()
-            .height(140.dp)
+            .height(if (wide) 140.dp else 190.dp)
             .background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Black.copy(alpha = 0.76f))),
         )
 
@@ -368,6 +409,7 @@ fun VideoPlayerScreen(
               .weight(1f)
               .padding(horizontal = 4.dp),
           )
+          if (wide && !state.error) controls()
           IconButton(
             modifier = Modifier.label(R.string.player_rotate),
             onClick = {
@@ -391,27 +433,50 @@ fun VideoPlayerScreen(
             state.isPlaying -> R.string.player_pause
             else -> R.string.player_play
           }
-          FilledIconButton(
-            onClick = {
-              touch()
-              if (state.hasEnded) viewModel.replay() else viewModel.togglePlayPause()
-            },
-            modifier = Modifier.align(Alignment.Center).size(72.dp).label(action),
-            colors = IconButtonDefaults.filledIconButtonColors(
-              containerColor = Color.Black.copy(alpha = 0.72f),
-              contentColor = Color.White,
-            ),
-            shapes = IconButtonDefaults.shapes(
-              shape = if (state.isPlaying) RoundedCornerShape(22.dp) else CircleShape,
-              pressedShape = RoundedCornerShape(16.dp),
-            ),
+          val buttons = IconButtonDefaults.filledIconButtonColors(
+            containerColor = Color.Black.copy(alpha = 0.72f),
+            contentColor = Color.White,
+          )
+          Row(
+            modifier = Modifier.align(Alignment.Center).displayCutoutPadding().padding(bottom = if (wide) 0.dp else 48.dp),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            verticalAlignment = Alignment.CenterVertically,
           ) {
-            val icon = Modifier.size(36.dp)
-            when {
-              state.isBuffering -> CircularProgressIndicator(modifier = icon, color = Color.White, strokeWidth = 3.dp)
-              state.hasEnded -> ReplayGlyph(icon)
-              state.isPlaying -> PauseGlyph(icon)
-              else -> PlayGlyph(icon)
+            FilledIconButton(
+              onClick = { jump(false) },
+              enabled = state.seekable,
+              modifier = Modifier.size(52.dp),
+              colors = buttons,
+            ) {
+              Icon(Icons.Rounded.Replay10, stringResource(R.string.video_back), Modifier.size(30.dp))
+            }
+            FilledIconButton(
+              onClick = {
+                touch()
+                if (state.hasEnded) viewModel.replay() else viewModel.togglePlayPause()
+              },
+              modifier = Modifier.size(72.dp).label(action),
+              colors = buttons,
+              shapes = IconButtonDefaults.shapes(
+                shape = if (state.isPlaying) RoundedCornerShape(22.dp) else CircleShape,
+                pressedShape = RoundedCornerShape(16.dp),
+              ),
+            ) {
+              val icon = Modifier.size(36.dp)
+              when {
+                state.isBuffering -> CircularProgressIndicator(modifier = icon, color = Color.White, strokeWidth = 3.dp)
+                state.hasEnded -> ReplayGlyph(icon)
+                state.isPlaying -> PauseGlyph(icon)
+                else -> PlayGlyph(icon)
+              }
+            }
+            FilledIconButton(
+              onClick = { jump(true) },
+              enabled = state.seekable,
+              modifier = Modifier.size(52.dp),
+              colors = buttons,
+            ) {
+              Icon(Icons.Rounded.Forward10, stringResource(R.string.video_forward), Modifier.size(30.dp))
             }
           }
         }
@@ -426,7 +491,7 @@ fun VideoPlayerScreen(
               .align(Alignment.BottomCenter)
               .fillMaxWidth()
               .displayCutoutPadding()
-              .padding(horizontal = 12.dp, vertical = 6.dp),
+              .padding(start = 12.dp, end = 12.dp, bottom = if (wide) 6.dp else 64.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
             Text(
@@ -458,7 +523,7 @@ fun VideoPlayerScreen(
                 inactiveTrackColor = Color.White.copy(alpha = 0.28f),
               ),
               modifier = Modifier.weight(1f).label(R.string.player_seek),
-              enabled = duration > 0L,
+              enabled = state.seekable && duration > 0L,
             )
             Text(
               text = if (duration > 0L) formatDuration(duration) else "--:--",
@@ -469,8 +534,89 @@ fun VideoPlayerScreen(
               modifier = Modifier.padding(horizontal = 4.dp),
             )
           }
+          if (!wide) {
+            Box(Modifier.align(Alignment.BottomCenter).displayCutoutPadding().padding(bottom = 8.dp)) {
+              controls()
+            }
+          }
         }
       }
+    }
+    dragHint?.let { hint ->
+      DragHintOverlay(hint = hint, modifier = Modifier.align(Alignment.Center))
+    }
+  }
+}
+
+@Composable
+private fun Options(
+  muted: Boolean,
+  speed: Float,
+  looping: Boolean,
+  fill: Boolean,
+  choosing: Boolean,
+  onMute: () -> Unit,
+  onLoop: (Boolean) -> Unit,
+  onFill: () -> Unit,
+  onMenu: (Boolean) -> Unit,
+  onSpeed: (Float) -> Unit,
+) {
+  val locale = LocalConfiguration.current.locales[0]
+  val numbers = remember(locale) { NumberFormat.getNumberInstance(locale) }
+  fun rate(value: Float) = "${numbers.format(value)}×"
+  val current = rate(speed)
+
+  Row(
+    modifier = Modifier.background(Color.Black.copy(alpha = 0.64f), CircleShape).padding(horizontal = 6.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    IconButton(onClick = onMute, modifier = Modifier.label(if (muted) R.string.video_unmute else R.string.video_mute)) {
+      VolumeGlyph(muted = muted)
+    }
+    Box {
+      TextButton(
+        onClick = { onMenu(true) },
+        modifier = Modifier.label(R.string.video_speed).semantics { stateDescription = current },
+      ) {
+        Text(current, color = Color.White, maxLines = 1)
+      }
+      DropdownMenu(
+        expanded = choosing,
+        onDismissRequest = { onMenu(false) },
+        containerColor = Color(0xFF202020),
+      ) {
+        speeds.forEach { value ->
+          val active = value == speed
+          DropdownMenuItem(
+            modifier = Modifier.semantics { selected = active },
+            text = { Text(rate(value), color = Color.White) },
+            trailingIcon = { if (active) Icon(Icons.Rounded.Check, null, tint = Color.White) },
+            onClick = {
+              onMenu(false)
+              onSpeed(value)
+            },
+          )
+        }
+      }
+    }
+    IconToggleButton(
+      checked = looping,
+      onCheckedChange = onLoop,
+      modifier = Modifier.label(R.string.player_repeat),
+    ) {
+      RepeatGlyph(
+        modifier = Modifier.background(if (looping) Color.White else Color.Transparent, CircleShape).padding(5.dp).size(24.dp),
+        tint = if (looping) Color.Black else Color.White,
+        one = looping,
+      )
+    }
+    IconButton(onClick = onFill) {
+      Icon(
+        if (fill) Icons.Rounded.FitScreen else Icons.Rounded.ZoomOutMap,
+        stringResource(if (fill) R.string.viewer_fit else R.string.video_fill),
+        tint = Color.White,
+      )
     }
   }
 }
