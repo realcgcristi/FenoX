@@ -24,6 +24,8 @@ open the [latest successful build](https://github.com/realcgcristi/FenoX/actions
 
 android 7 or newer. allow file access if you want to browse local storage. you can connect a folder through the android file picker without giving the app access to everything
 
+material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too
+
 ## stuff you can do
 
 - jump straight into downloads, documents, photos, videos, music or files modified in the last week
@@ -32,7 +34,9 @@ android 7 or newer. allow file access if you want to browse local storage. you c
 - long press to select files, copy or move them, rename, share, zip or extract
 - open the folder menu to make a file or folder, show hidden files, check folder sizes or bookmark where you are
 - open a pdf, zoom into a photo or edit code with line numbers, syntax highlighting, find and replace and undo
-- play music in the background and move stuff around in the queue
+- undo a delete or restore files from trash. they use space until you delete them for good
+- play music in the background, rearrange the queue, change playback speed and set a sleep timer
+- skip 10 seconds either way, mute, loop or fit a video to your screen
 - see what's eating your storage and jump into app info from the apps list
 
 the editor handles files up to 256 KiB. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
@@ -49,6 +53,12 @@ connect a folder from an installed storage provider or enter a server address un
 
 tap a file to download it or use upload to pick one from your phone. direct connections only keep your password for the session. android remembers the folders you connect until you disconnect them
 
+## updates
+
+open settings and tap check for updates. you can view releases in your browser while signed in to github. for an in-app check, use a fine-grained token with read-only contents access to just this repo. FenoX doesn't save it
+
+this checks stable releases, not every actions build
+
 ## build
 
 jdk 17 and android sdk 37.0
@@ -63,4 +73,4 @@ the apk ends up in `app/build/outputs/apk/debug/`
 
 forked from [nighter000/Fenox](https://github.com/nighter000/Fenox). thanks to nighter for the original app
 
-[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt)
+[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights)
