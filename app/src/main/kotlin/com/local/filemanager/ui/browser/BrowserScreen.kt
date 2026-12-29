@@ -129,6 +129,7 @@ import com.local.filemanager.playback.fileEntryToTrack
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.BookmarkGlyph
 import com.local.filemanager.ui.icons.ChevronRightGlyph
+import com.local.filemanager.ui.icons.CheckGlyph
 import com.local.filemanager.ui.icons.CloseGlyph
 import com.local.filemanager.ui.icons.CompressGlyph
 import com.local.filemanager.ui.icons.CopyGlyph
@@ -573,6 +574,8 @@ internal fun BrowserContent(
                     .filter { it != SortOption.CountMost && it != SortOption.CountLeast }
                     .forEach { option ->
                       DropdownMenuItem(
+                        modifier = Modifier.semantics { selected = option == state.sort },
+                        trailingIcon = { if (option == state.sort) CheckGlyph() },
                         text = {
                           Text(
                             text = stringResource(sortLabelRes(option)),
@@ -618,6 +621,7 @@ internal fun BrowserContent(
                       onSelectAll()
                     },
                   )
+                  HorizontalDivider()
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.folder_sizes)) },
                     trailingIcon = { Checkbox(checked = sizes, onCheckedChange = null) },
@@ -642,6 +646,7 @@ internal fun BrowserContent(
                       onToggleBookmark()
                     },
                   )
+                  HorizontalDivider()
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.settings)) },
                     leadingIcon = { SettingsGlyph() },
