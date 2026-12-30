@@ -262,8 +262,18 @@ class BrowserViewModel(
 
   // ---- Selection & clipboard ----
 
-  fun selectEntry(path: String) {
-    if (path !in _uiState.value.selectedPaths) toggleEntry(path)
+  fun range(anchor: Int, end: Int, before: Set<String>) {
+    val state = _uiState.value
+    if (state.busy || state.searching || state.renameDialog != null || state.deleteDialog != null) return
+    val entries = state.entries
+    if (anchor !in entries.indices || end !in entries.indices) return
+    val remove = entries[anchor].path in before
+    val paths = before.toMutableSet()
+    for (i in minOf(anchor, end)..maxOf(anchor, end)) {
+      if (remove) paths.remove(entries[i].path) else paths.add(entries[i].path)
+    }
+    if (state.recursive) paths.removeAll { it.ancestor(paths) != null }
+    _uiState.update { it.copy(selectedPaths = paths) }
   }
 
   fun toggleEntry(path: String) {

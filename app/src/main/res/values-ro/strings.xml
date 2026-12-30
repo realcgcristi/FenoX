@@ -257,7 +257,7 @@
     <string name="remote_duplicate">Numele există deja. Redenumește fișierul înainte de încărcare.</string>
     <string name="remote_denied">Acces refuzat. Verifică permisiunile pentru acest dosar.</string>
     <string name="select_item">Selectează</string>
-    <string name="selection_hint">Ține apăsat pe un fișier sau dosar pentru a-l selecta</string>
+    <string name="selection_hint">Ține apăsat pentru a selecta, apoi trage pentru a selecta mai multe</string>
     <string name="source_folder">Din %1$s</string>
     <string name="grid_view">Vizualizare grilă</string>
     <string name="list_view">Vizualizare listă</string>

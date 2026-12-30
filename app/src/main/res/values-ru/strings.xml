@@ -263,7 +263,7 @@
     <string name="remote_duplicate">Такое имя уже есть. Переименуйте файл перед загрузкой.</string>
     <string name="remote_denied">Доступ запрещён. Проверьте права на эту папку.</string>
     <string name="select_item">Выбрать</string>
-    <string name="selection_hint">Нажмите и удерживайте файл или папку, чтобы выбрать</string>
+    <string name="selection_hint">Удерживайте и ведите пальцем, чтобы выбрать несколько файлов</string>
     <string name="source_folder">Из %1$s</string>
     <string name="grid_view">Сетка</string>
     <string name="list_view">Список</string>

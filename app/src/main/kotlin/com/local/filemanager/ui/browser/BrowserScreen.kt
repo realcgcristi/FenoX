@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.browser
 
+import androidx.compose.ui.semantics.onLongClick
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -9,7 +10,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -93,12 +93,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
@@ -375,7 +373,7 @@ fun BrowserScreen(
       onToggleGrid = viewModel::toggleGrid,
       hidden = hidden,
       onToggleHidden = onToggleHidden,
-      onSelectEntry = { viewModel.selectEntry(it) },
+      onRange = viewModel::range,
       onToggleEntry = { viewModel.toggleEntry(it) },
       onClearSelection = { viewModel.clearSelection() },
       onCopySelected = { viewModel.copySelected() },
@@ -549,7 +547,7 @@ internal fun BrowserContent(
   onEdit: (String) -> Unit = {},
   onCreate: (Boolean) -> Unit = {},
   onSelectAll: () -> Unit = {},
-  onSelectEntry: (String) -> Unit = {},
+  onRange: (Int, Int, Set<String>) -> Unit = { _, _, _ -> },
   onToggleEntry: (String) -> Unit = {},
   onClearSelection: () -> Unit = {},
   onCopySelected: () -> Unit = {},
@@ -994,13 +992,14 @@ internal fun BrowserContent(
           }
         }
         else -> Box(Modifier.fillMaxSize()) {
-          val hint = !state.isRoot && !searchActive && !selectionMode && !clipboard.isActive
+          val hint = !state.isRoot && !searchActive && !clipboard.isActive
           LazyVerticalGrid(
             state = list,
             columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
-            modifier = Modifier.fillMaxSize().source(backdrop).then(if (glass) {
-              if (overlay) Modifier.ground() else Modifier
-            } else Modifier.background(FmCardBg)),
+            modifier = Modifier.fillMaxSize().source(backdrop)
+              .range(list, state, grid || glass, onRange).then(if (glass) {
+                if (overlay) Modifier.ground() else Modifier
+              } else Modifier.background(FmCardBg)),
             verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 0.dp),
             horizontalArrangement = Arrangement.spacedBy(if (glass && grid) 8.dp else 0.dp),
             contentPadding = PaddingValues(
@@ -1045,11 +1044,7 @@ internal fun BrowserContent(
                     }
                   }
                 },
-                onLongClick = {
-                  if (!state.busy) {
-                    if (selectionMode) onToggleEntry(entry.path) else onSelectEntry(entry.path)
-                  }
-                },
+                onSelect = { onToggleEntry(entry.path) },
               )
             }
           }
@@ -1664,9 +1659,9 @@ private fun FileRow(
   selected: Boolean,
   selectionMode: Boolean,
   onClick: () -> Unit,
-  onLongClick: () -> Unit,
+  onSelect: () -> Unit,
 ) {
-  val haptics = LocalHapticFeedback.current
+  val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
   val highlight = MaterialTheme.colorScheme.secondaryContainer
   val glass = LocalGlass.current
   val shape = RoundedCornerShape(if (grid) 24.dp else 22.dp)
@@ -1681,16 +1676,12 @@ private fun FileRow(
     .semantics {
       if (selectionMode) this.selected = selected
       if (included != null) stateDescription = included
+      else if (enabled) onLongClick(label) {
+        onSelect()
+        true
+      }
     }
-    .combinedClickable(
-      enabled = enabled && included == null,
-      onLongClickLabel = stringResource(if (selected) R.string.deselect_item else R.string.select_item),
-      onClick = onClick,
-      onLongClick = {
-        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-        onLongClick()
-      },
-    )
+    .clickable(enabled = enabled && included == null, onClick = onClick)
   val detail = included ?: parent ?: if (entry.isDirectory) {
     val preview = LocalInspectionMode.current
     val items by produceState(entry.itemCount, entry, hidden, revision) {
