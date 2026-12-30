@@ -66,17 +66,23 @@ internal fun FastScroll(
   var drag by remember(entries, sort) { mutableStateOf<Float?>(null) }
   var marker by remember { mutableStateOf("") }
   val width by animateDpAsState(if (drag != null) 10.dp else 5.dp)
+  var extent by remember { mutableStateOf(1) }
+  val length by remember(list, headers, entries.size) {
+    derivedStateOf {
+      val visible = list.layoutInfo.visibleItemsInfo
+      val clipped = visible.count { it.offset.y + it.size.height > list.layoutInfo.viewportEndOffset }
+      (entries.size + headers - visible.size + clipped).coerceIn(1, entries.size + headers - 1)
+    }
+  }
   val fraction by remember(list, headers, entries.size) {
     derivedStateOf {
-      val visible = list.layoutInfo.visibleItemsInfo.size
-      val length = (entries.size + headers - visible).coerceAtLeast(1)
       if (!list.canScrollForward) 1f else (list.firstVisibleItemIndex.toFloat() / length).coerceIn(0f, 1f)
     }
   }
 
   fun seek(position: Float) {
-    val index = (position * entries.lastIndex).roundToInt()
-    val item = entries[index]
+    val index = if (position == 1f) entries.lastIndex + headers else (position * extent).roundToInt()
+    val item = entries[(index - headers).coerceIn(entries.indices)]
     val next = when (sort) {
       SortOption.DateNewest, SortOption.DateOldest -> dates.format(Date(item.lastModified))
       SortOption.SizeLargest, SortOption.SizeSmallest -> if (item.isDirectory) folder else formatSize(item.sizeBytes)
@@ -89,7 +95,7 @@ internal fun FastScroll(
       feedback.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
       marker = next
     }
-    list.requestScrollToItem(if (index == 0) 0 else index + headers)
+    list.requestScrollToItem(index)
   }
 
   Box(modifier.fillMaxHeight().padding(vertical = 4.dp).onSizeChanged {
@@ -99,7 +105,7 @@ internal fun FastScroll(
       Modifier.offset { IntOffset(0, ((drag ?: fraction) * travel).roundToInt()) },
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      if (drag != null) {
+      if (drag != null && marker.isNotEmpty()) {
         Surface(
           modifier = Modifier.crystal(RoundedCornerShape(18.dp), selected = true),
           color = MaterialTheme.colorScheme.inverseSurface.panel(),
@@ -114,14 +120,18 @@ internal fun FastScroll(
           .semantics {
             contentDescription = label
             progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f)
-            setProgress { seek(it.coerceIn(0f, 1f)); true }
+            setProgress {
+              extent = length
+              seek(it.coerceIn(0f, 1f))
+              true
+            }
           }
           .pointerInput(list, entries, headers, sort) {
             detectVerticalDragGestures(
               onDragStart = {
                 marker = ""
+                extent = length
                 drag = fraction
-                seek(fraction)
               },
               onVerticalDrag = { change, delta ->
                 change.consume()
