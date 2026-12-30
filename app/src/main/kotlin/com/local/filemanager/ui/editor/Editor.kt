@@ -1,31 +1,18 @@
 package com.local.filemanager.ui.editor
 
-import android.graphics.Paint
-import android.graphics.Typeface
 import android.system.Os
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.OutputTransformation
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -59,12 +46,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -72,24 +60,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -110,9 +89,6 @@ import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.FileSharing
-import dev.snipme.highlights.Highlights
-import dev.snipme.highlights.model.CodeStructure
-import dev.snipme.highlights.model.PhraseLocation
 import dev.snipme.highlights.model.SyntaxLanguage
 import java.io.DataInputStream
 import java.io.File
@@ -122,11 +98,11 @@ import java.nio.CharBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private const val limit = 256 * 1024
+internal const val limit = 256 * 1024
 private val languages = buildMap<String, SyntaxLanguage> {
   fun register(language: SyntaxLanguage, extensions: String) {
     extensions.split(' ').forEach { put(it, language) }
@@ -169,14 +145,6 @@ private class TooLarge : IOException()
 private class Changed : IOException()
 
 private fun String.normalized() = replace("\r\n", "\n").replace('\r', '\n')
-
-private val newlines = InputTransformation {
-  if ('\r' in asCharSequence()) {
-    val cursor = asCharSequence().subSequence(0, selection.end).toString().normalized().length
-    replace(0, length, toString().normalized())
-    selection = TextRange(cursor)
-  }
-}
 
 private fun File.bytes(): ByteArray {
   val size = length()
@@ -289,7 +257,7 @@ private class Document(val file: File, private val bytes: ByteArray, partial: Bo
 
 private class Session(val original: File) : ViewModel() {
   var document by mutableStateOf<Document?>(null)
-  var input by mutableStateOf(TextFieldState())
+  var input by mutableStateOf(Draft(""))
   var failure by mutableIntStateOf(0)
   var busy by mutableStateOf(false)
   var conflict by mutableStateOf(false)
@@ -298,8 +266,11 @@ private class Session(val original: File) : ViewModel() {
   init {
     viewModelScope.launch {
       try {
-        val source = withContext(Dispatchers.IO) { Document(original, original.bytes()) }
-        input = TextFieldState(source.text, TextRange.Zero)
+        val (source, draft) = withContext(Dispatchers.IO) {
+          val loaded = Document(original, original.bytes())
+          loaded to Draft(loaded.text)
+        }
+        input = draft
         document = source
       } catch (_: TooLarge) {
         failure = R.string.editor_limit
@@ -314,12 +285,13 @@ private class Session(val original: File) : ViewModel() {
   fun save(copy: Boolean = false) {
     val source = document ?: return
     if (busy) return
-    val value = input.text.toString()
+    val value = input.text()
     busy = true
     conflict = false
     viewModelScope.launch {
       try {
         val updated = withContext(Dispatchers.IO) { source.write(value, copy) }
+        input.saved(updated.text)
         document = updated
         saved = updated.file
       } catch (_: Changed) {
@@ -335,18 +307,19 @@ private class Session(val original: File) : ViewModel() {
   }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun Editor(path: String, onBack: () -> Unit) {
+fun Editor(path: String, onBack: () -> Unit) = Editor(path, null, onBack)
+
+@Composable
+fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit) {
   val session: Session = viewModel(key = path) { Session(File(path)) }
   val resources = LocalResources.current
   val context = LocalContext.current
   val document = session.document
   val file = document?.file ?: session.original
   val input = session.input
-  val text = input.text.toString()
-  val dirty = document != null && text != document.text
-  val undo = input.undoState
+  val dirty = input.dirty
+  var field by remember(input) { mutableStateOf<CodeField?>(null) }
   val prefs = remember { SettingsStore.get(context) }
   var colorful by remember { mutableStateOf(prefs.syntaxColors) }
   var language by rememberSaveable(path) { mutableStateOf(languages[file.extension.lowercase()]) }
@@ -357,9 +330,6 @@ fun Editor(path: String, onBack: () -> Unit) {
   var searching by remember { mutableStateOf(false) }
   var leaving by remember { mutableStateOf(false) }
   var afterSave by remember { mutableStateOf(false) }
-  val starts = remember(text) { text.offsets() }
-  val caret = input.selection.end
-  val line = starts.binarySearch(caret).let { if (it < 0) -it - 2 else it }
 
   fun back() {
     when {
@@ -380,10 +350,15 @@ fun Editor(path: String, onBack: () -> Unit) {
   BackHandler { back() }
   LaunchedEffect(session.saved) {
     val saved = session.saved ?: return@LaunchedEffect
-    FileRepository(context).notifyFilesChanged(listOf(saved.path))
-    Toast.makeText(context, resources.getString(R.string.editor_saved, saved.name), Toast.LENGTH_SHORT).show()
     session.saved = null
-    if (afterSave && !dirty) onBack()
+    if (onSaved != null) {
+      afterSave = false
+      onSaved(saved)
+    } else {
+      FileRepository(context).notifyFilesChanged(listOf(saved.path))
+      Toast.makeText(context, resources.getString(R.string.editor_saved, saved.name), Toast.LENGTH_SHORT).show()
+      if (afterSave && !dirty) onBack()
+    }
   }
 
   val glass = LocalGlass.current
@@ -482,7 +457,7 @@ fun Editor(path: String, onBack: () -> Unit) {
           verticalAlignment = Alignment.CenterVertically,
         ) {
           Text(
-            stringResource(R.string.editor_position, line + 1, starts.size, caret - starts[line] + 1),
+            stringResource(R.string.editor_position, input.row + 1, input.count, input.column + 1),
             Modifier.weight(1f).padding(end = 8.dp),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
@@ -494,14 +469,16 @@ fun Editor(path: String, onBack: () -> Unit) {
               toolbarContainerColor = Color.Transparent, toolbarContentColor = MaterialTheme.colorScheme.onSurface,
             ) else FloatingToolbarDefaults.standardFloatingToolbarColors(),
           ) {
-            IconButton(onClick = undo::undo, enabled = undo.canUndo && !session.busy) {
+            IconButton(onClick = { field?.replay(false) }, enabled = input.canUndo && !session.busy) {
               Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.editor_undo))
             }
-            IconButton(onClick = undo::redo, enabled = undo.canRedo && !session.busy) {
+            IconButton(onClick = { field?.replay(true) }, enabled = input.canRedo && !session.busy) {
               Icon(Icons.AutoMirrored.Rounded.Redo, stringResource(R.string.editor_redo))
             }
-            IconButton(onClick = ::open, enabled = !dirty && !session.busy) {
-              Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.action_open_with))
+            if (onSaved == null) {
+              IconButton(onClick = ::open, enabled = !dirty && !session.busy) {
+                Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.action_open_with))
+              }
             }
           }
         }
@@ -516,13 +493,13 @@ fun Editor(path: String, onBack: () -> Unit) {
             .padding(vertical = 8.dp) else Modifier),
         ) {
           if (session.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-          val match = if (searching && !session.busy) Find(input) else null
-          Source(input, language, starts, line, match, session.busy, colorful, wrap)
+          val match = if (searching && !session.busy) Find(input, field) else null
+          Source(input, language, match, session.busy, colorful, wrap) { field = it }
         }
         session.failure == 0 -> CircularProgressIndicator()
         else -> Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
           Text(stringResource(session.failure))
-          ActionButton(onClick = ::open) { Text(stringResource(R.string.action_open_with)) }
+          if (onSaved == null) ActionButton(onClick = ::open) { Text(stringResource(R.string.action_open_with)) }
         }
       }
     }
@@ -530,7 +507,7 @@ fun Editor(path: String, onBack: () -> Unit) {
 
   if (jumping) {
     var number by remember { mutableStateOf("") }
-    val target = number.toIntOrNull()?.takeIf { it in 1..starts.size }
+    val target = number.toIntOrNull()?.takeIf { it in 1..input.count }
     val focus = remember { FocusRequester() }
     AlertDialog(
       modifier = Modifier.popup(AlertDialogDefaults.shape),
@@ -545,7 +522,7 @@ fun Editor(path: String, onBack: () -> Unit) {
           modifier = Modifier.focusRequester(focus),
           singleLine = true,
           isError = number.isNotEmpty() && target == null,
-          label = { Text("1…${starts.size}") },
+          label = { Text("1…${input.count}") },
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         )
       },
@@ -554,7 +531,7 @@ fun Editor(path: String, onBack: () -> Unit) {
           modifier = Modifier.crystal(),
           enabled = target != null,
           onClick = {
-            if (target != null) input.edit { selection = TextRange(starts[target - 1]) }
+            if (target != null) field?.jump(input.start(target - 1))
             jumping = false
           },
         ) { Text(stringResource(android.R.string.ok)) }
@@ -630,7 +607,7 @@ private fun display(language: SyntaxLanguage?): String = when (language) {
 }
 
 @Composable
-private fun Find(input: TextFieldState): TextRange? {
+private fun Find(input: Draft, field: CodeField?): TextRange? {
   val context = LocalContext.current
   var query by remember { mutableStateOf("") }
   var replacement by remember { mutableStateOf("") }
@@ -638,30 +615,43 @@ private fun Find(input: TextFieldState): TextRange? {
   var index by remember(query) { mutableIntStateOf(0) }
   val focus = remember { FocusRequester() }
   LaunchedEffect(Unit) { focus.requestFocus() }
-  val text = input.text.toString()
-  val hits = remember(text, query) {
-    buildList {
-      if (query.isEmpty()) return@buildList
-      var at = text.indexOf(query, ignoreCase = true)
-      while (at >= 0) {
-        add(at)
-        at = text.indexOf(query, at + query.length, ignoreCase = true)
+  val scope = rememberCoroutineScope()
+  val version = input.revision
+  val needle = query
+  val hits = key(input, version, needle) {
+    produceState(IntArray(0)) {
+      if (needle.isEmpty()) return@produceState
+      val text = input.text()
+      value = withContext(Dispatchers.Default) {
+        var entries = IntArray(64)
+        var size = 0
+        var at = text.indexOf(needle, ignoreCase = true)
+        while (at >= 0) {
+          ensureActive()
+          if (size == entries.size) entries = entries.copyOf(size * 2)
+          entries[size++] = at
+          at = text.indexOf(needle, at + needle.length, ignoreCase = true)
+        }
+        entries.copyOf(size)
       }
-    }
+    }.value
   }
   val current = if (hits.isEmpty()) 0 else index % hits.size
   val match = hits.getOrNull(current)?.let { TextRange(it, it + query.length) }
 
   fun replace(all: Boolean) {
-    if (match == null) return
+    if (match == null || field == null || input.revision != version) return
+    val text = input.text()
     val count = if (all) hits.size else 1
-    if (text.length + (replacement.length - query.length).toLong() * count > limit) {
+    val substitute = replacement.normalized()
+    if (text.length + (substitute.length - needle.length).toLong() * count > limit) {
       Toast.makeText(context, R.string.editor_limit, Toast.LENGTH_LONG).show()
       return
     }
-    input.edit {
-      if (all) replace(0, length, text.replace(query, replacement, ignoreCase = true))
-      else replace(match.start, match.end, replacement)
+    if (!all) field.replace(match.start, match.length, substitute)
+    else scope.launch {
+      val updated = withContext(Dispatchers.Default) { text.replace(needle, substitute, ignoreCase = true) }
+      if (input.revision == version && field.isEnabled) field.replace(0, text.length, updated)
     }
   }
 
@@ -723,158 +713,35 @@ private fun Find(input: TextFieldState): TextRange? {
   return match
 }
 
-private fun String.offsets(): IntArray {
-  var offset = 0
-  return IntArray(1 + count { it == '\n' }) { index ->
-    if (index > 0) offset = indexOf('\n', offset) + 1
-    offset
-  }
-}
-
 @Composable
 internal fun CodePreview(name: String, text: String) {
   val context = LocalContext.current
   val colorful = remember { SettingsStore.get(context).syntaxColors }
-  val input = remember(text) { TextFieldState(text, TextRange.Zero) }
-  val starts = remember(text) { text.offsets() }
+  val input = remember(text) { Draft(text) }
   val language = languages[name.substringAfterLast('.').lowercase()]
-  Source(input, language, starts, 0, null, readOnly = true, colorful = colorful, wrap = true)
+  Source(input, language, null, false, colorful, true)
 }
 
 @Composable
 private fun Source(
-  input: TextFieldState,
+  input: Draft,
   language: SyntaxLanguage?,
-  starts: IntArray,
-  line: Int,
   match: TextRange?,
-  readOnly: Boolean,
+  busy: Boolean,
   colorful: Boolean,
   wrap: Boolean,
+  attach: ((CodeField?) -> Unit)? = null,
 ) {
   val colors = MaterialTheme.colorScheme
-  val text = input.text.toString()
-  val scroll = rememberScrollState()
-  val horizontal = rememberScrollState()
-  var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
-  val page by remember {
-    derivedStateOf {
-      val result = layout ?: return@derivedStateOf 0
-      result.getLineStart(result.getLineForVerticalPosition(scroll.value.toFloat())) / 4096
-    }
-  }
-  val origin = ((page - 1) * 4096).coerceIn(0, text.length)
-  val window = remember(text, origin) { text.substring(origin, minOf(origin + 12288, text.length)) }
-  val syntax by produceState<Pair<String, CodeStructure>?>(null, window, language) {
-    value = null
-    if (language != null) {
-      delay(80)
-      value = withContext(Dispatchers.Default) {
-        runCatching { window to Highlights.Builder().code(window).language(language).build().getCodeStructure() }.getOrNull()
-      }
-    }
-  }
-  val tokens = syntax?.takeIf { it.first == window }?.second
-  val transform = remember(tokens, origin, colors, colorful, match) {
-    val dark = colors.surface.luminance() < 0.5f
-    fun ink(day: Long, night: Long, mono: Color = colors.onSurface): Color =
-      if (!colorful) mono else Color(if (dark) night else day)
-    OutputTransformation {
-      fun style(ranges: Set<PhraseLocation>, span: SpanStyle) {
-        for (range in ranges) {
-          val start = origin + range.start
-          val end = origin + range.end
-          if (start >= 0 && end <= length && end > start) addStyle(span, start, end)
-        }
-      }
-      if (tokens != null) {
-        val emphasis = SpanStyle(color = ink(0xFF5530A5, 0xFFCAB4FF), fontWeight = FontWeight.Bold)
-        val comment = SpanStyle(color = colors.onSurfaceVariant, fontStyle = FontStyle.Italic)
-        style(tokens.keywords, emphasis)
-        style(tokens.annotations, SpanStyle(color = ink(0xFF075DA6, 0xFF98D3FF), fontWeight = FontWeight.Bold))
-        style(tokens.literals, SpanStyle(color = ink(0xFF963C06, 0xFFFFB784, colors.onSurfaceVariant), fontWeight = FontWeight.Bold))
-        style(tokens.strings, SpanStyle(
-          background = if (colorful) Color.Transparent else colors.surfaceContainerHigh,
-          color = ink(0xFF01644D, 0xFF76DAB8, colors.onSurfaceVariant),
-        ))
-        style(tokens.comments, comment)
-        style(tokens.multilineComments, comment)
-      }
-      if (match != null && match.end <= length) {
-        addStyle(SpanStyle(color = colors.inverseOnSurface, background = colors.inverseSurface), match.start, match.end)
-      }
-    }
-  }
-
-  LaunchedEffect(match, input.selection, wrap) {
-    val result = layout ?: return@LaunchedEffect
-    val position = match?.start ?: input.selection.end
-    if (position <= result.layoutInput.text.length) {
-      val cursor = result.getCursorRect(position)
-      if (match != null || cursor.top < scroll.value || cursor.bottom > scroll.value + scroll.viewportSize) {
-        scroll.scrollTo((cursor.top.toInt() - scroll.viewportSize / 3).coerceAtLeast(0))
-      }
-    }
-  }
-  LaunchedEffect(match, input.selection, layout) {
-    val result = layout ?: return@LaunchedEffect
-    if (wrap || horizontal.viewportSize <= 0) return@LaunchedEffect
-    val position = match?.start ?: input.selection.end
-    if (position > result.layoutInput.text.length) return@LaunchedEffect
-    val x = result.getCursorRect(position).left.toInt()
-    val margin = horizontal.viewportSize / 8
-    if (x < horizontal.value || x > horizontal.value + horizontal.viewportSize - margin) {
-      horizontal.scrollTo((x - horizontal.viewportSize / 2).coerceAtLeast(0))
-    }
-  }
-  Row(Modifier.fillMaxSize().padding(top = 8.dp, bottom = 8.dp, end = 12.dp)) {
-    Numbers(starts, line, layout, scroll)
-    BasicTextField(
-      state = input,
-      readOnly = readOnly,
-      inputTransformation = newlines,
-      modifier = Modifier.weight(1f).fillMaxHeight()
-        .then(if (wrap) Modifier else Modifier.horizontalScroll(horizontal)),
-      textStyle = MaterialTheme.typography.bodyMedium.copy(
-        color = colors.onSurface,
-        fontFamily = FontFamily.Monospace,
-        fontWeight = FontWeight.Normal,
-        lineHeight = 22.sp,
-      ),
-      keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
-      cursorBrush = SolidColor(colors.primary),
-      scrollState = scroll,
-      onTextLayout = { layout = it() },
-      outputTransformation = transform,
+  key(input) {
+    AndroidView(
+      factory = { context -> CodeField(context, input, preview = attach == null).also { attach?.invoke(it) } },
+      modifier = Modifier.fillMaxSize().padding(top = 8.dp, bottom = 8.dp, end = 12.dp),
+      update = { it.configure(language, colors, colorful, wrap, match, busy) },
+      onRelease = {
+        it.release()
+        attach?.invoke(null)
+      },
     )
-  }
-}
-
-@Composable
-private fun Numbers(starts: IntArray, current: Int, layout: TextLayoutResult?, scroll: ScrollState) {
-  val colors = MaterialTheme.colorScheme
-  val density = LocalDensity.current
-  val paint = remember(density) {
-    Paint(Paint.ANTI_ALIAS_FLAG).apply {
-      typeface = Typeface.MONOSPACE
-      textAlign = Paint.Align.RIGHT
-      textSize = with(density) { 12.sp.toPx() }
-    }
-  }
-  val width = with(density) { paint.measureText(starts.size.toString()).toDp() + 28.dp }
-  Canvas(Modifier.width(width).fillMaxHeight()) {
-    if (layout == null) return@Canvas
-    val top = scroll.value.toFloat()
-    val first = layout.getLineStart(layout.getLineForVerticalPosition(top))
-    var index = starts.binarySearch(first).let { if (it < 0) -it - 1 else it }
-    while (index < starts.size && starts[index] <= layout.layoutInput.text.length) {
-      val row = layout.getLineForOffset(starts[index])
-      val y = layout.getLineBaseline(row) - top
-      if (y > size.height) break
-      paint.color = (if (index == current) colors.onSurface else colors.onSurfaceVariant).toArgb()
-      paint.isFakeBoldText = index == current
-      drawContext.canvas.nativeCanvas.drawText((index + 1).toString(), size.width - 14.dp.toPx(), y, paint)
-      index++
-    }
   }
 }
