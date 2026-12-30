@@ -286,23 +286,29 @@ private class Document(val file: File, private val bytes: ByteArray, partial: Bo
   }
 }
 
-private class Session(val original: File, line: Int) : ViewModel() {
+private class Session(val original: File) : ViewModel() {
   var document by mutableStateOf<Document?>(null)
-  var input by mutableStateOf(Draft(""))
+  var input by mutableStateOf<Draft?>(null)
+    private set
+  private var started = false
   var failure by mutableIntStateOf(0)
   var busy by mutableStateOf(false)
   var conflict by mutableStateOf(false)
   var saved by mutableStateOf<File?>(null)
 
-  init {
+  fun load(line: Int) {
+    if (started) return
+    started = true
     viewModelScope.launch {
       try {
-        val (source, draft) = withContext(Dispatchers.IO) {
+        val (source, buffer) = withContext(Dispatchers.IO) {
           val loaded = Document(original, original.bytes())
-          loaded to Draft(loaded.text, line)
+          loaded to Buffer(loaded.text)
         }
-        input = draft
-        document = source
+        androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot {
+          input = Draft(source.text, line, buffer)
+          document = source
+        }
       } catch (_: TooLarge) {
         failure = R.string.editor_limit
       } catch (_: CharacterCodingException) {
@@ -315,6 +321,7 @@ private class Session(val original: File, line: Int) : ViewModel() {
 
   fun save(copy: Boolean = false) {
     val source = document ?: return
+    val input = input ?: return
     if (busy) return
     val value = input.text()
     busy = true
@@ -343,12 +350,13 @@ fun Editor(path: String, onBack: () -> Unit, line: Int = 0) = Editor(path, null,
 
 @Composable
 fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: Int = 0) {
-  val session: Session = viewModel(key = path) { Session(File(path), line) }
+  val session: Session = viewModel(key = path) { Session(File(path)) }
+  LaunchedEffect(session) { session.load(line) }
   val resources = LocalResources.current
   val context = LocalContext.current
   val document = session.document
   val file = document?.file ?: session.original
-  val input = session.input
+  val input = session.input ?: remember(session) { Draft("") }
   var pending by remember { mutableStateOf(false) }
   val dirty = input.dirty || pending
   var field by remember(input) { mutableStateOf<CodeField?>(null) }

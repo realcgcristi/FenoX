@@ -7,14 +7,19 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-internal class Draft(private var original: String, line: Int = 0) {
-  private val content = SpannableStringBuilder(original)
+internal class Buffer(text: String) {
+  val content = SpannableStringBuilder(text)
+  val starts = LineIndex(text)
+}
+
+internal class Draft(private var original: String, line: Int = 0, buffer: Buffer = Buffer(original)) {
+  private val content = buffer.content
   private val past = ArrayDeque<Edit>()
   private val future = ArrayDeque<Edit>()
   private var cost = 0
   private var replaying = false
   private var last = 0L
-  private val starts = LineIndex(original)
+  private val starts = buffer.starts
   private val breaks = ArrayList<Int>()
 
   var revision by mutableIntStateOf(0)
@@ -170,7 +175,7 @@ internal class Draft(private var original: String, line: Int = 0) {
 private const val pageSize = 128 * 1024
 
 // line starts after the cursor are relative to the end of the document
-private class LineIndex(text: String) {
+internal class LineIndex(text: String) {
   private var length = text.length
   private var data = IntArray(65 + text.count { it == '\n' })
   private var left = 1
