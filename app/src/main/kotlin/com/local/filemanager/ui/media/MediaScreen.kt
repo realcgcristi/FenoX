@@ -39,7 +39,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
@@ -526,7 +526,7 @@ internal fun MediaContent(
         if (!metro && state.selectedBucket != null && !searchActive) {
           Breadcrumb(state.kind, state.selectedBucket.name, backdrop, onNavigateHome, onCloseBucket)
         }
-        if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+        if (state.loading || state.busy) LoadingBar(Modifier.fillMaxWidth())
       }
     },
   ) { innerPadding ->
