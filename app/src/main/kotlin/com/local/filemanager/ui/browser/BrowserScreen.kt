@@ -872,7 +872,7 @@ internal fun BrowserContent(
     }
   }
   val undoLabel = stringResource(R.string.editor_undo)
-  var scanning by rememberSaveable(state.path) { mutableStateOf(false) }
+  var scanning by rememberSaveable(state.path) { mutableStateOf(tab?.scan == true) }
   if (scanning) Scan(File(state.path), { scanning = false }) { file ->
     scanning = false
     onRefresh()

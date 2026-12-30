@@ -191,19 +191,14 @@ private fun Destinations(settingsStore: SettingsStore) {
     backStack.add(Browser(parent.takeUnless { it == root }, tab, file))
   }
 
-  var scan by remember { mutableStateOf(false) }
   val downloads = File(root, Environment.DIRECTORY_DOWNLOADS)
   Launcher(settingsStore, ::browse) { action ->
     when (action) {
       "search" -> backStack.add(Analysis(StoragePage.Search.name))
       "analysis" -> backStack.add(Analysis())
       "latest" -> backStack.add(tabs.target(downloads.path).copy(arrivals = true))
-      "scan" -> scan = true
+      "scan" -> backStack.add(tabs.target(downloads.path).copy(scan = true))
     }
-  }
-  if (scan) com.local.filemanager.ui.viewer.Scan(downloads, { scan = false }) {
-    scan = false
-    backStack.add(PreviewFile(it.path))
   }
 
   fun goHome() {

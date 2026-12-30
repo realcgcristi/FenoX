@@ -50,11 +50,11 @@ class StorageWidget : AppWidgetProvider() {
       val views = RemoteViews(context.packageName, R.layout.widget_storage)
       val options = manager.getAppWidgetOptions(id)
       val wide = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) > 210
-      val columns = if (wide) 40 else 20
+      val columns = if (wide) 20 else 10
       val total = if (wide) 200 else 100
       val filled = info.usedPercent * total / 100
-      val meter = dots(columns, 5) { x, y ->
-        val i = x * 5 + 4 - y
+      val meter = dots(columns, 10) { x, y ->
+        val i = x * 10 + 9 - y
         when {
           i == filled - 1 -> signal
           i < filled -> Color.WHITE
@@ -82,26 +82,19 @@ class ActionsWidget : AppWidgetProvider() {
       it in settings.bookmarks.value && it !in layout.hidden && !it.contains("/.")
     }
     val views = RemoteViews(context.packageName, R.layout.widget_actions)
-    fun key(button: Int, icon: Int, label: Int, text: String, action: String, pattern: IntArray) {
+    fun key(button: Int, label: Int, text: String, action: String) {
       views.setTextViewText(label, text)
       views.setContentDescription(button, text)
-      views.setImageViewBitmap(icon, dots(9, 9) { x, y ->
-        if ((pattern[y] and (256 shr x)) != 0) Color.WHITE else Color.TRANSPARENT
-      })
       views.setOnClickPendingIntent(button, context.target(action, button))
     }
-    key(R.id.widget_downloads, R.id.widget_icon0, R.id.widget_text0, app.getString(R.string.cat_downloads), "downloads",
-      intArrayOf(16, 16, 16, 146, 84, 56, 16, 257, 511))
-    key(R.id.widget_just_added, R.id.widget_icon1, R.id.widget_text1, app.getString(R.string.just_added), "latest",
-      intArrayOf(56, 198, 273, 273, 281, 257, 257, 198, 56))
-    key(R.id.widget_scan, R.id.widget_icon2, R.id.widget_text2, app.getString(R.string.scan_document), "scan",
-      intArrayOf(455, 257, 257, 0, 511, 0, 257, 257, 455))
+    key(R.id.widget_downloads, R.id.widget_text0, app.getString(R.string.cat_downloads), "downloads")
+    key(R.id.widget_just_added, R.id.widget_text1, app.getString(R.string.just_added), "latest")
+    key(R.id.widget_scan, R.id.widget_text2, app.getString(R.string.scan_document), "scan")
     if (favorite != null) {
-      key(R.id.widget_favorite, R.id.widget_icon3, R.id.widget_text3, File(favorite).name, shortcutId(favorite),
-        intArrayOf(0, 480, 287, 257, 257, 257, 257, 511, 0))
+      key(R.id.widget_favorite, R.id.widget_text3, File(favorite).name, shortcutId(favorite))
+      views.setImageViewResource(R.id.widget_icon3, R.drawable.widget_folder)
     } else {
-      key(R.id.widget_favorite, R.id.widget_icon3, R.id.widget_text3, app.getString(R.string.search), "search",
-        intArrayOf(112, 136, 260, 260, 260, 136, 116, 2, 1))
+      key(R.id.widget_favorite, R.id.widget_text3, app.getString(R.string.search), "search")
     }
     manager.updateAppWidget(ids, views)
   }
