@@ -283,32 +283,35 @@ internal fun HomeContent(
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   Scaffold(
-    modifier = modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (dots) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
-      MediumFlexibleTopAppBar(
-        title = {
-          if (dots) Matrix("FenoX", 25.sp, stringResource(R.string.app_name))
-          else Text(stringResource(R.string.app_name))
-        },
-        actions = {
-          if (hasAccess) {
-            IconButton(onClick = onSearch) {
-              Icon(Icons.Rounded.Search, stringResource(R.string.storage_search))
-            }
-            Customize(links)
-            IconButton(onClick = onRefresh, enabled = !refreshing) {
-              if (refreshing) {
-                CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
-              } else {
-                Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh))
-              }
+      val actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
+        if (hasAccess) {
+          IconButton(onClick = onSearch) {
+            Icon(Icons.Rounded.Search, stringResource(R.string.storage_search))
+          }
+          Customize(links)
+          IconButton(onClick = onRefresh, enabled = !refreshing) {
+            if (refreshing) {
+              CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+            } else {
+              Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh))
             }
           }
-          FilledTonalIconButton(onClick = onOpenSettings) {
-            Icon(Icons.Rounded.Settings, stringResource(R.string.settings))
-          }
-        },
+        }
+        FilledTonalIconButton(onClick = onOpenSettings) {
+          Icon(Icons.Rounded.Settings, stringResource(R.string.settings))
+        }
+      }
+      if (dots) {
+        androidx.compose.material3.TopAppBar(
+          title = { Matrix("FenoX", 23.sp, stringResource(R.string.app_name)) },
+          actions = actions,
+        )
+      } else MediumFlexibleTopAppBar(
+        title = { Text(stringResource(R.string.app_name)) },
+        actions = actions,
         scrollBehavior = behavior,
       )
     },
@@ -346,7 +349,7 @@ internal fun HomeContent(
               Spacer(Modifier.height(18.dp))
               if (ready && dots) {
                 val percent = storage.usedPercent.coerceIn(0, 100)
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                   Matrix("$percent%", 34.sp, stringResource(R.string.storage_used_percent, percent), Modifier.weight(1f, fill = false))
                   Column(horizontalAlignment = Alignment.End) {
                     Text(stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)), style = type.titleMedium)
@@ -426,7 +429,10 @@ internal fun HomeContent(
                         Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                       ) {
-                        if (dots) Icon(link.icon, null, Modifier.size(36.dp)) else CategoryIcon(link.category)
+                        if (dots) {
+                          val ink = if (link.category == HomeCategory.Downloads) colors.error else colors.onSurface
+                          Icon(link.icon, null, Modifier.size(36.dp), ink)
+                        } else CategoryIcon(link.category)
                         Spacer(Modifier.height(8.dp))
                         Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
                         Text(

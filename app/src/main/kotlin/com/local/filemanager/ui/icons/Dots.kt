@@ -27,10 +27,39 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.ui.theme.LocalDots
 import kotlin.math.sqrt
 
-private const val grid = 17
+private const val grid = 15
 private const val sample = 4
 private const val edge = grid * sample
 private val symbols = LruCache<Pair<ImageVector, LayoutDirection>, Path>(192)
+
+private val glyphs = mapOf(
+  "Download" to intArrayOf(16, 16, 16, 146, 84, 56, 16, 257, 511),
+  "PhotoLibrary" to intArrayOf(127, 65, 81, 69, 173, 211, 255, 256, 511),
+  "VideoLibrary" to intArrayOf(255, 129, 161, 177, 185, 177, 161, 129, 255),
+  "MusicNote" to intArrayOf(31, 31, 16, 16, 16, 240, 496, 496, 224),
+  "Description" to intArrayOf(248, 140, 138, 143, 130, 186, 130, 186, 254),
+  "Apps" to intArrayOf(438, 438, 0, 438, 438, 0, 438, 438, 0),
+  "Search" to intArrayOf(120, 132, 258, 258, 258, 132, 124, 6, 3),
+  "MoreVert" to intArrayOf(56, 56, 0, 56, 56, 0, 56, 56, 0),
+  "PhoneAndroid" to intArrayOf(124, 68, 68, 68, 68, 68, 68, 84, 124),
+  "Tab" to intArrayOf(480, 272, 287, 257, 257, 257, 257, 257, 511),
+  "VerticalSplit" to intArrayOf(511, 273, 273, 273, 273, 273, 273, 273, 511),
+  "History" to intArrayOf(60, 66, 145, 401, 473, 5, 129, 66, 60),
+  "CreateNewFolder" to intArrayOf(448, 288, 287, 273, 273, 381, 273, 273, 511),
+  "FolderSpecial" to intArrayOf(448, 288, 287, 273, 381, 313, 297, 257, 511),
+)
+
+private fun glyph(rows: IntArray): Path {
+  val step = grid / 11f
+  val radius = step * .435f
+  return Path().apply {
+    for ((y, bits) in rows.withIndex()) for (x in 0..8) if ((bits and (256 shr x)) != 0) {
+      val cx = (x + 1.5f) * step
+      val cy = (y + 1.5f) * step
+      addOval(Rect(cx - radius, cy - radius, cx + radius, cy + radius))
+    }
+  }
+}
 
 private fun dots(painter: Painter, density: Density, direction: LayoutDirection): Path {
   val bitmap = Bitmap.createBitmap(edge, edge, Bitmap.Config.ARGB_8888)
@@ -52,8 +81,8 @@ private fun dots(painter: Painter, density: Density, direction: LayoutDirection)
       for (i in start until start + sample) alpha += pixels[i] ushr 24
     }
     val coverage = alpha / (sample * sample * 255f)
-    if (coverage < 0.21f) continue
-    val radius = 0.42f * sqrt((1.45f * coverage).coerceAtMost(1f))
+    if (coverage < 0.17f) continue
+    val radius = 0.462f * sqrt((1.88f * coverage).coerceAtMost(1f))
     path.addOval(Rect(x + .5f - radius, y + .5f - radius, x + .5f + radius, y + .5f + radius))
   }
   return path
@@ -75,7 +104,11 @@ internal fun Icon(
   val painter = rememberVectorPainter(imageVector)
   val icon = remember(imageVector, density, direction) {
     val key = imageVector to direction
-    val path = symbols.get(key) ?: dots(painter, density, direction).also { symbols.put(key, it) }
+    val path = symbols.get(key) ?: run {
+      val matrix = glyphs[imageVector.name.substringAfterLast('.')]
+      val shape = if (matrix != null) glyph(matrix) else dots(painter, density, direction)
+      shape.also { symbols.put(key, it) }
+    }
     object : Painter() {
       override val intrinsicSize = with(density) { Size(24.dp.toPx(), 24.dp.toPx()) }
       override fun DrawScope.onDraw() {
