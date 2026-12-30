@@ -1,0 +1,5 @@
+<resources>
+    <string name="choose_destination">Choose a folder</string>
+    <string name="use_folder">Use this folder</string>
+    <string name="no_subfolders">No subfolders here</string>
+</resources>

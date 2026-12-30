@@ -1,0 +1,5 @@
+<resources>
+    <string name="choose_destination">Выберите папку</string>
+    <string name="use_folder">Выбрать эту папку</string>
+    <string name="no_subfolders">Нет вложенных папок</string>
+</resources>

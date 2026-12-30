@@ -1,0 +1,5 @@
+<resources>
+    <string name="choose_destination">选择文件夹</string>
+    <string name="use_folder">使用此文件夹</string>
+    <string name="no_subfolders">此处没有子文件夹</string>
+</resources>

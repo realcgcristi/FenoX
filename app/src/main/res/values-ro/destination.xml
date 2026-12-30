@@ -1,0 +1,5 @@
+<resources>
+    <string name="choose_destination">Alege un dosar</string>
+    <string name="use_folder">Folosește acest dosar</string>
+    <string name="no_subfolders">Niciun subdosar aici</string>
+</resources>
