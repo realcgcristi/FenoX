@@ -17,6 +17,7 @@ import android.Manifest
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.DocumentScanner
@@ -247,6 +248,7 @@ import com.local.filemanager.ui.theme.DotMeter
 import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.MetroBar
 import com.local.filemanager.ui.theme.MetroButton
 import com.local.filemanager.ui.theme.Matrix
@@ -982,7 +984,7 @@ internal fun BrowserContent(
   }
 
   val path = @Composable {
-    if (tabs != null && tabs.entries.size > 1 && !searchActive && !selectionMode) TabStrip(tabs)
+    if (tabs != null && tabs.entries.size > 1 && !searchActive) TabStrip(tabs)
     if (metro) MetroPath(state, onNavigateHome, onOpenPath, grid, onToggleGrid)
     else BreadcrumbBar(
       state = state,
@@ -1379,7 +1381,7 @@ internal fun BrowserContent(
         .then(if (searchActive) Modifier.imePadding() else Modifier),
     ) {
       if (!glass && !metro) path()
-      if (searchActive && !selectionMode) {
+      if (searchActive) {
         Row(
           Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
           verticalAlignment = Alignment.CenterVertically,
@@ -1388,15 +1390,16 @@ internal fun BrowserContent(
           FilterChip(
             modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
             selected = state.recursive,
+            enabled = !selectionMode,
             onClick = { onRecursive(!state.recursive) },
             label = { Text(stringResource(R.string.search_subfolders)) },
             leadingIcon = { SelectionCheckGlyph(state.recursive, Modifier.size(18.dp)) },
           )
           val filters = state.filters
-          SearchChoice(SearchType.entries, filters.type, { it.label }, R.string.search_all_types) {
+          SearchChoice(SearchType.entries, filters.type, { it.label }, R.string.search_all_types, enabled = !selectionMode) {
             onFilters(filters.copy(type = it))
           }
-          SearchChoice(Modified.entries, filters.modified, { it.label }, R.string.search_any_time) {
+          SearchChoice(Modified.entries, filters.modified, { it.label }, R.string.search_any_time, enabled = !selectionMode) {
             onFilters(filters.copy(modified = it))
           }
         }
@@ -1422,7 +1425,7 @@ internal fun BrowserContent(
           Text(stringResource(R.string.search_truncated), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall)
         }
       }
-      if (deep && selectionMode && selectedEntries.any { it.isDirectory }) {
+      if (deep && remember(state.entries) { state.entries.any { it.isDirectory } }) {
         Text(
           stringResource(R.string.folder_contents),
           Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
@@ -1505,17 +1508,21 @@ internal fun BrowserContent(
           ) {
             if (hint) {
               item(span = { GridItemSpan(maxLineSpan) }) {
-                if (downloads && !selectionMode) {
-                  Arrivals(state, if (dots) 0 else if (inset) 4 else 16) { active, source ->
+                if (downloads) {
+                  Arrivals(state, if (dots) 0 else if (inset) 4 else 16, !state.busy && !selectionMode) { active, source ->
                     list.requestScrollToItem(0)
                     onArrivals(active, source)
                   }
-                } else Text(
-                  stringResource(if (selectionMode) R.string.range_hint else R.string.selection_hint),
-                  Modifier.padding(start = if (inset) 8.dp else 20.dp, end = 12.dp, bottom = 8.dp),
-                  color = FmTextSecondary,
-                  style = MaterialTheme.typography.bodySmall,
-                )
+                } else Box(Modifier.padding(start = if (inset) 8.dp else 20.dp, end = 12.dp, bottom = 8.dp)) {
+                  for (active in listOf(false, true)) {
+                    Text(
+                      stringResource(if (active) R.string.range_hint else R.string.selection_hint),
+                      if (selectionMode == active) Modifier else Modifier.clearAndSetSemantics {}.graphicsLayer { alpha = 0f },
+                      color = FmTextSecondary,
+                      style = MaterialTheme.typography.bodySmall,
+                    )
+                  }
+                }
               }
             }
             itemsIndexed(state.entries, key = { _, entry -> entry.path }) { index, entry ->
@@ -1648,13 +1655,16 @@ private fun Loading(columns: Int, compact: Boolean, modifier: Modifier) {
 }
 
 @Composable
-internal fun <T> SearchChoice(options: List<T>, value: T, label: (T) -> Int, reset: Int, onSelect: (T) -> Unit) {
+internal fun <T> SearchChoice(
+  options: List<T>, value: T, label: (T) -> Int, reset: Int, enabled: Boolean = true, onSelect: (T) -> Unit,
+) {
   var expanded by remember { mutableStateOf(false) }
   val keyboard = LocalSoftwareKeyboardController.current
   Box {
     FilterChip(
       modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
       selected = value != options.first(),
+      enabled = enabled,
       onClick = {
         keyboard?.hide()
         expanded = true
@@ -2366,14 +2376,14 @@ private val statistics = Dispatchers.IO.limitedParallelism(2)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Arrivals(state: BrowserUiState, inset: Int, change: (Boolean, String?) -> Unit) {
+private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, change: (Boolean, String?) -> Unit) {
   var expanded by remember { mutableStateOf(false) }
   Row(
     Modifier.fillMaxWidth().padding(horizontal = inset.dp, vertical = if (LocalDots.current) 0.dp else 4.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
     FilterChip(
-      selected = state.added, onClick = { change(!state.added, null) }, enabled = !state.busy,
+      selected = state.added, onClick = { change(!state.added, null) }, enabled = enabled,
       modifier = Modifier.crystal(selected = state.added),
       shape = if (LocalDots.current) CircleShape else FilterChipDefaults.shape,
       colors = if (LocalDots.current) FilterChipDefaults.filterChipColors(
@@ -2382,13 +2392,13 @@ private fun Arrivals(state: BrowserUiState, inset: Int, change: (Boolean, String
         selectedLabelColor = FmAppBar,
         selectedLeadingIconColor = FmAppBar,
       ) else FilterChipDefaults.filterChipColors(),
-      border = if (LocalDots.current) null else FilterChipDefaults.filterChipBorder(!state.busy, state.added),
+      border = if (LocalDots.current) null else FilterChipDefaults.filterChipBorder(enabled, state.added),
       label = { Text(stringResource(R.string.just_added), maxLines = 1, overflow = TextOverflow.Ellipsis) },
       leadingIcon = if (state.added) ({ CheckGlyph() }) else null,
     )
     if (state.added && state.sources.isNotEmpty()) Box(Modifier.weight(1f, fill = false)) {
       FilterChip(
-        selected = state.source != null, onClick = { expanded = true }, enabled = !state.busy,
+        selected = state.source != null, onClick = { expanded = true }, enabled = enabled, enabled = !state.busy,
         modifier = Modifier.crystal(selected = state.source != null),
         shape = if (LocalDots.current) CircleShape else FilterChipDefaults.shape,
         label = { Text(state.source ?: stringResource(R.string.all_apps), maxLines = 1, overflow = TextOverflow.Ellipsis) },
@@ -2434,9 +2444,10 @@ private fun FileRow(
   val highlight = if (dots) MaterialTheme.colorScheme.surfaceContainerHighest
     else MaterialTheme.colorScheme.secondaryContainer
   val glass = LocalGlass.current
+  val motion = LocalMotion.current
   val scale by animateFloatAsState(
-    if (selected && !metro) 0.88f else 1f,
-    animationSpec = spring(dampingRatio = 0.62f, stiffness = 520f),
+    if (selected && !metro && motion) 0.88f else 1f,
+    animationSpec = if (motion) spring(dampingRatio = 0.62f, stiffness = 520f) else snap(),
   )
   val shape = if (dots && !grid) {
     val top = if (first) 22.dp else 0.dp
@@ -2454,7 +2465,8 @@ private fun FileRow(
       grid -> Modifier.padding(4.dp).clip(RoundedCornerShape(20.dp))
       else -> Modifier
     }
-    val fill by animateColorAsState(if (selected || marked) highlight else FmCardBg)
+    val tone = if (selected || marked) highlight else FmCardBg
+    val fill = if (motion) animateColorAsState(tone).value else tone
     tile.background(fill).then(if (marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier)
   }
   val target = surface.fillMaxWidth()
@@ -2526,7 +2538,7 @@ private fun FileRow(
   fun check(modifier: Modifier = Modifier.size(22.dp)) {
     val size by animateFloatAsState(
       if (selected) 1.12f else 0.9f,
-      animationSpec = spring(dampingRatio = 0.52f, stiffness = 530f),
+      animationSpec = if (motion) spring(dampingRatio = 0.52f, stiffness = 530f) else snap(),
     )
     val scaled = modifier.graphicsLayer {
       scaleX = size
