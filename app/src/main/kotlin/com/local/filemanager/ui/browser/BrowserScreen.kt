@@ -2464,7 +2464,7 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, change
     )
     if (state.added && state.sources.isNotEmpty()) Box(Modifier.weight(1f, fill = false)) {
       FilterChip(
-        selected = state.source != null, onClick = { expanded = true }, enabled = enabled, enabled = !state.busy,
+        selected = state.source != null, onClick = { expanded = true }, enabled = enabled,
         modifier = Modifier.crystal(selected = state.source != null),
         shape = if (LocalDots.current) CircleShape else FilterChipDefaults.shape,
         label = { Text(state.source ?: stringResource(R.string.all_apps), maxLines = 1, overflow = TextOverflow.Ellipsis) },
