@@ -79,6 +79,7 @@ private data class Status(@StringRes val message: Int, val version: String? = nu
 private suspend fun check(client: OkHttpClient, installed: String): Status = withContext(Dispatchers.IO) {
   val current = Version(installed)
   var latest: Version? = null
+  var unrecognized = false
   var page = 1
   do {
     ensureActive()
@@ -88,8 +89,17 @@ private suspend fun check(client: OkHttpClient, installed: String): Status = wit
       .header("X-GitHub-Api-Version", "2026-03-10")
       .build()
     val count = client.newCall(request).execute().use { response ->
-      if (response.code == 404) return@withContext Status(R.string.updates_empty)
-      if (response.code != 200) return@withContext Status(R.string.updates_unavailable, retry = true)
+      if (response.code != 200) {
+        val limited = response.code == 429 || response.code == 403 && (
+          response.header("X-RateLimit-Remaining") == "0" || response.header("Retry-After") != null ||
+            response.peekBody(2048L).string().contains("rate limit", ignoreCase = true)
+        )
+        return@withContext when {
+          limited -> Status(R.string.updates_limited)
+          response.code == 404 || response.code == 401 || response.code == 403 -> Status(R.string.updates_missing)
+          else -> Status(R.string.updates_service, retry = true)
+        }
+      }
       val parser = JSONTokener(response.body.string())
       val items = parser.nextValue() as JSONArray
       require(parser.nextClean() == '\u0000')
@@ -100,7 +110,10 @@ private suspend fun check(client: OkHttpClient, installed: String): Status = wit
         val preview = item.get("prerelease") as Boolean
         if (draft || preview) continue
         val tag = item.getString("tag_name")
-        if (!numeric.matches(tag)) continue
+        if (!numeric.matches(tag)) {
+          unrecognized = true
+          continue
+        }
         val release = Version(tag)
         latest = maxOf(latest ?: release, release)
       }
@@ -108,9 +121,13 @@ private suspend fun check(client: OkHttpClient, installed: String): Status = wit
     }
     page++
   } while (count == 100)
-  val stable = latest ?: return@withContext Status(R.string.updates_empty)
-  if (stable > current) Status(R.string.updates_new, stable.name)
-  else Status(R.string.updates_current, installed)
+  val stable = latest
+  when {
+    stable != null && stable > current -> Status(R.string.updates_new, stable.name)
+    unrecognized -> Status(R.string.updates_invalid)
+    stable == null -> Status(R.string.updates_empty)
+    else -> Status(R.string.updates_current, installed)
+  }
 }
 
 @Composable

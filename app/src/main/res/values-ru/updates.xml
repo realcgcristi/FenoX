@@ -6,7 +6,10 @@
     <string name="updates_unavailable">Не удалось связаться с GitHub. Проверьте подключение и повторите попытку позже.</string>
     <string name="updates_invalid">Не удалось сравнить версии. Посмотрите релизы на GitHub.</string>
     <string name="updates_browser_error">Не удалось открыть GitHub.</string>
-    <string name="updates_empty">Публичных выпусков пока нет.</string>
+    <string name="updates_missing">Репозиторий FenoX закрыт или недоступен. Если у вас есть доступ, откройте релизы в браузере.</string>
+    <string name="updates_limited">GitHub ограничил частоту проверок. Откройте релизы или повторите попытку позже.</string>
+    <string name="updates_service">GitHub не смог показать список релизов. Повторите попытку позже.</string>
+    <string name="updates_empty">Стабильных релизов пока нет.</string>
     <string name="updates_new">Доступна версия FenoX %1$s.</string>
     <string name="updates_current">FenoX %1$s не требует обновления.</string>
 </resources>
