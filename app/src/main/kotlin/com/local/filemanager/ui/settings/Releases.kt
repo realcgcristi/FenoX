@@ -162,7 +162,7 @@ private val downloads = client.newBuilder()
   }
   .build()
 
-internal suspend fun Release.fetch(context: Context, progress: (Int) -> Unit) {
+internal suspend fun Release.fetch(context: Context, progress: (Long) -> Unit) {
   val target = file(context)
   val dir = requireNotNull(target.parentFile)
   if (!dir.mkdirs() && !dir.isDirectory) throw IOException()
@@ -183,7 +183,7 @@ internal suspend fun Release.fetch(context: Context, progress: (Int) -> Unit) {
           total += n
           require(total <= size)
           out.write(buffer, 0, n)
-          progress((total * 100 / size).toInt())
+          progress(total)
         }
       }
     }

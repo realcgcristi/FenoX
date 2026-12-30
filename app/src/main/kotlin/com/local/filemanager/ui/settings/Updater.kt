@@ -11,6 +11,8 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.os.Build
+import android.os.SystemClock
+import android.text.format.Formatter
 import androidx.core.app.NotificationCompat
 import androidx.core.content.edit
 import androidx.work.Constraints
@@ -28,6 +30,7 @@ import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.localizedContext
 import java.io.File
 import java.io.IOException
+import java.text.NumberFormat
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +42,7 @@ import kotlinx.coroutines.withContext
 private const val periodic = "update-check"
 private const val download = "update-download"
 private const val notification = 171
+private const val downloading = "downloading"
 internal const val updateChannel = "updates"
 
 internal class Updater private constructor(private val app: Application) {
@@ -59,6 +63,7 @@ internal class Updater private constructor(private val app: Application) {
   val status = MutableStateFlow(restore())
 
   private fun restore(): Status? {
+    if (prefs.getString("notice", null) == downloading) dismiss()
     val encoded = prefs.getString("pending", null) ?: return null
     val apk = runCatching { Release.decode(encoded).takeIf { it.newer(installed) } }.getOrNull()
     if (apk == null) {
@@ -73,11 +78,13 @@ internal class Updater private constructor(private val app: Application) {
   )
 
   private fun forget() {
-    prefs.edit {
-      remove("pending")
-      remove("notice")
-    }
+    prefs.edit { remove("pending") }
+    dismiss()
+  }
+
+  private fun dismiss() {
     notifications.cancel(notification)
+    prefs.edit { remove("notice") }
   }
 
   suspend fun start() = withContext(Dispatchers.IO) {
@@ -100,6 +107,7 @@ internal class Updater private constructor(private val app: Application) {
     manager.enqueueUniquePeriodicWork(periodic, ExistingPeriodicWorkPolicy.KEEP, request)
   }
 
+  @Synchronized
   fun enable(value: Boolean) {
     automatic.value = value
     prefs.edit { putBoolean("auto", value) }
@@ -108,8 +116,7 @@ internal class Updater private constructor(private val app: Application) {
     } else {
       manager.cancelUniqueWork(periodic)
       manager.cancelAllWorkByTag(download)
-      notifications.cancel(notification)
-      prefs.edit { remove("notice") }
+      dismiss()
     }
   }
 
@@ -171,14 +178,26 @@ internal class Updater private constructor(private val app: Application) {
     val found = available(apk)
     try {
       if (!found.ready) {
-        status.value = found.copy(progress = 0)
-        apk.fetch(app) { status.value = found.copy(progress = it) }
+        var next = 0L
+        fun progress(bytes: Long) {
+          val percent = (bytes * 100 / apk.size).toInt()
+          if (percent == status.value?.progress) return
+          status.value = found.copy(progress = percent)
+          val now = SystemClock.elapsedRealtime()
+          if (now >= next) {
+            next = now + 500
+            remind(manual, bytes)
+          }
+        }
+        progress(0)
+        apk.fetch(app, ::progress)
       }
       status.value = found.copy(ready = true)
       remind(manual)
       true
     } catch (cancelled: CancellationException) {
       status.value = found
+      if (prefs.getString("notice", null) == downloading) dismiss()
       throw cancelled
     } catch (_: IOException) {
       status.value = found.copy(message = R.string.update_error)
@@ -203,36 +222,52 @@ internal class Updater private constructor(private val app: Application) {
       notifications.getNotificationChannel(updateChannel)?.importance != NotificationManager.IMPORTANCE_NONE
   }
 
-  fun remind(manual: Boolean = false) {
+  @Synchronized
+  fun remind(manual: Boolean = false, bytes: Long? = null) {
     val state = status.value ?: return
     val apk = state.release ?: return
-    if ((!manual && !automatic.value) || !allowed() || state.progress != null) return
+    if ((!manual && !automatic.value) || !allowed() || (state.progress != null && bytes == null)) return
     if (Build.VERSION.SDK_INT >= 33 && app.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
-    val key = apk.hash + state.ready
-    if (key == prefs.getString("notice", null)) return
+    val key = if (bytes != null) downloading else apk.hash + state.ready
+    val previous = prefs.getString("notice", null)
+    if (bytes == null && key == previous) return
     val context = SettingsStore.readAppLanguage(app).localizedContext(app)
-    if (Build.VERSION.SDK_INT >= 26) {
+    if (Build.VERSION.SDK_INT >= 26 && previous != downloading) {
       val name = context.getString(R.string.update_auto)
       notifications.createNotificationChannel(NotificationChannel(updateChannel, name, NotificationManager.IMPORTANCE_DEFAULT))
     }
     val intent = Intent(app, UpdateActivity::class.java).putExtra("install", if (state.ready) apk.hash else null)
     val action = PendingIntent.getActivity(app, notification, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-    val detail = context.getString(when {
-      state.ready -> R.string.update_ready
-      state.message == R.string.update_error -> R.string.update_error
-      else -> R.string.update_policy
-    })
-    val notice = NotificationCompat.Builder(app, updateChannel)
-      .setSmallIcon(if (state.ready) android.R.drawable.stat_sys_download_done else android.R.drawable.stat_notify_sync)
-      .setContentTitle(context.getString(R.string.updates_new, apk.tag))
-      .setContentText(detail)
-      .setStyle(NotificationCompat.BigTextStyle().bigText(detail))
-      .setContentIntent(action)
-      .setOnlyAlertOnce(true)
-      .setAutoCancel(true)
-      .build()
-    notifications.notify(notification, notice)
-    prefs.edit { putString("notice", key) }
+    val notice = NotificationCompat.Builder(app, updateChannel).setContentIntent(action)
+    if (bytes != null && state.progress != null) {
+      val percent = NumberFormat.getPercentInstance(context.resources.configuration.locales[0])
+      val done = Formatter.formatShortFileSize(context, bytes)
+      val total = Formatter.formatShortFileSize(context, apk.size)
+      notice.setSmallIcon(android.R.drawable.stat_sys_download)
+        .setContentTitle(context.getString(R.string.remote_download) + " · FenoX " + apk.tag)
+        .setContentText("$done / $total")
+        .setSubText(percent.format(state.progress / 100.0))
+        .setCategory(NotificationCompat.CATEGORY_PROGRESS)
+        .setProgress(100, state.progress, false)
+        .setOngoing(true)
+        .setSilent(true)
+        .setOnlyAlertOnce(true)
+        .setTimeoutAfter(TimeUnit.MINUTES.toMillis(6))
+    } else {
+      val detail = context.getString(when {
+        state.ready -> R.string.update_ready
+        state.message == R.string.update_error -> R.string.update_error
+        else -> R.string.update_policy
+      })
+      notice.setSmallIcon(if (state.ready) android.R.drawable.stat_sys_download_done else android.R.drawable.stat_notify_sync)
+        .setContentTitle(context.getString(R.string.updates_new, apk.tag))
+        .setContentText(detail)
+        .setStyle(NotificationCompat.BigTextStyle().bigText(detail))
+        .setOnlyAlertOnce(previous != downloading)
+        .setAutoCancel(true)
+    }
+    notifications.notify(notification, notice.build())
+    if (key != previous) prefs.edit { putString("notice", key) }
   }
 }
 
