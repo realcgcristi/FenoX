@@ -11,8 +11,8 @@ android {
     applicationId = "com.realcgcristi.FenoX"
     minSdk = 24
     targetSdk = 37
-    versionCode = 8
-    versionName = "1.6.1"
+    versionCode = 9
+    versionName = "1.6.2"
   }
 
   bundle.language.enableSplit = false
