@@ -159,6 +159,10 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.Browser
+import androidx.compose.material.icons.rounded.Tab
+import androidx.compose.material.icons.rounded.TabUnselected
+import androidx.compose.runtime.DisposableEffect
 import com.local.filemanager.ui.theme.popup
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.crystal
@@ -244,6 +248,7 @@ import kotlinx.coroutines.flow.drop
 
 @Composable
 internal fun BrowserScreen(
+  tab: Browser,
   onReview: (List<FileEntry>) -> Unit,
   viewModel: BrowserViewModel,
   onDual: (String) -> Unit,
@@ -404,6 +409,7 @@ internal fun BrowserScreen(
   ) {
     BrowserContent(
       state = state,
+      tab = tab,
       onDual = { onDual(state.path) },
       onReview = onReview,
       trail = trail,
@@ -712,6 +718,7 @@ private fun pasteResultMessage(context: Context, result: PasteResult, retry: Boo
 @Composable
 internal fun BrowserContent(
   state: BrowserUiState,
+  tab: Browser? = null,
   snackbarHostState: SnackbarHostState,
   onOpenPath: (String) -> Unit,
   onNavigateHome: () -> Unit,
@@ -781,7 +788,12 @@ internal fun BrowserContent(
   }
   var searchActive by rememberSaveable { mutableStateOf(false) }
   var sizes by rememberSaveable { mutableStateOf(false) }
-  val list = rememberLazyGridState()
+  val tabs = LocalTabs.current
+  val position = remember(tab) { tab?.let { tabs?.position(it) } }
+  val list = rememberLazyGridState(position?.first ?: 0, position?.second ?: 0)
+  if (tab != null && tabs != null && !state.loading && !searchActive) DisposableEffect(tab, list) {
+    onDispose { tabs.remember(tab, list) }
+  }
   val store = SettingsStore.get(LocalContext.current)
   val compact by store.compact.collectAsStateWithLifecycle()
   var preferred by remember(state.path) { mutableIntStateOf(store.columns(state.path)) }
@@ -824,6 +836,7 @@ internal fun BrowserContent(
   }
 
   val path = @Composable {
+    if (tabs != null && tabs.entries.size > 1 && !searchActive && !selectionMode) TabStrip(tabs)
     BreadcrumbBar(
       state = state,
       onNavigateHome = onNavigateHome,
@@ -1021,6 +1034,14 @@ internal fun BrowserContent(
                     },
                   )
                   HorizontalDivider()
+                  if (tabs != null) DropdownMenuItem(
+                    text = { Text(stringResource(R.string.tabs)) },
+                    leadingIcon = { Icon(Icons.Rounded.Tab, null) },
+                    onClick = {
+                      moreExpanded = false
+                      tabs.visible = true
+                    },
+                  )
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.dual_panes)) },
                     leadingIcon = { Icon(Icons.Rounded.VerticalSplit, null) },
@@ -1522,7 +1543,13 @@ private fun SelectionActionBar(
               onClick = { run { onEdit(single.path) } },
             )
           }
-          if (single?.isDirectory == true) StyleOption(single.path) { expanded = false }
+          if (single?.isDirectory == true) {
+            val tabs = LocalTabs.current
+            if (tabs != null) Option(R.string.new_tab, Icons.Rounded.TabUnselected) {
+              run { tabs.new(single.path) }
+            }
+            StyleOption(single.path) { expanded = false }
+          }
           if (single?.isDirectory == false) Inspect(single.path) { expanded = false }
           HorizontalDivider(Modifier.padding(vertical = 6.dp))
           if (single?.isDirectory == false && Archives.suffix(single.name).isNotEmpty()) {

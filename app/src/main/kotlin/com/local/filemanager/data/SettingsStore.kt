@@ -165,6 +165,10 @@ class SettingsStore private constructor(context: Context) {
     _home.value = layout
   }
 
+  var tabs: String
+    get() = prefs.getString("tabs", null) ?: "[]"
+    set(value) { prefs.edit().putString("tabs", value).apply() }
+
   var opened = readList("recent_opened")
     private set
 

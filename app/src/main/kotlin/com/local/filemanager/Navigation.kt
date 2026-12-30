@@ -41,6 +41,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import android.os.Environment
 import com.local.filemanager.ui.browser.Trail
+import com.local.filemanager.ui.browser.Tabs
+import com.local.filemanager.ui.browser.LocalTabs
+import com.local.filemanager.ui.browser.TabPicker
 import com.local.filemanager.ui.browser.Clipboard
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.ui.browser.LocalPanel
@@ -112,10 +115,22 @@ private fun Destinations(settingsStore: SettingsStore) {
   val currentKey = backStack.lastOrNull()
   val root = Environment.getExternalStorageDirectory().absolutePath
   val trail = remember { Trail() }
+  val tabs = remember(backStack, settingsStore) {
+    Tabs(settingsStore) { stack ->
+      trail.forward.clear()
+      while (backStack.lastOrNull() is Browser) backStack.removeLastOrNull()
+      backStack.addAll(stack)
+    }
+  }
+  if (tabs.visible) TabPicker(tabs)
   val hidden by settingsStore.hidden.collectAsStateWithLifecycle()
   LaunchedEffect(currentKey, hidden) {
     trail.hidden(hidden)
-    if (currentKey is Browser) trail.visit(currentKey.path ?: root)
+    if (!hidden) tabs.hide()
+    if (currentKey is Browser) {
+      trail.visit(currentKey.path ?: root)
+      tabs.visit(backStack.takeLastWhile { it is Browser }.filterIsInstance<Browser>())
+    }
     if (currentKey == Home) trail.forward.clear()
     when (currentKey) {
       is Browser -> settingsStore.visit(currentKey.path ?: root)
@@ -151,7 +166,8 @@ private fun Destinations(settingsStore: SettingsStore) {
   }
 
   fun browse(path: String) {
-    val target = Browser(path.takeUnless { it == root })
+    val current = backStack.lastOrNull() as? Browser
+    val target = if (current == null) tabs.target(path) else Browser(path.takeUnless { it == root }, current.tab)
     val index = backStack.indexOfLast { it == target }
     if (index < 0) {
       trail.forward.clear()
@@ -202,7 +218,9 @@ private fun Destinations(settingsStore: SettingsStore) {
           if (showMiniPlayer || transfers.isNotEmpty() || showClipboard) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
         ),
     ) {
-      CompositionLocalProvider(LocalOpened provides recent, LocalHex provides { backStack.add(HexFile(it)) }) {
+      CompositionLocalProvider(
+        LocalOpened provides recent, LocalTabs provides tabs, LocalHex provides { backStack.add(HexFile(it)) },
+      ) {
       NavDisplay(
         backStack = backStack,
         entryDecorators = listOf(
@@ -240,11 +258,12 @@ private fun Destinations(settingsStore: SettingsStore) {
             }
             entry<Browser> { key ->
               val vm: BrowserViewModel =
-                viewModel(key = "browser-${key.path ?: "root"}") {
+                viewModel(key = "browser-${key.tab}-${key.path ?: "root"}") {
                   BrowserViewModel(FileRepository(appContext), key.path, settingsStore)
                 }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               BrowserScreen(
+                tab = key,
                 onReview = ::reviewMedia,
                 hidden = hidden,
                 onEdit = { backStack.add(TextFile(it)) },
@@ -259,7 +278,7 @@ private fun Destinations(settingsStore: SettingsStore) {
                 trail = trail,
                 previous = if (backStack.getOrNull(backStack.lastIndex - 1) is Browser) ::goBack else null,
                 next = if (trail.forward.isEmpty()) null else ({
-                  trail.forward.removeLastOrNull()?.let { backStack.add(Browser(it.takeUnless { path -> path == root })) }
+                  trail.forward.removeLastOrNull()?.let { backStack.add(Browser(it.takeUnless { path -> path == root }, key.tab)) }
                 }),
                 onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
                 onPlayAudio = { tracks, index -> playAudio(tracks, index) },

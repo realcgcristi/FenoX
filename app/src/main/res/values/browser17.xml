@@ -3,4 +3,7 @@
     <string name="folder_color">Color</string>
     <string name="clipboard">Clipboard</string>
     <string name="recent_opened">Recently opened</string>
+    <string name="tabs">Tabs</string>
+    <string name="new_tab">New tab</string>
+    <string name="close_tab">Close tab</string>
 </resources>
