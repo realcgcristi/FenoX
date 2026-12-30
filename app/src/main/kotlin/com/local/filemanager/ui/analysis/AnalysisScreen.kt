@@ -10,10 +10,14 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -66,6 +70,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -98,13 +104,19 @@ import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.CategoryGlyph
 import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.icons.label
+import com.local.filemanager.ui.settings.MetroHeading
 import com.local.filemanager.ui.theme.FileManagerTheme
+import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.MetroBar
+import com.local.filemanager.ui.theme.MetroButton
+import com.local.filemanager.ui.theme.tilt
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.DotMeter
 import com.local.filemanager.ui.theme.gauge
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
+import java.util.Locale
 
 enum class StoragePage(val title: Int, val category: AnalysisCategory? = null, val reviewHint: Int? = null) {
   Overview(R.string.cat_storage_analysis),
@@ -199,14 +211,25 @@ internal fun AnalysisContent(
   modifier: Modifier = Modifier,
 ) {
   val ready = !state.loading && !state.busy
+  val metro = LocalMetro.current
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val backdrop = rememberGlass().takeIf { state.hasAccess && state.stats != null }
   Scaffold(
-    modifier = if (LocalGlass.current) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (metro || LocalGlass.current) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbarHostState) },
-    bottomBar = bottom,
+    bottomBar = {
+      if (metro) Column {
+        Box(Modifier.consumeWindowInsets(WindowInsets.navigationBars)) { bottom() }
+        MetroBar {
+          MetroButton(R.string.rescan, onRefresh, enabled = ready && state.hasAccess) {
+            Icon(Icons.Rounded.Refresh, null)
+          }
+        }
+      } else bottom()
+    },
     topBar = {
-      if (LocalGlass.current) {
+      if (metro) MetroHeading(stringResource(R.string.cat_storage_analysis), onBack)
+      else if (LocalGlass.current) {
         GlassBar(
           backdrop, stringResource(R.string.cat_storage_analysis), onBack,
           enabled = ready && state.hasAccess, refreshLabel = stringResource(R.string.rescan),
@@ -244,7 +267,7 @@ internal fun AnalysisContent(
       }
       if (!ready) {
         val progress = Modifier.padding(top = overlap).fillMaxWidth()
-        LoadingBar(progress)
+        if (metro) LinearProgressIndicator(modifier = progress, strokeCap = StrokeCap.Butt) else LoadingBar(progress)
       }
     }
   }
@@ -278,14 +301,20 @@ private fun AnalysisBody(
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   val dots = LocalDots.current
-  val rows = ListItemDefaults.segmentedColors(containerColor = colors.surfaceContainer.panel())
+  val metro = LocalMetro.current
+  val inset = if (metro) 18.dp else 16.dp
+  val rows = ListItemDefaults.segmentedColors(containerColor = if (metro) colors.surface else colors.surfaceContainer.panel())
   val sizeStyle = type.labelLarge.copy(fontFeatureSettings = "tnum")
   LazyColumn(
     modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = overlap + 8.dp, bottom = 24.dp),
+    contentPadding = PaddingValues(start = inset, end = inset, top = overlap + 8.dp, bottom = 24.dp),
     verticalArrangement = Arrangement.spacedBy(2.dp),
   ) {
     item {
+      if (metro) {
+        Phone(storage)
+        return@item
+      }
       if (dots && storage.totalBytes > 0) {
         Gauge(storage, scale)
         return@item
@@ -319,7 +348,7 @@ private fun AnalysisBody(
         }
       }
     }
-    item {
+    if (!metro) item {
       if (dots && suggestions?.isEmpty() == true) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -330,7 +359,7 @@ private fun AnalysisBody(
     }
     val shortcuts = listOf(StoragePage.Large, StoragePage.Duplicates, StoragePage.Similar, StoragePage.Folders)
     val tools = if (dots) listOf(StoragePage.Treemap) else listOf(StoragePage.Treemap) + shortcuts
-    itemsIndexed(tools) { index, page ->
+    if (!metro) itemsIndexed(tools) { index, page ->
       val shapes = ListItemDefaults.segmentedShapes(index, tools.size)
       SegmentedListItem(
         modifier = Modifier.crystal(shapes.shape),
@@ -357,6 +386,19 @@ private fun AnalysisBody(
     }
     itemsIndexed(categories, key = { _, stat -> stat.category.name }) { index, stat ->
       val page = StoragePage.entries.first { it.category == stat.category }
+      if (metro) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 56.dp).tilt { onSelect(page) }.padding(vertical = 9.dp)) {
+          FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(stringResource(page.title), Modifier.padding(end = 8.dp), style = type.headlineSmall)
+            Text(stringResource(R.string.size_with_count, formatSize(stat.sizeBytes), stat.count),
+              Modifier.align(Alignment.Bottom).padding(bottom = 2.dp), style = type.bodyMedium, color = colors.onSurfaceVariant)
+          }
+          if (page == StoragePage.Apps) {
+            Text(stringResource(R.string.storage_packages), style = type.bodyMedium, color = colors.onSurfaceVariant)
+          } else if (storage.totalBytes > 0) Meter(stat.sizeBytes, storage.totalBytes, 6.dp)
+        }
+        return@itemsIndexed
+      }
       val shapes = ListItemDefaults.segmentedShapes(index, categories.size)
       SegmentedListItem(
         modifier = Modifier.crystal(shapes.shape),
@@ -386,6 +428,21 @@ private fun AnalysisBody(
         }
       }
     }
+    if (metro) {
+      item {
+        Spacer(Modifier.height(18.dp))
+        Suggestions(suggestions, ready, onSelect)
+      }
+      itemsIndexed(tools) { _, page ->
+        Column(Modifier.fillMaxWidth().tilt { onSelect(page) }.padding(vertical = 8.dp)) {
+          FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(stringResource(page.title).lowercase(Locale.getDefault()), style = type.headlineSmall)
+            if (page == StoragePage.Large) Text(formatSize(stats.large.sizeBytes), style = type.bodyMedium, color = colors.primary)
+          }
+          Text(stringResource(page.hint()), style = type.bodyMedium, color = colors.onSurfaceVariant)
+        }
+      }
+    }
     item {
       Section(
         stringResource(R.string.analysis_cache_files),
@@ -403,7 +460,10 @@ private fun AnalysisBody(
         supportingContent = { Text(formatSize(cache.sizeBytes), style = sizeStyle) },
         trailingContent = {
           if (cache.isOwn && cache.sizeBytes > 0) {
-            FilledTonalButton(
+            if (metro) TextButton(
+              onClick = { onClearCache(cache) }, enabled = ready, shape = RectangleShape,
+            ) { Text(stringResource(R.string.analysis_clear)) }
+            else FilledTonalButton(
               modifier = Modifier.crystal(), colors = actionColors(tonal = true), onClick = { onClearCache(cache) }, enabled = ready,
             ) { Text(stringResource(R.string.analysis_clear)) }
           }
@@ -416,6 +476,42 @@ private fun AnalysisBody(
       MoreButton(moreCache) { moreCache = !moreCache }
     }
   }
+}
+
+@Composable
+private fun Phone(storage: StorageInfo) {
+  val colors = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
+  val ready = storage.totalBytes > 0
+  FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    Text(stringResource(R.string.metro_phone).lowercase(Locale.getDefault()), Modifier.padding(end = 12.dp),
+      style = type.displayMedium)
+    if (ready) Text(stringResource(R.string.storage_used_percent, storage.usedPercent),
+      Modifier.align(Alignment.Bottom).padding(bottom = 4.dp), style = type.headlineSmall, color = colors.primary)
+  }
+  if (ready) {
+    FlowRow(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+      Text(stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
+        Modifier.padding(end = 8.dp), style = type.bodyMedium, color = colors.onSurfaceVariant)
+      Text(stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
+        style = type.bodyMedium, color = colors.onSurfaceVariant)
+    }
+    Meter(storage.usedBytes, storage.totalBytes, 10.dp)
+  } else Text(stringResource(R.string.unknown), style = type.titleMedium)
+}
+
+@Composable
+private fun Meter(bytes: Long, total: Long, height: Dp) {
+  val colors = MaterialTheme.colorScheme
+  LinearProgressIndicator(
+    progress = { bytes.toFloat() / total },
+    modifier = Modifier.fillMaxWidth().padding(top = 6.dp).height(height),
+    color = colors.primary,
+    trackColor = colors.secondaryContainer,
+    strokeCap = StrokeCap.Butt,
+    gapSize = 0.dp,
+    drawStopIndicator = {},
+  )
 }
 
 @Composable
@@ -497,7 +593,8 @@ private fun Section(title: String, value: String, description: String) {
   Column(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp)) {
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
       val type = MaterialTheme.typography
-      Text(title, Modifier.semantics { heading() }, style = if (LocalDots.current) type.titleMedium else type.titleLarge)
+      if (LocalMetro.current) Text(title.lowercase(Locale.getDefault()), Modifier.semantics { heading() }, style = type.headlineMedium)
+      else Text(title, Modifier.semantics { heading() }, style = if (LocalDots.current) type.titleMedium else type.titleLarge)
       Text(value, style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"))
     }
     Spacer(Modifier.height(4.dp))
