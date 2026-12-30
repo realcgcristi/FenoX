@@ -1,0 +1,8 @@
+<resources>
+    <string name="new_find">found it? open the containing folder and fenox highlights the file for you.</string>
+    <string name="new_verify">merge folders, review name conflicts and verify large copies as you go.</string>
+    <string name="new_scan">scan pages into a searchable PDF. cover private text before sharing an image.</string>
+    <string name="new_arrivals">find new downloads by app and save sorting rules for next time.</string>
+    <string name="new_drives">open attached drives from home or play media straight from your server.</string>
+    <string name="new_picker">turn on a tag in android’s file picker to attach files from other apps.</string>
+</resources>

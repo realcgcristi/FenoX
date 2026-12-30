@@ -31,13 +31,17 @@ FenoX follows your phone's language. want to use a different one? go to settings
 ## stuff you can do
 
 - hold the FenoX icon on your launcher to open downloads, search or a bookmarked folder
-- open the three dots in downloads and pick smart downloads. tap a folder to change where the files go, uncheck anything you want to leave alone
+- file you just downloaded somehow from 2019? tap just added in downloads. pick an app if android knows which one saved it
+- open the three dots in downloads and pick smart downloads. tap a folder to change where the files go, uncheck anything you want to leave alone. save a rule by filename prefix, extension or age and review the matches next time
 - moved the wrong folder? open undo history from the same menu or press ctrl+z. it keeps the last 20 local copies, moves and renames. undoing a copy sends the copy to trash
-- long press a file or folder and pick more > tags. give it a color and open tags on home to see everything with that tag
+- long press a file or folder and pick more > tags. give it a color and open tags on home to see everything with that tag. turn on show in android’s file picker for a tag to attach its files from other apps. folders and hidden files stay private
 - got six photos of the same thing? go to storage analysis > similar photos, pick the one to keep and review the rest before moving them to trash
 - remember a word in a screenshot but have no idea what the file was called? tap search on home and turn on images and pdfs. tap a result to open the right page
+- open the folder menu and pick scan document. take photos or choose images, straighten the pages and save a searchable pdf right there
+- sharing a screenshot? pick share a redacted copy, tap words or drag over them and check the whole image before sending it
 - tap read text in a photo or pdf to select or copy the text. double check the result, especially on blurry scans
 - english and romanian are built in. grab any of 113 more packs in settings > ocr languages. switch languages in read text or search. once downloaded, everything runs offline and your files stay on your device
+- plug in a usb drive or insert an sd card. tap it on home and choose the folder you want fenox to use
 - jump straight into downloads, documents, photos, videos, music or files modified in the last week
 - hold a photo, video, song or document to preview it, share it, open its folder or move it to trash
 - tap the pencil on the home screen to pin, hide or move shortcuts around
@@ -48,10 +52,13 @@ FenoX follows your phone's language. want to use a different one? go to settings
 - swipe right to go back and left to go forward. folder history is in the three dot menu
 - search by name, type or date, even inside subfolders. leave the name blank if all you remember is that it was a photo from last week
 - hold and drag to select a bunch of files, then copy, move, rename, share, zip or extract
+- when names clash, keep both, skip, rename, replace or merge folders. replacing sends the old file to trash
+- tap the clipboard to turn on verify copies. check copy history in the folder menu to see what finished and retry interrupted copies
 - keep folders open in tabs. tap the clipboard to see what you're about to paste or take a file out
 - long press a folder and tap more > folder style to pick an icon and color
 - open dual panes from the folder menu, drag files across and pick copy or move
 - tap sync in dual panes to compare two local folders. choose a direction or both ways, review what changes and decide whether to replace older files. conflicts are skipped and nothing gets deleted
+- hold a search result and tap open containing folder to jump to the file. back takes you straight to the results
 - find text inside files, use a regular expression or save a search. tap a result to jump to the matching line
 - check the storage treemap to see which folders take up space and tap a block to go deeper
 - see when a photo was taken and save a separate copy without exif
@@ -98,7 +105,7 @@ connect a folder from an installed storage provider or enter a server address un
 - `ftps://` for explicit ftp over tls
 - `ftp://` for plain ftp. this sends your password and files unencrypted
 
-tap a file to download it or use upload to pick one from your phone. direct connections only keep your password for the session. android remembers the folders you connect until you disconnect them
+tap a video or song on smb, sftp or webdav to play it directly. tap the download arrow to save a copy. other files open the download dialog. use upload to pick a file from your phone. direct connections only keep your password for the session. android remembers the folders you connect until you disconnect them
 
 ## updates
 

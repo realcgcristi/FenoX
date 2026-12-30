@@ -18,6 +18,9 @@ import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Filter
 import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.material.icons.rounded.FolderCopy
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material3.AlertDialog
@@ -66,7 +69,7 @@ internal fun upgrade(hasAccess: Boolean): Boolean {
 @Composable
 internal fun WhatsNew(version: String, close: () -> Unit) {
   var languages by rememberSaveable { mutableStateOf(false) }
-  var expanded by rememberSaveable { mutableStateOf(false) }
+  var expanded by rememberSaveable { mutableStateOf("") }
   val previous = remember {
     listOf(
       Icons.AutoMirrored.Rounded.Undo to R.string.new_undo,
@@ -92,13 +95,23 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Note(Icons.Rounded.Downloading, R.string.new_packs)
-        Note(Icons.Rounded.Language, R.string.new_language)
-        TextButton({ expanded = !expanded }, Modifier.crystal()) {
-          Text(stringResource(R.string.app_name) + " 1.8")
-          Icon(if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+        Note(Icons.Rounded.Search, R.string.new_find)
+        Note(Icons.Rounded.FolderCopy, R.string.new_verify)
+        Note(Icons.Rounded.DocumentScanner, R.string.new_scan)
+        Note(Icons.Rounded.Downloading, R.string.new_arrivals)
+        Note(Icons.Rounded.Dns, R.string.new_drives)
+        Note(Icons.Rounded.Sell, R.string.new_picker)
+        for (release in listOf("1.9", "1.8")) {
+          val show = expanded == release
+          TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
+            Text(stringResource(R.string.app_name) + " " + release)
+            Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+          }
+          if (show && release == "1.9") {
+            Note(Icons.Rounded.Downloading, R.string.new_packs)
+            Note(Icons.Rounded.Language, R.string.new_language)
+          } else if (show) for ((icon, note) in previous) Note(icon, note)
         }
-        if (expanded) for ((icon, note) in previous) Note(icon, note)
       }
     },
     dismissButton = {
