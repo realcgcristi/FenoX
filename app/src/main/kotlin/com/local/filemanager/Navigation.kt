@@ -41,6 +41,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import android.os.Environment
 import com.local.filemanager.ui.browser.Trail
+import com.local.filemanager.ui.browser.Clipboard
+import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.ui.browser.LocalPanel
 import com.local.filemanager.ui.browser.LocalHex
 import com.local.filemanager.ui.viewer.HexViewer
@@ -115,6 +117,8 @@ private fun Destinations(settingsStore: SettingsStore) {
     if (currentKey == Home) trail.forward.clear()
   }
   val playback by AudioPlayback.state.collectAsStateWithLifecycle()
+  val clipboard by FileClipboard.state.collectAsStateWithLifecycle()
+  val showClipboard = currentKey == Home && clipboard.isActive
   val transfers by TransferService.queue.collectAsStateWithLifecycle()
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
@@ -182,7 +186,7 @@ private fun Destinations(settingsStore: SettingsStore) {
       modifier = Modifier
         .weight(1f)
         .then(
-          if (showMiniPlayer || transfers.isNotEmpty()) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
+          if (showMiniPlayer || transfers.isNotEmpty() || showClipboard) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
         ),
     ) {
       CompositionLocalProvider(LocalHex provides { backStack.add(HexFile(it)) }) {
@@ -346,6 +350,7 @@ private fun Destinations(settingsStore: SettingsStore) {
       TransferFeedback(transfers.isNotEmpty(), Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
     }
 
+    if (showClipboard) Clipboard(clipboard)
     if (transfers.isNotEmpty()) {
       TransferBar(transfers, if (showMiniPlayer) Modifier else Modifier.navigationBarsPadding())
     }

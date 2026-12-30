@@ -1115,50 +1115,7 @@ internal fun BrowserContent(
           onProperties = onShowProperties,
         )
       } else if (clipboard.isActive) {
-        Row(
-          Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp).glass(backdrop)
-            .padding(if (glass) 6.dp else 0.dp),
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-          IconButton(onClick = onClearClipboard, enabled = !state.busy, modifier = Modifier.crystal().label(R.string.action_clear_clipboard)) {
-            CloseGlyph()
-          }
-          val blocked = when {
-            clipboard.paths.any { state.path == it || state.path.startsWith("$it/") } ->
-              stringResource(R.string.paste_error_into_itself)
-            clipboard.mode == ClipboardMode.Cut && clipboard.paths.all { File(it).parent == state.path } ->
-              stringResource(R.string.paste_unchanged, clipboard.count)
-            else -> null
-          }
-          val first = File(clipboard.paths.first())
-          Column(Modifier.weight(1f)) {
-            Text(
-              if (clipboard.count == 1) first.name else pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count),
-              style = MaterialTheme.typography.labelLarge,
-              maxLines = 1,
-              overflow = TextOverflow.MiddleEllipsis,
-            )
-            val root = Environment.getExternalStorageDirectory()
-            val source = when {
-              clipboard.paths.any { File(it).parent != first.parent } -> stringResource(R.string.multiple_folders)
-              first.parentFile == root -> stringResource(R.string.internal_storage)
-              else -> first.parent.orEmpty().removePrefix(root.path)
-            }
-            Text(
-              blocked ?: stringResource(R.string.source_folder, source),
-              style = MaterialTheme.typography.bodySmall,
-              color = if (glass || blocked != null) FmTextPrimary else FmTextSecondary,
-              maxLines = if (blocked == null) 1 else 3,
-              overflow = TextOverflow.MiddleEllipsis,
-            )
-          }
-          ActionButton(onClick = onPasteHere, enabled = writable && blocked == null) {
-            PasteGlyph(Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(if (clipboard.mode == ClipboardMode.Cut) R.string.move_here else R.string.copy_here))
-          }
-        }
+        Clipboard(clipboard, state.path, backdrop, writable, onClearClipboard, onPasteHere)
       }
     },
   ) { innerPadding ->

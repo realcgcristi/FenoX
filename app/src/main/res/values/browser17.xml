@@ -1,4 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="folder_style">Folder style</string>
     <string name="folder_color">Color</string>
+    <string name="clipboard">Clipboard</string>
 </resources>

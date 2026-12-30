@@ -64,6 +64,13 @@ object FileClipboard {
     }
   }
 
+  fun discard(path: String) {
+    _state.update { current ->
+      val remaining = current.paths - path
+      if (remaining.isEmpty()) FileClipboardState() else current.copy(paths = remaining)
+    }
+  }
+
   fun clear() {
     _state.value = FileClipboardState()
   }
