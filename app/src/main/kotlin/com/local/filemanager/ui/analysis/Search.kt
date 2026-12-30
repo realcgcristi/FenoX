@@ -104,12 +104,23 @@ internal data class Query(
     return if (pattern) regex?.matcher(file.name)?.find() == true else file.name.contains(text, ignoreCase = true)
   }
 
+  private fun String.folded() = buildString(length) {
+    for (letter in this@folded) append(when (letter.lowercaseChar()) {
+      'ă', 'â' -> 'a'
+      'î' -> 'i'
+      'ș', 'ş' -> 's'
+      'ț', 'ţ' -> 't'
+      else -> letter
+    })
+  }
+
   fun hit(source: String, page: Int = 0): Hit? {
     val matcher = regex?.matcher(source)
     val at = if (matcher != null) {
       if (!matcher.find()) return null
       matcher.start()
-    } else source.indexOf(text, ignoreCase = true)
+    } else if (ocr) source.folded().indexOf(text.folded(), ignoreCase = true)
+    else source.indexOf(text, ignoreCase = true)
     if (at < 0) return null
     var line = 1
     var from = 0

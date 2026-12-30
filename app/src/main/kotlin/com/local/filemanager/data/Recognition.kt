@@ -14,7 +14,7 @@ import kotlinx.coroutines.withContext
 
 private val recognition = Dispatchers.IO.limitedParallelism(1)
 
-internal class Recognition(private val context: Context) {
+internal class Recognition(private val context: Context, private val language: String) {
   class Page(val text: String, val count: Int)
 
   private val pages = object : LruCache<String, Page>(2 * 1024 * 1024) {
@@ -39,7 +39,7 @@ internal class Recognition(private val context: Context) {
       }
     }
     val api = TessBaseAPI()
-    if (!api.init(root.absolutePath, "eng+ron")) {
+    if (!api.init(root.absolutePath, language)) {
       api.recycle()
       error("ocr")
     }

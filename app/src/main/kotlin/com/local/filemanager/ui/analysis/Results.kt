@@ -59,6 +59,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -268,7 +269,8 @@ internal fun Results(
   var contents by rememberSaveable { mutableStateOf(false) }
   var pattern by rememberSaveable { mutableStateOf(false) }
   var ocr by rememberSaveable { mutableStateOf(false) }
-  val recognition = remember { Recognition(context.applicationContext) }
+  val romanian = LocalConfiguration.current.locales[0].language == "ro" || text.any { it.lowercaseChar() in "ăâîșțşţ" }
+  val recognition = remember(romanian) { Recognition(context.applicationContext, if (romanian) "ron+eng" else "eng+ron") }
   val query = remember(text, type, date, size, contents, pattern, ocr) {
     Query(if (contents || ocr || pattern) text else text.trim(), type, date, size, contents, pattern, ocr)
   }
