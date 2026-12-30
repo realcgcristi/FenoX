@@ -1,11 +1,15 @@
 package com.local.filemanager.ui.browser
 
 import android.os.Environment
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -14,6 +18,7 @@ import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.icons.*
+import com.local.filemanager.ui.theme.crystal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -38,9 +43,20 @@ internal fun Opened(
     }
   }
   BrowserSheet(stringResource(R.string.recent_opened), dismiss) {
-    val files = entries
+    var type by rememberSaveable { mutableStateOf(SearchType.Any) }
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      listOf(SearchType.Any, SearchType.Files, SearchType.Folders).forEach { option ->
+        FilterChip(
+          selected = type == option, onClick = { type = option },
+          modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = type == option),
+          label = { Text(stringResource(if (option == SearchType.Any) R.string.search_all_types else option.label)) },
+        )
+      }
+    }
+    val files = entries?.filter { type == SearchType.Any || it.isDirectory == (type == SearchType.Folders) }
     when {
       files == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
+      files.isEmpty() && type != SearchType.Any -> Detail(stringResource(R.string.search_no_match))
       files.isEmpty() -> Detail(stringResource(R.string.storage_empty))
       else -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 440.dp)) {
         items(files, key = { it.path }) { item ->
