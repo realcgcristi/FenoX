@@ -1,6 +1,16 @@
 package com.local.filemanager.ui.browser
 
 import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.layout.onSizeChanged
+import com.local.filemanager.data.SettingsStore
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -577,6 +587,25 @@ internal fun BrowserContent(
   var searchActive by rememberSaveable { mutableStateOf(false) }
   var sizes by rememberSaveable { mutableStateOf(false) }
   val list = rememberLazyGridState()
+  val store = SettingsStore.get(LocalContext.current)
+  var preferred by remember(state.path) { mutableIntStateOf(store.columns(state.path)) }
+  var width by remember { mutableIntStateOf(0) }
+  val density = LocalDensity.current
+  val available = with(density) { width.toDp().value - 24f }
+  val scale = density.fontScale.coerceAtLeast(1f)
+  val limit = (available / (74f * scale)).toInt().coerceIn(2, 10)
+  val default = (available / (104f * scale)).toInt().coerceIn(2, limit)
+  val columns = if (preferred == 0) default else preferred.coerceIn(2, limit)
+  fun resize(delta: Int) {
+    if (!grid) {
+      if (delta > 0) onToggleGrid()
+      return
+    }
+    val count = (columns + delta).coerceIn(2, limit)
+    if (count == columns) return
+    preferred = count
+    store.columns(state.path, count)
+  }
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
 
@@ -726,12 +755,26 @@ internal fun BrowserContent(
                         },
                       )
                     }
+                  if (grid && width > 0) {
+                    HorizontalDivider()
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
+                      IconButton(onClick = { resize(-1) }, enabled = columns > 2, modifier = Modifier.crystal()) {
+                        Icon(Icons.Rounded.Remove, stringResource(R.string.fewer_columns))
+                      }
+                      Text(stringResource(R.string.media_grid_columns, columns), style = MaterialTheme.typography.labelLarge)
+                      IconButton(onClick = { resize(1) }, enabled = columns < limit, modifier = Modifier.crystal()) {
+                        Icon(Icons.Rounded.Add, stringResource(R.string.more_columns))
+                      }
+                    }
+                  }
                   HorizontalDivider()
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.reset_layout)) },
                     onClick = {
                       sortExpanded = false
                       list.requestScrollToItem(0)
+                      preferred = 0
+                      store.columns(state.path, 0)
                       onReset()
                     },
                   )
@@ -996,9 +1039,9 @@ internal fun BrowserContent(
           val hint = !state.isRoot && !searchActive && !clipboard.isActive
           LazyVerticalGrid(
             state = list,
-            columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
-            modifier = Modifier.fillMaxSize().source(backdrop)
-              .range(list, state, grid || glass, onRange).then(if (glass) {
+            columns = GridCells.Fixed(if (grid) columns else 1),
+            modifier = Modifier.fillMaxSize().onSizeChanged { width = it.width }.source(backdrop)
+              .pinch(::resize).range(list, state, grid || glass, onRange).then(if (glass) {
                 if (overlay) Modifier.ground() else Modifier
               } else Modifier.background(FmCardBg)),
             verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 0.dp),
@@ -1640,6 +1683,31 @@ private fun BreadcrumbBar(
     }
     IconButton(onClick = onToggleGrid, modifier = Modifier.glass(backdrop).label(if (grid) R.string.list_view else R.string.grid_view)) {
       Icon(if (grid) Icons.AutoMirrored.Rounded.List else Icons.Rounded.GridView, null, tint = FmAppBarContent)
+    }
+  }
+}
+
+@Composable
+private fun Modifier.pinch(resize: (Int) -> Unit): Modifier {
+  val change by rememberUpdatedState(resize)
+  return pointerInput(Unit) {
+    awaitEachGesture {
+      awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+      var zoom = 1f
+      var pinching = false
+      while (true) {
+        val event = awaitPointerEvent(PointerEventPass.Initial)
+        if (event.changes.count { it.pressed } > 1) {
+          pinching = true
+          zoom *= event.calculateZoom()
+          if (zoom < 0.79f || zoom > 1.26f) {
+            change(if (zoom < 1f) 1 else -1)
+            zoom = 1f
+          }
+        }
+        if (pinching) event.changes.forEach { it.consume() }
+        if (event.changes.none { it.pressed }) break
+      }
     }
   }
 }

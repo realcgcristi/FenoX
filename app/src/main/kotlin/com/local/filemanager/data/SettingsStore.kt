@@ -51,6 +51,14 @@ class SettingsStore private constructor(context: Context) {
 
   fun grid(path: String) = prefs.getBoolean("grid:$path", defaultGrid)
 
+  fun columns(path: String) = prefs.getInt("columns:$path", 0)
+
+  fun columns(path: String, count: Int) {
+    val editor = prefs.edit()
+    if (count == 0) editor.remove("columns:$path") else editor.putInt("columns:$path", count)
+    editor.apply()
+  }
+
   fun order(path: String) = prefs.getString("order:$path", null)
 
   fun layout(path: String, grid: Boolean, order: String?) {

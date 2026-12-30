@@ -1,3 +1,5 @@
 <resources>
     <string name="fast_scroll">Fast scroll</string>
+    <string name="fewer_columns">Fewer columns</string>
+    <string name="more_columns">More columns</string>
 </resources>

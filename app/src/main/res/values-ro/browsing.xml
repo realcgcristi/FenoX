@@ -1,3 +1,5 @@
 <resources>
     <string name="fast_scroll">Derulare rapidă</string>
+    <string name="fewer_columns">Mai puține coloane</string>
+    <string name="more_columns">Mai multe coloane</string>
 </resources>
