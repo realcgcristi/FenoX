@@ -38,6 +38,8 @@ import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.browser.Destination
 import com.local.filemanager.ui.browser.folderLabel
 import com.local.filemanager.ui.home.CompactBar
+import com.local.filemanager.ui.icons.FileRowIcon
+import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
 import kotlinx.coroutines.Dispatchers
@@ -125,33 +127,47 @@ class SaveActivity : FenoXActivity() {
           return@Column
         }
         var name by rememberSaveable { mutableStateOf(batch.first().name) }
-        if (batch.size == 1) {
-          OutlinedTextField(
-            name, { name = it }, Modifier.fillMaxWidth(), singleLine = true,
-            isError = !valid(name), label = { Text(stringResource(R.string.rename_label)) },
-          )
-          batch.first().text?.let {
-            Text(it, maxLines = 4, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
-          }
-        } else {
-          LazyColumn(Modifier.weight(1f, fill = false)) {
-            items(batch) { item ->
-              ListItem(
-                headlineContent = { Text(item.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                trailingContent = { item.bytes?.let { Text(formatSize(it)) } },
-              )
+        LazyColumn(
+          Modifier.weight(1f, fill = false),
+          verticalArrangement = Arrangement.spacedBy(12.dp),
+          contentPadding = PaddingValues(vertical = 4.dp),
+        ) {
+          if (batch.size == 1) item {
+            OutlinedTextField(
+              name, { name = it }, Modifier.fillMaxWidth(), singleLine = true,
+              isError = !valid(name), label = { Text(stringResource(R.string.rename_label)) },
+              leadingIcon = { FileRowIcon(Modifier.size(24.dp), fileKindFor(name)) },
+              supportingText = {
+                if (!valid(name)) Text(stringResource(R.string.rename_error_invalid))
+                else batch.first().bytes?.let { Text(formatSize(it)) }
+              },
+            )
+            batch.first().text?.let {
+              Text(it, maxLines = 4, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
             }
           }
+          item {
+            OutlinedButton(
+              onClick = { picking = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).crystal(), enabled = access,
+            ) {
+              Icon(Icons.Rounded.FolderOpen, null)
+              Spacer(Modifier.width(10.dp))
+              Text(folderLabel(File(path)), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+          }
+          item {
+            Text(stringResource(if (failed) R.string.share_error else R.string.share_note),
+              style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+          }
+          if (batch.size > 1) items(batch) { item ->
+            ListItem(
+              modifier = Modifier.crystal(MaterialTheme.shapes.large),
+              leadingContent = { FileRowIcon(Modifier.size(28.dp), fileKindFor(item.name)) },
+              headlineContent = { Text(item.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+              trailingContent = { item.bytes?.let { Text(formatSize(it)) } },
+            )
+          }
         }
-        OutlinedButton(
-          onClick = { picking = true }, modifier = Modifier.fillMaxWidth().crystal(), enabled = access,
-        ) {
-          Icon(Icons.Rounded.FolderOpen, null)
-          Spacer(Modifier.width(10.dp))
-          Text(folderLabel(File(path)), maxLines = 2, overflow = TextOverflow.Ellipsis)
-        }
-        Text(stringResource(if (failed) R.string.share_error else R.string.share_note),
-          style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         ActionButton(onClick = {
           if (!access) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
