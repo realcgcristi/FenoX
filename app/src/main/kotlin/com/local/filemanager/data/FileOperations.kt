@@ -48,7 +48,7 @@ object FileClipboard {
   fun finish(start: FileClipboardState, result: PasteResult): FileClipboardState? {
     if (_state.value !== start || (!result.cut && !result.stopped && result.failed.isEmpty())) return null
     val done = result.completedSources.toMutableSet()
-    result.failed.filter { it.issue == PasteIssue.NotFound }.forEach { done += it.path }
+    result.failed.filter { it.issue == PasteIssue.NotFound || it.issue == PasteIssue.Changed }.forEach { done += it.path }
     val remaining = start.paths.filterNot { it in done }
     val next = if (remaining.isEmpty()) FileClipboardState() else start.copy(paths = remaining)
     return if (_state.compareAndSet(start, next) && next.isActive) next else null
@@ -139,7 +139,7 @@ data class EntryProperties(
   val lastModified: Long,
 )
 
-enum class PasteIssue { DestinationMissing, NotFound, IntoItself, PermissionDenied, CannotMove, Failed }
+enum class PasteIssue { DestinationMissing, NotFound, Changed, IntoItself, PermissionDenied, CannotMove, Failed }
 
 data class PasteFailure(val path: String, val issue: PasteIssue)
 
@@ -223,6 +223,7 @@ object FileOperations {
     cancelled: () -> Boolean = { false },
     progress: (Int) -> Unit = {},
     transferred: (File, Long, Long) -> Unit = { _, _, _ -> },
+    unchangedSource: (String) -> Boolean = { true },
   ): PasteResult {
     var stopped = false
     val completedSources = ArrayList<String>()
@@ -249,6 +250,10 @@ object FileOperations {
         failed += PasteFailure(raw, PasteIssue.NotFound)
         continue
       }
+      if (!unchangedSource(raw)) {
+        failed += PasteFailure(raw, PasteIssue.Changed)
+        continue
+      }
       val sourceCanonical = canonicalOrAbsolute(source)
       if (source.isDirectory && isInsideOrSame(destDirCanonical, sourceCanonical)) {
         failed += PasteFailure(raw, PasteIssue.IntoItself)
@@ -260,7 +265,7 @@ object FileOperations {
       }
       val target = uniqueDestination(destinationDir, source.name, source.isDirectory)
       try {
-        if (!transfer(source, target, cut, cancelled, transferred)) {
+        if (!transfer(source, target, cut, cancelled, transferred, unchangedSource)) {
           failed += PasteFailure(raw, PasteIssue.CannotMove)
           continue
         }
@@ -303,8 +308,10 @@ object FileOperations {
     cut: Boolean,
     cancelled: () -> Boolean,
     transferred: (File, Long, Long) -> Unit,
+    unchangedSource: (String) -> Boolean,
   ): Boolean {
     if (cancelled()) throw Stopped()
+    if (!unchangedSource(source.path)) throw IOException()
     if (target.exists()) throw IOException()
     if (cut && source.renameTo(target)) return true
     // a partial recursive delete would leave neither folder safe to roll back
@@ -317,7 +324,7 @@ object FileOperations {
     try {
       copyEntry(source, temporary, created, cancelled, transferred, sync = cut)
       if (cancelled()) throw Stopped()
-      if (source.lastModified() != modified || (source.isFile && temporary.length() != source.length())) {
+      if (!unchangedSource(source.path) || source.lastModified() != modified || (source.isFile && temporary.length() != source.length())) {
         throw IOException()
       }
       if (target.exists() || !temporary.renameTo(target)) throw IOException()
@@ -327,7 +334,7 @@ object FileOperations {
     } finally {
       partial = null
     }
-    return !cut || source.delete() || !source.exists()
+    return !cut || !source.exists() || (unchangedSource(source.path) && source.delete())
   }
 
   private fun copyEntry(
@@ -498,7 +505,7 @@ object FileOperations {
       zip.putNextEntry(ZipEntry(dirName).apply { setTime(file.lastModified()) })
       zip.closeEntry()
       val children = file.listFiles() ?: throw IOException()
-      for (child in children) addToZip(zip, child, dirName + child.name, checkpoint)
+      for (child in children) if (!staging(child.path)) addToZip(zip, child, dirName + child.name, checkpoint)
     } else {
       zip.putNextEntry(ZipEntry(entryName).apply { setTime(file.lastModified()) })
       FileInputStream(file).use { input ->

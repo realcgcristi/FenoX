@@ -633,6 +633,7 @@ private fun pasteResultMessage(context: Context, result: PasteResult, retry: Boo
     val reason = when (item.issue) {
       PasteIssue.DestinationMissing -> context.getString(R.string.folder_missing)
       PasteIssue.NotFound -> context.getString(R.string.paste_error_not_found)
+      PasteIssue.Changed -> context.getString(R.string.transfer_changed)
       PasteIssue.IntoItself -> context.getString(R.string.paste_error_into_itself)
       PasteIssue.CannotMove -> context.getString(R.string.paste_cannot_move)
       PasteIssue.PermissionDenied -> context.getString(R.string.paste_error_permission)

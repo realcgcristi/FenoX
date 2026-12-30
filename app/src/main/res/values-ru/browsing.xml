@@ -7,4 +7,5 @@
     <string name="folder_next">Следующая папка</string>
     <string name="clear_history">Очистить историю</string>
     <string name="history_hint">Проведите вправо, чтобы вернуться, или влево, чтобы перейти вперёд.</string>
+    <string name="transfer_changed">Файл или место назначения изменились. Выберите заново.</string>
 </resources>

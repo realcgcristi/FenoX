@@ -392,6 +392,10 @@ class BrowserViewModel(
     val dialog = state.renameDialog ?: return
     if (state.busy || dialog.busy || state.searching) return
     if (!dialog.creating && dialog.path !in state.selectedPaths) return dismissRenameDialog()
+    if (!dialog.creating && TransferService.inUse(dialog.path)) {
+      dismissRenameDialog()
+      return send(BrowserEvent.Busy)
+    }
     val source = File(dialog.path)
     if (!source.exists()) {
       updateRenameError(RenameError.Failed)
@@ -499,6 +503,10 @@ class BrowserViewModel(
     if (state.busy) return
     val paths = dialog.paths
     if (paths.toSet() != state.selectedPaths) return dismissDeleteDialog()
+    if (paths.any(TransferService::inUse)) {
+      dismissDeleteDialog()
+      return send(BrowserEvent.Busy)
+    }
     _uiState.update { it.copy(busy = true, deleteDialog = null, selectedPaths = emptySet()) }
     viewModelScope.launch {
       val moved = withContext(Dispatchers.IO + NonCancellable) {

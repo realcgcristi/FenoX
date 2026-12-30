@@ -7,4 +7,5 @@
     <string name="folder_next">下一个文件夹</string>
     <string name="clear_history">清空历史记录</string>
     <string name="history_hint">向右滑动返回，向左滑动前进。</string>
+    <string name="transfer_changed">文件或目标位置已更改。请重新选择。</string>
 </resources>
