@@ -177,7 +177,7 @@
     <string name="settings_about">тухай</string>
     <string name="settings_version">Хувилбар %1$s</string>
     <string name="settings_made_by">\@realcgcristi үүсгэсэн</string>
-    <string name="settings_privacy">FenoX нь сүлжээг алсын хадгалах санд хандах, шинэчлэлт авах болон та идэвхжүүлсэн тохиолдолд Better Lyrics үйлчилгээг ашиглахад хэрэглэдэг. Хэрэглээний статистик цуглуулдаггүй.</string>
+    <string name="settings_privacy">FenoX нь сүлжээг алсын хадгалах санд хандах, шинэчлэлт авах, текст таних хэлний багц татаж авах болон та идэвхжүүлсэн тохиолдолд Better Lyrics үйлчилгээг ашиглахад хэрэглэдэг. Хэрэглээний статистик цуглуулдаггүй.</string>
     <string name="player_video_title">Видео</string>
     <string name="player_video_error">Энэ видеог тоглуулах боломжгүй байна</string>
     <string name="player_brightness">Гэрэлтүүлэг</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Энэ шинэчлэлтийг баталгаажуулж чадсангүй.</string>
     <string name="ocr_read">Текст унших</string>
     <string name="ocr_search">Зураг болон PDF файл</string>
-    <string name="ocr_hint">Англи, румын хэл дээрх текстийг интернэтгүйгээр таних</string>
+    <string name="ocr_packs">Текст таних хэлнүүд</string>
+    <string name="ocr_hint">Хэлний багцыг нэг удаа татаж авснаар интернэтгүй үед ч текст уншиж, хайх боломжтой. Таны файлууд энэ төхөөрөмж дээр үлдэнэ.</string>
+    <string name="ocr_builtin">Анхнаасаа багтсан</string>
+    <string name="ocr_installed">Суулгасан</string>
+    <string name="ocr_available">Татаж авах боломжтой</string>
+    <string name="ocr_remove">Хэл устгах</string>
+    <string name="ocr_remove_hint">Та энэ хэлийг дахин татаж авч болно. Таны файлууд өөрчлөгдөхгүй.</string>
+    <string name="ocr_download_error">Хэлийг татаж авч чадсангүй. Интернэт холболт болон сул зайгаа шалгана уу.</string>
+    <string name="ocr_remove_error">Хэлийг устгаж чадсангүй. Дахин оролдоно уу.</string>
     <string name="ocr_none">Унших боломжтой текст олдсонгүй</string>
     <string name="ocr_error">Энэ хуудсыг уншиж чадсангүй. Илүү тод зургаар оролдоно уу.</string>
     <string name="ocr_stopped">Хайлтыг зогсоолоо</string>

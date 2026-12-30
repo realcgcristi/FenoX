@@ -206,7 +206,7 @@
     <string name="settings_about">О приложении</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="settings_made_by">Автор @realcgcristi</string>
-    <string name="settings_privacy">FenoX использует сеть для доступа к удалённому хранилищу, обновлений и поиска текстов песен в Better Lyrics, если вы его включите. Без аналитики.</string>
+    <string name="settings_privacy">FenoX использует сеть для доступа к удалённому хранилищу, обновлений, загрузки языков распознавания текста и поиска текстов песен в Better Lyrics, если вы его включите. Без аналитики.</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">Видео</string>
@@ -349,7 +349,15 @@
     <string name="treemap">Карта использования памяти</string>
     <string name="ocr_read">Распознать текст</string>
     <string name="ocr_search">Изображения и PDF</string>
-    <string name="ocr_hint">Распознавание текста на английском и румынском без интернета</string>
+    <string name="ocr_packs">Языки распознавания текста</string>
+    <string name="ocr_hint">Скачайте язык один раз, чтобы распознавать текст и искать по нему без интернета. Ваши файлы остаются на этом устройстве.</string>
+    <string name="ocr_builtin">Встроенные</string>
+    <string name="ocr_installed">Установленные</string>
+    <string name="ocr_available">Доступны для скачивания</string>
+    <string name="ocr_remove">Удалить язык</string>
+    <string name="ocr_remove_hint">Этот язык можно скачать снова. Ваши файлы останутся без изменений.</string>
+    <string name="ocr_download_error">Не удалось скачать язык. Проверьте подключение к интернету и наличие свободного места.</string>
+    <string name="ocr_remove_error">Не удалось удалить язык. Повторите попытку.</string>
     <string name="ocr_none">Разборчивый текст не найден</string>
     <string name="ocr_error">Не удалось прочитать эту страницу. Попробуйте более чёткое изображение.</string>
     <string name="ocr_stopped">Поиск остановлен</string>

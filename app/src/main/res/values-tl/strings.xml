@@ -177,7 +177,7 @@
     <string name="settings_about">Tungkol sa</string>
     <string name="settings_version">Bersyon %1$s</string>
     <string name="settings_made_by">Nilikha ni @realcgcristi</string>
-    <string name="settings_privacy">Ginagamit ng FenoX ang network para sa malayuang imbakan, mga update at Better Lyrics kung io-on mo ito. Walang analytics.</string>
+    <string name="settings_privacy">Ginagamit ng FenoX ang network para sa malayuang imbakan, mga update, pag-download ng mga wika para sa OCR at Better Lyrics kung io-on mo ito. Walang analytics.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Hindi ma-play ang video na ito</string>
     <string name="player_brightness">Liwanag</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Hindi ma-verify ang update na ito.</string>
     <string name="ocr_read">Basahin ang text</string>
     <string name="ocr_search">Mga larawan at PDF</string>
-    <string name="ocr_hint">Pagkilala sa text na Ingles at Romanian kahit walang internet</string>
+    <string name="ocr_packs">Mga wika para sa OCR</string>
+    <string name="ocr_hint">I-download ang wika nang isang beses para makabasa at makapaghanap ng text kahit offline. Mananatili sa device na ito ang mga file mo.</string>
+    <string name="ocr_builtin">Kasama sa app</string>
+    <string name="ocr_installed">Naka-install</string>
+    <string name="ocr_available">Puwedeng i-download</string>
+    <string name="ocr_remove">Alisin ang wika</string>
+    <string name="ocr_remove_hint">Puwede mong i-download ulit ang wikang ito. Walang magbabago sa mga file mo.</string>
+    <string name="ocr_download_error">Hindi ma-download ang wika. Tingnan ang koneksyon at natitirang espasyo.</string>
+    <string name="ocr_remove_error">Hindi maalis ang wika. Subukan ulit.</string>
     <string name="ocr_none">Walang nakitang nababasang text</string>
     <string name="ocr_error">Hindi mabasa ang pahinang ito. Subukan ang mas malinaw na larawan.</string>
     <string name="ocr_stopped">Itinigil ang paghahanap</string>

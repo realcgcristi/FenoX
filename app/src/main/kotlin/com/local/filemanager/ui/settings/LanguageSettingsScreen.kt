@@ -87,7 +87,7 @@ private fun Locale.title(display: Locale): String {
 internal fun AppLanguage.label(): String = locale?.title(locale) ?: stringResource(R.string.language_system)
 
 private val accents = Regex("[\u0300-\u036f]")
-private fun String.folded() = Normalizer.normalize(lowercase(Locale.ROOT), Normalizer.Form.NFD)
+internal fun String.folded() = Normalizer.normalize(lowercase(Locale.ROOT), Normalizer.Form.NFD)
   .replace(accents, "").replace('ł', 'l').replace('ø', 'o').replace('_', '-')
 
 private fun Resources.languages(display: Locale): List<Choice> {
@@ -122,6 +122,30 @@ private fun List<Choice>.match(language: AppLanguage): AppLanguage {
 }
 
 @Composable
+internal fun LanguageSearch(query: String, change: (String) -> Unit) {
+  val focus = LocalFocusManager.current
+  val field = MaterialTheme.colorScheme.surfaceContainerHigh.panel()
+  TextField(
+    value = query,
+    onValueChange = change,
+    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp).crystal(CircleShape),
+    singleLine = true,
+    shape = CircleShape,
+    placeholder = { Text(stringResource(R.string.search)) },
+    leadingIcon = { Icon(Icons.Rounded.Search, null) },
+    trailingIcon = if (query.isEmpty()) null else {
+      { IconButton(onClick = { change("") }) { Icon(Icons.Rounded.Close, stringResource(R.string.clear_search)) } }
+    },
+    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+    keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+    colors = TextFieldDefaults.colors(
+      focusedContainerColor = field, unfocusedContainerColor = field,
+      focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+    ),
+  )
+}
+
+@Composable
 fun LanguageSettingsScreen(
   appLanguage: AppLanguage,
   onSelectLanguage: (AppLanguage) -> Unit,
@@ -150,25 +174,7 @@ fun LanguageSettingsScreen(
   LaunchedEffect(query, appLanguage) { state.scrollToItem(0) }
   BackHandler(enabled = query.isNotEmpty()) { query = ""; focus.clearFocus() }
   SettingsPage(R.string.settings_language, onBack, modifier, scrollable = false) {
-    val field = MaterialTheme.colorScheme.surfaceContainerHigh.panel()
-    TextField(
-      value = query,
-      onValueChange = { query = it },
-      modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp).crystal(CircleShape),
-      singleLine = true,
-      shape = CircleShape,
-      placeholder = { Text(stringResource(R.string.search)) },
-      leadingIcon = { Icon(Icons.Rounded.Search, null) },
-      trailingIcon = if (query.isEmpty()) null else {
-        { IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, stringResource(R.string.clear_search)) } }
-      },
-      keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-      keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-      colors = TextFieldDefaults.colors(
-        focusedContainerColor = field, unfocusedContainerColor = field,
-        focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
-      ),
-    )
+    LanguageSearch(query) { query = it }
     if (rows.isEmpty()) {
       Text(
         stringResource(R.string.no_search_results, query),

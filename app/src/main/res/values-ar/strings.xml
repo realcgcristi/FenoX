@@ -200,7 +200,7 @@
     <string name="settings_about">لمحة عن التطبيق</string>
     <string name="settings_version">الإصدار %1$s</string>
     <string name="settings_made_by">تطوير @realcgcristi</string>
-    <string name="settings_privacy">يستخدم FenoX الشبكة للوصول إلى التخزين عن بُعد وللتحديثات ولاستخدام Better Lyrics عند تفعيله. لا يجمع التطبيق بيانات تحليلية.</string>
+    <string name="settings_privacy">يستخدم FenoX الشبكة للوصول إلى التخزين عن بُعد وللتحديثات ولتنزيل لغات التعرّف على النصوص (OCR) ولاستخدام Better Lyrics عند تفعيله. لا يجمع التطبيق بيانات تحليلية.</string>
     <string name="player_video_title">الفيديوهات</string>
     <string name="player_video_error">يتعذّر تشغيل هذا الفيديو</string>
     <string name="player_brightness">السطوع</string>
@@ -617,7 +617,15 @@
     <string name="update_verify">تعذّر التحقّق من صحة هذا التحديث.</string>
     <string name="ocr_read">قراءة النص</string>
     <string name="ocr_search">الصور وملفات PDF</string>
-    <string name="ocr_hint">التعرّف على النصوص بالإنجليزية والرومانية بدون إنترنت</string>
+    <string name="ocr_packs">لغات التعرّف على النصوص (OCR)</string>
+    <string name="ocr_hint">نزّل اللغة مرة واحدة لقراءة النصوص والبحث فيها بدون إنترنت. تبقى ملفاتك على هذا الجهاز.</string>
+    <string name="ocr_builtin">مدمجة</string>
+    <string name="ocr_installed">مثبّتة</string>
+    <string name="ocr_available">متاحة للتنزيل</string>
+    <string name="ocr_remove">إزالة اللغة</string>
+    <string name="ocr_remove_hint">يمكنك تنزيل هذه اللغة مجددًا. لن تتغيّر ملفاتك.</string>
+    <string name="ocr_download_error">تعذّر تنزيل اللغة. تحقّق من اتصالك بالإنترنت ومن مساحة التخزين المتاحة.</string>
+    <string name="ocr_remove_error">تعذّرت إزالة اللغة. حاول مرة أخرى.</string>
     <string name="ocr_none">لم يتم العثور على نص قابل للقراءة</string>
     <string name="ocr_error">تعذّرت قراءة هذه الصفحة. جرّب صورة أوضح.</string>
     <string name="ocr_stopped">توقّف البحث</string>

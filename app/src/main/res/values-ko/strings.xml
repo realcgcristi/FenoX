@@ -170,7 +170,7 @@
     <string name="settings_about">앱 정보</string>
     <string name="settings_version">버전 %1$s</string>
     <string name="settings_made_by">개발자: @realcgcristi</string>
-    <string name="settings_privacy">FenoX는 원격 저장공간 사용, 업데이트 및 사용자가 켠 경우 Better Lyrics 이용에 네트워크를 사용합니다. 사용 통계는 수집하지 않습니다.</string>
+    <string name="settings_privacy">FenoX는 원격 저장공간 사용, 업데이트, 텍스트 인식용 언어 팩 다운로드 및 사용자가 켠 경우 Better Lyrics 이용에 네트워크를 사용합니다. 사용 통계는 수집하지 않습니다.</string>
     <string name="player_video_title">동영상</string>
     <string name="player_video_error">이 동영상을 재생할 수 없습니다</string>
     <string name="player_brightness">밝기</string>
@@ -587,7 +587,15 @@
     <string name="update_verify">이 업데이트를 검증할 수 없습니다.</string>
     <string name="ocr_read">텍스트 읽기</string>
     <string name="ocr_search">이미지 및 PDF</string>
-    <string name="ocr_hint">오프라인에서 영어 및 루마니아어 텍스트 인식</string>
+    <string name="ocr_packs">텍스트 인식 언어</string>
+    <string name="ocr_hint">언어를 한 번만 다운로드하면 오프라인에서도 텍스트를 읽고 검색할 수 있습니다. 파일은 이 기기에만 보관됩니다.</string>
+    <string name="ocr_builtin">기본 제공</string>
+    <string name="ocr_installed">설치됨</string>
+    <string name="ocr_available">다운로드 가능</string>
+    <string name="ocr_remove">언어 삭제</string>
+    <string name="ocr_remove_hint">이 언어는 다시 다운로드할 수 있습니다. 파일은 변경되지 않습니다.</string>
+    <string name="ocr_download_error">언어를 다운로드할 수 없습니다. 인터넷 연결과 남은 저장공간을 확인하세요.</string>
+    <string name="ocr_remove_error">언어를 삭제할 수 없습니다. 다시 시도하세요.</string>
     <string name="ocr_none">읽을 수 있는 텍스트가 없습니다</string>
     <string name="ocr_error">이 페이지를 읽을 수 없습니다. 더 선명한 이미지로 다시 시도해 보세요.</string>
     <string name="ocr_stopped">검색이 중지되었습니다</string>

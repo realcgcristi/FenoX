@@ -177,7 +177,7 @@
     <string name="settings_about">ስለ</string>
     <string name="settings_version">ስሪት %1$s</string>
     <string name="settings_made_by">በ @realcgcristi የተፈጠረ</string>
-    <string name="settings_privacy">FenoX ለርቀት ማከማቻ፣ ለዝማኔዎች እና ካበሩት ለ Better Lyrics አገልግሎት ኔትወርኩን ይጠቀማል። የአጠቃቀም መረጃ አይሰበስብም።</string>
+    <string name="settings_privacy">FenoX ለርቀት ማከማቻ፣ ለዝማኔዎች፣ የOCR ቋንቋዎችን ለማውረድ እና ካበሩት ለ Better Lyrics አገልግሎት ኔትወርኩን ይጠቀማል። የአጠቃቀም መረጃ አይሰበስብም።</string>
     <string name="player_video_title">ቪዲዮ</string>
     <string name="player_video_error">ይህን ቪዲዮ ማጫወት አልተቻለም</string>
     <string name="player_brightness">ብሩህነት</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">ይህን ዝማኔ ማረጋገጥ አልተቻለም።</string>
     <string name="ocr_read">ጽሑፍ አንብብ</string>
     <string name="ocr_search">ምስሎች እና የPDF ፋይሎች</string>
-    <string name="ocr_hint">የእንግሊዝኛ እና የሮማኒያኛ ጽሑፍን ያለ በይነመረብ መለየት</string>
+    <string name="ocr_packs">የጽሑፍ መለያ (OCR) ቋንቋዎች</string>
+    <string name="ocr_hint">ያለ በይነመረብ ጽሑፍ ለማንበብና ለመፈለግ ቋንቋውን አንድ ጊዜ ያውርዱ። ፋይሎችዎ በዚህ መሣሪያ ላይ ይቆያሉ።</string>
+    <string name="ocr_builtin">አብረው የተካተቱ</string>
+    <string name="ocr_installed">የተጫኑ</string>
+    <string name="ocr_available">ለማውረድ ዝግጁ የሆኑ</string>
+    <string name="ocr_remove">ቋንቋን አስወግድ</string>
+    <string name="ocr_remove_hint">ይህን ቋንቋ እንደገና ማውረድ ይችላሉ። ፋይሎችዎ አይቀየሩም።</string>
+    <string name="ocr_download_error">ቋንቋውን ማውረድ አልተቻለም። ግንኙነትዎን እና ያለውን ነፃ የማከማቻ ቦታ ይፈትሹ።</string>
+    <string name="ocr_remove_error">ቋንቋውን ማስወገድ አልተቻለም። እንደገና ይሞክሩ።</string>
     <string name="ocr_none">ሊነበብ የሚችል ጽሑፍ አልተገኘም</string>
     <string name="ocr_error">ይህን ገጽ ማንበብ አልተቻለም። የበለጠ ግልጽ የሆነ ምስል ይሞክሩ።</string>
     <string name="ocr_stopped">ፍለጋው ቆሟል</string>

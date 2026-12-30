@@ -177,7 +177,7 @@
     <string name="settings_about">കുറിച്ച്</string>
     <string name="settings_version">പതിപ്പ് %1$s</string>
     <string name="settings_made_by">\@realcgcristi സൃഷ്ടിച്ചത്</string>
-    <string name="settings_privacy">റിമോട്ട് സ്റ്റോറേജ്, അപ്‌ഡേറ്റുകൾ, നിങ്ങൾ പ്രവർത്തനക്ഷമമാക്കിയിട്ടുണ്ടെങ്കിൽ Better Lyrics സേവനം എന്നിവയ്‌ക്കായി FenoX നെറ്റ്‌വർക്ക് ഉപയോഗിക്കുന്നു. ഉപയോഗ സ്ഥിതിവിവരക്കണക്കുകൾ ശേഖരിക്കില്ല.</string>
+    <string name="settings_privacy">റിമോട്ട് സ്റ്റോറേജ്, അപ്‌ഡേറ്റുകൾ, ടെക്‌സ്‌റ്റ് തിരിച്ചറിയാനുള്ള ഭാഷാ പാക്കുകളുടെ ഡൗൺലോഡ്, നിങ്ങൾ പ്രവർത്തനക്ഷമമാക്കിയിട്ടുണ്ടെങ്കിൽ Better Lyrics സേവനം എന്നിവയ്‌ക്കായി FenoX നെറ്റ്‌വർക്ക് ഉപയോഗിക്കുന്നു. ഉപയോഗ സ്ഥിതിവിവരക്കണക്കുകൾ ശേഖരിക്കില്ല.</string>
     <string name="player_video_title">വീഡിയോ</string>
     <string name="player_video_error">ഈ വീഡിയോ പ്ലേ ചെയ്യാനാകില്ല</string>
     <string name="player_brightness">തെളിച്ചം</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">ഈ അപ്‌ഡേറ്റിന്റെ ആധികാരികത പരിശോധിക്കാനായില്ല.</string>
     <string name="ocr_read">ടെക്‌സ്‌റ്റ് വായിക്കുക</string>
     <string name="ocr_search">ചിത്രങ്ങളും PDF ഫയലുകളും</string>
-    <string name="ocr_hint">ഇന്റർനെറ്റ് ഇല്ലാതെ ഇംഗ്ലീഷ്, റൊമാനിയൻ ഭാഷകളിലെ ടെക്‌സ്‌റ്റ് തിരിച്ചറിയാം</string>
+    <string name="ocr_packs">ടെക്‌സ്‌റ്റ് തിരിച്ചറിയാനുള്ള ഭാഷകൾ</string>
+    <string name="ocr_hint">ഇന്റർനെറ്റ് ഇല്ലാതെ ടെക്‌സ്‌റ്റ് വായിക്കാനും തിരയാനും ഭാഷ ഒരിക്കൽ ഡൗൺലോഡ് ചെയ്യുക. നിങ്ങളുടെ ഫയലുകൾ ഈ ഉപകരണത്തിൽത്തന്നെ തുടരും.</string>
+    <string name="ocr_builtin">ആപ്പിൽ ഉൾപ്പെടുത്തിയവ</string>
+    <string name="ocr_installed">ഇൻസ്റ്റാൾ ചെയ്തവ</string>
+    <string name="ocr_available">ഡൗൺലോഡ് ചെയ്യാവുന്നവ</string>
+    <string name="ocr_remove">ഭാഷ നീക്കം ചെയ്യുക</string>
+    <string name="ocr_remove_hint">ഈ ഭാഷ വീണ്ടും ഡൗൺലോഡ് ചെയ്യാം. നിങ്ങളുടെ ഫയലുകൾക്ക് മാറ്റം വരില്ല.</string>
+    <string name="ocr_download_error">ഭാഷ ഡൗൺലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷനും ലഭ്യമായ സംഭരണ സ്ഥലവും പരിശോധിക്കുക.</string>
+    <string name="ocr_remove_error">ഭാഷ നീക്കം ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="ocr_none">വായിക്കാനാകുന്ന ടെക്‌സ്‌റ്റ് കണ്ടെത്തിയില്ല</string>
     <string name="ocr_error">ഈ പേജ് വായിക്കാനായില്ല. കുറച്ചുകൂടി വ്യക്തമായ ചിത്രം ഉപയോഗിച്ച് നോക്കുക.</string>
     <string name="ocr_stopped">തിരയൽ നിർത്തി</string>

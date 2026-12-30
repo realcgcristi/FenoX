@@ -177,7 +177,7 @@
     <string name="settings_about">Meer oor</string>
     <string name="settings_version">Weergawe %1$s</string>
     <string name="settings_made_by">Geskep deur @realcgcristi</string>
-    <string name="settings_privacy">FenoX gebruik die netwerk vir afgeleë berging, opdaterings en Better Lyrics as jy dit aktiveer. Geen gebruiksdata word ingesamel nie.</string>
+    <string name="settings_privacy">FenoX gebruik die netwerk vir afgeleë berging, opdaterings, die aflaai van OCR-taalpakkette en Better Lyrics as jy dit aktiveer. Geen gebruiksdata word ingesamel nie.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan nie hierdie video speel nie</string>
     <string name="player_brightness">Helderheid</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Kon nie hierdie opdatering verifieer nie.</string>
     <string name="ocr_read">Lees teks</string>
     <string name="ocr_search">Prente en PDF’s</string>
-    <string name="ocr_hint">Vanlyn teksherkenning in Engels en Roemeens</string>
+    <string name="ocr_packs">OCR-tale</string>
+    <string name="ocr_hint">Laai ’n taal een keer af om teks vanlyn te lees en te deursoek. Jou lêers bly op hierdie toestel.</string>
+    <string name="ocr_builtin">Ingebou</string>
+    <string name="ocr_installed">Geïnstalleer</string>
+    <string name="ocr_available">Beskikbaar om af te laai</string>
+    <string name="ocr_remove">Verwyder taal</string>
+    <string name="ocr_remove_hint">Jy kan hierdie taal weer aflaai. Jou lêers sal nie verander nie.</string>
+    <string name="ocr_download_error">Kon nie die taal aflaai nie. Gaan jou verbinding en beskikbare bergingspasie na.</string>
+    <string name="ocr_remove_error">Kon nie die taal verwyder nie. Probeer weer.</string>
     <string name="ocr_none">Geen leesbare teks gevind nie</string>
     <string name="ocr_error">Kon nie hierdie bladsy lees nie. Probeer ’n duideliker prent.</string>
     <string name="ocr_stopped">Soektog gestop</string>

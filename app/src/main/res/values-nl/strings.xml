@@ -176,7 +176,7 @@
     <string name="settings_about">Over de app</string>
     <string name="settings_version">Versie %1$s</string>
     <string name="settings_made_by">Gemaakt door @realcgcristi</string>
-    <string name="settings_privacy">FenoX gebruikt de netwerkverbinding voor opslag op afstand, updates en Better Lyrics als je die functie aanzet. De app verzamelt geen gebruiksstatistieken.</string>
+    <string name="settings_privacy">FenoX gebruikt de netwerkverbinding voor opslag op afstand, updates, het downloaden van taalpakketten voor tekstherkenning en Better Lyrics als je die functie aanzet. De app verzamelt geen gebruiksstatistieken.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan deze video niet afspelen</string>
     <string name="player_brightness">Helderheid</string>
@@ -593,7 +593,15 @@
     <string name="update_verify">Deze update kon niet worden geverifieerd.</string>
     <string name="ocr_read">Tekst lezen</string>
     <string name="ocr_search">Afbeeldingen en pdf’s</string>
-    <string name="ocr_hint">Offline tekstherkenning in het Engels en Roemeens</string>
+    <string name="ocr_packs">Talen voor tekstherkenning</string>
+    <string name="ocr_hint">Download een taal één keer om offline tekst te lezen en te doorzoeken. Je bestanden blijven op dit apparaat.</string>
+    <string name="ocr_builtin">Ingebouwde talen</string>
+    <string name="ocr_installed">Geïnstalleerde talen</string>
+    <string name="ocr_available">Beschikbaar om te downloaden</string>
+    <string name="ocr_remove">Taal verwijderen</string>
+    <string name="ocr_remove_hint">Je kunt deze taal opnieuw downloaden. Je bestanden blijven ongewijzigd.</string>
+    <string name="ocr_download_error">De taal kon niet worden gedownload. Controleer je internetverbinding en de vrije opslagruimte.</string>
+    <string name="ocr_remove_error">De taal kon niet worden verwijderd. Probeer het opnieuw.</string>
     <string name="ocr_none">Geen leesbare tekst gevonden</string>
     <string name="ocr_error">Deze pagina kon niet worden gelezen. Probeer een scherpere afbeelding.</string>
     <string name="ocr_stopped">Zoeken gestopt</string>

@@ -183,7 +183,7 @@
     <string name="settings_about">O aplikaciji</string>
     <string name="settings_version">Verzija %1$s</string>
     <string name="settings_made_by">Autor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX koristi mrežu za pristup udaljenoj pohrani, ažuriranja i uslugu Better Lyrics ako je uključite. Ne prikuplja analitičke podatke.</string>
+    <string name="settings_privacy">FenoX koristi mrežu za pristup udaljenoj pohrani, ažuriranja, preuzimanje jezičkih paketa za OCR i uslugu Better Lyrics ako je uključite. Ne prikuplja analitičke podatke.</string>
     <string name="player_video_title">Videozapis</string>
     <string name="player_video_error">Nije moguće reproducirati ovaj videozapis</string>
     <string name="player_brightness">Osvjetljenje</string>
@@ -600,7 +600,15 @@
     <string name="update_verify">Provjera ovog ažuriranja nije uspjela.</string>
     <string name="ocr_read">Pročitaj tekst</string>
     <string name="ocr_search">Slike i PDF datoteke</string>
-    <string name="ocr_hint">Prepoznavanje teksta na engleskom i rumunskom bez interneta</string>
+    <string name="ocr_packs">Jezici za prepoznavanje teksta (OCR)</string>
+    <string name="ocr_hint">Preuzmite jezik jednom da biste čitali i pretraživali tekst bez interneta. Datoteke ostaju na ovom uređaju.</string>
+    <string name="ocr_builtin">Ugrađeni</string>
+    <string name="ocr_installed">Instalirani</string>
+    <string name="ocr_available">Dostupni za preuzimanje</string>
+    <string name="ocr_remove">Ukloni jezik</string>
+    <string name="ocr_remove_hint">Ovaj jezik možete ponovo preuzeti. Vaše datoteke se neće promijeniti.</string>
+    <string name="ocr_download_error">Preuzimanje jezika nije uspjelo. Provjerite internetsku vezu i slobodan prostor na uređaju.</string>
+    <string name="ocr_remove_error">Uklanjanje jezika nije uspjelo. Pokušajte ponovo.</string>
     <string name="ocr_none">Nije pronađen čitljiv tekst</string>
     <string name="ocr_error">Nije moguće pročitati ovu stranicu. Pokušajte s jasnijom slikom.</string>
     <string name="ocr_stopped">Pretraga je zaustavljena</string>

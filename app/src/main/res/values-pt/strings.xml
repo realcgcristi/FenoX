@@ -182,7 +182,7 @@
     <string name="settings_about">Sobre</string>
     <string name="settings_version">Versão %1$s</string>
     <string name="settings_made_by">Criado por @realcgcristi</string>
-    <string name="settings_privacy">O FenoX usa a rede para acessar o armazenamento remoto, receber atualizações e usar o Better Lyrics se você ativá-lo. Não coleta dados de análise.</string>
+    <string name="settings_privacy">O FenoX usa a rede para acessar o armazenamento remoto, receber atualizações, baixar idiomas de OCR e usar o Better Lyrics se você ativá-lo. Não coleta dados de análise.</string>
     <string name="player_video_title">Vídeo</string>
     <string name="player_video_error">Não é possível reproduzir este vídeo</string>
     <string name="player_brightness">Brilho</string>
@@ -599,7 +599,15 @@
     <string name="update_verify">Não foi possível verificar esta atualização.</string>
     <string name="ocr_read">Ler texto</string>
     <string name="ocr_search">Imagens e PDFs</string>
-    <string name="ocr_hint">Reconhecimento de texto em inglês e romeno sem internet</string>
+    <string name="ocr_packs">Idiomas de OCR</string>
+    <string name="ocr_hint">Baixe um idioma uma vez para ler e pesquisar texto sem internet. Seus arquivos ficam neste dispositivo.</string>
+    <string name="ocr_builtin">Integrados</string>
+    <string name="ocr_installed">Instalados</string>
+    <string name="ocr_available">Disponíveis para download</string>
+    <string name="ocr_remove">Remover idioma</string>
+    <string name="ocr_remove_hint">Você pode baixar este idioma de novo. Seus arquivos não serão alterados.</string>
+    <string name="ocr_download_error">Não foi possível baixar o idioma. Verifique a conexão e o espaço livre.</string>
+    <string name="ocr_remove_error">Não foi possível remover o idioma. Tente de novo.</string>
     <string name="ocr_none">Nenhum texto legível encontrado</string>
     <string name="ocr_error">Não foi possível ler esta página. Tente usar uma imagem mais nítida.</string>
     <string name="ocr_stopped">Pesquisa interrompida</string>

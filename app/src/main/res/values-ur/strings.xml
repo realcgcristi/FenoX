@@ -177,7 +177,7 @@
     <string name="settings_about">کے بارے میں</string>
     <string name="settings_version">ورژن %1$s</string>
     <string name="settings_made_by">\@realcgcristi نے تخلیق کیا۔</string>
-    <string name="settings_privacy">FenoX ریموٹ سٹوریج، اپ ڈیٹس اور آپ کی جانب سے Better Lyrics فعال کرنے پر اس سروس کے لیے نیٹ ورک استعمال کرتا ہے۔ تجزیے کے لیے کوئی ڈیٹا جمع نہیں کیا جاتا۔</string>
+    <string name="settings_privacy">FenoX ریموٹ سٹوریج، اپ ڈیٹس، متن کی شناخت کے لیے زبانیں ڈاؤن لوڈ کرنے اور آپ کی جانب سے Better Lyrics فعال کرنے پر اس سروس کے لیے نیٹ ورک استعمال کرتا ہے۔ تجزیے کے لیے کوئی ڈیٹا جمع نہیں کیا جاتا۔</string>
     <string name="player_video_title">ویڈیو</string>
     <string name="player_video_error">یہ ویڈیو نہیں چل سکتا</string>
     <string name="player_brightness">چمک</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">اس اپ ڈیٹ کی تصدیق نہیں ہو سکی۔</string>
     <string name="ocr_read">متن پڑھیں</string>
     <string name="ocr_search">تصاویر اور PDF فائلیں</string>
-    <string name="ocr_hint">انٹرنیٹ کے بغیر انگریزی اور رومانیائی متن کی شناخت</string>
+    <string name="ocr_packs">متن کی شناخت کی زبانیں</string>
+    <string name="ocr_hint">انٹرنیٹ کے بغیر متن پڑھنے اور تلاش کرنے کے لیے زبان ایک بار ڈاؤن لوڈ کر لیں۔ آپ کی فائلیں اسی آلے پر رہتی ہیں۔</string>
+    <string name="ocr_builtin">ایپ میں شامل</string>
+    <string name="ocr_installed">انسٹال شدہ</string>
+    <string name="ocr_available">ڈاؤن لوڈ کے لیے دستیاب</string>
+    <string name="ocr_remove">زبان ہٹائیں</string>
+    <string name="ocr_remove_hint">آپ یہ زبان دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔ آپ کی فائلیں تبدیل نہیں ہوں گی۔</string>
+    <string name="ocr_download_error">زبان ڈاؤن لوڈ نہیں ہو سکی۔ اپنا کنکشن اور خالی جگہ چیک کریں۔</string>
+    <string name="ocr_remove_error">زبان نہیں ہٹائی جا سکی۔ دوبارہ کوشش کریں۔</string>
     <string name="ocr_none">پڑھنے کے قابل کوئی متن نہیں ملا</string>
     <string name="ocr_error">یہ صفحہ نہیں پڑھا جا سکا۔ زیادہ واضح تصویر آزمائیں۔</string>
     <string name="ocr_stopped">تلاش روک دی گئی</string>

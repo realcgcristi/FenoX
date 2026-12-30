@@ -177,7 +177,7 @@
     <string name="settings_about">درباره</string>
     <string name="settings_version">نسخه %1$s</string>
     <string name="settings_made_by">ایجاد شده توسط @realcgcristi</string>
-    <string name="settings_privacy">FenoX برای ذخیره‌سازی از راه دور و به‌روزرسانی‌ها از شبکه استفاده می‌کند. اگر Better Lyrics را فعال کنید، این سرویس هم از شبکه استفاده می‌کند. آمار استفاده جمع‌آوری نمی‌شود.</string>
+    <string name="settings_privacy">FenoX برای ذخیره‌سازی از راه دور، به‌روزرسانی‌ها و بارگیری بسته‌های زبان تشخیص متن (OCR) از شبکه استفاده می‌کند. اگر Better Lyrics را فعال کنید، این سرویس هم از شبکه استفاده می‌کند. آمار استفاده جمع‌آوری نمی‌شود.</string>
     <string name="player_video_title">ویدیو</string>
     <string name="player_video_error">نمی توان این ویدیو را پخش کرد</string>
     <string name="player_brightness">روشنایی</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">تأیید صحت این به‌روزرسانی ممکن نشد.</string>
     <string name="ocr_read">خواندن متن</string>
     <string name="ocr_search">تصاویر و فایل‌های PDF</string>
-    <string name="ocr_hint">تشخیص متن انگلیسی و رومانیایی بدون اینترنت</string>
+    <string name="ocr_packs">زبان‌های تشخیص متن (OCR)</string>
+    <string name="ocr_hint">هر زبان را یک بار بارگیری کنید تا بدون اینترنت متن بخوانید و در آن جستجو کنید. فایل‌هایتان در همین دستگاه می‌مانند.</string>
+    <string name="ocr_builtin">داخلی</string>
+    <string name="ocr_installed">نصب‌شده</string>
+    <string name="ocr_available">آمادهٔ بارگیری</string>
+    <string name="ocr_remove">حذف زبان</string>
+    <string name="ocr_remove_hint">می‌توانید این زبان را دوباره بارگیری کنید. فایل‌هایتان تغییری نمی‌کنند.</string>
+    <string name="ocr_download_error">بارگیری زبان ممکن نشد. اتصال اینترنت و فضای خالی دستگاه را بررسی کنید.</string>
+    <string name="ocr_remove_error">حذف زبان ممکن نشد. دوباره امتحان کنید.</string>
     <string name="ocr_none">متن خوانایی پیدا نشد</string>
     <string name="ocr_error">این صفحه خوانده نشد. تصویر واضح‌تری را امتحان کنید.</string>
     <string name="ocr_stopped">جستجو متوقف شد</string>

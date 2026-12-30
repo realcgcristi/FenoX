@@ -170,7 +170,7 @@
     <string name="settings_about">關於</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_made_by">開發者：@realcgcristi</string>
-    <string name="settings_privacy">FenoX 會在存取遠端儲存空間、取得更新，以及使用你啟用的 Better Lyrics 時連上網絡。不會收集使用情況分析資料。</string>
+    <string name="settings_privacy">FenoX 會在存取遠端儲存空間、取得更新、下載文字辨識語言套件，以及使用你啟用的 Better Lyrics 時連上網絡。不會收集使用情況分析資料。</string>
     <string name="player_video_title">影片</string>
     <string name="player_video_error">無法播放這部影片</string>
     <string name="player_brightness">亮度</string>
@@ -587,7 +587,15 @@
     <string name="update_verify">無法驗證此更新。</string>
     <string name="ocr_read">辨識文字</string>
     <string name="ocr_search">圖片和 PDF</string>
-    <string name="ocr_hint">離線辨識英文及羅馬尼亞文</string>
+    <string name="ocr_packs">文字辨識語言</string>
+    <string name="ocr_hint">只需下載語言套件一次，即可離線辨識和搜尋文字。你的檔案會保留在此裝置上。</string>
+    <string name="ocr_builtin">內置語言</string>
+    <string name="ocr_installed">已安裝</string>
+    <string name="ocr_available">可供下載</string>
+    <string name="ocr_remove">移除語言</string>
+    <string name="ocr_remove_hint">你可以重新下載這個語言套件。你的檔案不受影響。</string>
+    <string name="ocr_download_error">無法下載語言套件。請檢查網絡連線和可用儲存空間。</string>
+    <string name="ocr_remove_error">無法移除語言套件。請再試一次。</string>
     <string name="ocr_none">找不到可辨識的文字</string>
     <string name="ocr_error">無法辨識這一頁，請嘗試使用較清晰的圖片。</string>
     <string name="ocr_stopped">已停止搜尋</string>

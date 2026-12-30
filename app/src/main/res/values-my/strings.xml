@@ -171,7 +171,7 @@
     <string name="settings_about">အကြောင်း</string>
     <string name="settings_version">ဗားရှင်း %1$s</string>
     <string name="settings_made_by">\@realcgcristi ဖြင့်ဖန်တီးခဲ့သည်။</string>
-    <string name="settings_privacy">FenoX သည် အဝေးရှိ သိုလှောင်ခန်းကို အသုံးပြုရန်၊ အပ်ဒိတ်များ ရယူရန်နှင့် သင်ဖွင့်ထားပါက Better Lyrics ဝန်ဆောင်မှုကို အသုံးပြုရန် ကွန်ရက်ကို အသုံးပြုသည်။ အသုံးပြုမှုဆိုင်ရာ စာရင်းအင်းများကို မစုဆောင်းပါ။</string>
+    <string name="settings_privacy">FenoX သည် အဝေးရှိ သိုလှောင်ခန်းကို အသုံးပြုရန်၊ အပ်ဒိတ်များ ရယူရန်၊ စာသားဖတ်ရှုရန် ဘာသာစကားအတွဲများကို ဒေါင်းလုဒ်လုပ်ရန်နှင့် သင်ဖွင့်ထားပါက Better Lyrics ဝန်ဆောင်မှုကို အသုံးပြုရန် ကွန်ရက်ကို အသုံးပြုသည်။ အသုံးပြုမှုဆိုင်ရာ စာရင်းအင်းများကို မစုဆောင်းပါ။</string>
     <string name="player_video_title">ဗီဒီယို</string>
     <string name="player_video_error">ဤဗီဒီယိုကို ဖွင့်၍မရပါ</string>
     <string name="player_brightness">တောက်ပမှု</string>
@@ -588,7 +588,15 @@
     <string name="update_verify">ဤအပ်ဒိတ်ကို အတည်ပြု၍ မရပါ။</string>
     <string name="ocr_read">စာသားဖတ်ရန်</string>
     <string name="ocr_search">ပုံများနှင့် PDF ဖိုင်များ</string>
-    <string name="ocr_hint">အင်တာနက်မလိုဘဲ အင်္ဂလိပ်နှင့် ရိုမေးနီးယားဘာသာ စာသားများကို မှတ်မိဖတ်ရှုနိုင်သည်</string>
+    <string name="ocr_packs">စာသားဖတ်ရှုရန် ဘာသာစကားများ</string>
+    <string name="ocr_hint">အင်တာနက်မလိုဘဲ စာသားဖတ်ရန်နှင့် ရှာဖွေရန် ဘာသာစကားကို တစ်ကြိမ်သာ ဒေါင်းလုဒ်လုပ်ပါ။ သင့်ဖိုင်များသည် ဤစက်တွင်သာ ရှိနေပါမည်။</string>
+    <string name="ocr_builtin">အက်ပ်တွင် ပါရှိပြီးသား</string>
+    <string name="ocr_installed">ထည့်သွင်းပြီးသား</string>
+    <string name="ocr_available">ဒေါင်းလုဒ်လုပ်နိုင်သည့် ဘာသာစကားများ</string>
+    <string name="ocr_remove">ဘာသာစကား ဖယ်ရှားရန်</string>
+    <string name="ocr_remove_hint">ဤဘာသာစကားကို ပြန်လည်ဒေါင်းလုဒ်လုပ်နိုင်ပါသည်။ သင့်ဖိုင်များ ပြောင်းလဲမည်မဟုတ်ပါ။</string>
+    <string name="ocr_download_error">ဘာသာစကားကို ဒေါင်းလုဒ်လုပ်၍ မရပါ။ အင်တာနက်ချိတ်ဆက်မှုနှင့် သိုလှောင်ရန် နေရာလွတ်ကို စစ်ဆေးပါ။</string>
+    <string name="ocr_remove_error">ဘာသာစကားကို ဖယ်ရှား၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။</string>
     <string name="ocr_none">ဖတ်၍ရသည့် စာသားမတွေ့ပါ</string>
     <string name="ocr_error">ဤစာမျက်နှာကို ဖတ်၍မရပါ။ ပိုကြည်လင်သည့်ပုံဖြင့် စမ်းကြည့်ပါ။</string>
     <string name="ocr_stopped">ရှာဖွေမှု ရပ်လိုက်ပါပြီ</string>

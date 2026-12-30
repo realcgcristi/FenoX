@@ -177,7 +177,7 @@
     <string name="settings_about">Kuhusu</string>
     <string name="settings_version">Toleo la %1$s</string>
     <string name="settings_made_by">Iliundwa na @realcgcristi</string>
-    <string name="settings_privacy">FenoX hutumia mtandao kwa hifadhi ya mbali, masasisho na huduma ya Better Lyrics ukiiwasha. Haikusanyi takwimu za matumizi.</string>
+    <string name="settings_privacy">FenoX hutumia mtandao kwa hifadhi ya mbali, masasisho, upakuaji wa lugha za utambuzi wa maandishi na huduma ya Better Lyrics ukiiwasha. Haikusanyi takwimu za matumizi.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Haiwezi kucheza video hii</string>
     <string name="player_brightness">Mwangaza</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Imeshindwa kuthibitisha sasisho hili.</string>
     <string name="ocr_read">Soma maandishi</string>
     <string name="ocr_search">Picha na faili za PDF</string>
-    <string name="ocr_hint">Utambuzi wa maandishi ya Kiingereza na Kiromania bila intaneti</string>
+    <string name="ocr_packs">Lugha za utambuzi wa maandishi</string>
+    <string name="ocr_hint">Pakua lugha mara moja ili usome na utafute maandishi bila intaneti. Faili zako zitabaki kwenye kifaa hiki.</string>
+    <string name="ocr_builtin">Zilizojumuishwa</string>
+    <string name="ocr_installed">Zilizosakinishwa</string>
+    <string name="ocr_available">Zinazoweza kupakuliwa</string>
+    <string name="ocr_remove">Ondoa lugha</string>
+    <string name="ocr_remove_hint">Unaweza kupakua lugha hii tena. Faili zako hazitabadilika.</string>
+    <string name="ocr_download_error">Haikuwezekana kupakua lugha. Angalia muunganisho wako na nafasi iliyobaki.</string>
+    <string name="ocr_remove_error">Haikuwezekana kuondoa lugha. Jaribu tena.</string>
     <string name="ocr_none">Hakuna maandishi yanayosomeka yaliyopatikana</string>
     <string name="ocr_error">Haikuwezekana kusoma ukurasa huu. Jaribu picha iliyo wazi zaidi.</string>
     <string name="ocr_stopped">Utafutaji umesimamishwa</string>

@@ -3,6 +3,7 @@
     <domain-config>
         <domain includeSubdomains="false">api.github.com</domain>
         <domain includeSubdomains="false">github.com</domain>
+        <domain includeSubdomains="false">raw.githubusercontent.com</domain>
         <domain includeSubdomains="false">release-assets.githubusercontent.com</domain>
         <domain includeSubdomains="false">objects.githubusercontent.com</domain>
         <trust-anchors>

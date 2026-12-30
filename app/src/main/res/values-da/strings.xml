@@ -177,7 +177,7 @@
     <string name="settings_about">Om</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Udviklet af @realcgcristi</string>
-    <string name="settings_privacy">FenoX bruger netværket til fjernlager, opdateringer og Better Lyrics, hvis du aktiverer tjenesten. Der indsamles ingen brugsstatistik.</string>
+    <string name="settings_privacy">FenoX bruger netværket til fjernlager, opdateringer, download af sprogpakker til OCR og Better Lyrics, hvis du aktiverer tjenesten. Der indsamles ingen brugsstatistik.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan ikke afspille denne video</string>
     <string name="player_brightness">Lysstyrke</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Denne opdatering kunne ikke verificeres.</string>
     <string name="ocr_read">Læs tekst</string>
     <string name="ocr_search">Billeder og PDF-filer</string>
-    <string name="ocr_hint">Genkend engelsk og rumænsk tekst uden internet</string>
+    <string name="ocr_packs">Sprog til tekstgenkendelse (OCR)</string>
+    <string name="ocr_hint">Hent et sprog én gang, så du kan læse og søge i tekst uden internet. Dine filer bliver på denne enhed.</string>
+    <string name="ocr_builtin">Indbyggede</string>
+    <string name="ocr_installed">Installerede</string>
+    <string name="ocr_available">Kan hentes</string>
+    <string name="ocr_remove">Fjern sprog</string>
+    <string name="ocr_remove_hint">Du kan hente sproget igen. Dine filer ændres ikke.</string>
+    <string name="ocr_download_error">Sproget kunne ikke hentes. Tjek din internetforbindelse og den ledige plads på enheden.</string>
+    <string name="ocr_remove_error">Sproget kunne ikke fjernes. Prøv igen.</string>
     <string name="ocr_none">Der blev ikke fundet læsbar tekst</string>
     <string name="ocr_error">Siden kunne ikke læses. Prøv med et skarpere billede.</string>
     <string name="ocr_stopped">Søgningen er stoppet</string>

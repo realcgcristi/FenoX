@@ -171,7 +171,7 @@
     <string name="settings_about">ກ່ຽວກັບ</string>
     <string name="settings_version">ລຸ້ນ %1$s</string>
     <string name="settings_made_by">ສ້າງໂດຍ @realcgcristi</string>
-    <string name="settings_privacy">FenoX ໃຊ້ເຄືອຂ່າຍສຳລັບການຈັດເກັບຂໍ້ມູນທາງໄກ, ການອັບເດດ ແລະ ບໍລິການ Better Lyrics ຖ້າທ່ານເປີດໃຊ້. ບໍ່ເກັບສະຖິຕິການໃຊ້ງານ.</string>
+    <string name="settings_privacy">FenoX ໃຊ້ເຄືອຂ່າຍສຳລັບການຈັດເກັບຂໍ້ມູນທາງໄກ, ການອັບເດດ, ການດາວໂຫຼດຊຸດພາສາສຳລັບການຮັບຮູ້ຂໍ້ຄວາມ ແລະ ບໍລິການ Better Lyrics ຖ້າທ່ານເປີດໃຊ້. ບໍ່ເກັບສະຖິຕິການໃຊ້ງານ.</string>
     <string name="player_video_title">ວິດີໂອ</string>
     <string name="player_video_error">ບໍ່ສາມາດຫຼິ້ນວິດີໂອນີ້ໄດ້</string>
     <string name="player_brightness">ຄວາມສະຫວ່າງ</string>
@@ -588,7 +588,15 @@
     <string name="update_verify">ບໍ່ສາມາດຢືນຢັນອັບເດດນີ້ໄດ້.</string>
     <string name="ocr_read">ອ່ານຂໍ້ຄວາມ</string>
     <string name="ocr_search">ຮູບພາບ ແລະ ໄຟລ໌ PDF</string>
-    <string name="ocr_hint">ຮັບຮູ້ຂໍ້ຄວາມພາສາອັງກິດ ແລະ ໂຣມານີແບບອອບລາຍ</string>
+    <string name="ocr_packs">ພາສາສຳລັບການຮັບຮູ້ຂໍ້ຄວາມ</string>
+    <string name="ocr_hint">ດາວໂຫຼດພາສາພຽງຄັ້ງດຽວເພື່ອອ່ານ ແລະ ຊອກຫາຂໍ້ຄວາມແບບອອບລາຍ. ໄຟລ໌ຂອງທ່ານຈະຍັງຢູ່ໃນອຸປະກອນນີ້.</string>
+    <string name="ocr_builtin">ມີມາພ້ອມແອັບ</string>
+    <string name="ocr_installed">ຕິດຕັ້ງແລ້ວ</string>
+    <string name="ocr_available">ພ້ອມໃຫ້ດາວໂຫຼດ</string>
+    <string name="ocr_remove">ລຶບພາສາອອກ</string>
+    <string name="ocr_remove_hint">ທ່ານສາມາດດາວໂຫຼດພາສານີ້ອີກຄັ້ງໄດ້. ໄຟລ໌ຂອງທ່ານຈະບໍ່ປ່ຽນແປງ.</string>
+    <string name="ocr_download_error">ດາວໂຫຼດພາສາບໍ່ສຳເລັດ. ກວດເບິ່ງການເຊື່ອມຕໍ່ອິນເຕີເນັດ ແລະ ພື້ນທີ່ຫວ່າງ.</string>
+    <string name="ocr_remove_error">ລຶບພາສາອອກບໍ່ສຳເລັດ. ລອງອີກຄັ້ງ.</string>
     <string name="ocr_none">ບໍ່ພົບຂໍ້ຄວາມທີ່ອ່ານໄດ້</string>
     <string name="ocr_error">ບໍ່ສາມາດອ່ານໜ້ານີ້ໄດ້. ລອງໃຊ້ຮູບທີ່ແຈ້ງກວ່ານີ້.</string>
     <string name="ocr_stopped">ຢຸດການຊອກຫາແລ້ວ</string>

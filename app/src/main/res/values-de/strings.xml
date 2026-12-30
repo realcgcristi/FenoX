@@ -176,7 +176,7 @@
     <string name="settings_about">Info</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Erstellt von @realcgcristi</string>
-    <string name="settings_privacy">FenoX verwendet das Netzwerk für den Zugriff auf entfernte Dateien, für Updates und für den Dienst Better Lyrics, wenn du ihn aktivierst. Die App erfasst keine Nutzungsstatistiken.</string>
+    <string name="settings_privacy">FenoX verwendet das Netzwerk für den Zugriff auf entfernte Dateien, für Updates, zum Herunterladen von OCR-Sprachpaketen und für den Dienst Better Lyrics, wenn du ihn aktivierst. Die App erfasst keine Nutzungsstatistiken.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Dieses Video kann nicht abgespielt werden</string>
     <string name="player_brightness">Helligkeit</string>
@@ -593,7 +593,15 @@
     <string name="update_verify">Dieses Update konnte nicht verifiziert werden.</string>
     <string name="ocr_read">Text lesen</string>
     <string name="ocr_search">Bilder und PDFs</string>
-    <string name="ocr_hint">Texterkennung auf Englisch und Rumänisch ohne Internetverbindung</string>
+    <string name="ocr_packs">Sprachen für die Texterkennung (OCR)</string>
+    <string name="ocr_hint">Lade eine Sprache einmal herunter, um Texte offline zu lesen und zu durchsuchen. Deine Dateien bleiben auf diesem Gerät.</string>
+    <string name="ocr_builtin">Integriert</string>
+    <string name="ocr_installed">Installiert</string>
+    <string name="ocr_available">Zum Herunterladen verfügbar</string>
+    <string name="ocr_remove">Sprache entfernen</string>
+    <string name="ocr_remove_hint">Du kannst diese Sprache erneut herunterladen. Deine Dateien bleiben unverändert.</string>
+    <string name="ocr_download_error">Die Sprache konnte nicht heruntergeladen werden. Prüfe deine Internetverbindung und den freien Speicherplatz.</string>
+    <string name="ocr_remove_error">Die Sprache konnte nicht entfernt werden. Versuche es noch einmal.</string>
     <string name="ocr_none">Kein lesbarer Text gefunden</string>
     <string name="ocr_error">Diese Seite konnte nicht gelesen werden. Versuche es mit einem schärferen Bild.</string>
     <string name="ocr_stopped">Suche gestoppt</string>

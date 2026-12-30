@@ -182,7 +182,7 @@
     <string name="settings_about">О апликацији</string>
     <string name="settings_version">Верзија %1$s</string>
     <string name="settings_made_by">Аутор: @realcgcristi</string>
-    <string name="settings_privacy">FenoX користи мрежу за приступ удаљеном складишту, ажурирања и услугу Better Lyrics ако је укључите. Не прикупља аналитичке податке.</string>
+    <string name="settings_privacy">FenoX користи мрежу за приступ удаљеном складишту, ажурирања, преузимање језика за препознавање текста и услугу Better Lyrics ако је укључите. Не прикупља аналитичке податке.</string>
     <string name="player_video_title">Видео-снимак</string>
     <string name="player_video_error">Није могуће пустити овај видео-снимак</string>
     <string name="player_brightness">Осветљеност</string>
@@ -599,7 +599,15 @@
     <string name="update_verify">Провера овог ажурирања није успела.</string>
     <string name="ocr_read">Препознај текст</string>
     <string name="ocr_search">Слике и PDF датотеке</string>
-    <string name="ocr_hint">Препознавање текста на енглеском и румунском без интернета</string>
+    <string name="ocr_packs">Језици за препознавање текста</string>
+    <string name="ocr_hint">Преузмите језик једном да бисте препознавали и претраживали текст без интернета. Датотеке остају на овом уређају.</string>
+    <string name="ocr_builtin">Уграђени</string>
+    <string name="ocr_installed">Инсталирани</string>
+    <string name="ocr_available">Доступни за преузимање</string>
+    <string name="ocr_remove">Уклони језик</string>
+    <string name="ocr_remove_hint">Овај језик можете поново да преузмете. Датотеке ће остати непромењене.</string>
+    <string name="ocr_download_error">Није могуће преузети језик. Проверите везу и слободан простор.</string>
+    <string name="ocr_remove_error">Није могуће уклонити језик. Пробајте поново.</string>
     <string name="ocr_none">Није пронађен читљив текст</string>
     <string name="ocr_error">Није могуће прочитати ову страницу. Пробајте са јаснијом сликом.</string>
     <string name="ocr_stopped">Претрага је заустављена</string>

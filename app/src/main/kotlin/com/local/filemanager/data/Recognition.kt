@@ -39,11 +39,14 @@ internal class Recognition(private val context: Context, private val language: S
       }
     }
     val api = TessBaseAPI()
-    if (!api.init(root.absolutePath, language)) {
+    try {
+      check(language.isNotEmpty() && language.split('+').all { File(data, "$it.traineddata").isFile })
+      check(api.init(root.absolutePath, language))
+      return api
+    } catch (error: Exception) {
       api.recycle()
-      error("ocr")
+      throw error
     }
-    return api
   }
 
   inner class Reader {

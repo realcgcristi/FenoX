@@ -176,7 +176,7 @@
     <string name="settings_about">Honi buruz</string>
     <string name="settings_version">%1$s bertsioa</string>
     <string name="settings_made_by">Egilea: @realcgcristi</string>
-    <string name="settings_privacy">FenoX aplikazioak sarea erabiltzen du urruneko biltegira sartzeko, eguneratzeko eta Better Lyrics zerbitzua erabiltzeko, aktibatzen baduzu. Ez du erabilera-daturik biltzen.</string>
+    <string name="settings_privacy">FenoX aplikazioak sarea erabiltzen du urruneko biltegira sartzeko, eguneratzeko, OCRrako hizkuntza-paketeak deskargatzeko eta Better Lyrics zerbitzua erabiltzeko, aktibatzen baduzu. Ez du erabilera-daturik biltzen.</string>
     <string name="player_video_title">Bideoa</string>
     <string name="player_video_error">Ezin da bideo hau erreproduzitu</string>
     <string name="player_brightness">Distira</string>
@@ -593,7 +593,15 @@
     <string name="update_verify">Ezin izan da eguneratze hau egiaztatu.</string>
     <string name="ocr_read">Irakurri testua</string>
     <string name="ocr_search">Irudiak eta PDF fitxategiak</string>
-    <string name="ocr_hint">Ingelesezko eta errumanierazko testua konexiorik gabe ezagutzea</string>
+    <string name="ocr_packs">Testua ezagutzeko hizkuntzak (OCR)</string>
+    <string name="ocr_hint">Deskargatu hizkuntza behin, testua konexiorik gabe irakurri eta bilatu ahal izateko. Fitxategiak gailu honetan geratuko dira.</string>
+    <string name="ocr_builtin">Integratuak</string>
+    <string name="ocr_installed">Instalatuak</string>
+    <string name="ocr_available">Deskargatzeko erabilgarri</string>
+    <string name="ocr_remove">Kendu hizkuntza</string>
+    <string name="ocr_remove_hint">Hizkuntza hau berriro deskarga dezakezu. Fitxategiak ez dira aldatuko.</string>
+    <string name="ocr_download_error">Ezin izan da hizkuntza deskargatu. Egiaztatu konexioa eta gailuan libre dagoen tokia.</string>
+    <string name="ocr_remove_error">Ezin izan da hizkuntza kendu. Saiatu berriro.</string>
     <string name="ocr_none">Ez da testu irakurgarririk aurkitu</string>
     <string name="ocr_error">Ezin izan da orri hau irakurri. Saiatu irudi argiago batekin.</string>
     <string name="ocr_stopped">Bilaketa gelditu da</string>

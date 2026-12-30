@@ -177,7 +177,7 @@
     <string name="settings_about">बद्दल</string>
     <string name="settings_version">आवृत्ती %1$s</string>
     <string name="settings_made_by">\@realcgcristi ने तयार केले</string>
-    <string name="settings_privacy">FenoX रिमोट स्टोरेज, अपडेट आणि तुम्ही सुरू केल्यास Better Lyrics सेवेसाठी नेटवर्क वापरते. वापराची आकडेवारी गोळा केली जात नाही.</string>
+    <string name="settings_privacy">FenoX रिमोट स्टोरेज, अपडेट, मजकूर ओळखण्यासाठी भाषा पॅक डाउनलोड करणे आणि तुम्ही सुरू केल्यास Better Lyrics सेवेसाठी नेटवर्क वापरते. वापराची आकडेवारी गोळा केली जात नाही.</string>
     <string name="player_video_title">व्हिडिओ</string>
     <string name="player_video_error">हा व्हिडिओ प्ले करू शकत नाही</string>
     <string name="player_brightness">चमक</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">या अपडेटची पडताळणी करता आली नाही.</string>
     <string name="ocr_read">मजकूर वाचा</string>
     <string name="ocr_search">इमेज आणि PDF फाइल</string>
-    <string name="ocr_hint">इंटरनेटशिवाय इंग्रजी आणि रोमानियन मजकूर ओळखा</string>
+    <string name="ocr_packs">मजकूर ओळखण्याच्या भाषा</string>
+    <string name="ocr_hint">इंटरनेटशिवाय मजकूर वाचण्यासाठी आणि शोधण्यासाठी भाषा एकदाच डाउनलोड करा. तुमच्या फाइल याच डिव्हाइसवर राहतात.</string>
+    <string name="ocr_builtin">ॲपमध्ये समाविष्ट असलेल्या भाषा</string>
+    <string name="ocr_installed">इंस्टॉल केलेल्या भाषा</string>
+    <string name="ocr_available">डाउनलोडसाठी उपलब्ध भाषा</string>
+    <string name="ocr_remove">भाषा काढा</string>
+    <string name="ocr_remove_hint">ही भाषा तुम्ही पुन्हा डाउनलोड करू शकता. तुमच्या फाइलमध्ये कोणताही बदल होणार नाही.</string>
+    <string name="ocr_download_error">भाषा डाउनलोड करता आली नाही. इंटरनेट कनेक्शन आणि उपलब्ध जागा तपासा.</string>
+    <string name="ocr_remove_error">भाषा काढता आली नाही. पुन्हा प्रयत्न करा.</string>
     <string name="ocr_none">वाचता येण्यासारखा मजकूर आढळला नाही</string>
     <string name="ocr_error">हे पेज वाचता आले नाही. अधिक स्पष्ट इमेज वापरून पहा.</string>
     <string name="ocr_stopped">शोध थांबवला</string>

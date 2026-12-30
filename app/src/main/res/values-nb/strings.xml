@@ -177,7 +177,7 @@
     <string name="settings_about">Om</string>
     <string name="settings_version">Versjon %1$s</string>
     <string name="settings_made_by">Laget av @realcgcristi</string>
-    <string name="settings_privacy">FenoX bruker nettverket til ekstern lagring, oppdateringer og Better Lyrics hvis du aktiverer tjenesten. Ingen bruksstatistikk samles inn.</string>
+    <string name="settings_privacy">FenoX bruker nettverket til ekstern lagring, oppdateringer, nedlasting av språkpakker for tekstgjenkjenning og Better Lyrics hvis du aktiverer tjenesten. Ingen bruksstatistikk samles inn.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan ikke spille av videoen</string>
     <string name="player_brightness">Lysstyrke</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Kunne ikke bekrefte denne oppdateringen.</string>
     <string name="ocr_read">Les tekst</string>
     <string name="ocr_search">Bilder og PDF-filer</string>
-    <string name="ocr_hint">Tekstgjenkjenning på engelsk og rumensk uten nett</string>
+    <string name="ocr_packs">Språk for tekstgjenkjenning</string>
+    <string name="ocr_hint">Last ned et språk én gang for å lese og søke i tekst uten nett. Filene dine blir på denne enheten.</string>
+    <string name="ocr_builtin">Innebygde språk</string>
+    <string name="ocr_installed">Installerte språk</string>
+    <string name="ocr_available">Tilgjengelige for nedlasting</string>
+    <string name="ocr_remove">Fjern språk</string>
+    <string name="ocr_remove_hint">Du kan laste ned dette språket igjen. Filene dine endres ikke.</string>
+    <string name="ocr_download_error">Kunne ikke laste ned språket. Sjekk nettforbindelsen og ledig lagringsplass.</string>
+    <string name="ocr_remove_error">Kunne ikke fjerne språket. Prøv igjen.</string>
     <string name="ocr_none">Fant ingen lesbar tekst</string>
     <string name="ocr_error">Kunne ikke lese denne siden. Prøv et tydeligere bilde.</string>
     <string name="ocr_stopped">Søket ble stoppet</string>

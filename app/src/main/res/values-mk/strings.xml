@@ -177,7 +177,7 @@
     <string name="settings_about">За апликацијата</string>
     <string name="settings_version">Верзија %1$s</string>
     <string name="settings_made_by">Автор: @realcgcristi</string>
-    <string name="settings_privacy">FenoX ја користи мрежата за пристап до оддалечено складиште, ажурирања и услугата Better Lyrics ако ја вклучите. Не собира податоци за анализа.</string>
+    <string name="settings_privacy">FenoX ја користи мрежата за пристап до оддалечено складиште, ажурирања, преземање јазични пакети за препознавање текст и услугата Better Lyrics ако ја вклучите. Не собира податоци за анализа.</string>
     <string name="player_video_title">Видео</string>
     <string name="player_video_error">Не може да се пушти ова видео</string>
     <string name="player_brightness">Осветленост</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Не може да се потврди автентичноста на ова ажурирање.</string>
     <string name="ocr_read">Прочитај текст</string>
     <string name="ocr_search">Слики и PDF-датотеки</string>
-    <string name="ocr_hint">Препознавање текст на англиски и романски без интернет</string>
+    <string name="ocr_packs">Јазици за препознавање текст</string>
+    <string name="ocr_hint">Преземете го јазикот еднаш за да читате и пребарувате текст без интернет. Вашите датотеки остануваат на овој уред.</string>
+    <string name="ocr_builtin">Вградени</string>
+    <string name="ocr_installed">Инсталирани</string>
+    <string name="ocr_available">Достапни за преземање</string>
+    <string name="ocr_remove">Отстрани јазик</string>
+    <string name="ocr_remove_hint">Може повторно да го преземете овој јазик. Датотеките нема да се променат.</string>
+    <string name="ocr_download_error">Не може да се преземе јазикот. Проверете ги интернет-врската и слободниот простор.</string>
+    <string name="ocr_remove_error">Не може да се отстрани јазикот. Обидете се повторно.</string>
     <string name="ocr_none">Не е пронајден читлив текст</string>
     <string name="ocr_error">Страницата не може да се прочита. Обидете се со појасна слика.</string>
     <string name="ocr_stopped">Пребарувањето е запрено</string>

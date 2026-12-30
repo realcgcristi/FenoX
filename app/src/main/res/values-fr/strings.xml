@@ -182,7 +182,7 @@
     <string name="settings_about">À propos</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Créé par @realcgcristi</string>
-    <string name="settings_privacy">FenoX utilise le réseau pour le stockage distant, les mises à jour et Better Lyrics si vous l’activez. Aucune analyse d’utilisation.</string>
+    <string name="settings_privacy">FenoX utilise le réseau pour le stockage distant, les mises à jour, le téléchargement de packs de langues pour l’OCR et Better Lyrics si vous l’activez. Aucune analyse d’utilisation.</string>
     <string name="player_video_title">Vidéo</string>
     <string name="player_video_error">Impossible de lire cette vidéo</string>
     <string name="player_brightness">Luminosité</string>
@@ -599,7 +599,15 @@
     <string name="update_verify">Impossible de vérifier cette mise à jour.</string>
     <string name="ocr_read">Lire le texte</string>
     <string name="ocr_search">Images et PDF</string>
-    <string name="ocr_hint">Reconnaissance de texte en anglais et en roumain hors connexion</string>
+    <string name="ocr_packs">Langues de reconnaissance de texte (OCR)</string>
+    <string name="ocr_hint">Téléchargez une langue une seule fois pour lire et rechercher du texte hors connexion. Vos fichiers restent sur cet appareil.</string>
+    <string name="ocr_builtin">Intégrées</string>
+    <string name="ocr_installed">Installées</string>
+    <string name="ocr_available">Disponibles au téléchargement</string>
+    <string name="ocr_remove">Supprimer la langue</string>
+    <string name="ocr_remove_hint">Vous pourrez télécharger cette langue à nouveau. Vos fichiers ne seront pas modifiés.</string>
+    <string name="ocr_download_error">Impossible de télécharger la langue. Vérifiez votre connexion et l’espace libre sur votre appareil.</string>
+    <string name="ocr_remove_error">Impossible de supprimer la langue. Réessayez.</string>
     <string name="ocr_none">Aucun texte lisible trouvé</string>
     <string name="ocr_error">Impossible de lire cette page. Essayez avec une image plus nette.</string>
     <string name="ocr_stopped">Recherche arrêtée</string>

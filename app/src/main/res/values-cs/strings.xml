@@ -188,7 +188,7 @@
     <string name="settings_about">O aplikaci</string>
     <string name="settings_version">Verze %1$s</string>
     <string name="settings_made_by">Vytvořil @realcgcristi</string>
-    <string name="settings_privacy">FenoX používá síť pro přístup ke vzdálenému úložišti, aktualizace a službu Better Lyrics, pokud ji zapnete. Neshromažďuje analytické údaje.</string>
+    <string name="settings_privacy">FenoX používá síť pro přístup ke vzdálenému úložišti, aktualizace, stahování jazykových balíčků pro OCR a službu Better Lyrics, pokud ji zapnete. Neshromažďuje analytické údaje.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Toto video nelze přehrát</string>
     <string name="player_brightness">Jas</string>
@@ -605,7 +605,15 @@
     <string name="update_verify">Tuto aktualizaci se nepodařilo ověřit.</string>
     <string name="ocr_read">Přečíst text</string>
     <string name="ocr_search">Obrázky a soubory PDF</string>
-    <string name="ocr_hint">Rozpoznávání anglického a rumunského textu bez připojení</string>
+    <string name="ocr_packs">Jazyky pro rozpoznávání textu (OCR)</string>
+    <string name="ocr_hint">Stačí jazyk jednou stáhnout a můžete číst a vyhledávat text i bez internetu. Soubory zůstávají v tomto zařízení.</string>
+    <string name="ocr_builtin">Vestavěné</string>
+    <string name="ocr_installed">Nainstalované</string>
+    <string name="ocr_available">Ke stažení</string>
+    <string name="ocr_remove">Odebrat jazyk</string>
+    <string name="ocr_remove_hint">Tento jazyk si můžete stáhnout znovu. Vaše soubory se nezmění.</string>
+    <string name="ocr_download_error">Jazyk se nepodařilo stáhnout. Zkontrolujte připojení k internetu a volné místo v úložišti.</string>
+    <string name="ocr_remove_error">Jazyk se nepodařilo odebrat. Zkuste to znovu.</string>
     <string name="ocr_none">Nebyl nalezen žádný čitelný text</string>
     <string name="ocr_error">Stránku se nepodařilo přečíst. Zkuste ostřejší obrázek.</string>
     <string name="ocr_stopped">Vyhledávání zastaveno</string>

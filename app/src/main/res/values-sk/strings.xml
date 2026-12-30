@@ -189,7 +189,7 @@
     <string name="settings_about">O aplikácii</string>
     <string name="settings_version">Verzia %1$s</string>
     <string name="settings_made_by">Autor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX používa sieť na prístup k vzdialenému úložisku, aktualizácie a službu Better Lyrics, ak ju zapnete. Nezhromažďuje analytické údaje.</string>
+    <string name="settings_privacy">FenoX používa sieť na prístup k vzdialenému úložisku, aktualizácie, sťahovanie jazykov na rozpoznávanie textu a službu Better Lyrics, ak ju zapnete. Nezhromažďuje analytické údaje.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Toto video sa nedá prehrať</string>
     <string name="player_brightness">Jas</string>
@@ -606,7 +606,15 @@
     <string name="update_verify">Túto aktualizáciu sa nepodarilo overiť.</string>
     <string name="ocr_read">Rozpoznať text</string>
     <string name="ocr_search">Obrázky a súbory PDF</string>
-    <string name="ocr_hint">Rozpoznávanie textu v angličtine a rumunčine aj bez internetu</string>
+    <string name="ocr_packs">Jazyky rozpoznávania textu</string>
+    <string name="ocr_hint">Stiahnite si jazyk raz a môžete rozpoznávať text a vyhľadávať v ňom aj bez internetu. Vaše súbory zostanú v tomto zariadení.</string>
+    <string name="ocr_builtin">Vstavané</string>
+    <string name="ocr_installed">Nainštalované</string>
+    <string name="ocr_available">Dostupné na stiahnutie</string>
+    <string name="ocr_remove">Odstrániť jazyk</string>
+    <string name="ocr_remove_hint">Tento jazyk si môžete znova stiahnuť. Vaše súbory zostanú nezmenené.</string>
+    <string name="ocr_download_error">Jazyk sa nepodarilo stiahnuť. Skontrolujte pripojenie a voľné miesto.</string>
+    <string name="ocr_remove_error">Jazyk sa nepodarilo odstrániť. Skúste to znova.</string>
     <string name="ocr_none">Nenašiel sa žiadny čitateľný text</string>
     <string name="ocr_error">Túto stránku sa nepodarilo prečítať. Skúste ostrejší obrázok.</string>
     <string name="ocr_stopped">Vyhľadávanie zastavené</string>

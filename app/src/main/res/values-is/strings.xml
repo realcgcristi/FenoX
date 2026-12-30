@@ -177,7 +177,7 @@
     <string name="settings_about">Um forritið</string>
     <string name="settings_version">Útgáfa %1$s</string>
     <string name="settings_made_by">Höfundur: @realcgcristi</string>
-    <string name="settings_privacy">FenoX notar netið fyrir fjarlæga geymslu, uppfærslur og Better Lyrics ef þú virkjar þjónustuna. Engum notkunargögnum er safnað.</string>
+    <string name="settings_privacy">FenoX notar netið fyrir fjarlæga geymslu, uppfærslur, niðurhal tungumálapakka fyrir textagreiningu og Better Lyrics ef þú virkjar þjónustuna. Engum notkunargögnum er safnað.</string>
     <string name="player_video_title">Myndskeið</string>
     <string name="player_video_error">Ekki er hægt að spila þetta myndskeið</string>
     <string name="player_brightness">Birta</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Ekki tókst að staðfesta þessa uppfærslu.</string>
     <string name="ocr_read">Lesa texta</string>
     <string name="ocr_search">Myndir og PDF-skjöl</string>
-    <string name="ocr_hint">Textagreining á ensku og rúmensku án nettengingar</string>
+    <string name="ocr_packs">Tungumál fyrir textagreiningu</string>
+    <string name="ocr_hint">Sæktu tungumál einu sinni til að lesa texta og leita í honum án nettengingar. Skrárnar þínar verða áfram á þessu tæki.</string>
+    <string name="ocr_builtin">Innbyggð tungumál</string>
+    <string name="ocr_installed">Uppsett tungumál</string>
+    <string name="ocr_available">Tiltæk til niðurhals</string>
+    <string name="ocr_remove">Fjarlægja tungumál</string>
+    <string name="ocr_remove_hint">Þú getur sótt þetta tungumál aftur. Skrárnar þínar breytast ekki.</string>
+    <string name="ocr_download_error">Ekki tókst að sækja tungumálið. Athugaðu nettenginguna og laust geymslurými.</string>
+    <string name="ocr_remove_error">Ekki tókst að fjarlægja tungumálið. Reyndu aftur.</string>
     <string name="ocr_none">Enginn læsilegur texti fannst</string>
     <string name="ocr_error">Ekki tókst að lesa þessa síðu. Prófaðu skýrari mynd.</string>
     <string name="ocr_stopped">Leit stöðvuð</string>

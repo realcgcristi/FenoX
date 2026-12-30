@@ -177,7 +177,7 @@
     <string name="settings_about">గురించి</string>
     <string name="settings_version">వెర్షన్ %1$s</string>
     <string name="settings_made_by">\@realcgcristi ద్వారా సృష్టించబడింది</string>
-    <string name="settings_privacy">రిమోట్ నిల్వను యాక్సెస్ చేయడానికి, నవీకరణలు పొందడానికి, మీరు Better Lyrics సేవను ఆన్ చేస్తే దాన్ని ఉపయోగించడానికి FenoX నెట్‌వర్క్‌ను ఉపయోగిస్తుంది. విశ్లేషణ కోసం డేటాను సేకరించదు.</string>
+    <string name="settings_privacy">రిమోట్ నిల్వను యాక్సెస్ చేయడానికి, నవీకరణలు పొందడానికి, టెక్స్ట్ గుర్తింపు భాషలను డౌన్‌లోడ్ చేయడానికి, మీరు Better Lyrics సేవను ఆన్ చేస్తే దాన్ని ఉపయోగించడానికి FenoX నెట్‌వర్క్‌ను ఉపయోగిస్తుంది. విశ్లేషణ కోసం డేటాను సేకరించదు.</string>
     <string name="player_video_title">వీడియో</string>
     <string name="player_video_error">ఈ వీడియోను ప్లే చేయడం సాధ్యపడదు</string>
     <string name="player_brightness">ప్రకాశం</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">ఈ నవీకరణను ధృవీకరించడం సాధ్యపడలేదు.</string>
     <string name="ocr_read">టెక్స్ట్ చదవండి</string>
     <string name="ocr_search">చిత్రాలు, PDFలు</string>
-    <string name="ocr_hint">ఇంటర్నెట్ లేకుండానే ఇంగ్లీష్, రొమేనియన్ భాషల్లోని టెక్స్ట్‌ను గుర్తించడం</string>
+    <string name="ocr_packs">టెక్స్ట్ గుర్తింపు భాషలు</string>
+    <string name="ocr_hint">ఇంటర్నెట్ లేకుండానే టెక్స్ట్ చదవడానికి, వెతకడానికి భాషను ఒకసారి డౌన్‌లోడ్ చేసుకోండి. మీ ఫైల్‌లు ఈ పరికరంలోనే ఉంటాయి.</string>
+    <string name="ocr_builtin">యాప్‌లోనే ఉన్నవి</string>
+    <string name="ocr_installed">ఇన్‌స్టాల్ చేసినవి</string>
+    <string name="ocr_available">డౌన్‌లోడ్‌కు అందుబాటులో ఉన్నవి</string>
+    <string name="ocr_remove">భాషను తీసివేయండి</string>
+    <string name="ocr_remove_hint">ఈ భాషను మళ్లీ డౌన్‌లోడ్ చేసుకోవచ్చు. మీ ఫైల్‌లు మారవు.</string>
+    <string name="ocr_download_error">భాషను డౌన్‌లోడ్ చేయలేకపోయాం. కనెక్షన్‌ను, ఖాళీ స్థలాన్ని తనిఖీ చేయండి.</string>
+    <string name="ocr_remove_error">భాషను తీసివేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.</string>
     <string name="ocr_none">చదవగలిగే టెక్స్ట్ ఏదీ కనబడలేదు</string>
     <string name="ocr_error">ఈ పేజీని చదవలేకపోయాం. మరింత స్పష్టమైన చిత్రంతో ప్రయత్నించండి.</string>
     <string name="ocr_stopped">వెతకడం ఆపివేయబడింది</string>

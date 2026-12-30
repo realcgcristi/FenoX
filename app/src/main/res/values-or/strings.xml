@@ -177,7 +177,7 @@
     <string name="settings_about">ଆପ୍ ବିଷୟରେ</string>
     <string name="settings_version">ଭର୍ସନ୍ %1$s</string>
     <string name="settings_made_by">ନିର୍ମାତା @realcgcristi</string>
-    <string name="settings_privacy">ରିମୋଟ୍ ଷ୍ଟୋରେଜ୍, ଅପଡେଟ୍ ଓ ଆପଣ ସକ୍ରିୟ କରିଥିଲେ Better Lyrics ପାଇଁ FenoX ନେଟୱର୍କ ବ୍ୟବହାର କରେ। ବ୍ୟବହାର ସମ୍ବନ୍ଧୀୟ ତଥ୍ୟ ସଂଗ୍ରହ କରାଯାଏ ନାହିଁ।</string>
+    <string name="settings_privacy">ରିମୋଟ୍ ଷ୍ଟୋରେଜ୍, ଅପଡେଟ୍, ଟେକ୍ସଟ୍ ଚିହ୍ନଟ ପାଇଁ ଭାଷା ପ୍ୟାକ୍ ଡାଉନଲୋଡ୍ ଓ ଆପଣ ସକ୍ରିୟ କରିଥିଲେ Better Lyrics ପାଇଁ FenoX ନେଟୱର୍କ ବ୍ୟବହାର କରେ। ବ୍ୟବହାର ସମ୍ବନ୍ଧୀୟ ତଥ୍ୟ ସଂଗ୍ରହ କରାଯାଏ ନାହିଁ।</string>
     <string name="player_video_title">ଭିଡିଓ</string>
     <string name="player_video_error">ଏହି ଭିଡିଓ ଚଲାଇ ହେଉନାହିଁ</string>
     <string name="player_brightness">ଉଜ୍ଜ୍ୱଳତା</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">ଏହି ଅପଡେଟ୍‌ର ସତ୍ୟତା ଯାଞ୍ଚ କରିହେଲା ନାହିଁ।</string>
     <string name="ocr_read">ଟେକ୍ସଟ୍ ପଢ଼ନ୍ତୁ</string>
     <string name="ocr_search">ଛବି ଓ PDF ଫାଇଲ୍</string>
-    <string name="ocr_hint">ଇଣ୍ଟରନେଟ୍ ବିନା ଇଂରାଜୀ ଏବଂ ରୋମାନିଆନ୍ ଭାଷାର ଟେକ୍ସଟ୍ ଚିହ୍ନଟ</string>
+    <string name="ocr_packs">ଟେକ୍ସଟ୍ ଚିହ୍ନଟ ପାଇଁ ଭାଷାଗୁଡ଼ିକ</string>
+    <string name="ocr_hint">ଇଣ୍ଟରନେଟ୍ ବିନା ଟେକ୍ସଟ୍ ପଢ଼ିବା ଏବଂ ଖୋଜିବା ପାଇଁ ଭାଷାଟି ଥରେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ। ଆପଣଙ୍କ ଫାଇଲ୍‌ଗୁଡ଼ିକ ଏହି ଡିଭାଇସ୍‌ରେ ହିଁ ରହିବ।</string>
+    <string name="ocr_builtin">ଆପ୍‌ରେ ଥିବା ଭାଷାଗୁଡ଼ିକ</string>
+    <string name="ocr_installed">ଇନଷ୍ଟଲ୍ ହୋଇଥିବା ଭାଷାଗୁଡ଼ିକ</string>
+    <string name="ocr_available">ଡାଉନଲୋଡ୍ ପାଇଁ ଉପଲବ୍ଧ ଭାଷାଗୁଡ଼ିକ</string>
+    <string name="ocr_remove">ଭାଷା ହଟାନ୍ତୁ</string>
+    <string name="ocr_remove_hint">ଏହି ଭାଷା ପୁଣି ଡାଉନଲୋଡ୍ କରିପାରିବେ। ଆପଣଙ୍କ ଫାଇଲ୍‌ଗୁଡ଼ିକ ବଦଳିବ ନାହିଁ।</string>
+    <string name="ocr_download_error">ଭାଷା ଡାଉନଲୋଡ୍ କରିହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଓ ଖାଲି ସ୍ଥାନ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="ocr_remove_error">ଭାଷା ହଟାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="ocr_none">ପଢ଼ିହେବା ଭଳି କୌଣସି ଟେକ୍ସଟ୍ ମିଳିଲା ନାହିଁ</string>
     <string name="ocr_error">ଏହି ପୃଷ୍ଠା ପଢ଼ିହେଲା ନାହିଁ। ଅଧିକ ସ୍ପଷ୍ଟ ଛବି ବ୍ୟବହାର କରି ଦେଖନ୍ତୁ।</string>
     <string name="ocr_stopped">ସନ୍ଧାନ ବନ୍ଦ ହେଲା</string>

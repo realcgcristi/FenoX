@@ -188,7 +188,7 @@
     <string name="settings_about">Про програму</string>
     <string name="settings_version">Версія %1$s</string>
     <string name="settings_made_by">Автор: @realcgcristi</string>
-    <string name="settings_privacy">FenoX використовує мережу для доступу до віддаленого сховища, оновлень і роботи з Better Lyrics, якщо ви ввімкнете цю функцію. Аналітичні дані не збираються.</string>
+    <string name="settings_privacy">FenoX використовує мережу для доступу до віддаленого сховища, оновлень, завантаження мов розпізнавання тексту й роботи з Better Lyrics, якщо ви ввімкнете цю функцію. Аналітичні дані не збираються.</string>
     <string name="player_video_title">Відео</string>
     <string name="player_video_error">Не вдається відтворити це відео</string>
     <string name="player_brightness">Яскравість</string>
@@ -605,7 +605,15 @@
     <string name="update_verify">Не вдалося перевірити це оновлення.</string>
     <string name="ocr_read">Розпізнати текст</string>
     <string name="ocr_search">Зображення та PDF-файли</string>
-    <string name="ocr_hint">Розпізнавання тексту англійською та румунською без інтернету</string>
+    <string name="ocr_packs">Мови розпізнавання тексту</string>
+    <string name="ocr_hint">Завантажте мову один раз, щоб розпізнавати текст і шукати в ньому без інтернету. Ваші файли залишаються на цьому пристрої.</string>
+    <string name="ocr_builtin">Вбудовані</string>
+    <string name="ocr_installed">Установлені</string>
+    <string name="ocr_available">Доступні для завантаження</string>
+    <string name="ocr_remove">Видалити мову</string>
+    <string name="ocr_remove_hint">Цю мову можна завантажити знову. Ваші файли залишаться без змін.</string>
+    <string name="ocr_download_error">Не вдалося завантажити мову. Перевірте підключення до інтернету й наявність вільного місця.</string>
+    <string name="ocr_remove_error">Не вдалося видалити мову. Повторіть спробу.</string>
     <string name="ocr_none">Не знайдено розбірливого тексту</string>
     <string name="ocr_error">Не вдалося прочитати цю сторінку. Спробуйте чіткіше зображення.</string>
     <string name="ocr_stopped">Пошук зупинено</string>

@@ -176,7 +176,7 @@
     <string name="settings_about">ऐप के बारे में</string>
     <string name="settings_version">वर्शन %1$s</string>
     <string name="settings_made_by">डेवलपर: @realcgcristi</string>
-    <string name="settings_privacy">FenoX, रिमोट स्टोरेज, अपडेट और Better Lyrics के लिए नेटवर्क का इस्तेमाल करता है। Better Lyrics के लिए नेटवर्क का इस्तेमाल आपके इसे चालू करने पर ही होता है। इस्तेमाल के आँकड़े इकट्ठा नहीं किए जाते।</string>
+    <string name="settings_privacy">FenoX, रिमोट स्टोरेज, अपडेट, OCR के भाषा पैक डाउनलोड करने और Better Lyrics के लिए नेटवर्क का इस्तेमाल करता है। Better Lyrics के लिए नेटवर्क का इस्तेमाल आपके इसे चालू करने पर ही होता है। इस्तेमाल के आँकड़े इकट्ठा नहीं किए जाते।</string>
     <string name="player_video_title">वीडियो</string>
     <string name="player_video_error">यह वीडियो नहीं चलाया जा सकता</string>
     <string name="player_brightness">चमक</string>
@@ -593,7 +593,15 @@
     <string name="update_verify">इस अपडेट की पुष्टि नहीं हो सकी।</string>
     <string name="ocr_read">टेक्स्ट पढ़ें</string>
     <string name="ocr_search">इमेज और PDF</string>
-    <string name="ocr_hint">अंग्रेज़ी और रोमानियाई टेक्स्ट की ऑफ़लाइन पहचान</string>
+    <string name="ocr_packs">टेक्स्ट पहचानने की भाषाएँ (OCR)</string>
+    <string name="ocr_hint">ऑफ़लाइन टेक्स्ट पढ़ने और खोजने के लिए भाषा को एक बार डाउनलोड करें। आपकी फ़ाइलें इसी डिवाइस पर रहेंगी।</string>
+    <string name="ocr_builtin">पहले से शामिल</string>
+    <string name="ocr_installed">इंस्टॉल की गई भाषाएँ</string>
+    <string name="ocr_available">डाउनलोड के लिए उपलब्ध</string>
+    <string name="ocr_remove">भाषा हटाएँ</string>
+    <string name="ocr_remove_hint">आप इस भाषा को फिर से डाउनलोड कर सकते हैं। आपकी फ़ाइलों में कोई बदलाव नहीं होगा।</string>
+    <string name="ocr_download_error">भाषा डाउनलोड नहीं हो सकी। अपना इंटरनेट कनेक्शन जाँचें और देखें कि डिवाइस पर कितनी जगह खाली है।</string>
+    <string name="ocr_remove_error">भाषा हटाई नहीं जा सकी। फिर से कोशिश करें।</string>
     <string name="ocr_none">पढ़ने लायक कोई टेक्स्ट नहीं मिला</string>
     <string name="ocr_error">यह पेज पढ़ा नहीं जा सका। कोई ज़्यादा साफ़ इमेज आज़माएँ।</string>
     <string name="ocr_stopped">खोज रोक दी गई</string>

@@ -177,7 +177,7 @@
     <string name="settings_about">Жөнүндө</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="settings_made_by">\@realcgcristi тарабынан түзүлгөн</string>
-    <string name="settings_privacy">FenoX тармакты алыстан сактоо, жаңыртуулар жана сиз иштеткен болсоңуз, Better Lyrics кызматы үчүн колдонот. Колдонуу статистикасы чогултулбайт.</string>
+    <string name="settings_privacy">FenoX тармакты алыстан сактоо, жаңыртуулар, текстти таануу үчүн тил топтомдорун жүктөп алуу жана сиз иштеткен болсоңуз, Better Lyrics кызматы үчүн колдонот. Колдонуу статистикасы чогултулбайт.</string>
     <string name="player_video_title">Видео</string>
     <string name="player_video_error">Бул видеону ойнотуу мүмкүн эмес</string>
     <string name="player_brightness">Жарыктык</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Бул жаңыртуунун аныктыгын текшерүү мүмкүн болгон жок.</string>
     <string name="ocr_read">Текстти окуу</string>
     <string name="ocr_search">Сүрөттөр жана PDF файлдары</string>
-    <string name="ocr_hint">Англис жана румын тилдериндеги текстти интернетсиз таануу</string>
+    <string name="ocr_packs">Текстти таануу тилдери</string>
+    <string name="ocr_hint">Текстти интернетсиз окуп, издөө үчүн тилди бир жолу жүктөп алыңыз. Файлдарыңыз ушул түзмөктө калат.</string>
+    <string name="ocr_builtin">Камтылган тилдер</string>
+    <string name="ocr_installed">Орнотулган тилдер</string>
+    <string name="ocr_available">Жүктөп алууга боло турган тилдер</string>
+    <string name="ocr_remove">Тилди алып салуу</string>
+    <string name="ocr_remove_hint">Бул тилди кайра жүктөп алсаңыз болот. Файлдарыңыз өзгөрбөйт.</string>
+    <string name="ocr_download_error">Тилди жүктөп алуу мүмкүн болгон жок. Интернет байланышын жана бош орунду текшериңиз.</string>
+    <string name="ocr_remove_error">Тилди алып салуу мүмкүн болгон жок. Кайра аракет кылыңыз.</string>
     <string name="ocr_none">Окула турган текст табылган жок</string>
     <string name="ocr_error">Бул баракты окуу мүмкүн болгон жок. Даанараак сүрөттү колдонуп көрүңүз.</string>
     <string name="ocr_stopped">Издөө токтотулду</string>

@@ -177,7 +177,7 @@
     <string name="settings_about">વિશે</string>
     <string name="settings_version">સંસ્કરણ %1$s</string>
     <string name="settings_made_by">\@realcgcristi દ્વારા બનાવેલ છે</string>
-    <string name="settings_privacy">FenoX રિમોટ સ્ટોરેજ, અપડેટ અને તમે ચાલુ કરો તો Better Lyrics સેવા માટે નેટવર્કનો ઉપયોગ કરે છે. વપરાશના આંકડા એકત્રિત કરવામાં આવતા નથી.</string>
+    <string name="settings_privacy">FenoX રિમોટ સ્ટોરેજ, અપડેટ, OCR માટે ભાષા પૅક ડાઉનલોડ કરવા અને તમે ચાલુ કરો તો Better Lyrics સેવા માટે નેટવર્કનો ઉપયોગ કરે છે. વપરાશના આંકડા એકત્રિત કરવામાં આવતા નથી.</string>
     <string name="player_video_title">વીડિયો</string>
     <string name="player_video_error">આ વીડિયો ચલાવી શકાતો નથી</string>
     <string name="player_brightness">તેજ</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">આ અપડેટની ચકાસણી કરી શકાઈ નહીં.</string>
     <string name="ocr_read">લખાણ વાંચો</string>
     <string name="ocr_search">છબીઓ અને PDF</string>
-    <string name="ocr_hint">અંગ્રેજી અને રોમાનિયન ભાષાનું લખાણ ઑફલાઇન ઓળખો</string>
+    <string name="ocr_packs">લખાણ ઓળખવા માટેની ભાષાઓ (OCR)</string>
+    <string name="ocr_hint">ઑફલાઇન લખાણ વાંચવા અને શોધવા માટે ભાષા એક વાર ડાઉનલોડ કરો. તમારી ફાઇલો આ ડિવાઇસ પર જ રહેશે.</string>
+    <string name="ocr_builtin">પહેલેથી સામેલ</string>
+    <string name="ocr_installed">ઇન્સ્ટૉલ કરેલી</string>
+    <string name="ocr_available">ડાઉનલોડ માટે ઉપલબ્ધ</string>
+    <string name="ocr_remove">ભાષા દૂર કરો</string>
+    <string name="ocr_remove_hint">તમે આ ભાષા ફરી ડાઉનલોડ કરી શકશો. તમારી ફાઇલોમાં કોઈ ફેરફાર થશે નહીં.</string>
+    <string name="ocr_download_error">ભાષા ડાઉનલોડ કરી શકાઈ નથી. તમારું ઇન્ટરનેટ કનેક્શન અને ડિવાઇસ પરની ખાલી જગ્યા તપાસો.</string>
+    <string name="ocr_remove_error">ભાષા દૂર કરી શકાઈ નથી. ફરી પ્રયાસ કરો.</string>
     <string name="ocr_none">વાંચી શકાય એવું લખાણ મળ્યું નથી</string>
     <string name="ocr_error">આ પેજ વાંચી શકાયું નથી. વધુ સ્પષ્ટ છબી અજમાવો.</string>
     <string name="ocr_stopped">શોધ અટકાવી દીધી છે</string>

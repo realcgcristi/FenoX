@@ -65,7 +65,7 @@
     <string name="settings_languages_and_input">Idiomas e introdução de texto</string>
     <string name="settings_language_note">A aplicação usa o idioma do dispositivo, salvo se escolher outro aqui. Selecione «Predefinição do sistema» para o repor.</string>
     <string name="language_system">Predefinição do sistema</string>
-    <string name="settings_privacy">O FenoX utiliza a rede para aceder ao armazenamento remoto, receber atualizações e usar o Better Lyrics se o ativar. Sem análise de utilização.</string>
+    <string name="settings_privacy">O FenoX utiliza a rede para aceder ao armazenamento remoto, receber atualizações, transferir idiomas de OCR e usar o Better Lyrics se o ativar. Sem análise de utilização.</string>
     <string name="player_now_playing">Em reprodução</string>
     <string name="player_next">Seguinte</string>
     <string name="player_rotate">Rodar ecrã</string>
@@ -253,7 +253,15 @@
     <string name="update_verify">Não foi possível verificar esta atualização.</string>
     <string name="ocr_read">Ler texto</string>
     <string name="ocr_search">Imagens e PDFs</string>
-    <string name="ocr_hint">Reconhecimento de texto em inglês e romeno sem ligação à Internet</string>
+    <string name="ocr_packs">Idiomas de OCR</string>
+    <string name="ocr_hint">Transfira um idioma uma vez para ler e pesquisar texto sem ligação à Internet. Os seus ficheiros ficam neste dispositivo.</string>
+    <string name="ocr_builtin">Integrados</string>
+    <string name="ocr_installed">Instalados</string>
+    <string name="ocr_available">Disponíveis para transferência</string>
+    <string name="ocr_remove">Remover idioma</string>
+    <string name="ocr_remove_hint">Pode voltar a transferir este idioma. Os seus ficheiros não serão alterados.</string>
+    <string name="ocr_download_error">Não foi possível transferir o idioma. Verifique a ligação e o espaço livre.</string>
+    <string name="ocr_remove_error">Não foi possível remover o idioma. Tente novamente.</string>
     <string name="ocr_none">Não foi encontrado texto legível</string>
     <string name="ocr_error">Não foi possível ler esta página. Experimente uma imagem mais nítida.</string>
     <string name="ocr_stopped">Pesquisa interrompida</string>

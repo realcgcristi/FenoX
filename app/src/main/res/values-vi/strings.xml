@@ -171,7 +171,7 @@
     <string name="settings_about">Giới thiệu</string>
     <string name="settings_version">Phiên bản %1$s</string>
     <string name="settings_made_by">Tạo bởi @realcgcristi</string>
-    <string name="settings_privacy">FenoX sử dụng mạng để truy cập bộ nhớ từ xa, nhận bản cập nhật và sử dụng Better Lyrics nếu bạn bật dịch vụ này. Không thu thập dữ liệu phân tích.</string>
+    <string name="settings_privacy">FenoX sử dụng mạng để truy cập bộ nhớ từ xa, nhận bản cập nhật, tải ngôn ngữ nhận dạng văn bản và sử dụng Better Lyrics nếu bạn bật dịch vụ này. Không thu thập dữ liệu phân tích.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Không phát được video này</string>
     <string name="player_brightness">Độ sáng</string>
@@ -588,7 +588,15 @@
     <string name="update_verify">Không thể xác minh bản cập nhật này.</string>
     <string name="ocr_read">Đọc văn bản</string>
     <string name="ocr_search">Hình ảnh và tệp PDF</string>
-    <string name="ocr_hint">Nhận dạng văn bản tiếng Anh và tiếng Romania khi không có mạng</string>
+    <string name="ocr_packs">Ngôn ngữ nhận dạng văn bản</string>
+    <string name="ocr_hint">Chỉ cần tải ngôn ngữ xuống một lần để đọc và tìm kiếm văn bản khi không có mạng. Tệp của bạn vẫn nằm trên thiết bị này.</string>
+    <string name="ocr_builtin">Có sẵn trong ứng dụng</string>
+    <string name="ocr_installed">Đã cài đặt</string>
+    <string name="ocr_available">Có thể tải xuống</string>
+    <string name="ocr_remove">Gỡ ngôn ngữ</string>
+    <string name="ocr_remove_hint">Bạn có thể tải lại ngôn ngữ này. Các tệp của bạn sẽ không bị thay đổi.</string>
+    <string name="ocr_download_error">Không tải được ngôn ngữ. Hãy kiểm tra kết nối và dung lượng trống.</string>
+    <string name="ocr_remove_error">Không gỡ được ngôn ngữ. Hãy thử lại.</string>
     <string name="ocr_none">Không tìm thấy văn bản nào đọc được</string>
     <string name="ocr_error">Không đọc được trang này. Hãy thử dùng ảnh rõ hơn.</string>
     <string name="ocr_stopped">Đã dừng tìm kiếm</string>

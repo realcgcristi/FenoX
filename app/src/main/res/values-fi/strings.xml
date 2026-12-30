@@ -177,7 +177,7 @@
     <string name="settings_about">Tietoja</string>
     <string name="settings_version">Versio %1$s</string>
     <string name="settings_made_by">Tekijä: @realcgcristi</string>
-    <string name="settings_privacy">FenoX käyttää verkkoa etätallennukseen, päivityksiin ja Better Lyrics -palveluun, jos otat sen käyttöön. Käyttötietoja ei kerätä.</string>
+    <string name="settings_privacy">FenoX käyttää verkkoa etätallennukseen, päivityksiin, OCR-kielipakettien lataamiseen ja Better Lyrics -palveluun, jos otat sen käyttöön. Käyttötietoja ei kerätä.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Tätä videota ei voi toistaa</string>
     <string name="player_brightness">Kirkkaus</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Tämän päivityksen aitoutta ei voitu varmistaa.</string>
     <string name="ocr_read">Lue teksti</string>
     <string name="ocr_search">Kuvat ja PDF-tiedostot</string>
-    <string name="ocr_hint">Englannin- ja romaniankielisen tekstin tunnistus ilman verkkoyhteyttä</string>
+    <string name="ocr_packs">Tekstintunnistuksen kielet (OCR)</string>
+    <string name="ocr_hint">Lataa kieli kerran, niin voit lukea ja hakea tekstiä ilman verkkoyhteyttä. Tiedostosi pysyvät tällä laitteella.</string>
+    <string name="ocr_builtin">Sisäänrakennetut</string>
+    <string name="ocr_installed">Asennetut</string>
+    <string name="ocr_available">Ladattavissa</string>
+    <string name="ocr_remove">Poista kieli</string>
+    <string name="ocr_remove_hint">Voit ladata tämän kielen uudelleen. Tiedostosi eivät muutu.</string>
+    <string name="ocr_download_error">Kielen lataaminen epäonnistui. Tarkista verkkoyhteys ja vapaa tallennustila.</string>
+    <string name="ocr_remove_error">Kielen poistaminen epäonnistui. Yritä uudelleen.</string>
     <string name="ocr_none">Luettavaa tekstiä ei löytynyt</string>
     <string name="ocr_error">Sivua ei voitu lukea. Kokeile tarkempaa kuvaa.</string>
     <string name="ocr_stopped">Haku pysäytetty</string>

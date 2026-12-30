@@ -177,7 +177,7 @@
     <string name="settings_about">Всичко за приложението</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="settings_made_by">Автор: @realcgcristi</string>
-    <string name="settings_privacy">FenoX използва мрежата за достъп до отдалечено хранилище, актуализации и услугата Better Lyrics, ако я включите. Приложението не събира данни за анализ.</string>
+    <string name="settings_privacy">FenoX използва мрежата за достъп до отдалечено хранилище, актуализации, изтегляне на езикови пакети за OCR и услугата Better Lyrics, ако я включите. Приложението не събира данни за анализ.</string>
     <string name="player_video_title">Видеоклип</string>
     <string name="player_video_error">Не може да се възпроизведе този видеоклип</string>
     <string name="player_brightness">Яркост</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Тази актуализация не можа да бъде проверена.</string>
     <string name="ocr_read">Прочитане на текст</string>
     <string name="ocr_search">Изображения и PDF файлове</string>
-    <string name="ocr_hint">Офлайн разпознаване на текст на английски и румънски</string>
+    <string name="ocr_packs">Езици за разпознаване на текст (OCR)</string>
+    <string name="ocr_hint">Изтеглете езика веднъж, за да четете и търсите текст без интернет. Файловете ви остават на това устройство.</string>
+    <string name="ocr_builtin">Вградени</string>
+    <string name="ocr_installed">Инсталирани</string>
+    <string name="ocr_available">Налични за изтегляне</string>
+    <string name="ocr_remove">Премахване на език</string>
+    <string name="ocr_remove_hint">Можете да изтеглите този език отново. Файловете ви няма да се променят.</string>
+    <string name="ocr_download_error">Езикът не можа да бъде изтеглен. Проверете връзката си с интернет и свободното място.</string>
+    <string name="ocr_remove_error">Езикът не можа да бъде премахнат. Опитайте отново.</string>
     <string name="ocr_none">Не е намерен четлив текст</string>
     <string name="ocr_error">Страницата не може да бъде прочетена. Опитайте с по-ясно изображение.</string>
     <string name="ocr_stopped">Търсенето е спряно</string>

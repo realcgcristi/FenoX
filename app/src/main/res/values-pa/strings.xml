@@ -177,7 +177,7 @@
     <string name="settings_about">ਬਾਰੇ</string>
     <string name="settings_version">ਸੰਸਕਰਣ %1$s</string>
     <string name="settings_made_by">\@realcgcristi ਦੁਆਰਾ ਬਣਾਇਆ ਗਿਆ</string>
-    <string name="settings_privacy">FenoX ਰਿਮੋਟ ਸਟੋਰੇਜ, ਅੱਪਡੇਟਾਂ ਅਤੇ ਜੇ ਤੁਸੀਂ ਚਾਲੂ ਕੀਤੀ ਹੈ ਤਾਂ Better Lyrics ਸੇਵਾ ਲਈ ਨੈੱਟਵਰਕ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਵਰਤੋਂ ਦੇ ਅੰਕੜੇ ਇਕੱਠੇ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ।</string>
+    <string name="settings_privacy">FenoX ਰਿਮੋਟ ਸਟੋਰੇਜ, ਅੱਪਡੇਟਾਂ, ਲਿਖਤ ਪਛਾਣਨ ਲਈ ਭਾਸ਼ਾ ਪੈਕ ਡਾਊਨਲੋਡ ਕਰਨ ਅਤੇ ਜੇ ਤੁਸੀਂ ਚਾਲੂ ਕੀਤੀ ਹੈ ਤਾਂ Better Lyrics ਸੇਵਾ ਲਈ ਨੈੱਟਵਰਕ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਵਰਤੋਂ ਦੇ ਅੰਕੜੇ ਇਕੱਠੇ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ।</string>
     <string name="player_video_title">ਵੀਡੀਓ</string>
     <string name="player_video_error">ਇਸ ਵੀਡੀਓ ਨੂੰ ਨਹੀਂ ਚਲਾਇਆ ਜਾ ਸਕਦਾ</string>
     <string name="player_brightness">ਚਮਕ</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">ਇਸ ਅੱਪਡੇਟ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
     <string name="ocr_read">ਲਿਖਤ ਪੜ੍ਹੋ</string>
     <string name="ocr_search">ਚਿੱਤਰ ਅਤੇ PDF ਫ਼ਾਈਲਾਂ</string>
-    <string name="ocr_hint">ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਅੰਗਰੇਜ਼ੀ ਅਤੇ ਰੋਮਾਨੀਆਈ ਲਿਖਤ ਦੀ ਪਛਾਣ</string>
+    <string name="ocr_packs">ਲਿਖਤ ਪਛਾਣਨ ਲਈ ਭਾਸ਼ਾਵਾਂ</string>
+    <string name="ocr_hint">ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਲਿਖਤ ਪੜ੍ਹਨ ਅਤੇ ਖੋਜਣ ਲਈ ਭਾਸ਼ਾ ਇੱਕ ਵਾਰ ਡਾਊਨਲੋਡ ਕਰੋ। ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਇਸੇ ਡੀਵਾਈਸ ’ਤੇ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+    <string name="ocr_builtin">ਐਪ ਵਿੱਚ ਸ਼ਾਮਲ ਭਾਸ਼ਾਵਾਂ</string>
+    <string name="ocr_installed">ਇੰਸਟਾਲ ਕੀਤੀਆਂ ਭਾਸ਼ਾਵਾਂ</string>
+    <string name="ocr_available">ਡਾਊਨਲੋਡ ਲਈ ਉਪਲਬਧ ਭਾਸ਼ਾਵਾਂ</string>
+    <string name="ocr_remove">ਭਾਸ਼ਾ ਹਟਾਓ</string>
+    <string name="ocr_remove_hint">ਤੁਸੀਂ ਇਹ ਭਾਸ਼ਾ ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਕਰ ਸਕਦੇ ਹੋ। ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਹੋਵੇਗਾ।</string>
+    <string name="ocr_download_error">ਭਾਸ਼ਾ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਅਤੇ ਖਾਲੀ ਥਾਂ ਚੈੱਕ ਕਰੋ।</string>
+    <string name="ocr_remove_error">ਭਾਸ਼ਾ ਹਟਾਈ ਨਹੀਂ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="ocr_none">ਪੜ੍ਹਨਯੋਗ ਲਿਖਤ ਨਹੀਂ ਮਿਲੀ</string>
     <string name="ocr_error">ਇਹ ਸਫ਼ਾ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਹੋਰ ਸਾਫ਼ ਚਿੱਤਰ ਵਰਤ ਕੇ ਦੇਖੋ।</string>
     <string name="ocr_stopped">ਖੋਜ ਰੋਕ ਦਿੱਤੀ ਗਈ</string>

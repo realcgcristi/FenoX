@@ -189,7 +189,7 @@
     <string name="settings_about">Apie programą</string>
     <string name="settings_version">Versija: %1$s</string>
     <string name="settings_made_by">Sukūrė @realcgcristi</string>
-    <string name="settings_privacy">„FenoX“ naudoja tinklą nuotolinei saugyklai pasiekti, naujinimams ir paslaugai „Better Lyrics“, jei ją įjungiate. Naudojimo statistika nerenkama.</string>
+    <string name="settings_privacy">„FenoX“ naudoja tinklą nuotolinei saugyklai pasiekti, naujinimams, teksto atpažinimo kalbų paketams atsisiųsti ir paslaugai „Better Lyrics“, jei ją įjungiate. Naudojimo statistika nerenkama.</string>
     <string name="player_video_title">Vaizdo įrašas</string>
     <string name="player_video_error">Nepavyko paleisti šio vaizdo įrašo</string>
     <string name="player_brightness">Ryškumas</string>
@@ -606,7 +606,15 @@
     <string name="update_verify">Nepavyko patvirtinti šio naujinimo autentiškumo.</string>
     <string name="ocr_read">Nuskaityti tekstą</string>
     <string name="ocr_search">Vaizdai ir PDF failai</string>
-    <string name="ocr_hint">Teksto anglų ir rumunų kalbomis atpažinimas be interneto</string>
+    <string name="ocr_packs">Teksto atpažinimo kalbos</string>
+    <string name="ocr_hint">Vieną kartą atsisiųskite kalbos paketą, kad galėtumėte nuskaityti tekstą ir jame ieškoti be interneto. Failai lieka šiame įrenginyje.</string>
+    <string name="ocr_builtin">Įtrauktos į programą</string>
+    <string name="ocr_installed">Įdiegtos</string>
+    <string name="ocr_available">Galima atsisiųsti</string>
+    <string name="ocr_remove">Pašalinti kalbą</string>
+    <string name="ocr_remove_hint">Šią kalbą galėsite atsisiųsti dar kartą. Jūsų failai nepasikeis.</string>
+    <string name="ocr_download_error">Nepavyko atsisiųsti kalbos. Patikrinkite interneto ryšį ir laisvą vietą įrenginyje.</string>
+    <string name="ocr_remove_error">Nepavyko pašalinti kalbos. Bandykite dar kartą.</string>
     <string name="ocr_none">Įskaitomo teksto nerasta</string>
     <string name="ocr_error">Nepavyko nuskaityti šio puslapio. Pabandykite naudoti ryškesnį vaizdą.</string>
     <string name="ocr_stopped">Paieška sustabdyta</string>

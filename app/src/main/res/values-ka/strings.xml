@@ -177,7 +177,7 @@
     <string name="settings_about">შესახებ</string>
     <string name="settings_version">ვერსია %1$s</string>
     <string name="settings_made_by">შექმნილია @realcgcristi-ის მიერ</string>
-    <string name="settings_privacy">FenoX იყენებს ქსელს დისტანციური შენახვისთვის, განახლებებისთვის და Better Lyrics სერვისისთვის, თუ მას ჩართავთ. გამოყენების სტატისტიკა არ გროვდება.</string>
+    <string name="settings_privacy">FenoX იყენებს ქსელს დისტანციური შენახვისთვის, განახლებებისთვის, ტექსტის ამოცნობის ენების ჩამოსატვირთად და Better Lyrics სერვისისთვის, თუ მას ჩართავთ. გამოყენების სტატისტიკა არ გროვდება.</string>
     <string name="player_video_title">ვიდეო</string>
     <string name="player_video_error">ამ ვიდეოს დაკვრა შეუძლებელია</string>
     <string name="player_brightness">სიკაშკაშე</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">ამ განახლების ნამდვილობის დადასტურება ვერ მოხერხდა.</string>
     <string name="ocr_read">ტექსტის ამოკითხვა</string>
     <string name="ocr_search">სურათები და PDF ფაილები</string>
-    <string name="ocr_hint">ინგლისური და რუმინული ტექსტის ამოცნობა ინტერნეტის გარეშე</string>
+    <string name="ocr_packs">ტექსტის ამოცნობის ენები</string>
+    <string name="ocr_hint">ჩამოტვირთეთ ენა ერთხელ, რომ ტექსტი ინტერნეტის გარეშეც წაიკითხოთ და მოძებნოთ. თქვენი ფაილები ამ მოწყობილობაზე რჩება.</string>
+    <string name="ocr_builtin">ჩაშენებული ენები</string>
+    <string name="ocr_installed">დაინსტალირებული ენები</string>
+    <string name="ocr_available">ჩამოსატვირთი ენები</string>
+    <string name="ocr_remove">ენის წაშლა</string>
+    <string name="ocr_remove_hint">ამ ენის ხელახლა ჩამოტვირთვა შეგიძლიათ. თქვენი ფაილები არ შეიცვლება.</string>
+    <string name="ocr_download_error">ენის ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ ინტერნეტკავშირი და თავისუფალი ადგილი.</string>
+    <string name="ocr_remove_error">ენის წაშლა ვერ მოხერხდა. სცადეთ ხელახლა.</string>
     <string name="ocr_none">წაკითხვადი ტექსტი ვერ მოიძებნა</string>
     <string name="ocr_error">ამ გვერდის წაკითხვა ვერ მოხერხდა. სცადეთ უფრო მკაფიო სურათი.</string>
     <string name="ocr_stopped">ძიება შეჩერდა</string>

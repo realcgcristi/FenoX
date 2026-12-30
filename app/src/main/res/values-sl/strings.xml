@@ -189,7 +189,7 @@
     <string name="settings_about">O aplikaciji</string>
     <string name="settings_version">Različica %1$s</string>
     <string name="settings_made_by">Avtor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX uporablja omrežje za dostop do oddaljene shrambe, posodobitve in storitev Better Lyrics, če jo vklopite. Ne zbira analitičnih podatkov.</string>
+    <string name="settings_privacy">FenoX uporablja omrežje za dostop do oddaljene shrambe, posodobitve, prenos jezikov za prepoznavanje besedila in storitev Better Lyrics, če jo vklopite. Ne zbira analitičnih podatkov.</string>
     <string name="player_video_title">Videoposnetek</string>
     <string name="player_video_error">Tega videoposnetka ni mogoče predvajati</string>
     <string name="player_brightness">Svetlost</string>
@@ -606,7 +606,15 @@
     <string name="update_verify">Te posodobitve ni bilo mogoče preveriti.</string>
     <string name="ocr_read">Prepoznaj besedilo</string>
     <string name="ocr_search">Slike in datoteke PDF</string>
-    <string name="ocr_hint">Prepoznavanje besedila v angleščini in romunščini brez povezave</string>
+    <string name="ocr_packs">Jeziki za prepoznavanje besedila</string>
+    <string name="ocr_hint">Jezik prenesite enkrat, da boste lahko prepoznavali besedilo in iskali po njem brez povezave. Datoteke ostanejo v tej napravi.</string>
+    <string name="ocr_builtin">Vgrajeni</string>
+    <string name="ocr_installed">Nameščeni</string>
+    <string name="ocr_available">Na voljo za prenos</string>
+    <string name="ocr_remove">Odstrani jezik</string>
+    <string name="ocr_remove_hint">Ta jezik lahko znova prenesete. Datoteke bodo ostale nespremenjene.</string>
+    <string name="ocr_download_error">Jezika ni bilo mogoče prenesti. Preverite povezavo in razpoložljivi prostor.</string>
+    <string name="ocr_remove_error">Jezika ni bilo mogoče odstraniti. Poskusite znova.</string>
     <string name="ocr_none">Ni bilo mogoče najti berljivega besedila</string>
     <string name="ocr_error">Te strani ni bilo mogoče prebrati. Poskusite z ostrejšo sliko.</string>
     <string name="ocr_stopped">Iskanje je ustavljeno</string>

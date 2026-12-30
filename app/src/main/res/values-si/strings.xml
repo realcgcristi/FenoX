@@ -177,7 +177,7 @@
     <string name="settings_about">ගැන</string>
     <string name="settings_version">%1$s අනුවාදය</string>
     <string name="settings_made_by">\@realcgcristi විසින් නිර්මාණය කරන ලදී</string>
-    <string name="settings_privacy">FenoX දුරස්ථ ගබඩාවට පිවිසීමට, යාවත්කාලීන ලබා ගැනීමට සහ ඔබ Better Lyrics සබල කළහොත් එම සේවාව භාවිත කිරීමට ජාලය භාවිත කරයි. විශ්ලේෂණ දත්ත රැස් නොකරයි.</string>
+    <string name="settings_privacy">FenoX දුරස්ථ ගබඩාවට පිවිසීමට, යාවත්කාලීන ලබා ගැනීමට, පෙළ හඳුනාගැනීමේ භාෂා බාගැනීමට සහ ඔබ Better Lyrics සබල කළහොත් එම සේවාව භාවිත කිරීමට ජාලය භාවිත කරයි. විශ්ලේෂණ දත්ත රැස් නොකරයි.</string>
     <string name="player_video_title">වීඩියෝව</string>
     <string name="player_video_error">මෙම වීඩියෝව වාදනය කළ නොහැක</string>
     <string name="player_brightness">දීප්තිය</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">මෙම යාවත්කාලීනය සත්‍යාපනය කිරීමට නොහැකි විය.</string>
     <string name="ocr_read">පෙළ කියවන්න</string>
     <string name="ocr_search">රූප සහ PDF ගොනු</string>
-    <string name="ocr_hint">අන්තර්ජාලය නොමැතිව ඉංග්‍රීසි සහ රුමේනියානු පෙළ හඳුනාගැනීම</string>
+    <string name="ocr_packs">පෙළ හඳුනාගැනීමේ භාෂා</string>
+    <string name="ocr_hint">අන්තර්ජාලය නොමැතිව පෙළ කියවීමට සහ සෙවීමට භාෂාවක් එක් වරක් බාගන්න. ඔබේ ගොනු මෙම උපාංගයේම පවතී.</string>
+    <string name="ocr_builtin">යෙදුමට ඇතුළත්</string>
+    <string name="ocr_installed">ස්ථාපනය කළ</string>
+    <string name="ocr_available">බාගත හැකි</string>
+    <string name="ocr_remove">භාෂාව ඉවත් කරන්න</string>
+    <string name="ocr_remove_hint">ඔබට මෙම භාෂාව නැවත බාගත හැක. ඔබේ ගොනු වෙනස් නොවේ.</string>
+    <string name="ocr_download_error">භාෂාව බාගත නොහැකි විය. සම්බන්ධතාව සහ ඉතිරි ඉඩ පරීක්ෂා කරන්න.</string>
+    <string name="ocr_remove_error">භාෂාව ඉවත් කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
     <string name="ocr_none">කියවිය හැකි පෙළක් හමු නොවීය</string>
     <string name="ocr_error">මෙම පිටුව කියවිය නොහැකි විය. වඩාත් පැහැදිලි රූපයක් උත්සාහ කරන්න.</string>
     <string name="ocr_stopped">සෙවීම නතර කළා</string>

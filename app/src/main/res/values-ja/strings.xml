@@ -170,7 +170,7 @@
     <string name="settings_about">アプリについて</string>
     <string name="settings_version">バージョン %1$s</string>
     <string name="settings_made_by">開発者: @realcgcristi</string>
-    <string name="settings_privacy">FenoX はリモートストレージへのアクセス、アップデート、有効にした場合の Better Lyrics にネットワークを使用します。利用状況の分析は行いません。</string>
+    <string name="settings_privacy">FenoX はリモートストレージへのアクセス、アップデート、テキスト認識用の言語パックのダウンロード、有効にした場合の Better Lyrics にネットワークを使用します。利用状況の分析は行いません。</string>
     <string name="player_video_title">動画</string>
     <string name="player_video_error">この動画を再生できません</string>
     <string name="player_brightness">明るさ</string>
@@ -587,7 +587,15 @@
     <string name="update_verify">このアップデートを検証できませんでした。</string>
     <string name="ocr_read">テキストを読み取る</string>
     <string name="ocr_search">画像と PDF</string>
-    <string name="ocr_hint">英語とルーマニア語のテキストをオフラインで認識します</string>
+    <string name="ocr_packs">テキスト認識の言語</string>
+    <string name="ocr_hint">言語を一度ダウンロードすると、オフラインでテキストの読み取りや検索ができます。ファイルはこのデバイスから送信されません。</string>
+    <string name="ocr_builtin">組み込み</string>
+    <string name="ocr_installed">インストール済み</string>
+    <string name="ocr_available">ダウンロード可能</string>
+    <string name="ocr_remove">言語を削除</string>
+    <string name="ocr_remove_hint">この言語はもう一度ダウンロードできます。ファイルは変更されません。</string>
+    <string name="ocr_download_error">言語をダウンロードできませんでした。インターネット接続と空き容量を確認してください。</string>
+    <string name="ocr_remove_error">言語を削除できませんでした。もう一度お試しください。</string>
     <string name="ocr_none">読み取れるテキストが見つかりませんでした</string>
     <string name="ocr_error">このページを読み取れませんでした。より鮮明な画像でお試しください。</string>
     <string name="ocr_stopped">検索を停止しました</string>

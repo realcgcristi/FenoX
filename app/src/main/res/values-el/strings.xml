@@ -177,7 +177,7 @@
     <string name="settings_about">Σχετικά με την εφαρμογή</string>
     <string name="settings_version">Έκδοση %1$s</string>
     <string name="settings_made_by">Δημιουργός: @realcgcristi</string>
-    <string name="settings_privacy">Το FenoX χρησιμοποιεί το δίκτυο για απομακρυσμένη αποθήκευση, ενημερώσεις και την υπηρεσία Better Lyrics, αν την ενεργοποιήσετε. Δεν συλλέγει στατιστικά χρήσης.</string>
+    <string name="settings_privacy">Το FenoX χρησιμοποιεί το δίκτυο για απομακρυσμένη αποθήκευση, ενημερώσεις, λήψη πακέτων γλωσσών για OCR και την υπηρεσία Better Lyrics, αν την ενεργοποιήσετε. Δεν συλλέγει στατιστικά χρήσης.</string>
     <string name="player_video_title">Βίντεο</string>
     <string name="player_video_error">Δεν είναι δυνατή η αναπαραγωγή αυτού του βίντεο</string>
     <string name="player_brightness">Φωτεινότητα</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Δεν ήταν δυνατή η επαλήθευση αυτής της ενημέρωσης.</string>
     <string name="ocr_read">Ανάγνωση κειμένου</string>
     <string name="ocr_search">Εικόνες και αρχεία PDF</string>
-    <string name="ocr_hint">Αναγνώριση αγγλικού και ρουμανικού κειμένου εκτός σύνδεσης</string>
+    <string name="ocr_packs">Γλώσσες αναγνώρισης κειμένου (OCR)</string>
+    <string name="ocr_hint">Κατεβάστε μια γλώσσα μία φορά για να διαβάζετε και να αναζητάτε κείμενο εκτός σύνδεσης. Τα αρχεία σας παραμένουν σε αυτή τη συσκευή.</string>
+    <string name="ocr_builtin">Ενσωματωμένες</string>
+    <string name="ocr_installed">Εγκατεστημένες</string>
+    <string name="ocr_available">Διαθέσιμες για λήψη</string>
+    <string name="ocr_remove">Κατάργηση γλώσσας</string>
+    <string name="ocr_remove_hint">Μπορείτε να κατεβάσετε ξανά αυτή τη γλώσσα. Τα αρχεία σας δεν θα αλλάξουν.</string>
+    <string name="ocr_download_error">Δεν ήταν δυνατή η λήψη της γλώσσας. Ελέγξτε τη σύνδεσή σας και τον ελεύθερο χώρο στη συσκευή.</string>
+    <string name="ocr_remove_error">Δεν ήταν δυνατή η κατάργηση της γλώσσας. Δοκιμάστε ξανά.</string>
     <string name="ocr_none">Δεν βρέθηκε ευανάγνωστο κείμενο</string>
     <string name="ocr_error">Δεν ήταν δυνατή η ανάγνωση αυτής της σελίδας. Δοκιμάστε μια πιο καθαρή εικόνα.</string>
     <string name="ocr_stopped">Η αναζήτηση σταμάτησε</string>

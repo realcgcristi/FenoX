@@ -176,7 +176,7 @@
     <string name="settings_about">Sobre a aplicación</string>
     <string name="settings_version">Versión %1$s</string>
     <string name="settings_made_by">Creado por @realcgcristi</string>
-    <string name="settings_privacy">FenoX usa a rede para acceder ao almacenamento remoto, actualizarse e usar Better Lyrics se o activa. Non recolle datos de uso.</string>
+    <string name="settings_privacy">FenoX usa a rede para acceder ao almacenamento remoto, actualizarse, descargar paquetes de idiomas para OCR e usar Better Lyrics se o activa. Non recolle datos de uso.</string>
     <string name="player_video_title">Vídeo</string>
     <string name="player_video_error">Non se pode reproducir este vídeo</string>
     <string name="player_brightness">Brillo</string>
@@ -593,7 +593,15 @@
     <string name="update_verify">Non se puido verificar esta actualización.</string>
     <string name="ocr_read">Ler o texto</string>
     <string name="ocr_search">Imaxes e ficheiros PDF</string>
-    <string name="ocr_hint">Recoñecemento de texto en inglés e romanés sen conexión</string>
+    <string name="ocr_packs">Idiomas de recoñecemento de texto (OCR)</string>
+    <string name="ocr_hint">Descargue un idioma unha soa vez para ler e buscar texto sen conexión. Os seus ficheiros quedan neste dispositivo.</string>
+    <string name="ocr_builtin">Integrados</string>
+    <string name="ocr_installed">Instalados</string>
+    <string name="ocr_available">Dispoñibles para descargar</string>
+    <string name="ocr_remove">Retirar o idioma</string>
+    <string name="ocr_remove_hint">Pode volver descargar este idioma. Os seus ficheiros non se modificarán.</string>
+    <string name="ocr_download_error">Non se puido descargar o idioma. Comprobe a conexión e o espazo libre.</string>
+    <string name="ocr_remove_error">Non se puido retirar o idioma. Ténteo de novo.</string>
     <string name="ocr_none">Non se atopou texto lexible</string>
     <string name="ocr_error">Non se puido ler esta páxina. Probe cunha imaxe máis nítida.</string>
     <string name="ocr_stopped">Detívose a busca</string>

@@ -177,7 +177,7 @@
     <string name="settings_about">Névjegy</string>
     <string name="settings_version">Verzió: %1$s</string>
     <string name="settings_made_by">Készítette: @realcgcristi</string>
-    <string name="settings_privacy">A FenoX a távoli tárhely eléréséhez, a frissítésekhez és a Better Lyrics szolgáltatáshoz használja a hálózatot, ha azt bekapcsolja. Nem gyűjt használati statisztikákat.</string>
+    <string name="settings_privacy">A FenoX a távoli tárhely eléréséhez, a frissítésekhez, az OCR-nyelvi csomagok letöltéséhez és a Better Lyrics szolgáltatáshoz használja a hálózatot, ha azt bekapcsolja. Nem gyűjt használati statisztikákat.</string>
     <string name="player_video_title">Videó</string>
     <string name="player_video_error">Ezt a videót nem lehet lejátszani</string>
     <string name="player_brightness">Fényerő</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Nem sikerült ellenőrizni ezt a frissítést.</string>
     <string name="ocr_read">Szöveg olvasása</string>
     <string name="ocr_search">Képek és PDF-fájlok</string>
-    <string name="ocr_hint">Angol és román szöveg felismerése internetkapcsolat nélkül</string>
+    <string name="ocr_packs">A szövegfelismerés nyelvei (OCR)</string>
+    <string name="ocr_hint">Töltse le egyszer a nyelvet, hogy internetkapcsolat nélkül is olvashasson és kereshessen szöveget. A fájlok ezen az eszközön maradnak.</string>
+    <string name="ocr_builtin">Beépített nyelvek</string>
+    <string name="ocr_installed">Telepített nyelvek</string>
+    <string name="ocr_available">Letölthető nyelvek</string>
+    <string name="ocr_remove">Nyelv eltávolítása</string>
+    <string name="ocr_remove_hint">Ezt a nyelvet újra letöltheti. A fájljai nem változnak meg.</string>
+    <string name="ocr_download_error">Nem sikerült letölteni a nyelvet. Ellenőrizze az internetkapcsolatot és a szabad tárhelyet.</string>
+    <string name="ocr_remove_error">Nem sikerült eltávolítani a nyelvet. Próbálkozzon újra.</string>
     <string name="ocr_none">Nem található olvasható szöveg</string>
     <string name="ocr_error">Nem sikerült beolvasni az oldalt. Próbálkozzon élesebb képpel.</string>
     <string name="ocr_stopped">Keresés leállítva</string>

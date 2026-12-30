@@ -189,7 +189,7 @@
     <string name="settings_about">Пра праграму</string>
     <string name="settings_version">Версія %1$s</string>
     <string name="settings_made_by">Аўтар: @realcgcristi</string>
-    <string name="settings_privacy">FenoX выкарыстоўвае сетку для доступу да аддаленага сховішча, абнаўленняў і працы з Better Lyrics, калі вы ўключыце гэту функцыю. Аналітычныя даныя не збіраюцца.</string>
+    <string name="settings_privacy">FenoX выкарыстоўвае сетку для доступу да аддаленага сховішча, абнаўленняў, спампоўвання моўных пакетаў для OCR і працы з Better Lyrics, калі вы ўключыце гэту функцыю. Аналітычныя даныя не збіраюцца.</string>
     <string name="player_video_title">Відэа</string>
     <string name="player_video_error">Немагчыма прайграць гэта відэа</string>
     <string name="player_brightness">Яркасць</string>
@@ -606,7 +606,15 @@
     <string name="update_verify">Не ўдалося праверыць гэта абнаўленне.</string>
     <string name="ocr_read">Прачытаць тэкст</string>
     <string name="ocr_search">Выявы і PDF-файлы</string>
-    <string name="ocr_hint">Распазнаванне англійскага і румынскага тэксту без інтэрнэту</string>
+    <string name="ocr_packs">Мовы распазнавання тэксту (OCR)</string>
+    <string name="ocr_hint">Спампуйце мову адзін раз, каб чытаць і шукаць тэкст без інтэрнэту. Вашы файлы застаюцца на гэтай прыладзе.</string>
+    <string name="ocr_builtin">Убудаваныя</string>
+    <string name="ocr_installed">Усталяваныя</string>
+    <string name="ocr_available">Даступныя для спампоўвання</string>
+    <string name="ocr_remove">Выдаліць мову</string>
+    <string name="ocr_remove_hint">Вы можаце спампаваць гэту мову зноў. Вашы файлы не зменяцца.</string>
+    <string name="ocr_download_error">Не ўдалося спампаваць мову. Праверце злучэнне з інтэрнэтам і аб’ём вольнага месца.</string>
+    <string name="ocr_remove_error">Не ўдалося выдаліць мову. Паспрабуйце яшчэ раз.</string>
     <string name="ocr_none">Не знойдзена тэксту, які можна прачытаць</string>
     <string name="ocr_error">Не ўдалося прачытаць старонку. Паспрабуйце больш выразную выяву.</string>
     <string name="ocr_stopped">Пошук спынены</string>

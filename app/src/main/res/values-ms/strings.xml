@@ -171,7 +171,7 @@
     <string name="settings_about">Tentang</string>
     <string name="settings_version">Versi %1$s</string>
     <string name="settings_made_by">Dicipta oleh @realcgcristi</string>
-    <string name="settings_privacy">FenoX menggunakan rangkaian untuk storan jauh, kemas kini dan perkhidmatan Better Lyrics jika anda mengaktifkannya. Tiada analitik.</string>
+    <string name="settings_privacy">FenoX menggunakan rangkaian untuk storan jauh, kemas kini, muat turun pek bahasa OCR dan perkhidmatan Better Lyrics jika anda mengaktifkannya. Tiada analitik.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Video ini tidak dapat dimainkan</string>
     <string name="player_brightness">Kecerahan</string>
@@ -588,7 +588,15 @@
     <string name="update_verify">Kemas kini ini tidak dapat disahkan.</string>
     <string name="ocr_read">Baca teks</string>
     <string name="ocr_search">Imej dan PDF</string>
-    <string name="ocr_hint">Pengecaman teks bahasa Inggeris dan bahasa Romania di luar talian</string>
+    <string name="ocr_packs">Bahasa OCR</string>
+    <string name="ocr_hint">Muat turun bahasa sekali sahaja untuk membaca dan mencari teks di luar talian. Fail anda kekal pada peranti ini.</string>
+    <string name="ocr_builtin">Terbina dalam</string>
+    <string name="ocr_installed">Dipasang</string>
+    <string name="ocr_available">Tersedia untuk dimuat turun</string>
+    <string name="ocr_remove">Alih keluar bahasa</string>
+    <string name="ocr_remove_hint">Anda boleh memuat turun bahasa ini semula. Fail anda tidak akan berubah.</string>
+    <string name="ocr_download_error">Bahasa tidak dapat dimuat turun. Semak sambungan Internet dan ruang storan yang tersedia.</string>
+    <string name="ocr_remove_error">Bahasa tidak dapat dialih keluar. Cuba lagi.</string>
     <string name="ocr_none">Tiada teks yang dapat dibaca</string>
     <string name="ocr_error">Halaman ini tidak dapat dibaca. Cuba imej yang lebih jelas.</string>
     <string name="ocr_stopped">Carian dihentikan</string>

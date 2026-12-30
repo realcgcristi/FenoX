@@ -200,7 +200,7 @@
     <string name="settings_about">Despre</string>
     <string name="settings_version">Versiunea %1$s</string>
     <string name="settings_made_by">Creat de @realcgcristi</string>
-    <string name="settings_privacy">FenoX folosește rețeaua pentru stocarea la distanță, actualizări și Better Lyrics dacă activezi opțiunea. Fără analiză de utilizare.</string>
+    <string name="settings_privacy">FenoX folosește rețeaua pentru stocarea la distanță, actualizări, descărcarea pachetelor de limbi pentru OCR și Better Lyrics dacă activezi opțiunea. Fără analiză de utilizare.</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">Video</string>
@@ -343,7 +343,15 @@
     <string name="treemap">Harta spațiului de stocare</string>
     <string name="ocr_read">Citește textul</string>
     <string name="ocr_search">Imagini și PDF-uri</string>
-    <string name="ocr_hint">Recunoaștere offline a textului în engleză și română</string>
+    <string name="ocr_packs">Limbi pentru OCR</string>
+    <string name="ocr_hint">Descarcă o limbă o singură dată ca să citești și să cauți text fără internet. Fișierele tale rămân pe acest dispozitiv.</string>
+    <string name="ocr_builtin">Incluse în aplicație</string>
+    <string name="ocr_installed">Instalate</string>
+    <string name="ocr_available">Disponibile pentru descărcare</string>
+    <string name="ocr_remove">Elimină limba</string>
+    <string name="ocr_remove_hint">Poți descărca din nou această limbă. Fișierele tale nu se vor modifica.</string>
+    <string name="ocr_download_error">Nu s-a putut descărca limba. Verifică conexiunea și spațiul liber.</string>
+    <string name="ocr_remove_error">Nu s-a putut elimina limba. Încearcă din nou.</string>
     <string name="ocr_none">Nu s-a găsit text lizibil</string>
     <string name="ocr_error">Nu s-a putut citi pagina. Încearcă o imagine mai clară.</string>
     <string name="ocr_stopped">Căutare oprită</string>

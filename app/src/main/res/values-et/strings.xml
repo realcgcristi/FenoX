@@ -177,7 +177,7 @@
     <string name="settings_about">Teave rakenduse kohta</string>
     <string name="settings_version">Versioon %1$s</string>
     <string name="settings_made_by">Autor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX kasutab võrku kaugsalvestusruumile juurdepääsuks, värskendusteks ja teenuse Better Lyrics jaoks, kui selle sisse lülitate. Rakendus ei kogu kasutusstatistikat.</string>
+    <string name="settings_privacy">FenoX kasutab võrku kaugsalvestusruumile juurdepääsuks, värskendusteks, OCR-i keelepakettide allalaadimiseks ja teenuse Better Lyrics jaoks, kui selle sisse lülitate. Rakendus ei kogu kasutusstatistikat.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Seda videot ei saa esitada</string>
     <string name="player_brightness">Heledus</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Seda värskendust ei õnnestunud kinnitada.</string>
     <string name="ocr_read">Loe teksti</string>
     <string name="ocr_search">Pildid ja PDF-failid</string>
-    <string name="ocr_hint">Inglis- ja rumeeniakeelse teksti tuvastamine võrguühenduseta</string>
+    <string name="ocr_packs">Tekstituvastuse keeled (OCR)</string>
+    <string name="ocr_hint">Laadige keel üks kord alla, et saaksite teksti lugeda ja otsida ka võrguühenduseta. Teie failid jäävad sellesse seadmesse.</string>
+    <string name="ocr_builtin">Sisseehitatud</string>
+    <string name="ocr_installed">Installitud</string>
+    <string name="ocr_available">Allalaadimiseks saadaval</string>
+    <string name="ocr_remove">Eemalda keel</string>
+    <string name="ocr_remove_hint">Saate selle keele uuesti alla laadida. Teie failid ei muutu.</string>
+    <string name="ocr_download_error">Keele allalaadimine ebaõnnestus. Kontrollige internetiühendust ja seadme vaba salvestusruumi.</string>
+    <string name="ocr_remove_error">Keele eemaldamine ebaõnnestus. Proovige uuesti.</string>
     <string name="ocr_none">Loetavat teksti ei leitud</string>
     <string name="ocr_error">Seda lehte ei saanud lugeda. Proovige selgemat pilti.</string>
     <string name="ocr_stopped">Otsing peatatud</string>

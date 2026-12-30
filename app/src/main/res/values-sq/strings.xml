@@ -177,7 +177,7 @@
     <string name="settings_about">Rreth</string>
     <string name="settings_version">Versioni %1$s</string>
     <string name="settings_made_by">Krijuar nga @realcgcristi</string>
-    <string name="settings_privacy">FenoX përdor rrjetin për ruajtje në distancë, për përditësime dhe për Better Lyrics nëse e aktivizon. Nuk mblidhen të dhëna përdorimi.</string>
+    <string name="settings_privacy">FenoX përdor rrjetin për ruajtje në distancë, për përditësime, për shkarkimin e gjuhëve për njohjen e tekstit dhe për Better Lyrics nëse e aktivizon. Nuk mblidhen të dhëna përdorimi.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kjo video nuk mund të luhet</string>
     <string name="player_brightness">Shkëlqimi</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Nuk u verifikua dot ky përditësim.</string>
     <string name="ocr_read">Lexo tekstin</string>
     <string name="ocr_search">Imazhe dhe skedarë PDF</string>
-    <string name="ocr_hint">Njohja e tekstit në anglisht dhe rumanisht pa internet</string>
+    <string name="ocr_packs">Gjuhët për njohjen e tekstit</string>
+    <string name="ocr_hint">Shkarkoje gjuhën një herë për të lexuar dhe kërkuar tekst pa internet. Skedarët e tu mbeten në këtë pajisje.</string>
+    <string name="ocr_builtin">Të integruara</string>
+    <string name="ocr_installed">Të instaluara</string>
+    <string name="ocr_available">Të disponueshme për shkarkim</string>
+    <string name="ocr_remove">Hiq gjuhën</string>
+    <string name="ocr_remove_hint">Këtë gjuhë mund ta shkarkosh sërish. Skedarët e tu nuk do të ndryshojnë.</string>
+    <string name="ocr_download_error">Gjuha nuk u shkarkua dot. Kontrollo lidhjen dhe hapësirën e lirë.</string>
+    <string name="ocr_remove_error">Gjuha nuk u hoq dot. Provo sërish.</string>
     <string name="ocr_none">Nuk u gjet tekst i lexueshëm</string>
     <string name="ocr_error">Kjo faqe nuk u lexua dot. Provo një imazh më të qartë.</string>
     <string name="ocr_stopped">Kërkimi u ndal</string>

@@ -188,7 +188,7 @@
     <string name="settings_about">关于</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_made_by">作者 @realcgcristi</string>
-    <string name="settings_privacy">FenoX 在访问远程存储、获取更新以及使用你主动启用的 Better Lyrics 查找歌词时联网。无分析追踪。</string>
+    <string name="settings_privacy">FenoX 在访问远程存储、获取更新、下载文字识别语言包以及使用你主动启用的 Better Lyrics 查找歌词时联网。无分析追踪。</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">视频</string>
@@ -331,7 +331,15 @@
     <string name="treemap">存储空间矩形树图</string>
     <string name="ocr_read">识别文字</string>
     <string name="ocr_search">图片和 PDF</string>
-    <string name="ocr_hint">离线识别英语和罗马尼亚语文字</string>
+    <string name="ocr_packs">文字识别语言</string>
+    <string name="ocr_hint">语言包只需下载一次，即可离线识别和搜索文字。文件始终保存在本设备上。</string>
+    <string name="ocr_builtin">内置语言</string>
+    <string name="ocr_installed">已安装</string>
+    <string name="ocr_available">可下载</string>
+    <string name="ocr_remove">移除语言</string>
+    <string name="ocr_remove_hint">你可以重新下载此语言包。你的文件不会受到影响。</string>
+    <string name="ocr_download_error">无法下载语言包。请检查网络连接和可用存储空间。</string>
+    <string name="ocr_remove_error">无法移除语言包。请重试。</string>
     <string name="ocr_none">未找到可识别的文字</string>
     <string name="ocr_error">无法识别此页，请尝试使用更清晰的图片。</string>
     <string name="ocr_stopped">搜索已停止</string>

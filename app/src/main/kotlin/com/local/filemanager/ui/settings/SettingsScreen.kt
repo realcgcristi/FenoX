@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.Brightness1
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DensitySmall
+import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LightMode
@@ -144,7 +145,8 @@ internal fun SettingsContent(
   val prefs = remember(context) { SettingsStore.get(context) }
   val compact by prefs.compact.collectAsStateWithLifecycle()
   val panel = LocalPanel.current
-  val rows = if (glass) 6 else 5
+  val rows = if (glass) 7 else 6
+  val language = currentOcr()
 
   SettingsPage(R.string.settings, onBack, modifier) {
     Heading(R.string.settings_appearance)
@@ -193,7 +195,7 @@ internal fun SettingsContent(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = compact,
         onCheckedChange = prefs::compact,
-        shapes = ListItemDefaults.segmentedShapes(rows - 5, rows),
+        shapes = ListItemDefaults.segmentedShapes(rows - 6, rows),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.DensitySmall, null) },
         supportingContent = { Text(stringResource(R.string.compact_description)) },
@@ -203,7 +205,7 @@ internal fun SettingsContent(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = fade,
         onCheckedChange = { onSelectTransition(if (it) TransitionMode.Fade else TransitionMode.Instant) },
-        shapes = ListItemDefaults.segmentedShapes(rows - 4, rows),
+        shapes = ListItemDefaults.segmentedShapes(rows - 5, rows),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Animation, null) },
         supportingContent = {
@@ -214,12 +216,21 @@ internal fun SettingsContent(
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = onOpenLanguages,
-        shapes = ListItemDefaults.segmentedShapes(rows - 3, rows),
+        shapes = ListItemDefaults.segmentedShapes(rows - 4, rows),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Translate, null) },
         supportingContent = { Text(appLanguage.label()) },
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.settings_language)) }
+      SegmentedListItem(
+        modifier = Modifier.crystal(rowShape),
+        onClick = { panel { close -> OcrLanguages(close) } },
+        shapes = ListItemDefaults.segmentedShapes(rows - 3, rows),
+        colors = colors,
+        leadingContent = { Icon(Icons.Rounded.DocumentScanner, null) },
+        supportingContent = { Text(language?.native() ?: stringResource(R.string.loading)) },
+        trailingContent = { ChevronRightGlyph() },
+      ) { Text(stringResource(R.string.ocr_packs)) }
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = { panel { close -> CustomizeToolbar(prefs, close) } },

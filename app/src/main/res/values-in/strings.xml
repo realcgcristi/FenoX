@@ -170,7 +170,7 @@
     <string name="settings_about">Tentang</string>
     <string name="settings_version">Versi %1$s</string>
     <string name="settings_made_by">Dibuat oleh @realcgcristi</string>
-    <string name="settings_privacy">FenoX menggunakan jaringan untuk penyimpanan jarak jauh, pembaruan, dan Better Lyrics jika diaktifkan. Tidak ada pengumpulan data analitik.</string>
+    <string name="settings_privacy">FenoX menggunakan jaringan untuk penyimpanan jarak jauh, pembaruan, pengunduhan paket bahasa OCR, dan Better Lyrics jika diaktifkan. Tidak ada pengumpulan data analitik.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Video ini tidak dapat diputar</string>
     <string name="player_brightness">Kecerahan</string>
@@ -587,7 +587,15 @@
     <string name="update_verify">Pembaruan ini tidak dapat diverifikasi.</string>
     <string name="ocr_read">Baca teks</string>
     <string name="ocr_search">Gambar dan PDF</string>
-    <string name="ocr_hint">Pengenalan teks bahasa Inggris dan Rumania tanpa internet</string>
+    <string name="ocr_packs">Bahasa OCR</string>
+    <string name="ocr_hint">Unduh bahasa sekali saja untuk membaca dan mencari teks tanpa internet. File Anda tetap di perangkat ini.</string>
+    <string name="ocr_builtin">Bawaan</string>
+    <string name="ocr_installed">Terinstal</string>
+    <string name="ocr_available">Tersedia untuk diunduh</string>
+    <string name="ocr_remove">Hapus bahasa</string>
+    <string name="ocr_remove_hint">Bahasa ini bisa diunduh lagi. File Anda tidak akan berubah.</string>
+    <string name="ocr_download_error">Bahasa tidak dapat diunduh. Periksa koneksi internet dan ruang penyimpanan yang tersedia.</string>
+    <string name="ocr_remove_error">Bahasa tidak dapat dihapus. Coba lagi.</string>
     <string name="ocr_none">Tidak ada teks yang bisa dibaca</string>
     <string name="ocr_error">Halaman ini tidak bisa dibaca. Coba gambar yang lebih jelas.</string>
     <string name="ocr_stopped">Penelusuran dihentikan</string>

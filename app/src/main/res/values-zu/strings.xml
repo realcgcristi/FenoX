@@ -177,7 +177,7 @@
     <string name="settings_about">Mayelana</string>
     <string name="settings_version">Inguqulo %1$s</string>
     <string name="settings_made_by">Idalwe ngu-@realcgcristi</string>
-    <string name="settings_privacy">I-FenoX isebenzisa inethiwekhi ukuze ifinyelele isitoreji esikude, ithole izibuyekezo futhi isebenzise i-Better Lyrics uma uyivulile. Ayiqoqi izibalo zokusetshenziswa.</string>
+    <string name="settings_privacy">I-FenoX isebenzisa inethiwekhi ukuze ifinyelele isitoreji esikude, ithole izibuyekezo, ilande izilimi zokubona umbhalo futhi isebenzise i-Better Lyrics uma uyivulile. Ayiqoqi izibalo zokusetshenziswa.</string>
     <string name="player_video_title">Ividiyo</string>
     <string name="player_video_error">Ayikwazi ukudlala le vidiyo</string>
     <string name="player_brightness">Ukukhanya</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Ayikwazanga ukuqinisekisa lesi sibuyekezo.</string>
     <string name="ocr_read">Funda umbhalo</string>
     <string name="ocr_search">Izithombe namafayela e-PDF</string>
-    <string name="ocr_hint">Ukubona umbhalo wesiNgisi nowesiRomania ngaphandle kwe-inthanethi</string>
+    <string name="ocr_packs">Izilimi zokubona umbhalo</string>
+    <string name="ocr_hint">Landa ulimi kanye ukuze ufunde futhi useshe umbhalo ngaphandle kwe-inthanethi. Amafayela akho ahlala kule divayisi.</string>
+    <string name="ocr_builtin">Ezifakwe nohlelo lokusebenza</string>
+    <string name="ocr_installed">Ezifakiwe</string>
+    <string name="ocr_available">Ezitholakalayo ukuze zilandwe</string>
+    <string name="ocr_remove">Susa ulimi</string>
+    <string name="ocr_remove_hint">Ungalulanda futhi lolu limi. Amafayela akho ngeke ashintshe.</string>
+    <string name="ocr_download_error">Ulimi alulandekanga. Hlola uxhumano lwakho nesikhala esisele.</string>
+    <string name="ocr_remove_error">Ulimi alususwanga. Zama futhi.</string>
     <string name="ocr_none">Awukho umbhalo ofundekayo otholakele</string>
     <string name="ocr_error">Leli khasi alifundekanga. Zama isithombe esicace kakhudlwana.</string>
     <string name="ocr_stopped">Ukusesha kumisiwe</string>

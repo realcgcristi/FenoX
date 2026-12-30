@@ -176,7 +176,7 @@
     <string name="settings_about">Hakkında</string>
     <string name="settings_version">Sürüm %1$s</string>
     <string name="settings_made_by">Geliştiren: @realcgcristi</string>
-    <string name="settings_privacy">FenoX, uzak depolamaya erişmek, güncellemeleri almak ve etkinleştirirseniz Better Lyrics hizmetini kullanmak için ağa bağlanır. Kullanım istatistikleri toplanmaz.</string>
+    <string name="settings_privacy">FenoX, uzak depolamaya erişmek, güncellemeleri almak, metin tanıma dillerini indirmek ve etkinleştirirseniz Better Lyrics hizmetini kullanmak için ağa bağlanır. Kullanım istatistikleri toplanmaz.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Bu video oynatılamıyor</string>
     <string name="player_brightness">Parlaklık</string>
@@ -593,7 +593,15 @@
     <string name="update_verify">Bu güncelleme doğrulanamadı.</string>
     <string name="ocr_read">Metni oku</string>
     <string name="ocr_search">Resimler ve PDF’ler</string>
-    <string name="ocr_hint">İngilizce ve Rumence metinleri çevrimdışı tanıma</string>
+    <string name="ocr_packs">Metin tanıma dilleri</string>
+    <string name="ocr_hint">Çevrimdışıyken metin okumak ve aramak için dili bir kez indirmeniz yeterli. Dosyalarınız bu cihazda kalır.</string>
+    <string name="ocr_builtin">Yerleşik</string>
+    <string name="ocr_installed">Yüklü</string>
+    <string name="ocr_available">İndirilebilir</string>
+    <string name="ocr_remove">Dili kaldır</string>
+    <string name="ocr_remove_hint">Bu dili tekrar indirebilirsiniz. Dosyalarınız değişmez.</string>
+    <string name="ocr_download_error">Dil indirilemedi. Bağlantınızı ve boş alanı kontrol edin.</string>
+    <string name="ocr_remove_error">Dil kaldırılamadı. Tekrar deneyin.</string>
     <string name="ocr_none">Okunabilir metin bulunamadı</string>
     <string name="ocr_error">Bu sayfa okunamadı. Daha net bir görüntü deneyin.</string>
     <string name="ocr_stopped">Arama durduruldu</string>

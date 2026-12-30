@@ -177,7 +177,7 @@
     <string name="settings_about">பற்றி</string>
     <string name="settings_version">பதிப்பு %1$s</string>
     <string name="settings_made_by">\@realcgcristi ஆல் உருவாக்கப்பட்டது</string>
-    <string name="settings_privacy">தொலைநிலை சேமிப்பகத்தை அணுகவும், புதுப்பிப்புகளைப் பெறவும், நீங்கள் Better Lyrics சேவையை இயக்கினால் அதைப் பயன்படுத்தவும் FenoX நெட்வொர்க்கைப் பயன்படுத்துகிறது. பகுப்பாய்வுத் தரவு சேகரிக்கப்படாது.</string>
+    <string name="settings_privacy">தொலைநிலை சேமிப்பகத்தை அணுகவும், புதுப்பிப்புகளைப் பெறவும், உரையை அடையாளம் காணும் மொழிகளைப் பதிவிறக்கவும், நீங்கள் Better Lyrics சேவையை இயக்கினால் அதைப் பயன்படுத்தவும் FenoX நெட்வொர்க்கைப் பயன்படுத்துகிறது. பகுப்பாய்வுத் தரவு சேகரிக்கப்படாது.</string>
     <string name="player_video_title">வீடியோ</string>
     <string name="player_video_error">இந்த வீடியோவை இயக்க முடியாது</string>
     <string name="player_brightness">பிரகாசம்</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">இந்தப் புதுப்பிப்பைச் சரிபார்க்க முடியவில்லை.</string>
     <string name="ocr_read">உரையைப் படி</string>
     <string name="ocr_search">படங்களும் PDF கோப்புகளும்</string>
-    <string name="ocr_hint">இணையமின்றி ஆங்கிலம் மற்றும் ருமேனிய மொழி உரையை அடையாளம் காணுதல்</string>
+    <string name="ocr_packs">உரை அடையாளம் காணும் மொழிகள்</string>
+    <string name="ocr_hint">இணையமின்றி உரையைப் படிக்கவும் தேடவும் மொழியை ஒருமுறை பதிவிறக்கவும். உங்கள் கோப்புகள் இந்தச் சாதனத்திலேயே இருக்கும்.</string>
+    <string name="ocr_builtin">செயலியில் உள்ளவை</string>
+    <string name="ocr_installed">நிறுவப்பட்டவை</string>
+    <string name="ocr_available">பதிவிறக்கக் கிடைப்பவை</string>
+    <string name="ocr_remove">மொழியை அகற்று</string>
+    <string name="ocr_remove_hint">இந்த மொழியை மீண்டும் பதிவிறக்கலாம். உங்கள் கோப்புகள் மாறாது.</string>
+    <string name="ocr_download_error">மொழியைப் பதிவிறக்க முடியவில்லை. இணைய இணைப்பையும் காலியிடத்தையும் சரிபார்க்கவும்.</string>
+    <string name="ocr_remove_error">மொழியை அகற்ற முடியவில்லை. மீண்டும் முயலவும்.</string>
     <string name="ocr_none">படிக்கக்கூடிய உரை எதுவும் இல்லை</string>
     <string name="ocr_error">இந்தப் பக்கத்தைப் படிக்க முடியவில்லை. இன்னும் தெளிவான படத்தைப் பயன்படுத்திப் பாருங்கள்.</string>
     <string name="ocr_stopped">தேடல் நிறுத்தப்பட்டது</string>

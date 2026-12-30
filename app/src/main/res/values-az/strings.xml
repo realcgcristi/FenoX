@@ -177,7 +177,7 @@
     <string name="settings_about">Haqqında</string>
     <string name="settings_version">Versiya %1$s</string>
     <string name="settings_made_by">\@realcgcristi tərəfindən yaradılmışdır</string>
-    <string name="settings_privacy">FenoX şəbəkədən uzaq yaddaş, yeniləmələr və aktiv etsəniz, Better Lyrics xidməti üçün istifadə edir. İstifadə statistikası toplanmır.</string>
+    <string name="settings_privacy">FenoX şəbəkədən uzaq yaddaş, yeniləmələr, OCR dil paketlərini endirmək və aktiv etsəniz, Better Lyrics xidməti üçün istifadə edir. İstifadə statistikası toplanmır.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Bu videonu oynatmaq olmur</string>
     <string name="player_brightness">Parlaqlıq</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Bu yeniləmənin doğruluğunu təsdiqləmək mümkün olmadı.</string>
     <string name="ocr_read">Mətni oxu</string>
     <string name="ocr_search">Şəkillər və PDF faylları</string>
-    <string name="ocr_hint">İngilis və rumın dillərində mətnin internetsiz tanınması</string>
+    <string name="ocr_packs">Mətnin tanınması üçün dillər (OCR)</string>
+    <string name="ocr_hint">Mətni internetsiz oxumaq və axtarmaq üçün dili bir dəfə endirin. Fayllarınız bu cihazda qalır.</string>
+    <string name="ocr_builtin">Daxili</string>
+    <string name="ocr_installed">Quraşdırılıb</string>
+    <string name="ocr_available">Endirmək mümkündür</string>
+    <string name="ocr_remove">Dili sil</string>
+    <string name="ocr_remove_hint">Bu dili yenidən endirə bilərsiniz. Fayllarınız dəyişməyəcək.</string>
+    <string name="ocr_download_error">Dili endirmək mümkün olmadı. İnternet bağlantınızı və cihazda nə qədər boş yer olduğunu yoxlayın.</string>
+    <string name="ocr_remove_error">Dili silmək mümkün olmadı. Yenidən cəhd edin.</string>
     <string name="ocr_none">Oxuna bilən mətn tapılmadı</string>
     <string name="ocr_error">Bu səhifəni oxumaq mümkün olmadı. Daha aydın şəkillə cəhd edin.</string>
     <string name="ocr_stopped">Axtarış dayandırıldı</string>

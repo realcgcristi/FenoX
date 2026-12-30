@@ -177,7 +177,7 @@
     <string name="settings_about">बारे</string>
     <string name="settings_version">संस्करण %1$s</string>
     <string name="settings_made_by">\@realcgcristi द्वारा सिर्जना गरिएको</string>
-    <string name="settings_privacy">FenoX ले रिमोट भण्डारण, अपडेटहरू र तपाईंले सक्रिय गर्नुभएको छ भने Better Lyrics सेवाका लागि नेटवर्क प्रयोग गर्छ। प्रयोगसम्बन्धी तथ्याङ्क सङ्कलन गरिँदैन।</string>
+    <string name="settings_privacy">FenoX ले रिमोट भण्डारण, अपडेटहरू, पाठ पहिचानका लागि भाषा प्याक डाउनलोड गर्न र तपाईंले सक्रिय गर्नुभएको छ भने Better Lyrics सेवाका लागि नेटवर्क प्रयोग गर्छ। प्रयोगसम्बन्धी तथ्याङ्क सङ्कलन गरिँदैन।</string>
     <string name="player_video_title">भिडियो</string>
     <string name="player_video_error">यो भिडियो प्ले गर्न सकिँदैन</string>
     <string name="player_brightness">चमक</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">यो अपडेट प्रमाणीकरण गर्न सकिएन।</string>
     <string name="ocr_read">पाठ पढ्नुहोस्</string>
     <string name="ocr_search">तस्बिर र PDF फाइलहरू</string>
-    <string name="ocr_hint">इन्टरनेटबिनै अङ्ग्रेजी र रोमानियाली भाषाको पाठ पहिचान गर्नुहोस्</string>
+    <string name="ocr_packs">पाठ पहिचान गर्ने भाषाहरू</string>
+    <string name="ocr_hint">इन्टरनेटबिनै पाठ पढ्न र खोज्न एक पटक भाषा डाउनलोड गर्नुहोस्। तपाईंका फाइलहरू यसै डिभाइसमा रहन्छन्।</string>
+    <string name="ocr_builtin">एपमा समावेश भएका भाषाहरू</string>
+    <string name="ocr_installed">इन्स्टल गरिएका भाषाहरू</string>
+    <string name="ocr_available">डाउनलोड गर्न मिल्ने भाषाहरू</string>
+    <string name="ocr_remove">भाषा हटाउनुहोस्</string>
+    <string name="ocr_remove_hint">यो भाषा फेरि डाउनलोड गर्न सक्नुहुन्छ। तपाईंका फाइलहरू परिवर्तन हुने छैनन्।</string>
+    <string name="ocr_download_error">भाषा डाउनलोड गर्न सकिएन। इन्टरनेट जडान र खाली ठाउँ जाँच गर्नुहोस्।</string>
+    <string name="ocr_remove_error">भाषा हटाउन सकिएन। फेरि प्रयास गर्नुहोस्।</string>
     <string name="ocr_none">पढ्न सकिने पाठ फेला परेन</string>
     <string name="ocr_error">यो पृष्ठ पढ्न सकिएन। अझ स्पष्ट तस्बिर प्रयोग गरेर हेर्नुहोस्।</string>
     <string name="ocr_stopped">खोज रोकियो</string>

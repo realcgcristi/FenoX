@@ -177,7 +177,7 @@
     <string name="settings_about">সম্পর্কে</string>
     <string name="settings_version">সংস্করণ %1$s</string>
     <string name="settings_made_by">\@realcgcristi দ্বারা তৈরি করা হয়েছে</string>
-    <string name="settings_privacy">FenoX রিমোট স্টোরেজ, আপডেট এবং আপনি চালু করলে Better Lyrics পরিষেবার জন্য নেটওয়ার্ক ব্যবহার করে। ব্যবহারের কোনও পরিসংখ্যান সংগ্রহ করা হয় না।</string>
+    <string name="settings_privacy">FenoX রিমোট স্টোরেজ, আপডেট, OCR ভাষা প্যাক ডাউনলোড এবং আপনি চালু করলে Better Lyrics পরিষেবার জন্য নেটওয়ার্ক ব্যবহার করে। ব্যবহারের কোনও পরিসংখ্যান সংগ্রহ করা হয় না।</string>
     <string name="player_video_title">ভিডিও</string>
     <string name="player_video_error">এই ভিডিওটি চালানো যাবে না</string>
     <string name="player_brightness">উজ্জ্বলতা</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">এই আপডেটটি যাচাই করা যায়নি।</string>
     <string name="ocr_read">লেখা পড়ুন</string>
     <string name="ocr_search">ছবি ও PDF</string>
-    <string name="ocr_hint">অফলাইনে ইংরেজি ও রোমানিয়ান ভাষার লেখা শনাক্ত করুন</string>
+    <string name="ocr_packs">লেখা শনাক্ত করার ভাষা (OCR)</string>
+    <string name="ocr_hint">অফলাইনে লেখা পড়তে ও খুঁজতে ভাষাটি একবার ডাউনলোড করুন। আপনার ফাইলগুলো এই ডিভাইসেই থাকবে।</string>
+    <string name="ocr_builtin">আগে থেকেই আছে</string>
+    <string name="ocr_installed">ইনস্টল করা হয়েছে</string>
+    <string name="ocr_available">ডাউনলোড করা যাবে</string>
+    <string name="ocr_remove">ভাষা সরান</string>
+    <string name="ocr_remove_hint">আপনি এই ভাষা আবার ডাউনলোড করতে পারবেন। আপনার ফাইলগুলো বদলাবে না।</string>
+    <string name="ocr_download_error">ভাষা ডাউনলোড করা যায়নি। ইন্টারনেট সংযোগ ও ডিভাইসে কতটা জায়গা খালি আছে তা দেখুন।</string>
+    <string name="ocr_remove_error">ভাষা সরানো যায়নি। আবার চেষ্টা করুন।</string>
     <string name="ocr_none">পড়ার মতো কোনো লেখা পাওয়া যায়নি</string>
     <string name="ocr_error">এই পৃষ্ঠাটি পড়া যায়নি। আরও স্পষ্ট কোনো ছবি দিয়ে চেষ্টা করুন।</string>
     <string name="ocr_stopped">খোঁজা বন্ধ হয়েছে</string>

@@ -177,7 +177,7 @@
     <string name="settings_about">Մոտ</string>
     <string name="settings_version">Տարբերակ %1$s</string>
     <string name="settings_made_by">Ստեղծվել է @realcgcristi-ի կողմից</string>
-    <string name="settings_privacy">FenoX-ն օգտագործում է ցանցը հեռավոր պահեստավորման, թարմացումների և Better Lyrics ծառայության համար, եթե այն միացնեք։ Օգտագործման վիճակագրություն չի հավաքվում։</string>
+    <string name="settings_privacy">FenoX-ն օգտագործում է ցանցը հեռավոր պահեստավորման, թարմացումների, տեքստի ճանաչման լեզվական փաթեթների ներբեռնման և Better Lyrics ծառայության համար, եթե այն միացնեք։ Օգտագործման վիճակագրություն չի հավաքվում։</string>
     <string name="player_video_title">Տեսանյութ</string>
     <string name="player_video_error">Հնարավոր չէ նվագարկել այս տեսանյութը</string>
     <string name="player_brightness">Պայծառություն</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Չհաջողվեց ստուգել այս թարմացման իսկությունը։</string>
     <string name="ocr_read">Կարդալ տեքստը</string>
     <string name="ocr_search">Պատկերներ և PDF ֆայլեր</string>
-    <string name="ocr_hint">Անգլերեն և ռումիներեն տեքստի ճանաչում առանց ինտերնետի</string>
+    <string name="ocr_packs">Տեքստի ճանաչման լեզուներ</string>
+    <string name="ocr_hint">Լեզուն մեկ անգամ ներբեռնեք, որպեսզի առանց ինտերնետի կարողանաք կարդալ և որոնել տեքստ։ Ձեր ֆայլերը մնում են այս սարքում։</string>
+    <string name="ocr_builtin">Ներկառուցված լեզուներ</string>
+    <string name="ocr_installed">Տեղադրված լեզուներ</string>
+    <string name="ocr_available">Ներբեռնման համար հասանելի լեզուներ</string>
+    <string name="ocr_remove">Հեռացնել լեզուն</string>
+    <string name="ocr_remove_hint">Կարող եք նորից ներբեռնել այս լեզուն։ Ձեր ֆայլերը չեն փոխվի։</string>
+    <string name="ocr_download_error">Չհաջողվեց ներբեռնել լեզուն։ Ստուգեք ինտերնետ կապը և ազատ տարածքը։</string>
+    <string name="ocr_remove_error">Չհաջողվեց հեռացնել լեզուն։ Նորից փորձեք։</string>
     <string name="ocr_none">Ընթեռնելի տեքստ չի գտնվել</string>
     <string name="ocr_error">Չհաջողվեց կարդալ այս էջը։ Փորձեք ավելի հստակ պատկեր։</string>
     <string name="ocr_stopped">Որոնումը դադարեցվել է</string>

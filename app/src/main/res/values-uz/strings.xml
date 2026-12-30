@@ -177,7 +177,7 @@
     <string name="settings_about">Haqida</string>
     <string name="settings_version">Versiya %1$s</string>
     <string name="settings_made_by">\@realcgcristi tomonidan yaratilgan</string>
-    <string name="settings_privacy">FenoX masofaviy xotiraga kirish, yangilanishlarni olish va Better Lyrics xizmatini yoqsangiz, undan foydalanish uchun tarmoqqa ulanadi. Tahliliy ma’lumotlar yig‘ilmaydi.</string>
+    <string name="settings_privacy">FenoX masofaviy xotiraga kirish, yangilanishlarni olish, matnni aniqlash tillarini yuklab olish va Better Lyrics xizmatini yoqsangiz, undan foydalanish uchun tarmoqqa ulanadi. Tahliliy ma’lumotlar yig‘ilmaydi.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Bu videoni o‘ynatib bo‘lmadi</string>
     <string name="player_brightness">Yorqinlik</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Bu yangilanishni tekshirib bo‘lmadi.</string>
     <string name="ocr_read">Matnni oʻqish</string>
     <string name="ocr_search">Rasmlar va PDF fayllar</string>
-    <string name="ocr_hint">Ingliz va rumin tillaridagi matnni internetsiz aniqlash</string>
+    <string name="ocr_packs">Matnni aniqlash tillari</string>
+    <string name="ocr_hint">Matnni internetsiz oʻqish va qidirish uchun tilni bir marta yuklab oling. Fayllaringiz shu qurilmada qoladi.</string>
+    <string name="ocr_builtin">Ilovaga kiritilgan</string>
+    <string name="ocr_installed">Oʻrnatilgan</string>
+    <string name="ocr_available">Yuklab olish mumkin</string>
+    <string name="ocr_remove">Tilni olib tashlash</string>
+    <string name="ocr_remove_hint">Bu tilni qayta yuklab olishingiz mumkin. Fayllaringiz oʻzgarmaydi.</string>
+    <string name="ocr_download_error">Tilni yuklab boʻlmadi. Internet aloqasi va boʻsh joyni tekshiring.</string>
+    <string name="ocr_remove_error">Tilni olib tashlab boʻlmadi. Qayta urinib koʻring.</string>
     <string name="ocr_none">Oʻqiladigan matn topilmadi</string>
     <string name="ocr_error">Bu sahifani oʻqib boʻlmadi. Tiniqroq rasm bilan urinib koʻring.</string>
     <string name="ocr_stopped">Qidiruv toʻxtatildi</string>

@@ -177,7 +177,7 @@
     <string name="settings_about">туралы</string>
     <string name="settings_version">%1$s-нұсқа</string>
     <string name="settings_made_by">\@realcgcristi жасаған</string>
-    <string name="settings_privacy">FenoX желіні қашықтан сақтау, жаңартулар және өзіңіз қосқан жағдайда Better Lyrics қызметі үшін пайдаланады. Пайдалану статистикасы жиналмайды.</string>
+    <string name="settings_privacy">FenoX желіні қашықтан сақтау, жаңартулар, мәтінді тануға арналған тіл бумаларын жүктеп алу және өзіңіз қосқан жағдайда Better Lyrics қызметі үшін пайдаланады. Пайдалану статистикасы жиналмайды.</string>
     <string name="player_video_title">Бейне</string>
     <string name="player_video_error">Бұл бейнені ойнату мүмкін емес</string>
     <string name="player_brightness">Жарықтық</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">Бұл жаңартудың түпнұсқалығын тексеру мүмкін болмады.</string>
     <string name="ocr_read">Мәтінді оқу</string>
     <string name="ocr_search">Кескіндер мен PDF файлдары</string>
-    <string name="ocr_hint">Ағылшын және румын тілдеріндегі мәтінді интернетсіз тану</string>
+    <string name="ocr_packs">Мәтінді тану тілдері</string>
+    <string name="ocr_hint">Мәтінді интернетсіз оқу және іздеу үшін тілді бір рет жүктеп алыңыз. Файлдарыңыз осы құрылғыда қалады.</string>
+    <string name="ocr_builtin">Кірістірілген тілдер</string>
+    <string name="ocr_installed">Орнатылған тілдер</string>
+    <string name="ocr_available">Жүктеп алуға болатын тілдер</string>
+    <string name="ocr_remove">Тілді жою</string>
+    <string name="ocr_remove_hint">Бұл тілді қайта жүктеп алуға болады. Файлдарыңыз өзгермейді.</string>
+    <string name="ocr_download_error">Тілді жүктеп алу мүмкін болмады. Интернет байланысын және бос орынды тексеріңіз.</string>
+    <string name="ocr_remove_error">Тілді жою мүмкін болмады. Қайталап көріңіз.</string>
     <string name="ocr_none">Оқуға болатын мәтін табылмады</string>
     <string name="ocr_error">Бұл бетті оқу мүмкін болмады. Анығырақ кескінді қолданып көріңіз.</string>
     <string name="ocr_stopped">Іздеу тоқтатылды</string>

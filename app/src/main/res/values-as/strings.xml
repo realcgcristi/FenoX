@@ -177,7 +177,7 @@
     <string name="settings_about">সম্পৰ্কে</string>
     <string name="settings_version">সংস্কৰণ %1$s</string>
     <string name="settings_made_by">\@realcgcristi দ্বাৰা সৃষ্টি কৰা হৈছে</string>
-    <string name="settings_privacy">FenoX-এ দূৰৱৰ্তী সংৰক্ষণ, আপডেইট আৰু আপুনি সক্ৰিয় কৰিলে Better Lyrics সেৱাৰ বাবে নেটৱৰ্ক ব্যৱহাৰ কৰে। ব্যৱহাৰৰ কোনো পৰিসংখ্যা সংগ্ৰহ কৰা নহয়।</string>
+    <string name="settings_privacy">FenoX-এ দূৰৱৰ্তী সংৰক্ষণ, আপডেইট, OCR-ৰ ভাষা পেক ডাউনল’ড আৰু আপুনি সক্ৰিয় কৰিলে Better Lyrics সেৱাৰ বাবে নেটৱৰ্ক ব্যৱহাৰ কৰে। ব্যৱহাৰৰ কোনো পৰিসংখ্যা সংগ্ৰহ কৰা নহয়।</string>
     <string name="player_video_title">ভিডিঅ’</string>
     <string name="player_video_error">এই ভিডিঅ’টো চলাব পৰা নাই৷</string>
     <string name="player_brightness">উজ্জ্বলতা</string>
@@ -594,7 +594,15 @@
     <string name="update_verify">এই আপডেইটটো সত্যাপন কৰিব পৰা নগ’ল।</string>
     <string name="ocr_read">পাঠ পঢ়ক</string>
     <string name="ocr_search">ছবি আৰু PDF</string>
-    <string name="ocr_hint">ইংৰাজী আৰু ৰোমানিয়ান ভাষাৰ পাঠ অফলাইনত চিনাক্ত কৰক</string>
+    <string name="ocr_packs">পাঠ চিনাক্তকৰণৰ ভাষাসমূহ (OCR)</string>
+    <string name="ocr_hint">অফলাইনত পাঠ পঢ়িবলৈ আৰু বিচাৰিবলৈ ভাষাটো এবাৰ ডাউনল’ড কৰক। আপোনাৰ ফাইলবোৰ এই ডিভাইচতে থাকিব।</string>
+    <string name="ocr_builtin">আগৰে পৰা অন্তৰ্ভুক্ত</string>
+    <string name="ocr_installed">ইনষ্টল কৰা হৈছে</string>
+    <string name="ocr_available">ডাউনল’ড কৰিব পাৰি</string>
+    <string name="ocr_remove">ভাষা আঁতৰাওক</string>
+    <string name="ocr_remove_hint">আপুনি এই ভাষাটো পুনৰ ডাউনল’ড কৰিব পাৰিব। আপোনাৰ ফাইলবোৰ সলনি নহ’ব।</string>
+    <string name="ocr_download_error">ভাষাটো ডাউনল’ড কৰিব পৰা নগ’ল। আপোনাৰ ইণ্টাৰনেট সংযোগ আৰু খালী ঠাই পৰীক্ষা কৰক।</string>
+    <string name="ocr_remove_error">ভাষাটো আঁতৰাব পৰা নগ’ল। পুনৰ চেষ্টা কৰক।</string>
     <string name="ocr_none">পঢ়িব পৰা কোনো পাঠ পোৱা নগ’ল</string>
     <string name="ocr_error">এই পৃষ্ঠাখন পঢ়িব পৰা নগ’ল। অধিক স্পষ্ট ছবি এখন দি চাওক।</string>
     <string name="ocr_stopped">সন্ধান বন্ধ কৰা হৈছে</string>

@@ -182,7 +182,7 @@
     <string name="settings_about">מידע על האפליקציה</string>
     <string name="settings_version">גרסה %1$s</string>
     <string name="settings_made_by">פיתוח: @realcgcristi</string>
-    <string name="settings_privacy">FenoX משתמשת ברשת לגישה לאחסון מרוחק, לעדכונים ולשירות Better Lyrics אם בחרת להפעיל אותו. לא נאספים נתוני שימוש.</string>
+    <string name="settings_privacy">FenoX משתמשת ברשת לגישה לאחסון מרוחק, לעדכונים, להורדת שפות לזיהוי טקסט ולשירות Better Lyrics אם בחרת להפעיל אותו. לא נאספים נתוני שימוש.</string>
     <string name="player_video_title">סרטונים</string>
     <string name="player_video_error">לא ניתן להפעיל את הסרטון הזה</string>
     <string name="player_brightness">בהירות</string>
@@ -599,7 +599,15 @@
     <string name="update_verify">לא ניתן לאמת את העדכון הזה.</string>
     <string name="ocr_read">קריאת טקסט</string>
     <string name="ocr_search">תמונות וקובצי PDF</string>
-    <string name="ocr_hint">זיהוי טקסט באנגלית וברומנית ללא חיבור לאינטרנט</string>
+    <string name="ocr_packs">שפות לזיהוי טקסט</string>
+    <string name="ocr_hint">אחרי הורדה חד־פעמית של שפה אפשר לקרוא טקסט ולחפש בו ללא חיבור לאינטרנט. הקבצים שלך נשארים במכשיר הזה.</string>
+    <string name="ocr_builtin">מובנות</string>
+    <string name="ocr_installed">מותקנות</string>
+    <string name="ocr_available">זמינות להורדה</string>
+    <string name="ocr_remove">הסרת שפה</string>
+    <string name="ocr_remove_hint">אפשר להוריד את השפה הזו שוב. הקבצים שלך לא ישתנו.</string>
+    <string name="ocr_download_error">לא ניתן להוריד את השפה. כדאי לבדוק את החיבור לאינטרנט ואת נפח האחסון הפנוי.</string>
+    <string name="ocr_remove_error">לא ניתן להסיר את השפה. כדאי לנסות שוב.</string>
     <string name="ocr_none">לא נמצא טקסט קריא</string>
     <string name="ocr_error">לא ניתן לקרוא את הדף הזה. כדאי לנסות תמונה ברורה יותר.</string>
     <string name="ocr_stopped">החיפוש הופסק</string>

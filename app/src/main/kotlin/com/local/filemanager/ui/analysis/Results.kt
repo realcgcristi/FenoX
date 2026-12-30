@@ -59,7 +59,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -82,6 +81,8 @@ import com.local.filemanager.data.Copies
 import com.local.filemanager.data.duplicates
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.data.Recognition
+import com.local.filemanager.ui.settings.OcrButton
+import com.local.filemanager.ui.settings.currentOcr
 import com.local.filemanager.data.SettingsStore
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
@@ -269,8 +270,13 @@ internal fun Results(
   var contents by rememberSaveable { mutableStateOf(false) }
   var pattern by rememberSaveable { mutableStateOf(false) }
   var ocr by rememberSaveable { mutableStateOf(false) }
-  val romanian = LocalConfiguration.current.locales[0].language == "ro" || text.any { it.lowercaseChar() in "ăâîșțşţ" }
-  val recognition = remember(romanian) { Recognition(context.applicationContext, if (romanian) "ron+eng" else "eng+ron") }
+  val pack = if (ocr) currentOcr() else null
+  val language = when (val code = pack?.code) {
+    null -> null
+    "eng" -> if (text.any { it.lowercaseChar() in "ăâîșțşţ" }) "ron+eng" else "eng+ron"
+    else -> "$code+eng"
+  }
+  val recognition = remember(language) { Recognition(context.applicationContext, language.orEmpty()) }
   val query = remember(text, type, date, size, contents, pattern, ocr) {
     Query(if (contents || ocr || pattern) text else text.trim(), type, date, size, contents, pattern, ocr)
   }
@@ -278,12 +284,12 @@ internal fun Results(
   var sort by rememberSaveable {
     mutableStateOf(if (search || page == StoragePage.Recent) SortOption.DateNewest else SortOption.SizeLargest)
   }
-  var result by remember(stats, page, sort, query) { mutableStateOf<Matches?>(null) }
-  var progress by remember(stats, page, sort, query) { mutableStateOf(0 to 0) }
-  val stopped = remember(stats, page, sort, query) { AtomicBoolean() }
-  var running by remember(stats, page, sort, query) { mutableStateOf(scanning && ocr) }
-  LaunchedEffect(stats, page, sort, query) {
-    if (apps || stats == null) return@LaunchedEffect
+  var result by remember(stats, page, sort, query, language) { mutableStateOf<Matches?>(null) }
+  var progress by remember(stats, page, sort, query, language) { mutableStateOf(0 to 0) }
+  val stopped = remember(stats, page, sort, query, language) { AtomicBoolean() }
+  var running by remember(stats, page, sort, query, language) { mutableStateOf(scanning && ocr) }
+  LaunchedEffect(stats, page, sort, query, language) {
+    if (apps || stats == null || ocr && pack == null) return@LaunchedEffect
     if (search && text.isNotEmpty()) delay(if (scanning) 400L else 120L)
     result = withContext(if (scanning || duplicates) Dispatchers.IO else Dispatchers.Default) {
       if (duplicates) copies(stats) { done, total -> progress = done to total }
@@ -383,7 +389,7 @@ internal fun Results(
           Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          Text(stringResource(R.string.ocr_hint), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+          OcrButton(pack, Modifier.weight(1f, fill = false))
           if (running && progress.second > 0) {
             Text(stringResource(R.string.storage_usage, progress.first.toString(), progress.second.toString()),
               style = MaterialTheme.typography.labelMedium)

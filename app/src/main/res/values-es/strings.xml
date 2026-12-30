@@ -182,7 +182,7 @@
     <string name="settings_about">Acerca de</string>
     <string name="settings_version">Versión %1$s</string>
     <string name="settings_made_by">Creado por @realcgcristi</string>
-    <string name="settings_privacy">FenoX usa la red para el almacenamiento remoto, las actualizaciones y Better Lyrics si lo activas. No recopila datos de uso.</string>
+    <string name="settings_privacy">FenoX usa la red para el almacenamiento remoto, las actualizaciones, la descarga de paquetes de idiomas para OCR y Better Lyrics si lo activas. No recopila datos de uso.</string>
     <string name="player_video_title">Vídeo</string>
     <string name="player_video_error">No se puede reproducir este vídeo</string>
     <string name="player_brightness">Brillo</string>
@@ -599,7 +599,15 @@
     <string name="update_verify">No se ha podido verificar esta actualización.</string>
     <string name="ocr_read">Leer texto</string>
     <string name="ocr_search">Imágenes y PDF</string>
-    <string name="ocr_hint">Reconocimiento de texto en inglés y rumano sin conexión</string>
+    <string name="ocr_packs">Idiomas de reconocimiento de texto (OCR)</string>
+    <string name="ocr_hint">Descarga un idioma una sola vez para leer y buscar texto sin conexión. Tus archivos se quedan en este dispositivo.</string>
+    <string name="ocr_builtin">Integrados</string>
+    <string name="ocr_installed">Instalados</string>
+    <string name="ocr_available">Disponibles para descargar</string>
+    <string name="ocr_remove">Quitar idioma</string>
+    <string name="ocr_remove_hint">Puedes volver a descargar este idioma. Tus archivos no cambiarán.</string>
+    <string name="ocr_download_error">No se pudo descargar el idioma. Comprueba tu conexión y el espacio libre.</string>
+    <string name="ocr_remove_error">No se pudo quitar el idioma. Inténtalo de nuevo.</string>
     <string name="ocr_none">No se encontró texto legible</string>
     <string name="ocr_error">No se pudo leer esta página. Prueba con una imagen más nítida.</string>
     <string name="ocr_stopped">Búsqueda detenida</string>

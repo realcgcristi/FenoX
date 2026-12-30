@@ -183,7 +183,7 @@
     <string name="settings_about">Par lietotni</string>
     <string name="settings_version">Versija: %1$s</string>
     <string name="settings_made_by">Autors: @realcgcristi</string>
-    <string name="settings_privacy">FenoX izmanto tīklu, lai piekļūtu attālajai krātuvei, saņemtu atjauninājumus un izmantotu pakalpojumu Better Lyrics, ja to ieslēdzat. Lietošanas statistika netiek vākta.</string>
+    <string name="settings_privacy">FenoX izmanto tīklu, lai piekļūtu attālajai krātuvei, saņemtu atjauninājumus, lejupielādētu teksta atpazīšanas valodu pakotnes un izmantotu pakalpojumu Better Lyrics, ja to ieslēdzat. Lietošanas statistika netiek vākta.</string>
     <string name="player_video_title">Videoklips</string>
     <string name="player_video_error">Nevar atskaņot šo videoklipu</string>
     <string name="player_brightness">Spilgtums</string>
@@ -600,7 +600,15 @@
     <string name="update_verify">Neizdevās pārbaudīt šī atjauninājuma autentiskumu.</string>
     <string name="ocr_read">Nolasīt tekstu</string>
     <string name="ocr_search">Attēli un PDF faili</string>
-    <string name="ocr_hint">Teksta atpazīšana angļu un rumāņu valodā bez interneta savienojuma</string>
+    <string name="ocr_packs">Teksta atpazīšanas valodas</string>
+    <string name="ocr_hint">Vienreiz lejupielādējiet valodu, lai bez interneta savienojuma varētu nolasīt tekstu un tajā meklēt. Faili paliek šajā ierīcē.</string>
+    <string name="ocr_builtin">Iebūvētās</string>
+    <string name="ocr_installed">Instalētās</string>
+    <string name="ocr_available">Pieejamas lejupielādei</string>
+    <string name="ocr_remove">Noņemt valodu</string>
+    <string name="ocr_remove_hint">Šo valodu varēsiet lejupielādēt vēlreiz. Jūsu faili netiks mainīti.</string>
+    <string name="ocr_download_error">Neizdevās lejupielādēt valodu. Pārbaudiet interneta savienojumu un brīvo vietu krātuvē.</string>
+    <string name="ocr_remove_error">Neizdevās noņemt valodu. Mēģiniet vēlreiz.</string>
     <string name="ocr_none">Nav atrasts salasāms teksts</string>
     <string name="ocr_error">Šo lapu neizdevās nolasīt. Izmēģiniet skaidrāku attēlu.</string>
     <string name="ocr_stopped">Meklēšana apturēta</string>

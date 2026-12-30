@@ -1,7 +1,15 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="ocr_read">Read text</string>
     <string name="ocr_search">Images and PDFs</string>
-    <string name="ocr_hint">Offline text recognition in English and Romanian</string>
+    <string name="ocr_packs">OCR languages</string>
+    <string name="ocr_hint">Download a language once to read and search text offline. Your files stay on this device.</string>
+    <string name="ocr_builtin">Built in</string>
+    <string name="ocr_installed">Installed</string>
+    <string name="ocr_available">Available to download</string>
+    <string name="ocr_remove">Remove language</string>
+    <string name="ocr_remove_hint">You can download this language again. Your files won’t change.</string>
+    <string name="ocr_download_error">Couldn’t download the language. Check your connection and free space.</string>
+    <string name="ocr_remove_error">Couldn’t remove the language. Try again.</string>
     <string name="ocr_none">No readable text found</string>
     <string name="ocr_error">Couldn’t read this page. Try a clearer image.</string>
     <string name="ocr_stopped">Search stopped</string>
