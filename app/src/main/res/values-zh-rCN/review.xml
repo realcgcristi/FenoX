@@ -12,4 +12,5 @@
     <string name="review_moved">已将 %1$d 项移至回收站</string>
     <string name="review_restored">已恢复 %1$d 项</string>
     <string name="review_position">第 %1$d 项，共 %2$d 项</string>
+    <string name="review_note">取消勾选要保留的文件。其余文件可从回收站恢复。</string>
 </resources>

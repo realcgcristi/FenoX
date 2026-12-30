@@ -12,4 +12,5 @@
     <string name="review_moved">S-au mutat %1$d în coș</string>
     <string name="review_restored">S-au restaurat %1$d</string>
     <string name="review_position">%1$d din %2$d</string>
+    <string name="review_note">Debifează fișierele pe care vrei să le păstrezi. Le poți recupera pe celelalte din coș.</string>
 </resources>

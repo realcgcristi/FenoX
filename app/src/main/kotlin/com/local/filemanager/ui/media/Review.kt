@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.media
 
 import android.net.Uri
+import android.os.Build
 import android.view.TextureView
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -20,12 +21,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -48,6 +51,7 @@ import com.local.filemanager.transfer.stamp
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalOpaque
 import com.local.filemanager.ui.theme.crystal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -131,7 +135,7 @@ internal fun Review(files: List<FileEntry>, onClose: () -> Unit) {
   }
   Dialog(onDismissRequest = ::back, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
     BackHandler { back() }
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.TopCenter) {
       Column(
         Modifier.safeDrawingPadding().widthIn(max = 780.dp).fillMaxHeight().padding(horizontal = 16.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -177,13 +181,22 @@ internal fun Review(files: List<FileEntry>, onClose: () -> Unit) {
               Text(stringResource(R.string.review_done))
             }
           }
+          summary && marks.isEmpty() -> {
+            Spacer(Modifier.weight(1f))
+            Icon(Icons.Rounded.CheckCircle, null, Modifier.size(56.dp))
+            Text(stringResource(R.string.review_finish), style = MaterialTheme.typography.headlineMedium)
+            Spacer(Modifier.weight(1f))
+            OutlinedButton(onClick = ::undo, modifier = Modifier.fillMaxWidth().crystal()) {
+              Text(stringResource(R.string.editor_undo))
+            }
+            ActionButton(onClick = onClose, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+              Text(stringResource(R.string.review_done))
+            }
+          }
           summary || current == null -> {
             val chosen = marks.filterNot { it.index in excluded }
-            Text(stringResource(if (marks.isEmpty()) R.string.review_finish else R.string.review_pending),
-              style = MaterialTheme.typography.headlineMedium)
-            if (marks.isNotEmpty()) {
-              Text(stringResource(R.string.delete_message_multiple, chosen.size), style = MaterialTheme.typography.bodyMedium)
-            }
+            Text(stringResource(R.string.review_pending), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.review_note), style = MaterialTheme.typography.bodyMedium)
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
               items(marks, key = { it.index }) { mark ->
                 val selected = mark.index !in excluded
@@ -217,7 +230,7 @@ internal fun Review(files: List<FileEntry>, onClose: () -> Unit) {
             }
             if (chosen.isNotEmpty()) {
               ActionButton(onClick = ::apply, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text(stringResource(R.string.bin_move) + " · " + formatSize(chosen.sumOf { it.file.sizeBytes }))
+                Text(stringResource(R.string.bin_move) + " (${chosen.size}) · " + formatSize(chosen.sumOf { it.file.sizeBytes }))
               }
             } else {
               ActionButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
@@ -331,8 +344,12 @@ private fun ColumnScope.Card(
       contentAlignment = Alignment.Center,
     ) {
       val image = thumb
-      if (image != null) Image(image, file.name, Modifier.fillMaxSize())
-      else if (!loaded) CircularProgressIndicator()
+      if (image != null) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !LocalOpaque.current && !file.video) {
+          Image(image, null, Modifier.fillMaxSize().blur(30.dp), contentScale = ContentScale.Crop, alpha = .34f)
+        }
+        Image(image, file.name, Modifier.fillMaxSize())
+      } else if (!loaded) CircularProgressIndicator()
       else if (!playable) Text(stringResource(R.string.review_failed))
       if (file.video) Movie(file) { playable = true }
       if (abs(drag) > width * .1f) {
