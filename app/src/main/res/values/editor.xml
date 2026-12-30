@@ -4,6 +4,8 @@
     </style>
     <style name="CodeInputField" parent="@android:style/Widget.Material.EditText">
         <item name="android:allowUndo">false</item>
+        <item name="android:breakStrategy">simple</item>
+        <item name="android:hyphenationFrequency">none</item>
     </style>
     <string name="editor_position">Line %1$d of %2$d · Col %3$d</string>
     <string name="editor_save">Save</string>

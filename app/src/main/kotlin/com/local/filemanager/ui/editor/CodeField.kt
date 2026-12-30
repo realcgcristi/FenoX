@@ -7,7 +7,6 @@ import android.graphics.Typeface
 import android.os.Build
 import android.text.InputFilter
 import android.text.InputType
-import android.text.Layout
 import android.text.NoCopySpan
 import android.text.Spanned
 import android.text.TextPaint
@@ -110,8 +109,6 @@ internal class CodeField(context: Context, private val draft: Draft, private val
     textSize = 14f
     includeFontPadding = false
     setLineSpacing((sp(22f) - paint.fontSpacing).coerceAtLeast(0f), 1f)
-    breakStrategy = Layout.BREAK_STRATEGY_SIMPLE
-    hyphenationFrequency = Layout.HYPHENATION_FREQUENCY_NONE
     isVerticalScrollBarEnabled = true
     if (preview) {
       keyListener = null
