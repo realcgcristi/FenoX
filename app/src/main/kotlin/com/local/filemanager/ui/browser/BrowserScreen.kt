@@ -844,6 +844,7 @@ internal fun BrowserContent(
   var organizing by remember { mutableStateOf(false) }
   val messages = rememberCoroutineScope()
   val local = LocalContext.current
+  val resources = LocalResources.current
   var landed by rememberSaveable(tab) { mutableStateOf(false) }
   var marked by remember(tab) { mutableStateOf<String?>(null) }
   LaunchedEffect(tab, state.loading) {
@@ -852,7 +853,7 @@ internal fun BrowserContent(
     val index = state.entries.indexOfFirst { it.path == target }
     if (index < 0) {
       landed = true
-      snackbarHostState.showSnackbar(local.getString(R.string.paste_error_not_found))
+      snackbarHostState.showSnackbar(resources.getString(R.string.paste_error_not_found))
     } else {
       val hint = !state.isRoot && !searchActive && !clipboard.isActive
       list.scrollToItem(index + if (hint) 1 else 0)
@@ -873,7 +874,7 @@ internal fun BrowserContent(
     messages.launch {
       snackbarHostState.currentSnackbarData?.dismiss()
       val result = snackbarHostState.showSnackbar(
-        local.getString(R.string.editor_saved, file.name), local.getString(R.string.quick_open), duration = SnackbarDuration.Long,
+        resources.getString(R.string.editor_saved, file.name), resources.getString(R.string.quick_open), duration = SnackbarDuration.Long,
       )
       if (result == SnackbarResult.ActionPerformed) {
         onOpenFile(FileEntry(file.name, file.path, false, file.length(), file.lastModified()))
