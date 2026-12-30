@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.TextUnit
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-internal val Signal = Color(0xFFE53027)
+internal val Signal = Color(0xFFEC232B)
 
 private val rows = mapOf(
   'F' to intArrayOf(31, 16, 16, 30, 16, 16, 16),

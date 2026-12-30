@@ -58,13 +58,33 @@ val Typography = Typography(
   labelSmall = flex(12, 16, 520, 96f, 15f),
 )
 
-internal val DotType = Typography.copy(
-  headlineLarge = flex(32, 38, 510, 100f, 0f),
-  headlineMedium = flex(28, 34, 510, 100f, 0f),
-  headlineSmall = flex(24, 30, 510, 100f, 0f),
-  titleLarge = flex(22, 28, 500, 101f, 0f),
-  titleMedium = flex(16, 22, 530, 100f, 0f),
-  titleSmall = flex(14, 20, 520, 99f, 0f),
-  bodySmall = flex(12, 16, 440, 97f, 0f).copy(fontFeatureSettings = "tnum"),
-  labelLarge = flex(14, 20, 520, 98f, 0f).copy(fontFeatureSettings = "tnum"),
+private val geist = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+  FontFamily(listOf(400, 450, 500, 550, 600, 700).map { weight ->
+    Font(R.font.geist, weight = FontWeight(weight),
+      variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+  })
+} else FontFamily(Font(R.font.geist))
+
+private fun type(size: Int, line: Int, weight: Int = 400) = TextStyle(
+  fontFamily = geist, fontSize = size.sp, lineHeight = line.sp, fontWeight = FontWeight(weight),
+  fontFeatureSettings = "tnum",
+)
+
+internal val DotType = Typography(
+  fontFamily = geist,
+  displayLarge = type(57, 64),
+  displayMedium = type(45, 50),
+  displaySmall = type(36, 42),
+  headlineLarge = type(32, 38),
+  headlineMedium = type(28, 34),
+  headlineSmall = type(24, 30),
+  titleLarge = type(22, 28, 450),
+  titleMedium = type(16, 22, 500),
+  titleSmall = type(14, 20, 500),
+  bodyLarge = type(16, 24),
+  bodyMedium = type(14, 20),
+  bodySmall = type(12, 16),
+  labelLarge = type(14, 20, 500),
+  labelMedium = type(13, 18, 500),
+  labelSmall = type(12, 16, 500),
 )

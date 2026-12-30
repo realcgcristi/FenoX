@@ -57,13 +57,15 @@ private val black = dark.copy(
 internal val LocalDots = staticCompositionLocalOf { false }
 
 private fun matrix(night: Boolean, amoled: Boolean = false) = with(if (amoled) black else if (night) dark else light) {
-  val paper = if (amoled) Color.Black else if (night) Color(0xFF101011) else Color(0xFFF0F0EE)
-  val panel = if (amoled) Color(0xFF101011) else if (night) Color(0xFF202021) else Color.White
-  val ink = if (night) Color(0xFFF8F8F7) else Color(0xFF111112)
+  val paper = if (amoled) Color.Black else if (night) Color(0xFF151515) else Color(0xFFF2F2F2)
+  val panel = if (amoled) Color(0xFF1C1C1C) else if (night) Color(0xFF292929) else Color.White
+  val ink = if (night) Color(0xFFF2F2F2) else Color(0xFF141414)
   val muted = if (night) Color(0xFFBEBEBF) else Color(0xFF59595C)
   copy(
     primary = ink, onPrimary = paper, onSurface = ink, onBackground = ink, onSurfaceVariant = muted,
     background = paper, surface = paper, surfaceContainer = panel, surfaceContainerLow = panel,
+    surfaceContainerHigh = if (amoled) Color(0xFF252525) else if (night) Color(0xFF333333) else Color(0xFFFAFAFA),
+    surfaceContainerHighest = if (amoled) Color(0xFF303030) else if (night) Color(0xFF3B3B3B) else Color(0xFFE9E9E9),
     inverseSurface = ink, inverseOnSurface = paper, error = if (night) Color(0xFFFF7773) else Color(0xFFB71317),
     onError = if (night) Color.Black else Color.White,
   )
