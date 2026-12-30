@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -12,6 +14,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
@@ -38,6 +45,18 @@ private val rows = mapOf(
   '9' to intArrayOf(14, 17, 17, 15, 1, 1, 14),
   '%' to intArrayOf(17, 2, 4, 8, 17),
 )
+
+@Composable
+internal fun DotTitle(title: String) {
+  val expanded = LocalTextStyle.current.fontSize.value > 24f
+  Text(
+    title, Modifier.semantics { heading() },
+    fontFamily = FontFamily.Serif, fontWeight = FontWeight.Normal,
+    fontSize = if (expanded) 36.sp else 22.sp,
+    lineHeight = if (expanded) 44.sp else 28.sp,
+    maxLines = 1, overflow = TextOverflow.Ellipsis,
+  )
+}
 
 @Composable
 internal fun Matrix(value: String, height: TextUnit, description: String, modifier: Modifier = Modifier) {

@@ -29,6 +29,10 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.ViewQuilt
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.unit.sp
+import com.local.filemanager.ui.theme.DotTitle
+import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LinearWavyProgressIndicator
@@ -196,13 +200,17 @@ internal fun AnalysisContent(
         )
       } else MediumFlexibleTopAppBar(
         title = {
-          Text(stringResource(R.string.cat_storage_analysis), maxLines = 1, overflow = TextOverflow.Ellipsis)
+          val title = stringResource(R.string.cat_storage_analysis)
+          if (LocalDots.current) DotTitle(title) else Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
         navigationIcon = {
-          FilledTonalIconButton(onClick = onBack, modifier = Modifier.label(R.string.navigate_up)) { BackArrowGlyph() }
+          if (LocalDots.current) IconButton(onClick = onBack, modifier = Modifier.label(R.string.navigate_up)) { BackArrowGlyph() }
+          else FilledTonalIconButton(onClick = onBack, modifier = Modifier.label(R.string.navigate_up)) { BackArrowGlyph() }
         },
         actions = {
-          FilledTonalIconButton(onClick = onRefresh, enabled = ready && state.hasAccess) {
+          if (LocalDots.current) IconButton(onClick = onRefresh, enabled = ready && state.hasAccess) {
+            Icon(Icons.Rounded.Refresh, stringResource(R.string.rescan))
+          } else FilledTonalIconButton(onClick = onRefresh, enabled = ready && state.hasAccess) {
             Icon(Icons.Rounded.Refresh, stringResource(R.string.rescan))
           }
         },
@@ -261,8 +269,9 @@ private fun AnalysisBody(
       val summary = if (LocalGlass.current) Modifier.crystal(RoundedCornerShape(24.dp)).padding(18.dp) else Modifier
       Column(Modifier.fillMaxWidth().padding(bottom = 16.dp).then(summary)) {
         if (storage.totalBytes > 0) {
-          Text(
-            text = stringResource(R.string.storage_used_percent, storage.usedPercent),
+          val usage = stringResource(R.string.storage_used_percent, storage.usedPercent)
+          if (LocalDots.current) Matrix("${storage.usedPercent}%", 34.sp, usage) else Text(
+            text = usage,
             style = type.displaySmall.copy(fontFeatureSettings = "tnum"),
           )
           if (LocalDots.current) DotMeter(

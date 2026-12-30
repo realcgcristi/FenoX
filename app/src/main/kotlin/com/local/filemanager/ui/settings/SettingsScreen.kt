@@ -51,7 +51,6 @@ import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.ButtonGroupDefaults
@@ -81,7 +80,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
+import com.local.filemanager.ui.theme.DotTitle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -480,15 +479,7 @@ internal fun SettingsPage(
         }
       } else MediumFlexibleTopAppBar(
         title = {
-          if (dots) {
-            val expanded = LocalTextStyle.current.fontSize.value > 24f
-            Text(
-              stringResource(title), Modifier.semantics { heading() },
-              fontFamily = FontFamily.Serif, fontWeight = FontWeight.Normal,
-              fontSize = if (expanded) 36.sp else 22.sp,
-              lineHeight = if (expanded) 44.sp else 28.sp,
-            )
-          } else Text(stringResource(title))
+          if (dots) DotTitle(stringResource(title)) else Text(stringResource(title))
         },
         navigationIcon = {
           if (dots) IconButton(onClick = onBack) {

@@ -84,6 +84,8 @@ import com.local.filemanager.ui.browser.External
 import com.local.filemanager.ui.icons.AppsIcon
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalDots
+import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.ground
@@ -209,10 +211,15 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
           enabled = result != null,
         ) { refresh++ }
       } else MediumFlexibleTopAppBar(
-        title = { Text(stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files)) },
+        title = {
+          val title = stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files)
+          if (LocalDots.current) DotTitle(title) else Text(title)
+        },
         subtitle = { Text(stringResource(if (apps) R.string.installed_apps else R.string.last_week)) },
         navigationIcon = {
-          FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
+          if (LocalDots.current) IconButton(onClick = onBack) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
+          } else FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
           }
         },
@@ -228,13 +235,14 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
     val overlap = if (backdrop == null) 0.dp else padding.calculateTopPadding()
     Box(Modifier.fillMaxSize().underlay(padding, backdrop), contentAlignment = Alignment.Center) {
       val entries = result?.getOrNull()
+      val flat = apps && LocalDots.current
       when {
         result == null -> CircularProgressIndicator()
         entries == null -> Text(stringResource(R.string.library_error), Modifier.padding(24.dp))
         entries.isEmpty() -> Text(stringResource(if (apps) R.string.no_apps else R.string.no_recent_files))
         else -> LazyColumn(
           modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-          contentPadding = PaddingValues(start = 16.dp, top = overlap + 16.dp, end = 16.dp, bottom = 16.dp),
+          contentPadding = PaddingValues(start = if (flat) 8.dp else 16.dp, top = overlap + 16.dp, end = if (flat) 8.dp else 16.dp, bottom = 16.dp),
           verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
           itemsIndexed(entries, key = { _, entry -> entry.uri.toString() }) { index, entry ->
@@ -242,7 +250,9 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
             SegmentedListItem(
               modifier = Modifier.crystal(shapes.shape),
               shapes = shapes,
-              colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer.panel()),
+              colors = ListItemDefaults.segmentedColors(
+                containerColor = if (flat) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
+              ),
               leadingContent = {
                 if (apps) AppIcon(entry.uri.schemeSpecificPart)
                 else Thumbnail(entry.uri, entry.name, entry.mime, entry.modified, entry.bytes)
@@ -273,14 +283,15 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
 @Composable
 internal fun AppIcon(packageName: String) {
   val manager = LocalContext.current.packageManager
-  val size = with(LocalDensity.current) { 40.dp.roundToPx() }
+  val dimension = if (LocalDots.current) 32.dp else 40.dp
+  val size = with(LocalDensity.current) { dimension.roundToPx() }
   val icon by produceState<ImageBitmap?>(null, packageName, size) {
     value = withContext(Dispatchers.IO) {
       runCatching { manager.getApplicationIcon(packageName).toBitmap(size, size).asImageBitmap() }.getOrNull()
     }
   }
   val image = icon
-  if (image == null) AppsIcon(Modifier.size(40.dp)) else Image(image, null, Modifier.size(40.dp))
+  if (image == null) AppsIcon(Modifier.size(dimension)) else Image(image, null, Modifier.size(dimension))
 }
 
 private fun installed(context: Context): List<Entry> {
