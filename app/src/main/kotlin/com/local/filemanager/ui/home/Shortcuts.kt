@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
@@ -39,6 +40,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -169,7 +171,11 @@ internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier) {
         Icon(Icons.Rounded.Check, stringResource(android.R.string.ok))
       }
     }
-    LazyColumn(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    val list = rememberLazyListState()
+    LaunchedEffect(layout.pins.size) {
+      if (layout.pins.isNotEmpty()) list.scrollToItem(0)
+    }
+    LazyColumn(Modifier.padding(12.dp), state = list, verticalArrangement = Arrangement.spacedBy(4.dp)) {
       val groups = mapOf(R.string.home_pinned to shortcuts.pinned) + shortcuts.sections +
         (R.string.home_hidden to shortcuts.hidden)
       groups.forEach { (section, links) ->
