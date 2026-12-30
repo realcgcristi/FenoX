@@ -48,6 +48,7 @@ kotlin {
 }
 
 dependencies {
+  implementation("net.lingala.zip4j:zip4j:2.11.5")
   implementation("androidx.exifinterface:exifinterface:1.4.2")
   implementation("io.noties.markwon:core:4.6.2")
   implementation("io.noties.markwon:ext-tables:4.6.2")

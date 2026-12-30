@@ -276,6 +276,26 @@ internal fun BrowserScreen(
 
   var batch by remember { mutableStateOf<List<FileEntry>?>(null) }
   BatchActions(batch, state.busy, snackbarHostState, { batch = null }, viewModel::rename)
+  var compress by remember(viewModel) { mutableStateOf(false) }
+  if (compress) {
+    val selected = state.selectedEntries
+    ZipDialog(
+      name = selected.singleOrNull()?.name ?: pluralStringResource(R.plurals.items_count, selected.size, selected.size),
+      creating = true,
+      dismiss = { compress = false },
+    ) {
+      compress = false
+      viewModel.compressSelected(it)
+    }
+  }
+  state.zipPasswordError?.let { wrong ->
+    ZipDialog(
+      name = state.selectedEntries.singleOrNull()?.name.orEmpty(),
+      wrong = wrong,
+      dismiss = viewModel::dismissPassword,
+      submit = viewModel::extract,
+    )
+  }
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
@@ -446,8 +466,8 @@ internal fun BrowserScreen(
         viewModel.clearSelection()
         onArchive(it)
       },
-      onExtract = viewModel::extract,
-      onCompressSelected = { viewModel.compressSelected() },
+      onExtract = { viewModel.extract() },
+      onCompressSelected = { compress = true },
       onShowProperties = { viewModel.showProperties() },
       onDismissProperties = { viewModel.dismissPropertiesDialog() },
       onOpenSettings = {

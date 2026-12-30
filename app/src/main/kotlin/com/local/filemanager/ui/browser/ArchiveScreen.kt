@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -58,6 +59,7 @@ import com.local.filemanager.data.ArchiveChanged
 import com.local.filemanager.data.ArchiveConflict
 import com.local.filemanager.data.ArchiveIndex
 import com.local.filemanager.data.ArchiveItem
+import com.local.filemanager.data.ArchiveLocked
 import com.local.filemanager.data.ArchiveSpace
 import com.local.filemanager.data.Archives
 import com.local.filemanager.data.FileOperations
@@ -99,16 +101,27 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   var progress by remember { mutableStateOf(Progress(file.name)) }
   var error by remember { mutableStateOf<Int?>(null) }
   var revision by remember { mutableStateOf(0) }
+  var password by remember(path) { mutableStateOf<CharArray?>(null) }
+  var challenge by remember(path) { mutableStateOf<Boolean?>(null) }
+  var retry by remember(path) { mutableStateOf<Pair<File, BitSet>?>(null) }
 
-  LaunchedEffect(file) {
+  val secret = password
+  DisposableEffect(secret) {
+    onDispose { secret?.fill('\u0000') }
+  }
+  LaunchedEffect(file, secret) {
+    if (book != null) return@LaunchedEffect
     try {
       book = withContext(Dispatchers.IO) {
         check(repository.hasStorageAccess() && file.canonicalFile.startsWith(repository.root.canonicalFile))
         check(!Trash.reserved(path) && !FileOperations.staging(path))
-        Archives.read(file) { ensureActive() }
+        Archives.read(file, secret) { ensureActive() }
       }
     } catch (cancelled: CancellationException) {
       throw cancelled
+    } catch (locked: ArchiveLocked) {
+      secret?.fill('\u0000')
+      challenge = locked.wrong
     } catch (_: Exception) {
       error = R.string.archive_unreadable
     }
@@ -120,7 +133,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
     value = null
     if (index != null) value = withContext(Dispatchers.IO) { index.destination(parent) }
   }
-  fun extract(archive: ArchiveIndex, output: File, selection: BitSet) {
+  fun extract(archive: ArchiveIndex, output: File, selection: BitSet, key: CharArray? = secret) {
     if (job != null) return
     progress = Progress(file.name)
     job = scope.launch {
@@ -129,7 +142,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
           check(repository.hasStorageAccess() && output.parentFile?.available(repository.root) == true)
           check(!TransferService.inUse(path) && !FileOperations.staging(output.path))
           var next = 0L
-          Archives.extract(archive, selection, output, { ensureActive() }) { name, done, total ->
+          Archives.extract(archive, selection, output, { ensureActive() }, key) { name, done, total ->
             val now = android.os.SystemClock.elapsedRealtime()
             if (now >= next || done == total) {
               progress = Progress(name, done, total)
@@ -141,6 +154,9 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
         onOpen(output.path)
       } catch (cancelled: CancellationException) {
         throw cancelled
+      } catch (locked: ArchiveLocked) {
+        retry = output to selection
+        challenge = locked.wrong
       } catch (failure: Exception) {
         error = when (failure) {
           is ArchiveSpace -> R.string.archive_space
@@ -234,7 +250,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   ) { padding ->
     Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
       when {
-        current == null && error == null -> CircularProgressIndicator()
+        current == null && error == null && challenge == null -> CircularProgressIndicator()
         current == null -> Unit
         current.children.isEmpty() -> Text(stringResource(R.string.empty_folder))
         else -> key(current) {
@@ -248,6 +264,22 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   if (picking) Destination(parent.path, { picking = false }) {
     parent = File(it)
     picking = false
+  }
+  challenge?.let { wrong ->
+    ZipDialog(
+      name = file.name,
+      wrong = wrong,
+      dismiss = {
+        challenge = null
+        retry = null
+        if (index == null) onBack()
+      },
+    ) { key ->
+      challenge = null
+      password = key
+      if (index != null) retry?.let { extract(index, it.first, it.second, key) }
+      retry = null
+    }
   }
   val active = job
   if (active != null) AlertDialog(

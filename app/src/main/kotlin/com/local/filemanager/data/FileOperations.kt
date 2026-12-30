@@ -13,8 +13,10 @@ import java.io.IOException
 import java.io.InputStream
 import java.util.BitSet
 import java.util.UUID
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
+import net.lingala.zip4j.io.outputstream.ZipOutputStream
+import net.lingala.zip4j.model.ZipParameters
+import net.lingala.zip4j.model.enums.AesKeyStrength
+import net.lingala.zip4j.model.enums.EncryptionMethod
 
 /** Whether the clipboard holds items to copy or to move. */
 enum class ClipboardMode { Copy, Cut }
@@ -480,7 +482,12 @@ object FileOperations {
    * free " (1)" style name is picked on collision. Returns the archive path and how
    * many top-level items were added.
    */
-  fun compress(sources: List<String>, destinationDir: File, checkpoint: () -> Unit = {}): CompressOutcome {
+  fun compress(
+    sources: List<String>,
+    destinationDir: File,
+    password: CharArray? = null,
+    checkpoint: () -> Unit = {},
+  ): CompressOutcome {
     val unique = sources.distinct()
     if (!destinationDir.exists() || !destinationDir.isDirectory) {
       return CompressOutcome(failedCount = unique.size)
@@ -500,13 +507,13 @@ object FileOperations {
     if (!runCatching { target.createNewFile() }.getOrDefault(false)) return CompressOutcome(failedCount = unique.size)
     var added = 0
     try {
-      ZipOutputStream(BufferedOutputStream(FileOutputStream(target))).use { zip ->
+      ZipOutputStream(BufferedOutputStream(FileOutputStream(target)), password).use { zip ->
         val names = mutableSetOf<String>()
         for (entry in entries) {
           var name = entry.name
           var index = 1
           while (!names.add(name.lowercase())) name = numberedName(entry.name, entry.isDirectory, index++)
-          addToZip(zip, entry, name, checkpoint)
+          addToZip(zip, entry, name, password != null, checkpoint)
           added++
         }
       }
@@ -523,23 +530,32 @@ object FileOperations {
     )
   }
 
-  fun extract(archive: File, checkpoint: () -> Unit = {}): File {
-    val book = Archives.read(archive, checkpoint)
+  fun extract(archive: File, password: CharArray? = null, checkpoint: () -> Unit = {}): File {
+    val book = Archives.read(archive, password, checkpoint)
     val target = book.destination(requireNotNull(archive.parentFile))
-    Archives.extract(book, BitSet(), target, checkpoint)
+    Archives.extract(book, BitSet(), target, checkpoint, password)
     return target
   }
 
-  private fun addToZip(zip: ZipOutputStream, file: File, entryName: String, checkpoint: () -> Unit) {
+  private fun addToZip(zip: ZipOutputStream, file: File, entryName: String, encrypted: Boolean, checkpoint: () -> Unit) {
     checkpoint()
-    if (file.isDirectory) {
-      val dirName = if (entryName.endsWith("/")) entryName else "$entryName/"
-      zip.putNextEntry(ZipEntry(dirName).apply { setTime(file.lastModified()) })
+    val directory = file.isDirectory
+    val name = if (directory) "$entryName/" else entryName
+    zip.putNextEntry(ZipParameters().apply {
+      fileNameInZip = name
+      lastModifiedFileTime = file.lastModified()
+      entrySize = if (directory) 0 else file.length()
+      if (encrypted && !directory) {
+        setEncryptFiles(true)
+        encryptionMethod = EncryptionMethod.AES
+        aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
+      }
+    })
+    if (directory) {
       zip.closeEntry()
       val children = file.listFiles() ?: throw IOException()
-      for (child in children) if (!staging(child.path)) addToZip(zip, child, dirName + child.name, checkpoint)
+      for (child in children) if (!staging(child.path)) addToZip(zip, child, name + child.name, encrypted, checkpoint)
     } else {
-      zip.putNextEntry(ZipEntry(entryName).apply { setTime(file.lastModified()) })
       FileInputStream(file).use { input ->
         val buffer = ByteArray(BUFFER_SIZE)
         while (true) {

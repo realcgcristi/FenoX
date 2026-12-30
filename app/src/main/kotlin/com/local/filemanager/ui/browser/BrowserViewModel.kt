@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.local.filemanager.R
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.data.ArchiveLocked
 import com.local.filemanager.data.Batch
 import com.local.filemanager.data.NameProblem
 import com.local.filemanager.data.Rename
@@ -155,6 +156,7 @@ data class BrowserUiState(
   /** True while a copy / cut / paste / rename / delete / compress is running in the background. */
   val busy: Boolean = false,
   val archive: Int? = null,
+  val zipPasswordError: Boolean? = null,
   val renameDialog: RenameDialogState? = null,
   val deleteDialog: DeleteDialogState? = null,
   val propertiesDialog: PropertiesDialogState? = null,
@@ -569,25 +571,30 @@ class BrowserViewModel(
     archiveJob?.cancel()
   }
 
-  private fun archive(title: Int, run: suspend () -> Unit) {
-    _uiState.update { it.copy(busy = true, archive = title) }
+  fun dismissPassword() {
+    _uiState.update { it.copy(zipPasswordError = null) }
+  }
+
+  private fun archive(title: Int, password: CharArray?, run: suspend () -> Unit) {
+    _uiState.update { it.copy(busy = true, archive = title, zipPasswordError = null) }
     archiveJob = viewModelScope.launch {
       try {
         run()
       } finally {
+        password?.fill('\u0000')
         _uiState.update { it.copy(busy = false, archive = null) }
       }
     }
   }
 
-  fun compressSelected() {
+  fun compressSelected(password: CharArray? = null) {
     val state = _uiState.value
     if (state.busy) return
     val paths = state.selectedEntries.map { it.path }
     if (paths.isEmpty()) return
-    archive(R.string.compressing) {
+    archive(R.string.compressing, password) {
       val outcome = withContext(Dispatchers.IO) {
-        val result = FileOperations.compress(paths, File(currentPath)) { ensureActive() }
+        val result = FileOperations.compress(paths, File(currentPath), password) { ensureActive() }
         result.zipPath?.let { repository.notifyFilesChanged(listOf(it)) }
         result
       }
@@ -599,20 +606,23 @@ class BrowserViewModel(
     }
   }
 
-  fun extract() {
+  fun extract(password: CharArray? = null) {
     val state = _uiState.value
     if (state.busy) return
     val entry = state.selectedEntries.singleOrNull() ?: return
     if (entry.isDirectory || !entry.name.endsWith(".zip", ignoreCase = true)) return
-    archive(R.string.extracting) {
-      val folder = withContext(Dispatchers.IO) {
-        try {
-          FileOperations.extract(File(entry.path)) { ensureActive() }
-        } catch (error: CancellationException) {
-          throw error
-        } catch (_: Exception) {
-          null
+    archive(R.string.extracting, password) {
+      val folder = try {
+        withContext(Dispatchers.IO) {
+          FileOperations.extract(File(entry.path), password) { ensureActive() }
         }
+      } catch (error: CancellationException) {
+        throw error
+      } catch (locked: ArchiveLocked) {
+        _uiState.update { it.copy(zipPasswordError = locked.wrong) }
+        return@archive
+      } catch (_: Exception) {
+        null
       }
       if (folder != null) {
         clearSelection()

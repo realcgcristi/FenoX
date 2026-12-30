@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="archive_protect">Protect with password</string>
+    <string name="archive_aes">AES-256 protects file contents. Names stay visible.</string>
+    <string name="archive_confirm">Confirm password</string>
+    <string name="archive_mismatch">Passwords don’t match</string>
+    <string name="archive_wrong">Incorrect password. Try again.</string>
+</resources>

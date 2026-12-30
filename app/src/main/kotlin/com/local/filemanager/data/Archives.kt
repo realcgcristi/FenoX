@@ -9,7 +9,8 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.zip.CRC32
 import java.util.zip.GZIPInputStream
-import java.util.zip.ZipFile
+import net.lingala.zip4j.ZipFile
+import net.lingala.zip4j.exception.ZipException
 import org.apache.commons.compress.archivers.sevenz.SevenZFile
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
 import org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream
@@ -41,6 +42,7 @@ internal class ArchiveIndex(
 internal class ArchiveSpace : IOException()
 internal class ArchiveChanged : IOException()
 internal class ArchiveConflict : IOException()
+internal class ArchiveLocked(val wrong: Boolean) : IOException()
 
 internal object Archives {
   private val extensions = listOf(
@@ -55,7 +57,7 @@ internal object Archives {
 
   fun suffix(name: String): String = extensions.firstOrNull { name.endsWith(it, true) }.orEmpty()
 
-  fun read(file: File, checkpoint: () -> Unit): ArchiveIndex {
+  fun read(file: File, password: CharArray? = null, checkpoint: () -> Unit): ArchiveIndex {
     checkpoint()
     val modified = file.lastModified()
     val size = file.length()
@@ -78,10 +80,10 @@ internal object Archives {
       return child
     }
 
-    walk(file, checkpoint, { path, folder, bytes ->
+    walk(file, password, checkpoint, { path, folder, bytes ->
       add(path, folder, bytes)
       false
-    })
+    }, verify = true)
     val order = compareByDescending<ArchiveItem> { it.folder }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
     // contiguous ranges let the picker select nested folders without copying every path
     fun index(item: ArchiveItem) {
@@ -104,6 +106,7 @@ internal object Archives {
     selected: BitSet,
     target: File,
     checkpoint: () -> Unit,
+    password: CharArray? = null,
     progress: (String, Long, Long) -> Unit = { _, _, _ -> },
   ) {
     fun unchanged() {
@@ -137,7 +140,7 @@ internal object Archives {
         }
         check(folder.isDirectory && folder.canonicalFile.startsWith(root))
       }
-      walk(book.file, checkpoint, { path, folder, bytes ->
+      walk(book.file, password, checkpoint, { path, folder, bytes ->
         val item = book.items[path] ?: throw ArchiveChanged()
         if (folder != item.folder || !folder && bytes != item.size) throw ArchiveChanged()
         val wanted = remaining.remove(path) != null
@@ -188,8 +191,10 @@ internal object Archives {
 
   private fun walk(
     file: File,
+    password: CharArray?,
     checkpoint: () -> Unit,
     include: (String, Boolean, Long) -> Boolean,
+    verify: Boolean = false,
     consume: (String, Long, Long, (ByteArray) -> Int) -> Unit = { _, _, _, _ -> },
   ) {
     var count = 0
@@ -204,12 +209,25 @@ internal object Archives {
       return path.takeIf { include(it, folder, if (folder) 0 else bytes) }
     }
     when (val type = suffix(file.name)) {
-      ".zip", ".jar" -> ZipFile(file).use { zip ->
-        require(zip.size() <= 50_000)
-        for (item in zip.entries()) {
-          val path = entry(item.name, item.isDirectory, item.size) ?: continue
-          zip.getInputStream(item).use { consume(path, item.size, item.crc, it::read) }
+      ".zip", ".jar" -> try {
+        ZipFile(file, password).use { zip ->
+          val headers = zip.fileHeaders
+          require(headers.size <= 50_000)
+          if (verify) headers.firstOrNull { it.isEncrypted && !it.isDirectory }?.let {
+            if (password == null) throw ArchiveLocked(false)
+            zip.getInputStream(it).close()
+          }
+          for (item in headers) {
+            val path = entry(item.fileName, item.isDirectory, item.uncompressedSize) ?: continue
+            val stream = zip.getInputStream(item)
+            consume(path, item.uncompressedSize, if (item.isEncrypted) -1 else item.crc, stream::read)
+            // zip4j retains every stream until the archive is closed
+            zip.close()
+          }
         }
+      } catch (error: ZipException) {
+        if (error.type == ZipException.Type.WRONG_PASSWORD) throw ArchiveLocked(password != null)
+        throw error
       }
       ".7z" -> SevenZFile.builder().setFile(file).setMaxMemoryLimitKiB(memory).get().use { zip ->
         while (true) {
