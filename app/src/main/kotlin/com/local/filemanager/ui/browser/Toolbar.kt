@@ -1,7 +1,6 @@
 package com.local.filemanager.ui.browser
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
@@ -12,6 +11,7 @@ import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -57,17 +57,23 @@ internal fun Toolbar(
   Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
     contentAlignment = Alignment.Center) {
     if (LocalDots.current) {
+      val create = if (Tool.Folder in tools) Tool.Folder else Tool.File
       Row(
-        Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
       ) {
         for (tool in tools) {
           val enabled = writable || tool !in listOf(Tool.Folder, Tool.File, Tool.Panes)
           IconButton(
             onClick = { perform(tool) }, enabled = enabled,
-            modifier = Modifier.size(52.dp).background(colors.inverseSurface, CircleShape),
+            modifier = Modifier.size(52.dp), shapes = IconButtonDefaults.shapes(shape = CircleShape),
+            colors = IconButtonDefaults.iconButtonColors(
+              containerColor = if (tool == create) Signal else colors.inverseSurface,
+              contentColor = if (tool == create) Color.White else colors.inverseOnSurface,
+              disabledContainerColor = colors.surfaceContainerHigh,
+            ),
           ) {
-            Icon(tool.icon, stringResource(tool.title), Modifier.size(26.dp), colors.inverseOnSurface.copy(alpha = if (enabled) 1f else .5f))
+            Icon(tool.icon, stringResource(tool.title), Modifier.size(24.dp))
           }
         }
       }

@@ -74,6 +74,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -102,9 +103,12 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -120,6 +124,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -145,6 +150,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.selected
@@ -236,6 +242,8 @@ import com.local.filemanager.ui.theme.FmError
 import com.local.filemanager.ui.theme.FmAppBar
 import com.local.filemanager.ui.theme.DotMeter
 import com.local.filemanager.ui.theme.LocalDots
+import com.local.filemanager.ui.theme.Matrix
+import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.ui.theme.FmAppBarContent
 import com.local.filemanager.ui.theme.FmBarTrack
 import com.local.filemanager.ui.theme.FmCardBg
@@ -906,6 +914,7 @@ internal fun BrowserContent(
   }
 
   val glass = LocalGlass.current
+  val dots = LocalDots.current
   val backdrop = rememberGlass()
   val keyboard = LocalSoftwareKeyboardController.current
   val deep = state.recursive && state.filtering
@@ -969,7 +978,7 @@ internal fun BrowserContent(
   }
   Scaffold(
     modifier = modifier,
-    containerColor = if (glass) MaterialTheme.colorScheme.surface else FmCardBg,
+    containerColor = if (glass || dots) MaterialTheme.colorScheme.surface else FmCardBg,
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
       BrowserBar(
@@ -977,6 +986,7 @@ internal fun BrowserContent(
         path = path,
         title = {
           when {
+            selectionMode && dots -> SelectionTitle(state.selectedPaths.size)
             selectionMode -> {
               Text(
                 text = stringResource(R.string.selected_count, state.selectedPaths.size),
@@ -1014,7 +1024,11 @@ internal fun BrowserContent(
             else -> {
               Text(
                 text = if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
-                style = if (glass) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                style = when {
+                  dots -> MaterialTheme.typography.headlineSmall
+                  glass -> MaterialTheme.typography.titleMedium
+                  else -> MaterialTheme.typography.titleLarge
+                },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
@@ -1022,20 +1036,20 @@ internal fun BrowserContent(
           }
         },
         navigationIcon = {
-          if (selectionMode) {
-            IconButton(onClick = onClearSelection, modifier = Modifier.label(R.string.rename_cancel)) {
-              CloseGlyph(tint = FmAppBarContent)
-            }
-          } else {
-            IconButton(
-              onClick = if (searchActive) ({
+          IconButton(
+            onClick = when {
+              selectionMode -> onClearSelection
+              searchActive -> ({
                 onClearSearch()
                 searchActive = false
-              }) else onBack,
-              modifier = Modifier.label(R.string.navigate_up),
-            ) {
-              BackArrowGlyph()
-            }
+              })
+              else -> onBack
+            },
+            colors = if (dots) IconButtonDefaults.iconButtonColors(containerColor = FmCardBg)
+              else IconButtonDefaults.iconButtonColors(),
+            modifier = Modifier.label(if (selectionMode) R.string.rename_cancel else R.string.navigate_up),
+          ) {
+            if (selectionMode) CloseGlyph(tint = FmAppBarContent) else BackArrowGlyph()
           }
         },
         actions = {
@@ -1428,46 +1442,55 @@ internal fun BrowserContent(
         }
         else -> Box(folders) {
           val hint = !state.isRoot && !searchActive && !clipboard.isActive
+          val inset = grid || glass || dots
           LazyVerticalGrid(
             state = list,
             columns = GridCells.Fixed(if (grid) columns else 1),
             modifier = Modifier.fillMaxSize().onSizeChanged { width = it.width }.source(backdrop)
-              .pinch(::resize).range(list, state, grid || glass, onRange).then(if (glass) {
+              .pinch(::resize).range(list, state, inset, onRange).then(if (glass) {
                 if (overlay) Modifier.ground() else Modifier
-              } else Modifier.background(FmCardBg)),
-            verticalArrangement = Arrangement.spacedBy(if (glass) (if (compact) 3.dp else 6.dp) else 0.dp),
-            horizontalArrangement = Arrangement.spacedBy(if (glass && grid) 8.dp else 0.dp),
+              } else if (dots) Modifier else Modifier.background(FmCardBg)),
+            verticalArrangement = Arrangement.spacedBy(when {
+              dots -> if (grid) 8.dp else 2.dp
+              glass -> if (compact) 3.dp else 6.dp
+              else -> 0.dp
+            }),
+            horizontalArrangement = Arrangement.spacedBy(if ((glass || dots) && grid) 8.dp else 0.dp),
             contentPadding = PaddingValues(
-              start = if (grid || glass) 12.dp else 0.dp,
-              end = if (grid || glass) 12.dp else 0.dp,
-              top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else 10.dp,
+              start = if (inset) 12.dp else 0.dp,
+              end = if (inset) 12.dp else 0.dp,
+              top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else if (dots) 6.dp else 10.dp,
               bottom = if (overlay) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
             ),
           ) {
             if (hint) {
               item(span = { GridItemSpan(maxLineSpan) }) {
                 if (downloads && !selectionMode) {
-                  Arrivals(state, if (grid || glass) 4 else 16) { active, source ->
+                  Arrivals(state, if (inset) 4 else 16) { active, source ->
                     list.requestScrollToItem(0)
                     onArrivals(active, source)
                   }
                 } else Text(
                   stringResource(if (selectionMode) R.string.range_hint else R.string.selection_hint),
-                  Modifier.padding(start = if (grid || glass) 8.dp else 20.dp, end = 12.dp, bottom = 8.dp),
+                  Modifier.padding(start = if (inset) 8.dp else 20.dp, end = 12.dp, bottom = 8.dp),
                   color = FmTextSecondary,
                   style = MaterialTheme.typography.bodySmall,
                 )
               }
             }
             itemsIndexed(state.entries, key = { _, entry -> entry.path }) { index, entry ->
-              val section = if (state.added && !grid && !deep && !entry.isDirectory) {
-                val day = entry.received?.let(::formatDate)
+              val grouped = state.added && !grid && !deep
+              val day = if (grouped) entry.received?.let(::formatDate) else null
+              val section = if (grouped && !entry.isDirectory) {
                 val previous = state.entries.getOrNull(index - 1)?.received?.let(::formatDate)
                 if (index == 0 || day != previous) day ?: stringResource(R.string.properties_modified) else null
               } else null
               val ancestor = if (selectionMode) state.included(entry.path) else null
               FileRow(
                 section = section,
+                first = index == 0 || section != null,
+                last = index == state.entries.lastIndex ||
+                  (dots && grouped && day != state.entries.getOrNull(index + 1)?.received?.let(::formatDate)),
                 marked = marked == entry.path,
                 added = state.added && !deep,
                 tags = tags,
@@ -1650,6 +1673,32 @@ private fun BrowserBar(
 }
 
 @Composable
+private fun SelectionTitle(count: Int) {
+  val label = stringResource(R.string.selected_count, count)
+  val number = count.toString()
+  val first = label.startsWith("$number ")
+  if (!first && !label.endsWith(" $number")) {
+    Text(label, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    return
+  }
+  Row(
+    Modifier.clearAndSetSemantics { contentDescription = label },
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    if (first) Matrix(number, 19.sp, number)
+    Text(
+      if (first) label.removePrefix("$number ") else label.removeSuffix(" $number"),
+      Modifier.weight(1f, fill = false),
+      style = MaterialTheme.typography.titleLarge,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
+    )
+    if (!first) Matrix(number, 19.sp, number)
+  }
+}
+
+@Composable
 private fun SelectionActionBar(
   clear: () -> Unit,
   onReview: () -> Unit,
@@ -1674,20 +1723,11 @@ private fun SelectionActionBar(
   val single = selectedEntries.singleOrNull()
   var expanded by remember { mutableStateOf(false) }
   val canShare = selectedEntries.none { it.isDirectory }
-  val glass = LocalGlass.current
   Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
-    HorizontalFloatingToolbar(
-      expanded = true,
-      modifier = Modifier.glass(backdrop),
-      contentPadding = PaddingValues(horizontal = 8.dp),
-      colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
-        toolbarContainerColor = if (glass) Color.Transparent else MaterialTheme.colorScheme.inverseSurface,
-        toolbarContentColor = if (glass) FmTextPrimary else MaterialTheme.colorScheme.inverseOnSurface,
-      ),
-    ) {
+    SelectionDock(backdrop) {
       SelectionAction(stringResource(R.string.action_copy), enabled, onCopy) { CopyGlyph() }
       SelectionAction(stringResource(R.string.action_cut), enabled, onCut) { CutGlyph() }
-      SelectionAction(stringResource(R.string.action_delete), enabled, onDelete) { DeleteGlyph() }
+      SelectionAction(stringResource(R.string.action_delete), enabled, onDelete, destructive = true) { DeleteGlyph() }
       Box {
         SelectionAction(stringResource(R.string.action_more), enabled, { expanded = true }) { MoreGlyph() }
         if (expanded) BrowserSheet(
@@ -1782,12 +1822,51 @@ private fun SelectionActionBar(
 }
 
 @Composable
+private fun SelectionDock(backdrop: LayerBackdrop?, actions: @Composable RowScope.() -> Unit) {
+  if (LocalDots.current) {
+    Row(
+      Modifier.horizontalScroll(rememberScrollState()),
+      horizontalArrangement = Arrangement.spacedBy(4.dp),
+      content = actions,
+    )
+    return
+  }
+  val glass = LocalGlass.current
+  HorizontalFloatingToolbar(
+    expanded = true,
+    modifier = Modifier.glass(backdrop),
+    contentPadding = PaddingValues(horizontal = 8.dp),
+    colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
+      toolbarContainerColor = if (glass) Color.Transparent else MaterialTheme.colorScheme.inverseSurface,
+      toolbarContentColor = if (glass) FmTextPrimary else MaterialTheme.colorScheme.inverseOnSurface,
+    ),
+  ) { actions() }
+}
+
+@Composable
 private fun SelectionAction(
   label: String,
   enabled: Boolean,
   onClick: () -> Unit,
+  destructive: Boolean = false,
   icon: @Composable () -> Unit,
 ) {
+  if (LocalDots.current) {
+    val ink = if (!enabled) FmTextSecondary else if (destructive) Signal else FmTextPrimary
+    Column(
+      Modifier.widthIn(min = 68.dp).clip(RoundedCornerShape(24.dp))
+        .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+      Box(Modifier.size(48.dp).background(FmCardBg, CircleShape), contentAlignment = Alignment.Center) {
+        CompositionLocalProvider(LocalContentColor provides ink, content = icon)
+      }
+      Text(label, Modifier.padding(horizontal = 4.dp), color = if (enabled) FmTextPrimary else FmTextSecondary,
+        style = MaterialTheme.typography.labelSmall, maxLines = 1)
+    }
+    return
+  }
   Column(
     modifier = Modifier.widthIn(min = 60.dp).height(60.dp)
       .then(if (LocalGlass.current) Modifier.padding(3.dp).crystal() else Modifier.clip(RoundedCornerShape(20.dp)))
@@ -2104,9 +2183,12 @@ private fun BreadcrumbBar(
   onToggleGrid: () -> Unit,
 ) {
   val scroll = rememberScrollState()
+  val dots = LocalDots.current
   LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
   Row(
-    modifier = Modifier.fillMaxWidth().background(if (LocalGlass.current) Color.Transparent else FmAppBar)
+    modifier = if (dots) Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
+      .background(FmCardBg, CircleShape)
+    else Modifier.fillMaxWidth().background(if (LocalGlass.current) Color.Transparent else FmAppBar)
       .padding(start = 8.dp, end = 8.dp, bottom = 12.dp, top = 4.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
@@ -2157,35 +2239,38 @@ private fun BreadcrumbBar(
           }
           return@forEachIndexed
         }
-        if (index != 0 || !LocalGlass.current) ChevronRightGlyph(tint = FmTextSecondary)
+        if (index != 0 || (!LocalGlass.current && !dots)) ChevronRightGlyph(tint = FmTextSecondary)
         Surface(
-          modifier = Modifier.padding(horizontal = 4.dp),
+          modifier = Modifier.padding(horizontal = if (dots) 0.dp else 4.dp),
           enabled = !current,
           onClick = { onSegmentClick(segment.path) },
           shape = RoundedCornerShape(24.dp),
-          color = when {
-            current && LocalDots.current -> FmTextPrimary
-            current && !LocalGlass.current -> MaterialTheme.colorScheme.secondaryContainer
-            else -> Color.Transparent
-          },
-          contentColor = if (current && LocalDots.current) FmAppBar else FmTextPrimary,
+          color = if (current && !dots && !LocalGlass.current) MaterialTheme.colorScheme.secondaryContainer
+            else Color.Transparent,
+          contentColor = if (!current && dots) FmTextSecondary else FmTextPrimary,
         ) {
           Text(
             segment.name,
-            if (current && LocalDots.current) Modifier.drawWithContent {
+            if (current && dots) Modifier.drawWithContent {
               drawContent()
-              val x = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Ltr) 13.dp.toPx() else size.width - 13.dp.toPx()
-              drawCircle(com.local.filemanager.ui.theme.Signal, 3.5.dp.toPx(), androidx.compose.ui.geometry.Offset(x, size.height / 2))
-            }.padding(start = 24.dp, end = 14.dp, top = 14.dp, bottom = 14.dp)
-            else Modifier.padding(horizontal = if (LocalGlass.current) 8.dp else 12.dp, vertical = 14.dp),
+              val x = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Ltr) 9.dp.toPx() else size.width - 9.dp.toPx()
+              drawCircle(Signal, 3.5.dp.toPx(), androidx.compose.ui.geometry.Offset(x, size.height / 2))
+            }.padding(start = 18.dp, end = 10.dp, top = 12.dp, bottom = 12.dp)
+            else Modifier.padding(horizontal = if (dots) 6.dp else if (LocalGlass.current) 8.dp else 12.dp, vertical = 14.dp),
             style = MaterialTheme.typography.labelLarge,
-            fontWeight = if (current && LocalGlass.current) FontWeight.Bold else null,
+            fontWeight = if (current && (LocalGlass.current || dots)) FontWeight.Bold else null,
           )
         }
       }
     }
-    IconButton(onClick = onToggleGrid, modifier = Modifier.glass(backdrop).label(if (grid) R.string.list_view else R.string.grid_view)) {
-      Icon(if (grid) Icons.AutoMirrored.Rounded.List else Icons.Rounded.GridView, null, tint = FmAppBarContent)
+    IconButton(
+      onClick = onToggleGrid,
+      modifier = Modifier.glass(backdrop).label(if (grid) R.string.list_view else R.string.grid_view),
+      colors = if (dots && grid) IconButtonDefaults.iconButtonColors(containerColor = FmTextPrimary)
+        else IconButtonDefaults.iconButtonColors(),
+    ) {
+      Icon(if (grid) Icons.AutoMirrored.Rounded.List else Icons.Rounded.GridView, null,
+        tint = if (dots && grid) FmAppBar else FmAppBarContent)
     }
   }
 }
@@ -2228,6 +2313,14 @@ private fun Arrivals(state: BrowserUiState, inset: Int, change: (Boolean, String
     FilterChip(
       selected = state.added, onClick = { change(!state.added, null) }, enabled = !state.busy,
       modifier = Modifier.crystal(selected = state.added),
+      shape = if (LocalDots.current) CircleShape else FilterChipDefaults.shape,
+      colors = if (LocalDots.current) FilterChipDefaults.filterChipColors(
+        containerColor = FmCardBg,
+        selectedContainerColor = FmTextPrimary,
+        selectedLabelColor = FmAppBar,
+        selectedLeadingIconColor = FmAppBar,
+      ) else FilterChipDefaults.filterChipColors(),
+      border = if (LocalDots.current) null else FilterChipDefaults.filterChipBorder(!state.busy, state.added),
       label = { Text(stringResource(R.string.just_added), maxLines = 1, overflow = TextOverflow.Ellipsis) },
       leadingIcon = if (state.added) ({ CheckGlyph() }) else null,
     )
@@ -2235,6 +2328,7 @@ private fun Arrivals(state: BrowserUiState, inset: Int, change: (Boolean, String
       FilterChip(
         selected = state.source != null, onClick = { expanded = true }, enabled = !state.busy,
         modifier = Modifier.crystal(selected = state.source != null),
+        shape = if (LocalDots.current) CircleShape else FilterChipDefaults.shape,
         label = { Text(state.source ?: stringResource(R.string.all_apps), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
       )
@@ -2252,6 +2346,8 @@ private fun Arrivals(state: BrowserUiState, inset: Int, change: (Boolean, String
 @Composable
 private fun FileRow(
   section: String?,
+  first: Boolean,
+  last: Boolean,
   added: Boolean,
   marked: Boolean,
   tags: List<Tag>,
@@ -2271,19 +2367,28 @@ private fun FileRow(
   onQuickLook: (Rect?) -> Unit,
 ) {
   val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
-  val highlight = if (LocalDots.current) MaterialTheme.colorScheme.surfaceContainerHighest
+  val dots = LocalDots.current
+  val highlight = if (dots) MaterialTheme.colorScheme.surfaceContainerHighest
     else MaterialTheme.colorScheme.secondaryContainer
   val glass = LocalGlass.current
   val scale by animateFloatAsState(
     if (selected) 0.88f else 1f,
     animationSpec = spring(dampingRatio = 0.62f, stiffness = 520f),
   )
-  val shape = RoundedCornerShape(if (grid) 24.dp else 22.dp)
+  val shape = if (dots && !grid) {
+    val top = if (first) 24.dp else 5.dp
+    val bottom = if (last) 24.dp else 5.dp
+    RoundedCornerShape(top, top, bottom, bottom)
+  } else RoundedCornerShape(if (grid) 24.dp else 22.dp)
   val surface = if (glass) {
     val ring = if (selected || marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier
     Modifier.crystal(shape).then(ring)
   } else {
-    val tile = if (grid) Modifier.padding(4.dp).clip(RoundedCornerShape(20.dp)) else Modifier
+    val tile = when {
+      dots -> Modifier.clip(shape)
+      grid -> Modifier.padding(4.dp).clip(RoundedCornerShape(20.dp))
+      else -> Modifier
+    }
     val fill by animateColorAsState(if (selected || marked) highlight else FmCardBg)
     tile.background(fill).then(if (marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier)
   }
@@ -2350,10 +2455,17 @@ private fun FileRow(
       if (selected) 1.12f else 0.9f,
       animationSpec = spring(dampingRatio = 0.52f, stiffness = 530f),
     )
-    SelectionCheckGlyph(selected, modifier.graphicsLayer {
+    val scaled = modifier.graphicsLayer {
       scaleX = size
       scaleY = size
-    })
+    }
+    when {
+      !dots -> SelectionCheckGlyph(selected, scaled)
+      !selected -> Box(scaled.border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape))
+      else -> Box(scaled.background(Signal, CircleShape), contentAlignment = Alignment.Center) {
+        CheckGlyph(Modifier.size(16.dp), Color.White)
+      }
+    }
   }
 
   @Composable
@@ -2378,7 +2490,7 @@ private fun FileRow(
   }
 
   if (grid) {
-    Column(target.padding(if (glass) 7.dp else 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(target.padding(if (glass || dots) 7.dp else 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
       Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
         visual()
         if (selectionMode) {
@@ -2395,7 +2507,12 @@ private fun FileRow(
         style = MaterialTheme.typography.titleSmall, color = FmTextSecondary,
       )
       Row(
-        target.padding(horizontal = if (glass) 12.dp else 16.dp, vertical = if (compact) 6.dp else if (glass) 9.dp else 12.dp),
+        target.padding(horizontal = if (glass || dots) 12.dp else 16.dp, vertical = when {
+          compact -> 6.dp
+          dots -> 11.dp
+          glass -> 9.dp
+          else -> 12.dp
+        }),
         verticalAlignment = Alignment.CenterVertically,
       ) {
         visual()
@@ -2408,7 +2525,7 @@ private fun FileRow(
           Text(formatDate(date), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
         }
       }
-      if (!glass) HorizontalDivider(Modifier.padding(start = if (compact) 62.dp else 68.dp), color = FmDivider)
+      if (!glass && !dots) HorizontalDivider(Modifier.padding(start = if (compact) 62.dp else 68.dp), color = FmDivider)
     }
   }
 }
