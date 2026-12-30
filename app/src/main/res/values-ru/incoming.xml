@@ -1,0 +1,7 @@
+<resources>
+    <string name="save_to_fenox">Сохранить в FenoX</string>
+    <string name="received">Сохранено %1$d из %2$d</string>
+    <string name="share_note">Файлы с совпадающими именами получат номер.</string>
+    <string name="share_error">Не удалось открыть файлы. Попробуйте поделиться ещё раз.</string>
+    <string name="share_text">Общий текст.txt</string>
+</resources>

@@ -13,6 +13,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -25,7 +26,15 @@ import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.ui.theme.FileManagerTheme
 import java.util.Locale
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FenoXActivity() {
+  @Composable
+  override fun Content(settings: SettingsStore) = MainNavigation(settingsStore = settings)
+}
+
+abstract class FenoXActivity : ComponentActivity() {
+  @Composable
+  protected abstract fun Content(settings: SettingsStore)
+
   /** Language this activity instance was attached with; a new choice recreates the activity. */
   private var attachedLanguage = AppLanguage.System
 
@@ -66,7 +75,7 @@ class MainActivity : ComponentActivity() {
       val opaque by settings.opaque.collectAsStateWithLifecycle()
       FileManagerTheme(darkTheme = darkTheme, glass = glass, opaque = opaque) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-          MainNavigation(settingsStore = settings)
+          Content(settings)
         }
       }
     }

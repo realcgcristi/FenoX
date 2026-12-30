@@ -6,9 +6,11 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
 import android.os.PowerManager
@@ -30,6 +32,7 @@ import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.localizedContext
+import com.local.filemanager.ui.browser.available
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
@@ -58,19 +61,23 @@ internal data class Progress(
   val fraction get() = if (total > 0) (copied.toFloat() / total).coerceIn(0f, 1f) else 0f
 }
 
+internal data class Attachment(val name: String, val uri: Uri?, val bytes: Long?, val text: String? = null)
+
 internal class Transfer(
   val id: Int,
   val clipboard: FileClipboardState,
   val destination: File,
   context: Context,
   recovery: Interrupted?,
+  val incoming: List<Attachment>? = null,
 ) {
   val cut = clipboard.mode == ClipboardMode.Cut
-  private val journal = if (cut) null else Journal(context, id)
+  private val resolver = context.contentResolver
+  private val journal = if (cut || incoming != null) null else Journal(context, id)
 
   private val originals = CoroutineScope(Dispatchers.IO).async {
     val target = recovery?.id ?: stamp(destination.path, true)
-    val sources = recovery?.paths ?: clipboard.paths.associateWith {
+    val sources = if (incoming != null) emptyMap() else recovery?.paths ?: clipboard.paths.associateWith {
       ensureActive()
       stamp(it)
     }
@@ -106,7 +113,12 @@ internal class Transfer(
       return state.value.stopping
     }
 
-    val total = if (cut) 0L else FileOperations.bytes(clipboard.paths, ::cancelled)
+    val total = when {
+      cut -> 0L
+      incoming == null -> FileOperations.bytes(clipboard.paths, ::cancelled)
+      incoming.any { it.bytes == null } -> 0L
+      else -> incoming.sumOf { it.bytes ?: 0L }
+    }
     var copied = 0L
     var index = 0
     var last = 0L
@@ -125,6 +137,27 @@ internal class Transfer(
         started = now
       }
       state.update { it.copy(index = index, file = name, copied = copied, total = total, speed = rate) }
+    }
+    if (incoming != null) {
+      return FileOperations.receive(
+        clipboard.paths, destination,
+        valid = {
+          target != null && stamp(destination.path, true) == target &&
+            destination.available(android.os.Environment.getExternalStorageDirectory())
+        },
+        cancelled = ::cancelled,
+        report = { position, count ->
+          index = position
+          copied += count
+          report(File(clipboard.paths[index]))
+        },
+        open = { position ->
+          val item = incoming[position]
+          if (item.uri != null) checkNotNull(resolver.openInputStream(item.uri))
+          else checkNotNull(item.text).byteInputStream()
+        },
+        length = { incoming[it].bytes },
+      )
     }
     return FileOperations.paste(
       clipboard.paths, destination, cut,
@@ -159,12 +192,21 @@ class TransferService : Service() {
 
     internal fun enqueue(
       context: Context, clipboard: FileClipboardState, destination: File, recovery: Interrupted? = null,
+      incoming: List<Attachment>? = null,
     ): Boolean {
       if (!clipboard.isActive) return false
       val current = pending.value
-      if (current.isEmpty()) {
+      if (current.isEmpty() || incoming != null) {
         try {
-          ContextCompat.startForegroundService(context, Intent(context, TransferService::class.java))
+          val start = Intent(context, TransferService::class.java)
+          val uris = incoming.orEmpty().mapNotNull { it.uri }
+          if (uris.isNotEmpty()) {
+            start.clipData = ClipData.newRawUri(null, uris.first()).apply {
+              uris.drop(1).forEach { addItem(ClipData.Item(it)) }
+            }
+            start.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+          }
+          ContextCompat.startForegroundService(context, start)
         } catch (_: RuntimeException) {
           return false
         }
@@ -176,7 +218,7 @@ class TransferService : Service() {
         }
         if (duplicate) return false
       }
-      pending.value = current + Transfer(++next, clipboard, destination, context.applicationContext, recovery)
+      pending.value = current + Transfer(++next, clipboard, destination, context.applicationContext, recovery, incoming)
       return true
     }
 
@@ -282,9 +324,14 @@ class TransferService : Service() {
           updates.cancel()
           release()
         }
-        val retry = FileClipboard.finish(transfer.clipboard, result)
-        if (result.cut) FileClipboard.prune(result.completedSources)
-        results.trySend(result to retry)
+        if (transfer.incoming == null) {
+          val retry = FileClipboard.finish(transfer.clipboard, result)
+          if (result.cut) FileClipboard.prune(result.completedSources)
+          results.trySend(result to retry)
+        } else {
+          val message = getString(R.string.received, result.pastedCount, transfer.clipboard.count)
+          android.widget.Toast.makeText(this@TransferService, message, android.widget.Toast.LENGTH_LONG).show()
+        }
         pending.value -= transfer
         changes.value++
       }

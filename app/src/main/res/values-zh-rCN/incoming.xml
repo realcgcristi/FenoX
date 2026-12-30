@@ -1,0 +1,7 @@
+<resources>
+    <string name="save_to_fenox">保存到 FenoX</string>
+    <string name="received">已保存 %1$d 项，共 %2$d 项</string>
+    <string name="share_note">同名文件将自动编号。</string>
+    <string name="share_error">无法打开分享的项目，请重新分享。</string>
+    <string name="share_text">分享的文本.txt</string>
+</resources>

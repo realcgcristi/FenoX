@@ -10,6 +10,7 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
+import java.io.InputStream
 import java.util.BitSet
 import java.util.UUID
 import java.util.zip.ZipEntry
@@ -297,6 +298,57 @@ object FileOperations {
       failed = failed,
       cut = cut,
     )
+  }
+
+  internal fun receive(
+    names: List<String>,
+    folder: File,
+    valid: () -> Boolean,
+    cancelled: () -> Boolean,
+    report: (Int, Int) -> Unit,
+    open: (Int) -> InputStream,
+    length: (Int) -> Long?,
+  ): PasteResult {
+    val saved = mutableListOf<String>()
+    val targets = mutableListOf<String>()
+    val failed = mutableListOf<PasteFailure>()
+    val buffer = ByteArray(BUFFER_SIZE)
+    for ((index, name) in names.withIndex()) {
+      if (cancelled()) break
+      val stage = File(folder, ".fenox-${UUID.randomUUID()}.part")
+      var owned = false
+      try {
+        require(valid() && isValidName(name) && !Trash.reserved(File(folder, name).path))
+        report(index, 0)
+        partial = stage.path
+        open(index).use { input ->
+          check(stage.createNewFile())
+          owned = true
+          stage.outputStream().use { output ->
+            while (!cancelled()) {
+              val count = input.read(buffer)
+              if (count < 0) break
+              output.write(buffer, 0, count)
+              report(index, count)
+            }
+          }
+        }
+        if (cancelled()) break
+        length(index)?.let { check(it == stage.length()) }
+        check(valid())
+        val target = uniqueDestination(folder, name, false)
+        check(!target.exists() && stage.renameTo(target))
+        owned = false
+        saved += name
+        targets += target.path
+      } catch (_: Exception) {
+        failed += PasteFailure(name, PasteIssue.Failed)
+      } finally {
+        if (owned) stage.delete()
+        partial = null
+      }
+    }
+    return PasteResult(saved, targets, failed = failed, stopped = cancelled())
   }
 
   /** Renames [source] inside its own folder. Trimmed input is used. */
