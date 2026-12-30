@@ -5,4 +5,6 @@
     <string name="transfer_move_to">Move to…</string>
     <string name="destination_recent">Recent destinations</string>
     <string name="search_everywhere">Search all storage</string>
+    <string name="recent_remove">Remove from history</string>
+    <string name="recent_removed">Removed from history</string>
 </resources>

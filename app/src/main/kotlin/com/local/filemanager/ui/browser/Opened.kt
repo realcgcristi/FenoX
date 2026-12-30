@@ -7,10 +7,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -18,8 +22,10 @@ import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.icons.*
+import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.crystal
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -33,6 +39,25 @@ internal fun Opened(
   dismiss: () -> Unit,
 ) {
   val root = Environment.getExternalStorageDirectory()
+  val resources = LocalResources.current
+  val snackbar = remember { SnackbarHostState() }
+  val scope = rememberCoroutineScope()
+  val removed = remember { mutableStateListOf<String>() }
+  fun forget(path: String, name: String) {
+    val restore = settings.forget(path)
+    removed.add(path)
+    scope.launch {
+      snackbar.currentSnackbarData?.dismiss()
+      val result = snackbar.showSnackbar(
+        resources.getString(R.string.recent_removed) + " · " + name,
+        resources.getString(R.string.editor_undo), duration = SnackbarDuration.Long,
+      )
+      if (result == SnackbarResult.ActionPerformed) {
+        restore()
+        removed.remove(path)
+      }
+    }
+  }
   val entries by produceState<List<FileEntry>?>(null) {
     value = withContext(Dispatchers.IO) {
       settings.opened.mapNotNull { path ->
@@ -53,7 +78,10 @@ internal fun Opened(
         )
       }
     }
-    val files = entries?.filter { type == SearchType.Any || it.isDirectory == (type == SearchType.Folders) }
+    SnackbarHost(snackbar)
+    val files = entries?.filter {
+      it.path !in removed && (type == SearchType.Any || it.isDirectory == (type == SearchType.Folders))
+    }
     when {
       files == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
       files.isEmpty() && type != SearchType.Any -> Detail(stringResource(R.string.search_no_match))
@@ -62,10 +90,15 @@ internal fun Opened(
         items(files, key = { it.path }) { item ->
           SheetAction(
             text = {
-              Column {
-                Text(if (item.path == root.path) stringResource(R.string.internal_storage) else item.name,
-                  maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-                if (item.path != root.path) Detail(File(item.path).parent.orEmpty())
+              val name = if (item.path == root.path) stringResource(R.string.internal_storage) else item.name
+              Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                  Text(name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                  if (item.path != root.path) Detail(File(item.path).parent.orEmpty())
+                }
+                IconButton(onClick = { forget(item.path, name) }) {
+                  Icon(Icons.Rounded.Close, stringResource(R.string.recent_remove) + " " + name)
+                }
               }
             },
             leadingIcon = {

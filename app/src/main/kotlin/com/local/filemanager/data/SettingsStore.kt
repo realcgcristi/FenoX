@@ -230,18 +230,30 @@ class SettingsStore private constructor(context: Context) {
     set(value) { prefs.edit().putString("tabs", value).apply() }
 
   var opened = readList("recent_opened")
-    private set
+    private set(value) {
+      field = value
+      prefs.edit().putString("recent_opened", if (value.isEmpty()) null else JSONArray(value).toString()).apply()
+    }
 
   fun visit(path: String) {
     if (path.startsWith('/') && !path.contains("/.") && path != opened.firstOrNull()) {
       opened = (listOf(path) + (opened - path)).take(40)
-      prefs.edit().putString("recent_opened", JSONArray(opened).toString()).apply()
+    }
+  }
+
+  internal fun forget(path: String): () -> Unit {
+    val index = opened.indexOf(path)
+    if (index < 0) return {}
+    opened = opened - path
+    return {
+      if (path !in opened) {
+        opened = opened.toMutableList().apply { add(index.coerceAtMost(size), path) }.take(40)
+      }
     }
   }
 
   fun clearOpened() {
     opened = emptyList()
-    prefs.edit().remove("recent_opened").apply()
   }
 
   private val _bookmarks = MutableStateFlow(readList(KEY_BOOKMARKS))
