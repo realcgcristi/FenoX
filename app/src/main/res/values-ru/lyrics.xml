@@ -1,0 +1,24 @@
+<resources>
+    <string name="lyrics">Текст песни</string>
+    <string name="lyrics_embedded">Встроено</string>
+    <string name="lyrics_file">Локальный файл</string>
+    <string name="lyrics_provider">Better Lyrics</string>
+    <string name="lyrics_words">По словам</string>
+    <string name="lyrics_lines">По строкам</string>
+    <string name="lyrics_plain">Обычный текст</string>
+    <string name="lyrics_empty">В треке и папке нет текста песни</string>
+    <string name="lyrics_missing_tags">Для поиска нужны теги названия и исполнителя.</string>
+    <string name="lyrics_no_match">Подходящий текст не найден</string>
+    <string name="lyrics_failed">Не удалось загрузить текст из Better Lyrics</string>
+    <string name="lyrics_consent">Когда вы открываете текст песни и его нет на устройстве, FenoX отправляет название, исполнителя, альбом и длительность в Better Lyrics.</string>
+    <string name="lyrics_enable">Включить Better Lyrics</string>
+    <string name="lyrics_auto">Автопоиск текста</string>
+    <string name="lyrics_options">Настройки текста</string>
+    <string name="lyrics_delay">Задержка текста</string>
+    <string name="lyrics_seek">Начать с этой строки</string>
+    <string name="lyrics_follow">Следить за воспроизведением</string>
+    <string name="lyrics_earlier">Показать на 100 мс раньше</string>
+    <string name="lyrics_later">Показать на 100 мс позже</string>
+    <string name="lyrics_reset">Сбросить задержку</string>
+    <string name="lyrics_millis">%1$d мс</string>
+</resources>

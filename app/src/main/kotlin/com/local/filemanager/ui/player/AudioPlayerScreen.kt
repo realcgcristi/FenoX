@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Forward10
+import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -46,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -107,6 +109,11 @@ internal fun AudioPlayerContent(
   modifier: Modifier = Modifier,
 ) {
   val glass = LocalGlass.current
+  var lyrics by rememberSaveable { mutableStateOf(false) }
+  if (lyrics && state.hasTrack) {
+    LyricsScreen(state, onTogglePlay, onPrevious, onNext, onSeek, { lyrics = false }, modifier)
+    return
+  }
   Scaffold(
     modifier = modifier,
     topBar = {
@@ -120,7 +127,14 @@ internal fun AudioPlayerContent(
         navigationIcon = {
           IconButton(onClick = onBack, modifier = Modifier.crystal().label(R.string.player_back)) { BackArrowGlyph() }
         },
-        actions = { Box(Modifier.crystal()) { Queue(state) } },
+        actions = {
+          Row(Modifier.crystal()) {
+            IconButton(onClick = { lyrics = true }, enabled = state.hasTrack) {
+              Icon(Icons.Rounded.Lyrics, stringResource(R.string.lyrics))
+            }
+            Queue(state)
+          }
+        },
       )
     },
   ) { padding ->

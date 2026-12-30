@@ -1,0 +1,24 @@
+<resources>
+    <string name="lyrics">歌词</string>
+    <string name="lyrics_embedded">内嵌歌词</string>
+    <string name="lyrics_file">本地文件</string>
+    <string name="lyrics_provider">Better Lyrics</string>
+    <string name="lyrics_words">逐字同步</string>
+    <string name="lyrics_lines">逐行同步</string>
+    <string name="lyrics_plain">纯文本</string>
+    <string name="lyrics_empty">曲目和文件夹中没有歌词</string>
+    <string name="lyrics_missing_tags">在线查找歌词需要曲名和歌手标签。</string>
+    <string name="lyrics_no_match">未找到匹配的歌词</string>
+    <string name="lyrics_failed">无法从 Better Lyrics 加载歌词</string>
+    <string name="lyrics_consent">打开歌词时，如果本地没有歌词，FenoX 会将曲名、歌手、专辑和时长发送到 Better Lyrics。</string>
+    <string name="lyrics_enable">启用 Better Lyrics</string>
+    <string name="lyrics_auto">自动查找歌词</string>
+    <string name="lyrics_options">歌词设置</string>
+    <string name="lyrics_delay">歌词延迟</string>
+    <string name="lyrics_seek">从这行播放</string>
+    <string name="lyrics_follow">跟随播放</string>
+    <string name="lyrics_earlier">提前 100 毫秒</string>
+    <string name="lyrics_later">延后 100 毫秒</string>
+    <string name="lyrics_reset">重置歌词延迟</string>
+    <string name="lyrics_millis">%1$d 毫秒</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+    <string name="lyrics">Lyrics</string>
+    <string name="lyrics_embedded">Embedded</string>
+    <string name="lyrics_file">Local file</string>
+    <string name="lyrics_provider">Better Lyrics</string>
+    <string name="lyrics_words">Word sync</string>
+    <string name="lyrics_lines">Line sync</string>
+    <string name="lyrics_plain">Plain text</string>
+    <string name="lyrics_empty">No lyrics in this track or folder</string>
+    <string name="lyrics_missing_tags">This track needs title and artist tags for online lyrics.</string>
+    <string name="lyrics_no_match">No matching lyrics found</string>
+    <string name="lyrics_failed">Could not load lyrics from Better Lyrics</string>
+    <string name="lyrics_consent">When you open Lyrics and no local lyrics are available, FenoX sends the song title, artist, album and duration to Better Lyrics.</string>
+    <string name="lyrics_enable">Enable Better Lyrics</string>
+    <string name="lyrics_auto">Automatic lyrics</string>
+    <string name="lyrics_options">Lyrics settings</string>
+    <string name="lyrics_delay">Lyrics delay</string>
+    <string name="lyrics_seek">Play from this line</string>
+    <string name="lyrics_follow">Follow playback</string>
+    <string name="lyrics_earlier">Show 100 ms earlier</string>
+    <string name="lyrics_later">Show 100 ms later</string>
+    <string name="lyrics_reset">Reset lyrics delay</string>
+    <string name="lyrics_millis">%1$d ms</string>
+</resources>

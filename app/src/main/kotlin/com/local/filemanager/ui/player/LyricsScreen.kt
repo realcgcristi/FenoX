@@ -1,0 +1,351 @@
+package com.local.filemanager.ui.player
+
+import android.net.Uri
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Lyrics
+import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import com.local.filemanager.R
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.formatDuration
+import com.local.filemanager.playback.AudioPlayback
+import com.local.filemanager.playback.AudioPlaybackState
+import com.local.filemanager.playback.LyricLine
+import com.local.filemanager.playback.betterLyrics
+import com.local.filemanager.playback.localLyrics
+import com.local.filemanager.ui.icons.BackArrowGlyph
+import com.local.filemanager.ui.icons.label
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.ground
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
+
+private data class Lyrics(
+  val source: Int,
+  val lines: List<LyricLine> = emptyList(),
+) {
+  val timed = lines.firstOrNull()?.time != null
+  val words = lines.any { it.words.size > 1 }
+}
+
+@Composable
+internal fun LyricsScreen(
+  state: AudioPlaybackState,
+  play: () -> Unit,
+  previous: () -> Unit,
+  next: () -> Unit,
+  seek: (Long) -> Unit,
+  close: () -> Unit,
+  modifier: Modifier,
+) {
+  BackHandler(onBack = close)
+  val context = LocalContext.current.applicationContext
+  val settings = remember { SettingsStore.get(context) }
+  val id = state.queue.getOrNull(state.currentIndex)?.mediaId
+  var online by remember { mutableStateOf(settings.onlineLyrics) }
+  var options by rememberSaveable { mutableStateOf(false) }
+  var offset by rememberSaveable(id) { mutableIntStateOf(0) }
+  var attempt by remember(id) { mutableIntStateOf(0) }
+  var lyrics by remember(id) { mutableStateOf(Lyrics(R.string.loading)) }
+  LaunchedEffect(id, online, attempt) {
+    if (id.isNullOrBlank()) return@LaunchedEffect
+    lyrics = Lyrics(R.string.loading)
+    lyrics = withContext(Dispatchers.IO) {
+      val uri = Uri.parse(id)
+      val local = localLyrics(context, uri)
+      when {
+        local != null -> Lyrics(if (local.first == "embedded") R.string.lyrics_embedded else R.string.lyrics_file, local.second)
+        !online -> Lyrics(R.string.lyrics_empty)
+        else -> try {
+          val found = betterLyrics(context, uri, state)
+          when {
+            found == null -> Lyrics(R.string.lyrics_missing_tags)
+            found.isEmpty() -> Lyrics(R.string.lyrics_no_match)
+            else -> Lyrics(R.string.lyrics_provider, found)
+          }
+        } catch (e: CancellationException) {
+          throw e
+        } catch (_: Exception) {
+          Lyrics(R.string.lyrics_failed)
+        }
+      }
+    }
+  }
+
+  fun enable(value: Boolean) {
+    settings.onlineLyrics = value
+    online = value
+  }
+
+  Scaffold(
+    modifier = modifier,
+    topBar = {
+      CenterAlignedTopAppBar(
+        navigationIcon = {
+          IconButton(onClick = close, modifier = Modifier.crystal().label(R.string.player_back)) { BackArrowGlyph() }
+        },
+        title = {
+          Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(state.title ?: stringResource(R.string.lyrics), maxLines = 1, overflow = TextOverflow.Ellipsis,
+              style = MaterialTheme.typography.titleMedium)
+            if (lyrics.lines.isNotEmpty()) {
+              val sync = when {
+                lyrics.words -> R.string.lyrics_words
+                lyrics.timed -> R.string.lyrics_lines
+                else -> R.string.lyrics_plain
+              }
+              Text(
+                stringResource(lyrics.source) + " · " + stringResource(sync),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+              )
+            }
+          }
+        },
+        actions = {
+          IconButton(onClick = { options = true }, modifier = Modifier.crystal()) {
+            Icon(Icons.Rounded.Tune, stringResource(R.string.lyrics_options))
+          }
+        },
+      )
+    },
+  ) { padding ->
+    Column(
+      Modifier.fillMaxSize().ground().padding(padding).padding(horizontal = 16.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+      Box(Modifier.weight(1f).widthIn(max = 660.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
+        when {
+          lyrics.source == R.string.loading -> CircularProgressIndicator()
+          lyrics.lines.isEmpty() -> {
+            Column(
+              Modifier.widthIn(max = 360.dp).verticalScroll(rememberScrollState()).padding(14.dp),
+              verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+              Icon(Icons.Rounded.Lyrics, null, Modifier.size(36.dp))
+              Text(stringResource(lyrics.source), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+              if (!online) {
+                Text(stringResource(R.string.lyrics_consent), style = MaterialTheme.typography.bodyMedium,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                FilledTonalButton(onClick = { enable(true) }) { Text(stringResource(R.string.lyrics_enable)) }
+              } else {
+                TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.folder_retry)) }
+              }
+            }
+          }
+          else -> key(id) { Lines(lyrics, state.isPlaying, state.seekable, offset, seek) }
+        }
+      }
+      Row(
+        Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(vertical = 8.dp).crystal().padding(horizontal = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        IconButton(onClick = previous, enabled = state.hasPrevious || state.seekable, modifier = Modifier.label(R.string.player_previous)) {
+          SkipPreviousGlyph(Modifier.size(24.dp), LocalContentColor.current)
+        }
+        Playback(state, play, compact = true)
+        IconButton(onClick = next, enabled = state.hasNext, modifier = Modifier.label(R.string.player_next)) {
+          SkipNextGlyph(Modifier.size(24.dp), LocalContentColor.current)
+        }
+        var scrub by remember(id) { mutableStateOf<Float?>(null) }
+        val duration = state.durationMs.coerceAtLeast(1L)
+        val fraction = scrub ?: (state.positionMs.toFloat() / duration).coerceIn(0f, 1f)
+        Slider(
+          value = fraction, onValueChange = { scrub = it }, enabled = state.seekable && state.durationMs > 0,
+          onValueChangeFinished = { scrub?.let { seek((it * duration).toLong()) }; scrub = null },
+          modifier = Modifier.weight(1f).label(R.string.player_seek),
+        )
+        Text(formatDuration((fraction * duration).toLong()), style = MaterialTheme.typography.labelMedium)
+      }
+    }
+  }
+  if (options) {
+    Options(online, ::enable, lyrics.timed, offset, { offset = it }, { options = false })
+  }
+}
+
+@Composable
+private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: Int, seek: (Long) -> Unit) {
+  val scroll = rememberLazyListState()
+  val drag by scroll.interactionSource.collectIsDraggedAsState()
+  var follow by remember { mutableStateOf(true) }
+  val lifecycle = LocalLifecycleOwner.current.lifecycle
+  var position by remember { mutableLongStateOf(AudioPlayback.position()) }
+  val lines = lyrics.lines
+  val active by remember(lines, offset) {
+    derivedStateOf {
+      val match = lines.binarySearch { (it.time ?: Long.MAX_VALUE).compareTo(position - offset) }
+      if (match >= 0) match else -match - 2
+    }
+  }
+  LaunchedEffect(lifecycle, playing, lyrics) {
+    if (lyrics.timed) lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+      while (isActive) {
+        position = AudioPlayback.position()
+        delay(if (playing && lyrics.words) 32L else 100L)
+      }
+    }
+  }
+  LaunchedEffect(drag) { if (drag && lyrics.timed) follow = false }
+  LaunchedEffect(active, follow) {
+    if (follow && lyrics.timed) scroll.animateScrollToItem(active.coerceAtLeast(0))
+  }
+  BoxWithConstraints(Modifier.fillMaxSize()) {
+    val inset = if (lyrics.timed) maxHeight * .32f else 10.dp
+    LazyColumn(
+      state = scroll, modifier = Modifier.fillMaxSize(),
+      contentPadding = PaddingValues(top = inset, bottom = if (lyrics.timed) maxHeight * .55f else 10.dp),
+      verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+      itemsIndexed(lines) { index, line ->
+        val current = index == active
+        val colors = MaterialTheme.colorScheme
+        val ink by animateColorAsState(if (current || !lyrics.timed) colors.onSurface else colors.onSurfaceVariant)
+        val shape = RoundedCornerShape(20.dp)
+        val fill by animateColorAsState(if (current && !LocalGlass.current) colors.surfaceContainer else colors.surface.copy(alpha = 0f))
+        val word by remember(line, offset, current) {
+          derivedStateOf { if (!current) -1 else line.words.indexOfLast { it.time <= position - offset } }
+        }
+        val text = if (current && line.words.size > 1) buildAnnotatedString {
+          line.words.forEachIndexed { i, part ->
+            val color = if (i <= word) colors.primary else colors.onSurfaceVariant.copy(alpha = .72f)
+            withStyle(SpanStyle(color = color)) { append(part.text) }
+          }
+        } else AnnotatedString(line.text)
+        val time = line.time
+        val action = if (time != null && seekable) Modifier.clickable(onClickLabel = stringResource(R.string.lyrics_seek)) {
+          position = (time + offset).coerceAtLeast(0)
+          seek(position)
+          follow = true
+        } else Modifier
+        Text(
+          text, style = if (lyrics.timed) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
+          color = ink, modifier = Modifier.fillMaxWidth().clip(shape).background(fill)
+            .then(if (current) Modifier.crystal(shape) else Modifier)
+            .then(action).semantics { selected = current }.padding(horizontal = 16.dp, vertical = 11.dp),
+        )
+      }
+    }
+    if (!follow) {
+      FilledTonalButton(onClick = { follow = true }, modifier = Modifier.align(Alignment.BottomCenter)) {
+        Text(stringResource(R.string.lyrics_follow))
+      }
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun Options(
+  online: Boolean, change: (Boolean) -> Unit, timed: Boolean, offset: Int, adjust: (Int) -> Unit, close: () -> Unit,
+) {
+  ModalBottomSheet(onDismissRequest = close) {
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
+      Text(stringResource(R.string.lyrics_options), style = MaterialTheme.typography.titleLarge)
+      Row(
+        Modifier.fillMaxWidth().toggleable(online, role = Role.Switch, onValueChange = change).padding(vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
+      ) {
+        Column(Modifier.weight(1f)) {
+          Text(stringResource(R.string.lyrics_auto), style = MaterialTheme.typography.titleMedium)
+          Text(stringResource(R.string.lyrics_consent), style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(online, onCheckedChange = null)
+      }
+      if (timed) {
+        Text(stringResource(R.string.lyrics_delay), style = MaterialTheme.typography.titleMedium)
+        Row(Modifier.fillMaxWidth().heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.SpaceBetween) {
+          FilledTonalIconButton(onClick = { adjust(offset - 100) }, enabled = offset > -10_000) {
+            Icon(Icons.Rounded.Remove, stringResource(R.string.lyrics_earlier))
+          }
+          TextButton(onClick = { adjust(0) }, modifier = Modifier.label(R.string.lyrics_reset)) {
+            Text(stringResource(R.string.lyrics_millis, offset))
+          }
+          FilledTonalIconButton(onClick = { adjust(offset + 100) }, enabled = offset < 10_000) {
+            Icon(Icons.Rounded.Add, stringResource(R.string.lyrics_later))
+          }
+        }
+      }
+      Spacer(Modifier.height(20.dp))
+    }
+  }
+}

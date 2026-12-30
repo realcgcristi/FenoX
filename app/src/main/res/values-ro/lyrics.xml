@@ -1,0 +1,24 @@
+<resources>
+    <string name="lyrics">Versuri</string>
+    <string name="lyrics_embedded">În fișier</string>
+    <string name="lyrics_file">Fișier local</string>
+    <string name="lyrics_provider">Better Lyrics</string>
+    <string name="lyrics_words">Pe cuvinte</string>
+    <string name="lyrics_lines">Pe versuri</string>
+    <string name="lyrics_plain">Text simplu</string>
+    <string name="lyrics_empty">Nu există versuri în piesă sau în dosar</string>
+    <string name="lyrics_missing_tags">Pentru versuri online, piesa are nevoie de titlu și artist.</string>
+    <string name="lyrics_no_match">Nu am găsit versuri pentru această piesă</string>
+    <string name="lyrics_failed">Nu am putut încărca versurile de pe Better Lyrics</string>
+    <string name="lyrics_consent">Când deschizi versurile și nu sunt disponibile local, FenoX trimite titlul, artistul, albumul și durata piesei către Better Lyrics.</string>
+    <string name="lyrics_enable">Activează Better Lyrics</string>
+    <string name="lyrics_auto">Versuri automate</string>
+    <string name="lyrics_options">Setări versuri</string>
+    <string name="lyrics_delay">Decalaj versuri</string>
+    <string name="lyrics_seek">Redă de la acest vers</string>
+    <string name="lyrics_follow">Urmărește redarea</string>
+    <string name="lyrics_earlier">Afișează cu 100 ms mai devreme</string>
+    <string name="lyrics_later">Afișează cu 100 ms mai târziu</string>
+    <string name="lyrics_reset">Resetează decalajul</string>
+    <string name="lyrics_millis">%1$d ms</string>
+</resources>

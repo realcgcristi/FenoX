@@ -201,6 +201,8 @@ object AudioPlayback {
     _state.update { it.copy(positionMs = target) }
   }
 
+  internal fun position(): Long = controller?.currentPosition?.coerceAtLeast(0) ?: state.value.positionMs
+
   fun skip(forward: Boolean) {
     val c = controller ?: return
     seekTo(c.currentPosition + if (forward) 10_000L else -10_000L)
