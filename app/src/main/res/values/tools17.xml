@@ -5,4 +5,6 @@
     <string name="checksum_expected">Expected checksum</string>
     <string name="checksum_match">Checksums match</string>
     <string name="checksum_mismatch">Checksums do not match</string>
+    <string name="hex_viewer">Hex viewer</string>
+    <string name="hex_offset">Go to offset</string>
 </resources>

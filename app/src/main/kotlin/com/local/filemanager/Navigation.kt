@@ -42,6 +42,8 @@ import androidx.compose.runtime.setValue
 import android.os.Environment
 import com.local.filemanager.ui.browser.Trail
 import com.local.filemanager.ui.browser.LocalPanel
+import com.local.filemanager.ui.browser.LocalHex
+import com.local.filemanager.ui.viewer.HexViewer
 import com.local.filemanager.ui.browser.Panel
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -183,6 +185,7 @@ private fun Destinations(settingsStore: SettingsStore) {
           if (showMiniPlayer || transfers.isNotEmpty()) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
         ),
     ) {
+      CompositionLocalProvider(LocalHex provides { backStack.add(HexFile(it)) }) {
       NavDisplay(
         backStack = backStack,
         entryDecorators = listOf(
@@ -266,6 +269,7 @@ private fun Destinations(settingsStore: SettingsStore) {
                 browse(it)
               }
             }
+            entry<HexFile> { key -> HexViewer(key.path, ::goBack) }
             entry<TextFile> { key -> Editor(key.path, ::goBack, line = key.line) }
             entry<PreviewFile> { key -> Viewer(key.path, ::goBack) }
             entry<Connections> { Providers(::goBack) }
@@ -337,6 +341,7 @@ private fun Destinations(settingsStore: SettingsStore) {
             }
           },
       )
+      }
       TransferFeedback(transfers.isNotEmpty(), Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
     }
 

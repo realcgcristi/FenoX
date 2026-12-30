@@ -18,6 +18,7 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Fingerprint
 import com.local.filemanager.ui.viewer.Checksums
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -52,11 +53,17 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal typealias Panel = @Composable (() -> Unit) -> Unit
+internal val LocalHex = staticCompositionLocalOf<(String) -> Unit> { {} }
 internal val LocalPanel = staticCompositionLocalOf<(Panel) -> Unit> { {} }
 
 @Composable
 internal fun Inspect(path: String, dismiss: () -> Unit) {
   val show = LocalPanel.current
+  val hex = LocalHex.current
+  Option(R.string.hex_viewer, Icons.Rounded.Memory) {
+    dismiss()
+    hex(path)
+  }
   Option(R.string.checksums, Icons.Rounded.Fingerprint) {
     dismiss()
     show { close -> Checksums(path, close) }
