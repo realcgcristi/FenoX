@@ -10,7 +10,9 @@ import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.Photo
 import com.local.filemanager.data.PhotoIndex
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.StorageItem
+import com.local.filemanager.data.Tags
 import com.local.filemanager.data.identical
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
@@ -133,10 +135,14 @@ class AnalysisViewModel(private val repository: FileRepository, private val file
   internal fun move(
     items: List<StorageItem>,
     keepers: Map<StorageItem, StorageItem>?,
+    suggestion: StoragePage? = null,
     verify: suspend (StorageItem, StorageItem) -> Boolean = ::identical,
   ) = change {
     val removed = ArrayList<Removed>()
     val selected = items.mapTo(HashSet()) { it.path }
+    val candidates = suggestion?.let {
+      Candidates(root, SettingsStore.get(repository.context).bookmarks.value, Tags.get(repository.context).all.value)
+    }
     try {
       for (file in items.distinctBy { it.path }) {
         currentCoroutineContext().ensureActive()
@@ -146,7 +152,10 @@ class AnalysisViewModel(private val repository: FileRepository, private val file
           if (keeper == null || keeper.path in selected || TransferService.inUse(keeper.path)) continue
           if (!verify(file, keeper) || TransferService.inUse(file.path) || TransferService.inUse(keeper.path)) continue
         }
-        val item = Trash.move(repository.context, listOf(file.path)).singleOrNull() ?: continue
+        val item = Trash.move(repository.context, listOf(file.path)) {
+          !TransferService.inUse(file.path) && file.matches() &&
+            (candidates == null || candidates.group(file) == suggestion)
+        }.singleOrNull() ?: continue
         removed.add(Removed(item, file.bytes, keeper))
       }
     } finally {

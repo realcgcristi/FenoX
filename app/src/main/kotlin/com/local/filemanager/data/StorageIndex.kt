@@ -16,6 +16,7 @@ class StorageItem internal constructor(
   stat: StructStat,
 ) {
   val folder get() = category == null
+  internal val single = stat.st_nlink == 1L
   val path get() = "$parent/$name"
   val modified = stat.st_mtime * 1000L
   var bytes = if (folder) 0L else stat.st_size.coerceAtLeast(0L)

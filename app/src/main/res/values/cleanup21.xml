@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="cleanup_title">Cleanup suggestions</string>
+    <string name="cleanup_bytes">%1$s to review</string>
+    <string name="cleanup_empty">No suggestions right now</string>
+    <string name="cleanup_protected">Tagged files and bookmarked folders are excluded.</string>
+    <string name="cleanup_downloads">Old downloads</string>
+    <string name="cleanup_shots">Screenshots</string>
+    <string name="cleanup_age">Last modified at least 30 days ago</string>
+    <string name="cleanup_installers">App installers</string>
+    <string name="cleanup_installer_hint">Removing an installer won’t uninstall the app.</string>
+    <string name="cleanup_videos">Large videos</string>
+</resources>

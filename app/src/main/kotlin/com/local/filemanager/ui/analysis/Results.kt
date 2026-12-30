@@ -39,6 +39,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -89,6 +90,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import com.local.filemanager.data.StorageAnalyzer
 import com.local.filemanager.data.StorageItem
 import com.local.filemanager.data.StorageRows
+import com.local.filemanager.data.formatDate
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.AppOptions
 import com.local.filemanager.ui.browser.BrowserUiState
@@ -142,6 +144,7 @@ private suspend fun copies(stats: AnalysisStats, progress: (Int, Int) -> Unit): 
 private suspend fun matches(
   stats: AnalysisStats,
   page: StoragePage,
+  suggestion: Suggestion?,
   sort: SortOption,
   query: Query,
   recognition: Recognition,
@@ -155,7 +158,7 @@ private suspend fun matches(
     val empty = StorageRows(emptyList())
     return Matches(empty, 0, empty, invalid = true)
   }
-  val items = stats.files.filterTo(ArrayList()) {
+  val items = if (page.reviewHint != null) ArrayList(suggestion?.files.orEmpty()) else stats.files.filterTo(ArrayList()) {
     job.ensureActive()
     when (page) {
       StoragePage.Search -> query.accepts(it, now)
@@ -233,7 +236,7 @@ private suspend fun matches(
   }
   val rows = StorageRows(items)
   val media = when (page) {
-    StoragePage.Images, StoragePage.Videos -> rows
+    StoragePage.Images, StoragePage.Videos, StoragePage.Screenshots, StoragePage.LargeVideos -> rows
     StoragePage.Large -> StorageRows(items.filter {
       it.category == AnalysisCategory.Images || it.category == AnalysisCategory.Videos
     })
@@ -254,6 +257,7 @@ internal fun Results(
   onReview: ((List<FileEntry>) -> Unit)?,
   modifier: Modifier,
   onMatch: ((String, Int, Boolean) -> Unit)?,
+  suggestions: List<Suggestion>?,
 ) {
   val context = LocalContext.current
   val compact by SettingsStore.get(context).compact.collectAsStateWithLifecycle()
@@ -292,16 +296,17 @@ internal fun Results(
     }
   }
   val stats = state.stats ?: early
-  var result by remember(stats, page, sort, query, language) { mutableStateOf<Matches?>(null) }
+  val suggestion = suggestions?.firstOrNull { it.page == page }
+  var result by remember(stats, page, sort, query, language, suggestion) { mutableStateOf<Matches?>(null) }
   var progress by remember(stats, page, sort, query, language) { mutableStateOf(0 to 0) }
-  val stopped = remember(stats, page, sort, query, language) { AtomicBoolean() }
+  val stopped = remember(stats, page, sort, query, language, suggestion) { AtomicBoolean() }
   var running by remember(stats, page, sort, query, language) { mutableStateOf(scanning && ocr) }
-  LaunchedEffect(stats, page, sort, query, language) {
+  LaunchedEffect(stats, page, sort, query, language, suggestion) {
     if (apps || stats == null || ocr && pack == null) return@LaunchedEffect
     if (search && text.isNotEmpty() && early == null) delay(if (scanning) 400L else 60L)
     result = withContext(if (scanning || duplicates) Dispatchers.IO else Dispatchers.Default) {
       if (duplicates) copies(stats) { done, total -> progress = done to total }
-      else matches(stats, page, sort, query, recognition, stopped, { result = it }) { done, total -> progress = done to total }
+      else matches(stats, page, suggestion, sort, query, recognition, stopped, { result = it }) { done, total -> progress = done to total }
     }
     running = false
   }
@@ -410,8 +415,8 @@ internal fun Results(
           style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
       }
-      if (page == StoragePage.Recent) Text(
-        stringResource(R.string.last_week), Modifier.fillMaxWidth().padding(start = 16.dp, bottom = 10.dp),
+      if (page == StoragePage.Recent || page.reviewHint != null) Text(
+        stringResource(page.reviewHint ?: R.string.last_week), Modifier.fillMaxWidth().padding(start = 16.dp, bottom = 10.dp),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
       if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
@@ -440,6 +445,7 @@ internal fun Results(
           !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.padding(24.dp))
           state.loading && (stats == null || early != null && rows.isNullOrEmpty()) -> Scanning(state)
           stats == null -> Text(stringResource(R.string.analysis_failed), Modifier.padding(24.dp))
+          page.reviewHint != null && suggestions == null -> CircularProgressIndicator()
           result?.invalid == true -> Text(stringResource(R.string.search_invalid), color = MaterialTheme.colorScheme.error)
           count == 0 && stopped.get() -> Text(stringResource(R.string.ocr_stopped))
           count == 0 -> Text(stringResource(when {
@@ -496,6 +502,7 @@ internal fun Results(
                   ResultRow(
                     entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready || early != null, compact, picking,
                     selected = entry.path in selection,
+                    cleanup = page.reviewHint != null,
                     onSelect = { toggle(item) },
                     onOptions = { options = item },
                     onPreview = { preview = item },
@@ -555,7 +562,7 @@ internal fun Results(
       pending = null
       selection = emptyMap()
       val checks = if (duplicates) items.mapNotNull { item -> keeper(item)?.let { item to it } }.toMap() else null
-      viewModel.move(items, checks)
+      viewModel.move(items, checks, page.takeIf { it.reviewHint != null })
     }
   }
 }
@@ -569,6 +576,7 @@ private fun ResultRow(
   picking: Boolean,
   hit: Hit?,
   selected: Boolean,
+  cleanup: Boolean,
   onSelect: () -> Unit,
   onOptions: () -> Unit,
   onPreview: () -> Unit,
@@ -611,6 +619,10 @@ private fun ResultRow(
     }
     Column(Modifier.weight(1f)) {
       Text(entry.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+      if (cleanup && entry.lastModified > 0) Text(
+        remember(entry.lastModified) { formatDate(entry.lastModified) },
+        style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+      )
       Text(
         parent.ifEmpty { stringResource(R.string.cat_internal_storage) },
         style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
@@ -641,7 +653,13 @@ private fun ResultRow(
     }
     Text(formatSize(entry.sizeBytes), style = MaterialTheme.typography.labelLarge, maxLines = 1)
     if (entry.isDirectory) ChevronRightGlyph(Modifier.padding(12.dp))
-    else if (kept) Box(Modifier.size(48.dp))
+    else if (cleanup) {
+      val action = stringResource(if (selected) R.string.deselect_item else R.string.select_item) + " · " + entry.name
+      IconToggleButton(
+        checked = selected, enabled = ready, onCheckedChange = { onSelect() },
+        modifier = Modifier.crystal().semantics { contentDescription = action },
+      ) { SelectionCheckGlyph(selected) }
+    } else if (kept) Box(Modifier.size(48.dp))
     else if (picking) SelectionCheckGlyph(selected, Modifier.padding(12.dp).size(24.dp))
     else IconButton(onClick = onDelete, enabled = ready, modifier = if (glass) Modifier.crystal() else Modifier) {
       Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.bin_move) + " · " + entry.name)

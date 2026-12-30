@@ -87,7 +87,7 @@ import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 
-enum class StoragePage(val title: Int, val category: AnalysisCategory? = null) {
+enum class StoragePage(val title: Int, val category: AnalysisCategory? = null, val reviewHint: Int? = null) {
   Overview(R.string.cat_storage_analysis),
   Search(R.string.storage_search),
   Recent(R.string.cat_new_files),
@@ -96,6 +96,10 @@ enum class StoragePage(val title: Int, val category: AnalysisCategory? = null) {
   Similar(R.string.similar_photos),
   Folders(R.string.storage_folders),
   Treemap(R.string.treemap),
+  OldDownloads(R.string.cleanup_downloads, reviewHint = R.string.cleanup_age),
+  Screenshots(R.string.cleanup_shots, reviewHint = R.string.cleanup_age),
+  Installers(R.string.cleanup_installers, reviewHint = R.string.cleanup_installer_hint),
+  LargeVideos(R.string.cleanup_videos, reviewHint = R.string.storage_huge),
   Images(R.string.media_title_images, AnalysisCategory.Images),
   Videos(R.string.media_title_videos, AnalysisCategory.Videos),
   Audio(R.string.cat_audio, AnalysisCategory.Audio),
@@ -122,6 +126,7 @@ fun AnalysisScreen(
   val snackbar = remember { SnackbarHostState() }
   val holder = rememberSaveableStateHolder()
   var current by rememberSaveable(page) { mutableStateOf(page) }
+  val suggestions = if (page == StoragePage.Overview && state.hasAccess) suggestions(state.stats, viewModel.root) else null
   fun back() {
     if (current == page) onBack() else current = page
   }
@@ -146,6 +151,7 @@ fun AnalysisScreen(
         onRefresh = viewModel::refresh,
         onClearCache = viewModel::clearCache,
         onSelect = { current = it },
+        suggestions = suggestions,
         bottom = { if (state.batch.isNotEmpty()) Batch(state.batch, viewModel, !state.loading && !state.busy) },
         modifier = modifier,
       )
@@ -154,7 +160,7 @@ fun AnalysisScreen(
     } else if (current == StoragePage.Treemap) {
       Treemap(state, viewModel, snackbar, ::back, onBrowse, onOpen, modifier)
     } else {
-      Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier, onMatch)
+      Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier, onMatch, suggestions)
     }
   }
 }
@@ -167,6 +173,7 @@ internal fun AnalysisContent(
   onRefresh: () -> Unit,
   onClearCache: (CacheEntry) -> Unit,
   onSelect: (StoragePage) -> Unit,
+  suggestions: List<Suggestion>? = null,
   bottom: @Composable () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
@@ -205,7 +212,7 @@ internal fun AnalysisContent(
       val stats = state.stats
       when {
         !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.align(Alignment.Center).padding(24.dp))
-        stats != null -> AnalysisBody(stats, overlap, ready, onClearCache, onSelect)
+        stats != null -> AnalysisBody(stats, overlap, ready, onClearCache, onSelect, suggestions)
         state.loading -> Scanning(state, Modifier.align(Alignment.Center))
         else -> Text(stringResource(R.string.analysis_failed), Modifier.align(Alignment.Center).padding(24.dp))
       }
@@ -232,6 +239,7 @@ private fun AnalysisBody(
   ready: Boolean,
   onClearCache: (CacheEntry) -> Unit,
   onSelect: (StoragePage) -> Unit,
+  suggestions: List<Suggestion>?,
 ) {
   var moreCache by rememberSaveable { mutableStateOf(false) }
   val storage = stats.storage
@@ -275,6 +283,7 @@ private fun AnalysisBody(
         }
       }
     }
+    item { Suggestions(suggestions, ready, onSelect) }
     val tools = listOf(StoragePage.Treemap, StoragePage.Large, StoragePage.Duplicates, StoragePage.Similar, StoragePage.Folders)
     itemsIndexed(tools) { index, page ->
       val shapes = ListItemDefaults.segmentedShapes(index, tools.size)
