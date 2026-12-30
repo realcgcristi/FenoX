@@ -94,7 +94,9 @@ tap a file to download it or use upload to pick one from your phone. direct conn
 
 ## updates
 
-open settings and tap check for updates. if there's a newer stable version, tap view releases to grab the apk
+starting with 1.7.1, fenox checks github for stable updates about twice a day and downloads them on unmetered networks. allow notifications and tap one when the update is ready. android might ask you to allow installs from fenox the first time. you still confirm each install
+
+you can turn automatic updates off in settings, check manually or tap download to use mobile data. fenox checks the apk's sha256, package, version and signing certificate before handing it to android
 
 ## build
 
