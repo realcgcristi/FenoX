@@ -830,6 +830,8 @@ internal fun BrowserContent(
         onOpenFile(it)
       },
       origin = origin,
+      selected = state.selectedPaths,
+      onSelect = onToggleEntry.takeUnless { state.busy },
     )
   }
   var searchActive by rememberSaveable { mutableStateOf(false) }

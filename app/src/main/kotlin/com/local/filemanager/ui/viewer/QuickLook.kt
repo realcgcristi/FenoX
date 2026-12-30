@@ -1,5 +1,8 @@
 package com.local.filemanager.ui.viewer
 
+import android.animation.ValueAnimator
+import android.os.Build
+import android.widget.Toast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -26,9 +29,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.CircularProgressIndicator
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -68,15 +74,19 @@ import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.ThumbnailLoader
 import com.local.filemanager.data.formatDate
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.browser.LocalReveal
 import com.local.filemanager.ui.editor.CodePreview
 import com.local.filemanager.ui.editor.code
 import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.editor.excerpt
 import com.local.filemanager.ui.icons.FileRowIcon
+import com.local.filemanager.ui.icons.SelectionCheckGlyph
 import com.local.filemanager.ui.icons.cover
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.DialogBars
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.crystal
 import java.io.File
 import kotlin.math.abs
@@ -92,6 +102,8 @@ fun QuickLook(
   onDismiss: () -> Unit,
   onOpen: (FileEntry) -> Unit,
   origin: Rect? = null,
+  selected: Set<String> = emptySet(),
+  onSelect: ((String) -> Unit)? = null,
 ) {
   val files = remember(entries) { entries.filterNot { it.isDirectory } }
   val first = remember(files, start) { files.indexOfFirst { it.path == start } }
@@ -103,14 +115,19 @@ fun QuickLook(
   val index = pager.currentPage.coerceIn(files.indices)
   val entry = files[index]
   val scope = rememberCoroutineScope()
-  val select: (Int) -> Unit = { page -> scope.launch { pager.animateScrollToPage(page) } }
-  val progress = remember { Animatable(0f) }
+  val context = LocalContext.current
+  val reveal = LocalReveal.current
+  val motion = LocalMotion.current && (Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled())
+  fun select(page: Int) {
+    scope.launch { if (motion) pager.animateScrollToPage(page) else pager.scrollToPage(page) }
+  }
+  val progress = remember(motion) { Animatable(if (motion) 0f else 1f) }
   var closing by remember { mutableStateOf(false) }
-  LaunchedEffect(closing) {
-    if (closing) {
-      progress.animateTo(0f, tween(180))
-      onDismiss()
-    } else progress.animateTo(1f, tween(300))
+  var sharing by remember { mutableStateOf(false) }
+  val ready = !closing && !sharing && !pager.isScrollInProgress
+  LaunchedEffect(closing, motion) {
+    if (motion) progress.animateTo(if (closing) 0f else 1f, tween(if (closing) 180 else 300))
+    if (closing) onDismiss()
   }
   val bounds = origin?.takeIf { !it.isEmpty && entry.path == start }
   val title = stringResource(R.string.quick_look)
@@ -159,8 +176,8 @@ fun QuickLook(
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
               )
             }
-            if (compact && files.size > 1) Files(index, files.size, Modifier, select)
-            ActionButton(onClick = { onOpen(entry) }, enabled = !closing && !pager.isScrollInProgress) {
+            if (compact && files.size > 1) Files(index, files.size, Modifier, ::select)
+            ActionButton(onClick = { onOpen(entry) }, enabled = ready) {
               Text(stringResource(R.string.quick_open))
             }
           }
@@ -171,7 +188,7 @@ fun QuickLook(
             key = { files[it].path },
           ) { page ->
             Box(Modifier.fillMaxSize().graphicsLayer {
-              val distance = abs(pager.currentPage - page + pager.currentPageOffsetFraction).coerceAtMost(1f)
+              val distance = if (motion) abs(pager.currentPage - page + pager.currentPageOffsetFraction).coerceAtMost(1f) else 0f
               scaleX = 1f - distance * 0.06f
               scaleY = scaleX
               alpha = 1f - distance * 0.35f
@@ -179,7 +196,35 @@ fun QuickLook(
               Preview(files[page], origin?.width?.roundToInt()?.coerceIn(1, 512))
             }
           }
-          if (!compact && files.size > 1) Files(index, files.size, Modifier.padding(12.dp), select)
+          Row(
+            Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+          ) {
+            if (!compact && files.size > 1) Files(index, files.size, Modifier.weight(1f, fill = false), ::select)
+            if (onSelect != null) {
+              val checked = entry.path in selected
+              IconToggleButton(
+                checked, { onSelect(entry.path) }, enabled = ready,
+                modifier = Modifier.label(if (checked) R.string.deselect_item else R.string.select_item),
+              ) { SelectionCheckGlyph(checked) }
+            }
+            IconButton(enabled = ready, onClick = {
+              sharing = true
+              scope.launch {
+                val intent = withContext(Dispatchers.IO) {
+                  FileSharing.buildShareIntent(context, listOf(File(entry.path)))
+                }
+                if (intent == null || runCatching { context.startActivity(intent) }.isFailure) {
+                  Toast.makeText(context, R.string.share_failed, Toast.LENGTH_SHORT).show()
+                }
+                sharing = false
+              }
+            }) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share)) }
+            if (reveal != null) IconButton(enabled = ready, onClick = {
+              onDismiss()
+              reveal(entry.path)
+            }) { Icon(Icons.Rounded.FolderOpen, stringResource(R.string.open_location)) }
+          }
         }
       }
     }
@@ -191,7 +236,7 @@ private fun Files(index: Int, count: Int, modifier: Modifier, select: (Int) -> U
   Row(
     modifier.widthIn(max = 400.dp).crystal().padding(horizontal = 4.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    horizontalArrangement = Arrangement.spacedBy(4.dp),
   ) {
     IconButton(enabled = index > 0, onClick = { select(index - 1) }) {
       Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.quick_previous))
