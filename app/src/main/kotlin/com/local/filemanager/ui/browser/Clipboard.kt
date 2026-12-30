@@ -93,7 +93,7 @@ internal fun Clipboard(
     value = null
     value = withContext(Dispatchers.IO) {
       val job = currentCoroutineContext()
-      FileOperations.bytes(clipboard.paths) { !job.isActive }
+      runCatching { FileOperations.bytes(clipboard.paths) { !job.isActive } }.getOrNull()
     }
   }
   val size = bytes?.let { " · " + formatSize(it) }.orEmpty()
