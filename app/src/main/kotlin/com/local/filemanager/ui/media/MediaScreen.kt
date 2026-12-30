@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.PhotoLibrary
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.MenuDefaults
@@ -54,6 +55,7 @@ import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -69,6 +71,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
@@ -82,6 +85,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
@@ -125,6 +129,7 @@ import com.local.filemanager.ui.icons.MoreGlyph
 import com.local.filemanager.ui.icons.SearchGlyph
 import com.local.filemanager.ui.icons.SortGlyph
 import com.local.filemanager.ui.icons.label
+import com.local.filemanager.ui.settings.MetroHeading
 import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.FmAppBarContent
@@ -136,6 +141,9 @@ import com.local.filemanager.ui.theme.FmMediaSubLabel
 import com.local.filemanager.ui.theme.FmSearchHint
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.MetroBar
+import com.local.filemanager.ui.theme.MetroButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.rememberGlass
@@ -287,7 +295,8 @@ internal fun MediaContent(
   }
 
   BackHandler(enabled = searchActive) { closeSearch() }
-  val gallery = LocalDots.current && state.kind != MediaKind.Audio
+  val metro = LocalMetro.current
+  val gallery = (LocalDots.current || metro) && state.kind != MediaKind.Audio
   val albums = gallery && !inBucket
   val grid = if (inBucket) files else folders
   val fixed = !albums && state.kind != MediaKind.Image
@@ -321,9 +330,9 @@ internal fun MediaContent(
 
   val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
   val backdrop = rememberGlass().takeIf { state.hasAccess && !empty }
-  val behavior = if (albums && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
-  val gap = if (albums) 4.dp else if (gallery) 1.dp else 8.dp
-  val inset = if (gallery && inBucket) 0.dp else 12.dp
+  val behavior = if (albums && !metro && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
+  val gap = if (metro || !gallery) 8.dp else if (albums) 4.dp else 1.dp
+  val inset = if (metro) 18.dp else if (gallery && inBucket) 0.dp else 12.dp
   val pinch = if (state.kind == MediaKind.Audio) Modifier else Modifier.pinch { step, center ->
     val info = grid.layoutInfo
     val next = (info.maxSpan + step).coerceIn(2, limit)
@@ -342,13 +351,107 @@ internal fun MediaContent(
     resize(next)
     grid.requestScrollToItem(item.index, shift.roundToInt() - item.offset.y)
   }
+  @Composable
+  fun order() {
+    DropdownMenu(
+      expanded = sortExpanded, onDismissRequest = { sortExpanded = false },
+      modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(),
+    ) {
+      sortOptions.forEach { option ->
+        DropdownMenuItem(
+          text = { Text(stringResource(sortLabelRes(option))) },
+          modifier = Modifier.semantics { selected = option == sort },
+          trailingIcon = { if (option == sort) CheckGlyph() },
+          onClick = {
+            sortExpanded = false
+            onSortChange(option)
+          },
+        )
+      }
+    }
+  }
+  @Composable
+  fun options() {
+    DropdownMenu(
+      expanded = moreExpanded, onDismissRequest = { moreExpanded = false },
+      modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(),
+    ) {
+      if (fixed || !empty) {
+        Text(
+          text = stringResource(R.string.media_grid_section),
+          style = MaterialTheme.typography.labelLarge,
+          color = FmMediaSubLabel,
+          modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+        )
+        for (option in SettingsStore.MIN_GRID_COLUMNS..limit) {
+          val selected = option == (if (columns > 0) columns else grid.layoutInfo.maxSpan)
+          DropdownMenuItem(
+            text = {
+              Text(
+                text = stringResource(R.string.media_grid_columns, option),
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+              )
+            },
+            modifier = Modifier.semantics { this.selected = selected },
+            trailingIcon = { if (selected) CheckGlyph() },
+            onClick = {
+              resize(option)
+              moreExpanded = false
+            },
+          )
+        }
+        if (!fixed && preferred != 0) DropdownMenuItem(
+          text = { Text(stringResource(R.string.reset_layout)) },
+          onClick = {
+            resize(0)
+            moreExpanded = false
+          },
+        )
+        HorizontalDivider(
+          color = FmMediaDivider,
+          modifier = Modifier.padding(vertical = 4.dp),
+        )
+      }
+      DropdownMenuItem(
+        text = { Text(stringResource(R.string.refresh)) },
+        onClick = {
+          moreExpanded = false
+          onRefresh()
+        },
+      )
+    }
+  }
   Scaffold(
     modifier = if (behavior == null) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     containerColor = FmMediaBg,
     snackbarHost = { SnackbarHost(snackbarHostState) },
+    bottomBar = {
+      if (metro && !searchActive) Box {
+        MetroBar(onMore = { moreExpanded = true }) {
+          if (inBucket) MetroButton(R.string.home, onNavigateHome) { HomeBreadcrumbIcon() }
+          if (!empty && state.kind != MediaKind.Audio) MetroButton(R.string.storage_review, onReview) {
+            Icon(Icons.Rounded.PhotoLibrary, null)
+          }
+          MetroButton(R.string.search, { searchActive = true }) { SearchGlyph() }
+          Box {
+            MetroButton(R.string.sort, { sortExpanded = true }) { SortGlyph() }
+            order()
+          }
+        }
+        Box(Modifier.align(Alignment.TopEnd)) { options() }
+      }
+    },
     topBar = {
       Column {
-        MediaBar(
+        if (metro && !searchActive) {
+          val title = stringResource(mediaTitleRes(state.kind))
+          MetroHeading(if (inBucket) title else stringResource(R.string.app_name), if (inBucket) onCloseBucket else onBack)
+          Text(
+            state.selectedBucket?.name ?: title.lowercase(LocalResources.current.configuration.locales[0]),
+            Modifier.padding(horizontal = 18.dp, vertical = 4.dp).semantics { heading() },
+            style = MaterialTheme.typography.displayMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+          )
+        } else MediaBar(
           behavior = behavior,
           backdrop = backdrop,
           title = {
@@ -405,73 +508,11 @@ internal fun MediaContent(
               IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) { SearchGlyph() }
               Box {
                 IconButton(onClick = { sortExpanded = true }, modifier = Modifier.label(R.string.sort)) { SortGlyph() }
-                DropdownMenu(
-                  expanded = sortExpanded, onDismissRequest = { sortExpanded = false },
-                  modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(),
-                ) {
-                  sortOptions.forEach { option ->
-                    DropdownMenuItem(
-                      text = { Text(stringResource(sortLabelRes(option))) },
-                      modifier = Modifier.semantics { selected = option == sort },
-                      trailingIcon = { if (option == sort) CheckGlyph() },
-                      onClick = {
-                        sortExpanded = false
-                        onSortChange(option)
-                      },
-                    )
-                  }
-                }
+                order()
               }
               Box {
                 IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) { MoreGlyph() }
-                DropdownMenu(
-                  expanded = moreExpanded, onDismissRequest = { moreExpanded = false },
-                  modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(),
-                ) {
-                  if (fixed || !empty) {
-                    Text(
-                      text = stringResource(R.string.media_grid_section),
-                      style = MaterialTheme.typography.labelLarge,
-                      color = FmMediaSubLabel,
-                      modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    )
-                    for (option in SettingsStore.MIN_GRID_COLUMNS..limit) {
-                      val selected = option == (if (columns > 0) columns else grid.layoutInfo.maxSpan)
-                      DropdownMenuItem(
-                        text = {
-                          Text(
-                            text = stringResource(R.string.media_grid_columns, option),
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                          )
-                        },
-                        modifier = Modifier.semantics { this.selected = selected },
-                        trailingIcon = { if (selected) CheckGlyph() },
-                        onClick = {
-                          resize(option)
-                          moreExpanded = false
-                        },
-                      )
-                    }
-                    if (!fixed && preferred != 0) DropdownMenuItem(
-                      text = { Text(stringResource(R.string.reset_layout)) },
-                      onClick = {
-                        resize(0)
-                        moreExpanded = false
-                      },
-                    )
-                    HorizontalDivider(
-                      color = FmMediaDivider,
-                      modifier = Modifier.padding(vertical = 4.dp),
-                    )
-                  }
-                  DropdownMenuItem(
-                    text = { Text(stringResource(R.string.refresh)) },
-                    onClick = {
-                      moreExpanded = false
-                      onRefresh()
-                    },
-                  )
-                }
+                options()
               }
             }
           },
@@ -482,7 +523,7 @@ internal fun MediaContent(
             actionIconContentColor = FmAppBarContent,
           ),
         )
-        if (state.selectedBucket != null && !searchActive) {
+        if (!metro && state.selectedBucket != null && !searchActive) {
           Breadcrumb(state.kind, state.selectedBucket.name, backdrop, onNavigateHome, onCloseBucket)
         }
         if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
@@ -502,13 +543,14 @@ internal fun MediaContent(
         else -> LazyVerticalGrid(
           columns = when {
             columns > 0 -> GridCells.Fixed(columns)
+            metro -> GridCells.Adaptive(if (albums) 136.dp else 72.dp)
             albums -> GridCells.Adaptive(144.dp)
             gallery -> GridCells.Adaptive(104.dp)
             else -> GridCells.Adaptive(96.dp)
           },
           state = grid,
           modifier = Modifier.widthIn(max = 760.dp).fillMaxSize().onSizeChanged { width = it.width }.then(pinch),
-          contentPadding = if (gallery && inBucket) PaddingValues(bottom = 8.dp)
+          contentPadding = if (gallery && inBucket && !metro) PaddingValues(bottom = 8.dp)
           else PaddingValues(start = inset, top = overlap + 8.dp, end = inset, bottom = 8.dp),
           horizontalArrangement = Arrangement.spacedBy(gap),
           verticalArrangement = Arrangement.spacedBy(if (gallery) gap else 12.dp),
@@ -598,7 +640,8 @@ private fun MediaCell(
     onLongClickLabel = stringResource(R.string.more_options),
     onLongClick = { onOptions(item, bucket) },
   )
-  if (gallery && bucket != null) {
+  val metro = LocalMetro.current
+  if (!metro && gallery && bucket != null) {
     Column(
       Modifier.clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainer)
         .then(touch).padding(4.dp),
@@ -619,19 +662,30 @@ private fun MediaCell(
     }
     return
   }
-  val tile = if (gallery) touch.semantics { text = AnnotatedString(item.name) }
+  val tile = if (gallery && bucket == null) touch.semantics { text = AnnotatedString(item.name) }
+  else if (metro) touch
   else if (LocalGlass.current) {
     Modifier.crystal(RoundedCornerShape(20.dp)).then(touch)
       .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 10.dp)
   } else Modifier.clip(RoundedCornerShape(12.dp)).then(touch)
   Column(modifier = Modifier.fillMaxWidth().then(tile)) {
     Box(
-      if (gallery) Modifier.fillMaxWidth().aspectRatio(1f)
+      if (gallery || metro) Modifier.fillMaxWidth().aspectRatio(1f)
       else Modifier.fillMaxWidth().aspectRatio(if (kind == MediaKind.Video) 1.4f else 1f)
         .clip(RoundedCornerShape(if (bucket != null) 18.dp else 12.dp)),
     ) {
       MediaThumbnail(item, kind, sizePx, Modifier.fillMaxSize())
-      if (bucket != null) {
+      if (metro && (bucket != null || item.durationMs > 0)) {
+        val title = if (bucket != null) stringResource(R.string.media_bucket_title, bucket.name, bucket.count)
+          else formatDuration(item.durationMs)
+        Text(
+          title, Modifier.align(Alignment.BottomStart).fillMaxWidth()
+            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = .85f))))
+            .padding(start = 7.dp, end = 7.dp, top = 18.dp, bottom = 5.dp),
+          style = if (bucket == null) MaterialTheme.typography.bodySmall else MaterialTheme.typography.labelMedium,
+          color = Color.White, maxLines = if (bucket == null) 1 else 2, overflow = TextOverflow.MiddleEllipsis,
+        )
+      } else if (bucket != null) {
         MediaBadgeGlyph(
           badge = badgeFor(bucket.name),
           modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp).size(24.dp),
@@ -649,7 +703,7 @@ private fun MediaCell(
         )
       }
     }
-    if (gallery) return@Column
+    if (gallery || metro && bucket != null) return@Column
     Spacer(Modifier.height(6.dp))
     Text(
       text = bucket?.name ?: item.name,
@@ -691,8 +745,10 @@ private fun MediaThumbnail(
     }
   }
 
+  val metro = LocalMetro.current
+  val background = if (metro) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest.panel()
   Box(
-    modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest.panel()),
+    modifier = modifier.background(background),
     contentAlignment = Alignment.Center,
   ) {
     val bmp: ImageBitmap? = bitmap
@@ -703,7 +759,7 @@ private fun MediaThumbnail(
         contentScale = ContentScale.Crop,
         modifier = Modifier.fillMaxSize(),
       )
-    } else {
+    } else CompositionLocalProvider(LocalContentColor provides if (metro) Color.White else LocalContentColor.current) {
       MediaKindGlyph(kind = kind, modifier = Modifier.size(36.dp))
     }
   }
