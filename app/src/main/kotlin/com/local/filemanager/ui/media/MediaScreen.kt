@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.aspectRatio
@@ -40,6 +41,7 @@ import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -48,7 +50,9 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,14 +70,18 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -112,6 +120,7 @@ import com.local.filemanager.ui.icons.MoreGlyph
 import com.local.filemanager.ui.icons.SearchGlyph
 import com.local.filemanager.ui.icons.SortGlyph
 import com.local.filemanager.ui.icons.label
+import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.FmAppBarContent
 import com.local.filemanager.ui.theme.FmMediaBg
@@ -120,6 +129,7 @@ import com.local.filemanager.ui.theme.FmMediaDivider
 import com.local.filemanager.ui.theme.FmMediaLabel
 import com.local.filemanager.ui.theme.FmMediaSubLabel
 import com.local.filemanager.ui.theme.FmSearchHint
+import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
@@ -271,12 +281,13 @@ internal fun MediaContent(
   }
 
   BackHandler(enabled = searchActive) { closeSearch() }
-  // The grid column setting is offered on the Videos and Audio categories only.
-  val supportsGridSetting = state.kind == MediaKind.Video || state.kind == MediaKind.Audio
-  val columns = if (supportsGridSetting) {
-    gridColumns.coerceIn(SettingsStore.MIN_GRID_COLUMNS, SettingsStore.MAX_GRID_COLUMNS)
-  } else {
-    SettingsStore.DEFAULT_GRID_COLUMNS
+  val gallery = LocalDots.current && state.kind != MediaKind.Audio
+  val albums = gallery && !inBucket
+  val supportsGridSetting = !albums && state.kind != MediaKind.Image
+  val columns = when {
+    albums -> 2
+    supportsGridSetting -> gridColumns.coerceIn(SettingsStore.MIN_GRID_COLUMNS, SettingsStore.MAX_GRID_COLUMNS)
+    else -> SettingsStore.DEFAULT_GRID_COLUMNS
   }
   val thumbnailSizePx = when (columns) {
     2 -> 480
@@ -291,13 +302,16 @@ internal fun MediaContent(
 
   val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
   val backdrop = rememberGlass().takeIf { state.hasAccess && !empty }
+  val behavior = if (albums && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
+  val gap = if (albums) 4.dp else 1.dp
   Scaffold(
-    modifier = modifier,
+    modifier = if (behavior == null) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     containerColor = FmMediaBg,
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
       Column {
-        CompactBar(
+        MediaBar(
+          behavior = behavior,
           backdrop = backdrop,
           title = {
             if (searchActive) {
@@ -324,6 +338,8 @@ internal fun MediaContent(
                   }
                 },
               )
+            } else if (gallery) {
+              DotTitle(stringResource(mediaTitleRes(state.kind)))
             } else {
               Text(
                 text = stringResource(mediaTitleRes(state.kind)),
@@ -439,20 +455,26 @@ internal fun MediaContent(
         empty && state.query.isNotBlank() -> CenteredMessage(stringResource(R.string.no_search_results, state.query))
         empty -> CenteredMessage(stringResource(if (inBucket) R.string.media_empty_bucket else emptyRes(state.kind)))
         else -> LazyVerticalGrid(
-          columns = if (supportsGridSetting) GridCells.Fixed(columns) else GridCells.Adaptive(96.dp),
+          columns = when {
+            albums -> GridCells.Adaptive(144.dp)
+            supportsGridSetting -> GridCells.Fixed(columns)
+            gallery -> GridCells.Adaptive(104.dp)
+            else -> GridCells.Adaptive(96.dp)
+          },
           state = if (inBucket) files else folders,
           modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-          contentPadding = PaddingValues(start = 12.dp, top = overlap + 8.dp, end = 12.dp, bottom = 8.dp),
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-          verticalArrangement = Arrangement.spacedBy(12.dp),
+          contentPadding = if (gallery && inBucket) PaddingValues(bottom = 8.dp)
+          else PaddingValues(start = 12.dp, top = overlap + 8.dp, end = 12.dp, bottom = 8.dp),
+          horizontalArrangement = Arrangement.spacedBy(if (gallery) gap else 8.dp),
+          verticalArrangement = Arrangement.spacedBy(if (gallery) gap else 12.dp),
         ) {
           if (inBucket) {
             items(state.items, key = { it.id }) { item ->
-              MediaCell(item, state.kind, thumbnailSizePx, onOptions = onOptions) { onOpenItem(item) }
+              MediaCell(item, state.kind, thumbnailSizePx, gallery, onOptions = onOptions) { onOpenItem(item) }
             }
           } else {
             items(state.buckets, key = { it.id }) { bucket ->
-              MediaCell(bucket.cover, state.kind, thumbnailSizePx, bucket, onOptions) {
+              MediaCell(bucket.cover, state.kind, thumbnailSizePx, gallery, bucket, onOptions) {
                 if (searchActive) closeSearch()
                 onOpenBucket(bucket.id)
               }
@@ -462,6 +484,22 @@ internal fun MediaContent(
       }
     }
   }
+}
+
+@Composable
+private fun MediaBar(
+  behavior: TopAppBarScrollBehavior?,
+  backdrop: LayerBackdrop?,
+  title: @Composable () -> Unit,
+  navigationIcon: @Composable () -> Unit,
+  actions: @Composable RowScope.() -> Unit,
+  colors: TopAppBarColors,
+) {
+  if (behavior == null) CompactBar(title, navigationIcon, actions, colors, backdrop)
+  else MediumFlexibleTopAppBar(
+    title = title, navigationIcon = navigationIcon, actions = actions,
+    colors = colors, scrollBehavior = behavior,
+  )
 }
 
 @Composable
@@ -505,6 +543,7 @@ private fun MediaCell(
   item: MediaItem,
   kind: MediaKind,
   sizePx: Int,
+  gallery: Boolean,
   bucket: MediaBucket? = null,
   onOptions: (MediaItem, MediaBucket?) -> Unit,
   onClick: () -> Unit,
@@ -514,13 +553,36 @@ private fun MediaCell(
     onLongClickLabel = stringResource(R.string.more_options),
     onLongClick = { onOptions(item, bucket) },
   )
-  val tile = if (LocalGlass.current) {
+  if (gallery && bucket != null) {
+    Column(
+      Modifier.clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainer)
+        .then(touch).padding(4.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+      MediaThumbnail(item, kind, sizePx, Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)))
+      Text(
+        bucket.name, Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp),
+        style = MaterialTheme.typography.bodyLarge, color = FmMediaLabel,
+        maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+      )
+      val count = pluralStringResource(R.plurals.items_count, bucket.count, bucket.count)
+      Text(
+        String.format(LocalResources.current.configuration.locales[0], "%,d", bucket.count),
+        Modifier.padding(bottom = 6.dp).clearAndSetSemantics { text = AnnotatedString(count) },
+        style = MaterialTheme.typography.bodySmall, color = FmMediaSubLabel,
+      )
+    }
+    return
+  }
+  val tile = if (gallery) touch.semantics { text = AnnotatedString(item.name) }
+  else if (LocalGlass.current) {
     Modifier.crystal(RoundedCornerShape(20.dp)).then(touch)
       .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 10.dp)
   } else Modifier.clip(RoundedCornerShape(12.dp)).then(touch)
   Column(modifier = Modifier.fillMaxWidth().then(tile)) {
     Box(
-      Modifier.fillMaxWidth().aspectRatio(if (kind == MediaKind.Video) 1.4f else 1f)
+      if (gallery) Modifier.fillMaxWidth().aspectRatio(1f)
+      else Modifier.fillMaxWidth().aspectRatio(if (kind == MediaKind.Video) 1.4f else 1f)
         .clip(RoundedCornerShape(if (bucket != null) 18.dp else 12.dp)),
     ) {
       MediaThumbnail(item, kind, sizePx, Modifier.fillMaxSize())
@@ -542,6 +604,7 @@ private fun MediaCell(
         )
       }
     }
+    if (gallery) return@Column
     Spacer(Modifier.height(6.dp))
     Text(
       text = bucket?.name ?: item.name,
