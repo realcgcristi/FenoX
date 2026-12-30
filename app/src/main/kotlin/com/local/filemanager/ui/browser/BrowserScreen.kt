@@ -19,6 +19,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.DriveFileMove
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Sell
@@ -28,6 +29,7 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import com.local.filemanager.ui.viewer.QuickLook
+import com.local.filemanager.ui.viewer.Scan
 import androidx.compose.material.icons.rounded.VerticalSplit
 import kotlinx.coroutines.CoroutineScope
 import androidx.compose.material.icons.rounded.PhoneAndroid
@@ -861,6 +863,20 @@ internal fun BrowserContent(
     }
   }
   val undoLabel = stringResource(R.string.editor_undo)
+  var scanning by rememberSaveable(state.path) { mutableStateOf(false) }
+  if (scanning) Scan(File(state.path), { scanning = false }) { file ->
+    scanning = false
+    onRefresh()
+    messages.launch {
+      snackbarHostState.currentSnackbarData?.dismiss()
+      val result = snackbarHostState.showSnackbar(
+        local.getString(R.string.editor_saved, file.name), local.getString(R.string.quick_open), duration = SnackbarDuration.Long,
+      )
+      if (result == SnackbarResult.ActionPerformed) {
+        onOpenFile(FileEntry(file.name, file.path, false, file.length(), file.lastModified()))
+      }
+    }
+  }
   if (organizing) Organize({ organizing = false }) { message, action ->
     organizing = false
     onRefresh()
@@ -889,7 +905,7 @@ internal fun BrowserContent(
 
   Shortcuts { command ->
     if (preview != null || state.busy || state.renameDialog != null || state.deleteDialog != null ||
-      sortExpanded || moreExpanded || history || undoHistory || organizing || (searchActive && command != Command.Escape)) return@Shortcuts false
+      sortExpanded || moreExpanded || history || undoHistory || organizing || scanning || (searchActive && command != Command.Escape)) return@Shortcuts false
     when (command) {
       Command.Search -> if (!selectionMode) searchActive = true
       Command.Select -> if (!state.searching) onSelectAll()
@@ -1117,6 +1133,15 @@ internal fun BrowserContent(
                     onClick = {
                       moreExpanded = false
                       onCreate(false)
+                    },
+                  )
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.scan_document)) },
+                    leadingIcon = { Icon(Icons.Rounded.DocumentScanner, null) },
+                    enabled = writable,
+                    onClick = {
+                      moreExpanded = false
+                      scanning = true
                     },
                   )
                   DropdownMenuItem(

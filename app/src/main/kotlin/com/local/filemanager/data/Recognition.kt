@@ -52,12 +52,14 @@ internal class Recognition(private val context: Context, private val language: S
   inner class Reader {
     private var api: TessBaseAPI? = null
 
+    fun session() = api ?: engine().also { api = it }
+
     suspend fun read(file: File, page: Int): Page {
       currentCoroutineContext().ensureActive()
       val stat = Os.stat(file.path)
       val key = "$page/${stat.st_ino}/${stat.st_mtime}/${stat.st_ctime}/${stat.st_size}/${file.path}"
       pages.get(key)?.let { return it }
-      val reader = api ?: engine().also { api = it }
+      val reader = session()
       val (image, count) = if (file.extension.equals("pdf", true)) {
         ThumbnailLoader.page(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY), page, 1800)
       } else ThumbnailLoader.image(file, 1800) to 1

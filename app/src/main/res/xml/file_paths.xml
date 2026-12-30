@@ -5,6 +5,9 @@
         name="external_storage"
         path="." />
     <cache-path
+        name="camera"
+        path="scans/" />
+    <cache-path
         name="updates"
         path="updates/" />
 </paths>

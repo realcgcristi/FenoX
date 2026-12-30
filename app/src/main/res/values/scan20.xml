@@ -1,0 +1,13 @@
+<resources>
+  <string name="scan_document">Scan document</string>
+  <string name="scan_hint">Take photos or pick images to save a searchable PDF in this folder.</string>
+  <string name="scan_camera">Take photo</string>
+  <string name="scan_images">Choose images</string>
+  <string name="scan_crop">Crop page</string>
+  <string name="scan_corners">Drag the corners to fit the page.</string>
+  <string name="scan_rotate">Rotate page</string>
+  <string name="scan_remove">Remove page</string>
+  <string name="scan_save">Save PDF</string>
+  <string name="scan_failed">Couldn’t save the PDF. Check the pages and available space, then try again.</string>
+  <string name="scan_camera_failed">Couldn’t open the camera. Try choosing an image instead.</string>
+</resources>
