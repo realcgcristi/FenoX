@@ -1,6 +1,8 @@
 package com.local.filemanager.ui.theme
 
 import android.os.Build
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -20,10 +22,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
@@ -38,6 +43,8 @@ import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.Shadow
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 
 val LocalGlass = staticCompositionLocalOf { false }
 val LocalOpaque = staticCompositionLocalOf { false }
@@ -53,35 +60,55 @@ fun Modifier.source(backdrop: LayerBackdrop?): Modifier = if (backdrop != null) 
 @Composable
 fun Modifier.ground(): Modifier = if (LocalGlass.current) background(MaterialTheme.colorScheme.surface) else this
 
-@Composable
-private fun Modifier.reflection(dark: Boolean): Modifier {
-  var point by remember { mutableStateOf<Offset?>(null) }
-  return pointerInput(Unit) {
-    awaitEachGesture {
-      val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-      try {
-        point = down.position
-        while (true) {
-          val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
-          if (!change.pressed || change.isConsumed) break
-          point = change.position
+private class Reflection {
+  var point by mutableStateOf<Offset?>(null)
+  val intensity = Animatable(0f)
+}
+
+private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection): Modifier =
+  pointerInput(light) {
+    coroutineScope {
+      awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        light.point = down.position
+        launch { light.intensity.snapTo(1f) }
+        try {
+          while (true) {
+            val change = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == down.id } ?: break
+            if (!change.pressed || (change.previousPressed && change.isConsumed)) break
+            light.point = change.position
+          }
+        } finally {
+          launch {
+            light.intensity.animateTo(0f, tween(220))
+            light.point = null
+          }
         }
-      } finally {
-        point = null
       }
     }
-  }.drawWithContent {
-    drawContent()
-    point?.let {
-      val flare = Brush.radialGradient(
-        listOf(Color.White.copy(if (dark) 0.17f else 0.32f), Color.White.copy(0f)),
-        center = it,
-        radius = 72.dp.toPx(),
-      )
-      drawRect(flare)
+  }.drawWithCache {
+    val point = light.point
+    if (point == null) return@drawWithCache onDrawWithContent { drawContent() }
+    val outline = shape.createOutline(size, layoutDirection, this)
+    val rim = Stroke(4.dp.toPx())
+    val radius = (size.minDimension * 1.15f).coerceIn(48.dp.toPx(), 112.dp.toPx())
+    val glow = Brush.radialGradient(
+      0f to Color.White.copy(if (dark) 0.18f else 0.8f),
+      0.55f to Color.White.copy(0f),
+      0.8f to Color.Black.copy(if (dark) 0.06f else 0.09f),
+      1f to Color.Black.copy(0f),
+      center = point, radius = radius,
+    )
+    val glint = Brush.radialGradient(
+      listOf(Color.White, Color.White.copy(0f)), center = point, radius = radius * 1.3f,
+    )
+    onDrawWithContent {
+      val strength = light.intensity.value
+      drawRect(glow, alpha = strength)
+      drawOutline(outline, glint, alpha = strength * 0.85f, style = rim)
+      drawContent()
     }
   }
-}
 
 // repeated items share the screen lighting and avoid a blur pass per row
 @Composable
@@ -122,7 +149,7 @@ fun Modifier.crystal(
     )
   }
   return border(1.dp, rim, shape).clip(shape)
-    .background(glaze).reflection(night)
+    .background(glaze).reflection(shape, night, remember { Reflection() })
 }
 
 @Composable
@@ -134,20 +161,27 @@ fun Modifier.glass(
   val colors = MaterialTheme.colorScheme
   val dark = colors.surface.luminance() < 0.5f
   val tint = if (dark) Color(0xFF282828) else Color.White
-  if (backdrop == null) {
-    return crystal(shape)
-  }
+  if (backdrop == null || LocalOpaque.current) return crystal(shape)
+  val light = remember { Reflection() }
   return drawBackdrop(
     backdrop = backdrop,
     shape = { shape },
     effects = {
-      blur(9.dp.toPx())
-      lens(10.dp.toPx(), 15.dp.toPx(), depthEffect = true)
+      if (size.isSpecified && size.minDimension > 0f) {
+        val edge = minOf(size.minDimension * 0.3f, 18.dp.toPx())
+        blur(minOf(edge * 0.58f, 8.dp.toPx()))
+        lens(edge, edge * (1.25f + 0.45f * light.intensity.value), depthEffect = true)
+      }
     },
-    highlight = { Highlight(width = 1.25.dp, alpha = if (dark) 0.66f else 1f) },
+    highlight = {
+      Highlight(width = 1.25.dp + 0.5.dp * light.intensity.value, alpha = if (dark) 0.66f else 1f)
+    },
     shadow = { Shadow(radius = 13.dp, color = Color.Black.copy(alpha = if (dark) 0.3f else 0.14f)) },
-    onDrawSurface = { drawRect(tint.copy(alpha = if (dark) 0.71f else 0.64f)) },
-  ).clip(shape).reflection(dark)
+    onDrawSurface = {
+      val opacity = if (dark) 0.68f else 0.62f
+      drawRect(tint.copy(alpha = opacity - 0.08f * light.intensity.value))
+    },
+  ).clip(shape).reflection(shape, dark, light)
 }
 
 @Composable
