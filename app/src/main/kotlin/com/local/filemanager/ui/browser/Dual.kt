@@ -273,14 +273,14 @@ internal fun Dual(
               (if (it.rtl) frame.right.toDp() - it.end else it.start - frame.left.toDp()) - 8.dp
             }
           }
-          Panel(first, second, if (firstWidth != null && firstWidth in 120.dp..(maxWidth - 120.dp))
+          Panel(first, second, if (firstWidth != null && firstWidth in 120.dp..(this@BoxWithConstraints.maxWidth - 120.dp))
             Modifier.width(firstWidth) else Modifier.weight(1f))
           Panel(second, first, Modifier.weight(1f))
         }
       } else {
         Column(Modifier.fillMaxSize(), verticalArrangement = spacing) {
           val firstHeight = fold?.let { it.start - with(density) { frame.top.toDp() } - 8.dp }
-          Panel(first, second, if (firstHeight != null && firstHeight in 100.dp..(maxHeight - 100.dp))
+          Panel(first, second, if (firstHeight != null && firstHeight in 100.dp..(this@BoxWithConstraints.maxHeight - 100.dp))
             Modifier.height(firstHeight) else Modifier.weight(1f))
           Panel(second, first, Modifier.weight(1f))
         }
