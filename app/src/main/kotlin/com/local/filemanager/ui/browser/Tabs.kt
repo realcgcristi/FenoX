@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.browser
 
 import android.os.Environment
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -69,7 +70,7 @@ internal class Tabs(private val settings: SettingsStore, private val change: (Li
   }
 
   fun visit(stack: List<Browser>) {
-    val tab = stack.last()
+    val tab = stack.lastOrNull() ?: return
     active = tab.tab
     sequence = maxOf(sequence, active)
     stacks[active] = stack
@@ -81,9 +82,10 @@ internal class Tabs(private val settings: SettingsStore, private val change: (Li
   }
 
   fun hide() {
-    entries.filter { it.path?.contains("/.") == true }.forEach { remove(it.tab) }
+    val hidden = entries.filter { it.path?.contains("/.") == true }
+    hidden.forEach { remove(it.tab) }
     stacks.replaceAll { _, stack -> stack.filterNot { it.path?.contains("/.") == true } }
-    save()
+    if (hidden.isNotEmpty()) save()
   }
 
   fun new(path: String = root) {
@@ -143,7 +145,11 @@ internal fun TabStrip(tabs: Tabs) {
     val index = tabs.entries.indexOfFirst { it.tab == tabs.active }
     if (index >= 0) list.animateScrollToItem(index)
   }
-  Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+  Row(
+    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface.panel())
+      .padding(horizontal = 12.dp, vertical = 4.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
     LazyRow(Modifier.weight(1f), state = list, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
       items(tabs.entries, key = { it.tab }) { tab ->
         val active = tab.tab == tabs.active

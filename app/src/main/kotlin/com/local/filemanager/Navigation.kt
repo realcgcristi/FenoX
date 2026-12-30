@@ -124,9 +124,11 @@ private fun Destinations(settingsStore: SettingsStore) {
   }
   if (tabs.visible) TabPicker(tabs)
   val hidden by settingsStore.hidden.collectAsStateWithLifecycle()
-  LaunchedEffect(currentKey, hidden) {
+  LaunchedEffect(hidden) {
     trail.hidden(hidden)
     if (!hidden) tabs.hide()
+  }
+  LaunchedEffect(currentKey) {
     if (currentKey is Browser) {
       trail.visit(currentKey.path ?: root)
       tabs.visit(backStack.takeLastWhile { it is Browser }.filterIsInstance<Browser>())
