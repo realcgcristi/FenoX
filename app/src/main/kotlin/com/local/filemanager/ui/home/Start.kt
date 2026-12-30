@@ -154,10 +154,10 @@ private fun Tiles(links: Shortcuts, stats: HomeStats, open: () -> Unit, show: Bo
     val half = (maxWidth - gap) / 2
     val space = Arrangement.spacedBy(gap)
     Column(verticalArrangement = space) {
-      for (group in groups) {
+      for ((index, group) in groups.withIndex()) {
         val wide = group.size == 1
         val compact = wide && group.first().size > 1
-        Row(Modifier.fillMaxWidth().height(if (compact) (half - gap) / 2 else half), horizontalArrangement = space) {
+        Row(Modifier.turn(index).fillMaxWidth().height(if (compact) (half - gap) / 2 else half), horizontalArrangement = space) {
           for (slot in group) {
             if (slot.size == 1) {
               val entry = slot.first()
@@ -181,7 +181,7 @@ private fun Tiles(links: Shortcuts, stats: HomeStats, open: () -> Unit, show: Bo
 
 @Composable
 private fun Place(link: HomeLink, remove: (() -> Unit)? = null) {
-  Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+  Row(Modifier.turn(3).fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
     Row(Modifier.weight(1f).tilt(link.open), verticalAlignment = Alignment.CenterVertically) {
       Box(Modifier.size(52.dp).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
         Icon(link.icon, null, Modifier.size(36.dp), Color.White)

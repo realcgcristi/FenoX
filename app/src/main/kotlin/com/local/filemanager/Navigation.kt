@@ -9,6 +9,9 @@ import com.local.filemanager.ui.browser.Dual
 import com.local.filemanager.ui.browser.ArchiveScreen
 import com.local.filemanager.ui.browser.openFile
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.turnstile
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -152,6 +155,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val showClipboard = currentKey == Home && clipboard.isActive
   val transfers by TransferService.queue.collectAsStateWithLifecycle()
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
+  val metro = LocalMetro.current
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
   Recovery()
   var review by remember { mutableStateOf<List<FileEntry>?>(null) }
@@ -254,13 +258,14 @@ private fun Destinations(settingsStore: SettingsStore) {
         entryDecorators = listOf(
           rememberSaveableStateHolderNavEntryDecorator(),
           rememberViewModelStoreNavEntryDecorator(),
+          turnstile(backStack.size),
         ),
         modifier = Modifier.fillMaxSize(),
         onBack = { goBack() },
-        transitionSpec = { transitionMode.screenTransition(direction, false) },
-        popTransitionSpec = { transitionMode.screenTransition(direction, true) },
+        transitionSpec = { transitionMode.screenTransition(direction, false, metro) },
+        popTransitionSpec = { transitionMode.screenTransition(direction, true, metro) },
         predictivePopTransitionSpec = { edge ->
-          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true)
+          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true, metro)
         },
         entryProvider =
           entryProvider {
@@ -447,8 +452,9 @@ private fun Destinations(settingsStore: SettingsStore) {
   }
 }
 
-private fun TransitionMode.screenTransition(direction: Int, back: Boolean): ContentTransform {
+private fun TransitionMode.screenTransition(direction: Int, back: Boolean, metro: Boolean): ContentTransform {
   if (this == TransitionMode.Instant) return EnterTransition.None togetherWith ExitTransition.None
+  if (metro) return fadeIn(tween(110, 178)) togetherWith fadeOut(tween(135, 161))
   val shift = spring<androidx.compose.ui.unit.IntOffset>(0.95f, 510f)
   val depth = spring<Float>(1f, 480f)
   val reveal = scaleIn(depth, initialScale = 0.96f) + fadeIn(depth)

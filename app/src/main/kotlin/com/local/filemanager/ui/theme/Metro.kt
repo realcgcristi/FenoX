@@ -1,6 +1,9 @@
 package com.local.filemanager.ui.theme
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
@@ -16,7 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
@@ -30,6 +33,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation3.runtime.NavEntryDecorator
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
+import com.local.filemanager.Home
 import com.local.filemanager.R
 
 internal val LocalMetro = staticCompositionLocalOf { false }
@@ -116,16 +123,60 @@ internal fun Modifier.tilt(onClick: () -> Unit): Modifier {
       }
     }
   }
-  val amount by animateFloatAsState(if (down) 1f else 0f, tween(if (down) 60 else 145), label = "tilt")
+  val amount by animateFloatAsState(if (down) 1f else 0f, tween(if (down) 34 else 300), label = "tilt")
   return graphicsLayer {
     val x = (point.x / size.width - .5f).coerceIn(-.5f, .5f)
     val y = (point.y / size.height - .5f).coerceIn(-.5f, .5f)
     cameraDistance = 11 * density
-    rotationX = -y * amount * 12f
-    rotationY = x * amount * 12f
-    scaleX = 1f - .052f * amount
+    rotationX = -y * amount * 20f
+    rotationY = x * amount * 20f
+    scaleX = 1f - .1f * amount
     scaleY = scaleX
   }.clickable(interaction, indication = null, role = Role.Button, onClick = onClick)
+}
+
+private val returning = compositionLocalOf { false }
+
+@Composable
+internal fun turnstile(depth: Int): NavEntryDecorator<NavKey> {
+  val last = remember { intArrayOf(depth) }
+  val back by rememberUpdatedState(remember(depth) { depth < last[0] })
+  SideEffect { last[0] = depth }
+  return remember {
+    NavEntryDecorator { entry ->
+      CompositionLocalProvider(returning provides back) {
+        val page = LocalMetro.current && entry.contentKey != Home.toString()
+        val frame = if (page) Modifier.turn() else Modifier
+        Box(frame.fillMaxSize(), propagateMinConstraints = true) { entry.Content() }
+      }
+    }
+  }
+}
+
+@Composable
+internal fun Modifier.turn(row: Int = 0): Modifier {
+  if (!LocalMotion.current) return this
+  val back = returning.current
+  val transition = LocalNavAnimatedContentScope.current.transition
+  val wait = row.coerceAtMost(3) * 55
+  val degrees by transition.animateFloat(
+    transitionSpec = {
+      if (targetState == EnterExitState.Visible) tween(500, 140 + wait, CubicBezierEasing(.12f, .8f, .23f, 1f))
+      else tween(333, wait, CubicBezierEasing(.68f, 0f, .9f, .45f))
+    }, label = "turnstile",
+  ) {
+    when (it) {
+      EnterExitState.PreEnter -> if (back) 50f else -80f
+      EnterExitState.Visible -> 0f
+      EnterExitState.PostExit -> if (back) -80f else 50f
+    }
+  }
+  val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+  return graphicsLayer {
+    rotationY = if (rtl) -degrees else degrees
+    transformOrigin = TransformOrigin(if (rtl) 1.052f else -.052f, .5f)
+    cameraDistance = size.width.coerceAtLeast(1f) * 1.8f
+  }
 }
 
 private val labels = compositionLocalOf { false }

@@ -2670,7 +2670,11 @@ private fun FileRow(
           target.padding(horizontal = 16.dp, vertical = 4.dp),
           horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-          if (selectionMode) MetroCheck(selected, Modifier.size(22.dp))
+          androidx.compose.animation.AnimatedVisibility(
+            visible = selectionMode,
+            enter = if (motion) androidx.compose.animation.expandHorizontally(expandFrom = Alignment.Start) else androidx.compose.animation.EnterTransition.None,
+            exit = if (motion) androidx.compose.animation.shrinkHorizontally(shrinkTowards = Alignment.Start) else androidx.compose.animation.ExitTransition.None,
+          ) { MetroCheck(selected, Modifier.size(22.dp)) }
           visual()
           if (wide) {
             caption(Modifier.weight(1f).align(Alignment.CenterVertically))
