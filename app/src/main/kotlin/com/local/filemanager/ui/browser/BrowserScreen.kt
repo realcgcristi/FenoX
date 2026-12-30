@@ -146,6 +146,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
@@ -799,6 +801,7 @@ internal fun BrowserContent(
   var searchActive by rememberSaveable { mutableStateOf(false) }
   var sizes by rememberSaveable { mutableStateOf(false) }
   val tabs = LocalTabs.current
+  val reveal = LocalReveal.current
   val position = remember(tab) { tab?.let { tabs?.position(it) } }
   val list = rememberLazyGridState(position?.first ?: 0, position?.second ?: 0)
   if (tab != null && tabs != null && !state.loading && !searchActive) DisposableEffect(tab, list) {
@@ -832,6 +835,27 @@ internal fun BrowserContent(
   var organizing by remember { mutableStateOf(false) }
   val messages = rememberCoroutineScope()
   val local = LocalContext.current
+  var landed by rememberSaveable(tab) { mutableStateOf(false) }
+  var marked by remember(tab) { mutableStateOf<String?>(null) }
+  LaunchedEffect(tab, state.loading) {
+    val target = tab?.reveal ?: return@LaunchedEffect
+    if (landed || state.loading) return@LaunchedEffect
+    val index = state.entries.indexOfFirst { it.path == target }
+    if (index < 0) {
+      landed = true
+      snackbarHostState.showSnackbar(local.getString(R.string.paste_error_not_found))
+    } else {
+      val hint = !state.isRoot && !searchActive && !clipboard.isActive
+      list.scrollToItem(index + if (hint) 1 else 0)
+      landed = true
+      marked = target
+      try {
+        delay(2200)
+      } finally {
+        marked = null
+      }
+    }
+  }
   val undoLabel = stringResource(R.string.editor_undo)
   if (organizing) Organize({ organizing = false }) { message, action ->
     organizing = false
@@ -1218,7 +1242,7 @@ internal fun BrowserContent(
           onCopyPath = onCopyPath,
           onLocate = { path ->
             onClearSelection()
-            onOpenPath(path)
+            reveal?.invoke(path) ?: File(path).parent?.let(onOpenPath)
           },
           folder = state.path,
           onEdit = onEdit,
@@ -1381,6 +1405,7 @@ internal fun BrowserContent(
             items(state.entries, key = { it.path }) { entry ->
               val ancestor = if (selectionMode) state.included(entry.path) else null
               FileRow(
+                marked = marked == entry.path,
                 tags = tags,
                 enabled = !state.busy && !state.searching,
                 included = ancestor?.let { stringResource(R.string.included_in, File(it).name) },
@@ -1635,7 +1660,7 @@ private fun SelectionActionBar(
               SheetAction(
                 text = { Text(stringResource(R.string.open_location)) },
                 leadingIcon = { Icon(Icons.Rounded.FolderOpen, null) },
-                onClick = { run { onLocate(parent) } },
+                onClick = { run { onLocate(single.path) } },
               )
             }
             SheetAction(
@@ -2120,6 +2145,7 @@ private val statistics = Dispatchers.IO.limitedParallelism(2)
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun FileRow(
+  marked: Boolean,
   tags: List<Tag>,
   entry: FileEntry,
   grid: Boolean,
@@ -2145,15 +2171,16 @@ private fun FileRow(
   )
   val shape = RoundedCornerShape(if (grid) 24.dp else 22.dp)
   val surface = if (glass) {
-    val ring = if (selected) Modifier.border(2.dp, FmPrimary, shape) else Modifier
+    val ring = if (selected || marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier
     Modifier.crystal(shape).then(ring)
   } else {
     val tile = if (grid) Modifier.padding(4.dp).clip(RoundedCornerShape(20.dp)) else Modifier
-    val fill by animateColorAsState(if (selected) highlight else FmCardBg)
-    tile.background(fill)
+    val fill by animateColorAsState(if (selected || marked) highlight else FmCardBg)
+    tile.background(fill).then(if (marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier)
   }
   val target = surface.fillMaxWidth()
     .semantics {
+      if (marked) liveRegion = LiveRegionMode.Polite
       if (selectionMode) this.selected = selected
       if (included != null) stateDescription = included
       else if (enabled) onLongClick(label) {

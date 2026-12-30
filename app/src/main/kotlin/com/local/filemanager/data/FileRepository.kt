@@ -356,10 +356,46 @@ class FileRepository(internal val context: Context) {
     return last.result.get()
   }
 
-  suspend fun loadAnalysis(force: Boolean = false, progress: (Int) -> Unit = {}): AnalysisStats {
+  internal suspend fun indexed(text: String): AnalysisStats? {
+    val job = currentCoroutineContext()
+    val base = root.path + "/"
+    val show = hidden
+    val found = ArrayList<StorageItem>()
+    val uri = MediaStore.Files.getContentUri("external")
+    val needle = text.replace('%', '_')
+    try {
+      context.contentResolver.query(
+        uri, arrayOf(FileColumns.DATA), "${FileColumns.DISPLAY_NAME} LIKE ?", arrayOf("%$needle%"),
+        "${FileColumns.DATE_MODIFIED} DESC",
+      )?.use { cursor ->
+        while (found.size < 256 && cursor.moveToNext()) {
+          job.ensureActive()
+          val path = cursor.getString(0) ?: continue
+          if (!path.startsWith(base) || !show && path.contains("/.") || Trash.reserved(path) ||
+            FileOperations.staging(path) || path.startsWith(base + "Android/data/") ||
+            path.startsWith(base + "Android/obb/")) continue
+          val file = File(path)
+          if (!file.name.contains(text, ignoreCase = true)) continue
+          val stat = runCatching { Os.lstat(path) }.getOrNull() ?: continue
+          if (!OsConstants.S_ISREG(stat.st_mode) || runCatching { file.canonicalPath }.getOrNull() != path) continue
+          found += StorageItem(file.parent ?: continue, file.name, analyzer.categoryFor(file.name), stat)
+        }
+      }
+    } catch (_: RuntimeException) {
+      job.ensureActive()
+      return null
+    }
+    return if (found.isEmpty()) null else AnalysisStats(storageInfo(), files = found)
+  }
+
+  suspend fun loadAnalysis(force: Boolean = false, filesOnly: Boolean = false, progress: (Int) -> Unit = {}): AnalysisStats {
     val start = version
     val show = hidden
     if (!force) cached(start, show)?.let { return it }
+    if (filesOnly) {
+      val (files, skipped) = scan(root, show, analyzer::categoryFor, progress)
+      return AnalysisStats(storageInfo(), files = files, skipped = skipped)
+    }
     val stats = analyzer.analyze(root, show, storageInfo(), progress)
     snapshot = Snapshot(start, show, stats)
     return stats

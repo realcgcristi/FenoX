@@ -35,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import com.local.filemanager.ui.browser.LocalReveal
 import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.StorageItem
 import com.local.filemanager.data.formatSize
@@ -56,8 +57,9 @@ internal fun Actions(files: List<StorageItem>, enabled: Boolean, browse: (String
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
   ) {
+    val reveal = LocalReveal.current
     files.singleOrNull()?.let { file ->
-      IconButton(onClick = { browse(file.parent) }, enabled = enabled, modifier = Modifier.crystal()) {
+      IconButton(onClick = { reveal?.invoke(file.path) ?: browse(file.parent) }, enabled = enabled, modifier = Modifier.crystal()) {
         Icon(Icons.Rounded.FolderOpen, stringResource(R.string.open_location))
       }
     }

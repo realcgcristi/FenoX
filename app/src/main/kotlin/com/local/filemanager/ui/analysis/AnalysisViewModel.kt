@@ -40,7 +40,9 @@ data class AnalysisUiState(
   val batch: List<Removed> = emptyList(),
 )
 
-class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
+class AnalysisViewModel(private val repository: FileRepository, private val filesOnly: Boolean = false) : ViewModel() {
+  internal suspend fun indexed(text: String) = repository.indexed(text)
+
   val root = repository.root.path
   internal val photos by lazy { PhotoIndex() }
   private val state = MutableStateFlow(AnalysisUiState())
@@ -83,7 +85,7 @@ class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
     scan = viewModelScope.launch {
       val stats = try {
         withContext(Dispatchers.IO) {
-          repository.loadAnalysis(force) { count -> state.update { it.copy(scanned = count) } }
+          repository.loadAnalysis(force, filesOnly) { count -> state.update { it.copy(scanned = count) } }
         }
       } catch (cancelled: CancellationException) {
         throw cancelled

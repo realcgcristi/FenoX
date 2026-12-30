@@ -52,6 +52,7 @@ import com.local.filemanager.ui.browser.LocalTags
 import com.local.filemanager.ui.browser.Collections
 import com.local.filemanager.ui.browser.Opened
 import com.local.filemanager.ui.browser.LocalHex
+import com.local.filemanager.ui.browser.LocalReveal
 import com.local.filemanager.ui.viewer.HexViewer
 import com.local.filemanager.ui.browser.Panel
 import androidx.compose.runtime.CompositionLocalProvider
@@ -181,6 +182,14 @@ private fun Destinations(settingsStore: SettingsStore) {
     }
   }
 
+  fun reveal(file: String) {
+    val parent = File(file).parent ?: return
+    val current = backStack.lastOrNull() as? Browser
+    val tab = current?.tab ?: tabs.target(parent).tab
+    trail.forward.clear()
+    backStack.add(Browser(parent.takeUnless { it == root }, tab, file))
+  }
+
   Launcher(settingsStore, ::browse) { backStack.add(Analysis(StoragePage.Search.name)) }
 
   fun goHome() {
@@ -225,6 +234,7 @@ private fun Destinations(settingsStore: SettingsStore) {
         ),
     ) {
       CompositionLocalProvider(
+        LocalReveal provides ::reveal,
         LocalOpened provides recent, LocalTabs provides tabs, LocalHex provides { backStack.add(HexFile(it)) },
         LocalTags provides { panel { close -> Collections(settingsStore, ::browse, ::open, close) } },
       ) {
@@ -321,7 +331,7 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<Server> { RemoteScreen(::goBack) }
             entry<LibraryKey> { key -> Library(key.apps, ::goBack) }
             entry<Analysis> { key ->
-              val vm: AnalysisViewModel = viewModel { AnalysisViewModel(FileRepository(appContext)) }
+              val vm: AnalysisViewModel = viewModel { AnalysisViewModel(FileRepository(appContext), key.page == StoragePage.Search.name) }
               AnalysisScreen(
                 onMatch = { path, line, scanned ->
                   backStack.add(if (scanned) PreviewFile(path, line - 1) else TextFile(path, line))

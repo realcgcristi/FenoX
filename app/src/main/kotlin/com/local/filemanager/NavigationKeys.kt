@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object Home : NavKey
 
-@Serializable data class Browser(val path: String? = null, val tab: Long = 0) : NavKey
+@Serializable data class Browser(val path: String? = null, val tab: Long = 0, val reveal: String? = null) : NavKey
 
 @Serializable data class DualFolders(val path: String) : NavKey
 

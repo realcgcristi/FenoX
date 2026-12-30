@@ -55,6 +55,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal typealias Panel = @Composable (() -> Unit) -> Unit
+internal val LocalReveal = staticCompositionLocalOf<((String) -> Unit)?> { null }
 internal val LocalHex = staticCompositionLocalOf<(String) -> Unit> { {} }
 internal val LocalPanel = staticCompositionLocalOf<(Panel) -> Unit> { {} }
 
@@ -169,6 +170,7 @@ internal fun FileOptions(
   val context = LocalContext.current
   val resources = LocalResources.current
   val scope = rememberCoroutineScope()
+  val reveal = LocalReveal.current
   fun send(share: Boolean) {
     scope.launch {
       val intent = withContext(Dispatchers.IO) {
@@ -214,7 +216,7 @@ internal fun FileOptions(
       Option(R.string.action_copy, Icons.Rounded.ContentCopy) { clipboard(false) }
       if (move != null) Option(R.string.action_cut, Icons.Rounded.ContentCut) { clipboard(true) }
     }
-    Option(R.string.open_location, Icons.Rounded.FolderOpen) { dismiss(); browse(item.parent) }
+    Option(R.string.open_location, Icons.Rounded.FolderOpen) { dismiss(); reveal?.invoke(item.path) ?: browse(item.parent) }
     CopyPath(item.path, dismiss)
   }
 }

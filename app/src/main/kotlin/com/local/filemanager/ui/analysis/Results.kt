@@ -257,8 +257,7 @@ internal fun Results(
 ) {
   val context = LocalContext.current
   val compact by SettingsStore.get(context).compact.collectAsStateWithLifecycle()
-  val stats = state.stats
-  val ready = !state.loading && !state.busy && state.hasAccess
+  val ready = !state.busy && state.hasAccess && !state.loading
   val apps = page == StoragePage.Apps
   val duplicates = page == StoragePage.Duplicates
   val list = rememberLazyGridState()
@@ -284,13 +283,22 @@ internal fun Results(
   var sort by rememberSaveable {
     mutableStateOf(if (search || page == StoragePage.Recent) SortOption.DateNewest else SortOption.SizeLargest)
   }
+  var early by remember(query, page, state.stats) { mutableStateOf<AnalysisStats?>(null) }
+  LaunchedEffect(query, state.loading, page) {
+    if (search && state.loading && state.stats == null && state.hasAccess && query.text.isNotBlank() &&
+      !query.scanning && !query.pattern) {
+      delay(60)
+      early = withContext(Dispatchers.IO) { viewModel.indexed(query.text) }
+    }
+  }
+  val stats = state.stats ?: early
   var result by remember(stats, page, sort, query, language) { mutableStateOf<Matches?>(null) }
   var progress by remember(stats, page, sort, query, language) { mutableStateOf(0 to 0) }
   val stopped = remember(stats, page, sort, query, language) { AtomicBoolean() }
   var running by remember(stats, page, sort, query, language) { mutableStateOf(scanning && ocr) }
   LaunchedEffect(stats, page, sort, query, language) {
     if (apps || stats == null || ocr && pack == null) return@LaunchedEffect
-    if (search && text.isNotEmpty()) delay(if (scanning) 400L else 120L)
+    if (search && text.isNotEmpty() && early == null) delay(if (scanning) 400L else 60L)
     result = withContext(if (scanning || duplicates) Dispatchers.IO else Dispatchers.Default) {
       if (duplicates) copies(stats) { done, total -> progress = done to total }
       else matches(stats, page, sort, query, recognition, stopped, { result = it }) { done, total -> progress = done to total }
@@ -430,7 +438,7 @@ internal fun Results(
       Box(Modifier.widthIn(max = 760.dp).fillMaxSize(), contentAlignment = Alignment.Center) {
         when {
           !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.padding(24.dp))
-          stats == null && state.loading -> Scanning(state)
+          state.loading && (stats == null || early != null && rows.isNullOrEmpty()) -> Scanning(state)
           stats == null -> Text(stringResource(R.string.analysis_failed), Modifier.padding(24.dp))
           result?.invalid == true -> Text(stringResource(R.string.search_invalid), color = MaterialTheme.colorScheme.error)
           count == 0 && stopped.get() -> Text(stringResource(R.string.ocr_stopped))
@@ -486,7 +494,7 @@ internal fun Results(
                     )
                   }
                   ResultRow(
-                    entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready, compact, picking,
+                    entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready || early != null, compact, picking,
                     selected = entry.path in selection,
                     onSelect = { toggle(item) },
                     onOptions = { options = item },
