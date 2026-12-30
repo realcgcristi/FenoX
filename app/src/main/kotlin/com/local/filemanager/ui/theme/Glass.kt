@@ -2,7 +2,9 @@ package com.local.filemanager.ui.theme
 
 import android.os.Build
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -65,13 +67,26 @@ private class Reflection {
   val intensity = Animatable(0f)
 }
 
+private fun Modifier.press(light: Reflection): Modifier = graphicsLayer {
+  val point = light.point
+  val amount = light.intensity.value
+  if (point != null && size.minDimension > 0f) {
+    transformOrigin = TransformOrigin(
+      (point.x / size.width).coerceIn(0.25f, 0.75f),
+      (point.y / size.height).coerceIn(0.25f, 0.75f),
+    )
+  }
+  scaleX = 1f - amount * minOf(0.035f, 3.dp.toPx() / size.maxDimension.coerceAtLeast(1f))
+  scaleY = scaleX
+}
+
 private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection): Modifier =
   pointerInput(light) {
     coroutineScope {
       awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
         light.point = down.position
-        launch { light.intensity.snapTo(1f) }
+        launch { light.intensity.animateTo(1f, spring(1f, 2200f)) }
         try {
           while (true) {
             val change = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == down.id } ?: break
@@ -80,7 +95,7 @@ private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection):
           }
         } finally {
           launch {
-            light.intensity.animateTo(0f, tween(220))
+            light.intensity.animateTo(0f, spring(0.72f, 490f))
             light.point = null
           }
         }
@@ -90,7 +105,7 @@ private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection):
     val point = light.point
     if (point == null) return@drawWithCache onDrawWithContent { drawContent() }
     val outline = shape.createOutline(size, layoutDirection, this)
-    val rim = Stroke(4.dp.toPx())
+    val rim = Stroke(3.dp.toPx())
     val radius = (size.minDimension * 1.15f).coerceIn(48.dp.toPx(), 112.dp.toPx())
     val glow = Brush.radialGradient(
       0f to Color.White.copy(if (dark) 0.18f else 0.8f),
@@ -102,9 +117,14 @@ private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection):
     val glint = Brush.radialGradient(
       listOf(Color.White, Color.White.copy(0f)), center = point, radius = radius * 1.3f,
     )
+    val opposite = Brush.radialGradient(
+      listOf(Color.White.copy(0.58f), Color.Transparent),
+      center = Offset(size.width - point.x, size.height - point.y), radius = radius,
+    )
     onDrawWithContent {
-      val strength = light.intensity.value
+      val strength = light.intensity.value.coerceIn(0f, 1f)
       drawRect(glow, alpha = strength)
+      drawOutline(outline, opposite, alpha = strength, style = rim)
       drawOutline(outline, glint, alpha = strength * 0.85f, style = rim)
       drawContent()
     }
@@ -148,8 +168,9 @@ fun Modifier.crystal(
       1f to if (night) Color(0xFF353535).copy(alpha) else Color.White.copy(0.76f),
     )
   }
-  return border(1.dp, rim, shape).clip(shape)
-    .background(glaze).reflection(shape, night, remember { Reflection() })
+  val light = remember { Reflection() }
+  return press(light).border(1.dp, rim, shape).clip(shape)
+    .background(glaze).reflection(shape, night, light)
 }
 
 @Composable
@@ -163,7 +184,7 @@ fun Modifier.glass(
   val tint = if (dark) Color(0xFF282828) else Color.White
   if (backdrop == null || LocalOpaque.current) return crystal(shape)
   val light = remember { Reflection() }
-  return drawBackdrop(
+  return press(light).drawBackdrop(
     backdrop = backdrop,
     shape = { shape },
     effects = {
