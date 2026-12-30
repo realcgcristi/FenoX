@@ -28,6 +28,20 @@ material 3 is the default. if you like the way files looks on ios, go to setting
 
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
 
+<p align="center"><b>material 3 expressive</b></p>
+<p align="center">
+  <a href=".github/screenshots/material-home.png"><img src=".github/screenshots/material-home.png" width="31%" alt="Home in Material 3 Expressive"></a>
+  <a href=".github/screenshots/material-downloads.png"><img src=".github/screenshots/material-downloads.png" width="31%" alt="Just added in Downloads in Material 3 Expressive"></a>
+  <a href=".github/screenshots/material-settings.png"><img src=".github/screenshots/material-settings.png" width="31%" alt="Settings in Material 3 Expressive"></a>
+</p>
+
+<p align="center"><b>liquid glass</b></p>
+<p align="center">
+  <a href=".github/screenshots/glass-home.png"><img src=".github/screenshots/glass-home.png" width="31%" alt="Home in Liquid Glass"></a>
+  <a href=".github/screenshots/glass-downloads.png"><img src=".github/screenshots/glass-downloads.png" width="31%" alt="Downloads in Liquid Glass"></a>
+  <a href=".github/screenshots/glass-settings.png"><img src=".github/screenshots/glass-settings.png" width="31%" alt="Settings in Liquid Glass"></a>
+</p>
+
 ## stuff you can do
 
 - hold the FenoX icon on your launcher to open downloads, search or a bookmarked folder
