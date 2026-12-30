@@ -318,7 +318,8 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit) {
   val document = session.document
   val file = document?.file ?: session.original
   val input = session.input
-  val dirty = input.dirty
+  var pending by remember { mutableStateOf(false) }
+  val dirty = input.dirty || pending
   var field by remember(input) { mutableStateOf<CodeField?>(null) }
   val prefs = remember { SettingsStore.get(context) }
   var colorful by remember { mutableStateOf(prefs.syntaxColors) }
@@ -353,7 +354,8 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit) {
     session.saved = null
     if (onSaved != null) {
       afterSave = false
-      onSaved(saved)
+      pending = true
+      if (!input.dirty) onSaved(saved)
     } else {
       FileRepository(context).notifyFilesChanged(listOf(saved.path))
       Toast.makeText(context, resources.getString(R.string.editor_saved, saved.name), Toast.LENGTH_SHORT).show()

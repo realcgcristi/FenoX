@@ -1,0 +1,7 @@
+<resources>
+    <string name="edit_with_fenox">使用 FenoX 编辑</string>
+    <string name="edit_original">更新原文件？</string>
+    <string name="edit_replace">更新原文件</string>
+    <string name="edit_readonly">该应用分享的文件为只读，请选择保存修改的位置。</string>
+    <string name="edit_partial">无法验证原文件。请保存副本并检查原文件。</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="edit_with_fenox">Edit with FenoX</string>
+    <string name="edit_original">Update the original?</string>
+    <string name="edit_replace">Update original</string>
+    <string name="edit_readonly">This app shared a read-only file. Choose where to save your edits.</string>
+    <string name="edit_partial">Couldn’t verify the original. Save a copy and check the original file.</string>
+</resources>

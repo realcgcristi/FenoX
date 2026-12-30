@@ -1,0 +1,7 @@
+<resources>
+    <string name="edit_with_fenox">Editează cu FenoX</string>
+    <string name="edit_original">Actualizezi originalul?</string>
+    <string name="edit_replace">Actualizează originalul</string>
+    <string name="edit_readonly">Aplicația a trimis un fișier doar pentru citire. Alege unde salvezi modificările.</string>
+    <string name="edit_partial">Nu s-a putut verifica fișierul original. Salvează o copie și verifică originalul.</string>
+</resources>

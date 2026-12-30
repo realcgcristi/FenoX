@@ -1,0 +1,7 @@
+<resources>
+    <string name="edit_with_fenox">Изменить в FenoX</string>
+    <string name="edit_original">Обновить оригинал?</string>
+    <string name="edit_replace">Обновить оригинал</string>
+    <string name="edit_readonly">Файл доступен только для чтения. Выберите место для сохранения изменений.</string>
+    <string name="edit_partial">Не удалось проверить оригинал. Сохраните копию и проверьте исходный файл.</string>
+</resources>
