@@ -6,7 +6,7 @@
 <p align="center">Fenox, reimagined.</p>
 
 <p align="center">
-  <a href="#get-it">get it</a> ·
+  <a href="https://github.com/realcgcristi/FenoX/releases">releases</a> ·
   <a href="#remote-storage">remote storage</a> ·
   <a href="#build">build</a> ·
   <a href="https://github.com/realcgcristi/FenoX/actions/workflows/build.yml">ci</a>
@@ -20,7 +20,7 @@ so here's FenoX. a file manager for android with a monochrome material 3 express
 
 ## get it
 
-open the [latest successful build](https://github.com/realcgcristi/FenoX/actions/workflows/build.yml?query=is%3Asuccess), grab `FenoX` under artifacts, unzip it and install the debug apk
+grab the apk from [releases](https://github.com/realcgcristi/FenoX/releases) and install it
 
 android 7 or newer. allow file access if you want to browse local storage. you can connect a folder through the android file picker without giving the app access to everything
 
@@ -59,9 +59,7 @@ tap a file to download it or use upload to pick one from your phone. direct conn
 
 ## updates
 
-open settings and tap check for updates. you can view releases in your browser while signed in to github. for an in-app check, use a fine-grained token with read-only contents access to just this repo. FenoX doesn't save it
-
-this checks stable releases, not every actions build
+open settings and tap check for updates. if there's a newer stable version, tap view releases to grab the apk
 
 ## build
 
