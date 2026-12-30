@@ -179,6 +179,8 @@ private fun Destinations(settingsStore: SettingsStore) {
     }
   }
 
+  Launcher(settingsStore, ::browse) { backStack.add(Analysis(StoragePage.Search.name)) }
+
   fun goHome() {
     while (backStack.size > 1) backStack.removeLastOrNull()
   }

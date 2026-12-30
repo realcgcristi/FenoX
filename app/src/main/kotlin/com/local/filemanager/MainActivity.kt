@@ -1,6 +1,7 @@
 package com.local.filemanager
 
 import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
@@ -17,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.data.AppLanguage
@@ -30,6 +32,18 @@ import com.local.filemanager.data.TransitionMode
 import java.util.Locale
 
 class MainActivity : FenoXActivity() {
+  internal val shortcut = mutableStateOf<Intent?>(null)
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    if (savedInstanceState == null && intent.action == "$packageName.shortcut") shortcut.value = intent
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    if (intent.action == "$packageName.shortcut") shortcut.value = intent
+  }
+
   @Composable
   override fun Content(settings: SettingsStore) = MainNavigation(settingsStore = settings)
 }
