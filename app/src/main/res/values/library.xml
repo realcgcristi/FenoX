@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="installed_apps">Installed apps</string>
     <string name="last_week">Modified in the last 7 days</string>
     <string name="no_apps">No installed apps found</string>

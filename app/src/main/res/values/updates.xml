@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="check_updates">Check for updates</string>
     <string name="updates_browse">View releases</string>
     <string name="updates_retry">Retry</string>

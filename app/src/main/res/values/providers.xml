@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="providers">Connected folders</string>
     <string name="provider_hint">Choose a folder from an app in the Android file picker. FenoX keeps access until you disconnect it.</string>
     <string name="provider_add">Connect a folder</string>

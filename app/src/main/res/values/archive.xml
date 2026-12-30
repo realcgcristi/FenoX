@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="archive_browse">Browse archive</string>
     <string name="archive_destination">Change destination</string>
     <string name="archive_clear">Clear</string>

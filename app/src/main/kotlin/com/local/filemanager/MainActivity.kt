@@ -2,8 +2,8 @@ package com.local.filemanager
 
 import android.content.Context
 import android.content.res.Configuration
-import android.content.res.Resources
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -45,7 +45,7 @@ abstract class FenoXActivity : ComponentActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-    Locale.setDefault(attachedLanguage.defaultLocale())
+    if (Build.VERSION.SDK_INT < 33) Locale.setDefault(resources.configuration.locales[0])
 
     enableEdgeToEdge()
     val settings = SettingsStore.get(this)
@@ -62,7 +62,7 @@ abstract class FenoXActivity : ComponentActivity() {
       }
 
       // Language is applied in attachBaseContext, so a new choice rebuilds the activity.
-      LaunchedEffect(appLanguage) {
+      if (Build.VERSION.SDK_INT < 33) LaunchedEffect(appLanguage) {
         if (appLanguage != attachedLanguage) recreate()
       }
 
@@ -80,16 +80,18 @@ abstract class FenoXActivity : ComponentActivity() {
       }
     }
   }
+
+  override fun onResume() {
+    super.onResume()
+    SettingsStore.get(this).syncLanguage()
+  }
 }
 
 /** Wraps [this] context with the chosen language; [AppLanguage.System] keeps the device language. */
 internal fun AppLanguage.localizedContext(base: Context): Context {
-  val tag = languageTag ?: return base
+  if (Build.VERSION.SDK_INT >= 33) return base
+  val selected = locale ?: return base
   val configuration = Configuration(base.resources.configuration)
-  configuration.setLocale(Locale.forLanguageTag(tag))
+  configuration.setLocale(selected)
   return base.createConfigurationContext(configuration)
 }
-
-/** Locale for dates and numbers: the chosen language, or the device language for System. */
-private fun AppLanguage.defaultLocale(): Locale =
-  languageTag?.let(Locale::forLanguageTag) ?: Resources.getSystem().configuration.locales[0]

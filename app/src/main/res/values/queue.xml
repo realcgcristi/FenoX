@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="queue_title">Play queue</string>
     <string name="queue_options">Options for %1$s</string>
     <string name="queue_up">Move up</string>

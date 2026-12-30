@@ -1,0 +1,12 @@
+<resources>
+    <string name="cat_cloud">Nuage</string>
+    <string name="delete_title">Placer dans la corbeille?</string>
+    <string name="remote_upload">Téléverser</string>
+    <string name="providers_title">Fournisseurs de stockage infonuagique et réseau</string>
+    <string name="remote_duplicate">Ce nom est déjà pris. Renommez le fichier avant de le téléverser.</string>
+    <string name="editor_leave">Enregistrer les modifications avant de quitter?</string>
+    <string name="edit_original">Mettre à jour l’original?</string>
+    <string name="queue_title">File d’attente de lecture</string>
+    <string name="queue_remove">Retirer de la file d’attente</string>
+    <string name="review_leave">Abandonner vos choix?</string>
+</resources>

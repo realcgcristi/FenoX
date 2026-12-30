@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="review_keep">Keep</string>
     <string name="review_hint">Swipe left for Trash, right to keep</string>
     <string name="review_later">Nothing moves until you confirm.</string>

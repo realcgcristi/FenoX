@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <style name="CodeInputTheme">
         <item name="android:editTextStyle">@style/CodeInputField</item>
     </style>

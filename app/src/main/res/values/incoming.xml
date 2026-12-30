@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="save_to_fenox">Save to FenoX</string>
     <string name="received">Saved %1$d of %2$d</string>
     <string name="share_note">Files with matching names will be numbered.</string>

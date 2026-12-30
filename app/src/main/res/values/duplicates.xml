@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="storage_duplicates">Duplicate files</string>
     <string name="storage_duplicates_hint">Compare contents and keep one copy</string>
     <string name="storage_checking">Comparing file contents…</string>

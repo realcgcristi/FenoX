@@ -15,6 +15,8 @@ android {
     versionName = "1.6.1"
   }
 
+  bundle.language.enableSplit = false
+
   buildTypes {
     release {
       isMinifyEnabled = false

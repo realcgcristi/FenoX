@@ -1,6 +1,10 @@
 package com.local.filemanager.data
 
+import android.app.LocaleManager
 import android.content.Context
+import android.os.Build
+import android.os.LocaleList
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,12 +19,22 @@ enum class TransitionMode { Fade, Instant }
  * App display language chosen in Settings. [System] follows the device language;
  * the others override it with their BCP 47 tag.
  */
-enum class AppLanguage(val languageTag: String?) {
-  System(null),
-  English("en"),
-  SimplifiedChinese("zh-CN"),
-  Romanian("ro"),
-  Russian("ru"),
+data class AppLanguage(val locale: Locale?) {
+  companion object {
+    val System = AppLanguage(null)
+
+    internal fun saved(value: String?): AppLanguage {
+      val tag = when (value) {
+        null, "System" -> return System
+        "English" -> "en-US"
+        "SimplifiedChinese" -> "zh-Hans-CN"
+        "Romanian" -> "ro-RO"
+        "Russian" -> "ru-RU"
+        else -> value
+      }
+      return AppLanguage(Locale.forLanguageTag(tag).takeIf { it.language.isNotEmpty() })
+    }
+  }
 }
 
 data class HomeLayout(
@@ -31,6 +45,7 @@ data class HomeLayout(
 
 class SettingsStore private constructor(context: Context) {
 
+  private val app = context.applicationContext
   private val prefs = context.applicationContext
     .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
@@ -101,7 +116,7 @@ class SettingsStore private constructor(context: Context) {
   private val _transitionMode = MutableStateFlow(readTransitionMode())
   val transitionMode: StateFlow<TransitionMode> = _transitionMode.asStateFlow()
 
-  private val _appLanguage = MutableStateFlow(readAppLanguage())
+  private val _appLanguage = MutableStateFlow(readAppLanguage(app))
   /** Language override picked in Settings; System follows the device language. */
   val appLanguage: StateFlow<AppLanguage> = _appLanguage.asStateFlow()
 
@@ -143,8 +158,17 @@ class SettingsStore private constructor(context: Context) {
 
   fun setAppLanguage(language: AppLanguage) {
     if (_appLanguage.value == language) return
-    prefs.edit().putString(KEY_LANGUAGE, language.name).apply()
+    if (Build.VERSION.SDK_INT >= 33) {
+      val manager = requireNotNull(app.getSystemService(LocaleManager::class.java))
+      manager.applicationLocales = language.locale?.let { LocaleList(it) } ?: LocaleList.getEmptyLocaleList()
+    } else {
+      prefs.edit().putString(KEY_LANGUAGE, language.locale?.toLanguageTag()).apply()
+    }
     _appLanguage.value = language
+  }
+
+  fun syncLanguage() {
+    if (Build.VERSION.SDK_INT >= 33) _appLanguage.value = readAppLanguage(app)
   }
 
   fun setMediaGridColumns(columns: Int) {
@@ -186,11 +210,6 @@ class SettingsStore private constructor(context: Context) {
     return TransitionMode.entries.firstOrNull { it.name == stored } ?: TransitionMode.Fade
   }
 
-  private fun readAppLanguage(): AppLanguage {
-    val stored = prefs.getString(KEY_LANGUAGE, null)
-    return AppLanguage.entries.firstOrNull { it.name == stored } ?: AppLanguage.System
-  }
-
   private fun readGridColumns(): Int =
     prefs.getInt(KEY_GRID_COLUMNS, DEFAULT_GRID_COLUMNS).coerceIn(MIN_GRID_COLUMNS, MAX_GRID_COLUMNS)
 
@@ -226,14 +245,20 @@ class SettingsStore private constructor(context: Context) {
         instance ?: SettingsStore(context).also { instance = it }
       }
 
-    /**
-     * Reads the saved language directly from preferences, without creating the singleton.
-     * Used by the activity before it is attached so resources already use the chosen language.
-     */
     fun readAppLanguage(context: Context): AppLanguage {
-      val stored = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        .getString(KEY_LANGUAGE, null)
-      return AppLanguage.entries.firstOrNull { it.name == stored } ?: AppLanguage.System
+      val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+      val stored = prefs.getString(KEY_LANGUAGE, null)
+      if (Build.VERSION.SDK_INT < 33) return AppLanguage.saved(stored)
+      val manager = requireNotNull(context.getSystemService(LocaleManager::class.java))
+      val current = manager.applicationLocales
+      if (stored != null) {
+        // migrate the old override once so a later system reset stays reset
+        val legacy = AppLanguage.saved(stored).locale
+        if (current.isEmpty && legacy != null) manager.applicationLocales = LocaleList(legacy)
+        prefs.edit().remove(KEY_LANGUAGE).apply()
+        if (current.isEmpty) return AppLanguage(legacy)
+      }
+      return if (current.isEmpty) AppLanguage.System else AppLanguage(current[0])
     }
   }
 }

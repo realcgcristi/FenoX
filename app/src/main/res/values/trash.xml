@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="trash">Trash</string>
     <string name="trash_hint">Items in Trash still use storage. They stay here until you restore or permanently delete them.</string>
     <string name="trash_empty">Trash is empty</string>

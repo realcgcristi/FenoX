@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="storage_search">Search files</string>
     <string name="storage_any_size">Any size</string>
     <string name="storage_small">Under 1 MB</string>

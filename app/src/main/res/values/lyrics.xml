@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="lyrics">Lyrics</string>
     <string name="lyrics_embedded">Embedded</string>
     <string name="lyrics_file">Local file</string>

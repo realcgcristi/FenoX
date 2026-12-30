@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="quick_look">Quick Look</string>
     <string name="quick_open">Open</string>
     <string name="quick_previous">Previous file</string>

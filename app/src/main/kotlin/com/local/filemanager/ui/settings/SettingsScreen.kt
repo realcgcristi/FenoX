@@ -205,7 +205,7 @@ internal fun SettingsContent(
         shapes = ListItemDefaults.segmentedShapes(rows - 1, rows),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Translate, null) },
-        supportingContent = { Text(stringResource(appLanguage.labelRes())) },
+        supportingContent = { Text(appLanguage.label()) },
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.settings_language)) }
     }
@@ -306,6 +306,7 @@ internal fun SettingsPage(
   @StringRes title: Int,
   onBack: () -> Unit,
   modifier: Modifier,
+  scrollable: Boolean = true,
   content: @Composable () -> Unit,
 ) {
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -344,8 +345,9 @@ internal fun SettingsPage(
     val inset = if (glass) Modifier.padding(bottom = padding.calculateBottomPadding()) else Modifier.padding(padding)
     Box(Modifier.fillMaxSize().then(inset), contentAlignment = Alignment.TopCenter) {
       Column(
-        Modifier.widthIn(max = 640.dp).fillMaxWidth().source(backdrop).verticalScroll(rememberScrollState())
-          .padding(start = 16.dp, end = 16.dp, top = if (glass) top else 0.dp, bottom = 24.dp),
+        Modifier.widthIn(max = 640.dp).fillMaxWidth().source(backdrop)
+          .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier.fillMaxHeight())
+          .padding(start = 16.dp, end = 16.dp, top = if (glass) top else 0.dp, bottom = if (scrollable) 24.dp else 0.dp),
       ) { content() }
     }
   }
@@ -375,7 +377,7 @@ fun SettingsScreenDarkPreview() {
     SettingsContent(
       themeMode = ThemeMode.Dark,
       transitionMode = TransitionMode.Instant,
-      appLanguage = AppLanguage.Romanian,
+      appLanguage = AppLanguage.saved("ro-RO"),
       versionName = "1.5",
       onSelectTheme = {},
       onSelectTransition = {},

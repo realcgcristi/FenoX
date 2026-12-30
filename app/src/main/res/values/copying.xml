@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="copy_rate">%1$s/s</string>
     <string name="copy_interrupted">Copy interrupted</string>
     <string name="copy_unfinished">Unfinished items to copy to %2$s: %1$d. Retry restarts these items from the beginning.</string>

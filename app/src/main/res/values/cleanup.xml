@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="storage_folders">Largest folders</string>
     <string name="storage_folders_hint">Includes files in subfolders</string>
     <string name="storage_scope">Files in main storage that FenoX can read. Private app data is excluded.</string>

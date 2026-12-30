@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="search_subfolders">Search subfolders</string>
     <string name="search_scanning">Searching subfolders…</string>
     <string name="search_truncated">Search limit reached. Try a more specific name or a smaller folder.</string>

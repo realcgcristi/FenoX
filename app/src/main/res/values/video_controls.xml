@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="video_back">Rewind 10 seconds</string>
     <string name="video_forward">Forward 10 seconds</string>
     <string name="video_mute">Mute</string>

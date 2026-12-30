@@ -26,6 +26,8 @@ android 7 or newer. allow file access if you want to browse local storage. you c
 
 material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too
 
+FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
+
 ## stuff you can do
 
 - jump straight into downloads, documents, photos, videos, music or files modified in the last week
@@ -93,5 +95,7 @@ the apk ends up in `app/build/outputs/apk/debug/`
 ## credits
 
 forked from [nighter000/Fenox](https://github.com/nighter000/Fenox). thanks to nighter for the original app
+
+some translations use labels from [android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/) and [its files app](https://android.googlesource.com/platform/packages/apps/DocumentsUI/+/refs/heads/main/res/). the translations are machine-assisted. if something sounds off, [let me know](https://github.com/realcgcristi/FenoX/issues)
 
 [apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights)

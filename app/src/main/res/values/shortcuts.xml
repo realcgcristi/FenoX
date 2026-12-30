@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="home_customize">Customize home</string>
     <string name="home_reset">Reset shortcuts</string>
     <string name="home_pinned">Pinned</string>

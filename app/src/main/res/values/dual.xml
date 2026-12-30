@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="dual_panes">Dual panes</string>
     <string name="dual_hint">Hold and drag to the other pane</string>
     <string name="dual_transfer">Transfer</string>

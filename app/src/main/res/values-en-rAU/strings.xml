@@ -1,0 +1,5 @@
+<resources>
+    <string name="settings_theme_dark_desc">Low-light friendly dark colours</string>
+    <string name="editor_colors">Syntax colours</string>
+    <string name="home_customize">Customise home</string>
+</resources>
