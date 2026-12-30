@@ -8,4 +8,5 @@
     <string name="clear_history">Clear history</string>
     <string name="history_hint">Swipe right to go back or left to go forward.</string>
     <string name="transfer_changed">The file or destination changed. Select it again.</string>
+    <string name="range_hint">Tap to toggle · Hold and drag to select a range</string>
 </resources>

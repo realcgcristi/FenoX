@@ -1231,7 +1231,7 @@ internal fun BrowserContent(
             if (hint) {
               item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(
-                  stringResource(R.string.selection_hint),
+                  stringResource(if (selectionMode) R.string.range_hint else R.string.selection_hint),
                   Modifier.padding(start = if (grid || glass) 8.dp else 20.dp, end = 12.dp, bottom = 8.dp),
                   color = FmTextSecondary,
                   style = MaterialTheme.typography.bodySmall,

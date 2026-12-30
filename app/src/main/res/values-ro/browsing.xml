@@ -8,4 +8,5 @@
     <string name="clear_history">Șterge istoricul</string>
     <string name="history_hint">Glisează la dreapta pentru a reveni sau la stânga pentru a avansa.</string>
     <string name="transfer_changed">Fișierul sau destinația s-a schimbat. Selectează din nou.</string>
+    <string name="range_hint">Atinge pentru a schimba selecția · Ține apăsat și trage pentru a selecta mai multe</string>
 </resources>
