@@ -47,9 +47,10 @@ object FileClipboard {
     _state.value = if (list.isEmpty()) FileClipboardState() else FileClipboardState(ClipboardMode.Cut, list)
   }
 
-  fun finish(start: FileClipboardState, result: PasteResult): FileClipboardState? {
+  fun finish(start: FileClipboardState, result: PasteResult, merged: Set<String> = emptySet()): FileClipboardState? {
     if (_state.value !== start || (!result.cut && !result.stopped && result.failed.isEmpty())) return null
     val done = result.completedSources.toMutableSet()
+    if (!result.stopped && result.failed.isEmpty() && result.skipped.isEmpty()) done.addAll(merged)
     result.failed.filter { it.issue == PasteIssue.NotFound || it.issue == PasteIssue.Changed }.forEach { done += it.path }
     val remaining = start.paths.filterNot { it in done }
     val next = if (remaining.isEmpty()) FileClipboardState() else start.copy(paths = remaining)
@@ -162,6 +163,7 @@ data class PasteResult(
   val failed: List<PasteFailure> = emptyList(),
   val cut: Boolean = false,
   val stopped: Boolean = false,
+  val skipped: List<String> = emptyList(),
 ) {
   val pastedCount: Int get() = completedSources.size
   val failedCount: Int get() = failed.size
@@ -209,7 +211,7 @@ object FileOperations {
     }
   }
 
-  private fun numberedName(name: String, isDirectory: Boolean, index: Int): String {
+  internal fun numberedName(name: String, isDirectory: Boolean, index: Int): String {
     if (isDirectory) return "$name ($index)"
     val dot = name.lastIndexOf('.')
     // Leave hidden files without an extension (e.g. ".nomedia") intact.
@@ -237,6 +239,8 @@ object FileOperations {
     unchangedSource: (String) -> Boolean = { true },
     preparing: (Int, File, File) -> Unit = { _, _, _ -> },
     completed: (File, File) -> Unit = { _, _ -> },
+    destination: (File) -> File? = { null },
+    publish: ((File, File) -> Unit)? = null,
   ): PasteResult {
     var stopped = false
     val completedSources = ArrayList<String>()
@@ -277,9 +281,9 @@ object FileOperations {
         unchanged += raw
         continue
       }
-      val target = uniqueDestination(destinationDir, source.name, source.isDirectory)
+      val target = destination(source) ?: uniqueDestination(destinationDir, source.name, source.isDirectory)
       try {
-        val moved = transfer(source, target, cut, cancelled, transferred, unchangedSource, buffer) {
+        val moved = transfer(source, target, cut, cancelled, transferred, unchangedSource, buffer, publish) {
           preparing(index, target, it)
         }
         if (!moved) {
@@ -381,11 +385,16 @@ object FileOperations {
     transferred: (File, Int) -> Unit,
     unchangedSource: (String) -> Boolean,
     buffer: ByteArray,
+    publish: ((File, File) -> Unit)?,
     preparing: (File) -> Unit,
   ): Boolean {
     if (cancelled()) throw Stopped()
     if (!unchangedSource(source.path)) throw Changed()
-    if (target.exists()) throw IOException()
+    if (cut && publish != null) {
+      publish(source, source)
+      return true
+    }
+    if (publish == null && target.exists()) throw IOException()
     if (cut && source.renameTo(target)) return true
     // a partial recursive delete would leave neither folder safe to roll back
     if (cut && !source.isFile) return false
@@ -400,7 +409,8 @@ object FileOperations {
       if (!unchangedSource(source.path) || source.lastModified() != modified || (source.isFile && temporary.length() != source.length())) {
         throw Changed()
       }
-      if (target.exists() || !temporary.renameTo(target)) throw IOException()
+      if (publish != null) publish(source, temporary)
+      else if (target.exists() || !temporary.renameTo(target)) throw IOException()
     } catch (error: Exception) {
       for (file in created.asReversed()) runCatching { file.delete() }
       throw error

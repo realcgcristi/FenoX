@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="paste_conflict">Name already in use</string>
+    <string name="paste_existing">Already here</string>
+    <string name="paste_incoming">Incoming</string>
+    <string name="paste_keep">Keep both</string>
+    <string name="paste_skip">Skip</string>
+    <string name="paste_merge">Merge folders</string>
+    <string name="paste_merge_hint">Review conflicts inside both folders. Moving leaves the original folders in place for Undo.</string>
+    <string name="paste_replace_hint">The existing item goes to Trash. You can restore it from there.</string>
+    <string name="paste_apply">Use this choice for similar conflicts</string>
+    <string name="paste_skipped">Skipped %1$d</string>
+</resources>

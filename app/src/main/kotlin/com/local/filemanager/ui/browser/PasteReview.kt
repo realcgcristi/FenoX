@@ -1,0 +1,158 @@
+package com.local.filemanager.ui.browser
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.local.filemanager.R
+import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.FileOperations
+import com.local.filemanager.data.formatSize
+import com.local.filemanager.transfer.Choice
+import com.local.filemanager.transfer.Conflict
+import com.local.filemanager.transfer.Decision
+import com.local.filemanager.transfer.Paste
+import com.local.filemanager.ui.icons.FolderBadge
+import com.local.filemanager.ui.icons.FolderThumbnail
+import com.local.filemanager.ui.icons.rememberFolder
+import com.local.filemanager.ui.icons.Thumbnail
+import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.crystal
+import java.io.File
+import java.text.DateFormat
+import java.util.Date
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
+
+@Composable
+internal fun PasteReview() {
+  val pending by Paste.conflict.collectAsStateWithLifecycle()
+  pending?.let { conflict ->
+    key(conflict) { Review(conflict) }
+  }
+}
+
+@Composable
+private fun Review(conflict: Conflict) {
+  var selected by rememberSaveable { mutableStateOf(Choice.Both) }
+  var name by rememberSaveable { mutableStateOf(conflict.next.name) }
+  var apply by rememberSaveable { mutableStateOf(false) }
+  val choices = remember {
+    buildMap {
+      put(Choice.Both, R.string.paste_keep)
+      put(Choice.Skip, R.string.paste_skip)
+      put(Choice.Rename, R.string.action_rename)
+      if (conflict.replace) put(Choice.Replace, R.string.editor_replace)
+      if (conflict.merge) put(Choice.Merge, R.string.paste_merge)
+    }
+  }
+  var available by remember { mutableStateOf<String?>(null) }
+  val error by produceState<Int?>(null, name, selected) {
+    value = when {
+      selected != Choice.Rename -> null
+      !FileOperations.isValidName(name) -> R.string.rename_error_invalid
+      withContext(Dispatchers.IO) { conflict.available(name) } -> {
+        available = name
+        null
+      }
+      else -> R.string.rename_error_exists
+    }
+  }
+  fun cancel() { conflict.answer.complete(null) }
+  BrowserSheet(stringResource(R.string.paste_conflict), ::cancel) {
+    Item(R.string.paste_incoming, conflict.incoming)
+    Item(R.string.paste_existing, conflict.existing)
+    FlowRow(
+      Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      choices.forEach { (choice, label) ->
+        FilterChip(
+          selected = selected == choice, onClick = { selected = choice; apply = false },
+          label = { Text(stringResource(label)) },
+          modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = selected == choice),
+        )
+      }
+    }
+    when (selected) {
+      Choice.Both -> Detail(stringResource(R.string.rename_label) + " · " + conflict.next.name)
+      Choice.Replace -> Detail(stringResource(R.string.paste_replace_hint))
+      Choice.Merge -> Detail(stringResource(R.string.paste_merge_hint))
+      Choice.Skip -> Unit
+      Choice.Rename -> OutlinedTextField(
+        value = name, onValueChange = { name = it }, singleLine = true,
+        label = { Text(stringResource(R.string.rename_label)) },
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
+        isError = error != null,
+        supportingText = { error?.let { Text(stringResource(it, name)) } },
+      )
+    }
+    if (conflict.more && selected != Choice.Rename) {
+      Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+          .toggleable(value = apply, role = Role.Checkbox, onValueChange = { apply = it }),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Checkbox(checked = apply, onCheckedChange = null, modifier = Modifier.padding(horizontal = 14.dp))
+        Text(stringResource(R.string.paste_apply), style = MaterialTheme.typography.bodyMedium)
+      }
+    }
+    FlowRow(
+      Modifier.fillMaxWidth().imePadding().padding(top = 8.dp),
+      horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+    ) {
+      TextButton(onClick = ::cancel) { Text(stringResource(R.string.rename_cancel)) }
+      ActionButton(
+        enabled = selected != Choice.Rename || (error == null && available == name),
+        onClick = { conflict.answer.complete(Decision(selected, name, apply)) },
+      ) { Text(stringResource(choices.getValue(selected))) }
+    }
+  }
+}
+
+@Composable
+private fun Item(label: Int, file: File) {
+  val locale = LocalResources.current.configuration.locales[0]
+  val dates = remember(locale) { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale) }
+  val entry by produceState<FileEntry?>(null, file) {
+    value = withContext(Dispatchers.IO) {
+      val job = currentCoroutineContext()
+      FileEntry(file.name, file.path, file.isDirectory, FileOperations.bytes(listOf(file.path)) { !job.isActive }, file.lastModified())
+    }
+  }
+  Row(
+    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+    horizontalArrangement = Arrangement.spacedBy(14.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    val icon = Modifier.size(44.dp)
+    val item = entry
+    if (item == null) Spacer(icon)
+    else if (item.isDirectory) FolderThumbnail(rememberFolder(item, false, 0), icon, FolderBadge.None)
+    else Thumbnail(item, icon)
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+      Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+      if (item != null) Text(
+        formatSize(item.sizeBytes) + " · " + dates.format(Date(item.lastModified)),
+        style = MaterialTheme.typography.bodySmall,
+      )
+      Text(
+        file.parent.orEmpty(), style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+      )
+    }
+  }
+}

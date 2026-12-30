@@ -72,16 +72,20 @@ internal class Transfer(
   private val context: Context,
   recovery: Interrupted?,
   val incoming: List<Attachment>? = null,
+  val plan: PastePlan? = null,
 ) {
   val cut = clipboard.mode == ClipboardMode.Cut
   var undo: Undo.Action? = null
     private set
   private val resolver = context.contentResolver
-  private val journal = if (cut || incoming != null) null else Journal(context, id)
+  private val paths = plan?.paths ?: clipboard.paths
+  private val journal = if (cut || incoming != null || plan?.entries?.any {
+    it.target.parentFile != destination || it.target.name != it.source.name || it.replace != null
+  } == true) null else Journal(context, id)
 
   private val originals = CoroutineScope(Dispatchers.IO).async {
     val target = recovery?.id ?: stamp(destination.path, true)
-    val sources = if (incoming != null) emptyMap() else recovery?.paths ?: clipboard.paths.associateWith {
+    val sources = if (incoming != null) emptyMap() else recovery?.paths ?: paths.associateWith {
       ensureActive()
       stamp(it)
     }
@@ -119,7 +123,7 @@ internal class Transfer(
 
     val total = when {
       cut -> 0L
-      incoming == null -> FileOperations.bytes(clipboard.paths, ::cancelled)
+      incoming == null -> FileOperations.bytes(paths, ::cancelled)
       incoming.any { it.bytes == null } -> 0L
       else -> incoming.sumOf { it.bytes ?: 0L }
     }
@@ -164,23 +168,31 @@ internal class Transfer(
       )
     }
     val recorder = Undo.Recorder(if (cut) Undo.Kind.Move else Undo.Kind.Copy)
+    val publish = plan?.let { prepared ->
+      { source: File, staged: File ->
+        prepared.bySource.getValue(source.path).publish(context, staged) { !state.value.stopping }
+      }
+    }
     return FileOperations.paste(
-      clipboard.paths, destination, cut,
+      paths, destination, cut,
       cancelled = ::cancelled,
       progress = {
-        index = it
-        report(File(clipboard.paths[it]))
+        index = plan?.entries?.get(it)?.root ?: it
+        report(File(paths[it]))
       },
       transferred = { file, count ->
         copied += count
         report(file)
       },
       unchangedSource = { path ->
-        target != null && stamp(destination.path, true) == target && sources[path]?.let { it == stamp(path) } == true
+        target != null && stamp(destination.path, true) == target && sources[path]?.let { it == stamp(path) } == true &&
+          plan?.bySource?.get(path)?.ready() != false
       },
       preparing = { position, file, stage -> journal?.start(position, file, stage) },
       completed = recorder::add,
-    ).also { undo = recorder.save(context) }
+      destination = { plan?.bySource?.get(it.path)?.target },
+      publish = publish,
+    ).copy(skipped = plan?.skipped.orEmpty()).also { undo = recorder.save(context) }
   }
 }
 
@@ -199,9 +211,10 @@ class TransferService : Service() {
 
     internal fun enqueue(
       context: Context, clipboard: FileClipboardState, destination: File, recovery: Interrupted? = null,
-      incoming: List<Attachment>? = null,
+      incoming: List<Attachment>? = null, plan: PastePlan? = null,
     ): Boolean {
       if (!clipboard.isActive) return false
+      if (plan == null && incoming == null && recovery == null) return Paste.request(context, clipboard, destination)
       val current = pending.value
       if (current.isEmpty() || incoming != null) {
         try {
@@ -225,7 +238,7 @@ class TransferService : Service() {
         }
         if (duplicate) return false
       }
-      pending.value = current + Transfer(++next, clipboard, destination, context.applicationContext, recovery, incoming)
+      pending.value = current + Transfer(++next, clipboard, destination, context.applicationContext, recovery, incoming, plan)
       return true
     }
 
@@ -337,7 +350,7 @@ class TransferService : Service() {
           release()
         }
         if (transfer.incoming == null) {
-          val retry = FileClipboard.finish(transfer.clipboard, result)
+          val retry = FileClipboard.finish(transfer.clipboard, result, transfer.plan?.merged.orEmpty())
           if (result.cut) FileClipboard.prune(result.completedSources)
           results.trySend(Triple(result, retry, transfer.undo))
         } else {

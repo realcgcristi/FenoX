@@ -657,6 +657,7 @@ private fun Controls(transfer: Transfer, progress: Progress?) {
 
 @Composable
 internal fun TransferFeedback(active: Boolean, modifier: Modifier = Modifier) {
+  PasteReview()
   val host = remember { SnackbarHostState() }
   val context = LocalContext.current
   val undoLabel = stringResource(R.string.editor_undo)
@@ -715,6 +716,7 @@ private fun pasteResultMessage(context: Context, result: PasteResult, retry: Boo
     if (result.failedCount > 1) parts += context.getString(R.string.paste_partial_failed, result.failedCount)
     parts += failure
   }
+  if (result.skipped.isNotEmpty()) parts += context.getString(R.string.paste_skipped, result.skipped.size)
   if (result.unchanged.isNotEmpty()) {
     parts += context.getString(R.string.paste_unchanged, result.unchanged.size)
   }

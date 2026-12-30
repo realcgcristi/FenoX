@@ -1,0 +1,219 @@
+package com.local.filemanager.transfer
+
+import android.content.Context
+import android.os.Build
+import android.os.Environment
+import android.system.Os
+import android.widget.Toast
+import com.local.filemanager.R
+import com.local.filemanager.data.ClipboardMode
+import com.local.filemanager.data.FileClipboardState
+import com.local.filemanager.data.FileOperations
+import com.local.filemanager.data.Trash
+import com.local.filemanager.ui.browser.available
+import java.io.File
+import java.util.Locale
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+internal enum class Choice { Both, Skip, Rename, Replace, Merge }
+
+internal class Decision(val choice: Choice, val name: String, val repeat: Boolean)
+
+internal class Conflict(
+  val incoming: File,
+  val existing: File,
+  val next: File,
+  val replace: Boolean,
+  val merge: Boolean,
+  val more: Boolean,
+  val available: (String) -> Boolean,
+) {
+  val answer = CompletableDeferred<Decision?>()
+}
+
+internal fun version(file: File): String? = runCatching {
+  val stat = Os.lstat(file.path)
+  val id = "${stat.st_dev}:${stat.st_ino}:${stat.st_size}:${stat.st_mtime}:${stat.st_ctime}"
+  if (Build.VERSION.SDK_INT >= 27) "$id:${stat.st_mtim.tv_nsec}:${stat.st_ctim.tv_nsec}" else id
+}.getOrNull()
+
+internal data class Step(
+  val source: File,
+  val target: File,
+  val root: Int,
+  val original: String,
+  val parent: String,
+  val replace: String? = null,
+) {
+  fun ready(): Boolean = runCatching {
+    original == version(source) && parent == stamp(target.parent!!, true) &&
+      !FileOperations.staging(source.path) && !FileOperations.staging(target.path) &&
+      source.canonicalFile == source && target.canonicalFile == target
+  }.getOrDefault(false)
+
+  fun publish(context: Context, staged: File, valid: () -> Boolean) {
+    check(ready() && valid())
+    val old = if (replace == null) null else checkNotNull(Trash.move(context, listOf(target.path)) {
+      Trash.signature(target) == replace && ready() && valid()
+    }.singleOrNull())
+    try {
+      Trash.transfer(staged, target, staged.isDirectory) { ready() && valid() }
+    } catch (error: Exception) {
+      if (old != null && !target.exists()) Trash.restore(context, old)
+      throw error
+    }
+  }
+}
+
+internal class PastePlan(
+  val entries: List<Step>,
+  val skipped: List<String>,
+  val merged: Set<String>,
+) {
+  val paths = entries.map { it.source.path }
+  val bySource = entries.associateBy { it.source.path }
+}
+
+internal object Paste {
+  private val current = MutableStateFlow<Conflict?>(null)
+  val conflict = current.asStateFlow()
+  private var planning: Job? = null
+
+  fun request(context: Context, clipboard: FileClipboardState, destination: File): Boolean {
+    if (planning?.isActive == true) return false
+    val app = context.applicationContext
+    planning = CoroutineScope(Dispatchers.Main).launch {
+      try {
+        val plan = withContext(Dispatchers.IO) { prepare(clipboard, destination) } ?: return@launch
+        val error = when {
+          plan.entries.isEmpty() -> app.getString(R.string.paste_skipped, plan.skipped.size)
+          !TransferService.enqueue(app, clipboard, destination, plan = plan) -> app.getString(R.string.clipboard_busy)
+          else -> null
+        }
+        if (error != null) Toast.makeText(app, error, Toast.LENGTH_SHORT).show()
+      } catch (_: Exception) {
+        Toast.makeText(app, app.getString(R.string.transfer_changed), Toast.LENGTH_LONG).show()
+      } finally {
+        current.value = null
+      }
+    }
+    return true
+  }
+
+  private class Candidate(val source: File, val parent: File, val root: Int) {
+    val original = checkNotNull(version(source))
+    val parentId = checkNotNull(stamp(parent.path, true))
+  }
+
+  private suspend fun prepare(clipboard: FileClipboardState, directory: File): PastePlan? {
+    val root = Environment.getExternalStorageDirectory()
+    check(directory.available(root))
+    val destination = checkNotNull(stamp(directory.path, true))
+    val pending = ArrayDeque<Candidate>()
+    val sources = clipboard.paths.map { Trash.original(it) }
+    val selected = sources.mapTo(HashSet()) { it.path.lowercase(Locale.ROOT) }
+    sources.forEachIndexed { index, source ->
+      check(!directory.startsWith(source))
+      var parent = source.parentFile
+      while (parent != null && parent != root) {
+        check(parent.path.lowercase(Locale.ROOT) !in selected)
+        parent = parent.parentFile
+      }
+      pending.addLast(Candidate(source, directory, index))
+    }
+    val choices = mutableMapOf<Pair<Boolean, Boolean>, Choice>()
+    val reserved = mutableMapOf<String, File>()
+    val skipped = mutableListOf<String>()
+    val merged = mutableSetOf<String>()
+    val steps = mutableListOf<Step>()
+    while (pending.isNotEmpty()) {
+      currentCoroutineContext().ensureActive()
+      val item = pending.removeFirst()
+      val source = item.source
+      val parent = item.parent
+      check(parent.available(root) && source.canonicalFile == source && !FileOperations.staging(source.path))
+      val parentId = item.parentId
+      val original = item.original
+      check(stamp(parent.path, true) == parentId && version(source) == original)
+      val folder = source.isDirectory
+      var target = Trash.original(File(parent, source.name).path)
+      var replacement: String? = null
+      val planned = reserved[target.path.lowercase(Locale.ROOT)]
+      val existing = planned ?: target
+      if (clipboard.mode == ClipboardMode.Cut && source.parentFile == parent) {
+        skipped += source.path
+        continue
+      }
+      if (existing.exists()) {
+        val before = checkNotNull(version(existing))
+        val kind = folder to existing.isDirectory
+        val protectedTarget = planned != null || sources.any { it.startsWith(target) } ||
+          stamp(source.path, true) == stamp(existing.path, true) || TransferService.inUse(target.path) ||
+          FileOperations.staging(target.path)
+        val merge = !protectedTarget && folder && existing.isDirectory
+        val replace = !protectedTarget && folder == existing.isDirectory
+        fun vacant(name: String): Boolean {
+          val file = File(parent, name)
+          return FileOperations.isValidName(name) && !Trash.reserved(file.path) &&
+            file.path.lowercase(Locale.ROOT) !in reserved && !file.exists()
+        }
+        val automatic = choices[kind]?.takeUnless {
+          (it == Choice.Replace && !replace) || (it == Choice.Merge && !merge)
+        }
+        val signature = if (replace && (automatic == null || automatic == Choice.Replace)) Trash.signature(target) else null
+        var position = 1
+        var name: String
+        do {
+          name = FileOperations.numberedName(source.name, folder, position++)
+          if (!FileOperations.isValidName(name)) name = "($position) " + source.name.trim().take(54).trimEnd().ifBlank { "_" }
+          check(position < 100_000)
+        } while (!vacant(name))
+        val answer = if (automatic == null) {
+          val conflict = Conflict(source, existing, File(parent, name), replace, merge, pending.isNotEmpty() || merge, ::vacant)
+          current.value = conflict
+          val decision = conflict.answer.await() ?: return null
+          current.value = null
+          if (decision.repeat && decision.choice != Choice.Rename) choices[kind] = decision.choice
+          decision
+        } else Decision(automatic, name, false)
+        check(version(source) == original && stamp(parent.path, true) == parentId && version(existing) == before)
+        when (answer.choice) {
+          Choice.Both, Choice.Rename -> {
+            val proposed = if (answer.choice == Choice.Both) name else answer.name
+            check(vacant(proposed))
+            target = Trash.original(File(parent, proposed).path)
+          }
+          Choice.Skip -> {
+            skipped += source.path
+            continue
+          }
+          Choice.Replace -> {
+            check(replace)
+            replacement = checkNotNull(signature)
+          }
+          Choice.Merge -> {
+            check(merge && target.available(root))
+            merged += source.path
+            for (file in checkNotNull(source.listFiles())) {
+              pending.addLast(Candidate(Trash.original(file.path), target, item.root))
+            }
+            continue
+          }
+        }
+      }
+      reserved[target.path.lowercase(Locale.ROOT)] = source
+      steps += Step(source, target, item.root, original, parentId, replacement)
+    }
+    check(destination == stamp(directory.path, true))
+    return PastePlan(steps, skipped, merged)
+  }
+}
