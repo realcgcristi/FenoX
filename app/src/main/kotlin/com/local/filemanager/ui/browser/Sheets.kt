@@ -1,0 +1,75 @@
+package com.local.filemanager.ui.browser
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.ui.theme.FmTextPrimary
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.theme.popup
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+  val shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+  ModalBottomSheet(
+    onDismissRequest = dismiss,
+    sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
+    modifier = Modifier.popup(shape),
+    shape = shape,
+    containerColor = MaterialTheme.colorScheme.surfaceContainerLow.panel(),
+    contentColor = FmTextPrimary,
+  ) {
+    Column(
+      Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+      verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+      Text(
+        title, Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.MiddleEllipsis,
+      )
+      content()
+    }
+  }
+}
+
+@Composable
+internal fun SheetAction(
+  text: @Composable () -> Unit,
+  leadingIcon: @Composable () -> Unit,
+  onClick: () -> Unit,
+) {
+  val shape = RoundedCornerShape(18.dp)
+  Row(
+    Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape).crystal(shape)
+      .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
+    horizontalArrangement = Arrangement.spacedBy(18.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    leadingIcon()
+    text()
+  }
+}

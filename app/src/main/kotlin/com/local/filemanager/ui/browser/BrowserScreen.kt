@@ -1337,64 +1337,65 @@ private fun SelectionActionBar(
       SelectionAction(stringResource(R.string.action_delete), enabled, onDelete) { DeleteGlyph() }
       Box {
         SelectionAction(stringResource(R.string.action_more), enabled, { expanded = true }) { MoreGlyph() }
-        ActionMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        if (expanded) BrowserSheet(
+          title = single?.name ?: stringResource(R.string.selected_count, selectedEntries.size),
+          dismiss = { expanded = false },
+        ) {
           fun run(action: () -> Unit) {
             expanded = false
             action()
           }
-          DropdownMenuItem(
+          if (single != null) SheetAction(
             text = { Text(stringResource(R.string.action_rename)) },
             leadingIcon = { RenameGlyph() },
-            enabled = single != null,
             onClick = { run(onRename) },
           )
-          DropdownMenuItem(
+          if (canShare) SheetAction(
             text = { Text(stringResource(R.string.action_share)) },
             leadingIcon = { ShareGlyph() },
-            enabled = canShare,
             onClick = { run(onQuickShare) },
           )
-          DropdownMenuItem(
+          if (single?.isDirectory == false) SheetAction(
             text = { Text(stringResource(R.string.action_open_with)) },
             leadingIcon = { OpenWithGlyph() },
-            enabled = single?.isDirectory == false,
             onClick = { run(onOpenWith) },
           )
           if (single != null) {
             val parent = File(single.path).parent
             if (parent != null && parent != folder) {
-              DropdownMenuItem(
+              SheetAction(
                 text = { Text(stringResource(R.string.open_location)) },
                 leadingIcon = { Icon(Icons.Rounded.FolderOpen, null) },
                 onClick = { run { onLocate(parent) } },
               )
             }
-            DropdownMenuItem(
+            SheetAction(
               text = { Text(stringResource(R.string.copy_path)) },
               leadingIcon = { Icon(Icons.Rounded.Link, null) },
               onClick = { run { onCopyPath(single.path) } },
             )
           }
           if (single != null && !single.isDirectory) {
-            DropdownMenuItem(
+            SheetAction(
               text = { Text(stringResource(R.string.edit_text_file)) },
               leadingIcon = { Icon(Icons.Rounded.Edit, null) },
               onClick = { run { onEdit(single.path) } },
             )
           }
+          HorizontalDivider(Modifier.padding(vertical = 6.dp))
           if (single != null && !single.isDirectory && single.name.endsWith(".zip", ignoreCase = true)) {
-            DropdownMenuItem(
+            SheetAction(
               text = { Text(stringResource(R.string.extract)) },
               leadingIcon = { CompressGlyph() },
               onClick = { run(onExtract) },
             )
           }
-          DropdownMenuItem(
+          SheetAction(
             text = { Text(stringResource(R.string.action_compress)) },
             leadingIcon = { CompressGlyph() },
             onClick = { run(onCompress) },
           )
-          DropdownMenuItem(
+          SheetAction(
             text = { Text(stringResource(R.string.action_properties)) },
             leadingIcon = { InfoGlyph() },
             onClick = { run(onProperties) },
