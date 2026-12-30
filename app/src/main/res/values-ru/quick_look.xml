@@ -1,0 +1,9 @@
+<resources>
+    <string name="quick_look">Быстрый просмотр</string>
+    <string name="quick_open">Открыть</string>
+    <string name="quick_previous">Предыдущий файл</string>
+    <string name="quick_next">Следующий файл</string>
+    <string name="quick_position">Файл %1$d из %2$d</string>
+    <string name="quick_empty">Файл пуст</string>
+    <string name="quick_excerpt">Показано начало файла</string>
+</resources>

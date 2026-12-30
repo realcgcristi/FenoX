@@ -189,7 +189,18 @@ private fun File.bytes(): ByteArray {
   return bytes
 }
 
-private class Document(val file: File, private val bytes: ByteArray) {
+internal fun excerpt(file: File): Pair<String, Boolean> {
+  val bytes = ByteArray(minOf(file.length(), 16 * 1024L).toInt())
+  val more = DataInputStream(file.inputStream()).use {
+    it.readFully(bytes)
+    it.read() != -1
+  }
+  val text = Document(file, bytes, more).text
+  val sample = text.lineSequence().take(320).joinToString("\n")
+  return sample to (more || sample.length < text.length)
+}
+
+private class Document(val file: File, private val bytes: ByteArray, partial: Boolean = false) {
   private val charset: Charset
   private val prefix: Int
   private val endings: List<String>
@@ -210,7 +221,14 @@ private class Document(val file: File, private val bytes: ByteArray) {
       starts(0xef, 0xbb, 0xbf) -> 3
       else -> 0
     }
-    val raw = charset.newDecoder().decode(ByteBuffer.wrap(bytes, prefix, bytes.size - prefix)).toString()
+    val decoder = charset.newDecoder()
+    val source = ByteBuffer.wrap(bytes, prefix, bytes.size - prefix)
+    val raw = if (partial) {
+      val buffer = CharBuffer.allocate(bytes.size)
+      val result = decoder.decode(source, buffer, false)
+      if (result.isError) result.throwException()
+      String(buffer.array(), 0, buffer.position())
+    } else decoder.decode(source).toString()
     if ('\u0000' in raw) throw CharacterCodingException()
     endings = Regex("\\r\\n?|\\n").findAll(raw).map { it.value }.toList()
     text = raw.normalized()
@@ -339,13 +357,7 @@ fun Editor(path: String, onBack: () -> Unit) {
   var searching by remember { mutableStateOf(false) }
   var leaving by remember { mutableStateOf(false) }
   var afterSave by remember { mutableStateOf(false) }
-  val starts = remember(text) {
-    var offset = 0
-    IntArray(1 + text.count { it == '\n' }) { index ->
-      if (index > 0) offset = text.indexOf('\n', offset) + 1
-      offset
-    }
-  }
+  val starts = remember(text) { text.offsets() }
   val caret = input.selection.end
   val line = starts.binarySearch(caret).let { if (it < 0) -it - 2 else it }
 
@@ -709,6 +721,24 @@ private fun Find(input: TextFieldState): TextRange? {
     }
   }
   return match
+}
+
+private fun String.offsets(): IntArray {
+  var offset = 0
+  return IntArray(1 + count { it == '\n' }) { index ->
+    if (index > 0) offset = indexOf('\n', offset) + 1
+    offset
+  }
+}
+
+@Composable
+internal fun CodePreview(name: String, text: String) {
+  val context = LocalContext.current
+  val colorful = remember { SettingsStore.get(context).syntaxColors }
+  val input = remember(text) { TextFieldState(text, TextRange.Zero) }
+  val starts = remember(text) { text.offsets() }
+  val language = languages[name.substringAfterLast('.').lowercase()]
+  Source(input, language, starts, 0, null, readOnly = true, colorful = colorful, wrap = true)
 }
 
 @Composable

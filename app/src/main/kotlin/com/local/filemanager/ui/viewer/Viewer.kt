@@ -5,6 +5,8 @@ import android.os.ParcelFileDescriptor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.gestures.rememberTransformableState
+import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -92,11 +94,24 @@ fun viewable(name: String): Boolean = when (name.substringAfterLast('.', "").low
   else -> false
 }
 
-private fun render(file: File, index: Int, edge: Int): Pair<ImageBitmap, Int> {
+private fun bitmap(file: File, index: Int, edge: Int): Pair<ImageBitmap, Int> {
   if (!file.extension.equals("pdf", true)) return ThumbnailLoader.image(file, edge).asImageBitmap() to 0
   val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
   val (bitmap, count) = ThumbnailLoader.page(descriptor, index, edge)
   return bitmap.asImageBitmap() to count
+}
+
+internal suspend fun render(file: File, page: Int, edge: Int): Pair<ImageBitmap, Int>? =
+  withContext(rendering) { runCatching { bitmap(file, page, edge) }.getOrNull() }
+
+internal class Zoom {
+  var scale by mutableFloatStateOf(1f)
+  var offset by mutableStateOf(Offset.Zero)
+
+  fun reset(value: Float = 1f) {
+    scale = value
+    offset = Offset.Zero
+  }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -111,13 +126,11 @@ fun Viewer(path: String, onBack: () -> Unit) {
   var count by remember(path) { mutableIntStateOf(0) }
   var frame by remember(path, page) { mutableStateOf<ImageBitmap?>(null) }
   var failed by remember(path, page) { mutableStateOf(false) }
-  var zoom by remember(path, page) { mutableFloatStateOf(1f) }
-  var offset by remember(path, page) { mutableStateOf(Offset.Zero) }
-  var viewport by remember { mutableStateOf(IntSize.Zero) }
+  val zoom = remember(path, page) { Zoom() }
   val snackbar = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
   LaunchedEffect(file, page, edge) {
-    val result = withContext(rendering) { runCatching { render(file, page, edge) }.getOrNull() }
+    val result = render(file, page, edge)
     failed = result == null
     frame = result?.first
     if (result != null) count = result.second
@@ -155,23 +168,7 @@ fun Viewer(path: String, onBack: () -> Unit) {
           }
         },
         actions = {
-          if (image != null) {
-            val enlarged = zoom > 1f
-            IconButton(
-              modifier = if (enlarged) Modifier.crystal(selected = true) else Modifier,
-              onClick = {
-                zoom = if (enlarged) 1f else 2f
-                offset = Offset.Zero
-              },
-            ) {
-              if (enlarged) {
-                Icon(
-                  Icons.Rounded.FitScreen, stringResource(R.string.viewer_fit),
-                  tint = if (glass) colors.onPrimary else colors.onSurface,
-                )
-              } else Icon(Icons.Rounded.ZoomIn, stringResource(R.string.viewer_zoom))
-            }
-          }
+          if (image != null) ZoomButton(zoom)
           IconButton(onClick = { launch(true) }) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share)) }
           IconButton(onClick = { launch(false) }) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.action_open_with)) }
         },
@@ -197,55 +194,83 @@ fun Viewer(path: String, onBack: () -> Unit) {
           ) { Text(stringResource(R.string.action_open_with)) }
         }
         image == null -> CircularProgressIndicator()
-        else -> {
-          fun transform(center: Offset, pan: Offset, factor: Float) {
-            val width = viewport.width.toFloat()
-            val height = viewport.height.toFloat()
-            val fit = minOf(width / image.width, height / image.height)
-            val next = (zoom * factor).coerceIn(1f, 6f)
-            val focus = center - Offset(width, height) / 2f
-            val moved = focus + (offset - focus) * (next / zoom) + pan
-            val x = ((image.width * fit * next - width) / 2).coerceAtLeast(0f)
-            val y = ((image.height * fit * next - height) / 2).coerceAtLeast(0f)
-            offset = Offset(moved.x.coerceIn(-x, x), moved.y.coerceIn(-y, y))
-            zoom = next
-          }
-          Box(
-            Modifier.fillMaxSize().then(if (glass) Modifier else Modifier.clipToBounds())
-              .onSizeChanged {
-                viewport = it
-                offset = Offset.Zero
-                zoom = 1f
-              }
-              .pointerInput(image) {
-                detectTapGestures(onDoubleTap = { transform(it, Offset.Zero, if (zoom > 1f) 1f / zoom else 2.5f) })
-              }
-              .pointerInput(image) {
-                detectTransformGestures { center, pan, scale, _ -> transform(center, pan, scale) }
-              },
-          ) {
-            Image(
-              bitmap = image,
-              contentDescription = file.name,
-              modifier = Modifier.fillMaxSize().graphicsLayer {
-                scaleX = zoom
-                scaleY = zoom
-                translationX = offset.x
-                translationY = offset.y
-              },
-            )
-          }
-        }
+        else -> Picture(image, file.name, zoom)
       }
     }
   }
 }
 
 @Composable
-private fun Pages(page: Int, count: Int, modifier: Modifier, onPage: (Int) -> Unit) {
+internal fun ZoomButton(zoom: Zoom, modifier: Modifier = Modifier) {
+  val enlarged = zoom.scale > 1f
+  IconButton(
+    modifier = if (enlarged) modifier.crystal(selected = true) else modifier,
+    onClick = { zoom.reset(if (enlarged) 1f else 2f) },
+  ) {
+    if (enlarged) {
+      val colors = MaterialTheme.colorScheme
+      Icon(
+        Icons.Rounded.FitScreen, stringResource(R.string.viewer_fit),
+        tint = if (LocalGlass.current) colors.onPrimary else colors.onSurface,
+      )
+    } else Icon(Icons.Rounded.ZoomIn, stringResource(R.string.viewer_zoom))
+  }
+}
+
+@Composable
+internal fun Picture(image: ImageBitmap, name: String, zoom: Zoom, paging: Boolean = false) {
+  var viewport by remember { mutableStateOf(IntSize.Zero) }
+  fun transform(center: Offset, pan: Offset, factor: Float) {
+    val width = viewport.width.toFloat()
+    val height = viewport.height.toFloat()
+    val fit = minOf(width / image.width, height / image.height)
+    val next = (zoom.scale * factor).coerceIn(1f, 6f)
+    val focus = center - Offset(width, height) / 2f
+    val moved = focus + (zoom.offset - focus) * (next / zoom.scale) + pan
+    val x = ((image.width * fit * next - width) / 2).coerceAtLeast(0f)
+    val y = ((image.height * fit * next - height) / 2).coerceAtLeast(0f)
+    zoom.offset = Offset(moved.x.coerceIn(-x, x), moved.y.coerceIn(-y, y))
+    zoom.scale = next
+  }
+
+  val gestures = if (paging) {
+    val state = rememberTransformableState { factor, pan, _ ->
+      transform(Offset(viewport.width / 2f, viewport.height / 2f), pan, factor)
+    }
+    Modifier.transformable(state, canPan = { zoom.scale > 1f })
+  } else Modifier.pointerInput(image) {
+    detectTransformGestures { center, pan, scale, _ -> transform(center, pan, scale) }
+  }
+  Box(
+    Modifier.fillMaxSize().then(if (LocalGlass.current && !paging) Modifier else Modifier.clipToBounds())
+      .onSizeChanged {
+        viewport = it
+        zoom.reset()
+      }
+      .pointerInput(image) {
+        detectTapGestures(onDoubleTap = { transform(it, Offset.Zero, if (zoom.scale > 1f) 1f / zoom.scale else 2.5f) })
+      }
+      .then(gestures),
+  ) {
+    Image(
+      bitmap = image,
+      contentDescription = name,
+      modifier = Modifier.fillMaxSize().graphicsLayer {
+        scaleX = zoom.scale
+        scaleY = zoom.scale
+        translationX = zoom.offset.x
+        translationY = zoom.offset.y
+      },
+    )
+  }
+}
+
+@Composable
+internal fun Pages(page: Int, count: Int, modifier: Modifier, compact: Boolean = false, onPage: (Int) -> Unit) {
   var preview by remember(page) { mutableIntStateOf(page) }
   val label = stringResource(R.string.viewer_page, preview + 1, count)
-  Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
+  val padding = if (compact) 4.dp else 12.dp
+  Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(padding), contentAlignment = Alignment.Center) {
     Surface(
       modifier = Modifier.widthIn(max = 520.dp).then(modifier),
       shape = RoundedCornerShape(32.dp),
@@ -253,7 +278,7 @@ private fun Pages(page: Int, count: Int, modifier: Modifier, onPage: (Int) -> Un
     ) {
       Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
         if (count > 1) {
-          IconButton(modifier = Modifier.crystal(), enabled = page > 0, onClick = { onPage(page - 1) }) {
+          if (!compact) IconButton(modifier = Modifier.crystal(), enabled = page > 0, onClick = { onPage(page - 1) }) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.player_previous))
           }
           Slider(
@@ -265,11 +290,11 @@ private fun Pages(page: Int, count: Int, modifier: Modifier, onPage: (Int) -> Un
           )
         }
         Text(
-          "${preview + 1} / $count",
+          if (compact) label else "${preview + 1} / $count",
           Modifier.padding(horizontal = 10.dp).semantics { contentDescription = label },
           style = MaterialTheme.typography.labelLarge,
         )
-        if (count > 1) {
+        if (count > 1 && !compact) {
           IconButton(modifier = Modifier.crystal(), enabled = page + 1 < count, onClick = { onPage(page + 1) }) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.player_next))
           }

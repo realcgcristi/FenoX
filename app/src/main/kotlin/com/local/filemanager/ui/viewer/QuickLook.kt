@@ -1,0 +1,312 @@
+package com.local.filemanager.ui.viewer
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.local.filemanager.R
+import com.local.filemanager.data.Cover
+import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.FileSharing
+import com.local.filemanager.data.ThumbnailLoader
+import com.local.filemanager.data.formatDate
+import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.editor.CodePreview
+import com.local.filemanager.ui.editor.code
+import com.local.filemanager.ui.editor.editable
+import com.local.filemanager.ui.editor.excerpt
+import com.local.filemanager.ui.icons.FileRowIcon
+import com.local.filemanager.ui.icons.cover
+import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.crystal
+import java.io.File
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+@Composable
+fun QuickLook(
+  entries: List<FileEntry>,
+  start: String,
+  onDismiss: () -> Unit,
+  onOpen: (FileEntry) -> Unit,
+  origin: Rect? = null,
+) {
+  val files = remember(entries) { entries.filterNot { it.isDirectory } }
+  val first = remember(files, start) { files.indexOfFirst { it.path == start } }
+  if (first < 0) {
+    LaunchedEffect(start) { onDismiss() }
+    return
+  }
+  val pager = rememberPagerState(initialPage = first) { files.size }
+  val index = pager.currentPage.coerceIn(files.indices)
+  val entry = files[index]
+  val scope = rememberCoroutineScope()
+  val select: (Int) -> Unit = { page -> scope.launch { pager.animateScrollToPage(page) } }
+  val progress = remember { Animatable(0f) }
+  var closing by remember { mutableStateOf(false) }
+  LaunchedEffect(closing) {
+    if (closing) {
+      progress.animateTo(0f, tween(180))
+      onDismiss()
+    } else progress.animateTo(1f, tween(300))
+  }
+  val bounds = origin?.takeIf { !it.isEmpty && entry.path == start }
+  val title = stringResource(R.string.quick_look)
+  Dialog(
+    onDismissRequest = { closing = true },
+    properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+  ) {
+    Surface(
+      modifier = Modifier.fillMaxSize().semantics { paneTitle = title }.graphicsLayer {
+        val remaining = 1f - progress.value
+        val initial = if (bounds == null) 0.9f else minOf(bounds.width / size.width, bounds.height / size.height)
+        scaleX = 1f - (1f - initial) * remaining
+        scaleY = scaleX
+        if (bounds != null) {
+          translationX = (bounds.center.x - size.width / 2f) * remaining
+          translationY = (bounds.center.y - size.height / 2f) * remaining
+        }
+        alpha = (progress.value * 3f).coerceAtMost(1f)
+        shape = RoundedCornerShape((36f * remaining).dp)
+        clip = true
+      },
+    ) {
+      BoxWithConstraints(Modifier.safeDrawingPadding()) {
+        val compact = maxHeight < 420.dp && maxWidth >= 360.dp + 240.dp * LocalDensity.current.fontScale
+        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+          Row(
+            Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+          ) {
+            IconButton(onClick = { closing = true }, modifier = Modifier.crystal()) {
+              Icon(Icons.Rounded.Close, stringResource(R.string.properties_close))
+            }
+            Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }) {
+              Text(
+                entry.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium,
+                maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+              )
+              val detail = remember(entry) {
+                val size = formatSize(entry.sizeBytes)
+                if (entry.lastModified <= 0L) size else "$size · ${formatDate(entry.lastModified)}"
+              }
+              Text(
+                detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+              )
+            }
+            if (compact && files.size > 1) Files(index, files.size, Modifier, select)
+            ActionButton(onClick = { onOpen(entry) }, enabled = !closing && !pager.isScrollInProgress) {
+              Text(stringResource(R.string.quick_open))
+            }
+          }
+          HorizontalPager(
+            state = pager,
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            pageSpacing = 12.dp,
+            key = { files[it].path },
+          ) { page ->
+            Box(Modifier.fillMaxSize().graphicsLayer {
+              val distance = abs(pager.currentPage - page + pager.currentPageOffsetFraction).coerceAtMost(1f)
+              scaleX = 1f - distance * 0.06f
+              scaleY = scaleX
+              alpha = 1f - distance * 0.35f
+            }) {
+              Preview(files[page], origin?.width?.roundToInt()?.coerceIn(1, 512))
+            }
+          }
+          if (!compact && files.size > 1) Files(index, files.size, Modifier.padding(12.dp), select)
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun Files(index: Int, count: Int, modifier: Modifier, select: (Int) -> Unit) {
+  Row(
+    modifier.widthIn(max = 400.dp).crystal().padding(horizontal = 4.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+  ) {
+    IconButton(enabled = index > 0, onClick = { select(index - 1) }) {
+      Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.quick_previous))
+    }
+    Text(
+      stringResource(R.string.quick_position, index + 1, count),
+      Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelLarge,
+      maxLines = 1, overflow = TextOverflow.Ellipsis,
+    )
+    IconButton(enabled = index < count - 1, onClick = { select(index + 1) }) {
+      Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.quick_next))
+    }
+  }
+}
+
+@Composable
+private fun Preview(entry: FileEntry, thumbnailSize: Int?) {
+  val context = LocalContext.current
+  val file = remember(entry) { File(entry.path) }
+  val type = remember(entry) { cover(entry.name) }
+  val metrics = LocalResources.current.displayMetrics
+  val edge = maxOf(metrics.widthPixels, metrics.heightPixels).coerceIn(1024, 1600)
+  var page by rememberSaveable(entry) { mutableIntStateOf(0) }
+  var count by remember(entry) { mutableIntStateOf(0) }
+  var loading by remember(entry, page) { mutableStateOf(type != null || editable(entry.name)) }
+  var image by remember(entry, page) { mutableStateOf<ImageBitmap?>(null) }
+  var text by remember(entry) { mutableStateOf<Pair<String, Boolean>?>(null) }
+  val thumbnail = remember(entry, thumbnailSize) {
+    thumbnailSize?.let { ThumbnailLoader.cached(ThumbnailLoader.cacheKey(entry, it)) }
+  }
+  LaunchedEffect(entry, page, edge) {
+    if (editable(entry.name)) {
+      text = withContext(Dispatchers.IO) { runCatching { excerpt(file) }.getOrNull() }
+    }
+    if (text == null && entry.sizeBytes > 0L) {
+      when (type) {
+        Cover.Image, Cover.Pdf -> {
+          val result = render(file, page, edge)
+          image = result?.first
+          if (result != null) count = result.second
+        }
+        null -> Unit
+        else -> image = ThumbnailLoader.load(context, entry, if (type == Cover.Video) 1024 else 512, type)
+      }
+    }
+    loading = false
+  }
+
+  Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+      val picture = image
+      val sample = text
+      when {
+        loading && thumbnail != null && page == 0 -> Image(thumbnail, null, Modifier.fillMaxSize())
+        loading -> CircularProgressIndicator()
+        sample != null && sample.first.isNotEmpty() -> Document(entry.name, sample.first, sample.second)
+        sample != null -> Text(stringResource(R.string.quick_empty))
+        picture != null && type != Cover.Apk && type != Cover.Audio -> {
+          val zoom = remember(picture) { Zoom() }
+          Picture(picture, entry.name, zoom, paging = true)
+          ZoomButton(
+            zoom, Modifier.align(Alignment.TopEnd).padding(12.dp)
+              .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape),
+          )
+        }
+        else -> Details(file, picture)
+      }
+    }
+    if (count > 1) Pages(page, count, Modifier.crystal(), compact = true) { page = it }
+  }
+}
+
+@Composable
+private fun Document(name: String, text: String, partial: Boolean) {
+  val colors = MaterialTheme.colorScheme
+  val shape = RoundedCornerShape(24.dp)
+  Column(
+    Modifier.widthIn(max = 760.dp).fillMaxSize().padding(horizontal = 12.dp)
+      .background(colors.surfaceContainer, shape).clip(shape),
+    horizontalAlignment = Alignment.CenterHorizontally,
+  ) {
+    Box(Modifier.weight(1f).fillMaxWidth()) {
+      if (code(name)) CodePreview(name, text) else SelectionContainer {
+        Text(text, Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp))
+      }
+    }
+    if (partial) Text(
+      stringResource(R.string.quick_excerpt), Modifier.padding(12.dp),
+      style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant,
+    )
+  }
+}
+
+@Composable
+private fun Details(file: File, picture: ImageBitmap?) {
+  val type = remember(file) { FileSharing.mimeTypeFor(file) }
+  Column(
+    Modifier.widthIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(24.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+  ) {
+    if (picture == null) {
+      FileRowIcon(Modifier.size(88.dp), fileKindFor(file.name))
+    } else {
+      val app = file.extension.equals("apk", true)
+      val side = if (app) 112.dp else 256.dp
+      Image(picture, file.name, Modifier.size(side).clip(RoundedCornerShape(12)))
+    }
+    Text(
+      if (type == "*/*") stringResource(R.string.properties_type_file) else type,
+      style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+    )
+    SelectionContainer {
+      Text(
+        file.path, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+      )
+    }
+  }
+}

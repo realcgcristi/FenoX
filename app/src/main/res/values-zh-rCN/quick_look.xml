@@ -1,0 +1,9 @@
+<resources>
+    <string name="quick_look">快速预览</string>
+    <string name="quick_open">打开</string>
+    <string name="quick_previous">上一个文件</string>
+    <string name="quick_next">下一个文件</string>
+    <string name="quick_position">第 %1$d 个文件，共 %2$d 个</string>
+    <string name="quick_empty">此文件为空</string>
+    <string name="quick_excerpt">仅显示文件开头的内容</string>
+</resources>

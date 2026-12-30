@@ -1,0 +1,9 @@
+<resources>
+    <string name="quick_look">Quick Look</string>
+    <string name="quick_open">Open</string>
+    <string name="quick_previous">Previous file</string>
+    <string name="quick_next">Next file</string>
+    <string name="quick_position">File %1$d of %2$d</string>
+    <string name="quick_empty">This file is empty</string>
+    <string name="quick_excerpt">Showing the beginning of the file</string>
+</resources>
