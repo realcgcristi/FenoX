@@ -1,0 +1,281 @@
+package com.local.filemanager.ui.browser
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.data.Batch
+import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.NameProblem
+import com.local.filemanager.data.Pattern
+import com.local.filemanager.data.Rename
+import com.local.filemanager.data.RenamePlan
+import com.local.filemanager.data.RenameResultSet
+import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.theme.popup
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+
+@Composable
+internal fun BatchActions(
+  entries: List<FileEntry>?,
+  busy: Boolean,
+  host: SnackbarHostState,
+  dismiss: () -> Unit,
+  rename: suspend (List<Rename>) -> RenameResultSet,
+) {
+  val scope = rememberCoroutineScope()
+  val resources = LocalResources.current
+  var report by remember { mutableStateOf<RenameResultSet?>(null) }
+  var allowUndo by remember { mutableStateOf(false) }
+  fun run(changes: List<Rename>, undo: Boolean) {
+    scope.launch {
+      val result = rename(changes)
+      dismiss()
+      host.currentSnackbarData?.dismiss()
+      if (result.failed.isNotEmpty()) {
+        allowUndo = !undo && result.undo.isNotEmpty()
+        report = result
+      } else {
+        val message = if (undo) R.string.batch_undone else R.string.batch_done
+        val answer = host.showSnackbar(
+          message = resources.getString(message, result.undo.size),
+          actionLabel = if (undo) null else resources.getString(R.string.editor_undo),
+          duration = if (undo) SnackbarDuration.Short else SnackbarDuration.Long,
+        )
+        if (!undo && answer == SnackbarResult.ActionPerformed) run(result.undo, true)
+      }
+    }
+  }
+  if (entries != null) BatchSheet(entries, busy, dismiss) { run(it, false) }
+  report?.let { result ->
+    AlertDialog(
+      modifier = Modifier.popup(AlertDialogDefaults.shape),
+      containerColor = AlertDialogDefaults.containerColor.panel(),
+      onDismissRequest = { report = null },
+      title = { Text(stringResource(R.string.batch_failed, result.undo.size, result.failed.size)) },
+      text = {
+        LazyColumn(Modifier.heightIn(max = 300.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+          items(result.failed) { row ->
+            Column {
+              Text(row.source.name, style = MaterialTheme.typography.titleSmall)
+              row.problem?.let { Problem(it) }
+            }
+          }
+        }
+      },
+      dismissButton = {
+        if (allowUndo) TextButton(onClick = {
+          report = null
+          run(result.undo, true)
+        }) { Text(stringResource(R.string.editor_undo)) }
+      },
+      confirmButton = { ActionButton(onClick = { report = null }) { Text(stringResource(R.string.properties_close)) } },
+    )
+  }
+}
+
+@Composable
+private fun Problem(problem: NameProblem) {
+  val label = when (problem) {
+    NameProblem.Conflict -> R.string.batch_conflict
+    NameProblem.Invalid -> R.string.rename_error_invalid
+    NameProblem.Changed -> R.string.transfer_changed
+    NameProblem.Busy -> R.string.clipboard_busy
+    NameProblem.Failed -> R.string.rename_error_failed
+  }
+  Text(stringResource(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BatchSheet(
+  entries: List<FileEntry>,
+  busy: Boolean,
+  dismiss: () -> Unit,
+  confirm: (List<Rename>) -> Unit,
+) {
+  var pattern by remember { mutableStateOf(Pattern()) }
+  val input = pattern
+  val result by produceState<RenamePlan?>(null, input, entries) {
+    if (!input.ready) value = null else {
+      delay(150)
+      value = withContext(Dispatchers.IO) {
+        Batch.preview(entries, input, TransferService::inUse) { ensureActive() }
+      }
+    }
+  }
+  val plan = result?.takeIf { it.pattern == input }
+  val keyboard = LocalSoftwareKeyboardController.current
+  val colors = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
+  val shape = RoundedCornerShape(16.dp)
+  val several = remember(entries) {
+    val parent = entries.firstOrNull()?.path?.substringBeforeLast('/')
+    entries.any { it.path.substringBeforeLast('/') != parent }
+  }
+  ModalBottomSheet(
+    onDismissRequest = { if (!busy) dismiss() },
+    sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
+    containerColor = colors.surfaceContainerLow,
+  ) {
+    Column(Modifier.fillMaxWidth().imePadding().padding(horizontal = 16.dp)) {
+      LazyColumn(
+        Modifier.weight(1f, fill = false).fillMaxWidth(),
+        contentPadding = PaddingValues(bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+      ) {
+        item {
+          Text(stringResource(R.string.batch_title), Modifier.semantics { heading() }, style = type.titleLarge)
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (number in listOf(true, false)) {
+              FilterChip(
+                selected = input.number == number,
+                onClick = { pattern = input.copy(number = number) },
+                enabled = !busy,
+                modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+                label = { Text(stringResource(if (number) R.string.batch_number else R.string.batch_replace)) },
+              )
+            }
+          }
+        }
+        item {
+          Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedTextField(
+              value = if (input.number) input.base else input.find,
+              onValueChange = { value ->
+                if (value.length <= 255) pattern = if (input.number) pattern.copy(base = value) else pattern.copy(find = value)
+              },
+              label = { Text(stringResource(if (input.number) R.string.batch_name else R.string.batch_find)) },
+              enabled = !busy,
+              singleLine = true,
+              keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+              modifier = Modifier.weight(if (input.number) 1.65f else 1f),
+              shape = shape,
+            )
+            OutlinedTextField(
+              value = if (input.number) input.start else input.replacement,
+              onValueChange = { value ->
+                if (input.number) {
+                  if (value.length <= 9 && value.all { it in '0'..'9' }) pattern = pattern.copy(start = value)
+                } else if (value.length <= 255) pattern = pattern.copy(replacement = value)
+              },
+              label = { Text(stringResource(if (input.number) R.string.batch_start else R.string.editor_replacement)) },
+              enabled = !busy,
+              singleLine = true,
+              keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Done,
+                keyboardType = if (input.number) KeyboardType.Number else KeyboardType.Text,
+              ),
+              modifier = Modifier.weight(1f),
+              shape = shape,
+            )
+          }
+        }
+        item {
+          Text(
+            stringResource(if (input.number) R.string.batch_order else R.string.batch_literal),
+            Modifier.padding(vertical = 8.dp), color = colors.onSurfaceVariant, style = type.bodySmall,
+          )
+          if (input.ready && plan == null) LinearProgressIndicator(Modifier.fillMaxWidth())
+        }
+        itemsIndexed(entries, key = { _, entry -> entry.path }) { index, entry ->
+          val row = result?.rows?.getOrNull(index)?.takeIf { input.ready && it.source.path == entry.path }
+          Column(
+            Modifier.fillMaxWidth().background(colors.surfaceContainerLowest.panel(), shape).crystal(shape)
+              .padding(horizontal = 14.dp, vertical = 10.dp),
+          ) {
+            val label = if (several) folderLabel(File(entry.path)) else entry.name
+            Text(
+              label, style = if (row == null) type.titleSmall else type.bodySmall, color = colors.onSurfaceVariant,
+              maxLines = 2, overflow = TextOverflow.MiddleEllipsis,
+            )
+            if (row != null) {
+              if (row.changed && row.name.isNotEmpty()) Text(
+                row.name, style = type.titleMedium, color = if (plan == null) colors.onSurfaceVariant else colors.onSurface,
+              )
+              if (!row.changed) Text(stringResource(R.string.batch_unchanged), style = type.bodyMedium)
+              if (plan != null) row.problem?.let { Problem(it) }
+            }
+          }
+        }
+      }
+      if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+      if (plan != null && plan.blocked > 0) Text(
+        stringResource(R.string.batch_blocked, plan.blocked),
+        color = colors.error, style = type.bodySmall, modifier = Modifier.padding(vertical = 4.dp),
+      )
+      Row(
+        Modifier.fillMaxWidth().padding(vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
+      ) {
+        TextButton(onClick = dismiss, enabled = !busy, modifier = Modifier.crystal()) {
+          Text(stringResource(R.string.rename_cancel))
+        }
+        ActionButton(
+          onClick = {
+            keyboard?.hide()
+            if (plan != null) confirm(plan.changes)
+          },
+          enabled = !busy && plan != null && plan.blocked == 0 && plan.changes.isNotEmpty(),
+          modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+        ) {
+          if (plan == null || plan.changes.isEmpty()) Text(stringResource(R.string.action_rename))
+          else Text(stringResource(R.string.batch_apply, plan.changes.size))
+        }
+      }
+    }
+  }
+}

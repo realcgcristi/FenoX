@@ -270,6 +270,9 @@ internal fun BrowserScreen(
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
 
+  var batch by remember { mutableStateOf<List<FileEntry>?>(null) }
+  BatchActions(batch, state.busy, snackbarHostState, { batch = null }, viewModel::rename)
+
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
   LaunchedEffect(viewModel) {
@@ -417,6 +420,7 @@ internal fun BrowserScreen(
       },
       onClearClipboard = { viewModel.clearClipboard() },
       onStartRename = { viewModel.startRename(it) },
+      onBatch = { batch = state.selectedEntries },
       onShareSelected = { shareSelected() },
       onCopyPath = { path ->
         val manager = context.getSystemService(ClipboardManager::class.java)
@@ -714,6 +718,7 @@ internal fun BrowserContent(
   onPasteHere: () -> Unit = {},
   onClearClipboard: () -> Unit = {},
   onStartRename: (FileEntry) -> Unit = {},
+  onBatch: () -> Unit = {},
   onShareSelected: () -> Unit = {},
   onOpenSelectedWith: () -> Unit = {},
   onCopyPath: (String) -> Unit = {},
@@ -1054,7 +1059,7 @@ internal fun BrowserContent(
           enabled = !state.busy && !state.searching,
           onCopy = onCopySelected,
           onCut = onCutSelected,
-          onRename = { selectedEntries.singleOrNull()?.let(onStartRename) },
+          onRename = { selectedEntries.singleOrNull()?.let(onStartRename) ?: onBatch() },
           onDelete = onStartDelete,
           onQuickShare = onShareSelected,
           onOpenWith = onOpenSelectedWith,
@@ -1477,7 +1482,7 @@ private fun SelectionActionBar(
             expanded = false
             action()
           }
-          if (single != null) SheetAction(
+          SheetAction(
             text = { Text(stringResource(R.string.action_rename)) },
             leadingIcon = { RenameGlyph() },
             onClick = { run(onRename) },

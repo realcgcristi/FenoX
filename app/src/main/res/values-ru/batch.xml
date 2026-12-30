@@ -1,0 +1,17 @@
+<resources>
+    <string name="batch_title">Переименование</string>
+    <string name="batch_number">Нумерация</string>
+    <string name="batch_replace">Замена текста</string>
+    <string name="batch_name">Имя</string>
+    <string name="batch_start">С номера</string>
+    <string name="batch_find">Найти</string>
+    <string name="batch_order">Нумерация идёт в порядке списка. Для трёх цифр начните с 001. Расширения сохраняются.</string>
+    <string name="batch_literal">Регистр учитывается. Чтобы удалить текст, оставьте второе поле пустым. Расширения сохраняются.</string>
+    <string name="batch_unchanged">Без изменений</string>
+    <string name="batch_conflict">Имя уже занято</string>
+    <string name="batch_blocked">Проверьте отмеченные имена перед переименованием (%1$d)</string>
+    <string name="batch_apply">Переименовать (%1$d)</string>
+    <string name="batch_done">Переименовано %1$d</string>
+    <string name="batch_undone">Имена восстановлены (%1$d)</string>
+    <string name="batch_failed">Переименовано %1$d · Ошибок %2$d</string>
+</resources>

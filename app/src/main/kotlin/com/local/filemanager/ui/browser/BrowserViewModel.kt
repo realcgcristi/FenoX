@@ -9,6 +9,10 @@ import androidx.lifecycle.viewModelScope
 import com.local.filemanager.R
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.data.Batch
+import com.local.filemanager.data.NameProblem
+import com.local.filemanager.data.Rename
+import com.local.filemanager.data.RenameResultSet
 import com.local.filemanager.data.CompressOutcome
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
@@ -354,6 +358,27 @@ class BrowserViewModel(
   fun create(directory: Boolean) {
     _uiState.update {
       it.copy(renameDialog = RenameDialogState(currentPath, "", creating = true, input = "", isDirectory = directory))
+    }
+  }
+
+  internal suspend fun rename(changes: List<Rename>): RenameResultSet {
+    val error = when {
+      _uiState.value.busy -> NameProblem.Busy
+      !repository.hasStorageAccess() -> NameProblem.Failed
+      else -> null
+    }
+    if (error != null) return RenameResultSet(emptyList(), changes.map { it.copy(problem = error) })
+    _uiState.update { it.copy(busy = true) }
+    try {
+      return withContext(Dispatchers.IO + NonCancellable) {
+        Batch.apply(changes, TransferService::inUse).also { result ->
+          val paths = result.undo.flatMap { listOf(it.source.path, it.target.path) }
+          paths.chunked(256).forEach(repository::notifyFilesChanged)
+        }
+      }
+    } finally {
+      _uiState.update { it.copy(busy = false, selectedPaths = emptySet()) }
+      reload(showLoading = false)
     }
   }
 

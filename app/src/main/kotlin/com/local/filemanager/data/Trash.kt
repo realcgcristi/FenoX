@@ -169,14 +169,14 @@ object Trash {
     }
   }
 
-  private fun transfer(source: File, target: File, directory: Boolean) {
+  internal fun transfer(source: File, target: File, directory: Boolean, unchanged: () -> Boolean = { true }) {
     // reserve the name exclusively before the same-volume rename
     check(if (directory) target.mkdir() else target.createNewFile())
     val reservation = Os.lstat(target.path)
     fun owned() = inspect(target) == directory && Os.lstat(target.path).st_ino == reservation.st_ino &&
       (if (directory) target.list()?.isEmpty() == true else target.length() == 0L)
     try {
-      check(inspect(source) == directory && owned())
+      check(inspect(source) == directory && unchanged() && owned())
       Os.rename(source.path, target.path)
     } catch (error: Exception) {
       if (owned()) target.delete()
