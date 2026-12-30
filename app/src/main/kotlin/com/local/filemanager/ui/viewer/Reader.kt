@@ -5,13 +5,20 @@ import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
+import android.util.LruCache
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.gestures.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -34,6 +41,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -102,7 +110,9 @@ internal class Reader(
     private set
   var viewport by mutableStateOf(IntSize.Zero)
   var match by mutableStateOf<PdfMatch?>(null)
-  var jumping by mutableStateOf(false)
+  enum class Picker { Pages, Bookmarks }
+  var picker by mutableStateOf<Picker?>(null)
+  private val previews = LruCache<Int, ImageBitmap>(16)
 
   fun toggle(index: Int) {
     marks = if (index in marks) marks - index else (marks + index).sorted()
@@ -148,10 +158,18 @@ internal class Reader(
   }
 
   suspend fun render(index: Int, width: Int): ImageBitmap = withContext(raster) {
+    draw(index, width, 6000)
+  }
+
+  suspend fun preview(index: Int): ImageBitmap = withContext(raster) {
+    previews.get(index) ?: draw(index, 240, 240).also { previews.put(index, it) }
+  }
+
+  private fun draw(index: Int, width: Int, height: Int): ImageBitmap =
     pdf.openPage(index).use { page ->
       val pixels = minOf(3_200_000L, Runtime.getRuntime().maxMemory() / 64)
       val factor = minOf(
-        width.toFloat() / page.width, 6000f / page.height,
+        width.toFloat() / page.width, height.toFloat() / page.height,
         sqrt(pixels.toFloat() / page.width / page.height),
       )
       val w = (page.width * factor).roundToInt().coerceAtLeast(1)
@@ -161,7 +179,6 @@ internal class Reader(
       page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
       bitmap.asImageBitmap()
     }
-  }
 }
 
 @Composable
@@ -275,10 +292,33 @@ internal fun Bookmark(reader: Reader, index: Int) {
 }
 
 @Composable
+internal fun PagePreview(reader: Reader, index: Int, modifier: Modifier) {
+  var image by remember(reader, index) { mutableStateOf<ImageBitmap?>(null) }
+  var failed by remember(reader, index) { mutableStateOf(false) }
+  LaunchedEffect(reader, index) {
+    try {
+      image = reader.preview(index)
+    } catch (e: CancellationException) {
+      throw e
+    } catch (_: Exception) {
+      failed = true
+    }
+  }
+  Box(modifier, contentAlignment = Alignment.Center) {
+    val frame = image
+    when {
+      frame != null -> Image(frame, null, Modifier.fillMaxSize())
+      failed -> Text(stringResource(R.string.viewer_failed), style = MaterialTheme.typography.bodySmall)
+      else -> CircularProgressIndicator(Modifier.size(20.dp))
+    }
+  }
+}
+
+@Composable
 internal fun Destinations(reader: Reader) {
   var number by rememberSaveable { mutableStateOf((reader.page + 1).toString()) }
   val page = number.toIntOrNull()?.takeIf { it in 1..reader.count }
-  fun close() { reader.jumping = false }
+  fun close() { reader.picker = null }
   fun select(index: Int) {
     reader.jump(index)
     close()
@@ -288,28 +328,51 @@ internal fun Destinations(reader: Reader) {
     onDismissRequest = ::close,
     title = { Text(stringResource(R.string.reader_jump)) },
     text = {
-      LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
-        item {
-          OutlinedTextField(
-            number, { number = it }, Modifier.fillMaxWidth(), singleLine = true,
-            label = { Text(stringResource(R.string.pdf_pages)) },
-            suffix = { Text("/ ${reader.count}") }, isError = number.isNotEmpty() && page == null,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Go),
-            keyboardActions = KeyboardActions(onGo = { if (page != null) select(page - 1) }),
-          )
+      Column(Modifier.fillMaxWidth()) {
+        OutlinedTextField(
+          number, { number = it }, Modifier.fillMaxWidth(), singleLine = true,
+          label = { Text(stringResource(R.string.pdf_pages)) },
+          suffix = { Text("/ ${reader.count}") }, isError = number.isNotEmpty() && page == null,
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Go),
+          keyboardActions = KeyboardActions(onGo = { if (page != null) select(page - 1) }),
+        )
+        val marks = reader.picker == Reader.Picker.Bookmarks
+        Row(
+          Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          FilterChip(!marks, { reader.picker = Reader.Picker.Pages }, label = { Text(stringResource(R.string.pdf_pages)) })
+          FilterChip(marks, { reader.picker = Reader.Picker.Bookmarks }, label = { Text(stringResource(R.string.bookmarks)) })
+          if (marks && reader.page !in reader.marks) Bookmark(reader, reader.page)
         }
-        item {
-          Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.bookmarks), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-            if (reader.page !in reader.marks) Bookmark(reader, reader.page)
-          }
-        }
-        items(reader.marks, key = { it }) { index ->
-          Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { select(index) }, modifier = Modifier.weight(1f).crystal()) {
-              Text(stringResource(R.string.viewer_page, index + 1, reader.count), Modifier.weight(1f))
+        val frame = Modifier.fillMaxWidth().heightIn(max = 300.dp)
+        if (marks) LazyColumn(frame) {
+          items(reader.marks, key = { it }) { index ->
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+              TextButton(onClick = { select(index) }, modifier = Modifier.weight(1f).crystal()) {
+                Text(stringResource(R.string.viewer_page, index + 1, reader.count), Modifier.weight(1f))
+              }
+              Bookmark(reader, index)
             }
-            Bookmark(reader, index)
+          }
+        } else LazyVerticalGrid(
+          columns = GridCells.Adaptive(76.dp), state = rememberLazyGridState(reader.page), modifier = frame,
+          horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+          items(reader.count) { index ->
+            val current = index == reader.page
+            val label = stringResource(R.string.viewer_page, index + 1, reader.count)
+            Surface(
+              onClick = { select(index) },
+              modifier = Modifier.semantics { selected = current; contentDescription = label },
+              color = if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
+              shape = MaterialTheme.shapes.small,
+            ) {
+              Column(Modifier.padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                PagePreview(reader, index, Modifier.fillMaxWidth().aspectRatio(.8f))
+                Text((index + 1).toString(), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelMedium)
+              }
+            }
           }
         }
       }

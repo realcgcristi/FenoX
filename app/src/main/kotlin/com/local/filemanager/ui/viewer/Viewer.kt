@@ -190,7 +190,7 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
   var searching by rememberSaveable(path) { mutableStateOf(false) }
   var tool by remember(path) { mutableStateOf<Boolean?>(null) }
   tool?.let { searchable -> PdfProcess(file, searchable, { tool = null }) { open(it.path) } }
-  if (reader?.jumping == true) Destinations(reader)
+  if (reader?.picker != null) Destinations(reader)
   var reading by rememberSaveable(path) { mutableIntStateOf(-1) }
   if (reading >= 0) ReadText(file, reading) { reading = -1 }
   var details by rememberSaveable(path) { mutableStateOf(false) }
@@ -250,7 +250,7 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
                 DropdownMenuItem(
                   text = { Text(stringResource(R.string.bookmarks)) },
                   leadingIcon = { Icon(Icons.Rounded.Bookmarks, null) },
-                  onClick = { menu = false; reader.jumping = true },
+                  onClick = { menu = false; reader.picker = Reader.Picker.Bookmarks },
                 )
                 DropdownMenuItem(
                   text = { Text(stringResource(R.string.pdf_compress)) },
@@ -406,7 +406,7 @@ internal fun Pages(
         if (reader != null) {
           val action = stringResource(R.string.reader_jump)
           TextButton(
-            onClick = { reader.jumping = true },
+            onClick = { reader.picker = Reader.Picker.Pages },
             modifier = Modifier.semantics { contentDescription = action },
           ) {
             Text("${preview + 1} / $count", style = MaterialTheme.typography.labelLarge, maxLines = 1)
