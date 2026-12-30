@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="pdf_compress">Compress PDF</string>
+    <string name="pdf_searchable">Make searchable</string>
+    <string name="pdf_detail">High quality</string>
+    <string name="pdf_balanced">Balanced</string>
+    <string name="pdf_small">Smallest file</string>
+    <string name="pdf_reduce">Reduces image size. Text and vector graphics stay sharp.</string>
+    <string name="pdf_smaller">This preset couldn’t make the PDF smaller.</string>
+    <string name="pdf_recognize">Adds searchable text offline. Pages that already have text are skipped.</string>
+    <string name="pdf_already">All pages already contain text.</string>
+    <string name="pdf_recognized">Text added to %1$d of %2$d pages</string>
+    <string name="pdf_prepare">Prepare copy</string>
+</resources>

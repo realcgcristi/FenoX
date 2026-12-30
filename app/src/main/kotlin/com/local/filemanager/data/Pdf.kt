@@ -228,3 +228,69 @@ private suspend fun save(
     for ((stage, id) in stages) if (stamp(stage.path, true) == id) stage.delete()
   }
 }
+
+internal class PdfCopy(
+  private val source: File,
+  private val version: String,
+  private val parent: String,
+  private val draft: File,
+  val original: Long,
+  val bytes: Long,
+  val count: Int,
+) {
+  suspend fun save(context: Context, name: String): File = withContext(Dispatchers.IO) {
+    val folder = checkNotNull(source.parentFile)
+    fun valid() = stamp(folder.path, true) == parent && stamp(source.path) == version
+    check(valid() && bytes > 0 && draft.length() == bytes)
+    require(name.length > 4 && name.endsWith(".pdf", true) && FileOperations.isValidName(name))
+    val stage = File.createTempFile(".fenox-", ".part", folder)
+    val identity = checkNotNull(stamp(stage.path, true))
+    try {
+      draft.inputStream().use { input ->
+        stage.outputStream().use { output ->
+          val buffer = ByteArray(64 * 1024)
+          while (true) {
+            ensureActive()
+            val n = input.read(buffer)
+            if (n < 0) break
+            output.write(buffer, 0, n)
+          }
+          output.fd.sync()
+        }
+      }
+      val target = FileOperations.uniqueDestination(folder, name, false)
+      require(FileOperations.isValidName(target.name))
+      ensureActive()
+      Trash.transfer(stage, target, false) { valid() && stamp(stage.path, true) == identity && stage.length() == bytes }
+      FileRepository(context).notifyFilesChanged(listOf(target.path))
+      TransferService.changed()
+      target
+    } finally {
+      if (stamp(stage.path, true) == identity) stage.delete()
+    }
+  }
+}
+
+internal suspend fun preparePdf(
+  context: Context, source: File, draft: File, quality: PdfQuality, progress: (Int, Int) -> Unit,
+): PdfCopy = withContext(Dispatchers.IO) {
+  val folder = checkNotNull(source.parentFile)
+  require(folder.startsWith(FileRepository(context).root) && folder.canonicalFile == folder)
+  require(!Trash.reserved(folder.path) && !FileOperations.staging(folder.path))
+  val parent = checkNotNull(stamp(folder.path, true))
+  val version = checkNotNull(stamp(source.path))
+  val original = source.length()
+  val count = read(source, scratch(context)) { document ->
+    val count = document.numberOfPages
+    document.compress(quality) { progress(it, count) }
+    ensureActive()
+    document.save(draft)
+    count
+  }
+  ensureActive()
+  check(stamp(source.path) == version)
+  ParcelFileDescriptor.open(draft, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
+    PdfRenderer(descriptor).use { check(it.pageCount == count) }
+  }
+  PdfCopy(source, version, parent, draft, original, draft.length(), count)
+}
