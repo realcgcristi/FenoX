@@ -84,6 +84,8 @@ import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalDots
+import com.local.filemanager.ui.theme.DotMeter
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 
@@ -263,7 +265,10 @@ private fun AnalysisBody(
             text = stringResource(R.string.storage_used_percent, storage.usedPercent),
             style = type.displaySmall.copy(fontFeatureSettings = "tnum"),
           )
-          LinearProgressIndicator(
+          if (LocalDots.current) DotMeter(
+            storage.usedBytes.toFloat() / storage.totalBytes,
+            Modifier.fillMaxWidth().padding(vertical = 12.dp).height(12.dp),
+          ) else LinearProgressIndicator(
             progress = { storage.usedBytes.toFloat() / storage.totalBytes },
             modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp).height(18.dp),
             trackColor = colors.outlineVariant,
@@ -346,7 +351,9 @@ private fun AnalysisBody(
           if (page == StoragePage.Apps) {
             Text(stringResource(R.string.storage_packages), style = type.bodySmall)
           } else if (storage.totalBytes > 0) {
-            LinearProgressIndicator(
+            if (LocalDots.current) DotMeter(
+              stat.sizeBytes.toFloat() / storage.totalBytes, Modifier.fillMaxWidth().height(8.dp), false,
+            ) else LinearProgressIndicator(
               progress = { stat.sizeBytes.toFloat() / storage.totalBytes },
               modifier = Modifier.fillMaxWidth(),
               trackColor = colors.outlineVariant,

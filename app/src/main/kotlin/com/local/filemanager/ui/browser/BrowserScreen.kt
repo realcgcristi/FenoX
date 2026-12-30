@@ -2172,7 +2172,12 @@ private fun BreadcrumbBar(
         ) {
           Text(
             segment.name,
-            Modifier.padding(horizontal = if (LocalGlass.current) 8.dp else 12.dp, vertical = 14.dp),
+            if (current && LocalDots.current) Modifier.drawWithContent {
+              drawContent()
+              val x = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Ltr) 13.dp.toPx() else size.width - 13.dp.toPx()
+              drawCircle(com.local.filemanager.ui.theme.Signal, 3.5.dp.toPx(), androidx.compose.ui.geometry.Offset(x, size.height / 2))
+            }.padding(start = 24.dp, end = 14.dp, top = 14.dp, bottom = 14.dp)
+            else Modifier.padding(horizontal = if (LocalGlass.current) 8.dp else 12.dp, vertical = 14.dp),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = if (current && LocalGlass.current) FontWeight.Bold else null,
           )

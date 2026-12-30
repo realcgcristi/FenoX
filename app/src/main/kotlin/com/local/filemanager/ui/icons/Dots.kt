@@ -34,15 +34,15 @@ private val symbols = LruCache<Pair<ImageVector, LayoutDirection>, Path>(192)
 
 private val glyphs = mapOf(
   "Download" to intArrayOf(16, 16, 16, 146, 84, 56, 16, 257, 511),
-  "PhotoLibrary" to intArrayOf(127, 65, 81, 69, 173, 211, 255, 256, 511),
-  "VideoLibrary" to intArrayOf(255, 129, 161, 177, 185, 177, 161, 129, 255),
+  "PhotoLibrary" to intArrayOf(511, 257, 321, 261, 267, 341, 417, 257, 511),
+  "VideoLibrary" to intArrayOf(511, 257, 289, 305, 313, 305, 289, 257, 511),
   "MusicNote" to intArrayOf(31, 31, 16, 16, 16, 240, 496, 496, 224),
   "Description" to intArrayOf(248, 140, 138, 143, 130, 186, 130, 186, 254),
   "Apps" to intArrayOf(438, 438, 0, 438, 438, 0, 438, 438, 0),
   "Search" to intArrayOf(120, 132, 258, 258, 258, 132, 124, 6, 3),
   "MoreVert" to intArrayOf(56, 56, 0, 56, 56, 0, 56, 56, 0),
   "PhoneAndroid" to intArrayOf(124, 68, 68, 68, 68, 68, 68, 84, 124),
-  "Tab" to intArrayOf(480, 272, 287, 257, 257, 257, 257, 257, 511),
+  "Tab" to intArrayOf(504, 264, 270, 266, 266, 266, 506, 2, 254),
   "VerticalSplit" to intArrayOf(511, 273, 273, 273, 273, 273, 273, 273, 511),
   "History" to intArrayOf(60, 66, 145, 401, 473, 5, 129, 66, 60),
   "CreateNewFolder" to intArrayOf(448, 288, 287, 273, 273, 381, 273, 273, 511),
