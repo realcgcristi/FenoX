@@ -100,7 +100,8 @@ internal fun GlassHome(
   val items = if (downloads == null) links.categories else links.categories.drop(1)
 
   BoxWithConstraints(modifier.fillMaxSize().background(colors.surface).windowInsetsPadding(WindowInsets.safeDrawing)) {
-    val wide = maxWidth >= 700.dp && (!hasAccess || items.isNotEmpty() || links.bookmarks.isNotEmpty())
+    val fold = com.local.filemanager.ui.theme.LocalFold.current?.takeIf { it.vertical }
+    val wide = (fold != null || maxWidth >= 700.dp || maxWidth >= 620.dp && maxHeight < 500.dp) && (!hasAccess || items.isNotEmpty() || links.bookmarks.isNotEmpty())
     val page = Modifier.widthIn(max = 1080.dp).fillMaxWidth().padding(horizontal = if (wide) 28.dp else 16.dp)
     Scaffold(
       contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -208,7 +209,7 @@ internal fun GlassHome(
           }
           val network = @Composable { Entries(R.string.cat_network, links.network) }
           if (wide) {
-            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(fold?.gap?.coerceAtLeast(24.dp) ?: 24.dp)) {
               Column(Modifier.weight(1f)) {
                 device()
                 if (hasAccess) network()

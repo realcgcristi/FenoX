@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -72,6 +73,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.LocalFold
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.FileEntry
@@ -261,15 +263,25 @@ internal fun Dual(
         )
       }
 
-      val spacing = Arrangement.spacedBy(10.dp)
-      if (maxWidth >= 600.dp || maxWidth > maxHeight) {
+      val fold = LocalFold.current
+      val spacing = Arrangement.spacedBy(fold?.gap ?: 10.dp)
+      val density = androidx.compose.ui.platform.LocalDensity.current
+      if (fold?.vertical ?: (maxWidth >= 600.dp || maxWidth > maxHeight)) {
         Row(Modifier.fillMaxSize(), horizontalArrangement = spacing) {
-          Panel(first, second, Modifier.weight(1f))
+          val firstWidth = fold?.let {
+            with(density) {
+              (if (it.rtl) frame.right.toDp() - it.end else it.start - frame.left.toDp()) - 8.dp
+            }
+          }
+          Panel(first, second, if (firstWidth != null && firstWidth in 120.dp..(maxWidth - 120.dp))
+            Modifier.width(firstWidth) else Modifier.weight(1f))
           Panel(second, first, Modifier.weight(1f))
         }
       } else {
         Column(Modifier.fillMaxSize(), verticalArrangement = spacing) {
-          Panel(first, second, Modifier.weight(1f))
+          val firstHeight = fold?.let { it.start - with(density) { frame.top.toDp() } - 8.dp }
+          Panel(first, second, if (firstHeight != null && firstHeight in 100.dp..(maxHeight - 100.dp))
+            Modifier.height(firstHeight) else Modifier.weight(1f))
           Panel(second, first, Modifier.weight(1f))
         }
       }

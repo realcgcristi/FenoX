@@ -293,7 +293,8 @@ internal fun HomeContent(
     ) {
       BoxWithConstraints(Modifier.widthIn(max = 1080.dp).fillMaxWidth()) {
         val sidebar = links.categories.isNotEmpty() || links.actions.isNotEmpty() || links.bookmarks.isNotEmpty()
-        val wide = maxWidth >= 700.dp && hasAccess && sidebar
+        val fold = com.local.filemanager.ui.theme.LocalFold.current?.takeIf { it.vertical }
+        val wide = (fold != null || maxWidth >= 700.dp || maxWidth >= 620.dp && maxHeight < 500.dp) && hasAccess && sidebar
         val storage = stats.storage
         val ready = storage.totalBytes > 0L
         val night = colors.surface.luminance() < 0.5f
@@ -452,12 +453,12 @@ internal fun HomeContent(
           }
         }
         if (wide) {
-          Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+          Row(horizontalArrangement = Arrangement.spacedBy(fold?.gap?.coerceAtLeast(20.dp) ?: 20.dp)) {
             Column(Modifier.weight(1f)) {
               local()
               network()
             }
-            Column(Modifier.weight(1.15f)) {
+            Column(Modifier.weight(if (fold != null) 1f else 1.15f)) {
               categories()
               saved()
             }

@@ -33,6 +33,7 @@ import com.local.filemanager.ui.icons.DocumentsIcon
 import com.local.filemanager.ui.icons.DownloadIcon
 import com.local.filemanager.ui.icons.StorageIcon
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalFold
 import java.io.File
 
 @Composable
@@ -44,8 +45,10 @@ internal fun Locations(
   content: @Composable () -> Unit,
 ) {
   BoxWithConstraints(modifier.fillMaxSize()) {
-    val wide = LocalGlass.current && maxWidth >= 740.dp
-    Row(Modifier.fillMaxSize()) {
+    val hinge = LocalFold.current?.takeIf { it.vertical }
+    val rail = hinge?.let { (if (it.rtl) maxWidth - it.end else it.start) - 8.dp }
+    val wide = rail != null || maxWidth >= 720.dp || (maxWidth >= 610.dp && maxHeight < 500.dp)
+    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(hinge?.gap ?: 0.dp)) {
       if (wide) {
         val root = Environment.getExternalStorageDirectory()
         val downloads = File(root, Environment.DIRECTORY_DOWNLOADS)
@@ -55,7 +58,7 @@ internal fun Locations(
           .filter { current == it || current.startsWith("$it/") }.maxByOrNull { it.length }
         val colors = MaterialTheme.colorScheme
         Column(
-          Modifier.width((this@BoxWithConstraints.maxWidth * 0.27f).coerceIn(208.dp, 320.dp)).fillMaxHeight()
+          Modifier.width(rail ?: (this@BoxWithConstraints.maxWidth * 0.27f).coerceIn(184.dp, 320.dp)).fillMaxHeight()
             .ground().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp),
           verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -67,7 +70,7 @@ internal fun Locations(
               selected = selected,
               onClick = { if (path != current) navigate(path) },
               shape = RoundedCornerShape(18.dp),
-              color = Color.Transparent,
+              color = if (selected && !LocalGlass.current) colors.primary else Color.Transparent,
               contentColor = if (selected) colors.onPrimary else colors.onSurface,
             ) {
               Row(

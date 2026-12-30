@@ -25,6 +25,7 @@ import com.local.filemanager.data.ThemeMode
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.BackSurface
+import com.local.filemanager.ui.theme.FoldLayout
 import com.local.filemanager.data.TransitionMode
 import java.util.Locale
 
@@ -78,7 +79,7 @@ abstract class FenoXActivity : ComponentActivity() {
       FileManagerTheme(darkTheme = darkTheme, glass = glass, opaque = opaque, amoled = themeMode == ThemeMode.Amoled) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
           val motion by settings.transitionMode.collectAsStateWithLifecycle()
-          BackSurface(motion != TransitionMode.Instant) { Content(settings) }
+          BackSurface(motion != TransitionMode.Instant) { FoldLayout { Content(settings) } }
         }
       }
     }

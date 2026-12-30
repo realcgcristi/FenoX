@@ -48,6 +48,7 @@ kotlin {
 }
 
 dependencies {
+  implementation("androidx.window:window:1.5.1")
   coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
   implementation("commons-net:commons-net:3.13.0")
   implementation("org.apache.commons:commons-compress:1.28.0")
