@@ -168,6 +168,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -265,6 +266,7 @@ import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.editor.typescript
 import com.local.filemanager.ui.viewer.viewable
 import java.io.File
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -1542,6 +1544,7 @@ internal fun BrowserContent(
                 entry = entry,
                 grid = grid,
                 compact = compact,
+                wide = !grid && available >= 490f * scale,
                 parent = if (deep) {
                   val relative = entry.path.removePrefix(state.path + "/").substringBeforeLast('/', "")
                   relative.ifEmpty { if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName }
@@ -2470,6 +2473,7 @@ private fun FileRow(
   entry: FileEntry,
   grid: Boolean,
   compact: Boolean,
+  wide: Boolean,
   parent: String?,
   included: String?,
   enabled: Boolean,
@@ -2526,24 +2530,29 @@ private fun FileRow(
     .clickable(enabled = enabled && included == null, onClick = onClick)
   val folder = if (entry.isDirectory) rememberFolder(entry, hidden, revision) else null
   val date = entry.received ?: entry.lastModified
-  val detail = included ?: parent ?: if (entry.isDirectory) {
-    val count = folder?.count?.let { pluralStringResource(R.plurals.items_count, it, it) }
-      ?: stringResource(R.string.properties_type_folder)
-    if (sizes) {
+  val bytes = when {
+    !entry.isDirectory -> formatSize(entry.sizeBytes)
+    sizes && included == null && parent == null -> {
       val size by produceState<Long?>(null, entry, revision) {
         value = withContext(statistics) {
           FileOperations.properties(listOf(entry.path)).firstOrNull()?.sizeBytes
         }
       }
-      "$count · " + (size?.let(::formatSize) ?: stringResource(R.string.loading))
-    } else count
+      size?.let(::formatSize) ?: stringResource(R.string.loading)
+    }
+    else -> null
+  }
+  val detail = included ?: parent ?: if (entry.isDirectory) {
+    val count = folder?.count?.let { pluralStringResource(R.plurals.items_count, it, it) }
+      ?: stringResource(R.string.properties_type_folder)
+    if (!wide && bytes != null) "$count · $bytes" else count
   } else if (added) {
     listOfNotNull(
-      formatSize(entry.sizeBytes), entry.source,
+      bytes.takeUnless { wide }, entry.source,
       if (entry.received == null) stringResource(R.string.properties_modified) else null,
       if (grid) formatDate(date) else null,
-    ).joinToString(" · ")
-  } else formatSize(entry.sizeBytes)
+    ).joinToString(" · ").ifEmpty { null }
+  } else bytes.takeUnless { wide }
 
   @Composable
   fun visual() {
@@ -2556,7 +2565,7 @@ private fun FileRow(
       val size = when {
         metro && grid -> icon.fillMaxSize()
         metro -> icon.size(side)
-        else -> icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass || dots) 44.dp else 40.dp)
+        else -> icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass || dots || wide) 44.dp else 40.dp)
       }
       StyledFolder(entry.path, size) {
         if (metro) MetroFolder(folder?.count, size)
@@ -2607,7 +2616,7 @@ private fun FileRow(
         maxLines = 1,
         overflow = TextOverflow.MiddleEllipsis,
       )
-      Text(
+      if (detail != null) Text(
         detail,
         style = MaterialTheme.typography.bodySmall,
         color = FmTextSecondary,
@@ -2644,7 +2653,10 @@ private fun FileRow(
         ) {
           if (selectionMode) MetroCheck(selected, Modifier.size(22.dp))
           visual()
-          Column(Modifier.weight(1f)) {
+          if (wide) {
+            caption(Modifier.weight(1f).align(Alignment.CenterVertically))
+            FileColumns(bytes, date, Modifier.align(Alignment.CenterVertically))
+          } else Column(Modifier.weight(1f)) {
             val show = !entry.isDirectory || sizes || included != null || parent != null
             MetroDetails(entry.name, entry.isDirectory, date, detail.takeIf { show }, compact)
             TagLabels(tags, entry.path, false)
@@ -2665,14 +2677,32 @@ private fun FileRow(
         Spacer(Modifier.width(12.dp))
         caption(Modifier.weight(1f))
         Spacer(Modifier.width(8.dp))
+        if (wide) FileColumns(bytes, date, Modifier.padding(end = if (selectionMode) 12.dp else 0.dp))
         if (selectionMode) {
           check()
-        } else {
+        } else if (!wide) {
           Text(formatDate(date), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
         }
       }
       if (!glass && !dots) HorizontalDivider(Modifier.padding(start = if (compact) 62.dp else 68.dp), color = FmDivider)
     }
+  }
+}
+
+@Composable
+private fun FileColumns(bytes: String?, modified: Long, modifier: Modifier) {
+  val locale = LocalResources.current.configuration.locales[0]
+  val stamp = remember(modified, locale) {
+    DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale)
+      .format(Date(modified))
+  }
+  val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+  val style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum", textAlign = TextAlign.End)
+  Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Text(bytes.orEmpty(), Modifier.width(88.dp * scale), style = style, color = FmTextSecondary,
+      maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(stamp, Modifier.width(144.dp * scale), style = style, color = FmTextSecondary,
+      maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
 
