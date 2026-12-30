@@ -223,7 +223,7 @@ object FileOperations {
     cut: Boolean,
     cancelled: () -> Boolean = { false },
     progress: (Int) -> Unit = {},
-    transferred: (File, Long, Long) -> Unit = { _, _, _ -> },
+    transferred: (File, Int) -> Unit = { _, _ -> },
     unchangedSource: (String) -> Boolean = { true },
   ): PasteResult {
     var stopped = false
@@ -310,7 +310,7 @@ object FileOperations {
     target: File,
     cut: Boolean,
     cancelled: () -> Boolean,
-    transferred: (File, Long, Long) -> Unit,
+    transferred: (File, Int) -> Unit,
     unchangedSource: (String) -> Boolean,
   ): Boolean {
     if (cancelled()) throw Stopped()
@@ -347,7 +347,7 @@ object FileOperations {
     destination: File,
     created: MutableList<File>,
     cancelled: () -> Boolean,
-    transferred: (File, Long, Long) -> Unit,
+    transferred: (File, Int) -> Unit,
     sync: Boolean = false,
   ) {
     if (cancelled()) throw Stopped()
@@ -371,7 +371,7 @@ object FileOperations {
             if (count < 0) break
             output.write(buffer, 0, count)
             copied += count
-            transferred(source, copied, total)
+            transferred(source, count)
           }
           if (copied != total) throw IOException()
           if (sync) output.fd.sync()
@@ -563,7 +563,13 @@ object FileOperations {
 
   private data class TreeCounts(val size: Long, val files: Int, val folders: Int)
 
-  private fun countTree(root: File): TreeCounts {
+  internal fun bytes(paths: List<String>, cancelled: () -> Boolean): Long = paths.sumOf { path ->
+    if (cancelled()) return 0L
+    val file = File(path)
+    if (file.isDirectory) countTree(file, cancelled).size else file.length()
+  }
+
+  private fun countTree(root: File, cancelled: () -> Boolean = { false }): TreeCounts {
     var size = 0L
     var files = 0
     var folders = 0
@@ -577,6 +583,8 @@ object FileOperations {
         null
       } ?: continue
       for (child in children) {
+        if (cancelled()) return TreeCounts(0L, 0, 0)
+        if (staging(child.path)) continue
         try {
           if (child.isDirectory) {
             folders++

@@ -90,26 +90,34 @@ internal class Transfer(val id: Int, val clipboard: FileClipboardState, val dest
 
   suspend fun execute(): PasteResult {
     val (target, sources) = originals.await()
+    fun cancelled(): Boolean {
+      if (state.value.paused) runBlocking { state.first { !it.paused } }
+      return state.value.stopping
+    }
+
+    val total = if (cut) 0L else FileOperations.bytes(clipboard.paths, ::cancelled)
+    var copied = 0L
     var index = 0
     var last = 0L
-    fun report(file: File, copied: Long, total: Long) {
+    fun report(file: File) {
       val now = SystemClock.elapsedRealtime()
-      if (now - last < 300L && (total == 0L || state.value.total > 0L)) return
+      if (now - last < 180L) return
       last = now
-      state.update { it.copy(index = index, file = file.name, copied = copied, total = total) }
+      val source = clipboard.paths[index]
+      val name = if (file.path == source) file.name else File(source).name + " / " + file.name
+      state.update { it.copy(index = index, file = name, copied = copied, total = total) }
     }
     return FileOperations.paste(
       clipboard.paths, destination, cut,
-      cancelled = {
-        // wait on the io worker without polling or closing the open streams
-        if (state.value.paused) runBlocking { state.first { !it.paused } }
-        state.value.stopping
-      },
+      cancelled = ::cancelled,
       progress = {
         index = it
-        report(File(clipboard.paths[it]), 0L, 0L)
+        report(File(clipboard.paths[it]))
       },
-      transferred = ::report,
+      transferred = { file, count ->
+        copied += count
+        report(file)
+      },
       unchangedSource = { path ->
         val folder = inspect(destination.path)
         folder != null && target != null && folder.device == target.device && folder.inode == target.inode &&
