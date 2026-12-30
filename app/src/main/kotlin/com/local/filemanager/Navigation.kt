@@ -191,7 +191,20 @@ private fun Destinations(settingsStore: SettingsStore) {
     backStack.add(Browser(parent.takeUnless { it == root }, tab, file))
   }
 
-  Launcher(settingsStore, ::browse) { backStack.add(Analysis(StoragePage.Search.name)) }
+  var scan by remember { mutableStateOf(false) }
+  val downloads = File(root, Environment.DIRECTORY_DOWNLOADS)
+  Launcher(settingsStore, ::browse) { action ->
+    when (action) {
+      "search" -> backStack.add(Analysis(StoragePage.Search.name))
+      "analysis" -> backStack.add(Analysis())
+      "latest" -> backStack.add(tabs.target(downloads.path).copy(arrivals = true))
+      "scan" -> scan = true
+    }
+  }
+  if (scan) com.local.filemanager.ui.viewer.Scan(downloads, { scan = false }) {
+    scan = false
+    backStack.add(PreviewFile(it.path))
+  }
 
   fun goHome() {
     while (backStack.size > 1) backStack.removeLastOrNull()
@@ -279,7 +292,7 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<Browser> { key ->
               val vm: BrowserViewModel =
                 viewModel(key = "browser-${key.tab}-${key.path ?: "root"}") {
-                  BrowserViewModel(FileRepository(appContext), key.path, settingsStore)
+                  BrowserViewModel(FileRepository(appContext), key.path, settingsStore, key.arrivals)
                 }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               BrowserScreen(

@@ -193,6 +193,7 @@ class BrowserViewModel(
   private val repository: FileRepository,
   startPath: String?,
   private val settings: SettingsStore,
+  arrivals: Boolean = false,
 ) : ViewModel() {
 
   private val hidden = settings.hidden
@@ -216,6 +217,7 @@ class BrowserViewModel(
   private val _uiState = MutableStateFlow(
     BrowserUiState(
       path = currentPath,
+      added = arrivals,
       grid = settings.grid(currentPath),
       sort = SortOption.entries.firstOrNull { it.name == savedSort } ?: defaultSort,
       isRoot = currentPath == rootPath,

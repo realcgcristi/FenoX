@@ -21,6 +21,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import com.local.filemanager.data.AppLanguage
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Style
@@ -43,6 +46,11 @@ class MainActivity : FenoXActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     if (intent.action == "$packageName.shortcut") shortcut.value = intent
+  }
+
+  override fun onStop() {
+    super.onStop()
+    lifecycleScope.launch(Dispatchers.IO) { runCatching { refreshWidgets(applicationContext) } }
   }
 
   @Composable

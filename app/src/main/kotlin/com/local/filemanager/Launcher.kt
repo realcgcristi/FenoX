@@ -39,7 +39,7 @@ import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private fun id(path: String) = UUID.nameUUIDFromBytes(path.toByteArray()).toString()
+internal fun shortcutId(path: String) = UUID.nameUUIDFromBytes(path.toByteArray()).toString()
 
 private fun icon(painter: Painter): Icon {
   val bitmap = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888)
@@ -80,7 +80,7 @@ private fun Publish(context: Context, settings: SettingsStore) {
     }
     val entries = buildList {
       add(item("downloads", context.getString(R.string.cat_downloads), Icons.Rounded.Download))
-      for (path in favorites.take(2)) add(item(id(path), File(path).name, Icons.Rounded.Folder))
+      for (path in favorites.take(2)) add(item(shortcutId(path), File(path).name, Icons.Rounded.Folder))
       add(item("search", context.getString(R.string.storage_search), Icons.Rounded.Search))
       add(item("storage", context.getString(R.string.cat_internal_storage), Icons.Rounded.Storage))
     }
@@ -95,7 +95,7 @@ private fun Publish(context: Context, settings: SettingsStore) {
 }
 
 @Composable
-internal fun Launcher(settings: SettingsStore, browse: (String) -> Unit, search: () -> Unit) {
+internal fun Launcher(settings: SettingsStore, browse: (String) -> Unit, action: (String) -> Unit) {
   val activity = LocalActivity.current as? MainActivity ?: return
   if (Build.VERSION.SDK_INT >= 25) Publish(activity, settings)
   val request = activity.shortcut.value ?: return
@@ -105,11 +105,11 @@ internal fun Launcher(settings: SettingsStore, browse: (String) -> Unit, search:
     val target = when (key) {
       "downloads" -> File(repo.root, Environment.DIRECTORY_DOWNLOADS).path
       "storage" -> repo.root.path
-      else -> settings.bookmarks.value.firstOrNull { id(it) == key && it !in settings.home.value.hidden }
+      else -> settings.bookmarks.value.firstOrNull { shortcutId(it) == key && it !in settings.home.value.hidden }
     }
     when {
       !repo.hasStorageAccess() -> Toast.makeText(activity, R.string.permission_denied, Toast.LENGTH_SHORT).show()
-      key == "search" -> search()
+      key == "search" || key == "analysis" || key == "scan" || key == "latest" -> action(key)
       target != null && withContext(Dispatchers.IO) { File(target).isDirectory } -> browse(target)
       else -> Toast.makeText(activity, R.string.paste_error_not_found, Toast.LENGTH_SHORT).show()
     }
