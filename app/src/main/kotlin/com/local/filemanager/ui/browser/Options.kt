@@ -18,6 +18,8 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Fingerprint
+import com.local.filemanager.ui.viewer.Checksums
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.local.filemanager.ui.viewer.Metadata
 import com.local.filemanager.ui.viewer.viewable
@@ -55,6 +57,10 @@ internal val LocalPanel = staticCompositionLocalOf<(Panel) -> Unit> { {} }
 @Composable
 internal fun Inspect(path: String, dismiss: () -> Unit) {
   val show = LocalPanel.current
+  Option(R.string.checksums, Icons.Rounded.Fingerprint) {
+    dismiss()
+    show { close -> Checksums(path, close) }
+  }
   if (viewable(path) && !path.endsWith(".pdf", true)) {
     Option(R.string.image_metadata, Icons.Rounded.Image) {
       dismiss()

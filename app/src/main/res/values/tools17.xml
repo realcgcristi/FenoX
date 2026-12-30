@@ -1,4 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="image_metadata">Image details</string>
     <string name="image_strip">Save a copy without EXIF</string>
+    <string name="checksums">Checksums</string>
+    <string name="checksum_expected">Expected checksum</string>
+    <string name="checksum_match">Checksums match</string>
+    <string name="checksum_mismatch">Checksums do not match</string>
 </resources>
