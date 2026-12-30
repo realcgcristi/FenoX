@@ -12,6 +12,10 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.layout.onSizeChanged
 import com.local.filemanager.data.SettingsStore
 import android.Manifest
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.graphics.graphicsLayer
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -1832,13 +1836,18 @@ private fun FileRow(
   val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
   val highlight = MaterialTheme.colorScheme.secondaryContainer
   val glass = LocalGlass.current
+  val scale by animateFloatAsState(
+    if (selected) 0.88f else 1f,
+    animationSpec = spring(dampingRatio = 0.62f, stiffness = 520f),
+  )
   val shape = RoundedCornerShape(if (grid) 24.dp else 22.dp)
   val surface = if (glass) {
     val ring = if (selected) Modifier.border(2.dp, FmPrimary, shape) else Modifier
     Modifier.crystal(shape).then(ring)
   } else {
     val tile = if (grid) Modifier.padding(4.dp).clip(RoundedCornerShape(20.dp)) else Modifier
-    tile.background(if (selected) highlight else FmCardBg)
+    val fill by animateColorAsState(if (selected) highlight else FmCardBg)
+    tile.background(fill)
   }
   val target = surface.fillMaxWidth()
     .semantics {
@@ -1866,11 +1875,27 @@ private fun FileRow(
 
   @Composable
   fun visual() {
-    if (entry.isDirectory) {
-      FolderThumbnail(folder, Modifier.size(if (grid) 80.dp else if (glass) 44.dp else 40.dp), badgeFor(entry.name))
-    } else {
-      Thumbnail(entry, if (grid) Modifier.fillMaxSize() else Modifier.size(44.dp))
+    val icon = Modifier.graphicsLayer {
+      scaleX = scale
+      scaleY = scale
     }
+    if (entry.isDirectory) {
+      FolderThumbnail(folder, icon.size(if (grid) 80.dp else if (glass) 44.dp else 40.dp), badgeFor(entry.name))
+    } else {
+      Thumbnail(entry, if (grid) icon.fillMaxSize() else icon.size(44.dp))
+    }
+  }
+
+  @Composable
+  fun check(modifier: Modifier = Modifier.size(22.dp)) {
+    val size by animateFloatAsState(
+      if (selected) 1.12f else 0.9f,
+      animationSpec = spring(dampingRatio = 0.52f, stiffness = 530f),
+    )
+    SelectionCheckGlyph(selected, modifier.graphicsLayer {
+      scaleX = size
+      scaleY = size
+    })
   }
 
   @Composable
@@ -1898,7 +1923,7 @@ private fun FileRow(
       Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
         visual()
         if (selectionMode) {
-          SelectionCheckGlyph(selected, Modifier.align(Alignment.TopEnd).size(28.dp)
+          check(Modifier.align(Alignment.TopEnd).size(28.dp)
             .background(FmCardBg, RoundedCornerShape(50)).padding(3.dp))
         }
       }
@@ -1915,7 +1940,7 @@ private fun FileRow(
         caption(Modifier.weight(1f))
         Spacer(Modifier.width(8.dp))
         if (selectionMode) {
-          SelectionCheckGlyph(selected = selected)
+          check()
         } else {
           Text(formatDate(entry.lastModified), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
         }
