@@ -553,7 +553,8 @@ internal fun TransferBar(transfers: List<Transfer>, modifier: Modifier = Modifie
                 else -> stringResource(R.string.transfer_queued_copy, transfer.clipboard.count)
               }
               val size = if (current && progress.total > 0) {
-                "\n" + formatSize(progress.copied) + " / " + formatSize(progress.total)
+                "\n" + progress.bytes + if (!progress.paused && progress.speed > 0L)
+                  " · " + stringResource(R.string.copy_rate, formatSize(progress.speed)) else ""
               } else ""
               Text(label + size, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
               Controls(transfer, progress.takeIf { current })

@@ -48,6 +48,7 @@ import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioTrack
 import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.transfer.Recovery
 import com.local.filemanager.ui.analysis.AnalysisScreen
 import com.local.filemanager.ui.analysis.AnalysisViewModel
 import com.local.filemanager.ui.browser.BrowserScreen
@@ -89,6 +90,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
   val playback by AudioPlayback.state.collectAsStateWithLifecycle()
   val transfers by TransferService.queue.collectAsStateWithLifecycle()
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
+  Recovery()
 
   // The mini player follows the user everywhere except the full players.
   val showMiniPlayer = playback.hasTrack && currentKey != AudioPlayer && currentKey !is VideoPlayer

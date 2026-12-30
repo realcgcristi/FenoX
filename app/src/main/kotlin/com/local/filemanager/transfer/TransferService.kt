@@ -11,7 +11,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
-import android.system.Os
+import android.os.PowerManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.ensureActive
@@ -24,6 +24,7 @@ import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.formatSize
 import com.local.filemanager.data.PasteFailure
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
@@ -51,28 +52,38 @@ internal data class Progress(
   val total: Long = 0,
   val paused: Boolean = false,
   val stopping: Boolean = false,
+  val speed: Long = 0,
 ) {
+  val bytes get() = formatSize(copied) + " / " + formatSize(total)
   val fraction get() = if (total > 0) (copied.toFloat() / total).coerceIn(0f, 1f) else 0f
 }
 
-internal class Transfer(val id: Int, val clipboard: FileClipboardState, val destination: File) {
-  private data class Source(val device: Long, val inode: Long, val bytes: Long, val modified: Long, val changed: Long)
-  private fun inspect(path: String) = runCatching {
-    val stat = Os.lstat(path)
-    Source(stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime, stat.st_ctime)
-  }.getOrNull()
+internal class Transfer(
+  val id: Int,
+  val clipboard: FileClipboardState,
+  val destination: File,
+  context: Context,
+  recovery: Interrupted?,
+) {
+  val cut = clipboard.mode == ClipboardMode.Cut
+  private val journal = if (cut) null else Journal(context, id)
 
   private val originals = CoroutineScope(Dispatchers.IO).async {
-    val target = inspect(destination.path)
-    target to clipboard.paths.associateWith {
+    val target = recovery?.id ?: stamp(destination.path, true)
+    val sources = recovery?.paths ?: clipboard.paths.associateWith {
       ensureActive()
-      inspect(it)
+      stamp(it)
     }
+    if (target != null) journal?.save(destination, target, sources)
+    target to sources
   }
 
-  fun discard() = originals.cancel()
+  fun discard() {
+    originals.cancel()
+    originals.invokeOnCompletion { CoroutineScope(Dispatchers.IO).launch { journal?.clear() } }
+  }
 
-  val cut = clipboard.mode == ClipboardMode.Cut
+  fun forget() = journal?.clear()
   val label = if (cut) R.string.transfer_moving else R.string.transfer_progress
   private val state = MutableStateFlow(Progress(file = File(clipboard.paths.first()).name))
   val progress = state.asStateFlow()
@@ -99,13 +110,21 @@ internal class Transfer(val id: Int, val clipboard: FileClipboardState, val dest
     var copied = 0L
     var index = 0
     var last = 0L
+    var started = SystemClock.elapsedRealtime()
+    var previous = 0L
+    var rate = 0L
     fun report(file: File) {
       val now = SystemClock.elapsedRealtime()
       if (now - last < 180L) return
       last = now
       val source = clipboard.paths[index]
       val name = if (file.path == source) file.name else File(source).name + " / " + file.name
-      state.update { it.copy(index = index, file = name, copied = copied, total = total) }
+      if (now - started >= 750L) {
+        rate = (copied - previous) * 1000L / (now - started)
+        previous = copied
+        started = now
+      }
+      state.update { it.copy(index = index, file = name, copied = copied, total = total, speed = rate) }
     }
     return FileOperations.paste(
       clipboard.paths, destination, cut,
@@ -119,10 +138,9 @@ internal class Transfer(val id: Int, val clipboard: FileClipboardState, val dest
         report(file)
       },
       unchangedSource = { path ->
-        val folder = inspect(destination.path)
-        folder != null && target != null && folder.device == target.device && folder.inode == target.inode &&
-          sources[path]?.let { it == inspect(path) } == true
+        target != null && stamp(destination.path, true) == target && sources[path]?.let { it == stamp(path) } == true
       },
+      preparing = { position, file, stage -> journal?.start(position, file, stage) },
     )
   }
 }
@@ -139,7 +157,9 @@ class TransferService : Service() {
     private val results = Channel<Pair<PasteResult, FileClipboardState?>>(Channel.BUFFERED)
     val finished = results.receiveAsFlow()
 
-    fun enqueue(context: Context, clipboard: FileClipboardState, destination: File): Boolean {
+    internal fun enqueue(
+      context: Context, clipboard: FileClipboardState, destination: File, recovery: Interrupted? = null,
+    ): Boolean {
       if (!clipboard.isActive) return false
       val current = pending.value
       if (current.isEmpty()) {
@@ -151,11 +171,12 @@ class TransferService : Service() {
       } else {
         val sources = clipboard.paths.toSet()
         val duplicate = current.any {
-          (it.cut || it.destination == destination) && it.clipboard.paths.any(sources::contains)
+          (it.cut || clipboard.mode == ClipboardMode.Cut || it.destination == destination) &&
+            it.clipboard.paths.any(sources::contains)
         }
         if (duplicate) return false
       }
-      pending.value = current + Transfer(++next, clipboard, destination)
+      pending.value = current + Transfer(++next, clipboard, destination, context.applicationContext, recovery)
       return true
     }
 
@@ -178,6 +199,15 @@ class TransferService : Service() {
   private val scope = MainScope()
   private var worker: Job? = null
   private val manager by lazy { getSystemService(NotificationManager::class.java)!! }
+  private val lock by lazy {
+    getSystemService(PowerManager::class.java)!!.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FenoX:copy").apply {
+      setReferenceCounted(false)
+    }
+  }
+
+  private fun release() {
+    if (lock.isHeld) lock.release()
+  }
 
   override fun attachBaseContext(newBase: Context) {
     super.attachBaseContext(SettingsStore.readAppLanguage(newBase).localizedContext(newBase))
@@ -215,7 +245,14 @@ class TransferService : Service() {
       while (true) {
         val transfer = pending.value.firstOrNull() ?: break
         val updates = launch {
+          var renewed = 0L
           transfer.progress.collect {
+            val now = SystemClock.elapsedRealtime()
+            if (it.paused || it.stopping) release()
+            else if (!lock.isHeld || now - renewed >= 60_000L) {
+              lock.acquire(120_000L)
+              renewed = now
+            }
             if (Build.VERSION.SDK_INT < 33 ||
               checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
             ) {
@@ -223,22 +260,28 @@ class TransferService : Service() {
             }
           }
         }
-        val result = withContext(Dispatchers.IO) {
-          val outcome = try {
-            transfer.execute()
-          } catch (_: Exception) {
-            PasteResult(
-              failed = transfer.clipboard.paths.map { PasteFailure(it, PasteIssue.Failed) },
-              cut = transfer.cut,
-            )
+        val result = try {
+          withContext(Dispatchers.IO) {
+            val outcome = try {
+              transfer.execute()
+            } catch (_: Exception) {
+              PasteResult(
+                failed = transfer.clipboard.paths.map { PasteFailure(it, PasteIssue.Failed) },
+                cut = transfer.cut,
+              )
+            }
+            if (outcome.pastedCount > 0) {
+              val removed = if (outcome.cut) outcome.completedSources else emptyList()
+              repository.notifyFilesChanged(outcome.completedDestinations + removed)
+            }
+            ensureActive()
+            transfer.forget()
+            outcome
           }
-          if (outcome.pastedCount > 0) {
-            val removed = if (outcome.cut) outcome.completedSources else emptyList()
-            repository.notifyFilesChanged(outcome.completedDestinations + removed)
-          }
-          outcome
+        } finally {
+          updates.cancel()
+          release()
         }
-        updates.cancel()
         val retry = FileClipboard.finish(transfer.clipboard, result)
         if (result.cut) FileClipboard.prune(result.completedSources)
         results.trySend(result to retry)
@@ -266,6 +309,9 @@ class TransferService : Service() {
       .setSmallIcon(android.R.drawable.stat_sys_download)
       .setContentTitle(title)
       .setContentText(progress.file)
+      .setSubText(if (progress.total > 0) progress.bytes else transfer.destination.name)
+      .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+      .setCategory(NotificationCompat.CATEGORY_PROGRESS)
       .setOnlyAlertOnce(true)
       .setOngoing(true)
       .setProgress(100, (progress.fraction * 100).toInt(), progress.total == 0L && !progress.paused)
@@ -278,9 +324,9 @@ class TransferService : Service() {
 
   private fun interrupt() {
     pending.value.firstOrNull()?.stop()
-    pending.value.forEach { it.discard() }
     pending.value = emptyList()
     worker?.cancel()
+    release()
     worker = null
     changes.value++
     results.trySend(PasteResult(stopped = true) to null)

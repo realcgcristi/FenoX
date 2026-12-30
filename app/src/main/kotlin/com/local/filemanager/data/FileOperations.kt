@@ -225,12 +225,14 @@ object FileOperations {
     progress: (Int) -> Unit = {},
     transferred: (File, Int) -> Unit = { _, _ -> },
     unchangedSource: (String) -> Boolean = { true },
+    preparing: (Int, File, File) -> Unit = { _, _, _ -> },
   ): PasteResult {
     var stopped = false
     val completedSources = ArrayList<String>()
     val completedDestinations = ArrayList<String>()
     val unchanged = ArrayList<String>()
     val failed = ArrayList<PasteFailure>()
+    val buffer = ByteArray(BUFFER_SIZE)
 
     val destDirCanonical = canonicalOrAbsolute(destinationDir)
     if (!destinationDir.exists() || !destinationDir.isDirectory) {
@@ -266,7 +268,10 @@ object FileOperations {
       }
       val target = uniqueDestination(destinationDir, source.name, source.isDirectory)
       try {
-        if (!transfer(source, target, cut, cancelled, transferred, unchangedSource)) {
+        val moved = transfer(source, target, cut, cancelled, transferred, unchangedSource, buffer) {
+          preparing(index, target, it)
+        }
+        if (!moved) {
           failed += PasteFailure(raw, PasteIssue.CannotMove)
           continue
         }
@@ -312,6 +317,8 @@ object FileOperations {
     cancelled: () -> Boolean,
     transferred: (File, Int) -> Unit,
     unchangedSource: (String) -> Boolean,
+    buffer: ByteArray,
+    preparing: (File) -> Unit,
   ): Boolean {
     if (cancelled()) throw Stopped()
     if (!unchangedSource(source.path)) throw Changed()
@@ -325,7 +332,7 @@ object FileOperations {
     val created = ArrayList<File>()
     partial = temporary.path
     try {
-      copyEntry(source, temporary, created, cancelled, transferred, sync = cut)
+      copyEntry(source, temporary, created, cancelled, transferred, buffer, sync = cut, preparing = preparing)
       if (cancelled()) throw Stopped()
       if (!unchangedSource(source.path) || source.lastModified() != modified || (source.isFile && temporary.length() != source.length())) {
         throw Changed()
@@ -348,21 +355,25 @@ object FileOperations {
     created: MutableList<File>,
     cancelled: () -> Boolean,
     transferred: (File, Int) -> Unit,
+    buffer: ByteArray,
     sync: Boolean = false,
+    preparing: ((File) -> Unit)? = null,
   ) {
     if (cancelled()) throw Stopped()
     if (!source.exists()) throw IOException("Source does not exist")
+    if (source.canonicalFile != source.absoluteFile) throw Changed()
+    val modified = source.lastModified()
     val folder = source.isDirectory
     val made = if (folder) destination.mkdir() else destination.createNewFile()
     if (!made) throw IOException("Destination already exists")
     created.add(destination)
+    preparing?.invoke(destination)
     if (folder) {
       val children = source.listFiles() ?: throw IOException("Could not read ${source.name}")
-      for (child in children) copyEntry(child, File(destination, child.name), created, cancelled, transferred)
+      for (child in children) copyEntry(child, File(destination, child.name), created, cancelled, transferred, buffer)
     } else {
       FileInputStream(source).use { input ->
         FileOutputStream(destination).use { output ->
-          val buffer = ByteArray(BUFFER_SIZE)
           val total = source.length()
           var copied = 0L
           while (true) {
@@ -378,7 +389,8 @@ object FileOperations {
         }
       }
     }
-    destination.setLastModified(source.lastModified())
+    if (source.lastModified() != modified) throw Changed()
+    destination.setLastModified(modified)
   }
 
   /**
@@ -587,6 +599,7 @@ object FileOperations {
         if (staging(child.path)) continue
         try {
           if (child.isDirectory) {
+            if (child.canonicalFile != child.absoluteFile) continue
             folders++
             stack.addLast(child)
           } else {
