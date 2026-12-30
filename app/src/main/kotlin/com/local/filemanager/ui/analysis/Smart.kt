@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.SmartFolder
@@ -38,7 +39,8 @@ internal fun Smart(query: Query, current: SmartFolder?, done: (SmartFolder?) -> 
   val details = summary(query)
   var title by rememberSaveable { mutableStateOf(current?.title ?: details.take(60)) }
   val name = title.trim()
-  val exists = settings.folders.value.any { it.id != current?.id && name.equals(it.title, true) }
+  val folders by settings.folders.collectAsStateWithLifecycle()
+  val exists = folders.any { it.id != current?.id && name.equals(it.title, true) }
   fun close() { open = false; remove = false }
   AlertDialog(
     onDismissRequest = ::close,
