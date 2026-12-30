@@ -359,7 +359,7 @@
     <string name="editor_replacement">ဖြင့် အစားထိုးပါ။</string>
     <string name="editor_replace">အစားထိုးပါ။</string>
     <string name="editor_all">အားလုံးကို အစားထိုးပါ။</string>
-    <string name="editor_limit">တည်းဖြတ်သူသည် ဖိုင်များကို 256 KiB အထိ ပံ့ပိုးပေးသည်။</string>
+    <string name="editor_limit">တည်းဖြတ်သူသည် ဖိုင်များကို 4 MiB အထိ ပံ့ပိုးပေးသည်။</string>
     <string name="editor_encoding">ဘိုင်နရီဖိုင်များ သို့မဟုတ် UTF-8 သို့မဟုတ် UTF-16 မဟုတ်သည့် စာသားများကို အခြားအက်ပ်ဖြင့် ဖွင့်ပါ။</string>
     <string name="editor_read">ဤဖိုင်ကို ဖတ်၍မရပါ။ သိုလှောင်ခွင့်ကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</string>
     <string name="editor_write">သိုလှောင်ခန်းဝင်ရောက်ခွင့်နှင့် နေရာလွတ်ကို စစ်ဆေးပြီးနောက် ထပ်စမ်းကြည့်ပါ။ သင်၏တည်းဖြတ်မှုများသည် ဤနေရာတွင် ရှိပါသေးသည်။</string>

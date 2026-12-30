@@ -365,7 +365,7 @@
     <string name="editor_replacement">Badilisha na</string>
     <string name="editor_replace">Badilisha</string>
     <string name="editor_all">Badilisha zote</string>
-    <string name="editor_limit">Kihariri kinakubali faili za hadi 256 KiB.</string>
+    <string name="editor_limit">Kihariri kinakubali faili za hadi 4 MiB.</string>
     <string name="editor_encoding">Fungua faili jozi au maandishi mengine isipokuwa UTF-8 au UTF-16 ukitumia programu nyingine.</string>
     <string name="editor_read">Haikuweza kusoma faili hii. Angalia ufikiaji wa hifadhi na ujaribu tena.</string>
     <string name="editor_write">Angalia ruhusa ya kufikia hifadhi na nafasi iliyopo, kisha ujaribu tena. Mabadiliko yako bado yapo.</string>

@@ -377,7 +377,7 @@
     <string name="editor_replacement">Nahradiť za</string>
     <string name="editor_replace">Nahradiť</string>
     <string name="editor_all">Nahradiť všetko</string>
-    <string name="editor_limit">Editor podporuje súbory do veľkosti 256 KiB.</string>
+    <string name="editor_limit">Editor podporuje súbory do veľkosti 4 MiB.</string>
     <string name="editor_encoding">Binárne súbory a text v inom kódovaní ako UTF-8 alebo UTF-16 otvorte v inej aplikácii.</string>
     <string name="editor_read">Tento súbor sa nepodarilo prečítať. Skontrolujte prístup k úložisku a skúste to znova.</string>
     <string name="editor_write">Skontrolujte prístup k úložisku a voľné miesto a skúste to znova. Vaše úpravy zostali v editore.</string>

@@ -365,7 +365,7 @@
     <string name="editor_replacement">ਨਾਲ ਬਦਲੋ</string>
     <string name="editor_replace">ਬਦਲੋ</string>
     <string name="editor_all">ਸਭ ਨੂੰ ਬਦਲੋ</string>
-    <string name="editor_limit">ਸੰਪਾਦਕ 256 KiB ਤੱਕ ਦੀਆਂ ਫਾਈਲਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।</string>
+    <string name="editor_limit">ਸੰਪਾਦਕ 4 MiB ਤੱਕ ਦੀਆਂ ਫਾਈਲਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।</string>
     <string name="editor_encoding">ਕਿਸੇ ਹੋਰ ਐਪ ਨਾਲ UTF-8 ਜਾਂ UTF-16 ਤੋਂ ਇਲਾਵਾ ਬਾਈਨਰੀ ਫਾਈਲਾਂ ਜਾਂ ਟੈਕਸਟ ਖੋਲ੍ਹੋ।</string>
     <string name="editor_read">ਇਸ ਫ਼ਾਈਲ ਨੂੰ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਸਟੋਰੇਜ ਪਹੁੰਚ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="editor_write">ਸਟੋਰੇਜ ਪਹੁੰਚ ਅਤੇ ਖਾਲੀ ਥਾਂ ਦੀ ਜਾਂਚ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। ਤੁਹਾਡੇ ਸੰਪਾਦਨ ਅਜੇ ਵੀ ਇੱਥੇ ਹਨ।</string>

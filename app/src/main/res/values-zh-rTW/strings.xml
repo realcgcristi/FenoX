@@ -358,7 +358,7 @@
     <string name="editor_replacement">取代為</string>
     <string name="editor_replace">取代</string>
     <string name="editor_all">全部取代</string>
-    <string name="editor_limit">編輯器支援的檔案大小上限為 256 KiB。</string>
+    <string name="editor_limit">編輯器支援的檔案大小上限為 4 MiB。</string>
     <string name="editor_encoding">請使用其他應用程式開啟二進位檔案或編碼不是 UTF-8 或 UTF-16 的文字檔。</string>
     <string name="editor_read">無法讀取這個檔案。請確認儲存空間的存取權限，然後再試一次。</string>
     <string name="editor_write">請確認儲存空間的存取權限和可用空間，然後再試一次。編輯內容仍在這裡。</string>

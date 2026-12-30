@@ -365,7 +365,7 @@
     <string name="editor_replacement">को साथ बदल्नुहोस्</string>
     <string name="editor_replace">प्रतिस्थापन गर्नुहोस्</string>
     <string name="editor_all">सबै बदल्नुहोस्</string>
-    <string name="editor_limit">सम्पादकले 256 KiB सम्म फाइलहरूलाई समर्थन गर्दछ।</string>
+    <string name="editor_limit">सम्पादकले 4 MiB सम्म फाइलहरूलाई समर्थन गर्दछ।</string>
     <string name="editor_encoding">बाइनरी फाइलहरू वा UTF-8 वा UTF-16 बाहेक अर्को एपबाट पाठ खोल्नुहोस्।</string>
     <string name="editor_read">यो फाइल पढ्न सकिएन। भण्डारण पहुँच जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
     <string name="editor_write">भण्डारण पहुँच र खाली ठाउँ जाँच गर्नुहोस्, त्यसपछि फेरि प्रयास गर्नुहोस्। तपाईंका सम्पादनहरू अझै पनि यहाँ छन्।</string>

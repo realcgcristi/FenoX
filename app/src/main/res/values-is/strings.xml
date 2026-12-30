@@ -365,7 +365,7 @@
     <string name="editor_replacement">Setja í staðinn</string>
     <string name="editor_replace">Skipta út</string>
     <string name="editor_all">Skipta öllu út</string>
-    <string name="editor_limit">Ritillinn styður skrár allt að 256 KiB.</string>
+    <string name="editor_limit">Ritillinn styður skrár allt að 4 MiB.</string>
     <string name="editor_encoding">Opnaðu tvíundarskrár og texta með annarri kóðun en UTF-8 eða UTF-16 í öðru forriti.</string>
     <string name="editor_read">Ekki tókst að lesa skrána. Athugaðu aðgang að geymslu og reyndu aftur.</string>
     <string name="editor_write">Athugaðu aðgang að geymslu og laust pláss og reyndu aftur. Breytingarnar þínar eru enn hér.</string>

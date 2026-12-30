@@ -365,7 +365,7 @@
     <string name="editor_replacement">bilan almashtiring</string>
     <string name="editor_replace">O\'zgartiring</string>
     <string name="editor_all">Hammasini almashtiring</string>
-    <string name="editor_limit">Tahrirlovchi 256 KiB gacha bo\'lgan fayllarni qo\'llab-quvvatlaydi.</string>
+    <string name="editor_limit">Tahrirlovchi 4 MiB gacha bo\'lgan fayllarni qo\'llab-quvvatlaydi.</string>
     <string name="editor_encoding">UTF-8 yoki UTF-16 dan boshqa ikkilik fayllar yoki matnni boshqa ilova yordamida oching.</string>
     <string name="editor_read">Bu faylni oʻqib boʻlmadi. Xotiraga ruxsatni tekshiring va qaytadan urining.</string>
     <string name="editor_write">Xotiraga kirish va boʻsh joyni tekshiring, keyin qayta urinib koʻring. Tahrirlaringiz hali ham shu yerda.</string>

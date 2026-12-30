@@ -365,7 +365,7 @@
     <string name="editor_replacement">Vervang met</string>
     <string name="editor_replace">Vervang</string>
     <string name="editor_all">Vervang alles</string>
-    <string name="editor_limit">Die redigeerder ondersteun lêers tot 256 KiB.</string>
+    <string name="editor_limit">Die redigeerder ondersteun lêers tot 4 MiB.</string>
     <string name="editor_encoding">Maak binêre lêers of teks anders as UTF-8 of UTF-16 oop met \'n ander toepassing.</string>
     <string name="editor_read">Kon nie hierdie lêer lees nie. Gaan bergingtoegang na en probeer weer.</string>
     <string name="editor_write">Gaan bergingtoegang en vrye spasie na, en probeer dan weer. Jou wysigings is steeds hier.</string>

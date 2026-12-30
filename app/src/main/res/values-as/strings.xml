@@ -365,7 +365,7 @@
     <string name="editor_replacement">ৰ সৈতে সলনি কৰক</string>
     <string name="editor_replace">সলনি কৰক</string>
     <string name="editor_all">সকলো সলনি কৰক</string>
-    <string name="editor_limit">সম্পাদকে 256 KiB লৈকে ফাইলসমূহ সমৰ্থন কৰে।</string>
+    <string name="editor_limit">সম্পাদকে 4 MiB লৈকে ফাইলসমূহ সমৰ্থন কৰে।</string>
     <string name="editor_encoding">অন্য এপৰ সৈতে UTF-8 বা UTF-16 ৰ বাহিৰে অন্য বাইনাৰী ফাইল বা লিখনী খোলক।</string>
     <string name="editor_read">এই ফাইলটো পঢ়িব পৰা নগ’ল৷ সংৰক্ষণ অভিগম পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
     <string name="editor_write">সংৰক্ষণ অভিগম আৰু মুক্ত স্থান পৰীক্ষা কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক। আপোনাৰ সম্পাদনাবোৰ এতিয়াও ইয়াত আছে।</string>

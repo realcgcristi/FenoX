@@ -364,7 +364,7 @@
     <string name="editor_replacement">इससे बदलें</string>
     <string name="editor_replace">बदलें</string>
     <string name="editor_all">सभी बदलें</string>
-    <string name="editor_limit">एडिटर में 256 KiB तक की फ़ाइलें खोली जा सकती हैं।</string>
+    <string name="editor_limit">एडिटर में 4 MiB तक की फ़ाइलें खोली जा सकती हैं।</string>
     <string name="editor_encoding">बाइनरी फ़ाइलें या UTF-8 और UTF-16 के अलावा किसी और एन्कोडिंग वाला टेक्स्ट दूसरे ऐप में खोलें।</string>
     <string name="editor_read">यह फ़ाइल पढ़ी नहीं जा सकी। स्टोरेज ऐक्सेस की अनुमति जाँचकर फिर से कोशिश करें।</string>
     <string name="editor_write">स्टोरेज की अनुमति और खाली जगह जाँचें, फिर से कोशिश करें। आपके बदलाव अभी यहीं हैं।</string>

@@ -365,7 +365,7 @@
     <string name="editor_replacement">سے بدل دیں۔</string>
     <string name="editor_replace">بدل دیں۔</string>
     <string name="editor_all">سب کو بدل دیں۔</string>
-    <string name="editor_limit">ایڈیٹر 256 KiB تک کی فائلوں کو سپورٹ کرتا ہے۔</string>
+    <string name="editor_limit">ایڈیٹر 4 MiB تک کی فائلوں کو سپورٹ کرتا ہے۔</string>
     <string name="editor_encoding">UTF-8 یا UTF-16 کے علاوہ بائنری فائلز یا ٹیکسٹ کو کسی اور ایپ سے کھولیں۔</string>
     <string name="editor_read">اس فائل کو پڑھا نہیں جا سکا۔ اسٹوریج تک رسائی چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="editor_write">اسٹوریج تک رسائی اور خالی جگہ چیک کریں، پھر دوبارہ کوشش کریں۔ آپ کی ترامیم اب بھی یہاں موجود ہیں۔</string>

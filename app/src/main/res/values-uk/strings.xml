@@ -376,7 +376,7 @@
     <string name="editor_replacement">Замінити на</string>
     <string name="editor_replace">Замінити</string>
     <string name="editor_all">Замінити все</string>
-    <string name="editor_limit">Редактор підтримує файли розміром до 256 КіБ.</string>
+    <string name="editor_limit">Редактор підтримує файли розміром до 4 МіБ.</string>
     <string name="editor_encoding">Для двійкових файлів і тексту в кодуванні, відмінному від UTF-8 або UTF-16, скористайтеся іншою програмою.</string>
     <string name="editor_read">Не вдалося прочитати цей файл. Перевірте доступ до сховища та повторіть спробу.</string>
     <string name="editor_write">Перевірте доступ до сховища й наявність вільного місця та повторіть спробу. Ваші зміни залишилися в редакторі.</string>

@@ -365,7 +365,7 @@
     <string name="editor_replacement">-ээр солино</string>
     <string name="editor_replace">Солих</string>
     <string name="editor_all">Бүгдийг солих</string>
-    <string name="editor_limit">Засварлагч нь 256 киб хүртэлх хэмжээтэй файлуудыг дэмждэг.</string>
+    <string name="editor_limit">Засварлагч нь 4 МиБ хүртэлх хэмжээтэй файлуудыг дэмждэг.</string>
     <string name="editor_encoding">UTF-8 эсвэл UTF-16-аас өөр хоёртын файл эсвэл текстийг өөр програм ашиглан нээнэ үү.</string>
     <string name="editor_read">Энэ файлыг уншиж чадсангүй. Хадгалах сангийн хандалтыг шалгаад дахин оролдоно уу.</string>
     <string name="editor_write">Хадгалах сангийн хандалт болон сул зайг шалгаад дахин оролдоно уу. Таны засварууд энд хэвээр байна.</string>

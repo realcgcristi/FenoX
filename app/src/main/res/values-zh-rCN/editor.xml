@@ -10,7 +10,7 @@
     <string name="editor_replacement">替换为</string>
     <string name="editor_replace">替换</string>
     <string name="editor_all">全部替换</string>
-    <string name="editor_limit">编辑器支持不超过 256 KiB 的文件。</string>
+    <string name="editor_limit">编辑器支持不超过 4 MiB 的文件。</string>
     <string name="editor_encoding">请使用其他应用打开二进制文件或非 UTF-8、UTF-16 编码的文本。</string>
     <string name="editor_read">无法读取文件。请检查存储权限并重试。</string>
     <string name="editor_write">请检查存储权限和可用空间，然后重试。编辑内容仍在此处。</string>

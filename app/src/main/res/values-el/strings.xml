@@ -365,7 +365,7 @@
     <string name="editor_replacement">Αντικατάσταση με</string>
     <string name="editor_replace">Αντικατάσταση</string>
     <string name="editor_all">Αντικατάσταση όλων</string>
-    <string name="editor_limit">Το πρόγραμμα επεξεργασίας υποστηρίζει αρχεία έως 256 KiB.</string>
+    <string name="editor_limit">Το πρόγραμμα επεξεργασίας υποστηρίζει αρχεία έως 4 MiB.</string>
     <string name="editor_encoding">Ανοίξτε τα δυαδικά αρχεία και τα κείμενα με κωδικοποίηση διαφορετική από UTF-8 ή UTF-16 σε άλλη εφαρμογή.</string>
     <string name="editor_read">Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου. Ελέγξτε την πρόσβαση στο χώρο αποθήκευσης και δοκιμάστε ξανά.</string>
     <string name="editor_write">Ελέγξτε την πρόσβαση στον χώρο αποθήκευσης και τον διαθέσιμο χώρο και δοκιμάστε ξανά. Οι αλλαγές σας παραμένουν στο πρόγραμμα επεξεργασίας.</string>

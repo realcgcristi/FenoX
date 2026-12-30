@@ -10,7 +10,7 @@
     <string name="editor_replacement">Înlocuiește cu</string>
     <string name="editor_replace">Înlocuiește</string>
     <string name="editor_all">Înlocuiește tot</string>
-    <string name="editor_limit">Editorul acceptă fișiere de până la 256 KiB.</string>
+    <string name="editor_limit">Editorul acceptă fișiere de până la 4 MiB.</string>
     <string name="editor_encoding">Deschide fișierele binare sau textul în alte codificări decât UTF-8 și UTF-16 cu altă aplicație.</string>
     <string name="editor_read">Fișierul nu poate fi citit. Verifică accesul la stocare și încearcă din nou.</string>
     <string name="editor_write">Verifică accesul la stocare și spațiul liber, apoi încearcă din nou. Modificările sunt încă aici.</string>

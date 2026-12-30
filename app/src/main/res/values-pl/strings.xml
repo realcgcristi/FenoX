@@ -376,7 +376,7 @@
     <string name="editor_replacement">Zamień na</string>
     <string name="editor_replace">Zamień</string>
     <string name="editor_all">Zamień wszystko</string>
-    <string name="editor_limit">Edytor obsługuje pliki do 256 KiB.</string>
+    <string name="editor_limit">Edytor obsługuje pliki do 4 MiB.</string>
     <string name="editor_encoding">Pliki binarne i tekst zakodowany inaczej niż w UTF-8 lub UTF-16 otwórz w innej aplikacji.</string>
     <string name="editor_read">Nie udało się odczytać tego pliku. Sprawdź dostęp do pamięci i spróbuj ponownie.</string>
     <string name="editor_write">Sprawdź dostęp do pamięci i ilość wolnego miejsca, a następnie spróbuj ponownie. Zmiany są nadal w edytorze.</string>

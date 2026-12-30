@@ -365,7 +365,7 @@
     <string name="editor_replacement">Փոխարինել հետ</string>
     <string name="editor_replace">Փոխարինել</string>
     <string name="editor_all">Փոխարինեք բոլորը</string>
-    <string name="editor_limit">Խմբագիրն աջակցում է մինչև 256 ԿԲ ֆայլեր:</string>
+    <string name="editor_limit">Խմբագիրն աջակցում է մինչև 4 ՄԲ ֆայլեր:</string>
     <string name="editor_encoding">Բացեք երկուական ֆայլեր կամ տեքստ, բացի UTF-8 կամ UTF-16 այլ հավելվածով:</string>
     <string name="editor_read">Չհաջողվեց կարդալ այս ֆայլը: Ստուգեք պահեստի հասանելիությունը և նորից փորձեք:</string>
     <string name="editor_write">Ստուգեք պահեստի հասանելիությունը և ազատ տարածքը, ապա նորից փորձեք: Ձեր խմբագրումները դեռ այստեղ են:</string>

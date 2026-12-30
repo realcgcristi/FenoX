@@ -365,7 +365,7 @@
     <string name="editor_replacement">Korvaava teksti</string>
     <string name="editor_replace">Korvaa</string>
     <string name="editor_all">Korvaa kaikki</string>
-    <string name="editor_limit">Editori tukee enintään 256 KiB:n tiedostoja.</string>
+    <string name="editor_limit">Editori tukee enintään 4 MiB:n tiedostoja.</string>
     <string name="editor_encoding">Avaa binaaritiedostot ja muuta kuin UTF-8- tai UTF-16-koodausta käyttävät tekstit toisella sovelluksella.</string>
     <string name="editor_read">Tiedostoa ei voitu lukea. Tarkista tallennustilan käyttöoikeus ja yritä uudelleen.</string>
     <string name="editor_write">Tarkista tallennustilan käyttöoikeus ja vapaan tilan määrä ja yritä uudelleen. Muutoksesi ovat vielä tallessa.</string>

@@ -365,7 +365,7 @@
     <string name="editor_replacement">සමඟ ප්රතිස්ථාපනය කරන්න</string>
     <string name="editor_replace">ආදේශ කරන්න</string>
     <string name="editor_all">සියල්ල ප්රතිස්ථාපනය කරන්න</string>
-    <string name="editor_limit">සංස්කාරකය 256 KiB දක්වා ගොනු සඳහා සහය දක්වයි.</string>
+    <string name="editor_limit">සංස්කාරකය 4 MiB දක්වා ගොනු සඳහා සහය දක්වයි.</string>
     <string name="editor_encoding">වෙනත් යෙදුමක් සමඟ UTF-8 හෝ UTF-16 හැර ද්විමය ගොනු හෝ පෙළ විවෘත කරන්න.</string>
     <string name="editor_read">මෙම ගොනුව කියවීමට නොහැකි විය. ගබඩා ප්‍රවේශය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
     <string name="editor_write">ගබඩා ප්‍රවේශය සහ නිදහස් ඉඩ පරීක්ෂා කරන්න, ඉන්පසු නැවත උත්සාහ කරන්න. ඔබගේ සංස්කරණ තවමත් මෙහි ඇත.</string>

@@ -365,7 +365,7 @@
     <string name="editor_replacement">ჩანაცვლება ერთად</string>
     <string name="editor_replace">ჩანაცვლება</string>
     <string name="editor_all">შეცვალეთ ყველა</string>
-    <string name="editor_limit">რედაქტორი მხარს უჭერს ფაილებს 256 KiB-მდე.</string>
+    <string name="editor_limit">რედაქტორი მხარს უჭერს ფაილებს 4 MiB-მდე.</string>
     <string name="editor_encoding">გახსენით ბინარული ფაილები ან ტექსტი, გარდა UTF-8 ან UTF-16 სხვა აპით.</string>
     <string name="editor_read">ამ ფაილის წაკითხვა ვერ მოხერხდა. შეამოწმეთ მეხსიერებაზე წვდომა და სცადეთ ხელახლა.</string>
     <string name="editor_write">შეამოწმეთ მეხსიერებაზე წვდომა და თავისუფალი ადგილი, შემდეგ სცადეთ ხელახლა. თქვენი რედაქტირებები ჯერ კიდევ აქ არის.</string>

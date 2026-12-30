@@ -377,7 +377,7 @@
     <string name="editor_replacement">Pakeisti į</string>
     <string name="editor_replace">Pakeisti</string>
     <string name="editor_all">Pakeisti viską</string>
-    <string name="editor_limit">Redaktorius palaiko failus iki 256 KiB.</string>
+    <string name="editor_limit">Redaktorius palaiko failus iki 4 MiB.</string>
     <string name="editor_encoding">Dvejetainius failus ir tekstą, kurio koduotė nėra UTF-8 arba UTF-16, atidarykite kita programa.</string>
     <string name="editor_read">Nepavyko perskaityti šio failo. Patikrinkite prieigą prie saugyklos ir bandykite dar kartą.</string>
     <string name="editor_write">Patikrinkite prieigą prie saugyklos ir laisvos vietos kiekį, tada bandykite dar kartą. Pakeitimai liko redaktoriuje.</string>

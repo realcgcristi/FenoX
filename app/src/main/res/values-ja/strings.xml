@@ -358,7 +358,7 @@
     <string name="editor_replacement">置換後の文字列</string>
     <string name="editor_replace">置換</string>
     <string name="editor_all">すべて置換</string>
-    <string name="editor_limit">エディタで開けるファイルのサイズは 256 KiB までです。</string>
+    <string name="editor_limit">エディタで開けるファイルのサイズは 4 MiB までです。</string>
     <string name="editor_encoding">バイナリファイルや、UTF-8 または UTF-16 以外のテキストは、別のアプリで開いてください。</string>
     <string name="editor_read">このファイルを読み取れませんでした。ストレージへのアクセス権を確認して、もう一度お試しください。</string>
     <string name="editor_write">ストレージへのアクセス権と空き容量を確認して、もう一度お試しください。編集内容は失われていません。</string>

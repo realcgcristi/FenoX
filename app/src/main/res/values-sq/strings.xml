@@ -365,7 +365,7 @@
     <string name="editor_replacement">Zëvendësoni me</string>
     <string name="editor_replace">Zëvendësoni</string>
     <string name="editor_all">Zëvendësoni të gjitha</string>
-    <string name="editor_limit">Redaktori mbështet skedarë deri në 256 KiB.</string>
+    <string name="editor_limit">Redaktori mbështet skedarë deri në 4 MiB.</string>
     <string name="editor_encoding">Hapni skedarë binar ose tekst të ndryshëm nga UTF-8 ose UTF-16 me një aplikacion tjetër.</string>
     <string name="editor_read">Nuk mund të lexohej ky skedar. Kontrollo qasjen në hapësirën ruajtëse dhe provo sërish.</string>
     <string name="editor_write">Kontrollo qasjen në hapësirën ruajtëse dhe hapësirën e lirë, më pas provo sërish. Ndryshimet tuaja janë ende këtu.</string>

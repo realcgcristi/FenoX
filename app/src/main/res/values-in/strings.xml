@@ -358,7 +358,7 @@
     <string name="editor_replacement">Ganti dengan</string>
     <string name="editor_replace">Ganti</string>
     <string name="editor_all">Ganti semua</string>
-    <string name="editor_limit">Editor mendukung file hingga 256 KiB.</string>
+    <string name="editor_limit">Editor mendukung file hingga 4 MiB.</string>
     <string name="editor_encoding">Buka file biner atau teks dengan encoding selain UTF-8 atau UTF-16 di aplikasi lain.</string>
     <string name="editor_read">File ini tidak dapat dibaca. Periksa izin akses penyimpanan lalu coba lagi.</string>
     <string name="editor_write">Periksa izin akses penyimpanan dan ruang kosong lalu coba lagi. Perubahan Anda masih ada di sini.</string>

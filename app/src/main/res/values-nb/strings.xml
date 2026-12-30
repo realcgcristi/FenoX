@@ -365,7 +365,7 @@
     <string name="editor_replacement">Erstatt med</string>
     <string name="editor_replace">Erstatt</string>
     <string name="editor_all">Erstatt alle</string>
-    <string name="editor_limit">Redigeringsprogrammet støtter filer på opptil 256 KiB.</string>
+    <string name="editor_limit">Redigeringsprogrammet støtter filer på opptil 4 MiB.</string>
     <string name="editor_encoding">Åpne binærfiler og tekst med annen koding enn UTF-8 eller UTF-16 i en annen app.</string>
     <string name="editor_read">Kunne ikke lese filen. Sjekk tilgangen til lagringsplassen og prøv på nytt.</string>
     <string name="editor_write">Sjekk tilgangen til lagringsplassen og hvor mye plass som er ledig, og prøv på nytt. Endringene dine er fortsatt her.</string>

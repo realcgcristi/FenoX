@@ -359,7 +359,7 @@
     <string name="editor_replacement">แทนที่ด้วย</string>
     <string name="editor_replace">แทนที่</string>
     <string name="editor_all">เปลี่ยนทั้งหมด</string>
-    <string name="editor_limit">ตัวแก้ไขรองรับไฟล์สูงสุด 256 KiB</string>
+    <string name="editor_limit">ตัวแก้ไขรองรับไฟล์สูงสุด 4 MiB</string>
     <string name="editor_encoding">เปิดไฟล์ไบนารีหรือข้อความอื่นที่ไม่ใช่ UTF-8 หรือ UTF-16 ด้วยแอปอื่น</string>
     <string name="editor_read">ไม่สามารถอ่านไฟล์นี้ได้ ตรวจสอบการเข้าถึงพื้นที่เก็บข้อมูลแล้วลองอีกครั้ง</string>
     <string name="editor_write">ตรวจสอบการเข้าถึงพื้นที่เก็บข้อมูลและพื้นที่ว่าง แล้วลองอีกครั้ง การแก้ไขของคุณยังคงอยู่ที่นี่</string>

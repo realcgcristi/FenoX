@@ -364,7 +364,7 @@
     <string name="editor_replacement">Ersetzen durch</string>
     <string name="editor_replace">Ersetzen</string>
     <string name="editor_all">Alles ersetzen</string>
-    <string name="editor_limit">Der Editor unterstützt Dateien bis zu 256 KiB.</string>
+    <string name="editor_limit">Der Editor unterstützt Dateien bis zu 4 MiB.</string>
     <string name="editor_encoding">Öffne Binärdateien und Texte, die nicht als UTF-8 oder UTF-16 kodiert sind, mit einer anderen App.</string>
     <string name="editor_read">Datei konnte nicht gelesen werden. Prüfe den Speicherzugriff und versuche es erneut.</string>
     <string name="editor_write">Prüfe den Speicherzugriff und den freien Speicherplatz. Versuche es dann erneut. Deine Änderungen sind noch da.</string>

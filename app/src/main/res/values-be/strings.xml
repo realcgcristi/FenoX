@@ -377,7 +377,7 @@
     <string name="editor_replacement">Замяніць на</string>
     <string name="editor_replace">Замяніць</string>
     <string name="editor_all">Замяніць усё</string>
-    <string name="editor_limit">Рэдактар падтрымлівае файлы памерам да 256 КіБ.</string>
+    <string name="editor_limit">Рэдактар падтрымлівае файлы памерам да 4 МіБ.</string>
     <string name="editor_encoding">Адкрывайце двайковыя файлы і тэкст у кадзіроўцы, адрознай ад UTF-8 або UTF-16, у іншай праграме.</string>
     <string name="editor_read">Немагчыма прачытаць гэты файл. Праверце доступ да сховішча і паўтарыце спробу.</string>
     <string name="editor_write">Праверце доступ да сховішча і наяўнасць вольнага месца, затым паўтарыце спробу. Вашы змены засталіся ў рэдактары.</string>

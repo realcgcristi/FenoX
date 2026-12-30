@@ -365,7 +365,7 @@
     <string name="editor_replacement">ଏହା ବଦଳରେ ଲେଖନ୍ତୁ</string>
     <string name="editor_replace">ବଦଳାନ୍ତୁ</string>
     <string name="editor_all">ସବୁ ବଦଳାନ୍ତୁ</string>
-    <string name="editor_limit">ଏଡିଟରରେ 256 KiB ପର୍ଯ୍ୟନ୍ତ ଫାଇଲ୍ ଖୋଲିହେବ।</string>
+    <string name="editor_limit">ଏଡିଟରରେ 4 MiB ପର୍ଯ୍ୟନ୍ତ ଫାଇଲ୍ ଖୋଲିହେବ।</string>
     <string name="editor_encoding">ବାଇନାରୀ ଫାଇଲ୍ କିମ୍ବା UTF-8 ଓ UTF-16 ଛଡ଼ା ଅନ୍ୟ ଏନକୋଡିଂ ଥିବା ଟେକ୍ସଟ୍ ଅନ୍ୟ ଆପରେ ଖୋଲନ୍ତୁ।</string>
     <string name="editor_read">ଏହି ଫାଇଲ୍ ପଢ଼ି ହେଲା ନାହିଁ। ଷ୍ଟୋରେଜ୍ ଆକ୍ସେସ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="editor_write">ଷ୍ଟୋରେଜ୍ ଆକ୍ସେସ୍ ଓ ଖାଲି ଜାଗା ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ। ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ଏବେ ବି ଏଠାରେ ଅଛି।</string>

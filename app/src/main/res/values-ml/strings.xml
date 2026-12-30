@@ -365,7 +365,7 @@
     <string name="editor_replacement">ഉപയോഗിച്ച് മാറ്റിസ്ഥാപിക്കുക</string>
     <string name="editor_replace">മാറ്റിസ്ഥാപിക്കുക</string>
     <string name="editor_all">എല്ലാം മാറ്റിസ്ഥാപിക്കുക</string>
-    <string name="editor_limit">എഡിറ്റർ 256 കിബി വരെയുള്ള ഫയലുകളെ പിന്തുണയ്ക്കുന്നു.</string>
+    <string name="editor_limit">എഡിറ്റർ 4 മിബി വരെയുള്ള ഫയലുകളെ പിന്തുണയ്ക്കുന്നു.</string>
     <string name="editor_encoding">മറ്റൊരു ആപ്പ് ഉപയോഗിച്ച് UTF-8 അല്ലെങ്കിൽ UTF-16 ഒഴികെയുള്ള ബൈനറി ഫയലുകളോ ടെക്‌സ്‌റ്റോ തുറക്കുക.</string>
     <string name="editor_read">ഈ ഫയൽ വായിക്കാൻ കഴിഞ്ഞില്ല. സ്റ്റോറേജ് ആക്‌സസ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="editor_write">സ്‌റ്റോറേജ് ആക്‌സസും ശൂന്യമായ ഇടവും പരിശോധിക്കുക, തുടർന്ന് വീണ്ടും ശ്രമിക്കുക. നിങ്ങളുടെ എഡിറ്റുകൾ ഇപ്പോഴും ഇവിടെയുണ്ട്.</string>

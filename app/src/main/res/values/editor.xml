@@ -18,7 +18,7 @@
     <string name="editor_replacement">Replace with</string>
     <string name="editor_replace">Replace</string>
     <string name="editor_all">Replace all</string>
-    <string name="editor_limit">The editor supports files up to 256 KiB.</string>
+    <string name="editor_limit">The editor supports files up to 4 MiB.</string>
     <string name="editor_encoding">Open binary files or text other than UTF-8 or UTF-16 with another app.</string>
     <string name="editor_read">Couldn’t read this file. Check storage access and try again.</string>
     <string name="editor_write">Check storage access and free space, then try again. Your edits are still here.</string>

@@ -365,7 +365,7 @@
     <string name="editor_replacement">менен алмаштырыңыз</string>
     <string name="editor_replace">алмаштыруу</string>
     <string name="editor_all">Баарын алмаштыр</string>
-    <string name="editor_limit">Редактор 256 КБ чейин файлдарды колдойт.</string>
+    <string name="editor_limit">Редактор 4 МБ чейин файлдарды колдойт.</string>
     <string name="editor_encoding">UTF-8 же UTF-16дан башка экилик файлдарды же текстти башка колдонмо менен ачыңыз.</string>
     <string name="editor_read">Бул файлды окуй алган жок. Сактагычка кирүү мүмкүнчүлүгүн текшерип, кайра аракет кылыңыз.</string>
     <string name="editor_write">Сактагычка кирүү мүмкүнчүлүгүн жана бош орунду текшерип, кайра аракет кылыңыз. Түзөтүүлөрүңүз дагы эле бул жерде.</string>

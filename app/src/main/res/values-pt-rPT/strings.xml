@@ -157,7 +157,7 @@
     <string name="editor_unsaved">Alterações não guardadas</string>
     <string name="editor_undo">Anular</string>
     <string name="editor_next">Ocorrência seguinte</string>
-    <string name="editor_limit">O editor aceita ficheiros até 256 KiB.</string>
+    <string name="editor_limit">O editor aceita ficheiros até 4 MiB.</string>
     <string name="editor_encoding">Utilize outra aplicação para abrir ficheiros binários ou texto com codificação diferente de UTF-8 ou UTF-16.</string>
     <string name="editor_read">Não foi possível ler este ficheiro. Verifique o acesso ao armazenamento e tente novamente.</string>
     <string name="editor_write">Verifique o acesso ao armazenamento e o espaço livre e tente novamente. As suas alterações continuam aqui.</string>

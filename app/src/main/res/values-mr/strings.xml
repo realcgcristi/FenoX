@@ -365,7 +365,7 @@
     <string name="editor_replacement">सह बदला</string>
     <string name="editor_replace">बदला</string>
     <string name="editor_all">सर्व बदला</string>
-    <string name="editor_limit">संपादक 256 KiB पर्यंतच्या फायलींना समर्थन देतो.</string>
+    <string name="editor_limit">संपादक 4 MiB पर्यंतच्या फायलींना समर्थन देतो.</string>
     <string name="editor_encoding">UTF-8 किंवा UTF-16 व्यतिरिक्त बायनरी फाइल्स किंवा मजकूर दुसऱ्या ॲपसह उघडा.</string>
     <string name="editor_read">ही फाइल वाचता आली नाही. स्टोरेज प्रवेश तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="editor_write">स्टोरेज प्रवेश आणि मोकळी जागा तपासा, नंतर पुन्हा प्रयत्न करा. तुमची संपादने अजूनही येथे आहेत.</string>

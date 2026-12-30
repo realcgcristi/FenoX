@@ -365,7 +365,7 @@
     <string name="editor_replacement">Csere erre</string>
     <string name="editor_replace">Csere</string>
     <string name="editor_all">Összes cseréje</string>
-    <string name="editor_limit">A szerkesztő legfeljebb 256 KiB méretű fájlokat támogat.</string>
+    <string name="editor_limit">A szerkesztő legfeljebb 4 MiB méretű fájlokat támogat.</string>
     <string name="editor_encoding">A bináris fájlokat és az UTF-8 vagy UTF-16 kódolástól eltérő szövegeket másik alkalmazással nyissa meg.</string>
     <string name="editor_read">Nem sikerült beolvasni ezt a fájlt. Ellenőrizze a tárhely-hozzáférést, és próbálja újra.</string>
     <string name="editor_write">Ellenőrizze a tárhely-hozzáférést és a szabad helyet, majd próbálja újra. A módosítások megmaradtak a szerkesztőben.</string>

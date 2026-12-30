@@ -370,7 +370,7 @@
     <string name="editor_replacement">Remplacer par</string>
     <string name="editor_replace">Remplacer</string>
     <string name="editor_all">Tout remplacer</string>
-    <string name="editor_limit">L’éditeur accepte les fichiers jusqu’à 256 Kio.</string>
+    <string name="editor_limit">L’éditeur accepte les fichiers jusqu’à 4 Mio.</string>
     <string name="editor_encoding">Utilisez une autre application pour ouvrir les fichiers binaires ou les textes encodés autrement qu’en UTF-8 ou UTF-16.</string>
     <string name="editor_read">Impossible de lire ce fichier. Vérifiez l’accès au stockage, puis réessayez.</string>
     <string name="editor_write">Vérifiez l’accès au stockage et l’espace libre, puis réessayez. Vos modifications sont toujours là.</string>

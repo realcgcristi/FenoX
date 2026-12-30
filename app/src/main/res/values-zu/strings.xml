@@ -365,7 +365,7 @@
     <string name="editor_replacement">Faka lokhu esikhundleni</string>
     <string name="editor_replace">Faka esikhundleni</string>
     <string name="editor_all">Faka esikhundleni konke</string>
-    <string name="editor_limit">Umhleli usekela amafayela afika ku-256 KiB.</string>
+    <string name="editor_limit">Umhleli usekela amafayela afika ku-4 MiB.</string>
     <string name="editor_encoding">Vula amafayela kanambambili noma umbhalo ngaphandle kwe-UTF-8 noma i-UTF-16 ngolunye uhlelo lokusebenza.</string>
     <string name="editor_read">Ayikwazanga ukufunda leli fayela. Hlola ukufinyelela kwesitoreji bese uzama futhi.</string>
     <string name="editor_write">Hlola imvume yokufinyelela isitoreji nesikhala esitholakalayo bese uzama futhi. Izinguquko zakho zisekhona.</string>

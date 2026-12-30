@@ -365,7 +365,7 @@
     <string name="editor_replacement">দিয়ে প্রতিস্থাপন করুন</string>
     <string name="editor_replace">প্রতিস্থাপন করুন</string>
     <string name="editor_all">সব প্রতিস্থাপন করুন</string>
-    <string name="editor_limit">সম্পাদক 256 KiB পর্যন্ত ফাইল সমর্থন করে।</string>
+    <string name="editor_limit">সম্পাদক 4 MiB পর্যন্ত ফাইল সমর্থন করে।</string>
     <string name="editor_encoding">অন্য অ্যাপ দিয়ে UTF-8 বা UTF-16 ছাড়া বাইনারি ফাইল বা টেক্সট খুলুন।</string>
     <string name="editor_read">এই ফাইল পড়া যায়নি. স্টোরেজ অ্যাক্সেস পরীক্ষা করুন এবং আবার চেষ্টা করুন।</string>
     <string name="editor_write">স্টোরেজ অ্যাক্সেস এবং খালি জায়গা পরীক্ষা করুন, তারপর আবার চেষ্টা করুন। আপনার সম্পাদনা এখনও এখানে আছে.</string>

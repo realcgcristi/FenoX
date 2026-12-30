@@ -365,7 +365,7 @@
     <string name="editor_replacement">Замяна с</string>
     <string name="editor_replace">Замяна</string>
     <string name="editor_all">Замяна на всички</string>
-    <string name="editor_limit">Редакторът поддържа файлове до 256 KiB.</string>
+    <string name="editor_limit">Редакторът поддържа файлове до 4 MiB.</string>
     <string name="editor_encoding">Отворете двоичните файлове и текста с кодировка, различна от UTF-8 или UTF-16, с друго приложение.</string>
     <string name="editor_read">Този файл не можа да бъде прочетен. Проверете достъпа до хранилището и опитайте отново.</string>
     <string name="editor_write">Проверете достъпа до хранилището и свободното място и опитайте отново. Промените остават в редактора.</string>

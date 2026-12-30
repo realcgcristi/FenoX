@@ -365,7 +365,7 @@
     <string name="editor_replacement">உடன் மாற்றவும்</string>
     <string name="editor_replace">மாற்றவும்</string>
     <string name="editor_all">அனைத்தையும் மாற்றவும்</string>
-    <string name="editor_limit">எடிட்டர் 256 கிபி வரையிலான கோப்புகளை ஆதரிக்கிறது.</string>
+    <string name="editor_limit">எடிட்டர் 4 மிபி வரையிலான கோப்புகளை ஆதரிக்கிறது.</string>
     <string name="editor_encoding">UTF-8 அல்லது UTF-16 அல்லாத பைனரி கோப்புகள் அல்லது உரையை வேறொரு ஆப் மூலம் திறக்கவும்.</string>
     <string name="editor_read">இந்தக் கோப்பைப் படிக்க முடியவில்லை. சேமிப்பக அணுகலைச் சரிபார்த்து, மீண்டும் முயலவும்.</string>
     <string name="editor_write">சேமிப்பக அணுகல் மற்றும் இலவச இடத்தைச் சரிபார்த்து, மீண்டும் முயலவும். உங்கள் திருத்தங்கள் இன்னும் இங்கே உள்ளன.</string>

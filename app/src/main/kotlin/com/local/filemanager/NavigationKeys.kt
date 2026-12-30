@@ -11,7 +11,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class Archive(val path: String) : NavKey
 
-@Serializable data class TextFile(val path: String) : NavKey
+@Serializable data class TextFile(val path: String, val line: Int = 0) : NavKey
 
 @Serializable data class PreviewFile(val path: String) : NavKey
 

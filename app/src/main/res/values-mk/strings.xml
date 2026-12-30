@@ -365,7 +365,7 @@
     <string name="editor_replacement">Замени со</string>
     <string name="editor_replace">Замени</string>
     <string name="editor_all">Замени ги сите</string>
-    <string name="editor_limit">Уредникот поддржува датотеки до 256 KiB.</string>
+    <string name="editor_limit">Уредникот поддржува датотеки до 4 MiB.</string>
     <string name="editor_encoding">Бинарните датотеки и текстот со кодирање различно од UTF-8 или UTF-16 отворете ги со друга апликација.</string>
     <string name="editor_read">Не може да се прочита датотеката. Проверете го пристапот до меморијата и обидете се повторно.</string>
     <string name="editor_write">Проверете ги пристапот до меморијата и слободниот простор, па обидете се повторно. Измените се сè уште во уредникот.</string>

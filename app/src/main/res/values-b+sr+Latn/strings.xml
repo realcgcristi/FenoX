@@ -370,7 +370,7 @@
     <string name="editor_replacement">Zameni sa</string>
     <string name="editor_replace">Zameni</string>
     <string name="editor_all">Zameni sve</string>
-    <string name="editor_limit">Uređivač podržava datoteke veličine do 256 KiB.</string>
+    <string name="editor_limit">Uređivač podržava datoteke veličine do 4 MiB.</string>
     <string name="editor_encoding">Binarne datoteke i tekst u kodiranju koje nije UTF-8 ni UTF-16 otvorite u drugoj aplikaciji.</string>
     <string name="editor_read">Nije moguće pročitati ovu datoteku. Proverite pristup memoriji i pokušajte ponovo.</string>
     <string name="editor_write">Proverite pristup memoriji i slobodan prostor, pa pokušajte ponovo. Izmene su i dalje u uređivaču.</string>

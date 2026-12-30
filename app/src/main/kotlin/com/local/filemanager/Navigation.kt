@@ -254,7 +254,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 browse(it)
               }
             }
-            entry<TextFile> { key -> Editor(key.path, ::goBack) }
+            entry<TextFile> { key -> Editor(key.path, ::goBack, line = key.line) }
             entry<PreviewFile> { key -> Viewer(key.path, ::goBack) }
             entry<Connections> { Providers(::goBack) }
             entry<Bin> { TrashScreen(::goBack) }

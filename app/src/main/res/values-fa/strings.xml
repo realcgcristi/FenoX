@@ -365,7 +365,7 @@
     <string name="editor_replacement">جایگزین کنید با</string>
     <string name="editor_replace">جایگزین کنید</string>
     <string name="editor_all">همه را جایگزین کنید</string>
-    <string name="editor_limit">این ویرایشگر فایل های تا 256 کیلوبایت را پشتیبانی می کند.</string>
+    <string name="editor_limit">این ویرایشگر فایل های تا 4 مگابایت را پشتیبانی می کند.</string>
     <string name="editor_encoding">فایل های باینری یا متنی غیر از UTF-8 یا UTF-16 را با برنامه دیگری باز کنید.</string>
     <string name="editor_read">نمی توان این فایل را خواند. دسترسی به فضای ذخیره‌سازی را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="editor_write">دسترسی به فضای ذخیره‌سازی و فضای خالی را بررسی کنید، سپس دوباره امتحان کنید. ویرایش های شما هنوز اینجا هستند.</string>

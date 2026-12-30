@@ -364,7 +364,7 @@
     <string name="editor_replacement">Şununla değiştir</string>
     <string name="editor_replace">Değiştir</string>
     <string name="editor_all">Tümünü değiştir</string>
-    <string name="editor_limit">Düzenleyici en fazla 256 KiB boyutundaki dosyaları destekler.</string>
+    <string name="editor_limit">Düzenleyici en fazla 4 MiB boyutundaki dosyaları destekler.</string>
     <string name="editor_encoding">İkili dosyaları ve UTF-8 veya UTF-16 dışında kodlanmış metinleri başka bir uygulamayla açın.</string>
     <string name="editor_read">Bu dosya okunamadı. Depolama erişimini kontrol edin ve tekrar deneyin.</string>
     <string name="editor_write">Depolama erişimini ve boş alanı kontrol edip tekrar deneyin. Değişiklikleriniz hâlâ düzenleyicide.</string>

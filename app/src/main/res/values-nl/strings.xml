@@ -364,7 +364,7 @@
     <string name="editor_replacement">Vervangen door</string>
     <string name="editor_replace">Vervangen</string>
     <string name="editor_all">Alles vervangen</string>
-    <string name="editor_limit">De editor ondersteunt bestanden tot 256 KiB.</string>
+    <string name="editor_limit">De editor ondersteunt bestanden tot 4 MiB.</string>
     <string name="editor_encoding">Gebruik een andere app voor binaire bestanden of tekst die niet in UTF-8 of UTF-16 is gecodeerd.</string>
     <string name="editor_read">Kan dit bestand niet lezen. Controleer de toegang tot de opslag en probeer het opnieuw.</string>
     <string name="editor_write">Controleer de toegang tot de opslag en de vrije ruimte en probeer het opnieuw. Je wijzigingen staan nog in de editor.</string>

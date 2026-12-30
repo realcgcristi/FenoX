@@ -365,7 +365,7 @@
     <string name="editor_replacement">ಇದರೊಂದಿಗೆ ಬದಲಾಯಿಸಿ</string>
     <string name="editor_replace">ಬದಲಾಯಿಸಿ</string>
     <string name="editor_all">ಎಲ್ಲವನ್ನೂ ಬದಲಾಯಿಸಿ</string>
-    <string name="editor_limit">ಸಂಪಾದಕವು 256 ಕಿಬಿ ವರೆಗಿನ ಫೈಲ್‌ಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.</string>
+    <string name="editor_limit">ಸಂಪಾದಕವು 4 ಮಿಬಿ ವರೆಗಿನ ಫೈಲ್‌ಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.</string>
     <string name="editor_encoding">ಮತ್ತೊಂದು ಅಪ್ಲಿಕೇಶನ್‌ನೊಂದಿಗೆ UTF-8 ಅಥವಾ UTF-16 ಹೊರತುಪಡಿಸಿ ಬೈನರಿ ಫೈಲ್‌ಗಳು ಅಥವಾ ಪಠ್ಯವನ್ನು ತೆರೆಯಿರಿ.</string>
     <string name="editor_read">ಈ ಫೈಲ್ ಅನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಸಂಗ್ರಹಣೆಯ ಪ್ರವೇಶವನ್ನು ಪರಿಶೀಲಿಸಿ ಹಾಗೂ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="editor_write">ಸಂಗ್ರಹಣೆ ಪ್ರವೇಶ ಮತ್ತು ಮುಕ್ತ ಸ್ಥಳವನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ನಿಮ್ಮ ಸಂಪಾದನೆಗಳು ಇನ್ನೂ ಇಲ್ಲಿವೆ.</string>

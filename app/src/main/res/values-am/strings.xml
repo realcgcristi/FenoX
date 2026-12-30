@@ -365,7 +365,7 @@
     <string name="editor_replacement">በ ተካ</string>
     <string name="editor_replace">ተካ</string>
     <string name="editor_all">ሁሉንም ይተኩ</string>
-    <string name="editor_limit">አርታዒው እስከ 256 ኪባ ፋይሎችን ይደግፋል።</string>
+    <string name="editor_limit">አርታዒው እስከ 4 ሜባ ፋይሎችን ይደግፋል።</string>
     <string name="editor_encoding">ከሌላ መተግበሪያ ጋር ሁለትዮሽ ፋይሎችን ይክፈቱ ወይም ከUTF-8 ወይም UTF-16 ሌላ ጽሑፍ ይጻፉ።</string>
     <string name="editor_read">ይህን ፋይል ማንበብ አልተቻለም። የማከማቻ መዳረሻን ይፈትሹ እና እንደገና ይሞክሩ።</string>
     <string name="editor_write">የማከማቻ መዳረሻን እና ባዶ ቦታን ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ። የእርስዎ አርትዖቶች አሁንም እዚህ አሉ።</string>

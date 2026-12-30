@@ -388,7 +388,7 @@
     <string name="editor_replacement">استبدال بـ</string>
     <string name="editor_replace">استبدال</string>
     <string name="editor_all">استبدال الكل</string>
-    <string name="editor_limit">يدعم المحرر ملفات يصل حجمها إلى 256 KiB.</string>
+    <string name="editor_limit">يدعم المحرر ملفات يصل حجمها إلى 4 MiB.</string>
     <string name="editor_encoding">استخدم تطبيقًا آخر لفتح الملفات الثنائية أو النصوص بترميز غير UTF-8 أو UTF-16.</string>
     <string name="editor_read">تعذّرت قراءة هذا الملف. تحقّق من إذن الوصول إلى وحدة التخزين ثم أعِد المحاولة.</string>
     <string name="editor_write">تحقّق من إذن الوصول إلى وحدة التخزين والمساحة المتاحة ثم أعِد المحاولة. لا تزال تعديلاتك هنا.</string>

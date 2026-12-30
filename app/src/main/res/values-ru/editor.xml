@@ -10,7 +10,7 @@
     <string name="editor_replacement">Заменить на</string>
     <string name="editor_replace">Заменить</string>
     <string name="editor_all">Заменить все</string>
-    <string name="editor_limit">Редактор поддерживает файлы до 256 КиБ.</string>
+    <string name="editor_limit">Редактор поддерживает файлы до 4 МиБ.</string>
     <string name="editor_encoding">Для двоичных файлов и текста в кодировке, отличной от UTF-8 или UTF-16, используйте другое приложение.</string>
     <string name="editor_read">Не удалось прочитать файл. Проверьте доступ к хранилищу и повторите попытку.</string>
     <string name="editor_write">Проверьте доступ к хранилищу и свободное место, затем повторите попытку. Ваши правки остались в редакторе.</string>

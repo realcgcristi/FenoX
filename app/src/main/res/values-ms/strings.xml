@@ -359,7 +359,7 @@
     <string name="editor_replacement">Gantikan dengan</string>
     <string name="editor_replace">Gantikan</string>
     <string name="editor_all">Gantikan semua</string>
-    <string name="editor_limit">Editor menyokong fail sehingga 256 KiB.</string>
+    <string name="editor_limit">Editor menyokong fail sehingga 4 MiB.</string>
     <string name="editor_encoding">Buka fail atau teks binari selain daripada UTF-8 atau UTF-16 dengan apl lain.</string>
     <string name="editor_read">Tidak dapat membaca fail ini. Semak akses storan dan cuba lagi.</string>
     <string name="editor_write">Semak akses storan dan ruang kosong, kemudian cuba lagi. Suntingan anda masih di sini.</string>

@@ -359,7 +359,7 @@
     <string name="editor_replacement">ជំនួសដោយ</string>
     <string name="editor_replace">ជំនួស</string>
     <string name="editor_all">ជំនួសទាំងអស់។</string>
-    <string name="editor_limit">កម្មវិធីនិពន្ធគាំទ្រឯកសាររហូតដល់ 256 KiB ។</string>
+    <string name="editor_limit">កម្មវិធីនិពន្ធគាំទ្រឯកសាររហូតដល់ 4 MiB ។</string>
     <string name="editor_encoding">បើកឯកសារគោលពីរ ឬអត្ថបទក្រៅពី UTF-8 ឬ UTF-16 ជាមួយកម្មវិធីផ្សេងទៀត។</string>
     <string name="editor_read">មិនអាចអានឯកសារនេះបានទេ។ ពិនិត្យមើលការចូលប្រើទំហំផ្ទុក ហើយព្យាយាមម្តងទៀត។</string>
     <string name="editor_write">ពិនិត្យមើលការចូលប្រើទំហំផ្ទុក និងទំហំទំនេរ បន្ទាប់មកព្យាយាមម្តងទៀត។ ការកែសម្រួលរបស់អ្នកនៅតែនៅទីនេះ។</string>

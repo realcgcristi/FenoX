@@ -364,7 +364,7 @@
     <string name="editor_replacement">Ordeztu honekin</string>
     <string name="editor_replace">Ordeztu</string>
     <string name="editor_all">Ordeztu dena</string>
-    <string name="editor_limit">Editoreak gehienez 256 KiB-eko fitxategiak onartzen ditu.</string>
+    <string name="editor_limit">Editoreak gehienez 4 MiB-eko fitxategiak onartzen ditu.</string>
     <string name="editor_encoding">Erabili beste aplikazio bat fitxategi bitarrak edo UTF-8 edo UTF-16 ez den kodeketa duten testuak irekitzeko.</string>
     <string name="editor_read">Ezin izan da fitxategia irakurri. Egiaztatu biltegirako sarbidea eta saiatu berriro.</string>
     <string name="editor_write">Egiaztatu biltegirako sarbidea eta libre dagoen tokia, eta saiatu berriro. Aldaketak hemen daude oraindik.</string>

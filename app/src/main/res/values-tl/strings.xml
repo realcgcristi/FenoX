@@ -365,7 +365,7 @@
     <string name="editor_replacement">Palitan ng</string>
     <string name="editor_replace">Palitan</string>
     <string name="editor_all">Palitan lahat</string>
-    <string name="editor_limit">Sinusuportahan ng editor ang mga file hanggang sa 256 KiB.</string>
+    <string name="editor_limit">Sinusuportahan ng editor ang mga file hanggang sa 4 MiB.</string>
     <string name="editor_encoding">Buksan ang mga binary file o text maliban sa UTF-8 o UTF-16 gamit ang isa pang app.</string>
     <string name="editor_read">Hindi mabasa ang file na ito. Suriin ang access sa storage at subukang muli.</string>
     <string name="editor_write">Suriin ang access sa storage at libreng espasyo, pagkatapos ay subukang muli. Nandito pa rin ang iyong mga pag-edit.</string>

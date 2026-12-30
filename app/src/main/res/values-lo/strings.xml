@@ -359,7 +359,7 @@
     <string name="editor_replacement">ແທນທີ່ດ້ວຍ</string>
     <string name="editor_replace">ແທນທີ່</string>
     <string name="editor_all">ປ່ຽນແທນທັງໝົດ</string>
-    <string name="editor_limit">ບັນນາທິການສະຫນັບສະຫນູນໄຟລ໌ສູງເຖິງ 256 KiB.</string>
+    <string name="editor_limit">ບັນນາທິການສະຫນັບສະຫນູນໄຟລ໌ສູງເຖິງ 4 MiB.</string>
     <string name="editor_encoding">ເປີດໄຟລ໌ຄູ່ ຫຼືຂໍ້ຄວາມອື່ນນອກເໜືອໄປຈາກ UTF-8 ຫຼື UTF-16 ດ້ວຍແອັບອື່ນ.</string>
     <string name="editor_read">ບໍ່ສາມາດອ່ານໄຟລ໌ນີ້ໄດ້. ກວດເບິ່ງການເຂົ້າເຖິງບ່ອນເກັບຂໍ້ມູນ ແລະລອງໃໝ່ອີກ.</string>
     <string name="editor_write">ກວດເບິ່ງການເຂົ້າເຖິງບ່ອນຈັດເກັບຂໍ້ມູນ ແລະພື້ນທີ່ຫວ່າງ, ຈາກນັ້ນລອງອີກຄັ້ງ. ການແກ້ໄຂຂອງທ່ານຍັງຢູ່ທີ່ນີ້.</string>

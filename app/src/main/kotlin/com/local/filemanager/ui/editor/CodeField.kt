@@ -30,7 +30,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.TextRange
-import androidx.core.widget.doOnTextChanged
+import androidx.core.widget.addTextChangedListener
 import com.local.filemanager.R
 import dev.snipme.highlights.model.SyntaxLanguage
 import kotlin.math.abs
@@ -76,6 +76,7 @@ internal class CodeField(context: Context, private val draft: Draft, private val
   private var match: TextRange? = null
   private var result: BackgroundColorSpan? = null
   private var ready = false
+  private var repage = false
   private val margin = (14 * resources.displayMetrics.density).roundToInt()
   private val numbers = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     typeface = Typeface.MONOSPACE
@@ -117,19 +118,29 @@ internal class CodeField(context: Context, private val draft: Draft, private val
       setTextIsSelectable(true)
     }
     gutter()
-    setText(draft.text(), BufferType.EDITABLE)
-    setSelection(draft.caret)
+    setText(draft.visible(), BufferType.EDITABLE)
+    setSelection(draft.caret - draft.head)
+    if (selectionEnd > 0) reveal(selectionEnd)
     filters = arrayOf(InputFilter { source, start, end, dest, first, last ->
+      if (!ready) return@InputFilter null
       val normalized = if (TextUtils.indexOf(source, '\r', start, end) < 0) null
       else TextUtils.substring(source, start, end).replace("\r\n", "\n").replace('\r', '\n')
-      if (dest.length - (last - first) + (normalized?.length ?: end - start) > limit) {
+      if (draft.length - (last - first) + (normalized?.length ?: end - start) > limit) {
         Toast.makeText(context, R.string.editor_limit, Toast.LENGTH_SHORT).show()
         dest.subSequence(first, last)
       } else normalized
     })
-    if (!preview) doOnTextChanged { s, start, before, count ->
-      if (s != null) changed(s, start, before, count)
-    }
+    if (!preview) addTextChangedListener(
+      onTextChanged = { s, start, before, count ->
+        if (ready && s != null) changed(s, start, before, count)
+      },
+      afterTextChanged = {
+        if (repage) {
+          repage = false
+          reload()
+        }
+      },
+    )
     ready = true
   }
 
@@ -176,11 +187,14 @@ internal class CodeField(context: Context, private val draft: Draft, private val
     if (match != hit) {
       match = hit
       result?.let { content.removeSpan(it) }
-      if (hit != null && hit.end <= length()) {
+      if (hit != null && hit.end <= draft.length) {
+        if (hit.start !in draft.head until draft.tail) jump(hit.start)
+        val first = hit.start - draft.head
+        val end = minOf(hit.end, draft.tail) - draft.head
         val span = BackgroundColorSpan(highlightColor)
         result = span
-        content.setSpan(span, hit.start, hit.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        reveal(hit.start)
+        content.setSpan(span, first, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        reveal(first)
       }
     }
   }
@@ -200,15 +214,15 @@ internal class CodeField(context: Context, private val draft: Draft, private val
     val mode = language ?: return
     val queue = Channel<Patch>(32)
     changes = queue
-    val source = draft.text()
+    val source = draft.visible()
     val version = draft.revision
     worker = scope.launch(Dispatchers.Default) {
       val parser = Syntax(mode)
       suspend fun apply(patch: Patch) {
         val (next, updated) = parser.update(patch)
         withContext(Dispatchers.Main.immediate) {
-          lines.subList(patch.first, next).clear()
-          lines.addAll(patch.first, updated)
+          if (changes !== queue) return@withContext
+          lines.replace(patch.first, next, updated)
           revision = patch.revision
           refresh()
         }
@@ -226,9 +240,10 @@ internal class CodeField(context: Context, private val draft: Draft, private val
   // android moves existing spans with the edit. only touch rows that changed or left the viewport
   private fun refresh(force: Boolean = true) {
     val layout = layout ?: return
-    if (revision != draft.revision || lines.isEmpty() || height == 0 || draft.length != length()) return
-    val first = draft.line(layout.getLineStart(layout.getLineForVertical(scrollY)))
-    val last = draft.line(layout.getLineStart(layout.getLineForVertical(scrollY + height)))
+    if (revision != draft.revision || lines.isEmpty() || height == 0 || draft.tail - draft.head != length()) return
+    val base = draft.first
+    val first = draft.line(draft.head + layout.getLineStart(layout.getLineForVertical(scrollY))) - base
+    val last = draft.line(draft.head + layout.getLineStart(layout.getLineForVertical(scrollY + height))) - base
     val near = !dense || abs(anchorX - scrollX) < width / 2 && abs(anchorY - scrollY) < height / 2
     if (!force && near && (from == 0 || first >= from + 8) && (stop == lines.size || last < stop - 8)) return
     from = (first - 24).coerceAtLeast(0)
@@ -242,7 +257,7 @@ internal class CodeField(context: Context, private val draft: Draft, private val
     for (i in from until stop) {
       val line = lines[i]
       if (line.tokens.isEmpty()) continue
-      val offset = draft.start(i)
+      val offset = (draft.start(base + i) - draft.head).coerceAtLeast(0)
       if (offset >= high || offset + line.text.length <= low) continue
       var left = low - offset
       var right = high - offset
@@ -278,8 +293,13 @@ internal class CodeField(context: Context, private val draft: Draft, private val
 
   private fun changed(s: CharSequence, start: Int, before: Int, count: Int) {
     val size = draft.count
-    val patch = draft.change(start, before, TextUtils.substring(s, start, start + count))
-    draft.select(selectionEnd)
+    val patch = draft.change(draft.head + start, before, TextUtils.substring(s, start, start + count))
+    if (patch == null) {
+      ready = false
+      repage = true
+      return
+    }
+    draft.select(draft.head + selectionEnd)
     if (draft.count != size) gutter()
     if (changes?.trySend(patch)?.isFailure == true) parse()
   }
@@ -287,7 +307,7 @@ internal class CodeField(context: Context, private val draft: Draft, private val
   override fun onSelectionChanged(start: Int, end: Int) {
     super.onSelectionChanged(start, end)
     if (ready && end >= 0) {
-      draft.select(end)
+      draft.select(draft.head + end)
       invalidate()
     }
   }
@@ -295,8 +315,16 @@ internal class CodeField(context: Context, private val draft: Draft, private val
   fun replace(at: Int, count: Int, value: String) {
     val text = content
     BaseInputConnection.removeComposingSpans(text)
-    text.replace(at, at + count, value)
-    setSelection(at + value.length)
+    if (at < draft.head || at + count > draft.tail || value.length > 128 * 1024) {
+      draft.change(at, count, value)
+      draft.locate(at + value.length)
+      reload()
+      return
+    }
+    val offset = at - draft.head
+    text.replace(offset, offset + count, value)
+    if (!ready || text !== content) return
+    setSelection(offset + value.length)
     if (isFocused) context.getSystemService(InputMethodManager::class.java)?.restartInput(this)
     reveal(selectionEnd)
   }
@@ -322,8 +350,33 @@ internal class CodeField(context: Context, private val draft: Draft, private val
   }
 
   fun jump(offset: Int) {
-    setSelection(offset)
-    reveal(offset)
+    if (offset !in draft.head until draft.tail) {
+      draft.locate(offset)
+      reload()
+    } else {
+      setSelection(offset - draft.head)
+      reveal(selectionEnd)
+    }
+  }
+
+  fun turn(delta: Int) {
+    draft.turn(delta)
+    reload()
+  }
+
+  private fun reload() {
+    ready = false
+    motion.forceFinished(true)
+    clear()
+    result = null
+    gutter()
+    setText(draft.visible(), BufferType.EDITABLE)
+    setSelection(draft.caret - draft.head)
+    scrollTo(0, 0)
+    ready = true
+    parse()
+    if (isFocused) context.getSystemService(InputMethodManager::class.java)?.restartInput(this)
+    reveal(selectionEnd)
   }
 
   private fun reveal(offset: Int) {
@@ -362,12 +415,10 @@ internal class CodeField(context: Context, private val draft: Draft, private val
     val x = (scrollX + paddingLeft - margin).toFloat()
     val first = layout.getLineForVertical(scrollY)
     val last = layout.getLineForVertical(scrollY + height)
-    var line = draft.line(layout.getLineStart(first))
     for (row in first..last) {
-      val offset = layout.getLineStart(row)
-      while (line < draft.count && draft.start(line) < offset) line++
-      if (line == draft.count) break
-      if (draft.start(line) != offset) continue
+      val offset = draft.head + layout.getLineStart(row)
+      val line = draft.line(offset)
+      if (offset != draft.head && draft.start(line) != offset) continue
       val active = !preview && line == draft.row
       numbers.isFakeBoldText = active
       numbers.color = (if (active) colors.onSurface else colors.onSurfaceVariant).toArgb()

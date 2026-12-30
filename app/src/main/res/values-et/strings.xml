@@ -365,7 +365,7 @@
     <string name="editor_replacement">Asendustekst</string>
     <string name="editor_replace">Asenda</string>
     <string name="editor_all">Asenda kõik</string>
-    <string name="editor_limit">Redaktor toetab kuni 256 KiB suuruseid faile.</string>
+    <string name="editor_limit">Redaktor toetab kuni 4 MiB suuruseid faile.</string>
     <string name="editor_encoding">Binaarfailid ja muu kui UTF-8 või UTF-16 kodeeringuga tekst avage teises rakenduses.</string>
     <string name="editor_read">Seda faili ei õnnestunud lugeda. Kontrollige juurdepääsu salvestusruumile ja proovige uuesti.</string>
     <string name="editor_write">Kontrollige juurdepääsu salvestusruumile ja vaba ruumi, seejärel proovige uuesti. Teie muudatused on endiselt alles.</string>

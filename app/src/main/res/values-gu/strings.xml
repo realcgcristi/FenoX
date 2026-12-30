@@ -365,7 +365,7 @@
     <string name="editor_replacement">સાથે બદલો</string>
     <string name="editor_replace">બદલો</string>
     <string name="editor_all">બધા બદલો</string>
-    <string name="editor_limit">એડિટર 256 KiB સુધીની ફાઇલોને સપોર્ટ કરે છે.</string>
+    <string name="editor_limit">એડિટર 4 MiB સુધીની ફાઇલોને સપોર્ટ કરે છે.</string>
     <string name="editor_encoding">UTF-8 અથવા UTF-16 સિવાયની બાઈનરી ફાઇલો અથવા ટેક્સ્ટને બીજી ઍપ વડે ખોલો.</string>
     <string name="editor_read">આ ફાઇલ વાંચી શકાઈ નથી. સ્ટોરેજ ઍક્સેસ તપાસો અને ફરી પ્રયાસ કરો.</string>
     <string name="editor_write">સ્ટોરેજ ઍક્સેસ અને ખાલી જગ્યા તપાસો, પછી ફરી પ્રયાસ કરો. તમારા સંપાદનો હજુ પણ અહીં છે.</string>

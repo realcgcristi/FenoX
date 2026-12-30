@@ -377,7 +377,7 @@
     <string name="editor_replacement">Zamenjaj z</string>
     <string name="editor_replace">Zamenjaj</string>
     <string name="editor_all">Zamenjaj vse</string>
-    <string name="editor_limit">Urejevalnik podpira datoteke do 256 KiB.</string>
+    <string name="editor_limit">Urejevalnik podpira datoteke do 4 MiB.</string>
     <string name="editor_encoding">Binarne datoteke in besedilo v drugih kodiranjih kot UTF-8 ali UTF-16 odprite z drugo aplikacijo.</string>
     <string name="editor_read">Te datoteke ni bilo mogoče prebrati. Preverite dostop do shrambe in poskusite znova.</string>
     <string name="editor_write">Preverite dostop do shrambe in razpoložljivi prostor ter poskusite znova. Spremembe so še vedno v urejevalniku.</string>

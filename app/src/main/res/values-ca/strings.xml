@@ -370,7 +370,7 @@
     <string name="editor_replacement">Substitueix per</string>
     <string name="editor_replace">Substitueix</string>
     <string name="editor_all">Substitueix-ho tot</string>
-    <string name="editor_limit">L’editor admet fitxers de fins a 256 KiB.</string>
+    <string name="editor_limit">L’editor admet fitxers de fins a 4 MiB.</string>
     <string name="editor_encoding">Obriu els fitxers binaris o el text amb una codificació diferent d’UTF-8 o UTF-16 amb una altra aplicació.</string>
     <string name="editor_read">No s’ha pogut llegir el fitxer. Comproveu l’accés a l’emmagatzematge i torneu-ho a provar.</string>
     <string name="editor_write">Comproveu l’accés a l’emmagatzematge i l’espai lliure i torneu-ho a provar. Els canvis encara hi són.</string>

@@ -370,7 +370,7 @@
     <string name="editor_replacement">Sostituisci con</string>
     <string name="editor_replace">Sostituisci</string>
     <string name="editor_all">Sostituisci tutto</string>
-    <string name="editor_limit">L’editor supporta file fino a 256 KiB.</string>
+    <string name="editor_limit">L’editor supporta file fino a 4 MiB.</string>
     <string name="editor_encoding">Usa un’altra app per aprire i file binari o il testo con codifica diversa da UTF-8 o UTF-16.</string>
     <string name="editor_read">Impossibile leggere il file. Controlla l’accesso alla memoria e riprova.</string>
     <string name="editor_write">Controlla l’accesso alla memoria e lo spazio libero, poi riprova. Le modifiche sono ancora qui.</string>

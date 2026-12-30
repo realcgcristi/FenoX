@@ -1,18 +1,21 @@
 package com.local.filemanager.ui.editor
 
+import android.text.SpannableStringBuilder
+import android.text.TextUtils
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-internal class Draft(private var original: String) {
-  private val content = StringBuilder(original)
+internal class Draft(private var original: String, line: Int = 0) {
+  private val content = SpannableStringBuilder(original)
   private val past = ArrayDeque<Edit>()
   private val future = ArrayDeque<Edit>()
   private var cost = 0
   private var replaying = false
   private var last = 0L
-  private var starts = offsets(original)
+  private val starts = LineIndex(original)
+  private val breaks = ArrayList<Int>()
 
   var revision by mutableIntStateOf(0)
     private set
@@ -24,6 +27,10 @@ internal class Draft(private var original: String) {
     private set
   var count by mutableIntStateOf(starts.size)
     private set
+  var page by mutableIntStateOf(0)
+    private set
+  var pages by mutableIntStateOf(1)
+    private set
   var dirty by mutableStateOf(false)
     private set
   var canUndo by mutableStateOf(false)
@@ -32,9 +39,46 @@ internal class Draft(private var original: String) {
     private set
 
   val length get() = content.length
+  val head get() = breaks[page]
+  val tail get() = breaks.getOrNull(page + 1) ?: length
+  val first get() = line(head)
   fun text() = content.toString()
+  fun visible() = TextUtils.substring(content, head, tail)
   fun start(line: Int) = starts[line]
-  fun line(offset: Int) = starts.binarySearch(offset).let { if (it < 0) -it - 2 else it }
+  fun line(offset: Int) = starts.line(offset)
+
+  init {
+    paginate()
+    locate(start((line - 1).coerceIn(0, count - 1)))
+  }
+
+  // keep native text layout and syntax spans bounded, even for one long line
+  private fun paginate() {
+    breaks.clear()
+    breaks.add(0)
+    var at = 0
+    while (length - at > pageSize) {
+      val edge = at + pageSize
+      val boundary = start(line(edge))
+      at = when {
+        boundary > at + pageSize / 2 -> boundary
+        content[edge].isLowSurrogate() -> edge - 1
+        else -> edge
+      }
+      breaks.add(at)
+    }
+    pages = breaks.size
+  }
+
+  fun locate(offset: Int) {
+    select(offset)
+    page = breaks.binarySearch(caret).let { if (it < 0) -it - 2 else it }
+  }
+
+  fun turn(delta: Int) {
+    page = (page + delta).coerceIn(0, pages - 1)
+    select(head)
+  }
 
   fun select(offset: Int) {
     caret = offset.coerceIn(0, content.length)
@@ -48,27 +92,28 @@ internal class Draft(private var original: String) {
     last = 0L
   }
 
-  fun change(at: Int, removed: Int, value: String): Patch {
-    val first = line(at)
+  fun change(at: Int, removed: Int, value: String): Patch? {
+    val base = first
+    val row = line(at)
     val next = line(at + removed) + 1
     val shift = value.length - removed
-    val end = if (next < starts.size) starts[next] - 1 else content.length
-    if (!replaying) record(Edit(at, content.substring(at, at + removed), value))
+    val end = if (next < starts.size) minOf(starts[next] - 1, tail) else tail
+    val size = tail - head + shift
+    val reload = at < head || at + removed > tail || size > pageSize * 2 || (size == 0 && pages > 1)
+    if (!replaying) record(Edit(at, TextUtils.substring(content, at, at + removed), value))
+    starts.replace(row, next, at, shift, value)
     content.replace(at, at + removed, value)
-    val changed = content.substring(starts[first], end + shift).split('\n')
-    val distance = first + changed.size - next
-    if (distance != 0) {
-      val updated = IntArray(starts.size + distance)
-      starts.copyInto(updated, endIndex = first + 1)
-      starts.copyInto(updated, next + distance, next)
-      starts = updated
-    }
-    for (i in 1 until changed.size) starts[first + i] = starts[first + i - 1] + changed[i - 1].length + 1
-    if (shift != 0) for (i in next + distance until starts.size) starts[i] += shift
-    dirty = !original.contentEquals(content)
+    dirty = original.length != length || !original.regionMatches(at, value, 0, value.length) || !original.contentEquals(content)
     count = starts.size
     revision++
-    return Patch(first, next, changed, revision)
+    if (reload) {
+      paginate()
+      locate(at + value.length)
+      return null
+    }
+    if (shift != 0) for (i in page + 1 until pages) breaks[i] += shift
+    val changed = TextUtils.substring(content, maxOf(head, starts[row]), end + shift).split('\n')
+    return Patch(row - base, next - base, changed, revision)
   }
 
   private fun record(edit: Edit) {
@@ -122,11 +167,48 @@ internal class Draft(private var original: String) {
   }
 }
 
-private fun offsets(text: String): IntArray {
-  var offset = 0
-  return IntArray(1 + text.count { it == '\n' }) { index ->
-    if (index > 0) offset = text.indexOf('\n', offset) + 1
-    offset
+private const val pageSize = 128 * 1024
+
+// line starts after the cursor are relative to the end of the document
+private class LineIndex(text: String) {
+  private var length = text.length
+  private var data = IntArray(65 + text.count { it == '\n' })
+  private var left = 1
+  private var right = 65
+  val size get() = left + data.size - right
+
+  init {
+    var i = right
+    text.forEachIndexed { at, c -> if (c == '\n') data[i++] = at + 1 - length }
+  }
+
+  operator fun get(i: Int) = if (i < left) data[i] else data[right + i - left] + length
+
+  fun line(offset: Int): Int {
+    var low = 0
+    var high = size
+    while (low + 1 < high) {
+      val middle = (low + high) / 2
+      if (get(middle) <= offset) low = middle else high = middle
+    }
+    return low
+  }
+
+  fun replace(row: Int, next: Int, at: Int, shift: Int, value: String) {
+    while (left > row + 1) data[--right] = data[--left] - length
+    while (left < row + 1) data[left++] = data[right++] + length
+    right += next - row - 1
+    length += shift
+    val growth = value.count { it == '\n' } - (right - left)
+    if (growth > 0) {
+      val extra = growth + maxOf(64, data.size / 8)
+      val updated = IntArray(data.size + extra)
+      data.copyInto(updated, endIndex = left)
+      data.copyInto(updated, right + extra, right)
+      right += extra
+      data = updated
+    }
+    value.forEachIndexed { index, c -> if (c == '\n') data[left++] = at + index + 1 }
   }
 }
 

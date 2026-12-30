@@ -365,7 +365,7 @@
     <string name="editor_replacement">ilə əvəz edin</string>
     <string name="editor_replace">Əvəz edin</string>
     <string name="editor_all">Hamısını dəyişdirin</string>
-    <string name="editor_limit">Redaktor 256 KiB-a qədər faylları dəstəkləyir.</string>
+    <string name="editor_limit">Redaktor 4 MiB-a qədər faylları dəstəkləyir.</string>
     <string name="editor_encoding">UTF-8 və ya UTF-16-dan başqa ikili faylları və ya mətni başqa proqramla açın.</string>
     <string name="editor_read">Bu faylı oxumaq mümkün olmadı. Yaddaş girişini yoxlayın və yenidən cəhd edin.</string>
     <string name="editor_write">Yaddaş girişini və boş yeri yoxlayın, sonra yenidən cəhd edin. Redaktələriniz hələ də buradadır.</string>

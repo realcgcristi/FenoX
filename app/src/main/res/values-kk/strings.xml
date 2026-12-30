@@ -365,7 +365,7 @@
     <string name="editor_replacement">-мен ауыстырыңыз</string>
     <string name="editor_replace">Ауыстыру</string>
     <string name="editor_all">Барлығын ауыстырыңыз</string>
-    <string name="editor_limit">Редактор 256 КБ дейінгі файлдарды қолдайды.</string>
+    <string name="editor_limit">Редактор 4 МБ дейінгі файлдарды қолдайды.</string>
     <string name="editor_encoding">Екілік файлдарды немесе UTF-8 не UTF-16 пішімінен басқа мәтінді өзге қолданбамен ашыңыз.</string>
     <string name="editor_read">Бұл файлды оқу мүмкін болмады. Жадқа қолжетімділікті тексеріп, әрекетті қайталаңыз.</string>
     <string name="editor_write">Жадқа кіру рұқсатын және бос орынды тексеріп, әрекетті қайталаңыз. Өзгерістеріңіз сақтаулы.</string>

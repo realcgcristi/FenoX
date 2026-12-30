@@ -359,7 +359,7 @@
     <string name="editor_replacement">Thay thế bằng</string>
     <string name="editor_replace">Thay thế</string>
     <string name="editor_all">Thay thế tất cả</string>
-    <string name="editor_limit">Trình chỉnh sửa hỗ trợ các tệp lên tới 256 KiB.</string>
+    <string name="editor_limit">Trình chỉnh sửa hỗ trợ các tệp lên tới 4 MiB.</string>
     <string name="editor_encoding">Mở tệp nhị phân hoặc văn bản không phải UTF-8 hoặc UTF-16 bằng ứng dụng khác.</string>
     <string name="editor_read">Không thể đọc tập tin này. Hãy kiểm tra quyền truy cập bộ nhớ và thử lại.</string>
     <string name="editor_write">Hãy kiểm tra quyền truy cập bộ nhớ và dung lượng trống, sau đó thử lại. Chỉnh sửa của bạn vẫn còn ở đây.</string>

@@ -371,7 +371,7 @@
     <string name="editor_replacement">Aizstāt ar</string>
     <string name="editor_replace">Aizstāt</string>
     <string name="editor_all">Aizstāt visu</string>
-    <string name="editor_limit">Redaktors atbalsta failus līdz 256 KiB.</string>
+    <string name="editor_limit">Redaktors atbalsta failus līdz 4 MiB.</string>
     <string name="editor_encoding">Bināros failus un tekstu, kura kodējums nav UTF-8 vai UTF-16, atveriet ar citu lietotni.</string>
     <string name="editor_read">Nevarēja nolasīt šo failu. Pārbaudiet piekļuvi krātuvei un mēģiniet vēlreiz.</string>
     <string name="editor_write">Pārbaudiet piekļuvi krātuvei un brīvo vietu, pēc tam mēģiniet vēlreiz. Labojumi joprojām ir redaktorā.</string>

@@ -9,6 +9,15 @@ internal enum class Ink { Keyword, Literal, String, Comment, Annotation }
 internal class Token(val start: Int, val end: Int, val ink: Ink)
 internal class SourceLine(val text: String, val closing: String, val tokens: List<Token>)
 
+internal fun ArrayList<SourceLine>.replace(start: Int, end: Int, fresh: List<SourceLine>) {
+  if (end - start == fresh.size) {
+    fresh.forEachIndexed { index, line -> this[start + index] = line }
+  } else {
+    subList(start, end).clear()
+    addAll(start, fresh)
+  }
+}
+
 internal class Syntax(private val language: SyntaxLanguage) {
   private val lines = ArrayList<SourceLine>()
   private val known = HashMap<String, Boolean>()
@@ -25,7 +34,7 @@ internal class Syntax(private val language: SyntaxLanguage) {
 
   suspend fun update(patch: Patch): Pair<Int, List<SourceLine>> {
     val context = currentCoroutineContext()
-    learn(patch.lines)
+    if (!cStyle) learn(patch.lines)
     val changed = ArrayList<SourceLine>(patch.lines.size)
     var state = lines.getOrNull(patch.first - 1)?.closing.orEmpty()
     fun append(text: String) {
@@ -37,8 +46,7 @@ internal class Syntax(private val language: SyntaxLanguage) {
     for (line in patch.lines) append(line)
     var next = patch.next
     while (next < lines.size && state != lines[next - 1].closing) append(lines[next++].text)
-    lines.subList(patch.first, next).clear()
-    lines.addAll(patch.first, changed)
+    lines.replace(patch.first, next, changed)
     return next to changed
   }
 
@@ -108,7 +116,9 @@ internal class Syntax(private val language: SyntaxLanguage) {
             if (i - start <= 40) {
               val name = text.substring(start, i)
               if (cStyle && name in constants) tokens.add(Token(start, i, Ink.Literal))
-              else if (known[name] == true || cStyle && name in types) tokens.add(Token(start, i, Ink.Keyword))
+              else if (known[name] == true || cStyle && (name in types || language == SyntaxLanguage.CPP && name in cpp)) {
+                tokens.add(Token(start, i, Ink.Keyword))
+              }
             }
           }
           else -> i++
@@ -143,8 +153,21 @@ internal class Syntax(private val language: SyntaxLanguage) {
     val word = Regex("[A-Za-z_][A-Za-z_0-9]*")
     val constants = setOf("NULL", "nullptr", "true", "false")
     val types = setOf(
+      "auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum",
+      "extern", "float", "for", "goto", "if", "int", "long", "register", "return", "short", "signed",
+      "sizeof", "static", "struct", "switch", "typedef", "union", "unsigned", "void", "volatile", "while",
+      "_Alignas", "_Alignof", "_Atomic", "_Complex", "_Generic", "_Imaginary", "_Noreturn",
+      "_Static_assert", "_Thread_local", "alignas", "alignof", "constexpr", "static_assert", "thread_local",
       "size_t", "ssize_t", "bool", "FILE", "inline", "restrict", "_Bool", "intptr_t", "uintptr_t",
       "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t", "uint16_t", "uint32_t", "uint64_t",
+    )
+    val cpp = setOf(
+      "and", "and_eq", "asm", "bitand", "bitor", "catch", "char8_t", "char16_t", "char32_t", "class",
+      "compl", "concept", "consteval", "constinit", "const_cast", "co_await", "co_return", "co_yield",
+      "decltype", "delete", "dynamic_cast", "explicit", "export", "final", "friend", "mutable", "namespace",
+      "new", "noexcept", "not", "not_eq", "operator", "or", "or_eq", "override", "private", "protected",
+      "public", "reinterpret_cast", "requires", "static_cast", "template", "this", "throw", "try", "typeid",
+      "typename", "using", "virtual", "wchar_t", "xor", "xor_eq",
     )
   }
 }

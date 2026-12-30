@@ -2,7 +2,7 @@ package com.local.filemanager.ui.editor
 
 import android.system.Os
 import android.widget.Toast
-import androidx.activity.compose.BackHandler
+import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,6 +60,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -98,11 +104,12 @@ import java.nio.CharBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-internal const val limit = 256 * 1024
+internal const val limit = 4 * 1024 * 1024
 private val languages = buildMap<String, SyntaxLanguage> {
   fun register(language: SyntaxLanguage, extensions: String) {
     extensions.split(' ').forEach { put(it, language) }
@@ -171,7 +178,7 @@ internal fun excerpt(file: File): Pair<String, Boolean> {
 private class Document(val file: File, private val bytes: ByteArray, partial: Boolean = false) {
   private val charset: Charset
   private val prefix: Int
-  private val endings: List<String>
+  private val endings: ByteArray
   val text: String
   val format: String
 
@@ -198,36 +205,45 @@ private class Document(val file: File, private val bytes: ByteArray, partial: Bo
       String(buffer.array(), 0, buffer.position())
     } else decoder.decode(source).toString()
     if ('\u0000' in raw) throw CharacterCodingException()
-    endings = Regex("\\r\\n?|\\n").findAll(raw).map { it.value }.toList()
-    text = raw.normalized()
-    val eol = endings.distinct().joinToString("/") {
-      when (it) {
-        "\r\n" -> "CRLF"
-        "\r" -> "CR"
-        else -> "LF"
+    if ('\r' !in raw) {
+      text = raw
+      endings = ByteArray(0)
+      format = "${charset.name()} · LF"
+    } else {
+      text = raw.normalized()
+      endings = ByteArray(text.count { it == '\n' })
+      var index = 0
+      for (i in raw.indices) {
+        when (raw[i]) {
+          '\r' -> endings[index++] = if (raw.getOrNull(i + 1) == '\n') 1 else 2
+          '\n' -> if (raw.getOrNull(i - 1) != '\r') endings[index++] = 0
+        }
       }
-    }.ifEmpty { "LF" }
-    format = "${charset.name()} · $eol"
+      val labels = listOf("LF", "CRLF", "CR")
+      format = charset.name() + " · " + labels.filterIndexed { i, _ -> i.toByte() in endings }.joinToString("/")
+    }
   }
 
   fun write(value: String, copy: Boolean): Document {
     if (value.length > limit) throw TooLarge()
-    val lines = value.split('\n')
-    val shift = lines.lastIndex - endings.size
-    val suffix = if (shift == 0) 0 else value.commonSuffixWith(text).count { it == '\n' }
-    val raw = buildString {
-      lines.forEachIndexed { index, line ->
-        if (index > 0) {
-          val original = if (index > lines.lastIndex - suffix) index - shift else index
-          append(endings.getOrNull(original - 1) ?: endings.lastOrNull() ?: "\n")
+    val raw = if (endings.isEmpty()) value else buildString(value.length) {
+      val lines = value.count { it == '\n' }
+      val shift = lines - endings.size
+      val suffix = if (shift == 0) 0 else value.commonSuffixWith(text).count { it == '\n' }
+      val styles = arrayOf("\n", "\r\n", "\r")
+      var index = 0
+      for (c in value) {
+        if (c != '\n') append(c) else {
+          val original = if (index >= lines - suffix) index - shift else index
+          append(styles[(endings.getOrNull(original) ?: endings.last()).toInt()])
+          index++
         }
-        append(line)
       }
     }
     val encoded = charset.newEncoder().encode(CharBuffer.wrap(raw))
+    if (prefix + encoded.remaining() > limit) throw TooLarge()
     val updated = bytes.copyOf(prefix + encoded.remaining())
     encoded.get(updated, prefix, encoded.remaining())
-    if (updated.size > limit) throw TooLarge()
     val folder = requireNotNull(file.parentFile)
     val target = if (copy) FileOperations.uniqueDestination(folder, file.name, false) else file
     val next = Document(target, updated)
@@ -255,7 +271,7 @@ private class Document(val file: File, private val bytes: ByteArray, partial: Bo
   }
 }
 
-private class Session(val original: File) : ViewModel() {
+private class Session(val original: File, line: Int) : ViewModel() {
   var document by mutableStateOf<Document?>(null)
   var input by mutableStateOf(Draft(""))
   var failure by mutableIntStateOf(0)
@@ -268,7 +284,7 @@ private class Session(val original: File) : ViewModel() {
       try {
         val (source, draft) = withContext(Dispatchers.IO) {
           val loaded = Document(original, original.bytes())
-          loaded to Draft(loaded.text)
+          loaded to Draft(loaded.text, line)
         }
         input = draft
         document = source
@@ -308,11 +324,11 @@ private class Session(val original: File) : ViewModel() {
 }
 
 @Composable
-fun Editor(path: String, onBack: () -> Unit) = Editor(path, null, onBack)
+fun Editor(path: String, onBack: () -> Unit, line: Int = 0) = Editor(path, null, onBack, line)
 
 @Composable
-fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit) {
-  val session: Session = viewModel(key = path) { Session(File(path)) }
+fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: Int = 0) {
+  val session: Session = viewModel(key = path) { Session(File(path), line) }
   val resources = LocalResources.current
   val context = LocalContext.current
   val document = session.document
@@ -348,7 +364,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit) {
     }
   }
 
-  BackHandler { back() }
+  BackHandler(enabled = session.busy || searching || dirty) { back() }
   LaunchedEffect(session.saved) {
     val saved = session.saved ?: return@LaunchedEffect
     session.saved = null
@@ -365,7 +381,21 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit) {
 
   val glass = LocalGlass.current
   Scaffold(
-    modifier = Modifier.imePadding().ground(),
+    modifier = Modifier.imePadding().ground().onPreviewKeyEvent { event ->
+      if (event.type != KeyEventType.KeyDown || !event.isCtrlPressed || document == null || session.busy) {
+        return@onPreviewKeyEvent false
+      }
+      when (event.key) {
+        Key.S -> if (dirty) session.save()
+        Key.F -> searching = !searching
+        Key.G -> {
+          searching = false
+          jumping = true
+        }
+        else -> return@onPreviewKeyEvent false
+      }
+      true
+    },
     containerColor = MaterialTheme.colorScheme.background.panel(),
     topBar = {
       TopAppBar(
@@ -496,6 +526,24 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit) {
         ) {
           if (session.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
           val match = if (searching && !session.busy) Find(input, field) else null
+          if (!searching && input.pages > 1) {
+            Row(
+              Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.Center,
+            ) {
+              IconButton(modifier = Modifier.crystal(), onClick = { field?.turn(-1) }, enabled = input.page > 0 && !session.busy) {
+                Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.player_previous))
+              }
+              Text(
+                stringResource(R.string.viewer_page, input.page + 1, input.pages),
+                style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+              )
+              IconButton(modifier = Modifier.crystal(), onClick = { field?.turn(1) }, enabled = input.page < input.pages - 1 && !session.busy) {
+                Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.player_next))
+              }
+            }
+          }
           Source(input, language, match, session.busy, colorful, wrap) { field = it }
         }
         session.failure == 0 -> CircularProgressIndicator()
@@ -623,6 +671,7 @@ private fun Find(input: Draft, field: CodeField?): TextRange? {
   val hits = key(input, version, needle) {
     produceState(IntArray(0)) {
       if (needle.isEmpty()) return@produceState
+      if (input.pages > 1) delay(150)
       val text = input.text()
       value = withContext(Dispatchers.Default) {
         var entries = IntArray(64)
