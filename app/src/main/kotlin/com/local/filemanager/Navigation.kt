@@ -341,7 +341,9 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<HexFile> { key -> HexViewer(key.path, ::goBack) }
             entry<TextFile> { key -> Editor(key.path, ::goBack, line = key.line) }
             entry<PreviewFile> { key ->
-              Viewer(key.path, ::goBack, key.page) { page -> backStack.add(PdfEdit(key.path, page)) }
+              Viewer(key.path, ::goBack, key.page, open = { backStack.add(PreviewFile(it)) }) { page ->
+                backStack.add(PdfEdit(key.path, page))
+              }
             }
             entry<PdfEdit> { key ->
               PdfEditor(key.path, key.page, ::goBack) { path, keep ->

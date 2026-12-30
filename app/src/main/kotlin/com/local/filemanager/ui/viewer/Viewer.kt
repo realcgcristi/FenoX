@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -24,7 +25,11 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Bookmarks
+import androidx.compose.material.icons.rounded.Compress
 import androidx.compose.material.icons.rounded.DocumentScanner
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.TextSnippet
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Info
@@ -46,6 +51,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -88,6 +94,7 @@ import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.ui.theme.source
 import java.io.File
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -136,24 +143,36 @@ internal class Zoom {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, edit: (Int) -> Unit) {
+fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) -> Unit, edit: (Int) -> Unit) {
   val context = LocalContext.current
   val file = remember(path) { File(path) }
   val resources = LocalResources.current
   val metrics = resources.displayMetrics
   val edge = (maxOf(metrics.widthPixels, metrics.heightPixels) * 2).coerceIn(1600, 3072)
-  var page by rememberSaveable(path) { mutableIntStateOf(initialPage) }
-  var count by remember(path) { mutableIntStateOf(0) }
-  var frame by remember(path, page) { mutableStateOf<ImageBitmap?>(null) }
-  var failed by remember(path, page) { mutableStateOf(false) }
-  val zoom = remember(path, page) { Zoom() }
+  val pdf = file.extension.equals("pdf", true)
+  var start by rememberSaveable(path) { mutableIntStateOf(initialPage) }
+  var document by remember(path) { mutableStateOf<Reader?>(null) }
+  var frame by remember(path) { mutableStateOf<ImageBitmap?>(null) }
+  var failed by remember(path) { mutableStateOf(false) }
+  val zoom = remember(path) { Zoom() }
   val snackbar = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
-  LaunchedEffect(file, page, edge) {
-    val result = render(file, page, edge)
-    failed = result == null
-    frame = result?.first
-    if (result != null) count = result.second
+  LaunchedEffect(file, if (pdf) 0 else edge) {
+    if (pdf) {
+      try {
+        readPdf(context.applicationContext, file, start) {
+          document = it
+          start = -1
+        }
+      } catch (e: CancellationException) {
+        throw e
+      } catch (_: Exception) {
+        failed = true
+      }
+    } else {
+      frame = render(file, 0, edge)?.first
+      failed = frame == null
+    }
   }
 
   fun launch(share: Boolean) {
@@ -166,8 +185,14 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, edit: (Int) -> Un
     }
   }
 
-  var reading by rememberSaveable(path) { mutableStateOf(false) }
-  if (reading) ReadText(file, page) { reading = false }
+  val reader = document
+  val page = reader?.page ?: 0
+  var searching by rememberSaveable(path) { mutableStateOf(false) }
+  var tool by remember(path) { mutableStateOf<Boolean?>(null) }
+  tool?.let { searchable -> PdfProcess(file, searchable, { tool = null }) { open(it.path) } }
+  if (reader?.jumping == true) Destinations(reader)
+  var reading by rememberSaveable(path) { mutableIntStateOf(-1) }
+  if (reading >= 0) ReadText(file, reading) { reading = -1 }
   var details by rememberSaveable(path) { mutableStateOf(false) }
   if (details) Metadata(path) { details = false }
   var redacting by remember(path) { mutableStateOf(false) }
@@ -178,9 +203,15 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, edit: (Int) -> Un
   val colors = MaterialTheme.colorScheme
   val backdrop = rememberGlass()
   Scaffold(
+    modifier = if (searching) Modifier.imePadding() else Modifier,
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      TopAppBar(
+      if (reader != null && searching) {
+        PdfSearch(file, reader, { searching = false }) {
+          searching = false
+          tool = true
+        }
+      } else TopAppBar(
         modifier = if (glass) {
           Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets)
             .padding(horizontal = 12.dp, vertical = 6.dp).glass(backdrop)
@@ -195,27 +226,55 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, edit: (Int) -> Un
           }
         },
         actions = {
-          if (image != null) {
-            if (count > 0) IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
+          if (reader != null) {
+            IconButton(onClick = { searching = true }, modifier = Modifier.crystal()) {
+              Icon(Icons.Rounded.Search, stringResource(R.string.reader_find))
+            }
+            IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
               Icon(Icons.Rounded.Edit, stringResource(R.string.pdf_edit))
             }
-            IconButton(onClick = { reading = true }, modifier = Modifier.crystal()) {
+          }
+          if (image != null || reader != null) {
+            IconButton(onClick = { reading = page }, modifier = Modifier.crystal()) {
               Icon(Icons.Rounded.DocumentScanner, stringResource(R.string.ocr_read))
             }
-            ZoomButton(zoom)
           }
+          if (image != null) ZoomButton(zoom)
           Box {
             var menu by remember { mutableStateOf(false) }
             IconButton(onClick = { menu = true }, modifier = Modifier.crystal()) {
               Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
             }
             ActionMenu(menu, { menu = false }) {
-              if (image != null && count == 0) DropdownMenuItem(
+              if (reader != null) {
+                DropdownMenuItem(
+                  text = { Text(stringResource(R.string.bookmarks)) },
+                  leadingIcon = { Icon(Icons.Rounded.Bookmarks, null) },
+                  onClick = { menu = false; reader.jumping = true },
+                )
+                DropdownMenuItem(
+                  text = { Text(stringResource(R.string.pdf_compress)) },
+                  leadingIcon = { Icon(Icons.Rounded.Compress, null) },
+                  onClick = { menu = false; tool = false },
+                )
+                DropdownMenuItem(
+                  text = { Text(stringResource(R.string.pdf_searchable)) },
+                  leadingIcon = { Icon(Icons.Rounded.TextSnippet, null) },
+                  onClick = { menu = false; tool = true },
+                )
+                val reset = reader.scale > 1f
+                DropdownMenuItem(
+                  text = { Text(stringResource(if (reset) R.string.viewer_fit else R.string.viewer_zoom)) },
+                  leadingIcon = { Icon(if (reset) Icons.Rounded.FitScreen else Icons.Rounded.ZoomIn, null) },
+                  onClick = { menu = false; reader.toggleZoom() },
+                )
+              }
+              if (image != null) DropdownMenuItem(
                 text = { Text(stringResource(R.string.image_metadata)) },
                 leadingIcon = { Icon(Icons.Rounded.Info, null) },
                 onClick = { menu = false; details = true },
               )
-              if (image != null && count == 0) DropdownMenuItem(
+              if (image != null) DropdownMenuItem(
                 text = { Text(stringResource(R.string.redact_copy)) },
                 leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) },
                 onClick = { menu = false; redacting = true },
@@ -236,7 +295,9 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, edit: (Int) -> Un
       )
     },
     bottomBar = {
-      if (count > 0) Pages(page, count, Modifier.glass(backdrop, RoundedCornerShape(32.dp))) { page = it }
+      if (reader != null && !searching) Pages(
+        page, reader.count, Modifier.glass(backdrop, RoundedCornerShape(32.dp)), reader = reader,
+      ) { reader.jump(it) }
     },
   ) { padding ->
     Box(Modifier.fillMaxSize().source(backdrop).ground().padding(padding), contentAlignment = Alignment.Center) {
@@ -254,6 +315,7 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, edit: (Int) -> Un
               else ButtonDefaults.buttonColors(),
           ) { Text(stringResource(R.string.action_open_with)) }
         }
+        reader != null -> Continuous(reader)
         image == null -> CircularProgressIndicator()
         else -> Picture(image, file.name, zoom)
       }
@@ -316,7 +378,9 @@ internal fun Picture(image: ImageBitmap, name: String, zoom: Zoom, paging: Boole
 }
 
 @Composable
-internal fun Pages(page: Int, count: Int, modifier: Modifier, compact: Boolean = false, onPage: (Int) -> Unit) {
+internal fun Pages(
+  page: Int, count: Int, modifier: Modifier, compact: Boolean = false, reader: Reader? = null, onPage: (Int) -> Unit,
+) {
   var preview by remember(page) { mutableIntStateOf(page) }
   val label = stringResource(R.string.viewer_page, preview + 1, count)
   val padding = if (compact) 4.dp else 12.dp
@@ -339,16 +403,21 @@ internal fun Pages(page: Int, count: Int, modifier: Modifier, compact: Boolean =
             modifier = Modifier.weight(1f).semantics { contentDescription = label },
           )
         }
-        Text(
-          if (compact) label else "${preview + 1} / $count",
-          Modifier.padding(horizontal = 10.dp).semantics { contentDescription = label },
-          style = MaterialTheme.typography.labelLarge,
-        )
+        if (reader != null) {
+          val action = stringResource(R.string.reader_jump)
+          TextButton(
+            onClick = { reader.jumping = true },
+            modifier = Modifier.semantics { contentDescription = action },
+          ) {
+            Text("${preview + 1} / $count", style = MaterialTheme.typography.labelLarge, maxLines = 1)
+          }
+        } else Text(label, Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.labelLarge)
         if (count > 1 && !compact) {
           IconButton(modifier = Modifier.crystal(), enabled = page + 1 < count, onClick = { onPage(page + 1) }) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.player_next))
           }
         }
+        if (reader != null) Bookmark(reader, page)
       }
     }
   }

@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="reader_jump">Go to page</string>
+    <string name="reader_find">Find in PDF</string>
+</resources>

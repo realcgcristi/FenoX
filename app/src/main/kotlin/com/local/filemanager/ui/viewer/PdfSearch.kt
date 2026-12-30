@@ -1,0 +1,235 @@
+package com.local.filemanager.ui.viewer
+
+import android.content.Context
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.ui.icons.Icon
+import com.local.filemanager.ui.theme.BackHandler
+import com.local.filemanager.ui.theme.crystal
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
+import com.tom_roush.pdfbox.io.MemoryUsageSetting
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDPage
+import com.tom_roush.pdfbox.text.PDFTextStripper
+import com.tom_roush.pdfbox.text.TextPosition
+import java.io.File
+import java.io.StringWriter
+import kotlin.math.roundToInt
+import kotlinx.coroutines.*
+
+internal class PdfMatch(
+  val page: Int, val boxes: List<Rect>, val y: Float, val excerpt: String, val from: Int, val to: Int,
+)
+
+private const val limit = 1000
+private val searching = Dispatchers.IO.limitedParallelism(1)
+private val spaces = Regex("\\s+")
+
+private fun TextPosition.bounds(): Rect? {
+  val w = if (rotation % 180 == 0) pageWidth else pageHeight
+  val h = if (rotation % 180 == 0) pageHeight else pageWidth
+  if (w <= 0 || h <= 0) return null
+  val ascent = height * 1.35f
+  val descent = height * .32f
+  val end = widthDirAdj
+  val box = when ((rotation - dir.roundToInt() + 360) % 360) {
+    90 -> Rect(x - descent, y, x + ascent, y + end)
+    180 -> Rect(x - end, y - descent, x, y + ascent)
+    270 -> Rect(x - ascent, y - end, x + descent, y)
+    else -> Rect(x, y - ascent, x + end, y + descent)
+  }
+  val rect = Rect(box.left / w, box.top / h, box.right / w, box.bottom / h).intersect(Rect(0f, 0f, 1f, 1f))
+  return rect.takeIf { it.width.isFinite() && it.height.isFinite() && !it.isEmpty }
+}
+
+private class Locator(
+  private val needle: String, private val job: Job, private val progress: (Int) -> Unit,
+) : PDFTextStripper() {
+  val found = mutableListOf<PdfMatch>()
+  var readable = false
+  private val text = StringBuilder()
+  private val glyphs = ArrayList<TextPosition?>()
+
+  override fun startPage(page: PDPage) {
+    job.ensureActive()
+    progress(getCurrentPageNo())
+  }
+
+  override fun writeLineSeparator() = writeWordSeparator()
+
+  override fun writeWordSeparator() {
+    if (text.isNotEmpty() && text.last() != ' ') {
+      text.append(' ')
+      glyphs.add(null)
+    }
+  }
+
+  override fun writeString(word: String, positions: MutableList<TextPosition>) {
+    job.ensureActive()
+    for ((i, c) in word.withIndex()) {
+      if (c.isWhitespace()) writeWordSeparator() else {
+        text.append(c)
+        glyphs.add(positions.getOrNull((i.toLong() * positions.size / word.length).toInt()))
+      }
+    }
+  }
+
+  override fun endPage(page: PDPage) {
+    if (text.isNotEmpty()) readable = true
+    val crop = page.cropBox
+    val ratio = if (page.rotation % 180 == 0) crop.height / crop.width else crop.width / crop.height
+    val source = text.toString()
+    var start = 0
+    while (found.size < limit) {
+      job.ensureActive()
+      val at = source.indexOf(needle, start, ignoreCase = true)
+      if (at < 0) break
+      start = at + needle.length
+      val from = maxOf(0, at - 24)
+      val excerpt = source.substring(from, minOf(source.length, start + 40))
+      val boxes = glyphs.subList(at, start).mapNotNull { it?.bounds() }
+      val y = (boxes.firstOrNull()?.center?.y ?: 0f) * ratio
+      found.add(PdfMatch(getCurrentPageNo() - 1, boxes, y.takeIf { it.isFinite() } ?: 0f, excerpt, at - from, start - from))
+    }
+    if (found.size == limit) setEndPage(getCurrentPageNo())
+    text.clear()
+    glyphs.clear()
+  }
+}
+
+private suspend fun matches(context: Context, file: File, query: String, progress: (Int) -> Unit) =
+  withContext(searching) {
+    PDFBoxResourceLoader.init(context)
+    val storage = MemoryUsageSetting.setupMixed(4L * 1024 * 1024).setTempDir(context.cacheDir)
+    PDDocument.load(file, storage).use { doc ->
+      check(doc.currentAccessPermission.canExtractContent())
+      val locator = Locator(query, currentCoroutineContext().job, progress)
+      locator.sortByPosition = true
+      locator.writeText(doc, StringWriter())
+      locator.found.toList() to locator.readable
+    }
+  }
+
+@Composable
+internal fun PdfSearch(file: File, reader: Reader, close: () -> Unit, recognize: () -> Unit) {
+  val context = LocalContext.current.applicationContext
+  val focus = remember { FocusRequester() }
+  val keyboard = LocalFocusManager.current
+  val label = stringResource(R.string.reader_find)
+  val colors = MaterialTheme.colorScheme
+  var input by rememberSaveable(file) { mutableStateOf("") }
+  val query = input.trim().replace(spaces, " ")
+  var result by remember(query) { mutableStateOf<List<PdfMatch>?>(null) }
+  var scanned by remember(query) { mutableStateOf(false) }
+  var failed by remember(query) { mutableStateOf(false) }
+  var page by remember(query) { mutableIntStateOf(0) }
+  var current by remember(query) { mutableIntStateOf(0) }
+  val total = result?.size ?: 0
+  val match = result?.getOrNull(current)
+  val loading = result == null && !failed && query.isNotEmpty()
+  LaunchedEffect(focus) { focus.requestFocus() }
+  LaunchedEffect(query) {
+    if (query.isBlank()) return@LaunchedEffect
+    delay(280)
+    try {
+      val (hits, text) = matches(context, file, query) { page = it }
+      scanned = !text
+      result = hits
+    } catch (e: CancellationException) {
+      throw e
+    } catch (_: Exception) {
+      failed = true
+    }
+  }
+  LaunchedEffect(match) {
+    reader.match = match
+    if (match != null) reader.jump(match.page, match)
+  }
+  DisposableEffect(reader) { onDispose { reader.match = null } }
+  fun step(by: Int) {
+    keyboard.clearFocus()
+    if (total > 0) current = (current + by + total) % total
+  }
+  BackHandler { close() }
+  Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp)) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+      IconButton(onClick = close, modifier = Modifier.crystal()) {
+        Icon(Icons.Rounded.Close, stringResource(R.string.properties_close))
+      }
+      BasicTextField(
+        value = input, onValueChange = { if (it.length <= 256) input = it },
+        modifier = Modifier.weight(1f).focusRequester(focus).semantics { contentDescription = label },
+        singleLine = true,
+        cursorBrush = SolidColor(colors.primary),
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { keyboard.clearFocus() }),
+        decorationBox = { field ->
+          Box(Modifier.padding(horizontal = 8.dp, vertical = 12.dp)) {
+            if (input.isEmpty()) Text(label, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            field()
+          }
+        },
+      )
+      if (total > 0) {
+        Text("${current + 1} / $total" + if (total == limit) "+" else "", style = MaterialTheme.typography.labelLarge)
+        IconButton(onClick = { step(-1) }, enabled = total > 1, modifier = Modifier.crystal()) {
+          Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.editor_previous))
+        }
+        IconButton(onClick = { step(1) }, enabled = total > 1, modifier = Modifier.crystal()) {
+          Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.editor_next))
+        }
+      }
+    }
+    if (query.isNotBlank()) Row(
+      Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      when {
+        failed -> Text(stringResource(R.string.viewer_failed))
+        loading -> {
+          if (page > 0) Text(stringResource(R.string.viewer_page, page, reader.count), style = MaterialTheme.typography.labelMedium)
+          LinearProgressIndicator(Modifier.weight(1f).padding(horizontal = 8.dp))
+        }
+        scanned -> {
+          Text(stringResource(R.string.ocr_none), Modifier.weight(1f))
+          TextButton(onClick = recognize) { Text(stringResource(R.string.pdf_searchable)) }
+        }
+        match == null -> Text(stringResource(R.string.no_search_results, input), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        else -> Text(
+          buildAnnotatedString {
+            append(match.excerpt)
+            addStyle(SpanStyle(color = colors.onPrimary, background = colors.primary, fontWeight = FontWeight.Bold), match.from, match.to)
+          }, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium,
+        )
+      }
+    }
+  }
+}
