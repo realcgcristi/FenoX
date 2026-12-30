@@ -150,8 +150,8 @@ internal fun GlassHome(
           val device = @Composable {
             if (hasAccess) {
               val analysis = links.analysis
-              Group(R.string.glass_device, action = if (analysis == null) null else @Composable {
-                TextButton(onClick = analysis.open, modifier = Modifier.crystal()) {
+              Group(R.string.glass_device, action = {
+                if (analysis != null) TextButton(onClick = analysis.open, modifier = Modifier.crystal()) {
                   Icon(analysis.icon, null, Modifier.size(18.dp))
                   Spacer(Modifier.width(6.dp))
                   Text(analysis.title, textAlign = TextAlign.End)
