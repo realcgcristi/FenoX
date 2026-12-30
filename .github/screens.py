@@ -339,14 +339,14 @@ if flow == "upgrade":
 tap("Settings")
 find("Appearance")
 screen("settings")
-adb("shell", "input", "swipe", "370", "1320", "370", "380", "500")
-time.sleep(1)
+for _ in range(2):
+    swipe(370, 1320, 370, 380, 500)
 tap("Check for updates")
 find("Close")
 screen("updates")
 back()
-adb("shell", "input", "swipe", "375", "460", "375", "1400", "450")
-time.sleep(1)
+for _ in range(2):
+    swipe(375, 460, 375, 1400, 450)
 tap("Liquid Glass")
 find("Reduce transparency")
 tap("Reduce transparency")
