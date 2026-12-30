@@ -9,4 +9,5 @@
     <string name="queue_title">File d’attente de lecture</string>
     <string name="queue_remove">Retirer de la file d’attente</string>
     <string name="review_leave">Abandonner vos choix?</string>
+    <string name="remote_smb_share">Entrez le nom du dossier partagé après l’adresse du serveur.</string>
 </resources>

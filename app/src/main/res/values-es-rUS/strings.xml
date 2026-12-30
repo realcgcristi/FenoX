@@ -79,4 +79,8 @@
     <string name="updates_empty">Aún no se publicaron versiones estables.</string>
     <string name="video_caption_error">No se pudieron abrir los subtítulos. Elige un archivo SRT, VTT, ASS o SSA de hasta 2 MB.</string>
     <string name="viewer_failed">No se pudo mostrar la vista previa de este archivo</string>
+    <string name="archive_wrong">Contraseña incorrecta. Inténtalo de nuevo.</string>
+    <string name="remote_host_key">Verifica la huella de la clave del servidor</string>
+    <string name="remote_changed">La clave del servidor cambió. Se bloqueó la conexión.</string>
+    <string name="remote_smb_share">Ingresa el nombre del recurso compartido después de la dirección del servidor.</string>
 </resources>

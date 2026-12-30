@@ -237,4 +237,11 @@
     <string name="video_caption_error">Não foi possível abrir as legendas. Escolha um ficheiro SRT, VTT, ASS ou SSA até 2 MB.</string>
     <string name="viewer_fit">Ajustar ao ecrã</string>
     <string name="viewer_failed">Não foi possível pré-visualizar este ficheiro</string>
+    <string name="archive_protect">Proteger com palavra-passe</string>
+    <string name="archive_aes">O AES-256 protege o conteúdo dos ficheiros. Os nomes continuam visíveis.</string>
+    <string name="archive_confirm">Confirmar a palavra-passe</string>
+    <string name="archive_mismatch">As palavras-passe não coincidem</string>
+    <string name="archive_wrong">Palavra-passe incorreta. Tente novamente.</string>
+    <string name="remote_changed">A chave do servidor foi alterada. A ligação foi bloqueada.</string>
+    <string name="remote_smb_share">Introduza o nome da partilha após o endereço do servidor.</string>
 </resources>
