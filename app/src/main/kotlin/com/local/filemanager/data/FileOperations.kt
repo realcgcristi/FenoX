@@ -177,6 +177,7 @@ object FileOperations {
 
   private const val BUFFER_SIZE = 64 * 1024
   private class Stopped : IOException()
+  private class Changed : IOException()
 
   /** A name is valid when it is non-blank, not "." / "..", has no separators and fits in 255 UTF-8 bytes. */
   fun isValidName(name: String): Boolean {
@@ -271,13 +272,15 @@ object FileOperations {
         }
         completedSources += raw
         completedDestinations += target.absolutePath
+      } catch (_: Changed) {
+        failed += PasteFailure(raw, PasteIssue.Changed)
       } catch (_: Stopped) {
         stopped = true
         break
       } catch (_: SecurityException) {
         failed += PasteFailure(raw, PasteIssue.PermissionDenied)
       } catch (_: Exception) {
-        failed += PasteFailure(raw, PasteIssue.Failed)
+        failed += PasteFailure(raw, if (unchangedSource(raw)) PasteIssue.Failed else PasteIssue.Changed)
       }
     }
 
@@ -311,7 +314,7 @@ object FileOperations {
     unchangedSource: (String) -> Boolean,
   ): Boolean {
     if (cancelled()) throw Stopped()
-    if (!unchangedSource(source.path)) throw IOException()
+    if (!unchangedSource(source.path)) throw Changed()
     if (target.exists()) throw IOException()
     if (cut && source.renameTo(target)) return true
     // a partial recursive delete would leave neither folder safe to roll back
@@ -325,7 +328,7 @@ object FileOperations {
       copyEntry(source, temporary, created, cancelled, transferred, sync = cut)
       if (cancelled()) throw Stopped()
       if (!unchangedSource(source.path) || source.lastModified() != modified || (source.isFile && temporary.length() != source.length())) {
-        throw IOException()
+        throw Changed()
       }
       if (target.exists() || !temporary.renameTo(target)) throw IOException()
     } catch (error: Exception) {
@@ -334,7 +337,9 @@ object FileOperations {
     } finally {
       partial = null
     }
-    return !cut || !source.exists() || (unchangedSource(source.path) && source.delete())
+    if (!cut || !source.exists()) return true
+    if (!unchangedSource(source.path)) throw Changed()
+    return source.delete()
   }
 
   private fun copyEntry(
