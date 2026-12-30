@@ -1,0 +1,14 @@
+<resources>
+    <string name="archive_browse">Просмотреть архив</string>
+    <string name="archive_destination">Выбрать другую папку</string>
+    <string name="archive_clear">Сбросить</string>
+    <string name="archive_none">Снять выделение</string>
+    <string name="archive_selected">Извлечь выбранное</string>
+    <string name="archive_folder">Извлечь эту папку</string>
+    <string name="archive_all">Извлечь всё</string>
+    <string name="archive_working">Извлечение…</string>
+    <string name="archive_space">Освободите место или выберите меньше файлов и повторите попытку.</string>
+    <string name="archive_unreadable">Не удалось открыть архив. Возможно, он повреждён, зашифрован или имеет неподдерживаемый формат.</string>
+    <string name="archive_failed">Не удалось извлечь файлы. Проверьте архив и права доступа к папке, затем повторите попытку.</string>
+    <string name="archive_conflict">Это имя уже занято. Проверьте новое место назначения и повторите извлечение.</string>
+</resources>

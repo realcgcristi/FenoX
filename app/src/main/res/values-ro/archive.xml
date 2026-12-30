@@ -1,0 +1,14 @@
+<resources>
+    <string name="archive_browse">Răsfoiește arhiva</string>
+    <string name="archive_destination">Schimbă destinația</string>
+    <string name="archive_clear">Deselectează</string>
+    <string name="archive_none">Deselectează tot</string>
+    <string name="archive_selected">Extrage selecția</string>
+    <string name="archive_folder">Extrage acest dosar</string>
+    <string name="archive_all">Extrage tot</string>
+    <string name="archive_working">Se extrage…</string>
+    <string name="archive_space">Eliberează spațiu sau selectează mai puține fișiere și încearcă din nou.</string>
+    <string name="archive_unreadable">Nu se poate deschide arhiva. Poate fi deteriorată, criptată sau într-un format neacceptat.</string>
+    <string name="archive_failed">Fișierele nu au putut fi extrase. Verifică arhiva și accesul la dosar, apoi încearcă din nou.</string>
+    <string name="archive_conflict">Numele tocmai a fost folosit. Verifică noua destinație înainte de a extrage din nou.</string>
+</resources>

@@ -161,6 +161,7 @@ import com.local.filemanager.R
 import com.local.filemanager.ui.theme.popup
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.data.Archives
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.CompressOutcome
 import com.local.filemanager.data.EntryProperties
@@ -242,6 +243,7 @@ import kotlinx.coroutines.flow.drop
 internal fun BrowserScreen(
   viewModel: BrowserViewModel,
   onDual: (String) -> Unit,
+  onArchive: (String) -> Unit,
   trail: Trail,
   previous: (() -> Unit)?,
   next: (() -> Unit)?,
@@ -392,7 +394,7 @@ internal fun BrowserScreen(
       onSortChange = viewModel::setSort,
       onReset = viewModel::reset,
       onOpenFile = { entry ->
-        scope.openFile(entry, state.entries, onEdit, onPreview, onPlayVideo, onPlayAudio, ::open)
+        scope.openFile(entry, state.entries, onEdit, onPreview, onPlayVideo, onPlayAudio, onArchive, ::open)
       },
       onEdit = {
         viewModel.clearSelection()
@@ -431,6 +433,10 @@ internal fun BrowserScreen(
       onConfirmDelete = { viewModel.confirmDelete() },
       onDismissDelete = { viewModel.dismissDeleteDialog() },
       onToggleBookmark = { toggleBookmark() },
+      onArchive = {
+        viewModel.clearSelection()
+        onArchive(it)
+      },
       onExtract = viewModel::extract,
       onCompressSelected = { viewModel.compressSelected() },
       onShowProperties = { viewModel.showProperties() },
@@ -450,8 +456,10 @@ internal fun CoroutineScope.openFile(
   onPreview: (String) -> Unit,
   onPlayVideo: (String, String) -> Unit,
   onPlayAudio: (List<AudioTrack>, Int) -> Unit,
+  onArchive: (String) -> Unit,
   open: (FileEntry) -> Unit,
 ) {
+  if (Archives.suffix(entry.name).isNotEmpty()) return onArchive(entry.path)
   when (fileKindFor(entry.name)) {
     FileKind.Video -> launch {
       if (entry.name.endsWith(".ts", true) && typescript(entry.path)) onEdit(entry.path)
@@ -717,6 +725,7 @@ internal fun BrowserContent(
   onConfirmDelete: () -> Unit = {},
   onDismissDelete: () -> Unit = {},
   onToggleBookmark: () -> Unit = {},
+  onArchive: (String) -> Unit = {},
   onExtract: () -> Unit = {},
   onCompressSelected: () -> Unit = {},
   onShowProperties: () -> Unit = {},
@@ -1056,6 +1065,7 @@ internal fun BrowserContent(
           },
           folder = state.path,
           onEdit = onEdit,
+          onArchive = onArchive,
           onExtract = onExtract,
           onCompress = onCompressSelected,
           onProperties = onShowProperties,
@@ -1435,6 +1445,7 @@ private fun SelectionActionBar(
   onLocate: (String) -> Unit,
   folder: String,
   onEdit: (String) -> Unit,
+  onArchive: (String) -> Unit,
   onExtract: () -> Unit,
   onCompress: () -> Unit,
   onProperties: () -> Unit,
@@ -1504,6 +1515,13 @@ private fun SelectionActionBar(
             )
           }
           HorizontalDivider(Modifier.padding(vertical = 6.dp))
+          if (single?.isDirectory == false && Archives.suffix(single.name).isNotEmpty()) {
+            SheetAction(
+              text = { Text(stringResource(R.string.archive_browse)) },
+              leadingIcon = { Icon(Icons.Rounded.FolderOpen, null) },
+              onClick = { run { onArchive(single.path) } },
+            )
+          }
           if (single != null && !single.isDirectory && single.name.endsWith(".zip", ignoreCase = true)) {
             SheetAction(
               text = { Text(stringResource(R.string.extract)) },

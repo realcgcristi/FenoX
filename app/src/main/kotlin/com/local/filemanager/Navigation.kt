@@ -6,6 +6,7 @@ import java.io.File
 import androidx.compose.runtime.rememberCoroutineScope
 import com.local.filemanager.data.FileSharing
 import com.local.filemanager.ui.browser.Dual
+import com.local.filemanager.ui.browser.ArchiveScreen
 import com.local.filemanager.ui.browser.openFile
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
@@ -182,6 +183,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 onNavigateHome = { goHome() },
                 onOpenPath = ::browse,
                 onDual = { backStack.add(DualFolders(it)) },
+                onArchive = { backStack.add(Archive(it)) },
                 trail = trail,
                 previous = if (backStack.getOrNull(backStack.lastIndex - 1) is Browser) ::goBack else null,
                 next = if (trail.forward.isEmpty()) null else ({
@@ -208,6 +210,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                   scope.openFile(
                     file, entries,
                     onEdit = { backStack.add(TextFile(it)) },
+                    onArchive = { backStack.add(Archive(it)) },
                     onPreview = { backStack.add(PreviewFile(it)) },
                     onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
                     onPlayAudio = ::playAudio,
@@ -219,6 +222,12 @@ fun MainNavigation(settingsStore: SettingsStore) {
                   }
                 },
               )
+            }
+            entry<Archive> { key ->
+              ArchiveScreen(key.path, ::goBack) {
+                goBack()
+                browse(it)
+              }
             }
             entry<TextFile> { key -> Editor(key.path, ::goBack) }
             entry<PreviewFile> { key -> Viewer(key.path, ::goBack) }

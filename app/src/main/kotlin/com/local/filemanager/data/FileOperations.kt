@@ -10,10 +10,9 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
+import java.util.BitSet
 import java.util.UUID
-import java.util.zip.CRC32
 import java.util.zip.ZipEntry
-import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 
 /** Whether the clipboard holds items to copy or to move. */
@@ -171,6 +170,7 @@ object FileOperations {
   @Volatile private var partial: String? = null
 
   internal fun staging(path: String): Boolean {
+    if (Archives.staging(path)) return true
     val root = partial ?: return false
     return path.equals(root, true) || path.startsWith("$root/", true)
   }
@@ -472,47 +472,10 @@ object FileOperations {
   }
 
   fun extract(archive: File, checkpoint: () -> Unit = {}): File {
-    checkpoint()
-    val directory = uniqueDestination(archive.parentFile!!, archive.nameWithoutExtension.ifBlank { "ZIP" }, true)
-    check(directory.mkdir())
-    try {
-      val root = directory.canonicalPath + File.separator
-      ZipFile(archive).use { zip ->
-        require(zip.size() <= 50_000)
-        val buffer = ByteArray(64 * 1024)
-        var remaining = directory.usableSpace - 16L * 1024 * 1024
-        for (entry in zip.entries()) {
-          checkpoint()
-          val parts = entry.name.removeSuffix("/").split('/')
-          require(parts.size <= 64 && parts.all(::isValidName))
-          val file = File(directory, entry.name)
-          require(file.canonicalPath.startsWith(root))
-          val parent = if (entry.isDirectory) file else requireNotNull(file.parentFile)
-          check(parent.isDirectory || parent.mkdirs())
-          if (entry.isDirectory) continue
-          check(file.createNewFile())
-          val crc = CRC32()
-          zip.getInputStream(entry).use { input ->
-            file.outputStream().use { output ->
-              while (true) {
-                checkpoint()
-                val count = input.read(buffer)
-                if (count < 0) break
-                remaining -= count
-                check(remaining >= 0)
-                output.write(buffer, 0, count)
-                crc.update(buffer, 0, count)
-              }
-            }
-          }
-          check(crc.value == entry.crc)
-        }
-      }
-      return directory
-    } catch (failure: Exception) {
-      directory.deleteRecursively()
-      throw failure
-    }
+    val book = Archives.read(archive, checkpoint)
+    val target = book.destination(requireNotNull(archive.parentFile))
+    Archives.extract(book, BitSet(), target, checkpoint)
+    return target
   }
 
   private fun addToZip(zip: ZipOutputStream, file: File, entryName: String, checkpoint: () -> Unit) {

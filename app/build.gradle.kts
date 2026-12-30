@@ -48,6 +48,8 @@ kotlin {
 dependencies {
   coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
   implementation("commons-net:commons-net:3.13.0")
+  implementation("org.apache.commons:commons-compress:1.28.0")
+  implementation("org.tukaani:xz:1.13")
   implementation("com.squareup.okhttp3:okhttp:5.3.2")
   implementation("dev.snipme:highlights:1.1.0")
   implementation("io.github.kyant0:backdrop:2.0.1")

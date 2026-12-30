@@ -1,0 +1,14 @@
+<resources>
+    <string name="archive_browse">Browse archive</string>
+    <string name="archive_destination">Change destination</string>
+    <string name="archive_clear">Clear</string>
+    <string name="archive_none">Deselect all</string>
+    <string name="archive_selected">Extract selected</string>
+    <string name="archive_folder">Extract this folder</string>
+    <string name="archive_all">Extract all</string>
+    <string name="archive_working">Extracting…</string>
+    <string name="archive_space">Free up space or select fewer files and try again.</string>
+    <string name="archive_unreadable">Can’t open this archive. It may be damaged, encrypted or unsupported.</string>
+    <string name="archive_failed">Couldn’t extract these files. Check the archive and folder access, then try again.</string>
+    <string name="archive_conflict">That name was just taken. Check the new destination before extracting again.</string>
+</resources>
