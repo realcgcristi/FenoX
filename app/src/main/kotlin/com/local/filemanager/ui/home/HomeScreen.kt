@@ -354,7 +354,7 @@ internal fun HomeContent(
             val width = maxWidth.value / LocalDensity.current.fontScale
             val columns = when {
               width >= 660 -> 6
-              width >= 306 -> 3
+              width >= 306 && items.size != 4 -> 3
               width >= 196 -> 2
               else -> 1
             }

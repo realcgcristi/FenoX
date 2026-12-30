@@ -35,6 +35,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -154,7 +156,10 @@ internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier) {
   }
   if (!editing) return
   val layout = shortcuts.layout
-  ModalBottomSheet(onDismissRequest = { editing = false }) {
+  ModalBottomSheet(
+    onDismissRequest = { editing = false },
+    sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
+  ) {
     Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
       Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
       IconButton(onClick = { shortcuts.save(HomeLayout()) }, enabled = layout != HomeLayout(), modifier = Modifier.crystal()) {
