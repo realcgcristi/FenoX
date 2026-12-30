@@ -147,6 +147,7 @@ fun AnalysisScreen(
   folderId: String? = null,
   onReview: ((List<FileEntry>) -> Unit)? = null,
   onMatch: ((String, Int, Boolean) -> Unit)? = null,
+  request: String? = null,
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val resources = LocalResources.current
@@ -187,7 +188,7 @@ fun AnalysisScreen(
     } else if (current == StoragePage.Treemap) {
       Treemap(state, viewModel, snackbar, ::back, onBrowse, onOpen, modifier)
     } else {
-      Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier, onMatch, suggestions, folderId)
+      Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier, onMatch, suggestions, folderId, request)
     }
   }
 }

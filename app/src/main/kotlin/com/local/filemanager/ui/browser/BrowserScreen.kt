@@ -209,6 +209,7 @@ import com.local.filemanager.playback.fileEntryToTrack
 import com.local.filemanager.transfer.Progress
 import com.local.filemanager.transfer.Transfer
 import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.ui.analysis.SearchAll
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.BookmarkGlyph
 import com.local.filemanager.ui.icons.ChevronRightGlyph
@@ -1406,13 +1407,16 @@ internal fun BrowserContent(
           }
         }
         if (state.filtering) {
-          Text(
-            if (state.searching) stringResource(R.string.search_scanning)
-            else pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
-            Modifier.padding(start = 16.dp, top = 4.dp, bottom = 4.dp),
-            style = MaterialTheme.typography.labelLarge,
-            color = FmTextSecondary,
-          )
+          Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+              if (state.searching) stringResource(R.string.search_scanning)
+              else pluralStringResource(R.plurals.items_count, state.entries.size, state.entries.size),
+              Modifier.weight(1f).padding(vertical = 4.dp),
+              style = MaterialTheme.typography.labelLarge,
+              color = FmTextSecondary,
+            )
+            SearchAll(state.query, state.filters)
+          }
         }
         if (state.skipped) {
           Row(

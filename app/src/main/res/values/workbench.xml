@@ -4,4 +4,5 @@
     <string name="transfer_copy_to">Copy to…</string>
     <string name="transfer_move_to">Move to…</string>
     <string name="destination_recent">Recent destinations</string>
+    <string name="search_everywhere">Search all storage</string>
 </resources>

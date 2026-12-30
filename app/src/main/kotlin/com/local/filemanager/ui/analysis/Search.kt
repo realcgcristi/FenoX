@@ -35,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -151,8 +152,19 @@ internal fun filters(json: String): Query? = runCatching {
   )
 }.getOrNull()
 
+internal val LocalSearch = staticCompositionLocalOf<((String) -> Unit)?> { null }
+
 @Composable
-internal fun SearchField(value: String, update: (String) -> Unit) {
+internal fun SearchAll(text: String, filters: Filters) {
+  val open = LocalSearch.current ?: return
+  TextButton(modifier = Modifier.crystal(), onClick = {
+    val query = Query(text, filters.type, filters.modified, Size.Any, contents = false, pattern = false)
+    open(query.json().toString())
+  }) { Text(stringResource(R.string.search_everywhere)) }
+}
+
+@Composable
+internal fun SearchField(value: String, autofocus: Boolean, update: (String) -> Unit) {
   val focus = remember { FocusRequester() }
   val manager = LocalFocusManager.current
   val title = stringResource(R.string.storage_search)
@@ -179,7 +191,7 @@ internal fun SearchField(value: String, update: (String) -> Unit) {
       Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
     }
   }
-  LaunchedEffect(focus) { focus.requestFocus() }
+  if (autofocus) LaunchedEffect(focus) { focus.requestFocus() }
 }
 
 @Composable

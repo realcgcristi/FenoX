@@ -244,6 +244,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     ) {
       CompositionLocalProvider(
         com.local.filemanager.ui.analysis.LocalSmart provides { id -> backStack.add(Analysis(StoragePage.Search.name, id)) },
+        com.local.filemanager.ui.analysis.LocalSearch provides { backStack.add(Analysis(StoragePage.Search.name, query = it)) },
         LocalReveal provides ::reveal,
         LocalOpened provides recent, LocalTabs provides tabs, LocalHex provides { backStack.add(HexFile(it)) },
         LocalTags provides { panel { close -> Collections(settingsStore, ::browse, ::open, close) } },
@@ -364,6 +365,7 @@ private fun Destinations(settingsStore: SettingsStore) {
                 onOpen = ::open,
                 page = StoragePage.valueOf(key.page),
                 folderId = key.folder,
+                request = key.query,
                 onBack = { goBack() },
               )
             }

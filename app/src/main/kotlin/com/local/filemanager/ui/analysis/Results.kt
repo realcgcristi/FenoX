@@ -260,6 +260,7 @@ internal fun Results(
   onMatch: ((String, Int, Boolean) -> Unit)?,
   suggestions: List<Suggestion>?,
   folderId: String?,
+  request: String?,
 ) {
   val context = LocalContext.current
   val compact by SettingsStore.get(context).compact.collectAsStateWithLifecycle()
@@ -271,9 +272,9 @@ internal fun Results(
   var id by rememberSaveable { mutableStateOf(folderId) }
   val folders by SettingsStore.get(context).folders.collectAsStateWithLifecycle()
   val folder = folders.find { it.id == id }
-  val initial = remember(folder) { folder?.let { filters(it.query) } }
-  var editing by rememberSaveable { mutableStateOf(initial == null) }
-  val fields = search && (editing || initial == null)
+  val initial = remember(folder, request) { (folder?.query ?: request)?.let(::filters) }
+  var editing by rememberSaveable { mutableStateOf(false) }
+  val fields = search && (editing || folder == null || initial == null)
   var text by rememberSaveable { mutableStateOf(initial?.text.orEmpty()) }
   var type by rememberSaveable { mutableStateOf(initial?.type ?: SearchType.Any) }
   var date by rememberSaveable { mutableStateOf(initial?.modified ?: Modified.Anytime) }
@@ -347,7 +348,7 @@ internal fun Results(
           }
         },
         title = {
-          if (fields && !picking) SearchField(text) {
+          if (fields && !picking) SearchField(text, request == null) {
             text = it
             list.requestScrollToItem(0)
           } else Column {
