@@ -120,11 +120,11 @@ class FileRepository(private val context: Context) {
   suspend fun listDirectory(dirPath: String, hidden: Boolean = false): List<FileEntry> {
     val job = currentCoroutineContext()
     val dir = File(dirPath)
-    if (!dir.exists() || !dir.isDirectory) throw FileNotFoundException()
+    if (FileOperations.staging(dirPath) || !dir.exists() || !dir.isDirectory) throw FileNotFoundException()
     val children = dir.listFiles() ?: throw SecurityException()
     return children
       .asSequence()
-      .filter { (hidden || !it.name.startsWith(".")) && (dir != root || !Trash.reserved(it.path)) }
+      .filter { (hidden || !it.name.startsWith(".")) && !FileOperations.staging(it.path) && (dir != root || !Trash.reserved(it.path)) }
       .map { file ->
         job.ensureActive()
         val isDir = file.isDirectory
@@ -149,7 +149,7 @@ class FileRepository(private val context: Context) {
     val needle = query.trim()
     val job = currentCoroutineContext()
     val folder = File(dirPath)
-    require(folder.canonicalFile.startsWith(root.canonicalFile))
+    require(!FileOperations.staging(dirPath) && folder.canonicalFile.startsWith(root.canonicalFile))
     val pending = ArrayDeque<File>()
     val seen = HashSet<Pair<Long, Long>>()
     val found = ArrayList<FileEntry>()
@@ -184,7 +184,7 @@ class FileRepository(private val context: Context) {
         if (++examined > 50_000) return SearchResult(found, truncated = true, skipped = skipped)
         if (!hidden && name.startsWith('.')) continue
         val child = File(dir, name)
-        if (dir == root && Trash.reserved(child.path)) continue
+        if (FileOperations.staging(child.path) || (dir == root && Trash.reserved(child.path))) continue
         val stat = try {
           Os.lstat(child.path)
         } catch (_: ErrnoException) {

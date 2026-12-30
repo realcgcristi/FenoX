@@ -41,6 +41,7 @@ import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.Cover
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.ThumbnailLoader
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -72,7 +73,7 @@ fun rememberFolder(entry: FileEntry, hidden: Boolean, revision: Int): FolderPrev
       var count = 0
       for (name in names) {
         ensureActive()
-        if (!hidden && name.startsWith('.')) continue
+        if (name.startsWith('.') && (!hidden || FileOperations.staging(File(entry.path, name).path))) continue
         count++
         if (files.size == 3 || cover(name) == null) continue
         val path = File(entry.path, name).path

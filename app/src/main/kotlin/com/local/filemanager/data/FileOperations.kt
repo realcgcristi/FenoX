@@ -168,6 +168,13 @@ sealed interface RenameResult {
 
 /** Pure java.io file helpers behind the browser's copy / cut / paste / rename actions. */
 object FileOperations {
+  @Volatile private var partial: String? = null
+
+  internal fun staging(path: String): Boolean {
+    val root = partial ?: return false
+    return path.equals(root, true) || path.startsWith("$root/", true)
+  }
+
   private const val BUFFER_SIZE = 64 * 1024
   private class Stopped : IOException()
 
@@ -305,16 +312,20 @@ object FileOperations {
 
     val modified = source.lastModified()
     val temporary = File(target.parentFile, ".fenox-${UUID.randomUUID()}.part")
-    copyEntry(source, temporary, cancelled, transferred, sync = cut)
+    val created = ArrayList<File>()
+    partial = temporary.path
     try {
+      copyEntry(source, temporary, created, cancelled, transferred, sync = cut)
       if (cancelled()) throw Stopped()
       if (source.lastModified() != modified || (source.isFile && temporary.length() != source.length())) {
         throw IOException()
       }
       if (target.exists() || !temporary.renameTo(target)) throw IOException()
     } catch (error: Exception) {
-      temporary.deleteRecursively()
+      for (file in created.asReversed()) runCatching { file.delete() }
       throw error
+    } finally {
+      partial = null
     }
     return !cut || source.delete() || !source.exists()
   }
@@ -322,6 +333,7 @@ object FileOperations {
   private fun copyEntry(
     source: File,
     destination: File,
+    created: MutableList<File>,
     cancelled: () -> Boolean,
     transferred: (File, Long, Long) -> Unit,
     sync: Boolean = false,
@@ -329,36 +341,32 @@ object FileOperations {
     if (cancelled()) throw Stopped()
     if (!source.exists()) throw IOException("Source does not exist")
     val folder = source.isDirectory
-    val created = if (folder) destination.mkdir() else destination.createNewFile()
-    if (!created) throw IOException("Destination already exists")
-    try {
-      if (folder) {
-        val children = source.listFiles() ?: throw IOException("Could not read ${source.name}")
-        for (child in children) copyEntry(child, File(destination, child.name), cancelled, transferred)
-      } else {
-        FileInputStream(source).use { input ->
-          FileOutputStream(destination).use { output ->
-            val buffer = ByteArray(BUFFER_SIZE)
-            val total = source.length()
-            var copied = 0L
-            while (true) {
-              if (cancelled()) throw Stopped()
-              val count = input.read(buffer)
-              if (count < 0) break
-              output.write(buffer, 0, count)
-              copied += count
-              transferred(source, copied, total)
-            }
-            if (copied != total) throw IOException()
-            if (sync) output.fd.sync()
+    val made = if (folder) destination.mkdir() else destination.createNewFile()
+    if (!made) throw IOException("Destination already exists")
+    created.add(destination)
+    if (folder) {
+      val children = source.listFiles() ?: throw IOException("Could not read ${source.name}")
+      for (child in children) copyEntry(child, File(destination, child.name), created, cancelled, transferred)
+    } else {
+      FileInputStream(source).use { input ->
+        FileOutputStream(destination).use { output ->
+          val buffer = ByteArray(BUFFER_SIZE)
+          val total = source.length()
+          var copied = 0L
+          while (true) {
+            if (cancelled()) throw Stopped()
+            val count = input.read(buffer)
+            if (count < 0) break
+            output.write(buffer, 0, count)
+            copied += count
+            transferred(source, copied, total)
           }
+          if (copied != total) throw IOException()
+          if (sync) output.fd.sync()
         }
       }
-      destination.setLastModified(source.lastModified())
-    } catch (error: Exception) {
-      runCatching { destination.deleteRecursively() }
-      throw error
     }
+    destination.setLastModified(source.lastModified())
   }
 
   /**

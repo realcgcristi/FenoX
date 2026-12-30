@@ -187,7 +187,7 @@ class BrowserViewModel(
   private val hidden = settings.hidden
   private val rootPath: String = repository.root.absolutePath
   private val currentPath = startPath?.let { File(it).normalize() }
-    ?.takeIf { it.startsWith(repository.root) && !Trash.reserved(it.path) }?.absolutePath ?: rootPath
+    ?.takeIf { it.startsWith(repository.root) && !Trash.reserved(it.path) && !FileOperations.staging(it.path) }?.absolutePath ?: rootPath
 
   private val defaultSort = if (currentPath == File(rootPath, Environment.DIRECTORY_DOWNLOADS).path) {
     SortOption.DateNewest
