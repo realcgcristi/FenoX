@@ -27,7 +27,7 @@ import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.FolderZip
-import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Lan
@@ -104,7 +104,7 @@ fun AppsIcon(modifier: Modifier = Modifier) =
 
 @Composable
 fun NewFilesIcon(modifier: Modifier = Modifier) =
-  Icon(Icons.Rounded.History, null, modifier.size(32.dp))
+  Icon(Icons.Rounded.NewReleases, null, modifier.size(32.dp))
 
 @Composable
 fun CloudIcon(modifier: Modifier = Modifier) =
