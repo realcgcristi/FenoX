@@ -341,7 +341,7 @@ internal fun SettingsPage(
   val glass = LocalGlass.current
   val backdrop = rememberGlass()
   Scaffold(
-    modifier = modifier.nestedScroll(behavior.nestedScrollConnection).ground(),
+    modifier = (if (glass) modifier else modifier.nestedScroll(behavior.nestedScrollConnection)).ground(),
     containerColor = MaterialTheme.colorScheme.background.panel(),
     topBar = {
       if (glass) {
