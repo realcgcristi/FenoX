@@ -993,63 +993,70 @@ internal fun BrowserContent(
             TextButton(modifier = Modifier.crystal(), onClick = { onCreate(true) }, enabled = !state.busy) { Text(stringResource(R.string.new_folder)) }
           }
         }
-        else -> LazyVerticalGrid(
-          state = list,
-          columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
-          modifier = Modifier.fillMaxSize().source(backdrop).then(if (glass) {
-            if (overlay) Modifier.ground() else Modifier
-          } else Modifier.background(FmCardBg)),
-          verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 0.dp),
-          horizontalArrangement = Arrangement.spacedBy(if (glass && grid) 8.dp else 0.dp),
-          contentPadding = PaddingValues(
-            start = if (grid || glass) 12.dp else 0.dp,
-            end = if (grid || glass) 12.dp else 0.dp,
-            top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else 10.dp,
-            bottom = if (overlay) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
-          ),
-        ) {
-          if (!state.isRoot && !searchActive && !selectionMode && !clipboard.isActive) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-              Text(
-                stringResource(R.string.selection_hint),
-                Modifier.padding(start = if (grid || glass) 8.dp else 20.dp, end = 12.dp, bottom = 8.dp),
-                color = FmTextSecondary,
-                style = MaterialTheme.typography.bodySmall,
+        else -> Box(Modifier.fillMaxSize()) {
+          val hint = !state.isRoot && !searchActive && !selectionMode && !clipboard.isActive
+          LazyVerticalGrid(
+            state = list,
+            columns = if (grid) GridCells.Adaptive(104.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)) else GridCells.Fixed(1),
+            modifier = Modifier.fillMaxSize().source(backdrop).then(if (glass) {
+              if (overlay) Modifier.ground() else Modifier
+            } else Modifier.background(FmCardBg)),
+            verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 0.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (glass && grid) 8.dp else 0.dp),
+            contentPadding = PaddingValues(
+              start = if (grid || glass) 12.dp else 0.dp,
+              end = if (grid || glass) 12.dp else 0.dp,
+              top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else 10.dp,
+              bottom = if (overlay) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
+            ),
+          ) {
+            if (hint) {
+              item(span = { GridItemSpan(maxLineSpan) }) {
+                Text(
+                  stringResource(R.string.selection_hint),
+                  Modifier.padding(start = if (grid || glass) 8.dp else 20.dp, end = 12.dp, bottom = 8.dp),
+                  color = FmTextSecondary,
+                  style = MaterialTheme.typography.bodySmall,
+                )
+              }
+            }
+            items(state.entries, key = { it.path }) { entry ->
+              val ancestor = if (selectionMode) state.included(entry.path) else null
+              FileRow(
+                enabled = !state.busy && !state.searching,
+                included = ancestor?.let { stringResource(R.string.included_in, File(it).name) },
+                entry = entry,
+                grid = grid,
+                parent = if (deep) {
+                  val relative = entry.path.removePrefix(state.path + "/").substringBeforeLast('/', "")
+                  relative.ifEmpty { if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName }
+                } else null,
+                sizes = sizes,
+                hidden = hidden,
+                revision = state.revision,
+                selectionMode = selectionMode,
+                selected = ancestor != null || entry.path in state.selectedPaths,
+                onClick = {
+                  if (!state.busy) {
+                    when {
+                      selectionMode -> onToggleEntry(entry.path)
+                      entry.isDirectory -> onOpenPath(entry.path)
+                      else -> onOpenFile(entry)
+                    }
+                  }
+                },
+                onLongClick = {
+                  if (!state.busy) {
+                    if (selectionMode) onToggleEntry(entry.path) else onSelectEntry(entry.path)
+                  }
+                },
               )
             }
           }
-          items(state.entries, key = { it.path }) { entry ->
-            val ancestor = if (selectionMode) state.included(entry.path) else null
-            FileRow(
-              enabled = !state.busy && !state.searching,
-              included = ancestor?.let { stringResource(R.string.included_in, File(it).name) },
-              entry = entry,
-              grid = grid,
-              parent = if (deep) {
-                val relative = entry.path.removePrefix(state.path + "/").substringBeforeLast('/', "")
-                relative.ifEmpty { if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName }
-              } else null,
-              sizes = sizes,
-              hidden = hidden,
-              revision = state.revision,
-              selectionMode = selectionMode,
-              selected = ancestor != null || entry.path in state.selectedPaths,
-              onClick = {
-                if (!state.busy) {
-                  when {
-                    selectionMode -> onToggleEntry(entry.path)
-                    entry.isDirectory -> onOpenPath(entry.path)
-                    else -> onOpenFile(entry)
-                  }
-                }
-              },
-              onLongClick = {
-                if (!state.busy) {
-                  if (selectionMode) onToggleEntry(entry.path) else onSelectEntry(entry.path)
-                }
-              },
-            )
-          }
+          FastScroll(
+            list, state.entries, state.sort, if (hint) 1 else 0,
+            Modifier.align(Alignment.TopEnd).then(if (overlay) Modifier.padding(innerPadding) else Modifier),
+          )
         }
       }
     }

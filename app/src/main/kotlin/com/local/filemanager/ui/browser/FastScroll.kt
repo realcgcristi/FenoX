@@ -1,0 +1,144 @@
+package com.local.filemanager.ui.browser
+
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.panel
+import java.text.SimpleDateFormat
+import java.util.Date
+import kotlin.math.roundToInt
+
+@Composable
+internal fun FastScroll(
+  list: LazyGridState,
+  entries: List<FileEntry>,
+  sort: SortOption,
+  headers: Int,
+  modifier: Modifier,
+) {
+  if (entries.size < 24 || (!list.canScrollBackward && !list.canScrollForward)) return
+  val locale = LocalResources.current.configuration.locales[0]
+  val dates = remember(locale) { SimpleDateFormat("MMM yyyy", locale) }
+  val label = stringResource(R.string.fast_scroll)
+  val folder = stringResource(R.string.properties_type_folder)
+  val feedback = LocalHapticFeedback.current
+  val height = with(LocalDensity.current) { 56.dp.toPx() }
+  var travel by remember { mutableFloatStateOf(1f) }
+  var drag by remember(entries, sort) { mutableStateOf<Float?>(null) }
+  var marker by remember { mutableStateOf("") }
+  val width by animateDpAsState(if (drag != null) 10.dp else 5.dp)
+  val fraction by remember(list, headers, entries.size) {
+    derivedStateOf {
+      val visible = list.layoutInfo.visibleItemsInfo.size
+      val length = (entries.size + headers - visible).coerceAtLeast(1)
+      if (!list.canScrollForward) 1f else (list.firstVisibleItemIndex.toFloat() / length).coerceIn(0f, 1f)
+    }
+  }
+
+  fun seek(position: Float) {
+    val index = (position * entries.lastIndex).roundToInt()
+    val item = entries[index]
+    val next = when (sort) {
+      SortOption.DateNewest, SortOption.DateOldest -> dates.format(Date(item.lastModified))
+      SortOption.SizeLargest, SortOption.SizeSmallest -> if (item.isDirectory) folder else formatSize(item.sizeBytes)
+      else -> {
+        val first = item.name.trimStart('.', ' ').firstOrNull()
+        if (first != null && first.isLetter()) first.toString().uppercase(locale) else "#"
+      }
+    }
+    if (marker != next) {
+      feedback.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+      marker = next
+    }
+    list.requestScrollToItem(if (index == 0) 0 else index + headers)
+  }
+
+  Box(modifier.fillMaxHeight().padding(vertical = 4.dp).onSizeChanged {
+    travel = (it.height - height).coerceAtLeast(1f)
+  }, contentAlignment = Alignment.TopEnd) {
+    Row(
+      Modifier.offset { IntOffset(0, ((drag ?: fraction) * travel).roundToInt()) },
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      if (drag != null) {
+        Surface(
+          modifier = Modifier.crystal(RoundedCornerShape(18.dp), selected = true),
+          color = MaterialTheme.colorScheme.inverseSurface.panel(),
+          contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+          shape = RoundedCornerShape(18.dp),
+        ) {
+          Text(marker, Modifier.padding(horizontal = 16.dp, vertical = 10.dp), style = MaterialTheme.typography.titleLarge)
+        }
+      }
+      Box(
+        Modifier.size(48.dp, 56.dp)
+          .semantics {
+            contentDescription = label
+            progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f)
+            setProgress { seek(it.coerceIn(0f, 1f)); true }
+          }
+          .pointerInput(list, entries, headers, sort) {
+            detectVerticalDragGestures(
+              onDragStart = {
+                marker = ""
+                drag = fraction
+                seek(fraction)
+              },
+              onVerticalDrag = { change, delta ->
+                change.consume()
+                val position = ((drag ?: fraction) + delta / travel).coerceIn(0f, 1f)
+                drag = position
+                seek(position)
+              },
+              onDragEnd = { drag = null },
+              onDragCancel = { drag = null },
+            )
+          }.padding(end = 4.dp),
+        contentAlignment = Alignment.CenterEnd,
+      ) {
+        Box(Modifier.size(width, 44.dp).background(
+          MaterialTheme.colorScheme.onSurface.copy(alpha = if (drag != null) 1f else 0.53f), CircleShape,
+        ))
+      }
+    }
+  }
+}
