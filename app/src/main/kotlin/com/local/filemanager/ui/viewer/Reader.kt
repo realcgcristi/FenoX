@@ -80,7 +80,7 @@ internal class Reader(
   private val pdf: PdfRenderer,
   private val prefs: SharedPreferences,
   private val key: String,
-  start: Int,
+  val start: Int,
   val ratio: Float,
   val offset: Float,
 ) {
@@ -168,10 +168,8 @@ internal class Reader(
 internal fun Continuous(reader: Reader) {
   val list = reader.list
   LaunchedEffect(reader) {
-    if (reader.offset > 0f) {
-      val width = snapshotFlow { reader.viewport.width }.first { it > 0 }
-      list.requestScrollToItem(list.firstVisibleItemIndex, (reader.offset * width / reader.ratio).roundToInt())
-    }
+    val width = snapshotFlow { reader.viewport.width }.first { it > 0 }
+    list.scrollToItem(reader.start, (reader.offset * width / reader.ratio).roundToInt())
     snapshotFlow { if (!list.isScrollInProgress) reader.position() else null }.collectLatest {
       delay(250)
       reader.save(it)
@@ -179,10 +177,8 @@ internal fun Continuous(reader: Reader) {
   }
   DisposableEffect(reader) { onDispose { reader.save(reader.position()) } }
 
-  LazyColumn(
-    state = list,
-    verticalArrangement = Arrangement.spacedBy(10.dp),
-    modifier = Modifier.fillMaxSize().padding(10.dp).clipToBounds()
+  Box(
+    Modifier.fillMaxSize().padding(10.dp).clipToBounds()
       .onSizeChanged { size ->
         val old = reader.viewport
         reader.viewport = size
@@ -208,7 +204,11 @@ internal fun Continuous(reader: Reader) {
       }
       .draggable(rememberDraggableState(reader::pan), Orientation.Horizontal, enabled = reader.scale > 1f),
   ) {
-    items(reader.count) { index -> Leaf(reader, index) }
+    if (reader.viewport.width > 0) LazyColumn(
+      state = list, modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+      items(reader.count) { index -> Leaf(reader, index) }
+    }
   }
 }
 
