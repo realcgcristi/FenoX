@@ -2,6 +2,7 @@ package com.local.filemanager.ui.viewer
 
 import android.os.Environment
 import android.widget.Toast
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.local.filemanager.MainActivity
 import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileRepository
@@ -133,6 +135,10 @@ private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, c
   }
   val busy = work != null
   val result = report
+  if (result != null && result.failed.isEmpty() && result.left.isEmpty() &&
+    (LocalActivity.current as? MainActivity)?.shortcut?.value != null) {
+    SideEffect(close)
+  }
   val pager = key(entries) { rememberPagerState { entries.size } }
   fun step(delta: Int) {
     val next = pager.currentPage + delta
