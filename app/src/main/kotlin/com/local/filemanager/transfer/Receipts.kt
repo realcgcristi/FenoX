@@ -100,7 +100,7 @@ internal class Receipts private constructor(context: Context) {
     }
     val mount = stamp(root.path, true)
     if (boot != null && mount != null) {
-      db.execSQL("INSERT OR REPLACE INTO mounts VALUES (?,?,?)", arrayOf(id, boot, mount))
+      db.execSQL("INSERT OR REPLACE INTO mounts VALUES (?,?,?)", arrayOf<Any>(id, boot, mount))
     }
   }
 
