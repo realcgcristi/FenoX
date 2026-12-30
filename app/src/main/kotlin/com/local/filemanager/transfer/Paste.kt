@@ -35,6 +35,7 @@ internal class Conflict(
   val replace: Boolean,
   val merge: Boolean,
   val more: Boolean,
+  val copying: Boolean,
   val available: (String) -> Boolean,
 ) {
   val answer = CompletableDeferred<Decision?>()
@@ -53,6 +54,7 @@ internal data class Step(
   val original: String,
   val parent: String,
   val replace: String? = null,
+  val partial: Partial? = null,
 ) {
   fun ready(): Boolean = runCatching {
     original == version(source) && parent == stamp(target.parent!!, true) &&
@@ -78,6 +80,7 @@ internal class PastePlan(
   val entries: List<Step>,
   val skipped: List<String>,
   val merged: Set<String>,
+  val retry: Receipt? = null,
 ) {
   val paths = entries.map { it.source.path }
   val bySource = entries.associateBy { it.source.path }
@@ -178,7 +181,8 @@ internal object Paste {
           check(position < 100_000)
         } while (!vacant(name))
         val answer = if (automatic == null) {
-          val conflict = Conflict(source, existing, File(parent, name), replace, merge, pending.isNotEmpty() || merge, ::vacant)
+          val conflict = Conflict(source, existing, File(parent, name), replace, merge,
+            pending.isNotEmpty() || merge, clipboard.mode == ClipboardMode.Copy, ::vacant)
           current.value = conflict
           val decision = conflict.answer.await() ?: return null
           current.value = null

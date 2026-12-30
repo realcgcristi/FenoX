@@ -1,0 +1,14 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="verify_copies">Verify copies</string>
+    <string name="verify_hint">Read each copy back and compare it with the original. This takes longer.</string>
+    <string name="verify_history">Copy history</string>
+    <string name="verify_empty">Local copies will appear here.</string>
+    <string name="verify_checking">Verifying…</string>
+    <string name="verify_passed">Verified</string>
+    <string name="verify_copied">Copied</string>
+    <string name="verify_failed">Failed</string>
+    <string name="verify_pending">Unfinished</string>
+    <string name="verify_retry">Retry unfinished</string>
+    <string name="verify_resume">Check the partial copy against the original before continuing. Changed files will be skipped.</string>
+    <string name="verify_clear">Clear copy history? Incomplete copies go to Trash. Completed files stay where they are.</string>
+</resources>

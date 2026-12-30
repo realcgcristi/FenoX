@@ -109,6 +109,7 @@ internal fun Clipboard(
         }
       }
     }
+    if (!cut) VerifyCopies()
     if (folder != null) ActionButton({ expanded = false; paste() }, Modifier.fillMaxWidth(), enabled = writable && blocked == null) {
       Text(action)
     }

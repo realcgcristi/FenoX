@@ -629,6 +629,7 @@ internal fun TransferBar(transfers: List<Transfer>, modifier: Modifier = Modifie
 private fun status(transfer: Transfer, progress: Progress): String = when {
   progress.stopping -> stringResource(R.string.transfer_stopping)
   progress.paused -> stringResource(R.string.transfer_paused)
+  progress.checking -> stringResource(R.string.verify_checking)
   else -> stringResource(transfer.label, progress.index + 1, transfer.clipboard.count)
 }
 
@@ -660,6 +661,7 @@ private fun Controls(transfer: Transfer, progress: Progress?) {
 @Composable
 internal fun TransferFeedback(active: Boolean, modifier: Modifier = Modifier) {
   PasteReview()
+  CopyRecovery()
   val host = remember { SnackbarHostState() }
   val context = LocalContext.current
   val undoLabel = stringResource(R.string.editor_undo)
@@ -713,6 +715,7 @@ private fun pasteResultMessage(context: Context, result: PasteResult, retry: Boo
       result.pastedCount,
       result.pastedCount,
     )
+    if (result.verified) parts += context.getString(R.string.verify_passed)
   }
   if (failure != null) {
     if (result.failedCount > 1) parts += context.getString(R.string.paste_partial_failed, result.failedCount)
@@ -890,6 +893,8 @@ internal fun BrowserContent(
   }
   var undoHistory by rememberSaveable { mutableStateOf(false) }
   if (undoHistory) UndoHistory(hidden) { undoHistory = false }
+  var copyHistory by rememberSaveable { mutableStateOf(false) }
+  if (copyHistory) CopyHistory(hidden) { copyHistory = false }
   if (history) {
     History(trail, state.path, previous, next, onOpenPath) { history = false }
   }
@@ -905,7 +910,8 @@ internal fun BrowserContent(
 
   Shortcuts { command ->
     if (preview != null || state.busy || state.renameDialog != null || state.deleteDialog != null ||
-      sortExpanded || moreExpanded || history || undoHistory || organizing || scanning || (searchActive && command != Command.Escape)) return@Shortcuts false
+      sortExpanded || moreExpanded || history || undoHistory || copyHistory || organizing || scanning ||
+      (searchActive && command != Command.Escape)) return@Shortcuts false
     when (command) {
       Command.Search -> if (!selectionMode) searchActive = true
       Command.Select -> if (!state.searching) onSelectAll()
@@ -1202,6 +1208,15 @@ internal fun BrowserContent(
                     onClick = {
                       moreExpanded = false
                       undoHistory = true
+                    },
+                  )
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.verify_history)) },
+                    leadingIcon = { CopyGlyph() },
+                    enabled = state.hasAccess,
+                    onClick = {
+                      moreExpanded = false
+                      copyHistory = true
                     },
                   )
                   DropdownMenuItem(

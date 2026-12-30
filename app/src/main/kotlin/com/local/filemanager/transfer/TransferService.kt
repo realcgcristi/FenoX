@@ -57,6 +57,7 @@ internal data class Progress(
   val total: Long = 0,
   val paused: Boolean = false,
   val stopping: Boolean = false,
+  val checking: Boolean = false,
   val speed: Long = 0,
 ) {
   val bytes get() = formatSize(copied) + " / " + formatSize(total)
@@ -79,9 +80,17 @@ internal class Transfer(
     private set
   private val resolver = context.contentResolver
   private val paths = plan?.paths ?: clipboard.paths
-  private val journal = if (cut || incoming != null || plan?.entries?.any {
-    it.target.parentFile != destination || it.target.name != it.source.name || it.replace != null
-  } == true) null else Journal(context, id)
+  private val journal = if (recovery == null) null else Journal(context, id)
+  private val state = MutableStateFlow(Progress(file = File(clipboard.paths.first()).name))
+  val progress = state.asStateFlow()
+  private var lastPhase = 0L
+  private val session = if (cut || plan == null) null else CopySession(context, plan) { checking ->
+    val now = SystemClock.elapsedRealtime()
+    if (checking != state.value.checking && (!checking || now - lastPhase >= 180L)) {
+      lastPhase = now
+      state.update { it.copy(checking = checking) }
+    }
+  }
 
   private val originals = CoroutineScope(Dispatchers.IO).async {
     val target = recovery?.id ?: stamp(destination.path, true)
@@ -89,19 +98,23 @@ internal class Transfer(
       ensureActive()
       stamp(it)
     }
-    if (target != null) journal?.save(destination, target, sources)
+    if (target != null) {
+      journal?.save(destination, target, sources)
+      session?.start(destination, target)
+    }
     target to sources
   }
 
   fun discard() {
     originals.cancel()
-    originals.invokeOnCompletion { CoroutineScope(Dispatchers.IO).launch { journal?.clear() } }
+    originals.invokeOnCompletion { CoroutineScope(Dispatchers.IO).launch { forget(PasteResult(stopped = true)) } }
   }
 
-  fun forget() = journal?.clear()
+  fun forget(result: PasteResult) {
+    journal?.clear()
+    runCatching { session?.finish(result) }
+  }
   val label = if (cut) R.string.transfer_moving else R.string.transfer_progress
-  private val state = MutableStateFlow(Progress(file = File(clipboard.paths.first()).name))
-  val progress = state.asStateFlow()
 
   fun matches(selection: FileClipboardState, path: String) =
     (cut || destination.path == path) && clipboard == selection
@@ -192,7 +205,8 @@ internal class Transfer(
       completed = recorder::add,
       destination = { plan?.bySource?.get(it.path)?.target },
       publish = publish,
-    ).copy(skipped = plan?.skipped.orEmpty()).also { undo = recorder.save(context) }
+      session = session,
+    ).copy(skipped = plan?.skipped.orEmpty(), verified = session?.verify == true).also { undo = recorder.save(context) }
   }
 }
 
@@ -341,8 +355,8 @@ class TransferService : Service() {
               }
               repository.notifyFilesChanged(outcome.completedDestinations + removed)
             }
+            transfer.forget(outcome)
             ensureActive()
-            transfer.forget()
             outcome
           }
         } finally {
@@ -375,8 +389,11 @@ class TransferService : Service() {
     val open = Intent(this, MainActivity::class.java).apply {
       flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
     }
-    val title = if (progress.paused) getString(R.string.transfer_paused)
-      else getString(transfer.label, progress.index + 1, transfer.clipboard.count)
+    val title = when {
+      progress.paused -> getString(R.string.transfer_paused)
+      progress.checking -> getString(R.string.verify_checking)
+      else -> getString(transfer.label, progress.index + 1, transfer.clipboard.count)
+    }
     return NotificationCompat.Builder(this, CHANNEL)
       .setSmallIcon(android.R.drawable.stat_sys_download)
       .setContentTitle(title)
@@ -396,6 +413,7 @@ class TransferService : Service() {
 
   private fun interrupt() {
     pending.value.firstOrNull()?.stop()
+    pending.value.drop(1).forEach { it.discard() }
     pending.value = emptyList()
     worker?.cancel()
     release()

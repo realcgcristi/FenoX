@@ -1,5 +1,7 @@
 package com.local.filemanager.data
 
+import com.local.filemanager.transfer.CopySession
+import com.local.filemanager.transfer.version
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -164,6 +166,7 @@ data class PasteResult(
   val cut: Boolean = false,
   val stopped: Boolean = false,
   val skipped: List<String> = emptyList(),
+  val verified: Boolean = false,
 ) {
   val pastedCount: Int get() = completedSources.size
   val failedCount: Int get() = failed.size
@@ -229,7 +232,7 @@ object FileOperations {
    * folder can never be moved into itself.
    */
   @Synchronized
-  fun paste(
+  internal fun paste(
     paths: List<String>,
     destinationDir: File,
     cut: Boolean,
@@ -241,6 +244,7 @@ object FileOperations {
     completed: (File, File) -> Unit = { _, _ -> },
     destination: (File) -> File? = { null },
     publish: ((File, File) -> Unit)? = null,
+    session: CopySession? = null,
   ): PasteResult {
     var stopped = false
     val completedSources = ArrayList<String>()
@@ -283,7 +287,7 @@ object FileOperations {
       }
       val target = destination(source) ?: uniqueDestination(destinationDir, source.name, source.isDirectory)
       try {
-        val moved = transfer(source, target, cut, cancelled, transferred, unchangedSource, buffer, publish) {
+        val moved = transfer(source, target, cut, cancelled, transferred, unchangedSource, buffer, publish, session) {
           preparing(index, target, it)
         }
         if (!moved) {
@@ -293,6 +297,7 @@ object FileOperations {
         completedSources += raw
         completedDestinations += target.absolutePath
         completed(source, target)
+        runCatching { session?.committed(source) }
       } catch (_: Changed) {
         failed += PasteFailure(raw, PasteIssue.Changed)
       } catch (_: Stopped) {
@@ -386,6 +391,7 @@ object FileOperations {
     unchangedSource: (String) -> Boolean,
     buffer: ByteArray,
     publish: ((File, File) -> Unit)?,
+    session: CopySession?,
     preparing: (File) -> Unit,
   ): Boolean {
     if (cancelled()) throw Stopped()
@@ -400,11 +406,15 @@ object FileOperations {
     if (cut && !source.isFile) return false
 
     val modified = source.lastModified()
-    val temporary = File(target.parentFile, ".fenox-${UUID.randomUUID()}.part")
+    val temporary = session?.stage(source) ?: File(target.parentFile, ".fenox-${UUID.randomUUID()}.part")
     val created = ArrayList<File>()
     partial = temporary.path
     try {
-      copyEntry(source, temporary, created, cancelled, transferred, buffer, sync = cut, preparing = preparing)
+      copyEntry(source, temporary, created, cancelled, transferred, buffer, sync = cut, session = session) {
+        session?.started(it)
+        preparing(it)
+      }
+      session?.validate { if (cancelled()) throw Stopped() }
       if (cancelled()) throw Stopped()
       if (!unchangedSource(source.path) || source.lastModified() != modified || (source.isFile && temporary.length() != source.length())) {
         throw Changed()
@@ -412,7 +422,8 @@ object FileOperations {
       if (publish != null) publish(source, temporary)
       else if (target.exists() || !temporary.renameTo(target)) throw IOException()
     } catch (error: Exception) {
-      for (file in created.asReversed()) runCatching { file.delete() }
+      if (session != null) session.abandon()
+      else for (file in created.asReversed()) runCatching { file.delete() }
       throw error
     } finally {
       partial = null
@@ -430,6 +441,7 @@ object FileOperations {
     transferred: (File, Int) -> Unit,
     buffer: ByteArray,
     sync: Boolean = false,
+    session: CopySession? = null,
     preparing: ((File) -> Unit)? = null,
   ) {
     if (cancelled()) throw Stopped()
@@ -437,13 +449,21 @@ object FileOperations {
     if (source.canonicalFile != source.absoluteFile) throw Changed()
     val modified = source.lastModified()
     val folder = source.isDirectory
-    val made = if (folder) destination.mkdir() else destination.createNewFile()
-    if (!made) throw IOException("Destination already exists")
-    created.add(destination)
+    val original = if (session != null) checkNotNull(version(source)) else null
+    if (session?.reuse(destination, folder) != true) {
+      val made = if (folder) destination.mkdir() else destination.createNewFile()
+      if (!made) throw IOException("Destination already exists")
+      if (session == null) created.add(destination)
+    }
     preparing?.invoke(destination)
     if (folder) {
       val children = source.listFiles() ?: throw IOException("Could not read ${source.name}")
-      for (child in children) copyEntry(child, File(destination, child.name), created, cancelled, transferred, buffer)
+      for (child in children) {
+        copyEntry(child, File(destination, child.name), created, cancelled, transferred, buffer, session = session)
+      }
+      if (session != null) check(destination.list()?.size == children.size)
+    } else if (session != null) {
+      session.stream(source, destination, buffer, transferred) { if (cancelled()) throw Stopped() }
     } else {
       FileInputStream(source).use { input ->
         FileOutputStream(destination).use { output ->
@@ -464,6 +484,7 @@ object FileOperations {
     }
     if (source.lastModified() != modified) throw Changed()
     destination.setLastModified(modified)
+    session?.recorded(source, original, destination)
   }
 
   /**

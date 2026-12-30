@@ -99,6 +99,7 @@ private fun Review(conflict: Conflict) {
         supportingText = { error?.let { Text(stringResource(it, name)) } },
       )
     }
+    if (conflict.copying) VerifyCopies()
     if (conflict.more && selected != Choice.Rename) {
       Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp)

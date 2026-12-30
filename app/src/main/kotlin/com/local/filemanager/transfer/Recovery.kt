@@ -74,10 +74,9 @@ internal class Journal private constructor(private val record: File) {
     var part: Pair<File, String>? = null
     if (checkpoint.exists()) DataInputStream(checkpoint.inputStream()).use {
       index = it.readInt()
-      val target = File(folder, it.readUTF())
+      it.readUTF()
       val stage = File(folder, it.readUTF())
       val serial = it.readUTF()
-      if (target.exists()) index++
       if (stage.parentFile == folder && stage.name.matches(Regex("""\.fenox-[0-9a-f-]{36}\.part""")) &&
         stamp(stage.path, true) == serial
       ) part = stage to serial
