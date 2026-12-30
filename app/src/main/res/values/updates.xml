@@ -6,7 +6,7 @@
     <string name="updates_unavailable">Couldn’t reach GitHub. Check your connection and try again later.</string>
     <string name="updates_invalid">Couldn’t compare versions. View the releases on GitHub.</string>
     <string name="updates_browser_error">Couldn’t open GitHub.</string>
-    <string name="updates_missing">The FenoX repository is private or unavailable. You can open Releases in your browser if you have access.</string>
+    <string name="updates_missing">GitHub couldn’t find the FenoX releases page. Try opening it in your browser.</string>
     <string name="updates_limited">GitHub is limiting update checks. View releases now or try again later.</string>
     <string name="updates_service">GitHub couldn’t list releases. Try again later.</string>
     <string name="updates_empty">No stable releases have been published yet.</string>

@@ -6,7 +6,7 @@
     <string name="updates_unavailable">Nu s-a putut accesa GitHub. Verifică conexiunea și încearcă din nou mai târziu.</string>
     <string name="updates_invalid">Nu s-au putut compara versiunile. Vezi versiunile pe GitHub.</string>
     <string name="updates_browser_error">Nu s-a putut deschide GitHub.</string>
-    <string name="updates_missing">Depozitul FenoX este privat sau indisponibil. Dacă ai acces, poți vedea versiunile în browser.</string>
+    <string name="updates_missing">GitHub nu a găsit pagina cu versiunile FenoX. Încearcă să o deschizi în browser.</string>
     <string name="updates_limited">GitHub limitează verificările de actualizări. Vezi versiunile acum sau încearcă din nou mai târziu.</string>
     <string name="updates_service">GitHub nu a putut afișa versiunile. Încearcă din nou mai târziu.</string>
     <string name="updates_empty">Încă nu există versiuni stabile.</string>

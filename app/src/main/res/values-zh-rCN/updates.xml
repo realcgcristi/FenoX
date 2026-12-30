@@ -6,7 +6,7 @@
     <string name="updates_unavailable">无法连接到 GitHub。请检查网络连接，稍后重试。</string>
     <string name="updates_invalid">无法比较版本。请在 GitHub 上查看发布版本。</string>
     <string name="updates_browser_error">无法打开 GitHub。</string>
-    <string name="updates_missing">FenoX 仓库为私有仓库或暂时不可用。如果你有访问权限，可以在浏览器中查看发布版本。</string>
+    <string name="updates_missing">GitHub 找不到 FenoX 发布页面。请尝试在浏览器中打开。</string>
     <string name="updates_limited">GitHub 暂时限制了更新检查次数。请查看发布版本或稍后重试。</string>
     <string name="updates_service">GitHub 无法列出发布版本。请稍后重试。</string>
     <string name="updates_empty">尚未发布稳定版本。</string>

@@ -96,7 +96,7 @@ private suspend fun check(client: OkHttpClient, installed: String): Status = wit
         )
         return@withContext when {
           limited -> Status(R.string.updates_limited)
-          response.code == 404 || response.code == 401 || response.code == 403 -> Status(R.string.updates_missing)
+          response.code == 404 -> Status(R.string.updates_missing)
           else -> Status(R.string.updates_service, retry = true)
         }
       }
