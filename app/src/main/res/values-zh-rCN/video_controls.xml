@@ -5,4 +5,16 @@
     <string name="video_unmute">取消静音</string>
     <string name="video_speed">播放速度</string>
     <string name="video_fill">填满屏幕</string>
+    <string name="video_tracks">字幕和音频</string>
+    <string name="video_audio">音轨</string>
+    <string name="video_subtitles">字幕</string>
+    <string name="video_captions_off">关闭</string>
+    <string name="video_browse">打开字幕文件</string>
+    <string name="video_caption_error">无法打开字幕。请选择不超过 2 MB 的 SRT、VTT、ASS 或 SSA 文件。</string>
+    <string name="video_track">轨道 %1$d</string>
+    <string name="video_caption_size">字幕大小</string>
+    <string name="video_delay">字幕延迟</string>
+    <string name="video_ms">%1$d 毫秒</string>
+    <string name="video_more">增大%1$s</string>
+    <string name="video_less">减小%1$s</string>
 </resources>

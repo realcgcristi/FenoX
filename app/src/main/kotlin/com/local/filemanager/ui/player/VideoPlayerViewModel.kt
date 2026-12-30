@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.player
 
 import android.content.Context
+import android.net.Uri
 import android.view.TextureView
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -44,6 +45,7 @@ class VideoPlayerViewModel(
 ) : ViewModel() {
 
   private val player: ExoPlayer = ExoPlayer.Builder(context.applicationContext).build()
+  internal val tracks = VideoTracks(context.applicationContext, player, viewModelScope, Uri.parse(uri))
   private val _state = MutableStateFlow(VideoPlayerUiState())
   val state: StateFlow<VideoPlayerUiState> = _state.asStateFlow()
 
@@ -60,6 +62,7 @@ class VideoPlayerViewModel(
     player.addListener(object : Player.Listener {
       override fun onEvents(player: Player, events: Player.Events) {
         refresh()
+        tracks.refresh()
         syncTicker()
       }
 
@@ -121,7 +124,11 @@ class VideoPlayerViewModel(
 
   /** Pauses when the app leaves the foreground. */
   fun pause() {
-    if (player.isPlaying) player.pause()
+    player.pause()
+  }
+
+  fun resume() {
+    if (!_state.value.error && !_state.value.hasEnded) player.play()
   }
 
   fun seekTo(positionMs: Long) {
@@ -153,7 +160,7 @@ class VideoPlayerViewModel(
   }
 
   fun speed(value: Float) {
-    player.setPlaybackSpeed(value)
+    player.setPlaybackSpeed(value.coerceIn(0.25f, 3f))
   }
 
   fun loop(enabled: Boolean) {
@@ -183,7 +190,7 @@ class VideoPlayerViewModel(
       ticker = viewModelScope.launch {
         while (isActive) {
           refresh()
-          delay(250L)
+          delay(tracks.refresh())
         }
       }
     } else {

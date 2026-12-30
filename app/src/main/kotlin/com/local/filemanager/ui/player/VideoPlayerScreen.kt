@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.player
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.pm.ActivityInfo
@@ -8,7 +9,10 @@ import android.content.res.Configuration
 import android.provider.Settings
 import android.view.TextureView
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
@@ -34,7 +38,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ClosedCaption
+import androidx.compose.material.icons.rounded.ClosedCaptionOff
 import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Forward10
 import androidx.compose.material.icons.rounded.Lock
@@ -42,8 +47,6 @@ import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -78,7 +81,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
@@ -108,7 +110,7 @@ private data class DragHint(val kind: DragSide, val value: Float)
 /** Double-tap feedback, shown on the side of the screen that was tapped. */
 private data class SeekHint(val forward: Boolean, val text: String)
 
-private val speeds = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
+private enum class VideoPanel { Tracks, Speed }
 
 /**
  * Built-in video player: full-screen playback with an auto-hiding HUD,
@@ -129,7 +131,15 @@ fun VideoPlayerScreen(
   // HUD visibility: any interaction re-arms the auto-hide timer.
   var hudVisible by remember { mutableStateOf(true) }
   var interaction by remember { mutableIntStateOf(0) }
-  var choosing by remember { mutableStateOf(false) }
+  var panel by rememberSaveable { mutableStateOf<VideoPanel?>(null) }
+  val tracks by viewModel.tracks.state.collectAsStateWithLifecycle()
+  var captionSize by rememberSaveable { mutableIntStateOf(20) }
+  var resume by rememberSaveable { mutableStateOf(false) }
+  val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+    if (uri != null) viewModel.tracks.open(uri)
+    if (resume) viewModel.resume()
+    resume = false
+  }
   var fill by rememberSaveable { mutableStateOf(false) }
   var locked by rememberSaveable { mutableStateOf(false) }
   val glass = LocalGlass.current
@@ -171,8 +181,8 @@ fun VideoPlayerScreen(
     containsText = true,
     containsControls = true,
   ) ?: 3500L
-  LaunchedEffect(hudVisible, interaction, state.isPlaying, scrubbing, choosing, timeout) {
-    if (hudVisible && state.isPlaying && !scrubbing && !choosing) {
+  LaunchedEffect(hudVisible, interaction, state.isPlaying, scrubbing, panel, timeout) {
+    if (hudVisible && state.isPlaying && !scrubbing && panel == null) {
       delay(timeout)
       hudVisible = false
     }
@@ -243,6 +253,19 @@ fun VideoPlayerScreen(
         onRelease = { view -> viewModel.detachSurface(view) },
         modifier = surfaceModifier.graphicsLayer(scaleX = scale, scaleY = scale),
       )
+      if (!state.error && tracks.enabled) {
+        val controls = when {
+          !hudVisible || locked -> 0.dp
+          maxWidth >= 600.dp -> 60.dp
+          else -> 116.dp
+        }
+        val letterbox = if (fill) 0.dp else (maxHeight - maxWidth / aspect) / 2f
+        Captions(
+          viewModel.tracks,
+          captionSize,
+          Modifier.matchParentSize().displayCutoutPadding().padding(bottom = maxOf(controls, letterbox - 60.dp)),
+        )
+      }
     }
 
     // Gesture layer: single tap toggles HUD, double tap seeks ±10s,
@@ -385,7 +408,7 @@ fun VideoPlayerScreen(
             speed = state.speed,
             looping = state.looping,
             fill = fill,
-            choosing = choosing,
+            captions = tracks.enabled,
             onMute = {
               touch()
               viewModel.mute()
@@ -398,8 +421,7 @@ fun VideoPlayerScreen(
               touch()
               fill = !fill
             },
-            onMenu = { choosing = it },
-            onSpeed = viewModel::speed,
+            onMenu = { panel = it },
           )
         }
         val scrim = Color.Black.copy(alpha = if (glass) 0.20f else 0.76f)
@@ -589,6 +611,29 @@ fun VideoPlayerScreen(
         }
       }
     }
+    if (!state.error) {
+      val dismiss = {
+        panel = null
+        touch()
+      }
+      when (panel) {
+        VideoPanel.Speed -> SpeedPanel(state.speed, viewModel::speed, dismiss)
+        VideoPanel.Tracks -> TrackPanel(
+          viewModel.tracks, tracks, captionSize, { captionSize = it }, dismiss,
+          browse = {
+            dismiss()
+            resume = state.isPlaying
+            try {
+              picker.launch(arrayOf("*/*"))
+            } catch (_: ActivityNotFoundException) {
+              resume = false
+              Toast.makeText(context, R.string.video_caption_error, Toast.LENGTH_LONG).show()
+            }
+          },
+        )
+        null -> Unit
+      }
+    }
     dragHint?.let { hint ->
       DragHintOverlay(hint = hint, modifier = Modifier.align(Alignment.Center))
     }
@@ -602,52 +647,35 @@ private fun Options(
   speed: Float,
   looping: Boolean,
   fill: Boolean,
-  choosing: Boolean,
+  captions: Boolean,
   onMute: () -> Unit,
   onLoop: (Boolean) -> Unit,
   onFill: () -> Unit,
-  onMenu: (Boolean) -> Unit,
-  onSpeed: (Float) -> Unit,
+  onMenu: (VideoPanel) -> Unit,
 ) {
   val locale = LocalConfiguration.current.locales[0]
   val numbers = remember(locale) { NumberFormat.getNumberInstance(locale) }
-  fun rate(value: Float) = "${numbers.format(value)}×"
-  val current = rate(speed)
+  val current = "${numbers.format(speed)}×"
 
   Row(
     modifier = (if (embedded) Modifier else Modifier.plate()).padding(horizontal = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    horizontalArrangement = Arrangement.spacedBy(4.dp),
   ) {
     IconButton(onClick = onMute, modifier = Modifier.label(if (muted) R.string.video_unmute else R.string.video_mute)) {
       VolumeGlyph(muted = muted)
     }
-    Box {
-      TextButton(
-        onClick = { onMenu(true) },
-        modifier = Modifier.label(R.string.video_speed).semantics { stateDescription = current },
-      ) {
-        Text(current, color = Color.White, maxLines = 1)
-      }
-      DropdownMenu(
-        expanded = choosing,
-        onDismissRequest = { onMenu(false) },
-        modifier = Modifier.crystal(RoundedCornerShape(22.dp), dark = true),
-        containerColor = Color(0xFF202020),
-      ) {
-        speeds.forEach { value ->
-          val active = value == speed
-          DropdownMenuItem(
-            modifier = Modifier.semantics { selected = active },
-            text = { Text(rate(value), color = Color.White) },
-            trailingIcon = { if (active) Icon(Icons.Rounded.Check, null, tint = Color.White) },
-            onClick = {
-              onMenu(false)
-              onSpeed(value)
-            },
-          )
-        }
-      }
+    TextButton(
+      onClick = { onMenu(VideoPanel.Speed) },
+      modifier = Modifier.label(R.string.video_speed).semantics { stateDescription = current },
+    ) {
+      Text(current, color = Color.White, maxLines = 1)
+    }
+    IconButton(onClick = { onMenu(VideoPanel.Tracks) }) {
+      Icon(
+        if (captions) Icons.Rounded.ClosedCaption else Icons.Rounded.ClosedCaptionOff,
+        stringResource(R.string.video_tracks), tint = Color.White,
+      )
     }
     IconToggleButton(
       checked = looping,

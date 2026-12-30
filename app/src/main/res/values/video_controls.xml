@@ -5,4 +5,16 @@
     <string name="video_unmute">Unmute</string>
     <string name="video_speed">Playback speed</string>
     <string name="video_fill">Fill screen</string>
+    <string name="video_tracks">Subtitles and audio</string>
+    <string name="video_audio">Audio track</string>
+    <string name="video_subtitles">Subtitles</string>
+    <string name="video_captions_off">Off</string>
+    <string name="video_browse">Open subtitle file</string>
+    <string name="video_caption_error">Couldn’t open subtitles. Choose an SRT, VTT, ASS or SSA file up to 2 MB.</string>
+    <string name="video_track">Track %1$d</string>
+    <string name="video_caption_size">Subtitle size</string>
+    <string name="video_delay">Subtitle delay</string>
+    <string name="video_ms">%1$d ms</string>
+    <string name="video_more">Increase %1$s</string>
+    <string name="video_less">Decrease %1$s</string>
 </resources>

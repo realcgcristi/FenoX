@@ -5,4 +5,16 @@
     <string name="video_unmute">Включить звук</string>
     <string name="video_speed">Скорость воспроизведения</string>
     <string name="video_fill">Заполнить экран</string>
+    <string name="video_tracks">Субтитры и звук</string>
+    <string name="video_audio">Звуковая дорожка</string>
+    <string name="video_subtitles">Субтитры</string>
+    <string name="video_captions_off">Выкл.</string>
+    <string name="video_browse">Открыть файл субтитров</string>
+    <string name="video_caption_error">Не удалось открыть субтитры. Выберите файл SRT, VTT, ASS или SSA размером до 2 МБ.</string>
+    <string name="video_track">Дорожка %1$d</string>
+    <string name="video_caption_size">Размер субтитров</string>
+    <string name="video_delay">Задержка субтитров</string>
+    <string name="video_ms">%1$d мс</string>
+    <string name="video_more">Увеличить %1$s</string>
+    <string name="video_less">Уменьшить %1$s</string>
 </resources>

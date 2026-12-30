@@ -5,4 +5,16 @@
     <string name="video_unmute">Pornește sunetul</string>
     <string name="video_speed">Viteză de redare</string>
     <string name="video_fill">Umple ecranul</string>
+    <string name="video_tracks">Subtitrări și sunet</string>
+    <string name="video_audio">Pistă audio</string>
+    <string name="video_subtitles">Subtitrări</string>
+    <string name="video_captions_off">Dezactivate</string>
+    <string name="video_browse">Deschide fișierul de subtitrări</string>
+    <string name="video_caption_error">Nu s-au putut deschide subtitrările. Alege un fișier SRT, VTT, ASS sau SSA de cel mult 2 MB.</string>
+    <string name="video_track">Pista %1$d</string>
+    <string name="video_caption_size">Mărimea subtitrărilor</string>
+    <string name="video_delay">Întârzierea subtitrărilor</string>
+    <string name="video_ms">%1$d ms</string>
+    <string name="video_more">Mărește %1$s</string>
+    <string name="video_less">Micșorează %1$s</string>
 </resources>
