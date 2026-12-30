@@ -22,7 +22,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.local.filemanager.R
@@ -107,7 +109,7 @@ internal fun Storage(storage: StorageInfo, refreshing: Boolean, analysis: HomeLi
             Text(free, style = type.titleMedium, textAlign = TextAlign.Center)
             if (ready) Text(
               stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
-              style = type.bodySmall, color = colors.onSurfaceVariant, textAlign = TextAlign.Center,
+              style = type.bodySmall.copy(textDirection = TextDirection.Ltr), color = colors.onSurfaceVariant, textAlign = TextAlign.Center,
             )
           }
         }
@@ -127,34 +129,37 @@ internal fun Storage(storage: StorageInfo, refreshing: Boolean, analysis: HomeLi
 @Composable
 private fun Quick(link: HomeLink?, search: () -> Unit) {
   val colors = MaterialTheme.colorScheme
-  Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-    if (link != null) {
-      Surface(
-        modifier = Modifier.weight(1f).fillMaxHeight(), onClick = link.open, shape = CircleShape,
-        color = Color(0xFFD71920), contentColor = Color.White,
-      ) {
-        Row(
-          Modifier.heightIn(min = 60.dp).padding(horizontal = 12.dp, vertical = 10.dp),
-          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-        ) {
-          Icon(link.icon, null)
-          Column {
-            Text(link.title, style = MaterialTheme.typography.titleSmall)
-            Text(link.detail, style = MaterialTheme.typography.bodySmall)
+  val type = MaterialTheme.typography
+  val label = stringResource(R.string.storage_search)
+  val measure = rememberTextMeasurer()
+  BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val space = constraints.maxWidth / 2 - with(LocalDensity.current) { 66.dp.roundToPx() }
+    val stack = link != null && listOf(link.title, label).any { measure.measure(it, style = type.titleSmall).size.width > space }
+    val items = listOfNotNull(link, HomeLink(null, label, Icons.Outlined.Search, "", open = search))
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      for (group in items.chunked(if (stack) 1 else 2)) {
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+          for (item in group) {
+            val primary = item === link
+            Surface(
+              modifier = Modifier.weight(1f).fillMaxHeight(), onClick = item.open, shape = CircleShape,
+              color = if (primary) Color(0xFFD71920) else colors.surfaceContainer,
+              contentColor = if (primary) Color.White else colors.onSurface,
+            ) {
+              Row(
+                Modifier.heightIn(min = 60.dp).padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+              ) {
+                Icon(item.icon, null)
+                Column {
+                  Text(item.title, style = type.titleSmall)
+                  if (item.detail.isNotEmpty()) Text(item.detail, style = type.bodySmall.copy(textDirection = TextDirection.Ltr))
+                }
+              }
+            }
           }
         }
-      }
-    }
-    Surface(
-      modifier = Modifier.weight(1f).fillMaxHeight(), onClick = search, shape = CircleShape,
-      color = colors.surfaceContainer,
-    ) {
-      Row(
-        Modifier.heightIn(min = 60.dp).padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-      ) {
-        Icon(Icons.Outlined.Search, null)
-        Text(stringResource(R.string.storage_search), style = MaterialTheme.typography.titleSmall)
       }
     }
   }
@@ -195,7 +200,7 @@ internal fun Dashboard(links: Shortcuts, search: () -> Unit, wide: Boolean) {
                     Icon(link.icon, null, Modifier.size(26.dp))
                     Column {
                       Text(link.title, style = type.titleSmall)
-                      Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
+                      Text(link.detail, style = type.bodySmall.copy(textDirection = TextDirection.Ltr), color = colors.onSurfaceVariant)
                     }
                   }
                 } else Column(
@@ -206,7 +211,7 @@ internal fun Dashboard(links: Shortcuts, search: () -> Unit, wide: Boolean) {
                   else Glyph(icon, Modifier.size(44.dp))
                   Spacer(Modifier.height(12.dp))
                   Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
-                  Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
+                  Text(link.detail, style = type.bodySmall.copy(textDirection = TextDirection.Ltr), color = colors.onSurfaceVariant)
                 }
               }
             }
@@ -227,7 +232,7 @@ internal fun Dashboard(links: Shortcuts, search: () -> Unit, wide: Boolean) {
                   Icon(link.icon, null, Modifier.size(26.dp))
                 }
                 Text(link.title, Modifier.padding(top = 6.dp), style = type.labelMedium, textAlign = TextAlign.Center)
-                if (link.detail.isNotEmpty()) Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant,
+                if (link.detail.isNotEmpty()) Text(link.detail, style = type.bodySmall.copy(textDirection = TextDirection.Ltr), color = colors.onSurfaceVariant,
                   textAlign = TextAlign.Center)
               }
             }
