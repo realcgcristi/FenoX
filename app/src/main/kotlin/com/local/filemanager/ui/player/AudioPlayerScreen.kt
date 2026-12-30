@@ -38,6 +38,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -207,6 +208,7 @@ private fun Controls(
         scrub?.let { onSeek((it * duration).toLong()) }
         scrub = null
       },
+      colors = SliderDefaults.colors(inactiveTrackColor = colors.outline),
       enabled = state.hasTrack && state.seekable && duration > 0,
       modifier = Modifier.fillMaxWidth().label(R.string.player_seek),
     )
