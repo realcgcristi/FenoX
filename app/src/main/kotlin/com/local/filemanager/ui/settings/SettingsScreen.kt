@@ -104,6 +104,8 @@ import androidx.compose.material.icons.rounded.Grain
 import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.ui.theme.LocalDots
+import com.local.filemanager.ui.theme.LocalMetro
+import androidx.compose.material.icons.rounded.Dashboard
 import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.theme.FileManagerTheme
@@ -162,6 +164,11 @@ internal fun SettingsContent(
   val compact by prefs.compact.collectAsStateWithLifecycle()
   val panel = LocalPanel.current
   val rows = if (glass) 7 else 6
+  if (LocalMetro.current) {
+    MetroSettings(themeMode, transitionMode, appLanguage, versionName, onSelectTheme, onSelectTransition,
+      onOpenLanguages, onBack, modifier, prefs)
+    return
+  }
   val language = currentOcr()
 
   SettingsPage(R.string.settings, onBack, modifier) {
@@ -178,9 +185,10 @@ internal fun SettingsContent(
 
     Heading(R.string.interface_style)
     Options(listOf(
-      Option("Material 3", Icons.Rounded.Category, !glass && !dots) { prefs.style(Style.Material) },
+      Option("Material 3", Icons.Rounded.Category, !glass && !dots && !LocalMetro.current) { prefs.style(Style.Material) },
       Option("Liquid Glass", Icons.Rounded.BlurOn, glass) { prefs.style(Style.Glass) },
       Option("Nothing OS", Icons.Rounded.Grain, dots) { prefs.style(Style.Dots) },
+      Option("Metro", Icons.Rounded.Dashboard, LocalMetro.current) { prefs.style(Style.Metro) },
     ))
     Column(Modifier.padding(top = if (glass) 12.dp else 16.dp), verticalArrangement = gap) {
       if (glass) {
@@ -310,13 +318,17 @@ internal fun settingRadio() = RadioButtonDefaults.colors(
 )
 
 @Composable
-internal fun settingShapes(index: Int, size: Int, paired: Boolean = false) = if (LocalDots.current) {
+internal fun settingShapes(index: Int, size: Int, paired: Boolean = false) = if (LocalMetro.current) {
+  val shape = RoundedCornerShape(0.dp)
+  ListItemDefaults.segmentedShapes(index, size).copy(shape = shape, selectedShape = shape)
+} else if (LocalDots.current) {
   val shapes = if (paired) ListItemDefaults.segmentedShapes(index % 2, 2) else ListItemDefaults.segmentedShapes(index, size)
   shapes.copy(selectedShape = shapes.shape)
 } else ListItemDefaults.segmentedShapes(index, size)
 
 @Composable
 internal fun SettingIcon(icon: ImageVector) {
+  if (LocalMetro.current) return
   if (LocalDots.current) {
     val colors = MaterialTheme.colorScheme
     Box(Modifier.size(36.dp).background(colors.surfaceContainerHighest, CircleShape), contentAlignment = Alignment.Center) {
@@ -327,7 +339,8 @@ internal fun SettingIcon(icon: ImageVector) {
 
 @Composable
 internal fun SettingSwitch(checked: Boolean) {
-  if (LocalDots.current) {
+  if (LocalMetro.current) MetroToggle(checked)
+  else if (LocalDots.current) {
     Switch(
       checked = checked,
       onCheckedChange = null,
@@ -414,14 +427,14 @@ private fun RowScope.Choice(
   }
 }
 
-private data class Theme(
+internal data class Theme(
   val mode: ThemeMode,
   @StringRes val title: Int,
   @StringRes val description: Int,
   val icon: ImageVector,
 )
 
-private val themes = listOf(
+internal val themes = listOf(
   Theme(ThemeMode.System, R.string.theme_system, R.string.settings_theme_system_desc, Icons.Rounded.BrightnessAuto),
   Theme(ThemeMode.Light, R.string.settings_theme_light, R.string.settings_theme_light_desc, Icons.Rounded.LightMode),
   Theme(ThemeMode.Dark, R.string.settings_theme_dark, R.string.settings_theme_dark_desc, Icons.Rounded.DarkMode),
@@ -463,7 +476,8 @@ internal fun SettingsPage(
     modifier = (if (glass) modifier else modifier.nestedScroll(behavior.nestedScrollConnection)).ground(),
     containerColor = MaterialTheme.colorScheme.background.panel(),
     topBar = {
-      if (glass) {
+      if (LocalMetro.current) MetroHeading(stringResource(title), onBack)
+      else if (glass) {
         Row(
           Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
             .statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),

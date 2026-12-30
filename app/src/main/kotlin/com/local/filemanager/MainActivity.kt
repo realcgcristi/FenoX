@@ -99,8 +99,10 @@ abstract class FenoXActivity : ComponentActivity() {
 
       val style by settings.style.collectAsStateWithLifecycle()
       val opaque by settings.opaque.collectAsStateWithLifecycle()
+      val accent by settings.accent.collectAsStateWithLifecycle()
       FileManagerTheme(
         darkTheme = darkTheme, glass = style == Style.Glass, dots = style == Style.Dots,
+        metro = style == Style.Metro, accent = accent,
         opaque = opaque, amoled = themeMode == ThemeMode.Amoled,
       ) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {

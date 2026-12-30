@@ -119,7 +119,7 @@ internal fun Drives(open: (String) -> Unit) {
       drive.free?.let { stringResource(R.string.analysis_free_space, formatSize(it)) },
       if (drive.readOnly) stringResource(R.string.drive_read_only) else null,
     ).joinToString(" · ")
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(if (com.local.filemanager.ui.theme.LocalMetro.current) 0.dp else 22.dp)
     Surface(
       onClick = { if (tree == null) connect() else open(tree.toString()) },
       modifier = Modifier.fillMaxWidth().padding(top = 8.dp).crystal(shape),

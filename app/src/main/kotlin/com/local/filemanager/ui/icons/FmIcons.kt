@@ -205,7 +205,11 @@ fun FileRowIcon(modifier: Modifier = Modifier, kind: FileKind = FileKind.Other) 
     FileKind.Apk -> Icons.Rounded.Android
     FileKind.Other -> Icons.AutoMirrored.Rounded.InsertDriveFile
   }
-  Icon(symbol, null, modifier.size(40.dp).padding(2.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+  if (com.local.filemanager.ui.theme.LocalMetro.current) {
+    Box(modifier.size(40.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
+      Icon(symbol, null, Modifier.fillMaxSize(.6f), MaterialTheme.colorScheme.onSurface)
+    }
+  } else Icon(symbol, null, modifier.size(40.dp).padding(2.dp), MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable

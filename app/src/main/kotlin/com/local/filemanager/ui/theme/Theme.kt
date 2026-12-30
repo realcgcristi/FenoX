@@ -82,8 +82,14 @@ fun FileManagerTheme(
   opaque: Boolean = false,
   amoled: Boolean = false,
   dots: Boolean = false,
+  metro: Boolean = false,
+  accent: Int = 0,
   content: @Composable () -> Unit,
 ) {
+  if (metro) {
+    Metro(darkTheme, amoled, accent, content)
+    return
+  }
   val base = if (darkTheme) dark else light
   val paper = if (darkTheme) Color(0xFF0D0D0D) else Color(0xFFE7E7E7)
   val colors = if (dots) {

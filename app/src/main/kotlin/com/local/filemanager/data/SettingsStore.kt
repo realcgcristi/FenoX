@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 
-enum class Style { Material, Glass, Dots }
+enum class Style { Material, Glass, Dots, Metro }
 
 enum class ThemeMode { System, Light, Dark, Amoled }
 
@@ -59,6 +59,21 @@ class SettingsStore private constructor(context: Context) {
       ?: if (prefs.getBoolean("liquid_glass", false)) Style.Glass else Style.Material,
   )
   val style = _style.asStateFlow()
+  private val _accent = MutableStateFlow(prefs.getInt("metro_accent", 0))
+  val accent = _accent.asStateFlow()
+  private val _cover = MutableStateFlow(prefs.getBoolean("metro_cover", false))
+  val cover = _cover.asStateFlow()
+
+  fun accent(index: Int) {
+    prefs.edit().putInt("metro_accent", index).apply()
+    _accent.value = index
+  }
+
+  fun cover(show: Boolean) {
+    prefs.edit().putBoolean("metro_cover", show).apply()
+    _cover.value = show
+  }
+
   private val _opaque = MutableStateFlow(prefs.getBoolean("reduce_transparency", false))
   val opaque = _opaque.asStateFlow()
 

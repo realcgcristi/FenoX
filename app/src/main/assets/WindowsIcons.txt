@@ -1,0 +1,5 @@
+Windows Icons by Austin Andrews (Templarian)
+https://github.com/Templarian/WindowsIcons/tree/c869704c243966c6b2c29b893b6d2118e1702898/WindowsPhone/svg
+Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+Converted from SVG to Android vectors, adjusted viewport and applied theme colors.

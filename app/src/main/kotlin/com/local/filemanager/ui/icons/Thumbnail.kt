@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import com.local.filemanager.ui.theme.LocalMetro
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -122,7 +123,7 @@ fun Thumbnail(entry: FileEntry, modifier: Modifier) {
   val cover = cover(entry.name, kind)
   if (cover == null || entry.sizeBytes == 0L || LocalInspectionMode.current) {
     Box(modifier, contentAlignment = Alignment.Center) {
-      FileRowIcon(Modifier.size(56.dp), kind)
+      FileRowIcon(if (LocalMetro.current) Modifier.fillMaxSize() else Modifier.size(56.dp), kind)
     }
     return
   }
@@ -149,7 +150,7 @@ fun Thumbnail(uri: Uri, name: String, mime: String?, modified: Long, bytes: Long
   }
   val cover = if (mime == "application/pdf") Cover.Pdf else cover(name, kind)
   if ((!providerOnly && cover == null) || LocalInspectionMode.current) {
-    FileRowIcon(kind = kind)
+    FileRowIcon(if (LocalMetro.current) Modifier.fillMaxSize() else Modifier, kind)
     return
   }
   val context = LocalContext.current
@@ -170,7 +171,7 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
     } else {
       val glass = LocalGlass.current
       val page = kind == FileKind.Document
-      val shape = RoundedCornerShape(if (page) 6 else 20)
+      val shape = RoundedCornerShape(if (LocalMetro.current) 0 else if (page) 6 else 20)
       val frame = when {
         page -> {
           val ratio = preview.width.toFloat() / preview.height

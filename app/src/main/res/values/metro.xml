@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="metro_phone">Phone</string>
+    <string name="metro_accent">Accent color</string>
+    <string name="metro_cover">Show a recent photo on the Images tile</string>
+    <string name="metro_purple">Purple</string>
+    <string name="metro_teal">Teal</string>
+    <string name="metro_orange">Orange</string>
+</resources>

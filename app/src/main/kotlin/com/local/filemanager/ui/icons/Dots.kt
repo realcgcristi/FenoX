@@ -72,6 +72,10 @@ internal fun Icon(
   modifier: Modifier = Modifier,
   tint: Color = LocalContentColor.current,
 ) {
+  if (com.local.filemanager.ui.theme.LocalMetro.current) {
+    MaterialIcon(metro(imageVector.name) ?: outline(imageVector), contentDescription, modifier, tint)
+    return
+  }
   if (!LocalDots.current) {
     MaterialIcon(imageVector, contentDescription, modifier, tint)
     return
