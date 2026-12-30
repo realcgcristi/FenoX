@@ -22,10 +22,10 @@ import java.io.FileNotFoundException
 import java.lang.ref.WeakReference
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
-import java.text.SimpleDateFormat
+import java.text.DateFormat
+import java.text.NumberFormat
 import java.util.Date
 import java.util.Locale
-import kotlin.math.abs
 
 data class StorageInfo(val usedBytes: Long, val totalBytes: Long, val freeBytes: Long) {
   val usedPercent: Int
@@ -62,28 +62,40 @@ data class SearchResult(
   val skipped: Boolean = false,
 )
 
-/** Formats a byte count compactly: "0 B", "2.6 MB", "32 GB". */
+private class Formats(val locale: Locale) {
+  val number = NumberFormat.getNumberInstance(locale).apply {
+    isGroupingUsed = false
+    maximumFractionDigits = 1
+    roundingMode = java.math.RoundingMode.HALF_UP
+  }
+  val date = DateFormat.getDateInstance(DateFormat.SHORT, locale)
+}
+
+private val local = ThreadLocal<Formats>()
+
+private fun formats(): Formats {
+  val locale = Locale.getDefault()
+  return local.get()?.takeIf { it.locale == locale } ?: Formats(locale).also(local::set)
+}
+
+private val units = listOf("B", "KB", "MB", "GB", "TB")
+
 fun formatSize(bytes: Long): String {
-  if (bytes <= 0L) return "0 B"
-  val units = arrayOf("B", "KB", "MB", "GB", "TB")
-  var value = bytes.toDouble()
+  var value = bytes.coerceAtLeast(0L).toDouble()
   var unit = 0
   while (value >= 1024.0 && unit < units.lastIndex) {
     value /= 1024.0
     unit++
   }
-  if (unit == 0) return "${bytes} B"
-  val text = if (abs(value - Math.round(value)) < 0.05) {
-    Math.round(value).toString()
-  } else {
-    String.format(Locale.US, "%.1f", value)
-  }
-  return "$text ${units[unit]}"
+  return "${formats().number.format(value)} ${units[unit]}"
 }
 
-/** Formats a timestamp as yyyy/M/d, e.g. 2024/8/2. */
-fun formatDate(millis: Long): String =
-  SimpleDateFormat("yyyy/M/d", Locale.getDefault()).format(Date(millis))
+fun formatDate(millis: Long): String {
+  val date = formats().date
+  val zone = java.util.TimeZone.getDefault()
+  if (date.timeZone != zone) date.timeZone = zone
+  return date.format(Date(millis))
+}
 
 class FileRepository(internal val context: Context) {
 

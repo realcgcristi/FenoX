@@ -270,9 +270,7 @@ import com.local.filemanager.ui.editor.typescript
 import com.local.filemanager.ui.viewer.viewable
 import java.io.File
 import java.text.DateFormat
-import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
@@ -2185,7 +2183,7 @@ private fun PropertyRow(label: String, value: String) {
 }
 
 private fun formatDateTime(millis: Long): String =
-  SimpleDateFormat("yyyy/M/d HH:mm", Locale.getDefault()).format(Date(millis))
+  java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(Date(millis))
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
