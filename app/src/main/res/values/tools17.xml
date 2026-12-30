@@ -7,4 +7,5 @@
     <string name="checksum_mismatch">Checksums do not match</string>
     <string name="hex_viewer">Hex viewer</string>
     <string name="hex_offset">Go to offset</string>
+    <string name="treemap">Storage treemap</string>
 </resources>

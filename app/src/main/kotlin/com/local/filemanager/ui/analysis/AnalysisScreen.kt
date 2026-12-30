@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.InsertDriveFile
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.ViewQuilt
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -92,6 +93,7 @@ enum class StoragePage(val title: Int, val category: AnalysisCategory? = null) {
   Large(R.string.analysis_large_files),
   Duplicates(R.string.storage_duplicates),
   Folders(R.string.storage_folders),
+  Treemap(R.string.treemap),
   Images(R.string.media_title_images, AnalysisCategory.Images),
   Videos(R.string.media_title_videos, AnalysisCategory.Videos),
   Audio(R.string.cat_audio, AnalysisCategory.Audio),
@@ -145,6 +147,8 @@ fun AnalysisScreen(
         bottom = { if (state.batch.isNotEmpty()) Batch(state.batch, viewModel, !state.loading && !state.busy) },
         modifier = modifier,
       )
+    } else if (current == StoragePage.Treemap) {
+      Treemap(state, viewModel, snackbar, ::back, onBrowse, onOpen, modifier)
     } else {
       Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier, onMatch)
     }
@@ -267,7 +271,7 @@ private fun AnalysisBody(
         }
       }
     }
-    val tools = listOf(StoragePage.Large, StoragePage.Duplicates, StoragePage.Folders)
+    val tools = listOf(StoragePage.Treemap, StoragePage.Large, StoragePage.Duplicates, StoragePage.Folders)
     itemsIndexed(tools) { index, page ->
       val shapes = ListItemDefaults.segmentedShapes(index, tools.size)
       SegmentedListItem(
@@ -277,6 +281,7 @@ private fun AnalysisBody(
         colors = rows,
         leadingContent = {
           Icon(when (page) {
+            StoragePage.Treemap -> Icons.Rounded.ViewQuilt
             StoragePage.Large -> Icons.Rounded.InsertDriveFile
             StoragePage.Duplicates -> Icons.Rounded.FileCopy
             else -> Icons.Rounded.Folder
@@ -284,6 +289,7 @@ private fun AnalysisBody(
         },
         supportingContent = {
           Text(stringResource(when (page) {
+            StoragePage.Treemap -> R.string.storage_scope
             StoragePage.Large -> R.string.analysis_large_files_desc
             StoragePage.Duplicates -> R.string.storage_duplicates_hint
             else -> R.string.storage_folders_hint
