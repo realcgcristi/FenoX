@@ -476,7 +476,10 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
                 modifier = Modifier.crystal(selected = preview),
                 enabled = !session.busy,
               ) {
-                Icon(Icons.Rounded.Preview, stringResource(R.string.markdown_preview))
+                Icon(
+                  Icons.Rounded.Preview, stringResource(R.string.markdown_preview),
+                  tint = if (glass && preview) MaterialTheme.colorScheme.onPrimary else androidx.compose.material3.LocalContentColor.current,
+                )
               }
             }
             IconButton(modifier = Modifier.crystal(), onClick = { searching = !searching }, enabled = !session.busy) {
@@ -486,7 +489,10 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
             FilledIconButton(
               onClick = { session.save() }, enabled = dirty && !session.busy,
               modifier = Modifier.crystal(selected = dirty && !session.busy),
-              colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color.Unspecified.panel()),
+              colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = Color.Unspecified.panel(),
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+              ),
             ) {
               Icon(Icons.Rounded.Save, stringResource(R.string.editor_save))
             }
