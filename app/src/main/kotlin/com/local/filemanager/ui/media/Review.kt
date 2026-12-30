@@ -51,6 +51,7 @@ import com.local.filemanager.transfer.stamp
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.LocalOpaque
 import com.local.filemanager.ui.theme.crystal
 import kotlinx.coroutines.Dispatchers
@@ -134,6 +135,7 @@ internal fun Review(files: List<FileEntry>, onClose: () -> Unit) {
     }
   }
   Dialog(onDismissRequest = ::back, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    DialogBars()
     BackHandler { back() }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.TopCenter) {
       Column(

@@ -34,7 +34,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,11 +47,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
@@ -64,8 +61,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
-import androidx.core.view.WindowCompat
 import com.local.filemanager.R
 import com.local.filemanager.data.Cover
 import com.local.filemanager.data.FileEntry
@@ -81,6 +76,7 @@ import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.cover
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.crystal
 import java.io.File
 import kotlin.math.abs
@@ -122,15 +118,7 @@ fun QuickLook(
     onDismissRequest = { closing = true },
     properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
   ) {
-    val view = LocalView.current
-    val light = MaterialTheme.colorScheme.surface.luminance() > 0.5f
-    SideEffect {
-      val window = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
-      WindowCompat.getInsetsController(window, view).apply {
-        isAppearanceLightStatusBars = light
-        isAppearanceLightNavigationBars = light
-      }
-    }
+    DialogBars()
     Surface(
       modifier = Modifier.fillMaxSize().semantics { paneTitle = title }.graphicsLayer {
         val remaining = 1f - progress.value

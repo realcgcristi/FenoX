@@ -30,6 +30,7 @@ import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Trash
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.popup
 import kotlinx.coroutines.Dispatchers
@@ -67,6 +68,7 @@ internal fun Destination(initial: String, onDismiss: () -> Unit, onSelect: (Stri
   }
 
   Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    DialogBars()
     BackHandler { up() }
     key(path, hidden) {
       val result by produceState<Result<Pair<Boolean, List<File>>>?>(null) {

@@ -2,11 +2,17 @@ package com.local.filemanager.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
 
 private fun monochrome(dark: Boolean) = with(if (dark) darkColorScheme() else lightColorScheme()) {
   fun tone(day: Int, night: Int) = (if (dark) night else day).let { Color(it, it, it) }
@@ -56,5 +62,18 @@ fun FileManagerTheme(
   ) else base
   CompositionLocalProvider(LocalGlass provides glass, LocalOpaque provides opaque) {
     MaterialExpressiveTheme(colorScheme = colors, typography = Typography, content = content)
+  }
+}
+
+@Composable
+internal fun DialogBars() {
+  val view = LocalView.current
+  val light = MaterialTheme.colorScheme.surface.luminance() > 0.5f
+  SideEffect {
+    val window = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
+    WindowCompat.getInsetsController(window, view).apply {
+      isAppearanceLightStatusBars = light
+      isAppearanceLightNavigationBars = light
+    }
   }
 }
