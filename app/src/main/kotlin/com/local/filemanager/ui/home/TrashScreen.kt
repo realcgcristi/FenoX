@@ -29,7 +29,7 @@ import androidx.compose.material3.FilledTonalIconButton
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
@@ -251,7 +251,7 @@ fun TrashScreen(onBack: () -> Unit) {
           }
         }
       }
-      if (busy && entries != null) LinearWavyProgressIndicator(modifier = Modifier.align(Alignment.TopCenter).padding(top = overlap))
+      if (busy && entries != null) LoadingBar(modifier = Modifier.align(Alignment.TopCenter).padding(top = overlap))
     }
   }
   options?.let { item ->

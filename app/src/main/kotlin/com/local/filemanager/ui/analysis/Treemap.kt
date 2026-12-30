@@ -26,7 +26,7 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -154,7 +154,7 @@ internal fun Treemap(
           current, stats.skipped, ready, onBrowse, onOpen, { path = it }, { viewModel.move(listOf(it), null) },
         )
       }
-      if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
+      if (state.loading || state.busy) LoadingBar(Modifier.fillMaxWidth().align(Alignment.TopCenter))
     }
   }
 }

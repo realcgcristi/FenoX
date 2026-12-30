@@ -1,11 +1,17 @@
 package com.local.filemanager.ui.theme
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.progressSemantics
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +40,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.StorageInfo
+import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -91,19 +98,34 @@ internal fun Matrix(value: String, height: TextUnit, description: String, modifi
 }
 
 @Composable
-internal fun DotMeter(fraction: Float, modifier: Modifier, active: Boolean = true) {
+internal fun LoadingBar(modifier: Modifier = Modifier, progress: (() -> Float)? = null) {
+  when {
+    LocalDots.current -> DotMeter(progress?.invoke(), modifier.width(240.dp).height(8.dp))
+    progress == null -> LinearWavyProgressIndicator(modifier)
+    else -> LinearWavyProgressIndicator(progress = progress, modifier = modifier)
+  }
+}
+
+@Composable
+internal fun DotMeter(fraction: Float?, modifier: Modifier, active: Boolean = true) {
   val ink = LocalContentColor.current
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-  val value = fraction.coerceIn(0f, 1f)
-  Canvas(modifier.progressSemantics(value)) {
+  val value = fraction?.coerceIn(0f, 1f)
+  val sweep = if (value == null && LocalMotion.current) {
+    rememberInfiniteTransition(label = "loading").animateFloat(
+      0f, 1f, infiniteRepeatable(tween(1100, easing = LinearEasing), RepeatMode.Reverse), label = "position",
+    )
+  } else null
+  Canvas(if (value == null) modifier.progressSemantics() else modifier.progressSemantics(value)) {
     val count = (size.width / size.height.coerceAtLeast(1f)).roundToInt().coerceIn(2, 80)
     val step = size.width / count
-    val lit = (value * count).roundToInt()
+    val marker = if (value == null) ((sweep?.value ?: .5f) * (count - 1)).roundToInt() else (value * count).roundToInt() - 1
     for (i in 0 until count) {
       val x = (i + .5f) * step
       val color = when {
-        active && i == lit - 1 && value < 1f -> Signal
-        i < lit -> ink
+        active && i == marker && value != 1f -> Signal
+        value == null && abs(i - marker) == 1 -> ink
+        value != null && i <= marker -> ink
         else -> ink.copy(alpha = .24f)
       }
       drawCircle(color, min(size.height, step) * .355f, Offset(if (rtl) size.width - x else x, size.height / 2))

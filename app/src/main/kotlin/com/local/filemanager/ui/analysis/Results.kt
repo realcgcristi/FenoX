@@ -41,7 +41,7 @@ import androidx.compose.material3.TextButton
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -441,7 +441,7 @@ internal fun Results(
         stringResource(page.reviewHint ?: R.string.last_week), Modifier.fillMaxWidth().padding(start = 16.dp, bottom = 10.dp),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
-      if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+      if (state.loading || state.busy) LoadingBar(Modifier.fillMaxWidth())
       if (duplicates && !rows.isNullOrEmpty()) {
         Row(
           Modifier.widthIn(max = 760.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),

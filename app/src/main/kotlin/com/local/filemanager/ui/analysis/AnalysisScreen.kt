@@ -44,7 +44,7 @@ import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
@@ -244,7 +244,7 @@ internal fun AnalysisContent(
       }
       if (!ready) {
         val progress = Modifier.padding(top = overlap).fillMaxWidth()
-        if (LocalDots.current) LinearProgressIndicator(modifier = progress) else LinearWavyProgressIndicator(progress)
+        LoadingBar(progress)
       }
     }
   }

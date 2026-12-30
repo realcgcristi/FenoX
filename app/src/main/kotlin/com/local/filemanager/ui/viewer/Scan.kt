@@ -52,6 +52,7 @@ import com.local.filemanager.data.importPage
 import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.settings.OcrButton
 import com.local.filemanager.ui.settings.currentOcr
+import com.local.filemanager.ui.theme.LoadingBar
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.crystal
@@ -210,7 +211,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
           ) {
             val (done, total) = progress
             if (total > 0) Text(stringResource(R.string.viewer_page, done + 1, total))
-            LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+            LoadingBar(Modifier.fillMaxWidth())
             TextButton(onClick = ::back, modifier = Modifier.crystal()) { Text(stringResource(R.string.rename_cancel)) }
           }
           page == null -> Column(

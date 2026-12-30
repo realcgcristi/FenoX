@@ -25,6 +25,7 @@ import com.local.filemanager.data.preparePdf
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.settings.OcrButton
 import com.local.filemanager.ui.settings.currentOcr
+import com.local.filemanager.ui.theme.LoadingBar
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
@@ -115,7 +116,7 @@ internal fun PdfProcess(file: File, searchable: Boolean, close: () -> Unit, open
           if (!saving && count > 0) {
             Text(stringResource(R.string.viewer_page, page + 1, count))
             LinearProgressIndicator({ page.toFloat() / count }, Modifier.fillMaxWidth())
-          } else LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+          } else LoadingBar(Modifier.fillMaxWidth())
         } else {
           if (done == null && searchable) {
             Text(stringResource(R.string.pdf_recognize))

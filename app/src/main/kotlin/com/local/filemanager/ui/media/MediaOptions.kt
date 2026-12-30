@@ -9,7 +9,7 @@ import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -110,7 +110,7 @@ internal fun MediaOptions(
       waiting = true
     }
     if (waiting) BrowserSheet(title, dismiss) {
-      LinearWavyProgressIndicator()
+      LoadingBar()
       Text(stringResource(R.string.loading))
     }
   } else if (removing && available != null) {

@@ -15,7 +15,7 @@ import androidx.compose.material.icons.rounded.Place
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Tune
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -60,7 +60,7 @@ fun Metadata(path: String, onSaved: () -> Unit = {}, onDismiss: () -> Unit) {
   BrowserSheet(stringResource(R.string.image_metadata), onDismiss) {
     val photo = result?.getOrNull()
     val saved = copy
-    if (result == null) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+    if (result == null) LoadingBar(Modifier.fillMaxWidth())
     else if (photo == null) Text(stringResource(R.string.editor_read))
     else {
       val file = photo.original
@@ -74,7 +74,7 @@ fun Metadata(path: String, onSaved: () -> Unit = {}, onDismiss: () -> Unit) {
         }
       }
       when {
-        saving -> LinearWavyProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 12.dp))
+        saving -> LoadingBar(Modifier.fillMaxWidth().padding(vertical = 12.dp))
         saved != null -> {
           Text(stringResource(R.string.editor_saved, saved.name), Modifier.padding(12.dp))
           ActionButton(

@@ -42,6 +42,7 @@ import com.local.filemanager.transfer.stamp
 import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.theme.LoadingBar
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
@@ -170,7 +171,7 @@ internal fun Organize(dismiss: () -> Unit, finish: (String, Undo.Action?) -> Uni
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Rules(store, rule, busy) { active = it }
-        if (busy || plan == null) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+        if (busy || plan == null) LoadingBar(Modifier.fillMaxWidth())
         if (plan?.isEmpty() == true) Text(stringResource(if (rule == null) R.string.smart_empty else R.string.search_no_match))
         if (!plan.isNullOrEmpty()) {
           LazyColumn(Modifier.heightIn(max = 400.dp).weight(1f, fill = false)) {

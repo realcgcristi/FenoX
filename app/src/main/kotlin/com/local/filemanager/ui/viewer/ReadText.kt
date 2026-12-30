@@ -11,7 +11,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -63,7 +63,7 @@ internal fun ReadText(file: File, page: Int, close: () -> Unit) {
         OcrButton(pack)
         when {
           failed -> Text(stringResource(R.string.ocr_error))
-          text == null -> LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+          text == null -> LoadingBar(Modifier.fillMaxWidth())
           text.isBlank() -> Text(stringResource(R.string.ocr_none))
           else -> SelectionContainer { Text(text) }
         }

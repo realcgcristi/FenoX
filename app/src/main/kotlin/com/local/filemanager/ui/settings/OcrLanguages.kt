@@ -33,6 +33,7 @@ import com.local.filemanager.data.OcrPacks
 import com.local.filemanager.data.PackStatus
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.ChevronRightGlyph
+import com.local.filemanager.ui.theme.LoadingBar
 import com.local.filemanager.ui.theme.BackHandler
 import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.LocalGlass
@@ -123,7 +124,7 @@ internal fun OcrLanguages(close: () -> Unit) {
           Text(stringResource(R.string.ocr_hint), Modifier.padding(horizontal = 8.dp),
             style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
         }
-        if (labels.isEmpty()) item { LinearWavyProgressIndicator(Modifier.fillMaxWidth()) }
+        if (labels.isEmpty()) item { LoadingBar(Modifier.fillMaxWidth()) }
         else if (groups.isEmpty()) item {
           Text(stringResource(R.string.no_search_results, query), Modifier.padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite })
         }

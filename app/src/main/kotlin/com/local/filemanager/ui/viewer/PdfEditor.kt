@@ -43,6 +43,7 @@ import com.local.filemanager.data.pdfCount
 import com.local.filemanager.data.splitPdf
 import com.local.filemanager.transfer.stamp
 import com.local.filemanager.ui.home.CompactBar
+import com.local.filemanager.ui.theme.LoadingBar
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.BackHandler
@@ -318,7 +319,7 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
           if (draft.total > 0) {
             Text(stringResource(R.string.viewer_page, (draft.progress + 1).coerceAtMost(draft.total), draft.total))
             LinearProgressIndicator({ draft.progress.toFloat() / draft.total.coerceAtLeast(1) }, Modifier.fillMaxWidth())
-          } else LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+          } else LoadingBar(Modifier.fillMaxWidth())
           TextButton(onClick = ::close, modifier = Modifier.crystal()) { Text(stringResource(R.string.rename_cancel)) }
         }
         active == null -> LaunchedEffect(draft.error) { if (draft.error == 0) back() }

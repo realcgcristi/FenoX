@@ -26,7 +26,7 @@ import androidx.compose.material.icons.rounded.Refresh
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -135,7 +135,7 @@ internal fun Similar(
     },
   ) { insets ->
     Column(Modifier.fillMaxSize().ground().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
-      if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+      if (state.loading || state.busy) LoadingBar(Modifier.fillMaxWidth())
       if (stats?.skipped == true || (result?.skipped ?: 0) > 0) {
         Text(stringResource(R.string.search_skipped), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall)
       }
@@ -149,8 +149,8 @@ internal fun Similar(
             verticalArrangement = Arrangement.spacedBy(12.dp),
           ) {
             Text(stringResource(R.string.similar_scanning))
-            if (progress.second == 0) LinearWavyProgressIndicator() else {
-              LinearWavyProgressIndicator(progress = { progress.first.toFloat() / progress.second })
+            if (progress.second == 0) LoadingBar() else {
+              LoadingBar(progress = { progress.first.toFloat() / progress.second })
               Text(stringResource(R.string.quick_position, progress.first + 1, progress.second))
             }
           }

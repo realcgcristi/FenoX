@@ -52,6 +52,7 @@ import com.local.filemanager.data.words
 import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.settings.OcrButton
 import com.local.filemanager.ui.settings.currentOcr
+import com.local.filemanager.ui.theme.LoadingBar
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.crystal
@@ -207,7 +208,7 @@ internal fun Redact(path: String, close: () -> Unit) {
             tools = {
               val words = detected
               when {
-                words == null -> LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+                words == null -> LoadingBar(Modifier.fillMaxWidth())
                 words.isFailure -> Text(stringResource(R.string.ocr_error))
                 words.getOrThrow().isEmpty() -> Text(stringResource(R.string.ocr_none))
               }

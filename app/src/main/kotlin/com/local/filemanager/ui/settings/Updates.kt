@@ -27,7 +27,7 @@ import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
@@ -231,9 +231,9 @@ private fun UpdateDialog(updater: Updater, install: String?, close: () -> Unit) 
         else stringResource(result.message, result.version)
         Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleMedium)
         when {
-          checking || verifying -> LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+          checking || verifying -> LoadingBar(Modifier.fillMaxWidth())
           result.progress != null -> {
-            LinearWavyProgressIndicator(progress = { result.progress / 100f }, modifier = Modifier.fillMaxWidth())
+            LoadingBar(progress = { result.progress / 100f }, modifier = Modifier.fillMaxWidth())
             Text(result.progress.toString() + "%")
           }
           result.ready == true -> Text(stringResource(R.string.update_ready))
