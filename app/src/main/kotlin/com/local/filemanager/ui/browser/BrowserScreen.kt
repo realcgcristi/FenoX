@@ -179,6 +179,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.ui.viewer.ImageOption
+import com.local.filemanager.ui.viewer.imageAction
 import com.local.filemanager.Browser
 import androidx.compose.material.icons.rounded.Tab
 import androidx.compose.material.icons.rounded.TabUnselected
@@ -212,8 +213,6 @@ import com.local.filemanager.ui.icons.CheckGlyph
 import com.local.filemanager.ui.icons.CloseGlyph
 import com.local.filemanager.ui.icons.CompressGlyph
 import com.local.filemanager.ui.icons.CopyGlyph
-import com.local.filemanager.ui.icons.CutGlyph
-import com.local.filemanager.ui.icons.DeleteGlyph
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.FolderBadge
@@ -1816,19 +1815,35 @@ private fun SelectionActionBar(
   val single = selectedEntries.singleOrNull()
   var expanded by remember { mutableStateOf(false) }
   val canShare = selectedEntries.none { it.isDirectory }
+  val chosen = picks()
+  val images = if (Pick.Images in chosen) imageAction(selectedEntries, clear) else null
+  val tags = if (Pick.Tags in chosen) tagAction(remember(selectedEntries) { selectedEntries.map { it.path } }) {} else null
   val metro = LocalMetro.current
   val inset = if (metro) Modifier else Modifier.dock().navigationBarsPadding().padding(12.dp)
   Box(Modifier.fillMaxWidth().then(inset), contentAlignment = Alignment.Center) {
     SelectionDock(backdrop, more = { if (enabled) expanded = true }) {
-      if (metro) {
-        MetroButton(label = R.string.action_delete, onClick = onDelete, enabled = enabled) { DeleteGlyph() }
-        MetroButton(label = R.string.action_cut, onClick = onCut, enabled = enabled) { CutGlyph() }
-        MetroButton(label = R.string.action_copy, onClick = onCopy, enabled = enabled) { CopyGlyph() }
-        MetroButton(label = R.string.action_share, onClick = onQuickShare, enabled = enabled && canShare) { ShareGlyph() }
-      } else {
-        SelectionAction(stringResource(R.string.action_copy), enabled, onCopy) { CopyGlyph() }
-        SelectionAction(stringResource(R.string.action_cut), enabled, onCut) { CutGlyph() }
-        SelectionAction(stringResource(R.string.action_delete), enabled, onDelete, destructive = true) { DeleteGlyph() }
+      for (tool in chosen) {
+        val click: (() -> Unit)? = when (tool) {
+          Pick.Copy -> onCopy
+          Pick.Cut -> onCut
+          Pick.Delete -> onDelete
+          Pick.Share -> onQuickShare.takeIf { canShare }
+          Pick.Rename -> onRename
+          Pick.Compress -> onCompress
+          Pick.Properties -> onProperties
+          Pick.Path -> single?.let { file -> { onCopyPath(file.path) } }
+          Pick.Images -> images
+          Pick.Tags -> tags
+        }
+        if (metro) {
+          MetroButton(label = tool.title, onClick = click ?: {}, enabled = enabled && click != null) {
+            Icon(tool.icon, null, Modifier.size(20.dp))
+          }
+        } else {
+          SelectionAction(stringResource(tool.title), enabled && click != null, click ?: {}, destructive = tool == Pick.Delete) {
+            Icon(tool.icon, null)
+          }
+        }
       }
       Box {
         if (!metro) SelectionAction(stringResource(R.string.action_more), enabled, { expanded = true }) { MoreGlyph() }
@@ -1840,6 +1855,9 @@ private fun SelectionActionBar(
             expanded = false
             action()
           }
+          if (Pick.Copy !in chosen) Option(R.string.action_copy, Pick.Copy.icon) { run(onCopy) }
+          if (Pick.Cut !in chosen) Option(R.string.action_cut, Pick.Cut.icon) { run(onCut) }
+          if (Pick.Delete !in chosen) Option(R.string.action_delete, Pick.Delete.icon) { run(onDelete) }
           SheetAction(
             text = { Text(stringResource(R.string.action_rename)) },
             leadingIcon = { RenameGlyph() },
@@ -1942,7 +1960,9 @@ private fun SelectionDock(backdrop: LayerBackdrop?, more: () -> Unit, actions: @
       toolbarContainerColor = if (glass) Color.Transparent else MaterialTheme.colorScheme.inverseSurface,
       toolbarContentColor = if (glass) FmTextPrimary else MaterialTheme.colorScheme.inverseOnSurface,
     ),
-  ) { actions() }
+  ) {
+    Row(Modifier.horizontalScroll(rememberScrollState()), content = actions)
+  }
 }
 
 @Composable
@@ -1969,6 +1989,7 @@ private fun SelectionAction(
   }
   Column(
     modifier = Modifier.widthIn(min = 60.dp).height(60.dp)
+      .graphicsLayer { alpha = if (enabled) 1f else .4f }
       .then(if (LocalGlass.current) Modifier.padding(3.dp).crystal() else Modifier.clip(RoundedCornerShape(20.dp)))
       .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
     horizontalAlignment = Alignment.CenterHorizontally,

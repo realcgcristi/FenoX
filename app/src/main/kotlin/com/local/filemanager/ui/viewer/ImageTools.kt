@@ -61,13 +61,19 @@ import kotlinx.coroutines.*
 
 @Composable
 internal fun ImageOption(entries: List<FileEntry>, dismiss: () -> Unit) {
+  val action = imageAction(entries, dismiss) ?: return
+  Option(R.string.images_tools, Icons.Rounded.PhotoSizeSelectLarge, action)
+}
+
+@Composable
+internal fun imageAction(entries: List<FileEntry>, dismiss: () -> Unit): (() -> Unit)? {
   val selected = remember(entries) {
     entries.filter { !it.isDirectory && viewable(it.name) && !it.name.endsWith(".pdf", true) }
   }
-  if (selected.isEmpty()) return
+  if (selected.isEmpty()) return null
   val show = LocalPanel.current
   val reveal = LocalReveal.current
-  Option(R.string.images_tools, Icons.Rounded.PhotoSizeSelectLarge) {
+  return {
     dismiss()
     show { close -> ImageTools(selected, reveal, close) }
   }

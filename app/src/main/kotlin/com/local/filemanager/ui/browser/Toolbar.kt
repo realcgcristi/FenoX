@@ -1,5 +1,7 @@
 package com.local.filemanager.ui.browser
 
+import android.content.Context
+import android.content.SharedPreferences
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -11,11 +13,13 @@ import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -26,7 +30,12 @@ import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.theme.*
 
-internal enum class Tool(val title: Int, val icon: ImageVector) {
+internal interface ToolbarItem {
+  val title: Int
+  val icon: ImageVector
+}
+
+internal enum class Tool(override val title: Int, override val icon: ImageVector) : ToolbarItem {
   Tabs(R.string.tabs, Icons.Rounded.Tab),
   Folder(R.string.new_folder, Icons.Rounded.CreateNewFolder),
   Recent(R.string.recent_opened, Icons.Rounded.History),
@@ -38,6 +47,36 @@ internal enum class Tool(val title: Int, val icon: ImageVector) {
   Settings(R.string.settings, Icons.Rounded.Settings),
   Select(R.string.select_item, Icons.Rounded.Checklist),
   Sort(R.string.sort, Icons.Rounded.SwapVert),
+}
+
+internal enum class Pick(override val title: Int, override val icon: ImageVector) : ToolbarItem {
+  Copy(R.string.action_copy, Icons.Rounded.ContentCopy),
+  Cut(R.string.action_cut, Icons.Rounded.ContentCut),
+  Delete(R.string.action_delete, Icons.Rounded.Delete),
+  Share(R.string.action_share, Icons.Rounded.Share),
+  Rename(R.string.action_rename, Icons.Rounded.DriveFileRenameOutline),
+  Tags(R.string.tags, Icons.Rounded.Sell),
+  Images(R.string.images_tools, Icons.Rounded.PhotoSizeSelectLarge),
+  Compress(R.string.action_compress, Icons.Rounded.FolderZip),
+  Properties(R.string.action_properties, Icons.Rounded.Info),
+  Path(R.string.copy_path, Icons.Rounded.Link),
+}
+
+private val Context.preferences get() = getSharedPreferences("selection_toolbar", Context.MODE_PRIVATE)
+
+@Composable
+internal fun picks(): List<Pick> {
+  val prefs = LocalContext.current.preferences
+  val metro = LocalMetro.current
+  val saved by produceState(prefs.getString("order", null), prefs) {
+    val update = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> value = prefs.getString("order", null) }
+    prefs.registerOnSharedPreferenceChangeListener(update)
+    awaitDispose { prefs.unregisterOnSharedPreferenceChangeListener(update) }
+  }
+  return remember(saved, metro) {
+    saved?.split(',')?.mapNotNull { name -> Pick.entries.find { it.name == name } }
+      ?: if (metro) listOf(Pick.Delete, Pick.Cut, Pick.Copy, Pick.Share) else Pick.entries.take(3)
+  }
 }
 
 @Composable
@@ -148,28 +187,45 @@ internal fun Toolbar(
 
 @Composable
 internal fun CustomizeToolbar(settings: SettingsStore, dismiss: () -> Unit) {
-  val chosen = tools(settings)
-  fun save(order: List<Tool>) = settings.toolbar(order.map { it.name })
+  val prefs = LocalContext.current.preferences
+  var selection by rememberSaveable { mutableStateOf(false) }
   BrowserSheet(stringResource(R.string.toolbar), dismiss) {
-    (chosen + (Tool.entries - chosen.toSet())).forEach { tool ->
-      val index = chosen.indexOf(tool)
-      val title = stringResource(tool.title)
-      fun shift(delta: Int) = save(chosen.toMutableList().apply { add(index + delta, removeAt(index)) })
-      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(index >= 0, { enabled -> save(if (enabled) chosen + tool else chosen - tool) },
-          modifier = Modifier.semantics { contentDescription = title })
-        Icon(tool.icon, null, Modifier.size(20.dp))
-        Text(title, Modifier.weight(1f).padding(horizontal = 10.dp), style = MaterialTheme.typography.titleSmall)
-        if (index >= 0) {
-          IconButton({ shift(-1) }, enabled = index > 0) {
-            Icon(Icons.Rounded.ArrowUpward, stringResource(R.string.home_up, title))
-          }
-          IconButton({ shift(1) }, enabled = index < chosen.lastIndex) {
-            Icon(Icons.Rounded.ArrowDownward, stringResource(R.string.home_down, title))
-          }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      FilterChip(selected = !selection, onClick = { selection = false },
+        label = { Text(stringResource(R.string.toolbar)) })
+      FilterChip(selected = selection, onClick = { selection = true },
+        label = { Text(stringResource(R.string.selection_toolbar)) })
+    }
+    if (selection) {
+      EditTools(picks(), Pick.entries) { order ->
+        prefs.edit().putString("order", order?.joinToString(",") { it.name }).apply()
+      }
+    } else {
+      EditTools(tools(settings), Tool.entries) { order -> settings.toolbar(order?.map { it.name }) }
+    }
+  }
+}
+
+@Composable
+private fun <T : ToolbarItem> EditTools(chosen: List<T>, all: List<T>, save: (List<T>?) -> Unit) {
+  (chosen + (all - chosen.toSet())).forEach { tool ->
+    val index = chosen.indexOf(tool)
+    val title = stringResource(tool.title)
+    fun shift(delta: Int) = save(chosen.toMutableList().apply { add(index + delta, removeAt(index)) })
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+      Checkbox(index >= 0, { enabled -> save(if (enabled) chosen + tool else chosen - tool) },
+        modifier = Modifier.semantics { contentDescription = title })
+      Icon(tool.icon, null, Modifier.size(20.dp))
+      Text(title, Modifier.weight(1f).padding(horizontal = 10.dp), style = MaterialTheme.typography.titleSmall)
+      if (index >= 0) {
+        IconButton({ shift(-1) }, enabled = index > 0) {
+          Icon(Icons.Rounded.ArrowUpward, stringResource(R.string.home_up, title))
+        }
+        IconButton({ shift(1) }, enabled = index < chosen.lastIndex) {
+          Icon(Icons.Rounded.ArrowDownward, stringResource(R.string.home_down, title))
         }
       }
     }
-    TextButton(onClick = { settings.toolbar(null) }) { Text(stringResource(R.string.home_reset)) }
   }
+  TextButton(onClick = { save(null) }) { Text(stringResource(R.string.home_reset)) }
 }

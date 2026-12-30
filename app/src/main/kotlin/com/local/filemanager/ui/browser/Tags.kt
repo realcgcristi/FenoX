@@ -75,8 +75,13 @@ internal fun TagLabels(tags: List<Tag>, path: String, grid: Boolean) {
 
 @Composable
 internal fun TagOption(paths: List<String>, dismiss: () -> Unit) {
+  Option(R.string.tags, Icons.Rounded.Sell, tagAction(paths, dismiss))
+}
+
+@Composable
+internal fun tagAction(paths: List<String>, dismiss: () -> Unit): () -> Unit {
   val panel = LocalPanel.current
-  Option(R.string.tags, Icons.Rounded.Sell) {
+  return {
     val selected = paths.toSet()
     dismiss()
     panel { close ->
