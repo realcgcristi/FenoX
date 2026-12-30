@@ -102,6 +102,8 @@ internal fun GlassHome(
   BoxWithConstraints(modifier.fillMaxSize().background(colors.surface).windowInsetsPadding(WindowInsets.safeDrawing)) {
     val fold = com.local.filemanager.ui.theme.LocalFold.current?.takeIf { it.vertical }
     val wide = (fold != null || maxWidth >= 700.dp || maxWidth >= 620.dp && maxHeight < 500.dp) && (!hasAccess || items.isNotEmpty() || links.bookmarks.isNotEmpty())
+    val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val split = maxHeight >= 450.dp && (maxWidth.value - 32) / scale < 72 * links.actions.size
     val page = Modifier.widthIn(max = 1080.dp).fillMaxWidth().padding(horizontal = if (wide) 28.dp else 16.dp)
     Scaffold(
       contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -130,13 +132,18 @@ internal fun GlassHome(
       bottomBar = {
         if (hasAccess && links.actions.isNotEmpty()) {
           Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
-            val width = 122.dp * links.actions.size * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
-            Row(
-              Modifier.widthIn(max = width).fillMaxWidth().height(IntrinsicSize.Min),
-              horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-              val action = Modifier.weight(1f).fillMaxHeight()
-              links.actions.forEach { link -> Action(link, action.glass(backdrop)) }
+            val width = 122.dp * links.actions.size * scale.coerceAtMost(1.5f)
+            val columns = if (split) 2 else links.actions.size
+            Column(Modifier.widthIn(max = width), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+              links.actions.chunked(columns).forEach { group ->
+                Row(
+                  Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                  horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                  val action = Modifier.weight(1f).fillMaxHeight()
+                  group.forEach { link -> Action(link, action.glass(backdrop)) }
+                }
+              }
             }
           }
         }
@@ -385,12 +392,13 @@ private fun Action(link: HomeLink, modifier: Modifier) {
   Column(
     modifier.clickable(role = Role.Button, onClick = link.open)
       .semantics { if (link.detail.isNotEmpty()) stateDescription = link.detail }
-      .heightIn(min = 64.dp).padding(horizontal = 10.dp, vertical = 9.dp),
+      .heightIn(min = 64.dp).padding(horizontal = 4.dp, vertical = 9.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
   ) {
     Icon(link.icon, null, Modifier.size(24.dp))
-    Text(link.title, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+    Text(link.title, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
+      maxLines = 2, overflow = TextOverflow.Ellipsis)
   }
 }
 

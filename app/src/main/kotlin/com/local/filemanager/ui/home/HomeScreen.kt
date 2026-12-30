@@ -408,25 +408,32 @@ internal fun HomeContent(
               }
             }
           }
-          Row(Modifier.height(IntrinsicSize.Min).padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            actions.forEachIndexed { index, link ->
-              val first = index == 0
-              val last = index == actions.lastIndex
-              Surface(
-                onClick = link.open,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-                color = colors.surfaceContainer,
-                shape = RoundedCornerShape(
-                  if (first && items.isEmpty()) 24.dp else 6.dp, if (last && items.isEmpty()) 24.dp else 6.dp,
-                  if (last) 24.dp else 6.dp, if (first) 24.dp else 6.dp,
-                ),
-              ) {
-                Column(Modifier.padding(horizontal = 4.dp, vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                  CategoryIcon(link.category, Modifier.size(24.dp))
-                  Column(Modifier.padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
-                    if (link.detail.isNotEmpty()) {
-                      Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
+          if (actions.isNotEmpty()) BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val width = maxWidth.value / LocalDensity.current.fontScale
+            val columns = if (width < 78 * actions.size) 2 else actions.size
+            val top = if (items.isEmpty()) 24.dp else 6.dp
+            Column(
+              Modifier.padding(top = 2.dp).clip(RoundedCornerShape(top, top, 24.dp, 24.dp)),
+              verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+              actions.chunked(columns).forEach { row ->
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                  row.forEach { link ->
+                    Surface(
+                      onClick = link.open,
+                      modifier = Modifier.weight(1f).fillMaxHeight(),
+                      color = colors.surfaceContainer,
+                      shape = RoundedCornerShape(6.dp),
+                    ) {
+                      Column(Modifier.padding(horizontal = 4.dp, vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        CategoryIcon(link.category, Modifier.size(24.dp))
+                        Column(Modifier.padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                          Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
+                          if (link.detail.isNotEmpty()) {
+                            Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
+                          }
+                        }
+                      }
                     }
                   }
                 }
