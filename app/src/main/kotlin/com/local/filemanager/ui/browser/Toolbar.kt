@@ -1,5 +1,7 @@
 package com.local.filemanager.ui.browser
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
@@ -11,6 +13,7 @@ import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -43,6 +46,32 @@ private fun tools(settings: SettingsStore): List<Tool> {
   }
 }
 
+@Composable
+internal fun Modifier.dock(): Modifier {
+  if (!LocalDots.current) return this
+  val surface = MaterialTheme.colorScheme.surface
+  return background(Brush.verticalGradient(listOf(surface.copy(alpha = 0f), surface.copy(alpha = .8f))))
+}
+
+@Composable
+internal fun Dock(actions: @Composable RowScope.() -> Unit) {
+  val colors = MaterialTheme.colorScheme
+  Surface(
+    shape = CircleShape,
+    color = colors.surfaceContainerHigh,
+    contentColor = colors.onSurface,
+    shadowElevation = 3.dp,
+    border = BorderStroke(0.5.dp, colors.onSurface.copy(alpha = .09f)),
+  ) {
+    Row(
+      Modifier.horizontalScroll(rememberScrollState()).padding(4.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      content = actions,
+    )
+  }
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun Toolbar(
@@ -54,26 +83,24 @@ internal fun Toolbar(
   val tools = tools(settings)
   if (tools.isEmpty()) return
   val colors = MaterialTheme.colorScheme
-  Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
+  Box(Modifier.fillMaxWidth().dock().navigationBarsPadding()
+    .padding(horizontal = 12.dp, vertical = if (LocalDots.current) 12.dp else 6.dp),
     contentAlignment = Alignment.Center) {
     if (LocalDots.current) {
-      val create = if (Tool.Folder in tools) Tool.Folder else Tool.File
-      Row(
-        Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-      ) {
+      val tabs = LocalTabs.current
+      Dock {
         for (tool in tools) {
           val enabled = writable || tool !in listOf(Tool.Folder, Tool.File, Tool.Panes)
+          val active = tool == Tool.Tabs && tabs != null && tabs.entries.any { it.tab == tabs.active }
           IconButton(
             onClick = { perform(tool) }, enabled = enabled,
-            modifier = Modifier.size(52.dp), shapes = IconButtonDefaults.shapes(shape = CircleShape),
+            modifier = Modifier.size(48.dp), shapes = IconButtonDefaults.shapes(shape = CircleShape),
             colors = IconButtonDefaults.iconButtonColors(
-              containerColor = if (tool == create) Signal else colors.inverseSurface,
-              contentColor = if (tool == create) Color.White else colors.inverseOnSurface,
-              disabledContainerColor = colors.surfaceContainerHigh,
+              containerColor = if (active) colors.onSurface.copy(alpha = .13f) else Color.Transparent,
+              contentColor = colors.onSurface,
             ),
           ) {
-            Icon(tool.icon, stringResource(tool.title), Modifier.size(24.dp))
+            Icon(tool.icon, stringResource(tool.title), Modifier.size(22.dp))
           }
         }
       }

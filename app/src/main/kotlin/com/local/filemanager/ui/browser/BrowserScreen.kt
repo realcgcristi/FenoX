@@ -51,6 +51,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -63,6 +65,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -107,7 +110,6 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -143,6 +145,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -241,6 +244,7 @@ import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.FmError
 import com.local.filemanager.ui.theme.FmAppBar
 import com.local.filemanager.ui.theme.DotMeter
+import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.theme.Signal
@@ -1022,13 +1026,10 @@ internal fun BrowserContent(
               )
             }
             else -> {
-              Text(
-                text = if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
-                style = when {
-                  dots -> MaterialTheme.typography.headlineSmall
-                  glass -> MaterialTheme.typography.titleMedium
-                  else -> MaterialTheme.typography.titleLarge
-                },
+              val title = if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName
+              if (dots) DotTitle(title) else Text(
+                text = title,
+                style = if (glass) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
@@ -1045,8 +1046,6 @@ internal fun BrowserContent(
               })
               else -> onBack
             },
-            colors = if (dots) IconButtonDefaults.iconButtonColors(containerColor = FmCardBg)
-              else IconButtonDefaults.iconButtonColors(),
             modifier = Modifier.label(if (selectionMode) R.string.rename_cancel else R.string.navigate_up),
           ) {
             if (selectionMode) CloseGlyph(tint = FmAppBarContent) else BackArrowGlyph()
@@ -1338,8 +1337,15 @@ internal fun BrowserContent(
     },
   ) { innerPadding ->
     val overlay = backdrop != null && state.entries.isNotEmpty() && !searchActive && !state.busy && state.hasAccess
+    val floating = dots && state.hasAccess && !state.loading && !searchActive && !clipboard.isActive && state.entries.isNotEmpty()
+    val direction = LocalLayoutDirection.current
+    val insets = if (floating) PaddingValues(
+      start = innerPadding.calculateStartPadding(direction),
+      top = innerPadding.calculateTopPadding(),
+      end = innerPadding.calculateEndPadding(direction),
+    ) else innerPadding
     Column(
-      modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.ground().padding(innerPadding))
+      modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.ground().padding(insets))
         .then(if (searchActive) Modifier.imePadding() else Modifier),
     ) {
       if (!glass) path()
@@ -1451,22 +1457,26 @@ internal fun BrowserContent(
                 if (overlay) Modifier.ground() else Modifier
               } else if (dots) Modifier else Modifier.background(FmCardBg)),
             verticalArrangement = Arrangement.spacedBy(when {
-              dots -> if (grid) 8.dp else 2.dp
+              dots -> if (grid) 4.dp else 0.dp
               glass -> if (compact) 3.dp else 6.dp
               else -> 0.dp
             }),
-            horizontalArrangement = Arrangement.spacedBy(if ((glass || dots) && grid) 8.dp else 0.dp),
+            horizontalArrangement = Arrangement.spacedBy(when {
+              dots && grid -> 4.dp
+              glass && grid -> 8.dp
+              else -> 0.dp
+            }),
             contentPadding = PaddingValues(
               start = if (inset) 12.dp else 0.dp,
               end = if (inset) 12.dp else 0.dp,
-              top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else if (dots) 6.dp else 10.dp,
-              bottom = if (overlay) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
+              top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else if (dots) 4.dp else 10.dp,
+              bottom = if (overlay || floating) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
             ),
           ) {
             if (hint) {
               item(span = { GridItemSpan(maxLineSpan) }) {
                 if (downloads && !selectionMode) {
-                  Arrivals(state, if (inset) 4 else 16) { active, source ->
+                  Arrivals(state, if (dots) 0 else if (inset) 4 else 16) { active, source ->
                     list.requestScrollToItem(0)
                     onArrivals(active, source)
                   }
@@ -1527,7 +1537,11 @@ internal fun BrowserContent(
           }
           FastScroll(
             list, state.entries, if (state.added && !deep) SortOption.DateNewest else state.sort, if (hint) 1 else 0,
-            Modifier.align(Alignment.TopEnd).then(if (overlay) Modifier.padding(innerPadding) else Modifier),
+            Modifier.align(Alignment.TopEnd).then(when {
+              overlay -> Modifier.padding(innerPadding)
+              floating -> Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+              else -> Modifier
+            }),
           )
         }
       }
@@ -1723,7 +1737,7 @@ private fun SelectionActionBar(
   val single = selectedEntries.singleOrNull()
   var expanded by remember { mutableStateOf(false) }
   val canShare = selectedEntries.none { it.isDirectory }
-  Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
+  Box(Modifier.fillMaxWidth().dock().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
     SelectionDock(backdrop) {
       SelectionAction(stringResource(R.string.action_copy), enabled, onCopy) { CopyGlyph() }
       SelectionAction(stringResource(R.string.action_cut), enabled, onCut) { CutGlyph() }
@@ -1824,11 +1838,7 @@ private fun SelectionActionBar(
 @Composable
 private fun SelectionDock(backdrop: LayerBackdrop?, actions: @Composable RowScope.() -> Unit) {
   if (LocalDots.current) {
-    Row(
-      Modifier.horizontalScroll(rememberScrollState()),
-      horizontalArrangement = Arrangement.spacedBy(4.dp),
-      content = actions,
-    )
+    Dock(actions)
     return
   }
   val glass = LocalGlass.current
@@ -1854,15 +1864,13 @@ private fun SelectionAction(
   if (LocalDots.current) {
     val ink = if (!enabled) FmTextSecondary else if (destructive) Signal else FmTextPrimary
     Column(
-      Modifier.widthIn(min = 68.dp).clip(RoundedCornerShape(24.dp))
+      Modifier.widthIn(min = 58.dp).heightIn(min = 52.dp).clip(RoundedCornerShape(24.dp))
         .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
       horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(4.dp),
+      verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
     ) {
-      Box(Modifier.size(48.dp).background(FmCardBg, CircleShape), contentAlignment = Alignment.Center) {
-        CompositionLocalProvider(LocalContentColor provides ink, content = icon)
-      }
-      Text(label, Modifier.padding(horizontal = 4.dp), color = if (enabled) FmTextPrimary else FmTextSecondary,
+      CompositionLocalProvider(LocalContentColor provides ink, content = icon)
+      Text(label, Modifier.padding(horizontal = 6.dp), color = if (enabled) FmTextPrimary else FmTextSecondary,
         style = MaterialTheme.typography.labelSmall, maxLines = 1)
     }
     return
@@ -2186,8 +2194,7 @@ private fun BreadcrumbBar(
   val dots = LocalDots.current
   LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
   Row(
-    modifier = if (dots) Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
-      .background(FmCardBg, CircleShape)
+    modifier = if (dots) Modifier.fillMaxWidth().padding(horizontal = 4.dp)
     else Modifier.fillMaxWidth().background(if (LocalGlass.current) Color.Transparent else FmAppBar)
       .padding(start = 8.dp, end = 8.dp, bottom = 12.dp, top = 4.dp),
     verticalAlignment = Alignment.CenterVertically,
@@ -2251,14 +2258,13 @@ private fun BreadcrumbBar(
         ) {
           Text(
             segment.name,
-            if (current && dots) Modifier.drawWithContent {
-              drawContent()
-              val x = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Ltr) 9.dp.toPx() else size.width - 9.dp.toPx()
-              drawCircle(Signal, 3.5.dp.toPx(), androidx.compose.ui.geometry.Offset(x, size.height / 2))
-            }.padding(start = 18.dp, end = 10.dp, top = 12.dp, bottom = 12.dp)
-            else Modifier.padding(horizontal = if (dots) 6.dp else if (LocalGlass.current) 8.dp else 12.dp, vertical = 14.dp),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = if (current && (LocalGlass.current || dots)) FontWeight.Bold else null,
+            Modifier.padding(horizontal = if (dots) 6.dp else if (LocalGlass.current) 8.dp else 12.dp, vertical = 14.dp),
+            style = if (dots) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelLarge,
+            fontWeight = when {
+              current && dots -> FontWeight.Medium
+              current && LocalGlass.current -> FontWeight.Bold
+              else -> null
+            },
           )
         }
       }
@@ -2266,11 +2272,8 @@ private fun BreadcrumbBar(
     IconButton(
       onClick = onToggleGrid,
       modifier = Modifier.glass(backdrop).label(if (grid) R.string.list_view else R.string.grid_view),
-      colors = if (dots && grid) IconButtonDefaults.iconButtonColors(containerColor = FmTextPrimary)
-        else IconButtonDefaults.iconButtonColors(),
     ) {
-      Icon(if (grid) Icons.AutoMirrored.Rounded.List else Icons.Rounded.GridView, null,
-        tint = if (dots && grid) FmAppBar else FmAppBarContent)
+      Icon(if (grid) Icons.AutoMirrored.Rounded.List else Icons.Rounded.GridView, null, tint = FmAppBarContent)
     }
   }
 }
@@ -2307,7 +2310,7 @@ private val statistics = Dispatchers.IO.limitedParallelism(2)
 private fun Arrivals(state: BrowserUiState, inset: Int, change: (Boolean, String?) -> Unit) {
   var expanded by remember { mutableStateOf(false) }
   Row(
-    Modifier.fillMaxWidth().padding(horizontal = inset.dp, vertical = 4.dp),
+    Modifier.fillMaxWidth().padding(horizontal = inset.dp, vertical = if (LocalDots.current) 0.dp else 4.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
     FilterChip(
@@ -2376,10 +2379,10 @@ private fun FileRow(
     animationSpec = spring(dampingRatio = 0.62f, stiffness = 520f),
   )
   val shape = if (dots && !grid) {
-    val top = if (first) 24.dp else 5.dp
-    val bottom = if (last) 24.dp else 5.dp
+    val top = if (first) 22.dp else 0.dp
+    val bottom = if (last) 22.dp else 0.dp
     RoundedCornerShape(top, top, bottom, bottom)
-  } else RoundedCornerShape(if (grid) 24.dp else 22.dp)
+  } else RoundedCornerShape(if (dots) 16.dp else if (grid) 24.dp else 22.dp)
   val surface = if (glass) {
     val ring = if (selected || marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier
     Modifier.crystal(shape).then(ring)
@@ -2431,7 +2434,7 @@ private fun FileRow(
       scaleY = scale
     }
     if (entry.isDirectory) {
-      val size = icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass) 44.dp else 40.dp)
+      val size = icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass || dots) 44.dp else 40.dp)
       StyledFolder(entry.path, size) { FolderThumbnail(folder, size, badgeFor(entry.name)) }
     } else {
       var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
@@ -2490,7 +2493,7 @@ private fun FileRow(
   }
 
   if (grid) {
-    Column(target.padding(if (glass || dots) 7.dp else 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(target.padding(if (glass) 7.dp else 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
       Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
         visual()
         if (selectionMode) {
