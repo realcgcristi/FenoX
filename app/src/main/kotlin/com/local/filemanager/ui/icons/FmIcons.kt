@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.ui.editor.code
+import com.local.filemanager.ui.theme.LocalDots
 import java.util.Locale
 
 @Composable
@@ -135,7 +136,9 @@ fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadg
   }
   Box(modifier.size(40.dp), contentAlignment = Alignment.Center) {
     val fill = tint.takeOrElse { MaterialTheme.colorScheme.primary }
-    Icon(Icons.Rounded.Folder, null, Modifier.fillMaxSize(), fill)
+    if (LocalDots.current && tint == Color.Unspecified && symbol == null) {
+      Glyph(Doticon.Folder, Modifier.fillMaxSize().padding(1.dp), fill)
+    } else Icon(Icons.Rounded.Folder, null, Modifier.fillMaxSize(), fill)
     if (symbol != null) {
       Icon(symbol, null, Modifier.padding(top = 4.dp).fillMaxSize(0.45f), if (fill.luminance() > 0.18f) Color.Black else Color.White)
     }
@@ -163,6 +166,20 @@ fun fileKindFor(name: String): FileKind {
 
 @Composable
 fun FileRowIcon(modifier: Modifier = Modifier, kind: FileKind = FileKind.Other) {
+  if (LocalDots.current) {
+    val glyph = when (kind) {
+      FileKind.Image -> Doticon.Images
+      FileKind.Audio -> Doticon.Audio
+      FileKind.Video -> Doticon.Video
+      FileKind.Document, FileKind.Other -> Doticon.Document
+      FileKind.Apk -> Doticon.Apps
+      else -> null
+    }
+    if (glyph != null) {
+      Glyph(glyph, modifier.size(40.dp).padding(4.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+      return
+    }
+  }
   val symbol = when (kind) {
     FileKind.Code -> Icons.Rounded.Code
     FileKind.Image -> Icons.Rounded.Image

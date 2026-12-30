@@ -27,32 +27,24 @@ import com.local.filemanager.R
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.Icon
+import com.local.filemanager.ui.icons.Doticon
+import com.local.filemanager.ui.icons.Glyph
 import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.theme.Signal
 
-// doticons 16, one bit per dot
-private val symbols = mapOf(
-  HomeCategory.Downloads to intArrayOf(2016, 8184, 16380, 32766, 32766, 65151, 65151, 65151, 63519, 64575, 65151, 32766, 32766, 16380, 8184, 2016),
-  HomeCategory.Images to intArrayOf(0, 2016, 4080, 32766, 65535, 64575, 64479, 63471, 63471, 63471, 63471, 64479, 64575, 65535, 32766, 0),
-  HomeCategory.Video to intArrayOf(2016, 8184, 16380, 32766, 32766, 65535, 64767, 64575, 64575, 64767, 65535, 32766, 32766, 16380, 8184, 2016),
-  HomeCategory.Audio to intArrayOf(0, 112, 248, 504, 4088, 8184, 8184, 8184, 8184, 8184, 8184, 4088, 504, 248, 112, 0),
-  HomeCategory.Documents to intArrayOf(8096, 16304, 16312, 16316, 16256, 16380, 16380, 16380, 16380, 16380, 16380, 16380, 16380, 16380, 16380, 8184),
-  HomeCategory.Apps to intArrayOf(0, 0, 0, 4104, 4104, 4080, 8184, 16380, 29646, 29646, 65535, 65535, 0, 0, 0, 0),
-)
-
 @Composable
 private fun Symbol(link: HomeLink) {
-  val glyph = symbols[link.category]
-  val ink = LocalContentColor.current
-  if (glyph == null) Icon(link.icon, null, Modifier.size(36.dp))
-  else Canvas(Modifier.size(38.dp)) {
-    val step = size.minDimension / 16
-    glyph.forEachIndexed { y, row ->
-      for (x in 0..15) if (row and (32768 shr x) != 0) {
-        drawCircle(ink, step * .39f, Offset((x + .5f) * step, (y + .5f) * step))
-      }
-    }
+  val glyph = when (link.category) {
+    HomeCategory.Downloads -> Doticon.Download
+    HomeCategory.Images -> Doticon.Images
+    HomeCategory.Video -> Doticon.Video
+    HomeCategory.Audio -> Doticon.Audio
+    HomeCategory.Documents -> Doticon.Document
+    HomeCategory.Apps -> Doticon.Apps
+    else -> null
   }
+  if (glyph == null) Icon(link.icon, null, Modifier.size(36.dp))
+  else Glyph(glyph, Modifier.size(38.dp))
 }
 
 @Composable
