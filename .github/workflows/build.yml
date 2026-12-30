@@ -24,11 +24,21 @@ jobs:
         with:
           packages: platform-tools platforms;android-37.0 build-tools;36.0.0
       - id: apk
-        run: ./gradlew assembleDebug --no-configuration-cache
+        run: ./gradlew assembleDebug assembleRelease --no-configuration-cache
       - uses: actions/upload-artifact@v4
         with:
           name: FenoX
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: inspect release
+        run: |
+          apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep '^package:'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FenoX-unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
       - name: free space for the emulator
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc
