@@ -55,7 +55,7 @@ private fun font(size: Int, line: Int, weight: Int = 400) = TextStyle(
   letterSpacing = if (size >= 32) (-1.1).sp else 0.sp,
 )
 
-private val type = Typography(
+internal val MetroType = Typography(
   fontFamily = face,
   displayLarge = font(58, 68, 300),
   displayMedium = font(48, 56, 300),
@@ -75,11 +75,11 @@ private val type = Typography(
 )
 
 private val square = androidx.compose.foundation.shape.RoundedCornerShape(0.dp)
-private val shapes = Shapes(square, square, square, square, square)
+internal val MetroShapes = Shapes(square, square, square, square, square)
 
 @Composable
-internal fun Metro(night: Boolean, black: Boolean, index: Int, content: @Composable () -> Unit) {
-  val colors = remember(night, black, index) {
+internal fun metroColors(night: Boolean, black: Boolean, index: Int) =
+  remember(night, black, index) {
     val accent = accents.getOrNull(index)?.second ?: MetroBlue
     val paper = if (night) Color.Black else Color.White
     val ink = if (night) Color.White else Color.Black
@@ -101,10 +101,6 @@ internal fun Metro(night: Boolean, black: Boolean, index: Int, content: @Composa
       error = if (night) Color(0xFFFF867D) else Color(0xFFBB1010), onError = paper,
     )
   }
-  CompositionLocalProvider(LocalMetro provides true) {
-    MaterialTheme(colorScheme = colors, shapes = shapes, typography = type, content = content)
-  }
-}
 
 @Composable
 internal fun Modifier.tilt(onClick: () -> Unit): Modifier {

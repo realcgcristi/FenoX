@@ -86,21 +86,22 @@ fun FileManagerTheme(
   accent: Int = 0,
   content: @Composable () -> Unit,
 ) {
-  if (metro) {
-    Metro(darkTheme, amoled, accent, content)
-    return
-  }
   val base = if (darkTheme) dark else light
   val paper = if (darkTheme) Color(0xFF0D0D0D) else Color(0xFFE7E7E7)
-  val colors = if (dots) {
+  val colors = if (metro) metroColors(darkTheme, amoled, accent) else if (dots) {
     if (amoled) blackDots else if (darkTheme) nightDots else dayDots
   } else if (amoled) black else if (glass) base.copy(
     surface = paper, background = paper,
     surfaceContainer = if (darkTheme) Color(0xFF222222) else Color.White,
     outlineVariant = if (darkTheme) Color(0xFF3A3A3A) else Color(0xFFD8D8D8),
   ) else base
-  CompositionLocalProvider(LocalGlass provides glass, LocalOpaque provides opaque, LocalDots provides dots) {
-    MaterialExpressiveTheme(colorScheme = colors, typography = if (dots) DotType else Typography, content = content)
+  CompositionLocalProvider(
+    LocalGlass provides glass, LocalOpaque provides opaque, LocalDots provides dots, LocalMetro provides metro,
+  ) {
+    MaterialExpressiveTheme(
+      colorScheme = colors, shapes = if (metro) MetroShapes else null,
+      typography = if (metro) MetroType else if (dots) DotType else Typography, content = content,
+    )
   }
 }
 
