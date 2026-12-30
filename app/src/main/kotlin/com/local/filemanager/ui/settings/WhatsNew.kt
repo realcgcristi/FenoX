@@ -11,6 +11,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.CleaningServices
+import androidx.compose.material.icons.rounded.Draw
+import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.Downloading
 import androidx.compose.material.icons.rounded.DriveFileMove
@@ -95,19 +98,23 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Note(Icons.Rounded.Search, R.string.new_find)
-        Note(Icons.Rounded.FolderCopy, R.string.new_verify)
-        Note(Icons.Rounded.DocumentScanner, R.string.new_scan)
-        Note(Icons.Rounded.Downloading, R.string.new_arrivals)
-        Note(Icons.Rounded.Dns, R.string.new_drives)
-        Note(Icons.Rounded.Sell, R.string.new_picker)
-        for (release in listOf("1.9", "1.8")) {
+        Note(Icons.Rounded.PictureAsPdf, R.string.new_pdf)
+        Note(Icons.Rounded.Draw, R.string.new_markup)
+        Note(Icons.Rounded.CleaningServices, R.string.new_cleanup)
+        for (release in listOf("2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
           }
-          if (show && release == "1.9") {
+          if (show && release == "2.0") {
+            Note(Icons.Rounded.Search, R.string.new_find)
+            Note(Icons.Rounded.FolderCopy, R.string.new_verify)
+            Note(Icons.Rounded.DocumentScanner, R.string.new_scan)
+            Note(Icons.Rounded.Downloading, R.string.new_arrivals)
+            Note(Icons.Rounded.Dns, R.string.new_drives)
+            Note(Icons.Rounded.Sell, R.string.new_picker)
+          } else if (show && release == "1.9") {
             Note(Icons.Rounded.Downloading, R.string.new_packs)
             Note(Icons.Rounded.Language, R.string.new_language)
           } else if (show) for ((icon, note) in previous) Note(icon, note)

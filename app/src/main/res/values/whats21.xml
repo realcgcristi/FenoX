@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="new_pdf">edit a PDF offline. merge, split or rearrange pages and save a copy.</string>
+    <string name="new_markup">tap markup to add text, highlight, draw or sign by hand.</string>
+    <string name="new_cleanup">open storage analysis to review cleanup suggestions. you pick what goes to trash.</string>
+</resources>
