@@ -144,7 +144,7 @@ fun HomeScreen(
   onDocuments: () -> Unit,
   onOpenMedia: (MediaKind) -> Unit,
   onOpenSettings: () -> Unit,
-  onProviders: () -> Unit,
+  onProviders: (String?) -> Unit,
   onRemote: () -> Unit,
   onLibrary: (Boolean) -> Unit,
   onTrash: () -> Unit,
@@ -191,6 +191,7 @@ fun HomeScreen(
   }
 
   HomeContent(
+    drives = { Drives(onProviders) },
     stats = stats,
     refreshing = refreshing,
     layout = layout,
@@ -224,7 +225,7 @@ fun HomeScreen(
         HomeCategory.Tags -> if (hasAccess) collections() else requestAccess()
         HomeCategory.NewFiles -> if (hasAccess) onLibrary(false) else requestAccess()
         HomeCategory.Trash -> onTrash()
-        HomeCategory.Providers -> onProviders()
+        HomeCategory.Providers -> onProviders(null)
         HomeCategory.Remote -> onRemote()
       }
     },
@@ -234,6 +235,7 @@ fun HomeScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HomeContent(
+  drives: @Composable () -> Unit = {},
   stats: HomeStats,
   hasAccess: Boolean,
   snackbarHostState: SnackbarHostState,
@@ -255,6 +257,7 @@ internal fun HomeContent(
   )
   if (LocalGlass.current) {
     GlassHome(
+      drives = drives,
       stats = stats,
       hasAccess = hasAccess,
       snackbarHostState = snackbarHostState,
@@ -359,6 +362,7 @@ internal fun HomeContent(
           links.analysis?.let { link ->
             Shortcut(link, first = false, last = true)
           }
+          if (hasAccess) drives()
           if (links.pinned.isNotEmpty()) {
             Section(R.string.home_pinned)
             links.pinned.forEachIndexed { index, link ->

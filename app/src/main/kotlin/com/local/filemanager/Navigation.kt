@@ -259,7 +259,7 @@ private fun Destinations(settingsStore: SettingsStore) {
               HomeScreen(
                 active = currentKey == Home,
                 onOpenFolder = { path -> browse(path ?: root) },
-                onProviders = { backStack.add(Connections) },
+                onProviders = { backStack.add(Connections(it)) },
                 onTrash = { backStack.add(Bin) },
                 onRemote = { backStack.add(Server) },
                 onLibrary = { backStack.add(if (it) LibraryKey(true) else Analysis(StoragePage.Recent.name)) },
@@ -326,7 +326,7 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<HexFile> { key -> HexViewer(key.path, ::goBack) }
             entry<TextFile> { key -> Editor(key.path, ::goBack, line = key.line) }
             entry<PreviewFile> { key -> Viewer(key.path, ::goBack, key.page) }
-            entry<Connections> { Providers(::goBack) }
+            entry<Connections> { Providers(::goBack, it.tree) }
             entry<Bin> { TrashScreen(::goBack) }
             entry<Server> {
               RemoteScreen(::goBack, { uri, title -> backStack.add(VideoPlayer(uri, title)) }, ::playAudio)

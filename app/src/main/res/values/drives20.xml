@@ -1,0 +1,4 @@
+<resources>
+    <string name="drive_read_only">Read only</string>
+    <string name="drive_access">Choose a folder on this drive to open it.</string>
+</resources>

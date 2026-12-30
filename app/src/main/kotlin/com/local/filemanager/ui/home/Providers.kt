@@ -170,13 +170,20 @@ private fun ContentResolver.copy(source: Uri, target: Uri?, parent: Uri?) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Providers(onBack: () -> Unit) {
+fun Providers(onBack: () -> Unit, initial: String? = null) {
   val context = LocalContext.current
   val resources = LocalResources.current
   val resolver = context.contentResolver
   val scope = rememberCoroutineScope()
   val snackbar = remember { SnackbarHostState() }
-  var path by rememberSaveable { mutableStateOf(arrayListOf<Uri>()) }
+  var path by rememberSaveable(initial) {
+    val start = arrayListOf<Uri>()
+    if (initial != null) {
+      val tree = Uri.parse(initial)
+      start += DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+    }
+    mutableStateOf(start)
+  }
   val folder = path.lastOrNull()
   var pending by rememberSaveable { mutableStateOf<Uri?>(null) }
   var page by remember(folder) { mutableStateOf<Page?>(null) }
@@ -188,7 +195,7 @@ fun Providers(onBack: () -> Unit) {
     scope.launch { snackbar.showSnackbar(resources.getString(message)) }
   }
   fun back() {
-    if (path.isEmpty()) onBack() else path = ArrayList(path.dropLast(1))
+    if (path.isEmpty() || initial != null && path.size == 1) onBack() else path = ArrayList(path.dropLast(1))
   }
   BackHandler(enabled = folder != null) { back() }
   LaunchedEffect(folder, version) {

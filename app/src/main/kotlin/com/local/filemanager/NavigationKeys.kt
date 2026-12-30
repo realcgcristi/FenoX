@@ -17,7 +17,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class PreviewFile(val path: String, val page: Int = 0) : NavKey
 
-@Serializable data object Connections : NavKey
+@Serializable data class Connections(val tree: String? = null) : NavKey
 
 @Serializable data object Bin : NavKey
 

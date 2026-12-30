@@ -76,6 +76,7 @@ import java.io.File
 
 @Composable
 internal fun GlassHome(
+  drives: @Composable () -> Unit,
   stats: HomeStats,
   hasAccess: Boolean,
   snackbarHostState: SnackbarHostState,
@@ -180,6 +181,7 @@ internal fun GlassHome(
                   Entry(downloads.title, downloads.icon, downloads.detail, primary = true, onClick = downloads.open)
                 }
               }
+              drives()
               Entries(R.string.home_pinned, links.pinned)
             } else {
               Permission(onGrantAccess)
