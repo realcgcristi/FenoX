@@ -38,7 +38,7 @@ internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composab
     onDismissRequest = dismiss,
     sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
     shape = shape,
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    containerColor = if (LocalMetro.current) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow,
     contentColor = FmTextPrimary,
   ) {
     Column(
@@ -47,7 +47,7 @@ internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composab
     ) {
       Text(
         title, Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp).semantics { heading() },
-        style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.MiddleEllipsis,
+        style = if (LocalMetro.current) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.MiddleEllipsis,
       )
       content()
     }

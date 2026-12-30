@@ -5,7 +5,11 @@ import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
@@ -176,6 +180,26 @@ internal fun Modifier.turn(row: Int = 0): Modifier {
     rotationY = if (rtl) -degrees else degrees
     transformOrigin = TransformOrigin(if (rtl) 1.052f else -.052f, .5f)
     cameraDistance = size.width.coerceAtLeast(1f) * 1.8f
+  }
+}
+
+@Composable
+internal fun Traveling(modifier: Modifier) {
+  val color = MaterialTheme.colorScheme.primary
+  val motion = LocalMotion.current
+  val clock = if (motion) rememberInfiniteTransition(label = "progress").animateFloat(
+    0f, 1f, infiniteRepeatable(tween(2650, easing = LinearEasing)), label = "dots",
+  ) else null
+  Canvas(modifier.width(240.dp).height(5.dp).progressSemantics()) {
+    for (i in 0..4) {
+      val step = if (clock == null) .5f else (clock.value - i * .041f) * 1.36f
+      if (step < 0f || step > 1f) continue
+      val t = (step - .5f) * 2f
+      val center = size.width * (.5f + .3f * t * t * t + .2f * t)
+      val pos = if (motion) center else center + (i - 2) * 12.dp.toPx()
+      val left = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Ltr) pos else size.width - pos
+      drawCircle(color, 2.dp.toPx(), Offset(left, size.height / 2))
+    }
   }
 }
 

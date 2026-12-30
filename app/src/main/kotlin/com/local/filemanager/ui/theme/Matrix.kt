@@ -101,6 +101,10 @@ internal fun Matrix(value: String, height: TextUnit, description: String, modifi
 internal fun LoadingBar(modifier: Modifier = Modifier, progress: (() -> Float)? = null) {
   when {
     LocalDots.current -> DotMeter(progress?.invoke(), modifier.width(240.dp).height(8.dp))
+    LocalMetro.current && progress == null -> Traveling(modifier)
+    LocalMetro.current && progress != null -> androidx.compose.material3.LinearProgressIndicator(
+      progress, modifier, strokeCap = StrokeCap.Butt, gapSize = 0.dp, drawStopIndicator = {},
+    )
     progress == null -> LinearWavyProgressIndicator(modifier)
     else -> LinearWavyProgressIndicator(progress = progress, modifier = modifier)
   }

@@ -231,6 +231,16 @@ fun ActionButton(
   enabled: Boolean = true,
   content: @Composable RowScope.() -> Unit,
 ) {
+  if (LocalMetro.current) {
+    val ink = MaterialTheme.colorScheme.onSurface
+    Button(
+      onClick, modifier, enabled, shape = androidx.compose.ui.graphics.RectangleShape,
+      colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = ink),
+      border = androidx.compose.foundation.BorderStroke(2.5.dp, ink.copy(alpha = if (enabled) 1f else .38f)),
+      content = content,
+    )
+    return
+  }
   Button(
     onClick, modifier.crystal(selected = enabled), enabled,
     colors = actionColors(),
