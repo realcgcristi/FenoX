@@ -288,7 +288,7 @@ internal fun HomeContent(
     topBar = {
       val actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
         if (hasAccess) {
-          IconButton(onClick = onSearch) {
+          if (!dots) IconButton(onClick = onSearch) {
             Icon(Icons.Rounded.Search, stringResource(R.string.storage_search))
           }
           Customize(links)
@@ -393,11 +393,11 @@ internal fun HomeContent(
         val categories = @Composable categories@{
           val items = links.categories
           val actions = links.actions
-          if (!wide && (items.isNotEmpty() || actions.isNotEmpty())) Section(R.string.categories)
           if (dots) {
-            Dashboard(links)
+            Dashboard(links, onSearch, wide)
             return@categories
           }
+          if (!wide && (items.isNotEmpty() || actions.isNotEmpty())) Section(R.string.categories)
           val bottom = if (actions.isEmpty()) 24.dp else 6.dp
           val gap = 2.dp
           val corner = 6.dp

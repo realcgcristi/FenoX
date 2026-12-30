@@ -8,17 +8,19 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material3.*
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -26,25 +28,50 @@ import androidx.compose.ui.unit.sp
 import com.local.filemanager.R
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatSize
-import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.icons.Doticon
 import com.local.filemanager.ui.icons.Glyph
+import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.theme.Signal
 
 @Composable
-private fun Symbol(link: HomeLink) {
-  val glyph = when (link.category) {
-    HomeCategory.Downloads -> Doticon.Download
-    HomeCategory.Images -> Doticon.Images
-    HomeCategory.Video -> Doticon.Video
-    HomeCategory.Audio -> Doticon.Audio
-    HomeCategory.Documents -> Doticon.Document
-    HomeCategory.Apps -> Doticon.Apps
-    else -> null
+private fun Dial(storage: StorageInfo, link: HomeLink, modifier: Modifier) {
+  val colors = MaterialTheme.colorScheme
+  val ink = colors.onSurface
+  val percent = storage.usedPercent.coerceIn(0, 100)
+  val ready = storage.totalBytes > 0
+  val marker = if (ready) storage.usedBytes.toFloat() / storage.totalBytes * 360f else 0f
+  Box(
+    modifier.aspectRatio(1f).clip(CircleShape).background(colors.surfaceContainer)
+      .clickable(onClick = link.open),
+    contentAlignment = Alignment.Center,
+  ) {
+    Canvas(Modifier.fillMaxSize().padding(10.dp)) {
+      val radius = size.minDimension / 2
+      for (i in 0 until 60) {
+        val major = i % 5 == 0
+        val length = radius * if (major) .135f else .074f
+        val color = if (i * 6 < marker) ink else ink.copy(alpha = if (major) .48f else .23f)
+        rotate(i * 6f) {
+          drawLine(color, Offset(center.x, 0f), Offset(center.x, length), if (major) 1.8.dp.toPx() else 1.dp.toPx(), StrokeCap.Round)
+        }
+      }
+      if (ready) rotate(marker) {
+        val end = Offset(center.x, radius * .15f)
+        drawLine(Signal, Offset(center.x, 0f), end, 2.dp.toPx(), StrokeCap.Round)
+        drawCircle(Signal, 3.5.dp.toPx(), end)
+      }
+    }
+    Column(
+      Modifier.fillMaxWidth(.7f),
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      if (ready) Matrix("$percent%", if (percent == 100) 22.sp else 26.sp,
+        stringResource(R.string.storage_used_percent, percent))
+      Text(link.title, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+    }
   }
-  if (glyph == null) Icon(link.icon, null, Modifier.size(36.dp))
-  else Glyph(glyph, Modifier.size(38.dp))
 }
 
 @Composable
@@ -52,92 +79,135 @@ internal fun Storage(storage: StorageInfo, refreshing: Boolean, analysis: HomeLi
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   val ready = storage.totalBytes > 0
-  val percent = storage.usedPercent.coerceIn(0, 100)
-  val joint = if (analysis == null) 20.dp else 5.dp
-  Surface(
-    onClick = open, color = colors.surfaceContainer, contentColor = colors.onSurface,
-    shape = RoundedCornerShape(20.dp, 20.dp, joint, joint),
-  ) {
-    Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-      Column(Modifier.weight(1f)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-          Text(stringResource(R.string.cat_internal_storage), Modifier.weight(1f, fill = false), style = type.titleMedium)
-          Spacer(Modifier.width(6.dp))
-          Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(18.dp))
+  val title = stringResource(R.string.cat_internal_storage)
+  val free = if (ready) stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes))
+    else stringResource(if (refreshing) R.string.loading else R.string.unknown)
+  BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val small = maxWidth.value / LocalDensity.current.fontScale < 295
+    val split = analysis != null && !small
+    val side = if (split) minOf(222.dp, (maxWidth - 12.dp) / 2) else 142.dp
+    Column {
+      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (analysis != null && !small) Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+          Dial(storage, analysis, Modifier.size(side))
         }
-        Spacer(Modifier.height(20.dp))
-        if (ready) {
-          Matrix("$percent%", 38.sp, stringResource(R.string.storage_used_percent, percent))
-          Spacer(Modifier.height(10.dp))
-          Text(
-            stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
-            style = type.bodyMedium, color = colors.onSurfaceVariant,
-          )
-        } else Text(stringResource(if (refreshing) R.string.loading else R.string.unknown))
-      }
-      if (ready) {
-        val dim = if (colors.surface.luminance() < .5f) Color(0xFF464646) else Color(0xFFE0E0E0)
-        val ink = colors.onSurface
-        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-        BoxWithConstraints(Modifier.fillMaxWidth(.36f), contentAlignment = Alignment.CenterEnd) {
-          Canvas(Modifier.size(minOf(maxWidth, 120.dp))) {
-            val step = size.minDimension / 10
-            for (i in 0..99) {
-              val column = if (rtl) 9 - i / 10 else i / 10
-              val center = Offset((column + .5f) * step, (9.5f - i % 10) * step)
-              drawCircle(when {
-                i == percent - 1 -> Signal
-                i < percent -> ink
-                else -> dim
-              }, step * .345f, center)
+        Surface(
+          modifier = Modifier.weight(1f), onClick = open, color = colors.surfaceContainer, shape = RoundedCornerShape(24.dp),
+        ) {
+          Column(
+            Modifier.heightIn(min = side).padding(14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceEvenly,
+          ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+              Text(title, Modifier.weight(1f, fill = false), style = type.titleSmall, textAlign = TextAlign.Center)
+              Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(16.dp))
             }
+            Glyph(Doticon.Folder, Modifier.size(if (split) 64.dp else 52.dp))
+            Text(free, style = type.titleMedium, textAlign = TextAlign.Center)
+            if (ready) Text(
+              stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
+              style = type.bodySmall, color = colors.onSurfaceVariant, textAlign = TextAlign.Center,
+            )
           }
         }
       }
-    }
-  }
-  if (analysis != null) {
-    Surface(
-      onClick = analysis.open, modifier = Modifier.padding(top = 4.dp), color = colors.surfaceContainer,
-      shape = RoundedCornerShape(5.dp, 5.dp, 20.dp, 20.dp),
-    ) {
-      Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 18.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Icon(analysis.icon, null, Modifier.size(22.dp))
-        Text(analysis.title, Modifier.weight(1f), style = type.titleSmall)
-        if (ready) Text(stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
-          Modifier.weight(.86f), style = type.bodySmall, color = colors.onSurfaceVariant, textAlign = TextAlign.End)
-        Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(18.dp))
+      if (analysis != null && small) {
+        Surface(onClick = analysis.open, modifier = Modifier.padding(top = 8.dp), shape = RoundedCornerShape(20.dp), color = colors.surfaceContainer) {
+          Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(analysis.title, Modifier.weight(1f), style = type.titleMedium)
+            if (ready) Matrix("${storage.usedPercent}%", 19.sp, analysis.detail)
+          }
+        }
       }
     }
   }
 }
 
 @Composable
-internal fun Dashboard(links: Shortcuts) {
+private fun Quick(link: HomeLink?, search: () -> Unit) {
+  val colors = MaterialTheme.colorScheme
+  Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    if (link != null) {
+      Surface(
+        modifier = Modifier.weight(1f).fillMaxHeight(), onClick = link.open, shape = CircleShape,
+        color = Color(0xFFD71920), contentColor = Color.White,
+      ) {
+        Row(
+          Modifier.heightIn(min = 60.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        ) {
+          Icon(link.icon, null)
+          Column {
+            Text(link.title, style = MaterialTheme.typography.titleSmall)
+            Text(link.detail, style = MaterialTheme.typography.bodySmall)
+          }
+        }
+      }
+    }
+    Surface(
+      modifier = Modifier.weight(1f).fillMaxHeight(), onClick = search, shape = CircleShape,
+      color = colors.surfaceContainer,
+    ) {
+      Row(
+        Modifier.heightIn(min = 60.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+      ) {
+        Icon(Icons.Outlined.Search, null)
+        Text(stringResource(R.string.storage_search), style = MaterialTheme.typography.titleSmall)
+      }
+    }
+  }
+}
+
+private val symbols = mapOf(
+  HomeCategory.Downloads to Doticon.Download,
+  HomeCategory.Images to Doticon.Images,
+  HomeCategory.Video to Doticon.Video,
+  HomeCategory.Audio to Doticon.Audio,
+  HomeCategory.Documents to Doticon.Document,
+  HomeCategory.Apps to Doticon.Apps,
+)
+
+@Composable
+internal fun Dashboard(links: Shortcuts, search: () -> Unit, wide: Boolean) {
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
-  BoxWithConstraints(Modifier.fillMaxWidth()) {
+  BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (wide) 0.dp else 12.dp)) {
     val width = maxWidth.value / LocalDensity.current.fontScale
-    val columns = when {
-      width >= 660 -> 6
-      width >= 324 && links.categories.size != 4 -> 3
-      width >= 206 -> 2
-      else -> 1
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-      links.categories.chunked(columns).forEach { group ->
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-          group.forEach { link ->
-            Surface(
-              onClick = link.open, modifier = Modifier.weight(1f).fillMaxHeight(),
-              shape = RoundedCornerShape(16.dp), color = colors.surfaceContainer, contentColor = colors.onSurface,
-            ) {
-              Column(Modifier.padding(14.dp)) {
-                Text(link.title, style = type.titleSmall)
-                Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
-                Spacer(Modifier.height(16.dp))
-                Symbol(link)
+    val columns = if (width >= 306) 3 else if (width >= 186) 2 else 1
+    Column {
+      Quick(links.categories.firstOrNull(), search)
+      if (links.categories.size > 1) Spacer(Modifier.height(16.dp))
+      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        links.categories.drop(1).chunked(columns).forEach { group ->
+          Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            for (link in group) {
+              Surface(
+                onClick = link.open, modifier = Modifier.weight(1f).fillMaxHeight(),
+                shape = RoundedCornerShape(18.dp), color = colors.surfaceContainer,
+              ) {
+                if (group.size < 3 && width >= group.size * 156) {
+                  Row(
+                    Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                  ) {
+                    Icon(link.icon, null, Modifier.size(26.dp))
+                    Column {
+                      Text(link.title, style = type.titleSmall)
+                      Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
+                    }
+                  }
+                } else Column(
+                  Modifier.padding(horizontal = 6.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                  val icon = symbols[link.category]
+                  if (icon == null) Icon(link.icon, null, Modifier.size(44.dp))
+                  else Glyph(icon, Modifier.size(44.dp))
+                  Spacer(Modifier.height(12.dp))
+                  Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
+                  Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
+                }
               }
             }
           }
@@ -145,14 +215,16 @@ internal fun Dashboard(links: Shortcuts) {
       }
       if (links.actions.isNotEmpty()) {
         val count = if (width >= 78 * links.actions.size) links.actions.size else if (width > 156) 2 else 1
-        Spacer(Modifier.height(10.dp))
-        links.actions.chunked(count).forEach { group ->
+        Spacer(Modifier.height(20.dp))
+        for (group in links.actions.chunked(count)) {
           Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             for (link in group) {
-              Column(Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable(onClick = link.open),
-                horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.size(54.dp).background(colors.surfaceContainer, CircleShape), contentAlignment = Alignment.Center) {
-                  Icon(link.icon, null, Modifier.size(24.dp))
+              Column(
+                Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable(onClick = link.open).padding(bottom = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+              ) {
+                Box(Modifier.size(58.dp).background(colors.surfaceContainer, CircleShape), contentAlignment = Alignment.Center) {
+                  Icon(link.icon, null, Modifier.size(26.dp))
                 }
                 Text(link.title, Modifier.padding(top = 6.dp), style = type.labelMedium, textAlign = TextAlign.Center)
                 if (link.detail.isNotEmpty()) Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant,
