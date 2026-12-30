@@ -288,6 +288,29 @@ fun BrowserScreen(
     }
   }
 
+  state.archive?.let { title ->
+    AlertDialog(
+      modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
+      containerColor = FmCardBg.panel(),
+      onDismissRequest = viewModel::cancelArchive,
+      title = { Text(stringResource(title)) },
+      text = {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+          val selected = state.selectedEntries
+          Text(
+            selected.singleOrNull()?.name ?: pluralStringResource(R.plurals.items_count, selected.size, selected.size),
+            maxLines = 2,
+            overflow = TextOverflow.MiddleEllipsis,
+          )
+          LinearProgressIndicator(Modifier.fillMaxWidth())
+        }
+      },
+      confirmButton = {
+        ActionButton(onClick = viewModel::cancelArchive) { Text(stringResource(R.string.rename_cancel)) }
+      },
+    )
+  }
+
   val isCurrentBookmarked = state.path in bookmarkedPaths
   fun toggleBookmark() {
     if (isCurrentBookmarked) {

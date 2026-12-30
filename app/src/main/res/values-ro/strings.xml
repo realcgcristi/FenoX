@@ -125,6 +125,8 @@
     <string name="delete_partial_failed">%1$d nu au putut fi șterse</string>
     <string name="delete_error_permission">Acces la stocare refuzat</string>
     <string name="delete_error_failed">Nu s-au putut șterge elementele selectate</string>
+    <string name="compressing">Se creează arhiva ZIP…</string>
+    <string name="extracting">Se extrage arhiva ZIP…</string>
     <string name="compress_done">Comprimat în „%1$s”</string>
     <string name="compress_failed">Nu s-au putut comprima elementele selectate</string>
     <string name="properties_type">Tip</string>

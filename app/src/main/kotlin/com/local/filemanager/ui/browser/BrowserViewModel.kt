@@ -26,6 +26,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -147,6 +148,7 @@ data class BrowserUiState(
   val selectedPaths: Set<String> = emptySet(),
   /** True while a copy / cut / paste / rename / delete / compress is running in the background. */
   val busy: Boolean = false,
+  val archive: Int? = null,
   val renameDialog: RenameDialogState? = null,
   val deleteDialog: DeleteDialogState? = null,
   val propertiesDialog: PropertiesDialogState? = null,
@@ -196,6 +198,7 @@ class BrowserViewModel(
   private val savedSort = settings.order(currentPath)
   private var rawEntries: List<FileEntry>? = null
   private var lookup: Job? = null
+  private var archiveJob: Job? = null
 
   private val _uiState = MutableStateFlow(
     BrowserUiState(
@@ -525,24 +528,36 @@ class BrowserViewModel(
     }
   }
 
-  /** Zips the selected items into a new archive inside the current folder. */
+  fun cancelArchive() {
+    archiveJob?.cancel()
+  }
+
+  private fun archive(title: Int, run: suspend () -> Unit) {
+    _uiState.update { it.copy(busy = true, archive = title) }
+    archiveJob = viewModelScope.launch {
+      try {
+        run()
+      } finally {
+        _uiState.update { it.copy(busy = false, archive = null) }
+      }
+    }
+  }
+
   fun compressSelected() {
     val state = _uiState.value
-    if (state.busy) {
-      send(BrowserEvent.Busy)
-      return
-    }
+    if (state.busy) return
     val paths = state.selectedEntries.map { it.path }
     if (paths.isEmpty()) return
-    _uiState.update { it.copy(busy = true, selectedPaths = emptySet()) }
-    viewModelScope.launch {
-      val outcome = withContext(Dispatchers.IO + NonCancellable) {
-        val result = FileOperations.compress(paths, File(currentPath))
+    archive(R.string.compressing) {
+      val outcome = withContext(Dispatchers.IO) {
+        val result = FileOperations.compress(paths, File(currentPath)) { ensureActive() }
         result.zipPath?.let { repository.notifyFilesChanged(listOf(it)) }
         result
       }
-      _uiState.update { it.copy(busy = false) }
-      reload(showLoading = false)
+      if (outcome.success) {
+        clearSelection()
+        reload(showLoading = false)
+      }
       send(BrowserEvent.Compressed(outcome))
     }
   }
@@ -552,12 +567,16 @@ class BrowserViewModel(
     if (state.busy) return
     val entry = state.selectedEntries.singleOrNull() ?: return
     if (entry.isDirectory || !entry.name.endsWith(".zip", ignoreCase = true)) return
-    _uiState.update { it.copy(busy = true) }
-    viewModelScope.launch {
-      val folder = withContext(Dispatchers.IO + NonCancellable) {
-        runCatching { FileOperations.extract(File(entry.path)) }.getOrNull()
+    archive(R.string.extracting) {
+      val folder = withContext(Dispatchers.IO) {
+        try {
+          FileOperations.extract(File(entry.path)) { ensureActive() }
+        } catch (error: CancellationException) {
+          throw error
+        } catch (_: Exception) {
+          null
+        }
       }
-      _uiState.update { it.copy(busy = false) }
       if (folder != null) {
         clearSelection()
         reload(showLoading = false)

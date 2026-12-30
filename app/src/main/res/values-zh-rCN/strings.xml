@@ -113,6 +113,8 @@
     <string name="delete_partial_failed">%1$d 项无法删除</string>
     <string name="delete_error_permission">存储访问被拒绝</string>
     <string name="delete_error_failed">无法删除所选项目</string>
+    <string name="compressing">正在创建 ZIP…</string>
+    <string name="extracting">正在解压 ZIP…</string>
     <string name="compress_done">已压缩为“%1$s”</string>
     <string name="compress_failed">无法压缩所选项目</string>
     <string name="properties_type">类型</string>

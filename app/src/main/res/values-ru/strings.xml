@@ -131,6 +131,8 @@
     <string name="delete_partial_failed">Не удалось удалить: %1$d</string>
     <string name="delete_error_permission">Отказано в доступе к памяти</string>
     <string name="delete_error_failed">Не удалось удалить выбранные элементы</string>
+    <string name="compressing">Создание ZIP…</string>
+    <string name="extracting">Распаковка ZIP…</string>
     <string name="compress_done">Сжато в «%1$s»</string>
     <string name="compress_failed">Не удалось сжать выбранные элементы</string>
     <string name="properties_type">Тип</string>

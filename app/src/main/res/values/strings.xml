@@ -119,6 +119,8 @@
     <string name="delete_partial_failed">%1$d couldn’t be deleted</string>
     <string name="delete_error_permission">Storage access denied</string>
     <string name="delete_error_failed">Couldn’t delete the selected items</string>
+    <string name="compressing">Creating ZIP…</string>
+    <string name="extracting">Extracting ZIP…</string>
     <string name="compress_done">Compressed to “%1$s”</string>
     <string name="compress_failed">Couldn’t compress the selected items</string>
     <string name="properties_type">Type</string>

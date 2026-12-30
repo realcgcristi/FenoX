@@ -1,5 +1,6 @@
 package com.local.filemanager.data
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -400,7 +401,7 @@ object FileOperations {
    * free " (1)" style name is picked on collision. Returns the archive path and how
    * many top-level items were added.
    */
-  fun compress(sources: List<String>, destinationDir: File): CompressOutcome {
+  fun compress(sources: List<String>, destinationDir: File, checkpoint: () -> Unit = {}): CompressOutcome {
     val unique = sources.distinct()
     if (!destinationDir.exists() || !destinationDir.isDirectory) {
       return CompressOutcome(failedCount = unique.size)
@@ -416,6 +417,8 @@ object FileOperations {
       "Archive.zip"
     }
     val target = uniqueDestination(destinationDir, baseName, isDirectory = false)
+    checkpoint()
+    if (!runCatching { target.createNewFile() }.getOrDefault(false)) return CompressOutcome(failedCount = unique.size)
     var added = 0
     try {
       ZipOutputStream(BufferedOutputStream(FileOutputStream(target))).use { zip ->
@@ -424,13 +427,14 @@ object FileOperations {
           var name = entry.name
           var index = 1
           while (!names.add(name.lowercase())) name = numberedName(entry.name, entry.isDirectory, index++)
-          addToZip(zip, entry, name)
+          addToZip(zip, entry, name, checkpoint)
           added++
         }
       }
-    } catch (_: Exception) {
+    } catch (failure: Exception) {
       // Abort the whole archive rather than leave a corrupt zip behind.
       runCatching { target.delete() }
+      if (failure is CancellationException) throw failure
       return CompressOutcome(zipPath = null, addedCount = 0, failedCount = unique.size)
     }
     return CompressOutcome(
@@ -440,7 +444,8 @@ object FileOperations {
     )
   }
 
-  fun extract(archive: File): File {
+  fun extract(archive: File, checkpoint: () -> Unit = {}): File {
+    checkpoint()
     val directory = uniqueDestination(archive.parentFile!!, archive.nameWithoutExtension.ifBlank { "ZIP" }, true)
     check(directory.mkdir())
     try {
@@ -450,6 +455,7 @@ object FileOperations {
         val buffer = ByteArray(64 * 1024)
         var remaining = directory.usableSpace - 16L * 1024 * 1024
         for (entry in zip.entries()) {
+          checkpoint()
           val parts = entry.name.removeSuffix("/").split('/')
           require(parts.size <= 64 && parts.all(::isValidName))
           val file = File(directory, entry.name)
@@ -462,6 +468,7 @@ object FileOperations {
           zip.getInputStream(entry).use { input ->
             file.outputStream().use { output ->
               while (true) {
+                checkpoint()
                 val count = input.read(buffer)
                 if (count < 0) break
                 remaining -= count
@@ -481,18 +488,20 @@ object FileOperations {
     }
   }
 
-  private fun addToZip(zip: ZipOutputStream, file: File, entryName: String) {
+  private fun addToZip(zip: ZipOutputStream, file: File, entryName: String, checkpoint: () -> Unit) {
+    checkpoint()
     if (file.isDirectory) {
       val dirName = if (entryName.endsWith("/")) entryName else "$entryName/"
       zip.putNextEntry(ZipEntry(dirName).apply { setTime(file.lastModified()) })
       zip.closeEntry()
-      val children = file.listFiles() ?: emptyArray()
-      for (child in children) addToZip(zip, child, dirName + child.name)
+      val children = file.listFiles() ?: throw IOException()
+      for (child in children) addToZip(zip, child, dirName + child.name, checkpoint)
     } else {
       zip.putNextEntry(ZipEntry(entryName).apply { setTime(file.lastModified()) })
       FileInputStream(file).use { input ->
         val buffer = ByteArray(BUFFER_SIZE)
         while (true) {
+          checkpoint()
           val read = input.read(buffer)
           if (read < 0) break
           zip.write(buffer, 0, read)
