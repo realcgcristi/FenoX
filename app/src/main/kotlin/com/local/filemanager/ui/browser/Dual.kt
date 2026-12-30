@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -176,6 +177,7 @@ internal fun Dual(
   }
   var drag by remember(first, second) { mutableStateOf<Drop?>(null) }
   var pending by remember(first, second) { mutableStateOf<Drop?>(null) }
+  var syncing by remember(first, second) { mutableStateOf(false) }
 
   fun warn(message: Int) = Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 
@@ -192,6 +194,12 @@ internal fun Dual(
       else -> active.up()
     }
   }
+
+  if (syncing) SyncDialog(
+    first.folder.path, second.folder.path, hidden,
+    refresh = { first.model.refresh(); second.model.refresh() },
+    dismiss = { syncing = false },
+  )
 
   pending?.let { drop ->
     fun send(cut: Boolean) {
@@ -245,6 +253,12 @@ internal fun Dual(
         ActionButton(onClick = { offer(Drop(source, if (source === first) second else first)) }) {
           Text(stringResource(R.string.dual_transfer))
         }
+      } else {
+        IconButton(
+          modifier = Modifier.crystal(),
+          enabled = listOf(first, second).all { it.folder.hasAccess && !it.folder.loading && it.folder.error == null },
+          onClick = { syncing = true },
+        ) { Icon(Icons.Rounded.Sync, stringResource(R.string.sync_folders)) }
       }
     }
 

@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="sync_folders">Sync folders</string>
+    <string name="sync_both">Both ways</string>
+    <string name="sync_new">New</string>
+    <string name="sync_update">Replace older files</string>
+    <string name="sync_conflicts">Conflicts</string>
+    <string name="sync_equal">Folders match</string>
+    <string name="sync_review">New files are copied. Replacing older files is optional. Conflicts are skipped. No files are deleted.</string>
+</resources>
