@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.viewer
 
+import android.content.Context
 import android.os.Environment
 import android.widget.Toast
 import androidx.activity.compose.LocalActivity
@@ -60,6 +61,7 @@ import java.io.File
 import java.text.NumberFormat
 import kotlin.math.roundToInt
 import kotlinx.coroutines.*
+import org.json.JSONObject
 
 @Composable
 internal fun ImageOption(entries: List<FileEntry>, dismiss: () -> Unit) {
@@ -107,6 +109,7 @@ private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, c
     mutableStateOf(parent?.takeIf { selected.all { File(it.path).parentFile == parent } } ?: File(repo.root, Environment.DIRECTORY_PICTURES))
   }
   var choosing by remember { mutableStateOf(false) }
+  var presets by remember { mutableStateOf(false) }
   var work by remember { mutableStateOf<Job?>(null) }
   var index by remember { mutableIntStateOf(0) }
   var report by remember { mutableStateOf<Report?>(null) }
@@ -173,6 +176,9 @@ private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, c
                 Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.quick_next))
               }
             }
+            if (!busy && result == null) IconButton({ presets = true }, Modifier.crystal()) {
+              Icon(Icons.Rounded.Tune, stringResource(R.string.images_presets))
+            }
           },
         )
       },
@@ -214,11 +220,92 @@ private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, c
         }
       }
     }
+    if (presets) Presets(recipe, { presets = false }) {
+      recipe = it
+      presets = false
+    }
     if (choosing) Destination(folder.path, { choosing = false }) {
       folder = File(it)
       choosing = false
     }
   }
+}
+
+@Composable
+private fun Presets(recipe: Recipe, dismiss: () -> Unit, apply: (Recipe) -> Unit) {
+  val context = LocalContext.current
+  val prefs = remember { context.getSharedPreferences("image_presets", Context.MODE_PRIVATE) }
+  var saved by remember {
+    mutableStateOf(prefs.all.mapNotNull { (name, value) ->
+      runCatching {
+        val row = JSONObject(value as String)
+        name to Recipe(
+          Encoding.valueOf(row.getString("format")),
+          Resize(row.getInt("edge"), row.getInt("percent")),
+          row.getInt("quality"), row.getInt("limit"), row.getInt("turns"),
+        )
+      }.getOrNull()
+    }.toMap())
+  }
+  var input by remember { mutableStateOf("") }
+  var removing by remember { mutableStateOf<String?>(null) }
+  val name = input.trim()
+  val duplicate = saved.keys.any { it.equals(name, ignoreCase = true) }
+  val target = removing
+  if (target != null) {
+    AlertDialog(
+      onDismissRequest = { removing = null },
+      modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
+      title = { Text(stringResource(R.string.images_delete_preset, target)) },
+      confirmButton = {
+        TextButton({
+          prefs.edit().remove(target).apply()
+          saved = saved - target
+          removing = null
+        }) { Text(stringResource(R.string.action_delete)) }
+      },
+      dismissButton = { TextButton({ removing = null }) { Text(stringResource(R.string.delete_cancel)) } },
+    )
+    return
+  }
+  AlertDialog(
+    onDismissRequest = dismiss,
+    modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
+    title = { Text(stringResource(R.string.images_presets)) },
+    text = {
+      LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
+        item {
+          OutlinedTextField(
+            input, { input = it }, Modifier.fillMaxWidth(), singleLine = true,
+            label = { Text(stringResource(R.string.batch_name)) }, isError = duplicate,
+          )
+          if (duplicate) Text(stringResource(R.string.rename_error_exists, name), color = MaterialTheme.colorScheme.error)
+        }
+        items(saved.keys.sortedWith(String.CASE_INSENSITIVE_ORDER), key = { it }) { title ->
+          val preset = saved.getValue(title)
+          Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            TextButton({ apply(preset) }, Modifier.weight(1f)) {
+              Text(title, Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+              if (preset == recipe) Icon(Icons.Rounded.Check, null)
+            }
+            IconButton({ removing = title }) {
+              Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.images_delete_preset, title))
+            }
+          }
+        }
+      }
+    },
+    confirmButton = {
+      ActionButton({
+        val row = JSONObject().put("format", recipe.format.name)
+          .put("edge", recipe.resize.edge).put("percent", recipe.resize.percent)
+          .put("quality", recipe.quality).put("limit", recipe.limit).put("turns", recipe.turns)
+        prefs.edit().putString(name, row.toString()).apply()
+        dismiss()
+      }, enabled = name.isNotEmpty() && !duplicate) { Text(stringResource(R.string.images_save_preset)) }
+    },
+    dismissButton = { TextButton(dismiss) { Text(stringResource(R.string.delete_cancel)) } },
+  )
 }
 
 @Composable

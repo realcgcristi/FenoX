@@ -1,4 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="images_less">%1$s smaller</string>
     <string name="images_more">%1$s larger</string>
+    <string name="images_presets">Presets</string>
+    <string name="images_save_preset">Save preset</string>
+    <string name="images_delete_preset">Delete preset “%1$s”?</string>
 </resources>
