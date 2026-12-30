@@ -48,6 +48,8 @@ kotlin {
 }
 
 dependencies {
+  implementation("com.github.mwiede:jsch:2.28.10")
+  implementation("org.bouncycastle:bcprov-jdk18on:1.87")
   implementation("androidx.window:window:1.5.1")
   coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
   implementation("commons-net:commons-net:3.13.0")

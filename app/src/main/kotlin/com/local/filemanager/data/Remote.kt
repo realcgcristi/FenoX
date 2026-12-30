@@ -1,6 +1,7 @@
 package com.local.filemanager.data
 
 import android.util.Xml
+import com.jcraft.jsch.HostKey
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -30,22 +31,36 @@ class RemoteError(val status: Int) : IOException()
 
 data class RemoteEntry(val name: String, val directory: Boolean, val size: Long)
 
-class Remote(val address: String, val username: String, private val password: String) {
+internal interface RemoteFiles {
+  fun list(path: List<String>): List<RemoteEntry>
+  fun download(path: List<String>, output: OutputStream)
+  fun upload(path: List<String>, input: InputStream)
+  fun mkdir(path: List<String>)
+}
+
+class Remote(val address: String, val username: String, private val password: String, trusted: HostKey? = null) {
   private val endpoint = requireNotNull(runCatching { URI(address.replace(" ", "%20")) }.getOrNull())
   private val protocol = endpoint.scheme?.lowercase()
   private val root = endpoint.path.orEmpty().trim('/').split('/').filter { it.isNotEmpty() }
 
   init {
-    require(protocol == "https" || protocol == "ftp" || protocol == "ftps")
+    require(protocol in setOf("https", "ftp", "ftps", "sftp"))
     require(endpoint.host != null && endpoint.userInfo == null && endpoint.query == null && endpoint.fragment == null)
     require(endpoint.port == -1 || endpoint.port in 1..65535)
     require(root.all(::valid))
     require(username.none { it.isISOControl() } && password.none { it.isISOControl() })
     require(protocol != "https" || ':' !in username)
+    require(protocol != "sftp" || username.isNotBlank())
+  }
+
+  private val files: RemoteFiles? = when (protocol) {
+    "sftp" -> Sftp(endpoint, username, password, trusted)
+    else -> null
   }
 
   fun list(path: List<String>): List<RemoteEntry> {
     require(path.all(::valid))
+    files?.let { return it.list(root + path).filter { entry -> valid(entry.name) } }
     if (protocol != "https") return ftp(path) { entries() }
     val request = dav(path, directory = true)
       .header("Depth", "1")
@@ -59,6 +74,7 @@ class Remote(val address: String, val username: String, private val password: St
 
   fun download(path: List<String>, output: OutputStream) {
     require(path.isNotEmpty() && path.all(::valid))
+    files?.let { return it.download(root + path, output) }
     if (protocol == "https") {
       http.newCall(dav(path).build()).execute().use { response ->
         if (response.code != 200) throw RemoteError(response.code)
@@ -71,6 +87,7 @@ class Remote(val address: String, val username: String, private val password: St
 
   fun upload(path: List<String>, input: InputStream) {
     require(path.isNotEmpty() && path.all(::valid))
+    files?.let { return it.upload(root + path, input) }
     if (protocol == "https") {
       val body = object : RequestBody() {
         override fun contentType() = "application/octet-stream".toMediaType()
@@ -94,6 +111,7 @@ class Remote(val address: String, val username: String, private val password: St
 
   fun mkdir(path: List<String>) {
     require(path.isNotEmpty() && path.all(::valid))
+    files?.let { return it.mkdir(root + path) }
     if (protocol == "https") {
       val request = dav(path, directory = true).method("MKCOL", null).build()
       http.newCall(request).execute().use { response ->

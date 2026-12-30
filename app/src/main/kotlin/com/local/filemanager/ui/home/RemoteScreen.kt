@@ -6,7 +6,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.OpenableColumns
-import androidx.activity.compose.BackHandler
+import com.local.filemanager.ui.theme.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -37,6 +38,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -75,6 +77,7 @@ import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.Remote
 import com.local.filemanager.data.RemoteEntry
 import com.local.filemanager.data.RemoteError
+import com.local.filemanager.data.VerifyKey
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.BrowserSheet
 import com.local.filemanager.ui.browser.CopyPath
@@ -108,6 +111,7 @@ internal class Connection : ViewModel() {
     private set
   var message by mutableStateOf<Int?>(null)
   var pending: String? = null
+  var verification by mutableStateOf<VerifyKey?>(null)
 
   fun disconnect() {
     server = null
@@ -116,6 +120,7 @@ internal class Connection : ViewModel() {
     path = emptyList()
     pending = null
     message = null
+    verification = null
   }
 
   private fun execute(operation: suspend () -> Unit) {
@@ -126,6 +131,8 @@ internal class Connection : ViewModel() {
         operation()
       } catch (cancelled: kotlinx.coroutines.CancellationException) {
         throw cancelled
+      } catch (key: VerifyKey) {
+        verification = key
       } catch (error: Exception) {
         message = when (error) {
           is SSLException -> R.string.remote_certificate
@@ -135,6 +142,7 @@ internal class Connection : ViewModel() {
             401, 530 -> R.string.remote_credentials
             412, 553 -> R.string.remote_duplicate
             403, 550 -> R.string.remote_denied
+            495 -> R.string.remote_changed
             else -> R.string.remote_failed
           }
           else -> R.string.remote_failed
@@ -149,8 +157,9 @@ internal class Connection : ViewModel() {
     client.list(target).sortedWith(compareByDescending<RemoteEntry> { it.directory }.thenBy { it.name.lowercase() })
   }
 
-  fun browse(target: List<String> = path) = execute {
-    val client = server ?: Remote(address.trim(), username, password)
+  fun browse(target: List<String> = path, verified: VerifyKey? = null) = execute {
+    verification = null
+    val client = server ?: Remote(address.trim(), username, password, verified?.key)
     val result = children(client, target)
     server = client
     password = ""
@@ -327,6 +336,29 @@ internal fun RemoteScreen(onBack: () -> Unit) {
       }
     }
   }
+  state.verification?.let { challenge ->
+    AlertDialog(
+      modifier = Modifier.popup(AlertDialogDefaults.shape),
+      containerColor = AlertDialogDefaults.containerColor.panel(),
+      onDismissRequest = { state.verification = null },
+      title = { Text(stringResource(R.string.remote_host_key)) },
+      text = {
+        SelectionContainer {
+          Text(challenge.key.host + "\n" + challenge.key.type + "\n\n" + challenge.fingerprint)
+        }
+      },
+      confirmButton = {
+        TextButton(modifier = Modifier.crystal(), onClick = { state.browse(verified = challenge) }) {
+          Text(stringResource(R.string.remote_trust))
+        }
+      },
+      dismissButton = {
+        TextButton(modifier = Modifier.crystal(), onClick = { state.verification = null }) {
+          Text(stringResource(R.string.rename_cancel))
+        }
+      },
+    )
+  }
   if (creating) {
     var name by remember { mutableStateOf("") }
     AlertDialog(
@@ -360,7 +392,18 @@ private fun Login(state: Connection) {
     Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp).then(panel),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
-    Text(stringResource(R.string.remote_address_hint), style = MaterialTheme.typography.bodyLarge)
+    val address = state.address.trim()
+    val scheme = address.substringBefore("://", "").lowercase()
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      for (protocol in listOf("https", "sftp", "ftps", "ftp")) {
+        FilterChip(
+          selected = scheme == protocol,
+          onClick = { state.address = protocol + "://" + address.substringAfter("://") },
+          label = { Text(if (protocol == "https") "WebDAV" else protocol.uppercase()) },
+        )
+      }
+    }
+    if (scheme.isEmpty()) Text(stringResource(R.string.remote_address_hint), style = MaterialTheme.typography.bodyLarge)
     OutlinedTextField(
       state.address, { state.address = it }, Modifier.fillMaxWidth(),
       label = { Text(stringResource(R.string.remote_address)) },
@@ -376,7 +419,7 @@ private fun Login(state: Connection) {
       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
       label = { Text(stringResource(R.string.remote_pass)) }, singleLine = true,
     )
-    if (state.address.trim().startsWith("ftp://", ignoreCase = true)) {
+    if (scheme == "ftp") {
       Text(stringResource(R.string.remote_plain), style = MaterialTheme.typography.titleMedium)
     }
     if (Build.VERSION.SDK_INT >= 37) {
@@ -387,7 +430,7 @@ private fun Login(state: Connection) {
         TextButton(modifier = Modifier.crystal(), onClick = { request.launch(permission) }) { Text(stringResource(R.string.remote_local)) }
       }
     }
-    val ready = state.address.isNotBlank()
+    val ready = address.substringAfter("://").isNotBlank() && (scheme != "sftp" || state.username.isNotBlank())
     Button(
       onClick = { state.browse() }, enabled = ready,
       modifier = Modifier.fillMaxWidth().crystal(selected = ready), colors = actionColors(),

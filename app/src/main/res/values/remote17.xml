@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="remote_host_key">Verify the server fingerprint</string>
+    <string name="remote_trust">Trust this session</string>
+    <string name="remote_changed">The server key changed. Connection blocked.</string>
+</resources>
