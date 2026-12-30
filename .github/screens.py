@@ -268,18 +268,20 @@ tap("Silence.wav")
 time.sleep(4)
 adb("shell", "input", "keyevent", "KEYCODE_MEDIA_PAUSE")
 find("Now playing")
-play = find("Play")
+find("Play")
 tap("Forward 10 seconds")
 tap("Playback speed")
 tap("1.25×")
 tap("Sleep timer")
 tap("5 min")
-adb("shell", "input", "tap", *play)
-for _ in range(10):
+tap("Play")
+for attempt in range(12):
     time.sleep(1)
     session = adb("shell", "dumpsys", "media_session").decode(errors="replace")
     if re.search(r"state=(?:PLAYING\b|3\b)", session):
         break
+    if attempt == 5:
+        tap("Play")
 else:
     screen("missing")
     raise RuntimeError("Audio did not resume")
