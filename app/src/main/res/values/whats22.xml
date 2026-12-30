@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="new_dot">try the Nothing OS theme and add widgets to your home screen.</string>
+    <string name="new_folders">pin a search as a smart folder. open it anytime for fresh results.</string>
+    <string name="new_images">pick photos and open image tools to resize, convert or limit their size.</string>
+    <string name="new_reader">find text, bookmark pages, compress PDFs and make scans searchable offline.</string>
+</resources>
