@@ -1,0 +1,11 @@
+<resources>
+    <string name="storage_folders">Cele mai mari dosare</string>
+    <string name="storage_folders_hint">Include fișierele din subdosare</string>
+    <string name="storage_scope">Fișierele din memoria principală pe care FenoX le poate citi. Datele private ale aplicațiilor sunt excluse.</string>
+    <string name="storage_packages">Doar pachetele aplicațiilor</string>
+    <string name="storage_review">Verifică fișierele media</string>
+    <string name="storage_failed">Operațiunea nu a reușit. Verifică accesul la stocare și încearcă din nou.</string>
+    <string name="storage_skipped">Fișiere modificate, ocupate sau inaccesibile omise: %1$d.</string>
+    <string name="storage_reclaim">Verifică și eliberează spațiu</string>
+    <string name="storage_warning">Doar aceste elemente vor fi șterse definitiv. Restul rămân în coș. Acțiunea nu poate fi anulată.</string>
+</resources>

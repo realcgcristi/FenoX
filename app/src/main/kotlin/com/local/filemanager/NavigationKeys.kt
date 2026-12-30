@@ -23,7 +23,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class LibraryKey(val apps: Boolean) : NavKey
 
-@Serializable data object Analysis : NavKey
+@Serializable data class Analysis(val page: String = "Overview") : NavKey
 
 /** Media category grid. [kind] is a [com.local.filemanager.data.MediaKind] name: Image / Audio / Video. */
 @Serializable data class Media(val kind: String) : NavKey

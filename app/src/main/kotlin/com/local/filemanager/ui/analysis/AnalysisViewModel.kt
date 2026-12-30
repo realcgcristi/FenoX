@@ -1,84 +1,158 @@
 package com.local.filemanager.ui.analysis
 
+import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.local.filemanager.R
 import com.local.filemanager.data.AnalysisStats
 import com.local.filemanager.data.CacheEntry
+import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.StorageItem
+import com.local.filemanager.data.Trash
+import com.local.filemanager.data.TrashItem
+import com.local.filemanager.transfer.TransferService
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+data class Removed(val item: TrashItem, val bytes: Long)
 
 data class AnalysisUiState(
   val loading: Boolean = true,
   val stats: AnalysisStats? = null,
   val hasAccess: Boolean = true,
+  val scanned: Int = 0,
+  val busy: Boolean = false,
+  val batch: List<Removed> = emptyList(),
 )
 
 class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
+  val root = repository.root.path
+  private val state = MutableStateFlow(AnalysisUiState())
+  val uiState = state.asStateFlow()
+  private val messages = Channel<Pair<Int, List<Any>>>(Channel.BUFFERED)
+  internal val events = messages.receiveAsFlow()
+  private var scan: Job? = null
+  private var version = -1L
+  private var hidden = false
+  private var updated = 0L
 
-  private val _uiState = MutableStateFlow(AnalysisUiState())
-  val uiState: StateFlow<AnalysisUiState> = _uiState.asStateFlow()
-
-  private val _clearedEvents = MutableSharedFlow<Long>(extraBufferCapacity = 1)
-  val clearedEvents: SharedFlow<Long> = _clearedEvents.asSharedFlow()
-
-  private var loaded = false
-
-  init {
-    load(force = false)
+  private fun message(id: Int, vararg arguments: Any) {
+    messages.trySend(id to arguments.toList())
   }
 
-  /** Initial load, reload after permission changes, and retry if a previous scan failed. */
   fun onResume() {
-    val access = repository.hasStorageAccess()
-    val state = _uiState.value
-    if (state.hasAccess != access || (!loaded && !state.loading)) {
-      load(force = state.stats != null)
+    if (state.value.busy) return
+    if (!repository.hasStorageAccess()) {
+      scan?.cancel()
+      state.value = AnalysisUiState(loading = false, hasAccess = false)
+      return
+    }
+    if (scan?.isActive != true && (state.value.stats == null || version != repository.version ||
+        hidden != repository.hidden || SystemClock.elapsedRealtime() - updated > 15_000L)) {
+      load(false)
     }
   }
 
-  fun refresh() = load(force = true)
+  fun refresh() {
+    if (state.value.busy) return
+    if (repository.hasStorageAccess()) load(true) else onResume()
+  }
 
   private fun load(force: Boolean) {
-    viewModelScope.launch {
-      val hasAccess = repository.hasStorageAccess()
-      _uiState.value = _uiState.value.copy(loading = true, hasAccess = hasAccess)
-      if (!hasAccess) {
-        val storage = withContext(Dispatchers.IO) { repository.storageInfo() }
-        _uiState.value = AnalysisUiState(
-          loading = false,
-          stats = AnalysisStats(storage = storage),
-          hasAccess = false,
-        )
-        return@launch
+    scan?.cancel()
+    if (hidden != repository.hidden) state.update { it.copy(stats = null) }
+    hidden = repository.hidden
+    version = repository.version
+    state.update { it.copy(loading = true, scanned = 0, hasAccess = true) }
+    scan = viewModelScope.launch {
+      val stats = try {
+        withContext(Dispatchers.IO) {
+          repository.loadAnalysis(force) { count -> state.update { it.copy(scanned = count) } }
+        }
+      } catch (cancelled: CancellationException) {
+        throw cancelled
+      } catch (_: Exception) {
+        null
       }
-      val stats = withContext(Dispatchers.IO) {
-        runCatching { repository.loadAnalysis(force) }.getOrNull()
-      }
-      loaded = stats != null
-      _uiState.value = AnalysisUiState(loading = false, stats = stats, hasAccess = true)
+      updated = SystemClock.elapsedRealtime()
+      state.update { it.copy(loading = false, stats = stats, hasAccess = repository.hasStorageAccess()) }
+      if (!state.value.hasAccess) onResume()
     }
   }
 
-  fun clearCache(entry: CacheEntry) {
+  private fun change(action: suspend () -> Unit) {
+    if (state.value.loading || state.value.busy) return
+    if (!repository.hasStorageAccess()) return onResume()
+    state.update { it.copy(busy = true) }
     viewModelScope.launch {
-      val freed = withContext(Dispatchers.IO) {
-        runCatching { repository.clearCache(listOf(entry)) }.getOrDefault(0L)
+      try {
+        withContext(Dispatchers.IO) { action() }
+      } catch (cancelled: CancellationException) {
+        throw cancelled
+      } catch (_: Exception) {
+        message(R.string.storage_failed)
+      } finally {
+        state.update { it.copy(busy = false) }
       }
-      _clearedEvents.tryEmit(freed)
-      val stats = withContext(Dispatchers.IO) {
-        runCatching { repository.loadAnalysis(force = true) }.getOrNull()
+      refresh()
+    }
+  }
+
+  fun clearCache(entry: CacheEntry) = change {
+    val freed = repository.clearCache(listOf(entry))
+    message(R.string.analysis_cleared, com.local.filemanager.data.formatSize(freed))
+  }
+
+  internal fun move(items: List<StorageItem>) = change {
+    val removed = ArrayList<Removed>()
+    withContext(NonCancellable) {
+      for (file in items.distinctBy { it.path }) {
+        if (TransferService.inUse(file.path) || !file.matches()) continue
+        val item = Trash.move(listOf(file.path)).singleOrNull() ?: continue
+        removed.add(Removed(item, file.bytes))
       }
-      if (stats != null) {
-        _uiState.value = _uiState.value.copy(stats = stats)
+      val paths = removed.map { it.item.path }
+      if (paths.isNotEmpty()) {
+        FileClipboard.prune(paths)
+        repository.notifyFilesChanged(paths)
+        state.update { it.copy(batch = removed) }
+      }
+      if (removed.size < items.size) message(R.string.storage_skipped, items.size - removed.size)
+    }
+  }
+
+  fun finish(restore: Boolean) = change {
+    val batch = state.value.batch
+    val paths = mutableListOf<String>()
+    withContext(NonCancellable) {
+      val remaining = batch.filterNot { removed ->
+        if (restore) {
+          val path = Trash.restore(removed.item)?.path
+          if (path != null) paths.add(path)
+          path != null
+        } else Trash.delete(removed.item)
+      }
+      repository.notifyFilesChanged(paths)
+      state.update { it.copy(batch = remaining) }
+      when {
+        remaining.isNotEmpty() -> message(R.string.trash_failed, batch.size - remaining.size, batch.size)
+        restore -> message(R.string.bin_restored)
+        else -> message(R.string.trash_deleted)
       }
     }
+  }
+
+  fun dismiss() {
+    if (!state.value.busy) state.update { it.copy(batch = emptyList()) }
   }
 }

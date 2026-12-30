@@ -1,0 +1,409 @@
+package com.local.filemanager.ui.analysis
+
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.storage.StorageManager
+import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Sort
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.local.filemanager.R
+import com.local.filemanager.data.AnalysisCategory
+import com.local.filemanager.data.AnalysisStats
+import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.StorageAnalyzer
+import com.local.filemanager.data.StorageItem
+import com.local.filemanager.data.StorageRows
+import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.browser.BrowserUiState
+import com.local.filemanager.ui.browser.FastScroll
+import com.local.filemanager.ui.browser.SortOption
+import com.local.filemanager.ui.browser.range
+import com.local.filemanager.ui.browser.sortLabelRes
+import com.local.filemanager.ui.home.AppIcon
+import com.local.filemanager.ui.home.CompactBar
+import com.local.filemanager.ui.icons.CheckGlyph
+import com.local.filemanager.ui.icons.ChevronRightGlyph
+import com.local.filemanager.ui.icons.FolderRowIcon
+import com.local.filemanager.ui.icons.SelectionCheckGlyph
+import com.local.filemanager.ui.icons.Thumbnail
+import com.local.filemanager.ui.theme.ActionMenu
+import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.ground
+import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.viewer.QuickLook
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+
+private class Matches(
+  val rows: StorageRows,
+  val bytes: Long,
+  val media: StorageRows,
+)
+
+private suspend fun matches(stats: AnalysisStats, page: StoragePage, sort: SortOption): Matches {
+  val job = currentCoroutineContext()
+  val items = stats.files.filterTo(ArrayList()) {
+    job.ensureActive()
+    when (page) {
+      StoragePage.Large -> !it.folder && it.bytes >= StorageAnalyzer.LARGE_FILE_THRESHOLD
+      StoragePage.Folders -> it.folder
+      else -> it.category == page.category
+    }
+  }
+  val byName = compareBy<StorageItem, String>(String.CASE_INSENSITIVE_ORDER) { it.name }.thenBy { it.parent }
+  val order = when (sort) {
+    SortOption.DateNewest -> compareByDescending<StorageItem> { it.modified }.then(byName)
+    SortOption.DateOldest -> compareBy<StorageItem> { it.modified }.then(byName)
+    SortOption.SizeLargest -> compareByDescending<StorageItem> { it.bytes }.then(byName)
+    SortOption.SizeSmallest -> compareBy<StorageItem> { it.bytes }.then(byName)
+    SortOption.NameDesc -> byName.reversed()
+    else -> byName
+  }
+  items.sortWith { a, b ->
+    job.ensureActive()
+    order.compare(a, b)
+  }
+  val rows = StorageRows(items)
+  val media = when (page) {
+    StoragePage.Images, StoragePage.Videos -> rows
+    StoragePage.Large -> StorageRows(items.filter {
+      it.category == AnalysisCategory.Images || it.category == AnalysisCategory.Videos
+    })
+    else -> StorageRows(emptyList())
+  }
+  return Matches(rows, items.sumOf { if (it.folder) 0L else it.bytes }, media)
+}
+
+@Composable
+internal fun Results(
+  page: StoragePage,
+  state: AnalysisUiState,
+  viewModel: AnalysisViewModel,
+  snackbar: SnackbarHostState,
+  onBack: () -> Unit,
+  onBrowse: (String) -> Unit,
+  onOpen: (FileEntry, List<FileEntry>) -> Unit,
+  onReview: ((List<FileEntry>) -> Unit)?,
+  modifier: Modifier,
+) {
+  val context = LocalContext.current
+  val compact by SettingsStore.get(context).compact.collectAsStateWithLifecycle()
+  val stats = state.stats
+  val ready = !state.loading && !state.busy && state.hasAccess
+  val apps = page == StoragePage.Apps
+  val list = rememberLazyGridState()
+  var sort by rememberSaveable { mutableStateOf(SortOption.SizeLargest) }
+  var result by remember(stats, page, sort) { mutableStateOf<Matches?>(null) }
+  LaunchedEffect(stats, page, sort) {
+    if (apps || stats == null) return@LaunchedEffect
+    result = withContext(Dispatchers.Default) { matches(stats, page, sort) }
+  }
+  val rows = result?.rows
+  var selection by remember(result) { mutableStateOf(emptyMap<String, StorageItem>()) }
+  val picking = selection.isNotEmpty()
+  var pending by remember(result) { mutableStateOf<List<StorageItem>?>(null) }
+  var preview by remember(result) { mutableStateOf<Int?>(null) }
+  fun toggle(item: StorageItem) {
+    if (item.folder) return
+    selection = if (item.path in selection) selection - item.path else selection + (item.path to item)
+  }
+  fun back() {
+    if (picking) selection = emptyMap() else onBack()
+  }
+  BackHandler(picking) { back() }
+  val count = if (apps) stats?.applications?.size else rows?.size
+  val bytes = result?.bytes
+  Scaffold(
+    modifier = modifier.imePadding(),
+    snackbarHost = { SnackbarHost(snackbar) },
+    topBar = {
+      CompactBar(
+        navigationIcon = {
+          IconButton(onClick = ::back) {
+            Icon(if (picking) Icons.Rounded.Close else Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
+          }
+        },
+        title = {
+          Column {
+            Text(
+              if (picking) stringResource(R.string.selected_count, selection.size) else stringResource(page.title),
+              maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            if (count != null) {
+              val summary = when {
+                picking -> formatSize(selection.values.sumOf { it.bytes })
+                apps -> stringResource(R.string.storage_packages)
+                else -> pluralStringResource(R.plurals.items_count, count, count) +
+                  if (bytes != null && bytes > 0) " · " + formatSize(bytes) else ""
+              }
+              Text(summary, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+          }
+        },
+        actions = {
+          if (!picking) {
+            val review = result?.media
+            if (onReview != null && !review.isNullOrEmpty()) IconButton(
+              enabled = ready, onClick = { onReview(review) },
+            ) {
+              Icon(Icons.Rounded.PhotoLibrary, stringResource(R.string.storage_review))
+            }
+            if (!apps) Order(sort) {
+              sort = it
+              list.requestScrollToItem(0)
+            }
+            IconButton(onClick = viewModel::refresh, enabled = !state.loading && !state.busy) {
+              Icon(Icons.Rounded.Refresh, stringResource(R.string.rescan))
+            }
+          }
+        },
+      )
+    },
+    bottomBar = {
+      if (picking) {
+        Actions(selection.values.toList(), ready, onBrowse) { pending = selection.values.toList() }
+      } else if (state.batch.isNotEmpty()) {
+        Batch(state.batch, viewModel, ready)
+      }
+    },
+  ) { insets ->
+    Column(Modifier.fillMaxSize().ground().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
+      if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+      if (stats?.skipped == true) Text(
+        stringResource(R.string.search_skipped), Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+        style = MaterialTheme.typography.bodySmall,
+      )
+      Box(Modifier.widthIn(max = 760.dp).fillMaxSize(), contentAlignment = Alignment.Center) {
+        when {
+          !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.padding(24.dp))
+          stats == null && state.loading -> Scanning(state)
+          stats == null -> Text(stringResource(R.string.analysis_failed), Modifier.padding(24.dp))
+          count == 0 -> Text(stringResource(if (apps) R.string.no_apps else R.string.search_no_match))
+          apps -> Applications(stats)
+          rows == null -> CircularProgressIndicator()
+          else -> {
+            val browser = BrowserUiState(entries = rows, selectedPaths = selection.keys, busy = !ready)
+            var base by remember(rows) { mutableStateOf(emptyMap<String, StorageItem>()) }
+            LazyVerticalGrid(
+              columns = GridCells.Fixed(1),
+              state = list,
+              verticalArrangement = Arrangement.spacedBy(3.dp),
+              modifier = Modifier.fillMaxSize().range(list, browser, inset = false) { start, end, before ->
+                if (start == end && selection.keys == before) base = selection
+                val remove = rows[start].path in before
+                val changed = base.toMutableMap()
+                for (i in minOf(start, end)..maxOf(start, end)) {
+                  val file = rows.items[i]
+                  if (file.folder) continue
+                  if (remove) changed.remove(file.path) else changed[file.path] = file
+                }
+                selection = changed
+              },
+            ) {
+              items(rows.size, key = { rows[it].path }) { index ->
+                val item = rows.items[index]
+                val entry = rows[index]
+                ResultRow(
+                  entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready, compact, picking,
+                  selected = entry.path in selection,
+                  onSelect = { toggle(item) },
+                  onPreview = { preview = index },
+                  onOpen = { if (item.folder) onBrowse(entry.path) else onOpen(entry, rows) },
+                  onDelete = { pending = listOf(item) },
+                )
+              }
+            }
+            FastScroll(list, rows, sort, 0, Modifier.align(Alignment.TopEnd))
+          }
+        }
+      }
+    }
+  }
+  preview?.let { index ->
+    if (rows != null) QuickLook(
+      entries = rows.subList(maxOf(0, index - 64), minOf(rows.size, index + 65)),
+      start = rows[index].path,
+      onDismiss = { preview = null },
+      onOpen = { preview = null; onOpen(it, rows) },
+    )
+  }
+  pending?.let { items ->
+    Confirm(items, ready, { pending = null }) {
+      pending = null
+      selection = emptyMap()
+      viewModel.move(items)
+    }
+  }
+}
+
+@Composable
+private fun ResultRow(
+  entry: FileEntry,
+  parent: String,
+  ready: Boolean,
+  compact: Boolean,
+  picking: Boolean,
+  selected: Boolean,
+  onSelect: () -> Unit,
+  onPreview: () -> Unit,
+  onOpen: () -> Unit,
+  onDelete: () -> Unit,
+) {
+  val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
+  val colors = MaterialTheme.colorScheme
+  val shape = RoundedCornerShape(20.dp)
+  val enabled = ready && (!picking || !entry.isDirectory)
+  val glass = LocalGlass.current
+  val fill = if (selected) colors.secondaryContainer else colors.surfaceContainerLow
+  Row(
+    Modifier.padding(horizontal = 12.dp).fillMaxWidth().clip(shape).crystal(shape)
+      .background(if (selected) fill else fill.panel())
+      .semantics {
+        if (picking) this.selected = selected
+        if (enabled && !entry.isDirectory) onLongClick(label) { onSelect(); true }
+      }
+      .clickable(enabled = enabled, onClick = if (picking) onSelect else onOpen)
+      .padding(start = 12.dp, end = 6.dp, top = if (compact) 2.dp else 8.dp, bottom = if (compact) 2.dp else 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(10.dp),
+  ) {
+    if (entry.isDirectory) FolderRowIcon(Modifier.size(42.dp)) else {
+      val icon = Modifier.size(if (compact) 36.dp else 44.dp)
+      val look = stringResource(R.string.quick_look) + " · " + entry.name
+      Thumbnail(entry, if (picking) icon else icon.clip(RoundedCornerShape(12.dp))
+        .semantics { contentDescription = look }
+        .clickable(enabled = enabled, role = Role.Button, onClick = onPreview))
+    }
+    Column(Modifier.weight(1f)) {
+      Text(entry.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+      Text(
+        parent.ifEmpty { stringResource(R.string.cat_internal_storage) },
+        style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+        maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+      )
+    }
+    Text(formatSize(entry.sizeBytes), style = MaterialTheme.typography.labelLarge, maxLines = 1)
+    if (entry.isDirectory) ChevronRightGlyph(Modifier.padding(12.dp))
+    else if (picking) SelectionCheckGlyph(selected, Modifier.padding(12.dp).size(24.dp))
+    else IconButton(onClick = onDelete, enabled = ready, modifier = if (glass) Modifier.crystal() else Modifier) {
+      Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.bin_move) + " · " + entry.name)
+    }
+  }
+}
+
+@Composable
+private fun Order(sort: SortOption, select: (SortOption) -> Unit) {
+  var expanded by remember { mutableStateOf(false) }
+  val description = stringResource(sortLabelRes(sort))
+  Box {
+    IconButton(onClick = { expanded = true }, modifier = Modifier.semantics { stateDescription = description }) {
+      Icon(Icons.Rounded.Sort, stringResource(R.string.sort))
+    }
+    ActionMenu(expanded, { expanded = false }) {
+      for (option in listOf(SortOption.SizeLargest, SortOption.SizeSmallest, SortOption.DateNewest,
+        SortOption.DateOldest, SortOption.NameAsc, SortOption.NameDesc)) {
+        DropdownMenuItem(
+          text = { Text(stringResource(sortLabelRes(option))) },
+          trailingIcon = { if (option == sort) CheckGlyph() },
+          onClick = { expanded = false; select(option) },
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun Applications(stats: AnalysisStats) {
+  val context = LocalContext.current
+  LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    itemsIndexed(stats.applications, key = { _, app -> app.packageName }) { index, app ->
+      val shapes = ListItemDefaults.segmentedShapes(index, stats.applications.size)
+      SegmentedListItem(
+        modifier = Modifier.crystal(shapes.shape),
+        shapes = shapes,
+        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer.panel()),
+        leadingContent = { AppIcon(app.packageName) },
+        supportingContent = { Text(app.packageName, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
+        trailingContent = { Text(formatSize(app.bytes)) },
+        onClick = { manage(context, app.packageName) },
+      ) { Text(app.name, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    }
+  }
+}
+
+private fun manage(context: Context, packageName: String) {
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    val opened = runCatching {
+      context.getSystemService(StorageManager::class.java)?.getManageSpaceActivityIntent(packageName, 0)?.send()
+    }.getOrNull()
+    if (opened != null) return
+  }
+  runCatching {
+    context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+  }.onFailure { Toast.makeText(context, R.string.app_details_error, Toast.LENGTH_SHORT).show() }
+}

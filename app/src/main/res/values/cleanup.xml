@@ -1,0 +1,11 @@
+<resources>
+    <string name="storage_folders">Largest folders</string>
+    <string name="storage_folders_hint">Includes files in subfolders</string>
+    <string name="storage_scope">Files in main storage that FenoX can read. Private app data is excluded.</string>
+    <string name="storage_packages">App packages only</string>
+    <string name="storage_review">Review media</string>
+    <string name="storage_failed">Couldn’t complete the action. Check storage access and try again.</string>
+    <string name="storage_skipped">Skipped %1$d changed, busy or inaccessible files.</string>
+    <string name="storage_reclaim">Review and free space</string>
+    <string name="storage_warning">Only these items will be permanently deleted. Everything else in Trash stays. This can’t be undone.</string>
+</resources>

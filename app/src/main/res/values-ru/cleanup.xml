@@ -1,0 +1,11 @@
+<resources>
+    <string name="storage_folders">Самые большие папки</string>
+    <string name="storage_folders_hint">Включая файлы во вложенных папках</string>
+    <string name="storage_scope">Доступные файлы в основной памяти. Личные данные приложений не учитываются.</string>
+    <string name="storage_packages">Только пакеты приложений</string>
+    <string name="storage_review">Просмотреть медиафайлы</string>
+    <string name="storage_failed">Не удалось завершить действие. Проверьте доступ к хранилищу и повторите попытку.</string>
+    <string name="storage_skipped">Пропущено изменённых, занятых или недоступных файлов: %1$d.</string>
+    <string name="storage_reclaim">Проверить и освободить место</string>
+    <string name="storage_warning">Только эти файлы будут удалены навсегда. Остальное останется в корзине. Отменить удаление нельзя.</string>
+</resources>

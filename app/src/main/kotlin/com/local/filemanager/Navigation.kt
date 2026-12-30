@@ -42,6 +42,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.data.SettingsStore
@@ -52,6 +53,7 @@ import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.transfer.Recovery
 import com.local.filemanager.ui.analysis.AnalysisScreen
 import com.local.filemanager.ui.analysis.AnalysisViewModel
+import com.local.filemanager.ui.analysis.StoragePage
 import com.local.filemanager.ui.browser.BrowserScreen
 import com.local.filemanager.ui.browser.BrowserViewModel
 import com.local.filemanager.ui.browser.TransferBar
@@ -128,6 +130,23 @@ fun MainNavigation(settingsStore: SettingsStore) {
     openAudioPlayer()
   }
 
+  val scope = rememberCoroutineScope()
+  fun open(file: FileEntry, entries: List<FileEntry>) {
+    scope.openFile(
+      file, entries,
+      onEdit = { backStack.add(TextFile(it)) },
+      onArchive = { backStack.add(Archive(it)) },
+      onPreview = { backStack.add(PreviewFile(it)) },
+      onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
+      onPlayAudio = ::playAudio,
+    ) {
+      val intent = FileSharing.buildOpenIntent(context, File(it.path))
+      if (intent == null || runCatching { context.startActivity(intent) }.isFailure) {
+        Toast.makeText(context, R.string.open_with_failed, Toast.LENGTH_SHORT).show()
+      }
+    }
+  }
+
   Column(modifier = Modifier.fillMaxSize()) {
     Box(
       modifier = Modifier
@@ -158,7 +177,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 onTrash = { backStack.add(Bin) },
                 onRemote = { backStack.add(Server) },
                 onLibrary = { backStack.add(LibraryKey(it)) },
-                onOpenAnalysis = { backStack.add(Analysis) },
+                onOpenAnalysis = { backStack.add(Analysis()) },
                 onOpenMedia = { kind -> backStack.add(Media(kind.name)) },
                 onOpenSettings = { backStack.add(Settings) },
                 viewModel = vm,
@@ -198,7 +217,6 @@ fun MainNavigation(settingsStore: SettingsStore) {
               )
             }
             entry<DualFolders> { key ->
-              val scope = rememberCoroutineScope()
               Dual(
                 path = key.path,
                 onClose = ::goBack,
@@ -206,21 +224,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                   goBack()
                   browse(it)
                 },
-                onOpen = { file, entries ->
-                  scope.openFile(
-                    file, entries,
-                    onEdit = { backStack.add(TextFile(it)) },
-                    onArchive = { backStack.add(Archive(it)) },
-                    onPreview = { backStack.add(PreviewFile(it)) },
-                    onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
-                    onPlayAudio = ::playAudio,
-                  ) {
-                    val intent = FileSharing.buildOpenIntent(context, File(it.path))
-                    if (intent == null || runCatching { context.startActivity(intent) }.isFailure) {
-                      Toast.makeText(context, R.string.open_with_failed, Toast.LENGTH_SHORT).show()
-                    }
-                  }
-                },
+                onOpen = ::open,
               )
             }
             entry<Archive> { key ->
@@ -235,10 +239,13 @@ fun MainNavigation(settingsStore: SettingsStore) {
             entry<Bin> { TrashScreen(::goBack) }
             entry<Server> { RemoteScreen(::goBack) }
             entry<LibraryKey> { key -> Library(key.apps, ::goBack) }
-            entry<Analysis> {
+            entry<Analysis> { key ->
               val vm: AnalysisViewModel = viewModel { AnalysisViewModel(FileRepository(appContext)) }
               AnalysisScreen(
                 viewModel = vm,
+                onBrowse = ::browse,
+                onOpen = ::open,
+                page = StoragePage.valueOf(key.page),
                 onBack = { goBack() },
               )
             }

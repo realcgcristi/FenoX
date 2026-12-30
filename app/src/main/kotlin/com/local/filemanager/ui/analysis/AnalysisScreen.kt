@@ -1,10 +1,12 @@
 package com.local.filemanager.ui.analysis
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,6 +19,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.InsertDriveFile
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Refresh
@@ -41,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,47 +68,82 @@ import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.AnalysisCategoryStat
 import com.local.filemanager.data.AnalysisStats
 import com.local.filemanager.data.CacheEntry
-import com.local.filemanager.data.LargeFile
+import com.local.filemanager.data.FileEntry
+import com.local.filemanager.transfer.TransferService
+import kotlinx.coroutines.flow.drop
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.home.GlassBar
 import com.local.filemanager.ui.home.underlay
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.CategoryGlyph
-import com.local.filemanager.ui.icons.FileRowIcon
+import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.icons.label
-import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 
+enum class StoragePage(val title: Int, val category: AnalysisCategory? = null) {
+  Overview(R.string.cat_storage_analysis),
+  Large(R.string.analysis_large_files),
+  Folders(R.string.storage_folders),
+  Images(R.string.media_title_images, AnalysisCategory.Images),
+  Videos(R.string.media_title_videos, AnalysisCategory.Videos),
+  Audio(R.string.cat_audio, AnalysisCategory.Audio),
+  Documents(R.string.cat_documents, AnalysisCategory.Documents),
+  Archives(R.string.cat_archives, AnalysisCategory.Archives),
+  Apks(R.string.cat_apks, AnalysisCategory.Apks),
+  Others(R.string.cat_others, AnalysisCategory.Others),
+  Apps(R.string.cat_apps, AnalysisCategory.Apps),
+}
+
 @Composable
 fun AnalysisScreen(
   viewModel: AnalysisViewModel,
   onBack: () -> Unit,
+  onBrowse: (String) -> Unit,
+  onOpen: (FileEntry, List<FileEntry>) -> Unit,
   modifier: Modifier = Modifier,
+  page: StoragePage = StoragePage.Overview,
+  onReview: ((List<FileEntry>) -> Unit)? = null,
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val resources = LocalResources.current
-  val snackbarHostState = remember { SnackbarHostState() }
-
+  val snackbar = remember { SnackbarHostState() }
+  val holder = rememberSaveableStateHolder()
+  var current by rememberSaveable(page) { mutableStateOf(page) }
+  fun back() {
+    if (current == page) onBack() else current = page
+  }
+  BackHandler(current != page) { back() }
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onResume() }
-
+  LaunchedEffect(viewModel) {
+    TransferService.revision.drop(1).collect { viewModel.onResume() }
+  }
   LaunchedEffect(resources, viewModel) {
-    viewModel.clearedEvents.collect { freed ->
-      snackbarHostState.showSnackbar(resources.getString(R.string.analysis_cleared, formatSize(freed)))
+    viewModel.events.collect { (id, args) ->
+      snackbar.currentSnackbarData?.dismiss()
+      snackbar.showSnackbar(resources.getString(id, *args.toTypedArray()))
     }
   }
 
-  AnalysisContent(
-    state = state,
-    snackbarHostState = snackbarHostState,
-    onBack = onBack,
-    onRefresh = { viewModel.refresh() },
-    onClearCache = { viewModel.clearCache(it) },
-    modifier = modifier,
-  )
+  holder.SaveableStateProvider(current.name) {
+    if (current == StoragePage.Overview) {
+      AnalysisContent(
+        state = state,
+        snackbarHostState = snackbar,
+        onBack = ::back,
+        onRefresh = viewModel::refresh,
+        onClearCache = viewModel::clearCache,
+        onSelect = { current = it },
+        bottom = { if (state.batch.isNotEmpty()) Batch(state.batch, viewModel, !state.loading && !state.busy) },
+        modifier = modifier,
+      )
+    } else {
+      Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier)
+    }
+  }
 }
 
 @Composable
@@ -113,18 +153,22 @@ internal fun AnalysisContent(
   onBack: () -> Unit,
   onRefresh: () -> Unit,
   onClearCache: (CacheEntry) -> Unit,
+  onSelect: (StoragePage) -> Unit,
+  bottom: @Composable () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
+  val ready = !state.loading && !state.busy
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val backdrop = rememberGlass().takeIf { state.hasAccess && state.stats != null }
   Scaffold(
     modifier = if (LocalGlass.current) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbarHostState) },
+    bottomBar = bottom,
     topBar = {
       if (LocalGlass.current) {
         GlassBar(
           backdrop, stringResource(R.string.cat_storage_analysis), onBack,
-          enabled = !state.loading && state.hasAccess, refreshLabel = stringResource(R.string.rescan),
+          enabled = ready && state.hasAccess, refreshLabel = stringResource(R.string.rescan),
           onRefresh = onRefresh,
         )
       } else MediumFlexibleTopAppBar(
@@ -135,7 +179,7 @@ internal fun AnalysisContent(
           FilledTonalIconButton(onClick = onBack, modifier = Modifier.label(R.string.navigate_up)) { BackArrowGlyph() }
         },
         actions = {
-          FilledTonalIconButton(onClick = onRefresh, enabled = !state.loading && state.hasAccess) {
+          FilledTonalIconButton(onClick = onRefresh, enabled = ready && state.hasAccess) {
             Icon(Icons.Rounded.Refresh, stringResource(R.string.rescan))
           }
         },
@@ -148,23 +192,37 @@ internal fun AnalysisContent(
       val stats = state.stats
       when {
         !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.align(Alignment.Center).padding(24.dp))
-        stats != null -> AnalysisBody(stats, overlap, onClearCache)
-        state.loading -> Text(stringResource(R.string.analysis_scanning), Modifier.align(Alignment.Center))
+        stats != null -> AnalysisBody(stats, overlap, ready, onClearCache, onSelect)
+        state.loading -> Scanning(state, Modifier.align(Alignment.Center))
         else -> Text(stringResource(R.string.analysis_failed), Modifier.align(Alignment.Center).padding(24.dp))
       }
-      if (state.loading) LinearWavyProgressIndicator(Modifier.padding(top = overlap).fillMaxWidth())
+      if (!ready) LinearWavyProgressIndicator(Modifier.padding(top = overlap).fillMaxWidth())
     }
   }
 }
 
 @Composable
-private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (CacheEntry) -> Unit) {
-  var moreCategories by rememberSaveable { mutableStateOf(false) }
-  var moreLarge by rememberSaveable { mutableStateOf(false) }
+internal fun Scanning(state: AnalysisUiState, modifier: Modifier = Modifier) {
+  Column(modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Text(stringResource(R.string.analysis_scanning))
+    if (state.scanned > 0) Text(
+      androidx.compose.ui.res.pluralStringResource(R.plurals.items_count, state.scanned, state.scanned),
+      style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+  }
+}
+
+@Composable
+private fun AnalysisBody(
+  stats: AnalysisStats,
+  overlap: Dp,
+  ready: Boolean,
+  onClearCache: (CacheEntry) -> Unit,
+  onSelect: (StoragePage) -> Unit,
+) {
   var moreCache by rememberSaveable { mutableStateOf(false) }
   val storage = stats.storage
-  val categories = if (moreCategories) stats.categories + stats.extraCategories else stats.categories
-  val files = if (moreLarge) stats.largeFiles else stats.largeFiles.take(3)
+  val categories = stats.categories
   val caches = if (moreCache) stats.cacheEntries else stats.cacheEntries.take(3)
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
@@ -204,20 +262,56 @@ private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (Cache
         }
       }
     }
-    itemsIndexed(categories, key = { _, stat -> stat.category.name }, contentType = { _, _ -> "category" }) { index, stat ->
+    val tools = listOf(StoragePage.Large, StoragePage.Folders)
+    itemsIndexed(tools) { index, page ->
+      val shapes = ListItemDefaults.segmentedShapes(index, tools.size)
+      SegmentedListItem(
+        modifier = Modifier.crystal(shapes.shape),
+        onClick = { onSelect(page) },
+        shapes = shapes,
+        colors = rows,
+        leadingContent = {
+          Icon(if (page == StoragePage.Large) Icons.Rounded.InsertDriveFile else Icons.Rounded.Folder, null)
+        },
+        supportingContent = {
+          if (page == StoragePage.Large) Text(stringResource(R.string.analysis_large_files_desc))
+          else Text(stringResource(R.string.storage_folders_hint))
+        },
+        trailingContent = {
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (page == StoragePage.Large) Text(formatSize(stats.large.sizeBytes), style = sizeStyle)
+            ChevronRightGlyph()
+          }
+        },
+      ) { Text(stringResource(page.title), style = type.titleMedium) }
+    }
+    item {
+      Section(
+        stringResource(R.string.categories),
+        "",
+        stringResource(if (stats.skipped) R.string.search_skipped else R.string.storage_scope),
+      )
+    }
+    itemsIndexed(categories, key = { _, stat -> stat.category.name }) { index, stat ->
+      val page = StoragePage.entries.first { it.category == stat.category }
       val shapes = ListItemDefaults.segmentedShapes(index, categories.size)
       SegmentedListItem(
         modifier = Modifier.crystal(shapes.shape),
+        onClick = { onSelect(page) },
         shapes = shapes,
         colors = rows,
         leadingContent = { CategoryGlyph(stat.category, Modifier.size(24.dp)) },
+        trailingContent = { ChevronRightGlyph() },
       ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
           FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(categoryLabel(stat.category), style = type.titleMedium)
-            Text(formatSize(stat.sizeBytes), style = sizeStyle, color = colors.onSurfaceVariant)
+            Text(stringResource(page.title), style = type.titleMedium)
+            Text(stringResource(R.string.size_with_count, formatSize(stat.sizeBytes), stat.count),
+              style = sizeStyle, color = colors.onSurfaceVariant)
           }
-          if (storage.totalBytes > 0) {
+          if (page == StoragePage.Apps) {
+            Text(stringResource(R.string.storage_packages), style = type.bodySmall)
+          } else if (storage.totalBytes > 0) {
             LinearProgressIndicator(
               progress = { stat.sizeBytes.toFloat() / storage.totalBytes },
               modifier = Modifier.fillMaxWidth(),
@@ -226,34 +320,6 @@ private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (Cache
           }
         }
       }
-    }
-    if (stats.extraCategories.isNotEmpty()) item {
-      MoreButton(moreCategories) { moreCategories = !moreCategories }
-    }
-    item {
-      Section(
-        stringResource(R.string.analysis_large_files),
-        formatSize(stats.largeFilesTotal),
-        stringResource(if (files.isEmpty()) R.string.analysis_no_large_files else R.string.analysis_large_files_desc),
-      )
-    }
-    itemsIndexed(files, key = { _, file -> file.path }, contentType = { _, _ -> "large" }) { index, file ->
-      val shapes = ListItemDefaults.segmentedShapes(index, files.size)
-      SegmentedListItem(
-        modifier = Modifier.crystal(shapes.shape),
-        shapes = shapes,
-        colors = rows,
-        leadingContent = { FileRowIcon(Modifier.size(32.dp), fileKindFor(file.name)) },
-        supportingContent = {
-          Text(file.relativePath, style = type.bodySmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-        },
-        trailingContent = { Text(formatSize(file.sizeBytes), style = sizeStyle) },
-      ) {
-        Text(file.name, style = type.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-      }
-    }
-    if (stats.largeFiles.size > 3) item {
-      MoreButton(moreLarge) { moreLarge = !moreLarge }
     }
     item {
       Section(
@@ -273,7 +339,7 @@ private fun AnalysisBody(stats: AnalysisStats, overlap: Dp, onClearCache: (Cache
         trailingContent = {
           if (cache.isOwn && cache.sizeBytes > 0) {
             FilledTonalButton(
-              modifier = Modifier.crystal(), colors = actionColors(tonal = true), onClick = { onClearCache(cache) },
+              modifier = Modifier.crystal(), colors = actionColors(tonal = true), onClick = { onClearCache(cache) }, enabled = ready,
             ) { Text(stringResource(R.string.analysis_clear)) }
           }
         },
@@ -308,20 +374,6 @@ private fun MoreButton(expanded: Boolean, onClick: () -> Unit) {
   }
 }
 
-@Composable
-private fun categoryLabel(category: AnalysisCategory): String = stringResource(
-  when (category) {
-    AnalysisCategory.Images -> R.string.media_title_images
-    AnalysisCategory.Videos -> R.string.media_title_videos
-    AnalysisCategory.Audio -> R.string.cat_audio
-    AnalysisCategory.Documents -> R.string.cat_documents
-    AnalysisCategory.Archives -> R.string.cat_archives
-    AnalysisCategory.Others -> R.string.cat_others
-    AnalysisCategory.Apps -> R.string.cat_apps
-    AnalysisCategory.Apks -> R.string.cat_apks
-  }
-)
-
 private val previewStats = AnalysisStats(
   storage = StorageInfo(
     usedBytes = 14_354_169_036L,
@@ -335,17 +387,10 @@ private val previewStats = AnalysisStats(
     AnalysisCategoryStat(AnalysisCategory.Documents, 60_817_408L, 138),
     AnalysisCategoryStat(AnalysisCategory.Archives, 1_073_741_824L, 12),
     AnalysisCategoryStat(AnalysisCategory.Others, 6_119_208_550L, 421),
-  ),
-  extraCategories = listOf(
     AnalysisCategoryStat(AnalysisCategory.Apps, 1_717_986_918L, 19),
     AnalysisCategoryStat(AnalysisCategory.Apks, 84_934_656L, 3),
   ),
-  largeFiles = listOf(
-    LargeFile(".thumbdata4-1967290299", "/DCIM/.thumbnails/.thumbdata4-1967290299", 1_825_361_100L, "/storage/emulated/0/DCIM/.thumbnails/.thumbdata4-1967290299"),
-    LargeFile(".thumbdata4-1763508120", "/DCIM/.thumbnails/.thumbdata4-1763508120", 1_717_986_918L, "/storage/emulated/0/DCIM/.thumbnails/.thumbdata4-1763508120"),
-    LargeFile("VID_20240802_183512.mp4", "/DCIM/Camera/VID_20240802_183512.mp4", 842_006_200L, "/storage/emulated/0/DCIM/Camera/VID_20240802_183512.mp4"),
-    LargeFile("holiday-backup.zip", "/Download/holiday-backup.zip", 322_122_547L, "/storage/emulated/0/Download/holiday-backup.zip"),
-  ),
+  large = com.local.filemanager.data.CategoryStats(1_825_361_100L, 4),
   cacheEntries = listOf(
     CacheEntry("FenoX", "com.local.filemanager", emptyList(), 52_428_800L, true),
     CacheEntry("Gallery", "com.android.gallery", emptyList(), 31_457_280L, false),
@@ -363,6 +408,7 @@ fun AnalysisScreenPreview() {
       onBack = {},
       onRefresh = {},
       onClearCache = {},
+      onSelect = {},
     )
   }
 }

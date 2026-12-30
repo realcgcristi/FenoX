@@ -2,9 +2,10 @@ package com.local.filemanager.data
 
 import android.content.Context
 import android.os.Environment
-import android.os.StatFs
 import java.io.File
 import java.util.Locale
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 enum class AnalysisCategory { Images, Videos, Audio, Documents, Archives, Others, Apps, Apks }
 
@@ -14,12 +15,7 @@ data class AnalysisCategoryStat(
   val count: Int,
 )
 
-data class LargeFile(
-  val name: String,
-  val relativePath: String,
-  val sizeBytes: Long,
-  val path: String,
-)
+data class InstalledApp(val name: String, val packageName: String, val bytes: Long)
 
 data class CacheEntry(
   val appName: String,
@@ -29,103 +25,56 @@ data class CacheEntry(
   val isOwn: Boolean,
 )
 
-data class AnalysisStats(
-  val storage: StorageInfo = StorageInfo(0L, 0L, 0L),
+class AnalysisStats(
+  val storage: StorageInfo,
   val categories: List<AnalysisCategoryStat> = emptyList(),
-  val extraCategories: List<AnalysisCategoryStat> = emptyList(),
-  val largeFiles: List<LargeFile> = emptyList(),
+  val files: List<StorageItem> = emptyList(),
+  val large: CategoryStats = CategoryStats(),
+  val applications: List<InstalledApp> = emptyList(),
   val cacheEntries: List<CacheEntry> = emptyList(),
+  val skipped: Boolean = false,
 ) {
-  val largeFilesTotal: Long get() = largeFiles.sumOf { it.sizeBytes }
   val cacheTotal: Long get() = cacheEntries.sumOf { it.sizeBytes }
 }
 
-/** Walks the shared storage to compute category sizes, large files, and accessible app caches. */
 class StorageAnalyzer(private val context: Context) {
-
-  fun analyze(root: File, storage: StorageInfo): AnalysisStats {
-    val rootPath = root.absolutePath.trimEnd('/')
-    val rootCanonical = try {
-      root.canonicalPath.trimEnd('/')
-    } catch (_: Exception) {
-      rootPath
-    }
+  suspend fun analyze(root: File, hidden: Boolean, storage: StorageInfo, progress: (Int) -> Unit): AnalysisStats {
+    val (files, skipped) = scan(root, hidden, ::categoryFor, progress)
+    val job = currentCoroutineContext()
     val sizes = LongArray(AnalysisCategory.entries.size)
     val counts = IntArray(AnalysisCategory.entries.size)
-    val large = ArrayList<LargeFile>()
-
-    val stack = ArrayDeque<File>()
-    if (root.exists() && root.canRead()) stack.addLast(root)
-    while (stack.isNotEmpty()) {
-      val dir = stack.removeLast()
-      val children = try {
-        dir.listFiles()
-      } catch (_: Exception) {
-        null
-      } ?: continue
-      for (child in children) {
-        if (FileOperations.staging(child.path) || (dir == root && Trash.reserved(child.path))) continue
-        try {
-          if (child.isDirectory) {
-            // Skip Android/data and Android/obb (app-private, unreadable on Android 11+).
-            if (child.name == "data" || child.name == "obb") {
-              val parent = child.parentFile
-              if (parent?.name == "Android" && parent.parentFile?.absolutePath?.trimEnd('/') == rootPath) continue
-            }
-            // Guard against symlink loops.
-            val canonical = try {
-              child.canonicalPath
-            } catch (_: Exception) {
-              null
-            }
-            if (canonical == null || !canonical.startsWith(rootCanonical)) continue
-            stack.addLast(child)
-          } else {
-            val len = child.length().coerceAtLeast(0L)
-            val category = categoryFor(child.name)
-            val index = category.ordinal
-            sizes[index] += len
-            counts[index] += 1
-            if (len >= LARGE_FILE_THRESHOLD) {
-              val relative = "/" + child.absolutePath.removePrefix(rootPath).trimStart('/')
-              large += LargeFile(child.name, relative, len, child.absolutePath)
-            }
-          }
-        } catch (_: Exception) {
-          // Ignore files that vanish or cannot be stat'ed during the walk.
-        }
+    var largeCount = 0
+    var largeBytes = 0L
+    for (file in files) {
+      job.ensureActive()
+      val index = file.category?.ordinal ?: continue
+      sizes[index] += file.bytes
+      counts[index]++
+      if (file.bytes >= LARGE_FILE_THRESHOLD) {
+        largeCount++
+        largeBytes += file.bytes
       }
     }
-
-    val categories = listOf(
-      AnalysisCategory.Images,
-      AnalysisCategory.Videos,
-      AnalysisCategory.Audio,
-      AnalysisCategory.Documents,
-      AnalysisCategory.Archives,
-      AnalysisCategory.Others,
-    ).map { cat ->
-      AnalysisCategoryStat(cat, sizes[cat.ordinal], counts[cat.ordinal])
-    }
-    val apps = appStats()
-    val extraCategories = listOf(
-      AnalysisCategoryStat(AnalysisCategory.Apps, apps.sizeBytes, apps.count),
-      AnalysisCategoryStat(AnalysisCategory.Apks, sizes[AnalysisCategory.Apks.ordinal], counts[AnalysisCategory.Apks.ordinal]),
-    )
-    large.sortByDescending { it.sizeBytes }
-
+    val apps = applications()
+    counts[AnalysisCategory.Apps.ordinal] = apps.size
+    sizes[AnalysisCategory.Apps.ordinal] = apps.sumOf { it.bytes }
     return AnalysisStats(
       storage = storage,
-      categories = categories,
-      extraCategories = extraCategories,
-      largeFiles = large,
+      categories = AnalysisCategory.entries.map {
+        AnalysisCategoryStat(it, sizes[it.ordinal], counts[it.ordinal])
+      }.sortedByDescending { it.sizeBytes },
+      files = files,
+      large = CategoryStats(largeBytes, largeCount),
+      applications = apps,
       cacheEntries = scanCacheEntries(),
+      skipped = skipped,
     )
   }
 
   fun clearCache(entries: List<CacheEntry>): Long {
     var freed = 0L
     for (entry in entries) {
+      if (!entry.isOwn) continue
       for (dirPath in entry.dirs) {
         freed += deleteChildren(File(dirPath))
       }
@@ -136,13 +85,13 @@ class StorageAnalyzer(private val context: Context) {
   private fun categoryFor(name: String): AnalysisCategory {
     val ext = name.substringAfterLast('.', "").lowercase(Locale.US)
     return when (ext) {
-      "jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tif", "tiff", "svg", "dng", "raw" ->
+      "jpg", "jpeg", "avif", "png", "gif", "webp", "bmp", "heic", "heif", "tif", "tiff", "svg", "dng", "raw" ->
         AnalysisCategory.Images
       "mp4", "mkv", "avi", "mov", "webm", "3gp", "3g2", "m4v", "flv", "wmv", "mpg", "mpeg", "ts", "m2ts", "mts" ->
         AnalysisCategory.Videos
       "mp3", "wav", "flac", "aac", "ogg", "oga", "opus", "m4a", "wma", "amr", "mid", "midi", "awb" ->
         AnalysisCategory.Audio
-      "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "rtf", "odt", "ods", "odp", "csv", "md", "epub", "html", "htm", "xml", "json", "log" ->
+      "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "rtf", "odt", "ods", "odp", "csv", "md", "epub", "html", "htm", "xml", "json", "log", "text", "markdown", "rst", "env", "cfg" ->
         AnalysisCategory.Documents
       "zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz", "iso", "jar", "lz", "zst" ->
         AnalysisCategory.Archives
@@ -151,22 +100,18 @@ class StorageAnalyzer(private val context: Context) {
     }
   }
 
-  private fun appStats(): CategoryStats {
-    return try {
-      val pm = context.packageManager
-      val apps = pm.getInstalledApplications(0).filter {
-        (it.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) == 0
-      }
-      var size = 0L
-      for (app in apps) {
-        val source = app.sourceDir ?: continue
-        val apk = File(source)
-        if (apk.exists()) size += apk.length()
-      }
-      CategoryStats(size, apps.size)
-    } catch (_: Exception) {
-      CategoryStats()
-    }
+  private suspend fun applications(): List<InstalledApp> {
+    val pm = context.packageManager
+    val job = currentCoroutineContext()
+    val apps = runCatching { pm.getInstalledApplications(0) }.getOrDefault(emptyList())
+    return apps.mapNotNull { app ->
+      job.ensureActive()
+      if ((app.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0) return@mapNotNull null
+      runCatching {
+        val bytes = (listOfNotNull(app.sourceDir) + app.splitSourceDirs.orEmpty()).sumOf { File(it).length() }
+        InstalledApp(app.loadLabel(pm).toString(), app.packageName, bytes)
+      }.getOrNull()
+    }.sortedByDescending { it.bytes }
   }
 
   private fun scanCacheEntries(): List<CacheEntry> {
@@ -234,7 +179,7 @@ class StorageAnalyzer(private val context: Context) {
         try {
           if (child.isDirectory) {
             // Do not follow symlinks inside cache dirs.
-            if (android.system.Os.readlink(child.absolutePath) != null) continue
+            if (child.canonicalFile != child) continue
             stack.addLast(child)
           } else {
             total += child.length().coerceAtLeast(0L)
@@ -294,17 +239,5 @@ class StorageAnalyzer(private val context: Context) {
 
   companion object {
     const val LARGE_FILE_THRESHOLD = 10L * 1024L * 1024L
-  }
-}
-
-/** Fresh StatFs snapshot; mirrors FileRepository.storageInfo without needing an instance. */
-fun readStorageInfo(root: File): StorageInfo {
-  return try {
-    val stat = StatFs(root.absolutePath)
-    val total = stat.totalBytes
-    val free = stat.availableBytes
-    StorageInfo(usedBytes = (total - free).coerceAtLeast(0L), totalBytes = total, freeBytes = free)
-  } catch (_: Exception) {
-    StorageInfo(0L, 0L, 0L)
   }
 }

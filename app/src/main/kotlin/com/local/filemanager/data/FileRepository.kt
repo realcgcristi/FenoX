@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.os.StatFs
+import android.os.SystemClock
 import android.provider.MediaStore
 import android.system.ErrnoException
 import android.system.Os
@@ -17,6 +18,8 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.io.FileNotFoundException
+import java.lang.ref.WeakReference
+import java.util.concurrent.atomic.AtomicLong
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -310,22 +313,39 @@ class FileRepository(private val context: Context) {
   private val mediaRepository = MediaRepository(context)
   private val analyzer = StorageAnalyzer(context)
 
-  @Volatile private var cachedAnalysis: AnalysisStats? = null
+  private class Snapshot(val version: Long, val hidden: Boolean, stats: AnalysisStats) {
+    val scanned = SystemClock.elapsedRealtime()
+    val result = WeakReference(stats)
+  }
+
+  private companion object {
+    val revision = AtomicLong()
+    @Volatile var snapshot: Snapshot? = null
+  }
+
+  internal val hidden get() = SettingsStore.get(context).hidden.value
+  internal val version get() = revision.get()
 
   fun loadMediaBuckets(kind: MediaKind): List<MediaBucket> = mediaRepository.loadBuckets(kind)
 
   // ---- Storage analysis ----
 
-  fun loadAnalysis(force: Boolean = false): AnalysisStats {
-    cachedAnalysis?.let { if (!force) return it }
-    val stats = analyzer.analyze(root, storageInfo())
-    cachedAnalysis = stats
+  suspend fun loadAnalysis(force: Boolean = false, progress: (Int) -> Unit = {}): AnalysisStats {
+    val start = version
+    val show = hidden
+    if (!force) snapshot?.let {
+      if (it.version == start && it.hidden == show && SystemClock.elapsedRealtime() - it.scanned < 15_000L) {
+        it.result.get()?.let { result -> return result }
+      }
+    }
+    val stats = analyzer.analyze(root, show, storageInfo(), progress)
+    snapshot = Snapshot(start, show, stats)
     return stats
   }
 
   fun clearCache(entries: List<CacheEntry>): Long {
     val freed = analyzer.clearCache(entries)
-    cachedAnalysis = null
+    revision.incrementAndGet()
     return freed
   }
 
@@ -334,7 +354,7 @@ class FileRepository(private val context: Context) {
    * media categories pick them up, and drops the cached storage analysis.
    */
   fun notifyFilesChanged(paths: List<String>) {
-    cachedAnalysis = null
+    revision.incrementAndGet()
     if (paths.isEmpty()) return
     runCatching {
       MediaScannerConnection.scanFile(context.applicationContext, paths.toTypedArray(), null, null)
