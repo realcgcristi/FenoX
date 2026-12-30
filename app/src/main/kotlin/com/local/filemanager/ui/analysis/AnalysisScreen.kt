@@ -118,6 +118,7 @@ fun AnalysisScreen(
   onOpen: (FileEntry, List<FileEntry>) -> Unit,
   modifier: Modifier = Modifier,
   page: StoragePage = StoragePage.Overview,
+  folderId: String? = null,
   onReview: ((List<FileEntry>) -> Unit)? = null,
   onMatch: ((String, Int, Boolean) -> Unit)? = null,
 ) {
@@ -160,7 +161,7 @@ fun AnalysisScreen(
     } else if (current == StoragePage.Treemap) {
       Treemap(state, viewModel, snackbar, ::back, onBrowse, onOpen, modifier)
     } else {
-      Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier, onMatch, suggestions)
+      Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier, onMatch, suggestions, folderId)
     }
   }
 }

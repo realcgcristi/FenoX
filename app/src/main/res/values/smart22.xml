@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="smart_folders">Smart folders</string>
+    <string name="smart_save">Save smart folder</string>
+    <string name="smart_note">Open these results from Home. Matching files update each time you open the folder.</string>
+    <string name="smart_remove">Remove smart folder</string>
+    <string name="smart_keep">Only the shortcut will be removed. Your files stay where they are.</string>
+</resources>

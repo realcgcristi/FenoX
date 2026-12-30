@@ -143,6 +143,14 @@ internal data class Query(
     .put("size", size.name).put("contents", contents).put("pattern", pattern).put("ocr", ocr)
 }
 
+internal fun filters(json: String): Query? = runCatching {
+  val row = JSONObject(json)
+  Query(
+    row.getString("text"), SearchType.valueOf(row.getString("type")), Modified.valueOf(row.getString("date")),
+    Size.valueOf(row.getString("size")), row.getBoolean("contents"), row.getBoolean("pattern"), row.optBoolean("ocr"),
+  )
+}.getOrNull()
+
 @Composable
 internal fun SearchField(value: String, update: (String) -> Unit) {
   val focus = remember { FocusRequester() }
@@ -178,6 +186,7 @@ internal fun SearchField(value: String, update: (String) -> Unit) {
 internal fun Choices(
   query: Query,
   valid: Boolean,
+  folder: @Composable () -> Unit,
   change: (Query) -> Unit,
 ) {
   var saved by remember { mutableStateOf(false) }
@@ -190,6 +199,7 @@ internal fun Choices(
     IconButton(modifier = Modifier.crystal(), onClick = { saved = true }) {
       Icon(Icons.Rounded.Bookmarks, stringResource(R.string.search_saved))
     }
+    folder()
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       FilterChip(
         selected = query.contents, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.contents),
@@ -226,7 +236,7 @@ internal fun Choices(
 }
 
 @Composable
-private fun summary(query: Query): String {
+internal fun summary(query: Query): String {
   val labels = listOfNotNull(
     query.text.takeIf { it.isNotEmpty() },
     if (query.ocr) stringResource(R.string.ocr_search) else null,
@@ -246,13 +256,7 @@ private fun Saved(query: Query, valid: Boolean, dismiss: () -> Unit, choose: (Qu
   var entries by remember(prefs) {
     val json = runCatching { JSONArray(prefs.getString("saved", null) ?: "[]") }.getOrDefault(JSONArray())
     mutableStateOf((0 until json.length()).mapNotNull { i ->
-      runCatching {
-        val row = json.getJSONObject(i)
-        Query(
-          row.getString("text"), SearchType.valueOf(row.getString("type")), Modified.valueOf(row.getString("date")),
-          Size.valueOf(row.getString("size")), row.getBoolean("contents"), row.getBoolean("pattern"), row.optBoolean("ocr"),
-        )
-      }.getOrNull()
+      filters(json.optString(i))
     })
   }
   fun update(values: List<Query>) {

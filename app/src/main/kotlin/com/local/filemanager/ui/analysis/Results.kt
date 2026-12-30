@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -258,6 +259,7 @@ internal fun Results(
   modifier: Modifier,
   onMatch: ((String, Int, Boolean) -> Unit)?,
   suggestions: List<Suggestion>?,
+  folderId: String?,
 ) {
   val context = LocalContext.current
   val compact by SettingsStore.get(context).compact.collectAsStateWithLifecycle()
@@ -266,13 +268,19 @@ internal fun Results(
   val duplicates = page == StoragePage.Duplicates
   val list = rememberLazyGridState()
   val search = page == StoragePage.Search
-  var text by rememberSaveable { mutableStateOf("") }
-  var type by rememberSaveable { mutableStateOf(SearchType.Any) }
-  var date by rememberSaveable { mutableStateOf(Modified.Anytime) }
-  var size by rememberSaveable { mutableStateOf(Size.Any) }
-  var contents by rememberSaveable { mutableStateOf(false) }
-  var pattern by rememberSaveable { mutableStateOf(false) }
-  var ocr by rememberSaveable { mutableStateOf(false) }
+  var id by rememberSaveable { mutableStateOf(folderId) }
+  val folders by SettingsStore.get(context).folders.collectAsStateWithLifecycle()
+  val folder = folders.find { it.id == id }
+  val initial = remember(folder) { folder?.let { filters(it.query) } }
+  var editing by rememberSaveable { mutableStateOf(initial == null) }
+  val fields = search && (editing || initial == null)
+  var text by rememberSaveable { mutableStateOf(initial?.text.orEmpty()) }
+  var type by rememberSaveable { mutableStateOf(initial?.type ?: SearchType.Any) }
+  var date by rememberSaveable { mutableStateOf(initial?.modified ?: Modified.Anytime) }
+  var size by rememberSaveable { mutableStateOf(initial?.size ?: Size.Any) }
+  var contents by rememberSaveable { mutableStateOf(initial?.contents == true) }
+  var pattern by rememberSaveable { mutableStateOf(initial?.pattern == true) }
+  var ocr by rememberSaveable { mutableStateOf(initial?.ocr == true) }
   val pack = if (ocr) currentOcr() else null
   val language = when (val code = pack?.code) {
     null -> null
@@ -339,12 +347,12 @@ internal fun Results(
           }
         },
         title = {
-          if (search && !picking) SearchField(text) {
+          if (fields && !picking) SearchField(text) {
             text = it
             list.requestScrollToItem(0)
           } else Column {
             Text(
-              if (picking) stringResource(R.string.selected_count, selection.size) else stringResource(page.title),
+              if (picking) stringResource(R.string.selected_count, selection.size) else folder?.title ?: stringResource(page.title),
               maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             if (count != null) {
@@ -361,6 +369,9 @@ internal fun Results(
         },
         actions = {
           if (!picking) {
+            if (search && !fields) IconButton(onClick = { editing = true }) {
+              Icon(Icons.Rounded.Edit, stringResource(R.string.smart_save))
+            }
             val review = result?.media
             if (onReview != null && !review.isNullOrEmpty()) IconButton(
               enabled = ready, onClick = { onReview(review) },
@@ -388,7 +399,15 @@ internal fun Results(
   ) { insets ->
     Column(Modifier.fillMaxSize().ground().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
       if (search && !picking) {
-        Choices(query, valid = result?.invalid == false) {
+        if (fields) Choices(query, valid = result?.invalid == false, folder = {
+          Smart(query, folder) {
+            if (it == null) onBack()
+            else {
+              id = it.id
+              editing = false
+            }
+          }
+        }) {
           text = it.text
           type = it.type
           date = it.modified
@@ -409,7 +428,9 @@ internal fun Results(
             TextButton(onClick = { stopped.set(true) }) { Text(stringResource(R.string.delete_cancel)) }
           }
         }
-        if (count != null && count > 0) Text(
+        if (!fields) Text(summary(query), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+          style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (fields && count != null && count > 0) Text(
           pluralStringResource(R.plurals.items_count, count, count) + " · " + formatSize(bytes ?: 0L),
           Modifier.fillMaxWidth().padding(start = 16.dp, bottom = 8.dp),
           style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -384,6 +384,12 @@ internal fun HomeContent(
             Shortcut(link, first = false, last = true)
           }
           if (hasAccess) drives()
+          if (links.folders.isNotEmpty()) {
+            Section(R.string.smart_folders)
+            links.folders.forEachIndexed { index, link ->
+              Shortcut(link, first = index == 0, last = index == links.folders.lastIndex)
+            }
+          }
           if (links.pinned.isNotEmpty()) {
             Section(R.string.home_pinned)
             links.pinned.forEachIndexed { index, link ->
@@ -560,7 +566,8 @@ private fun Shortcut(link: HomeLink, first: Boolean, last: Boolean) {
     shape = RoundedCornerShape(top, top, bottom, bottom),
   ) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-      CategoryIcon(link.category, Modifier.size(24.dp))
+      if (link.category == null) Icon(link.icon, null, Modifier.size(24.dp))
+      else CategoryIcon(link.category, Modifier.size(24.dp))
       Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
         Text(link.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (link.detail.isNotEmpty()) {

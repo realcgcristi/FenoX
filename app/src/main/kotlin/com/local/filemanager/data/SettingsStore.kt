@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
+import org.json.JSONObject
 
 enum class Style { Material, Glass, Dots }
 
@@ -44,6 +45,8 @@ data class HomeLayout(
   val pins: List<String> = emptyList(),
   val hidden: Set<String> = emptySet(),
 )
+
+internal data class SmartFolder(val id: String, val title: String, val query: String)
 
 class SettingsStore private constructor(context: Context) {
 
@@ -168,6 +171,31 @@ class SettingsStore private constructor(context: Context) {
       .putStringSet("home_hidden", layout.hidden)
       .apply()
     _home.value = layout
+  }
+
+  private val _folders = MutableStateFlow(readList("smart_folders").mapNotNull { json ->
+    runCatching {
+      val row = JSONObject(json)
+      SmartFolder(row.getString("id"), row.getString("title"), row.getString("query"))
+    }.getOrNull()
+  })
+  internal val folders = _folders.asStateFlow()
+
+  internal fun folder(folder: SmartFolder, remove: Boolean = false) {
+    val current = _folders.value
+    val existing = current.indexOfFirst { it.id == folder.id }
+    val next = current.toMutableList()
+    if (remove) {
+      next.removeAll { it.id == folder.id }
+      val layout = home.value
+      home(layout.copy(order = layout.order - folder.id, pins = layout.pins - folder.id, hidden = layout.hidden - folder.id))
+    } else if (existing < 0) {
+      next.add(0, folder)
+      home(home.value.copy(pins = home.value.pins + folder.id))
+    } else next[existing] = folder
+    val rows = next.map { JSONObject().put("id", it.id).put("title", it.title).put("query", it.query).toString() }
+    prefs.edit().putString("smart_folders", JSONArray(rows).toString()).apply()
+    _folders.value = next
   }
 
   private val _toolbar = MutableStateFlow(if (prefs.contains("toolbar")) readList("toolbar") else null)

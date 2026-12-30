@@ -183,6 +183,7 @@ internal fun GlassHome(
               }
               drives()
               Entries(R.string.home_pinned, links.pinned)
+              Entries(R.string.smart_folders, links.folders)
             } else {
               Permission(onGrantAccess)
             }

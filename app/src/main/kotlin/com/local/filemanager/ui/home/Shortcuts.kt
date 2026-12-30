@@ -16,6 +16,13 @@ import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.FolderSpecial
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.ui.analysis.LocalSmart
+import com.local.filemanager.ui.analysis.filters
+import com.local.filemanager.ui.analysis.summary
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.NewReleases
@@ -44,6 +51,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -70,10 +78,9 @@ internal class HomeLink(
   val title: String,
   val icon: ImageVector,
   val detail: String,
+  val key: String = category?.name ?: detail,
   val open: () -> Unit,
-) {
-  val key = category?.name ?: detail
-}
+)
 
 internal class Shortcuts(
   val layout: HomeLayout,
@@ -90,6 +97,7 @@ internal class Shortcuts(
   val hidden = all.values.filter { it.key in layout.hidden }
   val categories = sections.getValue(R.string.categories)
   val actions = sections.getValue(R.string.home_actions)
+  val folders = sections.getValue(R.string.smart_folders)
   val network = sections.getValue(R.string.cat_network)
   val bookmarks = sections.getValue(R.string.bookmarks).map { it.key }
   val analysis = sections.getValue(R.string.glass_device).firstOrNull()
@@ -133,7 +141,15 @@ internal fun shortcuts(
   )
   val used = if (storage.totalBytes > 0) stringResource(R.string.storage_used_percent, storage.usedPercent) else ""
   val total = stringResource(R.string.size_with_count, formatSize(stats.newFiles.sizeBytes), stats.newFiles.count)
+  val folders by SettingsStore.get(LocalContext.current).folders.collectAsStateWithLifecycle()
+  val open = LocalSmart.current
+  val smart = mutableListOf<HomeLink>()
+  for (folder in folders) {
+    val filter = remember(folder) { filters(folder.query) } ?: continue
+    smart.add(HomeLink(null, folder.title, Icons.Outlined.FolderSpecial, summary(filter), folder.id) { open(folder.id) })
+  }
   val groups = linkedMapOf(
+    R.string.smart_folders to smart,
     R.string.glass_device to listOf(link(HomeCategory.StorageAnalysis, Icons.Outlined.PieChart, used)),
     R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current) media + files else files + media),
     R.string.home_actions to listOf(
