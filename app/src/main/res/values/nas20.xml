@@ -1,0 +1,3 @@
+<resources>
+    <string name="nas_error">Can’t stream this file. Go back to download a copy.</string>
+</resources>

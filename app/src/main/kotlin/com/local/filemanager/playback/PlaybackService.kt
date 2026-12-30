@@ -10,7 +10,6 @@ import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.local.filemanager.MainActivity
@@ -36,7 +35,7 @@ class PlaybackService : MediaSessionService() {
 
   override fun onCreate() {
     super.onCreate()
-    val player = ExoPlayer.Builder(this)
+    val player = mediaPlayer(this)
       .setAudioAttributes(
         AudioAttributes.Builder()
           .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
@@ -129,6 +128,7 @@ class PlaybackService : MediaSessionService() {
       release()
     }
     mediaSession = null
+    Streams.releaseAudio()
     super.onDestroy()
   }
 }

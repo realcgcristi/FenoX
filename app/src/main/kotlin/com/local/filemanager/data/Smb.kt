@@ -25,10 +25,14 @@ internal class Smb(endpoint: URI, username: String, private val password: String
   private fun valid(name: String) =
     !name.endsWith('.') && !name.endsWith(' ') && name.none { it in "<>:\"|?*" }
 
-  private fun <T> open(path: List<String>, block: DiskShare.(String) -> T): T {
+  private inline fun <T : AutoCloseable, R> T.within(read: RemoteRead?, block: (T) -> R): R =
+    if (read == null) use(block) else block(read.keep(this))
+
+  private fun <T> open(path: List<String>, read: RemoteRead? = null, block: DiskShare.(String) -> T): T {
     require(path.all(::valid))
     val config = SmbConfig.builder()
       .withSigningRequired(true)
+      .apply { if (read != null) withReadBufferSize(256 * 1024) }
       .withEncryptData(true)
       .withTimeout(30, TimeUnit.SECONDS)
       .withSoTimeout(30, TimeUnit.SECONDS)
@@ -37,10 +41,10 @@ internal class Smb(endpoint: URI, username: String, private val password: String
     val credentials = AuthenticationContext(user, secret, domain)
     secret.fill('\u0000')
     try {
-      SMBClient(config).use { client ->
-        client.connect(host, port).use { connection ->
-          connection.authenticate(credentials).use { session ->
-            session.connectShare(path.first()).use { share ->
+      SMBClient(config).within(read) { client ->
+        client.connect(host, port).within(read) { connection ->
+          connection.authenticate(credentials).within(read) { session ->
+            session.connectShare(path.first()).within(read) { share ->
               if (share !is DiskShare) throw RemoteError(403)
               return share.block(path.drop(1).joinToString("\\"))
             }
@@ -65,6 +69,15 @@ internal class Smb(endpoint: URI, username: String, private val password: String
       if (item.fileAttributes and FileAttributes.FILE_ATTRIBUTE_REPARSE_POINT.value != 0L) return@mapNotNull null
       val directory = item.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value != 0L
       RemoteEntry(item.fileName, directory, item.endOfFile)
+    }
+  }
+
+  override fun stream(path: List<String>, offset: Long, read: RemoteRead) {
+    open(path, read) { name ->
+      val file = read.keep(openFile(name, setOf(AccessMask.GENERIC_READ), null, SMB2ShareAccess.ALL, SMB2CreateDisposition.FILE_OPEN, null))
+      read.size = file.fileInformation.standardInformation.endOfFile
+      read.input = read.keep(file.inputStream)
+      if (read.input.skip(offset) != offset) throw java.io.IOException()
     }
   }
 

@@ -140,6 +140,7 @@ object AudioPlayback {
   /** Replaces the queue with [tracks] and starts playing at [startIndex]. */
   fun playQueue(tracks: List<AudioTrack>, startIndex: Int) {
     if (tracks.isEmpty()) return
+    if (!tracks.first().uri.startsWith("fenox-stream:")) Streams.releaseAudio()
     val index = startIndex.coerceIn(0, tracks.lastIndex)
     init(appContext ?: return)
     val c = controller
@@ -158,10 +159,23 @@ object AudioPlayback {
     refresh()
   }
 
+  internal fun stopRemote() {
+    if (pendingQueue?.first?.firstOrNull()?.uri?.startsWith("fenox-stream:") == true) pendingQueue = null
+    val player = controller ?: return
+    if (player.currentMediaItem?.mediaId?.startsWith("fenox-stream:") == true) {
+      player.stop()
+      player.clearMediaItems()
+    }
+  }
+
   fun togglePlayPause() {
     val c = controller ?: return
     when {
       c.isPlaying -> c.pause()
+      c.playerError != null && c.currentMediaItem?.mediaId?.startsWith("fenox-stream:") == true -> {
+        c.prepare()
+        c.play()
+      }
       c.playbackState == Player.STATE_ENDED || c.playbackState == Player.STATE_IDLE -> {
         c.seekTo(0, 0L)
         c.prepare()
@@ -243,7 +257,10 @@ object AudioPlayback {
 
   fun remove(index: Int) {
     val c = controller ?: return
-    if (index in 0 until c.mediaItemCount) c.removeMediaItem(index)
+    if (index in 0 until c.mediaItemCount) {
+      if (c.mediaItemCount == 1) Streams.releaseAudio()
+      c.removeMediaItem(index)
+    }
   }
 
   /** Repeat cycles off → all → one → off. */

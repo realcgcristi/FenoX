@@ -21,11 +21,12 @@ internal class Sftp(
   private val password: String,
   private val trusted: HostKey?,
 ) : RemoteFiles {
-  private fun <T> open(path: List<String>, block: ChannelSftp.(String) -> T): T {
+  private fun <T> open(path: List<String>, read: RemoteRead? = null, block: ChannelSftp.(String) -> T): T {
     val ssh = JSch()
     trusted?.let { ssh.hostKeyRepository.add(it, null) }
     val host = endpoint.host.removeSurrounding("[", "]")
     val session = ssh.getSession(username, host, if (endpoint.port == -1) 22 else endpoint.port)
+    read?.keep(AutoCloseable { session.disconnect() })
     session.setConfig("StrictHostKeyChecking", "yes")
     session.setConfig("PreferredAuthentications", "password")
     session.timeout = 30_000
@@ -55,7 +56,7 @@ internal class Sftp(
       if (error.id == ChannelSftp.SSH_FX_PERMISSION_DENIED) throw RemoteError(403)
       throw error
     } finally {
-      session.disconnect()
+      if (read == null) session.disconnect()
     }
   }
 
@@ -65,6 +66,16 @@ internal class Sftp(
   override fun list(path: List<String>) = open(path) { folder ->
     ls(folder.literal()).filterNot { it.attrs.isLink }.map {
       RemoteEntry(it.filename, it.attrs.isDir, it.attrs.size)
+    }
+  }
+
+  override fun stream(path: List<String>, offset: Long, read: RemoteRead) {
+    open(path, read) { file ->
+      val name = file.literal()
+      val info = lstat(name)
+      if (info.isLink || info.isDir) throw RemoteError(403)
+      read.size = info.size
+      read.input = read.keep(get(name, null, offset))
     }
   }
 

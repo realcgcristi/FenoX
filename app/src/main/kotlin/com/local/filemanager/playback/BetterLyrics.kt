@@ -28,6 +28,7 @@ private val client by lazy {
 }
 
 internal suspend fun betterLyrics(context: Context, uri: Uri, state: AudioPlaybackState): List<LyricLine>? {
+  if (uri.scheme == "fenox-stream") return null
   val song = tags(context, uri, state) ?: return null
   cache.get(song)?.let { return it }
   for (provider in listOf("", "qq/", "kugou/")) {

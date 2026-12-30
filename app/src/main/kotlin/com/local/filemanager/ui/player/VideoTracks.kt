@@ -18,6 +18,8 @@ import androidx.media3.extractor.text.CuesWithTiming
 import androidx.media3.extractor.text.DefaultSubtitleParserFactory
 import androidx.media3.extractor.text.SubtitleParser
 import com.local.filemanager.R
+import com.local.filemanager.playback.Streams
+import com.local.filemanager.playback.streamInput
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.Locale
@@ -82,7 +84,9 @@ internal class VideoTracks(
   }
 
   private fun nearby(uri: Uri): List<Sidecar> {
+    val remote = Streams.find(uri)
     val path = when {
+      remote != null -> remote.entry.name
       uri.scheme == "file" -> uri.path
       uri.authority == MediaStore.AUTHORITY -> column(uri, MediaStore.MediaColumns.DATA)
       else -> null
@@ -91,16 +95,22 @@ internal class VideoTracks(
     val base = video.nameWithoutExtension
     val suffix = Regex("""(?:[a-z]{2,3}(?:[-_][a-z]{2})?\.)?(?:(?:sdh|forced|cc)\.)?\w+""", RegexOption.IGNORE_CASE)
     val language = Locale.getDefault().language
-    return video.parentFile?.listFiles { _, name ->
+    fun matches(name: String) =
       name.startsWith("$base.", ignoreCase = true) && mime(name) != null && suffix.matches(name.drop(base.length + 1))
-    }.orEmpty().filter { it.isFile && it.canRead() && it.length() in 1L..limit.toLong() }
-      .sortedWith(compareBy<File>(
-        { !it.nameWithoutExtension.equals(base, ignoreCase = true) },
-        { !it.name.startsWith("$base.$language.", ignoreCase = true) },
-        { it.name.length },
-        { it.name },
-      ))
-      .map { Sidecar(Uri.fromFile(it), it.name) }
+    val candidates = if (remote != null) {
+      Streams.subtitles(uri).filter { matches(it.entry.name) && it.entry.size in 0L..limit.toLong() }
+        .map { Sidecar(it.uri, it.entry.name) }
+    } else {
+      video.parentFile?.listFiles { _, name -> matches(name) }.orEmpty()
+        .filter { it.isFile && it.canRead() && it.length() in 1L..limit.toLong() }
+        .map { Sidecar(Uri.fromFile(it), it.name) }
+    }
+    return candidates.sortedWith(compareBy<Sidecar>(
+      { !it.name.substringBeforeLast('.').equals(base, ignoreCase = true) },
+      { !it.name.startsWith("$base.$language.", ignoreCase = true) },
+      { it.name.length },
+      { it.name },
+    ))
   }
 
   private fun column(uri: Uri, key: String) =
@@ -164,7 +174,8 @@ internal class VideoTracks(
 
   private fun parse(file: Sidecar): List<CuesWithTiming> {
     val format = Format.Builder().setSampleMimeType(requireNotNull(mime(file.name))).build()
-    val bytes = requireNotNull(context.contentResolver.openInputStream(file.uri)).use { input ->
+    val source = streamInput(file.uri) ?: requireNotNull(context.contentResolver.openInputStream(file.uri))
+    val bytes = source.use { input ->
       val output = ByteArrayOutputStream()
       val buffer = ByteArray(8192)
       while (true) {

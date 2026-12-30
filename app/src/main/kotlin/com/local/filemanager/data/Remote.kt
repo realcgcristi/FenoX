@@ -2,6 +2,7 @@ package com.local.filemanager.data
 
 import android.util.Xml
 import com.jcraft.jsch.HostKey
+import java.io.Closeable
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -31,7 +32,24 @@ class RemoteError(val status: Int) : IOException()
 
 data class RemoteEntry(val name: String, val directory: Boolean, val size: Long)
 
+internal class RemoteRead : Closeable {
+  private val handles = ArrayDeque<AutoCloseable>()
+  lateinit var input: InputStream
+  var size = -1L
+  var end = -1L
+
+  fun <T : AutoCloseable> keep(handle: T): T = handle.also { handles.addFirst(it) }
+
+  override fun close() {
+    while (handles.isNotEmpty()) {
+      val handle = handles.removeFirst()
+      runCatching { handle.close() }
+    }
+  }
+}
+
 internal interface RemoteFiles {
+  fun stream(path: List<String>, offset: Long, read: RemoteRead)
   fun list(path: List<String>): List<RemoteEntry>
   fun download(path: List<String>, output: OutputStream)
   fun upload(path: List<String>, input: InputStream)
@@ -71,6 +89,44 @@ class Remote(val address: String, val username: String, private val password: St
     http.newCall(request).execute().use { response ->
       if (response.code != 207) throw RemoteError(response.code)
       return parse(request.url, response.body.byteStream())
+    }
+  }
+
+  internal val streams get() = files != null || protocol == "https"
+
+  internal fun stream(path: List<String>, offset: Long): RemoteRead {
+    require(streams && path.isNotEmpty() && path.all(::valid) && offset >= 0)
+    val read = RemoteRead()
+    try {
+      if (files != null) {
+        files.stream(root + path, offset, read)
+      } else {
+        val request = dav(path)
+          .header("Accept-Encoding", "identity")
+          .header("Range", "bytes=$offset-")
+          .build()
+        val response = read.keep(http.newCall(request).execute())
+        if (!response.header("Content-Encoding", "identity").equals("identity", true)) throw IOException()
+        val length = response.body.contentLength()
+        when {
+          response.code == 200 && offset == 0L -> read.size = length
+          response.code == 206 -> {
+            val range = contentRange.matchEntire(response.header("Content-Range").orEmpty()) ?: throw IOException()
+            val (from, to, total) = range.destructured
+            read.size = total.toLong()
+            val last = to.toLong()
+            if (from.toLong() != offset || last !in offset until read.size) throw IOException()
+            read.end = last + 1
+            if (length >= 0 && length != read.end - offset) throw IOException()
+          }
+          else -> throw RemoteError(response.code)
+        }
+        read.input = response.body.byteStream()
+      }
+      return read
+    } catch (failure: Throwable) {
+      read.close()
+      throw failure
     }
   }
 
@@ -208,6 +264,7 @@ class Remote(val address: String, val username: String, private val password: St
   }
 
   private companion object {
+    val contentRange = Regex("bytes ([0-9]+)-([0-9]+)/([0-9]+)", RegexOption.IGNORE_CASE)
     val http = OkHttpClient.Builder()
       .followRedirects(false)
       .followSslRedirects(false)

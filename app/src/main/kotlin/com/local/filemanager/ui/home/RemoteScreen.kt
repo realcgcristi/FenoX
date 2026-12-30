@@ -32,6 +32,7 @@ import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AlertDialog
@@ -79,10 +80,14 @@ import com.local.filemanager.data.RemoteEntry
 import com.local.filemanager.data.RemoteError
 import com.local.filemanager.data.VerifyKey
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.playback.AudioTrack
+import com.local.filemanager.playback.Stream
+import com.local.filemanager.playback.Streams
 import com.local.filemanager.ui.browser.BrowserSheet
 import com.local.filemanager.ui.browser.CopyPath
 import com.local.filemanager.ui.browser.Detail
 import com.local.filemanager.ui.browser.Option
+import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
@@ -114,6 +119,7 @@ internal class Connection : ViewModel() {
   var verification by mutableStateOf<VerifyKey?>(null)
 
   fun disconnect() {
+    server?.let(Streams::disconnect)
     server = null
     password = ""
     entries = emptyList()
@@ -197,7 +203,11 @@ internal class Connection : ViewModel() {
 }
 
 @Composable
-internal fun RemoteScreen(onBack: () -> Unit) {
+internal fun RemoteScreen(
+  onBack: () -> Unit,
+  playVideo: (String, String) -> Unit,
+  playAudio: (List<AudioTrack>, Int) -> Unit,
+) {
   val state: Connection = viewModel()
   val context = LocalContext.current
   val resolver = context.contentResolver
@@ -212,12 +222,34 @@ internal fun RemoteScreen(onBack: () -> Unit) {
   }
   var creating by remember { mutableStateOf(false) }
   var options by remember(state.entries) { mutableStateOf<RemoteEntry?>(null) }
+  fun playable(item: RemoteEntry): Boolean = !item.directory && state.server?.streams == true &&
+    when (fileKindFor(item.name)) {
+      FileKind.Audio, FileKind.Video -> true
+      else -> false
+    }
+
+  fun save(item: RemoteEntry) {
+    state.pending = item.name
+    download.launch(item.name)
+  }
+
   fun open(item: RemoteEntry) {
-    if (item.directory) {
-      state.browse(state.path + item.name)
-    } else {
-      state.pending = item.name
-      download.launch(item.name)
+    val server = state.server ?: return
+    when {
+      item.directory -> state.browse(state.path + item.name)
+      !playable(item) -> save(item)
+      fileKindFor(item.name) == FileKind.Audio -> {
+        val audio = state.entries.filter { !it.directory && fileKindFor(it.name) == FileKind.Audio }
+        playAudio(Streams.audio(audio.map { Stream(server, state.path, it) }), audio.indexOf(item))
+      }
+      else -> {
+        val base = item.name.substringBeforeLast('.') + "."
+        val subtitles = state.entries.filter {
+          !it.directory && it != item && it.name.startsWith(base, ignoreCase = true) &&
+            it.name.substringAfterLast('.').lowercase() in setOf("srt", "vtt", "ass", "ssa")
+        }.map { Stream(server, state.path, it) }
+        playVideo(Streams.video(Stream(server, state.path, item), subtitles), item.name)
+      }
     }
   }
   options?.let { item ->
@@ -225,12 +257,16 @@ internal fun RemoteScreen(onBack: () -> Unit) {
     for (segment in state.path + item.name) address.appendPath(segment)
     BrowserSheet(item.name, { options = null }) {
       if (!item.directory) Detail(formatSize(item.size))
+      if (playable(item)) Option(R.string.player_play, Icons.Rounded.PlayArrow) {
+        options = null
+        open(item)
+      }
       Option(
         if (item.directory) R.string.quick_open else R.string.remote_download,
         if (item.directory) Icons.Rounded.FolderOpen else Icons.Rounded.Download,
       ) {
         options = null
-        open(item)
+        if (item.directory) open(item) else save(item)
       }
       CopyPath(address.toString()) { options = null }
     }
@@ -326,9 +362,16 @@ internal fun RemoteScreen(onBack: () -> Unit) {
                   if (item.directory) FolderRowIcon() else FileRowIcon(kind = fileKindFor(item.name))
                 },
                 trailingContent = {
-                  if (!item.directory) Icon(Icons.Rounded.Download, stringResource(R.string.remote_download))
+                  if (playable(item)) {
+                    IconButton(onClick = { save(item) }, modifier = Modifier.crystal()) {
+                      Icon(Icons.Rounded.Download, stringResource(R.string.remote_download) + " · " + item.name)
+                    }
+                  } else if (!item.directory) Icon(Icons.Rounded.Download, stringResource(R.string.remote_download))
                 },
-                supportingContent = if (item.directory) null else ({ Text(formatSize(item.size)) }),
+                supportingContent = if (item.directory) null else ({
+                  val size = formatSize(item.size)
+                  Text(if (playable(item)) stringResource(R.string.player_play) + " · " + size else size)
+                }),
               ) { Text(item.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) }
             }
           }

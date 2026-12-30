@@ -305,16 +305,18 @@ private fun Controls(
 private fun Track(state: AudioPlaybackState) {
   val type = MaterialTheme.typography
   val muted = MaterialTheme.colorScheme.onSurfaceVariant
+  val unavailable = state.error && state.queue.getOrNull(state.currentIndex)?.mediaId?.startsWith("fenox-stream:") == true
   Column(horizontalAlignment = Alignment.CenterHorizontally) {
     Text(
       text = when {
+        unavailable -> stringResource(R.string.nas_error)
         state.error -> stringResource(R.string.media_open_failed)
         !state.hasTrack -> stringResource(R.string.player_nothing_playing)
         else -> state.title ?: stringResource(R.string.player_unknown_title)
       },
-      style = type.headlineSmall,
+      style = if (unavailable) type.titleMedium else type.headlineSmall,
       textAlign = TextAlign.Center,
-      maxLines = 2,
+      maxLines = if (unavailable) 3 else 2,
       overflow = TextOverflow.Ellipsis,
     )
     if (state.hasTrack) {

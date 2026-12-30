@@ -328,7 +328,9 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<PreviewFile> { key -> Viewer(key.path, ::goBack, key.page) }
             entry<Connections> { Providers(::goBack) }
             entry<Bin> { TrashScreen(::goBack) }
-            entry<Server> { RemoteScreen(::goBack) }
+            entry<Server> {
+              RemoteScreen(::goBack, { uri, title -> backStack.add(VideoPlayer(uri, title)) }, ::playAudio)
+            }
             entry<LibraryKey> { key -> Library(key.apps, ::goBack) }
             entry<Analysis> { key ->
               val vm: AnalysisViewModel = viewModel { AnalysisViewModel(FileRepository(appContext), key.page == StoragePage.Search.name) }

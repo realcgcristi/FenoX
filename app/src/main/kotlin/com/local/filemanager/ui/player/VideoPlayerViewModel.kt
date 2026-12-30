@@ -11,7 +11,8 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
-import androidx.media3.exoplayer.ExoPlayer
+import com.local.filemanager.playback.Streams
+import com.local.filemanager.playback.mediaPlayer
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,8 +45,10 @@ class VideoPlayerViewModel(
   val title: String?,
 ) : ViewModel() {
 
-  private val player: ExoPlayer = ExoPlayer.Builder(context.applicationContext).build()
-  internal val tracks = VideoTracks(context.applicationContext, player, viewModelScope, Uri.parse(uri))
+  private val source = Uri.parse(uri)
+  internal val streaming = source.scheme == "fenox-stream"
+  private val player = mediaPlayer(context.applicationContext).build()
+  internal val tracks = VideoTracks(context.applicationContext, player, viewModelScope, source)
   private val _state = MutableStateFlow(VideoPlayerUiState())
   val state: StateFlow<VideoPlayerUiState> = _state.asStateFlow()
 
@@ -79,7 +82,7 @@ class VideoPlayerViewModel(
         _state.update {
           it.copy(
             error = true,
-            errorDetail = error.errorCodeName + (error.cause?.message?.let { m -> " · $m" } ?: ""),
+            errorDetail = if (streaming) null else error.errorCodeName + (error.cause?.message?.let { m -> " · $m" } ?: ""),
             isBuffering = false,
             isPlaying = false,
           )
@@ -114,6 +117,12 @@ class VideoPlayerViewModel(
       }
       else -> player.play()
     }
+  }
+
+  internal fun retry() {
+    _state.update { it.copy(error = false, errorDetail = null, isBuffering = true) }
+    player.prepare()
+    player.play()
   }
 
   fun replay() {
@@ -202,6 +211,7 @@ class VideoPlayerViewModel(
   override fun onCleared() {
     ticker?.cancel()
     player.release()
+    Streams.releaseVideo(source)
     super.onCleared()
   }
 }

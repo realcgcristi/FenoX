@@ -384,11 +384,16 @@ fun VideoPlayerScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         Text(
-          text = stringResource(R.string.player_video_error),
+          text = stringResource(if (viewModel.streaming) R.string.nas_error else R.string.player_video_error),
           color = Color.White,
           style = MaterialTheme.typography.titleLarge,
           textAlign = TextAlign.Center,
         )
+        if (viewModel.streaming) {
+          TextButton(onClick = viewModel::retry, modifier = Modifier.plate()) {
+            Text(stringResource(R.string.folder_retry), color = Color.White)
+          }
+        }
         state.errorDetail?.let { detail ->
           Spacer(Modifier.height(8.dp))
           Text(
