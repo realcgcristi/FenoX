@@ -422,6 +422,7 @@ internal fun BrowserScreen(
       onSortChange = viewModel::setSort,
       onReset = viewModel::reset,
       onOpenFile = { entry ->
+        SettingsStore.get(context).visit(entry.path)
         scope.openFile(entry, state.entries, onEdit, onPreview, onPlayVideo, onPlayAudio, onArchive, ::open)
       },
       onEdit = {

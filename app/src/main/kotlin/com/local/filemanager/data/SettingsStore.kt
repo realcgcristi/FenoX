@@ -165,6 +165,21 @@ class SettingsStore private constructor(context: Context) {
     _home.value = layout
   }
 
+  var opened = readList("recent_opened")
+    private set
+
+  fun visit(path: String) {
+    if (path.startsWith('/') && !path.contains("/.") && path != opened.firstOrNull()) {
+      opened = (listOf(path) + (opened - path)).take(40)
+      prefs.edit().putString("recent_opened", JSONArray(opened).toString()).apply()
+    }
+  }
+
+  fun clearOpened() {
+    opened = emptyList()
+    prefs.edit().remove("recent_opened").apply()
+  }
+
   private val _bookmarks = MutableStateFlow(readList(KEY_BOOKMARKS))
   /** Folder paths bookmarked by the user, newest first. */
   val bookmarks: StateFlow<List<String>> = _bookmarks.asStateFlow()

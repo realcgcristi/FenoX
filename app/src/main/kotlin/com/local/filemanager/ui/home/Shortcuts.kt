@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.PieChart
@@ -134,7 +135,8 @@ internal fun shortcuts(
     R.string.glass_device to listOf(link(HomeCategory.StorageAnalysis, Icons.Outlined.PieChart, used)),
     R.string.categories to listOf(downloads) + (if (LocalGlass.current) media + files else files + media),
     R.string.home_actions to listOf(
-      link(HomeCategory.NewFiles, Icons.Outlined.History, total),
+      link(HomeCategory.NewFiles, Icons.Outlined.Schedule, total),
+      link(HomeCategory.Opened, Icons.Outlined.History),
       link(HomeCategory.Trash, Icons.Outlined.Delete),
     ),
     R.string.bookmarks to bookmarks.map { path ->

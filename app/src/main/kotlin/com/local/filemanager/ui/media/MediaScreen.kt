@@ -174,6 +174,7 @@ fun MediaScreen(
   BackHandler(enabled = state.selectedBucket != null) { viewModel.closeBucket() }
 
   fun open(item: MediaItem) {
+    item.path?.let(SettingsStore.get(context)::visit)
     when (state.kind) {
       MediaKind.Image -> if (!openMedia(context, item)) {
         scope.launch { snackbarHostState.showSnackbar(openFailed) }

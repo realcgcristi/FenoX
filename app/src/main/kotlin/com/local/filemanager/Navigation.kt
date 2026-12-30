@@ -44,6 +44,8 @@ import com.local.filemanager.ui.browser.Trail
 import com.local.filemanager.ui.browser.Clipboard
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.ui.browser.LocalPanel
+import com.local.filemanager.ui.browser.LocalOpened
+import com.local.filemanager.ui.browser.Opened
 import com.local.filemanager.ui.browser.LocalHex
 import com.local.filemanager.ui.viewer.HexViewer
 import com.local.filemanager.ui.browser.Panel
@@ -115,6 +117,14 @@ private fun Destinations(settingsStore: SettingsStore) {
     trail.hidden(hidden)
     if (currentKey is Browser) trail.visit(currentKey.path ?: root)
     if (currentKey == Home) trail.forward.clear()
+    when (currentKey) {
+      is Browser -> settingsStore.visit(currentKey.path ?: root)
+      is PreviewFile -> settingsStore.visit(currentKey.path)
+      is TextFile -> settingsStore.visit(currentKey.path)
+      is Archive -> settingsStore.visit(currentKey.path)
+      is HexFile -> settingsStore.visit(currentKey.path)
+      else -> Unit
+    }
   }
   val playback by AudioPlayback.state.collectAsStateWithLifecycle()
   val clipboard by FileClipboard.state.collectAsStateWithLifecycle()
@@ -166,6 +176,7 @@ private fun Destinations(settingsStore: SettingsStore) {
 
   val scope = rememberCoroutineScope()
   fun open(file: FileEntry, entries: List<FileEntry>) {
+    settingsStore.visit(file.path)
     scope.openFile(
       file, entries,
       onEdit = { backStack.add(TextFile(it)) },
@@ -181,6 +192,8 @@ private fun Destinations(settingsStore: SettingsStore) {
     }
   }
 
+  val panel = LocalPanel.current
+  val recent = { panel { close -> Opened(settingsStore, ::browse, ::open, close) } }
   Column(modifier = Modifier.fillMaxSize()) {
     Box(
       modifier = Modifier
@@ -189,7 +202,7 @@ private fun Destinations(settingsStore: SettingsStore) {
           if (showMiniPlayer || transfers.isNotEmpty() || showClipboard) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
         ),
     ) {
-      CompositionLocalProvider(LocalHex provides { backStack.add(HexFile(it)) }) {
+      CompositionLocalProvider(LocalOpened provides recent, LocalHex provides { backStack.add(HexFile(it)) }) {
       NavDisplay(
         backStack = backStack,
         entryDecorators = listOf(

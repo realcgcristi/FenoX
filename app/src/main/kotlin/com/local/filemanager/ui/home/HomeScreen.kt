@@ -89,6 +89,8 @@ import com.local.filemanager.ui.icons.DownloadIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.ImagesIcon
 import com.local.filemanager.ui.icons.NewFilesIcon
+import com.local.filemanager.ui.browser.LocalOpened
+import androidx.compose.material.icons.rounded.History
 import com.local.filemanager.ui.icons.StorageAnalysisIcon
 import com.local.filemanager.ui.icons.StorageIcon
 import com.local.filemanager.ui.icons.VideoIcon
@@ -105,7 +107,7 @@ enum class HomeCategory {
   Video,
   Documents,
   Apps,
-  NewFiles,
+  NewFiles, Opened,
   Trash,
   Providers,
   Remote,
@@ -122,6 +124,7 @@ internal fun labelRes(category: HomeCategory): Int = when (category) {
   HomeCategory.Documents -> R.string.cat_documents
   HomeCategory.Apps -> R.string.cat_apps
   HomeCategory.NewFiles -> R.string.cat_new_files
+  HomeCategory.Opened -> R.string.recent_opened
   HomeCategory.Trash -> R.string.trash
   HomeCategory.Providers -> R.string.providers_title
   HomeCategory.Remote -> R.string.cat_remote_storage
@@ -147,6 +150,7 @@ fun HomeScreen(
 ) {
   val context = LocalContext.current
   val prefs = remember(context) { SettingsStore.get(context) }
+  val recent = LocalOpened.current
   val layout by prefs.home.collectAsStateWithLifecycle()
   val stats by viewModel.stats.collectAsStateWithLifecycle()
   val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
@@ -206,6 +210,7 @@ fun HomeScreen(
         HomeCategory.Audio -> if (hasAccess) onOpenMedia(MediaKind.Audio) else requestAccess()
         HomeCategory.Video -> if (hasAccess) onOpenMedia(MediaKind.Video) else requestAccess()
         HomeCategory.Apps -> onLibrary(true)
+        HomeCategory.Opened -> if (hasAccess) recent() else requestAccess()
         HomeCategory.NewFiles -> if (hasAccess) onLibrary(false) else requestAccess()
         HomeCategory.Trash -> onTrash()
         HomeCategory.Providers -> onProviders()
@@ -405,10 +410,10 @@ internal fun HomeContent(
                   if (last) 24.dp else 6.dp, if (first) 24.dp else 6.dp,
                 ),
               ) {
-                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.padding(horizontal = 4.dp, vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                   CategoryIcon(link.category, Modifier.size(24.dp))
-                  Column(Modifier.padding(start = 10.dp)) {
-                    Text(link.title, style = type.titleSmall)
+                  Column(Modifier.padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
                     if (link.detail.isNotEmpty()) {
                       Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
                     }
@@ -535,6 +540,7 @@ private fun CategoryIcon(category: HomeCategory?, modifier: Modifier = Modifier)
     HomeCategory.Documents -> DocumentsIcon(modifier)
     HomeCategory.Apps -> AppsIcon(modifier)
     HomeCategory.NewFiles -> NewFilesIcon(modifier)
+    HomeCategory.Opened -> Icon(Icons.Rounded.History, null, modifier)
     HomeCategory.Trash -> Icon(Icons.Rounded.DeleteOutline, null, modifier)
     HomeCategory.Providers -> CloudIcon(modifier)
     HomeCategory.Remote -> RemoteStorageIcon(modifier)

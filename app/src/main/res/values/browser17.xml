@@ -2,4 +2,5 @@
     <string name="folder_style">Folder style</string>
     <string name="folder_color">Color</string>
     <string name="clipboard">Clipboard</string>
+    <string name="recent_opened">Recently opened</string>
 </resources>
