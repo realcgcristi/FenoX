@@ -25,6 +25,10 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import com.local.filemanager.ui.viewer.QuickLook
 import androidx.compose.material.icons.rounded.VerticalSplit
 import kotlinx.coroutines.CoroutineScope
+import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -1856,7 +1860,21 @@ private fun BreadcrumbBar(
     }
     Row(
       Modifier.weight(1f).then(if (LocalGlass.current) Modifier.padding(horizontal = 6.dp).glass(backdrop) else Modifier)
-        .horizontalScroll(scroll),
+        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+          drawContent()
+          if (scroll.canScrollBackward || scroll.canScrollForward) {
+            val edge = (24.dp.toPx() / size.width).coerceIn(0f, 0.4f)
+            drawRect(
+              Brush.horizontalGradient(
+                0f to if (scroll.canScrollBackward) Color.Transparent else Color.Black,
+                edge to Color.Black, 1f - edge to Color.Black,
+                1f to if (scroll.canScrollForward) Color.Transparent else Color.Black,
+              ),
+              blendMode = BlendMode.DstIn,
+            )
+          }
+        }.horizontalScroll(scroll),
       verticalAlignment = Alignment.CenterVertically,
     ) path@{
       if (state.isRoot) {
@@ -1878,6 +1896,12 @@ private fun BreadcrumbBar(
       val segments = listOf(BrowserSegment(stringResource(R.string.internal_storage), root)) + state.segments
       segments.forEachIndexed { index, segment ->
         val current = index == segments.lastIndex
+        if (index == 0 && segments.size > 2) {
+          IconButton(onClick = { onSegmentClick(root) }) {
+            Icon(Icons.Rounded.PhoneAndroid, segment.name, tint = FmTextPrimary)
+          }
+          return@forEachIndexed
+        }
         if (index != 0 || !LocalGlass.current) ChevronRightGlyph(tint = FmTextSecondary)
         Surface(
           modifier = Modifier.padding(horizontal = 4.dp),
