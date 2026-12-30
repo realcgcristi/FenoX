@@ -151,7 +151,8 @@ import com.local.filemanager.ui.icons.DeleteGlyph
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.FolderBadge
-import com.local.filemanager.ui.icons.FolderRowIcon
+import com.local.filemanager.ui.icons.FolderThumbnail
+import com.local.filemanager.ui.icons.rememberFolder
 import com.local.filemanager.ui.icons.HomeBreadcrumbIcon
 import com.local.filemanager.ui.icons.InfoGlyph
 import com.local.filemanager.ui.icons.MoreGlyph
@@ -1682,14 +1683,9 @@ private fun FileRow(
       }
     }
     .clickable(enabled = enabled && included == null, onClick = onClick)
+  val folder = if (entry.isDirectory) rememberFolder(entry, hidden, revision) else null
   val detail = included ?: parent ?: if (entry.isDirectory) {
-    val preview = LocalInspectionMode.current
-    val items by produceState(entry.itemCount, entry, hidden, revision) {
-      if (!preview) value = withContext(statistics) {
-        runCatching { File(entry.path).list()?.count { hidden || !it.startsWith(".") } }.getOrNull()
-      }
-    }
-    val count = items?.let { pluralStringResource(R.plurals.items_count, it, it) }
+    val count = folder?.count?.let { pluralStringResource(R.plurals.items_count, it, it) }
       ?: stringResource(R.string.properties_type_folder)
     if (sizes) {
       val size by produceState<Long?>(null, entry, revision) {
@@ -1704,7 +1700,7 @@ private fun FileRow(
   @Composable
   fun visual() {
     if (entry.isDirectory) {
-      FolderRowIcon(Modifier.size(if (grid) 60.dp else if (glass) 44.dp else 40.dp), badgeFor(entry.name))
+      FolderThumbnail(folder, Modifier.size(if (grid) 80.dp else if (glass) 44.dp else 40.dp), badgeFor(entry.name))
     } else {
       Thumbnail(entry, if (grid) Modifier.fillMaxSize() else Modifier.size(44.dp))
     }
