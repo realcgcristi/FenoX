@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="undo_history">Undo history</string>
+    <string name="undo_empty">Recent copies, moves and renames will appear here.</string>
+    <string name="undo_copy">Copies go to Trash. The originals stay where they are.</string>
+    <string name="undo_return">Items go back to their original paths. Existing files stay untouched.</string>
+    <string name="undo_changed">Some items changed, are in use or can’t be restored without replacing a file.</string>
+    <string name="undo_done">Changes undone</string>
+</resources>

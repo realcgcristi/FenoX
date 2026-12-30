@@ -67,7 +67,11 @@ internal class RenamePlan(val pattern: Pattern, val rows: List<Rename>) {
   val blocked = changes.count { it.problem != null }
 }
 
-internal class RenameResultSet(val undo: List<Rename>, val failed: List<Rename>)
+internal data class RenameResultSet(
+  val undo: List<Rename>,
+  val failed: List<Rename>,
+  val action: Undo.Action? = null,
+)
 
 internal object Batch {
   fun preview(
@@ -96,7 +100,7 @@ internal object Batch {
     return RenamePlan(pattern, rows)
   }
 
-  fun apply(changes: List<Rename>, busy: (String) -> Boolean): RenameResultSet {
+  fun apply(changes: List<Rename>, busy: (String) -> Boolean, recorder: Undo.Recorder): RenameResultSet {
     val failures = changes.mapNotNullTo(ArrayList()) { row ->
       row.check(busy)?.let { row.copy(problem = it) }
     }
@@ -110,6 +114,7 @@ internal object Batch {
         Trash.transfer(source, target, original.folder) {
           version(source) == original && !busy(source.path) && !busy(target.path)
         }
+        recorder.add(source, target)
         undo += Rename(target, source.name, version(target))
         FileClipboard.renamed(source.path, target.path)
       } catch (_: Exception) {

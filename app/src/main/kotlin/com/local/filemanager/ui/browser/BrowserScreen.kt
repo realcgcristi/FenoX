@@ -16,6 +16,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.ui.geometry.Rect
@@ -315,20 +316,22 @@ internal fun BrowserScreen(
       snackbarHostState.currentSnackbarData?.dismiss()
       launch {
         val undo = (event as? BrowserEvent.Trashed)?.items?.takeIf { it.isNotEmpty() }
+        val action = (event as? BrowserEvent.Renamed)?.action
         val retry = (event as? BrowserEvent.Extracted)?.takeIf { it.folder == null }
         val result = snackbarHostState.showSnackbar(
           message = browserEventMessage(context, event),
           actionLabel = when {
             retry != null -> resources.getString(R.string.folder_retry)
-            undo != null -> resources.getString(R.string.editor_undo)
+            undo != null || action != null -> resources.getString(R.string.editor_undo)
             else -> null
           },
-          duration = if (undo != null || retry != null) {
+          duration = if (undo != null || action != null || retry != null) {
             SnackbarDuration.Long
           } else SnackbarDuration.Short,
         )
         if (result == SnackbarResult.ActionPerformed) {
           if (undo != null) viewModel.undo(undo)
+          if (action != null) snackbarHostState.restore(context, action)
           if (retry != null && state.selectedPaths.singleOrNull() == retry.source) viewModel.extract()
         }
       }
@@ -665,12 +668,14 @@ internal fun TransferFeedback(active: Boolean, modifier: Modifier = Modifier) {
   }
   LaunchedEffect(host, lifecycle) {
     lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-      TransferService.finished.collect { (result, retry) ->
-        host.showSnackbar(
+      TransferService.finished.collect { (result, retry, action) ->
+        val answer = host.showSnackbar(
           message = pasteResultMessage(context, result, retry == FileClipboard.state.value),
+          actionLabel = action?.let { context.getString(R.string.editor_undo) },
           withDismissAction = true,
-          duration = if (result.stopped || result.failedCount > 0) SnackbarDuration.Long else SnackbarDuration.Short,
+          duration = if (action != null || result.stopped || result.failedCount > 0) SnackbarDuration.Long else SnackbarDuration.Short,
         )
+        if (action != null && answer == SnackbarResult.ActionPerformed) host.restore(context, action)
       }
     }
   }
@@ -817,6 +822,8 @@ internal fun BrowserContent(
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
   var history by rememberSaveable { mutableStateOf(false) }
+  var undoHistory by rememberSaveable { mutableStateOf(false) }
+  if (undoHistory) UndoHistory(hidden) { undoHistory = false }
   if (history) {
     History(trail, state.path, previous, next, onOpenPath) { history = false }
   }
@@ -831,13 +838,14 @@ internal fun BrowserContent(
 
   Shortcuts { command ->
     if (preview != null || state.busy || state.renameDialog != null || state.deleteDialog != null ||
-      sortExpanded || moreExpanded || history || (searchActive && command != Command.Escape)) return@Shortcuts false
+      sortExpanded || moreExpanded || history || undoHistory || (searchActive && command != Command.Escape)) return@Shortcuts false
     when (command) {
       Command.Search -> if (!selectionMode) searchActive = true
       Command.Select -> if (!state.searching) onSelectAll()
       Command.Copy -> if (selectionMode) onCopySelected()
       Command.Cut -> if (selectionMode) onCutSelected()
       Command.Paste -> if (writable && !selectionMode && clipboard.isActive && clipboard.blocked(state.path) == null) onPasteHere()
+      Command.Undo -> if (writable) undoHistory = true
       Command.Folder -> if (writable && !selectionMode) onCreate(true)
       Command.Rename -> if (selectionMode) selectedEntries.singleOrNull()?.let(onStartRename) ?: onBatch()
       Command.Trash -> if (selectionMode) onStartDelete()
@@ -1090,6 +1098,15 @@ internal fun BrowserContent(
                     onClick = {
                       moreExpanded = false
                       history = true
+                    },
+                  )
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.undo_history)) },
+                    leadingIcon = { Icon(Icons.AutoMirrored.Rounded.Undo, null) },
+                    enabled = !state.busy && state.hasAccess,
+                    onClick = {
+                      moreExpanded = false
+                      undoHistory = true
                     },
                   )
                   DropdownMenuItem(

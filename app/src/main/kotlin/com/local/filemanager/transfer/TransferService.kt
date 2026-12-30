@@ -31,6 +31,7 @@ import com.local.filemanager.data.PasteFailure
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.Undo
 import com.local.filemanager.localizedContext
 import com.local.filemanager.ui.browser.available
 import kotlinx.coroutines.Dispatchers
@@ -67,11 +68,13 @@ internal class Transfer(
   val id: Int,
   val clipboard: FileClipboardState,
   val destination: File,
-  context: Context,
+  private val context: Context,
   recovery: Interrupted?,
   val incoming: List<Attachment>? = null,
 ) {
   val cut = clipboard.mode == ClipboardMode.Cut
+  var undo: Undo.Action? = null
+    private set
   private val resolver = context.contentResolver
   private val journal = if (cut || incoming != null) null else Journal(context, id)
 
@@ -159,6 +162,7 @@ internal class Transfer(
         length = { incoming[it].bytes },
       )
     }
+    val recorder = Undo.Recorder(if (cut) Undo.Kind.Move else Undo.Kind.Copy)
     return FileOperations.paste(
       clipboard.paths, destination, cut,
       cancelled = ::cancelled,
@@ -174,7 +178,8 @@ internal class Transfer(
         target != null && stamp(destination.path, true) == target && sources[path]?.let { it == stamp(path) } == true
       },
       preparing = { position, file, stage -> journal?.start(position, file, stage) },
-    )
+      completed = recorder::add,
+    ).also { undo = recorder.save(context) }
   }
 }
 
@@ -188,8 +193,8 @@ class TransferService : Service() {
     private val changes = MutableStateFlow(0)
     val revision = changes.asStateFlow()
     internal fun changed() = changes.update { it + 1 }
-    private val results = Channel<Pair<PasteResult, FileClipboardState?>>(Channel.BUFFERED)
-    val finished = results.receiveAsFlow()
+    private val results = Channel<Triple<PasteResult, FileClipboardState?, Undo.Action?>>(Channel.BUFFERED)
+    internal val finished = results.receiveAsFlow()
 
     internal fun enqueue(
       context: Context, clipboard: FileClipboardState, destination: File, recovery: Interrupted? = null,
@@ -315,6 +320,10 @@ class TransferService : Service() {
             }
             if (outcome.pastedCount > 0) {
               val removed = if (outcome.cut) outcome.completedSources else emptyList()
+              if (outcome.cut) {
+                val settings = SettingsStore.get(applicationContext)
+                removed.forEachIndexed { index, path -> settings.renamed(path, outcome.completedDestinations[index]) }
+              }
               repository.notifyFilesChanged(outcome.completedDestinations + removed)
             }
             ensureActive()
@@ -328,7 +337,7 @@ class TransferService : Service() {
         if (transfer.incoming == null) {
           val retry = FileClipboard.finish(transfer.clipboard, result)
           if (result.cut) FileClipboard.prune(result.completedSources)
-          results.trySend(result to retry)
+          results.trySend(Triple(result, retry, transfer.undo))
         } else {
           val message = getString(R.string.received, result.pastedCount, transfer.clipboard.count)
           android.widget.Toast.makeText(this@TransferService, message, android.widget.Toast.LENGTH_LONG).show()
@@ -377,7 +386,7 @@ class TransferService : Service() {
     release()
     worker = null
     changes.value++
-    results.trySend(PasteResult(stopped = true) to null)
+    results.trySend(Triple(PasteResult(stopped = true), null, null))
     stopSelf()
   }
 

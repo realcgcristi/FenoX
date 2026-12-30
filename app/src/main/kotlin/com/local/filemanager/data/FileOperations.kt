@@ -236,6 +236,7 @@ object FileOperations {
     transferred: (File, Int) -> Unit = { _, _ -> },
     unchangedSource: (String) -> Boolean = { true },
     preparing: (Int, File, File) -> Unit = { _, _, _ -> },
+    completed: (File, File) -> Unit = { _, _ -> },
   ): PasteResult {
     var stopped = false
     val completedSources = ArrayList<String>()
@@ -287,6 +288,7 @@ object FileOperations {
         }
         completedSources += raw
         completedDestinations += target.absolutePath
+        completed(source, target)
       } catch (_: Changed) {
         failed += PasteFailure(raw, PasteIssue.Changed)
       } catch (_: Stopped) {

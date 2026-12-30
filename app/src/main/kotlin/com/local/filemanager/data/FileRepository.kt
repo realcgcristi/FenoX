@@ -83,7 +83,7 @@ fun formatSize(bytes: Long): String {
 fun formatDate(millis: Long): String =
   SimpleDateFormat("yyyy/M/d", Locale.getDefault()).format(Date(millis))
 
-class FileRepository(private val context: Context) {
+class FileRepository(internal val context: Context) {
 
   val root: File
     get() = Environment.getExternalStorageDirectory()

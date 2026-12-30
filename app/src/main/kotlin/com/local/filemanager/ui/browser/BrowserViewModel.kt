@@ -17,6 +17,7 @@ import com.local.filemanager.data.RenameResultSet
 import com.local.filemanager.data.CompressOutcome
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
+import com.local.filemanager.data.Undo
 import com.local.filemanager.data.EntryProperties
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileEntry
@@ -124,7 +125,7 @@ data class PropertiesDialogState(
 sealed interface BrowserEvent {
   data class ClipboardChanged(val cut: Boolean, val count: Int) : BrowserEvent
   data object ClipboardCleared : BrowserEvent
-  data class Renamed(val newName: String) : BrowserEvent
+  class Renamed internal constructor(val newName: String, internal val action: Undo.Action?) : BrowserEvent
   data class Trashed(val items: List<TrashItem>, val failed: Int) : BrowserEvent
   data class Restored(val failed: Int) : BrowserEvent
   data class Extracted(val folder: String?, val source: String) : BrowserEvent
@@ -373,10 +374,12 @@ class BrowserViewModel(
     _uiState.update { it.copy(busy = true) }
     try {
       return withContext(Dispatchers.IO + NonCancellable) {
-        Batch.apply(changes, TransferService::inUse).also { result ->
-          val paths = result.undo.flatMap { listOf(it.source.path, it.target.path) }
-          paths.chunked(256).forEach(repository::notifyFilesChanged)
-        }
+        val recorder = Undo.Recorder(Undo.Kind.Rename)
+        val result = Batch.apply(changes, TransferService::inUse, recorder)
+        result.undo.forEach { settings.renamed(it.target.path, it.source.path) }
+        val paths = result.undo.flatMap { listOf(it.source.path, it.target.path) }
+        paths.chunked(256).forEach(repository::notifyFilesChanged)
+        result.copy(action = recorder.save(repository.context))
       }
     } finally {
       _uiState.update { it.copy(busy = false, selectedPaths = emptySet()) }
@@ -470,9 +473,13 @@ class BrowserViewModel(
       it.copy(busy = true, renameDialog = dialog.copy(error = null, busy = true))
     }
     viewModelScope.launch {
+      var action: Undo.Action? = null
       val result = withContext(Dispatchers.IO + NonCancellable) {
         FileOperations.rename(source, newName).also {
-          if (it is RenameResult.Success) FileClipboard.renamed(dialog.path, it.file.absolutePath)
+          if (it is RenameResult.Success) {
+            action = Undo.Recorder(Undo.Kind.Rename).apply { add(source, it.file) }.save(repository.context)
+            FileClipboard.renamed(dialog.path, it.file.absolutePath)
+          }
         }
       }
       when (result) {
@@ -482,7 +489,7 @@ class BrowserViewModel(
           repository.notifyFilesChanged(listOf(dialog.path, result.file.absolutePath))
           _uiState.update { it.copy(busy = false, renameDialog = null) }
           reload(showLoading = false)
-          send(BrowserEvent.Renamed(newName))
+          send(BrowserEvent.Renamed(newName, action))
         }
         RenameResult.Unchanged -> _uiState.update { it.copy(busy = false, renameDialog = null) }
         RenameResult.InvalidName -> updateRenameError(RenameError.InvalidName)

@@ -39,6 +39,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -56,6 +57,7 @@ import com.local.filemanager.data.Pattern
 import com.local.filemanager.data.Rename
 import com.local.filemanager.data.RenamePlan
 import com.local.filemanager.data.RenameResultSet
+import com.local.filemanager.data.Undo
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
@@ -79,27 +81,35 @@ internal fun BatchActions(
   val scope = rememberCoroutineScope()
   val resources = LocalResources.current
   var report by remember { mutableStateOf<RenameResultSet?>(null) }
-  var allowUndo by remember { mutableStateOf(false) }
-  fun run(changes: List<Rename>, undo: Boolean) {
+  val context = LocalContext.current
+  fun reverse(result: RenameResultSet) {
+    val action = result.action ?: return
+    scope.launch {
+      val count = Undo.restore(context, action)
+      host.showSnackbar(
+        if (count == result.undo.size) resources.getString(R.string.batch_undone, count)
+        else resources.getString(R.string.undo_changed),
+      )
+    }
+  }
+  fun run(changes: List<Rename>) {
     scope.launch {
       val result = rename(changes)
       dismiss()
       host.currentSnackbarData?.dismiss()
       if (result.failed.isNotEmpty()) {
-        allowUndo = !undo && result.undo.isNotEmpty()
         report = result
       } else {
-        val message = if (undo) R.string.batch_undone else R.string.batch_done
         val answer = host.showSnackbar(
-          message = resources.getString(message, result.undo.size),
-          actionLabel = if (undo) null else resources.getString(R.string.editor_undo),
-          duration = if (undo) SnackbarDuration.Short else SnackbarDuration.Long,
+          message = resources.getString(R.string.batch_done, result.undo.size),
+          actionLabel = result.action?.let { resources.getString(R.string.editor_undo) },
+          duration = SnackbarDuration.Long,
         )
-        if (!undo && answer == SnackbarResult.ActionPerformed) run(result.undo, true)
+        if (answer == SnackbarResult.ActionPerformed) reverse(result)
       }
     }
   }
-  if (entries != null) BatchSheet(entries, busy, dismiss) { run(it, false) }
+  if (entries != null) BatchSheet(entries, busy, dismiss) { run(it) }
   report?.let { result ->
     AlertDialog(
       modifier = Modifier.popup(AlertDialogDefaults.shape),
@@ -117,9 +127,9 @@ internal fun BatchActions(
         }
       },
       dismissButton = {
-        if (allowUndo) TextButton(onClick = {
+        if (result.action != null) TextButton(onClick = {
           report = null
-          run(result.undo, true)
+          reverse(result)
         }) { Text(stringResource(R.string.editor_undo)) }
       },
       confirmButton = { ActionButton(onClick = { report = null }) { Text(stringResource(R.string.properties_close)) } },

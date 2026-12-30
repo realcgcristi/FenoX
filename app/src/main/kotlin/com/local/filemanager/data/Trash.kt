@@ -1,5 +1,6 @@
 package com.local.filemanager.data
 
+import android.os.Build
 import android.os.Environment
 import android.system.Os
 import android.system.OsConstants
@@ -27,7 +28,10 @@ object Trash {
     path.equals(bin.path, ignoreCase = true) || path.startsWith("${bin.path}/", ignoreCase = true)
 
   @Synchronized
-  fun move(paths: List<String>): List<TrashItem> = paths.distinct().sortedBy { it.length }.mapNotNull { path ->
+  fun move(
+    paths: List<String>,
+    unchanged: () -> Boolean = { true },
+  ): List<TrashItem> = paths.distinct().sortedBy { it.length }.mapNotNull { path ->
     runCatching {
       val source = original(path)
       val directory = inspect(source)
@@ -49,7 +53,7 @@ object Trash {
           stream.fd.sync()
         }
         check(read(slot) == item && slot.list()?.singleOrNull() == "metadata")
-        check(inspect(source) == directory)
+        check(inspect(source) == directory && unchanged())
         Os.rename(source.path, File(slot, "data").path)
         item
       } catch (error: Exception) {
@@ -103,7 +107,7 @@ object Trash {
     true
   }.getOrDefault(false)
 
-  private fun original(path: String): File {
+  internal fun original(path: String): File {
     val file = File(path)
     require(path.startsWith("${root.path}/") && !reserved(path))
     require(path == file.path && file.normalize() == file && '\u0000' !in path && '\\' !in path)
@@ -119,8 +123,10 @@ object Trash {
     return false
   }
 
+  internal fun signature(file: File) = snapshot(original(file.path), identity = true)
+
   // refuse permanent deletion if names, sizes or timestamps changed
-  private fun snapshot(file: File, entries: MutableList<File>? = null): String {
+  private fun snapshot(file: File, entries: MutableList<File>? = null, identity: Boolean = false): String {
     val digest = MessageDigest.getInstance("SHA-256")
     val pending = ArrayDeque<File>()
     pending.addLast(file)
@@ -130,6 +136,24 @@ object Trash {
       entries?.add(node)
       val relative = node.path.removePrefix(file.path)
       digest.update("$relative\u0000".toByteArray())
+      if (identity) {
+        check(!FileOperations.staging(node.path))
+        val stat = Os.lstat(node.path)
+        val modified = if (Build.VERSION.SDK_INT >= 27) stat.st_mtim.tv_nsec else node.lastModified()
+        digest.update("${stat.st_dev}:${stat.st_ino}:${stat.st_mtime}:$modified\u0000".toByteArray())
+        if (!directory && stat.st_size <= 256 * 1024) {
+          val bytes = ByteArray(stat.st_size.toInt())
+          DataInputStream(node.inputStream()).use {
+            it.readFully(bytes)
+            check(it.read() == -1)
+          }
+          digest.update(bytes)
+        } else if (!directory) {
+          // avoid reading a large file twice during a transfer
+          val changed = if (Build.VERSION.SDK_INT >= 27) stat.st_ctim.tv_nsec else 0
+          digest.update("${stat.st_ctime}:$changed\u0000".toByteArray())
+        }
+      }
       if (directory) {
         digest.update("dir\u0000".toByteArray())
         pending.addAll(checkNotNull(node.listFiles()).sortedBy { it.name })

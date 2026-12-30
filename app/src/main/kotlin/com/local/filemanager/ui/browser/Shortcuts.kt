@@ -22,6 +22,7 @@ internal enum class Command(val key: Int, val title: Int, val label: String, val
   Copy(KEYCODE_C, R.string.action_copy, "Ctrl + C"),
   Cut(KEYCODE_X, R.string.action_cut, "Ctrl + X"),
   Paste(KEYCODE_V, R.string.action_paste_here, "Ctrl + V"),
+  Undo(KEYCODE_Z, R.string.undo_history, "Ctrl + Z"),
   Folder(KEYCODE_N, R.string.new_folder, "Ctrl + Shift + N", META_CTRL_ON or META_SHIFT_ON),
   Rename(KEYCODE_F2, R.string.action_rename, "F2", 0),
   Trash(KEYCODE_FORWARD_DEL, R.string.bin_move, "Delete", 0),
