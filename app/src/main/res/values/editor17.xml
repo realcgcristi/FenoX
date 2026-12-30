@@ -1,3 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="markdown_preview">Markdown preview</string>
+    <string name="search_contents">File contents</string>
+    <string name="search_pattern">Regular expression</string>
+    <string name="search_invalid">Invalid regular expression</string>
+    <string name="search_saved">Saved searches</string>
 </resources>

@@ -1,30 +1,45 @@
 package com.local.filemanager.ui.analysis
 
+import android.content.Context
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -32,13 +47,23 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.google.re2j.Pattern
 import com.local.filemanager.R
 import com.local.filemanager.data.StorageItem
 import com.local.filemanager.ui.browser.Filters
 import com.local.filemanager.ui.browser.Modified
 import com.local.filemanager.ui.browser.SearchChoice
 import com.local.filemanager.ui.browser.SearchType
+import com.local.filemanager.ui.editor.editable
+import com.local.filemanager.ui.editor.sourceText
+import com.local.filemanager.ui.icons.CheckGlyph
+import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.theme.popup
+import java.io.File
+import org.json.JSONArray
+import org.json.JSONObject
 
 internal enum class Size(val label: Int, val minimum: Long) {
   Any(R.string.properties_size, 0),
@@ -49,13 +74,58 @@ internal enum class Size(val label: Int, val minimum: Long) {
   Gigabyte(R.string.storage_gigabyte, 1_073_741_824),
 }
 
-internal data class Query(val text: String, val type: SearchType, val modified: Modified, val size: Size) {
+internal class Hit(val line: Int, val excerpt: String, val start: Int, val end: Int)
+
+internal data class Query(
+  val text: String,
+  val type: SearchType,
+  val modified: Modified,
+  val size: Size,
+  val contents: Boolean,
+  val pattern: Boolean,
+) {
   private val filters = Filters(type, modified)
+  private val regex by lazy {
+    if (!pattern || text.length > 512) null else runCatching {
+      Pattern.compile(text, Pattern.CASE_INSENSITIVE or Pattern.MULTILINE)
+    }.getOrNull()
+  }
+  val invalid get() = pattern && regex == null
+  val scanning get() = contents && text.isNotEmpty()
+  val active get() = text.isNotEmpty() || filters.active || size != Size.Any || contents
+
   fun accepts(file: StorageItem, now: Long): Boolean {
     if (size == Size.Small && file.bytes >= Size.Medium.minimum) return false
-    if (file.bytes < size.minimum || !file.name.contains(text, ignoreCase = true)) return false
-    return !filters.active || filters.matches(file.entry(), now)
+    if (file.bytes < size.minimum || filters.active && !filters.matches(file.entry(), now)) return false
+    if (contents) return !file.folder && editable(file.name)
+    return if (pattern) regex?.matcher(file.name)?.find() == true else file.name.contains(text, ignoreCase = true)
   }
+
+  fun hit(file: StorageItem): Hit? {
+    val source = sourceText(File(file.path))
+    val matcher = regex?.matcher(source)
+    val at = if (matcher != null) {
+      if (!matcher.find()) return null
+      matcher.start()
+    } else source.indexOf(text, ignoreCase = true)
+    if (at < 0) return null
+    var line = 1
+    var from = 0
+    for (i in 0 until at) {
+      if (source[i] == '\n') {
+        line++
+        from = i + 1
+      }
+    }
+    from = maxOf(from, at - 24)
+    val end = source.indexOf('\n', at).let { if (it < 0) source.length else it }
+    val to = minOf(end, at + 96)
+    val excerpt = source.substring(from, to).replace('\t', ' ')
+    return Hit(line, excerpt, at - from, minOf(to, matcher?.end() ?: at + text.length) - from)
+  }
+
+  fun json() = JSONObject().put("text", text).put("type", type.name).put("date", modified.name)
+    .put("size", size.name).put("contents", contents).put("pattern", pattern)
 }
 
 @Composable
@@ -92,16 +162,106 @@ internal fun SearchField(value: String, update: (String) -> Unit) {
 @Composable
 internal fun Choices(
   query: Query,
-  type: (SearchType) -> Unit,
-  modified: (Modified) -> Unit,
-  size: (Size) -> Unit,
+  valid: Boolean,
+  change: (Query) -> Unit,
 ) {
+  var saved by remember { mutableStateOf(false) }
+  Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    IconButton(modifier = Modifier.crystal(), onClick = { saved = true }) {
+      Icon(Icons.Rounded.Bookmarks, stringResource(R.string.search_saved))
+    }
+    Row(Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      FilterChip(
+        selected = query.contents, modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+        onClick = { change(query.copy(contents = !query.contents)) },
+        leadingIcon = if (query.contents) ({ CheckGlyph() }) else null,
+        label = { Text(stringResource(R.string.search_contents)) },
+      )
+      FilterChip(
+        selected = query.pattern, modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+        onClick = { change(query.copy(pattern = !query.pattern)) },
+        leadingIcon = if (query.pattern) ({ CheckGlyph() }) else null,
+        label = { Text(stringResource(R.string.search_pattern)) },
+      )
+    }
+  }
   Row(
     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
     horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
-    SearchChoice(SearchType.entries, query.type, { it.label }, R.string.search_all_types, type)
-    SearchChoice(Modified.entries, query.modified, { it.label }, R.string.search_any_time, modified)
-    SearchChoice(Size.entries, query.size, { it.label }, R.string.storage_any_size, size)
+    SearchChoice(SearchType.entries, query.type, { it.label }, R.string.search_all_types) { change(query.copy(type = it)) }
+    SearchChoice(Modified.entries, query.modified, { it.label }, R.string.search_any_time) { change(query.copy(modified = it)) }
+    SearchChoice(Size.entries, query.size, { it.label }, R.string.storage_any_size) { change(query.copy(size = it)) }
   }
+  if (saved) Saved(query, valid, { saved = false }) {
+    change(it)
+    saved = false
+  }
+}
+
+@Composable
+private fun summary(query: Query): String {
+  val labels = listOfNotNull(
+    query.text.takeIf { it.isNotEmpty() },
+    if (query.contents) stringResource(R.string.search_contents) else null,
+    if (query.pattern) stringResource(R.string.search_pattern) else null,
+    if (query.type != SearchType.Any) stringResource(query.type.label) else null,
+    if (query.modified != Modified.Anytime) stringResource(query.modified.label) else null,
+    if (query.size != Size.Any) stringResource(query.size.label) else null,
+  )
+  return labels.joinToString(" · ").ifEmpty { stringResource(R.string.search_all_types) }
+}
+
+@Composable
+private fun Saved(query: Query, valid: Boolean, dismiss: () -> Unit, choose: (Query) -> Unit) {
+  val context = LocalContext.current
+  val prefs = remember(context) { context.getSharedPreferences("searches", Context.MODE_PRIVATE) }
+  var entries by remember(prefs) {
+    val json = runCatching { JSONArray(prefs.getString("saved", null) ?: "[]") }.getOrDefault(JSONArray())
+    mutableStateOf((0 until json.length()).mapNotNull { i ->
+      runCatching {
+        val row = json.getJSONObject(i)
+        Query(
+          row.getString("text"), SearchType.valueOf(row.getString("type")), Modified.valueOf(row.getString("date")),
+          Size.valueOf(row.getString("size")), row.getBoolean("contents"), row.getBoolean("pattern"),
+        )
+      }.getOrNull()
+    })
+  }
+  fun update(values: List<Query>) {
+    entries = values
+    prefs.edit().putString("saved", JSONArray(values.map { it.json() }).toString()).apply()
+  }
+  AlertDialog(
+    modifier = Modifier.popup(AlertDialogDefaults.shape),
+    containerColor = AlertDialogDefaults.containerColor.panel(),
+    onDismissRequest = dismiss,
+    title = { Text(stringResource(R.string.search_saved)) },
+    text = {
+      Column(Modifier.heightIn(max = 340.dp).verticalScroll(rememberScrollState())) {
+        if (query !in entries) Text(
+          summary(query), modifier = Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant,
+          maxLines = 2, overflow = TextOverflow.Ellipsis,
+        )
+        for (entry in entries) {
+          val label = summary(entry)
+          Row(Modifier.fillMaxWidth().clickable { choose(entry) }, verticalAlignment = Alignment.CenterVertically) {
+            Text(label, Modifier.weight(1f).padding(vertical = 12.dp), maxLines = 3, overflow = TextOverflow.Ellipsis)
+            IconButton(modifier = Modifier.crystal(), onClick = { update(entries - entry) }) {
+              Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.action_delete) + " · " + label)
+            }
+          }
+        }
+      }
+    },
+    confirmButton = {
+      ActionButton(
+        enabled = query.active && valid && query !in entries && query.text.length <= 4096,
+        onClick = { update(listOf(query) + entries); dismiss() },
+      ) { Text(stringResource(R.string.editor_save)) }
+    },
+    dismissButton = {
+      TextButton(modifier = Modifier.crystal(), onClick = dismiss) { Text(stringResource(R.string.rename_cancel)) }
+    },
+  )
 }

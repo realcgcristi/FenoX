@@ -170,6 +170,8 @@ private fun File.bytes(): ByteArray {
   return bytes
 }
 
+internal fun sourceText(file: File) = Document(file, file.bytes()).text
+
 internal fun excerpt(file: File): Pair<String, Boolean> {
   val bytes = ByteArray(minOf(file.length(), 16 * 1024L).toInt())
   val more = DataInputStream(file.inputStream()).use {

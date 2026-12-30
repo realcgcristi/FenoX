@@ -66,6 +66,9 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -91,6 +94,7 @@ import com.local.filemanager.ui.browser.SearchType
 import com.local.filemanager.ui.browser.Modified
 import com.local.filemanager.ui.browser.range
 import com.local.filemanager.ui.browser.sortLabelRes
+import com.local.filemanager.ui.editor.limit
 import com.local.filemanager.ui.home.AppIcon
 import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.icons.CheckGlyph
@@ -116,6 +120,8 @@ private class Matches(
   val media: StorageRows,
   val groups: Map<StorageItem, Copies> = emptyMap(),
   val skipped: Int = 0,
+  val hits: Map<StorageItem, Hit> = emptyMap(),
+  val invalid: Boolean = false,
 )
 
 private suspend fun copies(stats: AnalysisStats, progress: (Int, Int) -> Unit): Matches {
@@ -128,9 +134,19 @@ private suspend fun copies(stats: AnalysisStats, progress: (Int, Int) -> Unit): 
   )
 }
 
-private suspend fun matches(stats: AnalysisStats, page: StoragePage, sort: SortOption, query: Query): Matches {
+private suspend fun matches(
+  stats: AnalysisStats,
+  page: StoragePage,
+  sort: SortOption,
+  query: Query,
+  progress: (Int, Int) -> Unit,
+): Matches {
   val now = System.currentTimeMillis()
   val job = currentCoroutineContext()
+  if (page == StoragePage.Search && query.invalid) {
+    val empty = StorageRows(emptyList())
+    return Matches(empty, 0, empty, invalid = true)
+  }
   val items = stats.files.filterTo(ArrayList()) {
     job.ensureActive()
     when (page) {
@@ -140,6 +156,21 @@ private suspend fun matches(stats: AnalysisStats, page: StoragePage, sort: SortO
       StoragePage.Folders -> it.folder
       else -> it.category == page.category
     }
+  }
+  var skipped = 0
+  val hits = HashMap<StorageItem, Hit>()
+  if (page == StoragePage.Search && query.scanning) {
+    for ((index, item) in items.withIndex()) {
+      job.ensureActive()
+      if (index % 16 == 0) progress(index, items.size)
+      if (item.bytes > limit || TransferService.inUse(item.path) || !item.matches()) {
+        skipped++
+        continue
+      }
+      val hit = runCatching { query.hit(item) }.onFailure { skipped++ }.getOrNull() ?: continue
+      if (item.matches()) hits[item] = hit else skipped++
+    }
+    items.retainAll(hits.keys)
   }
   val byName = compareBy<StorageItem, String>(String.CASE_INSENSITIVE_ORDER) { it.name }.thenBy { it.parent }
   val order = when (sort) {
@@ -162,7 +193,7 @@ private suspend fun matches(stats: AnalysisStats, page: StoragePage, sort: SortO
     })
     else -> StorageRows(emptyList())
   }
-  return Matches(rows, items.sumOf { if (it.folder) 0L else it.bytes }, media)
+  return Matches(rows, items.sumOf { if (it.folder) 0L else it.bytes }, media, skipped = skipped, hits = hits)
 }
 
 @Composable
@@ -176,6 +207,7 @@ internal fun Results(
   onOpen: (FileEntry, List<FileEntry>) -> Unit,
   onReview: ((List<FileEntry>) -> Unit)?,
   modifier: Modifier,
+  onMatch: ((String, Int) -> Unit)?,
 ) {
   val context = LocalContext.current
   val compact by SettingsStore.get(context).compact.collectAsStateWithLifecycle()
@@ -183,24 +215,30 @@ internal fun Results(
   val ready = !state.loading && !state.busy && state.hasAccess
   val apps = page == StoragePage.Apps
   val duplicates = page == StoragePage.Duplicates
-  var progress by remember(stats) { mutableStateOf(0 to 0) }
   val list = rememberLazyGridState()
   val search = page == StoragePage.Search
   var text by rememberSaveable { mutableStateOf("") }
   var type by rememberSaveable { mutableStateOf(SearchType.Any) }
   var date by rememberSaveable { mutableStateOf(Modified.Anytime) }
   var size by rememberSaveable { mutableStateOf(Size.Any) }
-  val query = remember(text, type, date, size) { Query(text.trim(), type, date, size) }
+  var contents by rememberSaveable { mutableStateOf(false) }
+  var pattern by rememberSaveable { mutableStateOf(false) }
+  val query = remember(text, type, date, size, contents, pattern) {
+    Query(if (contents || pattern) text else text.trim(), type, date, size, contents, pattern)
+  }
+  val scanning = search && query.scanning
   var sort by rememberSaveable {
     mutableStateOf(if (search || page == StoragePage.Recent) SortOption.DateNewest else SortOption.SizeLargest)
   }
   var result by remember(stats, page, sort, query) { mutableStateOf<Matches?>(null) }
+  var progress by remember(stats, page, sort, query) { mutableStateOf(0 to 0) }
   LaunchedEffect(stats, page, sort, query) {
     if (apps || stats == null) return@LaunchedEffect
-    if (search && text.isNotEmpty()) delay(120)
-    result = if (duplicates) withContext(Dispatchers.IO) {
-      copies(stats) { done, total -> progress = done to total }
-    } else withContext(Dispatchers.Default) { matches(stats, page, sort, query) }
+    if (search && text.isNotEmpty()) delay(if (scanning) 400L else 120L)
+    result = withContext(if (scanning || duplicates) Dispatchers.IO else Dispatchers.Default) {
+      if (duplicates) copies(stats) { done, total -> progress = done to total }
+      else matches(stats, page, sort, query) { done, total -> progress = done to total }
+    }
   }
   val rows = result?.rows
   var selection by remember(result) { mutableStateOf(emptyMap<String, StorageItem>()) }
@@ -280,11 +318,15 @@ internal fun Results(
   ) { insets ->
     Column(Modifier.fillMaxSize().ground().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
       if (search && !picking) {
-        Choices(query,
-          type = { type = it; list.requestScrollToItem(0) },
-          modified = { date = it; list.requestScrollToItem(0) },
-          size = { size = it; list.requestScrollToItem(0) },
-        )
+        Choices(query, valid = result?.invalid == false) {
+          text = it.text
+          type = it.type
+          date = it.modified
+          size = it.size
+          contents = it.contents
+          pattern = it.pattern
+          list.requestScrollToItem(0)
+        }
         if (count != null && count > 0) Text(
           pluralStringResource(R.plurals.items_count, count, count) + " · " + formatSize(bytes ?: 0L),
           Modifier.fillMaxWidth().padding(start = 16.dp, bottom = 8.dp),
@@ -321,6 +363,7 @@ internal fun Results(
           !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.padding(24.dp))
           stats == null && state.loading -> Scanning(state)
           stats == null -> Text(stringResource(R.string.analysis_failed), Modifier.padding(24.dp))
+          result?.invalid == true -> Text(stringResource(R.string.search_invalid), color = MaterialTheme.colorScheme.error)
           count == 0 -> Text(stringResource(when {
             apps -> R.string.no_apps
             page == StoragePage.Recent -> R.string.no_recent_files
@@ -329,7 +372,7 @@ internal fun Results(
             duplicates -> R.string.storage_no_duplicates
             else -> R.string.search_no_match
           }))
-          duplicates && rows == null -> Column(
+          (duplicates || scanning) && rows == null -> Column(
             Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
           ) {
@@ -362,6 +405,7 @@ internal fun Results(
                 val item = rows.items[index]
                 val entry = rows[index]
                 val group = result?.groups?.get(item)
+                val hit = result?.hits?.get(item)
                 val keeping = keeper(item) == item
                 Column {
                   if (group?.keep == item) {
@@ -377,7 +421,14 @@ internal fun Results(
                     onSelect = { toggle(item) },
                     onOptions = { options = index },
                     onPreview = { preview = index },
-                    onOpen = { if (item.folder) onBrowse(entry.path) else onOpen(entry, rows) },
+                    hit = hit,
+                    onOpen = {
+                      when {
+                        item.folder -> onBrowse(entry.path)
+                        hit != null && onMatch != null -> onMatch(entry.path, hit.line)
+                        else -> onOpen(entry, rows)
+                      }
+                    },
                     onDelete = { pending = listOf(item) },
                     kept = keeping,
                     onKeep = if (group == null) null else ({
@@ -438,6 +489,7 @@ private fun ResultRow(
   ready: Boolean,
   compact: Boolean,
   picking: Boolean,
+  hit: Hit?,
   selected: Boolean,
   onSelect: () -> Unit,
   onOptions: () -> Unit,
@@ -486,6 +538,21 @@ private fun ResultRow(
         style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
         maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
       )
+      if (hit != null) {
+        Text(
+          buildAnnotatedString {
+            append(hit.line.toString() + " · ")
+            val prefix = length
+            append(hit.excerpt)
+            if (hit.end > hit.start) addStyle(
+              SpanStyle(background = colors.primaryContainer, color = colors.onPrimaryContainer),
+              prefix + hit.start, prefix + hit.end,
+            )
+          },
+          style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace,
+          maxLines = 2, overflow = TextOverflow.Ellipsis,
+        )
+      }
       if (onKeep != null) {
         FilterChip(
           selected = kept, onClick = onKeep, enabled = ready, modifier = Modifier.crystal(RoundedCornerShape(12.dp)),

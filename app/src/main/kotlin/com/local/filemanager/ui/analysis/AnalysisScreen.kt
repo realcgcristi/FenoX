@@ -111,6 +111,7 @@ fun AnalysisScreen(
   modifier: Modifier = Modifier,
   page: StoragePage = StoragePage.Overview,
   onReview: ((List<FileEntry>) -> Unit)? = null,
+  onMatch: ((String, Int) -> Unit)? = null,
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val resources = LocalResources.current
@@ -145,7 +146,7 @@ fun AnalysisScreen(
         modifier = modifier,
       )
     } else {
-      Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier)
+      Results(current, state, viewModel, snackbar, ::back, onBrowse, onOpen, onReview, modifier, onMatch)
     }
   }
 }

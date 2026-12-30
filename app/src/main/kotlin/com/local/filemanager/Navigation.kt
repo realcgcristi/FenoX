@@ -279,6 +279,7 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<Analysis> { key ->
               val vm: AnalysisViewModel = viewModel { AnalysisViewModel(FileRepository(appContext)) }
               AnalysisScreen(
+                onMatch = { path, line -> backStack.add(TextFile(path, line)) },
                 onReview = ::reviewMedia,
                 viewModel = vm,
                 onBrowse = ::browse,
