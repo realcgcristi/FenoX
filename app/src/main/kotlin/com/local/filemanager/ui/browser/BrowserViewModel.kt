@@ -21,6 +21,7 @@ import com.local.filemanager.data.TrashItem
 import com.local.filemanager.data.Undo
 import com.local.filemanager.data.EntryProperties
 import com.local.filemanager.data.FileClipboard
+import com.local.filemanager.data.ancestor
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
@@ -177,16 +178,6 @@ data class BrowserUiState(
     get() = selectedPaths.isNotEmpty() && entries.all {
       it.path in selectedPaths || included(it.path) != null
     }
-}
-
-private fun String.ancestor(paths: Set<String>): String? {
-  var slash = lastIndexOf('/')
-  while (slash > 0) {
-    val parent = substring(0, slash)
-    if (parent in paths) return parent
-    slash = lastIndexOf('/', slash - 1)
-  }
-  return null
 }
 
 class BrowserViewModel(

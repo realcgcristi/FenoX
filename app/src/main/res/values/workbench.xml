@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="clipboard_add">Add to clipboard</string>
+    <string name="clipboard_duplicate">Already on the clipboard</string>
+</resources>

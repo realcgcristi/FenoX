@@ -31,6 +31,16 @@ data class FileClipboardState(
   val count: Int get() = paths.size
 }
 
+internal fun String.ancestor(paths: Set<String>): String? {
+  var slash = lastIndexOf('/')
+  while (slash > 0) {
+    val parent = substring(0, slash)
+    if (parent in paths) return parent
+    slash = lastIndexOf('/', slash - 1)
+  }
+  return null
+}
+
 /**
  * App-wide copy/cut clipboard. Kept outside the browser ViewModels so items can
  * be copied in one folder, browsed elsewhere and pasted into another folder.
@@ -47,6 +57,16 @@ object FileClipboard {
   fun cut(paths: Collection<String>) {
     val list = paths.distinct()
     _state.value = if (list.isEmpty()) FileClipboardState() else FileClipboardState(ClipboardMode.Cut, list)
+  }
+
+  internal fun add(start: FileClipboardState, paths: Collection<String>): Int? {
+    if (!start.isActive || _state.value !== start) return null
+    val previous = start.paths.toSet()
+    val combined = previous + paths
+    val roots = combined.filterNot { it.ancestor(combined) != null }
+    val added = roots.count { it !in previous }
+    if (added == 0) return 0
+    return if (_state.compareAndSet(start, start.copy(paths = roots))) added else null
   }
 
   fun finish(start: FileClipboardState, result: PasteResult, merged: Set<String> = emptySet()): FileClipboardState? {

@@ -1876,6 +1876,7 @@ private fun SelectionActionBar(
             leadingIcon = { ShareGlyph() },
             onClick = { run(onQuickShare) },
           )
+          Collect(selectedEntries) { run(clear) }
           ImageOption(selectedEntries) { run(clear) }
           if (selectedEntries.any { it.reviewable() }) SheetAction(
             text = { Text(stringResource(R.string.storage_review)) },

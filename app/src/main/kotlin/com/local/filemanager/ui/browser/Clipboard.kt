@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.browser
 
 import android.os.Environment
+import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -13,6 +14,8 @@ import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -27,12 +30,41 @@ import com.local.filemanager.ui.icons.*
 import com.local.filemanager.ui.theme.*
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 
 internal fun FileClipboardState.blocked(folder: String): Int? = when {
   paths.any { folder == it || folder.startsWith("$it/") } -> R.string.paste_error_into_itself
   mode == ClipboardMode.Cut && paths.all { File(it).parent == folder } -> R.string.paste_unchanged
   else -> null
+}
+
+@Composable
+internal fun Collect(entries: List<FileEntry>, done: () -> Unit) {
+  val start = FileClipboard.state.collectAsStateWithLifecycle().value
+  if (!start.isActive) return
+  val cut = start.mode == ClipboardMode.Cut
+  val context = LocalContext.current
+  val resources = LocalResources.current
+  SheetAction(
+    text = {
+      val mode = stringResource(if (cut) R.string.action_cut else R.string.action_copy)
+      Text(stringResource(R.string.clipboard_add) + " · " + mode)
+    },
+    leadingIcon = { Icon(Icons.Rounded.PostAdd, null) },
+    onClick = {
+      val busy = TransferService.queue.value.any { it.clipboard === start }
+      val count = if (busy) null else FileClipboard.add(start, entries.map { it.path })
+      val message = when (count) {
+        null -> resources.getString(R.string.clipboard_busy)
+        0 -> resources.getString(R.string.clipboard_duplicate)
+        else -> resources.getQuantityString(if (cut) R.plurals.cut_to_clipboard else R.plurals.copied_to_clipboard, count, count)
+      }
+      Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+      if (count != null) done()
+    },
+  )
 }
 
 @Composable
@@ -55,6 +87,15 @@ internal fun Clipboard(
   val first = File(clipboard.paths.first())
   val root = Environment.getExternalStorageDirectory()
   val count = pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count)
+  val revision by TransferService.revision.collectAsStateWithLifecycle()
+  val bytes by produceState<Long?>(null, clipboard.paths, revision) {
+    value = null
+    value = withContext(Dispatchers.IO) {
+      val job = currentCoroutineContext()
+      FileOperations.bytes(clipboard.paths) { !job.isActive }
+    }
+  }
+  val size = bytes?.let { " · " + formatSize(it) }.orEmpty()
   val colors = MaterialTheme.colorScheme
   val shape = RoundedCornerShape(32.dp)
   Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
@@ -72,7 +113,7 @@ internal fun Clipboard(
         ) {
           PendingIcon(first)
           Column(Modifier.weight(1f)) {
-            Text(if (clipboard.count == 1) first.name else count, style = MaterialTheme.typography.titleSmall,
+            Text((if (clipboard.count == 1) first.name else count) + size, style = MaterialTheme.typography.titleSmall,
               maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             val source = when {
               clipboard.paths.any { File(it).parent != first.parent } -> stringResource(R.string.multiple_folders)
@@ -93,7 +134,7 @@ internal fun Clipboard(
       }
     }
   }
-  if (expanded) BrowserSheet("$title · $count", { expanded = false }) {
+  if (expanded) BrowserSheet("$title · $count$size", { expanded = false }) {
     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 340.dp)) {
       items(clipboard.paths, key = { it }) { path ->
         val file = File(path)
