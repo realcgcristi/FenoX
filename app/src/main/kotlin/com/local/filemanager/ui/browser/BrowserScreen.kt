@@ -831,6 +831,15 @@ internal fun BrowserContent(
             color = FmTextSecondary,
           )
         }
+        if (state.skipped) {
+          Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(stringResource(R.string.search_skipped), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+            TextButton(onClick = onRefresh, modifier = Modifier.crystal()) { Text(stringResource(R.string.folder_retry)) }
+          }
+        }
         if (state.truncated) {
           Text(stringResource(R.string.search_truncated), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall)
         }
@@ -879,8 +888,10 @@ internal fun BrowserContent(
           verticalArrangement = Arrangement.Center,
         ) {
           if (state.filtering) {
-            Text(if (state.query.isBlank()) stringResource(R.string.search_no_match)
-              else stringResource(R.string.no_search_results, state.query))
+            if (!state.skipped && !state.truncated) {
+              Text(if (state.query.isBlank()) stringResource(R.string.search_no_match)
+                else stringResource(R.string.no_search_results, state.query))
+            }
             TextButton(modifier = Modifier.crystal(), onClick = { onClearSearch() }) { Text(stringResource(R.string.clear_search)) }
           } else {
             Text(stringResource(R.string.empty_folder))

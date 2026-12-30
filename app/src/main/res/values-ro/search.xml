@@ -2,4 +2,5 @@
     <string name="search_subfolders">Caută în subdosare</string>
     <string name="search_scanning">Se caută în subdosare…</string>
     <string name="search_truncated">S-a atins limita de căutare. Încearcă un nume mai precis sau un dosar mai mic.</string>
+    <string name="search_skipped">Rezultatele pot fi incomplete. Unele fișiere sau dosare nu au putut fi citite.</string>
 </resources>

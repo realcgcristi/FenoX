@@ -2,4 +2,5 @@
     <string name="search_subfolders">搜索子文件夹</string>
     <string name="search_scanning">正在搜索子文件夹…</string>
     <string name="search_truncated">已达到搜索上限。请尝试输入更具体的名称或选择较小的文件夹。</string>
+    <string name="search_skipped">部分文件或文件夹无法读取，搜索结果可能不完整。</string>
 </resources>

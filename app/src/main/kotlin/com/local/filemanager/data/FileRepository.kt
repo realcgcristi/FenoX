@@ -49,7 +49,11 @@ data class FileEntry(
   val itemCount: Int? = null,
 )
 
-data class SearchResult(val entries: List<FileEntry>, val truncated: Boolean = false)
+data class SearchResult(
+  val entries: List<FileEntry>,
+  val truncated: Boolean = false,
+  val skipped: Boolean = false,
+)
 
 /** Formats a byte count compactly: "0 B", "2.6 MB", "32 GB". */
 fun formatSize(bytes: Long): String {
@@ -153,15 +157,21 @@ class FileRepository(private val context: Context) {
     require(OsConstants.S_ISDIR(first.st_mode))
     seen.add(first.st_dev to first.st_ino)
     pending.addLast(folder)
+    var skipped = false
     var examined = 0
     var reported = 0
     var next = android.os.SystemClock.elapsedRealtime() + 400
     while (pending.isNotEmpty()) {
       job.ensureActive()
       val dir = pending.removeFirst()
-      val names = dir.list()
+      val names = try {
+        dir.list()
+      } catch (_: SecurityException) {
+        null
+      }
       if (names == null) {
         if (dir == folder) throw SecurityException()
+        skipped = true
         continue
       }
       for (name in names) {
@@ -171,13 +181,14 @@ class FileRepository(private val context: Context) {
           reported = found.size
           next = android.os.SystemClock.elapsedRealtime() + 400
         }
-        if (++examined > 50_000) return SearchResult(found, truncated = true)
+        if (++examined > 50_000) return SearchResult(found, truncated = true, skipped = skipped)
         if (!hidden && name.startsWith('.')) continue
         val child = File(dir, name)
         if (dir == root && Trash.reserved(child.path)) continue
         val stat = try {
           Os.lstat(child.path)
         } catch (_: ErrnoException) {
+          skipped = true
           continue
         }
         val directory = OsConstants.S_ISDIR(stat.st_mode)
@@ -188,11 +199,11 @@ class FileRepository(private val context: Context) {
         if (!name.contains(needle, ignoreCase = true)) continue
         val entry = FileEntry(name, child.path, directory, if (directory) 0L else stat.st_size, stat.st_mtime * 1000L)
         if (!matches(entry)) continue
-        if (found.size == 1_000) return SearchResult(found, truncated = true)
+        if (found.size == 1_000) return SearchResult(found, truncated = true, skipped = skipped)
         found.add(entry)
       }
     }
-    return SearchResult(found)
+    return SearchResult(found, skipped = skipped)
   }
 
   /** (name, absolutePath) for each folder between the storage root and [path], inclusive. */

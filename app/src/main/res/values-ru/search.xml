@@ -2,4 +2,5 @@
     <string name="search_subfolders">Искать во вложенных папках</string>
     <string name="search_scanning">Поиск во вложенных папках…</string>
     <string name="search_truncated">Достигнут предел поиска. Уточните имя или выберите папку поменьше.</string>
+    <string name="search_skipped">Результаты могут быть неполными. Не удалось прочитать некоторые файлы или папки.</string>
 </resources>
