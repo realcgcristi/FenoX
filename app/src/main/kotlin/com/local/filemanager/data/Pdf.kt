@@ -96,6 +96,33 @@ private fun PDPage.copy(cloner: PDFCloneUtility, turns: Int): PDPage {
   return PDPage(cloner.cloneForNewDocument(page) as COSDictionary)
 }
 
+internal fun PDPage.prepareLayer(width: Float, height: Float): Matrix {
+  require(width > 0 && height > 0 && width.isFinite() && height.isFinite())
+  // isolate the objects append mode modifies when pages share streams or resources
+  cosObject.getCOSArray(COSName.CONTENTS)?.let { original ->
+    cosObject.setItem(COSName.CONTENTS, COSArray().apply { addAll(original) })
+  }
+  resources?.let {
+    val local = COSDictionary(it.cosObject)
+    local.getCOSDictionary(COSName.XOBJECT)?.let { objects ->
+      local.setItem(COSName.XOBJECT, COSDictionary(objects))
+    }
+    resources = PDResources(local)
+  }
+  // map the upright layer back into the unrotated crop rectangle
+  val box = cropBox
+  val w = box.width
+  val h = box.height
+  val x = box.lowerLeftX
+  val y = box.lowerLeftY
+  return when (rotation) {
+    90 -> Matrix(0f, h / width, -w / height, 0f, x + w, y)
+    180 -> Matrix(-w / width, 0f, 0f, -h / height, x + w, y + h)
+    270 -> Matrix(0f, -h / width, w / height, 0f, x, y + h)
+    else -> Matrix(w / width, 0f, 0f, h / height, x, y)
+  }
+}
+
 private fun PDPage.mark(document: PDDocument, index: Int, overlay: Overlay) {
   val box = cropBox
   val w = box.width
@@ -108,26 +135,7 @@ private fun PDPage.mark(document: PDDocument, index: Int, overlay: Overlay) {
   val image = if (rotation % 180 == 0) overlay(index, width, height) else overlay(index, height, width)
   if (image == null) return
   try {
-    // isolate the objects append mode modifies when pages share streams or resources
-    cosObject.getCOSArray(COSName.CONTENTS)?.let { original ->
-      cosObject.setItem(COSName.CONTENTS, COSArray().apply { addAll(original) })
-    }
-    resources?.let {
-      val local = COSDictionary(it.cosObject)
-      local.getCOSDictionary(COSName.XOBJECT)?.let { objects ->
-        local.setItem(COSName.XOBJECT, COSDictionary(objects))
-      }
-      resources = PDResources(local)
-    }
-    // map the upright bitmap back into the unrotated crop rectangle
-    val x = box.lowerLeftX
-    val y = box.lowerLeftY
-    val matrix = when (rotation) {
-      90 -> Matrix(0f, h, -w, 0f, x + w, y)
-      180 -> Matrix(-w, 0f, 0f, -h, x + w, y + h)
-      270 -> Matrix(0f, -h, w, 0f, x, y + h)
-      else -> Matrix(w, 0f, 0f, h, x, y)
-    }
+    val matrix = prepareLayer(1f, 1f)
     val layer = LosslessFactory.createFromImage(document, image)
     PDPageContentStream(document, this, PDPageContentStream.AppendMode.APPEND, true, true).use {
       it.drawImage(layer, matrix)
@@ -237,6 +245,7 @@ internal class PdfCopy(
   val original: Long,
   val bytes: Long,
   val count: Int,
+  val added: Int,
 ) {
   suspend fun save(context: Context, name: String): File = withContext(Dispatchers.IO) {
     val folder = checkNotNull(source.parentFile)
@@ -272,7 +281,7 @@ internal class PdfCopy(
 }
 
 internal suspend fun preparePdf(
-  context: Context, source: File, draft: File, quality: PdfQuality, progress: (Int, Int) -> Unit,
+  context: Context, source: File, draft: File, quality: PdfQuality, language: String?, progress: (Int, Int) -> Unit,
 ): PdfCopy = withContext(Dispatchers.IO) {
   val folder = checkNotNull(source.parentFile)
   require(folder.startsWith(FileRepository(context).root) && folder.canonicalFile == folder)
@@ -280,17 +289,25 @@ internal suspend fun preparePdf(
   val parent = checkNotNull(stamp(folder.path, true))
   val version = checkNotNull(stamp(source.path))
   val original = source.length()
-  val count = read(source, scratch(context)) { document ->
+  var added = 0
+  val memory = scratch(context)
+  val count = read(source, memory) { document ->
     val count = document.numberOfPages
-    document.compress(quality) { progress(it, count) }
+    if (language == null) document.compress(quality) { progress(it, count) }
+    else {
+      added = document.recognize(context, source, memory, language) { progress(it, count) }
+      if (added <= 0) return@read count
+    }
     ensureActive()
     document.save(draft)
     count
   }
   ensureActive()
   check(stamp(source.path) == version)
-  ParcelFileDescriptor.open(draft, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
-    PdfRenderer(descriptor).use { check(it.pageCount == count) }
+  if (language == null || added > 0) {
+    ParcelFileDescriptor.open(draft, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
+      PdfRenderer(descriptor).use { check(it.pageCount == count) }
+    }
   }
-  PdfCopy(source, version, parent, draft, original, draft.length(), count)
+  PdfCopy(source, version, parent, draft, original, draft.length(), count, added)
 }

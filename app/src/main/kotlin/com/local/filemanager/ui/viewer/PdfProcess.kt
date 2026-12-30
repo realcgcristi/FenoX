@@ -23,6 +23,8 @@ import com.local.filemanager.data.PdfQuality
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.data.preparePdf
 import com.local.filemanager.ui.icons.Icon
+import com.local.filemanager.ui.settings.OcrButton
+import com.local.filemanager.ui.settings.currentOcr
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
@@ -56,11 +58,12 @@ private fun Presets(chosen: PdfQuality, choose: (PdfQuality) -> Unit) {
 }
 
 @Composable
-internal fun PdfProcess(file: File, close: () -> Unit, open: (File) -> Unit) {
+internal fun PdfProcess(file: File, searchable: Boolean, close: () -> Unit, open: (File) -> Unit) {
   val context = LocalContext.current.applicationContext
   val scope = rememberCoroutineScope()
   var quality by remember { mutableStateOf(PdfQuality.Balanced) }
-  var request by remember { mutableStateOf<File?>(null) }
+  val pack = if (searchable) currentOcr() else null
+  var request by remember(pack?.code) { mutableStateOf<File?>(null) }
   var copy by remember(request) { mutableStateOf<PdfCopy?>(null) }
   var progress by remember(request) { mutableStateOf(0 to 0) }
   var error by remember(request) { mutableIntStateOf(0) }
@@ -71,8 +74,11 @@ internal fun PdfProcess(file: File, close: () -> Unit, open: (File) -> Unit) {
   LaunchedEffect(request) {
     val draft = request ?: return@LaunchedEffect
     try {
-      val output = preparePdf(context, file, draft, quality) { index, count -> progress = index to count }
-      if (output.bytes >= output.original) error = R.string.pdf_smaller
+      val language = if (searchable) checkNotNull(pack).code else null
+      val output = preparePdf(context, file, draft, quality, language) { index, count -> progress = index to count }
+      if (searchable && output.added < 0) error = R.string.pdf_already
+      else if (searchable && output.added == 0) error = R.string.ocr_none
+      else if (!searchable && output.bytes >= output.original) error = R.string.pdf_smaller
       else {
         copy = output
         awaitCancellation()
@@ -82,7 +88,7 @@ internal fun PdfProcess(file: File, close: () -> Unit, open: (File) -> Unit) {
     } catch (_: UnsupportedOperationException) {
       error = R.string.pdf_unsupported
     } catch (_: Exception) {
-      error = R.string.compress_failed
+      error = if (searchable) R.string.storage_failed else R.string.compress_failed
     } finally {
       draft.delete()
     }
@@ -99,7 +105,7 @@ internal fun PdfProcess(file: File, close: () -> Unit, open: (File) -> Unit) {
     modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
     onDismissRequest = close,
     title = { Text(if (done != null) stringResource(R.string.pdf_saved, done.parentFile?.name.orEmpty())
-      else stringResource(R.string.pdf_compress)) },
+      else stringResource(if (searchable) R.string.pdf_searchable else R.string.pdf_compress)) },
     text = {
       Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(done?.name ?: file.name, style = MaterialTheme.typography.titleMedium, maxLines = 2,
@@ -111,7 +117,10 @@ internal fun PdfProcess(file: File, close: () -> Unit, open: (File) -> Unit) {
             LinearProgressIndicator({ page.toFloat() / count }, Modifier.fillMaxWidth())
           } else LinearWavyProgressIndicator(Modifier.fillMaxWidth())
         } else {
-          if (done == null) {
+          if (done == null && searchable) {
+            Text(stringResource(R.string.pdf_recognize))
+            OcrButton(pack)
+          } else if (done == null) {
             Text(stringResource(R.string.pdf_reduce))
             Presets(quality) {
               if (it != quality) {
@@ -121,6 +130,7 @@ internal fun PdfProcess(file: File, close: () -> Unit, open: (File) -> Unit) {
             }
           }
           if (output != null) {
+            if (searchable) Text(stringResource(R.string.pdf_recognized, output.added, output.count))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
               Text(formatSize(output.original), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
               Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(18.dp))
@@ -144,7 +154,10 @@ internal fun PdfProcess(file: File, close: () -> Unit, open: (File) -> Unit) {
       when {
         done != null -> ActionButton({ close(); open(done) }) { Text(stringResource(R.string.quick_open)) }
         working || saving -> Unit
-        output == null -> ActionButton({ request = File(context.cacheDir, "copy-" + UUID.randomUUID() + ".pdf") }) {
+        output == null -> ActionButton(
+          { request = File(context.cacheDir, "copy-" + UUID.randomUUID() + ".pdf") },
+          enabled = !searchable || pack != null,
+        ) {
           Text(stringResource(R.string.pdf_prepare))
         }
         else -> ActionButton({

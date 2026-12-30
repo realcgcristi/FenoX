@@ -102,6 +102,35 @@ internal suspend fun importPage(context: Context, folder: File, source: Uri?): S
   }
 }
 
+internal suspend fun Recognition.Reader.renderScan(pdf: File, jpeg: File, count: Int, render: (Int) -> Bitmap) {
+  val api = session()
+  api.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
+  val writer = TessPdfRenderer(api, pdf.path.removeSuffix(".pdf"))
+  try {
+    check(api.beginDocument(writer))
+    for (index in 0 until count) {
+      currentCoroutineContext().ensureActive()
+      val image = render(index)
+      val pixels = try {
+        jpeg.outputStream().use { check(image.compress(Bitmap.CompressFormat.JPEG, 92, it)) }
+        api.setVariable("user_defined_dpi", (maxOf(image.width, image.height) / 11).coerceIn(72, 300).toString())
+        checkNotNull(ReadFile.readBitmap(image))
+      } finally {
+        image.recycle()
+      }
+      try {
+        check(api.addPageToDocument(pixels, jpeg.path, writer))
+      } finally {
+        pixels.recycle()
+        api.clear()
+      }
+    }
+    check(api.endDocument(writer))
+  } finally {
+    writer.recycle()
+  }
+}
+
 internal suspend fun exportScan(
   context: Context,
   folder: File,
@@ -115,32 +144,9 @@ internal suspend fun exportScan(
   val jpeg = File(workspace, "sheet.jpg")
   val pdf = File(workspace, "document.pdf")
   try {
-    val api = session()
-    api.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
-    val writer = TessPdfRenderer(api, pdf.path.removeSuffix(".pdf"))
-    try {
-      check(api.beginDocument(writer))
-      for ((index, page) in pages.withIndex()) {
-        currentCoroutineContext().ensureActive()
-        progress(index)
-        val image = page.render(2400)
-        val pixels = try {
-          jpeg.outputStream().use { check(image.compress(Bitmap.CompressFormat.JPEG, 92, it)) }
-          api.setVariable("user_defined_dpi", (maxOf(image.width, image.height) / 11).coerceIn(72, 300).toString())
-          checkNotNull(ReadFile.readBitmap(image))
-        } finally {
-          image.recycle()
-        }
-        try {
-          check(api.addPageToDocument(pixels, jpeg.path, writer))
-        } finally {
-          pixels.recycle()
-          api.clear()
-        }
-      }
-      check(api.endDocument(writer))
-    } finally {
-      writer.recycle()
+    renderScan(pdf, jpeg, pages.size) { index ->
+      progress(index)
+      pages[index].render(2400)
     }
     currentCoroutineContext().ensureActive()
     val stage = File.createTempFile(".fenox-", ".part", folder)
