@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -56,7 +57,6 @@ import com.local.filemanager.ui.browser.SearchChoice
 import com.local.filemanager.ui.browser.SearchType
 import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.editor.sourceText
-import com.local.filemanager.ui.icons.CheckGlyph
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
@@ -166,21 +166,26 @@ internal fun Choices(
   change: (Query) -> Unit,
 ) {
   var saved by remember { mutableStateOf(false) }
+  val scheme = MaterialTheme.colorScheme
+  val colors = FilterChipDefaults.filterChipColors(
+    selectedContainerColor = scheme.primary.panel(),
+    selectedLabelColor = scheme.onPrimary,
+  )
   Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
     IconButton(modifier = Modifier.crystal(), onClick = { saved = true }) {
       Icon(Icons.Rounded.Bookmarks, stringResource(R.string.search_saved))
     }
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       FilterChip(
-        selected = query.contents, modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+        selected = query.contents, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.contents),
         onClick = { change(query.copy(contents = !query.contents)) },
-        leadingIcon = if (query.contents) ({ CheckGlyph() }) else null,
+        colors = colors,
         label = { Text(stringResource(R.string.search_contents)) },
       )
       FilterChip(
-        selected = query.pattern, modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+        selected = query.pattern, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.pattern),
         onClick = { change(query.copy(pattern = !query.pattern)) },
-        leadingIcon = if (query.pattern) ({ CheckGlyph() }) else null,
+        colors = colors,
         label = { Text(stringResource(R.string.search_pattern)) },
       )
     }
