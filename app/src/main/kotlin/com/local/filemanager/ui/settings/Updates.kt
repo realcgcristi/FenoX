@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -23,15 +21,14 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -40,8 +37,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.SecureFlagPolicy
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.popup
 import com.local.filemanager.ui.theme.actionColors
@@ -53,7 +48,6 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -82,7 +76,7 @@ private class Version(val name: String) : Comparable<Version> {
 
 private data class Status(@StringRes val message: Int, val version: String? = null, val retry: Boolean = false)
 
-private suspend fun check(client: OkHttpClient, token: String, installed: String): Status = withContext(Dispatchers.IO) {
+private suspend fun check(client: OkHttpClient, installed: String): Status = withContext(Dispatchers.IO) {
   val current = Version(installed)
   var latest: Version? = null
   var page = 1
@@ -92,17 +86,10 @@ private suspend fun check(client: OkHttpClient, token: String, installed: String
       .url("$endpoint?per_page=100&page=$page")
       .header("Accept", "application/vnd.github+json")
       .header("X-GitHub-Api-Version", "2026-03-10")
-      .header("Authorization", "Bearer $token")
       .build()
     val count = client.newCall(request).execute().use { response ->
-      if (response.code == 403 && (response.header("X-RateLimit-Remaining") == "0" || response.header("Retry-After") != null)) {
-        return@withContext Status(R.string.updates_unavailable, retry = true)
-      }
-      when (response.code) {
-        401, 403, 404 -> return@withContext Status(R.string.updates_access, retry = true)
-        200 -> Unit
-        else -> return@withContext Status(R.string.updates_unavailable, retry = true)
-      }
+      if (response.code == 404) return@withContext Status(R.string.updates_empty)
+      if (response.code != 200) return@withContext Status(R.string.updates_unavailable, retry = true)
       val parser = JSONTokener(response.body.string())
       val items = parser.nextValue() as JSONArray
       require(parser.nextClean() == '\u0000')
@@ -112,7 +99,9 @@ private suspend fun check(client: OkHttpClient, token: String, installed: String
         val draft = item.get("draft") as Boolean
         val preview = item.get("prerelease") as Boolean
         if (draft || preview) continue
-        val release = Version(item.get("tag_name") as String)
+        val tag = item.getString("tag_name")
+        if (!numeric.matches(tag)) continue
+        val release = Version(tag)
         latest = maxOf(latest ?: release, release)
       }
       items.length()
@@ -139,9 +128,7 @@ fun Updates(versionName: String) {
   if (!open) return
 
   val context = LocalContext.current
-  val scope = rememberCoroutineScope()
-  var token by remember { mutableStateOf(TextFieldState()) }
-  var busy by remember { mutableStateOf(false) }
+  var attempt by remember { mutableStateOf(0) }
   var status by remember { mutableStateOf<Status?>(null) }
   val client = remember {
     OkHttpClient.Builder()
@@ -155,84 +142,60 @@ fun Updates(versionName: String) {
     onDispose { client.dispatcher.cancelAll() }
   }
 
-  fun submit() {
-    val value = token.text.toString().trim()
-    token = TextFieldState()
-    if (!value.matches(Regex("github_pat_[A-Za-z0-9_]+"))) {
-      status = Status(R.string.updates_access, retry = true)
-      return
-    }
-    busy = true
-    status = null
-    scope.launch {
-      status = try {
-        check(client, value, versionName)
-      } catch (error: CancellationException) {
-        throw error
-      } catch (_: IOException) {
-        Status(R.string.updates_unavailable, retry = true)
-      } catch (_: Exception) {
-        Status(R.string.updates_invalid, retry = true)
-      }
-      busy = false
+  LaunchedEffect(attempt, versionName) {
+    status = try {
+      check(client, versionName)
+    } catch (error: CancellationException) {
+      throw error
+    } catch (_: IOException) {
+      Status(R.string.updates_unavailable, retry = true)
+    } catch (_: Exception) {
+      Status(R.string.updates_invalid, retry = true)
     }
   }
 
   val result = status
-  val editable = !busy && (result == null || result.retry)
   AlertDialog(
     modifier = Modifier.popup(AlertDialogDefaults.shape),
     containerColor = AlertDialogDefaults.containerColor.panel(),
-    properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
     onDismissRequest = { open = false },
     title = { Text(stringResource(R.string.check_updates)) },
     text = {
       Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (busy) {
+        if (result == null) {
           Text(stringResource(R.string.updates_checking))
           LinearWavyProgressIndicator(Modifier.fillMaxWidth())
-        }
-        if (result != null) {
+        } else {
           val message = if (result.version == null) stringResource(result.message)
           else stringResource(result.message, result.version)
           Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleMedium)
-        }
-        if (editable) {
-          Text(stringResource(R.string.updates_private))
-          OutlinedSecureTextField(
-            state = token,
-            modifier = Modifier.fillMaxWidth(),
-            textObfuscationMode = TextObfuscationMode.Hidden,
-            label = { Text(stringResource(R.string.updates_token)) },
-          )
-          Text(stringResource(R.string.updates_scope), style = MaterialTheme.typography.bodySmall)
-        }
-        if (!busy) {
-          TextButton(modifier = Modifier.crystal(), onClick = {
-            token = TextFieldState()
-            try {
-              context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(releases)).addCategory(Intent.CATEGORY_BROWSABLE))
-              open = false
-            } catch (_: Exception) {
-              Toast.makeText(context, R.string.updates_browser_error, Toast.LENGTH_SHORT).show()
-            }
-          }) {
-            Icon(Icons.AutoMirrored.Rounded.OpenInNew, null)
-            Text(stringResource(R.string.updates_browse), Modifier.padding(start = 8.dp))
+          if (result.retry) {
+            TextButton(modifier = Modifier.crystal(), onClick = {
+              status = null
+              attempt++
+            }) { Text(stringResource(R.string.updates_retry)) }
           }
         }
       }
     },
     confirmButton = {
-      if (editable) {
-        ActionButton(onClick = ::submit, enabled = token.text.isNotBlank()) {
-          Text(stringResource(if (result?.retry == true) R.string.updates_retry else R.string.updates_check))
+      if (result != null) {
+        ActionButton(onClick = {
+          try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(releases)).addCategory(Intent.CATEGORY_BROWSABLE))
+            open = false
+          } catch (_: Exception) {
+            Toast.makeText(context, R.string.updates_browser_error, Toast.LENGTH_SHORT).show()
+          }
+        }) {
+          Icon(Icons.AutoMirrored.Rounded.OpenInNew, null)
+          Text(stringResource(R.string.updates_browse), Modifier.padding(start = 8.dp))
         }
       }
     },
     dismissButton = {
       TextButton(modifier = Modifier.crystal(), onClick = { open = false }) {
-        Text(stringResource(if (busy) R.string.delete_cancel else R.string.properties_close))
+        Text(stringResource(if (result == null) R.string.delete_cancel else R.string.properties_close))
       }
     },
   )
