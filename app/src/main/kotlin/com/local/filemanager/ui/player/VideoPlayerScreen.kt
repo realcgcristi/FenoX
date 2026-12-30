@@ -257,10 +257,29 @@ fun VideoPlayerScreen(
         onRelease = { view -> viewModel.detachSurface(view) },
         modifier = surfaceModifier.graphicsLayer(scaleX = scale, scaleY = scale),
       )
+      val wide = maxWidth >= 600.dp
+      AnimatedVisibility(
+        visible = hudVisible && !locked,
+        enter = fadeIn(),
+        exit = if (locked) ExitTransition.None else fadeOut(),
+        modifier = Modifier.matchParentSize(),
+      ) {
+        val scrim = Color.Black.copy(alpha = if (glass) 0.20f else 0.76f)
+        Box(Modifier.fillMaxSize()) {
+          Box(
+            Modifier.align(Alignment.TopCenter).fillMaxWidth().height(104.dp)
+              .background(Brush.verticalGradient(0.55f to scrim, 1f to Color.Transparent)),
+          )
+          Box(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(if (wide) 140.dp else 190.dp)
+              .background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to scrim)),
+          )
+        }
+      }
       if (!state.error && tracks.enabled) {
         val controls = when {
           !hudVisible || locked -> 0.dp
-          maxWidth >= 600.dp -> 60.dp
+          wide -> 60.dp
           else -> 116.dp
         }
         val letterbox = if (fill) 0.dp else (maxHeight - maxWidth / aspect) / 2f
@@ -429,22 +448,6 @@ fun VideoPlayerScreen(
             onMenu = { panel = it },
           )
         }
-        val scrim = Color.Black.copy(alpha = if (glass) 0.20f else 0.76f)
-        Box(
-          modifier = Modifier
-            .align(Alignment.TopCenter)
-            .fillMaxWidth()
-            .height(104.dp)
-            .background(Brush.verticalGradient(0.55f to scrim, 1f to Color.Transparent)),
-        )
-        Box(
-          modifier = Modifier
-            .align(Alignment.BottomCenter)
-            .fillMaxWidth()
-            .height(if (wide) 140.dp else 190.dp)
-            .background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to scrim)),
-        )
-
         // Top bar: back, title, rotate.
         Row(
           modifier = Modifier
