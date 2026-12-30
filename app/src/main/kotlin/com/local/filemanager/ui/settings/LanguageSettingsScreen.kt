@@ -26,7 +26,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -185,7 +184,7 @@ fun LanguageSettingsScreen(
     val colors = settingsColors()
     val scheme = MaterialTheme.colorScheme
     val glass = LocalGlass.current
-    val radio = RadioButtonDefaults.colors(selectedColor = if (glass) scheme.onPrimary else scheme.primary)
+    val radio = settingRadio()
     val flagSize = with(LocalDensity.current) { 24.dp.toSp() }
     LazyColumn(
       modifier = Modifier.selectableGroup().imePadding(),
@@ -207,7 +206,7 @@ fun LanguageSettingsScreen(
             query = ""
             onSelectLanguage(row.language)
           },
-          shapes = ListItemDefaults.segmentedShapes(index, rows.size),
+          shapes = settingShapes(index, rows.size),
           colors = colors,
           leadingContent = {
             Box(Modifier.width(32.dp), contentAlignment = Alignment.Center) {

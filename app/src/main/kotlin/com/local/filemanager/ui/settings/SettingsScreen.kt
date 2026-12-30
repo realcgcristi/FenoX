@@ -4,11 +4,13 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -19,7 +21,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -47,14 +51,17 @@ import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -62,17 +69,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -90,6 +102,8 @@ import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.data.Style
 import com.local.filemanager.data.ThemeMode
 import androidx.compose.material.icons.rounded.Grain
+import com.local.filemanager.ui.theme.Matrix
+import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.ui.icons.ChevronRightGlyph
@@ -140,10 +154,10 @@ internal fun SettingsContent(
 ) {
   val fade = transitionMode == TransitionMode.Fade
   val glass = LocalGlass.current
+  val dots = LocalDots.current
   val opaque = LocalOpaque.current
   val colors = settingsColors()
   val gap = Arrangement.spacedBy(if (glass) 5.dp else ListItemDefaults.SegmentedGap)
-  val spacing = Arrangement.spacedBy(if (glass) 8.dp else ButtonGroupDefaults.ConnectedSpaceBetween)
   val context = LocalContext.current
   val prefs = remember(context) { SettingsStore.get(context) }
   val compact by prefs.compact.collectAsStateWithLifecycle()
@@ -153,36 +167,22 @@ internal fun SettingsContent(
 
   SettingsPage(R.string.settings, onBack, modifier) {
     Heading(R.string.settings_appearance)
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.selectableGroup()) {
-      val count = if (maxWidth.value / androidx.compose.ui.platform.LocalDensity.current.fontScale < 400f) 2 else 4
-      Column(verticalArrangement = spacing) {
-        themes.chunked(count).forEach { group ->
-          Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = spacing) {
-            group.forEachIndexed { index, theme ->
-              Choice(index, group.lastIndex, theme.mode == themeMode, stringResource(theme.title), theme.icon) {
-                onSelectTheme(theme.mode)
-              }
-            }
-          }
-        }
-      }
-    }
+    Options(themes.map { theme ->
+      Option(stringResource(theme.title), theme.icon, theme.mode == themeMode) { onSelectTheme(theme.mode) }
+    })
     Text(
       stringResource(themes.first { it.mode == themeMode }.description),
-      Modifier.padding(start = 8.dp, top = 8.dp),
+      Modifier.padding(start = if (dots) 12.dp else 8.dp, top = 8.dp),
       style = MaterialTheme.typography.bodyMedium,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 
     Heading(R.string.interface_style)
-    Row(
-      Modifier.selectableGroup().height(IntrinsicSize.Min),
-      horizontalArrangement = spacing,
-    ) {
-      Choice(0, 2, !glass && !LocalDots.current, "Material 3", Icons.Rounded.Category) { prefs.style(Style.Material) }
-      Choice(1, 2, glass, "Liquid Glass", Icons.Rounded.BlurOn) { prefs.style(Style.Glass) }
-      Choice(2, 2, LocalDots.current, "Nothing OS", Icons.Rounded.Grain) { prefs.style(Style.Dots) }
-    }
+    Options(listOf(
+      Option("Material 3", Icons.Rounded.Category, !glass && !dots) { prefs.style(Style.Material) },
+      Option("Liquid Glass", Icons.Rounded.BlurOn, glass) { prefs.style(Style.Glass) },
+      Option("Nothing OS", Icons.Rounded.Grain, dots) { prefs.style(Style.Dots) },
+    ))
     Column(Modifier.padding(top = if (glass) 12.dp else 16.dp), verticalArrangement = gap) {
       if (glass) {
         SegmentedListItem(
@@ -199,56 +199,58 @@ internal fun SettingsContent(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = compact,
         onCheckedChange = prefs::compact,
-        shapes = ListItemDefaults.segmentedShapes(rows - 6, rows),
+        shapes = settingShapes(rows - 6, rows, paired = true),
         colors = colors,
-        leadingContent = { Icon(Icons.Rounded.DensitySmall, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.DensitySmall) },
         supportingContent = { Text(stringResource(R.string.compact_description)) },
-        trailingContent = { Switch(checked = compact, onCheckedChange = null) },
+        trailingContent = { SettingSwitch(compact) },
       ) { Text(stringResource(R.string.compact_mode)) }
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = fade,
         onCheckedChange = { onSelectTransition(if (it) TransitionMode.Fade else TransitionMode.Instant) },
-        shapes = ListItemDefaults.segmentedShapes(rows - 5, rows),
+        shapes = settingShapes(rows - 5, rows, paired = true),
         colors = colors,
-        leadingContent = { Icon(Icons.Rounded.Animation, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.Animation) },
         supportingContent = {
           Text(stringResource(if (fade) R.string.settings_transition_fade_desc else R.string.settings_transition_instant_desc))
         },
-        trailingContent = { Switch(checked = fade, onCheckedChange = null) },
+        trailingContent = { SettingSwitch(fade) },
       ) { Text(stringResource(R.string.settings_transitions)) }
+      if (dots) Spacer(Modifier.height(10.dp))
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = onOpenLanguages,
-        shapes = ListItemDefaults.segmentedShapes(rows - 4, rows),
+        shapes = settingShapes(rows - 4, rows, paired = true),
         colors = colors,
-        leadingContent = { Icon(Icons.Rounded.Translate, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.Translate) },
         supportingContent = { Text(appLanguage.label()) },
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.settings_language)) }
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = { panel { close -> OcrLanguages(close) } },
-        shapes = ListItemDefaults.segmentedShapes(rows - 3, rows),
+        shapes = settingShapes(rows - 3, rows, paired = true),
         colors = colors,
-        leadingContent = { Icon(Icons.Rounded.DocumentScanner, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.DocumentScanner) },
         supportingContent = { Text(language?.native() ?: stringResource(R.string.loading)) },
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.ocr_packs)) }
+      if (dots) Spacer(Modifier.height(10.dp))
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = { panel { close -> CustomizeToolbar(prefs, close) } },
-        shapes = ListItemDefaults.segmentedShapes(rows - 2, rows),
+        shapes = settingShapes(rows - 2, rows, paired = true),
         colors = colors,
-        leadingContent = { Icon(Icons.Rounded.Tune, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.Tune) },
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.toolbar)) }
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = { panel { close -> KeyboardHelp(close) } },
-        shapes = ListItemDefaults.segmentedShapes(rows - 1, rows),
+        shapes = settingShapes(rows - 1, rows, paired = true),
         colors = colors,
-        leadingContent = { Icon(Icons.Rounded.Keyboard, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.Keyboard) },
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.shortcuts)) }
     }
@@ -259,7 +261,7 @@ internal fun SettingsContent(
         modifier = Modifier.crystal(rowShape),
         shapes = ListItemDefaults.segmentedShapes(0, 3),
         colors = colors,
-        leadingContent = { Icon(Icons.Rounded.Info, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.Info) },
         supportingContent = {
           Column {
             Text(stringResource(R.string.settings_version, versionName))
@@ -267,20 +269,24 @@ internal fun SettingsContent(
             Text(stringResource(R.string.settings_original))
           }
         },
-      ) { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium) }
+      ) {
+        val name = stringResource(R.string.app_name)
+        if (dots) Matrix("FenoX", 17.sp, name, Modifier.padding(bottom = 4.dp))
+        else Text(name, style = MaterialTheme.typography.titleMedium)
+      }
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = { panel { close -> WhatsNew(versionName, close) } },
         shapes = ListItemDefaults.segmentedShapes(1, 3),
         colors = colors,
-        leadingContent = { Icon(Icons.Rounded.NewReleases, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.NewReleases) },
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.whats_new)) }
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         shapes = ListItemDefaults.segmentedShapes(2, 3),
         colors = colors,
-        leadingContent = { Icon(Icons.Rounded.Lock, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.Lock) },
       ) { Text(stringResource(R.string.settings_privacy), style = MaterialTheme.typography.bodyMedium) }
     }
     Updates()
@@ -292,8 +298,72 @@ internal val rowShape = RoundedCornerShape(20.dp)
 @Composable
 internal fun settingsColors() = ListItemDefaults.segmentedColors(
   containerColor = MaterialTheme.colorScheme.surfaceContainer.panel(),
-  selectedContainerColor = Color.Unspecified.panel(),
+  selectedContainerColor = if (LocalDots.current) MaterialTheme.colorScheme.surfaceContainer else Color.Unspecified.panel(),
 )
+
+@Composable
+internal fun settingRadio() = RadioButtonDefaults.colors(
+  selectedColor = when {
+    LocalDots.current -> Signal
+    LocalGlass.current -> MaterialTheme.colorScheme.onPrimary
+    else -> MaterialTheme.colorScheme.primary
+  },
+)
+
+@Composable
+internal fun settingShapes(index: Int, size: Int, paired: Boolean = false) = if (LocalDots.current) {
+  val shapes = if (paired) ListItemDefaults.segmentedShapes(index % 2, 2) else ListItemDefaults.segmentedShapes(index, size)
+  shapes.copy(selectedShape = shapes.shape)
+} else ListItemDefaults.segmentedShapes(index, size)
+
+@Composable
+internal fun SettingIcon(icon: ImageVector) {
+  if (LocalDots.current) {
+    val colors = MaterialTheme.colorScheme
+    Box(Modifier.size(36.dp).background(colors.surfaceContainerHighest, CircleShape), contentAlignment = Alignment.Center) {
+      Icon(icon, null, Modifier.size(20.dp), colors.onSurface)
+    }
+  } else Icon(icon, null)
+}
+
+@Composable
+internal fun SettingSwitch(checked: Boolean) {
+  if (LocalDots.current) {
+    Switch(
+      checked = checked,
+      onCheckedChange = null,
+      colors = SwitchDefaults.colors(checkedTrackColor = Signal, checkedThumbColor = Color.White),
+    )
+  } else Switch(checked = checked, onCheckedChange = null)
+}
+
+private class Option(val label: String, val icon: ImageVector, val selected: Boolean, val select: () -> Unit)
+
+@Composable
+private fun Options(options: List<Option>) {
+  val dots = LocalDots.current
+  val spacing = Arrangement.spacedBy(if (LocalGlass.current) 8.dp else ButtonGroupDefaults.ConnectedSpaceBetween)
+  val track = if (dots) Modifier.background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(26.dp))
+    .padding(4.dp) else Modifier
+  BoxWithConstraints(Modifier.selectableGroup().then(track)) {
+    val width = maxWidth.value / LocalDensity.current.fontScale
+    val count = when {
+      dots && width < 194f -> 1
+      dots && options.size == 3 && width < 282f -> 1
+      options.size == 4 && width < (if (dots) 314f else 400f) -> 2
+      else -> options.size
+    }
+    Column(verticalArrangement = spacing) {
+      options.chunked(count).forEach { group ->
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = spacing) {
+          group.forEachIndexed { index, option ->
+            Choice(index, group.lastIndex, option.selected, option.label, option.icon, option.select)
+          }
+        }
+      }
+    }
+  }
+}
 
 @Composable
 private fun RowScope.Choice(
@@ -305,6 +375,21 @@ private fun RowScope.Choice(
   select: () -> Unit,
 ) {
   val colors = MaterialTheme.colorScheme
+  if (LocalDots.current) {
+    val ink = if (selected) colors.inverseOnSurface else colors.onSurface
+    Column(
+      Modifier.weight(1f).fillMaxHeight().heightIn(min = 60.dp)
+        .clip(RoundedCornerShape(22.dp)).background(if (selected) colors.inverseSurface else Color.Transparent)
+        .selectable(selected, role = Role.RadioButton, onClick = select)
+        .padding(horizontal = 4.dp, vertical = 7.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+    ) {
+      Icon(icon, null, Modifier.size(22.dp), tint = if (selected) Signal else ink)
+      Text(label, color = ink, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    }
+    return
+  }
   ToggleButton(
     checked = selected,
     onCheckedChange = { select() },
@@ -346,6 +431,16 @@ private val themes = listOf(
 
 @Composable
 private fun Heading(@StringRes title: Int) {
+  if (LocalDots.current) {
+    Text(
+      stringResource(title),
+      Modifier.padding(start = 12.dp, top = 20.dp, bottom = 10.dp).semantics { heading() },
+      style = MaterialTheme.typography.titleSmall,
+      fontFamily = FontFamily.Monospace,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    return
+  }
   Text(
     stringResource(title),
     Modifier.padding(start = 8.dp, top = if (LocalGlass.current) 12.dp else 20.dp, bottom = 10.dp).semantics { heading() },
@@ -363,6 +458,7 @@ internal fun SettingsPage(
 ) {
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val glass = LocalGlass.current
+  val dots = LocalDots.current
   val backdrop = rememberGlass()
   Scaffold(
     modifier = (if (glass) modifier else modifier.nestedScroll(behavior.nestedScrollConnection)).ground(),
@@ -383,9 +479,21 @@ internal fun SettingsPage(
           )
         }
       } else MediumFlexibleTopAppBar(
-        title = { Text(stringResource(title)) },
+        title = {
+          if (dots) {
+            val expanded = LocalTextStyle.current.fontSize.value > 24f
+            Text(
+              stringResource(title), Modifier.semantics { heading() },
+              fontFamily = FontFamily.Serif, fontWeight = FontWeight.Normal,
+              fontSize = if (expanded) 36.sp else 22.sp,
+              lineHeight = if (expanded) 44.sp else 28.sp,
+            )
+          } else Text(stringResource(title))
+        },
         navigationIcon = {
-          FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
+          if (dots) IconButton(onClick = onBack) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
+          } else FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
           }
         },

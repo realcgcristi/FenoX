@@ -33,7 +33,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -124,11 +123,11 @@ internal fun Updates() {
       modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
       checked = automatic,
       onCheckedChange = updater::enable,
-      shapes = ListItemDefaults.segmentedShapes(0, if (needsPermission) 2 else 1),
+      shapes = settingShapes(0, if (needsPermission) 2 else 1),
       colors = settingsColors(),
-      leadingContent = { Icon(Icons.Rounded.SystemUpdate, null) },
+      leadingContent = { SettingIcon(Icons.Rounded.SystemUpdate) },
       supportingContent = { Text(stringResource(R.string.update_policy)) },
-      trailingContent = { Switch(checked = automatic, onCheckedChange = null) },
+      trailingContent = { SettingSwitch(automatic) },
     ) { Text(stringResource(R.string.update_auto)) }
     if (needsPermission) {
       SegmentedListItem(
@@ -139,9 +138,9 @@ internal fun Updates() {
           } else details(context)
           runCatching { context.startActivity(intent) }.onFailure { context.startActivity(details(context)) }
         },
-        shapes = ListItemDefaults.segmentedShapes(1, 2),
+        shapes = settingShapes(1, 2),
         colors = settingsColors(),
-        leadingContent = { Icon(Icons.Rounded.Notifications, null) },
+        leadingContent = { SettingIcon(Icons.Rounded.Notifications) },
         trailingContent = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
       ) { Text(stringResource(R.string.update_notify)) }
     }

@@ -113,7 +113,7 @@ internal fun OcrLanguages(close: () -> Unit) {
       val glass = LocalGlass.current
       val scheme = MaterialTheme.colorScheme
       val colors = settingsColors()
-      val radio = RadioButtonDefaults.colors(selectedColor = if (glass) scheme.onPrimary else scheme.primary)
+      val radio = settingRadio()
       LazyColumn(
         state = state, modifier = Modifier.fillMaxWidth().imePadding(),
         verticalArrangement = Arrangement.spacedBy(if (glass) 5.dp else ListItemDefaults.SegmentedGap),
@@ -152,7 +152,7 @@ internal fun OcrLanguages(close: () -> Unit) {
                 }
               },
               selected = chosen, enabled = task != PackStatus.Removing,
-              shapes = ListItemDefaults.segmentedShapes(index, rows.size),
+              shapes = settingShapes(index, rows.size),
               colors = colors,
               onClick = {
                 focus.clearFocus()
