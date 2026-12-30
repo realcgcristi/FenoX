@@ -37,10 +37,10 @@ internal object Undo {
     }
   }
 
-  fun moves(context: Context, paths: List<Pair<String, String>>) {
+  fun moves(context: Context, paths: List<Pair<String, String>>): Action? {
     val recorder = Recorder(Kind.Move)
     for ((before, after) in paths) recorder.add(File(before), File(after))
-    recorder.save(context)
+    return recorder.save(context)
   }
 
   private fun file(context: Context) = AtomicFile(File(context.noBackupFilesDir, "undo-v1"))

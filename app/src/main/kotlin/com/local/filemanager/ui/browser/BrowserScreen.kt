@@ -19,6 +19,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.DriveFileMove
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.foundation.progressSemantics
@@ -827,6 +828,20 @@ internal fun BrowserContent(
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
   var history by rememberSaveable { mutableStateOf(false) }
+  var organizing by remember { mutableStateOf(false) }
+  val messages = rememberCoroutineScope()
+  val local = LocalContext.current
+  if (organizing) Organize({ organizing = false }) { message, action ->
+    organizing = false
+    onRefresh()
+    messages.launch {
+      snackbarHostState.currentSnackbarData?.dismiss()
+      val result = snackbarHostState.showSnackbar(
+        message, actionLabel = action?.let { local.getString(R.string.editor_undo) }, duration = SnackbarDuration.Long,
+      )
+      if (action != null && result == SnackbarResult.ActionPerformed) snackbarHostState.restore(local, action)
+    }
+  }
   var undoHistory by rememberSaveable { mutableStateOf(false) }
   if (undoHistory) UndoHistory(hidden) { undoHistory = false }
   if (history) {
@@ -843,7 +858,7 @@ internal fun BrowserContent(
 
   Shortcuts { command ->
     if (preview != null || state.busy || state.renameDialog != null || state.deleteDialog != null ||
-      sortExpanded || moreExpanded || history || undoHistory || (searchActive && command != Command.Escape)) return@Shortcuts false
+      sortExpanded || moreExpanded || history || undoHistory || organizing || (searchActive && command != Command.Escape)) return@Shortcuts false
     when (command) {
       Command.Search -> if (!selectionMode) searchActive = true
       Command.Select -> if (!state.searching) onSelectAll()
@@ -1044,6 +1059,17 @@ internal fun BrowserContent(
                   MoreGlyph()
                 }
                 ActionMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                  if (state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path) {
+                    DropdownMenuItem(
+                      text = { Text(stringResource(R.string.smart_downloads)) },
+                      leadingIcon = { Icon(Icons.Rounded.DriveFileMove, null) },
+                      enabled = writable,
+                      onClick = {
+                        moreExpanded = false
+                        organizing = true
+                      },
+                    )
+                  }
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.new_folder)) },
                     leadingIcon = { Icon(Icons.Rounded.CreateNewFolder, null) },
