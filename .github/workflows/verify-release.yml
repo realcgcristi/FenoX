@@ -36,8 +36,12 @@ jobs:
           path: candidate.apk
           retention-days: 1
 
-  upgrade:
+  emulator:
     needs: fetch
+    strategy:
+      fail-fast: false
+      matrix:
+        flow: [upgrade, transfers]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -74,12 +78,11 @@ jobs:
           emulator-options: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
           emulator-boot-timeout: 300
           script: |
-            adb install previous.apk
-            python3 .github/screens.py candidate.apk
+            python3 .github/screens.py ${{ matrix.flow }}
       - if: failure()
         run: tail -80 /tmp/fenox-logcat.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: review
+          name: review-${{ matrix.flow }}
           path: '*.png'

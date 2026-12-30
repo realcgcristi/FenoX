@@ -183,6 +183,77 @@ def large():
     back()
 
 
+def transfers():
+    base = "/sdcard/Download"
+    target = base + "/Inbox"
+    adb("shell", "pm", "grant", package, "android.permission.POST_NOTIFICATIONS")
+    adb("shell", f"mkdir -p {target} {base}/Bulk && cd {base} && echo original > Queue.txt && "
+        "cd Bulk && for i in $(seq 1 4000); do echo $i > $i.txt; done")
+    tap("Downloads")
+    tap("Bulk", hold=True)
+    tap("Copy")
+    tap("Inbox")
+
+    def pause():
+        x, y = find("Copy here")
+        adb("shell", f"input tap {x} {y}; sleep 0.8; input tap 560 1445")
+        find("Resume")
+        adb("shell", f"test ! -e {target}/Bulk")
+
+    pause()
+    screen("paused-transfer")
+    tap("More options")
+    tap("Show hidden files")
+    find("This folder is empty")
+    back()
+    tap("Queue.txt", hold=True)
+    tap("Cut")
+    tap("Inbox")
+    tap("Move here")
+    find("Resume")
+    tap("Paused · Inbox")
+    find("File transfers")
+    find("Queue.txt")
+    screen("queue")
+    tap("Close")
+    adb("shell", f"cd {base} && mv Queue.txt Original.txt && echo replacement > Queue.txt")
+    tap("Cancel transfer of Bulk")
+    time.sleep(4)
+    adb("shell", f"cd {target} && test ! -e Bulk && test ! -e Queue.txt && test -z \"$(ls -A)\"")
+    adb("shell", f"cd {base} && grep -q replacement Queue.txt && grep -q original Original.txt")
+    print("Queue skipped replacement. No partial files after cancel.", flush=True)
+    back()
+    tap("Bulk", hold=True)
+    tap("Copy")
+    tap("Inbox")
+    pause()
+    tap("Resume")
+    adb("shell", "input", "keyevent", "HOME")
+    for _ in range(90):
+        if adb("shell", f"test -f {target}/Bulk/4000.txt && echo done || echo waiting").strip() == b"done":
+            break
+        time.sleep(1)
+    else:
+        raise RuntimeError("Copy did not finish in the background")
+    adb("shell", f"cd {target}/Bulk && test $(ls | wc -l) -eq 4000 && cmp 4000.txt {base}/Bulk/4000.txt")
+    adb("shell", "am", "start", "-W", "-n", package + "/com.local.filemanager.MainActivity")
+    find("Bulk")
+    screen("copied")
+    tap("Clear clipboard")
+    back()
+    tap("Original.txt", hold=True)
+    tap("Cut")
+    tap("Inbox")
+    tap("Move here")
+    find("Original.txt")
+    adb("shell", f"test ! -e {base}/Original.txt && grep -q original {target}/Original.txt")
+    screen("moved")
+    print("Background copy and move verified.", flush=True)
+
+
+flow = sys.argv[1] if len(sys.argv) > 1 else "debug"
+if flow != "debug":
+    adb("install", "previous.apk" if flow == "upgrade" else "candidate.apk")
 with open("/tmp/fenox-logcat.txt", "w") as log:
     diagnostics = subprocess.Popen(["adb", "logcat", "-T", "1", "AndroidRuntime:E", "libc:F", "ActivityManager:W", "*:S"], stdout=log)
 adb("shell", "wm", "size", "720x1600")
@@ -197,14 +268,18 @@ adb("shell", "am", "force-stop", package)
 adb("shell", "am", "start", "-W", "-n", package + "/com.local.filemanager.MainActivity")
 find("Main storage")
 screen("home")
-if len(sys.argv) > 1:
+if flow == "transfers":
+    transfers()
+    diagnostics.terminate()
+    sys.exit(0)
+if flow == "upgrade":
     tap("Settings")
     tap("Liquid Glass")
     find("Reduce transparency")
     time.sleep(2)
     if b"versionName=1.3" not in adb("shell", "dumpsys", "package", package):
         raise RuntimeError("Missing previous version")
-    if b"Success" not in adb("install", "-r", sys.argv[1]):
+    if b"Success" not in adb("install", "-r", "candidate.apk"):
         raise RuntimeError("Could not upgrade")
     if b"versionName=1.4" not in adb("shell", "dumpsys", "package", package):
         raise RuntimeError("Unexpected upgrade version")
