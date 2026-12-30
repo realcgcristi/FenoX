@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import com.local.filemanager.ui.viewer.ImageOption
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.StorageItem
@@ -214,6 +215,7 @@ internal fun FileOptions(
     if (!item.folder) {
       if (select != null) Option(R.string.select_item, Icons.Rounded.CheckCircle) { dismiss(); select() }
       Option(R.string.quick_look, Icons.Rounded.Visibility, preview)
+      ImageOption(listOf(item.entry()), dismiss)
       Inspect(item.path, dismiss)
       Option(R.string.action_share, Icons.Rounded.Share) { send(true) }
       Option(R.string.action_open_with, Icons.AutoMirrored.Rounded.OpenInNew) { send(false) }

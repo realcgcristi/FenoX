@@ -168,6 +168,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.ui.viewer.ImageOption
 import com.local.filemanager.Browser
 import androidx.compose.material.icons.rounded.Tab
 import androidx.compose.material.icons.rounded.TabUnselected
@@ -1278,6 +1279,7 @@ internal fun BrowserContent(
         SelectionActionBar(
           backdrop = backdrop,
           selectedEntries = selectedEntries,
+          clear = onClearSelection,
           onReview = {
             onClearSelection()
             onReview(selectedEntries.filter { it.reviewable() })
@@ -1649,6 +1651,7 @@ private fun BrowserBar(
 
 @Composable
 private fun SelectionActionBar(
+  clear: () -> Unit,
   onReview: () -> Unit,
   backdrop: LayerBackdrop?,
   selectedEntries: List<FileEntry>,
@@ -1706,6 +1709,7 @@ private fun SelectionActionBar(
             leadingIcon = { ShareGlyph() },
             onClick = { run(onQuickShare) },
           )
+          ImageOption(selectedEntries) { run(clear) }
           if (selectedEntries.any { it.reviewable() }) SheetAction(
             text = { Text(stringResource(R.string.storage_review)) },
             leadingIcon = { Icon(Icons.Rounded.PhotoLibrary, null) },

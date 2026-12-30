@@ -1,0 +1,490 @@
+package com.local.filemanager.ui.viewer
+
+import android.os.Environment
+import android.widget.Toast
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.local.filemanager.R
+import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.FileSharing
+import com.local.filemanager.data.formatSize
+import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.transfer.stamp
+import com.local.filemanager.ui.browser.Destination
+import com.local.filemanager.ui.browser.LocalPanel
+import com.local.filemanager.ui.browser.LocalReveal
+import com.local.filemanager.ui.browser.Option
+import com.local.filemanager.ui.browser.folderLabel
+import com.local.filemanager.ui.home.CompactBar
+import com.local.filemanager.ui.icons.Icon
+import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.DialogBars
+import com.local.filemanager.ui.theme.LocalDots
+import com.local.filemanager.ui.theme.DotMeter
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.ground
+import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.theme.popup
+import java.io.File
+import kotlin.math.roundToInt
+import kotlinx.coroutines.*
+
+@Composable
+internal fun ImageOption(entries: List<FileEntry>, dismiss: () -> Unit) {
+  val selected = remember(entries) {
+    entries.filter { !it.isDirectory && viewable(it.name) && !it.name.endsWith(".pdf", true) }
+  }
+  if (selected.isEmpty()) return
+  val show = LocalPanel.current
+  val reveal = LocalReveal.current
+  Option(R.string.images_tools, Icons.Rounded.PhotoSizeSelectLarge) {
+    dismiss()
+    show { close -> ImageTools(selected, reveal, close) }
+  }
+}
+
+private class Report(rows: List<Output>, val left: List<FileEntry>) {
+  val saved = rows.filter { it.copy != null }
+  val failed = rows.filter { it.copy == null }
+  val before = saved.sumOf { it.entry.sizeBytes }
+  val after = saved.sumOf { it.copy!!.bytes }
+}
+
+@Composable
+private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, close: () -> Unit) {
+  val context = LocalContext.current
+  val repo = remember { FileRepository(context.applicationContext) }
+  val scope = rememberCoroutineScope()
+  var entries by remember { mutableStateOf(selected) }
+  var recipe by remember {
+    val format = when {
+      selected.all { File(it.name).extension.lowercase() in setOf("jpeg", "jpg", "heic", "heif") } -> Encoding.JPEG
+      selected.all { it.name.endsWith(".png", true) } -> Encoding.PNG
+      else -> Encoding.WebP
+    }
+    mutableStateOf(Recipe(format))
+  }
+  var folder by remember {
+    val parent = File(selected.first().path).parentFile
+    mutableStateOf(parent?.takeIf { selected.all { File(it.path).parentFile == parent } } ?: File(repo.root, Environment.DIRECTORY_PICTURES))
+  }
+  var choosing by remember { mutableStateOf(false) }
+  var work by remember { mutableStateOf<Job?>(null) }
+  var index by remember { mutableIntStateOf(0) }
+  var report by remember { mutableStateOf<Report?>(null) }
+  fun save() {
+    if (work != null) return
+    index = 0
+    val job = scope.launch(start = CoroutineStart.LAZY) {
+      val rows = ArrayList<Output>()
+      try {
+        withContext(encoder) {
+          val parent = stamp(folder.path, true)
+          try {
+            for (entry in entries) {
+              ensureActive()
+              rows += if (parent == null) Output(entry, null, R.string.folder_missing)
+                else recipe.save(repo, entry, folder, parent)
+              index = rows.size
+            }
+          } finally {
+            val files = rows.mapNotNull { it.copy?.path }
+            if (files.isNotEmpty()) {
+              files.chunked(128).forEach { repo.notifyFilesChanged(it) }
+              TransferService.changed()
+            }
+          }
+        }
+      } finally {
+        report = Report(rows, entries.drop(rows.size))
+        work = null
+      }
+    }
+    work = job
+    job.start()
+  }
+  val busy = work != null
+  val result = report
+  val pager = key(entries) { rememberPagerState { entries.size } }
+  fun step(delta: Int) {
+    val next = pager.currentPage + delta
+    if (next in entries.indices) scope.launch { pager.animateScrollToPage(next) }
+  }
+  Dialog({ if (!busy) close() }, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    DialogBars()
+    Scaffold(
+      topBar = {
+        CompactBar(
+          title = { Text(stringResource(R.string.images_tools), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+          navigationIcon = {
+            IconButton(onClick = close, enabled = !busy, modifier = Modifier.crystal()) {
+              Icon(Icons.Rounded.Close, stringResource(R.string.properties_close))
+            }
+          },
+          actions = {
+            if (entries.size > 1 && !busy && result == null) {
+              IconButton({ step(-1) }, enabled = pager.currentPage > 0) {
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.quick_previous))
+              }
+              Text("${pager.currentPage + 1} / ${entries.size}", style = MaterialTheme.typography.labelLarge)
+              IconButton({ step(1) }, enabled = pager.currentPage < entries.lastIndex) {
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.quick_next))
+              }
+            }
+          },
+        )
+      },
+      bottomBar = {
+        if (!busy && result == null) Row(
+          Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+          horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+          TextButton({ choosing = true }, Modifier.weight(1f).heightIn(min = 50.dp).crystal()) {
+            Icon(Icons.Rounded.FolderOpen, stringResource(R.string.choose_destination))
+            Text(folderLabel(folder), Modifier.padding(start = 8.dp), maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+          }
+          ActionButton(::save, Modifier.weight(1f).heightIn(min = 50.dp)) {
+            Text(if (entries.size == 1) stringResource(R.string.editor_copy) else stringResource(R.string.images_save, entries.size))
+          }
+        }
+      },
+    ) { insets ->
+      Box(Modifier.fillMaxSize().ground().padding(insets), contentAlignment = Alignment.Center) {
+        when {
+          busy -> Column(
+            Modifier.widthIn(max = 440.dp).padding(20.dp).verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
+          ) {
+            val current = index.coerceAtMost(entries.lastIndex)
+            Text(stringResource(R.string.review_position, current + 1, entries.size), style = MaterialTheme.typography.titleLarge)
+            Text(entries[current].name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+            val fraction = index.toFloat() / entries.size
+            if (entries.size == 1) LinearProgressIndicator(Modifier.fillMaxWidth())
+            else if (LocalDots.current) DotMeter(fraction, Modifier.fillMaxWidth().height(10.dp))
+            else LinearProgressIndicator({ fraction }, Modifier.fillMaxWidth())
+            TextButton({ work?.cancel() }, Modifier.crystal()) { Text(stringResource(R.string.delete_cancel)) }
+          }
+          result != null -> Summary(result, reveal, close) {
+            entries = result.failed.map { it.entry } + result.left
+            report = null
+          }
+          else -> Studio(repo, entries, pager, recipe) { recipe = it }
+        }
+      }
+    }
+    if (choosing) Destination(folder.path, { choosing = false }) {
+      folder = File(it)
+      choosing = false
+    }
+  }
+}
+
+@Composable
+private fun Studio(
+  repo: FileRepository,
+  entries: List<FileEntry>,
+  pager: PagerState,
+  recipe: Recipe,
+  update: (Recipe) -> Unit,
+) {
+  val current = entries[pager.currentPage]
+  var original by remember { mutableStateOf(false) }
+  var sample by remember(current) { mutableStateOf<Sample?>(null) }
+  var error by remember(current, recipe) { mutableIntStateOf(0) }
+  var loading by remember(current, recipe) { mutableStateOf(true) }
+  LaunchedEffect(current, recipe, pager.isScrollInProgress) {
+    if (pager.isScrollInProgress) return@LaunchedEffect
+    delay(240)
+    try {
+      sample = withContext(encoder) { recipe.sample(repo, current) }
+    } catch (failure: Throwable) {
+      error = failure.problem()
+      sample = null
+    }
+    loading = false
+  }
+  val preview = sample
+  DocumentLayout(
+    content = {
+      Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f)) { i ->
+          val file = entries[i]
+          val source by produceState<ImageBitmap?>(null, file) {
+            value = render(File(file.path), 0, 1440)?.first
+          }
+          val image = if (original || file != current) source else preview?.image ?: source
+          if (image != null) Picture(image, file.name, remember(file) { Zoom() }, paging = true)
+        }
+        if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (error != 0) Text(stringResource(error), Modifier.padding(top = 6.dp), color = MaterialTheme.colorScheme.error)
+        Text(
+          current.name, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelLarge,
+          maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+        )
+      }
+    },
+    tools = {
+      Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Compare(R.string.images_original, preview?.before, current.sizeBytes, original) { original = true }
+        Compare(R.string.images_copy, preview?.after, preview?.bytes, !original) { original = false }
+      }
+      Controls(recipe, update)
+    },
+  )
+}
+
+@Composable
+private fun RowScope.Compare(title: Int, dimensions: String?, bytes: Long?, chosen: Boolean, click: () -> Unit) {
+  val colors = MaterialTheme.colorScheme
+  val shape = MaterialTheme.shapes.large
+  Surface(
+    onClick = click,
+    modifier = Modifier.weight(1f).crystal(shape, selected = chosen).semantics { selected = chosen },
+    shape = shape,
+    color = (if (chosen) colors.primary else colors.surfaceContainer).panel(),
+    contentColor = if (chosen) colors.onPrimary else colors.onSurface,
+  ) {
+    Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+      Text(stringResource(title) + (bytes?.let { " · " + formatSize(it) } ?: ""), style = MaterialTheme.typography.labelLarge)
+      Text(dimensions ?: "…", style = MaterialTheme.typography.bodySmall)
+    }
+  }
+}
+
+@Composable
+private fun Controls(recipe: Recipe, change: (Recipe) -> Unit) {
+  val resize = recipe.resize
+  val lossless = recipe.format == Encoding.PNG
+  var sizing by remember { mutableStateOf(false) }
+  var limiting by remember { mutableStateOf(false) }
+  Row(
+    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    for (format in Encoding.entries) {
+      val chosen = recipe.format == format
+      FilterChip(
+        chosen, { change(recipe.copy(format = format)) },
+        label = { Text(format.name) }, modifier = Modifier.crystal(selected = chosen),
+        leadingIcon = if (chosen) ({ Icon(Icons.Rounded.Check, null, Modifier.size(16.dp)) }) else null,
+      )
+    }
+    val rotate = stringResource(R.string.scan_rotate)
+    IconButton({ change(recipe.copy(turns = (recipe.turns + 1) % 4)) }, Modifier.crystal().semantics { contentDescription = rotate }) {
+      if (recipe.turns == 0) Icon(Icons.Rounded.RotateRight, null)
+      else Text("${recipe.turns * 90}°", style = MaterialTheme.typography.labelLarge)
+    }
+  }
+  Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    val size = when {
+      resize.edge != 0 -> "${resize.edge} px"
+      resize.percent != 100 -> "${resize.percent}%"
+      else -> stringResource(R.string.images_original)
+    }
+    Setting(R.string.images_resize, size) { sizing = true }
+    if (!lossless) Setting(
+      R.string.images_limit,
+      if (recipe.limit > 0) formatSize(recipe.limit * 1024L) else stringResource(R.string.video_captions_off),
+    ) { limiting = true }
+  }
+  if (!lossless) Row(
+    Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    val label = stringResource(R.string.images_quality)
+    Text(label, Modifier.weight(.42f), style = MaterialTheme.typography.labelLarge)
+    Slider(
+      value = recipe.quality.toFloat(),
+      onValueChange = { change(recipe.copy(quality = it.roundToInt())) },
+      modifier = Modifier.weight(1f).semantics { contentDescription = label },
+      valueRange = 20f..100f,
+    )
+    Text(recipe.quality.toString(), style = MaterialTheme.typography.labelLarge)
+  }
+  Text(
+    stringResource(R.string.images_private) +
+      (if (recipe.format == Encoding.JPEG) " " + stringResource(R.string.images_alpha) else ""),
+    Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+  )
+  if (sizing || limiting) Measure(recipe, limiting, { sizing = false; limiting = false }) {
+    change(it)
+    sizing = false
+    limiting = false
+  }
+}
+
+@Composable
+private fun RowScope.Setting(title: Int, value: String, click: () -> Unit) {
+  val shape = MaterialTheme.shapes.large
+  Surface(
+    onClick = click, modifier = Modifier.weight(1f).crystal(shape), shape = shape,
+    color = MaterialTheme.colorScheme.surfaceContainer.panel(),
+  ) {
+    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+      Column(Modifier.weight(1f)) {
+        Text(stringResource(title), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.titleSmall)
+      }
+      Icon(Icons.Rounded.ExpandMore, null)
+    }
+  }
+}
+
+@Composable
+private fun Measure(recipe: Recipe, limit: Boolean, dismiss: () -> Unit, save: (Recipe) -> Unit) {
+  var scale by remember { mutableStateOf(!limit && recipe.resize.edge == 0) }
+  val range = when {
+    limit -> 10..102400
+    scale -> 1..100
+    else -> 1..16384
+  }
+  var text by remember(scale) {
+    val current = when {
+      limit -> recipe.limit.takeIf { it > 0 } ?: 512
+      scale -> recipe.resize.percent
+      else -> recipe.resize.edge.takeIf { it > 0 } ?: 2048
+    }
+    mutableStateOf(current.toString())
+  }
+  val number = text.toIntOrNull() ?: 0
+  fun commit(n: Int) = save(when {
+    limit -> recipe.copy(limit = n)
+    scale -> recipe.copy(resize = Resize(percent = n))
+    else -> recipe.copy(resize = Resize(n))
+  })
+  AlertDialog(
+    onDismissRequest = dismiss,
+    modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
+    title = { Text(stringResource(if (limit) R.string.images_limit else R.string.images_resize)) },
+    text = {
+      Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (limit) Text(stringResource(R.string.images_limit_hint))
+        else Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          FilterChip(!scale, { scale = false }, label = { Text(stringResource(R.string.images_edge)) })
+          FilterChip(scale, { scale = true }, label = { Text(stringResource(R.string.images_scale) + " (%)") })
+        }
+        val presets = when {
+          limit -> listOf(250, 500, 1024, 2048)
+          scale -> listOf(25, 50, 75, 100)
+          else -> listOf(720, 1280, 2048, 4096)
+        }
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          for (n in presets) FilterChip(number == n, { text = n.toString() }, label = {
+            Text(if (limit) formatSize(n * 1024L) else if (scale) "$n%" else "$n")
+          })
+        }
+        OutlinedTextField(
+          text, { if (it.length <= 6 && it.all(Char::isDigit)) text = it }, Modifier.fillMaxWidth(),
+          singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+          label = { Text(stringResource(R.string.images_custom)) },
+          suffix = { Text(if (limit) "KB" else if (scale) "%" else "px") },
+          supportingText = { Text("${range.first}–${range.last}") },
+          isError = number !in range,
+        )
+        TextButton({ if (limit) commit(0) else save(recipe.copy(resize = Resize())) }) {
+          Text(stringResource(if (limit) R.string.video_captions_off else R.string.images_original))
+        }
+      }
+    },
+    dismissButton = { TextButton(dismiss) { Text(stringResource(R.string.delete_cancel)) } },
+    confirmButton = { ActionButton({ commit(number) }, enabled = number in range) { Text(stringResource(R.string.rename_confirm)) } },
+  )
+}
+
+@Composable
+private fun Summary(report: Report, reveal: ((String) -> Unit)?, close: () -> Unit, retry: () -> Unit) {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  val first = report.saved.firstOrNull()?.copy
+  var sharing by remember { mutableStateOf(false) }
+  fun share() {
+    sharing = true
+    scope.launch {
+      val intent = withContext(Dispatchers.IO) {
+        val files = report.saved.mapNotNull { it.copy?.takeIf { item -> item.matches() }?.let { item -> File(item.path) } }
+        if (files.size == report.saved.size) FileSharing.buildShareIntent(context, files) else null
+      }
+      if (intent == null || runCatching { context.startActivity(intent) }.isFailure) {
+        Toast.makeText(context, R.string.share_failed, Toast.LENGTH_SHORT).show()
+      }
+      sharing = false
+    }
+  }
+  LazyColumn(
+    Modifier.widthIn(max = 540.dp).fillMaxWidth().padding(horizontal = 18.dp),
+    verticalArrangement = Arrangement.spacedBy(10.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    contentPadding = PaddingValues(vertical = 12.dp),
+  ) {
+    if (first != null) {
+      item {
+        Text(stringResource(R.string.pdf_saved, File(first.parent).name), style = MaterialTheme.typography.headlineSmall)
+        Text(pluralStringResource(R.plurals.items_count, report.saved.size, report.saved.size))
+        Text(formatSize(report.before) + " → " + formatSize(report.after), style = MaterialTheme.typography.titleMedium)
+      }
+      item {
+        ActionButton(::share, Modifier.fillMaxWidth().heightIn(min = 50.dp), enabled = !sharing) {
+          Icon(Icons.Rounded.Share, null)
+          Text(stringResource(R.string.action_share), Modifier.padding(start = 8.dp))
+        }
+        if (reveal != null) TextButton({ close(); reveal(first.path) }, Modifier.fillMaxWidth().crystal()) {
+          Icon(Icons.Rounded.FolderOpen, null)
+          Text(stringResource(R.string.open_location), Modifier.padding(start = 8.dp))
+        }
+      }
+    }
+    if (report.left.isNotEmpty()) item {
+      Text(stringResource(R.string.paste_skipped, report.left.size))
+    }
+    if (report.failed.isNotEmpty()) item {
+      Text(stringResource(R.string.paste_partial_failed, report.failed.size), color = MaterialTheme.colorScheme.error)
+    }
+    if (report.left.isNotEmpty() || report.failed.isNotEmpty()) item {
+      OutlinedButton(retry, Modifier.fillMaxWidth()) { Text(stringResource(R.string.folder_retry)) }
+    }
+    item { TextButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) } }
+    items(report.failed) { row ->
+      Column(Modifier.fillMaxWidth()) {
+        Text(row.entry.name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+        Text(stringResource(row.error), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+      }
+    }
+    items(report.saved) { row ->
+      val file = checkNotNull(row.copy)
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(file.name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+        Text(formatSize(file.bytes))
+      }
+    }
+  }
+}

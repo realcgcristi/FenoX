@@ -22,6 +22,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import com.local.filemanager.R
+import com.local.filemanager.ui.viewer.ImageOption
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.MediaBucket
@@ -131,6 +132,9 @@ internal fun MediaOptions(
     BrowserSheet(title, dismiss) {
       Detail(pluralStringResource(R.plurals.items_count, items.size, items.size) + " · " + formatSize(bucket.sizeBytes))
       Option(R.string.quick_open, Icons.Rounded.Folder) { dismiss(); album(bucket.id) }
+      if (state.kind == MediaKind.Image && parent != null) {
+        ImageOption(remember(items) { items.mapNotNull { it.entry() } }, dismiss)
+      }
       if (state.kind == MediaKind.Audio) {
         Option(R.string.player_play, Icons.Rounded.PlayArrow) { dismiss(); play(items) }
       } else if (items.any { it.path != null }) {

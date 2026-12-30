@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="images_tools">Image tools</string>
+    <string name="images_original">Original</string>
+    <string name="images_copy">Copy</string>
+    <string name="images_quality">Quality</string>
+    <string name="images_limit">Limit per image</string>
+    <string name="images_limit_hint">Lower quality first, then reduce dimensions if needed.</string>
+    <string name="images_resize">Resize</string>
+    <string name="images_edge">Long edge (px)</string>
+    <string name="images_scale">Scale</string>
+    <string name="images_custom">Custom</string>
+    <string name="images_private">Copies have no EXIF data. Originals stay untouched.</string>
+    <string name="images_alpha">Transparent areas become white in JPEG.</string>
+    <string name="images_save">Save copies (%1$d)</string>
+    <string name="images_unsupported">Unsupported or animated image</string>
+    <string name="images_smaller">Choose a smaller size for this image.</string>
+</resources>

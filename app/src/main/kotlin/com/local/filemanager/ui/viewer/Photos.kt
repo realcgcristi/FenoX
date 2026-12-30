@@ -31,8 +31,8 @@ internal class Photo(file: File) {
   private val exif = runCatching { Exif(file) }.getOrNull()
   private val degrees = exif?.rotationDegrees ?: 0
   private val flipped = exif?.isFlipped == true
-  private val width = if (degrees % 180 == 0) bounds.outWidth else bounds.outHeight
-  private val height = if (degrees % 180 == 0) bounds.outHeight else bounds.outWidth
+  val width = if (degrees % 180 == 0) bounds.outWidth else bounds.outHeight
+  val height = if (degrees % 180 == 0) bounds.outHeight else bounds.outWidth
   val dimensions = "$width × $height"
   val type = bounds.outMimeType?.substringAfter('/')?.uppercase().orEmpty()
   val format = when {
@@ -80,23 +80,32 @@ internal class Photo(file: File) {
     }
   }
 
-  private fun png(source: File, output: OutputStream) {
-    val modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
-    check(width.toLong() * height <= Runtime.getRuntime().maxMemory() / if (modern) 8 else 12)
-    val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+  fun decode(source: File, w: Int, h: Int): Bitmap {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
       ImageDecoder.decodeBitmap(ImageDecoder.createSource(source)) { decoder, info, _ ->
         check(!info.isAnimated)
         decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+        if (width != w || height != h) decoder.setTargetSize(w, h)
       }
     } else {
       check(type != "WEBP" || !source.animatedWebp())
-      val raw = checkNotNull(BitmapFactory.decodeFile(source.path))
+      val options = BitmapFactory.Options().apply {
+        inSampleSize = 1
+        while (maxOf(width, height) / inSampleSize / 2 >= maxOf(w, h)) inSampleSize *= 2
+      }
+      val raw = checkNotNull(BitmapFactory.decodeFile(source.path, options))
       val matrix = Matrix().apply {
         if (flipped) postScale(-1f, 1f)
         postRotate(degrees.toFloat())
       }
       Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, matrix, false).also { if (it !== raw) raw.recycle() }
     }
+  }
+
+  private fun png(source: File, output: OutputStream) {
+    val modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+    check(width.toLong() * height <= Runtime.getRuntime().maxMemory() / if (modern) 8 else 12)
+    val bitmap = decode(source, width, height)
     try {
       check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output))
     } finally {
