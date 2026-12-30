@@ -300,7 +300,7 @@
     <string name="deselect_item">Снять выделение</string>
     <string name="file_size_largest">Размер файла (сначала большие)</string>
     <string name="file_size_smallest">Размер файла (сначала маленькие)</string>
-    <string name="transfer_stopped">Передача остановлена</string>
+    <string name="transfer_stopped">Передача остановлена. Остальные объекты в буфере обмена. Откройте нужную папку и нажмите «%1$s».</string>
     <string name="transfer_progress">Копирование %1$d из %2$d</string>
     <string name="transfer_moving">Перемещение %1$d из %2$d</string>
     <string name="hold_to_select">Удерживайте для выбора</string>

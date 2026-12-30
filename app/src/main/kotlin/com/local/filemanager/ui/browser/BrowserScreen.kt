@@ -452,7 +452,7 @@ internal fun TransferFeedback(modifier: Modifier = Modifier) {
         host.showSnackbar(
           message = pasteResultMessage(context, result),
           withDismissAction = true,
-          duration = if (result.failedCount > 0) SnackbarDuration.Long else SnackbarDuration.Short,
+          duration = if (result.stopped || result.failedCount > 0) SnackbarDuration.Long else SnackbarDuration.Short,
         )
       }
     }
@@ -473,7 +473,6 @@ private fun pasteResultMessage(context: Context, result: PasteResult): String {
     File(item.path).name + " · " + reason
   }
   val parts = ArrayList<String>()
-  if (result.stopped) parts += context.getString(R.string.transfer_stopped)
   if (result.pastedCount > 0) {
     parts += context.resources.getQuantityString(
       if (result.cut) R.plurals.paste_moved_done else R.plurals.paste_copied_done,
@@ -488,7 +487,11 @@ private fun pasteResultMessage(context: Context, result: PasteResult): String {
   if (result.unchanged.isNotEmpty()) {
     parts += context.getString(R.string.paste_unchanged, result.unchanged.size)
   }
-  return if (parts.isEmpty()) context.getString(R.string.paste_error_failed) else parts.joinToString(", ")
+  if (result.stopped) {
+    val action = context.getString(if (result.cut) R.string.move_here else R.string.copy_here)
+    parts += context.getString(R.string.transfer_stopped, action)
+  }
+  return if (parts.isEmpty()) context.getString(R.string.paste_error_failed) else parts.joinToString(". ")
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
