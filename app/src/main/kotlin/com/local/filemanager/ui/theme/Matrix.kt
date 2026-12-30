@@ -21,11 +21,11 @@ import kotlin.math.roundToInt
 internal val Signal = Color(0xFFEC232B)
 
 private val rows = mapOf(
-  'F' to intArrayOf(31, 16, 16, 30, 16, 16, 16),
-  'e' to intArrayOf(0, 0, 14, 17, 31, 16, 15),
-  'n' to intArrayOf(0, 0, 22, 25, 17, 17, 17),
-  'o' to intArrayOf(0, 0, 14, 17, 17, 17, 14),
-  'X' to intArrayOf(17, 17, 10, 4, 10, 17, 17),
+  'F' to intArrayOf(31, 16, 30, 16, 16),
+  'e' to intArrayOf(31, 16, 30, 16, 31),
+  'n' to intArrayOf(17, 25, 21, 19, 17),
+  'o' to intArrayOf(14, 17, 17, 17, 14),
+  'X' to intArrayOf(17, 10, 4, 10, 17),
   '0' to intArrayOf(14, 17, 17, 17, 17, 17, 14),
   '1' to intArrayOf(4, 12, 4, 4, 4, 4, 14),
   '2' to intArrayOf(14, 17, 1, 2, 4, 8, 31),
@@ -36,7 +36,7 @@ private val rows = mapOf(
   '7' to intArrayOf(31, 1, 2, 4, 8, 8, 8),
   '8' to intArrayOf(14, 17, 17, 14, 17, 17, 14),
   '9' to intArrayOf(14, 17, 17, 15, 1, 1, 14),
-  '%' to intArrayOf(24, 25, 2, 4, 8, 19, 3),
+  '%' to intArrayOf(17, 2, 4, 8, 17),
 )
 
 @Composable
@@ -44,14 +44,15 @@ internal fun Matrix(value: String, height: TextUnit, description: String, modifi
   val ink = LocalContentColor.current
   val h = with(LocalDensity.current) { height.toDp() }
   val columns = value.length * 6 - 1
-  Canvas(modifier.width(h * columns / 7f).height(h).semantics { contentDescription = description }) {
-    val step = min(size.width / columns, size.height / 7f)
-    val top = (size.height - step * 7) / 2
+  val lines = if (value == "FenoX") 5 else 7
+  Canvas(modifier.width(h * columns / lines).height(h).semantics { contentDescription = description }) {
+    val step = min(size.width / columns, size.height / lines)
+    val top = (size.height - step * lines) / 2
     for ((i, letter) in value.withIndex()) {
       val glyph = rows[letter] ?: continue
       glyph.forEachIndexed { y, bits ->
         for (x in 0..4) if ((bits and (16 shr x)) != 0) {
-          drawCircle(ink, step * .405f, Offset((6 * i + x + .5f) * step, top + (y + .5f) * step))
+          drawCircle(ink, step * .444f, Offset((6 * i + x + .5f) * step, top + (y + lines - glyph.size + .5f) * step))
         }
       }
     }

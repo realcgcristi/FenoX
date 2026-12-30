@@ -102,7 +102,7 @@ import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.Matrix
-import com.local.filemanager.ui.theme.DotMeter
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import java.io.File
 
@@ -300,13 +300,15 @@ internal fun HomeContent(
             }
           }
         }
-        FilledTonalIconButton(onClick = onOpenSettings) {
+        if (dots) IconButton(onClick = onOpenSettings) {
+          Icon(Icons.Rounded.Settings, stringResource(R.string.settings))
+        } else FilledTonalIconButton(onClick = onOpenSettings) {
           Icon(Icons.Rounded.Settings, stringResource(R.string.settings))
         }
       }
       if (dots) {
         androidx.compose.material3.TopAppBar(
-          title = { Matrix("FenoX", 23.sp, stringResource(R.string.app_name)) },
+          title = { Matrix("FenoX", 18.sp, stringResource(R.string.app_name)) },
           actions = actions,
         )
       } else MediumFlexibleTopAppBar(
@@ -328,12 +330,13 @@ internal fun HomeContent(
         val storage = stats.storage
         val ready = storage.totalBytes > 0L
         val night = colors.surface.luminance() < 0.5f
-        val foreground = if (dots) androidx.compose.ui.graphics.Color.White else if (night) colors.onSurface else colors.inverseOnSurface
+        val foreground = if (night) colors.onSurface else colors.inverseOnSurface
         val local = @Composable {
-          Surface(
+          if (dots) Storage(storage, refreshing, links.analysis) { onTileClick(HomeCategory.InternalStorage) }
+          else Surface(
             onClick = { onTileClick(HomeCategory.InternalStorage) },
             shape = if (links.analysis == null) RoundedCornerShape(28.dp) else RoundedCornerShape(28.dp, 28.dp, 6.dp, 6.dp),
-            color = if (dots && night) colors.surfaceContainer else if (night) colors.surfaceContainerHighest else colors.inverseSurface,
+            color = if (night) colors.surfaceContainerHighest else colors.inverseSurface,
             contentColor = foreground,
           ) {
             Column(Modifier.fillMaxWidth().padding(20.dp)) {
@@ -347,20 +350,7 @@ internal fun HomeContent(
                 ChevronRightGlyph(Modifier.size(24.dp))
               }
               Spacer(Modifier.height(18.dp))
-              if (ready && dots) {
-                val percent = storage.usedPercent.coerceIn(0, 100)
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                  Matrix("$percent%", 34.sp, stringResource(R.string.storage_used_percent, percent), Modifier.weight(1f, fill = false))
-                  Column(horizontalAlignment = Alignment.End) {
-                    Text(stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)), style = type.titleMedium)
-                    Text(
-                      stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
-                      style = type.bodySmall,
-                    )
-                  }
-                }
-                DotMeter(storage.usedBytes.toFloat() / storage.totalBytes, Modifier.fillMaxWidth().padding(top = 14.dp).height(11.dp))
-              } else if (ready) {
+              if (ready) {
                 Text(
                   stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
                   style = type.headlineLarge.copy(fontFeatureSettings = "tnum"),
@@ -383,7 +373,7 @@ internal fun HomeContent(
               }
             }
           }
-          links.analysis?.let { link ->
+          if (!dots) links.analysis?.let { link ->
             Shortcut(link, first = false, last = true)
           }
           if (hasAccess) drives()
@@ -400,13 +390,17 @@ internal fun HomeContent(
             }
           }
         }
-        val categories = @Composable {
+        val categories = @Composable categories@{
           val items = links.categories
           val actions = links.actions
           if (!wide && (items.isNotEmpty() || actions.isNotEmpty())) Section(R.string.categories)
+          if (dots) {
+            Dashboard(links)
+            return@categories
+          }
           val bottom = if (actions.isEmpty()) 24.dp else 6.dp
-          val gap = if (dots) 8.dp else 2.dp
-          val corner = if (dots) 24.dp else 6.dp
+          val gap = 2.dp
+          val corner = 6.dp
           BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp, 24.dp, bottom, bottom))) {
             val width = maxWidth.value / LocalDensity.current.fontScale
             val columns = when {
@@ -429,10 +423,7 @@ internal fun HomeContent(
                         Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                       ) {
-                        if (dots) {
-                          val ink = if (link.category == HomeCategory.Downloads) colors.error else colors.onSurface
-                          Icon(link.icon, null, Modifier.size(36.dp), ink)
-                        } else CategoryIcon(link.category)
+                        CategoryIcon(link.category)
                         Spacer(Modifier.height(8.dp))
                         Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
                         Text(
@@ -465,7 +456,7 @@ internal fun HomeContent(
                       shape = RoundedCornerShape(corner),
                     ) {
                       Column(Modifier.padding(horizontal = 4.dp, vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        if (dots) Icon(link.icon, null, Modifier.size(28.dp)) else CategoryIcon(link.category, Modifier.size(24.dp))
+                        CategoryIcon(link.category, Modifier.size(24.dp))
                         Column(Modifier.padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                           Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
                           if (link.detail.isNotEmpty()) {
@@ -554,6 +545,15 @@ internal fun HomeContent(
 
 @Composable
 private fun Section(@StringRes title: Int) {
+  if (LocalDots.current) {
+    Text(
+      stringResource(title).uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
+      Modifier.padding(start = 4.dp, top = 24.dp, bottom = 10.dp).semantics { heading() },
+      style = MaterialTheme.typography.labelSmall,
+      fontFamily = FontFamily.Monospace, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    return
+  }
   Text(
     stringResource(title),
     Modifier.padding(start = 8.dp, top = 24.dp, bottom = 10.dp).semantics { heading() },
@@ -563,8 +563,10 @@ private fun Section(@StringRes title: Int) {
 
 @Composable
 private fun Shortcut(link: HomeLink, first: Boolean, last: Boolean) {
-  val top = if (first) 24.dp else 6.dp
-  val bottom = if (last) 24.dp else 6.dp
+  val dots = LocalDots.current
+  val outer = if (dots) 16.dp else 24.dp
+  val top = if (first) outer else 6.dp
+  val bottom = if (last) outer else 6.dp
   Surface(
     onClick = link.open,
     modifier = Modifier.padding(top = 2.dp),
@@ -572,7 +574,7 @@ private fun Shortcut(link: HomeLink, first: Boolean, last: Boolean) {
     shape = RoundedCornerShape(top, top, bottom, bottom),
   ) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-      if (link.category == null) Icon(link.icon, null, Modifier.size(24.dp))
+      if (dots || link.category == null) Icon(link.icon, null, Modifier.size(24.dp))
       else CategoryIcon(link.category, Modifier.size(24.dp))
       Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
         Text(link.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
