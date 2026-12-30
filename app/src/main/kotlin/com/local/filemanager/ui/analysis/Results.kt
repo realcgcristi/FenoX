@@ -35,6 +35,8 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Sort
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
@@ -71,6 +73,9 @@ import com.local.filemanager.R
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.AnalysisStats
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.Copies
+import com.local.filemanager.data.duplicates
+import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.StorageAnalyzer
 import com.local.filemanager.data.StorageItem
@@ -103,7 +108,19 @@ private class Matches(
   val rows: StorageRows,
   val bytes: Long,
   val media: StorageRows,
+  val groups: Map<StorageItem, Copies> = emptyMap(),
+  val skipped: Int = 0,
 )
+
+private suspend fun copies(stats: AnalysisStats, progress: (Int, Int) -> Unit): Matches {
+  val (groups, skipped) = duplicates(stats.files, TransferService::inUse, progress)
+  val lookup = LinkedHashMap<StorageItem, Copies>()
+  for (group in groups) for (file in group.files) lookup[file] = group
+  return Matches(
+    StorageRows(lookup.keys.toList()), groups.sumOf { it.extra },
+    StorageRows(emptyList()), lookup, skipped,
+  )
+}
 
 private suspend fun matches(stats: AnalysisStats, page: StoragePage, sort: SortOption): Matches {
   val job = currentCoroutineContext()
@@ -156,20 +173,26 @@ internal fun Results(
   val stats = state.stats
   val ready = !state.loading && !state.busy && state.hasAccess
   val apps = page == StoragePage.Apps
+  val duplicates = page == StoragePage.Duplicates
+  var progress by remember(stats) { mutableStateOf(0 to 0) }
   val list = rememberLazyGridState()
   var sort by rememberSaveable { mutableStateOf(SortOption.SizeLargest) }
   var result by remember(stats, page, sort) { mutableStateOf<Matches?>(null) }
   LaunchedEffect(stats, page, sort) {
     if (apps || stats == null) return@LaunchedEffect
-    result = withContext(Dispatchers.Default) { matches(stats, page, sort) }
+    result = if (duplicates) withContext(Dispatchers.IO) {
+      copies(stats) { done, total -> progress = done to total }
+    } else withContext(Dispatchers.Default) { matches(stats, page, sort) }
   }
   val rows = result?.rows
   var selection by remember(result) { mutableStateOf(emptyMap<String, StorageItem>()) }
+  var keepers by remember(result) { mutableStateOf(emptyMap<Copies, StorageItem>()) }
+  fun keeper(file: StorageItem) = result?.groups?.get(file)?.let { keepers[it] ?: it.keep }
   val picking = selection.isNotEmpty()
   var pending by remember(result) { mutableStateOf<List<StorageItem>?>(null) }
   var preview by remember(result) { mutableStateOf<Int?>(null) }
   fun toggle(item: StorageItem) {
-    if (item.folder) return
+    if (item.folder || keeper(item) == item) return
     selection = if (item.path in selection) selection - item.path else selection + (item.path to item)
   }
   fun back() {
@@ -198,6 +221,7 @@ internal fun Results(
               val summary = when {
                 picking -> formatSize(selection.values.sumOf { it.bytes })
                 apps -> stringResource(R.string.storage_packages)
+                duplicates -> stringResource(R.string.storage_extras, formatSize(bytes ?: 0L))
                 else -> pluralStringResource(R.plurals.items_count, count, count) +
                   if (bytes != null && bytes > 0) " · " + formatSize(bytes) else ""
               }
@@ -213,7 +237,7 @@ internal fun Results(
             ) {
               Icon(Icons.Rounded.PhotoLibrary, stringResource(R.string.storage_review))
             }
-            if (!apps) Order(sort) {
+            if (!apps && !duplicates) Order(sort) {
               sort = it
               list.requestScrollToItem(0)
             }
@@ -234,7 +258,23 @@ internal fun Results(
   ) { insets ->
     Column(Modifier.fillMaxSize().ground().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
       if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
-      if (stats?.skipped == true) Text(
+      if (duplicates && !rows.isNullOrEmpty()) {
+        Row(
+          Modifier.widthIn(max = 760.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Text(stringResource(R.string.storage_protect), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+          if (!picking) TextButton(
+            enabled = ready,
+            modifier = Modifier.crystal(),
+            onClick = {
+              selection = rows.items.filterNot { keeper(it) == it }.associateBy { it.path }
+            },
+          ) { Text(stringResource(R.string.storage_select_copies)) }
+        }
+      }
+      if (stats?.skipped == true || (result?.skipped ?: 0) > 0) Text(
         stringResource(R.string.search_skipped), Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
         style = MaterialTheme.typography.bodySmall,
       )
@@ -243,7 +283,19 @@ internal fun Results(
           !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.padding(24.dp))
           stats == null && state.loading -> Scanning(state)
           stats == null -> Text(stringResource(R.string.analysis_failed), Modifier.padding(24.dp))
-          count == 0 -> Text(stringResource(if (apps) R.string.no_apps else R.string.search_no_match))
+          count == 0 -> Text(stringResource(when {
+            apps -> R.string.no_apps
+            duplicates -> R.string.storage_no_duplicates
+            else -> R.string.search_no_match
+          }))
+          duplicates && rows == null -> Column(
+            Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+          ) {
+            CircularProgressIndicator()
+            Text(stringResource(R.string.storage_checking))
+            if (progress.second > 0) Text(stringResource(R.string.storage_usage, progress.first.toString(), progress.second.toString()))
+          }
           apps -> Applications(stats)
           rows == null -> CircularProgressIndicator()
           else -> {
@@ -259,7 +311,7 @@ internal fun Results(
                 val changed = base.toMutableMap()
                 for (i in minOf(start, end)..maxOf(start, end)) {
                   val file = rows.items[i]
-                  if (file.folder) continue
+                  if (file.folder || keeper(file) == file) continue
                   if (remove) changed.remove(file.path) else changed[file.path] = file
                 }
                 selection = changed
@@ -268,17 +320,33 @@ internal fun Results(
               items(rows.size, key = { rows[it].path }) { index ->
                 val item = rows.items[index]
                 val entry = rows[index]
-                ResultRow(
-                  entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready, compact, picking,
-                  selected = entry.path in selection,
-                  onSelect = { toggle(item) },
-                  onPreview = { preview = index },
-                  onOpen = { if (item.folder) onBrowse(entry.path) else onOpen(entry, rows) },
-                  onDelete = { pending = listOf(item) },
-                )
+                val group = result?.groups?.get(item)
+                val keeping = keeper(item) == item
+                Column {
+                  if (group?.keep == item) {
+                    Text(
+                      stringResource(R.string.storage_group, group.files.size, formatSize(group.extra)),
+                      Modifier.padding(start = 16.dp, top = 14.dp, bottom = 8.dp),
+                      style = MaterialTheme.typography.labelLarge,
+                    )
+                  }
+                  ResultRow(
+                    entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready, compact, picking,
+                    selected = entry.path in selection,
+                    onSelect = { toggle(item) },
+                    onPreview = { preview = index },
+                    onOpen = { if (item.folder) onBrowse(entry.path) else onOpen(entry, rows) },
+                    onDelete = { pending = listOf(item) },
+                    kept = keeping,
+                    onKeep = if (group == null) null else ({
+                      keepers = keepers + (group to item)
+                      selection = selection - item.path
+                    }),
+                  )
+                }
               }
             }
-            FastScroll(list, rows, sort, 0, Modifier.align(Alignment.TopEnd))
+            if (!duplicates) FastScroll(list, rows, sort, 0, Modifier.align(Alignment.TopEnd))
           }
         }
       }
@@ -286,7 +354,8 @@ internal fun Results(
   }
   preview?.let { index ->
     if (rows != null) QuickLook(
-      entries = rows.subList(maxOf(0, index - 64), minOf(rows.size, index + 65)),
+      entries = result?.groups?.get(rows.items[index])?.files?.map { it.entry() }
+        ?: rows.subList(maxOf(0, index - 64), minOf(rows.size, index + 65)),
       start = rows[index].path,
       onDismiss = { preview = null },
       onOpen = { preview = null; onOpen(it, rows) },
@@ -296,7 +365,8 @@ internal fun Results(
     Confirm(items, ready, { pending = null }) {
       pending = null
       selection = emptyMap()
-      viewModel.move(items)
+      val checks = if (duplicates) items.mapNotNull { item -> keeper(item)?.let { item to it } }.toMap() else null
+      viewModel.move(items, checks)
     }
   }
 }
@@ -313,6 +383,8 @@ private fun ResultRow(
   onPreview: () -> Unit,
   onOpen: () -> Unit,
   onDelete: () -> Unit,
+  kept: Boolean,
+  onKeep: (() -> Unit)?,
 ) {
   val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
   val colors = MaterialTheme.colorScheme
@@ -325,9 +397,9 @@ private fun ResultRow(
       .background(if (selected) fill else fill.panel())
       .semantics {
         if (picking) this.selected = selected
-        if (enabled && !entry.isDirectory) onLongClick(label) { onSelect(); true }
+        if (enabled && !entry.isDirectory && !kept) onLongClick(label) { onSelect(); true }
       }
-      .clickable(enabled = enabled, onClick = if (picking) onSelect else onOpen)
+      .clickable(enabled = enabled && !(picking && kept), onClick = if (picking) onSelect else onOpen)
       .padding(start = 12.dp, end = 6.dp, top = if (compact) 2.dp else 8.dp, bottom = if (compact) 2.dp else 8.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -346,9 +418,17 @@ private fun ResultRow(
         style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
         maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
       )
+      if (onKeep != null) {
+        FilterChip(
+          selected = kept, onClick = onKeep, enabled = ready, modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+          label = { Text(stringResource(if (kept) R.string.storage_kept else R.string.storage_keep)) },
+          leadingIcon = if (kept) ({ CheckGlyph() }) else null,
+        )
+      }
     }
     Text(formatSize(entry.sizeBytes), style = MaterialTheme.typography.labelLarge, maxLines = 1)
     if (entry.isDirectory) ChevronRightGlyph(Modifier.padding(12.dp))
+    else if (kept) Box(Modifier.size(48.dp))
     else if (picking) SelectionCheckGlyph(selected, Modifier.padding(12.dp).size(24.dp))
     else IconButton(onClick = onDelete, enabled = ready, modifier = if (glass) Modifier.crystal() else Modifier) {
       Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.bin_move) + " · " + entry.name)

@@ -1,0 +1,12 @@
+<resources>
+    <string name="storage_duplicates">Дубликаты файлов</string>
+    <string name="storage_duplicates_hint">Сравнение содержимого с сохранением одной копии</string>
+    <string name="storage_checking">Сравниваем содержимое файлов…</string>
+    <string name="storage_no_duplicates">Одинаковых копий не найдено</string>
+    <string name="storage_protect">Выберите, какую копию сохранить в каждой группе.</string>
+    <string name="storage_select_copies">Выбрать лишние</string>
+    <string name="storage_group">Одинаковых файлов: %1$d · лишнее место: %2$s</string>
+    <string name="storage_extras">Лишние копии занимают %1$s</string>
+    <string name="storage_kept">Оставить</string>
+    <string name="storage_keep">Оставить эту</string>
+</resources>

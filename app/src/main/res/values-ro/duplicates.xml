@@ -1,0 +1,12 @@
+<resources>
+    <string name="storage_duplicates">Fișiere duplicate</string>
+    <string name="storage_duplicates_hint">Compară conținutul și păstrează o copie</string>
+    <string name="storage_checking">Se compară conținutul fișierelor…</string>
+    <string name="storage_no_duplicates">Nu s-au găsit copii identice</string>
+    <string name="storage_protect">Alege copia de păstrat din fiecare grup.</string>
+    <string name="storage_select_copies">Selectează restul</string>
+    <string name="storage_group">%1$d fișiere identice · %2$s în plus</string>
+    <string name="storage_extras">%1$s în copii suplimentare</string>
+    <string name="storage_kept">Se păstrează</string>
+    <string name="storage_keep">Păstrează</string>
+</resources>

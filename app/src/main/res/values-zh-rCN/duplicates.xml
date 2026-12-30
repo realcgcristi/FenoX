@@ -1,0 +1,12 @@
+<resources>
+    <string name="storage_duplicates">重复文件</string>
+    <string name="storage_duplicates_hint">比较文件内容并保留一份</string>
+    <string name="storage_checking">正在比较文件内容…</string>
+    <string name="storage_no_duplicates">未找到相同的副本</string>
+    <string name="storage_protect">为每组选择要保留的文件。</string>
+    <string name="storage_select_copies">选择其余副本</string>
+    <string name="storage_group">%1$d 个相同文件 · 额外占用 %2$s</string>
+    <string name="storage_extras">多余副本占用 %1$s</string>
+    <string name="storage_kept">已保留</string>
+    <string name="storage_keep">保留此项</string>
+</resources>

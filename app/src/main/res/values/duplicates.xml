@@ -1,0 +1,12 @@
+<resources>
+    <string name="storage_duplicates">Duplicate files</string>
+    <string name="storage_duplicates_hint">Compare contents and keep one copy</string>
+    <string name="storage_checking">Comparing file contents…</string>
+    <string name="storage_no_duplicates">No matching copies found</string>
+    <string name="storage_protect">Choose which copy to keep in each group.</string>
+    <string name="storage_select_copies">Select extras</string>
+    <string name="storage_group">%1$d identical files · %2$s extra</string>
+    <string name="storage_extras">%1$s in extra copies</string>
+    <string name="storage_kept">Keeping</string>
+    <string name="storage_keep">Keep this</string>
+</resources>

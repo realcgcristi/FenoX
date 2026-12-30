@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.FileCopy
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.InsertDriveFile
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -87,6 +88,7 @@ import com.local.filemanager.ui.theme.rememberGlass
 enum class StoragePage(val title: Int, val category: AnalysisCategory? = null) {
   Overview(R.string.cat_storage_analysis),
   Large(R.string.analysis_large_files),
+  Duplicates(R.string.storage_duplicates),
   Folders(R.string.storage_folders),
   Images(R.string.media_title_images, AnalysisCategory.Images),
   Videos(R.string.media_title_videos, AnalysisCategory.Videos),
@@ -262,7 +264,7 @@ private fun AnalysisBody(
         }
       }
     }
-    val tools = listOf(StoragePage.Large, StoragePage.Folders)
+    val tools = listOf(StoragePage.Large, StoragePage.Duplicates, StoragePage.Folders)
     itemsIndexed(tools) { index, page ->
       val shapes = ListItemDefaults.segmentedShapes(index, tools.size)
       SegmentedListItem(
@@ -271,11 +273,18 @@ private fun AnalysisBody(
         shapes = shapes,
         colors = rows,
         leadingContent = {
-          Icon(if (page == StoragePage.Large) Icons.Rounded.InsertDriveFile else Icons.Rounded.Folder, null)
+          Icon(when (page) {
+            StoragePage.Large -> Icons.Rounded.InsertDriveFile
+            StoragePage.Duplicates -> Icons.Rounded.FileCopy
+            else -> Icons.Rounded.Folder
+          }, null)
         },
         supportingContent = {
-          if (page == StoragePage.Large) Text(stringResource(R.string.analysis_large_files_desc))
-          else Text(stringResource(R.string.storage_folders_hint))
+          Text(stringResource(when (page) {
+            StoragePage.Large -> R.string.analysis_large_files_desc
+            StoragePage.Duplicates -> R.string.storage_duplicates_hint
+            else -> R.string.storage_folders_hint
+          }))
         },
         trailingContent = {
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {

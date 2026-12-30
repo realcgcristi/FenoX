@@ -9,6 +9,7 @@ import com.local.filemanager.data.CacheEntry
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.StorageItem
+import com.local.filemanager.data.identical
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
 import com.local.filemanager.transfer.TransferService
@@ -16,6 +17,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,7 +27,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-data class Removed(val item: TrashItem, val bytes: Long)
+data class Removed(val item: TrashItem, val bytes: Long, val keeper: StorageItem?)
 
 data class AnalysisUiState(
   val loading: Boolean = true,
@@ -113,14 +116,22 @@ class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
     message(R.string.analysis_cleared, com.local.filemanager.data.formatSize(freed))
   }
 
-  internal fun move(items: List<StorageItem>) = change {
+  internal fun move(items: List<StorageItem>, keepers: Map<StorageItem, StorageItem>?) = change {
     val removed = ArrayList<Removed>()
-    withContext(NonCancellable) {
+    val selected = items.mapTo(HashSet()) { it.path }
+    try {
       for (file in items.distinctBy { it.path }) {
+        currentCoroutineContext().ensureActive()
+        val keeper = keepers?.get(file)
         if (TransferService.inUse(file.path) || !file.matches()) continue
+        if (keepers != null) {
+          if (keeper == null || keeper.path in selected || TransferService.inUse(keeper.path)) continue
+          if (!identical(file, keeper) || TransferService.inUse(file.path) || TransferService.inUse(keeper.path)) continue
+        }
         val item = Trash.move(listOf(file.path)).singleOrNull() ?: continue
-        removed.add(Removed(item, file.bytes))
+        removed.add(Removed(item, file.bytes, keeper))
       }
+    } finally {
       val paths = removed.map { it.item.path }
       if (paths.isNotEmpty()) {
         FileClipboard.prune(paths)
@@ -140,7 +151,10 @@ class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
           val path = Trash.restore(removed.item)?.path
           if (path != null) paths.add(path)
           path != null
-        } else Trash.delete(removed.item)
+        } else {
+          val keep = removed.keeper
+          (keep == null || (!TransferService.inUse(keep.path) && keep.matches())) && Trash.delete(removed.item)
+        }
       }
       repository.notifyFilesChanged(paths)
       state.update { it.copy(batch = remaining) }
