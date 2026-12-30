@@ -105,6 +105,17 @@
             </intent-filter>
         </service>
 
+        <provider
+            android:name=".data.TagProvider"
+            android:authorities="${applicationId}.tags"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
         <!-- Lets other apps read a single file picked via Share with / Open with. -->
         <provider
             android:name="androidx.core.content.FileProvider"

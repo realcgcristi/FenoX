@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -14,6 +15,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.Sell
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -44,6 +46,7 @@ import com.local.filemanager.ui.theme.popup
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal val LocalTags = staticCompositionLocalOf<() -> Unit> { {} }
@@ -96,6 +99,7 @@ internal fun Collections(
 ) {
   val store = Tags.get(LocalContext.current)
   val tags by store.all.collectAsStateWithLifecycle()
+  val scope = rememberCoroutineScope()
   var picked by rememberSaveable { mutableStateOf<String?>(null) }
   val tag = tags.find { it.id == picked }
   BrowserSheet(stringResource(R.string.tags), dismiss) {
@@ -154,7 +158,7 @@ internal fun Collections(
                     },
                   )
                 }
-                IconButton({ store.assign(tag.id, setOf(item.path), false) }) {
+                IconButton({ scope.launch(Dispatchers.IO) { store.assign(tag.id, setOf(item.path), false) } }) {
                   Icon(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.tag_remove) + " · " + item.name)
                 }
               }
@@ -170,7 +174,17 @@ internal fun Collections(
 private fun TagName(tag: Tag, modifier: Modifier = Modifier) {
   Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
     Icon(Icons.Rounded.Sell, null, tint = swatch(tag.color, LocalContentColor.current))
-    Text(tag.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Title(tag)
+  }
+}
+
+@Composable
+private fun Title(tag: Tag) {
+  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Text(tag.name, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    if (tag.picker != null) {
+      Icon(Icons.Rounded.Visibility, stringResource(R.string.tag_picker), Modifier.size(18.dp))
+    }
   }
 }
 
@@ -178,6 +192,7 @@ private fun TagName(tag: Tag, modifier: Modifier = Modifier) {
 private fun TagPicker(paths: Set<String>, pick: ((Tag) -> Unit)? = null) {
   val store = Tags.get(LocalContext.current)
   val tags by store.all.collectAsStateWithLifecycle()
+  val scope = rememberCoroutineScope()
   var editor by rememberSaveable { mutableStateOf<String?>(null) }
   Option(R.string.tag_new, Icons.Rounded.Add) { editor = "" }
   LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
@@ -186,7 +201,7 @@ private fun TagPicker(paths: Set<String>, pick: ((Tag) -> Unit)? = null) {
         if (pick != null) {
           Box(Modifier.weight(1f)) {
             SheetAction(
-              text = { Text(tag.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+              text = { Title(tag) },
               leadingIcon = { Icon(Icons.Rounded.Sell, null, tint = swatch(tag.color, LocalContentColor.current)) },
               onClick = { pick(tag) },
             )
@@ -201,7 +216,9 @@ private fun TagPicker(paths: Set<String>, pick: ((Tag) -> Unit)? = null) {
           val shape = RoundedCornerShape(18.dp)
           Row(
             Modifier.weight(1f).heightIn(min = 52.dp).clip(shape).crystal(shape)
-              .triStateToggleable(state, role = Role.Checkbox) { store.assign(tag.id, paths, count < paths.size) }
+              .triStateToggleable(state, role = Role.Checkbox) {
+                scope.launch(Dispatchers.IO) { store.assign(tag.id, paths, count < paths.size) }
+              }
               .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
@@ -217,11 +234,11 @@ private fun TagPicker(paths: Set<String>, pick: ((Tag) -> Unit)? = null) {
   }
   editor?.let { id ->
     val tag = tags.find { it.id == id }
-    TagDialog(tag, tags, save = { name, color ->
-      store.save(tag?.id, name, color, paths)
+    TagDialog(tag, tags, save = { name, color, show ->
+      scope.launch(Dispatchers.IO) { store.save(tag?.id, name, color, paths, show) }
       editor = null
     }, delete = {
-      store.delete(id)
+      scope.launch(Dispatchers.IO) { store.delete(id) }
       editor = null
     }, dismiss = { editor = null })
   }
@@ -231,12 +248,13 @@ private fun TagPicker(paths: Set<String>, pick: ((Tag) -> Unit)? = null) {
 private fun TagDialog(
   tag: Tag?,
   tags: List<Tag>,
-  save: (String, Int) -> Unit,
+  save: (String, Int, Boolean) -> Unit,
   delete: () -> Unit,
   dismiss: () -> Unit,
 ) {
   var name by rememberSaveable { mutableStateOf(tag?.name.orEmpty()) }
   var color by rememberSaveable { mutableIntStateOf(tag?.color ?: 0) }
+  var show by rememberSaveable { mutableStateOf(tag?.picker != null) }
   var deleting by rememberSaveable { mutableStateOf(false) }
   if (deleting && tag != null) {
     AlertDialog(
@@ -270,13 +288,26 @@ private fun TagDialog(
         )
         if (duplicate) Text(stringResource(R.string.rename_error_exists, name.trim()), color = MaterialTheme.colorScheme.error)
         Swatches(color) { color = it }
+        val shape = RoundedCornerShape(18.dp)
+        Column(
+          Modifier.fillMaxWidth().clip(shape).crystal(shape)
+            .toggleable(show, role = Role.Switch) { show = it }.padding(12.dp),
+          verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.tag_picker), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+            Switch(checked = show, onCheckedChange = null)
+          }
+          Text(stringResource(R.string.tag_picker_hint), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         if (tag != null) TextButton({ deleting = true }) {
           Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
         }
       }
     },
     confirmButton = {
-      ActionButton({ save(name.trim(), color) }, enabled = name.isNotBlank() && !duplicate) {
+      ActionButton({ save(name.trim(), color, show) }, enabled = name.isNotBlank() && !duplicate) {
         Text(stringResource(if (tag == null) R.string.create else R.string.editor_save))
       }
     },

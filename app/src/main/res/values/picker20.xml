@@ -1,0 +1,4 @@
+<resources>
+    <string name="tag_picker">Show in Android’s file picker</string>
+    <string name="tag_picker_hint">Choose files from this tag under FenoX in other apps. Folders and hidden files stay private. Turning this off stops future access, but apps can keep copies.</string>
+</resources>
