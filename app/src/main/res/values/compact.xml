@@ -1,0 +1,4 @@
+<resources>
+    <string name="compact_mode">Compact mode</string>
+    <string name="compact_description">Show more files on screen</string>
+</resources>

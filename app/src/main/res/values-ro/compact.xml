@@ -1,0 +1,4 @@
+<resources>
+    <string name="compact_mode">Mod compact</string>
+    <string name="compact_description">Afișează mai multe fișiere pe ecran</string>
+</resources>

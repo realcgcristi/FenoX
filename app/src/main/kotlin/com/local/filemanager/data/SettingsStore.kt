@@ -53,6 +53,14 @@ class SettingsStore private constructor(context: Context) {
     get() = prefs.getBoolean("syntax_colors", true)
     set(value) { prefs.edit().putBoolean("syntax_colors", value).apply() }
 
+  private val _compact = MutableStateFlow(prefs.getBoolean("compact_mode", false))
+  val compact = _compact.asStateFlow()
+
+  fun compact(enabled: Boolean) {
+    prefs.edit().putBoolean("compact_mode", enabled).apply()
+    _compact.value = enabled
+  }
+
   val defaultGrid get() = prefs.getBoolean("browser_grid", false)
 
   fun grid(path: String) = prefs.getBoolean("grid:$path", defaultGrid)

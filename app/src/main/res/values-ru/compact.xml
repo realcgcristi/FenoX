@@ -1,0 +1,4 @@
+<resources>
+    <string name="compact_mode">Компактный режим</string>
+    <string name="compact_description">Больше файлов на экране</string>
+</resources>

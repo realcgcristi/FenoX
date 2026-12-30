@@ -1,0 +1,4 @@
+<resources>
+    <string name="compact_mode">紧凑模式</string>
+    <string name="compact_description">在屏幕上显示更多文件</string>
+</resources>

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.BlurOff
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.DensitySmall
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Lock
@@ -49,6 +50,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,6 +65,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
@@ -132,6 +135,8 @@ internal fun SettingsContent(
   val spacing = Arrangement.spacedBy(if (glass) 8.dp else ButtonGroupDefaults.ConnectedSpaceBetween)
   val context = LocalContext.current
   val prefs = remember(context) { SettingsStore.get(context) }
+  val compact by prefs.compact.collectAsStateWithLifecycle()
+  val rows = if (glass) 4 else 3
 
   SettingsPage(R.string.settings, onBack, modifier) {
     Heading(R.string.settings_appearance)
@@ -166,7 +171,7 @@ internal fun SettingsContent(
           modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
           checked = opaque,
           onCheckedChange = prefs::opaque,
-          shapes = ListItemDefaults.segmentedShapes(0, 3),
+          shapes = ListItemDefaults.segmentedShapes(0, rows),
           colors = colors,
           leadingContent = { Icon(Icons.Rounded.BlurOff, null) },
           trailingContent = { Switch(checked = opaque, onCheckedChange = null) },
@@ -174,10 +179,19 @@ internal fun SettingsContent(
       }
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
+        checked = compact,
+        onCheckedChange = prefs::compact,
+        shapes = ListItemDefaults.segmentedShapes(rows - 3, rows),
+        colors = colors,
+        leadingContent = { Icon(Icons.Rounded.DensitySmall, null) },
+        supportingContent = { Text(stringResource(R.string.compact_description)) },
+        trailingContent = { Switch(checked = compact, onCheckedChange = null) },
+      ) { Text(stringResource(R.string.compact_mode)) }
+      SegmentedListItem(
+        modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = fade,
         onCheckedChange = { onSelectTransition(if (it) TransitionMode.Fade else TransitionMode.Instant) },
-        shapes = if (glass) ListItemDefaults.segmentedShapes(1, 3)
-          else ListItemDefaults.segmentedShapes(0, 2),
+        shapes = ListItemDefaults.segmentedShapes(rows - 2, rows),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Animation, null) },
         supportingContent = {
@@ -188,7 +202,7 @@ internal fun SettingsContent(
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = onOpenLanguages,
-        shapes = ListItemDefaults.segmentedShapes(1, 2),
+        shapes = ListItemDefaults.segmentedShapes(rows - 1, rows),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Translate, null) },
         supportingContent = { Text(stringResource(appLanguage.labelRes())) },
