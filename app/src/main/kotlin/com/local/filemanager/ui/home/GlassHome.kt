@@ -27,23 +27,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.Computer
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.PhoneAndroid
-import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -74,7 +63,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
-import com.local.filemanager.data.CategoryStats
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.ChevronRightGlyph
@@ -94,11 +82,8 @@ internal fun GlassHome(
   onGrantAccess: () -> Unit,
   onRefresh: () -> Unit,
   refreshing: Boolean,
-  onProviders: () -> Unit,
-  onTrash: () -> Unit,
-  onRemote: () -> Unit,
+  links: Shortcuts,
   onOpenSettings: () -> Unit,
-  bookmarks: List<String>,
   onOpenBookmark: (String) -> Unit,
   onRemoveBookmark: (String) -> Unit,
   modifier: Modifier,
@@ -109,10 +94,11 @@ internal fun GlassHome(
   val storage = stats.storage
   val ready = storage.totalBytes > 0L
   val loading = stringResource(if (refreshing) R.string.loading else R.string.unknown)
-  fun size(category: CategoryStats) = if (refreshing && !ready) loading else formatSize(category.sizeBytes)
+  val downloads = links.categories.firstOrNull()?.takeIf { it.category == HomeCategory.Downloads }
+  val items = if (downloads == null) links.categories else links.categories.drop(1)
 
   BoxWithConstraints(modifier.fillMaxSize().background(colors.surface).windowInsetsPadding(WindowInsets.safeDrawing)) {
-    val wide = maxWidth >= 700.dp
+    val wide = maxWidth >= 700.dp && (!hasAccess || items.isNotEmpty() || links.bookmarks.isNotEmpty())
     val page = Modifier.widthIn(max = 1080.dp).fillMaxWidth().padding(horizontal = if (wide) 28.dp else 16.dp)
     Scaffold(
       contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -122,6 +108,7 @@ internal fun GlassHome(
           Box(page.padding(top = 6.dp), contentAlignment = Alignment.CenterEnd) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
               if (hasAccess) {
+                Customize(links, Modifier.glass(backdrop))
                 IconButton(onClick = onRefresh, modifier = Modifier.glass(backdrop), enabled = !refreshing) {
                   if (refreshing) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
                   else Icon(Icons.Outlined.Refresh, stringResource(R.string.refresh))
@@ -135,19 +122,15 @@ internal fun GlassHome(
         }
       },
       bottomBar = {
-        if (hasAccess) {
+        if (hasAccess && links.actions.isNotEmpty()) {
           Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
-            val width = 244.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
+            val width = 122.dp * links.actions.size * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
             Row(
               Modifier.widthIn(max = width).fillMaxWidth().height(IntrinsicSize.Min),
               horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
               val action = Modifier.weight(1f).fillMaxHeight()
-              Action(
-                R.string.cat_new_files, Icons.Outlined.History, action.glass(backdrop),
-                stringResource(R.string.size_with_count, formatSize(stats.newFiles.sizeBytes), stats.newFiles.count),
-              ) { onTileClick(HomeCategory.NewFiles) }
-              Action(R.string.trash, Icons.Outlined.Delete, action.glass(backdrop), onClick = onTrash)
+              links.actions.forEach { link -> Action(link, action.glass(backdrop)) }
             }
           }
         }
@@ -166,71 +149,59 @@ internal fun GlassHome(
           )
           val device = @Composable {
             if (hasAccess) {
-              Group(R.string.glass_device, action = {
-                TextButton(onClick = { onTileClick(HomeCategory.StorageAnalysis) }, modifier = Modifier.crystal()) {
-                  Icon(Icons.Outlined.PieChart, null, Modifier.size(18.dp))
+              val analysis = links.analysis
+              Group(R.string.glass_device, action = if (analysis == null) null else @Composable {
+                TextButton(onClick = analysis.open, modifier = Modifier.crystal()) {
+                  Icon(analysis.icon, null, Modifier.size(18.dp))
                   Spacer(Modifier.width(6.dp))
-                  Text(stringResource(R.string.cat_storage_analysis), textAlign = TextAlign.End)
+                  Text(analysis.title, textAlign = TextAlign.End)
                 }
               }) {
                 Entry(
-                  R.string.cat_internal_storage, Icons.Outlined.PhoneAndroid,
+                  stringResource(R.string.cat_internal_storage), Icons.Outlined.PhoneAndroid,
                   if (ready) stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)) else loading,
                   primary = true, progress = if (ready) storage.usedBytes.toFloat() / storage.totalBytes else null,
                 ) { onTileClick(HomeCategory.InternalStorage) }
-                Line()
-                Entry(R.string.cat_downloads, Icons.Outlined.Download, size(stats.downloads), primary = true) {
-                  onTileClick(HomeCategory.Downloads)
+                if (downloads != null) {
+                  Line()
+                  Entry(downloads.title, downloads.icon, downloads.detail, primary = true, onClick = downloads.open)
                 }
               }
+              Entries(R.string.home_pinned, links.pinned)
             } else {
               Permission(onGrantAccess)
             }
           }
           val categories = @Composable {
-            Group(R.string.categories) {
+            if (items.isNotEmpty()) Group(R.string.categories) {
               BoxWithConstraints(Modifier.fillMaxWidth()) {
-                if (maxWidth.value / LocalDensity.current.fontScale >= 312) {
-                  Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
-                    Media(R.string.cat_images, Icons.Outlined.PhotoLibrary, size(stats.images)) { onTileClick(HomeCategory.Images) }
-                    VerticalDivider(Modifier.height(52.dp), Dp.Hairline, colors.outlineVariant)
-                    Media(R.string.cat_video, Icons.Outlined.VideoLibrary, size(stats.video)) { onTileClick(HomeCategory.Video) }
-                    VerticalDivider(Modifier.height(52.dp), Dp.Hairline, colors.outlineVariant)
-                    Media(R.string.cat_audio, Icons.Outlined.MusicNote, size(stats.audio)) { onTileClick(HomeCategory.Audio) }
+                val count = if (maxWidth.value / LocalDensity.current.fontScale >= 312) minOf(3, items.size) else 0
+                Column {
+                  if (count > 1) {
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+                      items.take(count).forEachIndexed { index, link ->
+                        if (index > 0) VerticalDivider(Modifier.height(52.dp), Dp.Hairline, colors.outlineVariant)
+                        Media(link)
+                      }
+                    }
+                    if (count < items.size) HorizontalDivider(Modifier.padding(horizontal = 16.dp), Dp.Hairline, colors.outlineVariant)
                   }
-                } else {
-                  Column {
-                    Entry(R.string.cat_images, Icons.Outlined.PhotoLibrary, size(stats.images)) { onTileClick(HomeCategory.Images) }
-                    Line()
-                    Entry(R.string.cat_video, Icons.Outlined.VideoLibrary, size(stats.video)) { onTileClick(HomeCategory.Video) }
-                    Line()
-                    Entry(R.string.cat_audio, Icons.Outlined.MusicNote, size(stats.audio)) { onTileClick(HomeCategory.Audio) }
-                  }
+                  Rows(if (count > 1) items.drop(count) else items)
                 }
               }
-              HorizontalDivider(Modifier.padding(horizontal = 16.dp), Dp.Hairline, colors.outlineVariant)
-              Entry(R.string.cat_documents, Icons.Outlined.Description, size(stats.documents)) { onTileClick(HomeCategory.Documents) }
-              Line()
-              Entry(R.string.cat_apps, Icons.Outlined.Apps, size(stats.apps)) { onTileClick(HomeCategory.Apps) }
             }
           }
           val saved = @Composable {
-            if (hasAccess && bookmarks.isNotEmpty()) {
+            if (hasAccess && links.bookmarks.isNotEmpty()) {
               Group(R.string.bookmarks) {
-                bookmarks.forEachIndexed { index, path ->
+                links.bookmarks.forEachIndexed { index, path ->
                   if (index > 0) Line()
                   Bookmark(path, onOpenBookmark, onRemoveBookmark)
                 }
               }
             }
           }
-          val network = @Composable {
-            Group(R.string.cat_network) {
-              Entry(R.string.providers_title, Icons.Outlined.Cloud, onClick = onProviders)
-              Line()
-              Entry(R.string.cat_remote_storage, Icons.Outlined.Computer, "WebDAV · FTP(S)", onClick = onRemote)
-            }
-          }
+          val network = @Composable { Entries(R.string.cat_network, links.network) }
           if (wide) {
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
               Column(Modifier.weight(1f)) {
@@ -282,19 +253,32 @@ private fun Group(@StringRes title: Int, action: @Composable (() -> Unit)? = nul
 }
 
 @Composable
-private fun RowScope.Media(@StringRes label: Int, icon: ImageVector, size: String, onClick: () -> Unit) {
+private fun Entries(@StringRes title: Int, links: List<HomeLink>) {
+  if (links.isNotEmpty()) Group(title) { Rows(links) }
+}
+
+@Composable
+private fun Rows(links: List<HomeLink>) {
+  links.forEachIndexed { index, link ->
+    if (index > 0) Line()
+    Entry(link.title, link.icon, link.detail, onClick = link.open)
+  }
+}
+
+@Composable
+private fun RowScope.Media(link: HomeLink) {
   val type = MaterialTheme.typography
   Column(
-    Modifier.weight(1f).fillMaxHeight().clickable(role = Role.Button, onClick = onClick)
+    Modifier.weight(1f).fillMaxHeight().clickable(role = Role.Button, onClick = link.open)
       .padding(horizontal = 4.dp, vertical = 13.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
   ) {
-    Icon(icon, null, Modifier.size(28.dp))
+    Icon(link.icon, null, Modifier.size(28.dp))
     Spacer(Modifier.height(6.dp))
-    Text(stringResource(label), style = type.titleSmall, textAlign = TextAlign.Center)
+    Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
     Text(
-      size, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+      link.detail, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
       style = type.bodySmall.copy(fontFeatureSettings = "tnum"),
     )
   }
@@ -311,7 +295,7 @@ private fun Line() {
 
 @Composable
 private fun Entry(
-  @StringRes label: Int,
+  label: String,
   icon: ImageVector,
   detail: String = "",
   primary: Boolean = false,
@@ -332,11 +316,12 @@ private fun Entry(
     }
     Spacer(Modifier.width(11.dp))
     BoxWithConstraints(Modifier.weight(1f)) {
-      val stacked = maxWidth.value / LocalDensity.current.fontScale < 214
-      val name = @Composable { Text(stringResource(label), style = if (primary) type.titleMedium else type.bodyLarge) }
+      val stacked = maxWidth.value / LocalDensity.current.fontScale < 214 || detail.startsWith('/')
+      val name = @Composable { Text(label, style = if (primary) type.titleMedium else type.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis) }
       val info = @Composable {
         if (detail.isNotEmpty()) {
-          Text(detail, color = colors.onSurfaceVariant, style = type.bodyMedium.copy(fontFeatureSettings = "tnum"))
+          Text(detail, color = colors.onSurfaceVariant, style = type.bodyMedium.copy(fontFeatureSettings = "tnum"),
+            maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         }
       }
       Column {
@@ -390,16 +375,16 @@ private fun Bookmark(path: String, open: (String) -> Unit, remove: (String) -> U
 }
 
 @Composable
-private fun Action(@StringRes label: Int, icon: ImageVector, modifier: Modifier, info: String? = null, onClick: () -> Unit) {
+private fun Action(link: HomeLink, modifier: Modifier) {
   Column(
-    modifier.clickable(role = Role.Button, onClick = onClick)
-      .semantics { if (info != null) stateDescription = info }
+    modifier.clickable(role = Role.Button, onClick = link.open)
+      .semantics { if (link.detail.isNotEmpty()) stateDescription = link.detail }
       .heightIn(min = 64.dp).padding(horizontal = 10.dp, vertical = 9.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
   ) {
-    Icon(icon, null, Modifier.size(24.dp))
-    Text(stringResource(label), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+    Icon(link.icon, null, Modifier.size(24.dp))
+    Text(link.title, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
   }
 }
 

@@ -72,8 +72,10 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.CategoryStats
+import com.local.filemanager.data.HomeLayout
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.data.MediaKind
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.AppsIcon
@@ -103,10 +105,13 @@ enum class HomeCategory {
   Documents,
   Apps,
   NewFiles,
+  Trash,
+  Providers,
+  Remote,
 }
 
 @StringRes
-private fun labelRes(category: HomeCategory): Int = when (category) {
+internal fun labelRes(category: HomeCategory): Int = when (category) {
   HomeCategory.InternalStorage -> R.string.cat_internal_storage
   HomeCategory.Downloads -> R.string.cat_downloads
   HomeCategory.StorageAnalysis -> R.string.cat_storage_analysis
@@ -116,6 +121,9 @@ private fun labelRes(category: HomeCategory): Int = when (category) {
   HomeCategory.Documents -> R.string.cat_documents
   HomeCategory.Apps -> R.string.cat_apps
   HomeCategory.NewFiles -> R.string.cat_new_files
+  HomeCategory.Trash -> R.string.trash
+  HomeCategory.Providers -> R.string.providers_title
+  HomeCategory.Remote -> R.string.cat_remote_storage
 }
 
 @Composable
@@ -135,6 +143,8 @@ fun HomeScreen(
   modifier: Modifier = Modifier,
 ) {
   val context = LocalContext.current
+  val prefs = remember(context) { SettingsStore.get(context) }
+  val layout by prefs.home.collectAsStateWithLifecycle()
   val stats by viewModel.stats.collectAsStateWithLifecycle()
   val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
   val hasAccess by viewModel.hasAccess.collectAsStateWithLifecycle()
@@ -166,9 +176,8 @@ fun HomeScreen(
   HomeContent(
     stats = stats,
     refreshing = refreshing,
-    onProviders = onProviders,
-    onTrash = onTrash,
-    onRemote = onRemote,
+    layout = layout,
+    onLayout = prefs::home,
     hasAccess = hasAccess,
     snackbarHostState = snackbarHostState,
     bookmarks = bookmarks,
@@ -199,6 +208,9 @@ fun HomeScreen(
         HomeCategory.Video -> if (hasAccess) onOpenMedia(MediaKind.Video) else requestAccess()
         HomeCategory.Apps -> onLibrary(true)
         HomeCategory.NewFiles -> if (hasAccess) onLibrary(false) else requestAccess()
+        HomeCategory.Trash -> onTrash()
+        HomeCategory.Providers -> onProviders()
+        HomeCategory.Remote -> onRemote()
       }
     },
   )
@@ -214,15 +226,17 @@ internal fun HomeContent(
   onGrantAccess: () -> Unit,
   onRefresh: () -> Unit,
   refreshing: Boolean = false,
-  onProviders: () -> Unit = {},
-  onTrash: () -> Unit = {},
-  onRemote: () -> Unit = {},
+  layout: HomeLayout = HomeLayout(),
+  onLayout: (HomeLayout) -> Unit = {},
   onOpenSettings: () -> Unit,
   bookmarks: List<String> = emptyList(),
   onOpenBookmark: (String) -> Unit = {},
   onRemoveBookmark: (String) -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
+  val links = shortcuts(
+    if (hasAccess) layout else HomeLayout(), stats, refreshing, bookmarks, onOpenBookmark, onTileClick, onLayout,
+  )
   if (LocalGlass.current) {
     GlassHome(
       stats = stats,
@@ -232,11 +246,8 @@ internal fun HomeContent(
       onGrantAccess = onGrantAccess,
       onRefresh = onRefresh,
       refreshing = refreshing,
-      onProviders = onProviders,
-      onTrash = onTrash,
-      onRemote = onRemote,
+      links = links,
       onOpenSettings = onOpenSettings,
-      bookmarks = bookmarks,
       onOpenBookmark = onOpenBookmark,
       onRemoveBookmark = onRemoveBookmark,
       modifier = modifier,
@@ -254,6 +265,7 @@ internal fun HomeContent(
         title = { Text(stringResource(R.string.app_name)) },
         actions = {
           if (hasAccess) {
+            Customize(links)
             IconButton(onClick = onRefresh, enabled = !refreshing) {
               if (refreshing) {
                 CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
@@ -276,7 +288,8 @@ internal fun HomeContent(
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       BoxWithConstraints(Modifier.widthIn(max = 1080.dp).fillMaxWidth()) {
-        val wide = maxWidth >= 700.dp && hasAccess
+        val sidebar = links.categories.isNotEmpty() || links.actions.isNotEmpty() || links.bookmarks.isNotEmpty()
+        val wide = maxWidth >= 700.dp && hasAccess && sidebar
         val storage = stats.storage
         val ready = storage.totalBytes > 0L
         val night = colors.surface.luminance() < 0.5f
@@ -284,7 +297,7 @@ internal fun HomeContent(
         val local = @Composable {
           Surface(
             onClick = { onTileClick(HomeCategory.InternalStorage) },
-            shape = RoundedCornerShape(28.dp, 28.dp, 6.dp, 6.dp),
+            shape = if (links.analysis == null) RoundedCornerShape(28.dp) else RoundedCornerShape(28.dp, 28.dp, 6.dp, 6.dp),
             color = if (night) colors.surfaceContainerHighest else colors.inverseSurface,
             contentColor = foreground,
           ) {
@@ -322,20 +335,22 @@ internal fun HomeContent(
               }
             }
           }
-          Shortcut(R.string.cat_storage_analysis, if (ready) stringResource(R.string.storage_used_percent, storage.usedPercent) else "",
-            onClick = { onTileClick(HomeCategory.StorageAnalysis) }) { StorageAnalysisIcon(it) }
+          links.analysis?.let { link ->
+            Shortcut(link, first = false, last = true)
+          }
+          if (links.pinned.isNotEmpty()) {
+            Section(R.string.home_pinned)
+            links.pinned.forEachIndexed { index, link ->
+              Shortcut(link, first = index == 0, last = index == links.pinned.lastIndex)
+            }
+          }
         }
         val categories = @Composable {
-          if (!wide) Section(R.string.categories)
-          val items = listOf(
-            HomeCategory.Downloads to stats.downloads,
-            HomeCategory.Documents to stats.documents,
-            HomeCategory.Apps to stats.apps,
-            HomeCategory.Images to stats.images,
-            HomeCategory.Video to stats.video,
-            HomeCategory.Audio to stats.audio,
-          )
-          BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp, 24.dp, 6.dp, 6.dp))) {
+          val items = links.categories
+          val actions = links.actions
+          if (!wide && (items.isNotEmpty() || actions.isNotEmpty())) Section(R.string.categories)
+          val bottom = if (actions.isEmpty()) 24.dp else 6.dp
+          BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp, 24.dp, bottom, bottom))) {
             val width = maxWidth.value / LocalDensity.current.fontScale
             val columns = when {
               width >= 660 -> 6
@@ -346,9 +361,9 @@ internal fun HomeContent(
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
               items.chunked(columns).forEach { group ->
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                  group.forEach { (category, count) ->
+                  group.forEach { link ->
                     Surface(
-                      onClick = { onTileClick(category) },
+                      onClick = link.open,
                       modifier = Modifier.weight(1f).fillMaxHeight(),
                       color = colors.surfaceContainer,
                       shape = RoundedCornerShape(6.dp),
@@ -357,11 +372,11 @@ internal fun HomeContent(
                         Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                       ) {
-                        CategoryIcon(category)
+                        CategoryIcon(link.category)
                         Spacer(Modifier.height(8.dp))
-                        Text(stringResource(labelRes(category)), style = type.titleSmall, textAlign = TextAlign.Center)
+                        Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
                         Text(
-                          if (refreshing && !ready) stringResource(R.string.loading) else formatSize(count.sizeBytes),
+                          link.detail,
                           style = type.bodySmall.copy(fontFeatureSettings = "tnum"),
                           color = colors.onSurfaceVariant,
                         )
@@ -373,20 +388,24 @@ internal fun HomeContent(
             }
           }
           Row(Modifier.height(IntrinsicSize.Min).padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            listOf(true, false).forEach { recent ->
+            actions.forEachIndexed { index, link ->
+              val first = index == 0
+              val last = index == actions.lastIndex
               Surface(
-                onClick = if (recent) ({ onTileClick(HomeCategory.NewFiles) }) else onTrash,
+                onClick = link.open,
                 modifier = Modifier.weight(1f).fillMaxHeight(),
                 color = colors.surfaceContainer,
-                shape = if (recent) RoundedCornerShape(6.dp, 6.dp, 6.dp, 24.dp) else RoundedCornerShape(6.dp, 6.dp, 24.dp, 6.dp),
+                shape = RoundedCornerShape(
+                  if (first && items.isEmpty()) 24.dp else 6.dp, if (last && items.isEmpty()) 24.dp else 6.dp,
+                  if (last) 24.dp else 6.dp, if (first) 24.dp else 6.dp,
+                ),
               ) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                  if (recent) NewFilesIcon(Modifier.size(24.dp)) else Icon(Icons.Rounded.DeleteOutline, null)
+                  CategoryIcon(link.category, Modifier.size(24.dp))
                   Column(Modifier.padding(start = 10.dp)) {
-                    Text(stringResource(if (recent) R.string.cat_new_files else R.string.trash), style = type.titleSmall)
-                    if (recent) {
-                      Text(stringResource(R.string.size_with_count, formatSize(stats.newFiles.sizeBytes), stats.newFiles.count),
-                        style = type.bodySmall, color = colors.onSurfaceVariant)
+                    Text(link.title, style = type.titleSmall)
+                    if (link.detail.isNotEmpty()) {
+                      Text(link.detail, style = type.bodySmall, color = colors.onSurfaceVariant)
                     }
                   }
                 }
@@ -395,10 +414,10 @@ internal fun HomeContent(
           }
         }
         val saved = @Composable {
-          if (bookmarks.isNotEmpty()) {
+          if (links.bookmarks.isNotEmpty()) {
             Section(R.string.bookmarks)
             Column(Modifier.clip(RoundedCornerShape(24.dp)), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-              bookmarks.forEach { path ->
+              links.bookmarks.forEach { path ->
                 val folder = File(path)
                 Row(
                   Modifier.fillMaxWidth().background(colors.surfaceContainer),
@@ -423,9 +442,10 @@ internal fun HomeContent(
           }
         }
         val network = @Composable {
-          Section(R.string.cat_network)
-          Shortcut(R.string.providers_title, "", onProviders, first = true) { CloudIcon(it) }
-          Shortcut(R.string.cat_remote_storage, "WebDAV · FTP(S)", onRemote) { RemoteStorageIcon(it) }
+          if (links.network.isNotEmpty()) Section(R.string.cat_network)
+          links.network.forEachIndexed { index, link ->
+            Shortcut(link, first = index == 0, last = index == links.network.lastIndex)
+          }
         }
         if (wide) {
           Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -475,25 +495,22 @@ private fun Section(@StringRes title: Int) {
 }
 
 @Composable
-private fun Shortcut(
-  @StringRes label: Int,
-  detail: String,
-  onClick: () -> Unit,
-  first: Boolean = false,
-  icon: @Composable (Modifier) -> Unit,
-) {
+private fun Shortcut(link: HomeLink, first: Boolean, last: Boolean) {
+  val top = if (first) 24.dp else 6.dp
+  val bottom = if (last) 24.dp else 6.dp
   Surface(
-    onClick = onClick,
+    onClick = link.open,
     modifier = Modifier.padding(top = 2.dp),
     color = MaterialTheme.colorScheme.surfaceContainer,
-    shape = if (first) RoundedCornerShape(24.dp, 24.dp, 6.dp, 6.dp) else RoundedCornerShape(6.dp, 6.dp, 24.dp, 24.dp),
+    shape = RoundedCornerShape(top, top, bottom, bottom),
   ) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-      icon(Modifier.size(24.dp))
+      CategoryIcon(link.category, Modifier.size(24.dp))
       Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-        Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
-        if (detail.isNotEmpty()) {
-          Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(link.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (link.detail.isNotEmpty()) {
+          Text(link.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         }
       }
       ChevronRightGlyph(Modifier.size(20.dp))
@@ -502,17 +519,21 @@ private fun Shortcut(
 }
 
 @Composable
-private fun CategoryIcon(category: HomeCategory) {
+private fun CategoryIcon(category: HomeCategory?, modifier: Modifier = Modifier) {
   when (category) {
-    HomeCategory.InternalStorage -> StorageIcon()
-    HomeCategory.Downloads -> DownloadIcon()
-    HomeCategory.StorageAnalysis -> StorageAnalysisIcon()
-    HomeCategory.Images -> ImagesIcon()
-    HomeCategory.Audio -> AudioIcon()
-    HomeCategory.Video -> VideoIcon()
-    HomeCategory.Documents -> DocumentsIcon()
-    HomeCategory.Apps -> AppsIcon()
-    HomeCategory.NewFiles -> NewFilesIcon()
+    HomeCategory.InternalStorage -> StorageIcon(modifier)
+    HomeCategory.Downloads -> DownloadIcon(modifier)
+    HomeCategory.StorageAnalysis -> StorageAnalysisIcon(modifier)
+    HomeCategory.Images -> ImagesIcon(modifier)
+    HomeCategory.Audio -> AudioIcon(modifier)
+    HomeCategory.Video -> VideoIcon(modifier)
+    HomeCategory.Documents -> DocumentsIcon(modifier)
+    HomeCategory.Apps -> AppsIcon(modifier)
+    HomeCategory.NewFiles -> NewFilesIcon(modifier)
+    HomeCategory.Trash -> Icon(Icons.Rounded.DeleteOutline, null, modifier)
+    HomeCategory.Providers -> CloudIcon(modifier)
+    HomeCategory.Remote -> RemoteStorageIcon(modifier)
+    null -> FolderRowIcon(modifier)
   }
 }
 

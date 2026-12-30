@@ -1,0 +1,13 @@
+<resources>
+    <string name="home_customize">自定义主页</string>
+    <string name="home_reset">重置快捷方式</string>
+    <string name="home_pinned">已置顶</string>
+    <string name="home_actions">快捷操作</string>
+    <string name="home_hidden">已隐藏</string>
+    <string name="home_up">上移“%1$s”</string>
+    <string name="home_down">下移“%1$s”</string>
+    <string name="home_pin">置顶“%1$s”</string>
+    <string name="home_unpin">取消置顶“%1$s”</string>
+    <string name="home_hide">隐藏“%1$s”</string>
+    <string name="home_show">显示“%1$s”</string>
+</resources>

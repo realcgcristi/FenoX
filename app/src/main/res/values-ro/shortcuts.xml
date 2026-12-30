@@ -1,0 +1,13 @@
+<resources>
+    <string name="home_customize">Personalizează ecranul principal</string>
+    <string name="home_reset">Resetează comenzile rapide</string>
+    <string name="home_pinned">Fixate</string>
+    <string name="home_actions">Acțiuni rapide</string>
+    <string name="home_hidden">Ascunse</string>
+    <string name="home_up">Mută „%1$s” mai sus</string>
+    <string name="home_down">Mută „%1$s” mai jos</string>
+    <string name="home_pin">Fixează „%1$s”</string>
+    <string name="home_unpin">Anulează fixarea pentru „%1$s”</string>
+    <string name="home_hide">Ascunde „%1$s”</string>
+    <string name="home_show">Afișează „%1$s”</string>
+</resources>

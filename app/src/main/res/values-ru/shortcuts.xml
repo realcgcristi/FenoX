@@ -1,0 +1,13 @@
+<resources>
+    <string name="home_customize">Настроить главный экран</string>
+    <string name="home_reset">Сбросить настройки ярлыков</string>
+    <string name="home_pinned">Закреплённые</string>
+    <string name="home_actions">Быстрые действия</string>
+    <string name="home_hidden">Скрытые</string>
+    <string name="home_up">Переместить «%1$s» выше</string>
+    <string name="home_down">Переместить «%1$s» ниже</string>
+    <string name="home_pin">Закрепить «%1$s»</string>
+    <string name="home_unpin">Открепить «%1$s»</string>
+    <string name="home_hide">Скрыть «%1$s»</string>
+    <string name="home_show">Показать «%1$s»</string>
+</resources>

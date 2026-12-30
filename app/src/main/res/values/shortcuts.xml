@@ -1,0 +1,13 @@
+<resources>
+    <string name="home_customize">Customize home</string>
+    <string name="home_reset">Reset shortcuts</string>
+    <string name="home_pinned">Pinned</string>
+    <string name="home_actions">Quick actions</string>
+    <string name="home_hidden">Hidden</string>
+    <string name="home_up">Move %1$s up</string>
+    <string name="home_down">Move %1$s down</string>
+    <string name="home_pin">Pin %1$s</string>
+    <string name="home_unpin">Unpin %1$s</string>
+    <string name="home_hide">Hide %1$s</string>
+    <string name="home_show">Show %1$s</string>
+</resources>

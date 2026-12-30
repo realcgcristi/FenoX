@@ -23,6 +23,12 @@ enum class AppLanguage(val languageTag: String?) {
   Russian("ru"),
 }
 
+data class HomeLayout(
+  val order: List<String> = emptyList(),
+  val pins: List<String> = emptyList(),
+  val hidden: Set<String> = emptySet(),
+)
+
 class SettingsStore private constructor(context: Context) {
 
   private val prefs = context.applicationContext
@@ -91,7 +97,23 @@ class SettingsStore private constructor(context: Context) {
   /** Number of columns used by the Videos and Audio category grids (2–4). */
   val mediaGridColumns: StateFlow<Int> = _mediaGridColumns.asStateFlow()
 
-  private val _bookmarks = MutableStateFlow(readBookmarks())
+  private val _home = MutableStateFlow(HomeLayout(
+    order = readList("home_order"),
+    pins = readList("home_pins"),
+    hidden = prefs.getStringSet("home_hidden", null).orEmpty(),
+  ))
+  val home = _home.asStateFlow()
+
+  fun home(layout: HomeLayout) {
+    prefs.edit()
+      .putString("home_order", JSONArray(layout.order).toString())
+      .putString("home_pins", JSONArray(layout.pins).toString())
+      .putStringSet("home_hidden", layout.hidden)
+      .apply()
+    _home.value = layout
+  }
+
+  private val _bookmarks = MutableStateFlow(readList(KEY_BOOKMARKS))
   /** Folder paths bookmarked by the user, newest first. */
   val bookmarks: StateFlow<List<String>> = _bookmarks.asStateFlow()
 
@@ -125,7 +147,7 @@ class SettingsStore private constructor(context: Context) {
     val current = _bookmarks.value
     if (path in current) return false
     val updated = listOf(path) + current
-    prefs.edit().putString(KEY_BOOKMARKS, encodeBookmarks(updated)).apply()
+    prefs.edit().putString(KEY_BOOKMARKS, JSONArray(updated).toString()).apply()
     _bookmarks.value = updated
     return true
   }
@@ -134,7 +156,11 @@ class SettingsStore private constructor(context: Context) {
     val current = _bookmarks.value
     if (path !in current) return
     val updated = current - path
-    prefs.edit().putString(KEY_BOOKMARKS, encodeBookmarks(updated)).apply()
+    val layout = _home.value
+    if (path in layout.order || path in layout.pins || path in layout.hidden) {
+      home(layout.copy(order = layout.order - path, pins = layout.pins - path, hidden = layout.hidden - path))
+    }
+    prefs.edit().putString(KEY_BOOKMARKS, JSONArray(updated).toString()).apply()
     _bookmarks.value = updated
   }
 
@@ -156,8 +182,8 @@ class SettingsStore private constructor(context: Context) {
   private fun readGridColumns(): Int =
     prefs.getInt(KEY_GRID_COLUMNS, DEFAULT_GRID_COLUMNS).coerceIn(MIN_GRID_COLUMNS, MAX_GRID_COLUMNS)
 
-  private fun readBookmarks(): List<String> {
-    val raw = prefs.getString(KEY_BOOKMARKS, null) ?: return emptyList()
+  private fun readList(key: String): List<String> {
+    val raw = prefs.getString(key, null) ?: return emptyList()
     return runCatching {
       val array = JSONArray(raw)
       buildList {
@@ -167,12 +193,6 @@ class SettingsStore private constructor(context: Context) {
         }
       }
     }.getOrDefault(emptyList())
-  }
-
-  private fun encodeBookmarks(paths: List<String>): String {
-    val array = JSONArray()
-    paths.forEach { array.put(it) }
-    return array.toString()
   }
 
   companion object {
