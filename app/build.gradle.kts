@@ -38,7 +38,7 @@ android {
   packaging {
     resources {
       excludes += "/META-INF/{AL2.0,LGPL2.1}"
-      merges += "/META-INF/{LICENSE.txt,NOTICE.txt}"
+      merges += "/META-INF/{LICENSE.txt,NOTICE.txt,LICENSE.md}"
     }
   }
 }
@@ -59,6 +59,10 @@ dependencies {
   implementation("com.hierynomus:smbj:0.15.0")
   implementation("com.github.mwiede:jsch:2.28.10")
   implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+  implementation("org.bouncycastle:bcpkix-jdk18on:1.87")
+  implementation("com.tom-roush:pdfbox-android:2.0.27.0") {
+    exclude(group = "org.bouncycastle")
+  }
   implementation("androidx.window:window:1.5.1")
   coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
   implementation("commons-net:commons-net:3.13.0")
