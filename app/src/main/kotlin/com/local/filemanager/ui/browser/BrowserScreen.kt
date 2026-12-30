@@ -3,6 +3,7 @@ package com.local.filemanager.ui.browser
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Remove
@@ -26,6 +27,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -1485,7 +1487,7 @@ internal fun BrowserContent(
             state = list,
             columns = GridCells.Fixed(if (grid) columns else 1),
             modifier = Modifier.fillMaxSize().onSizeChanged { width = it.width }.source(backdrop)
-              .pinch(::resize).range(list, state, inset, onRange).then(if (glass) {
+              .pinch { step, _ -> resize(step) }.range(list, state, inset, onRange).then(if (glass) {
                 if (overlay) Modifier.ground() else Modifier
               } else if (dots || metro) Modifier else Modifier.background(FmCardBg)),
             verticalArrangement = Arrangement.spacedBy(when {
@@ -2397,7 +2399,7 @@ private fun BreadcrumbBar(
 }
 
 @Composable
-private fun Modifier.pinch(resize: (Int) -> Unit): Modifier {
+internal fun Modifier.pinch(resize: (Int, Offset) -> Unit): Modifier {
   val change by rememberUpdatedState(resize)
   return pointerInput(Unit) {
     awaitEachGesture {
@@ -2410,7 +2412,7 @@ private fun Modifier.pinch(resize: (Int) -> Unit): Modifier {
           pinching = true
           zoom *= event.calculateZoom()
           if (zoom < 0.79f || zoom > 1.26f) {
-            change(if (zoom < 1f) 1 else -1)
+            change(if (zoom < 1f) 1 else -1, event.calculateCentroid())
             zoom = 1f
           }
         }

@@ -57,6 +57,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -67,12 +68,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.pluralStringResource
@@ -106,6 +110,7 @@ import com.local.filemanager.data.formatDuration
 import com.local.filemanager.playback.AudioTrack
 import com.local.filemanager.playback.toAudioTrack
 import com.local.filemanager.ui.browser.SortOption
+import com.local.filemanager.ui.browser.pinch
 import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.home.underlay
 import com.local.filemanager.ui.icons.BackArrowGlyph
@@ -136,6 +141,7 @@ import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.rememberGlass
 import kotlinx.coroutines.launch
 import java.util.Locale
+import kotlin.math.roundToInt
 
 @Composable
 fun MediaScreen(
@@ -283,13 +289,26 @@ internal fun MediaContent(
   BackHandler(enabled = searchActive) { closeSearch() }
   val gallery = LocalDots.current && state.kind != MediaKind.Audio
   val albums = gallery && !inBucket
-  val supportsGridSetting = !albums && state.kind != MediaKind.Image
-  val columns = when {
-    albums -> 2
-    supportsGridSetting -> gridColumns.coerceIn(SettingsStore.MIN_GRID_COLUMNS, SettingsStore.MAX_GRID_COLUMNS)
-    else -> SettingsStore.DEFAULT_GRID_COLUMNS
+  val grid = if (inBucket) files else folders
+  val fixed = !albums && state.kind != MediaKind.Image
+  val settings = SettingsStore.get(LocalContext.current)
+  val key = "media:${state.kind}:${state.selectedBucket?.id.orEmpty()}"
+  var preferred by remember(key) { mutableIntStateOf(settings.columns(key)) }
+  var width by remember { mutableIntStateOf(0) }
+  val density = LocalDensity.current
+  val limit = if (fixed) SettingsStore.MAX_GRID_COLUMNS else with(density) {
+    (width.toDp() / 64.dp).toInt().coerceIn(2, 10)
+  }
+  val columns = if (fixed) gridColumns.coerceIn(SettingsStore.MIN_GRID_COLUMNS, limit) else preferred.coerceAtMost(limit)
+  fun resize(count: Int) {
+    if (fixed) onGridColumnsChange(count)
+    else {
+      preferred = count
+      settings.columns(key, count)
+    }
   }
   val thumbnailSizePx = when (columns) {
+    0 -> if (albums) 480 else 320
     2 -> 480
     3 -> 320
     else -> 240
@@ -303,7 +322,26 @@ internal fun MediaContent(
   val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
   val backdrop = rememberGlass().takeIf { state.hasAccess && !empty }
   val behavior = if (albums && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
-  val gap = if (albums) 4.dp else 1.dp
+  val gap = if (albums) 4.dp else if (gallery) 1.dp else 8.dp
+  val inset = if (gallery && inBucket) 0.dp else 12.dp
+  val pinch = if (state.kind == MediaKind.Audio) Modifier else Modifier.pinch { step, center ->
+    val info = grid.layoutInfo
+    val next = (info.maxSpan + step).coerceIn(2, limit)
+    if (next == info.maxSpan) return@pinch
+    val side = with(density) { inset.roundToPx() }
+    val space = with(density) { gap.roundToPx() }
+    val point = center - Offset(side.toFloat(), info.beforeContentPadding.toFloat())
+    val item = info.visibleItemsInfo.minByOrNull {
+      val middle = Offset(it.offset.x + it.size.width / 2f, it.offset.y + it.size.height / 2f)
+      (point - middle).getDistanceSquared()
+    } ?: return@pinch
+    val newWidth = (width - 2 * side - space * (next - 1)) / next
+    val ratio = if (state.kind == MediaKind.Video && !gallery) 1.4f else 1f
+    val fraction = ((point.y - item.offset.y) * ratio / item.size.width).coerceIn(0f, 1f)
+    val shift = (newWidth - item.size.width) * fraction / ratio
+    resize(next)
+    grid.requestScrollToItem(item.index, shift.roundToInt() - item.offset.y)
+  }
   Scaffold(
     modifier = if (behavior == null) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     containerColor = FmMediaBg,
@@ -390,15 +428,15 @@ internal fun MediaContent(
                   expanded = moreExpanded, onDismissRequest = { moreExpanded = false },
                   modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(),
                 ) {
-                  if (supportsGridSetting) {
+                  if (fixed || !empty) {
                     Text(
                       text = stringResource(R.string.media_grid_section),
                       style = MaterialTheme.typography.labelLarge,
                       color = FmMediaSubLabel,
                       modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     )
-                    for (option in SettingsStore.MIN_GRID_COLUMNS..SettingsStore.MAX_GRID_COLUMNS) {
-                      val selected = option == columns
+                    for (option in SettingsStore.MIN_GRID_COLUMNS..limit) {
+                      val selected = option == (if (columns > 0) columns else grid.layoutInfo.maxSpan)
                       DropdownMenuItem(
                         text = {
                           Text(
@@ -409,11 +447,18 @@ internal fun MediaContent(
                         modifier = Modifier.semantics { this.selected = selected },
                         trailingIcon = { if (selected) CheckGlyph() },
                         onClick = {
-                          onGridColumnsChange(option)
+                          resize(option)
                           moreExpanded = false
                         },
                       )
                     }
+                    if (!fixed && preferred != 0) DropdownMenuItem(
+                      text = { Text(stringResource(R.string.reset_layout)) },
+                      onClick = {
+                        resize(0)
+                        moreExpanded = false
+                      },
+                    )
                     HorizontalDivider(
                       color = FmMediaDivider,
                       modifier = Modifier.padding(vertical = 4.dp),
@@ -456,16 +501,16 @@ internal fun MediaContent(
         empty -> CenteredMessage(stringResource(if (inBucket) R.string.media_empty_bucket else emptyRes(state.kind)))
         else -> LazyVerticalGrid(
           columns = when {
+            columns > 0 -> GridCells.Fixed(columns)
             albums -> GridCells.Adaptive(144.dp)
-            supportsGridSetting -> GridCells.Fixed(columns)
             gallery -> GridCells.Adaptive(104.dp)
             else -> GridCells.Adaptive(96.dp)
           },
-          state = if (inBucket) files else folders,
-          modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
+          state = grid,
+          modifier = Modifier.widthIn(max = 760.dp).fillMaxSize().onSizeChanged { width = it.width }.then(pinch),
           contentPadding = if (gallery && inBucket) PaddingValues(bottom = 8.dp)
-          else PaddingValues(start = 12.dp, top = overlap + 8.dp, end = 12.dp, bottom = 8.dp),
-          horizontalArrangement = Arrangement.spacedBy(if (gallery) gap else 8.dp),
+          else PaddingValues(start = inset, top = overlap + 8.dp, end = inset, bottom = 8.dp),
+          horizontalArrangement = Arrangement.spacedBy(gap),
           verticalArrangement = Arrangement.spacedBy(if (gallery) gap else 12.dp),
         ) {
           if (inBucket) {
