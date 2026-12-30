@@ -1,5 +1,6 @@
 import re
 import subprocess
+import sys
 import time
 import wave
 from pathlib import Path
@@ -95,13 +96,36 @@ adb("shell", "am", "force-stop", package)
 adb("shell", "am", "start", "-W", "-n", package + "/com.local.filemanager.MainActivity")
 find("Main storage")
 screen("home")
+if len(sys.argv) > 1:
+    tap("Settings")
+    tap("Liquid Glass")
+    find("Reduce transparency")
+    time.sleep(2)
+    if b"versionName=1.3" not in adb("shell", "dumpsys", "package", package):
+        raise RuntimeError("Missing previous version")
+    if b"Success" not in adb("install", "-r", sys.argv[1]):
+        raise RuntimeError("Could not upgrade")
+    if b"versionName=1.4" not in adb("shell", "dumpsys", "package", package):
+        raise RuntimeError("Unexpected upgrade version")
+    adb("shell", "am", "start", "-W", "-n", package + "/com.local.filemanager.MainActivity")
+    find("Main storage")
+    tap("Settings")
+    find("Reduce transparency")
+    find("Compact mode")
+    screen("upgraded")
+    tap("Material 3")
+    back()
 tap("Settings")
 find("Appearance")
 screen("settings")
+adb("shell", "input", "swipe", "370", "1320", "370", "380", "500")
+time.sleep(1)
 tap("Check for updates")
 find("View releases")
 screen("updates")
 back()
+adb("shell", "input", "swipe", "375", "460", "375", "1400", "450")
+time.sleep(1)
 tap("Liquid Glass")
 find("Reduce transparency")
 tap("Reduce transparency")

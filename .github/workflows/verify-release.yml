@@ -1,0 +1,85 @@
+name: verify signed release
+on:
+  workflow_dispatch:
+    inputs:
+      asset:
+        description: GitHub release asset ID
+        required: true
+      sha256:
+        description: Signed APK SHA-256
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: read the draft asset
+        uses: actions/github-script@v8
+        env:
+          ASSET: ${{ inputs.asset }}
+        with:
+          script: |
+            const response = await github.rest.repos.getReleaseAsset({
+              ...context.repo,
+              asset_id: Number(process.env.ASSET),
+              headers: { accept: "application/octet-stream" }
+            })
+            require("node:fs").writeFileSync("candidate.apk", Buffer.from(response.data))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate
+          path: candidate.apk
+          retention-days: 1
+
+  upgrade:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate
+      - name: verify both apks
+        env:
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          echo "$EXPECTED  candidate.apk" | sha256sum -c
+          curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.3/FenoX-1.3.apk" -o previous.apk
+          echo "e5652570b703b2ddfed9cb35cb583e95b9a922c7f5d5ff54e7c8ab7ca575678d  previous.apk" | sha256sum -c
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$tools/apksigner" verify --verbose --print-certs candidate.apk
+          "$tools/zipalign" -c -P 16 4 candidate.apk
+          "$tools/aapt" dump badging candidate.apk | grep '^package:'
+      - name: enable kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: default
+          profile: pixel_6
+          ram-size: 2048M
+          emulator-options: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
+          emulator-boot-timeout: 300
+          script: |
+            adb install previous.apk
+            python3 .github/screens.py candidate.apk
+      - if: failure()
+        run: tail -80 /tmp/fenox-logcat.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review
+          path: '*.png'
