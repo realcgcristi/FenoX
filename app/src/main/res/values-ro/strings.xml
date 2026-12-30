@@ -200,7 +200,7 @@
     <string name="settings_about">Despre</string>
     <string name="settings_version">Versiunea %1$s</string>
     <string name="settings_made_by">Creat de @realcgcristi</string>
-    <string name="settings_privacy">Rețeaua este folosită pentru stocarea la distanță și verificarea manuală a actualizărilor. Fără analiză de utilizare.</string>
+    <string name="settings_privacy">FenoX folosește rețeaua pentru stocarea la distanță, verificarea manuală a actualizărilor și Better Lyrics dacă activezi opțiunea. Fără analiză de utilizare.</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">Video</string>
