@@ -700,13 +700,14 @@ internal fun BrowserContent(
   var sizes by rememberSaveable { mutableStateOf(false) }
   val list = rememberLazyGridState()
   val store = SettingsStore.get(LocalContext.current)
+  val compact by store.compact.collectAsStateWithLifecycle()
   var preferred by remember(state.path) { mutableIntStateOf(store.columns(state.path)) }
   var width by remember { mutableIntStateOf(0) }
   val density = LocalDensity.current
   val available = with(density) { width.toDp().value - 24f }
   val scale = density.fontScale.coerceAtLeast(1f)
   val limit = (available / (74f * scale)).toInt().coerceIn(2, 10)
-  val default = (available / (104f * scale)).toInt().coerceIn(2, limit)
+  val default = (available / ((if (compact) 88f else 104f) * scale)).toInt().coerceIn(2, limit)
   val columns = if (preferred == 0) default else preferred.coerceIn(2, limit)
   fun resize(delta: Int) {
     if (!grid) {
@@ -1170,7 +1171,7 @@ internal fun BrowserContent(
               .pinch(::resize).range(list, state, grid || glass, onRange).then(if (glass) {
                 if (overlay) Modifier.ground() else Modifier
               } else Modifier.background(FmCardBg)),
-            verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 0.dp),
+            verticalArrangement = Arrangement.spacedBy(if (glass) (if (compact) 3.dp else 6.dp) else 0.dp),
             horizontalArrangement = Arrangement.spacedBy(if (glass && grid) 8.dp else 0.dp),
             contentPadding = PaddingValues(
               start = if (grid || glass) 12.dp else 0.dp,
@@ -1196,6 +1197,7 @@ internal fun BrowserContent(
                 included = ancestor?.let { stringResource(R.string.included_in, File(it).name) },
                 entry = entry,
                 grid = grid,
+                compact = compact,
                 parent = if (deep) {
                   val relative = entry.path.removePrefix(state.path + "/").substringBeforeLast('/', "")
                   relative.ifEmpty { if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName }
@@ -1846,6 +1848,7 @@ private val statistics = Dispatchers.IO.limitedParallelism(2)
 private fun FileRow(
   entry: FileEntry,
   grid: Boolean,
+  compact: Boolean,
   parent: String?,
   included: String?,
   enabled: Boolean,
@@ -1904,9 +1907,9 @@ private fun FileRow(
       scaleY = scale
     }
     if (entry.isDirectory) {
-      FolderThumbnail(folder, icon.size(if (grid) 80.dp else if (glass) 44.dp else 40.dp), badgeFor(entry.name))
+      FolderThumbnail(folder, icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass) 44.dp else 40.dp), badgeFor(entry.name))
     } else {
-      Thumbnail(entry, if (grid) icon.fillMaxSize() else icon.size(44.dp))
+      Thumbnail(entry, if (grid) icon.fillMaxSize() else icon.size(if (compact) 34.dp else 44.dp))
     }
   }
 
@@ -1927,7 +1930,7 @@ private fun FileRow(
     Column(modifier, horizontalAlignment = if (grid) Alignment.CenterHorizontally else Alignment.Start) {
       Text(
         entry.name,
-        style = if (grid) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleMedium,
+        style = if (grid) MaterialTheme.typography.labelLarge else if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
         color = FmTextPrimary,
         maxLines = 1,
         overflow = TextOverflow.MiddleEllipsis,
@@ -1956,7 +1959,7 @@ private fun FileRow(
   } else {
     Column {
       Row(
-        target.padding(horizontal = if (glass) 12.dp else 16.dp, vertical = if (glass) 9.dp else 12.dp),
+        target.padding(horizontal = if (glass) 12.dp else 16.dp, vertical = if (compact) 6.dp else if (glass) 9.dp else 12.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
         visual()
@@ -1969,7 +1972,7 @@ private fun FileRow(
           Text(formatDate(entry.lastModified), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
         }
       }
-      if (!glass) HorizontalDivider(Modifier.padding(start = 68.dp), color = FmDivider)
+      if (!glass) HorizontalDivider(Modifier.padding(start = if (compact) 62.dp else 68.dp), color = FmDivider)
     }
   }
 }
