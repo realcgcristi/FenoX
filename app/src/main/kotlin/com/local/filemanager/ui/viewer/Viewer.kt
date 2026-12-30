@@ -7,6 +7,8 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -187,6 +190,8 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
 
   val reader = document
   val page = reader?.page ?: 0
+  val slider = remember(reader) { MutableInteractionSource() }
+  var scrub by remember(reader, page) { mutableIntStateOf(page) }
   var searching by rememberSaveable(path) { mutableStateOf(false) }
   var tool by remember(path) { mutableStateOf<Boolean?>(null) }
   tool?.let { searchable -> PdfProcess(file, searchable, { tool = null }) { open(it.path) } }
@@ -297,6 +302,7 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
     bottomBar = {
       if (reader != null && !searching) Pages(
         page, reader.count, Modifier.glass(backdrop, RoundedCornerShape(32.dp)), reader = reader,
+        slider = slider, onScrub = { scrub = it },
       ) { reader.jump(it) }
     },
   ) { padding ->
@@ -318,6 +324,19 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
         reader != null -> Continuous(reader)
         image == null -> CircularProgressIndicator()
         else -> Picture(image, file.name, zoom)
+      }
+      if (reader != null && !searching && slider.collectIsDraggedAsState().value) {
+        Surface(
+          modifier = Modifier.align(Alignment.BottomCenter).padding(8.dp),
+          shape = MaterialTheme.shapes.medium, shadowElevation = 6.dp,
+          color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
+          Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            PagePreview(reader, scrub, Modifier.size(108.dp, 136.dp))
+            Text(stringResource(R.string.viewer_page, scrub + 1, reader.count),
+              Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelLarge)
+          }
+        }
       }
     }
   }
@@ -379,7 +398,9 @@ internal fun Picture(image: ImageBitmap, name: String, zoom: Zoom, paging: Boole
 
 @Composable
 internal fun Pages(
-  page: Int, count: Int, modifier: Modifier, compact: Boolean = false, reader: Reader? = null, onPage: (Int) -> Unit,
+  page: Int, count: Int, modifier: Modifier, compact: Boolean = false, reader: Reader? = null,
+  slider: MutableInteractionSource = remember { MutableInteractionSource() },
+  onScrub: (Int) -> Unit = {}, onPage: (Int) -> Unit,
 ) {
   var preview by remember(page) { mutableIntStateOf(page) }
   val label = stringResource(R.string.viewer_page, preview + 1, count)
@@ -398,7 +419,11 @@ internal fun Pages(
           Slider(
             value = preview.toFloat(),
             valueRange = 0f..(count - 1).toFloat(),
-            onValueChange = { preview = it.roundToInt() },
+            interactionSource = slider,
+            onValueChange = {
+              preview = it.roundToInt()
+              onScrub(preview)
+            },
             onValueChangeFinished = { onPage(preview) },
             modifier = Modifier.weight(1f).semantics { contentDescription = label },
           )
