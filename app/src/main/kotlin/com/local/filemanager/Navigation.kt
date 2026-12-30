@@ -425,7 +425,7 @@ private fun Destinations(settingsStore: SettingsStore) {
       TransferFeedback(transfers.isNotEmpty(), Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
     }
 
-    if (showClipboard) Clipboard(clipboard)
+    if (showClipboard) CompositionLocalProvider(LocalTabs provides tabs) { Clipboard(clipboard) }
     if (transfers.isNotEmpty()) {
       TransferBar(transfers, if (showMiniPlayer) Modifier else Modifier.navigationBarsPadding())
     }

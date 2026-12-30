@@ -78,6 +78,7 @@ internal fun Clipboard(
 ) {
   if (!clipboard.isActive) return
   var expanded by remember { mutableStateOf(false) }
+  var picking by remember(clipboard) { mutableStateOf(false) }
   val queue by TransferService.queue.collectAsStateWithLifecycle()
   val busy = queue.any { it.clipboard === clipboard }
   val blocked = folder?.let(clipboard::blocked)
@@ -134,6 +135,7 @@ internal fun Clipboard(
       }
     }
   }
+  if (picking) TransferTo(folder ?: root.path, clipboard, { picking = false })
   if (expanded) BrowserSheet("$title · $count$size", { expanded = false }) {
     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 340.dp)) {
       items(clipboard.paths, key = { it }) { path ->
@@ -152,6 +154,9 @@ internal fun Clipboard(
       }
     }
     if (!cut) VerifyCopies()
+    TextButton(onClick = { expanded = false; picking = true }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+      Text(stringResource(if (cut) R.string.transfer_move_to else R.string.transfer_copy_to))
+    }
     if (folder != null) ActionButton({ expanded = false; paste() }, Modifier.fillMaxWidth(), enabled = writable && blocked == null) {
       Text(action)
     }

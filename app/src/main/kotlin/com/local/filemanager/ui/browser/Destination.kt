@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.browser
 
 import android.os.Environment
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -10,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Folder
@@ -26,11 +28,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
+import com.local.filemanager.data.ClipboardMode
+import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Trash
+import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.popup
@@ -49,9 +55,43 @@ internal fun folderLabel(folder: File): String {
   return stringResource(R.string.internal_storage) + folder.path.removePrefix(root.path)
 }
 
+@Composable
+internal fun TransferTo(initial: String, selection: FileClipboardState, dismiss: () -> Unit, done: () -> Unit = {}) {
+  val context = LocalContext.current
+  Destination(initial, dismiss, selection) { path ->
+    if (TransferService.enqueue(context, selection, File(path))) {
+      dismiss()
+      done()
+    } else Toast.makeText(context, R.string.clipboard_busy, Toast.LENGTH_SHORT).show()
+  }
+}
+
+@Composable
+private fun Places(label: Int, places: List<File>, choose: (String) -> Unit) {
+  if (places.isEmpty()) return
+  var expanded by remember { mutableStateOf(false) }
+  Box {
+    AssistChip(onClick = { expanded = true }, label = { Text(stringResource(label)) },
+      trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) })
+    ActionMenu(expanded, onDismissRequest = { expanded = false }) {
+      places.forEach { place ->
+        DropdownMenuItem(
+          text = { Text(folderLabel(place), maxLines = 3, overflow = TextOverflow.MiddleEllipsis) },
+          onClick = { expanded = false; choose(place.path) },
+        )
+      }
+    }
+  }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun Destination(initial: String, onDismiss: () -> Unit, onSelect: (String) -> Unit) {
+internal fun Destination(
+  initial: String,
+  onDismiss: () -> Unit,
+  transfer: FileClipboardState? = null,
+  onSelect: (String) -> Unit,
+) {
   val context = LocalContext.current
   val repo = remember { FileRepository(context) }
   val settings = remember { SettingsStore.get(context) }
@@ -61,6 +101,20 @@ internal fun Destination(initial: String, onDismiss: () -> Unit, onSelect: (Stri
   val scope = rememberCoroutineScope()
   val bookmarks by settings.bookmarks.collectAsState()
   val hidden by settings.hidden.collectAsState()
+  val blocked = remember(transfer, path) { transfer?.blocked(path) }
+  val tabs = LocalTabs.current?.entries.orEmpty().map { it.path ?: root.path }
+  val shortcuts by produceState<Map<Int, List<File>>>(emptyMap(), transfer, tabs, bookmarks, hidden) {
+    if (transfer == null) return@produceState
+    val groups = mapOf(R.string.tabs to tabs, R.string.bookmarks to bookmarks, R.string.destination_recent to settings.opened)
+    value = withContext(Dispatchers.IO) {
+      groups.mapValues { (_, paths) ->
+        paths.distinct().map(::File).filter { file ->
+          (hidden || !file.path.contains("/.")) && transfer.blocked(file.path) == null &&
+            runCatching { file.available(root) }.getOrDefault(false)
+        }
+      }
+    }
+  }
   var create by rememberSaveable { mutableStateOf(false) }
   var name by rememberSaveable { mutableStateOf("") }
   var error by remember { mutableStateOf(false) }
@@ -88,7 +142,15 @@ internal fun Destination(initial: String, onDismiss: () -> Unit, onSelect: (Stri
       Scaffold(
         topBar = {
           TopAppBar(
-            title = { Text(stringResource(R.string.choose_destination)) },
+            title = {
+              Column {
+                Text(stringResource(R.string.choose_destination), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (transfer != null) Text(
+                  transfer.paths.singleOrNull()?.let { File(it).name } ?: stringResource(R.string.selected_count, transfer.count),
+                  style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+                )
+              }
+            },
             navigationIcon = {
               IconButton(onClick = onDismiss, modifier = Modifier.crystal()) {
                 Icon(Icons.Rounded.Close, stringResource(R.string.rename_cancel))
@@ -103,16 +165,26 @@ internal fun Destination(initial: String, onDismiss: () -> Unit, onSelect: (Stri
           )
         },
         bottomBar = {
-          ActionButton(
-            onClick = { onSelect(path) }, enabled = writable,
-            modifier = Modifier.navigationBarsPadding().padding(16.dp).fillMaxWidth().heightIn(min = 52.dp),
-          ) { Text(stringResource(R.string.use_folder)) }
+          val action = when (transfer?.mode) {
+            ClipboardMode.Cut -> R.string.move_here
+            ClipboardMode.Copy -> R.string.copy_here
+            null -> R.string.use_folder
+          }
+          Column(Modifier.navigationBarsPadding().padding(16.dp)) {
+            if (transfer != null && blocked != null) Detail(stringResource(blocked, transfer.count))
+            ActionButton(
+              onClick = { onSelect(path) }, enabled = writable && blocked == null,
+              modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            ) { Text(stringResource(action)) }
+          }
         },
       ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp)) {
           Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            shortcuts.forEach { (label, places) -> Places(label, places) { path = it } }
             val downloads = File(root, Environment.DIRECTORY_DOWNLOADS)
-            (listOf(root.path, downloads.path) + bookmarks).distinct().forEach { place ->
+            val favorites = if (transfer == null) bookmarks else emptyList()
+            (listOf(root.path, downloads.path) + favorites).distinct().forEach { place ->
               val label = when (place) {
                 root.path -> stringResource(R.string.internal_storage)
                 downloads.path -> stringResource(R.string.cat_downloads)

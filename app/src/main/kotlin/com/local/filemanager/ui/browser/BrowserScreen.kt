@@ -1821,6 +1821,8 @@ private fun SelectionActionBar(
 ) {
   val single = selectedEntries.singleOrNull()
   var expanded by remember { mutableStateOf(false) }
+  var transfer by remember { mutableStateOf<FileClipboardState?>(null) }
+  transfer?.let { TransferTo(folder, it, { transfer = null }, clear) }
   val canShare = selectedEntries.none { it.isDirectory }
   val chosen = picks()
   val images = if (Pick.Images in chosen) imageAction(selectedEntries, clear) else null
@@ -1877,6 +1879,14 @@ private fun SelectionActionBar(
             onClick = { run(onQuickShare) },
           )
           Collect(selectedEntries) { run(clear) }
+          SheetAction(
+            text = { Text(stringResource(R.string.transfer_copy_to)) },
+            leadingIcon = { CopyGlyph() },
+            onClick = { run { transfer = FileClipboardState(ClipboardMode.Copy, selectedEntries.map { it.path }) } },
+          )
+          Option(R.string.transfer_move_to, Icons.Rounded.DriveFileMove) {
+            run { transfer = FileClipboardState(ClipboardMode.Cut, selectedEntries.map { it.path }) }
+          }
           ImageOption(selectedEntries) { run(clear) }
           if (selectedEntries.any { it.reviewable() }) SheetAction(
             text = { Text(stringResource(R.string.storage_review)) },
