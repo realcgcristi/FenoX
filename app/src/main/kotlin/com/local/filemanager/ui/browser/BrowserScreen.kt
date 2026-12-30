@@ -829,6 +829,39 @@ internal fun BrowserContent(
   val writable = !state.busy && !state.searching && !state.loading && state.hasAccess && state.error == null
   val selectedEntries = if (selectionMode) state.selectedEntries else emptyList()
 
+  Shortcuts { command ->
+    if (preview != null || state.busy || state.renameDialog != null || state.deleteDialog != null ||
+      sortExpanded || moreExpanded || history || (searchActive && command != Command.Escape)) return@Shortcuts false
+    when (command) {
+      Command.Search -> if (!selectionMode) searchActive = true
+      Command.Select -> if (!state.searching) onSelectAll()
+      Command.Copy -> if (selectionMode) onCopySelected()
+      Command.Cut -> if (selectionMode) onCutSelected()
+      Command.Paste -> if (writable && !selectionMode && clipboard.isActive && clipboard.blocked(state.path) == null) onPasteHere()
+      Command.Folder -> if (writable && !selectionMode) onCreate(true)
+      Command.Rename -> if (selectionMode) selectedEntries.singleOrNull()?.let(onStartRename) ?: onBatch()
+      Command.Trash -> if (selectionMode) onStartDelete()
+      Command.Refresh -> onRefresh()
+      Command.Up -> File(state.path).parent?.takeUnless { state.isRoot }?.let(onOpenPath)
+      Command.Back -> (previous ?: onBack)()
+      Command.Forward -> next?.invoke()
+      Command.Tab -> tabs?.new()
+      Command.Close -> tabs?.close()
+      Command.Next -> tabs?.step(1)
+      Command.Previous -> tabs?.step(-1)
+      Command.Settings -> onOpenSettings()
+      Command.Escape -> when {
+        selectionMode -> onClearSelection()
+        searchActive -> {
+          onClearSearch()
+          searchActive = false
+        }
+        else -> onBack()
+      }
+    }
+    true
+  }
+
   BackHandler(enabled = selectionMode) { onClearSelection() }
   BackHandler(enabled = !selectionMode && searchActive) {
     onClearSearch()
