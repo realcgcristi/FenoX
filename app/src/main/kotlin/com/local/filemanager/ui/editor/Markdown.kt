@@ -2,6 +2,7 @@ package com.local.filemanager.ui.editor
 
 import android.text.Layout
 import android.text.Spanned
+import android.view.ViewOutlineProvider
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.compose.foundation.background
@@ -19,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -80,9 +82,11 @@ internal fun Markdown(input: Draft, modifier: Modifier) {
       failed -> Text(stringResource(R.string.viewer_failed))
       page == null -> CircularProgressIndicator()
       else -> AndroidView(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().clipToBounds(),
         factory = { ctx ->
           ScrollView(ctx).apply {
+            outlineProvider = ViewOutlineProvider.BOUNDS
+            clipToOutline = true
             addView(TextView(ctx).apply {
               textSize = 16f
               setLineSpacing(0f, 1.18f)

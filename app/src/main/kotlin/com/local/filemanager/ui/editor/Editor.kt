@@ -7,10 +7,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -50,6 +53,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -61,6 +65,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -72,7 +77,9 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
@@ -391,6 +398,29 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
   }
 
   val glass = LocalGlass.current
+  val window = LocalWindowInfo.current.containerSize
+  val density = LocalDensity.current
+  val keyboard = WindowInsets.ime
+  val threshold = window.height - with(density) { 320.dp.roundToPx() }
+  val short by remember(keyboard, density, threshold) { derivedStateOf { keyboard.getBottom(density) > threshold } }
+  val wide = window.width >= with(density) { 540.dp.roundToPx() }
+  val compact = wide && short
+
+  @Composable
+  fun Controls() {
+    IconButton(onClick = { field?.replay(false) }, enabled = input.canUndo && !session.busy) {
+      Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.editor_undo))
+    }
+    IconButton(onClick = { field?.replay(true) }, enabled = input.canRedo && !session.busy) {
+      Icon(Icons.AutoMirrored.Rounded.Redo, stringResource(R.string.editor_redo))
+    }
+    if (onSaved == null) {
+      IconButton(onClick = ::open, enabled = !dirty && !session.busy) {
+        Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.action_open_with))
+      }
+    }
+  }
+
   Scaffold(
     modifier = Modifier.imePadding().ground().onPreviewKeyEvent { event ->
       if (event.type != KeyEventType.KeyDown || !event.isCtrlPressed || document == null || session.busy) {
@@ -415,7 +445,11 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
         title = { Text(file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
         subtitle = {
           if (document != null) {
-            val label = if (dirty) stringResource(R.string.editor_unsaved) else display(language) + " · " + document.format
+            val label = when {
+              compact -> stringResource(R.string.editor_position, input.row + 1, input.count, input.column + 1)
+              dirty -> stringResource(R.string.editor_unsaved)
+              else -> display(language) + " · " + document.format
+            }
             Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
           }
         },
@@ -426,6 +460,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
         },
         actions = {
           if (document != null) {
+            if (compact && !searching) Controls()
             if (canPreview) {
               IconToggleButton(
                 checked = preview,
@@ -505,7 +540,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
       )
     },
     bottomBar = {
-      if (document != null && !searching) {
+      if (document != null && !searching && !compact) {
         Row(
           Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 6.dp),
           verticalAlignment = Alignment.CenterVertically,
@@ -515,6 +550,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
             Modifier.weight(1f).padding(end = 8.dp),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
+            maxLines = 2, overflow = TextOverflow.Ellipsis,
           )
           HorizontalFloatingToolbar(
             expanded = true,
@@ -523,23 +559,13 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
               toolbarContainerColor = Color.Transparent, toolbarContentColor = MaterialTheme.colorScheme.onSurface,
             ) else FloatingToolbarDefaults.standardFloatingToolbarColors(),
           ) {
-            IconButton(onClick = { field?.replay(false) }, enabled = input.canUndo && !session.busy) {
-              Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.editor_undo))
-            }
-            IconButton(onClick = { field?.replay(true) }, enabled = input.canRedo && !session.busy) {
-              Icon(Icons.AutoMirrored.Rounded.Redo, stringResource(R.string.editor_redo))
-            }
-            if (onSaved == null) {
-              IconButton(onClick = ::open, enabled = !dirty && !session.busy) {
-                Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.action_open_with))
-              }
-            }
+            Controls()
           }
         }
       }
     },
   ) { padding ->
-    Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().padding(padding).clipToBounds(), contentAlignment = Alignment.Center) {
       when {
         document != null -> Column(
           Modifier.fillMaxSize().then(if (glass) Modifier.padding(vertical = 8.dp, horizontal = 6.dp)
@@ -547,7 +573,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
             .padding(vertical = 8.dp) else Modifier),
         ) {
           if (session.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-          val match = if (searching && !session.busy) Find(input, field) else null
+          val match = if (searching && !session.busy) Find(input, field, wide) else null
           if (!searching && input.pages > 1) {
             Row(
               Modifier.fillMaxWidth(),
@@ -567,8 +593,8 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
             }
           }
           BoxWithConstraints(Modifier.fillMaxSize()) {
-            val wide = maxWidth >= 540.dp
-            val split = Modifier.fillMaxWidth(if (wide) 0.5f else 1f).fillMaxHeight(if (wide) 1f else 0.5f)
+            val sideBySide = maxWidth >= 540.dp || maxWidth >= 400.dp && maxHeight < 200.dp
+            val split = Modifier.fillMaxWidth(if (sideBySide) 0.5f else 1f).fillMaxHeight(if (sideBySide) 1f else 0.5f)
             Box(if (preview) split else Modifier.fillMaxSize()) {
               Source(input, language, match, session.busy, colorful, wrap) { field = it }
             }
@@ -688,7 +714,7 @@ private fun display(language: SyntaxLanguage?): String = when (language) {
 }
 
 @Composable
-private fun Find(input: Draft, field: CodeField?): TextRange? {
+private fun Find(input: Draft, field: CodeField?, wide: Boolean): TextRange? {
   val context = LocalContext.current
   var query by remember { mutableStateOf("") }
   var replacement by remember { mutableStateOf("") }
@@ -737,8 +763,8 @@ private fun Find(input: Draft, field: CodeField?): TextRange? {
     }
   }
 
-  Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+  FlowRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), maxItemsInEachRow = if (wide) 2 else 1) {
+    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
       OutlinedTextField(
         value = query,
         onValueChange = { query = it },
@@ -758,7 +784,7 @@ private fun Find(input: Draft, field: CodeField?): TextRange? {
         Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.editor_next))
       }
     }
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
       OutlinedTextField(
         value = replacement,
         onValueChange = { replacement = it },
@@ -818,7 +844,7 @@ private fun Source(
   key(input) {
     AndroidView(
       factory = { context -> CodeField(context, input, preview = attach == null).also { attach?.invoke(it) } },
-      modifier = Modifier.fillMaxSize().padding(top = 8.dp, bottom = 8.dp, end = 12.dp),
+      modifier = Modifier.fillMaxSize().padding(top = 8.dp, bottom = 8.dp, end = 12.dp).clipToBounds(),
       update = { it.configure(language, colors, colorful, wrap, match, busy) },
       onRelease = {
         it.release()

@@ -405,6 +405,7 @@ internal class CodeField(context: Context, private val draft: Draft, private val
 
   override fun onSizeChanged(w: Int, h: Int, oldW: Int, oldH: Int) {
     super.onSizeChanged(w, h, oldW, oldH)
+    if (ready && isFocused && h < oldH && selectionEnd >= 0) reveal(selectionEnd)
     if (ready) post { refresh() }
   }
 
