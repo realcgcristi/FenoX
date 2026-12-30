@@ -237,14 +237,22 @@ fun BrowserScreen(
       snackbarHostState.currentSnackbarData?.dismiss()
       launch {
         val undo = (event as? BrowserEvent.Trashed)?.items?.takeIf { it.isNotEmpty() }
+        val retry = (event as? BrowserEvent.Extracted)?.takeIf { it.folder == null }
         val result = snackbarHostState.showSnackbar(
           message = browserEventMessage(context, event),
-          actionLabel = undo?.let { resources.getString(R.string.editor_undo) },
-          duration = if (undo != null) {
+          actionLabel = when {
+            retry != null -> resources.getString(R.string.folder_retry)
+            undo != null -> resources.getString(R.string.editor_undo)
+            else -> null
+          },
+          duration = if (undo != null || retry != null) {
             SnackbarDuration.Long
           } else SnackbarDuration.Short,
         )
-        if (undo != null && result == SnackbarResult.ActionPerformed) viewModel.undo(undo)
+        if (result == SnackbarResult.ActionPerformed) {
+          if (undo != null) viewModel.undo(undo)
+          if (retry != null && state.selectedPaths.singleOrNull() == retry.source) viewModel.extract()
+        }
       }
     }
   }
