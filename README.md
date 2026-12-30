@@ -24,7 +24,7 @@ grab the apk from [releases](https://github.com/realcgcristi/FenoX/releases) and
 
 android 7 or newer. allow file access if you want to browse local storage. you can connect a folder through the android file picker without giving the app access to everything
 
-material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. both styles have a true black amoled option
+material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. want the dots? pick nothing os. all three styles have a true black amoled option
 
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
 
@@ -42,8 +42,18 @@ FenoX follows your phone's language. want to use a different one? go to settings
   <a href=".github/screenshots/glass-settings.png"><img src=".github/screenshots/glass-settings.png" width="31%" alt="Settings in Liquid Glass"></a>
 </p>
 
+<p align="center"><b>nothing os</b></p>
+<p align="center">
+  <a href=".github/screenshots/nothing-home.png"><img src=".github/screenshots/nothing-home.png" width="31%" alt="Storage and categories in Nothing OS"></a>
+  <a href=".github/screenshots/nothing-downloads.png"><img src=".github/screenshots/nothing-downloads.png" width="31%" alt="Downloads in Nothing OS"></a>
+  <a href=".github/screenshots/nothing-settings.png"><img src=".github/screenshots/nothing-settings.png" width="31%" alt="Settings in Nothing OS"></a>
+</p>
+
 ## stuff you can do
 
+- add the storage widget to see how much space you have left. quick actions gets you to downloads, just added, scan and search. pin a bookmarked folder on home to put it in the search spot
+- keep running the same search? tap save smart folder. open it from home and it'll pick up new matches too
+- hold a photo album or select a few images and pick image tools. resize, rotate or convert to jpeg, png or webp. got a file size limit? set it per image for jpeg or webp and compare before saving. copies have no exif data
 - hold the FenoX icon on your launcher to open downloads, search or a bookmarked folder
 - file you just downloaded somehow from 2019? tap just added in downloads. pick an app if android knows which one saved it
 - open the three dots in downloads and pick smart downloads. tap a folder to change where the files go, uncheck anything you want to leave alone. save a rule by filename prefix, extension or age and review the matches next time
@@ -53,6 +63,8 @@ FenoX follows your phone's language. want to use a different one? go to settings
 - got six photos of the same thing? go to storage analysis > similar photos, pick the one to keep and review the rest before moving them to trash
 - remember a word in a screenshot but have no idea what the file was called? tap search on home and turn on images and pdfs. tap a result to open the right page
 - open the folder menu and pick scan document. take photos or choose images, straighten the pages and save a searchable pdf right there
+- search inside a pdf, bookmark pages or tap the page number to jump around. open it again and you're back where you left off
+- pdf too big to send? open it and pick compress pdf from the three dots. if it's a scan, make searchable adds a text layer offline and skips pages that already have text
 - open a pdf and tap the pencil. move, rotate or remove pages, merge pdfs or tap the three dots to split a file or extract pages. markup lets you add text, highlight, draw and sign by hand. save a copy when you're done
 - sharing a screenshot? pick share a redacted copy, tap words or drag over them and check the whole image before sending it
 - tap read text in a photo or pdf to select or copy the text. double check the result, especially on blurry scans
