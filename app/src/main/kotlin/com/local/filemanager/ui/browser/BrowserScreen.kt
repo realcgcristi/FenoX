@@ -18,6 +18,11 @@ import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.foundation.progressSemantics
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import com.local.filemanager.ui.viewer.QuickLook
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -697,6 +702,20 @@ internal fun BrowserContent(
   onOpenSettings: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
+  var preview by rememberSaveable(state.path) { mutableStateOf<String?>(null) }
+  var origin by remember { mutableStateOf<Rect?>(null) }
+  preview?.let { start ->
+    if (!state.loading && !state.searching) QuickLook(
+      entries = state.entries,
+      start = start,
+      onDismiss = { preview = null },
+      onOpen = {
+        preview = null
+        onOpenFile(it)
+      },
+      origin = origin,
+    )
+  }
   var searchActive by rememberSaveable { mutableStateOf(false) }
   var sizes by rememberSaveable { mutableStateOf(false) }
   val list = rememberLazyGridState()
@@ -1216,6 +1235,10 @@ internal fun BrowserContent(
                   }
                 },
                 onSelect = { onToggleEntry(entry.path) },
+                onQuickLook = {
+                  origin = it
+                  preview = entry.path
+                },
               )
             }
           }
@@ -1896,6 +1919,7 @@ private fun FileRow(
   selectionMode: Boolean,
   onClick: () -> Unit,
   onSelect: () -> Unit,
+  onQuickLook: (Rect?) -> Unit,
 ) {
   val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
   val highlight = MaterialTheme.colorScheme.secondaryContainer
@@ -1946,7 +1970,18 @@ private fun FileRow(
     if (entry.isDirectory) {
       FolderThumbnail(folder, icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass) 44.dp else 40.dp), badgeFor(entry.name))
     } else {
-      Thumbnail(entry, if (grid) icon.fillMaxSize() else icon.size(if (compact) 34.dp else 44.dp))
+      var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
+      val label = stringResource(R.string.quick_look) + " · " + entry.name
+      val preview = if (enabled && !selectionMode) {
+        Modifier.onGloballyPositioned { coordinates = it }
+          .semantics { contentDescription = label }
+          .clip(RoundedCornerShape(14.dp))
+          .clickable(role = Role.Button) {
+            onQuickLook(coordinates?.takeIf { it.isAttached }?.boundsInWindow())
+          }
+      } else Modifier
+      val frame = if (grid) icon.fillMaxSize() else icon.size(if (compact) 34.dp else 44.dp)
+      Thumbnail(entry, frame.then(preview))
     }
   }
 

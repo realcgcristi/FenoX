@@ -255,7 +255,7 @@
     <string name="remote_duplicate">That name is taken. Rename the file before uploading.</string>
     <string name="remote_denied">Access denied. Check your permissions for this folder.</string>
     <string name="select_item">Select</string>
-    <string name="selection_hint">Hold to select, then drag to select more</string>
+    <string name="selection_hint">Tap an icon to preview · Hold and drag to select</string>
     <string name="source_folder">From %1$s</string>
     <string name="grid_view">Grid view</string>
     <string name="list_view">List view</string>

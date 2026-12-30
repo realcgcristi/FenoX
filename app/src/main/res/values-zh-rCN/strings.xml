@@ -245,7 +245,7 @@
     <string name="remote_duplicate">名称已存在。请先重命名文件再上传。</string>
     <string name="remote_denied">访问被拒绝。请检查此文件夹的权限。</string>
     <string name="select_item">选择</string>
-    <string name="selection_hint">长按选择，然后拖动以多选</string>
+    <string name="selection_hint">点按文件图标预览 · 长按并拖动以多选</string>
     <string name="source_folder">来自 %1$s</string>
     <string name="grid_view">网格视图</string>
     <string name="list_view">列表视图</string>
