@@ -16,6 +16,7 @@ import androidx.compose.material.icons.rounded.Draw
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.Downloading
 import androidx.compose.material.icons.rounded.DriveFileMove
@@ -100,17 +101,22 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Note(Icons.Rounded.Widgets, R.string.new_dot)
-        Note(Icons.Rounded.Search, R.string.new_folders)
-        Note(Icons.Rounded.Image, R.string.new_images)
-        Note(Icons.Rounded.PictureAsPdf, R.string.new_reader)
-        for (release in listOf("2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.Dashboard, R.string.new_metro)
+        Note(Icons.Rounded.FolderCopy, R.string.new_clipboard)
+        Note(Icons.Rounded.Image, R.string.new_gallery)
+        Note(Icons.Rounded.Downloading, R.string.new_resume)
+        for (release in listOf("2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
           }
-          if (show && release == "2.1") {
+          if (show && release == "2.2") {
+            Note(Icons.Rounded.Widgets, R.string.new_dot)
+            Note(Icons.Rounded.Search, R.string.new_folders)
+            Note(Icons.Rounded.Image, R.string.new_images)
+            Note(Icons.Rounded.PictureAsPdf, R.string.new_reader)
+          } else if (show && release == "2.1") {
             Note(Icons.Rounded.PictureAsPdf, R.string.new_pdf)
             Note(Icons.Rounded.Draw, R.string.new_markup)
             Note(Icons.Rounded.CleaningServices, R.string.new_cleanup)

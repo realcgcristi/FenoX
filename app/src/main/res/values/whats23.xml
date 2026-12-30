@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="new_metro">try Metro in settings. pick an accent color and make the tiles yours.</string>
+    <string name="new_clipboard">collect files from different folders. copy or move them in one go.</string>
+    <string name="new_gallery">save image presets and preview PDF pages as you drag the slider.</string>
+    <string name="new_resume">open FenoX after a restart to resume interrupted local copies.</string>
+</resources>
