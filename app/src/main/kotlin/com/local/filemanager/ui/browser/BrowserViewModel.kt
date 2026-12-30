@@ -322,6 +322,24 @@ class BrowserViewModel(
     _uiState.update { it.copy(selectedPaths = selection) }
   }
 
+  fun invert() {
+    val state = _uiState.value
+    if (state.busy || state.searching || state.renameDialog != null || state.deleteDialog != null) return
+    val excluded = state.selectedPaths.toMutableSet()
+    if (state.recursive) {
+      // selecting an ancestor would include the original match again
+      for (path in state.selectedPaths) {
+        var parent = File(path).parentFile
+        while (parent != null && excluded.add(parent.path)) parent = parent.parentFile
+      }
+    }
+    val paths = state.entries.mapNotNullTo(mutableSetOf()) { entry ->
+      entry.path.takeUnless { it in excluded || state.included(it) != null }
+    }
+    if (state.recursive) paths.removeAll { it.ancestor(paths) != null }
+    _uiState.update { it.copy(selectedPaths = paths) }
+  }
+
   fun clearSelection() {
     _uiState.update { if (it.selectedPaths.isEmpty()) it else it.copy(selectedPaths = emptySet()) }
   }

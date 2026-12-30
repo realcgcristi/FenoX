@@ -469,6 +469,7 @@ internal fun BrowserScreen(
       },
       onCreate = viewModel::create,
       onSelectAll = viewModel::selectAll,
+      onInvert = viewModel::invert,
       grid = state.grid,
       onToggleGrid = viewModel::toggleGrid,
       hidden = hidden,
@@ -787,6 +788,7 @@ internal fun BrowserContent(
   onEdit: (String) -> Unit = {},
   onCreate: (Boolean) -> Unit = {},
   onSelectAll: () -> Unit = {},
+  onInvert: () -> Unit = {},
   onRange: (Int, Int, Set<String>) -> Unit = { _, _, _ -> },
   onToggleEntry: (String) -> Unit = {},
   onClearSelection: () -> Unit = {},
@@ -940,10 +942,16 @@ internal fun BrowserContent(
     onClearSelection()
   }
   val writable = !state.busy && !state.searching && !state.loading && state.hasAccess && state.error == null
-  val selectedEntries = if (selectionMode) state.selectedEntries else emptyList()
+  val selectedEntries = remember(state.entries, state.selectedPaths) {
+    if (state.selectedPaths.isEmpty()) emptyList() else state.selectedEntries
+  }
+  var reviewing by rememberSaveable(state.path, selectedEntries.isEmpty()) { mutableStateOf(false) }
+  if (reviewing && selectedEntries.isNotEmpty()) {
+    Selection(selectedEntries, state.path, onToggleEntry, onInvert) { reviewing = false }
+  }
 
   Shortcuts { command ->
-    if (preview != null || state.busy || state.renameDialog != null || state.deleteDialog != null ||
+    if (preview != null || reviewing || state.busy || state.renameDialog != null || state.deleteDialog != null ||
       sortExpanded || moreExpanded || history || undoHistory || copyHistory || organizing || scanning ||
       (searchActive && command != Command.Escape)) return@Shortcuts false
     when (command) {
@@ -1013,15 +1021,7 @@ internal fun BrowserContent(
               maxLines = 1,
               overflow = TextOverflow.MiddleEllipsis,
             )
-            selectionMode && dots -> SelectionTitle(state.selectedPaths.size)
-            selectionMode -> {
-              Text(
-                text = stringResource(R.string.selected_count, state.selectedPaths.size),
-                style = if (glass) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-              )
-            }
+            selectionMode -> SelectionTitle(state.selectedPaths.size) { reviewing = true }
             searchActive -> {
               val focus = remember { FocusRequester() }
               LaunchedEffect(Unit) { focus.requestFocus() }
@@ -1077,10 +1077,7 @@ internal fun BrowserContent(
         actions = {
           when {
             selectionMode -> {
-              if (metro && !searchActive) Text(
-                stringResource(R.string.selected_count, state.selectedPaths.size),
-                style = MaterialTheme.typography.bodyMedium, maxLines = 1,
-              )
+              if (metro && !searchActive) SelectionTitle(state.selectedPaths.size) { reviewing = true }
               TextButton(
                 enabled = !state.busy && !state.allSelected,
                 onClick = onSelectAll,
@@ -1743,7 +1740,33 @@ private fun BrowserBar(
 }
 
 @Composable
-private fun SelectionTitle(count: Int) {
+private fun SelectionTitle(count: Int, review: () -> Unit) {
+  val metro = LocalMetro.current
+  val available = count > 0
+  Row(
+    Modifier.then(if (metro) Modifier.widthIn(max = 140.dp) else Modifier)
+      .heightIn(min = 48.dp)
+      .clickable(enabled = available, role = Role.Button, onClickLabel = stringResource(R.string.selection_review), onClick = review),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Box(Modifier.weight(1f, fill = false)) {
+      if (LocalDots.current) DotCount(count) else Text(
+        stringResource(R.string.selected_count, count),
+        style = when {
+          metro -> MaterialTheme.typography.bodyMedium
+          LocalGlass.current -> MaterialTheme.typography.titleMedium
+          else -> MaterialTheme.typography.titleLarge
+        },
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+      )
+    }
+    if (available) Icon(Icons.Rounded.ArrowDropDown, null, Modifier.size(20.dp))
+  }
+}
+
+@Composable
+private fun DotCount(count: Int) {
   val label = stringResource(R.string.selected_count, count)
   val number = count.toString()
   val first = label.startsWith("$number ")

@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="selection_toolbar">Selection toolbar</string>
+    <string name="selection_invert">Invert selection</string>
+    <string name="selection_review">Review selection</string>
+</resources>
