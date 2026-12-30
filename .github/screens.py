@@ -23,6 +23,8 @@ def window():
         prompt = None
         if any("Quickstep" in text and "responding" in text for text in labels):
             prompt = labels.get("Close app")
+        if any(text.startswith(("Process system ", "System UI ")) and "responding" in text for text in labels):
+            prompt = labels.get("Wait")
         if "Viewing full screen" in labels:
             prompt = labels.get("Got it")
         if prompt is None:
@@ -67,7 +69,7 @@ def find(label):
 def tap(label, hold=False):
     point = find(label)
     if hold:
-        adb("shell", "input", "swipe", *point, *point, "800")
+        adb("shell", "input", "swipe", *point, *point, "1800")
     else:
         adb("shell", "input", "tap", *point)
     time.sleep(1)
@@ -206,6 +208,7 @@ back()
 tap("Downloads")
 find("List view")
 tap("List view")
+find("Grid view")
 tap("Type.kt", hold=True)
 find("Copy")
 screen("glass-selection")
@@ -237,7 +240,7 @@ with wave.open("/tmp/Silence.wav", "wb") as track:
     track.setparams((1, 2, 8000, 0, "NONE", "NONE"))
     track.writeframes(bytes(8000 * 2 * 120))
 adb("push", "/tmp/Silence.wav", "/sdcard/Download/Silence.wav")
-recording = subprocess.Popen(["adb", "shell", "screenrecord", "--size", "480x960", "--time-limit", "4", "/sdcard/Download/Screen.mp4"])
+recording = subprocess.Popen(["adb", "shell", "screenrecord", "--size", "240x480", "--time-limit", "4", "/sdcard/Download/Screen.mp4"])
 time.sleep(1)
 adb("shell", "input", "swipe", "460", "930", "460", "660", "700")
 adb("shell", "input", "swipe", "460", "660", "460", "1070", "700")
@@ -263,7 +266,7 @@ tap("Playback speed")
 tap("1.25×")
 tap("Sleep timer")
 tap("5 min")
-tap("Play")
+adb("shell", "input", "keyevent", "KEYCODE_MEDIA_PLAY")
 time.sleep(2)
 screen("audio")
 adb("shell", "input", "keyevent", "KEYCODE_MEDIA_PAUSE")
