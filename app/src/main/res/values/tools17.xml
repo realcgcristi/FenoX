@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="image_metadata">Image details</string>
+    <string name="image_strip">Save a copy without EXIF</string>
+</resources>

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.FitScreen
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.Button
@@ -146,6 +147,9 @@ fun Viewer(path: String, onBack: () -> Unit) {
     }
   }
 
+  var details by rememberSaveable(path) { mutableStateOf(false) }
+  if (details) Metadata(path) { details = false }
+
   val image = frame
   val glass = LocalGlass.current
   val colors = MaterialTheme.colorScheme
@@ -169,6 +173,11 @@ fun Viewer(path: String, onBack: () -> Unit) {
         },
         actions = {
           if (image != null) ZoomButton(zoom)
+          if (image != null && count == 0) {
+            IconButton(onClick = { details = true }, modifier = Modifier.crystal()) {
+              Icon(Icons.Rounded.Info, stringResource(R.string.image_metadata))
+            }
+          }
           IconButton(onClick = { launch(true) }) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share)) }
           IconButton(onClick = { launch(false) }) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.action_open_with)) }
         },

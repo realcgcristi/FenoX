@@ -1543,6 +1543,7 @@ private fun SelectionActionBar(
               onClick = { run { onEdit(single.path) } },
             )
           }
+          if (single?.isDirectory == false) Inspect(single.path) { expanded = false }
           HorizontalDivider(Modifier.padding(vertical = 6.dp))
           if (single?.isDirectory == false && Archives.suffix(single.name).isNotEmpty()) {
             SheetAction(

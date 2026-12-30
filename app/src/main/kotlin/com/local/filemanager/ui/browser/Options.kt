@@ -17,6 +17,10 @@ import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.runtime.staticCompositionLocalOf
+import com.local.filemanager.ui.viewer.Metadata
+import com.local.filemanager.ui.viewer.viewable
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Visibility
@@ -44,6 +48,20 @@ import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+internal typealias Panel = @Composable (() -> Unit) -> Unit
+internal val LocalPanel = staticCompositionLocalOf<(Panel) -> Unit> { {} }
+
+@Composable
+internal fun Inspect(path: String, dismiss: () -> Unit) {
+  val show = LocalPanel.current
+  if (viewable(path) && !path.endsWith(".pdf", true)) {
+    Option(R.string.image_metadata, Icons.Rounded.Image) {
+      dismiss()
+      show { close -> Metadata(path, onDismiss = close) }
+    }
+  }
+}
 
 @Composable
 internal fun Option(@StringRes label: Int, icon: ImageVector, action: () -> Unit) {
@@ -162,6 +180,7 @@ internal fun FileOptions(
     if (!item.folder) {
       if (select != null) Option(R.string.select_item, Icons.Rounded.CheckCircle) { dismiss(); select() }
       Option(R.string.quick_look, Icons.Rounded.Visibility, preview)
+      Inspect(item.path, dismiss)
       Option(R.string.action_share, Icons.Rounded.Share) { send(true) }
       Option(R.string.action_open_with, Icons.AutoMirrored.Rounded.OpenInNew) { send(false) }
       if (move != null) Option(R.string.bin_move, Icons.Rounded.DeleteOutline, move)

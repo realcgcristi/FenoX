@@ -41,6 +41,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import android.os.Environment
 import com.local.filemanager.ui.browser.Trail
+import com.local.filemanager.ui.browser.LocalPanel
+import com.local.filemanager.ui.browser.Panel
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -87,6 +90,15 @@ import com.local.filemanager.ui.editor.Editor
 
 @Composable
 fun MainNavigation(settingsStore: SettingsStore) {
+  var panel by remember { mutableStateOf<Panel?>(null) }
+  CompositionLocalProvider(LocalPanel provides { panel = it }) {
+    Destinations(settingsStore)
+    panel?.invoke { panel = null }
+  }
+}
+
+@Composable
+private fun Destinations(settingsStore: SettingsStore) {
   val backStack = rememberNavBackStack(Home)
   val context = LocalContext.current
   val appContext = context.applicationContext

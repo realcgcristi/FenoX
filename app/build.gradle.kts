@@ -48,6 +48,7 @@ kotlin {
 }
 
 dependencies {
+  implementation("androidx.exifinterface:exifinterface:1.4.2")
   implementation("io.noties.markwon:core:4.6.2")
   implementation("io.noties.markwon:ext-tables:4.6.2")
   implementation("io.noties.markwon:ext-strikethrough:4.6.2")
