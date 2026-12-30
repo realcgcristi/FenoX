@@ -17,6 +17,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.foundation.progressSemantics
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -1133,10 +1134,8 @@ internal fun BrowserContent(
           Text(stringResource(R.string.permission_denied))
           ActionButton(onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
         }
-        state.searching && state.entries.isEmpty() -> Unit
-        state.loading && state.entries.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-          CircularProgressIndicator()
-        }
+        (state.loading || state.searching) && state.entries.isEmpty() ->
+          Loading(if (grid) columns else 1, compact, Modifier.onSizeChanged { width = it.width })
         state.error != null -> Column(
           Modifier.fillMaxSize().padding(24.dp),
           horizontalAlignment = Alignment.CenterHorizontally,
@@ -1257,6 +1256,44 @@ internal fun BrowserContent(
       dialog = propertiesDialog,
       onDismiss = onDismissProperties,
     )
+  }
+}
+
+@Composable
+private fun Loading(columns: Int, compact: Boolean, modifier: Modifier) {
+  var visible by remember { mutableStateOf(false) }
+  LaunchedEffect(Unit) {
+    delay(170L)
+    visible = true
+  }
+  if (!visible) return
+  val shape = RoundedCornerShape(14.dp)
+  val fill = FmTextPrimary.copy(alpha = 0.075f)
+  val title = stringResource(R.string.loading)
+  LazyVerticalGrid(
+    columns = GridCells.Fixed(columns),
+    modifier = modifier.fillMaxSize().progressSemantics().semantics { contentDescription = title },
+    contentPadding = PaddingValues(16.dp),
+    verticalArrangement = Arrangement.spacedBy(if (compact) 14.dp else 22.dp),
+    horizontalArrangement = Arrangement.spacedBy(14.dp),
+    userScrollEnabled = false,
+  ) {
+    items(24) { index ->
+      if (columns == 1) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+          Spacer(Modifier.size(if (compact) 34.dp else 44.dp).background(fill, shape))
+          Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Spacer(Modifier.fillMaxWidth(0.35f + 0.13f * (index % 4)).height(14.dp).background(fill, shape))
+            Spacer(Modifier.fillMaxWidth(0.22f).height(10.dp).background(fill, shape))
+          }
+        }
+      } else {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+          Spacer(Modifier.fillMaxWidth().aspectRatio(1f).background(fill, shape))
+          Spacer(Modifier.fillMaxWidth(0.65f).height(12.dp).background(fill, shape))
+        }
+      }
+    }
   }
 }
 
