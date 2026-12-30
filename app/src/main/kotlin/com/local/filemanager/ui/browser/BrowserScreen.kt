@@ -11,6 +11,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.layout.onSizeChanged
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.Tag
+import com.local.filemanager.data.Tags
 import android.Manifest
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -18,6 +20,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
@@ -801,6 +804,8 @@ internal fun BrowserContent(
   }
   val store = SettingsStore.get(LocalContext.current)
   val compact by store.compact.collectAsStateWithLifecycle()
+  val tags by Tags.get(LocalContext.current).all.collectAsStateWithLifecycle()
+  val collections = LocalTags.current
   var preferred by remember(state.path) { mutableIntStateOf(store.columns(state.path)) }
   var width by remember { mutableIntStateOf(0) }
   val density = LocalDensity.current
@@ -1075,6 +1080,14 @@ internal fun BrowserContent(
                     },
                   )
                   HorizontalDivider()
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.tags)) },
+                    leadingIcon = { Icon(Icons.Rounded.Sell, null) },
+                    onClick = {
+                      moreExpanded = false
+                      collections()
+                    },
+                  )
                   if (tabs != null) DropdownMenuItem(
                     text = { Text(stringResource(R.string.tabs)) },
                     leadingIcon = { Icon(Icons.Rounded.Tab, null) },
@@ -1340,6 +1353,7 @@ internal fun BrowserContent(
             items(state.entries, key = { it.path }) { entry ->
               val ancestor = if (selectionMode) state.included(entry.path) else null
               FileRow(
+                tags = tags,
                 enabled = !state.busy && !state.searching,
                 included = ancestor?.let { stringResource(R.string.included_in, File(it).name) },
                 entry = entry,
@@ -1571,6 +1585,7 @@ private fun SelectionActionBar(
             leadingIcon = { RenameGlyph() },
             onClick = { run(onRename) },
           )
+          TagOption(selectedEntries.map { it.path }) { expanded = false }
           if (canShare) SheetAction(
             text = { Text(stringResource(R.string.action_share)) },
             leadingIcon = { ShareGlyph() },
@@ -2077,6 +2092,7 @@ private val statistics = Dispatchers.IO.limitedParallelism(2)
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun FileRow(
+  tags: List<Tag>,
   entry: FileEntry,
   grid: Boolean,
   compact: Boolean,
@@ -2186,6 +2202,7 @@ private fun FileRow(
         maxLines = 1,
         overflow = TextOverflow.MiddleEllipsis,
       )
+      TagLabels(tags, entry.path, grid)
     }
   }
 

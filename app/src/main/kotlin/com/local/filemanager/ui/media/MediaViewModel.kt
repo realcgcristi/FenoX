@@ -68,7 +68,7 @@ class MediaViewModel(
 
   internal fun move(files: List<StorageItem>) = change {
     val removed = files.mapNotNull { item ->
-      if (TransferService.inUse(item.path) || !item.matches()) null else Trash.move(listOf(item.path)).singleOrNull()
+      if (TransferService.inUse(item.path) || !item.matches()) null else Trash.move(repository.context, listOf(item.path)).singleOrNull()
     }
     val paths = removed.map { it.path }
     FileClipboard.prune(paths)
@@ -77,7 +77,7 @@ class MediaViewModel(
   }
 
   internal fun undo(items: List<TrashItem>) = change {
-    val restored = items.mapNotNull { Trash.restore(it)?.path }
+    val restored = items.mapNotNull { Trash.restore(repository.context, it)?.path }
     notify(restored)
     MediaChange(emptyList(), items.size - restored.size, true)
   }

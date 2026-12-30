@@ -1,5 +1,6 @@
 package com.local.filemanager.data
 
+import android.content.Context
 import android.os.Build
 import android.os.Environment
 import android.system.Os
@@ -29,6 +30,7 @@ object Trash {
 
   @Synchronized
   fun move(
+    context: Context,
     paths: List<String>,
     unchanged: () -> Boolean = { true },
   ): List<TrashItem> = paths.distinct().sortedBy { it.length }.mapNotNull { path ->
@@ -54,7 +56,9 @@ object Trash {
         }
         check(read(slot) == item && slot.list()?.singleOrNull() == "metadata")
         check(inspect(source) == directory && unchanged())
-        Os.rename(source.path, File(slot, "data").path)
+        val payload = File(slot, "data")
+        Os.rename(source.path, payload.path)
+        Tags.get(context).moved(mapOf(source.path to payload.path))
         item
       } catch (error: Exception) {
         cleanup(slot, item)
@@ -72,7 +76,7 @@ object Trash {
   }.getOrDefault(emptyList())
 
   @Synchronized
-  fun restore(item: TrashItem): File? = runCatching {
+  fun restore(context: Context, item: TrashItem): File? = runCatching {
     check(load(item.id) == item)
     val source = original(item.path)
     val slot = File(bin, item.id)
@@ -87,12 +91,13 @@ object Trash {
     }
     val target = FileOperations.uniqueDestination(parent, source.name, item.isDirectory)
     transfer(data, target, item.isDirectory)
+    Tags.get(context).moved(mapOf(data.path to target.path))
     cleanup(slot, item)
     target
   }.getOrNull()
 
   @Synchronized
-  fun delete(item: TrashItem): Boolean = runCatching {
+  fun delete(context: Context, item: TrashItem): Boolean = runCatching {
     check(load(item.id) == item)
     val slot = File(bin, item.id)
     val data = File(slot, "data")
@@ -103,6 +108,7 @@ object Trash {
       check(file.delete())
     }
     check(!data.exists())
+    Tags.get(context).removed(listOf(data.path))
     cleanup(slot, item)
     true
   }.getOrDefault(false)

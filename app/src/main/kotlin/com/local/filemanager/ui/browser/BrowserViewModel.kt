@@ -15,6 +15,7 @@ import com.local.filemanager.data.NameProblem
 import com.local.filemanager.data.Rename
 import com.local.filemanager.data.RenameResultSet
 import com.local.filemanager.data.CompressOutcome
+import com.local.filemanager.data.Tags
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
 import com.local.filemanager.data.Undo
@@ -376,6 +377,7 @@ class BrowserViewModel(
       return withContext(Dispatchers.IO + NonCancellable) {
         val recorder = Undo.Recorder(Undo.Kind.Rename)
         val result = Batch.apply(changes, TransferService::inUse, recorder)
+        Tags.get(repository.context).moved(result.undo.associate { it.target.path to it.source.path })
         result.undo.forEach { settings.renamed(it.target.path, it.source.path) }
         val paths = result.undo.flatMap { listOf(it.source.path, it.target.path) }
         paths.chunked(256).forEach(repository::notifyFilesChanged)
@@ -478,6 +480,7 @@ class BrowserViewModel(
         FileOperations.rename(source, newName).also {
           if (it is RenameResult.Success) {
             action = Undo.Recorder(Undo.Kind.Rename).apply { add(source, it.file) }.save(repository.context)
+            Tags.get(repository.context).moved(mapOf(dialog.path to it.file.absolutePath))
             FileClipboard.renamed(dialog.path, it.file.absolutePath)
           }
         }
@@ -545,7 +548,7 @@ class BrowserViewModel(
     _uiState.update { it.copy(busy = true, deleteDialog = null, selectedPaths = emptySet()) }
     viewModelScope.launch {
       val moved = withContext(Dispatchers.IO + NonCancellable) {
-        val items = Trash.move(paths)
+        val items = Trash.move(repository.context, paths)
         val removed = items.map { it.path }
         if (removed.isNotEmpty()) {
           FileClipboard.prune(removed)
@@ -564,7 +567,7 @@ class BrowserViewModel(
     _uiState.update { it.copy(busy = true) }
     viewModelScope.launch {
       val restored = withContext(Dispatchers.IO + NonCancellable) {
-        val paths = items.mapNotNull { Trash.restore(it)?.path }
+        val paths = items.mapNotNull { Trash.restore(repository.context, it)?.path }
         repository.notifyFilesChanged(paths)
         paths.size
       }

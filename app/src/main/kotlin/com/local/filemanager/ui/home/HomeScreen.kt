@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -91,6 +92,7 @@ import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.ImagesIcon
 import com.local.filemanager.ui.icons.NewFilesIcon
 import com.local.filemanager.ui.browser.LocalOpened
+import com.local.filemanager.ui.browser.LocalTags
 import androidx.compose.material.icons.rounded.History
 import com.local.filemanager.ui.icons.StorageAnalysisIcon
 import com.local.filemanager.ui.icons.StorageIcon
@@ -112,6 +114,7 @@ enum class HomeCategory {
   Trash,
   Providers,
   Remote,
+  Tags,
 }
 
 @StringRes
@@ -126,6 +129,7 @@ internal fun labelRes(category: HomeCategory): Int = when (category) {
   HomeCategory.Apps -> R.string.cat_apps
   HomeCategory.NewFiles -> R.string.cat_new_files
   HomeCategory.Opened -> R.string.recent_opened
+  HomeCategory.Tags -> R.string.tags
   HomeCategory.Trash -> R.string.trash
   HomeCategory.Providers -> R.string.providers_title
   HomeCategory.Remote -> R.string.cat_remote_storage
@@ -152,6 +156,7 @@ fun HomeScreen(
   val context = LocalContext.current
   val prefs = remember(context) { SettingsStore.get(context) }
   val recent = LocalOpened.current
+  val collections = LocalTags.current
   val layout by prefs.home.collectAsStateWithLifecycle()
   val stats by viewModel.stats.collectAsStateWithLifecycle()
   val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
@@ -213,6 +218,7 @@ fun HomeScreen(
         HomeCategory.Video -> if (hasAccess) onOpenMedia(MediaKind.Video) else requestAccess()
         HomeCategory.Apps -> onLibrary(true)
         HomeCategory.Opened -> if (hasAccess) recent() else requestAccess()
+        HomeCategory.Tags -> if (hasAccess) collections() else requestAccess()
         HomeCategory.NewFiles -> if (hasAccess) onLibrary(false) else requestAccess()
         HomeCategory.Trash -> onTrash()
         HomeCategory.Providers -> onProviders()
@@ -543,6 +549,7 @@ private fun CategoryIcon(category: HomeCategory?, modifier: Modifier = Modifier)
     HomeCategory.Apps -> AppsIcon(modifier)
     HomeCategory.NewFiles -> NewFilesIcon(modifier)
     HomeCategory.Opened -> Icon(Icons.Rounded.History, null, modifier)
+    HomeCategory.Tags -> Icon(Icons.Rounded.Sell, null, modifier)
     HomeCategory.Trash -> Icon(Icons.Rounded.DeleteOutline, null, modifier)
     HomeCategory.Providers -> CloudIcon(modifier)
     HomeCategory.Remote -> RemoteStorageIcon(modifier)

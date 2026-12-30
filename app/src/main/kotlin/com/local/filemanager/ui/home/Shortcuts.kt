@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Edit
@@ -137,6 +138,7 @@ internal fun shortcuts(
     R.string.home_actions to listOf(
       link(HomeCategory.NewFiles, Icons.Outlined.NewReleases, total),
       link(HomeCategory.Opened, Icons.Outlined.History),
+      link(HomeCategory.Tags, Icons.Outlined.Sell),
       link(HomeCategory.Trash, Icons.Outlined.Delete),
     ),
     R.string.bookmarks to bookmarks.map { path ->

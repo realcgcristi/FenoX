@@ -109,7 +109,7 @@ internal fun Review(files: List<FileEntry>, onClose: () -> Unit) {
         val moved = batch.mapNotNull { mark ->
           val path = mark.file.path
           if (TransferService.inUse(path) || mark.identity != stamp(path)) null
-          else Trash.move(listOf(path)).singleOrNull()
+          else Trash.move(context, listOf(path)).singleOrNull()
         }
         val paths = moved.map { it.path }
         FileClipboard.prune(paths)
@@ -126,7 +126,7 @@ internal fun Review(files: List<FileEntry>, onClose: () -> Unit) {
     scope.launch {
       val repo = FileRepository(context.applicationContext)
       outcome = withContext(Dispatchers.IO) {
-        val restored = result.moved.mapNotNull { Trash.restore(it)?.path }
+        val restored = result.moved.mapNotNull { Trash.restore(context, it)?.path }
         repo.notifyFilesChanged(restored)
         result.copy(restored = restored.size)
       }

@@ -128,7 +128,7 @@ class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
           if (keeper == null || keeper.path in selected || TransferService.inUse(keeper.path)) continue
           if (!identical(file, keeper) || TransferService.inUse(file.path) || TransferService.inUse(keeper.path)) continue
         }
-        val item = Trash.move(listOf(file.path)).singleOrNull() ?: continue
+        val item = Trash.move(repository.context, listOf(file.path)).singleOrNull() ?: continue
         removed.add(Removed(item, file.bytes, keeper))
       }
     } finally {
@@ -148,12 +148,12 @@ class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
     withContext(NonCancellable) {
       val remaining = batch.filterNot { removed ->
         if (restore) {
-          val path = Trash.restore(removed.item)?.path
+          val path = Trash.restore(repository.context, removed.item)?.path
           if (path != null) paths.add(path)
           path != null
         } else {
           val keep = removed.keeper
-          (keep == null || (!TransferService.inUse(keep.path) && keep.matches())) && Trash.delete(removed.item)
+          (keep == null || (!TransferService.inUse(keep.path) && keep.matches())) && Trash.delete(repository.context, removed.item)
         }
       }
       repository.notifyFilesChanged(paths)

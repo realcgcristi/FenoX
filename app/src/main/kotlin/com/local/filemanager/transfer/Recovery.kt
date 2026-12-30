@@ -131,7 +131,7 @@ internal fun Recovery() {
       if (ok) {
         withContext(Dispatchers.IO) {
           job.part?.let { (file, id) ->
-            if (stamp(file.path, true) == id) Trash.move(listOf(file.path))
+            if (stamp(file.path, true) == id) Trash.move(context, listOf(file.path))
           }
           job.journal.clear()
         }

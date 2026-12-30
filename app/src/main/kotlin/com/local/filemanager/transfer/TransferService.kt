@@ -31,6 +31,7 @@ import com.local.filemanager.data.PasteFailure
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.Tags
 import com.local.filemanager.data.Undo
 import com.local.filemanager.localizedContext
 import com.local.filemanager.ui.browser.available
@@ -321,6 +322,7 @@ class TransferService : Service() {
             if (outcome.pastedCount > 0) {
               val removed = if (outcome.cut) outcome.completedSources else emptyList()
               if (outcome.cut) {
+                Tags.get(applicationContext).moved(removed.zip(outcome.completedDestinations).toMap())
                 val settings = SettingsStore.get(applicationContext)
                 removed.forEachIndexed { index, path -> settings.renamed(path, outcome.completedDestinations[index]) }
               }

@@ -48,6 +48,8 @@ import com.local.filemanager.ui.browser.Clipboard
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.ui.browser.LocalPanel
 import com.local.filemanager.ui.browser.LocalOpened
+import com.local.filemanager.ui.browser.LocalTags
+import com.local.filemanager.ui.browser.Collections
 import com.local.filemanager.ui.browser.Opened
 import com.local.filemanager.ui.browser.LocalHex
 import com.local.filemanager.ui.viewer.HexViewer
@@ -224,6 +226,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     ) {
       CompositionLocalProvider(
         LocalOpened provides recent, LocalTabs provides tabs, LocalHex provides { backStack.add(HexFile(it)) },
+        LocalTags provides { panel { close -> Collections(settingsStore, ::browse, ::open, close) } },
       ) {
       NavDisplay(
         backStack = backStack,

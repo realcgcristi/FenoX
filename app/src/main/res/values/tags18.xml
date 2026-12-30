@@ -1,0 +1,9 @@
+<resources>
+    <string name="tags">Tags</string>
+    <string name="tag_new">New tag</string>
+    <string name="tag_edit">Edit tag</string>
+    <string name="tag_delete">Delete this tag? Your files will stay where they are.</string>
+    <string name="tag_hint">Touch and hold a file or folder, then tap More and choose Tags.</string>
+    <string name="tag_remove">Remove from tag</string>
+    <string name="tag_empty">No items with this tag</string>
+</resources>

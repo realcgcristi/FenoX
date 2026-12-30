@@ -201,6 +201,7 @@ internal fun FileOptions(
   }
   BrowserSheet(item.name, dismiss) {
     Detail("${formatSize(item.bytes)} · ${formatDate(item.modified)}\n${item.parent}")
+    TagOption(listOf(item.path), dismiss)
     if (item.folder) StyleOption(item.path, dismiss)
     if (!item.folder) {
       if (select != null) Option(R.string.select_item, Icons.Rounded.CheckCircle) { dismiss(); select() }

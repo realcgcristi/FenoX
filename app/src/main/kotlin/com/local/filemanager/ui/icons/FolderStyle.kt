@@ -61,16 +61,7 @@ internal fun FolderStyle(path: String, dismiss: () -> Unit) {
           }
         }
       }
-      Text(stringResource(R.string.folder_color), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall)
-      FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.Center) {
-        colors.forEachIndexed { index, tone ->
-          val label = if (index == 0) stringResource(R.string.theme_system)
-            else "#" + tone.toArgb().toUInt().toString(16).takeLast(6).uppercase()
-          FilledTonalIconToggleButton(checked = color == index, onCheckedChange = { color = index }) {
-            Icon(Icons.Rounded.Circle, label, tint = tone.takeOrElse { LocalContentColor.current })
-          }
-        }
-      }
+      Swatches(color) { color = it }
     }
     Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
       TextButton({ settings.style(path, null); dismiss() }, Modifier.weight(1f, fill = false)) {
@@ -78,6 +69,23 @@ internal fun FolderStyle(path: String, dismiss: () -> Unit) {
       }
       ActionButton({ settings.style(path, icon * 10 + color); dismiss() }) {
         Text(stringResource(R.string.editor_save))
+      }
+    }
+  }
+}
+
+internal fun swatch(index: Int, fallback: Color): Color =
+  colors.getOrElse(index) { Color.Unspecified }.takeOrElse { fallback }
+
+@Composable
+internal fun Swatches(color: Int, onChange: (Int) -> Unit) {
+  Text(stringResource(R.string.folder_color), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall)
+  FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.Center) {
+    colors.forEachIndexed { index, tone ->
+      val label = if (index == 0) stringResource(R.string.theme_system)
+        else "#" + tone.toArgb().toUInt().toString(16).takeLast(6).uppercase()
+      FilledTonalIconToggleButton(checked = color == index, onCheckedChange = { onChange(index) }) {
+        Icon(Icons.Rounded.Circle, label, tint = tone.takeOrElse { LocalContentColor.current })
       }
     }
   }

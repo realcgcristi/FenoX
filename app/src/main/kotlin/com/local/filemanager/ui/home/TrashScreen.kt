@@ -84,8 +84,8 @@ private data class Change(val items: List<TrashItem>, val restore: Boolean) {
   fun apply(repository: FileRepository): List<String> {
     val completed = items.mapNotNull { item ->
       runCatching {
-        if (restore) Trash.restore(item)?.absolutePath
-        else item.path.takeIf { Trash.delete(item) }
+        if (restore) Trash.restore(repository.context, item)?.absolutePath
+        else item.path.takeIf { Trash.delete(repository.context, item) }
       }.getOrNull()
     }
     repository.notifyFilesChanged(if (restore) completed else emptyList())

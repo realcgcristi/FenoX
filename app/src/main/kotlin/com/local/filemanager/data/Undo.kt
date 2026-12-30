@@ -88,12 +88,12 @@ internal object Undo {
   @Synchronized
   fun clear(context: Context) = file(context).delete()
 
-  private fun reverse(change: Change, copy: Boolean): Boolean = runCatching {
+  private fun reverse(context: Context, change: Change, copy: Boolean): Boolean = runCatching {
     val current = Trash.original(change.after)
     check(current.exists() && !TransferService.inUse(current.path))
     fun unchanged() = Trash.signature(current) == change.signature && !TransferService.inUse(current.path)
     if (copy) {
-      Trash.move(listOf(current.path), ::unchanged).isNotEmpty()
+      Trash.move(context, listOf(current.path), ::unchanged).isNotEmpty()
     } else {
       val original = Trash.original(change.before)
       val parent = checkNotNull(original.parent)
@@ -111,7 +111,7 @@ internal object Undo {
     val history = list(context).toMutableList()
     val index = history.indexOf(action)
     if (index < 0) return emptyList()
-    val (done, pending) = action.changes.partition { reverse(it, action.kind == Kind.Copy) }
+    val (done, pending) = action.changes.partition { reverse(context, it, action.kind == Kind.Copy) }
     if (done.isNotEmpty()) {
       if (pending.isEmpty()) history.removeAt(index) else history[index] = action.copy(changes = pending)
       runCatching { write(context, history) }
@@ -128,6 +128,7 @@ internal object Undo {
     if (action.kind == Kind.Copy) {
       FileClipboard.prune(paths)
     } else {
+      Tags.get(context).moved(done.associate { it.after to it.before })
       val settings = SettingsStore.get(context)
       for (change in done) {
         FileClipboard.renamed(change.after, change.before)
