@@ -9,10 +9,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Trash
 import com.local.filemanager.ui.browser.folderLabel
 import com.local.filemanager.ui.theme.ActionButton
@@ -111,12 +113,16 @@ internal data class Interrupted(
 internal fun Recovery() {
   val context = LocalContext.current.applicationContext
   val scope = rememberCoroutineScope()
-  var jobs by remember { mutableStateOf(emptyList<Interrupted>()) }
+  val hidden by SettingsStore.get(context).hidden.collectAsStateWithLifecycle()
+  var jobs by remember(hidden) { mutableStateOf(emptyList<Interrupted>()) }
   var busy by remember { mutableStateOf(false) }
   var failed by remember { mutableStateOf(false) }
-  LaunchedEffect(context) {
+  LaunchedEffect(context, hidden) {
     jobs = withContext(Dispatchers.IO) {
-      if (FileRepository(context).hasStorageAccess()) Journal.pending(context) else emptyList()
+      if (!FileRepository(context).hasStorageAccess()) emptyList()
+      else Journal.pending(context).filter { job ->
+        hidden || ("/." !in job.folder.path && job.paths.keys.none { "/." in it })
+      }
     }
   }
   val job = jobs.firstOrNull() ?: return

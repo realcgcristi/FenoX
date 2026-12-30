@@ -17,6 +17,7 @@ internal class CopySession(
 ) {
   val id = plan.retry?.id ?: UUID.randomUUID().toString()
   val verify = plan.retry?.verify ?: Receipts.verify(context)
+  @Volatile var interrupted = false
   private val log by lazy { Receipts.get(context) }
   private var started = false
   private val comparison = ByteArray(64 * 1024)
@@ -30,6 +31,7 @@ internal class CopySession(
   fun start(folder: File, identity: String) {
     log.start(id, folder, identity, plan, verify)
     started = true
+    if (interrupted) log.finish(id, interrupted = true)
   }
 
   fun stage(source: File): File? {
@@ -56,6 +58,10 @@ internal class CopySession(
   }
 
   fun started(stage: File) {
+    if (continuing) {
+      check(active?.valid(plan.bySource.getValue(root.path).target) == true)
+      return
+    }
     val serial = checkNotNull(stamp(stage.path, true))
     active = Partial(stage, serial, 0)
     log.stage(id, root, stage)
@@ -169,6 +175,7 @@ internal class CopySession(
   }
 
   fun abandon() {
+    if (interrupted) return
     val part = active ?: return
     val target = plan.bySource.getValue(root.path).target
     if (part.valid(target)) Trash.move(context, listOf(part.file.path)) { part.valid(target) }
@@ -182,6 +189,6 @@ internal class CopySession(
   fun finish(result: PasteResult) {
     if (!started) return
     val failed = result.failed.associate { it.path to (problems[it.path] ?: it.path) }
-    log.finish(id, failed)
+    log.finish(id, failed, interrupted && (result.stopped || failed.isNotEmpty()))
   }
 }

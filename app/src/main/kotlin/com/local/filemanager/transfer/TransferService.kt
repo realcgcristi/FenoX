@@ -106,7 +106,7 @@ internal class Transfer(
   }
 
   fun discard() {
-    originals.cancel()
+    if (session?.interrupted != true) originals.cancel()
     originals.invokeOnCompletion { CoroutineScope(Dispatchers.IO).launch { forget(PasteResult(stopped = true)) } }
   }
 
@@ -123,7 +123,8 @@ internal class Transfer(
     state.update { if (it.stopping) it else it.copy(paused = paused) }
   }
 
-  fun stop() {
+  fun stop(interrupted: Boolean = false) {
+    if (interrupted && !state.value.stopping) session?.interrupted = true
     state.update { it.copy(stopping = true, paused = false) }
   }
 
@@ -412,8 +413,10 @@ class TransferService : Service() {
   }
 
   private fun interrupt() {
-    pending.value.firstOrNull()?.stop()
-    pending.value.drop(1).forEach { it.discard() }
+    pending.value.forEachIndexed { index, transfer ->
+      transfer.stop(interrupted = true)
+      if (index > 0 || worker == null) transfer.discard()
+    }
     pending.value = emptyList()
     worker?.cancel()
     release()

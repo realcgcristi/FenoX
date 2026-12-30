@@ -16,10 +16,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.transfer.CopyRow
+import com.local.filemanager.transfer.Progress
 import com.local.filemanager.transfer.Receipt
 import com.local.filemanager.transfer.Receipts
 import com.local.filemanager.transfer.TransferService
@@ -30,6 +34,8 @@ import com.local.filemanager.ui.theme.popup
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -164,26 +170,58 @@ private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: ()
 @Composable
 internal fun CopyRecovery() {
   val context = LocalContext.current
-  var dismissed by rememberSaveable { mutableStateOf(false) }
-  if (dismissed) return
-  val pending by produceState<Receipt?>(null) {
-    value = withContext(Dispatchers.IO) {
-      runCatching {
-        if (FileRepository(context).hasStorageAccess()) Receipts.get(context).list().firstOrNull { it.interrupted }
-        else null
-      }.getOrNull()
+  val hidden by SettingsStore.get(context).hidden.collectAsStateWithLifecycle()
+  val repository = remember(context) { FileRepository(context) }
+  var access by remember { mutableStateOf(repository.hasStorageAccess()) }
+  LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { access = repository.hasStorageAccess() }
+  if (!access) return
+  var jobs by remember(hidden) { mutableStateOf(emptyList<Receipt>()) }
+  LaunchedEffect(hidden) {
+    jobs = withContext(Dispatchers.IO) {
+      runCatching { Receipts.get(context).list(hidden).filter { it.interrupted } }.getOrDefault(emptyList())
     }
   }
-  val job = pending ?: return
-  AlertDialog(
-    modifier = Modifier.popup(AlertDialogDefaults.shape),
-    containerColor = AlertDialogDefaults.containerColor.panel(),
-    onDismissRequest = { dismissed = true },
-    title = { Text(stringResource(R.string.copy_interrupted)) },
-    text = { Text(folderLabel(job.folder) + "\n\n" + stringResource(R.string.verify_resume)) },
-    dismissButton = { TextButton(onClick = { dismissed = true }) { Text(stringResource(R.string.rename_cancel)) } },
-    confirmButton = { Retry(job) { dismissed = true } },
-  )
+  if (jobs.isEmpty()) return
+  BrowserSheet(stringResource(R.string.copy_interrupted), { jobs = emptyList() }) {
+    Detail(stringResource(R.string.verify_resume))
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
+      items(jobs, key = { it.id }) { job ->
+        Resume(job) { jobs = jobs - job }
+      }
+    }
+    TextButton(onClick = { jobs = emptyList() }) { Text(stringResource(R.string.rename_cancel)) }
+  }
+}
+
+@Composable
+private fun Resume(job: Receipt, done: () -> Unit) {
+  val context = LocalContext.current
+  val state by produceState<Result<Progress>?>(null, job) {
+    value = withContext(Dispatchers.IO) {
+      val scope = currentCoroutineContext()
+      runCatching { Receipts.get(context).progress(job) { !scope.isActive } }
+    }
+  }
+  val progress = state?.getOrNull()
+  Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Text(folderLabel(job.folder), style = MaterialTheme.typography.titleMedium,
+      maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+    Text(stringResource(R.string.verify_copied) + " · " + job.completed + "    " +
+      stringResource(R.string.verify_pending) + " · " + job.remaining,
+      style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    when {
+      state == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
+      progress == null -> Text(stringResource(R.string.transfer_changed), color = MaterialTheme.colorScheme.error)
+      else -> {
+        Text(progress.file, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+        if (progress.total > 0) {
+          LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
+          Text(progress.bytes, style = MaterialTheme.typography.labelMedium)
+        }
+        Retry(job, done)
+      }
+    }
+  }
 }
 
 @Composable
@@ -201,6 +239,6 @@ private fun Retry(job: Receipt, dismiss: () -> Unit) {
         if (!failed) dismiss()
         busy = false
       }
-    }) { Text(stringResource(R.string.verify_retry)) }
+    }) { Text(stringResource(if (job.interrupted) R.string.transfer_resume else R.string.verify_retry)) }
   }
 }

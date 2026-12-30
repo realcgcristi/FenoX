@@ -2,9 +2,13 @@ package com.local.filemanager.transfer
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import android.os.Environment
+import android.provider.Settings
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileClipboardState
+import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Trash
 import com.local.filemanager.ui.browser.available
 import java.io.File
@@ -30,7 +34,7 @@ internal data class Receipt(
 
 internal class CopyRow(val source: String, val target: String, val state: String)
 
-internal class Partial(val file: File, private val identity: String, private val offset: Long) {
+internal class Partial(val file: File, val identity: String, private val offset: Long) {
   fun valid(target: File): Boolean = runCatching {
     file.parentFile == target.parentFile && file.name.matches(Regex("""\.fenox-[0-9a-f-]{36}\.part""")) &&
       stamp(file.path, true) == identity && file.canonicalFile == file && file.length() >= offset
@@ -38,6 +42,8 @@ internal class Partial(val file: File, private val identity: String, private val
 }
 
 internal class Receipts private constructor(context: Context) {
+  private val root = Environment.getExternalStorageDirectory()
+  private val boot = runCatching { Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT) }.getOrNull()
   private val db = SQLiteDatabase.openOrCreateDatabase(File(context.noBackupFilesDir, "copies-v2.db"), null).apply {
     enableWriteAheadLogging()
     execSQL("""CREATE TABLE IF NOT EXISTS jobs (
@@ -47,6 +53,7 @@ internal class Receipts private constructor(context: Context) {
       state TEXT DEFAULT 'pending', stage TEXT, serial TEXT, bytes INTEGER DEFAULT 0, issue TEXT,
       PRIMARY KEY(job,source))""")
     execSQL("CREATE TABLE IF NOT EXISTS files (job TEXT, source TEXT, relative TEXT, PRIMARY KEY(job,source,relative))")
+    execSQL("CREATE TABLE IF NOT EXISTS mounts (job TEXT PRIMARY KEY, boot INTEGER, root TEXT)")
   }
 
   private fun transaction(block: () -> Unit) {
@@ -60,9 +67,18 @@ internal class Receipts private constructor(context: Context) {
   }
 
   fun start(id: String, folder: File, identity: String, plan: PastePlan, verify: Boolean) = transaction {
-    if (plan.retry != null) {
-      check(list().any { it.id == id && !it.active && it.directoryId == identity })
-      db.execSQL("UPDATE jobs SET owner = ? WHERE id = ?", arrayOf(process, id))
+    val retry = plan.retry
+    if (retry != null) {
+      check(!retry.active && retry in list())
+      if (identity != retry.directoryId) {
+        val rebase = mapping(retry)
+        check(rebase(retry.directoryId) == identity)
+        for (step in pending(id, rebase)) {
+          db.execSQL("UPDATE steps SET original=?, parent=?, serial=? WHERE job=? AND source=?",
+            arrayOf(step.original, step.parent, step.partial?.identity, id, step.source.path))
+        }
+      }
+      db.execSQL("UPDATE jobs SET owner=?, directoryId=? WHERE id=?", arrayOf(process, identity, id))
     } else {
       db.execSQL("INSERT INTO jobs VALUES (?,?,?,?,?,?)",
         arrayOf(id, folder.path, identity, System.currentTimeMillis(), if (verify) 1 else 0, process))
@@ -82,6 +98,31 @@ internal class Receipts private constructor(context: Context) {
       }
       list().filter { it.owner.isEmpty() && it.remaining == 0 }.drop(19).forEach { delete(it.id) }
     }
+    val mount = stamp(root.path, true)
+    if (boot != null && mount != null) {
+      db.execSQL("INSERT OR REPLACE INTO mounts VALUES (?,?,?)", arrayOf(id, boot, mount))
+    }
+  }
+
+  private fun mapping(job: Receipt): (String) -> String {
+    val directory = checkNotNull(stamp(job.folder.path, true))
+    if (job.directoryId == directory) return { it }
+    // a reboot can renumber the emulated mount. retain every inode and source timestamp.
+    check(boot != null && job.folder.startsWith(root) && Environment.isExternalStorageEmulated(root))
+    val previous = db.rawQuery("SELECT boot, root FROM mounts WHERE job=?", arrayOf(job.id)).use { cursor ->
+      check(cursor.moveToFirst() && cursor.getInt(0) < boot)
+      cursor.getString(1)
+    }
+    val current = checkNotNull(stamp(root.path, true))
+    check(previous.substringAfter(':') == current.substringAfter(':'))
+    val from = previous.substringBefore(':')
+    val to = current.substringBefore(':')
+    fun rebase(value: String): String {
+      check(value.startsWith("$from:"))
+      return to + value.removePrefix(from)
+    }
+    check(rebase(job.directoryId) == directory)
+    return ::rebase
   }
 
   fun stage(id: String, source: File, file: File) {
@@ -106,12 +147,12 @@ internal class Receipts private constructor(context: Context) {
       arrayOf(id, source.path))
   }
 
-  fun finish(id: String, failed: Map<String, String> = emptyMap()) = transaction {
+  fun finish(id: String, failed: Map<String, String> = emptyMap(), interrupted: Boolean = false) = transaction {
     for ((source, problem) in failed) {
       db.execSQL("UPDATE steps SET state='failed', issue=? WHERE job=? AND source=? AND state!='done'",
         arrayOf(problem, id, source))
     }
-    db.execSQL("UPDATE jobs SET owner='' WHERE id=?", arrayOf(id))
+    db.execSQL("UPDATE jobs SET owner=? WHERE id=?", arrayOf(if (interrupted) "interrupted" else "", id))
   }
 
   fun list(hidden: Boolean = true): List<Receipt> = db.rawQuery("""SELECT j.id, j.folder, j.directoryId, j.time, j.verify, j.owner,
@@ -138,32 +179,46 @@ internal class Receipts private constructor(context: Context) {
     }
   }
 
-  private fun pending(id: String): List<Step> =
+  private fun pending(id: String, rebase: (String) -> String = { it }): List<Step> =
     db.rawQuery("""SELECT source,target,original,parent,replacement,stage,serial,bytes FROM steps
       WHERE job=? AND state IN ('failed','pending') ORDER BY rowid""", arrayOf(id)).use { rows ->
       buildList {
         while (rows.moveToNext()) {
           val path = rows.getString(5)
-          val partial = if (path == null) null else Partial(File(path), rows.getString(6), rows.getLong(7))
-          add(Step(File(rows.getString(0)), File(rows.getString(1)), size, rows.getString(2),
-            rows.getString(3), rows.getString(4).takeIf { it.isNotEmpty() }, partial))
+          val partial = if (path == null) null else Partial(File(path), rebase(rows.getString(6)), rows.getLong(7))
+          add(Step(File(rows.getString(0)), File(rows.getString(1)), size, rebase(rows.getString(2)),
+            rebase(rows.getString(3)), rows.getString(4).takeIf { it.isNotEmpty() }, partial))
         }
       }
     }
 
+  private fun remaining(job: Receipt): List<Step> {
+    check(job.folder.available(root))
+    return pending(job.id, mapping(job)).filter { step ->
+      (!job.interrupted || step.replace == null) && step.source.startsWith(root) && step.target.startsWith(job.folder) &&
+        step.ready() && step.target.parentFile?.available(root) == true &&
+        !TransferService.inUse(step.source.path) && !TransferService.inUse(step.target.path) &&
+        (if (step.replace == null) !step.target.exists()
+        else runCatching { Trash.signature(step.target) == step.replace }.getOrDefault(false)) &&
+        (step.partial?.let { !it.file.exists() || it.valid(step.target) } != false)
+    }
+  }
+
+  fun progress(job: Receipt, cancelled: () -> Boolean): Progress {
+    val steps = remaining(job)
+    val first = steps.first()
+    val parts = steps.mapNotNull { it.partial?.file?.path }
+    val saved = FileOperations.bytes(parts, cancelled)
+    val total = FileOperations.bytes(steps.map { it.source.path }, cancelled)
+    check(saved <= total)
+    return Progress(file = first.source.name, copied = saved, total = total)
+  }
+
   suspend fun retry(context: Context, job: Receipt): Boolean {
     val plan = withContext(Dispatchers.IO) {
       runCatching {
-        val repository = FileRepository(context)
-        check(repository.hasStorageAccess() && job.folder.available(repository.root))
-        check(stamp(job.folder.path, true) == job.directoryId)
-        val steps = pending(job.id).filter { step ->
-          step.ready() && step.target.parentFile?.available(repository.root) == true &&
-            !TransferService.inUse(step.source.path) && !TransferService.inUse(step.target.path) &&
-            (if (step.replace == null) !step.target.exists()
-            else runCatching { Trash.signature(step.target) == step.replace }.getOrDefault(false)) &&
-            (step.partial?.let { !it.file.exists() || it.valid(step.target) } != false)
-        }.mapIndexed { index, step -> step.copy(root = index) }
+        check(FileRepository(context).hasStorageAccess() && !job.active && job in list(SettingsStore.get(context).hidden.value))
+        val steps = remaining(job).mapIndexed { index, step -> step.copy(root = index) }
         check(steps.isNotEmpty())
         PastePlan(steps, emptyList(), emptySet(), job)
       }.getOrNull()
@@ -173,7 +228,7 @@ internal class Receipts private constructor(context: Context) {
   }
 
   private fun delete(id: String) {
-    for (table in listOf("files", "steps", "jobs")) {
+    for (table in listOf("files", "steps", "mounts", "jobs")) {
       db.delete(table, if (table == "jobs") "id=?" else "job=?", arrayOf(id))
     }
   }
@@ -183,7 +238,8 @@ internal class Receipts private constructor(context: Context) {
       if (job.active) continue
       transaction {
         if (list().none { it.id == job.id && !it.active }) return@transaction
-        val cleared = pending(job.id).all { entry ->
+        val entries = runCatching { pending(job.id, mapping(job)) }.getOrElse { pending(job.id) }
+        val cleared = entries.all { entry ->
           val part = entry.partial ?: return@all true
           !part.file.exists() || part.valid(entry.target) && Trash.move(context, listOf(part.file.path)) {
             part.valid(entry.target)
