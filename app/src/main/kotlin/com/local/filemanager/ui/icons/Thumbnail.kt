@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -169,12 +170,21 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
       FileRowIcon(kind = kind)
     } else {
       val glass = LocalGlass.current
-      val shape = RoundedCornerShape(20)
-      val frame = if (glass) Modifier.border(1.dp, Color.White.copy(0.52f), shape) else Modifier
+      val page = kind == FileKind.Document
+      val shape = RoundedCornerShape(if (page) 6 else 20)
+      val frame = when {
+        page -> {
+          val ratio = preview.width.toFloat() / preview.height
+          val fit = if (ratio > 1f) Modifier.fillMaxWidth() else Modifier.fillMaxHeight()
+          fit.aspectRatio(ratio).border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+        }
+        glass -> Modifier.fillMaxSize().border(1.dp, Color.White.copy(0.52f), shape)
+        else -> Modifier.fillMaxSize()
+      }
       Image(
         bitmap = preview,
         contentDescription = null,
-        modifier = Modifier.fillMaxSize().then(frame).clip(shape),
+        modifier = frame.clip(shape),
         contentScale = if (kind == FileKind.Document || kind == FileKind.Apk) ContentScale.Fit else ContentScale.Crop,
       )
       if (kind == FileKind.Video) {
