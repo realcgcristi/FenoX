@@ -364,6 +364,7 @@ class TransferService : Service() {
           updates.cancel()
           release()
         }
+        if (result.pastedCount > 0) SettingsStore.get(applicationContext).destination(transfer.destination.path)
         if (transfer.incoming == null) {
           val retry = FileClipboard.finish(transfer.clipboard, result, transfer.plan?.merged.orEmpty())
           if (result.cut) FileClipboard.prune(result.completedSources)

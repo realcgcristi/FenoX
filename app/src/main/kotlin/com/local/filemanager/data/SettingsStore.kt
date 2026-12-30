@@ -256,6 +256,17 @@ class SettingsStore private constructor(context: Context) {
     opened = emptyList()
   }
 
+  private val _destinations = MutableStateFlow(readList("recent_destinations"))
+  internal val destinations = _destinations.asStateFlow()
+
+  internal fun destination(path: String) {
+    val current = _destinations.value
+    if (!path.startsWith('/') || path.contains("/.") || path == current.firstOrNull()) return
+    val next = (listOf(path) + (current - path)).take(12)
+    prefs.edit().putString("recent_destinations", JSONArray(next).toString()).apply()
+    _destinations.value = next
+  }
+
   private val _bookmarks = MutableStateFlow(readList(KEY_BOOKMARKS))
   /** Folder paths bookmarked by the user, newest first. */
   val bookmarks: StateFlow<List<String>> = _bookmarks.asStateFlow()

@@ -103,12 +103,17 @@ internal fun Destination(
   val folder = File(path)
   val scope = rememberCoroutineScope()
   val bookmarks by settings.bookmarks.collectAsState()
+  val destinations by settings.destinations.collectAsState()
   val hidden by settings.hidden.collectAsState()
   val blocked = remember(transfer, path) { transfer?.blocked(path) }
   val tabs = LocalTabs.current?.entries.orEmpty().map { it.path ?: root.path }
-  val shortcuts by produceState<Map<Int, List<File>>>(emptyMap(), transfer, tabs, bookmarks, hidden) {
+  val shortcuts by produceState<Map<Int, List<File>>>(emptyMap(), transfer, tabs, bookmarks, destinations, hidden) {
     if (transfer == null) return@produceState
-    val groups = mapOf(R.string.tabs to tabs, R.string.bookmarks to bookmarks, R.string.destination_recent to settings.opened)
+    val groups = mapOf(
+      R.string.tabs to tabs,
+      R.string.bookmarks to bookmarks,
+      R.string.destination_recent to (destinations + settings.opened),
+    )
     value = withContext(Dispatchers.IO) {
       groups.mapValues { (_, paths) ->
         paths.distinct().map(::File).filter { file ->
