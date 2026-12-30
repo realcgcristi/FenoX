@@ -2,4 +2,9 @@
     <string name="fast_scroll">Быстрая прокрутка</string>
     <string name="fewer_columns">Меньше столбцов</string>
     <string name="more_columns">Больше столбцов</string>
+    <string name="folder_history">История папок</string>
+    <string name="folder_previous">Предыдущая папка</string>
+    <string name="folder_next">Следующая папка</string>
+    <string name="clear_history">Очистить историю</string>
+    <string name="history_hint">Проведите вправо, чтобы вернуться, или влево, чтобы перейти вперёд.</string>
 </resources>

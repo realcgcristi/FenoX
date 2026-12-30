@@ -2,4 +2,9 @@
     <string name="fast_scroll">Derulare rapidă</string>
     <string name="fewer_columns">Mai puține coloane</string>
     <string name="more_columns">Mai multe coloane</string>
+    <string name="folder_history">Istoricul dosarelor</string>
+    <string name="folder_previous">Dosarul anterior</string>
+    <string name="folder_next">Dosarul următor</string>
+    <string name="clear_history">Șterge istoricul</string>
+    <string name="history_hint">Glisează la dreapta pentru a reveni sau la stânga pentru a avansa.</string>
 </resources>

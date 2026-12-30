@@ -16,6 +16,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.material.icons.rounded.History
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -226,8 +227,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 
 @Composable
-fun BrowserScreen(
+internal fun BrowserScreen(
   viewModel: BrowserViewModel,
+  trail: Trail,
+  previous: (() -> Unit)?,
+  next: (() -> Unit)?,
   onPreview: (String) -> Unit,
   onEdit: (String) -> Unit,
   hidden: Boolean,
@@ -358,6 +362,9 @@ fun BrowserScreen(
   ) {
     BrowserContent(
       state = state,
+      trail = trail,
+      previous = previous,
+      next = next,
       clipboard = if (transfers.any { it.matches(clipboard, state.path) }) FileClipboardState() else clipboard,
       snackbarHostState = snackbarHostState,
       onOpenPath = onOpenPath,
@@ -647,6 +654,9 @@ internal fun BrowserContent(
   onQueryChange: (String) -> Unit,
   onSortChange: (SortOption) -> Unit,
   onReset: () -> Unit = {},
+  trail: Trail = remember { Trail() },
+  previous: (() -> Unit)? = null,
+  next: (() -> Unit)? = null,
   clipboard: FileClipboardState = FileClipboardState(),
   onBack: () -> Unit = onNavigateHome,
   onOpenFile: (FileEntry) -> Unit = {},
@@ -710,6 +720,10 @@ internal fun BrowserContent(
   }
   var sortExpanded by remember { mutableStateOf(false) }
   var moreExpanded by remember { mutableStateOf(false) }
+  var history by rememberSaveable { mutableStateOf(false) }
+  if (history) {
+    History(trail, state.path, previous, next, onOpenPath) { history = false }
+  }
 
   val glass = LocalGlass.current
   val backdrop = rememberGlass()
@@ -915,6 +929,14 @@ internal fun BrowserContent(
                   )
                   HorizontalDivider()
                   DropdownMenuItem(
+                    text = { Text(stringResource(R.string.folder_history)) },
+                    leadingIcon = { Icon(Icons.Rounded.History, null) },
+                    onClick = {
+                      moreExpanded = false
+                      history = true
+                    },
+                  )
+                  DropdownMenuItem(
                     modifier = Modifier.semantics { toggleableState = ToggleableState(sizes) },
                     text = { Text(stringResource(R.string.folder_sizes)) },
                     trailingIcon = { Checkbox(checked = sizes, onCheckedChange = null) },
@@ -1099,6 +1121,8 @@ internal fun BrowserContent(
           trackColor = FmBarTrack,
         )
       }
+      val navigate = !searchActive && !selectionMode && !state.busy
+      val folders = Modifier.fillMaxSize().swipe(previous.takeIf { navigate }, next.takeIf { navigate })
       when {
         !state.hasAccess -> Column(
           Modifier.fillMaxSize().padding(24.dp),
@@ -1122,7 +1146,7 @@ internal fun BrowserContent(
           TextButton(modifier = Modifier.crystal(), onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
         }
         state.entries.isEmpty() -> Column(
-          Modifier.fillMaxSize().padding(24.dp),
+          folders.padding(24.dp),
           horizontalAlignment = Alignment.CenterHorizontally,
           verticalArrangement = Arrangement.Center,
         ) {
@@ -1137,7 +1161,7 @@ internal fun BrowserContent(
             TextButton(modifier = Modifier.crystal(), onClick = { onCreate(true) }, enabled = !state.busy) { Text(stringResource(R.string.new_folder)) }
           }
         }
-        else -> Box(Modifier.fillMaxSize()) {
+        else -> Box(folders) {
           val hint = !state.isRoot && !searchActive && !clipboard.isActive
           LazyVerticalGrid(
             state = list,

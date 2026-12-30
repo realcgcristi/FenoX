@@ -21,6 +21,10 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import android.os.Environment
+import com.local.filemanager.ui.browser.Trail
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -68,6 +72,12 @@ fun MainNavigation(settingsStore: SettingsStore) {
   val appContext = context.applicationContext
   val activity = context as? Activity
   val currentKey = backStack.lastOrNull()
+  val root = Environment.getExternalStorageDirectory().absolutePath
+  val trail = remember { Trail() }
+  LaunchedEffect(currentKey) {
+    if (currentKey is Browser) trail.visit(currentKey.path ?: root)
+    if (currentKey == Home) trail.forward.clear()
+  }
   val playback by AudioPlayback.state.collectAsStateWithLifecycle()
   val transfers by TransferService.queue.collectAsStateWithLifecycle()
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
@@ -76,7 +86,22 @@ fun MainNavigation(settingsStore: SettingsStore) {
   val showMiniPlayer = playback.hasTrack && currentKey != AudioPlayer && currentKey !is VideoPlayer
 
   fun goBack() {
+    val leaving = backStack.lastOrNull()
+    if (leaving is Browser && backStack.getOrNull(backStack.lastIndex - 1) is Browser) {
+      trail.forward.add(leaving.path ?: root)
+    }
     if (backStack.size > 1) backStack.removeLastOrNull() else activity?.finish()
+  }
+
+  fun browse(path: String) {
+    val target = Browser(path.takeUnless { it == root })
+    val index = backStack.indexOfLast { it == target }
+    if (index < 0) {
+      trail.forward.clear()
+      backStack.add(target)
+    } else {
+      while (backStack.lastIndex > index) goBack()
+    }
   }
 
   fun goHome() {
@@ -117,7 +142,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
               val vm: HomeViewModel = viewModel { HomeViewModel(FileRepository(appContext)) }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               HomeScreen(
-                onOpenFolder = { path -> backStack.add(Browser(path)) },
+                onOpenFolder = { path -> browse(path ?: root) },
                 onProviders = { backStack.add(Connections) },
                 onTrash = { backStack.add(Bin) },
                 onRemote = { backStack.add(Server) },
@@ -127,7 +152,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 onOpenSettings = { backStack.add(Settings) },
                 viewModel = vm,
                 bookmarks = bookmarks,
-                onOpenBookmark = { path -> backStack.add(Browser(path)) },
+                onOpenBookmark = ::browse,
                 onRemoveBookmark = settingsStore::removeBookmark,
               )
             }
@@ -146,16 +171,12 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 onBack = ::goBack,
                 viewModel = vm,
                 onNavigateHome = { goHome() },
-                onOpenPath = { path ->
-                  val root = android.os.Environment.getExternalStorageDirectory().absolutePath
-                  val target = Browser(path.takeUnless { it == root })
-                  val index = backStack.indexOfLast { it == target }
-                  if (index < 0) {
-                    backStack.add(target)
-                  } else {
-                    while (backStack.lastIndex > index) goBack()
-                  }
-                },
+                onOpenPath = ::browse,
+                trail = trail,
+                previous = if (backStack.getOrNull(backStack.lastIndex - 1) is Browser) ::goBack else null,
+                next = if (trail.forward.isEmpty()) null else ({
+                  trail.forward.removeLastOrNull()?.let { backStack.add(Browser(it.takeUnless { path -> path == root })) }
+                }),
                 onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
                 onPlayAudio = { tracks, index -> playAudio(tracks, index) },
                 bookmarkedPaths = bookmarks,

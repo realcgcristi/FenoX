@@ -2,4 +2,9 @@
     <string name="fast_scroll">快速滚动</string>
     <string name="fewer_columns">减少列数</string>
     <string name="more_columns">增加列数</string>
+    <string name="folder_history">文件夹历史记录</string>
+    <string name="folder_previous">上一个文件夹</string>
+    <string name="folder_next">下一个文件夹</string>
+    <string name="clear_history">清空历史记录</string>
+    <string name="history_hint">向右滑动返回，向左滑动前进。</string>
 </resources>

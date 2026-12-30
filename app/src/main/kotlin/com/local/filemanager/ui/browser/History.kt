@@ -1,0 +1,123 @@
+package com.local.filemanager.ui.browser
+
+import android.os.Environment
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.ui.theme.FmTextSecondary
+import com.local.filemanager.ui.theme.crystal
+import java.io.File
+import kotlin.math.abs
+
+internal class Trail {
+  val forward = mutableStateListOf<String>()
+  val visits = mutableStateListOf<String>()
+
+  fun visit(path: String) {
+    visits.remove(path)
+    visits.add(0, path)
+    if (visits.size > 24) visits.removeAt(visits.lastIndex)
+  }
+}
+
+@Composable
+internal fun Modifier.swipe(previous: (() -> Unit)?, next: (() -> Unit)?): Modifier {
+  val back by rememberUpdatedState(previous)
+  val forward by rememberUpdatedState(next)
+  return pointerInput(Unit) {
+    awaitEachGesture {
+      val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+      if (back == null && forward == null) return@awaitEachGesture
+      val threshold = minOf(size.width * 0.28f, 124.dp.toPx())
+      var horizontal = false
+      while (true) {
+        val move = awaitPointerEvent(PointerEventPass.Initial).changes.singleOrNull() ?: break
+        val delta = move.position - down.position
+        if (!horizontal) {
+          if (abs(delta.y) > viewConfiguration.touchSlop || move.isConsumed) break
+          if (abs(delta.x) < viewConfiguration.touchSlop * 1.5f) {
+            if (!move.pressed) break
+            continue
+          }
+          horizontal = true
+        }
+        move.consume()
+        if (!move.pressed) {
+          if (abs(delta.x) >= threshold && abs(delta.x) > abs(delta.y) * 2) {
+            if (delta.x > 0) back?.invoke() else forward?.invoke()
+          }
+          break
+        }
+      }
+    }
+  }
+}
+
+@Composable
+internal fun History(
+  trail: Trail,
+  path: String,
+  previous: (() -> Unit)?,
+  next: (() -> Unit)?,
+  open: (String) -> Unit,
+  close: () -> Unit,
+) {
+  val root = Environment.getExternalStorageDirectory().path
+  val storage = stringResource(R.string.internal_storage)
+  BrowserSheet(stringResource(R.string.folder_history), close) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+      IconButton(onClick = { close(); previous?.invoke() }, enabled = previous != null, modifier = Modifier.crystal()) {
+        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.folder_previous))
+      }
+      IconButton(onClick = { close(); next?.invoke() }, enabled = next != null, modifier = Modifier.crystal()) {
+        Icon(Icons.AutoMirrored.Rounded.ArrowForward, stringResource(R.string.folder_next))
+      }
+      TextButton(onClick = { trail.visits.clear(); close() }, enabled = trail.visits.any { it != path }) {
+        Text(stringResource(R.string.clear_history))
+      }
+    }
+    Text(
+      stringResource(R.string.history_hint), Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+      style = MaterialTheme.typography.bodyMedium, color = FmTextSecondary,
+    )
+    trail.visits.filterNot { it == path }.forEach { target ->
+      SheetAction(
+        text = {
+          Column {
+            Text(if (target == root) storage else File(target).name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            if (target != root) {
+              Text(storage + target.removePrefix(root), style = MaterialTheme.typography.bodySmall,
+                color = FmTextSecondary, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+            }
+          }
+        },
+        leadingIcon = { Icon(Icons.Rounded.Folder, null) },
+        onClick = { close(); open(target) },
+      )
+    }
+  }
+}

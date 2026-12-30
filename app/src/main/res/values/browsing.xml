@@ -2,4 +2,9 @@
     <string name="fast_scroll">Fast scroll</string>
     <string name="fewer_columns">Fewer columns</string>
     <string name="more_columns">More columns</string>
+    <string name="folder_history">Folder history</string>
+    <string name="folder_previous">Previous folder</string>
+    <string name="folder_next">Next folder</string>
+    <string name="clear_history">Clear history</string>
+    <string name="history_hint">Swipe right to go back or left to go forward.</string>
 </resources>
