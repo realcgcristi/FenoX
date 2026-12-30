@@ -26,6 +26,8 @@ def window():
             prompt = labels.get("Close app")
         if any(text.startswith(("Process system ", "System UI ")) and "responding" in text for text in labels):
             prompt = labels.get("Wait")
+        if "Allow FenoX to send you notifications?" in labels:
+            prompt = labels.get("ALLOW")
         if "Viewing full screen" in labels:
             prompt = labels.get("Got it")
         if prompt is None:
@@ -340,7 +342,7 @@ screen("settings")
 adb("shell", "input", "swipe", "370", "1320", "370", "380", "500")
 time.sleep(1)
 tap("Check for updates")
-find("View releases")
+find("Close")
 screen("updates")
 back()
 adb("shell", "input", "swipe", "375", "460", "375", "1400", "450")
