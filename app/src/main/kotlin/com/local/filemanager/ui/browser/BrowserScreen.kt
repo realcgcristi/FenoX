@@ -818,6 +818,13 @@ internal fun BrowserContent(
           IconButton(onClick = onClearClipboard, enabled = !state.busy, modifier = Modifier.crystal().label(R.string.action_clear_clipboard)) {
             CloseGlyph()
           }
+          val blocked = when {
+            clipboard.paths.any { state.path == it || state.path.startsWith("$it/") } ->
+              stringResource(R.string.paste_error_into_itself)
+            clipboard.mode == ClipboardMode.Cut && clipboard.paths.all { File(it).parent == state.path } ->
+              stringResource(R.string.paste_unchanged, clipboard.count)
+            else -> null
+          }
           val first = File(clipboard.paths.first())
           Column(Modifier.weight(1f)) {
             Text(
@@ -833,14 +840,14 @@ internal fun BrowserContent(
               else -> first.parent.orEmpty().removePrefix(root.path)
             }
             Text(
-              stringResource(R.string.source_folder, source),
+              blocked ?: stringResource(R.string.source_folder, source),
               style = MaterialTheme.typography.bodySmall,
-              color = if (glass) FmTextPrimary else FmTextSecondary,
-              maxLines = 1,
+              color = if (glass || blocked != null) FmTextPrimary else FmTextSecondary,
+              maxLines = if (blocked == null) 1 else 3,
               overflow = TextOverflow.MiddleEllipsis,
             )
           }
-          ActionButton(onClick = onPasteHere, enabled = writable) {
+          ActionButton(onClick = onPasteHere, enabled = writable && blocked == null) {
             PasteGlyph(Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(if (clipboard.mode == ClipboardMode.Cut) R.string.move_here else R.string.copy_here))
