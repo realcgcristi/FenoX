@@ -570,14 +570,20 @@ internal fun Results(
     )
   }
   preview?.let { item ->
-    val index = rows?.items?.indexOf(item) ?: -1
-    if (rows != null && index >= 0) QuickLook(
-      entries = result?.groups?.get(rows.items[index])?.files?.map { it.entry() }
-        ?: rows.subList(maxOf(0, index - 64), minOf(rows.size, index + 65)),
-      start = rows[index].path,
-      onDismiss = { preview = null },
-      onOpen = { preview = null; onOpen(it, rows) },
-    )
+    val index = remember(result, item) { rows?.items?.indexOf(item) ?: -1 }
+    if (rows != null && index >= 0) {
+      val nearby = result?.groups?.get(item)?.files
+        ?: rows.items.subList(maxOf(0, index - 64), minOf(rows.size, index + 65))
+      QuickLook(
+        entries = remember(nearby) { StorageRows(nearby) },
+        start = item.path,
+        onDismiss = { preview = null },
+        onOpen = { preview = null; onOpen(it, rows) },
+        selected = selection.keys,
+        keeper = keeper(item)?.path,
+        onSelect = if (ready) ({ path -> nearby.find { it.path == path }?.let(::toggle) }) else null,
+      )
+    }
   }
   pending?.let { items ->
     Confirm(items, ready, { pending = null }) {

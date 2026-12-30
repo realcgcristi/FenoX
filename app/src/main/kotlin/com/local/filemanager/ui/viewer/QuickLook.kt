@@ -103,6 +103,7 @@ fun QuickLook(
   onOpen: (FileEntry) -> Unit,
   origin: Rect? = null,
   selected: Set<String> = emptySet(),
+  keeper: String? = null,
   onSelect: ((String) -> Unit)? = null,
 ) {
   val files = remember(entries) { entries.filterNot { it.isDirectory } }
@@ -203,9 +204,15 @@ fun QuickLook(
             if (!compact && files.size > 1) Files(index, files.size, Modifier.weight(1f, fill = false), ::select)
             if (onSelect != null) {
               val checked = entry.path in selected
+              val kept = entry.path == keeper
+              val action = when {
+                kept -> R.string.storage_kept
+                checked -> R.string.deselect_item
+                else -> R.string.select_item
+              }
               IconToggleButton(
-                checked, { onSelect(entry.path) }, enabled = ready,
-                modifier = Modifier.label(if (checked) R.string.deselect_item else R.string.select_item),
+                checked, { onSelect(entry.path) }, enabled = ready && !kept,
+                modifier = Modifier.label(action),
               ) { SelectionCheckGlyph(checked) }
             }
             IconButton(enabled = ready, onClick = {

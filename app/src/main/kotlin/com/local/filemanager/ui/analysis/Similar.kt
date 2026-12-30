@@ -94,8 +94,12 @@ internal fun Similar(
   val keepers = remember(result) { mutableStateMapOf<Photo, Photo>() }
   val selected = remember(result) { mutableStateMapOf<Photo, Photo>() }
   var pending by remember(result) { mutableStateOf<Map<Photo, Photo>?>(null) }
-  var preview by remember(result) { mutableStateOf<Pair<List<FileEntry>, String>?>(null) }
+  var preview by remember(result) { mutableStateOf<Pair<List<Photo>, String>?>(null) }
   val picking = selected.isNotEmpty()
+  fun toggle(photo: Photo, keeper: Photo) {
+    if (!ready || photo == keeper) return
+    if (photo in selected) selected.remove(photo) else selected[photo] = keeper
+  }
   fun back() {
     if (picking) selected.clear() else onBack()
   }
@@ -190,8 +194,8 @@ internal fun Similar(
                 val keeper = keepers[first] ?: first
                 Shot(
                   photo, ready, photo == keeper, photo in selected,
-                  compare = { preview = group.map { it.file.entry() } to photo.file.path },
-                  toggle = { if (photo in selected) selected.remove(photo) else selected[photo] = keeper },
+                  compare = { preview = group to photo.file.path },
+                  toggle = { toggle(photo, keeper) },
                   keep = {
                     keepers[first] = photo
                     selected.remove(photo)
@@ -205,11 +209,17 @@ internal fun Similar(
       }
     }
   }
-  preview?.let { (entries, start) ->
-    QuickLook(entries, start, onDismiss = { preview = null }, onOpen = {
-      preview = null
-      onOpen(it, entries)
-    })
+  preview?.let { (group, start) ->
+    val keeper = keepers[group.first()] ?: group.first()
+    val entries = remember(group) { group.map { it.file.entry() } }
+    QuickLook(
+      entries, start,
+      onDismiss = { preview = null },
+      onOpen = { preview = null; onOpen(it, entries) },
+      selected = group.mapNotNullTo(mutableSetOf()) { if (it in selected) it.file.path else null },
+      keeper = keeper.file.path,
+      onSelect = if (ready) ({ path -> group.find { it.file.path == path }?.let { toggle(it, keeper) } }) else null,
+    )
   }
   pending?.let { pairs ->
     Confirm(pairs.keys.map { it.file }, ready, dismiss = { pending = null }) {

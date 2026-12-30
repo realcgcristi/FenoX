@@ -822,7 +822,7 @@ internal fun BrowserContent(
   var preview by rememberSaveable(state.path) { mutableStateOf<String?>(null) }
   var origin by remember { mutableStateOf<Rect?>(null) }
   preview?.let { start ->
-    if (!state.loading && !state.searching) QuickLook(
+    if (!state.loading && (!state.searching || state.entries.isNotEmpty())) QuickLook(
       entries = state.entries,
       start = start,
       onDismiss = { preview = null },
@@ -832,7 +832,7 @@ internal fun BrowserContent(
       },
       origin = origin,
       selected = state.selectedPaths,
-      onSelect = onToggleEntry.takeUnless { state.busy },
+      onSelect = onToggleEntry.takeUnless { state.busy || state.searching },
     )
   }
   var searchActive by rememberSaveable { mutableStateOf(false) }
