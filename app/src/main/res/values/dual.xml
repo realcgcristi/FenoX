@@ -1,0 +1,9 @@
+<resources>
+    <string name="dual_panes">Dual panes</string>
+    <string name="dual_hint">Hold and drag to the other pane</string>
+    <string name="dual_transfer">Transfer</string>
+    <string name="dual_to">To %1$s</string>
+    <string name="dual_same">Choose a different destination folder</string>
+    <string name="dual_open">Open %1$s in the file browser</string>
+    <string name="dual_select">%1$s %2$s</string>
+</resources>

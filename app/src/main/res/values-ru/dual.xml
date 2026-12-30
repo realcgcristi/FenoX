@@ -1,0 +1,9 @@
+<resources>
+    <string name="dual_panes">Две панели</string>
+    <string name="dual_hint">Удерживайте и перетащите на другую панель</string>
+    <string name="dual_transfer">Передать</string>
+    <string name="dual_to">В папку %1$s</string>
+    <string name="dual_same">Выберите другую папку назначения</string>
+    <string name="dual_open">Открыть %1$s в файловом менеджере</string>
+    <string name="dual_select">%1$s %2$s</string>
+</resources>

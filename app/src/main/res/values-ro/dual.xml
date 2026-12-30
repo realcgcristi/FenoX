@@ -1,0 +1,9 @@
+<resources>
+    <string name="dual_panes">Două panouri</string>
+    <string name="dual_hint">Ține apăsat și trage în celălalt panou</string>
+    <string name="dual_transfer">Transferă</string>
+    <string name="dual_to">În %1$s</string>
+    <string name="dual_same">Alege alt dosar de destinație</string>
+    <string name="dual_open">Deschide %1$s în managerul de fișiere</string>
+    <string name="dual_select">%1$s %2$s</string>
+</resources>

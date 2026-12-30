@@ -1,0 +1,9 @@
+<resources>
+    <string name="dual_panes">双窗格</string>
+    <string name="dual_hint">长按并拖到另一个窗格</string>
+    <string name="dual_transfer">传输</string>
+    <string name="dual_to">目标文件夹为 %1$s</string>
+    <string name="dual_same">请选择其他目标文件夹</string>
+    <string name="dual_open">在文件管理器中打开 %1$s</string>
+    <string name="dual_select">%1$s%2$s</string>
+</resources>

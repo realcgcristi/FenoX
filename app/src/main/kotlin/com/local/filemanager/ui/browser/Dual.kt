@@ -1,0 +1,412 @@
+package com.local.filemanager.ui.browser
+
+import android.os.Environment
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.local.filemanager.R
+import com.local.filemanager.data.ClipboardMode
+import com.local.filemanager.data.FileClipboardState
+import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.formatSize
+import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.ui.icons.CloseGlyph
+import com.local.filemanager.ui.icons.FolderBadge
+import com.local.filemanager.ui.icons.FolderThumbnail
+import com.local.filemanager.ui.icons.OpenWithGlyph
+import com.local.filemanager.ui.icons.SelectionCheckGlyph
+import com.local.filemanager.ui.icons.Thumbnail
+import com.local.filemanager.ui.icons.label
+import com.local.filemanager.ui.icons.rememberFolder
+import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.FmCardBg
+import com.local.filemanager.ui.theme.FmPrimary
+import com.local.filemanager.ui.theme.FmTextSecondary
+import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.theme.popup
+import java.io.File
+import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.drop
+
+private class Pane(
+  val model: BrowserViewModel,
+  state: State<BrowserUiState>,
+  val list: LazyListState,
+  val visit: (String) -> Unit,
+) {
+  val folder by state
+  var bounds by mutableStateOf(Rect.Zero)
+
+  fun up() {
+    if (!folder.isRoot) File(folder.path).parent?.let(visit)
+  }
+}
+
+@Composable
+private fun pane(start: String): Pane {
+  val context = LocalContext.current.applicationContext
+  var path by rememberSaveable { mutableStateOf(start) }
+  return key(path) {
+    val owner = remember {
+      object : ViewModelStoreOwner {
+        override val viewModelStore = ViewModelStore()
+      }
+    }
+    DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
+    val model: BrowserViewModel = viewModel(viewModelStoreOwner = owner) {
+      BrowserViewModel(FileRepository(context), path, SettingsStore.get(context))
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.refresh() }
+    LaunchedEffect(model) { TransferService.revision.drop(1).collect { model.refresh() } }
+    val state = model.uiState.collectAsStateWithLifecycle()
+    val list = rememberLazyListState()
+    remember(model) { Pane(model, state, list) { path = it } }
+  }
+}
+
+private class Drop(val source: Pane, val target: Pane) {
+  val paths = source.model.uiState.value.selectedPaths
+  val destination = target.folder.path
+  var point by mutableStateOf(Offset.Zero)
+  val hovering by derivedStateOf { point in target.bounds }
+
+  fun error(): Int? = when {
+    paths.isEmpty() || paths != source.model.uiState.value.selectedPaths -> R.string.paste_error_not_found
+    destination == source.folder.path -> R.string.dual_same
+    paths.any { destination == it || destination.startsWith("$it/") } -> R.string.paste_error_into_itself
+    target.folder.loading -> R.string.loading
+    target.folder.error != null || !target.folder.hasAccess -> R.string.folder_unreadable
+    else -> null
+  }
+
+  @Composable
+  fun title() = paths.singleOrNull()?.let { File(it).name } ?: stringResource(R.string.selected_count, paths.size)
+}
+
+@Composable
+internal fun Dual(
+  path: String,
+  onClose: () -> Unit,
+  onBrowse: (String) -> Unit,
+  onOpen: (FileEntry, List<FileEntry>) -> Unit,
+) {
+  val context = LocalContext.current
+  val hidden by SettingsStore.get(context).hidden.collectAsStateWithLifecycle()
+  val first = pane(path)
+  val second = pane(Environment.getExternalStorageDirectory().absolutePath)
+  var primary by rememberSaveable { mutableStateOf(true) }
+  val active = if (primary) first else second
+  val source = when {
+    first.folder.selectedPaths.isNotEmpty() -> first
+    second.folder.selectedPaths.isNotEmpty() -> second
+    else -> null
+  }
+  var drag by remember(first, second) { mutableStateOf<Drop?>(null) }
+  var pending by remember(first, second) { mutableStateOf<Drop?>(null) }
+
+  fun warn(message: Int) = Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+
+  fun offer(drop: Drop) {
+    val error = drop.error()
+    if (error == null) pending = drop else warn(error)
+  }
+
+  BackHandler {
+    when {
+      drag != null -> drag = null
+      source != null -> source.model.clearSelection()
+      active.folder.isRoot -> onClose()
+      else -> active.up()
+    }
+  }
+
+  pending?.let { drop ->
+    fun send(cut: Boolean) {
+      if (pending !== drop) return
+      pending = null
+      drop.error()?.let { return warn(it) }
+      val files = FileClipboardState(if (cut) ClipboardMode.Cut else ClipboardMode.Copy, drop.paths.distinct())
+      if (TransferService.enqueue(context, files, File(drop.destination))) drop.source.model.clearSelection()
+      else warn(R.string.clipboard_busy)
+    }
+    AlertDialog(
+      modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
+      containerColor = FmCardBg.panel(),
+      onDismissRequest = { pending = null },
+      title = { Text(drop.title(), maxLines = 2, overflow = TextOverflow.MiddleEllipsis) },
+      text = {
+        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+          Text(stringResource(R.string.source_folder, drop.source.folder.path))
+          Text(stringResource(R.string.dual_to, drop.destination), style = MaterialTheme.typography.titleMedium)
+        }
+      },
+      confirmButton = {
+        TextButton(onClick = { send(true) }) { Text(stringResource(R.string.move_here)) }
+        ActionButton(onClick = { send(false) }) { Text(stringResource(R.string.copy_here)) }
+      },
+      dismissButton = {
+        TextButton(onClick = { pending = null }) { Text(stringResource(R.string.rename_cancel)) }
+      },
+    )
+  }
+
+  Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).safeDrawingPadding().padding(10.dp)) {
+    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+      IconButton(
+        onClick = { if (source != null) source.model.clearSelection() else onClose() },
+        modifier = Modifier.crystal().label(if (source != null) R.string.rename_cancel else R.string.properties_close),
+      ) { CloseGlyph() }
+      Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+        Text(
+          if (source == null) stringResource(R.string.dual_panes)
+          else stringResource(R.string.selected_count, source.folder.selectedPaths.size),
+          style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+        if (source == null) {
+          Text(stringResource(R.string.dual_hint), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary)
+        }
+      }
+      if (source != null) {
+        ActionButton(onClick = { offer(Drop(source, if (source === first) second else first)) }) {
+          Text(stringResource(R.string.dual_transfer))
+        }
+      }
+    }
+
+    var frame by remember { mutableStateOf(Rect.Zero) }
+    BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { frame = it.boundsInRoot() }) {
+      @Composable
+      fun Panel(pane: Pane, other: Pane, modifier: Modifier) {
+        val hovered = drag?.let { it.target === pane && it.hovering } == true
+        Directory(
+          pane, other, hidden, modifier, hovered, onBrowse, onOpen,
+          focus = { primary = pane === first },
+          move = { drag = it },
+          release = {
+            if (drag === it && it.hovering) offer(it)
+            drag = null
+          },
+        )
+      }
+
+      val spacing = Arrangement.spacedBy(10.dp)
+      if (maxWidth >= 600.dp || maxWidth > maxHeight) {
+        Row(Modifier.fillMaxSize(), horizontalArrangement = spacing) {
+          Panel(first, second, Modifier.weight(1f))
+          Panel(second, first, Modifier.weight(1f))
+        }
+      } else {
+        Column(Modifier.fillMaxSize(), verticalArrangement = spacing) {
+          Panel(first, second, Modifier.weight(1f))
+          Panel(second, first, Modifier.weight(1f))
+        }
+      }
+      drag?.let { drop ->
+        Text(
+          drop.title(),
+          Modifier.offset {
+            val point = drop.point - frame.topLeft
+            val end = (frame.width - 168.dp.toPx()).coerceAtLeast(0f)
+            IntOffset(
+              (point.x - 84.dp.toPx()).coerceIn(0f, end).roundToInt(),
+              (point.y - 64.dp.toPx()).coerceAtLeast(0f).roundToInt(),
+            )
+          }.width(168.dp).background(FmPrimary, RoundedCornerShape(24.dp)).padding(horizontal = 16.dp, vertical = 10.dp),
+          color = MaterialTheme.colorScheme.onPrimary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun Directory(
+  pane: Pane,
+  other: Pane,
+  hidden: Boolean,
+  modifier: Modifier,
+  hovered: Boolean,
+  onBrowse: (String) -> Unit,
+  onOpen: (FileEntry, List<FileEntry>) -> Unit,
+  focus: () -> Unit,
+  move: (Drop?) -> Unit,
+  release: (Drop) -> Unit,
+) {
+  val state = pane.folder
+  val colors = MaterialTheme.colorScheme
+  val shape = RoundedCornerShape(24.dp)
+  val haptics = LocalHapticFeedback.current
+  val title = if (state.isRoot) stringResource(R.string.internal_storage)
+    else state.segments.joinToString("/") { it.name }
+  val outline = if (hovered) Modifier.border(3.dp, FmPrimary, shape) else Modifier
+  Column(
+    modifier.fillMaxSize().onGloballyPositioned { pane.bounds = it.boundsInRoot() }
+      .semantics { paneTitle = title }.clip(shape).background(FmCardBg.panel()).crystal(shape).then(outline),
+  ) {
+    Row(
+      Modifier.fillMaxWidth().background(if (hovered) colors.secondaryContainer else colors.surfaceContainerHigh.panel()),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      IconButton(
+        enabled = !state.isRoot,
+        onClick = {
+          focus()
+          pane.up()
+        },
+      ) { Icon(Icons.Rounded.ArrowUpward, stringResource(R.string.navigate_up)) }
+      Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+      val description = stringResource(R.string.dual_open, title)
+      IconButton(onClick = { onBrowse(state.path) }, modifier = Modifier.semantics { contentDescription = description }) {
+        OpenWithGlyph()
+      }
+    }
+    val message = when {
+      !state.hasAccess -> R.string.permission_denied
+      state.error == FolderError.Missing -> R.string.folder_missing
+      state.error != null -> R.string.folder_unreadable
+      state.loading -> R.string.loading
+      state.entries.isEmpty() -> R.string.empty_folder
+      else -> null
+    }
+    if (message != null) {
+      Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+      ) {
+        Text(stringResource(message), style = MaterialTheme.typography.bodyMedium, color = FmTextSecondary)
+        if (!state.hasAccess || state.error != null) {
+          TextButton(onClick = pane.model::refresh) { Text(stringResource(R.string.folder_retry)) }
+        }
+      }
+    } else LazyColumn(state = pane.list) {
+      items(state.entries, key = { it.path }) { entry ->
+        val checked = entry.path in state.selectedPaths
+        var origin by remember { mutableStateOf(Offset.Zero) }
+        fun toggle() {
+          focus()
+          other.model.clearSelection()
+          pane.model.toggleEntry(entry.path)
+        }
+        Row(
+          Modifier.fillMaxWidth().background(if (checked) colors.secondaryContainer else FmCardBg.panel())
+            .semantics { selected = checked }
+            .clickable {
+              if (state.selectedPaths.isNotEmpty()) toggle()
+              else {
+                focus()
+                if (entry.isDirectory) pane.visit(entry.path) else onOpen(entry, state.entries)
+              }
+            }
+            .onGloballyPositioned { origin = it.positionInRoot() }
+            .pointerInput(pane, other, entry.path) {
+              var item: Drop? = null
+              detectDragGesturesAfterLongPress(
+                onDragStart = { start ->
+                  focus()
+                  other.model.clearSelection()
+                  if (entry.path !in pane.model.uiState.value.selectedPaths) pane.model.toggleEntry(entry.path)
+                  haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                  item = Drop(pane, other).apply { point = origin + start }
+                  move(item)
+                },
+                onDrag = { change, _ ->
+                  change.consume()
+                  item?.point = origin + change.position
+                },
+                onDragEnd = { item?.let(release) },
+                onDragCancel = { move(null) },
+              )
+            }.padding(start = 12.dp, top = 5.dp, bottom = 5.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          val folder = if (entry.isDirectory) rememberFolder(entry, hidden, state.revision) else null
+          if (folder != null) FolderThumbnail(folder, Modifier.size(40.dp), FolderBadge.None)
+          else Thumbnail(entry, Modifier.size(40.dp))
+          Column(Modifier.weight(1f).padding(start = 10.dp)) {
+            Text(entry.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            val detail = if (folder == null) formatSize(entry.sizeBytes)
+              else folder.count?.let { pluralStringResource(R.plurals.items_count, it, it) }
+                ?: stringResource(R.string.properties_type_folder)
+            Text(detail, style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
+          }
+          val action = stringResource(if (checked) R.string.deselect_item else R.string.select_item)
+          val label = stringResource(R.string.dual_select, action, entry.name)
+          IconButton(onClick = ::toggle, modifier = Modifier.semantics { contentDescription = label }) {
+            SelectionCheckGlyph(checked)
+          }
+        }
+      }
+    }
+  }
+}
