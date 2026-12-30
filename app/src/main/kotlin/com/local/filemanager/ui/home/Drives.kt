@@ -94,9 +94,12 @@ internal fun Drives(open: (String) -> Unit) {
     if (result.resultCode != android.app.Activity.RESULT_OK) return@rememberLauncherForActivityResult
     runCatching {
       check(wanted == null || tree.belongs(wanted))
-      val flags = intent.flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-      check(flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
-      resolver.takePersistableUriPermission(tree, flags)
+      check(intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+      if (intent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION != 0) {
+        resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+      } else {
+        resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+      }
       revision++
       open(tree.toString())
     }.onFailure { unavailable() }
