@@ -70,12 +70,13 @@ internal class Receipts private constructor(context: Context) {
     val retry = plan.retry
     if (retry != null) {
       check(!retry.active && retry in list())
-      if (identity != retry.directoryId) {
-        val rebase = mapping(retry)
-        check(rebase(retry.directoryId) == identity)
-        for (step in pending(id, rebase)) {
+      val mount = mapping(retry)
+      check((mount?.invoke(retry.directoryId) ?: retry.directoryId) == identity)
+      if (mount != null) {
+        for (step in pending(id, mount)) {
+          val original = plan.bySource[step.source.path]?.original ?: step.original
           db.execSQL("UPDATE steps SET original=?, parent=?, serial=? WHERE job=? AND source=?",
-            arrayOf(step.original, step.parent, step.partial?.identity, id, step.source.path))
+            arrayOf(original, step.parent, step.partial?.identity, id, step.source.path))
         }
       }
       db.execSQL("UPDATE jobs SET owner=?, directoryId=? WHERE id=?", arrayOf(process, identity, id))
@@ -104,15 +105,16 @@ internal class Receipts private constructor(context: Context) {
     }
   }
 
-  private fun mapping(job: Receipt): (String) -> String {
+  private fun mapping(job: Receipt): ((String) -> String)? {
     val directory = checkNotNull(stamp(job.folder.path, true))
-    if (job.directoryId == directory) return { it }
-    // a reboot can renumber the emulated mount. retain every inode and source timestamp.
-    check(boot != null && job.folder.startsWith(root) && Environment.isExternalStorageEmulated(root))
     val previous = db.rawQuery("SELECT boot, root FROM mounts WHERE job=?", arrayOf(job.id)).use { cursor ->
-      check(cursor.moveToFirst() && cursor.getInt(0) < boot)
+      if (boot == null || !cursor.moveToFirst() || cursor.getInt(0) >= boot) {
+        check(job.directoryId == directory)
+        return null
+      }
       cursor.getString(1)
     }
+    check(job.folder.startsWith(root) && Environment.isExternalStorageEmulated(root))
     val current = checkNotNull(stamp(root.path, true))
     check(previous.substringAfter(':') == current.substringAfter(':'))
     val from = previous.substringBefore(':')
@@ -194,7 +196,19 @@ internal class Receipts private constructor(context: Context) {
 
   private fun remaining(job: Receipt): List<Step> {
     check(job.folder.available(root))
-    return pending(job.id, mapping(job)).filter { step ->
+    val mount = mapping(job)
+    return pending(job.id, mount ?: { it }).map { step ->
+      if (mount == null || !job.interrupted || step.replace != null) return@map step
+      val current = version(step.source) ?: return@map step
+      // remounting can reset ctime and expose a different subsecond mtime through fuse.
+      // only a verified partial can use second precision. stream rechecks its entire prefix.
+      val before = step.original.split(':')
+      val after = current.split(':')
+      val staged = step.partial?.let { it.valid(step.target) && it.file.isFile && it.file.length() > 0 } == true
+      if (before.take(4) == after.take(4) && (before.getOrNull(5) == after.getOrNull(5) || staged)) {
+        step.copy(original = current)
+      } else step
+    }.filter { step ->
       (!job.interrupted || step.replace == null) && step.source.startsWith(root) && step.target.startsWith(job.folder) &&
         step.ready() && step.target.parentFile?.available(root) == true &&
         !TransferService.inUse(step.source.path) && !TransferService.inUse(step.target.path) &&
@@ -238,7 +252,7 @@ internal class Receipts private constructor(context: Context) {
       if (job.active) continue
       transaction {
         if (list().none { it.id == job.id && !it.active }) return@transaction
-        val entries = runCatching { pending(job.id, mapping(job)) }.getOrElse { pending(job.id) }
+        val entries = runCatching { pending(job.id, mapping(job) ?: { it }) }.getOrElse { pending(job.id) }
         val cleared = entries.all { entry ->
           val part = entry.partial ?: return@all true
           !part.file.exists() || part.valid(entry.target) && Trash.move(context, listOf(part.file.path)) {
