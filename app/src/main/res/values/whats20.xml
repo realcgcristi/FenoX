@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="new_find">found it? open the containing folder and fenox highlights the file for you.</string>
     <string name="new_verify">merge folders, review name conflicts and verify large copies as you go.</string>
     <string name="new_scan">scan pages into a searchable PDF. cover private text before sharing an image.</string>

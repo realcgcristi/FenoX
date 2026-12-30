@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="sort_rules">Sorting rules</string>
     <string name="rule_new">New rule</string>
     <string name="rule_prefix">Name starts with</string>

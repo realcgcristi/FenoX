@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="just_added">Just added</string>
     <string name="all_apps">All apps</string>
 </resources>
