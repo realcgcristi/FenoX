@@ -1,6 +1,7 @@
 package com.local.filemanager.data
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.os.Environment
 import java.io.File
 import java.util.Locale
@@ -16,6 +17,9 @@ data class AnalysisCategoryStat(
 )
 
 data class InstalledApp(val name: String, val packageName: String, val bytes: Long)
+
+internal fun ApplicationInfo.packageBytes(): Long =
+  (listOfNotNull(sourceDir) + splitSourceDirs.orEmpty()).sumOf { File(it).length() }
 
 data class CacheEntry(
   val appName: String,
@@ -82,7 +86,7 @@ class StorageAnalyzer(private val context: Context) {
     return freed
   }
 
-  private fun categoryFor(name: String): AnalysisCategory {
+  internal fun categoryFor(name: String): AnalysisCategory {
     val ext = name.substringAfterLast('.', "").lowercase(Locale.US)
     return when (ext) {
       "jpg", "jpeg", "avif", "png", "gif", "webp", "bmp", "heic", "heif", "tif", "tiff", "svg", "dng", "raw" ->
@@ -106,10 +110,9 @@ class StorageAnalyzer(private val context: Context) {
     val apps = runCatching { pm.getInstalledApplications(0) }.getOrDefault(emptyList())
     return apps.mapNotNull { app ->
       job.ensureActive()
-      if ((app.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0) return@mapNotNull null
+      if ((app.flags and ApplicationInfo.FLAG_SYSTEM) != 0) return@mapNotNull null
       runCatching {
-        val bytes = (listOfNotNull(app.sourceDir) + app.splitSourceDirs.orEmpty()).sumOf { File(it).length() }
-        InstalledApp(app.loadLabel(pm).toString(), app.packageName, bytes)
+        InstalledApp(app.loadLabel(pm).toString(), app.packageName, app.packageBytes())
       }.getOrNull()
     }.sortedByDescending { it.bytes }
   }

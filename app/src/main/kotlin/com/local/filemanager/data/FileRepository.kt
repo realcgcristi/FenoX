@@ -11,6 +11,7 @@ import android.os.Environment
 import android.os.StatFs
 import android.os.SystemClock
 import android.provider.MediaStore
+import android.provider.MediaStore.Files.FileColumns
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
@@ -107,16 +108,16 @@ class FileRepository(private val context: Context) {
 
   fun loadHomeStats(): HomeStats {
     val storage = storageInfo()
-    val weekAgoSeconds = (System.currentTimeMillis() - 7L * 24 * 60 * 60 * 1000) / 1000
+    val (documents, recent) = fileStats()
     return HomeStats(
       storage = storage,
       images = mediaStats(MediaStore.Images.Media.EXTERNAL_CONTENT_URI),
       audio = mediaStats(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI),
       video = mediaStats(MediaStore.Video.Media.EXTERNAL_CONTENT_URI),
-      documents = dirStats(File(root, Environment.DIRECTORY_DOCUMENTS)),
+      documents = documents,
       downloads = dirStats(File(root, Environment.DIRECTORY_DOWNLOADS)),
       apps = appStats(),
-      newFiles = newFilesStats(weekAgoSeconds),
+      newFiles = recent,
     )
   }
 
@@ -244,28 +245,52 @@ class FileRepository(private val context: Context) {
     return CategoryStats(size, count)
   }
 
-  private fun newFilesStats(sinceSeconds: Long): CategoryStats {
-    var size = 0L
-    var count = 0
-    try {
+  private fun fileStats(): Pair<CategoryStats, CategoryStats> {
+    val since = System.currentTimeMillis() - 7L * 86_400_000L
+    var documents = 0L
+    var documentCount = 0
+    var recent = 0L
+    var recentCount = 0
+    fun add(category: AnalysisCategory, modified: Long, bytes: Long) {
+      if (category == AnalysisCategory.Documents) {
+        documents += bytes
+        documentCount++
+      }
+      if (modified >= since) {
+        recent += bytes
+        recentCount++
+      }
+    }
+
+    val show = hidden
+    val analysis = cached(version, show)
+    if (analysis != null) {
+      for (item in analysis.files) add(item.category ?: continue, item.modified, item.bytes)
+    } else {
+      // use the media index to avoid walking every folder on startup
+      val directory = root.path
+      val data = "$directory/Android/data/"
+      val obb = "$directory/Android/obb/"
       val collection = MediaStore.Files.getContentUri("external")
-      val projection = arrayOf(MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.DATE_MODIFIED)
-      val selection = "${MediaStore.MediaColumns.DATE_MODIFIED} >= ?"
-      context.contentResolver
-        .query(collection, projection, selection, arrayOf(sinceSeconds.toString()), null)
-        ?.use { cursor ->
-          val sizeIndex = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
+      val projection = arrayOf(FileColumns.DATA, FileColumns.SIZE, FileColumns.DATE_MODIFIED)
+      val media = "${FileColumns.MEDIA_TYPE_IMAGE},${FileColumns.MEDIA_TYPE_AUDIO},${FileColumns.MEDIA_TYPE_VIDEO}"
+      val selection = "${FileColumns.SIZE} IS NOT NULL AND ${FileColumns.DATA} LIKE ? AND " +
+        "(${FileColumns.DATE_MODIFIED} >= ? OR ${FileColumns.MEDIA_TYPE} NOT IN ($media))"
+      val args = arrayOf("$directory/%", (since / 1000L).toString())
+      try {
+        context.contentResolver.query(collection, projection, selection, args, null)?.use { cursor ->
           while (cursor.moveToNext()) {
-            if (!cursor.isNull(sizeIndex)) {
-              size += cursor.getLong(sizeIndex)
-              count++
-            }
+            val path = cursor.getString(0) ?: continue
+            if (!show && "/." in path) continue
+            if (path.startsWith(data) || path.startsWith(obb) || Trash.reserved(path) || FileOperations.staging(path)) continue
+            add(analyzer.categoryFor(path.substringAfterLast('/')), cursor.getLong(2) * 1000L, cursor.getLong(1))
           }
         }
-    } catch (_: Exception) {
-      // Ignore and report zero.
+      } catch (_: Exception) {
+        return dirStats(File(root, Environment.DIRECTORY_DOCUMENTS)) to CategoryStats()
+      }
     }
-    return CategoryStats(size, count)
+    return CategoryStats(documents, documentCount) to CategoryStats(recent, recentCount)
   }
 
   private fun dirStats(dir: File): CategoryStats {
@@ -296,13 +321,7 @@ class FileRepository(private val context: Context) {
       val apps = pm.getInstalledApplications(0).filter {
         (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0
       }
-      var size = 0L
-      for (app in apps) {
-        val source = app.sourceDir ?: continue
-        val apk = File(source)
-        if (apk.exists()) size += apk.length()
-      }
-      CategoryStats(size, apps.size)
+      CategoryStats(apps.sumOf { it.packageBytes() }, apps.size)
     } catch (_: Exception) {
       CategoryStats()
     }
@@ -330,14 +349,16 @@ class FileRepository(private val context: Context) {
 
   // ---- Storage analysis ----
 
+  private fun cached(start: Long, show: Boolean): AnalysisStats? {
+    val last = snapshot ?: return null
+    if (last.version != start || last.hidden != show || SystemClock.elapsedRealtime() - last.scanned >= 15_000L) return null
+    return last.result.get()
+  }
+
   suspend fun loadAnalysis(force: Boolean = false, progress: (Int) -> Unit = {}): AnalysisStats {
     val start = version
     val show = hidden
-    if (!force) snapshot?.let {
-      if (it.version == start && it.hidden == show && SystemClock.elapsedRealtime() - it.scanned < 15_000L) {
-        it.result.get()?.let { result -> return result }
-      }
-    }
+    if (!force) cached(start, show)?.let { return it }
     val stats = analyzer.analyze(root, show, storageInfo(), progress)
     snapshot = Snapshot(start, show, stats)
     return stats
