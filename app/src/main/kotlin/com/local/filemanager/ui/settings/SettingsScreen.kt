@@ -43,7 +43,7 @@ import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.Icon
+import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
@@ -87,7 +87,10 @@ import com.local.filemanager.ui.theme.LocalOpaque
 import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.source
 import com.local.filemanager.ui.theme.rememberGlass
+import com.local.filemanager.data.Style
 import com.local.filemanager.data.ThemeMode
+import androidx.compose.material.icons.rounded.Grain
+import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.theme.FileManagerTheme
@@ -176,8 +179,9 @@ internal fun SettingsContent(
       Modifier.selectableGroup().height(IntrinsicSize.Min),
       horizontalArrangement = spacing,
     ) {
-      Choice(0, 1, !glass, "Material 3", Icons.Rounded.Category) { prefs.glass(false) }
-      Choice(1, 1, glass, "Liquid Glass", Icons.Rounded.BlurOn) { prefs.glass(true) }
+      Choice(0, 2, !glass && !LocalDots.current, "Material 3", Icons.Rounded.Category) { prefs.style(Style.Material) }
+      Choice(1, 2, glass, "Liquid Glass", Icons.Rounded.BlurOn) { prefs.style(Style.Glass) }
+      Choice(2, 2, LocalDots.current, "Nothing OS", Icons.Rounded.Grain) { prefs.style(Style.Dots) }
     }
     Column(Modifier.padding(top = if (glass) 12.dp else 16.dp), verticalArrangement = gap) {
       if (glass) {

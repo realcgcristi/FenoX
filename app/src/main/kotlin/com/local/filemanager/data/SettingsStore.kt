@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 
+enum class Style { Material, Glass, Dots }
+
 enum class ThemeMode { System, Light, Dark, Amoled }
 
 /** Screen transition style. [Instant] skips animations to save CPU on slower devices. */
@@ -49,14 +51,17 @@ class SettingsStore private constructor(context: Context) {
   private val prefs = context.applicationContext
     .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-  private val _glass = MutableStateFlow(prefs.getBoolean("liquid_glass", false))
-  val glass = _glass.asStateFlow()
+  private val _style = MutableStateFlow(
+    Style.entries.find { it.name == prefs.getString("style", null) }
+      ?: if (prefs.getBoolean("liquid_glass", false)) Style.Glass else Style.Material,
+  )
+  val style = _style.asStateFlow()
   private val _opaque = MutableStateFlow(prefs.getBoolean("reduce_transparency", false))
   val opaque = _opaque.asStateFlow()
 
-  fun glass(enabled: Boolean) {
-    prefs.edit().putBoolean("liquid_glass", enabled).apply()
-    _glass.value = enabled
+  fun style(value: Style) {
+    prefs.edit().putString("style", value.name).apply()
+    _style.value = value
   }
 
   fun opaque(enabled: Boolean) {

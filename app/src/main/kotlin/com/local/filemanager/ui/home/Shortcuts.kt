@@ -34,7 +34,7 @@ import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
+import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -61,6 +61,7 @@ import com.local.filemanager.data.HomeLayout
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.crystal
 import java.io.File
 
@@ -134,7 +135,7 @@ internal fun shortcuts(
   val total = stringResource(R.string.size_with_count, formatSize(stats.newFiles.sizeBytes), stats.newFiles.count)
   val groups = linkedMapOf(
     R.string.glass_device to listOf(link(HomeCategory.StorageAnalysis, Icons.Outlined.PieChart, used)),
-    R.string.categories to listOf(downloads) + (if (LocalGlass.current) media + files else files + media),
+    R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current) media + files else files + media),
     R.string.home_actions to listOf(
       link(HomeCategory.NewFiles, Icons.Outlined.NewReleases, total),
       link(HomeCategory.Opened, Icons.Outlined.History),

@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.data.AppLanguage
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.Style
 import com.local.filemanager.data.ThemeMode
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.ui.theme.FileManagerTheme
@@ -88,9 +89,12 @@ abstract class FenoXActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
       }
 
-      val glass by settings.glass.collectAsStateWithLifecycle()
+      val style by settings.style.collectAsStateWithLifecycle()
       val opaque by settings.opaque.collectAsStateWithLifecycle()
-      FileManagerTheme(darkTheme = darkTheme, glass = glass, opaque = opaque, amoled = themeMode == ThemeMode.Amoled) {
+      FileManagerTheme(
+        darkTheme = darkTheme, glass = style == Style.Glass, dots = style == Style.Dots,
+        opaque = opaque, amoled = themeMode == ThemeMode.Amoled,
+      ) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
           val motion by settings.transitionMode.collectAsStateWithLifecycle()
           BackSurface(motion != TransitionMode.Instant) { FoldLayout { Content(settings) } }

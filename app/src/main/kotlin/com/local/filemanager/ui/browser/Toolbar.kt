@@ -1,11 +1,14 @@
 package com.local.filemanager.ui.browser
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +56,23 @@ internal fun Toolbar(
   val colors = MaterialTheme.colorScheme
   Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
     contentAlignment = Alignment.Center) {
+    if (LocalDots.current) {
+      Row(
+        Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        for (tool in tools) {
+          val enabled = writable || tool !in listOf(Tool.Folder, Tool.File, Tool.Panes)
+          IconButton(
+            onClick = { perform(tool) }, enabled = enabled,
+            modifier = Modifier.size(52.dp).background(colors.inverseSurface, CircleShape),
+          ) {
+            Icon(tool.icon, stringResource(tool.title), Modifier.size(26.dp), colors.inverseOnSurface.copy(alpha = if (enabled) 1f else .5f))
+          }
+        }
+      }
+      return@Box
+    }
     HorizontalFloatingToolbar(
       expanded = true, modifier = Modifier.glass(backdrop),
       contentPadding = PaddingValues(horizontal = 8.dp),

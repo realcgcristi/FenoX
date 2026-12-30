@@ -17,9 +17,9 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import com.local.filemanager.ui.theme.LocalDots
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -82,6 +82,10 @@ fun SelectionCheckGlyph(selected: Boolean, modifier: Modifier = Modifier.size(22
     imageVector = if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
     contentDescription = null,
     modifier = modifier,
-    tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+    tint = when {
+      !selected -> MaterialTheme.colorScheme.outline
+      LocalDots.current -> MaterialTheme.colorScheme.error
+      else -> MaterialTheme.colorScheme.primary
+    },
   )
 }

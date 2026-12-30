@@ -92,7 +92,7 @@ import androidx.compose.material.icons.rounded.NoteAdd
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Queue
-import androidx.compose.material3.Icon
+import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import com.local.filemanager.ui.theme.ActionButton
@@ -233,6 +233,8 @@ import com.local.filemanager.ui.theme.source
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.FmError
 import com.local.filemanager.ui.theme.FmAppBar
+import com.local.filemanager.ui.theme.DotMeter
+import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.FmAppBarContent
 import com.local.filemanager.ui.theme.FmBarTrack
 import com.local.filemanager.ui.theme.FmCardBg
@@ -635,7 +637,9 @@ private fun status(transfer: Transfer, progress: Progress): String = when {
 
 @Composable
 private fun Meter(progress: Progress) {
-  if (progress.total > 0 || progress.paused || progress.stopping) {
+  if (LocalDots.current && progress.total > 0) {
+    DotMeter(progress.fraction, Modifier.fillMaxWidth().height(8.dp), !progress.paused && !progress.stopping)
+  } else if (progress.total > 0 || progress.paused || progress.stopping) {
     LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
   } else {
     LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -2155,8 +2159,12 @@ private fun BreadcrumbBar(
           enabled = !current,
           onClick = { onSegmentClick(segment.path) },
           shape = RoundedCornerShape(24.dp),
-          color = if (current && !LocalGlass.current) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
-          contentColor = FmTextPrimary,
+          color = when {
+            current && LocalDots.current -> FmTextPrimary
+            current && !LocalGlass.current -> MaterialTheme.colorScheme.secondaryContainer
+            else -> Color.Transparent
+          },
+          contentColor = if (current && LocalDots.current) FmAppBar else FmTextPrimary,
         ) {
           Text(
             segment.name,
@@ -2254,7 +2262,8 @@ private fun FileRow(
   onQuickLook: (Rect?) -> Unit,
 ) {
   val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
-  val highlight = MaterialTheme.colorScheme.secondaryContainer
+  val highlight = if (LocalDots.current) MaterialTheme.colorScheme.surfaceContainerHighest
+    else MaterialTheme.colorScheme.secondaryContainer
   val glass = LocalGlass.current
   val scale by animateFloatAsState(
     if (selected) 0.88f else 1f,

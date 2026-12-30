@@ -57,3 +57,14 @@ val Typography = Typography(
   labelMedium = flex(13, 18, 540, 97f, 20f),
   labelSmall = flex(12, 16, 520, 96f, 15f),
 )
+
+internal val DotType = Typography.copy(
+  headlineLarge = flex(32, 38, 510, 100f, 0f),
+  headlineMedium = flex(28, 34, 510, 100f, 0f),
+  headlineSmall = flex(24, 30, 510, 100f, 0f),
+  titleLarge = flex(22, 28, 500, 101f, 0f),
+  titleMedium = flex(16, 22, 530, 100f, 0f),
+  titleSmall = flex(14, 20, 520, 99f, 0f),
+  bodySmall = flex(12, 16, 440, 97f, 0f).copy(fontFeatureSettings = "tnum"),
+  labelLarge = flex(14, 20, 520, 98f, 0f).copy(fontFeatureSettings = "tnum"),
+)

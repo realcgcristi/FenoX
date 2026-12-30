@@ -41,7 +41,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.Icon
+import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -100,6 +100,10 @@ import com.local.filemanager.ui.icons.StorageIcon
 import com.local.filemanager.ui.icons.VideoIcon
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalDots
+import com.local.filemanager.ui.theme.Matrix
+import com.local.filemanager.ui.theme.DotMeter
+import androidx.compose.ui.unit.sp
 import java.io.File
 
 enum class HomeCategory {
@@ -274,6 +278,7 @@ internal fun HomeContent(
     )
     return
   }
+  val dots = LocalDots.current
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
@@ -282,7 +287,10 @@ internal fun HomeContent(
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
       MediumFlexibleTopAppBar(
-        title = { Text(stringResource(R.string.app_name)) },
+        title = {
+          if (dots) Matrix("FenoX", 25.sp, stringResource(R.string.app_name))
+          else Text(stringResource(R.string.app_name))
+        },
         actions = {
           if (hasAccess) {
             IconButton(onClick = onSearch) {
@@ -317,12 +325,12 @@ internal fun HomeContent(
         val storage = stats.storage
         val ready = storage.totalBytes > 0L
         val night = colors.surface.luminance() < 0.5f
-        val foreground = if (night) colors.onSurface else colors.inverseOnSurface
+        val foreground = if (dots) androidx.compose.ui.graphics.Color.White else if (night) colors.onSurface else colors.inverseOnSurface
         val local = @Composable {
           Surface(
             onClick = { onTileClick(HomeCategory.InternalStorage) },
             shape = if (links.analysis == null) RoundedCornerShape(28.dp) else RoundedCornerShape(28.dp, 28.dp, 6.dp, 6.dp),
-            color = if (night) colors.surfaceContainerHighest else colors.inverseSurface,
+            color = if (dots && night) colors.surfaceContainer else if (night) colors.surfaceContainerHighest else colors.inverseSurface,
             contentColor = foreground,
           ) {
             Column(Modifier.fillMaxWidth().padding(20.dp)) {
@@ -336,7 +344,20 @@ internal fun HomeContent(
                 ChevronRightGlyph(Modifier.size(24.dp))
               }
               Spacer(Modifier.height(18.dp))
-              if (ready) {
+              if (ready && dots) {
+                val percent = storage.usedPercent.coerceIn(0, 100)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                  Matrix("$percent%", 34.sp, stringResource(R.string.storage_used_percent, percent), Modifier.weight(1f, fill = false))
+                  Column(horizontalAlignment = Alignment.End) {
+                    Text(stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)), style = type.titleMedium)
+                    Text(
+                      stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
+                      style = type.bodySmall,
+                    )
+                  }
+                }
+                DotMeter(storage.usedBytes.toFloat() / storage.totalBytes, Modifier.fillMaxWidth().padding(top = 14.dp).height(11.dp))
+              } else if (ready) {
                 Text(
                   stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
                   style = type.headlineLarge.copy(fontFeatureSettings = "tnum"),
@@ -375,6 +396,8 @@ internal fun HomeContent(
           val actions = links.actions
           if (!wide && (items.isNotEmpty() || actions.isNotEmpty())) Section(R.string.categories)
           val bottom = if (actions.isEmpty()) 24.dp else 6.dp
+          val gap = if (dots) 8.dp else 2.dp
+          val corner = if (dots) 24.dp else 6.dp
           BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp, 24.dp, bottom, bottom))) {
             val width = maxWidth.value / LocalDensity.current.fontScale
             val columns = when {
@@ -383,21 +406,21 @@ internal fun HomeContent(
               width >= 196 -> 2
               else -> 1
             }
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(gap)) {
               items.chunked(columns).forEach { group ->
-                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
                   group.forEach { link ->
                     Surface(
                       onClick = link.open,
                       modifier = Modifier.weight(1f).fillMaxHeight(),
                       color = colors.surfaceContainer,
-                      shape = RoundedCornerShape(6.dp),
+                      shape = RoundedCornerShape(corner),
                     ) {
                       Column(
                         Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                       ) {
-                        CategoryIcon(link.category)
+                        if (dots) Icon(link.icon, null, Modifier.size(36.dp)) else CategoryIcon(link.category)
                         Spacer(Modifier.height(8.dp))
                         Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
                         Text(
@@ -417,20 +440,20 @@ internal fun HomeContent(
             val columns = if (width < 78 * actions.size) 2 else actions.size
             val top = if (items.isEmpty()) 24.dp else 6.dp
             Column(
-              Modifier.padding(top = 2.dp).clip(RoundedCornerShape(top, top, 24.dp, 24.dp)),
-              verticalArrangement = Arrangement.spacedBy(2.dp),
+              Modifier.padding(top = gap).clip(RoundedCornerShape(top, top, 24.dp, 24.dp)),
+              verticalArrangement = Arrangement.spacedBy(gap),
             ) {
               actions.chunked(columns).forEach { row ->
-                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
                   row.forEach { link ->
                     Surface(
                       onClick = link.open,
                       modifier = Modifier.weight(1f).fillMaxHeight(),
                       color = colors.surfaceContainer,
-                      shape = RoundedCornerShape(6.dp),
+                      shape = RoundedCornerShape(corner),
                     ) {
                       Column(Modifier.padding(horizontal = 4.dp, vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        CategoryIcon(link.category, Modifier.size(24.dp))
+                        if (dots) Icon(link.icon, null, Modifier.size(28.dp)) else CategoryIcon(link.category, Modifier.size(24.dp))
                         Column(Modifier.padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                           Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
                           if (link.detail.isNotEmpty()) {

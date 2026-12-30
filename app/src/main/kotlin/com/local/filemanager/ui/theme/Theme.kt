@@ -8,6 +8,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
@@ -53,23 +54,45 @@ private val black = dark.copy(
   onPrimary = Color.Black, onSecondary = Color.Black, onTertiary = Color.Black,
 )
 
+internal val LocalDots = staticCompositionLocalOf { false }
+
+private fun matrix(night: Boolean, amoled: Boolean = false) = with(if (amoled) black else if (night) dark else light) {
+  val paper = if (amoled) Color.Black else if (night) Color(0xFF101011) else Color(0xFFF0F0EE)
+  val panel = if (amoled) Color(0xFF101011) else if (night) Color(0xFF202021) else Color.White
+  val ink = if (night) Color(0xFFF8F8F7) else Color(0xFF111112)
+  val muted = if (night) Color(0xFFBEBEBF) else Color(0xFF59595C)
+  copy(
+    primary = ink, onPrimary = paper, onSurface = ink, onBackground = ink, onSurfaceVariant = muted,
+    background = paper, surface = paper, surfaceContainer = panel, surfaceContainerLow = panel,
+    inverseSurface = ink, inverseOnSurface = paper, error = if (night) Color(0xFFFF7773) else Color(0xFFB71317),
+    onError = if (night) Color.Black else Color.White,
+  )
+}
+
+private val dayDots = matrix(false)
+private val nightDots = matrix(true)
+private val blackDots = matrix(true, true)
+
 @Composable
 fun FileManagerTheme(
   darkTheme: Boolean = isSystemInDarkTheme(),
   glass: Boolean = false,
   opaque: Boolean = false,
   amoled: Boolean = false,
+  dots: Boolean = false,
   content: @Composable () -> Unit,
 ) {
   val base = if (darkTheme) dark else light
   val paper = if (darkTheme) Color(0xFF0D0D0D) else Color(0xFFE7E7E7)
-  val colors = if (amoled) black else if (glass) base.copy(
+  val colors = if (dots) {
+    if (amoled) blackDots else if (darkTheme) nightDots else dayDots
+  } else if (amoled) black else if (glass) base.copy(
     surface = paper, background = paper,
     surfaceContainer = if (darkTheme) Color(0xFF222222) else Color.White,
     outlineVariant = if (darkTheme) Color(0xFF3A3A3A) else Color(0xFFD8D8D8),
   ) else base
-  CompositionLocalProvider(LocalGlass provides glass, LocalOpaque provides opaque) {
-    MaterialExpressiveTheme(colorScheme = colors, typography = Typography, content = content)
+  CompositionLocalProvider(LocalGlass provides glass, LocalOpaque provides opaque, LocalDots provides dots) {
+    MaterialExpressiveTheme(colorScheme = colors, typography = if (dots) DotType else Typography, content = content)
   }
 }
 
