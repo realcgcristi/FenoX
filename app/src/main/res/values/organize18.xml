@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="smart_downloads">Smart Downloads</string>
     <string name="smart_hint">Choose files to move. Tap a folder to change the destination.</string>
     <string name="smart_empty">Nothing to organize in Downloads</string>

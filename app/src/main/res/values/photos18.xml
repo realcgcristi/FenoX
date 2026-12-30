@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="similar_photos">Similar photos</string>
   <string name="similar_hint">Review similar shots side by side</string>
   <string name="similar_scanning">Comparing photos…</string>

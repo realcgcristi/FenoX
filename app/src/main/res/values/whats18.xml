@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="whats_new">what’s new</string>
     <string name="new_undo">moved the wrong folder? open undo history from the folder menu.</string>
     <string name="new_smart">downloads a mess? see where everything goes before you move it.</string>

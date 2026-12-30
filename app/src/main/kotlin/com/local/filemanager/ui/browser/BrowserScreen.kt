@@ -656,6 +656,7 @@ private fun Controls(transfer: Transfer, progress: Progress?) {
 internal fun TransferFeedback(active: Boolean, modifier: Modifier = Modifier) {
   val host = remember { SnackbarHostState() }
   val context = LocalContext.current
+  val undoLabel = stringResource(R.string.editor_undo)
   var requested by rememberSaveable { mutableStateOf(false) }
   val lifecycle = LocalLifecycleOwner.current.lifecycle
   val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -675,7 +676,7 @@ internal fun TransferFeedback(active: Boolean, modifier: Modifier = Modifier) {
       TransferService.finished.collect { (result, retry, action) ->
         val answer = host.showSnackbar(
           message = pasteResultMessage(context, result, retry == FileClipboard.state.value),
-          actionLabel = action?.let { context.getString(R.string.editor_undo) },
+          actionLabel = action?.let { undoLabel },
           withDismissAction = true,
           duration = if (action != null || result.stopped || result.failedCount > 0) SnackbarDuration.Long else SnackbarDuration.Short,
         )
@@ -831,13 +832,14 @@ internal fun BrowserContent(
   var organizing by remember { mutableStateOf(false) }
   val messages = rememberCoroutineScope()
   val local = LocalContext.current
+  val undoLabel = stringResource(R.string.editor_undo)
   if (organizing) Organize({ organizing = false }) { message, action ->
     organizing = false
     onRefresh()
     messages.launch {
       snackbarHostState.currentSnackbarData?.dismiss()
       val result = snackbarHostState.showSnackbar(
-        message, actionLabel = action?.let { local.getString(R.string.editor_undo) }, duration = SnackbarDuration.Long,
+        message, actionLabel = action?.let { undoLabel }, duration = SnackbarDuration.Long,
       )
       if (action != null && result == SnackbarResult.ActionPerformed) snackbarHostState.restore(local, action)
     }

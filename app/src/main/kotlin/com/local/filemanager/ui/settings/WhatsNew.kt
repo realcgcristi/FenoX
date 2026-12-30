@@ -31,7 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.MainActivity
@@ -41,8 +41,8 @@ import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
 
 @Composable
-internal fun Upgrade(hasAccess: Boolean): Boolean {
-  val activity = LocalContext.current as? MainActivity ?: return false
+internal fun upgrade(hasAccess: Boolean): Boolean {
+  val activity = LocalActivity.current as? MainActivity ?: return false
   if (!hasAccess || activity.shortcut.value != null) return false
   val prefs = remember { activity.getSharedPreferences("fm_updates", Context.MODE_PRIVATE) }
   val info = remember { activity.packageManager.getPackageInfo(activity.packageName, 0) }

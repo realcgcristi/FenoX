@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="tags">Tags</string>
     <string name="tag_new">New tag</string>
     <string name="tag_edit">Edit tag</string>

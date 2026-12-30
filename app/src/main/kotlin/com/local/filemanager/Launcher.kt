@@ -28,7 +28,7 @@ import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.platform.LocalContext
+import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,7 +52,7 @@ private fun icon(painter: Painter): Icon {
 
 @RequiresApi(25)
 @Composable
-private fun publish(context: Context, settings: SettingsStore) {
+private fun Publish(context: Context, settings: SettingsStore) {
   val bookmarks by settings.bookmarks.collectAsStateWithLifecycle()
   val layout by settings.home.collectAsStateWithLifecycle()
   val vectors = listOf(Icons.Rounded.Download, Icons.Rounded.Search, Icons.Rounded.Folder, Icons.Rounded.Storage)
@@ -96,8 +96,8 @@ private fun publish(context: Context, settings: SettingsStore) {
 
 @Composable
 internal fun Launcher(settings: SettingsStore, browse: (String) -> Unit, search: () -> Unit) {
-  val activity = LocalContext.current as? MainActivity ?: return
-  if (Build.VERSION.SDK_INT >= 25) publish(activity, settings)
+  val activity = LocalActivity.current as? MainActivity ?: return
+  if (Build.VERSION.SDK_INT >= 25) Publish(activity, settings)
   val request = activity.shortcut.value ?: return
   LaunchedEffect(request) {
     val key = request.getStringExtra("shortcut")

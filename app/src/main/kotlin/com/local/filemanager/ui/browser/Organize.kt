@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -121,6 +122,7 @@ private fun move(context: Context, selected: List<Plan>): Pair<Int, Undo.Action?
 @Composable
 internal fun Organize(dismiss: () -> Unit, finish: (String, Undo.Action?) -> Unit) {
   val context = LocalContext.current
+  val resources = LocalResources.current
   val root = Environment.getExternalStorageDirectory()
   val scope = rememberCoroutineScope()
   var busy by remember { mutableStateOf(false) }
@@ -227,9 +229,9 @@ internal fun Organize(dismiss: () -> Unit, finish: (String, Undo.Action?) -> Uni
         busy = true
         scope.launch {
           val (count, action) = withContext(NonCancellable + Dispatchers.IO) { move(context, selected) }
-          val moved = context.resources.getQuantityString(R.plurals.paste_moved_done, count, count)
+          val moved = resources.getQuantityString(R.plurals.paste_moved_done, count, count)
           val message = if (selected.size == count) moved else
-            moved + " · " + context.getString(R.string.storage_skipped, selected.size - count)
+            moved + " · " + resources.getString(R.string.storage_skipped, selected.size - count)
           finish(message, action)
         }
       }) { Text(stringResource(R.string.smart_move)) }

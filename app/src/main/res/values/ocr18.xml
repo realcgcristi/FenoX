@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="ocr_read">Read text</string>
     <string name="ocr_search">Images and PDFs</string>
     <string name="ocr_hint">Offline text recognition in English and Romanian</string>
