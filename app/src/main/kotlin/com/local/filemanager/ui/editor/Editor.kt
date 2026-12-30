@@ -573,7 +573,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
             .padding(vertical = 8.dp) else Modifier),
         ) {
           if (session.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-          val match = if (searching && !session.busy) Find(input, field, wide) else null
+          val match = if (searching && !session.busy) find(input, field, wide) else null
           if (!searching && input.pages > 1) {
             Row(
               Modifier.fillMaxWidth(),
@@ -714,7 +714,7 @@ private fun display(language: SyntaxLanguage?): String = when (language) {
 }
 
 @Composable
-private fun Find(input: Draft, field: CodeField?, wide: Boolean): TextRange? {
+private fun find(input: Draft, field: CodeField?, wide: Boolean): TextRange? {
   val context = LocalContext.current
   var query by remember { mutableStateOf("") }
   var replacement by remember { mutableStateOf("") }

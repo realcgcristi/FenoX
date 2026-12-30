@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.editor
 
-import android.text.Layout
+import android.graphics.text.LineBreaker
+import android.os.Build
 import android.text.Spanned
 import android.view.ViewOutlineProvider
 import android.widget.ScrollView
@@ -90,7 +91,7 @@ internal fun Markdown(input: Draft, modifier: Modifier) {
             addView(TextView(ctx).apply {
               textSize = 16f
               setLineSpacing(0f, 1.18f)
-              breakStrategy = Layout.BREAK_STRATEGY_SIMPLE
+              if (Build.VERSION.SDK_INT >= 29) breakStrategy = LineBreaker.BREAK_STRATEGY_SIMPLE
               linksClickable = false
             })
           }
