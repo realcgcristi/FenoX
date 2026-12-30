@@ -1351,7 +1351,7 @@ private fun Loading(columns: Int, compact: Boolean, modifier: Modifier) {
 }
 
 @Composable
-private fun <T> SearchChoice(options: List<T>, value: T, label: (T) -> Int, reset: Int, onSelect: (T) -> Unit) {
+internal fun <T> SearchChoice(options: List<T>, value: T, label: (T) -> Int, reset: Int, onSelect: (T) -> Unit) {
   var expanded by remember { mutableStateOf(false) }
   val keyboard = LocalSoftwareKeyboardController.current
   Box {
@@ -2114,7 +2114,7 @@ private fun badgeFor(folderName: String): FolderBadge {
   }
 }
 
-private fun sortLabelRes(option: SortOption): Int = when (option) {
+internal fun sortLabelRes(option: SortOption): Int = when (option) {
   SortOption.NameAsc -> R.string.sort_name_asc
   SortOption.NameDesc -> R.string.sort_name_desc
   SortOption.DateNewest -> R.string.sort_date_newest

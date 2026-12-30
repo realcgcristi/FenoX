@@ -256,7 +256,7 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
 }
 
 @Composable
-private fun AppIcon(packageName: String) {
+internal fun AppIcon(packageName: String) {
   val manager = LocalContext.current.packageManager
   val size = with(LocalDensity.current) { 40.dp.roundToPx() }
   val icon by produceState<ImageBitmap?>(null, packageName, size) {
