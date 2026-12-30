@@ -183,6 +183,48 @@ def large():
     back()
 
 
+def covers():
+    objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Contents 4 0 R "
+        "/Resources << /Font << /F1 5 0 R >> >> >>",
+        "",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    content = "0.12 g 0 255 300 145 re f 1 g BT /F1 36 Tf 20 300 Td (FenoX) Tj ET"
+    objects[3] = f"<< /Length {len(content)} >>\nstream\n{content}\nendstream"
+    pdf = "%PDF-1.4\n"
+    offsets = []
+    for index, obj in enumerate(objects, 1):
+        offsets.append(len(pdf))
+        pdf += f"{index} 0 obj\n{obj}\nendobj\n"
+    start = len(pdf)
+    pdf += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n"
+    pdf += "".join(f"{offset:010d} 00000 n \n" for offset in offsets)
+    pdf += f"trailer << /Size {len(objects)+1} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n"
+    Path("/tmp/Guide.pdf").write_text(pdf)
+    adb("push", "/tmp/Guide.pdf", "/sdcard/Download/Guide.pdf")
+    adb("push", "candidate.apk", "/sdcard/Download/FenoX.apk")
+    adb("shell", "mkdir", "-p", "/sdcard/Download/Icons")
+    adb("push", "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "/sdcard/Download/Icons/Icon.png")
+    back()
+    find("FenoX.apk")
+    find("Guide.pdf")
+    screen("covers")
+    tap("Quick Look · Guide.pdf")
+    find("Zoom in")
+    screen("pdf")
+    back()
+    tap("Grid view")
+    screen("cover-grid")
+    tap("More options")
+    tap("Dual panes")
+    adb("shell", "wm", "size", "1467x1200")
+    find("Hold and drag to the other pane")
+    screen("dual-wide")
+
+
 def transfers():
     base = "/sdcard/Download"
     target = base + "/Inbox"
@@ -270,6 +312,7 @@ find("Main storage")
 screen("home")
 if flow == "transfers":
     transfers()
+    covers()
     diagnostics.terminate()
     sys.exit(0)
 if flow == "upgrade":
