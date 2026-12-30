@@ -187,6 +187,7 @@ class TransferService : Service() {
     internal val queue = pending.asStateFlow()
     private val changes = MutableStateFlow(0)
     val revision = changes.asStateFlow()
+    internal fun changed() = changes.update { it + 1 }
     private val results = Channel<Pair<PasteResult, FileClipboardState?>>(Channel.BUFFERED)
     val finished = results.receiveAsFlow()
 
@@ -333,7 +334,7 @@ class TransferService : Service() {
           android.widget.Toast.makeText(this@TransferService, message, android.widget.Toast.LENGTH_LONG).show()
         }
         pending.value -= transfer
-        changes.value++
+        changed()
       }
       worker = null
       stopForeground(STOP_FOREGROUND_REMOVE)

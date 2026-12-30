@@ -1,0 +1,15 @@
+<resources>
+    <string name="review_keep">Păstrează</string>
+    <string name="review_hint">Glisează la stânga pentru coș, la dreapta pentru a păstra</string>
+    <string name="review_later">Nimic nu se mută până nu confirmi.</string>
+    <string name="review_marked">Verifică · %1$d</string>
+    <string name="review_leave">Renunți la selecție?</string>
+    <string name="review_finish">Ai terminat</string>
+    <string name="review_done">Gata</string>
+    <string name="review_continue">Continuă</string>
+    <string name="review_pending">Marcate pentru coș</string>
+    <string name="review_failed">Previzualizare indisponibilă</string>
+    <string name="review_moved">S-au mutat %1$d în coș</string>
+    <string name="review_restored">S-au restaurat %1$d</string>
+    <string name="review_position">%1$d din %2$d</string>
+</resources>

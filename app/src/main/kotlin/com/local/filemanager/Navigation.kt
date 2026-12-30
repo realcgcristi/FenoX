@@ -30,6 +30,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import android.os.Environment
 import com.local.filemanager.ui.browser.Trail
 import androidx.compose.ui.Alignment
@@ -65,6 +67,7 @@ import com.local.filemanager.ui.home.RemoteScreen
 import com.local.filemanager.ui.home.HomeScreen
 import com.local.filemanager.ui.home.HomeViewModel
 import com.local.filemanager.ui.media.MediaScreen
+import com.local.filemanager.ui.media.Review
 import com.local.filemanager.ui.media.MediaViewModel
 import com.local.filemanager.ui.player.AudioPlayerScreen
 import com.local.filemanager.ui.player.MiniPlayerBar
@@ -94,6 +97,11 @@ fun MainNavigation(settingsStore: SettingsStore) {
   val transfers by TransferService.queue.collectAsStateWithLifecycle()
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
   Recovery()
+  var review by remember { mutableStateOf<List<FileEntry>?>(null) }
+  fun reviewMedia(files: List<FileEntry>) {
+    if (files.isNotEmpty()) review = files
+  }
+  review?.let { Review(it) { review = null } }
 
   // The mini player follows the user everywhere except the full players.
   val showMiniPlayer = playback.hasTrack && currentKey != AudioPlayer && currentKey !is VideoPlayer
@@ -195,6 +203,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               BrowserScreen(
+                onReview = ::reviewMedia,
                 hidden = hidden,
                 onEdit = { backStack.add(TextFile(it)) },
                 onPreview = { backStack.add(PreviewFile(it)) },
@@ -244,6 +253,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
             entry<Analysis> { key ->
               val vm: AnalysisViewModel = viewModel { AnalysisViewModel(FileRepository(appContext)) }
               AnalysisScreen(
+                onReview = ::reviewMedia,
                 viewModel = vm,
                 onBrowse = ::browse,
                 onOpen = ::open,
@@ -257,6 +267,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 viewModel(key = "media-${kind.name}") { MediaViewModel(FileRepository(appContext), kind) }
               val gridColumns by settingsStore.mediaGridColumns.collectAsStateWithLifecycle()
               MediaScreen(
+                onReview = ::reviewMedia,
                 viewModel = vm,
                 onBack = { goBack() },
                 onNavigateHome = { goHome() },

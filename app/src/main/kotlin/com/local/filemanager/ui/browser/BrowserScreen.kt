@@ -73,6 +73,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.FolderOpen
@@ -206,6 +207,7 @@ import com.local.filemanager.ui.icons.SettingsGlyph
 import com.local.filemanager.ui.icons.ShareGlyph
 import com.local.filemanager.ui.icons.SortGlyph
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.media.reviewable
 import com.local.filemanager.ui.icons.label
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.local.filemanager.ui.theme.LocalGlass
@@ -241,6 +243,7 @@ import kotlinx.coroutines.flow.drop
 
 @Composable
 internal fun BrowserScreen(
+  onReview: (List<FileEntry>) -> Unit,
   viewModel: BrowserViewModel,
   onDual: (String) -> Unit,
   onArchive: (String) -> Unit,
@@ -381,6 +384,7 @@ internal fun BrowserScreen(
     BrowserContent(
       state = state,
       onDual = { onDual(state.path) },
+      onReview = onReview,
       trail = trail,
       previous = previous,
       next = next,
@@ -694,6 +698,7 @@ internal fun BrowserContent(
   onSortChange: (SortOption) -> Unit,
   onReset: () -> Unit = {},
   onDual: () -> Unit = {},
+  onReview: (List<FileEntry>) -> Unit = {},
   trail: Trail = remember { Trail() },
   previous: (() -> Unit)? = null,
   next: (() -> Unit)? = null,
@@ -984,6 +989,15 @@ internal fun BrowserContent(
                       onSelectAll()
                     },
                   )
+                  if (state.entries.any { it.reviewable() }) DropdownMenuItem(
+                    text = { Text(stringResource(R.string.storage_review)) },
+                    leadingIcon = { Icon(Icons.Rounded.PhotoLibrary, null) },
+                    enabled = !state.busy,
+                    onClick = {
+                      moreExpanded = false
+                      onReview(state.entries.filter { it.reviewable() })
+                    },
+                  )
                   HorizontalDivider()
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.dual_panes)) },
@@ -1056,6 +1070,10 @@ internal fun BrowserContent(
         SelectionActionBar(
           backdrop = backdrop,
           selectedEntries = selectedEntries,
+          onReview = {
+            onClearSelection()
+            onReview(selectedEntries.filter { it.reviewable() })
+          },
           enabled = !state.busy && !state.searching,
           onCopy = onCopySelected,
           onCut = onCutSelected,
@@ -1437,6 +1455,7 @@ private fun BrowserBar(
 
 @Composable
 private fun SelectionActionBar(
+  onReview: () -> Unit,
   backdrop: LayerBackdrop?,
   selectedEntries: List<FileEntry>,
   enabled: Boolean,
@@ -1491,6 +1510,11 @@ private fun SelectionActionBar(
             text = { Text(stringResource(R.string.action_share)) },
             leadingIcon = { ShareGlyph() },
             onClick = { run(onQuickShare) },
+          )
+          if (selectedEntries.any { it.reviewable() }) SheetAction(
+            text = { Text(stringResource(R.string.storage_review)) },
+            leadingIcon = { Icon(Icons.Rounded.PhotoLibrary, null) },
+            onClick = { run(onReview) },
           )
           if (single?.isDirectory == false) SheetAction(
             text = { Text(stringResource(R.string.action_open_with)) },

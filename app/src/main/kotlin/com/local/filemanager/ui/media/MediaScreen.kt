@@ -34,6 +34,9 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -81,6 +84,9 @@ import com.local.filemanager.ui.theme.popup
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.MediaBucket
 import com.local.filemanager.data.MediaItem
+import com.local.filemanager.data.FileEntry
+import com.local.filemanager.transfer.TransferService
+import kotlinx.coroutines.flow.drop
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.ThumbnailLoader
@@ -119,6 +125,7 @@ import java.util.Locale
 
 @Composable
 fun MediaScreen(
+  onReview: (List<FileEntry>) -> Unit,
   viewModel: MediaViewModel,
   onBack: () -> Unit,
   onNavigateHome: () -> Unit,
@@ -135,6 +142,9 @@ fun MediaScreen(
   val openFailed = stringResource(R.string.media_open_failed)
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onResume() }
+  LaunchedEffect(viewModel) {
+    TransferService.revision.drop(1).collect { viewModel.refresh() }
+  }
 
   BackHandler(enabled = state.selectedBucket != null) { viewModel.closeBucket() }
 
@@ -148,6 +158,12 @@ fun MediaScreen(
     onOpenBucket = { viewModel.openBucket(it) },
     onCloseBucket = { viewModel.closeBucket() },
     onRefresh = { viewModel.refresh() },
+    onReview = {
+      val items = if (state.selectedBucket == null) state.buckets.flatMap { it.items } else state.items
+      onReview(items.mapNotNull { item ->
+        item.path?.let { FileEntry(item.name, it, false, item.sizeBytes, item.dateModified) }
+      })
+    },
     onQueryChange = { viewModel.setQuery(it) },
     onSortChange = { viewModel.setSort(it) },
     gridColumns = gridColumns,
@@ -189,6 +205,7 @@ internal fun MediaContent(
   onQueryChange: (String) -> Unit,
   onSortChange: (SortOption) -> Unit,
   onOpenItem: (MediaItem) -> Unit,
+  onReview: () -> Unit = {},
   gridColumns: Int = SettingsStore.DEFAULT_GRID_COLUMNS,
   onGridColumnsChange: (Int) -> Unit = {},
   modifier: Modifier = Modifier,
@@ -286,6 +303,9 @@ internal fun MediaContent(
                 CloseGlyph(tint = FmAppBarContent)
               }
             } else {
+              if (!empty && state.kind != MediaKind.Audio) IconButton(onClick = onReview) {
+                Icon(Icons.Rounded.PhotoLibrary, stringResource(R.string.storage_review))
+              }
               IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) { SearchGlyph() }
               Box {
                 IconButton(onClick = { sortExpanded = true }, modifier = Modifier.label(R.string.sort)) { SortGlyph() }
