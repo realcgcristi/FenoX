@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.DocumentScanner
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.MoreVert
@@ -135,7 +136,7 @@ internal class Zoom {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Viewer(path: String, onBack: () -> Unit, initialPage: Int = 0) {
+fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, edit: (Int) -> Unit) {
   val context = LocalContext.current
   val file = remember(path) { File(path) }
   val resources = LocalResources.current
@@ -195,6 +196,9 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int = 0) {
         },
         actions = {
           if (image != null) {
+            if (count > 0) IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
+              Icon(Icons.Rounded.Edit, stringResource(R.string.pdf_edit))
+            }
             IconButton(onClick = { reading = true }, modifier = Modifier.crystal()) {
               Icon(Icons.Rounded.DocumentScanner, stringResource(R.string.ocr_read))
             }

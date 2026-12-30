@@ -97,6 +97,7 @@ import com.local.filemanager.ui.player.VideoPlayerScreen
 import com.local.filemanager.ui.player.VideoPlayerViewModel
 import com.local.filemanager.ui.settings.LanguageSettingsScreen
 import com.local.filemanager.ui.settings.SettingsScreen
+import com.local.filemanager.ui.viewer.PdfEditor
 import com.local.filemanager.ui.viewer.Viewer
 import com.local.filemanager.ui.editor.Editor
 
@@ -325,7 +326,15 @@ private fun Destinations(settingsStore: SettingsStore) {
             }
             entry<HexFile> { key -> HexViewer(key.path, ::goBack) }
             entry<TextFile> { key -> Editor(key.path, ::goBack, line = key.line) }
-            entry<PreviewFile> { key -> Viewer(key.path, ::goBack, key.page) }
+            entry<PreviewFile> { key ->
+              Viewer(key.path, ::goBack, key.page) { page -> backStack.add(PdfEdit(key.path, page)) }
+            }
+            entry<PdfEdit> { key ->
+              PdfEditor(key.path, key.page, ::goBack) { path, keep ->
+                if (!keep) goBack()
+                backStack.add(PreviewFile(path))
+              }
+            }
             entry<Connections> { Providers(::goBack, it.tree) }
             entry<Bin> { TrashScreen(::goBack) }
             entry<Server> {

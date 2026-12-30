@@ -252,7 +252,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
                   }, Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.review_done)) }
                 }
               } else {
-                Pages(pages, index) { index = it }
+                PageStrip(pages, index, { it.file.name }, { preview(it, 180)?.getOrNull() }) { index = it }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                   IconButton(onClick = { move(index - 1) }, enabled = index > 0, modifier = Modifier.crystal()) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.home_up, (index + 1).toString()))
@@ -379,14 +379,16 @@ private fun preview(page: ScanPage, edge: Int, uncut: Boolean = false): Result<I
 }
 
 @Composable
-private fun Pages(pages: List<ScanPage>, active: Int, select: (Int) -> Unit) {
+internal fun <T> PageStrip(
+  pages: List<T>, active: Int, id: (T) -> Any, thumbnail: @Composable (T) -> ImageBitmap?, select: (Int) -> Unit,
+) {
   val state = rememberLazyListState()
   LaunchedEffect(active, pages.size) {
     if (state.layoutInfo.visibleItemsInfo.none { it.index == active }) state.scrollToItem(active)
   }
   LazyRow(state = state, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-    itemsIndexed(pages, key = { _, page -> page.file.name }) { i, page ->
-      val image = preview(page, 180)
+    itemsIndexed(pages, key = { _, page -> id(page) }) { i, page ->
+      val image = thumbnail(page)
       val colors = MaterialTheme.colorScheme
       val shape = MaterialTheme.shapes.medium
       val pageName = stringResource(R.string.viewer_page, i + 1, pages.size)
@@ -396,7 +398,7 @@ private fun Pages(pages: List<ScanPage>, active: Int, select: (Int) -> Unit) {
           .semantics { selected = active == i; contentDescription = pageName }.clickable { select(i) }.padding(4.dp),
         contentAlignment = Alignment.Center,
       ) {
-        image?.getOrNull()?.let { Image(it, null, Modifier.fillMaxSize()) }
+        image?.let { Image(it, null, Modifier.fillMaxSize()) }
         Text(
           (i + 1).toString(), Modifier.align(Alignment.BottomEnd).background(colors.surface, shape).padding(horizontal = 4.dp),
           style = MaterialTheme.typography.labelSmall,
