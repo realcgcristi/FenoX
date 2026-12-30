@@ -176,7 +176,7 @@
     <string name="settings_about">Hakkında</string>
     <string name="settings_version">Sürüm %1$s</string>
     <string name="settings_made_by">Geliştiren: @realcgcristi</string>
-    <string name="settings_privacy">FenoX, uzak depolamaya erişmek, güncellemeleri elle denetlemek ve etkinleştirirseniz Better Lyrics hizmetini kullanmak için ağa bağlanır. Kullanım istatistikleri toplanmaz.</string>
+    <string name="settings_privacy">FenoX, uzak depolamaya erişmek, güncellemeleri almak ve etkinleştirirseniz Better Lyrics hizmetini kullanmak için ağa bağlanır. Kullanım istatistikleri toplanmaz.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Bu video oynatılamıyor</string>
     <string name="player_brightness">Parlaklık</string>
@@ -584,4 +584,11 @@
     <string name="hex_viewer">Onaltılık görüntüleyici</string>
     <string name="hex_offset">Bayt konumuna git</string>
     <string name="treemap">Depolama kullanım haritası</string>
+    <string name="update_auto">Otomatik güncellemeler</string>
+    <string name="update_policy">GitHub’da düzenli olarak güncelleme ara. Güncellemeleri yalnızca veri sınırı olmayan ağlarda indir.</string>
+    <string name="update_notify">Bildirimleri aç</string>
+    <string name="update_install">Güncellemeyi yükle</string>
+    <string name="update_ready">Yüklemeye hazır</string>
+    <string name="update_error">Güncelleme indirilemedi.</string>
+    <string name="update_verify">Bu güncelleme doğrulanamadı.</string>
 </resources>

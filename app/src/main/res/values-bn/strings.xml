@@ -177,7 +177,7 @@
     <string name="settings_about">সম্পর্কে</string>
     <string name="settings_version">সংস্করণ %1$s</string>
     <string name="settings_made_by">\@realcgcristi দ্বারা তৈরি করা হয়েছে</string>
-    <string name="settings_privacy">FenoX রিমোট স্টোরেজ, ম্যানুয়াল আপডেট চেক এবং ঐচ্ছিক Better Lyrics পরিষেবার জন্য নেটওয়ার্ক ব্যবহার করে। কোন বিশ্লেষণ নেই.</string>
+    <string name="settings_privacy">FenoX রিমোট স্টোরেজ, আপডেট এবং আপনি চালু করলে Better Lyrics পরিষেবার জন্য নেটওয়ার্ক ব্যবহার করে। ব্যবহারের কোনও পরিসংখ্যান সংগ্রহ করা হয় না।</string>
     <string name="player_video_title">ভিডিও</string>
     <string name="player_video_error">এই ভিডিওটি চালানো যাবে না</string>
     <string name="player_brightness">উজ্জ্বলতা</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">হেক্স ভিউয়ার</string>
     <string name="hex_offset">বাইটের অবস্থানে যান</string>
     <string name="treemap">স্টোরেজ ব্যবহারের মানচিত্র</string>
+    <string name="update_auto">স্বয়ংক্রিয় আপডেট</string>
+    <string name="update_policy">নিয়মিত GitHub-এ আপডেট আছে কি না দেখুন। শুধু যে নেটওয়ার্কে ডেটা ব্যবহার মাপা হয় না, তাতেই আপডেট ডাউনলোড করুন।</string>
+    <string name="update_notify">বিজ্ঞপ্তি চালু করুন</string>
+    <string name="update_install">আপডেট ইনস্টল করুন</string>
+    <string name="update_ready">ইনস্টল করার জন্য প্রস্তুত</string>
+    <string name="update_error">আপডেটটি ডাউনলোড করা যায়নি।</string>
+    <string name="update_verify">এই আপডেটটি যাচাই করা যায়নি।</string>
 </resources>

@@ -170,7 +170,7 @@
     <string name="settings_about">關於</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_made_by">開發者：@realcgcristi</string>
-    <string name="settings_privacy">FenoX 會在存取遠端儲存空間、手動檢查更新，以及使用你啟用的 Better Lyrics 時連上網絡。不會收集使用情況分析資料。</string>
+    <string name="settings_privacy">FenoX 會在存取遠端儲存空間、取得更新，以及使用你啟用的 Better Lyrics 時連上網絡。不會收集使用情況分析資料。</string>
     <string name="player_video_title">影片</string>
     <string name="player_video_error">無法播放這部影片</string>
     <string name="player_brightness">亮度</string>
@@ -578,4 +578,11 @@
     <string name="hex_viewer">十六進制檢視器</string>
     <string name="hex_offset">跳至偏移量</string>
     <string name="treemap">儲存空間矩形式樹狀圖</string>
+    <string name="update_auto">自動更新</string>
+    <string name="update_policy">定期在 GitHub 檢查更新。只會透過不按用量收費的網絡下載更新。</string>
+    <string name="update_notify">開啟通知</string>
+    <string name="update_install">安裝更新</string>
+    <string name="update_ready">可立即安裝</string>
+    <string name="update_error">無法下載更新。</string>
+    <string name="update_verify">無法驗證此更新。</string>
 </resources>

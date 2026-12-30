@@ -171,7 +171,7 @@
     <string name="settings_about">Giới thiệu</string>
     <string name="settings_version">Phiên bản %1$s</string>
     <string name="settings_made_by">Tạo bởi @realcgcristi</string>
-    <string name="settings_privacy">FenoX sử dụng mạng để lưu trữ từ xa, kiểm tra cập nhật thủ công và dịch vụ Better Lyrics tùy chọn. Không có phân tích.</string>
+    <string name="settings_privacy">FenoX sử dụng mạng để truy cập bộ nhớ từ xa, nhận bản cập nhật và sử dụng Better Lyrics nếu bạn bật dịch vụ này. Không thu thập dữ liệu phân tích.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Không phát được video này</string>
     <string name="player_brightness">Độ sáng</string>
@@ -579,4 +579,11 @@
     <string name="hex_viewer">Trình xem hệ thập lục phân</string>
     <string name="hex_offset">Chuyển đến độ lệch</string>
     <string name="treemap">Bản đồ sử dụng bộ nhớ</string>
+    <string name="update_auto">Tự động cập nhật</string>
+    <string name="update_policy">Định kỳ kiểm tra bản cập nhật trên GitHub. Chỉ tải bản cập nhật xuống qua mạng không giới hạn lưu lượng dữ liệu.</string>
+    <string name="update_notify">Bật thông báo</string>
+    <string name="update_install">Cài đặt bản cập nhật</string>
+    <string name="update_ready">Sẵn sàng cài đặt</string>
+    <string name="update_error">Không thể tải bản cập nhật xuống.</string>
+    <string name="update_verify">Không thể xác minh bản cập nhật này.</string>
 </resources>

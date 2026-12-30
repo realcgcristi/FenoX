@@ -177,7 +177,7 @@
     <string name="settings_about">کے بارے میں</string>
     <string name="settings_version">ورژن %1$s</string>
     <string name="settings_made_by">\@realcgcristi نے تخلیق کیا۔</string>
-    <string name="settings_privacy">FenoX نیٹ ورک کو ریموٹ سٹوریج، دستی اپ ڈیٹ چیک اور اختیاری Better Lyrics سروس کے لیے استعمال کرتا ہے۔ کوئی تجزیات نہیں۔</string>
+    <string name="settings_privacy">FenoX ریموٹ سٹوریج، اپ ڈیٹس اور آپ کی جانب سے Better Lyrics فعال کرنے پر اس سروس کے لیے نیٹ ورک استعمال کرتا ہے۔ تجزیے کے لیے کوئی ڈیٹا جمع نہیں کیا جاتا۔</string>
     <string name="player_video_title">ویڈیو</string>
     <string name="player_video_error">یہ ویڈیو نہیں چل سکتا</string>
     <string name="player_brightness">چمک</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">ہیکسا ڈیسیمل ویو</string>
     <string name="hex_offset">بائٹ کی پوزیشن پر جائیں</string>
     <string name="treemap">اسٹوریج کے استعمال کا نقشہ</string>
+    <string name="update_auto">خودکار اپ ڈیٹس</string>
+    <string name="update_policy">وقتاً فوقتاً GitHub پر اپ ڈیٹس چیک کریں۔ اپ ڈیٹس صرف ایسے نیٹ ورکس پر ڈاؤن لوڈ کریں جن پر ڈیٹا کی کوئی حد نہ ہو۔</string>
+    <string name="update_notify">اطلاعات فعال کریں</string>
+    <string name="update_install">اپ ڈیٹ انسٹال کریں</string>
+    <string name="update_ready">انسٹال کرنے کے لیے تیار ہے</string>
+    <string name="update_error">اپ ڈیٹ ڈاؤن لوڈ نہیں ہو سکی۔</string>
+    <string name="update_verify">اس اپ ڈیٹ کی تصدیق نہیں ہو سکی۔</string>
 </resources>

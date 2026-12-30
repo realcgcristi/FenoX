@@ -188,7 +188,7 @@
     <string name="settings_about">O aplikaci</string>
     <string name="settings_version">Verze %1$s</string>
     <string name="settings_made_by">Vytvořil @realcgcristi</string>
-    <string name="settings_privacy">FenoX používá síť pro přístup ke vzdálenému úložišti, ruční kontrolu aktualizací a službu Better Lyrics, pokud ji zapnete. Neshromažďuje analytické údaje.</string>
+    <string name="settings_privacy">FenoX používá síť pro přístup ke vzdálenému úložišti, aktualizace a službu Better Lyrics, pokud ji zapnete. Neshromažďuje analytické údaje.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Toto video nelze přehrát</string>
     <string name="player_brightness">Jas</string>
@@ -596,4 +596,11 @@
     <string name="hex_viewer">Šestnáctkové zobrazení</string>
     <string name="hex_offset">Přejít na pozici</string>
     <string name="treemap">Mapa využití úložiště</string>
+    <string name="update_auto">Automatické aktualizace</string>
+    <string name="update_policy">Pravidelně vyhledávat aktualizace na GitHubu. Stahovat je pouze přes sítě bez měření objemu dat.</string>
+    <string name="update_notify">Zapnout oznámení</string>
+    <string name="update_install">Nainstalovat aktualizaci</string>
+    <string name="update_ready">Připraveno k instalaci</string>
+    <string name="update_error">Aktualizaci se nepodařilo stáhnout.</string>
+    <string name="update_verify">Tuto aktualizaci se nepodařilo ověřit.</string>
 </resources>

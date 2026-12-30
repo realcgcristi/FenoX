@@ -177,7 +177,7 @@
     <string name="settings_about">बद्दल</string>
     <string name="settings_version">आवृत्ती %1$s</string>
     <string name="settings_made_by">\@realcgcristi ने तयार केले</string>
-    <string name="settings_privacy">FenoX रिमोट स्टोरेज, मॅन्युअल अपडेट चेक आणि पर्यायी Better Lyrics सेवेसाठी नेटवर्क वापरते. कोणतेही विश्लेषण नाही.</string>
+    <string name="settings_privacy">FenoX रिमोट स्टोरेज, अपडेट आणि तुम्ही सुरू केल्यास Better Lyrics सेवेसाठी नेटवर्क वापरते. वापराची आकडेवारी गोळा केली जात नाही.</string>
     <string name="player_video_title">व्हिडिओ</string>
     <string name="player_video_error">हा व्हिडिओ प्ले करू शकत नाही</string>
     <string name="player_brightness">चमक</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">हेक्स व्ह्यूअर</string>
     <string name="hex_offset">बाइटच्या स्थानावर जा</string>
     <string name="treemap">स्टोरेज वापराचा नकाशा</string>
+    <string name="update_auto">स्वयंचलित अपडेट</string>
+    <string name="update_policy">GitHub वर वेळोवेळी अपडेट तपासले जातील. डेटा वापरानुसार शुल्क आकारले जात नसलेल्या नेटवर्कवरच अपडेट डाउनलोड केले जातील.</string>
+    <string name="update_notify">सूचना सुरू करा</string>
+    <string name="update_install">अपडेट इंस्टॉल करा</string>
+    <string name="update_ready">इंस्टॉल करण्यासाठी तयार आहे</string>
+    <string name="update_error">अपडेट डाउनलोड करता आले नाही.</string>
+    <string name="update_verify">या अपडेटची पडताळणी करता आली नाही.</string>
 </resources>

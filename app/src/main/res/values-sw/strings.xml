@@ -177,7 +177,7 @@
     <string name="settings_about">Kuhusu</string>
     <string name="settings_version">Toleo la %1$s</string>
     <string name="settings_made_by">Iliundwa na @realcgcristi</string>
-    <string name="settings_privacy">FenoX hutumia mtandao kwa hifadhi ya mbali, unapotafuta masasisho mwenyewe na kwa Better Lyrics ukiiwasha. Haikusanyi takwimu za matumizi.</string>
+    <string name="settings_privacy">FenoX hutumia mtandao kwa hifadhi ya mbali, masasisho na huduma ya Better Lyrics ukiiwasha. Haikusanyi takwimu za matumizi.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Haiwezi kucheza video hii</string>
     <string name="player_brightness">Mwangaza</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Mwonekano wa heksadesimali</string>
     <string name="hex_offset">Nenda kwenye nafasi ya baiti</string>
     <string name="treemap">Ramani ya matumizi ya hifadhi</string>
+    <string name="update_auto">Masasisho ya kiotomatiki</string>
+    <string name="update_policy">Angalia mara kwa mara ikiwa kuna masasisho kwenye GitHub. Pakua masasisho kupitia mitandao isiyo na kikomo cha data pekee.</string>
+    <string name="update_notify">Washa arifa</string>
+    <string name="update_install">Sakinisha sasisho</string>
+    <string name="update_ready">Sasisho liko tayari kusakinishwa</string>
+    <string name="update_error">Imeshindwa kupakua sasisho.</string>
+    <string name="update_verify">Imeshindwa kuthibitisha sasisho hili.</string>
 </resources>

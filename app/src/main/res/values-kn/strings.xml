@@ -177,7 +177,7 @@
     <string name="settings_about">ಬಗ್ಗೆ</string>
     <string name="settings_version">ಆವೃತ್ತಿ %1$s</string>
     <string name="settings_made_by">\@realcgcristi ರಿಂದ ರಚಿಸಲಾಗಿದೆ</string>
-    <string name="settings_privacy">FenoX ದೂರಸ್ಥ ಸಂಗ್ರಹಣೆ, ಹಸ್ತಚಾಲಿತ ನವೀಕರಣ ಪರಿಶೀಲನೆಗಳು ಮತ್ತು ಐಚ್ಛಿಕ Better Lyrics ಸೇವೆಗಾಗಿ ನೆಟ್ವರ್ಕ್ ಅನ್ನು ಬಳಸುತ್ತದೆ. ಯಾವುದೇ ವಿಶ್ಲೇಷಣೆಗಳಿಲ್ಲ.</string>
+    <string name="settings_privacy">FenoX ದೂರಸ್ಥ ಸಂಗ್ರಹಣೆ, ನವೀಕರಣಗಳು ಮತ್ತು ನೀವು ಸಕ್ರಿಯಗೊಳಿಸಿದರೆ Better Lyrics ಸೇವೆಗಾಗಿ ನೆಟ್‌ವರ್ಕ್ ಬಳಸುತ್ತದೆ. ಬಳಕೆಯ ಅಂಕಿಅಂಶಗಳನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.</string>
     <string name="player_video_title">ವೀಡಿಯೊ</string>
     <string name="player_video_error">ಈ ವೀಡಿಯೊವನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
     <string name="player_brightness">ಹೊಳಪು</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">ಹೆಕ್ಸ್ ವೀಕ್ಷಕ</string>
     <string name="hex_offset">ಬೈಟ್ ಸ್ಥಾನಕ್ಕೆ ಹೋಗಿ</string>
     <string name="treemap">ಶೇಖರಣಾ ಸ್ಥಳದ ಬಳಕೆಯ ನಕ್ಷೆ</string>
+    <string name="update_auto">ಸ್ವಯಂಚಾಲಿತ ನವೀಕರಣಗಳು</string>
+    <string name="update_policy">GitHub ನಲ್ಲಿ ನಿಯಮಿತವಾಗಿ ನವೀಕರಣಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ. ಡೇಟಾ ಬಳಕೆಗೆ ಅನುಗುಣವಾಗಿ ಶುಲ್ಕ ವಿಧಿಸದ ನೆಟ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ನವೀಕರಣಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ.</string>
+    <string name="update_notify">ಅಧಿಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
+    <string name="update_install">ನವೀಕರಣವನ್ನು ಸ್ಥಾಪಿಸಿ</string>
+    <string name="update_ready">ಸ್ಥಾಪಿಸಲು ಸಿದ್ಧವಾಗಿದೆ</string>
+    <string name="update_error">ನವೀಕರಣವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+    <string name="update_verify">ಈ ನವೀಕರಣವನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
 </resources>

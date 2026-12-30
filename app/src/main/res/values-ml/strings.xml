@@ -177,7 +177,7 @@
     <string name="settings_about">കുറിച്ച്</string>
     <string name="settings_version">പതിപ്പ് %1$s</string>
     <string name="settings_made_by">\@realcgcristi സൃഷ്ടിച്ചത്</string>
-    <string name="settings_privacy">റിമോട്ട് സ്റ്റോറേജ്, മാനുവൽ അപ്‌ഡേറ്റ് ചെക്കുകൾ, ഓപ്‌ഷണൽ Better Lyrics സേവനം എന്നിവയ്‌ക്കായി FenoX നെറ്റ്‌വർക്ക് ഉപയോഗിക്കുന്നു. അനലിറ്റിക്‌സ് ഇല്ല.</string>
+    <string name="settings_privacy">റിമോട്ട് സ്റ്റോറേജ്, അപ്‌ഡേറ്റുകൾ, നിങ്ങൾ പ്രവർത്തനക്ഷമമാക്കിയിട്ടുണ്ടെങ്കിൽ Better Lyrics സേവനം എന്നിവയ്‌ക്കായി FenoX നെറ്റ്‌വർക്ക് ഉപയോഗിക്കുന്നു. ഉപയോഗ സ്ഥിതിവിവരക്കണക്കുകൾ ശേഖരിക്കില്ല.</string>
     <string name="player_video_title">വീഡിയോ</string>
     <string name="player_video_error">ഈ വീഡിയോ പ്ലേ ചെയ്യാനാകില്ല</string>
     <string name="player_brightness">തെളിച്ചം</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">ഹെക്സ് വ്യൂവർ</string>
     <string name="hex_offset">ബൈറ്റ് സ്ഥാനത്തേക്ക് പോകുക</string>
     <string name="treemap">സംഭരണ ഉപയോഗത്തിന്റെ ഭൂപടം</string>
+    <string name="update_auto">സ്വയമേവയുള്ള അപ്‌ഡേറ്റുകൾ</string>
+    <string name="update_policy">GitHub-ൽ ഇടയ്ക്കിടെ അപ്‌ഡേറ്റുകൾക്കായി പരിശോധിക്കും. ഡാറ്റ ഉപയോഗത്തിനനുസരിച്ച് നിരക്ക് ഈടാക്കാത്ത നെറ്റ്‌വർക്കുകളിൽ മാത്രമേ അപ്‌ഡേറ്റുകൾ ഡൗൺലോഡ് ചെയ്യൂ.</string>
+    <string name="update_notify">അറിയിപ്പുകൾ പ്രവർത്തനക്ഷമമാക്കുക</string>
+    <string name="update_install">അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യുക</string>
+    <string name="update_ready">ഇൻസ്റ്റാൾ ചെയ്യാൻ തയ്യാറാണ്</string>
+    <string name="update_error">അപ്‌ഡേറ്റ് ഡൗൺലോഡ് ചെയ്യാനായില്ല.</string>
+    <string name="update_verify">ഈ അപ്‌ഡേറ്റിന്റെ ആധികാരികത പരിശോധിക്കാനായില്ല.</string>
 </resources>

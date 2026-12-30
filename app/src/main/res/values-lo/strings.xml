@@ -171,7 +171,7 @@
     <string name="settings_about">ກ່ຽວກັບ</string>
     <string name="settings_version">ລຸ້ນ %1$s</string>
     <string name="settings_made_by">ສ້າງໂດຍ @realcgcristi</string>
-    <string name="settings_privacy">FenoX ໃຊ້ເຄືອຂ່າຍສໍາລັບການເກັບຮັກສາຫ່າງໄກສອກຫຼີກ, ການກວດສອບການປັບປຸງຄູ່ມືແລະການບໍລິການທາງເລືອກ Better Lyrics. ບໍ່ມີການວິເຄາະ.</string>
+    <string name="settings_privacy">FenoX ໃຊ້ເຄືອຂ່າຍສຳລັບການຈັດເກັບຂໍ້ມູນທາງໄກ, ການອັບເດດ ແລະ ບໍລິການ Better Lyrics ຖ້າທ່ານເປີດໃຊ້. ບໍ່ເກັບສະຖິຕິການໃຊ້ງານ.</string>
     <string name="player_video_title">ວິດີໂອ</string>
     <string name="player_video_error">ບໍ່ສາມາດຫຼິ້ນວິດີໂອນີ້ໄດ້</string>
     <string name="player_brightness">ຄວາມສະຫວ່າງ</string>
@@ -579,4 +579,11 @@
     <string name="hex_viewer">ຕົວເບິ່ງເລກຖານສິບຫົກ</string>
     <string name="hex_offset">ໄປທີ່ຕຳແໜ່ງໄບຕ໌</string>
     <string name="treemap">ແຜນທີ່ການໃຊ້ພື້ນທີ່ເກັບຂໍ້ມູນ</string>
+    <string name="update_auto">ອັບເດດອັດຕະໂນມັດ</string>
+    <string name="update_policy">ກວດຫາອັບເດດໃນ GitHub ເປັນໄລຍະ. ດາວໂຫຼດອັບເດດຜ່ານເຄືອຂ່າຍທີ່ບໍ່ຄິດຄ່າບໍລິການຕາມປະລິມານຂໍ້ມູນເທົ່ານັ້ນ.</string>
+    <string name="update_notify">ເປີດການແຈ້ງເຕືອນ</string>
+    <string name="update_install">ຕິດຕັ້ງອັບເດດ</string>
+    <string name="update_ready">ພ້ອມຕິດຕັ້ງແລ້ວ</string>
+    <string name="update_error">ດາວໂຫຼດອັບເດດບໍ່ສຳເລັດ.</string>
+    <string name="update_verify">ບໍ່ສາມາດຢືນຢັນອັບເດດນີ້ໄດ້.</string>
 </resources>

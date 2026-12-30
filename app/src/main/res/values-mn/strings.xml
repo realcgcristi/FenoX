@@ -177,7 +177,7 @@
     <string name="settings_about">тухай</string>
     <string name="settings_version">Хувилбар %1$s</string>
     <string name="settings_made_by">\@realcgcristi үүсгэсэн</string>
-    <string name="settings_privacy">FenoX нь сүлжээг алсаас хадгалах, гараар шинэчлэх болон нэмэлт Better Lyrics үйлчилгээнд ашигладаг. Аналитик байхгүй.</string>
+    <string name="settings_privacy">FenoX нь сүлжээг алсын хадгалах санд хандах, шинэчлэлт авах болон та идэвхжүүлсэн тохиолдолд Better Lyrics үйлчилгээг ашиглахад хэрэглэдэг. Хэрэглээний статистик цуглуулдаггүй.</string>
     <string name="player_video_title">Видео</string>
     <string name="player_video_error">Энэ видеог тоглуулах боломжгүй байна</string>
     <string name="player_brightness">Гэрэлтүүлэг</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Арван зургаатын харагдац</string>
     <string name="hex_offset">Байтын байрлал руу очих</string>
     <string name="treemap">Санах ойн ашиглалтын зураглал</string>
+    <string name="update_auto">Автомат шинэчлэлт</string>
+    <string name="update_policy">GitHub дээр шинэчлэлт байгаа эсэхийг тогтмол шалгана. Зөвхөн дата хэрэглээгээр төлбөр тооцдоггүй сүлжээгээр шинэчлэлт татна.</string>
+    <string name="update_notify">Мэдэгдэл идэвхжүүлэх</string>
+    <string name="update_install">Шинэчлэлт суулгах</string>
+    <string name="update_ready">Суулгахад бэлэн</string>
+    <string name="update_error">Шинэчлэлтийг татаж чадсангүй.</string>
+    <string name="update_verify">Энэ шинэчлэлтийг баталгаажуулж чадсангүй.</string>
 </resources>

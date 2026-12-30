@@ -176,7 +176,7 @@
     <string name="settings_about">Over de app</string>
     <string name="settings_version">Versie %1$s</string>
     <string name="settings_made_by">Gemaakt door @realcgcristi</string>
-    <string name="settings_privacy">FenoX gebruikt de netwerkverbinding voor opslag op afstand, handmatige updatecontroles en Better Lyrics als je die functie aanzet. De app verzamelt geen gebruiksstatistieken.</string>
+    <string name="settings_privacy">FenoX gebruikt de netwerkverbinding voor opslag op afstand, updates en Better Lyrics als je die functie aanzet. De app verzamelt geen gebruiksstatistieken.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan deze video niet afspelen</string>
     <string name="player_brightness">Helderheid</string>
@@ -584,4 +584,11 @@
     <string name="hex_viewer">Hexadecimale weergave</string>
     <string name="hex_offset">Ga naar offset</string>
     <string name="treemap">Kaart van opslaggebruik</string>
+    <string name="update_auto">Automatische updates</string>
+    <string name="update_policy">Controleer regelmatig of er updates zijn op GitHub. Download ze alleen via verbindingen zonder datalimiet.</string>
+    <string name="update_notify">Meldingen inschakelen</string>
+    <string name="update_install">Update installeren</string>
+    <string name="update_ready">Klaar om te installeren</string>
+    <string name="update_error">De update kon niet worden gedownload.</string>
+    <string name="update_verify">Deze update kon niet worden geverifieerd.</string>
 </resources>

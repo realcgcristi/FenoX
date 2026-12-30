@@ -177,7 +177,7 @@
     <string name="settings_about">Haqqında</string>
     <string name="settings_version">Versiya %1$s</string>
     <string name="settings_made_by">\@realcgcristi tərəfindən yaradılmışdır</string>
-    <string name="settings_privacy">FenoX şəbəkədən uzaq yaddaş, əl ilə yeniləmə yoxlamaları və əlavə Better Lyrics xidməti üçün istifadə edir. Analitika yoxdur.</string>
+    <string name="settings_privacy">FenoX şəbəkədən uzaq yaddaş, yeniləmələr və aktiv etsəniz, Better Lyrics xidməti üçün istifadə edir. İstifadə statistikası toplanmır.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Bu videonu oynatmaq olmur</string>
     <string name="player_brightness">Parlaqlıq</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Onaltılıq baxış</string>
     <string name="hex_offset">Bayt mövqeyinə keç</string>
     <string name="treemap">Yaddaşdan istifadə xəritəsi</string>
+    <string name="update_auto">Avtomatik yeniləmələr</string>
+    <string name="update_policy">Vaxtaşırı GitHub-da yeniləmələri yoxla. Yeniləmələri yalnız trafik həcmi ölçülməyən şəbəkələrdə endir.</string>
+    <string name="update_notify">Bildirişləri aktiv et</string>
+    <string name="update_install">Yeniləməni quraşdır</string>
+    <string name="update_ready">Quraşdırmağa hazırdır</string>
+    <string name="update_error">Yeniləməni endirmək mümkün olmadı.</string>
+    <string name="update_verify">Bu yeniləmənin doğruluğunu təsdiqləmək mümkün olmadı.</string>
 </resources>

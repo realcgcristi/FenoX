@@ -176,7 +176,7 @@
     <string name="settings_about">Info</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Erstellt von @realcgcristi</string>
-    <string name="settings_privacy">FenoX verwendet das Netzwerk für den Zugriff auf entfernte Dateien, die manuelle Suche nach Updates und den Dienst Better Lyrics, wenn du ihn aktivierst. Die App erfasst keine Nutzungsstatistiken.</string>
+    <string name="settings_privacy">FenoX verwendet das Netzwerk für den Zugriff auf entfernte Dateien, für Updates und für den Dienst Better Lyrics, wenn du ihn aktivierst. Die App erfasst keine Nutzungsstatistiken.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Dieses Video kann nicht abgespielt werden</string>
     <string name="player_brightness">Helligkeit</string>
@@ -584,4 +584,11 @@
     <string name="hex_viewer">Hex-Ansicht</string>
     <string name="hex_offset">Zu Offset springen</string>
     <string name="treemap">Speicherbelegung als Treemap</string>
+    <string name="update_auto">Automatische Updates</string>
+    <string name="update_policy">Regelmäßig auf GitHub nach Updates suchen. Updates nur über ungetaktete Verbindungen herunterladen.</string>
+    <string name="update_notify">Benachrichtigungen aktivieren</string>
+    <string name="update_install">Update installieren</string>
+    <string name="update_ready">Bereit zur Installation</string>
+    <string name="update_error">Das Update konnte nicht heruntergeladen werden.</string>
+    <string name="update_verify">Dieses Update konnte nicht verifiziert werden.</string>
 </resources>

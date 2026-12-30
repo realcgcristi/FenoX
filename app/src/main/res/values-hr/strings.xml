@@ -183,7 +183,7 @@
     <string name="settings_about">O aplikaciji</string>
     <string name="settings_version">Verzija %1$s</string>
     <string name="settings_made_by">Autor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX koristi mrežu za pristup udaljenoj pohrani, ručnu provjeru ažuriranja i uslugu Better Lyrics ako je uključite. Ne prikuplja analitičke podatke.</string>
+    <string name="settings_privacy">FenoX koristi mrežu za pristup udaljenoj pohrani, ažuriranja i uslugu Better Lyrics ako je uključite. Ne prikuplja analitičke podatke.</string>
     <string name="player_video_title">Videozapis</string>
     <string name="player_video_error">Nije moguće reproducirati ovaj videozapis</string>
     <string name="player_brightness">Svjetlina</string>
@@ -591,4 +591,11 @@
     <string name="hex_viewer">Heksadekadski prikaz</string>
     <string name="hex_offset">Idi na pomak</string>
     <string name="treemap">Karta zauzeća pohrane</string>
+    <string name="update_auto">Automatska ažuriranja</string>
+    <string name="update_policy">Povremeno provjeri ima li ažuriranja na GitHubu. Preuzimaj ažuriranja samo putem mreža na kojima se ne mjeri potrošnja podataka.</string>
+    <string name="update_notify">Uključi obavijesti</string>
+    <string name="update_install">Instaliraj ažuriranje</string>
+    <string name="update_ready">Spremno za instalaciju</string>
+    <string name="update_error">Preuzimanje ažuriranja nije uspjelo.</string>
+    <string name="update_verify">Provjera ovog ažuriranja nije uspjela.</string>
 </resources>

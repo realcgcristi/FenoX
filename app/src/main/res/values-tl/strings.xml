@@ -177,7 +177,7 @@
     <string name="settings_about">Tungkol sa</string>
     <string name="settings_version">Bersyon %1$s</string>
     <string name="settings_made_by">Nilikha ni @realcgcristi</string>
-    <string name="settings_privacy">Ginagamit ng FenoX ang network para sa malayuang imbakan, mga manu-manong pagsusuri sa pag-update at ang opsyonal na serbisyong Better Lyrics. Walang analytics.</string>
+    <string name="settings_privacy">Ginagamit ng FenoX ang network para sa malayuang imbakan, mga update at Better Lyrics kung io-on mo ito. Walang analytics.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Hindi ma-play ang video na ito</string>
     <string name="player_brightness">Liwanag</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Tingnan sa hex</string>
     <string name="hex_offset">Pumunta sa posisyon ng byte</string>
     <string name="treemap">Mapa ng paggamit ng storage</string>
+    <string name="update_auto">Mga awtomatikong update</string>
+    <string name="update_policy">Regular na tingnan kung may mga update sa GitHub. Mag-download lang ng mga update sa mga network na walang limitasyon sa data.</string>
+    <string name="update_notify">I-on ang mga notification</string>
+    <string name="update_install">I-install ang update</string>
+    <string name="update_ready">Handa nang i-install</string>
+    <string name="update_error">Hindi ma-download ang update.</string>
+    <string name="update_verify">Hindi ma-verify ang update na ito.</string>
 </resources>

@@ -177,7 +177,7 @@
     <string name="settings_about">ስለ</string>
     <string name="settings_version">ስሪት %1$s</string>
     <string name="settings_made_by">በ @realcgcristi የተፈጠረ</string>
-    <string name="settings_privacy">FenoX ለርቀት ማከማቻ፣ በእጅ ለማዘመን ቼኮች እና ለአማራጭ Better Lyrics አገልግሎት ኔትወርኩን ይጠቀማል። ምንም ትንታኔ የለም።</string>
+    <string name="settings_privacy">FenoX ለርቀት ማከማቻ፣ ለዝማኔዎች እና ካበሩት ለ Better Lyrics አገልግሎት ኔትወርኩን ይጠቀማል። የአጠቃቀም መረጃ አይሰበስብም።</string>
     <string name="player_video_title">ቪዲዮ</string>
     <string name="player_video_error">ይህን ቪዲዮ ማጫወት አልተቻለም</string>
     <string name="player_brightness">ብሩህነት</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">የሄክስ መመልከቻ</string>
     <string name="hex_offset">ወደ ባይት ቦታ ይሂዱ</string>
     <string name="treemap">የማከማቻ አጠቃቀም ካርታ</string>
+    <string name="update_auto">ራስ-ሰር ዝማኔዎች</string>
+    <string name="update_policy">ከጊዜ ወደ ጊዜ GitHub ላይ ዝማኔዎች እንዳሉ ይፈትሹ። ዝማኔዎችን የውሂብ አጠቃቀም በማይለካባቸው ኔትወርኮች ላይ ብቻ ያውርዱ።</string>
+    <string name="update_notify">ማሳወቂያዎችን ያብሩ</string>
+    <string name="update_install">ዝማኔውን ይጫኑ</string>
+    <string name="update_ready">ለመጫን ዝግጁ ነው</string>
+    <string name="update_error">ዝማኔውን ማውረድ አልተቻለም።</string>
+    <string name="update_verify">ይህን ዝማኔ ማረጋገጥ አልተቻለም።</string>
 </resources>

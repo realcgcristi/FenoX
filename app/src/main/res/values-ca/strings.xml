@@ -182,7 +182,7 @@
     <string name="settings_about">Quant a</string>
     <string name="settings_version">Versió %1$s</string>
     <string name="settings_made_by">Creat per @realcgcristi</string>
-    <string name="settings_privacy">FenoX utilitza la xarxa per accedir a l’emmagatzematge remot, cercar actualitzacions manualment i utilitzar Better Lyrics si l’activeu. No recull dades d’ús.</string>
+    <string name="settings_privacy">FenoX utilitza la xarxa per accedir a l’emmagatzematge remot, actualitzar-se i utilitzar Better Lyrics si l’activeu. No recull dades d’ús.</string>
     <string name="player_video_title">Vídeo</string>
     <string name="player_video_error">No es pot reproduir aquest vídeo</string>
     <string name="player_brightness">Brillantor</string>
@@ -590,4 +590,11 @@
     <string name="hex_viewer">Visor hexadecimal</string>
     <string name="hex_offset">Ves al desplaçament</string>
     <string name="treemap">Mapa d’ús de l’emmagatzematge</string>
+    <string name="update_auto">Actualitzacions automàtiques</string>
+    <string name="update_policy">Cerca periòdicament actualitzacions a GitHub. Baixa-les només en xarxes on no es mesuri el consum de dades.</string>
+    <string name="update_notify">Activa les notificacions</string>
+    <string name="update_install">Instal·la l’actualització</string>
+    <string name="update_ready">A punt per instal·lar</string>
+    <string name="update_error">No s’ha pogut baixar l’actualització.</string>
+    <string name="update_verify">No s’ha pogut verificar aquesta actualització.</string>
 </resources>

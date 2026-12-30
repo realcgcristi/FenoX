@@ -171,7 +171,7 @@
     <string name="settings_about">Tentang</string>
     <string name="settings_version">Versi %1$s</string>
     <string name="settings_made_by">Dicipta oleh @realcgcristi</string>
-    <string name="settings_privacy">FenoX menggunakan rangkaian untuk storan jauh, semakan kemas kini manual dan perkhidmatan Better Lyrics pilihan. Tiada analitik.</string>
+    <string name="settings_privacy">FenoX menggunakan rangkaian untuk storan jauh, kemas kini dan perkhidmatan Better Lyrics jika anda mengaktifkannya. Tiada analitik.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Video ini tidak dapat dimainkan</string>
     <string name="player_brightness">Kecerahan</string>
@@ -579,4 +579,11 @@
     <string name="hex_viewer">Pemapar perenambelasan</string>
     <string name="hex_offset">Pergi ke kedudukan bait</string>
     <string name="treemap">Peta penggunaan storan</string>
+    <string name="update_auto">Kemas kini automatik</string>
+    <string name="update_policy">Semak kemas kini di GitHub secara berkala. Muat turun kemas kini melalui rangkaian tanpa meter sahaja.</string>
+    <string name="update_notify">Hidupkan pemberitahuan</string>
+    <string name="update_install">Pasang kemas kini</string>
+    <string name="update_ready">Sedia untuk dipasang</string>
+    <string name="update_error">Kemas kini tidak dapat dimuat turun.</string>
+    <string name="update_verify">Kemas kini ini tidak dapat disahkan.</string>
 </resources>

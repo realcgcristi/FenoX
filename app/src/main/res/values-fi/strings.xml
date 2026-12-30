@@ -177,7 +177,7 @@
     <string name="settings_about">Tietoja</string>
     <string name="settings_version">Versio %1$s</string>
     <string name="settings_made_by">Tekijä: @realcgcristi</string>
-    <string name="settings_privacy">FenoX käyttää verkkoa etätallennukseen, päivitysten manuaaliseen tarkistukseen ja Better Lyrics -palveluun, jos otat sen käyttöön. Käyttötietoja ei kerätä.</string>
+    <string name="settings_privacy">FenoX käyttää verkkoa etätallennukseen, päivityksiin ja Better Lyrics -palveluun, jos otat sen käyttöön. Käyttötietoja ei kerätä.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Tätä videota ei voi toistaa</string>
     <string name="player_brightness">Kirkkaus</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Heksanäkymä</string>
     <string name="hex_offset">Siirry tavukohtaan</string>
     <string name="treemap">Tallennustilan käyttökartta</string>
+    <string name="update_auto">Automaattiset päivitykset</string>
+    <string name="update_policy">Tarkista päivitykset GitHubista säännöllisesti. Lataa päivitykset vain verkoissa, joissa datankäyttöä ei mitata.</string>
+    <string name="update_notify">Ota ilmoitukset käyttöön</string>
+    <string name="update_install">Asenna päivitys</string>
+    <string name="update_ready">Valmis asennettavaksi</string>
+    <string name="update_error">Päivityksen lataaminen epäonnistui.</string>
+    <string name="update_verify">Tämän päivityksen aitoutta ei voitu varmistaa.</string>
 </resources>

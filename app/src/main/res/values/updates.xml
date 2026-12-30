@@ -12,4 +12,11 @@
     <string name="updates_empty">No stable releases have been published yet.</string>
     <string name="updates_new">FenoX %1$s is available.</string>
     <string name="updates_current">FenoX %1$s is up to date.</string>
+    <string name="update_auto">Automatic updates</string>
+    <string name="update_policy">Check GitHub periodically. Download updates only on unmetered networks.</string>
+    <string name="update_notify">Enable notifications</string>
+    <string name="update_install">Install update</string>
+    <string name="update_ready">Ready to install</string>
+    <string name="update_error">Couldn’t download the update.</string>
+    <string name="update_verify">Couldn’t verify this update.</string>
 </resources>

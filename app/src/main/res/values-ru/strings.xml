@@ -206,7 +206,7 @@
     <string name="settings_about">О приложении</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="settings_made_by">Автор @realcgcristi</string>
-    <string name="settings_privacy">FenoX использует сеть для доступа к удалённому хранилищу, ручной проверки обновлений и поиска текстов песен в Better Lyrics, если вы его включите. Без аналитики.</string>
+    <string name="settings_privacy">FenoX использует сеть для доступа к удалённому хранилищу, обновлений и поиска текстов песен в Better Lyrics, если вы его включите. Без аналитики.</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">Видео</string>

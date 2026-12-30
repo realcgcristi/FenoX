@@ -177,7 +177,7 @@
     <string name="settings_about">Om</string>
     <string name="settings_version">Versjon %1$s</string>
     <string name="settings_made_by">Laget av @realcgcristi</string>
-    <string name="settings_privacy">FenoX bruker nettverket til ekstern lagring, manuelle oppdateringssøk og Better Lyrics hvis du aktiverer tjenesten. Ingen bruksstatistikk samles inn.</string>
+    <string name="settings_privacy">FenoX bruker nettverket til ekstern lagring, oppdateringer og Better Lyrics hvis du aktiverer tjenesten. Ingen bruksstatistikk samles inn.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan ikke spille av videoen</string>
     <string name="player_brightness">Lysstyrke</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Heksadesimal visning</string>
     <string name="hex_offset">Gå til byteposisjon</string>
     <string name="treemap">Kart over lagringsbruk</string>
+    <string name="update_auto">Automatiske oppdateringer</string>
+    <string name="update_policy">Se regelmessig etter oppdateringer på GitHub. Last bare ned oppdateringer via nettverk uten forbruksmåling.</string>
+    <string name="update_notify">Slå på varsler</string>
+    <string name="update_install">Installer oppdatering</string>
+    <string name="update_ready">Klar til å installeres</string>
+    <string name="update_error">Kunne ikke laste ned oppdateringen.</string>
+    <string name="update_verify">Kunne ikke bekrefte denne oppdateringen.</string>
 </resources>

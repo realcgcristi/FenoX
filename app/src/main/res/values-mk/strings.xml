@@ -177,7 +177,7 @@
     <string name="settings_about">За апликацијата</string>
     <string name="settings_version">Верзија %1$s</string>
     <string name="settings_made_by">Автор: @realcgcristi</string>
-    <string name="settings_privacy">FenoX ја користи мрежата за пристап до оддалечено складиште, рачна проверка за ажурирања и услугата Better Lyrics ако ја вклучите. Не собира податоци за анализа.</string>
+    <string name="settings_privacy">FenoX ја користи мрежата за пристап до оддалечено складиште, ажурирања и услугата Better Lyrics ако ја вклучите. Не собира податоци за анализа.</string>
     <string name="player_video_title">Видео</string>
     <string name="player_video_error">Не може да се пушти ова видео</string>
     <string name="player_brightness">Осветленост</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Хексадецимален приказ</string>
     <string name="hex_offset">Оди на поместувањето</string>
     <string name="treemap">Карта на искористеноста на меморијата</string>
+    <string name="update_auto">Автоматски ажурирања</string>
+    <string name="update_policy">Периодично проверувај дали има ажурирања на GitHub. Преземај ги само преку мрежи без наплата според потрошениот сообраќај.</string>
+    <string name="update_notify">Вклучи известувања</string>
+    <string name="update_install">Инсталирај го ажурирањето</string>
+    <string name="update_ready">Подготвено за инсталирање</string>
+    <string name="update_error">Не може да се преземе ажурирањето.</string>
+    <string name="update_verify">Не може да се потврди автентичноста на ова ажурирање.</string>
 </resources>

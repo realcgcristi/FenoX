@@ -4,4 +4,7 @@
     <external-path
         name="external_storage"
         path="." />
+    <cache-path
+        name="updates"
+        path="updates/" />
 </paths>

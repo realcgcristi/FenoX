@@ -177,7 +177,7 @@
     <string name="settings_about">Жөнүндө</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="settings_made_by">\@realcgcristi тарабынан түзүлгөн</string>
-    <string name="settings_privacy">FenoX тармакты алыстан сактоо, жаңыртууларды кол менен текшерүү жана кошумча Better Lyrics кызматы үчүн колдонот. Аналитика жок.</string>
+    <string name="settings_privacy">FenoX тармакты алыстан сактоо, жаңыртуулар жана сиз иштеткен болсоңуз, Better Lyrics кызматы үчүн колдонот. Колдонуу статистикасы чогултулбайт.</string>
     <string name="player_video_title">Видео</string>
     <string name="player_video_error">Бул видеону ойнотуу мүмкүн эмес</string>
     <string name="player_brightness">Жарыктык</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Он алтылык көрүнүш</string>
     <string name="hex_offset">Байттын ордуна өтүү</string>
     <string name="treemap">Сактагычты колдонуу картасы</string>
+    <string name="update_auto">Автоматтык жаңыртуулар</string>
+    <string name="update_policy">GitHub сайтында жаңыртуулар бар-жогу маал-маалы менен текшерилет. Жаңыртуулар трафиги чектелбеген тармактар аркылуу гана жүктөлүп алынат.</string>
+    <string name="update_notify">Билдирмелерди иштетүү</string>
+    <string name="update_install">Жаңыртууну орнотуу</string>
+    <string name="update_ready">Орнотууга даяр</string>
+    <string name="update_error">Жаңыртууну жүктөп алуу мүмкүн болгон жок.</string>
+    <string name="update_verify">Бул жаңыртуунун аныктыгын текшерүү мүмкүн болгон жок.</string>
 </resources>

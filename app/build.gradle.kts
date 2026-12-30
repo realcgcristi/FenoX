@@ -48,6 +48,7 @@ kotlin {
 }
 
 dependencies {
+  implementation("androidx.work:work-runtime:2.12.0")
   implementation("com.google.re2j:re2j:1.8")
   implementation("net.lingala.zip4j:zip4j:2.11.5")
   implementation("androidx.exifinterface:exifinterface:1.4.2")

@@ -177,7 +177,7 @@
     <string name="settings_about">Մոտ</string>
     <string name="settings_version">Տարբերակ %1$s</string>
     <string name="settings_made_by">Ստեղծվել է @realcgcristi-ի կողմից</string>
-    <string name="settings_privacy">FenoX-ն օգտագործում է ցանցը հեռավոր պահեստավորման, ձեռքով թարմացման ստուգումների և ընտրովի Better Lyrics ծառայության համար: Ոչ մի վերլուծություն:</string>
+    <string name="settings_privacy">FenoX-ն օգտագործում է ցանցը հեռավոր պահեստավորման, թարմացումների և Better Lyrics ծառայության համար, եթե այն միացնեք։ Օգտագործման վիճակագրություն չի հավաքվում։</string>
     <string name="player_video_title">Տեսանյութ</string>
     <string name="player_video_error">Հնարավոր չէ նվագարկել այս տեսանյութը</string>
     <string name="player_brightness">Պայծառություն</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Տասնվեցական դիտում</string>
     <string name="hex_offset">Անցնել շեղմանը</string>
     <string name="treemap">Պահեստի օգտագործման քարտեզ</string>
+    <string name="update_auto">Ավտոմատ թարմացումներ</string>
+    <string name="update_policy">Պարբերաբար ստուգել՝ արդյոք GitHub-ում թարմացումներ կան։ Ներբեռնել դրանք միայն չսակագրվող ցանցերով։</string>
+    <string name="update_notify">Միացնել ծանուցումները</string>
+    <string name="update_install">Տեղադրել թարմացումը</string>
+    <string name="update_ready">Պատրաստ է տեղադրման</string>
+    <string name="update_error">Չհաջողվեց ներբեռնել թարմացումը։</string>
+    <string name="update_verify">Չհաջողվեց ստուգել այս թարմացման իսկությունը։</string>
 </resources>

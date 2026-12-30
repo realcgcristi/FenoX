@@ -176,7 +176,7 @@
     <string name="settings_about">Honi buruz</string>
     <string name="settings_version">%1$s bertsioa</string>
     <string name="settings_made_by">Egilea: @realcgcristi</string>
-    <string name="settings_privacy">FenoX aplikazioak sarea erabiltzen du urruneko biltegira sartzeko, eguneratzeak eskuz bilatzeko eta Better Lyrics zerbitzua erabiltzeko, aktibatzen baduzu. Ez du erabilera-daturik biltzen.</string>
+    <string name="settings_privacy">FenoX aplikazioak sarea erabiltzen du urruneko biltegira sartzeko, eguneratzeko eta Better Lyrics zerbitzua erabiltzeko, aktibatzen baduzu. Ez du erabilera-daturik biltzen.</string>
     <string name="player_video_title">Bideoa</string>
     <string name="player_video_error">Ezin da bideo hau erreproduzitu</string>
     <string name="player_brightness">Distira</string>
@@ -584,4 +584,11 @@
     <string name="hex_viewer">Ikusgailu hamaseitarra</string>
     <string name="hex_offset">Joan desplazamendura</string>
     <string name="treemap">Biltegiratzearen erabilera-mapa</string>
+    <string name="update_auto">Eguneratze automatikoak</string>
+    <string name="update_policy">Bilatu eguneratzeak aldizka GitHub-en. Deskargatu eguneratzeak datu-kontsumoa neurtzen ez den sareetan soilik.</string>
+    <string name="update_notify">Aktibatu jakinarazpenak</string>
+    <string name="update_install">Instalatu eguneratzea</string>
+    <string name="update_ready">Instalatzeko prest</string>
+    <string name="update_error">Ezin izan da eguneratzea deskargatu.</string>
+    <string name="update_verify">Ezin izan da eguneratze hau egiaztatu.</string>
 </resources>

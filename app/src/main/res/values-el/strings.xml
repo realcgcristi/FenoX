@@ -177,7 +177,7 @@
     <string name="settings_about">Σχετικά με την εφαρμογή</string>
     <string name="settings_version">Έκδοση %1$s</string>
     <string name="settings_made_by">Δημιουργός: @realcgcristi</string>
-    <string name="settings_privacy">Το FenoX χρησιμοποιεί το δίκτυο για απομακρυσμένη αποθήκευση, μη αυτόματους ελέγχους για ενημερώσεις και την υπηρεσία Better Lyrics, αν την ενεργοποιήσετε. Δεν συλλέγει στατιστικά χρήσης.</string>
+    <string name="settings_privacy">Το FenoX χρησιμοποιεί το δίκτυο για απομακρυσμένη αποθήκευση, ενημερώσεις και την υπηρεσία Better Lyrics, αν την ενεργοποιήσετε. Δεν συλλέγει στατιστικά χρήσης.</string>
     <string name="player_video_title">Βίντεο</string>
     <string name="player_video_error">Δεν είναι δυνατή η αναπαραγωγή αυτού του βίντεο</string>
     <string name="player_brightness">Φωτεινότητα</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Δεκαεξαδική προβολή</string>
     <string name="hex_offset">Μετάβαση στη μετατόπιση</string>
     <string name="treemap">Χάρτης χρήσης χώρου</string>
+    <string name="update_auto">Αυτόματες ενημερώσεις</string>
+    <string name="update_policy">Τακτικός έλεγχος για ενημερώσεις στο GitHub. Λήψη ενημερώσεων μόνο μέσω δικτύων χωρίς ογκοχρέωση.</string>
+    <string name="update_notify">Ενεργοποίηση ειδοποιήσεων</string>
+    <string name="update_install">Εγκατάσταση ενημέρωσης</string>
+    <string name="update_ready">Έτοιμη για εγκατάσταση</string>
+    <string name="update_error">Δεν ήταν δυνατή η λήψη της ενημέρωσης.</string>
+    <string name="update_verify">Δεν ήταν δυνατή η επαλήθευση αυτής της ενημέρωσης.</string>
 </resources>

@@ -170,7 +170,7 @@
     <string name="settings_about">Tentang</string>
     <string name="settings_version">Versi %1$s</string>
     <string name="settings_made_by">Dibuat oleh @realcgcristi</string>
-    <string name="settings_privacy">FenoX menggunakan jaringan untuk penyimpanan jarak jauh, pemeriksaan pembaruan manual, dan Better Lyrics jika diaktifkan. Tidak ada pengumpulan data analitik.</string>
+    <string name="settings_privacy">FenoX menggunakan jaringan untuk penyimpanan jarak jauh, pembaruan, dan Better Lyrics jika diaktifkan. Tidak ada pengumpulan data analitik.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Video ini tidak dapat diputar</string>
     <string name="player_brightness">Kecerahan</string>
@@ -578,4 +578,11 @@
     <string name="hex_viewer">Penampil heksadesimal</string>
     <string name="hex_offset">Buka offset</string>
     <string name="treemap">Peta penggunaan penyimpanan</string>
+    <string name="update_auto">Pembaruan otomatis</string>
+    <string name="update_policy">Periksa pembaruan di GitHub secara berkala. Unduh pembaruan hanya melalui jaringan tak berkuota.</string>
+    <string name="update_notify">Aktifkan notifikasi</string>
+    <string name="update_install">Instal pembaruan</string>
+    <string name="update_ready">Siap diinstal</string>
+    <string name="update_error">Pembaruan tidak dapat diunduh.</string>
+    <string name="update_verify">Pembaruan ini tidak dapat diverifikasi.</string>
 </resources>

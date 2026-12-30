@@ -189,7 +189,7 @@
     <string name="settings_about">O aplikácii</string>
     <string name="settings_version">Verzia %1$s</string>
     <string name="settings_made_by">Autor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX používa sieť na prístup k vzdialenému úložisku, ručnú kontrolu aktualizácií a službu Better Lyrics, ak ju zapnete. Nezhromažďuje analytické údaje.</string>
+    <string name="settings_privacy">FenoX používa sieť na prístup k vzdialenému úložisku, aktualizácie a službu Better Lyrics, ak ju zapnete. Nezhromažďuje analytické údaje.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Toto video sa nedá prehrať</string>
     <string name="player_brightness">Jas</string>
@@ -597,4 +597,11 @@
     <string name="hex_viewer">Šestnástkové zobrazenie</string>
     <string name="hex_offset">Prejsť na pozíciu</string>
     <string name="treemap">Mapa využitia úložiska</string>
+    <string name="update_auto">Automatické aktualizácie</string>
+    <string name="update_policy">Pravidelne vyhľadávať aktualizácie na GitHube. Sťahovať ich iba v sieťach bez dátového limitu.</string>
+    <string name="update_notify">Zapnúť upozornenia</string>
+    <string name="update_install">Nainštalovať aktualizáciu</string>
+    <string name="update_ready">Aktualizácia je pripravená na inštaláciu</string>
+    <string name="update_error">Aktualizáciu sa nepodarilo stiahnuť.</string>
+    <string name="update_verify">Túto aktualizáciu sa nepodarilo overiť.</string>
 </resources>

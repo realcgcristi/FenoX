@@ -177,7 +177,7 @@
     <string name="settings_about">შესახებ</string>
     <string name="settings_version">ვერსია %1$s</string>
     <string name="settings_made_by">შექმნილია @realcgcristi-ის მიერ</string>
-    <string name="settings_privacy">FenoX იყენებს ქსელს დისტანციური შენახვისთვის, ხელით განახლების შემოწმებისთვის და არჩევითი Better Lyrics სერვისისთვის. არანაირი ანალიტიკა.</string>
+    <string name="settings_privacy">FenoX იყენებს ქსელს დისტანციური შენახვისთვის, განახლებებისთვის და Better Lyrics სერვისისთვის, თუ მას ჩართავთ. გამოყენების სტატისტიკა არ გროვდება.</string>
     <string name="player_video_title">ვიდეო</string>
     <string name="player_video_error">ამ ვიდეოს დაკვრა შეუძლებელია</string>
     <string name="player_brightness">სიკაშკაშე</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">თექვსმეტობითი ხედი</string>
     <string name="hex_offset">გადასვლა წანაცვლებაზე</string>
     <string name="treemap">საცავის გამოყენების რუკა</string>
+    <string name="update_auto">ავტომატური განახლებები</string>
+    <string name="update_policy">GitHub-ზე განახლებები პერიოდულად შემოწმდება. განახლებები ჩამოიტვირთება მხოლოდ ულიმიტო ქსელით.</string>
+    <string name="update_notify">შეტყობინებების ჩართვა</string>
+    <string name="update_install">განახლების ინსტალაცია</string>
+    <string name="update_ready">მზადაა ინსტალაციისთვის</string>
+    <string name="update_error">განახლების ჩამოტვირთვა ვერ მოხერხდა.</string>
+    <string name="update_verify">ამ განახლების ნამდვილობის დადასტურება ვერ მოხერხდა.</string>
 </resources>

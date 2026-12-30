@@ -72,6 +72,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.ui.settings.UpdateNotice
 import com.local.filemanager.data.CategoryStats
 import com.local.filemanager.data.HomeLayout
 import com.local.filemanager.data.HomeStats
@@ -156,6 +157,7 @@ fun HomeScreen(
   val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
   val hasAccess by viewModel.hasAccess.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
+  UpdateNotice(hasAccess, snackbarHostState)
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 

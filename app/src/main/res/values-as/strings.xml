@@ -177,7 +177,7 @@
     <string name="settings_about">সম্পৰ্কে</string>
     <string name="settings_version">সংস্কৰণ %1$s</string>
     <string name="settings_made_by">\@realcgcristi দ্বাৰা সৃষ্টি কৰা হৈছে</string>
-    <string name="settings_privacy">FenoX এ দূৰৱৰ্তী সংৰক্ষণ, হস্তচালিত আপডেইট পৰীক্ষা আৰু বৈকল্পিক Better Lyrics সেৱাৰ বাবে নে\'টৱৰ্ক ব্যৱহাৰ কৰে। কোনো বিশ্লেষণ নাই।</string>
+    <string name="settings_privacy">FenoX-এ দূৰৱৰ্তী সংৰক্ষণ, আপডেইট আৰু আপুনি সক্ৰিয় কৰিলে Better Lyrics সেৱাৰ বাবে নেটৱৰ্ক ব্যৱহাৰ কৰে। ব্যৱহাৰৰ কোনো পৰিসংখ্যা সংগ্ৰহ কৰা নহয়।</string>
     <string name="player_video_title">ভিডিঅ’</string>
     <string name="player_video_error">এই ভিডিঅ’টো চলাব পৰা নাই৷</string>
     <string name="player_brightness">উজ্জ্বলতা</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">হেক্স ভিউৱাৰ</string>
     <string name="hex_offset">বাইটৰ অৱস্থানলৈ যাওক</string>
     <string name="treemap">সংৰক্ষণ স্থানৰ ব্যৱহাৰৰ মানচিত্ৰ</string>
+    <string name="update_auto">স্বয়ংক্ৰিয় আপডেইট</string>
+    <string name="update_policy">সময়ে সময়ে GitHub-ত নতুন আপডেইট আছে নে নাই পৰীক্ষা কৰক। ডেটাৰ ব্যৱহাৰ গণনা নকৰা নেটৱৰ্কতহে আপডেইট ডাউনলোড কৰক।</string>
+    <string name="update_notify">জাননীসমূহ অন কৰক</string>
+    <string name="update_install">আপডেইট ইনষ্টল কৰক</string>
+    <string name="update_ready">ইনষ্টল কৰিবলৈ সাজু</string>
+    <string name="update_error">আপডেইটটো ডাউনলোড কৰিব পৰা নগ’ল।</string>
+    <string name="update_verify">এই আপডেইটটো সত্যাপন কৰিব পৰা নগ’ল।</string>
 </resources>

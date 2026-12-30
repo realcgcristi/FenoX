@@ -177,7 +177,7 @@
     <string name="settings_about">ਬਾਰੇ</string>
     <string name="settings_version">ਸੰਸਕਰਣ %1$s</string>
     <string name="settings_made_by">\@realcgcristi ਦੁਆਰਾ ਬਣਾਇਆ ਗਿਆ</string>
-    <string name="settings_privacy">FenoX ਰਿਮੋਟ ਸਟੋਰੇਜ, ਮੈਨੂਅਲ ਅੱਪਡੇਟ ਜਾਂਚਾਂ ਅਤੇ ਵਿਕਲਪਿਕ Better Lyrics ਸੇਵਾ ਲਈ ਨੈੱਟਵਰਕ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਕੋਈ ਵਿਸ਼ਲੇਸ਼ਣ ਨਹੀਂ।</string>
+    <string name="settings_privacy">FenoX ਰਿਮੋਟ ਸਟੋਰੇਜ, ਅੱਪਡੇਟਾਂ ਅਤੇ ਜੇ ਤੁਸੀਂ ਚਾਲੂ ਕੀਤੀ ਹੈ ਤਾਂ Better Lyrics ਸੇਵਾ ਲਈ ਨੈੱਟਵਰਕ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਵਰਤੋਂ ਦੇ ਅੰਕੜੇ ਇਕੱਠੇ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ।</string>
     <string name="player_video_title">ਵੀਡੀਓ</string>
     <string name="player_video_error">ਇਸ ਵੀਡੀਓ ਨੂੰ ਨਹੀਂ ਚਲਾਇਆ ਜਾ ਸਕਦਾ</string>
     <string name="player_brightness">ਚਮਕ</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">ਹੈਕਸ ਵਿਊਅਰ</string>
     <string name="hex_offset">ਬਾਈਟ ਦੀ ਸਥਿਤੀ ’ਤੇ ਜਾਓ</string>
     <string name="treemap">ਸਟੋਰੇਜ ਦੀ ਵਰਤੋਂ ਦਾ ਨਕਸ਼ਾ</string>
+    <string name="update_auto">ਆਟੋਮੈਟਿਕ ਅੱਪਡੇਟ</string>
+    <string name="update_policy">ਸਮੇਂ-ਸਮੇਂ ’ਤੇ GitHub ’ਤੇ ਅੱਪਡੇਟ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾਵੇਗੀ। ਅੱਪਡੇਟ ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਨੈੱਟਵਰਕਾਂ ’ਤੇ ਡਾਊਨਲੋਡ ਕੀਤੇ ਜਾਣਗੇ ਜਿੱਥੇ ਡਾਟਾ ਵਰਤੋਂ ਦੇ ਹਿਸਾਬ ਨਾਲ ਖਰਚਾ ਨਹੀਂ ਲੱਗਦਾ।</string>
+    <string name="update_notify">ਸੂਚਨਾਵਾਂ ਚਾਲੂ ਕਰੋ</string>
+    <string name="update_install">ਅੱਪਡੇਟ ਇੰਸਟਾਲ ਕਰੋ</string>
+    <string name="update_ready">ਇੰਸਟਾਲ ਕਰਨ ਲਈ ਤਿਆਰ ਹੈ</string>
+    <string name="update_error">ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+    <string name="update_verify">ਇਸ ਅੱਪਡੇਟ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
 </resources>

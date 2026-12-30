@@ -177,7 +177,7 @@
     <string name="settings_about">Rreth</string>
     <string name="settings_version">Versioni %1$s</string>
     <string name="settings_made_by">Krijuar nga @realcgcristi</string>
-    <string name="settings_privacy">FenoX përdor rrjetin për ruajtje në distancë, për të kërkuar manualisht përditësime dhe për Better Lyrics nëse e aktivizon. Nuk mblidhen të dhëna përdorimi.</string>
+    <string name="settings_privacy">FenoX përdor rrjetin për ruajtje në distancë, për përditësime dhe për Better Lyrics nëse e aktivizon. Nuk mblidhen të dhëna përdorimi.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kjo video nuk mund të luhet</string>
     <string name="player_brightness">Shkëlqimi</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Pamja heksadecimale</string>
     <string name="hex_offset">Shkoni te pozicioni në bajte</string>
     <string name="treemap">Harta e përdorimit të hapësirës</string>
+    <string name="update_auto">Përditësime automatike</string>
+    <string name="update_policy">Kërko rregullisht përditësime në GitHub. Shkarkoji vetëm në rrjete pa kufizim të të dhënave.</string>
+    <string name="update_notify">Aktivizo njoftimet</string>
+    <string name="update_install">Instalo përditësimin</string>
+    <string name="update_ready">Përditësimi është gati për instalim</string>
+    <string name="update_error">Nuk u shkarkua dot përditësimi.</string>
+    <string name="update_verify">Nuk u verifikua dot ky përditësim.</string>
 </resources>

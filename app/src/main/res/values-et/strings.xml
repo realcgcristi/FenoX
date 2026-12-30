@@ -177,7 +177,7 @@
     <string name="settings_about">Teave rakenduse kohta</string>
     <string name="settings_version">Versioon %1$s</string>
     <string name="settings_made_by">Autor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX kasutab võrku kaugsalvestusruumile juurdepääsuks, värskenduste käsitsi kontrollimiseks ja teenuse Better Lyrics jaoks, kui selle sisse lülitate. Rakendus ei kogu kasutusstatistikat.</string>
+    <string name="settings_privacy">FenoX kasutab võrku kaugsalvestusruumile juurdepääsuks, värskendusteks ja teenuse Better Lyrics jaoks, kui selle sisse lülitate. Rakendus ei kogu kasutusstatistikat.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Seda videot ei saa esitada</string>
     <string name="player_brightness">Heledus</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Kuueteistkümnendvaade</string>
     <string name="hex_offset">Mine nihkele</string>
     <string name="treemap">Salvestusruumi kasutuse kaart</string>
+    <string name="update_auto">Automaatsed värskendused</string>
+    <string name="update_policy">Kontrolli regulaarselt, kas GitHubis on värskendusi. Laadi neid alla ainult võrkudes, kus andmekasutust ei mõõdeta.</string>
+    <string name="update_notify">Lülita märguanded sisse</string>
+    <string name="update_install">Installi värskendus</string>
+    <string name="update_ready">Installimiseks valmis</string>
+    <string name="update_error">Värskenduse allalaadimine ebaõnnestus.</string>
+    <string name="update_verify">Seda värskendust ei õnnestunud kinnitada.</string>
 </resources>

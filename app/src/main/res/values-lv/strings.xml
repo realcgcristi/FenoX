@@ -183,7 +183,7 @@
     <string name="settings_about">Par lietotni</string>
     <string name="settings_version">Versija: %1$s</string>
     <string name="settings_made_by">Autors: @realcgcristi</string>
-    <string name="settings_privacy">FenoX izmanto tīklu, lai piekļūtu attālajai krātuvei, manuāli pārbaudītu atjauninājumus un izmantotu pakalpojumu Better Lyrics, ja to ieslēdzat. Lietošanas statistika netiek vākta.</string>
+    <string name="settings_privacy">FenoX izmanto tīklu, lai piekļūtu attālajai krātuvei, saņemtu atjauninājumus un izmantotu pakalpojumu Better Lyrics, ja to ieslēdzat. Lietošanas statistika netiek vākta.</string>
     <string name="player_video_title">Videoklips</string>
     <string name="player_video_error">Nevar atskaņot šo videoklipu</string>
     <string name="player_brightness">Spilgtums</string>
@@ -591,4 +591,11 @@
     <string name="hex_viewer">Heksadecimālais skats</string>
     <string name="hex_offset">Pāriet uz nobīdi</string>
     <string name="treemap">Krātuves lietojuma karte</string>
+    <string name="update_auto">Automātiskie atjauninājumi</string>
+    <string name="update_policy">Regulāri pārbaudīt, vai vietnē GitHub ir atjauninājumi. Lejupielādēt tos tikai tīklos, kuros maksa nav atkarīga no datu apjoma.</string>
+    <string name="update_notify">Ieslēgt paziņojumus</string>
+    <string name="update_install">Instalēt atjauninājumu</string>
+    <string name="update_ready">Gatavs instalēšanai</string>
+    <string name="update_error">Neizdevās lejupielādēt atjauninājumu.</string>
+    <string name="update_verify">Neizdevās pārbaudīt šī atjauninājuma autentiskumu.</string>
 </resources>

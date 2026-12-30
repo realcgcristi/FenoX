@@ -12,4 +12,11 @@
     <string name="updates_empty">Încă nu există versiuni stabile.</string>
     <string name="updates_new">FenoX %1$s este disponibil.</string>
     <string name="updates_current">FenoX %1$s este la zi.</string>
+    <string name="update_auto">Actualizări automate</string>
+    <string name="update_policy">Caută periodic actualizări pe GitHub. Descarcă-le doar în rețele fără limită de date.</string>
+    <string name="update_notify">Activează notificările</string>
+    <string name="update_install">Instalează actualizarea</string>
+    <string name="update_ready">Actualizarea este gata de instalare</string>
+    <string name="update_error">Nu s-a putut descărca actualizarea.</string>
+    <string name="update_verify">Nu s-a putut verifica această actualizare.</string>
 </resources>

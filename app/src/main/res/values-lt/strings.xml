@@ -189,7 +189,7 @@
     <string name="settings_about">Apie programą</string>
     <string name="settings_version">Versija: %1$s</string>
     <string name="settings_made_by">Sukūrė @realcgcristi</string>
-    <string name="settings_privacy">„FenoX“ naudoja tinklą nuotolinei saugyklai pasiekti, naujinimams tikrinti rankiniu būdu ir paslaugai „Better Lyrics“, jei ją įjungiate. Naudojimo statistika nerenkama.</string>
+    <string name="settings_privacy">„FenoX“ naudoja tinklą nuotolinei saugyklai pasiekti, naujinimams ir paslaugai „Better Lyrics“, jei ją įjungiate. Naudojimo statistika nerenkama.</string>
     <string name="player_video_title">Vaizdo įrašas</string>
     <string name="player_video_error">Nepavyko paleisti šio vaizdo įrašo</string>
     <string name="player_brightness">Ryškumas</string>
@@ -597,4 +597,11 @@
     <string name="hex_viewer">Šešioliktainė peržiūra</string>
     <string name="hex_offset">Pereiti prie poslinkio</string>
     <string name="treemap">Saugyklos naudojimo žemėlapis</string>
+    <string name="update_auto">Automatiniai naujinimai</string>
+    <string name="update_policy">Reguliariai tikrinti, ar „GitHub“ yra naujinimų. Atsisiųsti juos tik per tinklus, kuriuose duomenų srautas neribojamas.</string>
+    <string name="update_notify">Įjungti pranešimus</string>
+    <string name="update_install">Įdiegti naujinimą</string>
+    <string name="update_ready">Paruošta diegti</string>
+    <string name="update_error">Nepavyko atsisiųsti naujinimo.</string>
+    <string name="update_verify">Nepavyko patvirtinti šio naujinimo autentiškumo.</string>
 </resources>

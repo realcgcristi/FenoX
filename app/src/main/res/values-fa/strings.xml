@@ -177,7 +177,7 @@
     <string name="settings_about">درباره</string>
     <string name="settings_version">نسخه %1$s</string>
     <string name="settings_made_by">ایجاد شده توسط @realcgcristi</string>
-    <string name="settings_privacy">FenoX از شبکه برای ذخیره سازی از راه دور، بررسی به روز رسانی دستی و سرویس اختیاری Better Lyrics استفاده می کند. بدون تجزیه و تحلیل</string>
+    <string name="settings_privacy">FenoX برای ذخیره‌سازی از راه دور و به‌روزرسانی‌ها از شبکه استفاده می‌کند. اگر Better Lyrics را فعال کنید، این سرویس هم از شبکه استفاده می‌کند. آمار استفاده جمع‌آوری نمی‌شود.</string>
     <string name="player_video_title">ویدیو</string>
     <string name="player_video_error">نمی توان این ویدیو را پخش کرد</string>
     <string name="player_brightness">روشنایی</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">نمایشگر هگز</string>
     <string name="hex_offset">رفتن به موقعیت بایت</string>
     <string name="treemap">نقشهٔ مصرف فضای ذخیره‌سازی</string>
+    <string name="update_auto">به‌روزرسانی خودکار</string>
+    <string name="update_policy">هر چند وقت یک‌بار GitHub را برای یافتن به‌روزرسانی‌ها بررسی کنید. به‌روزرسانی‌ها را فقط از طریق شبکه‌هایی بارگیری کنید که مصرف داده در آن‌ها محاسبه نمی‌شود.</string>
+    <string name="update_notify">فعال کردن اعلان‌ها</string>
+    <string name="update_install">نصب به‌روزرسانی</string>
+    <string name="update_ready">آمادهٔ نصب</string>
+    <string name="update_error">بارگیری به‌روزرسانی ممکن نشد.</string>
+    <string name="update_verify">تأیید صحت این به‌روزرسانی ممکن نشد.</string>
 </resources>

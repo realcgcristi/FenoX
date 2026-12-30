@@ -1,9 +1,16 @@
 package com.local.filemanager.ui.settings
 
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import android.content.pm.PackageManager
+import android.os.Build
+import android.provider.Settings
 import android.widget.Toast
-import androidx.annotation.StringRes
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
+import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,206 +20,257 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.AlertDialog
-import com.local.filemanager.ui.theme.ActionButton
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.local.filemanager.FenoXActivity
 import com.local.filemanager.R
-import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.actionColors
-import com.local.filemanager.ui.theme.panel
-import androidx.compose.material3.AlertDialogDefaults
 import com.local.filemanager.ui.theme.crystal
-import java.io.IOException
-import java.util.concurrent.TimeUnit
+import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.theme.popup
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import org.json.JSONArray
-import org.json.JSONTokener
 
-private const val releases = "https://github.com/realcgcristi/FenoX/releases"
-private const val endpoint = "https://api.github.com/repos/realcgcristi/FenoX/releases"
-private val numeric = Regex("""[vV]?[0-9]+(\.[0-9]+)*""")
-
-private class Version(val name: String) : Comparable<Version> {
-  init {
-    require(numeric.matches(name))
+@Composable
+internal fun UpdateNotice(hasAccess: Boolean, snackbar: SnackbarHostState) {
+  val context = LocalContext.current
+  val updater = remember { Updater.get(context) }
+  val state by updater.status.collectAsStateWithLifecycle()
+  val automatic by updater.automatic.collectAsStateWithLifecycle()
+  var allowed by remember { mutableStateOf(updater.allowed()) }
+  val permission = rememberLauncherForActivityResult(RequestPermission()) {
+    allowed = it
+    if (it) updater.remind()
   }
-
-  private val parts = name.trimStart('v', 'V').split('.').map { it.toLong() }
-
-  override fun compareTo(other: Version): Int {
-    for (i in 0 until maxOf(parts.size, other.parts.size)) {
-      val order = (parts.getOrNull(i) ?: 0L).compareTo(other.parts.getOrNull(i) ?: 0L)
-      if (order != 0) return order
-    }
-    return 0
+  LifecycleResumeEffect(Unit) {
+    allowed = updater.allowed()
+    if (allowed) updater.remind()
+    onPauseOrDispose {}
   }
-}
-
-private data class Status(@StringRes val message: Int, val version: String? = null, val retry: Boolean = false)
-
-private suspend fun check(client: OkHttpClient, installed: String): Status = withContext(Dispatchers.IO) {
-  val current = Version(installed)
-  var latest: Version? = null
-  var unrecognized = false
-  var page = 1
-  do {
-    ensureActive()
-    val request = Request.Builder()
-      .url("$endpoint?per_page=100&page=$page")
-      .header("Accept", "application/vnd.github+json")
-      .header("X-GitHub-Api-Version", "2026-03-10")
-      .build()
-    val count = client.newCall(request).execute().use { response ->
-      if (response.code != 200) {
-        val limited = response.code == 429 || response.code == 403 && (
-          response.header("X-RateLimit-Remaining") == "0" || response.header("Retry-After") != null ||
-            response.peekBody(2048L).string().contains("rate limit", ignoreCase = true)
-        )
-        return@withContext when {
-          limited -> Status(R.string.updates_limited)
-          response.code == 404 -> Status(R.string.updates_missing)
-          else -> Status(R.string.updates_service, retry = true)
-        }
-      }
-      val parser = JSONTokener(response.body.string())
-      val items = parser.nextValue() as JSONArray
-      require(parser.nextClean() == '\u0000')
-      require(items.length() <= 100)
-      for (i in 0 until items.length()) {
-        val item = items.getJSONObject(i)
-        val draft = item.get("draft") as Boolean
-        val preview = item.get("prerelease") as Boolean
-        if (draft || preview) continue
-        val tag = item.getString("tag_name")
-        if (!numeric.matches(tag)) {
-          unrecognized = true
-          continue
-        }
-        val release = Version(tag)
-        latest = maxOf(latest ?: release, release)
-      }
-      items.length()
+  LaunchedEffect(updater) { updater.start() }
+  LaunchedEffect(hasAccess, automatic) {
+    if (hasAccess && automatic && Build.VERSION.SDK_INT >= 33 &&
+      context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED &&
+      updater.prompt()
+    ) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+  }
+  val result = state
+  if (hasAccess && automatic && !allowed && result?.release != null && result.progress == null) {
+    val label = stringResource(if (result.ready) R.string.update_install else R.string.remote_download)
+    val message = stringResource(R.string.updates_new, result.release.tag)
+    LaunchedEffect(message, label) {
+      if (snackbar.showSnackbar(message, label, withDismissAction = true) != SnackbarResult.ActionPerformed) return@LaunchedEffect
+      if (result.ready) context.startActivity(Intent(context, UpdateActivity::class.java).putExtra("install", result.release.hash))
+      else updater.download(manual = true)
     }
-    page++
-  } while (count == 100)
-  val stable = latest
-  when {
-    stable != null && stable > current -> Status(R.string.updates_new, stable.name)
-    unrecognized -> Status(R.string.updates_invalid)
-    stable == null -> Status(R.string.updates_empty)
-    else -> Status(R.string.updates_current, installed)
   }
 }
 
 @Composable
-fun Updates(versionName: String) {
-  var open by remember { mutableStateOf(false) }
+internal fun Updates() {
+  val context = LocalContext.current
+  val updater = remember { Updater.get(context) }
+  val automatic by updater.automatic.collectAsStateWithLifecycle()
+  val state by updater.status.collectAsStateWithLifecycle()
+  var allowed by remember { mutableStateOf(updater.allowed()) }
+  var open by rememberSaveable { mutableStateOf(false) }
+  LifecycleResumeEffect(Unit) {
+    allowed = updater.allowed()
+    if (allowed) updater.remind()
+    onPauseOrDispose {}
+  }
+
+  val needsPermission = automatic && !allowed
+  Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+    SegmentedListItem(
+      modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
+      checked = automatic,
+      onCheckedChange = updater::enable,
+      shapes = ListItemDefaults.segmentedShapes(0, if (needsPermission) 2 else 1),
+      colors = settingsColors(),
+      leadingContent = { Icon(Icons.Rounded.SystemUpdate, null) },
+      supportingContent = { Text(stringResource(R.string.update_policy)) },
+      trailingContent = { Switch(checked = automatic, onCheckedChange = null) },
+    ) { Text(stringResource(R.string.update_auto)) }
+    if (needsPermission) {
+      SegmentedListItem(
+        modifier = Modifier.crystal(rowShape),
+        onClick = {
+          val intent = if (Build.VERSION.SDK_INT >= 26) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+          } else details(context)
+          runCatching { context.startActivity(intent) }.onFailure { context.startActivity(details(context)) }
+        },
+        shapes = ListItemDefaults.segmentedShapes(1, 2),
+        colors = settingsColors(),
+        leadingContent = { Icon(Icons.Rounded.Notifications, null) },
+        trailingContent = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
+      ) { Text(stringResource(R.string.update_notify)) }
+    }
+  }
   FilledTonalButton(
     onClick = { open = true },
     shapes = ButtonDefaults.shapes(),
     colors = actionColors(tonal = true),
-    modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 52.dp).crystal(),
+    modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 52.dp).crystal(),
   ) {
-    Icon(Icons.Rounded.SystemUpdate, null)
-    Text(stringResource(R.string.check_updates), Modifier.padding(start = 8.dp))
+    val result = state
+    val label = when {
+      result?.ready == true -> stringResource(R.string.update_install) + " " + result.version
+      result?.progress != null -> stringResource(R.string.remote_download) + " " + result.progress + "%"
+      result?.release != null -> stringResource(R.string.updates_new, result.version.orEmpty())
+      else -> stringResource(R.string.check_updates)
+    }
+    Text(label)
   }
-  if (!open) return
+  if (open) UpdateDialog(updater, state?.takeIf { it.ready }?.release?.hash) { open = false }
+}
 
+private fun details(context: Context) =
+  Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
+
+class UpdateActivity : FenoXActivity() {
+  @Composable
+  override fun Content(settings: SettingsStore) {
+    UpdateDialog(Updater.get(this), intent.getStringExtra("install")) { finish() }
+  }
+}
+
+@Composable
+private fun UpdateDialog(updater: Updater, install: String?, close: () -> Unit) {
   val context = LocalContext.current
-  var attempt by remember { mutableStateOf(0) }
-  var status by remember { mutableStateOf<Status?>(null) }
-  val client = remember {
-    OkHttpClient.Builder()
-      .followRedirects(false)
-      .followSslRedirects(false)
-      .retryOnConnectionFailure(false)
-      .callTimeout(15, TimeUnit.SECONDS)
-      .build()
-  }
-  DisposableEffect(client) {
-    onDispose { client.dispatcher.cancelAll() }
-  }
-
-  LaunchedEffect(attempt, versionName) {
-    status = try {
-      check(client, versionName)
-    } catch (error: CancellationException) {
-      throw error
-    } catch (_: IOException) {
-      Status(R.string.updates_unavailable, retry = true)
-    } catch (_: Exception) {
-      Status(R.string.updates_invalid, retry = true)
+  val state by updater.status.collectAsStateWithLifecycle()
+  val result = state
+  var attempt by remember { mutableIntStateOf(0) }
+  var requested by rememberSaveable { mutableStateOf(install) }
+  var verifying by remember { mutableStateOf(false) }
+  val permission = rememberLauncherForActivityResult(StartActivityForResult()) {
+    if (Build.VERSION.SDK_INT >= 26 && context.packageManager.canRequestPackageInstalls()) {
+      requested = updater.status.value?.takeIf { it.ready }?.release?.hash
     }
   }
 
-  val result = status
+  LaunchedEffect(attempt) {
+    if (updater.status.value?.release == null) updater.refresh(manual = true)
+  }
+  LaunchedEffect(requested) {
+    val apk = result?.release ?: return@LaunchedEffect
+    if (requested != apk.hash || !result.ready) return@LaunchedEffect
+    try {
+      if (Build.VERSION.SDK_INT >= 26 && !context.packageManager.canRequestPackageInstalls()) {
+        permission.launch(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:${context.packageName}".toUri()))
+      } else {
+        verifying = true
+        withContext(Dispatchers.IO) { apk.verify(context) }
+        val uri = FileProvider.getUriForFile(context, context.packageName + ".fileprovider", apk.file(context))
+        context.startActivity(Intent(Intent.ACTION_VIEW)
+          .setDataAndType(uri, "application/vnd.android.package-archive")
+          .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+        close()
+      }
+    } catch (cancelled: CancellationException) {
+      throw cancelled
+    } catch (_: ActivityNotFoundException) {
+      Toast.makeText(context, R.string.open_with_failed, Toast.LENGTH_SHORT).show()
+    } catch (_: SecurityException) {
+      Toast.makeText(context, R.string.app_details_error, Toast.LENGTH_SHORT).show()
+    } catch (_: Exception) {
+      updater.invalid(apk)
+    } finally {
+      requested = null
+      verifying = false
+    }
+  }
+
+  val checking = result == null || result.message == R.string.updates_checking
   AlertDialog(
     modifier = Modifier.popup(AlertDialogDefaults.shape),
     containerColor = AlertDialogDefaults.containerColor.panel(),
-    onDismissRequest = { open = false },
+    onDismissRequest = close,
     title = { Text(stringResource(R.string.check_updates)) },
     text = {
       Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (result == null) {
-          Text(stringResource(R.string.updates_checking))
-          LinearWavyProgressIndicator(Modifier.fillMaxWidth())
-        } else {
-          val message = if (result.version == null) stringResource(result.message)
-          else stringResource(result.message, result.version)
-          Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleMedium)
-          if (result.retry) {
-            TextButton(modifier = Modifier.crystal(), onClick = {
-              status = null
-              attempt++
-            }) { Text(stringResource(R.string.updates_retry)) }
+        val message = if (result?.version == null) stringResource(result?.message ?: R.string.updates_checking)
+        else stringResource(result.message, result.version)
+        Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleMedium)
+        when {
+          checking || verifying -> LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+          result.progress != null -> {
+            LinearWavyProgressIndicator(progress = { result.progress / 100f }, modifier = Modifier.fillMaxWidth())
+            Text(result.progress.toString() + "%")
           }
+          result.ready == true -> Text(stringResource(R.string.update_ready))
+          result.release != null -> Text(android.text.format.Formatter.formatFileSize(context, result.release.size))
+        }
+        if (result?.retry == true) {
+          TextButton(modifier = Modifier.crystal(), onClick = { attempt++ }) { Text(stringResource(R.string.updates_retry)) }
         }
       }
     },
     confirmButton = {
-      if (result != null) {
-        ActionButton(onClick = {
-          try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(releases)).addCategory(Intent.CATEGORY_BROWSABLE))
-            open = false
-          } catch (_: Exception) {
-            Toast.makeText(context, R.string.updates_browser_error, Toast.LENGTH_SHORT).show()
+      if (!checking && !verifying && result.progress == null) {
+        if (result.release != null) {
+          ActionButton(onClick = {
+            if (result.ready) requested = result.release.hash else updater.download(manual = true)
+          }) {
+            Text(stringResource(if (result.ready) R.string.update_install else R.string.remote_download))
           }
-        }) {
-          Icon(Icons.AutoMirrored.Rounded.OpenInNew, null)
-          Text(stringResource(R.string.updates_browse), Modifier.padding(start = 8.dp))
+        } else if (result.message != R.string.updates_current) {
+          ActionButton(onClick = {
+            try {
+              context.startActivity(Intent(Intent.ACTION_VIEW, releases.toUri()).addCategory(Intent.CATEGORY_BROWSABLE))
+              close()
+            } catch (_: Exception) {
+              Toast.makeText(context, R.string.updates_browser_error, Toast.LENGTH_SHORT).show()
+            }
+          }) {
+            Icon(Icons.AutoMirrored.Rounded.OpenInNew, null)
+            Text(stringResource(R.string.updates_browse), Modifier.padding(start = 8.dp))
+          }
         }
       }
     },
     dismissButton = {
-      TextButton(modifier = Modifier.crystal(), onClick = { open = false }) {
-        Text(stringResource(if (result == null) R.string.delete_cancel else R.string.properties_close))
+      TextButton(modifier = Modifier.crystal(), onClick = close) {
+        Text(stringResource(if (checking) R.string.delete_cancel else R.string.properties_close))
       }
     },
   )

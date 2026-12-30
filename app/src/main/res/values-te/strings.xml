@@ -177,7 +177,7 @@
     <string name="settings_about">గురించి</string>
     <string name="settings_version">వెర్షన్ %1$s</string>
     <string name="settings_made_by">\@realcgcristi ద్వారా సృష్టించబడింది</string>
-    <string name="settings_privacy">FenoX రిమోట్ నిల్వ, మాన్యువల్ నవీకరణ తనిఖీలు మరియు ఐచ్ఛిక Better Lyrics సేవ కోసం నెట్‌వర్క్‌ను ఉపయోగిస్తుంది. విశ్లేషణలు లేవు.</string>
+    <string name="settings_privacy">రిమోట్ నిల్వను యాక్సెస్ చేయడానికి, నవీకరణలు పొందడానికి, మీరు Better Lyrics సేవను ఆన్ చేస్తే దాన్ని ఉపయోగించడానికి FenoX నెట్‌వర్క్‌ను ఉపయోగిస్తుంది. విశ్లేషణ కోసం డేటాను సేకరించదు.</string>
     <string name="player_video_title">వీడియో</string>
     <string name="player_video_error">ఈ వీడియోను ప్లే చేయడం సాధ్యపడదు</string>
     <string name="player_brightness">ప్రకాశం</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">హెక్స్ వ్యూయర్</string>
     <string name="hex_offset">బైట్ స్థానానికి వెళ్లండి</string>
     <string name="treemap">నిల్వ వినియోగ పటం</string>
+    <string name="update_auto">ఆటోమేటిక్ నవీకరణలు</string>
+    <string name="update_policy">GitHubలో నవీకరణలు ఉన్నాయో లేదో ఎప్పటికప్పుడు తనిఖీ చేయండి. డేటా పరిమితి లేని నెట్‌వర్క్‌లలో మాత్రమే నవీకరణలను డౌన్‌లోడ్ చేయండి.</string>
+    <string name="update_notify">నోటిఫికేషన్‌లను ఆన్ చేయండి</string>
+    <string name="update_install">నవీకరణను ఇన్‌స్టాల్ చేయండి</string>
+    <string name="update_ready">ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉంది</string>
+    <string name="update_error">నవీకరణను డౌన్‌లోడ్ చేయడం సాధ్యపడలేదు.</string>
+    <string name="update_verify">ఈ నవీకరణను ధృవీకరించడం సాధ్యపడలేదు.</string>
 </resources>

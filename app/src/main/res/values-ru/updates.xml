@@ -12,4 +12,11 @@
     <string name="updates_empty">Стабильных релизов пока нет.</string>
     <string name="updates_new">Доступна версия FenoX %1$s.</string>
     <string name="updates_current">FenoX %1$s не требует обновления.</string>
+    <string name="update_auto">Автоматические обновления</string>
+    <string name="update_policy">Периодически проверять наличие обновлений на GitHub. Скачивать их только в сетях с безлимитным трафиком.</string>
+    <string name="update_notify">Включить уведомления</string>
+    <string name="update_install">Установить обновление</string>
+    <string name="update_ready">Обновление готово к установке</string>
+    <string name="update_error">Не удалось скачать обновление.</string>
+    <string name="update_verify">Не удалось проверить это обновление.</string>
 </resources>

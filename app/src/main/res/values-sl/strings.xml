@@ -189,7 +189,7 @@
     <string name="settings_about">O aplikaciji</string>
     <string name="settings_version">Različica %1$s</string>
     <string name="settings_made_by">Avtor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX uporablja omrežje za dostop do oddaljene shrambe, ročno preverjanje posodobitev in storitev Better Lyrics, če jo vklopite. Ne zbira analitičnih podatkov.</string>
+    <string name="settings_privacy">FenoX uporablja omrežje za dostop do oddaljene shrambe, posodobitve in storitev Better Lyrics, če jo vklopite. Ne zbira analitičnih podatkov.</string>
     <string name="player_video_title">Videoposnetek</string>
     <string name="player_video_error">Tega videoposnetka ni mogoče predvajati</string>
     <string name="player_brightness">Svetlost</string>
@@ -597,4 +597,11 @@
     <string name="hex_viewer">Šestnajstiški prikaz</string>
     <string name="hex_offset">Pojdi na odmik</string>
     <string name="treemap">Zemljevid porabe prostora</string>
+    <string name="update_auto">Samodejne posodobitve</string>
+    <string name="update_policy">Redno preverjaj, ali so na GitHubu na voljo posodobitve. Prenašaj jih samo v omrežjih brez omejitve prenosa podatkov.</string>
+    <string name="update_notify">Vklopi obvestila</string>
+    <string name="update_install">Namesti posodobitev</string>
+    <string name="update_ready">Posodobitev je pripravljena za namestitev</string>
+    <string name="update_error">Posodobitve ni bilo mogoče prenesti.</string>
+    <string name="update_verify">Te posodobitve ni bilo mogoče preveriti.</string>
 </resources>

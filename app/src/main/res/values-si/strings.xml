@@ -177,7 +177,7 @@
     <string name="settings_about">ගැන</string>
     <string name="settings_version">%1$s අනුවාදය</string>
     <string name="settings_made_by">\@realcgcristi විසින් නිර්මාණය කරන ලදී</string>
-    <string name="settings_privacy">FenoX දුරස්ථ ගබඩාව, අතින් යාවත්කාලීන චෙක්පත් සහ විකල්ප Better Lyrics සේවාව සඳහා ජාලය භාවිතා කරයි. විශ්ලේෂණ නැත.</string>
+    <string name="settings_privacy">FenoX දුරස්ථ ගබඩාවට පිවිසීමට, යාවත්කාලීන ලබා ගැනීමට සහ ඔබ Better Lyrics සබල කළහොත් එම සේවාව භාවිත කිරීමට ජාලය භාවිත කරයි. විශ්ලේෂණ දත්ත රැස් නොකරයි.</string>
     <string name="player_video_title">වීඩියෝව</string>
     <string name="player_video_error">මෙම වීඩියෝව වාදනය කළ නොහැක</string>
     <string name="player_brightness">දීප්තිය</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">හෙක්ස් දසුන</string>
     <string name="hex_offset">බයිටයේ ස්ථානයට යන්න</string>
     <string name="treemap">ගබඩා භාවිත සිතියම</string>
+    <string name="update_auto">ස්වයංක්‍රීය යාවත්කාලීන</string>
+    <string name="update_policy">වරින් වර GitHub හි යාවත්කාලීන තිබේදැයි පරීක්ෂා කරන්න. දත්ත සීමාවක් නැති ජාල හරහා පමණක් යාවත්කාලීන බාගන්න.</string>
+    <string name="update_notify">දැනුම්දීම් සබල කරන්න</string>
+    <string name="update_install">යාවත්කාලීනය ස්ථාපනය කරන්න</string>
+    <string name="update_ready">ස්ථාපනය කිරීමට සූදානම්</string>
+    <string name="update_error">යාවත්කාලීනය බාගැනීමට නොහැකි විය.</string>
+    <string name="update_verify">මෙම යාවත්කාලීනය සත්‍යාපනය කිරීමට නොහැකි විය.</string>
 </resources>

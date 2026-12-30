@@ -188,7 +188,7 @@
     <string name="settings_about">Про програму</string>
     <string name="settings_version">Версія %1$s</string>
     <string name="settings_made_by">Автор: @realcgcristi</string>
-    <string name="settings_privacy">FenoX використовує мережу для доступу до віддаленого сховища, ручної перевірки оновлень і роботи з Better Lyrics, якщо ви ввімкнете цю функцію. Аналітичні дані не збираються.</string>
+    <string name="settings_privacy">FenoX використовує мережу для доступу до віддаленого сховища, оновлень і роботи з Better Lyrics, якщо ви ввімкнете цю функцію. Аналітичні дані не збираються.</string>
     <string name="player_video_title">Відео</string>
     <string name="player_video_error">Не вдається відтворити це відео</string>
     <string name="player_brightness">Яскравість</string>
@@ -596,4 +596,11 @@
     <string name="hex_viewer">Шістнадцятковий перегляд</string>
     <string name="hex_offset">Перейти до зміщення</string>
     <string name="treemap">Карта використання сховища</string>
+    <string name="update_auto">Автоматичні оновлення</string>
+    <string name="update_policy">Періодично перевіряти наявність оновлень на GitHub. Завантажувати їх лише в мережах із необмеженим трафіком.</string>
+    <string name="update_notify">Увімкнути сповіщення</string>
+    <string name="update_install">Установити оновлення</string>
+    <string name="update_ready">Оновлення готове до встановлення</string>
+    <string name="update_error">Не вдалося завантажити оновлення.</string>
+    <string name="update_verify">Не вдалося перевірити це оновлення.</string>
 </resources>

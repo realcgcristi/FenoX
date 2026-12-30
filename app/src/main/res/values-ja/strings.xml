@@ -170,7 +170,7 @@
     <string name="settings_about">アプリについて</string>
     <string name="settings_version">バージョン %1$s</string>
     <string name="settings_made_by">開発者: @realcgcristi</string>
-    <string name="settings_privacy">FenoX はリモートストレージへのアクセス、手動での更新確認、有効にした場合の Better Lyrics にネットワークを使用します。利用状況の分析は行いません。</string>
+    <string name="settings_privacy">FenoX はリモートストレージへのアクセス、アップデート、有効にした場合の Better Lyrics にネットワークを使用します。利用状況の分析は行いません。</string>
     <string name="player_video_title">動画</string>
     <string name="player_video_error">この動画を再生できません</string>
     <string name="player_brightness">明るさ</string>
@@ -578,4 +578,11 @@
     <string name="hex_viewer">16 進ビューア</string>
     <string name="hex_offset">オフセットに移動</string>
     <string name="treemap">ストレージのツリーマップ</string>
+    <string name="update_auto">自動更新</string>
+    <string name="update_policy">GitHub で定期的にアップデートを確認します。ダウンロードは従量制ではないネットワークに接続しているときのみ行います。</string>
+    <string name="update_notify">通知を有効にする</string>
+    <string name="update_install">アップデートをインストール</string>
+    <string name="update_ready">インストールの準備ができました</string>
+    <string name="update_error">アップデートをダウンロードできませんでした。</string>
+    <string name="update_verify">このアップデートを検証できませんでした。</string>
 </resources>

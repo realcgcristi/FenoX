@@ -177,7 +177,7 @@
     <string name="settings_about">Meer oor</string>
     <string name="settings_version">Weergawe %1$s</string>
     <string name="settings_made_by">Geskep deur @realcgcristi</string>
-    <string name="settings_privacy">FenoX gebruik die netwerk vir afgeleë berging, om handmatig vir opdaterings te kyk en vir Better Lyrics as jy dit aktiveer. Geen gebruiksdata word ingesamel nie.</string>
+    <string name="settings_privacy">FenoX gebruik die netwerk vir afgeleë berging, opdaterings en Better Lyrics as jy dit aktiveer. Geen gebruiksdata word ingesamel nie.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan nie hierdie video speel nie</string>
     <string name="player_brightness">Helderheid</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Heksadesimale kyker</string>
     <string name="hex_offset">Gaan na greepposisie</string>
     <string name="treemap">Kaart van bergingsgebruik</string>
+    <string name="update_auto">Outomatiese opdaterings</string>
+    <string name="update_policy">Kyk gereeld op GitHub vir opdaterings. Laai opdaterings net af op netwerke waar datagebruik nie gemeet word nie.</string>
+    <string name="update_notify">Aktiveer kennisgewings</string>
+    <string name="update_install">Installeer opdatering</string>
+    <string name="update_ready">Gereed om te installeer</string>
+    <string name="update_error">Kon nie die opdatering aflaai nie.</string>
+    <string name="update_verify">Kon nie hierdie opdatering verifieer nie.</string>
 </resources>

@@ -176,7 +176,7 @@
     <string name="settings_about">ऐप के बारे में</string>
     <string name="settings_version">वर्शन %1$s</string>
     <string name="settings_made_by">डेवलपर: @realcgcristi</string>
-    <string name="settings_privacy">FenoX, रिमोट स्टोरेज, मैन्युअल तौर पर अपडेट देखने और Better Lyrics के लिए नेटवर्क का इस्तेमाल करता है। Better Lyrics के लिए नेटवर्क का इस्तेमाल आपके इसे चालू करने पर ही होता है। इस्तेमाल के आँकड़े इकट्ठा नहीं किए जाते।</string>
+    <string name="settings_privacy">FenoX, रिमोट स्टोरेज, अपडेट और Better Lyrics के लिए नेटवर्क का इस्तेमाल करता है। Better Lyrics के लिए नेटवर्क का इस्तेमाल आपके इसे चालू करने पर ही होता है। इस्तेमाल के आँकड़े इकट्ठा नहीं किए जाते।</string>
     <string name="player_video_title">वीडियो</string>
     <string name="player_video_error">यह वीडियो नहीं चलाया जा सकता</string>
     <string name="player_brightness">चमक</string>
@@ -584,4 +584,11 @@
     <string name="hex_viewer">हेक्स व्यूअर</string>
     <string name="hex_offset">बाइट की स्थिति पर जाएँ</string>
     <string name="treemap">स्टोरेज के इस्तेमाल का मैप</string>
+    <string name="update_auto">ऑटोमैटिक अपडेट</string>
+    <string name="update_policy">समय-समय पर GitHub पर अपडेट देखें। सिर्फ़ ऐसे नेटवर्क पर अपडेट डाउनलोड करें जिनमें डेटा का इस्तेमाल नहीं मापा जाता।</string>
+    <string name="update_notify">सूचनाएँ चालू करें</string>
+    <string name="update_install">अपडेट इंस्टॉल करें</string>
+    <string name="update_ready">इंस्टॉल करने के लिए तैयार</string>
+    <string name="update_error">अपडेट डाउनलोड नहीं हो सका।</string>
+    <string name="update_verify">इस अपडेट की पुष्टि नहीं हो सकी।</string>
 </resources>

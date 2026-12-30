@@ -170,7 +170,7 @@
     <string name="settings_about">앱 정보</string>
     <string name="settings_version">버전 %1$s</string>
     <string name="settings_made_by">개발자: @realcgcristi</string>
-    <string name="settings_privacy">FenoX는 원격 저장공간 사용, 수동 업데이트 확인 및 사용자가 켠 경우 Better Lyrics 이용에 네트워크를 사용합니다. 사용 통계는 수집하지 않습니다.</string>
+    <string name="settings_privacy">FenoX는 원격 저장공간 사용, 업데이트 및 사용자가 켠 경우 Better Lyrics 이용에 네트워크를 사용합니다. 사용 통계는 수집하지 않습니다.</string>
     <string name="player_video_title">동영상</string>
     <string name="player_video_error">이 동영상을 재생할 수 없습니다</string>
     <string name="player_brightness">밝기</string>
@@ -578,4 +578,11 @@
     <string name="hex_viewer">16진수 뷰어</string>
     <string name="hex_offset">오프셋으로 이동</string>
     <string name="treemap">저장공간 트리맵</string>
+    <string name="update_auto">자동 업데이트</string>
+    <string name="update_policy">GitHub에서 주기적으로 업데이트를 확인합니다. 데이터 사용량에 따라 요금이 부과되지 않는 네트워크에서만 업데이트를 다운로드합니다.</string>
+    <string name="update_notify">알림 켜기</string>
+    <string name="update_install">업데이트 설치</string>
+    <string name="update_ready">설치 준비 완료</string>
+    <string name="update_error">업데이트를 다운로드할 수 없습니다.</string>
+    <string name="update_verify">이 업데이트를 검증할 수 없습니다.</string>
 </resources>

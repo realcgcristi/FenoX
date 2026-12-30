@@ -177,7 +177,7 @@
     <string name="settings_about">பற்றி</string>
     <string name="settings_version">பதிப்பு %1$s</string>
     <string name="settings_made_by">\@realcgcristi ஆல் உருவாக்கப்பட்டது</string>
-    <string name="settings_privacy">FenoX தொலைநிலை சேமிப்பகம், கைமுறை புதுப்பிப்பு சரிபார்ப்பு மற்றும் விருப்பமான Better Lyrics சேவை ஆகியவற்றிற்கு நெட்வொர்க்கைப் பயன்படுத்துகிறது. பகுப்பாய்வு இல்லை.</string>
+    <string name="settings_privacy">தொலைநிலை சேமிப்பகத்தை அணுகவும், புதுப்பிப்புகளைப் பெறவும், நீங்கள் Better Lyrics சேவையை இயக்கினால் அதைப் பயன்படுத்தவும் FenoX நெட்வொர்க்கைப் பயன்படுத்துகிறது. பகுப்பாய்வுத் தரவு சேகரிக்கப்படாது.</string>
     <string name="player_video_title">வீடியோ</string>
     <string name="player_video_error">இந்த வீடியோவை இயக்க முடியாது</string>
     <string name="player_brightness">பிரகாசம்</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">ஹெக்ஸ் பார்வையாளர்</string>
     <string name="hex_offset">பைட் நிலைக்குச் செல்லவும்</string>
     <string name="treemap">சேமிப்பகப் பயன்பாட்டு வரைபடம்</string>
+    <string name="update_auto">தானியங்கு புதுப்பிப்புகள்</string>
+    <string name="update_policy">GitHub இல் அவ்வப்போது புதுப்பிப்புகள் உள்ளதா எனச் சரிபார்க்கவும். தரவு வரம்பில்லாத நெட்வொர்க்குகளில் மட்டும் புதுப்பிப்புகளைப் பதிவிறக்கவும்.</string>
+    <string name="update_notify">அறிவிப்புகளை இயக்கவும்</string>
+    <string name="update_install">புதுப்பிப்பை நிறுவவும்</string>
+    <string name="update_ready">நிறுவத் தயார்</string>
+    <string name="update_error">புதுப்பிப்பைப் பதிவிறக்க முடியவில்லை.</string>
+    <string name="update_verify">இந்தப் புதுப்பிப்பைச் சரிபார்க்க முடியவில்லை.</string>
 </resources>

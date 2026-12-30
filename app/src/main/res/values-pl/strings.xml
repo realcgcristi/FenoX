@@ -188,7 +188,7 @@
     <string name="settings_about">O aplikacji</string>
     <string name="settings_version">Wersja %1$s</string>
     <string name="settings_made_by">Autor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX łączy się z siecią, by uzyskać dostęp do pamięci zdalnej, sprawdzić aktualizacje na żądanie i obsłużyć usługę Better Lyrics, jeśli ją włączysz. Nie zbiera danych analitycznych.</string>
+    <string name="settings_privacy">FenoX korzysta z sieci do obsługi pamięci zdalnej, aktualizacji oraz usługi Better Lyrics, jeśli ją włączysz. Nie zbiera danych analitycznych.</string>
     <string name="player_video_title">Film</string>
     <string name="player_video_error">Nie można odtworzyć tego filmu</string>
     <string name="player_brightness">Jasność</string>
@@ -596,4 +596,11 @@
     <string name="hex_viewer">Podgląd szesnastkowy</string>
     <string name="hex_offset">Przejdź do przesunięcia</string>
     <string name="treemap">Mapa wykorzystania pamięci</string>
+    <string name="update_auto">Automatyczne aktualizacje</string>
+    <string name="update_policy">Regularnie sprawdzaj dostępność aktualizacji w serwisie GitHub. Pobieraj je tylko w sieciach bez limitu danych.</string>
+    <string name="update_notify">Włącz powiadomienia</string>
+    <string name="update_install">Zainstaluj aktualizację</string>
+    <string name="update_ready">Aktualizacja gotowa do instalacji</string>
+    <string name="update_error">Nie udało się pobrać aktualizacji.</string>
+    <string name="update_verify">Nie udało się zweryfikować tej aktualizacji.</string>
 </resources>

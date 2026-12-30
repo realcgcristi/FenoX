@@ -177,7 +177,7 @@
     <string name="settings_about">Um forritið</string>
     <string name="settings_version">Útgáfa %1$s</string>
     <string name="settings_made_by">Höfundur: @realcgcristi</string>
-    <string name="settings_privacy">FenoX notar netið fyrir fjarlæga geymslu, þegar þú leitar að uppfærslum og fyrir Better Lyrics ef þú virkjar þjónustuna. Engum notkunargögnum er safnað.</string>
+    <string name="settings_privacy">FenoX notar netið fyrir fjarlæga geymslu, uppfærslur og Better Lyrics ef þú virkjar þjónustuna. Engum notkunargögnum er safnað.</string>
     <string name="player_video_title">Myndskeið</string>
     <string name="player_video_error">Ekki er hægt að spila þetta myndskeið</string>
     <string name="player_brightness">Birta</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Sextándakerfissýn</string>
     <string name="hex_offset">Fara á bætisstað</string>
     <string name="treemap">Kort af notkun geymslurýmis</string>
+    <string name="update_auto">Sjálfvirkar uppfærslur</string>
+    <string name="update_policy">Leita reglulega að uppfærslum á GitHub. Sækja þær aðeins á netum án gagnatakmarkana.</string>
+    <string name="update_notify">Virkja tilkynningar</string>
+    <string name="update_install">Setja upp uppfærslu</string>
+    <string name="update_ready">Tilbúin til uppsetningar</string>
+    <string name="update_error">Ekki tókst að sækja uppfærsluna.</string>
+    <string name="update_verify">Ekki tókst að staðfesta þessa uppfærslu.</string>
 </resources>

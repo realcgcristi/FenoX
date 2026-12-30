@@ -200,7 +200,7 @@
     <string name="settings_about">لمحة عن التطبيق</string>
     <string name="settings_version">الإصدار %1$s</string>
     <string name="settings_made_by">تطوير @realcgcristi</string>
-    <string name="settings_privacy">يستخدم FenoX الشبكة للوصول إلى التخزين عن بُعد والبحث يدويًا عن التحديثات واستخدام Better Lyrics عند تفعيله. لا يجمع التطبيق بيانات تحليلية.</string>
+    <string name="settings_privacy">يستخدم FenoX الشبكة للوصول إلى التخزين عن بُعد وللتحديثات ولاستخدام Better Lyrics عند تفعيله. لا يجمع التطبيق بيانات تحليلية.</string>
     <string name="player_video_title">الفيديوهات</string>
     <string name="player_video_error">يتعذّر تشغيل هذا الفيديو</string>
     <string name="player_brightness">السطوع</string>
@@ -608,4 +608,11 @@
     <string name="hex_viewer">عارض القيم السداسية العشرية</string>
     <string name="hex_offset">الانتقال إلى الإزاحة</string>
     <string name="treemap">خريطة استخدام مساحة التخزين</string>
+    <string name="update_auto">التحديثات التلقائية</string>
+    <string name="update_policy">البحث دوريًا عن تحديثات على GitHub. تنزيل التحديثات فقط عبر الشبكات التي لا يُقاس فيها استهلاك البيانات.</string>
+    <string name="update_notify">تفعيل الإشعارات</string>
+    <string name="update_install">تثبيت التحديث</string>
+    <string name="update_ready">جاهز للتثبيت</string>
+    <string name="update_error">تعذّر تنزيل التحديث.</string>
+    <string name="update_verify">تعذّر التحقّق من صحة هذا التحديث.</string>
 </resources>

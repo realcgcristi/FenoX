@@ -177,7 +177,7 @@
     <string name="settings_about">Mayelana</string>
     <string name="settings_version">Inguqulo %1$s</string>
     <string name="settings_made_by">Idalwe ngu-@realcgcristi</string>
-    <string name="settings_privacy">I-FenoX isebenzisa inethiwekhi ukuze ifinyelele isitoreji esikude, lapho uzihlolela izibuyekezo nalapho usebenzisa i-Better Lyrics uma uyivulile. Ayiqoqi izibalo zokusetshenziswa.</string>
+    <string name="settings_privacy">I-FenoX isebenzisa inethiwekhi ukuze ifinyelele isitoreji esikude, ithole izibuyekezo futhi isebenzise i-Better Lyrics uma uyivulile. Ayiqoqi izibalo zokusetshenziswa.</string>
     <string name="player_video_title">Ividiyo</string>
     <string name="player_video_error">Ayikwazi ukudlala le vidiyo</string>
     <string name="player_brightness">Ukukhanya</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Isibuki se-hex</string>
     <string name="hex_offset">Iya endaweni yebhayithi</string>
     <string name="treemap">Imephu yokusetshenziswa kwesitoreji</string>
+    <string name="update_auto">Izibuyekezo ezizenzakalelayo</string>
+    <string name="update_policy">Hlola njalo ukuthi zikhona yini izibuyekezo ku-GitHub. Landa izibuyekezo kuphela kumanethiwekhi angenamkhawulo wedatha.</string>
+    <string name="update_notify">Vula izaziso</string>
+    <string name="update_install">Faka isibuyekezo</string>
+    <string name="update_ready">Isibuyekezo sesilungele ukufakwa</string>
+    <string name="update_error">Ayikwazanga ukulanda isibuyekezo.</string>
+    <string name="update_verify">Ayikwazanga ukuqinisekisa lesi sibuyekezo.</string>
 </resources>

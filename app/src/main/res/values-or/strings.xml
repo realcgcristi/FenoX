@@ -177,7 +177,7 @@
     <string name="settings_about">ଆପ୍ ବିଷୟରେ</string>
     <string name="settings_version">ଭର୍ସନ୍ %1$s</string>
     <string name="settings_made_by">ନିର୍ମାତା @realcgcristi</string>
-    <string name="settings_privacy">ରିମୋଟ୍ ଷ୍ଟୋରେଜ୍, ନିଜେ ଅପଡେଟ୍ ଯାଞ୍ଚ କରିବା ଓ ଆପଣ ସକ୍ରିୟ କରିଥିଲେ Better Lyrics ପାଇଁ FenoX ନେଟୱର୍କ ବ୍ୟବହାର କରେ। ବ୍ୟବହାର ସମ୍ବନ୍ଧୀୟ ତଥ୍ୟ ସଂଗ୍ରହ କରାଯାଏ ନାହିଁ।</string>
+    <string name="settings_privacy">ରିମୋଟ୍ ଷ୍ଟୋରେଜ୍, ଅପଡେଟ୍ ଓ ଆପଣ ସକ୍ରିୟ କରିଥିଲେ Better Lyrics ପାଇଁ FenoX ନେଟୱର୍କ ବ୍ୟବହାର କରେ। ବ୍ୟବହାର ସମ୍ବନ୍ଧୀୟ ତଥ୍ୟ ସଂଗ୍ରହ କରାଯାଏ ନାହିଁ।</string>
     <string name="player_video_title">ଭିଡିଓ</string>
     <string name="player_video_error">ଏହି ଭିଡିଓ ଚଲାଇ ହେଉନାହିଁ</string>
     <string name="player_brightness">ଉଜ୍ଜ୍ୱଳତା</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">ହେକ୍ସ ଭ୍ୟୁଅର୍</string>
     <string name="hex_offset">ବାଇଟ୍ ସ୍ଥାନକୁ ଯାଆନ୍ତୁ</string>
     <string name="treemap">ଷ୍ଟୋରେଜ୍ ବ୍ୟବହାରର ମାନଚିତ୍ର</string>
+    <string name="update_auto">ସ୍ୱୟଂଚାଳିତ ଅପଡେଟ୍</string>
+    <string name="update_policy">GitHub ରେ ନିୟମିତ ଭାବେ ଅପଡେଟ୍ ଯାଞ୍ଚ କରାଯିବ। କେବଳ ଡାଟା ବ୍ୟବହାର ଅନୁସାରେ ଶୁଳ୍କ ଲାଗୁ ନଥିବା ନେଟୱର୍କରେ ଅପଡେଟ୍ ଡାଉନଲୋଡ୍ କରାଯିବ।</string>
+    <string name="update_notify">ବିଜ୍ଞପ୍ତି ଚାଲୁ କରନ୍ତୁ</string>
+    <string name="update_install">ଅପଡେଟ୍ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ</string>
+    <string name="update_ready">ଇନଷ୍ଟଲ୍ ପାଇଁ ପ୍ରସ୍ତୁତ</string>
+    <string name="update_error">ଅପଡେଟ୍ ଡାଉନଲୋଡ୍ କରିହେଲା ନାହିଁ।</string>
+    <string name="update_verify">ଏହି ଅପଡେଟ୍‌ର ସତ୍ୟତା ଯାଞ୍ଚ କରିହେଲା ନାହିଁ।</string>
 </resources>

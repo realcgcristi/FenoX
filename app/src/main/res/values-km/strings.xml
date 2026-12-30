@@ -171,7 +171,7 @@
     <string name="settings_about">អំពី</string>
     <string name="settings_version">កំណែ %1$s</string>
     <string name="settings_made_by">បង្កើតឡើងដោយ @realcgcristi</string>
-    <string name="settings_privacy">FenoX ប្រើបណ្តាញសម្រាប់ការផ្ទុកពីចម្ងាយ ការត្រួតពិនិត្យការធ្វើបច្ចុប្បន្នភាពដោយដៃ និងសេវាកម្ម Better Lyrics ជាជម្រើស។ គ្មានការវិភាគ។</string>
+    <string name="settings_privacy">FenoX ប្រើបណ្តាញសម្រាប់ការផ្ទុកពីចម្ងាយ ការធ្វើបច្ចុប្បន្នភាព និងសេវាកម្ម Better Lyrics ប្រសិនបើអ្នកបើកវា។ មិនប្រមូលទិន្នន័យសម្រាប់ការវិភាគទេ។</string>
     <string name="player_video_title">វីដេអូ</string>
     <string name="player_video_error">មិនអាចចាក់វីដេអូនេះបានទេ</string>
     <string name="player_brightness">ពន្លឺ</string>
@@ -579,4 +579,11 @@
     <string name="hex_viewer">កម្មវិធីមើលលេខគោលដប់ប្រាំមួយ</string>
     <string name="hex_offset">ទៅកាន់ទីតាំងបៃ</string>
     <string name="treemap">ផែនទីការប្រើប្រាស់ទំហំផ្ទុក</string>
+    <string name="update_auto">បច្ចុប្បន្នភាពស្វ័យប្រវត្តិ</string>
+    <string name="update_policy">ពិនិត្យរកបច្ចុប្បន្នភាពនៅលើ GitHub ជាប្រចាំ។ ទាញយកបច្ចុប្បន្នភាពតែតាមបណ្តាញដែលមិនគិតថ្លៃតាមបរិមាណទិន្នន័យប៉ុណ្ណោះ។</string>
+    <string name="update_notify">បើកការជូនដំណឹង</string>
+    <string name="update_install">ដំឡើងបច្ចុប្បន្នភាព</string>
+    <string name="update_ready">រួចរាល់សម្រាប់ដំឡើង</string>
+    <string name="update_error">មិនអាចទាញយកបច្ចុប្បន្នភាពបានទេ។</string>
+    <string name="update_verify">មិនអាចផ្ទៀងផ្ទាត់បច្ចុប្បន្នភាពនេះបានទេ។</string>
 </resources>

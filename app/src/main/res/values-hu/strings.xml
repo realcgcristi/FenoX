@@ -177,7 +177,7 @@
     <string name="settings_about">Névjegy</string>
     <string name="settings_version">Verzió: %1$s</string>
     <string name="settings_made_by">Készítette: @realcgcristi</string>
-    <string name="settings_privacy">A FenoX a távoli tárhely eléréséhez, a frissítések kézi kereséséhez és a Better Lyrics szolgáltatáshoz használja a hálózatot, ha azt bekapcsolja. Nem gyűjt használati statisztikákat.</string>
+    <string name="settings_privacy">A FenoX a távoli tárhely eléréséhez, a frissítésekhez és a Better Lyrics szolgáltatáshoz használja a hálózatot, ha azt bekapcsolja. Nem gyűjt használati statisztikákat.</string>
     <string name="player_video_title">Videó</string>
     <string name="player_video_error">Ezt a videót nem lehet lejátszani</string>
     <string name="player_brightness">Fényerő</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Hexadecimális nézet</string>
     <string name="hex_offset">Ugrás az eltoláshoz</string>
     <string name="treemap">Tárhelyhasználati fatérkép</string>
+    <string name="update_auto">Automatikus frissítések</string>
+    <string name="update_policy">Frissítések rendszeres keresése a GitHubon. Letöltés csak nem forgalmi díjas hálózatokon.</string>
+    <string name="update_notify">Értesítések engedélyezése</string>
+    <string name="update_install">Frissítés telepítése</string>
+    <string name="update_ready">Telepítésre kész</string>
+    <string name="update_error">Nem sikerült letölteni a frissítést.</string>
+    <string name="update_verify">Nem sikerült ellenőrizni ezt a frissítést.</string>
 </resources>

@@ -182,7 +182,7 @@
     <string name="settings_about">À propos</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Créé par @realcgcristi</string>
-    <string name="settings_privacy">FenoX utilise le réseau pour le stockage distant, la recherche manuelle de mises à jour et Better Lyrics si vous l’activez. Aucune analyse d’utilisation.</string>
+    <string name="settings_privacy">FenoX utilise le réseau pour le stockage distant, les mises à jour et Better Lyrics si vous l’activez. Aucune analyse d’utilisation.</string>
     <string name="player_video_title">Vidéo</string>
     <string name="player_video_error">Impossible de lire cette vidéo</string>
     <string name="player_brightness">Luminosité</string>
@@ -590,4 +590,11 @@
     <string name="hex_viewer">Visionneuse hexadécimale</string>
     <string name="hex_offset">Aller à la position</string>
     <string name="treemap">Carte d’utilisation du stockage</string>
+    <string name="update_auto">Mises à jour automatiques</string>
+    <string name="update_policy">Rechercher régulièrement des mises à jour sur GitHub. Les télécharger uniquement sur les réseaux non facturés à l’usage.</string>
+    <string name="update_notify">Activer les notifications</string>
+    <string name="update_install">Installer la mise à jour</string>
+    <string name="update_ready">Prête à installer</string>
+    <string name="update_error">Impossible de télécharger la mise à jour.</string>
+    <string name="update_verify">Impossible de vérifier cette mise à jour.</string>
 </resources>

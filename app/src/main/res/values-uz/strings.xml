@@ -177,7 +177,7 @@
     <string name="settings_about">Haqida</string>
     <string name="settings_version">Versiya %1$s</string>
     <string name="settings_made_by">\@realcgcristi tomonidan yaratilgan</string>
-    <string name="settings_privacy">FenoX tarmoqdan masofaviy saqlash, qo\'lda yangilanish tekshiruvlari va ixtiyoriy Better Lyrics xizmati uchun foydalanadi. Analitika yo\'q.</string>
+    <string name="settings_privacy">FenoX masofaviy xotiraga kirish, yangilanishlarni olish va Better Lyrics xizmatini yoqsangiz, undan foydalanish uchun tarmoqqa ulanadi. Tahliliy ma’lumotlar yig‘ilmaydi.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Bu videoni o‘ynatib bo‘lmadi</string>
     <string name="player_brightness">Yorqinlik</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">O‘n oltilik ko‘rinish</string>
     <string name="hex_offset">Bayt o‘rniga o‘tish</string>
     <string name="treemap">Xotiradan foydalanish xaritasi</string>
+    <string name="update_auto">Avtomatik yangilanishlar</string>
+    <string name="update_policy">GitHub’da yangilanishlar borligini vaqti-vaqti bilan tekshirish. Yangilanishlarni faqat trafik cheklanmagan tarmoqlarda yuklab olish.</string>
+    <string name="update_notify">Bildirishnomalarni yoqish</string>
+    <string name="update_install">Yangilanishni o‘rnatish</string>
+    <string name="update_ready">O‘rnatishga tayyor</string>
+    <string name="update_error">Yangilanishni yuklab bo‘lmadi.</string>
+    <string name="update_verify">Bu yangilanishni tekshirib bo‘lmadi.</string>
 </resources>

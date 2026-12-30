@@ -177,7 +177,7 @@
     <string name="settings_about">Всичко за приложението</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="settings_made_by">Автор: @realcgcristi</string>
-    <string name="settings_privacy">FenoX използва мрежата за достъп до отдалечено хранилище, ръчна проверка за актуализации и услугата Better Lyrics, ако я включите. Приложението не събира данни за анализ.</string>
+    <string name="settings_privacy">FenoX използва мрежата за достъп до отдалечено хранилище, актуализации и услугата Better Lyrics, ако я включите. Приложението не събира данни за анализ.</string>
     <string name="player_video_title">Видеоклип</string>
     <string name="player_video_error">Не може да се възпроизведе този видеоклип</string>
     <string name="player_brightness">Яркост</string>
@@ -585,4 +585,11 @@
     <string name="hex_viewer">Шестнадесетичен изглед</string>
     <string name="hex_offset">Преминаване към отместване</string>
     <string name="treemap">Карта на използваното пространство</string>
+    <string name="update_auto">Автоматични актуализации</string>
+    <string name="update_policy">Периодична проверка за актуализации в GitHub. Изтегляне на актуализации само през мрежи без отчитане на трафика.</string>
+    <string name="update_notify">Включване на известията</string>
+    <string name="update_install">Инсталиране на актуализацията</string>
+    <string name="update_ready">Готово за инсталиране</string>
+    <string name="update_error">Актуализацията не можа да бъде изтеглена.</string>
+    <string name="update_verify">Тази актуализация не можа да бъде проверена.</string>
 </resources>
