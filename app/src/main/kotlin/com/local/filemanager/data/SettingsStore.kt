@@ -53,6 +53,10 @@ class SettingsStore private constructor(context: Context) {
     get() = prefs.getBoolean("syntax_colors", true)
     set(value) { prefs.edit().putBoolean("syntax_colors", value).apply() }
 
+  var onlineLyrics: Boolean
+    get() = prefs.getBoolean("online_lyrics", false)
+    set(value) { prefs.edit().putBoolean("online_lyrics", value).apply() }
+
   private val _compact = MutableStateFlow(prefs.getBoolean("compact_mode", false))
   val compact = _compact.asStateFlow()
 
