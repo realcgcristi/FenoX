@@ -3,11 +3,14 @@ package com.local.filemanager.ui.analysis
 import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,6 +21,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CleaningServices
+import androidx.compose.material.icons.outlined.FileCopy
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.InsertDriveFile
+import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.ViewQuilt
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.FileCopy
 import androidx.compose.material.icons.rounded.Folder
@@ -43,6 +52,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -56,11 +66,20 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathMeasure
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -90,6 +109,7 @@ import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.DotMeter
+import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 
@@ -227,7 +247,10 @@ internal fun AnalysisContent(
         state.loading -> Scanning(state, Modifier.align(Alignment.Center))
         else -> Text(stringResource(R.string.analysis_failed), Modifier.align(Alignment.Center).padding(24.dp))
       }
-      if (!ready) LinearWavyProgressIndicator(Modifier.padding(top = overlap).fillMaxWidth())
+      if (!ready) {
+        val progress = Modifier.padding(top = overlap).fillMaxWidth()
+        if (LocalDots.current) LinearProgressIndicator(modifier = progress) else LinearWavyProgressIndicator(progress)
+      }
     }
   }
 }
@@ -258,6 +281,7 @@ private fun AnalysisBody(
   val caches = if (moreCache) stats.cacheEntries else stats.cacheEntries.take(3)
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
+  val dots = LocalDots.current
   val rows = ListItemDefaults.segmentedColors(containerColor = colors.surfaceContainer.panel())
   val sizeStyle = type.labelLarge.copy(fontFeatureSettings = "tnum")
   LazyColumn(
@@ -266,18 +290,19 @@ private fun AnalysisBody(
     verticalArrangement = Arrangement.spacedBy(2.dp),
   ) {
     item {
+      if (dots && storage.totalBytes > 0) {
+        Gauge(storage)
+        return@item
+      }
       val summary = if (LocalGlass.current) Modifier.crystal(RoundedCornerShape(24.dp)).padding(18.dp) else Modifier
       Column(Modifier.fillMaxWidth().padding(bottom = 16.dp).then(summary)) {
         if (storage.totalBytes > 0) {
           val usage = stringResource(R.string.storage_used_percent, storage.usedPercent)
-          if (LocalDots.current) Matrix("${storage.usedPercent}%", 34.sp, usage) else Text(
+          Text(
             text = usage,
             style = type.displaySmall.copy(fontFeatureSettings = "tnum"),
           )
-          if (LocalDots.current) DotMeter(
-            storage.usedBytes.toFloat() / storage.totalBytes,
-            Modifier.fillMaxWidth().padding(vertical = 12.dp).height(12.dp),
-          ) else LinearProgressIndicator(
+          LinearProgressIndicator(
             progress = { storage.usedBytes.toFloat() / storage.totalBytes },
             modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp).height(18.dp),
             trackColor = colors.outlineVariant,
@@ -298,8 +323,17 @@ private fun AnalysisBody(
         }
       }
     }
-    item { Suggestions(suggestions, ready, onSelect) }
-    val tools = listOf(StoragePage.Treemap, StoragePage.Large, StoragePage.Duplicates, StoragePage.Similar, StoragePage.Folders)
+    item {
+      if (dots && suggestions?.isEmpty() == true) {
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          Icon(Icons.Outlined.CleaningServices, stringResource(R.string.cleanup_title), Modifier.size(18.dp), colors.onSurfaceVariant)
+          Text(stringResource(R.string.cleanup_empty), style = type.bodyMedium, color = colors.onSurfaceVariant)
+        }
+      } else Suggestions(suggestions, ready, onSelect)
+    }
+    val shortcuts = listOf(StoragePage.Large, StoragePage.Duplicates, StoragePage.Similar, StoragePage.Folders)
+    val tools = if (dots) listOf(StoragePage.Treemap) else listOf(StoragePage.Treemap) + shortcuts
     itemsIndexed(tools) { index, page ->
       val shapes = ListItemDefaults.segmentedShapes(index, tools.size)
       SegmentedListItem(
@@ -307,24 +341,8 @@ private fun AnalysisBody(
         onClick = { onSelect(page) },
         shapes = shapes,
         colors = rows,
-        leadingContent = {
-          Icon(when (page) {
-            StoragePage.Treemap -> Icons.Rounded.ViewQuilt
-            StoragePage.Large -> Icons.Rounded.InsertDriveFile
-            StoragePage.Duplicates -> Icons.Rounded.FileCopy
-            StoragePage.Similar -> Icons.Rounded.PhotoLibrary
-            else -> Icons.Rounded.Folder
-          }, null)
-        },
-        supportingContent = {
-          Text(stringResource(when (page) {
-            StoragePage.Treemap -> R.string.storage_scope
-            StoragePage.Large -> R.string.analysis_large_files_desc
-            StoragePage.Duplicates -> R.string.storage_duplicates_hint
-            StoragePage.Similar -> R.string.similar_hint
-            else -> R.string.storage_folders_hint
-          }))
-        },
+        leadingContent = { Icon(page.icon(dots), null) },
+        supportingContent = { Text(stringResource(page.hint())) },
         trailingContent = {
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (page == StoragePage.Large) Text(formatSize(stats.large.sizeBytes), style = sizeStyle)
@@ -333,6 +351,7 @@ private fun AnalysisBody(
         },
       ) { Text(stringResource(page.title), style = type.titleMedium) }
     }
+    if (dots) item { Shortcuts(shortcuts, stats.large.sizeBytes, onSelect) }
     item {
       Section(
         stringResource(R.string.categories),
@@ -404,10 +423,119 @@ private fun AnalysisBody(
 }
 
 @Composable
+private fun Gauge(storage: StorageInfo) {
+  val colors = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
+  val fraction = (storage.usedBytes.toFloat() / storage.totalBytes).coerceIn(0f, 1f)
+  Surface(shape = RoundedCornerShape(18.dp), color = colors.surfaceContainer, contentColor = colors.onSurface) {
+    Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+      FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(stringResource(R.string.cat_internal_storage), Modifier.padding(end = 8.dp), style = type.titleMedium)
+        Text(stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
+          style = type.bodyMedium, color = colors.onSurfaceVariant)
+      }
+      Spacer(Modifier.height(16.dp))
+      Column(
+        Modifier.widthIn(max = 420.dp).fillMaxWidth().drawWithCache {
+          val stroke = Stroke(width = 9.dp.toPx(), cap = StrokeCap.Round)
+          val inset = stroke.width / 2
+          val side = minOf(size.minDimension, 124.dp.toPx()) - inset
+          val right = size.width - inset
+          val bottom = size.height - inset
+          val track = Path().apply {
+            moveTo(size.width / 2, inset)
+            arcTo(Rect(size.width - side, inset, right, side), -90f, 90f, false)
+            arcTo(Rect(size.width - side, size.height - side, right, bottom), 0f, 90f, false)
+            arcTo(Rect(inset, size.height - side, side, bottom), 90f, 90f, false)
+            arcTo(Rect(inset, inset, side, side), 180f, 90f, false)
+            close()
+          }
+          val measure = PathMeasure().apply { setPath(track, true) }
+          val used = Path()
+          measure.getSegment(0f, measure.length * fraction, used, true)
+          val ticks = Path()
+          for (i in 0 until 100) {
+            val distance = measure.length * i / 100
+            val point = measure.getPosition(distance)
+            val tangent = measure.getTangent(distance)
+            val normal = Offset(-tangent.y, tangent.x)
+            val start = point + normal * 9.dp.toPx()
+            val end = start + normal * (if (i % 10 == 0) 9.dp else 4.dp).toPx()
+            ticks.moveTo(start.x, start.y)
+            ticks.lineTo(end.x, end.y)
+          }
+          onDrawBehind {
+            drawPath(track, colors.outlineVariant, style = stroke)
+            drawPath(used, Signal, style = stroke)
+            drawPath(ticks, colors.onSurfaceVariant, style = Stroke(1.dp.toPx()))
+          }
+        }.padding(horizontal = 28.dp, vertical = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        Matrix("${storage.usedPercent}%", 32.sp, stringResource(R.string.storage_used_percent, storage.usedPercent))
+        Text(stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
+          style = type.bodyMedium, textAlign = TextAlign.Center)
+      }
+    }
+  }
+}
+
+private fun StoragePage.icon(outline: Boolean) = when (this) {
+  StoragePage.Treemap -> if (outline) Icons.Outlined.ViewQuilt else Icons.Rounded.ViewQuilt
+  StoragePage.Large -> if (outline) Icons.Outlined.InsertDriveFile else Icons.Rounded.InsertDriveFile
+  StoragePage.Duplicates -> if (outline) Icons.Outlined.FileCopy else Icons.Rounded.FileCopy
+  StoragePage.Similar -> if (outline) Icons.Outlined.PhotoLibrary else Icons.Rounded.PhotoLibrary
+  else -> if (outline) Icons.Outlined.Folder else Icons.Rounded.Folder
+}
+
+private fun StoragePage.hint() = when (this) {
+  StoragePage.Treemap -> R.string.storage_scope
+  StoragePage.Large -> R.string.analysis_large_files_desc
+  StoragePage.Duplicates -> R.string.storage_duplicates_hint
+  StoragePage.Similar -> R.string.similar_hint
+  else -> R.string.storage_folders_hint
+}
+
+@Composable
+private fun Shortcuts(pages: List<StoragePage>, large: Long, onSelect: (StoragePage) -> Unit) {
+  val colors = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
+  BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 2.dp)) {
+    val width = maxWidth.value / LocalDensity.current.fontScale
+    val columns = if (width >= 600) 4 else if (width >= 274) 2 else 1
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      pages.chunked(columns).forEach { group ->
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+          for (page in group) {
+            Surface(
+              onClick = { onSelect(page) }, modifier = Modifier.weight(1f).fillMaxHeight(),
+              color = colors.surfaceContainer, contentColor = colors.onSurface, shape = RoundedCornerShape(16.dp),
+            ) {
+              Column(Modifier.padding(14.dp)) {
+                Text(stringResource(page.title), style = type.titleMedium)
+                Text(stringResource(page.hint()), style = type.bodySmall, color = colors.onSurfaceVariant)
+                Spacer(Modifier.weight(1f))
+                Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.SpaceBetween) {
+                  Icon(page.icon(true), null, Modifier.size(22.dp))
+                  if (page == StoragePage.Large) Text(formatSize(large), style = type.labelLarge)
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
 private fun Section(title: String, value: String, description: String) {
   Column(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp)) {
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-      Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+      val type = MaterialTheme.typography
+      Text(title, Modifier.semantics { heading() }, style = if (LocalDots.current) type.titleMedium else type.titleLarge)
       Text(value, style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"))
     }
     Spacer(Modifier.height(4.dp))
