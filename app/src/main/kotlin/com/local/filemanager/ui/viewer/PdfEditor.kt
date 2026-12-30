@@ -1,6 +1,6 @@
 package com.local.filemanager.ui.viewer
 
-import android.content.Context
+import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Matrix
@@ -40,6 +40,7 @@ import com.local.filemanager.data.ThumbnailLoader
 import com.local.filemanager.data.exportPdf
 import com.local.filemanager.data.pdfCount
 import com.local.filemanager.data.splitPdf
+import com.local.filemanager.transfer.stamp
 import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.ActionMenu
@@ -72,18 +73,18 @@ private data class Sheet(val source: PdfPage, val marks: List<Mark> = emptyList(
 }
 
 private data class Book(val pages: List<Sheet>, val index: Int) {
-  val current get() = pages[index]
   fun replace(sheet: Sheet) = copy(pages = pages.toMutableList().apply { set(index, sheet) })
   fun move(to: Int) = Book(pages.toMutableList().apply { add(to, removeAt(index)) }, to)
   fun remove() = Book(pages.toMutableList().apply { removeAt(index) }, minOf(index, pages.size - 2))
 }
 
-private class Draft(val app: Context, val file: File, initial: Int) : ViewModel() {
+private class Draft(private val app: Application, val file: File, initial: Int) : ViewModel() {
   private val workspace = File(app.cacheDir, "pdf/" + UUID.randomUUID())
   private val undo = mutableStateListOf<Book>()
   private val redo = mutableStateListOf<Book>()
   var book by mutableStateOf(Book(emptyList(), 0))
     private set
+  var dialog by mutableIntStateOf(0)
   var error by mutableIntStateOf(0)
   var task by mutableStateOf<Job?>(null)
     private set
@@ -115,6 +116,7 @@ private class Draft(val app: Context, val file: File, initial: Int) : ViewModel(
   private suspend fun load(uri: Uri?): List<Sheet> = withContext(Dispatchers.IO) {
     val copy = File.createTempFile("source", ".pdf", workspace)
     try {
+      val before = if (uri == null) checkNotNull(stamp(file.path)) else null
       val stream = if (uri == null) file.inputStream() else {
         require(uri.scheme == "content" && uri.authority?.substringAfterLast('@') != app.packageName + ".fileprovider")
         checkNotNull(app.contentResolver.openInputStream(uri))
@@ -130,6 +132,7 @@ private class Draft(val app: Context, val file: File, initial: Int) : ViewModel(
           }
         }
       }
+      if (before != null) check(stamp(file.path) == before)
       val count = pdfCount(app, copy)
       require(count > 0)
       List(count) { Sheet(PdfPage(copy, it)) }
@@ -216,12 +219,11 @@ private fun preview(sheet: Sheet, edge: Int, marked: Boolean = true): Result<Ima
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (String, Boolean) -> Unit) {
-  val app = LocalContext.current.applicationContext
+  val app = LocalContext.current.applicationContext as Application
   val draft = viewModel<Draft> { Draft(app, File(path), initial) }
   val book = draft.book
   val pages = book.pages
   val i = book.index
-  var dialog by rememberSaveable { mutableIntStateOf(0) }
   var menu by remember { mutableStateOf(false) }
   var leaving by remember { mutableStateOf(false) }
   var marking by remember { mutableStateOf(false) }
@@ -297,7 +299,7 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
                   text = { Text(stringResource(label)) },
                   leadingIcon = { Icon(icon, null) },
                   enabled = pages.size > 1 || label == R.string.pdf_extract,
-                  onClick = { menu = false; dialog = label },
+                  onClick = { menu = false; draft.dialog = label },
                 )
               }
             }
@@ -354,7 +356,7 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
                 Icon(Icons.Rounded.Draw, null, Modifier.size(19.dp))
                 Text(stringResource(R.string.markup), Modifier.padding(start = 6.dp))
               }
-              ActionButton({ dialog = R.string.editor_copy }, Modifier.weight(1.15f).heightIn(min = 48.dp)) {
+              ActionButton({ draft.dialog = R.string.editor_copy }, Modifier.weight(1.15f).heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.editor_copy))
               }
             }
@@ -365,7 +367,7 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
   }
 
   if (leaving) Discard({ leaving = false }, back)
-  if (dialog != 0 && active != null) Options(draft, dialog) { dialog = 0 }
+  if (draft.dialog != 0 && active != null) Options(draft, draft.dialog) { draft.dialog = 0 }
   if (draft.error != 0) AlertDialog(
     modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
     onDismissRequest = { draft.error = 0 }, text = { Text(stringResource(draft.error)) },
