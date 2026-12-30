@@ -259,6 +259,13 @@ internal fun HomeContent(
   val links = shortcuts(
     if (hasAccess) layout else HomeLayout(), stats, refreshing, bookmarks, onOpenBookmark, onTileClick, onLayout,
   )
+  if (com.local.filemanager.ui.theme.LocalMetro.current) {
+    Start(
+      stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+      { onTileClick(HomeCategory.InternalStorage) }, onRefresh, onSearch, onOpenSettings, onOpenBookmark, onRemoveBookmark, modifier,
+    )
+    return
+  }
   if (LocalGlass.current) {
     GlassHome(
       drives = drives,

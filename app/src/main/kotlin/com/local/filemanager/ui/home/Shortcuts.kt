@@ -69,6 +69,8 @@ import com.local.filemanager.data.HomeLayout
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.MetroButton
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.crystal
 import java.io.File
@@ -151,7 +153,7 @@ internal fun shortcuts(
   val groups = linkedMapOf(
     R.string.smart_folders to smart,
     R.string.glass_device to listOf(link(HomeCategory.StorageAnalysis, Icons.Outlined.PieChart, used)),
-    R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current) media + files else files + media),
+    R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current || LocalMetro.current) media + files else files + media),
     R.string.home_actions to listOf(
       link(HomeCategory.NewFiles, Icons.Outlined.NewReleases, total),
       link(HomeCategory.Opened, Icons.Outlined.History),
@@ -174,7 +176,9 @@ internal fun shortcuts(
 internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier) {
   var editing by rememberSaveable { mutableStateOf(false) }
   val title = stringResource(R.string.home_customize)
-  IconButton(onClick = { editing = true }, modifier = modifier) {
+  if (LocalMetro.current) MetroButton(R.string.home_customize, { editing = true }) {
+    Icon(Icons.Rounded.Edit, null)
+  } else IconButton(onClick = { editing = true }, modifier = modifier) {
     Icon(Icons.Rounded.Edit, title)
   }
   if (!editing) return
