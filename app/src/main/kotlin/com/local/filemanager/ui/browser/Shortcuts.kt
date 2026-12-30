@@ -41,7 +41,7 @@ internal enum class Command(val key: Int, val title: Int, val label: String, val
 internal fun Shortcuts(handle: (Command) -> Boolean) {
   val activity = LocalActivity.current as? FenoXActivity ?: return
   val latest by rememberUpdatedState(handle)
-  LifecycleResumeEffect(activity) {
+  LifecycleResumeEffect(key1 = activity) {
     val handler: (KeyEvent) -> Boolean = { event ->
       val command = Command.entries.firstOrNull { it.key == event.keyCode && event.hasModifiers(it.modifiers) }
       command != null && latest(command)
