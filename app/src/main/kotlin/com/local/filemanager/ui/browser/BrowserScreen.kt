@@ -913,6 +913,16 @@ internal fun BrowserContent(
             bottom = if (overlay) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
           ),
         ) {
+          if (!state.isRoot && !searchActive && !selectionMode && !clipboard.isActive) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+              Text(
+                stringResource(R.string.selection_hint),
+                Modifier.padding(start = if (grid || glass) 8.dp else 20.dp, end = 12.dp, bottom = 8.dp),
+                color = FmTextSecondary,
+                style = MaterialTheme.typography.bodySmall,
+              )
+            }
+          }
           items(state.entries, key = { it.path }) { entry ->
             val ancestor = if (selectionMode) state.included(entry.path) else null
             FileRow(
@@ -944,16 +954,6 @@ internal fun BrowserContent(
                 }
               },
             )
-          }
-          if (!state.isRoot && !selectionMode && !clipboard.isActive) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-              Text(
-                stringResource(R.string.selection_hint),
-                Modifier.padding(20.dp),
-                color = FmTextSecondary,
-                style = MaterialTheme.typography.bodySmall,
-              )
-            }
           }
         }
       }
