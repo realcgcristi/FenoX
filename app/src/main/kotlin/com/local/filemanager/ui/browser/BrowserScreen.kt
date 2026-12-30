@@ -23,6 +23,8 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import com.local.filemanager.ui.viewer.QuickLook
+import androidx.compose.material.icons.rounded.VerticalSplit
+import kotlinx.coroutines.CoroutineScope
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -235,6 +237,7 @@ import kotlinx.coroutines.flow.drop
 @Composable
 internal fun BrowserScreen(
   viewModel: BrowserViewModel,
+  onDual: (String) -> Unit,
   trail: Trail,
   previous: (() -> Unit)?,
   next: (() -> Unit)?,
@@ -368,6 +371,7 @@ internal fun BrowserScreen(
   ) {
     BrowserContent(
       state = state,
+      onDual = { onDual(state.path) },
       trail = trail,
       previous = previous,
       next = next,
@@ -384,26 +388,7 @@ internal fun BrowserScreen(
       onSortChange = viewModel::setSort,
       onReset = viewModel::reset,
       onOpenFile = { entry ->
-        when (fileKindFor(entry.name)) {
-          FileKind.Video -> scope.launch {
-            if (entry.name.endsWith(".ts", true) && typescript(entry.path)) onEdit(entry.path)
-            else onPlayVideo(Uri.fromFile(File(entry.path)).toString(), entry.name)
-          }
-          FileKind.Audio -> {
-            // Queue = the audio files of this folder in the order they are shown.
-            val queue = state.entries
-              .filter { !it.isDirectory && fileKindFor(it.name) == FileKind.Audio }
-              .map { fileEntryToTrack(it) }
-            val uri = Uri.fromFile(File(entry.path)).toString()
-            val index = queue.indexOfFirst { it.uri == uri }
-            if (index >= 0) onPlayAudio(queue, index)
-          }
-          else -> when {
-            editable(entry.name) -> onEdit(entry.path)
-            viewable(entry.name) -> onPreview(entry.path)
-            else -> open(entry)
-          }
-        }
+        scope.openFile(entry, state.entries, onEdit, onPreview, onPlayVideo, onPlayAudio, ::open)
       },
       onEdit = {
         viewModel.clearSelection()
@@ -451,6 +436,36 @@ internal fun BrowserScreen(
         onOpenSettings()
       },
     )
+  }
+}
+
+internal fun CoroutineScope.openFile(
+  entry: FileEntry,
+  entries: List<FileEntry>,
+  onEdit: (String) -> Unit,
+  onPreview: (String) -> Unit,
+  onPlayVideo: (String, String) -> Unit,
+  onPlayAudio: (List<AudioTrack>, Int) -> Unit,
+  open: (FileEntry) -> Unit,
+) {
+  when (fileKindFor(entry.name)) {
+    FileKind.Video -> launch {
+      if (entry.name.endsWith(".ts", true) && typescript(entry.path)) onEdit(entry.path)
+      else onPlayVideo(Uri.fromFile(File(entry.path)).toString(), entry.name)
+    }
+    FileKind.Audio -> {
+      val queue = entries
+        .filter { !it.isDirectory && fileKindFor(it.name) == FileKind.Audio }
+        .map { fileEntryToTrack(it) }
+      val uri = Uri.fromFile(File(entry.path)).toString()
+      val index = queue.indexOfFirst { it.uri == uri }
+      if (index >= 0) onPlayAudio(queue, index)
+    }
+    else -> when {
+      editable(entry.name) -> onEdit(entry.path)
+      viewable(entry.name) -> onPreview(entry.path)
+      else -> open(entry)
+    }
   }
 }
 
@@ -660,6 +675,7 @@ internal fun BrowserContent(
   onQueryChange: (String) -> Unit,
   onSortChange: (SortOption) -> Unit,
   onReset: () -> Unit = {},
+  onDual: () -> Unit = {},
   trail: Trail = remember { Trail() },
   previous: (() -> Unit)? = null,
   next: (() -> Unit)? = null,
@@ -949,6 +965,15 @@ internal fun BrowserContent(
                     },
                   )
                   HorizontalDivider()
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.dual_panes)) },
+                    leadingIcon = { Icon(Icons.Rounded.VerticalSplit, null) },
+                    enabled = writable,
+                    onClick = {
+                      moreExpanded = false
+                      onDual()
+                    },
+                  )
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.folder_history)) },
                     leadingIcon = { Icon(Icons.Rounded.History, null) },

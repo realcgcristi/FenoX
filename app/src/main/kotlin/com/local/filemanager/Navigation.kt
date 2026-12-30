@@ -1,6 +1,12 @@
 package com.local.filemanager
 
 import android.app.Activity
+import android.widget.Toast
+import java.io.File
+import androidx.compose.runtime.rememberCoroutineScope
+import com.local.filemanager.data.FileSharing
+import com.local.filemanager.ui.browser.Dual
+import com.local.filemanager.ui.browser.openFile
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
@@ -172,6 +178,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 viewModel = vm,
                 onNavigateHome = { goHome() },
                 onOpenPath = ::browse,
+                onDual = { backStack.add(DualFolders(it)) },
                 trail = trail,
                 previous = if (backStack.getOrNull(backStack.lastIndex - 1) is Browser) ::goBack else null,
                 next = if (trail.forward.isEmpty()) null else ({
@@ -183,6 +190,31 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 onAddBookmark = { path -> settingsStore.addBookmark(path) },
                 onRemoveBookmark = { path -> settingsStore.removeBookmark(path) },
                 onOpenSettings = { backStack.add(Settings) },
+              )
+            }
+            entry<DualFolders> { key ->
+              val scope = rememberCoroutineScope()
+              Dual(
+                path = key.path,
+                onClose = ::goBack,
+                onBrowse = {
+                  goBack()
+                  browse(it)
+                },
+                onOpen = { file, entries ->
+                  scope.openFile(
+                    file, entries,
+                    onEdit = { backStack.add(TextFile(it)) },
+                    onPreview = { backStack.add(PreviewFile(it)) },
+                    onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
+                    onPlayAudio = ::playAudio,
+                  ) {
+                    val intent = FileSharing.buildOpenIntent(context, File(it.path))
+                    if (intent == null || runCatching { context.startActivity(intent) }.isFailure) {
+                      Toast.makeText(context, R.string.open_with_failed, Toast.LENGTH_SHORT).show()
+                    }
+                  }
+                },
               )
             }
             entry<TextFile> { key -> Editor(key.path, ::goBack) }
