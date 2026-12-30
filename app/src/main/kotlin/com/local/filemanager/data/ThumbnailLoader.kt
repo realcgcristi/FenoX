@@ -5,28 +5,33 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
+import android.graphics.pdf.PdfRenderer
 import android.media.ExifInterface
 import android.media.MediaMetadataRetriever
 import android.media.ThumbnailUtils
 import android.net.Uri
 import android.os.Build
+import android.os.ParcelFileDescriptor
 import android.util.LruCache
 import android.util.Size
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.graphics.drawable.toBitmap
 import java.io.File
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+enum class Cover { Image, Video, Audio, Pdf, Apk }
+
 /** Small in-memory thumbnail cache that works without extra image libraries. */
 object ThumbnailLoader {
-  private const val MAX_BYTES = 28 * 1024 * 1024
+  private val budget = minOf(28 * 1024 * 1024L, Runtime.getRuntime().maxMemory() / 8).toInt()
 
   private val workers = Dispatchers.IO.limitedParallelism(if (Build.VERSION.SDK_INT < 27) 1 else 2)
 
-  private val cache = object : LruCache<String, ImageBitmap>(MAX_BYTES) {
+  private val cache = object : LruCache<String, ImageBitmap>(budget) {
     override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4
   }
 
@@ -39,24 +44,22 @@ object ThumbnailLoader {
 
   fun clear() = cache.evictAll()
 
-  suspend fun load(entry: FileEntry, sizePx: Int, video: Boolean): ImageBitmap? {
+  suspend fun load(context: Context, entry: FileEntry, sizePx: Int, cover: Cover): ImageBitmap? {
     val key = cacheKey(entry, sizePx)
     return withContext(workers) {
       cache.get(key)?.let { return@withContext it }
       val file = File(entry.path)
-      val edge = sizePx * 2
       val thumb = runCatching {
-        val source = when {
-          !video -> image(file, edge)
-          Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> ThumbnailUtils.createVideoThumbnail(file, Size(edge, edge), null)
-          else -> frame(edge) { setDataSource(file.path) }
+        val source = when (cover) {
+          Cover.Image -> image(file, sizePx)
+          Cover.Video -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ThumbnailUtils.createVideoThumbnail(file, Size(sizePx, sizePx), null)
+          } else frame(sizePx) { setDataSource(file.path) }
+          Cover.Audio -> frame(sizePx, artwork = true) { setDataSource(file.path) }
+          Cover.Pdf -> page(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY), 0, sizePx).first
+          Cover.Apk -> icon(context, file.path, sizePx)
         } ?: return@withContext null
-        val side = minOf(source.width, source.height)
-        val ratio = (sizePx.toFloat() / side).coerceAtMost(1f)
-        val matrix = Matrix().apply { setScale(ratio, ratio) }
-        val left = (source.width - side) / 2
-        val top = (source.height - side) / 2
-        Bitmap.createBitmap(source, left, top, side, side, matrix, true).asImageBitmap()
+        scaleDown(source, sizePx).asImageBitmap()
       }.getOrNull()
       if (thumb != null) cache.put(key, thumb)
       thumb
@@ -69,14 +72,15 @@ object ThumbnailLoader {
     sizePx: Int,
     key: String = cacheKey(uri, sizePx),
     providerOnly: Boolean = false,
+    cover: Cover? = null,
   ): ImageBitmap? {
     cache.get(key)?.let { return it }
-    val bitmap = withContext(workers) { decode(context.applicationContext, uri, sizePx, providerOnly) }
+    val bitmap = withContext(workers) { decode(context.applicationContext, uri, sizePx, providerOnly, cover) }
     if (bitmap != null) cache.put(key, bitmap)
     return bitmap
   }
 
-  private fun decode(context: Context, uri: String, sizePx: Int, providerOnly: Boolean): ImageBitmap? {
+  private fun decode(context: Context, uri: String, sizePx: Int, providerOnly: Boolean, cover: Cover?): ImageBitmap? {
     val parsed = try {
       Uri.parse(uri)
     } catch (_: Exception) {
@@ -90,7 +94,13 @@ object ThumbnailLoader {
         // providers may decline to supply a thumbnail
       }
     }
-    if (providerOnly) return null
+    if (providerOnly || cover == Cover.Apk) return null
+    if (cover == Cover.Pdf) return runCatching {
+      context.contentResolver.openFileDescriptor(parsed, "r")?.let { page(it, 0, sizePx).first.asImageBitmap() }
+    }.getOrNull()
+    if (cover == Cover.Audio) return runCatching {
+      frame(sizePx, artwork = true) { setDataSource(context, parsed) }?.asImageBitmap()
+    }.getOrNull()
     // Image or album art: decode a downsampled bitmap from the stream.
     try {
       val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -111,10 +121,25 @@ object ThumbnailLoader {
     return runCatching { frame(sizePx) { setDataSource(context, parsed) }?.asImageBitmap() }.getOrNull()
   }
 
-  private fun frame(edge: Int, open: MediaMetadataRetriever.() -> Unit): Bitmap? {
+  private fun icon(context: Context, path: String, edge: Int): Bitmap? {
+    val manager = context.packageManager
+    val app = manager.getPackageArchiveInfo(path, 0)?.applicationInfo ?: return null
+    if (app.icon == 0) return null
+    app.sourceDir = path
+    app.publicSourceDir = path
+    return app.loadIcon(manager).toBitmap(edge, edge)
+  }
+
+  private fun frame(edge: Int, artwork: Boolean = false, open: MediaMetadataRetriever.() -> Unit): Bitmap? {
     val retriever = MediaMetadataRetriever()
     try {
       retriever.open()
+      if (artwork) {
+        val data = retriever.embeddedPicture ?: return null
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(data, 0, data.size, bounds)
+        return BitmapFactory.decodeByteArray(data, 0, data.size, sampled(bounds, edge))
+      }
       val mode = MediaMetadataRetriever.OPTION_CLOSEST_SYNC
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
         return retriever.getScaledFrameAtTime(-1L, mode, edge, edge)
@@ -125,6 +150,22 @@ object ThumbnailLoader {
       return retriever.getFrameAtTime(-1L, mode)?.let { scaleDown(it, edge) }
     } finally {
       retriever.release()
+    }
+  }
+
+  internal fun page(descriptor: ParcelFileDescriptor, index: Int, edge: Int): Pair<Bitmap, Int> {
+    descriptor.use {
+      PdfRenderer(descriptor).use { document ->
+        document.openPage(index).use { page ->
+          val ratio = scale(page.width, page.height, edge)
+          val width = (page.width * ratio).roundToInt().coerceAtLeast(1)
+          val height = (page.height * ratio).roundToInt().coerceAtLeast(1)
+          val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+          bitmap.eraseColor(android.graphics.Color.WHITE)
+          page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+          return bitmap to document.pageCount
+        }
+      }
     }
   }
 

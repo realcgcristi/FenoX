@@ -1,7 +1,5 @@
 package com.local.filemanager.ui.viewer
 
-import android.graphics.Bitmap
-import android.graphics.pdf.PdfRenderer
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.compose.foundation.Image
@@ -96,19 +94,9 @@ fun viewable(name: String): Boolean = when (name.substringAfterLast('.', "").low
 
 private fun render(file: File, index: Int, edge: Int): Pair<ImageBitmap, Int> {
   if (!file.extension.equals("pdf", true)) return ThumbnailLoader.image(file, edge).asImageBitmap() to 0
-  ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
-    PdfRenderer(descriptor).use { document ->
-      document.openPage(index).use { page ->
-        val ratio = ThumbnailLoader.scale(page.width, page.height, edge)
-        val width = (page.width * ratio).roundToInt().coerceAtLeast(1)
-        val height = (page.height * ratio).roundToInt().coerceAtLeast(1)
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        bitmap.eraseColor(android.graphics.Color.WHITE)
-        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-        return bitmap.asImageBitmap() to document.pageCount
-      }
-    }
-  }
+  val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+  val (bitmap, count) = ThumbnailLoader.page(descriptor, index, edge)
+  return bitmap.asImageBitmap() to count
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -1,11 +1,16 @@
 package com.local.filemanager.ui.icons
 
 import android.net.Uri
+import android.system.Os
+import android.system.OsConstants
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -13,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,25 +39,99 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.data.Cover
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.ThumbnailLoader
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+
+internal fun cover(name: String, kind: FileKind = fileKindFor(name)): Cover? = when {
+  kind == FileKind.Image -> Cover.Image
+  kind == FileKind.Video -> Cover.Video
+  kind == FileKind.Audio -> Cover.Audio
+  name.endsWith(".pdf", true) -> Cover.Pdf
+  name.endsWith(".apk", true) -> Cover.Apk
+  else -> null
+}
+
+private val folders = Dispatchers.IO.limitedParallelism(2)
+
+data class FolderPreview(val count: Int?, val files: List<FileEntry> = emptyList())
+
+@Composable
+fun rememberFolder(entry: FileEntry, hidden: Boolean, revision: Int): FolderPreview {
+  var folder by remember(entry, hidden, revision) { mutableStateOf(FolderPreview(entry.itemCount)) }
+  if (!LocalInspectionMode.current) LaunchedEffect(entry, hidden, revision) {
+    folder = withContext(folders) {
+      val names = runCatching {
+        if (OsConstants.S_ISDIR(Os.lstat(entry.path).st_mode)) File(entry.path).list() else null
+      }.getOrNull() ?: return@withContext FolderPreview(null)
+      val files = mutableListOf<FileEntry>()
+      var count = 0
+      for (name in names) {
+        ensureActive()
+        if (!hidden && name.startsWith('.')) continue
+        count++
+        if (files.size == 3 || cover(name) == null) continue
+        val path = File(entry.path, name).path
+        val stat = runCatching { Os.lstat(path) }.getOrNull() ?: continue
+        if (OsConstants.S_ISREG(stat.st_mode) && stat.st_size > 0) {
+          files += FileEntry(name, path, false, stat.st_size, stat.st_mtime * 1000L)
+        }
+      }
+      FolderPreview(count, files)
+    }
+  }
+  return folder
+}
+
+@Composable
+fun FolderThumbnail(folder: FolderPreview?, modifier: Modifier, badge: FolderBadge) {
+  val context = LocalContext.current
+  val files = folder?.files.orEmpty()
+  var size by remember { mutableIntStateOf(0) }
+  var bitmap by remember(files, size) { mutableStateOf<ImageBitmap?>(null) }
+  LaunchedEffect(files, size) {
+    if (size > 0) {
+      bitmap = files.firstNotNullOfOrNull { file ->
+        cover(file.name)?.let { ThumbnailLoader.load(context, file, size, it) }
+      }
+    }
+  }
+  Box(modifier.onSizeChanged { size = it.width.coerceAtMost(256) }, contentAlignment = Alignment.Center) {
+    val image = bitmap
+    FolderRowIcon(Modifier.fillMaxSize(), if (image == null) badge else FolderBadge.None)
+    if (image != null) {
+      val shape = RoundedCornerShape(14)
+      Image(
+        image, null,
+        Modifier.offset(y = 2.dp).fillMaxWidth(0.66f).aspectRatio(1.48f)
+          .border(1.dp, MaterialTheme.colorScheme.onPrimary, shape).clip(shape),
+        contentScale = ContentScale.Crop,
+      )
+    }
+  }
+}
 
 @Composable
 fun Thumbnail(entry: FileEntry, modifier: Modifier) {
   val kind = remember(entry.name) { fileKindFor(entry.name) }
-  val video = kind == FileKind.Video
-  if ((!video && kind != FileKind.Image) || entry.sizeBytes == 0L || LocalInspectionMode.current) {
+  val cover = cover(entry.name, kind)
+  if (cover == null || entry.sizeBytes == 0L || LocalInspectionMode.current) {
     Box(modifier, contentAlignment = Alignment.Center) {
       FileRowIcon(Modifier.size(56.dp), kind)
     }
     return
   }
 
+  val context = LocalContext.current
   var size by remember { mutableIntStateOf(0) }
   val key = ThumbnailLoader.cacheKey(entry, size)
   var bitmap by remember(key) { mutableStateOf(ThumbnailLoader.cached(key)) }
   LaunchedEffect(key) {
-    if (size > 0 && bitmap == null) bitmap = ThumbnailLoader.load(entry, size, video)
+    if (size > 0 && bitmap == null) bitmap = ThumbnailLoader.load(context, entry, size, cover)
   }
   Preview(kind, bitmap, modifier.size(40.dp).onSizeChanged { size = maxOf(it.width, it.height).coerceAtMost(512) })
 }
@@ -62,10 +142,12 @@ fun Thumbnail(uri: Uri, name: String, mime: String?, modified: Long, bytes: Long
     when (mime?.substringBefore('/')) {
       "image" -> FileKind.Image
       "video" -> FileKind.Video
+      "audio" -> FileKind.Audio
       else -> fileKindFor(name)
     }
   }
-  if ((kind != FileKind.Image && kind != FileKind.Video) || LocalInspectionMode.current) {
+  val cover = if (mime == "application/pdf") Cover.Pdf else cover(name, kind)
+  if ((!providerOnly && cover == null) || LocalInspectionMode.current) {
     FileRowIcon(kind = kind)
     return
   }
@@ -74,7 +156,7 @@ fun Thumbnail(uri: Uri, name: String, mime: String?, modified: Long, bytes: Long
   val key = ThumbnailLoader.cacheKey("$uri#$modified:$bytes", size)
   var bitmap by remember(key) { mutableStateOf(ThumbnailLoader.cached(key)) }
   LaunchedEffect(key) {
-    if (bitmap == null) bitmap = ThumbnailLoader.load(context, uri.toString(), size, key, providerOnly)
+    if (bitmap == null) bitmap = ThumbnailLoader.load(context, uri.toString(), size, key, providerOnly, cover)
   }
   Preview(kind, bitmap, Modifier.size(40.dp))
 }
@@ -92,7 +174,7 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
         bitmap = preview,
         contentDescription = null,
         modifier = Modifier.fillMaxSize().then(frame).clip(shape),
-        contentScale = ContentScale.Crop,
+        contentScale = if (kind == FileKind.Document || kind == FileKind.Apk) ContentScale.Fit else ContentScale.Crop,
       )
       if (kind == FileKind.Video) {
         Icon(
