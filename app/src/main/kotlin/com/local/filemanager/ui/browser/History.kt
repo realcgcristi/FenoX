@@ -37,7 +37,24 @@ internal class Trail {
   val forward = mutableStateListOf<String>()
   val visits = mutableStateListOf<String>()
 
+  private var hidden = false
+
+  private fun visible(path: String) = hidden || !path.contains("/.")
+
+  fun hidden(show: Boolean) {
+    hidden = show
+    if (!show) {
+      forward.removeAll { !visible(it) }
+      visits.removeAll { !visible(it) }
+    }
+  }
+
+  fun leave(path: String) {
+    if (visible(path)) forward.add(path)
+  }
+
   fun visit(path: String) {
+    if (!visible(path)) return
     visits.remove(path)
     visits.add(0, path)
     if (visits.size > 24) visits.removeAt(visits.lastIndex)
@@ -96,7 +113,14 @@ internal fun History(
       IconButton(onClick = { close(); next?.invoke() }, enabled = next != null, modifier = Modifier.crystal()) {
         Icon(Icons.AutoMirrored.Rounded.ArrowForward, stringResource(R.string.folder_next))
       }
-      TextButton(onClick = { trail.visits.clear(); close() }, enabled = trail.visits.any { it != path }) {
+      TextButton(
+        onClick = {
+          trail.visits.clear()
+          trail.forward.clear()
+          close()
+        },
+        enabled = trail.forward.isNotEmpty() || trail.visits.any { it != path },
+      ) {
         Text(stringResource(R.string.clear_history))
       }
     }

@@ -80,7 +80,9 @@ fun MainNavigation(settingsStore: SettingsStore) {
   val currentKey = backStack.lastOrNull()
   val root = Environment.getExternalStorageDirectory().absolutePath
   val trail = remember { Trail() }
-  LaunchedEffect(currentKey) {
+  val hidden by settingsStore.hidden.collectAsStateWithLifecycle()
+  LaunchedEffect(currentKey, hidden) {
+    trail.hidden(hidden)
     if (currentKey is Browser) trail.visit(currentKey.path ?: root)
     if (currentKey == Home) trail.forward.clear()
   }
@@ -94,7 +96,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
   fun goBack() {
     val leaving = backStack.lastOrNull()
     if (leaving is Browser && backStack.getOrNull(backStack.lastIndex - 1) is Browser) {
-      trail.forward.add(leaving.path ?: root)
+      trail.leave(leaving.path ?: root)
     }
     if (backStack.size > 1) backStack.removeLastOrNull() else activity?.finish()
   }
@@ -168,7 +170,6 @@ fun MainNavigation(settingsStore: SettingsStore) {
                   BrowserViewModel(FileRepository(appContext), key.path, settingsStore)
                 }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
-              val hidden by settingsStore.hidden.collectAsStateWithLifecycle()
               BrowserScreen(
                 hidden = hidden,
                 onEdit = { backStack.add(TextFile(it)) },
