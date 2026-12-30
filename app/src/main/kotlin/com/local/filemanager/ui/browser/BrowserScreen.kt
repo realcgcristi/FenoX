@@ -1138,6 +1138,21 @@ internal fun BrowserContent(
         )
       } else if (clipboard.isActive) {
         Clipboard(clipboard, state.path, backdrop, writable, onClearClipboard, onPasteHere)
+      } else if (!searchActive && state.hasAccess) {
+        val recent = LocalOpened.current
+        Toolbar(store, backdrop, writable) { tool ->
+          when (tool) {
+            Tool.Tabs -> tabs?.visible = true
+            Tool.Folder -> onCreate(true)
+            Tool.File -> onCreate(false)
+            Tool.Panes -> onDual()
+            Tool.Search -> searchActive = true
+            Tool.Refresh -> onRefresh()
+            Tool.Recent -> recent()
+            Tool.History -> history = true
+            Tool.Settings -> onOpenSettings()
+          }
+        }
       }
     },
   ) { innerPadding ->

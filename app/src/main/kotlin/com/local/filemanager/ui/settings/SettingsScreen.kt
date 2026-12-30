@@ -27,6 +27,9 @@ import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.BlurOff
 import androidx.compose.material.icons.rounded.Category
+import androidx.compose.material.icons.rounded.Tune
+import com.local.filemanager.ui.browser.CustomizeToolbar
+import com.local.filemanager.ui.browser.LocalPanel
 import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.Brightness1
 import androidx.compose.material.icons.rounded.DarkMode
@@ -137,7 +140,8 @@ internal fun SettingsContent(
   val context = LocalContext.current
   val prefs = remember(context) { SettingsStore.get(context) }
   val compact by prefs.compact.collectAsStateWithLifecycle()
-  val rows = if (glass) 4 else 3
+  val panel = LocalPanel.current
+  val rows = if (glass) 5 else 4
 
   SettingsPage(R.string.settings, onBack, modifier) {
     Heading(R.string.settings_appearance)
@@ -186,7 +190,7 @@ internal fun SettingsContent(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = compact,
         onCheckedChange = prefs::compact,
-        shapes = ListItemDefaults.segmentedShapes(rows - 3, rows),
+        shapes = ListItemDefaults.segmentedShapes(rows - 4, rows),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.DensitySmall, null) },
         supportingContent = { Text(stringResource(R.string.compact_description)) },
@@ -196,7 +200,7 @@ internal fun SettingsContent(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = fade,
         onCheckedChange = { onSelectTransition(if (it) TransitionMode.Fade else TransitionMode.Instant) },
-        shapes = ListItemDefaults.segmentedShapes(rows - 2, rows),
+        shapes = ListItemDefaults.segmentedShapes(rows - 3, rows),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Animation, null) },
         supportingContent = {
@@ -207,12 +211,20 @@ internal fun SettingsContent(
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = onOpenLanguages,
-        shapes = ListItemDefaults.segmentedShapes(rows - 1, rows),
+        shapes = ListItemDefaults.segmentedShapes(rows - 2, rows),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Translate, null) },
         supportingContent = { Text(appLanguage.label()) },
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.settings_language)) }
+      SegmentedListItem(
+        modifier = Modifier.crystal(rowShape),
+        onClick = { panel { close -> CustomizeToolbar(prefs, close) } },
+        shapes = ListItemDefaults.segmentedShapes(rows - 1, rows),
+        colors = colors,
+        leadingContent = { Icon(Icons.Rounded.Tune, null) },
+        trailingContent = { ChevronRightGlyph() },
+      ) { Text(stringResource(R.string.toolbar)) }
     }
 
     Heading(R.string.settings_about)

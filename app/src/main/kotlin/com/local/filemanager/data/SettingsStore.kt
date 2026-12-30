@@ -165,6 +165,14 @@ class SettingsStore private constructor(context: Context) {
     _home.value = layout
   }
 
+  private val _toolbar = MutableStateFlow(if (prefs.contains("toolbar")) readList("toolbar") else null)
+  val toolbar = _toolbar.asStateFlow()
+
+  fun toolbar(tools: List<String>?) {
+    prefs.edit().putString("toolbar", tools?.let { JSONArray(it).toString() }).apply()
+    _toolbar.value = tools
+  }
+
   var tabs: String
     get() = prefs.getString("tabs", null) ?: "[]"
     set(value) { prefs.edit().putString("tabs", value).apply() }
