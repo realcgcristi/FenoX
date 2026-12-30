@@ -5,8 +5,10 @@ import android.widget.Toast
 import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -23,6 +25,7 @@ import androidx.compose.material.icons.rounded.FindReplace
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Preview
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
@@ -35,6 +38,7 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -63,6 +67,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
@@ -134,7 +139,8 @@ private val languages = buildMap<String, SyntaxLanguage> {
   register(SyntaxLanguage.DEFAULT, "html htm xml svg css scss sql yaml yml toml ini conf properties")
 }
 
-private val plain = "txt text log md markdown csv tsv srt vtt rst env cfg gitignore".split(' ')
+private val markdown = setOf("md", "markdown", "mdown", "mkd")
+private val plain = "txt text log csv tsv srt vtt rst env cfg gitignore".split(' ') + markdown
 
 fun code(name: String): Boolean = name.substringAfterLast('.').lowercase() in languages
 
@@ -341,6 +347,8 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
   var colorful by remember { mutableStateOf(prefs.syntaxColors) }
   var language by rememberSaveable(path) { mutableStateOf(languages[file.extension.lowercase()]) }
   var wrap by rememberSaveable(path) { mutableStateOf(language == null) }
+  var preview by rememberSaveable(path) { mutableStateOf(false) }
+  val canPreview = file.extension.lowercase() in markdown
   var options by remember { mutableStateOf(false) }
   var picking by remember { mutableStateOf(false) }
   var jumping by remember { mutableStateOf(false) }
@@ -352,6 +360,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
     when {
       session.busy -> return
       searching -> searching = false
+      preview -> preview = false
       dirty -> leaving = true
       else -> onBack()
     }
@@ -364,7 +373,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
     }
   }
 
-  BackHandler(enabled = session.busy || searching || dirty) { back() }
+  BackHandler(enabled = session.busy || searching || preview || dirty) { back() }
   LaunchedEffect(session.saved) {
     val saved = session.saved ?: return@LaunchedEffect
     session.saved = null
@@ -388,6 +397,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
       when (event.key) {
         Key.S -> if (dirty) session.save()
         Key.F -> searching = !searching
+        Key.P -> if (event.isShiftPressed && canPreview) preview = !preview else return@onPreviewKeyEvent false
         Key.G -> {
           searching = false
           jumping = true
@@ -414,6 +424,16 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
         },
         actions = {
           if (document != null) {
+            if (canPreview) {
+              IconToggleButton(
+                checked = preview,
+                onCheckedChange = { preview = it },
+                modifier = Modifier.crystal(selected = preview),
+                enabled = !session.busy,
+              ) {
+                Icon(Icons.Rounded.Preview, stringResource(R.string.markdown_preview))
+              }
+            }
             IconButton(modifier = Modifier.crystal(), onClick = { searching = !searching }, enabled = !session.busy) {
               if (searching) Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
               else Icon(Icons.Rounded.Search, stringResource(R.string.search))
@@ -544,7 +564,16 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
               }
             }
           }
-          Source(input, language, match, session.busy, colorful, wrap) { field = it }
+          BoxWithConstraints(Modifier.fillMaxSize()) {
+            val wide = maxWidth >= 540.dp
+            val split = Modifier.fillMaxWidth(if (wide) 0.5f else 1f).fillMaxHeight(if (wide) 1f else 0.5f)
+            Box(if (preview) split else Modifier.fillMaxSize()) {
+              Source(input, language, match, session.busy, colorful, wrap) { field = it }
+            }
+            if (preview) key(input.page) {
+              Markdown(input, split.align(Alignment.BottomEnd))
+            }
+          }
         }
         session.failure == 0 -> CircularProgressIndicator()
         else -> Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {

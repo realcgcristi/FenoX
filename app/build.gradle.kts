@@ -48,6 +48,9 @@ kotlin {
 }
 
 dependencies {
+  implementation("io.noties.markwon:core:4.6.2")
+  implementation("io.noties.markwon:ext-tables:4.6.2")
+  implementation("io.noties.markwon:ext-strikethrough:4.6.2")
   implementation("com.hierynomus:smbj:0.15.0")
   implementation("com.github.mwiede:jsch:2.28.10")
   implementation("org.bouncycastle:bcprov-jdk18on:1.87")
