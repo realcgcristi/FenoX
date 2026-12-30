@@ -66,13 +66,6 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathMeasure
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -109,7 +102,7 @@ import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.DotMeter
-import com.local.filemanager.ui.theme.Signal
+import com.local.filemanager.ui.theme.gauge
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 
@@ -242,9 +235,10 @@ internal fun AnalysisContent(
     val overlap = if (backdrop == null) 0.dp else padding.calculateTopPadding()
     Box(Modifier.fillMaxSize().underlay(padding, backdrop), contentAlignment = Alignment.TopCenter) {
       val stats = state.stats
+      val scale = if (LocalDots.current) Modifier.gauge(stats?.storage, dial = false) else Modifier
       when {
         !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.align(Alignment.Center).padding(24.dp))
-        stats != null -> AnalysisBody(stats, overlap, ready, onClearCache, onSelect, suggestions)
+        stats != null -> AnalysisBody(stats, overlap, ready, onClearCache, onSelect, suggestions, scale)
         state.loading -> Scanning(state, Modifier.align(Alignment.Center))
         else -> Text(stringResource(R.string.analysis_failed), Modifier.align(Alignment.Center).padding(24.dp))
       }
@@ -275,6 +269,7 @@ private fun AnalysisBody(
   onClearCache: (CacheEntry) -> Unit,
   onSelect: (StoragePage) -> Unit,
   suggestions: List<Suggestion>?,
+  scale: Modifier,
 ) {
   var moreCache by rememberSaveable { mutableStateOf(false) }
   val storage = stats.storage
@@ -292,7 +287,7 @@ private fun AnalysisBody(
   ) {
     item {
       if (dots && storage.totalBytes > 0) {
-        Gauge(storage)
+        Gauge(storage, scale)
         return@item
       }
       val summary = if (LocalGlass.current) Modifier.crystal(RoundedCornerShape(24.dp)).padding(18.dp) else Modifier
@@ -424,10 +419,9 @@ private fun AnalysisBody(
 }
 
 @Composable
-private fun Gauge(storage: StorageInfo) {
+private fun Gauge(storage: StorageInfo, scale: Modifier) {
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
-  val fraction = (storage.usedBytes.toFloat() / storage.totalBytes).coerceIn(0f, 1f)
   Surface(shape = RoundedCornerShape(18.dp), color = colors.surfaceContainer, contentColor = colors.onSurface) {
     Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
       FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -437,40 +431,7 @@ private fun Gauge(storage: StorageInfo) {
       }
       Spacer(Modifier.height(16.dp))
       Column(
-        Modifier.widthIn(max = 420.dp).fillMaxWidth().drawWithCache {
-          val stroke = Stroke(width = 9.dp.toPx(), cap = StrokeCap.Round)
-          val inset = stroke.width / 2
-          val side = minOf(size.minDimension, 124.dp.toPx()) - inset
-          val right = size.width - inset
-          val bottom = size.height - inset
-          val track = Path().apply {
-            moveTo(size.width / 2, inset)
-            arcTo(Rect(size.width - side, inset, right, side), -90f, 90f, false)
-            arcTo(Rect(size.width - side, size.height - side, right, bottom), 0f, 90f, false)
-            arcTo(Rect(inset, size.height - side, side, bottom), 90f, 90f, false)
-            arcTo(Rect(inset, inset, side, side), 180f, 90f, false)
-            close()
-          }
-          val measure = PathMeasure().apply { setPath(track, true) }
-          val used = Path()
-          measure.getSegment(0f, measure.length * fraction, used, true)
-          val ticks = Path()
-          for (i in 0 until 100) {
-            val distance = measure.length * i / 100
-            val point = measure.getPosition(distance)
-            val tangent = measure.getTangent(distance)
-            val normal = Offset(-tangent.y, tangent.x)
-            val start = point + normal * 9.dp.toPx()
-            val end = start + normal * (if (i % 10 == 0) 9.dp else 4.dp).toPx()
-            ticks.moveTo(start.x, start.y)
-            ticks.lineTo(end.x, end.y)
-          }
-          onDrawBehind {
-            drawPath(track, colors.outlineVariant, style = stroke)
-            drawPath(used, Signal, style = stroke)
-            drawPath(ticks, colors.onSurfaceVariant, style = Stroke(1.dp.toPx()))
-          }
-        }.padding(horizontal = 28.dp, vertical = 32.dp),
+        Modifier.widthIn(max = 420.dp).fillMaxWidth().then(scale).padding(horizontal = 28.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
       ) {

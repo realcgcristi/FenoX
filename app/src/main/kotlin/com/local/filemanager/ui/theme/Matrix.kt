@@ -1,16 +1,26 @@
 package com.local.filemanager.ui.theme
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathMeasure
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
@@ -22,6 +32,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.data.StorageInfo
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -95,6 +107,67 @@ internal fun DotMeter(fraction: Float, modifier: Modifier, active: Boolean = tru
         else -> ink.copy(alpha = .24f)
       }
       drawCircle(color, min(size.height, step) * .355f, Offset(if (rtl) size.width - x else x, size.height / 2))
+    }
+  }
+}
+
+@Composable
+internal fun Modifier.gauge(storage: StorageInfo?, dial: Boolean): Modifier {
+  val colors = MaterialTheme.colorScheme
+  val fraction = storage?.takeIf { it.totalBytes > 0 }?.let { (it.usedBytes.toFloat() / it.totalBytes).coerceIn(0f, 1f) }
+  val target = fraction ?: 0f
+  val reading = if (LocalMotion.current) animateFloatAsState(target, tween(340)) else rememberUpdatedState(target)
+  return drawWithCache {
+    val stroke = Stroke(width = 9.dp.toPx(), cap = StrokeCap.Round)
+    val inset = if (dial) 10.dp.toPx() else stroke.width / 2
+    val side = (if (dial) size.minDimension else min(size.minDimension, 124.dp.toPx())) - inset
+    val right = size.width - inset
+    val bottom = size.height - inset
+    val track = Path().apply {
+      moveTo(size.width / 2, inset)
+      arcTo(Rect(size.width - side, inset, right, side), -90f, 90f, false)
+      arcTo(Rect(size.width - side, size.height - side, right, bottom), 0f, 90f, false)
+      arcTo(Rect(inset, size.height - side, side, bottom), 90f, 90f, false)
+      arcTo(Rect(inset, inset, side, side), 180f, 90f, false)
+      close()
+    }
+    val measure = PathMeasure().apply { setPath(track, true) }
+    val used = Path()
+    val gap = if (dial) 0f else stroke.width
+    val length = if (dial) (side - inset) * .068f else 9.dp.toPx()
+    fun normal(at: Float): Offset {
+      val tangent = measure.getTangent(at)
+      return Offset(-tangent.y, tangent.x)
+    }
+    val divisions = 100
+    val ticks = List(divisions) { i ->
+      val at = measure.length * i / divisions
+      val direction = normal(at)
+      val start = measure.getPosition(at) + direction * gap
+      val tick = if (i % 10 == 0) length else length * .5f
+      start to (start + direction * tick)
+    }
+    val ink = colors.onSurface
+    val major = ink.copy(alpha = .48f)
+    val minor = ink.copy(alpha = .24f)
+    onDrawBehind {
+      val value = reading.value
+      val distance = measure.length * value
+      if (!dial) {
+        drawPath(track, colors.outlineVariant, style = stroke)
+        used.reset()
+        if (measure.getSegment(0f, distance, used, true)) drawPath(used, Signal, style = stroke)
+      }
+      ticks.forEachIndexed { i, (start, end) ->
+        val color = if (i < value * divisions) ink else if (i % 10 == 0) major else minor
+        drawLine(color, start, end, (if (i % 10 == 0) 1.7.dp else 1.dp).toPx(), StrokeCap.Round)
+      }
+      if (fraction != null) {
+        val point = measure.getPosition(distance)
+        val end = point + normal(distance) * (gap + length * 1.12f)
+        drawLine(Signal, point, end, 2.dp.toPx(), StrokeCap.Round)
+        drawCircle(Signal, 3.5.dp.toPx(), end)
+      }
     }
   }
 }

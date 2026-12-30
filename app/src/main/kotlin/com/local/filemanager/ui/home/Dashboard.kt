@@ -1,6 +1,5 @@
 package com.local.filemanager.ui.home
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -16,10 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -34,36 +30,18 @@ import com.local.filemanager.ui.icons.Doticon
 import com.local.filemanager.ui.icons.Glyph
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.Matrix
-import com.local.filemanager.ui.theme.Signal
+import com.local.filemanager.ui.theme.gauge
 
 @Composable
 private fun Dial(storage: StorageInfo, link: HomeLink, modifier: Modifier) {
   val colors = MaterialTheme.colorScheme
-  val ink = colors.onSurface
   val percent = storage.usedPercent.coerceIn(0, 100)
   val ready = storage.totalBytes > 0
-  val marker = if (ready) storage.usedBytes.toFloat() / storage.totalBytes * 360f else 0f
   Box(
     modifier.aspectRatio(1f).clip(CircleShape).background(colors.surfaceContainer)
-      .clickable(onClick = link.open),
+      .clickable(onClick = link.open).gauge(storage, dial = true),
     contentAlignment = Alignment.Center,
   ) {
-    Canvas(Modifier.fillMaxSize().padding(10.dp)) {
-      val radius = size.minDimension / 2
-      for (i in 0 until 60) {
-        val major = i % 5 == 0
-        val length = radius * if (major) .135f else .074f
-        val color = if (i * 6 < marker) ink else ink.copy(alpha = if (major) .48f else .23f)
-        rotate(i * 6f) {
-          drawLine(color, Offset(center.x, 0f), Offset(center.x, length), if (major) 1.8.dp.toPx() else 1.dp.toPx(), StrokeCap.Round)
-        }
-      }
-      if (ready) rotate(marker) {
-        val end = Offset(center.x, radius * .15f)
-        drawLine(Signal, Offset(center.x, 0f), end, 2.dp.toPx(), StrokeCap.Round)
-        drawCircle(Signal, 3.5.dp.toPx(), end)
-      }
-    }
     Column(
       Modifier.fillMaxWidth(.7f),
       horizontalAlignment = Alignment.CenterHorizontally,
