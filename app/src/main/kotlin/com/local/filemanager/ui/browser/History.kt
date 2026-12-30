@@ -1,6 +1,13 @@
 package com.local.filemanager.ui.browser
 
 import android.os.Environment
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Column
@@ -65,10 +72,14 @@ internal class Trail {
 internal fun Modifier.swipe(previous: (() -> Unit)?, next: (() -> Unit)?): Modifier {
   val back by rememberUpdatedState(previous)
   val forward by rememberUpdatedState(next)
-  return pointerInput(Unit) {
+  var drag by remember { mutableFloatStateOf(0f) }
+  val offset by animateFloatAsState(drag, if (drag == 0f) spring(0.86f, 710f) else snap())
+  return graphicsLayer { translationX = offset }.pointerInput(Unit) {
     awaitEachGesture {
       val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
       if (back == null && forward == null) return@awaitEachGesture
+      val edge = 24.dp.toPx()
+      if (down.position.x < edge || down.position.x > size.width - edge) return@awaitEachGesture
       val threshold = minOf(size.width * 0.28f, 124.dp.toPx())
       var horizontal = false
       while (true) {
@@ -80,8 +91,11 @@ internal fun Modifier.swipe(previous: (() -> Unit)?, next: (() -> Unit)?): Modif
             if (!move.pressed) break
             continue
           }
+          if (move.uptimeMillis - down.uptimeMillis >= viewConfiguration.longPressTimeoutMillis) break
+          if ((delta.x > 0 && back == null) || (delta.x < 0 && forward == null)) break
           horizontal = true
         }
+        drag = (delta.x / threshold).coerceIn(-1f, 1f) * 28.dp.toPx()
         move.consume()
         if (!move.pressed) {
           if (abs(delta.x) >= threshold && abs(delta.x) > abs(delta.y) * 2) {
@@ -90,6 +104,7 @@ internal fun Modifier.swipe(previous: (() -> Unit)?, next: (() -> Unit)?): Modif
           break
         }
       }
+      drag = 0f
     }
   }
 }
