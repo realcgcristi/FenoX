@@ -55,7 +55,9 @@ private fun MediaItem.snapshot(kind: MediaKind): StorageItem? {
   }
   val stat = runCatching { Os.lstat(path) }.getOrNull() ?: return null
   val item = StorageItem(file.parent ?: return null, name, category, stat)
-  return item.takeIf { it.bytes == sizeBytes && it.modified == dateModified && it.matches() }
+  // mediastore can index the rename time when a file returns from trash
+  val indexed = dateModified == item.modified || dateModified == stat.st_ctime * 1000L
+  return item.takeIf { indexed && it.bytes == sizeBytes && it.matches() }
 }
 
 @Composable
