@@ -52,6 +52,8 @@ data class FileEntry(
   val sizeBytes: Long,
   val lastModified: Long,
   val itemCount: Int? = null,
+  val received: Long? = null,
+  val source: String? = null,
 )
 
 data class SearchResult(
@@ -354,6 +356,43 @@ class FileRepository(internal val context: Context) {
     val last = snapshot ?: return null
     if (last.version != start || last.hidden != show || SystemClock.elapsedRealtime() - last.scanned >= 15_000L) return null
     return last.result.get()
+  }
+
+  internal suspend fun arrivals(dir: String, files: List<FileEntry>): List<FileEntry> {
+    val job = currentCoroutineContext()
+    val owners = mutableMapOf<String, String>()
+    val dates = mutableMapOf<String, Pair<Long, String?>>()
+    val projection = mutableListOf(FileColumns.DATA, FileColumns.DATE_ADDED)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) projection.add(MediaStore.MediaColumns.OWNER_PACKAGE_NAME)
+    val uri = MediaStore.Files.getContentUri("external")
+    try {
+      context.contentResolver.query(
+        uri, projection.toTypedArray(), "${FileColumns.DATA} LIKE ? AND ${FileColumns.DATA} NOT LIKE ?",
+        arrayOf("$dir/%", "$dir/%/%"), null,
+      )?.use { cursor ->
+        while (cursor.moveToNext()) {
+          job.ensureActive()
+          val path = cursor.getString(0) ?: continue
+          val added = cursor.getLong(1)
+          if (added <= 0L) continue
+          val owner = if (cursor.columnCount > 2) cursor.getString(2)?.takeIf { it.isNotBlank() } else null
+          val label = owner?.let { name ->
+            owners.getOrPut(name) {
+              val pm = context.packageManager
+              runCatching { pm.getApplicationLabel(pm.getApplicationInfo(name, 0)).toString() }.getOrDefault(name)
+            }
+          }
+          dates[path] = added * 1000L to label
+        }
+      }
+    } catch (_: RuntimeException) {
+      job.ensureActive()
+    }
+    return files.map { entry ->
+      val found = dates[entry.path]
+      if (found == null || entry.isDirectory) entry else entry.copy(received = found.first, source = found.second)
+    }.sortedWith(compareBy<FileEntry> { it.isDirectory }
+      .thenByDescending { it.received }.thenByDescending { it.lastModified }.thenBy { it.name })
   }
 
   internal suspend fun indexed(text: String): AnalysisStats? {

@@ -84,7 +84,7 @@ internal fun FastScroll(
     val index = if (position == 1f) entries.lastIndex + headers else (position * extent).roundToInt()
     val item = entries[(index - headers).coerceIn(entries.indices)]
     val next = when (sort) {
-      SortOption.DateNewest, SortOption.DateOldest -> dates.format(Date(item.lastModified))
+      SortOption.DateNewest, SortOption.DateOldest -> dates.format(Date(item.received ?: item.lastModified))
       SortOption.SizeLargest, SortOption.SizeSmallest -> if (item.isDirectory) folder else formatSize(item.sizeBytes)
       else -> {
         val first = item.name.trimStart('.', ' ').firstOrNull()

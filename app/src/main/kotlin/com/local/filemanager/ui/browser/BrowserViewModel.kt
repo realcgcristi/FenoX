@@ -146,6 +146,9 @@ data class BrowserUiState(
   val error: FolderError? = null,
   val query: String = "",
   val recursive: Boolean = false,
+  val added: Boolean = false,
+  val source: String? = null,
+  val sources: List<String> = emptyList(),
   val filters: Filters = Filters(),
   val searching: Boolean = false,
   val truncated: Boolean = false,
@@ -259,7 +262,16 @@ class BrowserViewModel(
     setSort(defaultSort)
   }
 
+  fun arrivals(added: Boolean, source: String?) {
+    val state = _uiState.value
+    if (state.busy || state.searching) return
+    _uiState.update { it.copy(added = added, source = source, selectedPaths = emptySet()) }
+    if (added != state.added) reload(showLoading = true)
+    else browse(state.query, state.recursive)
+  }
+
   fun setSort(sort: SortOption) {
+    if (_uiState.value.added) arrivals(false, null)
     if (sort == _uiState.value.sort) return
     settings.layout(currentPath, _uiState.value.grid, sort.takeUnless { it == defaultSort }?.name)
     val previous = rawEntries
@@ -688,6 +700,7 @@ class BrowserViewModel(
     val access = if (refresh) repository.hasStorageAccess() else _uiState.value.hasAccess
     val deep = access && recursive && (query.isNotBlank() || filters.active)
     val now = System.currentTimeMillis()
+    val added = _uiState.value.added && !deep
     val cache = rawEntries.takeIf { access && !deep }
     val reset = clear || !access
     _uiState.update { state ->
@@ -729,13 +742,16 @@ class BrowserViewModel(
           } else {
             SearchResult(repository.listDirectory(currentPath, showHidden))
           }
-          result.copy(entries = sorted(result.entries, order)) to repository.storageInfo()
+          val loaded = if (added) repository.arrivals(currentPath, result.entries) else sorted(result.entries, order)
+          result.copy(entries = loaded) to repository.storageInfo()
         }
         val current = _uiState.value.sort
-        val rows = if (current == order) result.entries else sorted(result.entries, current)
+        val rows = if (added || current == order) result.entries else sorted(result.entries, current)
+        val sources = if (added) rows.mapNotNull { it.source }.distinct().sorted() else emptyList()
         if (!deep) rawEntries = rows
         _uiState.update { state ->
-          val entries = if (deep) rows else filter(rows, query, filters, now)
+          val source = state.source?.takeIf { deep || it in sources }
+          val entries = if (deep) rows else filter(rows, query, filters, now, source)
           val selected = entries.mapNotNullTo(mutableSetOf()) { it.path.takeIf(state.selectedPaths::contains) }
           val unchanged = selected == state.selectedPaths
           state.copy(
@@ -745,6 +761,8 @@ class BrowserViewModel(
             skipped = result.skipped,
             revision = state.revision + 1,
             entries = entries,
+            sources = sources,
+            source = source,
             selectedPaths = selected,
             deleteDialog = state.deleteDialog.takeIf { unchanged },
             renameDialog = state.renameDialog.takeIf { unchanged || state.busy },
@@ -776,10 +794,14 @@ class BrowserViewModel(
     _events.trySend(event)
   }
 
-  private fun filter(entries: List<FileEntry>, query: String, filters: Filters, now: Long): List<FileEntry> {
+  private fun filter(
+    entries: List<FileEntry>, query: String, filters: Filters, now: Long, source: String? = _uiState.value.source,
+  ): List<FileEntry> {
     val needle = query.trim()
-    if (needle.isEmpty() && !filters.active) return entries
-    return entries.filter { it.name.contains(needle, ignoreCase = true) && filters.matches(it, now) }
+    if (needle.isEmpty() && !filters.active && source == null) return entries
+    return entries.filter {
+      (source == null || it.source == source) && it.name.contains(needle, ignoreCase = true) && filters.matches(it, now)
+    }
   }
 
   private fun sorted(entries: List<FileEntry>, sort: SortOption): List<FileEntry> {

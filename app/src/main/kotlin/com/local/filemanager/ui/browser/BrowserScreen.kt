@@ -69,7 +69,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -433,6 +433,7 @@ internal fun BrowserScreen(
       onQueryChange = { viewModel.setQuery(it) },
       onRecursive = viewModel::recursive,
       onFilters = viewModel::filter,
+      onArrivals = viewModel::arrivals,
       onClearSearch = viewModel::clearSearch,
       onSortChange = viewModel::setSort,
       onReset = viewModel::reset,
@@ -748,6 +749,7 @@ internal fun BrowserContent(
   onOpenFile: (FileEntry) -> Unit = {},
   onRecursive: (Boolean) -> Unit = {},
   onFilters: (Filters) -> Unit = {},
+  onArrivals: (Boolean, String?) -> Unit = { _, _ -> },
   onClearSearch: () -> Unit = {},
   grid: Boolean = false,
   onToggleGrid: () -> Unit = {},
@@ -878,6 +880,7 @@ internal fun BrowserContent(
   val backdrop = rememberGlass()
   val keyboard = LocalSoftwareKeyboardController.current
   val deep = state.recursive && state.filtering
+  val downloads = state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path
   val selectionMode = state.selectedPaths.isNotEmpty()
   val writable = !state.busy && !state.searching && !state.loading && state.hasAccess && state.error == null
   val selectedEntries = if (selectionMode) state.selectedEntries else emptyList()
@@ -1028,7 +1031,7 @@ internal fun BrowserContent(
                 SearchGlyph()
               }
               Box {
-                val order = stringResource(sortLabelRes(state.sort))
+                val order = stringResource(if (state.added) R.string.just_added else sortLabelRes(state.sort))
                 IconButton(
                   onClick = { sortExpanded = true },
                   modifier = Modifier.label(R.string.sort).semantics { stateDescription = order },
@@ -1040,12 +1043,12 @@ internal fun BrowserContent(
                     .filter { it != SortOption.CountMost && it != SortOption.CountLeast }
                     .forEach { option ->
                       DropdownMenuItem(
-                        modifier = Modifier.semantics { selected = option == state.sort },
-                        trailingIcon = { if (option == state.sort) CheckGlyph() },
+                        modifier = Modifier.semantics { selected = !state.added && option == state.sort },
+                        trailingIcon = { if (!state.added && option == state.sort) CheckGlyph() },
                         text = {
                           Text(
                             text = stringResource(sortLabelRes(option)),
-                            fontWeight = if (option == state.sort) FontWeight.SemiBold else FontWeight.Normal,
+                            fontWeight = if (!state.added && option == state.sort) FontWeight.SemiBold else FontWeight.Normal,
                           )
                         },
                         onClick = {
@@ -1085,7 +1088,7 @@ internal fun BrowserContent(
                   MoreGlyph()
                 }
                 ActionMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
-                  if (state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path) {
+                  if (downloads) {
                     DropdownMenuItem(
                       text = { Text(stringResource(R.string.smart_downloads)) },
                       leadingIcon = { Icon(Icons.Rounded.DriveFileMove, null) },
@@ -1394,7 +1397,12 @@ internal fun BrowserContent(
           ) {
             if (hint) {
               item(span = { GridItemSpan(maxLineSpan) }) {
-                Text(
+                if (downloads && !selectionMode) {
+                  Arrivals(state, if (grid || glass) 4 else 16) { active, source ->
+                    list.requestScrollToItem(0)
+                    onArrivals(active, source)
+                  }
+                } else Text(
                   stringResource(if (selectionMode) R.string.range_hint else R.string.selection_hint),
                   Modifier.padding(start = if (grid || glass) 8.dp else 20.dp, end = 12.dp, bottom = 8.dp),
                   color = FmTextSecondary,
@@ -1402,10 +1410,17 @@ internal fun BrowserContent(
                 )
               }
             }
-            items(state.entries, key = { it.path }) { entry ->
+            itemsIndexed(state.entries, key = { _, entry -> entry.path }) { index, entry ->
+              val section = if (state.added && !grid && !deep && !entry.isDirectory) {
+                val day = entry.received?.let(::formatDate)
+                val previous = state.entries.getOrNull(index - 1)?.received?.let(::formatDate)
+                if (index == 0 || day != previous) day ?: stringResource(R.string.properties_modified) else null
+              } else null
               val ancestor = if (selectionMode) state.included(entry.path) else null
               FileRow(
+                section = section,
                 marked = marked == entry.path,
+                added = state.added && !deep,
                 tags = tags,
                 enabled = !state.busy && !state.searching,
                 included = ancestor?.let { stringResource(R.string.included_in, File(it).name) },
@@ -1439,7 +1454,7 @@ internal fun BrowserContent(
             }
           }
           FastScroll(
-            list, state.entries, state.sort, if (hint) 1 else 0,
+            list, state.entries, if (state.added && !deep) SortOption.DateNewest else state.sort, if (hint) 1 else 0,
             Modifier.align(Alignment.TopEnd).then(if (overlay) Modifier.padding(innerPadding) else Modifier),
           )
         }
@@ -2144,7 +2159,40 @@ private val statistics = Dispatchers.IO.limitedParallelism(2)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
+private fun Arrivals(state: BrowserUiState, inset: Int, change: (Boolean, String?) -> Unit) {
+  var expanded by remember { mutableStateOf(false) }
+  Row(
+    Modifier.fillMaxWidth().padding(horizontal = inset.dp, vertical = 4.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    FilterChip(
+      selected = state.added, onClick = { change(!state.added, null) }, enabled = !state.busy,
+      modifier = Modifier.crystal(selected = state.added),
+      label = { Text(stringResource(R.string.just_added), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+      leadingIcon = if (state.added) ({ CheckGlyph() }) else null,
+    )
+    if (state.added && state.sources.isNotEmpty()) Box(Modifier.weight(1f, fill = false)) {
+      FilterChip(
+        selected = state.source != null, onClick = { expanded = true }, enabled = !state.busy,
+        modifier = Modifier.crystal(selected = state.source != null),
+        label = { Text(state.source ?: stringResource(R.string.all_apps), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
+      )
+      ActionMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        for (app in listOf(null) + state.sources) DropdownMenuItem(
+          text = { Text(app ?: stringResource(R.string.all_apps)) },
+          trailingIcon = { if (state.source == app) CheckGlyph() },
+          onClick = { expanded = false; change(true, app) },
+        )
+      }
+    }
+  }
+}
+
+@Composable
 private fun FileRow(
+  section: String?,
+  added: Boolean,
   marked: Boolean,
   tags: List<Tag>,
   entry: FileEntry,
@@ -2190,6 +2238,7 @@ private fun FileRow(
     }
     .clickable(enabled = enabled && included == null, onClick = onClick)
   val folder = if (entry.isDirectory) rememberFolder(entry, hidden, revision) else null
+  val date = entry.received ?: entry.lastModified
   val detail = included ?: parent ?: if (entry.isDirectory) {
     val count = folder?.count?.let { pluralStringResource(R.plurals.items_count, it, it) }
       ?: stringResource(R.string.properties_type_folder)
@@ -2201,6 +2250,12 @@ private fun FileRow(
       }
       "$count · " + (size?.let(::formatSize) ?: stringResource(R.string.loading))
     } else count
+  } else if (added) {
+    listOfNotNull(
+      formatSize(entry.sizeBytes), entry.source,
+      if (entry.received == null) stringResource(R.string.properties_modified) else null,
+      if (grid) formatDate(date) else null,
+    ).joinToString(" · ")
   } else formatSize(entry.sizeBytes)
 
   @Composable
@@ -2274,6 +2329,10 @@ private fun FileRow(
     }
   } else {
     Column {
+      if (section != null) Text(
+        section, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        style = MaterialTheme.typography.titleSmall, color = FmTextSecondary,
+      )
       Row(
         target.padding(horizontal = if (glass) 12.dp else 16.dp, vertical = if (compact) 6.dp else if (glass) 9.dp else 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -2285,7 +2344,7 @@ private fun FileRow(
         if (selectionMode) {
           check()
         } else {
-          Text(formatDate(entry.lastModified), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
+          Text(formatDate(date), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
         }
       }
       if (!glass) HorizontalDivider(Modifier.padding(start = if (compact) 62.dp else 68.dp), color = FmDivider)
