@@ -60,7 +60,7 @@ abstract class FenoXActivity : ComponentActivity() {
       val darkTheme = when (themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
         ThemeMode.Light -> false
-        ThemeMode.Dark -> true
+        ThemeMode.Dark, ThemeMode.Amoled -> true
       }
 
       // Language is applied in attachBaseContext, so a new choice rebuilds the activity.
@@ -75,7 +75,7 @@ abstract class FenoXActivity : ComponentActivity() {
 
       val glass by settings.glass.collectAsStateWithLifecycle()
       val opaque by settings.opaque.collectAsStateWithLifecycle()
-      FileManagerTheme(darkTheme = darkTheme, glass = glass, opaque = opaque) {
+      FileManagerTheme(darkTheme = darkTheme, glass = glass, opaque = opaque, amoled = themeMode == ThemeMode.Amoled) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
           val motion by settings.transitionMode.collectAsStateWithLifecycle()
           BackSurface(motion != TransitionMode.Instant) { Content(settings) }

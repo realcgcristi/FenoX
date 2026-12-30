@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 
-enum class ThemeMode { System, Light, Dark }
+enum class ThemeMode { System, Light, Dark, Amoled }
 
 /** Screen transition style. [Instant] skips animations to save CPU on slower devices. */
 enum class TransitionMode { Fade, Instant }

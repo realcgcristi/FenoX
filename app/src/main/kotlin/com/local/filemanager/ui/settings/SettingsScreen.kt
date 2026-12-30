@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.BlurOff
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.BrightnessAuto
+import androidx.compose.material.icons.rounded.Brightness1
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DensitySmall
 import androidx.compose.material.icons.rounded.Info
@@ -140,13 +141,17 @@ internal fun SettingsContent(
 
   SettingsPage(R.string.settings, onBack, modifier) {
     Heading(R.string.settings_appearance)
-    Row(
-      Modifier.selectableGroup().height(IntrinsicSize.Min),
-      horizontalArrangement = spacing,
-    ) {
-      themes.forEachIndexed { index, theme ->
-        Choice(index, themes.lastIndex, theme.mode == themeMode, stringResource(theme.title), theme.icon) {
-          onSelectTheme(theme.mode)
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.selectableGroup()) {
+      val count = if (maxWidth.value / androidx.compose.ui.platform.LocalDensity.current.fontScale < 400f) 2 else 4
+      Column(verticalArrangement = spacing) {
+        themes.chunked(count).forEach { group ->
+          Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = spacing) {
+            group.forEachIndexed { index, theme ->
+              Choice(index, group.lastIndex, theme.mode == themeMode, stringResource(theme.title), theme.icon) {
+                onSelectTheme(theme.mode)
+              }
+            }
+          }
         }
       }
     }
@@ -290,6 +295,7 @@ private val themes = listOf(
   Theme(ThemeMode.System, R.string.theme_system, R.string.settings_theme_system_desc, Icons.Rounded.BrightnessAuto),
   Theme(ThemeMode.Light, R.string.settings_theme_light, R.string.settings_theme_light_desc, Icons.Rounded.LightMode),
   Theme(ThemeMode.Dark, R.string.settings_theme_dark, R.string.settings_theme_dark_desc, Icons.Rounded.DarkMode),
+  Theme(ThemeMode.Amoled, R.string.amoled, R.string.settings_theme_dark_desc, Icons.Rounded.Brightness1),
 )
 
 @Composable

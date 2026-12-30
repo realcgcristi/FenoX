@@ -45,17 +45,25 @@ private fun monochrome(dark: Boolean) = with(if (dark) darkColorScheme() else li
 
 private val light = monochrome(false)
 private val dark = monochrome(true)
+private val black = dark.copy(
+  surface = Color.Black, background = Color.Black, surfaceDim = Color.Black,
+  surfaceContainerLowest = Color.Black, surfaceContainerLow = Color(0xFF090909),
+  surfaceContainer = Color(0xFF101010), surfaceContainerHigh = Color(0xFF1C1C1C),
+  surfaceContainerHighest = Color(0xFF282828), outlineVariant = Color(0xFF424242),
+  onPrimary = Color.Black, onSecondary = Color.Black, onTertiary = Color.Black,
+)
 
 @Composable
 fun FileManagerTheme(
   darkTheme: Boolean = isSystemInDarkTheme(),
   glass: Boolean = false,
   opaque: Boolean = false,
+  amoled: Boolean = false,
   content: @Composable () -> Unit,
 ) {
   val base = if (darkTheme) dark else light
   val paper = if (darkTheme) Color(0xFF0D0D0D) else Color(0xFFE7E7E7)
-  val colors = if (glass) base.copy(
+  val colors = if (amoled) black else if (glass) base.copy(
     surface = paper, background = paper,
     surfaceContainer = if (darkTheme) Color(0xFF222222) else Color.White,
     outlineVariant = if (darkTheme) Color(0xFF3A3A3A) else Color(0xFFD8D8D8),
