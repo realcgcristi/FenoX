@@ -84,6 +84,7 @@ import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.CloseGlyph
 import com.local.filemanager.ui.icons.FolderBadge
 import com.local.filemanager.ui.icons.FolderThumbnail
+import com.local.filemanager.ui.icons.StyledFolder
 import com.local.filemanager.ui.icons.OpenWithGlyph
 import com.local.filemanager.ui.icons.SelectionCheckGlyph
 import com.local.filemanager.ui.icons.Thumbnail
@@ -405,7 +406,9 @@ private fun Directory(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           val folder = if (entry.isDirectory) rememberFolder(entry, hidden, state.revision) else null
-          if (folder != null) FolderThumbnail(folder, Modifier.size(40.dp), FolderBadge.None)
+          if (entry.isDirectory) StyledFolder(entry.path, Modifier.size(40.dp)) {
+            FolderThumbnail(folder, Modifier.size(40.dp), FolderBadge.None)
+          }
           else Thumbnail(entry, Modifier.size(40.dp))
           Column(Modifier.weight(1f).padding(start = 10.dp)) {
             Text(entry.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)

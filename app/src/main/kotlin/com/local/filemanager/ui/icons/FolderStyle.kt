@@ -1,0 +1,84 @@
+package com.local.filemanager.ui.icons
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Circle
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.ui.browser.BrowserSheet
+import com.local.filemanager.ui.theme.ActionButton
+import java.io.File
+
+private val colors = listOf(
+  Color.Unspecified, Color(0xFFC5414B), Color(0xFFDE7926), Color(0xFFE7B832),
+  Color(0xFF359360), Color(0xFF148991), Color(0xFF456CDE), Color(0xFF9255C9),
+)
+
+private val labels = listOf(
+  R.string.properties_type_folder, R.string.cat_images, R.string.cat_downloads, R.string.cat_video,
+  R.string.cat_audio, R.string.cat_images, R.string.cat_documents, R.string.cat_archives,
+  R.string.cat_others, R.string.cat_apps,
+)
+
+@Composable
+internal fun StyledFolder(path: String, modifier: Modifier, content: @Composable () -> Unit) {
+  val settings = SettingsStore.get(LocalContext.current)
+  val style = settings.style(path)
+  val icon = style?.let { FolderBadge.entries.getOrNull(it / 10) }
+  val color = style?.let { colors.getOrNull(it % 10) }
+  if (icon == null || color == null) content() else FolderRowIcon(modifier, icon, color)
+}
+
+@Composable
+internal fun FolderStyle(path: String, dismiss: () -> Unit) {
+  val settings = SettingsStore.get(LocalContext.current)
+  val style = settings.style(path) ?: 0
+  var icon by remember { mutableIntStateOf(style / 10) }
+  var color by remember { mutableIntStateOf(style % 10) }
+  BrowserSheet(File(path).name, dismiss) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+      FolderRowIcon(Modifier.size(84.dp), FolderBadge.entries[icon], colors[color])
+      FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.Center) {
+        FolderBadge.entries.forEach { badge ->
+          val label = stringResource(labels[badge.ordinal])
+          FilledTonalIconToggleButton(checked = icon == badge.ordinal, onCheckedChange = { icon = badge.ordinal }) {
+            Box(Modifier.semantics { contentDescription = label }) {
+              FolderRowIcon(Modifier.size(30.dp), badge)
+            }
+          }
+        }
+      }
+      Text(stringResource(R.string.folder_color), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall)
+      FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.Center) {
+        colors.forEachIndexed { index, tone ->
+          val label = if (index == 0) stringResource(R.string.theme_system)
+            else "#" + tone.toArgb().toUInt().toString(16).takeLast(6).uppercase()
+          FilledTonalIconToggleButton(checked = color == index, onCheckedChange = { color = index }) {
+            Icon(Icons.Rounded.Circle, label, tint = tone.takeOrElse { MaterialTheme.colorScheme.onSurface })
+          }
+        }
+      }
+    }
+    Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+      TextButton({ settings.style(path, null); dismiss() }, Modifier.weight(1f, fill = false)) {
+        Text(stringResource(R.string.reset_layout))
+      }
+      ActionButton({ settings.style(path, icon * 10 + color); dismiss() }) {
+        Text(stringResource(R.string.editor_save))
+      }
+    }
+  }
+}

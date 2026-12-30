@@ -18,6 +18,8 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Palette
+import com.local.filemanager.ui.icons.FolderStyle
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Fingerprint
 import com.local.filemanager.ui.viewer.Checksums
@@ -55,6 +57,15 @@ import kotlinx.coroutines.withContext
 internal typealias Panel = @Composable (() -> Unit) -> Unit
 internal val LocalHex = staticCompositionLocalOf<(String) -> Unit> { {} }
 internal val LocalPanel = staticCompositionLocalOf<(Panel) -> Unit> { {} }
+
+@Composable
+internal fun StyleOption(path: String, dismiss: () -> Unit) {
+  val show = LocalPanel.current
+  Option(R.string.folder_style, Icons.Rounded.Palette) {
+    dismiss()
+    show { close -> FolderStyle(path, close) }
+  }
+}
 
 @Composable
 internal fun Inspect(path: String, dismiss: () -> Unit) {
@@ -190,6 +201,7 @@ internal fun FileOptions(
   }
   BrowserSheet(item.name, dismiss) {
     Detail("${formatSize(item.bytes)} · ${formatDate(item.modified)}\n${item.parent}")
+    if (item.folder) StyleOption(item.path, dismiss)
     if (!item.folder) {
       if (select != null) Option(R.string.select_item, Icons.Rounded.CheckCircle) { dismiss(); select() }
       Option(R.string.quick_look, Icons.Rounded.Visibility, preview)

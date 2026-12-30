@@ -194,6 +194,7 @@ import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.FolderBadge
 import com.local.filemanager.ui.icons.FolderThumbnail
+import com.local.filemanager.ui.icons.StyledFolder
 import com.local.filemanager.ui.icons.rememberFolder
 import com.local.filemanager.ui.icons.HomeBreadcrumbIcon
 import com.local.filemanager.ui.icons.InfoGlyph
@@ -1543,6 +1544,7 @@ private fun SelectionActionBar(
               onClick = { run { onEdit(single.path) } },
             )
           }
+          if (single?.isDirectory == true) StyleOption(single.path) { expanded = false }
           if (single?.isDirectory == false) Inspect(single.path) { expanded = false }
           HorizontalDivider(Modifier.padding(vertical = 6.dp))
           if (single?.isDirectory == false && Archives.suffix(single.name).isNotEmpty()) {
@@ -2067,7 +2069,8 @@ private fun FileRow(
       scaleY = scale
     }
     if (entry.isDirectory) {
-      FolderThumbnail(folder, icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass) 44.dp else 40.dp), badgeFor(entry.name))
+      val size = icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass) 44.dp else 40.dp)
+      StyledFolder(entry.path, size) { FolderThumbnail(folder, size, badgeFor(entry.name)) }
     } else {
       var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
       val label = stringResource(R.string.quick_look) + " · " + entry.name

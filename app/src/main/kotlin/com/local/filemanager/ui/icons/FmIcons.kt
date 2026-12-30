@@ -53,6 +53,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -119,7 +121,7 @@ fun NetworkAccessIcon(modifier: Modifier = Modifier) =
 enum class FolderBadge { None, Camera, Download, Film, Music, Picture, Document, Archive, Bell, Apps }
 
 @Composable
-fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadge.None) {
+fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadge.None, tint: Color = Color.Unspecified) {
   val symbol = when (badge) {
     FolderBadge.None -> null
     FolderBadge.Camera -> Icons.Rounded.CameraAlt
@@ -133,9 +135,10 @@ fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadg
     FolderBadge.Apps -> Icons.Rounded.Android
   }
   Box(modifier.size(40.dp), contentAlignment = Alignment.Center) {
-    Icon(Icons.Rounded.Folder, null, Modifier.fillMaxSize(), MaterialTheme.colorScheme.primary)
+    val fill = tint.takeOrElse { MaterialTheme.colorScheme.primary }
+    Icon(Icons.Rounded.Folder, null, Modifier.fillMaxSize(), fill)
     if (symbol != null) {
-      Icon(symbol, null, Modifier.padding(top = 4.dp).fillMaxSize(0.45f), MaterialTheme.colorScheme.onPrimary)
+      Icon(symbol, null, Modifier.padding(top = 4.dp).fillMaxSize(0.45f), if (fill.luminance() > 0.18f) Color.Black else Color.White)
     }
   }
 }

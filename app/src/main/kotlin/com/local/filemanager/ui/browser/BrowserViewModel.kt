@@ -475,6 +475,7 @@ class BrowserViewModel(
       }
       when (result) {
         is RenameResult.Success -> {
+          settings.renamed(dialog.path, result.file.absolutePath)
           // Scan both paths so MediaStore forgets the old name as well as learning the new one.
           repository.notifyFilesChanged(listOf(dialog.path, result.file.absolutePath))
           _uiState.update { it.copy(busy = false, renameDialog = null) }

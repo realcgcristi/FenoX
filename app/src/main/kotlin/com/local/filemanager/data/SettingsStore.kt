@@ -92,6 +92,31 @@ class SettingsStore private constructor(context: Context) {
     editor.apply()
   }
 
+  private val styles = androidx.compose.runtime.mutableStateMapOf<String, Int>().apply {
+    prefs.all.forEach { (key, value) ->
+      if (key.startsWith("style:") && value is Int) put(key.removePrefix("style:"), value)
+    }
+  }
+
+  fun style(path: String) = styles[path]
+
+  fun style(path: String, style: Int?) {
+    if (style == null) {
+      styles.remove(path)
+      prefs.edit().remove("style:$path").apply()
+    } else {
+      styles[path] = style
+      prefs.edit().putInt("style:$path", style).apply()
+    }
+  }
+
+  fun renamed(before: String, after: String) {
+    styles.keys.filter { it == before || it.startsWith("$before/") }.forEach { path ->
+      style(after + path.removePrefix(before), styles[path])
+      style(path, null)
+    }
+  }
+
   fun order(path: String) = prefs.getString("order:$path", null)
 
   fun layout(path: String, grid: Boolean, order: String?) {
