@@ -29,9 +29,15 @@ material 3 is the default. if you like the way files looks on ios, go to setting
 ## stuff you can do
 
 - jump straight into downloads, documents, photos, videos, music or files modified in the last week
-- switch between a list and a grid with photo and video previews. each folder remembers its view and sort order
+- tap the pencil on the home screen to pin, hide or move shortcuts around
+- tap a file icon for quick look. swipe between files or tap the name to open one
+- see photos, video frames, pdf covers, album art and apk icons in your folders
+- pinch the grid to change how many files fit on a row. each folder remembers its view and sort order
+- drag the scrollbar in big folders to jump by letter, date or size
+- swipe right to go back and left to go forward. folder history is in the three dot menu
 - search by name, type or date, even inside subfolders. leave the name blank if all you remember is that it was a photo from last week
-- long press to select files, copy or move them, rename, share, zip or extract
+- hold and drag to select a bunch of files, then copy, move, rename, share, zip or extract
+- open dual panes from the folder menu, drag files across and pick copy or move
 - open the folder menu to make a file or folder, show hidden files, check folder sizes or bookmark where you are
 - open a pdf, zoom into a photo or edit code with line numbers, syntax highlighting, find and replace and undo
 - undo a delete or restore files from trash. they use space until you delete them for good
@@ -41,7 +47,9 @@ material 3 is the default. if you like the way files looks on ios, go to setting
 
 the editor handles files up to 256 KiB. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
 
-cancel a copy or move and the finished files stay where they are. the rest stay on the clipboard so you can pick up where you left off
+local copies and moves keep going in the background. tap the progress bar to see the queue, pause, resume or cancel. finished files stay where they are if you cancel. force stopping the app or restarting your phone clears the queue
+
+want more files on screen? turn on compact mode in settings
 
 downloads opens with the most recently modified files first. tap sort to change that or reset the folder view
 
