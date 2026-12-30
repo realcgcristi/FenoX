@@ -11,12 +11,17 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.layout.onSizeChanged
 import com.local.filemanager.data.SettingsStore
+import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Environment
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -59,6 +64,9 @@ import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.NoteAdd
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Queue
 import androidx.compose.material3.Icon
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
@@ -112,6 +120,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
@@ -127,7 +136,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.popup
@@ -143,12 +154,14 @@ import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
-import com.local.filemanager.data.Transfer
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatDate
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.playback.AudioTrack
 import com.local.filemanager.playback.fileEntryToTrack
+import com.local.filemanager.transfer.Progress
+import com.local.filemanager.transfer.Transfer
+import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.BookmarkGlyph
 import com.local.filemanager.ui.icons.ChevronRightGlyph
@@ -205,6 +218,7 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 
 @Composable
@@ -227,7 +241,7 @@ fun BrowserScreen(
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val clipboard by FileClipboard.state.collectAsStateWithLifecycle()
-  val transfer by FileClipboard.transfer.collectAsStateWithLifecycle()
+  val transfers by TransferService.queue.collectAsStateWithLifecycle()
   val context = LocalContext.current
   val resources = LocalResources.current
   val snackbarHostState = remember { SnackbarHostState() }
@@ -236,8 +250,8 @@ fun BrowserScreen(
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
   LaunchedEffect(viewModel) {
-    FileClipboard.transfer.drop(1).collect {
-      if (it == null && !viewModel.uiState.value.busy) viewModel.refresh()
+    TransferService.revision.drop(1).collect {
+      if (!viewModel.uiState.value.busy) viewModel.refresh()
     }
   }
 
@@ -340,7 +354,7 @@ fun BrowserScreen(
   ) {
     BrowserContent(
       state = state,
-      clipboard = if (transfer == null) clipboard else FileClipboardState(),
+      clipboard = if (transfers.any { it.matches(clipboard, state.path) }) FileClipboardState() else clipboard,
       snackbarHostState = snackbarHostState,
       onOpenPath = onOpenPath,
       onBack = onBack,
@@ -391,7 +405,7 @@ fun BrowserScreen(
       onCutSelected = { viewModel.cutSelected() },
       onPasteHere = {
         snackbarHostState.currentSnackbarData?.dismiss()
-        viewModel.pasteHere()
+        viewModel.pasteHere(context)
       },
       onClearClipboard = { viewModel.clearClipboard() },
       onStartRename = { viewModel.startRename(it) },
@@ -452,45 +466,127 @@ private fun compressResultMessage(context: Context, outcome: CompressOutcome): S
 }
 
 @Composable
-internal fun TransferBar(transfer: Transfer, modifier: Modifier = Modifier) {
-  val clipboard = transfer.clipboard
-  val label = if (clipboard.mode == ClipboardMode.Cut) R.string.transfer_moving else R.string.transfer_progress
-  val target = if (transfer.destination == Environment.getExternalStorageDirectory()) {
+internal fun TransferBar(transfers: List<Transfer>, modifier: Modifier = Modifier) {
+  val active = transfers.first()
+  val progress by active.progress.collectAsStateWithLifecycle()
+  var expanded by rememberSaveable { mutableStateOf(false) }
+  val target = if (active.destination == Environment.getExternalStorageDirectory()) {
     stringResource(R.string.internal_storage)
-  } else transfer.destination.name
+  } else active.destination.name
   Row(
     modifier.fillMaxWidth().ground().padding(horizontal = 12.dp, vertical = 6.dp)
-      .crystal(RoundedCornerShape(28.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+      .crystal(RoundedCornerShape(28.dp))
+      .clickable(role = Role.Button, onClickLabel = stringResource(R.string.transfers)) { expanded = true }
+      .padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
-    CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
-    Column(Modifier.weight(1f)) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+      Icon(Icons.Rounded.Queue, null)
+      if (transfers.size > 1) Text(transfers.size.toString(), style = MaterialTheme.typography.labelSmall)
+    }
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(progress.file, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
       Text(
-        File(clipboard.paths[transfer.index]).name, style = MaterialTheme.typography.labelLarge,
-        maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
-      )
-      Text(
-        stringResource(label, transfer.index + 1, clipboard.count) + " · " + target,
+        status(active, progress) + " · " + target,
         style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
       )
+      Meter(progress)
     }
-    ActionButton(onClick = FileClipboard::stop, enabled = !transfer.stopping) {
-      Text(stringResource(R.string.rename_cancel))
-    }
+    Controls(active, progress)
+  }
+  if (expanded) {
+    AlertDialog(
+      modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
+      containerColor = FmCardBg.panel(),
+      onDismissRequest = { expanded = false },
+      title = { Text(stringResource(R.string.transfers)) },
+      text = {
+        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          transfers.forEachIndexed { index, transfer ->
+            if (index > 0) HorizontalDivider()
+            val current = index == 0
+            val file = if (current) progress.file else File(transfer.clipboard.paths.first()).name
+            Text(file, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+            Text(transfer.destination.path, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+            if (current) Meter(progress)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              val label = when {
+                current -> status(transfer, progress)
+                transfer.cut -> stringResource(R.string.transfer_queued_move, transfer.clipboard.count)
+                else -> stringResource(R.string.transfer_queued_copy, transfer.clipboard.count)
+              }
+              val size = if (current && progress.total > 0) {
+                "\n" + formatSize(progress.copied) + " / " + formatSize(progress.total)
+              } else ""
+              Text(label + size, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+              Controls(transfer, progress.takeIf { current })
+            }
+          }
+        }
+      },
+      confirmButton = {
+        TextButton(onClick = { expanded = false }) { Text(stringResource(R.string.properties_close)) }
+      },
+    )
   }
 }
 
 @Composable
-internal fun TransferFeedback(modifier: Modifier = Modifier) {
+private fun status(transfer: Transfer, progress: Progress): String = when {
+  progress.stopping -> stringResource(R.string.transfer_stopping)
+  progress.paused -> stringResource(R.string.transfer_paused)
+  else -> stringResource(transfer.label, progress.index + 1, transfer.clipboard.count)
+}
+
+@Composable
+private fun Meter(progress: Progress) {
+  if (progress.total > 0 || progress.paused || progress.stopping) {
+    LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
+  } else {
+    LinearProgressIndicator(Modifier.fillMaxWidth())
+  }
+}
+
+@Composable
+private fun Controls(transfer: Transfer, progress: Progress?) {
+  if (progress != null) {
+    IconButton(onClick = { transfer.pause(!progress.paused) }, enabled = !progress.stopping) {
+      if (progress.paused) Icon(Icons.Rounded.PlayArrow, stringResource(R.string.transfer_resume))
+      else Icon(Icons.Rounded.Pause, stringResource(R.string.player_pause))
+    }
+  }
+  val cancel = stringResource(R.string.transfer_cancel, File(transfer.clipboard.paths.first()).name)
+  IconButton(
+    onClick = { TransferService.cancel(transfer) },
+    enabled = progress?.stopping != true,
+    modifier = Modifier.semantics { contentDescription = cancel },
+  ) { CloseGlyph() }
+}
+
+@Composable
+internal fun TransferFeedback(active: Boolean, modifier: Modifier = Modifier) {
   val host = remember { SnackbarHostState() }
   val context = LocalContext.current
-  LaunchedEffect(host) {
-    FileClipboard.finished.collect { result ->
-      host.currentSnackbarData?.dismiss()
-      launch {
+  var requested by rememberSaveable { mutableStateOf(false) }
+  val lifecycle = LocalLifecycleOwner.current.lifecycle
+  val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+  LaunchedEffect(active) {
+    if (active && !requested && Build.VERSION.SDK_INT >= 33 &&
+      context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+    ) {
+      delay(1000)
+      if (lifecycle.currentState == Lifecycle.State.RESUMED && TransferService.queue.value.isNotEmpty()) {
+        requested = true
+        permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+      }
+    }
+  }
+  LaunchedEffect(host, lifecycle) {
+    lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+      TransferService.finished.collect { (result, retry) ->
         host.showSnackbar(
-          message = pasteResultMessage(context, result),
+          message = pasteResultMessage(context, result, retry == FileClipboard.state.value),
           withDismissAction = true,
           duration = if (result.stopped || result.failedCount > 0) SnackbarDuration.Long else SnackbarDuration.Short,
         )
@@ -500,7 +596,7 @@ internal fun TransferFeedback(modifier: Modifier = Modifier) {
   SnackbarHost(host, modifier)
 }
 
-private fun pasteResultMessage(context: Context, result: PasteResult): String {
+private fun pasteResultMessage(context: Context, result: PasteResult, retry: Boolean): String {
   val failure = result.failed.firstOrNull()?.let { item ->
     val reason = when (item.issue) {
       PasteIssue.DestinationMissing -> context.getString(R.string.folder_missing)
@@ -527,9 +623,11 @@ private fun pasteResultMessage(context: Context, result: PasteResult): String {
   if (result.unchanged.isNotEmpty()) {
     parts += context.getString(R.string.paste_unchanged, result.unchanged.size)
   }
-  if (result.stopped) {
+  if (result.stopped && retry) {
     val action = context.getString(if (result.cut) R.string.move_here else R.string.copy_here)
     parts += context.getString(R.string.transfer_stopped, action)
+  } else if (result.stopped) {
+    parts += context.getString(R.string.transfer_cancelled)
   }
   return if (parts.isEmpty()) context.getString(R.string.paste_error_failed) else parts.joinToString(". ")
 }

@@ -1,0 +1,10 @@
+<resources>
+    <string name="transfers">文件传输</string>
+    <string name="transfer_paused">已暂停</string>
+    <string name="transfer_resume">继续</string>
+    <string name="transfer_cancel">取消传输 %1$s</string>
+    <string name="transfer_stopping">正在停止…</string>
+    <string name="transfer_cancelled">传输已停止</string>
+    <string name="transfer_queued_copy">等待复制 · %1$d 项</string>
+    <string name="transfer_queued_move">等待移动 · %1$d 项</string>
+</resources>

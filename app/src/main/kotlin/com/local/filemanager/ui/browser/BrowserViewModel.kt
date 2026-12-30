@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.browser
 
+import android.content.Context
 import android.icu.text.Collator
 import android.icu.text.RuleBasedCollator
 import android.os.Environment
@@ -20,6 +21,7 @@ import com.local.filemanager.data.RenameResult
 import com.local.filemanager.data.SearchResult
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.transfer.TransferService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -308,7 +310,7 @@ class BrowserViewModel(
 
   private fun putSelectionOnClipboard(cut: Boolean) {
     val state = _uiState.value
-    if (state.busy || FileClipboard.transfer.value != null) {
+    if (state.busy) {
       send(BrowserEvent.Busy)
       return
     }
@@ -321,7 +323,7 @@ class BrowserViewModel(
   }
 
   fun clearClipboard() {
-    if (_uiState.value.busy || FileClipboard.transfer.value != null) {
+    if (_uiState.value.busy) {
       send(BrowserEvent.Busy)
       return
     }
@@ -331,28 +333,19 @@ class BrowserViewModel(
   }
 
   /** Pastes the clipboard into the folder currently shown by this screen. */
-  fun pasteHere() {
+  fun pasteHere(context: Context) {
     val state = _uiState.value
     if (!repository.hasStorageAccess() || state.error != null) return refresh()
-    if (state.busy || FileClipboard.transfer.value != null) {
+    if (state.busy) {
       send(BrowserEvent.Busy)
       return
     }
     val clipboard = FileClipboard.state.value
     if (!clipboard.isActive) return
-    _uiState.update { it.copy(busy = true, selectedPaths = emptySet()) }
-    viewModelScope.launch {
-      try {
-        withContext(Dispatchers.IO + NonCancellable) {
-          val result = FileClipboard.paste(clipboard, File(currentPath))
-          if (result != null && result.completedDestinations.isNotEmpty()) {
-            repository.notifyFilesChanged(result.completedDestinations)
-          }
-        }
-      } finally {
-        _uiState.update { it.copy(busy = false) }
-      }
-      reload(showLoading = false)
+    if (TransferService.enqueue(context, clipboard, File(currentPath))) {
+      clearSelection()
+    } else {
+      send(BrowserEvent.Busy)
     }
   }
 

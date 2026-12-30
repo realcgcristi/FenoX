@@ -31,13 +31,13 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioTrack
+import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.analysis.AnalysisScreen
 import com.local.filemanager.ui.analysis.AnalysisViewModel
 import com.local.filemanager.ui.browser.BrowserScreen
@@ -69,7 +69,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
   val activity = context as? Activity
   val currentKey = backStack.lastOrNull()
   val playback by AudioPlayback.state.collectAsStateWithLifecycle()
-  val transfer by FileClipboard.transfer.collectAsStateWithLifecycle()
+  val transfers by TransferService.queue.collectAsStateWithLifecycle()
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
 
   // The mini player follows the user everywhere except the full players.
@@ -97,7 +97,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
       modifier = Modifier
         .weight(1f)
         .then(
-          if (showMiniPlayer || transfer != null) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
+          if (showMiniPlayer || transfers.isNotEmpty()) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
         ),
     ) {
       NavDisplay(
@@ -229,11 +229,11 @@ fun MainNavigation(settingsStore: SettingsStore) {
             }
           },
       )
-      TransferFeedback(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
+      TransferFeedback(transfers.isNotEmpty(), Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
     }
 
-    transfer?.let {
-      TransferBar(it, if (showMiniPlayer) Modifier else Modifier.navigationBarsPadding())
+    if (transfers.isNotEmpty()) {
+      TransferBar(transfers, if (showMiniPlayer) Modifier else Modifier.navigationBarsPadding())
     }
     val instant = transitionMode == TransitionMode.Instant
     AnimatedVisibility(

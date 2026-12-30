@@ -1,0 +1,10 @@
+<resources>
+    <string name="transfers">Transferuri de fișiere</string>
+    <string name="transfer_paused">În pauză</string>
+    <string name="transfer_resume">Reia</string>
+    <string name="transfer_cancel">Anulează transferul pentru %1$s</string>
+    <string name="transfer_stopping">Se oprește…</string>
+    <string name="transfer_cancelled">Transfer oprit</string>
+    <string name="transfer_queued_copy">În așteptare pentru copiere · %1$d</string>
+    <string name="transfer_queued_move">În așteptare pentru mutare · %1$d</string>
+</resources>

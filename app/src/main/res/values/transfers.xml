@@ -1,0 +1,10 @@
+<resources>
+    <string name="transfers">File transfers</string>
+    <string name="transfer_paused">Paused</string>
+    <string name="transfer_resume">Resume</string>
+    <string name="transfer_cancel">Cancel transfer of %1$s</string>
+    <string name="transfer_stopping">Stopping…</string>
+    <string name="transfer_cancelled">Transfer stopped</string>
+    <string name="transfer_queued_copy">Queued to copy · %1$d</string>
+    <string name="transfer_queued_move">Queued to move · %1$d</string>
+</resources>

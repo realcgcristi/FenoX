@@ -1,0 +1,251 @@
+package com.local.filemanager.transfer
+
+import android.Manifest
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.SystemClock
+import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
+import com.local.filemanager.MainActivity
+import com.local.filemanager.R
+import com.local.filemanager.data.ClipboardMode
+import com.local.filemanager.data.FileClipboard
+import com.local.filemanager.data.FileClipboardState
+import com.local.filemanager.data.FileOperations
+import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.PasteFailure
+import com.local.filemanager.data.PasteIssue
+import com.local.filemanager.data.PasteResult
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.localizedContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import java.io.File
+
+internal data class Progress(
+  val index: Int = 0,
+  val file: String,
+  val copied: Long = 0,
+  val total: Long = 0,
+  val paused: Boolean = false,
+  val stopping: Boolean = false,
+) {
+  val fraction get() = if (total > 0) (copied.toFloat() / total).coerceIn(0f, 1f) else 0f
+}
+
+internal class Transfer(val id: Int, val clipboard: FileClipboardState, val destination: File) {
+  val cut = clipboard.mode == ClipboardMode.Cut
+  val label = if (cut) R.string.transfer_moving else R.string.transfer_progress
+  private val state = MutableStateFlow(Progress(file = File(clipboard.paths.first()).name))
+  val progress = state.asStateFlow()
+
+  fun matches(selection: FileClipboardState, path: String) =
+    (cut || destination.path == path) && clipboard == selection
+
+  fun pause(paused: Boolean) {
+    state.update { if (it.stopping) it else it.copy(paused = paused) }
+  }
+
+  fun stop() {
+    state.update { it.copy(stopping = true, paused = false) }
+  }
+
+  fun execute(): PasteResult {
+    var index = 0
+    var last = 0L
+    fun report(file: File, copied: Long, total: Long) {
+      val now = SystemClock.elapsedRealtime()
+      if (now - last < 300L && (total == 0L || state.value.total > 0L)) return
+      last = now
+      state.update { it.copy(index = index, file = file.name, copied = copied, total = total) }
+    }
+    return FileOperations.paste(
+      clipboard.paths, destination, cut,
+      cancelled = {
+        // wait on the io worker without polling or closing the open streams
+        if (state.value.paused) runBlocking { state.first { !it.paused } }
+        state.value.stopping
+      },
+      progress = {
+        index = it
+        report(File(clipboard.paths[it]), 0L, 0L)
+      },
+      transferred = ::report,
+    )
+  }
+}
+
+class TransferService : Service() {
+  companion object {
+    private const val CHANNEL = "transfers"
+    private const val NOTIFICATION = 42
+    private var next = 0
+    private val pending = MutableStateFlow<List<Transfer>>(emptyList())
+    internal val queue = pending.asStateFlow()
+    private val changes = MutableStateFlow(0)
+    val revision = changes.asStateFlow()
+    private val results = Channel<Pair<PasteResult, FileClipboardState?>>(Channel.BUFFERED)
+    val finished = results.receiveAsFlow()
+
+    fun enqueue(context: Context, clipboard: FileClipboardState, destination: File): Boolean {
+      if (!clipboard.isActive) return false
+      val current = pending.value
+      if (current.isEmpty()) {
+        try {
+          ContextCompat.startForegroundService(context, Intent(context, TransferService::class.java))
+        } catch (_: RuntimeException) {
+          return false
+        }
+      } else {
+        val sources = clipboard.paths.toSet()
+        val duplicate = current.any {
+          (it.cut || it.destination == destination) && it.clipboard.paths.any(sources::contains)
+        }
+        if (duplicate) return false
+      }
+      pending.value = current + Transfer(++next, clipboard, destination)
+      return true
+    }
+
+    internal fun cancel(transfer: Transfer) {
+      if (pending.value.firstOrNull() === transfer) transfer.stop()
+      else pending.value -= transfer
+    }
+  }
+
+  private val scope = MainScope()
+  private var worker: Job? = null
+  private val manager by lazy { getSystemService(NotificationManager::class.java)!! }
+
+  override fun attachBaseContext(newBase: Context) {
+    super.attachBaseContext(SettingsStore.readAppLanguage(newBase).localizedContext(newBase))
+  }
+
+  override fun onBind(intent: Intent?) = null
+
+  override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+    val active = pending.value.firstOrNull()
+    if (active == null) {
+      stopSelf(startId)
+      return START_NOT_STICKY
+    }
+    if (intent != null && intent.getIntExtra("id", -1) == active.id) {
+      when (intent.action) {
+        "pause" -> active.pause(true)
+        "resume" -> active.pause(false)
+        "cancel" -> cancel(active)
+      }
+    }
+    if (worker?.isActive == true) return START_NOT_STICKY
+    if (Build.VERSION.SDK_INT >= 26) {
+      manager.createNotificationChannel(
+        NotificationChannel(CHANNEL, getString(R.string.transfers), NotificationManager.IMPORTANCE_LOW)
+      )
+    }
+    try {
+      startForeground(NOTIFICATION, notification(active, active.progress.value))
+    } catch (_: RuntimeException) {
+      interrupt()
+      return START_NOT_STICKY
+    }
+    worker = scope.launch {
+      val repository = FileRepository(applicationContext)
+      while (true) {
+        val transfer = pending.value.firstOrNull() ?: break
+        val updates = launch {
+          transfer.progress.collect {
+            if (Build.VERSION.SDK_INT < 33 ||
+              checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+            ) {
+              runCatching { manager.notify(NOTIFICATION, notification(transfer, it)) }
+            }
+          }
+        }
+        val result = withContext(Dispatchers.IO) {
+          val outcome = try {
+            transfer.execute()
+          } catch (_: Exception) {
+            PasteResult(
+              failed = transfer.clipboard.paths.map { PasteFailure(it, PasteIssue.Failed) },
+              cut = transfer.cut,
+            )
+          }
+          if (outcome.pastedCount > 0) {
+            val removed = if (outcome.cut) outcome.completedSources else emptyList()
+            repository.notifyFilesChanged(outcome.completedDestinations + removed)
+          }
+          outcome
+        }
+        updates.cancel()
+        val retry = FileClipboard.finish(transfer.clipboard, result)
+        results.trySend(result to retry)
+        pending.value -= transfer
+        changes.value++
+      }
+      worker = null
+      stopForeground(STOP_FOREGROUND_REMOVE)
+      stopSelf()
+    }
+    return START_NOT_STICKY
+  }
+
+  private fun notification(transfer: Transfer, progress: Progress): Notification {
+    fun action(name: String): PendingIntent {
+      val intent = Intent(this, TransferService::class.java).setAction(name).putExtra("id", transfer.id)
+      return PendingIntent.getService(this, transfer.id, intent, PendingIntent.FLAG_IMMUTABLE)
+    }
+    val open = Intent(this, MainActivity::class.java).apply {
+      flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+    }
+    val title = if (progress.paused) getString(R.string.transfer_paused)
+      else getString(transfer.label, progress.index + 1, transfer.clipboard.count)
+    return NotificationCompat.Builder(this, CHANNEL)
+      .setSmallIcon(android.R.drawable.stat_sys_download)
+      .setContentTitle(title)
+      .setContentText(progress.file)
+      .setOnlyAlertOnce(true)
+      .setOngoing(true)
+      .setProgress(100, (progress.fraction * 100).toInt(), progress.total == 0L && !progress.paused)
+      .setContentIntent(PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE))
+      .addAction(0, getString(if (progress.paused) R.string.transfer_resume else R.string.player_pause),
+        action(if (progress.paused) "resume" else "pause"))
+      .addAction(0, getString(R.string.rename_cancel), action("cancel"))
+      .build()
+  }
+
+  private fun interrupt() {
+    pending.value.firstOrNull()?.stop()
+    pending.value = emptyList()
+    worker?.cancel()
+    worker = null
+    changes.value++
+    results.trySend(PasteResult(stopped = true) to null)
+    stopSelf()
+  }
+
+  override fun onTimeout(startId: Int, fgsType: Int) = interrupt()
+
+  override fun onDestroy() {
+    if (worker != null) interrupt()
+    scope.cancel()
+    super.onDestroy()
+  }
+}

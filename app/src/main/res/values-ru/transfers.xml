@@ -1,0 +1,10 @@
+<resources>
+    <string name="transfers">Передача файлов</string>
+    <string name="transfer_paused">Приостановлено</string>
+    <string name="transfer_resume">Продолжить</string>
+    <string name="transfer_cancel">Отменить передачу %1$s</string>
+    <string name="transfer_stopping">Остановка…</string>
+    <string name="transfer_cancelled">Передача остановлена</string>
+    <string name="transfer_queued_copy">В очереди на копирование · %1$d</string>
+    <string name="transfer_queued_move">В очереди на перемещение · %1$d</string>
+</resources>

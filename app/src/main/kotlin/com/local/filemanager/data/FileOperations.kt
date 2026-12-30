@@ -1,8 +1,6 @@
 package com.local.filemanager.data
 
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,6 +10,7 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
+import java.util.UUID
 import java.util.zip.CRC32
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
@@ -28,13 +27,6 @@ data class FileClipboardState(
   val count: Int get() = paths.size
 }
 
-data class Transfer(
-  val clipboard: FileClipboardState,
-  val destination: File,
-  val index: Int = 0,
-  val stopping: Boolean = false,
-)
-
 /**
  * App-wide copy/cut clipboard. Kept outside the browser ViewModels so items can
  * be copied in one folder, browsed elsewhere and pasted into another folder.
@@ -42,31 +34,6 @@ data class Transfer(
 object FileClipboard {
   private val _state = MutableStateFlow(FileClipboardState())
   val state: StateFlow<FileClipboardState> = _state.asStateFlow()
-
-  private val active = MutableStateFlow<Transfer?>(null)
-  val transfer = active.asStateFlow()
-  private val results = Channel<PasteResult>(Channel.BUFFERED)
-  val finished = results.receiveAsFlow()
-
-  fun stop() {
-    active.update { it?.copy(stopping = true) }
-  }
-
-  fun paste(start: FileClipboardState, destination: File): PasteResult? {
-    if (!start.isActive || !active.compareAndSet(null, Transfer(start, destination))) return null
-    try {
-      val result = FileOperations.paste(
-        start.paths, destination, start.mode == ClipboardMode.Cut,
-        cancelled = { active.value?.stopping == true },
-        progress = { index -> active.update { it?.copy(index = index) } },
-      )
-      finish(start, result)
-      results.trySend(result)
-      return result
-    } finally {
-      active.value = null
-    }
-  }
 
   fun copy(paths: Collection<String>) {
     val list = paths.distinct()
@@ -78,13 +45,13 @@ object FileClipboard {
     _state.value = if (list.isEmpty()) FileClipboardState() else FileClipboardState(ClipboardMode.Cut, list)
   }
 
-  fun finish(start: FileClipboardState, result: PasteResult) {
-    if (!result.cut && !result.stopped && result.failed.isEmpty()) return
+  fun finish(start: FileClipboardState, result: PasteResult): FileClipboardState? {
+    if (_state.value !== start || (!result.cut && !result.stopped && result.failed.isEmpty())) return null
     val done = result.completedSources.toMutableSet()
     result.failed.filter { it.issue == PasteIssue.NotFound }.forEach { done += it.path }
     val remaining = start.paths.filterNot { it in done }
     val next = if (remaining.isEmpty()) FileClipboardState() else start.copy(paths = remaining)
-    _state.compareAndSet(start, next)
+    return if (_state.compareAndSet(start, next) && next.isActive) next else null
   }
 
   fun renamed(before: String, after: String) {
@@ -248,6 +215,7 @@ object FileOperations {
     cut: Boolean,
     cancelled: () -> Boolean = { false },
     progress: (Int) -> Unit = {},
+    transferred: (File, Long, Long) -> Unit = { _, _, _ -> },
   ): PasteResult {
     var stopped = false
     val completedSources = ArrayList<String>()
@@ -285,13 +253,9 @@ object FileOperations {
       }
       val target = uniqueDestination(destinationDir, source.name, source.isDirectory)
       try {
-        if (cut) {
-          if (!moveEntry(source, target, cancelled)) {
-            failed += PasteFailure(raw, PasteIssue.CannotMove)
-            continue
-          }
-        } else {
-          copyEntry(source, target, cancelled)
+        if (!transfer(source, target, cut, cancelled, transferred)) {
+          failed += PasteFailure(raw, PasteIssue.CannotMove)
+          continue
         }
         completedSources += raw
         completedDestinations += target.absolutePath
@@ -326,7 +290,42 @@ object FileOperations {
     return if (source.renameTo(target)) RenameResult.Success(target) else RenameResult.Failed
   }
 
-  private fun copyEntry(source: File, destination: File, cancelled: () -> Boolean, sync: Boolean = false) {
+  private fun transfer(
+    source: File,
+    target: File,
+    cut: Boolean,
+    cancelled: () -> Boolean,
+    transferred: (File, Long, Long) -> Unit,
+  ): Boolean {
+    if (cancelled()) throw Stopped()
+    if (target.exists()) throw IOException()
+    if (cut && source.renameTo(target)) return true
+    // a partial recursive delete would leave neither folder safe to roll back
+    if (cut && !source.isFile) return false
+
+    val modified = source.lastModified()
+    val temporary = File(target.parentFile, ".fenox-${UUID.randomUUID()}.part")
+    copyEntry(source, temporary, cancelled, transferred, sync = cut)
+    try {
+      if (cancelled()) throw Stopped()
+      if (source.lastModified() != modified || (source.isFile && temporary.length() != source.length())) {
+        throw IOException()
+      }
+      if (target.exists() || !temporary.renameTo(target)) throw IOException()
+    } catch (error: Exception) {
+      temporary.deleteRecursively()
+      throw error
+    }
+    return !cut || source.delete() || !source.exists()
+  }
+
+  private fun copyEntry(
+    source: File,
+    destination: File,
+    cancelled: () -> Boolean,
+    transferred: (File, Long, Long) -> Unit,
+    sync: Boolean = false,
+  ) {
     if (cancelled()) throw Stopped()
     if (!source.exists()) throw IOException("Source does not exist")
     val folder = source.isDirectory
@@ -335,17 +334,22 @@ object FileOperations {
     try {
       if (folder) {
         val children = source.listFiles() ?: throw IOException("Could not read ${source.name}")
-        for (child in children) copyEntry(child, File(destination, child.name), cancelled)
+        for (child in children) copyEntry(child, File(destination, child.name), cancelled, transferred)
       } else {
         FileInputStream(source).use { input ->
           FileOutputStream(destination).use { output ->
             val buffer = ByteArray(BUFFER_SIZE)
+            val total = source.length()
+            var copied = 0L
             while (true) {
               if (cancelled()) throw Stopped()
               val count = input.read(buffer)
               if (count < 0) break
               output.write(buffer, 0, count)
+              copied += count
+              transferred(source, copied, total)
             }
+            if (copied != total) throw IOException()
             if (sync) output.fd.sync()
           }
         }
@@ -355,15 +359,6 @@ object FileOperations {
       runCatching { destination.deleteRecursively() }
       throw error
     }
-  }
-
-  private fun moveEntry(source: File, destination: File, cancelled: () -> Boolean): Boolean {
-    if (destination.exists()) return false
-    if (source.renameTo(destination)) return true
-    // a partial recursive delete would leave neither folder safe to roll back
-    if (!source.isFile) return false
-    copyEntry(source, destination, cancelled, sync = true)
-    return source.delete() || !source.exists()
   }
 
   /**

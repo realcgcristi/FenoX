@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
 }
 
 /** Wraps [this] context with the chosen language; [AppLanguage.System] keeps the device language. */
-private fun AppLanguage.localizedContext(base: Context): Context {
+internal fun AppLanguage.localizedContext(base: Context): Context {
   val tag = languageTag ?: return base
   val configuration = Configuration(base.resources.configuration)
   configuration.setLocale(Locale.forLanguageTag(tag))
