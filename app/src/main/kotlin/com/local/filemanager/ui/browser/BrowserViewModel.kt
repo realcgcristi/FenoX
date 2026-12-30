@@ -21,6 +21,7 @@ import com.local.filemanager.data.TrashItem
 import com.local.filemanager.data.Undo
 import com.local.filemanager.data.EntryProperties
 import com.local.filemanager.data.FileClipboard
+import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.ancestor
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileOperations
@@ -29,6 +30,7 @@ import com.local.filemanager.data.RenameResult
 import com.local.filemanager.data.SearchResult
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.transfer.Paste
 import com.local.filemanager.transfer.TransferService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -333,6 +335,16 @@ class BrowserViewModel(
 
   fun clearSelection() {
     _uiState.update { if (it.selectedPaths.isEmpty()) it else it.copy(selectedPaths = emptySet()) }
+  }
+
+  internal fun transfer(context: Context, selection: FileClipboardState, destination: String): Boolean {
+    val selected = _uiState.value.selectedPaths
+    if (selected != selection.paths.toSet()) return false
+    val queued = Paste.request(context, selection, File(destination)) ?: return false
+    viewModelScope.launch {
+      if (queued.await() && _uiState.value.selectedPaths == selected) clearSelection()
+    }
+    return true
   }
 
   fun copySelected() = putSelectionOnClipboard(cut = false)

@@ -207,8 +207,7 @@ internal fun Dual(
       pending = null
       drop.error()?.let { return warn(it) }
       val files = FileClipboardState(if (cut) ClipboardMode.Cut else ClipboardMode.Copy, drop.paths.distinct())
-      if (TransferService.enqueue(context, files, File(drop.destination))) drop.source.model.clearSelection()
-      else warn(R.string.clipboard_busy)
+      if (!drop.source.model.transfer(context, files, drop.destination)) warn(R.string.clipboard_busy)
     }
     val root = Environment.getExternalStorageDirectory().path
     val storage = stringResource(R.string.internal_storage)

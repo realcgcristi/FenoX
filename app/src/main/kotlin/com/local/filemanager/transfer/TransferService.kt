@@ -229,7 +229,7 @@ class TransferService : Service() {
       incoming: List<Attachment>? = null, plan: PastePlan? = null,
     ): Boolean {
       if (!clipboard.isActive) return false
-      if (plan == null && incoming == null && recovery == null) return Paste.request(context, clipboard, destination)
+      if (plan == null && incoming == null && recovery == null) return Paste.request(context, clipboard, destination) != null
       val current = pending.value
       if (current.isEmpty() || incoming != null) {
         try {

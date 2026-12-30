@@ -15,13 +15,13 @@ import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal enum class Choice { Both, Skip, Rename, Replace, Merge }
@@ -89,27 +89,28 @@ internal class PastePlan(
 internal object Paste {
   private val current = MutableStateFlow<Conflict?>(null)
   val conflict = current.asStateFlow()
-  private var planning: Job? = null
+  private var planning: Deferred<Boolean>? = null
 
-  fun request(context: Context, clipboard: FileClipboardState, destination: File): Boolean {
-    if (planning?.isActive == true) return false
+  fun request(context: Context, clipboard: FileClipboardState, destination: File): Deferred<Boolean>? {
+    if (!clipboard.isActive || planning?.isActive == true) return null
     val app = context.applicationContext
-    planning = CoroutineScope(Dispatchers.Main).launch {
+    return CoroutineScope(Dispatchers.Main).async {
       try {
-        val plan = withContext(Dispatchers.IO) { prepare(clipboard, destination) } ?: return@launch
+        val plan = withContext(Dispatchers.IO) { prepare(clipboard, destination) } ?: return@async false
         val error = when {
           plan.entries.isEmpty() -> app.getString(R.string.paste_skipped, plan.skipped.size)
           !TransferService.enqueue(app, clipboard, destination, plan = plan) -> app.getString(R.string.clipboard_busy)
           else -> null
         }
         if (error != null) Toast.makeText(app, error, Toast.LENGTH_SHORT).show()
+        error == null
       } catch (_: Exception) {
         Toast.makeText(app, app.getString(R.string.transfer_changed), Toast.LENGTH_LONG).show()
+        false
       } finally {
         current.value = null
       }
-    }
-    return true
+    }.also { planning = it }
   }
 
   private class Candidate(val source: File, val parent: File, val root: Int) {

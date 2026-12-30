@@ -56,13 +56,16 @@ internal fun folderLabel(folder: File): String {
 }
 
 @Composable
-internal fun TransferTo(initial: String, selection: FileClipboardState, dismiss: () -> Unit, done: () -> Unit = {}) {
+internal fun TransferTo(
+  initial: String,
+  selection: FileClipboardState,
+  dismiss: () -> Unit,
+  submit: ((FileClipboardState, String) -> Boolean)? = null,
+) {
   val context = LocalContext.current
   Destination(initial, dismiss, selection) { path ->
-    if (TransferService.enqueue(context, selection, File(path))) {
-      dismiss()
-      done()
-    } else Toast.makeText(context, R.string.clipboard_busy, Toast.LENGTH_SHORT).show()
+    val accepted = submit?.invoke(selection, path) ?: TransferService.enqueue(context, selection, File(path))
+    if (accepted) dismiss() else Toast.makeText(context, R.string.clipboard_busy, Toast.LENGTH_SHORT).show()
   }
 }
 

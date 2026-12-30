@@ -479,6 +479,7 @@ internal fun BrowserScreen(
       onRange = viewModel::range,
       onToggleEntry = { viewModel.toggleEntry(it) },
       onClearSelection = { viewModel.clearSelection() },
+      onTransfer = { selection, path -> viewModel.transfer(context, selection, path) },
       onCopySelected = { viewModel.copySelected() },
       onCutSelected = { viewModel.cutSelected() },
       onPasteHere = {
@@ -794,6 +795,7 @@ internal fun BrowserContent(
   onRange: (Int, Int, Set<String>) -> Unit = { _, _, _ -> },
   onToggleEntry: (String) -> Unit = {},
   onClearSelection: () -> Unit = {},
+  onTransfer: (FileClipboardState, String) -> Boolean = { _, _ -> false },
   onCopySelected: () -> Unit = {},
   onCutSelected: () -> Unit = {},
   onPasteHere: () -> Unit = {},
@@ -1323,6 +1325,7 @@ internal fun BrowserContent(
           backdrop = backdrop,
           selectedEntries = selectedEntries,
           clear = onClearSelection,
+          onTransfer = onTransfer,
           onReview = {
             onClearSelection()
             onReview(selectedEntries.filter { it.reviewable() })
@@ -1802,6 +1805,7 @@ private fun DotCount(count: Int) {
 @Composable
 private fun SelectionActionBar(
   clear: () -> Unit,
+  onTransfer: (FileClipboardState, String) -> Boolean,
   onReview: () -> Unit,
   backdrop: LayerBackdrop?,
   selectedEntries: List<FileEntry>,
@@ -1824,7 +1828,7 @@ private fun SelectionActionBar(
   val single = selectedEntries.singleOrNull()
   var expanded by remember { mutableStateOf(false) }
   var transfer by remember { mutableStateOf<FileClipboardState?>(null) }
-  transfer?.let { TransferTo(folder, it, { transfer = null }, clear) }
+  transfer?.let { TransferTo(folder, it, { transfer = null }, onTransfer) }
   val canShare = selectedEntries.none { it.isDirectory }
   val chosen = picks()
   val images = if (Pick.Images in chosen) imageAction(selectedEntries, clear) else null
