@@ -24,7 +24,7 @@ grab the apk from [releases](https://github.com/realcgcristi/FenoX/releases) and
 
 android 7 or newer. allow file access if you want to browse local storage. you can connect a folder through the android file picker without giving the app access to everything
 
-material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too
+material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. both styles have a true black amoled option
 
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
 
@@ -40,7 +40,15 @@ FenoX follows your phone's language. want to use a different one? go to settings
 - swipe right to go back and left to go forward. folder history is in the three dot menu
 - search by name, type or date, even inside subfolders. leave the name blank if all you remember is that it was a photo from last week
 - hold and drag to select a bunch of files, then copy, move, rename, share, zip or extract
+- keep folders open in tabs. tap the clipboard to see what you're about to paste or take a file out
+- long press a folder and tap more > folder style to pick an icon and color
 - open dual panes from the folder menu, drag files across and pick copy or move
+- tap sync in dual panes to compare two local folders. choose a direction or both ways, review what changes and decide whether to replace older files. conflicts are skipped and nothing gets deleted
+- find text inside files, use a regular expression or save a search. tap a result to jump to the matching line
+- check the storage treemap to see which folders take up space and tap a block to go deeper
+- see when a photo was taken and save a separate copy without exif
+- compare a file with an expected checksum or open it in the hex viewer
+- put a password on a zip or open one you already have. file names stay visible
 - open the folder menu to make a file or folder, show hidden files, check folder sizes or bookmark where you are
 - open a pdf, zoom into a photo or edit code with line numbers, syntax highlighting, find and replace and undo
 - undo a delete or restore files from trash. they use space until you delete them for good
@@ -50,11 +58,15 @@ FenoX follows your phone's language. want to use a different one? go to settings
 - change video speed from 0.25× to 3×. tap cc to switch audio tracks, pick subtitles or adjust their size
 - see what's eating your storage and jump into app info from the apps list
 
-the editor handles files up to 256 KiB. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
+the editor handles files up to 4 MiB. large files open in pages. tap preview in a markdown file to see the current page change as you type. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
 
 local copies and moves keep going in the background. tap the progress bar to see the queue, pause, resume or cancel. finished files stay where they are if you cancel. force stopping the app or restarting your phone clears the queue
 
-want more files on screen? turn on compact mode in settings
+want more files on screen? turn on compact mode in settings. you can also change the bottom toolbar or turn off every button to hide it
+
+using a keyboard? ctrl+t opens a tab, ctrl+tab switches and ctrl+w closes it. settings > keyboard shortcuts has the rest
+
+recently opened keeps the last 40 files and folders on your device. open it from home and tap clear history to forget them
 
 downloads opens with the most recently modified files first. tap sort to change that or reset the folder view
 
@@ -72,6 +84,8 @@ lyrics come from the song itself or a matching `.lrc` or `.ttml` file. word sync
 
 connect a folder from an installed storage provider or enter a server address under remote storage
 
+- `sftp://server/folder` for sftp. check the server fingerprint before trusting it for the session
+- `smb://server/share` for smb 2 or 3. enter your username or `DOMAIN\user`
 - `https://` for webdav
 - `ftps://` for explicit ftp over tls
 - `ftp://` for plain ftp. this sends your password and files unencrypted
@@ -98,4 +112,4 @@ forked from [nighter000/Fenox](https://github.com/nighter000/Fenox). thanks to n
 
 some translations use labels from [android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/) and [its files app](https://android.googlesource.com/platform/packages/apps/DocumentsUI/+/refs/heads/main/res/). the translations are machine-assisted. if something sounds off, [let me know](https://github.com/realcgcristi/FenoX/issues)
 
-[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights)
+[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/)
