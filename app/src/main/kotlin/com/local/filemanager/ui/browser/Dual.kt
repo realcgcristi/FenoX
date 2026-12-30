@@ -199,6 +199,8 @@ internal fun Dual(
       if (TransferService.enqueue(context, files, File(drop.destination))) drop.source.model.clearSelection()
       else warn(R.string.clipboard_busy)
     }
+    val root = Environment.getExternalStorageDirectory().path
+    val storage = stringResource(R.string.internal_storage)
     AlertDialog(
       modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
       containerColor = FmCardBg.panel(),
@@ -206,8 +208,8 @@ internal fun Dual(
       title = { Text(drop.title(), maxLines = 2, overflow = TextOverflow.MiddleEllipsis) },
       text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-          Text(stringResource(R.string.source_folder, drop.source.folder.path))
-          Text(stringResource(R.string.dual_to, drop.destination), style = MaterialTheme.typography.titleMedium)
+          Text(stringResource(R.string.source_folder, storage + drop.source.folder.path.removePrefix(root)))
+          Text(stringResource(R.string.dual_to, storage + drop.destination.removePrefix(root)), style = MaterialTheme.typography.titleMedium)
         }
       },
       confirmButton = {
