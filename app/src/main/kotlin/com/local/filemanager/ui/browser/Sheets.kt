@@ -28,8 +28,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.ui.theme.FmTextPrimary
 import com.local.filemanager.ui.theme.crystal
-import com.local.filemanager.ui.theme.panel
-import com.local.filemanager.ui.theme.popup
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,9 +36,8 @@ internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composab
   ModalBottomSheet(
     onDismissRequest = dismiss,
     sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
-    modifier = Modifier.popup(shape),
     shape = shape,
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow.panel(),
+    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     contentColor = FmTextPrimary,
   ) {
     Column(
