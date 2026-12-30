@@ -77,7 +77,7 @@ internal fun Icon(
     return
   }
   val accent = when (imageVector.name) {
-    "Rounded.Grain", "Rounded.MoreVert" -> modifier.drawWithContent {
+    "Rounded.Grain" -> modifier.drawWithContent {
       drawContent()
       drawCircle(Signal, radius = size.minDimension / 12f, alpha = tint.alpha)
     }

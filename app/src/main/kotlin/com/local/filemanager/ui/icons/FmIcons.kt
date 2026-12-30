@@ -136,9 +136,21 @@ fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadg
   }
   Box(modifier.size(40.dp), contentAlignment = Alignment.Center) {
     val fill = tint.takeOrElse { MaterialTheme.colorScheme.primary }
-    if (LocalDots.current && tint == Color.Unspecified && symbol == null) {
+    if (LocalDots.current) {
       Glyph(Doticon.Folder, Modifier.fillMaxSize().padding(1.dp), fill)
-    } else Icon(Icons.Rounded.Folder, null, Modifier.fillMaxSize(), fill)
+      if (symbol != null) {
+        Box(
+          Modifier.align(Alignment.BottomEnd).fillMaxSize(.48f)
+            .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape).padding(2.dp)
+            .background(fill, CircleShape),
+          contentAlignment = Alignment.Center,
+        ) {
+          Icon(symbol, null, Modifier.fillMaxSize(.72f), if (fill.luminance() > .18f) Color.Black else Color.White)
+        }
+      }
+      return@Box
+    }
+    Icon(Icons.Rounded.Folder, null, Modifier.fillMaxSize(), fill)
     if (symbol != null) {
       Icon(symbol, null, Modifier.padding(top = 4.dp).fillMaxSize(0.45f), if (fill.luminance() > 0.18f) Color.Black else Color.White)
     }
