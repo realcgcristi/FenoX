@@ -173,6 +173,10 @@ class SettingsStore private constructor(context: Context) {
     _toolbar.value = tools
   }
 
+  internal var rules: String
+    get() = prefs.getString("download_rules", null) ?: "[]"
+    set(value) { prefs.edit().putString("download_rules", value).apply() }
+
   var tabs: String
     get() = prefs.getString("tabs", null) ?: "[]"
     set(value) { prefs.edit().putString("tabs", value).apply() }

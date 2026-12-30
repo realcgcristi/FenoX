@@ -65,12 +65,14 @@ private fun suggest(file: File) = when (fileKindFor(file.name)) {
 
 private class Download(val file: File, val group: String, val signature: String, val size: Long)
 
-private fun downloads(root: File, check: () -> Unit): List<Download> {
+private fun downloads(root: File, rule: Rule?, check: () -> Unit): List<Download> {
   val folder = File(root, Environment.DIRECTORY_DOWNLOADS)
   if (!folder.available(root)) return emptyList()
+  val now = System.currentTimeMillis()
   return folder.listFiles().orEmpty().mapNotNull { file ->
     check()
-    val group = suggest(file) ?: return@mapNotNull null
+    if (rule != null && !rule.accepts(file, now)) return@mapNotNull null
+    val group = rule?.folder?.path ?: suggest(file) ?: return@mapNotNull null
     if (file.isHidden || !file.isFile || FileOperations.staging(file.path) || TransferService.inUse(file.path)) return@mapNotNull null
     runCatching { Download(file, group, Trash.signature(file), file.length()) }.getOrNull()
   }.sortedWith(compareBy({ it.group }, { it.file.name.lowercase() }))
@@ -126,11 +128,17 @@ internal fun Organize(dismiss: () -> Unit, finish: (String, Undo.Action?) -> Uni
   val root = Environment.getExternalStorageDirectory()
   val scope = rememberCoroutineScope()
   var busy by remember { mutableStateOf(false) }
-  val files by produceState<List<Download>?>(null) {
-    value = withContext(Dispatchers.IO) { downloads(root) { ensureActive() } }
+  val store = SettingsStore.get(context)
+  var active by remember { mutableStateOf<Rule?>(null) }
+  val rule = active
+  val files = key(rule) {
+    val result by produceState<List<Download>?>(null) {
+      value = withContext(Dispatchers.IO) { downloads(root, rule) { ensureActive() } }
+    }
+    result
   }
-  var destinations by remember { mutableStateOf(emptyMap<String, File>()) }
-  val excluded = remember { mutableStateMapOf<Download, Boolean>() }
+  var destinations by remember(rule) { mutableStateOf(emptyMap<String, File>()) }
+  val excluded = remember(rule) { mutableStateMapOf<Download, Boolean>() }
   var picking by remember { mutableStateOf<String?>(null) }
   val plan = key(files, destinations) {
     val input = files
@@ -139,9 +147,10 @@ internal fun Organize(dismiss: () -> Unit, finish: (String, Undo.Action?) -> Uni
       if (input != null) value = withContext(Dispatchers.IO) {
         input.map { item ->
           ensureActive()
-          val folder = custom[item.group] ?: File(root, item.group)
+          val folder = custom[item.group] ?: rule?.folder ?: File(root, item.group)
           val target = File(folder, item.file.name)
-          Plan(item, target, target.exists(), stamp(folder.path, true))
+          val blocked = target.exists() || rule != null && !runCatching { folder.available(root) }.getOrDefault(false)
+          Plan(item, target, blocked, stamp(folder.path, true))
         }
       }
     }
@@ -159,8 +168,9 @@ internal fun Organize(dismiss: () -> Unit, finish: (String, Undo.Action?) -> Uni
     title = { Text(stringResource(R.string.smart_downloads)) },
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Rules(store, rule, busy) { active = it }
         if (busy || plan == null) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
-        if (plan?.isEmpty() == true) Text(stringResource(R.string.smart_empty))
+        if (plan?.isEmpty() == true) Text(stringResource(if (rule == null) R.string.smart_empty else R.string.search_no_match))
         if (!plan.isNullOrEmpty()) {
           LazyColumn(Modifier.heightIn(max = 400.dp).weight(1f, fill = false)) {
             item {
@@ -178,7 +188,7 @@ internal fun Organize(dismiss: () -> Unit, finish: (String, Undo.Action?) -> Uni
                   else -> ToggleableState.Indeterminate
                 }
                 val dest = rows.first().target.parentFile!!
-                val label = dest.relativeTo(root).path.ifEmpty { stringResource(R.string.internal_storage) }
+                val label = dest.relativeToOrNull(root)?.path?.takeIf { it.isNotBlank() } ?: stringResource(R.string.internal_storage)
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp).background(colors.surfaceContainerHighest.panel(), shape),
                   verticalAlignment = Alignment.CenterVertically) {
                   val action = stringResource(if (state == ToggleableState.On) R.string.archive_none else R.string.select_all)
@@ -238,7 +248,7 @@ internal fun Organize(dismiss: () -> Unit, finish: (String, Undo.Action?) -> Uni
     },
   )
   picking?.let { group ->
-    Destination(root.path, { picking = null }) {
+    Destination(destinations[group]?.path ?: rule?.folder?.path ?: root.path, { picking = null }) {
       destinations = destinations + (group to File(it))
       picking = null
     }
