@@ -246,6 +246,9 @@ import com.local.filemanager.ui.theme.FmAppBar
 import com.local.filemanager.ui.theme.DotMeter
 import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.LocalDots
+import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.MetroBar
+import com.local.filemanager.ui.theme.MetroButton
 import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.ui.theme.FmAppBarContent
@@ -862,6 +865,9 @@ internal fun BrowserContent(
   val messages = rememberCoroutineScope()
   val local = LocalContext.current
   val resources = LocalResources.current
+  val metro = LocalMetro.current
+  val downloads = state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path
+  val hint = !state.isRoot && !searchActive && !clipboard.isActive && (!metro || downloads)
   var landed by rememberSaveable(tab) { mutableStateOf(false) }
   var marked by remember(tab) { mutableStateOf<String?>(null) }
   LaunchedEffect(tab, state.loading) {
@@ -872,7 +878,6 @@ internal fun BrowserContent(
       landed = true
       snackbarHostState.showSnackbar(resources.getString(R.string.paste_error_not_found))
     } else {
-      val hint = !state.isRoot && !searchActive && !clipboard.isActive
       list.scrollToItem(index + if (hint) 1 else 0)
       landed = true
       marked = target
@@ -919,11 +924,19 @@ internal fun BrowserContent(
 
   val glass = LocalGlass.current
   val dots = LocalDots.current
+  val metroTools = if (metro && !clipboard.isActive && state.hasAccess) tools(store) else emptyList()
   val backdrop = rememberGlass()
   val keyboard = LocalSoftwareKeyboardController.current
   val deep = state.recursive && state.filtering
-  val downloads = state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path
-  val selectionMode = state.selectedPaths.isNotEmpty()
+  var choosing by rememberSaveable(state.path) { mutableStateOf(false) }
+  val selectionMode = choosing || state.selectedPaths.isNotEmpty()
+  LaunchedEffect(choosing, state.selectedPaths.isEmpty(), state.entries.isEmpty()) {
+    if (choosing && (state.selectedPaths.isNotEmpty() || state.entries.isEmpty())) choosing = false
+  }
+  fun cancelSelection() {
+    choosing = false
+    onClearSelection()
+  }
   val writable = !state.busy && !state.searching && !state.loading && state.hasAccess && state.error == null
   val selectedEntries = if (selectionMode) state.selectedEntries else emptyList()
 
@@ -951,7 +964,7 @@ internal fun BrowserContent(
       Command.Previous -> tabs?.step(-1)
       Command.Settings -> onOpenSettings()
       Command.Escape -> when {
-        selectionMode -> onClearSelection()
+        selectionMode -> cancelSelection()
         searchActive -> {
           onClearSearch()
           searchActive = false
@@ -962,7 +975,7 @@ internal fun BrowserContent(
     true
   }
 
-  BackHandler(enabled = selectionMode) { onClearSelection() }
+  BackHandler(enabled = selectionMode) { cancelSelection() }
   BackHandler(enabled = !selectionMode && searchActive) {
     onClearSearch()
     searchActive = false
@@ -970,7 +983,8 @@ internal fun BrowserContent(
 
   val path = @Composable {
     if (tabs != null && tabs.entries.size > 1 && !searchActive && !selectionMode) TabStrip(tabs)
-    BreadcrumbBar(
+    if (metro) MetroPath(state, onNavigateHome, onOpenPath, grid, onToggleGrid)
+    else BreadcrumbBar(
       state = state,
       onNavigateHome = onNavigateHome,
       onSegmentClick = onOpenPath,
@@ -982,7 +996,7 @@ internal fun BrowserContent(
   }
   Scaffold(
     modifier = modifier,
-    containerColor = if (glass || dots) MaterialTheme.colorScheme.surface else FmCardBg,
+    containerColor = if (glass || dots || metro) MaterialTheme.colorScheme.surface else FmCardBg,
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
       BrowserBar(
@@ -990,6 +1004,13 @@ internal fun BrowserContent(
         path = path,
         title = {
           when {
+            metro && !searchActive -> Text(
+              if (state.isRoot) stringResource(R.string.metro_phone).lowercase(resources.configuration.locales[0])
+              else state.folderName,
+              style = if (compact) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displayMedium,
+              maxLines = 1,
+              overflow = TextOverflow.MiddleEllipsis,
+            )
             selectionMode && dots -> SelectionTitle(state.selectedPaths.size)
             selectionMode -> {
               Text(
@@ -1039,7 +1060,7 @@ internal fun BrowserContent(
         navigationIcon = {
           IconButton(
             onClick = when {
-              selectionMode -> onClearSelection
+              selectionMode -> ::cancelSelection
               searchActive -> ({
                 onClearSearch()
                 searchActive = false
@@ -1053,10 +1074,16 @@ internal fun BrowserContent(
         },
         actions = {
           when {
-            selectionMode -> TextButton(
-              enabled = !state.busy && !state.allSelected,
-              onClick = onSelectAll,
-            ) { Text(stringResource(R.string.select_all)) }
+            selectionMode -> {
+              if (metro && !searchActive) Text(
+                stringResource(R.string.selected_count, state.selectedPaths.size),
+                style = MaterialTheme.typography.bodyMedium, maxLines = 1,
+              )
+              TextButton(
+                enabled = !state.busy && !state.allSelected,
+                onClick = onSelectAll,
+              ) { Text(stringResource(R.string.select_all)) }
+            }
             searchActive -> {
               IconButton(
                 modifier = Modifier.label(R.string.clear_search),
@@ -1070,12 +1097,12 @@ internal fun BrowserContent(
               }
             }
             else -> {
-              IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
+              if (Tool.Search !in metroTools) IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
                 SearchGlyph()
               }
               Box {
                 val order = stringResource(if (state.added) R.string.just_added else sortLabelRes(state.sort))
-                IconButton(
+                if (Tool.Sort !in metroTools) IconButton(
                   onClick = { sortExpanded = true },
                   modifier = Modifier.label(R.string.sort).semantics { stateDescription = order },
                 ) {
@@ -1127,7 +1154,7 @@ internal fun BrowserContent(
                 }
               }
               Box {
-                IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) {
+                if (metroTools.isEmpty()) IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) {
                   MoreGlyph()
                 }
                 ActionMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
@@ -1297,7 +1324,7 @@ internal fun BrowserContent(
             onClearSelection()
             onReview(selectedEntries.filter { it.reviewable() })
           },
-          enabled = !state.busy && !state.searching,
+          enabled = !state.busy && !state.searching && selectedEntries.isNotEmpty(),
           onCopy = onCopySelected,
           onCut = onCutSelected,
           onRename = { selectedEntries.singleOrNull()?.let(onStartRename) ?: onBatch() },
@@ -1320,13 +1347,16 @@ internal fun BrowserContent(
         Clipboard(clipboard, state.path, backdrop, writable, onClearClipboard, onPasteHere)
       } else if (!searchActive && state.hasAccess) {
         val recent = LocalOpened.current
-        Toolbar(store, backdrop, writable) { tool ->
+        Toolbar(store, backdrop, writable, selectable = writable && state.entries.isNotEmpty(),
+          more = { moreExpanded = true }) { tool ->
           when (tool) {
             Tool.Tabs -> tabs?.visible = true
             Tool.Folder -> onCreate(true)
             Tool.File -> onCreate(false)
             Tool.Panes -> onDual()
             Tool.Search -> searchActive = true
+            Tool.Sort -> sortExpanded = true
+            Tool.Select -> choosing = true
             Tool.Refresh -> onRefresh()
             Tool.Recent -> recent()
             Tool.History -> history = true
@@ -1348,7 +1378,7 @@ internal fun BrowserContent(
       modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.ground().padding(insets))
         .then(if (searchActive) Modifier.imePadding() else Modifier),
     ) {
-      if (!glass) path()
+      if (!glass && !metro) path()
       if (searchActive && !selectionMode) {
         Row(
           Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
@@ -1447,7 +1477,6 @@ internal fun BrowserContent(
           }
         }
         else -> Box(folders) {
-          val hint = !state.isRoot && !searchActive && !clipboard.isActive
           val inset = grid || glass || dots
           LazyVerticalGrid(
             state = list,
@@ -1455,15 +1484,16 @@ internal fun BrowserContent(
             modifier = Modifier.fillMaxSize().onSizeChanged { width = it.width }.source(backdrop)
               .pinch(::resize).range(list, state, inset, onRange).then(if (glass) {
                 if (overlay) Modifier.ground() else Modifier
-              } else if (dots) Modifier else Modifier.background(FmCardBg)),
+              } else if (dots || metro) Modifier else Modifier.background(FmCardBg)),
             verticalArrangement = Arrangement.spacedBy(when {
+              metro && grid -> 8.dp
               dots -> if (grid) 4.dp else 0.dp
               glass -> if (compact) 3.dp else 6.dp
               else -> 0.dp
             }),
             horizontalArrangement = Arrangement.spacedBy(when {
               dots && grid -> 4.dp
-              glass && grid -> 8.dp
+              (glass || metro) && grid -> 8.dp
               else -> 0.dp
             }),
             contentPadding = PaddingValues(
@@ -1656,6 +1686,22 @@ private fun BrowserBar(
   navigationIcon: @Composable () -> Unit,
   actions: @Composable RowScope.() -> Unit,
 ) {
+  if (LocalMetro.current) {
+    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(end = 4.dp)) {
+      Row(verticalAlignment = Alignment.Bottom) {
+        Column(Modifier.weight(1f)) { path() }
+        navigationIcon()
+      }
+      Row(
+        Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = 16.dp, end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Box(Modifier.weight(1f)) { title() }
+        Row(verticalAlignment = Alignment.CenterVertically, content = actions)
+      }
+    }
+    return
+  }
   if (!LocalGlass.current) {
     TopAppBar(
       title = title,
@@ -1737,13 +1783,22 @@ private fun SelectionActionBar(
   val single = selectedEntries.singleOrNull()
   var expanded by remember { mutableStateOf(false) }
   val canShare = selectedEntries.none { it.isDirectory }
-  Box(Modifier.fillMaxWidth().dock().navigationBarsPadding().padding(12.dp), contentAlignment = Alignment.Center) {
-    SelectionDock(backdrop) {
-      SelectionAction(stringResource(R.string.action_copy), enabled, onCopy) { CopyGlyph() }
-      SelectionAction(stringResource(R.string.action_cut), enabled, onCut) { CutGlyph() }
-      SelectionAction(stringResource(R.string.action_delete), enabled, onDelete, destructive = true) { DeleteGlyph() }
+  val metro = LocalMetro.current
+  val inset = if (metro) Modifier else Modifier.dock().navigationBarsPadding().padding(12.dp)
+  Box(Modifier.fillMaxWidth().then(inset), contentAlignment = Alignment.Center) {
+    SelectionDock(backdrop, more = { if (enabled) expanded = true }) {
+      if (metro) {
+        MetroButton(label = R.string.action_delete, onClick = onDelete, enabled = enabled) { DeleteGlyph() }
+        MetroButton(label = R.string.action_cut, onClick = onCut, enabled = enabled) { CutGlyph() }
+        MetroButton(label = R.string.action_copy, onClick = onCopy, enabled = enabled) { CopyGlyph() }
+        MetroButton(label = R.string.action_share, onClick = onQuickShare, enabled = enabled && canShare) { ShareGlyph() }
+      } else {
+        SelectionAction(stringResource(R.string.action_copy), enabled, onCopy) { CopyGlyph() }
+        SelectionAction(stringResource(R.string.action_cut), enabled, onCut) { CutGlyph() }
+        SelectionAction(stringResource(R.string.action_delete), enabled, onDelete, destructive = true) { DeleteGlyph() }
+      }
       Box {
-        SelectionAction(stringResource(R.string.action_more), enabled, { expanded = true }) { MoreGlyph() }
+        if (!metro) SelectionAction(stringResource(R.string.action_more), enabled, { expanded = true }) { MoreGlyph() }
         if (expanded) BrowserSheet(
           title = single?.name ?: stringResource(R.string.selected_count, selectedEntries.size),
           dismiss = { expanded = false },
@@ -1836,7 +1891,11 @@ private fun SelectionActionBar(
 }
 
 @Composable
-private fun SelectionDock(backdrop: LayerBackdrop?, actions: @Composable RowScope.() -> Unit) {
+private fun SelectionDock(backdrop: LayerBackdrop?, more: () -> Unit, actions: @Composable RowScope.() -> Unit) {
+  if (LocalMetro.current) {
+    MetroBar(onMore = more, content = actions)
+    return
+  }
   if (LocalDots.current) {
     Dock(actions)
     return
@@ -2371,11 +2430,12 @@ private fun FileRow(
 ) {
   val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
   val dots = LocalDots.current
+  val metro = LocalMetro.current
   val highlight = if (dots) MaterialTheme.colorScheme.surfaceContainerHighest
     else MaterialTheme.colorScheme.secondaryContainer
   val glass = LocalGlass.current
   val scale by animateFloatAsState(
-    if (selected) 0.88f else 1f,
+    if (selected && !metro) 0.88f else 1f,
     animationSpec = spring(dampingRatio = 0.62f, stiffness = 520f),
   )
   val shape = if (dots && !grid) {
@@ -2383,7 +2443,9 @@ private fun FileRow(
     val bottom = if (last) 22.dp else 0.dp
     RoundedCornerShape(top, top, bottom, bottom)
   } else RoundedCornerShape(if (dots) 16.dp else if (grid) 24.dp else 22.dp)
-  val surface = if (glass) {
+  val surface = if (metro) {
+    if (marked) Modifier.border(2.dp, FmPrimary) else Modifier
+  } else if (glass) {
     val ring = if (selected || marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier
     Modifier.crystal(shape).then(ring)
   } else {
@@ -2433,21 +2495,29 @@ private fun FileRow(
       scaleX = scale
       scaleY = scale
     }
+    val side = if (compact) 44.dp else 64.dp
     if (entry.isDirectory) {
-      val size = icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass || dots) 44.dp else 40.dp)
-      StyledFolder(entry.path, size) { FolderThumbnail(folder, size, badgeFor(entry.name)) }
+      val size = when {
+        metro && grid -> icon.fillMaxSize()
+        metro -> icon.size(side)
+        else -> icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass || dots) 44.dp else 40.dp)
+      }
+      StyledFolder(entry.path, size) {
+        if (metro) MetroFolder(folder?.count, size)
+        else FolderThumbnail(folder, size, badgeFor(entry.name))
+      }
     } else {
       var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
       val label = stringResource(R.string.quick_look) + " · " + entry.name
       val preview = if (enabled && !selectionMode) {
         Modifier.onGloballyPositioned { coordinates = it }
           .semantics { contentDescription = label }
-          .clip(RoundedCornerShape(14.dp))
+          .clip(RoundedCornerShape(if (metro) 0.dp else 14.dp))
           .clickable(role = Role.Button) {
             onQuickLook(coordinates?.takeIf { it.isAttached }?.boundsInWindow())
           }
       } else Modifier
-      val frame = if (grid) icon.fillMaxSize() else icon.size(if (compact) 34.dp else 44.dp)
+      val frame = if (grid) icon.fillMaxSize() else icon.size(if (metro) side else if (compact) 34.dp else 44.dp)
       Thumbnail(entry, frame.then(preview))
     }
   }
@@ -2496,7 +2566,9 @@ private fun FileRow(
     Column(target.padding(if (glass) 7.dp else 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
       Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
         visual()
-        if (selectionMode) {
+        if (selectionMode && metro) {
+          MetroCheck(selected, Modifier.align(Alignment.TopStart).background(FmAppBar).padding(3.dp).size(22.dp))
+        } else if (selectionMode) {
           check(Modifier.align(Alignment.TopEnd).size(28.dp)
             .background(FmCardBg, RoundedCornerShape(50)).padding(3.dp))
         }
@@ -2509,6 +2581,21 @@ private fun FileRow(
         section, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         style = MaterialTheme.typography.titleSmall, color = FmTextSecondary,
       )
+      if (metro) {
+        Row(
+          target.padding(horizontal = 16.dp, vertical = 4.dp),
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          if (selectionMode) MetroCheck(selected, Modifier.size(22.dp))
+          visual()
+          Column(Modifier.weight(1f)) {
+            val show = !entry.isDirectory || sizes || included != null || parent != null
+            MetroDetails(entry.name, entry.isDirectory, date, detail.takeIf { show }, compact)
+            TagLabels(tags, entry.path, false)
+          }
+        }
+        return@Column
+      }
       Row(
         target.padding(horizontal = if (glass || dots) 12.dp else 16.dp, vertical = when {
           compact -> 6.dp

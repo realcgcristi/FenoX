@@ -27,12 +27,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.ui.theme.FmTextPrimary
+import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.crystal
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-  val shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+  val shape = if (LocalMetro.current) RoundedCornerShape(0.dp) else RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
   ModalBottomSheet(
     onDismissRequest = dismiss,
     sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
@@ -59,7 +60,7 @@ internal fun SheetAction(
   leadingIcon: @Composable () -> Unit,
   onClick: () -> Unit,
 ) {
-  val shape = RoundedCornerShape(18.dp)
+  val shape = RoundedCornerShape(if (LocalMetro.current) 0.dp else 18.dp)
   Row(
     Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape).crystal(shape)
       .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),

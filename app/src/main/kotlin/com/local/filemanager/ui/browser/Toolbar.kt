@@ -36,13 +36,17 @@ internal enum class Tool(val title: Int, val icon: ImageVector) {
   Refresh(R.string.refresh, Icons.Rounded.Refresh),
   History(R.string.folder_history, Icons.Rounded.FolderOpen),
   Settings(R.string.settings, Icons.Rounded.Settings),
+  Select(R.string.select_item, Icons.Rounded.Checklist),
+  Sort(R.string.sort, Icons.Rounded.SwapVert),
 }
 
 @Composable
-private fun tools(settings: SettingsStore): List<Tool> {
+internal fun tools(settings: SettingsStore): List<Tool> {
   val names by settings.toolbar.collectAsStateWithLifecycle()
-  return remember(names) {
-    names?.mapNotNull { name -> Tool.entries.find { it.name == name } } ?: Tool.entries.take(4)
+  val metro = LocalMetro.current
+  return remember(names, metro) {
+    names?.mapNotNull { name -> Tool.entries.find { it.name == name } }
+      ?: if (metro) listOf(Tool.Folder, Tool.Select, Tool.Sort, Tool.Search) else Tool.entries.take(4)
   }
 }
 
@@ -78,10 +82,27 @@ internal fun Toolbar(
   settings: SettingsStore,
   backdrop: LayerBackdrop?,
   writable: Boolean,
+  selectable: Boolean,
+  more: () -> Unit,
   perform: (Tool) -> Unit,
 ) {
   val tools = tools(settings)
   if (tools.isEmpty()) return
+  fun available(tool: Tool) = when (tool) {
+    Tool.Select -> selectable
+    Tool.Folder, Tool.File, Tool.Panes -> writable
+    else -> true
+  }
+  if (LocalMetro.current) {
+    MetroBar(onMore = more) {
+      for (tool in tools) {
+        MetroButton(label = tool.title, onClick = { perform(tool) }, enabled = available(tool)) {
+          Icon(tool.icon, null, Modifier.size(20.dp))
+        }
+      }
+    }
+    return
+  }
   val colors = MaterialTheme.colorScheme
   Box(Modifier.fillMaxWidth().dock().navigationBarsPadding()
     .padding(horizontal = 12.dp, vertical = if (LocalDots.current) 12.dp else 6.dp),
@@ -90,7 +111,7 @@ internal fun Toolbar(
       val tabs = LocalTabs.current
       Dock {
         for (tool in tools) {
-          val enabled = writable || tool !in listOf(Tool.Folder, Tool.File, Tool.Panes)
+          val enabled = available(tool)
           val active = tool == Tool.Tabs && tabs != null && tabs.entries.any { it.tab == tabs.active }
           IconButton(
             onClick = { perform(tool) }, enabled = enabled,
@@ -115,7 +136,7 @@ internal fun Toolbar(
     ) {
       Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         tools.forEach { tool ->
-          val enabled = writable || (tool != Tool.Folder && tool != Tool.File && tool != Tool.Panes)
+          val enabled = available(tool)
           IconButton(onClick = { perform(tool) }, enabled = enabled, modifier = Modifier.crystal()) {
             Icon(tool.icon, stringResource(tool.title))
           }
