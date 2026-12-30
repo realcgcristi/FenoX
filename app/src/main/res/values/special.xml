@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_info">App info</string>
+    <string name="copy_package">Copy package name</string>
+    <string name="package_copied">Package name copied</string>
+</resources>

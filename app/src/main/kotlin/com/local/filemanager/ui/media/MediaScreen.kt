@@ -7,7 +7,7 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,6 +44,8 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -66,6 +68,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -86,6 +89,7 @@ import com.local.filemanager.data.MediaBucket
 import com.local.filemanager.data.MediaItem
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.transfer.TransferService
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.data.SettingsStore
@@ -125,6 +129,7 @@ import java.util.Locale
 
 @Composable
 fun MediaScreen(
+  onBrowse: (String) -> Unit,
   onReview: (List<FileEntry>) -> Unit,
   viewModel: MediaViewModel,
   onBack: () -> Unit,
@@ -140,6 +145,26 @@ fun MediaScreen(
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
   val openFailed = stringResource(R.string.media_open_failed)
+  var options by remember { mutableStateOf<Pair<MediaItem, MediaBucket?>?>(null) }
+
+  val resources = LocalResources.current
+  LaunchedEffect(viewModel, resources) {
+    viewModel.events.collectLatest { change ->
+      val moved = change.removed.size
+      val message = when {
+        change.restoring && change.failed > 0 -> resources.getString(R.string.bin_undo_failed, change.failed)
+        change.restoring -> resources.getString(R.string.bin_restored)
+        change.failed > 0 -> resources.getString(R.string.trash_failed, moved, moved + change.failed)
+        else -> resources.getString(R.string.review_moved, moved)
+      }
+      snackbarHostState.currentSnackbarData?.dismiss()
+      val result = snackbarHostState.showSnackbar(
+        message, actionLabel = if (moved > 0) resources.getString(R.string.editor_undo) else null,
+        duration = SnackbarDuration.Long,
+      )
+      if (result == SnackbarResult.ActionPerformed) viewModel.undo(change.removed)
+    }
+  }
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onResume() }
   LaunchedEffect(viewModel) {
@@ -148,6 +173,32 @@ fun MediaScreen(
 
   BackHandler(enabled = state.selectedBucket != null) { viewModel.closeBucket() }
 
+  fun open(item: MediaItem) {
+    when (state.kind) {
+      MediaKind.Image -> if (!openMedia(context, item)) {
+        scope.launch { snackbarHostState.showSnackbar(openFailed) }
+      }
+      MediaKind.Video -> onPlayVideo(item.uri, item.name)
+      MediaKind.Audio -> {
+        val index = state.items.indexOf(item)
+        if (index >= 0) onPlayAudio(state.items.map { it.toAudioTrack() }, index)
+      }
+    }
+  }
+
+  options?.let { (item, bucket) ->
+    key(item.uri, bucket?.id) {
+      MediaOptions(
+        item, bucket, state, onBrowse, ::open, onReview, viewModel::move,
+        play = { onPlayAudio(it.map { track -> track.toAudioTrack() }, 0) },
+        album = { id ->
+          viewModel.setQuery("")
+          viewModel.openBucket(id)
+        },
+        dismiss = { options = null },
+      )
+    }
+  }
   MediaContent(
     state = state,
     snackbarHostState = snackbarHostState,
@@ -168,19 +219,8 @@ fun MediaScreen(
     onSortChange = { viewModel.setSort(it) },
     gridColumns = gridColumns,
     onGridColumnsChange = onGridColumnsChange,
-    onOpenItem = { item ->
-      when (state.kind) {
-        MediaKind.Image -> if (!openMedia(context, item)) {
-          scope.launch { snackbarHostState.showSnackbar(openFailed) }
-        }
-        MediaKind.Video -> onPlayVideo(item.uri, item.name)
-        MediaKind.Audio -> {
-          // Queue = the items as currently displayed (sorted / filtered).
-          val index = state.items.indexOf(item)
-          if (index >= 0) onPlayAudio(state.items.map { it.toAudioTrack() }, index)
-        }
-      }
-    },
+    onOpenItem = { if (!state.busy) open(it) },
+    onOptions = { item, bucket -> if (!state.busy) options = item to bucket },
     modifier = modifier,
   )
 }
@@ -205,6 +245,7 @@ internal fun MediaContent(
   onQueryChange: (String) -> Unit,
   onSortChange: (SortOption) -> Unit,
   onOpenItem: (MediaItem) -> Unit,
+  onOptions: (MediaItem, MediaBucket?) -> Unit = { _, _ -> },
   onReview: () -> Unit = {},
   gridColumns: Int = SettingsStore.DEFAULT_GRID_COLUMNS,
   onGridColumnsChange: (Int) -> Unit = {},
@@ -382,7 +423,7 @@ internal fun MediaContent(
         if (state.selectedBucket != null && !searchActive) {
           Breadcrumb(state.kind, state.selectedBucket.name, backdrop, onNavigateHome, onCloseBucket)
         }
-        if (state.loading) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+        if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
       }
     },
   ) { innerPadding ->
@@ -406,11 +447,11 @@ internal fun MediaContent(
         ) {
           if (inBucket) {
             items(state.items, key = { it.id }) { item ->
-              MediaCell(item, state.kind, thumbnailSizePx) { onOpenItem(item) }
+              MediaCell(item, state.kind, thumbnailSizePx, onOptions = onOptions) { onOpenItem(item) }
             }
           } else {
             items(state.buckets, key = { it.id }) { bucket ->
-              MediaCell(bucket.cover, state.kind, thumbnailSizePx, bucket) {
+              MediaCell(bucket.cover, state.kind, thumbnailSizePx, bucket, onOptions) {
                 if (searchActive) closeSearch()
                 onOpenBucket(bucket.id)
               }
@@ -464,12 +505,18 @@ private fun MediaCell(
   kind: MediaKind,
   sizePx: Int,
   bucket: MediaBucket? = null,
+  onOptions: (MediaItem, MediaBucket?) -> Unit,
   onClick: () -> Unit,
 ) {
+  val touch = Modifier.combinedClickable(
+    onClick = onClick,
+    onLongClickLabel = stringResource(R.string.more_options),
+    onLongClick = { onOptions(item, bucket) },
+  )
   val tile = if (LocalGlass.current) {
-    Modifier.crystal(RoundedCornerShape(20.dp)).clickable(onClick = onClick)
+    Modifier.crystal(RoundedCornerShape(20.dp)).then(touch)
       .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 10.dp)
-  } else Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)
+  } else Modifier.clip(RoundedCornerShape(12.dp)).then(touch)
   Column(modifier = Modifier.fillMaxWidth().then(tile)) {
     Box(
       Modifier.fillMaxWidth().aspectRatio(if (kind == MediaKind.Video) 1.4f else 1f)

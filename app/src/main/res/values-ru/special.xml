@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_info">О приложении</string>
+    <string name="copy_package">Копировать имя пакета</string>
+    <string name="package_copied">Имя пакета скопировано</string>
+</resources>

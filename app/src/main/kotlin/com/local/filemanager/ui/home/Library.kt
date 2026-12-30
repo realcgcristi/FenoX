@@ -48,6 +48,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -76,6 +77,10 @@ import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.browser.AppOptions
+import com.local.filemanager.ui.browser.BrowserSheet
+import com.local.filemanager.ui.browser.Detail
+import com.local.filemanager.ui.browser.External
 import com.local.filemanager.ui.icons.AppsIcon
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.theme.LocalGlass
@@ -185,6 +190,14 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
     }
   }
 
+  var options by remember(apps) { mutableStateOf<Entry?>(null) }
+  options?.let { entry ->
+    if (apps) AppOptions(entry.name, entry.uri.schemeSpecificPart) { options = null }
+    else BrowserSheet(entry.name, { options = null }) {
+      Detail(entry.detail)
+      External(entry.name, entry.uri, entry.mime ?: "*/*") { options = null }
+    }
+  }
   val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
   Scaffold(
     modifier = if (LocalGlass.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
@@ -235,6 +248,8 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
                 else Thumbnail(entry.uri, entry.name, entry.mime, entry.modified, entry.bytes)
               },
               supportingContent = { Text(entry.detail, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+              onLongClick = { options = entry },
+              onLongClickLabel = stringResource(R.string.more_options),
               onClick = {
                 val intent = if (apps) {
                   Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, entry.uri)

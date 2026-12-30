@@ -2,12 +2,20 @@ package com.local.filemanager.ui.media
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.MediaBucket
 import com.local.filemanager.data.MediaItem
 import com.local.filemanager.data.MediaKind
+import com.local.filemanager.data.StorageItem
+import com.local.filemanager.data.Trash
+import com.local.filemanager.data.TrashItem
+import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.browser.SortOption
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,6 +26,7 @@ data class MediaUiState(
   val kind: MediaKind,
   val loading: Boolean = true,
   val hasAccess: Boolean = true,
+  val busy: Boolean = false,
   /** Buckets after sorting & search filtering. */
   val buckets: List<MediaBucket> = emptyList(),
   val selectedBucket: MediaBucket? = null,
@@ -27,13 +36,18 @@ data class MediaUiState(
   val sort: SortOption = SortOption.DateNewest,
 )
 
+internal data class MediaChange(val removed: List<TrashItem>, val failed: Int, val restoring: Boolean)
+
 class MediaViewModel(
   private val repository: FileRepository,
   val kind: MediaKind,
 ) : ViewModel() {
 
   private var rawBuckets: List<MediaBucket> = emptyList()
-  private var loaded = false
+  private var version = -1L
+  private var loading: Job? = null
+  private val changes = Channel<MediaChange>(Channel.BUFFERED)
+  internal val events = changes.receiveAsFlow()
 
   private val _uiState = MutableStateFlow(MediaUiState(kind = kind))
   val uiState: StateFlow<MediaUiState> = _uiState.asStateFlow()
@@ -42,16 +56,49 @@ class MediaViewModel(
     load()
   }
 
-  /** Reload when storage access changed (e.g. granted on the Home screen) or a previous load failed. */
   fun onResume() {
     val access = repository.hasStorageAccess()
     val state = _uiState.value
-    if (state.hasAccess != access || (!loaded && !state.loading)) {
+    if (state.hasAccess != access || (access && version != repository.version && !state.loading)) {
       load()
     }
   }
 
   fun refresh() = load()
+
+  internal fun move(files: List<StorageItem>) = change {
+    val removed = files.mapNotNull { item ->
+      if (TransferService.inUse(item.path) || !item.matches()) null else Trash.move(listOf(item.path)).singleOrNull()
+    }
+    val paths = removed.map { it.path }
+    FileClipboard.prune(paths)
+    notify(paths)
+    MediaChange(removed, files.size - removed.size, false)
+  }
+
+  internal fun undo(items: List<TrashItem>) = change {
+    val restored = items.mapNotNull { Trash.restore(it)?.path }
+    notify(restored)
+    MediaChange(emptyList(), items.size - restored.size, true)
+  }
+
+  private fun notify(paths: List<String>) {
+    if (paths.isNotEmpty()) repository.notifyFilesChanged(paths) { viewModelScope.launch { load() } }
+  }
+
+  private fun change(action: () -> MediaChange) {
+    if (_uiState.value.busy) return
+    if (!repository.hasStorageAccess()) return onResume()
+    _uiState.value = _uiState.value.copy(busy = true)
+    viewModelScope.launch {
+      try {
+        changes.trySend(withContext(Dispatchers.IO) { action() })
+      } finally {
+        _uiState.value = _uiState.value.copy(busy = false)
+        load()
+      }
+    }
+  }
 
   fun setQuery(query: String) {
     val state = _uiState.value
@@ -92,7 +139,10 @@ class MediaViewModel(
   }
 
   private fun load() {
-    viewModelScope.launch {
+    if (_uiState.value.busy) return
+    loading?.cancel()
+    loading = viewModelScope.launch {
+      version = repository.version
       val hasAccess = repository.hasStorageAccess()
       _uiState.value = _uiState.value.copy(loading = true, hasAccess = hasAccess)
       if (!hasAccess) {
@@ -109,15 +159,16 @@ class MediaViewModel(
         runCatching { repository.loadMediaBuckets(kind) }.getOrDefault(emptyList())
       }
       rawBuckets = buckets
-      loaded = true
       val state = _uiState.value
       val selected = state.selectedBucket?.let { old -> buckets.firstOrNull { it.id == old.id } }
+      val query = if (state.selectedBucket != null && selected == null) "" else state.query
       _uiState.value = state.copy(
+        query = query,
         loading = false,
         hasAccess = true,
         selectedBucket = selected,
-        buckets = sortBuckets(buckets, state.sort, state.query),
-        items = selected?.let { sortItems(it.items, state.sort, state.query) } ?: emptyList(),
+        buckets = sortBuckets(buckets, state.sort, query),
+        items = selected?.let { sortItems(it.items, state.sort, query) } ?: emptyList(),
       )
     }
   }

@@ -30,6 +30,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AlertDialog
@@ -75,6 +76,10 @@ import com.local.filemanager.data.Remote
 import com.local.filemanager.data.RemoteEntry
 import com.local.filemanager.data.RemoteError
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.browser.BrowserSheet
+import com.local.filemanager.ui.browser.CopyPath
+import com.local.filemanager.ui.browser.Detail
+import com.local.filemanager.ui.browser.Option
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
@@ -197,6 +202,30 @@ internal fun RemoteScreen(onBack: () -> Unit) {
     if (uri != null && connected) state.download(resolver, uri) else state.pending = null
   }
   var creating by remember { mutableStateOf(false) }
+  var options by remember(state.entries) { mutableStateOf<RemoteEntry?>(null) }
+  fun open(item: RemoteEntry) {
+    if (item.directory) {
+      state.browse(state.path + item.name)
+    } else {
+      state.pending = item.name
+      download.launch(item.name)
+    }
+  }
+  options?.let { item ->
+    val address = Uri.parse(state.server?.address ?: return@let).buildUpon()
+    for (segment in state.path + item.name) address.appendPath(segment)
+    BrowserSheet(item.name, { options = null }) {
+      if (!item.directory) Detail(formatSize(item.size))
+      Option(
+        if (item.directory) R.string.quick_open else R.string.remote_download,
+        if (item.directory) Icons.Rounded.FolderOpen else Icons.Rounded.Download,
+      ) {
+        options = null
+        open(item)
+      }
+      CopyPath(address.toString()) { options = null }
+    }
+  }
   LaunchedEffect(state.message) {
     val message = state.message ?: return@LaunchedEffect
     snackbar.showSnackbar(resources.getString(message))
@@ -281,14 +310,9 @@ internal fun RemoteScreen(onBack: () -> Unit) {
                 modifier = Modifier.crystal(shapes.shape),
                 shapes = shapes,
                 colors = if (glass) ListItemDefaults.segmentedColors(containerColor = Color.Transparent) else ListItemDefaults.colors(),
-                onClick = {
-                  if (item.directory) {
-                    state.browse(state.path + item.name)
-                  } else {
-                    state.pending = item.name
-                    download.launch(item.name)
-                  }
-                },
+                onClick = { open(item) },
+                onLongClick = { options = item },
+                onLongClickLabel = stringResource(R.string.more_options),
                 leadingContent = {
                   if (item.directory) FolderRowIcon() else FileRowIcon(kind = fileKindFor(item.name))
                 },

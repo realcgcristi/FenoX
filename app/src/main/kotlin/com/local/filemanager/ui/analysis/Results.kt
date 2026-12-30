@@ -73,6 +73,7 @@ import com.local.filemanager.R
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.AnalysisStats
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.InstalledApp
 import com.local.filemanager.data.Copies
 import com.local.filemanager.data.duplicates
 import com.local.filemanager.transfer.TransferService
@@ -81,7 +82,9 @@ import com.local.filemanager.data.StorageAnalyzer
 import com.local.filemanager.data.StorageItem
 import com.local.filemanager.data.StorageRows
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.browser.AppOptions
 import com.local.filemanager.ui.browser.BrowserUiState
+import com.local.filemanager.ui.browser.FileOptions
 import com.local.filemanager.ui.browser.FastScroll
 import com.local.filemanager.ui.browser.SortOption
 import com.local.filemanager.ui.browser.SearchType
@@ -205,6 +208,7 @@ internal fun Results(
   fun keeper(file: StorageItem) = result?.groups?.get(file)?.let { keepers[it] ?: it.keep }
   val picking = selection.isNotEmpty()
   var pending by remember(result) { mutableStateOf<List<StorageItem>?>(null) }
+  var options by remember(result) { mutableStateOf<Int?>(null) }
   var preview by remember(result) { mutableStateOf<Int?>(null) }
   fun toggle(item: StorageItem) {
     if (item.folder || keeper(item) == item) return
@@ -342,7 +346,7 @@ internal fun Results(
               columns = GridCells.Fixed(1),
               state = list,
               verticalArrangement = Arrangement.spacedBy(3.dp),
-              modifier = Modifier.fillMaxSize().range(list, browser, inset = false) { start, end, before ->
+              modifier = Modifier.fillMaxSize().range(list, browser, inset = false, select = { start, end, before ->
                 if (start == end && selection.keys == before) base = selection
                 val remove = rows[start].path in before
                 val changed = base.toMutableMap()
@@ -352,7 +356,7 @@ internal fun Results(
                   if (remove) changed.remove(file.path) else changed[file.path] = file
                 }
                 selection = changed
-              },
+              }, hold = { options = it }),
             ) {
               items(rows.size, key = { rows[it].path }) { index ->
                 val item = rows.items[index]
@@ -371,6 +375,7 @@ internal fun Results(
                     entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready, compact, picking,
                     selected = entry.path in selection,
                     onSelect = { toggle(item) },
+                    onOptions = { options = index },
                     onPreview = { preview = index },
                     onOpen = { if (item.folder) onBrowse(entry.path) else onOpen(entry, rows) },
                     onDelete = { pending = listOf(item) },
@@ -388,6 +393,24 @@ internal fun Results(
         }
       }
     }
+  }
+  options?.let { index ->
+    val item = rows?.items?.getOrNull(index) ?: return@let
+    val changeable = !item.folder && keeper(item) != item
+    FileOptions(
+      item = item,
+      dismiss = { options = null },
+      browse = onBrowse,
+      preview = {
+        options = null
+        preview = index
+      },
+      move = if (changeable) ({
+        options = null
+        pending = listOf(item)
+      }) else null,
+      select = if (changeable) ({ toggle(item) }) else null,
+    )
   }
   preview?.let { index ->
     if (rows != null) QuickLook(
@@ -417,13 +440,18 @@ private fun ResultRow(
   picking: Boolean,
   selected: Boolean,
   onSelect: () -> Unit,
+  onOptions: () -> Unit,
   onPreview: () -> Unit,
   onOpen: () -> Unit,
   onDelete: () -> Unit,
   kept: Boolean,
   onKeep: (() -> Unit)?,
 ) {
-  val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
+  val label = stringResource(when {
+    !picking -> R.string.more_options
+    selected -> R.string.deselect_item
+    else -> R.string.select_item
+  })
   val colors = MaterialTheme.colorScheme
   val shape = RoundedCornerShape(20.dp)
   val enabled = ready && (!picking || !entry.isDirectory)
@@ -434,7 +462,10 @@ private fun ResultRow(
       .background(if (selected) fill else fill.panel())
       .semantics {
         if (picking) this.selected = selected
-        if (enabled && !entry.isDirectory && !kept) onLongClick(label) { onSelect(); true }
+        if (enabled && !(picking && kept)) onLongClick(label) {
+          if (picking) onSelect() else onOptions()
+          true
+        }
       }
       .clickable(enabled = enabled && !(picking && kept), onClick = if (picking) onSelect else onOpen)
       .padding(start = 12.dp, end = 6.dp, top = if (compact) 2.dp else 8.dp, bottom = if (compact) 2.dp else 8.dp),
@@ -497,6 +528,8 @@ private fun Order(sort: SortOption, select: (SortOption) -> Unit) {
 @Composable
 private fun Applications(stats: AnalysisStats) {
   val context = LocalContext.current
+  var options by remember(stats) { mutableStateOf<InstalledApp?>(null) }
+  options?.let { app -> AppOptions(app.name, app.packageName) { options = null } }
   LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
     itemsIndexed(stats.applications, key = { _, app -> app.packageName }) { index, app ->
       val shapes = ListItemDefaults.segmentedShapes(index, stats.applications.size)
@@ -508,6 +541,8 @@ private fun Applications(stats: AnalysisStats) {
         supportingContent = { Text(app.packageName, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
         trailingContent = { Text(formatSize(app.bytes)) },
         onClick = { manage(context, app.packageName) },
+        onLongClick = { options = app },
+        onLongClickLabel = stringResource(R.string.more_options),
       ) { Text(app.name, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
   }

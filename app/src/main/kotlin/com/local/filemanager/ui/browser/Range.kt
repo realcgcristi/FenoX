@@ -25,9 +25,11 @@ internal fun Modifier.range(
   state: BrowserUiState,
   inset: Boolean,
   select: (Int, Int, Set<String>) -> Unit,
+  hold: ((Int) -> Unit)? = null,
 ): Modifier {
   if (state.searching || state.busy) return this
   val current by rememberUpdatedState(state)
+  val options by rememberUpdatedState(hold)
   val feedback = LocalHapticFeedback.current
   return pointerInput(list, state.entries, inset) {
     val edge = 48.dp.toPx()
@@ -52,7 +54,8 @@ internal fun Modifier.range(
         val press = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
         val before = current.selectedPaths
         feedback.performHapticFeedback(HapticFeedbackType.LongPress)
-        select(start, start, before)
+        val defer = options != null && before.isEmpty()
+        if (!defer) select(start, start, before)
         var last = start
         var position = press.position
         var moved = false
@@ -87,9 +90,16 @@ internal fun Modifier.range(
             val event = awaitPointerEvent(PointerEventPass.Initial)
             event.changes.forEach { it.consume() }
             val change = event.changes.firstOrNull { it.id == press.id } ?: break
-            if (!change.pressed || event.changes.size > 1) break
+            if (event.changes.size > 1) break
+            if (!change.pressed) {
+              if (defer && !moved) options?.invoke(start)
+              break
+            }
             position = change.position
-            if (!moved) moved = (position - press.position).getDistance() > viewConfiguration.touchSlop
+            if (!moved && (position - press.position).getDistance() > viewConfiguration.touchSlop) {
+              moved = true
+              if (defer) select(start, start, before)
+            }
             if (moved) extend()
           }
         } finally {

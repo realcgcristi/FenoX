@@ -12,6 +12,7 @@ import android.provider.OpenableColumns
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
@@ -65,6 +67,11 @@ import com.local.filemanager.R
 import com.local.filemanager.ui.theme.actionColors
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.browser.BrowserSheet
+import com.local.filemanager.ui.browser.CopyPath
+import com.local.filemanager.ui.browser.External
+import com.local.filemanager.ui.browser.Option
+import com.local.filemanager.ui.browser.SheetAction
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.Thumbnail
@@ -302,27 +309,63 @@ fun Providers(onBack: () -> Unit) {
           val top = if (index == 0) 24.dp else 4.dp
           val bottom = if (index == items.lastIndex) 24.dp else 4.dp
           val shape = RoundedCornerShape(top, top, bottom, bottom)
+          var options by remember(item.uri) { mutableStateOf(false) }
+          fun open() {
+            options = false
+            if (item.folder) {
+              path = ArrayList(path + item.uri)
+            } else {
+              try {
+                context.startActivity(Intent(Intent.ACTION_VIEW).apply {
+                  setDataAndType(item.uri, item.type)
+                  addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                })
+              } catch (_: Exception) {
+                notify(R.string.open_with_failed)
+              }
+            }
+          }
+          fun action() {
+            options = false
+            try {
+              if (item.grant != null) {
+                resolver.releasePersistableUriPermission(item.grant, permissions)
+                version++
+              } else {
+                pending = item.uri
+                export.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                  addCategory(Intent.CATEGORY_OPENABLE)
+                  type = item.type
+                  putExtra(Intent.EXTRA_TITLE, item.name)
+                })
+              }
+            } catch (_: Exception) {
+              pending = null
+              notify(R.string.provider_unavailable)
+            }
+          }
+          val label = when {
+            item.grant != null -> stringResource(R.string.provider_remove, item.name)
+            !item.folder -> stringResource(R.string.provider_export, item.name)
+            else -> null
+          }
+          val glyph = if (item.grant != null) Icons.Rounded.LinkOff else Icons.Rounded.Download
+          if (options) BrowserSheet(item.name, { options = false }) {
+            if (item.folder) Option(R.string.quick_open, Icons.Rounded.FolderOpen, ::open)
+            else External(item.name, item.uri, item.type) { options = false }
+            CopyPath(item.uri.toString()) { options = false }
+            if (label != null && !copying) SheetAction({ Text(label) }, { Icon(glyph, null) }, ::action)
+          }
           Surface(
             modifier = Modifier.crystal(shape),
             shape = shape,
             color = MaterialTheme.colorScheme.surfaceContainer.panel(),
-            onClick = {
-              if (item.folder) {
-                path = ArrayList(path + item.uri)
-              } else {
-                try {
-                  context.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                    setDataAndType(item.uri, item.type)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                  })
-                } catch (_: Exception) {
-                  notify(R.string.open_with_failed)
-                }
-              }
-            },
           ) {
             Row(
-              Modifier.fillMaxWidth().heightIn(min = 68.dp).padding(start = 14.dp, end = 6.dp),
+              Modifier.fillMaxWidth().heightIn(min = 68.dp).combinedClickable(
+                onClick = ::open, onLongClick = { options = true },
+                onLongClickLabel = stringResource(R.string.more_options),
+              ).padding(start = 14.dp, end = 6.dp),
               verticalAlignment = Alignment.CenterVertically,
             ) {
               when {
@@ -337,33 +380,8 @@ fun Providers(onBack: () -> Unit) {
                   Text(details, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
               }
-              if (item.grant != null) {
-                IconButton(modifier = Modifier.crystal(), enabled = !copying, onClick = {
-                  try {
-                    resolver.releasePersistableUriPermission(item.grant, permissions)
-                    version++
-                  } catch (_: Exception) {
-                    notify(R.string.provider_unavailable)
-                  }
-                }) {
-                  Icon(Icons.Rounded.LinkOff, stringResource(R.string.provider_remove, item.name))
-                }
-              } else if (!item.folder) {
-                IconButton(modifier = Modifier.crystal(), enabled = !copying, onClick = {
-                  try {
-                    pending = item.uri
-                    export.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                      addCategory(Intent.CATEGORY_OPENABLE)
-                      type = item.type
-                      putExtra(Intent.EXTRA_TITLE, item.name)
-                    })
-                  } catch (_: Exception) {
-                    pending = null
-                    notify(R.string.provider_unavailable)
-                  }
-                }) {
-                  Icon(Icons.Rounded.Download, stringResource(R.string.provider_export, item.name))
-                }
+              if (label != null) IconButton(modifier = Modifier.crystal(), enabled = !copying, onClick = ::action) {
+                Icon(glyph, label)
               }
             }
           }

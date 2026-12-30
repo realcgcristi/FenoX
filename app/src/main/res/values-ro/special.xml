@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_info">Informații despre aplicație</string>
+    <string name="copy_package">Copiază numele pachetului</string>
+    <string name="package_copied">Numele pachetului a fost copiat</string>
+</resources>

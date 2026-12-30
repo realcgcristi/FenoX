@@ -267,6 +267,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
                 viewModel(key = "media-${kind.name}") { MediaViewModel(FileRepository(appContext), kind) }
               val gridColumns by settingsStore.mediaGridColumns.collectAsStateWithLifecycle()
               MediaScreen(
+                onBrowse = ::browse,
                 onReview = ::reviewMedia,
                 viewModel = vm,
                 onBack = { goBack() },

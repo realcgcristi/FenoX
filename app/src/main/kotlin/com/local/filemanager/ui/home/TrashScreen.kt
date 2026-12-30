@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Button
@@ -65,6 +66,9 @@ import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
+import com.local.filemanager.ui.browser.BrowserSheet
+import com.local.filemanager.ui.browser.Detail
+import com.local.filemanager.ui.browser.Option
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
@@ -100,6 +104,7 @@ fun TrashScreen(onBack: () -> Unit) {
   val scope = rememberCoroutineScope()
   var result by remember { mutableStateOf<Result<List<TrashItem>>?>(null) }
   var pending by remember { mutableStateOf<Change?>(null) }
+  var options by remember { mutableStateOf<TrashItem?>(null) }
   var busy by remember { mutableStateOf(false) }
 
   fun refresh(change: Change? = null) {
@@ -212,6 +217,10 @@ fun TrashScreen(onBack: () -> Unit) {
             val shapes = ListItemDefaults.segmentedShapes(index, entries.size)
             SegmentedListItem(
               modifier = Modifier.crystal(shapes.shape),
+              enabled = !busy,
+              onClick = { options = item },
+              onLongClick = { options = item },
+              onLongClickLabel = stringResource(R.string.more_options),
               shapes = shapes,
               colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer.panel()),
               leadingContent = {
@@ -243,6 +252,19 @@ fun TrashScreen(onBack: () -> Unit) {
         }
       }
       if (busy && entries != null) LinearWavyProgressIndicator(modifier = Modifier.align(Alignment.TopCenter).padding(top = overlap))
+    }
+  }
+  options?.let { item ->
+    BrowserSheet(File(item.path).name, { options = null }) {
+      Detail(item.path)
+      Option(R.string.restore, Icons.Rounded.RestoreFromTrash) {
+        options = null
+        refresh(Change(listOf(item), true))
+      }
+      Option(R.string.trash_permanent, Icons.Rounded.DeleteForever) {
+        options = null
+        pending = Change(listOf(item), false)
+      }
     }
   }
   pending?.let { change ->

@@ -20,6 +20,7 @@ import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.io.FileNotFoundException
 import java.lang.ref.WeakReference
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -374,11 +375,19 @@ class FileRepository(private val context: Context) {
    * Tells MediaStore about files created or renamed in the browser so the
    * media categories pick them up, and drops the cached storage analysis.
    */
-  fun notifyFilesChanged(paths: List<String>) {
+  fun notifyFilesChanged(paths: List<String>) = notifyFilesChanged(paths, null)
+
+  internal fun notifyFilesChanged(paths: List<String>, scanned: (() -> Unit)?) {
     revision.incrementAndGet()
     if (paths.isEmpty()) return
+    val listener = scanned?.let { complete ->
+      val remaining = AtomicInteger(paths.size)
+      MediaScannerConnection.OnScanCompletedListener { _, _ ->
+        if (remaining.decrementAndGet() == 0) complete()
+      }
+    }
     runCatching {
-      MediaScannerConnection.scanFile(context.applicationContext, paths.toTypedArray(), null, null)
+      MediaScannerConnection.scanFile(context.applicationContext, paths.toTypedArray(), null, listener)
     }
   }
 }
