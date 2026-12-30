@@ -1,0 +1,10 @@
+<resources>
+    <string name="whats_new">what’s new</string>
+    <string name="new_undo">moved the wrong folder? open undo history from the folder menu.</string>
+    <string name="new_smart">downloads a mess? see where everything goes before you move it.</string>
+    <string name="new_similar">compare similar shots in storage analysis and pick your favorites.</string>
+    <string name="new_ocr">find words in screenshots and scanned PDFs, even offline.</string>
+    <string name="new_tags">tag files from different folders and find them together on home.</string>
+    <string name="new_shortcuts">hold the FenoX icon to jump into downloads or a favorite folder.</string>
+    <string name="new_updates">watch the next update download right from your notifications.</string>
+</resources>

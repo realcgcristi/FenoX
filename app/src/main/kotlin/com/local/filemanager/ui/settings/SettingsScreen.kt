@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.Brightness1
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DensitySmall
+import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Lock
@@ -241,7 +242,7 @@ internal fun SettingsContent(
     Column(verticalArrangement = gap) {
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
-        shapes = ListItemDefaults.segmentedShapes(0, 2),
+        shapes = ListItemDefaults.segmentedShapes(0, 3),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Info, null) },
         supportingContent = {
@@ -254,7 +255,15 @@ internal fun SettingsContent(
       ) { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium) }
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
-        shapes = ListItemDefaults.segmentedShapes(1, 2),
+        onClick = { panel { close -> WhatsNew(versionName, close) } },
+        shapes = ListItemDefaults.segmentedShapes(1, 3),
+        colors = colors,
+        leadingContent = { Icon(Icons.Rounded.NewReleases, null) },
+        trailingContent = { ChevronRightGlyph() },
+      ) { Text(stringResource(R.string.whats_new)) }
+      SegmentedListItem(
+        modifier = Modifier.crystal(rowShape),
+        shapes = ListItemDefaults.segmentedShapes(2, 3),
         colors = colors,
         leadingContent = { Icon(Icons.Rounded.Lock, null) },
       ) { Text(stringResource(R.string.settings_privacy), style = MaterialTheme.typography.bodyMedium) }

@@ -247,6 +247,7 @@ private fun Destinations(settingsStore: SettingsStore) {
               val vm: HomeViewModel = viewModel { HomeViewModel(FileRepository(appContext)) }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               HomeScreen(
+                active = currentKey == Home,
                 onOpenFolder = { path -> browse(path ?: root) },
                 onProviders = { backStack.add(Connections) },
                 onTrash = { backStack.add(Bin) },

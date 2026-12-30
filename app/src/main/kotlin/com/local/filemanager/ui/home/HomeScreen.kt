@@ -73,6 +73,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.ui.settings.Upgrade
 import com.local.filemanager.ui.settings.UpdateNotice
 import com.local.filemanager.data.CategoryStats
 import com.local.filemanager.data.HomeLayout
@@ -148,6 +149,7 @@ fun HomeScreen(
   onLibrary: (Boolean) -> Unit,
   onTrash: () -> Unit,
   viewModel: HomeViewModel,
+  active: Boolean = true,
   bookmarks: List<String> = emptyList(),
   onOpenBookmark: (String) -> Unit = {},
   onRemoveBookmark: (String) -> Unit = {},
@@ -162,7 +164,8 @@ fun HomeScreen(
   val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
   val hasAccess by viewModel.hasAccess.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
-  UpdateNotice(hasAccess, snackbarHostState)
+  val upgrading = Upgrade(hasAccess && active)
+  UpdateNotice(hasAccess && !upgrading, snackbarHostState)
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
