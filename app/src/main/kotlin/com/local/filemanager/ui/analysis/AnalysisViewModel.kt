@@ -8,6 +8,8 @@ import com.local.filemanager.data.AnalysisStats
 import com.local.filemanager.data.CacheEntry
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.Photo
+import com.local.filemanager.data.PhotoIndex
 import com.local.filemanager.data.StorageItem
 import com.local.filemanager.data.identical
 import com.local.filemanager.data.Trash
@@ -40,6 +42,7 @@ data class AnalysisUiState(
 
 class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
   val root = repository.root.path
+  internal val photos by lazy { PhotoIndex() }
   private val state = MutableStateFlow(AnalysisUiState())
   val uiState = state.asStateFlow()
   private val messages = Channel<Pair<Int, List<Any>>>(Channel.BUFFERED)
@@ -116,7 +119,20 @@ class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
     message(R.string.analysis_cleared, com.local.filemanager.data.formatSize(freed))
   }
 
-  internal fun move(items: List<StorageItem>, keepers: Map<StorageItem, StorageItem>?) = change {
+  internal fun movePhotos(pairs: Map<Photo, Photo>) {
+    val keepers = pairs.entries.associate { it.key.file to it.value.file }
+    val snapshots = pairs.keys.associateBy { it.file }
+    move(keepers.keys.toList(), keepers) { file, keeper ->
+      val photo = snapshots[file]
+      photo != null && photo.unchanged() && pairs[photo]?.unchanged() == true && file.matches() && keeper.matches()
+    }
+  }
+
+  internal fun move(
+    items: List<StorageItem>,
+    keepers: Map<StorageItem, StorageItem>?,
+    verify: suspend (StorageItem, StorageItem) -> Boolean = ::identical,
+  ) = change {
     val removed = ArrayList<Removed>()
     val selected = items.mapTo(HashSet()) { it.path }
     try {
@@ -126,7 +142,7 @@ class AnalysisViewModel(private val repository: FileRepository) : ViewModel() {
         if (TransferService.inUse(file.path) || !file.matches()) continue
         if (keepers != null) {
           if (keeper == null || keeper.path in selected || TransferService.inUse(keeper.path)) continue
-          if (!identical(file, keeper) || TransferService.inUse(file.path) || TransferService.inUse(keeper.path)) continue
+          if (!verify(file, keeper) || TransferService.inUse(file.path) || TransferService.inUse(keeper.path)) continue
         }
         val item = Trash.move(repository.context, listOf(file.path)).singleOrNull() ?: continue
         removed.add(Removed(item, file.bytes, keeper))

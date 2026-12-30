@@ -1,0 +1,7 @@
+<resources>
+  <string name="similar_photos">Similar photos</string>
+  <string name="similar_hint">Review similar shots side by side</string>
+  <string name="similar_scanning">Comparing photos…</string>
+  <string name="similar_none">No similar photos found</string>
+  <string name="similar_review">Tap a photo to compare. Each group keeps at least one photo.</string>
+</resources>

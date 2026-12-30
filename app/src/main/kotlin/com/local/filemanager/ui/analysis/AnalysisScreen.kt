@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.InsertDriveFile
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.ViewQuilt
 import androidx.compose.material3.FilledTonalButton
@@ -92,6 +93,7 @@ enum class StoragePage(val title: Int, val category: AnalysisCategory? = null) {
   Recent(R.string.cat_new_files),
   Large(R.string.analysis_large_files),
   Duplicates(R.string.storage_duplicates),
+  Similar(R.string.similar_photos),
   Folders(R.string.storage_folders),
   Treemap(R.string.treemap),
   Images(R.string.media_title_images, AnalysisCategory.Images),
@@ -147,6 +149,8 @@ fun AnalysisScreen(
         bottom = { if (state.batch.isNotEmpty()) Batch(state.batch, viewModel, !state.loading && !state.busy) },
         modifier = modifier,
       )
+    } else if (current == StoragePage.Similar) {
+      Similar(state, viewModel, snackbar, ::back, onBrowse, onOpen, modifier)
     } else if (current == StoragePage.Treemap) {
       Treemap(state, viewModel, snackbar, ::back, onBrowse, onOpen, modifier)
     } else {
@@ -271,7 +275,7 @@ private fun AnalysisBody(
         }
       }
     }
-    val tools = listOf(StoragePage.Treemap, StoragePage.Large, StoragePage.Duplicates, StoragePage.Folders)
+    val tools = listOf(StoragePage.Treemap, StoragePage.Large, StoragePage.Duplicates, StoragePage.Similar, StoragePage.Folders)
     itemsIndexed(tools) { index, page ->
       val shapes = ListItemDefaults.segmentedShapes(index, tools.size)
       SegmentedListItem(
@@ -284,6 +288,7 @@ private fun AnalysisBody(
             StoragePage.Treemap -> Icons.Rounded.ViewQuilt
             StoragePage.Large -> Icons.Rounded.InsertDriveFile
             StoragePage.Duplicates -> Icons.Rounded.FileCopy
+            StoragePage.Similar -> Icons.Rounded.PhotoLibrary
             else -> Icons.Rounded.Folder
           }, null)
         },
@@ -292,6 +297,7 @@ private fun AnalysisBody(
             StoragePage.Treemap -> R.string.storage_scope
             StoragePage.Large -> R.string.analysis_large_files_desc
             StoragePage.Duplicates -> R.string.storage_duplicates_hint
+            StoragePage.Similar -> R.string.similar_hint
             else -> R.string.storage_folders_hint
           }))
         },
