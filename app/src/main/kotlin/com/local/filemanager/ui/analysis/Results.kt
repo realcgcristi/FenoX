@@ -320,6 +320,8 @@ internal fun Results(
           count == 0 -> Text(stringResource(when {
             apps -> R.string.no_apps
             page == StoragePage.Recent -> R.string.no_recent_files
+            page == StoragePage.Large -> R.string.analysis_no_large_files
+            page != StoragePage.Search && !duplicates -> R.string.storage_empty
             duplicates -> R.string.storage_no_duplicates
             else -> R.string.search_no_match
           }))

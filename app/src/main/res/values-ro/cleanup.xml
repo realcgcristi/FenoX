@@ -8,4 +8,5 @@
     <string name="storage_skipped">Fișiere modificate, ocupate sau inaccesibile omise: %1$d.</string>
     <string name="storage_reclaim">Verifică și eliberează spațiu</string>
     <string name="storage_warning">Doar aceste elemente vor fi șterse definitiv. Restul rămân în coș. Acțiunea nu poate fi anulată.</string>
+    <string name="storage_empty">Niciun fișier în această categorie</string>
 </resources>

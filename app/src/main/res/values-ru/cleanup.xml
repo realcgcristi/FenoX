@@ -8,4 +8,5 @@
     <string name="storage_skipped">Пропущено изменённых, занятых или недоступных файлов: %1$d.</string>
     <string name="storage_reclaim">Проверить и освободить место</string>
     <string name="storage_warning">Только эти файлы будут удалены навсегда. Остальное останется в корзине. Отменить удаление нельзя.</string>
+    <string name="storage_empty">В этой категории нет файлов</string>
 </resources>

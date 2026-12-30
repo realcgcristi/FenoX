@@ -8,4 +8,5 @@
     <string name="storage_skipped">已跳过 %1$d 个发生变化、正在使用或无法访问的文件。</string>
     <string name="storage_reclaim">查看并释放空间</string>
     <string name="storage_warning">仅会永久删除这些项目。回收站中的其他项目将保留。此操作无法撤销。</string>
+    <string name="storage_empty">此类别暂无文件</string>
 </resources>

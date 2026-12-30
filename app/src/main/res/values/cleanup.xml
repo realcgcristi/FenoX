@@ -8,4 +8,5 @@
     <string name="storage_skipped">Skipped %1$d changed, busy or inaccessible files.</string>
     <string name="storage_reclaim">Review and free space</string>
     <string name="storage_warning">Only these items will be permanently deleted. Everything else in Trash stays. This can’t be undone.</string>
+    <string name="storage_empty">No files in this category</string>
 </resources>
