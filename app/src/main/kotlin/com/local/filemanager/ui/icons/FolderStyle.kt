@@ -56,7 +56,7 @@ internal fun FolderStyle(path: String, dismiss: () -> Unit) {
           val label = stringResource(labels[badge.ordinal])
           FilledTonalIconToggleButton(checked = icon == badge.ordinal, onCheckedChange = { icon = badge.ordinal }) {
             Box(Modifier.semantics { contentDescription = label }) {
-              FolderRowIcon(Modifier.size(30.dp), badge)
+              FolderRowIcon(Modifier.size(30.dp), badge, LocalContentColor.current)
             }
           }
         }
@@ -67,7 +67,7 @@ internal fun FolderStyle(path: String, dismiss: () -> Unit) {
           val label = if (index == 0) stringResource(R.string.theme_system)
             else "#" + tone.toArgb().toUInt().toString(16).takeLast(6).uppercase()
           FilledTonalIconToggleButton(checked = color == index, onCheckedChange = { color = index }) {
-            Icon(Icons.Rounded.Circle, label, tint = tone.takeOrElse { MaterialTheme.colorScheme.onSurface })
+            Icon(Icons.Rounded.Circle, label, tint = tone.takeOrElse { LocalContentColor.current })
           }
         }
       }
