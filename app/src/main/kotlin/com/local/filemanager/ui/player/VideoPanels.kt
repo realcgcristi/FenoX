@@ -39,9 +39,9 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.C
 import androidx.media3.common.Tracks
+import androidx.media3.common.text.Cue
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.SubtitleView
 import com.local.filemanager.R
@@ -56,9 +56,7 @@ import kotlin.math.roundToInt
 
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
-internal fun Captions(tracks: VideoTracks, size: Int, modifier: Modifier) {
-  val cues by tracks.cues.collectAsStateWithLifecycle()
-  val text = remember(cues) { cues.mapNotNull { it.text }.joinToString("\n") }
+internal fun Captions(cues: List<Cue>, size: Int, modifier: Modifier) {
   AndroidView(
     factory = { context ->
       SubtitleView(context).apply {
@@ -71,7 +69,7 @@ internal fun Captions(tracks: VideoTracks, size: Int, modifier: Modifier) {
       view.setFixedTextSize(TypedValue.COMPLEX_UNIT_SP, size.toFloat())
       view.setCues(cues)
     },
-    modifier = modifier.semantics { if (text.isNotBlank()) contentDescription = text },
+    modifier = modifier,
   )
 }
 

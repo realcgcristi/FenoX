@@ -83,6 +83,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -133,6 +135,8 @@ fun VideoPlayerScreen(
   var interaction by remember { mutableIntStateOf(0) }
   var panel by rememberSaveable { mutableStateOf<VideoPanel?>(null) }
   val tracks by viewModel.tracks.state.collectAsStateWithLifecycle()
+  val cues by viewModel.tracks.cues.collectAsStateWithLifecycle()
+  val caption = remember(cues) { cues.mapNotNull { it.text }.joinToString("\n") }
   var captionSize by rememberSaveable { mutableIntStateOf(20) }
   var resume by rememberSaveable { mutableStateOf(false) }
   val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -261,7 +265,7 @@ fun VideoPlayerScreen(
         }
         val letterbox = if (fill) 0.dp else (maxHeight - maxWidth / aspect) / 2f
         Captions(
-          viewModel.tracks,
+          cues,
           captionSize,
           Modifier.matchParentSize().displayCutoutPadding().padding(bottom = maxOf(controls, letterbox - 60.dp)),
         )
@@ -275,6 +279,7 @@ fun VideoPlayerScreen(
         .fillMaxSize()
         .label(R.string.player_video_title)
         .semantics {
+          if (tracks.enabled && caption.isNotBlank()) text = AnnotatedString(caption)
           onClick {
             hudVisible = !hudVisible
             true
