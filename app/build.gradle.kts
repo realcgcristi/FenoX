@@ -48,6 +48,7 @@ kotlin {
 }
 
 dependencies {
+  implementation("com.hierynomus:smbj:0.15.0")
   implementation("com.github.mwiede:jsch:2.28.10")
   implementation("org.bouncycastle:bcprov-jdk18on:1.87")
   implementation("androidx.window:window:1.5.1")

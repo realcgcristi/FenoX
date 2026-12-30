@@ -395,7 +395,7 @@ private fun Login(state: Connection) {
     val address = state.address.trim()
     val scheme = address.substringBefore("://", "").lowercase()
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      for (protocol in listOf("https", "sftp", "ftps", "ftp")) {
+      for (protocol in listOf("https", "sftp", "smb", "ftps", "ftp")) {
         FilterChip(
           selected = scheme == protocol,
           onClick = { state.address = protocol + "://" + address.substringAfter("://") },
@@ -407,6 +407,7 @@ private fun Login(state: Connection) {
     OutlinedTextField(
       state.address, { state.address = it }, Modifier.fillMaxWidth(),
       label = { Text(stringResource(R.string.remote_address)) },
+      supportingText = if (scheme == "smb") ({ Text(stringResource(R.string.remote_smb_share)) }) else null,
       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), singleLine = true,
     )
     OutlinedTextField(
@@ -430,7 +431,12 @@ private fun Login(state: Connection) {
         TextButton(modifier = Modifier.crystal(), onClick = { request.launch(permission) }) { Text(stringResource(R.string.remote_local)) }
       }
     }
-    val ready = address.substringAfter("://").isNotBlank() && (scheme != "sftp" || state.username.isNotBlank())
+    val host = address.substringAfter("://")
+    val ready = host.isNotBlank() && when (scheme) {
+      "sftp" -> state.username.isNotBlank()
+      "smb" -> host.substringAfter('/', "").isNotBlank() && state.username.substringAfter('\\').isNotBlank()
+      else -> true
+    }
     Button(
       onClick = { state.browse() }, enabled = ready,
       modifier = Modifier.fillMaxWidth().crystal(selected = ready), colors = actionColors(),

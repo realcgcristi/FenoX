@@ -2,4 +2,5 @@
     <string name="remote_host_key">Verify the server fingerprint</string>
     <string name="remote_trust">Trust this session</string>
     <string name="remote_changed">The server key changed. Connection blocked.</string>
+    <string name="remote_smb_share">Enter a share name after the server address.</string>
 </resources>

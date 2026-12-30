@@ -142,7 +142,7 @@ internal fun shortcuts(
     },
     R.string.cat_network to listOf(
       link(HomeCategory.Providers, Icons.Outlined.Cloud),
-      link(HomeCategory.Remote, Icons.Outlined.Computer, "WebDAV · FTP(S) · SFTP"),
+      link(HomeCategory.Remote, Icons.Outlined.Computer, "WebDAV · FTP(S) · SFTP · SMB"),
     ),
   )
   return Shortcuts(layout, groups, save)

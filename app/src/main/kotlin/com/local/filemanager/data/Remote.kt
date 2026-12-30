@@ -44,17 +44,19 @@ class Remote(val address: String, val username: String, private val password: St
   private val root = endpoint.path.orEmpty().trim('/').split('/').filter { it.isNotEmpty() }
 
   init {
-    require(protocol in setOf("https", "ftp", "ftps", "sftp"))
+    require(protocol in setOf("https", "ftp", "ftps", "sftp", "smb"))
     require(endpoint.host != null && endpoint.userInfo == null && endpoint.query == null && endpoint.fragment == null)
     require(endpoint.port == -1 || endpoint.port in 1..65535)
     require(root.all(::valid))
     require(username.none { it.isISOControl() } && password.none { it.isISOControl() })
     require(protocol != "https" || ':' !in username)
     require(protocol != "sftp" || username.isNotBlank())
+    require(protocol != "smb" || (root.isNotEmpty() && username.substringAfter('\\').isNotBlank()))
   }
 
   private val files: RemoteFiles? = when (protocol) {
     "sftp" -> Sftp(endpoint, username, password, trusted)
+    "smb" -> Smb(endpoint, username, password)
     else -> null
   }
 
