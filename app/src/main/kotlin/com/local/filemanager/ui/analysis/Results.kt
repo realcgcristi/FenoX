@@ -7,7 +7,7 @@ import android.os.Build
 import android.os.storage.StorageManager
 import android.provider.Settings
 import android.widget.Toast
-import androidx.activity.compose.BackHandler
+import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

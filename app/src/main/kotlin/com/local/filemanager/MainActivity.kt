@@ -24,6 +24,8 @@ import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.ThemeMode
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.ui.theme.FileManagerTheme
+import com.local.filemanager.ui.theme.BackSurface
+import com.local.filemanager.data.TransitionMode
 import java.util.Locale
 
 class MainActivity : FenoXActivity() {
@@ -75,7 +77,8 @@ abstract class FenoXActivity : ComponentActivity() {
       val opaque by settings.opaque.collectAsStateWithLifecycle()
       FileManagerTheme(darkTheme = darkTheme, glass = glass, opaque = opaque) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-          Content(settings)
+          val motion by settings.transitionMode.collectAsStateWithLifecycle()
+          BackSurface(motion != TransitionMode.Instant) { Content(settings) }
         }
       }
     }

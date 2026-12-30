@@ -2,7 +2,7 @@ package com.local.filemanager.ui.settings
 
 import android.content.res.Resources
 import android.icu.util.ULocale
-import androidx.activity.compose.BackHandler
+import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues

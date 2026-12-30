@@ -1,6 +1,6 @@
 package com.local.filemanager.ui.browser
 
-import androidx.activity.compose.BackHandler
+import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -161,7 +161,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
       else -> onBack()
     }
   }
-  BackHandler { back() }
+  BackHandler(folder.isNotEmpty() || !selected.isEmpty) { back() }
   val colors = MaterialTheme.colorScheme
   val typography = MaterialTheme.typography
   Scaffold(

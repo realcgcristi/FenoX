@@ -3,7 +3,7 @@ package com.local.filemanager.ui.media
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.compose.BackHandler
+import com.local.filemanager.ui.theme.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

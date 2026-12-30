@@ -5,7 +5,7 @@ import android.os.Build
 import android.view.TextureView
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -296,7 +296,7 @@ private fun ColumnScope.Card(
     sliding = true
     scope.launch {
       val end = choice * width * 1.15f
-      Animatable(drag).animateTo(end, tween(if (choice == 0) 150 else 195)) { drag = value }
+      Animatable(drag).animateTo(end, spring(if (choice == 0) 0.78f else 1f, 590f)) { drag = value }
       if (choice == 0) sliding = false else choose(if (choice < 0) identity else null)
     }
   }

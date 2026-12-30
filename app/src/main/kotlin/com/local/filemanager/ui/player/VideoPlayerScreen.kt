@@ -10,7 +10,7 @@ import android.provider.Settings
 import android.view.TextureView
 import android.view.WindowManager
 import android.widget.Toast
-import androidx.activity.compose.BackHandler
+import com.local.filemanager.ui.theme.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility

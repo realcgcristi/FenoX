@@ -2,7 +2,7 @@ package com.local.filemanager.ui.browser
 
 import android.os.Environment
 import android.widget.Toast
-import androidx.activity.compose.BackHandler
+import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -181,7 +181,7 @@ internal fun Dual(
     if (error == null) pending = drop else warn(error)
   }
 
-  BackHandler {
+  BackHandler(drag != null || source != null || !active.folder.isRoot) {
     when {
       drag != null -> drag = null
       source != null -> source.model.clearSelection()

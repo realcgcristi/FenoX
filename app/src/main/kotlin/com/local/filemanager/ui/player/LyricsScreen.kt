@@ -1,7 +1,7 @@
 package com.local.filemanager.ui.player
 
 import android.net.Uri
-import androidx.activity.compose.BackHandler
+import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

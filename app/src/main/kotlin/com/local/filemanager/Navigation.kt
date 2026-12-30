@@ -12,7 +12,14 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.activity.BackEventCompat
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -96,6 +103,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
   val playback by AudioPlayback.state.collectAsStateWithLifecycle()
   val transfers by TransferService.queue.collectAsStateWithLifecycle()
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
+  val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
   Recovery()
   var review by remember { mutableStateOf<List<FileEntry>?>(null) }
   fun reviewMedia(files: List<FileEntry>) {
@@ -171,9 +179,11 @@ fun MainNavigation(settingsStore: SettingsStore) {
         ),
         modifier = Modifier.fillMaxSize(),
         onBack = { goBack() },
-        transitionSpec = { transitionMode.screenTransition() },
-        popTransitionSpec = { transitionMode.screenTransition() },
-        predictivePopTransitionSpec = { transitionMode.screenTransition() },
+        transitionSpec = { transitionMode.screenTransition(direction, false) },
+        popTransitionSpec = { transitionMode.screenTransition(direction, true) },
+        predictivePopTransitionSpec = { edge ->
+          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true)
+        },
         entryProvider =
           entryProvider {
             entry<Home> {
@@ -337,10 +347,17 @@ fun MainNavigation(settingsStore: SettingsStore) {
   }
 }
 
-private const val SCREEN_FADE_MILLIS = 180
-
-/** Screen transition chosen in Settings: a short cross-fade, or none at all to save CPU. */
-private fun TransitionMode.screenTransition(): ContentTransform = when (this) {
-  TransitionMode.Fade -> fadeIn(tween(SCREEN_FADE_MILLIS)) togetherWith fadeOut(tween(SCREEN_FADE_MILLIS))
-  TransitionMode.Instant -> EnterTransition.None togetherWith ExitTransition.None
+private fun TransitionMode.screenTransition(direction: Int, back: Boolean): ContentTransform {
+  if (this == TransitionMode.Instant) return EnterTransition.None togetherWith ExitTransition.None
+  val shift = spring<androidx.compose.ui.unit.IntOffset>(0.95f, 510f)
+  val depth = spring<Float>(1f, 480f)
+  val reveal = scaleIn(depth, initialScale = 0.96f) + fadeIn(depth)
+  val recede = scaleOut(depth, targetScale = 0.96f) + fadeOut(depth)
+  return if (back) {
+    (reveal togetherWith (slideOutHorizontally(shift) { direction * it / 3 } + fadeOut(depth))).apply {
+      targetContentZIndex = -1f
+    }
+  } else {
+    (slideInHorizontally(shift) { direction * it / 5 } + fadeIn(depth)) togetherWith recede
+  }
 }
