@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="markup">Markup</string>
+    <string name="markup_draw">Draw</string>
+    <string name="markup_highlight">Highlight</string>
+    <string name="markup_text">Text box</string>
+    <string name="markup_signature">Signature</string>
+    <string name="markup_draw_hint">Draw with one finger. Pinch to zoom.</string>
+    <string name="markup_highlight_hint">Drag across a line to highlight it.</string>
+    <string name="markup_text_hint">Tap the page to add text.</string>
+    <string name="markup_select_hint">Tap a mark to edit it or drag to move it.</string>
+    <string name="markup_sign_hint">Draw your signature here. You can move and resize it on the page.</string>
+    <string name="markup_black">Black</string>
+    <string name="markup_blue">Blue</string>
+    <string name="markup_red">Red</string>
+    <string name="markup_yellow">Yellow</string>
+    <string name="markup_green">Green</string>
+    <string name="markup_pink">Pink</string>
+</resources>
