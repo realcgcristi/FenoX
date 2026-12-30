@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -56,6 +57,7 @@ import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
 import java.io.File
+import java.text.NumberFormat
 import kotlin.math.roundToInt
 import kotlinx.coroutines.*
 
@@ -229,7 +231,7 @@ private fun Studio(
 ) {
   val current = entries[pager.currentPage]
   var original by remember { mutableStateOf(false) }
-  var sample by remember(current) { mutableStateOf<Sample?>(null) }
+  var sample by remember(current, recipe) { mutableStateOf<Sample?>(null) }
   var error by remember(current, recipe) { mutableIntStateOf(0) }
   var loading by remember(current, recipe) { mutableStateOf(true) }
   LaunchedEffect(current, recipe, pager.isScrollInProgress) {
@@ -257,10 +259,16 @@ private fun Studio(
         }
         if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (error != 0) Text(stringResource(error), Modifier.padding(top = 6.dp), color = MaterialTheme.colorScheme.error)
-        Text(
-          current.name, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelLarge,
-          maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
-        )
+        Row(
+          Modifier.padding(top = 6.dp, start = 10.dp, end = 10.dp),
+          horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Text(
+            current.name, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelLarge,
+            maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+          )
+          if (preview != null) Savings(current.sizeBytes, preview.bytes)
+        }
       }
     },
     tools = {
@@ -271,6 +279,22 @@ private fun Studio(
       Controls(recipe, update)
     },
   )
+}
+
+@Composable
+private fun Savings(before: Long, after: Long) {
+  if (before <= 0 || before == after) return
+  val locale = LocalResources.current.configuration.locales[0]
+  val percent = remember(locale, before, after) {
+    NumberFormat.getPercentInstance(locale).apply { maximumFractionDigits = 1 }
+      .format(kotlin.math.abs(after - before).toDouble() / before)
+  }
+  val smaller = after < before
+  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Icon(if (smaller) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward, null, Modifier.size(18.dp))
+    Text(stringResource(if (smaller) R.string.images_less else R.string.images_more, percent),
+      style = MaterialTheme.typography.labelLarge)
+  }
 }
 
 @Composable
@@ -463,6 +487,7 @@ private fun Summary(report: Report, reveal: ((String) -> Unit)?, close: () -> Un
         Text(stringResource(R.string.pdf_saved, File(first.parent).name), style = MaterialTheme.typography.headlineSmall)
         Text(pluralStringResource(R.plurals.items_count, report.saved.size, report.saved.size))
         Text(formatSize(report.before) + " → " + formatSize(report.after), style = MaterialTheme.typography.titleMedium)
+        Savings(report.before, report.after)
       }
       item {
         ActionButton(::share, Modifier.fillMaxWidth().heightIn(min = 50.dp), enabled = !sharing) {
