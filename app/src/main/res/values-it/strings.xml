@@ -642,4 +642,6 @@
     <string name="similar_scanning">Confronto delle foto in corso…</string>
     <string name="similar_none">Nessuna foto simile trovata</string>
     <string name="similar_review">Tocca una foto per confrontarla. Verrà conservata almeno una foto per gruppo.</string>
+    <string name="new_packs">ti serve un’altra lingua? scarica un pacchetto OCR nelle impostazioni e usalo anche offline.</string>
+    <string name="new_language">cambia lingua direttamente da “Leggi testo” o “Cerca”. rimuovi i pacchetti che non usi per liberare spazio.</string>
 </resources>

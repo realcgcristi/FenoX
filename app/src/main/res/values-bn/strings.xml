@@ -637,4 +637,6 @@
     <string name="similar_scanning">ছবি তুলনা করা হচ্ছে…</string>
     <string name="similar_none">একই রকম কোনো ছবি পাওয়া যায়নি</string>
     <string name="similar_review">তুলনা করতে কোনো ছবিতে ট্যাপ করুন। প্রতিটি গ্রুপে অন্তত একটি ছবি থাকবে।</string>
+    <string name="new_packs">অন্য ভাষা দরকার? সেটিংস থেকে OCR ভাষা প্যাক ডাউনলোড করে অফলাইনে ব্যবহার করুন।</string>
+    <string name="new_language">‘লেখা পড়ুন’ বা ‘ফাইল অনুসন্ধান করুন’ থেকেই ভাষা বদলান। জায়গা খালি করতে যে প্যাকগুলো ব্যবহার করেন না সেগুলো সরিয়ে দিন।</string>
 </resources>

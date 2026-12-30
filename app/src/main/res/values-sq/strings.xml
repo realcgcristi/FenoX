@@ -637,4 +637,6 @@
     <string name="similar_scanning">Po krahasohen fotot…</string>
     <string name="similar_none">Nuk u gjetën foto të ngjashme</string>
     <string name="similar_review">Prek një foto për ta krahasuar. Në çdo grup ruhet të paktën një foto.</string>
+    <string name="new_packs">të duhet një gjuhë tjetër? shkarko një paketë OCR te cilësimet dhe përdore pa internet.</string>
+    <string name="new_language">ndërro gjuhën direkt te «lexo tekstin» ose «kërko». hiq paketat që nuk përdor për të liruar hapësirë.</string>
 </resources>

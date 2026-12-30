@@ -637,4 +637,6 @@
     <string name="similar_scanning">تصاویر کا موازنہ ہو رہا ہے…</string>
     <string name="similar_none">کوئی ملتی جلتی تصویر نہیں ملی</string>
     <string name="similar_review">موازنے کے لیے کسی تصویر پر تھپتھپائیں۔ ہر گروپ میں کم از کم ایک تصویر رکھی جائے گی۔</string>
+    <string name="new_packs">کوئی اور زبان چاہیے؟ ترتیبات سے OCR کے لیے زبان کا پیک ڈاؤن لوڈ کریں اور انٹرنیٹ کے بغیر استعمال کریں۔</string>
+    <string name="new_language">«متن پڑھیں» یا «تلاش کریں» سے ہی زبان بدلیں۔ جگہ خالی کرنے کے لیے وہ پیک ہٹا دیں جو آپ استعمال نہیں کرتے۔</string>
 </resources>

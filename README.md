@@ -36,7 +36,8 @@ FenoX follows your phone's language. want to use a different one? go to settings
 - long press a file or folder and pick more > tags. give it a color and open tags on home to see everything with that tag
 - got six photos of the same thing? go to storage analysis > similar photos, pick the one to keep and review the rest before moving them to trash
 - remember a word in a screenshot but have no idea what the file was called? tap search on home and turn on images and pdfs. tap a result to open the right page
-- tap read text in a photo or pdf to select or copy the text. english and romanian recognition both work offline. double check the result, especially on blurry scans
+- tap read text in a photo or pdf to select or copy the text. double check the result, especially on blurry scans
+- english and romanian are built in. grab any of 113 more packs in settings > ocr languages. switch languages in read text or search. once downloaded, everything runs offline and your files stay on your device
 - jump straight into downloads, documents, photos, videos, music or files modified in the last week
 - hold a photo, video, song or document to preview it, share it, open its folder or move it to trash
 - tap the pencil on the home screen to pin, hide or move shortcuts around
@@ -123,4 +124,4 @@ forked from [nighter000/Fenox](https://github.com/nighter000/Fenox). thanks to n
 
 some translations use labels from [android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/) and [its files app](https://android.googlesource.com/platform/packages/apps/DocumentsUI/+/refs/heads/main/res/). the translations are machine-assisted. if something sounds off, [let me know](https://github.com/realcgcristi/FenoX/issues)
 
-[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/) · [tesseract4android](https://github.com/adaptech-cz/Tesseract4Android) · [english and romanian ocr data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774)
+[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/) · [tesseract4android](https://github.com/adaptech-cz/Tesseract4Android) · [ocr language data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774)

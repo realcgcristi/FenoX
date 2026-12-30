@@ -637,4 +637,6 @@
     <string name="similar_scanning">Suratlar solishtirilmoqda…</string>
     <string name="similar_none">Oʻxshash suratlar topilmadi</string>
     <string name="similar_review">Solishtirish uchun suratni bosing. Har bir guruhda kamida bitta surat qoladi.</string>
+    <string name="new_packs">boshqa til kerakmi? sozlamalardan OCR til paketini yuklab oling va internetsiz ishlating.</string>
+    <string name="new_language">tilni “matnni oʻqish” yoki “qidiruv” boʻlimining oʻzida almashtiring. joy boʻshatish uchun ishlatmaydigan paketlarni olib tashlang.</string>
 </resources>

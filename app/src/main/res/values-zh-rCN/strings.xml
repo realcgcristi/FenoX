@@ -374,4 +374,6 @@
     <string name="similar_scanning">正在对比照片…</string>
     <string name="similar_none">未找到相似照片</string>
     <string name="similar_review">点按照片进行对比。每组至少会保留一张照片。</string>
+    <string name="new_packs">需要其他语言？在设置里下载文字识别语言包，离线也能用。</string>
+    <string name="new_language">直接在“识别文字”或“搜索”里切换语言。移除不用的语言包，腾出存储空间。</string>
 </resources>

@@ -631,4 +631,6 @@
     <string name="similar_scanning">กำลังเปรียบเทียบภาพ…</string>
     <string name="similar_none">ไม่พบภาพที่คล้ายกัน</string>
     <string name="similar_review">แตะภาพเพื่อเปรียบเทียบ ระบบจะเก็บไว้อย่างน้อยหนึ่งภาพในแต่ละกลุ่ม</string>
+    <string name="new_packs">ต้องการภาษาอื่นไหม ดาวน์โหลดชุดภาษา OCR ในการตั้งค่าแล้วใช้แบบออฟไลน์ได้เลย</string>
+    <string name="new_language">สลับภาษาได้จากหน้าอ่านข้อความหรือหน้าค้นหา นำชุดภาษาที่ไม่ได้ใช้ออกเพื่อเพิ่มพื้นที่ว่าง</string>
 </resources>

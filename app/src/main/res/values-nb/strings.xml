@@ -637,4 +637,6 @@
     <string name="similar_scanning">Sammenligner bilder…</string>
     <string name="similar_none">Fant ingen lignende bilder</string>
     <string name="similar_review">Trykk på et bilde for å sammenligne. Minst ett bilde beholdes i hver gruppe.</string>
+    <string name="new_packs">trenger du et annet språk? last ned en språkpakke for tekstgjenkjenning i innstillingene og bruk den uten nett.</string>
+    <string name="new_language">bytt språk rett fra «Les tekst» eller «Søk». fjern pakker du ikke bruker for å frigjøre plass.</string>
 </resources>

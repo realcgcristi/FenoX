@@ -630,4 +630,6 @@
     <string name="similar_scanning">写真を比較しています…</string>
     <string name="similar_none">似ている写真は見つかりませんでした</string>
     <string name="similar_review">写真をタップして比較できます。各グループに少なくとも 1 枚の写真が残ります。</string>
+    <string name="new_packs">ほかの言語も使いたい？設定からテキスト認識用の言語パックをダウンロードすれば、オフラインでも使えます。</string>
+    <string name="new_language">「テキストを読み取る」や「検索」から直接言語を切り替えられます。使わない言語パックを削除して空き容量を増やしましょう。</string>
 </resources>

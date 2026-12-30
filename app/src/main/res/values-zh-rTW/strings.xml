@@ -630,4 +630,6 @@
     <string name="similar_scanning">正在比較相片…</string>
     <string name="similar_none">找不到相似的相片</string>
     <string name="similar_review">輕觸相片進行比較。每組至少會保留一張相片。</string>
+    <string name="new_packs">想用其他語言嗎？到設定下載文字辨識語言套件，離線也能用。</string>
+    <string name="new_language">直接在「辨識文字」或「搜尋」中切換語言。移除用不到的語言套件，騰出儲存空間。</string>
 </resources>

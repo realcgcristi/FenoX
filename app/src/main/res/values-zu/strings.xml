@@ -637,4 +637,6 @@
     <string name="similar_scanning">Kuqhathaniswa izithombe…</string>
     <string name="similar_none">Azikho izithombe ezifanayo ezitholakele</string>
     <string name="similar_review">Thepha isithombe ukuze usiqhathanise. Kuzosala okungenani isithombe esisodwa eqenjini ngalinye.</string>
+    <string name="new_packs">udinga olunye ulimi? landa iphakethe lolimi le-OCR kuzilungiselelo bese ulisebenzisa nangaphandle kwe-inthanethi.</string>
+    <string name="new_language">shintsha ulimi khona lapho kokuthi “funda umbhalo” noma “sesha”. susa amaphakethe ongawasebenzisi ukuze uvule isikhala.</string>
 </resources>

@@ -14,7 +14,10 @@ import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.Downloading
 import androidx.compose.material.icons.rounded.DriveFileMove
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Filter
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material3.AlertDialog
@@ -22,6 +25,7 @@ import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,12 +35,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.MainActivity
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
 
@@ -59,7 +65,9 @@ internal fun upgrade(hasAccess: Boolean): Boolean {
 
 @Composable
 internal fun WhatsNew(version: String, close: () -> Unit) {
-  val notes = remember {
+  var languages by rememberSaveable { mutableStateOf(false) }
+  var expanded by rememberSaveable { mutableStateOf(false) }
+  val previous = remember {
     listOf(
       Icons.AutoMirrored.Rounded.Undo to R.string.new_undo,
       Icons.Rounded.DriveFileMove to R.string.new_smart,
@@ -84,16 +92,29 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        for ((icon, note) in notes) {
-          Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Icon(icon, null, Modifier.padding(top = 2.dp))
-            Text(stringResource(note), style = MaterialTheme.typography.bodyMedium)
-          }
+        Note(Icons.Rounded.Downloading, R.string.new_packs)
+        Note(Icons.Rounded.Language, R.string.new_language)
+        TextButton({ expanded = !expanded }, Modifier.crystal()) {
+          Text(stringResource(R.string.app_name) + " 1.8")
+          Icon(if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
         }
+        if (expanded) for ((icon, note) in previous) Note(icon, note)
       }
+    },
+    dismissButton = {
+      TextButton({ languages = true }, Modifier.crystal()) { Text(stringResource(R.string.ocr_packs)) }
     },
     confirmButton = {
       ActionButton(close) { Text(stringResource(R.string.review_done)) }
     },
   )
+  if (languages) OcrLanguages(close)
+}
+
+@Composable
+private fun Note(icon: ImageVector, note: Int) {
+  Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Icon(icon, null, Modifier.padding(top = 2.dp))
+    Text(stringResource(note), style = MaterialTheme.typography.bodyMedium)
+  }
 }

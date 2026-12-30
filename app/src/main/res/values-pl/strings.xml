@@ -648,4 +648,6 @@
     <string name="similar_scanning">Porównywanie zdjęć…</string>
     <string name="similar_none">Nie znaleziono podobnych zdjęć</string>
     <string name="similar_review">Dotknij zdjęcia, aby je porównać. W każdej grupie zostanie co najmniej jedno zdjęcie.</string>
+    <string name="new_packs">potrzebujesz innego języka? pobierz pakiet OCR w ustawieniach i korzystaj z niego bez internetu.</string>
+    <string name="new_language">zmieniaj język od razu w opcjach „odczytaj tekst” i „szukaj”. usuń nieużywane pakiety, żeby zwolnić miejsce.</string>
 </resources>

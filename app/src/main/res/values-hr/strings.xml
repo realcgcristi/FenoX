@@ -643,4 +643,6 @@
     <string name="similar_scanning">Usporedba fotografija…</string>
     <string name="similar_none">Nisu pronađene slične fotografije</string>
     <string name="similar_review">Dodirnite fotografiju za usporedbu. U svakoj skupini ostaje barem jedna fotografija.</string>
+    <string name="new_packs">treba ti još neki jezik? preuzmi jezični paket za OCR u postavkama i koristi ga bez interneta.</string>
+    <string name="new_language">promijeni jezik izravno u opciji „Pročitaj tekst” ili „Pretraži datoteke”. ukloni pakete koje ne koristiš da oslobodiš prostor.</string>
 </resources>

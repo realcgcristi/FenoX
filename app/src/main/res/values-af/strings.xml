@@ -637,4 +637,6 @@
     <string name="similar_scanning">Vergelyk tans foto’s…</string>
     <string name="similar_none">Geen soortgelyke foto’s gevind nie</string>
     <string name="similar_review">Tik op ’n foto om dit te vergelyk. Minstens een foto bly in elke groep.</string>
+    <string name="new_packs">nog ’n taal nodig? laai ’n OCR-taalpakket in die instellings af en gebruik dit vanlyn.</string>
+    <string name="new_language">wissel van taal direk in Lees teks of Soek lêers. verwyder pakkette wat jy nie gebruik nie om plek te maak.</string>
 </resources>

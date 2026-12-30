@@ -636,4 +636,6 @@
     <string name="similar_scanning">Argazkiak alderatzen…</string>
     <string name="similar_none">Ez da antzeko argazkirik aurkitu</string>
     <string name="similar_review">Sakatu argazki bat alderatzeko. Talde bakoitzean gutxienez argazki bat geratuko da.</string>
+    <string name="new_packs">beste hizkuntza bat behar duzu? deskargatu OCRrako hizkuntza-pakete bat ezarpenetatik eta erabili konexiorik gabe.</string>
+    <string name="new_language">aldatu hizkuntza zuzenean «Irakurri testua» edo «Bilatu fitxategiak» aukeratik. kendu erabiltzen ez dituzun paketeak tokia egiteko.</string>
 </resources>

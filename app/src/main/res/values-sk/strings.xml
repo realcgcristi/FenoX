@@ -649,4 +649,6 @@
     <string name="similar_scanning">Porovnávajú sa fotky…</string>
     <string name="similar_none">Nenašli sa žiadne podobné fotky</string>
     <string name="similar_review">Klepnutím na fotku ju porovnáte. V každej skupine zostane aspoň jedna fotka.</string>
+    <string name="new_packs">potrebujete iný jazyk? v nastaveniach si stiahnite balík na rozpoznávanie textu a používajte ho aj bez internetu.</string>
+    <string name="new_language">jazyk zmeníte priamo pri rozpoznávaní textu alebo vyhľadávaní. odstráňte nepoužívané balíky a uvoľnite miesto.</string>
 </resources>

@@ -631,4 +631,6 @@
     <string name="similar_scanning">Đang so sánh ảnh…</string>
     <string name="similar_none">Không tìm thấy ảnh tương tự</string>
     <string name="similar_review">Nhấn vào ảnh để so sánh. Mỗi nhóm sẽ giữ lại ít nhất một ảnh.</string>
+    <string name="new_packs">cần ngôn ngữ khác? tải gói nhận dạng văn bản trong phần cài đặt để dùng ngay cả khi không có mạng.</string>
+    <string name="new_language">đổi ngôn ngữ ngay trong mục “đọc văn bản” hoặc “tìm kiếm”. gỡ các gói không dùng để giải phóng dung lượng.</string>
 </resources>

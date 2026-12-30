@@ -637,4 +637,6 @@
     <string name="similar_scanning">ፎቶዎችን በማወዳደር ላይ…</string>
     <string name="similar_none">ተመሳሳይ ፎቶዎች አልተገኙም</string>
     <string name="similar_review">ለማወዳደር ፎቶን መታ ያድርጉ። በእያንዳንዱ ቡድን ቢያንስ አንድ ፎቶ ይቀራል።</string>
+    <string name="new_packs">ሌላ ቋንቋ ይፈልጋሉ? ከቅንብሮች የOCR ቋንቋ ጥቅል ያውርዱና ያለ በይነመረብ ይጠቀሙበት።</string>
+    <string name="new_language">ከ«ጽሑፍ አንብብ» ወይም ከ«ፋይሎችን ፈልግ» ቋንቋውን በቀጥታ ይቀይሩ። የማከማቻ ቦታ ለማስለቀቅ የማይጠቀሙባቸውን ጥቅሎች ያስወግዱ።</string>
 </resources>

@@ -637,4 +637,6 @@
     <string name="similar_scanning">Fotók összehasonlítása…</string>
     <string name="similar_none">Nem találhatók hasonló fotók</string>
     <string name="similar_review">Koppintson egy fotóra az összehasonlításhoz. Minden csoportban legalább egy fotó megmarad.</string>
+    <string name="new_packs">másik nyelvre van szükséged? tölts le egy OCR-nyelvi csomagot a beállításokban, és használd internet nélkül.</string>
+    <string name="new_language">válts nyelvet közvetlenül a „Szöveg olvasása” vagy a „Fájlok keresése” képernyőn. töröld a nem használt csomagokat, hogy helyet szabadíts fel.</string>
 </resources>

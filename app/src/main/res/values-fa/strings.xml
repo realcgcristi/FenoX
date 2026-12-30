@@ -637,4 +637,6 @@
     <string name="similar_scanning">در حال مقایسهٔ عکس‌ها…</string>
     <string name="similar_none">عکس مشابهی پیدا نشد</string>
     <string name="similar_review">برای مقایسه روی عکس بزنید. در هر گروه دست‌کم یک عکس باقی می‌ماند.</string>
+    <string name="new_packs">زبان دیگری لازم دارید؟ از تنظیمات یک بستهٔ زبان تشخیص متن (OCR) بارگیری کنید و بدون اینترنت از آن استفاده کنید.</string>
+    <string name="new_language">زبان را مستقیم از «خواندن متن» یا «جستجو در فایل‌ها» عوض کنید. برای خالی کردن فضا بسته‌هایی را که استفاده نمی‌کنید حذف کنید.</string>
 </resources>

@@ -636,4 +636,6 @@
     <string name="similar_scanning">Foto’s vergelijken…</string>
     <string name="similar_none">Geen vergelijkbare foto’s gevonden</string>
     <string name="similar_review">Tik op een foto om te vergelijken. In elke groep blijft minstens één foto bewaard.</string>
+    <string name="new_packs">andere taal nodig? download een taalpakket voor tekstherkenning in de instellingen en gebruik het offline.</string>
+    <string name="new_language">wissel van taal in ‘Tekst lezen’ of ‘Zoeken’. verwijder pakketten die je niet gebruikt om ruimte vrij te maken.</string>
 </resources>

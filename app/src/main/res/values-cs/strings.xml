@@ -648,4 +648,6 @@
     <string name="similar_scanning">Porovnávání fotek…</string>
     <string name="similar_none">Nebyly nalezeny žádné podobné fotky</string>
     <string name="similar_review">Klepnutím na fotku ji porovnáte s ostatními. V každé skupině zůstane alespoň jedna fotka.</string>
+    <string name="new_packs">potřebujete další jazyk? v nastavení si stáhněte jazykový balíček pro OCR a používejte ho i bez internetu.</string>
+    <string name="new_language">jazyk změníte přímo v nabídce Přečíst text nebo Hledat soubory. odebráním nepoužívaných balíčků uvolníte místo.</string>
 </resources>

@@ -649,4 +649,6 @@
     <string name="similar_scanning">Primerjanje fotografij…</string>
     <string name="similar_none">Ni bilo mogoče najti podobnih fotografij</string>
     <string name="similar_review">Za primerjavo se dotaknite fotografije. V vsaki skupini se ohrani vsaj ena fotografija.</string>
+    <string name="new_packs">potrebujete drug jezik? v nastavitvah prenesite jezikovni paket za prepoznavanje besedila in ga uporabljajte brez povezave.</string>
+    <string name="new_language">jezik zamenjajte kar pri prepoznavanju besedila ali iskanju. odstranite pakete, ki jih ne uporabljate, da sprostite prostor.</string>
 </resources>

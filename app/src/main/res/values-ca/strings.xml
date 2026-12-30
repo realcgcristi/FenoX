@@ -642,4 +642,6 @@
     <string name="similar_scanning">S’estan comparant les fotos…</string>
     <string name="similar_none">No s’han trobat fotos semblants</string>
     <string name="similar_review">Toqueu una foto per comparar-la. Es conserva almenys una foto de cada grup.</string>
+    <string name="new_packs">et cal un altre idioma? baixa un paquet d’idioma per a l’OCR des de la configuració i fes-lo servir sense connexió.</string>
+    <string name="new_language">canvia d’idioma directament des de «Llegeix el text» o «Cerca fitxers». treu els paquets que no facis servir per alliberar espai.</string>
 </resources>

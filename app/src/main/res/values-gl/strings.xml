@@ -636,4 +636,6 @@
     <string name="similar_scanning">Comparando fotos…</string>
     <string name="similar_none">Non se atoparon fotos semellantes</string>
     <string name="similar_review">Toque unha foto para comparala. Conservarase polo menos unha foto de cada grupo.</string>
+    <string name="new_packs">precisas outro idioma? descarga un paquete de idioma para OCR nos axustes e úsao sen conexión.</string>
+    <string name="new_language">cambia de idioma directamente desde Ler o texto ou Buscar ficheiros. retira os paquetes que non uses para liberar espazo.</string>
 </resources>

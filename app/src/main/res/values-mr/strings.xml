@@ -637,4 +637,6 @@
     <string name="similar_scanning">फोटोंची तुलना करत आहे…</string>
     <string name="similar_none">सारखे दिसणारे फोटो आढळले नाहीत</string>
     <string name="similar_review">तुलना करण्यासाठी फोटोवर टॅप करा. प्रत्येक गटात किमान एक फोटो ठेवला जाईल.</string>
+    <string name="new_packs">दुसरी भाषा हवी आहे? सेटिंग्जमधून मजकूर ओळखण्यासाठी भाषा पॅक डाउनलोड करा आणि इंटरनेटशिवाय वापरा.</string>
+    <string name="new_language">“मजकूर वाचा” किंवा “शोधा” मधूनच भाषा बदला. जागा मोकळी करण्यासाठी न वापरणारे पॅक काढा.</string>
 </resources>

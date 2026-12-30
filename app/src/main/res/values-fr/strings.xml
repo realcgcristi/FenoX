@@ -642,4 +642,6 @@
     <string name="similar_scanning">Comparaison des photos…</string>
     <string name="similar_none">Aucune photo similaire trouvée</string>
     <string name="similar_review">Appuyez sur une photo pour la comparer. Au moins une photo est conservée dans chaque groupe.</string>
+    <string name="new_packs">besoin d’une autre langue ? télécharge un pack de langue pour l’OCR dans les paramètres et utilise-le hors connexion.</string>
+    <string name="new_language">change de langue directement dans « Lire le texte » ou « Rechercher des fichiers ». supprime les packs que tu n’utilises pas pour libérer de l’espace.</string>
 </resources>

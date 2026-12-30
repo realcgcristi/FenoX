@@ -630,4 +630,6 @@
     <string name="similar_scanning">Membandingkan foto…</string>
     <string name="similar_none">Tidak ditemukan foto serupa</string>
     <string name="similar_review">Ketuk foto untuk membandingkannya. Setidaknya satu foto akan disimpan di setiap grup.</string>
+    <string name="new_packs">butuh bahasa lain? unduh paket bahasa OCR di setelan, lalu gunakan tanpa internet.</string>
+    <string name="new_language">ganti bahasa langsung dari menu Baca teks atau Cari. hapus paket yang tidak dipakai untuk mengosongkan ruang.</string>
 </resources>

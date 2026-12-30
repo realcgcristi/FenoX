@@ -642,4 +642,6 @@
     <string name="similar_scanning">מתבצעת השוואה בין התמונות…</string>
     <string name="similar_none">לא נמצאו תמונות דומות</string>
     <string name="similar_review">כדי להשוות, יש להקיש על תמונה. בכל קבוצה תישמר תמונה אחת לפחות.</string>
+    <string name="new_packs">צריך שפה אחרת? אפשר להוריד בהגדרות חבילת שפה לזיהוי טקסט ולהשתמש בה גם בלי אינטרנט.</string>
+    <string name="new_language">אפשר להחליף שפה ישירות מתוך ״קריאת טקסט״ או ״חיפוש״. כדי לפנות מקום אפשר להסיר חבילות שכבר לא בשימוש.</string>
 </resources>

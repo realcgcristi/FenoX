@@ -660,4 +660,6 @@
     <string name="similar_scanning">جارٍ مقارنة الصور…</string>
     <string name="similar_none">لم يتم العثور على صور متشابهة</string>
     <string name="similar_review">انقر على صورة لمقارنتها. ستبقى صورة واحدة على الأقل في كل مجموعة.</string>
+    <string name="new_packs">تحتاج إلى لغة أخرى؟ نزّل حزمة لغة للتعرّف على النصوص (OCR) من الإعدادات واستخدمها بدون إنترنت.</string>
+    <string name="new_language">بدّل اللغة مباشرةً من «قراءة النص» أو «البحث عن ملفات». أزِل الحزم التي لا تستخدمها لتوفير مساحة.</string>
 </resources>

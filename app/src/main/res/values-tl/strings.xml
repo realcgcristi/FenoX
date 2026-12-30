@@ -637,4 +637,6 @@
     <string name="similar_scanning">Pinaghahambing ang mga larawan…</string>
     <string name="similar_none">Walang nakitang magkakahawig na larawan</string>
     <string name="similar_review">Mag-tap ng larawan para ihambing. May matitirang kahit isang larawan sa bawat grupo.</string>
+    <string name="new_packs">kailangan mo ng ibang wika? mag-download ng OCR pack sa mga setting at gamitin ito kahit offline.</string>
+    <string name="new_language">magpalit ng wika mismo sa “basahin ang text” o “maghanap”. alisin ang mga pack na hindi mo ginagamit para lumuwag ang storage.</string>
 </resources>

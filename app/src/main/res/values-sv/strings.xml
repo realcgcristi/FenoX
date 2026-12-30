@@ -637,4 +637,6 @@
     <string name="similar_scanning">Jämför foton…</string>
     <string name="similar_none">Inga liknande foton hittades</string>
     <string name="similar_review">Tryck på ett foto för att jämföra. Minst ett foto i varje grupp behålls.</string>
+    <string name="new_packs">behöver du ett annat språk? hämta ett språkpaket för textigenkänning i inställningarna och använd det utan internet.</string>
+    <string name="new_language">byt språk direkt i ”läs text” eller ”sök”. ta bort paket du inte använder för att frigöra utrymme.</string>
 </resources>

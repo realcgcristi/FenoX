@@ -636,4 +636,6 @@
     <string name="similar_scanning">Fotoğraflar karşılaştırılıyor…</string>
     <string name="similar_none">Benzer fotoğraf bulunamadı</string>
     <string name="similar_review">Karşılaştırmak için bir fotoğrafa dokunun. Her grupta en az bir fotoğraf saklanır.</string>
+    <string name="new_packs">başka bir dil mi gerekiyor? ayarlardan bir metin tanıma paketi indirin ve çevrimdışı kullanın.</string>
+    <string name="new_language">dili doğrudan “metni oku” veya “ara” ekranından değiştirin. yer açmak için kullanmadığınız paketleri kaldırın.</string>
 </resources>

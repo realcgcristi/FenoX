@@ -637,4 +637,6 @@
     <string name="similar_scanning">Vertaillaan kuvia…</string>
     <string name="similar_none">Samankaltaisia kuvia ei löytynyt</string>
     <string name="similar_review">Napauta kuvaa vertaillaksesi sitä muihin. Jokaisesta ryhmästä säilytetään vähintään yksi kuva.</string>
+    <string name="new_packs">tarvitsetko toisen kielen? lataa OCR-kielipaketti asetuksista ja käytä sitä ilman verkkoyhteyttä.</string>
+    <string name="new_language">vaihda kieltä suoraan kohdassa ”Lue teksti” tai ”Hae tiedostoja”. vapauta tilaa poistamalla paketit, joita et käytä.</string>
 </resources>

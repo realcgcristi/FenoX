@@ -637,4 +637,6 @@
     <string name="similar_scanning">ફોટાની સરખામણી થઈ રહી છે…</string>
     <string name="similar_none">સરખા લાગતા કોઈ ફોટા મળ્યા નથી</string>
     <string name="similar_review">સરખામણી કરવા માટે ફોટા પર ટૅપ કરો. દરેક ગ્રુપમાં ઓછામાં ઓછો એક ફોટો રહેશે.</string>
+    <string name="new_packs">બીજી ભાષા જોઈએ છે? સેટિંગમાંથી OCR માટે ભાષા પૅક ડાઉનલોડ કરો અને ઑફલાઇન વાપરો.</string>
+    <string name="new_language">‘લખાણ વાંચો’ કે ‘ફાઈલો શોધો’માંથી સીધી ભાષા બદલો. જગ્યા ખાલી કરવા માટે જે પૅક વાપરતા ન હો તે દૂર કરો.</string>
 </resources>

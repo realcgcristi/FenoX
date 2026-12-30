@@ -649,4 +649,6 @@
     <string name="similar_scanning">Lyginamos nuotraukos…</string>
     <string name="similar_none">Panašių nuotraukų nerasta</string>
     <string name="similar_review">Palieskite nuotrauką, kad palygintumėte. Kiekvienoje grupėje liks bent viena nuotrauka.</string>
+    <string name="new_packs">reikia kitos kalbos? nustatymuose atsisiųsk teksto atpažinimo kalbos paketą ir naudok jį be interneto.</string>
+    <string name="new_language">keisk kalbą tiesiai skiltyje „Nuskaityti tekstą“ arba „Ieškoti“. pašalink nenaudojamus paketus, kad atlaisvintum vietos.</string>
 </resources>

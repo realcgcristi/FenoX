@@ -637,4 +637,6 @@
     <string name="similar_scanning">ফটোবোৰ তুলনা কৰি থকা হৈছে…</string>
     <string name="similar_none">একেধৰণৰ ফটো পোৱা নগ’ল</string>
     <string name="similar_review">তুলনা কৰিবলৈ ফটো এখনত টেপ কৰক। প্ৰতিটো গোটত অন্ততঃ এখন ফটো থাকিব।</string>
+    <string name="new_packs">আন এটা ভাষাৰ প্ৰয়োজন নেকি? ছেটিংছৰ পৰা OCR ভাষা পেক ডাউনল’ড কৰি অফলাইনত ব্যৱহাৰ কৰক।</string>
+    <string name="new_language">‘পাঠ পঢ়ক’ বা ‘ফাইলসমূহ সন্ধান কৰক’ৰ পৰাই ভাষা সলনি কৰক। ঠাই খালী কৰিবলৈ ব্যৱহাৰ নকৰা পেকবোৰ আঁতৰাওক।</string>
 </resources>

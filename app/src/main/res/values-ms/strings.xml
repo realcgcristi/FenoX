@@ -631,4 +631,6 @@
     <string name="similar_scanning">Membandingkan foto…</string>
     <string name="similar_none">Tiada foto serupa ditemui</string>
     <string name="similar_review">Ketik foto untuk membandingkannya. Sekurang-kurangnya satu foto akan disimpan dalam setiap kumpulan.</string>
+    <string name="new_packs">perlukan bahasa lain? muat turun pek bahasa OCR dalam tetapan dan gunakannya di luar talian.</string>
+    <string name="new_language">tukar bahasa terus daripada Baca teks atau Cari. alih keluar pek yang tidak digunakan untuk mengosongkan ruang.</string>
 </resources>

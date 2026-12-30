@@ -637,4 +637,6 @@
     <string name="similar_scanning">Fotolar müqayisə edilir…</string>
     <string name="similar_none">Oxşar foto tapılmadı</string>
     <string name="similar_review">Müqayisə etmək üçün fotoya toxunun. Hər qrupda ən azı bir foto qalacaq.</string>
+    <string name="new_packs">başqa dil lazımdır? ayarlardan OCR dil paketi endirin və internetsiz istifadə edin.</string>
+    <string name="new_language">dili birbaşa «Mətni oxu» və ya «Faylları axtarın» bölməsində dəyişin. yer boşaltmaq üçün istifadə etmədiyiniz paketləri silin.</string>
 </resources>

@@ -7,4 +7,6 @@
     <string name="new_tags">tag files from different folders and find them together on home.</string>
     <string name="new_shortcuts">hold the FenoX icon to jump into downloads or a favorite folder.</string>
     <string name="new_updates">watch the next update download right from your notifications.</string>
+    <string name="new_packs">need another language? grab an OCR pack in settings and use it offline.</string>
+    <string name="new_language">switch languages right from read text or search. remove packs you don’t use to free up space.</string>
 </resources>

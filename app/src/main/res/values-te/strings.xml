@@ -637,4 +637,6 @@
     <string name="similar_scanning">ఫోటోలను పోలుస్తున్నాం…</string>
     <string name="similar_none">ఒకేలా ఉన్న ఫోటోలేవీ కనబడలేదు</string>
     <string name="similar_review">పోల్చడానికి ఓ ఫోటోపై నొక్కండి. ప్రతి గ్రూపులో కనీసం ఒక ఫోటో మిగులుతుంది.</string>
+    <string name="new_packs">వేరే భాష కావాలా? సెట్టింగ్‌లలో OCR భాషా ప్యాక్‌ను డౌన్‌లోడ్ చేసుకుని ఇంటర్నెట్ లేకుండానే వాడండి.</string>
+    <string name="new_language">“టెక్స్ట్ చదవండి” లేదా “సెర్చ్” నుంచే భాషను మార్చండి. స్థలం ఖాళీ చేయడానికి వాడని ప్యాక్‌లను తీసివేయండి.</string>
 </resources>

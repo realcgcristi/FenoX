@@ -637,4 +637,6 @@
     <string name="similar_scanning">Inalinganisha picha…</string>
     <string name="similar_none">Hakuna picha zinazofanana zilizopatikana</string>
     <string name="similar_review">Gusa picha ili kuilinganisha. Angalau picha moja itahifadhiwa katika kila kundi.</string>
+    <string name="new_packs">unahitaji lugha nyingine? pakua kifurushi cha OCR kwenye mipangilio na ukitumie hata bila intaneti.</string>
+    <string name="new_language">badilisha lugha moja kwa moja kwenye “soma maandishi” au “tafuta”. ondoa vifurushi usivyotumia ili upate nafasi zaidi.</string>
 </resources>

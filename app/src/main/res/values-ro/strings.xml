@@ -386,4 +386,6 @@
     <string name="similar_scanning">Se compară fotografiile…</string>
     <string name="similar_none">Nu s-au găsit fotografii similare</string>
     <string name="similar_review">Atinge o fotografie pentru a o compara. Se păstrează cel puțin o fotografie din fiecare grup.</string>
+    <string name="new_packs">ai nevoie de altă limbă? descarcă un pachet OCR din setări și folosește-l fără internet.</string>
+    <string name="new_language">schimbă limba direct din „citește textul” sau „caută”. elimină pachetele pe care nu le folosești ca să eliberezi spațiu.</string>
 </resources>

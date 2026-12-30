@@ -636,4 +636,6 @@
     <string name="similar_scanning">फ़ोटो की तुलना की जा रही है…</string>
     <string name="similar_none">कोई मिलती-जुलती फ़ोटो नहीं मिली</string>
     <string name="similar_review">तुलना करने के लिए किसी फ़ोटो पर टैप करें। हर ग्रुप में कम से कम एक फ़ोटो रहेगी।</string>
+    <string name="new_packs">कोई और भाषा चाहिए? सेटिंग से OCR का भाषा पैक डाउनलोड करें और उसे ऑफ़लाइन इस्तेमाल करें।</string>
+    <string name="new_language">‘टेक्स्ट पढ़ें’ या ‘फ़ाइलें खोजें’ से ही भाषा बदलें। जगह खाली करने के लिए ऐसे पैक हटा दें जिनका आप इस्तेमाल नहीं करते।</string>
 </resources>

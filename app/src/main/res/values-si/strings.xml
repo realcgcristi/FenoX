@@ -637,4 +637,6 @@
     <string name="similar_scanning">ඡායාරූප සසඳමින්…</string>
     <string name="similar_none">සමාන ඡායාරූප හමු නොවීය</string>
     <string name="similar_review">සැසඳීමට ඡායාරූපයක් තට්ටු කරන්න. සෑම කණ්ඩායමකම අවම වශයෙන් එක් ඡායාරූපයක් ඉතිරි වේ.</string>
+    <string name="new_packs">වෙනත් භාෂාවක් ඕනෙද? සැකසීම් වෙතින් OCR භාෂා පැකේජයක් බාගෙන අන්තර්ජාලය නැතිවත් භාවිත කරන්න.</string>
+    <string name="new_language">“පෙළ කියවන්න” හෝ “සෙවීම” වෙතින්ම භාෂාව මාරු කරන්න. ඉඩ නිදහස් කරගන්න භාවිත නොකරන පැකේජ ඉවත් කරන්න.</string>
 </resources>

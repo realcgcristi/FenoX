@@ -637,4 +637,6 @@
     <string name="similar_scanning">Fotode võrdlemine…</string>
     <string name="similar_none">Sarnaseid fotosid ei leitud</string>
     <string name="similar_review">Võrdlemiseks puudutage fotot. Igasse rühma jääb alles vähemalt üks foto.</string>
+    <string name="new_packs">vajad veel mõnda keelt? laadi seadetest alla OCR-i keelepakett ja kasuta seda ka võrguühenduseta.</string>
+    <string name="new_language">vaheta keelt otse vaates „Loe teksti” või „Otsi faile”. ruumi vabastamiseks eemalda paketid, mida sa ei kasuta.</string>
 </resources>

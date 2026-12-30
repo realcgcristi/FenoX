@@ -637,4 +637,6 @@
     <string name="similar_scanning">Ber saman myndir…</string>
     <string name="similar_none">Engar svipaðar myndir fundust</string>
     <string name="similar_review">Pikkaðu á mynd til að bera saman. Að minnsta kosti ein mynd úr hverjum hópi verður geymd.</string>
+    <string name="new_packs">vantar þig annað tungumál? sæktu tungumálapakka fyrir textagreiningu í stillingum og notaðu hann án nettengingar.</string>
+    <string name="new_language">skiptu um tungumál beint í „Lesa texta“ eða „Leita“. fjarlægðu pakka sem þú notar ekki til að losa pláss.</string>
 </resources>

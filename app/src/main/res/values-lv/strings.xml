@@ -643,4 +643,6 @@
     <string name="similar_scanning">Fotoattēlu salīdzināšana…</string>
     <string name="similar_none">Nav atrasts neviens līdzīgs fotoattēls</string>
     <string name="similar_review">Pieskarieties fotoattēlam, lai to salīdzinātu. Katrā grupā paliks vismaz viens fotoattēls.</string>
+    <string name="new_packs">vajag citu valodu? iestatījumos lejupielādē teksta atpazīšanas valodas pakotni un lieto to bez interneta.</string>
+    <string name="new_language">maini valodu tieši sadaļā “Nolasīt tekstu” vai “Meklēt”. noņem pakotnes, ko nelieto, lai atbrīvotu vietu.</string>
 </resources>
