@@ -24,13 +24,16 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -74,6 +77,7 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.ThumbnailLoader
+import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
@@ -117,13 +121,13 @@ internal class Zoom {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Viewer(path: String, onBack: () -> Unit) {
+fun Viewer(path: String, onBack: () -> Unit, initialPage: Int = 0) {
   val context = LocalContext.current
   val file = remember(path) { File(path) }
   val resources = LocalResources.current
   val metrics = resources.displayMetrics
   val edge = (maxOf(metrics.widthPixels, metrics.heightPixels) * 2).coerceIn(1600, 3072)
-  var page by rememberSaveable(path) { mutableIntStateOf(0) }
+  var page by rememberSaveable(path) { mutableIntStateOf(initialPage) }
   var count by remember(path) { mutableIntStateOf(0) }
   var frame by remember(path, page) { mutableStateOf<ImageBitmap?>(null) }
   var failed by remember(path, page) { mutableStateOf(false) }
@@ -147,6 +151,8 @@ fun Viewer(path: String, onBack: () -> Unit) {
     }
   }
 
+  var reading by rememberSaveable(path) { mutableStateOf(false) }
+  if (reading) ReadText(file, page) { reading = false }
   var details by rememberSaveable(path) { mutableStateOf(false) }
   if (details) Metadata(path) { details = false }
 
@@ -172,14 +178,35 @@ fun Viewer(path: String, onBack: () -> Unit) {
           }
         },
         actions = {
-          if (image != null) ZoomButton(zoom)
-          if (image != null && count == 0) {
-            IconButton(onClick = { details = true }, modifier = Modifier.crystal()) {
-              Icon(Icons.Rounded.Info, stringResource(R.string.image_metadata))
+          if (image != null) {
+            IconButton(onClick = { reading = true }, modifier = Modifier.crystal()) {
+              Icon(Icons.Rounded.DocumentScanner, stringResource(R.string.ocr_read))
+            }
+            ZoomButton(zoom)
+          }
+          Box {
+            var menu by remember { mutableStateOf(false) }
+            IconButton(onClick = { menu = true }, modifier = Modifier.crystal()) {
+              Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
+            }
+            ActionMenu(menu, { menu = false }) {
+              if (image != null && count == 0) DropdownMenuItem(
+                text = { Text(stringResource(R.string.image_metadata)) },
+                leadingIcon = { Icon(Icons.Rounded.Info, null) },
+                onClick = { menu = false; details = true },
+              )
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.action_share)) },
+                leadingIcon = { Icon(Icons.Rounded.Share, null) },
+                onClick = { menu = false; launch(true) },
+              )
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.action_open_with)) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
+                onClick = { menu = false; launch(false) },
+              )
             }
           }
-          IconButton(onClick = { launch(true) }) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share)) }
-          IconButton(onClick = { launch(false) }) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.action_open_with)) }
         },
       )
     },

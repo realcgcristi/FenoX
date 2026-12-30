@@ -61,6 +61,7 @@ import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.viewer.viewable
 import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
@@ -83,6 +84,7 @@ internal data class Query(
   val size: Size,
   val contents: Boolean,
   val pattern: Boolean,
+  val ocr: Boolean = false,
 ) {
   private val filters = Filters(type, modified)
   private val regex by lazy {
@@ -91,18 +93,18 @@ internal data class Query(
     }.getOrNull()
   }
   val invalid get() = pattern && regex == null
-  val scanning get() = contents && text.isNotEmpty()
-  val active get() = text.isNotEmpty() || filters.active || size != Size.Any || contents
+  val scanning get() = (contents || ocr) && text.isNotEmpty()
+  val active get() = text.isNotEmpty() || filters.active || size != Size.Any || contents || ocr
 
   fun accepts(file: StorageItem, now: Long): Boolean {
     if (size == Size.Small && file.bytes >= Size.Medium.minimum) return false
     if (file.bytes < size.minimum || filters.active && !filters.matches(file.entry(), now)) return false
+    if (ocr) return !file.folder && viewable(file.name)
     if (contents) return !file.folder && editable(file.name)
     return if (pattern) regex?.matcher(file.name)?.find() == true else file.name.contains(text, ignoreCase = true)
   }
 
-  fun hit(file: StorageItem): Hit? {
-    val source = sourceText(File(file.path))
+  fun hit(source: String, page: Int = 0): Hit? {
     val matcher = regex?.matcher(source)
     val at = if (matcher != null) {
       if (!matcher.find()) return null
@@ -121,11 +123,13 @@ internal data class Query(
     val end = source.indexOf('\n', at).let { if (it < 0) source.length else it }
     val to = minOf(end, at + 96)
     val excerpt = source.substring(from, to).replace('\t', ' ')
-    return Hit(line, excerpt, at - from, minOf(to, matcher?.end() ?: at + text.length) - from)
+    return Hit(if (ocr) page + 1 else line, excerpt, at - from, minOf(to, matcher?.end() ?: at + text.length) - from)
   }
 
+  fun hit(file: StorageItem) = hit(sourceText(File(file.path)))
+
   fun json() = JSONObject().put("text", text).put("type", type.name).put("date", modified.name)
-    .put("size", size.name).put("contents", contents).put("pattern", pattern)
+    .put("size", size.name).put("contents", contents).put("pattern", pattern).put("ocr", ocr)
 }
 
 @Composable
@@ -178,9 +182,15 @@ internal fun Choices(
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       FilterChip(
         selected = query.contents, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.contents),
-        onClick = { change(query.copy(contents = !query.contents)) },
+        onClick = { change(query.copy(contents = !query.contents, ocr = false)) },
         colors = colors,
         label = { Text(stringResource(R.string.search_contents)) },
+      )
+      FilterChip(
+        selected = query.ocr, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.ocr),
+        onClick = { change(query.copy(ocr = !query.ocr, contents = false)) },
+        colors = colors,
+        label = { Text(stringResource(R.string.ocr_search)) },
       )
       FilterChip(
         selected = query.pattern, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.pattern),
@@ -208,6 +218,7 @@ internal fun Choices(
 private fun summary(query: Query): String {
   val labels = listOfNotNull(
     query.text.takeIf { it.isNotEmpty() },
+    if (query.ocr) stringResource(R.string.ocr_search) else null,
     if (query.contents) stringResource(R.string.search_contents) else null,
     if (query.pattern) stringResource(R.string.search_pattern) else null,
     if (query.type != SearchType.Any) stringResource(query.type.label) else null,
@@ -228,7 +239,7 @@ private fun Saved(query: Query, valid: Boolean, dismiss: () -> Unit, choose: (Qu
         val row = json.getJSONObject(i)
         Query(
           row.getString("text"), SearchType.valueOf(row.getString("type")), Modified.valueOf(row.getString("date")),
-          Size.valueOf(row.getString("size")), row.getBoolean("contents"), row.getBoolean("pattern"),
+          Size.valueOf(row.getString("size")), row.getBoolean("contents"), row.getBoolean("pattern"), row.optBoolean("ocr"),
         )
       }.getOrNull()
     })

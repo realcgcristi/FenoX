@@ -48,6 +48,7 @@ kotlin {
 }
 
 dependencies {
+  implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
   implementation("androidx.work:work-runtime:2.12.0")
   implementation("com.google.re2j:re2j:1.8")
   implementation("net.lingala.zip4j:zip4j:2.11.5")

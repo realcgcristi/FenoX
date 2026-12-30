@@ -1,0 +1,8 @@
+<resources>
+    <string name="ocr_read">Read text</string>
+    <string name="ocr_search">Images and PDFs</string>
+    <string name="ocr_hint">Offline text recognition in English and Romanian</string>
+    <string name="ocr_none">No readable text found</string>
+    <string name="ocr_error">Couldn’t read this page. Try a clearer image.</string>
+    <string name="ocr_stopped">Search stopped</string>
+</resources>

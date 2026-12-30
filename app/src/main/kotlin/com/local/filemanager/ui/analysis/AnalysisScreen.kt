@@ -113,7 +113,7 @@ fun AnalysisScreen(
   modifier: Modifier = Modifier,
   page: StoragePage = StoragePage.Overview,
   onReview: ((List<FileEntry>) -> Unit)? = null,
-  onMatch: ((String, Int) -> Unit)? = null,
+  onMatch: ((String, Int, Boolean) -> Unit)? = null,
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val resources = LocalResources.current

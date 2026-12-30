@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class HexFile(val path: String) : NavKey
 
-@Serializable data class PreviewFile(val path: String) : NavKey
+@Serializable data class PreviewFile(val path: String, val page: Int = 0) : NavKey
 
 @Serializable data object Connections : NavKey
 

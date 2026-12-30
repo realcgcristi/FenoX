@@ -80,7 +80,10 @@ import com.local.filemanager.data.InstalledApp
 import com.local.filemanager.data.Copies
 import com.local.filemanager.data.duplicates
 import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.data.Recognition
 import com.local.filemanager.data.SettingsStore
+import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
 import com.local.filemanager.data.StorageAnalyzer
 import com.local.filemanager.data.StorageItem
 import com.local.filemanager.data.StorageRows
@@ -139,6 +142,9 @@ private suspend fun matches(
   page: StoragePage,
   sort: SortOption,
   query: Query,
+  recognition: Recognition,
+  stopped: AtomicBoolean,
+  partial: (Matches) -> Unit,
   progress: (Int, Int) -> Unit,
 ): Matches {
   val now = System.currentTimeMillis()
@@ -159,7 +165,45 @@ private suspend fun matches(
   }
   var skipped = 0
   val hits = HashMap<StorageItem, Hit>()
-  if (page == StoragePage.Search && query.scanning) {
+  if (page == StoragePage.Search && query.scanning && query.ocr) {
+    items.sortByDescending { it.modified }
+    val found = ArrayList<StorageItem>()
+    var bytes = 0L
+    recognition.scan {
+      for ((index, item) in items.withIndex()) {
+        job.ensureActive()
+        if (stopped.get()) break
+        progress(index, items.size)
+        if (!item.matches() || TransferService.inUse(item.path)) {
+          skipped++
+          continue
+        }
+        try {
+          val file = File(item.path)
+          var number = 0
+          do {
+            val recognized = read(file, number)
+            val hit = query.hit(recognized.text, number++)
+            if (!item.matches()) {
+              skipped++
+              break
+            }
+            if (hit != null) {
+              hits[item] = hit
+              found += item
+              bytes += item.bytes
+              partial(Matches(StorageRows(found.toList()), bytes, StorageRows(emptyList()), hits = hits.toMap()))
+              break
+            }
+          } while (number < recognized.count && !stopped.get())
+        } catch (_: Exception) {
+          job.ensureActive()
+          skipped++
+        }
+      }
+    }
+    items.retainAll(hits.keys)
+  } else if (page == StoragePage.Search && query.scanning) {
     for ((index, item) in items.withIndex()) {
       job.ensureActive()
       if (index % 16 == 0) progress(index, items.size)
@@ -207,7 +251,7 @@ internal fun Results(
   onOpen: (FileEntry, List<FileEntry>) -> Unit,
   onReview: ((List<FileEntry>) -> Unit)?,
   modifier: Modifier,
-  onMatch: ((String, Int) -> Unit)?,
+  onMatch: ((String, Int, Boolean) -> Unit)?,
 ) {
   val context = LocalContext.current
   val compact by SettingsStore.get(context).compact.collectAsStateWithLifecycle()
@@ -223,8 +267,10 @@ internal fun Results(
   var size by rememberSaveable { mutableStateOf(Size.Any) }
   var contents by rememberSaveable { mutableStateOf(false) }
   var pattern by rememberSaveable { mutableStateOf(false) }
-  val query = remember(text, type, date, size, contents, pattern) {
-    Query(if (contents || pattern) text else text.trim(), type, date, size, contents, pattern)
+  var ocr by rememberSaveable { mutableStateOf(false) }
+  val recognition = remember { Recognition(context.applicationContext) }
+  val query = remember(text, type, date, size, contents, pattern, ocr) {
+    Query(if (contents || ocr || pattern) text else text.trim(), type, date, size, contents, pattern, ocr)
   }
   val scanning = search && query.scanning
   var sort by rememberSaveable {
@@ -232,22 +278,25 @@ internal fun Results(
   }
   var result by remember(stats, page, sort, query) { mutableStateOf<Matches?>(null) }
   var progress by remember(stats, page, sort, query) { mutableStateOf(0 to 0) }
+  val stopped = remember(stats, page, sort, query) { AtomicBoolean() }
+  var running by remember(stats, page, sort, query) { mutableStateOf(scanning && ocr) }
   LaunchedEffect(stats, page, sort, query) {
     if (apps || stats == null) return@LaunchedEffect
     if (search && text.isNotEmpty()) delay(if (scanning) 400L else 120L)
     result = withContext(if (scanning || duplicates) Dispatchers.IO else Dispatchers.Default) {
       if (duplicates) copies(stats) { done, total -> progress = done to total }
-      else matches(stats, page, sort, query) { done, total -> progress = done to total }
+      else matches(stats, page, sort, query, recognition, stopped, { result = it }) { done, total -> progress = done to total }
     }
+    running = false
   }
   val rows = result?.rows
-  var selection by remember(result) { mutableStateOf(emptyMap<String, StorageItem>()) }
+  var selection by remember(stopped) { mutableStateOf(emptyMap<String, StorageItem>()) }
   var keepers by remember(result) { mutableStateOf(emptyMap<Copies, StorageItem>()) }
   fun keeper(file: StorageItem) = result?.groups?.get(file)?.let { keepers[it] ?: it.keep }
   val picking = selection.isNotEmpty()
-  var pending by remember(result) { mutableStateOf<List<StorageItem>?>(null) }
-  var options by remember(result) { mutableStateOf<Int?>(null) }
-  var preview by remember(result) { mutableStateOf<Int?>(null) }
+  var pending by remember(stopped) { mutableStateOf<List<StorageItem>?>(null) }
+  var options by remember(stopped) { mutableStateOf<StorageItem?>(null) }
+  var preview by remember(stopped) { mutableStateOf<StorageItem?>(null) }
   fun toggle(item: StorageItem) {
     if (item.folder || keeper(item) == item) return
     selection = if (item.path in selection) selection - item.path else selection + (item.path to item)
@@ -324,8 +373,20 @@ internal fun Results(
           date = it.modified
           size = it.size
           contents = it.contents
+          ocr = it.ocr
           pattern = it.pattern
           list.requestScrollToItem(0)
+        }
+        if (ocr) Row(
+          Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Text(stringResource(R.string.ocr_hint), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+          if (running && progress.second > 0) {
+            Text(stringResource(R.string.storage_usage, progress.first.toString(), progress.second.toString()),
+              style = MaterialTheme.typography.labelMedium)
+            TextButton(onClick = { stopped.set(true) }) { Text(stringResource(R.string.delete_cancel)) }
+          }
         }
         if (count != null && count > 0) Text(
           pluralStringResource(R.plurals.items_count, count, count) + " · " + formatSize(bytes ?: 0L),
@@ -364,6 +425,7 @@ internal fun Results(
           stats == null && state.loading -> Scanning(state)
           stats == null -> Text(stringResource(R.string.analysis_failed), Modifier.padding(24.dp))
           result?.invalid == true -> Text(stringResource(R.string.search_invalid), color = MaterialTheme.colorScheme.error)
+          count == 0 && stopped.get() -> Text(stringResource(R.string.ocr_stopped))
           count == 0 -> Text(stringResource(when {
             apps -> R.string.no_apps
             page == StoragePage.Recent -> R.string.no_recent_files
@@ -378,13 +440,13 @@ internal fun Results(
           ) {
             CircularProgressIndicator()
             Text(stringResource(R.string.storage_checking))
-            if (progress.second > 0) Text(stringResource(R.string.storage_usage, progress.first.toString(), progress.second.toString()))
+            if (!ocr && progress.second > 0) Text(stringResource(R.string.storage_usage, progress.first.toString(), progress.second.toString()))
           }
           apps -> Applications(stats)
           rows == null -> CircularProgressIndicator()
           else -> {
             val browser = BrowserUiState(entries = rows, selectedPaths = selection.keys, busy = !ready)
-            var base by remember(rows) { mutableStateOf(emptyMap<String, StorageItem>()) }
+            var base by remember(stopped) { mutableStateOf(emptyMap<String, StorageItem>()) }
             LazyVerticalGrid(
               columns = GridCells.Fixed(1),
               state = list,
@@ -399,7 +461,7 @@ internal fun Results(
                   if (remove) changed.remove(file.path) else changed[file.path] = file
                 }
                 selection = changed
-              }, hold = { options = it }),
+              }, hold = { options = rows.items[it] }),
             ) {
               items(rows.size, key = { rows[it].path }) { index ->
                 val item = rows.items[index]
@@ -419,13 +481,13 @@ internal fun Results(
                     entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready, compact, picking,
                     selected = entry.path in selection,
                     onSelect = { toggle(item) },
-                    onOptions = { options = index },
-                    onPreview = { preview = index },
+                    onOptions = { options = item },
+                    onPreview = { preview = item },
                     hit = hit,
                     onOpen = {
                       when {
                         item.folder -> onBrowse(entry.path)
-                        hit != null && onMatch != null -> onMatch(entry.path, hit.line)
+                        hit != null && onMatch != null -> onMatch(entry.path, hit.line, query.ocr)
                         else -> onOpen(entry, rows)
                       }
                     },
@@ -445,8 +507,7 @@ internal fun Results(
       }
     }
   }
-  options?.let { index ->
-    val item = rows?.items?.getOrNull(index) ?: return@let
+  options?.let { item ->
     val changeable = !item.folder && keeper(item) != item
     FileOptions(
       item = item,
@@ -454,7 +515,7 @@ internal fun Results(
       browse = onBrowse,
       preview = {
         options = null
-        preview = index
+        preview = item
       },
       move = if (changeable) ({
         options = null
@@ -463,8 +524,9 @@ internal fun Results(
       select = if (changeable) ({ toggle(item) }) else null,
     )
   }
-  preview?.let { index ->
-    if (rows != null) QuickLook(
+  preview?.let { item ->
+    val index = rows?.items?.indexOf(item) ?: -1
+    if (rows != null && index >= 0) QuickLook(
       entries = result?.groups?.get(rows.items[index])?.files?.map { it.entry() }
         ?: rows.subList(maxOf(0, index - 64), minOf(rows.size, index + 65)),
       start = rows[index].path,

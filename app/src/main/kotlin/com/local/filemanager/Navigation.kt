@@ -311,7 +311,7 @@ private fun Destinations(settingsStore: SettingsStore) {
             }
             entry<HexFile> { key -> HexViewer(key.path, ::goBack) }
             entry<TextFile> { key -> Editor(key.path, ::goBack, line = key.line) }
-            entry<PreviewFile> { key -> Viewer(key.path, ::goBack) }
+            entry<PreviewFile> { key -> Viewer(key.path, ::goBack, key.page) }
             entry<Connections> { Providers(::goBack) }
             entry<Bin> { TrashScreen(::goBack) }
             entry<Server> { RemoteScreen(::goBack) }
@@ -319,7 +319,9 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<Analysis> { key ->
               val vm: AnalysisViewModel = viewModel { AnalysisViewModel(FileRepository(appContext)) }
               AnalysisScreen(
-                onMatch = { path, line -> backStack.add(TextFile(path, line)) },
+                onMatch = { path, line, scanned ->
+                  backStack.add(if (scanned) PreviewFile(path, line - 1) else TextFile(path, line))
+                },
                 onReview = ::reviewMedia,
                 viewModel = vm,
                 onBrowse = ::browse,
