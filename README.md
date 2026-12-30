@@ -30,6 +30,13 @@ FenoX follows your phone's language. want to use a different one? go to settings
 
 ## stuff you can do
 
+- hold the FenoX icon on your launcher to open downloads, search or a bookmarked folder
+- open the three dots in downloads and pick smart downloads. tap a folder to change where the files go, uncheck anything you want to leave alone
+- moved the wrong folder? open undo history from the same menu or press ctrl+z. it keeps the last 20 local copies, moves and renames. undoing a copy sends the copy to trash
+- long press a file or folder and pick more > tags. give it a color and open tags on home to see everything with that tag
+- got six photos of the same thing? go to storage analysis > similar photos, pick the one to keep and review the rest before moving them to trash
+- remember a word in a screenshot but have no idea what the file was called? tap search on home and turn on images and pdfs. tap a result to open the right page
+- tap read text in a photo or pdf to select or copy the text. english and romanian recognition both work offline. double check the result, especially on blurry scans
 - jump straight into downloads, documents, photos, videos, music or files modified in the last week
 - hold a photo, video, song or document to preview it, share it, open its folder or move it to trash
 - tap the pencil on the home screen to pin, hide or move shortcuts around
@@ -94,6 +101,8 @@ tap a file to download it or use upload to pick one from your phone. direct conn
 
 ## updates
 
+the download notification shows progress. missed what changed? open settings > what’s new
+
 starting with 1.7.1, fenox checks github for stable updates about twice a day and downloads them on unmetered networks. allow notifications and tap one when the update is ready. android might ask you to allow installs from fenox the first time. you still confirm each install
 
 you can turn automatic updates off in settings, check manually or tap download to use mobile data. fenox checks the apk's sha256, package, version and signing certificate before handing it to android
@@ -114,4 +123,4 @@ forked from [nighter000/Fenox](https://github.com/nighter000/Fenox). thanks to n
 
 some translations use labels from [android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/) and [its files app](https://android.googlesource.com/platform/packages/apps/DocumentsUI/+/refs/heads/main/res/). the translations are machine-assisted. if something sounds off, [let me know](https://github.com/realcgcristi/FenoX/issues)
 
-[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/)
+[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/) · [tesseract4android](https://github.com/adaptech-cz/Tesseract4Android) · [english and romanian ocr data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774)
