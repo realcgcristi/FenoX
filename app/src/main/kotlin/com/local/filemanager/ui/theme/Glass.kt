@@ -80,8 +80,10 @@ private fun Modifier.press(light: Reflection): Modifier = graphicsLayer {
   scaleY = scaleX
 }
 
-private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection): Modifier =
-  pointerInput(light) {
+@Composable
+private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection): Modifier {
+  if (!LocalMotion.current) return this
+  return pointerInput(light) {
     coroutineScope {
       awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -129,6 +131,7 @@ private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection):
       drawContent()
     }
   }
+}
 
 // repeated items share the screen lighting and avoid a blur pass per row
 @Composable

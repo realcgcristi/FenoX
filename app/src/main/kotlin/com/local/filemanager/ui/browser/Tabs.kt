@@ -21,6 +21,7 @@ import com.local.filemanager.Browser
 import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.panel
 import java.io.File
 import org.json.JSONArray
@@ -141,9 +142,12 @@ private fun Browser.title() = path?.let { File(it).name } ?: stringResource(R.st
 @Composable
 internal fun TabStrip(tabs: Tabs) {
   val list = rememberLazyListState()
+  val animate = LocalMotion.current
   LaunchedEffect(tabs.active, tabs.entries.size) {
     val index = tabs.entries.indexOfFirst { it.tab == tabs.active }
-    if (index >= 0) list.animateScrollToItem(index)
+    if (index >= 0) {
+      if (animate) list.animateScrollToItem(index) else list.scrollToItem(index)
+    }
   }
   Row(
     Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface.panel())

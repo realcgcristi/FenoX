@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.FmTextSecondary
 import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.LocalMotion
 import java.io.File
 import kotlin.math.abs
 
@@ -70,11 +71,12 @@ internal class Trail {
 
 @Composable
 internal fun Modifier.swipe(previous: (() -> Unit)?, next: (() -> Unit)?): Modifier {
+  val animate = LocalMotion.current
   val back by rememberUpdatedState(previous)
   val forward by rememberUpdatedState(next)
   var drag by remember { mutableFloatStateOf(0f) }
   val offset by animateFloatAsState(drag, if (drag == 0f) spring(0.86f, 710f) else snap())
-  return graphicsLayer { translationX = offset }.pointerInput(Unit) {
+  return graphicsLayer { translationX = if (animate) offset else 0f }.pointerInput(Unit) {
     awaitEachGesture {
       val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
       if (back == null && forward == null) return@awaitEachGesture

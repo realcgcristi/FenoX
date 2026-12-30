@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 
+internal val LocalMotion = staticCompositionLocalOf { true }
 private val LocalDrag = staticCompositionLocalOf<MutableFloatState?> { null }
 
 @Composable
@@ -22,7 +23,7 @@ internal fun BackSurface(animate: Boolean, content: @Composable () -> Unit) {
     drag.floatValue,
     if (drag.floatValue == 0f) spring(1f, 600f) else snap(),
   )
-  CompositionLocalProvider(LocalDrag provides if (animate) drag else null) {
+  CompositionLocalProvider(LocalMotion provides animate, LocalDrag provides if (animate) drag else null) {
     Box(Modifier.fillMaxSize().graphicsLayer {
       val fraction = kotlin.math.abs(progress)
       scaleX = 1f - 0.045f * fraction
