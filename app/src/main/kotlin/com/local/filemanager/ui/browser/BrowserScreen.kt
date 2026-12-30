@@ -135,6 +135,7 @@ import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
+import com.local.filemanager.data.Transfer
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatDate
 import com.local.filemanager.data.formatSize
@@ -195,6 +196,7 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.drop
 
 @Composable
 fun BrowserScreen(
@@ -216,12 +218,19 @@ fun BrowserScreen(
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val clipboard by FileClipboard.state.collectAsStateWithLifecycle()
+  val transfer by FileClipboard.transfer.collectAsStateWithLifecycle()
   val context = LocalContext.current
   val resources = LocalResources.current
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
+
+  LaunchedEffect(viewModel) {
+    FileClipboard.transfer.drop(1).collect {
+      if (it == null && !viewModel.uiState.value.busy) viewModel.refresh()
+    }
+  }
 
   LaunchedEffect(viewModel) {
     viewModel.events.collect { event ->
@@ -231,7 +240,7 @@ fun BrowserScreen(
         val result = snackbarHostState.showSnackbar(
           message = browserEventMessage(context, event),
           actionLabel = undo?.let { resources.getString(R.string.editor_undo) },
-          duration = if (undo != null || event is BrowserEvent.PasteFinished && event.result.failedCount > 0) {
+          duration = if (undo != null) {
             SnackbarDuration.Long
           } else SnackbarDuration.Short,
         )
@@ -291,7 +300,7 @@ fun BrowserScreen(
   ) {
     BrowserContent(
       state = state,
-      clipboard = clipboard,
+      clipboard = if (transfer == null) clipboard else FileClipboardState(),
       snackbarHostState = snackbarHostState,
       onOpenPath = onOpenPath,
       onBack = onBack,
@@ -340,8 +349,10 @@ fun BrowserScreen(
       onClearSelection = { viewModel.clearSelection() },
       onCopySelected = { viewModel.copySelected() },
       onCutSelected = { viewModel.cutSelected() },
-      onPasteHere = { viewModel.pasteHere() },
-      onStop = viewModel::stop,
+      onPasteHere = {
+        snackbarHostState.currentSnackbarData?.dismiss()
+        viewModel.pasteHere()
+      },
       onClearClipboard = { viewModel.clearClipboard() },
       onStartRename = { viewModel.startRename(it) },
       onShareSelected = { shareSelected() },
@@ -380,7 +391,6 @@ private fun browserEventMessage(context: Context, event: BrowserEvent): String =
   )
   BrowserEvent.ClipboardCleared -> context.getString(R.string.clipboard_cleared)
   BrowserEvent.Busy -> context.getString(R.string.clipboard_busy)
-  is BrowserEvent.PasteFinished -> pasteResultMessage(context, event.result)
   is BrowserEvent.Renamed -> context.getString(R.string.renamed_to, event.newName)
   is BrowserEvent.Trashed -> if (event.failed > 0) context.getString(R.string.bin_failed, event.failed)
     else context.getString(R.string.bin_moved)
@@ -399,6 +409,55 @@ private fun compressResultMessage(context: Context, outcome: CompressOutcome): S
   } else {
     done
   }
+}
+
+@Composable
+internal fun TransferBar(transfer: Transfer, modifier: Modifier = Modifier) {
+  val clipboard = transfer.clipboard
+  val label = if (clipboard.mode == ClipboardMode.Cut) R.string.transfer_moving else R.string.transfer_progress
+  val target = if (transfer.destination == Environment.getExternalStorageDirectory()) {
+    stringResource(R.string.internal_storage)
+  } else transfer.destination.name
+  Row(
+    modifier.fillMaxWidth().ground().padding(horizontal = 12.dp, vertical = 6.dp)
+      .crystal(RoundedCornerShape(28.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+  ) {
+    CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+    Column(Modifier.weight(1f)) {
+      Text(
+        File(clipboard.paths[transfer.index]).name, style = MaterialTheme.typography.labelLarge,
+        maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+      )
+      Text(
+        stringResource(label, transfer.index + 1, clipboard.count) + " · " + target,
+        style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
+      )
+    }
+    ActionButton(onClick = FileClipboard::stop, enabled = !transfer.stopping) {
+      Text(stringResource(R.string.rename_cancel))
+    }
+  }
+}
+
+@Composable
+internal fun TransferFeedback(modifier: Modifier = Modifier) {
+  val host = remember { SnackbarHostState() }
+  val context = LocalContext.current
+  LaunchedEffect(host) {
+    FileClipboard.finished.collect { result ->
+      host.currentSnackbarData?.dismiss()
+      launch {
+        host.showSnackbar(
+          message = pasteResultMessage(context, result),
+          withDismissAction = true,
+          duration = if (result.failedCount > 0) SnackbarDuration.Long else SnackbarDuration.Short,
+        )
+      }
+    }
+  }
+  SnackbarHost(host, modifier)
 }
 
 private fun pasteResultMessage(context: Context, result: PasteResult): String {
@@ -462,7 +521,6 @@ internal fun BrowserContent(
   onCopySelected: () -> Unit = {},
   onCutSelected: () -> Unit = {},
   onPasteHere: () -> Unit = {},
-  onStop: () -> Unit = {},
   onClearClipboard: () -> Unit = {},
   onStartRename: (FileEntry) -> Unit = {},
   onShareSelected: () -> Unit = {},
@@ -760,11 +818,10 @@ internal fun BrowserContent(
           IconButton(onClick = onClearClipboard, enabled = !state.busy, modifier = Modifier.crystal().label(R.string.action_clear_clipboard)) {
             CloseGlyph()
           }
-          val index = state.transfer
-          val first = File(clipboard.paths.getOrNull(index ?: 0) ?: clipboard.paths.first())
+          val first = File(clipboard.paths.first())
           Column(Modifier.weight(1f)) {
             Text(
-              if (clipboard.count == 1 || index != null) first.name else pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count),
+              if (clipboard.count == 1) first.name else pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count),
               style = MaterialTheme.typography.labelLarge,
               maxLines = 1,
               overflow = TextOverflow.MiddleEllipsis,
@@ -776,17 +833,14 @@ internal fun BrowserContent(
               else -> first.parent.orEmpty().removePrefix(root.path)
             }
             Text(
-              if (index != null) stringResource(R.string.transfer_progress, index + 1, clipboard.count)
-              else stringResource(R.string.source_folder, source),
+              stringResource(R.string.source_folder, source),
               style = MaterialTheme.typography.bodySmall,
               color = if (glass) FmTextPrimary else FmTextSecondary,
               maxLines = 1,
               overflow = TextOverflow.MiddleEllipsis,
             )
           }
-          if (index != null) {
-            ActionButton(onClick = onStop) { Text(stringResource(R.string.rename_cancel)) }
-          } else ActionButton(onClick = onPasteHere, enabled = writable) {
+          ActionButton(onClick = onPasteHere, enabled = writable) {
             PasteGlyph(Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(if (clipboard.mode == ClipboardMode.Cut) R.string.move_here else R.string.copy_here))

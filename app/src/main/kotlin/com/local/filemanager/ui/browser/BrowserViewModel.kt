@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.local.filemanager.R
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.fileKindFor
-import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.CompressOutcome
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
@@ -17,7 +16,6 @@ import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
-import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.RenameResult
 import com.local.filemanager.data.SearchResult
 import com.local.filemanager.data.StorageInfo
@@ -118,7 +116,6 @@ data class PropertiesDialogState(
 sealed interface BrowserEvent {
   data class ClipboardChanged(val cut: Boolean, val count: Int) : BrowserEvent
   data object ClipboardCleared : BrowserEvent
-  data class PasteFinished(val result: PasteResult) : BrowserEvent
   data class Renamed(val newName: String) : BrowserEvent
   data class Trashed(val items: List<TrashItem>, val failed: Int) : BrowserEvent
   data class Restored(val failed: Int) : BrowserEvent
@@ -153,7 +150,6 @@ data class BrowserUiState(
   val renameDialog: RenameDialogState? = null,
   val deleteDialog: DeleteDialogState? = null,
   val propertiesDialog: PropertiesDialogState? = null,
-  val transfer: Int? = null,
 ) {
   val filtering get() = query.isNotBlank() || filters.active
 
@@ -200,9 +196,6 @@ class BrowserViewModel(
   private val savedSort = settings.order(currentPath)
   private var rawEntries: List<FileEntry>? = null
   private var lookup: Job? = null
-  @Volatile private var stopping = false
-
-  fun stop() { stopping = true }
 
   private val _uiState = MutableStateFlow(
     BrowserUiState(
@@ -302,7 +295,7 @@ class BrowserViewModel(
 
   private fun putSelectionOnClipboard(cut: Boolean) {
     val state = _uiState.value
-    if (state.busy) {
+    if (state.busy || FileClipboard.transfer.value != null) {
       send(BrowserEvent.Busy)
       return
     }
@@ -315,7 +308,7 @@ class BrowserViewModel(
   }
 
   fun clearClipboard() {
-    if (_uiState.value.busy) {
+    if (_uiState.value.busy || FileClipboard.transfer.value != null) {
       send(BrowserEvent.Busy)
       return
     }
@@ -328,31 +321,25 @@ class BrowserViewModel(
   fun pasteHere() {
     val state = _uiState.value
     if (!repository.hasStorageAccess() || state.error != null) return refresh()
-    if (state.busy) {
+    if (state.busy || FileClipboard.transfer.value != null) {
       send(BrowserEvent.Busy)
       return
     }
     val clipboard = FileClipboard.state.value
-    if (!clipboard.isActive || clipboard.mode == null) return
-    val cut = clipboard.mode == ClipboardMode.Cut
-    val sources = clipboard.paths
-    val destination = File(currentPath)
-    stopping = false
-    _uiState.update { it.copy(busy = true, selectedPaths = emptySet(), transfer = 0) }
+    if (!clipboard.isActive) return
+    _uiState.update { it.copy(busy = true, selectedPaths = emptySet()) }
     viewModelScope.launch {
-      val result = withContext(Dispatchers.IO + NonCancellable) {
-        val outcome = FileOperations.paste(sources, destination, cut, cancelled = { stopping }) { index ->
-          _uiState.update { it.copy(transfer = index) }
+      try {
+        withContext(Dispatchers.IO + NonCancellable) {
+          val result = FileClipboard.paste(clipboard, File(currentPath))
+          if (result != null && result.completedDestinations.isNotEmpty()) {
+            repository.notifyFilesChanged(result.completedDestinations)
+          }
         }
-        FileClipboard.finish(clipboard, outcome)
-        if (outcome.completedDestinations.isNotEmpty()) {
-          repository.notifyFilesChanged(outcome.completedDestinations)
-        }
-        outcome
+      } finally {
+        _uiState.update { it.copy(busy = false) }
       }
-      _uiState.update { it.copy(busy = false, transfer = null) }
       reload(showLoading = false)
-      send(BrowserEvent.PasteFinished(result))
     }
   }
 

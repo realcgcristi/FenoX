@@ -1,5 +1,7 @@
 package com.local.filemanager.data
 
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,6 +27,13 @@ data class FileClipboardState(
   val count: Int get() = paths.size
 }
 
+data class Transfer(
+  val clipboard: FileClipboardState,
+  val destination: File,
+  val index: Int = 0,
+  val stopping: Boolean = false,
+)
+
 /**
  * App-wide copy/cut clipboard. Kept outside the browser ViewModels so items can
  * be copied in one folder, browsed elsewhere and pasted into another folder.
@@ -32,6 +41,31 @@ data class FileClipboardState(
 object FileClipboard {
   private val _state = MutableStateFlow(FileClipboardState())
   val state: StateFlow<FileClipboardState> = _state.asStateFlow()
+
+  private val active = MutableStateFlow<Transfer?>(null)
+  val transfer = active.asStateFlow()
+  private val results = Channel<PasteResult>(Channel.BUFFERED)
+  val finished = results.receiveAsFlow()
+
+  fun stop() {
+    active.update { it?.copy(stopping = true) }
+  }
+
+  fun paste(start: FileClipboardState, destination: File): PasteResult? {
+    if (!start.isActive || !active.compareAndSet(null, Transfer(start, destination))) return null
+    try {
+      val result = FileOperations.paste(
+        start.paths, destination, start.mode == ClipboardMode.Cut,
+        cancelled = { active.value?.stopping == true },
+        progress = { index -> active.update { it?.copy(index = index) } },
+      )
+      finish(start, result)
+      results.trySend(result)
+      return result
+    } finally {
+      active.value = null
+    }
+  }
 
   fun copy(paths: Collection<String>) {
     val list = paths.distinct()

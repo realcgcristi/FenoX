@@ -17,8 +17,11 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,6 +31,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.data.SettingsStore
@@ -38,6 +42,8 @@ import com.local.filemanager.ui.analysis.AnalysisScreen
 import com.local.filemanager.ui.analysis.AnalysisViewModel
 import com.local.filemanager.ui.browser.BrowserScreen
 import com.local.filemanager.ui.browser.BrowserViewModel
+import com.local.filemanager.ui.browser.TransferBar
+import com.local.filemanager.ui.browser.TransferFeedback
 import com.local.filemanager.ui.home.Library
 import com.local.filemanager.ui.home.TrashScreen
 import com.local.filemanager.ui.home.Providers
@@ -63,6 +69,7 @@ fun MainNavigation(settingsStore: SettingsStore) {
   val activity = context as? Activity
   val currentKey = backStack.lastOrNull()
   val playback by AudioPlayback.state.collectAsStateWithLifecycle()
+  val transfer by FileClipboard.transfer.collectAsStateWithLifecycle()
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
 
   // The mini player follows the user everywhere except the full players.
@@ -89,9 +96,8 @@ fun MainNavigation(settingsStore: SettingsStore) {
     Box(
       modifier = Modifier
         .weight(1f)
-        // The mini player's surface already sits behind the navigation bar.
         .then(
-          if (showMiniPlayer) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
+          if (showMiniPlayer || transfer != null) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
         ),
     ) {
       NavDisplay(
@@ -223,8 +229,12 @@ fun MainNavigation(settingsStore: SettingsStore) {
             }
           },
       )
+      TransferFeedback(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
     }
 
+    transfer?.let {
+      TransferBar(it, if (showMiniPlayer) Modifier else Modifier.navigationBarsPadding())
+    }
     val instant = transitionMode == TransitionMode.Instant
     AnimatedVisibility(
       visible = showMiniPlayer,
