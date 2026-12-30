@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.local.filemanager.FenoXActivity
+import android.view.Window
 import com.local.filemanager.R
 
 internal enum class Command(val key: Int, val title: Int, val label: String, val modifiers: Int = META_CTRL_ON) {
@@ -39,15 +39,21 @@ internal enum class Command(val key: Int, val title: Int, val label: String, val
 
 @Composable
 internal fun Shortcuts(handle: (Command) -> Boolean) {
-  val activity = LocalActivity.current as? FenoXActivity ?: return
+  val window = LocalActivity.current?.window ?: return
   val latest by rememberUpdatedState(handle)
-  LifecycleResumeEffect(key1 = activity) {
-    val handler: (KeyEvent) -> Boolean = { event ->
-      val command = Command.entries.firstOrNull { it.key == event.keyCode && event.hasModifiers(it.modifiers) }
-      command != null && latest(command)
+  LifecycleResumeEffect(window) {
+    val previous = window.callback
+    val callback = object : Window.Callback by previous {
+      override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == ACTION_DOWN && event.repeatCount == 0) {
+          val command = Command.entries.firstOrNull { it.key == event.keyCode && event.hasModifiers(it.modifiers) }
+          if (command != null && latest(command)) return true
+        }
+        return previous.dispatchKeyEvent(event)
+      }
     }
-    activity.keys = handler
-    onPauseOrDispose { if (activity.keys === handler) activity.keys = null }
+    window.callback = callback
+    onPauseOrDispose { if (window.callback === callback) window.callback = previous }
   }
 }
 

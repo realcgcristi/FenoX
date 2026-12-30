@@ -5,7 +5,6 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -36,13 +35,6 @@ class MainActivity : FenoXActivity() {
 }
 
 abstract class FenoXActivity : ComponentActivity() {
-  internal var keys: ((KeyEvent) -> Boolean)? = null
-
-  override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-    if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 && keys?.invoke(event) == true) return true
-    return super.dispatchKeyEvent(event)
-  }
-
   @Composable
   protected abstract fun Content(settings: SettingsStore)
 
