@@ -8,6 +8,9 @@
         name="camera"
         path="scans/" />
     <cache-path
+        name="redacted"
+        path="redacted/" />
+    <cache-path
         name="updates"
         path="updates/" />
 </paths>

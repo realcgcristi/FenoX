@@ -25,10 +25,12 @@ import androidx.compose.material.icons.rounded.Fingerprint
 import com.local.filemanager.ui.viewer.Checksums
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.local.filemanager.ui.viewer.Metadata
+import com.local.filemanager.ui.viewer.Redact
 import com.local.filemanager.ui.viewer.viewable
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -81,6 +83,10 @@ internal fun Inspect(path: String, dismiss: () -> Unit) {
     show { close -> Checksums(path, close) }
   }
   if (viewable(path) && !path.endsWith(".pdf", true)) {
+    Option(R.string.redact_copy, Icons.Rounded.VisibilityOff) {
+      dismiss()
+      show { close -> Redact(path, close) }
+    }
     Option(R.string.image_metadata, Icons.Rounded.Image) {
       dismiss()
       show { close -> Metadata(path, onDismiss = close) }

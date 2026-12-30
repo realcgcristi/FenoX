@@ -1,0 +1,6 @@
+<resources>
+  <string name="redact_copy">Share a redacted copy</string>
+  <string name="redact_hint">Tap words or drag to cover an area. Check the whole image before sharing.</string>
+  <string name="redact_preview">Review copy</string>
+  <string name="redact_flattened">Only this image will be shared. The original and its metadata stay on your device.</string>
+</resources>

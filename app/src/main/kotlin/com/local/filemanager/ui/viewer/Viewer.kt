@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -113,6 +114,19 @@ internal class Zoom {
   var scale by mutableFloatStateOf(1f)
   var offset by mutableStateOf(Offset.Zero)
 
+  fun transform(viewport: IntSize, image: ImageBitmap, center: Offset, pan: Offset, factor: Float) {
+    val width = viewport.width.toFloat()
+    val height = viewport.height.toFloat()
+    val fit = minOf(width / image.width, height / image.height)
+    val next = (scale * factor).coerceIn(1f, 6f)
+    val focus = center - Offset(width, height) / 2f
+    val moved = focus + (offset - focus) * (next / scale) + pan
+    val x = ((image.width * fit * next - width) / 2).coerceAtLeast(0f)
+    val y = ((image.height * fit * next - height) / 2).coerceAtLeast(0f)
+    offset = Offset(moved.x.coerceIn(-x, x), moved.y.coerceIn(-y, y))
+    scale = next
+  }
+
   fun reset(value: Float = 1f) {
     scale = value
     offset = Offset.Zero
@@ -155,6 +169,8 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int = 0) {
   if (reading) ReadText(file, page) { reading = false }
   var details by rememberSaveable(path) { mutableStateOf(false) }
   if (details) Metadata(path) { details = false }
+  var redacting by remember(path) { mutableStateOf(false) }
+  if (redacting) Redact(path) { redacting = false }
 
   val image = frame
   val glass = LocalGlass.current
@@ -194,6 +210,11 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int = 0) {
                 text = { Text(stringResource(R.string.image_metadata)) },
                 leadingIcon = { Icon(Icons.Rounded.Info, null) },
                 onClick = { menu = false; details = true },
+              )
+              if (image != null && count == 0) DropdownMenuItem(
+                text = { Text(stringResource(R.string.redact_copy)) },
+                leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) },
+                onClick = { menu = false; redacting = true },
               )
               DropdownMenuItem(
                 text = { Text(stringResource(R.string.action_share)) },
@@ -256,18 +277,7 @@ internal fun ZoomButton(zoom: Zoom, modifier: Modifier = Modifier) {
 @Composable
 internal fun Picture(image: ImageBitmap, name: String, zoom: Zoom, paging: Boolean = false) {
   var viewport by remember { mutableStateOf(IntSize.Zero) }
-  fun transform(center: Offset, pan: Offset, factor: Float) {
-    val width = viewport.width.toFloat()
-    val height = viewport.height.toFloat()
-    val fit = minOf(width / image.width, height / image.height)
-    val next = (zoom.scale * factor).coerceIn(1f, 6f)
-    val focus = center - Offset(width, height) / 2f
-    val moved = focus + (zoom.offset - focus) * (next / zoom.scale) + pan
-    val x = ((image.width * fit * next - width) / 2).coerceAtLeast(0f)
-    val y = ((image.height * fit * next - height) / 2).coerceAtLeast(0f)
-    zoom.offset = Offset(moved.x.coerceIn(-x, x), moved.y.coerceIn(-y, y))
-    zoom.scale = next
-  }
+  fun transform(center: Offset, pan: Offset, factor: Float) = zoom.transform(viewport, image, center, pan, factor)
 
   val gestures = if (paging) {
     val state = rememberTransformableState { factor, pan, _ ->

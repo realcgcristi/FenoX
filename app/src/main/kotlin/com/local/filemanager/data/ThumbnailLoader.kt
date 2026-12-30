@@ -169,17 +169,17 @@ object ThumbnailLoader {
     }
   }
 
-  internal fun scale(width: Int, height: Int, edge: Int): Float {
+  internal fun scale(width: Int, height: Int, edge: Int, pixels: Int = 4_000_000): Float {
     require(width > 0 && height > 0)
-    return minOf(edge.toFloat() / maxOf(width, height), sqrt(4_000_000f / width / height))
+    return minOf(edge.toFloat() / maxOf(width, height), sqrt(pixels.toFloat() / width / height))
   }
 
-  internal fun image(file: File, edge: Int): Bitmap {
+  internal fun image(file: File, edge: Int, pixels: Int = 4_000_000): Bitmap {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
       return ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
         decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
         val size = info.size
-        val ratio = scale(size.width, size.height, edge)
+        val ratio = scale(size.width, size.height, edge, pixels)
         if (ratio < 1f) {
           decoder.setTargetSize(
             (size.width * ratio).roundToInt().coerceAtLeast(1),
@@ -190,13 +190,13 @@ object ThumbnailLoader {
     }
     val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeFile(file.path, options)
-    val bitmap = checkNotNull(BitmapFactory.decodeFile(file.path, sampled(options, edge)))
+    val bitmap = checkNotNull(BitmapFactory.decodeFile(file.path, sampled(options, edge, pixels)))
     val orientation = runCatching { ExifInterface(file.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1) }.getOrNull()
     return oriented(bitmap, orientation)
   }
 
-  private fun sampled(bounds: BitmapFactory.Options, edge: Int): BitmapFactory.Options {
-    val ratio = scale(bounds.outWidth, bounds.outHeight, edge)
+  private fun sampled(bounds: BitmapFactory.Options, edge: Int, pixels: Int = 4_000_000): BitmapFactory.Options {
+    val ratio = scale(bounds.outWidth, bounds.outHeight, edge, pixels)
     return BitmapFactory.Options().apply {
       inSampleSize = 1
       while (ratio * inSampleSize < 1f) inSampleSize *= 2
