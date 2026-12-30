@@ -1,0 +1,9 @@
+<resources>
+    <string name="storage_search">Search files</string>
+    <string name="storage_any_size">Any size</string>
+    <string name="storage_small">Under 1 MB</string>
+    <string name="storage_medium">1 MB or more</string>
+    <string name="storage_large">10 MB or more</string>
+    <string name="storage_huge">100 MB or more</string>
+    <string name="storage_gigabyte">1 GB or more</string>
+</resources>

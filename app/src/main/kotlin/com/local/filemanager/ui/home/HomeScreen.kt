@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -130,6 +131,8 @@ internal fun labelRes(category: HomeCategory): Int = when (category) {
 fun HomeScreen(
   onOpenFolder: (String?) -> Unit,
   onOpenAnalysis: () -> Unit,
+  onSearch: () -> Unit,
+  onDocuments: () -> Unit,
   onOpenMedia: (MediaKind) -> Unit,
   onOpenSettings: () -> Unit,
   onProviders: () -> Unit,
@@ -185,6 +188,7 @@ fun HomeScreen(
     onRemoveBookmark = onRemoveBookmark,
     modifier = modifier,
     onRefresh = { viewModel.refresh() },
+    onSearch = onSearch,
     onOpenSettings = onOpenSettings,
     onGrantAccess = { requestAccess() },
     onTileClick = { category ->
@@ -196,12 +200,7 @@ fun HomeScreen(
           } else {
             requestAccess()
           }
-        HomeCategory.Documents ->
-          if (hasAccess) {
-            onOpenFolder(Environment.getExternalStorageDirectory().resolve(Environment.DIRECTORY_DOCUMENTS).absolutePath)
-          } else {
-            requestAccess()
-          }
+        HomeCategory.Documents -> if (hasAccess) onDocuments() else requestAccess()
         HomeCategory.StorageAnalysis -> if (hasAccess) onOpenAnalysis() else requestAccess()
         HomeCategory.Images -> if (hasAccess) onOpenMedia(MediaKind.Image) else requestAccess()
         HomeCategory.Audio -> if (hasAccess) onOpenMedia(MediaKind.Audio) else requestAccess()
@@ -225,6 +224,7 @@ internal fun HomeContent(
   onTileClick: (HomeCategory) -> Unit,
   onGrantAccess: () -> Unit,
   onRefresh: () -> Unit,
+  onSearch: () -> Unit = {},
   refreshing: Boolean = false,
   layout: HomeLayout = HomeLayout(),
   onLayout: (HomeLayout) -> Unit = {},
@@ -245,6 +245,7 @@ internal fun HomeContent(
       onTileClick = onTileClick,
       onGrantAccess = onGrantAccess,
       onRefresh = onRefresh,
+      onSearch = onSearch,
       refreshing = refreshing,
       links = links,
       onOpenSettings = onOpenSettings,
@@ -265,6 +266,9 @@ internal fun HomeContent(
         title = { Text(stringResource(R.string.app_name)) },
         actions = {
           if (hasAccess) {
+            IconButton(onClick = onSearch) {
+              Icon(Icons.Rounded.Search, stringResource(R.string.storage_search))
+            }
             Customize(links)
             IconButton(onClick = onRefresh, enabled = !refreshing) {
               if (refreshing) {

@@ -1,0 +1,9 @@
+<resources>
+    <string name="storage_search">搜索文件</string>
+    <string name="storage_any_size">任意大小</string>
+    <string name="storage_small">小于 1 MB</string>
+    <string name="storage_medium">至少 1 MB</string>
+    <string name="storage_large">至少 10 MB</string>
+    <string name="storage_huge">至少 100 MB</string>
+    <string name="storage_gigabyte">至少 1 GB</string>
+</resources>

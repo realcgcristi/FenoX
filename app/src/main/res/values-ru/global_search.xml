@@ -1,0 +1,9 @@
+<resources>
+    <string name="storage_search">Поиск файлов</string>
+    <string name="storage_any_size">Любой размер</string>
+    <string name="storage_small">Меньше 1 МБ</string>
+    <string name="storage_medium">От 1 МБ</string>
+    <string name="storage_large">От 10 МБ</string>
+    <string name="storage_huge">От 100 МБ</string>
+    <string name="storage_gigabyte">От 1 ГБ</string>
+</resources>

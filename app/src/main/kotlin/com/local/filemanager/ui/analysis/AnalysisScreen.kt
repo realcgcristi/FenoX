@@ -87,6 +87,8 @@ import com.local.filemanager.ui.theme.rememberGlass
 
 enum class StoragePage(val title: Int, val category: AnalysisCategory? = null) {
   Overview(R.string.cat_storage_analysis),
+  Search(R.string.storage_search),
+  Recent(R.string.cat_new_files),
   Large(R.string.analysis_large_files),
   Duplicates(R.string.storage_duplicates),
   Folders(R.string.storage_folders),

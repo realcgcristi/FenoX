@@ -84,6 +84,8 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.BrowserUiState
 import com.local.filemanager.ui.browser.FastScroll
 import com.local.filemanager.ui.browser.SortOption
+import com.local.filemanager.ui.browser.SearchType
+import com.local.filemanager.ui.browser.Modified
 import com.local.filemanager.ui.browser.range
 import com.local.filemanager.ui.browser.sortLabelRes
 import com.local.filemanager.ui.home.AppIcon
@@ -100,6 +102,7 @@ import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.viewer.QuickLook
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -122,11 +125,14 @@ private suspend fun copies(stats: AnalysisStats, progress: (Int, Int) -> Unit): 
   )
 }
 
-private suspend fun matches(stats: AnalysisStats, page: StoragePage, sort: SortOption): Matches {
+private suspend fun matches(stats: AnalysisStats, page: StoragePage, sort: SortOption, query: Query): Matches {
+  val now = System.currentTimeMillis()
   val job = currentCoroutineContext()
   val items = stats.files.filterTo(ArrayList()) {
     job.ensureActive()
     when (page) {
+      StoragePage.Search -> query.accepts(it, now)
+      StoragePage.Recent -> !it.folder && it.modified >= now - 7L * 86_400_000L
       StoragePage.Large -> !it.folder && it.bytes >= StorageAnalyzer.LARGE_FILE_THRESHOLD
       StoragePage.Folders -> it.folder
       else -> it.category == page.category
@@ -176,13 +182,22 @@ internal fun Results(
   val duplicates = page == StoragePage.Duplicates
   var progress by remember(stats) { mutableStateOf(0 to 0) }
   val list = rememberLazyGridState()
-  var sort by rememberSaveable { mutableStateOf(SortOption.SizeLargest) }
-  var result by remember(stats, page, sort) { mutableStateOf<Matches?>(null) }
-  LaunchedEffect(stats, page, sort) {
+  val search = page == StoragePage.Search
+  var text by rememberSaveable { mutableStateOf("") }
+  var type by rememberSaveable { mutableStateOf(SearchType.Any) }
+  var date by rememberSaveable { mutableStateOf(Modified.Anytime) }
+  var size by rememberSaveable { mutableStateOf(Size.Any) }
+  val query = remember(text, type, date, size) { Query(text.trim(), type, date, size) }
+  var sort by rememberSaveable {
+    mutableStateOf(if (search || page == StoragePage.Recent) SortOption.DateNewest else SortOption.SizeLargest)
+  }
+  var result by remember(stats, page, sort, query) { mutableStateOf<Matches?>(null) }
+  LaunchedEffect(stats, page, sort, query) {
     if (apps || stats == null) return@LaunchedEffect
+    if (search && text.isNotEmpty()) delay(120)
     result = if (duplicates) withContext(Dispatchers.IO) {
       copies(stats) { done, total -> progress = done to total }
-    } else withContext(Dispatchers.Default) { matches(stats, page, sort) }
+    } else withContext(Dispatchers.Default) { matches(stats, page, sort, query) }
   }
   val rows = result?.rows
   var selection by remember(result) { mutableStateOf(emptyMap<String, StorageItem>()) }
@@ -212,7 +227,10 @@ internal fun Results(
           }
         },
         title = {
-          Column {
+          if (search && !picking) SearchField(text) {
+            text = it
+            list.requestScrollToItem(0)
+          } else Column {
             Text(
               if (picking) stringResource(R.string.selected_count, selection.size) else stringResource(page.title),
               maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -257,6 +275,22 @@ internal fun Results(
     },
   ) { insets ->
     Column(Modifier.fillMaxSize().ground().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
+      if (search && !picking) {
+        Choices(query,
+          type = { type = it; list.requestScrollToItem(0) },
+          modified = { date = it; list.requestScrollToItem(0) },
+          size = { size = it; list.requestScrollToItem(0) },
+        )
+        if (count != null && count > 0) Text(
+          pluralStringResource(R.plurals.items_count, count, count) + " · " + formatSize(bytes ?: 0L),
+          Modifier.fillMaxWidth().padding(start = 16.dp, bottom = 8.dp),
+          style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      }
+      if (page == StoragePage.Recent) Text(
+        stringResource(R.string.last_week), Modifier.fillMaxWidth().padding(start = 16.dp, bottom = 10.dp),
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
       if (state.loading || state.busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
       if (duplicates && !rows.isNullOrEmpty()) {
         Row(
@@ -285,6 +319,7 @@ internal fun Results(
           stats == null -> Text(stringResource(R.string.analysis_failed), Modifier.padding(24.dp))
           count == 0 -> Text(stringResource(when {
             apps -> R.string.no_apps
+            page == StoragePage.Recent -> R.string.no_recent_files
             duplicates -> R.string.storage_no_duplicates
             else -> R.string.search_no_match
           }))

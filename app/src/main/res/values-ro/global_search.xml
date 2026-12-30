@@ -1,0 +1,9 @@
+<resources>
+    <string name="storage_search">Caută fișiere</string>
+    <string name="storage_any_size">Orice dimensiune</string>
+    <string name="storage_small">Sub 1 MB</string>
+    <string name="storage_medium">Cel puțin 1 MB</string>
+    <string name="storage_large">Cel puțin 10 MB</string>
+    <string name="storage_huge">Cel puțin 100 MB</string>
+    <string name="storage_gigabyte">Cel puțin 1 GB</string>
+</resources>

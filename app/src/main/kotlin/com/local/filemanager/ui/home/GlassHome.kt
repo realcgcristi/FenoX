@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -81,6 +82,7 @@ internal fun GlassHome(
   onTileClick: (HomeCategory) -> Unit,
   onGrantAccess: () -> Unit,
   onRefresh: () -> Unit,
+  onSearch: () -> Unit,
   refreshing: Boolean,
   links: Shortcuts,
   onOpenSettings: () -> Unit,
@@ -108,6 +110,9 @@ internal fun GlassHome(
           Box(page.padding(top = 6.dp), contentAlignment = Alignment.CenterEnd) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
               if (hasAccess) {
+                IconButton(onClick = onSearch, modifier = Modifier.glass(backdrop)) {
+                  Icon(Icons.Outlined.Search, stringResource(R.string.storage_search))
+                }
                 Customize(links, Modifier.glass(backdrop))
                 IconButton(onClick = onRefresh, modifier = Modifier.glass(backdrop), enabled = !refreshing) {
                   if (refreshing) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
