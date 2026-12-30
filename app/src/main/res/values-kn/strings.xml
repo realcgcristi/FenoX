@@ -749,6 +749,7 @@
     <string name="images_quality">ಗುಣಮಟ್ಟ</string>
     <string name="images_limit">ಪ್ರತಿ ಚಿತ್ರದ ಗಾತ್ರದ ಮಿತಿ</string>
     <string name="images_limit_hint">ಮೊದಲು ಗುಣಮಟ್ಟವನ್ನು ತಗ್ಗಿಸಿ, ಅಗತ್ಯವಿದ್ದರೆ ಚಿತ್ರದ ಉದ್ದ ಮತ್ತು ಅಗಲವನ್ನು ಕಡಿಮೆ ಮಾಡಲಾಗುತ್ತದೆ.</string>
+    <string name="images_rotate">ಚಿತ್ರವನ್ನು ತಿರುಗಿಸಿ</string>
     <string name="images_resize">ಗಾತ್ರ ಬದಲಿಸಿ</string>
     <string name="images_edge">ಉದ್ದದ ಬದಿ (ಪಿಕ್ಸೆಲ್)</string>
     <string name="images_scale">ಪ್ರಮಾಣ</string>

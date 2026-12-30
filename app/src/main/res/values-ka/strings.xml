@@ -749,6 +749,7 @@
     <string name="images_quality">ხარისხი</string>
     <string name="images_limit">ზომის ლიმიტი თითო სურათზე</string>
     <string name="images_limit_hint">ჯერ ხარისხი დაიკლებს, საჭიროების შემთხვევაში კი სურათის ზომებიც შემცირდება.</string>
+    <string name="images_rotate">სურათის მობრუნება</string>
     <string name="images_resize">ზომის შეცვლა</string>
     <string name="images_edge">გრძელი გვერდი (პიქს.)</string>
     <string name="images_scale">მასშტაბი</string>

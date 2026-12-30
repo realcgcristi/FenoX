@@ -748,6 +748,7 @@
     <string name="images_quality">Kalitatea</string>
     <string name="images_limit">Irudi bakoitzeko muga</string>
     <string name="images_limit_hint">Lehenik kalitatea murrizten da, eta gero, behar izanez gero, neurriak.</string>
+    <string name="images_rotate">Biratu irudia</string>
     <string name="images_resize">Aldatu tamaina</string>
     <string name="images_edge">Alde luzea (px)</string>
     <string name="images_scale">Eskala</string>

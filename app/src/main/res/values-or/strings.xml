@@ -749,6 +749,7 @@
     <string name="images_quality">ଗୁଣବତ୍ତା</string>
     <string name="images_limit">ପ୍ରତି ଛବିର ଆକାର ସୀମା</string>
     <string name="images_limit_hint">ପ୍ରଥମେ ଗୁଣବତ୍ତା କମାଯିବ, ତା’ପରେ ଆବଶ୍ୟକ ହେଲେ ଓସାର ଓ ଉଚ୍ଚତା କମାଯିବ।</string>
+    <string name="images_rotate">ଛବି ବୁଲାନ୍ତୁ</string>
     <string name="images_resize">ଆକାର ବଦଳାନ୍ତୁ</string>
     <string name="images_edge">ଲମ୍ବା ପାର୍ଶ୍ୱ (ପିକ୍ସେଲ୍)</string>
     <string name="images_scale">ଅନୁପାତ</string>

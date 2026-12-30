@@ -761,6 +761,7 @@
     <string name="images_quality">Kakovost</string>
     <string name="images_limit">Omejitev na sliko</string>
     <string name="images_limit_hint">Najprej se zniža kakovost, nato se po potrebi zmanjšajo mere.</string>
+    <string name="images_rotate">Zasukaj sliko</string>
     <string name="images_resize">Spremeni velikost</string>
     <string name="images_edge">Daljša stranica (slikovne pike)</string>
     <string name="images_scale">Merilo</string>

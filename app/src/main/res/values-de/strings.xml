@@ -748,6 +748,7 @@
     <string name="images_quality">Qualität</string>
     <string name="images_limit">Limit pro Bild</string>
     <string name="images_limit_hint">Zuerst wird die Qualität verringert, dann bei Bedarf die Auflösung.</string>
+    <string name="images_rotate">Bild drehen</string>
     <string name="images_resize">Größe ändern</string>
     <string name="images_edge">Lange Seite (px)</string>
     <string name="images_scale">Skalierung</string>

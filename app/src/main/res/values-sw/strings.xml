@@ -749,6 +749,7 @@
     <string name="images_quality">Ubora</string>
     <string name="images_limit">Kikomo kwa kila picha</string>
     <string name="images_limit_hint">Ubora hupunguzwa kwanza, kisha vipimo hupunguzwa inapohitajika.</string>
+    <string name="images_rotate">Zungusha picha</string>
     <string name="images_resize">Badilisha ukubwa</string>
     <string name="images_edge">Upande mrefu (pikseli)</string>
     <string name="images_scale">Kipimo</string>

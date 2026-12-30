@@ -504,6 +504,7 @@
     <string name="images_quality">Качество</string>
     <string name="images_limit">Лимит на изображение</string>
     <string name="images_limit_hint">Сначала снижается качество, затем при необходимости уменьшаются размеры изображения.</string>
+    <string name="images_rotate">Повернуть изображение</string>
     <string name="images_resize">Изменить размер</string>
     <string name="images_edge">Длинная сторона (пикс.)</string>
     <string name="images_scale">Масштаб</string>

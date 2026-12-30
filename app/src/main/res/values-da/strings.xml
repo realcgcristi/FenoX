@@ -749,6 +749,7 @@
     <string name="images_quality">Kvalitet</string>
     <string name="images_limit">Grænse pr. billede</string>
     <string name="images_limit_hint">Først sænkes kvaliteten, derefter reduceres målene om nødvendigt.</string>
+    <string name="images_rotate">Rotér billede</string>
     <string name="images_resize">Skift størrelse</string>
     <string name="images_edge">Længste side (px)</string>
     <string name="images_scale">Skala</string>

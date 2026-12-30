@@ -742,6 +742,7 @@
     <string name="images_quality">Kualitas</string>
     <string name="images_limit">Batas per gambar</string>
     <string name="images_limit_hint">Kualitas diturunkan terlebih dahulu, lalu dimensi diperkecil jika perlu.</string>
+    <string name="images_rotate">Putar gambar</string>
     <string name="images_resize">Ubah ukuran</string>
     <string name="images_edge">Sisi panjang (px)</string>
     <string name="images_scale">Skala</string>

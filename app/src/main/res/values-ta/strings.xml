@@ -749,6 +749,7 @@
     <string name="images_quality">தரம்</string>
     <string name="images_limit">ஒரு படத்திற்கான வரம்பு</string>
     <string name="images_limit_hint">முதலில் தரம் குறைக்கப்படும். தேவைப்பட்டால் படத்தின் நீளமும் அகலமும் குறைக்கப்படும்.</string>
+    <string name="images_rotate">படத்தைச் சுழற்று</string>
     <string name="images_resize">அளவை மாற்று</string>
     <string name="images_edge">நீளமான பக்கம் (பிக்சல்)</string>
     <string name="images_scale">அளவுவிகிதம்</string>

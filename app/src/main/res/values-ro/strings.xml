@@ -498,6 +498,7 @@
     <string name="images_quality">Calitate</string>
     <string name="images_limit">Limită per imagine</string>
     <string name="images_limit_hint">Mai întâi scade calitatea, apoi se reduc dimensiunile dacă e nevoie.</string>
+    <string name="images_rotate">Rotește imaginea</string>
     <string name="images_resize">Redimensionează</string>
     <string name="images_edge">Latura lungă (px)</string>
     <string name="images_scale">Scară</string>

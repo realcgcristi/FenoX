@@ -749,6 +749,7 @@
     <string name="images_quality">गुणवत्ता</string>
     <string name="images_limit">प्रत्येक इमेजची आकारमर्यादा</string>
     <string name="images_limit_hint">आधी गुणवत्ता कमी केली जाईल, त्यानंतर गरज पडल्यास रुंदी आणि उंची कमी केली जाईल.</string>
+    <string name="images_rotate">इमेज फिरवा</string>
     <string name="images_resize">आकार बदला</string>
     <string name="images_edge">लांब बाजू (पिक्सेल)</string>
     <string name="images_scale">प्रमाण</string>

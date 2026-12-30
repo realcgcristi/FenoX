@@ -760,6 +760,7 @@
     <string name="images_quality">Якість</string>
     <string name="images_limit">Обмеження на зображення</string>
     <string name="images_limit_hint">Спочатку знижується якість, а потім за потреби зменшуються розміри зображення.</string>
+    <string name="images_rotate">Повернути зображення</string>
     <string name="images_resize">Змінити розмір</string>
     <string name="images_edge">Довша сторона (пікс.)</string>
     <string name="images_scale">Масштаб</string>

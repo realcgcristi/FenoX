@@ -743,6 +743,7 @@
     <string name="images_quality">ຄຸນນະພາບ</string>
     <string name="images_limit">ຂະໜາດສູງສຸດຕໍ່ຮູບ</string>
     <string name="images_limit_hint">ຫຼຸດຄຸນນະພາບກ່ອນ ແລ້ວຈຶ່ງຫຼຸດຄວາມກວ້າງ ແລະ ຄວາມສູງຖ້າຈຳເປັນ.</string>
+    <string name="images_rotate">ໝຸນຮູບ</string>
     <string name="images_resize">ປ່ຽນຂະໜາດ</string>
     <string name="images_edge">ດ້ານຍາວ (ພິກເຊວ)</string>
     <string name="images_scale">ອັດຕາສ່ວນ</string>

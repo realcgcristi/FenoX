@@ -760,6 +760,7 @@
     <string name="images_quality">Kvalita</string>
     <string name="images_limit">Limit na obrázek</string>
     <string name="images_limit_hint">Nejprve se sníží kvalita a pak se v případě potřeby zmenší rozměry.</string>
+    <string name="images_rotate">Otočit obrázek</string>
     <string name="images_resize">Změnit velikost</string>
     <string name="images_edge">Delší strana (px)</string>
     <string name="images_scale">Měřítko</string>

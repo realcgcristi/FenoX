@@ -749,6 +749,7 @@
     <string name="images_quality">Gehalte</string>
     <string name="images_limit">Limiet per beeld</string>
     <string name="images_limit_hint">Verlaag eers die gehalte en verklein dan die afmetings indien nodig.</string>
+    <string name="images_rotate">Draai prent</string>
     <string name="images_resize">Verander grootte</string>
     <string name="images_edge">Lang sy (px)</string>
     <string name="images_scale">Skaal</string>

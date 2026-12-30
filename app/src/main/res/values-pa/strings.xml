@@ -749,6 +749,7 @@
     <string name="images_quality">ਗੁਣਵੱਤਾ</string>
     <string name="images_limit">ਹਰੇਕ ਚਿੱਤਰ ਦੇ ਆਕਾਰ ਦੀ ਹੱਦ</string>
     <string name="images_limit_hint">ਪਹਿਲਾਂ ਗੁਣਵੱਤਾ ਘਟਾਈ ਜਾਵੇਗੀ, ਫਿਰ ਲੋੜ ਪੈਣ ’ਤੇ ਚੌੜਾਈ ਅਤੇ ਉਚਾਈ ਘਟਾਈ ਜਾਵੇਗੀ।</string>
+    <string name="images_rotate">ਚਿੱਤਰ ਘੁਮਾਓ</string>
     <string name="images_resize">ਆਕਾਰ ਬਦਲੋ</string>
     <string name="images_edge">ਲੰਮਾ ਪਾਸਾ (ਪਿਕਸਲ)</string>
     <string name="images_scale">ਪੈਮਾਨਾ</string>

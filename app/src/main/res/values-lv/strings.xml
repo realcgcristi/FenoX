@@ -755,6 +755,7 @@
     <string name="images_quality">Kvalitāte</string>
     <string name="images_limit">Katra attēla lieluma ierobežojums</string>
     <string name="images_limit_hint">Vispirms tiek samazināta kvalitāte un pēc tam, ja vajadzīgs, attēla izmēri.</string>
+    <string name="images_rotate">Pagriezt attēlu</string>
     <string name="images_resize">Mainīt izmērus</string>
     <string name="images_edge">Garākā mala (pikseļos)</string>
     <string name="images_scale">Mērogs</string>

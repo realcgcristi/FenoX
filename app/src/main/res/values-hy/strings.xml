@@ -749,6 +749,7 @@
     <string name="images_quality">Որակ</string>
     <string name="images_limit">Յուրաքանչյուր պատկերի սահմանաչափը</string>
     <string name="images_limit_hint">Նախ նվազում է որակը, ապա, անհրաժեշտության դեպքում, պատկերի չափերը։</string>
+    <string name="images_rotate">Պտտել պատկերը</string>
     <string name="images_resize">Փոխել չափերը</string>
     <string name="images_edge">Երկար կողմը (փիքսել)</string>
     <string name="images_scale">Մասշտաբ</string>

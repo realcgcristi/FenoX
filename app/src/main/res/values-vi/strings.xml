@@ -743,6 +743,7 @@
     <string name="images_quality">Chất lượng</string>
     <string name="images_limit">Giới hạn dung lượng mỗi ảnh</string>
     <string name="images_limit_hint">Giảm chất lượng trước, sau đó giảm kích thước ảnh nếu cần.</string>
+    <string name="images_rotate">Xoay ảnh</string>
     <string name="images_resize">Đổi kích thước</string>
     <string name="images_edge">Cạnh dài (px)</string>
     <string name="images_scale">Tỷ lệ</string>

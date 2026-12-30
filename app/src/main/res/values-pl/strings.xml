@@ -760,6 +760,7 @@
     <string name="images_quality">Jakość</string>
     <string name="images_limit">Limit na obraz</string>
     <string name="images_limit_hint">Najpierw obniż jakość, a w razie potrzeby zmniejsz wymiary.</string>
+    <string name="images_rotate">Obróć obraz</string>
     <string name="images_resize">Zmień rozmiar</string>
     <string name="images_edge">Dłuższy bok (px)</string>
     <string name="images_scale">Skala</string>

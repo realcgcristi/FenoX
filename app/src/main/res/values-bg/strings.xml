@@ -749,6 +749,7 @@
     <string name="images_quality">Качество</string>
     <string name="images_limit">Лимит за изображение</string>
     <string name="images_limit_hint">Първо се намалява качеството, а след това при нужда и размерите.</string>
+    <string name="images_rotate">Завъртане на изображението</string>
     <string name="images_resize">Преоразмеряване</string>
     <string name="images_edge">Дълга страна (пиксели)</string>
     <string name="images_scale">Мащаб</string>

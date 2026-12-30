@@ -749,6 +749,7 @@
     <string name="images_quality">ගුණාත්මකභාවය</string>
     <string name="images_limit">එක් රූපයකට සීමාව</string>
     <string name="images_limit_hint">පළමුව ගුණාත්මකභාවය අඩු කර අවශ්‍ය නම් රූපයේ දිග සහ පළල අඩු කරයි.</string>
+    <string name="images_rotate">රූපය කරකවන්න</string>
     <string name="images_resize">ප්‍රමාණය වෙනස් කරන්න</string>
     <string name="images_edge">දිගු පැත්ත (px)</string>
     <string name="images_scale">පරිමාණය</string>

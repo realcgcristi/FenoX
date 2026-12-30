@@ -749,6 +749,7 @@
     <string name="images_quality">నాణ్యత</string>
     <string name="images_limit">ఒక్కో చిత్రానికి పరిమితి</string>
     <string name="images_limit_hint">ముందుగా నాణ్యతను, అవసరమైతే ఆ తర్వాత పొడవు, వెడల్పులను తగ్గిస్తుంది.</string>
+    <string name="images_rotate">చిత్రాన్ని తిప్పండి</string>
     <string name="images_resize">పరిమాణం మార్చండి</string>
     <string name="images_edge">పొడవైన వైపు (పిక్సెల్‌లు)</string>
     <string name="images_scale">స్కేల్</string>

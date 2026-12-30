@@ -761,6 +761,7 @@
     <string name="images_quality">Якасць</string>
     <string name="images_limit">Абмежаванне на відарыс</string>
     <string name="images_limit_hint">Спачатку зніжаецца якасць, потым пры патрэбе памяншаюцца памеры.</string>
+    <string name="images_rotate">Павярнуць выяву</string>
     <string name="images_resize">Змяніць памер</string>
     <string name="images_edge">Доўгі бок (пікс.)</string>
     <string name="images_scale">Маштаб</string>

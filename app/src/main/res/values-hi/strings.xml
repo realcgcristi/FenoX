@@ -748,6 +748,7 @@
     <string name="images_quality">क्वालिटी</string>
     <string name="images_limit">हर इमेज की सीमा</string>
     <string name="images_limit_hint">पहले क्वालिटी कम की जाती है, फिर ज़रूरत पड़ने पर लंबाई और चौड़ाई घटाई जाती है।</string>
+    <string name="images_rotate">इमेज घुमाएँ</string>
     <string name="images_resize">साइज़ बदलें</string>
     <string name="images_edge">लंबी भुजा (px)</string>
     <string name="images_scale">स्केल</string>

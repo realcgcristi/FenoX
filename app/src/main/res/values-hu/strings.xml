@@ -749,6 +749,7 @@
     <string name="images_quality">Minőség</string>
     <string name="images_limit">Képenkénti korlát</string>
     <string name="images_limit_hint">Először a minőség csökken, majd szükség esetén a képméret is.</string>
+    <string name="images_rotate">Kép elforgatása</string>
     <string name="images_resize">Átméretezés</string>
     <string name="images_edge">Hosszabb oldal (px)</string>
     <string name="images_scale">Lépték</string>

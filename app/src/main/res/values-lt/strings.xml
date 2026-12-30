@@ -761,6 +761,7 @@
     <string name="images_quality">Kokybė</string>
     <string name="images_limit">Vieno vaizdo dydžio riba</string>
     <string name="images_limit_hint">Pirmiausia mažinama kokybė, tada, jei reikia, vaizdo matmenys.</string>
+    <string name="images_rotate">Pasukti vaizdą</string>
     <string name="images_resize">Keisti dydį</string>
     <string name="images_edge">Ilgoji kraštinė (piks.)</string>
     <string name="images_scale">Mastelis</string>

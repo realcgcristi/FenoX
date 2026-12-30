@@ -749,6 +749,7 @@
     <string name="images_quality">ጥራት</string>
     <string name="images_limit">የእያንዳንዱ ምስል መጠን ገደብ</string>
     <string name="images_limit_hint">መጀመሪያ ጥራቱን ይቀንሱ። ካስፈለገም ወርዱንና ቁመቱን ያሳንሱ።</string>
+    <string name="images_rotate">ምስሉን አሽከርክር</string>
     <string name="images_resize">መጠን ቀይር</string>
     <string name="images_edge">ረጅሙ ጎን (px)</string>
     <string name="images_scale">ልኬት</string>

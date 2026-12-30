@@ -749,6 +749,7 @@
     <string name="images_quality">Kvaliteet</string>
     <string name="images_limit">Piirang pildi kohta</string>
     <string name="images_limit_hint">Esmalt vähendatakse kvaliteeti, vajaduse korral ka mõõtmeid.</string>
+    <string name="images_rotate">Pööra pilti</string>
     <string name="images_resize">Muuda suurust</string>
     <string name="images_edge">Pikem külg (px)</string>
     <string name="images_scale">Mõõtkava</string>

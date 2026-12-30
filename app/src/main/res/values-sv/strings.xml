@@ -749,6 +749,7 @@
     <string name="images_quality">Kvalitet</string>
     <string name="images_limit">Gräns per bild</string>
     <string name="images_limit_hint">Kvaliteten sänks först. Vid behov minskas även bildens mått.</string>
+    <string name="images_rotate">Rotera bild</string>
     <string name="images_resize">Ändra storlek</string>
     <string name="images_edge">Långsida (px)</string>
     <string name="images_scale">Skala</string>

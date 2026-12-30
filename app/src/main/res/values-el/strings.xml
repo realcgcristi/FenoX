@@ -749,6 +749,7 @@
     <string name="images_quality">Ποιότητα</string>
     <string name="images_limit">Όριο ανά εικόνα</string>
     <string name="images_limit_hint">Πρώτα μειώνεται η ποιότητα και μετά, αν χρειαστεί, οι διαστάσεις.</string>
+    <string name="images_rotate">Περιστροφή εικόνας</string>
     <string name="images_resize">Αλλαγή μεγέθους</string>
     <string name="images_edge">Μεγάλη πλευρά (px)</string>
     <string name="images_scale">Κλίμακα</string>

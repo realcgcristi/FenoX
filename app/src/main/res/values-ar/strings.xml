@@ -772,6 +772,7 @@
     <string name="images_quality">الجودة</string>
     <string name="images_limit">الحد الأقصى لكل صورة</string>
     <string name="images_limit_hint">تُخفَّض الجودة أولًا ثم تُصغَّر الأبعاد عند الحاجة.</string>
+    <string name="images_rotate">تدوير الصورة</string>
     <string name="images_resize">تغيير الحجم</string>
     <string name="images_edge">الضلع الأطول (بكسل)</string>
     <string name="images_scale">المقياس</string>

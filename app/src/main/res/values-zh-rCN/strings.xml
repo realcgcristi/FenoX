@@ -486,6 +486,7 @@
     <string name="images_quality">质量</string>
     <string name="images_limit">每张图片的大小上限</string>
     <string name="images_limit_hint">先降低画质，必要时再缩小尺寸。</string>
+    <string name="images_rotate">旋转图片</string>
     <string name="images_resize">调整尺寸</string>
     <string name="images_edge">长边（像素）</string>
     <string name="images_scale">缩放比例</string>

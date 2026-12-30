@@ -748,6 +748,7 @@
     <string name="images_quality">Kalite</string>
     <string name="images_limit">Görsel başına sınır</string>
     <string name="images_limit_hint">Önce kalite, gerekirse ardından görselin boyutları düşürülür.</string>
+    <string name="images_rotate">Görseli döndür</string>
     <string name="images_resize">Yeniden boyutlandır</string>
     <string name="images_edge">Uzun kenar (piksel)</string>
     <string name="images_scale">Ölçek</string>

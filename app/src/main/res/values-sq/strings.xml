@@ -749,6 +749,7 @@
     <string name="images_quality">Cilësia</string>
     <string name="images_limit">Kufiri për çdo imazh</string>
     <string name="images_limit_hint">Fillimisht ulet cilësia, pastaj zvogëlohen përmasat nëse është e nevojshme.</string>
+    <string name="images_rotate">Rrotullo imazhin</string>
     <string name="images_resize">Ndrysho përmasat</string>
     <string name="images_edge">Ana më e gjatë (px)</string>
     <string name="images_scale">Shkalla</string>

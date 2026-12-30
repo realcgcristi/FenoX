@@ -743,6 +743,7 @@
     <string name="images_quality">គុណភាព</string>
     <string name="images_limit">កម្រិតទំហំក្នុងមួយរូប</string>
     <string name="images_limit_hint">បន្ថយគុណភាពជាមុនសិន រួចកាត់បន្ថយទទឹង និងកម្ពស់បើចាំបាច់។</string>
+    <string name="images_rotate">បង្វិលរូបភាព</string>
     <string name="images_resize">ប្ដូរទំហំ</string>
     <string name="images_edge">ជ្រុងវែង (ភីកសែល)</string>
     <string name="images_scale">មាត្រដ្ឋាន</string>

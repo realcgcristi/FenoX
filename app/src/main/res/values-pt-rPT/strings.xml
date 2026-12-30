@@ -408,6 +408,7 @@
     <string name="images_quality">Qualidade</string>
     <string name="images_limit">Limite por imagem</string>
     <string name="images_limit_hint">Reduz primeiro a qualidade e depois as dimensões, se necessário.</string>
+    <string name="images_rotate">Rodar imagem</string>
     <string name="images_resize">Redimensionar</string>
     <string name="images_edge">Lado maior (px)</string>
     <string name="images_scale">Escala</string>

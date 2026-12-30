@@ -298,7 +298,7 @@ private fun Controls(recipe: Recipe, change: (Recipe) -> Unit) {
         leadingIcon = if (chosen) ({ Icon(Icons.Rounded.Check, null, Modifier.size(16.dp)) }) else null,
       )
     }
-    val rotate = stringResource(R.string.scan_rotate)
+    val rotate = stringResource(R.string.images_rotate)
     IconButton({ change(recipe.copy(turns = (recipe.turns + 1) % 4)) }, Modifier.crystal().semantics { contentDescription = rotate }) {
       if (recipe.turns == 0) Icon(Icons.Rounded.RotateRight, null)
       else Text("${recipe.turns * 90}°", style = MaterialTheme.typography.labelLarge)

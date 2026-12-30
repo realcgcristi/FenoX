@@ -749,6 +749,7 @@
     <string name="images_quality">ഗുണനിലവാരം</string>
     <string name="images_limit">ഓരോ ചിത്രത്തിന്റെയും വലുപ്പപരിധി</string>
     <string name="images_limit_hint">ആദ്യം ഗുണനിലവാരം കുറയ്ക്കും. ആവശ്യമെങ്കിൽ നീളവും വീതിയും കുറയ്ക്കും.</string>
+    <string name="images_rotate">ചിത്രം തിരിക്കുക</string>
     <string name="images_resize">വലുപ്പം മാറ്റുക</string>
     <string name="images_edge">നീളമുള്ള വശം (പിക്സൽ)</string>
     <string name="images_scale">സ്കെയിൽ</string>

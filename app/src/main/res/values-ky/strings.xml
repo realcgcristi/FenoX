@@ -749,6 +749,7 @@
     <string name="images_quality">Сапат</string>
     <string name="images_limit">Ар бир сүрөттүн көлөмүнүн чеги</string>
     <string name="images_limit_hint">Адегенде сапаты төмөндөйт, андан соң керек болсо өлчөмдөрү кичирейтилет.</string>
+    <string name="images_rotate">Сүрөттү буруу</string>
     <string name="images_resize">Өлчөмүн өзгөртүү</string>
     <string name="images_edge">Узун жагы (пкс)</string>
     <string name="images_scale">Масштаб</string>

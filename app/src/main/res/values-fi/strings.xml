@@ -749,6 +749,7 @@
     <string name="images_quality">Laatu</string>
     <string name="images_limit">Kuvakohtainen raja</string>
     <string name="images_limit_hint">Ensin heikennetään laatua ja sitten pienennetään tarvittaessa mittoja.</string>
+    <string name="images_rotate">Kierrä kuvaa</string>
     <string name="images_resize">Muuta kokoa</string>
     <string name="images_edge">Pidempi sivu (px)</string>
     <string name="images_scale">Skaalaus</string>

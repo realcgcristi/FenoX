@@ -749,6 +749,7 @@
     <string name="images_quality">معیار</string>
     <string name="images_limit">فی تصویر حد</string>
     <string name="images_limit_hint">پہلے معیار کم کیا جاتا ہے، پھر ضرورت پڑنے پر لمبائی اور چوڑائی کم کی جاتی ہیں۔</string>
+    <string name="images_rotate">تصویر گھمائیں</string>
     <string name="images_resize">سائز تبدیل کریں</string>
     <string name="images_edge">لمبا کنارہ (پکسل)</string>
     <string name="images_scale">پیمانہ</string>

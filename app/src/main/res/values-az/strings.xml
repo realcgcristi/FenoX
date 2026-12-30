@@ -749,6 +749,7 @@
     <string name="images_quality">Keyfiyyət</string>
     <string name="images_limit">Hər şəkil üçün limit</string>
     <string name="images_limit_hint">Əvvəlcə keyfiyyət, sonra lazım gələrsə, en və hündürlük azaldılır.</string>
+    <string name="images_rotate">Şəkli döndər</string>
     <string name="images_resize">Ölçünü dəyiş</string>
     <string name="images_edge">Uzun tərəf (px)</string>
     <string name="images_scale">Miqyas</string>

@@ -749,6 +749,7 @@
     <string name="images_quality">Gæði</string>
     <string name="images_limit">Hámarksstærð hverrar myndar</string>
     <string name="images_limit_hint">Fyrst eru gæðin minnkuð og síðan stærð myndarinnar ef þörf krefur.</string>
+    <string name="images_rotate">Snúa mynd</string>
     <string name="images_resize">Breyta stærð</string>
     <string name="images_edge">Lengri hlið (px)</string>
     <string name="images_scale">Kvarði</string>

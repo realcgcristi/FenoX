@@ -749,6 +749,7 @@
     <string name="images_quality">Kalidad</string>
     <string name="images_limit">Limitasyon sa bawat larawan</string>
     <string name="images_limit_hint">Ibababa muna ang kalidad, saka babawasan ang mga dimensyon kung kailangan.</string>
+    <string name="images_rotate">I-rotate ang larawan</string>
     <string name="images_resize">Baguhin ang laki</string>
     <string name="images_edge">Mahabang gilid (px)</string>
     <string name="images_scale">Iskala</string>

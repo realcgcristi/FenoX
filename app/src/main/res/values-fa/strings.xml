@@ -749,6 +749,7 @@
     <string name="images_quality">کیفیت</string>
     <string name="images_limit">محدودیت حجم هر تصویر</string>
     <string name="images_limit_hint">ابتدا کیفیت و سپس در صورت نیاز ابعاد تصویر کاهش می‌یابد.</string>
+    <string name="images_rotate">چرخاندن تصویر</string>
     <string name="images_resize">تغییر اندازه</string>
     <string name="images_edge">ضلع بلندتر (پیکسل)</string>
     <string name="images_scale">مقیاس</string>

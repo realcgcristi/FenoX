@@ -749,6 +749,7 @@
     <string name="images_quality">Чанар</string>
     <string name="images_limit">Нэг зургийн хэмжээний хязгаар</string>
     <string name="images_limit_hint">Эхлээд чанарыг бууруулж, шаардлагатай бол өргөн, өндрийг багасгана.</string>
+    <string name="images_rotate">Зургийг эргүүлэх</string>
     <string name="images_resize">Хэмжээ өөрчлөх</string>
     <string name="images_edge">Урт тал (пиксел)</string>
     <string name="images_scale">Масштаб</string>

@@ -749,6 +749,7 @@
     <string name="images_quality">गुणस्तर</string>
     <string name="images_limit">प्रति तस्बिर आकारको सीमा</string>
     <string name="images_limit_hint">पहिले गुणस्तर घटाइन्छ, त्यसपछि आवश्यक परेमा चौडाइ र उचाइ घटाइन्छ।</string>
+    <string name="images_rotate">छवि घुमाउनुहोस्</string>
     <string name="images_resize">आकार बदल्नुहोस्</string>
     <string name="images_edge">लामो छेउ (पिक्सेल)</string>
     <string name="images_scale">अनुपात</string>

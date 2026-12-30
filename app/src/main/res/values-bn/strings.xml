@@ -749,6 +749,7 @@
     <string name="images_quality">গুণমান</string>
     <string name="images_limit">প্রতি ছবির সীমা</string>
     <string name="images_limit_hint">প্রথমে গুণমান কমানো হয়। প্রয়োজনে তারপর দৈর্ঘ্য ও প্রস্থ কমানো হয়।</string>
+    <string name="images_rotate">ছবি ঘোরান</string>
     <string name="images_resize">আকার পরিবর্তন করুন</string>
     <string name="images_edge">দীর্ঘতর দিক (px)</string>
     <string name="images_scale">স্কেল</string>

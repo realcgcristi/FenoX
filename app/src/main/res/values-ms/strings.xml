@@ -743,6 +743,7 @@
     <string name="images_quality">Kualiti</string>
     <string name="images_limit">Had saiz setiap imej</string>
     <string name="images_limit_hint">Kurangkan kualiti dahulu, kemudian kecilkan dimensi jika perlu.</string>
+    <string name="images_rotate">Putar imej</string>
     <string name="images_resize">Ubah saiz</string>
     <string name="images_edge">Sisi panjang (px)</string>
     <string name="images_scale">Skala</string>

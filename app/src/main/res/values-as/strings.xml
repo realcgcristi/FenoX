@@ -749,6 +749,7 @@
     <string name="images_quality">মান</string>
     <string name="images_limit">প্ৰতিখন ছবিৰ সীমা</string>
     <string name="images_limit_hint">প্ৰথমে মান কমোৱা হয়। প্ৰয়োজন হ’লে তাৰ পাছত দৈৰ্ঘ্য আৰু প্ৰস্থ কমোৱা হয়।</string>
+    <string name="images_rotate">ছবি ঘূৰাওক</string>
     <string name="images_resize">আকাৰ সলনি কৰক</string>
     <string name="images_edge">দীঘল কাষ (px)</string>
     <string name="images_scale">স্কেল</string>

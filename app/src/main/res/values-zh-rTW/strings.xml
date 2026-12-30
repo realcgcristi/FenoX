@@ -742,6 +742,7 @@
     <string name="images_quality">品質</string>
     <string name="images_limit">每張圖片的大小上限</string>
     <string name="images_limit_hint">先降低畫質，必要時再縮小尺寸。</string>
+    <string name="images_rotate">旋轉圖片</string>
     <string name="images_resize">調整尺寸</string>
     <string name="images_edge">長邊（像素）</string>
     <string name="images_scale">縮放比例</string>

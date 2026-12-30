@@ -742,6 +742,7 @@
     <string name="images_quality">画質</string>
     <string name="images_limit">画像ごとの上限</string>
     <string name="images_limit_hint">まず画質を下げ、必要に応じて画像の縦横のサイズも小さくします。</string>
+    <string name="images_rotate">画像を回転</string>
     <string name="images_resize">サイズ変更</string>
     <string name="images_edge">長辺（px）</string>
     <string name="images_scale">倍率</string>

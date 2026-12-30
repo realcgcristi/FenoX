@@ -749,6 +749,7 @@
     <string name="images_quality">Сапа</string>
     <string name="images_limit">Әр кескіннің көлем шегі</string>
     <string name="images_limit_hint">Алдымен сапасы төмендейді, қажет болса кескіннің өлшемдері де кішірейеді.</string>
+    <string name="images_rotate">Кескінді бұру</string>
     <string name="images_resize">Өлшемін өзгерту</string>
     <string name="images_edge">Ұзын жағы (пкс)</string>
     <string name="images_scale">Масштаб</string>

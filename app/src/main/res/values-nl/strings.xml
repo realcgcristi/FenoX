@@ -748,6 +748,7 @@
     <string name="images_quality">Kwaliteit</string>
     <string name="images_limit">Limiet per afbeelding</string>
     <string name="images_limit_hint">Verlaag eerst de kwaliteit en verklein zo nodig de afmetingen.</string>
+    <string name="images_rotate">Afbeelding draaien</string>
     <string name="images_resize">Formaat wijzigen</string>
     <string name="images_edge">Langste zijde (px)</string>
     <string name="images_scale">Schaal</string>

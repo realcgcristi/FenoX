@@ -754,6 +754,7 @@
     <string name="images_quality">Qualitat</string>
     <string name="images_limit">Límit per imatge</string>
     <string name="images_limit_hint">Primer es redueix la qualitat i després, si cal, les dimensions.</string>
+    <string name="images_rotate">Gira la imatge</string>
     <string name="images_resize">Canvia la mida</string>
     <string name="images_edge">Costat llarg (px)</string>
     <string name="images_scale">Escala</string>

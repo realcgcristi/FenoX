@@ -743,6 +743,7 @@
     <string name="images_quality">အရည်အသွေး</string>
     <string name="images_limit">တစ်ပုံချင်းစီအတွက် အရွယ်အစားကန့်သတ်ချက်</string>
     <string name="images_limit_hint">အရည်အသွေးကို အရင်လျှော့ပြီး လိုအပ်ပါက အလျားနှင့် အနံကို လျှော့ပါမည်။</string>
+    <string name="images_rotate">ပုံကို လှည့်ရန်</string>
     <string name="images_resize">အရွယ်အစား ပြောင်းရန်</string>
     <string name="images_edge">ပိုရှည်သည့်ဘက် (px)</string>
     <string name="images_scale">အချိုးအစား</string>

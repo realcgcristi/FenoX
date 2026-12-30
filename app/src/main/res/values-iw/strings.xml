@@ -754,6 +754,7 @@
     <string name="images_quality">איכות</string>
     <string name="images_limit">מגבלת גודל לתמונה</string>
     <string name="images_limit_hint">תחילה האיכות מופחתת, ובמידת הצורך גם ממדי התמונה מוקטנים.</string>
+    <string name="images_rotate">סיבוב התמונה</string>
     <string name="images_resize">שינוי גודל</string>
     <string name="images_edge">הצלע הארוכה (פיקסלים)</string>
     <string name="images_scale">קנה מידה</string>

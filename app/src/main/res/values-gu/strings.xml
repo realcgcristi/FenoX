@@ -749,6 +749,7 @@
     <string name="images_quality">ગુણવત્તા</string>
     <string name="images_limit">દરેક ઇમેજની મર્યાદા</string>
     <string name="images_limit_hint">પહેલાં ગુણવત્તા ઘટાડવામાં આવે છે અને પછી જરૂર પડે તો લંબાઈ અને પહોળાઈ ઘટાડવામાં આવે છે.</string>
+    <string name="images_rotate">છબી ફેરવો</string>
     <string name="images_resize">કદ બદલો</string>
     <string name="images_edge">લાંબી બાજુ (px)</string>
     <string name="images_scale">સ્કેલ</string>

@@ -754,6 +754,7 @@
     <string name="images_quality">Kvalitet</string>
     <string name="images_limit">Ograničenje po slici</string>
     <string name="images_limit_hint">Prvo se smanjuje kvalitet, pa po potrebi i dimenzije.</string>
+    <string name="images_rotate">Rotiraj sliku</string>
     <string name="images_resize">Promeni veličinu</string>
     <string name="images_edge">Duža strana (px)</string>
     <string name="images_scale">Razmera</string>

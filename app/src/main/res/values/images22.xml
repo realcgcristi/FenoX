@@ -5,6 +5,7 @@
     <string name="images_quality">Quality</string>
     <string name="images_limit">Limit per image</string>
     <string name="images_limit_hint">Lower quality first, then reduce dimensions if needed.</string>
+    <string name="images_rotate">Rotate image</string>
     <string name="images_resize">Resize</string>
     <string name="images_edge">Long edge (px)</string>
     <string name="images_scale">Scale</string>

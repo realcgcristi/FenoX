@@ -749,6 +749,7 @@
     <string name="images_quality">Sifat</string>
     <string name="images_limit">Har bir rasm uchun cheklov</string>
     <string name="images_limit_hint">Avval sifat pasaytiriladi, keyin zarur boʻlsa oʻlchamlar kichraytiriladi.</string>
+    <string name="images_rotate">Rasmni aylantirish</string>
     <string name="images_resize">Oʻlchamni oʻzgartirish</string>
     <string name="images_edge">Uzun tomon (piksel)</string>
     <string name="images_scale">Masshtab</string>

@@ -749,6 +749,7 @@
     <string name="images_quality">Ikhwalithi</string>
     <string name="images_limit">Umkhawulo wesithombe ngasinye</string>
     <string name="images_limit_hint">Yehlisa ikhwalithi kuqala, bese unciphisa ububanzi nobude uma kudingeka.</string>
+    <string name="images_rotate">Zungezisa isithombe</string>
     <string name="images_resize">Shintsha usayizi</string>
     <string name="images_edge">Uhlangothi olude (px)</string>
     <string name="images_scale">Isilinganiso</string>
