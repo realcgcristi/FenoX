@@ -5,4 +5,12 @@
     <string name="scan_background">Continue in background</string>
     <string name="scan_resume">Resume scan</string>
     <string name="scan_pending">Unfinished pages in this folder</string>
+    <string name="card_import">Import camera files</string>
+    <string name="card_dated">Create folders by capture date</string>
+    <string name="card_new">New files only</string>
+    <string name="card_companions">Includes matching RAW files, motion clips and sidecars. Each copy is verified.</string>
+    <string name="card_empty">No new camera files to import.</string>
+    <string name="card_done">Imported and verified %1$d files</string>
+    <string name="card_eject">Eject</string>
+    <string name="card_storage">Open storage settings to eject</string>
 </resources>

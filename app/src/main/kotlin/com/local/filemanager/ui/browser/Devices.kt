@@ -86,6 +86,7 @@ internal fun DeviceRetries(folder: Uri?) {
   val scope = rememberCoroutineScope()
   val revision by TransferService.revision.collectAsStateWithLifecycle()
   val queue by TransferService.queue.collectAsStateWithLifecycle()
+  if (folder != null) CardActions(folder, queue.any { it.device != null })
   val jobs by produceState(emptyList<DeviceCopy>(), revision) {
     value = withContext(Dispatchers.IO) { runCatching { DeviceCopies.pending(context) }.getOrDefault(emptyList()) }
   }
