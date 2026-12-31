@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -63,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -91,6 +93,7 @@ import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.AquaBar
 import com.local.filemanager.ui.theme.AquaTitle
 import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.AquaNight
 import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMotion
@@ -111,6 +114,13 @@ private data class Lyrics(
 }
 
 @Composable
+private fun lyricsInk(style: Style?): Color = when {
+  style == Style.Blades && !AquaNight -> bladeInk
+  style.deck -> Color.White
+  else -> MaterialTheme.colorScheme.onSurface
+}
+
+@Composable
 internal fun LyricsScreen(
   state: AudioPlaybackState,
   play: () -> Unit,
@@ -122,6 +132,9 @@ internal fun LyricsScreen(
 ) {
   BackHandler(onBack = close)
   val aqua = LocalAqua.current
+  val deck = playerStyle()?.takeIf { it.deck }
+  val panel = deck ?: if (aqua) Style.Aqua else null
+  val ink = lyricsInk(deck)
   val context = LocalContext.current.applicationContext
   val settings = remember { SettingsStore.get(context) }
   val id = state.queue.getOrNull(state.currentIndex)?.mediaId
@@ -161,7 +174,9 @@ internal fun LyricsScreen(
   }
 
   Scaffold(
-    modifier = modifier,
+    modifier = modifier.stage(deck),
+    containerColor = if (deck != null) Color.Transparent else MaterialTheme.colorScheme.background,
+    contentColor = if (deck != null) ink else MaterialTheme.colorScheme.onBackground,
     topBar = {
       val title = @Composable {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -176,13 +191,18 @@ internal fun LyricsScreen(
             Text(
               stringResource(lyrics.source) + " · " + stringResource(sync),
               style = MaterialTheme.typography.labelMedium,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              color = if (deck != null) Color(0xFFDEEBFF) else MaterialTheme.colorScheme.onSurfaceVariant,
               maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
           }
         }
       }
-      if (aqua) Column(Modifier.statusBarsPadding()) {
+      if (deck != null) DeckTitle(deck, close) {
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { title() }
+        Transport(deck, R.string.lyrics_options, { options = true }, compact = true, embedded = true) {
+          Icon(Icons.Rounded.Tune, null, tint = it)
+        }
+      } else if (aqua) Column(Modifier.statusBarsPadding()) {
         AquaTitle(stringResource(R.string.lyrics))
         AquaBar {
           AquaTool(R.string.player_back, close) { BackArrowGlyph() }
@@ -203,7 +223,7 @@ internal fun LyricsScreen(
     },
   ) { padding ->
     Column(
-      Modifier.fillMaxSize().ground().padding(padding).padding(horizontal = 16.dp),
+      Modifier.fillMaxSize().ground().padding(padding).padding(horizontal = if (deck == Style.Blades) 20.dp else 16.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       Box(Modifier.weight(1f).widthIn(max = 660.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -214,11 +234,11 @@ internal fun LyricsScreen(
               Modifier.widthIn(max = 360.dp).verticalScroll(rememberScrollState()).padding(14.dp),
               verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-              Icon(Icons.Rounded.Lyrics, null, Modifier.size(36.dp))
-              Text(stringResource(lyrics.source), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+              Icon(Icons.Rounded.Lyrics, null, Modifier.size(36.dp), ink)
+              Text(stringResource(lyrics.source), color = ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
               if (!online) {
                 Text(stringResource(R.string.lyrics_consent), style = MaterialTheme.typography.bodyMedium,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                  color = if (deck != null) ink.copy(.89f) else MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 FilledTonalButton(onClick = { enable(true) }) { Text(stringResource(R.string.lyrics_enable)) }
               } else {
                 TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.folder_retry)) }
@@ -228,23 +248,21 @@ internal fun LyricsScreen(
           else -> key(id) { Lines(lyrics, state.isPlaying, state.seekable, offset, seek) }
         }
       }
-      Row(
-        Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(vertical = 8.dp)
-          .controls(if (aqua) Style.Aqua else null).crystal().padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        if (aqua) Transport(Style.Aqua, R.string.player_previous, previous, state.hasPrevious || state.seekable, compact = true) {
+      val buttons = @Composable {
+        if (panel != null) Transport(panel, R.string.player_previous, previous, state.hasPrevious || state.seekable,
+          compact = true, embedded = deck == Style.Palm) {
           SkipPreviousGlyph(tint = it)
         } else IconButton(onClick = previous, enabled = state.hasPrevious || state.seekable, modifier = Modifier.label(R.string.player_previous)) {
           SkipPreviousGlyph(Modifier.size(24.dp), LocalContentColor.current)
         }
-        Playback(state, play, compact = true)
-        if (aqua) Transport(Style.Aqua, R.string.player_next, next, state.hasNext, compact = true) {
+        Playback(state, play, compact = true, embedded = deck == Style.Palm)
+        if (panel != null) Transport(panel, R.string.player_next, next, state.hasNext, compact = true, embedded = deck == Style.Palm) {
           SkipNextGlyph(tint = it)
         } else IconButton(onClick = next, enabled = state.hasNext, modifier = Modifier.label(R.string.player_next)) {
           SkipNextGlyph(Modifier.size(24.dp), LocalContentColor.current)
         }
+      }
+      val timeline: @Composable RowScope.() -> Unit = {
         var scrub by remember(id) { mutableStateOf<Float?>(null) }
         val duration = state.durationMs.coerceAtLeast(1L)
         val fraction = scrub ?: (state.positionMs.toFloat() / duration).coerceIn(0f, 1f)
@@ -253,7 +271,20 @@ internal fun LyricsScreen(
           onValueChangeFinished = { scrub?.let { seek((it * duration).toLong()) }; scrub = null },
           modifier = Modifier.weight(1f).label(R.string.player_seek),
         )
-        Timecode(formatDuration((fraction * duration).toLong()), MaterialTheme.colorScheme.onSurface)
+        Timecode(formatDuration((fraction * duration).toLong()), if (deck != null) Color.White else MaterialTheme.colorScheme.onSurface)
+      }
+      BoxWithConstraints(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(vertical = 8.dp)
+        .controls(panel).crystal().padding(horizontal = 8.dp)) {
+        val gap = Arrangement.spacedBy(if (deck != null) 2.dp else 6.dp)
+        if (deck != null && maxWidth < 218.dp + 58.dp * LocalDensity.current.fontScale) {
+          Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) { buttons() }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap, content = timeline)
+          }
+        } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
+          buttons()
+          timeline()
+        }
       }
     }
   }
@@ -264,6 +295,7 @@ internal fun LyricsScreen(
 
 @Composable
 private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: Int, seek: (Long) -> Unit) {
+  val style = playerStyle()
   val scroll = rememberLazyListState()
   val drag by scroll.interactionSource.collectIsDraggedAsState()
   var follow by remember { mutableStateOf(true) }
@@ -302,8 +334,17 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
       itemsIndexed(lines) { index, line ->
         val current = index == active || line.time != null && line.time == lines.getOrNull(active)?.time
         val colors = MaterialTheme.colorScheme
-        val shape = RoundedCornerShape(20.dp)
-        val fill by animateColorAsState(if (current && !LocalGlass.current) colors.primary.copy(.13f) else Color.Transparent)
+        val shape = RoundedCornerShape(when (style) {
+          Style.Palm -> 10.dp
+          Style.Blades -> 3.dp
+          else -> 20.dp
+        })
+        val fill by animateColorAsState(when {
+          !current || LocalGlass.current -> Color.Transparent
+          style == Style.Palm -> Color.Black.copy(.52f)
+          style == Style.Blades -> Color(0xFFE0F1FF)
+          else -> colors.primary.copy(.13f)
+        })
         val time = line.time
         val action = if (time != null && seekable) Modifier.clickable(onClickLabel = stringResource(R.string.lyrics_seek)) {
           position = (time + offset).coerceAtLeast(0)
@@ -346,10 +387,19 @@ private fun Lyric(
       }
     }
   }
+  val style = playerStyle()
+  val blade = style == Style.Blades && current
+  val focus = if (blade) bladeInk else lyricsInk(style)
+  val muted = if (style.deck) focus.copy(.85f) else colors.onSurfaceVariant
+  val accent = when {
+    blade -> Color(0xFF154B18)
+    style == Style.Palm -> Color(0xFF87D8FF)
+    else -> colors.primary
+  }
   val ink by animateColorAsState(when {
-    singing && backing -> colors.primary
-    singing || !timed && !backing -> colors.onSurface
-    else -> colors.onSurfaceVariant
+    singing && backing -> accent
+    singing || !timed && !backing -> focus
+    else -> muted
   })
   val wrap = backing && !(line.text.startsWith('(') && line.text.endsWith(')') ||
     line.text.startsWith('（') && line.text.endsWith('）'))
@@ -361,7 +411,7 @@ private fun Lyric(
       if (wrap) append('(')
       append(line.text.take((line.text.length - line.words.sumOf { it.text.length }).coerceAtLeast(0)))
       line.words.forEachIndexed { i, part ->
-        val color = if (i <= word) colors.primary else colors.onSurfaceVariant.copy(alpha = .72f)
+        val color = if (i <= word) accent else muted.copy(alpha = .72f)
         withStyle(SpanStyle(color = color)) { append(part.text) }
       }
       if (wrap) append(')')

@@ -109,6 +109,32 @@ internal fun Style.trim() = when (this) {
   else -> Color(0xFF17B6ED)
 }
 
+private val media = staticCompositionLocalOf { false }
+
+@Composable
+internal fun BladeMedia(content: @Composable () -> Unit) {
+  if (LocalConsole.current != Style.Blades) return content()
+  val colors = MaterialTheme.colorScheme
+  val dark = AquaNight
+  val blue = remember(colors, dark) {
+    fun tint(light: Long, shade: Long) = Color(if (dark) shade else light)
+    val wash = if (colors.background == Color.Black) Color.Black else tint(0xffbfdef6, 0xff132337)
+    val panel = tint(0xff90bde2, 0xff193651)
+    val accent = tint(0xff11466e, 0xff98d9ff)
+    val fill = tint(0xffdcefff, 0xff28547d)
+    val ink = tint(0xff09223b, 0xfff1f8ff)
+    colors.copy(surface = wash, background = wash, onSurface = ink, onBackground = ink,
+      primary = accent, onPrimary = wash, secondary = accent, onSecondary = wash,
+      primaryContainer = fill, secondaryContainer = fill, onPrimaryContainer = ink, onSecondaryContainer = ink,
+      onSurfaceVariant = tint(0xff173954, 0xffd4e4f6), surfaceVariant = panel, surfaceContainer = panel,
+      surfaceContainerLowest = wash, surfaceContainerLow = lerp(wash, panel, .55f), surfaceContainerHigh = panel,
+      surfaceContainerHighest = fill, outline = tint(0xff376988, 0xff759ab9), outlineVariant = tint(0xff6497bb, 0xff346389))
+  }
+  CompositionLocalProvider(media provides true) {
+    MaterialTheme(colorScheme = blue, content = content)
+  }
+}
+
 private val blade = Brush.verticalGradient(0f to Color(0xFF507D2F), .48f to Color(0xFF355F11),
   .53f to Color(0xFF2D550F), 1f to Color(0xFF467220))
 private val marine = Brush.verticalGradient(0f to Color(0xFF279CD0), .46f to Color(0xFF116C9C),
@@ -262,7 +288,7 @@ internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
     return background(if (title) palmBlue else if (dark) palmDock else metal).palmLine()
   }
   if (style == Style.Blades) {
-    if (title) return background(blade)
+    if (title) return background(if (media.current) marine else blade)
     return background(if (dark) charcoal else metal).bladeRidge()
   }
   return drawWithCache {

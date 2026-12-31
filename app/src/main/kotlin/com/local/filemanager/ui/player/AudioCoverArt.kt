@@ -1,5 +1,14 @@
 package com.local.filemanager.ui.player
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,10 +46,13 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.ThumbnailLoader
 import com.local.filemanager.data.Style
+import com.local.filemanager.ui.browser.swipe
 import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.LocalXmb
@@ -51,6 +63,7 @@ import com.local.filemanager.ui.theme.radius
 import com.local.filemanager.ui.theme.trim
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.crystal
 
 /**
@@ -79,6 +92,26 @@ fun AudioCoverArt(
   }
 
   val glass = LocalGlass.current
+  val style = playerStyle()
+  if (style.deck && bitmap == null) {
+    val pre = style == Style.Palm
+    val sleeve = remember(pre) {
+      Brush.linearGradient(if (pre) listOf(Color(0xFF243E50), Color(0xFF4784AC), Color(0xFF0B2039))
+        else listOf(Color(0xFFACD8FF), Color(0xFF2868A4), Color(0xFF12366B)))
+    }
+    Box(modifier.background(sleeve, RoundedCornerShape(cornerRadius)), contentAlignment = Alignment.Center) {
+      if (pre) Record(full = true) {
+        Icon(Icons.Rounded.MusicNote, null, Modifier.fillMaxSize(.74f), MaterialTheme.colorScheme.onSurface)
+      } else {
+        Box(Modifier.fillMaxSize(.6f).graphicsLayer { rotationZ = -12f }
+          .shadow(3.dp, RoundedCornerShape(3.dp)).background(Color(0xFF88ACD5)))
+        Box(Modifier.fillMaxSize(.56f).graphicsLayer { rotationZ = 4f }
+          .shadow(3.dp, RoundedCornerShape(3.dp)).background(Color(0xFFDFEDFF)))
+        Icon(Icons.Rounded.MusicNote, null, Modifier.fillMaxSize(.54f), bladeInk)
+      }
+    }
+    return
+  }
   if (LocalAqua.current && bitmap == null) {
     val disc = remember {
       Brush.sweepGradient(listOf(Color(0xFFA8ABB1), Color.White, Color(0xFFB5D9EE), Color(0xFF91949B),
@@ -145,8 +178,50 @@ fun AudioCoverArt(
 }
 
 @Composable
+internal fun Sleeve(
+  uri: String?, index: Int, side: Dp, radius: Dp, previous: (() -> Unit)?, next: (() -> Unit)?,
+) {
+  val style = playerStyle()
+  if (!style.deck) {
+    Album(uri, side, radius)
+    return
+  }
+  val motion = LocalMotion.current
+  val pre = style == Style.Palm
+  val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
+  val flick = when {
+    !pre || previous == null && next == null -> Modifier
+    direction == 1 -> Modifier.swipe(previous, next)
+    else -> Modifier.swipe(next, previous)
+  }
+  AnimatedContent(index to uri, Modifier.size(side).then(flick), transitionSpec = {
+    val sign = targetState.first.compareTo(initialState.first) * direction
+    when {
+      !motion -> EnterTransition.None togetherWith ExitTransition.None
+      pre && sign != 0 -> (slideInHorizontally(tween(225)) { it * sign } + fadeIn(tween(160))) togetherWith
+        (slideOutHorizontally(tween(180)) { -it * sign } + fadeOut(tween(140)))
+      else -> fadeIn(tween(160)) togetherWith fadeOut(tween(110))
+    }
+  }, label = "album") { item ->
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Album(item.second, side, radius) }
+  }
+}
+
+@Composable
 internal fun Album(uri: String?, side: Dp, radius: Dp) {
   when (val style = playerStyle()) {
+    Style.Palm, Style.Blades -> {
+      val pre = style == Style.Palm
+      val small = side <= 60.dp
+      val size = if (small) side else side * if (pre) .81f else .88f
+      val corner = RoundedCornerShape(if (pre) 1.dp else 3.dp)
+      val tilt = if (pre && !small) Modifier.graphicsLayer { rotationZ = -7.5f } else Modifier
+      val frame = Modifier.size(size).then(tilt).shadow(if (small) 2.dp else 8.dp, corner)
+        .border(1.dp, if (pre) Color.White.copy(.4f) else bladeInk, corner)
+      val jacket = if (pre) frame else frame.background(Brush.linearGradient(listOf(Color.White,
+        Color(0xFFAAC0DB), Color.White))).padding(if (small) 2.dp else 4.dp)
+      AudioCoverArt(uri, jacket, cornerRadius = 1.dp)
+    }
     Style.Vita -> {
       val rim = Brush.radialGradient(.75f to Color.Transparent, 1f to Color.White.copy(.4f))
       val shine = Brush.verticalGradient(listOf(Color.White.copy(.75f), Color.White.copy(0f)))

@@ -217,6 +217,13 @@ object AudioPlayback {
     refresh()
   }
 
+  fun previousTrack() {
+    val c = controller ?: return
+    if (!c.hasPreviousMediaItem()) return
+    c.seekToPreviousMediaItem()
+    refresh()
+  }
+
   /** Previous track in shuffle/queue order, or restarts the current one when past a few seconds. */
   fun skipPrevious() {
     val c = controller ?: return

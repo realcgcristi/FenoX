@@ -37,6 +37,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import com.local.filemanager.ui.theme.palmFrame
+import com.local.filemanager.ui.theme.BladeMedia
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -470,17 +471,19 @@ private fun Destinations(settingsStore: SettingsStore) {
               val vm: MediaViewModel =
                 viewModel(key = "media-${kind.name}") { MediaViewModel(FileRepository(appContext), kind) }
               val gridColumns by settingsStore.mediaGridColumns.collectAsStateWithLifecycle()
-              MediaScreen(
-                onBrowse = ::browse,
-                onReview = ::reviewMedia,
-                viewModel = vm,
-                onBack = { goBack() },
-                onNavigateHome = { goHome() },
-                onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
-                onPlayAudio = { tracks, index -> playAudio(tracks, index) },
-                gridColumns = gridColumns,
-                onGridColumnsChange = settingsStore::setMediaGridColumns,
-              )
+              BladeMedia {
+                MediaScreen(
+                  onBrowse = ::browse,
+                  onReview = ::reviewMedia,
+                  viewModel = vm,
+                  onBack = { goBack() },
+                  onNavigateHome = { goHome() },
+                  onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
+                  onPlayAudio = { tracks, index -> playAudio(tracks, index) },
+                  gridColumns = gridColumns,
+                  onGridColumnsChange = settingsStore::setMediaGridColumns,
+                )
+              }
             }
             entry<Settings> {
               val themeMode by settingsStore.themeMode.collectAsStateWithLifecycle()
@@ -509,13 +512,10 @@ private fun Destinations(settingsStore: SettingsStore) {
                 viewModel(key = "video-${key.uri}") {
                   VideoPlayerViewModel(appContext, key.uri, key.title)
                 }
-              VideoPlayerScreen(
-                viewModel = vm,
-                onBack = { goBack() },
-              )
+              BladeMedia { VideoPlayerScreen(viewModel = vm, onBack = { goBack() }) }
             }
             entry<AudioPlayer> {
-              AudioPlayerScreen(onBack = { goBack() })
+              BladeMedia { AudioPlayerScreen(onBack = { goBack() }) }
             }
           },
       )

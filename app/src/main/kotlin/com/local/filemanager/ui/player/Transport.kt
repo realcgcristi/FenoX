@@ -3,6 +3,7 @@ package com.local.filemanager.ui.player
 import androidx.annotation.StringRes
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -13,21 +14,31 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.local.filemanager.data.Style
+import com.local.filemanager.R
+import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.*
+
+internal val Style?.deck get() = this == Style.Palm || this == Style.Blades
 
 @Composable
 internal fun playerStyle(): Style? = when {
   LocalDots.current -> Style.Dots
   LocalMetro.current -> Style.Metro
   LocalAero.current -> Style.Aero
+  LocalConsole.current.deck -> LocalConsole.current
   LocalAqua.current -> Style.Aqua
   LocalXmb.current -> Style.Xmb
   else -> LocalConsole.current
@@ -47,6 +58,69 @@ private val ice = Brush.verticalGradient(0f to Color(0xFF83979E), .06f to Color(
   .53f to Color(0xFFE7F7FA), 1f to Color(0xFFC7DEE4))
 private val midnight = Brush.verticalGradient(listOf(Color(0xFF0A171D), Color(0xFF243F4B), Color(0xFF10232B)))
 
+private val palm = Brush.verticalGradient(0f to Color(0xF2707379), .1f to Color(0xF2494C52),
+  .46f to Color(0xF2252830), .51f to Color(0xF2050810), .88f to Color(0xF2141820), 1f to Color(0xF239404B))
+private val pressed = Brush.verticalGradient(0f to Color(0xFF153248), .5f to Color(0xFF114A74), 1f to Color(0xFF4289BC))
+private val blade = Brush.verticalGradient(0f to Color(0xFF6498C0), .05f to Color(0xF5376D9A),
+  .65f to Color(0xF5214875), 1f to Color(0xF5102A4B))
+private val key = Brush.verticalGradient(0f to Color.White.copy(.34f), .45f to Color.White.copy(.16f), 1f to Color.Black.copy(.14f))
+private val highlight = Brush.verticalGradient(listOf(Color(0xFFF7FCFF), Color(0xFF9AD1FF)))
+private val green = Brush.verticalGradient(0f to Color(0xFFC9FF89), .17f to Color(0xFF65BA21),
+  .52f to Color(0xFF308200), 1f to Color(0xFF165100))
+internal val bladeInk = Color(0xFF061C35)
+
+@Composable
+internal fun Modifier.stage(style: Style?): Modifier {
+  if (!style.deck) return this
+  val surface = MaterialTheme.colorScheme.background
+  val black = surface == Color.Black
+  val dark = AquaNight
+  return background(surface).safeDrawingPadding().drawWithCache {
+    val pre = style == Style.Palm
+    val wash = when {
+      black -> SolidColor(Color.Black)
+      pre && dark -> Brush.verticalGradient(listOf(Color(0xFF07111E), Color(0xFF172F55), Color(0xFF02040B)))
+      pre -> Brush.verticalGradient(0f to Color(0xFF0B1C34), .52f to Color(0xFF274A80), 1f to Color(0xFF030815))
+      dark -> Brush.verticalGradient(listOf(Color(0xFF122743), Color(0xFF1E497B), Color(0xFF101D32)))
+      else -> Brush.verticalGradient(listOf(Color(0xFF91ACCD), Color(0xFF75B2EE), Color(0xFFB8DBEF)))
+    }
+    val light = Brush.radialGradient(listOf(Color.White.copy(if (pre) .19f else .12f), Color.White.copy(0f)),
+      center = Offset(size.width * .76f, size.height * .34f), radius = size.maxDimension.coerceAtLeast(1f) * .55f)
+    val width = (size.width * .024f).coerceIn(5.dp.toPx(), 14.dp.toPx())
+    val side = Path().apply {
+      lineTo(width, 0f)
+      quadraticTo(width * 1.75f, size.height / 2f, width, size.height)
+      lineTo(0f, size.height)
+      close()
+    }
+    val metal = Brush.horizontalGradient(0f to Color(0xFF5E6469), .13f to Color(0xFFADB4BD),
+      .61f to Color(0xFFF1F6F9), .77f to Color(0xFF646F7F), 1f to Color(0xFF223A53), endX = width * 1.28f)
+    onDrawBehind {
+      drawRect(wash)
+      if (!black) drawRect(light)
+      if (!pre) {
+        drawPath(side, metal)
+        scale(-1f, 1f, center) { drawPath(side, metal) }
+      }
+    }
+  }
+}
+
+@Composable
+internal fun DeckTitle(style: Style, back: () -> Unit, content: @Composable RowScope.() -> Unit) {
+  Row(Modifier.fillMaxWidth()
+    .padding(horizontal = if (style == Style.Palm) 5.dp else 18.dp, vertical = 6.dp)
+    .controls(style), verticalAlignment = Alignment.CenterVertically) {
+    Transport(style, R.string.player_back, back, compact = true, embedded = true) { BackArrowGlyph(tint = it) }
+    CompositionLocalProvider(LocalContentColor provides Color.White) { content() }
+  }
+}
+
+@Composable
+internal fun Seam() {
+  Spacer(Modifier.size(1.dp, 32.dp).background(Color.White.copy(.28f)))
+}
+
 @Composable
 internal fun Modifier.lcd(): Modifier {
   val dark = AquaNight
@@ -57,6 +131,13 @@ internal fun Modifier.lcd(): Modifier {
 
 @Composable
 internal fun Modifier.controls(style: Style?, video: Boolean = false): Modifier {
+  if (style.deck) {
+    val pre = style == Style.Palm
+    val shape = RoundedCornerShape(if (pre) 24.dp else 7.dp)
+    return shadow(if (pre) 3.dp else 1.dp, shape).background(if (pre) palm else blade)
+      .border(1.dp, Color.Black.copy(.72f), shape).padding(1.dp)
+      .border(1.dp, Color.White.copy(.25f), shape)
+  }
   if (style?.console == true) {
     val edge = RoundedCornerShape(style.radius())
     val frame = clip(edge).border(1.dp, style.trim().copy(.7f), edge)
@@ -89,28 +170,54 @@ internal fun Transport(
   main: Boolean = false,
   compact: Boolean = false,
   video: Boolean = false,
+  embedded: Boolean = false,
+  active: Boolean? = null,
+  modifier: Modifier = Modifier,
   content: @Composable (Color) -> Unit,
 ) {
   val colors = MaterialTheme.colorScheme
   val source = remember { MutableInteractionSource() }
   val down by source.collectIsPressedAsState()
+  val focused by source.collectIsFocusedAsState()
+  val lit = down || focused || active == true
   val motion = LocalMotion.current
   val dark = AquaNight
   val ink = when {
+    style == Style.Blades && lit && !main -> bladeInk
+    style.deck -> Color.White
     style.console && (main || down) -> Color.White
     style == Style.Aqua && down -> Color.White
     video || style == Style.Aero || style == Style.Xmb || style == Style.Dots && main -> Color.White
     else -> colors.onSurface
   }
-  val diameter = if (compact) 48.dp else if (main) 68.dp else 52.dp
-  val target = Modifier.size(diameter).label(label)
+  val diameter = if (compact) 48.dp else if (main) (if (style.deck) 56.dp else 68.dp) else 52.dp
+  val target = modifier.size(diameter).label(label)
+    .then(if (active != null) Modifier.semantics { selected = active } else Modifier)
     .clickable(source, null, enabled, role = Role.Button, onClick = click)
     .graphicsLayer {
       scaleX = if (down && motion) .91f else 1f
       scaleY = scaleX
-      alpha = if (!enabled) .37f else if (down) .76f else 1f
+      alpha = if (!enabled) .37f else if (down && !style.deck) .76f else 1f
     }
   val plate = when (style) {
+    Style.Palm -> when {
+      embedded && !lit -> Modifier
+      embedded -> Modifier.padding(2.dp).background(pressed, CircleShape)
+      else -> Modifier.padding(3.dp).shadow(2.dp, CircleShape).background(if (lit) pressed else palm)
+        .border(1.dp, if (lit) Color(0xFFA8DCFF) else Color.Black, CircleShape).padding(1.dp)
+        .border(1.dp, Color.White.copy(.28f), CircleShape)
+    }
+    Style.Blades -> {
+      val shape = RoundedCornerShape(4.dp)
+      val brush = when {
+        main && down -> pressed
+        main -> green
+        lit -> highlight
+        else -> key
+      }
+      if (embedded && !lit) Modifier else Modifier.padding(horizontal = 2.dp, vertical = 6.dp)
+        .background(brush, shape).border(1.dp, if (focused) Color.White else Color.White.copy(.43f), shape)
+    }
     Style.Vita -> {
       val glow = if (main) Color(0xFF0099E6) else Color(0xFF044669)
       val body = Brush.verticalGradient(0f to lerp(glow, Color.White, .67f), .46f to glow,
@@ -131,7 +238,9 @@ internal fun Transport(
       .border(1.dp, Color.White.copy(if (dark) .23f else .77f), CircleShape)
     else -> if (main) Modifier.background(Brush.radialGradient(listOf(Color.White.copy(.52f), Color.Transparent))) else Modifier
   }
-  Box(target.then(plate), contentAlignment = Alignment.Center) { content(ink) }
+  Box(target.then(plate), contentAlignment = Alignment.Center) {
+    if (style.deck) CompositionLocalProvider(LocalContentColor provides ink) { content(ink) } else content(ink)
+  }
 }
 
 @Composable
@@ -162,6 +271,7 @@ internal fun Timeline(
   }
   val ink = if (video || style == Style.Xmb) Color.White else MaterialTheme.colorScheme.onSurface
   val accent = when (style) {
+    Style.Palm, Style.Blades -> Color(0xFF72C2FF)
     Style.Vita, Style.ThreeDS, Style.Wii -> style.trim()
     Style.Dots -> Signal
     Style.Metro -> MaterialTheme.colorScheme.primaryContainer
@@ -177,6 +287,11 @@ internal fun Timeline(
     modifier = modifier.alpha(if (enabled) 1f else .42f), enabled = enabled,
     thumb = {
       val handle = when (style) {
+        Style.Palm -> Modifier.size(19.dp).shadow(2.dp, shape)
+          .background(Brush.verticalGradient(listOf(Color(0xFFA6DDFF), Color(0xFF326AA4))), shape)
+          .border(1.dp, Color(0xFF0F2842), shape)
+        Style.Blades -> Modifier.size(10.dp, 21.dp).shadow(2.dp, RoundedCornerShape(2.dp))
+          .background(nickel).border(1.dp, bladeInk, RoundedCornerShape(2.dp))
         Style.Vita, Style.ThreeDS, Style.Wii -> Modifier.size(17.dp)
           .shadow(2.dp, if (style == Style.ThreeDS) RoundedCornerShape(4.dp) else CircleShape)
           .background(silver).padding(2.dp).background(style.active(), shape)
@@ -202,16 +317,23 @@ internal fun Rail(style: Style?, value: Float, ink: Color, accent: Color, compac
   }
   val shape = if (style == Style.Metro) RectangleShape else CircleShape
   val depth = when (style) {
+    Style.Palm, Style.Blades -> if (compact) 5.dp else 8.dp
     Style.Vita, Style.ThreeDS, Style.Wii -> if (compact) 5.dp else 8.dp
     Style.Aero -> 7.dp
     Style.Aqua -> if (compact) 4.dp else 6.dp
     Style.Metro -> 5.dp
     else -> 3.dp
   }
-  val track = if (style == Style.Aero) Modifier.border(1.dp, Color(0x7780B3D9), shape).background(Color(0xCD081830))
+  val track = if (style.deck) Modifier.background(Color(0xDB061429)).border(1.dp, Color.White.copy(.36f), shape)
+    else if (style == Style.Aero) Modifier.border(1.dp, Color(0x7780B3D9), shape).background(Color(0xCD081830))
     else if (style == Style.Aqua) Modifier.background(ink.copy(.18f)).border(1.dp, Color.Black.copy(.32f), shape)
     else Modifier.background(ink.copy(.30f))
   Box(Modifier.fillMaxWidth().height(depth).clip(shape).then(track)) {
-    Spacer(Modifier.fillMaxHeight().fillMaxWidth(value.coerceIn(0f, 1f)).background(accent))
+    val fill = when (style) {
+      Style.Blades -> Modifier.background(highlight)
+      Style.Palm -> Modifier.background(Color(0xFF73B7E9))
+      else -> Modifier.background(accent)
+    }
+    Spacer(Modifier.fillMaxHeight().fillMaxWidth(value.coerceIn(0f, 1f)).then(fill))
   }
 }

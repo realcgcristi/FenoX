@@ -10,6 +10,7 @@ import androidx.compose.foundation.gestures.anchoredDraggable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -94,6 +95,8 @@ fun MiniPlayerBar(
   val aqua = style == Style.Aqua
   val colors = MaterialTheme.colorScheme
   val shape = RoundedCornerShape(when (style) {
+    Style.Palm -> 24.dp
+    Style.Blades -> 7.dp
     Style.Vita, Style.ThreeDS, Style.Wii -> style.radius()
     Style.Aero -> 8.dp
     Style.Aqua -> 7.dp
@@ -104,12 +107,14 @@ fun MiniPlayerBar(
   })
   val progress = if (state.durationMs > 0) (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else null
   val chrome = style == Style.Aero || style == Style.Xmb
-  val ink = if (chrome) Color.White else colors.onSurface
-  Box(
+  val pre = style == Style.Palm
+  val ink = if (chrome || style.deck) Color.White else colors.onSurface
+  BoxWithConstraints(
     modifier.fillMaxWidth().ground().navigationBarsPadding()
-      .padding(horizontal = if (metro) 0.dp else 12.dp, vertical = if (metro) 0.dp else 6.dp),
+      .padding(horizontal = if (metro) 0.dp else if (style.deck) 6.dp else 12.dp, vertical = if (metro) 0.dp else 6.dp),
     contentAlignment = Alignment.Center,
   ) {
+    val previous = style.deck && maxWidth >= 336.dp
     Surface(
       modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().swipe().controls(style).crystal(shape),
       onClick = onOpen,
@@ -124,7 +129,7 @@ fun MiniPlayerBar(
     ) {
       Row(
         modifier = Modifier.padding(horizontal = if (metro) 14.dp else 8.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (style.deck) 4.dp else 8.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
         if (material) {
@@ -155,7 +160,7 @@ fun MiniPlayerBar(
             Text(
               text = state.artist ?: stringResource(R.string.player_unknown_artist),
               style = MaterialTheme.typography.bodySmall,
-              color = if (chrome || aqua) ink.copy(.83f) else colors.onSurfaceVariant,
+              color = if (chrome || aqua || style.deck) ink.copy(.83f) else colors.onSurfaceVariant,
               maxLines = 1,
               overflow = TextOverflow.Ellipsis,
             )
@@ -171,7 +176,13 @@ fun MiniPlayerBar(
             Rail(style, progress, ink, accent, compact = true)
           }
         }
-        Playback(state, onTogglePlay, compact = true)
+        if (previous && style != null) {
+          Transport(style, R.string.player_previous, AudioPlayback::skipPrevious,
+            state.hasPrevious || state.seekable && state.positionMs > 3_000L, compact = true, embedded = pre) {
+            SkipPreviousGlyph(tint = it)
+          }
+        }
+        Playback(state, onTogglePlay, compact = true, embedded = pre)
         val forward = !state.hasNext && state.seekable
         val label = if (forward) R.string.audio_forward else R.string.player_next
         val enabled = if (forward) state.positionMs < state.durationMs else state.hasNext
@@ -180,7 +191,7 @@ fun MiniPlayerBar(
           if (forward) Icon(Icons.Rounded.Forward10, null, tint = tint)
           else SkipNextGlyph(tint = tint)
         }
-        if (style != null) Transport(style, label, action, enabled, compact = true) { Advance(it) }
+        if (style != null) Transport(style, label, action, enabled, compact = true, embedded = pre) { Advance(it) }
         else IconButton(onClick = action, enabled = enabled, modifier = Modifier.crystal().label(label)) {
           Advance(LocalContentColor.current)
         }

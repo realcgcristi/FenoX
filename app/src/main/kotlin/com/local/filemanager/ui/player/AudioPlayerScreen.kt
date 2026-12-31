@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.player
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -126,14 +127,15 @@ internal fun AudioPlayerContent(
   val style = playerStyle()
   val xmb = style == Style.Xmb
   val aqua = style == Style.Aqua
+  val deck = style?.takeIf { it.deck }
   var lyrics by rememberSaveable { mutableStateOf(false) }
   if (lyrics && state.hasTrack) {
     LyricsScreen(state, onTogglePlay, onPrevious, onNext, onSeek, { lyrics = false }, modifier)
     return
   }
   Scaffold(
-    containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
-    modifier = modifier,
+    containerColor = if (xmb || deck != null) Color.Transparent else MaterialTheme.colorScheme.background,
+    modifier = modifier.stage(deck),
     topBar = {
       val commands: @Composable RowScope.() -> Unit = {
         Row(Modifier.crystal()) {
@@ -144,7 +146,12 @@ internal fun AudioPlayerContent(
         }
       }
       if (LocalAero.current) AeroHeading(stringResource(R.string.player_now_playing), onBack, "MusicNote", commands)
-      else if (aqua) Column(Modifier.statusBarsPadding()) {
+      else if (deck != null) DeckTitle(deck, onBack) {
+        Queue(state, Modifier.weight(1f))
+        Transport(deck, R.string.lyrics, { lyrics = true }, state.hasTrack, compact = true, embedded = true) {
+          Icon(Icons.Rounded.Lyrics, null, tint = it)
+        }
+      } else if (aqua) Column(Modifier.statusBarsPadding()) {
         AquaTitle(stringResource(R.string.player_now_playing))
         AquaBar {
           AquaTool(R.string.player_back, onBack) { BackArrowGlyph() }
@@ -189,6 +196,7 @@ internal fun AudioPlayerContent(
     },
   ) { padding ->
     val stage = when {
+      deck != null -> Modifier.padding(horizontal = if (deck == Style.Palm) 12.dp else 20.dp)
       !aqua -> Modifier.padding(horizontal = 16.dp)
       MaterialTheme.colorScheme.background == Color.Black -> Modifier.background(Color.Black)
       else -> Modifier.background(remember { Brush.radialGradient(listOf(Color(0xFF303238), Color(0xFF050505))) })
@@ -198,28 +206,32 @@ internal fun AudioPlayerContent(
         .padding(padding).then(stage),
       contentAlignment = Alignment.Center,
     ) {
-      val wide = maxWidth >= 540.dp && maxWidth > maxHeight
+      val wide = maxWidth >= (if (deck != null) 400.dp else 540.dp) && maxWidth > maxHeight
       val panel = @Composable {
         Controls(state, onTogglePlay, onPrevious, onNext, onSeek, onToggleShuffle, onCycleRepeat, wide)
       }
       val controls = @Composable {
         if (aqua) AquaBar { panel() } else panel()
       }
+      val previous = AudioPlayback::previousTrack.takeIf { state.hasPrevious }
+      val next = onNext.takeIf { state.hasNext }
       if (wide) {
+        val panelWidth = (maxWidth * .54f).coerceIn(274.dp, 490.dp)
         Row(
           Modifier.widthIn(max = 960.dp).fillMaxWidth(),
           verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(24.dp),
+          horizontalArrangement = Arrangement.spacedBy(if (deck != null) 12.dp else 24.dp),
         ) {
           Column(Modifier.weight(0.9f), horizontalAlignment = Alignment.CenterHorizontally) {
             BoxWithConstraints(Modifier.weight(1f).padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
               val side = minOf(maxWidth, maxHeight)
-              if (side > 0.dp) Album(state.artworkUri, side, 24.dp)
+              if (side > 0.dp) Sleeve(state.artworkUri, state.currentIndex, side, 24.dp, previous, next)
             }
-            if (!aqua) Track(state)
+            if (!aqua && deck == null) Track(state)
             Spacer(Modifier.height(8.dp))
           }
-          Box(Modifier.weight(1.1f).verticalScroll(rememberScrollState())) { controls() }
+          val rail = if (deck != null) Modifier.width(panelWidth) else Modifier.weight(1.1f)
+          Box(rail.verticalScroll(rememberScrollState())) { controls() }
         }
       } else {
         Column(
@@ -233,7 +245,7 @@ internal fun AudioPlayerContent(
           ) {
             val side = minOf(maxWidth, maxHeight)
             if (side > 0.dp) {
-              Album(state.artworkUri, side, 32.dp)
+              Sleeve(state.artworkUri, state.currentIndex, side, 32.dp, previous, next)
             }
           }
           Box(Modifier.verticalScroll(rememberScrollState())) { controls() }
@@ -280,6 +292,50 @@ private fun Controls(
     )
   }
   val total = if (duration > 0L) formatDuration(duration) else "--:--"
+  if (style != null && style.deck) {
+    val pre = style == Style.Palm
+    val panel = if (pre) Modifier else Modifier.controls(style).padding(horizontal = 6.dp, vertical = 4.dp)
+    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp).then(panel), horizontalAlignment = Alignment.CenterHorizontally) {
+      Box(Modifier.padding(horizontal = 10.dp, vertical = 4.dp)) { Track(state) }
+      Row(Modifier.padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Timecode(formatDuration(position), Color.White)
+        timeline(Modifier.weight(1f))
+        Timecode(total, Color.White)
+      }
+      Row(Modifier.widthIn(max = 360.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Transport(style, R.string.audio_rewind, { AudioPlayback.skip(false) }, state.seekable && position > 0L,
+          compact = true, embedded = pre) { Icon(Icons.Rounded.Replay10, null, tint = it) }
+        Box(Modifier.weight(1f)) { Speed(state) }
+        Box(Modifier.weight(1f)) { Timer(state) }
+        Transport(style, R.string.audio_forward, { AudioPlayback.skip(true) }, state.seekable && position < duration,
+          compact = true, embedded = pre) { Icon(Icons.Rounded.Forward10, null, tint = it) }
+      }
+      Row(Modifier.widthIn(max = 380.dp).fillMaxWidth().padding(top = 4.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+        Transport(style, R.string.player_shuffle, onToggleShuffle, state.hasTrack, compact = true, active = state.shuffle) {
+          ShuffleGlyph(tint = it)
+        }
+        Row(if (pre) Modifier.controls(style) else Modifier, verticalAlignment = Alignment.CenterVertically) {
+          Transport(style, R.string.player_previous, onPrevious, state.hasTrack &&
+            (state.hasPrevious || state.seekable && position > 3_000L), compact = true, embedded = pre) {
+            SkipPreviousGlyph(Modifier.size(28.dp), it)
+          }
+          if (pre) Seam()
+          Playback(state, onTogglePlay, embedded = pre)
+          if (pre) Seam()
+          Transport(style, R.string.player_next, onNext, state.hasTrack && state.hasNext, compact = true, embedded = pre) {
+            SkipNextGlyph(Modifier.size(28.dp), it)
+          }
+        }
+        Transport(style, repeat, onCycleRepeat, state.hasTrack, compact = true,
+          active = state.repeatMode != Player.REPEAT_MODE_OFF) {
+          RepeatGlyph(tint = it, one = state.repeatMode == Player.REPEAT_MODE_ONE)
+        }
+      }
+    }
+    return
+  }
   val aqua = style == Style.Aqua
   val shuffle = @Composable {
     IconButton(onClick = onToggleShuffle, enabled = state.hasTrack,
@@ -417,7 +473,7 @@ private fun Track(state: AudioPlaybackState) {
   val muted = MaterialTheme.colorScheme.onSurfaceVariant
   val unavailable = state.error && state.queue.getOrNull(state.currentIndex)?.mediaId?.startsWith("fenox-stream:") == true
   val style = playerStyle()
-  val leading = style == Style.Metro || style == Style.Dots
+  val leading = style == Style.Metro || style == Style.Dots || style == Style.Blades
   val align = if (leading) TextAlign.Start else TextAlign.Center
   Column(if (leading) Modifier.fillMaxWidth() else Modifier, horizontalAlignment = if (leading) Alignment.Start else Alignment.CenterHorizontally) {
     Text(
@@ -428,6 +484,8 @@ private fun Track(state: AudioPlaybackState) {
         else -> state.title ?: stringResource(R.string.player_unknown_title)
       },
       style = if (unavailable) type.titleMedium else when (style) {
+        Style.Palm -> type.titleLarge.copy(shadow = Shadow(Color.Black.copy(.7f), Offset(0f, 2f), 4f))
+        Style.Blades -> type.titleLarge
         Style.Xmb -> type.headlineSmall.copy(shadow = Shadow(Color.Black.copy(.8f), Offset(1f, 2f), 5f))
         Style.Metro -> type.displaySmall
         Style.Dots -> type.headlineLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif)
@@ -435,6 +493,7 @@ private fun Track(state: AudioPlaybackState) {
         Style.Aqua -> type.titleMedium
         else -> type.headlineSmall
       },
+      color = if (style.deck) Color.White else Color.Unspecified,
       textAlign = align,
       maxLines = if (unavailable) 3 else 2,
       overflow = TextOverflow.Ellipsis,
@@ -445,6 +504,7 @@ private fun Track(state: AudioPlaybackState) {
           .joinToString(" · "),
         style = type.bodyMedium,
         color = when (style) {
+          Style.Palm, Style.Blades -> Color(0xFFDEEBFF)
           Style.Metro -> MaterialTheme.colorScheme.primary
           Style.Aqua -> MaterialTheme.colorScheme.onSurface.copy(.84f)
           else -> muted
@@ -458,6 +518,19 @@ private fun Track(state: AudioPlaybackState) {
 }
 
 @Composable
+private fun Auxiliary(
+  @StringRes label: Int, onClick: () -> Unit, enabled: Boolean, contentPadding: PaddingValues, modifier: Modifier,
+  content: @Composable RowScope.() -> Unit,
+) {
+  val style = playerStyle()
+  if (style != null && style.deck) {
+    Transport(style, label, onClick, enabled, compact = true, embedded = style == Style.Palm, modifier = modifier) {
+      Row(verticalAlignment = Alignment.CenterVertically, content = content)
+    }
+  } else TextButton(onClick, modifier.label(label), enabled, contentPadding = contentPadding, content = content)
+}
+
+@Composable
 private fun Speed(state: AudioPlaybackState) {
   var expanded by remember(state.hasTrack) { mutableStateOf(false) }
   val locale = LocalConfiguration.current.locales[0]
@@ -467,17 +540,18 @@ private fun Speed(state: AudioPlaybackState) {
   val title = stringResource(R.string.audio_speed)
   BoxWithConstraints {
     val icon = maxWidth.value / LocalDensity.current.fontScale > 92
-    TextButton(
+    Auxiliary(
+      label = R.string.audio_speed,
       onClick = { expanded = true },
       enabled = state.hasTrack && state.adjustable,
       contentPadding = PaddingValues(horizontal = 4.dp),
-      modifier = Modifier.fillMaxWidth().label(R.string.audio_speed).semantics { stateDescription = current },
+      modifier = Modifier.fillMaxWidth().semantics { stateDescription = current },
     ) {
       if (icon) {
         Icon(Icons.Rounded.Speed, null, Modifier.size(20.dp))
         Spacer(Modifier.width(6.dp))
       }
-      Text(current, style = MaterialTheme.typography.labelLarge)
+      Text(current, style = MaterialTheme.typography.labelLarge, maxLines = 1)
     }
     ActionMenu(expanded, { expanded = false }) {
       Text(title, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleMedium)
@@ -506,18 +580,19 @@ private fun Timer(state: AudioPlaybackState) {
   val time = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum")
   BoxWithConstraints {
     val compact = maxWidth.value / LocalDensity.current.fontScale < 90
-    TextButton(
+    Auxiliary(
+      label = R.string.audio_timer,
       onClick = { expanded = true },
       enabled = state.hasTrack,
       contentPadding = PaddingValues(horizontal = 2.dp),
-      modifier = Modifier.fillMaxWidth().label(R.string.audio_timer).semantics {
+      modifier = Modifier.fillMaxWidth().semantics {
         if (active) stateDescription = remaining
       },
     ) {
       if (!compact || !active) Icon(Icons.Rounded.Bedtime, null, Modifier.size(20.dp))
       if (active) {
         if (!compact) Spacer(Modifier.width(4.dp))
-        Text(remaining, style = time)
+        Text(remaining, style = time, maxLines = 1)
       }
     }
     ActionMenu(expanded, { expanded = false }) {
@@ -547,13 +622,13 @@ private fun Timer(state: AudioPlaybackState) {
 }
 
 @Composable
-internal fun Playback(state: AudioPlaybackState, onClick: () -> Unit, compact: Boolean = false) {
+internal fun Playback(state: AudioPlaybackState, onClick: () -> Unit, compact: Boolean = false, embedded: Boolean = false) {
   val size = if (compact) 48.dp else 68.dp
   val glyph = Modifier.size(if (compact) 24.dp else 36.dp)
   val style = playerStyle()
   if (style != null) {
     Transport(style, if (state.isPlaying) R.string.player_pause else R.string.player_play,
-      onClick, state.hasTrack, main = true, compact = compact) { ink ->
+      onClick, state.hasTrack, main = true, compact = compact, embedded = embedded) { ink ->
       when {
         state.isBuffering -> CircularProgressIndicator(modifier = glyph, color = ink, strokeWidth = 2.dp)
         state.isPlaying -> PauseGlyph(glyph, ink)

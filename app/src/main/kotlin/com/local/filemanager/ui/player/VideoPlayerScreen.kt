@@ -182,6 +182,7 @@ fun VideoPlayerScreen(
   val style = playerStyle()
   val xmb = style == Style.Xmb
   val aqua = style == Style.Aqua
+  val deck = style?.takeIf { it.deck }
   val motion = LocalMotion.current
 
   // Seek-bar scrubbing; non-null while the thumb is being dragged (0..1).
@@ -293,7 +294,7 @@ fun VideoPlayerScreen(
         onRelease = { view -> viewModel.detachSurface(view) },
         modifier = surfaceModifier.graphicsLayer(scaleX = scale, scaleY = scale),
       )
-      val wide = maxWidth >= 600.dp
+      val wide = maxWidth >= (if (deck != null) 660.dp else 600.dp)
       AnimatedVisibility(
         visible = hudVisible && !locked && !aqua && !floating,
         enter = if (motion) fadeIn() else EnterTransition.None,
@@ -315,6 +316,7 @@ fun VideoPlayerScreen(
       if (!state.error && tracks.enabled) {
         val controls = when {
           !hudVisible || locked || floating -> 0.dp
+          deck != null -> if (wide) 72.dp else if (maxWidth >= 460.dp) 120.dp else 168.dp
           aqua -> if (wide) 138.dp else 186.dp
           style != null && !wide && maxHeight >= 520.dp -> 210.dp
           style != null && wide && maxHeight >= 340.dp -> 142.dp
@@ -470,10 +472,10 @@ fun VideoPlayerScreen(
       modifier = Modifier.fillMaxSize(),
     ) {
       BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val wide = maxWidth >= 600.dp
+        val wide = maxWidth >= (if (deck != null) 660.dp else 600.dp)
         val controls = @Composable {
           Options(
-            embedded = aqua || wide && (glass || style != null),
+            embedded = aqua || deck != null || wide && (glass || style != null),
             muted = state.volume == 0f,
             speed = state.speed,
             looping = state.looping,
@@ -505,7 +507,9 @@ fun VideoPlayerScreen(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           if (style == Style.Aero) AeroOrb(true, R.string.player_back, onBack)
-          else IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) {
+          else if (deck != null) Transport(deck, R.string.player_back, onBack, compact = true, embedded = true) {
+            BackArrowGlyph(tint = it)
+          } else IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) {
             if (xmb) Symbol(R.drawable.xmb_glyph_circle, Modifier.size(25.dp)) else BackArrowGlyph(tint = Color.White)
           }
           if (xmb && !wide) Symbol(R.drawable.xmb_video, Modifier.size(36.dp))
@@ -587,15 +591,18 @@ fun VideoPlayerScreen(
             }
           }
           val transport: @Composable (Style) -> Unit = { skin ->
-            Transport(skin, R.string.video_back, { jump(false) }, state.seekable, video = true) {
+            val pre = skin == Style.Palm
+            Transport(skin, R.string.video_back, { jump(false) }, state.seekable, video = true, compact = skin.deck, embedded = pre) {
               Icon(Icons.Rounded.Replay10, null, Modifier.size(26.dp), it)
             }
-            Transport(skin, action, play, main = true, video = true) { glyph() }
-            Transport(skin, R.string.video_forward, { jump(true) }, state.seekable, video = true) {
+            if (pre) Seam()
+            Transport(skin, action, play, main = true, video = true, embedded = pre) { glyph() }
+            if (pre) Seam()
+            Transport(skin, R.string.video_forward, { jump(true) }, state.seekable, video = true, compact = skin.deck, embedded = pre) {
               Icon(Icons.Rounded.Forward10, null, Modifier.size(26.dp), it)
             }
           }
-          if (style != null && !aqua) {
+          if (style != null && !aqua && deck == null) {
             val docked = if (wide) maxHeight >= 340.dp else maxHeight >= 520.dp
             val bottom = if (!docked) 0.dp else if (wide) 60.dp else 122.dp
             Row(
@@ -680,7 +687,24 @@ fun VideoPlayerScreen(
             )
             Timecode(if (duration > 0L) formatDuration(duration) else "--:--", Color.White, Modifier.padding(horizontal = 4.dp))
           }
-          if (aqua) {
+          if (deck != null) {
+            val sideBySide = maxWidth >= 460.dp
+            Column(
+              Modifier.align(Alignment.BottomCenter).displayCutoutPadding().padding(6.dp)
+                .widthIn(max = 920.dp).fillMaxWidth().controls(deck, video = true).padding(horizontal = 6.dp),
+              horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+              if (!sideBySide) Row(verticalAlignment = Alignment.CenterVertically, content = timeline)
+              Row(verticalAlignment = Alignment.CenterVertically) {
+                transport(deck)
+                if (sideBySide) {
+                  Spacer(Modifier.width(6.dp))
+                  timeline()
+                }
+              }
+              if (!wide) controls()
+            }
+          } else if (aqua) {
             Column(
               Modifier.align(Alignment.BottomCenter).displayCutoutPadding().padding(12.dp)
                 .widthIn(max = 510.dp).fillMaxWidth().controls(style, video = true).padding(horizontal = 8.dp),
@@ -703,7 +727,7 @@ fun VideoPlayerScreen(
             verticalAlignment = Alignment.CenterVertically,
             content = timeline,
           )
-          if (!wide && !aqua) {
+          if (!wide && !aqua && deck == null) {
             Box(Modifier.align(Alignment.BottomCenter).displayCutoutPadding().padding(bottom = 8.dp)) {
               controls()
             }
@@ -758,6 +782,29 @@ private fun Options(
   val locale = LocalConfiguration.current.locales[0]
   val numbers = remember(locale) { NumberFormat.getNumberInstance(locale) }
   val current = "${numbers.format(speed)}×"
+  val deck = playerStyle()?.takeIf { it.deck }
+  if (deck != null) {
+    val pre = deck == Style.Palm
+    Row(verticalAlignment = Alignment.CenterVertically) {
+      Transport(deck, if (muted) R.string.video_unmute else R.string.video_mute, onMute, compact = true,
+        embedded = pre, active = muted) { VolumeGlyph(muted = muted, tint = it) }
+      Transport(deck, R.string.video_speed, { onMenu(VideoPanel.Speed) }, compact = true, embedded = pre,
+        modifier = Modifier.widthIn(min = 60.dp).semantics { stateDescription = current }) {
+        Text(current, color = it, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+      }
+      Transport(deck, R.string.video_tracks, { onMenu(VideoPanel.Tracks) }, compact = true,
+        embedded = pre, active = captions) {
+        Icon(if (captions) Icons.Rounded.ClosedCaption else Icons.Rounded.ClosedCaptionOff, null, tint = it)
+      }
+      Transport(deck, R.string.player_repeat, { onLoop(!looping) }, compact = true,
+        embedded = pre, active = looping) { RepeatGlyph(tint = it, one = looping) }
+      Transport(deck, if (fill) R.string.viewer_fit else R.string.video_fill, onFill, compact = true,
+        embedded = pre, active = fill) {
+        Icon(if (fill) Icons.Rounded.FitScreen else Icons.Rounded.ZoomOutMap, null, tint = it)
+      }
+    }
+    return
+  }
 
   Row(
     modifier = (if (embedded) Modifier else playerStyle()?.let { Modifier.controls(it, video = true) }
@@ -817,7 +864,9 @@ private fun DragHintOverlay(hint: DragHint, modifier: Modifier = Modifier) {
       VolumeGlyph(muted = hint.value <= 0.001f, modifier = Modifier.size(30.dp))
     }
     Spacer(Modifier.height(9.dp))
-    LinearProgressIndicator(
+    val style = playerStyle()
+    if (style.deck) Box(Modifier.width(132.dp)) { Rail(style, hint.value, Color.White, Color.White) }
+    else LinearProgressIndicator(
       progress = { hint.value },
       modifier = Modifier.width(132.dp).height(8.dp),
       color = Color.White,

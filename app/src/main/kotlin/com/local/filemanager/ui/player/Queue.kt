@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -56,12 +57,21 @@ import com.local.filemanager.ui.theme.crystal
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun Queue(state: AudioPlaybackState) {
+internal fun Queue(state: AudioPlaybackState, modifier: Modifier = Modifier) {
   val tracks = state.queue
   var open by rememberSaveable(state.hasTrack) { mutableStateOf(false) }
   val label = stringResource(R.string.queue_title)
   val aqua = LocalAqua.current
-  if (aqua) AquaTool(R.string.queue_title, { open = true }, tracks.isNotEmpty()) {
+  val deck = playerStyle()?.takeIf { it.deck }
+  if (deck != null) Transport(deck, R.string.queue_title, { open = true }, tracks.isNotEmpty(),
+    compact = true, embedded = true, modifier = modifier) { ink ->
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+      Icon(Icons.AutoMirrored.Rounded.QueueMusic, null, Modifier.size(22.dp), ink)
+      Text(stringResource(R.string.player_now_playing), Modifier.weight(1f, fill = false), color = ink,
+        style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      if (state.currentIndex in tracks.indices) Timecode("${state.currentIndex + 1}/${tracks.size}", ink.copy(.84f))
+    }
+  } else if (aqua) AquaTool(R.string.queue_title, { open = true }, tracks.isNotEmpty()) {
     Icon(Icons.AutoMirrored.Rounded.QueueMusic, null)
   } else IconButton(enabled = tracks.isNotEmpty(), onClick = { open = true }) {
     Icon(Icons.AutoMirrored.Rounded.QueueMusic, label)
