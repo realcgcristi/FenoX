@@ -173,14 +173,59 @@ class SettingsStore private constructor(context: Context) {
     }
   }
 
-  private val moves = MutableSharedFlow<(String) -> String>()
+  internal class Relocation(
+    private val changes: Map<String, String>, private val fixed: Map<Long, String>,
+  ) : (String) -> String {
+    override fun invoke(path: String) = relocate(path, changes) ?: path
+    operator fun invoke(path: String, tab: Long): String {
+      val root = fixed[tab]
+      return if (root != null && (path == root || path.startsWith("$root/"))) path else invoke(path)
+    }
+  }
+
+  // a replacement can temporarily collapse two bookmarks into one
+  internal fun links(source: String, target: String): Set<String> = buildSet {
+    fun under(path: String, root: String) = path == root || path.startsWith("$root/")
+    fun keep(kind: String, items: Iterable<String>) {
+      for (path in items) if (under(path, source) || under(path, target)) add("$kind:$path")
+    }
+    keep(KEY_BOOKMARKS, _bookmarks.value)
+    keep("recent_destinations", _destinations.value)
+    keep("home_order", _home.value.order)
+    keep("home_pins", _home.value.pins)
+    keep("home_hidden", _home.value.hidden)
+    runCatching {
+      val saved = JSONArray(tabs)
+      for (i in 0 until saved.length()) {
+        val row = saved.getJSONObject(i)
+        if (under(row.getString("path"), target)) add("tab:" + row.getLong("id"))
+      }
+    }
+  }
+
+  private val moves = MutableSharedFlow<Relocation>()
   internal val moved = moves.asSharedFlow()
 
-  internal suspend fun renamed(changes: Map<String, String>) {
+  internal suspend fun renamed(changes: Map<String, String>, restored: List<Undo.Change> = emptyList()) {
     if (changes.isEmpty()) return
     withContext(Dispatchers.Main.immediate + NonCancellable) {
-      fun move(path: String) = relocate(path, changes) ?: path
-      fun paths(items: Iterable<String>) = items.map(::move).distinct()
+      val fixed = mutableMapOf<Long, String>()
+      val savedLinks = mutableSetOf<String>()
+      for (change in restored) for (link in change.links) {
+        if (link.startsWith("tab:")) link.drop(4).toLongOrNull()?.let { fixed[it] = change.after }
+        else savedLinks.add(link)
+      }
+      val move = Relocation(changes, fixed)
+      fun paths(items: Iterable<String>, kind: String = "") = buildSet<String> {
+        for (path in items) {
+          val next = move(path)
+          if ("$kind:$path" in savedLinks) {
+            add(path)
+            if ("$kind:$next" !in savedLinks) continue
+          }
+          add(next)
+        }
+      }.toList()
       val editor = prefs.edit()
       val keys = setOf("style", "grid", "columns", "order")
       for ((key, value) in prefs.all) {
@@ -202,12 +247,13 @@ class SettingsStore private constructor(context: Context) {
         }
       }
 
-      val bookmarks = paths(_bookmarks.value)
-      val destinations = paths(_destinations.value).filterNot { "/." in it }
+      val bookmarks = paths(_bookmarks.value, KEY_BOOKMARKS)
+      val destinations = paths(_destinations.value, "recent_destinations").filterNot { "/." in it }
       if (bookmarks != _bookmarks.value) editor.putString(KEY_BOOKMARKS, JSONArray(bookmarks).toString())
       if (destinations != _destinations.value) editor.putString("recent_destinations", JSONArray(destinations).toString())
       val layout = _home.value
-      val updated = HomeLayout(paths(layout.order), paths(layout.pins), layout.hidden.mapTo(mutableSetOf(), ::move))
+      val updated = HomeLayout(paths(layout.order, "home_order"), paths(layout.pins, "home_pins"),
+        paths(layout.hidden, "home_hidden").toSet())
       if (updated != layout) {
         editor.putString("home_order", JSONArray(updated.order).toString())
         editor.putString("home_pins", JSONArray(updated.pins).toString())
@@ -218,7 +264,7 @@ class SettingsStore private constructor(context: Context) {
         val saved = JSONArray(tabs)
         for (i in saved.length() - 1 downTo 0) {
           val row = saved.getJSONObject(i)
-          val next = move(row.getString("path"))
+          val next = move(row.getString("path"), row.getLong("id"))
           if ("/." in next) saved.remove(i) else row.put("path", next)
         }
         if (saved.toString() != tabs) editor.putString("tabs", saved.toString())
@@ -237,7 +283,7 @@ class SettingsStore private constructor(context: Context) {
       _home.value = updated
       val recent = paths(opened).filterNot { "/." in it }
       if (opened != recent) opened = recent
-      moves.emit(::move)
+      moves.emit(move)
     }
   }
 

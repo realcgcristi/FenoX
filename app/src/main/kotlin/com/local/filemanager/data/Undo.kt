@@ -12,9 +12,12 @@ import java.io.DataOutputStream
 import java.io.File
 
 internal object Undo {
-  private const val format = -2
+  private const val format = -3
   enum class Kind { Copy, Move, Rename }
-  data class Change(val before: String, val after: String, val parent: String, val signature: String, val backup: Trash.Backup?)
+  data class Change(
+    val before: String, val after: String, val parent: String, val signature: String, val backup: Trash.Backup?,
+    val links: Set<String> = emptySet(),
+  )
   data class Action(val kind: Kind, val time: Long, val changes: List<Change>)
 
   class Recorder(private val kind: Kind) {
@@ -30,7 +33,11 @@ internal object Undo {
 
     fun save(context: Context): Action? {
       if (changes.isEmpty()) return null
-      val action = Action(kind, System.currentTimeMillis(), changes.toList())
+      val action = Action(kind, System.currentTimeMillis(), changes.map { change ->
+        if (kind == Kind.Move && change.backup != null && File(change.after).isDirectory) {
+          change.copy(links = SettingsStore.get(context).links(change.before, change.after))
+        } else change
+      })
       return runCatching {
         synchronized(Undo) { write(context, listOf(action) + list(context).take(19)) }
         action
@@ -50,7 +57,7 @@ internal object Undo {
   fun list(context: Context): List<Action> = runCatching {
     DataInputStream(file(context).openRead().buffered()).use { input ->
       val header = input.readInt()
-      val size = if (header == format) input.readInt() else header
+      val size = if (header == format || header == -2) input.readInt() else header
       require(size in 0..20)
       List(size) {
         val kind = Kind.valueOf(input.readUTF())
@@ -58,8 +65,13 @@ internal object Undo {
         val count = input.readInt()
         require(count in 1..input.available() / 8)
         Action(kind, time, List(count) {
-          Change(input.readUTF(), input.readUTF(), input.readUTF(), input.readUTF(),
-            if (header == format && input.readBoolean()) Trash.Backup(input.readUTF(), input.readUTF()) else null)
+          val change = Change(input.readUTF(), input.readUTF(), input.readUTF(), input.readUTF(),
+            if (header < 0 && input.readBoolean()) Trash.Backup(input.readUTF(), input.readUTF()) else null)
+          if (header == format && change.backup != null) {
+            val total = input.readInt()
+            require(total in 0..input.available() / 2)
+            change.copy(links = buildSet { repeat(total) { add(input.readUTF()) } })
+          } else change
         })
       }.also { check(input.read() == -1) }
     }
@@ -85,6 +97,8 @@ internal object Undo {
           change.backup?.let {
             output.writeUTF(it.id)
             output.writeUTF(it.signature)
+            output.writeInt(change.links.size)
+            for (link in change.links) output.writeUTF(link)
           }
         }
       }
@@ -139,7 +153,7 @@ internal object Undo {
       FileClipboard.prune(paths)
     } else {
       Tags.get(context).moved(done.filter { it.backup == null }.associate { it.after to it.before })
-      SettingsStore.get(context).renamed(done.associate { it.after to it.before })
+      SettingsStore.get(context).renamed(done.associate { it.after to it.before }, done)
       for (change in done) {
         FileClipboard.renamed(change.after, change.before)
         paths += change.before

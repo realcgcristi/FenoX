@@ -32,8 +32,8 @@ import org.json.JSONObject
 
 internal val LocalTabs = staticCompositionLocalOf<Tabs?> { null }
 
-internal fun Browser.remap(move: (String) -> String) =
-  copy(path = path?.let(move), reveal = reveal?.let(move))
+internal fun Browser.remap(move: SettingsStore.Relocation) =
+  copy(path = path?.let { move(it, tab) }, reveal = reveal?.let { move(it, tab) })
 
 internal class Tabs(private val settings: SettingsStore, private val change: (List<Browser>) -> Unit) {
   val root = Environment.getExternalStorageDirectory().path
@@ -95,7 +95,7 @@ internal class Tabs(private val settings: SettingsStore, private val change: (Li
     if (hidden.isNotEmpty()) save()
   }
 
-  fun remap(move: (String) -> String) {
+  fun remap(move: SettingsStore.Relocation) {
     for (i in entries.indices) entries[i] = entries[i].remap(move)
     stacks.replaceAll { _, stack -> stack.map { it.remap(move) } }
     val anchors = positions.mapKeys { it.key.remap(move) }
