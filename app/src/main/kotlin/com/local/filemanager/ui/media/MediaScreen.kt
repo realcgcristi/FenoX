@@ -678,12 +678,20 @@ private fun MediaCell(
       if (metro && (bucket != null || item.durationMs > 0)) {
         val title = if (bucket != null) stringResource(R.string.media_bucket_title, bucket.name, bucket.count)
           else formatDuration(item.durationMs)
+        val dense = bucket != null && sizePx <= 240
+        val edge = if (dense) 4.dp else 7.dp
         Text(
-          title, Modifier.align(Alignment.BottomStart).fillMaxWidth()
+          if (dense) bucket.name else title,
+          Modifier.align(Alignment.BottomStart).fillMaxWidth()
             .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = .85f))))
-            .padding(start = 7.dp, end = 7.dp, top = 18.dp, bottom = 5.dp),
-          style = if (bucket == null) MaterialTheme.typography.bodySmall else MaterialTheme.typography.labelMedium,
-          color = Color.White, maxLines = if (bucket == null) 1 else 2, overflow = TextOverflow.MiddleEllipsis,
+            .padding(start = edge, end = edge, top = 18.dp, bottom = 5.dp)
+            .clearAndSetSemantics { text = AnnotatedString(title) },
+          style = when {
+            dense -> MaterialTheme.typography.labelSmall
+            bucket == null -> MaterialTheme.typography.bodySmall
+            else -> MaterialTheme.typography.labelMedium
+          },
+          color = Color.White, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
         )
       } else if (bucket != null) {
         MediaBadgeGlyph(
