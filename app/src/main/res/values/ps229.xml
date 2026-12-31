@@ -1,0 +1,6 @@
+<resources>
+    <string name="ps2_browser">Browser</string>
+    <string name="ps2_configuration">System Configuration</string>
+    <string name="ps2_enter">Enter</string>
+    <string name="ps2_version">Version</string>
+</resources>

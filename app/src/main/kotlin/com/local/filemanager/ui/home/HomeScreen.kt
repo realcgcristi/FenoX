@@ -282,6 +282,8 @@ internal fun HomeContent(
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Ios6 -> Ios6(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      Style.Ps2 -> Ps2(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Palm -> Palm(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       else -> Desktop(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,

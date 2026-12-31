@@ -291,7 +291,7 @@ internal fun Walkman(
 private class Shortcut(val title: String, val art: String, val open: () -> Unit)
 
 @Composable
-private fun recordings(): List<FileEntry> {
+internal fun recordings(): List<FileEntry> {
   val context = LocalContext.current.applicationContext
   val tracks by produceState<List<FileEntry>>(emptyList()) {
     value = withContext(Dispatchers.IO) {
