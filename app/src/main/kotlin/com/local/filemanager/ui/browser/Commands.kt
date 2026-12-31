@@ -14,11 +14,12 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.*
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.analysis.LocalSmart
@@ -77,25 +78,28 @@ internal fun Commands(
   tabs: Tabs?, settings: SettingsStore, open: (String) -> Unit,
   dismiss: () -> Unit, actions: Commands.() -> Unit,
 ) {
-  val context = LocalContext.current
+  val resources = LocalResources.current
+  val bookmarks by settings.bookmarks.collectAsStateWithLifecycle()
+  val hidden by settings.hidden.collectAsStateWithLifecycle()
+  val folders by settings.folders.collectAsStateWithLifecycle()
   val smart = LocalSmart.current
   val focus = remember { FocusRequester() }
   var query by remember { mutableStateOf("") }
-  val commands = Commands { context.getString(it) }.apply {
+  val commands = Commands(resources::getString).apply {
     actions()
     if (tabs != null) {
       for (tab in tabs.entries) {
         if (tabs.isPrivate(tab.tab)) continue
         val path = tab.path ?: tabs.root
-        val name = tab.path?.let { File(it).name } ?: context.getString(R.string.internal_storage)
+        val name = tab.path?.let { File(it).name } ?: resources.getString(R.string.internal_storage)
         place(name, path, Icons.Rounded.Tab) { tabs.switch(tab) }
       }
     }
-    settings.bookmarks.value.filter { settings.hidden.value || "/." !in it }.forEach { path ->
+    bookmarks.filter { hidden || "/." !in it }.forEach { path ->
       place(File(path).name, path, Icons.Rounded.Bookmark) { open(path) }
     }
-    settings.folders.value.forEach { folder ->
-      place(folder.title, context.getString(R.string.smart_folders), Icons.Rounded.FolderSpecial) { smart(folder.id) }
+    folders.forEach { folder ->
+      place(folder.title, resources.getString(R.string.smart_folders), Icons.Rounded.FolderSpecial) { smart(folder.id) }
     }
   }
   val terms = query.trim().split(' ').filter(String::isNotEmpty)
