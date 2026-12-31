@@ -4,4 +4,9 @@
     <string name="file_drop">Drop to copy into %1$s</string>
     <string name="file_drag">Hold the selection count and drag it to another app, or choose Share.</string>
     <string name="keyboard_extend">Extend selection</string>
+    <string name="new_consoles">livearea, 3ds home and wii menu are in interface style. yes, we did all three lol</string>
+    <string name="new_commands">hold a file and try quick actions. on a keyboard, hit ctrl+k</string>
+    <string name="new_progress">pick up your tabs, drafts and playback where you left off</string>
+    <string name="new_workspace_drives">browse drives together, keep a copy offline and see which folders grew</string>
+    <string name="new_portable">moving phones? bring your setup with you</string>
 </resources>

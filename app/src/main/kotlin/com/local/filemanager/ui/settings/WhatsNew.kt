@@ -112,14 +112,20 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Note(Icons.Rounded.DesktopWindows, R.string.new_aqua)
-        for (release in listOf("2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.SportsEsports, R.string.new_consoles)
+        Note(Icons.Rounded.TouchApp, R.string.new_commands)
+        Note(Icons.AutoMirrored.Rounded.Undo, R.string.new_progress)
+        Note(Icons.Rounded.FolderCopy, R.string.new_workspace_drives)
+        Note(Icons.Rounded.Widgets, R.string.new_portable)
+        for (release in listOf("2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
           }
-          if (show && release == "2.6") {
+          if (show && release == "2.6.1") {
+            Note(Icons.Rounded.DesktopWindows, R.string.new_aqua)
+          } else if (show && release == "2.6") {
             Note(Icons.Rounded.DesktopWindows, "Aqua · Cover Flow")
             Note(Icons.Rounded.FolderCopy, R.string.skip_identical_hint)
             Note(Icons.AutoMirrored.Rounded.Undo, R.string.undo_replaced)
