@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="offline_schedule">Refresh the read-only copy on unmetered networks. Changes never go back to the source.</string>
+    <string name="offline_login">Scheduling saves an encrypted login on this device. Choose Manual to forget it.</string>
+    <string name="offline_review">Files missing at the source. Review before refreshing manually to remove them from this copy.</string>
+</resources>

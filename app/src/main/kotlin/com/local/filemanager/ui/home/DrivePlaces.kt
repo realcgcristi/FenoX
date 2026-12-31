@@ -49,6 +49,7 @@ internal fun RememberLocation(location: Location, title: String, pin: Boolean = 
   val current = entries?.firstOrNull { it.matches(location) }
   var name by remember(current) { mutableStateOf(current?.name ?: title.take(96)) }
   var budget by remember(current) { mutableStateOf((current?.limit ?: 256).toString()) }
+  var hours by remember(current) { mutableIntStateOf(current?.hours ?: 0) }
   val limit = budget.toIntOrNull() ?: 0
   val duplicate = entries?.any { it != current && it.name.equals(name.trim(), true) } == true
   var busy by remember { mutableStateOf(false) }
@@ -67,8 +68,11 @@ internal fun RememberLocation(location: Location, title: String, pin: Boolean = 
       try {
         withContext(Dispatchers.IO) {
           val place = current?.copy(name = label) ?: ConnectedPlace.from(label, location)
-          if (pin) ConnectedPlaces.refresh(context, place.copy(limit = limit), location) { file, bytes ->
-            progress = file + " · " + formatSize(bytes)
+          if (pin) {
+            val login = if (hours > 0 && location is Location.Server) location.client.offline(place) else ""
+            ConnectedPlaces.refresh(context, place.copy(limit = limit, hours = hours, login = login), location) { file, bytes ->
+              progress = file + " · " + formatSize(bytes)
+            }
           } else ConnectedPlaces.save(context, place)
         }
         Toast.makeText(context, if (pin) R.string.connected_saved else R.string.bookmark_added, Toast.LENGTH_SHORT).show()
@@ -95,10 +99,25 @@ internal fun RememberLocation(location: Location, title: String, pin: Boolean = 
           Text(location.client.address, style = MaterialTheme.typography.bodyMedium)
           Text(stringResource(R.string.connected_folder) + " · /" + location.path.joinToString("/"),
             style = MaterialTheme.typography.bodySmall)
-          Text(stringResource(R.string.connected_bookmark), style = MaterialTheme.typography.bodySmall)
+          if (!pin || hours == 0) Text(stringResource(R.string.connected_bookmark), style = MaterialTheme.typography.bodySmall)
         }
         if (pin) {
-          Text(stringResource(R.string.connected_offline_hint), style = MaterialTheme.typography.bodyMedium)
+          if (hours == 0) Text(stringResource(R.string.connected_offline_hint), style = MaterialTheme.typography.bodyMedium)
+          else {
+            Text(stringResource(R.string.offline_schedule), style = MaterialTheme.typography.bodyMedium)
+            if (location is Location.Server) Text(stringResource(R.string.offline_login), style = MaterialTheme.typography.bodySmall)
+          }
+          Text(stringResource(R.string.sync_schedule), style = MaterialTheme.typography.titleSmall)
+          for ((interval, label) in listOf(0 to R.string.sync_manual, 1 to R.string.sync_hourly, 24 to R.string.sync_daily)) {
+            PearlButton({ hours = interval }, Modifier.fillMaxWidth(), enabled = !busy) {
+              Icon(if (interval == hours) Icons.Rounded.RadioButtonChecked else Icons.Rounded.RadioButtonUnchecked, null)
+              Text(stringResource(label), Modifier.weight(1f).padding(start = 8.dp))
+            }
+          }
+          if (current != null && current.review.isNotEmpty()) {
+            Text(stringResource(R.string.offline_review), color = MaterialTheme.colorScheme.error)
+            Text(current.review.joinToString("\n"), style = MaterialTheme.typography.bodySmall)
+          }
           EntryField(budget, { if (it.length <= 7 && it.all(Char::isDigit)) budget = it },
             Modifier.fillMaxWidth(), enabled = !busy, singleLine = true, isError = limit !in 1..1_048_576,
             label = { Text(stringResource(R.string.connected_limit)) },
@@ -138,6 +157,19 @@ private fun PlaceLine(item: ConnectedPlace, select: () -> Unit, changed: () -> U
           maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
       }
     }
+    if (item.hours > 0) ToolButton({
+      scope.launch {
+        val ok = withContext(Dispatchers.IO) {
+          runCatching {
+            synchronized(ConnectedPlaces) {
+              val saved = ConnectedPlaces.all(context).first { it.id == item.id && it.pinned }
+              ConnectedPlaces.save(context, saved.copy(hours = 0, login = "", failed = false, review = emptyList()))
+            }
+          }.isSuccess
+        }
+        if (ok) changed() else Toast.makeText(context, R.string.remote_failed, Toast.LENGTH_SHORT).show()
+      }
+    }) { Icon(Icons.Rounded.PauseCircle, stringResource(R.string.sync_manual) + " · " + item.name) }
     ToolButton({ confirm = true }) { Icon(Icons.Rounded.DeleteOutline, stringResource(action) + " · " + item.name) }
   }
   if (confirm) WindowPrompt(
@@ -157,7 +189,8 @@ private fun PlaceLine(item: ConnectedPlace, select: () -> Unit, changed: () -> U
         scope.launch {
           val removed = withContext(Dispatchers.IO) {
             runCatching {
-              if (item.pinned) ConnectedPlaces.save(context, item.copy(snapshot = "", bytes = 0, updated = 0))
+              if (item.pinned) ConnectedPlaces.save(context, item.copy(snapshot = "", bytes = 0, updated = 0,
+                hours = 0, login = "", failed = false, review = emptyList()))
               else ConnectedPlaces.save(context, item, remove = true)
             }.isSuccess
           }
@@ -197,6 +230,12 @@ private fun OfflineButton(place: ConnectedPlace, open: () -> Unit) {
     Icon(Icons.Rounded.OfflinePin, null)
     Column(Modifier.padding(start = 8.dp)) {
       Text(stringResource(R.string.connected_saved) + " · " + formatSize(place.bytes))
+      if (place.hours > 0) Text(stringResource(if (place.hours == 1) R.string.sync_hourly else R.string.sync_daily))
+      if (place.failed) Text(stringResource(R.string.connected_offline_error), color = MaterialTheme.colorScheme.error)
+      if (place.review.isNotEmpty()) {
+        Text(stringResource(R.string.offline_review))
+        Text(place.review.joinToString("\n"), style = MaterialTheme.typography.bodySmall)
+      }
       Text(formatDate(place.updated) + if (stale) " · " + stringResource(R.string.connected_stale) else "",
         style = MaterialTheme.typography.bodySmall)
     }

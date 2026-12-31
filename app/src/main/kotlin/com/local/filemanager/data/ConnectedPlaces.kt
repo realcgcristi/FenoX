@@ -22,6 +22,10 @@ internal data class ConnectedPlace(
   val bytes: Long = 0,
   val updated: Long = 0,
   val limit: Int = 256,
+  val hours: Int = 0,
+  val login: String = "",
+  val review: List<String> = emptyList(),
+  val failed: Boolean = false,
 ) {
   val server get() = address.isNotBlank()
   val pinned get() = snapshot.isNotEmpty()
@@ -36,7 +40,8 @@ internal data class ConnectedPlace(
 
   fun json() = JSONObject().put("id", id).put("name", name).put("address", address)
     .put("path", JSONArray(path)).put("snapshot", snapshot).put("bytes", bytes)
-    .put("updated", updated).put("limit", limit)
+    .put("updated", updated).put("limit", limit).put("hours", hours).put("login", login)
+    .put("review", JSONArray(review)).put("failed", failed)
 
   init {
     UUID.fromString(id)
@@ -89,7 +94,9 @@ internal object ConnectedPlaces {
         val paths = row.getJSONArray("path")
         ConnectedPlace(row.getString("id"), row.getString("name"), row.getString("address"),
           List(paths.length()) { paths.getString(it) }, row.optString("snapshot"), row.optLong("bytes"),
-          row.optLong("updated"), row.optInt("limit", 256))
+          row.optLong("updated"), row.optInt("limit", 256), row.optInt("hours"), row.optString("login"),
+          row.optJSONArray("review")?.let { values -> List(values.length()) { values.getString(it) } }.orEmpty(),
+          row.optBoolean("failed"))
       }.getOrNull()
     }
   }.getOrDefault(emptyList())
@@ -99,7 +106,8 @@ internal object ConnectedPlaces {
     val saved = all(context)
     val existing = saved.firstOrNull { it.id == value.id }
     val others = saved.filter { it.id != value.id }
-    check(!remove || existing == value)
+    check(if (remove) existing == value else value.hours in listOf(0, 1, 24))
+    check(value.hours == 0 || value.pinned && (!value.server || value.login.isNotBlank()))
     check(!value.pinned || folder(context, value.snapshot).isDirectory)
     if (!remove) require(others.none { it.name.equals(value.name, true) })
     val next = if (remove) others else listOf(value) + others
@@ -112,6 +120,16 @@ internal object ConnectedPlaces {
       file.failWrite(out)
       throw error
     }
+    if ((existing?.hours ?: 0) != value.hours || remove && value.hours > 0) {
+      try {
+        Offline.schedule(context, if (remove) value.copy(hours = 0) else value)
+      } catch (failure: Exception) {
+        val restore = file.startWrite()
+        restore.write(JSONArray(saved.map { it.json() }).toString().toByteArray())
+        file.finishWrite(restore)
+        throw failure
+      }
+    }
     if (existing != null && existing.pinned && (remove || existing.snapshot != value.snapshot)) {
       runCatching { folder(context, existing.snapshot).deleteRecursively() }
     }
@@ -119,7 +137,7 @@ internal object ConnectedPlaces {
 
   suspend fun refresh(
     context: Context, place: ConnectedPlace, source: Location,
-    progress: (String, Long) -> Unit,
+    background: Boolean = false, progress: (String, Long) -> Unit,
   ) {
     check(place.matches(source) && place.limit in 1..1_048_576)
     val job = currentCoroutineContext()
@@ -187,12 +205,28 @@ internal object ConnectedPlaces {
       }
       copy(source, stage, 0)
       job.ensureActive()
+      val changes = if (background && place.pinned) {
+        val old = folder(context, place.snapshot)
+        check(old.isDirectory)
+        old.walkTopDown().onFail { _, error -> throw error }.drop(1).mapNotNull { item ->
+          job.ensureActive()
+          val path = item.relativeTo(old).path
+          val fresh = File(stage, path)
+          path.takeIf { !fresh.exists() || fresh.isDirectory != item.isDirectory }
+        }.take(12).toList()
+      } else emptyList()
+      job.ensureActive()
       synchronized(this) {
         val previous = all(context).firstOrNull { it.id == place.id }
         check(previous?.snapshot.orEmpty() == place.snapshot)
-        save(context, place.copy(snapshot = session, bytes = bytes, updated = System.currentTimeMillis()))
+        if (background) check(previous == place)
+        if (changes.isNotEmpty()) save(context, place.copy(review = changes, failed = false))
+        else {
+          save(context, place.copy(snapshot = session, bytes = bytes, updated = System.currentTimeMillis(),
+            review = emptyList(), failed = false))
+          complete = true
+        }
       }
-      complete = true
     } finally {
       if (!complete) stage.deleteRecursively()
     }

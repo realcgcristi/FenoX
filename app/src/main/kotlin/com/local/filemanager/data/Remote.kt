@@ -57,7 +57,7 @@ internal interface RemoteFiles {
   fun edit(path: List<String>, item: RemoteEntry, target: List<String>?)
 }
 
-class Remote(val address: String, val username: String, private val password: String, trusted: HostKey? = null) {
+class Remote(val address: String, val username: String, private val password: String, private val trusted: HostKey? = null) {
   private val endpoint = requireNotNull(runCatching { URI(address.replace(" ", "%20")) }.getOrNull())
   private val protocol = endpoint.scheme?.lowercase()
   private val root = endpoint.path.orEmpty().trim('/').split('/').filter { it.isNotEmpty() }
@@ -91,6 +91,11 @@ class Remote(val address: String, val username: String, private val password: St
       if (response.code != 207) throw RemoteError(response.code)
       return parse(request.url, response.body.byteStream())
     }
+  }
+
+  internal fun offline(place: ConnectedPlace): String {
+    require(place.address == address && streams)
+    return Offline.seal(place, username, password, trusted)
   }
 
   internal val streams get() = files != null || protocol == "https"

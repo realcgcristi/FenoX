@@ -1,0 +1,113 @@
+package com.local.filemanager.data
+
+import android.content.Context
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.util.Base64
+import androidx.work.Constraints
+import androidx.work.CoroutineWorker
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
+import androidx.work.workDataOf
+import com.jcraft.jsch.HostKey
+import java.security.KeyStore
+import java.util.concurrent.TimeUnit
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+
+internal object Offline {
+  private const val alias = "fenox.offline"
+  private const val store = "AndroidKeyStore"
+
+  @Synchronized
+  private fun key(): SecretKey {
+    val keys = KeyStore.getInstance(store).apply { load(null) }
+    (keys.getKey(alias, null) as? SecretKey)?.let { return it }
+    val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, store)
+    generator.init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+      .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+      .setKeySize(256).build())
+    return generator.generateKey()
+  }
+
+  private fun binding(place: ConnectedPlace) = JSONArray().put(place.id).put(place.address)
+    .put(JSONArray(place.path)).toString().toByteArray()
+
+  fun seal(place: ConnectedPlace, username: String, password: String, trusted: HostKey?): String {
+    val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+    cipher.init(Cipher.ENCRYPT_MODE, key())
+    cipher.updateAAD(binding(place))
+    val bytes = JSONArray().put(username).put(password).put(trusted?.host.orEmpty()).put(trusted?.key.orEmpty())
+      .toString().toByteArray()
+    return try {
+      check(cipher.iv.size == 12)
+      Base64.encodeToString(cipher.iv + cipher.doFinal(bytes), Base64.NO_WRAP)
+    } finally {
+      bytes.fill(0)
+    }
+  }
+
+  fun source(place: ConnectedPlace): Location {
+    if (!place.server) return place.device()
+    val sealed = Base64.decode(place.login, Base64.NO_WRAP)
+    val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+    cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, sealed, 0, 12))
+    cipher.updateAAD(binding(place))
+    val bytes = cipher.doFinal(sealed, 12, sealed.size - 12)
+    return try {
+      val fields = JSONArray(bytes.toString(Charsets.UTF_8))
+      val host = fields.getString(2).takeIf { it.isNotEmpty() }?.let {
+        HostKey(it, Base64.decode(fields.getString(3), Base64.DEFAULT))
+      }
+      val client = Remote(place.address, fields.getString(0), fields.getString(1), host)
+      Location.Server(client, place.path, false)
+    } finally {
+      bytes.fill(0)
+    }
+  }
+
+  fun schedule(context: Context, place: ConnectedPlace) {
+    val manager = WorkManager.getInstance(context)
+    val name = "offline-" + place.id
+    if (place.hours == 0) {
+      manager.cancelUniqueWork(name)
+      return
+    }
+    val request = PeriodicWorkRequestBuilder<OfflineWorker>(place.hours.toLong(), TimeUnit.HOURS)
+      .setInitialDelay(place.hours.toLong(), TimeUnit.HOURS)
+      .setInputData(workDataOf("id" to place.id))
+      .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.UNMETERED)
+        .setRequiresBatteryNotLow(true).setRequiresStorageNotLow(true).build())
+      .build()
+    manager.enqueueUniquePeriodicWork(name, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE, request)
+  }
+}
+
+class OfflineWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+  override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+    val context = applicationContext
+    val id = inputData.getString("id")
+    val place = ConnectedPlaces.all(context).firstOrNull { it.id == id && it.hours > 0 && it.pinned }
+      ?: return@withContext Result.success()
+    try {
+      ConnectedPlaces.refresh(context, place, Offline.source(place), background = true) { _, _ -> }
+      Result.success()
+    } catch (cancelled: CancellationException) {
+      throw cancelled
+    } catch (_: Exception) {
+      synchronized(ConnectedPlaces) {
+        if (ConnectedPlaces.all(context).any { it == place }) ConnectedPlaces.save(context, place.copy(failed = true))
+      }
+      if (runAttemptCount < 2) Result.retry() else Result.success()
+    }
+  }
+}
