@@ -62,6 +62,8 @@ private val rows = mapOf(
   '7' to intArrayOf(31, 1, 2, 4, 8, 8, 8),
   '8' to intArrayOf(14, 17, 17, 14, 17, 17, 14),
   '9' to intArrayOf(14, 17, 17, 15, 1, 1, 14),
+  ':' to intArrayOf(0, 4, 4, 0, 4, 4, 0),
+  '-' to intArrayOf(0, 0, 0, 31, 0, 0, 0),
   '%' to intArrayOf(17, 2, 4, 8, 17),
 )
 

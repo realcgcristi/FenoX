@@ -24,16 +24,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.ThumbnailLoader
+import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.Symbol
@@ -111,14 +119,50 @@ fun AudioCoverArt(
 }
 
 @Composable
-private fun Record() {
+internal fun Album(uri: String?, side: Dp, radius: Dp) {
+  when (val style = playerStyle()) {
+    Style.Dots -> Box(Modifier.size(side), contentAlignment = Alignment.Center) {
+      Record(true) {
+        AudioCoverArt(uri, Modifier.fillMaxSize().clip(CircleShape), cornerRadius = 0.dp)
+        Box(Modifier.fillMaxSize(.09f).background(Signal, CircleShape))
+      }
+    }
+    Style.Metro -> AudioCoverArt(uri, Modifier.size(side), cornerRadius = 0.dp)
+    Style.Xmb, Style.Aero -> {
+      val aero = style == Style.Aero
+      val cover = side * if (aero) .85f else .8f
+      val edge = RoundedCornerShape(3.dp)
+      val frame = if (aero) Modifier.shadow(10.dp, edge)
+        .background(Brush.linearGradient(listOf(Color.White, Color(0xFF91ACBF), Color.White)), edge).padding(2.dp)
+      else Modifier
+      Box(Modifier.size(cover, side).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithCache {
+          val mask = Brush.verticalGradient(0f to Color.White, .02f to Color.White.copy(.31f), 1f to Color.Transparent,
+            startY = size.width, endY = size.height)
+          onDrawWithContent {
+            drawContent()
+            scale(1f, -1f, Offset(0f, size.width + 2.dp.toPx())) { this@onDrawWithContent.drawContent() }
+            drawRect(mask, blendMode = BlendMode.DstIn)
+          }
+        }) {
+        AudioCoverArt(uri, Modifier.size(cover).then(frame), cornerRadius = 2.dp)
+      }
+    }
+    else -> AudioCoverArt(uri, Modifier.size(side), cornerRadius = radius)
+  }
+}
+
+@Composable
+private fun Record(full: Boolean = false, label: @Composable () -> Unit = {
+  Icon(Icons.Rounded.MusicNote, null, Modifier.fillMaxSize(0.54f))
+}) {
   val sheen = remember {
     val ink = Color(0xFF151517)
     val shine = Color(0xFF57575B)
     Brush.sweepGradient(listOf(ink, shine, ink, ink, ink, shine, ink, ink, ink))
   }
   Box(
-    Modifier.fillMaxSize(0.76f).shadow(8.dp, CircleShape).background(sheen).drawBehind {
+    Modifier.fillMaxSize(if (full) .96f else .76f).shadow(8.dp, CircleShape).background(sheen).drawBehind {
       val radius = size.minDimension / 2f
       for (groove in 0..15) {
         drawCircle(Color.White.copy(alpha = 0.075f), radius * (0.49f + groove * 0.032f), style = Stroke(1f))
@@ -127,10 +171,10 @@ private fun Record() {
     contentAlignment = Alignment.Center,
   ) {
     Box(
-      Modifier.fillMaxSize(0.41f).background(MaterialTheme.colorScheme.surfaceContainer, CircleShape).crystal(),
+      Modifier.fillMaxSize(if (full) .55f else .41f).background(MaterialTheme.colorScheme.surfaceContainer, CircleShape).crystal(),
       contentAlignment = Alignment.Center,
     ) {
-      Icon(Icons.Rounded.MusicNote, null, Modifier.fillMaxSize(0.54f))
+      label()
     }
   }
 }

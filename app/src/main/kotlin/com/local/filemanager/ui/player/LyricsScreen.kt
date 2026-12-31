@@ -43,7 +43,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -60,6 +59,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -227,12 +227,12 @@ internal fun LyricsScreen(
         var scrub by remember(id) { mutableStateOf<Float?>(null) }
         val duration = state.durationMs.coerceAtLeast(1L)
         val fraction = scrub ?: (state.positionMs.toFloat() / duration).coerceIn(0f, 1f)
-        Slider(
+        Timeline(
           value = fraction, onValueChange = { scrub = it }, enabled = state.seekable && state.durationMs > 0,
           onValueChangeFinished = { scrub?.let { seek((it * duration).toLong()) }; scrub = null },
           modifier = Modifier.weight(1f).label(R.string.player_seek),
         )
-        Text(formatDuration((fraction * duration).toLong()), style = MaterialTheme.typography.labelMedium)
+        Timecode(formatDuration((fraction * duration).toLong()), MaterialTheme.colorScheme.onSurface)
       }
     }
   }
@@ -279,7 +279,7 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
         val colors = MaterialTheme.colorScheme
         val ink by animateColorAsState(if (current || !lyrics.timed) colors.onSurface else colors.onSurfaceVariant)
         val shape = RoundedCornerShape(20.dp)
-        val fill by animateColorAsState(if (current && !LocalGlass.current) colors.surfaceContainer else colors.surface.copy(alpha = 0f))
+        val fill by animateColorAsState(if (current && !LocalGlass.current) colors.primary.copy(.13f) else Color.Transparent)
         val word by remember(line, offset, current) {
           derivedStateOf { if (!current) -1 else line.words.indexOfLast { it.time <= position - offset } }
         }

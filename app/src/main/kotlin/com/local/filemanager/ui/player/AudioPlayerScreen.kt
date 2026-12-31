@@ -1,7 +1,6 @@
 package com.local.filemanager.ui.player
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -10,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -39,7 +39,6 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -56,7 +55,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalConfiguration
@@ -72,6 +70,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.Player
 import com.local.filemanager.R
+import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.DotTitle
+import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.data.formatDuration
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
@@ -80,7 +81,6 @@ import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
-import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
@@ -118,7 +118,8 @@ internal fun AudioPlayerContent(
   modifier: Modifier = Modifier,
 ) {
   val glass = LocalGlass.current
-  val xmb = LocalXmb.current
+  val style = playerStyle()
+  val xmb = style == Style.Xmb
   var lyrics by rememberSaveable { mutableStateOf(false) }
   if (lyrics && state.hasTrack) {
     LyricsScreen(state, onTogglePlay, onPrevious, onNext, onSeek, { lyrics = false }, modifier)
@@ -137,16 +138,33 @@ internal fun AudioPlayerContent(
         }
       }
       if (LocalAero.current) AeroHeading(stringResource(R.string.player_now_playing), onBack, "MusicNote", commands)
-      else CenterAlignedTopAppBar(
+      else if (style != null) {
+        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 6.dp),
+          verticalAlignment = Alignment.CenterVertically) {
+          IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) { BackArrowGlyph() }
+          val title = stringResource(R.string.player_now_playing)
+          if (xmb) Symbol(R.drawable.xmb_music, Modifier.size(36.dp))
+          if (style == Style.Dots) Box(Modifier.size(8.dp).background(Signal, CircleShape))
+          Box(Modifier.weight(1f).padding(horizontal = 8.dp)) {
+            when (style) {
+              Style.Dots -> DotTitle(title)
+              Style.Metro -> Text(title.uppercase(LocalConfiguration.current.locales[0]),
+                style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+              else -> Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+          }
+          commands()
+        }
+      } else CenterAlignedTopAppBar(
         modifier = if (glass) Modifier.padding(horizontal = 10.dp) else Modifier,
-        colors = if (glass || xmb) TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+        colors = if (glass) TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
           else TopAppBarDefaults.topAppBarColors(),
         title = {
           Text(stringResource(R.string.player_now_playing), maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
         navigationIcon = {
           IconButton(onClick = onBack, modifier = Modifier.crystal().label(R.string.player_back)) {
-            if (xmb) Symbol(R.drawable.xmb_glyph_circle, Modifier.size(25.dp)) else BackArrowGlyph()
+            BackArrowGlyph()
           }
         },
         actions = commands,
@@ -171,7 +189,7 @@ internal fun AudioPlayerContent(
           Column(Modifier.weight(0.9f), horizontalAlignment = Alignment.CenterHorizontally) {
             BoxWithConstraints(Modifier.weight(1f).padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
               val side = minOf(maxWidth, maxHeight)
-              if (side > 0.dp) AudioCoverArt(state.artworkUri, Modifier.size(side), cornerRadius = 24.dp)
+              if (side > 0.dp) Album(state.artworkUri, side, 24.dp)
             }
             Track(state)
             Spacer(Modifier.height(8.dp))
@@ -183,13 +201,14 @@ internal fun AudioPlayerContent(
           Modifier.widthIn(max = 480.dp).fillMaxSize(),
           horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+          if (style == Style.Metro) Track(state)
           BoxWithConstraints(
             modifier = Modifier.weight(1f).padding(vertical = 12.dp),
             contentAlignment = Alignment.Center,
           ) {
             val side = minOf(maxWidth, maxHeight)
             if (side > 0.dp) {
-              AudioCoverArt(state.artworkUri, Modifier.size(side), cornerRadius = 32.dp)
+              Album(state.artworkUri, side, 32.dp)
             }
           }
           Box(Modifier.verticalScroll(rememberScrollState())) { controls() }
@@ -210,10 +229,9 @@ private fun Controls(
   onCycleRepeat: () -> Unit,
   wide: Boolean,
 ) {
-  val type = MaterialTheme.typography
   val colors = MaterialTheme.colorScheme
   val glass = LocalGlass.current
-  val xmb = LocalXmb.current
+  val style = playerStyle()
   val muted = colors.onSurfaceVariant
   var scrub by remember(state.currentIndex) { mutableStateOf<Float?>(null) }
   val duration = state.durationMs
@@ -227,29 +245,44 @@ private fun Controls(
     modifier = Modifier.fillMaxWidth().padding(vertical = if (wide) 4.dp else 16.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
-    if (!wide) {
+    if (!wide && style != Style.Metro) {
       Track(state)
       Spacer(Modifier.height(12.dp))
     }
-    Slider(
+    Timeline(
       value = scrub ?: if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f,
       onValueChange = { scrub = it },
       onValueChangeFinished = {
         scrub?.let { onSeek((it * duration).toLong()) }
         scrub = null
       },
-      colors = if (xmb) SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = Color.White,
-        inactiveTrackColor = Color.White.copy(.28f)) else SliderDefaults.colors(inactiveTrackColor = colors.outline),
+      colors = SliderDefaults.colors(inactiveTrackColor = colors.outline),
       enabled = state.hasTrack && state.seekable && duration > 0,
       modifier = Modifier.fillMaxWidth().label(R.string.player_seek),
     )
-    val time = type.labelMedium.copy(fontFeatureSettings = "tnum")
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-      Text(formatDuration(position), style = time, color = muted)
-      Text(if (duration > 0L) formatDuration(duration) else "--:--", style = time, color = muted)
+      Timecode(formatDuration(position), muted)
+      Timecode(if (duration > 0L) formatDuration(duration) else "--:--", muted)
     }
     Spacer(Modifier.height(if (wide) 6.dp else 16.dp))
-    Row(
+    if (style != null) {
+      Row(Modifier.fillMaxWidth().controls(style).padding(vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
+        Transport(style, R.string.player_previous, onPrevious, state.hasTrack && (state.hasPrevious || state.seekable && position > 3_000L)) {
+          SkipPreviousGlyph(Modifier.size(26.dp), it)
+        }
+        Transport(style, R.string.audio_rewind, { AudioPlayback.skip(false) }, state.seekable && position > 0L, compact = true) {
+          Icon(Icons.Rounded.Replay10, null, Modifier.size(23.dp), it)
+        }
+        Playback(state, onTogglePlay)
+        Transport(style, R.string.audio_forward, { AudioPlayback.skip(true) }, state.seekable && position < duration, compact = true) {
+          Icon(Icons.Rounded.Forward10, null, Modifier.size(23.dp), it)
+        }
+        Transport(style, R.string.player_next, onNext, state.hasTrack && state.hasNext) {
+          SkipNextGlyph(Modifier.size(26.dp), it)
+        }
+      }
+    } else Row(
       modifier = Modifier.fillMaxWidth().crystal().padding(vertical = if (glass) 5.dp else 0.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.SpaceEvenly,
@@ -273,15 +306,17 @@ private fun Controls(
       ) { SkipNextGlyph(Modifier.size(32.dp), LocalContentColor.current) }
     }
     Spacer(Modifier.height(if (wide) 8.dp else 22.dp))
-    val rail = if (xmb) Modifier.background(Brush.verticalGradient(listOf(Color(0x6047586F), Color(0x8C06101C))))
-      .border(1.dp, Color.White.copy(.25f)) else if (glass) Modifier.crystal() else {
+    val rail = if (style != null) Modifier else if (glass) Modifier.crystal() else {
       Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
     }
     Row(
       Modifier.widthIn(max = 400.dp).fillMaxWidth().then(rail).padding(horizontal = 6.dp, vertical = 4.dp),
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      FilledTonalIconToggleButton(
+      if (style != null) IconButton(onClick = onToggleShuffle, enabled = state.hasTrack,
+        modifier = Modifier.label(R.string.player_shuffle).semantics { selected = state.shuffle }) {
+        ShuffleGlyph(tint = if (state.shuffle) colors.primary else muted.copy(.72f))
+      } else FilledTonalIconToggleButton(
         checked = state.shuffle,
         onCheckedChange = { onToggleShuffle() },
         enabled = state.hasTrack,
@@ -294,7 +329,10 @@ private fun Controls(
       ) { ShuffleGlyph(tint = LocalContentColor.current) }
       Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Speed(state) }
       Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Timer(state) }
-      IconButton(
+      if (style != null) IconButton(onClick = onCycleRepeat, enabled = state.hasTrack, modifier = Modifier.label(repeat)) {
+        RepeatGlyph(tint = if (state.repeatMode == Player.REPEAT_MODE_OFF) muted.copy(.72f) else colors.primary,
+          one = state.repeatMode == Player.REPEAT_MODE_ONE)
+      } else IconButton(
         onClick = onCycleRepeat,
         enabled = state.hasTrack,
         modifier = Modifier.crystal(selected = state.repeatMode != Player.REPEAT_MODE_OFF).label(repeat),
@@ -324,7 +362,10 @@ private fun Track(state: AudioPlaybackState) {
   val type = MaterialTheme.typography
   val muted = MaterialTheme.colorScheme.onSurfaceVariant
   val unavailable = state.error && state.queue.getOrNull(state.currentIndex)?.mediaId?.startsWith("fenox-stream:") == true
-  Column(horizontalAlignment = Alignment.CenterHorizontally) {
+  val style = playerStyle()
+  val leading = style == Style.Metro || style == Style.Dots
+  val align = if (leading) TextAlign.Start else TextAlign.Center
+  Column(if (leading) Modifier.fillMaxWidth() else Modifier, horizontalAlignment = if (leading) Alignment.Start else Alignment.CenterHorizontally) {
     Text(
       text = when {
         unavailable -> stringResource(R.string.nas_error)
@@ -332,9 +373,14 @@ private fun Track(state: AudioPlaybackState) {
         !state.hasTrack -> stringResource(R.string.player_nothing_playing)
         else -> state.title ?: stringResource(R.string.player_unknown_title)
       },
-      style = if (unavailable) type.titleMedium else if (LocalXmb.current)
-        type.headlineSmall.copy(shadow = Shadow(Color.Black.copy(.8f), Offset(1f, 2f), 5f)) else type.headlineSmall,
-      textAlign = TextAlign.Center,
+      style = if (unavailable) type.titleMedium else when (style) {
+        Style.Xmb -> type.headlineSmall.copy(shadow = Shadow(Color.Black.copy(.8f), Offset(1f, 2f), 5f))
+        Style.Metro -> type.displaySmall
+        Style.Dots -> type.headlineLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif)
+        Style.Aero -> type.titleLarge
+        else -> type.headlineSmall
+      },
+      textAlign = align,
       maxLines = if (unavailable) 3 else 2,
       overflow = TextOverflow.Ellipsis,
     )
@@ -343,8 +389,8 @@ private fun Track(state: AudioPlaybackState) {
         text = listOfNotNull(state.artist ?: stringResource(R.string.player_unknown_artist), state.album)
           .joinToString(" · "),
         style = type.bodyMedium,
-        color = muted,
-        textAlign = TextAlign.Center,
+        color = if (style == Style.Metro) MaterialTheme.colorScheme.primary else muted,
+        textAlign = align,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
@@ -445,14 +491,14 @@ private fun Timer(state: AudioPlaybackState) {
 internal fun Playback(state: AudioPlaybackState, onClick: () -> Unit, compact: Boolean = false) {
   val size = if (compact) 48.dp else 68.dp
   val glyph = Modifier.size(if (compact) 24.dp else 36.dp)
-  if (LocalXmb.current) {
-    val glow = Brush.radialGradient(listOf(Color.White.copy(.34f), Color.Transparent))
-    IconButton(onClick, Modifier.size(size).background(glow)
-      .label(if (state.isPlaying) R.string.player_pause else R.string.player_play), enabled = state.hasTrack) {
+  val style = playerStyle()
+  if (style != null) {
+    Transport(style, if (state.isPlaying) R.string.player_pause else R.string.player_play,
+      onClick, state.hasTrack, main = true, compact = compact) { ink ->
       when {
-        state.isBuffering -> CircularProgressIndicator(modifier = glyph, color = Color.White, strokeWidth = 2.dp)
-        state.isPlaying -> PauseGlyph(glyph, LocalContentColor.current)
-        else -> PlayGlyph(glyph, LocalContentColor.current)
+        state.isBuffering -> CircularProgressIndicator(modifier = glyph, color = ink, strokeWidth = 2.dp)
+        state.isPlaying -> PauseGlyph(glyph, ink)
+        else -> PlayGlyph(glyph, ink)
       }
     }
     return
