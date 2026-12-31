@@ -5,9 +5,11 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -89,7 +91,7 @@ internal fun Ps2(
   val index = choices.indexOf(current)
   val boot = page == SystemPage.Start
   val info = page == SystemPage.Version
-  val flip = remember { Animatable(1f) }
+  val flip = remember { Animatable(if (motion) .05f else 1f) }
 
   fun select(link: HomeLink) {
     if (library) file = link.key else device = link.key
@@ -179,8 +181,13 @@ internal fun Ps2(
         when {
           pending -> row = (row + x + dy).mod(options.size)
           boot -> config = !config
-          library -> select(choices[(index + x + dy * columns).mod(choices.size)])
-          !info -> select(slots[(index + x + dy).mod(slots.size)])
+          !info -> {
+            val width = if (library) columns else if (!wide && !compact && slots.size == 3) 2 else slots.size
+            val rows = (choices.size + width - 1) / width
+            val next = if (dy == 0 || rows == 1) (index + x + dy).mod(choices.size)
+              else (index / width + dy).mod(rows) * width + (index % width)
+            select(choices[minOf(next, choices.lastIndex)])
+          }
         }
         focus.requestFocus()
       }
@@ -257,17 +264,20 @@ private fun StartScreen(
         val active = config == setting
         val label = stringResource(if (setting) R.string.ps2_configuration else R.string.ps2_browser)
         val hold = stringResource(if (setting) R.string.ps2_version else R.string.cat_internal_storage)
-        val scale = animateFloatAsState(if (active) 1f else .975f,
+        val source = remember { MutableInteractionSource() }
+        val pressed by source.collectIsPressedAsState()
+        val scale = animateFloatAsState(if (pressed) .93f else if (active) 1f else .975f,
           if (LocalMotion.current) tween(135) else snap(), label = "choice")
         Box(Modifier.fillMaxWidth().heightIn(min = if (compact) 48.dp else 52.dp)
           .semantics { selected = active }.onFocusChanged { if (it.isFocused) focus(setting) }
-          .combinedClickable(role = Role.Button, onClickLabel = stringResource(R.string.ps2_enter),
+          .combinedClickable(source, null, role = Role.Button, onClickLabel = stringResource(R.string.ps2_enter),
             onLongClickLabel = hold, onLongClick = if (setting) version else storage, onClick = { enter(setting) })
           .graphicsLayer {
             scaleX = scale.value
             scaleY = scale.value
           }, contentAlignment = Alignment.Center) {
-          Ps2Text(label, if (compact) 24 else 30, if (active) ps2Blue else Color(0xFF838389), glow = active)
+          Ps2Text(label, if (compact) 24 else 30, if (pressed) Color.White else if (active) ps2Blue else Color(0xFF838389),
+            glow = active || pressed)
         }
       }
     }
