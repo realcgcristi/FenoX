@@ -104,6 +104,7 @@ internal fun Find(
   initial: String,
   close: () -> Unit,
   active: List<Location> = emptyList(),
+  universal: Boolean = false,
   select: ((Location, String) -> Unit)? = null,
 ) {
   val context = LocalContext.current
@@ -113,6 +114,10 @@ internal fun Find(
   val paused by settings.paused.collectAsStateWithLifecycle()
   var revision by remember { mutableIntStateOf(0) }
   var query by remember { mutableStateOf(initial) }
+  var deep by remember { mutableStateOf(universal) }
+  var ocr by remember { mutableStateOf(universal) }
+  var remote by remember { mutableStateOf(false) }
+  val pack = if (deep && ocr) com.local.filemanager.ui.settings.currentOcr() else null
   val drives by produceState(emptyList<SearchDrive>(), revision, paused, active, hidden) {
     value = withContext(Dispatchers.IO) { DriveScanner.locations(context, active, hidden) }
   }
@@ -143,7 +148,11 @@ internal fun Find(
     result = DriveMatches()
     pending = scope.launch {
       try {
-        result = withContext(Dispatchers.IO) { DriveScanner.scan(context, available, term, hidden) { result = it } }
+        val language = if (deep && ocr) pack?.code?.takeUnless { it == "eng" }?.plus("+eng") ?: "eng+ron" else null
+        val content = if (deep) Universal(context.applicationContext, term, language, remote) else null
+        result = withContext(Dispatchers.IO) {
+          DriveScanner.scan(context, available, term, hidden, content) { result = it }
+        }
       } catch (cancelled: CancellationException) {
         stopped = true
         throw cancelled
@@ -164,7 +173,7 @@ internal fun Find(
     Column(Modifier.fillMaxSize().background(colors.surface).safeDrawingPadding().imePadding()) {
       Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         ToolButton(close) { Icon(Icons.Rounded.Close, stringResource(R.string.properties_close)) }
-        Text(stringResource(R.string.find_drives), Modifier.weight(1f), style = type.titleMedium,
+        Text(stringResource(if (deep) R.string.universal else R.string.find_drives), Modifier.weight(1f), style = type.titleMedium,
           maxLines = 1, overflow = TextOverflow.Ellipsis)
         IndexButton(!loading) { result = null; revision++ }
       }
@@ -195,10 +204,26 @@ internal fun Find(
           }, leadingIcon = if (drive.available) null else ({ Icon(Icons.Rounded.LinkOff, stringResource(R.string.find_disconnected, drive.label)) }))
         }
       }
+      Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        ScopeButton(deep, { deep = !deep; result = null }, enabled = !loading,
+          label = { Text(stringResource(R.string.search_contents)) })
+        if (deep) {
+          ScopeButton(ocr, { ocr = !ocr; result = null }, enabled = !loading,
+            label = { Text(stringResource(R.string.ocr_search)) })
+          if (ocr && !loading) com.local.filemanager.ui.settings.OcrButton(pack, Modifier.widthIn(max = 170.dp))
+          if (drives.any { it.key in selection && (it.root is Location.Device || it.root is Location.Server) }) {
+            ScopeButton(remote, { remote = !remote; result = null }, enabled = !loading,
+              label = { Text(stringResource(R.string.universal_remote)) })
+          }
+        }
+      }
       if (loading) LoadingBar(Modifier.fillMaxWidth())
       val current = result
       if (current == null) {
-        Text(stringResource(R.string.find_scope), Modifier.padding(16.dp), style = type.bodyMedium)
+        Text(stringResource(if (deep) R.string.universal_hint else R.string.find_scope),
+          Modifier.padding(16.dp), style = type.bodyMedium)
+        if (deep && remote) Text(stringResource(R.string.universal_limit), Modifier.padding(horizontal = 16.dp), style = type.bodySmall)
         if (FindIndex.token(context) == null) Text(stringResource(R.string.find_paused), Modifier.padding(horizontal = 16.dp))
       } else {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -235,6 +260,8 @@ internal fun Find(
                 Text(name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis, style = type.titleSmall)
                 Text(hit.drive + " · " + hit.path.substringBeforeLast('/', ""), style = type.bodySmall,
                   color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+                hit.excerpt?.let { Text(it, style = type.bodyMedium, color = colors.primary,
+                  maxLines = 3, overflow = TextOverflow.Ellipsis) }
                 if (owner == null) {
                   Text(stringResource(R.string.find_unavailable, hit.drive), style = type.bodySmall)
                   Text(stringResource(R.string.find_cached, scanned(hit.cached)), style = type.labelSmall)

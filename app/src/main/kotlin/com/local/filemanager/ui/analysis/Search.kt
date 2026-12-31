@@ -215,6 +215,7 @@ internal fun Choices(
   var saved by remember { mutableStateOf(false) }
   var editing by remember { mutableStateOf(false) }
   var across by remember { mutableStateOf(false) }
+  var universal by remember { mutableStateOf(false) }
   val scheme = MaterialTheme.colorScheme
   val colors = FilterChipDefaults.filterChipColors(
     selectedContainerColor = scheme.primary.panel(),
@@ -229,6 +230,10 @@ internal fun Choices(
       Icon(Icons.Rounded.Storage, stringResource(R.string.find_drives))
     }
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      FilterChip(
+        selected = false, modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+        onClick = { universal = true }, colors = colors, label = { Text(stringResource(R.string.universal)) },
+      )
       FilterChip(
         selected = query.rules.isNotEmpty(), modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.rules.isNotEmpty()),
         onClick = { editing = true }, colors = colors,
@@ -262,7 +267,7 @@ internal fun Choices(
     SearchChoice(Modified.entries, query.modified, { it.label }, R.string.search_any_time) { change(query.copy(modified = it)) }
     SearchChoice(Size.entries, query.size, { it.label }, R.string.storage_any_size) { change(query.copy(size = it)) }
   }
-  if (across) Find(query.text, { across = false })
+  if (across || universal) Find(query.text, { across = false; universal = false }, universal = universal)
   if (editing) Conditions(query.rules, skips, { editing = false }) {
     change(query.copy(rules = it))
     editing = false

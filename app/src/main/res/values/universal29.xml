@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="universal">Universal search</string>
+    <string name="universal_hint">Search names, tags, documents, archive entries and media details. Turn on Images and PDFs for offline text recognition.</string>
+    <string name="universal_remote">Read connected files</string>
+    <string name="universal_limit">Connected files are read temporarily, up to 16 MB each and 128 MB per search.</string>
+</resources>

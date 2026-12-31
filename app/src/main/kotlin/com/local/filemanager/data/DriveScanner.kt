@@ -18,7 +18,7 @@ internal data class SearchDrive(
 )
 internal data class DriveHit(
   val drive: String, val path: String, val location: Location?, val focus: String, val folder: Boolean,
-  val bytes: Long, val cached: Long = 0L,
+  val bytes: Long, val cached: Long = 0L, val excerpt: String? = null,
 )
 internal data class DriveMatches(
   val checked: Int = 0, val found: List<DriveHit> = emptyList(), val skipped: Map<String, Int> = emptyMap(),
@@ -78,7 +78,8 @@ internal object DriveScanner {
   }
 
   suspend fun scan(
-    context: Context, drives: List<SearchDrive>, query: String, hidden: Boolean, update: (DriveMatches) -> Unit,
+    context: Context, drives: List<SearchDrive>, query: String, hidden: Boolean,
+    deep: Universal? = null, update: (DriveMatches) -> Unit,
   ): DriveMatches {
     val job = currentCoroutineContext()
     val ticket = FindIndex.token(context)
@@ -128,6 +129,7 @@ internal object DriveScanner {
             job.ensureActive()
             if (query.isNotBlank() && file.name.contains(query, true)) result += DriveHit(drive.label, file.path,
               Location.Local(File(file.parent)), file.name, file.folder, file.bytes)
+            else if (deep != null) deep.collect(drive.label, file)
           }
           report()
           if (!partial && drive.indexed == null) runCatching {
@@ -177,6 +179,7 @@ internal object DriveScanner {
             complete = false
             continue
           }
+          if (!item.name.contains(query, true)) deep?.collect(drive.label, path, folder, item)
           snapshot?.add(IndexRow(path, item.bytes, item.modified, item.folder))
           if (item.folder) {
             val child = runCatching { folder.child(item) }.getOrNull()
@@ -208,6 +211,7 @@ internal object DriveScanner {
       }
       report()
     }
+    deep?.search({ result += it; report() }, ::skip, ::report)
     return DriveMatches(checked, result, skipped, offline)
   }
 
