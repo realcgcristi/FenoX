@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="video_tools">Video tools</string>
+    <string name="video_extract">Extract audio</string>
+    <string name="video_target">Target size (MB)</string>
+    <string name="video_limit">Try a larger target size or a shorter clip.</string>
+    <string name="video_save_error">Couldn’t export this clip. Check space and codec support.</string>
+</resources>

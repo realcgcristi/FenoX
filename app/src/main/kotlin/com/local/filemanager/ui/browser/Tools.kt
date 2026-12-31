@@ -31,6 +31,14 @@ internal fun Tools(entries: List<FileEntry>, dismiss: () -> Unit) {
   if (entries.isEmpty() || entries.any { it.isDirectory }) return
   val show = LocalPanel.current
   val reveal = LocalReveal.current
+  val item = entries.singleOrNull()
+  val kind = item?.let { com.local.filemanager.ui.icons.fileKindFor(it.name) }
+  if (item != null && kind == com.local.filemanager.ui.icons.FileKind.Video) {
+    Option(R.string.video_tools, Icons.Rounded.VideoSettings) {
+      dismiss()
+      show { close -> VideoTools(File(item.path), reveal, close) }
+    }
+  }
   Option(R.string.custom_actions, Icons.Rounded.PlaylistPlay) {
     dismiss()
     show { close -> Actions(entries, reveal, close) }
