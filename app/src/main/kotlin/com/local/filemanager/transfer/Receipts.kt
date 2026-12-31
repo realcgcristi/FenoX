@@ -13,6 +13,7 @@ import com.local.filemanager.data.Trash
 import com.local.filemanager.ui.browser.available
 import java.io.File
 import java.util.UUID
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -201,13 +202,18 @@ internal class Receipts private constructor(context: Context) {
       if (mount == null || !job.interrupted || step.replace != null) return@map step
       val current = version(step.source) ?: return@map step
       // remounting can reset ctime and expose a different subsecond mtime through fuse.
-      // only a verified partial can use second precision. stream rechecks its entire prefix.
       val before = step.original.split(':')
       val after = current.split(':')
-      val staged = step.partial?.let { it.valid(step.target) && it.file.isFile && it.file.length() > 0 } == true
-      if (before.take(4) == after.take(4) && (before.getOrNull(5) == after.getOrNull(5) || staged)) {
-        step.copy(original = current)
-      } else step
+      if (before.take(3) != after.take(3)) return@map step
+      val seconds = after[3].toLong() - before[3].toLong()
+      val nanos = (after.getOrNull(5)?.toLong() ?: 0L) - (before.getOrNull(5)?.toLong() ?: 0L)
+      if (seconds != 0L || nanos != 0L) {
+        // only a partial with a byte-for-byte prefix check can tolerate subsecond drift.
+        if (seconds !in -1L..1L || abs(seconds * 1_000_000_000L + nanos) >= 1_000_000_000L) return@map step
+        val part = step.partial ?: return@map step
+        if (!part.valid(step.target) || !part.file.isFile || part.file.length() == 0L) return@map step
+      }
+      step.copy(original = current)
     }.filter { step ->
       (!job.interrupted || step.replace == null) && step.source.startsWith(root) && step.target.startsWith(job.folder) &&
         step.ready() && step.target.parentFile?.available(root) == true &&
