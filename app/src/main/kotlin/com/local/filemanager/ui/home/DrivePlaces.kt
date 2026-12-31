@@ -247,9 +247,13 @@ internal fun LocationPicker(close: () -> Unit, open: (Location, String) -> Unit)
     val intent = result.data ?: return@rememberLauncherForActivityResult
     val tree = intent.data ?: return@rememberLauncherForActivityResult
     if (result.resultCode == Activity.RESULT_OK) try {
-      val flags = intent.flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-      check(flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0 && DocumentsContract.isTreeUri(tree))
-      context.contentResolver.takePersistableUriPermission(tree, flags)
+      check(intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0 && DocumentsContract.isTreeUri(tree))
+      val resolver = context.contentResolver
+      if (intent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION != 0) {
+        resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+      } else {
+        resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+      }
       val uri = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
       open(Location.Device(listOf(uri)), tree.lastPathSegment.orEmpty())
     } catch (_: Exception) {

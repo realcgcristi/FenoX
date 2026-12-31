@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -109,6 +110,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
     dismissOnBackPress = false, dismissOnClickOutside = false)) {
     DialogBars()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val storage = stringResource(R.string.internal_storage)
     val root = Environment.getExternalStorageDirectory()
     val initialLabel = if (initial is Location.Local && initial.cache == null) storage else initial.description()
@@ -198,7 +200,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
             }
           }
           val expected = action.items.size.coerceAtLeast(1)
-          Toast.makeText(context, context.getString(R.string.connected_partial, count, expected - count), Toast.LENGTH_LONG).show()
+          Toast.makeText(context, resources.getString(R.string.connected_partial, count, expected - count), Toast.LENGTH_LONG).show()
           mark = null
           tabs.forEach { it.revision++ }
         } finally {
