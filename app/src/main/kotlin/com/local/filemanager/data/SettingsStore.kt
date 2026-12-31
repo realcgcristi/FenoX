@@ -6,9 +6,14 @@ import androidx.core.content.edit
 import android.os.Build
 import android.os.LocaleList
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -168,10 +173,71 @@ class SettingsStore private constructor(context: Context) {
     }
   }
 
-  fun renamed(before: String, after: String) {
-    styles.keys.filter { it == before || it.startsWith("$before/") }.forEach { path ->
-      style(after + path.removePrefix(before), styles[path])
-      style(path, null)
+  private val moves = MutableSharedFlow<(String) -> String>()
+  internal val moved = moves.asSharedFlow()
+
+  internal suspend fun renamed(changes: Map<String, String>) {
+    if (changes.isEmpty()) return
+    withContext(Dispatchers.Main.immediate + NonCancellable) {
+      fun move(path: String) = relocate(path, changes) ?: path
+      fun paths(items: Iterable<String>) = items.map(::move).distinct()
+      val editor = prefs.edit()
+      val keys = setOf("style", "grid", "columns", "order")
+      for ((key, value) in prefs.all) {
+        val kind = key.substringBefore(':')
+        if (kind !in keys) continue
+        val path = key.substringAfter(':')
+        val next = move(path)
+        if (next == path) continue
+        val target = "$kind:$next"
+        editor.remove(key)
+        when (value) {
+          is Int -> editor.putInt(target, value)
+          is Boolean -> editor.putBoolean(target, value)
+          is String -> editor.putString(target, value)
+        }
+        if (kind == "style" && value is Int) {
+          styles.remove(path)
+          styles[next] = value
+        }
+      }
+
+      val bookmarks = paths(_bookmarks.value)
+      val destinations = paths(_destinations.value).filterNot { "/." in it }
+      if (bookmarks != _bookmarks.value) editor.putString(KEY_BOOKMARKS, JSONArray(bookmarks).toString())
+      if (destinations != _destinations.value) editor.putString("recent_destinations", JSONArray(destinations).toString())
+      val layout = _home.value
+      val updated = HomeLayout(paths(layout.order), paths(layout.pins), layout.hidden.mapTo(mutableSetOf(), ::move))
+      if (updated != layout) {
+        editor.putString("home_order", JSONArray(updated.order).toString())
+        editor.putString("home_pins", JSONArray(updated.pins).toString())
+        editor.putStringSet("home_hidden", updated.hidden)
+      }
+      // a background move may finish with no browser attached
+      runCatching {
+        val saved = JSONArray(tabs)
+        for (i in saved.length() - 1 downTo 0) {
+          val row = saved.getJSONObject(i)
+          val next = move(row.getString("path"))
+          if ("/." in next) saved.remove(i) else row.put("path", next)
+        }
+        if (saved.toString() != tabs) editor.putString("tabs", saved.toString())
+      }
+      runCatching {
+        val saved = JSONArray(rules)
+        for (i in 0 until saved.length()) {
+          val row = saved.getJSONArray(i)
+          row.put(4, move(row.getString(4)))
+        }
+        if (saved.toString() != rules) editor.putString("download_rules", saved.toString())
+      }
+      editor.apply()
+      _bookmarks.value = bookmarks
+      _destinations.value = destinations
+      _home.value = updated
+      val recent = paths(opened).filterNot { "/." in it }
+      if (opened != recent) opened = recent
+      moves.emit(::move)
     }
   }
 

@@ -139,10 +139,9 @@ internal object Undo {
       FileClipboard.prune(paths)
     } else {
       Tags.get(context).moved(done.filter { it.backup == null }.associate { it.after to it.before })
-      val settings = SettingsStore.get(context)
+      SettingsStore.get(context).renamed(done.associate { it.after to it.before })
       for (change in done) {
         FileClipboard.renamed(change.after, change.before)
-        settings.renamed(change.after, change.before)
         paths += change.before
       }
     }

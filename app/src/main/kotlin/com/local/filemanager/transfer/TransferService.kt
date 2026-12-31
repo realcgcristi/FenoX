@@ -377,9 +377,9 @@ class TransferService : Service() {
             if (outcome.pastedCount > 0) {
               val removed = if (outcome.cut) outcome.completedSources else emptyList()
               if (outcome.cut) {
-                Tags.get(applicationContext).moved(removed.zip(outcome.completedDestinations).toMap())
-                val settings = SettingsStore.get(applicationContext)
-                removed.forEachIndexed { index, path -> settings.renamed(path, outcome.completedDestinations[index]) }
+                val moves = removed.zip(outcome.completedDestinations).toMap()
+                Tags.get(applicationContext).moved(moves)
+                SettingsStore.get(applicationContext).renamed(moves)
               }
               repository.notifyFilesChanged(outcome.completedDestinations + removed)
             }

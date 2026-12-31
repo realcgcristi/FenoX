@@ -422,8 +422,9 @@ class BrowserViewModel(
   private suspend fun apply(changes: List<Rename>) = withContext(Dispatchers.IO + NonCancellable) {
     val recorder = Undo.Recorder(Undo.Kind.Rename)
     val result = Batch.apply(changes, TransferService::inUse, recorder)
-    Tags.get(repository.context).moved(result.undo.associate { it.target.path to it.source.path })
-    result.undo.forEach { settings.renamed(it.target.path, it.source.path) }
+    val moves = result.undo.associate { it.target.path to it.source.path }
+    Tags.get(repository.context).moved(moves)
+    settings.renamed(moves)
     val paths = result.undo.flatMap { listOf(it.source.path, it.target.path) }
     paths.chunked(256).forEach(repository::notifyFilesChanged)
     result.copy(action = recorder.save(repository.context))
@@ -538,14 +539,15 @@ class BrowserViewModel(
         FileOperations.rename(source, newName).also {
           if (it is RenameResult.Success) {
             action = Undo.Recorder(Undo.Kind.Rename).apply { add(source, it.file) }.save(repository.context)
-            Tags.get(repository.context).moved(mapOf(dialog.path to it.file.absolutePath))
+            val moves = mapOf(dialog.path to it.file.absolutePath)
+            Tags.get(repository.context).moved(moves)
+            settings.renamed(moves)
             FileClipboard.renamed(dialog.path, it.file.absolutePath)
           }
         }
       }
       when (result) {
         is RenameResult.Success -> {
-          settings.renamed(dialog.path, result.file.absolutePath)
           // Scan both paths so MediaStore forgets the old name as well as learning the new one.
           repository.notifyFilesChanged(listOf(dialog.path, result.file.absolutePath))
           _uiState.update { it.copy(busy = false, renameDialog = null) }

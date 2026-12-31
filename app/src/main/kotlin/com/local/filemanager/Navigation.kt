@@ -51,6 +51,7 @@ import com.local.filemanager.ui.browser.Trail
 import com.local.filemanager.ui.browser.Tabs
 import com.local.filemanager.ui.browser.LocalTabs
 import com.local.filemanager.ui.browser.TabPicker
+import com.local.filemanager.ui.browser.remap
 import com.local.filemanager.ui.browser.Clipboard
 import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.ui.browser.LocalPanel
@@ -145,6 +146,19 @@ private fun Destinations(settingsStore: SettingsStore) {
     }
   }
   if (tabs.visible) TabPicker(tabs)
+  LaunchedEffect(tabs) {
+    settingsStore.moved.collect { move ->
+      trail.remap(move)
+      tabs.remap(move)
+      for (i in backStack.lastIndex downTo 0) {
+        val page = backStack[i] as? Browser ?: continue
+        val next = page.remap(move)
+        if (page == next) continue
+        if (!settingsStore.hidden.value && next.path?.contains("/.") == true) backStack.removeAt(i)
+        else backStack[i] = next
+      }
+    }
+  }
   val hidden by settingsStore.hidden.collectAsStateWithLifecycle()
   LaunchedEffect(hidden) {
     trail.hidden(hidden)

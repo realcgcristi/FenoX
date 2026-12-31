@@ -49,6 +49,16 @@ internal class Trail {
 
   private fun visible(path: String) = hidden || !path.contains("/.")
 
+  fun remap(move: (String) -> String) {
+    for (paths in listOf(forward, visits)) {
+      val next = paths.map(move).filter(::visible).distinct()
+      if (next != paths) {
+        paths.clear()
+        paths.addAll(next)
+      }
+    }
+  }
+
   fun hidden(show: Boolean) {
     hidden = show
     if (!show) {

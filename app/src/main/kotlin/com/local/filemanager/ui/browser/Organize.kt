@@ -82,7 +82,7 @@ private fun downloads(root: File, rule: Rule?, check: () -> Unit): List<Download
 
 private class Plan(val item: Download, val target: File, val blocked: Boolean, val parent: String?)
 
-private fun move(context: Context, selected: List<Plan>): Pair<Int, Undo.Action?> {
+private suspend fun move(context: Context, selected: List<Plan>): Pair<Int, Undo.Action?> {
   val repo = FileRepository(context)
   val root = repo.root
   if (!repo.hasStorageAccess()) return 0 to null
@@ -112,12 +112,10 @@ private fun move(context: Context, selected: List<Plan>): Pair<Int, Undo.Action?
   }
   if (done.isEmpty()) return 0 to null
   val action = Undo.moves(context, done)
-  Tags.get(context).moved(done.toMap())
-  val settings = SettingsStore.get(context)
-  for ((before, after) in done) {
-    settings.renamed(before, after)
-    FileClipboard.renamed(before, after)
-  }
+  val moves = done.toMap()
+  Tags.get(context).moved(moves)
+  SettingsStore.get(context).renamed(moves)
+  for ((before, after) in done) FileClipboard.renamed(before, after)
   done.flatMap { it.toList() }.chunked(256).forEach(repo::notifyFilesChanged)
   TransferService.changed()
   return done.size to action
