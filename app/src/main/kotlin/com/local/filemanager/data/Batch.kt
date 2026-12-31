@@ -2,8 +2,29 @@ package com.local.filemanager.data
 
 import android.system.Os
 import android.system.OsConstants
+import androidx.exifinterface.media.ExifInterface
 import java.io.File
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
+import org.json.JSONObject
+
+internal class RenameDates {
+  private val values = ConcurrentHashMap<String, String>()
+
+  operator fun get(entry: FileEntry): String = values.getOrPut(entry.path) {
+    val file = File(entry.path)
+    val taken = if (!entry.isDirectory && FileSharing.mimeTypeFor(file).startsWith("image/")) {
+      runCatching {
+        ExifInterface(file).getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL)
+          ?.take(10)?.replace(':', '-')?.let { LocalDate.parse(it) }
+      }.getOrNull()
+    } else null
+    (taken ?: Instant.ofEpochMilli(entry.lastModified).atZone(ZoneId.systemDefault()).toLocalDate()).toString()
+  }
+}
 
 internal data class Pattern(
   val number: Boolean = true,
@@ -11,10 +32,29 @@ internal data class Pattern(
   val start: String = "01",
   val find: String = "",
   val replacement: String = "",
+  val original: Boolean = false,
+  val date: Boolean = false,
 ) {
-  val ready get() = if (number) base.isNotBlank() && start.toUIntOrNull() != null else find.isNotEmpty()
+  val ready get() = if (number) (base.isNotBlank() || original || date) && start.toUIntOrNull() != null else find.isNotEmpty()
 
-  fun name(entry: FileEntry, index: Int): String {
+  fun json(): JSONObject = JSONObject().put("number", number).put("base", base).put("start", start)
+    .put("find", find).put("replacement", replacement).put("original", original).put("date", date)
+
+  companion object {
+    fun read(row: JSONObject) = Pattern(
+      row.getBoolean("number"), row.getString("base"), row.getString("start"),
+      row.getString("find"), row.getString("replacement"), row.getBoolean("original"), row.getBoolean("date"),
+    ).also {
+      require(it.ready && it.start.length <= 9 && it.start.all { digit -> digit in '0'..'9' })
+      require(it.base.length <= 255 && it.find.length <= 255 && it.replacement.length <= 255)
+    }
+  }
+
+  fun parts(day: String?, stem: String, counter: String = start) = listOfNotNull(
+    day.takeIf { date }, base.trim().takeIf { it.isNotEmpty() }, stem.takeIf { original }, counter,
+  )
+
+  fun name(entry: FileEntry, index: Int, dates: RenameDates = RenameDates()): String {
     val name = entry.name
     val dot = name.lastIndexOf('.')
     val archive = Archives.suffix(name)
@@ -26,7 +66,7 @@ internal data class Pattern(
     val stem = name.substring(0, split)
     val next = if (number) {
       val counter = (start.toLong() + index).toString().padStart(start.length, '0')
-      base.trim() + " " + counter
+      parts(if (date) dates[entry] else null, stem, counter).joinToString(" ")
     } else stem.replace(find, replacement)
     return if (next.isBlank()) "" else (next + name.substring(split)).take(256)
   }
@@ -79,6 +119,7 @@ internal object Batch {
     entries: List<FileEntry>,
     pattern: Pattern,
     busy: (String) -> Boolean,
+    dates: RenameDates = RenameDates(),
     checkpoint: () -> Unit,
   ): RenamePlan {
     require(pattern.ready)
@@ -89,7 +130,7 @@ internal object Batch {
         it.folder == entry.isDirectory && (it.folder || it.size == entry.sizeBytes) &&
           it.modified == entry.lastModified / 1000
       }
-      Rename(source, pattern.name(entry, index), snapshot)
+      Rename(source, pattern.name(entry, index, dates), snapshot)
     }
     val counts = names.groupingBy { it.target.path.lowercase(Locale.ROOT) }.eachCount()
     val rows = names.map { row ->

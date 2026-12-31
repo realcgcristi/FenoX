@@ -1,6 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="batch_title">Rename items</string>
     <string name="batch_number">Number</string>
+    <string name="batch_date">Date taken or modified</string>
+    <string name="batch_original">Original name</string>
     <string name="batch_replace">Replace text</string>
     <string name="batch_name">Name</string>
     <string name="batch_start">Start</string>

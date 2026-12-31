@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.browser
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -55,6 +57,7 @@ import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.NameProblem
 import com.local.filemanager.data.Pattern
 import com.local.filemanager.data.Rename
+import com.local.filemanager.data.RenameDates
 import com.local.filemanager.data.RenamePlan
 import com.local.filemanager.data.RenameResultSet
 import com.local.filemanager.data.Undo
@@ -64,6 +67,7 @@ import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.viewer.Presets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -167,16 +171,32 @@ private fun BatchSheet(
   confirm: (List<Rename>) -> Unit,
 ) {
   var pattern by remember { mutableStateOf(Pattern()) }
+  val context = LocalContext.current
+  val prefs = remember(context) { context.getSharedPreferences("rename_presets", Context.MODE_PRIVATE) }
+  var presets by remember { mutableStateOf(false) }
+  val saved = remember(presets) { prefs.all.isNotEmpty() }
+  val dates = remember(entries) { RenameDates() }
   val input = pattern
   val result by produceState<RenamePlan?>(null, input, entries) {
     if (!input.ready) value = null else {
       delay(150)
       value = withContext(Dispatchers.IO) {
-        Batch.preview(entries, input, TransferService::inUse) { ensureActive() }
+        Batch.preview(entries, input, TransferService::inUse, dates) { ensureActive() }
       }
     }
   }
   val plan = result?.takeIf { it.pattern == input }
+  val ready = remember(plan) { plan != null && plan.changes.none { it.problem == NameProblem.Invalid } }
+  val original = stringResource(R.string.batch_original)
+  val date = stringResource(R.string.batch_date)
+  if (presets) Presets(
+    prefs, input, dismiss = { presets = false }, apply = { pattern = it; presets = false },
+    read = Pattern.Companion::read, write = input::json, ready = ready,
+    summary = { preset ->
+      if (preset.number) preset.parts(date, original).joinToString(" · ")
+      else "“${preset.find}” → “${preset.replacement}”"
+    },
+  )
   val keyboard = LocalSoftwareKeyboardController.current
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
@@ -197,7 +217,13 @@ private fun BatchSheet(
         verticalArrangement = Arrangement.spacedBy(6.dp),
       ) {
         item {
-          Text(stringResource(R.string.batch_title), Modifier.semantics { heading() }, style = type.titleLarge)
+          Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.batch_title), Modifier.weight(1f).semantics { heading() }, style = type.titleLarge)
+            TextButton(
+              onClick = { keyboard?.hide(); presets = true },
+              enabled = !busy && (ready || saved), modifier = Modifier.widthIn(max = 148.dp).crystal(),
+            ) { Text(stringResource(if (saved) R.string.images_presets else R.string.images_save_preset)) }
+          }
           FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (number in listOf(true, false)) {
               FilterChip(
@@ -244,6 +270,12 @@ private fun BatchSheet(
           }
         }
         item {
+          if (input.number) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(input.date, { pattern = input.copy(date = !input.date) }, enabled = !busy,
+              modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(date) })
+            FilterChip(input.original, { pattern = input.copy(original = !input.original) }, enabled = !busy,
+              modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(original) })
+          }
           Text(
             stringResource(if (input.number) R.string.batch_order else R.string.batch_literal),
             Modifier.padding(vertical = 8.dp), color = colors.onSurfaceVariant, style = type.bodySmall,

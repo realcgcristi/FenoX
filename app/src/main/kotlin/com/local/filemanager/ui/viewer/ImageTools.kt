@@ -236,16 +236,30 @@ private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, c
 private fun Presets(recipe: Recipe, dismiss: () -> Unit, apply: (Recipe) -> Unit) {
   val context = LocalContext.current
   val prefs = remember { context.getSharedPreferences("image_presets", Context.MODE_PRIVATE) }
-  var saved by remember {
+  Presets(prefs, recipe, dismiss, apply,
+    read = { row ->
+      Recipe(
+        Encoding.valueOf(row.getString("format")),
+        Resize(row.getInt("edge"), row.getInt("percent")),
+        row.getInt("quality"), row.getInt("limit"), row.getInt("turns"),
+      )
+    },
+    write = {
+      JSONObject().put("format", recipe.format.name)
+        .put("edge", recipe.resize.edge).put("percent", recipe.resize.percent)
+        .put("quality", recipe.quality).put("limit", recipe.limit).put("turns", recipe.turns)
+    },
+  )
+}
+
+@Composable
+internal fun <T> Presets(
+  prefs: android.content.SharedPreferences, current: T, dismiss: () -> Unit, apply: (T) -> Unit,
+  read: (JSONObject) -> T, write: () -> JSONObject, ready: Boolean = true, summary: ((T) -> String)? = null,
+) {
+  var saved by remember(prefs) {
     mutableStateOf(prefs.all.mapNotNull { (name, value) ->
-      runCatching {
-        val row = JSONObject(value as String)
-        name to Recipe(
-          Encoding.valueOf(row.getString("format")),
-          Resize(row.getInt("edge"), row.getInt("percent")),
-          row.getInt("quality"), row.getInt("limit"), row.getInt("turns"),
-        )
-      }.getOrNull()
+      runCatching { name to read(JSONObject(value as String)) }.getOrNull()
     }.toMap())
   }
   var input by remember { mutableStateOf("") }
@@ -263,6 +277,7 @@ private fun Presets(recipe: Recipe, dismiss: () -> Unit, apply: (Recipe) -> Unit
           prefs.edit { remove(target) }
           saved = saved - target
           removing = null
+          if (!ready && saved.isEmpty()) dismiss()
         }) { Text(stringResource(R.string.action_delete)) }
       },
       dismissButton = { TextButton({ removing = null }) { Text(stringResource(R.string.delete_cancel)) } },
@@ -275,7 +290,7 @@ private fun Presets(recipe: Recipe, dismiss: () -> Unit, apply: (Recipe) -> Unit
     title = { Text(stringResource(R.string.images_presets)) },
     text = {
       LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
-        item {
+        if (ready) item {
           OutlinedTextField(
             input, { input = it }, Modifier.fillMaxWidth(), singleLine = true,
             label = { Text(stringResource(R.string.batch_name)) }, isError = duplicate,
@@ -286,8 +301,12 @@ private fun Presets(recipe: Recipe, dismiss: () -> Unit, apply: (Recipe) -> Unit
           val preset = saved.getValue(title)
           Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             TextButton({ apply(preset) }, Modifier.weight(1f)) {
-              Text(title, Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
-              if (preset == recipe) Icon(Icons.Rounded.Check, null)
+              Column(Modifier.weight(1f)) {
+                Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (summary != null) Text(summary(preset), maxLines = 2, overflow = TextOverflow.Ellipsis,
+                  style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+              }
+              if (preset == current) Icon(Icons.Rounded.Check, null)
             }
             IconButton({ removing = title }) {
               Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.images_delete_preset, title))
@@ -297,11 +316,8 @@ private fun Presets(recipe: Recipe, dismiss: () -> Unit, apply: (Recipe) -> Unit
       }
     },
     confirmButton = {
-      ActionButton({
-        val row = JSONObject().put("format", recipe.format.name)
-          .put("edge", recipe.resize.edge).put("percent", recipe.resize.percent)
-          .put("quality", recipe.quality).put("limit", recipe.limit).put("turns", recipe.turns)
-        prefs.edit { putString(name, row.toString()) }
+      if (ready) ActionButton({
+        prefs.edit { putString(name, write().toString()) }
         dismiss()
       }, enabled = name.isNotEmpty() && !duplicate) { Text(stringResource(R.string.images_save_preset)) }
     },
