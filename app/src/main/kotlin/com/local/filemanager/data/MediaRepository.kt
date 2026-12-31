@@ -8,6 +8,13 @@ import java.util.Locale
 
 enum class MediaKind { Image, Audio, Video }
 
+// mediastore can classify .ass subtitles as aac audio
+private val mediaFilter = listOf("ass", "ssa", "srt", "vtt", "lrc", "ttml")
+  .joinToString(" AND ") { "${MediaStore.MediaColumns.DISPLAY_NAME} NOT LIKE '%.$it'" }
+
+internal fun playable(collection: Uri): String? =
+  if (collection == MediaStore.Images.Media.EXTERNAL_CONTENT_URI) null else mediaFilter
+
 data class MediaItem(
   val id: Long,
   val uri: String,
@@ -103,7 +110,7 @@ class MediaRepository(private val context: Context) {
     val sortOrder = "${MediaStore.MediaColumns.DATE_MODIFIED} DESC"
     val result = ArrayList<MediaItem>()
     try {
-      context.contentResolver.query(collection, projection, null, null, sortOrder)?.use { cursor ->
+      context.contentResolver.query(collection, projection, playable(collection), null, sortOrder)?.use { cursor ->
         val idIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
         val nameIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
         val sizeIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)

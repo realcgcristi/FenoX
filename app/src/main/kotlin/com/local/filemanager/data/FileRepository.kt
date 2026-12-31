@@ -245,7 +245,7 @@ class FileRepository(internal val context: Context) {
     var count = 0
     try {
       val projection = arrayOf(MediaStore.MediaColumns.SIZE)
-      context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
+      context.contentResolver.query(uri, projection, playable(uri), null, null)?.use { cursor ->
         val sizeIndex = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
         while (cursor.moveToNext()) {
           if (!cursor.isNull(sizeIndex)) {
