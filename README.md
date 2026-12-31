@@ -24,7 +24,7 @@ grab the apk from [releases](https://github.com/realcgcristi/FenoX/releases) and
 
 android 7 or newer. allow file access if you want to browse local storage. you can connect a folder through the android file picker without giving the app access to everything
 
-material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. want the dots? pick nothing os. all three styles have a true black amoled option
+material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. want the dots? pick nothing os. miss windows phone? pick metro, choose an accent color and turn on the photo tile if you want it. all four styles have a true black amoled option
 
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
 
@@ -53,7 +53,7 @@ FenoX follows your phone's language. want to use a different one? go to settings
 
 - add the storage widget to see how much space you have left. quick actions gets you to downloads, just added, scan and search. pin a bookmarked folder on home to put it in the search spot
 - keep running the same search? tap save smart folder. open it from home and it'll pick up new matches too
-- hold a photo album or select a few images and pick image tools. resize, rotate or convert to jpeg, png or webp. got a file size limit? set it per image for jpeg or webp and compare before saving. copies have no exif data
+- hold a photo album or select a few images and pick image tools. resize, rotate or convert to jpeg, png or webp. got a file size limit? set it per image for jpeg or webp and compare before saving. use presets to keep your settings for next time. copies have no exif data
 - hold the FenoX icon on your launcher to open downloads, search or a bookmarked folder
 - file you just downloaded somehow from 2019? tap just added in downloads. pick an app if android knows which one saved it
 - open the three dots in downloads and pick smart downloads. tap a folder to change where the files go, uncheck anything you want to leave alone. save a rule by filename prefix, extension or age and review the matches next time
@@ -63,7 +63,7 @@ FenoX follows your phone's language. want to use a different one? go to settings
 - got six photos of the same thing? go to storage analysis > similar photos, pick the one to keep and review the rest before moving them to trash
 - remember a word in a screenshot but have no idea what the file was called? tap search on home and turn on images and pdfs. tap a result to open the right page
 - open the folder menu and pick scan document. take photos or choose images, straighten the pages and save a searchable pdf right there
-- search inside a pdf, bookmark pages or tap the page number to jump around. open it again and you're back where you left off
+- search inside a pdf, bookmark pages or tap the page number to see all the pages. drag the slider for a preview. open it again and you're back where you left off
 - pdf too big to send? open it and pick compress pdf from the three dots. if it's a scan, make searchable adds a text layer offline and skips pages that already have text
 - open a pdf and tap the pencil. move, rotate or remove pages, merge pdfs or tap the three dots to split a file or extract pages. markup lets you add text, highlight, draw and sign by hand. save a copy when you're done
 - sharing a screenshot? pick share a redacted copy, tap words or drag over them and check the whole image before sending it
@@ -73,13 +73,14 @@ FenoX follows your phone's language. want to use a different one? go to settings
 - jump straight into downloads, documents, photos, videos, music or files modified in the last week
 - hold a photo, video, song or document to preview it, share it, open its folder or move it to trash
 - tap the pencil on the home screen to pin, hide or move shortcuts around
-- tap a file icon for quick look. swipe between files or tap the name to open one
+- tap a file icon for quick look. swipe between files, select the ones you want or tap the name to open one
 - see photos, video frames, pdf covers, album art and apk icons in your folders
 - pinch the grid to change how many files fit on a row. each folder remembers its view and sort order
 - drag the scrollbar in big folders to jump by letter, date or size
 - swipe right to go back and left to go forward. folder history is in the three dot menu
 - search by name, type or date, even inside subfolders. leave the name blank if all you remember is that it was a photo from last week
 - hold and drag to select a bunch of files, then copy, move, rename, share, zip or extract
+- files all over the place? copy the first one, select the rest in another folder and tap more > add to clipboard. paste them together
 - when names clash, keep both, skip, rename, replace or merge folders. replacing sends the old file to trash
 - tap the clipboard to turn on verify copies. check copy history in the folder menu to see what finished and retry interrupted copies
 - keep folders open in tabs. tap the clipboard to see what you're about to paste or take a file out
@@ -105,7 +106,7 @@ pdf editing works offline. your original stays untouched. markup becomes part of
 
 the text editor handles files up to 4 MiB. large files open in pages. tap preview in a markdown file to see the current page change as you type. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
 
-local copies and moves keep going in the background. tap the progress bar to see the queue, pause, resume or cancel. finished files stay where they are if you cancel. force stopping the app or restarting your phone clears the queue
+local copies and moves keep going in the background. tap the progress bar to see the queue, pause, resume or cancel. finished files stay where they are if you cancel. if a local copy gets interrupted, reopen FenoX and tap resume. it'll check the partial copy against the original before continuing. moves and replacements don't resume after a restart
 
 want more files on screen? turn on compact mode in settings. you can also change the bottom toolbar or turn off every button to hide it
 
@@ -161,6 +162,8 @@ forked from [nighter000/Fenox](https://github.com/nighter000/Fenox). thanks to n
 
 the nothing os theme uses [geist](https://github.com/vercel/geist-font) and [doticons](https://github.com/eduardconstantin/doticons). it's an unofficial theme
 
+metro is an unofficial windows phone theme with [selawik](https://github.com/microsoft/Selawik) and [windows icons by austin andrews](app/src/main/assets/WindowsIcons.txt)
+
 some translations use labels from [android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/) and [its files app](https://android.googlesource.com/platform/packages/apps/DocumentsUI/+/refs/heads/main/res/). the translations are machine-assisted. if something sounds off, [let me know](https://github.com/realcgcristi/FenoX/issues)
 
-[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [geist](app/src/main/assets/Geist-OFL.txt) · [doticons](app/src/main/assets/Doticons-MIT.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/) · [pdfbox-android](https://github.com/TomRoush/PdfBox-Android) · [tesseract4android](https://github.com/adaptech-cz/Tesseract4Android) · [ocr language data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774)
+[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [geist](app/src/main/assets/Geist-OFL.txt) · [selawik](app/src/main/assets/Selawik-OFL.txt) · [doticons](app/src/main/assets/Doticons-MIT.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/) · [pdfbox-android](https://github.com/TomRoush/PdfBox-Android) · [tesseract4android](https://github.com/adaptech-cz/Tesseract4Android) · [ocr language data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774)
