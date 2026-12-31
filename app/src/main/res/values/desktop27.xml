@@ -1,0 +1,7 @@
+<resources>
+    <string name="pane_preview">Preview pane</string>
+    <string name="file_import">Import files</string>
+    <string name="file_drop">Drop to copy into %1$s</string>
+    <string name="file_drag">Hold the selection count and drag it to another app, or choose Share.</string>
+    <string name="keyboard_extend">Extend selection</string>
+</resources>

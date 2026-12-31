@@ -17,6 +17,9 @@ import android.view.Window
 import com.local.filemanager.R
 
 internal enum class Command(val key: Int, val title: Int, val label: String, val modifiers: Int = META_CTRL_ON) {
+  ExtendUp(KEYCODE_DPAD_UP, R.string.keyboard_extend, "Shift + ↑", META_SHIFT_ON),
+  ExtendDown(KEYCODE_DPAD_DOWN, R.string.keyboard_extend, "Shift + ↓", META_SHIFT_ON),
+  Pane(KEYCODE_P, R.string.pane_preview, "Alt + P", META_ALT_ON),
   Actions(KEYCODE_K, R.string.home_actions, "Ctrl + K"),
   Peek(KEYCODE_SPACE, R.string.quick_look, "Space", 0),
   Window(KEYCODE_N, R.string.folder_window, "Ctrl + N"),
@@ -82,5 +85,6 @@ internal fun KeyboardHelp(dismiss: () -> Unit) {
     shortcut(R.string.editor_redo, "Ctrl + Y")
     shortcut(R.string.markdown_preview, "Ctrl + Shift + P")
     shortcut(R.string.hex_offset, "Ctrl + G")
+    Detail(stringResource(R.string.file_drag))
   }
 }

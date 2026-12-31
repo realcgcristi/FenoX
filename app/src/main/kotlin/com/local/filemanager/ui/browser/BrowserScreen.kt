@@ -69,6 +69,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -1027,17 +1028,57 @@ internal fun BrowserContent(
     Selection(selectedEntries, state.path, onToggleEntry, onInvert) { reviewing = false }
   }
 
+  var focusIndex by remember(state.entries) { mutableIntStateOf(-1) }
+  var originIndex by remember(state.entries) { mutableIntStateOf(-1) }
+  var extent by remember(state.entries) { mutableIntStateOf(-1) }
+  var pane by rememberSaveable { mutableStateOf(false) }
+  var importing by remember { mutableStateOf(false) }
+  val drop = imports(state.path, writable && !selectionMode && !searchActive, importing) { importing = false }
+  val screen = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+  val split = screen >= 680 * scale
+  val side = if (split && pane && state.hasAccess && !state.loading && !searchActive) (screen / 3).dp else 0.dp
+  fun extend(index: Int) {
+    if (index !in state.entries.indices) return
+    if (originIndex < 0) {
+      originIndex = state.entries.indexOfFirst { it.path in state.selectedPaths }.takeIf { it >= 0 }
+        ?: focusIndex.takeIf { it >= 0 } ?: index
+    }
+    extent = index
+    focusIndex = index
+    onRange(originIndex, index, emptySet())
+  }
+  fun shift(direction: Int) {
+    if (state.entries.isEmpty()) return
+    val current = extent.takeIf { it >= 0 } ?: focusIndex.takeIf { it >= 0 }
+      ?: state.entries.indexOfLast { it.path in state.selectedPaths }.takeIf { it >= 0 }
+      ?: (list.firstVisibleItemIndex - if (hint) 1 else 0).coerceIn(state.entries.indices)
+    if (originIndex < 0) originIndex = current
+    val to = (current + direction * if (grid) columns else 1).coerceIn(state.entries.indices)
+    extend(to)
+    val index = to + if (hint) 1 else 0
+    if (list.layoutInfo.visibleItemsInfo.none { it.index == index }) list.requestScrollToItem(index)
+  }
+  LaunchedEffect(state.selectedPaths) {
+    if (state.selectedPaths.size <= 1 && (extent < 0 || state.entries.getOrNull(extent)?.path !in state.selectedPaths)) {
+      extent = -1
+      originIndex = -1
+    }
+  }
   var commands by remember { mutableStateOf(false) }
   val panel = LocalPanel.current
   val picture = LocalPicture.current
   val binary = LocalHex.current
   fun peek() {
     val index = (list.firstVisibleItemIndex - if (hint) 1 else 0).coerceAtLeast(0)
-    val entry = if (selectionMode) selectedEntries.singleOrNull() else state.entries.asSequence().drop(index).firstOrNull { !it.isDirectory }
+    val entry = if (selectionMode) selectedEntries.singleOrNull() else state.entries.getOrNull(focusIndex)
+      ?: state.entries.asSequence().drop(index).firstOrNull { !it.isDirectory }
     if (entry == null || entry.isDirectory) return
     origin = null
     preview = entry.path
   }
+  val keyboardPreview = Modifier.space(state.path, !searchActive && !state.busy && !state.searching &&
+    !commands && !reviewing && preview == null && state.renameDialog == null && state.deleteDialog == null,
+    selectedEntries.singleOrNull()?.path, ::peek)
   if (commands) Commands(tabs, store, onOpenPath, { commands = false }) {
     val single = selectedEntries.singleOrNull()
     if (selectedEntries.isNotEmpty()) {
@@ -1045,7 +1086,6 @@ internal fun BrowserContent(
         add(R.string.action_rename) { single?.let(onStartRename) ?: onBatch() }
         add(R.string.action_copy, onCopySelected)
         add(R.string.action_cut, onCutSelected)
-        add(R.string.action_compress, onCompressSelected)
       }
       add(R.string.action_properties, onShowProperties)
       if (selectedEntries.none { it.isDirectory }) add(R.string.action_share, onShareSelected)
@@ -1068,12 +1108,16 @@ internal fun BrowserContent(
           add(R.string.pdf_searchable) { process(true) }
         }
       }
-      if (writable) add(R.string.action_delete, onStartDelete)
+      if (writable) {
+        add(R.string.action_compress, onCompressSelected)
+        add(R.string.action_delete, onStartDelete)
+      }
     } else {
       add(R.string.search) { searchActive = true }
       if (writable) {
         add(R.string.new_file) { onCreate(false) }
         add(R.string.new_folder) { onCreate(true) }
+        add(R.string.file_import) { importing = true }
         add(R.string.scan_document) { scanning = true }
         add(R.string.organize_folder) { organizing = true }
         if (clipboard.isActive && clipboard.blocked(state.path) == null) add(R.string.action_paste_here, onPasteHere)
@@ -1085,6 +1129,7 @@ internal fun BrowserContent(
       add(R.string.undo_history) { undoHistory = true }
     }
     val path = single?.takeIf { it.isDirectory }?.path ?: state.path
+    if (split) add(R.string.pane_preview) { pane = !pane }
     add(R.string.folder_window) { window(local, path) }
     if (tabs != null) {
       add(R.string.new_tab) { tabs.new(path) }
@@ -1099,6 +1144,9 @@ internal fun BrowserContent(
       sortExpanded || moreExpanded || history || undoHistory || copyHistory || organizing || scanning ||
       (searchActive && command != Command.Escape)) return@Shortcuts false
     when (command) {
+      Command.ExtendUp -> shift(-1)
+      Command.ExtendDown -> shift(1)
+      Command.Pane -> if (split) pane = !pane
       Command.Actions -> commands = true
       Command.Peek -> peek()
       Command.Window -> window(local, state.path)
@@ -1165,7 +1213,7 @@ internal fun BrowserContent(
     )
   }
   Scaffold(
-    modifier = modifier,
+    modifier = modifier.then(keyboardPreview),
     containerColor = if (xmb) Color.Transparent else if (glass || dots || metro || aero || aqua) MaterialTheme.colorScheme.surface else FmCardBg,
     snackbarHost = { if (aqua) FinderFeedback(snackbarHostState, true) else SnackbarHost(snackbarHostState) },
     topBar = {
@@ -1185,7 +1233,7 @@ internal fun BrowserContent(
               maxLines = 1,
               overflow = TextOverflow.MiddleEllipsis,
             )
-            selectionMode -> SelectionTitle(state.selectedPaths.size) { reviewing = true }
+            selectionMode -> SelectionTitle(selectedEntries) { reviewing = true }
             searchActive -> {
               val focus = remember { FocusRequester() }
               LaunchedEffect(Unit) { focus.requestFocus() }
@@ -1246,7 +1294,7 @@ internal fun BrowserContent(
         actions = {
           when {
             selectionMode -> {
-              if (metro && !searchActive) SelectionTitle(state.selectedPaths.size) { reviewing = true }
+              if (metro && !searchActive) SelectionTitle(selectedEntries) { reviewing = true }
               TextButton(
                 enabled = !state.busy && !state.allSelected,
                 onClick = onSelectAll,
@@ -1347,6 +1395,15 @@ internal fun BrowserContent(
                     onClick = {
                       moreExpanded = false
                       commands = true
+                    },
+                  )
+                  if (split) DropdownMenuItem(
+                    text = { Text(stringResource(R.string.pane_preview)) },
+                    leadingIcon = { Icon(Icons.Rounded.PhotoLibrary, null) },
+                    trailingIcon = if (pane) ({ CheckGlyph() }) else null,
+                    onClick = {
+                      moreExpanded = false
+                      pane = !pane
                     },
                   )
                   if (downloads && (xmb || aqua)) {
@@ -1518,7 +1575,7 @@ internal fun BrowserContent(
       )
     },
     bottomBar = {
-      val commands = @Composable {
+      val dock = @Composable {
         if (selectionMode) {
           SelectionActionBar(
             backdrop = backdrop,
@@ -1576,9 +1633,9 @@ internal fun BrowserContent(
           if (!searchActive && state.hasAccess && !state.loading && state.error == null) {
             AeroDetails(state, selectedEntries, onShowProperties)
           }
-          commands()
+          dock()
         }
-      } else commands()
+      } else dock()
     },
   ) { innerPadding ->
     val overlay = backdrop != null && state.entries.isNotEmpty() && !searchActive && !state.busy && state.hasAccess
@@ -1590,7 +1647,7 @@ internal fun BrowserContent(
       end = innerPadding.calculateEndPadding(direction),
     ) else innerPadding
     Column(
-      modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.ground().padding(insets))
+      modifier = Modifier.fillMaxSize().then(drop).then(if (overlay) Modifier else Modifier.ground().padding(insets)).padding(end = side)
         .then(if (searchActive) Modifier.imePadding() else Modifier),
     ) {
       if (!glass && !metro && !aero && !xmb && !aqua) path()
@@ -1772,6 +1829,20 @@ internal fun BrowserContent(
                 androidx.compose.runtime.derivedStateOf { list.firstVisibleItemIndex == index + if (hint) 1 else 0 }
               }.value
               FileRow(
+                desktop = if (!writable || ancestor != null) Modifier else Modifier.mouse(
+                  focus = { focusIndex = index }, range = { extend(index) },
+                  toggle = {
+                    extent = -1
+                    originIndex = index
+                    focusIndex = index
+                    onToggleEntry(entry.path)
+                  },
+                  menu = {
+                    if (entry.path !in state.selectedPaths) onRange(index, index, emptySet())
+                    focusIndex = index
+                    commands = true
+                  },
+                ),
                 focused = focused || pager?.currentPage == index,
                 striped = index % 2 == 1,
                 section = section,
@@ -1803,6 +1874,7 @@ internal fun BrowserContent(
                       selectionMode -> onToggleEntry(entry.path)
                       pager != null && pager.currentPage != index -> messages.launch { pager.focus(index, motion) }
                       entry.isDirectory -> onOpenPath(entry.path)
+                      side > 0.dp && focusIndex != index -> focusIndex = index
                       else -> onOpenFile(entry)
                     }
                   }
@@ -1824,6 +1896,15 @@ internal fun BrowserContent(
             }),
           )
         }
+      }
+    }
+    if (side > 0.dp) {
+      val visible = (list.firstVisibleItemIndex - if (hint) 1 else 0).coerceAtLeast(0)
+      val item = selectedEntries.singleOrNull() ?: state.entries.getOrNull(focusIndex)
+        ?: state.entries.getOrNull(visible)
+      Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.CenterEnd) {
+        SidePreview(item?.takeUnless { it.isDirectory }, Modifier.width(side).fillMaxHeight(),
+          { pane = false }, onOpenFile)
       }
     }
   }
@@ -2045,11 +2126,12 @@ private fun BrowserBar(
 }
 
 @Composable
-private fun SelectionTitle(count: Int, review: () -> Unit) {
+private fun SelectionTitle(files: List<FileEntry>, review: () -> Unit) {
+  val count = files.size
   val metro = LocalMetro.current
   val available = count > 0
   Row(
-    Modifier.then(if (metro) Modifier.widthIn(max = 140.dp) else Modifier)
+    Modifier.outbound(files).then(if (metro) Modifier.widthIn(max = 140.dp) else Modifier)
       .heightIn(min = 48.dp)
       .clickable(enabled = available, role = Role.Button, onClickLabel = stringResource(R.string.selection_review), onClick = review),
     verticalAlignment = Alignment.CenterVertically,
@@ -2777,6 +2859,7 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, change
 
 @Composable
 private fun FileRow(
+  desktop: Modifier,
   focused: Boolean,
   striped: Boolean,
   section: String?,
@@ -2846,7 +2929,7 @@ private fun FileRow(
     val fill = if (motion) animateColorAsState(tone).value else tone
     tile.background(fill).then(if (marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier)
   }
-  val target = surface.fillMaxWidth()
+  val target = surface.fillMaxWidth().then(desktop)
     .semantics {
       if (marked) liveRegion = LiveRegionMode.Polite
       if (selectionMode) this.selected = selected
