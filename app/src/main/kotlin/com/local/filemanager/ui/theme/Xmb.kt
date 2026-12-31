@@ -9,6 +9,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.FrameRateCategory
+import androidx.compose.ui.preferredFrameRate
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.drawWithCache
@@ -54,92 +56,119 @@ internal fun xmbMotion() =
 
 @Composable
 internal fun Wave(moving: Boolean) {
-  val move = moving && xmbMotion()
-  val tone = animateColorAsState(waves[LocalWave.current], if (move) tween(450) else snap())
   val surface = MaterialTheme.colorScheme.surface
   val black = surface == Color.Black
   val night = surface.luminance() < .008f
-  val clock = remember { mutableFloatStateOf(.55f) }
-  LaunchedEffect(move, black) {
-    if (!move || black) return@LaunchedEffect
+  val move = moving && xmbMotion() && !black
+  val index = LocalWave.current
+  val tone = animateColorAsState(if (index == 0) Color(0xFF1742BE) else waves[index], if (move) tween(450) else snap())
+  val clock = remember { mutableFloatStateOf(0f) }
+  LaunchedEffect(move) {
+    if (!move) return@LaunchedEffect
     val phase = clock.floatValue
-    val start = withFrameMillis { it }
-    while (true) {
-      kotlinx.coroutines.delay(25)
-      withFrameMillis { now -> clock.floatValue = phase + (now - start) % 42000L * (6.2831855f / 42000) }
+    val start = withFrameNanos { it }
+    while (true) withFrameNanos { now ->
+      clock.floatValue = phase + (now - start) % 72000000000L * (6.2831855f / 72000000000L)
     }
   }
-  val stars = remember {
-    val random = Random(31)
-    List(48) { Offset(random.nextFloat(), random.nextFloat()) }
-  }
-  val ribbon = remember(black) {
-    val steps = 512
-    val shades = IntArray(steps) { i ->
-      val x = i.toFloat() / steps
-      val glint = sin(x * 13f)
-      val opacity = .018f + .2f * (1f - x) * (1f - x) + .065f * glint * glint
-      Color.White.copy(if (black) opacity * .24f else opacity).toArgb()
+  val window = androidx.activity.compose.LocalActivity.current?.window
+  if (move && window != null && android.os.Build.VERSION.SDK_INT < 35) {
+    DisposableEffect(window) {
+      val display = window.decorView.display
+      val mode = display?.mode
+      val rate = display?.supportedModes?.filter {
+        mode != null && it.physicalWidth == mode.physicalWidth && it.physicalHeight == mode.physicalHeight && it.refreshRate <= 121f
+      }?.maxOfOrNull { it.refreshRate } ?: 0f
+      val previous = window.attributes.preferredRefreshRate
+      if (rate > 60.5f) window.attributes = window.attributes.apply { preferredRefreshRate = rate }
+      onDispose {
+        if (rate > 60.5f) window.attributes = window.attributes.apply { preferredRefreshRate = previous }
+      }
     }
-    Bitmap.createBitmap(shades, 1, steps, Bitmap.Config.ARGB_8888)
   }
-  Spacer(Modifier.fillMaxSize().graphicsLayer().drawWithCache {
+  val silk = remember {
+    val shades = IntArray(512) { i ->
+      val x = i / 511f
+      val edge = minOf(x, 1f - x)
+      val light = .10f + .33f * (1f - edge * 5).coerceAtLeast(0f) + .42f * (1f - edge * 22).coerceAtLeast(0f)
+      Color.White.copy(light * (edge * 95).coerceAtMost(1f)).toArgb()
+    }
+    Bitmap.createBitmap(shades, 1, shades.size, Bitmap.Config.ARGB_8888)
+  }
+  val speed = if (move) Modifier.preferredFrameRate(FrameRateCategory.High) else Modifier
+  Spacer(Modifier.fillMaxSize().drawWithCache {
+    val tint = tone.value
+    val top = lerp(tint, Color(0xFF000218), if (night) .89f else .69f)
+    val horizon = lerp(tint, Color(0xFF010829), if (night) .63f else .46f)
+    val floor = lerp(tint, Color(0xFF7979AD), .30f)
+    val sky = Brush.verticalGradient(0f to top, .55f to horizon, 1f to lerp(floor, Color.Black, if (night) .39f else .12f))
+    val glow = Brush.radialGradient(listOf(lerp(tint, Color.White, .35f).copy(.28f), Color.Transparent),
+      Offset(0f, size.height * .6f), size.minDimension * .73f)
+    onDrawBehind {
+      if (black) drawRect(Color.Black) else {
+        drawRect(sky)
+        drawRect(glow)
+      }
+    }
+  }.graphicsLayer().then(speed).drawWithCache {
     val w = size.width
     val h = size.height
-    val tint = tone.value
-    val base = if (black) Color.Black else lerp(tint, Color(0xFF020818), if (night) .90f else .71f)
-    val color = if (black) base else lerp(tint, Color(0xFF030814), if (night) .66f else .1f)
-    val sky = Brush.verticalGradient(0f to base, .35f to lerp(base, color, .65f), .59f to color, 1f to lerp(base, Color.Black, .45f))
-    val glow = Brush.radialGradient(listOf(lerp(tint, Color.White, .4f).copy(.2f), Color.Transparent),
-      Offset(w * .77f, h * .43f), w * .85f)
-    val path = Path()
-    val columns = 48
-    val vertices = FloatArray(4 * (columns + 1))
-    val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
-    val light = lerp(tint, Color.White, .86f)
-    val span = minOf(h * .21f, w * .42f)
+    val center = h * .53f
+    val span = minOf(h * .175f, w * .31f)
     val unit = minOf(w, h) / 400
+    val columns = 36
+    val vertices = FloatArray(4 * (columns + 1))
+    val track = FloatArray(columns + 1)
+    val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+    val spark = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+      color = android.graphics.Color.WHITE
+      strokeCap = android.graphics.Paint.Cap.ROUND
+    }
+    val random = Random(31)
+    val seeds = FloatArray(3 * 96) { random.nextFloat() }
+    val dust = FloatArray(2 * 96)
     onDrawBehind {
       val t = clock.floatValue
-      drawRect(sky)
-      if (!black) drawRect(glow)
-      val center = h * .445f
-      val drift = .41f * sin(t) + .1f * sin(3 * t)
-      val fold = .36f * cos(t * 2)
-      fun curve(x: Float, edge: Float): Float {
-        val y = 1f - x
-        val l = -.68f + drift + .62f * edge
-        val r = .24f + fold + edge * .86f
-        val a = 1.24f + fold - .47f * edge
-        val b = -.56f + drift + .92f * edge
-        return center + span * (y * y * y * l + 3 * y * y * x * a + 3 * y * x * x * b + x * x * x * r)
-      }
-      for (i in 0..columns) {
-        val x = i.toFloat() / columns
-        val end = 2 * (i + columns + 1)
-        vertices[i * 2] = w * x
-        vertices[i * 2 + 1] = curve(x, 0f)
-        vertices[end] = w * x
-        vertices[end + 1] = curve(x, 1f)
-      }
-      drawContext.canvas.nativeCanvas.drawBitmapMesh(ribbon, columns, 1, vertices, 0, null, 0, paint)
-      for (i in 0..3) {
-        val edge = i * .123f - .17f + sin(t + i) * .14f
-        path.rewind()
-        path.moveTo(0f, curve(0f, edge))
-        for (j in 1..columns) {
-          val x = j.toFloat() / columns
-          path.lineTo(x * w, curve(x, edge))
+      val canvas = drawContext.canvas.nativeCanvas
+      for (band in 0..2) {
+        val delay = band * .34f
+        val left = .65f * sin(3 * t + delay) - .16f
+        val crest = .95f * cos(4 * t + delay) + .33f * sin(6 * t - delay)
+        val trough = -.91f * cos(3 * t - delay) + .34f * sin(5 * t + delay)
+        val right = .70f * sin(3 * t + 2.8f - delay)
+        val twist = cos(4 * t + 1.8f * band)
+        val width = .39f - band * .115f
+        for (i in 0..columns) {
+          val x = i.toFloat() / columns
+          val y = 1f - x
+          val height = y * y * (left * y + 3 * crest * x) + x * x * (3 * trough * y + right * x)
+          val mid = center + span * height
+          val edge = span * width * (.82f + .55f * twist * (1 - 2 * x) + .37f * y * y)
+          val bottom = 2 * (i + columns + 1)
+          vertices[2 * i] = w * x
+          vertices[2 * i + 1] = mid - edge
+          vertices[bottom] = w * x
+          vertices[bottom + 1] = mid + edge
+          if (band == 0) track[i] = mid
         }
-        drawPath(path, light, alpha = if (black) .04f else .15f - .017f * i,
-          style = androidx.compose.ui.graphics.drawscope.Stroke(unit * .55f))
+        paint.alpha = if (black) 12 else 84 + band * 6
+        canvas.drawBitmapMesh(silk, columns, 1, vertices, 0, null, 0, paint)
       }
-      if (!black) for ((i, point) in stars.withIndex()) {
-        val x = w * ((point.x + t / 6.2831855f) % 1f)
-        val y = center + span * (point.y * 2.5f - 1.15f + .33f * cos(i + t))
-        val alpha = (.27f + .22f * sin(i + t * 5)) * (1 - kotlin.math.abs(point.y - .5f) * 1.8f)
-        val radius = unit * (.5f + point.x)
-        drawCircle(Color.White, radius, Offset(x, y), alpha)
+      if (!black) for (group in 0..2) {
+        val drift = t * (group + 1) / 6.2831855f
+        val lift = .26f * sin(5 * t + group)
+        for (i in group * 32 until group * 32 + 32) {
+          val f = (seeds[i] + drift) % 1f
+          val x = f * f
+          val j = (x * columns).toInt().coerceAtMost(columns - 1)
+          val line = track[j] + (track[j + 1] - track[j]) * (x * columns - j)
+          val spread = seeds[i + 192] * seeds[i + 192] * 2.6f
+          dust[2 * i] = x * w
+          dust[2 * i + 1] = line + span * ((seeds[i + 96] - .5f) * (.44f + spread) + lift * (1 - x))
+        }
+        spark.strokeWidth = unit * (1.2f + group * 1.1f)
+        spark.alpha = (103 - group * 30 + 26 * sin(9 * t + group * 2)).toInt()
+        canvas.drawPoints(dust, group * 64, 64, spark)
       }
     }
   })

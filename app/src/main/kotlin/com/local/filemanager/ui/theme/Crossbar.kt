@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import com.local.filemanager.R
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
 internal class Channel(
@@ -133,7 +134,7 @@ internal fun Crossbar(
   fun switch(index: Int) {
     scope.launch {
       val target = index.coerceIn(channels.indices)
-      if (motion) pager.animateScrollToPage(target, animationSpec = tween(235)) else pager.scrollToPage(target)
+      if (motion) pager.animateScrollToPage(target, animationSpec = tween(210, easing = FastOutSlowInEasing)) else pager.scrollToPage(target)
     }
   }
   fun step(delta: Int) {
@@ -162,8 +163,11 @@ internal fun Crossbar(
     val pivot = if (wide) maxWidth * .25f else maxOf(space * 1.48f, maxWidth * .22f)
     val extent = if (wide) 54.dp else 72.dp
     val header = if (wide) 84.dp else 116.dp
-    val threshold = with(LocalDensity.current) { (space * .4f).toPx() }
-    var drag by remember { mutableFloatStateOf(0f) }
+    val spacing = with(LocalDensity.current) { space.toPx() }
+    val direction = if (rtl) -1f else 1f
+    val drag = rememberDraggableState { delta ->
+      pager.dispatchRawDelta(-delta * pager.layoutInfo.pageSize / spacing)
+    }
     val inset = if (wide) 0.dp else minOf(132.dp, maxHeight * .125f)
     Column {
       val previous = entries.getOrNull(row - 1)
@@ -179,25 +183,24 @@ internal fun Crossbar(
         }
       }
       Box(Modifier.fillMaxWidth().height(header).selectableGroup()
-        .draggable(rememberDraggableState { drag += it }, Orientation.Horizontal, reverseDirection = rtl,
-          onDragStarted = { drag = 0f }, onDragStopped = { speed ->
-            if (abs(drag) > threshold || abs(speed) > 400) switch(page + if (drag < 0f) 1 else -1)
-            drag = 0f
+        .draggable(drag, Orientation.Horizontal, reverseDirection = rtl,
+          onDragStarted = { pager.stopScroll() }, onDragStopped = { speed ->
+            val coast = (speed * .09f / spacing).coerceIn(-.6f, .6f)
+            switch((pager.currentPage + pager.currentPageOffsetFraction - coast).roundToInt())
           })) {
         SoundEffectOnInteraction(enabled = false) {
           channels.forEachIndexed { index, group ->
             val selected = index == page
             val title = stringResource(group.id)
-            val glow by animateFloatAsState(if (selected) 1f else .61f, if (motion) tween(170) else snap())
-            Box(Modifier.offset {
-              val position = index - pager.currentPage - pager.currentPageOffsetFraction
-              IntOffset((pivot - space / 2 + space * position).roundToPx() + drag.coerceIn(-threshold * 2, threshold * 2).toInt(), 0)
-            }.width(space).height(extent).semantics { contentDescription = title }
+            Box(Modifier.offset(x = pivot - space / 2).width(space).height(extent).graphicsLayer {
+              translationX = direction * spacing * (index - pager.currentPage - pager.currentPageOffsetFraction)
+            }.semantics { contentDescription = title }
               .selectable(selected, remember { MutableInteractionSource() }, null, role = Role.Tab) { switch(index) },
               contentAlignment = Alignment.Center) {
               Symbol(group.icon, Modifier.size(extent).graphicsLayer {
-                alpha = if (selected) 1f else .8f
-                scaleX = glow * 1.38f
+                val distance = abs(index - pager.currentPage - pager.currentPageOffsetFraction).coerceAtMost(1f)
+                alpha = 1f - .26f * distance
+                scaleX = 1.38f - .54f * distance
                 scaleY = scaleX
               }, selected)
             }
@@ -205,6 +208,7 @@ internal fun Crossbar(
         }
         val span = (pivot * 2 - 8.dp).coerceAtMost(260.dp)
         Text(stringResource(channels[page].id), Modifier.offset(x = pivot - span / 2, y = extent).width(span)
+          .graphicsLayer { alpha = 1f - 1.65f * abs(pager.currentPageOffsetFraction) }
           .clearAndSetSemantics {}, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
           color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis,
           style = MaterialTheme.typography.titleMedium.copy(shadow = Shadow(Color.Black, Offset(1f, 2f), 6f)))
@@ -215,7 +219,11 @@ internal fun Crossbar(
         BoxWithConstraints(Modifier.fillMaxSize()) {
           val bottom = (maxHeight - if (wide) 54.dp else 70.dp).coerceAtLeast(0.dp)
           val offset = pivot - if (wide) 31.dp else 39.dp
-          LazyColumn(Modifier.fillMaxSize(), state = scroll,
+          LazyColumn(Modifier.fillMaxSize().graphicsLayer {
+            val distance = pager.currentPage - index + pager.currentPageOffsetFraction
+            translationX = direction * size.width * .72f * distance
+            alpha = (1f - abs(distance) * 1.7f).coerceIn(0f, 1f)
+          }, state = scroll,
             contentPadding = PaddingValues(start = offset, bottom = bottom),
             flingBehavior = rememberSnapFlingBehavior(scroll, SnapPosition.Start)) {
             itemsIndexed(group.items) { row, entry ->
