@@ -54,7 +54,6 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -100,7 +99,9 @@ import com.local.filemanager.data.formatDuration
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.LocalGlass
-import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.AeroOrb
+import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
 import java.text.NumberFormat
@@ -149,7 +150,8 @@ fun VideoPlayerScreen(
   var fill by rememberSaveable { mutableStateOf(false) }
   var locked by rememberSaveable { mutableStateOf(false) }
   val glass = LocalGlass.current
-  val xmb = LocalXmb.current
+  val style = playerStyle()
+  val xmb = style == Style.Xmb
 
   // Seek-bar scrubbing; non-null while the thumb is being dragged (0..1).
   var scrubFraction by remember { mutableStateOf<Float?>(null) }
@@ -282,6 +284,8 @@ fun VideoPlayerScreen(
       if (!state.error && tracks.enabled) {
         val controls = when {
           !hudVisible || locked -> 0.dp
+          style != null && !wide && maxHeight >= 520.dp -> 210.dp
+          style != null && wide && maxHeight >= 340.dp -> 142.dp
           wide -> 60.dp
           else -> 116.dp
         }
@@ -435,7 +439,7 @@ fun VideoPlayerScreen(
         val wide = maxWidth >= 600.dp
         val controls = @Composable {
           Options(
-            embedded = wide && glass,
+            embedded = wide && (glass || style != null),
             muted = state.volume == 0f,
             speed = state.speed,
             looping = state.looping,
@@ -463,17 +467,25 @@ fun VideoPlayerScreen(
             .fillMaxWidth()
             .displayCutoutPadding()
             .padding(horizontal = if (glass) 12.dp else 6.dp, vertical = if (glass) 10.dp else 4.dp)
-            .crystal(dark = true),
+            .controls(style.takeIf { it == Style.Aero }, video = true).crystal(dark = true),
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) {
+          if (style == Style.Aero) AeroOrb(true, R.string.player_back, onBack)
+          else IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) {
             if (xmb) Symbol(R.drawable.xmb_glyph_circle, Modifier.size(25.dp)) else BackArrowGlyph(tint = Color.White)
           }
           if (xmb && !wide) Symbol(R.drawable.xmb_video, Modifier.size(36.dp))
+          if (style == Style.Dots) Box(Modifier.size(8.dp).background(Signal, CircleShape))
+          if (style == Style.Metro) Box(Modifier.size(4.dp, 23.dp).background(MaterialTheme.colorScheme.primaryContainer))
           Text(
             text = viewModel.title ?: stringResource(R.string.player_video_title),
             color = Color.White,
-            style = MaterialTheme.typography.titleMedium,
+            style = when (style) {
+              Style.Dots -> MaterialTheme.typography.titleLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif)
+              Style.Metro -> MaterialTheme.typography.headlineSmall
+              Style.Xmb -> MaterialTheme.typography.titleLarge
+              else -> MaterialTheme.typography.titleMedium
+            },
             maxLines = 1,
             overflow = TextOverflow.MiddleEllipsis,
             modifier = Modifier
@@ -515,52 +527,75 @@ fun VideoPlayerScreen(
             state.isPlaying -> R.string.player_pause
             else -> R.string.player_play
           }
-          val buttons = IconButtonDefaults.filledIconButtonColors(
-            containerColor = if (glass) Color.Transparent else Color.Black.copy(alpha = 0.72f),
-            contentColor = Color.White,
-            disabledContentColor = Color.White.copy(alpha = 0.48f),
-          )
-          val playShape = if (xmb) RoundedCornerShape(4.dp) else if (state.isPlaying) RoundedCornerShape(22.dp) else CircleShape
-          Row(
-            modifier = Modifier.align(Alignment.Center).displayCutoutPadding().padding(bottom = if (wide) 0.dp else 48.dp),
-            horizontalArrangement = Arrangement.spacedBy(20.dp),
-            verticalAlignment = Alignment.CenterVertically,
-          ) {
-            FilledIconButton(
-              onClick = { jump(false) },
-              enabled = state.seekable,
-              modifier = Modifier.size(52.dp).crystal(dark = true),
-              colors = buttons,
-            ) {
-              Icon(Icons.Rounded.Replay10, stringResource(R.string.video_back), Modifier.size(30.dp))
+          val play = {
+            touch()
+            if (state.hasEnded) viewModel.replay() else viewModel.togglePlayPause()
+          }
+          val glyph = @Composable {
+            val icon = Modifier.size(36.dp)
+            when {
+              state.isBuffering -> CircularProgressIndicator(modifier = icon, color = Color.White, strokeWidth = 3.dp)
+              state.hasEnded -> ReplayGlyph(icon)
+              state.isPlaying -> PauseGlyph(icon)
+              else -> PlayGlyph(icon)
             }
-            FilledIconButton(
-              onClick = {
-                touch()
-                if (state.hasEnded) viewModel.replay() else viewModel.togglePlayPause()
-              },
-              modifier = Modifier.size(72.dp).crystal(playShape, dark = true).label(action),
-              colors = buttons,
-              shapes = IconButtonDefaults.shapes(
-                shape = playShape,
-                pressedShape = RoundedCornerShape(16.dp),
-              ),
+          }
+          if (style != null) {
+            val docked = if (wide) maxHeight >= 340.dp else maxHeight >= 520.dp
+            val bottom = if (!docked) 0.dp else if (wide) 60.dp else 122.dp
+            Row(
+              Modifier.align(if (docked) Alignment.BottomCenter else Alignment.Center).displayCutoutPadding()
+                .padding(bottom = bottom).controls(style, video = true).padding(horizontal = 12.dp, vertical = 4.dp),
+              horizontalArrangement = Arrangement.spacedBy(14.dp),
+              verticalAlignment = Alignment.CenterVertically,
             ) {
-              val icon = Modifier.size(36.dp)
-              when {
-                state.isBuffering -> CircularProgressIndicator(modifier = icon, color = Color.White, strokeWidth = 3.dp)
-                state.hasEnded -> ReplayGlyph(icon)
-                state.isPlaying -> PauseGlyph(icon)
-                else -> PlayGlyph(icon)
+              Transport(style, R.string.video_back, { jump(false) }, state.seekable, video = true) {
+                Icon(Icons.Rounded.Replay10, null, Modifier.size(26.dp), it)
+              }
+              Transport(style, action, play, main = true, video = true) { glyph() }
+              Transport(style, R.string.video_forward, { jump(true) }, state.seekable, video = true) {
+                Icon(Icons.Rounded.Forward10, null, Modifier.size(26.dp), it)
               }
             }
-            FilledIconButton(
-              onClick = { jump(true) },
-              enabled = state.seekable,
-              modifier = Modifier.size(52.dp).crystal(dark = true),
-              colors = buttons,
+          } else {
+            val buttons = IconButtonDefaults.filledIconButtonColors(
+              containerColor = if (glass) Color.Transparent else Color.Black.copy(alpha = 0.72f),
+              contentColor = Color.White,
+              disabledContentColor = Color.White.copy(alpha = 0.48f),
+            )
+            val playShape = if (state.isPlaying) RoundedCornerShape(22.dp) else CircleShape
+            Row(
+              modifier = Modifier.align(Alignment.Center).displayCutoutPadding().padding(bottom = if (wide) 0.dp else 48.dp),
+              horizontalArrangement = Arrangement.spacedBy(20.dp),
+              verticalAlignment = Alignment.CenterVertically,
             ) {
-              Icon(Icons.Rounded.Forward10, stringResource(R.string.video_forward), Modifier.size(30.dp))
+              FilledIconButton(
+                onClick = { jump(false) },
+                enabled = state.seekable,
+                modifier = Modifier.size(52.dp).crystal(dark = true),
+                colors = buttons,
+              ) {
+                Icon(Icons.Rounded.Replay10, stringResource(R.string.video_back), Modifier.size(30.dp))
+              }
+              FilledIconButton(
+                onClick = play,
+                modifier = Modifier.size(72.dp).crystal(playShape, dark = true).label(action),
+                colors = buttons,
+                shapes = IconButtonDefaults.shapes(
+                  shape = playShape,
+                  pressedShape = RoundedCornerShape(16.dp),
+                ),
+              ) {
+                glyph()
+              }
+              FilledIconButton(
+                onClick = { jump(true) },
+                enabled = state.seekable,
+                modifier = Modifier.size(52.dp).crystal(dark = true),
+                colors = buttons,
+              ) {
+                Icon(Icons.Rounded.Forward10, stringResource(R.string.video_forward), Modifier.size(30.dp))
+              }
             }
           }
         }
@@ -580,14 +615,9 @@ fun VideoPlayerScreen(
               .padding(horizontal = if (glass) 10.dp else 0.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Text(
-              text = formatDuration(position),
-              color = Color.White,
-              style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
-              maxLines = 1,
-              modifier = Modifier.padding(horizontal = 4.dp),
-            )
-            Slider(
+            Timecode(formatDuration(position), Color.White, Modifier.padding(horizontal = 4.dp))
+            Timeline(
+              video = true,
               value = scrubFraction ?: progress,
               onValueChange = { value ->
                 if (duration > 0L) {
@@ -611,14 +641,7 @@ fun VideoPlayerScreen(
               modifier = Modifier.weight(1f).label(R.string.player_seek),
               enabled = state.seekable && duration > 0L,
             )
-            Text(
-              text = if (duration > 0L) formatDuration(duration) else "--:--",
-              color = Color.White,
-              style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
-              maxLines = 1,
-              textAlign = TextAlign.End,
-              modifier = Modifier.padding(horizontal = 4.dp),
-            )
+            Timecode(if (duration > 0L) formatDuration(duration) else "--:--", Color.White, Modifier.padding(horizontal = 4.dp))
           }
           if (!wide) {
             Box(Modifier.align(Alignment.BottomCenter).displayCutoutPadding().padding(bottom = 8.dp)) {
@@ -675,7 +698,8 @@ private fun Options(
   val current = "${numbers.format(speed)}×"
 
   Row(
-    modifier = (if (embedded) Modifier else Modifier.plate()).padding(horizontal = 6.dp),
+    modifier = (if (embedded) Modifier else playerStyle()?.let { Modifier.controls(it, video = true) }
+      ?: Modifier.plate()).padding(horizontal = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(4.dp),
   ) {
@@ -749,7 +773,7 @@ private fun DragHintOverlay(hint: DragHint, modifier: Modifier = Modifier) {
 
 @Composable
 private fun Modifier.plate(shape: RoundedCornerShape = RoundedCornerShape(50)): Modifier =
-  if (LocalXmb.current) background(Brush.verticalGradient(listOf(Color(0xC1384555), Color(0xD709111B))), RoundedCornerShape(3.dp))
+  if (playerStyle() == Style.Xmb) background(Brush.verticalGradient(listOf(Color(0xC1384555), Color(0xD709111B))), RoundedCornerShape(3.dp))
   else if (LocalGlass.current) crystal(shape, dark = true) else clip(shape).background(Color.Black.copy(alpha = 0.72f))
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {
