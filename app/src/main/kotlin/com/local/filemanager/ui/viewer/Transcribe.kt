@@ -42,6 +42,7 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
     ?: speechPacks.first { it.language == "en-us" }) }
   var installed by remember(pack) { mutableStateOf(pack.installed(context)) }
   var rows by remember { mutableStateOf(emptyList<Cue>()) }
+  var editing by remember { mutableStateOf<Cue?>(null) }
   var search by remember { mutableStateOf("") }
   var limit by remember(search) { mutableIntStateOf(40) }
   val filtered = remember(search, rows) { rows.filter { it.text.contains(search, true) } }
@@ -98,6 +99,24 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
   fun dismiss() {
     val active = job
     if (active == null) close() else active.cancel()
+  }
+  editing?.let { cue ->
+    var text by remember(cue) { mutableStateOf(cue.text) }
+    WindowPrompt({ editing = null }, title = {
+      Text(stringResource(R.string.luna_edit) + " · " + formatDuration(cue.start))
+    }, text = {
+      EntryField(text, { text = it }, Modifier.fillMaxWidth(), singleLine = true)
+    }, confirmButton = {
+      ActionButton({
+        val next = cue.copy(text = text.replace('\n', ' ').replace('\r', ' ').trim())
+        rows = rows.map { if (it === cue) next else it }
+        if (playing == cue) playing = next
+        saved = null
+        editing = null
+      }, enabled = text.isNotBlank()) { Text(stringResource(R.string.editor_save)) }
+    }, dismissButton = {
+      PearlButton({ editing = null }) { Text(stringResource(R.string.rename_cancel)) }
+    })
   }
   BrowserSheet(stringResource(R.string.transcribe), ::dismiss) {
     Detail(file.name)
@@ -163,6 +182,9 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
             Text(formatDuration(cue.start), Modifier.padding(end = 10.dp), color = MaterialTheme.colorScheme.primary)
           }
           SelectionContainer(Modifier.weight(1f)) { Text(cue.text, Modifier.padding(vertical = 6.dp)) }
+          if (job == null) ToolButton({ editing = cue }) {
+            Icon(Icons.Rounded.Edit, stringResource(R.string.luna_edit))
+          }
         }
       }
       if (filtered.size > limit) PearlButton({ limit += 40 }) { Text(stringResource(R.string.find_more)) }
