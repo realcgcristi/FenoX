@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Sync
 import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.icons.Icon
@@ -163,6 +164,7 @@ private class Drop(val source: Pane, val target: Pane) {
 @Composable
 internal fun Dual(
   path: String,
+  workspace: String? = null,
   onClose: () -> Unit,
   onBrowse: (String) -> Unit,
   onOpen: (FileEntry, List<FileEntry>) -> Unit,
@@ -171,8 +173,8 @@ internal fun Dual(
   val settings = SettingsStore.get(context)
   val hidden by settings.hidden.collectAsStateWithLifecycle()
   val base = Environment.getExternalStorageDirectory().absolutePath
-  val saved = remember(path) {
-    if (settings.restoreTabs && settings.recording) runCatching { org.json.JSONObject(settings.panes) }
+  val saved = remember(path, workspace) {
+    if ((workspace != null || settings.restoreTabs) && settings.recording) runCatching { org.json.JSONObject(workspace ?: settings.panes) }
       .getOrNull()?.takeIf { it.optString("source") == path } else null
   }
   fun side(key: String, fallback: String) = saved?.optString(key)?.takeIf {
@@ -275,6 +277,14 @@ internal fun Dual(
           Text(stringResource(R.string.dual_transfer))
         }
       } else {
+        val tabs = LocalTabs.current
+        if (tabs != null && settings.recording && listOf(path, first.folder.path, second.folder.path).none { "/." in it }) {
+          IconButton(onClick = {
+            tabs.panes = org.json.JSONObject().put("source", path).put("first", first.folder.path)
+              .put("second", second.folder.path).put("primary", primary)
+            tabs.workspaces = true
+          }) { Icon(Icons.Rounded.Dashboard, stringResource(R.string.workspaces)) }
+        }
         com.local.filemanager.ui.home.ConnectedButton(active.folder.path)
         IconButton(
           modifier = Modifier.crystal(),

@@ -148,7 +148,12 @@ private fun Destinations(settingsStore: SettingsStore) {
   val independent = activity is FolderWindow
   val trail = remember { Trail() }
   val tabs = remember(backStack, settingsStore) {
-    Tabs(settingsStore, independent) { stack ->
+    Tabs(settingsStore, independent, { stack, panes ->
+      trail.forward.clear()
+      while (backStack.size > 1) backStack.removeLastOrNull()
+      backStack.addAll(stack)
+      if (panes != null) backStack.add(DualFolders(stack.last().path ?: root, panes))
+    }) { stack ->
       trail.forward.clear()
       while (backStack.lastOrNull() is Browser) backStack.removeLastOrNull()
       backStack.addAll(stack)
@@ -169,7 +174,8 @@ private fun Destinations(settingsStore: SettingsStore) {
     }
     launched = true
   }
-  if (tabs.visible) TabPicker(tabs)
+  if (tabs.workspaces) com.local.filemanager.ui.browser.Workspaces(tabs, settingsStore)
+  else if (tabs.visible) TabPicker(tabs)
   LaunchedEffect(tabs) {
     settingsStore.moved.collect { move ->
       trail.remap(move)
@@ -417,6 +423,7 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<DualFolders> { key ->
               Dual(
                 path = key.path,
+                workspace = key.workspace,
                 onClose = ::goBack,
                 onBrowse = {
                   goBack()

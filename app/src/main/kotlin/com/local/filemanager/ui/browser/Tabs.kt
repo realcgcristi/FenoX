@@ -42,7 +42,12 @@ internal val LocalTabs = staticCompositionLocalOf<Tabs?> { null }
 internal fun Browser.remap(move: SettingsStore.Relocation) =
   copy(path = path?.let { move(it, tab) }, reveal = reveal?.let { move(it, tab) })
 
-internal class Tabs(private val settings: SettingsStore, private val independent: Boolean = false, private val change: (List<Browser>) -> Unit) {
+internal class Tabs(
+  private val settings: SettingsStore,
+  private val independent: Boolean = false,
+  private val load: (List<Browser>, String?) -> Unit = { _, _ -> },
+  private val change: (List<Browser>) -> Unit,
+) {
   val root = Environment.getExternalStorageDirectory().path
   val entries = mutableStateListOf<Browser>()
   private val stacks = mutableMapOf<Long, List<Browser>>()
@@ -55,6 +60,8 @@ internal class Tabs(private val settings: SettingsStore, private val independent
   var active by mutableLongStateOf(0L)
     private set
   var visible by mutableStateOf(false)
+  var workspaces by mutableStateOf(false)
+  var panes: JSONObject? = null
   var restore by mutableStateOf(settings.restoreTabs)
     private set
   val canReopen get() = closed.isNotEmpty()
@@ -66,6 +73,10 @@ internal class Tabs(private val settings: SettingsStore, private val independent
 
   init {
     val saved = if (independent) JSONArray() else runCatching { JSONArray(settings.tabs) }.getOrNull() ?: JSONArray()
+    read(saved)
+  }
+
+  private fun read(saved: JSONArray) {
     for (index in 0 until minOf(saved.length(), 48)) {
       val fields = saved.optJSONObject(index) ?: continue
       val id = fields.optLong("id")
@@ -100,8 +111,7 @@ internal class Tabs(private val settings: SettingsStore, private val independent
     save()
   }
 
-  private fun save() {
-    if (independent || settings.paused.value) return
+  private fun snapshot(): JSONArray {
     val array = JSONArray()
     val keep = entries.filter { it.tab != active }.take(47).mapTo(mutableSetOf(active)) { it.tab }
     entries.filter { it.tab in keep }.forEach { tab ->
@@ -116,8 +126,57 @@ internal class Tabs(private val settings: SettingsStore, private val independent
       }
       array.put(fields)
     }
-    val text = array.toString()
+    return array
+  }
+
+  private fun save() {
+    if (independent || settings.paused.value) return
+    val text = snapshot().toString()
     if (text != settings.tabs) settings.tabs = text
+  }
+
+  fun capture(): JSONObject? {
+    if (!settings.recording) return null
+    val rows = snapshot()
+    val paths = (0 until rows.length()).map { rows.getJSONObject(it).getString("path") }.toMutableSet()
+    if (paths.isEmpty()) return null
+    panes?.let { paths.add(it.getString("first")); paths.add(it.getString("second")) }
+    val views = JSONArray()
+    for (path in paths.filter(::valid)) {
+      views.put(JSONObject().put("path", path).put("grid", settings.grid(path))
+        .put("sort", settings.order(path)).put("columns", settings.columns(path)))
+    }
+    return JSONObject().put("tabs", rows).put("views", views).put("panes", panes)
+  }
+
+  fun apply(workspace: JSONObject) {
+    if (!settings.recording) return
+    val saved = workspace.getJSONArray("tabs")
+    val rows = JSONArray()
+    val ids = mutableMapOf<Long, Long>()
+    for (i in 0 until saved.length()) {
+      val row = JSONObject(saved.getJSONObject(i).toString())
+      if (!valid(row.optString("path"))) continue
+      row.put("id", ids.getOrPut(row.getLong("id")) { ++sequence })
+      if (row.has("group")) row.put("group", ids.getOrPut(row.getLong("group")) { ++sequence })
+      rows.put(row)
+    }
+    if (rows.length() == 0) return
+    val views = workspace.getJSONArray("views")
+    for (i in 0 until views.length()) {
+      val view = views.getJSONObject(i)
+      val path = view.getString("path")
+      if (!valid(path)) continue
+      settings.layout(path, view.getBoolean("grid"), view.optString("sort").takeIf { it.isNotBlank() })
+      settings.columns(path, view.optInt("columns"))
+    }
+    entries.toList().filterNot { isPrivate(it.tab) }.forEach { remove(it.tab) }
+    active = 0L
+    read(rows)
+    save()
+    workspaces = false
+    visible = false
+    load(stacks.getValue(active), workspace.optJSONObject("panes")?.toString())
   }
 
   fun target(path: String): Browser {
@@ -313,6 +372,10 @@ internal fun TabPicker(tabs: Tabs) {
     val store = SettingsStore.get(androidx.compose.ui.platform.LocalContext.current)
     val paused by store.paused.collectAsStateWithLifecycle()
     Option(R.string.new_tab, Icons.Rounded.Add) { tabs.new() }
+    if (!paused && !tabs.isPrivate(tabs.active)) Option(R.string.workspaces, Icons.Rounded.Dashboard) {
+      tabs.panes = null
+      tabs.workspaces = true
+    }
     com.local.filemanager.ui.home.ConnectedButton(tabs.entries.firstOrNull { it.tab == tabs.active }?.path ?: tabs.root, labeled = true)
     Option(R.string.tab_private, Icons.Rounded.Lock) { tabs.new(secret = true) }
     if (tabs.canReopen) Option(R.string.tab_reopen, Icons.Rounded.Restore) { tabs.reopen() }

@@ -486,6 +486,10 @@ class SettingsStore private constructor(context: Context) {
     get() = prefs.getString("workspace_panes", null) ?: ""
     set(value) { if (recording && "/." !in value && panes != value) prefs.edit { putString("workspace_panes", value) } }
 
+  internal var workspaces: String
+    get() = prefs.getString("named_workspaces", null) ?: "{}"
+    set(value) { prefs.edit { putString("named_workspaces", value) } }
+
   var tabs: String
     get() = prefs.getString("tabs", null) ?: "[]"
     set(value) { prefs.edit().putString("tabs", value).apply() }

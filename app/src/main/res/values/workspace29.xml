@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="workspaces">Workspaces</string>
+    <string name="workspace_detail">Save tabs, folder views and split panes. Opening a workspace replaces your current public tabs.</string>
+</resources>
