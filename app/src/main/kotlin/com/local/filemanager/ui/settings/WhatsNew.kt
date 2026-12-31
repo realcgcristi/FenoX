@@ -109,16 +109,23 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Note(Icons.Rounded.Palette, R.string.new_styles)
-        Note(Icons.Rounded.MusicNote, R.string.new_mini)
-        Note(Icons.Rounded.Lyrics, R.string.new_backing)
-        for (release in listOf("2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.DesktopWindows, "Aqua · Cover Flow")
+        Note(Icons.Rounded.FolderCopy, R.string.skip_identical_hint)
+        Note(Icons.AutoMirrored.Rounded.Undo, R.string.undo_replaced)
+        Note(Icons.Rounded.DriveFileMove, stringResource(R.string.batch_title) + " · " + stringResource(R.string.images_presets))
+        Note(Icons.Rounded.PictureAsPdf, "PDF · " + stringResource(R.string.action_open_with) + " · " + stringResource(R.string.editor_copy))
+        Note(Icons.Rounded.MusicNote, "M4A · AAC Main · ALAC")
+        for (release in listOf("2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
           }
-          if (show && release == "2.5") {
+          if (show && release == "2.5.1") {
+            Note(Icons.Rounded.Palette, R.string.new_styles)
+            Note(Icons.Rounded.MusicNote, R.string.new_mini)
+            Note(Icons.Rounded.Lyrics, R.string.new_backing)
+          } else if (show && release == "2.5") {
             Note(Icons.Rounded.SportsEsports, R.string.new_xmb)
             Note(Icons.Rounded.FolderCopy, R.string.new_device_copy)
             Note(Icons.Rounded.FolderZip, R.string.new_zip_preview)
@@ -166,9 +173,12 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
 }
 
 @Composable
-private fun Note(icon: ImageVector, note: Int) {
+private fun Note(icon: ImageVector, note: Int) = Note(icon, stringResource(note))
+
+@Composable
+private fun Note(icon: ImageVector, note: String) {
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
     Icon(icon, null, Modifier.padding(top = 2.dp))
-    Text(stringResource(note), style = MaterialTheme.typography.bodyMedium)
+    Text(note, style = MaterialTheme.typography.bodyMedium)
   }
 }
