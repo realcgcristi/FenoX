@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="device_send">Copy to USB, SD card or provider…</string>
     <string name="device_import">Copy a folder here</string>
     <string name="device_export">Copy this folder to…</string>
