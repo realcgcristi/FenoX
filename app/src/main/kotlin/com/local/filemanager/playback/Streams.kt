@@ -14,6 +14,7 @@ import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.common.Format
 import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer
+import androidx.media3.decoder.ffmpeg.FfmpegLibrary
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ForwardingRenderer
 import androidx.media3.exoplayer.RendererCapabilities
@@ -94,7 +95,8 @@ internal fun mediaPlayer(context: Context): ExoPlayer.Builder {
   val factory = DefaultDataSource.Factory(context, DataSource.Factory { StreamSource() })
   val platform = DefaultRenderersFactory(context).setEnableDecoderFallback(true)
   val sources = DefaultMediaSourceFactory(factory)
-  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+  // on nougat the native library may be missing required platform symbols
+  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O && !FfmpegLibrary.isAvailable()) {
     return ExoPlayer.Builder(context, platform).setMediaSourceFactory(sources)
   }
   platform.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
