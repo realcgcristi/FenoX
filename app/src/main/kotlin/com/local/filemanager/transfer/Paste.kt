@@ -131,7 +131,7 @@ internal object Paste {
     }.also { planning = it }
   }
 
-  private class Candidate(val source: File, val parent: File, val root: Int) {
+  private class Candidate(val source: File, val parent: File, val root: Int, var matching: Boolean = false) {
     val original = checkNotNull(version(source))
     val parentId = checkNotNull(stamp(parent.path, true))
   }
@@ -158,10 +158,11 @@ internal object Paste {
     val merged = mutableSetOf<String>()
     val steps = mutableListOf<Step>()
     val copying = clipboard.mode == ClipboardMode.Copy
-    var matching = false
+    var repeatMatching = false
     while (pending.isNotEmpty()) {
       currentCoroutineContext().ensureActive()
       val item = pending.removeFirst()
+      val matching = item.matching
       val source = item.source
       val parent = item.parent
       check(parent.available(root) && source.canonicalFile == source && !FileOperations.staging(source.path))
@@ -220,13 +221,15 @@ internal object Paste {
           current.value = null
           if (decision.repeat && decision.choice != Choice.Rename && decision.choice != Choice.Identical) choices[kind] = decision.choice
           decision
-        } else Decision(automatic, name, false, matching)
+        } else Decision(automatic, name, false, repeatMatching)
         check(version(source) == original && stamp(parent.path, true) == parentId && version(existing) == before)
         when (answer.choice) {
           Choice.Identical -> {
             check(comparable && !matching)
-            matching = true
+            // the standalone command covers the rest of the copy
             pending.addFirst(item)
+            pending.forEach { it.matching = true }
+            repeatMatching = true
             continue
           }
           Choice.Both, Choice.Rename -> {
@@ -244,10 +247,10 @@ internal object Paste {
           }
           Choice.Merge -> {
             check(merge && target.available(root))
-            matching = answer.matching
+            if (answer.repeat) repeatMatching = answer.matching
             merged += source.path
             for (file in checkNotNull(source.listFiles())) {
-              pending.addLast(Candidate(Trash.original(file.path), target, item.root))
+              pending.addLast(Candidate(Trash.original(file.path), target, item.root, answer.matching))
             }
             continue
           }
