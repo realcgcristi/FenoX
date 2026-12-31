@@ -15,6 +15,8 @@ import com.local.filemanager.ui.theme.LocalSounds
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.LocalConsole
+import com.local.filemanager.data.Style
 import com.local.filemanager.ui.browser.FinderFeedback
 import com.local.filemanager.ui.theme.turnstile
 import androidx.compose.animation.ContentTransform
@@ -189,6 +191,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val metro = LocalMetro.current
   val aero = LocalAero.current
   val aqua = LocalAqua.current
+  val console = LocalConsole.current
   val xmb = com.local.filemanager.ui.theme.LocalXmb.current
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
   val recovering = copyRecovery()
@@ -303,10 +306,10 @@ private fun Destinations(settingsStore: SettingsStore) {
         ),
         modifier = Modifier.fillMaxSize(),
         onBack = { goBack() },
-        transitionSpec = { transitionMode.screenTransition(direction, false, metro, aero, currentKey is Browser, xmb, aqua) },
-        popTransitionSpec = { transitionMode.screenTransition(direction, true, metro, aero, currentKey is Browser, xmb, aqua) },
+        transitionSpec = { transitionMode.screenTransition(direction, false, metro, aero, currentKey is Browser, xmb, aqua, console) },
+        popTransitionSpec = { transitionMode.screenTransition(direction, true, metro, aero, currentKey is Browser, xmb, aqua, console) },
         predictivePopTransitionSpec = { edge ->
-          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true, metro, aero, currentKey is Browser, xmb, aqua)
+          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true, metro, aero, currentKey is Browser, xmb, aqua, console)
         },
         entryProvider =
           entryProvider {
@@ -497,7 +500,7 @@ private fun Destinations(settingsStore: SettingsStore) {
 }
 
 private fun TransitionMode.screenTransition(
-  direction: Int, back: Boolean, metro: Boolean, aero: Boolean, folder: Boolean, xmb: Boolean, aqua: Boolean,
+  direction: Int, back: Boolean, metro: Boolean, aero: Boolean, folder: Boolean, xmb: Boolean, aqua: Boolean, console: Style?,
 ): ContentTransform {
   if (this == TransitionMode.Instant) return EnterTransition.None togetherWith ExitTransition.None
   if (xmb) {
@@ -505,6 +508,21 @@ private fun TransitionMode.screenTransition(
     val enter = slideInHorizontally(tween(265)) { sign * it / 3 } + fadeIn(tween(160, 90))
     val exit = slideOutHorizontally(tween(190)) { -sign * it / 3 } + fadeOut(tween(135))
     return enter togetherWith exit
+  }
+  if (console == Style.Vita) {
+    val sign = if (back) -direction else direction
+    val settle = spring<androidx.compose.ui.unit.IntOffset>(.91f, 495f)
+    val enter = slideInHorizontally(settle) { sign * it / 2 } + fadeIn(tween(160))
+    val exit = slideOutHorizontally(tween(185)) { -sign * it / 4 } + fadeOut(tween(150))
+    return enter togetherWith exit
+  }
+  if (console == Style.Wii || console == Style.ThreeDS) {
+    val depth = if (folder) .94f else if (console == Style.ThreeDS) .76f else .68f
+    val length = if (folder) 150 else 240
+    val enter = scaleIn(tween(length), initialScale = depth) + fadeIn(tween(length * 2 / 3))
+    val exit = scaleOut(tween(length), targetScale = depth) + fadeOut(tween(length * 3 / 4))
+    return if (back) (fadeIn(tween(length)) togetherWith exit).apply { targetContentZIndex = -1f }
+      else enter togetherWith fadeOut(tween(length * 3 / 4))
   }
   if (aqua) {
     if (folder) return fadeIn(tween(100)) togetherWith fadeOut(tween(110))

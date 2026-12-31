@@ -19,6 +19,11 @@ import com.local.filemanager.R
 
 @Composable
 internal fun AquaIcon(name: String, modifier: Modifier) {
+  val console = com.local.filemanager.ui.theme.LocalConsole.current
+  if (console != null) {
+    ConsoleIcon(console, name, modifier)
+    return
+  }
   val art = when (name) {
     "drive" -> R.drawable.aqua_drive
     "storage" -> R.drawable.aqua_storage

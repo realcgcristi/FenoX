@@ -87,6 +87,8 @@ internal val AquaNight: Boolean
 
 @Composable
 internal fun Modifier.alloy(title: Boolean = false): Modifier {
+  val console = LocalConsole.current
+  if (console != null) return consoleBar(console, title)
   val dark = AquaNight
   return drawWithCache {
     val top = if (dark) 0xFF626368 else 0xFFE9E9E9
@@ -111,6 +113,11 @@ internal fun AquaTitle(title: String, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun AquaTitle(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+  val console = LocalConsole.current
+  if (console != null) {
+    ConsoleTitle(console, modifier, content)
+    return
+  }
   val night = AquaNight
   Box(modifier.fillMaxWidth().alloy(true).heightIn(min = 32.dp).padding(horizontal = 10.dp)) {
     Canvas(Modifier.size(54.dp, 16.dp).align(Alignment.CenterStart)) {
@@ -152,6 +159,8 @@ internal val aquaBlue = Brush.verticalGradient(0f to Color(0xFF70AEF9), .46f to 
 
 @Composable
 internal fun Modifier.bezel(pressed: Boolean = false, active: Boolean = false): Modifier {
+  val console = LocalConsole.current
+  if (console != null) return consoleKey(console, pressed, active)
   val night = AquaNight
   val brush = when {
     pressed -> inset
@@ -198,7 +207,7 @@ internal fun AquaTool(
   val down by source.collectIsPressedAsState()
   Box(Modifier.size(48.dp).semantics { contentDescription = title; if (selected) this.selected = true }
     .clickable(source, null, enabled, role = Role.Button, onClick = click), contentAlignment = Alignment.Center) {
-    Box(Modifier.size(42.dp, 31.dp).bezel(down || selected), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(42.dp, 31.dp).bezel(down || (selected && LocalConsole.current == null), selected && LocalConsole.current != null), contentAlignment = Alignment.Center) {
       val ink = if (down || selected) Color.White else MaterialTheme.colorScheme.onSurface
       CompositionLocalProvider(LocalContentColor provides if (enabled) ink else ink.copy(.42f), content = content)
     }
@@ -209,7 +218,8 @@ internal fun AquaTool(
 internal fun AquaHeader(
   title: String, back: () -> Unit, actions: @Composable RowScope.() -> Unit = {},
 ) {
-  Column(Modifier.background(if (AquaNight) Color(0xFF626368) else Color(0xFFE9E9E9)).statusBarsPadding()) {
+  val edge = if (LocalConsole.current != null) MaterialTheme.colorScheme.surfaceContainer else if (AquaNight) Color(0xFF626368) else Color(0xFFE9E9E9)
+  Column(Modifier.background(edge).statusBarsPadding()) {
     AquaTitle(title)
     AquaBar {
       Spacer(Modifier.width(4.dp))
@@ -242,7 +252,7 @@ internal fun AquaWindow(
         scaleX = .975f + progress.value * .025f
         scaleY = scaleX
       }.then(modifier),
-      color = scheme.surfaceVariant, contentColor = scheme.onSurface, shape = RoundedCornerShape(8.dp),
+      color = scheme.surfaceVariant, contentColor = scheme.onSurface, shape = RoundedCornerShape(LocalConsole.current?.radius() ?: 8.dp),
       border = BorderStroke(1.dp, Color.Black.copy(.48f)), shadowElevation = 18.dp,
     ) {
       Column {
@@ -352,7 +362,7 @@ internal fun MenuEntry(
   val focused by source.collectIsFocusedAsState()
   val active = enabled && (pressed || hover || focused)
   val ink = if (active) Color.White else MaterialTheme.colorScheme.onSurface
-  Row(modifier.fillMaxWidth().heightIn(min = 48.dp).then(if (active) Modifier.background(selection) else Modifier)
+  Row(modifier.fillMaxWidth().heightIn(min = 48.dp).then(if (active) Modifier.background(LocalConsole.current?.active() ?: selection) else Modifier)
     .clickable(source, null, enabled, role = Role.Button, onClick = onClick)
     .padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -370,7 +380,7 @@ internal val selection = Brush.verticalGradient(listOf(Color(0xFF437FCE), Color(
 internal fun AquaMenu(expanded: Boolean, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
   val colors = MaterialTheme.colorScheme
   DropdownMenu(expanded, dismiss, modifier = Modifier.widthIn(min = 184.dp, max = 330.dp),
-    shape = RoundedCornerShape(6.dp), containerColor = colors.surface.copy(.985f),
+    shape = RoundedCornerShape(LocalConsole.current?.radius() ?: 6.dp), containerColor = colors.surface.copy(.985f),
     tonalElevation = 0.dp, shadowElevation = 12.dp,
     border = BorderStroke(1.dp, colors.outline.copy(.67f)), content = content)
 }
@@ -410,7 +420,7 @@ internal fun AquaRadio(
   }
   val touch = if (onClick == null) Modifier else Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
     .selectable(selected, role = Role.RadioButton, onClick = onClick)
-  val brush = if (selected) aquaBlue else if (AquaNight) graphite else pearl
+  val brush = if (selected) LocalConsole.current?.active() ?: aquaBlue else if (AquaNight) graphite else pearl
   Box(modifier.then(touch), contentAlignment = Alignment.Center) {
     Box(Modifier.size(20.dp).border(1.dp, Color.Black.copy(.48f), CircleShape).background(brush, CircleShape),
       contentAlignment = Alignment.Center) {
@@ -480,7 +490,7 @@ internal fun AquaSlider(
     track = {
       val filled = ((value - valueRange.start) / (valueRange.endInclusive - valueRange.start).coerceAtLeast(.0001f)).coerceIn(0f, 1f)
       Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(inset).border(1.dp, Color.Black.copy(.45f), CircleShape)) {
-        Spacer(Modifier.fillMaxWidth(filled).fillMaxHeight().background(aquaBlue))
+        Spacer(Modifier.fillMaxWidth(filled).fillMaxHeight().background(LocalConsole.current?.active() ?: aquaBlue))
       }
     },
   )
@@ -528,7 +538,7 @@ internal fun Meter(
     return
   }
   val stripes = phase()
-  Canvas(modifier.fillMaxWidth().height(11.dp).clip(CircleShape).background(aquaBlue)
+  Canvas(modifier.fillMaxWidth().height(11.dp).clip(CircleShape).background(LocalConsole.current?.active() ?: aquaBlue)
     .border(1.dp, Color.Black.copy(.36f), CircleShape).progressSemantics()) {
     val gap = 16.dp.toPx()
     var x = (stripes() - 1f) * gap
@@ -555,7 +565,7 @@ internal fun Meter(
   val value = progress().coerceIn(0f, 1f)
   Box(modifier.fillMaxWidth().height(11.dp).clip(CircleShape).background(inset)
     .border(1.dp, Color.Black.copy(.36f), CircleShape).progressSemantics(value)) {
-    Spacer(Modifier.fillMaxHeight().fillMaxWidth(value).background(aquaBlue))
+    Spacer(Modifier.fillMaxHeight().fillMaxWidth(value).background(LocalConsole.current?.active() ?: aquaBlue))
   }
 }
 
@@ -569,7 +579,7 @@ private fun FieldFrame(
   val scheme = MaterialTheme.colorScheme
   val focused by source.collectIsFocusedAsState()
   val line = if (invalid) scheme.error else if (focused) scheme.primary else scheme.outline
-  val shape = RoundedCornerShape(4.dp)
+  val shape = RoundedCornerShape(LocalConsole.current?.radius()?.coerceAtMost(14.dp) ?: 4.dp)
   val caption = if (invalid) scheme.error else scheme.onSurfaceVariant
   Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
     if (label != null) CompositionLocalProvider(LocalContentColor provides caption) {
@@ -676,7 +686,7 @@ internal fun PreferenceLine(
       onLongClickLabel = onLongClickLabel, onClick = onClick)
     else -> Modifier
   }
-  val fill = if (active) Modifier.background(selection) else Modifier.background(scheme.surface)
+  val fill = if (active) Modifier.background(LocalConsole.current?.active() ?: selection) else Modifier.background(scheme.surface)
   Row(modifier.fillMaxWidth().then(fill).then(interaction).heightIn(min = 50.dp)
     .alpha(if (enabled) 1f else .5f).padding(horizontal = 12.dp, vertical = 6.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

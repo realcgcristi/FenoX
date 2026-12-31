@@ -54,6 +54,9 @@ private val gloss = Brush.verticalGradient(
 internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
   val alpha = LocalWindowAlpha.current
   val color = when (style) {
+    Style.Vita -> Color(0xFF1152CF)
+    Style.ThreeDS -> Color(0xFF4AAC59)
+    Style.Wii -> Color(0xFF18ABE7)
     Style.Aqua -> Color(0xFF719DBC)
     Style.Xmb -> waves.first()
     Style.Aero -> tint
@@ -81,6 +84,39 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
       tile(14f, 5f, 70f, 46f, Color.Black.copy(.18f), 2f)
       tile(12f, 2f, 72f, 48f, Color(0xFF52617A), 1f)
       when (style) {
+        Style.Vita -> {
+          drawRect(Brush.linearGradient(listOf(Color(0xFF071453), color, Color(0xFF20ACFD))), origin, screen)
+          val tones = listOf(0xFF2BB5F3, 0xFFF56827, 0xFF91C333, 0xFFF4AE27, 0xFFCA60CC)
+          for (i in 0..8) {
+            val p = Offset(28f + i % 3 * 18f - (i / 3 % 2) * 5, 12f + i / 3 * 14f)
+            drawCircle(Color(tones[i % 5]), 6.5f, p)
+            drawCircle(Color.White.copy(.65f), 3f, p - Offset(1f, 2f))
+          }
+        }
+        Style.ThreeDS -> {
+          tile(13f, 3f, 70f, 46f, Color(0xFFE5E9EC))
+          tile(13f, 3f, 70f, 17f, Color.White)
+          tile(41f, 6f, 14f, 11f, Color(0xFF62B6F9), 2f)
+          for (i in 0..4) {
+            val left = 17f + i * 12.5f
+            if (i == 1) tile(left - 1.5f, 24.5f, 13f, 13f, color, 3f)
+            tile(left, 26f, 10f, 10f, Color.White, 2f)
+            drawCircle(if (i % 2 == 0) Color(0xFFFF8B4F) else Color(0xFF339DDA), 3f, Offset(left + 5f, 31f))
+          }
+          tile(30f, 41f, 36f, 5f, Color.White, 3f)
+        }
+        Style.Wii -> {
+          tile(13f, 3f, 70f, 46f, Color(0xFFEEF1F2))
+          for (i in 0..11) {
+            val left = 17f + i % 4 * 16f
+            val top = 7f + i / 4 * 10f
+            tile(left, top, 14f, 9f, Color(0xFFADB8BE), 2f)
+            tile(left + 1f, top + 1f, 12f, 7f, if (i == 0 || i == 6) color else Color.White, 2f)
+          }
+          tile(13f, 40f, 70f, 1f, color)
+          drawCircle(color, 4f, Offset(74f, 42f))
+          tile(16f, 39f, 12f, 6f, color, 3f)
+        }
         Style.Aqua -> {
           drawRect(Brush.verticalGradient(listOf(Color(0xFF352259), Color(0xFFB04683))), origin, screen)
           tile(17f, 6f, 62f, 38f, Color.White, 2f)

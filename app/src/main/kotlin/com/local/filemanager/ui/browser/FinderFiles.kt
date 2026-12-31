@@ -64,6 +64,10 @@ import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.transfer.Progress
 import com.local.filemanager.transfer.Transfer
 import com.local.filemanager.ui.icons.CloseGlyph
+import com.local.filemanager.ui.theme.LocalConsole
+import com.local.filemanager.ui.theme.active
+import com.local.filemanager.ui.theme.radius
+import com.local.filemanager.ui.theme.trim
 import com.local.filemanager.ui.theme.AquaBar
 import com.local.filemanager.ui.theme.AquaSheet
 import com.local.filemanager.ui.theme.AquaTool
@@ -244,6 +248,30 @@ internal fun FinderToolbar(
   view: (Boolean, Boolean) -> Unit,
 ) {
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
+  if (LocalConsole.current != null) {
+    AquaBar {
+      Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 4.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+        AquaTool(R.string.folder_previous, back) {
+          Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(30.dp).graphicsLayer { rotationZ = direction * 90f })
+        }
+        AquaTool(R.string.folder_next, { next?.invoke() }, enabled = next != null) {
+          Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(30.dp).graphicsLayer { rotationZ = direction * -90f })
+        }
+        AquaTool(R.string.grid_view, { view(true, false) }, selected = grid) {
+          Icon(Icons.Filled.GridView, null, Modifier.size(21.dp))
+        }
+        AquaTool(R.string.list_view, { view(false, false) }, selected = !grid && !covers) {
+          Icon(Icons.AutoMirrored.Filled.List, null)
+        }
+        AquaTool(R.string.quick_look, { view(false, true) }, selected = !grid && covers) {
+          Icon(Icons.Filled.ViewCarousel, null)
+        }
+        AquaTool(R.string.search, search) { Icon(Icons.Filled.Search, null) }
+      }
+    }
+    return
+  }
   AquaBar {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
       val scroll = if (maxWidth < 320.dp) Modifier.horizontalScroll(rememberScrollState()) else Modifier
@@ -313,14 +341,16 @@ internal fun FinderPath(state: BrowserUiState, modifier: Modifier, home: () -> U
 
 @Composable
 internal fun FinderHead(state: BrowserUiState, columns: AeroColumns, enabled: Boolean, change: (SortOption) -> Unit) {
-  val metal = if (AquaNight) shine(Color(0xff525252), Color(0xff363636)) else shine(Color(0xfffdfdfd), Color(0xffd5d5d5))
-  val blue = if (AquaNight) shine(Color(0xff377eac), Color(0xff285071)) else shine(Color(0xffe6f4ff), Color(0xff8fc2eb))
+  val style = LocalConsole.current
+  val colors = MaterialTheme.colorScheme
+  val metal = if (style != null) shine(colors.surface, colors.surfaceContainer) else if (AquaNight) shine(Color(0xff525252), Color(0xff363636)) else shine(Color(0xfffdfdfd), Color(0xffd5d5d5))
+  val blue = if (style != null) shine(colors.surfaceContainer, colors.primaryContainer) else if (AquaNight) shine(Color(0xff377eac), Color(0xff285071)) else shine(Color(0xffe6f4ff), Color(0xff8fc2eb))
   Row(Modifier.fillMaxWidth().background(metal), verticalAlignment = Alignment.CenterVertically) {
     @Composable
     fun field(label: Int, first: SortOption, other: SortOption, modifier: Modifier) {
       val active = !state.added && (state.sort == first || state.sort == other)
       val description = stringResource(sortLabelRes(state.sort))
-      Row(modifier.background(if (active) blue else metal).heightIn(min = 34.dp).semantics {
+      Row(modifier.background(if (active) blue else metal).heightIn(min = if (style == null) 34.dp else 48.dp).semantics {
         heading()
         if (active) stateDescription = description
       }.clickable(enabled, role = Role.Button) { change(if (active && state.sort == first) other else first) }
@@ -350,12 +380,25 @@ internal fun FinderHead(state: BrowserUiState, columns: AeroColumns, enabled: Bo
 @Composable
 internal fun finderStripe(index: Int): Color = when {
   index % 2 == 0 -> MaterialTheme.colorScheme.surface
+  LocalConsole.current != null -> MaterialTheme.colorScheme.surfaceContainerLow
   AquaNight -> Color(0xff303641)
   else -> Color(0xffedf3fe)
 }
 
 @Composable
 internal fun Modifier.finderSurface(grid: Boolean, striped: Boolean, selected: Boolean): Modifier {
+  val console = LocalConsole.current
+  if (console != null) {
+    val frame = RoundedCornerShape(console.radius())
+    val row = if (grid) padding(4.dp).clip(frame) else this
+    return when {
+      selected -> row.background(console.active()).then(if (grid) Modifier.border(2.dp, console.trim(), frame) else Modifier)
+      grid -> row.background(MaterialTheme.colorScheme.surfaceContainerLow)
+        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, frame)
+      striped -> row.background(finderStripe(1))
+      else -> row
+    }
+  }
   val base = if (grid) padding(4.dp).clip(RoundedCornerShape(6.dp)) else this
   return when {
     selected -> base.background(shine(Color(0xff3473ce), Color(0xff1a59b8)))

@@ -10,6 +10,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.*
 import com.local.filemanager.ui.theme.AquaRadio as RadioButton
 import androidx.compose.runtime.*
@@ -37,7 +38,8 @@ import com.local.filemanager.ui.theme.*
 
 @Composable
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
-  Column(Modifier.background(if (AquaNight) Color(0xFF626368) else Color(0xFFE9E9E9)).statusBarsPadding()) {
+  val edge = if (LocalConsole.current != null) MaterialTheme.colorScheme.surfaceContainer else if (AquaNight) Color(0xFF626368) else Color(0xFFE9E9E9)
+  Column(Modifier.background(edge).statusBarsPadding()) {
     AquaTitle(title)
     AquaBar {
       AquaTool(R.string.navigate_up, back) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null) }
@@ -53,6 +55,25 @@ private class Preference(@param:StringRes val title: Int, val icon: String, val 
 @Composable
 private fun Pane(@StringRes section: Int, items: List<Preference>) {
   val colors = MaterialTheme.colorScheme
+  val console = LocalConsole.current
+  if (console != null) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(top = 15.dp),
+      verticalArrangement = Arrangement.spacedBy(7.dp)) {
+      Text(stringResource(section), Modifier.padding(start = 4.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, color = colors.primary)
+      items.forEach { item ->
+        val shape = RoundedCornerShape(console.radius())
+        Row(Modifier.fillMaxWidth().background(colors.surface, shape).border(1.dp, colors.outlineVariant, shape)
+          .clickable(role = Role.Button, onClick = item.open).heightIn(min = 55.dp).padding(horizontal = 10.dp, vertical = 6.dp),
+          horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+          AquaIcon(item.icon, Modifier.size(40.dp))
+          Text(stringResource(item.title), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+          Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.primary)
+        }
+      }
+    }
+    return
+  }
   Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(top = 14.dp)) {
     Text(stringResource(section), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall)
     HorizontalDivider(Modifier.padding(top = 4.dp), color = colors.outlineVariant)
@@ -95,7 +116,7 @@ private fun Picker(prefs: SettingsStore) {
       Style.entries.chunked(n).forEach { group ->
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
           for (style in group) {
-            val active = style == Style.Aqua
+            val active = style == (LocalConsole.current ?: Style.Aqua)
             val shape = RoundedCornerShape(6.dp)
             Column(Modifier.weight(1f).border(if (active) 2.dp else 1.dp,
               if (active) colors.primary else colors.outlineVariant, shape).background(colors.surface, shape)
@@ -144,6 +165,10 @@ internal fun Preferences(
                 }
               }
               Tick(R.string.compact_mode, compact, prefs::compact)
+              if (LocalConsole.current != null) {
+                val sounds by prefs.sounds.collectAsStateWithLifecycle()
+                Tick(R.string.interface_sounds, sounds, prefs::sounds)
+              }
               Tick(R.string.settings_transitions, transition == TransitionMode.Fade) {
                 motion(if (it) TransitionMode.Fade else TransitionMode.Instant)
               }

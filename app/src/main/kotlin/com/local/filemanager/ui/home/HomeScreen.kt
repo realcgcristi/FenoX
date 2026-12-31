@@ -79,6 +79,7 @@ import com.local.filemanager.data.CategoryStats
 import com.local.filemanager.data.HomeLayout
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.HomeStats
+import com.local.filemanager.data.Style
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.StorageInfo
@@ -264,8 +265,16 @@ internal fun HomeContent(
     if (hasAccess) layout else HomeLayout(), stats, refreshing, bookmarks, onOpenBookmark, onTileClick, onLayout,
   )
   if (com.local.filemanager.ui.theme.LocalAqua.current) {
-    Desktop(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
-      onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+    when (com.local.filemanager.ui.theme.LocalConsole.current) {
+      Style.Vita -> Vita(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      Style.ThreeDS -> ThreeDS(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      Style.Wii -> Wii(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      else -> Desktop(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+    }
     return
   }
   if (com.local.filemanager.ui.theme.LocalXmb.current) {

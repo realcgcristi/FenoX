@@ -366,7 +366,8 @@ internal fun SettingSwitch(checked: Boolean) {
   } else Switch(checked = checked, onCheckedChange = null)
 }
 
-private val styles = listOf(Style.Material, Style.Glass, Style.Dots, Style.Metro, Style.Xmb, Style.Aero, Style.Aqua)
+private val styles = listOf(Style.Material, Style.Glass, Style.Dots, Style.Metro, Style.Xmb, Style.Aero, Style.Aqua,
+  Style.Vita, Style.ThreeDS, Style.Wii)
 
 @Composable
 private fun Styles(active: Style, select: (Style) -> Unit) {
