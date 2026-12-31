@@ -24,7 +24,8 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -39,7 +40,6 @@ import com.local.filemanager.ui.browser.KeyboardHelp
 import com.local.filemanager.ui.browser.LocalPanel
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.*
-import java.util.Locale
 import kotlinx.coroutines.launch
 
 @Composable
@@ -49,7 +49,7 @@ internal fun MetroHeading(title: String, back: () -> Unit) {
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Text(
-      title.uppercase(Locale.getDefault()), Modifier.weight(1f).semantics { heading() },
+      title.uppercase(LocalResources.current.configuration.locales[0]), Modifier.weight(1f).semantics { heading() },
       style = MaterialTheme.typography.labelLarge,
     )
     IconButton(onClick = back) {
@@ -89,7 +89,7 @@ private fun Toggle(@StringRes label: Int, checked: Boolean, change: (Boolean) ->
 private fun Link(@StringRes label: Int, detail: String? = null, open: () -> Unit) {
   Column(Modifier.fillMaxWidth().heightIn(min = 58.dp).tilt(open).padding(vertical = 6.dp),
     verticalArrangement = Arrangement.Center) {
-    Text(stringResource(label).lowercase(Locale.getDefault()), style = MaterialTheme.typography.headlineSmall)
+    Text(stringResource(label).lowercase(LocalResources.current.configuration.locales[0]), style = MaterialTheme.typography.headlineSmall)
     detail?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
   }
 }
@@ -171,27 +171,39 @@ internal fun MetroSettings(
   val compact by prefs.compact.collectAsStateWithLifecycle()
   val photo by prefs.cover.collectAsStateWithLifecycle()
   val pack = currentOcr()
-  val tabs = listOf(stringResource(R.string.theme_system), stringResource(R.string.settings_about))
+  val locale = LocalResources.current.configuration.locales[0]
+  val tabs = listOf(stringResource(R.string.theme_system), stringResource(R.string.settings_about)).map { it.lowercase(locale) }
   Box(modifier.fillMaxSize().navigationBarsPadding(), contentAlignment = Alignment.TopCenter) {
     Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
       MetroHeading(stringResource(R.string.settings), back)
-      Row(
-        Modifier.fillMaxWidth().padding(horizontal = 18.dp).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
-      ) {
-        tabs.forEachIndexed { index, label ->
-          val distance = kotlin.math.abs(pager.currentPage + pager.currentPageOffsetFraction - index).coerceIn(0f, 1f)
-          Text(
-            label.lowercase(Locale.getDefault()),
-            Modifier.weight(1f, fill = false).heightIn(min = 48.dp).selectable(
-              selected = index == pager.currentPage, role = Role.Tab,
-            ) {
-              controls.launch { if (animate) pager.animateScrollToPage(index) else pager.scrollToPage(index) }
-            },
-            style = MaterialTheme.typography.displayMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            fontSize = (46 / LocalDensity.current.fontScale.coerceAtLeast(1f)).sp,
-            color = lerp(colors.onSurface, colors.onSurfaceVariant, distance),
-          )
+      BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 18.dp)) {
+        val style = MaterialTheme.typography.displayMedium
+        val measure = rememberTextMeasurer()
+        val density = LocalDensity.current
+        val base = 46f / density.fontScale.coerceAtLeast(1f)
+        val width = tabs.sumOf { measure.measure(it, style.copy(fontSize = base.sp)).size.width }
+        val room = with(density) { (maxWidth - 26.dp).toPx() }
+        val size = (base * (room / width).coerceIn(.60f, 1f)).sp
+        val scroll = rememberScrollState()
+        LaunchedEffect(pager.currentPage, scroll.maxValue) {
+          val edge = if (pager.currentPage == 0) 0 else scroll.maxValue
+          if (animate) scroll.animateScrollTo(edge) else scroll.scrollTo(edge)
+        }
+        Row(Modifier.horizontalScroll(scroll).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+          tabs.forEachIndexed { index, label ->
+            val distance = kotlin.math.abs(pager.currentPage + pager.currentPageOffsetFraction - index).coerceIn(0f, 1f)
+            Text(
+              label,
+              Modifier.heightIn(min = 48.dp).selectable(
+                selected = index == pager.currentPage, role = Role.Tab,
+              ) {
+                controls.launch { if (animate) pager.animateScrollToPage(index) else pager.scrollToPage(index) }
+              },
+              style = style, maxLines = 1,
+              fontSize = size,
+              color = lerp(colors.onSurface, colors.onSurfaceVariant, distance),
+            )
+          }
         }
       }
       HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.Top) { page ->
