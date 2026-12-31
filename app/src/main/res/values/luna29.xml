@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="luna_computer">My Computer</string>
+    <string name="luna_edit">Edit</string>
+    <string name="luna_view">View</string>
+    <string name="luna_address">Address</string>
+    <string name="luna_folders">Folders</string>
+    <string name="luna_tasks">System Tasks</string>
+    <string name="luna_places">Other Places</string>
+    <string name="luna_details">Details</string>
+    <string name="luna_start">start</string>
+</resources>

@@ -1,0 +1,11 @@
+FatCow Farm-Fresh v3.92 icons by Marcis Gasuns for FatCow
+https://www.fatcow.com/free-icons
+Creative Commons Attribution 3.0 US
+https://creativecommons.org/licenses/by/3.0/us/
+https://github.com/gammasoft/fatcow/tree/e6ee23359517a30cd388488a8f5fc7afcdcfdbc5/32x32
+The luna29_*.png files are original 32x32 icons with the resource prefix added.
+
+Lush Green Field Under Blue Sky and Clouds by Gabriel Grip
+https://www.pexels.com/photo/lush-green-field-under-blue-sky-and-clouds-34483042/
+Pexels license https://www.pexels.com/license/
+luna29_clouds.jpg is the 1200 px Pexels version.
