@@ -77,7 +77,11 @@ private data class Action(
     val parent = checkNotNull(stamp(path, true))
     val job = currentCoroutineContext()
     val recipe = format?.let { Recipe(it, Resize(edge), watermark = Watermark(mark)) }
-    val undo = Undo.Recorder(if (move && recipe == null) Undo.Kind.Move else Undo.Kind.Copy)
+    val undo = when {
+      !move -> Undo.Recorder(Undo.Kind.Copy)
+      recipe == null -> Undo.Recorder(Undo.Kind.Move)
+      else -> null
+    }
     val moved = mutableMapOf<String, String>()
     val affected = mutableListOf<String>()
     val tags = Tags.get(context)
@@ -135,7 +139,7 @@ private data class Action(
               target
             }
           }
-          undo.add(source, result)
+          undo?.add(source, result)
           affected.add(result.path)
           if (tag != null) tags.assign(tag, setOf(result.path), true)
           result
@@ -145,7 +149,7 @@ private data class Action(
       }
     } finally {
       withContext(NonCancellable) {
-        undo.save(context)
+        undo?.save(context)
         if (moved.isNotEmpty()) {
           tags.moved(moved)
           SettingsStore.get(context).renamed(moved)
