@@ -67,14 +67,15 @@ internal class ZipChanges(
         }
         for (header in original) {
           job.ensureActive()
-          val key = header.fileName.removeSuffix("/")
-          check(key in book.items)
+          val key = header.fileName.removeSuffix("/").split('/').filterNot { it == "." }.joinToString("/")
+          check(key in book.items || key.isEmpty() && header.isDirectory)
           val match = matches(key)
           if (match != null && destination == null) {
             remove.add(header.fileName)
             continue
           }
-          val next = if (match == null) header.fileName else destination + header.fileName.removePrefix(match)
+          val next = if (match == null) header.fileName else destination + key.removePrefix(match) +
+            if (header.isDirectory) "/" else ""
           if (next != header.fileName) names[header.fileName] = next
           check(expected.put(next, header.uncompressedSize) == null)
         }
