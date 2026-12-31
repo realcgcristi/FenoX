@@ -165,8 +165,8 @@ internal fun Modifier.turn(row: Int = 0): Modifier {
   val wait = row.coerceAtMost(3) * 55
   val degrees by transition.animateFloat(
     transitionSpec = {
-      if (targetState == EnterExitState.Visible) tween(500, 140 + wait, CubicBezierEasing(.12f, .8f, .23f, 1f))
-      else tween(333, wait, CubicBezierEasing(.68f, 0f, .9f, .45f))
+      if (targetState == EnterExitState.Visible) tween(500, 175 + wait, CubicBezierEasing(.21f, .54f, .24f, 1f))
+      else tween(333, wait, CubicBezierEasing(.51f, .04f, .87f, .46f))
     }, label = "turnstile",
   ) {
     when (it) {
