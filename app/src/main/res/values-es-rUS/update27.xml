@@ -1,0 +1,11 @@
+<resources>
+    <string name="connected_hint">Mantén presionado un archivo para seleccionarlo. Abre otra ubicación para copiarlo allí.</string>
+    <string name="file_drag">Mantén presionado el número de elementos seleccionados y arrástralo a otra aplicación o elige Compartir.</string>
+    <string name="new_commands">mantén presionado un archivo y prueba las acciones rápidas. si tienes teclado, presiona ctrl+k</string>
+    <string name="new_portable">¿cambias de celular? llévate tu configuración</string>
+    <string name="card_storage">Abrir la configuración de almacenamiento para expulsar la unidad</string>
+    <string name="setup_merge">La configuración y las barras de herramientas que elijas reemplazarán las actuales. Se conservarán los nombres y los favoritos existentes. Se omitirán los elementos que dependan de carpetas locales o etiquetas que falten.</string>
+    <string name="setup_options">Cuadrícula de contenido multimedia y configuración del editor</string>
+    <string name="setup_presets">Preajustes para cambiar nombres</string>
+    <string name="setup_incomplete">No se pudo completar la importación. Revisa la configuración seleccionada antes de volver a intentarlo.</string>
+</resources>

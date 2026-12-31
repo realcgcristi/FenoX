@@ -1,0 +1,9 @@
+<resources>
+    <string name="connected_delete">Supprimer définitivement?</string>
+    <string name="new_portable">tu changes de téléphone? emporte tes réglages</string>
+    <string name="editor_recovery">Récupérer les modifications non enregistrées?</string>
+    <string name="growth_title">Qu’est-ce qui a pris de la place?</string>
+    <string name="pdf_no_links">Aucun lien vers une page ou un site Web ici.</string>
+    <string name="pdf_open_link">Ouvrir ce site Web?</string>
+    <string name="transfer_clear">Effacer l’historique des transferts? Les copies incomplètes iront dans la corbeille. Les transferts terminés resteront intacts.</string>
+</resources>
