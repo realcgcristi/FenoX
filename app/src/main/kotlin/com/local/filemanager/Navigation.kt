@@ -149,6 +149,18 @@ private fun Destinations(settingsStore: SettingsStore) {
       backStack.addAll(stack)
     }
   }
+  var launched by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+  LaunchedEffect(tabs) {
+    if (!launched && backStack.size == 1 && activity?.intent?.action == android.content.Intent.ACTION_MAIN) {
+      val saved = tabs.resume()
+      if (saved.isNotEmpty()) {
+        backStack.addAll(saved)
+        val path = saved.last().path ?: root
+        if (settingsStore.panes.isNotBlank() && settingsStore.panesOpen) backStack.add(DualFolders(path))
+      }
+    }
+    launched = true
+  }
   if (tabs.visible) TabPicker(tabs)
   LaunchedEffect(tabs) {
     settingsStore.moved.collect { move ->
@@ -169,11 +181,22 @@ private fun Destinations(settingsStore: SettingsStore) {
     if (!hidden) tabs.hide()
   }
   LaunchedEffect(currentKey) {
+    val tab = backStack.filterIsInstance<Browser>().lastOrNull()
+    val wasPrivate = settingsStore.privateTab
+    settingsStore.privateTab = tab != null && tabs.isPrivate(tab.tab)
+    if (wasPrivate != settingsStore.privateTab) {
+      trail.forward.clear()
+      com.local.filemanager.data.ThumbnailLoader.clear()
+    }
     if (currentKey is Browser) {
-      trail.visit(currentKey.path ?: root)
+      if (settingsStore.recording) trail.visit(currentKey.path ?: root)
       tabs.visit(backStack.takeLastWhile { it is Browser }.filterIsInstance<Browser>())
     }
     if (currentKey == Home) trail.forward.clear()
+    if (backStack.lastOrNull() == currentKey) {
+      settingsStore.workspaceOpen = tab != null && settingsStore.recording
+      settingsStore.panesOpen = currentKey is DualFolders && settingsStore.recording
+    }
     when (currentKey) {
       is Browser -> settingsStore.visit(currentKey.path ?: root)
       is PreviewFile -> settingsStore.visit(currentKey.path)

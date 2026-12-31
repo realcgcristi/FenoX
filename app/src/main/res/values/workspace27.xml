@@ -1,0 +1,7 @@
+<resources>
+    <string name="tab_reopen">Reopen closed tab</string>
+    <string name="tab_private">New private tab</string>
+    <string name="workspace_resume">Restore workspace on launch</string>
+    <string name="history_pause">Pause history</string>
+    <string name="history_detail">Paused and private tabs skip recent files, destinations and saved tabs. Thumbnails stay in memory. Transfer receipts and editor drafts are separate.</string>
+</resources>

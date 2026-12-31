@@ -926,6 +926,19 @@ internal fun BrowserContent(
     metro -> downloads
     else -> true
   }
+  val anchor = remember(tab) { tab?.let { tabs?.anchor(it) } }
+  var restored by rememberSaveable(tab) { mutableStateOf(false) }
+  LaunchedEffect(tab, state.loading, searchActive) {
+    if (tabs == null || tab == null || state.loading || searchActive) return@LaunchedEffect
+    if (!restored && tab.reveal == null && anchor != null) {
+      val index = state.entries.indexOfFirst { it.path == anchor }
+      if (index >= 0) list.scrollToItem(index + if (hint) 1 else 0, position?.second ?: 0)
+    }
+    restored = true
+    androidx.compose.runtime.snapshotFlow { list.isScrollInProgress }.collect { moving ->
+      if (!moving && list.layoutInfo.totalItemsCount > 0) tabs.remember(tab, list)
+    }
+  }
   var landed by rememberSaveable(tab) { mutableStateOf(false) }
   var marked by remember(tab) { mutableStateOf<String?>(null) }
   LaunchedEffect(tab, state.loading) {
@@ -1029,6 +1042,8 @@ internal fun BrowserContent(
       Command.Back -> (previous ?: onBack)()
       Command.Forward -> next?.invoke()
       Command.Tab -> tabs?.new()
+      Command.Reopen -> tabs?.reopen()
+      Command.Private -> tabs?.new(state.path, secret = true)
       Command.Close -> tabs?.close()
       Command.Next -> tabs?.step(1)
       Command.Previous -> tabs?.step(-1)

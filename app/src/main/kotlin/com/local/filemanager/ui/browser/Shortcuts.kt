@@ -31,6 +31,8 @@ internal enum class Command(val key: Int, val title: Int, val label: String, val
   Back(KEYCODE_DPAD_LEFT, R.string.folder_previous, "Alt + ←", META_ALT_ON),
   Forward(KEYCODE_DPAD_RIGHT, R.string.folder_next, "Alt + →", META_ALT_ON),
   Tab(KEYCODE_T, R.string.new_tab, "Ctrl + T"),
+  Reopen(KEYCODE_T, R.string.tab_reopen, "Ctrl + Shift + T", META_CTRL_ON or META_SHIFT_ON),
+  Private(KEYCODE_P, R.string.tab_private, "Ctrl + Shift + P", META_CTRL_ON or META_SHIFT_ON),
   Close(KEYCODE_W, R.string.close_tab, "Ctrl + W"),
   Next(KEYCODE_TAB, R.string.next_tab, "Ctrl + Tab"),
   Previous(KEYCODE_TAB, R.string.previous_tab, "Ctrl + Shift + Tab", META_CTRL_ON or META_SHIFT_ON),

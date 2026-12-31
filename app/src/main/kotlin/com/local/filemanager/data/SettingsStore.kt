@@ -151,6 +151,7 @@ class SettingsStore private constructor(context: Context) {
   fun columns(path: String) = prefs.getInt("columns:$path", 0)
 
   fun columns(path: String, count: Int) {
+    if (!recording && path.startsWith("/")) return
     val editor = prefs.edit()
     if (count == 0) editor.remove("columns:$path") else editor.putInt("columns:$path", count)
     editor.apply()
@@ -266,7 +267,19 @@ class SettingsStore private constructor(context: Context) {
         for (i in saved.length() - 1 downTo 0) {
           val row = saved.getJSONObject(i)
           val next = move(row.getString("path"), row.getLong("id"))
-          if ("/." in next) saved.remove(i) else row.put("path", next)
+          if ("/." in next) saved.remove(i) else {
+            row.put("path", next)
+            row.optJSONArray("history")?.let { history ->
+              for (j in history.length() - 1 downTo 0) {
+                val path = move(history.getString(j), row.getLong("id"))
+                if ("/." in path) history.remove(j) else history.put(j, path)
+              }
+            }
+            if (row.has("anchor")) {
+              val anchor = move(row.getString("anchor"), row.getLong("id"))
+              if ("/." in anchor) row.remove("anchor") else row.put("anchor", anchor)
+            }
+          }
         }
         if (saved.toString() != tabs) editor.putString("tabs", saved.toString())
       }
@@ -291,6 +304,7 @@ class SettingsStore private constructor(context: Context) {
   fun order(path: String) = prefs.getString("order:$path", null)
 
   fun layout(path: String, grid: Boolean, order: String?) {
+    if (!recording) return
     val editor = prefs.edit()
     if (grid == defaultGrid) editor.remove("grid:$path")
     else editor.putBoolean("grid:$path", grid)
@@ -373,6 +387,29 @@ class SettingsStore private constructor(context: Context) {
     get() = prefs.getString("download_rules", null) ?: "[]"
     set(value) { prefs.edit().putString("download_rules", value).apply() }
 
+  private val _paused = MutableStateFlow(prefs.getBoolean("history_paused", false))
+  val paused = _paused.asStateFlow()
+  internal var privateTab = false
+  internal val recording get() = !privateTab && !_paused.value
+  internal fun pause(enabled: Boolean) {
+    prefs.edit { putBoolean("history_paused", enabled) }
+    _paused.value = enabled
+    if (enabled) ThumbnailLoader.clear()
+  }
+
+  internal var restoreTabs: Boolean
+    get() = prefs.getBoolean("restore_tabs", false)
+    set(value) { prefs.edit { putBoolean("restore_tabs", value) } }
+  internal var workspaceOpen: Boolean
+    get() = prefs.getBoolean("workspace_open", false)
+    set(value) { if (workspaceOpen != value) prefs.edit { putBoolean("workspace_open", value) } }
+  internal var panesOpen: Boolean
+    get() = prefs.getBoolean("panes_open", false)
+    set(value) { if (panesOpen != value) prefs.edit { putBoolean("panes_open", value) } }
+  internal var panes: String
+    get() = prefs.getString("workspace_panes", null) ?: ""
+    set(value) { if (recording && "/." !in value && panes != value) prefs.edit { putString("workspace_panes", value) } }
+
   var tabs: String
     get() = prefs.getString("tabs", null) ?: "[]"
     set(value) { prefs.edit().putString("tabs", value).apply() }
@@ -384,6 +421,7 @@ class SettingsStore private constructor(context: Context) {
     }
 
   fun visit(path: String) {
+    if (!recording) return
     if (path.startsWith('/') && !path.contains("/.") && path != opened.firstOrNull()) {
       opened = (listOf(path) + (opened - path)).take(40)
     }
@@ -408,6 +446,7 @@ class SettingsStore private constructor(context: Context) {
   internal val destinations = _destinations.asStateFlow()
 
   internal fun destination(path: String) {
+    if (!recording) return
     val current = _destinations.value
     if (!path.startsWith('/') || path.contains("/.") || path == current.firstOrNull()) return
     val next = (listOf(path) + (current - path)).take(12)

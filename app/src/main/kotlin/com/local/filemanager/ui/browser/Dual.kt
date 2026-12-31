@@ -168,10 +168,25 @@ internal fun Dual(
   onOpen: (FileEntry, List<FileEntry>) -> Unit,
 ) {
   val context = LocalContext.current
-  val hidden by SettingsStore.get(context).hidden.collectAsStateWithLifecycle()
-  val first = pane(path)
-  val second = pane(Environment.getExternalStorageDirectory().absolutePath)
-  var primary by rememberSaveable { mutableStateOf(true) }
+  val settings = SettingsStore.get(context)
+  val hidden by settings.hidden.collectAsStateWithLifecycle()
+  val base = Environment.getExternalStorageDirectory().absolutePath
+  val saved = remember(path) {
+    if (settings.restoreTabs && settings.recording) runCatching { org.json.JSONObject(settings.panes) }
+      .getOrNull()?.takeIf { it.optString("source") == path } else null
+  }
+  fun side(key: String, fallback: String) = saved?.optString(key)?.takeIf {
+    (it == base || it.startsWith("$base/")) && "/." !in it
+  } ?: fallback
+  val first = pane(side("first", path))
+  val second = pane(side("second", base))
+  var primary by rememberSaveable { mutableStateOf(saved?.optBoolean("primary", true) ?: true) }
+  LaunchedEffect(first.folder.path, second.folder.path, primary) {
+    if (settings.restoreTabs && listOf(path, first.folder.path, second.folder.path).none { "/." in it }) {
+      settings.panes = org.json.JSONObject().put("source", path).put("first", first.folder.path)
+        .put("second", second.folder.path).put("primary", primary).toString()
+    }
+  }
   val active = if (primary) first else second
   val source = when {
     first.folder.selectedPaths.isNotEmpty() -> first

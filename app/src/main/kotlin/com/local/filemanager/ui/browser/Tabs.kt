@@ -14,6 +14,7 @@ import androidx.compose.material3.*
 import com.local.filemanager.ui.theme.ToolButton as IconButton
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.Browser
 import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.ui.theme.radius
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.icons.AquaIcon
@@ -44,40 +46,80 @@ internal class Tabs(private val settings: SettingsStore, private val change: (Li
   val root = Environment.getExternalStorageDirectory().path
   val entries = mutableStateListOf<Browser>()
   private val stacks = mutableMapOf<Long, List<Browser>>()
-  private val positions = LinkedHashMap<Browser, Pair<Int, Int>>()
+  private data class Place(val index: Int, val offset: Int, val file: String?)
+  private data class Closed(val stack: List<Browser>, val position: Place?)
+  private val positions = LinkedHashMap<Pair<Long, String>, Place>()
+  private val closed = mutableStateListOf<Closed>()
+  private val privateTabs = mutableStateListOf<Long>()
   private var sequence = 0L
   var active by mutableLongStateOf(0L)
     private set
   var visible by mutableStateOf(false)
+  var restore by mutableStateOf(settings.restoreTabs)
+    private set
+  val canReopen get() = closed.isNotEmpty()
+  fun isPrivate(id: Long) = id in privateTabs
+
+  private fun valid(path: String) = (path == root || path.startsWith("$root/")) && "/." !in path && path.length < 4096
+  private fun Browser.key() = tab to (path ?: root)
+  private fun Browser.folder() = Browser(path, tab)
 
   init {
-    runCatching {
-      val saved = JSONArray(settings.tabs)
-      for (index in 0 until saved.length()) {
-        val fields = saved.getJSONObject(index)
-        val id = fields.getLong("id")
-        val path = fields.getString("path")
-        if (id > 0 && (path == root || path.startsWith("$root/")) && !path.contains("/.")) {
-          entries.add(Browser(path.takeUnless { it == root }, id))
-          sequence = maxOf(sequence, id)
+    val saved = runCatching { JSONArray(settings.tabs) }.getOrNull() ?: JSONArray()
+    for (index in 0 until minOf(saved.length(), 48)) {
+      val fields = saved.optJSONObject(index) ?: continue
+      val id = fields.optLong("id")
+      val path = fields.optString("path")
+      if (id !in 1 until Long.MAX_VALUE / 2 || !valid(path) || id in stacks) continue
+      val page = Browser(path.takeUnless { it == root }, id)
+      val stack = mutableListOf<Browser>()
+      fields.optJSONArray("history")?.let { history ->
+        for (i in 0 until minOf(history.length(), 16)) {
+          val folder = history.optString(i)
+          if (valid(folder) && folder != path) stack.add(Browser(folder.takeUnless { it == root }, id))
         }
       }
+      stacks[id] = stack.distinct() + page
+      entries.add(page)
+      if (fields.optBoolean("active")) active = id
+      val file = fields.optString("anchor").takeIf { valid(it) && File(it).parent == path }
+      positions[page.key()] = Place(fields.optInt("index").coerceIn(0, 10000000), fields.optInt("offset").coerceIn(0, 10000), file)
+      sequence = maxOf(sequence, id)
     }
-    active = entries.firstOrNull()?.tab ?: 0L
+    if (active == 0L) active = entries.firstOrNull()?.tab ?: 0L
+  }
+
+  fun resume(): List<Browser> = if (restore && !settings.paused.value && settings.workspaceOpen)
+    stacks[active].orEmpty() else emptyList()
+
+  fun restore(enabled: Boolean) {
+    restore = enabled
+    settings.restoreTabs = enabled
+    save()
   }
 
   private fun save() {
+    if (settings.paused.value) return
     val array = JSONArray()
-    entries.forEach {
-      val path = it.path ?: root
-      if (!path.contains("/.")) array.put(JSONObject().put("id", it.tab).put("path", path))
+    val keep = entries.filter { it.tab != active }.take(47).mapTo(mutableSetOf(active)) { it.tab }
+    entries.filter { it.tab in keep }.forEach { tab ->
+      val path = tab.path ?: root
+      if (isPrivate(tab.tab) || !valid(path)) return@forEach
+      val fields = JSONObject().put("id", tab.tab).put("path", path).put("active", active == tab.tab)
+      val paths = stacks[tab.tab].orEmpty().dropLast(1).map { it.path ?: root }.filter(::valid).takeLast(16)
+      fields.put("history", JSONArray(paths))
+      positions[tab.key()]?.let {
+        fields.put("index", it.index).put("offset", it.offset).put("anchor", it.file?.takeIf(::valid))
+      }
+      array.put(fields)
     }
-    settings.tabs = array.toString()
+    val text = array.toString()
+    if (text != settings.tabs) settings.tabs = text
   }
 
   fun target(path: String): Browser {
-    entries.firstOrNull { (it.path ?: root) == path }?.let { return it }
-    val id = if (entries.size == 1) entries.first().tab else ++sequence
+    entries.firstOrNull { !isPrivate(it.tab) && (it.path ?: root) == path }?.let { return it }
+    val id = if (entries.size == 1 && !isPrivate(entries.first().tab)) entries.first().tab else ++sequence
     return Browser(path.takeUnless { it == root }, id)
   }
 
@@ -85,11 +127,9 @@ internal class Tabs(private val settings: SettingsStore, private val change: (Li
     val tab = stack.lastOrNull() ?: return
     active = tab.tab
     sequence = maxOf(sequence, active)
-    stacks[active] = stack
+    stacks[active] = stack.filter { it.tab == active }.map { it.folder() }
     val index = entries.indexOfFirst { it.tab == active }
-    if (index < 0) entries.add(tab)
-    else if (entries[index] != tab) entries[index] = tab
-    else return
+    if (index < 0) entries.add(tab.folder()) else entries[index] = tab.folder()
     save()
   }
 
@@ -97,21 +137,27 @@ internal class Tabs(private val settings: SettingsStore, private val change: (Li
     val hidden = entries.filter { it.path?.contains("/.") == true }
     hidden.forEach { remove(it.tab) }
     stacks.replaceAll { _, stack -> stack.filterNot { it.path?.contains("/.") == true } }
+    closed.removeAll { item -> item.stack.any { it.path?.contains("/.") == true } }
     if (hidden.isNotEmpty()) save()
   }
 
   fun remap(move: SettingsStore.Relocation) {
     for (i in entries.indices) entries[i] = entries[i].remap(move)
     stacks.replaceAll { _, stack -> stack.map { it.remap(move) } }
-    val anchors = positions.mapKeys { it.key.remap(move) }
+    val anchors = positions.map { (key, p) ->
+      (key.first to move(key.second, key.first)) to p.copy(file = p.file?.let { move(it, key.first) })
+    }
     positions.clear()
     positions.putAll(anchors)
+    closed.clear()
     if (!settings.hidden.value) hide()
+    save()
   }
 
-  fun new(path: String = root) {
+  fun new(path: String = root, secret: Boolean = false) {
     visible = false
     val tab = Browser(path.takeUnless { it == root }, ++sequence)
+    if (secret) privateTabs.add(tab.tab)
     visit(listOf(tab))
     change(listOf(tab))
   }
@@ -120,6 +166,7 @@ internal class Tabs(private val settings: SettingsStore, private val change: (Li
     visible = false
     if (tab.tab == active) return
     active = tab.tab
+    save()
     change(stacks[active]?.takeIf { it.lastOrNull() == tab } ?: listOf(tab))
   }
 
@@ -131,14 +178,19 @@ internal class Tabs(private val settings: SettingsStore, private val change: (Li
   private fun remove(id: Long) {
     entries.removeAll { it.tab == id }
     stacks.remove(id)
-    positions.keys.removeAll { it.tab == id }
+    positions.keys.removeAll { it.first == id }
+    if (privateTabs.remove(id)) com.local.filemanager.data.ThumbnailLoader.clear()
   }
 
   fun close(id: Long = active) {
     val index = entries.indexOfFirst { it.tab == id }
     if (index < 0) return
+    val stack = stacks[id].orEmpty()
+    if (!isPrivate(id) && !settings.paused.value && stack.isNotEmpty()) {
+      closed.add(Closed(stack, positions[entries[index].key()]))
+      if (closed.size > 12) closed.removeAt(0)
+    }
     remove(id)
-    save()
     if (active == id) {
       if (entries.isEmpty()) {
         visible = false
@@ -146,13 +198,28 @@ internal class Tabs(private val settings: SettingsStore, private val change: (Li
         change(emptyList())
       } else switch(entries[minOf(index, entries.lastIndex)])
     }
+    save()
   }
 
-  fun position(tab: Browser) = positions[tab]
+  fun reopen() {
+    val item = closed.removeLastOrNull() ?: return
+    item.position?.let { positions[item.stack.last().key()] = it }
+    visible = false
+    visit(item.stack)
+    change(item.stack)
+  }
+
+  fun position(tab: Browser) = positions[tab.key()]?.let { it.index to it.offset }
+  fun anchor(tab: Browser) = positions[tab.key()]?.file
 
   fun remember(tab: Browser, state: LazyGridState) {
-    positions[tab] = state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset
+    if (tab.tab !in stacks) return
+    val index = state.firstVisibleItemIndex
+    val file = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.key as? String
+    val next = Place(index, state.firstVisibleItemScrollOffset, file?.takeIf { it.startsWith('/') })
+    if (positions.put(tab.key(), next) == next) return
     if (positions.size > 96) positions.remove(positions.keys.first())
+    if (tab.tab == active && !isPrivate(tab.tab)) save()
   }
 }
 
@@ -181,7 +248,7 @@ internal fun TabStrip(tabs: Tabs) {
         val active = tab.tab == tabs.active
         val colors = MaterialTheme.colorScheme
         val aero = LocalAero.current
-        val shape = RoundedCornerShape(if (aero || aqua) 3.dp else 18.dp)
+        val shape = RoundedCornerShape(com.local.filemanager.ui.theme.LocalConsole.current?.radius() ?: if (aero || aqua) 3.dp else 18.dp)
         Surface(
           selected = active, onClick = { tabs.switch(tab) }, shape = shape,
           modifier = if (aqua) Modifier.padding(vertical = 3.dp).bezel(pressed = active)
@@ -212,7 +279,13 @@ internal fun TabStrip(tabs: Tabs) {
 @Composable
 internal fun TabPicker(tabs: Tabs) {
   BrowserSheet(stringResource(R.string.tabs), { tabs.visible = false }) {
+    val store = SettingsStore.get(androidx.compose.ui.platform.LocalContext.current)
+    val paused by store.paused.collectAsStateWithLifecycle()
     Option(R.string.new_tab, Icons.Rounded.Add) { tabs.new() }
+    Option(R.string.tab_private, Icons.Rounded.Lock) { tabs.new(secret = true) }
+    if (tabs.canReopen) Option(R.string.tab_reopen, Icons.Rounded.Restore) { tabs.reopen() }
+    com.local.filemanager.ui.player.MediaSetting(R.string.workspace_resume, tabs.restore, tabs::restore)
+    com.local.filemanager.ui.player.MediaSetting(R.string.history_pause, paused, store::pause, R.string.history_detail)
     tabs.entries.toList().forEach { tab ->
       val name = tab.title()
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -223,7 +296,8 @@ internal fun TabPicker(tabs: Tabs) {
               tab.path?.let { Detail(it) }
             }
           }, {
-            if (LocalAqua.current && tab.tab != tabs.active) AquaIcon("folder", Modifier.size(24.dp))
+            if (tabs.isPrivate(tab.tab)) Icon(Icons.Rounded.Lock, stringResource(R.string.tab_private))
+            else if (LocalAqua.current && tab.tab != tabs.active) AquaIcon("folder", Modifier.size(24.dp))
             else Icon(if (tab.tab == tabs.active) Icons.Rounded.Check else Icons.Rounded.Folder, null)
           }) { tabs.switch(tab) }
         }
