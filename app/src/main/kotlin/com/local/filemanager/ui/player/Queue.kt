@@ -28,6 +28,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.MaterialTheme
+import com.local.filemanager.data.Style
 import com.local.filemanager.ui.theme.PlayerPanel
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
