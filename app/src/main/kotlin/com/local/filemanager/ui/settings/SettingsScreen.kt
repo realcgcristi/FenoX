@@ -1,7 +1,15 @@
 package com.local.filemanager.ui.settings
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.snapping.SnapPosition
+import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -19,6 +27,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -27,6 +36,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.BlurOff
 import androidx.compose.material.icons.rounded.Check
@@ -64,8 +75,11 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -73,6 +87,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -101,8 +116,7 @@ import com.local.filemanager.ui.theme.source
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.data.Style
 import com.local.filemanager.data.ThemeMode
-import com.local.filemanager.ui.theme.LocalTint
-import com.local.filemanager.ui.theme.glassColors
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.ui.theme.LocalDots
@@ -201,7 +215,6 @@ internal fun SettingsContent(
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 
-    Heading(R.string.interface_style)
     Styles(when {
       glass -> Style.Glass
       dots -> Style.Dots
@@ -377,51 +390,76 @@ internal fun SettingSwitch(checked: Boolean) {
   } else Switch(checked = checked, onCheckedChange = null)
 }
 
-private val styles = listOf(Style.Material, Style.Glass, Style.Dots, Style.Metro, Style.Xmb, Style.Aero, Style.Aqua,
-  Style.Vita, Style.ThreeDS, Style.Wii)
+private val styles = listOf(
+  Style.Material to R.drawable.style_material,
+  Style.Glass to R.drawable.style_glass,
+  Style.Dots to R.drawable.style_dots,
+  Style.Metro to R.drawable.style_metro,
+  Style.Xmb to R.drawable.style_xmb,
+  Style.Aero to R.drawable.style_aero,
+  Style.Aqua to R.drawable.style_aqua,
+  Style.Vita to R.drawable.style_vita,
+  Style.ThreeDS to R.drawable.style_threeds,
+  Style.Wii to R.drawable.style_wii,
+)
 
 @Composable
 private fun Styles(active: Style, select: (Style) -> Unit) {
   val colors = MaterialTheme.colorScheme
   val label = MaterialTheme.typography.titleSmall
-  val measure = rememberTextMeasurer()
-  val tint = glassColors.getOrElse(LocalTint.current) { glassColors.first() }
   val dots = LocalDots.current
-  val shape = if (dots) RoundedCornerShape(24.dp) else RoundedCornerShape(20.dp)
+  val accent = if (dots) Signal else colors.primary
+  val shape = RoundedCornerShape(if (dots) 22.dp else 18.dp)
+  val scope = rememberCoroutineScope()
+  val state = rememberLazyListState()
+  val motion = LocalMotion.current
+  val measure = rememberTextMeasurer()
   val gap = 12.dp
-  BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
-    val width = with(LocalDensity.current) { styles.maxOf { measure.measure(it.title, label).size.width }.toDp() }
-    val cell = maxOf(136.dp, width + 32.dp)
-    val count = ((maxWidth + gap) / (cell + gap)).toInt().coerceIn(1, 3)
-    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
-      for (group in styles.chunked(count)) {
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
-          for (style in group) {
-            val selected = style == active
-            val fill = if (!selected) colors.surfaceContainer else if (dots) colors.inverseSurface else colors.primary
-            val ink = if (!selected) colors.onSurface else if (dots) colors.inverseOnSurface else colors.onPrimary
-            Box(
-              Modifier.weight(1f).fillMaxHeight().clip(shape).background(fill.panel()).crystal(shape, selected)
-                .selectable(selected, role = Role.RadioButton) { select(style) },
-              contentAlignment = Alignment.Center,
-            ) {
-              if (count == 1) {
-                Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 44.dp, top = 12.dp, bottom = 12.dp),
-                  horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                  Sample(style, tint, framed = false)
-                  Text(style.title, style = label, color = ink)
-                }
-              } else {
-                Column(Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                  verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                  Sample(style, tint, framed = false)
-                  Text(style.title, style = label, color = ink, textAlign = TextAlign.Center)
-                }
-              }
+  BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val longest = with(LocalDensity.current) { styles.maxOf { measure.measure(it.first.title, label).size.width }.toDp() }
+    val step = ((maxWidth + gap) / (maxOf(98.dp, longest + 6.dp) + gap)).toInt().coerceIn(1, styles.size)
+    val width = ((maxWidth + gap) / step - gap).coerceAtMost(156.dp)
+    LaunchedEffect(active, step) {
+      val index = styles.indexOfFirst { it.first == active }
+      val first = state.firstVisibleItemIndex
+      if (index !in first until first + step) state.scrollToItem(index.coerceAtLeast(0) / step * step)
+    }
+    fun page(by: Int) {
+      val target = (state.firstVisibleItemIndex + by * step).coerceIn(styles.indices)
+      scope.launch {
+        if (motion) state.animateScrollToItem(target) else state.scrollToItem(target)
+      }
+    }
+    Column {
+      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) { Heading(R.string.interface_style) }
+        if (step < styles.size) {
+          IconButton(onClick = { page(-1) }, enabled = state.canScrollBackward) {
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.player_previous))
+          }
+          IconButton(onClick = { page(1) }, enabled = state.canScrollForward) {
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.player_next))
+          }
+        }
+      }
+      LazyRow(Modifier.fillMaxWidth().selectableGroup(), state = state,
+        horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
+        flingBehavior = rememberSnapFlingBehavior(state, SnapPosition.Start)) {
+        items(styles, key = { it.first.name }) { (style, preview) ->
+          val selected = style == active
+          val border = if (selected) accent else colors.outlineVariant
+          Column(Modifier.width(width).clip(shape).selectable(selected, role = Role.RadioButton) { select(style) },
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.fillMaxWidth().border(if (selected) 2.dp else 1.dp, border, shape).padding(5.dp)) {
+              Image(painterResource(preview), null,
+                Modifier.fillMaxWidth().aspectRatio(.45f).clip(RoundedCornerShape(if (dots) 17.dp else 13.dp)))
               if (selected) Icon(Icons.Rounded.Check, null,
-                Modifier.align(if (count == 1) Alignment.CenterEnd else Alignment.TopEnd).padding(10.dp).size(20.dp),
-                tint = if (dots) Signal else ink)
+                Modifier.align(Alignment.BottomEnd).padding(6.dp).size(26.dp)
+                  .background(accent, CircleShape).padding(4.dp),
+                tint = if (dots) Color.White else colors.onPrimary)
             }
+            Text(style.title, Modifier.padding(vertical = 8.dp), style = label,
+              color = if (selected && !dots) accent else colors.onSurface, textAlign = TextAlign.Center)
           }
         }
       }
