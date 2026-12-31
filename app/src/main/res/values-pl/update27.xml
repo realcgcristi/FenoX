@@ -30,6 +30,7 @@
     <string name="file_drop">Upuść, aby skopiować do %1$s</string>
     <string name="file_drag">Przytrzymaj liczbę zaznaczonych elementów i przeciągnij ją do innej aplikacji albo wybierz Udostępnij.</string>
     <string name="keyboard_extend">Rozszerz zaznaczenie</string>
+    <string name="wii_previews">Podgląd kanałów</string>
     <string name="new_music">muzykę i dźwięki menu możesz włączać oddzielnie</string>
     <string name="new_previews">zobacz wszystkie 10 stylów, zanim wybierzesz</string>
     <string name="new_consoles">livearea, 3ds home i wii menu znajdziesz w stylu interfejsu. tak, zrobiliśmy wszystkie trzy xd</string>

@@ -147,6 +147,14 @@ class SettingsStore private constructor(context: Context) {
     _sounds.value = enabled
   }
 
+  var wiiCompact: Boolean
+    get() = prefs.getBoolean("wii_compact", false)
+    set(value) { prefs.edit { putBoolean("wii_compact", value) } }
+
+  var wiiPreview: Boolean
+    get() = prefs.getBoolean("wii_preview", true)
+    set(value) { prefs.edit { putBoolean("wii_preview", value) } }
+
   private val _compact = MutableStateFlow(prefs.getBoolean("compact_mode", false))
   val compact = _compact.asStateFlow()
 

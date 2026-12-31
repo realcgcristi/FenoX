@@ -12,9 +12,11 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,11 +41,14 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.HomeStats
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.browser.Destination
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.theme.LocalFold
 import com.local.filemanager.ui.theme.LocalMotion
@@ -58,6 +63,7 @@ import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.cos
 import kotlin.math.roundToInt
 
 private val ink = Color(0xFF454E58)
@@ -66,6 +72,9 @@ private val calendarType = flex(26, 28, 645, 98f, 76f)
 private val wiiLight = Color(0xFFEDEDED)
 private const val searchKey = "Wii/search"
 private const val optionsKey = "Wii/options"
+internal const val homebrewKey = "Wii/homebrew"
+private const val launchKey = "$homebrewKey/start"
+internal val LocalWiiChannel = staticCompositionLocalOf<MutableState<String?>?> { null }
 
 @Composable
 internal fun Wii(
@@ -92,11 +101,16 @@ internal fun Wii(
   val options = HomeLink(null, stringResource(R.string.settings), Icons.Rounded.Settings, "", optionsKey, settings)
 
   val find = HomeLink(null, stringResource(R.string.storage_search), Icons.Rounded.Search, "", searchKey, search)
-  val channels = listOf(storage) + links.pinned + links.categories + links.actions + find +
-    listOfNotNull(links.analysis) + links.folders + links.sections.getValue(R.string.bookmarks) + links.network
+  val prefs = SettingsStore.get(LocalContext.current)
+  var compact by remember { mutableStateOf(prefs.wiiCompact) }
+  var preview by remember { mutableStateOf(prefs.wiiPreview) }
+  var selected by (LocalWiiChannel.current ?: rememberSaveable { mutableStateOf<String?>(null) })
+  val homebrew = HomeLink(null, "The Homebrew Channel", Icons.Rounded.Settings, "", homebrewKey) { selected = launchKey }
+  val channels = (listOf(storage) + links.pinned + links.categories + links.actions + find +
+    listOfNotNull(links.analysis) + links.folders + links.sections.getValue(R.string.bookmarks) + links.network)
+    .toMutableList().apply { add(3.coerceAtMost(size), homebrew) }
   val motion = LocalMotion.current
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-  var selected by rememberSaveable { mutableStateOf<String?>(null) }
   com.local.filemanager.ui.theme.gate(selected)
   BackHandler(selected != null) { selected = null }
   val surface = MaterialTheme.colorScheme.surface
@@ -107,14 +121,17 @@ internal fun Wii(
       val landscape = maxWidth > maxHeight || fold?.vertical == true
       val width = minOf(maxWidth, if (landscape) maxHeight * 2.26f else 850.dp)
       val columns = when {
+        compact && landscape && width >= 480.dp -> if (fold?.vertical == true) 6 else 5
         landscape -> 4
+        compact && width >= 320.dp -> if (width >= 490.dp) 4 else 3
         maxWidth >= 490.dp && maxHeight < maxWidth * 1.65f -> 3
         else -> 2
       }
       val footer = if (landscape) (maxHeight * .285f).coerceIn(64.dp, 200.dp)
         else (maxHeight * .19f).coerceIn(88.dp, 155.dp)
       val available = (maxHeight - footer).coerceAtLeast(8.dp)
-      val rows = minOf(12 / columns, (available / 53.dp).toInt().coerceAtLeast(1))
+      val limit = if (!compact) 12 / columns else if (landscape) 3 else 6
+      val rows = minOf(limit, (available / 53.dp).toInt().coerceAtLeast(1))
       val margin = if (landscape) (width * .081f).coerceIn(21.dp, 88.dp)
         else (width * .046f).coerceIn(15.dp, 26.dp)
       val gap = (width * .005f).coerceIn(2.dp, 6.dp)
@@ -130,7 +147,7 @@ internal fun Wii(
         }
       }
       fun origin(key: String?): TransformOrigin {
-        val index = channels.indexOfFirst { it.key == key }
+        val index = channels.indexOfFirst { it.key == if (key == launchKey) homebrewKey else key }
         if (index < 0) return TransformOrigin(if (rtl) .9f else .1f, .94f)
         val x = .081f + .838f * (index % columns + .5f) / columns
         val y = (index % count / columns + .5f) / rows
@@ -138,7 +155,10 @@ internal fun Wii(
       }
       AnimatedContent(selected, Modifier.fillMaxSize(), transitionSpec = {
         if (!motion) EnterTransition.None togetherWith ExitTransition.None
-        else if (targetState != null && initialState != null) {
+        else if (targetState == launchKey) {
+          (fadeIn(tween(370, 175)) + scaleIn(tween(410, 120), .97f)) togetherWith
+            (fadeOut(tween(190)) + scaleOut(tween(190), 1.08f))
+        } else if (targetState != null && initialState != null) {
           val next = channels.indexOfFirst { it.key == targetState } > channels.indexOfFirst { it.key == initialState }
           val dir = if (next != rtl) 1 else -1
           slideInHorizontally(tween(265)) { it * dir } togetherWith slideOutHorizontally(tween(265)) { -it * dir }
@@ -152,6 +172,11 @@ internal fun Wii(
         val link = channels.getOrNull(index)
         fun close() { selected = null }
         when {
+          chosen == launchKey -> Homebrew(links, prefs, access, grant, compact, preview,
+            { compact = it; prefs.wiiCompact = it }, { preview = it; prefs.wiiPreview = it }, ::close) {
+              close()
+              scope.launch { pager.scrollToPage(0) }
+            }
           chosen == optionsKey -> WiiOptions(options, links, access, refreshing, refresh, search, ::close)
           link != null -> WiiPanel(link, stats, access, drives, remove, launch, ::close,
             if (index > 0) ({ selected = channels[index - 1].key }) else null,
@@ -186,7 +211,8 @@ internal fun Wii(
                         val channel = channels.getOrNull(page * count + i)
                         val slot = Modifier.weight(1f).fillMaxHeight().padding(gap)
                         if (channel == null) Static(slot, requireNotNull(snow), noise, i)
-                        else Channel(channel, disk.usedPercent, slot, glint, col, row, page == pager.currentPage) {
+                        else Channel(channel, disk.usedPercent, slot, glint, col, row, page == pager.currentPage,
+                          !preview && channel.key != homebrewKey && channel.key != searchKey) {
                           if (channel.key == searchKey) search() else selected = channel.key
                         }
                       }
@@ -308,7 +334,7 @@ private fun Static(modifier: Modifier, snow: ImageBitmap, frame: IntState, offse
 @Composable
 private fun Channel(
   link: HomeLink, used: Int, modifier: Modifier, glint: Animatable<Float, AnimationVector1D>,
-  column: Int, row: Int, visible: Boolean, select: () -> Unit,
+  column: Int, row: Int, visible: Boolean, direct: Boolean, select: () -> Unit,
 ) {
   val input = remember { MutableInteractionSource() }
   val pressed by input.collectIsPressedAsState()
@@ -318,11 +344,11 @@ private fun Channel(
   if (visible && (hover || focused)) LaunchedEffect(sounds) { sounds?.hover() }
   val lit = pressed || hover || focused
   val zoom by animateFloatAsState(if (lit) 1.045f else 1f, if (LocalMotion.current) spring(.65f, 720f) else snap())
-  val direct = stringResource(R.string.quick_open)
+  val hold = stringResource(if (direct) R.string.sync_preview else R.string.quick_open)
   WiiScreen(modifier.graphicsLayer { scaleX = zoom; scaleY = zoom }
     .then(if (visible) Modifier else Modifier.alpha(.78f).clearAndSetSemantics {})
     .combinedClickable(enabled = visible, interactionSource = input, indication = null, role = Role.Button,
-      onLongClickLabel = direct, onLongClick = link.open, onClick = select)
+      onLongClickLabel = hold, onLongClick = if (direct) select else link.open, onClick = if (direct) link.open else select)
     .semantics {
       contentDescription = link.title
       if (link.detail.isNotBlank()) stateDescription = link.detail
@@ -595,11 +621,13 @@ private fun Broadcast(link: HomeLink, used: Int, modifier: Modifier, large: Bool
       HomeCategory.Remote, HomeCategory.Providers -> {
         Spacer(backdrop.background(Brush.verticalGradient(listOf(Color.White, Color.White, Color(0xFFABF1EB)))))
         val label = Modifier.fillMaxWidth().fillMaxHeight(.42f)
-        Word(title, label, Color(0xFF009FC0), large, lines = 2)
+        Word(title, label, Color(0xFF009FC0), large, lines = 3)
         Word(title, label.align(Alignment.BottomCenter).graphicsLayer { scaleY = -1f; alpha = .12f }, blue, large)
       }
       null -> {
-        if (link.key == searchKey) {
+        if (link.key == homebrewKey) {
+          Water(backdrop, false, visible)
+        } else if (link.key == searchKey) {
           Spacer(backdrop.background(Brush.radialGradient(listOf(Color.White, Color.White, Color(0xFFAAEBEA)))))
           Ring(Modifier.align(Alignment.Center).fillMaxHeight(.83f).aspectRatio(1f), Color(0x3520BBE7))
           Word(title, Modifier.fillMaxWidth().fillMaxHeight(.52f), Color(0xFF007BAC), large)
@@ -618,6 +646,176 @@ private fun Ring(modifier: Modifier, tint: Color) {
     val stroke = Stroke(width = size.minDimension * .077f)
     onDrawBehind { drawCircle(tint, radius = (size.minDimension - stroke.width) / 2f, style = stroke) }
   })
+}
+
+@Composable
+private fun tide(visible: Boolean): State<Float> {
+  val motion = visible && LocalMotion.current &&
+    rememberCoroutineScope().coroutineContext[androidx.compose.ui.MotionDurationScale]?.scaleFactor != 0f
+  val clock = remember(motion) { mutableFloatStateOf(if (motion) 0f else 6f) }
+  LaunchedEffect(motion) {
+    if (!motion) return@LaunchedEffect
+    val start = withFrameNanos { it }
+    while (true) withFrameNanos { clock.floatValue = (it - start) / 1_000_000_000f }
+  }
+  return clock
+}
+
+@Composable
+private fun bubbles(): List<ImageBitmap> = listOf(
+  ImageBitmap.imageResource(R.drawable.hbc_abubble1), ImageBitmap.imageResource(R.drawable.hbc_abubble2),
+  ImageBitmap.imageResource(R.drawable.hbc_abubble3), ImageBitmap.imageResource(R.drawable.hbc_bbubble1),
+  ImageBitmap.imageResource(R.drawable.hbc_cbubble1),
+)
+
+private fun DrawScope.rise(images: List<ImageBitmap>, t: Float, burst: Boolean) {
+  if (t < 0f) return
+  val unit = minOf(size.width / 610f, size.height / 410f)
+  repeat(if (burst) 88 else 25) { i ->
+    val age = t / ((if (burst) .95f else 5f) + (i * i * 37 + i * 139) % 179 / 90f)
+    val p = if (burst) age else (age + i * i * .173f) % 1f
+    if (p >= 1f) return@repeat
+    val image = images[i % images.size]
+    val d = (image.width * unit).roundToInt().coerceAtLeast(1)
+    val x = ((i * .618034f + .07f) % 1f) * size.width + d * (.2f * cos(5f * p + i) - .5f)
+    val y = size.height * (1.02f - p * .88f)
+    drawImage(image, dstOffset = IntOffset(x.roundToInt(), y.roundToInt()), dstSize = IntSize(d, d),
+      alpha = (1f - p).times(3.3f).coerceIn(0f, .9f))
+  }
+}
+
+@Composable
+private fun Water(modifier: Modifier, banner: Boolean, visible: Boolean) {
+  val t by tide(visible)
+  val title = ImageBitmap.imageResource(R.drawable.hbc_title)
+  val back = ImageBitmap.imageResource(R.drawable.hbc_wavea)
+  val front = ImageBitmap.imageResource(R.drawable.hbc_waveb)
+  val foam = ImageBitmap.imageResource(R.drawable.hbc_wave1a)
+  val crest = ImageBitmap.imageResource(R.drawable.hbc_wave1b)
+  val shade = ImageBitmap.imageResource(R.drawable.hbc_shape2)
+  val fade = ImageBitmap.imageResource(R.drawable.hbc_fade)
+  val air = if (banner) bubbles() else emptyList()
+  Canvas(modifier.clipToBounds().background(Color.White)) {
+    val w = size.width
+    val h = size.height
+    val seconds = t
+    val fill = if (banner) (seconds / 2.67f).coerceAtMost(1f) else 1f
+    val depth = minOf(h, w * .78f)
+    val top = h * (1f - fill * fill * (3f - 2f * fill)) + if (banner) (h - depth) * .125f else h * .05f
+    fun wave(period: Float) = cos(seconds * 6.283185f / period)
+    fun layer(image: ImageBitmap, x: Float, y: Float, width: Float, height: Float) {
+      drawImage(image, dstOffset = IntOffset((x * w).roundToInt(), (top + y * depth).roundToInt()),
+        dstSize = IntSize((width * w).roundToInt().coerceAtLeast(1), (height * depth).roundToInt().coerceAtLeast(1)))
+    }
+    layer(back, -1.4f + .42f * wave(8f), -.02f + .02f * wave(5.33f), 3.8f, .61f)
+    layer(front, -1.4f - .38f * wave(8f), -.1f + .02f * wave(4f), 3.8f, .59f)
+    layer(crest, .38f + .24f * wave(8f), .095f + .022f * wave(5.33f), .66f, .08f)
+    layer(foam, -.02f - .19f * wave(8f), .135f + .018f * wave(4f), .48f, .07f)
+    layer(shade, .02f + .18f * wave(8f), .14f, .81f, .06f)
+    layer(fade, 0f, .13f, 1f, .45f)
+    val floor = top + .505f * depth
+    if (floor < h) drawRect(Color(0xFF2F7E9C), topLeft = Offset(0f, floor))
+    if (banner) {
+      rise(air, seconds - 3.16f, true)
+      rise(air, seconds - 3.5f, false)
+    }
+    if (!banner || seconds > 4.05f) {
+      val width = minOf(w * (if (banner) .72f else .67f), h * 1.03f)
+      val center = if (banner) .49f else .58f
+      val y = center * h + .018f * depth * wave(2.67f) - width * .225f
+      drawImage(title, dstOffset = IntOffset(((w - width) / 2).roundToInt(), y.roundToInt()),
+        dstSize = IntSize(width.roundToInt(), (width * .45f).roundToInt()))
+      if (banner && seconds < 4.27f) drawRect(Color.White, alpha = ((4.27f - seconds) * 4f).coerceAtMost(.85f))
+    }
+  }
+}
+
+@Composable
+private fun Homebrew(
+  links: Shortcuts, prefs: SettingsStore, access: Boolean, grant: () -> Unit,
+  compact: Boolean, preview: Boolean, density: (Boolean) -> Unit, previews: (Boolean) -> Unit,
+  close: () -> Unit, pinned: () -> Unit,
+) {
+  val music by prefs.music.collectAsStateWithLifecycle()
+  val sounds by prefs.sounds.collectAsStateWithLifecycle()
+  var choosing by rememberSaveable { mutableStateOf(false) }
+  val t by tide(true)
+  val air = bubbles()
+  BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).semantics { paneTitle = "The Homebrew Channel" }) {
+    Art(R.drawable.hbc_background_wide, Modifier.matchParentSize(), scale = ContentScale.Crop)
+    Canvas(Modifier.matchParentSize()) { rise(air, t, false) }
+    val wide = maxWidth >= 620.dp && maxHeight < 540.dp
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 6.dp),
+      horizontalAlignment = Alignment.CenterHorizontally) {
+      Image(painterResource(R.drawable.hbc_logo), "The Homebrew Channel",
+        Modifier.widthIn(max = 320.dp).fillMaxWidth().height(if (wide) 40.dp else 62.dp).semantics { heading() })
+      val place: @Composable () -> Unit = {
+        if (access) {
+          BrewRow(R.string.action_add_bookmark, Icons.Rounded.BookmarkAdd) { choosing = true }
+          Customize(links, trigger = { edit -> BrewRow(R.string.home_customize, Icons.Rounded.Dashboard, click = edit) })
+        } else BrewRow(R.string.permission_grant, Icons.Rounded.Storage, click = grant)
+        BrewRow(R.string.compact_mode, Icons.Rounded.ViewCompact, compact) { density(!compact) }
+      }
+      val options: @Composable () -> Unit = {
+        BrewRow(R.string.wii_previews, Icons.Rounded.Preview, preview) { previews(!preview) }
+        BrewRow(R.string.menu_music, Icons.Rounded.MusicNote, music) { prefs.music(!music) }
+        BrewRow(R.string.interface_sounds, Icons.AutoMirrored.Rounded.VolumeUp, sounds) { prefs.sounds(!sounds) }
+      }
+      val gap = Arrangement.spacedBy(6.dp)
+      Box(Modifier.weight(1f).widthIn(max = if (wide) 900.dp else 480.dp).fillMaxWidth(),
+        contentAlignment = Alignment.Center) {
+        val scroll = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 6.dp)
+        if (wide) {
+          Row(scroll, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = gap) { place() }
+            Column(Modifier.weight(1f), verticalArrangement = gap) { options() }
+          }
+        } else Column(scroll, verticalArrangement = gap) { place(); options() }
+      }
+      WiiButton("Wii " + stringResource(R.string.menu), close, Modifier.width(188.dp).padding(vertical = 5.dp))
+    }
+  }
+  if (choosing && access) {
+    Destination(Environment.getExternalStorageDirectory().path, { choosing = false }, source = true) { path ->
+      choosing = false
+      prefs.addBookmark(path)
+      val layout = links.layout
+      links.save(layout.copy(pins = listOf(path) + (layout.pins - path), hidden = layout.hidden - path))
+      pinned()
+    }
+  }
+}
+
+@Composable
+private fun BrewRow(
+  title: Int, icon: androidx.compose.ui.graphics.vector.ImageVector, checked: Boolean? = null, click: () -> Unit,
+) {
+  val input = remember { MutableInteractionSource() }
+  val pressed by input.collectIsPressedAsState()
+  val focused by input.collectIsFocusedAsState()
+  val hover by input.collectIsHoveredAsState()
+  val selected = pressed || focused || hover
+  val action = if (checked == null) Modifier.clickable(input, null, role = Role.Button, onClick = click)
+    else Modifier.toggleable(checked, input, null, role = Role.Switch) { click() }
+  val cyan = Color(0xFF8FE5FF)
+  Box(Modifier.fillMaxWidth().then(action), contentAlignment = Alignment.Center) {
+    Art(if (selected) R.drawable.hbc_apps_list_hover else R.drawable.hbc_apps_list, Modifier.matchParentSize())
+    Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 18.dp, vertical = 12.dp),
+      horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+      Icon(icon, null, Modifier.size(26.dp), tint = cyan)
+      Text(stringResource(title), Modifier.weight(1f), style = channelType, color = Color.White)
+      if (checked == null) {
+        Art(if (LocalLayoutDirection.current == LayoutDirection.Ltr) R.drawable.wii27_next_default
+          else R.drawable.wii27_prev_default, Modifier.size(20.dp), scale = ContentScale.Fit)
+      } else {
+        Box(Modifier.size(42.dp, 23.dp).background(if (checked) Color(0xFF098BC0) else Color(0xFF555C60), CircleShape)
+          .border(1.dp, if (checked) cyan else Color.LightGray, CircleShape).padding(3.dp),
+          contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart) {
+          Box(Modifier.size(17.dp).background(Color.White, CircleShape))
+        }
+      }
+    }
+  }
 }
 
 @Composable
@@ -700,7 +898,9 @@ private fun WiiPanel(
     Column(Modifier.fillMaxSize().padding(3.dp).clip(tv).background(surface),
       horizontalAlignment = Alignment.CenterHorizontally) {
       Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+        if (link.key == homebrewKey) {
+          Water(Modifier.fillMaxSize().semantics { heading(); contentDescription = title }, true, true)
+        } else Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
           horizontalAlignment = Alignment.CenterHorizontally) {
           Broadcast(link, stats.storage.usedPercent, Modifier.fillMaxWidth().height(banner.coerceAtLeast(92.dp))
             .clearAndSetSemantics { heading(); contentDescription = title }, true)

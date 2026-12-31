@@ -29,6 +29,7 @@
     <string name="file_drop">%1$s руу хуулахын тулд тавина уу</string>
     <string name="file_drag">Сонгосон файлын тоог удаан дараад өөр апп руу чирэх эсвэл Хуваалцахыг сонгоно уу.</string>
     <string name="keyboard_extend">Сонголтыг өргөтгөх</string>
+    <string name="wii_previews">Сувгийг урьдчилж харах</string>
     <string name="new_music">Цэсний хөгжим болон дууг тус тусад нь асааж, унтраана</string>
     <string name="new_previews">Сонгохоосоо өмнө бүх 10 загварыг үзээрэй</string>
     <string name="new_consoles">интерфейсийн хэв маягт livearea, 3ds home, wii menu нэмэгдлээ. тийм ээ, гурвууланг нь хийсэн хаха</string>

@@ -140,19 +140,22 @@ internal fun InterfaceSounds(style: Style, enabled: Boolean, content: @Composabl
 }
 
 @Composable
-internal fun MenuMusic(style: Style, active: Boolean) {
-  val tracks = remember(style) {
+internal fun MenuMusic(style: Style, active: Boolean, homebrew: Boolean) {
+  val tracks = remember(style, homebrew) {
     when (style) {
       Style.Vita -> listOf(R.raw.vita_intro, R.raw.vita_music)
       Style.ThreeDS -> listOf(R.raw.ds_intro, R.raw.ds_music)
-      Style.Wii -> listOf(R.raw.wii_intro, R.raw.wii_music)
+      Style.Wii -> if (homebrew) listOf(R.raw.hbc_intro, R.raw.hbc_music) else listOf(R.raw.wii_intro, R.raw.wii_music)
       else -> emptyList()
     }
   }
-  var playing by rememberSaveable { mutableStateOf(style) }
+  if (tracks.isEmpty()) return
+  var playing by rememberSaveable { mutableIntStateOf(tracks.first()) }
+  var wiiItem by rememberSaveable { mutableIntStateOf(0) }
+  var wiiPosition by rememberSaveable { mutableLongStateOf(0L) }
   var item by rememberSaveable { mutableIntStateOf(0) }
   var position by rememberSaveable { mutableLongStateOf(0L) }
-  if (!active || tracks.isEmpty()) return
+  if (!active) return
   val context = LocalContext.current.applicationContext
   val audio = remember(context) { context.getSystemService(AudioManager::class.java) } ?: return
   var player by remember { mutableStateOf<ExoPlayer?>(null) }
@@ -190,13 +193,18 @@ internal fun MenuMusic(style: Style, active: Boolean) {
     }
   }
   val music = player ?: return
-  LaunchedEffect(music, style) {
-    if (playing != style) {
-      playing = style
-      item = 0
-      position = 0L
-    }
+  LaunchedEffect(music, tracks) {
     val fresh = music.mediaItemCount == 0
+    if (playing != tracks.first()) {
+      if (playing == R.raw.wii_intro && homebrew) {
+        wiiItem = if (fresh) item else music.currentMediaItemIndex
+        wiiPosition = if (fresh) position else music.currentPosition
+      }
+      val returning = playing == R.raw.hbc_intro && tracks.first() == R.raw.wii_intro
+      item = if (returning) wiiItem else 0
+      position = if (returning) wiiPosition else 0L
+      playing = tracks.first()
+    }
     music.repeatMode = if (item == 1) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
     music.setMediaItems(tracks.map { MediaItem.fromUri("android.resource://${context.packageName}/$it") }, item, position)
     music.prepare()

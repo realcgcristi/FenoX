@@ -4,6 +4,7 @@
     <string name="file_drop">Drop to copy into %1$s</string>
     <string name="file_drag">Hold the selection count and drag it to another app, or choose Share.</string>
     <string name="keyboard_extend">Extend selection</string>
+    <string name="wii_previews">Channel previews</string>
     <string name="new_music">want the clicks without the music? you can switch them separately in appearance</string>
     <string name="new_previews">preview all 10 styles before you pick one</string>
     <string name="new_consoles">livearea, 3ds home and wii menu are in interface style. yes, we did all three lol</string>

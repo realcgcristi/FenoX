@@ -29,6 +29,7 @@
     <string name="file_drop">%1$s ичине көчүрүү үчүн коё бериңиз</string>
     <string name="file_drag">Тандалгандардын санын басып кармап, башка колдонмого сүйрөңүз же «Бөлүшүүнү» тандаңыз.</string>
     <string name="keyboard_extend">Тандоону кеңейтүү</string>
+    <string name="wii_previews">Каналдарды алдын ала көрүү</string>
     <string name="new_music">Меню музыкасын жана үндөрүн өз-өзүнчө күйгүзүп же өчүрүңүз</string>
     <string name="new_previews">Тандоодон мурун 10 стилдин баарын көрүңүз</string>
     <string name="new_consoles">интерфейс стилинде livearea, 3ds home жана wii menu бар. ооба, үчөөнү тең жасадык хаха</string>

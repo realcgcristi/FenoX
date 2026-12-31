@@ -29,6 +29,7 @@
     <string name="file_drop">%1$s konumuna kopyalamak için bırakın</string>
     <string name="file_drag">Seçili öğe sayısına basılı tutup başka bir uygulamaya sürükleyin veya Paylaş’ı seçin.</string>
     <string name="keyboard_extend">Seçimi genişlet</string>
+    <string name="wii_previews">Kanal önizlemeleri</string>
     <string name="new_music">menü müziğini ve seslerini ayrı ayrı açıp kapatabilirsin</string>
     <string name="new_previews">seçmeden önce 10 stilin tümüne göz at</string>
     <string name="new_consoles">livearea, 3ds home ve wii menüsü artık arayüz stilinde. evet, üçünü de yaptık haha</string>

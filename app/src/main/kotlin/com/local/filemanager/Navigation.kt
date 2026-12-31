@@ -100,6 +100,8 @@ import com.local.filemanager.ui.home.Library
 import com.local.filemanager.ui.home.TrashScreen
 import com.local.filemanager.ui.home.Providers
 import com.local.filemanager.ui.home.RemoteScreen
+import com.local.filemanager.ui.home.LocalWiiChannel
+import com.local.filemanager.ui.home.homebrewKey
 import com.local.filemanager.ui.home.HomeScreen
 import com.local.filemanager.ui.home.HomeViewModel
 import com.local.filemanager.ui.media.MediaScreen
@@ -222,11 +224,13 @@ private fun Destinations(settingsStore: SettingsStore) {
   val aero = LocalAero.current
   val aqua = LocalAqua.current
   val console = LocalConsole.current
+  val channel = androidx.compose.runtime.saveable.rememberSaveable(console) { mutableStateOf<String?>(null) }
   com.local.filemanager.ui.theme.Immersive(console != null && currentKey == Home)
   if (console != null && !independent) {
     val music by settingsStore.music.collectAsStateWithLifecycle()
     val menu = currentKey == Home || currentKey == Settings
-    com.local.filemanager.ui.theme.MenuMusic(console, music && menu && !playback.hasTrack && !playback.isBuffering)
+    com.local.filemanager.ui.theme.MenuMusic(console, music && menu && !playback.hasTrack && !playback.isBuffering,
+      currentKey == Home && channel.value?.startsWith(homebrewKey) == true)
   }
   val xmb = com.local.filemanager.ui.theme.LocalXmb.current
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
@@ -331,6 +335,7 @@ private fun Destinations(settingsStore: SettingsStore) {
       CompositionLocalProvider(
         com.local.filemanager.ui.analysis.LocalSmart provides { id -> backStack.add(Analysis(StoragePage.Search.name, id)) },
         com.local.filemanager.ui.analysis.LocalSearch provides { backStack.add(Analysis(StoragePage.Search.name, query = it)) },
+        LocalWiiChannel provides channel,
         LocalReveal provides ::reveal,
         com.local.filemanager.ui.browser.LocalPicture provides { backStack.add(PreviewFile(it)) },
         LocalOpened provides recent, LocalTabs provides tabs, LocalHex provides { backStack.add(HexFile(it)) },

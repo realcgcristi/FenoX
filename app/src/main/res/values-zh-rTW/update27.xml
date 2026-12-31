@@ -29,6 +29,7 @@
     <string name="file_drop">放開即可複製到 %1$s</string>
     <string name="file_drag">按住已選取的數量並拖曳到其他應用程式，或選擇「分享」。</string>
     <string name="keyboard_extend">擴大選取範圍</string>
+    <string name="wii_previews">頻道預覽</string>
     <string name="new_music">選單背景音樂和音效可以分別開關</string>
     <string name="new_previews">先預覽全部 10 種介面樣式再選擇</string>
     <string name="new_consoles">介面樣式裡有 livearea、3ds home 和 wii 選單了，對，三個都做了哈哈</string>

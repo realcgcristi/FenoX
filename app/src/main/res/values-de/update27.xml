@@ -30,6 +30,7 @@
     <string name="file_drop">Zum Kopieren in %1$s hier ablegen</string>
     <string name="file_drag">Halte die Anzahl der ausgewählten Elemente gedrückt und ziehe sie in eine andere App oder wähle „Teilen“.</string>
     <string name="keyboard_extend">Auswahl erweitern</string>
+    <string name="wii_previews">Kanalvorschau</string>
     <string name="new_music">Menümusik und Töne lassen sich getrennt ein- und ausschalten</string>
     <string name="new_previews">Schau dir alle 10 Stile an, bevor du dich entscheidest</string>
     <string name="new_consoles">livearea, 3ds home und wii menu findest du unter „stil der benutzeroberfläche“. ja, wir haben alle drei gemacht lol</string>

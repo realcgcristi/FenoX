@@ -30,6 +30,7 @@
     <string name="file_drop">Отпустите за копирање у %1$s</string>
     <string name="file_drag">Задржите прст на броју изабраних ставки и превуците га у другу апликацију или изаберите Дели.</string>
     <string name="keyboard_extend">Прошири избор</string>
+    <string name="wii_previews">Прегледи канала</string>
     <string name="new_music">музику и звукове менија можеш да укључиш засебно</string>
     <string name="new_previews">погледај свих 10 стилова пре него што изабереш</string>
     <string name="new_consoles">livearea, 3ds home и wii menu су у стилу интерфејса. да, урадили смо сва три lol</string>

@@ -29,6 +29,7 @@
     <string name="file_drop">松开即可复制到 %1$s</string>
     <string name="file_drag">长按已选数量并拖到其他应用，或选择“分享”。</string>
     <string name="keyboard_extend">扩展选择范围</string>
+    <string name="wii_previews">频道预览</string>
     <string name="new_music">菜单背景音乐和音效可以单独开关</string>
     <string name="new_previews">先预览全部 10 种界面样式，再做选择</string>
     <string name="new_consoles">界面风格里有 livearea、3ds home 和 wii 菜单了，没错，三个都做了哈哈</string>

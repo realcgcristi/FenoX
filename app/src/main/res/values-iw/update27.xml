@@ -29,6 +29,7 @@
     <string name="file_drop">שחרור להעתקה אל %1$s</string>
     <string name="file_drag">אפשר ללחוץ לחיצה ארוכה על מספר הפריטים שנבחרו ולגרור אותו לאפליקציה אחרת או לבחור בשיתוף.</string>
     <string name="keyboard_extend">הרחבת הבחירה</string>
+    <string name="wii_previews">תצוגה מקדימה של ערוצים</string>
     <string name="new_music">אפשר להפעיל ולכבות בנפרד את המוזיקה ואת צלילי התפריט</string>
     <string name="new_previews">אפשר לראות את כל 10 הסגנונות לפני הבחירה</string>
     <string name="new_consoles">livearea, 3ds home ו־wii menu מחכים בסגנון הממשק. כן, עשינו את שלושתם חחח</string>

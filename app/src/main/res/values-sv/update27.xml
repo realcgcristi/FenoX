@@ -29,6 +29,7 @@
     <string name="file_drop">Släpp för att kopiera till %1$s</string>
     <string name="file_drag">Tryck länge på antalet markerade objekt och dra det till en annan app, eller välj Dela.</string>
     <string name="keyboard_extend">Utöka markering</string>
+    <string name="wii_previews">Förhandsvisning av kanaler</string>
     <string name="new_music">slå på eller av menymusik och ljud var för sig</string>
     <string name="new_previews">se alla 10 stilar innan du väljer</string>
     <string name="new_consoles">livearea, 3ds home och wii menu finns under gränssnittsstil. japp, vi gjorde alla tre haha</string>

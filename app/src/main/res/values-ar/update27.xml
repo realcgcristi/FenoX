@@ -29,6 +29,7 @@
     <string name="file_drop">أفلت للنسخ إلى %1$s</string>
     <string name="file_drag">اضغط مطولًا على عدد العناصر المحددة واسحبه إلى تطبيق آخر، أو اختر «مشاركة».</string>
     <string name="keyboard_extend">توسيع التحديد</string>
+    <string name="wii_previews">معاينات القنوات</string>
     <string name="new_music">يمكنك تشغيل موسيقى القائمة والمؤثرات الصوتية أو إيقافهما كلًّا على حدة</string>
     <string name="new_previews">عاين الأنماط العشرة قبل الاختيار</string>
     <string name="new_consoles">أضفنا livearea و3ds home وقائمة wii إلى أنماط الواجهة، نعم أضفنا الثلاثة ههه</string>

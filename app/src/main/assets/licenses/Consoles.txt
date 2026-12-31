@@ -35,4 +35,12 @@ https://github.com/koikurasu/wiimenu/blob/30a8c84946aaba2057f3217f9f2c659afbe37e
 Music icon from Wii Themed Icons for Android
 https://github.com/Galatony0311/Wii-Themed-Icons-for-Android/tree/7fd342a0c559f7f01e7a52e37e0d8359d7291d43
 
+The Homebrew Channel
+Banner graphics by souLLy, layout and animation by marcan, music and channel graphics by drmr
+Team Twiizers, 2007-2012. Banner textures and channel artwork are bundled unchanged.
+Banner intro and loop converted from WAV to Ogg Vorbis with reduced gain for menu playback.
+Original sources and license (GPL version 2 or later, see Homebrew.txt)
+https://github.com/fail0verflow/hbc/tree/13305cfbe5db47eebc5e62aeed14f7adfbb83a5a/channel/banner
+https://github.com/fail0verflow/hbc/tree/13305cfbe5db47eebc5e62aeed14f7adfbb83a5a/channel/channelapp/data
+
 Original PlayStation, Nintendo and third-party assets belong to their respective owners.
