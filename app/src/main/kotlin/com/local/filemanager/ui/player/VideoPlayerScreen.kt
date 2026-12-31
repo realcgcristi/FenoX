@@ -1,16 +1,21 @@
 package com.local.filemanager.ui.player
 
 import android.app.Activity
+import android.app.PictureInPictureParams
+import android.os.Build
+import android.util.Rational
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.provider.Settings
 import android.view.TextureView
 import android.view.WindowManager
 import android.widget.Toast
 import com.local.filemanager.ui.theme.BackHandler
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -47,6 +52,7 @@ import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Forward10
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.PictureInPictureAlt
 import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.ZoomOutMap
 import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
@@ -91,6 +97,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.app.PictureInPictureModeChangedInfo
+import androidx.core.util.Consumer
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -119,7 +127,7 @@ private data class DragHint(val kind: DragSide, val value: Float)
 /** Double-tap feedback, shown on the side of the screen that was tapped. */
 private data class SeekHint(val forward: Boolean, val text: String)
 
-private enum class VideoPanel { Tracks, Speed }
+private enum class VideoPanel { Tracks, Speed, Chapters }
 
 /**
  * Built-in video player: full-screen playback with an auto-hiding HUD,
@@ -131,11 +139,28 @@ fun VideoPlayerScreen(
   viewModel: VideoPlayerViewModel,
   onBack: () -> Unit,
   modifier: Modifier = Modifier,
+  autoplay: Boolean = true,
 ) {
   val state by viewModel.state.collectAsStateWithLifecycle()
   val context = LocalContext.current
   val activity = remember(context) { context.findActivity() }
   val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+  val canFloat = remember(activity) {
+    Build.VERSION.SDK_INT >= 26 && activity is ComponentActivity &&
+      context.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+  }
+  var floating by remember(activity) { mutableStateOf(activity?.isInPictureInPictureMode == true) }
+  var opened by rememberSaveable { mutableStateOf(false) }
+  LaunchedEffect(viewModel) {
+    viewModel.start(autoplay && !opened)
+    opened = true
+  }
+  DisposableEffect(activity) {
+    val host = activity as? ComponentActivity
+    val observer = Consumer<PictureInPictureModeChangedInfo> { floating = it.isInPictureInPictureMode }
+    host?.addOnPictureInPictureModeChangedListener(observer)
+    onDispose { host?.removeOnPictureInPictureModeChangedListener(observer) }
+  }
 
   // HUD visibility: any interaction re-arms the auto-hide timer.
   var hudVisible by remember { mutableStateOf(true) }
@@ -144,7 +169,7 @@ fun VideoPlayerScreen(
   val tracks by viewModel.tracks.state.collectAsStateWithLifecycle()
   val cues by viewModel.tracks.cues.collectAsStateWithLifecycle()
   val caption = remember(cues) { cues.mapNotNull { it.text }.joinToString("\n") }
-  var captionSize by rememberSaveable { mutableIntStateOf(20) }
+  var captionSize by rememberSaveable { mutableIntStateOf(viewModel.memory.size) }
   var resume by rememberSaveable { mutableStateOf(false) }
   val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
     if (uri != null) viewModel.tracks.open(uri)
@@ -270,9 +295,9 @@ fun VideoPlayerScreen(
       )
       val wide = maxWidth >= 600.dp
       AnimatedVisibility(
-        visible = hudVisible && !locked && !aqua,
+        visible = hudVisible && !locked && !aqua && !floating,
         enter = if (motion) fadeIn() else EnterTransition.None,
-        exit = if (locked || !motion) ExitTransition.None else fadeOut(),
+        exit = if (locked || floating || !motion) ExitTransition.None else fadeOut(),
         modifier = Modifier.matchParentSize(),
       ) {
         val scrim = Color.Black.copy(alpha = if (glass) 0.20f else 0.76f)
@@ -289,7 +314,7 @@ fun VideoPlayerScreen(
       }
       if (!state.error && tracks.enabled) {
         val controls = when {
-          !hudVisible || locked -> 0.dp
+          !hudVisible || locked || floating -> 0.dp
           aqua -> if (wide) 138.dp else 186.dp
           style != null && !wide && maxHeight >= 520.dp -> 210.dp
           style != null && wide && maxHeight >= 340.dp -> 142.dp
@@ -299,11 +324,13 @@ fun VideoPlayerScreen(
         val letterbox = if (fill) 0.dp else (maxHeight - maxWidth / aspect) / 2f
         Captions(
           cues,
-          captionSize,
+          if (floating) captionSize.coerceAtMost(14) else captionSize,
           Modifier.matchParentSize().displayCutoutPadding().padding(bottom = maxOf(controls, letterbox - 60.dp)),
         )
       }
     }
+
+    if (floating) return@Box
 
     // Gesture layer: single tap toggles HUD, double tap seeks ±10s,
     // vertical swipe adjusts brightness (left half) or volume (right half).
@@ -474,7 +501,7 @@ fun VideoPlayerScreen(
             .fillMaxWidth()
             .displayCutoutPadding()
             .padding(horizontal = if (glass) 12.dp else 6.dp, vertical = if (glass) 10.dp else 4.dp)
-            .controls(style.takeIf { it == Style.Aero || aqua }, video = true).crystal(dark = true),
+            .controls(style.takeIf { it == Style.Aero || aqua || it?.console == true }, video = true).crystal(dark = true),
           verticalAlignment = Alignment.CenterVertically,
         ) {
           if (style == Style.Aero) AeroOrb(true, R.string.player_back, onBack)
@@ -501,6 +528,17 @@ fun VideoPlayerScreen(
               .padding(horizontal = 4.dp),
           )
           if (wide && !state.error) controls()
+          if (Build.VERSION.SDK_INT >= 26 && canFloat && activity != null && !state.error && !state.hasEnded) {
+            IconButton(onClick = {
+              val aspect = (state.videoAspect.coerceIn(.42f, 2.38f) * 1000).roundToInt()
+              val params = PictureInPictureParams.Builder().setAspectRatio(Rational(aspect, 1000)).build()
+              if (!runCatching { activity.enterPictureInPictureMode(params) }.getOrDefault(false)) {
+                Toast.makeText(context, R.string.media_pip_failed, Toast.LENGTH_SHORT).show()
+              }
+            }) {
+              Icon(Icons.Rounded.PictureInPictureAlt, stringResource(R.string.media_pip), tint = Color.White)
+            }
+          }
           if (!state.error && !state.hasEnded) {
             IconButton(onClick = {
               locked = true
@@ -680,8 +718,10 @@ fun VideoPlayerScreen(
       }
       when (panel) {
         VideoPanel.Speed -> SpeedPanel(state.speed, viewModel::speed, dismiss)
+        VideoPanel.Chapters -> Chapters(tracks.chapters, state.positionMs, viewModel::seekTo, dismiss)
         VideoPanel.Tracks -> TrackPanel(
-          viewModel.tracks, tracks, captionSize, { captionSize = it }, dismiss,
+          viewModel.tracks, tracks, captionSize, { captionSize = it; viewModel.memory.size = it }, dismiss,
+          chapters = if (state.seekable && tracks.chapters.isNotEmpty()) ({ panel = VideoPanel.Chapters }) else null,
           browse = {
             dismiss()
             resume = state.isPlaying
@@ -797,6 +837,7 @@ private fun DragHintOverlay(hint: DragHint, modifier: Modifier = Modifier) {
 private fun Modifier.plate(shape: RoundedCornerShape = RoundedCornerShape(50)): Modifier =
   if (playerStyle() == Style.Xmb) background(Brush.verticalGradient(listOf(Color(0xC1384555), Color(0xD709111B))), RoundedCornerShape(3.dp))
   else if (playerStyle() == Style.Aqua) controls(Style.Aqua, video = true)
+  else if (playerStyle()?.console == true) controls(playerStyle(), video = true)
   else if (LocalGlass.current) crystal(shape, dark = true) else clip(shape).background(Color.Black.copy(alpha = 0.72f))
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {

@@ -549,6 +549,13 @@ internal fun CoroutineScope.openFile(
   onArchive: (String) -> Unit,
   open: (FileEntry) -> Unit,
 ) {
+  if (com.local.filemanager.playback.playlist(entry.name)) {
+    launch {
+      val tracks = com.local.filemanager.playback.readPlaylist(entry.path)
+      if (tracks.isEmpty()) onEdit(entry.path) else onPlayAudio(tracks, 0)
+    }
+    return
+  }
   if (Archives.suffix(entry.name).isNotEmpty()) return onArchive(entry.path)
   when (fileKindFor(entry.name)) {
     FileKind.Video -> launch {

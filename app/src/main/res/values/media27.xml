@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_resume">Remember local playback</string>
+    <string name="media_resume_detail">Keep the audio queue, video positions and subtitle timing on this device. Turn off to clear them.</string>
+    <string name="media_auto_subtitles">Load subtitles automatically</string>
+    <string name="media_pip">Picture-in-picture</string>
+    <string name="media_pip_failed">Picture-in-picture is unavailable. Check your app permissions.</string>
+    <string name="media_playlist">Save playlist</string>
+    <string name="media_playlist_info">The playlist uses relative paths. Keep the same folders when you move it with your music.</string>
+    <string name="media_chapters">Chapters</string>
+    <string name="media_chapter">Chapter %1$d</string>
+</resources>

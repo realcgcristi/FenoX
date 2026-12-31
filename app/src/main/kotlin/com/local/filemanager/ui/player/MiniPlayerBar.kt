@@ -54,6 +54,8 @@ import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
+import com.local.filemanager.ui.theme.radius
+import com.local.filemanager.ui.theme.trim
 
 @Composable
 private fun Modifier.swipe(): Modifier {
@@ -92,6 +94,7 @@ fun MiniPlayerBar(
   val aqua = style == Style.Aqua
   val colors = MaterialTheme.colorScheme
   val shape = RoundedCornerShape(when (style) {
+    Style.Vita, Style.ThreeDS, Style.Wii -> style.radius()
     Style.Aero -> 8.dp
     Style.Aqua -> 7.dp
     Style.Xmb -> 2.dp
@@ -113,7 +116,7 @@ fun MiniPlayerBar(
       shape = shape,
       contentColor = ink,
       color = when {
-        glass || chrome || aqua -> Color.Transparent
+        glass || chrome || aqua || style?.console == true -> Color.Transparent
         metro -> colors.surfaceContainerHigh
         style == Style.Dots -> colors.surfaceContainer
         else -> colors.surfaceContainerHighest
@@ -160,6 +163,7 @@ fun MiniPlayerBar(
           if (!material && progress != null) {
             Spacer(Modifier.height(5.dp))
             val accent = when (style) {
+              Style.Vita, Style.ThreeDS, Style.Wii -> style.trim()
               Style.Aero -> Color(0xFF36BDFF)
               Style.Metro -> colors.primaryContainer
               else -> ink

@@ -69,6 +69,7 @@ object AudioPlayback {
 
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
   internal val deadline = MutableStateFlow(0L)
+  internal val chapters = MutableStateFlow<List<Marker>>(emptyList())
 
   private val _state = MutableStateFlow(AudioPlaybackState())
   val state: StateFlow<AudioPlaybackState> = _state.asStateFlow()
@@ -168,6 +169,7 @@ object AudioPlayback {
   internal fun dismiss() {
     pendingQueue = null
     deadline.value = 0L
+    appContext?.let { PlaybackMemory.get(it).clear() }
     controller?.run {
       stop()
       clearMediaItems()
@@ -194,7 +196,7 @@ object AudioPlayback {
         c.play()
       }
       c.playbackState == Player.STATE_ENDED || c.playbackState == Player.STATE_IDLE -> {
-        c.seekTo(0, 0L)
+        if (c.playbackState == Player.STATE_ENDED) c.seekTo(0, 0L)
         c.prepare()
         c.play()
       }

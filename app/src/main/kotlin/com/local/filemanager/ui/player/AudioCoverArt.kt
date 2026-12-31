@@ -46,6 +46,9 @@ import com.local.filemanager.R
 import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.aquaBlue
+import com.local.filemanager.ui.theme.consoleKey
+import com.local.filemanager.ui.theme.radius
+import com.local.filemanager.ui.theme.trim
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
@@ -144,6 +147,26 @@ fun AudioCoverArt(
 @Composable
 internal fun Album(uri: String?, side: Dp, radius: Dp) {
   when (val style = playerStyle()) {
+    Style.Vita -> {
+      val rim = Brush.radialGradient(.75f to Color.Transparent, 1f to Color.White.copy(.4f))
+      val shine = Brush.verticalGradient(listOf(Color.White.copy(.75f), Color.White.copy(0f)))
+      Box(Modifier.size(side).shadow(6.dp, CircleShape).border(1.dp, style.trim(), CircleShape).padding(1.dp),
+        contentAlignment = Alignment.Center) {
+        if (uri != null) AudioCoverArt(uri, Modifier.fillMaxSize(), cornerRadius = side / 2)
+        else Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF9A002E),
+          Color(0xFFFF6590))), CircleShape), contentAlignment = Alignment.Center) {
+          Icon(Icons.Rounded.MusicNote, null, Modifier.fillMaxSize(.61f), Color.White)
+        }
+        Box(Modifier.fillMaxSize().background(rim, CircleShape))
+        Box(Modifier.align(Alignment.TopCenter).padding(top = side * .025f).size(side * .75f, side * .42f)
+          .background(shine, CircleShape))
+      }
+    }
+    Style.ThreeDS, Style.Wii -> {
+      val edge = RoundedCornerShape(style.radius())
+      val frame = Modifier.size(side).shadow(3.dp, edge).consoleKey(style, false, false).padding(side * .045f)
+      AudioCoverArt(uri, frame, cornerRadius = style.radius() * .65f)
+    }
     Style.Dots -> Box(Modifier.size(side), contentAlignment = Alignment.Center) {
       Record(true) {
         AudioCoverArt(uri, Modifier.fillMaxSize().clip(CircleShape), cornerRadius = 0.dp)

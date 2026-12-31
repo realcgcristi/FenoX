@@ -10,6 +10,7 @@ import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import androidx.media3.common.Timeline
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.local.filemanager.MainActivity
@@ -19,6 +20,7 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -32,6 +34,7 @@ class PlaybackService : MediaSessionService() {
   private var mediaSession: MediaSession? = null
   private val scope = MainScope()
   private var artwork: Job? = null
+  private val memory by lazy { PlaybackMemory.get(this) }
 
   override fun onCreate() {
     super.onCreate()
@@ -46,9 +49,26 @@ class PlaybackService : MediaSessionService() {
       .setHandleAudioBecomingNoisy(true)
       .build()
 
+    var changed = false
+    var touched = false
     player.addListener(object : Player.Listener {
+      override fun onTimelineChanged(timeline: Timeline, reason: Int) {
+        if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) {
+          touched = true
+          changed = true
+        }
+      }
+
       override fun onEvents(player: Player, events: Player.Events) {
         if (player.playWhenReady && player.unsupported()) player.pause()
+        if (events.containsAny(Player.EVENT_TRACKS_CHANGED, Player.EVENT_MEDIA_ITEM_TRANSITION)) {
+          AudioPlayback.chapters.value = player.chapters()
+        }
+        if (changed || events.containsAny(Player.EVENT_IS_PLAYING_CHANGED, Player.EVENT_POSITION_DISCONTINUITY,
+            Player.EVENT_REPEAT_MODE_CHANGED, Player.EVENT_SHUFFLE_MODE_ENABLED_CHANGED, Player.EVENT_PLAYBACK_PARAMETERS_CHANGED)) {
+          memory.record(player, changed)
+          changed = false
+        }
       }
 
       override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
@@ -81,6 +101,26 @@ class PlaybackService : MediaSessionService() {
     mediaSession = MediaSession.Builder(this, player)
       .setSessionActivity(sessionActivity)
       .build()
+
+    scope.launch {
+      val saved = memory.session() ?: return@launch
+      if (touched || !memory.enabled.value || player.mediaItemCount > 0) return@launch
+      player.playWhenReady = false
+      player.setMediaItems(saved.tracks, saved.index, saved.position)
+      player.shuffleModeEnabled = saved.shuffle
+      player.repeatMode = saved.repeat
+      player.setPlaybackSpeed(saved.speed)
+    }
+    scope.launch {
+      memory.enabled.collectLatest { enabled ->
+        if (!enabled) return@collectLatest
+        if (player.mediaItemCount > 0) memory.record(player, true)
+        while (isActive) {
+          delay(5000L)
+          if (player.isPlaying) memory.record(player, false)
+        }
+      }
+    }
 
     scope.launch {
       AudioPlayback.deadline.collectLatest { deadline ->
@@ -127,7 +167,9 @@ class PlaybackService : MediaSessionService() {
   override fun onDestroy() {
     scope.cancel()
     AudioPlayback.deadline.value = 0L
+    AudioPlayback.chapters.value = emptyList()
     mediaSession?.run {
+      if (player.mediaItemCount > 0) memory.record(player, false)
       player.release()
       release()
     }

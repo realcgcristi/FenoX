@@ -1,6 +1,7 @@
 package com.local.filemanager.playback
 
 import android.net.Uri
+import android.os.Bundle
 import androidx.media3.common.MediaItem as ExoMediaItem
 import androidx.media3.common.MediaMetadata
 import com.local.filemanager.data.FileEntry
@@ -15,6 +16,7 @@ data class AudioTrack(
   val album: String? = null,
   val artworkUri: String? = null,
   val durationMs: Long = 0L,
+  val attachment: Boolean = false,
 )
 
 /** File name without its extension, used as the display title. */
@@ -49,6 +51,7 @@ fun AudioTrack.toPlaybackItem(): ExoMediaItem {
     .setIsBrowsable(false)
     .setIsPlayable(true)
     .apply {
+      if (attachment) setExtras(Bundle().apply { putBoolean(transientMedia, true) })
       if (!artworkUri.isNullOrBlank()) setArtworkUri(Uri.parse(artworkUri))
     }
     .build()

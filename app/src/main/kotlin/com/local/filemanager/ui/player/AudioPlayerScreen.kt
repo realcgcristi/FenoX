@@ -48,6 +48,7 @@ import com.local.filemanager.ui.theme.AeroHeading
 import com.local.filemanager.ui.theme.AquaBar
 import com.local.filemanager.ui.theme.AquaTitle
 import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.consoleBar
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -153,7 +154,9 @@ internal fun AudioPlayerContent(
           Queue(state)
         }
       } else if (style != null) {
-        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 6.dp),
+        Row(Modifier.fillMaxWidth().statusBarsPadding()
+          .then(if (style.console) Modifier.consoleBar(style, true) else Modifier)
+          .padding(horizontal = 4.dp, vertical = 6.dp),
           verticalAlignment = Alignment.CenterVertically) {
           IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) { BackArrowGlyph() }
           val title = stringResource(R.string.player_now_playing)

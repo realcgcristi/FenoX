@@ -232,6 +232,7 @@ internal fun MetroSettings(
               Style.Metro.ordinal) { prefs.style(Style.entries[it]) }
             Toggle(R.string.metro_cover, photo, prefs::cover)
             Toggle(R.string.compact_mode, compact, prefs::compact)
+            com.local.filemanager.ui.player.ResumePlayback()
             Toggle(R.string.interface_sounds, sounds, prefs::sounds)
             Toggle(R.string.settings_transitions, transition != TransitionMode.Instant) {
               motion(if (it) TransitionMode.Fade else TransitionMode.Instant)

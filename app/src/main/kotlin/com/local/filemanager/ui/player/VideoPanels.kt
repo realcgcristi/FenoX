@@ -12,6 +12,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Remove
@@ -201,11 +202,14 @@ internal fun TrackPanel(
   size: Int,
   resize: (Int) -> Unit,
   dismiss: () -> Unit,
+  chapters: (() -> Unit)?,
   browse: () -> Unit,
 ) {
   val audio = remember(state.tracks) { state.tracks.supported(C.TRACK_TYPE_AUDIO) }
   val subtitles = remember(state.tracks) { state.tracks.supported(C.TRACK_TYPE_TEXT) }
   BrowserSheet(stringResource(R.string.video_tracks), dismiss) {
+    if (chapters != null) SheetAction({ Text(stringResource(R.string.media_chapters)) },
+      { Icon(Icons.Rounded.Bookmarks, null) }, chapters)
     if (audio.size > 1) {
       Heading(stringResource(R.string.video_audio))
       NativeTracks(audio, player, dismiss)
@@ -243,7 +247,7 @@ internal fun TrackPanel(
       Heading(label)
       Adjust(label, size.toString(), size, 12..36, resize)
     }
-    if (state.active != null) {
+    if (state.enabled) {
       val label = stringResource(R.string.video_delay)
       Heading(label)
       val value = stringResource(R.string.video_ms, state.offset)
@@ -258,5 +262,7 @@ internal fun TrackPanel(
         },
       )
     }
+    MediaSetting(R.string.media_auto_subtitles, state.automatic, player::automatic)
+    ResumePlayback()
   }
 }

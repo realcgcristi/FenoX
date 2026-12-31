@@ -165,6 +165,7 @@ internal fun Preferences(
                 }
               }
               Tick(R.string.compact_mode, compact, prefs::compact)
+              com.local.filemanager.ui.player.ResumePlayback()
               if (LocalConsole.current != null) {
                 val sounds by prefs.sounds.collectAsStateWithLifecycle()
                 Tick(R.string.interface_sounds, sounds, prefs::sounds)

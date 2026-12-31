@@ -18,11 +18,15 @@ import androidx.media3.extractor.text.CuesWithTiming
 import androidx.media3.extractor.text.DefaultSubtitleParserFactory
 import androidx.media3.extractor.text.SubtitleParser
 import com.local.filemanager.R
+import com.local.filemanager.playback.Marker
+import com.local.filemanager.playback.PlaybackMemory
 import com.local.filemanager.playback.Streams
+import com.local.filemanager.playback.chapters
 import com.local.filemanager.playback.streamInput
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -48,6 +52,8 @@ internal data class TrackOptions(
   val files: List<Sidecar> = emptyList(),
   val active: Sidecar? = null,
   val offset: Int = 0,
+  val chapters: List<Marker> = emptyList(),
+  val automatic: Boolean = true,
 ) {
   val enabled get() = active != null || tracks.isTypeSelected(C.TRACK_TYPE_TEXT)
 }
@@ -58,8 +64,11 @@ internal class VideoTracks(
   private val player: Player,
   private val scope: CoroutineScope,
   uri: Uri,
+  private val delay: AtomicInteger,
+  attachment: Boolean,
 ) : Player.Listener {
-  private val options = MutableStateFlow(TrackOptions())
+  private val memory = PlaybackMemory.get(context)
+  private val options = MutableStateFlow(TrackOptions(automatic = memory.automatic))
   val state = options.asStateFlow()
   private val lines = MutableStateFlow<List<Cue>>(emptyList())
   val cues = lines.asStateFlow()
@@ -69,7 +78,11 @@ internal class VideoTracks(
 
   init {
     player.addListener(this)
-    scope.launch {
+    if (!memory.automatic) {
+      player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+        .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
+    }
+    if (!attachment) scope.launch {
       val files = withContext(Dispatchers.IO) {
         try {
           nearby(uri)
@@ -79,7 +92,7 @@ internal class VideoTracks(
       }
       if (files.isEmpty()) return@launch
       options.value = options.value.copy(files = (options.value.files + files).distinctBy { it.uri })
-      if (!chosen) open(files.first().uri, files.first().name)
+      if (!chosen && options.value.automatic) open(files.first().uri, files.first().name)
     }
   }
 
@@ -119,7 +132,7 @@ internal class VideoTracks(
     }
 
   override fun onTracksChanged(tracks: Tracks) {
-    options.value = options.value.copy(tracks = tracks)
+    options.value = options.value.copy(tracks = tracks, chapters = player.chapters())
   }
 
   override fun onCues(cueGroup: CueGroup) {
@@ -133,7 +146,7 @@ internal class VideoTracks(
       selecting?.cancel()
       times = emptyList()
       lines.value = emptyList()
-      options.value = options.value.copy(active = null, offset = 0)
+      options.value = options.value.copy(active = null)
     }
     player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
       .setTrackTypeDisabled(type, group == null)
@@ -167,7 +180,7 @@ internal class VideoTracks(
         .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
       val current = options.value
       val files = if (file in current.files) current.files else current.files + file
-      options.value = current.copy(files = files, active = file, offset = 0)
+      options.value = current.copy(files = files, active = file)
       refresh()
     }
   }
@@ -194,13 +207,22 @@ internal class VideoTracks(
     return result.sortedBy { it.startTimeUs }
   }
 
+  fun automatic(enabled: Boolean) {
+    memory.automatic = enabled
+    options.value = options.value.copy(automatic = enabled)
+  }
+
   fun offset(ms: Int) {
-    options.value = options.value.copy(offset = ms)
+    options.value = options.value.copy(offset = ms.coerceIn(-10000, 10000))
     refresh()
   }
 
   fun refresh(): Long {
-    if (times.isEmpty()) return 250L
+    if (times.isEmpty()) {
+      // let the text renderer consume its end marker before the video clock stops
+      delay.set(if (player.duration - player.currentPosition in 0L..800L) 0 else options.value.offset)
+      return 250L
+    }
     val now = (player.currentPosition - options.value.offset) * 1000L
     val search = times.binarySearchBy(now) { it.startTimeUs }
     val index = if (search < 0) -search - 2 else search

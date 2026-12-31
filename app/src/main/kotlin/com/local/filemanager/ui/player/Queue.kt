@@ -20,6 +20,8 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
+import androidx.compose.material.icons.rounded.Save
+import androidx.compose.material.icons.rounded.Bookmarks
 import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.local.filemanager.ui.icons.Icon
@@ -40,9 +42,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
+import com.local.filemanager.playback.local
 import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.AquaTool
 import com.local.filemanager.ui.theme.LocalAqua
@@ -64,8 +68,33 @@ internal fun Queue(state: AudioPlaybackState) {
   }
   if (!open || tracks.isEmpty()) return
   val glass = LocalGlass.current
+  val chapters by AudioPlayback.chapters.collectAsStateWithLifecycle()
+  val export = remember(tracks) { tracks.size <= 10000 && tracks.all { it.local() } }
+  var saving by rememberSaveable { mutableStateOf(false) }
+  var markers by rememberSaveable { mutableStateOf(false) }
+  if (saving && export) {
+    Playlist(tracks) { saving = false }
+    return
+  }
+  if (markers && chapters.isNotEmpty()) {
+    Chapters(chapters, state.positionMs, AudioPlayback::seekTo) {
+      markers = false
+      open = false
+    }
+    return
+  }
   PlayerPanel(label, { open = false }) {
-    if (!aqua) Text(label, Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleLarge)
+    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+      Text(if (aqua) "" else label, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge,
+        maxLines = 1, overflow = TextOverflow.Ellipsis)
+      if (chapters.isNotEmpty() && state.seekable) IconButton(onClick = { markers = true }) {
+        Icon(Icons.Rounded.Bookmarks, stringResource(R.string.media_chapters))
+      }
+      if (export) IconButton(onClick = { saving = true }) {
+        Icon(Icons.Rounded.Save, stringResource(R.string.media_playlist))
+      }
+    }
+    ResumePlayback()
     if (state.shuffle) {
       Text(
         stringResource(R.string.queue_shuffle),
@@ -78,7 +107,7 @@ internal fun Queue(state: AudioPlaybackState) {
       modifier = Modifier.padding(if (aqua) 0.dp else 12.dp),
       verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else if (glass) 6.dp else 2.dp),
     ) {
-      itemsIndexed(tracks, key = { _, track -> track.mediaId }) { index, track ->
+      itemsIndexed(tracks, key = { index, track -> "$index:${track.mediaId}" }) { index, track ->
         val current = index == state.currentIndex
         val title = track.mediaMetadata.title?.toString() ?: stringResource(R.string.player_unknown_title)
         val colors = MaterialTheme.colorScheme

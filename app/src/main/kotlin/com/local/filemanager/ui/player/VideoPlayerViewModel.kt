@@ -2,6 +2,7 @@ package com.local.filemanager.ui.player
 
 import android.content.Context
 import android.net.Uri
+import android.os.SystemClock
 import android.view.TextureView
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -12,7 +13,10 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
 import com.local.filemanager.playback.Streams
+import com.local.filemanager.playback.PlaybackMemory
+import com.local.filemanager.playback.VideoMark
 import com.local.filemanager.playback.mediaPlayer
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,17 +47,23 @@ class VideoPlayerViewModel(
   context: Context,
   uri: String,
   val title: String?,
+  private val attachment: Boolean = false,
 ) : ViewModel() {
 
   private val source = Uri.parse(uri)
   internal val streaming = source.scheme == "fenox-stream"
-  private val player = mediaPlayer(context.applicationContext).build()
-  internal val tracks = VideoTracks(context.applicationContext, player, viewModelScope, source)
+  internal val memory = PlaybackMemory.get(context)
+  private val offset = AtomicInteger()
+  private val player = mediaPlayer(context.applicationContext, offset).build()
+  internal val tracks = VideoTracks(context.applicationContext, player, viewModelScope, source, offset, attachment)
   private val _state = MutableStateFlow(VideoPlayerUiState())
   val state: StateFlow<VideoPlayerUiState> = _state.asStateFlow()
 
   private var ticker: Job? = null
   private var audible = 1f
+  private var started = false
+  private var requested = false
+  private var savedAt = 0L
 
   init {
     val audioAttributes = AudioAttributes.Builder()
@@ -67,6 +77,7 @@ class VideoPlayerViewModel(
         refresh()
         tracks.refresh()
         syncTicker()
+        if (events.containsAny(Player.EVENT_IS_PLAYING_CHANGED, Player.EVENT_POSITION_DISCONTINUITY) && !player.isPlaying) save()
       }
 
       override fun onVideoSizeChanged(videoSize: VideoSize) {
@@ -82,17 +93,34 @@ class VideoPlayerViewModel(
         _state.update {
           it.copy(
             error = true,
-            errorDetail = if (streaming) null else error.errorCodeName + (error.cause?.message?.let { m -> " · $m" } ?: ""),
+            errorDetail = if (streaming || attachment) null else error.errorCodeName + (error.cause?.message?.let { m -> " · $m" } ?: ""),
             isBuffering = false,
             isPlaying = false,
           )
         }
       }
     })
-    player.setMediaItem(MediaItem.fromUri(uri))
-    player.prepare()
-    player.playWhenReady = true
-    refresh()
+  }
+
+  internal fun start(autoplay: Boolean) {
+    if (started) return
+    started = true
+    requested = autoplay
+    viewModelScope.launch {
+      val mark = if (attachment || streaming) VideoMark() else memory.mark(source)
+      tracks.offset(mark.delay)
+      player.setMediaItem(MediaItem.fromUri(source), mark.position)
+      player.prepare()
+      player.playWhenReady = requested
+      refresh()
+    }
+  }
+
+  private fun save() {
+    if (streaming || attachment || player.playerError != null || player.duration <= 0L) return
+    savedAt = SystemClock.elapsedRealtime()
+    val position = if (player.playbackState == Player.STATE_ENDED) 0L else player.currentPosition
+    memory.mark(source, position, tracks.state.value.offset)
   }
 
   fun attachSurface(view: TextureView) {
@@ -133,7 +161,9 @@ class VideoPlayerViewModel(
 
   /** Pauses when the app leaves the foreground. */
   fun pause() {
+    requested = false
     player.pause()
+    save()
   }
 
   fun resume() {
@@ -199,6 +229,7 @@ class VideoPlayerViewModel(
       ticker = viewModelScope.launch {
         while (isActive) {
           refresh()
+          if (SystemClock.elapsedRealtime() - savedAt >= 5000L) save()
           delay(tracks.refresh())
         }
       }
@@ -210,6 +241,7 @@ class VideoPlayerViewModel(
 
   override fun onCleared() {
     ticker?.cancel()
+    save()
     player.release()
     Streams.releaseVideo(source)
     super.onCleared()

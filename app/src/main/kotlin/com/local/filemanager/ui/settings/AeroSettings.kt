@@ -452,6 +452,7 @@ internal fun AeroSettings(
             Label(R.string.settings_appearance)
             Mode(mode, theme)
             Check(R.string.compact_mode, compact, prefs::compact)
+            com.local.filemanager.ui.player.ResumePlayback()
             Check(R.string.interface_sounds, sounds, prefs::sounds)
             Check(R.string.settings_transitions, transition != TransitionMode.Instant) {
               motion(if (it) TransitionMode.Fade else TransitionMode.Instant)

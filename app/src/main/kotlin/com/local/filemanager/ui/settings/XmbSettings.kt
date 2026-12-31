@@ -25,6 +25,8 @@ internal fun XmbSettings(
   theme: (ThemeMode) -> Unit, motion: (TransitionMode) -> Unit, languages: () -> Unit, back: () -> Unit,
   modifier: Modifier, prefs: SettingsStore,
 ) {
+  val memory = com.local.filemanager.playback.PlaybackMemory.get(androidx.compose.ui.platform.LocalContext.current)
+  val resume by memory.enabled.collectAsStateWithLifecycle()
   val compact by prefs.compact.collectAsStateWithLifecycle()
   val sounds by prefs.sounds.collectAsStateWithLifecycle()
   val accent = LocalWave.current
@@ -49,6 +51,7 @@ internal fun XmbSettings(
   ))
   val system = Channel(R.string.theme_system, R.drawable.xmb_setting, listOf(
     ChannelItem(stringResource(R.string.settings_language), R.drawable.xmb_network_setting, language.label(), open = languages),
+    ChannelItem(stringResource(R.string.media_resume), R.drawable.xmb_music_setting, value = resume) { memory.enable(!resume) },
     ChannelItem(stringResource(R.string.ocr_packs), R.drawable.xmb_download,
       pack?.native() ?: stringResource(R.string.loading)) { panel { OcrLanguages(it) } },
     ChannelItem(stringResource(R.string.toolbar), R.drawable.xmb_setting) { panel { CustomizeToolbar(prefs, it) } },

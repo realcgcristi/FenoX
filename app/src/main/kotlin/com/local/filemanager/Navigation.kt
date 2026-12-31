@@ -281,7 +281,8 @@ private fun Destinations(settingsStore: SettingsStore) {
     Home, Settings, AudioPlayer, Bin, is Connections, is Browser, is LibraryKey, is Archive, is Analysis, is Media, Server -> true
     else -> false
   })
-  val footer = showMiniPlayer || transfers.isNotEmpty() || showClipboard
+  val video = currentKey is VideoPlayer
+  val footer = showMiniPlayer || (!video && transfers.isNotEmpty()) || showClipboard
   Column(modifier = Modifier.fillMaxSize()) {
     Box(
       modifier = Modifier
@@ -474,13 +475,13 @@ private fun Destinations(settingsStore: SettingsStore) {
           },
       )
       }
-      if (!aero && !aqua) SnackbarHost(feedback, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
+      if (!video && !aero && !aqua) SnackbarHost(feedback, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
     }
 
-    if (aero) AeroFeedback(feedback, footer)
-    if (aqua) FinderFeedback(feedback, footer)
+    if (!video && aero) AeroFeedback(feedback, footer)
+    if (!video && aqua) FinderFeedback(feedback, footer)
     if (showClipboard) CompositionLocalProvider(LocalTabs provides tabs) { Clipboard(clipboard) }
-    if (transfers.isNotEmpty()) {
+    if (!video && transfers.isNotEmpty()) {
       TransferBar(transfers, if (showMiniPlayer) Modifier else Modifier.navigationBarsPadding())
     }
     val instant = transitionMode == TransitionMode.Instant

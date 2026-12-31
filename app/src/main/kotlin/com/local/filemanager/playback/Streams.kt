@@ -28,6 +28,7 @@ import java.io.EOFException
 import java.io.IOException
 import java.io.InputStream
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicInteger
 
 // media sessions and saved navigation keys only receive opaque, process-local ids
 internal class Stream(
@@ -91,17 +92,28 @@ internal fun streamInput(uri: Uri): InputStream? =
   if (Streams.find(uri) == null) null else DataSourceInputStream(StreamSource(), DataSpec(uri))
 
 @androidx.annotation.OptIn(UnstableApi::class)
-internal fun mediaPlayer(context: Context): ExoPlayer.Builder {
+internal fun mediaPlayer(context: Context, subtitleDelay: AtomicInteger? = null): ExoPlayer.Builder {
   val factory = DefaultDataSource.Factory(context, DataSource.Factory { StreamSource() })
   val platform = DefaultRenderersFactory(context).setEnableDecoderFallback(true)
   val sources = DefaultMediaSourceFactory(factory)
   // on nougat the native library may be missing required platform symbols
-  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O && !FfmpegLibrary.isAvailable()) {
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O || FfmpegLibrary.isAvailable()) {
+    platform.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+  } else if (subtitleDelay == null) {
     return ExoPlayer.Builder(context, platform).setMediaSourceFactory(sources)
   }
-  platform.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
   val renderers = RenderersFactory { handler, video, audio, text, metadata ->
     val all = platform.createRenderers(handler, video, audio, text, metadata)
+    if (subtitleDelay != null) {
+      for (i in all.indices) {
+        if (all[i].trackType != C.TRACK_TYPE_TEXT) continue
+        all[i] = object : ForwardingRenderer(all[i]) {
+          override fun render(positionUs: Long, elapsedRealtimeUs: Long) {
+            super.render(positionUs - subtitleDelay.get() * 1000L, elapsedRealtimeUs)
+          }
+        }
+      }
+    }
     val fallback = all.filterIsInstance<FfmpegAudioRenderer>().firstOrNull()
     if (fallback != null) {
       val index = all.indexOfFirst { it.trackType == C.TRACK_TYPE_AUDIO && it !== fallback }

@@ -228,6 +228,7 @@ internal fun SettingsContent(
         supportingContent = { Text(stringResource(R.string.compact_description)) },
         trailingContent = { SettingSwitch(compact) },
       ) { Text(stringResource(R.string.compact_mode)) }
+      com.local.filemanager.ui.player.ResumePlayback()
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = fade,

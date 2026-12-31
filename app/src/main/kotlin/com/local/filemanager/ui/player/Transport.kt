@@ -30,7 +30,7 @@ internal fun playerStyle(): Style? = when {
   LocalAero.current -> Style.Aero
   LocalAqua.current -> Style.Aqua
   LocalXmb.current -> Style.Xmb
-  else -> null
+  else -> LocalConsole.current
 }
 
 private val silver = Brush.verticalGradient(listOf(Color.White, Color(0xFF8293AB), Color(0xFFE7F8FF)))
@@ -57,6 +57,13 @@ internal fun Modifier.lcd(): Modifier {
 
 @Composable
 internal fun Modifier.controls(style: Style?, video: Boolean = false): Modifier {
+  if (style?.console == true) {
+    val edge = RoundedCornerShape(style.radius())
+    val frame = clip(edge).border(1.dp, style.trim().copy(.7f), edge)
+    if (!video || style == Style.Vita) return frame.consoleBar(style, false)
+    val base = if (style == Style.Wii) Color(0xE7234556) else Color(0xEE202927)
+    return frame.background(Brush.verticalGradient(listOf(base, Color(0xD9080F17))))
+  }
   if (style == Style.Aqua) {
     val edge = RoundedCornerShape(if (video) 10.dp else 7.dp)
     val frame = shadow(4.dp, edge)
@@ -90,6 +97,7 @@ internal fun Transport(
   val motion = LocalMotion.current
   val dark = AquaNight
   val ink = when {
+    style.console && (main || down) -> Color.White
     style == Style.Aqua && down -> Color.White
     video || style == Style.Aero || style == Style.Xmb || style == Style.Dots && main -> Color.White
     else -> colors.onSurface
@@ -103,6 +111,14 @@ internal fun Transport(
       alpha = if (!enabled) .37f else if (down) .76f else 1f
     }
   val plate = when (style) {
+    Style.Vita -> {
+      val glow = if (main) Color(0xFF0099E6) else Color(0xFF044669)
+      val body = Brush.verticalGradient(0f to lerp(glow, Color.White, .67f), .46f to glow,
+        .5f to lerp(glow, Color.Black, .46f), 1f to lerp(glow, style.trim(), .69f))
+      Modifier.padding(3.dp).shadow(3.dp, CircleShape).background(body)
+        .border(1.dp, if (main) Color.White else style.trim(), CircleShape)
+    }
+    Style.Wii, Style.ThreeDS -> Modifier.padding(if (main) 3.dp else 5.dp).consoleKey(style, down, main || video)
     Style.Metro -> Modifier.padding(if (main) 2.dp else 5.dp).border(if (main) 3.dp else 2.dp, ink, CircleShape)
     Style.Dots -> Modifier.padding(if (main) 1.dp else 3.dp).background(
       if (main) Signal else if (video) Color(0xDB252527) else colors.surfaceContainerHigh, CircleShape)
@@ -146,6 +162,7 @@ internal fun Timeline(
   }
   val ink = if (video || style == Style.Xmb) Color.White else MaterialTheme.colorScheme.onSurface
   val accent = when (style) {
+    Style.Vita, Style.ThreeDS, Style.Wii -> style.trim()
     Style.Dots -> Signal
     Style.Metro -> MaterialTheme.colorScheme.primaryContainer
     Style.Aero -> Color(0xFF36BDFF)
@@ -160,6 +177,9 @@ internal fun Timeline(
     modifier = modifier.alpha(if (enabled) 1f else .42f), enabled = enabled,
     thumb = {
       val handle = when (style) {
+        Style.Vita, Style.ThreeDS, Style.Wii -> Modifier.size(17.dp)
+          .shadow(2.dp, if (style == Style.ThreeDS) RoundedCornerShape(4.dp) else CircleShape)
+          .background(silver).padding(2.dp).background(style.active(), shape)
         Style.Metro -> Modifier.size(7.dp, 19.dp).background(ink)
         Style.Aero -> Modifier.size(15.dp).background(silver, shape).padding(2.dp).background(blue, shape)
         Style.Aqua -> Modifier.size(14.dp).shadow(2.dp, shape).background(nickel).border(1.dp, Color(0xFF515359), shape)
@@ -182,6 +202,7 @@ internal fun Rail(style: Style?, value: Float, ink: Color, accent: Color, compac
   }
   val shape = if (style == Style.Metro) RectangleShape else CircleShape
   val depth = when (style) {
+    Style.Vita, Style.ThreeDS, Style.Wii -> if (compact) 5.dp else 8.dp
     Style.Aero -> 7.dp
     Style.Aqua -> if (compact) 4.dp else 6.dp
     Style.Metro -> 5.dp
