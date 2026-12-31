@@ -824,4 +824,9 @@
     <string name="compare_next">Следваща промяна</string>
     <string name="compare_previous">Предишна промяна</string>
     <string name="compare_swap">Размяна на файловете</string>
+    <string name="new_xmb">Изпробвайте XMB в настройките. Плъзнете наляво или надясно за смяна на категорията и нагоре или надолу за преглед на файловете.</string>
+    <string name="new_device_copy">Копирайте цели папки на USB устройство или SD карта и проверявайте всеки файл.</string>
+    <string name="new_zip_preview">Прегледайте файловете в ZIP архив, преди да ги разархивирате.</string>
+    <string name="new_companions">Запазвайте субтитрите и текстовете на песни заедно с файловете, които преименувате или премествате.</string>
+    <string name="new_compare">Сравнете два текстови файла, преди да замените единия.</string>
 </resources>

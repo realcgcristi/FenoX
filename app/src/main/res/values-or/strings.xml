@@ -824,4 +824,9 @@
     <string name="compare_next">ପରବର୍ତ୍ତୀ ପରିବର୍ତ୍ତନ</string>
     <string name="compare_previous">ପୂର୍ବ ପରିବର୍ତ୍ତନ</string>
     <string name="compare_swap">ଫାଇଲ୍‌ଗୁଡ଼ିକର ସ୍ଥାନ ଅଦଳବଦଳ କରନ୍ତୁ</string>
+    <string name="new_xmb">ସେଟିଂସ୍‌ରେ XMB ବ୍ୟବହାର କରି ଦେଖନ୍ତୁ। ବର୍ଗ ବଦଳାଇବା ପାଇଁ ବାମ କିମ୍ବା ଡାହାଣକୁ ଏବଂ ଫାଇଲ୍ ଦେଖିବା ପାଇଁ ଉପର କିମ୍ବା ତଳକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ।</string>
+    <string name="new_device_copy">ସମ୍ପୂର୍ଣ୍ଣ ଫୋଲ୍ଡର USB ଡ୍ରାଇଭ୍ କିମ୍ବା SD କାର୍ଡକୁ କପି କରନ୍ତୁ ଏବଂ ପ୍ରତି ଫାଇଲ୍‌ର କପି ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="new_zip_preview">ZIP ଭିତରେ ଥିବା ଫାଇଲ୍‌ଗୁଡ଼ିକ ଏକ୍ସଟ୍ରାକ୍ଟ କରିବା ପୂର୍ବରୁ ସେଗୁଡ଼ିକର ପ୍ରିଭ୍ୟୁ ଦେଖନ୍ତୁ।</string>
+    <string name="new_companions">ଫାଇଲ୍‌ର ନାମ ବଦଳାଇବା କିମ୍ବା ଫାଇଲ୍ ସ୍ଥାନାନ୍ତର କରିବା ବେଳେ ସବଟାଇଟଲ୍ ଓ ଗୀତର ଶବ୍ଦ ମଧ୍ୟ ସାଙ୍ଗରେ ରଖନ୍ତୁ।</string>
+    <string name="new_compare">ଦୁଇଟି ଟେକ୍ସଟ୍ ଫାଇଲ୍ ମଧ୍ୟରୁ ଗୋଟିଏ ବଦଳାଇବା ପୂର୍ବରୁ ସେଗୁଡ଼ିକୁ ତୁଳନା କରନ୍ତୁ।</string>
 </resources>

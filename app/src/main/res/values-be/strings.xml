@@ -836,4 +836,9 @@
     <string name="compare_next">Наступная змена</string>
     <string name="compare_previous">Папярэдняя змена</string>
     <string name="compare_swap">Памяняць файлы месцамі</string>
+    <string name="new_xmb">Паспрабуйце XMB у наладах. Правядзіце ўлева ці ўправа, каб змяніць катэгорыю, і ўверх ці ўніз, каб праглядаць файлы.</string>
+    <string name="new_device_copy">Капіюйце цэлыя тэчкі на USB-назапашвальнік ці SD-карту і правярайце кожны файл.</string>
+    <string name="new_zip_preview">Праглядайце файлы ў ZIP-архіве перад распакаваннем.</string>
+    <string name="new_companions">Захоўвайце субтытры і тэксты песень разам з файламі, якія пераймяноўваеце ці перамяшчаеце.</string>
+    <string name="new_compare">Параўнайце два тэкставыя файлы, перш чым замяніць адзін з іх.</string>
 </resources>

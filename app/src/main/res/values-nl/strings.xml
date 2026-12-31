@@ -823,4 +823,9 @@
     <string name="compare_next">Volgende wijziging</string>
     <string name="compare_previous">Vorige wijziging</string>
     <string name="compare_swap">Bestanden omwisselen</string>
+    <string name="new_xmb">Probeer XMB in de instellingen. Veeg naar links of rechts om van categorie te wisselen en omhoog of omlaag om door bestanden te bladeren.</string>
+    <string name="new_device_copy">Kopieer hele mappen naar een USB-station of SD-kaart en controleer de kopie van elk bestand.</string>
+    <string name="new_zip_preview">Bekijk een voorbeeld van bestanden in een ZIP-archief voordat je ze uitpakt.</string>
+    <string name="new_companions">Houd ondertitels en songteksten bij de bijbehorende bestanden als je die hernoemt of verplaatst.</string>
+    <string name="new_compare">Vergelijk twee tekstbestanden voordat je er een vervangt.</string>
 </resources>

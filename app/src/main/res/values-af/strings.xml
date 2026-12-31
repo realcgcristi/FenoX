@@ -824,4 +824,9 @@
     <string name="compare_next">Volgende verandering</string>
     <string name="compare_previous">Vorige verandering</string>
     <string name="compare_swap">Ruil lêers om</string>
+    <string name="new_xmb">Probeer XMB in Instellings. Swiep links of regs om van kategorie te wissel en op of af om deur lêers te blaai.</string>
+    <string name="new_device_copy">Kopieer hele vouers na ’n USB-stasie of SD-kaart en verifieer elke lêer.</string>
+    <string name="new_zip_preview">Bekyk ’n voorskou van lêers in ’n ZIP-argief voordat jy dit uitpak.</string>
+    <string name="new_companions">Hou onderskrifte en liedjietekste by die lêers wat jy hernoem of skuif.</string>
+    <string name="new_compare">Vergelyk twee tekslêers voordat jy een vervang.</string>
 </resources>

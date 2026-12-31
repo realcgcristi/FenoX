@@ -824,4 +824,9 @@
     <string name="compare_next">Seuraava muutos</string>
     <string name="compare_previous">Edellinen muutos</string>
     <string name="compare_swap">Vaihda tiedostojen paikat</string>
+    <string name="new_xmb">Kokeile XMB:tä asetuksissa. Vaihda luokkaa pyyhkäisemällä sivulle ja selaa tiedostoja pyyhkäisemällä ylös tai alas.</string>
+    <string name="new_device_copy">Kopioi kokonaisia kansioita USB-asemaan tai SD-kortille ja tarkista jokainen tiedosto.</string>
+    <string name="new_zip_preview">Esikatsele ZIP-arkiston tiedostoja ennen purkamista.</string>
+    <string name="new_companions">Pidä tekstitykset ja sanoitukset mukana, kun nimeät tiedostoja uudelleen tai siirrät niitä.</string>
+    <string name="new_compare">Vertaa kahta tekstitiedostoa ennen kuin korvaat niistä toisen.</string>
 </resources>

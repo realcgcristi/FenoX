@@ -823,4 +823,9 @@
     <string name="compare_next">अगला बदलाव</string>
     <string name="compare_previous">पिछला बदलाव</string>
     <string name="compare_swap">फ़ाइलों की जगह बदलें</string>
+    <string name="new_xmb">सेटिंग में XMB आज़माएँ। कैटगरी बदलने के लिए दाएँ या बाएँ और फ़ाइलें देखने के लिए ऊपर या नीचे स्वाइप करें।</string>
+    <string name="new_device_copy">पूरे फ़ोल्डर USB ड्राइव या SD कार्ड पर कॉपी करें और हर फ़ाइल की जाँच करें।</string>
+    <string name="new_zip_preview">ZIP से फ़ाइलें एक्सट्रैक्ट करने से पहले उनकी झलक देखें।</string>
+    <string name="new_companions">फ़ाइलों का नाम बदलते या उन्हें दूसरी जगह ले जाते समय सबटाइटल और गाने के बोल भी साथ रखें।</string>
+    <string name="new_compare">दो टेक्स्ट फ़ाइलों में से एक को बदलने से पहले दोनों की तुलना करें।</string>
 </resources>

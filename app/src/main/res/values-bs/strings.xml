@@ -830,4 +830,9 @@
     <string name="compare_next">Sljedeća izmjena</string>
     <string name="compare_previous">Prethodna izmjena</string>
     <string name="compare_swap">Zamijeni mjesta datotekama</string>
+    <string name="new_xmb">Isprobajte XMB u postavkama. Prevucite lijevo ili desno za promjenu kategorije, a gore ili dolje za pregled datoteka.</string>
+    <string name="new_device_copy">Kopirajte cijele foldere na USB uređaj ili SD karticu i provjerite svaku datoteku.</string>
+    <string name="new_zip_preview">Pregledajte datoteke u ZIP arhivi prije raspakivanja.</string>
+    <string name="new_companions">Zadržite titlove i tekstove pjesama uz datoteke koje preimenujete ili premještate.</string>
+    <string name="new_compare">Uporedite dvije tekstualne datoteke prije nego što jednu zamijenite.</string>
 </resources>

@@ -829,4 +829,9 @@
     <string name="compare_next">השינוי הבא</string>
     <string name="compare_previous">השינוי הקודם</string>
     <string name="compare_swap">החלפת מיקום הקבצים</string>
+    <string name="new_xmb">אפשר לנסות את XMB בהגדרות. מחליקים ימינה או שמאלה כדי לעבור בין קטגוריות, ולמעלה או למטה כדי לדפדף בין קבצים.</string>
+    <string name="new_device_copy">אפשר להעתיק תיקיות שלמות לכונן USB או לכרטיס SD ולאמת את העותק של כל קובץ.</string>
+    <string name="new_zip_preview">אפשר לראות תצוגה מקדימה של קבצים בארכיון ZIP לפני החילוץ.</string>
+    <string name="new_companions">כשמעבירים קבצים או משנים את שמם, אפשר לשמור איתם את הכתוביות ואת מילות השירים.</string>
+    <string name="new_compare">אפשר להשוות בין שני קובצי טקסט לפני שמחליפים אחד מהם.</string>
 </resources>

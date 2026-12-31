@@ -567,4 +567,9 @@
     <string name="compare_next">Modificarea următoare</string>
     <string name="compare_previous">Modificarea anterioară</string>
     <string name="compare_swap">Inversează ordinea fișierelor</string>
+    <string name="new_xmb">Încearcă XMB din Setări. Glisează la stânga sau la dreapta ca să schimbi categoria și în sus sau în jos ca să răsfoiești fișierele.</string>
+    <string name="new_device_copy">Copiază dosare întregi pe un stick USB sau pe un card SD și verifică fiecare fișier.</string>
+    <string name="new_zip_preview">Previzualizează fișierele dintr-o arhivă ZIP înainte de a le extrage.</string>
+    <string name="new_companions">Redenumește sau mută fișierele împreună cu subtitrările și versurile lor.</string>
+    <string name="new_compare">Compară două fișiere text înainte de a înlocui unul dintre ele.</string>
 </resources>

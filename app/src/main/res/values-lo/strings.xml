@@ -818,4 +818,9 @@
     <string name="compare_next">ການປ່ຽນແປງຖັດໄປ</string>
     <string name="compare_previous">ການປ່ຽນແປງກ່ອນໜ້າ</string>
     <string name="compare_swap">ສະຫຼັບຕຳແໜ່ງໄຟລ໌</string>
+    <string name="new_xmb">ລອງໃຊ້ XMB ໃນການຕັ້ງຄ່າ. ປັດຊ້າຍ ຫຼື ຂວາເພື່ອປ່ຽນໝວດໝູ່ ແລະ ປັດຂຶ້ນ ຫຼື ລົງເພື່ອເບິ່ງໄຟລ໌.</string>
+    <string name="new_device_copy">ສຳເນົາທັງໂຟນເດີໄປໃສ່ໄດຣຟ໌ USB ຫຼື ບັດ SD ແລ້ວກວດສອບສຳເນົາຂອງແຕ່ລະໄຟລ໌.</string>
+    <string name="new_zip_preview">ເບິ່ງຕົວຢ່າງໄຟລ໌ໃນ ZIP ກ່ອນແຕກໄຟລ໌.</string>
+    <string name="new_companions">ເກັບຄຳບັນຍາຍ ແລະ ເນື້ອເພງໄວ້ນຳໄຟລ໌ເມື່ອປ່ຽນຊື່ ຫຼື ຍ້າຍໄຟລ໌.</string>
+    <string name="new_compare">ປຽບທຽບໄຟລ໌ຂໍ້ຄວາມສອງໄຟລ໌ກ່ອນແທນທີ່ໄຟລ໌ໃດໜຶ່ງ.</string>
 </resources>

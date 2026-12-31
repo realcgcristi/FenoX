@@ -1,4 +1,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="new_xmb">try XMB in settings. swipe across categories and up or down through files.</string>
+    <string name="new_device_copy">copy whole folders to USB or SD and verify each file.</string>
+    <string name="new_zip_preview">preview files inside a ZIP before extracting them.</string>
+    <string name="new_companions">keep subtitles and lyrics with the files you rename or move.</string>
+    <string name="new_compare">compare two text files before replacing one.</string>
     <string name="new_aero">try Aero in settings. pick a glass color and adjust window transparency.</string>
     <string name="new_transfer">tap a transfer for speed and time remaining. close the window to keep copying.</string>
     <string name="new_metro">try Metro in settings. pick an accent color and make the tiles yours.</string>

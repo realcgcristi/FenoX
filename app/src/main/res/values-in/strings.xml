@@ -817,4 +817,9 @@
     <string name="compare_next">Perubahan berikutnya</string>
     <string name="compare_previous">Perubahan sebelumnya</string>
     <string name="compare_swap">Tukar posisi file</string>
+    <string name="new_xmb">Coba XMB di setelan. Geser ke samping untuk berpindah kategori, atau ke atas dan bawah untuk menelusuri file.</string>
+    <string name="new_device_copy">Salin seluruh folder ke drive USB atau kartu SD dan verifikasi salinan setiap file.</string>
+    <string name="new_zip_preview">Lihat pratinjau file dalam arsip ZIP sebelum mengekstraknya.</string>
+    <string name="new_companions">Sertakan subtitel dan lirik saat mengganti nama atau memindahkan file.</string>
+    <string name="new_compare">Bandingkan dua file teks sebelum mengganti salah satunya.</string>
 </resources>

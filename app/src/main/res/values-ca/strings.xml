@@ -829,4 +829,9 @@
     <string name="compare_next">Canvi següent</string>
     <string name="compare_previous">Canvi anterior</string>
     <string name="compare_swap">Intercanvia els fitxers</string>
+    <string name="new_xmb">Prova XMB a Configuració. Llisca cap als costats per canviar de categoria i amunt o avall per recórrer els fitxers.</string>
+    <string name="new_device_copy">Copia carpetes senceres en una unitat USB o una targeta SD i verifica cada fitxer.</string>
+    <string name="new_zip_preview">Previsualitza els fitxers d’un ZIP abans d’extreure’ls.</string>
+    <string name="new_companions">Mantén els subtítols i les lletres de cançons amb els fitxers que mous o als quals canvies el nom.</string>
+    <string name="new_compare">Compara dos fitxers de text abans de substituir-ne un.</string>
 </resources>

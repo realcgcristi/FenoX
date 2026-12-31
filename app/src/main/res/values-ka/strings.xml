@@ -824,4 +824,9 @@
     <string name="compare_next">შემდეგი ცვლილება</string>
     <string name="compare_previous">წინა ცვლილება</string>
     <string name="compare_swap">ფაილების ადგილების გაცვლა</string>
+    <string name="new_xmb">სცადეთ XMB პარამეტრებში. კატეგორიის შესაცვლელად გადაფურცლეთ მარცხნივ ან მარჯვნივ, ფაილების სანახავად კი ზემოთ ან ქვემოთ.</string>
+    <string name="new_device_copy">მთელი საქაღალდეები დააკოპირეთ USB დისკზე ან SD ბარათზე და შეამოწმეთ თითოეული ფაილის ასლი.</string>
+    <string name="new_zip_preview">წინასწარ ნახეთ ZIP არქივის ფაილები მათ ამოღებამდე.</string>
+    <string name="new_companions">გადარქმევისას ან გადატანისას ფაილებს თან გააყოლეთ სუბტიტრები და სიმღერების ტექსტები.</string>
+    <string name="new_compare">შეადარეთ ორი ტექსტური ფაილი, სანამ ერთ-ერთს ჩაანაცვლებთ.</string>
 </resources>

@@ -824,4 +824,9 @@
     <string name="compare_next">تغییر بعدی</string>
     <string name="compare_previous">تغییر قبلی</string>
     <string name="compare_swap">جابه‌جایی دو فایل</string>
+    <string name="new_xmb">XMB را در تنظیمات امتحان کنید. برای تغییر دسته به چپ یا راست و برای مرور فایل‌ها به بالا یا پایین بکشید.</string>
+    <string name="new_device_copy">پوشه‌ها را به‌طور کامل روی حافظهٔ USB یا کارت SD کپی کنید و صحت هر فایل را بررسی کنید.</string>
+    <string name="new_zip_preview">پیش از استخراج، پیش‌نمایش فایل‌های داخل ZIP را ببینید.</string>
+    <string name="new_companions">هنگام تغییر نام یا جابه‌جایی فایل‌ها، زیرنویس و متن آهنگ را همراهشان نگه دارید.</string>
+    <string name="new_compare">پیش از جایگزین کردن یکی از دو فایل متنی، آن‌ها را با هم مقایسه کنید.</string>
 </resources>

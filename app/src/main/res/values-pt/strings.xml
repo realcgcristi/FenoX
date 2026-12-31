@@ -829,4 +829,9 @@
     <string name="compare_next">Próxima alteração</string>
     <string name="compare_previous">Alteração anterior</string>
     <string name="compare_swap">Inverter a ordem dos arquivos</string>
+    <string name="new_xmb">Experimente o XMB nas Configurações. Deslize para os lados para mudar de categoria e para cima ou para baixo para navegar pelos arquivos.</string>
+    <string name="new_device_copy">Copie pastas inteiras para um dispositivo USB ou cartão SD e verifique cada arquivo.</string>
+    <string name="new_zip_preview">Veja uma prévia dos arquivos de um ZIP antes de extraí-los.</string>
+    <string name="new_companions">Ao renomear ou mover arquivos, inclua também as legendas e as letras das músicas.</string>
+    <string name="new_compare">Compare dois arquivos de texto antes de substituir um deles.</string>
 </resources>

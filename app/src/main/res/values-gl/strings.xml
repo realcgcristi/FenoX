@@ -823,4 +823,9 @@
     <string name="compare_next">Cambio seguinte</string>
     <string name="compare_previous">Cambio anterior</string>
     <string name="compare_swap">Intercambiar ficheiros</string>
+    <string name="new_xmb">Proba XMB nos axustes. Esvara o dedo aos lados para cambiar de categoría e cara arriba ou abaixo para percorrer os ficheiros.</string>
+    <string name="new_device_copy">Copia cartafoles enteiros nunha unidade USB ou nunha tarxeta SD e verifica cada ficheiro.</string>
+    <string name="new_zip_preview">Consulta a vista previa dos ficheiros dun ZIP antes de extraelos.</string>
+    <string name="new_companions">Mantén os subtítulos e as letras das cancións xunto cos ficheiros que movas ou aos que lles cambies o nome.</string>
+    <string name="new_compare">Compara dous ficheiros de texto antes de substituír un deles.</string>
 </resources>

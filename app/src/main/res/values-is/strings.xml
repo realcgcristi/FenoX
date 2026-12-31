@@ -824,4 +824,9 @@
     <string name="compare_next">Næsta breyting</string>
     <string name="compare_previous">Fyrri breyting</string>
     <string name="compare_swap">Víxla skrám</string>
+    <string name="new_xmb">Prófaðu XMB í stillingum. Strjúktu til hliðar til að skipta um flokk eða upp og niður til að fletta í gegnum skrár.</string>
+    <string name="new_device_copy">Afritaðu heilar möppur á USB-lykil eða SD-kort og staðfestu afrit hverrar skrár.</string>
+    <string name="new_zip_preview">Forskoðaðu skrár í ZIP-safni áður en þú afþjappar þeim.</string>
+    <string name="new_companions">Láttu skjátexta og lagatexta fylgja með þegar þú endurnefnir eða færir skrár.</string>
+    <string name="new_compare">Berðu saman tvær textaskrár áður en þú skrifar yfir aðra þeirra.</string>
 </resources>

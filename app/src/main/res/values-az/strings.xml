@@ -824,4 +824,9 @@
     <string name="compare_next">Növbəti dəyişiklik</string>
     <string name="compare_previous">Əvvəlki dəyişiklik</string>
     <string name="compare_swap">Faylların yerini dəyişin</string>
+    <string name="new_xmb">Ayarlarda XMB-ni sınayın. Kateqoriyanı dəyişmək üçün sağa və ya sola, fayllara baxmaq üçün yuxarı və ya aşağı sürüşdürün.</string>
+    <string name="new_device_copy">Qovluqları bütövlükdə USB yaddaşa və ya SD karta kopyalayın və hər faylı yoxlayın.</string>
+    <string name="new_zip_preview">ZIP arxivindəki faylları çıxarmazdan əvvəl önizləyin.</string>
+    <string name="new_companions">Faylların adını dəyişəndə və ya onları köçürəndə altyazıları və mahnı sözlərini də onlarla birlikdə saxlayın.</string>
+    <string name="new_compare">İki mətn faylından birini əvəz etməzdən əvvəl onları müqayisə edin.</string>
 </resources>

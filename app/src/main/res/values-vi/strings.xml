@@ -818,4 +818,9 @@
     <string name="compare_next">Thay đổi tiếp theo</string>
     <string name="compare_previous">Thay đổi trước đó</string>
     <string name="compare_swap">Đổi vị trí hai tệp</string>
+    <string name="new_xmb">Thử XMB trong phần Cài đặt. Vuốt sang trái hoặc phải để chuyển danh mục, vuốt lên hoặc xuống để duyệt tệp.</string>
+    <string name="new_device_copy">Sao chép toàn bộ thư mục vào USB hoặc thẻ SD và xác minh từng tệp.</string>
+    <string name="new_zip_preview">Xem trước các tệp trong tệp ZIP trước khi giải nén.</string>
+    <string name="new_companions">Đổi tên hoặc di chuyển tệp cùng với phụ đề và lời bài hát đi kèm.</string>
+    <string name="new_compare">So sánh hai tệp văn bản trước khi thay thế một trong hai.</string>
 </resources>

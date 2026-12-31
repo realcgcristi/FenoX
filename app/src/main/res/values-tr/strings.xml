@@ -823,4 +823,9 @@
     <string name="compare_next">Sonraki değişiklik</string>
     <string name="compare_previous">Önceki değişiklik</string>
     <string name="compare_swap">Dosyaların yerini değiştir</string>
+    <string name="new_xmb">Ayarlar’da XMB’yi deneyin. Kategoriler arasında geçiş yapmak için sağa veya sola, dosyalara göz atmak için yukarı veya aşağı kaydırın.</string>
+    <string name="new_device_copy">Klasörleri tüm içerikleriyle USB belleğe veya SD karta kopyalayın ve her dosyayı doğrulayın.</string>
+    <string name="new_zip_preview">ZIP arşivindeki dosyaları ayıklamadan önce önizleyin.</string>
+    <string name="new_companions">Dosyaları yeniden adlandırırken veya taşırken altyazıları ve şarkı sözlerini de dahil edin.</string>
+    <string name="new_compare">İki metin dosyasından birinin üzerine yazmadan önce ikisini karşılaştırın.</string>
 </resources>

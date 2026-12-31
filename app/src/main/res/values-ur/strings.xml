@@ -824,4 +824,9 @@
     <string name="compare_next">اگلی تبدیلی</string>
     <string name="compare_previous">پچھلی تبدیلی</string>
     <string name="compare_swap">فائلوں کی ترتیب بدلیں</string>
+    <string name="new_xmb">ترتیبات میں XMB آزمائیں۔ زمرہ بدلنے کے لیے دائیں یا بائیں اور فائلیں دیکھنے کے لیے اوپر یا نیچے سوائپ کریں۔</string>
+    <string name="new_device_copy">پورے فولڈرز USB ڈرائیو یا SD کارڈ پر کاپی کریں اور ہر فائل کی تصدیق کریں۔</string>
+    <string name="new_zip_preview">ZIP سے فائلیں نکالنے سے پہلے ان کا پیش نظارہ دیکھیں۔</string>
+    <string name="new_companions">فائلوں کا نام یا جگہ بدلتے وقت سب ٹائٹلز اور گانوں کے بول بھی ان کے ساتھ رکھیں۔</string>
+    <string name="new_compare">دو ٹیکسٹ فائلوں میں سے ایک کو تبدیل کرنے سے پہلے دونوں کا موازنہ کریں۔</string>
 </resources>

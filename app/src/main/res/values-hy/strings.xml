@@ -824,4 +824,9 @@
     <string name="compare_next">Հաջորդ փոփոխությունը</string>
     <string name="compare_previous">Նախորդ փոփոխությունը</string>
     <string name="compare_swap">Փոխել ֆայլերի տեղերը</string>
+    <string name="new_xmb">Փորձեք XMB-ն կարգավորումներում։ Կատեգորիաները փոխելու համար սահեցրեք ձախ կամ աջ, իսկ ֆայլերը դիտելու համար՝ վերև կամ ներքև։</string>
+    <string name="new_device_copy">Ամբողջ թղթապանակները պատճենեք USB կրիչի կամ SD քարտի վրա և ստուգեք յուրաքանչյուր ֆայլի պատճենը։</string>
+    <string name="new_zip_preview">Նախադիտեք ZIP արխիվի ֆայլերը նախքան ապասեղմելը։</string>
+    <string name="new_companions">Ֆայլերը վերանվանելիս կամ տեղափոխելիս դրանց հետ պահեք նաև ենթագրերն ու երգերի բառերը։</string>
+    <string name="new_compare">Համեմատեք երկու տեքստային ֆայլերը նախքան դրանցից մեկը փոխարինելը։</string>
 </resources>

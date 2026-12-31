@@ -824,4 +824,9 @@
     <string name="compare_next">Ushintsho olulandelayo</string>
     <string name="compare_previous">Ushintsho oludlule</string>
     <string name="compare_swap">Shintshanisa amafayela</string>
+    <string name="new_xmb">Zama i-XMB kokuthi Izilungiselelo. Swayiphela kwesokunxele noma kwesokudla ukuze ushintshe izigaba, phezulu noma phansi ukuze uphequlule amafayela.</string>
+    <string name="new_device_copy">Kopishela amafolda aphelele kudrayivu ye-USB noma ekhadini le-SD bese uqinisekisa ifayela ngalinye.</string>
+    <string name="new_zip_preview">Buka kuqala amafayela angaphakathi kwe-ZIP ngaphambi kokuwakhipha.</string>
+    <string name="new_companions">Lapho uqamba amafayela kabusha noma uwahambisa, faka nemibhalo engezansi namazwi ezingoma ahambisana nawo.</string>
+    <string name="new_compare">Qhathanisa amafayela ombhalo amabili ngaphambi kokufaka elinye esikhundleni selinye.</string>
 </resources>

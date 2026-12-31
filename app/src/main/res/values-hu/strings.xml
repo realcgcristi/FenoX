@@ -824,4 +824,9 @@
     <string name="compare_next">Következő módosítás</string>
     <string name="compare_previous">Előző módosítás</string>
     <string name="compare_swap">Fájlok felcserélése</string>
+    <string name="new_xmb">próbáld ki az XMB-t a beállításokban. oldalra simítva válthatsz a kategóriák között, fel vagy le simítva pedig a fájlokat böngészheted.</string>
+    <string name="new_device_copy">másolj teljes mappákat USB-meghajtóra vagy SD-kártyára, és ellenőrizd az egyes fájlok másolatát.</string>
+    <string name="new_zip_preview">nézd meg a ZIP-archívumban lévő fájlok előnézetét kibontás előtt.</string>
+    <string name="new_companions">átnevezéskor vagy áthelyezéskor tartsd együtt a fájlokat a feliratokkal és a dalszövegekkel.</string>
+    <string name="new_compare">hasonlíts össze két szövegfájlt, mielőtt felülírnád az egyiket.</string>
 </resources>

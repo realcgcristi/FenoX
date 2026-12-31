@@ -818,4 +818,9 @@
     <string name="compare_next">Perubahan seterusnya</string>
     <string name="compare_previous">Perubahan sebelumnya</string>
     <string name="compare_swap">Tukar kedudukan fail</string>
+    <string name="new_xmb">Cuba XMB dalam tetapan. Leret ke kiri atau kanan untuk menukar kategori dan ke atas atau bawah untuk menyemak imbas fail.</string>
+    <string name="new_device_copy">Salin seluruh folder ke pemacu USB atau kad SD dan sahkan salinan setiap fail.</string>
+    <string name="new_zip_preview">Pratonton fail dalam arkib ZIP sebelum mengekstraknya.</string>
+    <string name="new_companions">Sertakan sari kata dan lirik lagu apabila anda menamakan semula atau mengalihkan fail.</string>
+    <string name="new_compare">Bandingkan dua fail teks sebelum menggantikan salah satunya.</string>
 </resources>

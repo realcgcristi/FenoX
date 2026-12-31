@@ -835,4 +835,9 @@
     <string name="compare_next">Наступна зміна</string>
     <string name="compare_previous">Попередня зміна</string>
     <string name="compare_swap">Поміняти файли місцями</string>
+    <string name="new_xmb">Спробуйте XMB у налаштуваннях. Гортайте ліворуч чи праворуч, щоб змінювати категорії, і вгору чи вниз, щоб переглядати файли.</string>
+    <string name="new_device_copy">Копіюйте цілі папки на USB-накопичувач або SD-карту й перевіряйте кожен файл.</string>
+    <string name="new_zip_preview">Переглядайте файли в ZIP-архіві до розпакування.</string>
+    <string name="new_companions">Перейменовуйте або переміщуйте файли разом із субтитрами й текстами пісень.</string>
+    <string name="new_compare">Порівняйте два текстові файли, перш ніж замінити один із них.</string>
 </resources>

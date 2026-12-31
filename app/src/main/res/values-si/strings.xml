@@ -824,4 +824,9 @@
     <string name="compare_next">ඊළඟ වෙනස</string>
     <string name="compare_previous">පෙර වෙනස</string>
     <string name="compare_swap">ගොනු දෙකේ අනුපිළිවෙළ මාරු කරන්න</string>
+    <string name="new_xmb">සැකසීම් තුළින් XMB උත්සාහ කර බලන්න. ප්‍රවර්ග මාරු කිරීමට වමට හෝ දකුණටත් ගොනු බැලීමට ඉහළට හෝ පහළටත් ස්වයිප් කරන්න.</string>
+    <string name="new_device_copy">සම්පූර්ණ ෆෝල්ඩර USB ධාවකයකට හෝ SD කාඩ්පතකට පිටපත් කර එක් එක් ගොනුව පරීක්ෂා කරන්න.</string>
+    <string name="new_zip_preview">ZIP ගොනුවක ඇති ගොනු උපුටා ගැනීමට පෙර ඒවායේ පෙරදසුන් බලන්න.</string>
+    <string name="new_companions">ගොනු නැවත නම් කරන විට හෝ ගෙන යන විට උපසිරැසි සහ ගීත පදත් ඒ සමඟ තබා ගන්න.</string>
+    <string name="new_compare">පෙළ ගොනු දෙකෙන් එකක් ප්‍රතිස්ථාපනය කිරීමට පෙර දෙකම සසඳන්න.</string>
 </resources>

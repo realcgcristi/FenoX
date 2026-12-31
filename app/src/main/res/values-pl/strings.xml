@@ -835,4 +835,9 @@
     <string name="compare_next">Następna zmiana</string>
     <string name="compare_previous">Poprzednia zmiana</string>
     <string name="compare_swap">Zamień pliki miejscami</string>
+    <string name="new_xmb">Wypróbuj XMB w ustawieniach. Przesuwaj palcem w lewo lub w prawo, aby zmieniać kategorie, a w górę lub w dół, aby przeglądać pliki.</string>
+    <string name="new_device_copy">Kopiuj całe foldery na pamięć USB lub kartę SD i sprawdzaj każdy plik.</string>
+    <string name="new_zip_preview">Podejrzyj pliki w archiwum ZIP przed ich rozpakowaniem.</string>
+    <string name="new_companions">Przenoś pliki i zmieniaj ich nazwy wraz z napisami i tekstami utworów.</string>
+    <string name="new_compare">Porównaj dwa pliki tekstowe, zanim zastąpisz jeden z nich.</string>
 </resources>

@@ -824,4 +824,9 @@
     <string name="compare_next">Neste endring</string>
     <string name="compare_previous">Forrige endring</string>
     <string name="compare_swap">Bytt plass på filene</string>
+    <string name="new_xmb">Prøv XMB i innstillingene. Sveip til siden for å bytte kategori og opp eller ned for å bla gjennom filer.</string>
+    <string name="new_device_copy">Kopier hele mapper til en USB-stasjon eller et SD-kort, og kontroller kopien av hver fil.</string>
+    <string name="new_zip_preview">Forhåndsvis filene i et ZIP-arkiv før du pakker dem ut.</string>
+    <string name="new_companions">La undertekster og sangtekster følge med når du gir filer nytt navn eller flytter dem.</string>
+    <string name="new_compare">Sammenlign to tekstfiler før du erstatter en av dem.</string>
 </resources>

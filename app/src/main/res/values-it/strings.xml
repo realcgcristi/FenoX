@@ -829,4 +829,9 @@
     <string name="compare_next">Modifica successiva</string>
     <string name="compare_previous">Modifica precedente</string>
     <string name="compare_swap">Scambia i file</string>
+    <string name="new_xmb">Prova XMB nelle impostazioni. Scorri a destra o sinistra per cambiare categoria e in alto o in basso per sfogliare i file.</string>
+    <string name="new_device_copy">Copia intere cartelle su un’unità USB o una scheda SD e verifica la copia di ogni file.</string>
+    <string name="new_zip_preview">Visualizza l’anteprima dei file in un archivio ZIP prima di estrarli.</string>
+    <string name="new_companions">Quando rinomini o sposti i file, includi anche i sottotitoli e i testi dei brani.</string>
+    <string name="new_compare">Confronta due file di testo prima di sostituirne uno.</string>
 </resources>

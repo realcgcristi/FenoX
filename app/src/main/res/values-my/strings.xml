@@ -818,4 +818,9 @@
     <string name="compare_next">နောက်အပြောင်းအလဲ</string>
     <string name="compare_previous">ယခင်အပြောင်းအလဲ</string>
     <string name="compare_swap">ဖိုင်များ နေရာချင်းလဲရန်</string>
+    <string name="new_xmb">ဆက်တင်များတွင် XMB ကို စမ်းသုံးကြည့်ပါ။ အမျိုးအစားပြောင်းရန် ဘယ်ညာပွတ်ဆွဲပြီး ဖိုင်များကြည့်ရန် အပေါ်အောက် ပွတ်ဆွဲပါ။</string>
+    <string name="new_device_copy">ဖိုင်တွဲတစ်ခုလုံးကို USB ဒရိုက် သို့မဟုတ် SD ကတ်သို့ မိတ္တူကူးပြီး ဖိုင်တစ်ခုစီ၏ မိတ္တူကို စစ်ဆေးပါ။</string>
+    <string name="new_zip_preview">ZIP ထဲရှိ ဖိုင်များကို မဖြည်မီ အကြိုကြည့်ပါ။</string>
+    <string name="new_companions">ဖိုင်များကို အမည်ပြောင်းခြင်း သို့မဟုတ် ရွှေ့ခြင်းပြုသည့်အခါ စာတန်းထိုးများနှင့် သီချင်းစာသားများကိုပါ အတူထားပါ။</string>
+    <string name="new_compare">စာသားဖိုင်နှစ်ခုအနက် တစ်ခုကို အစားမထိုးမီ ၎င်းတို့ကို နှိုင်းယှဉ်ပါ။</string>
 </resources>

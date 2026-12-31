@@ -824,4 +824,9 @@
     <string name="compare_next">Дараагийн өөрчлөлт</string>
     <string name="compare_previous">Өмнөх өөрчлөлт</string>
     <string name="compare_swap">Файлуудын байрыг солих</string>
+    <string name="new_xmb">Тохиргооноос XMB-г туршаад үзээрэй. Ангилал солихын тулд баруун, зүүн тийш, файлуудыг үзэхийн тулд дээш, доош шудраарай.</string>
+    <string name="new_device_copy">Фолдерыг бүхэлд нь USB диск эсвэл SD карт руу хуулж, файл бүрийн хуулбарыг шалгаарай.</string>
+    <string name="new_zip_preview">ZIP доторх файлуудыг задлахаасаа өмнө урьдчилан хараарай.</string>
+    <string name="new_companions">Файлын нэрийг өөрчлөх эсвэл файлыг зөөхдөө хадмал орчуулга, дууны үгийг хамтад нь байлгаарай.</string>
+    <string name="new_compare">Хоёр текст файлын аль нэгийг солихоосоо өмнө хооронд нь харьцуулаарай.</string>
 </resources>

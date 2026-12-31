@@ -824,4 +824,9 @@
     <string name="compare_next">Келесі өзгеріс</string>
     <string name="compare_previous">Алдыңғы өзгеріс</string>
     <string name="compare_swap">Файлдардың орнын ауыстыру</string>
+    <string name="new_xmb">Параметрлерден XMB тақырыбын қолданып көріңіз. Санаттарды ауыстыру үшін солға не оңға, ал файлдарды шолу үшін жоғары не төмен сырғытыңыз.</string>
+    <string name="new_device_copy">Қалталарды толығымен USB дискісіне немесе SD картасына көшіріп, әр файлдың көшірмесін тексеріңіз.</string>
+    <string name="new_zip_preview">ZIP мұрағатындағы файлдарды шығарып алмас бұрын алдын ала көріңіз.</string>
+    <string name="new_companions">Файлдардың атын өзгерткенде немесе оларды жылжытқанда субтитрлер мен ән мәтіндерін де бірге сақтаңыз.</string>
+    <string name="new_compare">Екі мәтіндік файлдың бірін алмастырмас бұрын оларды салыстырыңыз.</string>
 </resources>

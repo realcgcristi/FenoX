@@ -824,4 +824,9 @@
     <string name="compare_next">ಮುಂದಿನ ಬದಲಾವಣೆ</string>
     <string name="compare_previous">ಹಿಂದಿನ ಬದಲಾವಣೆ</string>
     <string name="compare_swap">ಫೈಲ್‌ಗಳ ಸ್ಥಾನ ಬದಲಿಸಿ</string>
+    <string name="new_xmb">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ XMB ಪ್ರಯತ್ನಿಸಿ. ವರ್ಗ ಬದಲಿಸಲು ಎಡಕ್ಕೆ ಅಥವಾ ಬಲಕ್ಕೆ ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ನೋಡಲು ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಸ್ವೈಪ್ ಮಾಡಿ.</string>
+    <string name="new_device_copy">ಸಂಪೂರ್ಣ ಫೋಲ್ಡರ್‌ಗಳನ್ನು USB ಡ್ರೈವ್ ಅಥವಾ SD ಕಾರ್ಡ್‌ಗೆ ನಕಲಿಸಿ ಮತ್ತು ಪ್ರತಿ ಫೈಲ್‌ನ ನಕಲನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="new_zip_preview">ZIP ಒಳಗಿನ ಫೈಲ್‌ಗಳನ್ನು ಹೊರತೆಗೆಯುವ ಮೊದಲು ಅವುಗಳ ಪೂರ್ವವೀಕ್ಷಣೆ ನೋಡಿ.</string>
+    <string name="new_companions">ಫೈಲ್‌ಗಳ ಹೆಸರನ್ನು ಬದಲಿಸುವಾಗ ಅಥವಾ ಅವುಗಳನ್ನು ಸರಿಸುವಾಗ ಉಪಶೀರ್ಷಿಕೆಗಳು ಮತ್ತು ಹಾಡಿನ ಸಾಹಿತ್ಯವನ್ನೂ ಜೊತೆಯಲ್ಲೇ ಇಡಿ.</string>
+    <string name="new_compare">ಎರಡು ಪಠ್ಯ ಫೈಲ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಬದಲಿಸುವ ಮೊದಲು ಅವುಗಳನ್ನು ಹೋಲಿಸಿ.</string>
 </resources>

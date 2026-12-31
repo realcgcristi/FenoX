@@ -835,4 +835,9 @@
     <string name="compare_next">Další změna</string>
     <string name="compare_previous">Předchozí změna</string>
     <string name="compare_swap">Prohodit soubory</string>
+    <string name="new_xmb">Vyzkoušejte XMB v nastavení. Přejetím doleva nebo doprava přepínáte kategorie, nahoru nebo dolů procházíte soubory.</string>
+    <string name="new_device_copy">Kopírujte celé složky na USB disk nebo SD kartu a ověřte každý soubor.</string>
+    <string name="new_zip_preview">Prohlédněte si soubory v archivu ZIP ještě před rozbalením.</string>
+    <string name="new_companions">Při přejmenování nebo přesunu souborů ponechte titulky a texty skladeb u nich.</string>
+    <string name="new_compare">Porovnejte dva textové soubory, než jeden z nich nahradíte.</string>
 </resources>

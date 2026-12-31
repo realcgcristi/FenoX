@@ -817,4 +817,9 @@
     <string name="compare_next">다음 변경 사항</string>
     <string name="compare_previous">이전 변경 사항</string>
     <string name="compare_swap">파일 위치 바꾸기</string>
+    <string name="new_xmb">설정에서 XMB를 사용해 보세요. 좌우로 쓸어 카테고리를 바꾸고 위아래로 쓸어 파일을 둘러볼 수 있어요.</string>
+    <string name="new_device_copy">폴더 전체를 USB 드라이브나 SD 카드에 복사하고 각 파일의 사본을 검증할 수 있어요.</string>
+    <string name="new_zip_preview">압축을 풀기 전에 ZIP 안의 파일을 미리 볼 수 있어요.</string>
+    <string name="new_companions">파일 이름을 바꾸거나 파일을 옮길 때 자막과 가사도 함께 처리할 수 있어요.</string>
+    <string name="new_compare">텍스트 파일 두 개를 비교한 다음 하나를 교체할 수 있어요.</string>
 </resources>

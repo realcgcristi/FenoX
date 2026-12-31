@@ -824,4 +824,9 @@
     <string name="compare_next">Badiliko linalofuata</string>
     <string name="compare_previous">Badiliko lililotangulia</string>
     <string name="compare_swap">Badilisha mpangilio wa faili</string>
+    <string name="new_xmb">Jaribu XMB katika Mipangilio. Telezesha kidole kushoto au kulia ili kubadili kategoria na juu au chini ili kuvinjari faili.</string>
+    <string name="new_device_copy">Nakili folda nzima kwenye hifadhi ya USB au kadi ya SD na uthibitishe kila faili.</string>
+    <string name="new_zip_preview">Hakiki faili zilizo ndani ya ZIP kabla ya kuzitoa.</string>
+    <string name="new_companions">Unapobadili majina ya faili au kuzihamisha, jumuisha pia manukuu na maneno ya nyimbo.</string>
+    <string name="new_compare">Linganisha faili mbili za maandishi kabla ya kubadilisha moja na nyingine.</string>
 </resources>

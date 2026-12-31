@@ -824,4 +824,9 @@
     <string name="compare_next">পৰৱৰ্তী পৰিৱৰ্তন</string>
     <string name="compare_previous">আগৰ পৰিৱৰ্তন</string>
     <string name="compare_swap">ফাইল দুটাৰ স্থান সলাওক</string>
+    <string name="new_xmb">ছেটিংছত XMB ব্যৱহাৰ কৰি চাওক। শ্ৰেণী সলাবলৈ বাওঁফালে বা সোঁফালে আৰু ফাইল চাবলৈ ওপৰলৈ বা তললৈ ছোৱাইপ কৰক।</string>
+    <string name="new_device_copy">গোটেই ফোল্ডাৰ USB ড্ৰাইভ বা SD কাৰ্ডলৈ প্ৰতিলিপি কৰি প্ৰতিটো ফাইল পৰীক্ষা কৰক।</string>
+    <string name="new_zip_preview">ZIPৰ ভিতৰত থকা ফাইলবোৰ এক্সট্ৰেক্ট কৰাৰ আগতে পূৰ্বদৰ্শন কৰক।</string>
+    <string name="new_companions">ফাইলৰ নাম সলালে বা ফাইল স্থানান্তৰ কৰিলে উপশিৰোনামা আৰু গীতৰ কথাও লগত ৰাখক।</string>
+    <string name="new_compare">দুটা পাঠ ফাইলৰ এটা সলনি কৰাৰ আগতে দুয়োটা তুলনা কৰক।</string>
 </resources>

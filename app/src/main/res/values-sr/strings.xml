@@ -829,4 +829,9 @@
     <string name="compare_next">Следећа измена</string>
     <string name="compare_previous">Претходна измена</string>
     <string name="compare_swap">Замени места датотекама</string>
+    <string name="new_xmb">Испробајте XMB у подешавањима. Превлачите налево или надесно да бисте мењали категорије, а нагоре или надоле да бисте прегледали датотеке.</string>
+    <string name="new_device_copy">Копирајте целе фасцикле на USB меморију или SD картицу и проверите сваку датотеку.</string>
+    <string name="new_zip_preview">Прегледајте датотеке у ZIP архиви пре распакивања.</string>
+    <string name="new_companions">Преименујте или преместите датотеке заједно са титловима и текстовима песама.</string>
+    <string name="new_compare">Упоредите две текстуалне датотеке пре него што замените једну од њих.</string>
 </resources>

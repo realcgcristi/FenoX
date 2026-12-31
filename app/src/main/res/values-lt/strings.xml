@@ -836,4 +836,9 @@
     <string name="compare_next">Kitas pakeitimas</string>
     <string name="compare_previous">Ankstesnis pakeitimas</string>
     <string name="compare_swap">Sukeisti failus vietomis</string>
+    <string name="new_xmb">Nustatymuose išbandykite „XMB“. Braukite į šonus, kad pakeistumėte kategoriją, o aukštyn ar žemyn, kad naršytumėte failus.</string>
+    <string name="new_device_copy">Kopijuokite ištisus aplankus į USB laikmeną arba SD kortelę ir patikrinkite kiekvieno failo kopiją.</string>
+    <string name="new_zip_preview">Prieš išskleisdami failus peržiūrėkite juos ZIP archyve.</string>
+    <string name="new_companions">Pervardydami ar perkeldami failus, kartu išsaugokite subtitrus ir dainų žodžius.</string>
+    <string name="new_compare">Prieš pakeisdami vieną iš dviejų teksto failų, juos palyginkite.</string>
 </resources>

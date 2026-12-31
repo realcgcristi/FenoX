@@ -824,4 +824,9 @@
     <string name="compare_next">Järgmine muudatus</string>
     <string name="compare_previous">Eelmine muudatus</string>
     <string name="compare_swap">Vaheta failide kohad</string>
+    <string name="new_xmb">Proovi seadetes XMB-d. Kategooria vahetamiseks nipsa vasakule või paremale, failide sirvimiseks üles või alla.</string>
+    <string name="new_device_copy">Kopeeri terved kaustad USB-kettale või SD-kaardile ja kontrolli iga faili.</string>
+    <string name="new_zip_preview">Vaata ZIP-arhiivis olevate failide eelvaadet enne lahtipakkimist.</string>
+    <string name="new_companions">Hoia subtiitrid ja laulusõnad koos failidega, mille nime muudad või mida teisaldad.</string>
+    <string name="new_compare">Võrdle kaht tekstifaili enne ühe asendamist.</string>
 </resources>

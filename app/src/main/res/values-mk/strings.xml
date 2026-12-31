@@ -824,4 +824,9 @@
     <string name="compare_next">Следна промена</string>
     <string name="compare_previous">Претходна промена</string>
     <string name="compare_swap">Замени ги местата на датотеките</string>
+    <string name="new_xmb">Пробајте го XMB во поставките. Лизгајте налево или надесно за да смените категорија, а нагоре или надолу за да ги прелистувате датотеките.</string>
+    <string name="new_device_copy">Копирајте цели папки на USB-диск или SD-картичка и проверете ја копијата на секоја датотека.</string>
+    <string name="new_zip_preview">Прегледајте ги датотеките во ZIP-архивата пред да ги отпакувате.</string>
+    <string name="new_companions">Кога преименувате или преместувате датотеки, задржете ги титловите и текстовите на песните заедно со нив.</string>
+    <string name="new_compare">Споредете две текстуални датотеки пред да замените една од нив.</string>
 </resources>

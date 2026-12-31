@@ -818,4 +818,9 @@
     <string name="compare_next">การเปลี่ยนแปลงถัดไป</string>
     <string name="compare_previous">การเปลี่ยนแปลงก่อนหน้า</string>
     <string name="compare_swap">สลับไฟล์</string>
+    <string name="new_xmb">ลองใช้ XMB ในการตั้งค่า ปัดซ้ายหรือขวาเพื่อเปลี่ยนหมวดหมู่ แล้วปัดขึ้นหรือลงเพื่อดูไฟล์</string>
+    <string name="new_device_copy">คัดลอกทั้งโฟลเดอร์ไปยังไดรฟ์ USB หรือการ์ด SD แล้วตรวจสอบไฟล์แต่ละไฟล์</string>
+    <string name="new_zip_preview">ดูตัวอย่างไฟล์ใน ZIP ก่อนแตกไฟล์</string>
+    <string name="new_companions">เปลี่ยนชื่อหรือย้ายไฟล์พร้อมกับคำบรรยายและเนื้อเพลง</string>
+    <string name="new_compare">เปรียบเทียบไฟล์ข้อความสองไฟล์ก่อนแทนที่ไฟล์ใดไฟล์หนึ่ง</string>
 </resources>

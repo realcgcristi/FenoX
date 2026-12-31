@@ -824,4 +824,9 @@
     <string name="compare_next">पुढील बदल</string>
     <string name="compare_previous">मागील बदल</string>
     <string name="compare_swap">फाइल्सची अदलाबदल करा</string>
+    <string name="new_xmb">सेटिंग्जमध्ये XMB वापरून पाहा. श्रेणी बदलण्यासाठी डावीकडे किंवा उजवीकडे आणि फाइल्स पाहण्यासाठी वर किंवा खाली स्वाइप करा.</string>
+    <string name="new_device_copy">संपूर्ण फोल्डर USB ड्राइव्ह किंवा SD कार्डवर कॉपी करा आणि प्रत्येक फाइलची प्रत पडताळा.</string>
+    <string name="new_zip_preview">ZIP मधील फाइल्स एक्स्ट्रॅक्ट करण्यापूर्वी त्यांचे पूर्वावलोकन पाहा.</string>
+    <string name="new_companions">फाइल्सचे नाव किंवा ठिकाण बदलताना उपशीर्षके आणि गाण्याचे बोलही त्यांच्यासोबत ठेवा.</string>
+    <string name="new_compare">दोन मजकूर फाइल्सपैकी एक बदलण्यापूर्वी त्यांची तुलना करा.</string>
 </resources>

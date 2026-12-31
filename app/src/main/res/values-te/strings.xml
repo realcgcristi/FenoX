@@ -824,4 +824,9 @@
     <string name="compare_next">తదుపరి మార్పు</string>
     <string name="compare_previous">మునుపటి మార్పు</string>
     <string name="compare_swap">ఫైళ్ల క్రమాన్ని మార్చండి</string>
+    <string name="new_xmb">సెట్టింగ్‌లలో XMBని ప్రయత్నించండి. వర్గాలు మార్చడానికి ఎడమకు లేదా కుడికి, ఫైళ్లను చూడటానికి పైకి లేదా కిందికి స్వైప్ చేయండి.</string>
+    <string name="new_device_copy">ఫోల్డర్‌లను పూర్తిగా USB డ్రైవ్‌కి లేదా SD కార్డ్‌కి కాపీ చేసి, ప్రతి ఫైల్‌ను తనిఖీ చేయండి.</string>
+    <string name="new_zip_preview">ZIPలోని ఫైళ్లను ఎక్స్‌ట్రాక్ట్ చేసే ముందు వాటి ప్రివ్యూ చూడండి.</string>
+    <string name="new_companions">ఫైళ్ల పేర్లు మార్చేటప్పుడు లేదా వాటిని తరలించేటప్పుడు ఉపశీర్షికలను, పాటల సాహిత్యాన్ని కూడా చేర్చండి.</string>
+    <string name="new_compare">రెండు టెక్స్ట్ ఫైళ్లలో ఒకదాన్ని భర్తీ చేసే ముందు రెండింటినీ పోల్చండి.</string>
 </resources>
