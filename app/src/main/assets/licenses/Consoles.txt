@@ -44,3 +44,10 @@ https://github.com/fail0verflow/hbc/tree/13305cfbe5db47eebc5e62aeed14f7adfbb83a5
 https://github.com/fail0verflow/hbc/tree/13305cfbe5db47eebc5e62aeed14f7adfbb83a5a/channel/channelapp/data
 
 Original PlayStation, Nintendo and third-party assets belong to their respective owners.
+
+Xbox 360 Blades
+DashX360 by ZivvoZ, via BearddOddity’s X360-Dashboard
+Menu graphics (Memory, Active Downloads, Music, Pictures, Videos, Network Settings, Inside Xbox, Game Store, Console Settings, Initial Setup)
+Navigation sounds (select, back, hover, menu open, games to media) converted to Ogg Vorbis with adjusted levels
+https://github.com/BearddOddity/X360-Dashboard/tree/9f58af56be53bba4ca12ba3dad1adb02b542ec21/Assets
+Xbox and the original dashboard artwork belong to Microsoft. FenoX is independent of Microsoft.

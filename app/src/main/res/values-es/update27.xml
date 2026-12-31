@@ -31,6 +31,7 @@
     <string name="file_drag">Mantén pulsado el número de elementos seleccionados y arrástralo a otra aplicación o elige Compartir.</string>
     <string name="keyboard_extend">Ampliar la selección</string>
     <string name="new_wii_drag">Mantén pulsado un canal de Wii y arrástralo al borde para cambiar de página</string>
+    <string name="blades_media">Multimedia</string>
     <string name="wii_previews">Vista previa de los canales</string>
     <string name="new_theme_music">Ya no tienes que volver a activar la música del menú al cambiar de tema</string>
     <string name="new_music">activa o desactiva por separado la música y los sonidos del menú</string>

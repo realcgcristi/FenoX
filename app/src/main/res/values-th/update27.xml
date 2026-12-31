@@ -30,6 +30,7 @@
     <string name="file_drag">แตะจำนวนรายการที่เลือกค้างไว้แล้วลากไปยังแอปอื่น หรือเลือกแชร์</string>
     <string name="keyboard_extend">ขยายช่วงที่เลือก</string>
     <string name="new_wii_drag">แตะช่อง Wii ค้างไว้แล้วลากไปที่ขอบเพื่อเปลี่ยนหน้า</string>
+    <string name="blades_media">สื่อ</string>
     <string name="wii_previews">ตัวอย่างช่อง</string>
     <string name="new_theme_music">เปลี่ยนธีมแล้วไม่ต้องเปิดเพลงเมนูใหม่อีกต่อไป</string>
     <string name="new_music">เปิดหรือปิดเพลงและเสียงเมนูแยกกันได้</string>

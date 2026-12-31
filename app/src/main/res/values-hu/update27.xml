@@ -30,6 +30,7 @@
     <string name="file_drag">Tartsd nyomva a kijelölt elemek számát, és húzd át egy másik alkalmazásba, vagy válaszd a Megosztást.</string>
     <string name="keyboard_extend">Kijelölés bővítése</string>
     <string name="new_wii_drag">Lapozáshoz tarts lenyomva egy Wii-csatornát, majd húzd a képernyő szélére</string>
+    <string name="blades_media">Média</string>
     <string name="wii_previews">Csatornák előnézete</string>
     <string name="new_theme_music">Témaváltás után már nem kell újra bekapcsolni a menüzenét</string>
     <string name="new_music">a menüzene és a hangok külön kapcsolhatók be és ki</string>

@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -16,6 +17,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.Style
+import com.local.filemanager.ui.home.BladeButton
+import com.local.filemanager.ui.home.bladePaper
 
 internal val LocalConsole = staticCompositionLocalOf<Style?> { null }
 
@@ -34,6 +37,7 @@ private fun consoleFont(round: Float, weight: Int, width: Float) = Typography(
 @Composable
 internal fun consoleType(style: Style) = remember(style) {
   when (style) {
+    Style.Blades -> consoleFont(6f, 470, 101f)
     Style.Vita -> consoleFont(16f, 445, 96f)
     Style.ThreeDS -> consoleFont(72f, 480, 98f)
     else -> consoleFont(97f, 455, 99f)
@@ -45,6 +49,23 @@ internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorSc
   val night = dark || style == Style.Vita
   val base = aquaColors(night, black)
   return remember(style, base) {
+    if (style == Style.Blades) {
+      fun tint(day: Long, night: Long) = Color(if (dark) night else day)
+      val paper = if (black) Color.Black else tint(0xFFD8EBCD, 0xFF142318)
+      val panel = tint(0xFFBADBAF, 0xFF243E2B)
+      val ink = tint(0xFF101A18, 0xFFF9FFF1)
+      val accent = tint(0xFF225307, 0xFFB4ED70)
+      val selected = tint(0xFFA5D882, 0xFF3B6331)
+      val edge = tint(0xFF55704C, 0xFF92AE8C)
+      return@remember base.copy(primary = accent, onPrimary = paper, secondary = accent, onSecondary = paper,
+        tertiary = accent, onTertiary = paper, primaryContainer = selected, secondaryContainer = selected,
+        tertiaryContainer = selected, onPrimaryContainer = ink, onSecondaryContainer = ink,
+        onTertiaryContainer = ink, background = paper, surface = paper, onBackground = ink, onSurface = ink,
+        inverseSurface = ink, inverseOnSurface = paper, onSurfaceVariant = tint(0xFF243425, 0xFFD5E9CE),
+        surfaceContainer = panel, surfaceVariant = panel, surfaceContainerLow = lerp(paper, panel, .55f),
+        surfaceContainerLowest = paper, surfaceContainerHigh = panel, surfaceContainerHighest = selected,
+        surfaceBright = paper, surfaceDim = panel, outline = edge, outlineVariant = lerp(panel, edge, .56f))
+    }
     val vita = style == Style.Vita
     val ds = style == Style.ThreeDS
     fun tone(v: Long, d: Long, t: Long, w: Long) =
@@ -69,17 +90,21 @@ internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorSc
 }
 
 internal fun Style.radius() = when (this) {
+  Style.Blades -> 5.dp
   Style.Vita -> 7.dp
   Style.ThreeDS -> 7.dp
   else -> 22.dp
 }
 
 internal fun Style.trim() = when (this) {
+  Style.Blades -> Color(0xFF8EE34A)
   Style.Vita -> Color(0xFFB8CEFF)
   Style.ThreeDS -> Color(0xFF28C76B)
   else -> Color(0xFF17B6ED)
 }
 
+private val blade = Brush.verticalGradient(0f to Color(0xFF507D2F), .48f to Color(0xFF355F11),
+  .53f to Color(0xFF2D550F), 1f to Color(0xFF467220))
 private val marine = Brush.verticalGradient(0f to Color(0xFF279CD0), .46f to Color(0xFF116C9C),
   .5f to Color(0xFF075580), 1f to Color(0xFF0C7CA8))
 private val sky = Brush.verticalGradient(0f to Color(0xFF0F96CE), .65f to Color(0xFF026291), 1f to Color(0xFF047DB3))
@@ -92,9 +117,67 @@ private val glassy = Brush.verticalGradient(0f to Color(0xFF9395A1), .42f to Col
   .52f to Color(0xFF393B4B), 1f to Color(0xFF242331))
 
 internal fun Style.active() = when (this) {
+  Style.Blades -> blade
   Style.Vita -> marine
   Style.ThreeDS -> leaf
   else -> sky
+}
+
+private val metal = Brush.verticalGradient(0f to Color(0xffa4a5a8), .12f to Color(0xffe6e5e5),
+  .41f to Color(0xfff8f8f9), .82f to Color(0xffc7c7c9), 1f to Color(0xffaaa9ad))
+private val charcoal = Brush.verticalGradient(listOf(Color(0xff57585c), Color(0xff343539), Color(0xff202124)))
+internal val bladeShade = Brush.verticalGradient(listOf(Color.Black.copy(.49f), Color.Black.copy(.34f), Color.Black.copy(.50f)))
+
+@Composable
+internal fun Modifier.bladeFrame(page: Int): Modifier {
+  val night = AquaNight
+  val panel = if (MaterialTheme.colorScheme.surface == Color.Black) background(Color.Black) else bladePaper(page, night)
+  return panel.drawWithCache {
+    val width = 17.dp.toPx().coerceAtMost(size.width * .061f)
+    val rail = Path().apply {
+      lineTo(width * .86f, 0f)
+      cubicTo(width * 1.16f, size.height * .21f, width * 1.22f, size.height * .54f, width * .74f, size.height * .83f)
+      quadraticTo(width * .58f, size.height * .91f, width, size.height)
+      lineTo(0f, size.height)
+      close()
+    }
+    val glint = Brush.horizontalGradient(0f to Color.Black.copy(.32f), .19f to Color.Transparent,
+      .69f to Color.White.copy(.31f), .91f to Color.Black.copy(.05f), 1f to Color.Black.copy(.43f),
+      endX = width.coerceAtLeast(1f))
+    val edge = androidx.compose.ui.graphics.drawscope.Stroke(.9.dp.toPx())
+    onDrawBehind {
+      repeat(2) { side ->
+        scale(if (side == 1) -1f else 1f, 1f, center) {
+          drawPath(rail, if (night) charcoal else metal)
+          drawPath(rail, glint)
+          drawPath(rail, Color.Black.copy(.63f), style = edge)
+        }
+      }
+    }
+  }.padding(horizontal = 18.dp)
+}
+
+internal fun Modifier.bladeRidge() = drawWithCache {
+  val line = .65.dp.toPx().coerceAtLeast(1f)
+  val y = size.height - line * 2
+  onDrawBehind {
+    drawLine(Color.Black.copy(.36f), Offset(0f, y), Offset(size.width, y), line)
+    drawLine(Color.White.copy(.37f), Offset(0f, y + line), Offset(size.width, y + line), line)
+  }
+}
+
+@Composable
+internal fun BladeHeading(title: String, back: () -> Unit) {
+  Row(Modifier.fillMaxWidth().statusBarsPadding()
+    .background(bladeShade, RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp))
+    .heightIn(min = 60.dp).padding(horizontal = 6.dp),
+    verticalAlignment = Alignment.CenterVertically) {
+    AquaTool(R.string.navigate_up, back) { BladeButton('B', Modifier.size(25.dp)) }
+    Text(title, Modifier.weight(1f).semantics { heading() }.padding(vertical = 6.dp), color = Color.White,
+      maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+      style = MaterialTheme.typography.titleLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Normal,
+        shadow = Shadow(Color.Black.copy(.8f), Offset(0f, 2f), 3f)))
+  }
 }
 
 @Composable
@@ -104,6 +187,7 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
   val brush = when {
     pressed -> deep
     active -> style.active()
+    style == Style.Blades -> if (night) charcoal else metal
     style == Style.Vita -> glassy
     night -> deep
     style == Style.ThreeDS -> tile
@@ -121,6 +205,10 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
 @Composable
 internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
   val dark = AquaNight
+  if (style == Style.Blades) {
+    if (title) return background(blade)
+    return background(if (dark) charcoal else metal).bladeRidge()
+  }
   return drawWithCache {
     val vita = style == Style.Vita
     val ds = style == Style.ThreeDS
@@ -187,6 +275,15 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
     scaleX = if (down) .91f else 1f
     scaleY = scaleX
   }
+  if (style == Style.Blades) {
+    val button = if (active) area.size(40.dp, 36.dp).background(blade, RoundedCornerShape(8.dp))
+      else area.size(40.dp, 36.dp)
+    Box(button, contentAlignment = Alignment.Center) {
+      val tone = if (active) Color.White else LocalContentColor.current
+      CompositionLocalProvider(LocalContentColor provides tone, content = content)
+    }
+    return
+  }
   if (style == Style.Wii && icon != null) {
     Image(androidx.compose.ui.res.painterResource(icon), null, area.size(31.dp))
     return
@@ -213,7 +310,7 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
 @Composable
 internal fun ConsoleTitle(style: Style, modifier: Modifier, content: @Composable () -> Unit) {
   val vita = style == Style.Vita
-  val ink = MaterialTheme.colorScheme.onSurface
+  val ink = if (style == Style.Blades) Color.White else MaterialTheme.colorScheme.onSurface
   Box(modifier.fillMaxWidth().consoleBar(style, true).heightIn(min = if (vita) 42.dp else 39.dp),
     contentAlignment = Alignment.Center) {
     if (vita) Canvas(Modifier.align(Alignment.TopEnd).size(27.dp)) {

@@ -5,6 +5,7 @@
     <string name="file_drag">Hold the selection count and drag it to another app, or choose Share.</string>
     <string name="keyboard_extend">Extend selection</string>
     <string name="new_wii_drag">hold a wii channel and drag it to the edge to switch pages</string>
+    <string name="blades_media">Media</string>
     <string name="wii_previews">Channel previews</string>
     <string name="new_theme_music">switch between livearea, 3ds and wii without having to turn menu music off and back on</string>
     <string name="new_music">want the clicks without the music? you can switch them separately in appearance</string>

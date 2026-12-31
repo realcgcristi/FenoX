@@ -69,6 +69,9 @@ import com.local.filemanager.data.Style
 import com.local.filemanager.ui.theme.active
 import com.local.filemanager.ui.theme.radius
 import com.local.filemanager.ui.theme.trim
+import com.local.filemanager.ui.theme.bladeRidge
+import com.local.filemanager.ui.theme.bladeShade
+import com.local.filemanager.ui.home.BladeButton
 import com.local.filemanager.ui.theme.AquaBar
 import com.local.filemanager.ui.theme.AquaSheet
 import com.local.filemanager.ui.theme.AquaTool
@@ -205,6 +208,14 @@ internal fun FinderTransfers(
 
 @Composable
 internal fun FinderDock(content: @Composable RowScope.() -> Unit) {
+  if (LocalConsole.current == Style.Blades) {
+    CompositionLocalProvider(LocalContentColor provides Color.White) {
+      Row(Modifier.fillMaxWidth().background(bladeShade, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+        .navigationBarsPadding().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically, content = content)
+    }
+    return
+  }
   if (LocalConsole.current == Style.Wii && !AquaNight) {
     com.local.filemanager.ui.home.WiiBar(Modifier.fillMaxWidth().navigationBarsPadding().height(78.dp)) {
       Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = 1.dp)
@@ -257,6 +268,27 @@ internal fun FinderToolbar(
   view: (Boolean, Boolean) -> Unit,
 ) {
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
+  if (LocalConsole.current == Style.Blades) {
+    CompositionLocalProvider(LocalContentColor provides Color.White) {
+      Row(Modifier.fillMaxWidth().background(bladeShade, RoundedCornerShape(bottomStart = 15.dp, bottomEnd = 15.dp))
+        .horizontalScroll(rememberScrollState()).padding(horizontal = 5.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+        AquaTool(R.string.folder_previous, back) { BladeButton('B', Modifier.size(25.dp)) }
+        AquaTool(R.string.folder_next, { next?.invoke() }, enabled = next != null) {
+          Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(28.dp).graphicsLayer { rotationZ = direction * -90f })
+        }
+        AquaTool(R.string.grid_view, { view(true, false) }, selected = grid) { Icon(Icons.Filled.GridView, null) }
+        AquaTool(R.string.list_view, { view(false, false) }, selected = !grid && !covers) {
+          Icon(Icons.AutoMirrored.Filled.List, null)
+        }
+        AquaTool(R.string.quick_look, { view(false, true) }, selected = !grid && covers) {
+          Icon(Icons.Filled.ViewCarousel, null)
+        }
+        AquaTool(R.string.search, search) { Icon(Icons.Filled.Search, null) }
+      }
+    }
+    return
+  }
   if (LocalConsole.current != null) {
     AquaBar {
       Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 4.dp),
@@ -400,6 +432,14 @@ internal fun Modifier.finderSurface(grid: Boolean, striped: Boolean, selected: B
   if (console != null) {
     val frame = RoundedCornerShape(console.radius())
     val colors = MaterialTheme.colorScheme
+    if (console == Style.Blades) {
+      val panel = if (grid) padding(4.dp).clip(frame) else padding(horizontal = 8.dp).bladeRidge()
+      return when {
+        selected -> panel.background(console.active()).border(1.dp, Color.White.copy(.54f), frame)
+        grid -> panel.background(if (AquaNight) Color.Black.copy(.13f) else Color.White.copy(.12f))
+        else -> panel
+      }
+    }
     if (!grid && console == Style.Vita) {
       val sheen = Brush.verticalGradient(listOf(Color.White.copy(.13f), Color.White.copy(.023f), Color.Black.copy(.14f)))
       return padding(horizontal = 12.dp, vertical = 1.dp)

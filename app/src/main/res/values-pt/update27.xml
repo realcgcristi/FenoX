@@ -31,6 +31,7 @@
     <string name="file_drag">Toque e segure o número de itens selecionados e arraste-o para outro app ou escolha Compartilhar.</string>
     <string name="keyboard_extend">Ampliar seleção</string>
     <string name="new_wii_drag">Toque e segure um canal do Wii e arraste-o até a borda para mudar de página</string>
+    <string name="blades_media">Mídia</string>
     <string name="wii_previews">Prévia dos canais</string>
     <string name="new_theme_music">Não é mais preciso reativar a música do menu ao trocar de tema</string>
     <string name="new_music">ative ou desative a música e os sons do menu separadamente</string>

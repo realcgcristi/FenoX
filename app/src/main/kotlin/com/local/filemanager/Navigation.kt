@@ -553,6 +553,14 @@ private fun TransitionMode.screenTransition(
     val exit = slideOutHorizontally(tween(190)) { -sign * it / 3 } + fadeOut(tween(135))
     return enter togetherWith exit
   }
+  if (console == Style.Blades) {
+    val sign = if (back) -direction else direction
+    val settle = tween<androidx.compose.ui.unit.IntOffset>(if (folder) 165 else 245,
+      easing = androidx.compose.animation.core.LinearOutSlowInEasing)
+    val enter = slideInHorizontally(settle) { sign * it / if (folder) 5 else 2 } + fadeIn(tween(160))
+    val exit = slideOutHorizontally(tween(170)) { -sign * it / 5 } + fadeOut(tween(130))
+    return enter togetherWith exit
+  }
   if (console == Style.Vita) {
     val sign = if (back) -direction else direction
     val settle = spring<androidx.compose.ui.unit.IntOffset>(.91f, 495f)

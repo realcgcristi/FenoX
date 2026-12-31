@@ -31,6 +31,7 @@
     <string name="file_drag">Puudutage pikalt valitud üksuste arvu ja lohistage see teise rakendusse või valige „Jaga”.</string>
     <string name="keyboard_extend">Laienda valikut</string>
     <string name="new_wii_drag">Lehe vahetamiseks hoia sõrme Wii kanalil ja lohista see serva</string>
+    <string name="blades_media">Meedia</string>
     <string name="wii_previews">Kanalite eelvaated</string>
     <string name="new_theme_music">Pärast teema vahetamist ei pea enam menüümuusikat uuesti sisse lülitama</string>
     <string name="new_music">menüümuusikat ja helisid saab eraldi sisse ja välja lülitada</string>

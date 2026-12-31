@@ -99,6 +99,13 @@ internal class WidgetStyle(
       "tag" -> R.drawable.ds27_friends
       else -> R.drawable.ds27_activity
     }
+    Style.Blades -> com.local.filemanager.ui.home.bladeArt(when (symbol) {
+      "volume", "analysis" -> "drive"
+      "latest" -> "recent"
+      "tag" -> "tags"
+      "scan" -> "camera"
+      else -> symbol
+    }) ?: 0
     Style.Wii -> when (symbol) {
       "downloads", "storage", "volume" -> R.drawable.wii27_sd
       "scan" -> R.drawable.wii27_photo_fore
@@ -213,6 +220,7 @@ internal class WidgetStyle(
         Style.Aqua -> theme(tone(0xffececec, 0xff272728), tone(0xffffffff, 0xff414142), 0xff3f97ea.toInt())
         Style.ThreeDS -> theme(tone(0xffe3e1df, 0xff202126), tone(0xffffffff, 0xff47474e), tone(0xff009f83, 0xff39eda6))
         Style.Wii -> theme(tone(0xfff7f7f7, 0xff252930), tone(0xffdfe6ea, 0xff434b52), 0xff0099d9.toInt())
+        Style.Blades -> theme(tone(0xff9fdb94, 0xff17331e), tone(0xffdcf6c3, 0xff39753f), tone(0xff204b13, 0xffa4ed60))
         Style.Vita -> theme(0xff073c75.toInt(), 0xff1762a9.toInt(), 0xff80edf3.toInt(), white)
         Style.Xmb -> {
           val wave = waves[settings.wave.value].toArgb()

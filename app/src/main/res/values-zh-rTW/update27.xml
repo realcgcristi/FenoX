@@ -30,6 +30,7 @@
     <string name="file_drag">按住已選取的數量並拖曳到其他應用程式，或選擇「分享」。</string>
     <string name="keyboard_extend">擴大選取範圍</string>
     <string name="new_wii_drag">按住 Wii 頻道並拖曳到螢幕邊緣即可換頁</string>
+    <string name="blades_media">媒體</string>
     <string name="wii_previews">頻道預覽</string>
     <string name="new_theme_music">切換主題後，不必再重新開啟選單音樂</string>
     <string name="new_music">選單背景音樂和音效可以分別開關</string>

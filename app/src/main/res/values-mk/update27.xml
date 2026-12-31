@@ -31,6 +31,7 @@
     <string name="file_drag">Задржете на бројот на избрани ставки и повлечете го во друга апликација или изберете „Сподели“.</string>
     <string name="keyboard_extend">Прошири го изборот</string>
     <string name="new_wii_drag">Притиснете и задржете канал на Wii, па повлечете го до работ за да ја смените страницата</string>
+    <string name="blades_media">Медиуми</string>
     <string name="wii_previews">Преглед на каналите</string>
     <string name="new_theme_music">Кога ја менувате темата, веќе не мора повторно да ја вклучувате музиката во менито</string>
     <string name="new_music">Вклучувај ги музиката и звуците на менито одделно</string>

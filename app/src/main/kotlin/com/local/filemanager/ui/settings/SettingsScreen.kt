@@ -401,6 +401,7 @@ private val styles = listOf(
   Style.Vita to R.drawable.style_vita,
   Style.ThreeDS to R.drawable.style_threeds,
   Style.Wii to R.drawable.style_wii,
+  Style.Blades to R.drawable.style_blades,
 )
 
 @Composable

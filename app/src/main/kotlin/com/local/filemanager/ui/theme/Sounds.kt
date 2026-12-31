@@ -79,6 +79,14 @@ internal class Sounds(private val view: View) : SoundEffect {
         page = sample(R.raw.wii_page)
         hover = sample(R.raw.wii_hover)
       }
+      Style.Blades -> {
+        tap = sample(R.raw.blade28_select)
+        enter = sample(R.raw.blade28_open)
+        exit = sample(R.raw.blade28_back)
+        page = sample(R.raw.blade28_page)
+        hover = sample(R.raw.blade28_hover)
+        scroll = hover
+      }
       Style.Xmb -> {
         tap = sample(R.raw.xmb_move)
         enter = sample(R.raw.xmb_open)

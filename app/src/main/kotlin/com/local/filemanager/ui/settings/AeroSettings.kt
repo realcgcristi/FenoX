@@ -56,6 +56,7 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
   val color = when (style) {
     Style.Vita -> Color(0xFF1152CF)
     Style.ThreeDS -> Color(0xFF4AAC59)
+    Style.Blades -> Color(0xFF7CC958)
     Style.Wii -> Color(0xFF18ABE7)
     Style.Aqua -> Color(0xFF719DBC)
     Style.Xmb -> waves.first()
@@ -104,6 +105,21 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
             drawCircle(if (i % 2 == 0) Color(0xFFFF8B4F) else Color(0xFF339DDA), 3f, Offset(left + 5f, 31f))
           }
           tile(30f, 41f, 36f, 5f, Color.White, 3f)
+        }
+        Style.Blades -> {
+          tile(13f, 3f, 70f, 46f, Color(0xff888888))
+          tile(23f, 3f, 45f, 46f, Color(0xff51903b), 2f)
+          tile(24f, 10f, 43f, 32f, color, 3f)
+          for (x in listOf(14f, 19f, 69f, 74f, 79f)) {
+            tile(x, 3f, 4f, 46f, Color(0xffe6e5e5), 1.5f)
+            tile(x, 13f, 2.7f, 20f, if (x == 19f) color else Color(0xffacabad), 1f)
+          }
+          repeat(4) { i ->
+            tile(27f, 13f + i * 6f, 34f, 4f, Color.White.copy(if (i == 0) .68f else .14f))
+            tile(29f, 14f + i * 6f, 17f - i * 2f, 2f, ink.copy(.72f))
+          }
+          drawCircle(Color(0xff88e95f), 1.9f, Offset(62f, 45f))
+          drawCircle(Color(0xffe13c34), 1.9f, Offset(56f, 45f))
         }
         Style.Wii -> {
           tile(13f, 3f, 70f, 46f, Color(0xFFEEF1F2))

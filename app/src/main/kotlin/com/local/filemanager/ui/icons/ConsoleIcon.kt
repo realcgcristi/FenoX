@@ -71,10 +71,16 @@ internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
     Style.Vita -> vita(name)
     Style.ThreeDS -> ds(name)
     Style.Wii -> wii(name)
+    Style.Blades -> com.local.filemanager.ui.home.bladeArt(name)
     else -> null
   }
   val area = modifier.padding(3.dp)
   when {
+    image != null && style == Style.Blades -> Box(area) {
+      val painter = painterResource(image)
+      Image(painter, null, Modifier.matchParentSize().offset(.6.dp, .9.dp), colorFilter = ColorFilter.tint(Color.Black.copy(.7f)))
+      Image(painter, null, Modifier.matchParentSize(), colorFilter = com.local.filemanager.ui.home.silverInk)
+    }
     image == R.drawable.vita27_c_folder || image == R.drawable.vita27_changebg ->
       Image(painterResource(image), null, area, colorFilter = ColorFilter.tint(Color(0xffc7e9ff)))
     image != null -> Image(painterResource(image), null, area)

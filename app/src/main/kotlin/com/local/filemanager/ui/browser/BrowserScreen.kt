@@ -257,6 +257,7 @@ import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.bladeFrame
 import com.local.filemanager.ui.theme.LocalConsole
 import com.local.filemanager.data.Style
 import com.local.filemanager.ui.theme.AquaBar
@@ -1210,9 +1211,10 @@ internal fun BrowserContent(
       onToggleGrid = onToggleGrid,
     )
   }
+  val blades = LocalConsole.current == Style.Blades
   Scaffold(
-    modifier = modifier,
-    containerColor = if (xmb) Color.Transparent else if (glass || dots || metro || aero || aqua) MaterialTheme.colorScheme.surface else FmCardBg,
+    modifier = if (blades) modifier.bladeFrame(1) else modifier,
+    containerColor = if (xmb || blades) Color.Transparent else if (glass || dots || metro || aero || aqua) MaterialTheme.colorScheme.surface else FmCardBg,
     snackbarHost = { if (aqua) FinderFeedback(snackbarHostState, true) else SnackbarHost(snackbarHostState) },
     topBar = {
       BrowserBar(
@@ -3033,6 +3035,7 @@ private fun FileRow(
       Text(
         entry.name,
         style = when {
+          aqua && console == Style.Blades && !grid -> MaterialTheme.typography.bodyLarge
           aqua -> MaterialTheme.typography.bodyMedium
           focused && !compact -> MaterialTheme.typography.titleLarge
           xmb && !grid -> MaterialTheme.typography.bodyLarge

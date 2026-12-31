@@ -31,6 +31,7 @@
     <string name="file_drag">Pridržite število izbranih elementov in ga povlecite v drugo aplikacijo ali izberite Deli.</string>
     <string name="keyboard_extend">Razširi izbor</string>
     <string name="new_wii_drag">Pridržite kanal Wii in ga povlecite do roba, da zamenjate stran</string>
+    <string name="blades_media">Predstavnost</string>
     <string name="wii_previews">Predogled kanalov</string>
     <string name="new_theme_music">Po zamenjavi teme ni več treba znova vklopiti glasbe v meniju</string>
     <string name="new_music">glasbo in zvoke menija lahko vklopiš ločeno</string>

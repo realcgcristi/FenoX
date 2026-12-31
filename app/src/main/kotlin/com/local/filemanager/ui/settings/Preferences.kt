@@ -39,12 +39,19 @@ import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.ui.browser.CustomizeToolbar
 import com.local.filemanager.ui.browser.KeyboardHelp
 import com.local.filemanager.ui.browser.LocalPanel
+import com.local.filemanager.ui.home.bladeSelection
+import com.local.filemanager.ui.home.bladeArt
+import com.local.filemanager.ui.home.silverInk
 import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.theme.*
 
 @Composable
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   val style = LocalConsole.current
+  if (style == Style.Blades) {
+    BladeHeading(title, back)
+    return
+  }
   if (style == Style.Wii || style == Style.Vita) {
     val wii = style == Style.Wii
     val band = if (wii) listOf(Color(0xff171717), Color(0xff464646))
@@ -80,6 +87,28 @@ private class Preference(@param:StringRes val title: Int, val icon: String, val 
 private fun Pane(@StringRes section: Int, items: List<Preference>) {
   val colors = MaterialTheme.colorScheme
   val console = LocalConsole.current
+  if (console == Style.Blades) {
+    val dark = AquaNight
+    Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp).padding(top = 12.dp)) {
+      Text(stringResource(section), Modifier.padding(start = 9.dp, bottom = 5.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+      for (item in items) {
+        val source = remember { MutableInteractionSource() }
+        val down by source.collectIsPressedAsState()
+        val focus by source.collectIsFocusedAsState()
+        val selected = down || focus
+        Row(Modifier.fillMaxWidth().bladeRidge().then(if (selected) Modifier.bladeSelection(dark) else Modifier)
+          .clickable(source, null, role = Role.Button, onClick = item.open).heightIn(min = 50.dp)
+          .padding(horizontal = 8.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(11.dp),
+          verticalAlignment = Alignment.CenterVertically) {
+          bladeArt(item.icon)?.let { Image(painterResource(it), null, Modifier.size(26.dp), colorFilter = silverInk) }
+          Text(stringResource(item.title), Modifier.weight(1f), color = colors.onSurface, style = MaterialTheme.typography.bodyLarge)
+          if (selected) com.local.filemanager.ui.home.BladeButton('A', Modifier.size(22.dp))
+        }
+      }
+    }
+    return
+  }
   if (console == Style.Wii) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 21.dp, vertical = 7.dp),
       verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -180,6 +209,27 @@ private fun Tick(@StringRes title: Int, active: Boolean, change: (Boolean) -> Un
 private fun Picker(prefs: SettingsStore) {
   val tint by prefs.tint.collectAsStateWithLifecycle()
   val colors = MaterialTheme.colorScheme
+  if (LocalConsole.current == Style.Blades) {
+    val dark = AquaNight
+    Column(Modifier.fillMaxWidth().selectableGroup()) {
+      for (style in Style.entries) {
+        val active = style == Style.Blades
+        val source = remember { MutableInteractionSource() }
+        val down by source.collectIsPressedAsState()
+        val focus by source.collectIsFocusedAsState()
+        val light = if (active || down || focus) Modifier.bladeSelection(dark) else Modifier
+        Row(Modifier.fillMaxWidth().bladeRidge().then(light)
+          .selectable(active, source, null, role = Role.RadioButton) { prefs.style(style) }
+          .heightIn(min = 55.dp).padding(horizontal = 8.dp, vertical = 5.dp),
+          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+          Sample(style, glassColors.getOrElse(tint) { glassColors.first() }, framed = false)
+          Text(style.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+          if (active) com.local.filemanager.ui.home.BladeButton('A', Modifier.size(22.dp))
+        }
+      }
+    }
+    return
+  }
   BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
     val n = (maxWidth.value / (116f * LocalDensity.current.fontScale.coerceAtLeast(1f))).toInt().coerceIn(1, 4)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -220,12 +270,14 @@ internal fun Preferences(
   val wii = console == Style.Wii && page == 0
   val vita = console == Style.Vita
   val screen = when {
+    console == Style.Blades -> Color.Transparent
     wii -> Color(0xff222325)
     vita -> Color(0xff253119)
     console == Style.ThreeDS && !AquaNight -> Color(0xfffff6db)
     else -> colors.surfaceContainer
   }
-  Scaffold(modifier, containerColor = screen, topBar = {
+  val area = if (console == Style.Blades) modifier.bladeFrame(3) else modifier
+  Scaffold(area, containerColor = screen, contentColor = if (wii) Color.White else colors.onSurface, topBar = {
     AquaHeading(stringResource(if (page == 0) R.string.settings else page), ::up, root = page == 0)
   }) { padding ->
     key(page) {
@@ -251,9 +303,11 @@ internal fun Preferences(
               com.local.filemanager.ui.player.ResumePlayback()
               if (LocalConsole.current != null) {
                 val sounds by prefs.sounds.collectAsStateWithLifecycle()
-                val music by prefs.music.collectAsStateWithLifecycle()
                 Tick(R.string.interface_sounds, sounds, prefs::sounds)
-                Tick(R.string.menu_music, music, prefs::music)
+                if (console == Style.Wii || console == Style.ThreeDS || console == Style.Vita) {
+                  val music by prefs.music.collectAsStateWithLifecycle()
+                  Tick(R.string.menu_music, music, prefs::music)
+                }
               }
               Tick(R.string.settings_transitions, transition == TransitionMode.Fade) {
                 motion(if (it) TransitionMode.Fade else TransitionMode.Instant)
