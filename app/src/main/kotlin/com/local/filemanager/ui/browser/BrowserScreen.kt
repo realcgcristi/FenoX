@@ -256,6 +256,8 @@ import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.LocalConsole
+import com.local.filemanager.data.Style
 import com.local.filemanager.ui.theme.AquaBar
 import com.local.filemanager.ui.theme.AquaTool
 import com.local.filemanager.ui.theme.AeroAddress
@@ -919,7 +921,7 @@ internal fun BrowserContent(
   val xmb = LocalXmb.current
   val aqua = LocalAqua.current
   var covers by rememberSaveable(state.path) { mutableStateOf(false) }
-  val details = if ((aero || aqua) && !grid) remember(available, scale) { AeroColumns(available, scale) } else null
+  val details = if ((aero || aqua && LocalConsole.current == null) && !grid) remember(available, scale) { AeroColumns(available, scale) } else null
   val downloads = state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path
   val hint = !state.isRoot && !searchActive && !clipboard.isActive && when {
     aero || xmb || aqua -> downloads && state.added && state.sources.isNotEmpty()
@@ -1861,7 +1863,8 @@ private fun BrowserBar(
 ) {
   if (LocalAqua.current) {
     Column(Modifier.fillMaxWidth().statusBarsPadding()) {
-      AquaTitle(folder)
+      val console = LocalConsole.current
+      if (console == null || console == Style.Vita) AquaTitle(folder)
       if (!selecting && !searching) path()
       AquaBar {
         if (searching || selecting) {
@@ -2797,7 +2800,8 @@ private fun FileRow(
       if (grid) formatDate(date) else null,
     ).joinToString(" · ").ifEmpty { null }
   } else bytes.takeUnless { separate }
-  val detail = if ((columns?.date == 0.dp || (xmb && !grid && !added)) && included == null && parent == null) {
+  val console = LocalConsole.current
+  val detail = if ((columns?.date == 0.dp || (console != null && !grid && !wide) || (xmb && !grid && !added)) && included == null && parent == null) {
     listOfNotNull(summary, formatDate(date)).joinToString(" · ")
   } else summary
 
@@ -2888,6 +2892,16 @@ private fun FileRow(
   }
 
   if (grid) {
+    if (console == Style.Wii) {
+      Column(target.padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        com.local.filemanager.ui.home.WiiScreen(Modifier.fillMaxWidth().aspectRatio(1.6f), lit = blue) {
+          Box(Modifier.fillMaxSize().padding(4.dp), contentAlignment = Alignment.Center) { visual() }
+          if (selectionMode) check(Modifier.align(Alignment.TopEnd).size(24.dp))
+        }
+        caption(Modifier.fillMaxWidth().padding(vertical = 5.dp))
+      }
+      return
+    }
     Column(target.padding(if (glass) 7.dp else 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
       Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
         visual()
@@ -2914,6 +2928,16 @@ private fun FileRow(
           visual()
           caption(Modifier.weight(1f))
           if (selectionMode) check()
+        }
+        return@Column
+      }
+      if (console != null) {
+        Row(target.heightIn(min = if (compact) 48.dp else 62.dp).padding(horizontal = 12.dp, vertical = 4.dp),
+          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+          if (selectionMode) check()
+          visual()
+          caption(Modifier.weight(1f))
+          if (wide) FileColumns(bytes, date, Modifier)
         }
         return@Column
       }

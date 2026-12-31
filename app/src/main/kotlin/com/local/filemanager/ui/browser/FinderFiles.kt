@@ -65,6 +65,7 @@ import com.local.filemanager.transfer.Progress
 import com.local.filemanager.transfer.Transfer
 import com.local.filemanager.ui.icons.CloseGlyph
 import com.local.filemanager.ui.theme.LocalConsole
+import com.local.filemanager.data.Style
 import com.local.filemanager.ui.theme.active
 import com.local.filemanager.ui.theme.radius
 import com.local.filemanager.ui.theme.trim
@@ -204,6 +205,14 @@ internal fun FinderTransfers(
 
 @Composable
 internal fun FinderDock(content: @Composable RowScope.() -> Unit) {
+  if (LocalConsole.current == Style.Wii && !AquaNight) {
+    com.local.filemanager.ui.home.WiiBar(Modifier.fillMaxWidth().navigationBarsPadding().height(78.dp)) {
+      Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = 1.dp)
+        .horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically, content = content)
+    }
+    return
+  }
   AquaBar(Modifier.navigationBarsPadding()) {
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
       horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically, content = content)
@@ -390,9 +399,29 @@ internal fun Modifier.finderSurface(grid: Boolean, striped: Boolean, selected: B
   val console = LocalConsole.current
   if (console != null) {
     val frame = RoundedCornerShape(console.radius())
+    val colors = MaterialTheme.colorScheme
+    if (!grid && console == Style.Vita) {
+      val sheen = Brush.verticalGradient(listOf(Color.White.copy(.13f), Color.White.copy(.023f), Color.Black.copy(.14f)))
+      return padding(horizontal = 12.dp, vertical = 1.dp)
+        .background(if (selected) console.active() else sheen)
+    }
+    if (!grid && console == Style.ThreeDS) {
+      val sheet = padding(horizontal = 9.dp, vertical = 3.dp).clip(frame)
+      return if (selected) sheet.background(console.active()).border(2.dp, console.trim(), frame)
+        else sheet.background(colors.surface).border(.9.dp, colors.outlineVariant, frame)
+    }
+    if (console == Style.Wii) {
+      val sheet = padding(horizontal = 9.dp, vertical = 3.dp).clip(frame)
+      return when {
+        selected -> sheet.background(console.active())
+        grid -> sheet
+        else -> sheet.background(shine(colors.surface, colors.surfaceContainerLow)).border(1.dp, colors.outlineVariant, frame)
+      }
+    }
     val row = if (grid) padding(4.dp).clip(frame) else this
     return when {
       selected -> row.background(console.active()).then(if (grid) Modifier.border(2.dp, console.trim(), frame) else Modifier)
+      grid && console == Style.Vita -> row
       grid -> row.background(MaterialTheme.colorScheme.surfaceContainerLow)
         .border(1.dp, MaterialTheme.colorScheme.outlineVariant, frame)
       striped -> row.background(finderStripe(1))

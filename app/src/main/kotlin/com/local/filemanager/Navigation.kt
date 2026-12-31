@@ -215,6 +215,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val aero = LocalAero.current
   val aqua = LocalAqua.current
   val console = LocalConsole.current
+  com.local.filemanager.ui.theme.Immersive(console != null && currentKey == Home)
   val xmb = com.local.filemanager.ui.theme.LocalXmb.current
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
   val recovering = copyRecovery()

@@ -31,7 +31,7 @@ import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -43,8 +43,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileRepository
@@ -65,7 +63,6 @@ import com.local.filemanager.ui.home.HomeCategory.Tags
 import com.local.filemanager.ui.home.HomeCategory.Trash
 import com.local.filemanager.ui.home.HomeCategory.Video
 import com.local.filemanager.ui.icons.Thumbnail
-import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.LocalFold
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Notice
@@ -77,8 +74,8 @@ import java.io.IOException
 import kotlin.math.abs
 
 private val sea = Brush.verticalGradient(
-  0f to Color(0xFF020C57), .24f to Color(0xFF0D3FCC), .58f to Color(0xFF1178EE),
-  .86f to Color(0xFF14ACF5), 1f to Color(0xFF0051CA),
+  0f to Color(0xff081257), .17f to Color(0xff092892), .43f to Color(0xff103ddd),
+  .62f to Color(0xff2e78ff), .81f to Color(0xff84d7ff), .96f to Color(0xff44b5fa), 1f to Color(0xff1570ec),
 )
 private val azure = Brush.verticalGradient(
   0f to Color(0xFF68E3FF), .48f to Color(0xFF0095E8), .52f to Color(0xFF006FCB), 1f to Color(0xFF05BBFF),
@@ -97,101 +94,115 @@ private fun Tide(motion: Boolean) {
   ) else null
   Box(Modifier.fillMaxSize().clipToBounds().background(sea)) {
     Spacer(Modifier.fillMaxSize().graphicsLayer {
-      scaleX = 1.25f
-      translationX = size.width * .12f * (shift?.value ?: 0f)
+      scaleX = 1.24f
+      translationX = size.width * .1f * (shift?.value ?: 0f)
+      rotationZ = 1.8f * (shift?.value ?: 0f)
     }.drawWithCache {
       val w = size.width
       val h = size.height
-      val mist = Brush.radialGradient(listOf(Color(0x8EC5FFFF), Color(0x8037CFFF), Color.Transparent),
-        Offset(w * .47f, h * .76f), h * .52f)
-      val wave = Path().apply {
-        moveTo(-.1f * w, h * .75f)
-        cubicTo(w * .14f, h * .55f, w * .32f, h * .86f, w * .62f, h * .73f)
-        cubicTo(w * .83f, h * .64f, w * .91f, h * .64f, 1.1f * w, h * .7f)
-      }
-      val froth = Brush.horizontalGradient(listOf(Color(0xFF75DFFF), Color.White, Color(0xFFB2F7FF)))
+      val glow = Brush.radialGradient(listOf(Color(0xbdefffff), Color(0x7432d8ff), Color.Transparent),
+        Offset(w * .47f, h * .79f), w * .69f)
+      val wave = Brush.linearGradient(
+        .0f to Color.Transparent, .41f to Color(0x33abe9ff), .55f to Color(0xbbeeffff),
+        .69f to Color(0x55ccfbff), 1f to Color.Transparent, start = Offset(0f, h * .68f),
+        end = Offset(h * .03f, h * .98f))
       onDrawBehind {
-        drawRect(mist)
-        for (i in 12 downTo 1) drawPath(wave, froth, alpha = .08f, style = Stroke(h * .02f * i))
+        drawRect(glow, alpha = .22f)
+        drawRect(wave)
       }
     })
   }
 }
 
-private class Badge(val art: ImageVector, light: Long, dark: Long) {
-  val tint = Color(light)
-  val shade = Color(dark)
+private fun HomeLink.icon() = when (category) {
+  InternalStorage -> R.drawable.vita27_cm
+  Downloads -> R.drawable.vita27_mail
+  Images -> R.drawable.vita27_photo
+  Audio -> R.drawable.vita27_music
+  Video -> R.drawable.vita27_video
+  Documents -> R.drawable.vita27_messages
+  Apps -> R.drawable.vita27_store
+  StorageAnalysis -> R.drawable.vita27_trophies
+  NewFiles -> R.drawable.vita27_calendar
+  Opened -> R.drawable.vita27_remote
+  Trash -> R.drawable.vita27_parental
+  Tags -> R.drawable.vita27_friend
+  Providers -> R.drawable.vita27_browser
+  Remote -> R.drawable.vita27_ps4link
+  null -> when (key) {
+    "settings" -> R.drawable.vita27_setting
+    "search" -> R.drawable.vita27_browser
+    else -> if (key.startsWith('/')) R.drawable.vita27_c_folder else R.drawable.vita27_cm
+  }
 }
 
-private fun HomeLink.badge() = when (category) {
-  InternalStorage -> Badge(Icons.Rounded.Storage, 0xFFC9E4FF, 0xFF1E385F)
-  Downloads -> Badge(Icons.Rounded.Download, 0xFFAAEF29, 0xFF168438)
-  Images -> Badge(Icons.Rounded.Image, 0xFFFFDE4C, 0xFFE05B00)
-  Audio -> Badge(Icons.Rounded.Headphones, 0xFFFF5484, 0xFFB2002A)
-  Video -> Badge(Icons.Rounded.VideoLibrary, 0xFFDB80FF, 0xFF520BA3)
-  Documents -> Badge(Icons.Rounded.Description, 0xFF56DBFC, 0xFF0054A0)
-  Apps -> Badge(Icons.Rounded.Apps, 0xFF9085FF, 0xFF122589)
-  StorageAnalysis -> Badge(Icons.Rounded.PieChart, 0xFF1AE9DF, 0xFF007369)
-  NewFiles -> Badge(Icons.Rounded.NewReleases, 0xFFFFBA34, 0xFFE62713)
-  Opened -> Badge(Icons.Rounded.History, 0xFFFFCE6B, 0xFFA53702)
-  Trash -> Badge(Icons.Rounded.Delete, 0xFFAAC6D7, 0xFF314355)
-  Tags -> Badge(Icons.Rounded.Sell, 0xFFFF7BD3, 0xFFA40062)
-  Providers -> Badge(Icons.Rounded.Cloud, 0xFF17ECE4, 0xFF0453A1)
-  Remote -> Badge(Icons.Rounded.Lan, 0xFF75CDFA, 0xFF2643C2)
-  null -> if (key.startsWith('/')) Badge(Icons.Rounded.Folder, 0xFFFFE25D, 0xFFC87700)
-    else Badge(Icons.Rounded.FolderSpecial, 0xFFD9A2FE, 0xFF813ABF)
-}
+private fun HomeLink.tone() = Color(when (category) {
+  Images -> 0xffc68b51
+  Video -> 0xff791215
+  Audio -> 0xff800c9b
+  Downloads -> 0xff083767
+  Apps, Remote, Providers -> 0xff108bca
+  StorageAnalysis -> 0xff624932
+  else -> 0xff272c38
+})
 
 @Composable
 private fun Orb(link: HomeLink, diameter: Dp) {
-  val badge = remember(link.category, link.key) { link.badge() }
-  Box(Modifier.size(diameter).drawWithCache {
-    val r = (size.minDimension / 2).coerceAtLeast(1f)
-    val core = Brush.radialGradient(
-      0f to lerp(badge.tint, Color.White, .38f), .38f to badge.tint, .76f to badge.shade,
-      1f to lerp(badge.shade, Color.Black, .32f), center = Offset(r, r * 2f), radius = r * 2f,
-    )
-    val rim = Brush.radialGradient(.75f to Color.Transparent, .95f to Color(0x48E9FFFF),
-      1f to Color(0x83FFFFFF), radius = r)
-    val gleam = Brush.verticalGradient(listOf(Color(0xE0FFFFFF), Color(0x56FFFFFF), Color(0x06FFFFFF)), 0f, r)
-    val dim = Brush.radialGradient(listOf(Color(0x78000B52), Color.Transparent), Offset(r, r * 1.3f), r * 1.11f)
-    onDrawWithContent {
-      drawCircle(dim, r * 1.1f, Offset(r, r * 1.3f))
-      drawCircle(core, r)
-      drawContent()
-      drawCircle(rim, r)
-      drawOval(gleam, Offset(.23f * r, .03f * r), Size(1.54f * r, .92f * r))
-      drawArc(Color.White.copy(.65f), 49f, 82f, false, Offset(.13f * r, .11f * r),
-        Size(1.74f * r, 1.8f * r), style = Stroke(r * .025f, cap = StrokeCap.Round))
+  val folder = link.category == null && link.key.startsWith('/')
+  val base = Modifier.size(diameter).shadow(3.dp, CircleShape)
+  val frame = if (folder) base.background(Brush.verticalGradient(listOf(Color.White, Color(0x99CBEBFF))), CircleShape)
+    .padding(diameter * .13f) else base
+  Image(painterResource(link.icon()), null, frame)
+}
+
+@Composable
+private fun Status(stats: HomeStats, current: HomeLink?, refreshing: Boolean, menu: () -> Unit) {
+  val context = LocalContext.current
+  val time by produceState(System.currentTimeMillis()) {
+    while (true) {
+      value = System.currentTimeMillis()
+      kotlinx.coroutines.delay(60_000L - value % 60_000L)
     }
-  }, contentAlignment = Alignment.Center) {
-    val symbol = Modifier.size(diameter * .67f)
-    when (link.category) {
-      Images -> {
-        Box(Modifier.size(diameter * .56f, diameter * .46f).rotate(-13f).background(Color.White))
-        Icon(badge.art, null, Modifier.rotate(9f).size(diameter * .58f).background(Color.White), tint = Color(0xFF0875D9))
-      }
-      Documents -> {
-        val page = Modifier.size(diameter * .61f)
-        Icon(badge.art, null, page.offset(x = diameter * -.09f).rotate(-18f), tint = Color(0xFFB0E8FF))
-        Icon(badge.art, null, page.offset(x = diameter * .08f).rotate(8f), tint = Color.White)
-      }
-      Apps -> {
-        val colors = listOf(0xFFF74740, 0xFFFFCB35, 0xFFA8EE43, 0xFF47E4FF)
-        for ((i, color) in colors.withIndex()) {
-          val x = if (i % 2 == 0) -.153f else .153f
-          val y = if (i < 2) -.153f else .153f
-          Spacer(Modifier.offset(diameter * x, diameter * y).size(diameter * .27f)
-            .background(Brush.verticalGradient(listOf(lerp(Color(color), Color.White, .5f), Color(color))), RoundedCornerShape(26))
-            .border(.75.dp, Color.White.copy(.66f), RoundedCornerShape(26)))
+  }
+  val battery = remember(time) {
+    context.getSystemService(android.os.BatteryManager::class.java)
+      ?.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)
+  }
+  val online = remember(time) {
+    val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
+    cm?.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+  }
+  val label = stringResource(R.string.more_options)
+  val clock = remember(context, time) { android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(time)) }
+  Box(Modifier.fillMaxWidth().height(24.dp)) {
+    Row(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xff343434), Color(0xff060606), Color(0xff171717))))
+      .padding(start = 7.dp, end = 43.dp), verticalAlignment = Alignment.CenterVertically) {
+      if (online) Image(painterResource(R.drawable.vita27_c_info_wifi), null, Modifier.size(16.dp),
+        colorFilter = ColorFilter.tint(Color.White))
+      if (refreshing) Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh), Modifier.size(16.dp), tint = Color.White)
+      Spacer(Modifier.weight(1f))
+      Text(clock, maxLines = 1, color = Color.White, fontSize = 14.sp, lineHeight = 16.sp)
+      if (battery != null && battery in 0..100) {
+        Box(Modifier.padding(start = 6.dp).width(23.dp).height(11.dp).border(.7.dp, Color.White, RoundedCornerShape(2.dp))
+          .padding(1.dp).semantics { stateDescription = "$battery%" }) {
+          val low = battery < 15
+          Spacer(Modifier.fillMaxHeight().fillMaxWidth(battery / 100f)
+            .background(Brush.verticalGradient(listOf(Color.White, if (low) Color.Red else Color(0xffa4ef19),
+              if (low) Color(0xff871a10) else Color(0xff4b8a09)))))
         }
       }
-      else -> {
-        Icon(badge.art, null, symbol.offset(y = diameter * .035f), tint = Color.Black.copy(.35f))
-        Icon(badge.art, null, symbol, tint = Color.White)
-        if (link.category == Audio) Icon(Icons.Rounded.MusicNote, null,
-          Modifier.size(diameter * .34f).offset(y = diameter * .09f), tint = Color(0xFFFFD963))
-      }
+    }
+    Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+      Icon(Icons.Rounded.Home, null, Modifier.size(16.dp), tint = Color.White)
+      if (current != null) Image(painterResource(current.icon()), null, Modifier.size(16.dp))
+    }
+    Box(Modifier.align(Alignment.TopEnd).requiredWidth(38.dp).wrapContentHeight(unbounded = true, align = Alignment.Top)
+      .height(38.dp).shadow(3.dp, RoundedCornerShape(bottomStart = 38.dp))
+      .background(Brush.radialGradient(listOf(Color(0xff087de0), Color(0xff194ac2), Color(0xff16c4fa)), Offset.Zero, Float.POSITIVE_INFINITY))
+      .clickable(role = Role.Button, onClick = menu).semantics { contentDescription = label },
+      contentAlignment = Alignment.TopEnd) {
+      Text(stats.newFiles.count.coerceIn(0, 99).toString(), Modifier.padding(end = 7.dp, top = 2.dp),
+        color = Color.White, fontSize = 15.sp, maxLines = 1)
     }
   }
 }
@@ -209,9 +220,9 @@ private fun Bubble(link: HomeLink, width: Dp, diameter: Dp, labels: Int, motion:
       .then(if (focused) Modifier.border(2.dp, Color.White, CircleShape) else Modifier)) {
       Orb(link, diameter)
     }
-    Text(link.title, Modifier.padding(top = 5.dp).padding(horizontal = 1.dp),
-      style = MaterialTheme.typography.labelLarge.copy(shadow = relief, fontSize = 14.sp, lineHeight = 17.sp),
-      color = Color.White, textAlign = TextAlign.Center, minLines = labels, maxLines = labels, overflow = TextOverflow.Ellipsis)
+    Text(link.title, Modifier.padding(top = 1.dp, start = 1.dp, end = 1.dp),
+      style = MaterialTheme.typography.labelLarge.copy(shadow = relief, fontSize = 14.sp, lineHeight = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal),
+      color = Color.White, textAlign = TextAlign.Center, minLines = 1, maxLines = labels, overflow = TextOverflow.Ellipsis)
   }
 }
 
@@ -222,7 +233,7 @@ private fun Capacity(stats: HomeStats, access: Boolean, click: () -> Unit, modif
   Row(modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = title, onClick = click)
     .padding(horizontal = 11.dp), horizontalArrangement = Arrangement.spacedBy(9.dp),
     verticalAlignment = Alignment.CenterVertically) {
-    Icon(Icons.Rounded.Storage, null, Modifier.size(24.dp), tint = Color.White)
+    Image(painterResource(R.drawable.vita27_cm), null, Modifier.size(31.dp))
     Column {
       if (access && disk.totalBytes > 0) {
         Text(stringResource(R.string.analysis_free_space, formatSize(disk.freeBytes)),
@@ -261,62 +272,48 @@ internal fun Vita(
   val drive = HomeLink(InternalStorage, stringResource(R.string.cat_internal_storage), Icons.Rounded.Storage, "") {
     if (access) open(InternalStorage) else grant()
   }
+  val system = HomeLink(null, stringResource(R.string.settings), Icons.Rounded.Settings, "", "settings", settings)
+  val find = HomeLink(null, stringResource(R.string.storage_search), Icons.Rounded.Search, "", "search", search)
   val entries = buildList {
     add(drive)
     if (access) {
       addAll(links.pinned)
       val first = listOf(Downloads, Images, Audio, Video, Documents, Apps).map { it.name }
-      if (first.none { it in links.layout.order }) addAll(links.categories.sortedBy { first.indexOf(it.key) })
-      else addAll(links.categories)
+      addAll(if (first.none { it in links.layout.order }) links.categories.sortedBy { first.indexOf(it.key) } else links.categories)
+      add(system)
+      add(find)
       links.analysis?.let { add(it) }
       addAll(links.actions)
       addAll(links.folders)
       addAll(links.sections.getValue(R.string.bookmarks))
     } else {
+      add(system)
       addAll(links.pinned.filter { it.allowed() })
       addAll(links.categories.filter { it.allowed() })
       addAll(links.actions.filter { it.allowed() })
     }
     addAll(links.network)
-  }
+  }.distinctBy { it.key }
   var selected by rememberSaveable { mutableStateOf<String?>(null) }
+  var menu by rememberSaveable { mutableStateOf(false) }
   com.local.filemanager.ui.theme.gate(selected)
   val active = entries.firstOrNull { it.key == selected }
   BoxWithConstraints(modifier.fillMaxSize()) {
-    val horizontal = maxWidth >= 540.dp && maxWidth > maxHeight
+    val wide = maxWidth > maxHeight && maxWidth >= 450.dp
     Tide(motion)
-    Column(Modifier.fillMaxSize().safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
-      Row(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xBC020B26), Color(0x70010926)))),
-        verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.app_name), Modifier.weight(1f).padding(start = 16.dp).semantics { heading() },
-          color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (horizontal) Capacity(stats, access, drive.open, Modifier.width(202.dp))
-        CompositionLocalProvider(LocalContentColor provides Color.White) {
-          if (access) {
-            Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh),
-              Modifier.size(48.dp).clickable(enabled = !refreshing, role = Role.Button, onClick = refresh)
-                .padding(12.dp).alpha(if (refreshing) .5f else 1f))
-            Customize(links)
-            Icon(Icons.Rounded.Search, stringResource(R.string.storage_search),
-              Modifier.size(48.dp).clickable(role = Role.Button, onClick = search).padding(11.dp))
-          }
-          Icon(Icons.Rounded.Settings, stringResource(R.string.settings),
-            Modifier.size(48.dp).background(azure, RoundedCornerShape(bottomStart = 32.dp))
-              .clickable(role = Role.Button, onClick = settings).padding(start = 15.dp, top = 8.dp, end = 9.dp, bottom = 16.dp))
-        }
-      }
+    Column(Modifier.fillMaxSize().safeDrawingPadding().then(if (active != null) Modifier.clearAndSetSemantics { } else Modifier),
+      horizontalAlignment = Alignment.CenterHorizontally) {
+      Spacer(Modifier.height(24.dp))
       BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
         val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
         val hinge = LocalFold.current?.takeIf { it.vertical }
-        val inset = if (horizontal) 0.dp else 48.dp
-        val room = (maxHeight - inset).coerceAtLeast(1.dp)
-        val span = (maxWidth - (if (horizontal) 106.dp else 26.dp) - (hinge?.gap ?: 0.dp)).coerceIn(48.dp, 840.dp)
-        val wide = span >= 428.dp && maxWidth > maxHeight
-        val slots = (span.value / (77 * scale.coerceAtMost(1.7f))).toInt().coerceIn(1, if (wide || hinge != null) 4 else 3)
+        val span = (maxWidth - (if (wide) 72.dp else 24.dp) - (hinge?.gap ?: 0.dp)).coerceAtLeast(60.dp)
+        val slots = (span.value / (80 * scale.coerceAtMost(1.7f))).toInt().coerceIn(1, if (wide || hinge != null) 4 else 3)
         val columns = if (hinge == null) slots else (slots / 2).coerceAtLeast(1) * 2
-        val slot = (span / columns).coerceAtMost(184.dp)
-        val labels = if (wide && slot >= 116.dp) 1 else 2
-        val lines = minOf(if (wide) 3 else 4, (room.value / (55 + labels * 17 * scale)).toInt().coerceAtLeast(1))
+        val slot = (span / columns).coerceAtMost(if (wide) maxHeight * .51f else 155.dp)
+        val labels = if (slot.value >= 122 * scale) 1 else 2
+        val spacing = if (wide) 15 else 17
+        val lines = minOf(if (wide) 3 else 5, (maxHeight.value / (65 + labels * spacing * scale)).toInt().coerceAtLeast(1))
         val layout = List(lines) { i ->
           if (columns == 1 || hinge != null) columns
           else if ((i % 2 == 0) == wide) columns - 1 else columns
@@ -325,32 +322,32 @@ internal fun Vita(
         val pages = (entries.size + count - 1) / count
         val pager = rememberPagerState { pages }
         com.local.filemanager.ui.theme.ticks { pager.settledPage }
-        val diameter = minOf(slot * .8f, room / lines - (17 * labels * scale + 10).dp).coerceIn(46.dp, 118.dp)
-        val settle = if (motion) tween<Float>(240, easing = LinearOutSlowInEasing) else snap<Float>()
+        val diameter = minOf(slot * .80f, maxHeight / lines - (spacing * labels * scale + if (wide) 14 else 9).dp).coerceIn(44.dp, 132.dp)
+        val settle = if (motion) tween<Float>(285, easing = LinearOutSlowInEasing) else snap<Float>()
         fun go(to: Int) {
           if (to !in 0 until pages) return
           scope.launch { if (motion) pager.animateScrollToPage(to, animationSpec = settle) else pager.scrollToPage(to) }
         }
-        VerticalPager(pager, Modifier.fillMaxSize().padding(bottom = inset),
+        VerticalPager(pager, Modifier.fillMaxSize(),
           flingBehavior = PagerDefaults.flingBehavior(pager, snapAnimationSpec = settle)) { page ->
           Column(Modifier.fillMaxSize().graphicsLayer {
             val offset = if (motion) abs(pager.currentPage - page + pager.currentPageOffsetFraction).coerceAtMost(1f) else 0f
-            alpha = 1f - .62f * offset
-            scaleX = 1f - .12f * offset
-            scaleY = scaleX
+            alpha = 1f - .43f * offset
           }, horizontalAlignment = Alignment.CenterHorizontally) {
             var index = page * count
             for (capacity in layout) {
               val row = entries.subList(minOf(index, entries.size), minOf(index + capacity, entries.size))
               index += capacity
-              Row(Modifier.weight(1f).fillMaxWidth().padding(top = 4.dp),
+              Row(Modifier.weight(1f).fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                 val cells = if (hinge == null) row.size else columns
                 for (i in 0 until cells) {
                   if (hinge != null && i == columns / 2) Spacer(Modifier.width(hinge.gap))
                   val link = row.getOrNull(i)
                   if (link == null) Spacer(Modifier.width(slot))
-                  else Bubble(link, slot, diameter, labels, motion) { selected = link.key }
+                  else Bubble(link, slot, diameter, labels, motion) {
+                    if (link === system || link === find) link.open() else selected = link.key
+                  }
                 }
               }
             }
@@ -360,38 +357,58 @@ internal fun Vita(
           val current = pager.currentPage.coerceIn(0, pages - 1)
           val amount = minOf(8, pages)
           val first = (current - amount / 2).coerceIn(0, pages - amount)
-          Column(Modifier.align(Alignment.CenterStart).padding(start = 5.dp, bottom = inset),
-            verticalArrangement = Arrangement.spacedBy(7.dp)) {
+          val position = stringResource(R.string.viewer_page, current + 1, pages)
+          Column(Modifier.align(Alignment.CenterStart).width(28.dp).heightIn(min = 60.dp)
+            .clickable(role = Role.Button) { go((current + 1) % pages) }.semantics { contentDescription = position },
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
             repeat(amount) {
-              Spacer(Modifier.size(5.dp).background(Color.White.copy(if (it + first == current) 1f else .38f), CircleShape))
+              val selectedPage = it + first == current
+              Spacer(Modifier.size(if (selectedPage) 6.dp else 4.dp)
+                .background(Color.White.copy(if (selectedPage) 1f else .51f), CircleShape))
             }
           }
-          val controls = @Composable {
-            Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.player_previous), Modifier.size(48.dp)
-              .clickable(enabled = current > 0, role = Role.Button) { go(current - 1) }.padding(10.dp),
-              tint = Color.White.copy(if (current > 0) 1f else .42f))
-            val position = stringResource(R.string.viewer_page, current + 1, pages)
-            Text("${current + 1} / $pages", Modifier.clearAndSetSemantics { contentDescription = position },
-              style = MaterialTheme.typography.labelMedium, color = Color.White, maxLines = 1)
-            Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.player_next), Modifier.size(48.dp)
-              .clickable(enabled = current < pages - 1, role = Role.Button) { go(current + 1) }.padding(10.dp),
-              tint = Color.White.copy(if (current < pages - 1) 1f else .42f))
-          }
-          if (horizontal) Column(Modifier.align(Alignment.CenterEnd).width(49.dp)
-            .background(Color(0x90003170), RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp)),
-            horizontalAlignment = Alignment.CenterHorizontally) { controls() }
-          else Row(Modifier.align(Alignment.BottomEnd).widthIn(max = maxWidth * .52f)
-            .background(Color(0x90003170), RoundedCornerShape(topStart = 24.dp)),
-            verticalAlignment = Alignment.CenterVertically) { controls() }
         }
-        if (!horizontal) Capacity(stats, access, drive.open, Modifier.align(Alignment.BottomStart)
-          .fillMaxWidth(if (pages == 1) 1f else .48f).background(Color(0x90003170), RoundedCornerShape(topEnd = 24.dp)))
       }
-      Column(Modifier.heightIn(max = if (horizontal) 72.dp else 116.dp).verticalScroll(rememberScrollState())) { drives() }
+      Column(Modifier.heightIn(max = if (wide) 64.dp else 96.dp).verticalScroll(rememberScrollState())) { drives() }
+    }
+    if (active == null) Box(Modifier.fillMaxWidth().safeDrawingPadding()) {
+      Status(stats, active, refreshing) { menu = !menu }
+    }
+    if (menu) {
+      com.local.filemanager.ui.theme.BackHandler { menu = false }
+      Box(Modifier.fillMaxSize().background(Color.Black.copy(.35f)).clickable { menu = false })
+      Column(Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = 34.dp, end = 5.dp)
+        .widthIn(max = 322.dp).clip(RoundedCornerShape(12.dp))
+        .background(Brush.verticalGradient(listOf(Color(0xff3f516c), Color(0xff142032))))
+        .border(1.dp, Color(0xa6ecf5ff), RoundedCornerShape(12.dp))
+        .verticalScroll(rememberScrollState()).padding(10.dp)) {
+        Capacity(stats, access, { menu = false; drive.open() }, Modifier.fillMaxWidth())
+        if (access) {
+          links.actions.forEach { link ->
+            Row(Modifier.fillMaxWidth().clickable { menu = false; link.open() }.padding(7.dp),
+              verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+              Orb(link, 35.dp)
+              Text(link.title, Modifier.weight(1f), color = Color.White)
+            }
+          }
+          Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceEvenly) {
+            Customize(links) { edit ->
+              Image(painterResource(R.drawable.vita27_changebg), stringResource(R.string.home_customize),
+                Modifier.size(48.dp).clickable(onClick = edit).padding(10.dp), colorFilter = ColorFilter.tint(Color.White))
+            }
+            Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh), Modifier.size(48.dp)
+              .clickable(enabled = !refreshing) { menu = false; refresh() }.padding(11.dp), tint = Color.White)
+            Image(painterResource(find.icon()), find.title, Modifier.size(48.dp).clickable { menu = false; search() }.padding(6.dp))
+            Image(painterResource(system.icon()), system.title, Modifier.size(48.dp).clickable { menu = false; settings() }.padding(6.dp))
+          }
+        }
+      }
     }
     Notice(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+    if (active != null) Gate(active, entries, links, access, stats, search, remove, launch, motion) { selected = null }
   }
-  if (active != null) Gate(active, entries, links, access, stats, search, remove, launch, motion) { selected = null }
+
 }
 
 @Composable
@@ -451,9 +468,8 @@ private fun Gate(
   search: () -> Unit, remove: (String) -> Unit, launch: ((FileEntry, List<FileEntry>) -> Unit)?,
   motion: Boolean, dismiss: () -> Unit,
 ) {
-  val badge = remember(link.key) { link.badge() }
   val canOpen = access || link.allowed()
-  val action = stringResource(if (canOpen) R.string.quick_open else R.string.permission_grant)
+  val action = stringResource(if (canOpen) R.string.batch_start else R.string.permission_grant)
   val pin = link in links.pinned
   val bookmark = link.category == null && link.key.startsWith('/')
   val context = LocalContext.current
@@ -489,17 +505,23 @@ private fun Gate(
     callback()
   }
   val panel = @Composable {
-    Column(Modifier.widthIn(max = 314.dp).fillMaxWidth()
+    Column(Modifier.widthIn(max = 222.dp).fillMaxWidth()
       .clickable(role = Role.Button, onClickLabel = action) { run(link.open) }
-      .background(Brush.verticalGradient(listOf(Color.White, Color(0xFF778397), Color.White)), RoundedCornerShape(12.dp))
-      .padding(4.dp).clip(RoundedCornerShape(9.dp))
-      .background(Brush.radialGradient(listOf(badge.tint, badge.shade, Color(0xFF001024))))
-      .padding(9.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-      Orb(link, 94.dp)
-      Spacer(Modifier.height(9.dp))
-      Text(action, Modifier.widthIn(min = 142.dp).background(azure, CircleShape)
-        .border(1.dp, Color(0xAAAEFCFF), CircleShape).padding(horizontal = 16.dp, vertical = 7.dp),
-        style = MaterialTheme.typography.titleMedium.copy(shadow = relief), color = Color.White, textAlign = TextAlign.Center)
+      .background(Brush.verticalGradient(listOf(Color.White, Color(0xffa4adb6), Color(0xff373b41), Color(0xffe6edf8))),
+        RoundedCornerShape(13.dp)).padding(4.dp).clip(RoundedCornerShape(9.dp)).background(Color(0xff080b10))
+      .padding(3.dp).clip(RoundedCornerShape(7.dp)).background(Brush.horizontalGradient(listOf(Color(0xff0f141b), link.tone()))),
+      horizontalAlignment = Alignment.CenterHorizontally) {
+      Box(Modifier.fillMaxWidth().aspectRatio(1.72f).clipToBounds(), contentAlignment = Alignment.Center) {
+        Box(Modifier.matchParentSize().background(Brush.radialGradient(listOf(link.tone(), Color.Black))))
+        Image(painterResource(link.icon()), null, Modifier.fillMaxHeight(.60f).aspectRatio(1f)
+          .graphicsLayer { translationY = -size.height * .15f }.shadow(4.dp, CircleShape))
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Color.Transparent, .63f to Color.Transparent,
+          .88f to Color(0x94000000), 1f to Color(0xff161926))))
+        Text(action, Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp)
+          .widthIn(min = 88.dp).background(azure, CircleShape)
+          .border(.8.dp, Color(0xc8cffaff), CircleShape).padding(horizontal = 16.dp, vertical = 2.dp),
+          style = MaterialTheme.typography.titleMedium.copy(shadow = relief), color = Color.White, textAlign = TextAlign.Center)
+      }
     }
   }
   val items = @Composable {
@@ -548,9 +570,15 @@ private fun Gate(
       }
     }
   }
-  Dialog({ closing = true }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-    DialogBars()
-    BoxWithConstraints(Modifier.widthIn(max = 940.dp).fillMaxSize().safeDrawingPadding().padding(11.dp).clipToBounds(),
+  com.local.filemanager.ui.theme.BackHandler { closing = true }
+  Box(Modifier.fillMaxSize().pointerInput(Unit) {
+    awaitPointerEventScope { while (true) awaitPointerEvent() }
+  }.semantics { isTraversalGroup = true }, contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize()) {
+      Tide(motion)
+      Box(Modifier.fillMaxWidth().safeDrawingPadding()) { Status(stats, link, false) { closing = true } }
+    }
+    BoxWithConstraints(Modifier.widthIn(max = 1050.dp).fillMaxSize().safeDrawingPadding().padding(top = 34.dp, start = 19.dp, end = 19.dp).clipToBounds(),
       contentAlignment = Alignment.Center) {
       val landscape = maxWidth >= 540.dp && maxWidth > maxHeight
       Column(Modifier.fillMaxSize().graphicsLayer {
@@ -560,7 +588,7 @@ private fun Gate(
         translationY = size.height * (if (closing) value * .6f else turn * .1f)
         alpha = (1f - value * .9f).coerceIn(0f, 1f)
       }.corner { if (motion) drag + (if (closing) amount.value else 0f) else 0f }
-        .background(Brush.verticalGradient(listOf(Color(0xFF03091A), lerp(Color.Black, badge.shade, .5f), Color(0xFF021336))))
+        .background(Brush.verticalGradient(listOf(Color(0xFF050713), link.tone(), Color(0xFF070c15))))
         .semantics { paneTitle = link.title }, horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth().absolutePadding(left = 16.dp, right = 67.dp).heightIn(min = 60.dp),
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -577,10 +605,33 @@ private fun Gate(
           if (access) Icon(Icons.Rounded.Search, stringResource(R.string.storage_search),
             tab.clickable(role = Role.Button) { run(search) }.padding(10.dp), tint = Color(0xFF005AA4))
         }
-        val body = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)
-        if (landscape) Row(body, horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
-          Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { panel() }
-          Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { items() }
+        val body = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 7.dp)
+        if (landscape && canOpen && recent.isEmpty()) {
+          val related = entries.filter { it.key != link.key && it.category in listOf(InternalStorage, Downloads, NewFiles, StorageAnalysis) }.take(2)
+          Row(body, horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
+            for (i in 0..2) {
+              if (i == 1) Column(Modifier.widthIn(max = 234.dp).weight(1.35f), horizontalAlignment = Alignment.CenterHorizontally) {
+                panel()
+                val subtitle = link.summary(stats)
+                if (subtitle.isNotBlank()) Text(subtitle, Modifier.padding(7.dp), color = Color.White,
+                  textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium, maxLines = 2,
+                  overflow = TextOverflow.Ellipsis)
+              } else {
+                val other = related.getOrNull(i / 2)
+                Box(Modifier.weight(1f).padding(horizontal = 16.dp, vertical = 3.dp), contentAlignment = Alignment.Center) {
+                  if (other != null) Column(Modifier.widthIn(max = 152.dp).fillMaxWidth()
+                    .background(Color.Black.copy(.35f)).border(.7.dp, Color.White.copy(.65f))
+                    .clickable(role = Role.Button) { run(other.open) }.padding(10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(other.title, color = Color.White, textAlign = TextAlign.Center,
+                      style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Spacer(Modifier.height(6.dp))
+                    Orb(other, 50.dp)
+                  }
+                }
+              }
+            }
+          }
         } else Column(body, verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
           horizontalAlignment = Alignment.CenterHorizontally) {
           panel()

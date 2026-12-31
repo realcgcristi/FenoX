@@ -4,6 +4,12 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -38,6 +44,24 @@ import com.local.filemanager.ui.theme.*
 
 @Composable
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
+  val style = LocalConsole.current
+  if (style == Style.Wii || style == Style.Vita) {
+    val wii = style == Style.Wii
+    val band = if (wii) listOf(Color(0xff171717), Color(0xff464646))
+      else listOf(Color(0xff202914), Color(0xff52673b), Color(0xff233419))
+    Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(band)).statusBarsPadding().heightIn(min = 60.dp)) {
+      if (wii) Image(painterResource(R.drawable.wii27_settings_topbar), null, Modifier.matchParentSize(),
+        contentScale = ContentScale.FillBounds)
+      Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+        AquaTool(R.string.navigate_up, back) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null) }
+        Text(title, Modifier.weight(1f).semantics { heading() }, textAlign = TextAlign.Center,
+          color = Color.White, style = MaterialTheme.typography.titleLarge)
+        if (wii) Image(painterResource(R.drawable.wii27_button), null, Modifier.size(43.dp))
+        else Image(painterResource(R.drawable.vita27_setting), null, Modifier.size(38.dp))
+      }
+    }
+    return
+  }
   val edge = if (LocalConsole.current != null) MaterialTheme.colorScheme.surfaceContainer else if (AquaNight) Color(0xFF626368) else Color(0xFFE9E9E9)
   Column(Modifier.background(edge).statusBarsPadding()) {
     AquaTitle(title)
@@ -56,19 +80,65 @@ private class Preference(@param:StringRes val title: Int, val icon: String, val 
 private fun Pane(@StringRes section: Int, items: List<Preference>) {
   val colors = MaterialTheme.colorScheme
   val console = LocalConsole.current
-  if (console != null) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(top = 15.dp),
-      verticalArrangement = Arrangement.spacedBy(7.dp)) {
-      Text(stringResource(section), Modifier.padding(start = 4.dp).semantics { heading() },
-        style = MaterialTheme.typography.titleSmall, color = colors.primary)
+  if (console == Style.Wii) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 21.dp, vertical = 7.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp)) {
+      Text(stringResource(section), Modifier.padding(start = 11.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, color = Color(0xff82ddff))
       items.forEach { item ->
-        val shape = RoundedCornerShape(console.radius())
-        Row(Modifier.fillMaxWidth().background(colors.surface, shape).border(1.dp, colors.outlineVariant, shape)
-          .clickable(role = Role.Button, onClick = item.open).heightIn(min = 55.dp).padding(horizontal = 10.dp, vertical = 6.dp),
+        val source = remember { MutableInteractionSource() }
+        val down by source.collectIsPressedAsState()
+        val focus by source.collectIsFocusedAsState()
+        val edge = if (down || focus) Color(0xff50deff) else Color(0xff9fabb7)
+        val shape = RoundedCornerShape(14.dp)
+        val face = Brush.verticalGradient(0f to Color(0xff57585b), .44f to Color(0xff373737),
+          .53f to Color(0xff242424), 1f to Color(0xff39393a))
+        Box(Modifier.fillMaxWidth().background(face, shape).border(1.5.dp, edge, shape)
+          .clickable(source, null, role = Role.Button, onClick = item.open).heightIn(min = 52.dp)
+          .padding(horizontal = 10.dp, vertical = 5.dp), contentAlignment = Alignment.Center) {
+          Text(stringResource(item.title), style = MaterialTheme.typography.titleMedium, color = Color.White,
+            textAlign = TextAlign.Center)
+        }
+      }
+    }
+    return
+  }
+  if (console == Style.Vita) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 15.dp).padding(top = 12.dp)) {
+      Text(stringResource(section), Modifier.padding(start = 12.dp, bottom = 5.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, color = Color(0xffd5ecaa))
+      for (item in items) {
+        Row(Modifier.fillMaxWidth().padding(bottom = 2.dp)
+          .background(Brush.verticalGradient(listOf(Color.White.copy(.22f), Color.White.copy(.07f), Color.Black.copy(.13f))))
+          .clickable(role = Role.Button, onClick = item.open).heightIn(min = 54.dp)
+          .padding(horizontal = 9.dp, vertical = 4.dp),
           horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+          AquaIcon(item.icon, Modifier.size(39.dp))
+          Text(stringResource(item.title), Modifier.weight(1f), color = Color.White, style = MaterialTheme.typography.bodyLarge)
+          Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Color.White)
+        }
+      }
+    }
+    return
+  }
+  if (console == Style.ThreeDS) {
+    val ink = if (AquaNight) Color(0xffffd989) else Color(0xff744717)
+    val frame = RoundedCornerShape(13.dp)
+    Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp).padding(top = 12.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp)) {
+      Text(stringResource(section), Modifier.padding(start = 8.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, color = ink)
+      items.forEach { item ->
+        val face = if (AquaNight) listOf(Color(0xff494136), Color(0xff322f2c))
+          else listOf(Color.White, Color(0xfffff8dd), Color(0xffffe39f))
+        Row(Modifier.fillMaxWidth().background(Brush.verticalGradient(face), frame)
+          .border(1.3.dp, Color(0xffdb9a36), frame)
+          .clickable(role = Role.Button, onClick = item.open).heightIn(min = 54.dp)
+          .padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+          verticalAlignment = Alignment.CenterVertically) {
           AquaIcon(item.icon, Modifier.size(40.dp))
-          Text(stringResource(item.title), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-          Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.primary)
+          Text(stringResource(item.title), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = ink)
+          Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = ink)
         }
       }
     }
@@ -146,11 +216,24 @@ internal fun Preferences(
   var page by rememberSaveable { mutableIntStateOf(0) }
   fun up() { if (page == 0) back() else page = 0 }
   BackHandler(page != 0) { up() }
-  Scaffold(modifier, containerColor = colors.surfaceContainer, topBar = {
+  val console = LocalConsole.current
+  val wii = console == Style.Wii && page == 0
+  val vita = console == Style.Vita
+  val screen = when {
+    wii -> Color(0xff222325)
+    vita -> Color(0xff253119)
+    console == Style.ThreeDS && !AquaNight -> Color(0xfffff6db)
+    else -> colors.surfaceContainer
+  }
+  Scaffold(modifier, containerColor = screen, topBar = {
     AquaHeading(stringResource(if (page == 0) R.string.settings else page), ::up, root = page == 0)
   }) { padding ->
     key(page) {
       Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        if (wii) Image(painterResource(R.drawable.wii27_settings_main_bg), null, Modifier.matchParentSize(),
+          contentScale = ContentScale.FillBounds)
+        if (vita) Spacer(Modifier.matchParentSize().background(Brush.verticalGradient(
+          listOf(Color(0xff19280f), Color(0xff34482c), Color(0xff38552e)))))
         Column(Modifier.widthIn(max = 690.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 20.dp)) {
           when (page) {
             R.string.interface_style -> Box(Modifier.padding(14.dp)) { Picker(prefs) }
@@ -192,7 +275,7 @@ internal fun Preferences(
                 Preference(R.string.ocr_packs, "text") { panel { OcrLanguages(it) } },
                 Preference(R.string.shortcuts, "tags") { panel { KeyboardHelp(it) } },
               ))
-              Text(language.label(), Modifier.padding(horizontal = 16.dp), color = colors.onSurfaceVariant,
+              Text(language.label(), Modifier.padding(horizontal = 16.dp), color = if (wii) Color.White else colors.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall)
               Pane(R.string.settings_about, listOf(
                 Preference(R.string.settings_about, "details") { page = R.string.settings_about },

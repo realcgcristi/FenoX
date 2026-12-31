@@ -1,70 +1,98 @@
 package com.local.filemanager.ui.icons
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
 import com.local.filemanager.data.Style
+
+private fun vita(name: String) = when (name) {
+  "drive", "storage", "details" -> R.drawable.vita27_cm
+  "settings", "preferences" -> R.drawable.vita27_setting
+  "appearance" -> R.drawable.vita27_changebg
+  "network", "language", "search" -> R.drawable.vita27_browser
+  "remote" -> R.drawable.vita27_ps4link
+  "audio", "disc", "music" -> R.drawable.vita27_music
+  "camera", "pictures", "image" -> R.drawable.vita27_photo
+  "video", "movies" -> R.drawable.vita27_video
+  "apps", "applications" -> R.drawable.vita27_store
+  "downloads", "update" -> R.drawable.vita27_mail
+  "recent", "bell" -> R.drawable.vita27_calendar
+  "text", "documents" -> R.drawable.vita27_messages
+  "tags" -> R.drawable.vita27_friend
+  "folder", "smart" -> R.drawable.vita27_c_folder
+  "archive", "zips" -> R.drawable.vita27_c_content_manager
+  else -> null
+}
+
+private fun ds(name: String) = when (name) {
+  "drive", "folder", "smart", "archive", "zips" -> R.drawable.ds27_folder_close
+  "storage", "recent" -> R.drawable.ds27_activity
+  "settings", "preferences", "appearance" -> R.drawable.ds27_settings
+  "network", "remote", "language", "search" -> R.drawable.ds27_online
+  "camera", "pictures", "image" -> R.drawable.ds27_camera
+  "apps", "applications" -> R.drawable.ds27_eshop
+  "downloads", "update" -> R.drawable.ds27_downloadplay
+  "text", "documents", "pdf" -> R.drawable.ds27_gamenotes
+  "tags" -> R.drawable.ds27_friends
+  "details" -> R.drawable.ds27_health
+  "bell" -> R.drawable.ds27_notes
+  else -> null
+}
+
+private fun wii(name: String) = when (name) {
+  "drive", "storage", "downloads", "archive" -> R.drawable.wii27_sd
+  "settings", "preferences" -> R.drawable.wii27_button
+  "network", "remote", "language" -> R.drawable.wii27_news_map_colour
+  "audio", "disc", "music", "video", "movies" -> R.drawable.wii27_disc_disc
+  "camera", "pictures", "image" -> R.drawable.wii27_photo_fore
+  "bell", "recent" -> R.drawable.wii27_mail
+  "apps", "applications", "update" -> R.drawable.wii27_channels_shop_bags
+  else -> null
+}
 
 @Composable
 internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
-  val glyph = when (name) {
-    "storage" -> Icons.Rounded.PieChart
-    "drive" -> Icons.Rounded.Storage
-    "search" -> Icons.Rounded.Search
-    "trash" -> Icons.Rounded.Delete
-    "recent" -> Icons.Rounded.History
-    "settings", "preferences" -> Icons.Rounded.Settings
-    "appearance" -> Icons.Rounded.Palette
-    "language" -> Icons.Rounded.Language
-    "update" -> Icons.Rounded.SystemUpdate
-    "apps", "applications" -> Icons.Rounded.Apps
-    "archive", "zips" -> Icons.Rounded.FolderZip
-    "documents", "text" -> Icons.Rounded.Description
-    "pdf" -> Icons.Rounded.PictureAsPdf
-    "details" -> Icons.Rounded.Info
-    "audio", "disc", "music" -> Icons.Rounded.MusicNote
-    "camera" -> Icons.Rounded.PhotoCamera
-    "image", "pictures" -> Icons.Rounded.Photo
-    "video", "movies" -> Icons.Rounded.Movie
-    "network" -> Icons.Rounded.Cloud
-    "remote" -> Icons.Rounded.Lan
-    "tags" -> Icons.Rounded.Sell
-    "smart" -> Icons.Rounded.FilterAlt
-    "downloads" -> Icons.Rounded.Download
-    "folder" -> Icons.Rounded.Folder
-    "bell" -> Icons.Rounded.Notifications
-    else -> Icons.AutoMirrored.Rounded.InsertDriveFile
+  val image = when (style) {
+    Style.Vita -> vita(name)
+    Style.ThreeDS -> ds(name)
+    Style.Wii -> wii(name)
+    else -> null
   }
-  val tone = Color(when (name) {
-    "audio", "disc", "music", "appearance" -> 0xFFE95282
-    "settings", "preferences", "trash", "drive" -> 0xFF586D84
-    "image", "pictures", "camera", "recent" -> 0xFFCF6A17
-    "video", "movies", "remote" -> 0xFF795CBA
-    "pdf", "update" -> 0xFFC52C2A
-    "archive", "zips", "folder" -> if (style == Style.Wii) 0xFF008DC6 else 0xFFDE9617
-    "smart", "downloads", "apps", "storage" -> 0xFF199869
-    else -> 0xFF1189CB
-  })
-  val vita = style == Style.Vita
-  val shape = if (vita) CircleShape else RoundedCornerShape(if (style == Style.ThreeDS) 24 else 32)
-  val fill = if (vita) Brush.verticalGradient(0f to lerp(tone, Color.White, .35f), .48f to tone,
-    1f to lerp(tone, Color.Black, .35f)) else Brush.verticalGradient(listOf(Color.White, Color(0xFFE8F2F9), Color.White))
-  Box(modifier.padding(2.dp).shadow(1.5.dp, shape).background(fill).border(.75.dp,
-    if (vita) Color.White.copy(.66f) else Color(0xFFB6CBD4), shape), contentAlignment = Alignment.Center) {
-    Icon(glyph, null, Modifier.fillMaxSize(if (vita) .67f else .74f), tint = if (vita) Color.White else tone)
-    if (vita) Spacer(Modifier.align(Alignment.TopCenter).fillMaxWidth(.77f).fillMaxHeight(.38f)
-      .background(Brush.verticalGradient(listOf(Color.White.copy(.66f), Color.White.copy(.02f))), CircleShape))
+  val area = modifier.padding(3.dp)
+  when {
+    image != null -> Image(painterResource(image), null, area)
+    style == Style.ThreeDS && name in listOf("audio", "disc", "music") -> {
+      val sprite = ImageBitmap.imageResource(R.drawable.ds27_sound)
+      Image(BitmapPainter(sprite, IntOffset(6, 6), IntSize(48, 48), FilterQuality.None), null, area)
+    }
+    else -> {
+      val glyph = when (name) {
+        "search" -> Icons.Rounded.Search
+        "trash" -> Icons.Rounded.Delete
+        "appearance" -> Icons.Rounded.Palette
+        "text", "documents" -> Icons.Rounded.Description
+        "pdf" -> Icons.Rounded.PictureAsPdf
+        "details" -> Icons.Rounded.Info
+        "video", "movies" -> Icons.Rounded.Movie
+        "tags" -> Icons.Rounded.Sell
+        "folder", "smart", "zips" -> Icons.Rounded.Folder
+        else -> Icons.AutoMirrored.Rounded.InsertDriveFile
+      }
+      Icon(glyph, null, area, tint = MaterialTheme.colorScheme.primary)
+    }
   }
 }

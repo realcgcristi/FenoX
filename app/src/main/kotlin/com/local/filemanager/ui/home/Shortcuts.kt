@@ -186,10 +186,12 @@ internal fun shortcuts(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, compact: Boolean = false) {
+internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, compact: Boolean = false,
+  trigger: (@Composable (() -> Unit) -> Unit)? = null,
+) {
   var editing by rememberSaveable { mutableStateOf(false) }
   val title = stringResource(R.string.home_customize)
-  if (LocalAqua.current) {
+  if (trigger != null) trigger { editing = true } else if (LocalAqua.current) {
     AquaTool(R.string.home_customize, { editing = true }) {
       Icon(Icons.Rounded.Edit, null, Modifier.size(18.dp))
     }

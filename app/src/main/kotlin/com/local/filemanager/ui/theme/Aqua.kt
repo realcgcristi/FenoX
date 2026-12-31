@@ -207,7 +207,9 @@ internal fun AquaTool(
   val down by source.collectIsPressedAsState()
   Box(Modifier.size(48.dp).semantics { contentDescription = title; if (selected) this.selected = true }
     .clickable(source, null, enabled, role = Role.Button, onClick = click), contentAlignment = Alignment.Center) {
-    Box(Modifier.size(42.dp, 31.dp).bezel(down || (selected && LocalConsole.current == null), selected && LocalConsole.current != null), contentAlignment = Alignment.Center) {
+    val console = LocalConsole.current
+    if (console != null) ConsoleTool(console, label, down, selected, enabled, content)
+    else Box(Modifier.size(42.dp, 31.dp).bezel(down || selected), contentAlignment = Alignment.Center) {
       val ink = if (down || selected) Color.White else MaterialTheme.colorScheme.onSurface
       CompositionLocalProvider(LocalContentColor provides if (enabled) ink else ink.copy(.42f), content = content)
     }
