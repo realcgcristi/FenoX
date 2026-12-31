@@ -383,8 +383,8 @@ private fun Status(launcher: Boolean, refreshing: Boolean, lookup: HomeLink?, me
       Row(Modifier.clip(RoundedCornerShape(12.dp)).background(Brush.verticalGradient(listOf(
         Color(0xFF585858), Color(0xFF222222), Color.Black))).padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        Text(title, Modifier.weight(1f, fill = false), style = caption, color = Color.White,
-          maxLines = 1, overflow = TextOverflow.Ellipsis)
+        BasicText(title, Modifier.weight(1f, fill = false), style = caption.copy(color = Color.White),
+          autoSize = TextAutoSize.StepBased(10.sp, 14.sp, 1.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Image(painterResource(R.drawable.palm28_chevron), null, Modifier.padding(start = 4.dp).size(15.dp, 25.dp))
       }
     }
@@ -625,11 +625,17 @@ private fun Launcher(
         }
       }) {
       val factor = LocalDensity.current.fontScale.coerceIn(1f, 1.65f)
-      val limit = if (maxWidth < maxHeight || maxWidth <= 478.dp) 3 else 6
-      val columns = (maxWidth / (106.dp * factor)).toInt().coerceIn(
+      val wide = maxWidth > maxHeight
+      val limit = if (wide) 6 else 3
+      val cell = if (wide && maxHeight < 400.dp) 92.dp else 106.dp
+      val columns = (maxWidth / (cell * factor)).toInt().coerceIn(
         if (maxWidth >= 280.dp && factor < 1.23f) 3 else 2, limit)
-      val icon = (maxWidth / columns * .62f).coerceIn(42.dp, if (maxWidth > 516.dp) 106.dp else 80.dp)
-      val row = ((maxHeight - 8.dp) / 4).coerceAtLeast(icon + 46.dp * factor)
+      val rows = (12 + columns - 1) / columns
+      val available = (maxHeight - 8.dp) / rows
+      val text = 48.dp * factor
+      val icon = minOf(maxWidth / columns * .62f, available - text)
+        .coerceIn(42.dp, if (maxWidth > 516.dp) 106.dp else 80.dp)
+      val row = available.coerceAtLeast(icon + text)
       HorizontalPager(pager, Modifier.fillMaxSize()) { page ->
         val shortcuts = pages.getOrNull(page)?.second ?: return@HorizontalPager
         val grid = rememberLazyGridState()
@@ -794,9 +800,10 @@ private fun Device(
   BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
     val width = (maxWidth * if (maxWidth > maxHeight) .81f else .77f).coerceIn(minOf(maxWidth, 235.dp), minOf(maxWidth, 411.dp))
     val limit = minOf(maxHeight * .93f, width * 1.8f)
-    val top = if (disk.totalBytes > 0) 99.dp else 48.dp
+    val lineHeight = with(LocalDensity.current) { hint.lineHeight.toDp() }
+    val top = if (disk.totalBytes > 0) 83.dp + lineHeight else 48.dp
     val rows = ((limit - top) / 48.dp).toInt()
-    val height = if (rows > 0 && access && LocalDensity.current.fontScale == 1f) top + 48.dp * rows else limit
+    val height = if (rows > 0 && access && lineHeight <= 23.dp) top + 48.dp * rows else limit
     val card = Modifier.width(width).heightIn(max = height)
     Window("drive", stringResource(R.string.cat_internal_storage),
       if (access) card.combinedClickable(role = Role.Button, onClick = { visit(storage) }, onLongClick = { hold(storage) })
