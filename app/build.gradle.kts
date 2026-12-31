@@ -115,6 +115,7 @@ dependencies {
 
   // Media playback (local files only)
   implementation(libs.androidx.media3.exoplayer)
+  implementation("io.put:media3-ffmpeg-decoder:1.11.2+1")
   implementation(libs.androidx.media3.ui)
   implementation(libs.androidx.media3.inspector)
   implementation(libs.androidx.media3.session)
