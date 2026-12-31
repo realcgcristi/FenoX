@@ -63,6 +63,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Spacer
@@ -253,6 +254,10 @@ import com.local.filemanager.ui.theme.DotMeter
 import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.AquaBar
+import com.local.filemanager.ui.theme.AquaTool
 import com.local.filemanager.ui.theme.AeroAddress
 import com.local.filemanager.ui.theme.AeroCommand
 import com.local.filemanager.ui.theme.AeroButton
@@ -900,10 +905,12 @@ internal fun BrowserContent(
   val metro = LocalMetro.current
   val aero = LocalAero.current
   val xmb = LocalXmb.current
-  val details = if (aero && !grid) remember(available, scale) { AeroColumns(available, scale) } else null
+  val aqua = LocalAqua.current
+  var covers by rememberSaveable(state.path) { mutableStateOf(false) }
+  val details = if ((aero || aqua) && !grid) remember(available, scale) { AeroColumns(available, scale) } else null
   val downloads = state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path
   val hint = !state.isRoot && !searchActive && !clipboard.isActive && when {
-    aero || xmb -> downloads && state.added && state.sources.isNotEmpty()
+    aero || xmb || aqua -> downloads && state.added && state.sources.isNotEmpty()
     metro -> downloads
     else -> true
   }
@@ -969,6 +976,12 @@ internal fun BrowserContent(
   val deep = state.recursive && state.filtering
   var choosing by rememberSaveable(state.path) { mutableStateOf(false) }
   val selectionMode = choosing || state.selectedPaths.isNotEmpty()
+  val pager = if (aqua && covers && !grid && !selectionMode && !searchActive &&
+    state.entries.isNotEmpty() && state.hasAccess && state.error == null) {
+    rememberPagerState(initialPage = (list.firstVisibleItemIndex - if (hint) 1 else 0)
+      .coerceIn(0, state.entries.lastIndex)) { state.entries.size }
+  } else null
+  val motion = LocalMotion.current
   LaunchedEffect(choosing, state.selectedPaths.isEmpty(), state.entries.isEmpty()) {
     if (choosing && (state.selectedPaths.isNotEmpty() || state.entries.isEmpty())) choosing = false
   }
@@ -1027,6 +1040,12 @@ internal fun BrowserContent(
   }
 
   val path = @Composable {
+    if (aqua) FinderToolbar(
+      previous ?: onBack, next, grid, covers, { searchActive = true },
+    ) { icons, flow ->
+      covers = flow
+      if (grid != icons) onToggleGrid()
+    }
     if (aero) AeroPath(
       state, previous ?: onBack, next, { history = true }, onNavigateHome,
       { cancelSelection(); onOpenPath(it) }, { cancelSelection(); searchActive = true },
@@ -1034,7 +1053,7 @@ internal fun BrowserContent(
     if (tabs != null && tabs.entries.size > 1 && !searchActive) TabStrip(tabs)
     if (xmb) XmbPath(state, onNavigateHome, onOpenPath, grid, onToggleGrid)
     else if (metro) MetroPath(state, onNavigateHome, onOpenPath, grid, onToggleGrid)
-    else if (!aero) BreadcrumbBar(
+    else if (!aero && !aqua) BreadcrumbBar(
       state = state,
       onNavigateHome = onNavigateHome,
       onSegmentClick = onOpenPath,
@@ -1046,7 +1065,7 @@ internal fun BrowserContent(
   }
   Scaffold(
     modifier = modifier,
-    containerColor = if (xmb) Color.Transparent else if (glass || dots || metro || aero) MaterialTheme.colorScheme.surface else FmCardBg,
+    containerColor = if (xmb) Color.Transparent else if (glass || dots || metro || aero || aqua) MaterialTheme.colorScheme.surface else FmCardBg,
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
       BrowserBar(
@@ -1054,6 +1073,8 @@ internal fun BrowserContent(
         searching = searchActive,
         backdrop = backdrop,
         path = path,
+        folder = if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
+        finder = { FinderPath(state, Modifier.weight(1f), onNavigateHome, onOpenPath) },
         title = {
           when {
             metro && !searchActive -> Text(
@@ -1143,12 +1164,13 @@ internal fun BrowserContent(
               }
             }
             else -> {
-              if (!aero && Tool.Search !in metroTools) IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
+              if (!aero && !aqua && Tool.Search !in metroTools) IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
                 SearchGlyph()
               }
               Box {
                 val order = stringResource(if (state.added) R.string.just_added else sortLabelRes(state.sort))
-                if (aero) AeroChoice(R.string.sort, active = sortExpanded,
+                if (aqua) AquaTool(R.string.sort, { sortExpanded = true }, selected = sortExpanded) { SortGlyph() }
+                else if (aero) AeroChoice(R.string.sort, active = sortExpanded,
                   modifier = Modifier.widthIn(max = 108.dp).semantics { stateDescription = order }) { sortExpanded = true }
                 else if (Tool.Sort !in metroTools) IconButton(
                   onClick = { sortExpanded = true },
@@ -1211,16 +1233,17 @@ internal fun BrowserContent(
                 }
               }
               Box {
-                if (aero) AeroChoice(R.string.action_more, active = moreExpanded,
+                if (aqua) AquaTool(R.string.more_options, { moreExpanded = true }, selected = moreExpanded) { MoreGlyph() }
+                else if (aero) AeroChoice(R.string.action_more, active = moreExpanded,
                   modifier = Modifier.widthIn(max = 108.dp).label(R.string.more_options)) { moreExpanded = true }
                 else if (metroTools.isEmpty()) IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) {
                   MoreGlyph()
                 }
                 ActionMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
-                  if (downloads && xmb) {
+                  if (downloads && (xmb || aqua)) {
                     DropdownMenuItem(
                       text = { Text(stringResource(R.string.just_added)) },
-                      leadingIcon = { com.local.filemanager.ui.theme.Symbol(R.drawable.xmb_whatsnew, Modifier.size(28.dp)) },
+                      leadingIcon = { if (xmb) com.local.filemanager.ui.theme.Symbol(R.drawable.xmb_whatsnew, Modifier.size(28.dp)) else Icon(Icons.Rounded.History, null) },
                       trailingIcon = if (state.added) ({ CheckGlyph() }) else null,
                       onClick = {
                         moreExpanded = false
@@ -1460,8 +1483,19 @@ internal fun BrowserContent(
       modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.ground().padding(insets))
         .then(if (searchActive) Modifier.imePadding() else Modifier),
     ) {
-      if (!glass && !metro && !aero && !xmb) path()
-      if (details != null && details.date > 0.dp && !searchActive && state.hasAccess && state.error == null) {
+      if (!glass && !metro && !aero && !xmb && !aqua) path()
+      if (pager != null) FinderFlow(state.entries, pager, list, if (hint) 1 else 0, writable) { entry ->
+        if (entry.isDirectory) onOpenPath(entry.path) else {
+          origin = null
+          preview = entry.path
+        }
+      }
+      if (aqua && details != null && !searchActive && state.hasAccess && state.error == null) {
+        FinderHead(state, details, enabled = !selectionMode && writable) {
+          list.requestScrollToItem(0)
+          onSortChange(it)
+        }
+      } else if (details != null && details.date > 0.dp && !searchActive && state.hasAccess && state.error == null) {
         AeroHead(state, details, enabled = !selectionMode && writable) {
           list.requestScrollToItem(0)
           onSortChange(it)
@@ -1576,7 +1610,7 @@ internal fun BrowserContent(
             modifier = Modifier.fillMaxSize().onSizeChanged { width = it.width }.source(backdrop)
               .pinch { step, _ -> resize(step) }.range(list, state, inset, onRange).then(if (glass) {
                 if (overlay) Modifier.ground() else Modifier
-              } else if (dots || metro || aero || xmb) Modifier else Modifier.background(FmCardBg)),
+              } else if (dots || metro || aero || xmb || aqua) Modifier else Modifier.background(FmCardBg)),
             verticalArrangement = Arrangement.spacedBy(when {
               metro && grid -> 8.dp
               dots -> if (grid) 4.dp else 0.dp
@@ -1591,7 +1625,7 @@ internal fun BrowserContent(
             contentPadding = PaddingValues(
               start = if (inset) 12.dp else 0.dp,
               end = if (inset) 12.dp else 0.dp,
-              top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else if (dots || aero) 4.dp else 10.dp,
+              top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else if (aqua && !grid) 0.dp else if (dots || aero) 4.dp else 10.dp,
               bottom = if (overlay || floating) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
             ),
           ) {
@@ -1626,7 +1660,8 @@ internal fun BrowserContent(
                 androidx.compose.runtime.derivedStateOf { list.firstVisibleItemIndex == index + if (hint) 1 else 0 }
               }.value
               FileRow(
-                focused = focused,
+                focused = focused || pager?.currentPage == index,
+                striped = index % 2 == 1,
                 section = section,
                 first = index == 0 || section != null,
                 last = index == state.entries.lastIndex ||
@@ -1654,6 +1689,7 @@ internal fun BrowserContent(
                   if (!state.busy) {
                     when {
                       selectionMode -> onToggleEntry(entry.path)
+                      pager != null && pager.currentPage != index -> messages.launch { pager.focus(index, motion) }
                       entry.isDirectory -> onOpenPath(entry.path)
                       else -> onOpenFile(entry)
                     }
@@ -1789,10 +1825,26 @@ private fun BrowserBar(
   searching: Boolean,
   backdrop: LayerBackdrop?,
   path: @Composable () -> Unit,
+  folder: String,
+  finder: @Composable RowScope.() -> Unit,
   title: @Composable () -> Unit,
   navigationIcon: @Composable () -> Unit,
   actions: @Composable RowScope.() -> Unit,
 ) {
+  if (LocalAqua.current) {
+    Column(Modifier.fillMaxWidth().statusBarsPadding()) {
+      AquaTitle(folder)
+      if (!selecting && !searching) path()
+      AquaBar {
+        if (searching || selecting) {
+          navigationIcon()
+          Box(Modifier.weight(1f)) { title() }
+        } else finder()
+        actions()
+      }
+    }
+    return
+  }
   if (LocalXmb.current) {
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 6.dp)) {
       Row(Modifier.padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1962,7 +2014,7 @@ private fun SelectionActionBar(
   val tags = if (Pick.Tags in chosen) tagAction(remember(selectedEntries) { selectedEntries.map { it.path } }) {} else null
   val metro = LocalMetro.current
   val xmb = LocalXmb.current
-  val inset = if (metro || xmb || LocalAero.current) Modifier else Modifier.dock().navigationBarsPadding().padding(12.dp)
+  val inset = if (metro || xmb || LocalAero.current || LocalAqua.current) Modifier else Modifier.dock().navigationBarsPadding().padding(12.dp)
   Box(Modifier.fillMaxWidth().then(inset), contentAlignment = Alignment.Center) {
     SelectionDock(backdrop, expanded, more = { if (enabled) expanded = true }) {
       for (tool in chosen) {
@@ -1978,7 +2030,9 @@ private fun SelectionActionBar(
           Pick.Images -> images
           Pick.Tags -> tags
         }
-        if (xmb) XmbCommand(tool, enabled && click != null, click ?: {})
+        if (LocalAqua.current) AquaTool(tool.title, click ?: {}, enabled && click != null) {
+          Icon(tool.icon, null, Modifier.size(21.dp))
+        } else if (xmb) XmbCommand(tool, enabled && click != null, click ?: {})
         else if (metro) {
           MetroButton(label = tool.title, onClick = click ?: {}, enabled = enabled && click != null) {
             Icon(tool.icon, null, Modifier.size(20.dp))
@@ -1990,7 +2044,8 @@ private fun SelectionActionBar(
         }
       }
       Box {
-        if (xmb) XmbCommand(null, enabled) { expanded = true }
+        if (LocalAqua.current) AquaTool(R.string.action_more, { expanded = true }, enabled) { MoreGlyph() }
+        else if (xmb) XmbCommand(null, enabled) { expanded = true }
         else if (!metro) SelectionAction(stringResource(R.string.action_more), enabled, { expanded = true }) { MoreGlyph() }
         if (expanded) BrowserSheet(
           title = single?.name ?: stringResource(R.string.selected_count, selectedEntries.size),
@@ -2101,6 +2156,10 @@ private fun SelectionActionBar(
 
 @Composable
 private fun SelectionDock(backdrop: LayerBackdrop?, menuOpen: Boolean, more: () -> Unit, actions: @Composable RowScope.() -> Unit) {
+  if (LocalAqua.current) {
+    FinderDock(actions)
+    return
+  }
   if (LocalXmb.current) {
     XmbDock(actions)
     return
@@ -2594,6 +2653,7 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, change
 @Composable
 private fun FileRow(
   focused: Boolean,
+  striped: Boolean,
   section: String?,
   first: Boolean,
   last: Boolean,
@@ -2622,6 +2682,8 @@ private fun FileRow(
   val metro = LocalMetro.current
   val aero = LocalAero.current
   val xmb = LocalXmb.current
+  val aqua = LocalAqua.current
+  val blue = aqua && (selected || focused || marked)
   val highlight = if (dots) MaterialTheme.colorScheme.surfaceContainerHighest
     else MaterialTheme.colorScheme.secondaryContainer
   val glass = LocalGlass.current
@@ -2636,7 +2698,9 @@ private fun FileRow(
     RoundedCornerShape(top, top, bottom, bottom)
   } else RoundedCornerShape(if (dots) 16.dp else if (grid) 24.dp else 22.dp)
   val source = if (aero) remember { androidx.compose.foundation.interaction.MutableInteractionSource() } else null
-  val surface = if (xmb) {
+  val surface = if (aqua) {
+    finderSurface(grid, striped, blue)
+  } else if (xmb) {
     if (selected || marked) Modifier.background(Brush.horizontalGradient(listOf(
       Color.Transparent, Color.White.copy(.29f), Color.White.copy(.12f), Color.Transparent,
     ))) else Modifier
@@ -2709,7 +2773,8 @@ private fun FileRow(
     val side = if (compact) 44.dp else 64.dp
     if (entry.isDirectory) {
       val size = when {
-        aero && grid -> icon.fillMaxSize()
+        (aero || aqua) && grid -> icon.fillMaxSize()
+        aqua -> icon.size(if (compact) 30.dp else 36.dp)
         aero -> icon.size(if (compact) 32.dp else 41.dp)
         (metro || xmb) && grid -> icon.fillMaxSize()
         metro || xmb -> icon.size(side)
@@ -2726,7 +2791,7 @@ private fun FileRow(
       val preview = if (enabled && !selectionMode) {
         Modifier.onGloballyPositioned { coordinates = it }
           .semantics { contentDescription = label }
-          .clip(RoundedCornerShape(if (metro || xmb) 0.dp else if (aero) 2.dp else 14.dp))
+          .clip(RoundedCornerShape(if (metro || xmb) 0.dp else if (aero || aqua) 2.dp else 14.dp))
           .clickable(role = Role.Button) {
             onQuickLook(coordinates?.takeIf { it.isAttached }?.boundsInWindow())
           }
@@ -2761,6 +2826,7 @@ private fun FileRow(
       Text(
         entry.name,
         style = when {
+          aqua -> MaterialTheme.typography.bodyMedium
           focused && !compact -> MaterialTheme.typography.titleLarge
           xmb && !grid -> MaterialTheme.typography.bodyLarge
           aero && (compact || grid) -> MaterialTheme.typography.bodyMedium
@@ -2769,14 +2835,14 @@ private fun FileRow(
           compact -> MaterialTheme.typography.titleSmall
           else -> MaterialTheme.typography.titleMedium
         },
-        color = FmTextPrimary,
+        color = if (blue) Color.White else FmTextPrimary,
         maxLines = 1,
         overflow = TextOverflow.MiddleEllipsis,
       )
       if (detail != null) Text(
         detail,
         style = MaterialTheme.typography.bodySmall,
-        color = FmTextSecondary,
+        color = if (blue) Color.White.copy(.91f) else FmTextSecondary,
         maxLines = 1,
         overflow = TextOverflow.MiddleEllipsis,
       )
@@ -2812,6 +2878,10 @@ private fun FileRow(
           caption(Modifier.weight(1f))
           if (selectionMode) check()
         }
+        return@Column
+      }
+      if (aqua && columns != null) {
+        FinderRow(columns, target, wide, date, bytes, selectionMode, blue, { visual() }, { caption(it) }, { check() })
         return@Column
       }
       if (columns != null) {
@@ -2882,7 +2952,7 @@ private fun FileColumns(bytes: String?, modified: Long, modifier: Modifier) {
   }
 }
 
-private fun badgeFor(folderName: String): FolderBadge {
+internal fun badgeFor(folderName: String): FolderBadge {
   val name = folderName.lowercase()
   return when {
     name == "dcim" || name == "camera" -> FolderBadge.Camera

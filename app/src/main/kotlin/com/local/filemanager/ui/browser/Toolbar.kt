@@ -145,6 +145,14 @@ internal fun Toolbar(
     }
     return
   }
+  if (LocalAqua.current) {
+    FinderDock {
+      for (tool in tools) AquaTool(tool.title, { perform(tool) }, available(tool)) {
+        Icon(tool.icon, null, Modifier.size(21.dp))
+      }
+    }
+    return
+  }
   if (LocalAero.current) {
     AeroToolbar {
       for (tool in tools) {
