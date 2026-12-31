@@ -37,6 +37,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
@@ -99,7 +100,7 @@ internal fun bladeArt(name: String): Int? = when (name) {
   else -> null
 }
 
-private val hues = listOf(Color(0xFFFFB442), Color(0xFF72D958), Color(0xFF62B6FF), Color(0xFFB88EF7))
+private val hues = listOf(Color(0xFFFFB442), Color(0xFF72DE55), Color(0xFF62B5FF), Color(0xFFBB94FA))
 private val headingType = flex(23, 27, 445, 103f, 4f)
 private val menuType = flex(17, 21, 510, 100f, 6f)
 private val keyType = flex(15, 18, 455, 99f, 6f)
@@ -113,16 +114,17 @@ internal fun Modifier.bladePaper(page: Int, dark: Boolean) = drawWithCache {
   val hue = hues[page]
   val w = size.width
   val h = size.height
-  val shade = lerp(hue, Color(0xFF1E2431), if (dark) .88f else .31f)
+  val shade = lerp(hue, Color(0xFF202433), if (dark) .88f else .33f)
   val shine = if (dark) lerp(hue, Color(0xFF0F1722), .64f) else lerp(hue, Color.White, .12f)
-  val body = Brush.verticalGradient(0f to shade, .33f to shine, .54f to lerp(shine, shade, .34f),
-    .78f to shine, 1f to lerp(shade, silver, if (dark) .04f else .25f))
-  val radius = maxOf(.65f * w, .46f * h, 1f)
-  val glow = Brush.radialGradient(listOf(hue.copy(if (dark) .16f else .42f), Color.Transparent),
-    Offset(w * .77f, h * .40f), radius)
-  val veil = Brush.radialGradient(0f to Color.Transparent, .52f to Color.Transparent,
-    .71f to shade.copy(.15f), .80f to shine.copy(.18f), .88f to shade.copy(.10f), 1f to Color.Transparent,
-    center = Offset(w * .67f, h * .74f), radius = radius * 1.53f)
+  val body = Brush.verticalGradient(0f to lerp(shade, silver, if (dark) .05f else .34f), .31f to shine,
+    .57f to lerp(shine, shade, .52f), .77f to lerp(shine, shade, .24f),
+    1f to lerp(shade, silver, if (dark) .05f else .52f))
+  val radius = w.coerceAtLeast(1f)
+  val glow = Brush.radialGradient(listOf(hue.copy(if (dark) .19f else .61f), Color.Transparent),
+    Offset(w * .86f, w * .40f), radius * .53f)
+  val veil = Brush.radialGradient(0f to Color.Transparent, .22f to Color.Transparent,
+    .35f to shade.copy(.32f), .48f to shine.copy(.66f), .66f to shade.copy(.39f),
+    .79f to shine.copy(.47f), 1f to Color.Transparent, center = Offset(w * .62f, w * .47f), radius = radius * if (h > w) .82f else .69f)
   val streak = Brush.linearGradient(0f to Color.Transparent, .13f to Color.White.copy(.06f),
     .144f to Color.Transparent, .156f to Color.White.copy(.055f), .172f to Color.Transparent,
     start = Offset.Zero, end = Offset(radius, radius * .62f))
@@ -130,8 +132,10 @@ internal fun Modifier.bladePaper(page: Int, dark: Boolean) = drawWithCache {
     .954f to Color.Transparent, 1f to Color.Black.copy(.32f))
   onDrawBehind {
     drawRect(body)
-    drawRect(glow)
-    drawRect(veil)
+    scale(1f, h / radius, Offset.Zero) {
+      drawRect(glow, size = Size(w, w))
+      drawRect(veil, size = Size(w, w))
+    }
     drawRect(streak)
     drawRect(edges)
   }
@@ -227,12 +231,15 @@ private fun Modifier.ribbon(index: Int, active: Boolean, mirror: Boolean) = grap
   val aluminium = Brush.verticalGradient(0f to Color(0xFFB0AFAD), .086f to Color(0xFFF9F8F5),
     .39f to Color(0xFFF0EFF0), .73f to lerp(Color.White, hue, if (active) .2f else .04f),
     1f to Color(0xFFBEBFC1))
+  val rim = Brush.horizontalGradient(0f to Color.Black.copy(.19f), .30f to Color.Transparent,
+    .7f to Color.Transparent, 1f to Color.Black.copy(.12f), startX = -arc, endX = w)
   val hair = .8.dp.toPx()
   onDrawBehind {
     for (i in 1..4) drawPath(body, Color.Black.copy(.12f), style = Stroke(w * i * .12f))
     drawPath(body, fill)
     drawPath(body, light)
     drawPath(notch, aluminium)
+    drawPath(notch, rim)
     drawPath(notch, Color.Black.copy(.33f), style = Stroke(hair * 1.65f))
     drawPath(body, Color.Black.copy(.49f), style = Stroke(hair * 1.35f))
   }
@@ -709,7 +716,10 @@ private fun BladePage(
         .padding(start = inset + 3.dp, end = inset + 3.dp, top = top),
         verticalAlignment = Alignment.CenterVertically) {
         Legend(title, Color.White, Modifier.weight(1f).semantics { heading() }, size = 23, shadow = true)
-        if (!two && side >= 185.dp) Mark(true)
+        if (!two && side >= 185.dp) {
+          Spacer(Modifier.width(10.dp))
+          Mark(true)
+        }
       }
       val body = Modifier.weight(1f).fillMaxWidth().padding(horizontal = inset)
       when {
