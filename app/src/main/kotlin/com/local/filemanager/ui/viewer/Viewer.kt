@@ -50,6 +50,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -90,6 +91,7 @@ import com.local.filemanager.data.FileSharing
 import com.local.filemanager.data.ThumbnailLoader
 import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.ground
@@ -408,7 +410,7 @@ internal fun Pages(
   Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(padding), contentAlignment = Alignment.Center) {
     Surface(
       modifier = Modifier.widthIn(max = 520.dp).then(modifier),
-      shape = RoundedCornerShape(32.dp),
+      shape = if (LocalMetro.current) MaterialTheme.shapes.large else RoundedCornerShape(32.dp),
       color = if (LocalGlass.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
     ) {
       Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -420,6 +422,9 @@ internal fun Pages(
             value = preview.toFloat(),
             valueRange = 0f..(count - 1).toFloat(),
             interactionSource = slider,
+            colors = if (LocalMetro.current) SliderDefaults.colors(
+              inactiveTrackColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .8f),
+            ) else SliderDefaults.colors(),
             onValueChange = {
               preview = it.roundToInt()
               onScrub(preview)
