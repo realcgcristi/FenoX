@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="meta_edit">Edit metadata</string>
+    <string name="meta_title">Title</string>
+    <string name="meta_artist">Artist</string>
+    <string name="meta_rights">Copyright</string>
+    <string name="meta_camera">Camera model</string>
+    <string name="meta_taken">Date taken</string>
+    <string name="meta_clear">Remove location</string>
+    <string name="meta_invalid">EXIF text fields support plain ASCII only.</string>
+</resources>

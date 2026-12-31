@@ -28,13 +28,14 @@ internal class Photo(file: File) {
     BitmapFactory.decodeFile(file.path, this)
     check(outWidth > 0 && outHeight > 0)
   }
-  private val exif = runCatching { Exif(file) }.getOrNull()
+  internal val exif = runCatching { Exif(file) }.getOrNull()
   private val degrees = exif?.rotationDegrees ?: 0
   private val flipped = exif?.isFlipped == true
   val width = if (degrees % 180 == 0) bounds.outWidth else bounds.outHeight
   val height = if (degrees % 180 == 0) bounds.outHeight else bounds.outWidth
   val dimensions = "$width × $height"
   val type = bounds.outMimeType?.substringAfter('/')?.uppercase().orEmpty()
+  val editable = type in setOf("JPEG", "PNG", "WEBP") && exif != null
   val format = when {
     type == "JPEG" && degrees == 0 && !flipped -> "JPEG"
     type in setOf("JPEG", "PNG", "HEIC", "HEIF", "AVIF", "WEBP") -> "PNG"

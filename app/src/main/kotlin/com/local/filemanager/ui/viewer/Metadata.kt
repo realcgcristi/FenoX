@@ -55,10 +55,21 @@ fun Metadata(path: String, onSaved: () -> Unit = {}, onDismiss: () -> Unit) {
   val result by produceState<Result<Photo>?>(null, path) {
     value = withContext(Dispatchers.IO) { runCatching { Photo(File(path)) } }
   }
+  var editing by remember(path) { mutableStateOf(false) }
   var saving by remember(path) { mutableStateOf(false) }
   var copy by remember(path) { mutableStateOf<StorageItem?>(null) }
   var failure by remember(path) { mutableStateOf<Int?>(null) }
 
+  val loaded = result?.getOrNull()
+  if (editing && loaded != null) {
+    EditMetadata(loaded, { editing = false }) {
+      copy = it
+      failure = null
+      editing = false
+      onSaved()
+    }
+    return
+  }
   BrowserSheet(stringResource(R.string.image_metadata), onDismiss) {
     val photo = result?.getOrNull()
     val saved = copy
@@ -74,6 +85,9 @@ fun Metadata(path: String, onSaved: () -> Unit = {}, onDismiss: () -> Unit) {
           Value(Icons.Rounded.Place, photo.gps)
           Value(Icons.Rounded.Tune, photo.software)
         }
+      }
+      if (photo.editable && saved == null && !saving) {
+        TextButton({ editing = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.meta_edit)) }
       }
       when {
         saving -> LoadingBar(Modifier.fillMaxWidth().padding(vertical = 12.dp))
