@@ -265,7 +265,7 @@ internal suspend fun Recipe.sample(repo: FileRepository, entry: FileEntry): Samp
   }
 }
 
-internal suspend fun Recipe.save(repo: FileRepository, entry: FileEntry, folder: File, parent: String): Output {
+internal suspend fun Recipe.save(repo: FileRepository, entry: FileEntry, folder: File, parent: String, name: String? = null): Output {
   try {
     val photo = entry.original(repo.root)
     check(folder.available(repo.root) && stamp(folder.path, true) == parent)
@@ -275,7 +275,7 @@ internal suspend fun Recipe.save(repo: FileRepository, entry: FileEntry, folder:
       checkNotNull(identity)
       encode(photo, stage)
       val base = entry.name.substringBeforeLast('.').trim().ifEmpty { "FenoX" }
-      val target = FileOperations.uniqueDestination(folder, "$base.${format.extension}", false)
+      val target = FileOperations.uniqueDestination(folder, name ?: "$base.${format.extension}", false)
       check(FileOperations.isValidName(target.name))
       val job = currentCoroutineContext()
       job.ensureActive()

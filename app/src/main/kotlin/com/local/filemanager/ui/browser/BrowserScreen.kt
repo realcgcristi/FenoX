@@ -2283,6 +2283,7 @@ private fun SelectionActionBar(
           Option(R.string.transfer_move_to, Icons.Rounded.DriveFileMove) {
             run { transfer = FileClipboardState(ClipboardMode.Cut, selectedEntries.map { it.path }) }
           }
+          Tools(selectedEntries) { run(clear) }
           ImageOption(selectedEntries) { run(clear) }
           if (selectedEntries.any { it.reviewable() }) SheetAction(
             text = { Text(stringResource(R.string.storage_review)) },

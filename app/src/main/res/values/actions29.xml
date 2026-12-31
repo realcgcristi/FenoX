@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="custom_actions">Custom actions</string>
+    <string name="custom_trash">Move originals to Trash after saving converted images</string>
+    <string name="custom_start">Run action</string>
+</resources>
