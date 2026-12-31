@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -238,8 +239,9 @@ private fun Modifier.ribbon(index: Int, active: Boolean, mirror: Boolean) = grap
 }
 
 @Composable
-private fun Rail(index: Int, label: String, current: Int, modifier: Modifier, turn: (Int) -> Unit) {
+private fun Rail(index: Int, label: String, current: Int, width: Dp, modifier: Modifier, turn: (Int) -> Unit) {
   val active = current == index
+  val cap = with(LocalDensity.current) { (width * .76f).toSp().value }.coerceAtMost(if (active) 23f else 20f)
   val reverse = (index > current) != (LocalLayoutDirection.current == LayoutDirection.Rtl)
   val source = remember { MutableInteractionSource() }
   val pressed by source.collectIsPressedAsState()
@@ -258,7 +260,7 @@ private fun Rail(index: Int, label: String, current: Int, modifier: Modifier, tu
       BasicText(label.lowercase(Locale.getDefault()), maxLines = 1, overflow = TextOverflow.Ellipsis,
         style = headingType.copy(lineHeight = TextUnit.Unspecified, color = if (active) face else Color(0xFF464849),
           shadow = Shadow(Color.White.copy(.85f), Offset(1f, -1f), 1f)),
-        autoSize = TextAutoSize.StepBased(9.sp, if (active) 23.sp else 20.sp, 1.sp))
+        autoSize = TextAutoSize.StepBased(minOf(cap, 9f).sp, cap.sp, 1.sp))
     }
   }
 }
@@ -400,13 +402,14 @@ private fun Option(link: HomeLink, picked: Boolean, dark: Boolean, wide: Boolean
 
 @Composable
 private fun Tray(link: HomeLink, dark: Boolean, height: Dp, picked: Boolean, select: () -> Unit) {
+  val band = maxOf(27.dp * LocalDensity.current.fontScale, height * .57f).coerceIn(36.dp, height)
   Row(Modifier.fillMaxWidth().height(height).onFocusChanged { if (it.isFocused) select() }
     .clickable(role = Role.Button) {
       select()
       link.open()
     }.semantics { selected = picked }
     .padding(start = 4.dp).drawWithCache {
-      val area = size.height * .57f
+      val area = band.toPx().coerceAtMost(size.height)
       val start = size.height * .15f
       val top = Offset(start, (size.height - area) / 2)
       val slot = Size(size.width - start, area)
@@ -420,12 +423,13 @@ private fun Tray(link: HomeLink, dark: Boolean, height: Dp, picked: Boolean, sel
           style = Stroke(1.dp.toPx()))
       }
     }, verticalAlignment = Alignment.CenterVertically) {
-    Box(Modifier.size(height * .85f).clip(CircleShape).background(
+    Box(Modifier.size(minOf(height * .85f, 50.dp)).clip(CircleShape).background(
       Brush.verticalGradient(listOf(Color.Black.copy(.2f), Color.White.copy(.09f), Color.Black.copy(.12f))))
       .border(1.dp, Color.Black.copy(.21f), CircleShape), contentAlignment = Alignment.Center) {
       Relief(link, Modifier.fillMaxSize(.55f))
     }
-    Legend(link.title, tone(dark), Modifier.weight(1f).padding(start = 6.dp, end = 12.dp), size = 16, min = 10)
+    Legend(link.title, tone(dark), Modifier.weight(1f).padding(start = 5.dp, end = 12.dp).heightIn(max = band),
+      size = 15, lines = 2, min = 9)
   }
 }
 
@@ -829,7 +833,7 @@ internal fun Blades(
           if (access) search else grant, refresh, remove, launch)
       }
       for ((index, title) in titles.withIndex()) {
-        Rail(index, title, pager.currentPage, Modifier.width(rail).fillMaxHeight().offset {
+        Rail(index, title, pager.currentPage, rail, Modifier.width(rail).fillMaxHeight().offset {
           val travel = (index - position()).coerceIn(0f, 1f)
           IntOffset((outer + rail * index + span * travel).roundToPx(), 0)
         }, ::turn)
