@@ -169,7 +169,7 @@ fun HomeScreen(
   val hasAccess by viewModel.hasAccess.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
   val upgrading = upgrade(hasAccess && active)
-  UpdateNotice(hasAccess && !upgrading, snackbarHostState)
+  UpdateNotice(hasAccess && active && !upgrading, snackbarHostState)
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 

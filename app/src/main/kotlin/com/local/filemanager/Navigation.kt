@@ -84,6 +84,7 @@ import com.local.filemanager.ui.analysis.StoragePage
 import com.local.filemanager.ui.browser.BrowserScreen
 import com.local.filemanager.ui.browser.BrowserViewModel
 import com.local.filemanager.ui.browser.TransferBar
+import com.local.filemanager.ui.browser.CopyRecovery
 import com.local.filemanager.ui.browser.TransferFeedback
 import com.local.filemanager.ui.home.Library
 import com.local.filemanager.ui.home.TrashScreen
@@ -157,6 +158,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
   val metro = LocalMetro.current
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
+  val recovering = CopyRecovery()
   Recovery()
   var review by remember { mutableStateOf<List<FileEntry>?>(null) }
   fun reviewMedia(files: List<FileEntry>) {
@@ -273,7 +275,7 @@ private fun Destinations(settingsStore: SettingsStore) {
               val vm: HomeViewModel = viewModel { HomeViewModel(FileRepository(appContext)) }
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               HomeScreen(
-                active = currentKey == Home,
+                active = currentKey == Home && !recovering,
                 onOpenFolder = { path -> browse(path ?: root) },
                 onProviders = { backStack.add(Connections(it)) },
                 onTrash = { backStack.add(Bin) },

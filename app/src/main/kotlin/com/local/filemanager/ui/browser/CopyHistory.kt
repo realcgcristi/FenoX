@@ -168,20 +168,22 @@ private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: ()
 }
 
 @Composable
-internal fun CopyRecovery() {
+internal fun CopyRecovery(): Boolean {
   val context = LocalContext.current
   val hidden by SettingsStore.get(context).hidden.collectAsStateWithLifecycle()
   val repository = remember(context) { FileRepository(context) }
   var access by remember { mutableStateOf(repository.hasStorageAccess()) }
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { access = repository.hasStorageAccess() }
-  if (!access) return
+  if (!access) return false
+  var defer by remember(hidden) { mutableStateOf(true) }
   var jobs by remember(hidden) { mutableStateOf(emptyList<Receipt>()) }
   LaunchedEffect(hidden) {
     jobs = withContext(Dispatchers.IO) {
       runCatching { Receipts.get(context).list(hidden).filter { it.interrupted } }.getOrDefault(emptyList())
     }
+    defer = jobs.isNotEmpty()
   }
-  if (jobs.isEmpty()) return
+  if (jobs.isEmpty()) return defer
   BrowserSheet(stringResource(R.string.copy_interrupted), { jobs = emptyList() }) {
     Detail(stringResource(R.string.verify_resume))
     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
@@ -191,6 +193,7 @@ internal fun CopyRecovery() {
     }
     TextButton(onClick = { jobs = emptyList() }) { Text(stringResource(R.string.rename_cancel)) }
   }
+  return true
 }
 
 @Composable

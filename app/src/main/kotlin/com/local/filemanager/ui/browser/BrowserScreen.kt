@@ -687,7 +687,6 @@ private fun Controls(transfer: Transfer, progress: Progress?) {
 @Composable
 internal fun TransferFeedback(active: Boolean, modifier: Modifier = Modifier) {
   PasteReview()
-  CopyRecovery()
   val host = remember { SnackbarHostState() }
   val context = LocalContext.current
   val undoLabel = stringResource(R.string.editor_undo)
