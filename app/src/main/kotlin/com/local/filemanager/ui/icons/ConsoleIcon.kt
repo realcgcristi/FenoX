@@ -68,6 +68,11 @@ private fun wii(name: String) = when (name) {
 @Composable
 internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
   if (style == Style.Ios6) return IosIcon(name, modifier)
+  if (style == Style.Ps2) when (name) {
+    "drive", "storage", "folder" -> return com.local.filemanager.ui.home.Ps2Card(modifier)
+    "disc", "audio", "video", "music", "movies" -> return com.local.filemanager.ui.home.Ps2Disc(modifier)
+    "settings", "preferences", "recent" -> return com.local.filemanager.ui.home.Ps2Clock(modifier)
+  }
   val image = when (style) {
     Style.Vita -> vita(name)
     Style.ThreeDS -> ds(name)
@@ -94,6 +99,17 @@ internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
     }
     else -> {
       val glyph = when (name) {
+        "drive", "storage" -> Icons.Rounded.Storage
+        "network", "language" -> Icons.Rounded.Language
+        "downloads", "update" -> Icons.Rounded.Download
+        "recent" -> Icons.Rounded.Schedule
+        "settings", "preferences" -> Icons.Rounded.Settings
+        "image", "pictures" -> Icons.Rounded.PhotoCamera
+        "music", "audio", "disc" -> Icons.Rounded.MusicNote
+        "remote" -> Icons.Rounded.Computer
+        "apps", "applications" -> Icons.Rounded.Apps
+        "new" -> Icons.Rounded.NewReleases
+        "bell" -> Icons.Rounded.Notifications
         "search" -> Icons.Rounded.Search
         "trash" -> Icons.Rounded.Delete
         "appearance" -> Icons.Rounded.Palette
@@ -105,7 +121,7 @@ internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
         "folder", "smart", "zips" -> Icons.Rounded.Folder
         else -> Icons.AutoMirrored.Rounded.InsertDriveFile
       }
-      Icon(glyph, null, area, tint = MaterialTheme.colorScheme.primary)
+      Icon(glyph, null, area, tint = if (style == Style.Sense) Color(0xffe6e6e6) else MaterialTheme.colorScheme.primary)
     }
   }
 }

@@ -378,6 +378,30 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
   }
   if (style.classic) {
     val key = area.size(40.dp, 35.dp)
+    if (style == Style.Luna && !active) {
+      val art = when (label) {
+        R.string.folder_previous -> "back"
+        R.string.folder_next -> "forward"
+        R.string.navigate_up -> "up"
+        R.string.grid_view -> "grid"
+        R.string.list_view -> "list"
+        R.string.quick_look -> "pictures"
+        R.string.search -> "search"
+        R.string.refresh -> "refresh"
+        R.string.settings -> "settings"
+        R.string.new_folder -> "folders"
+        R.string.tabs -> "tabs"
+        R.string.recent_opened -> "history"
+        R.string.action_delete -> "trash"
+        R.string.folder_history -> "folder"
+        R.string.action_add_bookmark -> "favorites"
+        else -> null
+      }
+      if (art != null) {
+        com.local.filemanager.ui.home.LunaIcon(art, 25.dp, area)
+        return
+      }
+    }
     val color = if (active) Color.White else LocalContentColor.current
     val box = if (active || style == Style.Ios6) key.consoleKey(style, down, selected) else key
     Box(box, contentAlignment = Alignment.Center) {

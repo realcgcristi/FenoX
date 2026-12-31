@@ -211,6 +211,20 @@ internal fun FinderTransfers(
 
 @Composable
 internal fun FinderDock(content: @Composable RowScope.() -> Unit) {
+  val style = LocalConsole.current
+  if (style?.classic == true) {
+    val bar = when (style) {
+      Style.Luna -> com.local.filemanager.ui.home.LunaPaint.bar
+      Style.Ios6, Style.Sense -> com.local.filemanager.ui.theme.iosBlack
+      else -> null
+    }
+    val dock = if (bar == null) Modifier.alloy() else Modifier.background(bar)
+    CompositionLocalProvider(LocalContentColor provides Color.White) {
+      Row(dock.fillMaxWidth().navigationBarsPadding().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically, content = content)
+    }
+    return
+  }
   if (LocalConsole.current == Style.Palm) {
     val pill = RoundedCornerShape(26.dp)
     Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 10.dp, vertical = 6.dp),

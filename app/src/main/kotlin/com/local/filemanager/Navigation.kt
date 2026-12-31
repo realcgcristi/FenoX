@@ -233,7 +233,8 @@ private fun Destinations(settingsStore: SettingsStore) {
   val aqua = LocalAqua.current
   val console = LocalConsole.current
   val channel = androidx.compose.runtime.saveable.rememberSaveable(console) { mutableStateOf<String?>(null) }
-  com.local.filemanager.ui.theme.Immersive(console != null && currentKey == Home)
+  com.local.filemanager.ui.theme.Immersive(console != null && currentKey == Home &&
+    console != Style.Ios6 && console != Style.Sense)
   if (console != null && !independent) {
     val music by settingsStore.music.collectAsStateWithLifecycle()
     val menu = currentKey == Home || currentKey == Settings

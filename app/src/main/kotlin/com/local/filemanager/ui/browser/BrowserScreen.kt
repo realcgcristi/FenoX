@@ -2025,9 +2025,24 @@ private fun BrowserBar(
   actions: @Composable RowScope.() -> Unit,
 ) {
   if (LocalAqua.current) {
-    Column(Modifier.fillMaxWidth().statusBarsPadding()) {
-      val console = LocalConsole.current
+    val console = LocalConsole.current
+    val top = when (console) {
+      Style.Luna -> Color(0xff1958cb)
+      Style.Ios6 -> Color(0xff344969)
+      Style.Walkman -> Color(0xff812200)
+      Style.Sense, Style.Ps2 -> Color.Black
+      else -> Color.Transparent
+    }
+    Column(Modifier.fillMaxWidth().background(top).statusBarsPadding()) {
       if (console == null || console == Style.Vita) AquaTitle(folder)
+      if (console?.classic == true && !selecting && !searching) {
+        AquaTitle {
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            if (console == Style.Luna) com.local.filemanager.ui.home.LunaIcon("folder", 23.dp)
+            Text(folder, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          }
+        }
+      }
       if (!selecting && !searching) path()
       AquaBar {
         if (searching || selecting) {
