@@ -44,6 +44,8 @@ import com.local.filemanager.data.Style
 import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.aquaBlue
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
@@ -74,6 +76,27 @@ fun AudioCoverArt(
   }
 
   val glass = LocalGlass.current
+  if (LocalAqua.current && bitmap == null) {
+    val disc = remember {
+      Brush.sweepGradient(listOf(Color(0xFFA8ABB1), Color.White, Color(0xFFB5D9EE), Color(0xFF91949B),
+        Color(0xFFEEEAE2), Color.White, Color(0xFFADB8CE), Color(0xFF9A9DA1), Color.White, Color(0xFFA8ABB1)))
+    }
+    Box(modifier.background(disc, CircleShape).border(1.dp, Color.White.copy(.65f), CircleShape),
+      contentAlignment = Alignment.Center) {
+      Box(Modifier.fillMaxSize(.29f).border(1.dp, Color(0xFF71747A), CircleShape).padding(2.dp)
+        .background(Color(0xFFFBFBFD), CircleShape))
+      Box(Modifier.fillMaxSize(.13f).background(Color(0xFF17191D), CircleShape))
+      Icon(Icons.Rounded.MusicNote, null, Modifier.fillMaxSize(.88f)
+        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithCache {
+          onDrawWithContent {
+            drawContent()
+            drawRect(aquaBlue, blendMode = BlendMode.SrcIn)
+          }
+        })
+    }
+    return
+  }
   if (LocalXmb.current) {
     val shape = RoundedCornerShape(4.dp)
     Box(modifier.shadow(10.dp, shape).border(2.dp, Color.White.copy(.91f), shape).padding(2.dp)
@@ -128,7 +151,11 @@ internal fun Album(uri: String?, side: Dp, radius: Dp) {
       }
     }
     Style.Metro -> AudioCoverArt(uri, Modifier.size(side), cornerRadius = 0.dp)
-    Style.Xmb, Style.Aero -> {
+    Style.Aqua, Style.Xmb, Style.Aero -> {
+      if (style == Style.Aqua && side <= 60.dp) {
+        AudioCoverArt(uri, Modifier.size(side), cornerRadius = 2.dp)
+        return
+      }
       val aero = style == Style.Aero
       val cover = side * if (aero) .85f else .8f
       val edge = RoundedCornerShape(3.dp)

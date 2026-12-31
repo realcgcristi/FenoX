@@ -28,6 +28,7 @@ internal fun playerStyle(): Style? = when {
   LocalDots.current -> Style.Dots
   LocalMetro.current -> Style.Metro
   LocalAero.current -> Style.Aero
+  LocalAqua.current -> Style.Aqua
   LocalXmb.current -> Style.Xmb
   else -> null
 }
@@ -38,8 +39,30 @@ private val blue = Brush.verticalGradient(0f to Color(0xFF8DDEFF), .46f to Color
 private val steel = Brush.verticalGradient(0f to Color(0xED6C839F), .48f to Color(0xEB344B67),
   .51f to Color(0xF011213A), 1f to Color(0xED283E58))
 private val console = Brush.verticalGradient(listOf(Color(0xAD46505F), Color(0xDC090E17)))
+private val quicktime = Brush.verticalGradient(0f to Color(0xDE555659), .035f to Color(0xE437383B),
+  .52f to Color(0xD91D1D1F), 1f to Color(0xD9060607))
+private val nickel = Brush.verticalGradient(0f to Color.White, .52f to Color(0xFFC1C3C6), 1f to Color(0xFFEBECEE))
+private val graphite = Brush.verticalGradient(0f to Color(0xFF646569), .54f to Color(0xFF353639), 1f to Color(0xFF505154))
+private val ice = Brush.verticalGradient(0f to Color(0xFF83979E), .06f to Color(0xFFBFDBE4),
+  .53f to Color(0xFFE7F7FA), 1f to Color(0xFFC7DEE4))
+private val midnight = Brush.verticalGradient(listOf(Color(0xFF0A171D), Color(0xFF243F4B), Color(0xFF10232B)))
 
+@Composable
+internal fun Modifier.lcd(): Modifier {
+  val dark = AquaNight
+  val edge = RoundedCornerShape(6.dp)
+  return border(1.dp, Color.White.copy(if (dark) .20f else .68f), edge).padding(1.dp)
+    .background(if (dark) midnight else ice, edge).border(1.dp, Color.Black.copy(.55f), edge)
+}
+
+@Composable
 internal fun Modifier.controls(style: Style?, video: Boolean = false): Modifier {
+  if (style == Style.Aqua) {
+    val edge = RoundedCornerShape(if (video) 10.dp else 7.dp)
+    val frame = shadow(4.dp, edge)
+    return if (video) frame.background(quicktime).border(1.dp, Color.White.copy(.28f), edge)
+      else frame.alloy().border(1.dp, Color.Black.copy(.44f), edge)
+  }
   val shape = if (style == Style.Aero) RoundedCornerShape(8.dp) else RoundedCornerShape(2.dp)
   return when (style) {
     Style.Aero, Style.Xmb -> clip(shape).background(if (style == Style.Aero) steel else console)
@@ -64,7 +87,10 @@ internal fun Transport(
   val colors = MaterialTheme.colorScheme
   val source = remember { MutableInteractionSource() }
   val down by source.collectIsPressedAsState()
+  val motion = LocalMotion.current
+  val dark = AquaNight
   val ink = when {
+    style == Style.Aqua && down -> Color.White
     video || style == Style.Aero || style == Style.Xmb || style == Style.Dots && main -> Color.White
     else -> colors.onSurface
   }
@@ -72,7 +98,7 @@ internal fun Transport(
   val target = Modifier.size(diameter).label(label)
     .clickable(source, null, enabled, role = Role.Button, onClick = click)
     .graphicsLayer {
-      scaleX = if (down) .91f else 1f
+      scaleX = if (down && motion) .91f else 1f
       scaleY = scaleX
       alpha = if (!enabled) .37f else if (down) .76f else 1f
     }
@@ -83,6 +109,10 @@ internal fun Transport(
     Style.Aero -> if (main) Modifier.padding(2.dp).shadow(4.dp, CircleShape).background(silver, CircleShape)
       .padding(3.dp).border(1.dp, Color(0xFF0B406D), CircleShape).background(blue, CircleShape)
       else Modifier.padding(5.dp).border(1.dp, Color.White.copy(.42f), CircleShape).background(steel, CircleShape)
+    Style.Aqua -> if (video) Modifier else Modifier.padding(if (compact && !main) 6.dp else 3.dp)
+      .shadow(2.dp, CircleShape).background(if (down) aquaBlue else if (dark) graphite else nickel)
+      .border(1.dp, Color.Black.copy(.58f), CircleShape).padding(1.dp)
+      .border(1.dp, Color.White.copy(if (dark) .23f else .77f), CircleShape)
     else -> if (main) Modifier.background(Brush.radialGradient(listOf(Color.White.copy(.52f), Color.Transparent))) else Modifier
   }
   Box(target.then(plate), contentAlignment = Alignment.Center) { content(ink) }
@@ -119,6 +149,7 @@ internal fun Timeline(
     Style.Dots -> Signal
     Style.Metro -> MaterialTheme.colorScheme.primaryContainer
     Style.Aero -> Color(0xFF36BDFF)
+    Style.Aqua -> if (video) Color(0xFFF0F0F0) else ink.copy(.72f)
     else -> ink
   }
   val shape = if (style == Style.Metro) RectangleShape else CircleShape
@@ -131,6 +162,7 @@ internal fun Timeline(
       val handle = when (style) {
         Style.Metro -> Modifier.size(7.dp, 19.dp).background(ink)
         Style.Aero -> Modifier.size(15.dp).background(silver, shape).padding(2.dp).background(blue, shape)
+        Style.Aqua -> Modifier.size(14.dp).shadow(2.dp, shape).background(nickel).border(1.dp, Color(0xFF515359), shape)
         Style.Xmb -> Modifier.size(11.dp).shadow(3.dp, shape).background(ink, shape)
         else -> Modifier.size(13.dp).background(Signal, shape)
       }
@@ -151,10 +183,12 @@ internal fun Rail(style: Style?, value: Float, ink: Color, accent: Color, compac
   val shape = if (style == Style.Metro) RectangleShape else CircleShape
   val depth = when (style) {
     Style.Aero -> 7.dp
+    Style.Aqua -> if (compact) 4.dp else 6.dp
     Style.Metro -> 5.dp
     else -> 3.dp
   }
   val track = if (style == Style.Aero) Modifier.border(1.dp, Color(0x7780B3D9), shape).background(Color(0xCD081830))
+    else if (style == Style.Aqua) Modifier.background(ink.copy(.18f)).border(1.dp, Color.Black.copy(.32f), shape)
     else Modifier.background(ink.copy(.30f))
   Box(Modifier.fillMaxWidth().height(depth).clip(shape).then(track)) {
     Spacer(Modifier.fillMaxHeight().fillMaxWidth(value.coerceIn(0f, 1f)).background(accent))

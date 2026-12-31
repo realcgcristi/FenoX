@@ -45,6 +45,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.AeroHeading
+import com.local.filemanager.ui.theme.AquaBar
+import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.AquaTool
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -54,6 +57,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.geometry.Offset
@@ -120,6 +124,7 @@ internal fun AudioPlayerContent(
   val glass = LocalGlass.current
   val style = playerStyle()
   val xmb = style == Style.Xmb
+  val aqua = style == Style.Aqua
   var lyrics by rememberSaveable { mutableStateOf(false) }
   if (lyrics && state.hasTrack) {
     LyricsScreen(state, onTogglePlay, onPrevious, onNext, onSeek, { lyrics = false }, modifier)
@@ -138,7 +143,16 @@ internal fun AudioPlayerContent(
         }
       }
       if (LocalAero.current) AeroHeading(stringResource(R.string.player_now_playing), onBack, "MusicNote", commands)
-      else if (style != null) {
+      else if (aqua) Column(Modifier.statusBarsPadding()) {
+        AquaTitle(stringResource(R.string.player_now_playing))
+        AquaBar {
+          AquaTool(R.string.player_back, onBack) { BackArrowGlyph() }
+          Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Speed(state) }
+          Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Timer(state) }
+          AquaTool(R.string.lyrics, { lyrics = true }, state.hasTrack) { Icon(Icons.Rounded.Lyrics, null) }
+          Queue(state)
+        }
+      } else if (style != null) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 6.dp),
           verticalAlignment = Alignment.CenterVertically) {
           IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) { BackArrowGlyph() }
@@ -171,14 +185,22 @@ internal fun AudioPlayerContent(
       )
     },
   ) { padding ->
+    val stage = when {
+      !aqua -> Modifier.padding(horizontal = 16.dp)
+      MaterialTheme.colorScheme.background == Color.Black -> Modifier.background(Color.Black)
+      else -> Modifier.background(remember { Brush.radialGradient(listOf(Color(0xFF303238), Color(0xFF050505))) })
+    }
     BoxWithConstraints(
       modifier = Modifier.fillMaxSize().ground()
-        .padding(padding).padding(horizontal = 16.dp),
+        .padding(padding).then(stage),
       contentAlignment = Alignment.Center,
     ) {
       val wide = maxWidth >= 540.dp && maxWidth > maxHeight
-      val controls = @Composable {
+      val panel = @Composable {
         Controls(state, onTogglePlay, onPrevious, onNext, onSeek, onToggleShuffle, onCycleRepeat, wide)
+      }
+      val controls = @Composable {
+        if (aqua) AquaBar { panel() } else panel()
       }
       if (wide) {
         Row(
@@ -191,19 +213,19 @@ internal fun AudioPlayerContent(
               val side = minOf(maxWidth, maxHeight)
               if (side > 0.dp) Album(state.artworkUri, side, 24.dp)
             }
-            Track(state)
+            if (!aqua) Track(state)
             Spacer(Modifier.height(8.dp))
           }
           Box(Modifier.weight(1.1f).verticalScroll(rememberScrollState())) { controls() }
         }
       } else {
         Column(
-          Modifier.widthIn(max = 480.dp).fillMaxSize(),
+          (if (aqua) Modifier else Modifier.widthIn(max = 480.dp)).fillMaxSize(),
           horizontalAlignment = Alignment.CenterHorizontally,
         ) {
           if (style == Style.Metro) Track(state)
           BoxWithConstraints(
-            modifier = Modifier.weight(1f).padding(vertical = 12.dp),
+            modifier = Modifier.weight(1f).widthIn(max = 480.dp).padding(vertical = 12.dp),
             contentAlignment = Alignment.Center,
           ) {
             val side = minOf(maxWidth, maxHeight)
@@ -241,14 +263,7 @@ private fun Controls(
     Player.REPEAT_MODE_ALL -> R.string.player_repeat_all
     else -> R.string.player_repeat_off
   }
-  Column(
-    modifier = Modifier.fillMaxWidth().padding(vertical = if (wide) 4.dp else 16.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
-  ) {
-    if (!wide && style != Style.Metro) {
-      Track(state)
-      Spacer(Modifier.height(12.dp))
-    }
+  val timeline: @Composable (Modifier) -> Unit = { track ->
     Timeline(
       value = scrub ?: if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f,
       onValueChange = { scrub = it },
@@ -258,15 +273,56 @@ private fun Controls(
       },
       colors = SliderDefaults.colors(inactiveTrackColor = colors.outline),
       enabled = state.hasTrack && state.seekable && duration > 0,
-      modifier = Modifier.fillMaxWidth().label(R.string.player_seek),
+      modifier = track.label(R.string.player_seek),
     )
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-      Timecode(formatDuration(position), muted)
-      Timecode(if (duration > 0L) formatDuration(duration) else "--:--", muted)
+  }
+  val total = if (duration > 0L) formatDuration(duration) else "--:--"
+  val aqua = style == Style.Aqua
+  val shuffle = @Composable {
+    IconButton(onClick = onToggleShuffle, enabled = state.hasTrack,
+      modifier = Modifier.label(R.string.player_shuffle).semantics { selected = state.shuffle }) {
+      ShuffleGlyph(tint = if (state.shuffle) colors.primary else muted.copy(.72f))
     }
-    Spacer(Modifier.height(if (wide) 6.dp else 16.dp))
+  }
+  val cycle = @Composable {
+    IconButton(onClick = onCycleRepeat, enabled = state.hasTrack, modifier = Modifier.label(repeat)) {
+      RepeatGlyph(tint = if (state.repeatMode == Player.REPEAT_MODE_OFF) muted.copy(.72f) else colors.primary,
+        one = state.repeatMode == Player.REPEAT_MODE_ONE)
+    }
+  }
+  Column(
+    modifier = Modifier.fillMaxWidth().padding(vertical = if (wide) 4.dp else if (aqua) 10.dp else 16.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+  ) {
+    if (aqua) {
+      Column(Modifier.widthIn(max = 540.dp).fillMaxWidth().padding(horizontal = 10.dp).lcd()
+        .padding(top = 9.dp, start = 10.dp, end = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          shuffle()
+          Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Track(state) }
+          cycle()
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          Timecode(formatDuration(position), colors.onSurface)
+          timeline(Modifier.weight(1f))
+          Timecode(total, colors.onSurface)
+        }
+      }
+    } else {
+      if (!wide && style != Style.Metro) {
+        Track(state)
+        Spacer(Modifier.height(12.dp))
+      }
+      timeline(Modifier.fillMaxWidth())
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Timecode(formatDuration(position), muted)
+        Timecode(total, muted)
+      }
+    }
+    Spacer(Modifier.height(if (wide || aqua) 6.dp else 16.dp))
     if (style != null) {
-      Row(Modifier.fillMaxWidth().controls(style).padding(vertical = 3.dp),
+      val bar = if (aqua) Modifier.widthIn(max = 400.dp) else Modifier.controls(style)
+      Row(bar.fillMaxWidth().padding(vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
         Transport(style, R.string.player_previous, onPrevious, state.hasTrack && (state.hasPrevious || state.seekable && position > 3_000L)) {
           SkipPreviousGlyph(Modifier.size(26.dp), it)
@@ -305,6 +361,7 @@ private fun Controls(
         modifier = Modifier.label(R.string.player_next),
       ) { SkipNextGlyph(Modifier.size(32.dp), LocalContentColor.current) }
     }
+    if (aqua) return@Column
     Spacer(Modifier.height(if (wide) 8.dp else 22.dp))
     val rail = if (style != null) Modifier else if (glass) Modifier.crystal() else {
       Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
@@ -313,10 +370,7 @@ private fun Controls(
       Modifier.widthIn(max = 400.dp).fillMaxWidth().then(rail).padding(horizontal = 6.dp, vertical = 4.dp),
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      if (style != null) IconButton(onClick = onToggleShuffle, enabled = state.hasTrack,
-        modifier = Modifier.label(R.string.player_shuffle).semantics { selected = state.shuffle }) {
-        ShuffleGlyph(tint = if (state.shuffle) colors.primary else muted.copy(.72f))
-      } else FilledTonalIconToggleButton(
+      if (style != null) shuffle() else FilledTonalIconToggleButton(
         checked = state.shuffle,
         onCheckedChange = { onToggleShuffle() },
         enabled = state.hasTrack,
@@ -329,10 +383,7 @@ private fun Controls(
       ) { ShuffleGlyph(tint = LocalContentColor.current) }
       Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Speed(state) }
       Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Timer(state) }
-      if (style != null) IconButton(onClick = onCycleRepeat, enabled = state.hasTrack, modifier = Modifier.label(repeat)) {
-        RepeatGlyph(tint = if (state.repeatMode == Player.REPEAT_MODE_OFF) muted.copy(.72f) else colors.primary,
-          one = state.repeatMode == Player.REPEAT_MODE_ONE)
-      } else IconButton(
+      if (style != null) cycle() else IconButton(
         onClick = onCycleRepeat,
         enabled = state.hasTrack,
         modifier = Modifier.crystal(selected = state.repeatMode != Player.REPEAT_MODE_OFF).label(repeat),
@@ -378,6 +429,7 @@ private fun Track(state: AudioPlaybackState) {
         Style.Metro -> type.displaySmall
         Style.Dots -> type.headlineLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif)
         Style.Aero -> type.titleLarge
+        Style.Aqua -> type.titleMedium
         else -> type.headlineSmall
       },
       textAlign = align,
@@ -389,7 +441,11 @@ private fun Track(state: AudioPlaybackState) {
         text = listOfNotNull(state.artist ?: stringResource(R.string.player_unknown_artist), state.album)
           .joinToString(" · "),
         style = type.bodyMedium,
-        color = if (style == Style.Metro) MaterialTheme.colorScheme.primary else muted,
+        color = when (style) {
+          Style.Metro -> MaterialTheme.colorScheme.primary
+          Style.Aqua -> MaterialTheme.colorScheme.onSurface.copy(.84f)
+          else -> muted
+        },
         textAlign = align,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

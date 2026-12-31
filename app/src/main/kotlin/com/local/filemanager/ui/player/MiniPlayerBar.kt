@@ -89,9 +89,11 @@ fun MiniPlayerBar(
   val glass = LocalGlass.current
   val material = style == null && !glass
   val metro = style == Style.Metro
+  val aqua = style == Style.Aqua
   val colors = MaterialTheme.colorScheme
   val shape = RoundedCornerShape(when (style) {
     Style.Aero -> 8.dp
+    Style.Aqua -> 7.dp
     Style.Xmb -> 2.dp
     Style.Metro -> 0.dp
     Style.Dots -> 24.dp
@@ -111,7 +113,7 @@ fun MiniPlayerBar(
       shape = shape,
       contentColor = ink,
       color = when {
-        glass || chrome -> Color.Transparent
+        glass || chrome || aqua -> Color.Transparent
         metro -> colors.surfaceContainerHigh
         style == Style.Dots -> colors.surfaceContainer
         else -> colors.surfaceContainerHighest
@@ -130,7 +132,8 @@ fun MiniPlayerBar(
             )
           }
         } else Album(state.artworkUri, if (chrome) 54.dp else 48.dp, 12.dp)
-        Column(Modifier.weight(1f)) {
+        val display = if (aqua) Modifier.lcd().padding(horizontal = 8.dp, vertical = 6.dp) else Modifier
+        Column(Modifier.weight(1f).then(display)) {
           Text(
             text = state.title ?: stringResource(R.string.player_unknown_title),
             style = if (metro) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleSmall,
@@ -149,7 +152,7 @@ fun MiniPlayerBar(
             Text(
               text = state.artist ?: stringResource(R.string.player_unknown_artist),
               style = MaterialTheme.typography.bodySmall,
-              color = if (chrome) ink.copy(.83f) else colors.onSurfaceVariant,
+              color = if (chrome || aqua) ink.copy(.83f) else colors.onSurfaceVariant,
               maxLines = 1,
               overflow = TextOverflow.Ellipsis,
             )

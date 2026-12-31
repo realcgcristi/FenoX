@@ -14,6 +14,7 @@ import com.local.filemanager.ui.theme.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.displayCutoutPadding
@@ -35,6 +37,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -99,6 +102,7 @@ import com.local.filemanager.data.formatDuration
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.data.Style
 import com.local.filemanager.ui.theme.AeroOrb
 import com.local.filemanager.ui.theme.Signal
@@ -152,6 +156,8 @@ fun VideoPlayerScreen(
   val glass = LocalGlass.current
   val style = playerStyle()
   val xmb = style == Style.Xmb
+  val aqua = style == Style.Aqua
+  val motion = LocalMotion.current
 
   // Seek-bar scrubbing; non-null while the thumb is being dragged (0..1).
   var scrubFraction by remember { mutableStateOf<Float?>(null) }
@@ -264,9 +270,9 @@ fun VideoPlayerScreen(
       )
       val wide = maxWidth >= 600.dp
       AnimatedVisibility(
-        visible = hudVisible && !locked,
-        enter = fadeIn(),
-        exit = if (locked) ExitTransition.None else fadeOut(),
+        visible = hudVisible && !locked && !aqua,
+        enter = if (motion) fadeIn() else EnterTransition.None,
+        exit = if (locked || !motion) ExitTransition.None else fadeOut(),
         modifier = Modifier.matchParentSize(),
       ) {
         val scrim = Color.Black.copy(alpha = if (glass) 0.20f else 0.76f)
@@ -284,6 +290,7 @@ fun VideoPlayerScreen(
       if (!state.error && tracks.enabled) {
         val controls = when {
           !hudVisible || locked -> 0.dp
+          aqua -> if (wide) 138.dp else 186.dp
           style != null && !wide && maxHeight >= 520.dp -> 210.dp
           style != null && wide && maxHeight >= 340.dp -> 142.dp
           wide -> 60.dp
@@ -417,8 +424,8 @@ fun VideoPlayerScreen(
 
     AnimatedVisibility(
       visible = locked && hudVisible,
-      enter = fadeIn(),
-      exit = fadeOut(),
+      enter = if (motion) fadeIn() else EnterTransition.None,
+      exit = if (motion) fadeOut() else ExitTransition.None,
       modifier = Modifier.align(Alignment.TopEnd).displayCutoutPadding().padding(12.dp),
     ) {
       TextButton(onClick = ::unlock, modifier = Modifier.plate()) {
@@ -431,15 +438,15 @@ fun VideoPlayerScreen(
     // Auto-hiding HUD.
     AnimatedVisibility(
       visible = hudVisible && !locked,
-      enter = fadeIn(),
-      exit = if (locked) ExitTransition.None else fadeOut(),
+      enter = if (motion) fadeIn() else EnterTransition.None,
+      exit = if (locked || !motion) ExitTransition.None else fadeOut(),
       modifier = Modifier.fillMaxSize(),
     ) {
       BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val wide = maxWidth >= 600.dp
         val controls = @Composable {
           Options(
-            embedded = wide && (glass || style != null),
+            embedded = aqua || wide && (glass || style != null),
             muted = state.volume == 0f,
             speed = state.speed,
             looping = state.looping,
@@ -467,7 +474,7 @@ fun VideoPlayerScreen(
             .fillMaxWidth()
             .displayCutoutPadding()
             .padding(horizontal = if (glass) 12.dp else 6.dp, vertical = if (glass) 10.dp else 4.dp)
-            .controls(style.takeIf { it == Style.Aero }, video = true).crystal(dark = true),
+            .controls(style.takeIf { it == Style.Aero || aqua }, video = true).crystal(dark = true),
           verticalAlignment = Alignment.CenterVertically,
         ) {
           if (style == Style.Aero) AeroOrb(true, R.string.player_back, onBack)
@@ -484,6 +491,7 @@ fun VideoPlayerScreen(
               Style.Dots -> MaterialTheme.typography.titleLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif)
               Style.Metro -> MaterialTheme.typography.headlineSmall
               Style.Xmb -> MaterialTheme.typography.titleLarge
+              Style.Aqua -> MaterialTheme.typography.titleSmall
               else -> MaterialTheme.typography.titleMedium
             },
             maxLines = 1,
@@ -540,7 +548,16 @@ fun VideoPlayerScreen(
               else -> PlayGlyph(icon)
             }
           }
-          if (style != null) {
+          val transport: @Composable (Style) -> Unit = { skin ->
+            Transport(skin, R.string.video_back, { jump(false) }, state.seekable, video = true) {
+              Icon(Icons.Rounded.Replay10, null, Modifier.size(26.dp), it)
+            }
+            Transport(skin, action, play, main = true, video = true) { glyph() }
+            Transport(skin, R.string.video_forward, { jump(true) }, state.seekable, video = true) {
+              Icon(Icons.Rounded.Forward10, null, Modifier.size(26.dp), it)
+            }
+          }
+          if (style != null && !aqua) {
             val docked = if (wide) maxHeight >= 340.dp else maxHeight >= 520.dp
             val bottom = if (!docked) 0.dp else if (wide) 60.dp else 122.dp
             Row(
@@ -549,15 +566,9 @@ fun VideoPlayerScreen(
               horizontalArrangement = Arrangement.spacedBy(14.dp),
               verticalAlignment = Alignment.CenterVertically,
             ) {
-              Transport(style, R.string.video_back, { jump(false) }, state.seekable, video = true) {
-                Icon(Icons.Rounded.Replay10, null, Modifier.size(26.dp), it)
-              }
-              Transport(style, action, play, main = true, video = true) { glyph() }
-              Transport(style, R.string.video_forward, { jump(true) }, state.seekable, video = true) {
-                Icon(Icons.Rounded.Forward10, null, Modifier.size(26.dp), it)
-              }
+              transport(style)
             }
-          } else {
+          } else if (style == null) {
             val buttons = IconButtonDefaults.filledIconButtonColors(
               containerColor = if (glass) Color.Transparent else Color.Black.copy(alpha = 0.72f),
               contentColor = Color.White,
@@ -598,23 +609,11 @@ fun VideoPlayerScreen(
               }
             }
           }
-        }
 
-        // Bottom bar: seek bar with times.
-        if (!state.error) {
           val duration = state.durationMs
           val position = scrubFraction?.let { (it * duration).toLong() } ?: state.positionMs
           val progress = if (duration > 0L) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
-          Row(
-            modifier = Modifier
-              .align(Alignment.BottomCenter)
-              .fillMaxWidth()
-              .displayCutoutPadding()
-              .padding(start = 12.dp, end = 12.dp, bottom = if (wide) 8.dp else 64.dp)
-              .crystal(dark = true)
-              .padding(horizontal = if (glass) 10.dp else 0.dp),
-            verticalAlignment = Alignment.CenterVertically,
-          ) {
+          val timeline: @Composable RowScope.() -> Unit = {
             Timecode(formatDuration(position), Color.White, Modifier.padding(horizontal = 4.dp))
             Timeline(
               video = true,
@@ -643,7 +642,30 @@ fun VideoPlayerScreen(
             )
             Timecode(if (duration > 0L) formatDuration(duration) else "--:--", Color.White, Modifier.padding(horizontal = 4.dp))
           }
-          if (!wide) {
+          if (aqua) {
+            Column(
+              Modifier.align(Alignment.BottomCenter).displayCutoutPadding().padding(12.dp)
+                .widthIn(max = 510.dp).fillMaxWidth().controls(style, video = true).padding(horizontal = 8.dp),
+              horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+              Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                transport(Style.Aqua)
+              }
+              Row(verticalAlignment = Alignment.CenterVertically, content = timeline)
+              if (!wide) controls()
+            }
+          } else Row(
+            modifier = Modifier
+              .align(Alignment.BottomCenter)
+              .fillMaxWidth()
+              .displayCutoutPadding()
+              .padding(start = 12.dp, end = 12.dp, bottom = if (wide) 8.dp else 64.dp)
+              .crystal(dark = true)
+              .padding(horizontal = if (glass) 10.dp else 0.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            content = timeline,
+          )
+          if (!wide && !aqua) {
             Box(Modifier.align(Alignment.BottomCenter).displayCutoutPadding().padding(bottom = 8.dp)) {
               controls()
             }
@@ -774,6 +796,7 @@ private fun DragHintOverlay(hint: DragHint, modifier: Modifier = Modifier) {
 @Composable
 private fun Modifier.plate(shape: RoundedCornerShape = RoundedCornerShape(50)): Modifier =
   if (playerStyle() == Style.Xmb) background(Brush.verticalGradient(listOf(Color(0xC1384555), Color(0xD709111B))), RoundedCornerShape(3.dp))
+  else if (playerStyle() == Style.Aqua) controls(Style.Aqua, video = true)
   else if (LocalGlass.current) crystal(shape, dark = true) else clip(shape).background(Color.Black.copy(alpha = 0.72f))
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {

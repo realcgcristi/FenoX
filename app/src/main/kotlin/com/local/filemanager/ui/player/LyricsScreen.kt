@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -78,6 +79,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.Style
 import com.local.filemanager.data.formatDuration
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
@@ -86,7 +88,12 @@ import com.local.filemanager.playback.betterLyrics
 import com.local.filemanager.playback.localLyrics
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
+import com.local.filemanager.ui.theme.AquaBar
+import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
 import kotlinx.coroutines.CancellationException
@@ -114,6 +121,7 @@ internal fun LyricsScreen(
   modifier: Modifier,
 ) {
   BackHandler(onBack = close)
+  val aqua = LocalAqua.current
   val context = LocalContext.current.applicationContext
   val settings = remember { SettingsStore.get(context) }
   val id = state.queue.getOrNull(state.currentIndex)?.mediaId
@@ -155,29 +163,37 @@ internal fun LyricsScreen(
   Scaffold(
     modifier = modifier,
     topBar = {
-      CenterAlignedTopAppBar(
+      val title = @Composable {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+          Text(state.title ?: stringResource(R.string.lyrics), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.titleMedium)
+          if (lyrics.lines.isNotEmpty()) {
+            val sync = when {
+              lyrics.words -> R.string.lyrics_words
+              lyrics.timed -> R.string.lyrics_lines
+              else -> R.string.lyrics_plain
+            }
+            Text(
+              stringResource(lyrics.source) + " · " + stringResource(sync),
+              style = MaterialTheme.typography.labelMedium,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+          }
+        }
+      }
+      if (aqua) Column(Modifier.statusBarsPadding()) {
+        AquaTitle(stringResource(R.string.lyrics))
+        AquaBar {
+          AquaTool(R.string.player_back, close) { BackArrowGlyph() }
+          Box(Modifier.weight(1f).padding(4.dp).lcd().padding(6.dp), contentAlignment = Alignment.Center) { title() }
+          AquaTool(R.string.lyrics_options, { options = true }) { Icon(Icons.Rounded.Tune, null) }
+        }
+      } else CenterAlignedTopAppBar(
         navigationIcon = {
           IconButton(onClick = close, modifier = Modifier.crystal().label(R.string.player_back)) { BackArrowGlyph() }
         },
-        title = {
-          Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(state.title ?: stringResource(R.string.lyrics), maxLines = 1, overflow = TextOverflow.Ellipsis,
-              style = MaterialTheme.typography.titleMedium)
-            if (lyrics.lines.isNotEmpty()) {
-              val sync = when {
-                lyrics.words -> R.string.lyrics_words
-                lyrics.timed -> R.string.lyrics_lines
-                else -> R.string.lyrics_plain
-              }
-              Text(
-                stringResource(lyrics.source) + " · " + stringResource(sync),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
-              )
-            }
-          }
-        },
+        title = title,
         actions = {
           IconButton(onClick = { options = true }, modifier = Modifier.crystal()) {
             Icon(Icons.Rounded.Tune, stringResource(R.string.lyrics_options))
@@ -213,15 +229,20 @@ internal fun LyricsScreen(
         }
       }
       Row(
-        Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(vertical = 8.dp).crystal().padding(horizontal = 8.dp),
+        Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(vertical = 8.dp)
+          .controls(if (aqua) Style.Aqua else null).crystal().padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        IconButton(onClick = previous, enabled = state.hasPrevious || state.seekable, modifier = Modifier.label(R.string.player_previous)) {
+        if (aqua) Transport(Style.Aqua, R.string.player_previous, previous, state.hasPrevious || state.seekable, compact = true) {
+          SkipPreviousGlyph(tint = it)
+        } else IconButton(onClick = previous, enabled = state.hasPrevious || state.seekable, modifier = Modifier.label(R.string.player_previous)) {
           SkipPreviousGlyph(Modifier.size(24.dp), LocalContentColor.current)
         }
         Playback(state, play, compact = true)
-        IconButton(onClick = next, enabled = state.hasNext, modifier = Modifier.label(R.string.player_next)) {
+        if (aqua) Transport(Style.Aqua, R.string.player_next, next, state.hasNext, compact = true) {
+          SkipNextGlyph(tint = it)
+        } else IconButton(onClick = next, enabled = state.hasNext, modifier = Modifier.label(R.string.player_next)) {
           SkipNextGlyph(Modifier.size(24.dp), LocalContentColor.current)
         }
         var scrub by remember(id) { mutableStateOf<Float?>(null) }
@@ -265,8 +286,11 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
     }
   }
   LaunchedEffect(drag) { if (drag && lyrics.timed) follow = false }
-  LaunchedEffect(active, follow) {
-    if (follow && lyrics.timed) scroll.animateScrollToItem(active.coerceAtLeast(0))
+  val motion = LocalMotion.current
+  LaunchedEffect(active, follow, motion) {
+    if (follow && lyrics.timed) {
+      if (motion) scroll.animateScrollToItem(active.coerceAtLeast(0)) else scroll.scrollToItem(active.coerceAtLeast(0))
+    }
   }
   BoxWithConstraints(Modifier.fillMaxSize()) {
     val inset = if (lyrics.timed) maxHeight * .32f else 10.dp

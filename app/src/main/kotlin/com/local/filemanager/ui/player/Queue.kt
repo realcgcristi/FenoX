@@ -44,6 +44,9 @@ import com.local.filemanager.R
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
 import com.local.filemanager.ui.theme.ActionMenu
+import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 
@@ -53,7 +56,10 @@ internal fun Queue(state: AudioPlaybackState) {
   val tracks = state.queue
   var open by rememberSaveable(state.hasTrack) { mutableStateOf(false) }
   val label = stringResource(R.string.queue_title)
-  IconButton(enabled = tracks.isNotEmpty(), onClick = { open = true }) {
+  val aqua = LocalAqua.current
+  if (aqua) AquaTool(R.string.queue_title, { open = true }, tracks.isNotEmpty()) {
+    Icon(Icons.AutoMirrored.Rounded.QueueMusic, null)
+  } else IconButton(enabled = tracks.isNotEmpty(), onClick = { open = true }) {
     Icon(Icons.AutoMirrored.Rounded.QueueMusic, label)
   }
   if (!open || tracks.isEmpty()) return
@@ -76,9 +82,9 @@ internal fun Queue(state: AudioPlaybackState) {
         val current = index == state.currentIndex
         val title = track.mediaMetadata.title?.toString() ?: stringResource(R.string.player_unknown_title)
         val colors = MaterialTheme.colorScheme
-        val shape = RoundedCornerShape(18.dp)
+        val shape = RoundedCornerShape(if (aqua) 2.dp else 18.dp)
         Surface(
-          modifier = Modifier.animateItem().crystal(shape, selected = current),
+          modifier = (if (LocalMotion.current) Modifier.animateItem() else Modifier).crystal(shape, selected = current),
           shape = shape,
           color = if (glass) Color.Transparent else if (current) colors.primaryContainer else colors.surface,
           contentColor = if (glass && current) colors.onPrimary else colors.onSurface,
