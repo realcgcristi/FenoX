@@ -30,7 +30,7 @@ miss the green copy bar from windows 7? pick [aero](https://github.com/realcgcri
 
 remember the ps3? pick [xmb](https://github.com/realcgcristi/FenoX/releases/tag/v2.5) and swipe left or right to switch categories, up or down to go through your files
 
-and now there's [livearea, 3ds home and wii menu](https://github.com/realcgcristi/FenoX/releases/tag/v2.7). yes all three lol. pick one in settings > interface style. want it quiet? turn off interface sounds in appearance
+and now there's [livearea, 3ds home and wii menu](https://github.com/realcgcristi/FenoX/releases/tag/v2.7.1). yes all three lol. preview them in settings > interface style. want the clicks without the music? menu music and interface sounds have separate switches in appearance
 
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
 
