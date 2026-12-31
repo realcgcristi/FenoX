@@ -768,7 +768,7 @@ private fun Window(
 }
 
 @Composable
-private fun Record(name: String, title: String, detail: String = "", modifier: Modifier = Modifier) {
+private fun Record(name: String, title: String, detail: String, modifier: Modifier = Modifier) {
   val palette = MaterialTheme.colorScheme
   Row(modifier.fillMaxWidth().heightIn(min = 48.dp)
     .drawBehind {
@@ -901,14 +901,20 @@ private fun Cards(
     }
   }
   val stacked = groups.any { it.size > 1 }
+  val neighbors = stacked && groups.size > 1
   BoxWithConstraints(Modifier.fillMaxSize()) {
-    val width = (maxWidth * if (maxWidth > maxHeight) .75f else .69f).coerceIn(minOf(maxWidth, 213.dp), minOf(maxWidth, 415.dp))
+    val width = if (neighbors) minOf(maxWidth * .61f, 415.dp)
+      else (maxWidth * if (maxWidth > maxHeight) .75f else .69f).coerceIn(minOf(maxWidth, 213.dp), minOf(maxWidth, 415.dp))
     val limit = minOf(maxHeight * .91f, width * 1.73f)
     val rows = ((limit - 78.dp) / 48.dp).toInt()
     val height = if (rows > 0 && LocalDensity.current.fontScale == 1f) 78.dp + 48.dp * rows else limit
-    val page = if (stacked) minOf(maxWidth, width * 1.36f) else width
+    val page = when {
+      neighbors -> width * 1.22f
+      stacked -> minOf(maxWidth, width * 1.36f)
+      else -> width
+    }
     val fan = (page - width) / 2
-    HorizontalPager(pager, Modifier.fillMaxSize(), pageSpacing = 14.dp,
+    HorizontalPager(pager, Modifier.fillMaxSize(), pageSpacing = if (neighbors) 8.dp else 14.dp,
       contentPadding = PaddingValues(horizontal = (maxWidth - page) / 2),
       key = { groups.getOrNull(it)?.firstOrNull()?.tab ?: "stale/$it" }) { position ->
       val group = groups.getOrNull(position)?.takeIf { it.isNotEmpty() } ?: return@HorizontalPager

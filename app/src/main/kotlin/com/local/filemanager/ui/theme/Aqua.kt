@@ -26,6 +26,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
@@ -448,7 +449,7 @@ internal fun PalmSwitch(checked: Boolean) {
   val track = if (checked) Style.Palm.active() else palmBar
   Box(Modifier.size(57.dp, 30.dp).background(track, CircleShape)
     .border(1.dp, Color.Black.copy(.5f), CircleShape).padding(2.dp)) {
-    Box(Modifier.offset(x = travel).size(26.dp).background(pearl, CircleShape)
+    Box(Modifier.offset { IntOffset(travel.roundToPx(), 0) }.size(26.dp).background(pearl, CircleShape)
       .border(1.dp, Color.Black.copy(.36f), CircleShape), contentAlignment = Alignment.Center) {
       Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         repeat(3) { Spacer(Modifier.size(1.dp, 10.dp).background(Color.Black.copy(.28f))) }
