@@ -24,7 +24,9 @@ grab the apk from [releases](https://github.com/realcgcristi/FenoX/releases) and
 
 android 7 or newer. allow file access if you want to browse local storage. you can connect a folder through the android file picker without giving the app access to everything
 
-material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. want the dots? pick nothing os. miss windows phone? pick metro, choose an accent color and turn on the photo tile if you want it. all four styles have a true black amoled option
+material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. want the dots? pick nothing os. miss windows phone? pick metro, choose an accent color and turn on the photo tile if you want it. all five styles have a true black amoled option
+
+miss the green copy bar from windows 7? pick [aero](https://github.com/realcgcristi/FenoX/releases/tag/v2.4) in settings. choose a glass color and set window transparency. tap the bar to see what's copying, how fast it's going and how long it'll take
 
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
 
@@ -170,6 +172,8 @@ forked from [nighter000/Fenox](https://github.com/nighter000/Fenox). thanks to n
 the nothing os theme uses [geist](https://github.com/vercel/geist-font) and [doticons](https://github.com/eduardconstantin/doticons). it's an unofficial theme
 
 metro is an unofficial windows phone theme with [selawik](https://github.com/microsoft/Selawik) and [windows icons by austin andrews](app/src/main/assets/WindowsIcons.txt)
+
+aero is an unofficial windows 7 theme. the windows 7 icons belong to microsoft and are licensed separately from the FenoX code
 
 some translations use labels from [android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/) and [its files app](https://android.googlesource.com/platform/packages/apps/DocumentsUI/+/refs/heads/main/res/). the translations are machine-assisted. if something sounds off, [let me know](https://github.com/realcgcristi/FenoX/issues)
 
