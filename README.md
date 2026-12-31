@@ -32,6 +32,8 @@ remember the ps3? pick [xmb](https://github.com/realcgcristi/FenoX/releases/tag/
 
 and now there's [livearea, 3ds home and wii menu](https://github.com/realcgcristi/FenoX/releases/tag/v2.7.1). yes all three lol. preview them in settings > interface style. want the clicks without the music? menu music and interface sounds have separate switches in appearance
 
+yes there's a [homebrew channel](https://github.com/realcgcristi/FenoX/releases/tag/v2.7.2) too lol. hit start to pin a folder, fit more channels on screen or turn off channel previews. you can still hold a channel to preview it
+
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
 
 <p align="center"><b>livearea · 3ds home · wii menu</b></p>
