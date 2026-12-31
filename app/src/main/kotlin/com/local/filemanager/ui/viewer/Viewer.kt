@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material.icons.rounded.Compress
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.TextSnippet
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.FitScreen
@@ -150,9 +151,14 @@ internal class Zoom {
   }
 }
 
+internal class PdfCopy(val key: String, val save: () -> Unit)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) -> Unit, edit: (Int) -> Unit) {
+internal fun Viewer(
+  path: String, onBack: () -> Unit, initialPage: Int, copy: PdfCopy? = null,
+  open: ((String) -> Unit)? = null, edit: ((Int) -> Unit)? = null,
+) {
   val context = LocalContext.current
   val file = remember(path) { File(path) }
   val resources = LocalResources.current
@@ -169,7 +175,7 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
   LaunchedEffect(file, if (pdf) 0 else edge) {
     if (pdf) {
       try {
-        readPdf(context.applicationContext, file, start) {
+        readPdf(context.applicationContext, file, start, copy?.key) {
           document = it
           start = -1
         }
@@ -200,7 +206,7 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
   var scrub by remember(reader, page) { mutableIntStateOf(page) }
   var searching by rememberSaveable(path) { mutableStateOf(false) }
   var tool by remember(path) { mutableStateOf<Boolean?>(null) }
-  tool?.let { searchable -> PdfProcess(file, searchable, { tool = null }) { open(it.path) } }
+  if (open != null) tool?.let { searchable -> PdfProcess(file, searchable, { tool = null }) { open(it.path) } }
   if (reader?.picker != null) Destinations(reader)
   var reading by rememberSaveable(path) { mutableIntStateOf(-1) }
   if (reading >= 0) ReadText(file, reading) { reading = -1 }
@@ -222,8 +228,11 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
           IconButton(onClick = { searching = true }, modifier = Modifier.crystal()) {
             Icon(Icons.Rounded.Search, stringResource(R.string.reader_find))
           }
-          IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
+          if (edit != null) IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
             Icon(Icons.Rounded.Edit, stringResource(R.string.pdf_edit))
+          }
+          if (copy != null) IconButton(onClick = copy.save, modifier = Modifier.crystal()) {
+            Icon(Icons.Rounded.Save, stringResource(R.string.editor_copy))
           }
         }
         if (image != null || reader != null) {
@@ -232,7 +241,7 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
           }
         }
         if (image != null) ZoomButton(zoom)
-        Box {
+        if (copy == null || reader != null) Box {
           var menu by remember { mutableStateOf(false) }
           IconButton(onClick = { menu = true }, modifier = Modifier.crystal()) {
             Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
@@ -244,12 +253,12 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
                 leadingIcon = { Icon(Icons.Rounded.Bookmarks, null) },
                 onClick = { menu = false; reader.picker = Reader.Picker.Bookmarks },
               )
-              DropdownMenuItem(
+              if (open != null) DropdownMenuItem(
                 text = { Text(stringResource(R.string.pdf_compress)) },
                 leadingIcon = { Icon(Icons.Rounded.Compress, null) },
                 onClick = { menu = false; tool = false },
               )
-              DropdownMenuItem(
+              if (open != null) DropdownMenuItem(
                 text = { Text(stringResource(R.string.pdf_searchable)) },
                 leadingIcon = { Icon(Icons.Rounded.TextSnippet, null) },
                 onClick = { menu = false; tool = true },
@@ -271,12 +280,12 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
               leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) },
               onClick = { menu = false; redacting = true },
             )
-            DropdownMenuItem(
+            if (copy == null) DropdownMenuItem(
               text = { Text(stringResource(R.string.action_share)) },
               leadingIcon = { Icon(Icons.Rounded.Share, null) },
               onClick = { menu = false; launch(true) },
             )
-            DropdownMenuItem(
+            if (copy == null) DropdownMenuItem(
               text = { Text(stringResource(R.string.action_open_with)) },
               leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
               onClick = { menu = false; launch(false) },
@@ -285,12 +294,12 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
         }
       }
       if (reader != null && searching) {
-        PdfSearch(file, reader, { searching = false }) {
-          searching = false
-          tool = true
+        val recognize: (() -> Unit)? = if (open == null) null else {
+          { searching = false; tool = true }
         }
+        PdfSearch(file, reader, { searching = false }, recognize)
       } else if (LocalAero.current) Column {
-        AeroHeading(file.name, onBack, if (reader == null) "Image" else "Article")
+        AeroHeading(file.name, onBack, if (pdf) "Article" else "Image")
         AeroStrip { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, content = commands) }
       } else TopAppBar(
         modifier = if (glass) {
@@ -325,11 +334,11 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
         ) {
           Text(stringResource(R.string.viewer_failed), style = MaterialTheme.typography.titleMedium)
           Button(
-            onClick = { launch(false) },
+            onClick = copy?.save ?: { launch(false) },
             modifier = Modifier.crystal(selected = true),
             colors = if (glass) ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = colors.onPrimary)
               else ButtonDefaults.buttonColors(),
-          ) { Text(stringResource(R.string.action_open_with)) }
+          ) { Text(stringResource(if (copy == null) R.string.action_open_with else R.string.editor_copy)) }
         }
         reader != null -> Continuous(reader)
         image == null -> CircularProgressIndicator()

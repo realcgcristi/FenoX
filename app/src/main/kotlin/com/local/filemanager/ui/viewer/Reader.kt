@@ -65,10 +65,10 @@ import kotlinx.coroutines.flow.first
 // serialize page rendering and closing on the same dispatcher
 private val raster = Dispatchers.IO.limitedParallelism(1)
 
-internal suspend fun readPdf(context: Context, file: File, requested: Int, ready: (Reader) -> Unit) {
+internal suspend fun readPdf(context: Context, file: File, requested: Int, attachment: String?, ready: (Reader) -> Unit) {
   withContext(raster) {
     val identity = "${file.path}:${file.length()}:${file.lastModified()}"
-    val key = UUID.nameUUIDFromBytes(identity.toByteArray()).toString()
+    val key = attachment ?: UUID.nameUUIDFromBytes(identity.toByteArray()).toString()
     val prefs = context.getSharedPreferences("reader", Context.MODE_PRIVATE)
     ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
       PdfRenderer(descriptor).use { pdf ->

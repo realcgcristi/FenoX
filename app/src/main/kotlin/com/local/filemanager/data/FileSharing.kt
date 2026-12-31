@@ -1,10 +1,12 @@
 package com.local.filemanager.data
 
 import android.content.ClipData
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
+import com.local.filemanager.PdfActivity
 import com.local.filemanager.R
 import java.io.File
 import java.util.Locale
@@ -76,6 +78,7 @@ object FileSharing {
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
       Intent.createChooser(target, context.getString(R.string.open_with_title)).apply {
+        putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(context, PdfActivity::class.java)))
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
     }.getOrNull()

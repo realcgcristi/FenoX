@@ -138,7 +138,7 @@ private suspend fun matches(context: Context, file: File, query: String, progres
   }
 
 @Composable
-internal fun PdfSearch(file: File, reader: Reader, close: () -> Unit, recognize: () -> Unit) {
+internal fun PdfSearch(file: File, reader: Reader, close: () -> Unit, recognize: (() -> Unit)?) {
   val context = LocalContext.current.applicationContext
   val focus = remember { FocusRequester() }
   val keyboard = LocalFocusManager.current
@@ -220,7 +220,7 @@ internal fun PdfSearch(file: File, reader: Reader, close: () -> Unit, recognize:
         }
         scanned -> {
           Text(stringResource(R.string.ocr_none), Modifier.weight(1f))
-          TextButton(onClick = recognize) { Text(stringResource(R.string.pdf_searchable)) }
+          if (recognize != null) TextButton(onClick = recognize) { Text(stringResource(R.string.pdf_searchable)) }
         }
         match == null -> Text(stringResource(R.string.no_search_results, input), maxLines = 2, overflow = TextOverflow.Ellipsis)
         else -> Text(
