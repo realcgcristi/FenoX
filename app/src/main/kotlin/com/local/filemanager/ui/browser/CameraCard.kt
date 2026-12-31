@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,6 +51,7 @@ import kotlinx.coroutines.withContext
 internal fun CardActions(folder: Uri, occupied: Boolean) {
   if (folder.authority != "com.android.externalstorage.documents") return
   val context = LocalContext.current
+  val resources = LocalResources.current
   var revision by remember { mutableIntStateOf(0) }
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { revision++ }
   val card by produceState<CameraCard?>(null, folder, revision) {
@@ -71,9 +73,9 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
     if (active != null) waiting = active.id.toString()
     else if (job != null && job.state.isFinished) {
       val message = when (job.state) {
-        WorkInfo.State.SUCCEEDED -> context.getString(R.string.card_done, job.outputData.getInt("count", 0))
-        WorkInfo.State.CANCELLED -> context.getString(R.string.transfer_cancelled)
-        else -> context.getString(R.string.device_retry)
+        WorkInfo.State.SUCCEEDED -> resources.getString(R.string.card_done, job.outputData.getInt("count", 0))
+        WorkInfo.State.CANCELLED -> resources.getString(R.string.transfer_cancelled)
+        else -> resources.getString(R.string.device_retry)
       }
       Toast.makeText(context, message, Toast.LENGTH_LONG).show()
       waiting = ""
@@ -114,8 +116,9 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
         busy = true
         scope.launch {
           val success = withContext(Dispatchers.IO) {
+            if (Build.VERSION.SDK_INT < 26) return@withContext false
             runCatching {
-              check(Build.VERSION.SDK_INT >= 26 && CameraCard.find(context, folder)?.eject == source.eject)
+              check(CameraCard.find(context, folder)?.eject == source.eject)
               DocumentsContract.ejectRoot(context.contentResolver, checkNotNull(source.eject))
             }.isSuccess
           }
