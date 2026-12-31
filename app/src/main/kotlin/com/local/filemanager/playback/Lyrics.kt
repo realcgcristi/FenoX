@@ -6,7 +6,7 @@ import kotlin.math.roundToLong
 import org.xmlpull.v1.XmlPullParser
 
 internal data class LyricWord(val time: Long, val text: String, val end: Long? = null)
-internal data class LyricLine(val time: Long?, val text: String, val words: List<LyricWord> = emptyList())
+internal data class LyricLine(val time: Long?, val text: String, val words: List<LyricWord> = emptyList(), val voice: Int? = null)
 
 internal const val LYRIC_LIMIT = 512 * 1024
 private val offset = Regex("""(?im)^[ \t]*\[offset:[ \t]*([+-]?\d{1,9})[ \t]*]""")
@@ -14,6 +14,7 @@ private val label = Regex("""(?i)^\[(?:ar|al|ti|au|by|length|offset|re|ve|la|too
 private const val CLOCK = """(\d{1,4}):([0-5]?\d)(?:[.,:](\d{1,3}))?"""
 private val lineTag = Regex("""\[$CLOCK]\s*""")
 private val wordTag = Regex("""<$CLOCK>""")
+private val singer = Regex("""(?i)^\s*v([12])\s*[:：]\s*""")
 private val markup = Regex("""^<(?:\?xml\b|(?:[\w.-]+:)?tt\b)""")
 
 internal fun parseLyrics(text: String): List<LyricLine> {
@@ -41,13 +42,14 @@ private fun lrc(source: String): List<LyricLine> {
     val line = row.trim()
     if (line.isEmpty() || line.length > 4096 || label.matches(line)) continue
     val times = mutableListOf<Long>()
-    var index = 0
+    val prefix = singer.find(line)
+    var index = prefix?.value?.length ?: 0
     while (times.size < 32) {
       val match = lineTag.matchAt(line, index) ?: break
       times += match.millis()
       index = match.range.last + 1
     }
-    val verse = Verse(times.firstOrNull())
+    val verse = Verse(times.firstOrNull(), prefix?.groupValues?.get(1)?.toInt())
     for (match in wordTag.findAll(line, index)) {
       verse.text.append(line, index, match.range.first)
       verse.mark(match.millis())
@@ -64,7 +66,7 @@ private fun lrc(source: String): List<LyricLine> {
       for (time in times) {
         val shift = time - lyric.time - advance
         if (shift == 0L) lines += lyric else {
-          lines += LyricLine((time - advance).coerceAtLeast(0L), lyric.text, lyric.words.map {
+          lines += lyric.copy(time = (time - advance).coerceAtLeast(0L), words = lyric.words.map {
             it.copy(time = (it.time + shift).coerceAtLeast(0L), end = it.end?.let { end -> (end + shift).coerceAtLeast(0L) })
           })
         }
@@ -75,7 +77,7 @@ private fun lrc(source: String): List<LyricLine> {
   return lines
 }
 
-internal class Verse(private val start: Long? = null) {
+internal class Verse(private val start: Long? = null, var voice: Int? = null) {
   private data class Mark(val index: Int, val time: Long, val end: Long?)
   val text = StringBuilder()
   private val marks = mutableListOf<Mark>()
@@ -88,15 +90,20 @@ internal class Verse(private val start: Long? = null) {
   fun line(): LyricLine? {
     val value = text.toString().trimEnd()
     if (value.isEmpty() || value.length > 4096) return null
+    val prefix = singer.find(value)
+    val first = prefix?.value?.length ?: value.indexOfFirst { !it.isWhitespace() }
+    if (first !in value.indices) return null
     val words = marks.mapIndexedNotNull { i, mark ->
       val next = marks.getOrNull(i + 1)
       val limit = minOf(next?.index ?: value.length, value.length)
-      if (mark.index >= limit) return@mapIndexedNotNull null
-      val word = value.substring(mark.index, limit)
+      val from = maxOf(first, mark.index)
+      if (from >= limit) return@mapIndexedNotNull null
+      val word = value.substring(from, limit)
       val end = (mark.end ?: next?.time)?.takeIf { it > mark.time }
-      LyricWord(mark.time, if (i == 0) word.trimStart() else word, end)
+      LyricWord(mark.time, word, end)
     }
-    return LyricLine(start ?: words.firstOrNull()?.time, value.trimStart(), words)
+    return LyricLine(start ?: words.firstOrNull()?.time, value.substring(first), words,
+      prefix?.groupValues?.get(1)?.toInt() ?: voice)
   }
 }
 
@@ -114,6 +121,17 @@ private fun String.clock(): Long? {
 }
 
 private val indentation = Regex("""[\r\n][ \t\r\n]*""")
+
+private fun XmlPullParser.singer(): Int? {
+  for (i in 0 until attributeCount) {
+    if (getAttributeName(i) == "agent") return when (getAttributeValue(i).lowercase()) {
+      "v1" -> 1
+      "v2" -> 2
+      else -> null
+    }
+  }
+  return null
+}
 
 private fun ttml(source: String): List<LyricLine> {
   val xml = Xml.newPullParser().apply {
@@ -135,11 +153,14 @@ private fun ttml(source: String): List<LyricLine> {
         val begin = xml.getAttributeValue(null, "begin")?.clock()
         when (xml.name) {
           "head", "metadata", "translation", "transliteration" -> skip = xml.depth
-          "p" -> verse = Verse(begin)
+          "p" -> verse = Verse(begin, xml.singer())
           "br" -> verse?.text?.append('\n')
           "span" -> when (xml.getAttributeValue(null, "role")) {
             "x-translation", "x-transliteration" -> skip = xml.depth
-            else -> if (begin != null) verse?.mark(begin, xml.getAttributeValue(null, "end")?.clock())
+            else -> verse?.let {
+              if (it.voice == null) it.voice = xml.singer()
+              if (begin != null) it.mark(begin, xml.getAttributeValue(null, "end")?.clock())
+            }
           }
         }
       }

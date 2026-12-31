@@ -275,7 +275,7 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
       verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
       itemsIndexed(lines) { index, line ->
-        val current = index == active
+        val current = index == active || line.time != null && line.time == lines.getOrNull(active)?.time
         val colors = MaterialTheme.colorScheme
         val ink by animateColorAsState(if (current || !lyrics.timed) colors.onSurface else colors.onSurfaceVariant)
         val shape = RoundedCornerShape(20.dp)
@@ -297,6 +297,11 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
         } else Modifier
         Text(
           text, style = if (lyrics.timed) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
+          textAlign = when (line.voice) {
+            1 -> TextAlign.Left
+            2 -> TextAlign.Right
+            else -> TextAlign.Start
+          },
           color = ink, modifier = Modifier.fillMaxWidth().clip(shape).background(fill)
             .then(if (current) Modifier.crystal(shape) else Modifier)
             .then(action).semantics { selected = current }.padding(horizontal = 16.dp, vertical = 11.dp),
