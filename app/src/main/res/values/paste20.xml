@@ -4,6 +4,9 @@
     <string name="paste_incoming">Incoming</string>
     <string name="paste_keep">Keep both</string>
     <string name="paste_skip">Skip</string>
+    <string name="skip_identical">Skip identical files</string>
+    <string name="skip_identical_hint">Compare same-name files in this copy byte by byte. Review any differences.</string>
+    <string name="paste_unmatched">No exact match found. Choose how to proceed.</string>
     <string name="paste_merge">Merge folders</string>
     <string name="paste_merge_hint">Review conflicts inside both folders. Moving leaves the original folders in place for Undo.</string>
     <string name="paste_replace_hint">The existing item goes to Trash. You can restore it from there.</string>

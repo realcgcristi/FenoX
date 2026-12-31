@@ -44,11 +44,22 @@ import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 
 @Composable
 internal fun PasteReview() {
+  val checking by Paste.checking.collectAsStateWithLifecycle()
+  checking?.let { file ->
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(350); visible = true }
+    if (visible) BrowserSheet(stringResource(R.string.verify_checking), Paste::cancel) {
+      Detail(file.name)
+      LinearProgressIndicator(Modifier.fillMaxWidth())
+      TextButton(onClick = Paste::cancel) { Text(stringResource(R.string.rename_cancel)) }
+    }
+  }
   val related by Companions.pending.collectAsStateWithLifecycle()
   related?.let { key(it) { RelatedFiles(it) } }
   val pending by Paste.conflict.collectAsStateWithLifecycle()
@@ -131,10 +142,12 @@ private fun Review(conflict: Conflict) {
   var selected by rememberSaveable { mutableStateOf(Choice.Both) }
   var name by rememberSaveable { mutableStateOf(conflict.next.name) }
   var apply by rememberSaveable { mutableStateOf(false) }
+  var matching by rememberSaveable { mutableStateOf(conflict.matching) }
   val choices = remember {
     buildMap {
       put(Choice.Both, R.string.paste_keep)
       put(Choice.Skip, R.string.paste_skip)
+      if (conflict.comparable && !conflict.matching) put(Choice.Identical, R.string.skip_identical)
       put(Choice.Rename, R.string.action_rename)
       if (conflict.replace) put(Choice.Replace, R.string.editor_replace)
       if (conflict.merge) put(Choice.Merge, R.string.paste_merge)
@@ -153,12 +166,13 @@ private fun Review(conflict: Conflict) {
     }
   }
   fun cancel() { conflict.answer.complete(null) }
-  fun accept() { conflict.answer.complete(Decision(selected, name, apply)) }
+  fun accept() { conflict.answer.complete(Decision(selected, name, apply, matching)) }
   val ready = selected != Choice.Rename || (error == null && available == name)
   val aero = LocalAero.current
   val body: @Composable ColumnScope.() -> Unit = {
     Item(R.string.paste_incoming, conflict.incoming)
     Item(R.string.paste_existing, conflict.existing)
+    if (conflict.comparable && conflict.matching) Detail(stringResource(R.string.paste_unmatched))
     if (conflict.replace && !conflict.merge) CompareOption(conflict.existing, conflict.incoming, conflict = true)
     if (aero) Column(Modifier.fillMaxWidth().selectableGroup()) {
       choices.forEach { (choice, label) ->
@@ -184,6 +198,7 @@ private fun Review(conflict: Conflict) {
       }
     }
     when (selected) {
+      Choice.Identical -> Detail(stringResource(R.string.skip_identical_hint))
       Choice.Both -> Detail(stringResource(R.string.rename_label) + " · " + conflict.next.name)
       Choice.Replace -> Detail(stringResource(R.string.paste_replace_hint))
       Choice.Merge -> Detail(stringResource(R.string.paste_merge_hint))
@@ -196,17 +211,12 @@ private fun Review(conflict: Conflict) {
         supportingText = { error?.let { Text(stringResource(it, name)) } },
       )
     }
-    if (conflict.copying) VerifyCopies()
-    if (conflict.more && selected != Choice.Rename) {
-      Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp)
-          .toggleable(value = apply, role = Role.Checkbox, onValueChange = { apply = it }),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        if (aero) AeroCheck(apply, Modifier.padding(horizontal = 14.dp).size(18.dp))
-        else Checkbox(checked = apply, onCheckedChange = null, modifier = Modifier.padding(horizontal = 14.dp))
-        Text(stringResource(R.string.paste_apply), style = MaterialTheme.typography.bodyMedium)
-      }
+    if (conflict.copying && selected == Choice.Merge) {
+      Option(R.string.skip_identical, matching) { matching = it }
+    }
+    if (conflict.copying && selected != Choice.Identical) VerifyCopies()
+    if (conflict.more && selected != Choice.Rename && selected != Choice.Identical) {
+      Option(R.string.paste_apply, apply) { apply = it }
     }
   }
   val title = stringResource(R.string.paste_conflict)
@@ -223,6 +233,19 @@ private fun Review(conflict: Conflict) {
       TextButton(onClick = ::cancel) { Text(stringResource(R.string.rename_cancel)) }
       ActionButton(onClick = ::accept, enabled = ready) { Text(stringResource(choices.getValue(selected))) }
     }
+  }
+}
+
+@Composable
+private fun Option(label: Int, checked: Boolean, change: (Boolean) -> Unit) {
+  Row(
+    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+      .toggleable(value = checked, role = Role.Checkbox, onValueChange = change),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    if (LocalAero.current) AeroCheck(checked, Modifier.padding(horizontal = 14.dp).size(18.dp))
+    else Checkbox(checked, onCheckedChange = null, modifier = Modifier.padding(horizontal = 14.dp))
+    Text(stringResource(label), style = MaterialTheme.typography.bodyMedium)
   }
 }
 

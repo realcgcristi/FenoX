@@ -10,6 +10,7 @@ import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.Trash
+import com.local.filemanager.data.sameBytes
 import com.local.filemanager.ui.browser.available
 import java.io.File
 import java.util.Locale
@@ -24,9 +25,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 
-internal enum class Choice { Both, Skip, Rename, Replace, Merge }
+internal enum class Choice { Both, Skip, Rename, Replace, Merge, Identical }
 
-internal class Decision(val choice: Choice, val name: String, val repeat: Boolean)
+internal class Decision(val choice: Choice, val name: String, val repeat: Boolean, val matching: Boolean)
 
 internal class Conflict(
   val incoming: File,
@@ -36,6 +37,8 @@ internal class Conflict(
   val merge: Boolean,
   val more: Boolean,
   val copying: Boolean,
+  val comparable: Boolean,
+  val matching: Boolean,
   val available: (String) -> Boolean,
 ) {
   val answer = CompletableDeferred<Decision?>()
@@ -93,10 +96,16 @@ internal class PastePlan(
 internal object Paste {
   private val current = MutableStateFlow<Conflict?>(null)
   val conflict = current.asStateFlow()
+  private val comparing = MutableStateFlow<File?>(null)
+  val checking = comparing.asStateFlow()
   private var planning: Deferred<Boolean>? = null
 
+  fun cancel() {
+    if (comparing.value != null) planning?.cancel()
+  }
+
   fun request(context: Context, clipboard: FileClipboardState, destination: File): Deferred<Boolean>? {
-    if (!clipboard.isActive || planning?.isActive == true) return null
+    if (!clipboard.isActive || planning?.isCompleted == false) return null
     val app = context.applicationContext
     return CoroutineScope(Dispatchers.Main).async {
       try {
@@ -109,9 +118,11 @@ internal object Paste {
         if (error != null) Toast.makeText(app, error, Toast.LENGTH_SHORT).show()
         error == null
       } catch (_: Exception) {
+        currentCoroutineContext().ensureActive()
         Toast.makeText(app, app.getString(R.string.transfer_changed), Toast.LENGTH_LONG).show()
         false
       } finally {
+        comparing.value = null
         current.value = null
       }
     }.also { planning = it }
@@ -143,6 +154,8 @@ internal object Paste {
     val skipped = mutableListOf<String>()
     val merged = mutableSetOf<String>()
     val steps = mutableListOf<Step>()
+    val copying = clipboard.mode == ClipboardMode.Copy
+    var matching = false
     while (pending.isNotEmpty()) {
       currentCoroutineContext().ensureActive()
       val item = pending.removeFirst()
@@ -169,6 +182,16 @@ internal object Paste {
           FileOperations.staging(target.path)
         val merge = !protectedTarget && folder && existing.isDirectory
         val replace = !protectedTarget && folder == existing.isDirectory
+        val comparable = copying && replace && source.isFile && existing.isFile && source.length() == existing.length()
+        if (matching && comparable) {
+          comparing.value = source
+          val equal = sameBytes(source, existing, source.length())
+          check(version(source) == original && version(existing) == before && stamp(parent.path, true) == parentId)
+          if (equal) {
+            skipped += source.path
+            continue
+          }
+        }
         fun vacant(name: String): Boolean {
           val file = File(parent, name)
           return FileOperations.isValidName(name) && !Trash.reserved(file.path) &&
@@ -186,16 +209,23 @@ internal object Paste {
           check(position < 100_000)
         } while (!vacant(name))
         val answer = if (automatic == null) {
+          comparing.value = null
           val conflict = Conflict(source, existing, File(parent, name), replace, merge,
-            pending.isNotEmpty() || merge, clipboard.mode == ClipboardMode.Copy, ::vacant)
+            pending.isNotEmpty() || merge, copying, comparable, matching, ::vacant)
           current.value = conflict
           val decision = conflict.answer.await() ?: return null
           current.value = null
-          if (decision.repeat && decision.choice != Choice.Rename) choices[kind] = decision.choice
+          if (decision.repeat && decision.choice != Choice.Rename && decision.choice != Choice.Identical) choices[kind] = decision.choice
           decision
-        } else Decision(automatic, name, false)
+        } else Decision(automatic, name, false, matching)
         check(version(source) == original && stamp(parent.path, true) == parentId && version(existing) == before)
         when (answer.choice) {
+          Choice.Identical -> {
+            check(comparable && !matching)
+            matching = true
+            pending.addFirst(item)
+            continue
+          }
           Choice.Both, Choice.Rename -> {
             val proposed = if (answer.choice == Choice.Both) name else answer.name
             check(vacant(proposed))
@@ -211,6 +241,7 @@ internal object Paste {
           }
           Choice.Merge -> {
             check(merge && target.available(root))
+            matching = answer.matching
             merged += source.path
             for (file in checkNotNull(source.listFiles())) {
               pending.addLast(Candidate(Trash.original(file.path), target, item.root))
@@ -222,6 +253,7 @@ internal object Paste {
       reserved[target.path.lowercase(Locale.ROOT)] = source
       steps += Step(source, target, item.root, original, parentId, replacement)
     }
+    comparing.value = null
     val roots = steps.filter { it.source == sources[it.root] }.associateBy { it.source }
     val related = Companions.review(roots.mapValues { it.value.target }, clipboard.paths, clipboard.mode) ?: return null
     if (related.isNotEmpty()) {

@@ -96,13 +96,17 @@ internal suspend fun duplicates(
 
 internal suspend fun identical(file: StorageItem, keep: StorageItem): Boolean {
   if (file.path == keep.path || file.bytes != keep.bytes || !file.matches() || !keep.matches()) return false
+  return sameBytes(File(file.path), File(keep.path), file.bytes) && file.matches() && keep.matches()
+}
+
+internal suspend fun sameBytes(first: File, second: File, bytes: Long): Boolean {
   val job = currentCoroutineContext()
-  val left = ByteArray(minOf(file.bytes, 128L * 1024).toInt())
+  val left = ByteArray(minOf(bytes, 128L * 1024).toInt())
   val right = ByteArray(left.size)
   return try {
-    DataInputStream(File(file.path).inputStream()).use { a ->
-      DataInputStream(File(keep.path).inputStream()).use { b ->
-        var remaining = file.bytes
+    DataInputStream(first.inputStream()).use { a ->
+      DataInputStream(second.inputStream()).use { b ->
+        var remaining = bytes
         while (remaining > 0) {
           job.ensureActive()
           val size = minOf(left.size.toLong(), remaining).toInt()
@@ -111,7 +115,7 @@ internal suspend fun identical(file: StorageItem, keep: StorageItem): Boolean {
           if (!left.contentEquals(right)) return false
           remaining -= size
         }
-        a.read() == -1 && b.read() == -1 && file.matches() && keep.matches()
+        a.read() == -1 && b.read() == -1
       }
     }
   } catch (_: IOException) {
