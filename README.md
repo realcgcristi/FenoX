@@ -85,7 +85,9 @@ FenoX follows your phone's language. want to use a different one? go to settings
 
 ## stuff you can do
 
-- add the storage widget to see how much space you have left. quick actions gets you to downloads, just added, scan and search. pin a bookmarked folder on home to put it in the search spot
+- pick a drive for the storage widget or give each quick action its own folder, tag, saved search or shortcut
+- want to know what filled up your phone? open storage analysis > what grew? once, then scan again after a few days. tap a folder to see the files that changed
+- moving phones? settings > backup and restore lets you pick what goes in the json file. folders and search terms can be in there so keep it private
 - keep running the same search? tap save smart folder. open it from home and it'll pick up new matches too
 - hold a photo album or select a few images and pick image tools. resize, rotate or convert to jpeg, png or webp. got a file size limit? set it per image for jpeg or webp and compare before saving. use presets to keep your settings for next time. copies have no exif data
 - hold the FenoX icon on your launcher to open downloads, search or a bookmarked folder
@@ -138,15 +140,17 @@ FenoX follows your phone's language. want to use a different one? go to settings
 
 pdf editing works offline. your original stays untouched. markup becomes part of the page when you save. a handwritten signature is just a drawing. encrypted and digitally signed pdfs stay out of the editor
 
-the text editor handles files up to 4 MiB. large files open in pages. tap preview in a markdown file to see the current page change as you type. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
+the text editor handles files up to 4 MiB. larger logs open in a read-only viewer with search, jump to line and follow end of file. if the app gets killed while you're typing, open the file again to compare the draft or save a copy. tap preview in a markdown file to see the current page change as you type. tap the three dots to jump to a line, change the syntax, wrap lines or turn off syntax colors if you want everything monochrome
 
-local copies and moves keep going in the background. tap the progress bar to see the queue, pause, resume or cancel. finished files stay where they are if you cancel. if a local copy gets interrupted, reopen FenoX and tap resume. it'll check the partial copy against the original before continuing. moves and replacements don't resume after a restart
+local copies and moves keep going in the background. tap the progress bar to see the queue, pause, resume or cancel. finished files stay where they are if you cancel. if a local copy gets interrupted, reopen FenoX and tap resume. it'll check the partial copy against the original before continuing. check transfer history for interrupted moves and replacements. review the files before retrying them
 
 want more files on screen? turn on compact mode in settings. you can also change the bottom toolbar or turn off every button to hide it
 
-using a keyboard? ctrl+t opens a tab, ctrl+tab switches and ctrl+w closes it. settings > keyboard shortcuts has the rest
+using a keyboard? ctrl+k finds actions for the current folder or selection. hold a pdf and type compress to see what i mean. space opens quick look. alt+p toggles the preview pane on bigger screens
 
-recently opened keeps the last 40 files and folders on your device. open it from home and tap clear history to forget them
+ctrl+t opens a tab, ctrl+tab switches, ctrl+w closes it and ctrl+shift+t brings it back. ctrl+n opens another window. settings > keyboard shortcuts has the rest
+
+recently opened keeps the last 40 files and folders on your device. open it from home and tap clear history to forget them. open tabs to pause history, browse in a private tab or turn on restore workspace on launch
 
 downloads opens with the most recently modified files first. tap sort to change that or reset the folder view
 
@@ -169,6 +173,8 @@ connect a folder from an installed storage provider or enter a server address un
 - `https://` for webdav
 - `ftps://` for explicit ftp over tls
 - `ftp://` for plain ftp. this sends your password and files unencrypted
+
+open tabs > browse across drives to put two locations next to each other. the first time you open a server it's read only. you can allow changes for that session. keep offline saves a local copy. refresh it manually before heading out. network transfers need the connection to stay open
 
 tap a video or song on smb, sftp or webdav to play it directly. tap the download arrow to save a copy. other files open the download dialog. use upload to pick a file from your phone. direct connections only keep your password for the session. android remembers the folders you connect until you disconnect them
 
