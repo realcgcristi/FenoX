@@ -205,7 +205,7 @@ object FileOperations {
   @Volatile private var partial: String? = null
 
   internal fun staging(path: String): Boolean {
-    if (Archives.staging(path)) return true
+    if (Archives.staging(path) || com.local.filemanager.transfer.ServerCopy.staging(path)) return true
     val root = partial ?: return false
     return path.equals(root, true) || path.startsWith("$root/", true)
   }

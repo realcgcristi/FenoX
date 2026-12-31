@@ -78,6 +78,7 @@ internal class Transfer(
   val incoming: List<Attachment>? = null,
   val plan: PastePlan? = null,
   val device: DeviceCopy? = null,
+  val server: ServerCopy? = null,
 ) {
   val cut = clipboard.mode == ClipboardMode.Cut
   var undo: Undo.Action? = null
@@ -102,6 +103,7 @@ internal class Transfer(
   }
 
   private val originals = CoroutineScope(Dispatchers.IO).async {
+    if (server != null) return@async null to emptyMap<String, String?>()
     val target = if (device != null) null else recovery?.id ?: stamp(destination.path, true)
     if (target != null) session?.start(destination, target)
     if (device != null) device.record(context)
@@ -119,8 +121,9 @@ internal class Transfer(
   }
 
   fun reservation(): Budget? {
+    if (server != null && server.localTarget == null) return null
     if (device != null && !device.localTarget) return null
-    val cost = budget ?: device?.budget ?: return Budget(null, 0L, 0L, false)
+    val cost = budget ?: device?.budget ?: server?.budget ?: return Budget(null, 0L, 0L, false)
     val written = session?.written ?: if (device != null) device.written else progress.value.copied
     return cost.copy(needed = (cost.needed - written).coerceAtLeast(0L))
   }
@@ -148,7 +151,7 @@ internal class Transfer(
   val label = if (cut) R.string.transfer_moving else R.string.transfer_progress
 
   fun matches(selection: FileClipboardState, path: String) =
-    device == null && (cut || destination.path == path) && clipboard == selection
+    device == null && server == null && (cut || destination.path == path) && clipboard == selection
 
   fun pause(paused: Boolean) {
     state.update { if (!it.controllable || it.paused == paused) it else it.copy(paused = paused, speed = 0L) }
@@ -161,6 +164,7 @@ internal class Transfer(
     }
     state.update { it.copy(stopping = true, paused = false) }
     if (device != null) CoroutineScope(Dispatchers.IO).launch { device.cancel() }
+    if (server != null) CoroutineScope(Dispatchers.IO).launch { server.cancel() }
   }
 
   suspend fun execute(): PasteResult {
@@ -174,11 +178,13 @@ internal class Transfer(
       return state.value.stopping
     }
 
-    if (device != null) {
-      val result = device.execute(context, ::cancelled) { progress ->
+    if (device != null || server != null) {
+      fun publish(progress: Progress) {
         state.update { progress.copy(paused = it.paused && !progress.finishing, stopping = it.stopping) }
       }
-      shortage = device.shortage
+      val result = device?.execute(context, ::cancelled, ::publish)
+        ?: checkNotNull(server).execute(context, ::cancelled, ::publish)
+      shortage = device?.shortage ?: server?.shortage
       return result
     }
     val volume = Volume(destination)
@@ -302,9 +308,11 @@ class TransferService : Service() {
     internal fun enqueue(
       context: Context, clipboard: FileClipboardState, destination: File, recovery: Interrupted? = null,
       incoming: List<Attachment>? = null, plan: PastePlan? = null, device: DeviceCopy? = null,
+      server: ServerCopy? = null,
     ): Boolean {
       if (!clipboard.isActive) return false
-      if (device == null && plan == null && incoming == null && recovery == null) return Paste.request(context, clipboard, destination) != null
+      if (server == null && device == null && plan == null && incoming == null && recovery == null)
+        return Paste.request(context, clipboard, destination) != null
       val current = pending.value
       if (plan?.retry != null && current.any { it.plan?.retry?.id == plan.retry.id }) return false
       if (current.isEmpty() || incoming != null) {
@@ -324,14 +332,16 @@ class TransferService : Service() {
       } else {
         val sources = clipboard.paths.toMutableSet().apply { addAll(plan?.paths.orEmpty()) }
         val duplicate = current.any {
-          if (device != null && it.device != null) {
+          if (server != null && it.server != null) {
+            server.origin == it.server.origin && server.target == it.server.target && it.clipboard.paths.any(sources::contains)
+          } else if (device != null && it.device != null) {
             device.source == it.device.source && device.destination == it.device.destination
           } else (it.cut || clipboard.mode == ClipboardMode.Cut || it.destination == destination) &&
             (it.clipboard.paths.any(sources::contains) || it.plan?.paths?.any(sources::contains) == true)
         }
         if (duplicate) return false
       }
-      pending.value = current + Transfer(++next, clipboard, destination, context.applicationContext, recovery, incoming, plan, device)
+      pending.value = current + Transfer(++next, clipboard, destination, context.applicationContext, recovery, incoming, plan, device, server)
       return true
     }
 
@@ -453,13 +463,16 @@ class TransferService : Service() {
           updates.cancel()
           release()
         }
-        if (result.pastedCount > 0 && transfer.device?.importing != false) {
+        if (result.pastedCount > 0 && transfer.device?.importing != false &&
+          (transfer.server == null || transfer.server.localTarget != null)) {
           SettingsStore.get(applicationContext).destination(transfer.destination.path)
         }
         val shortage = transfer.shortage
         if (shortage != null) {
           val detail = getString(R.string.transfer_full) + "\n" + shortage.message(this@TransferService)
           android.widget.Toast.makeText(this@TransferService, detail, android.widget.Toast.LENGTH_LONG).show()
+        } else if (transfer.server != null) {
+          transfer.server.notice(this@TransferService, result)
         } else if (transfer.device != null) {
           val message = when {
             result.stopped -> R.string.transfer_cancelled

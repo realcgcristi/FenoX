@@ -275,6 +275,7 @@ internal fun Dual(
           Text(stringResource(R.string.dual_transfer))
         }
       } else {
+        com.local.filemanager.ui.home.ConnectedButton(active.folder.path)
         IconButton(
           modifier = Modifier.crystal(),
           enabled = listOf(first, second).all { it.folder.hasAccess && !it.folder.loading && it.folder.error == null },

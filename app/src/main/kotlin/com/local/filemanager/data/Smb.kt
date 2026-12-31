@@ -68,7 +68,7 @@ internal class Smb(endpoint: URI, username: String, private val password: String
       if (!valid(item.fileName)) return@mapNotNull null
       if (item.fileAttributes and FileAttributes.FILE_ATTRIBUTE_REPARSE_POINT.value != 0L) return@mapNotNull null
       val directory = item.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value != 0L
-      RemoteEntry(item.fileName, directory, item.endOfFile)
+      RemoteEntry(item.fileName, directory, item.endOfFile, item.lastWriteTime.toString())
     }
   }
 
@@ -106,4 +106,16 @@ internal class Smb(endpoint: URI, username: String, private val password: String
   }
 
   override fun mkdir(path: List<String>) = open(path) { folder -> this.mkdir(folder) }
+
+  override fun edit(path: List<String>, item: RemoteEntry, target: List<String>?) {
+    require(target == null || target.first() == path.first() && target.all(::valid))
+    open(path) { name ->
+      openFile(name, setOf(AccessMask.GENERIC_READ, AccessMask.DELETE), null, emptySet(),
+        SMB2CreateDisposition.FILE_OPEN, null).use { file ->
+        val info = file.fileInformation
+        check(info.standardInformation.endOfFile == item.size && info.basicInformation.lastWriteTime.toString() == item.revision)
+        if (target == null) file.deleteOnClose() else file.rename(target.drop(1).joinToString("\\"), false)
+      }
+    }
+  }
 }

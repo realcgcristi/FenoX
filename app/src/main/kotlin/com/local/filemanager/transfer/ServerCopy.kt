@@ -1,0 +1,272 @@
+package com.local.filemanager.transfer
+
+import android.content.Context
+import android.net.Uri
+import android.os.SystemClock
+import android.provider.DocumentsContract
+import android.provider.DocumentsContract.Document
+import android.widget.Toast
+import com.local.filemanager.R
+import com.local.filemanager.data.*
+import java.io.Closeable
+import java.io.File
+import java.io.FilterInputStream
+import java.io.InputStream
+import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
+
+// only the live queue holds the server sessions
+internal class ServerCopy(
+  val origin: Location,
+  val target: Location,
+  val items: List<LinkedItem>,
+  val label: String,
+) {
+  val localTarget = target.local()
+  @Volatile var budget: Budget? = null
+  @Volatile var shortage: Space? = null
+  @Volatile private var reading: Closeable? = null
+  @Volatile private var writing: Closeable? = null
+
+  companion object {
+    private val temporary = ConcurrentHashMap.newKeySet<String>()
+    fun staging(path: String) = path in temporary
+  }
+
+  fun enqueue(context: Context): Boolean {
+    if (items.isEmpty() || origin.same(target)) return false
+    val paths = items.map { item -> origin.local()?.let { File(it, item.name).path } ?: item.name }
+    return TransferService.enqueue(context, FileClipboardState(ClipboardMode.Copy, paths),
+      localTarget ?: File(label), server = this)
+  }
+
+  fun cancel() {
+    runCatching { reading?.close() }
+    runCatching { writing?.close() }
+  }
+
+  fun notice(context: Context, result: PasteResult) {
+    val label = when {
+      result.stopped -> context.getString(R.string.transfer_cancelled)
+      else -> context.getString(R.string.connected_finished, result.pastedCount, result.skipped.size, result.failed.size)
+    }
+    Toast.makeText(context, label, Toast.LENGTH_LONG).show()
+  }
+
+  private data class Step(val location: Location, val item: LinkedItem)
+
+  fun execute(context: Context, cancelled: () -> Boolean, report: (Progress) -> Unit): PasteResult {
+    val session = Session(context, cancelled, report)
+    return session.run()
+  }
+
+  private inner class Session(
+    val context: Context, val cancelled: () -> Boolean, val report: (Progress) -> Unit,
+  ) {
+    private var done = 0L
+    private var total = 0L
+    private var index = -1
+    private var last = 0L
+    private val volume = localTarget?.let(::Volume)
+    private val completed = mutableListOf<String>()
+    private val destinations = mutableListOf<String>()
+    private val skipped = mutableListOf<String>()
+    private val failed = mutableListOf<PasteFailure>()
+    private val plan = linkedMapOf<LinkedItem, List<Step>>()
+
+    private fun ready() = check(!cancelled())
+
+    private fun scan(location: Location, item: LinkedItem, steps: MutableList<Step>, depth: Int = 0) {
+      ready()
+      require(FileOperations.isValidName(item.name) && depth < 96)
+      steps += Step(location, item)
+      volume?.add(item.bytes, item.folder)
+      if (!item.folder) {
+        total = if (item.bytes < 0 || total < 0) -1 else Math.addExact(total, item.bytes)
+        return
+      }
+      val child = location.child(item)
+      check(!child.same(target))
+      val page = child.listing(context)
+      check(page.items.distinctBy { it.name.lowercase() }.size == page.items.size)
+      for (entry in page.items) scan(child, entry, steps, depth + 1)
+    }
+
+    private fun publish(item: LinkedItem, checking: Boolean = false, force: Boolean = false) {
+      val now = SystemClock.elapsedRealtime()
+      if (force || now - last >= 120) {
+        report(Progress(index, item.name, done, total.coerceAtLeast(0L), checking = checking, count = items.size))
+        last = now
+      }
+    }
+
+    private fun digest(source: InputStream, item: LinkedItem, write: ((InputStream) -> Unit)? = null): ByteArray {
+      val hash = MessageDigest.getInstance("SHA-256")
+      var size = 0L
+      val stream = object : FilterInputStream(source) {
+        override fun read(): Int {
+          val one = ByteArray(1)
+          return if (read(one, 0, 1) == -1) -1 else one[0].toInt() and 255
+        }
+        override fun read(b: ByteArray, off: Int, len: Int): Int {
+          ready()
+          val n = super.read(b, off, len)
+          if (n > 0) {
+            hash.update(b, off, n)
+            size = Math.addExact(size, n.toLong())
+            check(item.bytes < 0 || size <= item.bytes)
+            if (write != null) done += n
+            publish(item, write == null)
+          }
+          return n
+        }
+      }
+      reading = source
+      try {
+        if (write == null) {
+          val buffer = ByteArray(128 * 1024)
+          while (stream.read(buffer) != -1) ready()
+        } else write(stream)
+        check(item.bytes < 0 || size == item.bytes)
+        return hash.digest()
+      } finally {
+        reading = null
+      }
+    }
+
+    private fun local(input: InputStream, item: LinkedItem, folder: Location.Local): ByteArray {
+      val parent = checkNotNull(folder.local())
+      val before = checkNotNull(stamp(parent.path, true))
+      val output = Trash.original(File(parent, item.name).path)
+      check(!output.exists() && parent.canonicalFile == parent)
+      val stage = File.createTempFile(".fenox-", ".part", parent)
+      temporary.add(stage.path)
+      val id = checkNotNull(stamp(stage.path, true))
+      try {
+        val expected = digest(input, item) { stream ->
+          stage.outputStream().use { out ->
+            writing = out
+            stream.copyTo(out, 128 * 1024)
+            out.fd.sync()
+          }
+        }
+        val saved = checkNotNull(stamp(stage.path))
+        publish(item, true, true)
+        val actual = stage.inputStream().use { digest(it, item) }
+        check(actual.contentEquals(expected))
+        ready()
+        Trash.transfer(stage, output, false) {
+          before == stamp(parent.path, true) && stage.canonicalFile == stage && stamp(stage.path) == saved &&
+            stamp(stage.path, true) == id
+        }
+        return actual
+      } finally {
+        if (stage.canonicalFile == stage && stamp(stage.path, true) == id) stage.delete()
+        temporary.remove(stage.path)
+      }
+    }
+
+    private fun copy(step: Step, folder: Location) {
+      val (source, item) = step
+      ready()
+      publish(item, force = true)
+      val page = folder.listing(context)
+      check(page.writable && page.items.none { it.name.equals(item.name, true) })
+      source.current(context, item)
+      var document: Uri? = null
+      try {
+        val expected = source.read(context, item) { input ->
+          when (folder) {
+            is Location.Local -> local(input, item, folder)
+            is Location.Server -> digest(input, item) { folder.client.upload(folder.path + item.name, it) }
+            is Location.Device -> digest(input, item) { stream ->
+              val resolver = context.contentResolver
+              val mime = item.grant?.type ?: FileSharing.mimeTypeFor(File(item.name))
+              val uri = checkNotNull(DocumentsContract.createDocument(resolver, folder.folder, mime, item.name))
+              check(uri.authority == folder.folder.authority && DocumentsContract.getTreeDocumentId(uri) == folder.tree)
+              check(uri !in folder.trail && page.items.none { it.grant?.uri == uri })
+              document = uri
+              checkNotNull(resolver.openOutputStream(uri, "w")).use { out ->
+                writing = out
+                stream.copyTo(out, 128 * 1024)
+              }
+            }
+          }
+        }
+        if (folder !is Location.Local) {
+          publish(item, true, true)
+          val entry = folder.listing(context).items.single {
+            if (document != null) it.grant?.uri == document else it.name == item.name
+          }
+          val actual = folder.read(context, entry) { digest(it, entry) }
+          check(expected.contentEquals(actual))
+          document = null
+        }
+        source.current(context, item)
+      } finally {
+        writing = null
+        document?.let { uri ->
+          runCatching {
+            val partial = folder.listing(context).items.single { it.grant?.uri == uri }
+            if (partial.name == item.name && partial.supports(Document.FLAG_SUPPORTS_DELETE))
+              DocumentsContract.deleteDocument(context.contentResolver, uri)
+          }
+        }
+      }
+    }
+
+    fun run(): PasteResult {
+      val destination = target.listing(context)
+      check(destination.writable && !origin.same(target))
+      val names = destination.items.mapTo(hashSetOf()) { it.name.lowercase() }
+      val current = origin.listing(context).items.toHashSet()
+      for (item in items) {
+        if (cancelled()) break
+        if (!names.add(item.name.lowercase())) {
+          skipped += item.name
+          continue
+        }
+        try {
+          check(item in current)
+          val steps = mutableListOf<Step>()
+          scan(origin, item, steps)
+          plan[item] = steps
+        } catch (_: Exception) {
+          failed += PasteFailure(item.name, PasteIssue.Changed)
+        }
+      }
+      if (volume != null) {
+        val cost = volume.budget()
+        budget = cost
+        val room = volume.check(cost)
+        if (room.short) {
+          shortage = room
+          return PasteResult(failed = items.map { PasteFailure(it.name, PasteIssue.Failed) })
+        }
+      }
+      val before = localTarget?.let { checkNotNull(stamp(it.path, true)) }
+      for ((root, steps) in plan) {
+        if (cancelled()) break
+        index++
+        try {
+          val directories = hashMapOf(origin to target)
+          for (step in steps) {
+            ready()
+            if (localTarget != null) check(stamp(localTarget.path, true) == before)
+            val directory = directories.getValue(step.location)
+            if (step.item.folder) {
+              step.location.current(context, step.item)
+              directories[step.location.child(step.item)] = directory.create(context, step.item.name)
+            } else copy(step, directory)
+          }
+          completed += root.name
+          if (localTarget != null) destinations += File(localTarget, root.name).path
+        } catch (_: Exception) {
+          if (!cancelled()) failed += PasteFailure(root.name, PasteIssue.Failed)
+        }
+      }
+      return PasteResult(completed, destinations, failed = failed, skipped = skipped, stopped = cancelled(),
+        verified = failed.isEmpty() && skipped.isEmpty() && completed.size == items.size)
+    }
+  }
+}

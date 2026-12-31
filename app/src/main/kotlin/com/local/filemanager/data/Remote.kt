@@ -30,7 +30,7 @@ import org.xmlpull.v1.XmlPullParser
 
 class RemoteError(val status: Int) : IOException()
 
-data class RemoteEntry(val name: String, val directory: Boolean, val size: Long)
+data class RemoteEntry(val name: String, val directory: Boolean, val size: Long, val revision: String? = null)
 
 internal class RemoteRead : Closeable {
   private val handles = ArrayDeque<AutoCloseable>()
@@ -54,6 +54,7 @@ internal interface RemoteFiles {
   fun download(path: List<String>, output: OutputStream)
   fun upload(path: List<String>, input: InputStream)
   fun mkdir(path: List<String>)
+  fun edit(path: List<String>, item: RemoteEntry, target: List<String>?)
 }
 
 class Remote(val address: String, val username: String, private val password: String, trusted: HostKey? = null) {
@@ -93,6 +94,21 @@ class Remote(val address: String, val username: String, private val password: St
   }
 
   internal val streams get() = files != null || protocol == "https"
+
+  internal fun edit(path: List<String>, item: RemoteEntry, target: List<String>?) {
+    require(streams && !item.directory && item.revision != null && valid(item.name) && path.all(::valid))
+    require(target == null || target.isNotEmpty() && target.all(::valid))
+    val source = path + item.name
+    require(source != target)
+    if (files != null) return files.edit(root + source, item, target?.let { root + it })
+    val request = dav(source).header("If-Match", item.revision)
+    if (target == null) request.delete()
+    else request.method("MOVE", null)
+      .header("Destination", dav(target).build().url.toString()).header("Overwrite", "F")
+    http.newCall(request.build()).execute().use { response ->
+      if (response.code !in setOf(200, 201, 204)) throw RemoteError(response.code)
+    }
+  }
 
   internal fun stream(path: List<String>, offset: Long): RemoteRead {
     require(streams && path.isNotEmpty() && path.all(::valid) && offset >= 0)
@@ -234,7 +250,8 @@ class Remote(val address: String, val username: String, private val password: St
     val parent = base.pathSegments.dropLast(1)
     var href: HttpUrl? = null
     var folder = false
-    var size = 0L
+    var size = -1L
+    var etag: String? = null
     while (true) {
       when (parser.nextToken()) {
         XmlPullParser.END_DOCUMENT -> return entries
@@ -244,11 +261,16 @@ class Remote(val address: String, val username: String, private val password: St
             "response" -> {
               href = null
               folder = false
-              size = 0L
+              size = -1L
+              etag = null
             }
             "href" -> if (parser.depth == 3) href = base.resolve(parser.nextText().trim())
             "collection" -> folder = true
-            "getcontentlength" -> size = parser.nextText().trim().toLongOrNull() ?: 0L
+            "getcontentlength" -> size = parser.nextText().trim().toLongOrNull() ?: -1L
+            "getetag" -> etag = parser.nextText().trim().takeIf {
+              it.length in 2..512 && it.first() == '"' && it.last() == '"' &&
+                it.substring(1, it.lastIndex).all { c -> c in '!'..'~' && c != '"' }
+            }
           }
         }
         XmlPullParser.END_TAG -> if (parser.name == "response" && parser.namespace == "DAV:") {
@@ -257,7 +279,7 @@ class Remote(val address: String, val username: String, private val password: St
           val segments = url.pathSegments.dropLastWhile { it.isEmpty() }
           if (segments.size != parent.size + 1 || segments.dropLast(1) != parent) continue
           val name = segments.last()
-          if (valid(name)) entries.add(RemoteEntry(name, folder, size))
+          if (valid(name)) entries.add(RemoteEntry(name, folder, size, etag))
         }
       }
     }
@@ -274,7 +296,7 @@ class Remote(val address: String, val username: String, private val password: St
       .writeTimeout(30, TimeUnit.SECONDS)
       .build()
 
-    val properties = """<propfind xmlns="DAV:"><prop><resourcetype/><getcontentlength/></prop></propfind>"""
+    val properties = """<propfind xmlns="DAV:"><prop><resourcetype/><getcontentlength/><getetag/></prop></propfind>"""
       .toRequestBody("application/xml; charset=utf-8".toMediaType())
 
     fun valid(name: String): Boolean =

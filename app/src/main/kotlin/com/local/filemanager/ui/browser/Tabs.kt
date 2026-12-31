@@ -65,7 +65,7 @@ internal class Tabs(private val settings: SettingsStore, private val independent
   private fun Browser.folder() = Browser(path, tab)
 
   init {
-    val saved = runCatching { JSONArray(settings.tabs) }.getOrNull() ?: JSONArray()
+    val saved = if (independent) JSONArray() else runCatching { JSONArray(settings.tabs) }.getOrNull() ?: JSONArray()
     for (index in 0 until minOf(saved.length(), 48)) {
       val fields = saved.optJSONObject(index) ?: continue
       val id = fields.optLong("id")
@@ -99,7 +99,7 @@ internal class Tabs(private val settings: SettingsStore, private val independent
   }
 
   private fun save() {
-    if (settings.paused.value) return
+    if (independent || settings.paused.value) return
     val array = JSONArray()
     val keep = entries.filter { it.tab != active }.take(47).mapTo(mutableSetOf(active)) { it.tab }
     entries.filter { it.tab in keep }.forEach { tab ->
@@ -282,6 +282,7 @@ internal fun TabPicker(tabs: Tabs) {
     val store = SettingsStore.get(androidx.compose.ui.platform.LocalContext.current)
     val paused by store.paused.collectAsStateWithLifecycle()
     Option(R.string.new_tab, Icons.Rounded.Add) { tabs.new() }
+    com.local.filemanager.ui.home.ConnectedButton(tabs.entries.firstOrNull { it.tab == tabs.active }?.path ?: tabs.root)
     Option(R.string.tab_private, Icons.Rounded.Lock) { tabs.new(secret = true) }
     if (tabs.canReopen) Option(R.string.tab_reopen, Icons.Rounded.Restore) { tabs.reopen() }
     com.local.filemanager.ui.player.MediaSetting(R.string.workspace_resume, tabs.restore, tabs::restore)

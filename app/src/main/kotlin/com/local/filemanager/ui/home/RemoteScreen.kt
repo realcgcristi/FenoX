@@ -35,6 +35,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FolderOpen
@@ -80,6 +81,8 @@ import com.local.filemanager.R
 import com.local.filemanager.ui.theme.popup
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.FileOperations
+import com.local.filemanager.data.ConnectedPlace
+import com.local.filemanager.data.Location
 import com.local.filemanager.data.Remote
 import com.local.filemanager.data.RemoteEntry
 import com.local.filemanager.data.RemoteError
@@ -127,16 +130,28 @@ internal class Connection : ViewModel() {
   var message by mutableStateOf<Int?>(null)
   var pending: String? = null
   var verification by mutableStateOf<VerifyKey?>(null)
+  var bookmark by mutableStateOf<ConnectedPlace?>(null)
+  var writable by mutableStateOf(false)
+
+  fun choose(place: ConnectedPlace) {
+    disconnect()
+    address = place.address
+    username = ""
+    bookmark = place
+  }
 
   fun disconnect() {
     server?.let(Streams::disconnect)
     server = null
+    username = ""
     password = ""
     entries = emptyList()
     path = emptyList()
     pending = null
     message = null
     verification = null
+    bookmark = null
+    writable = false
   }
 
   private fun execute(operation: suspend () -> Unit) {
@@ -173,7 +188,7 @@ internal class Connection : ViewModel() {
     client.list(target).sortedWith(compareByDescending<RemoteEntry> { it.directory }.thenBy { it.name.lowercase() })
   }
 
-  fun browse(target: List<String> = path, verified: VerifyKey? = null) = execute {
+  fun browse(target: List<String> = if (server == null) bookmark?.path ?: path else path, verified: VerifyKey? = null) = execute {
     verification = null
     val client = server ?: Remote(address.trim(), username, password, verified?.key)
     val result = children(client, target)
@@ -231,6 +246,13 @@ internal fun RemoteScreen(
     if (uri != null && connected) state.download(resolver, uri) else state.pending = null
   }
   var creating by remember { mutableStateOf(false) }
+  var workspace by remember { mutableStateOf(false) }
+  var saving by remember { mutableStateOf(false) }
+  val current = state.server?.takeIf { it.streams }?.let { Location.Server(it, state.path, state.writable) }
+  if (current != null) {
+    if (workspace) ConnectedFiles(current, choose = false) { workspace = false; state.browse() }
+    if (saving) RememberLocation(current, state.path.lastOrNull() ?: state.address) { saving = false }
+  }
   var options by remember(state.entries) { mutableStateOf<RemoteEntry?>(null) }
   fun playable(item: RemoteEntry): Boolean = !item.directory && state.server?.streams == true &&
     when (fileKindFor(item.name)) {
@@ -266,7 +288,7 @@ internal fun RemoteScreen(
     val address = Uri.parse(state.server?.address ?: return@let).buildUpon()
     for (segment in state.path + item.name) address.appendPath(segment)
     BrowserSheet(item.name, { options = null }) {
-      if (!item.directory) Detail(formatSize(item.size))
+      if (!item.directory && item.size >= 0) Detail(formatSize(item.size))
       if (playable(item)) Option(R.string.player_play, Icons.Rounded.PlayArrow) {
         options = null
         open(item)
@@ -372,15 +394,27 @@ internal fun RemoteScreen(
           )
           FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HomeButton(
-              onClick = { upload.launch(arrayOf("*/*")) },
-            ) {
-              Icon(Icons.Rounded.Upload, null)
-              Text(stringResource(R.string.remote_upload))
+            if (current != null) {
+              TextButton({ workspace = true }, Modifier.crystal()) {
+                Text(stringResource(R.string.connected_files))
+              }
+              IconButton({ saving = true }) {
+                Icon(Icons.Rounded.Add, stringResource(R.string.action_add_bookmark))
+              }
             }
-            TextButton(modifier = Modifier.crystal(), onClick = { creating = true }) {
-              Icon(Icons.Rounded.CreateNewFolder, null)
-              Text(stringResource(R.string.new_folder))
+            if (current != null && !state.writable) {
+              TextButton({ state.writable = true }, Modifier.crystal()) {
+                Text(stringResource(R.string.connected_writes))
+              }
+            } else {
+              HomeButton(onClick = { upload.launch(arrayOf("*/*")) }) {
+                Icon(Icons.Rounded.Upload, null)
+                Text(stringResource(R.string.remote_upload))
+              }
+              TextButton(modifier = Modifier.crystal(), onClick = { creating = true }) {
+                Icon(Icons.Rounded.CreateNewFolder, null)
+                Text(stringResource(R.string.new_folder))
+              }
             }
           }
           if (state.entries.isEmpty()) {
@@ -412,7 +446,7 @@ internal fun RemoteScreen(
                   } else if (!item.directory) Icon(Icons.Rounded.Download, stringResource(R.string.remote_download))
                 },
                 supportingContent = if (item.directory) null else ({
-                  val size = formatSize(item.size)
+                  val size = if (item.size < 0) stringResource(R.string.unknown) else formatSize(item.size)
                   Text(if (playable(item)) stringResource(R.string.player_play) + " · " + size else size)
                 }),
               ) { Text(item.name, style = itemStyle(), maxLines = 1, overflow = TextOverflow.MiddleEllipsis) }
@@ -422,29 +456,7 @@ internal fun RemoteScreen(
       }
     }
   }
-  state.verification?.let { challenge ->
-    AlertDialog(
-      modifier = Modifier.popup(AlertDialogDefaults.shape),
-      containerColor = AlertDialogDefaults.containerColor.panel(),
-      onDismissRequest = { state.verification = null },
-      title = { Text(stringResource(R.string.remote_host_key)) },
-      text = {
-        SelectionContainer {
-          Text(challenge.key.host + "\n" + challenge.key.type + "\n\n" + challenge.fingerprint)
-        }
-      },
-      confirmButton = {
-        TextButton(modifier = Modifier.crystal(), onClick = { state.browse(verified = challenge) }) {
-          Text(stringResource(R.string.remote_trust))
-        }
-      },
-      dismissButton = {
-        TextButton(modifier = Modifier.crystal(), onClick = { state.verification = null }) {
-          Text(stringResource(R.string.rename_cancel))
-        }
-      },
-    )
-  }
+  VerifyServer(state)
   if (creating) {
     var name by remember { mutableStateOf("") }
     AlertDialog(
@@ -471,7 +483,34 @@ internal fun RemoteScreen(
 }
 
 @Composable
-private fun Login(state: Connection) {
+internal fun VerifyServer(state: Connection) {
+  state.verification?.let { challenge ->
+    AlertDialog(
+      modifier = Modifier.popup(AlertDialogDefaults.shape),
+      containerColor = AlertDialogDefaults.containerColor.panel(),
+      onDismissRequest = { state.verification = null },
+      title = { Text(stringResource(R.string.remote_host_key)) },
+      text = {
+        SelectionContainer {
+          Text(challenge.key.host + "\n" + challenge.key.type + "\n\n" + challenge.fingerprint)
+        }
+      },
+      confirmButton = {
+        TextButton(modifier = Modifier.crystal(), onClick = { state.browse(verified = challenge) }) {
+          Text(stringResource(R.string.remote_trust))
+        }
+      },
+      dismissButton = {
+        TextButton(modifier = Modifier.crystal(), onClick = { state.verification = null }) {
+          Text(stringResource(R.string.rename_cancel))
+        }
+      },
+    )
+  }
+}
+
+@Composable
+internal fun Login(state: Connection, workspace: Boolean = false) {
   val context = LocalContext.current
   val panel = if (LocalGlass.current) Modifier.crystal(RoundedCornerShape(24.dp)).padding(16.dp) else Modifier
   Column(
@@ -484,22 +523,26 @@ private fun Login(state: Connection) {
       AquaIcon("network", Modifier.padding(end = 14.dp).size(54.dp))
       Text(stringResource(R.string.remote_connect), style = MaterialTheme.typography.titleLarge)
     }
+    if (!workspace) ServerPlaces(state)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      for (protocol in listOf("https", "sftp", "smb", "ftps", "ftp")) {
+      for (protocol in if (workspace) listOf("https", "sftp", "smb") else listOf("https", "sftp", "smb", "ftps", "ftp")) {
         FilterChip(
           selected = scheme == protocol,
-          onClick = { state.address = protocol + "://" + address.substringAfter("://") },
+          onClick = { state.bookmark = null; state.address = protocol + "://" + address.substringAfter("://") },
           label = { Text(if (protocol == "https") "WebDAV" else protocol.uppercase()) },
         )
       }
     }
     if (scheme.isEmpty()) Text(stringResource(R.string.remote_address_hint), style = MaterialTheme.typography.bodyLarge)
     OutlinedTextField(
-      state.address, { state.address = it }, Modifier.fillMaxWidth(),
+      state.address, { state.bookmark = null; state.address = it }, Modifier.fillMaxWidth(),
       label = { Text(stringResource(R.string.remote_address)) },
       supportingText = if (scheme == "smb") ({ Text(stringResource(R.string.remote_smb_share)) }) else null,
       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), singleLine = true,
     )
+    state.bookmark?.let { place ->
+      Text(place.name + " · /" + place.path.joinToString("/"), style = MaterialTheme.typography.bodyMedium)
+    }
     OutlinedTextField(
       state.username, { state.username = it }, Modifier.fillMaxWidth(),
       label = { Text(stringResource(R.string.remote_user)) }, singleLine = true,
@@ -513,6 +556,9 @@ private fun Login(state: Connection) {
     if (scheme == "ftp") {
       Text(stringResource(R.string.remote_plain), style = MaterialTheme.typography.titleMedium)
     }
+    if (scheme in setOf("https", "sftp", "smb")) FilterChip(
+      state.writable, { state.writable = !state.writable }, label = { Text(stringResource(R.string.connected_writes)) },
+    )
     if (Build.VERSION.SDK_INT >= 37) {
       val permission = Manifest.permission.ACCESS_LOCAL_NETWORK
       var allowed by remember { mutableStateOf(context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) }
@@ -522,7 +568,7 @@ private fun Login(state: Connection) {
       }
     }
     val host = address.substringAfter("://")
-    val ready = host.isNotBlank() && when (scheme) {
+    val ready = host.isNotBlank() && (!workspace || scheme in setOf("https", "sftp", "smb")) && when (scheme) {
       "sftp" -> state.username.isNotBlank()
       "smb" -> host.substringAfter('/', "").isNotBlank() && state.username.substringAfter('\\').isNotBlank()
       else -> true

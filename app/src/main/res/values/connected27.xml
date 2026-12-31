@@ -1,0 +1,27 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="connected_files">Browse across drives</string>
+    <string name="connected_tab">Open a location</string>
+    <string name="connected_hint">Hold a file to select it. Open a second location to copy there.</string>
+    <string name="connected_writes">Allow changes in this session</string>
+    <string name="connected_readonly">Read only</string>
+    <string name="connected_bookmark">Save a shortcut to this folder. You’ll sign in again when you reconnect.</string>
+    <string name="connected_folder">Folder on server</string>
+    <string name="connected_delete">Delete permanently?</string>
+    <string name="connected_permanent">These files will be deleted from the connected drive. FenoX can’t undo this.</string>
+    <string name="connected_copy">Existing names are skipped. Keep the connection available until copying finishes.</string>
+    <string name="connected_capacity">This destination doesn’t report available space.</string>
+    <string name="connected_finished">Copied and verified %1$d · Skipped %2$d · Failed %3$d</string>
+    <string name="connected_partial">Completed %1$d · Failed %2$d</string>
+    <string name="connected_preview">Preview files up to 32 MB. Save a local copy to open larger files.</string>
+    <string name="connected_progress">Added to the transfer queue</string>
+    <string name="connected_location">Use this folder</string>
+    <string name="connected_empty">Open another location to choose a destination.</string>
+    <string name="connected_offline">Keep offline</string>
+    <string name="connected_saved">Offline copy</string>
+    <string name="connected_limit">Storage limit in MB</string>
+    <string name="connected_offline_hint">Save a read-only copy on this device. Refresh manually to replace it. Changes are never sent back.</string>
+    <string name="connected_offline_error">Couldn’t save every file. Check the size limit, free space and connection.</string>
+    <string name="connected_stale">Over a day old</string>
+    <string name="connected_remove">Remove offline copy</string>
+    <string name="connected_remove_hint">Only this offline copy will be removed. The original files stay on the drive.</string>
+</resources>

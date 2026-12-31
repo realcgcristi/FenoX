@@ -1,0 +1,303 @@
+package com.local.filemanager.ui.home
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Environment
+import android.provider.DocumentsContract
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.AlertDialogDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.local.filemanager.R
+import com.local.filemanager.data.*
+import com.local.filemanager.ui.icons.Icon
+import com.local.filemanager.ui.theme.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+@Composable
+internal fun RememberLocation(location: Location, title: String, pin: Boolean = false, close: () -> Unit) {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  val entries by produceState<List<ConnectedPlace>?>(null) {
+    value = withContext(Dispatchers.IO) { ConnectedPlaces.all(context) }
+  }
+  val current = entries?.firstOrNull { it.matches(location) }
+  var name by remember(current) { mutableStateOf(current?.name ?: title.take(96)) }
+  var budget by remember(current) { mutableStateOf((current?.limit ?: 256).toString()) }
+  val limit = budget.toIntOrNull() ?: 0
+  val duplicate = entries?.any { it != current && it.name.equals(name.trim(), true) } == true
+  var busy by remember { mutableStateOf(false) }
+  var progress by remember { mutableStateOf("") }
+  var failed by remember { mutableStateOf(false) }
+  var task by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+  fun dismiss() {
+    if (busy) task?.cancel() else close()
+  }
+  fun save() {
+    if (busy) return
+    busy = true
+    failed = false
+    val label = name.trim()
+    task = scope.launch {
+      try {
+        withContext(Dispatchers.IO) {
+          val place = current?.copy(name = label) ?: ConnectedPlace.from(label, location)
+          if (pin) ConnectedPlaces.refresh(context, place.copy(limit = limit), location) { file, bytes ->
+            progress = file + " · " + formatSize(bytes)
+          } else ConnectedPlaces.save(context, place)
+        }
+        Toast.makeText(context, if (pin) R.string.connected_saved else R.string.bookmark_added, Toast.LENGTH_SHORT).show()
+        close()
+      } catch (cancelled: CancellationException) {
+        throw cancelled
+      } catch (_: Exception) {
+        failed = true
+      } finally {
+        busy = false
+      }
+    }
+  }
+  WindowPrompt(
+    onDismissRequest = ::dismiss, modifier = Modifier.popup(AlertDialogDefaults.shape),
+    containerColor = AlertDialogDefaults.containerColor.panel(),
+    title = { Text(stringResource(if (pin) R.string.connected_offline else R.string.action_add_bookmark)) },
+    text = {
+      Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        EntryField(name, { if (it.length <= 96) name = it }, Modifier.fillMaxWidth(), enabled = !busy, singleLine = true,
+          label = { Text(stringResource(R.string.batch_name)) }, isError = duplicate)
+        if (duplicate) Text(stringResource(R.string.rename_error_exists, name), color = MaterialTheme.colorScheme.error)
+        if (location is Location.Server) {
+          Text(location.client.address, style = MaterialTheme.typography.bodyMedium)
+          Text(stringResource(R.string.connected_folder) + " · /" + location.path.joinToString("/"),
+            style = MaterialTheme.typography.bodySmall)
+          Text(stringResource(R.string.connected_bookmark), style = MaterialTheme.typography.bodySmall)
+        }
+        if (pin) {
+          Text(stringResource(R.string.connected_offline_hint), style = MaterialTheme.typography.bodyMedium)
+          EntryField(budget, { if (it.length <= 7 && it.all(Char::isDigit)) budget = it },
+            Modifier.fillMaxWidth(), enabled = !busy, singleLine = true, isError = limit !in 1..1_048_576,
+            label = { Text(stringResource(R.string.connected_limit)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+          if (current?.pinned == true) Text(formatDate(current.updated) + " · " + formatSize(current.bytes))
+        }
+        if (busy) {
+          LoadingBar(Modifier.fillMaxWidth())
+          Text(progress, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+        }
+        if (failed) Text(stringResource(if (pin) R.string.connected_offline_error else R.string.remote_failed),
+          color = MaterialTheme.colorScheme.error)
+      }
+    },
+    dismissButton = { PearlButton(::dismiss) { Text(stringResource(R.string.delete_cancel)) } },
+    confirmButton = {
+      ActionButton(::save, enabled = !busy && entries != null && !duplicate && name.isNotBlank() &&
+        (!pin || limit in 1..1_048_576)) {
+        Text(stringResource(if (pin && current?.pinned == true) R.string.refresh else R.string.editor_save))
+      }
+    },
+  )
+}
+
+@Composable
+private fun PlaceLine(item: ConnectedPlace, select: () -> Unit, changed: () -> Unit) {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  var confirm by remember { mutableStateOf(false) }
+  val action = if (item.pinned) R.string.connected_remove else R.string.action_remove_bookmark
+  Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    PearlButton(select, Modifier.weight(1f).crystal()) {
+      Column(Modifier.fillMaxWidth()) {
+        Text(item.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(if (item.server) item.address.trimEnd('/') + "/" + item.path.joinToString("/")
+          else item.device().folder.authority.orEmpty(), style = MaterialTheme.typography.bodySmall,
+          maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+      }
+    }
+    ToolButton({ confirm = true }) { Icon(Icons.Rounded.DeleteOutline, stringResource(action) + " · " + item.name) }
+  }
+  if (confirm) WindowPrompt(
+    onDismissRequest = { confirm = false }, modifier = Modifier.popup(AlertDialogDefaults.shape),
+    containerColor = AlertDialogDefaults.containerColor.panel(),
+    title = { Text(stringResource(action)) },
+    text = {
+      Column {
+        Text(item.name)
+        if (item.pinned) Text(stringResource(R.string.connected_remove_hint))
+      }
+    },
+    dismissButton = { PearlButton({ confirm = false }) { Text(stringResource(R.string.delete_cancel)) } },
+    confirmButton = {
+      ActionButton({
+        confirm = false
+        scope.launch {
+          val removed = withContext(Dispatchers.IO) {
+            runCatching {
+              if (item.pinned) ConnectedPlaces.save(context, item.copy(snapshot = "", bytes = 0, updated = 0))
+              else ConnectedPlaces.save(context, item, remove = true)
+            }.isSuccess
+          }
+          if (removed) changed() else Toast.makeText(context, R.string.remote_failed, Toast.LENGTH_SHORT).show()
+        }
+      }) { Text(stringResource(action)) }
+    },
+  )
+}
+
+@Composable
+internal fun ServerPlaces(state: Connection) {
+  val context = LocalContext.current
+  var revision by remember { mutableIntStateOf(0) }
+  val entries by produceState(emptyList<ConnectedPlace>(), revision) {
+    value = withContext(Dispatchers.IO) { ConnectedPlaces.all(context).filter { it.server } }
+  }
+  if (entries.isEmpty()) return
+  var expanded by remember { mutableStateOf(false) }
+  var cached by remember { mutableStateOf<ConnectedPlace?>(null) }
+  cached?.let { ConnectedFiles(ConnectedPlaces.local(context, it), choose = false) { cached = null } }
+  PearlButton({ expanded = !expanded }, Modifier.fillMaxWidth().crystal()) {
+    Icon(Icons.Rounded.Bookmarks, null)
+    Text(stringResource(R.string.bookmarks) + " (${entries.size})", Modifier.padding(horizontal = 8.dp))
+    Icon(Icons.Rounded.ArrowDropDown, null)
+  }
+  if (expanded) for (item in entries) key(item.id) {
+    PlaceLine(item, { state.choose(item); expanded = false }) { revision++ }
+    if (item.pinned) OfflineButton(item) { cached = item }
+  }
+}
+
+@Composable
+private fun OfflineButton(place: ConnectedPlace, open: () -> Unit) {
+  val stale = System.currentTimeMillis() - place.updated > 86_400_000L
+  PearlButton(open, Modifier.fillMaxWidth().crystal()) {
+    Icon(Icons.Rounded.OfflinePin, null)
+    Column(Modifier.padding(start = 8.dp)) {
+      Text(stringResource(R.string.connected_saved) + " · " + formatSize(place.bytes))
+      Text(formatDate(place.updated) + if (stale) " · " + stringResource(R.string.connected_stale) else "",
+        style = MaterialTheme.typography.bodySmall)
+    }
+  }
+}
+
+@Composable
+internal fun LocationPicker(close: () -> Unit, open: (Location, String) -> Unit) {
+  val context = LocalContext.current
+  var revision by remember { mutableIntStateOf(0) }
+  val entries by produceState(emptyList<ConnectedPlace>(), revision) {
+    value = withContext(Dispatchers.IO) { ConnectedPlaces.all(context) }
+  }
+  val roots by produceState(emptyList<GrantedItem>(), revision) {
+    value = withContext(Dispatchers.IO) {
+      runCatching { context.contentResolver.granted(null, context.packageManager).items }.getOrDefault(emptyList())
+    }
+  }
+  var connecting by remember { mutableStateOf(false) }
+  var selected by remember { mutableStateOf<ConnectedPlace?>(null) }
+  if (connecting) {
+    val owner = remember { object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() } }
+    val state: Connection = viewModel(viewModelStoreOwner = owner)
+    DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
+    LaunchedEffect(selected) { selected?.let(state::choose) }
+    LaunchedEffect(state.server) {
+      val client = state.server ?: return@LaunchedEffect
+      open(Location.Server(client, state.path, state.writable), state.bookmark?.name ?: state.address)
+    }
+    WindowPrompt(
+      onDismissRequest = { connecting = false }, modifier = Modifier.popup(AlertDialogDefaults.shape),
+      containerColor = AlertDialogDefaults.containerColor.panel(),
+      title = { Text(stringResource(R.string.remote_connect)) },
+      text = {
+        Column {
+          state.message?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+          if (state.busy) LoadingBar(Modifier.fillMaxWidth()) else Login(state, workspace = true)
+        }
+      },
+      confirmButton = { PearlButton({ connecting = false }) { Text(stringResource(R.string.delete_cancel)) } },
+    )
+    VerifyServer(state)
+    return
+  }
+
+  fun unavailable() = Toast.makeText(context, R.string.provider_unavailable, Toast.LENGTH_LONG).show()
+  val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    val intent = result.data ?: return@rememberLauncherForActivityResult
+    val tree = intent.data ?: return@rememberLauncherForActivityResult
+    if (result.resultCode == Activity.RESULT_OK) try {
+      val flags = intent.flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+      check(flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0 && DocumentsContract.isTreeUri(tree))
+      context.contentResolver.takePersistableUriPermission(tree, flags)
+      val uri = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+      open(Location.Device(listOf(uri)), tree.lastPathSegment.orEmpty())
+    } catch (_: Exception) {
+      unavailable()
+    }
+  }
+  val storage = stringResource(R.string.internal_storage)
+  WindowPrompt(
+    onDismissRequest = close, modifier = Modifier.popup(AlertDialogDefaults.shape),
+    containerColor = AlertDialogDefaults.containerColor.panel(),
+    title = { Text(stringResource(R.string.connected_tab)) },
+    text = {
+      LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        item {
+          PearlButton({ open(Location.Local(Environment.getExternalStorageDirectory()), storage) }, Modifier.fillMaxWidth().crystal()) {
+            Icon(Icons.Rounded.FolderOpen, null)
+            Text(storage, Modifier.padding(start = 8.dp))
+          }
+          PearlButton({ selected = null; connecting = true }, Modifier.fillMaxWidth().crystal()) {
+            Icon(Icons.Rounded.Cloud, null)
+            Text(stringResource(R.string.remote_connect), Modifier.padding(start = 8.dp))
+          }
+          PearlButton({
+            try { picker.launch(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)) } catch (_: Exception) { unavailable() }
+          }, Modifier.fillMaxWidth().crystal()) {
+            Icon(Icons.Rounded.Add, null)
+            Text(stringResource(R.string.provider_add), Modifier.padding(start = 8.dp))
+          }
+          Text(stringResource(R.string.provider_hint), style = MaterialTheme.typography.bodySmall)
+        }
+        items(roots) { entry ->
+          PearlButton({ open(Location.Device(listOf(entry.uri)), entry.name) }, Modifier.fillMaxWidth().crystal()) {
+            Text(listOfNotNull(entry.provider, entry.name).joinToString(" · "), maxLines = 2, overflow = TextOverflow.Ellipsis)
+          }
+        }
+        if (entries.isNotEmpty()) item {
+          HorizontalDivider()
+          Text(stringResource(R.string.bookmarks), Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.titleSmall)
+        }
+        items(entries, key = { it.id }) { place ->
+          PlaceLine(place, {
+            if (place.server) { selected = place; connecting = true }
+            else open(place.device(), place.name)
+          }) { revision++ }
+          if (place.pinned) OfflineButton(place) { open(ConnectedPlaces.local(context, place), place.name) }
+        }
+      }
+    },
+    confirmButton = { PearlButton(close) { Text(stringResource(R.string.delete_cancel)) } },
+  )
+}

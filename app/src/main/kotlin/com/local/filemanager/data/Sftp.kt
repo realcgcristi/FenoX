@@ -65,7 +65,7 @@ internal class Sftp(
 
   override fun list(path: List<String>) = open(path) { folder ->
     ls(folder.literal()).filterNot { it.attrs.isLink }.map {
-      RemoteEntry(it.filename, it.attrs.isDir, it.attrs.size)
+      RemoteEntry(it.filename, it.attrs.isDir, it.attrs.size, it.attrs.getMTime().toString())
     }
   }
 
@@ -84,6 +84,27 @@ internal class Sftp(
   }
 
   override fun mkdir(path: List<String>) = open(path) { folder -> mkdir(folder) }
+
+  override fun edit(path: List<String>, item: RemoteEntry, target: List<String>?) = open(path) { file ->
+    val source = file.literal()
+    val stat = lstat(source)
+    check(!stat.isLink && !stat.isDir && stat.size == item.size && stat.getMTime().toString() == item.revision)
+    if (target == null) rm(source)
+    else {
+      val destination = (file.removeSuffix(path.joinToString("/")) + target.joinToString("/")).literal()
+      vacant(destination)
+      // the posix-rename extension would overwrite a racing destination
+      if (getExtension("hardlink@openssh.com") == "1") {
+        hardlink(source, destination)
+        val current = lstat(source)
+        check(!current.isLink && current.size == item.size && current.getMTime().toString() == item.revision)
+        rm(source)
+      } else {
+        if (getExtension("posix-rename@openssh.com") == "1") throw RemoteError(403)
+        rename(source, destination)
+      }
+    }
+  }
 
   override fun upload(path: List<String>, input: InputStream) = open(path) { file ->
     val target = file.literal()

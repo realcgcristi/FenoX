@@ -3,7 +3,9 @@ package com.local.filemanager.ui.home
 import android.app.Activity
 import android.content.ContentResolver
 import android.content.Intent
-import android.content.pm.PackageManager
+import com.local.filemanager.data.GrantedPage as Page
+import com.local.filemanager.data.Location
+import com.local.filemanager.data.granted as page
 import android.net.Uri
 import android.os.Build
 import android.provider.DocumentsContract
@@ -17,6 +19,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -98,68 +101,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private data class Item(
-  val uri: Uri,
-  val name: String,
-  val type: String,
-  val size: Long? = null,
-  val grant: Uri? = null,
-  val provider: String? = null,
-  val modified: Long = 0L,
-  val thumbnail: Boolean = false,
-) {
-  val folder get() = type == Document.MIME_TYPE_DIR
-}
-
-private data class Page(val title: String?, val items: List<Item>, val writable: Boolean, val loading: Boolean = false)
-
-private fun ContentResolver.page(folder: Uri?, packages: PackageManager): Page {
-  val grants = persistedUriPermissions.filter { it.isReadPermission && DocumentsContract.isTreeUri(it.uri) }
-  val columns = arrayOf(Document.COLUMN_DISPLAY_NAME, Document.COLUMN_FLAGS)
-  if (folder == null) {
-    val roots = grants.map { grant ->
-      val tree = grant.uri
-      val uri = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
-      val name = runCatching {
-        query(uri, columns, null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
-      }.getOrNull()
-      val provider = tree.authority?.let { packages.resolveContentProvider(it, 0)?.loadLabel(packages)?.toString() }
-      Item(uri, name ?: tree.lastPathSegment.orEmpty(), Document.MIME_TYPE_DIR, grant = tree, provider = provider)
-    }
-    return Page(null, roots.sortedBy { it.name.lowercase() }, false)
-  }
-  val (title, flags) = checkNotNull(query(folder, columns, null, null, null)).use {
-    check(it.moveToFirst())
-    it.getString(0) to it.getInt(1)
-  }
-  val writable = flags and Document.FLAG_DIR_SUPPORTS_CREATE != 0 && grants.any {
-    it.isWritePermission && it.uri.authority == folder.authority &&
-      DocumentsContract.getTreeDocumentId(it.uri) == DocumentsContract.getTreeDocumentId(folder)
-  }
-  val children = DocumentsContract.buildChildDocumentsUriUsingTree(folder, DocumentsContract.getDocumentId(folder))
-  val projection = arrayOf(
-    Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE,
-    Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED, Document.COLUMN_FLAGS,
-  )
-  return checkNotNull(query(children, projection, null, null, null)).use { cursor ->
-    check(!cursor.extras.containsKey(DocumentsContract.EXTRA_ERROR))
-    val items = buildList {
-      while (cursor.moveToNext()) {
-        val uri = DocumentsContract.buildDocumentUriUsingTree(folder, cursor.getString(0))
-        add(Item(
-          uri, cursor.getString(1), cursor.getString(2),
-          size = if (cursor.isNull(3)) null else cursor.getLong(3),
-          modified = cursor.getLong(4),
-          thumbnail = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            cursor.getInt(5) and Document.FLAG_SUPPORTS_THUMBNAIL != 0,
-        ))
-      }
-    }
-    val sorted = items.sortedWith(compareByDescending<Item> { it.folder }.thenBy { it.name.lowercase() })
-    Page(title, sorted, writable, cursor.extras.getBoolean(DocumentsContract.EXTRA_LOADING))
-  }
-}
-
 private fun ContentResolver.copy(source: Uri, target: Uri?, parent: Uri?) {
   checkNotNull(openInputStream(source)).use { input ->
     val destination = target ?: run {
@@ -198,10 +139,17 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
     mutableStateOf(start)
   }
   val folder = path.lastOrNull()
+  var workspace by remember { mutableStateOf(false) }
+  var saving by remember { mutableStateOf(false) }
   var pending by rememberSaveable { mutableStateOf<Uri?>(null) }
   var page by remember(folder) { mutableStateOf<Page?>(null) }
   var failed by remember(folder) { mutableStateOf(false) }
   var version by remember { mutableIntStateOf(0) }
+  if (workspace) ConnectedFiles(
+    if (folder == null) Location.Local(android.os.Environment.getExternalStorageDirectory()) else Location.Device(path),
+    choose = folder == null,
+  ) { workspace = false; version++ }
+  if (saving && folder != null) RememberLocation(Location.Device(path), page?.title.orEmpty()) { saving = false }
   var copying by remember { mutableStateOf(false) }
   val revision by TransferService.revision.collectAsStateWithLifecycle()
   var selected by rememberSaveable { mutableStateOf<Uri?>(null) }
@@ -326,6 +274,16 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
           }
         }
         item { DeviceRetries(folder) }
+        item {
+          Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) {
+              Option(R.string.connected_files, Icons.Rounded.FolderOpen) { workspace = true }
+            }
+            if (folder != null && current != null) IconButton({ saving = true }) {
+              Icon(Icons.Rounded.Add, stringResource(R.string.action_add_bookmark))
+            }
+          }
+        }
         if (folder != null && !failed && current?.title != null) item {
           Column {
             Option(R.string.device_export, Icons.Rounded.Download) { choose(folder, current.title, false) }
