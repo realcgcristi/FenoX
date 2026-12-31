@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Չեղարկել ժամաչափը</string>
     <string name="audio_minutes">%1$d րոպե</string>
     <string name="batch_title">Վերանվանել տարրերը</string>
+    <string name="batch_date">Նկարահանման կամ փոփոխման ամսաթիվ</string>
+    <string name="batch_original">Սկզբնական անուն</string>
     <string name="batch_number">Համարակալում</string>
     <string name="batch_replace">Փոխարինեք տեքստը</string>
     <string name="batch_name">Անունը</string>

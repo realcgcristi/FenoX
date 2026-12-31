@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Ακύρωση χρονοδιακόπτη</string>
     <string name="audio_minutes">%1$d λεπ.</string>
     <string name="batch_title">Μετονομασία στοιχείων</string>
+    <string name="batch_date">Ημερομηνία λήψης ή τροποποίησης</string>
+    <string name="batch_original">Αρχικό όνομα</string>
     <string name="batch_number">Αρίθμηση</string>
     <string name="batch_replace">Αντικατάσταση κειμένου</string>
     <string name="batch_name">Όνομα</string>

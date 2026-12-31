@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Anulo kohëmatësin</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Riemërto artikujt</string>
+    <string name="batch_date">Data e shkrepjes ose e ndryshimit</string>
+    <string name="batch_original">Emri fillestar</string>
     <string name="batch_number">Numëro</string>
     <string name="batch_replace">Zëvendëso tekstin</string>
     <string name="batch_name">Emri</string>

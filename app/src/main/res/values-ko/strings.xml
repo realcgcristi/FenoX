@@ -288,6 +288,8 @@
     <string name="audio_cancel_timer">타이머 취소</string>
     <string name="audio_minutes">%1$d분</string>
     <string name="batch_title">이름 일괄 변경</string>
+    <string name="batch_date">촬영일 또는 수정일</string>
+    <string name="batch_original">원래 이름</string>
     <string name="batch_number">번호 매기기</string>
     <string name="batch_replace">텍스트 바꾸기</string>
     <string name="batch_name">이름</string>

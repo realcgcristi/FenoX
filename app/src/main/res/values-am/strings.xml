@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">የሰዓት ቆጣሪን ሰርዝ</string>
     <string name="audio_minutes">%1$d ደቂቃ</string>
     <string name="batch_title">ንጥሎችን እንደገና ይሰይሙ</string>
+    <string name="batch_date">የተነሳበት ወይም የተቀየረበት ቀን</string>
+    <string name="batch_original">የመጀመሪያው ስም</string>
     <string name="batch_number">ቁጥር መስጠት</string>
     <string name="batch_replace">ጽሑፍ ተካ</string>
     <string name="batch_name">ስም</string>

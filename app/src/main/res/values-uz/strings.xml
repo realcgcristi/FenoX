@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Taymerni bekor qilish</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Elementlarni qayta nomlash</string>
+    <string name="batch_date">Olingan yoki oʻzgartirilgan sana</string>
+    <string name="batch_original">Asl nom</string>
     <string name="batch_number">Raqamlash</string>
     <string name="batch_replace">Matnni almashtiring</string>
     <string name="batch_name">Nomi</string>

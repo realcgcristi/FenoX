@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Откажи го тајмерот</string>
     <string name="audio_minutes">%1$d мин</string>
     <string name="batch_title">Преименувај ставки</string>
+    <string name="batch_date">Датум на снимање или измена</string>
+    <string name="batch_original">Оригинално име</string>
     <string name="batch_number">Нумерирање</string>
     <string name="batch_replace">Замени текст</string>
     <string name="batch_name">Име</string>

@@ -300,6 +300,8 @@
     <string name="audio_cancel_timer">Cancelar temporizador</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Cambiar nombres</string>
+    <string name="batch_date">Fecha de captura o modificación</string>
+    <string name="batch_original">Nombre original</string>
     <string name="batch_number">Numerar</string>
     <string name="batch_replace">Reemplazar texto</string>
     <string name="batch_name">Nombre</string>

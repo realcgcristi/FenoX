@@ -306,6 +306,8 @@
     <string name="audio_cancel_timer">Zrušit časovač</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Přejmenovat položky</string>
+    <string name="batch_date">Datum pořízení nebo změny</string>
+    <string name="batch_original">Původní název</string>
     <string name="batch_number">Číslování</string>
     <string name="batch_replace">Nahradit text</string>
     <string name="batch_name">Název</string>

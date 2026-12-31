@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">ٹائمر منسوخ کریں۔</string>
     <string name="audio_minutes">%1$d منٹ</string>
     <string name="batch_title">آئٹمز کا نام تبدیل کریں۔</string>
+    <string name="batch_date">تصویر لینے یا ترمیم کی تاریخ</string>
+    <string name="batch_original">اصل نام</string>
     <string name="batch_number">نمبر بندی</string>
     <string name="batch_replace">متن کو تبدیل کریں۔</string>
     <string name="batch_name">نام</string>

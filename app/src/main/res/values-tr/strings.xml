@@ -294,6 +294,8 @@
     <string name="audio_cancel_timer">Zamanlayıcıyı iptal et</string>
     <string name="audio_minutes">%1$d dk.</string>
     <string name="batch_title">Öğeleri yeniden adlandır</string>
+    <string name="batch_date">Çekim veya değişiklik tarihi</string>
+    <string name="batch_original">Özgün ad</string>
     <string name="batch_number">Numaralandır</string>
     <string name="batch_replace">Metni değiştir</string>
     <string name="batch_name">Ad</string>

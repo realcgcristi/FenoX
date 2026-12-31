@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Avbryt timer</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Byt namn på objekt</string>
+    <string name="batch_date">Fotograferings- eller ändringsdatum</string>
+    <string name="batch_original">Ursprungligt namn</string>
     <string name="batch_number">Numrera</string>
     <string name="batch_replace">Ersätt text</string>
     <string name="batch_name">Namn</string>

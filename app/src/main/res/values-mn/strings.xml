@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Цаг хэмжигчийг цуцлах</string>
     <string name="audio_minutes">%1$d мин</string>
     <string name="batch_title">Нэрийг нь өөрчлөх</string>
+    <string name="batch_date">Зураг авсан эсвэл өөрчилсөн огноо</string>
+    <string name="batch_original">Анхны нэр</string>
     <string name="batch_number">Дугаарлах</string>
     <string name="batch_replace">Текст солих</string>
     <string name="batch_name">Нэр</string>

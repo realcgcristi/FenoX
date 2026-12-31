@@ -307,6 +307,8 @@
     <string name="audio_cancel_timer">Адмяніць таймер</string>
     <string name="audio_minutes">%1$d хв</string>
     <string name="batch_title">Перайменаваць элементы</string>
+    <string name="batch_date">Дата здымкі ці змянення</string>
+    <string name="batch_original">Зыходная назва</string>
     <string name="batch_number">Нумарацыя</string>
     <string name="batch_replace">Замяніць тэкст</string>
     <string name="batch_name">Назва</string>

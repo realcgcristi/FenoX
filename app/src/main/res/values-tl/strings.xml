@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Kanselahin ang timer</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Palitan ang pangalan ng mga item</string>
+    <string name="batch_date">Petsa ng pagkuha o pagbabago</string>
+    <string name="batch_original">Orihinal na pangalan</string>
     <string name="batch_number">Pagnunumero</string>
     <string name="batch_replace">Palitan ang text</string>
     <string name="batch_name">Pangalan</string>

@@ -294,6 +294,8 @@
     <string name="audio_cancel_timer">Utzi tenporizadorea bertan behera</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Aldatu elementuen izenak</string>
+    <string name="batch_date">Argazkiaren edo aldaketaren data</string>
+    <string name="batch_original">Jatorrizko izena</string>
     <string name="batch_number">Zenbakitu</string>
     <string name="batch_replace">Ordeztu testua</string>
     <string name="batch_name">Izena</string>

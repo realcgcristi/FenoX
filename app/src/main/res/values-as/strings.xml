@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">টাইমাৰ বাতিল কৰক</string>
     <string name="audio_minutes">%1$d মিনিট</string>
     <string name="batch_title">বস্তুবোৰৰ নাম সলনি কৰক</string>
+    <string name="batch_date">তোলা বা সলনি কৰাৰ তাৰিখ</string>
+    <string name="batch_original">মূল নাম</string>
     <string name="batch_number">নম্বৰ দিয়া</string>
     <string name="batch_replace">লিখনী সলনি কৰক</string>
     <string name="batch_name">নাম</string>

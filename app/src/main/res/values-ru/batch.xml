@@ -1,5 +1,7 @@
 <resources>
     <string name="batch_title">Переименование</string>
+    <string name="batch_date">Дата съёмки или изменения</string>
+    <string name="batch_original">Исходное имя</string>
     <string name="batch_number">Нумерация</string>
     <string name="batch_replace">Замена текста</string>
     <string name="batch_name">Имя</string>

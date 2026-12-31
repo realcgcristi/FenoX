@@ -1,5 +1,7 @@
 <resources>
     <string name="batch_title">批量重命名</string>
+    <string name="batch_date">拍摄或修改日期</string>
+    <string name="batch_original">原始名称</string>
     <string name="batch_number">编号</string>
     <string name="batch_replace">替换文本</string>
     <string name="batch_name">名称</string>

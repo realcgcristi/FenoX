@@ -307,6 +307,8 @@
     <string name="audio_cancel_timer">Atšaukti laikmatį</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Pervardyti elementus</string>
+    <string name="batch_date">Fotografavimo arba keitimo data</string>
+    <string name="batch_original">Pradinis pavadinimas</string>
     <string name="batch_number">Numeravimas</string>
     <string name="batch_replace">Pakeisti tekstą</string>
     <string name="batch_name">Pavadinimas</string>

@@ -300,6 +300,8 @@
     <string name="audio_cancel_timer">Annuler la minuterie</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Renommer les éléments</string>
+    <string name="batch_date">Date de prise de vue ou de modification</string>
+    <string name="batch_original">Nom d’origine</string>
     <string name="batch_number">Numéroter</string>
     <string name="batch_replace">Remplacer le texte</string>
     <string name="batch_name">Nom</string>

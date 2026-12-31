@@ -289,6 +289,8 @@
     <string name="audio_cancel_timer">အချိန်တိုင်းကိရိယာကို ပယ်ဖျက်ပါ။</string>
     <string name="audio_minutes">%1$d မိနစ်</string>
     <string name="batch_title">ပစ္စည်းများကို အမည်ပြောင်းပါ။</string>
+    <string name="batch_date">ဓာတ်ပုံရိုက်သည့် သို့မဟုတ် ပြင်ဆင်သည့်ရက်</string>
+    <string name="batch_original">မူရင်းအမည်</string>
     <string name="batch_number">နံပါတ်တပ်ခြင်း။</string>
     <string name="batch_replace">စာသားကို အစားထိုးပါ။</string>
     <string name="batch_name">အမည်</string>

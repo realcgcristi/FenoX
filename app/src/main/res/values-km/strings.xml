@@ -289,6 +289,8 @@
     <string name="audio_cancel_timer">បោះបង់កម្មវិធីកំណត់ម៉ោង</string>
     <string name="audio_minutes">%1$d នាទី</string>
     <string name="batch_title">ប្តូរឈ្មោះធាតុ</string>
+    <string name="batch_date">កាលបរិច្ឆេទថត ឬកែប្រែ</string>
+    <string name="batch_original">ឈ្មោះដើម</string>
     <string name="batch_number">លេខរៀង</string>
     <string name="batch_replace">ជំនួសអត្ថបទ</string>
     <string name="batch_name">ឈ្មោះ</string>

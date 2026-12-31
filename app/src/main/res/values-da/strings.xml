@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Annuller timer</string>
     <string name="audio_minutes">%1$d min.</string>
     <string name="batch_title">Omdøb elementer</string>
+    <string name="batch_date">Dato for optagelse eller ændring</string>
+    <string name="batch_original">Oprindeligt navn</string>
     <string name="batch_number">Nummerér</string>
     <string name="batch_replace">Erstat tekst</string>
     <string name="batch_name">Navn</string>

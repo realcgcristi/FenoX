@@ -300,6 +300,8 @@
     <string name="audio_cancel_timer">Откажи тајмер</string>
     <string name="audio_minutes">%1$d мин</string>
     <string name="batch_title">Преименуј ставке</string>
+    <string name="batch_date">Датум снимања или измене</string>
+    <string name="batch_original">Првобитни назив</string>
     <string name="batch_number">Нумерисање</string>
     <string name="batch_replace">Замени текст</string>
     <string name="batch_name">Назив</string>

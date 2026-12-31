@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Khansela isibali sikhathi</string>
     <string name="audio_minutes">%1$d imiz</string>
     <string name="batch_title">Qamba kabusha izinto</string>
+    <string name="batch_date">Usuku lokuthatha isithombe noma lokushintsha</string>
+    <string name="batch_original">Igama langempela</string>
     <string name="batch_number">Faka izinombolo</string>
     <string name="batch_replace">Shintsha umbhalo</string>
     <string name="batch_name">Igama</string>

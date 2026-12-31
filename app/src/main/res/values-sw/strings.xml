@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Ghairi kipima muda</string>
     <string name="audio_minutes">Dakika %1$d</string>
     <string name="batch_title">Badilisha majina ya vipengee</string>
+    <string name="batch_date">Tarehe ya kupiga picha au kubadilisha</string>
+    <string name="batch_original">Jina asili</string>
     <string name="batch_number">Weka nambari</string>
     <string name="batch_replace">Badilisha maandishi</string>
     <string name="batch_name">Jina</string>

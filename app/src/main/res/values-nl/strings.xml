@@ -294,6 +294,8 @@
     <string name="audio_cancel_timer">Timer annuleren</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Namen wijzigen</string>
+    <string name="batch_date">Opname- of wijzigingsdatum</string>
+    <string name="batch_original">Oorspronkelijke naam</string>
     <string name="batch_number">Nummering</string>
     <string name="batch_replace">Tekst vervangen</string>
     <string name="batch_name">Naam</string>

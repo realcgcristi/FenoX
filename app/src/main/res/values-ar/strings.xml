@@ -318,6 +318,8 @@
     <string name="audio_cancel_timer">إلغاء الموقّت</string>
     <string name="audio_minutes">%1$d د</string>
     <string name="batch_title">إعادة تسمية العناصر</string>
+    <string name="batch_date">تاريخ الالتقاط أو التعديل</string>
+    <string name="batch_original">الاسم الأصلي</string>
     <string name="batch_number">ترقيم</string>
     <string name="batch_replace">استبدال النص</string>
     <string name="batch_name">الاسم</string>

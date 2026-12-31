@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Taymeri ləğv edin</string>
     <string name="audio_minutes">%1$d dəq</string>
     <string name="batch_title">Elementlərin adını dəyişdirin</string>
+    <string name="batch_date">Çəkilmə və ya dəyişdirilmə tarixi</string>
+    <string name="batch_original">İlkin ad</string>
     <string name="batch_number">Nömrələmə</string>
     <string name="batch_replace">Mətni dəyişdirin</string>
     <string name="batch_name">Ad</string>

@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Időzítő leállítása</string>
     <string name="audio_minutes">%1$d perc</string>
     <string name="batch_title">Elemek átnevezése</string>
+    <string name="batch_date">Készítés vagy módosítás dátuma</string>
+    <string name="batch_original">Eredeti név</string>
     <string name="batch_number">Számozás</string>
     <string name="batch_replace">Szöveg cseréje</string>
     <string name="batch_name">Név</string>

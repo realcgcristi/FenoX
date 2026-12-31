@@ -123,6 +123,8 @@
     <string name="audio_timer">Temporizador de suspensão</string>
     <string name="audio_cancel_timer">Cancelar temporizador</string>
     <string name="batch_title">Mudar nomes</string>
+    <string name="batch_date">Data de captura ou alteração</string>
+    <string name="batch_original">Nome original</string>
     <string name="batch_order">Os números seguem a ordem apresentada. Comece em 001 para usar três algarismos. As extensões dos ficheiros não são alteradas.</string>
     <string name="batch_literal">A pesquisa distingue maiúsculas de minúsculas. Deixe o campo de substituição vazio para remover o texto. As extensões dos ficheiros não são alteradas.</string>
     <string name="batch_blocked">Verifique os nomes assinalados antes de os alterar (%1$d)</string>

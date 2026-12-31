@@ -289,6 +289,8 @@
     <string name="audio_cancel_timer">Hủy hẹn giờ</string>
     <string name="audio_minutes">%1$d phút</string>
     <string name="batch_title">Đổi tên các mục</string>
+    <string name="batch_date">Ngày chụp hoặc chỉnh sửa</string>
+    <string name="batch_original">Tên gốc</string>
     <string name="batch_number">Đánh số</string>
     <string name="batch_replace">Thay thế văn bản</string>
     <string name="batch_name">Tên</string>

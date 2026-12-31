@@ -1,5 +1,7 @@
 <resources>
     <string name="batch_title">Redenumește elemente</string>
+    <string name="batch_date">Data fotografierii sau a modificării</string>
+    <string name="batch_original">Numele original</string>
     <string name="batch_number">Numerotează</string>
     <string name="batch_replace">Înlocuiește text</string>
     <string name="batch_name">Nume</string>

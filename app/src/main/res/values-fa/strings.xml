@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">لغو تایمر</string>
     <string name="audio_minutes">%1$d دقیقه</string>
     <string name="batch_title">تغییر نام موارد</string>
+    <string name="batch_date">تاریخ ثبت یا ویرایش</string>
+    <string name="batch_original">نام اصلی</string>
     <string name="batch_number">شماره گذاری</string>
     <string name="batch_replace">متن را جایگزین کنید</string>
     <string name="batch_name">نام</string>

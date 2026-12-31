@@ -307,6 +307,8 @@
     <string name="audio_cancel_timer">Prekliči časovnik</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Preimenuj elemente</string>
+    <string name="batch_date">Datum posnetka ali spremembe</string>
+    <string name="batch_original">Izvirno ime</string>
     <string name="batch_number">Številčenje</string>
     <string name="batch_replace">Zamenjaj besedilo</string>
     <string name="batch_name">Ime</string>

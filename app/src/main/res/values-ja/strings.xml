@@ -288,6 +288,8 @@
     <string name="audio_cancel_timer">タイマーをキャンセル</string>
     <string name="audio_minutes">%1$d 分</string>
     <string name="batch_title">名前を一括変更</string>
+    <string name="batch_date">撮影日または更新日</string>
+    <string name="batch_original">元の名前</string>
     <string name="batch_number">連番</string>
     <string name="batch_replace">文字列を置換</string>
     <string name="batch_name">名前</string>

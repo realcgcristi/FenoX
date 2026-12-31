@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Hætta við tímastillingu</string>
     <string name="audio_minutes">%1$d mín.</string>
     <string name="batch_title">Endurnefna atriði</string>
+    <string name="batch_date">Tökudagur eða breytingardagur</string>
+    <string name="batch_original">Upprunalegt heiti</string>
     <string name="batch_number">Númera</string>
     <string name="batch_replace">Skipta út texta</string>
     <string name="batch_name">Heiti</string>

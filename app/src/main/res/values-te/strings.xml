@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">టైమర్‌ని రద్దు చేయండి</string>
     <string name="audio_minutes">%1$d నిమి</string>
     <string name="batch_title">వస్తువుల పేరు మార్చండి</string>
+    <string name="batch_date">ఫోటో తీసిన లేదా సవరించిన తేదీ</string>
+    <string name="batch_original">అసలు పేరు</string>
     <string name="batch_number">నంబరింగ్</string>
     <string name="batch_replace">వచనాన్ని భర్తీ చేయండి</string>
     <string name="batch_name">పేరు</string>

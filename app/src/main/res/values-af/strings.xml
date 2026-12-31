@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Kanselleer afteller</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Hernoem items</string>
+    <string name="batch_date">Datum geneem of gewysig</string>
+    <string name="batch_original">Oorspronklike naam</string>
     <string name="batch_number">Nommering</string>
     <string name="batch_replace">Vervang teks</string>
     <string name="batch_name">Naam</string>

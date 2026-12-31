@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">ಟೈಮರ್ ರದ್ದುಗೊಳಿಸಿ</string>
     <string name="audio_minutes">%1$d ನಿಮಿಷ</string>
     <string name="batch_title">ಐಟಂಗಳನ್ನು ಮರುಹೆಸರಿಸಿ</string>
+    <string name="batch_date">ಫೋಟೋ ತೆಗೆದ ಅಥವಾ ಬದಲಾಯಿಸಿದ ದಿನಾಂಕ</string>
+    <string name="batch_original">ಮೂಲ ಹೆಸರು</string>
     <string name="batch_number">ಸಂಖ್ಯಾಶಾಸ್ತ್ರ</string>
     <string name="batch_replace">ಪಠ್ಯವನ್ನು ಬದಲಾಯಿಸಿ</string>
     <string name="batch_name">ಹೆಸರು</string>

@@ -288,6 +288,8 @@
     <string name="audio_cancel_timer">Batalkan timer</string>
     <string name="audio_minutes">%1$d mnt</string>
     <string name="batch_title">Ganti nama item</string>
+    <string name="batch_date">Tanggal pengambilan atau perubahan</string>
+    <string name="batch_original">Nama asli</string>
     <string name="batch_number">Penomoran</string>
     <string name="batch_replace">Ganti teks</string>
     <string name="batch_name">Nama</string>

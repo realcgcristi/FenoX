@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">ଟାଇମର୍ ବାତିଲ କରନ୍ତୁ</string>
     <string name="audio_minutes">%1$d ମିନିଟ୍</string>
     <string name="batch_title">ଆଇଟମଗୁଡ଼ିକର ନାମ ବଦଳାନ୍ତୁ</string>
+    <string name="batch_date">ଫଟୋ ଉଠାଇବା କିମ୍ବା ପରିବର୍ତ୍ତନ ତାରିଖ</string>
+    <string name="batch_original">ମୂଳ ନାମ</string>
     <string name="batch_number">ନମ୍ବର</string>
     <string name="batch_replace">ଟେକ୍ସଟ୍ ବଦଳାନ୍ତୁ</string>
     <string name="batch_name">ନାମ</string>

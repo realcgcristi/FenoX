@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">გააუქმეთ ტაიმერი</string>
     <string name="audio_minutes">%1$d წთ</string>
     <string name="batch_title">ელემენტებისთვის სახელის გადარქმევა</string>
+    <string name="batch_date">გადაღების ან შეცვლის თარიღი</string>
+    <string name="batch_original">თავდაპირველი სახელი</string>
     <string name="batch_number">ნუმერაცია</string>
     <string name="batch_replace">ტექსტის შეცვლა</string>
     <string name="batch_name">სახელი</string>

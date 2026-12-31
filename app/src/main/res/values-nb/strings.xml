@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Avbryt innsovningstimer</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Gi elementer nye navn</string>
+    <string name="batch_date">Dato for opptak eller endring</string>
+    <string name="batch_original">Opprinnelig navn</string>
     <string name="batch_number">Nummerer</string>
     <string name="batch_replace">Erstatt tekst</string>
     <string name="batch_name">Navn</string>

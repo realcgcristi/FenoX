@@ -289,6 +289,8 @@
     <string name="audio_cancel_timer">ยกเลิกตัวจับเวลา</string>
     <string name="audio_minutes">%1$d นาที</string>
     <string name="batch_title">เปลี่ยนชื่อรายการ</string>
+    <string name="batch_date">วันที่ถ่ายหรือแก้ไข</string>
+    <string name="batch_original">ชื่อเดิม</string>
     <string name="batch_number">การนับเลข</string>
     <string name="batch_replace">แทนที่ข้อความ</string>
     <string name="batch_name">ชื่อ</string>

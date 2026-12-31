@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Peruuta ajastin</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Nimeä kohteet uudelleen</string>
+    <string name="batch_date">Kuvaus- tai muokkauspäivä</string>
+    <string name="batch_original">Alkuperäinen nimi</string>
     <string name="batch_number">Numeroi</string>
     <string name="batch_replace">Korvaa teksti</string>
     <string name="batch_name">Nimi</string>

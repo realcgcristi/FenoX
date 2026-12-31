@@ -300,6 +300,8 @@
     <string name="audio_cancel_timer">Cancel·la el temporitzador</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Canvia el nom dels elements</string>
+    <string name="batch_date">Data de captura o modificació</string>
+    <string name="batch_original">Nom original</string>
     <string name="batch_number">Numera</string>
     <string name="batch_replace">Substitueix text</string>
     <string name="batch_name">Nom</string>

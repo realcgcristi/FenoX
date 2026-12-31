@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Таймерден бас тарту</string>
     <string name="audio_minutes">%1$d мин</string>
     <string name="batch_title">Элементтердің атын өзгерту</string>
+    <string name="batch_date">Түсірілген немесе өзгертілген күн</string>
+    <string name="batch_original">Бастапқы атау</string>
     <string name="batch_number">Нөмірлеу</string>
     <string name="batch_replace">Мәтінді ауыстырыңыз</string>
     <string name="batch_name">Аты</string>

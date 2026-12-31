@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">Отмяна на таймера</string>
     <string name="audio_minutes">%1$d мин</string>
     <string name="batch_title">Преименуване на елементи</string>
+    <string name="batch_date">Дата на заснемане или промяна</string>
+    <string name="batch_original">Оригинално име</string>
     <string name="batch_number">Номерация</string>
     <string name="batch_replace">Замяна на текст</string>
     <string name="batch_name">Име</string>

@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">ટાઈમર રદ કરો</string>
     <string name="audio_minutes">%1$d મિનિટ</string>
     <string name="batch_title">વસ્તુઓનું નામ બદલો</string>
+    <string name="batch_date">ફોટો લીધાની અથવા ફેરફારની તારીખ</string>
+    <string name="batch_original">મૂળ નામ</string>
     <string name="batch_number">નંબરિંગ</string>
     <string name="batch_replace">ટેક્સ્ટ બદલો</string>
     <string name="batch_name">નામ</string>

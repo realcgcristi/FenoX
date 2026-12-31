@@ -300,6 +300,8 @@
     <string name="audio_cancel_timer">ביטול הטיימר</string>
     <string name="audio_minutes">%1$d דק׳</string>
     <string name="batch_title">שינוי שמות הפריטים</string>
+    <string name="batch_date">תאריך צילום או שינוי</string>
+    <string name="batch_original">שם מקורי</string>
     <string name="batch_number">מספור</string>
     <string name="batch_replace">החלפת טקסט</string>
     <string name="batch_name">שם</string>

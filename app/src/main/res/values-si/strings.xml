@@ -295,6 +295,8 @@
     <string name="audio_cancel_timer">ටයිමරය අවලංගු කරන්න</string>
     <string name="audio_minutes">මිනිත්තු %1$d</string>
     <string name="batch_title">අයිතම නැවත නම් කරන්න</string>
+    <string name="batch_date">ඡායාරූපය ගත් හෝ වෙනස් කළ දිනය</string>
+    <string name="batch_original">මුල් නම</string>
     <string name="batch_number">අංකනය කිරීම</string>
     <string name="batch_replace">පෙළ ප්‍රතිස්ථාපනය කරන්න</string>
     <string name="batch_name">නම‍</string>

@@ -289,6 +289,8 @@
     <string name="audio_cancel_timer">ຍົກເລີກໂມງຈັບເວລາ</string>
     <string name="audio_minutes">%1$d ນທ</string>
     <string name="batch_title">ປ່ຽນຊື່ລາຍການ</string>
+    <string name="batch_date">ວັນທີຖ່າຍ ຫຼື ແກ້ໄຂ</string>
+    <string name="batch_original">ຊື່ເດີມ</string>
     <string name="batch_number">ເລກ</string>
     <string name="batch_replace">ແທນທີ່ຂໍ້ຄວາມ</string>
     <string name="batch_name">ຊື່</string>

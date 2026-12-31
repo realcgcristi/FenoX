@@ -301,6 +301,8 @@
     <string name="audio_cancel_timer">Atcelt taimeri</string>
     <string name="audio_minutes">%1$d min</string>
     <string name="batch_title">Pārdēvēt vienumus</string>
+    <string name="batch_date">Uzņemšanas vai maiņas datums</string>
+    <string name="batch_original">Sākotnējais nosaukums</string>
     <string name="batch_number">Numerācija</string>
     <string name="batch_replace">Aizstāt tekstu</string>
     <string name="batch_name">Nosaukums</string>
