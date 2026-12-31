@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.viewer
 
 import android.content.Context
+import androidx.core.content.edit
 import android.os.Environment
 import android.widget.Toast
 import androidx.activity.compose.LocalActivity
@@ -259,7 +260,7 @@ private fun Presets(recipe: Recipe, dismiss: () -> Unit, apply: (Recipe) -> Unit
       title = { Text(stringResource(R.string.images_delete_preset, target)) },
       confirmButton = {
         TextButton({
-          prefs.edit().remove(target).apply()
+          prefs.edit { remove(target) }
           saved = saved - target
           removing = null
         }) { Text(stringResource(R.string.action_delete)) }
@@ -300,7 +301,7 @@ private fun Presets(recipe: Recipe, dismiss: () -> Unit, apply: (Recipe) -> Unit
         val row = JSONObject().put("format", recipe.format.name)
           .put("edge", recipe.resize.edge).put("percent", recipe.resize.percent)
           .put("quality", recipe.quality).put("limit", recipe.limit).put("turns", recipe.turns)
-        prefs.edit().putString(name, row.toString()).apply()
+        prefs.edit { putString(name, row.toString()) }
         dismiss()
       }, enabled = name.isNotEmpty() && !duplicate) { Text(stringResource(R.string.images_save_preset)) }
     },

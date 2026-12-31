@@ -2,6 +2,7 @@ package com.local.filemanager.data
 
 import android.app.LocaleManager
 import android.content.Context
+import androidx.core.content.edit
 import android.os.Build
 import android.os.LocaleList
 import java.util.Locale
@@ -65,12 +66,12 @@ class SettingsStore private constructor(context: Context) {
   val cover = _cover.asStateFlow()
 
   fun accent(index: Int) {
-    prefs.edit().putInt("metro_accent", index).apply()
+    prefs.edit { putInt("metro_accent", index) }
     _accent.value = index
   }
 
   fun cover(show: Boolean) {
-    prefs.edit().putBoolean("metro_cover", show).apply()
+    prefs.edit { putBoolean("metro_cover", show) }
     _cover.value = show
   }
 
@@ -232,7 +233,7 @@ class SettingsStore private constructor(context: Context) {
   var opened = readList("recent_opened")
     private set(value) {
       field = value
-      prefs.edit().putString("recent_opened", if (value.isEmpty()) null else JSONArray(value).toString()).apply()
+      prefs.edit { putString("recent_opened", if (value.isEmpty()) null else JSONArray(value).toString()) }
     }
 
   fun visit(path: String) {
@@ -263,7 +264,7 @@ class SettingsStore private constructor(context: Context) {
     val current = _destinations.value
     if (!path.startsWith('/') || path.contains("/.") || path == current.firstOrNull()) return
     val next = (listOf(path) + (current - path)).take(12)
-    prefs.edit().putString("recent_destinations", JSONArray(next).toString()).apply()
+    prefs.edit { putString("recent_destinations", JSONArray(next).toString()) }
     _destinations.value = next
   }
 

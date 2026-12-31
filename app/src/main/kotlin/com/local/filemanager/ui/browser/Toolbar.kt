@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.browser
 
 import android.content.Context
+import androidx.core.content.edit
 import android.content.SharedPreferences
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -199,7 +200,7 @@ internal fun CustomizeToolbar(settings: SettingsStore, dismiss: () -> Unit) {
     }
     if (selection) {
       EditTools(picks(), Pick.entries) { order ->
-        prefs.edit().putString("order", order?.joinToString(",") { it.name }).apply()
+        prefs.edit { putString("order", order?.joinToString(",") { it.name }) }
       }
     } else {
       EditTools(tools(settings), Tool.entries) { order -> settings.toolbar(order?.map { it.name }) }
