@@ -1,0 +1,17 @@
+<resources>
+    <string name="transfer_history">Transfer history</string>
+    <string name="transfer_interrupted">Interrupted transfers</string>
+    <string name="transfer_next">Run next</string>
+    <string name="transfer_required">%1$s needed</string>
+    <string name="transfer_reserved">%1$s for earlier transfers</string>
+    <string name="transfer_unknown">The available space or total size is unknown. The transfer may stop if storage fills up.</string>
+    <string name="transfer_full">Not enough space</string>
+    <string name="transfer_newer">Replace if newer</string>
+    <string name="transfer_larger">Replace if larger</string>
+    <string name="transfer_rule">Otherwise skip the incoming file. Replaced files go to Trash.</string>
+    <string name="transfer_review">Only unchanged items can resume. Check the files before continuing a move or replacement.</string>
+    <string name="transfer_clear">Clear transfer history? Incomplete copies go to Trash. Completed transfers stay in place.</string>
+    <string name="transfer_restore">Restore previous version from Trash</string>
+    <string name="undo_ready">Ready to undo</string>
+    <string name="undo_missing">The previous version is missing or changed in Trash.</string>
+</resources>

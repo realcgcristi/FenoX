@@ -84,11 +84,16 @@ internal class Transfer(
     private set
   private val resolver = context.contentResolver
   private val paths = plan?.paths ?: clipboard.paths
+  private val queued = TransferService.queue.value.isNotEmpty()
+  @Volatile private var budget: Budget? = plan?.budget
+  @Volatile private var interrupted = false
+  var shortage: Space? = null
+    private set
   private val journal = if (recovery == null) null else Journal(context, id)
   private val state = MutableStateFlow(Progress(file = File(clipboard.paths.first()).name))
   val progress = state.asStateFlow()
   private var lastPhase = 0L
-  private val session = if (cut || plan == null) null else CopySession(context, plan) { checking ->
+  private val session = if (plan == null) null else CopySession(context, plan, cut) { checking ->
     val now = SystemClock.elapsedRealtime()
     if (checking != state.value.checking && (!checking || now - lastPhase >= 180L)) {
       lastPhase = now
@@ -98,25 +103,47 @@ internal class Transfer(
 
   private val originals = CoroutineScope(Dispatchers.IO).async {
     val target = if (device != null) null else recovery?.id ?: stamp(destination.path, true)
+    if (target != null) session?.start(destination, target)
+    if (device != null) device.record(context)
+    if (incoming != null) {
+      val volume = Volume(destination)
+      incoming.forEach { volume.add(it.bytes) }
+      budget = volume.budget()
+    }
     val sources = if (incoming != null || device != null) emptyMap() else recovery?.paths ?: paths.associateWith {
       ensureActive()
       stamp(it)
     }
-    if (target != null) {
-      journal?.save(destination, target, sources)
-      session?.start(destination, target)
-    }
+    if (target != null) journal?.save(destination, target, sources)
     target to sources
   }
 
+  fun reservation(): Budget? {
+    if (device != null && !device.localTarget) return null
+    val cost = budget ?: device?.budget ?: return Budget(null, 0L, 0L, false)
+    val written = session?.written ?: if (device != null) device.written else progress.value.copied
+    return cost.copy(needed = (cost.needed - written).coerceAtLeast(0L))
+  }
+
+  fun prioritize() {
+    if (session != null) CoroutineScope(Dispatchers.IO).launch {
+      runCatching { originals.await(); session.prioritize() }
+    }
+  }
+
   fun discard() {
-    if (session?.interrupted != true) originals.cancel()
-    originals.invokeOnCompletion { CoroutineScope(Dispatchers.IO).launch { forget(PasteResult(stopped = true)) } }
+    if (!interrupted) originals.cancel()
+    originals.invokeOnCompletion {
+      CoroutineScope(Dispatchers.IO).launch {
+        if (!interrupted && device?.fresh == true) DeviceCopies.forget(context, device.id)
+        forget(PasteResult(stopped = true))
+      }
+    }
   }
 
   fun forget(result: PasteResult) {
     journal?.clear()
-    runCatching { session?.finish(result) }
+    runCatching { session?.finish(result, shortage != null) }
   }
   val label = if (cut) R.string.transfer_moving else R.string.transfer_progress
 
@@ -128,7 +155,10 @@ internal class Transfer(
   }
 
   fun stop(interrupted: Boolean = false) {
-    if (interrupted && !state.value.stopping) session?.interrupted = true
+    if (interrupted && !state.value.stopping) {
+      this.interrupted = true
+      session?.interrupted = true
+    }
     state.update { it.copy(stopping = true, paused = false) }
     if (device != null) CoroutineScope(Dispatchers.IO).launch { device.cancel() }
   }
@@ -144,15 +174,31 @@ internal class Transfer(
       return state.value.stopping
     }
 
-    if (device != null) return device.execute(context, ::cancelled) { progress ->
-      state.update { progress.copy(paused = it.paused && !progress.finishing, stopping = it.stopping) }
+    if (device != null) {
+      val result = device.execute(context, ::cancelled) { progress ->
+        state.update { progress.copy(paused = it.paused && !progress.finishing, stopping = it.stopping) }
+      }
+      shortage = device.shortage
+      return result
     }
-    val total = when {
-      cut -> 0L
-      incoming == null -> FileOperations.bytes(paths, ::cancelled)
-      incoming.any { it.bytes == null } -> 0L
-      else -> incoming.sumOf { it.bytes ?: 0L }
+    val volume = Volume(destination)
+    val cost = when {
+      plan != null -> plan.budget?.takeIf { !queued } ?: volume.measure(plan.entries, cut, ::cancelled)
+      incoming != null -> checkNotNull(budget)
+      else -> {
+        volume.add(FileOperations.bytes(paths, ::cancelled))
+        volume.budget()
+      }
     }
+    if (cancelled()) return PasteResult(stopped = true, cut = cut)
+    budget = cost
+    val room = volume.check(cost)
+    if (room.short) {
+      shortage = room
+      return PasteResult(failed = paths.map { PasteFailure(it, PasteIssue.Failed) }, cut = cut)
+    }
+    if (room.uncertain && (plan == null || plan.retry != null)) room.warn(context)
+    val total = if (cost.known) cost.bytes else 0L
     var copied = 0L
     var index = 0
     var last = 0L
@@ -202,7 +248,10 @@ internal class Transfer(
     val recorder = Undo.Recorder(if (cut) Undo.Kind.Move else Undo.Kind.Copy)
     val publish = plan?.let { prepared ->
       { source: File, staged: File ->
-        prepared.bySource.getValue(source.path).publish(context, staged) { !state.value.stopping }
+        prepared.bySource.getValue(source.path).publish(context, staged,
+          { backup -> checkNotNull(session).saved(source, backup) }) { !state.value.stopping }
+        runCatching { session?.committed(source) }
+        Unit
       }
     }
     return FileOperations.paste(
@@ -226,7 +275,9 @@ internal class Transfer(
           state.update { it.copy(index = index, file = source.name, copied = copied, total = total,
             finishing = true, paused = false, checking = false, speed = 0L) }
         }
-        recorder.add(source, destination, plan?.bySource?.get(source.path)?.backup)
+        val backup = plan?.bySource?.get(source.path)?.backup
+        recorder.add(source, destination, backup)
+        if (cut || backup != null) recorder.checkpoint(context, backup != null)
       },
       destination = { plan?.bySource?.get(it.path)?.target },
       publish = publish,
@@ -255,6 +306,7 @@ class TransferService : Service() {
       if (!clipboard.isActive) return false
       if (device == null && plan == null && incoming == null && recovery == null) return Paste.request(context, clipboard, destination) != null
       val current = pending.value
+      if (plan?.retry != null && current.any { it.plan?.retry?.id == plan.retry.id }) return false
       if (current.isEmpty() || incoming != null) {
         try {
           val start = Intent(context, TransferService::class.java)
@@ -288,6 +340,16 @@ class TransferService : Service() {
       fun overlaps(other: String) = other == path || other.startsWith("$path/") || path.startsWith("$other/")
       target == path || target.startsWith("$path/") || job.clipboard.paths.any(::overlaps) ||
         job.plan?.entries?.any { overlaps(it.source.path) || overlaps(it.target.path) } == true
+    }
+
+    internal fun next(transfer: Transfer) {
+      pending.update { jobs ->
+        if (jobs.indexOf(transfer) < 2) jobs else jobs.toMutableList().apply {
+          remove(transfer)
+          add(1, transfer)
+        }
+      }
+      if (pending.value.indexOf(transfer) == 1) transfer.prioritize()
     }
 
     internal fun cancel(transfer: Transfer) {
@@ -394,7 +456,11 @@ class TransferService : Service() {
         if (result.pastedCount > 0 && transfer.device?.importing != false) {
           SettingsStore.get(applicationContext).destination(transfer.destination.path)
         }
-        if (transfer.device != null) {
+        val shortage = transfer.shortage
+        if (shortage != null) {
+          val detail = getString(R.string.transfer_full) + "\n" + shortage.message(this@TransferService)
+          android.widget.Toast.makeText(this@TransferService, detail, android.widget.Toast.LENGTH_LONG).show()
+        } else if (transfer.device != null) {
           val message = when {
             result.stopped -> R.string.transfer_cancelled
             result.verified -> R.string.verify_passed

@@ -1,6 +1,7 @@
 package com.local.filemanager.data
 
 import android.content.Context
+import android.os.SystemClock
 import android.util.AtomicFile
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.transfer.stamp
@@ -14,6 +15,7 @@ import java.io.File
 internal object Undo {
   private const val format = -3
   enum class Kind { Copy, Move, Rename }
+  enum class Eligibility { Ready, Busy, Changed, Occupied, MissingBackup }
   data class Change(
     val before: String, val after: String, val parent: String, val signature: String, val backup: Trash.Backup?,
     val links: Set<String> = emptySet(),
@@ -22,6 +24,8 @@ internal object Undo {
 
   class Recorder(private val kind: Kind) {
     private val changes = mutableListOf<Change>()
+    private var previous: Action? = null
+    private var saved = 0L
 
     fun add(source: File, target: File, backup: Trash.Backup? = null) {
       runCatching {
@@ -31,15 +35,27 @@ internal object Undo {
       }
     }
 
+    fun checkpoint(context: Context, replaced: Boolean) {
+      val now = SystemClock.elapsedRealtime()
+      if (previous != null && now - saved < (if (replaced) 350L else 1_000L)) return
+      save(context)
+      saved = now
+    }
+
     fun save(context: Context): Action? {
       if (changes.isEmpty()) return null
-      val action = Action(kind, System.currentTimeMillis(), changes.map { change ->
-        if (kind == Kind.Move && change.backup != null && File(change.after).isDirectory) {
-          change.copy(links = SettingsStore.get(context).links(change.before, change.after))
-        } else change
-      })
+      if (previous?.changes?.size == changes.size) return previous
       return runCatching {
-        synchronized(Undo) { write(context, listOf(action) + list(context).take(19)) }
+        val action = Action(kind, previous?.time ?: System.currentTimeMillis(), changes.mapIndexed { i, change ->
+          previous?.changes?.getOrNull(i) ?: if (kind == Kind.Move && change.backup != null && File(change.after).isDirectory) {
+            change.copy(links = SettingsStore.get(context).links(change.before, change.after))
+          } else change
+        })
+        synchronized(Undo) {
+          val older = list(context).filterNot { it == previous }.take(19)
+          write(context, listOf(action) + older)
+        }
+        previous = action
         action
       }.getOrNull()
     }
@@ -113,6 +129,28 @@ internal object Undo {
   @Synchronized
   fun clear(context: Context) = file(context).delete()
 
+  fun review(action: Action): Map<Change, Eligibility> {
+    val backups by lazy { Trash.list().associateBy { it.id } }
+    return action.changes.associateWith { change ->
+      runCatching {
+        val file = Trash.original(change.after)
+        val origin = if (action.kind == Kind.Copy) null else Trash.original(change.before)
+        val saved = change.backup
+        when {
+          TransferService.inUse(file.path) || (origin != null && TransferService.inUse(origin.path)) -> Eligibility.Busy
+          origin != null && origin.exists() -> Eligibility.Occupied
+          origin != null && stamp(checkNotNull(origin.parent), true) != change.parent -> Eligibility.Changed
+          !file.exists() || Trash.signature(file) != change.signature -> Eligibility.Changed
+          saved != null && runCatching {
+            val item = backups.getValue(saved.id)
+            item.path == file.path && Trash.backup(item) == saved
+          }.getOrDefault(false).not() -> Eligibility.MissingBackup
+          else -> Eligibility.Ready
+        }
+      }.getOrDefault(Eligibility.Changed)
+    }
+  }
+
   private fun reverse(context: Context, change: Change, copy: Boolean): Boolean = runCatching {
     val current = Trash.original(change.after)
     check(current.exists() && !TransferService.inUse(current.path))
@@ -131,11 +169,13 @@ internal object Undo {
   }.getOrDefault(false)
 
   @Synchronized
-  private fun revert(context: Context, action: Action): List<Change> {
+  private fun revert(context: Context, action: Action, eligible: Set<Change>?): List<Change> {
     val history = list(context).toMutableList()
     val index = history.indexOf(action)
     if (index < 0) return emptyList()
-    val (done, pending) = action.changes.partition { reverse(context, it, action.kind == Kind.Copy) }
+    val (done, pending) = action.changes.partition {
+      (eligible == null || it in eligible) && reverse(context, it, action.kind == Kind.Copy)
+    }
     if (done.isNotEmpty()) {
       if (pending.isEmpty()) history.removeAt(index) else history[index] = action.copy(changes = pending)
       runCatching { write(context, history) }
@@ -143,10 +183,10 @@ internal object Undo {
     return done
   }
 
-  suspend fun restore(context: Context, action: Action): Int = withContext(Dispatchers.IO + NonCancellable) {
+  suspend fun restore(context: Context, action: Action, eligible: Set<Change>? = null): Int = withContext(Dispatchers.IO + NonCancellable) {
     val repository = FileRepository(context)
     if (!repository.hasStorageAccess()) return@withContext 0
-    val done = revert(context, action)
+    val done = revert(context, action, eligible)
     if (done.isEmpty()) return@withContext 0
     val paths = done.mapTo(ArrayList()) { it.after }
     if (action.kind == Kind.Copy) {

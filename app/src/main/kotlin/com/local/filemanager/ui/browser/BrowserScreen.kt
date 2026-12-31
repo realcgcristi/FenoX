@@ -709,6 +709,7 @@ private fun Meter(progress: Progress) {
 
 @Composable
 internal fun Controls(transfer: Transfer, progress: Progress?) {
+  if (progress == null) Prioritize(transfer)
   if (progress != null) {
     IconButton(onClick = { transfer.pause(!progress.paused) }, enabled = progress.controllable) {
       if (progress.paused) Icon(Icons.Rounded.PlayArrow, stringResource(R.string.transfer_resume))
@@ -1362,7 +1363,7 @@ internal fun BrowserContent(
                     },
                   )
                   DropdownMenuItem(
-                    text = { Text(stringResource(R.string.verify_history)) },
+                    text = { Text(stringResource(R.string.transfer_history)) },
                     leadingIcon = { CopyGlyph() },
                     enabled = state.hasAccess,
                     onClick = {

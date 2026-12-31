@@ -24,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -61,6 +62,23 @@ import kotlinx.coroutines.withContext
 
 @Composable
 internal fun PasteReview() {
+  val space by Paste.space.collectAsStateWithLifecycle()
+  space?.let { check ->
+    val title = stringResource(if (check.short) R.string.transfer_full else R.string.transfers)
+    BrowserSheet(title, { check.answer.complete(false) }) {
+      Text(check.message(LocalContext.current), Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+        style = MaterialTheme.typography.bodyMedium)
+      if (check.short) Detail(stringResource(R.string.archive_space))
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        TextButton(onClick = { check.answer.complete(false) }) {
+          Text(stringResource(if (check.short) R.string.properties_close else R.string.rename_cancel))
+        }
+        if (!check.short) ActionButton(onClick = { check.answer.complete(true) }) {
+          Text(stringResource(R.string.review_continue))
+        }
+      }
+    }
+  }
   val checking by Paste.checking.collectAsStateWithLifecycle()
   checking?.let { file ->
     var visible by remember { mutableStateOf(false) }
@@ -166,6 +184,10 @@ private fun Review(conflict: Conflict) {
       if (conflict.comparable && !conflict.matching) put(Choice.Identical, R.string.skip_identical)
       put(Choice.Rename, R.string.action_rename)
       if (conflict.replace) put(Choice.Replace, R.string.editor_replace)
+      if (conflict.replace && !conflict.merge) {
+        put(Choice.Newer, R.string.transfer_newer)
+        put(Choice.Larger, R.string.transfer_larger)
+      }
       if (conflict.merge) put(Choice.Merge, R.string.paste_merge)
     }
   }
@@ -217,6 +239,7 @@ private fun Review(conflict: Conflict) {
       Choice.Identical -> Detail(stringResource(R.string.skip_identical_hint))
       Choice.Both -> Detail(stringResource(R.string.rename_label) + " · " + conflict.next.name)
       Choice.Replace -> Detail(stringResource(R.string.paste_replace_hint))
+      Choice.Newer, Choice.Larger -> Detail(stringResource(R.string.transfer_rule))
       Choice.Merge -> Detail(stringResource(R.string.paste_merge_hint))
       Choice.Skip -> Unit
       Choice.Rename -> OutlinedTextField(

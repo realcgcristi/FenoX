@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.CancellationSignal
 import android.os.Environment
 import android.os.SystemClock
+import android.os.storage.StorageManager
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.widget.Toast
@@ -47,9 +48,25 @@ internal data class DeviceCopy(
 ) {
   val importing get() = destination.local
   val provider get() = if (importing) source else destination
+  val localTarget get() = destination.primary() != null
+  @Volatile var budget: Budget? = null
+  @Volatile var written = 0L
+  var shortage: Space? = null
+  var fresh = false
+    private set
   val signal = CancellationSignal()
   @Volatile var reading: Closeable? = null
   @Volatile var writing: Closeable? = null
+
+  fun record(context: Context) {
+    val sql = "INSERT OR IGNORE INTO jobs(id,source,destination,name,label) VALUES(?,?,?,?,?)"
+    DeviceCopies.db(context).compileStatement(sql).use { insert ->
+      listOf(id, source.toString(), destination.toString(), name, label).forEachIndexed { index, value ->
+        insert.bindString(index + 1, value)
+      }
+      fresh = insert.executeInsert() != -1L
+    }
+  }
 
   fun cancel() {
     signal.cancel()
@@ -335,6 +352,7 @@ private class Session(
         if (output != null) {
           output.write(buffer, 0, n)
           copied += n
+          job.written += n
         }
         publish(output == null)
       }
@@ -411,6 +429,27 @@ private class Session(
     }
   }
 
+  private fun space(): Space {
+    val folder = job.destination.primary() ?: runCatching {
+      if (Build.VERSION.SDK_INT < 30 || job.destination.authority != "com.android.externalstorage.documents") null
+      else {
+        val volume = DocumentsContract.getDocumentId(job.destination).substringBefore(':')
+        context.getSystemService(StorageManager::class.java)?.storageVolumes
+          ?.firstOrNull { it.uuid?.equals(volume, true) == true }?.directory
+      }
+    }.getOrNull() ?: return Space(0L, 0L, null, false)
+    val volume = Volume(folder)
+    db.rawQuery("SELECT size,dir FROM entries WHERE job=? AND target IS NULL", arrayOf(job.id)).use { rows ->
+      while (rows.moveToNext()) {
+        ready()
+        volume.add(rows.getLong(0), rows.getInt(1) != 0)
+      }
+    }
+    val cost = volume.budget()
+    job.budget = cost
+    return volume.check(cost)
+  }
+
   private fun transfer() {
     db.rawQuery("SELECT COUNT(*),MIN(size),SUM(size) FROM entries WHERE job=? AND dir=0",
       arrayOf(job.id)).use {
@@ -479,10 +518,14 @@ private class Session(
   }
 
   fun run(): PasteResult {
-    db.execSQL("INSERT OR IGNORE INTO jobs VALUES(?,?,?,?,?)",
-      arrayOf(job.id, job.source.toString(), job.destination.toString(), job.name, job.label))
     return try {
       scan()
+      val room = space()
+      if (room.short) {
+        job.shortage = room
+        return PasteResult(failed = listOf(PasteFailure(job.name, PasteIssue.Failed)))
+      }
+      if (room.uncertain) room.warn(context)
       transfer()
       report(progress.copy(copied = copied, checking = false, finishing = true))
       val paths = if (job.importing) db.rawQuery("SELECT target FROM entries WHERE job=? AND parent=0", arrayOf(job.id)).use {

@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.VerticalAlignTop
 import androidx.compose.material3.*
 import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import com.local.filemanager.ui.theme.PearlButton as TextButton
@@ -17,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -25,14 +28,18 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.FileRepository
+import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.transfer.CopyRow
 import com.local.filemanager.transfer.Progress
 import com.local.filemanager.transfer.Receipt
 import com.local.filemanager.transfer.Receipts
+import com.local.filemanager.transfer.Transfer
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.CopyGlyph
+import com.local.filemanager.ui.icons.CutGlyph
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.ToolButton
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.panel
@@ -44,6 +51,14 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+@Composable
+internal fun Prioritize(transfer: Transfer) {
+  val queue by TransferService.queue.collectAsStateWithLifecycle()
+  if (queue.indexOf(transfer) > 1) ToolButton(onClick = { TransferService.next(transfer) }) {
+    Icon(Icons.Rounded.VerticalAlignTop, stringResource(R.string.transfer_next))
+  }
+}
 
 @Composable
 internal fun VerifyCopies() {
@@ -80,7 +95,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
     value = withContext(Dispatchers.IO) { runCatching { Receipts.get(context).list(hidden) } }
   }
   val jobs = history?.getOrNull().orEmpty()
-  BrowserSheet(stringResource(R.string.verify_history), dismiss) {
+  BrowserSheet(stringResource(R.string.transfer_history), dismiss) {
     VerifyCopies()
     when {
       busy || history == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -90,7 +105,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
           items(jobs, key = { it.id }) { job ->
             SheetAction(
-              leadingIcon = { CopyGlyph() }, onClick = { selected = job.id },
+              leadingIcon = { if (job.moving) CutGlyph() else CopyGlyph() }, onClick = { selected = job.id },
               text = {
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                   Text(folderLabel(job.folder), style = MaterialTheme.typography.titleSmall,
@@ -98,6 +113,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
                   val count = job.completed
                   val state = when {
                     job.remaining > 0 -> stringResource(R.string.verify_pending) + " · " + job.remaining
+                    job.moving -> pluralStringResource(R.plurals.paste_moved_done, count, count)
                     job.verify -> stringResource(R.string.verify_passed) + " · " + count
                     else -> stringResource(R.string.verify_copied) + " · " + count
                   }
@@ -121,7 +137,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
     modifier = Modifier.popup(AlertDialogDefaults.shape),
     containerColor = AlertDialogDefaults.containerColor.panel(),
     onDismissRequest = { clear = false },
-    text = { Text(stringResource(R.string.verify_clear)) },
+    text = { Text(stringResource(R.string.transfer_clear)) },
     dismissButton = { TextButton(onClick = { clear = false }) { Text(stringResource(R.string.delete_cancel)) } },
     confirmButton = {
       ActionButton(onClick = {
@@ -140,6 +156,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
 private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: () -> Unit) {
   val context = LocalContext.current
   val report by produceState<Result<List<CopyRow>>?>(null, job, hidden) {
+    value = null
     value = withContext(Dispatchers.IO) {
       runCatching { Receipts.get(context).rows(job.id).filter { hidden || ("/." !in it.source && "/." !in it.target) } }
     }
@@ -148,11 +165,18 @@ private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: ()
     modifier = Modifier.popup(AlertDialogDefaults.shape),
     containerColor = AlertDialogDefaults.containerColor.panel(),
     onDismissRequest = close,
-    title = { Text(folderLabel(job.folder), maxLines = 2, overflow = TextOverflow.MiddleEllipsis) },
+    title = {
+      val action = stringResource(if (job.moving) R.string.transfer_move_to else R.string.transfer_copy_to)
+      Text(action + " " + folderLabel(job.folder), maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+    },
     text = {
       LazyColumn(Modifier.heightIn(max = 380.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (report == null) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
         if (report?.isFailure == true) item { Text(stringResource(R.string.paste_error_failed)) }
+        if (job.review && job.remaining > 0) item {
+          Text(stringResource(R.string.transfer_review), style = MaterialTheme.typography.bodyMedium)
+          if (job.replacements > 0) Text(stringResource(R.string.paste_replace_hint), style = MaterialTheme.typography.bodySmall)
+        }
         items(report?.getOrNull().orEmpty()) { row ->
           Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             val state = when (row.state) {
@@ -161,17 +185,59 @@ private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: ()
               "failed" -> R.string.verify_failed
               else -> R.string.verify_pending
             }
-            Text(stringResource(state, 1), style = MaterialTheme.typography.labelLarge,
+            val label = if (row.state == "done" && job.moving) pluralStringResource(R.plurals.paste_moved_done, 1, 1)
+              else stringResource(state, 1)
+            Text(if (row.replacement) label + " · " + stringResource(R.string.editor_replace) else label,
+              style = MaterialTheme.typography.labelLarge,
               color = if (row.state == "failed") MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+            if (row.reason != null) {
+              val reason = when (row.reason) {
+                PasteIssue.DestinationMissing.name -> R.string.folder_missing
+                PasteIssue.NotFound.name -> R.string.paste_error_not_found
+                PasteIssue.Changed.name -> R.string.transfer_changed
+                PasteIssue.IntoItself.name -> R.string.paste_error_into_itself
+                PasteIssue.CannotMove.name -> R.string.paste_cannot_move
+                PasteIssue.PermissionDenied.name -> R.string.paste_error_permission
+                "Space" -> R.string.transfer_full
+                else -> R.string.paste_error_failed
+              }
+              Text(stringResource(reason), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            }
             Text(row.source, style = MaterialTheme.typography.bodySmall)
             if (row.target.isNotEmpty()) Text(row.target, style = MaterialTheme.typography.titleSmall)
+            if (!job.active && (row.state == "failed" || row.state == "pending")) {
+              if (row.root != row.source) Text(row.root, style = MaterialTheme.typography.bodySmall)
+              if (row.backup != null) Previous(job, row, dismiss)
+              else if (job.remaining > 1) Retry(job, dismiss, row.root)
+            }
           }
         }
       }
     },
     dismissButton = { TextButton(onClick = close) { Text(stringResource(R.string.player_back)) } },
-    confirmButton = { if (!job.active && job.remaining > 0) Retry(job, dismiss) },
+    confirmButton = {
+      if (!job.active && report?.getOrNull()?.any { (it.state == "pending" || it.state == "failed") && it.backup == null } == true) {
+        Retry(job, dismiss)
+      }
+    },
   )
+}
+
+@Composable
+private fun Previous(job: Receipt, row: CopyRow, dismiss: () -> Unit) {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  var busy by remember { mutableStateOf(false) }
+  var failed by remember { mutableStateOf(false) }
+  if (failed) Text(stringResource(R.string.undo_missing), color = MaterialTheme.colorScheme.error)
+  TextButton(enabled = !busy, onClick = {
+    busy = true
+    scope.launch {
+      failed = !withContext(Dispatchers.IO) { Receipts.get(context).restore(context, job, row) }
+      if (!failed) dismiss()
+      busy = false
+    }
+  }) { Text(stringResource(R.string.transfer_restore)) }
 }
 
 @Composable
@@ -186,16 +252,20 @@ internal fun copyRecovery(): Boolean {
   var jobs by remember(hidden) { mutableStateOf(emptyList<Receipt>()) }
   LaunchedEffect(hidden) {
     jobs = withContext(Dispatchers.IO) {
-      runCatching { Receipts.get(context).list(hidden).filter { it.interrupted } }.getOrDefault(emptyList())
+      runCatching {
+        Receipts.get(context).list(hidden).filter { it.interrupted }.sortedWith(
+          compareByDescending<Receipt> { it.staged || it.completed > 0 }.thenByDescending { it.priority }.thenBy { it.time },
+        )
+      }.getOrDefault(emptyList())
     }
     defer = jobs.isNotEmpty()
   }
   if (jobs.isEmpty()) return defer
-  BrowserSheet(stringResource(R.string.copy_interrupted), { jobs = emptyList() }) {
-    Detail(stringResource(R.string.verify_resume))
+  BrowserSheet(stringResource(R.string.transfer_interrupted), { jobs = emptyList() }) {
+    Detail(stringResource(if (jobs.any { it.review }) R.string.transfer_review else R.string.verify_resume))
     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
       items(jobs, key = { it.id }) { job ->
-        Resume(job) { jobs = jobs - job }
+        Resume(job, hidden) { jobs = jobs - job }
       }
     }
     TextButton(onClick = { jobs = emptyList() }) { Text(stringResource(R.string.rename_cancel)) }
@@ -204,8 +274,10 @@ internal fun copyRecovery(): Boolean {
 }
 
 @Composable
-private fun Resume(job: Receipt, done: () -> Unit) {
+private fun Resume(job: Receipt, hidden: Boolean, done: () -> Unit) {
   val context = LocalContext.current
+  var review by remember { mutableStateOf(false) }
+  if (review) Report(job, hidden, { review = false }, done)
   val state by produceState<Result<Progress>?>(null, job) {
     value = withContext(Dispatchers.IO) {
       val scope = currentCoroutineContext()
@@ -216,7 +288,9 @@ private fun Resume(job: Receipt, done: () -> Unit) {
   Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
     Text(folderLabel(job.folder), style = MaterialTheme.typography.titleMedium,
       maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
-    Text(stringResource(R.string.verify_copied) + " · " + job.completed + "    " +
+    val completed = if (job.moving) pluralStringResource(R.plurals.paste_moved_done, job.completed, job.completed)
+      else stringResource(R.string.verify_copied) + " · " + job.completed
+    Text(completed + "    " +
       stringResource(R.string.verify_pending) + " · " + job.remaining,
       style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     when {
@@ -230,27 +304,35 @@ private fun Resume(job: Receipt, done: () -> Unit) {
           else LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
           Text(progress.bytes, style = MaterialTheme.typography.labelMedium)
         }
-        Retry(job, done)
+        if (!job.review) Retry(job, done)
       }
+    }
+    if (job.review || (state != null && progress == null)) {
+      ActionButton(onClick = { review = true }) { Text(stringResource(R.string.review_marked, job.remaining)) }
     }
   }
 }
 
 @Composable
-private fun Retry(job: Receipt, dismiss: () -> Unit) {
+private fun Retry(job: Receipt, dismiss: () -> Unit, source: String? = null) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   var busy by remember { mutableStateOf(false) }
   var failed by remember { mutableStateOf(false) }
   Column {
     if (failed) Text(stringResource(R.string.transfer_changed), color = MaterialTheme.colorScheme.error)
-    ActionButton(enabled = !busy, onClick = {
+    val retry = {
       busy = true
       scope.launch {
-        failed = !Receipts.get(context).retry(context, job)
+        failed = !Receipts.get(context).retry(context, job, source)
         if (!failed) dismiss()
         busy = false
       }
-    }) { Text(stringResource(if (job.interrupted) R.string.transfer_resume else R.string.verify_retry)) }
+      Unit
+    }
+    if (source != null) TextButton(enabled = !busy, onClick = retry) { Text(stringResource(R.string.folder_retry)) }
+    else ActionButton(enabled = !busy, onClick = retry) {
+      Text(stringResource(if (job.interrupted) R.string.transfer_resume else R.string.verify_retry))
+    }
   }
 }

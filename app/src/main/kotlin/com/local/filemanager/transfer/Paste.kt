@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 
-internal enum class Choice { Both, Skip, Rename, Replace, Merge, Identical }
+internal enum class Choice { Both, Skip, Rename, Replace, Merge, Identical, Newer, Larger }
 
 internal class Decision(val choice: Choice, val name: String, val repeat: Boolean, val matching: Boolean)
 
@@ -59,24 +59,30 @@ internal data class Step(
   val replace: String? = null,
   val partial: Partial? = null,
   val media: Step? = null,
+  val dependency: String? = null,
+  val proof: Pair<File, String>? = null,
+  val snapshot: String? = null,
 ) {
   private var published = false
   var backup: Trash.Backup? = null
     private set
 
   fun ready(): Boolean = runCatching {
-    media?.published != false && original == version(source) && parent == stamp(target.parent!!, true) &&
+    media?.published != false && (proof == null || version(proof.first) == proof.second) &&
+      original == version(source) && parent == stamp(target.parent!!, true) &&
       !FileOperations.staging(source.path) && !FileOperations.staging(target.path) &&
       source.canonicalFile == source && target.canonicalFile == target
   }.getOrDefault(false)
 
-  fun publish(context: Context, staged: File, valid: () -> Boolean) = synchronized(Trash) {
+  fun publish(context: Context, staged: File, saved: (Trash.Backup) -> Unit, valid: () -> Boolean) = synchronized(Trash) {
     check(ready() && valid())
+    if (snapshot != null) check(Trash.signature(source) == snapshot)
     val old = if (replace == null) null else checkNotNull(Trash.move(context, listOf(target.path)) {
       Trash.signature(target) == replace && ready() && valid()
     }.singleOrNull())
     try {
       backup = old?.let(Trash::backup)
+      backup?.let(saved)
       Trash.transfer(staged, target, staged.isDirectory) { ready() && valid() }
       published = true
     } catch (error: Exception) {
@@ -92,6 +98,7 @@ internal class PastePlan(
   val merged: Set<String>,
   val retry: Receipt? = null,
 ) {
+  var budget: Budget? = null
   val paths = entries.map { it.source.path }
   val bySource = entries.associateBy { it.source.path }
 }
@@ -101,6 +108,8 @@ internal object Paste {
   val conflict = current.asStateFlow()
   private val comparing = MutableStateFlow<File?>(null)
   val checking = comparing.asStateFlow()
+  private val warning = MutableStateFlow<Space?>(null)
+  val space = warning.asStateFlow()
   private var planning: Deferred<Boolean>? = null
 
   fun cancel() {
@@ -115,6 +124,7 @@ internal object Paste {
         val plan = withContext(Dispatchers.IO) { prepare(clipboard, destination) } ?: return@async false
         val error = when {
           plan.entries.isEmpty() -> app.getString(R.string.paste_skipped, plan.skipped.size)
+          !capacity(destination, plan, clipboard.mode == ClipboardMode.Cut) -> return@async false
           !TransferService.enqueue(app, clipboard, destination, plan = plan) -> app.getString(R.string.clipboard_busy)
           else -> null
         }
@@ -127,8 +137,24 @@ internal object Paste {
       } finally {
         comparing.value = null
         current.value = null
+        warning.value = null
       }
     }.also { planning = it }
+  }
+
+  private suspend fun capacity(folder: File, plan: PastePlan, moving: Boolean): Boolean {
+    val result = withContext(Dispatchers.IO) {
+      comparing.value = folder
+      val volume = Volume(folder)
+      val task = currentCoroutineContext()
+      val budget = volume.measure(plan.entries, moving) { task.ensureActive(); false }
+      plan.budget = budget
+      volume.check(budget, TransferService.queue.value)
+    }
+    comparing.value = null
+    if (!result.short && !result.uncertain) return true
+    warning.value = result
+    return result.answer.await() && !result.short
   }
 
   private class Candidate(val source: File, val parent: File, val root: Int, var matching: Boolean = false) {
@@ -202,9 +228,15 @@ internal object Paste {
             file.path.lowercase(Locale.ROOT) !in reserved && !file.exists()
         }
         val automatic = choices[kind]?.takeUnless {
-          (it == Choice.Replace && !replace) || (it == Choice.Merge && !merge)
+          when (it) {
+            Choice.Newer, Choice.Larger -> !replace || folder || !source.isFile || !existing.isFile
+            Choice.Replace -> !replace
+            Choice.Merge -> !merge
+            else -> false
+          }
         }
-        val signature = if (replace && (automatic == null || automatic == Choice.Replace)) Trash.signature(target) else null
+        val signature = if (replace && (automatic == null || automatic == Choice.Replace ||
+            automatic == Choice.Newer || automatic == Choice.Larger)) Trash.signature(target) else null
         var position = 1
         var name: String
         do {
@@ -241,8 +273,17 @@ internal object Paste {
             skipped += source.path
             continue
           }
-          Choice.Replace -> {
+          Choice.Replace, Choice.Newer, Choice.Larger -> {
             check(replace)
+            if (answer.choice != Choice.Replace) {
+              check(source.isFile && existing.isFile)
+              val wins = if (answer.choice == Choice.Newer) source.lastModified() > existing.lastModified()
+                else source.length() > existing.length()
+              if (!wins) {
+                skipped += source.path
+                continue
+              }
+            }
             replacement = checkNotNull(signature)
           }
           Choice.Merge -> {
@@ -257,7 +298,8 @@ internal object Paste {
         }
       }
       reserved[target.path.lowercase(Locale.ROOT)] = source
-      steps += Step(source, target, item.root, original, parentId, replacement)
+      val snapshot = if (folder && (!copying || replacement != null)) Trash.signature(source) else null
+      steps += Step(source, target, item.root, original, parentId, replacement, snapshot = snapshot)
     }
     comparing.value = null
     val roots = steps.filter { it.source == sources[it.root] }.associateBy { it.source }

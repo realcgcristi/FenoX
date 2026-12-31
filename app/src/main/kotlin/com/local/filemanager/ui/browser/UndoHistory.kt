@@ -138,6 +138,12 @@ internal fun UndoHistory(hidden: Boolean, dismiss: () -> Unit) {
     }
   }
   selected?.let { action ->
+    val queue by TransferService.queue.collectAsStateWithLifecycle()
+    val checks by produceState<Map<Undo.Change, Undo.Eligibility>?>(null, action, revision, queue) {
+      value = null
+      value = withContext(Dispatchers.IO) { Undo.review(action) }
+    }
+    val eligible = remember(checks) { checks.orEmpty().filterValues { it == Undo.Eligibility.Ready }.keys }
     AlertDialog(
       modifier = Modifier.popup(AlertDialogDefaults.shape),
       containerColor = AlertDialogDefaults.containerColor.panel(),
@@ -147,12 +153,24 @@ internal fun UndoHistory(hidden: Boolean, dismiss: () -> Unit) {
         val copy = action.kind == Undo.Kind.Copy
         LazyColumn(Modifier.heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
           item { Text(stringResource(if (copy) R.string.undo_copy else R.string.undo_return)) }
+          if (checks == null) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
           if (action.changes.any { it.backup != null }) item { Text(stringResource(R.string.undo_replaced)) }
           items(action.changes) { change ->
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
               Text(if (change.backup == null) change.after else stringResource(R.string.trash_restore_item, change.after),
                 style = MaterialTheme.typography.titleSmall)
               if (!copy) Text(change.before, style = MaterialTheme.typography.bodySmall)
+              checks?.get(change)?.let { status ->
+                val message = when (status) {
+                  Undo.Eligibility.Ready -> R.string.undo_ready
+                  Undo.Eligibility.Occupied -> R.string.batch_conflict
+                  Undo.Eligibility.Busy -> R.string.clipboard_busy
+                  Undo.Eligibility.MissingBackup -> R.string.undo_missing
+                  Undo.Eligibility.Changed -> R.string.transfer_changed
+                }
+                Text(stringResource(message), style = MaterialTheme.typography.labelMedium,
+                  color = if (status == Undo.Eligibility.Ready) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+              }
             }
           }
         }
@@ -161,15 +179,18 @@ internal fun UndoHistory(hidden: Boolean, dismiss: () -> Unit) {
         TextButton(onClick = { selected = null }) { Text(stringResource(R.string.delete_cancel)) }
       },
       confirmButton = {
-        ActionButton(onClick = {
+        ActionButton(enabled = eligible.isNotEmpty(), onClick = {
           selected = null
           busy = true
           complete = null
           scope.launch {
-            complete = Undo.restore(context, action) == action.changes.size
+            complete = Undo.restore(context, action, eligible) == action.changes.size
             busy = false
           }
-        }) { Text(stringResource(R.string.editor_undo)) }
+        }) {
+          val count = if (eligible.size == action.changes.size || checks == null) "" else " (" + eligible.size + ")"
+          Text(stringResource(R.string.editor_undo) + count)
+        }
       },
     )
   }

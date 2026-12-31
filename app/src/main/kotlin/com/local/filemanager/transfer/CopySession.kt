@@ -15,13 +15,18 @@ import java.util.UUID
 internal class CopySession(
   private val context: Context,
   private val plan: PastePlan,
+  private val moving: Boolean,
   private val checking: (Boolean) -> Unit,
 ) {
   val id = plan.retry?.id ?: UUID.randomUUID().toString()
-  val verify = plan.retry?.verify ?: Receipts.verify(context)
+  val verify = !moving && (plan.retry?.verify ?: Receipts.verify(context))
   @Volatile var interrupted = false
+  @Volatile var written = 0L
+    private set
+  private val queued = System.currentTimeMillis()
   private val log by lazy { Receipts.get(context) }
   private var started = false
+  private var last: File? = null
   private val comparison = ByteArray(64 * 1024)
   private val files = mutableListOf<String>()
   private class Entry(val source: File, val original: String, val copy: File, val saved: StructStat)
@@ -32,10 +37,14 @@ internal class CopySession(
   private var continuing = false
 
   fun start(folder: File, identity: String) {
-    log.start(id, folder, identity, plan, verify)
+    log.start(id, folder, identity, plan, verify, moving, queued)
     started = true
     if (interrupted) log.finish(id, interrupted = true)
   }
+
+  fun prioritize() = log.prioritize(id)
+
+  fun saved(source: File, backup: Trash.Backup) = log.saved(id, source, backup)
 
   fun stage(source: File): File? {
     root = source
@@ -124,6 +133,7 @@ internal class CopySession(
             offset += size
           }
           written += count
+          this.written += count
           transferred(source, count)
           if (written - flushed >= 64L * 1024 * 1024) {
             fd.sync()
@@ -219,13 +229,17 @@ internal class CopySession(
   }
 
   fun committed(source: File) {
-    log.done(id, source, files)
+    if (last == source) return
+    log.done(id, source, plan.bySource.getValue(source.path).target, files)
+    last = source
     problems.remove(source.path)
   }
 
-  fun finish(result: PasteResult) {
+  fun finish(result: PasteResult, full: Boolean) {
     if (!started) return
-    val failed = result.failed.associate { it.path to (problems[it.path] ?: it.path) }
+    val failed = result.failed.associate { failure ->
+      failure.path to ((problems[failure.path] ?: failure.path) to if (full) "Space" else failure.issue.name)
+    }
     log.finish(id, failed, interrupted && (result.stopped || failed.isNotEmpty()))
   }
 }
