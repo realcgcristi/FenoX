@@ -456,6 +456,18 @@ internal fun Modifier.finderSurface(grid: Boolean, striped: Boolean, selected: B
   if (console != null) {
     val frame = RoundedCornerShape(console.radius())
     val colors = MaterialTheme.colorScheme
+    if (console.classic) {
+      val panel = if (grid) padding(4.dp).clip(frame) else if (console == Style.Luna) this else palmLine()
+      return when {
+        selected -> panel.background(console.active())
+        console == Style.Ios6 || console == Style.Luna -> panel.background(colors.surface)
+        console == Style.Ps2 -> panel.background(Brush.horizontalGradient(listOf(
+          Color(0xff010426), Color(0xff091746), Color(0xff010426))))
+        console == Style.Walkman -> panel.background(Brush.horizontalGradient(listOf(
+          Color(0xff762708), Color(0xffa4420b), Color(0xff85310b))))
+        else -> panel.background(colors.surface)
+      }
+    }
     if (console == Style.Palm) {
       val panel = if (grid) padding(4.dp).clip(frame) else palmLine()
       return if (selected) panel.background(console.active()) else panel

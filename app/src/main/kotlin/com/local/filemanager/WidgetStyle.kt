@@ -226,6 +226,11 @@ internal class WidgetStyle(
         Style.Wii -> theme(tone(0xfff7f7f7, 0xff252930), tone(0xffdfe6ea, 0xff434b52), 0xff0099d9.toInt())
         Style.Blades -> theme(tone(0xff9fdb94, 0xff17331e), tone(0xffdcf6c3, 0xff39753f), tone(0xff204b13, 0xffa4ed60))
         Style.Palm -> theme(tone(0xffdfdfdf, 0xff313234), tone(0xfffdfdfd, 0xff454649), tone(0xff287eb4, 0xff90daff))
+        Style.Luna -> theme(tone(0xffece9d8, 0xff172335), tone(0xffffffff, 0xff29374d), tone(0xff165bc5, 0xff86bbff))
+        Style.Ios6 -> theme(tone(0xffc7cfda, 0xff222934), tone(0xffffffff, 0xff333c4a), tone(0xff254977, 0xff8fc3ff))
+        Style.Walkman -> theme(0xff692203.toInt(), 0xff85360a.toInt(), 0xffffb232.toInt(), white)
+        Style.Ps2 -> theme(0xff050925.toInt(), 0xff122964.toInt(), 0xff6adeff.toInt(), white)
+        Style.Sense -> theme(0xff0a0a0a.toInt(), 0xff383838.toInt(), 0xff99cf35.toInt(), white)
         Style.Vita -> theme(0xff073c75.toInt(), 0xff1762a9.toInt(), 0xff80edf3.toInt(), white)
         Style.Xmb -> {
           val wave = waves[settings.wave.value].toArgb()

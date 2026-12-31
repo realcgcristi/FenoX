@@ -3036,7 +3036,7 @@ private fun FileRow(
       Text(
         entry.name,
         style = when {
-          aqua && (console == Style.Blades || console == Style.Palm) && !grid -> MaterialTheme.typography.bodyLarge
+          aqua && (console == Style.Blades || console == Style.Palm || console?.classic == true) && !grid -> MaterialTheme.typography.bodyLarge
           aqua -> MaterialTheme.typography.bodyMedium
           focused && !compact -> MaterialTheme.typography.titleLarge
           xmb && !grid -> MaterialTheme.typography.bodyLarge

@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import com.local.filemanager.data.AppLanguage
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.dim
 import com.local.filemanager.data.ThemeMode
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.ui.theme.FileManagerTheme
@@ -97,8 +98,8 @@ abstract class FenoXActivity : ComponentActivity() {
 
       val style by settings.style.collectAsStateWithLifecycle()
       SideEffect {
-        val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme || style == Style.Xmb || style == Style.Vita }
-        val status = if (style == Style.Palm) SystemBarStyle.dark(Color.TRANSPARENT) else bars
+        val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme || style == Style.Xmb || style == Style.Vita || style.dim }
+        val status = if (style == Style.Palm || style.classic) SystemBarStyle.dark(Color.TRANSPARENT) else bars
         enableEdgeToEdge(statusBarStyle = status, navigationBarStyle = bars)
       }
 

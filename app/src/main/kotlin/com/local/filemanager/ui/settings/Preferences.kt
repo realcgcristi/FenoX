@@ -49,6 +49,20 @@ import com.local.filemanager.ui.theme.*
 @Composable
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   val style = LocalConsole.current
+  if (style?.classic == true) {
+    val ink = style.headerInk()
+    Row(Modifier.fillMaxWidth().background(if (style == Style.Ios6) Color(0xff344969) else Color.Black)
+      .statusBarsPadding().classicBar(style, true, AquaNight).heightIn(min = 48.dp)
+      .padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+      AquaTool(R.string.navigate_up, back) {
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null, Modifier.size(28.dp),
+          tint = if (style == Style.Walkman) Color(0xff301100) else Color.White)
+      }
+      Text(title, Modifier.weight(1f).semantics { heading() }, color = ink, style = classicTitle(style))
+      Spacer(Modifier.width(48.dp))
+    }
+    return
+  }
   if (style == Style.Palm) {
     PalmHeading(title, back)
     return
@@ -92,6 +106,38 @@ private class Preference(@param:StringRes val title: Int, val icon: String, val 
 private fun Pane(@StringRes section: Int, items: List<Preference>) {
   val colors = MaterialTheme.colorScheme
   val console = LocalConsole.current
+  if (console?.classic == true) {
+    val shape = RoundedCornerShape(console.radius())
+    val ios = console == Style.Ios6
+    val luna = console == Style.Luna
+    val edge = if (luna) 9.dp else if (ios) 10.dp else 0.dp
+    Column(Modifier.fillMaxWidth().padding(horizontal = edge).padding(top = if (ios) 19.dp else 9.dp)) {
+      Text(stringResource(section), Modifier.padding(start = 11.dp, bottom = 5.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, color = if (console.dim) colors.primary else colors.onSurfaceVariant)
+      Column(Modifier.fillMaxWidth().clip(shape).background(colors.surface)
+        .then(if (luna || ios) Modifier.border(1.dp, colors.outlineVariant, shape) else Modifier)) {
+        items.forEachIndexed { index, item ->
+          if (index > 0) HorizontalDivider(color = colors.outlineVariant)
+          val source = remember { MutableInteractionSource() }
+          val down by source.collectIsPressedAsState()
+          val focused by source.collectIsFocusedAsState()
+          val active = down || focused
+          Row(Modifier.fillMaxWidth().then(if (active) Modifier.background(console.active()) else Modifier)
+            .clickable(source, null, role = Role.Button, onClick = item.open)
+            .heightIn(min = if (ios) 49.dp else 54.dp).padding(horizontal = 10.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            AquaIcon(item.icon, Modifier.size(if (ios) 34.dp else 37.dp))
+            Text(stringResource(item.title), Modifier.weight(1f), color = if (active) Color.White else colors.onSurface,
+              style = MaterialTheme.typography.bodyLarge,
+              fontWeight = if (ios) androidx.compose.ui.text.font.FontWeight.Bold else null)
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, Modifier.size(22.dp),
+              tint = (if (active || AquaNight) Color.White else Color.Black).copy(.55f))
+          }
+        }
+      }
+    }
+    return
+  }
   if (console == Style.Palm) {
     val shape = RoundedCornerShape(15.dp)
     val night = AquaNight
@@ -231,12 +277,13 @@ private fun Pane(@StringRes section: Int, items: List<Preference>) {
 
 @Composable
 private fun Tick(@StringRes title: Int, active: Boolean, change: (Boolean) -> Unit) {
-  if (LocalConsole.current == Style.Palm) {
+  val style = LocalConsole.current
+  if (style == Style.Palm || style == Style.Ios6 || style == Style.Sense || style == Style.Walkman) {
     Row(Modifier.fillMaxWidth().toggleable(active, role = Role.Switch, onValueChange = change)
       .heightIn(min = 52.dp).palmLine().padding(horizontal = 16.dp, vertical = 6.dp),
       verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
       Text(stringResource(title), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-      PalmSwitch(active)
+      PreferenceSwitch(active, null)
     }
     return
   }
@@ -336,6 +383,9 @@ internal fun Preferences(
   }) { padding ->
     key(page) {
       Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        if (console == Style.Ios6) Spacer(Modifier.matchParentSize().pinstripe(AquaNight))
+        if (console == Style.Ps2) Spacer(Modifier.matchParentSize().background(Brush.radialGradient(
+          listOf(Color(0xff112862), Color(0xff020526)))))
         if (wii) Image(painterResource(R.drawable.wii27_settings_main_bg), null, Modifier.matchParentSize(),
           contentScale = ContentScale.FillBounds)
         if (vita) Spacer(Modifier.matchParentSize().background(Brush.verticalGradient(
@@ -355,7 +405,7 @@ internal fun Preferences(
               }
               Tick(R.string.compact_mode, compact, prefs::compact)
               com.local.filemanager.ui.player.ResumePlayback()
-              if (LocalConsole.current != null) {
+              if (console != null && !console.classic) {
                 val sounds by prefs.sounds.collectAsStateWithLifecycle()
                 Tick(R.string.interface_sounds, sounds, prefs::sounds)
                 if (console == Style.Wii || console == Style.ThreeDS || console == Style.Vita) {

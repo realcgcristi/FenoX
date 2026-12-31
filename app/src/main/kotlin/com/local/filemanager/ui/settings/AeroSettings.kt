@@ -54,6 +54,11 @@ private val gloss = Brush.verticalGradient(
 internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
   val alpha = LocalWindowAlpha.current
   val color = when (style) {
+    Style.Luna -> Color(0xff225ce0)
+    Style.Ios6 -> Color(0xff617795)
+    Style.Walkman -> Color(0xfff8750d)
+    Style.Ps2 -> Color(0xff021952)
+    Style.Sense -> Color(0xff252525)
     Style.Vita -> Color(0xFF1152CF)
     Style.ThreeDS -> Color(0xFF4AAC59)
     Style.Blades -> Color(0xFF7CC958)
@@ -121,6 +126,17 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
           }
           drawCircle(Color(0xff88e95f), 1.9f, Offset(62f, 45f))
           drawCircle(Color(0xffe13c34), 1.9f, Offset(56f, 45f))
+        }
+        Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense -> {
+          tile(13f, 3f, 70f, 46f, color)
+          val night = style == Style.Ps2 || style == Style.Sense
+          val paper = if (night) Color(0xff101529) else Color(0xffeef0f4)
+          tile(13f, 11f, 70f, 31f, paper)
+          if (style == Style.Luna) tile(13f, 11f, 18f, 31f, Color(0xff7894ea))
+          repeat(4) { i ->
+            tile(33f, 14f + i * 7f, 4f, 4f, color)
+            tile(40f, 15f + i * 7f, 26f - 3f * i, 2f, if (night) Color.White else ink)
+          }
         }
         Style.Palm -> {
           tile(13f, 3f, 70f, 46f, color)

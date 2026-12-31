@@ -39,6 +39,11 @@ private fun consoleFont(round: Float, weight: Int, width: Float) = Typography(
 @Composable
 internal fun consoleType(style: Style) = remember(style) {
   when (style) {
+    Style.Luna -> consoleFont(0f, 450, 94f)
+    Style.Ios6 -> consoleFont(0f, 495, 98f)
+    Style.Walkman -> consoleFont(12f, 485, 93f)
+    Style.Ps2 -> consoleFont(0f, 410, 107f)
+    Style.Sense -> consoleFont(0f, 405, 96f)
     Style.Blades -> consoleFont(6f, 470, 101f)
     Style.Palm -> consoleFont(18f, 455, 97f)
     Style.Vita -> consoleFont(16f, 445, 96f)
@@ -49,6 +54,7 @@ internal fun consoleType(style: Style) = remember(style) {
 
 @Composable
 internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorScheme {
+  if (style.classic) return classicColors(style, dark, black)
   val night = dark || style == Style.Vita
   val base = aquaColors(night, black)
   return remember(style, base) {
@@ -94,6 +100,11 @@ internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorSc
 }
 
 internal fun Style.radius() = when (this) {
+  Style.Luna -> 3.dp
+  Style.Ios6 -> 9.dp
+  Style.Walkman -> 5.dp
+  Style.Ps2 -> 0.dp
+  Style.Sense -> 3.dp
   Style.Palm -> 13.dp
   Style.Blades -> 5.dp
   Style.Vita -> 7.dp
@@ -102,6 +113,11 @@ internal fun Style.radius() = when (this) {
 }
 
 internal fun Style.trim() = when (this) {
+  Style.Luna -> Color(0xFF2068DB)
+  Style.Ios6 -> Color(0xFF7396C7)
+  Style.Walkman -> Color(0xFFFFB133)
+  Style.Ps2 -> Color(0xFF6ADEFF)
+  Style.Sense -> Color(0xFF99CF35)
   Style.Palm -> Color(0xFF75B5DC)
   Style.Blades -> Color(0xFF8EE34A)
   Style.Vita -> Color(0xFFB8CEFF)
@@ -149,6 +165,7 @@ private val glassy = Brush.verticalGradient(0f to Color(0xFF9395A1), .42f to Col
   .52f to Color(0xFF393B4B), 1f to Color(0xFF242331))
 
 internal fun Style.active() = when (this) {
+  Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense -> classicSelection(this)
   Style.Palm -> palmPress
   Style.Blades -> blade
   Style.Vita -> marine
@@ -260,6 +277,7 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
   val night = AquaNight
   val shape = RoundedCornerShape(style.radius())
   val brush = when {
+    style.classic -> face(style, night, pressed, active)
     style == Style.Palm && pressed -> palmPress
     style == Style.Palm && active -> palmGreen
     style == Style.Palm -> if (night) palmBar else metal
@@ -284,6 +302,7 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
 @Composable
 internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
   val dark = AquaNight
+  if (style.classic) return classicBar(style, title, dark)
   if (style == Style.Palm) {
     return background(if (title) palmBlue else if (dark) palmDock else metal).palmLine()
   }
@@ -357,6 +376,15 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
     scaleX = if (down) .91f else 1f
     scaleY = scaleX
   }
+  if (style.classic) {
+    val key = area.size(40.dp, 35.dp)
+    val color = if (active) Color.White else LocalContentColor.current
+    val box = if (active || style == Style.Ios6) key.consoleKey(style, down, selected) else key
+    Box(box, contentAlignment = Alignment.Center) {
+      CompositionLocalProvider(LocalContentColor provides if (style == Style.Ios6) Color.White else color, content = content)
+    }
+    return
+  }
   if (style == Style.Palm) {
     val key = area.size(40.dp, 36.dp)
     val color = if (active) Color.White else LocalContentColor.current
@@ -400,9 +428,9 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
 @Composable
 internal fun ConsoleTitle(style: Style, modifier: Modifier, content: @Composable () -> Unit) {
   val vita = style == Style.Vita
-  val ink = if (style == Style.Blades || style == Style.Palm) Color.White else MaterialTheme.colorScheme.onSurface
+  val ink = if (style.classic) style.headerInk() else if (style == Style.Blades || style == Style.Palm) Color.White else MaterialTheme.colorScheme.onSurface
   Box(modifier.fillMaxWidth().consoleBar(style, true).heightIn(min = if (vita) 42.dp else 39.dp),
-    contentAlignment = Alignment.Center) {
+    contentAlignment = if (style == Style.Luna || style == Style.Sense) Alignment.CenterStart else Alignment.Center) {
     if (vita) Canvas(Modifier.align(Alignment.TopEnd).size(27.dp)) {
       val fold = Path().apply {
         moveTo(0f, 0f)
@@ -414,7 +442,7 @@ internal fun ConsoleTitle(style: Style, modifier: Modifier, content: @Composable
     }
     Box(Modifier.padding(horizontal = if (vita) 26.dp else 14.dp, vertical = 6.dp).semantics { heading() }) {
       CompositionLocalProvider(LocalContentColor provides ink) {
-        ProvideTextStyle(MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center), content)
+        ProvideTextStyle(if (style.classic) classicTitle(style) else MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center), content)
       }
     }
   }

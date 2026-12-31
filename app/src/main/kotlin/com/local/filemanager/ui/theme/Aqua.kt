@@ -183,7 +183,7 @@ internal fun AquaButton(
   val down by source.collectIsPressedAsState()
   val ink = when {
     !enabled -> MaterialTheme.colorScheme.onSurface.copy(.45f)
-    down || primary -> Color.White
+    down || primary || LocalConsole.current == Style.Ios6 -> Color.White
     else -> MaterialTheme.colorScheme.onSurface
   }
   Box(modifier.heightIn(min = 48.dp).clickable(source, null, enabled, role = Role.Button, onClick = click),
@@ -462,10 +462,13 @@ internal fun PalmSwitch(checked: Boolean) {
 internal fun PreferenceSwitch(
   checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, colors: SwitchColors = SwitchDefaults.colors(),
 ) {
-  if (LocalConsole.current == Style.Palm) {
+  val style = LocalConsole.current
+  if (style == Style.Palm || style == Style.Ios6 || style == Style.Sense || style == Style.Walkman) {
     val tap = if (onCheckedChange == null) Modifier else Modifier.heightIn(min = 48.dp)
       .toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange)
-    Box(tap, contentAlignment = Alignment.Center) { PalmSwitch(checked) }
+    Box(tap, contentAlignment = Alignment.Center) {
+      if (style == Style.Palm) PalmSwitch(checked) else ClassicSwitch(checkNotNull(style), checked)
+    }
   } else if (LocalAqua.current) AquaCheck(checked, onCheckedChange)
   else Switch(checked, onCheckedChange, colors = colors)
 }

@@ -562,6 +562,23 @@ private fun TransitionMode.screenTransition(
     val exit = slideOutHorizontally(tween(190)) { -sign * it / 3 } + fadeOut(tween(135))
     return enter togetherWith exit
   }
+  if (console?.classic == true) {
+    val sign = if (back) -direction else direction
+    return when (console) {
+      Style.Ios6 -> {
+        val enter = slideInHorizontally(tween(325)) { sign * it / if (back) 3 else 1 }
+        val exit = slideOutHorizontally(tween(325)) { -sign * it / if (back) 1 else 3 }
+        (enter togetherWith exit).apply { if (back) targetContentZIndex = -1f }
+      }
+      Style.Sense -> (slideInVertically(tween(240)) { if (back) -it / 5 else it / 5 } + fadeIn(tween(190))) togetherWith
+        (slideOutVertically(tween(175)) { if (back) it / 5 else -it / 5 } + fadeOut(tween(145)))
+      Style.Walkman -> (slideInHorizontally(tween(160)) { sign * it } + fadeIn(tween(110))) togetherWith
+        slideOutHorizontally(tween(160)) { -sign * it }
+      Style.Ps2 -> (scaleIn(tween(340), initialScale = if (back) 1.28f else .68f) + fadeIn(tween(280, 65))) togetherWith
+        (scaleOut(tween(230), targetScale = if (back) .7f else 1.33f) + fadeOut(tween(220)))
+      else -> (fadeIn(tween(135)) + scaleIn(tween(135), initialScale = if (folder) 1f else .97f)) togetherWith fadeOut(tween(100))
+    }
+  }
   if (console == Style.Palm) {
     val sign = if (back) -direction else direction
     if (folder) {
