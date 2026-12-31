@@ -97,6 +97,53 @@ object Trash {
   }.getOrNull()
 
   @Synchronized
+  internal fun backup(item: TrashItem): Backup {
+    check(load(item.id) == item)
+    return Backup(item.id, snapshot(File(bin, "${item.id}/data"), identity = true))
+  }
+
+  internal data class Backup(val id: String, val signature: String)
+
+  @Synchronized
+  internal fun exchange(
+    context: Context,
+    saved: Backup,
+    current: File,
+    origin: File?,
+    unchanged: () -> Boolean,
+  ) {
+    val item = load(saved.id)
+    val slot = File(bin, item.id)
+    val data = File(slot, "data")
+    val parent = checkNotNull(current.parent)
+    val directory = Os.lstat(parent).st_ino
+    val inode = Os.lstat(current.path).st_ino
+    check(item.path == current.path && item.isDirectory == inspect(current))
+    fun ready() = inspect(File(parent)) && Os.lstat(parent).st_ino == directory &&
+      load(item.id) == item && snapshot(data, identity = true) == saved.signature
+    check(ready())
+    val displaced = if (origin == null) {
+      checkNotNull(move(context, listOf(current.path), unchanged).singleOrNull())
+    } else {
+      transfer(current, origin, item.isDirectory, unchanged)
+      null
+    }
+    try {
+      transfer(data, current, item.isDirectory, ::ready)
+    } catch (error: Exception) {
+      if (!current.exists() && Os.lstat(parent).st_ino == directory) {
+        if (displaced != null) restore(context, displaced)
+        else if (origin != null) transfer(origin, current, item.isDirectory) { Os.lstat(origin.path).st_ino == inode }
+      }
+      throw error
+    }
+    val paths = mutableMapOf(data.path to current.path)
+    if (origin != null) paths[current.path] = origin.path
+    Tags.get(context).moved(paths)
+    cleanup(slot, item)
+  }
+
+  @Synchronized
   fun delete(context: Context, item: TrashItem): Boolean = runCatching {
     check(load(item.id) == item)
     val slot = File(bin, item.id)

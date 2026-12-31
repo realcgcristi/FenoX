@@ -56,11 +56,13 @@ internal suspend fun SnackbarHostState.restore(context: Context, action: Undo.Ac
 @Composable
 private fun Undo.Action.label(): String {
   val count = changes.size
-  return when (kind) {
+  val label = when (kind) {
     Undo.Kind.Copy -> pluralStringResource(R.plurals.paste_copied_done, count, count)
     Undo.Kind.Move -> pluralStringResource(R.plurals.paste_moved_done, count, count)
     Undo.Kind.Rename -> stringResource(R.string.batch_done, count)
   }
+  val replaced = changes.count { it.backup != null }
+  return if (replaced == 0) label else label + " · " + stringResource(R.string.editor_replace) + " × " + replaced
 }
 
 @Composable
@@ -138,9 +140,11 @@ internal fun UndoHistory(hidden: Boolean, dismiss: () -> Unit) {
         val copy = action.kind == Undo.Kind.Copy
         LazyColumn(Modifier.heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
           item { Text(stringResource(if (copy) R.string.undo_copy else R.string.undo_return)) }
+          if (action.changes.any { it.backup != null }) item { Text(stringResource(R.string.undo_replaced)) }
           items(action.changes) { change ->
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-              Text(change.after, style = MaterialTheme.typography.titleSmall)
+              Text(if (change.backup == null) change.after else stringResource(R.string.trash_restore_item, change.after),
+                style = MaterialTheme.typography.titleSmall)
               if (!copy) Text(change.before, style = MaterialTheme.typography.bodySmall)
             }
           }

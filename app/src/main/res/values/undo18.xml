@@ -5,4 +5,5 @@
     <string name="undo_return">Items go back to their original paths. Existing files stay untouched.</string>
     <string name="undo_changed">Some items changed, are in use or can’t be restored without replacing a file.</string>
     <string name="undo_done">Changes undone</string>
+    <string name="undo_replaced">Replaced items return from Trash. If either version has changed or is missing, that pair is skipped.</string>
 </resources>

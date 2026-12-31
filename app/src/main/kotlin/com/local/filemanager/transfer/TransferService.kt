@@ -226,7 +226,7 @@ internal class Transfer(
           state.update { it.copy(index = index, file = source.name, copied = copied, total = total,
             finishing = true, paused = false, checking = false, speed = 0L) }
         }
-        recorder.add(source, destination)
+        recorder.add(source, destination, plan?.bySource?.get(source.path)?.backup)
       },
       destination = { plan?.bySource?.get(it.path)?.target },
       publish = publish,
@@ -285,9 +285,9 @@ class TransferService : Service() {
 
     fun inUse(path: String) = pending.value.any { job ->
       val target = job.destination.path
-      target == path || target.startsWith("$path/") || (job.clipboard.paths.asSequence() + job.plan?.paths.orEmpty()).any {
-        it == path || it.startsWith("$path/") || path.startsWith("$it/")
-      }
+      fun overlaps(other: String) = other == path || other.startsWith("$path/") || path.startsWith("$other/")
+      target == path || target.startsWith("$path/") || job.clipboard.paths.any(::overlaps) ||
+        job.plan?.entries?.any { overlaps(it.source.path) || overlaps(it.target.path) } == true
     }
 
     internal fun cancel(transfer: Transfer) {

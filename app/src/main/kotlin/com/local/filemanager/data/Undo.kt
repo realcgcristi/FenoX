@@ -12,18 +12,19 @@ import java.io.DataOutputStream
 import java.io.File
 
 internal object Undo {
+  private const val format = -2
   enum class Kind { Copy, Move, Rename }
-  data class Change(val before: String, val after: String, val parent: String, val signature: String)
+  data class Change(val before: String, val after: String, val parent: String, val signature: String, val backup: Trash.Backup?)
   data class Action(val kind: Kind, val time: Long, val changes: List<Change>)
 
   class Recorder(private val kind: Kind) {
     private val changes = mutableListOf<Change>()
 
-    fun add(source: File, target: File) {
+    fun add(source: File, target: File, backup: Trash.Backup? = null) {
       runCatching {
         val original = Trash.original(source.path)
         val parent = checkNotNull(stamp(checkNotNull(original.parent), true))
-        changes += Change(original.path, target.path, parent, Trash.signature(target))
+        changes += Change(original.path, target.path, parent, Trash.signature(target), backup)
       }
     }
 
@@ -48,13 +49,17 @@ internal object Undo {
   @Synchronized
   fun list(context: Context): List<Action> = runCatching {
     DataInputStream(file(context).openRead().buffered()).use { input ->
-      List(input.readInt().also { require(it in 0..20) }) {
+      val header = input.readInt()
+      val size = if (header == format) input.readInt() else header
+      require(size in 0..20)
+      List(size) {
         val kind = Kind.valueOf(input.readUTF())
         val time = input.readLong()
         val count = input.readInt()
         require(count in 1..input.available() / 8)
         Action(kind, time, List(count) {
-          Change(input.readUTF(), input.readUTF(), input.readUTF(), input.readUTF())
+          Change(input.readUTF(), input.readUTF(), input.readUTF(), input.readUTF(),
+            if (header == format && input.readBoolean()) Trash.Backup(input.readUTF(), input.readUTF()) else null)
         })
       }.also { check(input.read() == -1) }
     }
@@ -65,6 +70,7 @@ internal object Undo {
     val stream = file.startWrite()
     try {
       val output = DataOutputStream(stream.buffered())
+      output.writeInt(format)
       output.writeInt(actions.size)
       for (action in actions) {
         output.writeUTF(action.kind.name)
@@ -75,6 +81,11 @@ internal object Undo {
           output.writeUTF(change.after)
           output.writeUTF(change.parent)
           output.writeUTF(change.signature)
+          output.writeBoolean(change.backup != null)
+          change.backup?.let {
+            output.writeUTF(it.id)
+            output.writeUTF(it.signature)
+          }
         }
       }
       output.flush()
@@ -91,19 +102,18 @@ internal object Undo {
   private fun reverse(context: Context, change: Change, copy: Boolean): Boolean = runCatching {
     val current = Trash.original(change.after)
     check(current.exists() && !TransferService.inUse(current.path))
-    fun unchanged() = Trash.signature(current) == change.signature && !TransferService.inUse(current.path)
-    if (copy) {
-      Trash.move(context, listOf(current.path), ::unchanged).isNotEmpty()
-    } else {
-      val original = Trash.original(change.before)
-      val parent = checkNotNull(original.parent)
-      check(!original.exists() && !TransferService.inUse(original.path) && stamp(parent, true) == change.parent)
-      Trash.transfer(current, original, current.isDirectory) {
-        unchanged() && stamp(parent, true) == change.parent &&
-          !TransferService.inUse(original.path) && !FileOperations.staging(original.path)
-      }
-      true
+    val origin = if (copy) null else Trash.original(change.before)
+    if (origin != null) check(!origin.exists() && !TransferService.inUse(origin.path) &&
+      stamp(checkNotNull(origin.parent), true) == change.parent)
+    fun unchanged() = Trash.signature(current) == change.signature && !TransferService.inUse(current.path) &&
+      (origin == null || stamp(checkNotNull(origin.parent), true) == change.parent &&
+        !TransferService.inUse(origin.path) && !FileOperations.staging(origin.path))
+    when {
+      change.backup != null -> Trash.exchange(context, change.backup, current, origin, ::unchanged)
+      origin != null -> Trash.transfer(current, origin, current.isDirectory, ::unchanged)
+      else -> check(Trash.move(context, listOf(current.path), ::unchanged).isNotEmpty())
     }
+    true
   }.getOrDefault(false)
 
   @Synchronized
@@ -128,7 +138,7 @@ internal object Undo {
     if (action.kind == Kind.Copy) {
       FileClipboard.prune(paths)
     } else {
-      Tags.get(context).moved(done.associate { it.after to it.before })
+      Tags.get(context).moved(done.filter { it.backup == null }.associate { it.after to it.before })
       val settings = SettingsStore.get(context)
       for (change in done) {
         FileClipboard.renamed(change.after, change.before)

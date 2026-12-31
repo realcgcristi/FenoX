@@ -61,6 +61,8 @@ internal data class Step(
   val media: Step? = null,
 ) {
   private var published = false
+  var backup: Trash.Backup? = null
+    private set
 
   fun ready(): Boolean = runCatching {
     media?.published != false && original == version(source) && parent == stamp(target.parent!!, true) &&
@@ -68,12 +70,13 @@ internal data class Step(
       source.canonicalFile == source && target.canonicalFile == target
   }.getOrDefault(false)
 
-  fun publish(context: Context, staged: File, valid: () -> Boolean) {
+  fun publish(context: Context, staged: File, valid: () -> Boolean) = synchronized(Trash) {
     check(ready() && valid())
     val old = if (replace == null) null else checkNotNull(Trash.move(context, listOf(target.path)) {
       Trash.signature(target) == replace && ready() && valid()
     }.singleOrNull())
     try {
+      backup = old?.let(Trash::backup)
       Trash.transfer(staged, target, staged.isDirectory) { ready() && valid() }
       published = true
     } catch (error: Exception) {
