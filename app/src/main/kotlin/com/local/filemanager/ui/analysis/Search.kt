@@ -89,6 +89,7 @@ internal data class Query(
   val contents: Boolean,
   val pattern: Boolean,
   val ocr: Boolean = false,
+  val rules: List<Condition> = emptyList(),
 ) {
   private val filters = Filters(type, modified)
   private val regex by lazy {
@@ -98,7 +99,7 @@ internal data class Query(
   }
   val invalid get() = pattern && regex == null
   val scanning get() = (contents || ocr) && text.isNotEmpty()
-  val active get() = text.isNotEmpty() || filters.active || size != Size.Any || contents || ocr
+  val active get() = text.isNotEmpty() || filters.active || size != Size.Any || contents || ocr || rules.isNotEmpty()
 
   fun accepts(file: StorageItem, now: Long): Boolean {
     if (size == Size.Small && file.bytes >= Size.Medium.minimum) return false
@@ -145,6 +146,7 @@ internal data class Query(
 
   fun json() = JSONObject().put("text", text).put("type", type.name).put("date", modified.name)
     .put("size", size.name).put("contents", contents).put("pattern", pattern).put("ocr", ocr)
+    .put("rules", JSONArray(rules.map { it.json() }))
 }
 
 internal fun filters(json: String): Query? = runCatching {
@@ -152,6 +154,7 @@ internal fun filters(json: String): Query? = runCatching {
   Query(
     row.getString("text"), SearchType.valueOf(row.getString("type")), Modified.valueOf(row.getString("date")),
     Size.valueOf(row.getString("size")), row.getBoolean("contents"), row.getBoolean("pattern"), row.optBoolean("ocr"),
+    conditions(row.optJSONArray("rules")).onEach { require(it.valid && it.active) },
   )
 }.getOrNull()
 
@@ -204,10 +207,12 @@ internal fun SearchField(value: String, autofocus: Boolean, update: (String) -> 
 internal fun Choices(
   query: Query,
   valid: Boolean,
+  skips: Map<String, Int>,
   folder: @Composable () -> Unit,
   change: (Query) -> Unit,
 ) {
   var saved by remember { mutableStateOf(false) }
+  var editing by remember { mutableStateOf(false) }
   val scheme = MaterialTheme.colorScheme
   val colors = FilterChipDefaults.filterChipColors(
     selectedContainerColor = scheme.primary.panel(),
@@ -219,6 +224,11 @@ internal fun Choices(
     }
     folder()
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      FilterChip(
+        selected = query.rules.isNotEmpty(), modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.rules.isNotEmpty()),
+        onClick = { editing = true }, colors = colors,
+        label = { Text(stringResource(R.string.query_rules) + if (query.rules.isEmpty()) "" else " (${query.rules.size})") },
+      )
       FilterChip(
         selected = query.contents, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.contents),
         onClick = { change(query.copy(contents = !query.contents, ocr = false)) },
@@ -247,6 +257,10 @@ internal fun Choices(
     SearchChoice(Modified.entries, query.modified, { it.label }, R.string.search_any_time) { change(query.copy(modified = it)) }
     SearchChoice(Size.entries, query.size, { it.label }, R.string.storage_any_size) { change(query.copy(size = it)) }
   }
+  if (editing) Conditions(query.rules, skips, { editing = false }) {
+    change(query.copy(rules = it))
+    editing = false
+  }
   if (saved) Saved(query, valid, { saved = false }) {
     change(it)
     saved = false
@@ -263,6 +277,7 @@ internal fun summary(query: Query): String {
     if (query.type != SearchType.Any) stringResource(query.type.label) else null,
     if (query.modified != Modified.Anytime) stringResource(query.modified.label) else null,
     if (query.size != Size.Any) stringResource(query.size.label) else null,
+    if (query.rules.isNotEmpty()) labels(query.rules) else null,
   )
   return labels.joinToString(" · ").ifEmpty { stringResource(R.string.search_all_types) }
 }

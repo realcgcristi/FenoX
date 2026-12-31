@@ -516,7 +516,7 @@ class BrowserViewModel(
       it.copy(busy = true, renameDialog = dialog.copy(error = null, busy = true))
     }
     viewModelScope.launch {
-      if (!dialog.isDirectory && fileKindFor(source.name) in setOf(FileKind.Video, FileKind.Audio)) {
+      if (!dialog.isDirectory && (Companions.photo(source.name) || fileKindFor(source.name) in setOf(FileKind.Video, FileKind.Audio))) {
         val reviewed = withContext(Dispatchers.IO) {
           Companions.rename(listOf(Rename(source, newName)), listOf(source.path))
         }

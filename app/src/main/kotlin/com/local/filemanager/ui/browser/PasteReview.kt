@@ -115,7 +115,9 @@ private fun RelatedFiles(review: RelatedReview) {
     null -> stringResource(R.string.batch_apply, total)
   }
   val body: @Composable ColumnScope.() -> Unit = {
-    Text(stringResource(R.string.companions_hint), Modifier.padding(horizontal = 10.dp), style = type.bodyMedium)
+    val photos = remember(rows) { rows.any { Companions.photo(it.media.name) } }
+    Text(stringResource(if (photos) R.string.companions_photo else R.string.companions_hint),
+      Modifier.padding(horizontal = 10.dp), style = type.bodyMedium)
     if (available.size > 1) {
       val all = selected.size == available.size
       Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)

@@ -444,8 +444,8 @@ class FileRepository(internal val context: Context) {
     val show = hidden
     if (!force) cached(start, show)?.let { return it }
     if (filesOnly) {
-      val (files, skipped) = scan(root, show, analyzer::categoryFor, progress)
-      return AnalysisStats(storageInfo(), files = files, skipped = skipped)
+      val (files, skipped, skips) = scan(root, show, analyzer::categoryFor, progress)
+      return AnalysisStats(storageInfo(), files = files, skipped = skipped, skips = skips)
     }
     val stats = analyzer.analyze(root, show, storageInfo(), progress)
     snapshot = Snapshot(start, show, stats)

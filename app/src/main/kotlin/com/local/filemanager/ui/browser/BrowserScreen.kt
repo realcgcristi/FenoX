@@ -974,7 +974,7 @@ internal fun BrowserContent(
       }
     }
   }
-  if (organizing) Organize({ organizing = false }) { message, action ->
+  if (organizing) Organize(state.path, { organizing = false }) { message, action ->
     organizing = false
     onRefresh()
     messages.launch {
@@ -1279,9 +1279,9 @@ internal fun BrowserContent(
                       },
                     )
                   }
-                  if (downloads) {
+                  if (state.hasAccess) {
                     DropdownMenuItem(
-                      text = { Text(stringResource(R.string.smart_downloads)) },
+                      text = { Text(stringResource(if (downloads) R.string.smart_downloads else R.string.organize_folder)) },
                       leadingIcon = { Icon(Icons.Rounded.DriveFileMove, null) },
                       enabled = writable,
                       onClick = {

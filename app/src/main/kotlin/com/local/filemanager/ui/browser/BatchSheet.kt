@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.Batch
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.LetterCase
 import com.local.filemanager.data.NameProblem
 import com.local.filemanager.data.Pattern
 import com.local.filemanager.data.Rename
@@ -191,12 +192,19 @@ private fun BatchSheet(
   val ready = remember(plan) { plan != null && plan.changes.none { it.problem == NameProblem.Invalid } }
   val original = stringResource(R.string.batch_original)
   val date = stringResource(R.string.batch_date)
+  val cases = LetterCase.entries.associateWith { stringResource(it.label) }
+  val restart = stringResource(R.string.batch_folder)
+  val regex = stringResource(R.string.search_pattern)
   if (presets) Presets(
     prefs, input, dismiss = { presets = false }, apply = { pattern = it; presets = false },
     read = Pattern.Companion::read, write = input::json, ready = ready,
     summary = { preset ->
-      if (preset.number) preset.parts(date, original).joinToString(" · ")
-      else "“${preset.find}” → “${preset.replacement}”"
+      listOfNotNull(
+        if (preset.number) preset.parts(date, original).joinToString(" · ")
+        else if (preset.find.isNotEmpty()) "“${preset.find}” → “${preset.replacement}”" else null,
+        if (preset.number && preset.perFolder) restart else if (!preset.number && preset.regex) regex else null,
+        preset.casing?.let { cases[it] },
+      ).joinToString(" · ")
     },
   )
   val keyboard = LocalSoftwareKeyboardController.current
@@ -274,15 +282,31 @@ private fun BatchSheet(
               modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(date) })
             FilterChip(input.original, { pattern = input.copy(original = !input.original) }, enabled = !busy,
               modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(original) })
+            FilterChip(input.perFolder, { pattern = input.copy(perFolder = !input.perFolder) }, enabled = !busy,
+              modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(restart) })
+          } else FilterChip(input.regex, { pattern = input.copy(regex = !input.regex) }, enabled = !busy,
+            modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(regex) })
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((option, label) in cases) {
+              val selected = input.casing == option
+              FilterChip(selected, { pattern = input.copy(casing = if (selected) null else option) }, enabled = !busy,
+                modifier = Modifier.crystal(RoundedCornerShape(12.dp)), label = { Text(label) })
+            }
           }
           Text(
-            stringResource(if (input.number) R.string.batch_order else R.string.batch_literal),
-            Modifier.padding(vertical = 8.dp), color = colors.onSurfaceVariant, style = type.bodySmall,
+            stringResource(when {
+              input.number -> R.string.batch_order
+              input.invalid -> R.string.batch_bad_group
+              input.regex -> R.string.batch_capture
+              else -> R.string.batch_literal
+            }),
+            Modifier.padding(vertical = 8.dp), color = if (input.invalid) colors.error else colors.onSurfaceVariant,
+            style = type.bodySmall,
           )
           if (input.ready && plan == null) LinearProgressIndicator(Modifier.fillMaxWidth())
         }
         itemsIndexed(entries, key = { _, entry -> entry.path }) { index, entry ->
-          val row = result?.rows?.getOrNull(index)?.takeIf { input.ready && it.source.path == entry.path }
+          val row = plan?.rows?.getOrNull(index)?.takeIf { it.source.path == entry.path }
           Column(
             Modifier.fillMaxWidth().background(if (aqua) finderStripe(index) else colors.surfaceContainerLowest.panel(), shape).crystal(shape)
               .padding(horizontal = 14.dp, vertical = 10.dp),

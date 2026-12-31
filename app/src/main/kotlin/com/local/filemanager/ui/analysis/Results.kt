@@ -74,6 +74,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.data.Tags
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.AnalysisStats
 import com.local.filemanager.data.FileEntry
@@ -149,6 +150,7 @@ private suspend fun matches(
   suggestion: Suggestion?,
   sort: SortOption,
   query: Query,
+  constraints: Constraints,
   recognition: Recognition,
   stopped: AtomicBoolean,
   partial: (Matches) -> Unit,
@@ -163,14 +165,14 @@ private suspend fun matches(
   val items = if (page.reviewHint != null) ArrayList(suggestion?.files.orEmpty()) else stats.files.filterTo(ArrayList()) {
     job.ensureActive()
     when (page) {
-      StoragePage.Search -> query.accepts(it, now)
+      StoragePage.Search -> query.accepts(it, now) && constraints.accepts(it)
       StoragePage.Recent -> !it.folder && it.modified >= now - 7L * 86_400_000L
       StoragePage.Large -> !it.folder && it.bytes >= StorageAnalyzer.LARGE_FILE_THRESHOLD
       StoragePage.Folders -> it.folder
       else -> it.category == page.category
     }
   }
-  var skipped = 0
+  var skipped = if (constraints.unavailable) 1 else 0
   val hits = HashMap<StorageItem, Hit>()
   if (page == StoragePage.Search && query.scanning && query.ocr) {
     items.sortByDescending { it.modified }
@@ -283,6 +285,9 @@ internal fun Results(
   var contents by rememberSaveable { mutableStateOf(initial?.contents == true) }
   var pattern by rememberSaveable { mutableStateOf(initial?.pattern == true) }
   var ocr by rememberSaveable { mutableStateOf(initial?.ocr == true) }
+  var encoded by rememberSaveable { mutableStateOf(initial?.rules.orEmpty().encoded()) }
+  val rules = remember(encoded) { conditions(org.json.JSONArray(encoded)) }
+  val tags = if (rules.any { it.tags.isNotEmpty() }) Tags.get(context).all.collectAsStateWithLifecycle().value else emptyList()
   val pack = if (ocr) currentOcr() else null
   val language = when (val code = pack?.code) {
     null -> null
@@ -290,8 +295,8 @@ internal fun Results(
     else -> "$code+eng"
   }
   val recognition = remember(language) { Recognition(context.applicationContext, language.orEmpty()) }
-  val query = remember(text, type, date, size, contents, pattern, ocr) {
-    Query(if (contents || ocr || pattern) text else text.trim(), type, date, size, contents, pattern, ocr)
+  val query = remember(text, type, date, size, contents, pattern, ocr, rules) {
+    Query(if (contents || ocr || pattern) text else text.trim(), type, date, size, contents, pattern, ocr, rules)
   }
   val scanning = search && query.scanning
   var sort by rememberSaveable {
@@ -306,17 +311,19 @@ internal fun Results(
     }
   }
   val stats = state.stats ?: early
+  val constraints = remember(stats, rules, tags) { Constraints(rules, tags) }
   val suggestion = suggestions?.firstOrNull { it.page == page }
-  var result by remember(stats, page, sort, query, language, suggestion) { mutableStateOf<Matches?>(null) }
+  var result by remember(stats, page, sort, query, language, suggestion, constraints) { mutableStateOf<Matches?>(null) }
   var progress by remember(stats, page, sort, query, language) { mutableStateOf(0 to 0) }
-  val stopped = remember(stats, page, sort, query, language, suggestion) { AtomicBoolean() }
+  val stopped = remember(stats, page, sort, query, language, suggestion, constraints) { AtomicBoolean() }
   var running by remember(stats, page, sort, query, language) { mutableStateOf(scanning && ocr) }
-  LaunchedEffect(stats, page, sort, query, language, suggestion) {
+  LaunchedEffect(stats, page, sort, query, language, suggestion, constraints) {
     if (apps || stats == null || ocr && pack == null) return@LaunchedEffect
     if (search && text.isNotEmpty() && early == null) delay(if (scanning) 400L else 60L)
+    if (search) constraints.prepare(context)
     result = withContext(if (scanning || duplicates) Dispatchers.IO else Dispatchers.Default) {
       if (duplicates) copies(stats) { done, total -> progress = done to total }
-      else matches(stats, page, suggestion, sort, query, recognition, stopped, { result = it }) { done, total -> progress = done to total }
+      else matches(stats, page, suggestion, sort, query, constraints, recognition, stopped, { result = it }) { done, total -> progress = done to total }
     }
     running = false
   }
@@ -402,7 +409,7 @@ internal fun Results(
   ) { insets ->
     Column(Modifier.fillMaxSize().ground().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
       if (search && !picking) {
-        if (fields) Choices(query, valid = result?.invalid == false, folder = {
+        if (fields) Choices(query, valid = result?.invalid == false, skips = stats?.skips.orEmpty(), folder = {
           Smart(query, folder) {
             if (it == null) onBack()
             else {
@@ -418,6 +425,7 @@ internal fun Results(
           contents = it.contents
           ocr = it.ocr
           pattern = it.pattern
+          encoded = it.rules.encoded()
           list.requestScrollToItem(0)
         }
         if (ocr) Row(

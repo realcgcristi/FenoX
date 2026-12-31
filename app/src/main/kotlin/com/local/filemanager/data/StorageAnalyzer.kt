@@ -37,13 +37,14 @@ class AnalysisStats(
   val applications: List<InstalledApp> = emptyList(),
   val cacheEntries: List<CacheEntry> = emptyList(),
   val skipped: Boolean = false,
+  val skips: Map<String, Int> = emptyMap(),
 ) {
   val cacheTotal: Long get() = cacheEntries.sumOf { it.sizeBytes }
 }
 
 class StorageAnalyzer(private val context: Context) {
   suspend fun analyze(root: File, hidden: Boolean, storage: StorageInfo, progress: (Int) -> Unit): AnalysisStats {
-    val (files, skipped) = scan(root, hidden, ::categoryFor, progress)
+    val (files, skipped, skips) = scan(root, hidden, ::categoryFor, progress)
     val job = currentCoroutineContext()
     val sizes = LongArray(AnalysisCategory.entries.size)
     val counts = IntArray(AnalysisCategory.entries.size)
@@ -72,6 +73,7 @@ class StorageAnalyzer(private val context: Context) {
       applications = apps,
       cacheEntries = scanCacheEntries(),
       skipped = skipped,
+      skips = skips,
     )
   }
 

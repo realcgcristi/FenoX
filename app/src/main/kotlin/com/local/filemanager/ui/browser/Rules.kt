@@ -46,12 +46,21 @@ private fun read(store: SettingsStore): List<Rule> = runCatching {
 }.getOrDefault(emptyList())
 
 @Composable
-internal fun Rules(store: SettingsStore, active: Rule?, busy: Boolean, select: (Rule?) -> Unit) {
+internal fun Rule.reason() = listOfNotNull(
+  prefix.takeIf { it.isNotBlank() }?.let { "$it*" },
+  extension.takeIf { it.isNotBlank() }?.let { "*.$it" },
+  if (days > 0) stringResource(R.string.organize_older, days) else null,
+).joinToString(" · ")
+
+@Composable
+internal fun Rules(store: SettingsStore, selected: List<Rule>, busy: Boolean, select: (List<Rule>) -> Unit) {
   var rules by remember(store) { mutableStateOf(read(store)) }
+  val active = selected.singleOrNull()
   var open by remember { mutableStateOf(false) }
+  var ordering by remember { mutableStateOf(false) }
   var editing by remember { mutableStateOf<Rule?>(null) }
   var deleting by remember { mutableStateOf(false) }
-  fun change(next: List<Rule>, current: Rule?) {
+  fun change(next: List<Rule>, current: List<Rule>) {
     store.rules = JSONArray(next.map { JSONArray(listOf(it.name, it.prefix, it.extension, it.days, it.folder.path)) }).toString()
     rules = next
     select(current)
@@ -59,19 +68,25 @@ internal fun Rules(store: SettingsStore, active: Rule?, busy: Boolean, select: (
   Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     Box(Modifier.weight(1f)) {
       TextButton({ open = true }, Modifier.fillMaxWidth().crystal(), enabled = !busy) {
-        Text(active?.name ?: stringResource(R.string.sort_rules), Modifier.weight(1f, fill = false),
+        Text(active?.name ?: stringResource(if (selected.isEmpty()) R.string.sort_rules else R.string.organize_order),
+          Modifier.weight(1f, fill = false),
           maxLines = 1, overflow = TextOverflow.Ellipsis)
         Icon(Icons.Rounded.ArrowDropDown, null)
       }
       ActionMenu(open, { open = false }) {
         DropdownMenuItem(
-          text = { Text(stringResource(R.string.smart_downloads)) },
-          onClick = { open = false; select(null) },
+          text = { Text(stringResource(R.string.organize_auto)) },
+          onClick = { open = false; select(emptyList()) },
+        )
+        if (rules.size > 1) DropdownMenuItem(
+          text = { Text(stringResource(R.string.organize_order)) },
+          leadingIcon = { Icon(Icons.Rounded.Reorder, null) },
+          onClick = { open = false; ordering = true },
         )
         for (rule in rules) DropdownMenuItem(
           text = { Text(rule.name) },
           trailingIcon = { if (rule == active) Icon(Icons.Rounded.Check, null) },
-          onClick = { open = false; select(rule) },
+          onClick = { open = false; select(listOf(rule)) },
         )
         DropdownMenuItem(
           text = { Text(stringResource(R.string.rule_new)) },
@@ -92,10 +107,46 @@ internal fun Rules(store: SettingsStore, active: Rule?, busy: Boolean, select: (
       }
     }
   }
+  if (ordering) {
+    var pending by remember { mutableStateOf(rules) }
+    fun shift(index: Int, delta: Int) {
+      pending = pending.toMutableList().apply { add(index + delta, removeAt(index)) }
+    }
+    AlertDialog(
+      modifier = Modifier.popup(AlertDialogDefaults.shape),
+      containerColor = AlertDialogDefaults.containerColor.panel(),
+      onDismissRequest = { ordering = false },
+      title = { Text(stringResource(R.string.organize_order)) },
+      text = {
+        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          Text(stringResource(R.string.organize_first))
+          for ((index, rule) in pending.withIndex()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Column(Modifier.weight(1f)) {
+                Text("${index + 1}. ${rule.name}", style = MaterialTheme.typography.titleSmall)
+                Text(rule.reason(), style = MaterialTheme.typography.bodySmall)
+                Text(folderLabel(rule.folder), style = MaterialTheme.typography.bodySmall)
+              }
+              IconButton({ shift(index, -1) }, enabled = index > 0) {
+                Icon(Icons.Rounded.ArrowUpward, stringResource(R.string.home_up, rule.name))
+              }
+              IconButton({ shift(index, 1) }, enabled = index < pending.lastIndex) {
+                Icon(Icons.Rounded.ArrowDownward, stringResource(R.string.home_down, rule.name))
+              }
+            }
+          }
+        }
+      },
+      dismissButton = { TextButton({ ordering = false }) { Text(stringResource(R.string.delete_cancel)) } },
+      confirmButton = {
+        ActionButton({ ordering = false; change(pending, pending) }) { Text(stringResource(R.string.review_done)) }
+      },
+    )
+  }
   editing?.let { old ->
     EditRule(old, rules, { editing = null }) { rule ->
       editing = null
-      change(if (old in rules) rules.map { if (it == old) rule else it } else rules + rule, rule)
+      change(if (old in rules) rules.map { if (it == old) rule else it } else rules + rule, listOf(rule))
     }
   }
   if (deleting && active != null) AlertDialog(
@@ -106,7 +157,7 @@ internal fun Rules(store: SettingsStore, active: Rule?, busy: Boolean, select: (
     text = { Text(active.name) },
     dismissButton = { TextButton({ deleting = false }, Modifier.crystal()) { Text(stringResource(R.string.delete_cancel)) } },
     confirmButton = {
-      TextButton({ deleting = false; change(rules - active, null) }, Modifier.crystal()) {
+      TextButton({ deleting = false; change(rules - active, emptyList()) }, Modifier.crystal()) {
         Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
       }
     },
@@ -126,8 +177,7 @@ private fun EditRule(old: Rule, rules: List<Rule>, close: () -> Unit, save: (Rul
   val suffix = extension.trim().trimStart('.')
   val valid = name.isNotBlank() && rules.none { it != old && it.name.equals(name.trim(), true) } &&
     (prefix.isNotBlank() || suffix.isNotEmpty() || age > 0) && target != null &&
-    !suffix.any { it == '.' || it == '/' } && '/' !in prefix &&
-    target != File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS)
+    !suffix.any { it == '.' || it == '/' } && '/' !in prefix
   AlertDialog(
     modifier = Modifier.popup(AlertDialogDefaults.shape),
     containerColor = AlertDialogDefaults.containerColor.panel(),

@@ -6,6 +6,7 @@ import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.NameProblem
 import com.local.filemanager.data.Rename
 import com.local.filemanager.data.Trash
+import com.local.filemanager.data.alias
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.fileKindFor
 import java.io.File
@@ -32,11 +33,22 @@ internal object Companions {
   val pending = active.asStateFlow()
   private val languages = Regex("""(?:[a-z]{2,3}(?:[-_][a-z]{2})?\.)?(?:(?:sdh|forced|cc)\.)?""")
 
-  private fun media(name: String) = fileKindFor(name).takeIf { it == FileKind.Audio || it == FileKind.Video }
+  private val jpeg = setOf("jpeg", "jpg", "jpe")
+  private val photos = jpeg + setOf(
+    "arw", "cr2", "cr3", "crw", "dng", "erf", "fff", "iiq", "kdc", "mef", "mos", "mrw",
+    "nef", "nrw", "orf", "pef", "raf", "raw", "rw2", "rwl", "sr2", "srf", "srw", "x3f",
+  )
+
+  fun photo(name: String) = name.substringAfterLast('.').lowercase() in photos
+
+  private fun media(name: String) = if (photo(name)) FileKind.Image
+    else fileKindFor(name).takeIf { it == FileKind.Audio || it == FileKind.Video }
 
   private fun stems(name: String): List<Pair<FileKind, String>> {
     val stem = name.substringBeforeLast('.')
     return when (name.substringAfterLast('.')) {
+      in photos -> listOf(FileKind.Image to stem)
+      "xmp" -> listOf(FileKind.Image to if (photo(stem) && '.' in stem) stem.substringBeforeLast('.') else stem)
       "lrc", "ttml" -> listOf(FileKind.Audio to stem)
       "srt", "vtt", "ass", "ssa" -> buildList {
         add(FileKind.Video to stem)
@@ -71,9 +83,13 @@ internal object Companions {
       if (keys.isEmpty()) return emptyList()
       val index = indexes.getOrPut(folder) {
         (names(folder).asSequence().filter { media(it) != null }.map { File(folder, it) } +
-          planned[folder].orEmpty()).distinct().groupBy { fileKindFor(it.name) to it.nameWithoutExtension.lowercase() }
+          planned[folder].orEmpty().filter { media(it.name) != null }).distinct()
+          .groupBy { checkNotNull(media(it.name)) to it.nameWithoutExtension.lowercase() }
       }
-      return keys.flatMap { index[it].orEmpty() }
+      val found = keys.flatMap { index[it].orEmpty() }
+      if (!photo(name)) return found
+      val jpg = name.substringAfterLast('.').lowercase() in jpeg
+      return found.filter { (it.extension.lowercase() in jpeg) != jpg }
     }
 
     val matches = mutableListOf<Related>()
@@ -83,7 +99,10 @@ internal object Companions {
       for (name in names(folder)) {
         job.ensureActive()
         val candidates = owners(folder, name)
-        val media = candidates.firstOrNull { it in sources } ?: continue
+        val exact = name.substringBeforeLast('.')
+        val matchesForName = if (name.endsWith(".xmp", true) && '.' in exact && photo(exact))
+          candidates.filter { it.name.equals(exact, true) && it in sources }.ifEmpty { candidates } else candidates
+        val media = matchesForName.firstOrNull { it in sources } ?: continue
         val source = File(folder, name)
         if (source.path.lowercase() in requested || !source.isFile || FileOperations.staging(source.path)) continue
         if (runCatching { source.canonicalFile }.getOrNull() != source) continue
@@ -91,11 +110,20 @@ internal object Companions {
         val next = eligible.getValue(media)
         val parent = requireNotNull(next.parentFile)
         val target = File(parent, next.nameWithoutExtension + name.drop(media.nameWithoutExtension.length))
+        val shared = matchesForName.any { sibling ->
+          if (sibling == media || !sibling.exists()) false
+          else if (!photo(media.name)) true
+          else if (sibling in sources) {
+            val paired = eligible.getValue(sibling)
+            paired.parent != next.parent || !paired.nameWithoutExtension.equals(next.nameWithoutExtension, true)
+          } else sibling.path.lowercase() in requested || (sibling.extension.lowercase() in jpeg) == (media.extension.lowercase() in jpeg)
+        }
         val problem = when {
           !FileOperations.isValidName(target.name) || Trash.reserved(target.path) -> R.string.rename_error_invalid
-          target.exists() || target.path.lowercase() in reserved -> R.string.batch_conflict
-          candidates.any { it != media && it.exists() } ||
-            owners(parent, target.name).any { it != next && it != media } -> R.string.companions_shared
+          target.exists() && !alias(source, target) || target.path.lowercase() in reserved -> R.string.batch_conflict
+          shared || owners(parent, target.name).any {
+            it != next && it != media && !(photo(media.name) && (it in candidates || it in planned[parent].orEmpty()))
+          } -> R.string.companions_shared
           TransferService.inUse(source.path) || TransferService.inUse(target.path) -> R.string.clipboard_busy
           else -> null
         }

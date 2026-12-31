@@ -138,7 +138,7 @@ internal object Undo {
         val saved = change.backup
         when {
           TransferService.inUse(file.path) || (origin != null && TransferService.inUse(origin.path)) -> Eligibility.Busy
-          origin != null && origin.exists() -> Eligibility.Occupied
+          origin != null && origin.exists() && (action.kind != Kind.Rename || !alias(file, origin)) -> Eligibility.Occupied
           origin != null && stamp(checkNotNull(origin.parent), true) != change.parent -> Eligibility.Changed
           !file.exists() || Trash.signature(file) != change.signature -> Eligibility.Changed
           saved != null && runCatching {
@@ -151,17 +151,18 @@ internal object Undo {
     }
   }
 
-  private fun reverse(context: Context, change: Change, copy: Boolean): Boolean = runCatching {
+  private fun reverse(context: Context, change: Change, kind: Kind): Boolean = runCatching {
     val current = Trash.original(change.after)
     check(current.exists() && !TransferService.inUse(current.path))
-    val origin = if (copy) null else Trash.original(change.before)
-    if (origin != null) check(!origin.exists() && !TransferService.inUse(origin.path) &&
+    val origin = if (kind == Kind.Copy) null else Trash.original(change.before)
+    if (origin != null) check((!origin.exists() || kind == Kind.Rename && alias(current, origin)) && !TransferService.inUse(origin.path) &&
       stamp(checkNotNull(origin.parent), true) == change.parent)
     fun unchanged() = Trash.signature(current) == change.signature && !TransferService.inUse(current.path) &&
       (origin == null || stamp(checkNotNull(origin.parent), true) == change.parent &&
         !TransferService.inUse(origin.path) && !FileOperations.staging(origin.path))
     when {
       change.backup != null -> Trash.exchange(context, change.backup, current, origin, ::unchanged)
+      origin != null && kind == Kind.Rename -> rename(current, origin, current.isDirectory, ::unchanged)
       origin != null -> Trash.transfer(current, origin, current.isDirectory, ::unchanged)
       else -> check(Trash.move(context, listOf(current.path), ::unchanged).isNotEmpty())
     }
@@ -174,7 +175,7 @@ internal object Undo {
     val index = history.indexOf(action)
     if (index < 0) return emptyList()
     val (done, pending) = action.changes.partition {
-      (eligible == null || it in eligible) && reverse(context, it, action.kind == Kind.Copy)
+      (eligible == null || it in eligible) && reverse(context, it, action.kind)
     }
     if (done.isNotEmpty()) {
       if (pending.isEmpty()) history.removeAt(index) else history[index] = action.copy(changes = pending)

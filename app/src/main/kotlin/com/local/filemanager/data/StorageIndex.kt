@@ -5,6 +5,7 @@ import android.system.Os
 import android.system.OsConstants
 import android.system.StructStat
 import android.util.LruCache
+import com.local.filemanager.R
 import java.io.File
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -51,7 +52,7 @@ internal suspend fun scan(
   hidden: Boolean,
   category: (String) -> AnalysisCategory,
   progress: (Int) -> Unit,
-): Pair<List<StorageItem>, Boolean> {
+): Triple<List<StorageItem>, Boolean, Map<String, Int>> {
   val job = currentCoroutineContext()
   val volume = Os.lstat(root.path).st_dev
   val files = ArrayList<StorageItem>()
@@ -59,6 +60,10 @@ internal suspend fun scan(
   val folders = HashMap<String, StorageItem>()
   var next = SystemClock.elapsedRealtime() + 400L
   var skipped = false
+  val skips = linkedMapOf<String, Int>()
+  fun note(path: String, reason: Int) {
+    if (skips.size < 100) skips[path] = reason
+  }
   pending.addLast(root)
   while (pending.isNotEmpty()) {
     job.ensureActive()
@@ -67,17 +72,22 @@ internal suspend fun scan(
     if (names == null) {
       if (dir == root) throw SecurityException()
       skipped = true
+      note(dir.path, R.string.skip_unreadable)
       continue
     }
     for (name in names) {
       job.ensureActive()
       if (!hidden && name.startsWith('.')) continue
-      if (dir.parent == root.path && dir.name == "Android" && (name == "data" || name == "obb")) continue
+      if (dir.parent == root.path && dir.name == "Android" && (name == "data" || name == "obb")) {
+        note(File(dir, name).path, R.string.skip_android)
+        continue
+      }
       val child = File(dir, name)
       if (FileOperations.staging(child.path) || (dir == root && Trash.reserved(child.path))) continue
       val stat = runCatching { Os.lstat(child.path) }.getOrNull()
       if (stat == null || stat.st_dev != volume) {
         skipped = true
+        note(child.path, if (stat == null) R.string.skip_unreadable else R.string.skip_volume)
         continue
       }
       val folder = OsConstants.S_ISDIR(stat.st_mode)
@@ -98,5 +108,5 @@ internal suspend fun scan(
     job.ensureActive()
     folders[item.parent]?.let { it.bytes += item.bytes }
   }
-  return files to skipped
+  return Triple(files, skipped, skips)
 }
