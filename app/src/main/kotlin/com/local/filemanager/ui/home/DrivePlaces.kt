@@ -42,9 +42,24 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
+private fun Counts(review: OfflineReview) {
+  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    val total = review.files + review.folders
+    Text(androidx.compose.ui.res.pluralStringResource(R.plurals.items_count, total, total))
+    if (total > 0) {
+      Spacer(Modifier.width(4.dp))
+      Icon(Icons.Rounded.Description, stringResource(R.string.properties_type_file), Modifier.size(18.dp))
+      Text(review.files.toString())
+      Icon(Icons.Rounded.Folder, stringResource(R.string.properties_type_folder), Modifier.size(18.dp))
+      Text(review.folders.toString())
+    }
+  }
+}
+
+@Composable
 private fun Missing(review: OfflineReview) {
   Text(stringResource(R.string.offline_review), color = MaterialTheme.colorScheme.error)
-  if (review.files >= 0) Text(stringResource(R.string.properties_contains_value, review.files, review.folders))
+  if (review.files >= 0) Counts(review)
   val more = if (review.files < 0 || review.files + review.folders > review.paths.size) "\n…" else ""
   Text(review.paths.joinToString("\n") + more, style = MaterialTheme.typography.bodySmall)
 }
@@ -223,7 +238,7 @@ private fun PlaceLine(item: ConnectedPlace, select: () -> Unit) {
           when {
             count == null -> LoadingBar(Modifier.fillMaxWidth())
             count.files < 0 -> Text(stringResource(R.string.folder_unreadable))
-            else -> Text(stringResource(R.string.properties_contains_value, count.files, count.folders))
+            else -> Counts(count)
           }
         }
       }
