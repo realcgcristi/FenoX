@@ -94,7 +94,7 @@ private suspend fun FileEntry.tag(
     }
     if (update) {
       val others = existing.pictures.filterIndexed { i, picture ->
-        picture.pictureType != "Front Cover" && (i > 0 || existing.pictures.any { it.pictureType == "Front Cover" })
+        picture.pictureType != "Front Cover" && (artwork != null || i > 0 || existing.pictures.any { it.pictureType == "Front Cover" })
       }
       check(TagLib.savePictures(stage.descriptor(true), (listOfNotNull(artwork) + others).toTypedArray()))
     }
