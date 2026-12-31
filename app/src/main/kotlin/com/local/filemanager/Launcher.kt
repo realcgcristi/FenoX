@@ -99,6 +99,7 @@ internal fun Launcher(settings: SettingsStore, browse: (String) -> Unit, action:
   val activity = LocalActivity.current as? MainActivity ?: return
   if (Build.VERSION.SDK_INT >= 25) Publish(activity, settings)
   val request = activity.shortcut.value ?: return
+  if (request.hasExtra("fenoxWidget")) return
   LaunchedEffect(request) {
     val key = request.getStringExtra("shortcut")
     val repo = FileRepository(activity)

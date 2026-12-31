@@ -108,11 +108,12 @@ internal fun Collections(
   browse: (String) -> Unit,
   open: (FileEntry, List<FileEntry>) -> Unit,
   dismiss: () -> Unit,
+  initial: String? = null,
 ) {
   val store = Tags.get(LocalContext.current)
   val tags by store.all.collectAsStateWithLifecycle()
   val scope = rememberCoroutineScope()
-  var picked by rememberSaveable { mutableStateOf<String?>(null) }
+  var picked by rememberSaveable(initial) { mutableStateOf(initial) }
   val tag = tags.find { it.id == picked }
   BrowserSheet(stringResource(R.string.tags), dismiss) {
     if (tag == null) {

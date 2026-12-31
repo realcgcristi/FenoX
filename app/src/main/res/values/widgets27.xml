@@ -1,0 +1,10 @@
+<resources>
+    <string name="widget_setup">Configure widget</string>
+    <string name="widget_volume">Storage volume</string>
+    <string name="widget_open">Tap to open</string>
+    <string name="widget_button">Button %1$d</string>
+    <string name="widget_pin">First pinned folder or Search</string>
+    <string name="widget_follow">Follow FenoX</string>
+    <string name="widget_launcher">Match the launcher</string>
+    <string name="widget_unavailable">Unavailable. Reconfigure this widget to choose another location.</string>
+</resources>

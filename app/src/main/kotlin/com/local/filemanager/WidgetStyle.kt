@@ -1,0 +1,225 @@
+package com.local.filemanager
+
+import android.content.Context
+import android.content.res.ColorStateList
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.os.Build
+import android.widget.RemoteViews
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.VectorGroup
+import androidx.compose.ui.graphics.vector.VectorPath
+import androidx.compose.ui.graphics.vector.toPath
+import androidx.core.graphics.ColorUtils
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.Style
+import com.local.filemanager.data.ThemeMode
+import com.local.filemanager.ui.theme.accents
+import com.local.filemanager.ui.theme.waves
+import kotlin.math.roundToInt
+
+internal val WidgetItem.symbol: String get() = if (kind == "action") key else kind
+internal fun WidgetItem.vector(): ImageVector = when (symbol) {
+  "downloads" -> Icons.Rounded.Download
+  "latest" -> Icons.Rounded.History
+  "scan" -> Icons.Rounded.DocumentScanner
+  "folder" -> Icons.Rounded.Folder
+  "volume", "storage" -> Icons.Rounded.Storage
+  "tag" -> Icons.Rounded.Sell
+  "analysis" -> Icons.Rounded.PieChart
+  else -> Icons.Rounded.Search
+}
+
+internal class WidgetStyle(
+  private val style: Style?,
+  private val face: Int,
+  val ink: Int,
+  private val key: Int,
+  private val glyph: Int,
+  private val accent: Int,
+) {
+  private fun artwork(symbol: String) = when (style) {
+    Style.Dots -> when (symbol) {
+      "folder" -> R.drawable.widget_folder
+      "downloads" -> R.drawable.widget_download
+      "latest" -> R.drawable.widget_recent
+      "scan" -> R.drawable.widget_scan
+      "search" -> R.drawable.widget_search
+      else -> 0
+    }
+    Style.Aero -> when (symbol) {
+      "folder" -> R.drawable.aero_folder
+      "downloads" -> R.drawable.aero_download
+      "latest" -> R.drawable.aero_history
+      "scan" -> R.drawable.aero_scan
+      "search" -> R.drawable.aero_search
+      "tag" -> R.drawable.aero_tag
+      else -> R.drawable.aero_drive
+    }
+    Style.Aqua -> when (symbol) {
+      "folder" -> R.drawable.aqua_smart
+      "downloads" -> R.drawable.aqua_update
+      "latest" -> R.drawable.aqua_recent
+      "search" -> R.drawable.aqua_search
+      "tag" -> R.drawable.aqua_tags
+      "volume", "storage", "analysis" -> R.drawable.aqua_drive
+      else -> 0
+    }
+    Style.Xmb -> when (symbol) {
+      "folder" -> R.drawable.xmb_folder
+      "downloads" -> R.drawable.xmb_download
+      "latest" -> R.drawable.xmb_whatsnew
+      "scan" -> R.drawable.xmb_photo
+      "search" -> R.drawable.xmb_inet_search
+      "tag" -> R.drawable.xmb_playlist
+      else -> R.drawable.xmb_storage
+    }
+    Style.Vita -> when (symbol) {
+      "folder" -> R.drawable.vita27_c_folder
+      "downloads" -> R.drawable.vita27_mail
+      "latest" -> R.drawable.vita27_calendar
+      "scan" -> R.drawable.vita27_photo
+      "search" -> R.drawable.vita27_browser
+      "tag" -> R.drawable.vita27_friend
+      else -> R.drawable.vita27_cm
+    }
+    Style.ThreeDS -> when (symbol) {
+      "folder" -> R.drawable.ds27_folder_close
+      "downloads" -> R.drawable.ds27_downloadplay
+      "latest" -> R.drawable.ds27_notes
+      "scan" -> R.drawable.ds27_camera
+      "search" -> R.drawable.ds27_online
+      "tag" -> R.drawable.ds27_friends
+      else -> R.drawable.ds27_activity
+    }
+    Style.Wii -> when (symbol) {
+      "downloads", "storage", "volume" -> R.drawable.wii27_sd
+      "scan" -> R.drawable.wii27_photo_fore
+      "latest" -> R.drawable.wii27_mail
+      else -> 0
+    }
+    else -> 0
+  }
+
+  private fun RemoteViews.tint(view: Int, color: Int) {
+    if (Build.VERSION.SDK_INT >= 31 && style != Style.Metro) {
+      setColorStateList(view, "setBackgroundTintList", ColorStateList.valueOf(color))
+    } else if (style != Style.Dots || face != 0xff1b1b1d.toInt()) setInt(view, "setBackgroundColor", color)
+  }
+
+  fun panel(views: RemoteViews, root: Int) = views.tint(root, face)
+
+  fun icon(context: Context, views: RemoteViews, id: Int, item: WidgetItem) {
+    val drawable = artwork(item.symbol)
+    val pixels = if (drawable == 0 || style == Style.Dots) 12 else 6
+    val padding = (pixels * context.resources.displayMetrics.density).roundToInt()
+    views.setViewPadding(id, padding, padding, padding, padding)
+    views.tint(id, key)
+    if (drawable != 0) {
+      views.setImageViewResource(id, drawable)
+      views.setInt(id, "setColorFilter", if (style == Style.Dots) glyph else Color.TRANSPARENT)
+      return
+    }
+    val shape = item.vector()
+    val image = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(image)
+    canvas.scale(96 / shape.viewportWidth, 96 / shape.viewportHeight)
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = glyph }
+    fun draw(group: VectorGroup) {
+      for (node in group) when (node) {
+        is VectorPath -> canvas.drawPath(node.pathData.toPath().asAndroidPath(), paint)
+        is VectorGroup -> draw(node)
+      }
+    }
+    draw(shape.root)
+    views.setInt(id, "setColorFilter", Color.TRANSPARENT)
+    views.setImageViewBitmap(id, image)
+  }
+
+  fun meter(filled: Int, wide: Boolean, rtl: Boolean): Bitmap {
+    val cells = if (wide) 20 else 10
+    val rows = 100 / cells
+    val step = if (wide) 24 else 18
+    val dots = style == Style.Dots
+    val image = Bitmap.createBitmap(cells * 24, if (dots) rows * step else 48, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(image)
+    if (rtl) canvas.scale(-1f, 1f, image.width / 2f, image.height / 2f)
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    if (dots) {
+      for (i in 0 until 100) {
+        paint.color = when {
+          i == filled - 1 -> accent
+          i < filled -> ink
+          else -> ColorUtils.blendARGB(face, ink, .18f)
+        }
+        canvas.drawCircle((i / rows + .5f) * 24, (rows - i % rows - .5f) * step, 5.5f, paint)
+      }
+    } else {
+      val radius = if (style == Style.Metro) 0f else 10f
+      paint.color = ColorUtils.blendARGB(face, ink, .18f)
+      canvas.drawRoundRect(0f, 12f, image.width.toFloat(), 36f, radius, radius, paint)
+      paint.color = accent
+      canvas.drawRoundRect(0f, 12f, image.width * filled / 100f, 36f, radius, radius, paint)
+    }
+    return image
+  }
+
+  companion object {
+    fun read(context: Context, form: WidgetForm?): WidgetStyle {
+      val settings = SettingsStore.get(context)
+      val system = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+      val mode = settings.themeMode.value
+      val dark = when {
+        form == null -> true
+        form.launcher || mode == ThemeMode.System -> system
+        else -> mode != ThemeMode.Light
+      }
+      fun tone(day: Long, night: Long) = (if (dark) night else day).toInt()
+      val style = when {
+        form == null -> Style.Dots
+        form.launcher -> null
+        else -> settings.style.value
+      }
+      val ink = tone(0xff17171a, 0xfff8f8f9)
+      val face = tone(0xfff8f8f8, 0xff1b1b1d)
+      val key = tone(0xffe6e6e8, 0xff38383a)
+      val white = Color.WHITE
+      fun theme(base: Int, buttons: Int, accent: Int, content: Int = ink, icons: Int = content) =
+        WidgetStyle(style, if (mode == ThemeMode.Amoled && form?.launcher == false) Color.BLACK else base,
+          content, buttons, icons, accent)
+      return when (style) {
+        null -> if (Build.VERSION.SDK_INT >= 31) {
+          val surface = context.getColor(if (dark) android.R.color.system_neutral1_900 else android.R.color.system_neutral1_50)
+          val tile = context.getColor(if (dark) android.R.color.system_accent1_800 else android.R.color.system_accent1_100)
+          val text = context.getColor(if (dark) android.R.color.system_neutral1_50 else android.R.color.system_neutral1_900)
+          val primary = context.getColor(if (dark) android.R.color.system_accent1_100 else android.R.color.system_accent1_800)
+          theme(surface, tile, primary, text, primary)
+        } else theme(face, key, ink)
+        Style.Dots -> theme(face, key, 0xffec232b.toInt())
+        Style.Material -> theme(face, key, ink)
+        Style.Glass -> theme(tone(0xeff4f7fb, 0xed181a21), tone(0xbfffffff, 0xa6404650), ink)
+        Style.Metro -> {
+          val accent = accents.getOrNull(settings.accent.value)?.second?.toArgb() ?: 0xff0050ef.toInt()
+          theme(tone(0xffffffff, 0xff000000), accent, accent, icons = white)
+        }
+        Style.Aero -> theme(tone(0xffd9e8f5, 0xff10293e), tone(0xfff3f8fc, 0xff284560), 0xff19b944.toInt())
+        Style.Aqua -> theme(tone(0xffececec, 0xff272728), tone(0xffffffff, 0xff414142), 0xff3f97ea.toInt())
+        Style.ThreeDS -> theme(tone(0xffe3e1df, 0xff202126), tone(0xffffffff, 0xff47474e), tone(0xff009f83, 0xff39eda6))
+        Style.Wii -> theme(tone(0xfff7f7f7, 0xff252930), tone(0xffdfe6ea, 0xff434b52), 0xff0099d9.toInt())
+        Style.Vita -> theme(0xff073c75.toInt(), 0xff1762a9.toInt(), 0xff80edf3.toInt(), white)
+        Style.Xmb -> {
+          val wave = waves[settings.wave.value].toArgb()
+          theme(ColorUtils.blendARGB(wave, Color.BLACK, .7f), ColorUtils.blendARGB(wave, Color.BLACK, .5f),
+            white, white)
+        }
+      }
+    }
+  }
+}

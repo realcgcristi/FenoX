@@ -304,6 +304,7 @@ private fun Destinations(settingsStore: SettingsStore) {
 
   val panel = LocalPanel.current
   val recent = { panel { close -> Opened(settingsStore, ::browse, ::open, close) } }
+  WidgetLaunch(settingsStore, ::browse, ::open) { backStack.add(it) }
   val feedback = transferFeedback(transfers.isNotEmpty())
   if (xmb) com.local.filemanager.ui.theme.Wave(when (currentKey) {
     Home, Settings, AudioPlayer, Bin, is Connections, is Browser, is LibraryKey, is Archive, is Analysis, is Media, Server -> true
