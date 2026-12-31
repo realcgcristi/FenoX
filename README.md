@@ -40,6 +40,8 @@ on webos open two folders from the dock and go back home. hold a card to stack i
 
 also you can finally move the wii channels around. hold one and drag it to the edge to switch pages
 
+there's windows xp luna, ios 6, walkman, ps2 and htc sense in settings too. yes the start menu works lol
+
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
 
 <p align="center"><b>xbox 360 blades · palm webos · wii menu</b></p>
@@ -100,6 +102,13 @@ FenoX follows your phone's language. want to use a different one? go to settings
 
 ## stuff you can do
 
+- only remember a line from a document, an artist or a file inside a zip? open search > universal search. tap a result to jump to the file
+- open tabs > workspaces to save your folders and split panes together. private tabs stay out
+- open a zip, select an entry and tap edit zip. rename it, delete it or add files. save a copy or move the original to trash when you replace it
+- hold a recording and tap transcribe. download a language once, tap a timestamp to listen and fix any words it got wrong. save as txt, srt or vtt. the audio stays on your phone
+- hold a video to trim, crop, rotate or mute it, set a target size or just save the audio
+- fix an album name across a few tracks, change the cover or add lyrics. photo details has an editor too. both save copies
+- got a folder full of screenshots to convert and rename? pick custom actions, set the destination and save a preset for next time
 - pick a drive for the storage widget or give each quick action its own folder, tag, saved search or shortcut
 - want to know what filled up your phone? open storage analysis > what grew? once, then scan again after a few days. tap a folder to see the files that changed
 - moving phones? settings > backup and restore lets you pick what goes in the json file. folders and search terms can be in there so keep it private
@@ -189,9 +198,9 @@ connect a folder from an installed storage provider or enter a server address un
 - `ftps://` for explicit ftp over tls
 - `ftp://` for plain ftp. this sends your password and files unencrypted
 
-open tabs > browse across drives to put two locations next to each other. the first time you open a server it's read only. you can allow changes for that session. keep offline saves a local copy. refresh it manually before heading out. network transfers need the connection to stay open
+open tabs > browse across drives to put two locations next to each other. the first time you open a server it's read only. you can allow changes for that session. keep offline saves a read-only copy. refresh it yourself or pick hourly or daily on an unmetered connection. if files go missing at the source, review the changes before refreshing the copy. network transfers need the connection to stay open
 
-tap a video or song on smb, sftp or webdav to play it directly. tap the download arrow to save a copy. other files open the download dialog. use upload to pick a file from your phone. direct connections only keep your password for the session. android remembers the folders you connect until you disconnect them
+tap a video or song on smb, sftp or webdav to play it directly. tap the download arrow to save a copy. other files open the download dialog. use upload to pick a file from your phone. direct connections forget your password when the session ends unless you schedule offline refreshes. scheduling stores an encrypted login on this device. switch back to manual to forget it. android remembers the folders you connect until you disconnect them
 
 ## updates
 
@@ -233,4 +242,4 @@ audio playback uses [media3](https://github.com/androidx/media) and, when availa
 
 some translations use labels from [android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/) and [its files app](https://android.googlesource.com/platform/packages/apps/DocumentsUI/+/refs/heads/main/res/). the translations are machine-assisted. if something sounds off, [let me know](https://github.com/realcgcristi/FenoX/issues)
 
-[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [geist](app/src/main/assets/Geist-OFL.txt) · [selawik](app/src/main/assets/Selawik-OFL.txt) · [doticons](app/src/main/assets/Doticons-MIT.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/) · [pdfbox-android](https://github.com/TomRoush/PdfBox-Android) · [tesseract4android](https://github.com/adaptech-cz/Tesseract4Android) · [ocr language data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774)
+[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [geist](app/src/main/assets/Geist-OFL.txt) · [selawik](app/src/main/assets/Selawik-OFL.txt) · [doticons](app/src/main/assets/Doticons-MIT.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [vosk](https://alphacephei.com/vosk/models) · [jna](https://github.com/java-native-access/jna) · [taglib](https://github.com/kyant0/taglib) · [luna artwork](app/src/main/assets/licenses/Luna.txt) · [walkman artwork](app/src/main/assets/licenses/Walkman.txt) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/) · [pdfbox-android](https://github.com/TomRoush/PdfBox-Android) · [tesseract4android](https://github.com/adaptech-cz/Tesseract4Android) · [ocr language data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774)
