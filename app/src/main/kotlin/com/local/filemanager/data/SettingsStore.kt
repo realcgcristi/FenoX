@@ -389,7 +389,13 @@ class SettingsStore private constructor(context: Context) {
 
   private val _paused = MutableStateFlow(prefs.getBoolean("history_paused", false))
   val paused = _paused.asStateFlow()
-  internal var privateTab = false
+  private val privateWindows = mutableSetOf<Any>()
+  @Volatile private var privateTab = false
+  internal fun privacy(window: Any, secret: Boolean): Boolean {
+    val changed = if (secret) privateWindows.add(window) else privateWindows.remove(window)
+    privateTab = privateWindows.isNotEmpty()
+    return changed
+  }
   internal val recording get() = !privateTab && !_paused.value
   internal fun pause(enabled: Boolean) {
     prefs.edit { putBoolean("history_paused", enabled) }

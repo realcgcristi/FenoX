@@ -1064,6 +1064,7 @@ internal fun BrowserContent(
       originIndex = -1
     }
   }
+  val secret = tabs != null && tabs.isPrivate(tabs.active)
   var commands by remember { mutableStateOf(false) }
   val panel = LocalPanel.current
   val picture = LocalPicture.current
@@ -1130,9 +1131,9 @@ internal fun BrowserContent(
     }
     val path = single?.takeIf { it.isDirectory }?.path ?: state.path
     if (split) add(R.string.pane_preview) { pane = !pane }
-    add(R.string.folder_window) { window(local, path) }
+    add(R.string.folder_window) { window(local, path, secret) }
     if (tabs != null) {
-      add(R.string.new_tab) { tabs.new(path) }
+      add(R.string.new_tab) { tabs.new(path, secret = secret) }
       add(R.string.tab_private) { tabs.new(path, secret = true) }
       if (tabs.canReopen) add(R.string.tab_reopen) { tabs.reopen() }
     }
@@ -1149,7 +1150,7 @@ internal fun BrowserContent(
       Command.Pane -> if (split) pane = !pane
       Command.Actions -> commands = true
       Command.Peek -> peek()
-      Command.Window -> window(local, state.path)
+      Command.Window -> window(local, state.path, secret)
       Command.Search -> if (!selectionMode) searchActive = true
       Command.Select -> if (!state.searching) onSelectAll()
       Command.Copy -> if (selectionMode) onCopySelected()
@@ -2320,7 +2321,7 @@ private fun SelectionActionBar(
           if (single?.isDirectory == true) {
             val tabs = LocalTabs.current
             if (tabs != null) Option(R.string.new_tab, Icons.Rounded.TabUnselected) {
-              run { tabs.new(single.path) }
+              run { tabs.new(single.path, secret = tabs.isPrivate(tabs.active)) }
             }
             StyleOption(single.path) { expanded = false }
           }

@@ -154,7 +154,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   LaunchedEffect(tabs) {
     if (!launched && backStack.size == 1 && activity is FolderWindow) {
       val path = activity.intent.getStringExtra("folder")?.takeIf { it == root || it.startsWith("$root/") } ?: root
-      tabs.new(path)
+      tabs.new(path, secret = activity.intent.getBooleanExtra("private", false))
     } else if (!launched && backStack.size == 1 && activity?.intent?.action == android.content.Intent.ACTION_MAIN) {
       val saved = tabs.resume()
       if (saved.isNotEmpty()) {
@@ -184,11 +184,14 @@ private fun Destinations(settingsStore: SettingsStore) {
     trail.hidden(hidden)
     if (!hidden) tabs.hide()
   }
+  androidx.compose.runtime.DisposableEffect(tabs) {
+    onDispose {
+      if (settingsStore.privacy(tabs, false)) com.local.filemanager.data.ThumbnailLoader.clear()
+    }
+  }
   LaunchedEffect(currentKey) {
     val tab = backStack.filterIsInstance<Browser>().lastOrNull()
-    val wasPrivate = settingsStore.privateTab
-    settingsStore.privateTab = tab != null && tabs.isPrivate(tab.tab)
-    if (wasPrivate != settingsStore.privateTab) {
+    if (settingsStore.privacy(tabs, tab != null && tabs.isPrivate(tab.tab))) {
       trail.forward.clear()
       com.local.filemanager.data.ThumbnailLoader.clear()
     }

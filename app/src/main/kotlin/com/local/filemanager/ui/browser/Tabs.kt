@@ -50,7 +50,6 @@ internal class Tabs(private val settings: SettingsStore, private val independent
   private data class Closed(val stack: List<Browser>, val position: Place?)
   private val positions = LinkedHashMap<Pair<Long, String>, Place>()
   private val closed = mutableStateListOf<Closed>()
-  private val privateTabs = mutableStateListOf<Long>()
   private var sequence = 0L
   var active by mutableLongStateOf(0L)
     private set
@@ -58,7 +57,7 @@ internal class Tabs(private val settings: SettingsStore, private val independent
   var restore by mutableStateOf(settings.restoreTabs)
     private set
   val canReopen get() = closed.isNotEmpty()
-  fun isPrivate(id: Long) = id in privateTabs
+  fun isPrivate(id: Long) = id < 0L
 
   private fun valid(path: String) = (path == root || path.startsWith("$root/")) && "/." !in path && path.length < 4096
   private fun Browser.key() = tab to (path ?: root)
@@ -126,7 +125,7 @@ internal class Tabs(private val settings: SettingsStore, private val independent
   fun visit(stack: List<Browser>) {
     val tab = stack.lastOrNull() ?: return
     active = tab.tab
-    sequence = maxOf(sequence, active)
+    sequence = maxOf(sequence, kotlin.math.abs(active))
     stacks[active] = stack.filter { it.tab == active }.map { it.folder() }
     val index = entries.indexOfFirst { it.tab == active }
     if (index < 0) entries.add(tab.folder()) else entries[index] = tab.folder()
@@ -156,8 +155,8 @@ internal class Tabs(private val settings: SettingsStore, private val independent
 
   fun new(path: String = root, secret: Boolean = false) {
     visible = false
-    val tab = Browser(path.takeUnless { it == root }, ++sequence)
-    if (secret) privateTabs.add(tab.tab)
+    val id = ++sequence
+    val tab = Browser(path.takeUnless { it == root }, if (secret) -id else id)
     visit(listOf(tab))
     change(listOf(tab))
   }
@@ -179,7 +178,7 @@ internal class Tabs(private val settings: SettingsStore, private val independent
     entries.removeAll { it.tab == id }
     stacks.remove(id)
     positions.keys.removeAll { it.first == id }
-    if (privateTabs.remove(id)) com.local.filemanager.data.ThumbnailLoader.clear()
+    if (isPrivate(id)) com.local.filemanager.data.ThumbnailLoader.clear()
   }
 
   fun close(id: Long = active) {

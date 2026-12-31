@@ -27,9 +27,10 @@ import com.local.filemanager.ui.theme.EntryField
 import java.io.File
 
 internal val LocalPicture = staticCompositionLocalOf<(String) -> Unit> { {} }
-internal fun window(context: android.content.Context, path: String) {
+internal fun window(context: android.content.Context, path: String, secret: Boolean) {
   val intent = android.content.Intent(context, com.local.filemanager.FolderWindow::class.java)
     .putExtra("folder", path)
+    .putExtra("private", secret)
     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_DOCUMENT or android.content.Intent.FLAG_ACTIVITY_MULTIPLE_TASK or
       android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
   context.startActivity(intent)
