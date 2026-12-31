@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="audio_tags">Edit audio tags</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Track number</string>
+    <string name="audio_year">Year</string>
+    <string name="audio_genre">Genre</string>
+    <string name="audio_cover">Cover art</string>
+    <string name="audio_batch_hint">Only the fields you change will be applied to all selected tracks.</string>
+</resources>

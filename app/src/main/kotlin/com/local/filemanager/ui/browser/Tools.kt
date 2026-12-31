@@ -39,6 +39,12 @@ internal fun Tools(entries: List<FileEntry>, dismiss: () -> Unit) {
       show { close -> VideoTools(File(item.path), reveal, close) }
     }
   }
+  if (entries.all { it.name.substringAfterLast('.').lowercase() in audioTags }) {
+    Option(R.string.audio_tags, Icons.Rounded.LibraryMusic) {
+      dismiss()
+      show { close -> AudioTags(entries, reveal, close) }
+    }
+  }
   Option(R.string.custom_actions, Icons.Rounded.PlaylistPlay) {
     dismiss()
     show { close -> Actions(entries, reveal, close) }
