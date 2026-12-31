@@ -151,7 +151,7 @@ internal fun VideoTools(file: File, reveal: ((String) -> Unit)?, close: () -> Un
     }
   }
   val length = info?.first ?: 0L
-  var clip by remember(length) { mutableStateOf(Clip(0, length)) }
+  var clip by remember(length) { mutableStateOf(Clip(0, length, mute = info?.second == false)) }
   var target by remember { mutableStateOf("") }
   var position by remember { mutableLongStateOf(0) }
   var progress by remember { mutableIntStateOf(0) }
