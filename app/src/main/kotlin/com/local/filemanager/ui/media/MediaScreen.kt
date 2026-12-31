@@ -427,7 +427,7 @@ internal fun MediaContent(
     snackbarHost = { SnackbarHost(snackbarHostState) },
     bottomBar = {
       if (metro && !searchActive) Box {
-        MetroBar(onMore = { moreExpanded = true }) {
+        MetroBar(menuOpen = moreExpanded, onMore = { moreExpanded = true }) {
           if (inBucket) MetroButton(R.string.home, onNavigateHome) { HomeBreadcrumbIcon() }
           if (!empty && state.kind != MediaKind.Audio) MetroButton(R.string.storage_review, onReview) {
             Icon(Icons.Rounded.PhotoLibrary, null)

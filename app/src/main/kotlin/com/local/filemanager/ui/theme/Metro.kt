@@ -208,13 +208,14 @@ private val labels = compositionLocalOf { false }
 @Composable
 internal fun MetroBar(
   modifier: Modifier = Modifier,
+  menuOpen: Boolean = false,
   onMore: (() -> Unit)? = null,
   content: @Composable RowScope.() -> Unit,
 ) {
   var expanded by remember { mutableStateOf(false) }
   BackHandler(expanded) { expanded = false }
   Box(modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh).navigationBarsPadding()) {
-    CompositionLocalProvider(labels provides expanded) {
+    CompositionLocalProvider(labels provides (expanded || menuOpen)) {
       Row(
         Modifier.align(Alignment.TopCenter).padding(horizontal = 46.dp).widthIn(max = 332.dp)
           .fillMaxWidth().heightIn(min = 54.dp).horizontalScroll(rememberScrollState()),

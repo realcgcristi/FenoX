@@ -122,6 +122,7 @@ internal fun Toolbar(
   backdrop: LayerBackdrop?,
   writable: Boolean,
   selectable: Boolean,
+  menuOpen: Boolean,
   more: () -> Unit,
   perform: (Tool) -> Unit,
 ) {
@@ -133,7 +134,7 @@ internal fun Toolbar(
     else -> true
   }
   if (LocalMetro.current) {
-    MetroBar(onMore = more) {
+    MetroBar(menuOpen = menuOpen, onMore = more) {
       for (tool in tools) {
         MetroButton(label = tool.title, onClick = { perform(tool) }, enabled = available(tool)) {
           Icon(tool.icon, null, Modifier.size(20.dp))

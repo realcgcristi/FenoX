@@ -1353,7 +1353,7 @@ internal fun BrowserContent(
       } else if (!searchActive && state.hasAccess) {
         val recent = LocalOpened.current
         Toolbar(store, backdrop, writable, selectable = writable && state.entries.isNotEmpty(),
-          more = { moreExpanded = true }) { tool ->
+          menuOpen = moreExpanded, more = { moreExpanded = true }) { tool ->
           when (tool) {
             Tool.Tabs -> tabs?.visible = true
             Tool.Folder -> onCreate(true)
@@ -1835,7 +1835,7 @@ private fun SelectionActionBar(
   val metro = LocalMetro.current
   val inset = if (metro) Modifier else Modifier.dock().navigationBarsPadding().padding(12.dp)
   Box(Modifier.fillMaxWidth().then(inset), contentAlignment = Alignment.Center) {
-    SelectionDock(backdrop, more = { if (enabled) expanded = true }) {
+    SelectionDock(backdrop, expanded, more = { if (enabled) expanded = true }) {
       for (tool in chosen) {
         val click: (() -> Unit)? = when (tool) {
           Pick.Copy -> onCopy
@@ -1965,9 +1965,9 @@ private fun SelectionActionBar(
 }
 
 @Composable
-private fun SelectionDock(backdrop: LayerBackdrop?, more: () -> Unit, actions: @Composable RowScope.() -> Unit) {
+private fun SelectionDock(backdrop: LayerBackdrop?, menuOpen: Boolean, more: () -> Unit, actions: @Composable RowScope.() -> Unit) {
   if (LocalMetro.current) {
-    MetroBar(onMore = more, content = actions)
+    MetroBar(menuOpen = menuOpen, onMore = more, content = actions)
     return
   }
   if (LocalDots.current) {
