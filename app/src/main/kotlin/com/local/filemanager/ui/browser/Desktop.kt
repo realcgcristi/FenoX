@@ -7,10 +7,6 @@ import android.view.View
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.focusable
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.input.key.onPreInterceptKeyBeforeSoftKeyboard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.draganddrop.dragAndDropSource
@@ -46,22 +42,6 @@ import com.local.filemanager.ui.viewer.Preview
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-
-@Composable
-internal fun Modifier.space(path: String, enabled: Boolean, selected: String?, peek: () -> Unit): Modifier {
-  val focus = remember { FocusRequester() }
-  LaunchedEffect(path, selected) {
-    if (enabled && selected != null) focus.requestFocus()
-  }
-  return onPreInterceptKeyBeforeSoftKeyboard {
-    val event = it.nativeKeyEvent
-    if (!enabled || event.keyCode != android.view.KeyEvent.KEYCODE_SPACE || !event.hasNoModifiers()) false
-    else {
-      if (event.action == android.view.KeyEvent.ACTION_DOWN && event.repeatCount == 0) peek()
-      true
-    }
-  }.focusRequester(focus).focusable()
-}
 
 @Composable
 internal fun Modifier.outbound(files: List<FileEntry>): Modifier {

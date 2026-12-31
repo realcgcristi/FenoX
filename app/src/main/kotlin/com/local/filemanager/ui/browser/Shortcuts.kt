@@ -53,10 +53,18 @@ internal fun Shortcuts(handle: (Command) -> Boolean) {
   LifecycleResumeEffect(window) {
     val previous = window.callback
     val callback = object : Window.Callback by previous {
+      private var previewed = -1L
       override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KEYCODE_SPACE && event.hasNoModifiers() && event.action == ACTION_UP) {
+          if (previewed == event.downTime) return true
+          if (!event.isCanceled && latest(Command.Peek)) return true
+        }
         if (event.action == ACTION_DOWN && event.repeatCount == 0) {
           val command = Command.entries.firstOrNull { it.key == event.keyCode && event.hasModifiers(it.modifiers) }
-          if (command != null && latest(command)) return true
+          if (command != null && latest(command)) {
+            if (command == Command.Peek) previewed = event.downTime
+            return true
+          }
         }
         return previous.dispatchKeyEvent(event)
       }

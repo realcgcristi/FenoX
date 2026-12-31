@@ -1077,9 +1077,6 @@ internal fun BrowserContent(
     origin = null
     preview = entry.path
   }
-  val keyboardPreview = Modifier.space(state.path, !searchActive && !state.busy && !state.searching &&
-    !commands && !reviewing && preview == null && state.renameDialog == null && state.deleteDialog == null,
-    selectedEntries.singleOrNull()?.path, ::peek)
   if (commands) Commands(tabs, store, onOpenPath, { commands = false }) {
     val single = selectedEntries.singleOrNull()
     if (selectedEntries.isNotEmpty()) {
@@ -1214,7 +1211,7 @@ internal fun BrowserContent(
     )
   }
   Scaffold(
-    modifier = modifier.then(keyboardPreview),
+    modifier = modifier,
     containerColor = if (xmb) Color.Transparent else if (glass || dots || metro || aero || aqua) MaterialTheme.colorScheme.surface else FmCardBg,
     snackbarHost = { if (aqua) FinderFeedback(snackbarHostState, true) else SnackbarHost(snackbarHostState) },
     topBar = {
