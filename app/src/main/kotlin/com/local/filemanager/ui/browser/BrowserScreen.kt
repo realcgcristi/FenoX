@@ -57,6 +57,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -1015,6 +1016,7 @@ internal fun BrowserContent(
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
       BrowserBar(
+        selecting = selectionMode && !searchActive,
         backdrop = backdrop,
         path = path,
         title = {
@@ -1697,6 +1699,7 @@ internal fun <T> SearchChoice(
 
 @Composable
 private fun BrowserBar(
+  selecting: Boolean,
   backdrop: LayerBackdrop?,
   path: @Composable () -> Unit,
   title: @Composable () -> Unit,
@@ -1709,10 +1712,13 @@ private fun BrowserBar(
         Column(Modifier.weight(1f)) { path() }
         navigationIcon()
       }
-      Row(
-        Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = 16.dp, end = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
+      val header = Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = 16.dp, end = 8.dp)
+      if (selecting) {
+        FlowRow(header, horizontalArrangement = Arrangement.SpaceBetween) {
+          Box(Modifier.align(Alignment.CenterVertically).padding(end = 8.dp)) { title() }
+          Row(Modifier.align(Alignment.CenterVertically), verticalAlignment = Alignment.CenterVertically, content = actions)
+        }
+      } else Row(header, verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { title() }
         Row(verticalAlignment = Alignment.CenterVertically, content = actions)
       }
