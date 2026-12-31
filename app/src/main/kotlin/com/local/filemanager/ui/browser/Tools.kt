@@ -239,7 +239,7 @@ private fun Actions(entries: List<FileEntry>, reveal: ((String) -> Unit)?, close
         }
       }
       if (action.format != null) {
-        Detail(stringResource(R.string.images_private))
+        if (!action.move) Detail(stringResource(R.string.images_private))
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
           listOf(0, 1024, 1600, 2048, 4096).forEach { size ->
             ScopeButton(action.edge == size, { action = action.copy(edge = size) }, {
@@ -252,7 +252,7 @@ private fun Actions(entries: List<FileEntry>, reveal: ((String) -> Unit)?, close
       }
     }
     EntryField(action.base, { action = action.copy(base = it.take(160)) }, Modifier.fillMaxWidth().padding(8.dp),
-      label = { Text(stringResource(R.string.batch_number)) }, singleLine = true)
+      label = { Text(stringResource(R.string.batch_name)) }, singleLine = true)
     if (tags.isNotEmpty() || action.tag != null) {
       Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         ScopeButton(action.tag == null, { action = action.copy(tag = null) }, { Text(stringResource(R.string.archive_clear)) })
