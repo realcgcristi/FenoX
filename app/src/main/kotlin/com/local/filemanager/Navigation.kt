@@ -132,7 +132,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     if (sounds == null) return@LaunchedEffect
     var previous = backStack.size to backStack.lastOrNull()
     snapshotFlow { backStack.size to backStack.lastOrNull() }.collect { next ->
-      if (next != previous) sounds.open(back = next.first < previous.first)
+      if (next != previous) sounds.open(back = next.first < previous.first, home = previous.second == Home)
       previous = next
     }
   }

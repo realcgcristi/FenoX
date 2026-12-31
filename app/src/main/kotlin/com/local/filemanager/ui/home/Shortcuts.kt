@@ -22,6 +22,9 @@ import androidx.compose.material.icons.outlined.FolderSpecial
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.LocalConsole
+import com.local.filemanager.ui.theme.LocalSounds
 import com.local.filemanager.ui.analysis.LocalSmart
 import com.local.filemanager.ui.analysis.filters
 import com.local.filemanager.ui.analysis.summary
@@ -52,6 +55,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -207,6 +211,13 @@ internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, comp
     Icon(Icons.Rounded.Edit, title)
   }
   if (!editing) return
+  if (LocalConsole.current == Style.Vita) {
+    val sounds = LocalSounds.current
+    DisposableEffect(sounds) {
+      sounds?.edit(true)
+      onDispose { sounds?.edit(false) }
+    }
+  }
   val layout = shortcuts.layout
   val aqua = LocalAqua.current
   if (aqua) {

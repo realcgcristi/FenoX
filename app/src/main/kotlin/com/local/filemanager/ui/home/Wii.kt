@@ -314,6 +314,8 @@ private fun Channel(
   val pressed by input.collectIsPressedAsState()
   val hover by input.collectIsHoveredAsState()
   val focused by input.collectIsFocusedAsState()
+  val sounds = com.local.filemanager.ui.theme.LocalSounds.current
+  if (visible && (hover || focused)) LaunchedEffect(sounds) { sounds?.hover() }
   val lit = pressed || hover || focused
   val zoom by animateFloatAsState(if (lit) 1.045f else 1f, if (LocalMotion.current) spring(.65f, 720f) else snap())
   val direct = stringResource(R.string.quick_open)

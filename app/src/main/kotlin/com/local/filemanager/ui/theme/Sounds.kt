@@ -26,6 +26,12 @@ internal class Sounds(private val view: View) : SoundEffect {
   private var enter = 0
   private var exit = 0
   private var page = 0
+  private var scroll = 0
+  private var start = 0
+  private var edit = 0
+  private var done = 0
+  private var hover = 0
+  private var bubble = 0
   private var last = 0L
   private val click = Runnable { play(tap) }
 
@@ -41,9 +47,15 @@ internal class Sounds(private val view: View) : SoundEffect {
         enter = sample(R.raw.vita_open)
         exit = sample(R.raw.vita_back)
         page = sample(R.raw.vita_swipe)
+        bubble = tap
+        edit = sample(R.raw.vita_edit)
+        done = sample(R.raw.vita_done)
       }
       Style.ThreeDS -> {
-        tap = sample(R.raw.ds_tap)
+        tap = sample(R.raw.ds_touch)
+        page = sample(R.raw.ds_tap)
+        scroll = sample(R.raw.ds_scroll)
+        start = sample(R.raw.ds_start)
         enter = sample(R.raw.ds_open)
         exit = sample(R.raw.ds_back)
       }
@@ -51,6 +63,8 @@ internal class Sounds(private val view: View) : SoundEffect {
         tap = sample(R.raw.wii_tap)
         enter = sample(R.raw.wii_open)
         exit = sample(R.raw.wii_back)
+        page = sample(R.raw.wii_page)
+        hover = sample(R.raw.wii_hover)
       }
       Style.Xmb -> {
         tap = sample(R.raw.xmb_move)
@@ -79,7 +93,7 @@ internal class Sounds(private val view: View) : SoundEffect {
   private fun play(id: Int) {
     view.removeCallbacks(click)
     val now = SystemClock.uptimeMillis()
-    if (now - last < 55 || audio?.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
+    if (id == 0 || now - last < 55 || audio?.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
     last = now
     val volume = if (id == tap) .33f else .50f
     pool.play(id, volume, volume, 1, 0, 1f)
@@ -92,7 +106,11 @@ internal class Sounds(private val view: View) : SoundEffect {
   }
 
   fun move() = play(if (page == 0) tap else page)
-  fun open(back: Boolean = false) = play(if (back) exit else enter)
+  fun scroll() = play(scroll)
+  fun hover() = play(hover)
+  fun edit(active: Boolean) = play(if (active) edit else done)
+  fun preview(closed: Boolean) = play(if (closed) exit else if (bubble != 0) bubble else enter)
+  fun open(back: Boolean = false, home: Boolean = false) = play(if (back) exit else if (home && start != 0) start else enter)
 }
 
 @Composable
@@ -113,7 +131,7 @@ internal fun gate(key: String?) {
   val sounds = LocalSounds.current ?: return
   var previous by remember(sounds) { mutableStateOf(key) }
   LaunchedEffect(key, sounds) {
-    if (previous != key) sounds.open(back = key == null)
+    if (previous != key) sounds.preview(closed = key == null)
     previous = key
   }
 }

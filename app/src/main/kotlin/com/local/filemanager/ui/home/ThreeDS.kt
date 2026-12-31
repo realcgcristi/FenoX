@@ -489,6 +489,10 @@ private fun ShelfGrid(
       }
       if (motion) grid.animateScrollToItem(target * rows) else grid.scrollToItem(target * rows)
     }
+    val sounds = com.local.filemanager.ui.theme.LocalSounds.current
+    LaunchedEffect(grid, rows, sounds) {
+      if (sounds != null) snapshotFlow { grid.firstVisibleItemIndex / rows }.drop(1).collect { sounds.scroll() }
+    }
     LaunchedEffect(grid, rows, columns, pixels) {
       snapshotFlow { grid.isScrollInProgress }.drop(1).collect { moving ->
         if (moving) return@collect
