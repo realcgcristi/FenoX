@@ -174,7 +174,8 @@ internal class Universal(
           job.ensureActive()
           val path = entry.name
           if (path !in setOf("content.xml", "word/document.xml", "xl/sharedStrings.xml") &&
-              !(path.startsWith("ppt/slides/slide") && path.endsWith(".xml"))) continue
+              !((path.startsWith("ppt/slides/slide") || path.startsWith("xl/worksheets/sheet")) &&
+                path.endsWith(".xml"))) continue
           check(entry.size in 0L..remaining.toLong())
           val bytes = ByteArray(entry.size.toInt())
           archive.getInputStream(entry).use { java.io.DataInputStream(it).readFully(bytes) }
