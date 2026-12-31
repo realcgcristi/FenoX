@@ -1996,6 +1996,9 @@ private fun SelectionActionBar(
             onClick = { run(onRename) },
           )
           TagOption(selectedEntries.map { it.path }) { expanded = false }
+          if (canShare && selectedEntries.size == 2) {
+            CompareOption(File(selectedEntries[0].path), File(selectedEntries[1].path)) { expanded = false }
+          }
           if (canShare) SheetAction(
             text = { Text(stringResource(R.string.action_share)) },
             leadingIcon = { ShareGlyph() },

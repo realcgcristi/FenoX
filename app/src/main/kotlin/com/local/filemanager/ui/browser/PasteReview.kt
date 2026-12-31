@@ -159,6 +159,7 @@ private fun Review(conflict: Conflict) {
   val body: @Composable ColumnScope.() -> Unit = {
     Item(R.string.paste_incoming, conflict.incoming)
     Item(R.string.paste_existing, conflict.existing)
+    if (conflict.replace && !conflict.merge) CompareOption(conflict.existing, conflict.incoming, conflict = true)
     if (aero) Column(Modifier.fillMaxWidth().selectableGroup()) {
       choices.forEach { (choice, label) ->
         val checked = choice == selected

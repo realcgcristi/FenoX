@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="compare_text">Compare text</string>
+    <string name="compare_equal">The text matches. Encoding and line ending styles are ignored.</string>
+    <string name="compare_limit">Compare files up to 1 MiB each, with up to 5,000 lines and 4,096 characters per line.</string>
+    <string name="compare_next">Next change</string>
+    <string name="compare_previous">Previous change</string>
+    <string name="compare_swap">Swap files</string>
+</resources>
