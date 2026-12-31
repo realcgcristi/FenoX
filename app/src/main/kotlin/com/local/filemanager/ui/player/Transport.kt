@@ -136,23 +136,27 @@ internal fun Timeline(
       }
       Spacer(handle)
     },
-    track = {
-      if (style == Style.Dots) {
-        CompositionLocalProvider(LocalContentColor provides ink) {
-          DotMeter(value, Modifier.fillMaxWidth().height(7.dp).clearAndSetSemantics {}, active = false)
-        }
-      } else {
-        val depth = when (style) {
-          Style.Aero -> 7.dp
-          Style.Metro -> 5.dp
-          else -> 3.dp
-        }
-        val track = if (style == Style.Aero) Modifier.border(1.dp, Color(0x7780B3D9), shape).background(Color(0xCD081830))
-          else Modifier.background(ink.copy(.30f))
-        Box(Modifier.fillMaxWidth().height(depth).clip(shape).then(track)) {
-          Spacer(Modifier.fillMaxHeight().fillMaxWidth(value.coerceIn(0f, 1f)).background(accent))
-        }
-      }
-    },
+    track = { Rail(style, value, ink, accent) },
   )
+}
+
+@Composable
+internal fun Rail(style: Style?, value: Float, ink: Color, accent: Color, compact: Boolean = false) {
+  if (style == Style.Dots) {
+    CompositionLocalProvider(LocalContentColor provides ink) {
+      DotMeter(value, Modifier.fillMaxWidth().height(7.dp).clearAndSetSemantics {}, active = compact)
+    }
+    return
+  }
+  val shape = if (style == Style.Metro) RectangleShape else CircleShape
+  val depth = when (style) {
+    Style.Aero -> 7.dp
+    Style.Metro -> 5.dp
+    else -> 3.dp
+  }
+  val track = if (style == Style.Aero) Modifier.border(1.dp, Color(0x7780B3D9), shape).background(Color(0xCD081830))
+    else Modifier.background(ink.copy(.30f))
+  Box(Modifier.fillMaxWidth().height(depth).clip(shape).then(track)) {
+    Spacer(Modifier.fillMaxHeight().fillMaxWidth(value.coerceIn(0f, 1f)).background(accent))
+  }
 }

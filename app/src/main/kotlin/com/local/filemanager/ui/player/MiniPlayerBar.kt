@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -22,7 +23,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Forward10
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LinearProgressIndicator
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import com.local.filemanager.data.Style
 import com.local.filemanager.data.formatDuration
 import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
@@ -51,7 +52,6 @@ import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMotion
-import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
 
@@ -85,49 +85,55 @@ fun MiniPlayerBar(
   onNext: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val style = playerStyle()
+  val glass = LocalGlass.current
+  val material = style == null && !glass
+  val metro = style == Style.Metro
+  val colors = MaterialTheme.colorScheme
+  val shape = RoundedCornerShape(when (style) {
+    Style.Aero -> 8.dp
+    Style.Xmb -> 2.dp
+    Style.Metro -> 0.dp
+    Style.Dots -> 24.dp
+    else -> if (glass) 22.dp else 32.dp
+  })
+  val progress = if (state.durationMs > 0) (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else null
+  val chrome = style == Style.Aero || style == Style.Xmb
+  val ink = if (chrome) Color.White else colors.onSurface
   Box(
-    modifier.fillMaxWidth().ground().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
+    modifier.fillMaxWidth().ground().navigationBarsPadding()
+      .padding(horizontal = if (metro) 0.dp else 12.dp, vertical = if (metro) 0.dp else 6.dp),
     contentAlignment = Alignment.Center,
   ) {
-    val xmb = LocalXmb.current
-    val shape = RoundedCornerShape(if (xmb) 2.dp else 32.dp)
     Surface(
-      modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().swipe().crystal(shape),
+      modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().swipe().controls(style).crystal(shape),
       onClick = onOpen,
       shape = shape,
-      color = if (LocalGlass.current) Color.Transparent else if (xmb) MaterialTheme.colorScheme.surfaceContainer
-        else MaterialTheme.colorScheme.surfaceContainerHighest,
+      contentColor = ink,
+      color = when {
+        glass || chrome -> Color.Transparent
+        metro -> colors.surfaceContainerHigh
+        style == Style.Dots -> colors.surfaceContainer
+        else -> colors.surfaceContainerHighest
+      },
     ) {
       Row(
-        modifier = Modifier.padding(8.dp),
+        modifier = Modifier.padding(horizontal = if (metro) 14.dp else 8.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-          AudioCoverArt(
-            artworkUri = state.artworkUri,
-            cornerRadius = 24.dp,
-            glyphFraction = 0.48f,
-            modifier = Modifier.size(40.dp),
-          )
-          if (xmb && state.durationMs > 0) {
-            LinearProgressIndicator(
-              progress = { (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) },
-              modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(2.dp),
-              color = Color.White, trackColor = Color.White.copy(.28f),
-            )
-          } else if (state.durationMs > 0) {
-            CircularProgressIndicator(
-              progress = { (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) },
-              modifier = Modifier.size(48.dp),
-              strokeWidth = 2.dp,
+        if (material) {
+          Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+            AudioCoverArt(state.artworkUri, Modifier.size(40.dp), cornerRadius = 24.dp, glyphFraction = .48f)
+            if (progress != null) CircularProgressIndicator(
+              progress = { progress }, modifier = Modifier.size(48.dp), strokeWidth = 2.dp,
             )
           }
-        }
+        } else Album(state.artworkUri, if (chrome) 54.dp else 48.dp, 12.dp)
         Column(Modifier.weight(1f)) {
           Text(
             text = state.title ?: stringResource(R.string.player_unknown_title),
-            style = MaterialTheme.typography.titleSmall,
+            style = if (metro) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleSmall,
             maxLines = 1,
             overflow = TextOverflow.MiddleEllipsis,
           )
@@ -143,21 +149,33 @@ fun MiniPlayerBar(
             Text(
               text = state.artist ?: stringResource(R.string.player_unknown_artist),
               style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              color = if (chrome) ink.copy(.83f) else colors.onSurfaceVariant,
               maxLines = 1,
               overflow = TextOverflow.Ellipsis,
             )
           }
+          if (!material && progress != null) {
+            Spacer(Modifier.height(5.dp))
+            val accent = when (style) {
+              Style.Aero -> Color(0xFF36BDFF)
+              Style.Metro -> colors.primaryContainer
+              else -> ink
+            }
+            Rail(style, progress, ink, accent, compact = true)
+          }
         }
         Playback(state, onTogglePlay, compact = true)
-        if (!state.hasNext && state.seekable) {
-          IconButton(modifier = Modifier.crystal(), onClick = { AudioPlayback.skip(true) }, enabled = state.positionMs < state.durationMs) {
-            Icon(Icons.Rounded.Forward10, stringResource(R.string.audio_forward))
-          }
-        } else {
-          IconButton(onClick = onNext, enabled = state.hasNext, modifier = Modifier.crystal().label(R.string.player_next)) {
-            SkipNextGlyph(tint = LocalContentColor.current)
-          }
+        val forward = !state.hasNext && state.seekable
+        val label = if (forward) R.string.audio_forward else R.string.player_next
+        val enabled = if (forward) state.positionMs < state.durationMs else state.hasNext
+        val action = if (forward) ({ AudioPlayback.skip(true) }) else onNext
+        @Composable fun Advance(tint: Color) {
+          if (forward) Icon(Icons.Rounded.Forward10, null, tint = tint)
+          else SkipNextGlyph(tint = tint)
+        }
+        if (style != null) Transport(style, label, action, enabled, compact = true) { Advance(it) }
+        else IconButton(onClick = action, enabled = enabled, modifier = Modifier.crystal().label(label)) {
+          Advance(LocalContentColor.current)
         }
       }
     }
