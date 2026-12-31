@@ -42,7 +42,7 @@ internal val LocalTabs = staticCompositionLocalOf<Tabs?> { null }
 internal fun Browser.remap(move: SettingsStore.Relocation) =
   copy(path = path?.let { move(it, tab) }, reveal = reveal?.let { move(it, tab) })
 
-internal class Tabs(private val settings: SettingsStore, private val change: (List<Browser>) -> Unit) {
+internal class Tabs(private val settings: SettingsStore, private val independent: Boolean = false, private val change: (List<Browser>) -> Unit) {
   val root = Environment.getExternalStorageDirectory().path
   val entries = mutableStateListOf<Browser>()
   private val stacks = mutableMapOf<Long, List<Browser>>()

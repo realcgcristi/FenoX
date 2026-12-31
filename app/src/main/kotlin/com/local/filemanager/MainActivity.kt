@@ -36,7 +36,9 @@ import com.local.filemanager.ui.theme.InterfaceSounds
 import com.local.filemanager.data.TransitionMode
 import java.util.Locale
 
-class MainActivity : FenoXActivity() {
+class FolderWindow : MainActivity()
+
+open class MainActivity : FenoXActivity() {
   internal val shortcut = mutableStateOf<Intent?>(null)
 
   override fun onCreate(savedInstanceState: Bundle?) {

@@ -141,9 +141,10 @@ private fun Destinations(settingsStore: SettingsStore) {
   val activity = context as? Activity
   val currentKey = backStack.lastOrNull()
   val root = Environment.getExternalStorageDirectory().absolutePath
+  val independent = activity is FolderWindow
   val trail = remember { Trail() }
   val tabs = remember(backStack, settingsStore) {
-    Tabs(settingsStore) { stack ->
+    Tabs(settingsStore, independent) { stack ->
       trail.forward.clear()
       while (backStack.lastOrNull() is Browser) backStack.removeLastOrNull()
       backStack.addAll(stack)
@@ -151,7 +152,10 @@ private fun Destinations(settingsStore: SettingsStore) {
   }
   var launched by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
   LaunchedEffect(tabs) {
-    if (!launched && backStack.size == 1 && activity?.intent?.action == android.content.Intent.ACTION_MAIN) {
+    if (!launched && backStack.size == 1 && activity is FolderWindow) {
+      val path = activity.intent.getStringExtra("folder")?.takeIf { it == root || it.startsWith("$root/") } ?: root
+      tabs.new(path)
+    } else if (!launched && backStack.size == 1 && activity?.intent?.action == android.content.Intent.ACTION_MAIN) {
       val saved = tabs.resume()
       if (saved.isNotEmpty()) {
         backStack.addAll(saved)
@@ -193,7 +197,7 @@ private fun Destinations(settingsStore: SettingsStore) {
       tabs.visit(backStack.takeLastWhile { it is Browser }.filterIsInstance<Browser>())
     }
     if (currentKey == Home) trail.forward.clear()
-    if (backStack.lastOrNull() == currentKey) {
+    if (!independent && backStack.lastOrNull() == currentKey) {
       settingsStore.workspaceOpen = tab != null && settingsStore.recording
       settingsStore.panesOpen = currentKey is DualFolders && settingsStore.recording
     }
@@ -319,6 +323,7 @@ private fun Destinations(settingsStore: SettingsStore) {
         com.local.filemanager.ui.analysis.LocalSmart provides { id -> backStack.add(Analysis(StoragePage.Search.name, id)) },
         com.local.filemanager.ui.analysis.LocalSearch provides { backStack.add(Analysis(StoragePage.Search.name, query = it)) },
         LocalReveal provides ::reveal,
+        com.local.filemanager.ui.browser.LocalPicture provides { backStack.add(PreviewFile(it)) },
         LocalOpened provides recent, LocalTabs provides tabs, LocalHex provides { backStack.add(HexFile(it)) },
         LocalTags provides { panel { close -> Collections(settingsStore, ::browse, ::open, close) } },
       ) {

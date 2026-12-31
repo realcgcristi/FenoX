@@ -1025,11 +1025,81 @@ internal fun BrowserContent(
     Selection(selectedEntries, state.path, onToggleEntry, onInvert) { reviewing = false }
   }
 
+  var commands by remember { mutableStateOf(false) }
+  val panel = LocalPanel.current
+  val picture = LocalPicture.current
+  val binary = LocalHex.current
+  fun peek() {
+    val index = (list.firstVisibleItemIndex - if (hint) 1 else 0).coerceAtLeast(0)
+    val entry = if (selectionMode) selectedEntries.singleOrNull() else state.entries.asSequence().drop(index).firstOrNull { !it.isDirectory }
+    if (entry == null || entry.isDirectory) return
+    origin = null
+    preview = entry.path
+  }
+  if (commands) Commands(tabs, store, onOpenPath, { commands = false }) {
+    val single = selectedEntries.singleOrNull()
+    if (selectedEntries.isNotEmpty()) {
+      if (writable) {
+        add(R.string.action_rename) { single?.let(onStartRename) ?: onBatch() }
+        add(R.string.action_copy, onCopySelected)
+        add(R.string.action_cut, onCutSelected)
+        add(R.string.action_compress, onCompressSelected)
+      }
+      add(R.string.action_properties, onShowProperties)
+      if (selectedEntries.none { it.isDirectory }) add(R.string.action_share, onShareSelected)
+      if (single != null && !single.isDirectory) {
+        add(R.string.quick_look) { peek() }
+        add(R.string.edit_text_file) { onEdit(single.path) }
+        add(R.string.hex_viewer) { binary(single.path) }
+        add(R.string.image_as) { picture(single.path) }
+        add(R.string.archive_browse) { onArchive(single.path) }
+        if (single.name.endsWith(".pdf", true)) {
+          fun process(searchable: Boolean) {
+            panel { close ->
+              com.local.filemanager.ui.viewer.PdfProcess(File(single.path), searchable, close) {
+                close()
+                picture(it.path)
+              }
+            }
+          }
+          add(R.string.pdf_compress) { process(false) }
+          add(R.string.pdf_searchable) { process(true) }
+        }
+      }
+      if (writable) add(R.string.action_delete, onStartDelete)
+    } else {
+      add(R.string.search) { searchActive = true }
+      if (writable) {
+        add(R.string.new_file) { onCreate(false) }
+        add(R.string.new_folder) { onCreate(true) }
+        add(R.string.scan_document) { scanning = true }
+        add(R.string.organize_folder) { organizing = true }
+        if (clipboard.isActive && clipboard.blocked(state.path) == null) add(R.string.action_paste_here, onPasteHere)
+      }
+      if (state.entries.isNotEmpty()) add(R.string.select_all, onSelectAll)
+      add(R.string.refresh, onRefresh)
+      add(if (isCurrentBookmarked) R.string.action_remove_bookmark else R.string.action_add_bookmark, onToggleBookmark)
+      add(R.string.dual_panes, onDual)
+      add(R.string.undo_history) { undoHistory = true }
+    }
+    val path = single?.takeIf { it.isDirectory }?.path ?: state.path
+    add(R.string.folder_window) { window(local, path) }
+    if (tabs != null) {
+      add(R.string.new_tab) { tabs.new(path) }
+      add(R.string.tab_private) { tabs.new(path, secret = true) }
+      if (tabs.canReopen) add(R.string.tab_reopen) { tabs.reopen() }
+    }
+    add(R.string.settings, onOpenSettings)
+  }
+
   Shortcuts { command ->
-    if (preview != null || reviewing || state.busy || state.renameDialog != null || state.deleteDialog != null ||
+    if (commands || preview != null || reviewing || state.busy || state.renameDialog != null || state.deleteDialog != null ||
       sortExpanded || moreExpanded || history || undoHistory || copyHistory || organizing || scanning ||
       (searchActive && command != Command.Escape)) return@Shortcuts false
     when (command) {
+      Command.Actions -> commands = true
+      Command.Peek -> peek()
+      Command.Window -> window(local, state.path)
       Command.Search -> if (!selectionMode) searchActive = true
       Command.Select -> if (!state.searching) onSelectAll()
       Command.Copy -> if (selectionMode) onCopySelected()
@@ -1269,6 +1339,14 @@ internal fun BrowserContent(
                   MoreGlyph()
                 }
                 ActionMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.home_actions)) },
+                    leadingIcon = { SearchGlyph() },
+                    onClick = {
+                      moreExpanded = false
+                      commands = true
+                    },
+                  )
                   if (downloads && (xmb || aqua)) {
                     DropdownMenuItem(
                       text = { Text(stringResource(R.string.just_added)) },
@@ -1467,6 +1545,7 @@ internal fun BrowserContent(
             onExtract = onExtract,
             onCompress = onCompressSelected,
             onProperties = onShowProperties,
+            onCommands = { commands = true },
           )
         } else if (clipboard.isActive) {
           Clipboard(clipboard, state.path, backdrop, writable, onClearClipboard, onPasteHere)
@@ -2037,6 +2116,7 @@ private fun SelectionActionBar(
   onExtract: () -> Unit,
   onCompress: () -> Unit,
   onProperties: () -> Unit,
+  onCommands: () -> Unit,
 ) {
   val single = selectedEntries.singleOrNull()
   var expanded by remember { mutableStateOf(false) }
@@ -2090,6 +2170,7 @@ private fun SelectionActionBar(
             expanded = false
             action()
           }
+          SheetAction({ Text(stringResource(R.string.home_actions)) }, { SearchGlyph() }) { run(onCommands) }
           if (Pick.Copy !in chosen) Option(R.string.action_copy, Pick.Copy.icon) { run(onCopy) }
           if (Pick.Cut !in chosen) Option(R.string.action_cut, Pick.Cut.icon) { run(onCut) }
           if (Pick.Delete !in chosen) Option(R.string.action_delete, Pick.Delete.icon) { run(onDelete) }
@@ -2123,6 +2204,7 @@ private fun SelectionActionBar(
             leadingIcon = { Icon(Icons.Rounded.PhotoLibrary, null) },
             onClick = { run(onReview) },
           )
+          if (single?.isDirectory == false) OpenAs(single.path, onEdit, onArchive) { expanded = false }
           if (single?.isDirectory == false) SheetAction(
             text = { Text(stringResource(R.string.action_open_with)) },
             leadingIcon = { OpenWithGlyph() },

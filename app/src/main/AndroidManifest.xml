@@ -53,6 +53,13 @@
         </activity>
 
         <activity
+            android:name=".FolderWindow"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:supportsPictureInPicture="true"
+            android:documentLaunchMode="always"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.settings.UpdateActivity"
             android:exported="false"
             android:label="@string/check_updates" />

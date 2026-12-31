@@ -17,6 +17,9 @@ import android.view.Window
 import com.local.filemanager.R
 
 internal enum class Command(val key: Int, val title: Int, val label: String, val modifiers: Int = META_CTRL_ON) {
+  Actions(KEYCODE_K, R.string.home_actions, "Ctrl + K"),
+  Peek(KEYCODE_SPACE, R.string.quick_look, "Space", 0),
+  Window(KEYCODE_N, R.string.folder_window, "Ctrl + N"),
   Search(KEYCODE_F, R.string.search, "Ctrl + F"),
   Select(KEYCODE_A, R.string.select_all, "Ctrl + A"),
   Copy(KEYCODE_C, R.string.action_copy, "Ctrl + C"),

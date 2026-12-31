@@ -4,4 +4,7 @@
     <string name="workspace_resume">Restore workspace on launch</string>
     <string name="history_pause">Pause history</string>
     <string name="history_detail">Paused and private tabs skip recent files, destinations and saved tabs. Thumbnails stay in memory. Transfer receipts and editor drafts are separate.</string>
+    <string name="folder_window">Open in new window</string>
+    <string name="file_as">Open as</string>
+    <string name="image_as">Image</string>
 </resources>
