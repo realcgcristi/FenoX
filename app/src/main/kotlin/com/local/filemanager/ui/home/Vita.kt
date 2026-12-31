@@ -308,9 +308,9 @@ internal fun Vita(
         val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
         val hinge = LocalFold.current?.takeIf { it.vertical }
         val span = (maxWidth - (if (wide) 72.dp else 24.dp) - (hinge?.gap ?: 0.dp)).coerceAtLeast(60.dp)
-        val slots = (span.value / (80 * scale.coerceAtMost(1.7f))).toInt().coerceIn(1, if (wide || hinge != null) 4 else 3)
+        val slots = (span.value / (80 * scale.coerceAtMost(1.7f))).toInt().coerceIn(1, if (wide || hinge != null) 4 else if (span >= 640.dp) 5 else 3)
         val columns = if (hinge == null) slots else (slots / 2).coerceAtLeast(1) * 2
-        val slot = (span / columns).coerceAtMost(if (wide) maxHeight * .51f else 155.dp)
+        val slot = (span / columns).coerceAtMost(if (wide) maxHeight * .51f else 182.dp)
         val labels = if (slot.value >= 122 * scale) 1 else 2
         val spacing = if (wide) 15 else 17
         val lines = minOf(if (wide) 3 else 5, (maxHeight.value / (65 + labels * spacing * scale)).toInt().coerceAtLeast(1))

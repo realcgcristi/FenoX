@@ -468,7 +468,7 @@ private fun Word(
     maxLines = lines, overflow = TextOverflow.Ellipsis,
     style = channelType.copy(color = color, lineHeight = TextUnit.Unspecified, textAlign = TextAlign.Center,
       shadow = if (shadow) Shadow(Color(0xBE141414), Offset(1f, 2f), 3f) else null),
-    autoSize = TextAutoSize.StepBased(if (large) 14.sp else 11.sp, if (large) 39.sp else 16.sp, 1.sp))
+    autoSize = TextAutoSize.StepBased(if (large) 14.sp else 11.sp, if (large) 39.sp else if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600) 23.sp else 16.sp, 1.sp))
 }
 
 @Composable
