@@ -179,7 +179,7 @@
     <string name="settings_about">Teave rakenduse kohta</string>
     <string name="settings_version">Versioon %1$s</string>
     <string name="settings_made_by">Autor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX kasutab võrku kaugsalvestusruumile juurdepääsuks, värskendusteks, OCR-i keelepakettide allalaadimiseks ja teenuse Better Lyrics jaoks, kui selle sisse lülitate. Rakendus ei kogu kasutusstatistikat.</string>
+    <string name="settings_privacy">FenoX kasutab võrku kaugsalvestusruumile juurdepääsuks, värskendusteks, OCR-i ja kõne transkribeerimise mudelite allalaadimiseks ja teenuse Better Lyrics jaoks, kui selle sisse lülitate. Rakendus ei kogu kasutusstatistikat.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Seda videot ei saa esitada</string>
     <string name="player_brightness">Heledus</string>

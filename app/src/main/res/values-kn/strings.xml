@@ -179,7 +179,7 @@
     <string name="settings_about">ಬಗ್ಗೆ</string>
     <string name="settings_version">ಆವೃತ್ತಿ %1$s</string>
     <string name="settings_made_by">\@realcgcristi ರಿಂದ ರಚಿಸಲಾಗಿದೆ</string>
-    <string name="settings_privacy">FenoX ದೂರಸ್ಥ ಸಂಗ್ರಹಣೆ, ನವೀಕರಣಗಳು, ಪಠ್ಯ ಗುರುತಿಸುವ ಭಾಷಾ ಪ್ಯಾಕ್‌ಗಳ ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ನೀವು ಸಕ್ರಿಯಗೊಳಿಸಿದರೆ Better Lyrics ಸೇವೆಗಾಗಿ ನೆಟ್‌ವರ್ಕ್ ಬಳಸುತ್ತದೆ. ಬಳಕೆಯ ಅಂಕಿಅಂಶಗಳನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.</string>
+    <string name="settings_privacy">FenoX ದೂರಸ್ಥ ಸಂಗ್ರಹಣೆ, ನವೀಕರಣಗಳು, ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆ ಮತ್ತು ಮಾತನ್ನು ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸುವ ಮಾದರಿಗಳ ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ನೀವು ಸಕ್ರಿಯಗೊಳಿಸಿದರೆ Better Lyrics ಸೇವೆಗಾಗಿ ನೆಟ್‌ವರ್ಕ್ ಬಳಸುತ್ತದೆ. ಬಳಕೆಯ ಅಂಕಿಅಂಶಗಳನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.</string>
     <string name="player_video_title">ವೀಡಿಯೊ</string>
     <string name="player_video_error">ಈ ವೀಡಿಯೊವನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
     <string name="player_brightness">ಹೊಳಪು</string>

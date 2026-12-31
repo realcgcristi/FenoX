@@ -172,7 +172,7 @@
     <string name="settings_about">Tentang</string>
     <string name="settings_version">Versi %1$s</string>
     <string name="settings_made_by">Dibuat oleh @realcgcristi</string>
-    <string name="settings_privacy">FenoX menggunakan jaringan untuk penyimpanan jarak jauh, pembaruan, pengunduhan paket bahasa OCR, dan Better Lyrics jika diaktifkan. Tidak ada pengumpulan data analitik.</string>
+    <string name="settings_privacy">FenoX menggunakan jaringan untuk penyimpanan jarak jauh, pembaruan, pengunduhan model OCR dan transkripsi ucapan, dan Better Lyrics jika diaktifkan. Tidak ada pengumpulan data analitik.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Video ini tidak dapat diputar</string>
     <string name="player_brightness">Kecerahan</string>

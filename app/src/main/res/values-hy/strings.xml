@@ -179,7 +179,7 @@
     <string name="settings_about">Մոտ</string>
     <string name="settings_version">Տարբերակ %1$s</string>
     <string name="settings_made_by">Ստեղծվել է @realcgcristi-ի կողմից</string>
-    <string name="settings_privacy">FenoX-ն օգտագործում է ցանցը հեռավոր պահեստավորման, թարմացումների, տեքստի ճանաչման լեզվական փաթեթների ներբեռնման և Better Lyrics ծառայության համար, եթե այն միացնեք։ Օգտագործման վիճակագրություն չի հավաքվում։</string>
+    <string name="settings_privacy">FenoX-ն օգտագործում է ցանցը հեռավոր պահեստավորման, թարմացումների, տեքստի ճանաչման և խոսքը տեքստի վերածելու մոդելների ներբեռնման և Better Lyrics ծառայության համար, եթե այն միացնեք։ Օգտագործման վիճակագրություն չի հավաքվում։</string>
     <string name="player_video_title">Տեսանյութ</string>
     <string name="player_video_error">Հնարավոր չէ նվագարկել այս տեսանյութը</string>
     <string name="player_brightness">Պայծառություն</string>

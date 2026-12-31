@@ -179,7 +179,7 @@
     <string name="settings_about">کے بارے میں</string>
     <string name="settings_version">ورژن %1$s</string>
     <string name="settings_made_by">\@realcgcristi نے تخلیق کیا۔</string>
-    <string name="settings_privacy">FenoX ریموٹ سٹوریج، اپ ڈیٹس، متن کی شناخت کے لیے زبانیں ڈاؤن لوڈ کرنے اور آپ کی جانب سے Better Lyrics فعال کرنے پر اس سروس کے لیے نیٹ ورک استعمال کرتا ہے۔ تجزیے کے لیے کوئی ڈیٹا جمع نہیں کیا جاتا۔</string>
+    <string name="settings_privacy">FenoX ریموٹ سٹوریج، اپ ڈیٹس، متن کی شناخت اور گفتگو کو متن میں بدلنے کے لیے ماڈل ڈاؤن لوڈ کرنے اور آپ کی جانب سے Better Lyrics فعال کرنے پر اس سروس کے لیے نیٹ ورک استعمال کرتا ہے۔ تجزیے کے لیے کوئی ڈیٹا جمع نہیں کیا جاتا۔</string>
     <string name="player_video_title">ویڈیو</string>
     <string name="player_video_error">یہ ویڈیو نہیں چل سکتا</string>
     <string name="player_brightness">چمک</string>

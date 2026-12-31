@@ -178,7 +178,7 @@
     <string name="settings_about">Over de app</string>
     <string name="settings_version">Versie %1$s</string>
     <string name="settings_made_by">Gemaakt door @realcgcristi</string>
-    <string name="settings_privacy">FenoX gebruikt de netwerkverbinding voor opslag op afstand, updates, het downloaden van taalpakketten voor tekstherkenning en Better Lyrics als je die functie aanzet. De app verzamelt geen gebruiksstatistieken.</string>
+    <string name="settings_privacy">FenoX gebruikt de netwerkverbinding voor opslag op afstand, updates, het downloaden van modellen voor tekstherkenning en spraaktranscriptie en Better Lyrics als je die functie aanzet. De app verzamelt geen gebruiksstatistieken.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan deze video niet afspelen</string>
     <string name="player_brightness">Helderheid</string>

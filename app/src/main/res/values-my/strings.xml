@@ -173,7 +173,7 @@
     <string name="settings_about">အကြောင်း</string>
     <string name="settings_version">ဗားရှင်း %1$s</string>
     <string name="settings_made_by">\@realcgcristi ဖြင့်ဖန်တီးခဲ့သည်။</string>
-    <string name="settings_privacy">FenoX သည် အဝေးရှိ သိုလှောင်ခန်းကို အသုံးပြုရန်၊ အပ်ဒိတ်များ ရယူရန်၊ စာသားဖတ်ရှုရန် ဘာသာစကားအတွဲများကို ဒေါင်းလုဒ်လုပ်ရန်နှင့် သင်ဖွင့်ထားပါက Better Lyrics ဝန်ဆောင်မှုကို အသုံးပြုရန် ကွန်ရက်ကို အသုံးပြုသည်။ အသုံးပြုမှုဆိုင်ရာ စာရင်းအင်းများကို မစုဆောင်းပါ။</string>
+    <string name="settings_privacy">FenoX သည် အဝေးရှိ သိုလှောင်ခန်းကို အသုံးပြုရန်၊ အပ်ဒိတ်များ ရယူရန်၊ စာသားဖတ်ရှုခြင်းနှင့် စကားသံကို စာသားပြောင်းခြင်းအတွက် မော်ဒယ်များကို ဒေါင်းလုဒ်လုပ်ရန်နှင့် သင်ဖွင့်ထားပါက Better Lyrics ဝန်ဆောင်မှုကို အသုံးပြုရန် ကွန်ရက်ကို အသုံးပြုသည်။ အသုံးပြုမှုဆိုင်ရာ စာရင်းအင်းများကို မစုဆောင်းပါ။</string>
     <string name="player_video_title">ဗီဒီယို</string>
     <string name="player_video_error">ဤဗီဒီယိုကို ဖွင့်၍မရပါ</string>
     <string name="player_brightness">တောက်ပမှု</string>

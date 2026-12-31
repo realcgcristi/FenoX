@@ -191,7 +191,7 @@
     <string name="settings_about">Пра праграму</string>
     <string name="settings_version">Версія %1$s</string>
     <string name="settings_made_by">Аўтар: @realcgcristi</string>
-    <string name="settings_privacy">FenoX выкарыстоўвае сетку для доступу да аддаленага сховішча, абнаўленняў, спампоўвання моўных пакетаў для OCR і працы з Better Lyrics, калі вы ўключыце гэту функцыю. Аналітычныя даныя не збіраюцца.</string>
+    <string name="settings_privacy">FenoX выкарыстоўвае сетку для доступу да аддаленага сховішча, абнаўленняў, спампоўвання мадэляў для OCR і пераўтварэння маўлення ў тэкст і працы з Better Lyrics, калі вы ўключыце гэту функцыю. Аналітычныя даныя не збіраюцца.</string>
     <string name="player_video_title">Відэа</string>
     <string name="player_video_error">Немагчыма прайграць гэта відэа</string>
     <string name="player_brightness">Яркасць</string>

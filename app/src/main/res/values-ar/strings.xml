@@ -202,7 +202,7 @@
     <string name="settings_about">لمحة عن التطبيق</string>
     <string name="settings_version">الإصدار %1$s</string>
     <string name="settings_made_by">تطوير @realcgcristi</string>
-    <string name="settings_privacy">يستخدم FenoX الشبكة للوصول إلى التخزين عن بُعد وللتحديثات ولتنزيل لغات التعرّف على النصوص (OCR) ولاستخدام Better Lyrics عند تفعيله. لا يجمع التطبيق بيانات تحليلية.</string>
+    <string name="settings_privacy">يستخدم FenoX الشبكة للوصول إلى التخزين عن بُعد وللتحديثات ولتنزيل نماذج التعرّف على النصوص (OCR) وتحويل الكلام إلى نص ولاستخدام Better Lyrics عند تفعيله. لا يجمع التطبيق بيانات تحليلية.</string>
     <string name="player_video_title">الفيديوهات</string>
     <string name="player_video_error">يتعذّر تشغيل هذا الفيديو</string>
     <string name="player_brightness">السطوع</string>

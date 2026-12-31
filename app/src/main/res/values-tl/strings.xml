@@ -179,7 +179,7 @@
     <string name="settings_about">Tungkol sa</string>
     <string name="settings_version">Bersyon %1$s</string>
     <string name="settings_made_by">Nilikha ni @realcgcristi</string>
-    <string name="settings_privacy">Ginagamit ng FenoX ang network para sa malayuang imbakan, mga update, pag-download ng mga wika para sa OCR at Better Lyrics kung io-on mo ito. Walang analytics.</string>
+    <string name="settings_privacy">Ginagamit ng FenoX ang network para sa malayuang imbakan, mga update, pag-download ng mga modelo para sa OCR at pag-transcribe ng pagsasalita at Better Lyrics kung io-on mo ito. Walang analytics.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Hindi ma-play ang video na ito</string>
     <string name="player_brightness">Liwanag</string>

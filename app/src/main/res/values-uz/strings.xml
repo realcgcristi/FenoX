@@ -179,7 +179,7 @@
     <string name="settings_about">Haqida</string>
     <string name="settings_version">Versiya %1$s</string>
     <string name="settings_made_by">\@realcgcristi tomonidan yaratilgan</string>
-    <string name="settings_privacy">FenoX masofaviy xotiraga kirish, yangilanishlarni olish, matnni aniqlash tillarini yuklab olish va Better Lyrics xizmatini yoqsangiz, undan foydalanish uchun tarmoqqa ulanadi. Tahliliy ma’lumotlar yig‘ilmaydi.</string>
+    <string name="settings_privacy">FenoX masofaviy xotiraga kirish, yangilanishlarni olish, matnni aniqlash va nutqni matnga aylantirish modellarini yuklab olish va Better Lyrics xizmatini yoqsangiz, undan foydalanish uchun tarmoqqa ulanadi. Tahliliy ma’lumotlar yig‘ilmaydi.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Bu videoni o‘ynatib bo‘lmadi</string>
     <string name="player_brightness">Yorqinlik</string>

@@ -196,7 +196,7 @@
     <string name="settings_about">About</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Made by @realcgcristi</string>
-    <string name="settings_privacy">FenoX uses the network for remote storage, updates, OCR language downloads and optional Better Lyrics. No analytics.</string>
+    <string name="settings_privacy">FenoX uses the network for remote storage, updates, downloads of OCR and speech transcription models, and optional Better Lyrics. No analytics.</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">Video</string>

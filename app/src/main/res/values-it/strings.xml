@@ -184,7 +184,7 @@
     <string name="settings_about">Informazioni</string>
     <string name="settings_version">Versione %1$s</string>
     <string name="settings_made_by">Creata da @realcgcristi</string>
-    <string name="settings_privacy">FenoX usa la rete per l’archiviazione remota, gli aggiornamenti, il download delle lingue OCR e il servizio Better Lyrics, se abilitato. Non raccoglie dati di analisi.</string>
+    <string name="settings_privacy">FenoX usa la rete per l’archiviazione remota, gli aggiornamenti, il download dei modelli per l’OCR e la trascrizione del parlato e il servizio Better Lyrics, se abilitato. Non raccoglie dati di analisi.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Impossibile riprodurre questo video</string>
     <string name="player_brightness">Luminosità</string>

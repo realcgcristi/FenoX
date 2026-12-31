@@ -179,7 +179,7 @@
     <string name="settings_about">Om</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Udviklet af @realcgcristi</string>
-    <string name="settings_privacy">FenoX bruger netværket til fjernlager, opdateringer, download af sprogpakker til OCR og Better Lyrics, hvis du aktiverer tjenesten. Der indsamles ingen brugsstatistik.</string>
+    <string name="settings_privacy">FenoX bruger netværket til fjernlager, opdateringer, download af modeller til OCR og transskription af tale og Better Lyrics, hvis du aktiverer tjenesten. Der indsamles ingen brugsstatistik.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan ikke afspille denne video</string>
     <string name="player_brightness">Lysstyrke</string>

@@ -190,7 +190,7 @@
     <string name="settings_about">关于</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_made_by">作者 @realcgcristi</string>
-    <string name="settings_privacy">FenoX 在访问远程存储、获取更新、下载文字识别语言包以及使用你主动启用的 Better Lyrics 查找歌词时联网。无分析追踪。</string>
+    <string name="settings_privacy">FenoX 在访问远程存储、获取更新、下载文字识别和语音转写模型以及使用你主动启用的 Better Lyrics 查找歌词时联网。无分析追踪。</string>
 
     <!-- Built-in players -->
     <string name="player_video_title">视频</string>

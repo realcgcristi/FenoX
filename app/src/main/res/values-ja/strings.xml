@@ -172,7 +172,7 @@
     <string name="settings_about">アプリについて</string>
     <string name="settings_version">バージョン %1$s</string>
     <string name="settings_made_by">開発者: @realcgcristi</string>
-    <string name="settings_privacy">FenoX はリモートストレージへのアクセス、アップデート、テキスト認識用の言語パックのダウンロード、有効にした場合の Better Lyrics にネットワークを使用します。利用状況の分析は行いません。</string>
+    <string name="settings_privacy">FenoX はリモートストレージへのアクセス、アップデート、テキスト認識用および音声の文字起こし用モデルのダウンロード、有効にした場合の Better Lyrics にネットワークを使用します。利用状況の分析は行いません。</string>
     <string name="player_video_title">動画</string>
     <string name="player_video_error">この動画を再生できません</string>
     <string name="player_brightness">明るさ</string>

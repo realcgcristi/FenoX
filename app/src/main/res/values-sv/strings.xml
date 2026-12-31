@@ -179,7 +179,7 @@
     <string name="settings_about">Om</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_made_by">Skapad av @realcgcristi</string>
-    <string name="settings_privacy">FenoX använder nätverket för fjärrlagring, uppdateringar, hämtning av språk för textigenkänning och Better Lyrics om du aktiverar tjänsten. Ingen användningsstatistik samlas in.</string>
+    <string name="settings_privacy">FenoX använder nätverket för fjärrlagring, uppdateringar, hämtning av modeller för textigenkänning och transkribering av tal och Better Lyrics om du aktiverar tjänsten. Ingen användningsstatistik samlas in.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Det går inte att spela upp videon</string>
     <string name="player_brightness">Ljusstyrka</string>

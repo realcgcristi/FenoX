@@ -190,7 +190,7 @@
     <string name="settings_about">מידע על האפליקציה</string>
     <string name="settings_version">גרסה %1$s</string>
     <string name="settings_made_by">פיתוח: @realcgcristi</string>
-    <string name="settings_privacy">FenoX משתמשת ברשת לגישה לאחסון מרוחק, לעדכונים, להורדת שפות לזיהוי טקסט ולשירות Better Lyrics אם בחרת להפעיל אותו. לא נאספים נתוני שימוש.</string>
+    <string name="settings_privacy">FenoX משתמשת ברשת לגישה לאחסון מרוחק, לעדכונים, להורדת מודלים לזיהוי טקסט ולתמלול דיבור ולשירות Better Lyrics אם בחרת להפעיל אותו. לא נאספים נתוני שימוש.</string>
     <string name="player_video_title">סרטונים</string>
     <string name="player_video_error">לא ניתן להפעיל את הסרטון הזה</string>
     <string name="player_brightness">בהירות</string>

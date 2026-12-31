@@ -172,7 +172,7 @@
     <string name="settings_about">關於</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_made_by">開發者：@realcgcristi</string>
-    <string name="settings_privacy">FenoX 會在存取遠端儲存空間、取得更新、下載文字辨識語言套件，以及使用你啟用的 Better Lyrics 時連上網絡。不會收集使用情況分析資料。</string>
+    <string name="settings_privacy">FenoX 會在存取遠端儲存空間、取得更新、下載文字辨識及語音轉錄模型，以及使用你啟用的 Better Lyrics 時連上網絡。不會收集使用情況分析資料。</string>
     <string name="player_video_title">影片</string>
     <string name="player_video_error">無法播放這部影片</string>
     <string name="player_brightness">亮度</string>

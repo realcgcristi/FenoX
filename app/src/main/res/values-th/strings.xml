@@ -173,7 +173,7 @@
     <string name="settings_about">เกี่ยวกับ</string>
     <string name="settings_version">เวอร์ชัน %1$s</string>
     <string name="settings_made_by">สร้างโดย @realcgcristi</string>
-    <string name="settings_privacy">FenoX ใช้เครือข่ายเพื่อเข้าถึงพื้นที่เก็บข้อมูลระยะไกล รับการอัปเดต ดาวน์โหลดภาษาสำหรับการรู้จำข้อความ และใช้บริการ Better Lyrics หากคุณเปิดใช้บริการนี้ ไม่มีการเก็บข้อมูลเพื่อการวิเคราะห์</string>
+    <string name="settings_privacy">FenoX ใช้เครือข่ายเพื่อเข้าถึงพื้นที่เก็บข้อมูลระยะไกล รับการอัปเดต ดาวน์โหลดโมเดลสำหรับการรู้จำข้อความและการถอดเสียงพูดเป็นข้อความ และใช้บริการ Better Lyrics หากคุณเปิดใช้บริการนี้ ไม่มีการเก็บข้อมูลเพื่อการวิเคราะห์</string>
     <string name="player_video_title">วิดีโอ</string>
     <string name="player_video_error">เล่นวิดีโอนี้ไม่ได้</string>
     <string name="player_brightness">ความสว่าง</string>

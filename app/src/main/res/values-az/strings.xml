@@ -179,7 +179,7 @@
     <string name="settings_about">Haqqında</string>
     <string name="settings_version">Versiya %1$s</string>
     <string name="settings_made_by">\@realcgcristi tərəfindən yaradılmışdır</string>
-    <string name="settings_privacy">FenoX şəbəkədən uzaq yaddaş, yeniləmələr, OCR dil paketlərini endirmək və aktiv etsəniz, Better Lyrics xidməti üçün istifadə edir. İstifadə statistikası toplanmır.</string>
+    <string name="settings_privacy">FenoX şəbəkədən uzaq yaddaş, yeniləmələr, OCR və nitqi mətnə çevirmə modellərini endirmək və aktiv etsəniz, Better Lyrics xidməti üçün istifadə edir. İstifadə statistikası toplanmır.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Bu videonu oynatmaq olmur</string>
     <string name="player_brightness">Parlaqlıq</string>

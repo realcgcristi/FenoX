@@ -184,7 +184,7 @@
     <string name="settings_about">Quant a</string>
     <string name="settings_version">Versió %1$s</string>
     <string name="settings_made_by">Creat per @realcgcristi</string>
-    <string name="settings_privacy">FenoX utilitza la xarxa per accedir a l’emmagatzematge remot, actualitzar-se, baixar paquets d’idiomes per a l’OCR i utilitzar Better Lyrics si l’activeu. No recull dades d’ús.</string>
+    <string name="settings_privacy">FenoX utilitza la xarxa per accedir a l’emmagatzematge remot, actualitzar-se, baixar models d’OCR i de transcripció de veu i utilitzar Better Lyrics si l’activeu. No recull dades d’ús.</string>
     <string name="player_video_title">Vídeo</string>
     <string name="player_video_error">No es pot reproduir aquest vídeo</string>
     <string name="player_brightness">Brillantor</string>

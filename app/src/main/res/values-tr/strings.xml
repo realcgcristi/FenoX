@@ -178,7 +178,7 @@
     <string name="settings_about">Hakkında</string>
     <string name="settings_version">Sürüm %1$s</string>
     <string name="settings_made_by">Geliştiren: @realcgcristi</string>
-    <string name="settings_privacy">FenoX, uzak depolamaya erişmek, güncellemeleri almak, metin tanıma dillerini indirmek ve etkinleştirirseniz Better Lyrics hizmetini kullanmak için ağa bağlanır. Kullanım istatistikleri toplanmaz.</string>
+    <string name="settings_privacy">FenoX, uzak depolamaya erişmek, güncellemeleri almak, metin tanıma ve konuşmayı metne dönüştürme modellerini indirmek ve etkinleştirirseniz Better Lyrics hizmetini kullanmak için ağa bağlanır. Kullanım istatistikleri toplanmaz.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Bu video oynatılamıyor</string>
     <string name="player_brightness">Parlaklık</string>

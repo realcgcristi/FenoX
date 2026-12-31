@@ -179,7 +179,7 @@
     <string name="settings_about">Σχετικά με την εφαρμογή</string>
     <string name="settings_version">Έκδοση %1$s</string>
     <string name="settings_made_by">Δημιουργός: @realcgcristi</string>
-    <string name="settings_privacy">Το FenoX χρησιμοποιεί το δίκτυο για απομακρυσμένη αποθήκευση, ενημερώσεις, λήψη πακέτων γλωσσών για OCR και την υπηρεσία Better Lyrics, αν την ενεργοποιήσετε. Δεν συλλέγει στατιστικά χρήσης.</string>
+    <string name="settings_privacy">Το FenoX χρησιμοποιεί το δίκτυο για απομακρυσμένη αποθήκευση, ενημερώσεις, λήψη μοντέλων για OCR και μεταγραφή ομιλίας και την υπηρεσία Better Lyrics, αν την ενεργοποιήσετε. Δεν συλλέγει στατιστικά χρήσης.</string>
     <string name="player_video_title">Βίντεο</string>
     <string name="player_video_error">Δεν είναι δυνατή η αναπαραγωγή αυτού του βίντεο</string>
     <string name="player_brightness">Φωτεινότητα</string>

@@ -179,7 +179,7 @@
     <string name="settings_about">ስለ</string>
     <string name="settings_version">ስሪት %1$s</string>
     <string name="settings_made_by">በ @realcgcristi የተፈጠረ</string>
-    <string name="settings_privacy">FenoX ለርቀት ማከማቻ፣ ለዝማኔዎች፣ የOCR ቋንቋዎችን ለማውረድ እና ካበሩት ለ Better Lyrics አገልግሎት ኔትወርኩን ይጠቀማል። የአጠቃቀም መረጃ አይሰበስብም።</string>
+    <string name="settings_privacy">FenoX ለርቀት ማከማቻ፣ ለዝማኔዎች፣ ለOCR እና ንግግርን ወደ ጽሑፍ ለመቀየር የሚያገለግሉ ሞዴሎችን ለማውረድ እና ካበሩት ለ Better Lyrics አገልግሎት ኔትወርኩን ይጠቀማል። የአጠቃቀም መረጃ አይሰበስብም።</string>
     <string name="player_video_title">ቪዲዮ</string>
     <string name="player_video_error">ይህን ቪዲዮ ማጫወት አልተቻለም</string>
     <string name="player_brightness">ብሩህነት</string>

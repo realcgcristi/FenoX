@@ -179,7 +179,7 @@
     <string name="settings_about">туралы</string>
     <string name="settings_version">%1$s-нұсқа</string>
     <string name="settings_made_by">\@realcgcristi жасаған</string>
-    <string name="settings_privacy">FenoX желіні қашықтан сақтау, жаңартулар, мәтінді тануға арналған тіл бумаларын жүктеп алу және өзіңіз қосқан жағдайда Better Lyrics қызметі үшін пайдаланады. Пайдалану статистикасы жиналмайды.</string>
+    <string name="settings_privacy">FenoX желіні қашықтан сақтау, жаңартулар, мәтінді тануға және сөзді мәтінге айналдыруға арналған модельдерді жүктеп алу және өзіңіз қосқан жағдайда Better Lyrics қызметі үшін пайдаланады. Пайдалану статистикасы жиналмайды.</string>
     <string name="player_video_title">Бейне</string>
     <string name="player_video_error">Бұл бейнені ойнату мүмкін емес</string>
     <string name="player_brightness">Жарықтық</string>

@@ -178,7 +178,7 @@
     <string name="settings_about">Honi buruz</string>
     <string name="settings_version">%1$s bertsioa</string>
     <string name="settings_made_by">Egilea: @realcgcristi</string>
-    <string name="settings_privacy">FenoX aplikazioak sarea erabiltzen du urruneko biltegira sartzeko, eguneratzeko, OCRrako hizkuntza-paketeak deskargatzeko eta Better Lyrics zerbitzua erabiltzeko, aktibatzen baduzu. Ez du erabilera-daturik biltzen.</string>
+    <string name="settings_privacy">FenoX aplikazioak sarea erabiltzen du urruneko biltegira sartzeko, eguneratzeko, OCRrako eta hizketa transkribatzeko ereduak deskargatzeko eta Better Lyrics zerbitzua erabiltzeko, aktibatzen baduzu. Ez du erabilera-daturik biltzen.</string>
     <string name="player_video_title">Bideoa</string>
     <string name="player_video_error">Ezin da bideo hau erreproduzitu</string>
     <string name="player_brightness">Distira</string>

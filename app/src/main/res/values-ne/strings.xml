@@ -179,7 +179,7 @@
     <string name="settings_about">बारे</string>
     <string name="settings_version">संस्करण %1$s</string>
     <string name="settings_made_by">\@realcgcristi द्वारा सिर्जना गरिएको</string>
-    <string name="settings_privacy">FenoX ले रिमोट भण्डारण, अपडेटहरू, पाठ पहिचानका लागि भाषा प्याक डाउनलोड गर्न र तपाईंले सक्रिय गर्नुभएको छ भने Better Lyrics सेवाका लागि नेटवर्क प्रयोग गर्छ। प्रयोगसम्बन्धी तथ्याङ्क सङ्कलन गरिँदैन।</string>
+    <string name="settings_privacy">FenoX ले रिमोट भण्डारण, अपडेटहरू, पाठ पहिचान गर्न र बोलीलाई पाठमा बदल्न चाहिने मोडेलहरू डाउनलोड गर्न र तपाईंले सक्रिय गर्नुभएको छ भने Better Lyrics सेवाका लागि नेटवर्क प्रयोग गर्छ। प्रयोगसम्बन्धी तथ्याङ्क सङ्कलन गरिँदैन।</string>
     <string name="player_video_title">भिडियो</string>
     <string name="player_video_error">यो भिडियो प्ले गर्न सकिँदैन</string>
     <string name="player_brightness">चमक</string>

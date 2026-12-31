@@ -179,7 +179,7 @@
     <string name="settings_about">Meer oor</string>
     <string name="settings_version">Weergawe %1$s</string>
     <string name="settings_made_by">Geskep deur @realcgcristi</string>
-    <string name="settings_privacy">FenoX gebruik die netwerk vir afgeleë berging, opdaterings, die aflaai van OCR-taalpakkette en Better Lyrics as jy dit aktiveer. Geen gebruiksdata word ingesamel nie.</string>
+    <string name="settings_privacy">FenoX gebruik die netwerk vir afgeleë berging, opdaterings, die aflaai van modelle vir OCR en spraaktranskripsie en Better Lyrics as jy dit aktiveer. Geen gebruiksdata word ingesamel nie.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Kan nie hierdie video speel nie</string>
     <string name="player_brightness">Helderheid</string>

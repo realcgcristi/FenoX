@@ -179,7 +179,7 @@
     <string name="settings_about">గురించి</string>
     <string name="settings_version">వెర్షన్ %1$s</string>
     <string name="settings_made_by">\@realcgcristi ద్వారా సృష్టించబడింది</string>
-    <string name="settings_privacy">రిమోట్ నిల్వను యాక్సెస్ చేయడానికి, నవీకరణలు పొందడానికి, టెక్స్ట్ గుర్తింపు భాషలను డౌన్‌లోడ్ చేయడానికి, మీరు Better Lyrics సేవను ఆన్ చేస్తే దాన్ని ఉపయోగించడానికి FenoX నెట్‌వర్క్‌ను ఉపయోగిస్తుంది. విశ్లేషణ కోసం డేటాను సేకరించదు.</string>
+    <string name="settings_privacy">రిమోట్ నిల్వను యాక్సెస్ చేయడానికి, నవీకరణలు పొందడానికి, టెక్స్ట్‌ను గుర్తించడానికి, మాటలను టెక్స్ట్‌గా మార్చడానికి అవసరమైన మోడల్‌లను డౌన్‌లోడ్ చేయడానికి, మీరు Better Lyrics సేవను ఆన్ చేస్తే దాన్ని ఉపయోగించడానికి FenoX నెట్‌వర్క్‌ను ఉపయోగిస్తుంది. విశ్లేషణ కోసం డేటాను సేకరించదు.</string>
     <string name="player_video_title">వీడియో</string>
     <string name="player_video_error">ఈ వీడియోను ప్లే చేయడం సాధ్యపడదు</string>
     <string name="player_brightness">ప్రకాశం</string>

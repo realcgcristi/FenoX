@@ -179,7 +179,7 @@
     <string name="settings_about">વિશે</string>
     <string name="settings_version">સંસ્કરણ %1$s</string>
     <string name="settings_made_by">\@realcgcristi દ્વારા બનાવેલ છે</string>
-    <string name="settings_privacy">FenoX રિમોટ સ્ટોરેજ, અપડેટ, OCR માટે ભાષા પૅક ડાઉનલોડ કરવા અને તમે ચાલુ કરો તો Better Lyrics સેવા માટે નેટવર્કનો ઉપયોગ કરે છે. વપરાશના આંકડા એકત્રિત કરવામાં આવતા નથી.</string>
+    <string name="settings_privacy">FenoX રિમોટ સ્ટોરેજ, અપડેટ, OCR અને વાણીને લખાણમાં ફેરવવા માટેનાં મૉડલ ડાઉનલોડ કરવા અને તમે ચાલુ કરો તો Better Lyrics સેવા માટે નેટવર્કનો ઉપયોગ કરે છે. વપરાશના આંકડા એકત્રિત કરવામાં આવતા નથી.</string>
     <string name="player_video_title">વીડિયો</string>
     <string name="player_video_error">આ વીડિયો ચલાવી શકાતો નથી</string>
     <string name="player_brightness">તેજ</string>

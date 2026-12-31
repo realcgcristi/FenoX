@@ -179,7 +179,7 @@
     <string name="settings_about">Um forritið</string>
     <string name="settings_version">Útgáfa %1$s</string>
     <string name="settings_made_by">Höfundur: @realcgcristi</string>
-    <string name="settings_privacy">FenoX notar netið fyrir fjarlæga geymslu, uppfærslur, niðurhal tungumálapakka fyrir textagreiningu og Better Lyrics ef þú virkjar þjónustuna. Engum notkunargögnum er safnað.</string>
+    <string name="settings_privacy">FenoX notar netið fyrir fjarlæga geymslu, uppfærslur, niðurhal líkana fyrir textagreiningu og umritun tals og Better Lyrics ef þú virkjar þjónustuna. Engum notkunargögnum er safnað.</string>
     <string name="player_video_title">Myndskeið</string>
     <string name="player_video_error">Ekki er hægt að spila þetta myndskeið</string>
     <string name="player_brightness">Birta</string>

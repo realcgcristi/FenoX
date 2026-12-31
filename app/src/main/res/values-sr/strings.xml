@@ -184,7 +184,7 @@
     <string name="settings_about">О апликацији</string>
     <string name="settings_version">Верзија %1$s</string>
     <string name="settings_made_by">Аутор: @realcgcristi</string>
-    <string name="settings_privacy">FenoX користи мрежу за приступ удаљеном складишту, ажурирања, преузимање језика за препознавање текста и услугу Better Lyrics ако је укључите. Не прикупља аналитичке податке.</string>
+    <string name="settings_privacy">FenoX користи мрежу за приступ удаљеном складишту, ажурирања, преузимање модела за препознавање текста и претварање говора у текст и услугу Better Lyrics ако је укључите. Не прикупља аналитичке податке.</string>
     <string name="player_video_title">Видео-снимак</string>
     <string name="player_video_error">Није могуће пустити овај видео-снимак</string>
     <string name="player_brightness">Осветљеност</string>

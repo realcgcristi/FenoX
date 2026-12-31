@@ -173,7 +173,7 @@
     <string name="settings_about">Giới thiệu</string>
     <string name="settings_version">Phiên bản %1$s</string>
     <string name="settings_made_by">Tạo bởi @realcgcristi</string>
-    <string name="settings_privacy">FenoX sử dụng mạng để truy cập bộ nhớ từ xa, nhận bản cập nhật, tải ngôn ngữ nhận dạng văn bản và sử dụng Better Lyrics nếu bạn bật dịch vụ này. Không thu thập dữ liệu phân tích.</string>
+    <string name="settings_privacy">FenoX sử dụng mạng để truy cập bộ nhớ từ xa, nhận bản cập nhật, tải mô hình nhận dạng văn bản và chuyển lời nói thành văn bản và sử dụng Better Lyrics nếu bạn bật dịch vụ này. Không thu thập dữ liệu phân tích.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Không phát được video này</string>
     <string name="player_brightness">Độ sáng</string>

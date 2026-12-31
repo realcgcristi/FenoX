@@ -191,7 +191,7 @@
     <string name="settings_about">Apie programą</string>
     <string name="settings_version">Versija: %1$s</string>
     <string name="settings_made_by">Sukūrė @realcgcristi</string>
-    <string name="settings_privacy">„FenoX“ naudoja tinklą nuotolinei saugyklai pasiekti, naujinimams, teksto atpažinimo kalbų paketams atsisiųsti ir paslaugai „Better Lyrics“, jei ją įjungiate. Naudojimo statistika nerenkama.</string>
+    <string name="settings_privacy">„FenoX“ naudoja tinklą nuotolinei saugyklai pasiekti, naujinimams, teksto atpažinimo ir kalbos transkribavimo modeliams atsisiųsti ir paslaugai „Better Lyrics“, jei ją įjungiate. Naudojimo statistika nerenkama.</string>
     <string name="player_video_title">Vaizdo įrašas</string>
     <string name="player_video_error">Nepavyko paleisti šio vaizdo įrašo</string>
     <string name="player_brightness">Ryškumas</string>

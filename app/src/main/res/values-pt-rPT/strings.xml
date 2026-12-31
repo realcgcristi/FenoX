@@ -65,7 +65,7 @@
     <string name="settings_languages_and_input">Idiomas e introdução de texto</string>
     <string name="settings_language_note">A aplicação usa o idioma do dispositivo, salvo se escolher outro aqui. Selecione «Predefinição do sistema» para o repor.</string>
     <string name="language_system">Predefinição do sistema</string>
-    <string name="settings_privacy">O FenoX utiliza a rede para aceder ao armazenamento remoto, receber atualizações, transferir idiomas de OCR e usar o Better Lyrics se o ativar. Sem análise de utilização.</string>
+    <string name="settings_privacy">O FenoX utiliza a rede para aceder ao armazenamento remoto, receber atualizações, transferir modelos de OCR e de transcrição de voz e usar o Better Lyrics se o ativar. Sem análise de utilização.</string>
     <string name="player_now_playing">Em reprodução</string>
     <string name="player_next">Seguinte</string>
     <string name="player_rotate">Rodar ecrã</string>

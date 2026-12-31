@@ -190,7 +190,7 @@
     <string name="settings_about">O aplikaci</string>
     <string name="settings_version">Verze %1$s</string>
     <string name="settings_made_by">Vytvořil @realcgcristi</string>
-    <string name="settings_privacy">FenoX používá síť pro přístup ke vzdálenému úložišti, aktualizace, stahování jazykových balíčků pro OCR a službu Better Lyrics, pokud ji zapnete. Neshromažďuje analytické údaje.</string>
+    <string name="settings_privacy">FenoX používá síť pro přístup ke vzdálenému úložišti, aktualizace, stahování modelů pro OCR a přepis řeči a službu Better Lyrics, pokud ji zapnete. Neshromažďuje analytické údaje.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Toto video nelze přehrát</string>
     <string name="player_brightness">Jas</string>

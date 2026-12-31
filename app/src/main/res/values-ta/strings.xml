@@ -179,7 +179,7 @@
     <string name="settings_about">பற்றி</string>
     <string name="settings_version">பதிப்பு %1$s</string>
     <string name="settings_made_by">\@realcgcristi ஆல் உருவாக்கப்பட்டது</string>
-    <string name="settings_privacy">தொலைநிலை சேமிப்பகத்தை அணுகவும், புதுப்பிப்புகளைப் பெறவும், உரையை அடையாளம் காணும் மொழிகளைப் பதிவிறக்கவும், நீங்கள் Better Lyrics சேவையை இயக்கினால் அதைப் பயன்படுத்தவும் FenoX நெட்வொர்க்கைப் பயன்படுத்துகிறது. பகுப்பாய்வுத் தரவு சேகரிக்கப்படாது.</string>
+    <string name="settings_privacy">தொலைநிலை சேமிப்பகத்தை அணுகவும், புதுப்பிப்புகளைப் பெறவும், உரையை அடையாளம் காணவும் பேச்சை உரையாக்கவும் தேவையான மாடல்களைப் பதிவிறக்கவும், நீங்கள் Better Lyrics சேவையை இயக்கினால் அதைப் பயன்படுத்தவும் FenoX நெட்வொர்க்கைப் பயன்படுத்துகிறது. பகுப்பாய்வுத் தரவு சேகரிக்கப்படாது.</string>
     <string name="player_video_title">வீடியோ</string>
     <string name="player_video_error">இந்த வீடியோவை இயக்க முடியாது</string>
     <string name="player_brightness">பிரகாசம்</string>

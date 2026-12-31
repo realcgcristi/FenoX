@@ -178,7 +178,7 @@
     <string name="settings_about">Sobre a aplicación</string>
     <string name="settings_version">Versión %1$s</string>
     <string name="settings_made_by">Creado por @realcgcristi</string>
-    <string name="settings_privacy">FenoX usa a rede para acceder ao almacenamento remoto, actualizarse, descargar paquetes de idiomas para OCR e usar Better Lyrics se o activa. Non recolle datos de uso.</string>
+    <string name="settings_privacy">FenoX usa a rede para acceder ao almacenamento remoto, actualizarse, descargar modelos de OCR e transcrición de voz e usar Better Lyrics se o activa. Non recolle datos de uso.</string>
     <string name="player_video_title">Vídeo</string>
     <string name="player_video_error">Non se pode reproducir este vídeo</string>
     <string name="player_brightness">Brillo</string>

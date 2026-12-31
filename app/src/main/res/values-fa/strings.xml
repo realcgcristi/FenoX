@@ -179,7 +179,7 @@
     <string name="settings_about">درباره</string>
     <string name="settings_version">نسخه %1$s</string>
     <string name="settings_made_by">ایجاد شده توسط @realcgcristi</string>
-    <string name="settings_privacy">FenoX برای ذخیره‌سازی از راه دور، به‌روزرسانی‌ها و بارگیری بسته‌های زبان تشخیص متن (OCR) از شبکه استفاده می‌کند. اگر Better Lyrics را فعال کنید، این سرویس هم از شبکه استفاده می‌کند. آمار استفاده جمع‌آوری نمی‌شود.</string>
+    <string name="settings_privacy">FenoX برای ذخیره‌سازی از راه دور، به‌روزرسانی‌ها و بارگیری مدل‌های تشخیص متن (OCR) و تبدیل گفتار به نوشتار از شبکه استفاده می‌کند. اگر Better Lyrics را فعال کنید، این سرویس هم از شبکه استفاده می‌کند. آمار استفاده جمع‌آوری نمی‌شود.</string>
     <string name="player_video_title">ویدیو</string>
     <string name="player_video_error">نمی توان این ویدیو را پخش کرد</string>
     <string name="player_brightness">روشنایی</string>

@@ -179,7 +179,7 @@
     <string name="settings_about">Tietoja</string>
     <string name="settings_version">Versio %1$s</string>
     <string name="settings_made_by">Tekijä: @realcgcristi</string>
-    <string name="settings_privacy">FenoX käyttää verkkoa etätallennukseen, päivityksiin, OCR-kielipakettien lataamiseen ja Better Lyrics -palveluun, jos otat sen käyttöön. Käyttötietoja ei kerätä.</string>
+    <string name="settings_privacy">FenoX käyttää verkkoa etätallennukseen, päivityksiin, tekstintunnistus- ja litterointimallien lataamiseen ja Better Lyrics -palveluun, jos otat sen käyttöön. Käyttötietoja ei kerätä.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Tätä videota ei voi toistaa</string>
     <string name="player_brightness">Kirkkaus</string>

@@ -179,7 +179,7 @@
     <string name="settings_about">ගැන</string>
     <string name="settings_version">%1$s අනුවාදය</string>
     <string name="settings_made_by">\@realcgcristi විසින් නිර්මාණය කරන ලදී</string>
-    <string name="settings_privacy">FenoX දුරස්ථ ගබඩාවට පිවිසීමට, යාවත්කාලීන ලබා ගැනීමට, පෙළ හඳුනාගැනීමේ භාෂා බාගැනීමට සහ ඔබ Better Lyrics සබල කළහොත් එම සේවාව භාවිත කිරීමට ජාලය භාවිත කරයි. විශ්ලේෂණ දත්ත රැස් නොකරයි.</string>
+    <string name="settings_privacy">FenoX දුරස්ථ ගබඩාවට පිවිසීමට, යාවත්කාලීන ලබා ගැනීමට, පෙළ හඳුනාගැනීමට සහ කථනය පෙළට හැරවීමට අවශ්‍ය මාදිලි බාගැනීමට සහ ඔබ Better Lyrics සබල කළහොත් එම සේවාව භාවිත කිරීමට ජාලය භාවිත කරයි. විශ්ලේෂණ දත්ත රැස් නොකරයි.</string>
     <string name="player_video_title">වීඩියෝව</string>
     <string name="player_video_error">මෙම වීඩියෝව වාදනය කළ නොහැක</string>
     <string name="player_brightness">දීප්තිය</string>

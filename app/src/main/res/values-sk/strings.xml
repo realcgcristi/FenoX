@@ -191,7 +191,7 @@
     <string name="settings_about">O aplikácii</string>
     <string name="settings_version">Verzia %1$s</string>
     <string name="settings_made_by">Autor: @realcgcristi</string>
-    <string name="settings_privacy">FenoX používa sieť na prístup k vzdialenému úložisku, aktualizácie, sťahovanie jazykov na rozpoznávanie textu a službu Better Lyrics, ak ju zapnete. Nezhromažďuje analytické údaje.</string>
+    <string name="settings_privacy">FenoX používa sieť na prístup k vzdialenému úložisku, aktualizácie, sťahovanie modelov na rozpoznávanie textu a prepis reči a službu Better Lyrics, ak ju zapnete. Nezhromažďuje analytické údaje.</string>
     <string name="player_video_title">Video</string>
     <string name="player_video_error">Toto video sa nedá prehrať</string>
     <string name="player_brightness">Jas</string>

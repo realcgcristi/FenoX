@@ -179,7 +179,7 @@
     <string name="settings_about">Névjegy</string>
     <string name="settings_version">Verzió: %1$s</string>
     <string name="settings_made_by">Készítette: @realcgcristi</string>
-    <string name="settings_privacy">A FenoX a távoli tárhely eléréséhez, a frissítésekhez, az OCR-nyelvi csomagok letöltéséhez és a Better Lyrics szolgáltatáshoz használja a hálózatot, ha azt bekapcsolja. Nem gyűjt használati statisztikákat.</string>
+    <string name="settings_privacy">A FenoX a távoli tárhely eléréséhez, a frissítésekhez, az OCR- és beszédátíró modellek letöltéséhez és a Better Lyrics szolgáltatáshoz használja a hálózatot, ha azt bekapcsolja. Nem gyűjt használati statisztikákat.</string>
     <string name="player_video_title">Videó</string>
     <string name="player_video_error">Ezt a videót nem lehet lejátszani</string>
     <string name="player_brightness">Fényerő</string>

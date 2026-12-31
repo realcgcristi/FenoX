@@ -178,7 +178,7 @@
     <string name="settings_about">ऐप के बारे में</string>
     <string name="settings_version">वर्शन %1$s</string>
     <string name="settings_made_by">डेवलपर: @realcgcristi</string>
-    <string name="settings_privacy">FenoX, रिमोट स्टोरेज, अपडेट, OCR के भाषा पैक डाउनलोड करने और Better Lyrics के लिए नेटवर्क का इस्तेमाल करता है। Better Lyrics के लिए नेटवर्क का इस्तेमाल आपके इसे चालू करने पर ही होता है। इस्तेमाल के आँकड़े इकट्ठा नहीं किए जाते।</string>
+    <string name="settings_privacy">FenoX, रिमोट स्टोरेज, अपडेट, OCR और आवाज़ को टेक्स्ट में बदलने वाले मॉडल डाउनलोड करने और Better Lyrics के लिए नेटवर्क का इस्तेमाल करता है। Better Lyrics के लिए नेटवर्क का इस्तेमाल आपके इसे चालू करने पर ही होता है। इस्तेमाल के आँकड़े इकट्ठा नहीं किए जाते।</string>
     <string name="player_video_title">वीडियो</string>
     <string name="player_video_error">यह वीडियो नहीं चलाया जा सकता</string>
     <string name="player_brightness">चमक</string>

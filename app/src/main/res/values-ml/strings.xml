@@ -179,7 +179,7 @@
     <string name="settings_about">കുറിച്ച്</string>
     <string name="settings_version">പതിപ്പ് %1$s</string>
     <string name="settings_made_by">\@realcgcristi സൃഷ്ടിച്ചത്</string>
-    <string name="settings_privacy">റിമോട്ട് സ്റ്റോറേജ്, അപ്‌ഡേറ്റുകൾ, ടെക്‌സ്‌റ്റ് തിരിച്ചറിയാനുള്ള ഭാഷാ പാക്കുകളുടെ ഡൗൺലോഡ്, നിങ്ങൾ പ്രവർത്തനക്ഷമമാക്കിയിട്ടുണ്ടെങ്കിൽ Better Lyrics സേവനം എന്നിവയ്‌ക്കായി FenoX നെറ്റ്‌വർക്ക് ഉപയോഗിക്കുന്നു. ഉപയോഗ സ്ഥിതിവിവരക്കണക്കുകൾ ശേഖരിക്കില്ല.</string>
+    <string name="settings_privacy">റിമോട്ട് സ്റ്റോറേജ്, അപ്‌ഡേറ്റുകൾ, ടെക്‌സ്‌റ്റ് തിരിച്ചറിയാനും സംസാരം ടെക്‌സ്റ്റാക്കാനുമുള്ള മോഡലുകളുടെ ഡൗൺലോഡ്, നിങ്ങൾ പ്രവർത്തനക്ഷമമാക്കിയിട്ടുണ്ടെങ്കിൽ Better Lyrics സേവനം എന്നിവയ്‌ക്കായി FenoX നെറ്റ്‌വർക്ക് ഉപയോഗിക്കുന്നു. ഉപയോഗ സ്ഥിതിവിവരക്കണക്കുകൾ ശേഖരിക്കില്ല.</string>
     <string name="player_video_title">വീഡിയോ</string>
     <string name="player_video_error">ഈ വീഡിയോ പ്ലേ ചെയ്യാനാകില്ല</string>
     <string name="player_brightness">തെളിച്ചം</string>
