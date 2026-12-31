@@ -71,6 +71,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
@@ -411,10 +413,10 @@ private fun Files(index: Int, count: Int, modifier: Modifier, select: (Int) -> U
     IconButton(enabled = index > 0, onClick = { select(index - 1) }) {
       Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.quick_previous))
     }
+    val label = stringResource(R.string.quick_position, index + 1, count)
     Text(
-      stringResource(R.string.quick_position, index + 1, count),
-      Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelLarge,
-      maxLines = 1, overflow = TextOverflow.Ellipsis,
+      "${index + 1} / $count", Modifier.weight(1f, fill = false).clearAndSetSemantics { contentDescription = label },
+      style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
     )
     IconButton(enabled = index < count - 1, onClick = { select(index + 1) }) {
       Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.quick_next))
