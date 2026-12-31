@@ -30,6 +30,8 @@
     <string name="file_drop">Solte para copiar en %1$s</string>
     <string name="file_drag">Manteña premido o número de elementos seleccionados e arrástreo a outra aplicación ou escolla Compartir.</string>
     <string name="keyboard_extend">Ampliar a selección</string>
+    <string name="new_music">activa ou desactiva por separado a música e os sons do menú</string>
+    <string name="new_previews">mira os 10 estilos antes de escoller</string>
     <string name="new_consoles">livearea, 3ds home e wii menu están no estilo da interface. si, fixemos os tres lol</string>
     <string name="new_commands">manteña premido un ficheiro e probe as accións rápidas. no teclado, prema ctrl+k</string>
     <string name="new_progress">retome as lapelas, os borradores e a reprodución onde os deixou</string>

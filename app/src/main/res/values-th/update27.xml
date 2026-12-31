@@ -29,6 +29,8 @@
     <string name="file_drop">วางเพื่อคัดลอกไปยัง %1$s</string>
     <string name="file_drag">แตะจำนวนรายการที่เลือกค้างไว้แล้วลากไปยังแอปอื่น หรือเลือกแชร์</string>
     <string name="keyboard_extend">ขยายช่วงที่เลือก</string>
+    <string name="new_music">เปิดหรือปิดเพลงและเสียงเมนูแยกกันได้</string>
+    <string name="new_previews">ดูตัวอย่างทั้ง 10 รูปแบบก่อนเลือก</string>
     <string name="new_consoles">เพิ่ม livearea, 3ds home และเมนู wii ไว้ในรูปแบบอินเทอร์เฟซแล้ว ใช่ ทำครบทั้งสามแบบเลย 555</string>
     <string name="new_commands">ลองแตะไฟล์ค้างไว้เพื่อใช้คำสั่งด่วน ถ้าใช้แป้นพิมพ์ก็กด ctrl+k</string>
     <string name="new_progress">กลับไปใช้แท็บ แก้ไขฉบับร่าง และเล่นสื่อต่อจากจุดเดิม</string>

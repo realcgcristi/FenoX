@@ -29,6 +29,8 @@
     <string name="file_drop">%1$s məkanına kopyalamaq üçün buraxın</string>
     <string name="file_drag">Seçilənlərin sayını basıb saxlayaraq başqa tətbiqə sürüşdürün və ya Paylaş seçin.</string>
     <string name="keyboard_extend">Seçimi genişləndir</string>
+    <string name="new_music">Menyu musiqisini və səsləri ayrı-ayrılıqda aktiv edin və ya söndürün</string>
+    <string name="new_previews">Seçməzdən əvvəl 10 üslubun hamısına baxın</string>
     <string name="new_consoles">livearea, 3ds home və wii menu interfeys üslubundadır. hə, üçünü də etdik haha</string>
     <string name="new_commands">faylı basıb saxla və sürətli əməliyyatları sına. klaviaturada ctrl+k bas</string>
     <string name="new_progress">vərəqlərə, qaralamalara və oxutmaya qaldığın yerdən davam et</string>

@@ -30,6 +30,8 @@
     <string name="file_drop">Atlaidiet, lai kopētu uz %1$s</string>
     <string name="file_drag">Pieskarieties atlasīto vienumu skaitam, turiet un velciet to uz citu lietotni vai izvēlieties Kopīgot.</string>
     <string name="keyboard_extend">Paplašināt atlasi</string>
+    <string name="new_music">izvēlnes mūziku un skaņas var ieslēgt atsevišķi</string>
+    <string name="new_previews">pirms izvēles apskati visus 10 stilus</string>
     <string name="new_consoles">saskarnes stilos atradīsiet livearea, 3ds home un wii menu. jā, izveidojām visus trīs lol</string>
     <string name="new_commands">pieskarieties failam un turiet, lai izmēģinātu ātrās darbības. tastatūrā nospiediet ctrl+k</string>
     <string name="new_progress">turpiniet darbu ar cilnēm, melnrakstiem un atskaņošanu no vietas, kur apstājāties</string>

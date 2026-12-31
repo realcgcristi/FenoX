@@ -29,6 +29,8 @@
     <string name="file_drop">%1$s ਵਿੱਚ ਕਾਪੀ ਕਰਨ ਲਈ ਛੱਡੋ</string>
     <string name="file_drag">ਚੁਣੀਆਂ ਆਈਟਮਾਂ ਦੀ ਗਿਣਤੀ ਦਬਾਈ ਰੱਖ ਕੇ ਕਿਸੇ ਹੋਰ ਐਪ ਵਿੱਚ ਖਿੱਚੋ ਜਾਂ ਸਾਂਝਾ ਕਰੋ ਚੁਣੋ।</string>
     <string name="keyboard_extend">ਚੋਣ ਵਧਾਓ</string>
+    <string name="new_music">ਮੀਨੂ ਸੰਗੀਤ ਅਤੇ ਆਵਾਜ਼ਾਂ ਨੂੰ ਵੱਖ-ਵੱਖ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</string>
+    <string name="new_previews">ਚੁਣਨ ਤੋਂ ਪਹਿਲਾਂ ਸਾਰੇ 10 ਸਟਾਈਲ ਵੇਖੋ</string>
     <string name="new_consoles">ਇੰਟਰਫੇਸ ਸ਼ੈਲੀ ਵਿੱਚ ਹੁਣ livearea, 3ds home ਤੇ wii ਮੀਨੂ ਹਨ। ਹਾਂ ਜੀ, ਤਿੰਨੋਂ ਬਣਾ ਦਿੱਤੇ ਹਾਹਾ</string>
     <string name="new_commands">ਫ਼ਾਈਲ ਦਬਾਈ ਰੱਖ ਕੇ ਝਟਪਟ ਕਾਰਵਾਈਆਂ ਅਜ਼ਮਾਓ। ਕੀਬੋਰਡ ’ਤੇ ctrl+k ਦਬਾਓ</string>
     <string name="new_progress">ਟੈਬਾਂ, ਖਰੜੇ ਤੇ ਪਲੇਬੈਕ ਉੱਥੋਂ ਹੀ ਜਾਰੀ ਰੱਖੋ ਜਿੱਥੇ ਛੱਡੇ ਸਨ</string>

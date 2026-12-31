@@ -29,6 +29,8 @@
     <string name="file_drop">%1$s-লৈ কপি কৰিবলৈ এৰি দিয়ক</string>
     <string name="file_drag">বাছনি কৰা বস্তুৰ সংখ্যা হেঁচি ধৰি আন এপলৈ টানি নিয়ক অথবা শ্বেয়াৰ বাছক।</string>
     <string name="keyboard_extend">বাছনিৰ পৰিসৰ বঢ়াওক</string>
+    <string name="new_music">মেনুৰ সংগীত আৰু শব্দ পৃথকে অন বা অফ কৰক</string>
+    <string name="new_previews">বাছনি কৰাৰ আগতে ১০টা শৈলীৰ আটাইকেইটা চাওক</string>
     <string name="new_consoles">ইণ্টাৰফেচৰ শৈলীত এতিয়া livearea, 3ds home আৰু wii মেনু। হয়, তিনিওটাই বনালোঁ হাহা</string>
     <string name="new_commands">ফাইল হেঁচি ধৰি দ্ৰুত কাৰ্যবোৰ ব্যৱহাৰ কৰি চাওক। কীব’ৰ্ডত ctrl+k টিপক</string>
     <string name="new_progress">টেব, খচৰা আৰু প্লেবেক য’ত এৰিছিল তাতেই আকৌ আৰম্ভ কৰক</string>

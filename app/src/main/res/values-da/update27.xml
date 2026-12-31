@@ -29,6 +29,8 @@
     <string name="file_drop">Slip for at kopiere til %1$s</string>
     <string name="file_drag">Hold fingeren på antallet af markerede elementer, og træk det til en anden app, eller vælg Del.</string>
     <string name="keyboard_extend">Udvid markering</string>
+    <string name="new_music">slå menumusik og lyde til eller fra hver for sig</string>
+    <string name="new_previews">se alle 10 stilarter, før du vælger</string>
     <string name="new_consoles">livearea, 3ds home og wii menu findes under grænsefladestil. ja, vi lavede alle tre haha</string>
     <string name="new_commands">hold fingeren på en fil, og prøv de hurtige handlinger. tryk på ctrl+k med et tastatur</string>
     <string name="new_progress">fortsæt med faner, kladder og afspilning, hvor du slap</string>

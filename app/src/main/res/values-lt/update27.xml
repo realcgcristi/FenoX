@@ -30,6 +30,8 @@
     <string name="file_drop">Paleiskite, kad nukopijuotumėte į %1$s</string>
     <string name="file_drag">Palieskite ir palaikykite pasirinktų elementų skaičių, tada nuvilkite jį į kitą programą arba pasirinkite „Bendrinti“.</string>
     <string name="keyboard_extend">Išplėsti pasirinkimą</string>
+    <string name="new_music">meniu muziką ir garsus galima įjungti atskirai</string>
+    <string name="new_previews">prieš rinkdamiesi peržiūrėkite visus 10 stilių</string>
     <string name="new_consoles">tarp sąsajos stilių rasite livearea, 3ds home ir wii menu. taip, sukūrėme visus tris lol</string>
     <string name="new_commands">palieskite ir palaikykite failą, išbandykite sparčiuosius veiksmus. klaviatūroje paspauskite ctrl+k</string>
     <string name="new_progress">tęskite darbą su skirtukais, juodraščiais ir atkūrimu ten, kur baigėte</string>

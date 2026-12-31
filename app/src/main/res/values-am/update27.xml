@@ -29,6 +29,8 @@
     <string name="file_drop">ወደ %1$s ለመቅዳት ይልቀቁ</string>
     <string name="file_drag">የተመረጡትን ብዛት ተጭነው ወደ ሌላ መተግበሪያ ይጎትቱ ወይም አጋራን ይምረጡ።</string>
     <string name="keyboard_extend">ምርጫውን አስፋ</string>
+    <string name="new_music">የምናሌ ሙዚቃንና ድምፆችን ለየብቻ ያብሩ ወይም ያጥፉ</string>
+    <string name="new_previews">ከመምረጥዎ በፊት ሁሉንም 10 ቅጦች ይመልከቱ</string>
     <string name="new_consoles">livearea፣ 3ds home እና wii menu በበይነገጽ ዘይቤ ውስጥ አሉ። አዎ ሦስቱንም ሠርተናል ሃሃ</string>
     <string name="new_commands">ፋይል ተጭነው ይያዙና ፈጣን ተግባራትን ይሞክሩ። በቁልፍ ሰሌዳ ctrl+k ይጫኑ</string>
     <string name="new_progress">ትሮችን፣ ረቂቆችን እና መልሶ ማጫወትን ካቆሙበት ይቀጥሉ</string>

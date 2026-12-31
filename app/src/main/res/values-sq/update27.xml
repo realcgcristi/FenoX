@@ -30,6 +30,8 @@
     <string name="file_drop">Lëshoje për ta kopjuar te %1$s</string>
     <string name="file_drag">Mbaje shtypur numrin e elementeve të zgjedhura dhe tërhiqe te një aplikacion tjetër ose zgjidh Ndaj.</string>
     <string name="keyboard_extend">Zgjero përzgjedhjen</string>
+    <string name="new_music">aktivizo ose çaktivizo veçmas muzikën dhe tingujt e menysë</string>
+    <string name="new_previews">shiko të 10 stilet para se të zgjedhësh</string>
     <string name="new_consoles">livearea, 3ds home dhe wii menu i gjen te stili i ndërfaqes. po, i bëmë të tria lol</string>
     <string name="new_commands">mbaje shtypur një skedar dhe provo veprimet e shpejta. në tastierë shtyp ctrl+k</string>
     <string name="new_progress">vazhdo me skedat, draftet dhe luajtjen aty ku i le</string>

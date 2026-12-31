@@ -29,6 +29,8 @@
     <string name="file_drop">Lepaskan untuk menyalin ke %1$s</string>
     <string name="file_drag">Tekan lama jumlah item yang dipilih, lalu seret ke aplikasi lain atau pilih Bagikan.</string>
     <string name="keyboard_extend">Perluas pilihan</string>
+    <string name="new_music">aktifkan atau matikan musik dan suara menu secara terpisah</string>
+    <string name="new_previews">lihat semua 10 gaya sebelum memilih</string>
     <string name="new_consoles">livearea, 3ds home dan menu wii ada di gaya antarmuka. iya, ketiganya kami bikin wkwk</string>
     <string name="new_commands">tekan lama file dan coba tindakan cepat. kalau pakai keyboard, tekan ctrl+k</string>
     <string name="new_progress">lanjutkan tab, draf dan pemutaran dari posisi terakhir</string>

@@ -29,6 +29,8 @@
     <string name="file_drop">%1$s ಗೆ ನಕಲಿಸಲು ಇಲ್ಲಿ ಬಿಡಿ</string>
     <string name="file_drag">ಆಯ್ಕೆ ಮಾಡಿದ ಐಟಂಗಳ ಸಂಖ್ಯೆಯನ್ನು ಒತ್ತಿ ಹಿಡಿದು ಬೇರೆ ಆ್ಯಪ್‌ಗೆ ಎಳೆಯಿರಿ ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಿ ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="keyboard_extend">ಆಯ್ಕೆ ವಿಸ್ತರಿಸಿ</string>
+    <string name="new_music">ಮೆನು ಸಂಗೀತ ಮತ್ತು ಧ್ವನಿಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ</string>
+    <string name="new_previews">ಆಯ್ಕೆ ಮಾಡುವ ಮೊದಲು ಎಲ್ಲಾ 10 ಶೈಲಿಗಳನ್ನು ನೋಡಿ</string>
     <string name="new_consoles">ಇಂಟರ್‌ಫೇಸ್ ಶೈಲಿಗಳಲ್ಲಿ ಈಗ livearea, 3ds home ಮತ್ತು wii ಮೆನು ಇವೆ. ಹೌದು, ಮೂರನ್ನೂ ಮಾಡಿದ್ದೇವೆ ಹಹಾ</string>
     <string name="new_commands">ಫೈಲ್ ಒತ್ತಿ ಹಿಡಿದು ತ್ವರಿತ ಕ್ರಿಯೆಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ. ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ctrl+k ಒತ್ತಿ</string>
     <string name="new_progress">ಟ್ಯಾಬ್‌ಗಳು, ಡ್ರಾಫ್ಟ್‌ಗಳು ಮತ್ತು ಪ್ಲೇಬ್ಯಾಕ್ ಅನ್ನು ಬಿಟ್ಟಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಿ</string>

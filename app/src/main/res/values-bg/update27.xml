@@ -30,6 +30,8 @@
     <string name="file_drop">Пуснете за копиране в %1$s</string>
     <string name="file_drag">Задръжте броя на избраните елементи и го плъзнете в друго приложение или изберете „Споделяне“.</string>
     <string name="keyboard_extend">Разширяване на избора</string>
+    <string name="new_music">Включвай музиката и звуците на менюто поотделно</string>
+    <string name="new_previews">Прегледай и 10-те стила, преди да избереш</string>
     <string name="new_consoles">livearea, 3ds home и wii menu са в „стил на интерфейса“. да, направихме и трите хаха</string>
     <string name="new_commands">задръж файл и пробвай бързите действия. на клавиатурата натисни ctrl+k</string>
     <string name="new_progress">продължи с разделите, черновите и възпроизвеждането оттам, докъдето стигна</string>

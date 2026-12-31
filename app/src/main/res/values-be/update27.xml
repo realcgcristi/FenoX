@@ -30,6 +30,8 @@
     <string name="file_drop">Адпусціце, каб скапіраваць у %1$s</string>
     <string name="file_drag">Утрымлівайце лічыльнік выбраных элементаў і перацягніце яго ў іншую праграму або выберыце «Падзяліцца».</string>
     <string name="keyboard_extend">Пашырыць вылучэнне</string>
+    <string name="new_music">Музыку і гукі меню можна ўключаць асобна</string>
+    <string name="new_previews">Перад выбарам праглядзіце ўсе 10 стыляў</string>
     <string name="new_consoles">livearea, 3ds home і wii menu цяпер у стылях інтэрфейсу. так, зрабілі ўсе тры, лол</string>
     <string name="new_commands">утрымлівайце файл і паспрабуйце хуткія дзеянні. на клавіятуры націсніце ctrl+k</string>
     <string name="new_progress">вяртайцеся да ўкладак, чарнавікоў і прайгравання з таго месца, дзе спыніліся</string>

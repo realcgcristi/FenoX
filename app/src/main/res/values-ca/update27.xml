@@ -30,6 +30,8 @@
     <string name="file_drop">Deixeu anar per copiar a %1$s</string>
     <string name="file_drag">Manteniu premut el nombre d’elements seleccionats i arrossegueu-lo a una altra aplicació o trieu Comparteix.</string>
     <string name="keyboard_extend">Amplia la selecció</string>
+    <string name="new_music">activa o desactiva per separat la música i els sons del menú</string>
+    <string name="new_previews">previsualitza els 10 estils abans de triar</string>
     <string name="new_consoles">trobareu livearea, 3ds home i wii menu a l’estil de la interfície. sí, els hem fet tots tres lol</string>
     <string name="new_commands">manteniu premut un fitxer i proveu les accions ràpides. al teclat, premeu ctrl+k</string>
     <string name="new_progress">reprengueu les pestanyes, els esborranys i la reproducció on ho vau deixar</string>

@@ -29,6 +29,8 @@
     <string name="file_drop">I-drop para kumopya sa %1$s</string>
     <string name="file_drag">Pindutin nang matagal ang bilang ng mga napili at i-drag sa ibang app, o piliin ang Ibahagi.</string>
     <string name="keyboard_extend">Palawakin ang pagpili</string>
+    <string name="new_music">puwede mong i-on o i-off nang hiwalay ang musika at mga tunog ng menu</string>
+    <string name="new_previews">tingnan ang lahat ng 10 estilo bago pumili</string>
     <string name="new_consoles">nasa estilo ng interface na ang livearea, 3ds home at wii menu. oo, ginawa namin lahat ng tatlo haha</string>
     <string name="new_commands">pindutin nang matagal ang file at subukan ang mga mabilisang pagkilos. sa keyboard, pindutin ang ctrl+k</string>
     <string name="new_progress">ituloy ang mga tab, draft at pag-play mula sa huli mong iniwan</string>

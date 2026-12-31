@@ -30,6 +30,8 @@
     <string name="file_drop">%1$s သို့ ကူးယူရန် လွှတ်လိုက်ပါ</string>
     <string name="file_drag">ရွေးထားသည့် အရေအတွက်ကို ဖိထားပြီး အခြားအက်ပ်သို့ ဆွဲရွှေ့ပါ သို့မဟုတ် “မျှဝေရန်” ကို ရွေးပါ။</string>
     <string name="keyboard_extend">ရွေးချယ်မှု တိုးချဲ့ရန်</string>
+    <string name="new_music">မီနူးတေးဂီတနှင့် အသံများကို သီးခြား ဖွင့်နိုင် ပိတ်နိုင်ပါသည်</string>
+    <string name="new_previews">မရွေးမီ ပုံစံ ၁၀ မျိုးလုံးကို ကြည့်ပါ</string>
     <string name="new_consoles">မျက်နှာပြင်ပုံစံထဲမှာ livearea၊ 3ds home နဲ့ wii menu ရှိပြီ။ ဟုတ်တယ် သုံးခုလုံး လုပ်ထားတာ ဟားဟား</string>
     <string name="new_commands">ဖိုင်ကို ဖိထားပြီး အမြန်လုပ်ဆောင်ချက်တွေကို စမ်းကြည့်ပါ။ ကီးဘုတ်မှာ ctrl+k နှိပ်ပါ</string>
     <string name="new_progress">တဘ်တွေ၊ မူကြမ်းတွေနဲ့ ဖွင့်ထားတဲ့ သီချင်း၊ ဗီဒီယိုတွေကို ရပ်ခဲ့တဲ့နေရာကနေ ဆက်သုံးပါ</string>

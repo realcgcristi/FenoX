@@ -29,6 +29,8 @@
     <string name="file_drop">ວາງເພື່ອສຳເນົາໄປຍັງ %1$s</string>
     <string name="file_drag">ແຕະຈຳນວນທີ່ເລືອກຄ້າງໄວ້ ແລ້ວລາກໄປແອັບອື່ນ ຫຼື ເລືອກແຊ.</string>
     <string name="keyboard_extend">ຂະຫຍາຍການເລືອກ</string>
+    <string name="new_music">ເປີດ ຫຼື ປິດເພງ ແລະ ສຽງເມນູແຍກກັນ</string>
+    <string name="new_previews">ເບິ່ງທັງ 10 ຮູບແບບກ່ອນເລືອກ</string>
     <string name="new_consoles">ຕອນນີ້ມີ livearea, 3ds home ແລະ ເມນູ wii ໃນຮູບແບບໜ້າຕາແອັບ. ແມ່ນແລ້ວ ເຮັດຄົບທັງສາມເລີຍ ຮ່າໆ</string>
     <string name="new_commands">ລອງແຕະໄຟລ໌ຄ້າງໄວ້ເພື່ອໃຊ້ຄຳສັ່ງດ່ວນ. ຖ້າໃຊ້ແປ້ນພິມ ໃຫ້ກົດ ctrl+k</string>
     <string name="new_progress">ໃຊ້ແຖບ, ແກ້ຮ່າງ ແລະ ຫຼິ້ນສື່ຕໍ່ຈາກຈຸດເດີມ</string>
