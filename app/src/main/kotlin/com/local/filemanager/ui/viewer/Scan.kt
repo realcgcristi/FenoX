@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
@@ -57,10 +58,19 @@ import com.local.filemanager.R
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.ScanPage
 import com.local.filemanager.data.corners
-import com.local.filemanager.data.exportScan
-import com.local.filemanager.data.importPage
+import com.local.filemanager.data.ScanBatch
+import com.local.filemanager.data.ScanDraft
+import com.local.filemanager.data.detect
+import com.local.filemanager.data.OcrPack
+import com.local.filemanager.data.OcrPacks
+import com.local.filemanager.data.PackStatus
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.work.WorkInfo
+import com.local.filemanager.ui.theme.Meter
 import com.local.filemanager.ui.home.CompactBar
-import com.local.filemanager.ui.settings.OcrButton
+import com.local.filemanager.ui.settings.native
+import com.local.filemanager.ui.settings.OcrLanguages
+import com.local.filemanager.ui.theme.AquaCheck
 import com.local.filemanager.ui.settings.currentOcr
 import com.local.filemanager.ui.theme.LoadingBar
 import com.local.filemanager.ui.theme.ActionButton
@@ -74,11 +84,11 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
-import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -87,86 +97,146 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
   val context = LocalContext.current
   val pack = currentOcr()
   val scope = rememberCoroutineScope()
-  val workspace = rememberSaveable { File(context.cacheDir, "scans/" + UUID.randomUUID()) }
-  val camera = File(workspace, "camera.jpg")
-  var pages by rememberSaveable { mutableStateOf(arrayListOf<ScanPage>()) }
-  var index by rememberSaveable { mutableIntStateOf(0) }
-  var crop by rememberSaveable { mutableStateOf<FloatArray?>(null) }
+  val batch = remember(folder) { ScanBatch(context.applicationContext, folder) }
+  val library = OcrPacks.get(context)
+  val catalog by library.catalog.collectAsStateWithLifecycle()
+  val tasks by library.status.collectAsStateWithLifecycle()
+  val camera = batch.camera
+  var draft by remember(batch) { mutableStateOf(ScanDraft()) }
+  val pages = draft.pages
+  val index = draft.index
+  val page = pages.getOrNull(index)
+  val selected = draft.languages.ifEmpty { listOfNotNull(pack?.code) }
+  val installed = catalog.installed.filter { tasks[it] != PackStatus.Removing }
+  val ready = selected.isNotEmpty() && installed.containsAll(selected)
+  val label = selected.joinToString(" + ") { code -> catalog.packs.find { it.code == code }?.native() ?: code }
+  val worker = draft.worker
+  var loading by remember(batch) { mutableStateOf(true) }
+  var locked by remember(batch) { mutableStateOf(false) }
+  var resume by remember(batch) { mutableStateOf(false) }
+  var pending by remember(batch) { mutableStateOf<List<Uri?>>(emptyList()) }
+  var crop by remember { mutableStateOf<FloatArray?>(null) }
   var task by remember { mutableStateOf<Job?>(null) }
+  val slow by produceState(false, task) {
+    value = false
+    if (task != null) {
+      kotlinx.coroutines.delay(200)
+      value = true
+    }
+  }
   var progress by remember { mutableStateOf(0 to 0) }
   var failure by remember { mutableStateOf<Int?>(null) }
+  var languages by rememberSaveable { mutableStateOf(false) }
   var naming by rememberSaveable { mutableStateOf(false) }
   var leaving by remember { mutableStateOf(false) }
-  val page = pages.getOrNull(index)
 
-  LaunchedEffect(workspace) {
-    withContext(Dispatchers.IO) {
-      val expired = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
-      workspace.parentFile?.listFiles()?.filter { it != workspace && it.lastModified() < expired }
-        ?.forEach { it.deleteRecursively() }
+  LaunchedEffect(batch) {
+    try {
+      draft = withContext(Dispatchers.IO) { batch.read() }
+      resume = draft.worker.isEmpty() && (draft.pages.isNotEmpty() || draft.pending.isNotEmpty())
+    } catch (cancelled: CancellationException) {
+      throw cancelled
+    } catch (_: Exception) {
+      locked = true
+      failure = R.string.editor_read
+    } finally {
+      loading = false
     }
   }
 
-  fun finish(file: File? = null) {
-    scope.launch {
-      withContext(Dispatchers.IO) { workspace.deleteRecursively() }
-      if (file == null) close() else saved(file)
+  LaunchedEffect(worker) {
+    if (worker.isEmpty()) return@LaunchedEffect
+    try {
+      val info = batch.manager.getWorkInfoByIdFlow(UUID.fromString(worker)).first { state ->
+        if (state != null) {
+          progress = state.progress.getInt("done", 0) to state.progress.getInt("total", draft.total)
+        }
+        state == null || state.state.isFinished
+      }
+      val cancelled = info?.state == WorkInfo.State.CANCELLED
+      val (current, result) = withContext(Dispatchers.IO) {
+        val stored = batch.read()
+        val exported = batch.published(stored)
+        when {
+          exported != null -> {
+            batch.discard(stored)
+            ScanDraft() to exported
+          }
+          stored.worker == worker -> {
+            val stopped = batch.stopped(stored)
+            (if (cancelled) batch.abandon(stopped) else stopped) to null
+          }
+          else -> stored to info?.outputData?.getString("result")?.let(::File)
+        }
+      }
+      draft = current
+      if (result != null) saved(result)
+      else if (!cancelled && info?.state != WorkInfo.State.SUCCEEDED) {
+        resume = current.pending.isNotEmpty()
+        failure = if (current.name.isEmpty()) R.string.editor_read else R.string.scan_failed
+      }
+    } catch (cancelled: CancellationException) {
+      throw cancelled
+    } catch (_: Exception) {
+      locked = true
+      failure = R.string.scan_failed
     }
   }
-  fun back() {
-    when {
-      task != null -> task?.cancel()
-      crop != null -> crop = null
-      pages.isNotEmpty() -> leaving = true
-      else -> finish()
-    }
-  }
+
   fun run(error: Int, block: suspend () -> Unit) {
-    if (task != null) return
+    if (task != null || worker.isNotEmpty() || loading || locked) return
     failure = null
-    progress = 0 to 0
-    task = scope.launch {
+    val job = scope.launch(start = CoroutineStart.LAZY) {
       try {
         block()
       } catch (cancelled: CancellationException) {
         throw cancelled
       } catch (_: Exception) {
         failure = error
+        withContext(Dispatchers.IO) { runCatching { batch.read() }.getOrNull() }?.let { draft = it }
       } finally {
         task = null
       }
     }
+    task = job
+    job.start()
   }
-  fun append(sources: List<Uri?>) = run(R.string.editor_read) {
-    val added = withContext(Dispatchers.IO) {
-      check(workspace.isDirectory || workspace.mkdirs())
-      sources.mapIndexedNotNull { i, uri ->
-        ensureActive()
-        progress = i to sources.size
-        try {
-          importPage(context, workspace, uri)
-        } catch (cancelled: CancellationException) {
-          throw cancelled
-        } catch (_: Exception) {
-          null
-        }
-      }
+  fun commit(next: ScanDraft) = run(R.string.scan_failed) {
+    draft = withContext(Dispatchers.IO) { batch.save(next) }
+  }
+  fun discard() = run(R.string.scan_failed) {
+    withContext(Dispatchers.IO) { batch.discard(draft) }
+    close()
+  }
+  fun back() {
+    when {
+      task != null -> return
+      loading || locked || worker.isNotEmpty() -> close()
+      crop != null -> crop = null
+      pages.isNotEmpty() || draft.pending.isNotEmpty() -> leaving = true
+      else -> discard()
     }
-    if (added.size != sources.size) failure = R.string.editor_read
-    if (added.isNotEmpty()) {
-      index = pages.size
-      pages = ArrayList(pages + added)
-    }
+  }
+  fun start(next: ScanDraft, images: List<Uri?> = emptyList()) = run(R.string.scan_failed) {
+    progress = 0 to (next.total + images.size)
+    draft = withContext(Dispatchers.IO) { batch.launch(next, images) }
   }
   val photo = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { received ->
-    if (received) append(listOf(null)) else scope.launch(Dispatchers.IO) { camera.delete() }
+    if (received) pending = listOf(null) else scope.launch(Dispatchers.IO) { camera.delete() }
   }
   val images = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) {
-    if (it.isNotEmpty()) append(it)
+    if (it.isNotEmpty()) pending = it
+  }
+  LaunchedEffect(pending, loading, task) {
+    if (pending.isNotEmpty() && !loading && task == null && worker.isEmpty() && !locked) {
+      resume = false
+      start(draft.copy(name = ""), pending)
+      pending = emptyList()
+    }
   }
   fun capture() = run(R.string.scan_camera_failed) {
     val uri = withContext(Dispatchers.IO) {
-      check(workspace.isDirectory || workspace.mkdirs())
+      checkNotNull(camera.parentFile).mkdirs()
       camera.delete()
       check(camera.createNewFile())
       FileProvider.getUriForFile(context, context.packageName + ".fileprovider", camera)
@@ -180,13 +250,8 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
       failure = R.string.editor_read
     }
   }
-  fun move(to: Int) {
-    pages = ArrayList(pages).apply { add(to, removeAt(index)) }
-    index = to
-  }
-  fun replace(item: ScanPage) {
-    pages = ArrayList(pages).apply { set(index, item) }
-  }
+  fun move(to: Int) = commit(draft.copy(pages = ArrayList(pages).apply { add(to, removeAt(index)) }, index = to))
+  fun replace(item: ScanPage) = commit(draft.copy(pages = ArrayList(pages).apply { set(index, item) }))
 
   Dialog(::back, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
     DialogBars()
@@ -205,7 +270,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
             IconButton(onClick = ::back) { Icon(Icons.Rounded.Close, stringResource(R.string.rename_cancel)) }
           },
           actions = {
-            if (page != null && task == null && crop == null) {
+            if (page != null && task == null && worker.isEmpty() && crop == null && !loading && !locked) {
               IconButton(onClick = ::capture) { Icon(Icons.Rounded.AddAPhoto, stringResource(R.string.scan_camera)) }
               IconButton(onClick = ::choose) { Icon(Icons.Rounded.AddPhotoAlternate, stringResource(R.string.scan_images)) }
             }
@@ -215,14 +280,20 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
     ) { insets ->
       Box(Modifier.fillMaxSize().ground().padding(insets), contentAlignment = Alignment.Center) {
         when {
-          task != null -> Column(
+          loading || slow || locked -> CircularProgressIndicator()
+          worker.isNotEmpty() -> Column(
             Modifier.widthIn(max = 420.dp).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
           ) {
             val (done, total) = progress
-            if (total > 0) Text(stringResource(R.string.viewer_page, done + 1, total))
-            LoadingBar(Modifier.fillMaxWidth())
-            TextButton(onClick = ::back, modifier = Modifier.crystal()) { Text(stringResource(R.string.rename_cancel)) }
+            if (total > 0) {
+              Text(stringResource(R.string.viewer_page, minOf(done + 1, total), total))
+              Meter({ done.toFloat() / total }, Modifier.fillMaxWidth())
+            } else LoadingBar(Modifier.fillMaxWidth())
+            ActionButton(close) { Text(stringResource(R.string.scan_background)) }
+            TextButton(onClick = { batch.manager.cancelWorkById(UUID.fromString(worker)) }, modifier = Modifier.crystal()) {
+              Text(stringResource(R.string.rename_cancel))
+            }
           }
           page == null -> Column(
             Modifier.widthIn(max = 420.dp).verticalScroll(rememberScrollState()).padding(24.dp),
@@ -259,12 +330,14 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
                     Icon(Icons.Rounded.CropFree, stringResource(R.string.viewer_fit))
                   }
                   ActionButton({
-                    replace(page.copy(crop = points))
+                    replace(page.copy(crop = points, angle = 0f))
                     crop = null
                   }, Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.review_done)) }
                 }
               } else {
-                PageStrip(pages, index, { it.file.name }, { preview(it, 180)?.getOrNull() }) { index = it }
+                PageStrip(pages, index, { it.file.name }, { preview(it, 180)?.getOrNull() }) {
+                  draft = draft.copy(index = it)
+                }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                   IconButton(onClick = { move(index - 1) }, enabled = index > 0, modifier = Modifier.crystal()) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.home_up, (index + 1).toString()))
@@ -276,9 +349,13 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
                     Icon(Icons.Rounded.RotateRight, stringResource(R.string.scan_rotate))
                   }
                   IconButton(onClick = {
-                    pages = ArrayList(pages).apply { removeAt(index) }
-                    index = index.coerceAtMost(pages.lastIndex).coerceAtLeast(0)
-                    scope.launch(Dispatchers.IO) { page.file.delete() }
+                    run(R.string.scan_failed) {
+                      val remaining = ArrayList(pages).apply { removeAt(index) }
+                      val next = draft.copy(pages = remaining, index = index.coerceIn(0, remaining.lastIndex.coerceAtLeast(0)))
+                      draft = withContext(Dispatchers.IO) {
+                        batch.save(next).also { page.file.delete() }
+                      }
+                    }
                   }, modifier = Modifier.crystal()) {
                     Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.scan_remove))
                   }
@@ -286,9 +363,25 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowForward, stringResource(R.string.home_down, (index + 1).toString()))
                   }
                 }
+                TextButton(onClick = {
+                  run(R.string.editor_read) {
+                    draft = withContext(Dispatchers.IO) {
+                      val item = page.detect()
+                      batch.save(draft.copy(pages = ArrayList(pages).apply { set(index, item) }))
+                    }
+                  }
+                }, modifier = Modifier.fillMaxWidth().crystal()) {
+                  Icon(Icons.Rounded.AutoFixHigh, null, Modifier.size(18.dp))
+                  Text(stringResource(R.string.scan_detect), Modifier.padding(start = 6.dp))
+                }
+                if (!ready && pack != null) Text(stringResource(R.string.scan_missing_pack), color = MaterialTheme.colorScheme.error)
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                  OcrButton(pack, Modifier.weight(1f))
-                  ActionButton({ naming = true }, Modifier.weight(1f).heightIn(min = 48.dp), enabled = pack != null) {
+                  TextButton({ languages = true }, Modifier.weight(1f).heightIn(min = 48.dp).crystal()) {
+                    Icon(Icons.Rounded.Language, stringResource(R.string.ocr_packs), Modifier.size(20.dp))
+                    Text(label.ifEmpty { stringResource(R.string.loading) }, Modifier.padding(start = 5.dp),
+                      maxLines = 2, overflow = TextOverflow.Ellipsis)
+                  }
+                  ActionButton({ naming = true }, Modifier.weight(1f).heightIn(min = 48.dp), enabled = ready) {
                     Text(stringResource(R.string.scan_save))
                   }
                 }
@@ -299,23 +392,81 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
       }
     }
   }
-  if (naming) NamePdf({ naming = false }) { name ->
-    naming = false
-    val code = pack?.code ?: return@NamePdf
-    run(R.string.scan_failed) {
-      val file = exportScan(context, folder, pages, code, name) { progress = it to pages.size }
-      finish(file)
-    }
+  if (languages && !loading && pack != null) ScanLanguages(
+    selected.filter { it in installed }, catalog.packs.filter { it.code in installed }, { languages = false },
+  ) { codes ->
+    languages = false
+    commit(draft.copy(languages = codes))
   }
-  if (leaving) Discard({ leaving = false }) { leaving = false; finish() }
+  if (naming && !loading && ready) NamePdf(draft.name, { naming = false }) { name ->
+    naming = false
+    start(draft.copy(name = name, languages = selected))
+  }
+  if (resume && failure == null && !leaving) AlertDialog(
+    modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
+    title = { Text(stringResource(R.string.scan_pending)) },
+    text = { Text(folder.path, maxLines = 2, overflow = TextOverflow.MiddleEllipsis) },
+    onDismissRequest = close,
+    confirmButton = {
+      ActionButton({
+        resume = false
+        if (draft.pending.isNotEmpty()) start(draft)
+      }) { Text(stringResource(R.string.scan_resume)) }
+    },
+    dismissButton = { TextButton({ leaving = true }) { Text(stringResource(R.string.editor_discard)) } },
+  )
+  if (leaving) AlertDialog(
+    modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
+    title = { Text(stringResource(R.string.editor_unsaved)) },
+    onDismissRequest = { leaving = false },
+    confirmButton = { ActionButton(close) { Text(stringResource(R.string.editor_draft)) } },
+    dismissButton = {
+      TextButton({ leaving = false; discard() }) { Text(stringResource(R.string.editor_discard)) }
+    },
+  )
   failure?.let { message ->
     AlertDialog(
       modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
-      onDismissRequest = { failure = null },
+      onDismissRequest = { failure = null; if (locked) close() },
       text = { Text(stringResource(message)) },
-      confirmButton = { TextButton({ failure = null }) { Text(stringResource(R.string.rename_confirm)) } },
+      confirmButton = { TextButton({ failure = null; if (locked) close() }) { Text(stringResource(R.string.rename_confirm)) } },
     )
   }
+}
+
+@Composable
+private fun ScanLanguages(current: List<String>, installed: List<OcrPack>, close: () -> Unit, save: (List<String>) -> Unit) {
+  var selected by remember { mutableStateOf(current) }
+  var manage by remember { mutableStateOf(false) }
+  val available = selected.filter { code -> installed.any { it.code == code } }
+  AlertDialog(
+    modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
+    onDismissRequest = close,
+    title = { Text(stringResource(R.string.ocr_packs)) },
+    text = {
+      Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+        Text(stringResource(R.string.scan_languages, 3))
+        for (pack in installed) {
+          val checked = pack.code in available
+          val enabled = checked || available.size < 3
+          Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(checked, enabled, Role.Checkbox) {
+            selected = if (checked) available - pack.code else available + pack.code
+          }, verticalAlignment = Alignment.CenterVertically) {
+            AquaCheck(checked, null, enabled = enabled)
+            Text(pack.native(), Modifier.padding(start = 12.dp))
+          }
+        }
+        TextButton({ manage = true }, Modifier.fillMaxWidth().crystal()) {
+          Text(stringResource(R.string.ocr_available))
+        }
+      }
+    },
+    confirmButton = {
+      ActionButton({ save(available) }, enabled = available.isNotEmpty()) { Text(stringResource(R.string.review_done)) }
+    },
+    dismissButton = { TextButton(close) { Text(stringResource(R.string.delete_cancel)) } },
+  )
+  if (manage) OcrLanguages { manage = false }
 }
 
 @Composable
@@ -330,8 +481,8 @@ internal fun Discard(dismiss: () -> Unit, confirm: () -> Unit) {
 }
 
 @Composable
-private fun NamePdf(close: () -> Unit, save: (String) -> Unit) {
-  var name by rememberSaveable { mutableStateOf(SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(Date())) }
+private fun NamePdf(previous: String, close: () -> Unit, save: (String) -> Unit) {
+  var name by rememberSaveable { mutableStateOf(previous.removeSuffix(".pdf").ifEmpty { SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(Date()) }) }
   val base = name.trim().let { if (it.endsWith(".pdf", true)) it.dropLast(4) else it }
   val valid = FileOperations.isValidName(base) && FileOperations.isValidName("$base.pdf") && base.none { it.isISOControl() }
   AlertDialog(
