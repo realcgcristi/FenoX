@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -73,7 +74,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
-import java.util.Locale
 import kotlin.math.roundToInt
 
 internal fun bladeArt(name: String): Int? = when (name) {
@@ -264,7 +264,7 @@ private fun Rail(index: Int, label: String, current: Int, width: Dp, modifier: M
         item.place((c.maxWidth - length) / 2 + if (reverse) offset else -offset, start + (length - c.maxWidth) / 2)
       }
     }.rotate(90f), contentAlignment = Alignment.CenterStart) {
-      BasicText(label.lowercase(Locale.getDefault()), maxLines = 1, overflow = TextOverflow.Ellipsis,
+      BasicText(label.lowercase(LocalConfiguration.current.locales[0]), maxLines = 1, overflow = TextOverflow.Ellipsis,
         style = headingType.copy(lineHeight = TextUnit.Unspecified, color = if (active) face else Color(0xFF464849),
           shadow = Shadow(Color.White.copy(.85f), Offset(1f, -1f), 1f)),
         autoSize = TextAutoSize.StepBased(minOf(cap, 9f).sp, cap.sp, 1.sp))
