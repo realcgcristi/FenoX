@@ -15,11 +15,11 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material3.FilterChip
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
+import com.local.filemanager.ui.theme.AquaSlider as Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -141,6 +141,15 @@ private fun Heading(label: String) {
 @Composable
 private fun Choice(label: String, checked: Boolean, pick: () -> Unit) {
   val colors = MaterialTheme.colorScheme
+  if (com.local.filemanager.ui.theme.LocalAqua.current) {
+    Row(Modifier.fillMaxWidth().selectable(checked, role = Role.RadioButton, onClick = pick)
+      .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 5.dp),
+      verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+      com.local.filemanager.ui.theme.AquaRadio(checked, null)
+      Text(label, style = MaterialTheme.typography.bodyMedium)
+    }
+    return
+  }
   val shape = RoundedCornerShape(18.dp)
   Surface(
     modifier = Modifier.crystal(shape, selected = checked),

@@ -8,13 +8,17 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.LinearProgressIndicator
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -96,26 +100,29 @@ internal fun UndoHistory(hidden: Boolean, dismiss: () -> Unit) {
     if (actions != null && actions.isEmpty() && complete == null) Detail(stringResource(R.string.undo_empty))
     if (!actions.isNullOrEmpty()) {
       LazyColumn(Modifier.fillMaxWidth().heightIn(max = 440.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        items(actions) { action ->
-          SheetAction(
-            text = {
-              Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(action.label() + " · " + dates.format(Date(action.time)), style = MaterialTheme.typography.titleSmall)
-                Text(
-                  action.changes.first().after, style = MaterialTheme.typography.bodySmall,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
-                )
-              }
-            },
-            leadingIcon = {
-              when (action.kind) {
-                Undo.Kind.Copy -> CopyGlyph()
-                Undo.Kind.Move -> CutGlyph()
-                Undo.Kind.Rename -> RenameGlyph()
-              }
-            },
-            onClick = { if (!busy) selected = action },
-          )
+        itemsIndexed(actions) { index, action ->
+          val tint = if (LocalAqua.current) Modifier.background(finderStripe(index)) else Modifier
+          Box(tint) {
+            SheetAction(
+              text = {
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                  Text(action.label() + " · " + dates.format(Date(action.time)), style = MaterialTheme.typography.titleSmall)
+                  Text(
+                    action.changes.first().after, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+                  )
+                }
+              },
+              leadingIcon = {
+                when (action.kind) {
+                  Undo.Kind.Copy -> CopyGlyph()
+                  Undo.Kind.Move -> CutGlyph()
+                  Undo.Kind.Rename -> RenameGlyph()
+                }
+              },
+              onClick = { if (!busy) selected = action },
+            )
+          }
         }
       }
       TextButton(

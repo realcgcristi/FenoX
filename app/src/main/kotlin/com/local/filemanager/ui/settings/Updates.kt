@@ -22,7 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material3.AlertDialog
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -30,11 +30,11 @@ import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedListItem
+import com.local.filemanager.ui.theme.PreferenceLine as SegmentedListItem
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -154,7 +154,7 @@ internal fun Updates() {
     else -> stringResource(R.string.check_updates)
   }
   val button = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 52.dp)
-  if (LocalMetro.current || com.local.filemanager.ui.theme.LocalAero.current) {
+  if (LocalMetro.current || com.local.filemanager.ui.theme.LocalAero.current || com.local.filemanager.ui.theme.LocalAqua.current) {
     ActionButton({ open = true }, button) { Text(label) }
   } else FilledTonalButton(
     onClick = { open = true },

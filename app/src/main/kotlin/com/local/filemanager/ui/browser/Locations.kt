@@ -1,6 +1,11 @@
 package com.local.filemanager.ui.browser
 
 import android.os.Environment
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.RectangleShape
+import com.local.filemanager.ui.icons.AquaIcon
+import com.local.filemanager.ui.theme.AquaNight
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -62,10 +67,13 @@ internal fun Locations(
         val closest = (saved + listOf(root.path, downloads.path, documents.path))
           .filter { current == it || current.startsWith("$it/") }.maxByOrNull { it.length }
         val colors = MaterialTheme.colorScheme
+        val aqua = LocalAqua.current
+        val railColor = if (AquaNight) Color(0xff333c49) else Color(0xffdce4ee)
         Column(
           Modifier.width(rail ?: (this@BoxWithConstraints.maxWidth * 0.27f).coerceIn(184.dp, 320.dp)).fillMaxHeight()
-            .ground().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp),
-          verticalArrangement = Arrangement.spacedBy(4.dp),
+            .then(if (aqua) Modifier.background(railColor) else Modifier.ground())
+            .safeDrawingPadding().verticalScroll(rememberScrollState()).padding(if (aqua) 0.dp else 12.dp),
+          verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else 4.dp),
         ) {
           @Composable
           fun location(path: String, label: String, icon: @Composable (Modifier) -> Unit) {
@@ -74,17 +82,19 @@ internal fun Locations(
             val aero = LocalAero.current
             val xmb = LocalXmb.current
             Surface(
-              modifier = if (aero) Modifier.aeroItem(selected) else Modifier.crystal(RoundedCornerShape(18.dp), selected),
+              modifier = if (aqua) Modifier.finderSurface(false, false, selected)
+                else if (aero) Modifier.aeroItem(selected) else Modifier.crystal(RoundedCornerShape(18.dp), selected),
               selected = selected,
               onClick = { if (path != current) navigate(path) },
-              shape = if (metro || aero) MaterialTheme.shapes.large else RoundedCornerShape(18.dp),
+              shape = if (aqua) RectangleShape else if (metro || aero) MaterialTheme.shapes.large else RoundedCornerShape(18.dp),
               color = when {
-                !selected || LocalGlass.current || aero || xmb -> Color.Transparent
+                !selected || LocalGlass.current || aero || xmb || aqua -> Color.Transparent
                 metro -> colors.primaryContainer
                 else -> colors.primary
               },
               contentColor = when {
                 !selected || aero || xmb -> colors.onSurface
+                aqua -> Color.White
                 metro -> colors.onPrimaryContainer
                 else -> colors.onPrimary
               },
@@ -94,7 +104,15 @@ internal fun Locations(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
               ) {
-                if (xmb) {
+                if (aqua) {
+                  val art = when (path) {
+                    root.path -> "drive"
+                    downloads.path -> "downloads"
+                    documents.path -> "documents"
+                    else -> "folder"
+                  }
+                  AquaIcon(art, Modifier.size(26.dp))
+                } else if (xmb) {
                   val art = when (path) {
                     root.path -> R.drawable.xmb_storage
                     downloads.path -> R.drawable.xmb_download
@@ -106,7 +124,8 @@ internal fun Locations(
               }
             }
           }
-          Text(stringResource(R.string.app_name), Modifier.padding(12.dp), style = MaterialTheme.typography.headlineSmall)
+          Text(stringResource(R.string.app_name), Modifier.padding(12.dp),
+            style = if (aqua) MaterialTheme.typography.labelLarge else MaterialTheme.typography.headlineSmall)
           location(root.path, stringResource(R.string.internal_storage)) { StorageIcon(it) }
           location(downloads.path, stringResource(R.string.cat_downloads)) { DownloadIcon(it) }
           location(documents.path, stringResource(R.string.cat_documents)) { DocumentsIcon(it) }

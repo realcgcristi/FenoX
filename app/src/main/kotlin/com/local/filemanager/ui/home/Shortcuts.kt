@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,8 +43,9 @@ import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
@@ -73,7 +75,10 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.AeroCommand
 import com.local.filemanager.ui.theme.AeroStrip
+import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.AquaWindow
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.LocalGlass
@@ -161,7 +166,7 @@ internal fun shortcuts(
   val groups = linkedMapOf(
     R.string.smart_folders to smart,
     R.string.glass_device to listOf(link(HomeCategory.StorageAnalysis, Icons.Outlined.PieChart, used)),
-    R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current || LocalMetro.current || LocalAero.current || com.local.filemanager.ui.theme.LocalAqua.current) media + files else files + media),
+    R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current || LocalMetro.current || LocalAero.current || LocalAqua.current) media + files else files + media),
     R.string.home_actions to listOf(
       link(HomeCategory.NewFiles, Icons.Outlined.NewReleases, total),
       link(HomeCategory.Opened, Icons.Outlined.History),
@@ -184,8 +189,8 @@ internal fun shortcuts(
 internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, compact: Boolean = false) {
   var editing by rememberSaveable { mutableStateOf(false) }
   val title = stringResource(R.string.home_customize)
-  if (com.local.filemanager.ui.theme.LocalAqua.current) {
-    com.local.filemanager.ui.theme.AquaTool(R.string.home_customize, { editing = true }) {
+  if (LocalAqua.current) {
+    AquaTool(R.string.home_customize, { editing = true }) {
       Icon(Icons.Rounded.Edit, null, Modifier.size(18.dp))
     }
   } else if (LocalXmb.current) {
@@ -201,6 +206,16 @@ internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, comp
   }
   if (!editing) return
   val layout = shortcuts.layout
+  val aqua = LocalAqua.current
+  if (aqua) {
+    AquaWindow({ editing = false }, { Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis) }, {
+      AquaTool(R.string.home_reset, { shortcuts.save(HomeLayout()) }, layout != HomeLayout()) {
+        Icon(Icons.Rounded.Restore, null)
+      }
+      ActionButton({ editing = false }) { Text(stringResource(android.R.string.ok)) }
+    }) { ShortcutList(shortcuts) }
+    return
+  }
   ModalBottomSheet(
     onDismissRequest = { editing = false },
     sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
@@ -220,62 +235,72 @@ internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, comp
         Icon(Icons.Rounded.Check, stringResource(android.R.string.ok))
       }
     }
-    val list = rememberLazyListState()
-    LaunchedEffect(layout.pins.size) {
-      if (layout.pins.isNotEmpty()) list.scrollToItem(0)
-    }
-    LazyColumn(Modifier.padding(12.dp), state = list, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-      val groups = mapOf(R.string.home_pinned to shortcuts.pinned) + shortcuts.sections +
-        (R.string.home_hidden to shortcuts.hidden)
-      groups.forEach { (section, links) ->
-        if (links.isEmpty()) return@forEach
-        item(section) {
-          Text(
-            stringResource(section), Modifier.padding(start = 12.dp, top = 12.dp, bottom = 4.dp).semantics { heading() },
-            style = MaterialTheme.typography.titleMedium,
-          )
-        }
-        itemsIndexed(links, key = { _, link -> link.key }) { index, link ->
-          val key = link.key
-          val pins = section == R.string.home_pinned
-          val hidden = section == R.string.home_hidden
-          Row(
-            Modifier.fillMaxWidth().animateItem().crystal(RoundedCornerShape(18.dp)).padding(start = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-          ) {
-            Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-              Text(link.title, style = MaterialTheme.typography.bodyLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)
-              if (link.category == null) {
-                Text(link.detail, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-              }
+    ShortcutList(shortcuts)
+  }
+}
+
+@Composable
+private fun ShortcutList(shortcuts: Shortcuts) {
+  val layout = shortcuts.layout
+  val aqua = LocalAqua.current
+  val list = rememberLazyListState()
+  LaunchedEffect(layout.pins.size) {
+    if (layout.pins.isNotEmpty()) list.scrollToItem(0)
+  }
+  LazyColumn(if (aqua) Modifier else Modifier.padding(12.dp), state = list,
+    verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else 4.dp)) {
+    val groups = mapOf(R.string.home_pinned to shortcuts.pinned) + shortcuts.sections +
+      (R.string.home_hidden to shortcuts.hidden)
+    groups.forEach { (section, links) ->
+      if (links.isEmpty()) return@forEach
+      item(section) {
+        Text(
+          stringResource(section), Modifier.padding(start = 12.dp, top = 12.dp, bottom = 4.dp).semantics { heading() },
+          style = if (aqua) MaterialTheme.typography.labelSmall else MaterialTheme.typography.titleMedium,
+        )
+      }
+      itemsIndexed(links, key = { _, link -> link.key }) { index, link ->
+        val key = link.key
+        val pins = section == R.string.home_pinned
+        val hidden = section == R.string.home_hidden
+        Row(
+          Modifier.fillMaxWidth().animateItem().then(if (aqua) Modifier.background(stripe(index))
+            else Modifier.crystal(RoundedCornerShape(18.dp))).padding(start = 12.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          if (aqua) AquaIcon(link.art(), Modifier.padding(end = 7.dp).size(28.dp))
+          Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+            Text(link.title, style = MaterialTheme.typography.bodyLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            if (link.category == null) {
+              Text(link.detail, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             }
-            if (!hidden) {
-              if (links.size > 1) {
-                IconButton(enabled = index > 0, onClick = { shortcuts.move(section, key, links[index - 1].key) }) {
-                  Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.home_up, link.title))
-                }
-                IconButton(enabled = index < links.lastIndex, onClick = { shortcuts.move(section, key, links[index + 1].key) }) {
-                  Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.home_down, link.title))
-                }
+          }
+          if (!hidden) {
+            if (links.size > 1) {
+              IconButton(enabled = index > 0, onClick = { shortcuts.move(section, key, links[index - 1].key) }) {
+                Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.home_up, link.title))
               }
-              IconButton(onClick = {
-                shortcuts.save(layout.copy(pins = if (pins) layout.pins - key else layout.pins + key))
-              }) {
-                Icon(
-                  if (pins) Icons.Rounded.PushPin else Icons.Outlined.PushPin,
-                  stringResource(if (pins) R.string.home_unpin else R.string.home_pin, link.title),
-                )
+              IconButton(enabled = index < links.lastIndex, onClick = { shortcuts.move(section, key, links[index + 1].key) }) {
+                Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.home_down, link.title))
               }
             }
             IconButton(onClick = {
-              val hiddenKeys = if (hidden) layout.hidden - key else layout.hidden + key
-              shortcuts.save(layout.copy(pins = layout.pins - key, hidden = hiddenKeys))
+              shortcuts.save(layout.copy(pins = if (pins) layout.pins - key else layout.pins + key))
             }) {
               Icon(
-                if (hidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
-                stringResource(if (hidden) R.string.home_show else R.string.home_hide, link.title),
+                if (pins) Icons.Rounded.PushPin else Icons.Outlined.PushPin,
+                stringResource(if (pins) R.string.home_unpin else R.string.home_pin, link.title),
               )
             }
+          }
+          IconButton(onClick = {
+            val hiddenKeys = if (hidden) layout.hidden - key else layout.hidden + key
+            shortcuts.save(layout.copy(pins = layout.pins - key, hidden = hiddenKeys))
+          }) {
+            Icon(
+              if (hidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
+              stringResource(if (hidden) R.string.home_show else R.string.home_hide, link.title),
+            )
           }
         }
       }

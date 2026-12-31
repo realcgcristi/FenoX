@@ -9,7 +9,10 @@ import android.os.Build
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.OpenableColumns
+import com.local.filemanager.ui.theme.AquaHeader
+import com.local.filemanager.ui.theme.AquaTool
 import com.local.filemanager.ui.theme.BackHandler
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.combinedClickable
@@ -35,13 +38,14 @@ import androidx.compose.material.icons.rounded.DriveFileMove
 import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.ExperimentalMaterial3Api
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -277,14 +281,19 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val backdrop = rememberGlass()
   val xmb = LocalXmb.current
+  val aqua = LocalAqua.current
   Scaffold(
     containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
-    modifier = if (xmb || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (xmb || aqua || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
       if (xmb) {
         XmbBar(page?.title ?: stringResource(R.string.providers), R.drawable.xmb_accessory, ::back) {
           XmbReload({ version++ })
+        }
+      } else if (aqua) {
+        AquaHeader(page?.title ?: stringResource(R.string.providers), ::back) {
+          AquaTool(R.string.refresh, { version++ }) { Icon(Icons.Rounded.Refresh, null) }
         }
       } else if (LocalAero.current) {
         AeroHeading(page?.title ?: stringResource(R.string.providers), ::back, "Cloud") { Reload({ version++ }) }
@@ -308,10 +317,13 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
       LazyColumn(
         Modifier.underlay(padding, backdrop).fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, top = overlap + 16.dp, end = 16.dp, bottom = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else 2.dp),
       ) {
         if (folder == null) item {
-          Text(stringResource(R.string.provider_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
+          Row(verticalAlignment = Alignment.CenterVertically) {
+            if (aqua) AquaIcon("network", Modifier.padding(end = 14.dp).size(54.dp))
+            Text(stringResource(R.string.provider_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
+          }
         }
         item { DeviceRetries(folder) }
         if (folder != null && !failed && current?.title != null) item {
@@ -350,7 +362,7 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
         itemsIndexed(items) { index, item ->
           val top = if (index == 0) 24.dp else 4.dp
           val bottom = if (index == items.lastIndex) 24.dp else 4.dp
-          val shape = RoundedCornerShape(top, top, bottom, bottom)
+          val shape = if (aqua) RoundedCornerShape(0.dp) else RoundedCornerShape(top, top, bottom, bottom)
           var options by remember(item.uri) { mutableStateOf(false) }
           fun open() {
             options = false
@@ -406,17 +418,18 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
           Surface(
             modifier = Modifier.crystal(shape),
             shape = shape,
-            color = if (xmb) Color.Transparent
+            color = if (xmb) Color.Transparent else if (aqua) stripe(index)
               else if (LocalAero.current) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
           ) {
             Row(
-              Modifier.fillMaxWidth().heightIn(min = 68.dp).combinedClickable(
+              Modifier.fillMaxWidth().heightIn(min = if (aqua) 54.dp else 68.dp).combinedClickable(
                 onClick = ::open, onLongClick = { options = true },
                 onLongClickLabel = stringResource(R.string.more_options),
               ).padding(start = 14.dp, end = 6.dp),
               verticalAlignment = Alignment.CenterVertically,
             ) {
               when {
+                aqua && item.grant != null -> AquaIcon("drive", Modifier.size(36.dp))
                 xmb && item.grant != null -> Symbol(R.drawable.xmb_accessory, Modifier.size(48.dp))
                 xmb && item.folder -> Symbol(R.drawable.xmb_savedata, Modifier.size(48.dp))
                 item.folder -> FolderRowIcon()

@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,12 +29,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Sync
-import androidx.compose.material3.AlertDialog
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -92,6 +92,9 @@ import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.icons.rememberFolder
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.alloy
 import com.local.filemanager.ui.theme.FmCardBg
 import com.local.filemanager.ui.theme.FmPrimary
 import com.local.filemanager.ui.theme.FmTextSecondary
@@ -232,17 +235,21 @@ internal fun Dual(
     )
   }
 
-  Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).safeDrawingPadding().padding(10.dp)) {
-    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+  val aqua = LocalAqua.current
+  Column(Modifier.fillMaxSize().background(if (aqua) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
+    .safeDrawingPadding().padding(if (aqua) 0.dp else 10.dp)) {
+    if (aqua) AquaTitle(stringResource(R.string.dual_panes))
+    Row(Modifier.fillMaxWidth().then(if (aqua) Modifier.alloy() else Modifier.padding(bottom = 8.dp)),
+      verticalAlignment = Alignment.CenterVertically) {
       IconButton(
         onClick = { if (source != null) source.model.clearSelection() else onClose() },
         modifier = Modifier.crystal().label(if (source != null) R.string.rename_cancel else R.string.properties_close),
       ) { CloseGlyph() }
       Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-        Text(
+        if (source != null || !aqua) Text(
           if (source == null) stringResource(R.string.dual_panes)
           else stringResource(R.string.selected_count, source.folder.selectedPaths.size),
-          style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
+          style = if (aqua) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
         if (source == null) {
           Text(stringResource(R.string.dual_hint), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary)
@@ -309,7 +316,7 @@ internal fun Dual(
               (point.x - 84.dp.toPx()).coerceIn(0f, end).roundToInt(),
               (point.y - 64.dp.toPx()).coerceAtLeast(0f).roundToInt(),
             )
-          }.width(168.dp).background(FmPrimary, RoundedCornerShape(24.dp)).padding(horizontal = 16.dp, vertical = 10.dp),
+          }.width(168.dp).background(FmPrimary, RoundedCornerShape(if (aqua) 5.dp else 24.dp)).padding(horizontal = 16.dp, vertical = 10.dp),
           color = MaterialTheme.colorScheme.onPrimary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
         )
       }
@@ -332,17 +339,19 @@ private fun Directory(
 ) {
   val state = pane.folder
   val colors = MaterialTheme.colorScheme
-  val shape = RoundedCornerShape(24.dp)
+  val aqua = LocalAqua.current
+  val shape = RoundedCornerShape(if (aqua) 2.dp else 24.dp)
   val haptics = LocalHapticFeedback.current
   val title = if (state.isRoot) stringResource(R.string.internal_storage)
     else state.segments.joinToString("/") { it.name }
   val outline = if (hovered) Modifier.border(3.dp, FmPrimary, shape) else Modifier
   Column(
     modifier.fillMaxSize().onGloballyPositioned { pane.bounds = it.boundsInRoot() }
-      .semantics { paneTitle = title }.clip(shape).background(FmCardBg.panel()).crystal(shape).then(outline),
+      .semantics { paneTitle = title }.clip(shape).background(if (aqua) colors.surface else FmCardBg.panel()).crystal(shape).then(outline),
   ) {
     Row(
-      Modifier.fillMaxWidth().background(if (hovered) colors.secondaryContainer else colors.surfaceContainerHigh.panel()),
+      if (aqua && !hovered) Modifier.fillMaxWidth().alloy()
+      else Modifier.fillMaxWidth().background(if (hovered) colors.secondaryContainer else colors.surfaceContainerHigh.panel()),
       verticalAlignment = Alignment.CenterVertically,
     ) {
       IconButton(
@@ -378,7 +387,7 @@ private fun Directory(
         }
       }
     } else LazyColumn(state = pane.list) {
-      items(state.entries, key = { it.path }) { entry ->
+      itemsIndexed(state.entries, key = { _, entry -> entry.path }) { index, entry ->
         val checked = entry.path in state.selectedPaths
         var origin by remember { mutableStateOf(Offset.Zero) }
         fun toggle() {
@@ -387,7 +396,7 @@ private fun Directory(
           pane.model.toggleEntry(entry.path)
         }
         Row(
-          Modifier.fillMaxWidth().background(if (checked) colors.secondaryContainer else FmCardBg.panel())
+          Modifier.fillMaxWidth().background(if (checked) colors.secondaryContainer else if (aqua) finderStripe(index) else FmCardBg.panel())
             .semantics { selected = checked }
             .clickable {
               if (state.selectedPaths.isNotEmpty()) toggle()

@@ -96,6 +96,8 @@ import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.aquaColors
 import com.local.filemanager.ui.theme.AeroClose
 import com.local.filemanager.ui.theme.AeroFrame
 import com.local.filemanager.ui.theme.aeroPane
@@ -111,6 +113,30 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+private val glassPanel = RoundedCornerShape(10.dp)
+private val glassLight = Brush.verticalGradient(
+  0f to Color(0xEA525457), .48f to Color(0xEC363739), .52f to Color(0xED262729), 1f to Color(0xF1161719),
+)
+
+private fun Modifier.hud() = background(glassLight, glassPanel)
+  .border(1.dp, Color.White.copy(.31f), glassPanel)
+
+@Composable
+private fun PreviewWindow(close: () -> Unit, content: @Composable () -> Unit) {
+  Dialog(
+    onDismissRequest = close,
+    properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+  ) {
+    if (LocalAqua.current) MaterialTheme(colorScheme = aquaColors(true, false)) {
+      DialogBars()
+      content()
+    } else {
+      DialogBars()
+      content()
+    }
+  }
+}
 
 @Composable
 fun QuickLook(
@@ -152,15 +178,17 @@ fun QuickLook(
   val bounds = origin?.takeIf { !it.isEmpty && entry.path == start }
   val title = stringResource(R.string.quick_look)
   val aero = LocalAero.current
-  Dialog(
-    onDismissRequest = { closing = true },
-    properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-  ) {
-    DialogBars()
+  val aqua = LocalAqua.current
+  PreviewWindow({ closing = true }) {
+    val frame = if (aqua) Modifier.safeDrawingPadding().padding(7.dp) else Modifier
     Surface(
-      color = if (xmb) Color.Black else MaterialTheme.colorScheme.surface,
-      contentColor = if (xmb) Color.White else MaterialTheme.colorScheme.onSurface,
-      modifier = Modifier.fillMaxSize().semantics { paneTitle = title }.graphicsLayer {
+      color = when {
+        aqua -> Color(0xE8121316)
+        xmb -> Color.Black
+        else -> MaterialTheme.colorScheme.surface
+      },
+      contentColor = if (xmb || aqua) Color.White else MaterialTheme.colorScheme.onSurface,
+      modifier = Modifier.fillMaxSize().then(frame).semantics { paneTitle = title }.graphicsLayer {
         val remaining = 1f - progress.value
         val initial = if (bounds == null) 0.9f else minOf(bounds.width / size.width, bounds.height / size.height)
         scaleX = 1f - (1f - initial) * remaining
@@ -170,9 +198,9 @@ fun QuickLook(
           translationY = (bounds.center.y - size.height / 2f) * remaining
         }
         alpha = (progress.value * 3f).coerceAtMost(1f)
-        shape = RoundedCornerShape(((if (aero || xmb) 5f else 36f) * remaining).dp)
+        shape = if (aqua) glassPanel else RoundedCornerShape(((if (aero || xmb) 5f else 36f) * remaining).dp)
         clip = true
-      },
+      }.then(if (aqua) Modifier.border(1.dp, Color.White.copy(.36f), glassPanel) else Modifier),
     ) {
       val insets = if (aero) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
         else Modifier.safeDrawingPadding()
@@ -182,6 +210,10 @@ fun QuickLook(
           val caption: @Composable RowScope.() -> Unit = {
             if (xmb) IconButton(onClick = { closing = true }, modifier = Modifier.label(R.string.properties_close)) {
               Symbol(R.drawable.xmb_glyph_circle, Modifier.size(25.dp))
+            } else if (aqua) IconButton(onClick = { closing = true }) {
+              Icon(Icons.Rounded.Close, stringResource(R.string.properties_close),
+                Modifier.size(23.dp).background(Color.Black.copy(.55f), CircleShape)
+                  .border(1.dp, Color.White.copy(.72f), CircleShape).padding(3.dp))
             } else if (!aero) IconButton(onClick = { closing = true }, modifier = Modifier.crystal()) {
               Icon(Icons.Rounded.Close, stringResource(R.string.properties_close))
             }
@@ -212,6 +244,11 @@ fun QuickLook(
             if (aero) AeroClose(true, { closing = true }, Modifier.align(Alignment.Top))
           }
           if (aero) AeroFrame(content = caption)
+          else if (aqua) Row(
+            Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFF515256), Color(0xFF27282A))))
+              .padding(end = 8.dp, top = 4.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp), content = caption,
+          )
           else Row(
             Modifier.fillMaxWidth().then(if (xmb) Modifier.background(Brush.verticalGradient(
               listOf(MaterialTheme.colorScheme.surface, Color.Black))).padding(horizontal = 10.dp, vertical = 7.dp)
@@ -235,7 +272,8 @@ fun QuickLook(
             }
           }
           Row(
-            (if (aero) Modifier.fillMaxWidth().aeroPane().navigationBarsPadding()
+            if (aqua) Modifier.padding(horizontal = 4.dp, vertical = 7.dp).hud().padding(horizontal = 3.dp)
+            else (if (aero) Modifier.fillMaxWidth().aeroPane().navigationBarsPadding()
             else if (xmb) Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black, MaterialTheme.colorScheme.surface)))
             else Modifier).padding(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -286,7 +324,7 @@ fun QuickLook(
 @Composable
 private fun Files(index: Int, count: Int, modifier: Modifier, select: (Int) -> Unit) {
   Row(
-    modifier.widthIn(max = 400.dp).crystal().padding(horizontal = 4.dp),
+    modifier.widthIn(max = 400.dp).crystal().padding(horizontal = if (LocalAqua.current) 0.dp else 4.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(4.dp),
   ) {
@@ -351,7 +389,7 @@ internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null
           Picture(picture, entry.name, zoom, paging = true)
           ZoomButton(
             zoom, Modifier.align(Alignment.TopEnd).padding(12.dp)
-              .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape),
+              .then(if (LocalAqua.current) Modifier else Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)),
           )
         }
         source != null -> Text(stringResource(R.string.viewer_failed))
@@ -365,7 +403,7 @@ internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null
 @Composable
 private fun Document(name: String, text: String, partial: Boolean) {
   val colors = MaterialTheme.colorScheme
-  val shape = RoundedCornerShape(if (LocalXmb.current) 2.dp else 24.dp)
+  val shape = RoundedCornerShape(if (LocalAqua.current || LocalXmb.current) 2.dp else 24.dp)
   Column(
     Modifier.widthIn(max = 760.dp).fillMaxSize().padding(horizontal = 12.dp)
       .background(colors.surfaceContainer, shape).clip(shape),
@@ -396,7 +434,7 @@ private fun Details(file: File, picture: ImageBitmap?) {
     } else {
       val app = file.extension.equals("apk", true)
       val side = if (app) 112.dp else 256.dp
-      val frame = if (LocalXmb.current && !app) Modifier.border(2.dp, Color.White).padding(2.dp)
+      val frame = if ((LocalXmb.current || LocalAqua.current) && !app) Modifier.border(2.dp, Color.White).padding(2.dp)
         else Modifier.clip(RoundedCornerShape(12))
       Image(picture, file.name, Modifier.size(side).then(frame))
     }

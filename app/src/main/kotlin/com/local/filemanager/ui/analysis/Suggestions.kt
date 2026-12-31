@@ -1,11 +1,13 @@
 package com.local.filemanager.ui.analysis
 
+import com.local.filemanager.ui.home.CatalogRow
 import android.os.Environment
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Android
 import androidx.compose.material.icons.rounded.CleaningServices
@@ -14,10 +16,9 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.PhotoLibrary
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,7 +46,7 @@ import com.local.filemanager.data.Tags
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.ChevronRightGlyph
-import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.panel
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -126,19 +127,19 @@ internal fun Suggestions(groups: List<Suggestion>?, ready: Boolean, select: (Sto
   val open = expanded && available
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
-  val header = ListItemDefaults.segmentedShapes(0, 1)
-  Column(Modifier.fillMaxWidth().padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-    SegmentedListItem(
-      shapes = header,
-      colors = ListItemDefaults.segmentedColors(containerColor = colors.secondaryContainer.panel()),
-      modifier = Modifier.crystal(header.shape).semantics {
+  val aqua = LocalAqua.current
+  Column(Modifier.fillMaxWidth().padding(bottom = if (aqua) 0.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    CatalogRow(if (aqua) 1 else 0, 1, colors.secondaryContainer.panel(),
+      modifier = Modifier.semantics {
         if (ready && available) {
           if (open) collapse { expanded = false; true } else expand { expanded = true; true }
         }
       },
       onClick = { expanded = !expanded },
       enabled = ready && available,
-      leadingContent = { Icon(Icons.Rounded.CleaningServices, null) },
+      leadingContent = {
+        if (aqua) AquaIcon("trash", Modifier.size(36.dp)) else Icon(Icons.Rounded.CleaningServices, null)
+      },
       supportingContent = {
         Text(when {
           groups == null -> stringResource(R.string.analysis_scanning)
@@ -154,15 +155,17 @@ internal fun Suggestions(groups: List<Suggestion>?, ready: Boolean, select: (Sto
       Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         groups?.forEachIndexed { index, group ->
           val page = group.page
-          val shapes = ListItemDefaults.segmentedShapes(index, groups.size)
-          SegmentedListItem(
-            modifier = Modifier.crystal(shapes.shape),
-            shapes = shapes,
-            colors = ListItemDefaults.segmentedColors(containerColor = colors.surfaceContainer.panel()),
+          CatalogRow(index, groups.size, colors.surfaceContainer.panel(),
             onClick = { select(page) },
             enabled = ready,
             leadingContent = {
-              Icon(when (page) {
+              if (aqua) AquaIcon(when (page) {
+                StoragePage.Installers -> "apps"
+                StoragePage.LargeVideos -> "movies"
+                StoragePage.Screenshots -> "pictures"
+                else -> "downloads"
+              }, Modifier.size(32.dp))
+              else Icon(when (page) {
                 StoragePage.Installers -> Icons.Rounded.Android
                 StoragePage.LargeVideos -> Icons.Rounded.Movie
                 StoragePage.Screenshots -> Icons.Rounded.PhotoLibrary

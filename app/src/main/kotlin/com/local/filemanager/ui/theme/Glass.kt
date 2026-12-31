@@ -245,7 +245,7 @@ fun ActionButton(
   content: @Composable RowScope.() -> Unit,
 ) {
   if (LocalAqua.current) {
-    AquaButton(onClick, modifier, enabled, content)
+    AquaButton(onClick, modifier, enabled, content = content)
     return
   }
   if (LocalXmb.current) {
@@ -282,7 +282,9 @@ fun ActionMenu(
   onDismissRequest: () -> Unit,
   content: @Composable ColumnScope.() -> Unit,
 ) {
-  if (LocalGlass.current) {
+  if (LocalAqua.current) {
+    AquaMenu(expanded, onDismissRequest, content)
+  } else if (LocalGlass.current) {
     val shape = RoundedCornerShape(24.dp)
     DropdownMenu(
       expanded, onDismissRequest, modifier = Modifier.popup(shape),

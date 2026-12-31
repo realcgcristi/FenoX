@@ -11,6 +11,12 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.AquaRadio as RadioButton
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.PreferenceLine as SegmentedListItem
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable

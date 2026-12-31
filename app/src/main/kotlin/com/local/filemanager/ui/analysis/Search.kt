@@ -1,6 +1,8 @@
 package com.local.filemanager.ui.analysis
 
 import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -20,15 +22,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material3.AlertDialog
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.FilterChip
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,6 +61,7 @@ import com.local.filemanager.ui.browser.SearchType
 import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.editor.sourceText
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
@@ -169,7 +172,10 @@ internal fun SearchField(value: String, autofocus: Boolean, update: (String) -> 
   val manager = LocalFocusManager.current
   val title = stringResource(R.string.storage_search)
   val colors = MaterialTheme.colorScheme
-  Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp).crystal(RoundedCornerShape(24.dp)),
+  val shape = RoundedCornerShape(24.dp)
+  val field = if (LocalAqua.current) Modifier.padding(vertical = 4.dp).border(1.dp, colors.outline, shape)
+    .background(colors.surface, shape) else Modifier.crystal(shape)
+  Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp).then(field),
     verticalAlignment = Alignment.CenterVertically) {
     BasicTextField(
       value = value, onValueChange = update,

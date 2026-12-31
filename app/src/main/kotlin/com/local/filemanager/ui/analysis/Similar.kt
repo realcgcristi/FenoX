@@ -24,15 +24,16 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.IconToggleButton
 import com.local.filemanager.ui.theme.LoadingBar
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -242,7 +243,7 @@ private fun Shot(
 ) {
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
-  val shape = MaterialTheme.shapes.large
+  val shape = if (LocalAqua.current) RoundedCornerShape(3.dp) else MaterialTheme.shapes.large
   val file = photo.file
   val look = stringResource(R.string.quick_look) + " · " + file.name
   val frame = if (selected) Modifier.border(2.dp, colors.primary, shape) else Modifier
@@ -272,7 +273,7 @@ private fun Shot(
     val label = stringResource(if (kept) R.string.storage_kept else R.string.storage_keep)
     if (kept) {
       Row(
-        Modifier.fillMaxWidth().crystal(selected = true).background(colors.primary.panel(), CircleShape)
+        Modifier.fillMaxWidth().crystal(selected = true).background(colors.primary.panel(), if (LocalAqua.current) shape else CircleShape)
           .padding(horizontal = 6.dp, vertical = 12.dp).semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
       ) {

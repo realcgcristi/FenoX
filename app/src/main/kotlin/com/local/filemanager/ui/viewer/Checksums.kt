@@ -3,7 +3,9 @@ package com.local.filemanager.ui.viewer
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.os.SystemClock
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,12 +18,12 @@ import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.ErrorOutline
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -138,9 +140,11 @@ fun Checksums(path: String, onDismiss: () -> Unit) {
             Text(label, color = color, style = MaterialTheme.typography.labelLarge)
           }
         }
-        hashes.forEach { (name, value) ->
+        hashes.entries.forEachIndexed { index, (name, value) ->
+          val stripe = if (LocalAqua.current && index % 2 == 1) Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)
+            else Modifier
           Row(
-            Modifier.fillMaxWidth().crystal(RoundedCornerShape(18.dp))
+            Modifier.fillMaxWidth().then(stripe).crystal(RoundedCornerShape(18.dp))
               .padding(start = 14.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
@@ -161,7 +165,7 @@ fun Checksums(path: String, onDismiss: () -> Unit) {
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
       if (result != null) TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.refresh)) }
-      TextButton(onClick = onDismiss) {
+      if (!LocalAqua.current) TextButton(onClick = onDismiss) {
         Text(stringResource(if (result == null) R.string.rename_cancel else R.string.properties_close))
       }
     }

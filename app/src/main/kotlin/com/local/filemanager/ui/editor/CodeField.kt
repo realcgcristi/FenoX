@@ -78,6 +78,7 @@ internal class CodeField(context: Context, private val draft: Draft, private val
   private var ready = false
   private var repage = false
   private val margin = (14 * resources.displayMetrics.density).roundToInt()
+  private var ruler: Paint? = null
   private val numbers = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     typeface = Typeface.MONOSPACE
     textAlign = Paint.Align.RIGHT
@@ -151,7 +152,13 @@ internal class CodeField(context: Context, private val draft: Draft, private val
     setPadding(width.roundToInt() + 2 * margin, 0, 0, 0)
   }
 
-  fun configure(mode: SyntaxLanguage?, colors: ColorScheme, syntax: Boolean, wrapLines: Boolean, hit: TextRange?, busy: Boolean) {
+  fun configure(
+    mode: SyntaxLanguage?, colors: ColorScheme, syntax: Boolean, wrapLines: Boolean, hit: TextRange?, busy: Boolean, aqua: Boolean,
+  ) {
+    if ((ruler != null) != aqua) {
+      ruler = if (aqua) Paint() else null
+      invalidate()
+    }
     if (isEnabled == busy) isEnabled = !busy
     if (scheme !== colors || colorful != syntax) {
       scheme = colors
@@ -414,6 +421,15 @@ internal class CodeField(context: Context, private val draft: Draft, private val
     val layout = layout ?: return
     val colors = scheme ?: return
     val x = (scrollX + paddingLeft - margin).toFloat()
+    val edge = x + margin * .5f
+    val strip = ruler
+    if (strip != null) {
+      val top = scrollY.toFloat()
+      strip.color = colors.surfaceVariant.toArgb()
+      canvas.drawRect(scrollX.toFloat(), top, edge, top + height, strip)
+      strip.color = colors.outlineVariant.toArgb()
+      canvas.drawLine(edge, top, edge, top + height, strip)
+    }
     val first = layout.getLineForVertical(scrollY)
     val last = layout.getLineForVertical(scrollY + height)
     for (row in first..last) {
@@ -421,6 +437,10 @@ internal class CodeField(context: Context, private val draft: Draft, private val
       val line = draft.line(offset)
       if (offset != draft.head && draft.start(line) != offset) continue
       val active = !preview && line == draft.row
+      if (active && strip != null) {
+        strip.color = colors.primaryContainer.toArgb()
+        canvas.drawRect(scrollX.toFloat(), layout.getLineTop(row).toFloat(), edge, layout.getLineBottom(row).toFloat(), strip)
+      }
       numbers.isFakeBoldText = active
       numbers.color = (if (active) colors.onSurface else colors.onSurfaceVariant).toArgb()
       canvas.drawText((line + 1).toString(), x, layout.getLineBaseline(row).toFloat(), numbers)

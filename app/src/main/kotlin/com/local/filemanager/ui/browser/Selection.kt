@@ -2,10 +2,14 @@ package com.local.filemanager.ui.browser
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.background
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +52,7 @@ internal fun Selection(
   }
   val bytes = nested?.getOrNull()?.plus(files)
   val locale = LocalResources.current.configuration.locales[0]
+  val aqua = LocalAqua.current
   BrowserSheet(stringResource(R.string.selected_count, entries.size), dismiss) {
     val total = when {
       nested == null -> stringResource(R.string.loading)
@@ -57,9 +62,10 @@ internal fun Selection(
     }
     Detail(total)
     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 340.dp)) {
-      items(entries, key = { it.path }) { entry ->
+      itemsIndexed(entries, key = { _, entry -> entry.path }) { index, entry ->
         Row(
-          Modifier.fillMaxWidth().padding(start = 12.dp, top = 4.dp, bottom = 4.dp),
+          Modifier.fillMaxWidth().then(if (aqua) Modifier.background(finderStripe(index)) else Modifier)
+            .padding(start = 12.dp, top = 4.dp, bottom = 4.dp),
           horizontalArrangement = Arrangement.spacedBy(12.dp),
           verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -87,7 +93,7 @@ internal fun Selection(
       horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
     ) {
       TextButton(onClick = invert) { Text(stringResource(R.string.selection_invert)) }
-      ActionButton(onClick = dismiss) { Text(stringResource(R.string.review_done)) }
+      if (!aqua) ActionButton(onClick = dismiss) { Text(stringResource(R.string.review_done)) }
     }
   }
 }

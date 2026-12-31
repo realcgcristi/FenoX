@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.media
 
+import com.local.filemanager.ui.home.AquaMeter
 import android.net.Uri
 import android.os.Build
 import android.view.TextureView
@@ -18,6 +19,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.AquaCheck as Checkbox
+import com.local.filemanager.ui.theme.BorderButton as OutlinedButton
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -52,7 +60,11 @@ import com.local.filemanager.transfer.stamp
 import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.AquaBar
+import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.AquaTool
 import com.local.filemanager.ui.theme.DialogBars
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.LocalOpaque
 import com.local.filemanager.ui.theme.crystal
 import kotlinx.coroutines.Dispatchers
@@ -138,6 +150,7 @@ internal fun Review(files: List<FileEntry>, onClose: () -> Unit) {
   Dialog(onDismissRequest = ::back, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
     DialogBars()
     BackHandler { back() }
+    val aqua = LocalAqua.current
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.TopCenter) {
       Column(
         Modifier.safeDrawingPadding().widthIn(max = 780.dp).fillMaxHeight().padding(horizontal = 16.dp, vertical = 6.dp),
@@ -145,7 +158,18 @@ internal fun Review(files: List<FileEntry>, onClose: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
       ) {
         val result = outcome
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        if (aqua) Column {
+          AquaTitle(stringResource(R.string.storage_review))
+          AquaBar {
+            AquaTool(R.string.properties_close, ::back, enabled = !busy) {
+              Icon(if (summary && current != null && result == null) Icons.Rounded.ExpandMore else Icons.Rounded.Close, null)
+            }
+            Spacer(Modifier.weight(1f))
+            if (!summary) TextButton(onClick = { summary = true }, enabled = marks.isNotEmpty()) {
+              Text(stringResource(R.string.review_marked, marks.size - excluded.size))
+            }
+          }
+        } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
           IconButton(onClick = ::back, modifier = Modifier.crystal(), enabled = !busy) {
             Icon(if (summary && current != null && result == null) Icons.Rounded.ExpandMore else Icons.Rounded.Close,
               stringResource(R.string.properties_close))
@@ -240,7 +264,7 @@ internal fun Review(files: List<FileEntry>, onClose: () -> Unit) {
             }
           }
           else -> {
-            LinearProgressIndicator(
+            if (aqua) AquaMeter(index.toLong(), files.size.toLong()) else LinearProgressIndicator(
               progress = { index.toFloat() / files.size }, modifier = Modifier.fillMaxWidth(),
             )
             key(current.path) {
@@ -343,7 +367,7 @@ private fun ColumnScope.Card(
       Modifier.fillMaxSize().graphicsLayer {
         translationX = drag
         rotationZ = drag / width * 7f
-      }.clip(RoundedCornerShape(28.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
+      }.clip(RoundedCornerShape(if (LocalAqua.current) 3.dp else 28.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
       contentAlignment = Alignment.Center,
     ) {
       val image = thumb

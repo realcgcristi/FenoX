@@ -19,6 +19,14 @@ import androidx.compose.material.icons.automirrored.rounded.Redo
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.BorderButton as OutlinedButton
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
+import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable

@@ -17,20 +17,20 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -64,6 +64,8 @@ import com.local.filemanager.data.Undo
 import com.local.filemanager.transfer.Companions
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.AquaWindow
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
@@ -200,25 +202,22 @@ private fun BatchSheet(
   val keyboard = LocalSoftwareKeyboardController.current
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
-  val shape = RoundedCornerShape(16.dp)
+  val aqua = LocalAqua.current
+  val shape = RoundedCornerShape(if (aqua) 3.dp else 16.dp)
   val several = remember(entries) {
     val parent = entries.firstOrNull()?.path?.substringBeforeLast('/')
     entries.any { it.path.substringBeforeLast('/') != parent }
   }
-  ModalBottomSheet(
-    onDismissRequest = { if (!busy) dismiss() },
-    sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
-    containerColor = colors.surfaceContainerLow,
-  ) {
-    Column(Modifier.fillMaxWidth().imePadding().padding(horizontal = 16.dp)) {
+  val content = @Composable {
+    Column(Modifier.fillMaxWidth().imePadding()) {
       LazyColumn(
         Modifier.weight(1f, fill = false).fillMaxWidth(),
-        contentPadding = PaddingValues(bottom = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(if (aqua) 1.dp else 6.dp),
       ) {
         item {
           Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.batch_title), Modifier.weight(1f).semantics { heading() }, style = type.titleLarge)
+            if (!aqua) Text(stringResource(R.string.batch_title), Modifier.weight(1f).semantics { heading() }, style = type.titleLarge)
             TextButton(
               onClick = { keyboard?.hide(); presets = true },
               enabled = !busy && (ready || saved), modifier = Modifier.widthIn(max = 148.dp).crystal(),
@@ -285,7 +284,7 @@ private fun BatchSheet(
         itemsIndexed(entries, key = { _, entry -> entry.path }) { index, entry ->
           val row = result?.rows?.getOrNull(index)?.takeIf { input.ready && it.source.path == entry.path }
           Column(
-            Modifier.fillMaxWidth().background(colors.surfaceContainerLowest.panel(), shape).crystal(shape)
+            Modifier.fillMaxWidth().background(if (aqua) finderStripe(index) else colors.surfaceContainerLowest.panel(), shape).crystal(shape)
               .padding(horizontal = 14.dp, vertical = 10.dp),
           ) {
             val label = if (several) folderLabel(File(entry.path)) else entry.name
@@ -306,10 +305,10 @@ private fun BatchSheet(
       if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
       if (plan != null && plan.blocked > 0) Text(
         stringResource(R.string.batch_blocked, plan.blocked),
-        color = colors.error, style = type.bodySmall, modifier = Modifier.padding(vertical = 4.dp),
+        color = colors.error, style = type.bodySmall, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
       )
       Row(
-        Modifier.fillMaxWidth().padding(vertical = 12.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
       ) {
         TextButton(onClick = dismiss, enabled = !busy, modifier = Modifier.crystal()) {
@@ -329,4 +328,11 @@ private fun BatchSheet(
       }
     }
   }
+  if (aqua) {
+    AquaWindow({ if (!busy) dismiss() }, { Text(stringResource(R.string.batch_title)) }) { content() }
+  } else ModalBottomSheet(
+    onDismissRequest = { if (!busy) dismiss() },
+    sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
+    containerColor = colors.surfaceContainerLow,
+  ) { content() }
 }

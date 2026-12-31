@@ -14,6 +14,8 @@ import androidx.compose.runtime.snapshotFlow
 import com.local.filemanager.ui.theme.LocalSounds
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.browser.FinderFeedback
 import com.local.filemanager.ui.theme.turnstile
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
@@ -186,6 +188,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
   val metro = LocalMetro.current
   val aero = LocalAero.current
+  val aqua = LocalAqua.current
   val xmb = com.local.filemanager.ui.theme.LocalXmb.current
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
   val recovering = copyRecovery()
@@ -281,7 +284,7 @@ private fun Destinations(settingsStore: SettingsStore) {
       modifier = Modifier
         .weight(1f)
         .then(
-          if (footer || (aero && feedback.currentSnackbarData != null)) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
+          if (footer || ((aero || aqua) && feedback.currentSnackbarData != null)) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
         ),
     ) {
       CompositionLocalProvider(
@@ -300,10 +303,10 @@ private fun Destinations(settingsStore: SettingsStore) {
         ),
         modifier = Modifier.fillMaxSize(),
         onBack = { goBack() },
-        transitionSpec = { transitionMode.screenTransition(direction, false, metro, aero, currentKey is Browser, xmb) },
-        popTransitionSpec = { transitionMode.screenTransition(direction, true, metro, aero, currentKey is Browser, xmb) },
+        transitionSpec = { transitionMode.screenTransition(direction, false, metro, aero, currentKey is Browser, xmb, aqua) },
+        popTransitionSpec = { transitionMode.screenTransition(direction, true, metro, aero, currentKey is Browser, xmb, aqua) },
         predictivePopTransitionSpec = { edge ->
-          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true, metro, aero, currentKey is Browser, xmb)
+          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true, metro, aero, currentKey is Browser, xmb, aqua)
         },
         entryProvider =
           entryProvider {
@@ -468,10 +471,11 @@ private fun Destinations(settingsStore: SettingsStore) {
           },
       )
       }
-      if (!aero) SnackbarHost(feedback, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
+      if (!aero && !aqua) SnackbarHost(feedback, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
     }
 
     if (aero) AeroFeedback(feedback, footer)
+    if (aqua) FinderFeedback(feedback, footer)
     if (showClipboard) CompositionLocalProvider(LocalTabs provides tabs) { Clipboard(clipboard) }
     if (transfers.isNotEmpty()) {
       TransferBar(transfers, if (showMiniPlayer) Modifier else Modifier.navigationBarsPadding())
@@ -493,7 +497,7 @@ private fun Destinations(settingsStore: SettingsStore) {
 }
 
 private fun TransitionMode.screenTransition(
-  direction: Int, back: Boolean, metro: Boolean, aero: Boolean, folder: Boolean, xmb: Boolean,
+  direction: Int, back: Boolean, metro: Boolean, aero: Boolean, folder: Boolean, xmb: Boolean, aqua: Boolean,
 ): ContentTransform {
   if (this == TransitionMode.Instant) return EnterTransition.None togetherWith ExitTransition.None
   if (xmb) {
@@ -501,6 +505,13 @@ private fun TransitionMode.screenTransition(
     val enter = slideInHorizontally(tween(265)) { sign * it / 3 } + fadeIn(tween(160, 90))
     val exit = slideOutHorizontally(tween(190)) { -sign * it / 3 } + fadeOut(tween(135))
     return enter togetherWith exit
+  }
+  if (aqua) {
+    if (folder) return fadeIn(tween(100)) togetherWith fadeOut(tween(110))
+    val enter = fadeIn(tween(145)) + scaleIn(tween(175), initialScale = .96f)
+    val leave = fadeOut(tween(125)) + scaleOut(tween(150), targetScale = .96f)
+    return if (back) (fadeIn(tween(105)) togetherWith leave).apply { targetContentZIndex = -1f }
+    else enter togetherWith fadeOut(tween(120))
   }
   if (metro) return fadeIn(tween(105, 235)) togetherWith fadeOut(tween(110, 169))
   if (aero) {

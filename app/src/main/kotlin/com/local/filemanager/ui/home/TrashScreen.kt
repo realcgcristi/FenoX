@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.home
 
 import android.text.format.DateUtils
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,23 +21,26 @@ import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RestoreFromTrash
-import androidx.compose.material3.AlertDialog
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.IconButtonDefaults
+import com.local.filemanager.ui.theme.AquaHeader
+import com.local.filemanager.ui.theme.AquaTool
 import com.local.filemanager.ui.theme.LoadingBar
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.SnackbarHost
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -138,13 +142,18 @@ fun TrashScreen(onBack: () -> Unit) {
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh() }
   val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
   val xmb = LocalXmb.current
+  val aqua = LocalAqua.current
   Scaffold(
     containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
-    modifier = if (xmb || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (xmb || aqua || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
       if (xmb) {
         XmbBar(stringResource(R.string.trash), R.drawable.xmb_mp_delete, onBack) { XmbReload({ refresh() }, !busy) }
+      } else if (aqua) {
+        AquaHeader(stringResource(R.string.trash), onBack) {
+          AquaTool(R.string.refresh, { refresh() }, !busy) { Icon(Icons.Rounded.Refresh, null) }
+        }
       } else if (LocalAero.current) {
         AeroHeading(stringResource(R.string.trash), onBack, "Delete") { Reload({ refresh() }, !busy) }
       } else if (LocalGlass.current) {
@@ -177,6 +186,7 @@ fun TrashScreen(onBack: () -> Unit) {
           verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
           if (xmb) Symbol(R.drawable.xmb_mp_delete, Modifier.size(80.dp))
+          else if (aqua) AquaIcon("trash", Modifier.size(74.dp))
           else Icon(Icons.Rounded.DeleteOutline, null, Modifier.size(48.dp))
           Text(
             stringResource(if (entries == null) R.string.trash_unavailable else R.string.trash_empty),
@@ -189,20 +199,20 @@ fun TrashScreen(onBack: () -> Unit) {
         }
         else -> LazyColumn(
           modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-          contentPadding = PaddingValues(start = 16.dp, top = overlap + 16.dp, end = 16.dp, bottom = 16.dp),
-          verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+          contentPadding = if (aqua) PaddingValues(0.dp) else PaddingValues(start = 16.dp, top = overlap + 16.dp, end = 16.dp, bottom = 16.dp),
+          verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else ListItemDefaults.SegmentedGap),
         ) {
           item {
             Text(
               stringResource(R.string.trash_hint),
-              Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
+              Modifier.padding(horizontal = if (aqua) 14.dp else 4.dp, vertical = 12.dp),
               style = MaterialTheme.typography.bodyMedium,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
           }
           if (entries.size > 1) item {
             FlowRow(
-              modifier = Modifier.padding(bottom = 12.dp),
+              modifier = if (aqua) Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 10.dp) else Modifier.padding(bottom = 12.dp),
               horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
               HomeButton(enabled = !busy, onClick = { pending = Change(entries, true) }, tonal = true) {
@@ -218,16 +228,13 @@ fun TrashScreen(onBack: () -> Unit) {
             val parent = file.parent ?: stringResource(R.string.cat_internal_storage)
             val date = DateUtils.formatDateTime(context, item.deleted, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME)
             val target = if (copies[file.name] == 1) file.name else "${file.path}, $date"
-            val shapes = ListItemDefaults.segmentedShapes(index, entries.size)
-            SegmentedListItem(
-              modifier = Modifier.crystal(shapes.shape),
+            CatalogRow(index, entries.size,
               enabled = !busy,
               onClick = { options = item },
               onLongClick = { options = item },
               onLongClickLabel = stringResource(R.string.more_options),
-              shapes = shapes,
-              colors = ListItemDefaults.segmentedColors(containerColor = if (xmb) Color.Transparent
-                else if (LocalAero.current) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel()),
+              color = if (xmb) Color.Transparent
+                else if (LocalAero.current) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
               leadingContent = {
                 if (xmb && item.isDirectory) Symbol(R.drawable.xmb_savedata, Modifier.size(48.dp))
                 else if (item.isDirectory) FolderRowIcon(Modifier.size(32.dp))

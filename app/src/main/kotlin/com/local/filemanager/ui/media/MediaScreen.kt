@@ -3,7 +3,11 @@ package com.local.filemanager.ui.media
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import com.local.filemanager.ui.theme.ActionMenu
+import com.local.filemanager.ui.theme.AquaHeader
+import com.local.filemanager.ui.theme.AquaTool
 import com.local.filemanager.ui.theme.BackHandler
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -45,19 +49,20 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PhotoLibrary
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarResult
@@ -81,6 +86,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -111,6 +118,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -329,8 +337,9 @@ internal fun MediaContent(
   BackHandler(enabled = searchActive) { closeSearch() }
   val metro = LocalMetro.current
   val aero = LocalAero.current
+  val aqua = LocalAqua.current
   val xmb = LocalXmb.current
-  val gallery = (LocalDots.current || metro || aero || xmb) && state.kind != MediaKind.Audio
+  val gallery = (LocalDots.current || metro || aero || aqua || xmb) && state.kind != MediaKind.Audio
   val albums = gallery && !inBucket
   val grid = if (inBucket) files else folders
   val fixed = !xmb && !albums && state.kind != MediaKind.Image
@@ -390,9 +399,9 @@ internal fun MediaContent(
     }.focusRequester(focus).focusable()
   } else Modifier
   val backdrop = rememberGlass().takeIf { state.hasAccess && !empty }
-  val behavior = if (albums && !metro && !aero && !xmb && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
-  val gap = if (xmb) 6.dp else if (metro || aero || !gallery) 8.dp else if (albums) 4.dp else 1.dp
-  val inset = if (metro || xmb) 18.dp else if (gallery && inBucket && !aero) 0.dp else 12.dp
+  val behavior = if (albums && !metro && !aero && !aqua && !xmb && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
+  val gap = if (xmb) 6.dp else if (metro || aero || aqua || !gallery) 8.dp else if (albums) 4.dp else 1.dp
+  val inset = if (metro || xmb) 18.dp else if (gallery && inBucket && !aero && !aqua) 0.dp else 12.dp
   val pinch = if (state.kind == MediaKind.Audio) Modifier else Modifier.pinch { step, center ->
     val info = grid.layoutInfo
     val next = (info.maxSpan + step).coerceIn(2, limit)
@@ -415,7 +424,8 @@ internal fun MediaContent(
   fun menu(open: Boolean, close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     if (xmb) {
       if (open) Options(close, content)
-    } else DropdownMenu(
+    } else if (aqua) ActionMenu(open, close, content)
+    else DropdownMenu(
       expanded = open, onDismissRequest = close,
       modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(), content = content,
     )
@@ -549,6 +559,30 @@ internal fun MediaContent(
                 color = Color.White.copy(.84f))
             }
           }
+        } else if (aqua && !searchActive) {
+          AquaHeader(state.selectedBucket?.name ?: stringResource(mediaTitleRes(state.kind)),
+            if (inBucket) onCloseBucket else onBack) {
+            if (inBucket) AquaTool(R.string.home, onNavigateHome) { HomeBreadcrumbIcon() }
+            if (!empty && state.kind != MediaKind.Audio) AquaTool(R.string.storage_review, onReview) {
+              Icon(Icons.Rounded.PhotoLibrary, null)
+            }
+            AquaTool(R.string.search, { searchActive = true }) { SearchGlyph() }
+            Box {
+              AquaTool(R.string.sort, { sortExpanded = true }) { SortGlyph() }
+              order()
+            }
+            Box {
+              AquaTool(R.string.more_options, { moreExpanded = true }) { MoreGlyph() }
+              options()
+            }
+          }
+          val count = if (inBucket) state.items.size else state.buckets.size
+          Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(horizontal = 12.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(sortLabelRes(sort)), Modifier.weight(1f), style = MaterialTheme.typography.labelSmall,
+              maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(pluralStringResource(R.plurals.items_count, count, count), style = MaterialTheme.typography.bodySmall)
+          }
         } else if (aero && !searchActive) {
           val icon = when (state.kind) {
             MediaKind.Image -> "PhotoLibrary"
@@ -588,7 +622,10 @@ internal fun MediaContent(
             if (searchActive) {
               val focus = remember { FocusRequester() }
               LaunchedEffect(Unit) { focus.requestFocus() }
-              val field = if (LocalGlass.current) Modifier.crystal().padding(horizontal = 12.dp, vertical = 10.dp) else Modifier
+              val capsule = RoundedCornerShape(18.dp)
+              val field = if (aqua) Modifier.padding(vertical = 5.dp).background(MaterialTheme.colorScheme.surface, capsule)
+                .border(1.dp, MaterialTheme.colorScheme.outline, capsule).padding(horizontal = 12.dp, vertical = 7.dp)
+                else if (LocalGlass.current) Modifier.crystal().padding(horizontal = 12.dp, vertical = 10.dp) else Modifier
               BasicTextField(
                 value = state.query,
                 onValueChange = onQueryChange,
@@ -653,7 +690,7 @@ internal fun MediaContent(
             actionIconContentColor = FmAppBarContent,
           ),
         )
-        if (!xmb && !metro && !aero && state.selectedBucket != null && !searchActive) {
+        if (!xmb && !metro && !aero && !aqua && state.selectedBucket != null && !searchActive) {
           Breadcrumb(state.kind, state.selectedBucket.name, backdrop, onNavigateHome, onCloseBucket)
         }
         if (state.loading || state.busy) LoadingBar(Modifier.fillMaxWidth())
@@ -687,7 +724,7 @@ internal fun MediaContent(
           flingBehavior = if (rail) rememberSnapFlingBehavior(grid, SnapPosition.Start) else ScrollableDefaults.flingBehavior(),
           contentPadding = if (rail) PaddingValues(start = 32.dp, top = 6.dp, end = 12.dp,
             bottom = with(density) { (height.toDp() - 92.dp).coerceAtLeast(0.dp) })
-          else if (gallery && inBucket && !metro && !aero && !xmb) PaddingValues(bottom = 8.dp)
+          else if (gallery && inBucket && !metro && !aero && !aqua && !xmb) PaddingValues(bottom = 8.dp)
           else PaddingValues(start = inset, top = overlap + 8.dp, end = inset, bottom = 8.dp),
           horizontalArrangement = Arrangement.spacedBy(gap),
           verticalArrangement = Arrangement.spacedBy(if (gallery) gap else 12.dp),
@@ -831,6 +868,33 @@ private fun MediaCell(
       IconButton(onClick = { onOptions(item, bucket) }, modifier = Modifier.label(R.string.more_options)) {
         Symbol(R.drawable.xmb_glyph_triangle, Modifier.size(22.dp))
       }
+    }
+    return
+  }
+  if (LocalAqua.current) {
+    val type = MaterialTheme.typography
+    val scheme = MaterialTheme.colorScheme
+    val audio = kind == MediaKind.Audio
+    Column(Modifier.fillMaxWidth().then(touch).padding(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+      Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(4.dp)) {
+        val frame = Modifier.fillMaxSize().shadow(3.dp).background(Color.White)
+          .border(1.dp, Color.Black.copy(.35f)).padding(if (audio) 1.dp else 4.dp)
+        if (bucket != null) {
+          Spacer(Modifier.rotate(-6f).then(frame).background(scheme.surfaceContainerHigh))
+          Spacer(Modifier.rotate(5f).then(frame).background(scheme.surfaceContainerHighest))
+        }
+        MediaThumbnail(item, kind, sizePx, frame)
+        if (audio) Spacer(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(
+          Color.White.copy(.24f), Color.Transparent, Color.Black.copy(.12f)))))
+      }
+      Text(bucket?.name ?: item.name, Modifier.padding(top = 5.dp), style = type.labelMedium,
+        maxLines = 2, overflow = TextOverflow.MiddleEllipsis, textAlign = TextAlign.Center)
+      val detail = when {
+        bucket != null -> pluralStringResource(R.plurals.items_count, bucket.count, bucket.count)
+        item.durationMs > 0L -> formatDuration(item.durationMs)
+        else -> formatSize(item.sizeBytes)
+      }
+      Text(detail, style = type.bodySmall, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
     return
   }
@@ -982,6 +1046,12 @@ private fun MediaThumbnail(
         contentScale = ContentScale.Crop,
         modifier = Modifier.fillMaxSize(),
       )
+    } else if (LocalAqua.current) {
+      AquaIcon(when (kind) {
+        MediaKind.Audio -> "disc"
+        MediaKind.Image -> "image"
+        MediaKind.Video -> "video"
+      }, Modifier.fillMaxSize(.82f))
     } else if (LocalXmb.current) {
       Symbol(kind.symbol(false), Modifier.fillMaxSize(.88f))
     } else CompositionLocalProvider(LocalContentColor provides if (metro) Color.White else LocalContentColor.current) {

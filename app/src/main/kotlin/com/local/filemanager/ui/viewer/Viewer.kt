@@ -3,6 +3,7 @@ package com.local.filemanager.ui.viewer
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.rememberTransformableState
@@ -43,22 +44,26 @@ import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenuItem
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
+import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
+import com.local.filemanager.ui.theme.AquaSlider as Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.SnackbarHost
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.AquaHeader
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.alloy
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.AeroHeading
 import androidx.compose.foundation.layout.RowScope
@@ -298,6 +303,8 @@ internal fun Viewer(
           { searching = false; tool = true }
         }
         PdfSearch(file, reader, { searching = false }, recognize)
+      } else if (LocalAqua.current) {
+        AquaHeader(file.name, onBack, commands)
       } else if (LocalAero.current) Column {
         AeroHeading(file.name, onBack, if (pdf) "Article" else "Image")
         AeroStrip { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, content = commands) }
@@ -325,7 +332,10 @@ internal fun Viewer(
       ) { reader.jump(it) }
     },
   ) { padding ->
-    Box(Modifier.fillMaxSize().source(backdrop).ground().padding(padding), contentAlignment = Alignment.Center) {
+    val workbench = if (LocalAqua.current && (reader != null || image != null)) {
+      Modifier.background(colors.surfaceContainerHighest)
+    } else Modifier
+    Box(Modifier.fillMaxSize().source(backdrop).ground().padding(padding).then(workbench), contentAlignment = Alignment.Center) {
       when {
         failed -> Column(
           Modifier.padding(24.dp),
@@ -333,12 +343,15 @@ internal fun Viewer(
           verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
           Text(stringResource(R.string.viewer_failed), style = MaterialTheme.typography.titleMedium)
-          Button(
-            onClick = copy?.save ?: { launch(false) },
+          val open = copy?.save ?: { launch(false) }
+          val label = stringResource(if (copy == null) R.string.action_open_with else R.string.editor_copy)
+          if (LocalAqua.current) ActionButton(open) { Text(label) }
+          else Button(
+            onClick = open,
             modifier = Modifier.crystal(selected = true),
             colors = if (glass) ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = colors.onPrimary)
               else ButtonDefaults.buttonColors(),
-          ) { Text(stringResource(if (copy == null) R.string.action_open_with else R.string.editor_copy)) }
+          ) { Text(label) }
         }
         reader != null -> Continuous(reader)
         image == null -> CircularProgressIndicator()
@@ -423,14 +436,19 @@ internal fun Pages(
 ) {
   var preview by remember(page) { mutableIntStateOf(page) }
   val label = stringResource(R.string.viewer_page, preview + 1, count)
-  val padding = if (compact) 4.dp else 12.dp
-  Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(padding), contentAlignment = Alignment.Center) {
+  val aqua = LocalAqua.current
+  val footer = when {
+    aqua && compact -> Modifier.padding(horizontal = 10.dp)
+    aqua -> Modifier.alloy().navigationBarsPadding().padding(horizontal = 4.dp)
+    else -> Modifier.navigationBarsPadding().padding(if (compact) 4.dp else 12.dp)
+  }
+  Box(Modifier.fillMaxWidth().then(footer), contentAlignment = Alignment.Center) {
     Surface(
       modifier = Modifier.widthIn(max = 520.dp).then(modifier),
-      shape = if (LocalMetro.current || LocalAero.current) MaterialTheme.shapes.large else RoundedCornerShape(32.dp),
-      color = if (LocalGlass.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
+      shape = if (aqua || LocalMetro.current || LocalAero.current) MaterialTheme.shapes.large else RoundedCornerShape(32.dp),
+      color = if (aqua || LocalGlass.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
     ) {
-      Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+      Row(if (aqua) Modifier else Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
         if (count > 1) {
           if (!compact) IconButton(modifier = Modifier.crystal(), enabled = page > 0, onClick = { onPage(page - 1) }) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.player_previous))

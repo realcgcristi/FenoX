@@ -20,12 +20,12 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
-import androidx.compose.material3.DropdownMenuItem
+import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import com.local.filemanager.ui.theme.PlayerPanel
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,8 +64,8 @@ internal fun Queue(state: AudioPlaybackState) {
   }
   if (!open || tracks.isEmpty()) return
   val glass = LocalGlass.current
-  ModalBottomSheet(onDismissRequest = { open = false }) {
-    Text(label, Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleLarge)
+  PlayerPanel(label, { open = false }) {
+    if (!aqua) Text(label, Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleLarge)
     if (state.shuffle) {
       Text(
         stringResource(R.string.queue_shuffle),
@@ -75,8 +75,8 @@ internal fun Queue(state: AudioPlaybackState) {
     }
     LazyColumn(
       state = rememberLazyListState(state.currentIndex.coerceIn(tracks.indices)),
-      modifier = Modifier.padding(12.dp),
-      verticalArrangement = Arrangement.spacedBy(if (glass) 6.dp else 2.dp),
+      modifier = Modifier.padding(if (aqua) 0.dp else 12.dp),
+      verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else if (glass) 6.dp else 2.dp),
     ) {
       itemsIndexed(tracks, key = { _, track -> track.mediaId }) { index, track ->
         val current = index == state.currentIndex
@@ -86,7 +86,8 @@ internal fun Queue(state: AudioPlaybackState) {
         Surface(
           modifier = (if (LocalMotion.current) Modifier.animateItem() else Modifier).crystal(shape, selected = current),
           shape = shape,
-          color = if (glass) Color.Transparent else if (current) colors.primaryContainer else colors.surface,
+          color = if (glass) Color.Transparent else if (current) colors.primaryContainer
+            else if (aqua && index % 2 == 1) colors.surfaceContainerLow else colors.surface,
           contentColor = if (glass && current) colors.onPrimary else colors.onSurface,
         ) {
           Row(

@@ -34,19 +34,19 @@ import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilledTonalIconButton
+import com.local.filemanager.ui.theme.TonalAction as FilledTonalButton
+import com.local.filemanager.ui.theme.TonalTool as FilledTonalIconButton
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import com.local.filemanager.ui.theme.PlayerPanel
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
+import com.local.filemanager.ui.theme.PreferenceSwitch as Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -386,9 +386,9 @@ private fun Lyric(
 private fun Options(
   online: Boolean, change: (Boolean) -> Unit, timed: Boolean, offset: Int, adjust: (Int) -> Unit, close: () -> Unit,
 ) {
-  ModalBottomSheet(onDismissRequest = close) {
+  PlayerPanel(stringResource(R.string.lyrics_options), close) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
-      Text(stringResource(R.string.lyrics_options), style = MaterialTheme.typography.titleLarge)
+      if (!LocalAqua.current) Text(stringResource(R.string.lyrics_options), style = MaterialTheme.typography.titleLarge)
       Row(
         Modifier.fillMaxWidth().toggleable(online, role = Role.Switch, onValueChange = change).padding(vertical = 18.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),

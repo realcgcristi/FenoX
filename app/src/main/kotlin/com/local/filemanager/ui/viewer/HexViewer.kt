@@ -1,6 +1,11 @@
 package com.local.filemanager.ui.viewer
 
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Color
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.alloy
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,17 +30,17 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Tag
-import androidx.compose.material3.AlertDialog
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -127,12 +132,14 @@ fun HexViewer(path: String, onBack: () -> Unit) {
         true
       }.focusRequester(focus).focusable(),
   ) {
-    Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    val aqua = LocalAqua.current
+    if (aqua) AquaTitle(file.name)
+    Row(Modifier.fillMaxWidth().then(if (aqua) Modifier.alloy() else Modifier.padding(8.dp)), verticalAlignment = Alignment.CenterVertically) {
       IconButton(onClick = onBack, modifier = Modifier.crystal()) {
         Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.player_back))
       }
       Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-        Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+        if (!aqua) Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         val label = stringResource(R.string.hex_viewer)
         Text(if (page == null) label else "$label  ·  ${formatSize(page.size)}", style = MaterialTheme.typography.bodySmall)
       }
@@ -152,10 +159,10 @@ fun HexViewer(path: String, onBack: () -> Unit) {
       }
     }
     if (page != null && page.size > 0) {
-      val shape = RoundedCornerShape(32.dp)
+      val shape = RoundedCornerShape(if (aqua) 0.dp else 32.dp)
       Surface(
-        modifier = Modifier.padding(12.dp).crystal(shape),
-        color = MaterialTheme.colorScheme.surfaceContainer.panel(), shape = shape,
+        modifier = if (aqua) Modifier.alloy() else Modifier.padding(12.dp).crystal(shape),
+        color = if (aqua) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer.panel(), shape = shape,
       ) {
         Row(
           Modifier.fillMaxWidth().padding(4.dp),
@@ -261,7 +268,8 @@ private fun Bytes(page: Page, offset: Long) {
                   withStyle(if (i == position) selected else muted) { append(if (byte in 32..126) byte.toChar() else '.') }
                 }
               }
-              Text(line, style = style, softWrap = false)
+              val stripe = if (index % 2 == 1 && LocalAqua.current) Modifier.background(colors.surfaceContainerLow) else Modifier
+              Text(line, stripe, style = style, softWrap = false)
             }
           }
         }

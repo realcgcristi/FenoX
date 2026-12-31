@@ -266,7 +266,7 @@ private fun TransferField(label: Int, value: String) {
 }
 
 @Composable
-private fun TransferDetails(transfer: Transfer, progress: Progress) {
+internal fun TransferDetails(transfer: Transfer, progress: Progress) {
   Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
     TransferField(R.string.batch_name, progress.file)
     val root = Environment.getExternalStorageDirectory()

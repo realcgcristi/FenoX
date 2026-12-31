@@ -16,9 +16,11 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Tune
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.LoadingBar
+import com.local.filemanager.ui.theme.LocalAqua
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -111,7 +113,7 @@ fun Metadata(path: String, onSaved: () -> Unit = {}, onDismiss: () -> Unit) {
       }
     }
     failure?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
-    TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
+    if (!LocalAqua.current) TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
       Text(stringResource(if (saving) R.string.rename_cancel else R.string.properties_close))
     }
   }
@@ -122,11 +124,15 @@ private fun Value(icon: ImageVector, vararg lines: String?) {
   val text = lines.filterNotNull().filter { it.isNotBlank() }
   if (text.isEmpty()) return
   Row(
-    Modifier.fillMaxWidth().crystal(RoundedCornerShape(18.dp)).padding(14.dp),
+    Modifier.fillMaxWidth().crystal(RoundedCornerShape(18.dp)).padding(if (LocalAqua.current) 10.dp else 14.dp),
     horizontalArrangement = Arrangement.spacedBy(16.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Icon(icon, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-    Text(text.joinToString("\n"), style = MaterialTheme.typography.bodyMedium)
+    if (LocalAqua.current) Column {
+      Text(text.first(), style = MaterialTheme.typography.titleSmall)
+      for (detail in text.drop(1)) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    } else Text(text.joinToString("\n"), style = MaterialTheme.typography.bodyMedium)
   }
+  if (LocalAqua.current) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 }

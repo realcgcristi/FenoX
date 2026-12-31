@@ -105,7 +105,8 @@ internal fun HomeButton(
   tonal: Boolean = false,
   content: @Composable RowScope.() -> Unit,
 ) {
-  if (LocalAero.current) AeroButton(onClick, modifier, enabled, content)
+  if (LocalAqua.current) AquaButton(onClick, modifier, enabled, content = content)
+  else if (LocalAero.current) AeroButton(onClick, modifier, enabled, content)
   else if (tonal) FilledTonalButton(onClick, modifier.crystal(), enabled, colors = actionColors(tonal = true), content = content)
   else Button(onClick, modifier.crystal(selected = enabled), enabled, colors = actionColors(), content = content)
 }

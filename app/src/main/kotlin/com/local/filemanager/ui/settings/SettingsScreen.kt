@@ -58,7 +58,7 @@ import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.Switch
+import com.local.filemanager.ui.theme.PreferenceSwitch as Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults

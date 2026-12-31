@@ -10,6 +10,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -101,14 +103,16 @@ internal fun Clipboard(
   val metro = com.local.filemanager.ui.theme.LocalMetro.current
   val aero = LocalAero.current
   val xmb = LocalXmb.current
-  val shape = RoundedCornerShape(if (metro || aero || xmb) 0.dp else 32.dp)
-  Box(Modifier.fillMaxWidth().then(if (aero) Modifier.aeroPane() else Modifier)
-    .navigationBarsPadding().then(if (metro || aero || xmb) Modifier else Modifier.padding(horizontal = 12.dp, vertical = 8.dp)),
+  val aqua = LocalAqua.current
+  val flat = metro || aero || xmb || aqua
+  val shape = RoundedCornerShape(if (flat) 0.dp else 32.dp)
+  Box(Modifier.fillMaxWidth().then(if (aero) Modifier.aeroPane() else if (aqua) Modifier.alloy() else Modifier)
+    .navigationBarsPadding().then(if (flat) Modifier else Modifier.padding(horizontal = 12.dp, vertical = 8.dp)),
     contentAlignment = Alignment.Center) {
     Surface(
       modifier = Modifier.widthIn(max = 530.dp).fillMaxWidth().glass(backdrop, shape),
-      color = if (aero) androidx.compose.ui.graphics.Color.Transparent else colors.surfaceContainerHigh.panel(), shape = shape,
-      shadowElevation = if (LocalGlass.current || metro || aero || xmb) 0.dp else 4.dp,
+      color = if (aero || aqua) androidx.compose.ui.graphics.Color.Transparent else colors.surfaceContainerHigh.panel(), shape = shape,
+      shadowElevation = if (LocalGlass.current || flat) 0.dp else 4.dp,
     ) {
       Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(
@@ -130,7 +134,11 @@ internal fun Clipboard(
               maxLines = if (blocked == null) 1 else 2, overflow = TextOverflow.MiddleEllipsis)
           }
         }
-        if (folder != null && xmb) {
+        if (folder != null && aqua) {
+          ActionButton(paste, Modifier.widthIn(max = 132.dp), writable && blocked == null) {
+            Text(action, maxLines = 2, overflow = TextOverflow.Ellipsis)
+          }
+        } else if (folder != null && xmb) {
           TextButton(onClick = paste, enabled = writable && blocked == null) {
             Symbol(R.drawable.xmb_glyph_cross, Modifier.size(22.dp))
             Text(action, Modifier.padding(start = 4.dp).widthIn(max = 108.dp), maxLines = 2,

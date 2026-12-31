@@ -23,15 +23,14 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.CircularProgressIndicator
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import com.local.filemanager.ui.theme.LoadingBar
-import androidx.compose.material3.ListItemDefaults
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.SnackbarHost
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,10 +55,10 @@ import com.local.filemanager.data.StorageItem
 import com.local.filemanager.data.StorageRows
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.FileOptions
+import com.local.filemanager.ui.home.CatalogRow
 import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.Thumbnail
-import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.viewer.QuickLook
@@ -184,16 +183,17 @@ private fun Contents(
 
   val percent = remember { NumberFormat.getPercentInstance() }
   val colors = MaterialTheme.colorScheme
-  val surface = ListItemDefaults.segmentedColors(containerColor = colors.surfaceContainer.panel())
+  val aqua = LocalAqua.current
+  val surface = colors.surfaceContainer.panel()
   BoxWithConstraints(Modifier.widthIn(max = 760.dp).fillMaxSize()) {
     val height = (maxHeight * 0.46f).coerceIn(156.dp, 360.dp)
     LazyColumn(
       state = list,
-      contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
-      verticalArrangement = Arrangement.spacedBy(3.dp),
+      contentPadding = if (aqua) PaddingValues(0.dp) else PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+      verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else 3.dp),
     ) {
       item {
-        Column(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = if (aqua) 12.dp else 0.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
           Text(stringResource(R.string.size_with_count, formatSize(folder.bytes), rows.size), style = MaterialTheme.typography.headlineSmall)
           if (folder.bytes > 0) Mosaic(
             folder, Modifier.fillMaxWidth().height(height), ready, ::visit, { options = it },
@@ -207,11 +207,7 @@ private fun Contents(
       items(rows.size, key = { rows.items[it].path }) { index ->
         val item = rows.items[index]
         val entry = rows[index]
-        val shapes = ListItemDefaults.segmentedShapes(index, rows.size)
-        SegmentedListItem(
-          modifier = Modifier.crystal(shapes.shape),
-          shapes = shapes,
-          colors = surface,
+        CatalogRow(index, rows.size, surface,
           enabled = ready,
           onClick = { if (item.folder) enter(item.path) else open(entry, rows) },
           onLongClick = { options = index },
@@ -302,7 +298,7 @@ private fun Mosaic(folder: Folder, modifier: Modifier, enabled: Boolean, visit: 
         else -> colors.outlineVariant to colors.onSurface
       }
       val size = minOf(box.width, box.height)
-      val shape = RoundedCornerShape(minOf(14f, size / 5).dp)
+      val shape = RoundedCornerShape(if (LocalAqua.current) 2.dp else minOf(14f, size / 5).dp)
       val hit = if (size >= 50) Modifier.combinedClickable(
         enabled = enabled,
         onClick = { visit(index) },

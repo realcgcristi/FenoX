@@ -1,6 +1,33 @@
 package com.local.filemanager.ui.theme
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.local.filemanager.R
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -79,6 +106,11 @@ internal fun Modifier.alloy(title: Boolean = false): Modifier {
 
 @Composable
 internal fun AquaTitle(title: String, modifier: Modifier = Modifier) {
+  AquaTitle(modifier) { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+}
+
+@Composable
+internal fun AquaTitle(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
   val night = AquaNight
   Box(modifier.fillMaxWidth().alloy(true).heightIn(min = 32.dp).padding(horizontal = 10.dp)) {
     Canvas(Modifier.size(54.dp, 16.dp).align(Alignment.CenterStart)) {
@@ -93,10 +125,13 @@ internal fun AquaTitle(title: String, modifier: Modifier = Modifier) {
           androidx.compose.ui.geometry.Size(r * 1.04f, r * .54f))
       }
     }
-    Text(title, Modifier.align(Alignment.Center).padding(horizontal = 57.dp).semantics { heading() },
-      maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface,
-      style = MaterialTheme.typography.titleSmall.copy(shadow = Shadow(
-        if (night) Color.Black else Color.White, Offset(0f, 1.6f), .5f)))
+    Box(Modifier.align(Alignment.Center).padding(horizontal = 57.dp, vertical = 4.dp).semantics { heading() }) {
+      val style = MaterialTheme.typography.titleSmall.copy(shadow = Shadow(
+        if (night) Color.Black else Color.White, Offset(0f, 1.6f), .5f))
+      CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+        ProvideTextStyle(style, content)
+      }
+    }
   }
 }
 
@@ -129,17 +164,25 @@ internal fun Modifier.bezel(pressed: Boolean = false, active: Boolean = false): 
 
 @Composable
 internal fun AquaButton(
-  click: () -> Unit, modifier: Modifier, enabled: Boolean, content: @Composable RowScope.() -> Unit,
+  click: () -> Unit, modifier: Modifier, enabled: Boolean, primary: Boolean = true,
+  content: @Composable RowScope.() -> Unit,
 ) {
   val source = remember { MutableInteractionSource() }
   val down by source.collectIsPressedAsState()
-  val ink = if (enabled) Color.White else MaterialTheme.colorScheme.onSurface.copy(.45f)
+  val ink = when {
+    !enabled -> MaterialTheme.colorScheme.onSurface.copy(.45f)
+    down || primary -> Color.White
+    else -> MaterialTheme.colorScheme.onSurface
+  }
   Box(modifier.heightIn(min = 48.dp).clickable(source, null, enabled, role = Role.Button, onClick = click),
     contentAlignment = Alignment.Center) {
-    Row(Modifier.bezel(pressed = down, active = enabled).heightIn(min = 32.dp).padding(horizontal = 16.dp, vertical = 5.dp),
+    Row(Modifier.bezel(pressed = down, active = enabled && primary).heightIn(min = 32.dp).padding(horizontal = 12.dp, vertical = 5.dp),
       verticalAlignment = Alignment.CenterVertically) {
       CompositionLocalProvider(LocalContentColor provides ink) {
-        ProvideTextStyle(MaterialTheme.typography.labelLarge) { content() }
+        val label = MaterialTheme.typography.labelLarge
+        ProvideTextStyle(if (primary && enabled) label.copy(shadow = Shadow(Color.Black.copy(.58f), Offset(0f, 1f), 1f)) else label) {
+          content()
+        }
       }
     }
   }
@@ -160,4 +203,523 @@ internal fun AquaTool(
       CompositionLocalProvider(LocalContentColor provides if (enabled) ink else ink.copy(.42f), content = content)
     }
   }
+}
+
+@Composable
+internal fun AquaHeader(
+  title: String, back: () -> Unit, actions: @Composable RowScope.() -> Unit = {},
+) {
+  Column(Modifier.background(if (AquaNight) Color(0xFF626368) else Color(0xFFE9E9E9)).statusBarsPadding()) {
+    AquaTitle(title)
+    AquaBar {
+      Spacer(Modifier.width(4.dp))
+      AquaTool(R.string.navigate_up, back) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null) }
+      Row(Modifier.weight(1f).padding(horizontal = 4.dp).horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically, content = actions)
+    }
+  }
+}
+
+@Composable
+internal fun AquaWindow(
+  dismiss: () -> Unit,
+  title: @Composable () -> Unit,
+  actions: (@Composable () -> Unit)? = null,
+  modifier: Modifier = Modifier,
+  properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
+  content: @Composable ColumnScope.() -> Unit,
+) {
+  Dialog(onDismissRequest = dismiss, properties = properties) {
+    DialogBars()
+    val scheme = MaterialTheme.colorScheme
+    val animate = LocalMotion.current
+    val progress = remember { Animatable(if (animate) 0f else 1f) }
+    LaunchedEffect(Unit) { if (animate) progress.animateTo(1f, tween(175)) }
+    Surface(
+      modifier = Modifier.widthIn(max = 530.dp).fillMaxWidth().padding(14.dp).graphicsLayer {
+        alpha = .3f + .7f * progress.value
+        translationY = -18.dp.toPx() * (1f - progress.value)
+        scaleX = .975f + progress.value * .025f
+        scaleY = scaleX
+      }.then(modifier),
+      color = scheme.surfaceVariant, contentColor = scheme.onSurface, shape = RoundedCornerShape(8.dp),
+      border = BorderStroke(1.dp, Color.Black.copy(.48f)), shadowElevation = 18.dp,
+    ) {
+      Column {
+        AquaTitle(content = title)
+        HorizontalDivider(color = Color.Black.copy(.37f))
+        Column(Modifier.weight(1f, false).fillMaxWidth(), content = content)
+        if (actions != null) {
+          HorizontalDivider(color = scheme.outlineVariant)
+          FlowRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalArrangement = Arrangement.spacedBy(2.dp)) { actions() }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+internal fun AquaSheet(title: String, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+  AquaWindow(dismiss, { Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis) }, {
+    AquaButton(dismiss, Modifier, true) { Text(stringResource(R.string.properties_close)) }
+  }) {
+    Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
+      .verticalScroll(rememberScrollState()).padding(vertical = 4.dp), content = content)
+  }
+}
+
+@Composable
+internal fun WindowPrompt(
+  onDismissRequest: () -> Unit, confirmButton: @Composable () -> Unit,
+  modifier: Modifier = Modifier, dismissButton: (@Composable () -> Unit)? = null,
+  title: (@Composable () -> Unit)? = null, text: (@Composable () -> Unit)? = null,
+  shape: Shape = AlertDialogDefaults.shape,
+  containerColor: Color = AlertDialogDefaults.containerColor,
+  titleContentColor: Color = AlertDialogDefaults.titleContentColor,
+  textContentColor: Color = AlertDialogDefaults.textContentColor,
+  properties: DialogProperties? = null,
+) {
+  if (!LocalAqua.current) {
+    AlertDialog(onDismissRequest, confirmButton, modifier, dismissButton, title = title, text = text,
+      shape = shape, containerColor = containerColor, titleContentColor = titleContentColor,
+      textContentColor = textContentColor, properties = properties ?: DialogProperties())
+    return
+  }
+  AquaWindow(onDismissRequest, { if (title != null) title() else Text(stringResource(R.string.app_name)) },
+    { dismissButton?.invoke(); confirmButton() }, modifier,
+    properties ?: DialogProperties(usePlatformDefaultWidth = false)) {
+    if (text != null) {
+      Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+        ProvideTextStyle(MaterialTheme.typography.bodyMedium, content = text)
+      }
+    }
+  }
+}
+
+@Composable
+internal fun PearlButton(
+  onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+  shape: Shape = ButtonDefaults.textShape, contentPadding: PaddingValues = ButtonDefaults.TextButtonContentPadding,
+  content: @Composable RowScope.() -> Unit,
+) {
+  if (LocalAqua.current) AquaButton(onClick, modifier, enabled, primary = false, content = content)
+  else TextButton(onClick, modifier, enabled, shape = shape, contentPadding = contentPadding, content = content)
+}
+
+@Composable
+internal fun BorderButton(
+  onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+  contentPadding: PaddingValues = ButtonDefaults.ContentPadding, content: @Composable RowScope.() -> Unit,
+) {
+  if (LocalAqua.current) AquaButton(onClick, modifier, enabled, primary = false, content = content)
+  else OutlinedButton(onClick, modifier, enabled, contentPadding = contentPadding, content = content)
+}
+
+@Composable
+internal fun ToolButton(
+  onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+  colors: IconButtonColors = IconButtonDefaults.iconButtonColors(), content: @Composable () -> Unit,
+) {
+  if (!LocalAqua.current) {
+    IconButton(onClick, modifier, enabled, colors = colors, content = content)
+    return
+  }
+  val source = remember { MutableInteractionSource() }
+  val down by source.collectIsPressedAsState()
+  Box(modifier.size(48.dp).clickable(source, null, enabled, role = Role.Button, onClick = onClick),
+    contentAlignment = Alignment.Center) {
+    Box(Modifier.size(40.dp, 31.dp).bezel(down), contentAlignment = Alignment.Center) {
+      val ink = if (down) Color.White else MaterialTheme.colorScheme.onSurface
+      CompositionLocalProvider(LocalContentColor provides if (enabled) ink else ink.copy(.42f), content = content)
+    }
+  }
+}
+
+@Composable
+internal fun MenuEntry(
+  text: @Composable () -> Unit, onClick: () -> Unit, modifier: Modifier = Modifier,
+  leadingIcon: (@Composable () -> Unit)? = null, trailingIcon: (@Composable () -> Unit)? = null, enabled: Boolean = true,
+) {
+  if (!LocalAqua.current) {
+    DropdownMenuItem(text, onClick, modifier, leadingIcon, trailingIcon, enabled)
+    return
+  }
+  val source = remember { MutableInteractionSource() }
+  val pressed by source.collectIsPressedAsState()
+  val hover by source.collectIsHoveredAsState()
+  val focused by source.collectIsFocusedAsState()
+  val active = enabled && (pressed || hover || focused)
+  val ink = if (active) Color.White else MaterialTheme.colorScheme.onSurface
+  Row(modifier.fillMaxWidth().heightIn(min = 48.dp).then(if (active) Modifier.background(selection) else Modifier)
+    .clickable(source, null, enabled, role = Role.Button, onClick = onClick)
+    .padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    CompositionLocalProvider(LocalContentColor provides if (enabled) ink else ink.copy(.47f)) {
+      if (leadingIcon != null) Box(Modifier.size(23.dp), contentAlignment = Alignment.Center) { leadingIcon() }
+      Box(Modifier.weight(1f)) { ProvideTextStyle(MaterialTheme.typography.bodyMedium, content = text) }
+      trailingIcon?.invoke()
+    }
+  }
+}
+
+internal val selection = Brush.verticalGradient(listOf(Color(0xFF437FCE), Color(0xFF2259B4)))
+
+@Composable
+internal fun AquaMenu(expanded: Boolean, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+  val colors = MaterialTheme.colorScheme
+  DropdownMenu(expanded, dismiss, modifier = Modifier.widthIn(min = 184.dp, max = 330.dp),
+    shape = RoundedCornerShape(6.dp), containerColor = colors.surface.copy(.985f),
+    tonalElevation = 0.dp, shadowElevation = 12.dp,
+    border = BorderStroke(1.dp, colors.outline.copy(.67f)), content = content)
+}
+
+@Composable
+internal fun AquaCheck(
+  checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier: Modifier = Modifier,
+  enabled: Boolean = true,
+) {
+  if (!LocalAqua.current) {
+    Checkbox(checked, onCheckedChange, modifier, enabled)
+    return
+  }
+  val touch = if (onCheckedChange == null) Modifier else Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+    .toggleable(checked, enabled, Role.Checkbox, onCheckedChange)
+  Box(modifier.then(touch).alpha(if (enabled) 1f else .45f), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(20.dp).bezel(active = checked), contentAlignment = Alignment.Center) {
+      if (checked) Icon(Icons.Rounded.Check, null, Modifier.size(18.dp), tint = Color.White)
+    }
+  }
+}
+
+@Composable
+internal fun AquaRadio(
+  selected: Boolean, onClick: (() -> Unit)?, modifier: Modifier = Modifier,
+  colors: RadioButtonColors = RadioButtonDefaults.colors(),
+) {
+  if (!LocalAqua.current) {
+    RadioButton(selected, onClick, modifier, colors = colors)
+    return
+  }
+  val touch = if (onClick == null) Modifier else Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+    .selectable(selected, role = Role.RadioButton, onClick = onClick)
+  val brush = if (selected) aquaBlue else if (AquaNight) graphite else pearl
+  Box(modifier.then(touch), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(20.dp).border(1.dp, Color.Black.copy(.48f), CircleShape).background(brush, CircleShape),
+      contentAlignment = Alignment.Center) {
+      if (selected) Spacer(Modifier.size(8.dp).background(Color.White, CircleShape))
+    }
+  }
+}
+
+@Composable
+internal fun PreferenceSwitch(
+  checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, colors: SwitchColors = SwitchDefaults.colors(),
+) {
+  if (LocalAqua.current) AquaCheck(checked, onCheckedChange)
+  else Switch(checked, onCheckedChange, colors = colors)
+}
+
+@Composable
+internal fun ScopeButton(
+  selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit,
+  modifier: Modifier = Modifier, enabled: Boolean = true,
+  leadingIcon: (@Composable () -> Unit)? = null, trailingIcon: (@Composable () -> Unit)? = null,
+  shape: Shape = FilterChipDefaults.shape, colors: SelectableChipColors = FilterChipDefaults.filterChipColors(),
+  border: BorderStroke? = FilterChipDefaults.filterChipBorder(enabled, selected),
+) {
+  if (!LocalAqua.current) {
+    FilterChip(selected, onClick, label, modifier, enabled, leadingIcon, trailingIcon,
+      shape = shape, colors = colors, border = border)
+    return
+  }
+  val source = remember { MutableInteractionSource() }
+  val down by source.collectIsPressedAsState()
+  Box(modifier.heightIn(min = 48.dp).semantics { this.selected = selected }
+    .clickable(source, null, enabled, role = Role.Button, onClick = onClick)
+    .alpha(if (enabled) 1f else .46f), contentAlignment = Alignment.Center) {
+    Row(Modifier.bezel(pressed = selected || down).heightIn(min = 32.dp).padding(horizontal = 10.dp, vertical = 4.dp),
+      horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+      CompositionLocalProvider(LocalContentColor provides if (down || selected) Color.White else MaterialTheme.colorScheme.onSurface) {
+        if (leadingIcon != null) Box(Modifier.size(17.dp)) { leadingIcon() }
+        ProvideTextStyle(MaterialTheme.typography.labelMedium, label)
+        if (trailingIcon != null) Box(Modifier.size(18.dp)) { trailingIcon() }
+      }
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun AquaSlider(
+  value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+  valueRange: ClosedFloatingPointRange<Float> = 0f..1f, onValueChangeFinished: (() -> Unit)? = null,
+  colors: SliderColors = SliderDefaults.colors(), interactionSource: MutableInteractionSource? = null,
+) {
+  val source = interactionSource ?: remember { MutableInteractionSource() }
+  if (!LocalAqua.current) {
+    Slider(value, onValueChange, modifier, enabled, valueRange, onValueChangeFinished = onValueChangeFinished,
+      colors = colors, interactionSource = source)
+    return
+  }
+  val state = key(valueRange) { rememberSliderState(value, 0, valueRange) }
+  state.value = value
+  Slider(
+    state = state, onValueChange = onValueChange, onValueChangeFinished = onValueChangeFinished,
+    modifier = modifier.alpha(if (enabled) 1f else .45f), enabled = enabled, interactionSource = source,
+    thumb = {
+      Spacer(Modifier.size(20.dp).border(1.dp, Color.Black.copy(.6f), CircleShape).background(pearl, CircleShape))
+    },
+    track = {
+      val filled = ((value - valueRange.start) / (valueRange.endInclusive - valueRange.start).coerceAtLeast(.0001f)).coerceIn(0f, 1f)
+      Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(inset).border(1.dp, Color.Black.copy(.45f), CircleShape)) {
+        Spacer(Modifier.fillMaxWidth(filled).fillMaxHeight().background(aquaBlue))
+      }
+    },
+  )
+}
+
+@Composable
+internal fun Spinner(
+  modifier: Modifier = Modifier, color: Color = ProgressIndicatorDefaults.circularColor,
+  strokeWidth: Dp = ProgressIndicatorDefaults.CircularStrokeWidth,
+) {
+  if (!LocalAqua.current) {
+    CircularProgressIndicator(modifier, color, strokeWidth)
+    return
+  }
+  val shade = LocalContentColor.current
+  val phase = phase()
+  Canvas(modifier.size(26.dp).progressSemantics()) {
+    val r = size.minDimension / 2
+    for (i in 0..11) {
+      val intensity = ((12 + i - (phase() * 12).toInt()) % 12 + 1) / 12f
+      rotate(30f * i) {
+        drawLine(shade.copy(alpha = intensity), center - Offset(0f, r * .46f),
+          center - Offset(0f, r * .9f), r * .16f, StrokeCap.Round)
+      }
+    }
+  }
+}
+
+@Composable
+private fun phase(): () -> Float {
+  if (!LocalMotion.current) return { 0f }
+  val animation = rememberInfiniteTransition(label = "activity")
+  val value = animation.animateFloat(0f, 1f, infiniteRepeatable(tween(840, easing = LinearEasing)), label = "phase")
+  return { value.value }
+}
+
+@Composable
+internal fun Meter(
+  modifier: Modifier = Modifier, color: Color = ProgressIndicatorDefaults.linearColor,
+  trackColor: Color = ProgressIndicatorDefaults.linearTrackColor,
+  strokeCap: StrokeCap = ProgressIndicatorDefaults.LinearStrokeCap,
+) {
+  if (!LocalAqua.current) {
+    LinearProgressIndicator(modifier, color, trackColor, strokeCap)
+    return
+  }
+  val stripes = phase()
+  Canvas(modifier.fillMaxWidth().height(11.dp).clip(CircleShape).background(aquaBlue)
+    .border(1.dp, Color.Black.copy(.36f), CircleShape).progressSemantics()) {
+    val gap = 16.dp.toPx()
+    var x = (stripes() - 1f) * gap
+    while (x <= size.width + size.height) {
+      drawLine(Color.White.copy(.28f), Offset(x, 0f), Offset(x - size.height, size.height), gap / 2)
+      x += gap
+    }
+  }
+}
+
+@Composable
+internal fun Meter(
+  progress: () -> Float, modifier: Modifier = Modifier, color: Color = ProgressIndicatorDefaults.linearColor,
+  trackColor: Color = ProgressIndicatorDefaults.linearTrackColor,
+  strokeCap: StrokeCap = ProgressIndicatorDefaults.LinearStrokeCap,
+  gapSize: Dp = ProgressIndicatorDefaults.LinearIndicatorTrackGapSize,
+  drawStopIndicator: (androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit)? = null,
+) {
+  if (!LocalAqua.current) {
+    if (drawStopIndicator != null) LinearProgressIndicator(progress, modifier, color, trackColor, strokeCap, gapSize, drawStopIndicator)
+    else LinearProgressIndicator(progress, modifier, color, trackColor, strokeCap, gapSize)
+    return
+  }
+  val value = progress().coerceIn(0f, 1f)
+  Box(modifier.fillMaxWidth().height(11.dp).clip(CircleShape).background(inset)
+    .border(1.dp, Color.Black.copy(.36f), CircleShape).progressSemantics(value)) {
+    Spacer(Modifier.fillMaxHeight().fillMaxWidth(value).background(aquaBlue))
+  }
+}
+
+@Composable
+private fun FieldFrame(
+  source: MutableInteractionSource, invalid: Boolean, label: (@Composable () -> Unit)?,
+  leading: (@Composable () -> Unit)?, trailing: (@Composable () -> Unit)?,
+  suffix: (@Composable () -> Unit)?, supporting: (@Composable () -> Unit)?,
+  input: @Composable () -> Unit,
+) {
+  val scheme = MaterialTheme.colorScheme
+  val focused by source.collectIsFocusedAsState()
+  val line = if (invalid) scheme.error else if (focused) scheme.primary else scheme.outline
+  val shape = RoundedCornerShape(4.dp)
+  val caption = if (invalid) scheme.error else scheme.onSurfaceVariant
+  Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    if (label != null) CompositionLocalProvider(LocalContentColor provides caption) {
+      ProvideTextStyle(MaterialTheme.typography.labelMedium, label)
+    }
+    Row(Modifier.fillMaxWidth().heightIn(min = 45.dp).background(scheme.surface, shape)
+      .border(if (focused) 2.dp else 1.dp, line, shape).padding(horizontal = 10.dp, vertical = 4.dp),
+      horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+      leading?.invoke()
+      Box(Modifier.weight(1f)) { input() }
+      suffix?.invoke()
+      trailing?.invoke()
+    }
+    if (supporting != null) CompositionLocalProvider(LocalContentColor provides caption) {
+      ProvideTextStyle(MaterialTheme.typography.bodySmall, supporting)
+    }
+  }
+}
+
+@Composable
+internal fun EntryField(
+  value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier,
+  enabled: Boolean = true, textStyle: TextStyle = LocalTextStyle.current,
+  label: (@Composable () -> Unit)? = null, leadingIcon: (@Composable () -> Unit)? = null,
+  trailingIcon: (@Composable () -> Unit)? = null, suffix: (@Composable () -> Unit)? = null,
+  supportingText: (@Composable () -> Unit)? = null, isError: Boolean = false,
+  visualTransformation: VisualTransformation = VisualTransformation.None,
+  keyboardOptions: KeyboardOptions = KeyboardOptions.Default, keyboardActions: KeyboardActions = KeyboardActions.Default,
+  singleLine: Boolean = false, maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE, minLines: Int = 1,
+  shape: Shape = OutlinedTextFieldDefaults.shape,
+) {
+  if (!LocalAqua.current) {
+    OutlinedTextField(value, onValueChange, modifier, enabled, textStyle = textStyle,
+      label = label, leadingIcon = leadingIcon, trailingIcon = trailingIcon, suffix = suffix,
+      supportingText = supportingText, isError = isError, visualTransformation = visualTransformation,
+      keyboardOptions = keyboardOptions, keyboardActions = keyboardActions, singleLine = singleLine,
+      maxLines = maxLines, minLines = minLines, shape = shape)
+    return
+  }
+  val source = remember { MutableInteractionSource() }
+  val colors = MaterialTheme.colorScheme
+  BasicTextField(value, onValueChange, modifier.alpha(if (enabled) 1f else .5f), enabled,
+    textStyle = textStyle.copy(color = colors.onSurface), keyboardOptions = keyboardOptions,
+    keyboardActions = keyboardActions, singleLine = singleLine, minLines = minLines, maxLines = maxLines,
+    visualTransformation = visualTransformation, cursorBrush = SolidColor(colors.primary), interactionSource = source,
+    decorationBox = { FieldFrame(source, isError, label, leadingIcon, trailingIcon, suffix, supportingText, it) })
+}
+
+@Composable
+internal fun EntryField(
+  value: TextFieldValue, onValueChange: (TextFieldValue) -> Unit, modifier: Modifier = Modifier,
+  enabled: Boolean = true, textStyle: TextStyle = LocalTextStyle.current, label: @Composable () -> Unit,
+  isError: Boolean, keyboardOptions: KeyboardOptions, keyboardActions: KeyboardActions,
+  singleLine: Boolean, colors: TextFieldColors,
+) {
+  if (!LocalAqua.current) {
+    OutlinedTextField(value, onValueChange, modifier, enabled, textStyle = textStyle, label = label,
+      isError = isError, keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
+      singleLine = singleLine, colors = colors)
+    return
+  }
+  val source = remember { MutableInteractionSource() }
+  val scheme = MaterialTheme.colorScheme
+  BasicTextField(value, onValueChange, modifier.alpha(if (enabled) 1f else .5f), enabled,
+    textStyle = textStyle.copy(color = scheme.onSurface), keyboardOptions = keyboardOptions,
+    keyboardActions = keyboardActions, singleLine = singleLine, interactionSource = source,
+    cursorBrush = SolidColor(scheme.primary),
+    decorationBox = { FieldFrame(source, isError, label, null, null, null, null, it) })
+}
+
+@Composable
+internal fun PreferenceLine(
+  shapes: ListItemShapes, modifier: Modifier = Modifier, enabled: Boolean = true,
+  leadingContent: (@Composable () -> Unit)? = null, trailingContent: (@Composable () -> Unit)? = null,
+  supportingContent: (@Composable () -> Unit)? = null, colors: ListItemColors,
+  onClick: (() -> Unit)? = null, selected: Boolean? = null,
+  checked: Boolean? = null, onCheckedChange: ((Boolean) -> Unit)? = null,
+  onLongClick: (() -> Unit)? = null, onLongClickLabel: String? = null,
+  content: @Composable () -> Unit,
+) {
+  if (!LocalAqua.current) {
+    when {
+      checked != null && onCheckedChange != null ->
+        SegmentedListItem(checked, onCheckedChange, shapes, modifier, enabled, leadingContent, trailingContent,
+          supportingContent = supportingContent, colors = colors, content = content)
+      selected != null && onClick != null ->
+        SegmentedListItem(selected, onClick, shapes, modifier, enabled, leadingContent, trailingContent,
+          supportingContent = supportingContent, colors = colors, content = content)
+      onClick != null ->
+        SegmentedListItem(onClick, shapes, modifier, enabled, leadingContent, trailingContent,
+          supportingContent = supportingContent, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel,
+          colors = colors, content = content)
+      else -> SegmentedListItem(shapes, modifier, enabled, leadingContent, trailingContent,
+        supportingContent = supportingContent, colors = colors, content = content)
+    }
+    return
+  }
+  val scheme = MaterialTheme.colorScheme
+  val active = selected == true
+  val interaction = when {
+    checked != null && onCheckedChange != null -> Modifier.toggleable(checked, enabled, Role.Checkbox, onCheckedChange)
+    selected != null && onClick != null -> Modifier.selectable(selected, enabled, Role.RadioButton, onClick)
+    onClick != null -> Modifier.combinedClickable(enabled = enabled, onLongClick = onLongClick,
+      onLongClickLabel = onLongClickLabel, onClick = onClick)
+    else -> Modifier
+  }
+  val fill = if (active) Modifier.background(selection) else Modifier.background(scheme.surface)
+  Row(modifier.fillMaxWidth().then(fill).then(interaction).heightIn(min = 50.dp)
+    .alpha(if (enabled) 1f else .5f).padding(horizontal = 12.dp, vertical = 6.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    CompositionLocalProvider(LocalContentColor provides if (active) Color.White else scheme.onSurface) {
+      leadingContent?.invoke()
+      Column(Modifier.weight(1f)) {
+        ProvideTextStyle(MaterialTheme.typography.bodyLarge, content)
+        if (supportingContent != null) {
+          CompositionLocalProvider(LocalContentColor provides if (active) Color.White else scheme.onSurfaceVariant) {
+            ProvideTextStyle(MaterialTheme.typography.bodySmall, supportingContent)
+          }
+        }
+      }
+      trailingContent?.invoke()
+    }
+  }
+}
+
+@Composable
+internal fun Notice(hostState: SnackbarHostState, modifier: Modifier = Modifier) {
+  if (LocalAqua.current) Box(modifier) { com.local.filemanager.ui.browser.FinderFeedback(hostState, true) }
+  else SnackbarHost(hostState, modifier)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun PlayerPanel(
+  title: String, onDismissRequest: () -> Unit, content: @Composable ColumnScope.() -> Unit,
+) {
+  if (LocalAqua.current) {
+    AquaWindow(onDismissRequest, { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) }, {
+      AquaButton(onDismissRequest, Modifier, true) { Text(stringResource(R.string.review_done)) }
+    }, content = content)
+  } else ModalBottomSheet(onDismissRequest = onDismissRequest, content = content)
+}
+
+@Composable
+internal fun TonalTool(
+  onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable () -> Unit,
+) {
+  if (LocalAqua.current) ToolButton(onClick, modifier, enabled, content = content)
+  else FilledTonalIconButton(onClick, modifier, enabled, content = content)
+}
+
+@Composable
+internal fun TonalAction(
+  onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+  colors: ButtonColors = ButtonDefaults.filledTonalButtonColors(), content: @Composable RowScope.() -> Unit,
+) {
+  if (LocalAqua.current) AquaButton(onClick, modifier, enabled, content = content)
+  else FilledTonalButton(onClick, modifier, enabled, colors = colors, content = content)
 }

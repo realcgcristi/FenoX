@@ -13,6 +13,8 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment

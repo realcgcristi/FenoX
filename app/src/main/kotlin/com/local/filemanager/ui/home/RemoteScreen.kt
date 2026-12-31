@@ -6,14 +6,19 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.OpenableColumns
+import com.local.filemanager.ui.theme.AquaHeader
+import com.local.filemanager.ui.theme.AquaTool
 import com.local.filemanager.ui.theme.BackHandler
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -36,21 +41,22 @@ import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Upload
-import androidx.compose.material3.AlertDialog
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -293,9 +299,11 @@ internal fun RemoteScreen(
   BackHandler(enabled = connected) { back() }
   val glass = LocalGlass.current
   val xmb = LocalXmb.current
+  val aqua = LocalAqua.current
   Scaffold(
     modifier = Modifier.ground(),
-    containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background.panel(),
+    containerColor = if (xmb) Color.Transparent else if (aqua && !connected) MaterialTheme.colorScheme.surfaceVariant
+      else MaterialTheme.colorScheme.background.panel(),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
       if (xmb) {
@@ -305,6 +313,15 @@ internal fun RemoteScreen(
             XmbReload({ state.browse() }, !state.busy)
             IconButton(onClick = state::disconnect, enabled = !state.busy) {
               Icon(Icons.AutoMirrored.Rounded.Logout, stringResource(R.string.remote_disconnect))
+            }
+          }
+        }
+      } else if (aqua) {
+        AquaHeader(state.path.lastOrNull() ?: stringResource(R.string.cat_remote_storage), ::back) {
+          if (connected) {
+            AquaTool(R.string.refresh, { state.browse() }, !state.busy) { Icon(Icons.Rounded.Refresh, null) }
+            AquaTool(R.string.remote_disconnect, state::disconnect, !state.busy) {
+              Icon(Icons.AutoMirrored.Rounded.Logout, null)
             }
           }
         }
@@ -347,7 +364,8 @@ internal fun RemoteScreen(
         else -> Column(Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
           Text(
             state.address.trimEnd('/') + "/" + state.path.joinToString("/"),
-            Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+            if (aqua) Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(10.dp)
+            else Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
             style = MaterialTheme.typography.bodyMedium,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -377,7 +395,8 @@ internal fun RemoteScreen(
               ListItem(
                 modifier = Modifier.crystal(shapes.shape),
                 shapes = shapes,
-                colors = if (glass || xmb) ListItemDefaults.segmentedColors(containerColor = Color.Transparent) else ListItemDefaults.colors(),
+                colors = if (aqua) ListItemDefaults.colors(containerColor = stripe(index))
+                  else if (glass || xmb) ListItemDefaults.segmentedColors(containerColor = Color.Transparent) else ListItemDefaults.colors(),
                 onClick = { open(item) },
                 onLongClick = { options = item },
                 onLongClickLabel = stringResource(R.string.more_options),
@@ -461,6 +480,10 @@ private fun Login(state: Connection) {
   ) {
     val address = state.address.trim()
     val scheme = address.substringBefore("://", "").lowercase()
+    if (LocalAqua.current) Row(verticalAlignment = Alignment.CenterVertically) {
+      AquaIcon("network", Modifier.padding(end = 14.dp).size(54.dp))
+      Text(stringResource(R.string.remote_connect), style = MaterialTheme.typography.titleLarge)
+    }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       for (protocol in listOf("https", "sftp", "smb", "ftps", "ftp")) {
         FilterChip(

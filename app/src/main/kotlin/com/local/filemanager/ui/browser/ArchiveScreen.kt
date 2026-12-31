@@ -24,18 +24,18 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material3.AlertDialog
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedListItem
+import com.local.filemanager.ui.theme.PreferenceLine as SegmentedListItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -79,6 +79,9 @@ import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.alloy
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
@@ -201,6 +204,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   val colors = MaterialTheme.colorScheme
   val typography = MaterialTheme.typography
   val xmb = LocalXmb.current
+  val aqua = LocalAqua.current
   Scaffold(
     containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
     topBar = {
@@ -234,9 +238,9 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
     bottomBar = {
       if (index != null && current != null && index.leaves.isNotEmpty()) {
         val output = target?.takeIf { it.parentFile == parent }
-        val bar = if (xmb) Modifier.background(Color.Black.copy(.35f)) else Modifier
+        val bar = if (xmb) Modifier.background(Color.Black.copy(.35f)) else if (aqua) Modifier.alloy() else Modifier
         Box(bar.fillMaxWidth(), contentAlignment = Alignment.Center) {
-          Column(Modifier.widthIn(max = 760.dp).fillMaxWidth().navigationBarsPadding().padding(if (xmb) 8.dp else 16.dp)) {
+          Column(Modifier.widthIn(max = 760.dp).fillMaxWidth().navigationBarsPadding().padding(if (xmb || aqua) 8.dp else 16.dp)) {
             val change = stringResource(R.string.archive_destination)
             Row(
               Modifier.fillMaxWidth().heightIn(min = 52.dp).crystal().clickable(onClickLabel = change) { picking = true }
@@ -244,6 +248,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
               verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
               if (xmb) Symbol(R.drawable.xmb_item_tex_ps3game_folder, Modifier.size(40.dp))
+              else if (aqua) AquaIcon("folder", Modifier.size(32.dp))
               else Icon(Icons.Rounded.FolderOpen, null)
               Column(Modifier.weight(1f)) {
                 Text(change, style = typography.labelMedium, color = colors.onSurfaceVariant)
@@ -456,6 +461,7 @@ private fun ArchiveList(
 ) {
   val colors = MaterialTheme.colorScheme
   val xmb = LocalXmb.current
+  val aqua = LocalAqua.current
   val count = selected.cardinality()
   val detail = when {
     count != 0 -> stringResource(R.string.selected_count, count)
@@ -464,11 +470,11 @@ private fun ArchiveList(
   }
   LazyColumn(
     modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-    verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+    contentPadding = if (aqua) PaddingValues(0.dp) else PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+    verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else ListItemDefaults.SegmentedGap),
   ) {
     item {
-      Row(Modifier.fillMaxWidth().padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+      Row(Modifier.fillMaxWidth().then(if (aqua) Modifier.alloy() else Modifier).padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(detail, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
         TextButton(onClick = { toggle(folder) }) {
           Text(stringResource(if (folder.checked(selected)) R.string.archive_none else R.string.select_all))
@@ -486,7 +492,32 @@ private fun ArchiveList(
       }
       val action = stringResource(if (checked) R.string.deselect_item else R.string.select_item)
       val label = stringResource(R.string.dual_select, action, item.name)
-      SegmentedListItem(
+      fun activate() {
+        when {
+          item.folder -> enter(item.path)
+          canPreview -> preview(item)
+          else -> toggle(item)
+        }
+      }
+      @Composable
+      fun info() {
+        if (item.folder) Text(pluralStringResource(R.plurals.items_count, item.children.size, item.children.size))
+        else if (canPreview) Text(formatSize(item.size) + " · " + stringResource(R.string.quick_look))
+        else if (item.size >= 0) Text(formatSize(item.size))
+      }
+      if (aqua) Row(
+        Modifier.fillMaxWidth().background(if (checked) colors.secondaryContainer else finderStripe(index))
+          .clickable(onClick = ::activate).padding(start = 12.dp, end = 4.dp).heightIn(min = 52.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically,
+      ) {
+        if (item.folder) AquaIcon("folder", Modifier.size(30.dp))
+        else FileRowIcon(kind = fileKindFor(item.name), modifier = Modifier.size(30.dp))
+        Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
+          Text(item.name, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+          androidx.compose.material3.ProvideTextStyle(MaterialTheme.typography.bodySmall) { info() }
+        }
+        TriStateCheckbox(state, onClick = { toggle(item) }, modifier = Modifier.semantics { contentDescription = label })
+      } else SegmentedListItem(
         modifier = Modifier.crystal(shapes.shape),
         shapes = shapes,
         colors = ListItemDefaults.segmentedColors(
@@ -499,21 +530,11 @@ private fun ArchiveList(
         leadingContent = {
           if (item.folder) FolderRowIcon() else FileRowIcon(kind = fileKindFor(item.name))
         },
-        supportingContent = {
-          if (item.folder) Text(pluralStringResource(R.plurals.items_count, item.children.size, item.children.size))
-          else if (canPreview) Text(formatSize(item.size) + " · " + stringResource(R.string.quick_look))
-          else if (item.size >= 0) Text(formatSize(item.size))
-        },
+        supportingContent = { info() },
         trailingContent = {
           TriStateCheckbox(state, onClick = { toggle(item) }, modifier = Modifier.semantics { contentDescription = label })
         },
-        onClick = {
-          when {
-            item.folder -> enter(item.path)
-            canPreview -> preview(item)
-            else -> toggle(item)
-          }
-        },
+        onClick = ::activate,
       ) {
         Text(item.name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
       }

@@ -13,13 +13,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
+import com.local.filemanager.ui.theme.AquaCheck as Checkbox
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -46,6 +46,8 @@ import com.local.filemanager.data.SyncPlan
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.AquaTitle
 import com.local.filemanager.ui.theme.FmCardBg
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
@@ -94,7 +96,8 @@ internal fun SyncDialog(first: String, second: String, hidden: Boolean, refresh:
   val review = remember(plan, direction) { plan?.let { Review(it, direction) } }
   val count = if (review == null) 0 else review.copies.size - if (replace) 0 else review.updates
   val root = Environment.getExternalStorageDirectory().path
-  val shape = MaterialTheme.shapes.extraLarge
+  val aqua = LocalAqua.current
+  val shape = if (aqua) RoundedCornerShape(7.dp) else MaterialTheme.shapes.extraLarge
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   val dates = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
@@ -153,9 +156,12 @@ internal fun SyncDialog(first: String, second: String, hidden: Boolean, refresh:
       modifier = Modifier.padding(16.dp).widthIn(max = 600.dp).fillMaxWidth().popup(shape),
       shape = shape, color = FmCardBg.panel(),
     ) {
-      Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(R.string.sync_folders), style = type.headlineSmall)
-        LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Column(if (aqua) Modifier else Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (aqua) AquaTitle(stringResource(R.string.sync_folders))
+        else Text(stringResource(R.string.sync_folders), style = type.headlineSmall)
+        LazyColumn(Modifier.weight(1f, fill = false).padding(horizontal = if (aqua) 14.dp else 0.dp),
+          verticalArrangement = Arrangement.spacedBy(8.dp)) {
           item {
             Text("A   " + first.removePrefix(root).ifEmpty { "/" }, style = type.bodyMedium)
             Text("B   " + second.removePrefix(root).ifEmpty { "/" }, style = type.bodyMedium)
@@ -234,7 +240,7 @@ internal fun SyncDialog(first: String, second: String, hidden: Boolean, refresh:
             }
           }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(if (aqua) 10.dp else 0.dp), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
           TextButton(modifier = Modifier.crystal(), onClick = ::close) {
             Text(stringResource(if (error != 0 || complete != null || review != null && !running && count == 0 && review.updates == 0)
               R.string.properties_close else R.string.rename_cancel))

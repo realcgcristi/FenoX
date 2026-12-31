@@ -13,12 +13,15 @@ import android.provider.DocumentsContract
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.SdStorage
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,6 +37,8 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.local.filemanager.R
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.ChevronRightGlyph
+import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
 import kotlinx.coroutines.Dispatchers
@@ -119,6 +124,19 @@ internal fun Drives(open: (String) -> Unit) {
       drive.free?.let { stringResource(R.string.analysis_free_space, formatSize(it)) },
       if (drive.readOnly) stringResource(R.string.drive_read_only) else null,
     ).joinToString(" · ")
+    if (LocalAqua.current) {
+      Row(Modifier.fillMaxWidth().clickable { if (tree == null) connect() else open(tree.toString()) }
+        .heightIn(min = 52.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        AquaIcon("drive", Modifier.size(40.dp))
+        Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp).weight(1f)) {
+          Text(drive.title, style = MaterialTheme.typography.labelLarge)
+          Text(detail.ifBlank { stringResource(R.string.drive_access) },
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (tree != null) AquaTool(R.string.choose_destination, ::connect) { Icon(Icons.Rounded.FolderOpen, null) }
+      }
+      continue
+    }
     if (com.local.filemanager.ui.theme.LocalAero.current) {
       Removable(
         drive.title, detail.ifBlank { stringResource(R.string.drive_access) },

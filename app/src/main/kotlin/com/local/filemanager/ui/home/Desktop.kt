@@ -19,6 +19,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -67,7 +70,7 @@ private fun Modifier.galaxy() = drawWithCache {
   }
 }
 
-private fun HomeLink.art() = when (category) {
+internal fun HomeLink.art() = when (category) {
   HomeCategory.InternalStorage -> "drive"
   HomeCategory.StorageAnalysis -> "storage"
   HomeCategory.Downloads -> "downloads"
@@ -131,6 +134,16 @@ private fun Shelf(title: Int, links: List<HomeLink>, columns: Int = 1, remove: (
 }
 
 @Composable
+internal fun AquaMeter(used: Long, total: Long, modifier: Modifier = Modifier) {
+  val shape = RoundedCornerShape(8.dp)
+  val fraction = if (total > 0) (used.toFloat() / total).coerceIn(0f, 1f) else 0f
+  Box(modifier.fillMaxWidth().height(10.dp).clip(shape).progressSemantics(fraction)
+    .background(MaterialTheme.colorScheme.surfaceVariant).border(1.dp, Color.Black.copy(.35f), shape)) {
+    Spacer(Modifier.fillMaxHeight().fillMaxWidth(fraction).background(aquaBlue))
+  }
+}
+
+@Composable
 private fun Disk(stats: HomeStats, shortcuts: Shortcuts, open: (HomeCategory) -> Unit) {
   val disk = stats.storage
   val palette = MaterialTheme.colorScheme
@@ -140,12 +153,7 @@ private fun Disk(stats: HomeStats, shortcuts: Shortcuts, open: (HomeCategory) ->
     Column(Modifier.padding(horizontal = 10.dp).weight(1f)) {
       Text(stringResource(R.string.cat_internal_storage), style = MaterialTheme.typography.titleMedium)
       if (disk.totalBytes > 0) {
-        val shape = RoundedCornerShape(8.dp)
-        Box(Modifier.padding(vertical = 5.dp).fillMaxWidth().height(10.dp).clip(shape)
-          .background(palette.surfaceVariant).border(1.dp, Color.Black.copy(.35f), shape)) {
-          Spacer(Modifier.fillMaxHeight().fillMaxWidth((disk.usedBytes.toFloat() / disk.totalBytes).coerceIn(0f, 1f))
-            .background(aquaBlue))
-        }
+        AquaMeter(disk.usedBytes, disk.totalBytes, Modifier.padding(vertical = 5.dp))
         Text(stringResource(R.string.analysis_free_space, formatSize(disk.freeBytes)),
           style = MaterialTheme.typography.bodySmall, color = palette.onSurfaceVariant)
       }

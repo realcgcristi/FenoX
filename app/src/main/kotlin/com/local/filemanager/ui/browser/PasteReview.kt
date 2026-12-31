@@ -1,6 +1,11 @@
 package com.local.filemanager.ui.browser
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import com.local.filemanager.ui.theme.AquaWindow
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
@@ -8,6 +13,12 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.AquaCheck as Checkbox
+import com.local.filemanager.ui.theme.AquaRadio as RadioButton
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -124,7 +135,12 @@ private fun RelatedFiles(review: RelatedReview) {
     }
   }
   val title = stringResource(R.string.companions_title)
-  if (aero) AeroDialog(title, ::cancel, "VideoLibrary", buttons = {
+  if (LocalAqua.current) AquaWindow(::cancel, { Text(title) }, {
+    TextButton(onClick = ::cancel) { Text(stringResource(R.string.rename_cancel)) }
+    ActionButton(onClick = ::confirm) { Text(label) }
+  }) {
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(8.dp), content = body)
+  } else if (aero) AeroDialog(title, ::cancel, "VideoLibrary", buttons = {
     AeroButton(::confirm, Modifier.widthIn(min = 84.dp), true) { Text(label) }
     AeroButton(::cancel, Modifier.widthIn(min = 84.dp), true) { Text(stringResource(R.string.rename_cancel)) }
   }, content = body)
@@ -220,7 +236,12 @@ private fun Review(conflict: Conflict) {
     }
   }
   val title = stringResource(R.string.paste_conflict)
-  if (aero) AeroDialog(title, ::cancel, if (conflict.copying) "ContentCopy" else "DriveFileMove", buttons = {
+  if (LocalAqua.current) AquaWindow(::cancel, { Text(title) }, {
+    TextButton(onClick = ::cancel) { Text(stringResource(R.string.rename_cancel)) }
+    ActionButton(onClick = ::accept, enabled = ready) { Text(stringResource(choices.getValue(selected))) }
+  }) {
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(8.dp), content = body)
+  } else if (aero) AeroDialog(title, ::cancel, if (conflict.copying) "ContentCopy" else "DriveFileMove", buttons = {
     AeroButton(::accept, Modifier.widthIn(min = 84.dp), ready) { Text(stringResource(choices.getValue(selected))) }
     AeroButton(::cancel, Modifier.widthIn(min = 84.dp), true) { Text(stringResource(R.string.rename_cancel)) }
   }, content = body)
@@ -260,7 +281,9 @@ private fun Item(label: Int, file: File) {
     }
   }
   Row(
-    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+    Modifier.fillMaxWidth().then(if (LocalAqua.current)
+      Modifier.background(finderStripe(if (label == R.string.paste_incoming) 0 else 1)) else Modifier)
+      .padding(horizontal = 12.dp, vertical = 8.dp),
     horizontalArrangement = Arrangement.spacedBy(14.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {

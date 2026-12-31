@@ -6,6 +6,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.PreferenceSwitch as Switch
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -30,6 +34,7 @@ import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.CopyGlyph
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
 import java.text.DateFormat
@@ -220,7 +225,8 @@ private fun Resume(job: Receipt, done: () -> Unit) {
       else -> {
         Text(progress.file, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         if (progress.total > 0) {
-          if (LocalAero.current) AeroMeter(progress.copy(paused = true), Modifier.height(16.dp))
+          if (LocalAqua.current) FinderMeter(progress.copy(paused = true), Modifier.height(14.dp))
+          else if (LocalAero.current) AeroMeter(progress.copy(paused = true), Modifier.height(16.dp))
           else LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
           Text(progress.bytes, style = MaterialTheme.typography.labelMedium)
         }

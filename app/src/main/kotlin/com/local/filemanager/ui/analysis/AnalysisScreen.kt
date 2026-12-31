@@ -1,6 +1,10 @@
 package com.local.filemanager.ui.analysis
 
+import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.AquaHeader
+import com.local.filemanager.ui.theme.AquaTool
 import com.local.filemanager.ui.theme.BackHandler
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -40,25 +44,24 @@ import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.ViewQuilt
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.TonalAction as FilledTonalButton
+import com.local.filemanager.ui.theme.TonalTool as FilledTonalIconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.ui.unit.sp
 import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.Matrix
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.LinearProgressIndicator
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import com.local.filemanager.ui.theme.LoadingBar
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.SnackbarHost
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -98,6 +101,8 @@ import com.local.filemanager.transfer.TransferService
 import kotlinx.coroutines.flow.drop
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.home.AquaMeter
+import com.local.filemanager.ui.home.CatalogRow
 import com.local.filemanager.ui.home.GlassBar
 import com.local.filemanager.ui.home.itemStyle
 import com.local.filemanager.ui.home.XmbBar
@@ -227,11 +232,12 @@ internal fun AnalysisContent(
   val ready = !state.loading && !state.busy
   val metro = LocalMetro.current
   val xmb = LocalXmb.current
+  val aqua = LocalAqua.current
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val backdrop = rememberGlass().takeIf { state.hasAccess && state.stats != null }
   Scaffold(
     containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
-    modifier = if (xmb || metro || LocalGlass.current) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (xmb || metro || aqua || LocalGlass.current) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbarHostState) },
     bottomBar = {
       if (metro) Column {
@@ -246,6 +252,8 @@ internal fun AnalysisContent(
     topBar = {
       if (xmb) XmbBar(stringResource(R.string.cat_storage_analysis), R.drawable.xmb_system_setting, onBack) {
         XmbReload(onRefresh, ready && state.hasAccess, R.string.rescan)
+      } else if (aqua) AquaHeader(stringResource(R.string.cat_storage_analysis), onBack) {
+        AquaTool(R.string.rescan, onRefresh, ready && state.hasAccess) { Icon(Icons.Rounded.Refresh, null) }
       } else if (LocalAero.current) AeroHeading(stringResource(R.string.cat_storage_analysis), onBack, "PhoneAndroid") {
         AeroCommand(R.string.rescan, onRefresh, ready && state.hasAccess) { AeroIcon("Refresh") }
       } else if (metro) MetroHeading(stringResource(R.string.cat_storage_analysis), onBack)
@@ -323,16 +331,16 @@ private fun AnalysisBody(
   val dots = LocalDots.current
   val metro = LocalMetro.current
   val xmb = LocalXmb.current
-  val inset = if (metro) 18.dp else 16.dp
+  val aqua = LocalAqua.current
+  val inset = if (aqua) 0.dp else if (metro) 18.dp else 16.dp
   val aero = LocalAero.current
-  val label = itemStyle(type.titleMedium)
-  val rows = ListItemDefaults.segmentedColors(containerColor = if (xmb) Color.Transparent
-    else if (metro || aero) colors.surface else colors.surfaceContainer.panel())
+  val label = itemStyle(if (aqua) type.labelLarge else type.titleMedium)
+  val rows = if (xmb) Color.Transparent else if (metro || aero) colors.surface else colors.surfaceContainer.panel()
   val sizeStyle = type.labelLarge.copy(fontFeatureSettings = "tnum")
   LazyColumn(
     modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
     contentPadding = PaddingValues(start = inset, end = inset, top = overlap + 8.dp, bottom = 24.dp),
-    verticalArrangement = Arrangement.spacedBy(2.dp),
+    verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else 2.dp),
   ) {
     item {
       if (xmb && storage.totalBytes > 0) {
@@ -346,6 +354,22 @@ private fun AnalysisBody(
               style = type.bodyMedium)
             Text(stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
               style = type.bodySmall, color = colors.onSurfaceVariant)
+          }
+        }
+        return@item
+      }
+      if (aqua && storage.totalBytes > 0) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+          AquaIcon("drive", Modifier.size(62.dp))
+          Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.cat_internal_storage), style = type.titleMedium)
+            Text(stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
+              style = sizeStyle)
+            AquaMeter(storage.usedBytes, storage.totalBytes)
+            Text(stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)) + " · " +
+              stringResource(R.string.storage_used_percent, storage.usedPercent), style = type.bodySmall,
+              color = colors.onSurfaceVariant)
           }
         }
         return@item
@@ -403,14 +427,17 @@ private fun AnalysisBody(
     val shortcuts = listOf(StoragePage.Large, StoragePage.Duplicates, StoragePage.Similar, StoragePage.Folders)
     val tools = if (dots) listOf(StoragePage.Treemap) else listOf(StoragePage.Treemap) + shortcuts
     if (!metro) itemsIndexed(tools) { index, page ->
-      val shapes = ListItemDefaults.segmentedShapes(index, tools.size)
-      SegmentedListItem(
-        modifier = Modifier.crystal(shapes.shape),
+      CatalogRow(index, tools.size, rows,
         onClick = { onSelect(page) },
-        shapes = shapes,
-        colors = rows,
         leadingContent = {
-          if (xmb) Symbol(page.symbol(), Modifier.size(46.dp)) else Icon(page.icon(dots), null)
+          if (aqua) AquaIcon(when (page) {
+            StoragePage.Folders -> "folder"
+            StoragePage.Treemap -> "storage"
+            StoragePage.Similar -> "pictures"
+            StoragePage.Duplicates -> "smart"
+            else -> "search"
+          }, Modifier.size(36.dp))
+          else if (xmb) Symbol(page.symbol(), Modifier.size(46.dp)) else Icon(page.icon(dots), null)
         },
         supportingContent = { Text(stringResource(page.hint())) },
         trailingContent = {
@@ -444,14 +471,19 @@ private fun AnalysisBody(
         }
         return@itemsIndexed
       }
-      val shapes = ListItemDefaults.segmentedShapes(index, categories.size)
-      SegmentedListItem(
-        modifier = Modifier.crystal(shapes.shape),
+      CatalogRow(index, categories.size, rows,
         onClick = { onSelect(page) },
-        shapes = shapes,
-        colors = rows,
         leadingContent = {
-          if (xmb) Symbol(page.symbol(), Modifier.size(46.dp)) else CategoryGlyph(stat.category, Modifier.size(24.dp))
+          if (aqua) AquaIcon(when (stat.category) {
+            AnalysisCategory.Images -> "pictures"
+            AnalysisCategory.Videos -> "movies"
+            AnalysisCategory.Audio -> "music"
+            AnalysisCategory.Archives -> "zips"
+            AnalysisCategory.Apps, AnalysisCategory.Apks -> "applications"
+            AnalysisCategory.Documents -> "documents"
+            AnalysisCategory.Others -> "folder"
+          }, Modifier.size(36.dp))
+          else if (xmb) Symbol(page.symbol(), Modifier.size(46.dp)) else CategoryGlyph(stat.category, Modifier.size(24.dp))
         },
         trailingContent = { ChevronRightGlyph() },
       ) {
@@ -464,7 +496,8 @@ private fun AnalysisBody(
           if (page == StoragePage.Apps) {
             Text(stringResource(R.string.storage_packages), style = type.bodySmall)
           } else if (storage.totalBytes > 0) {
-            if (xmb) Meter(stat.sizeBytes, storage.totalBytes, 3.dp)
+            if (aqua) AquaMeter(stat.sizeBytes, storage.totalBytes)
+            else if (xmb) Meter(stat.sizeBytes, storage.totalBytes, 3.dp)
             else if (LocalDots.current) DotMeter(
               stat.sizeBytes.toFloat() / storage.totalBytes, Modifier.fillMaxWidth().height(8.dp), false,
             ) else LinearProgressIndicator(
@@ -499,18 +532,18 @@ private fun AnalysisBody(
       )
     }
     itemsIndexed(caches, key = { _, cache -> cache.packageName ?: cache.appName }, contentType = { _, _ -> "cache" }) { index, cache ->
-      val shapes = ListItemDefaults.segmentedShapes(index, caches.size)
-      SegmentedListItem(
-        modifier = Modifier.crystal(shapes.shape),
-        shapes = shapes,
-        colors = rows,
+      CatalogRow(index, caches.size, rows,
         leadingContent = {
-          if (xmb) Symbol(R.drawable.xmb_game, Modifier.size(46.dp)) else Icon(Icons.Rounded.Apps, null)
+          if (aqua) AquaIcon("apps", Modifier.size(32.dp))
+          else if (xmb) Symbol(R.drawable.xmb_game, Modifier.size(46.dp)) else Icon(Icons.Rounded.Apps, null)
         },
         supportingContent = { Text(formatSize(cache.sizeBytes), style = sizeStyle) },
         trailingContent = {
           if (cache.isOwn && cache.sizeBytes > 0) {
-            if (metro) TextButton(
+            if (aqua) ActionButton({ onClearCache(cache) }, enabled = ready) {
+              Text(stringResource(R.string.analysis_clear))
+            }
+            else if (metro) TextButton(
               onClick = { onClearCache(cache) }, enabled = ready, shape = RectangleShape,
             ) { Text(stringResource(R.string.analysis_clear)) }
             else FilledTonalButton(
@@ -693,6 +726,18 @@ private fun Shortcuts(pages: List<StoragePage>, large: Long, onSelect: (StorageP
 
 @Composable
 private fun Section(title: String, value: String, description: String) {
+  if (LocalAqua.current) {
+    val type = MaterialTheme.typography
+    Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant)
+      .padding(horizontal = 12.dp, vertical = 6.dp)) {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(title, Modifier.weight(1f).semantics { heading() }, style = type.labelLarge)
+        if (value.isNotEmpty()) Text(value, style = type.labelMedium)
+      }
+      Text(description, style = type.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    return
+  }
   Column(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp)) {
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
       val type = MaterialTheme.typography

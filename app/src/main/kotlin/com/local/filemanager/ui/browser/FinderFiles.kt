@@ -1,6 +1,13 @@
 package com.local.filemanager.ui.browser
 
 import android.os.Environment
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,6 +29,8 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ViewCarousel
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,7 +61,18 @@ import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.cover
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.transfer.Progress
+import com.local.filemanager.transfer.Transfer
+import com.local.filemanager.ui.icons.CloseGlyph
 import com.local.filemanager.ui.theme.AquaBar
+import com.local.filemanager.ui.theme.AquaSheet
+import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.AquaButton
+import com.local.filemanager.ui.theme.alloy
+import com.local.filemanager.ui.theme.aquaBlue
+import java.text.NumberFormat
+import java.io.File
+import kotlinx.coroutines.delay
 import com.local.filemanager.ui.theme.AquaNight
 import com.local.filemanager.ui.theme.bezel
 import com.local.filemanager.ui.theme.LocalMotion
@@ -64,6 +84,119 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 private fun shine(top: Color, bottom: Color) = Brush.verticalGradient(listOf(top, bottom))
+
+@Composable
+internal fun FinderFeedback(host: SnackbarHostState, footer: Boolean) {
+  SnackbarHost(host) { notice ->
+    val padding = if (footer) Modifier else Modifier.navigationBarsPadding().imePadding()
+    AquaBar(padding) {
+      Text(notice.visuals.message, Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 6.dp),
+        style = MaterialTheme.typography.bodyMedium)
+      notice.visuals.actionLabel?.let { label ->
+        AquaButton(notice::performAction, Modifier.widthIn(max = 136.dp), true) {
+          Text(label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+      }
+      AquaTool(R.string.properties_close, notice::dismiss) { CloseGlyph() }
+    }
+  }
+}
+
+@Composable
+internal fun FinderMeter(progress: Progress, modifier: Modifier) {
+  val known = progress.total > 0
+  val track = if (AquaNight) shine(Color(0xff17191c), Color(0xff56595e))
+    else shine(Color(0xffb3b4b6), Color.White)
+  val stripe = if (LocalMotion.current && !progress.stopping && !progress.paused)
+    rememberInfiniteTransition(label = "stripes").animateFloat(0f, 1f,
+      infiniteRepeatable(tween(740, easing = LinearEasing)), label = "offset") else null
+  val shape = RoundedCornerShape(50)
+  val range = if (known) Modifier.progressSemantics(progress.fraction) else Modifier.progressSemantics()
+  Canvas(modifier.fillMaxWidth().then(range).clip(shape).background(track)
+    .border(1.dp, Color.Black.copy(.42f), shape).padding(1.dp)) {
+    val h = size.height
+    val step = h * 1.6f
+    if (step <= 0f) return@Canvas
+    val width = if (known) size.width * progress.fraction else size.width
+    scale(if (layoutDirection == LayoutDirection.Rtl) -1f else 1f, 1f) {
+      clipRect(right = width) {
+        drawRect(aquaBlue)
+        var x = ((stripe?.value ?: 0f) - 1f) * step
+        while (x < width + h) {
+          drawLine(Color.White.copy(if (known) .18f else .38f), Offset(x, 0f), Offset(x - h, h), step * .32f)
+          x += step
+        }
+      }
+    }
+  }
+}
+
+@Composable
+internal fun FinderTransfers(
+  transfers: List<Transfer>, progress: Progress, status: String, target: String, modifier: Modifier,
+) {
+  val active = transfers.first()
+  var window by rememberSaveable { mutableStateOf<Boolean?>(null) }
+  var details by rememberSaveable { mutableStateOf(false) }
+  LaunchedEffect(Unit) {
+    delay(900)
+    if (window == null) window = true
+  }
+  val locale = LocalResources.current.configuration.locales[0]
+  val format = remember(locale) { NumberFormat.getPercentInstance(locale) }
+  val percent = if (progress.total > 0) format.format((progress.fraction * 100).toInt() / 100.0) else null
+  Row(Modifier.alloy().then(modifier).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = stringResource(R.string.transfers)) { window = true }
+      .padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+      AquaIcon("downloads", Modifier.size(36.dp))
+      Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Text(progress.file, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+        FinderMeter(progress, Modifier.height(10.dp))
+        Text(listOfNotNull(status, percent, target).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+          maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+    }
+    Controls(active, progress)
+  }
+  if (window != true) return
+  AquaSheet(stringResource(R.string.transfers), { window = false }) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+      verticalAlignment = Alignment.CenterVertically) {
+      AquaIcon("downloads", Modifier.size(46.dp))
+      Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(status + " → " + target, style = MaterialTheme.typography.titleSmall, maxLines = 2,
+          overflow = TextOverflow.MiddleEllipsis)
+        Text(progress.file, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+        FinderMeter(progress, Modifier.height(15.dp))
+        if (percent != null) Text(progress.bytes + " · " + percent,
+          style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+      }
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+      AquaButton({ details = !details }, Modifier.weight(1f), true, primary = false) {
+        Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(18.dp).graphicsLayer { rotationZ = if (details) 180f else 0f })
+        Text(stringResource(if (details) R.string.transfer_less else R.string.transfer_more))
+      }
+      Controls(active, progress)
+    }
+    if (details) Box(Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) { TransferDetails(active, progress) }
+    for (queued in transfers.drop(1)) key(queued.id) {
+      HorizontalDivider()
+      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        AquaIcon("folder", Modifier.size(28.dp))
+        Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
+          Text(File(queued.clipboard.paths.first()).name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+            style = MaterialTheme.typography.titleSmall)
+          val label = if (queued.cut) R.string.transfer_queued_move else R.string.transfer_queued_copy
+          Text(stringResource(label, queued.clipboard.count) + " → " + folderLabel(queued.destination),
+            style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+        }
+        Controls(queued, null)
+      }
+    }
+  }
+}
 
 @Composable
 internal fun FinderDock(content: @Composable RowScope.() -> Unit) {
@@ -215,11 +348,18 @@ internal fun FinderHead(state: BrowserUiState, columns: AeroColumns, enabled: Bo
 }
 
 @Composable
+internal fun finderStripe(index: Int): Color = when {
+  index % 2 == 0 -> MaterialTheme.colorScheme.surface
+  AquaNight -> Color(0xff303641)
+  else -> Color(0xffedf3fe)
+}
+
+@Composable
 internal fun Modifier.finderSurface(grid: Boolean, striped: Boolean, selected: Boolean): Modifier {
   val base = if (grid) padding(4.dp).clip(RoundedCornerShape(6.dp)) else this
   return when {
     selected -> base.background(shine(Color(0xff3473ce), Color(0xff1a59b8)))
-    striped && !grid -> base.background(if (AquaNight) Color(0xff303641) else Color(0xffedf3fe))
+    striped && !grid -> base.background(finderStripe(1))
     else -> base
   }
 }

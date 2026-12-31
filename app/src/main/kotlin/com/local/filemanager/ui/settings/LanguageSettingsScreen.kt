@@ -22,11 +22,11 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Search
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.SegmentedListItem
+import com.local.filemanager.ui.theme.AquaRadio as RadioButton
+import com.local.filemanager.ui.theme.PreferenceLine as SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -123,6 +123,19 @@ private fun List<Choice>.match(language: AppLanguage): AppLanguage {
 @Composable
 internal fun LanguageSearch(query: String, change: (String) -> Unit) {
   val focus = LocalFocusManager.current
+  if (com.local.filemanager.ui.theme.LocalAqua.current) {
+    com.local.filemanager.ui.theme.EntryField(
+      query, change, Modifier.fillMaxWidth().padding(vertical = 9.dp), singleLine = true,
+      label = { Text(stringResource(R.string.search)) },
+      leadingIcon = { Icon(Icons.Rounded.Search, null) },
+      trailingIcon = if (query.isEmpty()) null else {
+        { IconButton(onClick = { change("") }) { Icon(Icons.Rounded.Close, stringResource(R.string.clear_search)) } }
+      },
+      keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+      keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+    )
+    return
+  }
   val field = MaterialTheme.colorScheme.surfaceContainerHigh.panel()
   TextField(
     value = query,

@@ -25,11 +25,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.shadow
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -258,7 +266,8 @@ private fun Leaf(reader: Reader, index: Int) {
   val minHeight = with(density) { (if (last) viewport.height else 0).toDp() }
   Box(Modifier.fillMaxWidth().heightIn(min = minHeight), contentAlignment = if (reader.count == 1) Alignment.Center else Alignment.TopCenter) {
     Box(
-      Modifier.fillMaxWidth().height(with(density) { height.toDp() }).background(Color.White)
+      Modifier.fillMaxWidth().height(with(density) { height.toDp() })
+        .then(if (LocalAqua.current) Modifier.shadow(4.dp) else Modifier).background(Color.White)
         .semantics { contentDescription = label },
       contentAlignment = Alignment.Center,
     ) {

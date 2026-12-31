@@ -16,11 +16,19 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.bezel
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Redo
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -243,7 +251,9 @@ internal fun Markup(image: ImageBitmap, marks: List<Mark>, cancel: () -> Unit, a
             Icon(Icons.AutoMirrored.Rounded.Redo, stringResource(R.string.editor_redo))
           }
           ZoomButton(zoom)
-          FilledIconButton(onClick = { apply(notes) }) {
+          if (LocalAqua.current) AquaTool(R.string.review_done, { apply(notes) }) {
+            Icon(Icons.Rounded.Check, null)
+          } else FilledIconButton(onClick = { apply(notes) }) {
             Icon(Icons.Rounded.Check, stringResource(R.string.review_done))
           }
         },
@@ -272,26 +282,31 @@ internal fun Markup(image: ImageBitmap, marks: List<Mark>, cancel: () -> Unit, a
           if (tool != Tool.Select || current != null) Options(brush) { next ->
             if (current == null) brushes[tool] = next else update(selected, current.copy(brush = next))
           }
+          val aqua = LocalAqua.current
           Row(
-            Modifier.fillMaxWidth().selectableGroup().background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
-              .padding(4.dp),
+            Modifier.fillMaxWidth().selectableGroup().then(if (aqua) Modifier else
+              Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape).padding(4.dp)),
             horizontalArrangement = Arrangement.SpaceEvenly,
           ) {
             for (item in Tool.entries) {
               val active = tool == item
               val colors = MaterialTheme.colorScheme
               Box(
-                Modifier.size(48.dp).clip(CircleShape).crystal(selected = active)
-                  .background(if (active) colors.primary.panel() else Color.Transparent)
+                Modifier.size(48.dp).then(if (aqua) Modifier else Modifier.clip(CircleShape).crystal(selected = active)
+                  .background(if (active) colors.primary.panel() else Color.Transparent))
                   .selectable(active, role = Role.RadioButton) {
                     if (item == Tool.Sign) signing = true else {
                       tool = item
                       selected = -1
                     }
-                  },
+                  }.then(if (aqua) Modifier.padding(horizontal = 3.dp, vertical = 8.dp).bezel(pressed = active) else Modifier),
                 contentAlignment = Alignment.Center,
               ) {
-                Icon(item.icon, stringResource(item.title), tint = if (active) colors.onPrimary else colors.onSurface)
+                Icon(item.icon, stringResource(item.title), tint = when {
+                  aqua && active -> Color.White
+                  active -> colors.onPrimary
+                  else -> colors.onSurface
+                })
               }
             }
           }
@@ -324,10 +339,11 @@ private fun Options(brush: Brush, change: (Brush) -> Unit) {
         val checked = brush.shade == index
         val color = Color(argb)
         val title = stringResource(name)
+        val shape = if (LocalAqua.current) RoundedCornerShape(4.dp) else CircleShape
         Box(
-          Modifier.size(48.dp).clip(CircleShape).selectable(checked, role = Role.RadioButton) { change(brush.copy(shade = index)) }
-            .semantics { contentDescription = title }.padding(8.dp).background(color, CircleShape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+          Modifier.size(48.dp).clip(shape).selectable(checked, role = Role.RadioButton) { change(brush.copy(shade = index)) }
+            .semantics { contentDescription = title }.padding(8.dp).background(color, shape)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
           contentAlignment = Alignment.Center,
         ) {
           if (checked) Icon(Icons.Rounded.Check, null, Modifier.size(20.dp), if (color.luminance() > .35f) Color.Black else Color.White)

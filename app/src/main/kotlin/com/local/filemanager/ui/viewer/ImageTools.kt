@@ -21,10 +21,23 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.AquaSlider as Slider
+import com.local.filemanager.ui.theme.BorderButton as OutlinedButton
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.bezel
+import com.local.filemanager.ui.theme.alloy
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
@@ -185,7 +198,8 @@ private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, c
       },
       bottomBar = {
         if (!busy && result == null) Row(
-          Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+          Modifier.fillMaxWidth().then(if (LocalAqua.current) Modifier.alloy() else Modifier)
+            .navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
           horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
           TextButton({ choosing = true }, Modifier.weight(1f).heightIn(min = 50.dp).crystal()) {
@@ -404,13 +418,15 @@ private fun Savings(before: Long, after: Long) {
 @Composable
 private fun RowScope.Compare(title: Int, dimensions: String?, bytes: Long?, chosen: Boolean, click: () -> Unit) {
   val colors = MaterialTheme.colorScheme
-  val shape = MaterialTheme.shapes.large
+  val aqua = LocalAqua.current
+  val shape = if (aqua) RoundedCornerShape(5.dp) else MaterialTheme.shapes.large
   Surface(
     onClick = click,
-    modifier = Modifier.weight(1f).crystal(shape, selected = chosen).semantics { selected = chosen },
+    modifier = Modifier.weight(1f).semantics { selected = chosen }
+      .then(if (aqua) Modifier.bezel(pressed = chosen) else Modifier.crystal(shape, selected = chosen)),
     shape = shape,
-    color = (if (chosen) colors.primary else colors.surfaceContainer).panel(),
-    contentColor = if (chosen) colors.onPrimary else colors.onSurface,
+    color = if (aqua) Color.Transparent else (if (chosen) colors.primary else colors.surfaceContainer).panel(),
+    contentColor = if (chosen) (if (aqua) Color.White else colors.onPrimary) else colors.onSurface,
   ) {
     Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
       Text(stringResource(title) + (bytes?.let { " · " + formatSize(it) } ?: ""), style = MaterialTheme.typography.labelLarge)
@@ -485,10 +501,11 @@ private fun Controls(recipe: Recipe, change: (Recipe) -> Unit) {
 
 @Composable
 private fun RowScope.Setting(title: Int, value: String, click: () -> Unit) {
-  val shape = MaterialTheme.shapes.large
+  val aqua = LocalAqua.current
+  val shape = if (aqua) RoundedCornerShape(5.dp) else MaterialTheme.shapes.large
   Surface(
-    onClick = click, modifier = Modifier.weight(1f).crystal(shape), shape = shape,
-    color = MaterialTheme.colorScheme.surfaceContainer.panel(),
+    onClick = click, modifier = Modifier.weight(1f).then(if (aqua) Modifier.bezel() else Modifier.crystal(shape)), shape = shape,
+    color = if (aqua) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer.panel(),
   ) {
     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
       Column(Modifier.weight(1f)) {

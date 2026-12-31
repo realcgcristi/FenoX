@@ -11,6 +11,7 @@ import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -34,10 +36,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.CircularProgressIndicator
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.LocalContentColor
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalTextStyle
@@ -51,6 +54,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -84,6 +88,11 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.AquaBar
+import com.local.filemanager.ui.theme.AquaHeader
+import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.AppOptions
@@ -120,7 +129,18 @@ internal fun CompactBar(
   colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
   backdrop: LayerBackdrop? = null,
 ) {
-  if (LocalAero.current) {
+  if (LocalAqua.current) {
+    Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant)
+      .windowInsetsPadding(TopAppBarDefaults.windowInsets)) {
+      AquaTitle(content = title)
+      AquaBar {
+        navigationIcon()
+        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+          Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically, content = actions)
+        }
+      }
+    }
+  } else if (LocalAero.current) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
       val stack = maxWidth.value < 368f * LocalDensity.current.fontScale
       val available = (maxWidth - 180.dp).coerceAtLeast(96.dp)
@@ -153,6 +173,60 @@ internal fun CompactBar(
     )
   } else {
     TopAppBar(title = title, navigationIcon = navigationIcon, actions = actions, colors = colors)
+  }
+}
+
+@Composable
+internal fun stripe(index: Int): Color {
+  val colors = MaterialTheme.colorScheme
+  return if (index % 2 == 0) colors.surface else colors.surfaceContainerLow
+}
+
+@Composable
+internal fun CatalogRow(
+  index: Int,
+  count: Int,
+  color: Color,
+  modifier: Modifier = Modifier,
+  enabled: Boolean = true,
+  onClick: (() -> Unit)? = null,
+  onLongClick: (() -> Unit)? = null,
+  onLongClickLabel: String? = null,
+  leadingContent: @Composable () -> Unit,
+  supportingContent: (@Composable () -> Unit)? = null,
+  trailingContent: (@Composable () -> Unit)? = null,
+  content: @Composable () -> Unit,
+) {
+  if (!LocalAqua.current) {
+    val shapes = ListItemDefaults.segmentedShapes(index, count)
+    val colors = ListItemDefaults.segmentedColors(containerColor = color)
+    val panel = Modifier.crystal(shapes.shape).then(modifier)
+    if (onClick == null) SegmentedListItem(
+      modifier = panel, shapes = shapes, colors = colors, leadingContent = leadingContent,
+      supportingContent = supportingContent, trailingContent = trailingContent,
+    ) { content() }
+    else SegmentedListItem(
+      onClick = onClick, enabled = enabled, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel,
+      modifier = panel, shapes = shapes, colors = colors, leadingContent = leadingContent,
+      supportingContent = supportingContent, trailingContent = trailingContent,
+    ) { content() }
+    return
+  }
+  val hit = if (onClick == null) Modifier else Modifier.combinedClickable(
+    enabled = enabled, onClick = onClick, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel,
+  )
+  Row(modifier.fillMaxWidth().background(stripe(index)).then(hit).heightIn(min = 48.dp)
+    .padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+    leadingContent()
+    Column(Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 7.dp)) {
+      ProvideTextStyle(MaterialTheme.typography.labelLarge, content)
+      if (supportingContent != null) {
+        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
+          ProvideTextStyle(MaterialTheme.typography.bodySmall, supportingContent)
+        }
+      }
+    }
+    trailingContent?.invoke()
   }
 }
 
@@ -277,9 +351,10 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
   }
   val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
   val xmb = LocalXmb.current
+  val aqua = LocalAqua.current
   Scaffold(
     containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
-    modifier = if (xmb || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (xmb || aqua || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     topBar = {
       if (xmb) {
         val label = stringResource(if (apps) R.string.installed_apps else R.string.last_week)
@@ -288,6 +363,14 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
           if (apps) R.drawable.xmb_game else R.drawable.xmb_whatsnew, onBack,
           if (count == null) label else stringResource(R.string.size_with_count, label, count),
         ) { XmbReload({ refresh++ }, result != null) }
+      } else if (aqua) {
+        AquaHeader(stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files), onBack) {
+          val label = stringResource(if (apps) R.string.installed_apps else R.string.last_week)
+          val count = result?.getOrNull()?.size
+          Text(if (count == null) label else stringResource(R.string.size_with_count, label, count),
+            Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.labelMedium)
+          AquaTool(R.string.refresh, { refresh++ }, result != null) { Icon(Icons.Rounded.Refresh, null) }
+        }
       } else if (LocalAero.current) {
         Column {
           val title = stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files)
@@ -337,18 +420,13 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
         entries.isEmpty() -> Text(stringResource(if (apps) R.string.no_apps else R.string.no_recent_files))
         else -> LazyColumn(
           modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
-          contentPadding = PaddingValues(start = if (flat) 8.dp else 16.dp, top = overlap + 16.dp, end = if (flat) 8.dp else 16.dp, bottom = 16.dp),
-          verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+          contentPadding = if (aqua) PaddingValues(0.dp) else PaddingValues(start = if (flat) 8.dp else 16.dp, top = overlap + 16.dp, end = if (flat) 8.dp else 16.dp, bottom = 16.dp),
+          verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else ListItemDefaults.SegmentedGap),
         ) {
           itemsIndexed(entries, key = { _, entry -> entry.uri.toString() }) { index, entry ->
-            val shapes = ListItemDefaults.segmentedShapes(index, entries.size)
-            SegmentedListItem(
-              modifier = Modifier.crystal(shapes.shape),
-              shapes = shapes,
-              colors = ListItemDefaults.segmentedColors(
-                containerColor = if (xmb) Color.Transparent
-                  else if (flat) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
-              ),
+            CatalogRow(index, entries.size,
+              color = if (xmb) Color.Transparent
+                else if (flat) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
               leadingContent = {
                 if (apps) AppIcon(entry.uri.schemeSpecificPart)
                 else Thumbnail(entry.uri, entry.name, entry.mime, entry.modified, entry.bytes)
@@ -379,7 +457,7 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
 @Composable
 internal fun AppIcon(packageName: String) {
   val manager = LocalContext.current.packageManager
-  val dimension = if (LocalXmb.current) 48.dp else if (LocalDots.current) 32.dp else 40.dp
+  val dimension = if (LocalXmb.current) 48.dp else if (LocalDots.current || LocalAqua.current) 32.dp else 40.dp
   val size = with(LocalDensity.current) { dimension.roundToPx() }
   val icon by produceState<ImageBitmap?>(null, packageName, size) {
     value = withContext(Dispatchers.IO) {

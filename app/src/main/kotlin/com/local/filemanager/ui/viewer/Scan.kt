@@ -15,11 +15,21 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clipToBounds
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.AquaNight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -343,24 +353,36 @@ private fun NamePdf(close: () -> Unit, save: (String) -> Unit) {
 
 @Composable
 internal fun DocumentLayout(content: @Composable BoxScope.() -> Unit, tools: @Composable ColumnScope.() -> Unit) {
-  BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)) {
+  val aqua = LocalAqua.current
+  val colors = MaterialTheme.colorScheme
+  val desk = if (aqua) Modifier.background(colors.surfaceContainerHighest)
+    else Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+  BoxWithConstraints(Modifier.fillMaxSize().then(desk)) {
     val side = maxWidth > maxHeight && maxWidth >= 520.dp
     val limit = maxHeight * 0.55f
     val scroll = rememberScrollState()
+    val preview = if (aqua) Modifier.padding(12.dp).clipToBounds() else Modifier
+    val inspector = if (aqua) {
+      val finish = listOf(if (AquaNight) Color(0xFF424347) else Color(0xFFF9F9F9), colors.surfaceVariant)
+      Modifier.background(if (side) Brush.horizontalGradient(finish) else Brush.verticalGradient(finish))
+        .border(1.dp, colors.outlineVariant).verticalScroll(scroll).padding(10.dp)
+    } else null
     if (side) {
       Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center, content = content)
+        Box(Modifier.weight(1f).fillMaxHeight().then(preview), contentAlignment = Alignment.Center, content = content)
         Column(
-          Modifier.width(268.dp).padding(start = 12.dp).verticalScroll(scroll),
+          if (inspector != null) Modifier.width(292.dp).fillMaxHeight().then(inspector)
+          else Modifier.width(268.dp).padding(start = 12.dp).verticalScroll(scroll),
           verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally,
           content = tools,
         )
       }
     } else {
       Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center, content = content)
+        Box(Modifier.weight(1f).fillMaxWidth().then(preview), contentAlignment = Alignment.Center, content = content)
         Column(
-          Modifier.widthIn(max = 510.dp).heightIn(max = limit).verticalScroll(scroll).padding(top = 8.dp),
+          Modifier.widthIn(max = 510.dp).heightIn(max = limit).then(inspector
+            ?: Modifier.verticalScroll(scroll).padding(top = 8.dp)),
           verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally,
           content = tools,
         )
@@ -392,11 +414,19 @@ internal fun <T> PageStrip(
     itemsIndexed(pages, key = { _, page -> id(page) }) { i, page ->
       val image = thumbnail(page)
       val colors = MaterialTheme.colorScheme
-      val shape = MaterialTheme.shapes.medium
+      val aqua = LocalAqua.current
+      val shape = if (aqua) RoundedCornerShape(2.dp) else MaterialTheme.shapes.medium
       val pageName = stringResource(R.string.viewer_page, i + 1, pages.size)
       Box(
-        Modifier.size(56.dp, 72.dp).clip(shape).background(colors.surfaceContainer)
-          .then(if (active == i) Modifier.border(2.dp, colors.primary, shape) else Modifier)
+        Modifier.size(56.dp, 72.dp).clip(shape).background(when {
+          aqua && active == i -> colors.primaryContainer
+          aqua -> colors.surface
+          else -> colors.surfaceContainer
+        }).then(when {
+          active == i -> Modifier.border(2.dp, colors.primary, shape)
+          aqua -> Modifier.border(1.dp, colors.outlineVariant, shape)
+          else -> Modifier
+        })
           .semantics { selected = active == i; contentDescription = pageName }.clickable { select(i) }.padding(4.dp),
         contentAlignment = Alignment.Center,
       ) {

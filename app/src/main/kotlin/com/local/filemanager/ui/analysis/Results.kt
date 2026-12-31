@@ -8,6 +8,7 @@ import android.os.storage.StorageManager
 import android.provider.Settings
 import android.widget.Toast
 import com.local.filemanager.ui.theme.BackHandler
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,19 +35,17 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Sort
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
+import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.IconToggleButton
 import com.local.filemanager.ui.theme.LoadingBar
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.SnackbarHost
+import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -104,7 +103,9 @@ import com.local.filemanager.ui.browser.range
 import com.local.filemanager.ui.browser.sortLabelRes
 import com.local.filemanager.ui.editor.limit
 import com.local.filemanager.ui.home.AppIcon
+import com.local.filemanager.ui.home.CatalogRow
 import com.local.filemanager.ui.home.CompactBar
+import com.local.filemanager.ui.home.stripe
 import com.local.filemanager.ui.icons.CheckGlyph
 import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.icons.FolderRowIcon
@@ -335,6 +336,7 @@ internal fun Results(
     if (picking) selection = emptyMap() else onBack()
   }
   BackHandler(picking) { back() }
+  val aqua = LocalAqua.current
   val count = if (apps) stats?.applications?.size else rows?.size
   val bytes = result?.bytes
   Scaffold(
@@ -494,7 +496,7 @@ internal fun Results(
             LazyVerticalGrid(
               columns = GridCells.Fixed(1),
               state = list,
-              verticalArrangement = Arrangement.spacedBy(3.dp),
+              verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else 3.dp),
               modifier = Modifier.fillMaxSize().range(list, browser, inset = false, select = { start, end, before ->
                 if (start == end && selection.keys == before) base = selection
                 val remove = rows[start].path in before
@@ -522,7 +524,7 @@ internal fun Results(
                     )
                   }
                   ResultRow(
-                    entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready || early != null, compact, picking,
+                    index, entry, item.parent.removePrefix(viewModel.root).trimStart('/'), ready || early != null, compact, picking,
                     selected = entry.path in selection,
                     cleanup = page.reviewHint != null,
                     onSelect = { toggle(item) },
@@ -597,6 +599,7 @@ internal fun Results(
 
 @Composable
 private fun ResultRow(
+  index: Int,
   entry: FileEntry,
   parent: String,
   ready: Boolean,
@@ -619,12 +622,13 @@ private fun ResultRow(
     else -> R.string.select_item
   })
   val colors = MaterialTheme.colorScheme
-  val shape = RoundedCornerShape(20.dp)
+  val aqua = LocalAqua.current
+  val shape = RoundedCornerShape(if (aqua) 0.dp else 20.dp)
   val enabled = ready && (!picking || !entry.isDirectory)
   val glass = LocalGlass.current
-  val fill = if (selected) colors.secondaryContainer else colors.surfaceContainerLow
+  val fill = if (selected) colors.secondaryContainer else if (aqua) stripe(index) else colors.surfaceContainerLow
   Row(
-    Modifier.padding(horizontal = 12.dp).fillMaxWidth().clip(shape).crystal(shape)
+    Modifier.padding(horizontal = if (aqua) 0.dp else 12.dp).fillMaxWidth().clip(shape).crystal(shape)
       .background(if (selected) fill else fill.panel())
       .semantics {
         if (picking) this.selected = selected
@@ -639,9 +643,9 @@ private fun ResultRow(
     horizontalArrangement = Arrangement.spacedBy(10.dp),
   ) {
     if (entry.isDirectory) FolderRowIcon(Modifier.size(42.dp)) else {
-      val icon = Modifier.size(if (compact) 36.dp else 44.dp)
+      val icon = Modifier.size(if (compact || aqua) 36.dp else 44.dp)
       val look = stringResource(R.string.quick_look) + " · " + entry.name
-      Thumbnail(entry, if (picking) icon else icon.clip(RoundedCornerShape(12.dp))
+      Thumbnail(entry, if (picking) icon else icon.clip(RoundedCornerShape(if (aqua) 2.dp else 12.dp))
         .semantics { contentDescription = look }
         .clickable(enabled = enabled, role = Role.Button, onClick = onPreview))
     }
@@ -721,13 +725,11 @@ private fun Applications(stats: AnalysisStats) {
   val context = LocalContext.current
   var options by remember(stats) { mutableStateOf<InstalledApp?>(null) }
   options?.let { app -> AppOptions(app.name, app.packageName) { options = null } }
-  LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+  val aqua = LocalAqua.current
+  LazyColumn(Modifier.fillMaxSize().padding(horizontal = if (aqua) 0.dp else 12.dp),
+    verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else 3.dp)) {
     itemsIndexed(stats.applications, key = { _, app -> app.packageName }) { index, app ->
-      val shapes = ListItemDefaults.segmentedShapes(index, stats.applications.size)
-      SegmentedListItem(
-        modifier = Modifier.crystal(shapes.shape),
-        shapes = shapes,
-        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer.panel()),
+      CatalogRow(index, stats.applications.size, MaterialTheme.colorScheme.surfaceContainer.panel(),
         leadingContent = { AppIcon(app.packageName) },
         supportingContent = { Text(app.packageName, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
         trailingContent = { Text(formatSize(app.bytes)) },

@@ -1,7 +1,13 @@
 package com.local.filemanager.ui.viewer
 
 import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.AquaTitle
+import com.local.filemanager.ui.theme.alloy
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -10,6 +16,9 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -178,8 +187,13 @@ internal fun PdfSearch(file: File, reader: Reader, close: () -> Unit, recognize:
     if (total > 0) current = (current + by + total) % total
   }
   BackHandler { close() }
-  Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp)) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+  val aqua = LocalAqua.current
+  Column(Modifier.fillMaxWidth().statusBarsPadding().then(
+    if (aqua) Modifier.background(colors.surfaceVariant) else Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+  )) {
+    if (aqua) AquaTitle(file.name)
+    Row(Modifier.fillMaxWidth().then(if (aqua) Modifier.alloy().padding(horizontal = 6.dp) else Modifier),
+      verticalAlignment = Alignment.CenterVertically) {
       IconButton(onClick = close, modifier = Modifier.crystal()) {
         Icon(Icons.Rounded.Close, stringResource(R.string.properties_close))
       }
@@ -192,7 +206,10 @@ internal fun PdfSearch(file: File, reader: Reader, close: () -> Unit, recognize:
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { keyboard.clearFocus() }),
         decorationBox = { field ->
-          Box(Modifier.padding(horizontal = 8.dp, vertical = 12.dp)) {
+          val fieldStyle = if (aqua) Modifier.padding(horizontal = 4.dp, vertical = 6.dp)
+            .background(colors.surface, CircleShape).border(1.dp, colors.outline, CircleShape)
+            .padding(horizontal = 10.dp, vertical = 6.dp) else Modifier.padding(horizontal = 8.dp, vertical = 12.dp)
+          Box(fieldStyle) {
             if (input.isEmpty()) Text(label, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             field()
           }

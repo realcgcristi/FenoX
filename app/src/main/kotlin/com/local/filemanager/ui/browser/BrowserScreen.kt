@@ -103,23 +103,23 @@ import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Queue
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
+import com.local.filemanager.ui.theme.AquaCheck as Checkbox
 import com.local.filemanager.ui.theme.ActionButton
-import androidx.compose.material3.CircularProgressIndicator
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import com.local.filemanager.ui.theme.ActionMenu
-import androidx.compose.material3.DropdownMenuItem
+import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.FilterChip
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.LinearProgressIndicator
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -128,7 +128,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -611,6 +611,10 @@ internal fun TransferBar(transfers: List<Transfer>, modifier: Modifier = Modifie
   val target = if (active.destination == Environment.getExternalStorageDirectory()) {
     stringResource(R.string.internal_storage)
   } else active.destination.name
+  if (LocalAqua.current) {
+    FinderTransfers(transfers, progress, status(active, progress), target, modifier)
+    return
+  }
   if (LocalAero.current) {
     AeroTransfers(transfers, progress, status(active, progress), target, modifier)
     return
@@ -1066,7 +1070,7 @@ internal fun BrowserContent(
   Scaffold(
     modifier = modifier,
     containerColor = if (xmb) Color.Transparent else if (glass || dots || metro || aero || aqua) MaterialTheme.colorScheme.surface else FmCardBg,
-    snackbarHost = { SnackbarHost(snackbarHostState) },
+    snackbarHost = { if (aqua) FinderFeedback(snackbarHostState, true) else SnackbarHost(snackbarHostState) },
     topBar = {
       BrowserBar(
         selecting = selectionMode && !searchActive,
@@ -1503,7 +1507,8 @@ internal fun BrowserContent(
       }
       if (searchActive) {
         Row(
-          Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+          Modifier.fillMaxWidth().then(if (aqua) Modifier.background(MaterialTheme.colorScheme.surfaceVariant) else Modifier)
+            .horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -1838,7 +1843,10 @@ private fun BrowserBar(
       AquaBar {
         if (searching || selecting) {
           navigationIcon()
-          Box(Modifier.weight(1f)) { title() }
+          val field = if (!searching) Modifier else Modifier.background(MaterialTheme.colorScheme.surface, CircleShape)
+            .border(1.dp, MaterialTheme.colorScheme.primary.copy(.65f), CircleShape)
+            .heightIn(min = 34.dp).padding(horizontal = 12.dp, vertical = 5.dp)
+          Box(Modifier.weight(1f).then(field), contentAlignment = Alignment.CenterStart) { title() }
         } else finder()
         actions()
       }
@@ -1943,6 +1951,7 @@ private fun SelectionTitle(count: Int, review: () -> Unit) {
         stringResource(R.string.selected_count, count),
         style = when {
           metro -> MaterialTheme.typography.bodyMedium
+          LocalAqua.current -> MaterialTheme.typography.titleSmall
           LocalGlass.current -> MaterialTheme.typography.titleMedium
           else -> MaterialTheme.typography.titleLarge
         },

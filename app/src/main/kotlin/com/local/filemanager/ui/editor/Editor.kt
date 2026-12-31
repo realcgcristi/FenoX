@@ -31,26 +31,30 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Preview
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material3.AlertDialog
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.theme.ActionButton
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
+import com.local.filemanager.ui.theme.AquaCheck as Checkbox
+import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import com.local.filemanager.ui.theme.ActionMenu
-import androidx.compose.material3.DropdownMenuItem
+import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalFloatingToolbar
 import com.local.filemanager.ui.icons.Icon
-import androidx.compose.material3.IconButton
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.LinearProgressIndicator
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.material3.TopAppBar
+import com.local.filemanager.ui.theme.AquaHeader
+import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.alloy
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.AeroHeading
 import androidx.compose.foundation.layout.RowScope
@@ -412,6 +416,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
   }
 
   val glass = LocalGlass.current
+  val aqua = LocalAqua.current
   val window = LocalWindowInfo.current.containerSize
   val density = LocalDensity.current
   val keyboard = WindowInsets.ime
@@ -457,7 +462,11 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
       val commands: @Composable RowScope.() -> Unit = {
         if (document != null) {
           if (compact && !searching) Controls()
-          if (canPreview) {
+          if (canPreview && aqua) {
+            AquaTool(R.string.markdown_preview, { preview = !preview }, enabled = !session.busy, selected = preview) {
+              Icon(Icons.Rounded.Preview, null)
+            }
+          } else if (canPreview) {
             IconToggleButton(
               checked = preview,
               onCheckedChange = { preview = it },
@@ -474,7 +483,9 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
             if (searching) Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
             else Icon(Icons.Rounded.Search, stringResource(R.string.search))
           }
-          FilledIconButton(
+          if (aqua) AquaTool(R.string.editor_save, { session.save() }, enabled = dirty && !session.busy) {
+            Icon(Icons.Rounded.Save, null)
+          } else FilledIconButton(
             onClick = { session.save() }, enabled = dirty && !session.busy,
             modifier = Modifier.crystal(selected = dirty && !session.busy),
             colors = IconButtonDefaults.filledIconButtonColors(
@@ -549,7 +560,10 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
           Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
       }
-      if (LocalAero.current) Column {
+      if (aqua) AquaHeader(file.name, ::back) {
+        commands()
+        if (compact || searching) androidx.compose.material3.ProvideTextStyle(MaterialTheme.typography.bodySmall, status)
+      } else if (LocalAero.current) Column {
         AeroHeading(file.name, { if (!session.busy) back() }, "TextSnippet")
         if (document != null) AeroStrip {
           Box(Modifier.weight(1f).padding(horizontal = 8.dp)) {
@@ -572,17 +586,21 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
     bottomBar = {
       if (document != null && !searching && !compact) {
         Row(
-          Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 6.dp),
+          if (aqua) Modifier.fillMaxWidth().alloy().navigationBarsPadding().padding(start = 12.dp, end = 4.dp)
+          else Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 6.dp),
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          Text(
-            stringResource(R.string.editor_position, input.row + 1, input.count, input.column + 1),
-            Modifier.weight(1f).padding(end = 8.dp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
-            maxLines = 2, overflow = TextOverflow.Ellipsis,
-          )
-          if (LocalAero.current) Controls()
+          Column(Modifier.weight(1f).padding(end = 8.dp)) {
+            Text(
+              stringResource(R.string.editor_position, input.row + 1, input.count, input.column + 1),
+              color = if (aqua) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+              style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
+              maxLines = 2, overflow = TextOverflow.Ellipsis,
+            )
+            if (aqua) Text(if (dirty) stringResource(R.string.editor_unsaved) else display(language) + " · " + document.format,
+              style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          }
+          if (aqua || LocalAero.current) Controls()
           else HorizontalFloatingToolbar(
             expanded = true,
             modifier = Modifier.crystal(),
@@ -607,7 +625,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
           val match = if (searching && !session.busy) find(input, field, wide) else null
           if (!searching && input.pages > 1) {
             Row(
-              Modifier.fillMaxWidth(),
+              Modifier.fillMaxWidth().then(if (aqua) Modifier.background(MaterialTheme.colorScheme.surfaceVariant) else Modifier),
               verticalAlignment = Alignment.CenterVertically,
               horizontalArrangement = Arrangement.Center,
             ) {
@@ -794,7 +812,17 @@ private fun find(input: Draft, field: CodeField?, wide: Boolean): TextRange? {
     }
   }
 
-  FlowRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), maxItemsInEachRow = if (wide) 2 else 1) {
+  @Composable
+  fun All() {
+    ActionMenu(expanded, { expanded = false }) {
+      DropdownMenuItem(text = { Text(stringResource(R.string.editor_all)) },
+        onClick = { expanded = false; replace(true) })
+    }
+  }
+
+  val aqua = LocalAqua.current
+  val search = if (aqua) Modifier.background(MaterialTheme.colorScheme.surfaceVariant) else Modifier
+  FlowRow(Modifier.fillMaxWidth().then(search).padding(horizontal = 12.dp, vertical = 4.dp), maxItemsInEachRow = if (wide) 2 else 1) {
     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
       OutlinedTextField(
         value = query,
@@ -823,7 +851,17 @@ private fun find(input: Draft, field: CodeField?, wide: Boolean): TextRange? {
         singleLine = true,
         label = { Text(stringResource(R.string.editor_replacement), maxLines = 1, overflow = TextOverflow.Ellipsis) },
       )
-      SplitButtonLayout(
+      if (aqua) {
+        AquaTool(R.string.editor_replace, { replace(false) }, enabled = match != null) {
+          Icon(Icons.Rounded.FindReplace, null)
+        }
+        Box {
+          AquaTool(R.string.more_options, { expanded = true }, enabled = match != null) {
+            Icon(Icons.Rounded.KeyboardArrowDown, null)
+          }
+          All()
+        }
+      } else SplitButtonLayout(
         modifier = Modifier.padding(start = 8.dp).crystal(selected = match != null),
         leadingButton = {
           SplitButtonDefaults.LeadingButton(colors = actionColors(), enabled = match != null, onClick = { replace(false) }) {
@@ -835,15 +873,7 @@ private fun find(input: Draft, field: CodeField?, wide: Boolean): TextRange? {
             SplitButtonDefaults.TrailingButton(colors = actionColors(), enabled = match != null, onClick = { expanded = true }) {
               Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.more_options))
             }
-            ActionMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-              DropdownMenuItem(
-                text = { Text(stringResource(R.string.editor_all)) },
-                onClick = {
-                  expanded = false
-                  replace(true)
-                },
-              )
-            }
+            All()
           }
         },
       )
@@ -872,11 +902,12 @@ private fun Source(
   attach: ((CodeField?) -> Unit)? = null,
 ) {
   val colors = MaterialTheme.colorScheme
+  val aqua = LocalAqua.current
   key(input) {
     AndroidView(
       factory = { context -> CodeField(context, input, preview = attach == null).also { attach?.invoke(it) } },
       modifier = Modifier.fillMaxSize().padding(top = 8.dp, bottom = 8.dp, end = 12.dp).clipToBounds(),
-      update = { it.configure(language, colors, colorful, wrap, match, busy) },
+      update = { it.configure(language, colors, colorful, wrap, match, busy, aqua) },
       onRelease = {
         it.release()
         attach?.invoke(null)

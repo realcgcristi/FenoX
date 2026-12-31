@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.ToolButton as IconButton
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,7 +24,11 @@ import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.LocalMotion
+import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.alloy
+import com.local.filemanager.ui.theme.bezel
 import com.local.filemanager.ui.theme.aeroItem
 import com.local.filemanager.ui.theme.panel
 import java.io.File
@@ -164,8 +169,10 @@ internal fun TabStrip(tabs: Tabs) {
       if (animate) list.animateScrollToItem(index) else list.scrollToItem(index)
     }
   }
+  val aqua = LocalAqua.current
   Row(
-    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface.panel())
+    if (aqua) Modifier.fillMaxWidth().alloy().padding(horizontal = 6.dp)
+    else Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface.panel())
       .padding(horizontal = 12.dp, vertical = 4.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
@@ -174,16 +181,18 @@ internal fun TabStrip(tabs: Tabs) {
         val active = tab.tab == tabs.active
         val colors = MaterialTheme.colorScheme
         val aero = LocalAero.current
-        val shape = RoundedCornerShape(if (aero) 3.dp else 18.dp)
+        val shape = RoundedCornerShape(if (aero || aqua) 3.dp else 18.dp)
         Surface(
           selected = active, onClick = { tabs.switch(tab) }, shape = shape,
-          modifier = if (aero) Modifier.aeroItem(active) else Modifier.crystal(shape, active),
-          color = if (aero) androidx.compose.ui.graphics.Color.Transparent
+          modifier = if (aqua) Modifier.padding(vertical = 3.dp).bezel(pressed = active)
+            else if (aero) Modifier.aeroItem(active) else Modifier.crystal(shape, active),
+          color = if (aero || aqua) androidx.compose.ui.graphics.Color.Transparent
             else (if (active) colors.primary else colors.surfaceContainerHigh).panel(),
-          contentColor = if (active && !aero) colors.onPrimary else colors.onSurface,
+          contentColor = if (active && aqua) androidx.compose.ui.graphics.Color.White else if (active && !aero) colors.onPrimary else colors.onSurface,
         ) {
           Row(Modifier.heightIn(min = 48.dp).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             val name = tab.title()
+            if (aqua) AquaIcon("folder", Modifier.padding(end = 6.dp).size(20.dp))
             if (aero) Icon(Icons.Rounded.Folder, null, Modifier.padding(end = 6.dp).size(20.dp))
             Text(name, Modifier.widthIn(max = 155.dp), maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
               style = MaterialTheme.typography.labelLarge)
@@ -214,7 +223,8 @@ internal fun TabPicker(tabs: Tabs) {
               tab.path?.let { Detail(it) }
             }
           }, {
-            Icon(if (tab.tab == tabs.active) Icons.Rounded.Check else Icons.Rounded.Folder, null)
+            if (LocalAqua.current && tab.tab != tabs.active) AquaIcon("folder", Modifier.size(24.dp))
+            else Icon(if (tab.tab == tabs.active) Icons.Rounded.Check else Icons.Rounded.Folder, null)
           }) { tabs.switch(tab) }
         }
         IconButton({ tabs.close(tab.tab) }) {

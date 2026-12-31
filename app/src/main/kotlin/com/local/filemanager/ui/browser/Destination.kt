@@ -6,7 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -16,6 +16,13 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.*
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
+import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
+import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
+import com.local.filemanager.ui.theme.PearlButton as TextButton
+import com.local.filemanager.ui.theme.ScopeButton as FilterChip
+import com.local.filemanager.ui.theme.ToolButton as IconButton
+import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -36,6 +43,11 @@ import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Trash
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.icons.AquaIcon
+import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.AquaHeader
+import com.local.filemanager.ui.theme.AquaTool
+import com.local.filemanager.ui.theme.alloy
 import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.crystal
@@ -148,9 +160,19 @@ internal fun Destination(
         }
       }
       val writable = result?.getOrNull()?.first == true
+      val aqua = LocalAqua.current
       Scaffold(
         topBar = {
-          TopAppBar(
+          if (aqua) AquaHeader(stringResource(R.string.choose_destination), onDismiss) {
+            if (transfer != null) Text(
+              transfer.paths.singleOrNull()?.let { File(it).name } ?: stringResource(R.string.selected_count, transfer.count),
+              Modifier.widthIn(max = 170.dp), style = MaterialTheme.typography.bodyMedium, maxLines = 1,
+              overflow = TextOverflow.MiddleEllipsis,
+            )
+            if (!source) AquaTool(R.string.new_folder, { create = true; name = ""; error = false }, writable) {
+              Icon(Icons.Rounded.CreateNewFolder, null)
+            }
+          } else TopAppBar(
             title = {
               Column {
                 Text(stringResource(R.string.choose_destination), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -179,7 +201,8 @@ internal fun Destination(
             ClipboardMode.Copy -> R.string.copy_here
             null -> R.string.use_folder
           }
-          Column(Modifier.navigationBarsPadding().padding(16.dp)) {
+          Column(if (aqua) Modifier.fillMaxWidth().alloy().navigationBarsPadding().padding(8.dp)
+            else Modifier.navigationBarsPadding().padding(16.dp)) {
             if (transfer != null && blocked != null) Detail(stringResource(blocked, transfer.count))
             ActionButton(
               onClick = { onSelect(path) }, enabled = writable && blocked == null,
@@ -215,12 +238,12 @@ internal fun Destination(
             children == null -> Text(stringResource(R.string.folder_unreadable))
             children.isEmpty() -> Text(stringResource(R.string.no_subfolders), color = MaterialTheme.colorScheme.onSurfaceVariant)
             else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-              items(children, key = { it.path }) { child ->
-                val shape = MaterialTheme.shapes.medium
+              itemsIndexed(children, key = { _, child -> child.path }) { index, child ->
+                val shape = if (aqua) androidx.compose.ui.graphics.RectangleShape else MaterialTheme.shapes.medium
                 Surface(modifier = Modifier.fillMaxWidth().crystal(shape), shape = shape,
-                  color = MaterialTheme.colorScheme.surfaceContainer, onClick = { path = child.path }) {
+                  color = if (aqua) finderStripe(index) else MaterialTheme.colorScheme.surfaceContainer, onClick = { path = child.path }) {
                   Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.Folder, null)
+                    if (aqua) AquaIcon("folder", Modifier.size(30.dp)) else Icon(Icons.Rounded.Folder, null)
                     Text(child.name, Modifier.weight(1f).padding(horizontal = 14.dp), maxLines = 2,
                       overflow = TextOverflow.MiddleEllipsis)
                     Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
