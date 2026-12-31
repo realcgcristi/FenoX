@@ -810,4 +810,18 @@
     <string name="new_clipboard">mblidh skedarë nga dosje të ndryshme. kopjoji ose zhvendosi të gjithë njëherësh.</string>
     <string name="new_gallery">ruaj paracaktime për imazhet dhe shiko pamjet paraprake të faqeve PDF gjatë lëvizjes.</string>
     <string name="new_resume">pas rinisjes së pajisjes, hap FenoX për të vazhduar kopjimin e ndërprerë të skedarëve lokalë.</string>
+    <string name="device_send">Kopjo në USB, kartë SD ose shërbim ruajtjeje…</string>
+    <string name="device_import">Kopjo një dosje këtu</string>
+    <string name="device_export">Kopjo këtë dosje te…</string>
+    <string name="device_retry">Kontrollo lejet e hyrjes dhe hapësirën e lirë, pastaj provo sërish te “Dosjet e lidhura”.</string>
+    <string name="companions_title">Të mbahen skedarët bashkë?</string>
+    <string name="companions_hint">Zgjidh titrat ose tekstet e këngëve që dëshiron të përfshish. Skedarët e pazgjedhur mbeten të pandryshuar.</string>
+    <string name="companions_shared">Përputhet me disa skedarë multimedialë</string>
+    <string name="archive_preview_limit">Skedari është shumë i madh për parapamje. Zgjidhe për ta nxjerrë nga arkivi.</string>
+    <string name="compare_text">Krahaso tekstin</string>
+    <string name="compare_equal">Teksti është i njëjtë. Dallimet në kodim dhe në fundet e rreshtave shpërfillen.</string>
+    <string name="compare_limit">Mund të krahasosh skedarë deri në 1 MiB secili, me deri në 5 000 rreshta dhe 4 096 karaktere për rresht.</string>
+    <string name="compare_next">Ndryshimi tjetër</string>
+    <string name="compare_previous">Ndryshimi i mëparshëm</string>
+    <string name="compare_swap">Ndërro rendin e skedarëve</string>
 </resources>

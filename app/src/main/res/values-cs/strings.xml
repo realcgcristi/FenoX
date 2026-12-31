@@ -821,4 +821,18 @@
     <string name="new_clipboard">shromážděte soubory z různých složek. zkopírujte nebo přesuňte je najednou.</string>
     <string name="new_gallery">ukládejte předvolby pro obrázky a při posouvání si prohlížejte náhledy stránek PDF.</string>
     <string name="new_resume">po restartu otevřete FenoX a pokračujte v přerušeném kopírování souborů v zařízení.</string>
+    <string name="device_send">Kopírovat na USB disk, SD kartu nebo k poskytovateli…</string>
+    <string name="device_import">Zkopírovat složku sem</string>
+    <string name="device_export">Zkopírovat tuto složku do…</string>
+    <string name="device_retry">Zkontrolujte přístupová oprávnění a volné místo a zkuste to znovu v části Připojené složky.</string>
+    <string name="companions_title">Ponechat soubory pohromadě?</string>
+    <string name="companions_hint">Vyberte titulky nebo texty skladeb, které chcete zahrnout. Nezaškrtnuté soubory zůstanou beze změny.</string>
+    <string name="companions_shared">Odpovídá více mediálním souborům</string>
+    <string name="archive_preview_limit">Soubor je na náhled příliš velký. Pokud ho chcete rozbalit, vyberte ho.</string>
+    <string name="compare_text">Porovnat text</string>
+    <string name="compare_equal">Text je shodný. Rozdíly v kódování a ukončení řádků se ignorují.</string>
+    <string name="compare_limit">Porovnávejte soubory o velikosti až 1 MiB každý, s nejvýše 5 000 řádky a 4 096 znaky na řádek.</string>
+    <string name="compare_next">Další změna</string>
+    <string name="compare_previous">Předchozí změna</string>
+    <string name="compare_swap">Prohodit soubory</string>
 </resources>

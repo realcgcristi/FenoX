@@ -810,4 +810,18 @@
     <string name="new_clipboard">versamel lêers uit verskillende vouers. kopieer of skuif hulle op een slag.</string>
     <string name="new_gallery">stoor voorinstellings vir beelde en bekyk voorskoue van PDF-bladsye terwyl jy blaai.</string>
     <string name="new_resume">maak FenoX ná ’n herbegin oop om onderbroke plaaslike kopieerprosesse te hervat.</string>
+    <string name="device_send">Kopieer na USB, SD-kaart of diensverskaffer…</string>
+    <string name="device_import">Kopieer ’n vouer hierheen</string>
+    <string name="device_export">Kopieer hierdie vouer na…</string>
+    <string name="device_retry">Kontroleer toegang en beskikbare spasie en probeer weer in Gekoppelde dopgehou.</string>
+    <string name="companions_title">Hou lêers bymekaar?</string>
+    <string name="companions_hint">Kies watter onderskrifte of liedjietekste om in te sluit. Lêers wat jy nie kies nie, bly onveranderd.</string>
+    <string name="companions_shared">Pas by meer as een medialêer</string>
+    <string name="archive_preview_limit">Hierdie lêer is te groot vir ’n voorskou. Kies dit om dit uit te pak.</string>
+    <string name="compare_text">Vergelyk teks</string>
+    <string name="compare_equal">Die teks stem ooreen. Kodering en reëleindes word geïgnoreer.</string>
+    <string name="compare_limit">Vergelyk lêers van hoogstens 1 MiB elk, met tot 5 000 reëls en 4 096 karakters per reël.</string>
+    <string name="compare_next">Volgende verandering</string>
+    <string name="compare_previous">Vorige verandering</string>
+    <string name="compare_swap">Ruil lêers om</string>
 </resources>

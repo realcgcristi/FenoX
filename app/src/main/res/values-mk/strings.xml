@@ -810,4 +810,18 @@
     <string name="new_clipboard">Соберете датотеки од различни папки. Копирајте ги или преместете ги сите одеднаш.</string>
     <string name="new_gallery">Зачувајте ги поставките за слики и прегледувајте ги страниците на PDF-документите додека лизгате.</string>
     <string name="new_resume">По рестартирањето отворете го FenoX за да продолжите со прекинатото локално копирање.</string>
+    <string name="device_send">Копирај на USB-диск, SD-картичка или кај давател на услуги за складирање…</string>
+    <string name="device_import">Копирај папка овде</string>
+    <string name="device_export">Копирај ја папкава во…</string>
+    <string name="device_retry">Проверете ги дозволите за пристап и слободниот простор, па обидете се повторно во „Поврзани папки“.</string>
+    <string name="companions_title">Да се задржат датотеките заедно?</string>
+    <string name="companions_hint">Изберете ги титловите или текстовите на песните што сакате да ги вклучите. Неозначените датотеки ќе останат непроменети.</string>
+    <string name="companions_shared">Одговара на повеќе медиумски датотеки</string>
+    <string name="archive_preview_limit">Датотекава е преголема за преглед. Изберете ја за да ја отпакувате.</string>
+    <string name="compare_text">Спореди текстови</string>
+    <string name="compare_equal">Текстовите се совпаѓаат. Разликите во кодирањето и начинот на завршување на редовите не се земаат предвид.</string>
+    <string name="compare_limit">Може да споредувате датотеки со големина до 1 MiB по датотека, со најмногу 5000 реда и 4096 знаци по ред.</string>
+    <string name="compare_next">Следна промена</string>
+    <string name="compare_previous">Претходна промена</string>
+    <string name="compare_swap">Замени ги местата на датотеките</string>
 </resources>

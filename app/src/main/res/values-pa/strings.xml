@@ -810,4 +810,18 @@
     <string name="new_clipboard">ਵੱਖ-ਵੱਖ ਫੋਲਡਰਾਂ ਤੋਂ ਫ਼ਾਈਲਾਂ ਇਕੱਠੀਆਂ ਕਰੋ। ਸਾਰੀਆਂ ਨੂੰ ਇੱਕੋ ਵਾਰ ਕਾਪੀ ਕਰੋ ਜਾਂ ਕਿਸੇ ਹੋਰ ਥਾਂ ਲਿਜਾਓ।</string>
     <string name="new_gallery">ਤਸਵੀਰਾਂ ਦੇ ਪ੍ਰੀਸੈੱਟ ਰੱਖਿਅਤ ਕਰੋ ਅਤੇ ਸਕ੍ਰੋਲ ਕਰਦੇ ਸਮੇਂ PDF ਪੰਨਿਆਂ ਦੀ ਝਲਕ ਦੇਖੋ।</string>
     <string name="new_resume">ਡਿਵਾਈਸ ਮੁੜ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ ਰੁਕੀ ਹੋਈ ਸਥਾਨਕ ਕਾਪੀ ਦੀ ਪ੍ਰਕਿਰਿਆ ਜਾਰੀ ਰੱਖਣ ਲਈ FenoX ਖੋਲ੍ਹੋ।</string>
+    <string name="device_send">USB, SD ਕਾਰਡ ਜਾਂ ਸਟੋਰੇਜ ਸੇਵਾ ਵਿੱਚ ਕਾਪੀ ਕਰੋ…</string>
+    <string name="device_import">ਇੱਥੇ ਇੱਕ ਫੋਲਡਰ ਕਾਪੀ ਕਰੋ</string>
+    <string name="device_export">ਇਸ ਫੋਲਡਰ ਨੂੰ ਕਾਪੀ ਕਰੋ…</string>
+    <string name="device_retry">ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਅਤੇ ਖਾਲੀ ਥਾਂ ਦੀ ਜਾਂਚ ਕਰੋ, ਫਿਰ “ਕਨੈਕਟ ਕੀਤੇ ਫੋਲਡਰ” ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="companions_title">ਫ਼ਾਈਲਾਂ ਇਕੱਠੀਆਂ ਰੱਖੀਏ?</string>
+    <string name="companions_hint">ਜਿਹੜੇ ਉਪਸਿਰਲੇਖ ਜਾਂ ਗੀਤ ਦੇ ਬੋਲ ਸ਼ਾਮਲ ਕਰਨੇ ਹਨ, ਉਹ ਚੁਣੋ। ਬਾਕੀ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਹੋਵੇਗਾ।</string>
+    <string name="companions_shared">ਇੱਕ ਤੋਂ ਵੱਧ ਮੀਡੀਆ ਫ਼ਾਈਲਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ</string>
+    <string name="archive_preview_limit">ਇਹ ਫ਼ਾਈਲ ਝਲਕ ਦਿਖਾਉਣ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ। ਇਸ ਨੂੰ ਐਕਸਟਰੈਕਟ ਕਰਨ ਲਈ ਚੁਣੋ।</string>
+    <string name="compare_text">ਲਿਖਤ ਦੀ ਤੁਲਨਾ ਕਰੋ</string>
+    <string name="compare_equal">ਲਿਖਤ ਇੱਕੋ ਜਿਹੀ ਹੈ। ਐਨਕੋਡਿੰਗ ਅਤੇ ਲਾਈਨਾਂ ਦੇ ਅੰਤ ਦੇ ਫ਼ਰਕ ਨੂੰ ਅਣਡਿੱਠਾ ਕੀਤਾ ਗਿਆ ਹੈ।</string>
+    <string name="compare_limit">ਤੁਲਨਾ ਲਈ ਹਰੇਕ ਫ਼ਾਈਲ ਵੱਧ ਤੋਂ ਵੱਧ 1 MiB ਦੀ ਹੋ ਸਕਦੀ ਹੈ, ਜਿਸ ਵਿੱਚ 5,000 ਤੱਕ ਲਾਈਨਾਂ ਅਤੇ ਹਰੇਕ ਲਾਈਨ ਵਿੱਚ 4,096 ਤੱਕ ਅੱਖਰ ਹੋ ਸਕਦੇ ਹਨ।</string>
+    <string name="compare_next">ਅਗਲਾ ਬਦਲਾਅ</string>
+    <string name="compare_previous">ਪਿਛਲਾ ਬਦਲਾਅ</string>
+    <string name="compare_swap">ਫ਼ਾਈਲਾਂ ਦਾ ਕ੍ਰਮ ਬਦਲੋ</string>
 </resources>

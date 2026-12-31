@@ -810,4 +810,18 @@
     <string name="new_clipboard">ವಿವಿಧ ಫೋಲ್ಡರ್‌ಗಳಿಂದ ಫೈಲ್‌ಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸಿ. ಅವೆಲ್ಲವನ್ನೂ ಒಮ್ಮೆಲೇ ನಕಲಿಸಿ ಅಥವಾ ಸರಿಸಿ.</string>
     <string name="new_gallery">ಚಿತ್ರಗಳ ಪೂರ್ವನಿಗದಿಗಳನ್ನು ಸೇವ್ ಮಾಡಿ ಮತ್ತು ಸ್ಕ್ರಾಲ್ ಮಾಡುವಾಗ PDF ಪುಟಗಳ ಪೂರ್ವವೀಕ್ಷಣೆ ನೋಡಿ.</string>
     <string name="new_resume">ಮರುಪ್ರಾರಂಭದ ನಂತರ ಸಾಧನದಲ್ಲಿ ಅಡಚಣೆಯಾದ ನಕಲು ಪ್ರಕ್ರಿಯೆಯನ್ನು ಮುಂದುವರಿಸಲು FenoX ತೆರೆಯಿರಿ.</string>
+    <string name="device_send">USB ಡ್ರೈವ್, SD ಕಾರ್ಡ್ ಅಥವಾ ಸಂಗ್ರಹಣೆ ಪೂರೈಕೆದಾರರಿಗೆ ನಕಲಿಸಿ…</string>
+    <string name="device_import">ಫೋಲ್ಡರ್ ಅನ್ನು ಇಲ್ಲಿಗೆ ನಕಲಿಸಿ</string>
+    <string name="device_export">ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ನಕಲಿಸುವ ಸ್ಥಳ…</string>
+    <string name="device_retry">ಪ್ರವೇಶ ಅನುಮತಿ ಮತ್ತು ಖಾಲಿ ಜಾಗವನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ “ಸಂಪರ್ಕಿತ ಫೋಲ್ಡರ್‌ಗಳು” ವಿಭಾಗದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="companions_title">ಫೈಲ್‌ಗಳನ್ನು ಒಟ್ಟಿಗೆ ಇಡಬೇಕೇ?</string>
+    <string name="companions_hint">ಸೇರಿಸಬೇಕಾದ ಉಪಶೀರ್ಷಿಕೆಗಳು ಅಥವಾ ಹಾಡಿನ ಸಾಹಿತ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಗುರುತು ಹಾಕದ ಫೈಲ್‌ಗಳು ಬದಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="companions_shared">ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಮೀಡಿಯಾ ಫೈಲ್‌ಗಳಿಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ</string>
+    <string name="archive_preview_limit">ಈ ಫೈಲ್ ಪೂರ್ವವೀಕ್ಷಿಸಲು ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ. ಹೊರತೆಗೆಯಲು ಅದನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="compare_text">ಪಠ್ಯಗಳನ್ನು ಹೋಲಿಸಿ</string>
+    <string name="compare_equal">ಪಠ್ಯಗಳು ಒಂದೇ ಆಗಿವೆ. ಎನ್‌ಕೋಡಿಂಗ್ ಮತ್ತು ಸಾಲಿನ ಅಂತ್ಯದ ಶೈಲಿಯಲ್ಲಿನ ವ್ಯತ್ಯಾಸಗಳನ್ನು ಪರಿಗಣಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="compare_limit">ಹೋಲಿಸಲು ಪ್ರತಿ ಫೈಲ್‌ನ ಗಾತ್ರ 1 MiB ವರೆಗೆ ಇರಬಹುದು. ಪ್ರತಿ ಫೈಲ್‌ನಲ್ಲಿ ಗರಿಷ್ಠ 5,000 ಸಾಲುಗಳು ಮತ್ತು ಪ್ರತಿ ಸಾಲಿನಲ್ಲಿ ಗರಿಷ್ಠ 4,096 ಅಕ್ಷರಗಳಿರಬಹುದು.</string>
+    <string name="compare_next">ಮುಂದಿನ ಬದಲಾವಣೆ</string>
+    <string name="compare_previous">ಹಿಂದಿನ ಬದಲಾವಣೆ</string>
+    <string name="compare_swap">ಫೈಲ್‌ಗಳ ಸ್ಥಾನ ಬದಲಿಸಿ</string>
 </resources>

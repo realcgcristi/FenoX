@@ -810,4 +810,18 @@
     <string name="new_clipboard">შეაგროვეთ ფაილები სხვადასხვა საქაღალდიდან. დააკოპირეთ ან გადაიტანეთ ერთდროულად.</string>
     <string name="new_gallery">შეინახეთ სურათების წინასწარი პარამეტრები და გადახვევისას წინასწარ ნახეთ PDF-ის გვერდები.</string>
     <string name="new_resume">გადატვირთვის შემდეგ გახსენით FenoX, რომ განაგრძოთ მოწყობილობაზე შეწყვეტილი კოპირება.</string>
+    <string name="device_send">კოპირება USB დისკზე, SD ბარათზე ან პროვაიდერის საცავში…</string>
+    <string name="device_import">საქაღალდის აქ კოპირება</string>
+    <string name="device_export">ამ საქაღალდის კოპირების ადგილი…</string>
+    <string name="device_retry">შეამოწმეთ წვდომა და თავისუფალი ადგილი, შემდეგ ხელახლა სცადეთ სექციაში „დაკავშირებული საქაღალდეები“.</string>
+    <string name="companions_title">ფაილები ერთად დარჩეს?</string>
+    <string name="companions_hint">აირჩიეთ დასართავი სუბტიტრები ან სიმღერის ტექსტები. მოუნიშნავი ფაილები უცვლელი დარჩება.</string>
+    <string name="companions_shared">შეესაბამება რამდენიმე მედიაფაილს</string>
+    <string name="archive_preview_limit">ფაილი ზედმეტად დიდია წინასწარ სანახავად. ამოსაღებად მონიშნეთ ის.</string>
+    <string name="compare_text">ტექსტების შედარება</string>
+    <string name="compare_equal">ტექსტები ემთხვევა. კოდირებისა და სტრიქონის დაბოლოების ტიპებს შორის განსხვავებები არ გაითვალისწინება.</string>
+    <string name="compare_limit">შესადარებელი თითოეული ფაილის ზომა არ უნდა აღემატებოდეს 1 MiB-ს, სტრიქონების რაოდენობა 5000-ს, ხოლო სიმბოლოების რაოდენობა სტრიქონში 4096-ს.</string>
+    <string name="compare_next">შემდეგი ცვლილება</string>
+    <string name="compare_previous">წინა ცვლილება</string>
+    <string name="compare_swap">ფაილების ადგილების გაცვლა</string>
 </resources>

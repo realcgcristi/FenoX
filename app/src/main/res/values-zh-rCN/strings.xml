@@ -541,4 +541,18 @@
     <string name="new_clipboard">从不同文件夹收集文件，一次性复制或移动。</string>
     <string name="new_gallery">保存图像预设，滚动时预览 PDF 页面。</string>
     <string name="new_resume">重启设备后，打开 FenoX 即可继续之前中断的本地文件复制任务。</string>
+    <string name="device_send">复制到 USB 存储设备、SD 卡或存储服务…</string>
+    <string name="device_import">将文件夹复制到此处</string>
+    <string name="device_export">将此文件夹复制到…</string>
+    <string name="device_retry">请检查访问权限和可用空间，然后在“已连接的文件夹”中重试。</string>
+    <string name="companions_title">要一起处理这些文件吗？</string>
+    <string name="companions_hint">选择要一并处理的字幕或歌词。未勾选的文件将保持不变。</string>
+    <string name="companions_shared">与多个媒体文件匹配</string>
+    <string name="archive_preview_limit">此文件过大，无法预览。选中它即可解压。</string>
+    <string name="compare_text">比较文本</string>
+    <string name="compare_equal">文本相同。已忽略编码和换行符格式的差异。</string>
+    <string name="compare_limit">可比较的文件大小上限为每个 1 MiB，每个文件最多 5,000 行，每行最多 4,096 个字符。</string>
+    <string name="compare_next">下一处更改</string>
+    <string name="compare_previous">上一处更改</string>
+    <string name="compare_swap">交换文件顺序</string>
 </resources>

@@ -809,4 +809,18 @@
     <string name="new_clipboard">reúne ficheiros de distintos cartafoles. cópiaos ou móveos todos á vez.</string>
     <string name="new_gallery">garda axustes predefinidos para imaxes e previsualiza as páxinas dos PDF mentres te desprazas.</string>
     <string name="new_resume">abre FenoX despois de reiniciar o dispositivo para retomar as copias locais interrompidas.</string>
+    <string name="device_send">Copiar nunha unidade USB, nunha tarxeta SD ou nun provedor…</string>
+    <string name="device_import">Copiar un cartafol aquí</string>
+    <string name="device_export">Copiar este cartafol en…</string>
+    <string name="device_retry">Comproba os permisos de acceso e o espazo libre e téntao de novo en «Cartafoles conectados».</string>
+    <string name="companions_title">Manter os ficheiros xuntos?</string>
+    <string name="companions_hint">Escolle os subtítulos ou as letras de cancións que queiras incluír. Os ficheiros que non marques non se modificarán.</string>
+    <string name="companions_shared">Coincide con varios ficheiros multimedia</string>
+    <string name="archive_preview_limit">O ficheiro é demasiado grande para amosar a vista previa. Selecciónao para extraelo.</string>
+    <string name="compare_text">Comparar texto</string>
+    <string name="compare_equal">O texto coincide. Ignóranse as diferenzas na codificación e nas fins de liña.</string>
+    <string name="compare_limit">Compara ficheiros de ata 1 MiB cada un, cun máximo de 5.000 liñas e 4.096 caracteres por liña.</string>
+    <string name="compare_next">Cambio seguinte</string>
+    <string name="compare_previous">Cambio anterior</string>
+    <string name="compare_swap">Intercambiar ficheiros</string>
 </resources>

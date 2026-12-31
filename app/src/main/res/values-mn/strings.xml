@@ -810,4 +810,18 @@
     <string name="new_clipboard">Өөр өөр фолдероос файлуудаа цуглуулж, бүгдийг нь нэг дор хуулах эсвэл зөөх боломжтой.</string>
     <string name="new_gallery">Зургийн урьдчилсан тохиргоогоо хадгалж, гүйлгэх явцдаа PDF хуудсуудыг урьдчилан хараарай.</string>
     <string name="new_resume">Төхөөрөмжөө дахин асаасны дараа FenoX-г нээж, тасалдсан дотоод хуулалтыг үргэлжлүүлээрэй.</string>
+    <string name="device_send">USB диск, SD карт эсвэл хадгалах үйлчилгээнд хуулах…</string>
+    <string name="device_import">Фолдерыг энд хуулах</string>
+    <string name="device_export">Энэ фолдерыг хуулах байршил…</string>
+    <string name="device_retry">Хандах эрх болон сул зайг шалгаад “Холбогдсон фолдерууд” хэсэгт дахин оролдоно уу.</string>
+    <string name="companions_title">Файлуудыг хамтад нь байлгах уу?</string>
+    <string name="companions_hint">Хамтад нь оруулах хадмал орчуулга эсвэл дууны үгийг сонгоно уу. Тэмдэглээгүй файлууд өөрчлөгдөхгүй.</string>
+    <string name="companions_shared">Хэд хэдэн медиа файлтай таарч байна</string>
+    <string name="archive_preview_limit">Энэ файл урьдчилан үзэхэд хэтэрхий том байна. Задлахын тулд файлаа сонгоно уу.</string>
+    <string name="compare_text">Текст харьцуулах</string>
+    <string name="compare_equal">Текстүүд ижил байна. Тэмдэгтийн кодчилол болон мөр төгсгөх хэлбэрийн ялгааг тооцоогүй.</string>
+    <string name="compare_limit">Тус бүр нь 1 MiB хүртэл хэмжээтэй, 5000 хүртэл мөртэй, мөр бүрд 4096 хүртэл тэмдэгттэй файлуудыг харьцуулж болно.</string>
+    <string name="compare_next">Дараагийн өөрчлөлт</string>
+    <string name="compare_previous">Өмнөх өөрчлөлт</string>
+    <string name="compare_swap">Файлуудын байрыг солих</string>
 </resources>

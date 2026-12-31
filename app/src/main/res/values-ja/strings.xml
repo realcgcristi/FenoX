@@ -803,4 +803,18 @@
     <string name="new_clipboard">複数のフォルダからファイルを集めて、まとめてコピーや移動ができます。</string>
     <string name="new_gallery">画像のプリセットを保存したり、スクロールしながら PDF のページをプレビューしたりできます。</string>
     <string name="new_resume">再起動後に FenoX を開くと、中断された端末内のコピーを再開できます。</string>
+    <string name="device_send">USB ドライブ、SD カード、ストレージ プロバイダにコピー…</string>
+    <string name="device_import">フォルダをここにコピー</string>
+    <string name="device_export">このフォルダのコピー先…</string>
+    <string name="device_retry">アクセス権と空き容量を確認してから、「接続済みのフォルダ」で再試行してください。</string>
+    <string name="companions_title">関連ファイルも一緒に処理しますか？</string>
+    <string name="companions_hint">含める字幕や歌詞を選択してください。チェックを外したファイルは変更されません。</string>
+    <string name="companions_shared">複数のメディア ファイルに一致します</string>
+    <string name="archive_preview_limit">ファイルが大きすぎるためプレビューできません。展開するにはファイルを選択してください。</string>
+    <string name="compare_text">テキストを比較</string>
+    <string name="compare_equal">テキストは一致しています。文字コードと改行コードの違いは無視されます。</string>
+    <string name="compare_limit">比較できるのは各ファイルにつき最大 1 MiB、5,000 行、各行につき最大 4,096 文字です。</string>
+    <string name="compare_next">次の変更箇所</string>
+    <string name="compare_previous">前の変更箇所</string>
+    <string name="compare_swap">ファイルを入れ替える</string>
 </resources>

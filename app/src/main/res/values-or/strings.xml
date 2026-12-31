@@ -810,4 +810,18 @@
     <string name="new_clipboard">ବିଭିନ୍ନ ଫୋଲ୍ଡରରୁ ଫାଇଲ୍ ସଂଗ୍ରହ କରନ୍ତୁ। ସବୁଗୁଡ଼ିକୁ ଏକାଥରକେ କପି କରନ୍ତୁ କିମ୍ବା ଘୁଞ୍ଚାନ୍ତୁ।</string>
     <string name="new_gallery">ଛବି ପ୍ରିସେଟ୍ ସେଭ୍ କରନ୍ତୁ ଏବଂ ସ୍କ୍ରୋଲ୍ କରିବା ବେଳେ PDF ପୃଷ୍ଠାର ପ୍ରିଭ୍ୟୁ ଦେଖନ୍ତୁ।</string>
     <string name="new_resume">ଡିଭାଇସ୍ ରିଷ୍ଟାର୍ଟ କରିବା ପରେ ବାଧାପ୍ରାପ୍ତ ସ୍ଥାନୀୟ କପି ପ୍ରକ୍ରିୟା ଜାରି ରଖିବାକୁ FenoX ଖୋଲନ୍ତୁ।</string>
+    <string name="device_send">USB ଡ୍ରାଇଭ୍, SD କାର୍ଡ କିମ୍ବା ଷ୍ଟୋରେଜ୍ ସେବାକୁ କପି କରନ୍ତୁ…</string>
+    <string name="device_import">ଏଠାରେ ଏକ ଫୋଲ୍ଡର କପି କରନ୍ତୁ</string>
+    <string name="device_export">ଏହି ଫୋଲ୍ଡର କପି କରିବାର ସ୍ଥାନ…</string>
+    <string name="device_retry">ଆକ୍ସେସ୍ ଅନୁମତି ଓ ଖାଲି ଜାଗା ଯାଞ୍ଚ କରନ୍ତୁ, ତା’ପରେ “ସଂଯୁକ୍ତ ଫୋଲ୍ଡର” ରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="companions_title">ଫାଇଲ୍‌ଗୁଡ଼ିକୁ ଏକାଠି ରଖିବେ କି?</string>
+    <string name="companions_hint">ସାଙ୍ଗରେ ରଖିବାକୁ ଚାହୁଁଥିବା ସବଟାଇଟଲ୍ କିମ୍ବା ଗୀତର ଶବ୍ଦ ବାଛନ୍ତୁ। ଟିକ୍ ଚିହ୍ନ ନଥିବା ଫାଇଲ୍‌ଗୁଡ଼ିକ ଅପରିବର୍ତ୍ତିତ ରହିବ।</string>
+    <string name="companions_shared">ଏକାଧିକ ମିଡିଆ ଫାଇଲ୍ ସହ ମେଳ ଖାଉଛି</string>
+    <string name="archive_preview_limit">ଏହି ଫାଇଲ୍‌ଟି ପ୍ରିଭ୍ୟୁ ପାଇଁ ବହୁତ ବଡ଼। ଏକ୍ସଟ୍ରାକ୍ଟ କରିବାକୁ ଏହାକୁ ବାଛନ୍ତୁ।</string>
+    <string name="compare_text">ଟେକ୍ସଟ୍ ତୁଳନା କରନ୍ତୁ</string>
+    <string name="compare_equal">ଟେକ୍ସଟ୍ ସମାନ ଅଛି। ଏନକୋଡିଂ ଓ ଧାଡ଼ି ଶେଷ କରିବାର ଶୈଳୀରେ ଥିବା ପାର୍ଥକ୍ୟକୁ ଅଣଦେଖା କରାଯାଇଛି।</string>
+    <string name="compare_limit">ତୁଳନା ପାଇଁ ପ୍ରତି ଫାଇଲ୍‌ର ଆକାର ସର୍ବାଧିକ 1 MiB ହୋଇପାରିବ। ପ୍ରତି ଫାଇଲ୍‌ରେ 5,000 ଧାଡ଼ି ଓ ପ୍ରତି ଧାଡ଼ିରେ 4,096 ଅକ୍ଷର ପର୍ଯ୍ୟନ୍ତ ରହିପାରିବ।</string>
+    <string name="compare_next">ପରବର୍ତ୍ତୀ ପରିବର୍ତ୍ତନ</string>
+    <string name="compare_previous">ପୂର୍ବ ପରିବର୍ତ୍ତନ</string>
+    <string name="compare_swap">ଫାଇଲ୍‌ଗୁଡ଼ିକର ସ୍ଥାନ ଅଦଳବଦଳ କରନ୍ତୁ</string>
 </resources>

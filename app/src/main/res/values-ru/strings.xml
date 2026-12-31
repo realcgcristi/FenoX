@@ -559,4 +559,18 @@
     <string name="new_clipboard">соберите файлы из разных папок. скопируйте или переместите их за один раз.</string>
     <string name="new_gallery">сохраняйте предустановки для изображений и просматривайте миниатюры страниц PDF при прокрутке.</string>
     <string name="new_resume">после перезагрузки устройства откройте FenoX, чтобы продолжить прерванное копирование локальных файлов.</string>
+    <string name="device_send">Копировать на USB-накопитель, SD-карту или в сервис хранения…</string>
+    <string name="device_import">Скопировать папку сюда</string>
+    <string name="device_export">Скопировать эту папку в…</string>
+    <string name="device_retry">Проверьте права доступа и свободное место, затем повторите попытку в разделе «Подключённые папки».</string>
+    <string name="companions_title">Оставить файлы вместе?</string>
+    <string name="companions_hint">Выберите субтитры или тексты песен, которые нужно включить. Остальные файлы не изменятся.</string>
+    <string name="companions_shared">Подходит к нескольким медиафайлам</string>
+    <string name="archive_preview_limit">Файл слишком большой для предпросмотра. Выберите его, чтобы извлечь.</string>
+    <string name="compare_text">Сравнить текст</string>
+    <string name="compare_equal">Текст совпадает. Различия в кодировке и окончаниях строк не учитываются.</string>
+    <string name="compare_limit">Для сравнения подходят файлы размером до 1 MiB каждый, содержащие до 5 000 строк и до 4 096 символов в строке.</string>
+    <string name="compare_next">Следующее изменение</string>
+    <string name="compare_previous">Предыдущее изменение</string>
+    <string name="compare_swap">Поменять файлы местами</string>
 </resources>

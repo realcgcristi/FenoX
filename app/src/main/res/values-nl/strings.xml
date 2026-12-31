@@ -809,4 +809,18 @@
     <string name="new_clipboard">Verzamel bestanden uit verschillende mappen. Kopieer of verplaats ze in één keer.</string>
     <string name="new_gallery">Sla voorinstellingen voor afbeeldingen op en bekijk tijdens het scrollen een voorbeeld van PDF-pagina’s.</string>
     <string name="new_resume">Open FenoX na een herstart om onderbroken lokale kopieeracties te hervatten.</string>
+    <string name="device_send">Kopiëren naar USB-station, SD-kaart of opslagprovider…</string>
+    <string name="device_import">Een map hierheen kopiëren</string>
+    <string name="device_export">Deze map kopiëren naar…</string>
+    <string name="device_retry">Controleer de toegangsrechten en de vrije ruimte en probeer het opnieuw onder Gekoppelde mappen.</string>
+    <string name="companions_title">Bestanden bij elkaar houden?</string>
+    <string name="companions_hint">Kies welke ondertitels of songteksten je wilt meenemen. Niet-aangevinkte bestanden blijven ongewijzigd.</string>
+    <string name="companions_shared">Komt overeen met meerdere mediabestanden</string>
+    <string name="archive_preview_limit">Dit bestand is te groot voor een voorvertoning. Selecteer het om het uit te pakken.</string>
+    <string name="compare_text">Tekst vergelijken</string>
+    <string name="compare_equal">De tekst is gelijk. Verschillen in tekencodering en regeleinden worden genegeerd.</string>
+    <string name="compare_limit">Je kunt bestanden van maximaal 1 MiB per stuk vergelijken, met maximaal 5.000 regels en 4.096 tekens per regel.</string>
+    <string name="compare_next">Volgende wijziging</string>
+    <string name="compare_previous">Vorige wijziging</string>
+    <string name="compare_swap">Bestanden omwisselen</string>
 </resources>

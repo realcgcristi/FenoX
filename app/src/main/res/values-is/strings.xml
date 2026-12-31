@@ -810,4 +810,18 @@
     <string name="new_clipboard">Safnaðu skrám úr mismunandi möppum. Afritaðu þær eða færðu í einu lagi.</string>
     <string name="new_gallery">Vistaðu forstillingar fyrir myndir og forskoðaðu PDF-síður á meðan þú flettir.</string>
     <string name="new_resume">Opnaðu FenoX eftir endurræsingu til að halda áfram afritun sem rofnaði á tækinu.</string>
+    <string name="device_send">Afrita á USB-lykil, SD-kort eða í geymsluþjónustu…</string>
+    <string name="device_import">Afrita möppu hingað</string>
+    <string name="device_export">Afrita þessa möppu í…</string>
+    <string name="device_retry">Athugaðu aðgang og laust pláss og reyndu svo aftur í „Tengdar möppur“.</string>
+    <string name="companions_title">Halda skránum saman?</string>
+    <string name="companions_hint">Veldu skjátexta eða lagatexta sem eiga að fylgja með. Ómerktar skrár haldast óbreyttar.</string>
+    <string name="companions_shared">Passar við fleiri en eina miðlunarskrá</string>
+    <string name="archive_preview_limit">Skráin er of stór fyrir forskoðun. Veldu hana til að afþjappa henni.</string>
+    <string name="compare_text">Bera saman texta</string>
+    <string name="compare_equal">Textinn er eins. Munur á kóðun og gerð línuskila er hunsaður.</string>
+    <string name="compare_limit">Hver skrá má vera allt að 1 MiB með mest 5.000 línum og 4.096 stöfum í hverri línu.</string>
+    <string name="compare_next">Næsta breyting</string>
+    <string name="compare_previous">Fyrri breyting</string>
+    <string name="compare_swap">Víxla skrám</string>
 </resources>

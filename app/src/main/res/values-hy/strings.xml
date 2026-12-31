@@ -810,4 +810,18 @@
     <string name="new_clipboard">Հավաքեք ֆայլեր տարբեր պանակներից։ Պատճենեք կամ տեղափոխեք դրանք միանգամից։</string>
     <string name="new_gallery">Պահեք պատկերների նախադրվածքները և ոլորելիս նախադիտեք PDF-ի էջերը։</string>
     <string name="new_resume">Վերագործարկումից հետո բացեք FenoX-ը՝ սարքում ընդհատված պատճենումը շարունակելու համար։</string>
+    <string name="device_send">Պատճենել USB կրիչի, SD քարտի կամ մատակարարի պահոցում…</string>
+    <string name="device_import">Պատճենել թղթապանակն այստեղ</string>
+    <string name="device_export">Պատճենել այս թղթապանակը դեպի…</string>
+    <string name="device_retry">Ստուգեք մուտքի իրավունքն ու ազատ տարածքը, ապա նորից փորձեք «Միացված թղթապանակներ» բաժնում։</string>
+    <string name="companions_title">Ֆայլերը միասի՞ն պահել</string>
+    <string name="companions_hint">Ընտրեք նաև անհրաժեշտ ենթագրերն ու երգերի բառերը։ Չընտրված ֆայլերը կմնան անփոփոխ։</string>
+    <string name="companions_shared">Համապատասխանում է մի քանի մեդիաֆայլի</string>
+    <string name="archive_preview_limit">Ֆայլը չափազանց մեծ է նախադիտելու համար։ Ապասեղմելու համար ընտրեք այն։</string>
+    <string name="compare_text">Համեմատել տեքստերը</string>
+    <string name="compare_equal">Տեքստերը համընկնում են։ Կոդավորման և տողերի ավարտի ձևերի տարբերությունները հաշվի չեն առնվում։</string>
+    <string name="compare_limit">Յուրաքանչյուր ֆայլ կարող է ունենալ մինչև 1 MiB ծավալ և 5000 տող՝ յուրաքանչյուր տողում մինչև 4096 նիշ։</string>
+    <string name="compare_next">Հաջորդ փոփոխությունը</string>
+    <string name="compare_previous">Նախորդ փոփոխությունը</string>
+    <string name="compare_swap">Փոխել ֆայլերի տեղերը</string>
 </resources>

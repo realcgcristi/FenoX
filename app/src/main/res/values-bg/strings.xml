@@ -810,4 +810,18 @@
     <string name="new_clipboard">съберете файлове от различни папки. копирайте или преместете всички наведнъж.</string>
     <string name="new_gallery">запазвайте готови настройки за изображения и преглеждайте миниатюри на страниците в PDF, докато превъртате.</string>
     <string name="new_resume">след рестартиране отворете FenoX, за да продължите прекъснатото копиране на файлове на устройството.</string>
+    <string name="device_send">Копиране на USB устройство, SD карта или при доставчик…</string>
+    <string name="device_import">Копиране на папка тук</string>
+    <string name="device_export">Копиране на тази папка в…</string>
+    <string name="device_retry">Проверете достъпа и свободното място, след което опитайте отново в „Свързани папки“.</string>
+    <string name="companions_title">Да се запазят ли файловете заедно?</string>
+    <string name="companions_hint">Изберете кои субтитри или текстове на песни да включите. Немаркираните файлове остават непроменени.</string>
+    <string name="companions_shared">Съответства на повече от един медиен файл</string>
+    <string name="archive_preview_limit">Файлът е твърде голям за визуализация. Изберете го, за да го разархивирате.</string>
+    <string name="compare_text">Сравняване на текст</string>
+    <string name="compare_equal">Текстът съвпада. Разликите в кодирането и знаците за край на ред се пренебрегват.</string>
+    <string name="compare_limit">Сравнявайте файлове с размер до 1 MiB всеки, с до 5 000 реда и до 4 096 знака на ред.</string>
+    <string name="compare_next">Следваща промяна</string>
+    <string name="compare_previous">Предишна промяна</string>
+    <string name="compare_swap">Размяна на файловете</string>
 </resources>

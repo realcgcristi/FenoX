@@ -804,4 +804,18 @@
     <string name="new_clipboard">ຮວບຮວມໄຟລ໌ຈາກຫຼາຍໂຟນເດີ ແລ້ວສຳເນົາ ຫຼື ຍ້າຍທັງໝົດໃນຄັ້ງດຽວ.</string>
     <string name="new_gallery">ບັນທຶກຄ່າຮູບພາບລ່ວງໜ້າ ແລະ ເບິ່ງຕົວຢ່າງໜ້າ PDF ໃນຂະນະທີ່ເລື່ອນ.</string>
     <string name="new_resume">ເປີດ FenoX ຫຼັງຈາກຣີສະຕາດເຄື່ອງ ເພື່ອສືບຕໍ່ການສຳເນົາໃນອຸປະກອນທີ່ຖືກຂັດຈັງຫວະ.</string>
+    <string name="device_send">ສຳເນົາໄປໃສ່ໄດຣຟ໌ USB, ບັດ SD ຫຼື ບໍລິການເກັບຂໍ້ມູນ…</string>
+    <string name="device_import">ສຳເນົາໂຟນເດີມາບ່ອນນີ້</string>
+    <string name="device_export">ສຳເນົາໂຟນເດີນີ້ໄປທີ່…</string>
+    <string name="device_retry">ກວດເບິ່ງສິດເຂົ້າເຖິງ ແລະ ພື້ນທີ່ຫວ່າງ ແລ້ວລອງອີກຄັ້ງໃນ “ໂຟນເດີທີ່ເຊື່ອມຕໍ່”.</string>
+    <string name="companions_title">ຕ້ອງການເກັບໄຟລ໌ໄວ້ນຳກັນບໍ?</string>
+    <string name="companions_hint">ເລືອກຄຳບັນຍາຍ ຫຼື ເນື້ອເພງທີ່ຈະລວມເຂົ້ານຳ. ໄຟລ໌ທີ່ບໍ່ໄດ້ໝາຍເລືອກຈະບໍ່ປ່ຽນແປງ.</string>
+    <string name="companions_shared">ກົງກັບໄຟລ໌ສື່ຫຼາຍກວ່າໜຶ່ງໄຟລ໌</string>
+    <string name="archive_preview_limit">ໄຟລ໌ນີ້ໃຫຍ່ເກີນໄປສຳລັບການເບິ່ງຕົວຢ່າງ. ເລືອກໄຟລ໌ນີ້ເພື່ອແຕກໄຟລ໌.</string>
+    <string name="compare_text">ປຽບທຽບຂໍ້ຄວາມ</string>
+    <string name="compare_equal">ຂໍ້ຄວາມຄືກັນ. ບໍ່ໄດ້ນຳຄວາມແຕກຕ່າງຂອງການເຂົ້າລະຫັດຕົວອັກສອນ ແລະ ຮູບແບບການຈົບແຖວມາປຽບທຽບ.</string>
+    <string name="compare_limit">ປຽບທຽບໄດ້ສູງສຸດ 1 MiB ຕໍ່ໄຟລ໌, 5,000 ແຖວຕໍ່ໄຟລ໌ ແລະ 4,096 ຕົວອັກສອນຕໍ່ແຖວ.</string>
+    <string name="compare_next">ການປ່ຽນແປງຖັດໄປ</string>
+    <string name="compare_previous">ການປ່ຽນແປງກ່ອນໜ້າ</string>
+    <string name="compare_swap">ສະຫຼັບຕຳແໜ່ງໄຟລ໌</string>
 </resources>

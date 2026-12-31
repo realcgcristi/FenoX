@@ -810,4 +810,18 @@
     <string name="new_clipboard">विभिन्न फोल्डरका फाइलहरू जम्मा गर्नुहोस्। सबैलाई एकै पटक कपी गर्नुहोस् वा सार्नुहोस्।</string>
     <string name="new_gallery">तस्बिरका प्रिसेटहरू सेभ गर्नुहोस् र स्क्रोल गर्दा PDF पृष्ठहरूको पूर्वावलोकन हेर्नुहोस्।</string>
     <string name="new_resume">डिभाइस रिस्टार्ट गरेपछि रोकिएको स्थानीय कपी प्रक्रिया फेरि सुरु गर्न FenoX खोल्नुहोस्।</string>
+    <string name="device_send">USB ड्राइभ, SD कार्ड वा भण्डारण सेवामा कपी गर्नुहोस्…</string>
+    <string name="device_import">यहाँ एउटा फोल्डर कपी गर्नुहोस्</string>
+    <string name="device_export">यो फोल्डर कपी गर्ने ठाउँ…</string>
+    <string name="device_retry">पहुँच अनुमति र खाली ठाउँ जाँच गर्नुहोस्, त्यसपछि “जडान गरिएका फोल्डरहरू” मा फेरि प्रयास गर्नुहोस्।</string>
+    <string name="companions_title">फाइलहरू सँगै राख्ने हो?</string>
+    <string name="companions_hint">सँगै समावेश गर्ने उपशीर्षक वा गीतका शब्दहरू चयन गर्नुहोस्। चिनो नलगाइएका फाइलहरू परिवर्तन हुने छैनन्।</string>
+    <string name="companions_shared">एकभन्दा बढी मिडिया फाइलसँग मेल खान्छ</string>
+    <string name="archive_preview_limit">यो फाइल पूर्वावलोकन गर्न निकै ठूलो छ। यसलाई निकाल्न चयन गर्नुहोस्।</string>
+    <string name="compare_text">पाठ तुलना गर्नुहोस्</string>
+    <string name="compare_equal">पाठ उस्तै छ। इन्कोडिङ र हरफ अन्त्य गर्ने तरिकामा भएका भिन्नताहरूलाई बेवास्ता गरिएको छ।</string>
+    <string name="compare_limit">तुलना गर्ने प्रत्येक फाइलको आकार बढीमा 1 MiB हुन सक्छ। प्रत्येक फाइलमा 5,000 हरफ र प्रत्येक हरफमा 4,096 वर्णसम्म हुन सक्छन्।</string>
+    <string name="compare_next">अर्को परिवर्तन</string>
+    <string name="compare_previous">अघिल्लो परिवर्तन</string>
+    <string name="compare_swap">फाइलहरूको स्थान साट्नुहोस्</string>
 </resources>

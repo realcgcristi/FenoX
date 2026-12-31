@@ -822,4 +822,18 @@
     <string name="new_clipboard">Surinkite failus iš skirtingų aplankų. Nukopijuokite arba perkelkite juos visus iš karto.</string>
     <string name="new_gallery">Išsaugokite išankstines vaizdų nuostatas ir slinkdami peržiūrėkite PDF puslapius.</string>
     <string name="new_resume">Paleidę įrenginį iš naujo atidarykite „FenoX“, kad pratęstumėte nutrūkusį vietinį kopijavimą.</string>
+    <string name="device_send">Kopijuoti į USB laikmeną, SD kortelę ar paslaugos teikėjo saugyklą…</string>
+    <string name="device_import">Kopijuoti aplanką čia</string>
+    <string name="device_export">Kopijuoti šį aplanką į…</string>
+    <string name="device_retry">Patikrinkite prieigos teises ir laisvą vietą, tada bandykite dar kartą skiltyje „Prijungti aplankai“.</string>
+    <string name="companions_title">Laikyti failus kartu?</string>
+    <string name="companions_hint">Pasirinkite, kuriuos subtitrus ar dainų žodžius įtraukti. Nepažymėti failai liks nepakeisti.</string>
+    <string name="companions_shared">Atitinka kelis medijos failus</string>
+    <string name="archive_preview_limit">Failas per didelis peržiūrėti. Norėdami jį išskleisti, pažymėkite jį.</string>
+    <string name="compare_text">Palyginti tekstus</string>
+    <string name="compare_equal">Tekstai sutampa. Į koduotės ir eilučių pabaigos formatų skirtumus neatsižvelgiama.</string>
+    <string name="compare_limit">Galite palyginti iki 1 MiB dydžio failus. Kiekviename gali būti iki 5000 eilučių, o eilutėje iki 4096 ženklų.</string>
+    <string name="compare_next">Kitas pakeitimas</string>
+    <string name="compare_previous">Ankstesnis pakeitimas</string>
+    <string name="compare_swap">Sukeisti failus vietomis</string>
 </resources>

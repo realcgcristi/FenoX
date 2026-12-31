@@ -810,4 +810,18 @@
     <string name="new_clipboard">turli jildlardagi fayllarni jamlang. ularni bir yoʻla nusxalang yoki koʻchiring.</string>
     <string name="new_gallery">rasmlar uchun sozlamalar toʻplamlarini saqlang va varaqlash paytida PDF sahifalarini oldindan koʻring.</string>
     <string name="new_resume">qurilma qayta ishga tushgach, mahalliy fayllarni nusxalashni toʻxtagan joyidan davom ettirish uchun FenoX ilovasini oching.</string>
+    <string name="device_send">USB, SD karta yoki saqlash xizmatiga nusxalash…</string>
+    <string name="device_import">Papkani shu yerga nusxalash</string>
+    <string name="device_export">Bu papkani boshqa joyga nusxalash…</string>
+    <string name="device_retry">Ruxsatlar va bo‘sh joyni tekshirib, “Ulangan papkalar” bo‘limida qayta urinib ko‘ring.</string>
+    <string name="companions_title">Fayllar birga saqlansinmi?</string>
+    <string name="companions_hint">Qo‘shmoqchi bo‘lgan subtitrlar yoki qo‘shiq matnlarini tanlang. Tanlanmagan fayllar o‘zgarmaydi.</string>
+    <string name="companions_shared">Bir nechta mediafaylga mos keladi</string>
+    <string name="archive_preview_limit">Bu fayl oldindan ko‘rish uchun juda katta. Uni arxivdan chiqarish uchun tanlang.</string>
+    <string name="compare_text">Matnlarni solishtirish</string>
+    <string name="compare_equal">Matnlar bir xil. Kodlash va satr tugashidagi farqlar hisobga olinmaydi.</string>
+    <string name="compare_limit">Har biri 1 MiB gacha bo‘lgan, ko‘pi bilan 5 000 satr va har satrda 4 096 tagacha belgi bor fayllarni solishtirish mumkin.</string>
+    <string name="compare_next">Keyingi o‘zgarish</string>
+    <string name="compare_previous">Oldingi o‘zgarish</string>
+    <string name="compare_swap">Fayllar o‘rnini almashtirish</string>
 </resources>

@@ -553,4 +553,18 @@
     <string name="new_clipboard">adună fișiere din dosare diferite. copiază-le sau mută-le pe toate odată.</string>
     <string name="new_gallery">salvează presetări pentru imagini și previzualizează paginile PDF când tragi de glisor.</string>
     <string name="new_resume">după repornirea dispozitivului, deschide FenoX ca să reiei copierea întreruptă a fișierelor locale.</string>
+    <string name="device_send">Copiază pe USB, pe cardul SD sau într-un serviciu de stocare…</string>
+    <string name="device_import">Copiază un dosar aici</string>
+    <string name="device_export">Copiază acest dosar în…</string>
+    <string name="device_retry">Verifică permisiunile și spațiul liber, apoi încearcă din nou în „Dosare conectate”.</string>
+    <string name="companions_title">Păstrezi fișierele împreună?</string>
+    <string name="companions_hint">Alege subtitrările sau versurile pe care vrei să le incluzi. Fișierele nebifate rămân neschimbate.</string>
+    <string name="companions_shared">Se potrivește cu mai multe fișiere media</string>
+    <string name="archive_preview_limit">Fișierul este prea mare pentru previzualizare. Selectează-l pentru a-l extrage.</string>
+    <string name="compare_text">Compară textul</string>
+    <string name="compare_equal">Textul este identic. Diferențele de codificare și de sfârșit de linie sunt ignorate.</string>
+    <string name="compare_limit">Poți compara fișiere de cel mult 1 MiB fiecare, cu până la 5.000 de linii și 4.096 de caractere pe linie.</string>
+    <string name="compare_next">Modificarea următoare</string>
+    <string name="compare_previous">Modificarea anterioară</string>
+    <string name="compare_swap">Inversează ordinea fișierelor</string>
 </resources>

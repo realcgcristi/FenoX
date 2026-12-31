@@ -810,4 +810,18 @@
     <string name="new_clipboard">gyűjts össze fájlokat különböző mappákból. másold vagy helyezd át őket egyszerre.</string>
     <string name="new_gallery">ments el beállításkészleteket a képekhez, és nézd meg a PDF-oldalak előnézetét görgetés közben.</string>
     <string name="new_resume">újraindítás után nyisd meg a FenoX alkalmazást a megszakadt helyi másolások folytatásához.</string>
+    <string name="device_send">Másolás USB-meghajtóra, SD-kártyára vagy tárhelyszolgáltatóhoz…</string>
+    <string name="device_import">Mappa másolása ide</string>
+    <string name="device_export">Mappa másolása máshová…</string>
+    <string name="device_retry">Ellenőrizze a hozzáférést és a szabad helyet, majd próbálja újra a Csatlakoztatott mappák között.</string>
+    <string name="companions_title">Együtt kezeli a fájlokat?</string>
+    <string name="companions_hint">Válassza ki a mellékelni kívánt feliratokat és dalszövegeket. A többi fájl változatlan marad.</string>
+    <string name="companions_shared">Több médiafájlhoz is tartozhat</string>
+    <string name="archive_preview_limit">A fájl túl nagy az előnézethez. A kibontáshoz jelölje ki.</string>
+    <string name="compare_text">Szövegek összehasonlítása</string>
+    <string name="compare_equal">A szöveg megegyezik. A kódolás és a sorvégek különbségeit figyelmen kívül hagyjuk.</string>
+    <string name="compare_limit">Fájlonként legfeljebb 1 MiB és 5000 sor, soronként legfeljebb 4096 karakter hasonlítható össze.</string>
+    <string name="compare_next">Következő módosítás</string>
+    <string name="compare_previous">Előző módosítás</string>
+    <string name="compare_swap">Fájlok felcserélése</string>
 </resources>

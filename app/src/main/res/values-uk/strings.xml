@@ -821,4 +821,18 @@
     <string name="new_clipboard">зберіть файли з різних папок. скопіюйте або перемістіть їх усі за один раз.</string>
     <string name="new_gallery">зберігайте набори налаштувань для зображень і переглядайте мініатюри сторінок PDF під час прокручування.</string>
     <string name="new_resume">після перезапуску пристрою відкрийте FenoX, щоб продовжити перерване копіювання локальних файлів.</string>
+    <string name="device_send">Копіювати на USB-накопичувач, SD-карту або в сховище…</string>
+    <string name="device_import">Скопіювати папку сюди</string>
+    <string name="device_export">Скопіювати цю папку в…</string>
+    <string name="device_retry">Перевірте права доступу й вільне місце, потім повторіть спробу в розділі «Під’єднані папки».</string>
+    <string name="companions_title">Залишити файли разом?</string>
+    <string name="companions_hint">Виберіть субтитри або тексти пісень, які потрібно додати. Невибрані файли залишаться без змін.</string>
+    <string name="companions_shared">Відповідає кільком медіафайлам</string>
+    <string name="archive_preview_limit">Файл завеликий для попереднього перегляду. Виберіть його, щоб видобути з архіву.</string>
+    <string name="compare_text">Порівняти текст</string>
+    <string name="compare_equal">Текст збігається. Відмінності в кодуванні та закінченнях рядків не враховуються.</string>
+    <string name="compare_limit">Можна порівнювати файли розміром до 1 MiB кожен, до 5 000 рядків у файлі та до 4 096 символів у рядку.</string>
+    <string name="compare_next">Наступна зміна</string>
+    <string name="compare_previous">Попередня зміна</string>
+    <string name="compare_swap">Поміняти файли місцями</string>
 </resources>

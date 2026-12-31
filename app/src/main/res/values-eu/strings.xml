@@ -809,4 +809,18 @@
     <string name="new_clipboard">bildu karpeta desberdinetako fitxategiak. kopiatu edo eraman denak batera.</string>
     <string name="new_gallery">gorde irudien aurrezarpenak eta ikusi PDF orrien aurrebistak korritu ahala.</string>
     <string name="new_resume">gailua berrabiarazi ondoren, ireki FenoX etendako tokiko kopiatze-lanekin jarraitzeko.</string>
+    <string name="device_send">Kopiatu USB unitate, SD txartel edo hornitzaile baten biltegira…</string>
+    <string name="device_import">Kopiatu karpeta bat hona</string>
+    <string name="device_export">Kopiatu karpeta hau beste leku batera…</string>
+    <string name="device_retry">Egiaztatu sarbide-baimenak eta toki librea, eta saiatu berriro «Konektatutako karpetak» atalean.</string>
+    <string name="companions_title">Fitxategiak elkarrekin mantendu nahi dituzu?</string>
+    <string name="companions_hint">Hautatu gehitu nahi dituzun azpitituluak edo abestien letrak. Markatu gabeko fitxategiak ez dira aldatuko.</string>
+    <string name="companions_shared">Multimedia-fitxategi bati baino gehiagori dagokio</string>
+    <string name="archive_preview_limit">Fitxategia handiegia da aurrebista erakusteko. Hautatu fitxategia erauzteko.</string>
+    <string name="compare_text">Konparatu testua</string>
+    <string name="compare_equal">Testua berdina da. Ez dira kontuan hartzen kodeketaren eta lerro-amaieren arteko aldeak.</string>
+    <string name="compare_limit">Konparatu gehienez 1 MiB-ko fitxategiak, bakoitza gehienez 5.000 lerrokoa eta lerro bakoitza 4.096 karakterekoa gehienez.</string>
+    <string name="compare_next">Hurrengo aldaketa</string>
+    <string name="compare_previous">Aurreko aldaketa</string>
+    <string name="compare_swap">Trukatu fitxategiak</string>
 </resources>

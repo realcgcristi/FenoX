@@ -810,4 +810,18 @@
     <string name="new_clipboard">Әртүрлі қалтадағы файлдарды жинаңыз. Барлығын бірден көшіріңіз немесе жылжытыңыз.</string>
     <string name="new_gallery">Сурет баптауларын сақтап, айналдыру кезінде PDF беттерін алдын ала көріңіз.</string>
     <string name="new_resume">Құрылғыны қайта іске қосқаннан кейін үзілген жергілікті көшіруді жалғастыру үшін FenoX қолданбасын ашыңыз.</string>
+    <string name="device_send">USB дискісіне, SD картасына немесе провайдер қоймасына көшіру…</string>
+    <string name="device_import">Қалтаны осында көшіру</string>
+    <string name="device_export">Осы қалтаны мына жерге көшіру…</string>
+    <string name="device_retry">Кіру рұқсаты мен бос орынды тексеріп, «Қосылған қалталар» бөлімінде әрекетті қайталаңыз.</string>
+    <string name="companions_title">Файлдарды бірге сақтау керек пе?</string>
+    <string name="companions_hint">Бірге қосылатын субтитрлерді немесе ән мәтіндерін таңдаңыз. Белгіленбеген файлдар өзгермейді.</string>
+    <string name="companions_shared">Бірнеше медиафайлға сәйкес келеді</string>
+    <string name="archive_preview_limit">Файл алдын ала қарау үшін тым үлкен. Мұрағаттан шығару үшін оны таңдаңыз.</string>
+    <string name="compare_text">Мәтіндерді салыстыру</string>
+    <string name="compare_equal">Мәтіндер бірдей. Кодтау мен жол соңының пішіміндегі айырмашылықтар ескерілмейді.</string>
+    <string name="compare_limit">Әр файлдың көлемі 1 MiB-тан, жол саны 5000-нан, ал әр жолдағы таңба саны 4096-дан аспауы керек.</string>
+    <string name="compare_next">Келесі өзгеріс</string>
+    <string name="compare_previous">Алдыңғы өзгеріс</string>
+    <string name="compare_swap">Файлдардың орнын ауыстыру</string>
 </resources>

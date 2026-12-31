@@ -815,4 +815,18 @@
     <string name="new_clipboard">Raccogli i file da diverse cartelle. Copiali o spostali tutti insieme.</string>
     <string name="new_gallery">Salva le preimpostazioni delle immagini e visualizza l’anteprima delle pagine PDF mentre scorri.</string>
     <string name="new_resume">Dopo il riavvio, apri FenoX per riprendere le copie locali interrotte.</string>
+    <string name="device_send">Copia su unità USB, scheda SD o servizio di archiviazione…</string>
+    <string name="device_import">Copia una cartella qui</string>
+    <string name="device_export">Copia questa cartella in…</string>
+    <string name="device_retry">Controlla i permessi di accesso e lo spazio libero, poi riprova in Cartelle collegate.</string>
+    <string name="companions_title">Tenere insieme i file?</string>
+    <string name="companions_hint">Scegli i sottotitoli o i testi dei brani da includere. I file non selezionati resteranno invariati.</string>
+    <string name="companions_shared">Corrisponde a più file multimediali</string>
+    <string name="archive_preview_limit">Il file è troppo grande per l’anteprima. Selezionalo per estrarlo.</string>
+    <string name="compare_text">Confronta testi</string>
+    <string name="compare_equal">I testi coincidono. Le differenze di codifica e di fine riga vengono ignorate.</string>
+    <string name="compare_limit">Puoi confrontare file fino a 1 MiB ciascuno, con un massimo di 5.000 righe e 4.096 caratteri per riga.</string>
+    <string name="compare_next">Modifica successiva</string>
+    <string name="compare_previous">Modifica precedente</string>
+    <string name="compare_swap">Scambia i file</string>
 </resources>

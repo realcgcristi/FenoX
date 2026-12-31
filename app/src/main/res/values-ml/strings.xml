@@ -810,4 +810,18 @@
     <string name="new_clipboard">വിവിധ ഫോൾഡറുകളിൽ നിന്ന് ഫയലുകൾ ശേഖരിക്കുക. എല്ലാം ഒറ്റയടിക്ക് പകർത്തുകയോ നീക്കുകയോ ചെയ്യുക.</string>
     <string name="new_gallery">ചിത്രങ്ങളുടെ പ്രീസെറ്റുകൾ സംരക്ഷിക്കുകയും സ്ക്രോൾ ചെയ്യുമ്പോൾ PDF പേജുകളുടെ പ്രിവ്യൂ കാണുകയും ചെയ്യാം.</string>
     <string name="new_resume">ഉപകരണം പുനരാരംഭിച്ച ശേഷം തടസ്സപ്പെട്ട പ്രാദേശിക പകർത്തൽ തുടരാൻ FenoX തുറക്കുക.</string>
+    <string name="device_send">USB ഡ്രൈവിലേക്കോ SD കാർഡിലേക്കോ സ്റ്റോറേജ് സേവനത്തിലേക്കോ പകർത്തുക…</string>
+    <string name="device_import">ഒരു ഫോൾഡർ ഇവിടെ പകർത്തുക</string>
+    <string name="device_export">ഈ ഫോൾഡർ പകർത്തേണ്ട സ്ഥലം…</string>
+    <string name="device_retry">ആക്‌സസ് അനുമതിയും ഒഴിവുള്ള സ്ഥലവും പരിശോധിച്ച് “ബന്ധിപ്പിച്ച ഫോൾഡറുകൾ” എന്ന വിഭാഗത്തിൽ വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="companions_title">ഫയലുകൾ ഒരുമിച്ച് സൂക്ഷിക്കണോ?</string>
+    <string name="companions_hint">കൂടെ ഉൾപ്പെടുത്തേണ്ട സബ്ടൈറ്റിലുകളോ ഗാനവരികളോ തിരഞ്ഞെടുക്കുക. ടിക്ക് ചെയ്യാത്ത ഫയലുകൾക്ക് മാറ്റമുണ്ടാകില്ല.</string>
+    <string name="companions_shared">ഒന്നിലധികം മീഡിയ ഫയലുകളുമായി പൊരുത്തപ്പെടുന്നു</string>
+    <string name="archive_preview_limit">ഈ ഫയൽ പ്രിവ്യൂ ചെയ്യാൻ കഴിയാത്തത്ര വലുതാണ്. എക്‌സ്‌ട്രാക്‌റ്റ് ചെയ്യാൻ ഇത് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="compare_text">ടെക്‌സ്‌റ്റ് താരതമ്യം ചെയ്യുക</string>
+    <string name="compare_equal">ടെക്‌സ്‌റ്റ് ഒരുപോലെയാണ്. എൻകോഡിങ്ങിലെയും വരികൾ അവസാനിപ്പിക്കുന്ന രീതിയിലെയും വ്യത്യാസങ്ങൾ പരിഗണിക്കില്ല.</string>
+    <string name="compare_limit">താരതമ്യം ചെയ്യുന്ന ഓരോ ഫയലിനും പരമാവധി 1 MiB വലുപ്പവും 5,000 വരികളും ആകാം. ഓരോ വരിയിലും 4,096 അക്ഷരങ്ങൾ വരെ ആകാം.</string>
+    <string name="compare_next">അടുത്ത മാറ്റം</string>
+    <string name="compare_previous">മുമ്പത്തെ മാറ്റം</string>
+    <string name="compare_swap">ഫയലുകളുടെ സ്ഥാനം പരസ്പരം മാറ്റുക</string>
 </resources>

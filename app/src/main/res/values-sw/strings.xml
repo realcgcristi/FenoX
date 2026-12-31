@@ -810,4 +810,18 @@
     <string name="new_clipboard">kusanya faili kutoka folda mbalimbali. zinakili au zihamishe zote kwa pamoja.</string>
     <string name="new_gallery">hifadhi mipangilio ya awali ya picha na uhakiki kurasa za PDF unaposogeza skrini.</string>
     <string name="new_resume">baada ya kuwasha kifaa upya, fungua FenoX ili uendelee kunakili faili za ndani kuanzia ulipokatizwa.</string>
+    <string name="device_send">Nakili kwenye USB, kadi ya SD au huduma ya hifadhi…</string>
+    <string name="device_import">Nakili folda hapa</string>
+    <string name="device_export">Nakili folda hii kwenye…</string>
+    <string name="device_retry">Angalia ruhusa za ufikiaji na nafasi iliyobaki, kisha ujaribu tena katika “Folda zilizounganishwa”.</string>
+    <string name="companions_title">Je, ungependa kuweka faili pamoja?</string>
+    <string name="companions_hint">Chagua manukuu au maneno ya nyimbo ya kujumuisha. Faili ambazo hazijachaguliwa hazitabadilishwa.</string>
+    <string name="companions_shared">Inalingana na faili zaidi ya moja ya midia</string>
+    <string name="archive_preview_limit">Faili hii ni kubwa mno kwa onyesho la kukagua. Ichague ili kuitoa kwenye kumbukumbu.</string>
+    <string name="compare_text">Linganisha maandishi</string>
+    <string name="compare_equal">Maandishi yanafanana. Tofauti za usimbaji wa herufi na miisho ya mistari zimepuuzwa.</string>
+    <string name="compare_limit">Linganisha faili zenye ukubwa usiozidi 1 MiB kila moja, hadi mistari 5,000 na herufi 4,096 kwa kila mstari.</string>
+    <string name="compare_next">Badiliko linalofuata</string>
+    <string name="compare_previous">Badiliko lililotangulia</string>
+    <string name="compare_swap">Badilisha mpangilio wa faili</string>
 </resources>

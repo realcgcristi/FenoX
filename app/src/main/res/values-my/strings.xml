@@ -804,4 +804,18 @@
     <string name="new_clipboard">ဖိုင်တွဲအမျိုးမျိုးမှ ဖိုင်များကို စုစည်းပါ။ အားလုံးကို တစ်ခါတည်း မိတ္တူကူးပါ သို့မဟုတ် ရွှေ့ပါ။</string>
     <string name="new_gallery">ပုံများအတွက် ကြိုတင်သတ်မှတ်ချက်များကို သိမ်းပြီး ပွတ်ဆွဲနေစဉ် PDF စာမျက်နှာများကို အစမ်းကြည့်ပါ။</string>
     <string name="new_resume">စက်ကို ပြန်စပြီးနောက် ရပ်တန့်သွားသော စက်တွင်းမိတ္တူကူးခြင်းကို ဆက်လုပ်ရန် FenoX ကို ဖွင့်ပါ။</string>
+    <string name="device_send">USB ဒရိုက်၊ SD ကတ် သို့မဟုတ် သိုလှောင်မှုဝန်ဆောင်မှုသို့ မိတ္တူကူးရန်…</string>
+    <string name="device_import">ဤနေရာသို့ ဖိုင်တွဲ မိတ္တူကူးရန်</string>
+    <string name="device_export">ဤဖိုင်တွဲကို မိတ္တူကူးရန်နေရာ…</string>
+    <string name="device_retry">အသုံးပြုခွင့်နှင့် နေရာလွတ်ကို စစ်ဆေးပြီး “ချိတ်ဆက်ထားသောဖိုင်တွဲများ” တွင် ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="companions_title">ဖိုင်များကို အတူထားမလား။</string>
+    <string name="companions_hint">အတူထည့်လိုသော စာတန်းထိုးများ သို့မဟုတ် သီချင်းစာသားများကို ရွေးပါ။ အမှန်ခြစ်မထားသော ဖိုင်များကို ပြောင်းလဲမည်မဟုတ်ပါ။</string>
+    <string name="companions_shared">မီဒီယာဖိုင် တစ်ခုထက်ပို၍ ကိုက်ညီသည်</string>
+    <string name="archive_preview_limit">ဤဖိုင်သည် အကြိုကြည့်ရန် ကြီးလွန်းပါသည်။ ဖိုင်ဖြည်ရန် ၎င်းကို ရွေးပါ။</string>
+    <string name="compare_text">စာသားနှိုင်းယှဉ်ရန်</string>
+    <string name="compare_equal">စာသားများ တူညီပါသည်။ အက္ခရာကုဒ်စနစ်နှင့် စာကြောင်းအဆုံးသတ်ပုံ ကွာခြားချက်များကို ထည့်မတွက်ပါ။</string>
+    <string name="compare_limit">တစ်ဖိုင်လျှင် အရွယ်အစား 1 MiB နှင့် စာကြောင်း 5,000 အထိ၊ တစ်ကြောင်းလျှင် အက္ခရာ 4,096 လုံးအထိ ပါဝင်သော ဖိုင်များကို နှိုင်းယှဉ်နိုင်သည်။</string>
+    <string name="compare_next">နောက်အပြောင်းအလဲ</string>
+    <string name="compare_previous">ယခင်အပြောင်းအလဲ</string>
+    <string name="compare_swap">ဖိုင်များ နေရာချင်းလဲရန်</string>
 </resources>

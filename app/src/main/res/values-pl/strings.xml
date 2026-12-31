@@ -821,4 +821,18 @@
     <string name="new_clipboard">zbierz pliki z różnych folderów. skopiuj lub przenieś je za jednym razem.</string>
     <string name="new_gallery">zapisuj ustawienia wstępne obrazów i podglądaj strony PDF podczas przewijania.</string>
     <string name="new_resume">po ponownym uruchomieniu urządzenia otwórz FenoX, aby wznowić przerwane kopiowanie lokalnych plików.</string>
+    <string name="device_send">Kopiuj na USB, kartę SD lub do usługi przechowywania…</string>
+    <string name="device_import">Skopiuj folder tutaj</string>
+    <string name="device_export">Skopiuj ten folder do…</string>
+    <string name="device_retry">Sprawdź uprawnienia i wolne miejsce, a następnie spróbuj ponownie w sekcji „Podłączone foldery”.</string>
+    <string name="companions_title">Zachować pliki razem?</string>
+    <string name="companions_hint">Wybierz napisy lub teksty utworów, które chcesz dołączyć. Niezaznaczone pliki pozostaną bez zmian.</string>
+    <string name="companions_shared">Pasuje do kilku plików multimedialnych</string>
+    <string name="archive_preview_limit">Plik jest za duży do podglądu. Zaznacz go, aby go rozpakować.</string>
+    <string name="compare_text">Porównaj tekst</string>
+    <string name="compare_equal">Tekst jest taki sam. Pominięto różnice w kodowaniu i zakończeniach wierszy.</string>
+    <string name="compare_limit">Możesz porównać pliki o rozmiarze do 1 MiB każdy, zawierające do 5000 wierszy i do 4096 znaków w wierszu.</string>
+    <string name="compare_next">Następna zmiana</string>
+    <string name="compare_previous">Poprzednia zmiana</string>
+    <string name="compare_swap">Zamień pliki miejscami</string>
 </resources>

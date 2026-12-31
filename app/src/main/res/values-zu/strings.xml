@@ -810,4 +810,18 @@
     <string name="new_clipboard">qoqa amafayela kumafolda ahlukene. wakopishe noma uwahambise wonke ngesikhathi esisodwa.</string>
     <string name="new_gallery">londoloza izilungiselelo zezithombe futhi uhlole kuqala amakhasi e-PDF njengoba uskrola.</string>
     <string name="new_resume">ngemva kokuqalisa kabusha idivayisi, vula i-FenoX ukuze uqhubeke nokukopisha amafayela akudivayisi lapho kuphazamiseke khona.</string>
+    <string name="device_send">Kopishela ku-USB, ekhadini le-SD noma kusevisi yesitoreji…</string>
+    <string name="device_import">Kopishela ifolda lapha</string>
+    <string name="device_export">Kopishela le folda ku…</string>
+    <string name="device_retry">Hlola izimvume zokufinyelela nesikhala esitholakalayo, bese uzama futhi kokuthi “Amafolda axhunyiwe”.</string>
+    <string name="companions_title">Uyafuna ukugcina amafayela ndawonye?</string>
+    <string name="companions_hint">Khetha imibhalo engezansi noma amazwi ezingoma ofuna ukuwafaka. Amafayela angakhethiwe ngeke ashintshe.</string>
+    <string name="companions_shared">Lifana namafayela emidiya angaphezu kwelilodwa</string>
+    <string name="archive_preview_limit">Leli fayela likhulu kakhulu ukuthi libukwe kuqala. Likhethe ukuze ulikhiphe.</string>
+    <string name="compare_text">Qhathanisa umbhalo</string>
+    <string name="compare_equal">Umbhalo uyafana. Umehluko ekubhalweni kwezinhlamvu ngekhodi nasekupheleni kwemigqa awunakwa.</string>
+    <string name="compare_limit">Qhathanisa amafayela angeqi ku-1 MiB ngalinye, anemigqa efika ku-5 000 nezinhlamvu ezifika ku-4 096 emgqeni ngamunye.</string>
+    <string name="compare_next">Ushintsho olulandelayo</string>
+    <string name="compare_previous">Ushintsho oludlule</string>
+    <string name="compare_swap">Shintshanisa amafayela</string>
 </resources>

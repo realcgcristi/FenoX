@@ -469,4 +469,18 @@
     <string name="new_clipboard">reúna ficheiros de várias pastas. copie-os ou mova-os de uma só vez.</string>
     <string name="new_gallery">guarde predefinições de imagem e pré-visualize as páginas de um PDF à medida que se desloca pelo documento.</string>
     <string name="new_resume">após reiniciar o dispositivo, abra o FenoX para retomar as cópias locais interrompidas.</string>
+    <string name="device_send">Copiar para uma unidade USB, cartão SD ou serviço de armazenamento…</string>
+    <string name="device_import">Copiar uma pasta para aqui</string>
+    <string name="device_export">Copiar esta pasta para…</string>
+    <string name="device_retry">Verifique as permissões de acesso e o espaço disponível e tente novamente em «Pastas ligadas».</string>
+    <string name="companions_title">Manter os ficheiros juntos?</string>
+    <string name="companions_hint">Escolha as legendas ou letras de músicas a incluir. Os ficheiros não selecionados mantêm-se inalterados.</string>
+    <string name="companions_shared">Corresponde a mais de um ficheiro multimédia</string>
+    <string name="archive_preview_limit">O ficheiro é demasiado grande para a pré-visualização. Selecione-o para o extrair.</string>
+    <string name="compare_text">Comparar texto</string>
+    <string name="compare_equal">O texto é idêntico. As diferenças de codificação e de fim de linha são ignoradas.</string>
+    <string name="compare_limit">Pode comparar ficheiros de até 1 MiB cada, com um máximo de 5000 linhas e 4096 carateres por linha.</string>
+    <string name="compare_next">Alteração seguinte</string>
+    <string name="compare_previous">Alteração anterior</string>
+    <string name="compare_swap">Trocar a ordem dos ficheiros</string>
 </resources>

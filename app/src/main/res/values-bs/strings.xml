@@ -816,4 +816,18 @@
     <string name="new_clipboard">prikupi datoteke iz različitih foldera. kopiraj ih ili premjesti odjednom.</string>
     <string name="new_gallery">sačuvaj skupove postavki za slike i pregledaj sličice PDF stranica dok listaš.</string>
     <string name="new_resume">nakon ponovnog pokretanja otvori FenoX da nastaviš prekinuto kopiranje datoteka na uređaju.</string>
+    <string name="device_send">Kopiraj na USB, SD karticu ili kod pružaoca usluga…</string>
+    <string name="device_import">Kopiraj folder ovdje</string>
+    <string name="device_export">Kopiraj ovaj folder u…</string>
+    <string name="device_retry">Provjerite dozvole pristupa i slobodan prostor pa pokušajte ponovo u odjeljku „Povezani folderi“.</string>
+    <string name="companions_title">Zadržati datoteke zajedno?</string>
+    <string name="companions_hint">Odaberite titlove ili tekstove pjesama koje želite uključiti. Neoznačene datoteke ostaju nepromijenjene.</string>
+    <string name="companions_shared">Odgovara više medijskih datoteka</string>
+    <string name="archive_preview_limit">Datoteka je prevelika za pregled. Odaberite je da biste je raspakovali.</string>
+    <string name="compare_text">Uporedi tekst</string>
+    <string name="compare_equal">Tekst se podudara. Razlike u kodiranju i završecima redova se zanemaruju.</string>
+    <string name="compare_limit">Uporedite datoteke do 1 MiB po datoteci, s najviše 5.000 redova i 4.096 znakova po redu.</string>
+    <string name="compare_next">Sljedeća izmjena</string>
+    <string name="compare_previous">Prethodna izmjena</string>
+    <string name="compare_swap">Zamijeni mjesta datotekama</string>
 </resources>

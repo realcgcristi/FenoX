@@ -810,4 +810,18 @@
     <string name="new_clipboard">müxtəlif qovluqlardan faylları toplayın. hamısını bir dəfəyə kopyalayın və ya köçürün.</string>
     <string name="new_gallery">şəkil ayarlarını saxlayın və sürüşdürərkən PDF səhifələrinə önizləmədə baxın.</string>
     <string name="new_resume">telefon yenidən başladıqdan sonra yarımçıq qalan yerli kopyalama əməliyyatlarını davam etdirmək üçün FenoX-u açın.</string>
+    <string name="device_send">USB yaddaşa, SD karta və ya provayderə kopyalayın…</string>
+    <string name="device_import">Qovluğu bura kopyalayın</string>
+    <string name="device_export">Bu qovluğu başqa yerə kopyalayın…</string>
+    <string name="device_retry">Giriş icazəsini və boş yeri yoxlayın, sonra «Qoşulmuş qovluqlar» bölməsində yenidən cəhd edin.</string>
+    <string name="companions_title">Fayllar bir yerdə saxlanılsın?</string>
+    <string name="companions_hint">Əlavə etmək istədiyiniz altyazıları və ya mahnı sözlərini seçin. Seçilməyən fayllar dəyişməyəcək.</string>
+    <string name="companions_shared">Birdən çox media faylına uyğundur</string>
+    <string name="archive_preview_limit">Bu fayl önizləmə üçün çox böyükdür. Arxivdən çıxarmaq üçün onu seçin.</string>
+    <string name="compare_text">Mətni müqayisə edin</string>
+    <string name="compare_equal">Mətn eynidir. Kodlaşdırma və sətir sonu fərqləri nəzərə alınmır.</string>
+    <string name="compare_limit">Hər biri ən çox 1 MiB olan, 5 000 sətrə və hər sətirdə 4 096 simvola qədər olan faylları müqayisə edin.</string>
+    <string name="compare_next">Növbəti dəyişiklik</string>
+    <string name="compare_previous">Əvvəlki dəyişiklik</string>
+    <string name="compare_swap">Faylların yerini dəyişin</string>
 </resources>

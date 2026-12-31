@@ -815,4 +815,18 @@
     <string name="new_clipboard">אפשר לאסוף קבצים מתיקיות שונות ולהעתיק או להעביר את כולם בבת אחת.</string>
     <string name="new_gallery">אפשר לשמור הגדרות קבועות מראש לתמונות ולראות תצוגה מקדימה של עמודי PDF בזמן הגלילה.</string>
     <string name="new_resume">אחרי הפעלה מחדש, יש לפתוח את FenoX כדי להמשיך פעולות העתקה מקומיות שנקטעו.</string>
+    <string name="device_send">העתקה לכונן USB, לכרטיס SD או לספק אחסון…</string>
+    <string name="device_import">העתקת תיקייה לכאן</string>
+    <string name="device_export">העתקת התיקייה הזו אל…</string>
+    <string name="device_retry">יש לבדוק את הרשאות הגישה ואת המקום הפנוי ולנסות שוב בקטע ״תיקיות מחוברות״.</string>
+    <string name="companions_title">לשמור את הקבצים יחד?</string>
+    <string name="companions_hint">אפשר לבחור אילו כתוביות או מילות שיר לצרף. קבצים שלא סומנו יישארו ללא שינוי.</string>
+    <string name="companions_shared">מתאים ליותר מקובץ מדיה אחד</string>
+    <string name="archive_preview_limit">הקובץ גדול מדי לתצוגה מקדימה. כדי לחלץ אותו יש לבחור בו.</string>
+    <string name="compare_text">השוואת טקסטים</string>
+    <string name="compare_equal">הטקסטים זהים. ההשוואה מתעלמת מהבדלים בקידוד ובסוג מעברי השורה.</string>
+    <string name="compare_limit">אפשר להשוות קבצים בגודל של עד 1 MiB כל אחד, עם עד 5,000 שורות ועד 4,096 תווים בשורה.</string>
+    <string name="compare_next">השינוי הבא</string>
+    <string name="compare_previous">השינוי הקודם</string>
+    <string name="compare_swap">החלפת מיקום הקבצים</string>
 </resources>

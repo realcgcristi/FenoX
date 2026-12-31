@@ -804,4 +804,18 @@
     <string name="new_clipboard">tập hợp tập tin từ nhiều thư mục. sao chép hoặc di chuyển tất cả cùng lúc.</string>
     <string name="new_gallery">lưu các thiết lập sẵn cho hình ảnh và xem trước các trang PDF khi cuộn.</string>
     <string name="new_resume">sau khi khởi động lại thiết bị, hãy mở FenoX để tiếp tục sao chép các tập tin cục bộ còn dang dở.</string>
+    <string name="device_send">Sao chép vào USB, thẻ SD hoặc dịch vụ lưu trữ…</string>
+    <string name="device_import">Sao chép một thư mục vào đây</string>
+    <string name="device_export">Sao chép thư mục này vào…</string>
+    <string name="device_retry">Kiểm tra quyền truy cập và dung lượng trống rồi thử lại trong mục “Thư mục được kết nối”.</string>
+    <string name="companions_title">Giữ các tệp cùng nhau?</string>
+    <string name="companions_hint">Chọn phụ đề hoặc lời bài hát muốn đưa vào. Các tệp không được chọn sẽ giữ nguyên.</string>
+    <string name="companions_shared">Khớp với nhiều tệp đa phương tiện</string>
+    <string name="archive_preview_limit">Tệp này quá lớn để xem trước. Hãy chọn tệp để giải nén.</string>
+    <string name="compare_text">So sánh văn bản</string>
+    <string name="compare_equal">Văn bản giống nhau. Các khác biệt về bảng mã và kiểu xuống dòng được bỏ qua.</string>
+    <string name="compare_limit">Có thể so sánh các tệp có dung lượng tối đa 1 MiB mỗi tệp, với tối đa 5.000 dòng và 4.096 ký tự mỗi dòng.</string>
+    <string name="compare_next">Thay đổi tiếp theo</string>
+    <string name="compare_previous">Thay đổi trước đó</string>
+    <string name="compare_swap">Đổi vị trí hai tệp</string>
 </resources>

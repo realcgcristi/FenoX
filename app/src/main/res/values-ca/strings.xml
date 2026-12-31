@@ -815,4 +815,18 @@
     <string name="new_clipboard">aplega fitxers de diferents carpetes. copia’ls o mou-los tots alhora.</string>
     <string name="new_gallery">desa predefinicions d’imatge i previsualitza les pàgines dels PDF mentre et desplaces.</string>
     <string name="new_resume">després de reiniciar el dispositiu, obre FenoX per reprendre les còpies locals interrompudes.</string>
+    <string name="device_send">Copia a una unitat USB, una targeta SD o un proveïdor…</string>
+    <string name="device_import">Copia una carpeta aquí</string>
+    <string name="device_export">Copia aquesta carpeta a…</string>
+    <string name="device_retry">Comprova els permisos d’accés i l’espai lliure i torna-ho a provar a «Carpetes connectades».</string>
+    <string name="companions_title">Vols mantenir els fitxers junts?</string>
+    <string name="companions_hint">Tria quins subtítols o lletres de cançons vols incloure. Els fitxers que no marquis no es modificaran.</string>
+    <string name="companions_shared">Coincideix amb més d’un fitxer multimèdia</string>
+    <string name="archive_preview_limit">El fitxer és massa gran per previsualitzar-lo. Selecciona’l per extreure’l.</string>
+    <string name="compare_text">Compara el text</string>
+    <string name="compare_equal">El text coincideix. S’ignoren les diferències de codificació i de final de línia.</string>
+    <string name="compare_limit">Compara fitxers de fins a 1 MiB cadascun, amb un màxim de 5.000 línies i 4.096 caràcters per línia.</string>
+    <string name="compare_next">Canvi següent</string>
+    <string name="compare_previous">Canvi anterior</string>
+    <string name="compare_swap">Intercanvia els fitxers</string>
 </resources>

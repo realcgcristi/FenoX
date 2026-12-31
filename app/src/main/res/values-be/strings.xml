@@ -822,4 +822,18 @@
     <string name="new_clipboard">збярыце файлы з розных папак. скапіруйце або перамясціце іх усе разам.</string>
     <string name="new_gallery">захоўвайце наборы налад для выяў і праглядайце мініяцюры старонак PDF пры прагортванні.</string>
     <string name="new_resume">пасля перазапуску адкрыйце FenoX, каб працягнуць перарванае капіяванне файлаў на прыладзе.</string>
+    <string name="device_send">Капіяваць на USB-назапашвальнік, SD-карту або ў сэрвіс…</string>
+    <string name="device_import">Капіяваць тэчку сюды</string>
+    <string name="device_export">Капіяваць гэту тэчку ў…</string>
+    <string name="device_retry">Праверце правы доступу і вольнае месца, потым паўтарыце спробу ў раздзеле «Падключаныя тэчкі».</string>
+    <string name="companions_title">Пакінуць файлы разам?</string>
+    <string name="companions_hint">Выберыце субтытры ці тэксты песень, якія хочаце дадаць. Нявыбраныя файлы застануцца без змен.</string>
+    <string name="companions_shared">Падыходзіць да некалькіх медыяфайлаў</string>
+    <string name="archive_preview_limit">Файл завялікі для папярэдняга прагляду. Выберыце яго, каб распакаваць.</string>
+    <string name="compare_text">Параўнаць тэкст</string>
+    <string name="compare_equal">Тэкст супадае. Адрозненні ў кадзіроўцы і канцах радкоў не ўлічваюцца.</string>
+    <string name="compare_limit">Параўноўвайце файлы памерам да 1 MiB кожны, да 5 000 радкоў і да 4 096 сімвалаў у радку.</string>
+    <string name="compare_next">Наступная змена</string>
+    <string name="compare_previous">Папярэдняя змена</string>
+    <string name="compare_swap">Памяняць файлы месцамі</string>
 </resources>

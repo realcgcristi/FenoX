@@ -810,4 +810,18 @@
     <string name="new_clipboard">kogu failid eri kaustadest kokku. kopeeri või teisalda need korraga.</string>
     <string name="new_gallery">salvesta piltide eelsätteid ja vaata kerimise ajal PDF-i lehekülgede eelvaateid.</string>
     <string name="new_resume">pärast taaskäivitamist ava FenoX, et jätkata seadmes pooleli jäänud failide kopeerimist.</string>
+    <string name="device_send">Kopeeri USB-kettale, SD-kaardile või teenusepakkuja salvestusruumi…</string>
+    <string name="device_import">Kopeeri kaust siia</string>
+    <string name="device_export">Kopeeri see kaust asukohta…</string>
+    <string name="device_retry">Kontrolli juurdepääsuõigusi ja vaba ruumi ning proovi jaotises „Ühendatud kaustad“ uuesti.</string>
+    <string name="companions_title">Kas hoida failid koos?</string>
+    <string name="companions_hint">Vali subtiitrid või laulusõnad, mille soovid kaasata. Märkimata failid jäävad muutmata.</string>
+    <string name="companions_shared">Sobib mitme meediafailiga</string>
+    <string name="archive_preview_limit">Fail on eelvaate jaoks liiga suur. Lahtipakkimiseks vali see fail.</string>
+    <string name="compare_text">Võrdle teksti</string>
+    <string name="compare_equal">Tekst on sama. Märgikodeeringu ja realõppude erinevusi eiratakse.</string>
+    <string name="compare_limit">Võrdle kuni 1 MiB suuruseid faile, milles on kuni 5 000 rida ja kuni 4 096 märki real.</string>
+    <string name="compare_next">Järgmine muudatus</string>
+    <string name="compare_previous">Eelmine muudatus</string>
+    <string name="compare_swap">Vaheta failide kohad</string>
 </resources>

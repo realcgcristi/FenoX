@@ -833,4 +833,18 @@
     <string name="new_clipboard">اجمع الملفات من مجلّدات مختلفة وانسخها أو انقلها دفعة واحدة.</string>
     <string name="new_gallery">احفظ إعدادات مسبقة للصور وعاين صفحات PDF أثناء التمرير.</string>
     <string name="new_resume">افتح FenoX بعد إعادة التشغيل لاستئناف عمليات النسخ المحلية التي انقطعت.</string>
+    <string name="device_send">نسخ إلى وحدة USB أو بطاقة SD أو موفّر تخزين…</string>
+    <string name="device_import">نسخ مجلد إلى هنا</string>
+    <string name="device_export">نسخ هذا المجلد إلى…</string>
+    <string name="device_retry">تحقّق من أذونات الوصول والمساحة المتاحة، ثم أعِد المحاولة في «المجلدات المتصلة».</string>
+    <string name="companions_title">إبقاء الملفات معًا؟</string>
+    <string name="companions_hint">اختر ملفات الترجمة أو كلمات الأغاني التي تريد تضمينها. لن تتغيّر الملفات غير المحددة.</string>
+    <string name="companions_shared">يطابق أكثر من ملف وسائط</string>
+    <string name="archive_preview_limit">هذا الملف كبير جدًا ولا يمكن معاينته. حدّده لاستخراجه.</string>
+    <string name="compare_text">مقارنة النص</string>
+    <string name="compare_equal">النص متطابق. يتم تجاهل اختلافات الترميز ونهايات الأسطر.</string>
+    <string name="compare_limit">قارن ملفات يصل حجم كل منها إلى 1 MiB، بحد أقصى 5,000 سطر و4,096 حرفًا في كل سطر.</string>
+    <string name="compare_next">التغيير التالي</string>
+    <string name="compare_previous">التغيير السابق</string>
+    <string name="compare_swap">تبديل موضعي الملفين</string>
 </resources>

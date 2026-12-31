@@ -803,4 +803,18 @@
     <string name="new_clipboard">從不同資料夾收集檔案，然後一次過複製或移動。</string>
     <string name="new_gallery">儲存圖片預設組合，捲動時預覽 PDF 頁面。</string>
     <string name="new_resume">重新啟動裝置後，開啟 FenoX 即可繼續先前中斷的本機檔案複製工作。</string>
+    <string name="device_send">複製到 USB 儲存裝置、SD 卡或儲存服務…</string>
+    <string name="device_import">將資料夾複製到這裏</string>
+    <string name="device_export">將此資料夾複製到…</string>
+    <string name="device_retry">請檢查存取權限和可用空間，然後在「已連結的資料夾」中再試。</string>
+    <string name="companions_title">要一併處理這些檔案嗎？</string>
+    <string name="companions_hint">選擇要一併處理的字幕或歌詞。未勾選的檔案會維持不變。</string>
+    <string name="companions_shared">與多個媒體檔案相符</string>
+    <string name="archive_preview_limit">此檔案太大，無法預覽。請選取檔案以解壓縮。</string>
+    <string name="compare_text">比較文字</string>
+    <string name="compare_equal">文字相同。已略過編碼和換行格式的差異。</string>
+    <string name="compare_limit">每個檔案的大小上限為 1 MiB，最多 5,000 行，每行最多 4,096 個字元。</string>
+    <string name="compare_next">下一項變更</string>
+    <string name="compare_previous">上一項變更</string>
+    <string name="compare_swap">對調檔案</string>
 </resources>

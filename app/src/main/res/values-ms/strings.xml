@@ -804,4 +804,18 @@
     <string name="new_clipboard">Kumpulkan fail daripada folder yang berbeza. Salin atau alihkan semuanya sekali gus.</string>
     <string name="new_gallery">Simpan pratetap imej dan pratonton halaman PDF semasa menatal.</string>
     <string name="new_resume">Buka FenoX selepas peranti dimulakan semula untuk menyambung penyalinan setempat yang tergendala.</string>
+    <string name="device_send">Salin ke pemacu USB, kad SD atau penyedia storan…</string>
+    <string name="device_import">Salin folder ke sini</string>
+    <string name="device_export">Salin folder ini ke…</string>
+    <string name="device_retry">Semak kebenaran akses dan ruang kosong, kemudian cuba lagi dalam Folder bersambung.</string>
+    <string name="companions_title">Kekalkan fail bersama?</string>
+    <string name="companions_hint">Pilih sari kata atau lirik lagu yang ingin disertakan. Fail yang tidak ditandakan tidak akan diubah.</string>
+    <string name="companions_shared">Sepadan dengan lebih daripada satu fail media</string>
+    <string name="archive_preview_limit">Fail ini terlalu besar untuk dipratonton. Pilih fail ini untuk mengekstraknya.</string>
+    <string name="compare_text">Bandingkan teks</string>
+    <string name="compare_equal">Teks sepadan. Perbezaan pengekodan dan gaya akhir baris diabaikan.</string>
+    <string name="compare_limit">Bandingkan fail bersaiz sehingga 1 MiB setiap satu, dengan maksimum 5,000 baris dan 4,096 aksara setiap baris.</string>
+    <string name="compare_next">Perubahan seterusnya</string>
+    <string name="compare_previous">Perubahan sebelumnya</string>
+    <string name="compare_swap">Tukar kedudukan fail</string>
 </resources>

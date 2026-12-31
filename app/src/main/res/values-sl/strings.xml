@@ -822,4 +822,18 @@
     <string name="new_clipboard">zberite datoteke iz različnih map. kopirajte ali premaknite jih vse naenkrat.</string>
     <string name="new_gallery">shranjujte prednastavitve za slike in si med pomikanjem oglejte predoglede strani PDF.</string>
     <string name="new_resume">po ponovnem zagonu naprave odprite FenoX in nadaljujte prekinjeno kopiranje lokalnih datotek.</string>
+    <string name="device_send">Kopiraj na pogon USB, kartico SD ali k ponudniku shrambe…</string>
+    <string name="device_import">Kopiraj mapo sem</string>
+    <string name="device_export">Kopiraj to mapo v…</string>
+    <string name="device_retry">Preverite dovoljenja za dostop in prosti prostor ter poskusite znova v razdelku »Povezane mape«.</string>
+    <string name="companions_title">Naj datoteke ostanejo skupaj?</string>
+    <string name="companions_hint">Izberite podnapise ali besedila pesmi, ki jih želite vključiti. Neoznačene datoteke ostanejo nespremenjene.</string>
+    <string name="companions_shared">Ujema se z več predstavnostnimi datotekami</string>
+    <string name="archive_preview_limit">Datoteka je prevelika za predogled. Za razširjanje jo izberite.</string>
+    <string name="compare_text">Primerjaj besedilo</string>
+    <string name="compare_equal">Besedilo se ujema. Razlike v kodiranju in koncih vrstic se ne upoštevajo.</string>
+    <string name="compare_limit">Primerjate lahko datoteki velikosti do 1 MiB vsaka, z največ 5.000 vrsticami in 4.096 znaki na vrstico.</string>
+    <string name="compare_next">Naslednja sprememba</string>
+    <string name="compare_previous">Prejšnja sprememba</string>
+    <string name="compare_swap">Zamenjaj vrstni red datotek</string>
 </resources>

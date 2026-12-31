@@ -810,4 +810,18 @@
     <string name="new_clipboard">مختلف فولڈرز سے فائلیں اکٹھی کریں۔ ان سب کو ایک ساتھ کاپی یا منتقل کریں۔</string>
     <string name="new_gallery">تصاویر کے پری سیٹس محفوظ کریں اور اسکرول کرتے ہوئے PDF صفحات کا پیش منظر دیکھیں۔</string>
     <string name="new_resume">ڈیوائس دوبارہ شروع ہونے کے بعد FenoX کھولیں تاکہ مقامی فائلوں کی رکی ہوئی کاپی وہیں سے جاری رہے۔</string>
+    <string name="device_send">USB، SD کارڈ یا اسٹوریج سروس پر کاپی کریں…</string>
+    <string name="device_import">یہاں ایک فولڈر کاپی کریں</string>
+    <string name="device_export">یہ فولڈر کہاں کاپی کرنا ہے…</string>
+    <string name="device_retry">رسائی کی اجازت اور خالی جگہ چیک کریں، پھر ”منسلک فولڈرز“ میں دوبارہ کوشش کریں۔</string>
+    <string name="companions_title">فائلوں کو ساتھ رکھیں؟</string>
+    <string name="companions_hint">شامل کرنے کے لیے سب ٹائٹلز یا گانوں کے بول منتخب کریں۔ باقی فائلوں میں کوئی تبدیلی نہیں ہوگی۔</string>
+    <string name="companions_shared">ایک سے زیادہ میڈیا فائلوں سے میل کھاتی ہے</string>
+    <string name="archive_preview_limit">یہ فائل پیش نظارہ دکھانے کے لیے بہت بڑی ہے۔ اسے نکالنے کے لیے منتخب کریں۔</string>
+    <string name="compare_text">متن کا موازنہ کریں</string>
+    <string name="compare_equal">متن یکساں ہے۔ انکوڈنگ اور سطروں کے اختتام کے انداز میں فرق نظر انداز کیا گیا ہے۔</string>
+    <string name="compare_limit">ہر فائل کا سائز 1 MiB تک ہو سکتا ہے۔ فی فائل 5,000 سطروں اور فی سطر 4,096 حروف تک کا موازنہ کیا جا سکتا ہے۔</string>
+    <string name="compare_next">اگلی تبدیلی</string>
+    <string name="compare_previous">پچھلی تبدیلی</string>
+    <string name="compare_swap">فائلوں کی ترتیب بدلیں</string>
 </resources>

@@ -809,4 +809,18 @@
     <string name="new_clipboard">अलग-अलग फ़ोल्डर से फ़ाइलें इकट्ठा करें। सभी को एक साथ कॉपी करें या दूसरी जगह ले जाएँ।</string>
     <string name="new_gallery">इमेज के प्रीसेट सेव करें और स्क्रोल करते समय PDF के पेजों की झलक देखें।</string>
     <string name="new_resume">डिवाइस रीस्टार्ट करने के बाद FenoX खोलें। डिवाइस पर फ़ाइलें कॉपी करने का रुका हुआ काम फिर से शुरू हो जाएगा।</string>
+    <string name="device_send">USB ड्राइव, SD कार्ड या स्टोरेज सेवा पर कॉपी करें…</string>
+    <string name="device_import">यहाँ कोई फ़ोल्डर कॉपी करें</string>
+    <string name="device_export">इस फ़ोल्डर को दूसरी जगह कॉपी करें…</string>
+    <string name="device_retry">ऐक्सेस की अनुमति और खाली जगह जाँचें। फिर “कनेक्ट किए गए फ़ोल्डर” में दोबारा कोशिश करें।</string>
+    <string name="companions_title">फ़ाइलें साथ रखें?</string>
+    <string name="companions_hint">वे सबटाइटल या गाने के बोल चुनें जिन्हें आप शामिल करना चाहते हैं। बाकी फ़ाइलों में कोई बदलाव नहीं होगा।</string>
+    <string name="companions_shared">एक से ज़्यादा मीडिया फ़ाइलों से मेल खाता है</string>
+    <string name="archive_preview_limit">यह फ़ाइल झलक दिखाने के लिए बहुत बड़ी है। इसे एक्सट्रैक्ट करने के लिए चुनें।</string>
+    <string name="compare_text">टेक्स्ट की तुलना करें</string>
+    <string name="compare_equal">टेक्स्ट एक जैसा है। एन्कोडिंग और लाइन के अंत के चिह्नों में अंतर को नज़रअंदाज़ किया गया है।</string>
+    <string name="compare_limit">तुलना के लिए हर फ़ाइल की सीमा 1 MiB, 5,000 लाइनें और हर लाइन में 4,096 अक्षर है।</string>
+    <string name="compare_next">अगला बदलाव</string>
+    <string name="compare_previous">पिछला बदलाव</string>
+    <string name="compare_swap">फ़ाइलों की जगह बदलें</string>
 </resources>

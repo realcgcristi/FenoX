@@ -810,4 +810,18 @@
     <string name="new_clipboard">Ар кайсы папкадагы файлдарды чогултуңуз. Баарын бир жолудан көчүрүңүз же жылдырыңыз.</string>
     <string name="new_gallery">Сүрөттөрдүн жөндөөлөрүн сактап, сыдырып жатканда PDF барактарын алдын ала көрүңүз.</string>
     <string name="new_resume">Түзмөк өчүп-күйгөндөн кийин токтоп калган жергиликтүү көчүрүүнү улантуу үчүн FenoX колдонмосун ачыңыз.</string>
+    <string name="device_send">USB дискке, SD картага же сактагыч кызматына көчүрүү…</string>
+    <string name="device_import">Папканы бул жерге көчүрүү</string>
+    <string name="device_export">Бул папканы көчүрө турган жер…</string>
+    <string name="device_retry">Кирүү уруксатын жана бош орунду текшерип, «Байланышкан папкалар» бөлүмүнөн кайра аракет кылыңыз.</string>
+    <string name="companions_title">Файлдар чогуу калсынбы?</string>
+    <string name="companions_hint">Кошо камтыла турган субтитрлерди же ырдын текстин тандаңыз. Белгиленбеген файлдар өзгөрбөйт.</string>
+    <string name="companions_shared">Бир нече медиафайлга туура келет</string>
+    <string name="archive_preview_limit">Файл алдын ала көрүү үчүн өтө чоң. Архивден чыгаруу үчүн аны тандаңыз.</string>
+    <string name="compare_text">Тексттерди салыштыруу</string>
+    <string name="compare_equal">Тексттер бирдей. Коддоодогу жана саптын аяктоо форматындагы айырмачылыктар эске алынбайт.</string>
+    <string name="compare_limit">Салыштырылуучу ар бир файлдын көлөмү 1 MiB, саптардын саны 5000, ар бир саптагы белгилердин саны 4096дан ашпашы керек.</string>
+    <string name="compare_next">Кийинки өзгөртүү</string>
+    <string name="compare_previous">Мурунку өзгөртүү</string>
+    <string name="compare_swap">Файлдардын ордун алмаштыруу</string>
 </resources>

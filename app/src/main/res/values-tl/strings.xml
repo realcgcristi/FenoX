@@ -810,4 +810,18 @@
     <string name="new_clipboard">mangalap ng mga file mula sa iba’t ibang folder. kopyahin o ilipat ang lahat nang sabay-sabay.</string>
     <string name="new_gallery">mag-save ng mga preset para sa mga larawan at silipin ang mga pahina ng PDF habang nag-i-scroll.</string>
     <string name="new_resume">pagkatapos mag-restart, buksan ang FenoX para ipagpatuloy ang naputol na pagkopya ng mga lokal na file.</string>
+    <string name="device_send">Kopyahin sa USB, SD card o serbisyo ng storage…</string>
+    <string name="device_import">Kopyahin ang isang folder dito</string>
+    <string name="device_export">Kopyahin ang folder na ito sa…</string>
+    <string name="device_retry">Tingnan ang mga pahintulot at libreng espasyo, saka subukan ulit sa “Mga nakakonektang folder”.</string>
+    <string name="companions_title">Pagsamahin ang mga file?</string>
+    <string name="companions_hint">Piliin ang mga subtitle o lyrics na isasama. Hindi magbabago ang mga file na hindi mo pinili.</string>
+    <string name="companions_shared">Tumutugma sa higit sa isang media file</string>
+    <string name="archive_preview_limit">Masyadong malaki ang file na ito para sa preview. Piliin ito para i-extract.</string>
+    <string name="compare_text">Ihambing ang teksto</string>
+    <string name="compare_equal">Magkapareho ang teksto. Hindi isinasaalang-alang ang pagkakaiba sa encoding at pagtatapos ng mga linya.</string>
+    <string name="compare_limit">Puwedeng maghambing ng mga file na hanggang 1 MiB bawat isa, na may hanggang 5,000 linya at 4,096 na character bawat linya.</string>
+    <string name="compare_next">Susunod na pagbabago</string>
+    <string name="compare_previous">Nakaraang pagbabago</string>
+    <string name="compare_swap">Pagpalitin ang mga file</string>
 </resources>

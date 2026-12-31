@@ -810,4 +810,18 @@
     <string name="new_clipboard">συγκεντρώστε αρχεία από διαφορετικούς φακέλους. αντιγράψτε ή μετακινήστε τα όλα μαζί.</string>
     <string name="new_gallery">αποθηκεύστε προεπιλογές για εικόνες και δείτε προεπισκοπήσεις των σελίδων PDF κατά την κύλιση.</string>
     <string name="new_resume">μετά από επανεκκίνηση, ανοίξτε το FenoX για να συνεχίσετε την αντιγραφή τοπικών αρχείων που διακόπηκε.</string>
+    <string name="device_send">Αντιγραφή σε μονάδα USB, κάρτα SD ή πάροχο αποθήκευσης…</string>
+    <string name="device_import">Αντιγραφή φακέλου εδώ</string>
+    <string name="device_export">Αντιγραφή αυτού του φακέλου σε…</string>
+    <string name="device_retry">Ελέγξτε τα δικαιώματα πρόσβασης και τον ελεύθερο χώρο και δοκιμάστε ξανά στην ενότητα «Συνδεδεμένοι φάκελοι».</string>
+    <string name="companions_title">Να παραμείνουν τα αρχεία μαζί;</string>
+    <string name="companions_hint">Επιλέξτε τους υπότιτλους ή τους στίχους που θέλετε να συμπεριλάβετε. Τα υπόλοιπα αρχεία δεν θα αλλάξουν.</string>
+    <string name="companions_shared">Ταιριάζει με περισσότερα από ένα αρχεία πολυμέσων</string>
+    <string name="archive_preview_limit">Το αρχείο είναι πολύ μεγάλο για προεπισκόπηση. Επιλέξτε το για αποσυμπίεση.</string>
+    <string name="compare_text">Σύγκριση κειμένου</string>
+    <string name="compare_equal">Το κείμενο είναι ίδιο. Οι διαφορές στην κωδικοποίηση και στα σύμβολα τέλους γραμμής αγνοούνται.</string>
+    <string name="compare_limit">Συγκρίνετε αρχεία έως 1 MiB το καθένα, με έως 5.000 γραμμές και 4.096 χαρακτήρες ανά γραμμή.</string>
+    <string name="compare_next">Επόμενη αλλαγή</string>
+    <string name="compare_previous">Προηγούμενη αλλαγή</string>
+    <string name="compare_swap">Εναλλαγή αρχείων</string>
 </resources>

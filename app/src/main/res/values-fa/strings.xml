@@ -810,4 +810,18 @@
     <string name="new_clipboard">فایل‌ها را از پوشه‌های مختلف جمع‌آوری کنید و همه را یک‌جا کپی یا منتقل کنید.</string>
     <string name="new_gallery">پیش‌تنظیم‌های تصویر را ذخیره کنید و هنگام پیمایش، پیش‌نمایش صفحه‌های PDF را ببینید.</string>
     <string name="new_resume">پس از راه‌اندازی مجدد دستگاه، FenoX را باز کنید تا کپی کردن فایل‌ها در دستگاه از همان جایی که متوقف شده بود ادامه پیدا کند.</string>
+    <string name="device_send">کپی در حافظهٔ USB، کارت SD یا فضای ذخیره‌سازی ارائه‌دهنده…</string>
+    <string name="device_import">کپی یک پوشه در اینجا</string>
+    <string name="device_export">کپی این پوشه در…</string>
+    <string name="device_retry">مجوز دسترسی و فضای خالی را بررسی کنید و در «پوشه های متصل» دوباره امتحان کنید.</string>
+    <string name="companions_title">فایل‌ها کنار هم بمانند؟</string>
+    <string name="companions_hint">زیرنویس‌ها یا متن آهنگ‌هایی را که می‌خواهید اضافه شوند انتخاب کنید. فایل‌های انتخاب‌نشده تغییری نمی‌کنند.</string>
+    <string name="companions_shared">با چند فایل رسانه‌ای مطابقت دارد</string>
+    <string name="archive_preview_limit">این فایل برای پیش‌نمایش بیش از حد بزرگ است. برای استخراج، آن را انتخاب کنید.</string>
+    <string name="compare_text">مقایسهٔ متن</string>
+    <string name="compare_equal">متن یکسان است. تفاوت در کدگذاری و شیوهٔ پایان خط نادیده گرفته می‌شود.</string>
+    <string name="compare_limit">فایل‌هایی را مقایسه کنید که هرکدام حداکثر 1 MiB حجم، 5,000 خط و 4,096 نویسه در هر خط دارند.</string>
+    <string name="compare_next">تغییر بعدی</string>
+    <string name="compare_previous">تغییر قبلی</string>
+    <string name="compare_swap">جابه‌جایی دو فایل</string>
 </resources>

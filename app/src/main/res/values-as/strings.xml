@@ -810,4 +810,18 @@
     <string name="new_clipboard">বেলেগ বেলেগ ফ’ল্ডাৰৰ পৰা ফাইল সংগ্ৰহ কৰক। একেলগে কপি বা স্থানান্তৰ কৰক।</string>
     <string name="new_gallery">ছবিৰ বাবে পূৰ্বনিৰ্ধাৰিত ছেটিং সংৰক্ষণ কৰক আৰু স্ক্ৰ’ল কৰোঁতে PDFৰ পৃষ্ঠাৰ পূৰ্বদৰ্শন চাওক।</string>
     <string name="new_resume">ফোনটো পুনৰাৰম্ভ কৰাৰ পাছত স্থানীয়ভাৱে ফাইল কপি কৰাৰ আধৰুৱা কাম পুনৰ আৰম্ভ কৰিবলৈ FenoX খোলক।</string>
+    <string name="device_send">USB, SD কাৰ্ড বা ষ্ট’ৰেজ প্ৰদানকাৰীলৈ প্ৰতিলিপি কৰক…</string>
+    <string name="device_import">ইয়ালৈ এটা ফোল্ডাৰ প্ৰতিলিপি কৰক</string>
+    <string name="device_export">এই ফোল্ডাৰটোৰ প্ৰতিলিপি ৰাখক…</string>
+    <string name="device_retry">প্ৰৱেশাধিকাৰ আৰু খালী ঠাই পৰীক্ষা কৰি «সংযুক্ত ফোল্ডাৰসমূহ»ত পুনৰ চেষ্টা কৰক।</string>
+    <string name="companions_title">ফাইলবোৰ একেলগে ৰাখিবনে?</string>
+    <string name="companions_hint">লগত ৰাখিব বিচৰা উপশিৰোনামা বা গীতৰ কথা বাছনি কৰক। বাছনি নকৰা ফাইলবোৰ সলনি নহয়।</string>
+    <string name="companions_shared">এটাতকৈ অধিক মিডিয়া ফাইলৰ সৈতে মিলে</string>
+    <string name="archive_preview_limit">ফাইলটো অতি ডাঙৰ হোৱাৰ বাবে পূৰ্বদৰ্শন কৰিব নোৱাৰি। এক্সট্ৰেক্ট কৰিবলৈ ইয়াক বাছনি কৰক।</string>
+    <string name="compare_text">পাঠ তুলনা কৰক</string>
+    <string name="compare_equal">পাঠ একেই। এনক’ডিং আৰু শাৰীৰ শেষৰ চিহ্নৰ পাৰ্থক্য ধৰা হোৱা নাই।</string>
+    <string name="compare_limit">প্ৰতিটো সৰ্বাধিক 1 MiB আকাৰৰ, 5,000 শাৰী আৰু প্ৰতি শাৰীত 4,096টা আখৰলৈকে থকা ফাইল তুলনা কৰক।</string>
+    <string name="compare_next">পৰৱৰ্তী পৰিৱৰ্তন</string>
+    <string name="compare_previous">আগৰ পৰিৱৰ্তন</string>
+    <string name="compare_swap">ফাইল দুটাৰ স্থান সলাওক</string>
 </resources>

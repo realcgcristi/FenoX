@@ -809,4 +809,18 @@
     <string name="new_clipboard">farklı klasörlerdeki dosyaları bir araya getirin. hepsini tek seferde kopyalayın veya taşıyın.</string>
     <string name="new_gallery">resim ön ayarlarını kaydedin ve kaydırırken PDF sayfalarını önizleyin.</string>
     <string name="new_resume">cihazınızı yeniden başlattıktan sonra yarım kalan yerel dosya kopyalama işlemlerine devam etmek için FenoX’i açın.</string>
+    <string name="device_send">USB’ye, SD karta veya depolama hizmetine kopyala…</string>
+    <string name="device_import">Buraya bir klasör kopyala</string>
+    <string name="device_export">Bu klasörü şuraya kopyala…</string>
+    <string name="device_retry">Erişim izinlerini ve boş alanı kontrol edip Bağlı klasörler bölümünde tekrar deneyin.</string>
+    <string name="companions_title">Dosyalar bir arada tutulsun mu?</string>
+    <string name="companions_hint">Eklemek istediğiniz altyazıları veya şarkı sözlerini seçin. Seçilmeyen dosyalar değişmez.</string>
+    <string name="companions_shared">Birden fazla medya dosyasıyla eşleşiyor</string>
+    <string name="archive_preview_limit">Bu dosya önizleme için çok büyük. Ayıklamak için dosyayı seçin.</string>
+    <string name="compare_text">Metinleri karşılaştır</string>
+    <string name="compare_equal">Metinler aynı. Kodlama ve satır sonu biçimindeki farklar dikkate alınmaz.</string>
+    <string name="compare_limit">Her biri en fazla 1 MiB olan, en çok 5.000 satır ve satır başına 4.096 karakter içeren dosyaları karşılaştırabilirsiniz.</string>
+    <string name="compare_next">Sonraki değişiklik</string>
+    <string name="compare_previous">Önceki değişiklik</string>
+    <string name="compare_swap">Dosyaların yerini değiştir</string>
 </resources>

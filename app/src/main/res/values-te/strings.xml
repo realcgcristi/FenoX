@@ -810,4 +810,18 @@
     <string name="new_clipboard">వేర్వేరు ఫోల్డర్‌ల నుండి ఫైల్‌లను సేకరించండి. అన్నింటినీ ఒకేసారి కాపీ చేయండి లేదా తరలించండి.</string>
     <string name="new_gallery">చిత్రాల ప్రీసెట్‌లను సేవ్ చేయండి, స్క్రోల్ చేస్తున్నప్పుడు PDF పేజీల ప్రివ్యూలను చూడండి.</string>
     <string name="new_resume">పరికరాన్ని రీస్టార్ట్ చేసిన తర్వాత FenoXని తెరిచి, మధ్యలో ఆగిపోయిన స్థానిక ఫైల్‌ల కాపీని కొనసాగించండి.</string>
+    <string name="device_send">USB, SD కార్డ్ లేదా స్టోరేజ్ సేవకు కాపీ చేయండి…</string>
+    <string name="device_import">ఫోల్డర్‌ను ఇక్కడికి కాపీ చేయండి</string>
+    <string name="device_export">ఈ ఫోల్డర్‌ను కాపీ చేసే చోటును ఎంచుకోండి…</string>
+    <string name="device_retry">యాక్సెస్ అనుమతులు, ఖాళీ స్థలం చూసుకుని, “కనెక్ట్ చేయబడిన ఫోల్డర్‌లు”లో మళ్లీ ప్రయత్నించండి.</string>
+    <string name="companions_title">ఫైళ్లను కలిపి ఉంచాలా?</string>
+    <string name="companions_hint">చేర్చాలనుకునే ఉపశీర్షికలు లేదా పాటల సాహిత్యాన్ని ఎంచుకోండి. ఎంచుకోని ఫైళ్లలో మార్పులు ఉండవు.</string>
+    <string name="companions_shared">ఒకటి కంటే ఎక్కువ మీడియా ఫైళ్లతో సరిపోలుతోంది</string>
+    <string name="archive_preview_limit">ఈ ఫైల్ ప్రివ్యూ చూపడానికి చాలా పెద్దది. దీన్ని ఎక్స్‌ట్రాక్ట్ చేయడానికి ఎంచుకోండి.</string>
+    <string name="compare_text">వచనాన్ని పోల్చండి</string>
+    <string name="compare_equal">వచనం ఒకేలా ఉంది. ఎన్‌కోడింగ్, పంక్తుల ముగింపుల్లో తేడాలను పరిగణనలోకి తీసుకోలేదు.</string>
+    <string name="compare_limit">ఒక్కో ఫైల్ 1 MiB వరకు ఉండవచ్చు. ఫైల్‌కు 5,000 పంక్తులు, పంక్తికి 4,096 అక్షరాల వరకు పోల్చవచ్చు.</string>
+    <string name="compare_next">తదుపరి మార్పు</string>
+    <string name="compare_previous">మునుపటి మార్పు</string>
+    <string name="compare_swap">ఫైళ్ల క్రమాన్ని మార్చండి</string>
 </resources>

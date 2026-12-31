@@ -804,4 +804,18 @@
     <string name="new_clipboard">รวบรวมไฟล์จากหลายโฟลเดอร์ แล้วคัดลอกหรือย้ายทั้งหมดในครั้งเดียว</string>
     <string name="new_gallery">บันทึกค่าที่ตั้งไว้ล่วงหน้าสำหรับรูปภาพและดูตัวอย่างหน้า PDF ขณะเลื่อนดู</string>
     <string name="new_resume">หลังจากรีสตาร์ทเครื่อง ให้เปิด FenoX เพื่อคัดลอกไฟล์ในเครื่องที่หยุดชะงักไปต่อจากเดิม</string>
+    <string name="device_send">คัดลอกไปยังไดรฟ์ USB, การ์ด SD หรือบริการพื้นที่เก็บข้อมูล…</string>
+    <string name="device_import">คัดลอกโฟลเดอร์มาที่นี่</string>
+    <string name="device_export">คัดลอกโฟลเดอร์นี้ไปยัง…</string>
+    <string name="device_retry">ตรวจสอบสิทธิ์เข้าถึงและพื้นที่ว่าง แล้วลองอีกครั้งใน “โฟลเดอร์ที่เชื่อมต่อ”</string>
+    <string name="companions_title">เก็บไฟล์ไว้ด้วยกันไหม</string>
+    <string name="companions_hint">เลือกคำบรรยายหรือเนื้อเพลงที่ต้องการรวมไว้ด้วย ไฟล์ที่ไม่ได้เลือกจะไม่เปลี่ยนแปลง</string>
+    <string name="companions_shared">ตรงกับไฟล์สื่อมากกว่าหนึ่งไฟล์</string>
+    <string name="archive_preview_limit">ไฟล์นี้ใหญ่เกินกว่าจะแสดงตัวอย่างได้ เลือกไฟล์เพื่อแตกไฟล์</string>
+    <string name="compare_text">เปรียบเทียบข้อความ</string>
+    <string name="compare_equal">ข้อความตรงกัน โดยไม่นับความแตกต่างของการเข้ารหัสอักขระและรูปแบบการจบบรรทัด</string>
+    <string name="compare_limit">เปรียบเทียบไฟล์ขนาดไม่เกินไฟล์ละ 1 MiB โดยมีได้ไม่เกิน 5,000 บรรทัดต่อไฟล์ และ 4,096 อักขระต่อบรรทัด</string>
+    <string name="compare_next">การเปลี่ยนแปลงถัดไป</string>
+    <string name="compare_previous">การเปลี่ยนแปลงก่อนหน้า</string>
+    <string name="compare_swap">สลับไฟล์</string>
 </resources>

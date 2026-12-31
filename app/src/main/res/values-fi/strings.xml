@@ -810,4 +810,18 @@
     <string name="new_clipboard">kerää tiedostoja eri kansioista. kopioi tai siirrä ne kerralla.</string>
     <string name="new_gallery">tallenna kuvien esiasetuksia ja katsele PDF-sivujen esikatselukuvia vierittäessäsi.</string>
     <string name="new_resume">avaa FenoX uudelleenkäynnistyksen jälkeen, niin laitteella keskeytynyt tiedostojen kopiointi jatkuu.</string>
+    <string name="device_send">Kopioi USB-asemaan, SD-kortille tai palveluntarjoajalle…</string>
+    <string name="device_import">Kopioi kansio tähän</string>
+    <string name="device_export">Kopioi tämä kansio kohteeseen…</string>
+    <string name="device_retry">Tarkista käyttöoikeudet ja vapaa tila. Yritä sitten uudelleen kohdassa Yhdistetyt kansiot.</string>
+    <string name="companions_title">Pidetäänkö tiedostot yhdessä?</string>
+    <string name="companions_hint">Valitse mukaan otettavat tekstitykset tai sanoitukset. Valitsemattomat tiedostot säilyvät ennallaan.</string>
+    <string name="companions_shared">Sopii useaan mediatiedostoon</string>
+    <string name="archive_preview_limit">Tiedosto on liian suuri esikatseluun. Valitse se, jos haluat purkaa sen.</string>
+    <string name="compare_text">Vertaa tekstiä</string>
+    <string name="compare_equal">Teksti on sama. Erot merkistökoodauksessa ja rivinvaihdoissa jätetään huomiotta.</string>
+    <string name="compare_limit">Vertaa tiedostoja, joiden koko on enintään 1 MiB ja joissa on enintään 5 000 riviä ja 4 096 merkkiä rivillä.</string>
+    <string name="compare_next">Seuraava muutos</string>
+    <string name="compare_previous">Edellinen muutos</string>
+    <string name="compare_swap">Vaihda tiedostojen paikat</string>
 </resources>

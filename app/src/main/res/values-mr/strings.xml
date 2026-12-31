@@ -810,4 +810,18 @@
     <string name="new_clipboard">वेगवेगळ्या फोल्डरमधून फाइली गोळा करा. त्या एकाच वेळी कॉपी करा किंवा हलवा.</string>
     <string name="new_gallery">इमेज प्रीसेट सेव्ह करा आणि स्क्रोल करताना PDF पेजचे पूर्वावलोकन पाहा.</string>
     <string name="new_resume">डिव्हाइस रीस्टार्ट केल्यानंतर थांबलेले स्थानिक कॉपीचे काम पुढे सुरू करण्यासाठी FenoX उघडा.</string>
+    <string name="device_send">USB ड्राइव्ह, SD कार्ड किंवा स्टोरेज प्रदात्याकडे कॉपी करा…</string>
+    <string name="device_import">येथे फोल्डर कॉपी करा</string>
+    <string name="device_export">हे फोल्डर कुठे कॉपी करायचे…</string>
+    <string name="device_retry">प्रवेशाची परवानगी आणि मोकळी जागा तपासा, त्यानंतर “कनेक्ट केलेले फोल्डर” मध्ये पुन्हा प्रयत्न करा.</string>
+    <string name="companions_title">फाइल्स एकत्र ठेवायच्या का?</string>
+    <string name="companions_hint">सोबत समाविष्ट करायची उपशीर्षके किंवा गाण्याचे बोल निवडा. खूण न केलेल्या फाइल्समध्ये कोणताही बदल होणार नाही.</string>
+    <string name="companions_shared">एकापेक्षा जास्त मीडिया फाइल्सशी जुळते</string>
+    <string name="archive_preview_limit">ही फाइल पूर्वावलोकनासाठी खूप मोठी आहे. ती एक्स्ट्रॅक्ट करण्यासाठी निवडा.</string>
+    <string name="compare_text">मजकुराची तुलना करा</string>
+    <string name="compare_equal">मजकूर सारखाच आहे. एन्कोडिंग आणि ओळींच्या शेवटच्या चिन्हांमधील फरक विचारात घेतलेले नाहीत.</string>
+    <string name="compare_limit">तुलना करण्यासाठी प्रत्येक फाइलचा आकार कमाल 1 MiB असावा. प्रत्येक फाइलमध्ये 5,000 ओळी आणि प्रत्येक ओळीत 4,096 वर्ण असू शकतात.</string>
+    <string name="compare_next">पुढील बदल</string>
+    <string name="compare_previous">मागील बदल</string>
+    <string name="compare_swap">फाइल्सची अदलाबदल करा</string>
 </resources>

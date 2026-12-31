@@ -815,4 +815,18 @@
     <string name="new_clipboard">reúne archivos de distintas carpetas. cópialos o muévelos todos a la vez.</string>
     <string name="new_gallery">guarda ajustes preestablecidos para imágenes y previsualiza las páginas de los PDF mientras te desplazas.</string>
     <string name="new_resume">abre FenoX después de reiniciar el dispositivo para reanudar las copias locales interrumpidas.</string>
+    <string name="device_send">Copiar a una unidad USB, tarjeta SD o proveedor…</string>
+    <string name="device_import">Copiar una carpeta aquí</string>
+    <string name="device_export">Copiar esta carpeta en…</string>
+    <string name="device_retry">Comprueba los permisos de acceso y el espacio libre. Vuelve a intentarlo en «Carpetas conectadas».</string>
+    <string name="companions_title">¿Mantener los archivos juntos?</string>
+    <string name="companions_hint">Elige los subtítulos o las letras de canciones que quieras incluir. Los archivos que no marques no se modificarán.</string>
+    <string name="companions_shared">Coincide con varios archivos multimedia</string>
+    <string name="archive_preview_limit">Este archivo es demasiado grande para la vista previa. Selecciónalo para extraerlo.</string>
+    <string name="compare_text">Comparar texto</string>
+    <string name="compare_equal">El texto coincide. Se ignoran las diferencias de codificación y de finales de línea.</string>
+    <string name="compare_limit">Compara archivos de hasta 1 MiB cada uno, con un máximo de 5.000 líneas y 4.096 caracteres por línea.</string>
+    <string name="compare_next">Cambio siguiente</string>
+    <string name="compare_previous">Cambio anterior</string>
+    <string name="compare_swap">Intercambiar archivos</string>
 </resources>

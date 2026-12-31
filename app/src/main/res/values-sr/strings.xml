@@ -815,4 +815,18 @@
     <string name="new_clipboard">сакупите датотеке из различитих фасцикли. копирајте их или преместите све одједном.</string>
     <string name="new_gallery">сачувајте подешавања за слике и прегледајте странице PDF докумената док се померате кроз њих.</string>
     <string name="new_resume">после поновног покретања уређаја отворите FenoX да бисте наставили прекинуто копирање локалних датотека.</string>
+    <string name="device_send">Копирај на USB, SD картицу или у услугу складиштења…</string>
+    <string name="device_import">Копирај фасциклу овде</string>
+    <string name="device_export">Копирај ову фасциклу у…</string>
+    <string name="device_retry">Проверите дозволе за приступ и слободан простор, па покушајте поново у одељку „Повезане фасцикле“.</string>
+    <string name="companions_title">Задржати датотеке заједно?</string>
+    <string name="companions_hint">Изаберите титлове или текстове песама које желите да укључите. Неозначене датотеке остају непромењене.</string>
+    <string name="companions_shared">Одговара већем броју медијских датотека</string>
+    <string name="archive_preview_limit">Датотека је превелика за преглед. Изаберите је да бисте је распаковали.</string>
+    <string name="compare_text">Упореди текст</string>
+    <string name="compare_equal">Текст се подудара. Разлике у кодирању и завршецима редова се занемарују.</string>
+    <string name="compare_limit">Можете да упоредите датотеке величине до 1 MiB по датотеци, са највише 5.000 редова и 4.096 знакова по реду.</string>
+    <string name="compare_next">Следећа измена</string>
+    <string name="compare_previous">Претходна измена</string>
+    <string name="compare_swap">Замени места датотекама</string>
 </resources>

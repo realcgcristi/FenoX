@@ -804,4 +804,18 @@
     <string name="new_clipboard">ប្រមូលឯកសារពីថតផ្សេងៗ។ ចម្លង ឬផ្លាស់ទីឯកសារទាំងនោះក្នុងពេលតែមួយ។</string>
     <string name="new_gallery">រក្សាទុកការកំណត់រូបភាពជាមុន និងមើលទំព័រ PDF ជាមុនពេលអ្នករមូរ។</string>
     <string name="new_resume">បើក FenoX បន្ទាប់ពីចាប់ផ្ដើមឧបករណ៍ឡើងវិញ ដើម្បីបន្តការចម្លងក្នុងឧបករណ៍ដែលបានផ្អាក។</string>
+    <string name="device_send">ចម្លងទៅឧបករណ៍ USB កាត SD ឬអ្នកផ្តល់សេវាផ្ទុកទិន្នន័យ…</string>
+    <string name="device_import">ចម្លងថតឯកសារមកទីនេះ</string>
+    <string name="device_export">ចម្លងថតឯកសារនេះទៅ…</string>
+    <string name="device_retry">ពិនិត្យសិទ្ធិចូលប្រើ និងកន្លែងទំនេរ រួចព្យាយាមម្តងទៀតក្នុង «ថតឯកសារដែលបានភ្ជាប់»។</string>
+    <string name="companions_title">រក្សាឯកសារជាមួយគ្នាឬ?</string>
+    <string name="companions_hint">ជ្រើសរើសចំណងជើងរង ឬអត្ថបទចម្រៀងដែលចង់ដាក់បញ្ចូល។ ឯកសារដែលមិនបានគូសធីកនឹងនៅដដែល។</string>
+    <string name="companions_shared">ត្រូវគ្នានឹងឯកសារមេឌៀច្រើនជាងមួយ</string>
+    <string name="archive_preview_limit">ឯកសារនេះធំពេកសម្រាប់មើលជាមុន។ ជ្រើសរើសឯកសារនេះដើម្បីពន្លាវា។</string>
+    <string name="compare_text">ប្រៀបធៀបអត្ថបទ</string>
+    <string name="compare_equal">អត្ថបទដូចគ្នា។ ភាពខុសគ្នានៃការអ៊ិនកូដ និងទម្រង់បញ្ចប់បន្ទាត់មិនត្រូវបានគិតបញ្ចូលទេ។</string>
+    <string name="compare_limit">អាចប្រៀបធៀបឯកសារដែលមានទំហំរហូតដល់ 1 MiB ក្នុងមួយឯកសារ មានរហូតដល់ 5,000 បន្ទាត់ និង 4,096 តួអក្សរក្នុងមួយបន្ទាត់។</string>
+    <string name="compare_next">ការផ្លាស់ប្តូរបន្ទាប់</string>
+    <string name="compare_previous">ការផ្លាស់ប្តូរមុន</string>
+    <string name="compare_swap">ប្តូរទីតាំងឯកសារ</string>
 </resources>

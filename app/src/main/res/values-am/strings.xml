@@ -810,4 +810,18 @@
     <string name="new_clipboard">ከተለያዩ አቃፊዎች ፋይሎችን ይሰብስቡ። በአንድ ጊዜ ይቅዱ ወይም ያዛውሩ።</string>
     <string name="new_gallery">የምስል ቅድመ ቅንብሮችን ያስቀምጡ። ሲያሸብልሉ የPDF ገጾችን ቅድመ ዕይታ ይመልከቱ።</string>
     <string name="new_resume">በስልኩ ላይ ተቋርጦ የነበረውን የፋይል ቅጂ ሂደት ለመቀጠል ስልኩ እንደገና ከተነሳ በኋላ FenoXን ይክፈቱ።</string>
+    <string name="device_send">ወደ USB ድራይቭ፣ SD ካርድ ወይም የማከማቻ አቅራቢ ቅዳ…</string>
+    <string name="device_import">አቃፊ እዚህ ቅዳ</string>
+    <string name="device_export">ይህን አቃፊ ወደ ሌላ ቦታ ቅዳ…</string>
+    <string name="device_retry">የመዳረሻ ፈቃዱንና ነፃ ቦታውን ያረጋግጡ። ከዚያ «የተገናኙ አቃፊዎች» ውስጥ እንደገና ይሞክሩ።</string>
+    <string name="companions_title">ፋይሎቹ አብረው ይቀመጡ?</string>
+    <string name="companions_hint">ማካተት የሚፈልጓቸውን የትርጉም ጽሑፎች ወይም የዘፈን ግጥሞች ይምረጡ። ያልተመረጡ ፋይሎች አይቀየሩም።</string>
+    <string name="companions_shared">ከአንድ በላይ የሚዲያ ፋይሎች ጋር ይዛመዳል</string>
+    <string name="archive_preview_limit">ይህ ፋይል በጣም ትልቅ ስለሆነ ቅድመ ዕይታ አይገኝም። ለማውጣት ይምረጡት።</string>
+    <string name="compare_text">ጽሑፍ አወዳድር</string>
+    <string name="compare_equal">ጽሑፉ ተመሳሳይ ነው። የቁምፊ ኢንኮዲንግ እና የመስመር መጨረሻ ልዩነቶች ግምት ውስጥ አይገቡም።</string>
+    <string name="compare_limit">እያንዳንዳቸው እስከ 1 MiB፣ እስከ 5,000 መስመሮች እና በየመስመሩ እስከ 4,096 ቁምፊዎች ያሏቸውን ፋይሎች ያወዳድሩ።</string>
+    <string name="compare_next">ቀጣይ ለውጥ</string>
+    <string name="compare_previous">ቀዳሚ ለውጥ</string>
+    <string name="compare_swap">የፋይሎቹን ቦታ ቀይር</string>
 </resources>

@@ -810,4 +810,18 @@
     <string name="new_clipboard">විවිධ ෆෝල්ඩරවලින් ගොනු එකතු කරන්න. ඒවා එකවර පිටපත් කරන්න හෝ ගෙන යන්න.</string>
     <string name="new_gallery">පින්තූර සඳහා පෙර සැකසුම් සුරකින්න. අනුචලනය කරන විට PDF පිටු පෙරදසුන් බලන්න.</string>
     <string name="new_resume">උපාංගය නැවත ආරම්භ කළ පසු, අතරමඟ නතර වූ දේශීය ගොනු පිටපත් කිරීම දිගටම කරගෙන යාමට FenoX විවෘත කරන්න.</string>
+    <string name="device_send">USB ධාවකයකට, SD කාඩ්පතකට හෝ ගබඩා සේවාවකට පිටපත් කරන්න…</string>
+    <string name="device_import">ෆෝල්ඩරයක් මෙතැනට පිටපත් කරන්න</string>
+    <string name="device_export">මෙම ෆෝල්ඩරය පිටපත් කරන තැන තෝරන්න…</string>
+    <string name="device_retry">ප්‍රවේශ අවසර සහ හිස් ඉඩ පරීක්ෂා කර “සම්බන්ධිත ෆෝල්ඩර” තුළින් නැවත උත්සාහ කරන්න.</string>
+    <string name="companions_title">ගොනු එකට තබන්නද?</string>
+    <string name="companions_hint">ඇතුළත් කිරීමට අවශ්‍ය උපසිරැසි හෝ ගීත පද තෝරන්න. තෝරා නොගත් ගොනු වෙනස් නොවේ.</string>
+    <string name="companions_shared">මාධ්‍ය ගොනු කිහිපයකට ගැළපේ</string>
+    <string name="archive_preview_limit">මෙම ගොනුව පෙරදසුනක් පෙන්වීමට විශාල වැඩියි. එය උපුටා ගැනීමට තෝරන්න.</string>
+    <string name="compare_text">පෙළ සසඳන්න</string>
+    <string name="compare_equal">පෙළ සමානයි. කේතනයේ සහ පේළි අවසානයේ වෙනස්කම් නොසලකා හැරේ.</string>
+    <string name="compare_limit">එක් ගොනුවක ප්‍රමාණය 1 MiB දක්වාත් පේළි ගණන 5,000 දක්වාත් එක් පේළියක අක්ෂර ගණන 4,096 දක්වාත් ඇති ගොනු සැසඳිය හැකිය.</string>
+    <string name="compare_next">ඊළඟ වෙනස</string>
+    <string name="compare_previous">පෙර වෙනස</string>
+    <string name="compare_swap">ගොනු දෙකේ අනුපිළිවෙළ මාරු කරන්න</string>
 </resources>

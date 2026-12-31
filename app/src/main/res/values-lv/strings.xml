@@ -816,4 +816,18 @@
     <string name="new_clipboard">Apkopojiet failus no dažādām mapēm. Kopējiet vai pārvietojiet tos visus reizē.</string>
     <string name="new_gallery">Saglabājiet attēlu priekšiestatījumus un ritināšanas laikā priekšskatiet PDF lapas.</string>
     <string name="new_resume">Pēc ierīces restartēšanas atveriet FenoX, lai turpinātu pārtraukto vietējo kopēšanu.</string>
+    <string name="device_send">Kopēt uz USB disku, SD karti vai pakalpojuma sniedzēja krātuvi…</string>
+    <string name="device_import">Kopēt mapi šeit</string>
+    <string name="device_export">Kopēt šo mapi uz…</string>
+    <string name="device_retry">Pārbaudiet piekļuves tiesības un brīvo vietu, pēc tam mēģiniet vēlreiz sadaļā “Pievienotās mapes”.</string>
+    <string name="companions_title">Vai saglabāt failus kopā?</string>
+    <string name="companions_hint">Izvēlieties subtitrus vai dziesmu vārdus, ko iekļaut. Neatzīmētie faili netiks mainīti.</string>
+    <string name="companions_shared">Atbilst vairākiem multivides failiem</string>
+    <string name="archive_preview_limit">Fails ir pārāk liels priekšskatījumam. Lai to atspiestu, atlasiet to.</string>
+    <string name="compare_text">Salīdzināt tekstus</string>
+    <string name="compare_equal">Teksti sakrīt. Kodējuma un rindu beigu formāta atšķirības netiek ņemtas vērā.</string>
+    <string name="compare_limit">Var salīdzināt līdz 1 MiB lielus failus. Katrā failā var būt līdz 5000 rindu un katrā rindā līdz 4096 rakstzīmēm.</string>
+    <string name="compare_next">Nākamā izmaiņa</string>
+    <string name="compare_previous">Iepriekšējā izmaiņa</string>
+    <string name="compare_swap">Samainīt failus vietām</string>
 </resources>

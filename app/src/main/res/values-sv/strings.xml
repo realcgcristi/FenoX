@@ -810,4 +810,18 @@
     <string name="new_clipboard">samla filer från olika mappar. kopiera eller flytta alla på en gång.</string>
     <string name="new_gallery">spara förinställningar för bilder och förhandsgranska PDF-sidor medan du rullar.</string>
     <string name="new_resume">öppna FenoX efter en omstart för att återuppta avbruten kopiering av lokala filer.</string>
+    <string name="device_send">Kopiera till USB-minne, SD-kort eller lagringstjänst…</string>
+    <string name="device_import">Kopiera en mapp hit</string>
+    <string name="device_export">Kopiera den här mappen till…</string>
+    <string name="device_retry">Kontrollera behörigheter och ledigt utrymme och försök sedan igen under Anslutna mappar.</string>
+    <string name="companions_title">Vill du hålla ihop filerna?</string>
+    <string name="companions_hint">Välj vilka undertexter eller låttexter som ska följa med. Filer som inte är markerade ändras inte.</string>
+    <string name="companions_shared">Matchar flera mediefiler</string>
+    <string name="archive_preview_limit">Filen är för stor för att förhandsvisas. Markera den för att packa upp den.</string>
+    <string name="compare_text">Jämför text</string>
+    <string name="compare_equal">Texten är likadan. Skillnader i teckenkodning och radslut ignoreras.</string>
+    <string name="compare_limit">Jämför filer på högst 1 MiB vardera, med upp till 5 000 rader och 4 096 tecken per rad.</string>
+    <string name="compare_next">Nästa ändring</string>
+    <string name="compare_previous">Föregående ändring</string>
+    <string name="compare_swap">Byt plats på filerna</string>
 </resources>

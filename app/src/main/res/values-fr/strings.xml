@@ -815,4 +815,18 @@
     <string name="new_clipboard">rassemblez des fichiers de différents dossiers. copiez-les ou déplacez-les en une seule fois.</string>
     <string name="new_gallery">enregistrez des préréglages d’image et prévisualisez les pages PDF en faisant défiler le document.</string>
     <string name="new_resume">après un redémarrage, ouvrez FenoX pour reprendre les copies locales interrompues.</string>
+    <string name="device_send">Copier vers un lecteur USB, une carte SD ou un fournisseur…</string>
+    <string name="device_import">Copier un dossier ici</string>
+    <string name="device_export">Copier ce dossier vers…</string>
+    <string name="device_retry">Vérifiez les droits d’accès et l’espace libre, puis réessayez dans « Dossiers connectés ».</string>
+    <string name="companions_title">Garder les fichiers ensemble ?</string>
+    <string name="companions_hint">Choisissez les sous-titres ou les paroles à inclure. Les fichiers non cochés resteront inchangés.</string>
+    <string name="companions_shared">Correspond à plusieurs fichiers multimédias</string>
+    <string name="archive_preview_limit">Ce fichier est trop volumineux pour afficher un aperçu. Sélectionnez-le pour l’extraire.</string>
+    <string name="compare_text">Comparer le texte</string>
+    <string name="compare_equal">Le texte est identique. Les différences d’encodage et de fin de ligne sont ignorées.</string>
+    <string name="compare_limit">Comparez des fichiers de 1 MiB maximum chacun, avec au plus 5 000 lignes et 4 096 caractères par ligne.</string>
+    <string name="compare_next">Modification suivante</string>
+    <string name="compare_previous">Modification précédente</string>
+    <string name="compare_swap">Permuter les fichiers</string>
 </resources>

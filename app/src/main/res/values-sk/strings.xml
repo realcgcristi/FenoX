@@ -822,4 +822,18 @@
     <string name="new_clipboard">zhromaždite súbory z rôznych priečinkov. skopírujte alebo presuňte ich všetky naraz.</string>
     <string name="new_gallery">ukladajte predvoľby pre obrázky a pri posúvaní zobrazujte náhľady strán PDF.</string>
     <string name="new_resume">po reštarte zariadenia otvorte FenoX a pokračujte v prerušenom kopírovaní miestnych súborov.</string>
+    <string name="device_send">Kopírovať na USB, kartu SD alebo do úložiska…</string>
+    <string name="device_import">Skopírovať priečinok sem</string>
+    <string name="device_export">Skopírovať tento priečinok do…</string>
+    <string name="device_retry">Skontrolujte prístupové práva a voľné miesto a skúste to znova v časti „Pripojené priečinky“.</string>
+    <string name="companions_title">Ponechať súbory spolu?</string>
+    <string name="companions_hint">Vyberte titulky alebo texty skladieb, ktoré chcete zahrnúť. Neoznačené súbory zostanú nezmenené.</string>
+    <string name="companions_shared">Zodpovedá viacerým mediálnym súborom</string>
+    <string name="archive_preview_limit">Súbor je príliš veľký na zobrazenie ukážky. Ak ho chcete rozbaliť, vyberte ho.</string>
+    <string name="compare_text">Porovnať text</string>
+    <string name="compare_equal">Text sa zhoduje. Rozdiely v kódovaní a ukončení riadkov sa ignorujú.</string>
+    <string name="compare_limit">Každý porovnávaný súbor môže mať najviac 1 MiB a 5 000 riadkov, každý riadok najviac 4 096 znakov.</string>
+    <string name="compare_next">Ďalšia zmena</string>
+    <string name="compare_previous">Predchádzajúca zmena</string>
+    <string name="compare_swap">Vymeniť poradie súborov</string>
 </resources>
