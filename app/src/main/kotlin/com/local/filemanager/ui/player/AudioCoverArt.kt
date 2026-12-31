@@ -93,6 +93,10 @@ fun AudioCoverArt(
 
   val glass = LocalGlass.current
   val style = playerStyle()
+  if (style?.classic == true && bitmap == null) {
+    BlankAlbum(style, modifier)
+    return
+  }
   if (style.deck && bitmap == null) {
     val pre = style == Style.Palm
     val sleeve = remember(pre) {
@@ -187,7 +191,7 @@ internal fun Sleeve(
     return
   }
   val motion = LocalMotion.current
-  val pre = style == Style.Palm
+  val pre = style == Style.Palm || style?.classic == true
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
   val flick = when {
     !pre || previous == null && next == null -> Modifier
@@ -210,6 +214,7 @@ internal fun Sleeve(
 @Composable
 internal fun Album(uri: String?, side: Dp, radius: Dp) {
   when (val style = playerStyle()) {
+    Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense -> ClassicAlbum(style, uri, side)
     Style.Palm, Style.Blades -> {
       val pre = style == Style.Palm
       val small = side <= 60.dp

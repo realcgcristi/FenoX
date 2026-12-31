@@ -65,7 +65,8 @@ internal fun Queue(state: AudioPlaybackState, modifier: Modifier = Modifier) {
   val deck = playerStyle()?.takeIf { it.deck }
   if (deck != null) Transport(deck, R.string.queue_title, { open = true }, enabled = tracks.isNotEmpty(),
     compact = true, embedded = true, modifier = modifier) { ink ->
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+    if (deck.classic) ClassicHeading(deck, state)
+    else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
       Icon(Icons.AutoMirrored.Rounded.QueueMusic, null, Modifier.size(22.dp), ink)
       Text(stringResource(R.string.player_now_playing), Modifier.weight(1f, fill = false), color = ink,
         style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -121,17 +122,23 @@ internal fun Queue(state: AudioPlaybackState, modifier: Modifier = Modifier) {
         val current = index == state.currentIndex
         val title = track.mediaMetadata.title?.toString() ?: stringResource(R.string.player_unknown_title)
         val colors = MaterialTheme.colorScheme
-        val shape = RoundedCornerShape(if (aqua) 2.dp else 18.dp)
+        val shape = RoundedCornerShape(if (deck?.classic == true) 0.dp else if (aqua) 2.dp else 18.dp)
         Surface(
           modifier = (if (LocalMotion.current) Modifier.animateItem() else Modifier).crystal(shape, selected = current),
           shape = shape,
-          color = if (glass) Color.Transparent else if (current) colors.primaryContainer
+          color = if (glass || deck?.classic == true && current) Color.Transparent else if (current) colors.primaryContainer
             else if (aqua && index % 2 == 1) colors.surfaceContainerLow else colors.surface,
-          contentColor = if (glass && current) colors.onPrimary else colors.onSurface,
+          contentColor = when {
+            current && deck == Style.Walkman -> walkInk
+            current && deck?.classic == true -> Color.White
+            glass && current -> colors.onPrimary
+            else -> colors.onSurface
+          },
         ) {
           Row(
             Modifier
               .fillMaxWidth()
+              .then(if (current && deck?.classic == true) Modifier.songSelection(deck) else Modifier)
               .selectable(selected = current) { AudioPlayback.play(index) }
               .heightIn(min = 60.dp)
               .padding(horizontal = 8.dp),

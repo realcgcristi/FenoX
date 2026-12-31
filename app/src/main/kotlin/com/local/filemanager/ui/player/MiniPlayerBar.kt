@@ -92,12 +92,13 @@ fun MiniPlayerBar(
   val glass = LocalGlass.current
   val material = style == null && !glass
   val metro = style == Style.Metro
+  val edge = metro || style?.classic == true
   val aqua = style == Style.Aqua
   val colors = MaterialTheme.colorScheme
   val shape = RoundedCornerShape(when (style) {
     Style.Palm -> 24.dp
     Style.Blades -> 7.dp
-    Style.Vita, Style.ThreeDS, Style.Wii -> style.radius()
+    Style.Vita, Style.ThreeDS, Style.Wii, Style.Luna, Style.Ios6, Style.Walkman, Style.Sense, Style.Ps2 -> style.radius()
     Style.Aero -> 8.dp
     Style.Aqua -> 7.dp
     Style.Xmb -> 2.dp
@@ -107,11 +108,11 @@ fun MiniPlayerBar(
   })
   val progress = if (state.durationMs > 0) (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else null
   val chrome = style == Style.Aero || style == Style.Xmb
-  val pre = style == Style.Palm
+  val pre = style == Style.Palm || style == Style.Walkman
   val ink = if (chrome || style.deck) Color.White else colors.onSurface
   BoxWithConstraints(
     modifier.fillMaxWidth().ground().navigationBarsPadding()
-      .padding(horizontal = if (metro) 0.dp else if (style.deck) 6.dp else 12.dp, vertical = if (metro) 0.dp else 6.dp),
+      .padding(horizontal = if (edge) 0.dp else if (style.deck) 6.dp else 12.dp, vertical = if (edge) 0.dp else 6.dp),
     contentAlignment = Alignment.Center,
   ) {
     val previous = style.deck && maxWidth >= 336.dp

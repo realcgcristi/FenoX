@@ -503,7 +503,8 @@ fun VideoPlayerScreen(
             .fillMaxWidth()
             .displayCutoutPadding()
             .padding(horizontal = if (glass) 12.dp else 6.dp, vertical = if (glass) 10.dp else 4.dp)
-            .controls(style.takeIf { it == Style.Aero || aqua || it?.console == true }, video = true).crystal(dark = true),
+            .then(if (deck?.classic == true) Modifier.classicDeck(deck, title = true)
+              else Modifier.controls(style.takeIf { it == Style.Aero || aqua || it?.console == true }, video = true)).crystal(dark = true),
           verticalAlignment = Alignment.CenterVertically,
         ) {
           if (style == Style.Aero) AeroOrb(true, R.string.player_back, onBack)
@@ -519,6 +520,9 @@ fun VideoPlayerScreen(
             text = viewModel.title ?: stringResource(R.string.player_video_title),
             color = Color.White,
             style = when (style) {
+              Style.Sense -> com.local.filemanager.ui.home.senseBody
+              Style.Ios6 -> MaterialTheme.typography.titleSmall
+              Style.Walkman -> MaterialTheme.typography.titleLarge.copy(shadow = com.local.filemanager.ui.home.walkShadow)
               Style.Dots -> MaterialTheme.typography.titleLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif)
               Style.Metro -> MaterialTheme.typography.headlineSmall
               Style.Xmb -> MaterialTheme.typography.titleLarge
@@ -592,12 +596,13 @@ fun VideoPlayerScreen(
           }
           val transport: @Composable (Style) -> Unit = { skin ->
             val pre = skin == Style.Palm
+            val split = pre || skin == Style.Ios6
             Transport(skin, R.string.video_back, { jump(false) }, enabled = state.seekable, video = true, compact = skin.deck, embedded = pre) {
               Icon(Icons.Rounded.Replay10, null, Modifier.size(26.dp), it)
             }
-            if (pre) Seam()
+            if (split) Seam()
             Transport(skin, action, play, main = true, video = true, embedded = pre) { glyph() }
-            if (pre) Seam()
+            if (split) Seam()
             Transport(skin, R.string.video_forward, { jump(true) }, enabled = state.seekable, video = true, compact = skin.deck, embedded = pre) {
               Icon(Icons.Rounded.Forward10, null, Modifier.size(26.dp), it)
             }

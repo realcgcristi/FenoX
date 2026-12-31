@@ -1,0 +1,168 @@
+package com.local.filemanager.ui.player
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.data.Style
+import com.local.filemanager.ui.home.WalkmanBackdrop
+import com.local.filemanager.ui.home.senseFloor
+import com.local.filemanager.ui.home.senseGlass
+import com.local.filemanager.ui.home.senseGreen
+import com.local.filemanager.ui.home.senseShade
+import com.local.filemanager.ui.theme.*
+
+private val ipod = Brush.verticalGradient(0f to Color(0xff333333), .09f to Color(0xff1a1a1a),
+  .47f to Color(0xff0f0f0f), 1f to Color(0xff030303))
+internal val ipodKeys = Brush.verticalGradient(0f to Color(0xff666666), .04f to Color(0xff292929),
+  .56f to Color(0xff1f1f1f), 1f to Color(0xff121212))
+private val citrus = Brush.verticalGradient(0f to Color(0xfffed4a6), .06f to Color(0xffe9691d),
+  .48f to Color(0xffc4480e), 1f to Color(0xff942908))
+private val carmine = Brush.verticalGradient(0f to Color(0xffc7400b), .33f to Color(0xff9d2600), 1f to Color(0xff631300))
+private val space = Brush.horizontalGradient(listOf(Color(0xf701061c), Color(0xef172e70), Color(0xf701061c)))
+private val playerBlue = Brush.verticalGradient(0f to Color(0xffacdaff), .06f to Color(0xff4180d6),
+  .38f to Color(0xff1f469d), .75f to Color(0xff0c2678), 1f to Color(0xff336bc8))
+private val steelRing = Brush.sweepGradient(listOf(Color(0xffd0d2d7), Color.White, Color(0xffa4a4a2),
+  Color.White, Color(0xffa8a9a9), Color.White, Color(0xffb1b2b5), Color.White, Color(0xffd0d2d7)))
+internal val walkFocus = Brush.horizontalGradient(0f to Color.White, .68f to Color(0xffffebd4), 1f to Color(0xfff79b57))
+internal val walkInk = Color(0xff29162e)
+
+internal fun Style.light() = when (this) {
+  Style.Luna -> Color(0xffb1ef57)
+  Style.Ios6 -> Color(0xffff912c)
+  Style.Walkman -> Color(0xffffe873)
+  Style.Sense -> senseGreen
+  else -> trim()
+}
+
+@Composable
+internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
+  val black = MaterialTheme.colorScheme.background == Color.Black
+  when {
+    style == Style.Walkman -> WalkmanBackdrop(modifier)
+    style == Style.Sense -> Box(modifier.senseFloor())
+    black || style == Style.Ios6 -> Box(modifier.background(Color.Black))
+    style == Style.Luna -> Box(modifier.background(Brush.verticalGradient(listOf(Color(0xff1b3877),
+      Color(0xff07183e), Color(0xff07132e)))))
+    else -> Box(modifier.background(Brush.radialGradient(0f to Color(0xff123779),
+      .68f to Color(0xff070e3d), 1f to Color(0xff010415))))
+  }
+}
+
+internal fun Modifier.classicDeck(style: Style, title: Boolean = false): Modifier {
+  val panel = when (style) {
+    Style.Luna -> background(if (title) lunaBlue else playerBlue)
+    Style.Ios6 -> background(ipod)
+    Style.Walkman -> background(if (title) citrus else carmine)
+    Style.Ps2 -> background(space)
+    else -> senseShade()
+  }
+  return panel.drawWithCache {
+    val px = 1.dp.toPx()
+    onDrawBehind {
+      drawLine(Color.White.copy(.24f), Offset.Zero, Offset(size.width, 0f), px)
+      drawLine(Color.Black.copy(.7f), Offset(0f, size.height), Offset(size.width, size.height), px * 2f)
+    }
+  }
+}
+
+internal fun Modifier.ipodBack(lit: Boolean): Modifier = padding(horizontal = 3.dp, vertical = 7.dp).drawWithCache {
+  val width = size.width
+  val height = size.height
+  val rtl = layoutDirection == LayoutDirection.Rtl
+  fun dx(x: Float) = if (rtl) width - x else x
+  val inset = width * .31f
+  val radius = 4.dp.toPx()
+  val tab = Path().apply {
+    moveTo(dx(0f), height * .5f)
+    lineTo(dx(inset), 0f)
+    lineTo(dx(width - radius), 0f)
+    quadraticTo(dx(width), 0f, dx(width), radius)
+    lineTo(dx(width), height - radius)
+    quadraticTo(dx(width), height, dx(width - radius), height)
+    lineTo(dx(inset), height)
+    close()
+  }
+  onDrawBehind {
+    drawPath(tab, if (lit) ipod else ipodKeys)
+    drawPath(tab, Color.Black, style = Stroke(.8.dp.toPx()))
+  }
+}
+
+internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean, lit: Boolean): Modifier {
+  if (embedded && !lit) return this
+  val shape = RoundedCornerShape(style.radius())
+  return when (style) {
+    Style.Luna -> {
+      val lens = Brush.verticalGradient(0f to Color.White, .2f to Color(0xff9dc6ff),
+        .49f to Color(0xff1751c3), .71f to Color(0xff0b3094), 1f to Color(0xff529bfa))
+      padding(if (main) 3.dp else 5.dp).shadow(3.dp, CircleShape)
+        .background(steelRing).padding(if (main) 3.dp else 1.dp)
+        .background(if (lit) playerBlue else lens, CircleShape).border(1.dp, Color(0xff192f75), CircleShape)
+    }
+    Style.Ios6 -> if (!lit) this else background(Color.Black.copy(.65f)).border(.7.dp, Color.Black)
+    Style.Walkman -> if (lit) padding(2.dp).background(walkFocus, shape)
+      else if (main) padding(4.dp).shadow(2.dp, CircleShape).background(citrus)
+        .border(1.dp, Color.White.copy(.7f), CircleShape) else this
+    Style.Ps2 -> {
+      val glow = if (lit) Color(0xff00cfff) else if (main) Color(0xff196de0) else Color(0xff183c7a)
+      padding(2.dp).background(Brush.radialGradient(listOf(glow, glow.copy(.55f), glow.copy(0f))))
+    }
+    else -> padding(horizontal = 3.dp, vertical = 4.dp).clip(shape).senseGlass()
+      .then(if (lit) Modifier.border(1.dp, senseGreen, shape) else Modifier)
+  }
+}
+
+internal fun Style.knob(): Modifier = when (this) {
+  Style.Ios6 -> Modifier.size(21.dp).shadow(3.dp, CircleShape).background(steelRing)
+    .border(.75.dp, Color.White.copy(.56f), CircleShape)
+  Style.Luna -> Modifier.size(11.dp, 21.dp).shadow(2.dp, RoundedCornerShape(2.dp))
+    .background(steelRing).border(1.dp, Color(0xff1a427e), RoundedCornerShape(2.dp))
+  Style.Walkman -> Modifier.size(12.dp, 20.dp).shadow(2.dp, RoundedCornerShape(2.dp))
+    .background(citrus).border(1.dp, Color.White, RoundedCornerShape(2.dp))
+  Style.Ps2 -> Modifier.size(22.dp).background(Brush.radialGradient(0f to Color.White, .3f to light(),
+    1f to light().copy(0f)))
+  else -> Modifier.size(13.dp).shadow(1.dp, CircleShape).background(senseGreen).padding(3.dp)
+    .background(Color.White, CircleShape)
+}
+
+@Composable
+internal fun ClassicRail(style: Style, fraction: Float, compact: Boolean) {
+  val height = when (style) {
+    Style.Sense -> 2.dp
+    Style.Ps2 -> 3.dp
+    else -> if (compact) 5.dp else 9.dp
+  }
+  val track = when (style) {
+    Style.Walkman -> SolidColor(Color(0xfff2d9c9))
+    Style.Sense, Style.Ps2 -> SolidColor(Color.White.copy(.44f))
+    else -> Brush.verticalGradient(listOf(Color.Black, Color(0xff35353a)))
+  }
+  val fill = when (style) {
+    Style.Ios6 -> Brush.verticalGradient(listOf(Color(0xff89898c), Color(0xffeeeeee)))
+    Style.Walkman -> citrus
+    Style.Luna -> Brush.verticalGradient(listOf(Color(0xffceff77), Color(0xff5fb406)))
+    else -> SolidColor(style.light())
+  }
+  Box(Modifier.fillMaxWidth().height(height).clip(CircleShape).background(track)) {
+    Spacer(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).background(fill))
+  }
+}
+
+internal fun Modifier.songSelection(style: Style): Modifier = when (style) {
+  Style.Walkman -> background(walkFocus)
+  Style.Ios6 -> background(ipodKeys)
+  else -> background(classicSelection(style))
+}

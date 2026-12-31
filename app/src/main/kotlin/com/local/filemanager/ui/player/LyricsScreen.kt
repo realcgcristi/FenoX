@@ -191,7 +191,7 @@ internal fun LyricsScreen(
             Text(
               stringResource(lyrics.source) + " · " + stringResource(sync),
               style = MaterialTheme.typography.labelMedium,
-              color = if (deck != null) Color(0xFFDEEBFF) else MaterialTheme.colorScheme.onSurfaceVariant,
+              color = if (deck?.classic == true) Color.White.copy(.84f) else if (deck != null) Color(0xFFDEEBFF) else MaterialTheme.colorScheme.onSurfaceVariant,
               maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
           }
@@ -222,6 +222,7 @@ internal fun LyricsScreen(
       )
     },
   ) { padding ->
+    if (deck?.classic == true) ClassicBackdrop(deck, Modifier.fillMaxSize().padding(padding))
     Column(
       Modifier.fillMaxSize().ground().padding(padding).padding(horizontal = if (deck == Style.Blades) 20.dp else 16.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
@@ -335,12 +336,13 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
         val current = index == active || line.time != null && line.time == lines.getOrNull(active)?.time
         val colors = MaterialTheme.colorScheme
         val shape = RoundedCornerShape(when (style) {
+          Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense -> 0.dp
           Style.Palm -> 10.dp
           Style.Blades -> 3.dp
           else -> 20.dp
         })
         val fill by animateColorAsState(when {
-          !current || LocalGlass.current -> Color.Transparent
+          !current || LocalGlass.current || style?.classic == true -> Color.Transparent
           style == Style.Palm -> Color.Black.copy(.52f)
           style == Style.Blades -> Color(0xFFE0F1FF)
           else -> colors.primary.copy(.13f)
@@ -353,6 +355,7 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
         } else Modifier
         Column(
           modifier = Modifier.fillMaxWidth().clip(shape).background(fill)
+            .then(if (current && style?.classic == true) Modifier.songSelection(style) else Modifier)
             .then(if (current) Modifier.crystal(shape) else Modifier)
             .then(action).semantics { selected = current }.padding(horizontal = 16.dp, vertical = 11.dp),
           verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -389,10 +392,16 @@ private fun Lyric(
   }
   val style = playerStyle()
   val blade = style == Style.Blades && current
-  val focus = if (blade) bladeInk else lyricsInk(style)
-  val muted = if (style.deck) focus.copy(.85f) else colors.onSurfaceVariant
+  val focus = when {
+    blade -> bladeInk
+    current && style == Style.Walkman -> walkInk
+    else -> lyricsInk(style)
+  }
+  val muted = if (style.deck) focus.copy(if (style?.classic == true && !current) .71f else .85f) else colors.onSurfaceVariant
   val accent = when {
     blade -> Color(0xFF154B18)
+    style == Style.Walkman && current -> Color(0xff9f2400)
+    style?.classic == true -> style.light()
     style == Style.Palm -> Color(0xFF87D8FF)
     else -> colors.primary
   }
@@ -420,6 +429,7 @@ private fun Lyric(
   Text(text, Modifier.fillMaxWidth(), color = ink,
     style = when {
       backing -> MaterialTheme.typography.bodyLarge
+      style == Style.Sense -> com.local.filemanager.ui.home.senseBody
       timed -> MaterialTheme.typography.headlineSmall
       else -> MaterialTheme.typography.titleLarge
     },

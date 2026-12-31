@@ -31,7 +31,7 @@ import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.*
 
-internal val Style?.deck get() = this == Style.Palm || this == Style.Blades
+internal val Style?.deck get() = this == Style.Palm || this == Style.Blades || this?.classic == true
 
 @Composable
 internal fun playerStyle(): Style? = when {
@@ -72,6 +72,7 @@ internal val bladeInk = Color(0xFF061C35)
 @Composable
 internal fun Modifier.stage(style: Style?): Modifier {
   if (!style.deck) return this
+  if (style?.classic == true) return background(Color.Black).safeDrawingPadding()
   val surface = MaterialTheme.colorScheme.background
   val black = surface == Color.Black
   val dark = AquaNight
@@ -108,9 +109,9 @@ internal fun Modifier.stage(style: Style?): Modifier {
 
 @Composable
 internal fun DeckTitle(style: Style, back: () -> Unit, content: @Composable RowScope.() -> Unit) {
-  Row(Modifier.fillMaxWidth()
-    .padding(horizontal = if (style == Style.Palm) 5.dp else 18.dp, vertical = 6.dp)
-    .controls(style), verticalAlignment = Alignment.CenterVertically) {
+  val frame = if (style.classic) Modifier.classicDeck(style, title = true)
+    else Modifier.padding(horizontal = if (style == Style.Palm) 5.dp else 18.dp, vertical = 6.dp).controls(style)
+  Row(Modifier.fillMaxWidth().then(frame), verticalAlignment = Alignment.CenterVertically) {
     Transport(style, R.string.player_back, back, compact = true, embedded = true) { BackArrowGlyph(tint = it) }
     CompositionLocalProvider(LocalContentColor provides Color.White) { content() }
   }
@@ -131,6 +132,7 @@ internal fun Modifier.lcd(): Modifier {
 
 @Composable
 internal fun Modifier.controls(style: Style?, video: Boolean = false): Modifier {
+  if (style?.classic == true) return classicDeck(style)
   if (style.deck) {
     val pre = style == Style.Palm
     val shape = RoundedCornerShape(if (pre) 24.dp else 7.dp)
@@ -183,6 +185,9 @@ internal fun Transport(
   val motion = LocalMotion.current
   val dark = AquaNight
   val ink = when {
+    style == Style.Walkman && lit -> walkInk
+    style.classic && lit -> style.light()
+    style == Style.Ios6 -> Color(0xffdedede)
     style == Style.Blades && lit && !main -> bladeInk
     style.deck -> Color.White
     style.console && (main || down) -> Color.White
@@ -191,7 +196,8 @@ internal fun Transport(
     else -> colors.onSurface
   }
   val diameter = if (compact) 48.dp else if (main) (if (style.deck) 56.dp else 68.dp) else 52.dp
-  val target = modifier.size(diameter).label(label)
+  val button = if (style.classic && label == R.string.queue_title) modifier.heightIn(min = 48.dp) else modifier.size(diameter)
+  val target = button.label(label)
     .then(if (active != null) Modifier.semantics { selected = active } else Modifier)
     .clickable(source, null, enabled, role = Role.Button, onClick = click)
     .graphicsLayer {
@@ -199,7 +205,9 @@ internal fun Transport(
       scaleY = scaleX
       alpha = if (!enabled) .37f else if (down && !style.deck) .76f else 1f
     }
-  val plate = when (style) {
+  val plate = if (style == Style.Ios6 && label == R.string.player_back) Modifier.ipodBack(lit) else when (style) {
+    Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense ->
+      Modifier.classicKey(style, main, embedded, lit)
     Style.Palm -> when {
       embedded && !lit -> Modifier
       embedded -> Modifier.padding(2.dp).background(pressed, CircleShape)
@@ -287,6 +295,7 @@ internal fun Timeline(
     modifier = modifier.alpha(if (enabled) 1f else .42f), enabled = enabled,
     thumb = {
       val handle = when (style) {
+        Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense -> style.knob()
         Style.Palm -> Modifier.size(19.dp).shadow(2.dp, shape)
           .background(Brush.verticalGradient(listOf(Color(0xFFA6DDFF), Color(0xFF326AA4))), shape)
           .border(1.dp, Color(0xFF0F2842), shape)
@@ -309,6 +318,7 @@ internal fun Timeline(
 
 @Composable
 internal fun Rail(style: Style?, value: Float, ink: Color, accent: Color, compact: Boolean = false) {
+  if (style?.classic == true) return ClassicRail(style, value, compact)
   if (style == Style.Dots) {
     CompositionLocalProvider(LocalContentColor provides ink) {
       DotMeter(value, Modifier.fillMaxWidth().height(7.dp).clearAndSetSemantics {}, active = compact)
