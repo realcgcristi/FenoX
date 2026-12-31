@@ -168,7 +168,7 @@ private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: ()
 }
 
 @Composable
-internal fun CopyRecovery(): Boolean {
+internal fun copyRecovery(): Boolean {
   val context = LocalContext.current
   val hidden by SettingsStore.get(context).hidden.collectAsStateWithLifecycle()
   val repository = remember(context) { FileRepository(context) }

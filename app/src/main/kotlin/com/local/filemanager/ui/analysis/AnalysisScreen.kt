@@ -291,7 +291,7 @@ private fun AnalysisBody(
   onClearCache: (CacheEntry) -> Unit,
   onSelect: (StoragePage) -> Unit,
   suggestions: List<Suggestion>?,
-  scale: Modifier,
+  modifier: Modifier,
 ) {
   var moreCache by rememberSaveable { mutableStateOf(false) }
   val storage = stats.storage
@@ -315,7 +315,7 @@ private fun AnalysisBody(
         return@item
       }
       if (dots && storage.totalBytes > 0) {
-        Gauge(storage, scale)
+        Gauge(storage, modifier)
         return@item
       }
       val summary = if (LocalGlass.current) Modifier.crystal(RoundedCornerShape(24.dp)).padding(18.dp) else Modifier
@@ -514,7 +514,7 @@ private fun Meter(bytes: Long, total: Long, height: Dp) {
 }
 
 @Composable
-private fun Gauge(storage: StorageInfo, scale: Modifier) {
+private fun Gauge(storage: StorageInfo, modifier: Modifier) {
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   Surface(shape = RoundedCornerShape(18.dp), color = colors.surfaceContainer, contentColor = colors.onSurface) {
@@ -526,7 +526,7 @@ private fun Gauge(storage: StorageInfo, scale: Modifier) {
       }
       Spacer(Modifier.height(16.dp))
       Column(
-        Modifier.widthIn(max = 420.dp).fillMaxWidth().then(scale).padding(horizontal = 28.dp, vertical = 32.dp),
+        Modifier.widthIn(max = 420.dp).fillMaxWidth().then(modifier).padding(horizontal = 28.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
       ) {
