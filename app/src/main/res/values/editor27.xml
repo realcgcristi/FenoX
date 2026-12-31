@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="editor_recovery">Recover unsaved changes?</string>
     <string name="editor_draft">Local draft</string>
     <string name="editor_keep">Keep draft</string>

@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="scan_detect">Find corners and straighten</string>
     <string name="scan_languages">Choose up to %1$d installed languages for this batch.</string>
     <string name="scan_missing_pack">An OCR language is missing. Choose installed languages to continue.</string>

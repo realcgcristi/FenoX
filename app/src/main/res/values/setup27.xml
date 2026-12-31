@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="setup_title">Backup and restore</string>
   <string name="setup_export">Export setup</string>
   <string name="setup_open">Open a setup file</string>

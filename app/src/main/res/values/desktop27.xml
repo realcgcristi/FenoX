@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="pane_preview">Preview pane</string>
     <string name="file_import">Import files</string>
     <string name="file_drop">Drop to copy into %1$s</string>

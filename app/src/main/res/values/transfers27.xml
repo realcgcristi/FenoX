@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="transfer_history">Transfer history</string>
     <string name="transfer_interrupted">Interrupted transfers</string>
     <string name="transfer_next">Run next</string>

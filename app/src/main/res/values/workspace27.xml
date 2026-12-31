@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="tab_reopen">Reopen closed tab</string>
     <string name="tab_private">New private tab</string>
     <string name="workspace_resume">Restore workspace on launch</string>

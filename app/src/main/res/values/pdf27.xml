@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="pdf_contents">Table of contents</string>
     <string name="pdf_no_contents">This PDF has no chapter list.</string>
     <string name="pdf_select">Select text</string>

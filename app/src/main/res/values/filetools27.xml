@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="trash_elsewhere">Restore to…</string>
     <string name="trash_undo_warning">Previous versions needed for Undo: %1$d. Deleting them permanently removes those recovery options.</string>
     <string name="folder_export">Export SHA-256 checksums</string>

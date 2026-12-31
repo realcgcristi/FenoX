@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="sync_pairs">Saved pairs</string>
     <string name="sync_save">Save pair</string>
     <string name="sync_remove">Forget pair</string>
