@@ -149,13 +149,14 @@ internal fun MenuMusic(style: Style, active: Boolean) {
       else -> emptyList()
     }
   }
-  var item by rememberSaveable(style) { mutableIntStateOf(0) }
-  var position by rememberSaveable(style) { mutableLongStateOf(0L) }
+  var playing by rememberSaveable { mutableStateOf(style) }
+  var item by rememberSaveable { mutableIntStateOf(0) }
+  var position by rememberSaveable { mutableLongStateOf(0L) }
   if (!active || tracks.isEmpty()) return
   val context = LocalContext.current.applicationContext
   val audio = remember(context) { context.getSystemService(AudioManager::class.java) } ?: return
-  LifecycleResumeEffect(style, audio) {
-    var player: ExoPlayer? = null
+  var player by remember { mutableStateOf<ExoPlayer?>(null) }
+  LifecycleResumeEffect(audio) {
     fun stop() {
       val current = player ?: return
       player = null
@@ -169,16 +170,13 @@ internal fun MenuMusic(style: Style, active: Boolean) {
       val attributes = MediaAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
       val music = ExoPlayer.Builder(context).setAudioAttributes(attributes, true)
         .setHandleAudioBecomingNoisy(true).build()
-      player = music
       music.volume = .26f
       music.addListener(object : Player.Listener {
         override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
           if (music.currentMediaItemIndex == 1) music.repeatMode = Player.REPEAT_MODE_ONE
         }
       })
-      music.setMediaItems(tracks.map { MediaItem.fromUri("android.resource://${context.packageName}/$it") }, item, position)
-      music.prepare()
-      music.play()
+      player = music
     }
     val receiver = object : BroadcastReceiver() {
       override fun onReceive(context: Context, intent: Intent) = start()
@@ -190,6 +188,19 @@ internal fun MenuMusic(style: Style, active: Boolean) {
       context.unregisterReceiver(receiver)
       stop()
     }
+  }
+  val music = player ?: return
+  LaunchedEffect(music, style) {
+    if (playing != style) {
+      playing = style
+      item = 0
+      position = 0L
+    }
+    val fresh = music.mediaItemCount == 0
+    music.repeatMode = if (item == 1) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
+    music.setMediaItems(tracks.map { MediaItem.fromUri("android.resource://${context.packageName}/$it") }, item, position)
+    music.prepare()
+    if (fresh) music.play()
   }
 }
 
