@@ -76,21 +76,43 @@ object Trash {
   }.getOrDefault(emptyList())
 
   @Synchronized
-  fun restore(context: Context, item: TrashItem): File? = runCatching {
+  internal fun preview(item: TrashItem): List<FileEntry> {
+    check(load(item.id) == item)
+    val data = File(bin, "${item.id}/data")
+    val entries = if (item.isDirectory) checkNotNull(data.listFiles()).sortedBy { it.name.lowercase() } else listOf(data)
+    return entries.mapNotNull { file ->
+      runCatching {
+        val directory = inspect(file)
+        val name = if (item.isDirectory) file.name else File(item.path).name
+        FileEntry(name, file.path, directory, if (directory) 0L else file.length(), file.lastModified())
+      }.getOrNull()
+    }
+  }
+
+  @Synchronized
+  fun restore(context: Context, item: TrashItem, destination: File? = null): File? = runCatching {
     check(load(item.id) == item)
     val source = original(item.path)
     val slot = File(bin, item.id)
     val data = File(slot, "data")
     snapshot(data)
-    val parent = checkNotNull(source.parentFile)
-    var directory = root
-    for (name in parent.relativeTo(root).path.split('/').filter { it.isNotEmpty() }) {
-      directory = File(directory, name)
-      if (!directory.exists()) check(directory.mkdir())
-      check(inspect(directory))
+    val parent = destination ?: checkNotNull(source.parentFile)
+    if (destination == null) {
+      var directory = root
+      for (name in parent.relativeTo(root).path.split('/').filter { it.isNotEmpty() }) {
+        directory = File(directory, name)
+        if (!directory.exists()) check(directory.mkdir())
+        check(inspect(directory))
+      }
+    } else {
+      check(parent.startsWith(root) && parent.normalize() == parent && !reserved(parent.path))
+      check(inspect(parent) && parent.canWrite() && !FileOperations.staging(parent.path))
     }
-    val target = FileOperations.uniqueDestination(parent, source.name, item.isDirectory)
-    transfer(data, target, item.isDirectory)
+    val directory = Os.lstat(parent.path).st_ino
+    val target = original(FileOperations.uniqueDestination(parent, source.name, item.isDirectory).path)
+    transfer(data, target, item.isDirectory) {
+      inspect(parent) && Os.lstat(parent.path).st_ino == directory && !FileOperations.staging(target.path)
+    }
     Tags.get(context).moved(mapOf(data.path to target.path))
     cleanup(slot, item)
     target

@@ -65,6 +65,10 @@ internal val LocalPanel = staticCompositionLocalOf<(Panel) -> Unit> { {} }
 @Composable
 internal fun StyleOption(path: String, dismiss: () -> Unit) {
   val show = LocalPanel.current
+  Option(R.string.checksums, Icons.Rounded.Fingerprint) {
+    dismiss()
+    show { close -> Checksums(path, close) }
+  }
   Option(R.string.folder_style, Icons.Rounded.Palette) {
     dismiss()
     show { close -> FolderStyle(path, close) }

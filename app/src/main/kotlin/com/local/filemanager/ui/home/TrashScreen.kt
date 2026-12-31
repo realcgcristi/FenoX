@@ -1,6 +1,9 @@
 package com.local.filemanager.ui.home
 
 import android.text.format.DateUtils
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +25,11 @@ import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RestoreFromTrash
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material.icons.rounded.Undo
 import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
@@ -48,6 +56,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +67,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -69,7 +79,13 @@ import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
+import com.local.filemanager.data.Undo
+import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.transfer.Receipts
 import com.local.filemanager.ui.browser.BrowserSheet
+import com.local.filemanager.ui.browser.Destination
+import com.local.filemanager.ui.theme.EntryField
+import com.local.filemanager.ui.theme.AquaCheck
 import com.local.filemanager.ui.browser.Detail
 import com.local.filemanager.ui.browser.Option
 import com.local.filemanager.ui.icons.FileRowIcon
@@ -87,15 +103,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private data class Change(val items: List<TrashItem>, val restore: Boolean) {
+private data class Change(val items: List<TrashItem>, val restore: Boolean, val folder: File? = null, val all: Boolean = false) {
   fun apply(repository: FileRepository): List<String> {
     val completed = items.mapNotNull { item ->
+      if (TransferService.inUse(item.path)) return@mapNotNull null
       runCatching {
-        if (restore) Trash.restore(repository.context, item)?.absolutePath
+        if (restore) Trash.restore(repository.context, item, folder)?.absolutePath
         else item.path.takeIf { Trash.delete(repository.context, item) }
       }.getOrNull()
     }
     repository.notifyFilesChanged(if (restore) completed else emptyList())
+    if (completed.isNotEmpty()) TransferService.changed()
     return completed
   }
 }
@@ -113,12 +131,37 @@ fun TrashScreen(onBack: () -> Unit) {
   var pending by remember { mutableStateOf<Change?>(null) }
   var options by remember { mutableStateOf<TrashItem?>(null) }
   var busy by remember { mutableStateOf(false) }
+  var query by rememberSaveable { mutableStateOf("") }
+  var picked by remember { mutableStateOf(emptySet<String>()) }
+  var destination by remember { mutableStateOf<List<TrashItem>?>(null) }
+  var backups by remember { mutableStateOf(emptySet<String>()) }
+  val entries = result?.getOrNull()
+  val visible = remember(entries, query) {
+    entries.orEmpty().filter { query.isBlank() || it.path.removePrefix(root).contains(query.trim(), true) }
+  }
+  val selectedItems = remember(visible, picked) { visible.filter { it.id in picked } }
+  val selecting = selectedItems.isNotEmpty()
+  fun toggle(item: TrashItem) {
+    picked = if (item.id in picked) picked - item.id else picked + item.id
+  }
+  fun leave() {
+    when {
+      selecting -> picked = emptySet()
+      query.isNotEmpty() -> query = ""
+      else -> onBack()
+    }
+  }
+  BackHandler(selecting || query.isNotEmpty()) { leave() }
 
   fun refresh(change: Change? = null) {
     if (busy) return
     busy = true
     scope.launch {
       val completed = withContext(Dispatchers.IO) { change?.apply(repository).orEmpty() }
+      backups = withContext(Dispatchers.IO) {
+        val undo = Undo.list(context).flatMap { it.changes.mapNotNull { change -> change.backup?.id } }
+        undo.toSet() + runCatching { Receipts.get(context).backups() }.getOrDefault(emptySet())
+      }
       result = withContext(Dispatchers.IO) {
         runCatching {
           check(repository.hasStorageAccess())
@@ -126,6 +169,7 @@ fun TrashScreen(onBack: () -> Unit) {
         }
       }
       busy = false
+      picked = picked.intersect(result?.getOrNull().orEmpty().mapTo(hashSetOf()) { it.id })
       if (change != null) {
         val message = when {
           completed.size != change.items.size ->
@@ -148,21 +192,41 @@ fun TrashScreen(onBack: () -> Unit) {
     containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
     modifier = if (xmb || aqua || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
+    bottomBar = {
+      if (selecting) Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
+        .navigationBarsPadding().padding(horizontal = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = { picked = emptySet() }) { Icon(Icons.Rounded.Close, stringResource(R.string.rename_cancel)) }
+        Text(stringResource(R.string.selected_count, selectedItems.size), Modifier.weight(1f), maxLines = 2,
+          style = MaterialTheme.typography.labelLarge, overflow = TextOverflow.Ellipsis)
+        IconButton(onClick = { picked = visible.mapTo(hashSetOf()) { it.id } }, enabled = selectedItems.size < visible.size) {
+          Icon(Icons.Rounded.SelectAll, stringResource(R.string.select_all))
+        }
+        IconButton(onClick = { pending = Change(selectedItems, true) }, enabled = !busy) {
+          Icon(Icons.Rounded.RestoreFromTrash, stringResource(R.string.restore))
+        }
+        IconButton(onClick = { destination = selectedItems }, enabled = !busy) {
+          Icon(Icons.Rounded.FolderOpen, stringResource(R.string.trash_elsewhere))
+        }
+        IconButton(onClick = { pending = Change(selectedItems, false) }, enabled = !busy) {
+          Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_permanent), tint = MaterialTheme.colorScheme.error)
+        }
+      }
+    },
     topBar = {
       if (xmb) {
-        XmbBar(stringResource(R.string.trash), R.drawable.xmb_mp_delete, onBack) { XmbReload({ refresh() }, !busy) }
+        XmbBar(stringResource(R.string.trash), R.drawable.xmb_mp_delete, ::leave) { XmbReload({ refresh() }, !busy) }
       } else if (aqua) {
-        AquaHeader(stringResource(R.string.trash), onBack) {
+        AquaHeader(stringResource(R.string.trash), ::leave) {
           AquaTool(R.string.refresh, { refresh() }, !busy) { Icon(Icons.Rounded.Refresh, null) }
         }
       } else if (LocalAero.current) {
-        AeroHeading(stringResource(R.string.trash), onBack, "Delete") { Reload({ refresh() }, !busy) }
+        AeroHeading(stringResource(R.string.trash), ::leave, "Delete") { Reload({ refresh() }, !busy) }
       } else if (LocalGlass.current) {
-        GlassBar(backdrop, stringResource(R.string.trash), onBack, enabled = !busy) { refresh() }
+        GlassBar(backdrop, stringResource(R.string.trash), ::leave, enabled = !busy) { refresh() }
       } else MediumFlexibleTopAppBar(
         title = { Text(stringResource(R.string.trash)) },
         navigationIcon = {
-          FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
+          FilledTonalIconButton(onClick = ::leave, shapes = IconButtonDefaults.shapes()) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
           }
         },
@@ -176,7 +240,6 @@ fun TrashScreen(onBack: () -> Unit) {
     },
   ) { padding ->
     val overlap = if (backdrop == null) 0.dp else padding.calculateTopPadding()
-    val entries = result?.getOrNull()
     val copies = remember(entries) { entries.orEmpty().groupingBy { File(it.path).name }.eachCount() }
     Box(Modifier.fillMaxSize().underlay(padding, backdrop), contentAlignment = Alignment.Center) {
       when {
@@ -204,6 +267,17 @@ fun TrashScreen(onBack: () -> Unit) {
           verticalArrangement = Arrangement.spacedBy(if (aqua) 0.dp else ListItemDefaults.SegmentedGap),
         ) {
           item {
+            EntryField(query, { query = it }, Modifier.fillMaxWidth().padding(8.dp), singleLine = true,
+              enabled = !busy && !selecting, label = { Text(stringResource(R.string.search)) },
+              leadingIcon = { Icon(Icons.Rounded.Search, null) },
+              trailingIcon = {
+                if (query.isNotEmpty()) IconButton(onClick = { query = "" }, enabled = !selecting) {
+                  Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
+                }
+              })
+          }
+          if (visible.isEmpty()) item { Detail(stringResource(R.string.no_search_results, query)) }
+          item {
             Text(
               stringResource(R.string.trash_hint),
               Modifier.padding(horizontal = if (aqua) 14.dp else 4.dp, vertical = 12.dp),
@@ -211,33 +285,35 @@ fun TrashScreen(onBack: () -> Unit) {
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
           }
-          if (entries.size > 1) item {
+          if (entries.size > 1 && !selecting && query.isBlank()) item {
             FlowRow(
               modifier = if (aqua) Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 10.dp) else Modifier.padding(bottom = 12.dp),
               horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-              HomeButton(enabled = !busy, onClick = { pending = Change(entries, true) }, tonal = true) {
+              HomeButton(enabled = !busy, onClick = { pending = Change(entries, true, all = true) }, tonal = true) {
                 Text(stringResource(R.string.trash_restore_all))
               }
-              TextButton(enabled = !busy, modifier = Modifier.crystal(), onClick = { pending = Change(entries, false) }) {
+              TextButton(enabled = !busy, modifier = Modifier.crystal(), onClick = { pending = Change(entries, false, all = true) }) {
                 Text(stringResource(R.string.trash_empty_action))
               }
             }
           }
-          itemsIndexed(entries, key = { _, item -> item.id }) { index, item ->
+          itemsIndexed(visible, key = { _, item -> item.id }) { index, item ->
             val file = File(item.path.removePrefix(root))
             val parent = file.parent ?: stringResource(R.string.cat_internal_storage)
             val date = DateUtils.formatDateTime(context, item.deleted, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME)
             val target = if (copies[file.name] == 1) file.name else "${file.path}, $date"
-            CatalogRow(index, entries.size,
+            CatalogRow(index, visible.size,
+              modifier = Modifier.semantics { selected = item.id in picked },
               enabled = !busy,
-              onClick = { options = item },
-              onLongClick = { options = item },
-              onLongClickLabel = stringResource(R.string.more_options),
+              onClick = { if (selecting) toggle(item) else options = item },
+              onLongClick = { toggle(item) },
+              onLongClickLabel = stringResource(R.string.select_item),
               color = if (xmb) Color.Transparent
                 else if (LocalAero.current) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
               leadingContent = {
-                if (xmb && item.isDirectory) Symbol(R.drawable.xmb_savedata, Modifier.size(48.dp))
+                if (selecting) AquaCheck(item.id in picked, onCheckedChange = null)
+                else if (xmb && item.isDirectory) Symbol(R.drawable.xmb_savedata, Modifier.size(48.dp))
                 else if (item.isDirectory) FolderRowIcon(Modifier.size(32.dp))
                 else FileRowIcon(Modifier.size(if (xmb) 48.dp else 32.dp), fileKindFor(file.name))
               },
@@ -246,7 +322,8 @@ fun TrashScreen(onBack: () -> Unit) {
                   Text(parent, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                   Text(date, style = MaterialTheme.typography.bodySmall)
                   val label = stringResource(R.string.trash_restore_item, target)
-                  HomeButton(
+                  if (item.id in backups) Icon(Icons.Rounded.Undo, stringResource(R.string.editor_undo), Modifier.size(18.dp))
+                  if (!selecting) HomeButton(
                     modifier = Modifier.semantics { contentDescription = label },
                     tonal = true,
                     enabled = !busy,
@@ -255,7 +332,7 @@ fun TrashScreen(onBack: () -> Unit) {
                 }
               },
               trailingContent = {
-                IconButton(modifier = Modifier.crystal(), enabled = !busy, onClick = { pending = Change(listOf(item), false) }) {
+                if (!selecting) IconButton(modifier = Modifier.crystal(), enabled = !busy, onClick = { pending = Change(listOf(item), false) }) {
                   Icon(Icons.Rounded.DeleteForever, stringResource(R.string.trash_delete_item, target))
                 }
               },
@@ -268,12 +345,24 @@ fun TrashScreen(onBack: () -> Unit) {
       if (busy && entries != null) LoadingBar(modifier = Modifier.align(Alignment.TopCenter).padding(top = overlap))
     }
   }
+  destination?.let { items ->
+    Destination(repository.root.path, { destination = null }) { path ->
+      destination = null
+      refresh(Change(items, true, File(path)))
+    }
+  }
   options?.let { item ->
     BrowserSheet(File(item.path).name, { options = null }) {
       Detail(item.path)
+      TrashPreview(item)
+      Option(R.string.select_item, Icons.Rounded.SelectAll) { options = null; toggle(item) }
       Option(R.string.restore, Icons.Rounded.RestoreFromTrash) {
         options = null
         refresh(Change(listOf(item), true))
+      }
+      Option(R.string.trash_elsewhere, Icons.Rounded.FolderOpen) {
+        options = null
+        destination = listOf(item)
       }
       Option(R.string.trash_permanent, Icons.Rounded.DeleteForever) {
         options = null
@@ -283,8 +372,8 @@ fun TrashScreen(onBack: () -> Unit) {
   }
   pending?.let { change ->
     val action = when {
-      change.restore -> R.string.trash_restore_all
-      change.items.size == 1 -> R.string.trash_permanent
+      change.restore -> if (change.all) R.string.trash_restore_all else R.string.restore
+      !change.all -> R.string.trash_permanent
       else -> R.string.trash_empty_action
     }
     AlertDialog(
@@ -296,9 +385,19 @@ fun TrashScreen(onBack: () -> Unit) {
         val message = when {
           change.restore -> stringResource(R.string.trash_restore_message)
           change.items.size == 1 -> stringResource(R.string.trash_delete_message, change.items.single().path.removePrefix(root))
-          else -> stringResource(R.string.trash_empty_message)
+          change.all -> stringResource(R.string.trash_empty_message)
+          else -> stringResource(R.string.storage_warning)
         }
-        Text(message, Modifier.verticalScroll(rememberScrollState()))
+        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+          Text(message)
+          val affected = change.items.count { it.id in backups }
+          if (!change.restore && affected > 0) Text(stringResource(R.string.trash_undo_warning, affected),
+            color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.titleSmall)
+          if (!change.all && change.items.size > 1) {
+            Text(stringResource(R.string.selected_count, change.items.size), style = MaterialTheme.typography.labelLarge)
+            for (item in change.items.take(12)) Text(item.path.removePrefix(root), style = MaterialTheme.typography.bodySmall)
+          }
+        }
       },
       confirmButton = {
         HomeButton(

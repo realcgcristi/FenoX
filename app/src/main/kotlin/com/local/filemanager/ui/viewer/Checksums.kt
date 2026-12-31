@@ -85,6 +85,10 @@ fun Checksums(path: String, onDismiss: () -> Unit) {
   val context = LocalContext.current
   val clipboard = remember(context) { context.getSystemService(ClipboardManager::class.java) }
   val file = remember(path) { File(path) }
+  if (remember(file) { file.isDirectory }) {
+    FolderChecksums(file, onDismiss)
+    return
+  }
   var attempt by remember(path) { mutableIntStateOf(0) }
   var progress by remember(path, attempt) { mutableFloatStateOf(0f) }
   var result by remember(path, attempt) { mutableStateOf<Result<Map<String, String>>?>(null) }

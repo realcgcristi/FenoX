@@ -1,0 +1,13 @@
+<resources>
+    <string name="trash_elsewhere">Restore to…</string>
+    <string name="trash_undo_warning">Previous versions needed for Undo: %1$d. Deleting them permanently removes those recovery options.</string>
+    <string name="folder_export">Export SHA-256 checksums</string>
+    <string name="folder_verify">Verify against a checksum file</string>
+    <string name="folder_digest_hint">Compare files by relative path and contents using a SHA-256 checksum list.</string>
+    <string name="folder_bad_digest">Choose a valid SHA-256 checksum list with relative paths.</string>
+    <string name="folder_partial">Partial report. Some files were not checked.</string>
+    <string name="folder_added">Added</string>
+    <string name="folder_changed">Changed</string>
+    <string name="folder_lost">Missing</string>
+    <string name="folder_unchecked">Not checked</string>
+</resources>
