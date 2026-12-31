@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Estendi selezione</string>
     <string name="new_wii_drag">Tieni premuto un canale Wii e trascinalo sul bordo per cambiare pagina</string>
     <string name="blades_media">Contenuti multimediali</string>
+    <string name="palm_stack">Raggruppa con…</string>
+    <string name="palm_unstack">Rimuovi dal gruppo</string>
+    <string name="palm_launcher">Launcher</string>
+    <string name="palm_cards">Vista a schede</string>
     <string name="wii_previews">Anteprima dei canali</string>
     <string name="new_theme_music">Non devi più riattivare la musica del menu quando cambi tema</string>
     <string name="new_music">attiva o disattiva separatamente la musica e i suoni del menu</string>

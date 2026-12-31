@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Palawakin ang pagpili</string>
     <string name="new_wii_drag">Pindutin nang matagal ang isang Wii channel at i-drag ito sa gilid para lumipat ng pahina</string>
     <string name="blades_media">Media</string>
+    <string name="palm_stack">Isalansan kasama ng…</string>
+    <string name="palm_unstack">Alisin sa salansan</string>
+    <string name="palm_launcher">Launcher</string>
+    <string name="palm_cards">View ng mga card</string>
     <string name="wii_previews">Mga preview ng channel</string>
     <string name="new_theme_music">Hindi mo na kailangang i-on ulit ang musika sa menu kapag nagpalit ka ng tema</string>
     <string name="new_music">puwede mong i-on o i-off nang hiwalay ang musika at mga tunog ng menu</string>

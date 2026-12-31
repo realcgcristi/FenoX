@@ -31,6 +31,10 @@
     <string name="keyboard_extend">選択範囲を広げる</string>
     <string name="new_wii_drag">Wiiチャンネルを長押しして画面の端までドラッグするとページが切り替わります</string>
     <string name="blades_media">メディア</string>
+    <string name="palm_stack">重ねる相手を選択…</string>
+    <string name="palm_unstack">スタックから外す</string>
+    <string name="palm_launcher">ランチャー</string>
+    <string name="palm_cards">カード表示</string>
     <string name="wii_previews">チャンネルのプレビュー</string>
     <string name="new_theme_music">テーマを切り替えても、メニューのBGMをオンにし直す必要がなくなりました</string>
     <string name="new_music">メニューのBGMと効果音を個別にオン・オフできます</string>

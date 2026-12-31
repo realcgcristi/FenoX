@@ -274,6 +274,8 @@ internal fun HomeContent(
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Blades -> Blades(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      Style.Palm -> Palm(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       else -> Desktop(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
     }

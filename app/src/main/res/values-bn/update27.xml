@@ -31,6 +31,10 @@
     <string name="keyboard_extend">নির্বাচনের পরিসর বাড়ান</string>
     <string name="new_wii_drag">পৃষ্ঠা বদলাতে একটি Wii চ্যানেল চেপে ধরে প্রান্তে টেনে আনুন</string>
     <string name="blades_media">মিডিয়া</string>
+    <string name="palm_stack">এর সঙ্গে গ্রুপ করুন…</string>
+    <string name="palm_unstack">গ্রুপ থেকে সরান</string>
+    <string name="palm_launcher">লঞ্চার</string>
+    <string name="palm_cards">কার্ড ভিউ</string>
     <string name="wii_previews">চ্যানেলের প্রিভিউ</string>
     <string name="new_theme_music">থিম বদলালে এখন আর মেনুর গান আবার চালু করতে হবে না</string>
     <string name="new_music">মেনুর সঙ্গীত আর শব্দ আলাদাভাবে চালু বা বন্ধ করুন</string>

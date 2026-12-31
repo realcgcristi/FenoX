@@ -98,7 +98,8 @@ abstract class FenoXActivity : ComponentActivity() {
       val style by settings.style.collectAsStateWithLifecycle()
       SideEffect {
         val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme || style == Style.Xmb || style == Style.Vita }
-        enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+        val status = if (style == Style.Palm) SystemBarStyle.dark(Color.TRANSPARENT) else bars
+        enableEdgeToEdge(statusBarStyle = status, navigationBarStyle = bars)
       }
 
       val wave by settings.wave.collectAsStateWithLifecycle()

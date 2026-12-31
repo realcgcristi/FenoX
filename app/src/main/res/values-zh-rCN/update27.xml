@@ -31,6 +31,10 @@
     <string name="keyboard_extend">扩展选择范围</string>
     <string name="new_wii_drag">按住 Wii 频道并拖到屏幕边缘即可翻页</string>
     <string name="blades_media">媒体</string>
+    <string name="palm_stack">与其他卡片堆叠…</string>
+    <string name="palm_unstack">移出堆叠</string>
+    <string name="palm_launcher">启动器</string>
+    <string name="palm_cards">卡片视图</string>
     <string name="wii_previews">频道预览</string>
     <string name="new_theme_music">切换主题后，无需再重新开启菜单音乐</string>
     <string name="new_music">菜单背景音乐和音效可以单独开关</string>

@@ -31,6 +31,10 @@
     <string name="keyboard_extend">انتخاب بڑھائیں</string>
     <string name="new_wii_drag">صفحہ بدلنے کے لیے Wii چینل کو دبا کر رکھیں اور کنارے تک کھینچیں</string>
     <string name="blades_media">میڈیا</string>
+    <string name="palm_stack">اس کے ساتھ گروپ بنائیں…</string>
+    <string name="palm_unstack">گروپ سے ہٹائیں</string>
+    <string name="palm_launcher">لانچر</string>
+    <string name="palm_cards">کارڈ ویو</string>
     <string name="wii_previews">چینلز کا پیش منظر</string>
     <string name="new_theme_music">تھیم بدلنے پر اب مینیو کی موسیقی دوبارہ آن کرنے کی ضرورت نہیں</string>
     <string name="new_music">مینو کی موسیقی اور آوازوں کو الگ الگ آن یا آف کریں</string>

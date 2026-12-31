@@ -71,6 +71,7 @@ internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
     Style.Vita -> vita(name)
     Style.ThreeDS -> ds(name)
     Style.Wii -> wii(name)
+    Style.Palm -> com.local.filemanager.ui.home.palmArt(name)
     Style.Blades -> com.local.filemanager.ui.home.bladeArt(name)
     else -> null
   }

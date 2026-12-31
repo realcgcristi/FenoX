@@ -31,6 +31,10 @@
     <string name="keyboard_extend">තේරීම පුළුල් කරන්න</string>
     <string name="new_wii_drag">පිටුව මාරු කිරීමට Wii නාලිකාවක් ඔබාගෙන කෙළවරට අදින්න</string>
     <string name="blades_media">මාධ්‍ය</string>
+    <string name="palm_stack">මෙය සමඟ කාණ්ඩගත කරන්න…</string>
+    <string name="palm_unstack">කාණ්ඩයෙන් ඉවත් කරන්න</string>
+    <string name="palm_launcher">දියත්කරණය</string>
+    <string name="palm_cards">කාඩ්පත් දසුන</string>
     <string name="wii_previews">නාලිකා පෙරදසුන්</string>
     <string name="new_theme_music">තේමාව මාරු කළ විට දැන් මෙනු සංගීතය නැවත ක්‍රියාත්මක කිරීමට අවශ්‍ය නැහැ</string>
     <string name="new_music">මෙනු සංගීතය සහ ශබ්ද වෙන වෙනම සක්‍රිය හෝ අක්‍රිය කරන්න</string>

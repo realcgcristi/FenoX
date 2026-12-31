@@ -31,6 +31,10 @@
     <string name="keyboard_extend">گسترش انتخاب</string>
     <string name="new_wii_drag">برای تغییر صفحه، کانال Wii را نگه دارید و به لبهٔ صفحه بکشید</string>
     <string name="blades_media">رسانه</string>
+    <string name="palm_stack">گروه‌بندی با…</string>
+    <string name="palm_unstack">حذف از گروه</string>
+    <string name="palm_launcher">راه‌انداز</string>
+    <string name="palm_cards">نمای کارتی</string>
     <string name="wii_previews">پیش‌نمایش کانال‌ها</string>
     <string name="new_theme_music">با تغییر پوسته دیگر لازم نیست موسیقی منو را دوباره روشن کنید</string>
     <string name="new_music">موسیقی و صداهای منو را جداگانه روشن یا خاموش کنید</string>

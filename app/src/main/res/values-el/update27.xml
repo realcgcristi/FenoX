@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Επέκταση επιλογής</string>
     <string name="new_wii_drag">Κράτησε πατημένο ένα κανάλι Wii και σύρε το στην άκρη για να αλλάξεις σελίδα</string>
     <string name="blades_media">Πολυμέσα</string>
+    <string name="palm_stack">Στοίβαξη με…</string>
+    <string name="palm_unstack">Αφαίρεση από τη στοίβα</string>
+    <string name="palm_launcher">Εφαρμογή εκκίνησης</string>
+    <string name="palm_cards">Προβολή καρτών</string>
     <string name="wii_previews">Προεπισκοπήσεις καναλιών</string>
     <string name="new_theme_music">Όταν αλλάζεις θέμα, δεν χρειάζεται πια να ενεργοποιείς ξανά τη μουσική του μενού</string>
     <string name="new_music">Ενεργοποίησε χωριστά τη μουσική και τους ήχους του μενού</string>

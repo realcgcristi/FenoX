@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Тандоону кеңейтүү</string>
     <string name="new_wii_drag">Баракты алмаштыруу үчүн Wii каналын басып кармап, четине сүйрөңүз</string>
     <string name="blades_media">Медиа</string>
+    <string name="palm_stack">Муну менен топтоо…</string>
+    <string name="palm_unstack">Топтон чыгаруу</string>
+    <string name="palm_launcher">Ишке киргизгич</string>
+    <string name="palm_cards">Карта көрүнүшү</string>
     <string name="wii_previews">Каналдарды алдын ала көрүү</string>
     <string name="new_theme_music">Теманы алмаштырганда менюдагы музыканы кайра күйгүзүүнүн кереги жок</string>
     <string name="new_music">Меню музыкасын жана үндөрүн өз-өзүнчө күйгүзүп же өчүрүңүз</string>

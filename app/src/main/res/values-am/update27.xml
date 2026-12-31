@@ -31,6 +31,10 @@
     <string name="keyboard_extend">ምርጫውን አስፋ</string>
     <string name="new_wii_drag">ገጽ ለመቀየር የWii ሰርጥን ተጭነው ይያዙና ወደ ጠርዙ ይጎትቱ</string>
     <string name="blades_media">ሚዲያ</string>
+    <string name="palm_stack">ከዚህ ጋር ደርብ…</string>
+    <string name="palm_unstack">ከተደረቡት አስወግድ</string>
+    <string name="palm_launcher">ማስጀመሪያ</string>
+    <string name="palm_cards">የካርድ እይታ</string>
     <string name="wii_previews">የሰርጥ ቅድመ እይታዎች</string>
     <string name="new_theme_music">ገጽታ ሲቀይሩ የምናሌው ሙዚቃ መጫወቱን ይቀጥላል</string>
     <string name="new_music">የምናሌ ሙዚቃንና ድምፆችን ለየብቻ ያብሩ ወይም ያጥፉ</string>

@@ -3,11 +3,13 @@ package com.local.filemanager.ui.theme
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.*
@@ -38,6 +40,7 @@ private fun consoleFont(round: Float, weight: Int, width: Float) = Typography(
 internal fun consoleType(style: Style) = remember(style) {
   when (style) {
     Style.Blades -> consoleFont(6f, 470, 101f)
+    Style.Palm -> consoleFont(18f, 455, 97f)
     Style.Vita -> consoleFont(16f, 445, 96f)
     Style.ThreeDS -> consoleFont(72f, 480, 98f)
     else -> consoleFont(97f, 455, 99f)
@@ -49,19 +52,20 @@ internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorSc
   val night = dark || style == Style.Vita
   val base = aquaColors(night, black)
   return remember(style, base) {
-    if (style == Style.Blades) {
+    if (style == Style.Palm || style == Style.Blades) {
+      val palm = style == Style.Palm
       fun tint(day: Long, night: Long) = Color(if (dark) night else day)
-      val paper = if (black) Color.Black else tint(0xFFD8EBCD, 0xFF142318)
-      val panel = tint(0xFFBADBAF, 0xFF243E2B)
-      val ink = tint(0xFF101A18, 0xFFF9FFF1)
-      val accent = tint(0xFF225307, 0xFFB4ED70)
-      val selected = tint(0xFFA5D882, 0xFF3B6331)
-      val edge = tint(0xFF55704C, 0xFF92AE8C)
+      val paper = if (black) Color.Black else if (palm) tint(0xFFF3F3F3, 0xFF232426) else tint(0xFFD8EBCD, 0xFF142318)
+      val panel = if (palm) tint(0xFFDADADB, 0xFF353639) else tint(0xFFBADBAF, 0xFF243E2B)
+      val ink = if (palm) tint(0xFF25282B, 0xFFF1F1F1) else tint(0xFF101A18, 0xFFF9FFF1)
+      val accent = if (palm) tint(0xFF165881, 0xFF9CD9FF) else tint(0xFF225307, 0xFFB4ED70)
+      val selected = if (palm) tint(0xFFC1D9E7, 0xFF355774) else tint(0xFFA5D882, 0xFF3B6331)
+      val edge = if (palm) tint(0xFF656669, 0xFFA6A8AC) else tint(0xFF55704C, 0xFF92AE8C)
       return@remember base.copy(primary = accent, onPrimary = paper, secondary = accent, onSecondary = paper,
         tertiary = accent, onTertiary = paper, primaryContainer = selected, secondaryContainer = selected,
         tertiaryContainer = selected, onPrimaryContainer = ink, onSecondaryContainer = ink,
         onTertiaryContainer = ink, background = paper, surface = paper, onBackground = ink, onSurface = ink,
-        inverseSurface = ink, inverseOnSurface = paper, onSurfaceVariant = tint(0xFF243425, 0xFFD5E9CE),
+        inverseSurface = ink, inverseOnSurface = paper, onSurfaceVariant = if (palm) tint(0xFF464B50, 0xFFCAD0D5) else tint(0xFF243425, 0xFFD5E9CE),
         surfaceContainer = panel, surfaceVariant = panel, surfaceContainerLow = lerp(paper, panel, .55f),
         surfaceContainerLowest = paper, surfaceContainerHigh = panel, surfaceContainerHighest = selected,
         surfaceBright = paper, surfaceDim = panel, outline = edge, outlineVariant = lerp(panel, edge, .56f))
@@ -90,6 +94,7 @@ internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorSc
 }
 
 internal fun Style.radius() = when (this) {
+  Style.Palm -> 13.dp
   Style.Blades -> 5.dp
   Style.Vita -> 7.dp
   Style.ThreeDS -> 7.dp
@@ -97,6 +102,7 @@ internal fun Style.radius() = when (this) {
 }
 
 internal fun Style.trim() = when (this) {
+  Style.Palm -> Color(0xFF75B5DC)
   Style.Blades -> Color(0xFF8EE34A)
   Style.Vita -> Color(0xFFB8CEFF)
   Style.ThreeDS -> Color(0xFF28C76B)
@@ -117,10 +123,53 @@ private val glassy = Brush.verticalGradient(0f to Color(0xFF9395A1), .42f to Col
   .52f to Color(0xFF393B4B), 1f to Color(0xFF242331))
 
 internal fun Style.active() = when (this) {
+  Style.Palm -> palmPress
   Style.Blades -> blade
   Style.Vita -> marine
   Style.ThreeDS -> leaf
   else -> sky
+}
+
+internal val palmBar = Brush.verticalGradient(0f to Color(0xff656565), .14f to Color(0xff515151),
+  .72f to Color(0xff353535), 1f to Color(0xff262626))
+internal val palmDock = Brush.verticalGradient(0f to Color(0xff575d64), .13f to Color(0xff3d434a),
+  .50f to Color(0xff22262b), 1f to Color(0xff373c42))
+internal val palmPanel = Brush.verticalGradient(0f to Color(0xf465686b), .13f to Color(0xf25a6066),
+  .83f to Color(0xf14c4e51), 1f to Color(0xf23a3b3d))
+internal val palmBlue = Brush.verticalGradient(0f to Color(0xff5982a2), .36f to Color(0xff456e8d),
+  .86f to Color(0xff335b78), 1f to Color(0xff274764))
+private val palmPress = Brush.verticalGradient(0f to Color(0xff246893), .4f to Color(0xff306f9f),
+  .88f to Color(0xff4784b0), 1f to Color(0xff28699b))
+private val palmGreen = Brush.verticalGradient(0f to Color(0xff699344), .07f to Color(0xff4a801c),
+  .55f to Color(0xff35700c), .96f to Color(0xff42791a), 1f to Color(0xff315314))
+
+internal fun Modifier.palmLine() = drawWithCache {
+  val line = .6.dp.toPx().coerceAtLeast(1f)
+  val y = size.height - line * 1.5f
+  onDrawBehind {
+    drawLine(Color.Black.copy(.21f), Offset(0f, y), Offset(size.width, y), line)
+    drawLine(Color.White.copy(.35f), Offset(0f, y + line), Offset(size.width, y + line), line)
+  }
+}
+
+@Composable
+internal fun Modifier.palmFrame() = background(Color.Black).statusBarsPadding()
+  .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)).background(MaterialTheme.colorScheme.background)
+
+@Composable
+internal fun PalmHeading(title: String, back: () -> Unit) {
+  Box(Modifier.fillMaxWidth().background(Color.Black).statusBarsPadding()) {
+    Row(Modifier.fillMaxWidth().background(palmBlue, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+      .heightIn(min = 53.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+      AquaTool(R.string.navigate_up, back) {
+        Icon(androidx.compose.material.icons.Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null, Modifier.size(30.dp), tint = Color.White)
+      }
+      Text(title, Modifier.weight(1f).semantics { heading() }.padding(vertical = 7.dp), color = Color.White,
+        maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+        style = MaterialTheme.typography.titleMedium.copy(shadow = Shadow(Color.Black.copy(.65f), Offset(0f, 2f), 3f)))
+      Spacer(Modifier.width(48.dp))
+    }
+  }
 }
 
 private val metal = Brush.verticalGradient(0f to Color(0xffa4a5a8), .12f to Color(0xffe6e5e5),
@@ -185,6 +234,9 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
   val night = AquaNight
   val shape = RoundedCornerShape(style.radius())
   val brush = when {
+    style == Style.Palm && pressed -> palmPress
+    style == Style.Palm && active -> palmGreen
+    style == Style.Palm -> if (night) palmBar else metal
     pressed -> deep
     active -> style.active()
     style == Style.Blades -> if (night) charcoal else metal
@@ -194,6 +246,7 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
     else -> mist
   }
   val rim = when {
+    style == Style.Palm -> Color.Black.copy(.46f)
     active || pressed -> style.trim()
     style == Style.Wii -> if (night) Color(0xFF3A93B6) else Color(0xFF7ABEDC)
     style == Style.Vita -> Color(0xFF9CA0B4)
@@ -205,6 +258,9 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
 @Composable
 internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
   val dark = AquaNight
+  if (style == Style.Palm) {
+    return background(if (title) palmBlue else if (dark) palmDock else metal).palmLine()
+  }
   if (style == Style.Blades) {
     if (title) return background(blade)
     return background(if (dark) charcoal else metal).bladeRidge()
@@ -275,6 +331,14 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
     scaleX = if (down) .91f else 1f
     scaleY = scaleX
   }
+  if (style == Style.Palm) {
+    val key = area.size(40.dp, 36.dp)
+    val color = if (active) Color.White else LocalContentColor.current
+    Box(if (active) key.background(palmPress, RoundedCornerShape(8.dp)) else key, contentAlignment = Alignment.Center) {
+      CompositionLocalProvider(LocalContentColor provides color, content = content)
+    }
+    return
+  }
   if (style == Style.Blades) {
     val button = if (active) area.size(40.dp, 36.dp).background(blade, RoundedCornerShape(8.dp))
       else area.size(40.dp, 36.dp)
@@ -310,7 +374,7 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
 @Composable
 internal fun ConsoleTitle(style: Style, modifier: Modifier, content: @Composable () -> Unit) {
   val vita = style == Style.Vita
-  val ink = if (style == Style.Blades) Color.White else MaterialTheme.colorScheme.onSurface
+  val ink = if (style == Style.Blades || style == Style.Palm) Color.White else MaterialTheme.colorScheme.onSurface
   Box(modifier.fillMaxWidth().consoleBar(style, true).heightIn(min = if (vita) 42.dp else 39.dp),
     contentAlignment = Alignment.Center) {
     if (vita) Canvas(Modifier.align(Alignment.TopEnd).size(27.dp)) {

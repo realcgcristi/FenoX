@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Таңдауды кеңейту</string>
     <string name="new_wii_drag">Бетті ауыстыру үшін Wii арнасын басып тұрып, шетіне сүйреңіз</string>
     <string name="blades_media">Медиа</string>
+    <string name="palm_stack">Мынамен топтау…</string>
+    <string name="palm_unstack">Топтан шығару</string>
+    <string name="palm_launcher">Іске қосқыш</string>
+    <string name="palm_cards">Карта көрінісі</string>
     <string name="wii_previews">Арналарды алдын ала қарау</string>
     <string name="new_theme_music">Тақырыпты өзгерткенде мәзір музыкасын қайта қосудың қажеті жоқ</string>
     <string name="new_music">Мәзір музыкасы мен дыбыстарын бөлек қосуға немесе өшіруге болады</string>

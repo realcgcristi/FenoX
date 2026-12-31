@@ -8,6 +8,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.selection.selectable
@@ -48,6 +49,10 @@ import com.local.filemanager.ui.theme.*
 @Composable
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   val style = LocalConsole.current
+  if (style == Style.Palm) {
+    PalmHeading(title, back)
+    return
+  }
   if (style == Style.Blades) {
     BladeHeading(title, back)
     return
@@ -87,6 +92,34 @@ private class Preference(@param:StringRes val title: Int, val icon: String, val 
 private fun Pane(@StringRes section: Int, items: List<Preference>) {
   val colors = MaterialTheme.colorScheme
   val console = LocalConsole.current
+  if (console == Style.Palm) {
+    val shape = RoundedCornerShape(15.dp)
+    val night = AquaNight
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(top = 14.dp)) {
+      Text(stringResource(section), Modifier.padding(start = 11.dp, bottom = 5.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
+      Column(Modifier.fillMaxWidth().clip(shape).background(colors.surface).border(1.dp, Color.Black.copy(.34f), shape)) {
+        items.forEachIndexed { index, item ->
+          val source = remember { MutableInteractionSource() }
+          val down by source.collectIsPressedAsState()
+          val focus by source.collectIsFocusedAsState()
+          val active = down || focus
+          val face = if (active) Modifier.background(console.active()) else Modifier
+          val row = if (index == items.lastIndex) face else face.palmLine()
+          Row(Modifier.fillMaxWidth().then(row).clickable(source, null, role = Role.Button, onClick = item.open)
+            .heightIn(min = 52.dp).padding(horizontal = 11.dp, vertical = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            AquaIcon(item.icon, Modifier.size(39.dp))
+            Text(stringResource(item.title), Modifier.weight(1f), color = if (active) Color.White else colors.onSurface,
+              style = MaterialTheme.typography.bodyLarge)
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, Modifier.size(21.dp),
+              tint = (if (active || night) Color.White else Color.Black).copy(.54f))
+          }
+        }
+      }
+    }
+    return
+  }
   if (console == Style.Blades) {
     val dark = AquaNight
     Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp).padding(top = 12.dp)) {
@@ -198,6 +231,15 @@ private fun Pane(@StringRes section: Int, items: List<Preference>) {
 
 @Composable
 private fun Tick(@StringRes title: Int, active: Boolean, change: (Boolean) -> Unit) {
+  if (LocalConsole.current == Style.Palm) {
+    Row(Modifier.fillMaxWidth().toggleable(active, role = Role.Switch, onValueChange = change)
+      .heightIn(min = 52.dp).palmLine().padding(horizontal = 16.dp, vertical = 6.dp),
+      verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+      Text(stringResource(title), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+      PalmSwitch(active)
+    }
+    return
+  }
   Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(active, role = Role.Checkbox, onValueChange = change)
     .padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
     AquaMark(active)
@@ -209,22 +251,34 @@ private fun Tick(@StringRes title: Int, active: Boolean, change: (Boolean) -> Un
 private fun Picker(prefs: SettingsStore) {
   val tint by prefs.tint.collectAsStateWithLifecycle()
   val colors = MaterialTheme.colorScheme
-  if (LocalConsole.current == Style.Blades) {
+  val current = LocalConsole.current
+  val palm = current == Style.Palm
+  if (palm || current == Style.Blades) {
     val dark = AquaNight
-    Column(Modifier.fillMaxWidth().selectableGroup()) {
+    val shape = RoundedCornerShape(15.dp)
+    val group = if (palm) Modifier.clip(shape).background(colors.surface).border(1.dp, Color.Black.copy(.35f), shape)
+      else Modifier
+    Column(group.fillMaxWidth().selectableGroup()) {
       for (style in Style.entries) {
-        val active = style == Style.Blades
+        val active = style == current
         val source = remember { MutableInteractionSource() }
         val down by source.collectIsPressedAsState()
         val focus by source.collectIsFocusedAsState()
-        val light = if (active || down || focus) Modifier.bladeSelection(dark) else Modifier
-        Row(Modifier.fillMaxWidth().bladeRidge().then(light)
+        val light = when {
+          !active && !down && !focus -> Modifier
+          palm -> Modifier.background(Style.Palm.active())
+          else -> Modifier.bladeSelection(dark)
+        }
+        val row = if (palm) Modifier.palmLine() else Modifier.bladeRidge()
+        Row(row.fillMaxWidth().then(light)
           .selectable(active, source, null, role = Role.RadioButton) { prefs.style(style) }
           .heightIn(min = 55.dp).padding(horizontal = 8.dp, vertical = 5.dp),
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
           Sample(style, glassColors.getOrElse(tint) { glassColors.first() }, framed = false)
-          Text(style.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-          if (active) com.local.filemanager.ui.home.BladeButton('A', Modifier.size(22.dp))
+          val ink = if (palm && (active || down || focus)) Color.White else colors.onSurface
+          Text(style.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = ink)
+          if (active && palm) AquaMark(true)
+          else if (active) com.local.filemanager.ui.home.BladeButton('A', Modifier.size(22.dp))
         }
       }
     }

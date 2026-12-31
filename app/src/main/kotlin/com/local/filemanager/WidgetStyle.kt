@@ -99,13 +99,17 @@ internal class WidgetStyle(
       "tag" -> R.drawable.ds27_friends
       else -> R.drawable.ds27_activity
     }
-    Style.Blades -> com.local.filemanager.ui.home.bladeArt(when (symbol) {
-      "volume", "analysis" -> "drive"
-      "latest" -> "recent"
-      "tag" -> "tags"
-      "scan" -> "camera"
-      else -> symbol
-    }) ?: 0
+    Style.Palm, Style.Blades -> {
+      val key = when (symbol) {
+        "volume", "analysis" -> "drive"
+        "latest" -> "recent"
+        "tag" -> "tags"
+        "scan" -> "camera"
+        else -> symbol
+      }
+      (if (style == Style.Palm) com.local.filemanager.ui.home.palmArt(key)
+        else com.local.filemanager.ui.home.bladeArt(key)) ?: 0
+    }
     Style.Wii -> when (symbol) {
       "downloads", "storage", "volume" -> R.drawable.wii27_sd
       "scan" -> R.drawable.wii27_photo_fore
@@ -221,6 +225,7 @@ internal class WidgetStyle(
         Style.ThreeDS -> theme(tone(0xffe3e1df, 0xff202126), tone(0xffffffff, 0xff47474e), tone(0xff009f83, 0xff39eda6))
         Style.Wii -> theme(tone(0xfff7f7f7, 0xff252930), tone(0xffdfe6ea, 0xff434b52), 0xff0099d9.toInt())
         Style.Blades -> theme(tone(0xff9fdb94, 0xff17331e), tone(0xffdcf6c3, 0xff39753f), tone(0xff204b13, 0xffa4ed60))
+        Style.Palm -> theme(tone(0xffdfdfdf, 0xff313234), tone(0xfffdfdfd, 0xff454649), tone(0xff287eb4, 0xff90daff))
         Style.Vita -> theme(0xff073c75.toInt(), 0xff1762a9.toInt(), 0xff80edf3.toInt(), white)
         Style.Xmb -> {
           val wave = waves[settings.wave.value].toArgb()

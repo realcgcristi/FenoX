@@ -20,7 +20,7 @@ import org.json.JSONObject
 enum class Style(val title: String, val console: Boolean = false) {
   Material("Material 3"), Glass("Liquid Glass"), Dots("Nothing OS"), Metro("Metro"), Aero("Aero"), Xmb("XMB"), Aqua("Aqua"),
   Vita("LiveArea", true), ThreeDS("3DS HOME", true), Wii("Wii Menu", true),
-  Blades("Xbox 360 Blades", true)
+  Blades("Xbox 360 Blades", true), Palm("Palm webOS", true)
 }
 
 enum class ThemeMode { System, Light, Dark, Amoled }

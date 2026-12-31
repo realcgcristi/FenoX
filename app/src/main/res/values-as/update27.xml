@@ -31,6 +31,10 @@
     <string name="keyboard_extend">বাছনিৰ পৰিসৰ বঢ়াওক</string>
     <string name="new_wii_drag">পৃষ্ঠা সলাবলৈ Wii চেনেল এটা হেঁচি ধৰি কাষলৈ টানক</string>
     <string name="blades_media">মিডিয়া</string>
+    <string name="palm_stack">ইয়াৰ সৈতে গোট কৰক…</string>
+    <string name="palm_unstack">গোটৰ পৰা আঁতৰাওক</string>
+    <string name="palm_launcher">লঞ্চাৰ</string>
+    <string name="palm_cards">কাৰ্ডৰ দৃশ্য</string>
     <string name="wii_previews">চেনেলৰ পূৰ্বদৰ্শন</string>
     <string name="new_theme_music">থীম সলনি কৰিলে এতিয়া মেনুৰ সংগীত পুনৰ অন কৰিব নালাগে</string>
     <string name="new_music">মেনুৰ সংগীত আৰু শব্দ পৃথকে অন বা অফ কৰক</string>

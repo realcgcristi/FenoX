@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Amplia la selecció</string>
     <string name="new_wii_drag">Mantén premut un canal de la Wii i arrossega’l fins a la vora per canviar de pàgina</string>
     <string name="blades_media">Multimèdia</string>
+    <string name="palm_stack">Apila amb…</string>
+    <string name="palm_unstack">Treu de la pila</string>
+    <string name="palm_launcher">Llançador</string>
+    <string name="palm_cards">Vista de targetes</string>
     <string name="wii_previews">Previsualitzacions dels canals</string>
     <string name="new_theme_music">Ja no cal que tornis a activar la música del menú quan canvies de tema</string>
     <string name="new_music">activa o desactiva per separat la música i els sons del menú</string>

@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Zabaldu hautapena</string>
     <string name="new_wii_drag">Orriz aldatzeko, luze sakatu Wii kanal bat eta arrastatu ertzera</string>
     <string name="blades_media">Multimedia</string>
+    <string name="palm_stack">Pilatu honekin…</string>
+    <string name="palm_unstack">Kendu pilatik</string>
+    <string name="palm_launcher">Abiarazlea</string>
+    <string name="palm_cards">Txartel-ikuspegia</string>
     <string name="wii_previews">Kanalen aurrebistak</string>
     <string name="new_theme_music">Gaia aldatzean ez duzu menuko musika berriro aktibatu behar</string>
     <string name="new_music">aktibatu edo desaktibatu menuko musika eta soinuak bereizita</string>

@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Прошири избор</string>
     <string name="new_wii_drag">Притисните и задржите Wii канал па га превуците до ивице да бисте променили страницу</string>
     <string name="blades_media">Медији</string>
+    <string name="palm_stack">Групиши са…</string>
+    <string name="palm_unstack">Уклони из групе</string>
+    <string name="palm_launcher">Покретач</string>
+    <string name="palm_cards">Приказ картица</string>
     <string name="wii_previews">Прегледи канала</string>
     <string name="new_theme_music">Музику менија више не морате поново да укључујете кад промените тему</string>
     <string name="new_music">музику и звукове менија можеш да укључиш засебно</string>

@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Tanlovni kengaytirish</string>
     <string name="new_wii_drag">Sahifani almashtirish uchun Wii kanalini bosib turing va chetga torting</string>
     <string name="blades_media">Media</string>
+    <string name="palm_stack">Birga guruhlash…</string>
+    <string name="palm_unstack">Guruhdan chiqarish</string>
+    <string name="palm_launcher">Ishga tushirgich</string>
+    <string name="palm_cards">Karta koʻrinishi</string>
     <string name="wii_previews">Kanallarni oldindan ko‘rish</string>
     <string name="new_theme_music">Mavzuni o‘zgartirganda menyu musiqasini qayta yoqish shart emas</string>
     <string name="new_music">menyu musiqasi va tovushlarini alohida yoqish yoki oʻchirish mumkin</string>

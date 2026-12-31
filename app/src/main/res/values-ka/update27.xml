@@ -31,6 +31,10 @@
     <string name="keyboard_extend">მონიშვნის გაფართოება</string>
     <string name="new_wii_drag">გვერდის შესაცვლელად ხანგრძლივად დააჭირეთ Wii არხს და გადაათრიეთ კიდისკენ</string>
     <string name="blades_media">მედია</string>
+    <string name="palm_stack">დაჯგუფება…</string>
+    <string name="palm_unstack">ჯგუფიდან ამოღება</string>
+    <string name="palm_launcher">გამშვები</string>
+    <string name="palm_cards">ბარათების ხედი</string>
     <string name="wii_previews">არხების წინასწარი ნახვა</string>
     <string name="new_theme_music">თემის შეცვლისას მენიუს მუსიკის ხელახლა ჩართვა აღარ გჭირდებათ</string>
     <string name="new_music">მენიუს მუსიკა და ხმები ცალ-ცალკე ჩართე ან გამორთე</string>

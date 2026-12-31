@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Étendre la sélection</string>
     <string name="new_wii_drag">Maintenez une chaîne Wii appuyée et faites-la glisser vers le bord pour changer de page</string>
     <string name="blades_media">Médias</string>
+    <string name="palm_stack">Empiler avec…</string>
+    <string name="palm_unstack">Retirer de la pile</string>
+    <string name="palm_launcher">Lanceur</string>
+    <string name="palm_cards">Vue en cartes</string>
     <string name="wii_previews">Aperçu des chaînes</string>
     <string name="new_theme_music">Plus besoin de réactiver la musique du menu quand tu changes de thème</string>
     <string name="new_music">active ou coupe séparément la musique et les sons du menu</string>

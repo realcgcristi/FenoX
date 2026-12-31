@@ -31,6 +31,10 @@
     <string name="keyboard_extend">ଚୟନ ବଢ଼ାନ୍ତୁ</string>
     <string name="new_wii_drag">ପୃଷ୍ଠା ବଦଳାଇବାକୁ ଏକ Wii ଚ୍ୟାନେଲ୍ ଦବାଇ ଧରି ଧାରକୁ ଟାଣନ୍ତୁ</string>
     <string name="blades_media">ମିଡିଆ</string>
+    <string name="palm_stack">ଏହା ସହିତ ଗୋଷ୍ଠୀ କରନ୍ତୁ…</string>
+    <string name="palm_unstack">ଗୋଷ୍ଠୀରୁ କାଢ଼ନ୍ତୁ</string>
+    <string name="palm_launcher">ଲଞ୍ଚର୍</string>
+    <string name="palm_cards">କାର୍ଡ ଭ୍ୟୁ</string>
     <string name="wii_previews">ଚ୍ୟାନେଲ ପୂର୍ବାବଲୋକନ</string>
     <string name="new_theme_music">ଥିମ୍ ବଦଳାଇଲେ ଏବେ ଆଉ ମେନୁ ସଙ୍ଗୀତକୁ ପୁଣି ଚାଲୁ କରିବାକୁ ପଡ଼ିବ ନାହିଁ</string>
     <string name="new_music">ମେନୁ ସଙ୍ଗୀତ ଓ ଶବ୍ଦକୁ ଅଲଗା ଅଲଗା ଚାଲୁ ବା ବନ୍ଦ କରନ୍ତୁ</string>

@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Extinde selecția</string>
     <string name="new_wii_drag">ține apăsat pe un canal Wii și trage-l spre margine ca să schimbi pagina</string>
     <string name="blades_media">Multimedia</string>
+    <string name="palm_stack">Grupează cu…</string>
+    <string name="palm_unstack">Scoate din grup</string>
+    <string name="palm_launcher">Lansator</string>
+    <string name="palm_cards">Vizualizare carduri</string>
     <string name="wii_previews">Previzualizare canale</string>
     <string name="new_theme_music">nu mai trebuie să repornești muzica din meniu când schimbi tema</string>
     <string name="new_music">vrei doar sunetele, fără muzică? le poți activa separat la aspect</string>

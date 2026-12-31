@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Kijelölés bővítése</string>
     <string name="new_wii_drag">Lapozáshoz tarts lenyomva egy Wii-csatornát, majd húzd a képernyő szélére</string>
     <string name="blades_media">Média</string>
+    <string name="palm_stack">Csoportosítás ezzel…</string>
+    <string name="palm_unstack">Eltávolítás a csoportból</string>
+    <string name="palm_launcher">Indító</string>
+    <string name="palm_cards">Kártyanézet</string>
     <string name="wii_previews">Csatornák előnézete</string>
     <string name="new_theme_music">Témaváltás után már nem kell újra bekapcsolni a menüzenét</string>
     <string name="new_music">a menüzene és a hangok külön kapcsolhatók be és ki</string>

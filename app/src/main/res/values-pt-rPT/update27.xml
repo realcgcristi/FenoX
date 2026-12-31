@@ -13,6 +13,10 @@
     <string name="file_drag">Toque sem soltar no número de itens selecionados e arraste-o para outra aplicação ou escolha Partilhar.</string>
     <string name="new_wii_drag">Mantém premido um canal Wii e arrasta-o até à extremidade para mudar de página</string>
     <string name="blades_media">Multimédia</string>
+    <string name="palm_stack">Empilhar com…</string>
+    <string name="palm_unstack">Remover da pilha</string>
+    <string name="palm_launcher">Iniciador</string>
+    <string name="palm_cards">Vista de cartões</string>
     <string name="wii_previews">Pré-visualização dos canais</string>
     <string name="new_theme_music">Já não precisas de voltar a ativar a música do menu quando mudas de tema</string>
     <string name="new_music">ativa ou desativa a música e os sons do menu em separado</string>

@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Panua uteuzi</string>
     <string name="new_wii_drag">Bonyeza na ushikilie kituo cha Wii kisha ukiburute hadi ukingoni ili kubadili ukurasa</string>
     <string name="blades_media">Maudhui ya media</string>
+    <string name="palm_stack">Panga pamoja na…</string>
+    <string name="palm_unstack">Ondoa kwenye rundo</string>
+    <string name="palm_launcher">Kifungua programu</string>
+    <string name="palm_cards">Mwonekano wa kadi</string>
     <string name="wii_previews">Onyesho la kukagua vituo</string>
     <string name="new_theme_music">Huhitaji tena kuwasha upya muziki wa menyu unapobadilisha mandhari</string>
     <string name="new_music">washa au zima muziki na sauti za menyu kila moja kivyake</string>

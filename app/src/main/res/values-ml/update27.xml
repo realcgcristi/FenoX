@@ -31,6 +31,10 @@
     <string name="keyboard_extend">തിരഞ്ഞെടുപ്പ് നീട്ടുക</string>
     <string name="new_wii_drag">പേജ് മാറ്റാൻ Wii ചാനലിൽ അമർത്തിപ്പിടിച്ച് അരികിലേക്ക് വലിക്കുക</string>
     <string name="blades_media">മീഡിയ</string>
+    <string name="palm_stack">ഇതിനൊപ്പം ഗ്രൂപ്പാക്കുക…</string>
+    <string name="palm_unstack">ഗ്രൂപ്പിൽ നിന്ന് നീക്കുക</string>
+    <string name="palm_launcher">ലോഞ്ചർ</string>
+    <string name="palm_cards">കാർഡ് കാഴ്ച</string>
     <string name="wii_previews">ചാനൽ പ്രിവ്യൂകൾ</string>
     <string name="new_theme_music">തീം മാറ്റുമ്പോൾ ഇനി മെനു സംഗീതം വീണ്ടും ഓണാക്കേണ്ടതില്ല</string>
     <string name="new_music">മെനു സംഗീതവും ശബ്ദങ്ങളും വെവ്വേറെ ഓണാക്കുകയോ ഓഫാക്കുകയോ ചെയ്യാം</string>

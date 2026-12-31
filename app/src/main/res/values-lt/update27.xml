@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Išplėsti pasirinkimą</string>
     <string name="new_wii_drag">Norėdami perjungti puslapį, palaikykite nuspaudę Wii kanalą ir vilkite jį iki krašto</string>
     <string name="blades_media">Medija</string>
+    <string name="palm_stack">Grupuoti su…</string>
+    <string name="palm_unstack">Pašalinti iš grupės</string>
+    <string name="palm_launcher">Paleidyklė</string>
+    <string name="palm_cards">Kortelių rodinys</string>
     <string name="wii_previews">Kanalų peržiūros</string>
     <string name="new_theme_music">Pakeitus temą nebereikia iš naujo įjungti meniu muzikos</string>
     <string name="new_music">meniu muziką ir garsus galima įjungti atskirai</string>

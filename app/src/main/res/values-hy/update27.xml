@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Ընդլայնել ընտրությունը</string>
     <string name="new_wii_drag">Էջը փոխելու համար սեղմած պահեք Wii ալիքը և քաշեք դեպի եզրը</string>
     <string name="blades_media">Մեդիա</string>
+    <string name="palm_stack">Խմբավորել հետը…</string>
+    <string name="palm_unstack">Հեռացնել խմբից</string>
+    <string name="palm_launcher">Գործարկիչ</string>
+    <string name="palm_cards">Քարտերի տեսք</string>
     <string name="wii_previews">Ալիքների նախադիտում</string>
     <string name="new_theme_music">Թեման փոխելուց հետո այլևս պետք չէ նորից միացնել ընտրացանկի երաժշտությունը</string>
     <string name="new_music">Առանձին միացրու կամ անջատիր ընտրացանկի երաժշտությունն ու ձայները</string>

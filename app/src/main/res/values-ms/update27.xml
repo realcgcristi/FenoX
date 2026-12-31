@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Luaskan pilihan</string>
     <string name="new_wii_drag">Tekan lama saluran Wii dan seret ke tepi untuk menukar halaman</string>
     <string name="blades_media">Media</string>
+    <string name="palm_stack">Kumpulkan dengan…</string>
+    <string name="palm_unstack">Keluarkan daripada kumpulan</string>
+    <string name="palm_launcher">Pelancar</string>
+    <string name="palm_cards">Paparan kad</string>
     <string name="wii_previews">Pratonton saluran</string>
     <string name="new_theme_music">Anda tidak perlu lagi menghidupkan semula muzik menu apabila menukar tema</string>
     <string name="new_music">hidupkan atau matikan muzik dan bunyi menu secara berasingan</string>

@@ -10,6 +10,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -28,6 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
+import com.local.filemanager.data.Style
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -222,10 +224,11 @@ internal fun AquaHeader(
 ) {
   val edge = if (LocalConsole.current != null) MaterialTheme.colorScheme.surfaceContainer else if (AquaNight) Color(0xFF626368) else Color(0xFFE9E9E9)
   Column(Modifier.background(edge).statusBarsPadding()) {
-    AquaTitle(title)
+    val palm = LocalConsole.current == Style.Palm
+    if (palm) PalmHeading(title, back) else AquaTitle(title)
     AquaBar {
       Spacer(Modifier.width(4.dp))
-      AquaTool(R.string.navigate_up, back) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null) }
+      if (!palm) AquaTool(R.string.navigate_up, back) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null) }
       Row(Modifier.weight(1f).padding(horizontal = 4.dp).horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically, content = actions)
     }
@@ -363,8 +366,9 @@ internal fun MenuEntry(
   val hover by source.collectIsHoveredAsState()
   val focused by source.collectIsFocusedAsState()
   val active = enabled && (pressed || hover || focused)
-  val ink = if (active) Color.White else MaterialTheme.colorScheme.onSurface
-  Row(modifier.fillMaxWidth().heightIn(min = 48.dp).then(if (active) Modifier.background(LocalConsole.current?.active() ?: selection) else Modifier)
+  val palm = LocalConsole.current == Style.Palm
+  val ink = if (active || palm) Color.White else MaterialTheme.colorScheme.onSurface
+  Row(modifier.fillMaxWidth().heightIn(min = 48.dp).then(if (palm) Modifier.palmLine() else Modifier).then(if (active) Modifier.background(LocalConsole.current?.active() ?: selection) else Modifier)
     .clickable(source, null, enabled, role = Role.Button, onClick = onClick)
     .padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -381,10 +385,16 @@ internal val selection = Brush.verticalGradient(listOf(Color(0xFF437FCE), Color(
 @Composable
 internal fun AquaMenu(expanded: Boolean, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
   val colors = MaterialTheme.colorScheme
+  val palm = LocalConsole.current == Style.Palm
   DropdownMenu(expanded, dismiss, modifier = Modifier.widthIn(min = 184.dp, max = 330.dp),
-    shape = RoundedCornerShape(LocalConsole.current?.radius() ?: 6.dp), containerColor = colors.surface.copy(.985f),
+    shape = RoundedCornerShape(LocalConsole.current?.radius() ?: 6.dp), containerColor = if (palm) Color(0xf1353739) else colors.surface.copy(.985f),
     tonalElevation = 0.dp, shadowElevation = 12.dp,
-    border = BorderStroke(1.dp, colors.outline.copy(.67f)), content = content)
+    border = BorderStroke(1.dp, colors.outline.copy(.67f))) {
+    if (palm) CompositionLocalProvider(LocalContentColor provides Color.White) {
+      Column(Modifier.background(palmPanel), content = content)
+    }
+    else content()
+  }
 }
 
 @Composable
@@ -432,10 +442,30 @@ internal fun AquaRadio(
 }
 
 @Composable
+internal fun PalmSwitch(checked: Boolean) {
+  val travel by animateDpAsState(if (checked) 27.dp else 0.dp,
+    if (LocalMotion.current) tween(150) else androidx.compose.animation.core.snap(), label = "switch")
+  val track = if (checked) Style.Palm.active() else palmBar
+  Box(Modifier.size(57.dp, 30.dp).background(track, CircleShape)
+    .border(1.dp, Color.Black.copy(.5f), CircleShape).padding(2.dp)) {
+    Box(Modifier.offset(x = travel).size(26.dp).background(pearl, CircleShape)
+      .border(1.dp, Color.Black.copy(.36f), CircleShape), contentAlignment = Alignment.Center) {
+      Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        repeat(3) { Spacer(Modifier.size(1.dp, 10.dp).background(Color.Black.copy(.28f))) }
+      }
+    }
+  }
+}
+
+@Composable
 internal fun PreferenceSwitch(
   checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, colors: SwitchColors = SwitchDefaults.colors(),
 ) {
-  if (LocalAqua.current) AquaCheck(checked, onCheckedChange)
+  if (LocalConsole.current == Style.Palm) {
+    val tap = if (onCheckedChange == null) Modifier else Modifier.heightIn(min = 48.dp)
+      .toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange)
+    Box(tap, contentAlignment = Alignment.Center) { PalmSwitch(checked) }
+  } else if (LocalAqua.current) AquaCheck(checked, onCheckedChange)
   else Switch(checked, onCheckedChange, colors = colors)
 }
 

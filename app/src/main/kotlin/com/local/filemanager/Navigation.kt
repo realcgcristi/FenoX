@@ -36,6 +36,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import com.local.filemanager.ui.theme.palmFrame
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -324,7 +325,8 @@ private fun Destinations(settingsStore: SettingsStore) {
   })
   val video = currentKey is VideoPlayer
   val footer = showMiniPlayer || (!video && transfers.isNotEmpty()) || showClipboard
-  Column(modifier = Modifier.fillMaxSize()) {
+  val area = if (console == Style.Palm && currentKey != Home && !video) Modifier.palmFrame() else Modifier
+  Column(modifier = area.fillMaxSize()) {
     Box(
       modifier = Modifier
         .weight(1f)
@@ -552,6 +554,17 @@ private fun TransitionMode.screenTransition(
     val enter = slideInHorizontally(tween(265)) { sign * it / 3 } + fadeIn(tween(160, 90))
     val exit = slideOutHorizontally(tween(190)) { -sign * it / 3 } + fadeOut(tween(135))
     return enter togetherWith exit
+  }
+  if (console == Style.Palm) {
+    val sign = if (back) -direction else direction
+    if (folder) {
+      val enter = slideInHorizontally(tween(190)) { sign * it } + fadeIn(tween(115))
+      return enter togetherWith (slideOutHorizontally(tween(180)) { -sign * it / 2 } + fadeOut(tween(140)))
+    }
+    val card = scaleIn(spring(.87f, 495f), initialScale = .71f) + fadeIn(tween(155))
+    val minimize = scaleOut(tween(195), targetScale = .71f) + fadeOut(tween(155, 40))
+    return if (back) (fadeIn(tween(140)) togetherWith minimize).apply { targetContentZIndex = -1f }
+      else card togetherWith fadeOut(tween(155))
   }
   if (console == Style.Blades) {
     val sign = if (back) -direction else direction

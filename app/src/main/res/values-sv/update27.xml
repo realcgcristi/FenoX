@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Utöka markering</string>
     <string name="new_wii_drag">Håll ned en Wii-kanal och dra den till kanten för att byta sida</string>
     <string name="blades_media">Media</string>
+    <string name="palm_stack">Stapla med…</string>
+    <string name="palm_unstack">Ta bort från stapeln</string>
+    <string name="palm_launcher">Appstartare</string>
+    <string name="palm_cards">Kortvy</string>
     <string name="wii_previews">Förhandsvisning av kanaler</string>
     <string name="new_theme_music">Du behöver inte längre slå på menymusiken igen när du byter tema</string>
     <string name="new_music">slå på eller av menymusik och ljud var för sig</string>

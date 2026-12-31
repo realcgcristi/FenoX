@@ -31,6 +31,10 @@
     <string name="keyboard_extend">선택 범위 확장</string>
     <string name="new_wii_drag">Wii 채널을 길게 누르고 가장자리로 드래그하면 페이지가 바뀝니다</string>
     <string name="blades_media">미디어</string>
+    <string name="palm_stack">다른 카드와 묶기…</string>
+    <string name="palm_unstack">묶음에서 빼기</string>
+    <string name="palm_launcher">런처</string>
+    <string name="palm_cards">카드 보기</string>
     <string name="wii_previews">채널 미리보기</string>
     <string name="new_theme_music">이제 테마를 바꿔도 메뉴 음악을 다시 켤 필요가 없어요</string>
     <string name="new_music">메뉴 배경 음악과 효과음을 따로 켜거나 끌 수 있어요</string>

@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Laienda valikut</string>
     <string name="new_wii_drag">Lehe vahetamiseks hoia sõrme Wii kanalil ja lohista see serva</string>
     <string name="blades_media">Meedia</string>
+    <string name="palm_stack">Virnasta koos…</string>
+    <string name="palm_unstack">Eemalda virnast</string>
+    <string name="palm_launcher">Käivitaja</string>
+    <string name="palm_cards">Kaardivaade</string>
     <string name="wii_previews">Kanalite eelvaated</string>
     <string name="new_theme_music">Pärast teema vahetamist ei pea enam menüümuusikat uuesti sisse lülitama</string>
     <string name="new_music">menüümuusikat ja helisid saab eraldi sisse ja välja lülitada</string>

@@ -71,6 +71,9 @@ import com.local.filemanager.ui.theme.radius
 import com.local.filemanager.ui.theme.trim
 import com.local.filemanager.ui.theme.bladeRidge
 import com.local.filemanager.ui.theme.bladeShade
+import com.local.filemanager.ui.theme.palmLine
+import com.local.filemanager.ui.theme.palmBar
+import com.local.filemanager.ui.theme.palmDock
 import com.local.filemanager.ui.home.BladeButton
 import com.local.filemanager.ui.theme.AquaBar
 import com.local.filemanager.ui.theme.AquaSheet
@@ -208,6 +211,18 @@ internal fun FinderTransfers(
 
 @Composable
 internal fun FinderDock(content: @Composable RowScope.() -> Unit) {
+  if (LocalConsole.current == Style.Palm) {
+    val pill = RoundedCornerShape(26.dp)
+    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 10.dp, vertical = 6.dp),
+      contentAlignment = Alignment.Center) {
+      Row(Modifier.background(palmDock, pill).border(1.dp, Color.Black.copy(.74f), pill)
+        .padding(horizontal = 8.dp).horizontalScroll(rememberScrollState()),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        CompositionLocalProvider(LocalContentColor provides Color.White) { content() }
+      }
+    }
+    return
+  }
   if (LocalConsole.current == Style.Blades) {
     CompositionLocalProvider(LocalContentColor provides Color.White) {
       Row(Modifier.fillMaxWidth().background(bladeShade, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
@@ -268,12 +283,18 @@ internal fun FinderToolbar(
   view: (Boolean, Boolean) -> Unit,
 ) {
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
-  if (LocalConsole.current == Style.Blades) {
+  val palm = LocalConsole.current == Style.Palm
+  if (palm || LocalConsole.current == Style.Blades) {
     CompositionLocalProvider(LocalContentColor provides Color.White) {
-      Row(Modifier.fillMaxWidth().background(bladeShade, RoundedCornerShape(bottomStart = 15.dp, bottomEnd = 15.dp))
+      val head = if (palm) Modifier.background(palmBar) else Modifier.background(bladeShade,
+        RoundedCornerShape(bottomStart = 15.dp, bottomEnd = 15.dp))
+      Row(head.fillMaxWidth()
         .horizontalScroll(rememberScrollState()).padding(horizontal = 5.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-        AquaTool(R.string.folder_previous, back) { BladeButton('B', Modifier.size(25.dp)) }
+        AquaTool(R.string.folder_previous, back) {
+          if (palm) Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(30.dp).graphicsLayer { rotationZ = direction * 90f })
+          else BladeButton('B', Modifier.size(25.dp))
+        }
         AquaTool(R.string.folder_next, { next?.invoke() }, enabled = next != null) {
           Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(28.dp).graphicsLayer { rotationZ = direction * -90f })
         }
@@ -284,7 +305,10 @@ internal fun FinderToolbar(
         AquaTool(R.string.quick_look, { view(false, true) }, selected = !grid && covers) {
           Icon(Icons.Filled.ViewCarousel, null)
         }
-        AquaTool(R.string.search, search) { Icon(Icons.Filled.Search, null) }
+        AquaTool(R.string.search, search) {
+          if (palm) Image(androidx.compose.ui.res.painterResource(R.drawable.palm28_magnifier), null, Modifier.size(24.dp))
+          else Icon(Icons.Filled.Search, null)
+        }
       }
     }
     return
@@ -432,6 +456,10 @@ internal fun Modifier.finderSurface(grid: Boolean, striped: Boolean, selected: B
   if (console != null) {
     val frame = RoundedCornerShape(console.radius())
     val colors = MaterialTheme.colorScheme
+    if (console == Style.Palm) {
+      val panel = if (grid) padding(4.dp).clip(frame) else palmLine()
+      return if (selected) panel.background(console.active()) else panel
+    }
     if (console == Style.Blades) {
       val panel = if (grid) padding(4.dp).clip(frame) else padding(horizontal = 8.dp).bladeRidge()
       return when {

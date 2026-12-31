@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Auswahl erweitern</string>
     <string name="new_wii_drag">Halte einen Wii-Kanal gedrückt und ziehe ihn zum Rand, um die Seite zu wechseln</string>
     <string name="blades_media">Medien</string>
+    <string name="palm_stack">Stapeln mit…</string>
+    <string name="palm_unstack">Aus Stapel entfernen</string>
+    <string name="palm_launcher">Launcher</string>
+    <string name="palm_cards">Kartenansicht</string>
     <string name="wii_previews">Kanalvorschau</string>
     <string name="new_theme_music">Nach einem Designwechsel musst du die Menümusik nicht mehr neu einschalten</string>
     <string name="new_music">Menümusik und Töne lassen sich getrennt ein- und ausschalten</string>

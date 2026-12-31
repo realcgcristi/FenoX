@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Nweba okukhethiwe</string>
     <string name="new_wii_drag">Cindezela ubambe ishaneli ye-Wii bese uyihudulela onqenqemeni ukuze ushintshe ikhasi</string>
     <string name="blades_media">Imidiya</string>
+    <string name="palm_stack">Qoqela ndawonye ne…</string>
+    <string name="palm_unstack">Susa eqenjini</string>
+    <string name="palm_launcher">Isiqalisi</string>
+    <string name="palm_cards">Ukubuka kwamakhadi</string>
     <string name="wii_previews">Ukuhlola kuqala iziteshi</string>
     <string name="new_theme_music">Uma ushintsha itimu, akusadingeki ukuthi uphinde uvule umculo wemenyu</string>
     <string name="new_music">vula noma uvale umculo nemisindo yemenyu ngokuhlukene</string>

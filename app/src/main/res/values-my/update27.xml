@@ -32,6 +32,10 @@
     <string name="keyboard_extend">ရွေးချယ်မှု တိုးချဲ့ရန်</string>
     <string name="new_wii_drag">စာမျက်နှာပြောင်းရန် Wii ချန်နယ်ကို ဖိထားပြီး အစွန်းသို့ ဆွဲပါ</string>
     <string name="blades_media">မီဒီယာ</string>
+    <string name="palm_stack">အတူ အုပ်စုဖွဲ့ရန်…</string>
+    <string name="palm_unstack">အုပ်စုမှ ဖယ်ရန်</string>
+    <string name="palm_launcher">လောင်ချာ</string>
+    <string name="palm_cards">ကတ်မြင်ကွင်း</string>
     <string name="wii_previews">ချန်နယ် အစမ်းကြည့်ရန်</string>
     <string name="new_theme_music">အပြင်အဆင်ပြောင်းသည့်အခါ မီနူးတေးဂီတကို ပြန်ဖွင့်ရန် မလိုတော့ပါ</string>
     <string name="new_music">မီနူးတေးဂီတနှင့် အသံများကို သီးခြား ဖွင့်နိုင် ပိတ်နိုင်ပါသည်</string>

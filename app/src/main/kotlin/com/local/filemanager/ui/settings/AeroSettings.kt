@@ -57,6 +57,7 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
     Style.Vita -> Color(0xFF1152CF)
     Style.ThreeDS -> Color(0xFF4AAC59)
     Style.Blades -> Color(0xFF7CC958)
+    Style.Palm -> Color(0xFF486231)
     Style.Wii -> Color(0xFF18ABE7)
     Style.Aqua -> Color(0xFF719DBC)
     Style.Xmb -> waves.first()
@@ -120,6 +121,22 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
           }
           drawCircle(Color(0xff88e95f), 1.9f, Offset(62f, 45f))
           drawCircle(Color(0xffe13c34), 1.9f, Offset(56f, 45f))
+        }
+        Style.Palm -> {
+          tile(13f, 3f, 70f, 46f, color)
+          drawCircle(Color(0xffdd652e), 19f, Offset(49f, 25f))
+          tile(13f, 3f, 70f, 5f, Color.Black)
+          tile(17f, 4f, 15f, 3f, Color.DarkGray, 1f)
+          tile(33f, 10f, 30f, 27f, Color.White.copy(.91f), 3f)
+          tile(33f, 10f, 30f, 6f, Color(0xff474a4a), 2f)
+          repeat(3) { i ->
+            tile(36f, 19f + i * 6f, 4f, 4f, Color(0xff369cd2), 1f)
+            tile(42f, 20f + i * 6f, 17f - 2f * i, 2f, ink.copy(.72f))
+          }
+          tile(15f, 39f, 66f, 9f, ink.copy(.64f), 4f)
+          listOf(0xfff5cc5a, 0xff86bf57, 0xffe6f4ff, 0xffff9757, 0xffb1b1b1).forEachIndexed { i, c ->
+            drawCircle(Color(c), 3.2f, Offset(24f + i * 12f, 43.5f))
+          }
         }
         Style.Wii -> {
           tile(13f, 3f, 70f, 46f, Color(0xFFEEF1F2))

@@ -31,6 +31,10 @@
     <string name="keyboard_extend">توسيع التحديد</string>
     <string name="new_wii_drag">اضغط مطوّلًا على قناة Wii واسحبها إلى الحافة للتنقّل بين الصفحات</string>
     <string name="blades_media">الوسائط</string>
+    <string name="palm_stack">تجميع مع…</string>
+    <string name="palm_unstack">إزالة من المجموعة</string>
+    <string name="palm_launcher">مشغّل التطبيقات</string>
+    <string name="palm_cards">عرض البطاقات</string>
     <string name="wii_previews">معاينات القنوات</string>
     <string name="new_theme_music">لم تعد بحاجة إلى إيقاف موسيقى القائمة وتشغيلها من جديد عند تغيير المظهر</string>
     <string name="new_music">يمكنك تشغيل موسيقى القائمة والمؤثرات الصوتية أو إيقافهما كلًّا على حدة</string>

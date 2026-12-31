@@ -31,6 +31,10 @@
     <string name="keyboard_extend">தேர்வை நீட்டு</string>
     <string name="new_wii_drag">பக்கத்தை மாற்ற Wii சேனலை அழுத்திப் பிடித்து ஓரத்திற்கு இழுக்கவும்</string>
     <string name="blades_media">மீடியா</string>
+    <string name="palm_stack">இதனுடன் அடுக்கவும்…</string>
+    <string name="palm_unstack">அடுக்கிலிருந்து அகற்று</string>
+    <string name="palm_launcher">துவக்கி</string>
+    <string name="palm_cards">கார்டு காட்சி</string>
     <string name="wii_previews">சேனல் மாதிரிக்காட்சிகள்</string>
     <string name="new_theme_music">தீமை மாற்றியதும் மெனு இசையை மீண்டும் இயக்க வேண்டியதில்லை</string>
     <string name="new_music">மெனு இசையையும் ஒலிகளையும் தனித்தனியாக இயக்கலாம் அல்லது நிறுத்தலாம்</string>

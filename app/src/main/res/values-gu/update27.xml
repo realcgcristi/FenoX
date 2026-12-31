@@ -31,6 +31,10 @@
     <string name="keyboard_extend">પસંદગી વિસ્તારો</string>
     <string name="new_wii_drag">પેજ બદલવા માટે Wii ચૅનલ દબાવી રાખો અને તેને કિનારે ખેંચો</string>
     <string name="blades_media">મીડિયા</string>
+    <string name="palm_stack">આની સાથે જૂથ બનાવો…</string>
+    <string name="palm_unstack">જૂથમાંથી કાઢો</string>
+    <string name="palm_launcher">લૉન્ચર</string>
+    <string name="palm_cards">કાર્ડ વ્યૂ</string>
     <string name="wii_previews">ચૅનલનું પૂર્વાવલોકન</string>
     <string name="new_theme_music">થીમ બદલ્યા પછી હવે મેનૂનું સંગીત ફરી ચાલુ કરવાની જરૂર નથી</string>
     <string name="new_music">મેનૂનું સંગીત અને અવાજો અલગથી ચાલુ કે બંધ કરો</string>

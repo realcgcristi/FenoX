@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Rozšířit výběr</string>
     <string name="new_wii_drag">Pokud chcete přejít na jinou stránku, podržte kanál Wii a přetáhněte ho k okraji</string>
     <string name="blades_media">Média</string>
+    <string name="palm_stack">Seskupit s…</string>
+    <string name="palm_unstack">Odebrat ze skupiny</string>
+    <string name="palm_launcher">Spouštěč</string>
+    <string name="palm_cards">Zobrazení karet</string>
     <string name="wii_previews">Náhledy kanálů</string>
     <string name="new_theme_music">Po změně motivu už nemusíte znovu zapínat hudbu v nabídce</string>
     <string name="new_music">hudbu a zvuky nabídky můžeš zapínat zvlášť</string>

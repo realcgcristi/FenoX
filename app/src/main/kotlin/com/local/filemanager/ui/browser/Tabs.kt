@@ -46,8 +46,9 @@ internal class Tabs(private val settings: SettingsStore, private val independent
   val root = Environment.getExternalStorageDirectory().path
   val entries = mutableStateListOf<Browser>()
   private val stacks = mutableMapOf<Long, List<Browser>>()
+  private val groups = mutableStateMapOf<Long, Long>()
   private data class Place(val index: Int, val offset: Int, val file: String?)
-  private data class Closed(val stack: List<Browser>, val position: Place?)
+  private data class Closed(val stack: List<Browser>, val position: Place?, val sibling: Long?)
   private val positions = LinkedHashMap<Pair<Long, String>, Place>()
   private val closed = mutableStateListOf<Closed>()
   private var sequence = 0L
@@ -80,11 +81,13 @@ internal class Tabs(private val settings: SettingsStore, private val independent
       }
       stacks[id] = stack.distinct() + page
       entries.add(page)
+      fields.optLong("group").takeIf { it > 0 }?.let { groups[id] = it }
       if (fields.optBoolean("active")) active = id
       val file = fields.optString("anchor").takeIf { valid(it) && File(it).parent == path }
       positions[page.key()] = Place(fields.optInt("index").coerceIn(0, 10000000), fields.optInt("offset").coerceIn(0, 10000), file)
       sequence = maxOf(sequence, id)
     }
+    groups.values.toSet().forEach(::normalize)
     if (active == 0L) active = entries.firstOrNull()?.tab ?: 0L
   }
 
@@ -105,6 +108,7 @@ internal class Tabs(private val settings: SettingsStore, private val independent
       val path = tab.path ?: root
       if (isPrivate(tab.tab) || !valid(path)) return@forEach
       val fields = JSONObject().put("id", tab.tab).put("path", path).put("active", active == tab.tab)
+      groups[tab.tab]?.let { fields.put("group", it) }
       val paths = stacks[tab.tab].orEmpty().dropLast(1).map { it.path ?: root }.filter(::valid).takeLast(16)
       fields.put("history", JSONArray(paths))
       positions[tab.key()]?.let {
@@ -161,9 +165,31 @@ internal class Tabs(private val settings: SettingsStore, private val independent
     change(listOf(tab))
   }
 
-  fun switch(tab: Browser) {
+  fun cards() = entries.filter { it.tab > 0 && valid(it.path ?: root) }
+    .groupBy { groups[it.tab] ?: it.tab }.values.toList()
+
+  private fun normalize(group: Long) {
+    val members = groups.filterValues { it == group }.keys
+    val key = members.minOrNull() ?: return
+    if (members.size == 1) groups.remove(key) else members.forEach { groups[it] = key }
+  }
+
+  fun group(id: Long, target: Long? = null) {
+    val visible = cards().flatten().map { it.tab }
+    if (id !in visible || target == id || (target != null && target !in visible)) return
+    groups.remove(id)?.let(::normalize)
+    if (target != null) {
+      val group = groups[target] ?: target
+      groups[target] = group
+      groups[id] = group
+      normalize(group)
+    }
+    save()
+  }
+
+  fun switch(tab: Browser, resume: Boolean = false) {
     visible = false
-    if (tab.tab == active) return
+    if (!resume && tab.tab == active) return
     active = tab.tab
     save()
     change(stacks[active]?.takeIf { it.lastOrNull() == tab } ?: listOf(tab))
@@ -177,21 +203,26 @@ internal class Tabs(private val settings: SettingsStore, private val independent
   private fun remove(id: Long) {
     entries.removeAll { it.tab == id }
     stacks.remove(id)
+    groups.remove(id)?.let(::normalize)
     positions.keys.removeAll { it.first == id }
     if (isPrivate(id)) com.local.filemanager.data.ThumbnailLoader.clear()
   }
 
-  fun close(id: Long = active) {
+  fun close(id: Long = active, stayHome: Boolean = false) {
     val index = entries.indexOfFirst { it.tab == id }
     if (index < 0) return
     val stack = stacks[id].orEmpty()
     if (!isPrivate(id) && !settings.paused.value && stack.isNotEmpty()) {
-      closed.add(Closed(stack, positions[entries[index].key()]))
+      val sibling = groups[id]?.let { key -> groups.keys.firstOrNull { it != id && groups[it] == key } }
+      closed.add(Closed(stack, positions[entries[index].key()], sibling))
       if (closed.size > 12) closed.removeAt(0)
     }
     remove(id)
     if (active == id) {
-      if (entries.isEmpty()) {
+      if (stayHome) {
+        active = entries.getOrNull(index)?.takeUnless { isPrivate(it.tab) }?.tab
+          ?: entries.lastOrNull { !isPrivate(it.tab) }?.tab ?: 0L
+      } else if (entries.isEmpty()) {
         visible = false
         active = 0L
         change(emptyList())
@@ -205,6 +236,7 @@ internal class Tabs(private val settings: SettingsStore, private val independent
     item.position?.let { positions[item.stack.last().key()] = it }
     visible = false
     visit(item.stack)
+    item.sibling?.let { group(active, it) }
     change(item.stack)
   }
 

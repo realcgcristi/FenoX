@@ -31,6 +31,10 @@
     <string name="keyboard_extend">चयन बढाउनुहोस्</string>
     <string name="new_wii_drag">पृष्ठ बदल्न Wii च्यानल थिचिराखेर छेउमा तान्नुहोस्</string>
     <string name="blades_media">मिडिया</string>
+    <string name="palm_stack">यससँग समूह बनाउनुहोस्…</string>
+    <string name="palm_unstack">समूहबाट हटाउनुहोस्</string>
+    <string name="palm_launcher">लन्चर</string>
+    <string name="palm_cards">कार्ड दृश्य</string>
     <string name="wii_previews">च्यानलको पूर्वावलोकन</string>
     <string name="new_theme_music">थिम बदल्दा अब मेनुको सङ्गीत फेरि खोल्नु पर्दैन</string>
     <string name="new_music">मेनुको सङ्गीत र ध्वनि छुट्टाछुट्टै अन वा अफ गर्नुहोस्</string>

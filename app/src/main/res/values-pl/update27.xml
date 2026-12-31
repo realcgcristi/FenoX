@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Rozszerz zaznaczenie</string>
     <string name="new_wii_drag">Przytrzymaj kanał Wii i przeciągnij go do krawędzi, aby zmienić stronę</string>
     <string name="blades_media">Multimedia</string>
+    <string name="palm_stack">Połącz w stos z…</string>
+    <string name="palm_unstack">Usuń ze stosu</string>
+    <string name="palm_launcher">Program uruchamiający</string>
+    <string name="palm_cards">Widok kart</string>
     <string name="wii_previews">Podgląd kanałów</string>
     <string name="new_theme_music">Po zmianie motywu nie trzeba już ponownie włączać muzyki w menu</string>
     <string name="new_music">muzykę i dźwięki menu możesz włączać oddzielnie</string>

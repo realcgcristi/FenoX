@@ -51,3 +51,57 @@ Menu graphics (Memory, Active Downloads, Music, Pictures, Videos, Network Settin
 Navigation sounds (select, back, hover, menu open, games to media) converted to Ogg Vorbis with adjusted levels
 https://github.com/BearddOddity/X360-Dashboard/tree/9f58af56be53bba4ca12ba3dad1adb02b542ec21/Assets
 Xbox and the original dashboard artwork belong to Microsoft. FenoX is independent of Microsoft.
+
+Palm webOS
+
+All images below are bundled offline, unmodified except Tango SVG rasterization for Android.
+
+palm28_cabinet.png  https://github.com/webOS-ports/org.webosports.app.filemanager/blob/3ce3cda248556217a7d2cb7a4970e04f897268f3/icon.png is the 2014 replacement launcher logo by Herrie  https://github.com/webOS-ports/org.webosports.app.filemanager/commit/159c02654f3c5aeac6e89e293ccd07d55cd43275 from webOS Ports File Manager  https://github.com/webOS-ports/org.webosports.app.filemanager, Apache 2.0. The project's original icons are credited to VisualPharm  https://visualpharm.com/.
+Open webOS artwork, Apache License 2.0. Original paths and pinned repository revisions follow. Luna System Manager copyright 2008-2013 LG Electronics Inc. Luna System UI, Calendar and Notes copyright 2010-2013 LG Electronics Inc.
+  palm28_photo.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/lib/luna/system/luna-systemui/app/FilePicker/images/empty-photo-library.png
+  palm28_music.png  https://github.com/openwebos/luna-systemui/blob/75def237510fbabeb44e7a40fa74726802bd5698/app/FilePicker/images/empty-folder-audio.png
+  palm28_video.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/palm/applications/com.palm.app.videoplayer/icon-256x256.png
+  palm28_paper.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/lib/luna/system/luna-systemui/app/FilePicker/images/empty-folder-other.png
+  palm28_app.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/default-app-icon.png
+  palm28_calendar.png  https://github.com/openwebos/core-apps/blob/995429e729f72c38f4f49771d58b3ff5f021f36b/com.palm.app.calendar/images/icon.png
+  palm28_clock.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/palm/applications/com.palm.app.dateandtime/icon-256x256.png
+  palm28_tags.png  https://github.com/openwebos/core-apps/blob/995429e729f72c38f4f49771d58b3ff5f021f36b/com.palm.app.notes/icon.png
+  palm28_globe.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/palm/applications/com.palm.app.browser/icon-256x256.png
+  palm28_wireless.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/palm/applications/com.palm.app.network/images/net_portal_256.png
+  palm28_search.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/palm/applications/com.palm.app.searchpreferences/icon-256x256.png
+  palm28_display.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/palm/applications/com.palm.app.screenlock/icon-256x256.png
+  palm28_info.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/palm/applications/com.palm.app.deviceinfo/icon-256x256.png
+  palm28_compass.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/palm/applications/com.palm.app.location/icon-256x256.png
+  palm28_pdf.png  https://github.com/openwebos/luna-systemui/blob/75def237510fbabeb44e7a40fa74726802bd5698/app/FilePicker/images/icon-pdf-alt.png
+  palm28_launcher.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/launcher3/launcher-icon-72.png
+  palm28_grain.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/launcher3/launcher-bg64.png
+  palm28_glow.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/launcher3/launcher-touch-feedback.png
+  palm28_dock.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/launcher3/quicklaunch-bg.png
+  palm28_magnifier.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/launcher3/search-button-launcher.png
+  palm28_pill.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/search-pill.png
+  palm28_chevron.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/menu-arrow.png
+  palm28_battery0.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-0.png
+  palm28_battery1.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-1.png
+  palm28_battery2.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-2.png
+  palm28_battery3.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-3.png
+  palm28_battery4.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-4.png
+  palm28_battery5.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-5.png
+  palm28_battery6.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-6.png
+  palm28_battery7.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-7.png
+  palm28_battery8.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-8.png
+  palm28_battery9.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-9.png
+  palm28_battery10.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/battery-10.png
+  palm28_wifi.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/statusBar/wifi-3.png
+  palm28_next.png  https://github.com/openwebos/luna-sysmgr/blob/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/images/launcher3/dark-arrow-right.png
+  palm28_tasks.png  https://github.com/openwebos/image-assets/blob/c4fc6d761deb548b492735683efed1718935ed71/lib/luna/system/luna-applauncher/images/tasks-list.png
+Tango Icon Library 0.8.90  https://deb.debian.org/debian/pool/main/t/tango-icon-theme/tango-icon-theme_0.8.90.orig.tar.gz, public domain. The following SVGs are included as 144px PNGs.
+  palm28_downloads.png from scalable/actions/go-down.svg
+  palm28_monitor.png from scalable/apps/utilities-system-monitor.svg
+  palm28_trash.png from scalable/places/user-trash.svg
+  palm28_settings.png from scalable/categories/preferences-system.svg
+  palm28_folder.png from scalable/places/folder.svg
+  palm28_smart.png from scalable/places/folder-saved-search.svg
+  palm28_archive.png from scalable/mimetypes/package-x-generic.svg
+Native Azalea  https://commons.wikimedia.org/wiki/File:Native_Azalea.jpg by Alabama Extension, CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/. palm28_azalea.jpg is the Wikimedia Commons 1920px thumbnail.
+Panel and tap-to-share sounds, Open webOS Luna System Manager (Apache 2.0, see Apache.txt)
+https://github.com/openwebos/luna-sysmgr/tree/1393f0af5dd8d9f0e9cc79627f4acb226f8c8d45/sounds

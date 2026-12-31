@@ -32,6 +32,10 @@
     <string name="keyboard_extend">Расширить выделение</string>
     <string name="new_wii_drag">Удерживайте канал Wii и перетащите его к краю экрана, чтобы сменить страницу</string>
     <string name="blades_media">Медиа</string>
+    <string name="palm_stack">Собрать в стопку с…</string>
+    <string name="palm_unstack">Убрать из стопки</string>
+    <string name="palm_launcher">Меню приложений</string>
+    <string name="palm_cards">Режим карточек</string>
     <string name="wii_previews">Предпросмотр каналов</string>
     <string name="new_theme_music">После смены темы больше не нужно заново включать музыку меню</string>
     <string name="new_music">музыку и звуки меню можно включать по отдельности</string>

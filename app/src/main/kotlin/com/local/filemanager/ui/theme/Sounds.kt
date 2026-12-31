@@ -87,6 +87,14 @@ internal class Sounds(private val view: View) : SoundEffect {
         hover = sample(R.raw.blade28_hover)
         scroll = hover
       }
+      Style.Palm -> {
+        tap = sample(R.raw.palm28_panel)
+        enter = sample(R.raw.palm28_tap)
+        exit = tap
+        page = tap
+        edit = tap
+        done = enter
+      }
       Style.Xmb -> {
         tap = sample(R.raw.xmb_move)
         enter = sample(R.raw.xmb_open)

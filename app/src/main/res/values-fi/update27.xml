@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Laajenna valintaa</string>
     <string name="new_wii_drag">Vaihda sivua pitämällä Wii-kanavaa painettuna ja vetämällä se reunaan</string>
     <string name="blades_media">Media</string>
+    <string name="palm_stack">Pinoa tämän kanssa…</string>
+    <string name="palm_unstack">Poista pinosta</string>
+    <string name="palm_launcher">Käynnistysohjelma</string>
+    <string name="palm_cards">Korttinäkymä</string>
     <string name="wii_previews">Kanavien esikatselut</string>
     <string name="new_theme_music">Valikkomusiikkia ei enää tarvitse ottaa uudelleen käyttöön teeman vaihdon jälkeen</string>
     <string name="new_music">valikon musiikin ja äänet voi kytkeä erikseen päälle ja pois</string>

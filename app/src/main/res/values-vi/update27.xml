@@ -31,6 +31,10 @@
     <string name="keyboard_extend">Mở rộng vùng chọn</string>
     <string name="new_wii_drag">Nhấn giữ một kênh Wii rồi kéo đến cạnh màn hình để chuyển trang</string>
     <string name="blades_media">Nội dung đa phương tiện</string>
+    <string name="palm_stack">Nhóm với…</string>
+    <string name="palm_unstack">Tách khỏi nhóm</string>
+    <string name="palm_launcher">Trình khởi chạy</string>
+    <string name="palm_cards">Chế độ xem thẻ</string>
     <string name="wii_previews">Xem trước kênh</string>
     <string name="new_theme_music">Không cần bật lại nhạc menu khi đổi giao diện</string>
     <string name="new_music">bật hoặc tắt riêng nhạc nền và âm thanh menu</string>
