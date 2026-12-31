@@ -57,6 +57,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -383,8 +384,9 @@ internal fun MediaContent(
           color = FmMediaSubLabel,
           modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
         )
+        val span by remember(grid) { derivedStateOf { grid.layoutInfo.maxSpan } }
         for (option in SettingsStore.MIN_GRID_COLUMNS..limit) {
-          val selected = option == (if (columns > 0) columns else grid.layoutInfo.maxSpan)
+          val selected = option == (if (columns > 0) columns else span)
           DropdownMenuItem(
             text = {
               Text(
