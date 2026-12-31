@@ -456,7 +456,7 @@ private fun Destinations(settingsStore: SettingsStore) {
 
 private fun TransitionMode.screenTransition(direction: Int, back: Boolean, metro: Boolean): ContentTransform {
   if (this == TransitionMode.Instant) return EnterTransition.None togetherWith ExitTransition.None
-  if (metro) return fadeIn(tween(115, 145)) togetherWith fadeOut(tween(125, 196))
+  if (metro) return fadeIn(tween(105, 235)) togetherWith fadeOut(tween(110, 169))
   val shift = spring<androidx.compose.ui.unit.IntOffset>(0.95f, 510f)
   val depth = spring<Float>(1f, 480f)
   val reveal = scaleIn(depth, initialScale = 0.96f) + fadeIn(depth)

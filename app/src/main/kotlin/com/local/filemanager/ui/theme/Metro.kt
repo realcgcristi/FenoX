@@ -165,7 +165,7 @@ internal fun Modifier.turn(row: Int = 0): Modifier {
   val wait = row.coerceAtMost(3) * 55
   val degrees by transition.animateFloat(
     transitionSpec = {
-      if (targetState == EnterExitState.Visible) tween(500, 175 + wait, CubicBezierEasing(.21f, .54f, .24f, 1f))
+      if (targetState == EnterExitState.Visible) tween(500, 230 + wait, CubicBezierEasing(.22f, .46f, .24f, 1f))
       else tween(333, wait, CubicBezierEasing(.51f, .04f, .87f, .46f))
     }, label = "turnstile",
   ) {
@@ -179,7 +179,8 @@ internal fun Modifier.turn(row: Int = 0): Modifier {
   return graphicsLayer {
     rotationY = if (rtl) -degrees else degrees
     transformOrigin = TransformOrigin(if (rtl) 1.052f else -.052f, .5f)
-    cameraDistance = size.width.coerceAtLeast(1f) * 1.8f
+    // android projects each camera unit as 72 points.
+    cameraDistance = (size.width * 3f / 72f).coerceAtLeast(8f)
   }
 }
 
