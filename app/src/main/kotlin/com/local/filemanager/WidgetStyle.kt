@@ -99,6 +99,7 @@ internal class WidgetStyle(
       "tag" -> R.drawable.ds27_friends
       else -> R.drawable.ds27_activity
     }
+    Style.Walkman -> com.local.filemanager.ui.home.walkmanArt(symbol) ?: 0
     Style.Palm, Style.Blades -> {
       val key = when (symbol) {
         "volume", "analysis" -> "drive"
