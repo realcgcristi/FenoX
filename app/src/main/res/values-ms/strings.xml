@@ -827,4 +827,8 @@
     <string name="new_zip_preview">Pratonton fail dalam arkib ZIP sebelum mengekstraknya.</string>
     <string name="new_companions">Sertakan sari kata dan lirik lagu apabila anda menamakan semula atau mengalihkan fail.</string>
     <string name="new_compare">Bandingkan dua fail teks sebelum menggantikan salah satunya.</string>
+    <string name="skip_identical">Langkau fail yang serupa sepenuhnya</string>
+    <string name="skip_identical_hint">Bandingkan fail yang mempunyai nama sama bait demi bait semasa penyalinan ini. Semak sebarang perbezaan.</string>
+    <string name="paste_unmatched">Tiada padanan tepat. Pilih cara untuk meneruskan.</string>
+    <string name="undo_replaced">Item yang digantikan dipulihkan daripada tong sampah. Jika salah satu versi telah berubah atau tiada, pasangan itu akan dilangkau.</string>
 </resources>

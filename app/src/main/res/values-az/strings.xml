@@ -833,4 +833,8 @@
     <string name="new_zip_preview">ZIP arxivindəki faylları çıxarmazdan əvvəl önizləyin.</string>
     <string name="new_companions">Faylların adını dəyişəndə və ya onları köçürəndə altyazıları və mahnı sözlərini də onlarla birlikdə saxlayın.</string>
     <string name="new_compare">İki mətn faylından birini əvəz etməzdən əvvəl onları müqayisə edin.</string>
+    <string name="skip_identical">Eyni məzmunlu faylları ötür</string>
+    <string name="skip_identical_hint">Bu köçürmə zamanı eyniadlı faylları bayt-bayt müqayisə edin. Fərqləri nəzərdən keçirin.</string>
+    <string name="paste_unmatched">Tam uyğunluq tapılmadı. Necə davam edəcəyinizi seçin.</string>
+    <string name="undo_replaced">Əvəz edilmiş elementlər zibil qutusundan bərpa olunur. Versiyalardan biri dəyişibsə və ya yoxdursa, həmin cüt ötürülür.</string>
 </resources>

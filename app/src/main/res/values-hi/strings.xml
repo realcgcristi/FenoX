@@ -832,4 +832,8 @@
     <string name="new_zip_preview">ZIP से फ़ाइलें एक्सट्रैक्ट करने से पहले उनकी झलक देखें।</string>
     <string name="new_companions">फ़ाइलों का नाम बदलते या उन्हें दूसरी जगह ले जाते समय सबटाइटल और गाने के बोल भी साथ रखें।</string>
     <string name="new_compare">दो टेक्स्ट फ़ाइलों में से एक को बदलने से पहले दोनों की तुलना करें।</string>
+    <string name="skip_identical">एक जैसी फ़ाइलें छोड़ें</string>
+    <string name="skip_identical_hint">इस बार कॉपी करते समय एक ही नाम वाली फ़ाइलों की बाइट दर बाइट तुलना करें। कोई भी अंतर हो तो उसकी समीक्षा करें।</string>
+    <string name="paste_unmatched">हूबहू मेल नहीं मिला। आगे बढ़ने का तरीका चुनें।</string>
+    <string name="undo_replaced">बदले गए आइटम ट्रैश से वापस आ जाएँगे। अगर कोई भी वर्शन बदल गया है या मौजूद नहीं है, तो उस जोड़ी को छोड़ दिया जाएगा।</string>
 </resources>

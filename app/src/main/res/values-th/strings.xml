@@ -827,4 +827,8 @@
     <string name="new_zip_preview">ดูตัวอย่างไฟล์ใน ZIP ก่อนแตกไฟล์</string>
     <string name="new_companions">เปลี่ยนชื่อหรือย้ายไฟล์พร้อมกับคำบรรยายและเนื้อเพลง</string>
     <string name="new_compare">เปรียบเทียบไฟล์ข้อความสองไฟล์ก่อนแทนที่ไฟล์ใดไฟล์หนึ่ง</string>
+    <string name="skip_identical">ข้ามไฟล์ที่เหมือนกันทุกประการ</string>
+    <string name="skip_identical_hint">เปรียบเทียบไฟล์ชื่อเดียวกันทีละไบต์ในการคัดลอกครั้งนี้ แล้วตรวจสอบส่วนที่ต่างกัน</string>
+    <string name="paste_unmatched">ไม่พบไฟล์ที่ตรงกันทุกประการ เลือกวิธีดำเนินการต่อ</string>
+    <string name="undo_replaced">ระบบจะกู้คืนรายการที่ถูกแทนที่จากถังขยะ หากเวอร์ชันใดเวอร์ชันหนึ่งเปลี่ยนไปหรือหายไป ระบบจะข้ามคู่นั้น</string>
 </resources>

@@ -576,4 +576,8 @@
     <string name="new_zip_preview">Previzualizează fișierele dintr-o arhivă ZIP înainte de a le extrage.</string>
     <string name="new_companions">Redenumește sau mută fișierele împreună cu subtitrările și versurile lor.</string>
     <string name="new_compare">Compară două fișiere text înainte de a înlocui unul dintre ele.</string>
+    <string name="skip_identical">Omite fișierele identice</string>
+    <string name="skip_identical_hint">La această copiere, compară fișierele cu același nume octet cu octet. Verifică diferențele.</string>
+    <string name="paste_unmatched">Fișierele nu coincid exact. Alege cum continui.</string>
+    <string name="undo_replaced">Elementele înlocuite sunt restabilite din coș. Dacă una dintre versiuni s-a schimbat sau lipsește, perechea este omisă.</string>
 </resources>

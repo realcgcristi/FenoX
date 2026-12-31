@@ -833,4 +833,8 @@
     <string name="new_zip_preview">ZIP ගොනුවක ඇති ගොනු උපුටා ගැනීමට පෙර ඒවායේ පෙරදසුන් බලන්න.</string>
     <string name="new_companions">ගොනු නැවත නම් කරන විට හෝ ගෙන යන විට උපසිරැසි සහ ගීත පදත් ඒ සමඟ තබා ගන්න.</string>
     <string name="new_compare">පෙළ ගොනු දෙකෙන් එකක් ප්‍රතිස්ථාපනය කිරීමට පෙර දෙකම සසඳන්න.</string>
+    <string name="skip_identical">සම්පූර්ණයෙන්ම සමාන ගොනු මඟ හරින්න</string>
+    <string name="skip_identical_hint">මෙවර පිටපත් කිරීමේදී එකම නම ඇති ගොනු බයිටයෙන් බයිටය සසඳන්න. වෙනස්කම් පරීක්ෂා කරන්න.</string>
+    <string name="paste_unmatched">හරියටම ගැළපෙන ගොනුවක් හමු නොවීය. ඉදිරියට යන ආකාරය තෝරන්න.</string>
+    <string name="undo_replaced">ප්‍රතිස්ථාපනය කළ අයිතම කුණු කූඩයෙන් යළි ලබා ගනී. එක් අනුවාදයක් හෝ වෙනස් වී ඇත්නම් හෝ අස්ථානගත වී ඇත්නම් එම යුගලය මඟ හරිනු ඇත.</string>
 </resources>

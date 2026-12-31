@@ -827,4 +827,8 @@
     <string name="new_zip_preview">Xem trước các tệp trong tệp ZIP trước khi giải nén.</string>
     <string name="new_companions">Đổi tên hoặc di chuyển tệp cùng với phụ đề và lời bài hát đi kèm.</string>
     <string name="new_compare">So sánh hai tệp văn bản trước khi thay thế một trong hai.</string>
+    <string name="skip_identical">Bỏ qua các tệp giống hệt nhau</string>
+    <string name="skip_identical_hint">So sánh từng byte của các tệp trùng tên trong lần sao chép này. Xem lại các điểm khác nhau.</string>
+    <string name="paste_unmatched">Không tìm thấy tệp khớp hoàn toàn. Chọn cách tiếp tục.</string>
+    <string name="undo_replaced">Các mục bị thay thế sẽ được khôi phục từ thùng rác. Nếu một trong hai phiên bản đã thay đổi hoặc không còn, cặp đó sẽ được bỏ qua.</string>
 </resources>

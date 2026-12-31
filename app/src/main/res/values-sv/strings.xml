@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Förhandsgranska filerna i en ZIP-fil innan du packar upp dem.</string>
     <string name="new_companions">Låt undertexter och låttexter följa med när du byter namn på eller flyttar filer.</string>
     <string name="new_compare">Jämför två textfiler innan du ersätter en av dem.</string>
+    <string name="skip_identical">Hoppa över identiska filer</string>
+    <string name="skip_identical_hint">Jämför filer med samma namn byte för byte under den här kopieringen. Granska eventuella skillnader.</string>
+    <string name="paste_unmatched">Ingen exakt matchning hittades. Välj hur du vill fortsätta.</string>
+    <string name="undo_replaced">Ersatta objekt återställs från papperskorgen. Om någon av versionerna har ändrats eller saknas hoppas det paret över.</string>
 </resources>

@@ -838,4 +838,8 @@
     <string name="new_zip_preview">Pregledajte datoteke u ZIP arhivi pre raspakivanja.</string>
     <string name="new_companions">Zadržite titlove i tekstove pesama uz datoteke koje preimenujete ili premeštate.</string>
     <string name="new_compare">Uporedite dve tekstualne datoteke pre nego što jednu zamenite.</string>
+    <string name="skip_identical">Preskoči identične datoteke</string>
+    <string name="skip_identical_hint">Pri ovom kopiranju uporedite istoimene datoteke bajt po bajt. Pregledajte razlike.</string>
+    <string name="paste_unmatched">Nema potpunog podudaranja. Izaberite kako da nastavite.</string>
+    <string name="undo_replaced">Zamenjene stavke se vraćaju iz otpada. Ako je neka verzija izmenjena ili nedostaje, taj par se preskače.</string>
 </resources>

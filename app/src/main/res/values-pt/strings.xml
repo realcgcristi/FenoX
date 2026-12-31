@@ -838,4 +838,8 @@
     <string name="new_zip_preview">Veja uma prévia dos arquivos de um ZIP antes de extraí-los.</string>
     <string name="new_companions">Ao renomear ou mover arquivos, inclua também as legendas e as letras das músicas.</string>
     <string name="new_compare">Compare dois arquivos de texto antes de substituir um deles.</string>
+    <string name="skip_identical">Pular arquivos idênticos</string>
+    <string name="skip_identical_hint">Nesta cópia, compare os arquivos com o mesmo nome byte a byte. Confira as diferenças.</string>
+    <string name="paste_unmatched">Nenhuma correspondência exata. Escolha como continuar.</string>
+    <string name="undo_replaced">Os itens substituídos são restaurados da lixeira. Se uma das versões tiver sido alterada ou estiver faltando, o par será ignorado.</string>
 </resources>

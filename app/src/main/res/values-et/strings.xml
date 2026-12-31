@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Vaata ZIP-arhiivis olevate failide eelvaadet enne lahtipakkimist.</string>
     <string name="new_companions">Hoia subtiitrid ja laulusõnad koos failidega, mille nime muudad või mida teisaldad.</string>
     <string name="new_compare">Võrdle kaht tekstifaili enne ühe asendamist.</string>
+    <string name="skip_identical">Jäta identsed failid vahele</string>
+    <string name="skip_identical_hint">Võrdle selle kopeerimise ajal samanimelisi faile bait baidi haaval. Vaata erinevused üle.</string>
+    <string name="paste_unmatched">Täpset vastet ei leitud. Vali, kuidas jätkata.</string>
+    <string name="undo_replaced">Asendatud üksused taastatakse prügikastist. Kui üks versioonidest on muutunud või puudub, jäetakse see paar vahele.</string>
 </resources>

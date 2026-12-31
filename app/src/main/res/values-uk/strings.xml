@@ -844,4 +844,8 @@
     <string name="new_zip_preview">Переглядайте файли в ZIP-архіві до розпакування.</string>
     <string name="new_companions">Перейменовуйте або переміщуйте файли разом із субтитрами й текстами пісень.</string>
     <string name="new_compare">Порівняйте два текстові файли, перш ніж замінити один із них.</string>
+    <string name="skip_identical">Пропускати однакові файли</string>
+    <string name="skip_identical_hint">Під час цього копіювання порівнюйте однойменні файли побайтово. Перегляньте відмінності.</string>
+    <string name="paste_unmatched">Точного збігу не знайдено. Виберіть, як продовжити.</string>
+    <string name="undo_replaced">Замінені об’єкти відновлюються з кошика. Якщо одна з версій змінилася або відсутня, цю пару буде пропущено.</string>
 </resources>

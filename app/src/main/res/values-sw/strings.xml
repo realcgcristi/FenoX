@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Hakiki faili zilizo ndani ya ZIP kabla ya kuzitoa.</string>
     <string name="new_companions">Unapobadili majina ya faili au kuzihamisha, jumuisha pia manukuu na maneno ya nyimbo.</string>
     <string name="new_compare">Linganisha faili mbili za maandishi kabla ya kubadilisha moja na nyingine.</string>
+    <string name="skip_identical">Ruka faili zinazofanana kabisa</string>
+    <string name="skip_identical_hint">Wakati wa kunakili, linganisha faili zenye jina sawa baiti kwa baiti. Kagua tofauti zozote.</string>
+    <string name="paste_unmatched">Hakuna faili inayolingana kabisa. Chagua jinsi ya kuendelea.</string>
+    <string name="undo_replaced">Vipengee vilivyobadilishwa vitarejeshwa kutoka kwenye tupio. Ikiwa toleo moja limebadilika au halipo, jozi hiyo itarukwa.</string>
 </resources>

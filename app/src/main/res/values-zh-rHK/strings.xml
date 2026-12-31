@@ -826,4 +826,8 @@
     <string name="new_zip_preview">解壓縮前先預覽 ZIP 壓縮檔內的檔案。</string>
     <string name="new_companions">重新命名或移動檔案時，一併處理相關的字幕和歌詞。</string>
     <string name="new_compare">先比較兩個文字檔，再取代其中一個。</string>
+    <string name="skip_identical">略過完全相同的檔案</string>
+    <string name="skip_identical_hint">今次複製時逐位元組比較同名檔案，並查看差異。</string>
+    <string name="paste_unmatched">找不到完全相同的檔案。請選擇處理方式。</string>
+    <string name="undo_replaced">被取代的項目會從垃圾桶還原。如果其中一個版本已更改或遺失，便會略過這一對。</string>
 </resources>

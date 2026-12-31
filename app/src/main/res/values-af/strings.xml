@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Bekyk ’n voorskou van lêers in ’n ZIP-argief voordat jy dit uitpak.</string>
     <string name="new_companions">Hou onderskrifte en liedjietekste by die lêers wat jy hernoem of skuif.</string>
     <string name="new_compare">Vergelyk twee tekslêers voordat jy een vervang.</string>
+    <string name="skip_identical">Slaan identiese lêers oor</string>
+    <string name="skip_identical_hint">Vergelyk lêers met dieselfde naam greep vir greep tydens hierdie kopieeraksie. Gaan enige verskille na.</string>
+    <string name="paste_unmatched">Geen presiese pasmaat gevind nie. Kies hoe om voort te gaan.</string>
+    <string name="undo_replaced">Vervangde items word uit die asblik herstel. As een van die weergawes verander het of ontbreek, word daardie paar oorgeslaan.</string>
 </resources>

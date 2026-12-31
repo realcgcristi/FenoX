@@ -838,4 +838,8 @@
     <string name="new_zip_preview">Prévisualisez les fichiers d’une archive ZIP avant de les extraire.</string>
     <string name="new_companions">Gardez les sous-titres et les paroles avec les fichiers que vous renommez ou déplacez.</string>
     <string name="new_compare">Comparez deux fichiers texte avant de remplacer l’un d’eux.</string>
+    <string name="skip_identical">Ignorer les fichiers identiques</string>
+    <string name="skip_identical_hint">Pour cette copie, comparez les fichiers de même nom octet par octet. Examinez les différences.</string>
+    <string name="paste_unmatched">Aucune correspondance exacte. Choisissez comment continuer.</string>
+    <string name="undo_replaced">Les éléments remplacés sont restaurés depuis la corbeille. Si l’une des versions a changé ou n’existe plus, la paire est ignorée.</string>
 </resources>

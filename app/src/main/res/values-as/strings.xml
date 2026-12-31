@@ -833,4 +833,8 @@
     <string name="new_zip_preview">ZIPৰ ভিতৰত থকা ফাইলবোৰ এক্সট্ৰেক্ট কৰাৰ আগতে পূৰ্বদৰ্শন কৰক।</string>
     <string name="new_companions">ফাইলৰ নাম সলালে বা ফাইল স্থানান্তৰ কৰিলে উপশিৰোনামা আৰু গীতৰ কথাও লগত ৰাখক।</string>
     <string name="new_compare">দুটা পাঠ ফাইলৰ এটা সলনি কৰাৰ আগতে দুয়োটা তুলনা কৰক।</string>
+    <string name="skip_identical">হুবহু একে ফাইল এৰক</string>
+    <string name="skip_identical_hint">এইবাৰ কপি কৰোঁতে একে নামৰ ফাইলবোৰ বাইট অনুসৰি তুলনা কৰক। পাৰ্থক্যবোৰ পৰ্যালোচনা কৰক।</string>
+    <string name="paste_unmatched">হুবহু মিল পোৱা নগ’ল। কেনেকৈ আগবাঢ়িব বাছনি কৰক।</string>
+    <string name="undo_replaced">সলনি কৰা বস্তুবোৰ ট্ৰেশ্বৰ পৰা ঘূৰাই অনা হ’ব। দুয়োটা সংস্কৰণৰ যিকোনো এটা সলনি হ’লে বা নাথাকিলে সেই যোৰটো এৰি দিয়া হ’ব।</string>
 </resources>

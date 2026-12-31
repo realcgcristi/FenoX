@@ -832,4 +832,8 @@
     <string name="new_zip_preview">Bekijk een voorbeeld van bestanden in een ZIP-archief voordat je ze uitpakt.</string>
     <string name="new_companions">Houd ondertitels en songteksten bij de bijbehorende bestanden als je die hernoemt of verplaatst.</string>
     <string name="new_compare">Vergelijk twee tekstbestanden voordat je er een vervangt.</string>
+    <string name="skip_identical">Identieke bestanden overslaan</string>
+    <string name="skip_identical_hint">Vergelijk bij deze kopieeractie bestanden met dezelfde naam byte voor byte. Bekijk eventuele verschillen.</string>
+    <string name="paste_unmatched">Geen exacte overeenkomst gevonden. Kies hoe je verder wilt gaan.</string>
+    <string name="undo_replaced">Vervangen items worden teruggezet uit de prullenbak. Als een van beide versies gewijzigd is of ontbreekt, wordt dat paar overgeslagen.</string>
 </resources>

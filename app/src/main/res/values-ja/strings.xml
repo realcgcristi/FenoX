@@ -826,4 +826,8 @@
     <string name="new_zip_preview">ZIP 内のファイルを展開する前にプレビューできます。</string>
     <string name="new_companions">ファイルの名前を変更したり移動したりするときに、字幕や歌詞も一緒に処理できます。</string>
     <string name="new_compare">テキストファイルを置き換える前に、2 つのファイルを比較できます。</string>
+    <string name="skip_identical">同一のファイルをスキップ</string>
+    <string name="skip_identical_hint">今回のコピーでは同名のファイルをバイト単位で比較します。違いがあれば確認してください。</string>
+    <string name="paste_unmatched">完全には一致しませんでした。処理方法を選んでください。</string>
+    <string name="undo_replaced">置き換えられた項目をごみ箱から復元します。どちらかのバージョンが変更されたか見つからない場合は、その組をスキップします。</string>
 </resources>

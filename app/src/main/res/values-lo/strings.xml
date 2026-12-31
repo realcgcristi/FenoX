@@ -827,4 +827,8 @@
     <string name="new_zip_preview">ເບິ່ງຕົວຢ່າງໄຟລ໌ໃນ ZIP ກ່ອນແຕກໄຟລ໌.</string>
     <string name="new_companions">ເກັບຄຳບັນຍາຍ ແລະ ເນື້ອເພງໄວ້ນຳໄຟລ໌ເມື່ອປ່ຽນຊື່ ຫຼື ຍ້າຍໄຟລ໌.</string>
     <string name="new_compare">ປຽບທຽບໄຟລ໌ຂໍ້ຄວາມສອງໄຟລ໌ກ່ອນແທນທີ່ໄຟລ໌ໃດໜຶ່ງ.</string>
+    <string name="skip_identical">ຂ້າມໄຟລ໌ທີ່ຄືກັນທຸກຢ່າງ</string>
+    <string name="skip_identical_hint">ໃນການສຳເນົາຄັ້ງນີ້ ໃຫ້ປຽບທຽບໄຟລ໌ຊື່ດຽວກັນເທື່ອລະໄບຕ໌ ແລະ ກວດເບິ່ງຄວາມແຕກຕ່າງ.</string>
+    <string name="paste_unmatched">ບໍ່ພົບໄຟລ໌ທີ່ກົງກັນທຸກຢ່າງ. ເລືອກວິທີດຳເນີນການຕໍ່.</string>
+    <string name="undo_replaced">ລາຍການທີ່ຖືກແທນທີ່ຈະຖືກກູ້ຄືນຈາກຖັງຂີ້ເຫຍື້ອ. ຖ້າເວີຊັນໃດໜຶ່ງປ່ຽນໄປ ຫຼື ຫາຍໄປ ຄູ່ນັ້ນຈະຖືກຂ້າມ.</string>
 </resources>

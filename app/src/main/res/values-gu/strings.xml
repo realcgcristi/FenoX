@@ -833,4 +833,8 @@
     <string name="new_zip_preview">ZIPમાંની ફાઇલો એક્સટ્રૅક્ટ કરતાં પહેલાં તેમનું પૂર્વાવલોકન જુઓ.</string>
     <string name="new_companions">ફાઇલોનું નામ બદલતી વખતે કે તેમને ખસેડતી વખતે સબટાઇટલ અને ગીતના શબ્દો પણ સાથે રાખો.</string>
     <string name="new_compare">બે ટેક્સ્ટ ફાઇલમાંથી એકને બદલતાં પહેલાં બંનેની સરખામણી કરો.</string>
+    <string name="skip_identical">સમાન સામગ્રીવાળી ફાઇલો છોડો</string>
+    <string name="skip_identical_hint">આ વખતે કૉપિ કરતી વખતે એક જ નામની ફાઇલોની બાઇટ પ્રમાણે સરખામણી કરો. તફાવતો તપાસો.</string>
+    <string name="paste_unmatched">સંપૂર્ણ મેળ મળ્યો નથી. આગળ કેવી રીતે વધવું તે પસંદ કરો.</string>
+    <string name="undo_replaced">બદલેલી આઇટમ ટ્રૅશમાંથી પાછી આવશે. કોઈ એક વર્ઝન બદલાયું હોય કે ન મળે તો તે જોડી છોડવામાં આવશે.</string>
 </resources>

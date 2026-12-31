@@ -839,4 +839,8 @@
     <string name="new_zip_preview">Priekšskatiet failus ZIP arhīvā pirms to atspiešanas.</string>
     <string name="new_companions">Pārdēvējot vai pārvietojot failus, saglabājiet kopā ar tiem subtitrus un dziesmu vārdus.</string>
     <string name="new_compare">Salīdziniet divus teksta failus, pirms aizstājat kādu no tiem.</string>
+    <string name="skip_identical">Izlaist identiskus failus</string>
+    <string name="skip_identical_hint">Šajā kopēšanas reizē salīdziniet failus ar vienādiem nosaukumiem pa baitam. Pārskatiet atšķirības.</string>
+    <string name="paste_unmatched">Precīza atbilstība nav atrasta. Izvēlieties, kā turpināt.</string>
+    <string name="undo_replaced">Aizstātie vienumi tiek atjaunoti no atkritnes. Ja kāda no versijām ir mainīta vai tās trūkst, šis pāris tiek izlaists.</string>
 </resources>

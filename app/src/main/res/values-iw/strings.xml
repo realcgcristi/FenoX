@@ -838,4 +838,8 @@
     <string name="new_zip_preview">אפשר לראות תצוגה מקדימה של קבצים בארכיון ZIP לפני החילוץ.</string>
     <string name="new_companions">כשמעבירים קבצים או משנים את שמם, אפשר לשמור איתם את הכתוביות ואת מילות השירים.</string>
     <string name="new_compare">אפשר להשוות בין שני קובצי טקסט לפני שמחליפים אחד מהם.</string>
+    <string name="skip_identical">דילוג על קבצים זהים</string>
+    <string name="skip_identical_hint">בהעתקה הזו תתבצע השוואה של קבצים בעלי שם זהה בית אחר בית. אפשר לבדוק את ההבדלים.</string>
+    <string name="paste_unmatched">לא נמצאה התאמה מדויקת. יש לבחור איך להמשיך.</string>
+    <string name="undo_replaced">הפריטים שהוחלפו ישוחזרו מהאשפה. אם אחת הגרסאות השתנתה או חסרה, המערכת תדלג על הזוג הזה.</string>
 </resources>

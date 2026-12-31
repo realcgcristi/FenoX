@@ -845,4 +845,8 @@
     <string name="new_zip_preview">Prieš išskleisdami failus peržiūrėkite juos ZIP archyve.</string>
     <string name="new_companions">Pervardydami ar perkeldami failus, kartu išsaugokite subtitrus ir dainų žodžius.</string>
     <string name="new_compare">Prieš pakeisdami vieną iš dviejų teksto failų, juos palyginkite.</string>
+    <string name="skip_identical">Praleisti identiškus failus</string>
+    <string name="skip_identical_hint">Šį kartą kopijuodami palyginkite to paties pavadinimo failus po vieną baitą. Peržiūrėkite skirtumus.</string>
+    <string name="paste_unmatched">Tikslaus atitikmens nerasta. Pasirinkite, kaip tęsti.</string>
+    <string name="undo_replaced">Pakeisti elementai atkuriami iš šiukšliadėžės. Jei kuri nors versija pakeista arba jos trūksta, ta pora praleidžiama.</string>
 </resources>

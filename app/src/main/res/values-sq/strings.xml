@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Shiko parapamjen e skedarëve në një arkiv ZIP para se t’i nxjerrësh.</string>
     <string name="new_companions">Kur riemërton ose zhvendos skedarë, përfshi edhe titrat dhe tekstet e këngëve.</string>
     <string name="new_compare">Krahaso dy skedarë teksti para se të zëvendësosh njërin prej tyre.</string>
+    <string name="skip_identical">Anashkalo skedarët identikë</string>
+    <string name="skip_identical_hint">Gjatë këtij kopjimi, krahasoni skedarët me të njëjtin emër bajt për bajt. Shqyrtoni dallimet.</string>
+    <string name="paste_unmatched">Nuk u gjet përputhje e plotë. Zgjidhni si të vazhdoni.</string>
+    <string name="undo_replaced">Artikujt e zëvendësuar rikthehen nga koshi. Nëse njëri nga versionet ka ndryshuar ose mungon, ai çift anashkalohet.</string>
 </resources>

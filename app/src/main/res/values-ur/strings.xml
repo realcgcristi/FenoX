@@ -833,4 +833,8 @@
     <string name="new_zip_preview">ZIP سے فائلیں نکالنے سے پہلے ان کا پیش نظارہ دیکھیں۔</string>
     <string name="new_companions">فائلوں کا نام یا جگہ بدلتے وقت سب ٹائٹلز اور گانوں کے بول بھی ان کے ساتھ رکھیں۔</string>
     <string name="new_compare">دو ٹیکسٹ فائلوں میں سے ایک کو تبدیل کرنے سے پہلے دونوں کا موازنہ کریں۔</string>
+    <string name="skip_identical">بالکل یکساں فائلیں چھوڑ دیں</string>
+    <string name="skip_identical_hint">اس بار کاپی کرتے وقت ایک ہی نام والی فائلوں کا بائٹ بہ بائٹ موازنہ کریں۔ فرق کا جائزہ لیں۔</string>
+    <string name="paste_unmatched">مکمل مماثلت نہیں ملی۔ آگے بڑھنے کا طریقہ منتخب کریں۔</string>
+    <string name="undo_replaced">تبدیل کیے گئے آئٹمز کو کوڑے دان سے بحال کیا جائے گا۔ اگر کوئی ایک ورژن بدل گیا ہو یا موجود نہ ہو تو وہ جوڑا چھوڑ دیا جائے گا۔</string>
 </resources>

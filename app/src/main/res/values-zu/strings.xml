@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Buka kuqala amafayela angaphakathi kwe-ZIP ngaphambi kokuwakhipha.</string>
     <string name="new_companions">Lapho uqamba amafayela kabusha noma uwahambisa, faka nemibhalo engezansi namazwi ezingoma ahambisana nawo.</string>
     <string name="new_compare">Qhathanisa amafayela ombhalo amabili ngaphambi kokufaka elinye esikhundleni selinye.</string>
+    <string name="skip_identical">Yeqa amafayela afana ncamashi</string>
+    <string name="skip_identical_hint">Kulokhu kukopisha, qhathanisa amafayela anegama elifanayo ibhayithi nebhayithi. Hlola noma imuphi umehluko.</string>
+    <string name="paste_unmatched">Akukho okufana ncamashi okutholakele. Khetha ukuthi uzoqhubeka kanjani.</string>
+    <string name="undo_replaced">Izinto ezashintshwa zibuyiselwa zisuka kudoti. Uma enye yezinguqulo ishintshile noma ingekho, lelo pheya liyeqiwa.</string>
 </resources>

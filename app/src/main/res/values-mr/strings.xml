@@ -833,4 +833,8 @@
     <string name="new_zip_preview">ZIP मधील फाइल्स एक्स्ट्रॅक्ट करण्यापूर्वी त्यांचे पूर्वावलोकन पाहा.</string>
     <string name="new_companions">फाइल्सचे नाव किंवा ठिकाण बदलताना उपशीर्षके आणि गाण्याचे बोलही त्यांच्यासोबत ठेवा.</string>
     <string name="new_compare">दोन मजकूर फाइल्सपैकी एक बदलण्यापूर्वी त्यांची तुलना करा.</string>
+    <string name="skip_identical">तंतोतंत सारख्या फाइल वगळा</string>
+    <string name="skip_identical_hint">या वेळी कॉपी करताना एकाच नावाच्या फाइलची प्रत्येक बाइटनुसार तुलना करा. फरक तपासा.</string>
+    <string name="paste_unmatched">तंतोतंत जुळणारी फाइल सापडली नाही. पुढे कसे जायचे ते निवडा.</string>
+    <string name="undo_replaced">बदललेले आयटम ट्रॅशमधून परत आणले जातील. कोणतीही एक आवृत्ती बदलली असल्यास किंवा उपलब्ध नसल्यास ती जोडी वगळली जाईल.</string>
 </resources>

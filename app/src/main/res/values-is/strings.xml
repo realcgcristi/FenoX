@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Forskoðaðu skrár í ZIP-safni áður en þú afþjappar þeim.</string>
     <string name="new_companions">Láttu skjátexta og lagatexta fylgja með þegar þú endurnefnir eða færir skrár.</string>
     <string name="new_compare">Berðu saman tvær textaskrár áður en þú skrifar yfir aðra þeirra.</string>
+    <string name="skip_identical">Sleppa eins skrám</string>
+    <string name="skip_identical_hint">Berðu saman samnefndar skrár bæti fyrir bæti við þessa afritun. Skoðaðu hugsanlegan mun.</string>
+    <string name="paste_unmatched">Ekkert passaði nákvæmlega. Veldu hvernig þú vilt halda áfram.</string>
+    <string name="undo_replaced">Atriði sem var skipt út eru endurheimt úr ruslinu. Ef önnur útgáfan hefur breyst eða vantar er parinu sleppt.</string>
 </resources>

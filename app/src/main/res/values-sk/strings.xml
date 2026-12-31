@@ -845,4 +845,8 @@
     <string name="new_zip_preview">Pozrite si ukážky súborov v archíve ZIP ešte pred rozbalením.</string>
     <string name="new_companions">Premenujte alebo presuňte súbory spolu s titulkami a textami skladieb.</string>
     <string name="new_compare">Porovnajte dva textové súbory skôr, než jeden z nich nahradíte.</string>
+    <string name="skip_identical">Preskočiť zhodné súbory</string>
+    <string name="skip_identical_hint">Pri tomto kopírovaní porovnajte súbory s rovnakým názvom bajt po bajte. Skontrolujte rozdiely.</string>
+    <string name="paste_unmatched">Nenašla sa presná zhoda. Vyberte, ako pokračovať.</string>
+    <string name="undo_replaced">Nahradené položky sa obnovia z koša. Ak sa niektorá verzia zmenila alebo chýba, dvojica sa preskočí.</string>
 </resources>

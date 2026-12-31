@@ -838,4 +838,8 @@
     <string name="new_zip_preview">Visualizza l’anteprima dei file in un archivio ZIP prima di estrarli.</string>
     <string name="new_companions">Quando rinomini o sposti i file, includi anche i sottotitoli e i testi dei brani.</string>
     <string name="new_compare">Confronta due file di testo prima di sostituirne uno.</string>
+    <string name="skip_identical">Salta i file identici</string>
+    <string name="skip_identical_hint">Durante questa copia confronta i file con lo stesso nome byte per byte. Controlla eventuali differenze.</string>
+    <string name="paste_unmatched">Nessuna corrispondenza esatta. Scegli come procedere.</string>
+    <string name="undo_replaced">Gli elementi sostituiti vengono ripristinati dal cestino. Se una delle due versioni è cambiata o manca, la coppia viene saltata.</string>
 </resources>

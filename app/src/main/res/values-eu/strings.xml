@@ -832,4 +832,8 @@
     <string name="new_zip_preview">Ikusi ZIP bateko fitxategien aurrebista erauzi aurretik.</string>
     <string name="new_companions">Fitxategiak lekuz edo izenez aldatzean, mantendu azpitituluak eta abestien letrak haiekin batera.</string>
     <string name="new_compare">Konparatu bi testu-fitxategi bietako bat ordeztu aurretik.</string>
+    <string name="skip_identical">Saltatu fitxategi berdin-berdinak</string>
+    <string name="skip_identical_hint">Kopia honetan, alderatu izen bereko fitxategiak bytez byte. Berrikusi aldeak.</string>
+    <string name="paste_unmatched">Ez da bat-etortze zehatzik aurkitu. Aukeratu nola jarraitu.</string>
+    <string name="undo_replaced">Ordeztutako elementuak zakarrontzitik berreskuratuko dira. Bertsioren bat aldatu bada edo falta bada, bikote hori saltatuko da.</string>
 </resources>

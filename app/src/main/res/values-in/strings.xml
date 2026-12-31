@@ -826,4 +826,8 @@
     <string name="new_zip_preview">Lihat pratinjau file dalam arsip ZIP sebelum mengekstraknya.</string>
     <string name="new_companions">Sertakan subtitel dan lirik saat mengganti nama atau memindahkan file.</string>
     <string name="new_compare">Bandingkan dua file teks sebelum mengganti salah satunya.</string>
+    <string name="skip_identical">Lewati file yang identik</string>
+    <string name="skip_identical_hint">Bandingkan file bernama sama bita demi bita saat menyalin kali ini. Tinjau perbedaannya.</string>
+    <string name="paste_unmatched">Tidak ada kecocokan persis. Pilih cara melanjutkan.</string>
+    <string name="undo_replaced">Item yang diganti akan dipulihkan dari sampah. Jika salah satu versi berubah atau hilang, pasangan tersebut akan dilewati.</string>
 </resources>

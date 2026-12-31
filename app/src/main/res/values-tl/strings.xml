@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Silipin ang mga file sa loob ng ZIP bago i-extract ang mga ito.</string>
     <string name="new_companions">Isama ang mga subtitle at lyrics kapag nagpapalit ka ng pangalan o naglilipat ng mga file.</string>
     <string name="new_compare">Paghambingin ang dalawang text file bago palitan ang isa sa mga ito.</string>
+    <string name="skip_identical">Laktawan ang magkaparehong file</string>
+    <string name="skip_identical_hint">Sa pagkopyang ito, ihambing ang mga file na magkapangalan nang paisa-isang byte. Suriin ang mga pagkakaiba.</string>
+    <string name="paste_unmatched">Walang eksaktong tugma. Piliin kung paano magpapatuloy.</string>
+    <string name="undo_replaced">Ibabalik mula sa basurahan ang mga pinalitang item. Kung nagbago o nawawala ang alinmang bersyon, lalaktawan ang pares na iyon.</string>
 </resources>

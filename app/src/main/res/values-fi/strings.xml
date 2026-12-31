@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Esikatsele ZIP-arkiston tiedostoja ennen purkamista.</string>
     <string name="new_companions">Pidä tekstitykset ja sanoitukset mukana, kun nimeät tiedostoja uudelleen tai siirrät niitä.</string>
     <string name="new_compare">Vertaa kahta tekstitiedostoa ennen kuin korvaat niistä toisen.</string>
+    <string name="skip_identical">Ohita identtiset tiedostot</string>
+    <string name="skip_identical_hint">Vertaa samannimisiä tiedostoja tavu kerrallaan tämän kopioinnin aikana. Tarkista mahdolliset erot.</string>
+    <string name="paste_unmatched">Täsmällistä vastinetta ei löytynyt. Valitse, miten haluat jatkaa.</string>
+    <string name="undo_replaced">Korvatut kohteet palautetaan roskakorista. Jos jompikumpi versio on muuttunut tai puuttuu, kyseinen pari ohitetaan.</string>
 </resources>

@@ -833,4 +833,8 @@
     <string name="new_zip_preview">ZIP arxividagi fayllarni chiqarishdan oldin ko‘rib chiqing.</string>
     <string name="new_companions">Fayllar nomini o‘zgartirganda yoki ularni ko‘chirganda subtitrlar va qo‘shiq matnlarini ham qo‘shing.</string>
     <string name="new_compare">Ikki matnli fayldan birini almashtirishdan oldin ikkalasini solishtiring.</string>
+    <string name="skip_identical">Bir xil fayllarni oʻtkazib yuborish</string>
+    <string name="skip_identical_hint">Bu safar nusxalashda nomi bir xil fayllarni baytma-bayt solishtiring. Farqlarni koʻrib chiqing.</string>
+    <string name="paste_unmatched">Toʻliq moslik topilmadi. Qanday davom etishni tanlang.</string>
+    <string name="undo_replaced">Almashtirilgan elementlar chiqindilar qutisidan tiklanadi. Versiyalardan biri oʻzgargan yoki yoʻq boʻlsa, oʻsha juftlik oʻtkazib yuboriladi.</string>
 </resources>

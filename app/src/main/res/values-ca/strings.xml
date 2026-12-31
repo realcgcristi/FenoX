@@ -838,4 +838,8 @@
     <string name="new_zip_preview">Previsualitza els fitxers d’un ZIP abans d’extreure’ls.</string>
     <string name="new_companions">Mantén els subtítols i les lletres de cançons amb els fitxers que mous o als quals canvies el nom.</string>
     <string name="new_compare">Compara dos fitxers de text abans de substituir-ne un.</string>
+    <string name="skip_identical">Omet els fitxers idèntics</string>
+    <string name="skip_identical_hint">En aquesta còpia, compara byte a byte els fitxers amb el mateix nom. Revisa les diferències.</string>
+    <string name="paste_unmatched">No s’ha trobat cap coincidència exacta. Tria com vols continuar.</string>
+    <string name="undo_replaced">Els elements substituïts es restauren des de la paperera. Si alguna de les dues versions ha canviat o falta, s’omet la parella.</string>
 </resources>

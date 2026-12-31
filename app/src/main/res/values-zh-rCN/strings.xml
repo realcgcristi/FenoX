@@ -564,4 +564,8 @@
     <string name="new_zip_preview">解压前先预览 ZIP 压缩包中的文件。</string>
     <string name="new_companions">重命名或移动文件时，一并处理对应的字幕和歌词。</string>
     <string name="new_compare">先比较两个文本文件，再替换其中一个。</string>
+    <string name="skip_identical">跳过完全相同的文件</string>
+    <string name="skip_identical_hint">本次复制时逐字节比较同名文件，并检查差异。</string>
+    <string name="paste_unmatched">未找到完全匹配的文件。请选择处理方式。</string>
+    <string name="undo_replaced">被替换的项目将从回收站还原。如果任一版本已更改或缺失，则会跳过这一对。</string>
 </resources>

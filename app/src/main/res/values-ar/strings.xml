@@ -856,4 +856,8 @@
     <string name="new_zip_preview">عاين الملفات داخل أرشيف ZIP قبل استخراجها.</string>
     <string name="new_companions">أبقِ ملفات الترجمة وكلمات الأغاني مع الملفات التي تعيد تسميتها أو تنقلها.</string>
     <string name="new_compare">قارن بين ملفين نصيين قبل استبدال أحدهما.</string>
+    <string name="skip_identical">تخطّي الملفات المتطابقة</string>
+    <string name="skip_identical_hint">قارن الملفات التي تحمل الاسم نفسه بايتًا ببايت أثناء عملية النسخ هذه وراجع أي اختلافات.</string>
+    <string name="paste_unmatched">لم يُعثر على تطابق تام. اختر كيفية المتابعة.</string>
+    <string name="undo_replaced">تُستعاد العناصر المستبدلة من المهملات. إذا تغيّرت إحدى النسختين أو فُقدت، فسيتم تخطّي النسختين معًا.</string>
 </resources>

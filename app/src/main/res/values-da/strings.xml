@@ -833,4 +833,8 @@
     <string name="new_zip_preview">Se en forhåndsvisning af filerne i et ZIP-arkiv, før du pakker dem ud.</string>
     <string name="new_companions">Lad undertekster og sangtekster følge med, når du omdøber eller flytter filer.</string>
     <string name="new_compare">Sammenlign to tekstfiler, før du erstatter den ene.</string>
+    <string name="skip_identical">Spring identiske filer over</string>
+    <string name="skip_identical_hint">Sammenlign filer med samme navn byte for byte under denne kopiering. Gennemgå eventuelle forskelle.</string>
+    <string name="paste_unmatched">Der blev ikke fundet et nøjagtigt match. Vælg, hvordan du vil fortsætte.</string>
+    <string name="undo_replaced">Erstattede elementer gendannes fra papirkurven. Hvis en af versionerne er ændret eller mangler, springes parret over.</string>
 </resources>

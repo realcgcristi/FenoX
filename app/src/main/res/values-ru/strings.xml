@@ -582,4 +582,8 @@
     <string name="new_zip_preview">Просматривайте файлы в ZIP-архиве до распаковки.</string>
     <string name="new_companions">Переименовывайте или перемещайте файлы вместе с субтитрами и текстами песен.</string>
     <string name="new_compare">Сравните два текстовых файла, прежде чем заменить один из них.</string>
+    <string name="skip_identical">Пропускать одинаковые файлы</string>
+    <string name="skip_identical_hint">При этом копировании сравнивайте одноимённые файлы побайтово. Проверьте различия.</string>
+    <string name="paste_unmatched">Точного совпадения не найдено. Выберите, как продолжить.</string>
+    <string name="undo_replaced">Заменённые объекты восстанавливаются из корзины. Если одна из версий изменилась или отсутствует, эта пара пропускается.</string>
 </resources>

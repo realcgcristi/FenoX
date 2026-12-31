@@ -832,4 +832,8 @@
     <string name="new_zip_preview">ZIP arşivindeki dosyaları ayıklamadan önce önizleyin.</string>
     <string name="new_companions">Dosyaları yeniden adlandırırken veya taşırken altyazıları ve şarkı sözlerini de dahil edin.</string>
     <string name="new_compare">İki metin dosyasından birinin üzerine yazmadan önce ikisini karşılaştırın.</string>
+    <string name="skip_identical">Aynı dosyaları atla</string>
+    <string name="skip_identical_hint">Bu kopyalamada aynı adlı dosyaları bayt bayt karşılaştırın. Farkları inceleyin.</string>
+    <string name="paste_unmatched">Tam eşleşme bulunamadı. Nasıl devam edeceğinizi seçin.</string>
+    <string name="undo_replaced">Üzerine yazılan öğeler çöp kutusundan geri yüklenir. Sürümlerden biri değişmişse veya eksikse o çift atlanır.</string>
 </resources>

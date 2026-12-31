@@ -833,4 +833,8 @@
     <string name="new_zip_preview">پیش از استخراج، پیش‌نمایش فایل‌های داخل ZIP را ببینید.</string>
     <string name="new_companions">هنگام تغییر نام یا جابه‌جایی فایل‌ها، زیرنویس و متن آهنگ را همراهشان نگه دارید.</string>
     <string name="new_compare">پیش از جایگزین کردن یکی از دو فایل متنی، آن‌ها را با هم مقایسه کنید.</string>
+    <string name="skip_identical">رد کردن فایل‌های یکسان</string>
+    <string name="skip_identical_hint">در این کپی فایل‌های هم‌نام را بایت‌به‌بایت مقایسه و تفاوت‌ها را بررسی کنید.</string>
+    <string name="paste_unmatched">تطابق کامل پیدا نشد. نحوهٔ ادامه را انتخاب کنید.</string>
+    <string name="undo_replaced">موارد جایگزین‌شده از سطل زباله بازیابی می‌شوند. اگر یکی از نسخه‌ها تغییر کرده یا موجود نباشد، از آن جفت صرف‌نظر می‌شود.</string>
 </resources>

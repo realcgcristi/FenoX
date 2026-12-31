@@ -832,4 +832,8 @@
     <string name="new_zip_preview">Sieh dir Dateien in einem ZIP-Archiv vor dem Entpacken in der Vorschau an.</string>
     <string name="new_companions">Nimm Untertitel und Songtexte mit, wenn du Dateien umbenennst oder verschiebst.</string>
     <string name="new_compare">Vergleiche zwei Textdateien, bevor du eine davon ersetzt.</string>
+    <string name="skip_identical">Identische Dateien überspringen</string>
+    <string name="skip_identical_hint">Vergleiche bei diesem Kopiervorgang gleichnamige Dateien Byte für Byte. Prüfe mögliche Unterschiede.</string>
+    <string name="paste_unmatched">Keine exakte Übereinstimmung gefunden. Wähle aus, wie du fortfahren möchtest.</string>
+    <string name="undo_replaced">Ersetzte Objekte werden aus dem Papierkorb wiederhergestellt. Wenn eine Version geändert wurde oder fehlt, wird das Paar übersprungen.</string>
 </resources>

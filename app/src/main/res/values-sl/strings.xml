@@ -845,4 +845,8 @@
     <string name="new_zip_preview">Oglejte si predogled datotek v arhivu ZIP, preden jih razširite.</string>
     <string name="new_companions">Preimenujte ali premaknite datoteke skupaj s podnapisi in besedili pesmi.</string>
     <string name="new_compare">Primerjajte dve besedilni datoteki, preden eno od njiju zamenjate.</string>
+    <string name="skip_identical">Preskoči enake datoteke</string>
+    <string name="skip_identical_hint">Pri tem kopiranju primerjajte istoimenske datoteke bajt za bajtom. Preglejte morebitne razlike.</string>
+    <string name="paste_unmatched">Natančnega ujemanja ni. Izberite, kako želite nadaljevati.</string>
+    <string name="undo_replaced">Zamenjani elementi se obnovijo iz koša. Če je katera od različic spremenjena ali manjka, se ta par preskoči.</string>
 </resources>

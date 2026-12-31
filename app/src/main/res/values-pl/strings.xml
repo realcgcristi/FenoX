@@ -844,4 +844,8 @@
     <string name="new_zip_preview">Podejrzyj pliki w archiwum ZIP przed ich rozpakowaniem.</string>
     <string name="new_companions">Przenoś pliki i zmieniaj ich nazwy wraz z napisami i tekstami utworów.</string>
     <string name="new_compare">Porównaj dwa pliki tekstowe, zanim zastąpisz jeden z nich.</string>
+    <string name="skip_identical">Pomiń identyczne pliki</string>
+    <string name="skip_identical_hint">Podczas tego kopiowania porównaj pliki o tej samej nazwie bajt po bajcie. Sprawdź różnice.</string>
+    <string name="paste_unmatched">Brak dokładnego dopasowania. Wybierz, jak kontynuować.</string>
+    <string name="undo_replaced">Zastąpione elementy zostaną przywrócone z kosza. Jeśli któraś wersja się zmieniła lub jej brakuje, ta para zostanie pominięta.</string>
 </resources>

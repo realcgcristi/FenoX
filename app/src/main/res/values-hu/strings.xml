@@ -833,4 +833,8 @@
     <string name="new_zip_preview">nézd meg a ZIP-archívumban lévő fájlok előnézetét kibontás előtt.</string>
     <string name="new_companions">átnevezéskor vagy áthelyezéskor tartsd együtt a fájlokat a feliratokkal és a dalszövegekkel.</string>
     <string name="new_compare">hasonlíts össze két szövegfájlt, mielőtt felülírnád az egyiket.</string>
+    <string name="skip_identical">Azonos fájlok kihagyása</string>
+    <string name="skip_identical_hint">Ennél a másolásnál bájtonként hasonlítsd össze az azonos nevű fájlokat. Nézd át az eltéréseket.</string>
+    <string name="paste_unmatched">Nincs pontos egyezés. Válaszd ki, hogyan szeretnéd folytatni.</string>
+    <string name="undo_replaced">A felülírt elemek visszakerülnek a kukából. Ha bármelyik változat módosult vagy hiányzik, a rendszer kihagyja az adott párt.</string>
 </resources>

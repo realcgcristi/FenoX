@@ -833,4 +833,8 @@
     <string name="new_zip_preview">በZIP ውስጥ ያሉ ፋይሎችን ከማውጣትዎ በፊት ቅድመ ዕይታቸውን ይመልከቱ።</string>
     <string name="new_companions">ፋይሎችን ዳግም ሲሰይሙ ወይም ሲያንቀሳቅሱ የትርጉም ጽሑፎችንና የዘፈን ግጥሞችን አብረው ያቆዩ።</string>
     <string name="new_compare">ከሁለቱ የጽሑፍ ፋይሎች አንዱን ከመተካትዎ በፊት ሁለቱን ያወዳድሩ።</string>
+    <string name="skip_identical">ተመሳሳይ ይዘት ያላቸውን ፋይሎች ዝለል</string>
+    <string name="skip_identical_hint">በዚህ ቅጂ ውስጥ ተመሳሳይ ስም ያላቸውን ፋይሎች በየባይቱ ያወዳድሩ። ልዩነቶቹን ይመልከቱ።</string>
+    <string name="paste_unmatched">ሙሉ በሙሉ የሚዛመድ ፋይል አልተገኘም። እንዴት እንደሚቀጥሉ ይምረጡ።</string>
+    <string name="undo_replaced">የተተኩ ንጥሎች ከመጣያው ይመለሳሉ። ከሁለቱ ስሪቶች አንዱ ከተለወጠ ወይም ከጠፋ ጥንዱ ይዘለላል።</string>
 </resources>
