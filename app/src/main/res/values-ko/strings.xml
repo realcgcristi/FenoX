@@ -818,6 +818,9 @@
     <string name="compare_next">다음 변경 사항</string>
     <string name="compare_previous">이전 변경 사항</string>
     <string name="compare_swap">파일 위치 바꾸기</string>
+    <string name="new_styles">설정에서 각 테마를 미리 볼 수 있어요.</string>
+    <string name="new_mini">미니 플레이어를 아래로 쓸어내리면 음악이 멈추고 재생 대기열이 비워져요.</string>
+    <string name="new_backing">주 멜로디의 가사 아래에 코러스 가사가 표시돼요.</string>
     <string name="new_xmb">설정에서 XMB를 사용해 보세요. 좌우로 쓸어 카테고리를 바꾸고 위아래로 쓸어 파일을 둘러볼 수 있어요.</string>
     <string name="new_device_copy">폴더 전체를 USB 드라이브나 SD 카드에 복사하고 각 파일의 사본을 검증할 수 있어요.</string>
     <string name="new_zip_preview">압축을 풀기 전에 ZIP 안의 파일을 미리 볼 수 있어요.</string>

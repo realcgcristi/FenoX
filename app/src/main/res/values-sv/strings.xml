@@ -825,6 +825,9 @@
     <string name="compare_next">Nästa ändring</string>
     <string name="compare_previous">Föregående ändring</string>
     <string name="compare_swap">Byt plats på filerna</string>
+    <string name="new_styles">Förhandsgranska varje tema i inställningarna.</string>
+    <string name="new_mini">Svep nedåt på minispelaren för att stoppa musiken och tömma kön.</string>
+    <string name="new_backing">Körens text visas under huvudsångarens text.</string>
     <string name="new_xmb">Prova XMB i Inställningar. Svep åt sidan för att byta kategori och uppåt eller nedåt för att bläddra bland filerna.</string>
     <string name="new_device_copy">Kopiera hela mappar till ett USB-minne eller SD-kort och verifiera varje fil.</string>
     <string name="new_zip_preview">Förhandsgranska filerna i en ZIP-fil innan du packar upp dem.</string>

@@ -825,6 +825,9 @@
     <string name="compare_next">পৰৱৰ্তী পৰিৱৰ্তন</string>
     <string name="compare_previous">আগৰ পৰিৱৰ্তন</string>
     <string name="compare_swap">ফাইল দুটাৰ স্থান সলাওক</string>
+    <string name="new_styles">ছেটিংছত প্ৰতিটো থীমৰ পূৰ্বদৰ্শন চাওক।</string>
+    <string name="new_mini">গান বন্ধ কৰিবলৈ আৰু শাৰী খালী কৰিবলৈ মিনি প্লেয়াৰত তললৈ ছোৱাইপ কৰক।</string>
+    <string name="new_backing">মূল গীতৰ কথাৰ তলত সংগী কণ্ঠৰ কথাও দেখা যায়।</string>
     <string name="new_xmb">ছেটিংছত XMB ব্যৱহাৰ কৰি চাওক। শ্ৰেণী সলাবলৈ বাওঁফালে বা সোঁফালে আৰু ফাইল চাবলৈ ওপৰলৈ বা তললৈ ছোৱাইপ কৰক।</string>
     <string name="new_device_copy">গোটেই ফোল্ডাৰ USB ড্ৰাইভ বা SD কাৰ্ডলৈ প্ৰতিলিপি কৰি প্ৰতিটো ফাইল পৰীক্ষা কৰক।</string>
     <string name="new_zip_preview">ZIPৰ ভিতৰত থকা ফাইলবোৰ এক্সট্ৰেক্ট কৰাৰ আগতে পূৰ্বদৰ্শন কৰক।</string>

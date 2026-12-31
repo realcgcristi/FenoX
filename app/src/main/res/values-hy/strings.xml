@@ -825,6 +825,9 @@
     <string name="compare_next">Հաջորդ փոփոխությունը</string>
     <string name="compare_previous">Նախորդ փոփոխությունը</string>
     <string name="compare_swap">Փոխել ֆայլերի տեղերը</string>
+    <string name="new_styles">Կարգավորումներում նախադիտեք յուրաքանչյուր թեման։</string>
+    <string name="new_mini">Երաժշտությունը կանգնեցնելու և հերթը մաքրելու համար փոքր նվագարկչի վրայով սահեցրեք ներքև։</string>
+    <string name="new_backing">Ուղեկցող ձայների բառերը ցուցադրվում են երգի հիմնական տեքստի տակ։</string>
     <string name="new_xmb">Փորձեք XMB-ն կարգավորումներում։ Կատեգորիաները փոխելու համար սահեցրեք ձախ կամ աջ, իսկ ֆայլերը դիտելու համար՝ վերև կամ ներքև։</string>
     <string name="new_device_copy">Ամբողջ թղթապանակները պատճենեք USB կրիչի կամ SD քարտի վրա և ստուգեք յուրաքանչյուր ֆայլի պատճենը։</string>
     <string name="new_zip_preview">Նախադիտեք ZIP արխիվի ֆայլերը նախքան ապասեղմելը։</string>

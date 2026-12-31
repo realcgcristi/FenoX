@@ -831,6 +831,9 @@
     <string name="compare_next">Nākamā izmaiņa</string>
     <string name="compare_previous">Iepriekšējā izmaiņa</string>
     <string name="compare_swap">Samainīt failus vietām</string>
+    <string name="new_styles">Iestatījumos priekšskatiet katru motīvu.</string>
+    <string name="new_mini">Pavelciet mazo atskaņotāju uz leju, lai apturētu mūziku un notīrītu rindu.</string>
+    <string name="new_backing">Piebalsu vārdi tiek rādīti zem dziesmas pamatteksta.</string>
     <string name="new_xmb">Iestatījumos izmēģiniet XMB. Velciet pa kreisi vai pa labi, lai mainītu kategoriju, un augšup vai lejup, lai pārlūkotu failus.</string>
     <string name="new_device_copy">Kopējiet veselas mapes uz USB disku vai SD karti un pārbaudiet katra faila kopiju.</string>
     <string name="new_zip_preview">Priekšskatiet failus ZIP arhīvā pirms to atspiešanas.</string>

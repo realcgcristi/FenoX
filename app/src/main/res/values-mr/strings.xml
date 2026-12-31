@@ -825,6 +825,9 @@
     <string name="compare_next">पुढील बदल</string>
     <string name="compare_previous">मागील बदल</string>
     <string name="compare_swap">फाइल्सची अदलाबदल करा</string>
+    <string name="new_styles">सेटिंग्जमध्ये प्रत्येक थीमची झलक पहा.</string>
+    <string name="new_mini">संगीत थांबवण्यासाठी आणि रांग रिकामी करण्यासाठी मिनी प्लेअरवर खाली स्वाइप करा.</string>
+    <string name="new_backing">मुख्य गायकाच्या ओळींखाली साथ देणाऱ्या गायकांच्या ओळी दिसतात.</string>
     <string name="new_xmb">सेटिंग्जमध्ये XMB वापरून पाहा. श्रेणी बदलण्यासाठी डावीकडे किंवा उजवीकडे आणि फाइल्स पाहण्यासाठी वर किंवा खाली स्वाइप करा.</string>
     <string name="new_device_copy">संपूर्ण फोल्डर USB ड्राइव्ह किंवा SD कार्डवर कॉपी करा आणि प्रत्येक फाइलची प्रत पडताळा.</string>
     <string name="new_zip_preview">ZIP मधील फाइल्स एक्स्ट्रॅक्ट करण्यापूर्वी त्यांचे पूर्वावलोकन पाहा.</string>

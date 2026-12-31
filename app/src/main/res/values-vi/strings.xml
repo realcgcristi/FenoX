@@ -819,6 +819,9 @@
     <string name="compare_next">Thay đổi tiếp theo</string>
     <string name="compare_previous">Thay đổi trước đó</string>
     <string name="compare_swap">Đổi vị trí hai tệp</string>
+    <string name="new_styles">Xem trước từng giao diện trong phần cài đặt.</string>
+    <string name="new_mini">Vuốt xuống trên trình phát thu nhỏ để dừng nhạc và xóa hàng đợi.</string>
+    <string name="new_backing">Lời hát bè xuất hiện bên dưới lời hát chính.</string>
     <string name="new_xmb">Thử XMB trong phần Cài đặt. Vuốt sang trái hoặc phải để chuyển danh mục, vuốt lên hoặc xuống để duyệt tệp.</string>
     <string name="new_device_copy">Sao chép toàn bộ thư mục vào USB hoặc thẻ SD và xác minh từng tệp.</string>
     <string name="new_zip_preview">Xem trước các tệp trong tệp ZIP trước khi giải nén.</string>

@@ -825,6 +825,9 @@
     <string name="compare_next">ಮುಂದಿನ ಬದಲಾವಣೆ</string>
     <string name="compare_previous">ಹಿಂದಿನ ಬದಲಾವಣೆ</string>
     <string name="compare_swap">ಫೈಲ್‌ಗಳ ಸ್ಥಾನ ಬದಲಿಸಿ</string>
+    <string name="new_styles">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಪ್ರತಿ ಥೀಮ್‌ನ ಪೂರ್ವವೀಕ್ಷಣೆ ನೋಡಿ.</string>
+    <string name="new_mini">ಸಂಗೀತವನ್ನು ನಿಲ್ಲಿಸಲು ಮತ್ತು ಸರದಿಯನ್ನು ತೆರವುಗೊಳಿಸಲು ಮಿನಿ ಪ್ಲೇಯರ್‌ನಲ್ಲಿ ಕೆಳಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ.</string>
+    <string name="new_backing">ಮುಖ್ಯ ಗಾಯನದ ಸಾಹಿತ್ಯದ ಕೆಳಗೆ ಸಹಗಾಯನದ ಸಾಹಿತ್ಯ ಕಾಣಿಸುತ್ತದೆ.</string>
     <string name="new_xmb">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ XMB ಪ್ರಯತ್ನಿಸಿ. ವರ್ಗ ಬದಲಿಸಲು ಎಡಕ್ಕೆ ಅಥವಾ ಬಲಕ್ಕೆ ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ನೋಡಲು ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಸ್ವೈಪ್ ಮಾಡಿ.</string>
     <string name="new_device_copy">ಸಂಪೂರ್ಣ ಫೋಲ್ಡರ್‌ಗಳನ್ನು USB ಡ್ರೈವ್ ಅಥವಾ SD ಕಾರ್ಡ್‌ಗೆ ನಕಲಿಸಿ ಮತ್ತು ಪ್ರತಿ ಫೈಲ್‌ನ ನಕಲನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
     <string name="new_zip_preview">ZIP ಒಳಗಿನ ಫೈಲ್‌ಗಳನ್ನು ಹೊರತೆಗೆಯುವ ಮೊದಲು ಅವುಗಳ ಪೂರ್ವವೀಕ್ಷಣೆ ನೋಡಿ.</string>

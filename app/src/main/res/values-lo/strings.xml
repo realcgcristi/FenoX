@@ -819,6 +819,9 @@
     <string name="compare_next">ການປ່ຽນແປງຖັດໄປ</string>
     <string name="compare_previous">ການປ່ຽນແປງກ່ອນໜ້າ</string>
     <string name="compare_swap">ສະຫຼັບຕຳແໜ່ງໄຟລ໌</string>
+    <string name="new_styles">ເບິ່ງຕົວຢ່າງແຕ່ລະຮູບແບບໃນການຕັ້ງຄ່າ.</string>
+    <string name="new_mini">ປັດລົງເທິງເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ ເພື່ອຢຸດເພງ ແລະ ລ້າງຄິວ.</string>
+    <string name="new_backing">ເນື້ອຮ້ອງປະສານສຽງປາກົດຢູ່ລຸ່ມເນື້ອຮ້ອງຫຼັກ.</string>
     <string name="new_xmb">ລອງໃຊ້ XMB ໃນການຕັ້ງຄ່າ. ປັດຊ້າຍ ຫຼື ຂວາເພື່ອປ່ຽນໝວດໝູ່ ແລະ ປັດຂຶ້ນ ຫຼື ລົງເພື່ອເບິ່ງໄຟລ໌.</string>
     <string name="new_device_copy">ສຳເນົາທັງໂຟນເດີໄປໃສ່ໄດຣຟ໌ USB ຫຼື ບັດ SD ແລ້ວກວດສອບສຳເນົາຂອງແຕ່ລະໄຟລ໌.</string>
     <string name="new_zip_preview">ເບິ່ງຕົວຢ່າງໄຟລ໌ໃນ ZIP ກ່ອນແຕກໄຟລ໌.</string>

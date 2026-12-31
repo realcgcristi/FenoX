@@ -25,6 +25,9 @@ import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Filter
 import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Lyrics
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.FolderCopy
 import androidx.compose.material.icons.rounded.Search
@@ -106,18 +109,22 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Note(Icons.Rounded.SportsEsports, R.string.new_xmb)
-        Note(Icons.Rounded.FolderCopy, R.string.new_device_copy)
-        Note(Icons.Rounded.FolderZip, R.string.new_zip_preview)
-        Note(Icons.Rounded.Subtitles, R.string.new_companions)
-        Note(Icons.Rounded.Difference, R.string.new_compare)
-        for (release in listOf("2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.Palette, R.string.new_styles)
+        Note(Icons.Rounded.MusicNote, R.string.new_mini)
+        Note(Icons.Rounded.Lyrics, R.string.new_backing)
+        for (release in listOf("2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
           }
-          if (show && release == "2.4") {
+          if (show && release == "2.5") {
+            Note(Icons.Rounded.SportsEsports, R.string.new_xmb)
+            Note(Icons.Rounded.FolderCopy, R.string.new_device_copy)
+            Note(Icons.Rounded.FolderZip, R.string.new_zip_preview)
+            Note(Icons.Rounded.Subtitles, R.string.new_companions)
+            Note(Icons.Rounded.Difference, R.string.new_compare)
+          } else if (show && release == "2.4") {
             Note(Icons.Rounded.DesktopWindows, R.string.new_aero)
             Note(Icons.Rounded.FolderCopy, R.string.new_transfer)
           } else if (show && release == "2.3") {

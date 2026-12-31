@@ -574,6 +574,9 @@
     <string name="compare_next">Следующее изменение</string>
     <string name="compare_previous">Предыдущее изменение</string>
     <string name="compare_swap">Поменять файлы местами</string>
+    <string name="new_styles">Посмотрите в настройках, как выглядит каждая тема.</string>
+    <string name="new_mini">Смахните мини-плеер вниз, чтобы остановить музыку и очистить очередь.</string>
+    <string name="new_backing">Слова бэк-вокала отображаются под основным текстом песни.</string>
     <string name="new_xmb">Попробуйте XMB в настройках. Листайте влево и вправо, чтобы менять категории, и вверх и вниз, чтобы просматривать файлы.</string>
     <string name="new_device_copy">Копируйте папки целиком на USB-накопитель или SD-карту и проверяйте каждый файл.</string>
     <string name="new_zip_preview">Просматривайте файлы в ZIP-архиве до распаковки.</string>

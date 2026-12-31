@@ -819,6 +819,9 @@
     <string name="compare_next">ការផ្លាស់ប្តូរបន្ទាប់</string>
     <string name="compare_previous">ការផ្លាស់ប្តូរមុន</string>
     <string name="compare_swap">ប្តូរទីតាំងឯកសារ</string>
+    <string name="new_styles">មើលរូបរាងនីមួយៗជាមុនក្នុងការកំណត់។</string>
+    <string name="new_mini">អូសចុះក្រោមលើកម្មវិធីចាក់តន្ត្រីខ្នាតតូច ដើម្បីបញ្ឈប់តន្ត្រី និងសម្អាតជួរចាក់។</string>
+    <string name="new_backing">អត្ថបទចម្រៀងរបស់អ្នកច្រៀងអមបង្ហាញនៅក្រោមអត្ថបទចម្រៀងចម្បង។</string>
     <string name="new_xmb">សាកល្បង XMB ក្នុងការកំណត់។ អូសទៅឆ្វេង ឬស្ដាំដើម្បីប្ដូរប្រភេទ ហើយអូសឡើង ឬចុះដើម្បីរកមើលឯកសារ។</string>
     <string name="new_device_copy">ចម្លងថតឯកសារទាំងមូលទៅឧបករណ៍ USB ឬកាត SD ហើយផ្ទៀងផ្ទាត់ច្បាប់ចម្លងនៃឯកសារនីមួយៗ។</string>
     <string name="new_zip_preview">មើលឯកសារនៅក្នុងបណ្ណសារ ZIP ជាមុន មុនពេលពន្លាឯកសារទាំងនោះ។</string>

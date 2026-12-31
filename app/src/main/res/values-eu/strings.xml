@@ -824,6 +824,9 @@
     <string name="compare_next">Hurrengo aldaketa</string>
     <string name="compare_previous">Aurreko aldaketa</string>
     <string name="compare_swap">Trukatu fitxategiak</string>
+    <string name="new_styles">Ikusi gai bakoitzaren aurrebista ezarpenetan.</string>
+    <string name="new_mini">Irristatu hatza behera erreproduzigailu txikian musika gelditzeko eta ilara husteko.</string>
+    <string name="new_backing">Koruaren hitzak letra nagusiaren azpian agertzen dira.</string>
     <string name="new_xmb">Probatu XMB ezarpenetan. Irristatu hatza ezkerrera edo eskuinera kategoria aldatzeko, eta gora edo behera fitxategiak arakatzeko.</string>
     <string name="new_device_copy">Kopiatu karpeta osoak USB unitate batera edo SD txartel batera eta egiaztatu fitxategi bakoitza.</string>
     <string name="new_zip_preview">Ikusi ZIP bateko fitxategien aurrebista erauzi aurretik.</string>

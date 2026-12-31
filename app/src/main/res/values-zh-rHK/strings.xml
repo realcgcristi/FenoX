@@ -818,6 +818,9 @@
     <string name="compare_next">下一項變更</string>
     <string name="compare_previous">上一項變更</string>
     <string name="compare_swap">對調檔案</string>
+    <string name="new_styles">在設定中預覽各個主題。</string>
+    <string name="new_mini">在迷你播放器上向下掃，即可停止播放音樂並清空播放佇列。</string>
+    <string name="new_backing">和音歌詞會顯示在主唱歌詞下方。</string>
     <string name="new_xmb">在「設定」試用 XMB。向左或向右滑動切換類別，向上或向下滑動瀏覽檔案。</string>
     <string name="new_device_copy">將整個資料夾複製到 USB 儲存裝置或 SD 卡，並逐一驗證檔案。</string>
     <string name="new_zip_preview">解壓縮前先預覽 ZIP 壓縮檔內的檔案。</string>

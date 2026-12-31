@@ -825,6 +825,9 @@
     <string name="compare_next">Volgende verandering</string>
     <string name="compare_previous">Vorige verandering</string>
     <string name="compare_swap">Ruil lêers om</string>
+    <string name="new_styles">Kyk in Instellings hoe elke tema lyk.</string>
+    <string name="new_mini">Swiep af op die minispeler om die musiek te stop en die tou leeg te maak.</string>
+    <string name="new_backing">Agtergrondsang verskyn onder die hoofsanger se woorde.</string>
     <string name="new_xmb">Probeer XMB in Instellings. Swiep links of regs om van kategorie te wissel en op of af om deur lêers te blaai.</string>
     <string name="new_device_copy">Kopieer hele vouers na ’n USB-stasie of SD-kaart en verifieer elke lêer.</string>
     <string name="new_zip_preview">Bekyk ’n voorskou van lêers in ’n ZIP-argief voordat jy dit uitpak.</string>

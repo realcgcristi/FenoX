@@ -819,6 +819,9 @@
     <string name="compare_next">နောက်အပြောင်းအလဲ</string>
     <string name="compare_previous">ယခင်အပြောင်းအလဲ</string>
     <string name="compare_swap">ဖိုင်များ နေရာချင်းလဲရန်</string>
+    <string name="new_styles">ဆက်တင်များတွင် အပြင်အဆင်တစ်ခုစီကို အစမ်းကြည့်ပါ။</string>
+    <string name="new_mini">သီချင်းရပ်ပြီး ဖွင့်ရန်စာရင်းကို ရှင်းရန် ပလေယာအသေးပေါ်တွင် အောက်သို့ ပွတ်ဆွဲပါ။</string>
+    <string name="new_backing">အဓိကသီချင်းစာသားအောက်တွင် နောက်ခံအဆိုစာသား ပေါ်လာပါမည်။</string>
     <string name="new_xmb">ဆက်တင်များတွင် XMB ကို စမ်းသုံးကြည့်ပါ။ အမျိုးအစားပြောင်းရန် ဘယ်ညာပွတ်ဆွဲပြီး ဖိုင်များကြည့်ရန် အပေါ်အောက် ပွတ်ဆွဲပါ။</string>
     <string name="new_device_copy">ဖိုင်တွဲတစ်ခုလုံးကို USB ဒရိုက် သို့မဟုတ် SD ကတ်သို့ မိတ္တူကူးပြီး ဖိုင်တစ်ခုစီ၏ မိတ္တူကို စစ်ဆေးပါ။</string>
     <string name="new_zip_preview">ZIP ထဲရှိ ဖိုင်များကို မဖြည်မီ အကြိုကြည့်ပါ။</string>

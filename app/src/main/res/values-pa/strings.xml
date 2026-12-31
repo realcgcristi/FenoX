@@ -825,6 +825,9 @@
     <string name="compare_next">ਅਗਲਾ ਬਦਲਾਅ</string>
     <string name="compare_previous">ਪਿਛਲਾ ਬਦਲਾਅ</string>
     <string name="compare_swap">ਫ਼ਾਈਲਾਂ ਦਾ ਕ੍ਰਮ ਬਦਲੋ</string>
+    <string name="new_styles">ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਹਰੇਕ ਥੀਮ ਦੀ ਝਲਕ ਦੇਖੋ।</string>
+    <string name="new_mini">ਸੰਗੀਤ ਰੋਕਣ ਅਤੇ ਕਤਾਰ ਖਾਲੀ ਕਰਨ ਲਈ ਮਿੰਨੀ ਪਲੇਅਰ ’ਤੇ ਹੇਠਾਂ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
+    <string name="new_backing">ਮੁੱਖ ਗਾਇਕ ਦੇ ਬੋਲਾਂ ਹੇਠਾਂ ਸਾਥ ਦੇਣ ਵਾਲੇ ਗਾਇਕਾਂ ਦੇ ਬੋਲ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ।</string>
     <string name="new_xmb">ਸੈਟਿੰਗਾਂ ਵਿੱਚ XMB ਅਜ਼ਮਾਓ। ਸ਼੍ਰੇਣੀਆਂ ਬਦਲਣ ਲਈ ਸੱਜੇ ਜਾਂ ਖੱਬੇ ਅਤੇ ਫ਼ਾਈਲਾਂ ਵੇਖਣ ਲਈ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਸਵਾਈਪ ਕਰੋ।</string>
     <string name="new_device_copy">ਪੂਰੇ ਫੋਲਡਰ USB ਡਰਾਈਵ ਜਾਂ SD ਕਾਰਡ ਵਿੱਚ ਕਾਪੀ ਕਰੋ ਅਤੇ ਹਰੇਕ ਫ਼ਾਈਲ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
     <string name="new_zip_preview">ZIP ਵਿੱਚੋਂ ਫ਼ਾਈਲਾਂ ਐਕਸਟਰੈਕਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਉਨ੍ਹਾਂ ਦੀ ਝਲਕ ਵੇਖੋ।</string>

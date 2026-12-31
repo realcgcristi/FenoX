@@ -836,6 +836,9 @@
     <string name="compare_next">Następna zmiana</string>
     <string name="compare_previous">Poprzednia zmiana</string>
     <string name="compare_swap">Zamień pliki miejscami</string>
+    <string name="new_styles">Zobacz podgląd każdego motywu w ustawieniach.</string>
+    <string name="new_mini">Przesuń miniodtwarzacz w dół, aby zatrzymać muzykę i wyczyścić kolejkę.</string>
+    <string name="new_backing">Tekst chórków pojawia się pod głównym tekstem utworu.</string>
     <string name="new_xmb">Wypróbuj XMB w ustawieniach. Przesuwaj palcem w lewo lub w prawo, aby zmieniać kategorie, a w górę lub w dół, aby przeglądać pliki.</string>
     <string name="new_device_copy">Kopiuj całe foldery na pamięć USB lub kartę SD i sprawdzaj każdy plik.</string>
     <string name="new_zip_preview">Podejrzyj pliki w archiwum ZIP przed ich rozpakowaniem.</string>

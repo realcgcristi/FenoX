@@ -825,6 +825,9 @@
     <string name="compare_next">Seuraava muutos</string>
     <string name="compare_previous">Edellinen muutos</string>
     <string name="compare_swap">Vaihda tiedostojen paikat</string>
+    <string name="new_styles">Esikatsele teemoja asetuksissa.</string>
+    <string name="new_mini">Pysäytä musiikki ja tyhjennä jono pyyhkäisemällä minisoitinta alaspäin.</string>
+    <string name="new_backing">Taustalaulun sanat näkyvät päälaulun sanojen alla.</string>
     <string name="new_xmb">Kokeile XMB:tä asetuksissa. Vaihda luokkaa pyyhkäisemällä sivulle ja selaa tiedostoja pyyhkäisemällä ylös tai alas.</string>
     <string name="new_device_copy">Kopioi kokonaisia kansioita USB-asemaan tai SD-kortille ja tarkista jokainen tiedosto.</string>
     <string name="new_zip_preview">Esikatsele ZIP-arkiston tiedostoja ennen purkamista.</string>

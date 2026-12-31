@@ -825,6 +825,9 @@
     <string name="compare_next">Következő módosítás</string>
     <string name="compare_previous">Előző módosítás</string>
     <string name="compare_swap">Fájlok felcserélése</string>
+    <string name="new_styles">A beállításokban megnézheted az egyes témák előnézetét.</string>
+    <string name="new_mini">Húzd lefelé a minilejátszót a zene leállításához és a lejátszási sor törléséhez.</string>
+    <string name="new_backing">A háttérvokál szövege a fő énekszólam szövege alatt jelenik meg.</string>
     <string name="new_xmb">próbáld ki az XMB-t a beállításokban. oldalra simítva válthatsz a kategóriák között, fel vagy le simítva pedig a fájlokat böngészheted.</string>
     <string name="new_device_copy">másolj teljes mappákat USB-meghajtóra vagy SD-kártyára, és ellenőrizd az egyes fájlok másolatát.</string>
     <string name="new_zip_preview">nézd meg a ZIP-archívumban lévő fájlok előnézetét kibontás előtt.</string>

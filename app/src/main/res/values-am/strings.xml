@@ -825,6 +825,9 @@
     <string name="compare_next">ቀጣይ ለውጥ</string>
     <string name="compare_previous">ቀዳሚ ለውጥ</string>
     <string name="compare_swap">የፋይሎቹን ቦታ ቀይር</string>
+    <string name="new_styles">የእያንዳንዱን ገጽታ ቅድመ ዕይታ በቅንብሮች ውስጥ ይመልከቱ።</string>
+    <string name="new_mini">ሙዚቃውን ለማቆም እና ወረፋውን ለማጽዳት በትንሹ ማጫወቻ ላይ ወደ ታች ያንሸራትቱ።</string>
+    <string name="new_backing">የአጃቢ ድምፆች ግጥም ከዋናው ግጥም በታች ይታያል።</string>
     <string name="new_xmb">XMBን በቅንብሮች ውስጥ ይሞክሩ። ምድብ ለመቀየር ወደ ግራ ወይም ቀኝ፣ ፋይሎቹን ለማሰስ ደግሞ ወደ ላይ ወይም ታች ጣትዎን ያንሸራትቱ።</string>
     <string name="new_device_copy">ሙሉ አቃፊዎችን ወደ USB ማከማቻ ወይም SD ካርድ ይቅዱና እያንዳንዱን ፋይል ያረጋግጡ።</string>
     <string name="new_zip_preview">በZIP ውስጥ ያሉ ፋይሎችን ከማውጣትዎ በፊት ቅድመ ዕይታቸውን ይመልከቱ።</string>

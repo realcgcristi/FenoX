@@ -837,6 +837,9 @@
     <string name="compare_next">Ďalšia zmena</string>
     <string name="compare_previous">Predchádzajúca zmena</string>
     <string name="compare_swap">Vymeniť poradie súborov</string>
+    <string name="new_styles">V nastaveniach si pozrite ukážku každého motívu.</string>
+    <string name="new_mini">Potiahnutím prsta po miniprehrávači nadol zastavíte hudbu a vyprázdnite poradie prehrávania.</string>
+    <string name="new_backing">Text sprievodných vokálov sa zobrazuje pod hlavným textom piesne.</string>
     <string name="new_xmb">V nastaveniach vyskúšajte XMB. Potiahnutím do strán prepínajte medzi kategóriami a potiahnutím nahor alebo nadol prechádzajte súbory.</string>
     <string name="new_device_copy">Kopírujte celé priečinky na USB kľúč alebo kartu SD a overte každý súbor.</string>
     <string name="new_zip_preview">Pozrite si ukážky súborov v archíve ZIP ešte pred rozbalením.</string>

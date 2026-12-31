@@ -825,6 +825,9 @@
     <string name="compare_next">تغییر بعدی</string>
     <string name="compare_previous">تغییر قبلی</string>
     <string name="compare_swap">جابه‌جایی دو فایل</string>
+    <string name="new_styles">پیش‌نمایش هر تم را در تنظیمات ببینید.</string>
+    <string name="new_mini">برای توقف موسیقی و پاک کردن صف پخش، روی پخش‌کنندهٔ کوچک به پایین بکشید.</string>
+    <string name="new_backing">متن هم‌خوانی زیر متن اصلی ترانه نمایش داده می‌شود.</string>
     <string name="new_xmb">XMB را در تنظیمات امتحان کنید. برای تغییر دسته به چپ یا راست و برای مرور فایل‌ها به بالا یا پایین بکشید.</string>
     <string name="new_device_copy">پوشه‌ها را به‌طور کامل روی حافظهٔ USB یا کارت SD کپی کنید و صحت هر فایل را بررسی کنید.</string>
     <string name="new_zip_preview">پیش از استخراج، پیش‌نمایش فایل‌های داخل ZIP را ببینید.</string>

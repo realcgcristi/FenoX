@@ -825,6 +825,9 @@
     <string name="compare_next">Næsta breyting</string>
     <string name="compare_previous">Fyrri breyting</string>
     <string name="compare_swap">Víxla skrám</string>
+    <string name="new_styles">Skoðaðu forskoðun hvers þema í stillingum.</string>
+    <string name="new_mini">Strjúktu niður á smáspilaranum til að stöðva tónlistina og tæma biðröðina.</string>
+    <string name="new_backing">Texti bakradda birtist undir aðaltextanum.</string>
     <string name="new_xmb">Prófaðu XMB í stillingum. Strjúktu til hliðar til að skipta um flokk eða upp og niður til að fletta í gegnum skrár.</string>
     <string name="new_device_copy">Afritaðu heilar möppur á USB-lykil eða SD-kort og staðfestu afrit hverrar skrár.</string>
     <string name="new_zip_preview">Forskoðaðu skrár í ZIP-safni áður en þú afþjappar þeim.</string>

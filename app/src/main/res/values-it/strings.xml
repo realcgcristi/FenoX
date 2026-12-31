@@ -830,6 +830,9 @@
     <string name="compare_next">Modifica successiva</string>
     <string name="compare_previous">Modifica precedente</string>
     <string name="compare_swap">Scambia i file</string>
+    <string name="new_styles">Guarda l’anteprima di ogni tema nelle impostazioni.</string>
+    <string name="new_mini">Scorri verso il basso sul mini player per fermare la musica e svuotare la coda.</string>
+    <string name="new_backing">Il testo dei cori appare sotto quello della voce principale.</string>
     <string name="new_xmb">Prova XMB nelle impostazioni. Scorri a destra o sinistra per cambiare categoria e in alto o in basso per sfogliare i file.</string>
     <string name="new_device_copy">Copia intere cartelle su un’unità USB o una scheda SD e verifica la copia di ogni file.</string>
     <string name="new_zip_preview">Visualizza l’anteprima dei file in un archivio ZIP prima di estrarli.</string>

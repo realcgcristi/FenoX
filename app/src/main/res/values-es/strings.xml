@@ -830,6 +830,9 @@
     <string name="compare_next">Cambio siguiente</string>
     <string name="compare_previous">Cambio anterior</string>
     <string name="compare_swap">Intercambiar archivos</string>
+    <string name="new_styles">Mira una vista previa de cada tema en Ajustes.</string>
+    <string name="new_mini">Desliza el minirreproductor hacia abajo para detener la música y vaciar la cola.</string>
+    <string name="new_backing">La letra de los coros aparece debajo de la letra principal.</string>
     <string name="new_xmb">Prueba XMB en Ajustes. Desliza el dedo hacia los lados para cambiar de categoría y hacia arriba o abajo para recorrer los archivos.</string>
     <string name="new_device_copy">Copia carpetas enteras a una unidad USB o tarjeta SD y verifica cada archivo.</string>
     <string name="new_zip_preview">Previsualiza los archivos de un ZIP antes de extraerlos.</string>

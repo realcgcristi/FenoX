@@ -848,6 +848,9 @@
     <string name="compare_next">التغيير التالي</string>
     <string name="compare_previous">التغيير السابق</string>
     <string name="compare_swap">تبديل موضعي الملفين</string>
+    <string name="new_styles">عاين كل مظهر في الإعدادات.</string>
+    <string name="new_mini">اسحب المشغّل المصغّر لأسفل لإيقاف الموسيقى وإفراغ قائمة الانتظار.</string>
+    <string name="new_backing">تظهر كلمات الغناء المرافق تحت كلمات المغني الرئيسي.</string>
     <string name="new_xmb">جرّب XMB في الإعدادات. مرّر يمينًا أو يسارًا للتنقل بين الفئات، ولأعلى أو لأسفل لتصفّح الملفات.</string>
     <string name="new_device_copy">انسخ مجلدات كاملة إلى وحدة USB أو بطاقة SD وتحقّق من سلامة كل ملف.</string>
     <string name="new_zip_preview">عاين الملفات داخل أرشيف ZIP قبل استخراجها.</string>

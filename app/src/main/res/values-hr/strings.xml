@@ -831,6 +831,9 @@
     <string name="compare_next">Sljedeća promjena</string>
     <string name="compare_previous">Prethodna promjena</string>
     <string name="compare_swap">Zamijeni mjesta datotekama</string>
+    <string name="new_styles">U postavkama pogledajte kako izgleda svaka tema.</string>
+    <string name="new_mini">Povucite miniplayer prema dolje da biste zaustavili glazbu i ispraznili red čekanja.</string>
+    <string name="new_backing">Tekst pratećih vokala prikazuje se ispod glavnog teksta pjesme.</string>
     <string name="new_xmb">Isprobajte XMB u postavkama. Prijeđite prstom ulijevo ili udesno za promjenu kategorije, a gore ili dolje za pregled datoteka.</string>
     <string name="new_device_copy">Kopirajte cijele mape na USB disk ili SD karticu i provjerite svaku datoteku.</string>
     <string name="new_zip_preview">Pregledajte datoteke u ZIP arhivi prije raspakiravanja.</string>

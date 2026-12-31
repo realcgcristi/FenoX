@@ -824,6 +824,9 @@
     <string name="compare_next">Cambio seguinte</string>
     <string name="compare_previous">Cambio anterior</string>
     <string name="compare_swap">Intercambiar ficheiros</string>
+    <string name="new_styles">Previsualiza cada tema nos axustes.</string>
+    <string name="new_mini">Desliza o minireprodutor cara abaixo para deter a música e baleirar a cola.</string>
+    <string name="new_backing">A letra dos coros aparece debaixo da letra principal.</string>
     <string name="new_xmb">Proba XMB nos axustes. Esvara o dedo aos lados para cambiar de categoría e cara arriba ou abaixo para percorrer os ficheiros.</string>
     <string name="new_device_copy">Copia cartafoles enteiros nunha unidade USB ou nunha tarxeta SD e verifica cada ficheiro.</string>
     <string name="new_zip_preview">Consulta a vista previa dos ficheiros dun ZIP antes de extraelos.</string>

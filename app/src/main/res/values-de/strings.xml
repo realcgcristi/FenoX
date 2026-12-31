@@ -824,6 +824,9 @@
     <string name="compare_next">Nächste Änderung</string>
     <string name="compare_previous">Vorherige Änderung</string>
     <string name="compare_swap">Dateien vertauschen</string>
+    <string name="new_styles">Sieh dir in den Einstellungen eine Vorschau jedes Designs an.</string>
+    <string name="new_mini">Wische auf dem Miniplayer nach unten, um die Musik zu stoppen und die Warteschlange zu leeren.</string>
+    <string name="new_backing">Der Text der Begleitstimmen erscheint unter dem Haupttext.</string>
     <string name="new_xmb">Probiere XMB in den Einstellungen aus. Wische seitwärts, um die Kategorie zu wechseln, und nach oben oder unten, um die Dateien durchzusehen.</string>
     <string name="new_device_copy">Kopiere ganze Ordner auf einen USB-Stick oder eine SD-Karte und prüfe jede Datei.</string>
     <string name="new_zip_preview">Sieh dir Dateien in einem ZIP-Archiv vor dem Entpacken in der Vorschau an.</string>

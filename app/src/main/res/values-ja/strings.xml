@@ -818,6 +818,9 @@
     <string name="compare_next">次の変更箇所</string>
     <string name="compare_previous">前の変更箇所</string>
     <string name="compare_swap">ファイルを入れ替える</string>
+    <string name="new_styles">設定で各テーマをプレビューできます。</string>
+    <string name="new_mini">ミニプレーヤーを下にスワイプすると、音楽が停止し、再生キューが空になります。</string>
+    <string name="new_backing">メインの歌詞の下にコーラスの歌詞が表示されます。</string>
     <string name="new_xmb">設定で XMB をお試しください。左右にスワイプしてカテゴリを切り替え、上下にスワイプしてファイルを探せます。</string>
     <string name="new_device_copy">フォルダごと USB ドライブや SD カードにコピーし、ファイルごとにコピーを検証できます。</string>
     <string name="new_zip_preview">ZIP 内のファイルを展開する前にプレビューできます。</string>

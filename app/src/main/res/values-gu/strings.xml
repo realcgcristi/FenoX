@@ -825,6 +825,9 @@
     <string name="compare_next">આગળનો ફેરફાર</string>
     <string name="compare_previous">પાછળનો ફેરફાર</string>
     <string name="compare_swap">ફાઇલોની જગ્યા બદલો</string>
+    <string name="new_styles">સેટિંગમાં દરેક થીમનું પૂર્વદર્શન જુઓ.</string>
+    <string name="new_mini">સંગીત બંધ કરવા અને કતાર ખાલી કરવા માટે મિની પ્લેયર પર નીચે સ્વાઇપ કરો.</string>
+    <string name="new_backing">મુખ્ય ગાયકના શબ્દોની નીચે સાથ આપતા ગાયકોના શબ્દો દેખાય છે.</string>
     <string name="new_xmb">સેટિંગમાં XMB અજમાવો. શ્રેણી બદલવા ડાબે કે જમણે અને ફાઇલો જોવા ઉપર કે નીચે સ્વાઇપ કરો.</string>
     <string name="new_device_copy">આખા ફોલ્ડર USB ડ્રાઇવ કે SD કાર્ડ પર કૉપિ કરો અને દરેક ફાઇલ ચકાસો.</string>
     <string name="new_zip_preview">ZIPમાંની ફાઇલો એક્સટ્રૅક્ટ કરતાં પહેલાં તેમનું પૂર્વાવલોકન જુઓ.</string>

@@ -837,6 +837,9 @@
     <string name="compare_next">Kitas pakeitimas</string>
     <string name="compare_previous">Ankstesnis pakeitimas</string>
     <string name="compare_swap">Sukeisti failus vietomis</string>
+    <string name="new_styles">Nustatymuose peržiūrėkite, kaip atrodo kiekviena tema.</string>
+    <string name="new_mini">Braukite žemyn per mažąjį grotuvą, kad sustabdytumėte muziką ir išvalytumėte eilę.</string>
+    <string name="new_backing">Pritariančiųjų vokalistų žodžiai rodomi po pagrindiniu dainos tekstu.</string>
     <string name="new_xmb">Nustatymuose išbandykite „XMB“. Braukite į šonus, kad pakeistumėte kategoriją, o aukštyn ar žemyn, kad naršytumėte failus.</string>
     <string name="new_device_copy">Kopijuokite ištisus aplankus į USB laikmeną arba SD kortelę ir patikrinkite kiekvieno failo kopiją.</string>
     <string name="new_zip_preview">Prieš išskleisdami failus peržiūrėkite juos ZIP archyve.</string>

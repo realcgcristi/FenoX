@@ -825,6 +825,9 @@
     <string name="compare_next">Növbəti dəyişiklik</string>
     <string name="compare_previous">Əvvəlki dəyişiklik</string>
     <string name="compare_swap">Faylların yerini dəyişin</string>
+    <string name="new_styles">Parametrlərdə hər mövzunun necə göründüyünə baxın.</string>
+    <string name="new_mini">Musiqini dayandırmaq və növbəni təmizləmək üçün mini pleyerdə aşağı sürüşdürün.</string>
+    <string name="new_backing">Bek-vokalın sözləri əsas mətnin altında görünür.</string>
     <string name="new_xmb">Ayarlarda XMB-ni sınayın. Kateqoriyanı dəyişmək üçün sağa və ya sola, fayllara baxmaq üçün yuxarı və ya aşağı sürüşdürün.</string>
     <string name="new_device_copy">Qovluqları bütövlükdə USB yaddaşa və ya SD karta kopyalayın və hər faylı yoxlayın.</string>
     <string name="new_zip_preview">ZIP arxivindəki faylları çıxarmazdan əvvəl önizləyin.</string>

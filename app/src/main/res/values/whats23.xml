@@ -1,4 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="new_styles">preview each theme in settings.</string>
+    <string name="new_mini">swipe down on the mini player to stop the music and clear the queue.</string>
+    <string name="new_backing">backing vocals appear under the main lyrics.</string>
     <string name="new_xmb">try XMB in settings. swipe across categories and up or down through files.</string>
     <string name="new_device_copy">copy whole folders to USB or SD and verify each file.</string>
     <string name="new_zip_preview">preview files inside a ZIP before extracting them.</string>

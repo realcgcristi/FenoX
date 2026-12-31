@@ -830,6 +830,9 @@
     <string name="compare_next">Следећа измена</string>
     <string name="compare_previous">Претходна измена</string>
     <string name="compare_swap">Замени места датотекама</string>
+    <string name="new_styles">Погледајте како свака тема изгледа у подешавањима.</string>
+    <string name="new_mini">Превуците мини плејер надоле да зауставите музику и испразните ред за репродукцију.</string>
+    <string name="new_backing">Текст пратећих вокала је испод главног текста песме.</string>
     <string name="new_xmb">Испробајте XMB у подешавањима. Превлачите налево или надесно да бисте мењали категорије, а нагоре или надоле да бисте прегледали датотеке.</string>
     <string name="new_device_copy">Копирајте целе фасцикле на USB меморију или SD картицу и проверите сваку датотеку.</string>
     <string name="new_zip_preview">Прегледајте датотеке у ZIP архиви пре распакивања.</string>

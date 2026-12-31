@@ -837,6 +837,9 @@
     <string name="compare_next">Наступная змена</string>
     <string name="compare_previous">Папярэдняя змена</string>
     <string name="compare_swap">Памяняць файлы месцамі</string>
+    <string name="new_styles">У наладах можна паглядзець, як выглядае кожная тэма.</string>
+    <string name="new_mini">Правядзіце ўніз па міні-прайгравальніку, каб спыніць музыку і ачысціць чаргу.</string>
+    <string name="new_backing">Словы бэк-вакалу з’яўляюцца пад асноўным тэкстам песні.</string>
     <string name="new_xmb">Паспрабуйце XMB у наладах. Правядзіце ўлева ці ўправа, каб змяніць катэгорыю, і ўверх ці ўніз, каб праглядаць файлы.</string>
     <string name="new_device_copy">Капіюйце цэлыя тэчкі на USB-назапашвальнік ці SD-карту і правярайце кожны файл.</string>
     <string name="new_zip_preview">Праглядайце файлы ў ZIP-архіве перад распакаваннем.</string>

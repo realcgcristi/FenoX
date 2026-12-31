@@ -825,6 +825,9 @@
     <string name="compare_next">Susunod na pagbabago</string>
     <string name="compare_previous">Nakaraang pagbabago</string>
     <string name="compare_swap">Pagpalitin ang mga file</string>
+    <string name="new_styles">Tingnan ang preview ng bawat tema sa mga setting.</string>
+    <string name="new_mini">Mag-swipe pababa sa mini player para ihinto ang musika at i-clear ang pila.</string>
+    <string name="new_backing">Makikita ang liriko ng mga kasamang mang-aawit sa ilalim ng pangunahing liriko.</string>
     <string name="new_xmb">Subukan ang XMB sa Mga Setting. Mag-swipe pakaliwa o pakanan para lumipat ng kategorya at pataas o pababa para mag-browse ng mga file.</string>
     <string name="new_device_copy">Kopyahin ang buong folder sa USB o SD card at i-verify ang bawat file.</string>
     <string name="new_zip_preview">Silipin ang mga file sa loob ng ZIP bago i-extract ang mga ito.</string>

@@ -819,6 +819,9 @@
     <string name="compare_next">การเปลี่ยนแปลงถัดไป</string>
     <string name="compare_previous">การเปลี่ยนแปลงก่อนหน้า</string>
     <string name="compare_swap">สลับไฟล์</string>
+    <string name="new_styles">ดูตัวอย่างแต่ละธีมได้ในการตั้งค่า</string>
+    <string name="new_mini">ปัดลงบนเครื่องเล่นขนาดเล็กเพื่อหยุดเพลงและล้างคิว</string>
+    <string name="new_backing">เนื้อร้องประสานจะแสดงใต้เนื้อร้องหลัก</string>
     <string name="new_xmb">ลองใช้ XMB ในการตั้งค่า ปัดซ้ายหรือขวาเพื่อเปลี่ยนหมวดหมู่ แล้วปัดขึ้นหรือลงเพื่อดูไฟล์</string>
     <string name="new_device_copy">คัดลอกทั้งโฟลเดอร์ไปยังไดรฟ์ USB หรือการ์ด SD แล้วตรวจสอบไฟล์แต่ละไฟล์</string>
     <string name="new_zip_preview">ดูตัวอย่างไฟล์ใน ZIP ก่อนแตกไฟล์</string>

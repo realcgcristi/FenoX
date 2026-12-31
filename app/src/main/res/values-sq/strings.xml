@@ -825,6 +825,9 @@
     <string name="compare_next">Ndryshimi tjetër</string>
     <string name="compare_previous">Ndryshimi i mëparshëm</string>
     <string name="compare_swap">Ndërro rendin e skedarëve</string>
+    <string name="new_styles">Shihni si duket secila temë te cilësimet.</string>
+    <string name="new_mini">Rrëshqitni poshtë te luajtësi i vogël për të ndalur muzikën dhe për të zbrazur radhën.</string>
+    <string name="new_backing">Fjalët e zërave shoqërues shfaqen poshtë tekstit kryesor të këngës.</string>
     <string name="new_xmb">Provo XMB te Cilësimet. Rrëshqit majtas ose djathtas për të ndërruar kategorinë dhe lart ose poshtë për të shfletuar skedarët.</string>
     <string name="new_device_copy">Kopjo dosje të tëra në USB ose në kartë SD dhe verifiko çdo skedar.</string>
     <string name="new_zip_preview">Shiko parapamjen e skedarëve në një arkiv ZIP para se t’i nxjerrësh.</string>

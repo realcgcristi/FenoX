@@ -830,6 +830,9 @@
     <string name="compare_next">Modification suivante</string>
     <string name="compare_previous">Modification précédente</string>
     <string name="compare_swap">Permuter les fichiers</string>
+    <string name="new_styles">Prévisualisez chaque thème dans les paramètres.</string>
+    <string name="new_mini">Balayez le mini-lecteur vers le bas pour arrêter la musique et vider la file d’attente.</string>
+    <string name="new_backing">Les paroles des chœurs s’affichent sous les paroles principales.</string>
     <string name="new_xmb">Essayez XMB dans les paramètres. Balayez vers la gauche ou la droite pour changer de catégorie et vers le haut ou le bas pour parcourir les fichiers.</string>
     <string name="new_device_copy">Copiez des dossiers entiers sur une clé USB ou une carte SD et vérifiez chaque fichier.</string>
     <string name="new_zip_preview">Prévisualisez les fichiers d’une archive ZIP avant de les extraire.</string>

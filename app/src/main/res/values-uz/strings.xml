@@ -825,6 +825,9 @@
     <string name="compare_next">Keyingi o‘zgarish</string>
     <string name="compare_previous">Oldingi o‘zgarish</string>
     <string name="compare_swap">Fayllar o‘rnini almashtirish</string>
+    <string name="new_styles">Sozlamalarda har bir mavzuni oldindan koʻring.</string>
+    <string name="new_mini">Musiqani toʻxtatish va navbatni tozalash uchun mini pleyerda pastga suring.</string>
+    <string name="new_backing">Joʻr boʻluvchi xonandalarning soʻzlari asosiy qoʻshiq matni ostida koʻrinadi.</string>
     <string name="new_xmb">Sozlamalarda XMB’ni sinab ko‘ring. Toifalarni almashtirish uchun chapga yoki o‘ngga, fayllarni ko‘rish uchun esa yuqoriga yoki pastga suring.</string>
     <string name="new_device_copy">Papkalarni to‘liq USB fleshkaga yoki SD kartaga nusxalang va har bir faylni tekshiring.</string>
     <string name="new_zip_preview">ZIP arxividagi fayllarni chiqarishdan oldin ko‘rib chiqing.</string>

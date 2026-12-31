@@ -825,6 +825,9 @@
     <string name="compare_next">Следна промена</string>
     <string name="compare_previous">Претходна промена</string>
     <string name="compare_swap">Замени ги местата на датотеките</string>
+    <string name="new_styles">Погледнете како изгледа секоја тема во поставките.</string>
+    <string name="new_mini">Повлечете надолу на миниплеерот за да ја запрете музиката и да ја испразните редицата.</string>
+    <string name="new_backing">Текстот на придружните вокали се прикажува под главниот текст на песната.</string>
     <string name="new_xmb">Пробајте го XMB во поставките. Лизгајте налево или надесно за да смените категорија, а нагоре или надолу за да ги прелистувате датотеките.</string>
     <string name="new_device_copy">Копирајте цели папки на USB-диск или SD-картичка и проверете ја копијата на секоја датотека.</string>
     <string name="new_zip_preview">Прегледајте ги датотеките во ZIP-архивата пред да ги отпакувате.</string>

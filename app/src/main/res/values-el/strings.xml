@@ -825,6 +825,9 @@
     <string name="compare_next">Επόμενη αλλαγή</string>
     <string name="compare_previous">Προηγούμενη αλλαγή</string>
     <string name="compare_swap">Εναλλαγή αρχείων</string>
+    <string name="new_styles">Δες μια προεπισκόπηση κάθε θέματος στις ρυθμίσεις.</string>
+    <string name="new_mini">Σύρε το μικρό πρόγραμμα αναπαραγωγής προς τα κάτω για να σταματήσεις τη μουσική και να αδειάσεις την ουρά.</string>
+    <string name="new_backing">Οι στίχοι των δεύτερων φωνών εμφανίζονται κάτω από τους κύριους στίχους.</string>
     <string name="new_xmb">Δοκιμάστε το XMB στις ρυθμίσεις. Σύρετε αριστερά ή δεξιά για αλλαγή κατηγορίας και πάνω ή κάτω για περιήγηση στα αρχεία.</string>
     <string name="new_device_copy">Αντιγράψτε ολόκληρους φακέλους σε μονάδα USB ή κάρτα SD και επαληθεύστε κάθε αρχείο.</string>
     <string name="new_zip_preview">Δείτε μια προεπισκόπηση των αρχείων σε ένα ZIP πριν τα αποσυμπιέσετε.</string>

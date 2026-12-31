@@ -825,6 +825,9 @@
     <string name="compare_next">Следваща промяна</string>
     <string name="compare_previous">Предишна промяна</string>
     <string name="compare_swap">Размяна на файловете</string>
+    <string name="new_styles">Вижте как изглежда всяка тема в настройките.</string>
+    <string name="new_mini">Плъзнете надолу по миниплейъра, за да спрете музиката и да изчистите опашката.</string>
+    <string name="new_backing">Текстът на беквокалите се показва под основния текст на песента.</string>
     <string name="new_xmb">Изпробвайте XMB в настройките. Плъзнете наляво или надясно за смяна на категорията и нагоре или надолу за преглед на файловете.</string>
     <string name="new_device_copy">Копирайте цели папки на USB устройство или SD карта и проверявайте всеки файл.</string>
     <string name="new_zip_preview">Прегледайте файловете в ZIP архив, преди да ги разархивирате.</string>
