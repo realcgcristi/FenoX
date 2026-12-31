@@ -54,7 +54,9 @@ private class Tint(private val kind: Ink, private val color: Int) : CharacterSty
   }
 }
 
-internal class CodeField(context: Context, private val draft: Draft, private val preview: Boolean) :
+internal class CodeField(
+  context: Context, private val draft: Draft, private val preview: Boolean, private val lineBase: Long? = 0L,
+) :
   EditText(ContextThemeWrapper(context, R.style.CodeInputTheme)) {
   private val content get() = requireNotNull(editableText)
   private val scope = MainScope()
@@ -104,7 +106,8 @@ internal class CodeField(context: Context, private val draft: Draft, private val
     background = null
     isSaveEnabled = false
     gravity = Gravity.TOP or Gravity.START
-    textDirection = TEXT_DIRECTION_LTR
+    textAlignment = TEXT_ALIGNMENT_TEXT_START
+    textDirection = TEXT_DIRECTION_FIRST_STRONG_LTR
     inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
     imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI
     typeface = Typeface.MONOSPACE
@@ -148,7 +151,8 @@ internal class CodeField(context: Context, private val draft: Draft, private val
   private fun sp(size: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, resources.displayMetrics)
 
   private fun gutter() {
-    val width = numbers.measureText("0") * draft.count.toString().length
+    val base = lineBase ?: return setPadding(margin, 0, 0, 0)
+    val width = numbers.measureText("0") * (base + draft.count).toString().length
     setPadding(width.roundToInt() + 2 * margin, 0, 0, 0)
   }
 
@@ -189,6 +193,7 @@ internal class CodeField(context: Context, private val draft: Draft, private val
     }
     if (language != mode) {
       language = mode
+      textDirection = if (mode == null) TEXT_DIRECTION_FIRST_STRONG_LTR else TEXT_DIRECTION_LTR
       parse()
     }
     if (match != hit) {
@@ -418,6 +423,7 @@ internal class CodeField(context: Context, private val draft: Draft, private val
 
   override fun onDraw(canvas: Canvas) {
     super.onDraw(canvas)
+    val base = lineBase ?: return
     val layout = layout ?: return
     val colors = scheme ?: return
     val x = (scrollX + paddingLeft - margin).toFloat()
@@ -443,7 +449,7 @@ internal class CodeField(context: Context, private val draft: Draft, private val
       }
       numbers.isFakeBoldText = active
       numbers.color = (if (active) colors.onSurface else colors.onSurfaceVariant).toArgb()
-      canvas.drawText((line + 1).toString(), x, layout.getLineBaseline(row).toFloat(), numbers)
+      canvas.drawText((base + line + 1).toString(), x, layout.getLineBaseline(row).toFloat(), numbers)
     }
   }
 }

@@ -1,0 +1,17 @@
+<resources>
+    <string name="editor_recovery">Recover unsaved changes?</string>
+    <string name="editor_draft">Local draft</string>
+    <string name="editor_keep">Keep draft</string>
+    <string name="editor_draft_warning">Couldn’t save a recovery draft. Save your changes before leaving.</string>
+    <string name="editor_draft_bad">Couldn’t read this local draft. Discard it to reopen the file.</string>
+    <string name="editor_format">File format</string>
+    <string name="editor_charset">Encoding</string>
+    <string name="editor_reopen">Reopen with encoding</string>
+    <string name="editor_endings">Line endings</string>
+    <string name="editor_decode">Couldn’t read this as text. Choose another encoding.</string>
+    <string name="editor_encode">Some characters can’t be saved in this encoding. Choose UTF-8 or UTF-16.</string>
+    <string name="editor_case">Match case</string>
+    <string name="editor_word">Whole words</string>
+    <string name="editor_tail">Follow end of file</string>
+    <string name="editor_missing_line">Line not found</string>
+</resources>
