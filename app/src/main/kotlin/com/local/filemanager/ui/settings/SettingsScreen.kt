@@ -28,9 +28,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Animation
-import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.BlurOff
-import androidx.compose.material.icons.rounded.Category
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Keyboard
 import com.local.filemanager.ui.browser.KeyboardHelp
@@ -81,6 +80,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.font.FontFamily
 import com.local.filemanager.ui.theme.DotTitle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -100,16 +100,14 @@ import com.local.filemanager.ui.theme.source
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.data.Style
 import com.local.filemanager.data.ThemeMode
-import androidx.compose.material.icons.rounded.Grain
+import com.local.filemanager.ui.theme.LocalTint
+import com.local.filemanager.ui.theme.glassColors
 import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.AeroHeading
-import androidx.compose.material.icons.rounded.SportsEsports
-import androidx.compose.material.icons.rounded.DesktopWindows
-import androidx.compose.material.icons.rounded.Dashboard
 import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.ui.icons.ChevronRightGlyph
 import com.local.filemanager.ui.theme.FileManagerTheme
@@ -198,15 +196,12 @@ internal fun SettingsContent(
     )
 
     Heading(R.string.interface_style)
-    Options(listOf(
-      Option(Style.Material.title, Icons.Rounded.Category, !glass && !dots) { prefs.style(Style.Material) },
-      Option(Style.Glass.title, Icons.Rounded.BlurOn, glass) { prefs.style(Style.Glass) },
-      Option(Style.Dots.title, Icons.Rounded.Grain, dots) { prefs.style(Style.Dots) },
-      Option(Style.Metro.title, Icons.Rounded.Dashboard, false) { prefs.style(Style.Metro) },
-      Option(Style.Xmb.title, Icons.Rounded.SportsEsports, false) { prefs.style(Style.Xmb) },
-      Option(Style.Aero.title, Icons.Rounded.DesktopWindows, false) { prefs.style(Style.Aero) },
-    ))
-    Column(Modifier.padding(top = if (glass) 12.dp else 16.dp), verticalArrangement = gap) {
+    Styles(when {
+      glass -> Style.Glass
+      dots -> Style.Dots
+      else -> Style.Material
+    }, prefs::style)
+    Column(Modifier.padding(top = 24.dp), verticalArrangement = gap) {
       if (glass) {
         SegmentedListItem(
           modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
@@ -366,6 +361,57 @@ internal fun SettingSwitch(checked: Boolean) {
   } else Switch(checked = checked, onCheckedChange = null)
 }
 
+private val styles = listOf(Style.Material, Style.Glass, Style.Dots, Style.Metro, Style.Xmb, Style.Aero)
+
+@Composable
+private fun Styles(active: Style, select: (Style) -> Unit) {
+  val colors = MaterialTheme.colorScheme
+  val label = MaterialTheme.typography.titleSmall
+  val measure = rememberTextMeasurer()
+  val tint = glassColors.getOrElse(LocalTint.current) { glassColors.first() }
+  val dots = LocalDots.current
+  val shape = if (dots) RoundedCornerShape(24.dp) else RoundedCornerShape(20.dp)
+  val gap = 12.dp
+  BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
+    val width = with(LocalDensity.current) { styles.maxOf { measure.measure(it.title, label).size.width }.toDp() }
+    val cell = maxOf(136.dp, width + 32.dp)
+    val count = ((maxWidth + gap) / (cell + gap)).toInt().coerceIn(1, 3)
+    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+      for (group in styles.chunked(count)) {
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
+          for (style in group) {
+            val selected = style == active
+            val fill = if (!selected) colors.surfaceContainer else if (dots) colors.inverseSurface else colors.primary
+            val ink = if (!selected) colors.onSurface else if (dots) colors.inverseOnSurface else colors.onPrimary
+            Box(
+              Modifier.weight(1f).fillMaxHeight().clip(shape).background(fill.panel()).crystal(shape, selected)
+                .selectable(selected, role = Role.RadioButton) { select(style) },
+              contentAlignment = Alignment.Center,
+            ) {
+              if (count == 1) {
+                Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 44.dp, top = 12.dp, bottom = 12.dp),
+                  horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                  Sample(style, tint, framed = false)
+                  Text(style.title, style = label, color = ink)
+                }
+              } else {
+                Column(Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                  verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                  Sample(style, tint, framed = false)
+                  Text(style.title, style = label, color = ink, textAlign = TextAlign.Center)
+                }
+              }
+              if (selected) Icon(Icons.Rounded.Check, null,
+                Modifier.align(if (count == 1) Alignment.CenterEnd else Alignment.TopEnd).padding(10.dp).size(20.dp),
+                tint = if (dots) Signal else ink)
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 private class Option(val label: String, val icon: ImageVector, val selected: Boolean, val select: () -> Unit)
 
 @Composable
@@ -375,14 +421,14 @@ private fun Options(options: List<Option>) {
   val track = if (dots) Modifier.background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(26.dp))
     .padding(4.dp) else Modifier
   BoxWithConstraints(Modifier.selectableGroup().then(track)) {
-    val width = maxWidth.value / LocalDensity.current.fontScale
+    val measure = rememberTextMeasurer()
+    val label = MaterialTheme.typography.labelLarge
+    val width = with(LocalDensity.current) { options.maxOf { measure.measure(it.label, label).size.width }.toDp() }
+    val cell = maxOf(72.dp, width + 24.dp)
     val count = when {
-      dots && width < 194f -> 1
-      dots && options.size == 3 && width < 282f -> 1
-      options.size == 5 && width < 286f -> 2
-      options.size == 5 && width < 508f -> 3
-      options.size == 4 && width < (if (dots) 314f else 400f) -> 2
-      else -> options.size
+      cell * 4 + spacing.spacing * 3 <= maxWidth -> 4
+      cell * 2 + spacing.spacing <= maxWidth -> 2
+      else -> 1
     }
     Column(verticalArrangement = spacing) {
       options.chunked(count).forEach { group ->
@@ -427,7 +473,7 @@ private fun RowScope.Choice(
     modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = if (LocalGlass.current) 60.dp else 68.dp)
       .crystal(selected = selected).semantics { role = Role.RadioButton },
     shapes = when (index) {
-      0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+      0 -> if (last == 0) ToggleButtonDefaults.shapesFor(68.dp) else ButtonGroupDefaults.connectedLeadingButtonShapes()
       last -> ButtonGroupDefaults.connectedTrailingButtonShapes()
       else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
     },

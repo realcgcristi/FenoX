@@ -15,12 +15,13 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -50,7 +51,7 @@ private val gloss = Brush.verticalGradient(
 )
 
 @Composable
-private fun Sample(style: Style, tint: Color) {
+internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
   val alpha = LocalWindowAlpha.current
   val color = when (style) {
     Style.Xmb -> waves.first()
@@ -60,8 +61,16 @@ private fun Sample(style: Style, tint: Color) {
     Style.Material -> Color(0xFFBEC1C7)
     Style.Glass -> Color(0xFF8A96B2)
   }
-  Canvas(Modifier.size(86.dp, 62.dp)) {
-    scale(size.width / 86f, size.height / 62f, Offset.Zero) {
+  val frame = if (framed) Modifier.size(86.dp, 62.dp)
+    else Modifier.size(60.dp, 40.dp).border(1.dp, Color(0x409198A3), RoundedCornerShape(8.dp)).clip(RoundedCornerShape(8.dp))
+  Canvas(frame) {
+    withTransform({
+      if (framed) scale(size.width / 86f, size.height / 62f, Offset.Zero)
+      else {
+        scale(size.width / 70f, size.height / 46f, Offset.Zero)
+        translate(-13f, -3f)
+      }
+    }) {
       val origin = Offset(13f, 3f)
       val screen = Size(70f, 46f)
       val ink = Color(0xFF222733)
@@ -117,6 +126,7 @@ private fun Sample(style: Style, tint: Color) {
           for (i in 0..2) tile(21f + i * 19f, 28f, 15f, 14f, color, 5f)
         }
       }
+      if (!framed) return@withTransform
       val chip = Offset(2f, 26f)
       val box = Size(33f, 33f)
       val r = CornerRadius(4f)
