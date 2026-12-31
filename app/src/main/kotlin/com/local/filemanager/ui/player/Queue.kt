@@ -63,7 +63,7 @@ internal fun Queue(state: AudioPlaybackState, modifier: Modifier = Modifier) {
   val label = stringResource(R.string.queue_title)
   val aqua = LocalAqua.current
   val deck = playerStyle()?.takeIf { it.deck }
-  if (deck != null) Transport(deck, R.string.queue_title, { open = true }, tracks.isNotEmpty(),
+  if (deck != null) Transport(deck, R.string.queue_title, { open = true }, enabled = tracks.isNotEmpty(),
     compact = true, embedded = true, modifier = modifier) { ink ->
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
       Icon(Icons.AutoMirrored.Rounded.QueueMusic, null, Modifier.size(22.dp), ink)

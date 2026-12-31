@@ -592,13 +592,13 @@ fun VideoPlayerScreen(
           }
           val transport: @Composable (Style) -> Unit = { skin ->
             val pre = skin == Style.Palm
-            Transport(skin, R.string.video_back, { jump(false) }, state.seekable, video = true, compact = skin.deck, embedded = pre) {
+            Transport(skin, R.string.video_back, { jump(false) }, enabled = state.seekable, video = true, compact = skin.deck, embedded = pre) {
               Icon(Icons.Rounded.Replay10, null, Modifier.size(26.dp), it)
             }
             if (pre) Seam()
             Transport(skin, action, play, main = true, video = true, embedded = pre) { glyph() }
             if (pre) Seam()
-            Transport(skin, R.string.video_forward, { jump(true) }, state.seekable, video = true, compact = skin.deck, embedded = pre) {
+            Transport(skin, R.string.video_forward, { jump(true) }, enabled = state.seekable, video = true, compact = skin.deck, embedded = pre) {
               Icon(Icons.Rounded.Forward10, null, Modifier.size(26.dp), it)
             }
           }

@@ -178,7 +178,7 @@ fun MiniPlayerBar(
         }
         if (previous && style != null) {
           Transport(style, R.string.player_previous, AudioPlayback::skipPrevious,
-            state.hasPrevious || state.seekable && state.positionMs > 3_000L, compact = true, embedded = pre) {
+            enabled = state.hasPrevious || state.seekable && state.positionMs > 3_000L, compact = true, embedded = pre) {
             SkipPreviousGlyph(tint = it)
           }
         }
@@ -191,7 +191,7 @@ fun MiniPlayerBar(
           if (forward) Icon(Icons.Rounded.Forward10, null, tint = tint)
           else SkipNextGlyph(tint = tint)
         }
-        if (style != null) Transport(style, label, action, enabled, compact = true, embedded = pre) { Advance(it) }
+        if (style != null) Transport(style, label, action, enabled = enabled, compact = true, embedded = pre) { Advance(it) }
         else IconButton(onClick = action, enabled = enabled, modifier = Modifier.crystal().label(label)) {
           Advance(LocalContentColor.current)
         }

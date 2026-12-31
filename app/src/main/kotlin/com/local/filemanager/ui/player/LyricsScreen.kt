@@ -249,14 +249,14 @@ internal fun LyricsScreen(
         }
       }
       val buttons = @Composable {
-        if (panel != null) Transport(panel, R.string.player_previous, previous, state.hasPrevious || state.seekable,
+        if (panel != null) Transport(panel, R.string.player_previous, previous, enabled = state.hasPrevious || state.seekable,
           compact = true, embedded = deck == Style.Palm) {
           SkipPreviousGlyph(tint = it)
         } else IconButton(onClick = previous, enabled = state.hasPrevious || state.seekable, modifier = Modifier.label(R.string.player_previous)) {
           SkipPreviousGlyph(Modifier.size(24.dp), LocalContentColor.current)
         }
         Playback(state, play, compact = true, embedded = deck == Style.Palm)
-        if (panel != null) Transport(panel, R.string.player_next, next, state.hasNext, compact = true, embedded = deck == Style.Palm) {
+        if (panel != null) Transport(panel, R.string.player_next, next, enabled = state.hasNext, compact = true, embedded = deck == Style.Palm) {
           SkipNextGlyph(tint = it)
         } else IconButton(onClick = next, enabled = state.hasNext, modifier = Modifier.label(R.string.player_next)) {
           SkipNextGlyph(Modifier.size(24.dp), LocalContentColor.current)

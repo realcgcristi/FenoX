@@ -109,7 +109,7 @@ internal fun Style.trim() = when (this) {
   else -> Color(0xFF17B6ED)
 }
 
-private val media = staticCompositionLocalOf { false }
+private val LocalBladeMedia = staticCompositionLocalOf { false }
 
 @Composable
 internal fun BladeMedia(content: @Composable () -> Unit) {
@@ -130,7 +130,7 @@ internal fun BladeMedia(content: @Composable () -> Unit) {
       surfaceContainerLowest = wash, surfaceContainerLow = lerp(wash, panel, .55f), surfaceContainerHigh = panel,
       surfaceContainerHighest = fill, outline = tint(0xff376988, 0xff759ab9), outlineVariant = tint(0xff6497bb, 0xff346389))
   }
-  CompositionLocalProvider(media provides true) {
+  CompositionLocalProvider(LocalBladeMedia provides true) {
     MaterialTheme(colorScheme = blue, content = content)
   }
 }
@@ -288,7 +288,7 @@ internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
     return background(if (title) palmBlue else if (dark) palmDock else metal).palmLine()
   }
   if (style == Style.Blades) {
-    if (title) return background(if (media.current) marine else blade)
+    if (title) return background(if (LocalBladeMedia.current) marine else blade)
     return background(if (dark) charcoal else metal).bladeRidge()
   }
   return drawWithCache {

@@ -148,7 +148,7 @@ internal fun AudioPlayerContent(
       if (LocalAero.current) AeroHeading(stringResource(R.string.player_now_playing), onBack, "MusicNote", commands)
       else if (deck != null) DeckTitle(deck, onBack) {
         Queue(state, Modifier.weight(1f))
-        Transport(deck, R.string.lyrics, { lyrics = true }, state.hasTrack, compact = true, embedded = true) {
+        Transport(deck, R.string.lyrics, { lyrics = true }, enabled = state.hasTrack, compact = true, embedded = true) {
           Icon(Icons.Rounded.Lyrics, null, tint = it)
         }
       } else if (aqua) Column(Modifier.statusBarsPadding()) {
@@ -304,31 +304,31 @@ private fun Controls(
         Timecode(total, Color.White)
       }
       Row(Modifier.widthIn(max = 360.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Transport(style, R.string.audio_rewind, { AudioPlayback.skip(false) }, state.seekable && position > 0L,
+        Transport(style, R.string.audio_rewind, { AudioPlayback.skip(false) }, enabled = state.seekable && position > 0L,
           compact = true, embedded = pre) { Icon(Icons.Rounded.Replay10, null, tint = it) }
         Box(Modifier.weight(1f)) { Speed(state) }
         Box(Modifier.weight(1f)) { Timer(state) }
-        Transport(style, R.string.audio_forward, { AudioPlayback.skip(true) }, state.seekable && position < duration,
+        Transport(style, R.string.audio_forward, { AudioPlayback.skip(true) }, enabled = state.seekable && position < duration,
           compact = true, embedded = pre) { Icon(Icons.Rounded.Forward10, null, tint = it) }
       }
       Row(Modifier.widthIn(max = 380.dp).fillMaxWidth().padding(top = 4.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        Transport(style, R.string.player_shuffle, onToggleShuffle, state.hasTrack, compact = true, active = state.shuffle) {
+        Transport(style, R.string.player_shuffle, onToggleShuffle, enabled = state.hasTrack, compact = true, active = state.shuffle) {
           ShuffleGlyph(tint = it)
         }
         Row(if (pre) Modifier.controls(style) else Modifier, verticalAlignment = Alignment.CenterVertically) {
-          Transport(style, R.string.player_previous, onPrevious, state.hasTrack &&
+          Transport(style, R.string.player_previous, onPrevious, enabled = state.hasTrack &&
             (state.hasPrevious || state.seekable && position > 3_000L), compact = true, embedded = pre) {
             SkipPreviousGlyph(Modifier.size(28.dp), it)
           }
           if (pre) Seam()
           Playback(state, onTogglePlay, embedded = pre)
           if (pre) Seam()
-          Transport(style, R.string.player_next, onNext, state.hasTrack && state.hasNext, compact = true, embedded = pre) {
+          Transport(style, R.string.player_next, onNext, enabled = state.hasTrack && state.hasNext, compact = true, embedded = pre) {
             SkipNextGlyph(Modifier.size(28.dp), it)
           }
         }
-        Transport(style, repeat, onCycleRepeat, state.hasTrack, compact = true,
+        Transport(style, repeat, onCycleRepeat, enabled = state.hasTrack, compact = true,
           active = state.repeatMode != Player.REPEAT_MODE_OFF) {
           RepeatGlyph(tint = it, one = state.repeatMode == Player.REPEAT_MODE_ONE)
         }
@@ -383,17 +383,17 @@ private fun Controls(
       val bar = if (aqua) Modifier.widthIn(max = 400.dp) else Modifier.controls(style)
       Row(bar.fillMaxWidth().padding(vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
-        Transport(style, R.string.player_previous, onPrevious, state.hasTrack && (state.hasPrevious || state.seekable && position > 3_000L)) {
+        Transport(style, R.string.player_previous, onPrevious, enabled = state.hasTrack && (state.hasPrevious || state.seekable && position > 3_000L)) {
           SkipPreviousGlyph(Modifier.size(26.dp), it)
         }
-        Transport(style, R.string.audio_rewind, { AudioPlayback.skip(false) }, state.seekable && position > 0L, compact = true) {
+        Transport(style, R.string.audio_rewind, { AudioPlayback.skip(false) }, enabled = state.seekable && position > 0L, compact = true) {
           Icon(Icons.Rounded.Replay10, null, Modifier.size(23.dp), it)
         }
         Playback(state, onTogglePlay)
-        Transport(style, R.string.audio_forward, { AudioPlayback.skip(true) }, state.seekable && position < duration, compact = true) {
+        Transport(style, R.string.audio_forward, { AudioPlayback.skip(true) }, enabled = state.seekable && position < duration, compact = true) {
           Icon(Icons.Rounded.Forward10, null, Modifier.size(23.dp), it)
         }
-        Transport(style, R.string.player_next, onNext, state.hasTrack && state.hasNext) {
+        Transport(style, R.string.player_next, onNext, enabled = state.hasTrack && state.hasNext) {
           SkipNextGlyph(Modifier.size(26.dp), it)
         }
       }
@@ -524,7 +524,7 @@ private fun Auxiliary(
 ) {
   val style = playerStyle()
   if (style != null && style.deck) {
-    Transport(style, label, onClick, enabled, compact = true, embedded = style == Style.Palm, modifier = modifier) {
+    Transport(style, label, onClick, enabled = enabled, compact = true, embedded = style == Style.Palm, modifier = modifier) {
       Row(verticalAlignment = Alignment.CenterVertically, content = content)
     }
   } else TextButton(onClick, modifier.label(label), enabled, contentPadding = contentPadding, content = content)
@@ -628,7 +628,7 @@ internal fun Playback(state: AudioPlaybackState, onClick: () -> Unit, compact: B
   val style = playerStyle()
   if (style != null) {
     Transport(style, if (state.isPlaying) R.string.player_pause else R.string.player_play,
-      onClick, state.hasTrack, main = true, compact = compact, embedded = embedded) { ink ->
+      onClick, enabled = state.hasTrack, main = true, compact = compact, embedded = embedded) { ink ->
       when {
         state.isBuffering -> CircularProgressIndicator(modifier = glyph, color = ink, strokeWidth = 2.dp)
         state.isPlaying -> PauseGlyph(glyph, ink)

@@ -166,13 +166,13 @@ internal fun Transport(
   style: Style,
   @StringRes label: Int,
   click: () -> Unit,
+  modifier: Modifier = Modifier,
   enabled: Boolean = true,
   main: Boolean = false,
   compact: Boolean = false,
   video: Boolean = false,
   embedded: Boolean = false,
   active: Boolean? = null,
-  modifier: Modifier = Modifier,
   content: @Composable (Color) -> Unit,
 ) {
   val colors = MaterialTheme.colorScheme
