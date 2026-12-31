@@ -826,6 +826,7 @@
     <string name="compare_next">अगला बदलाव</string>
     <string name="compare_previous">पिछला बदलाव</string>
     <string name="compare_swap">फ़ाइलों की जगह बदलें</string>
+    <string name="new_aqua">अब खोज, फ़ाइल के प्रीव्यू और डायलॉग में भी aqua थीम दिखती है</string>
     <string name="new_styles">सेटिंग में हर थीम की झलक देखें।</string>
     <string name="new_mini">संगीत रोकने और कतार खाली करने के लिए मिनी प्लेयर पर नीचे स्वाइप करें।</string>
     <string name="new_backing">मुख्य गायक के बोल के नीचे साथ गाने वालों के बोल दिखते हैं।</string>

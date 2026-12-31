@@ -832,6 +832,7 @@
     <string name="compare_next">Cambio siguiente</string>
     <string name="compare_previous">Cambio anterior</string>
     <string name="compare_swap">Intercambiar archivos</string>
+    <string name="new_aqua">la búsqueda, las vistas previas de archivos y los cuadros de diálogo ahora también usan aqua</string>
     <string name="new_styles">Mira una vista previa de cada tema en Ajustes.</string>
     <string name="new_mini">Desliza el minirreproductor hacia abajo para detener la música y vaciar la cola.</string>
     <string name="new_backing">La letra de los coros aparece debajo de la letra principal.</string>

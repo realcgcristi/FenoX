@@ -832,6 +832,7 @@
     <string name="compare_next">Canvi següent</string>
     <string name="compare_previous">Canvi anterior</string>
     <string name="compare_swap">Intercanvia els fitxers</string>
+    <string name="new_aqua">la cerca, les previsualitzacions de fitxers i els diàlegs ara també fan servir aqua</string>
     <string name="new_styles">Previsualitza cada tema a la configuració.</string>
     <string name="new_mini">Llisca cap avall sobre el minireproductor per aturar la música i buidar la cua.</string>
     <string name="new_backing">La lletra dels cors apareix sota la lletra principal.</string>

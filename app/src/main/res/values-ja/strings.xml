@@ -820,6 +820,7 @@
     <string name="compare_next">次の変更箇所</string>
     <string name="compare_previous">前の変更箇所</string>
     <string name="compare_swap">ファイルを入れ替える</string>
+    <string name="new_aqua">検索、ファイルのプレビュー、ダイアログにも aqua テーマを適用</string>
     <string name="new_styles">設定で各テーマをプレビューできます。</string>
     <string name="new_mini">ミニプレーヤーを下にスワイプすると、音楽が停止し、再生キューが空になります。</string>
     <string name="new_backing">メインの歌詞の下にコーラスの歌詞が表示されます。</string>

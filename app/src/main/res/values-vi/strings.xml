@@ -821,6 +821,7 @@
     <string name="compare_next">Thay đổi tiếp theo</string>
     <string name="compare_previous">Thay đổi trước đó</string>
     <string name="compare_swap">Đổi vị trí hai tệp</string>
+    <string name="new_aqua">tính năng tìm kiếm, bản xem trước tệp và hộp thoại giờ cũng dùng giao diện aqua</string>
     <string name="new_styles">Xem trước từng giao diện trong phần cài đặt.</string>
     <string name="new_mini">Vuốt xuống trên trình phát thu nhỏ để dừng nhạc và xóa hàng đợi.</string>
     <string name="new_backing">Lời hát bè xuất hiện bên dưới lời hát chính.</string>

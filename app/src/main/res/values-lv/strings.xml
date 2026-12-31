@@ -833,6 +833,7 @@
     <string name="compare_next">Nākamā izmaiņa</string>
     <string name="compare_previous">Iepriekšējā izmaiņa</string>
     <string name="compare_swap">Samainīt failus vietām</string>
+    <string name="new_aqua">arī meklēšanā, failu priekšskatījumos un dialoglodziņos tagad tiek izmantots motīvs aqua</string>
     <string name="new_styles">Iestatījumos priekšskatiet katru motīvu.</string>
     <string name="new_mini">Pavelciet mazo atskaņotāju uz leju, lai apturētu mūziku un notīrītu rindu.</string>
     <string name="new_backing">Piebalsu vārdi tiek rādīti zem dziesmas pamatteksta.</string>

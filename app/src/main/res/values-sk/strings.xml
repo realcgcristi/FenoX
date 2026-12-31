@@ -839,6 +839,7 @@
     <string name="compare_next">Ďalšia zmena</string>
     <string name="compare_previous">Predchádzajúca zmena</string>
     <string name="compare_swap">Vymeniť poradie súborov</string>
+    <string name="new_aqua">vyhľadávanie, náhľady súborov a dialógové okná teraz tiež používajú tému aqua</string>
     <string name="new_styles">V nastaveniach si pozrite ukážku každého motívu.</string>
     <string name="new_mini">Potiahnutím prsta po miniprehrávači nadol zastavíte hudbu a vyprázdnite poradie prehrávania.</string>
     <string name="new_backing">Text sprievodných vokálov sa zobrazuje pod hlavným textom piesne.</string>

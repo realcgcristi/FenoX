@@ -838,6 +838,7 @@
     <string name="compare_next">השינוי הבא</string>
     <string name="compare_previous">השינוי הקודם</string>
     <string name="compare_swap">החלפת מיקום הקבצים</string>
+    <string name="new_aqua">גם החיפוש, התצוגה המקדימה של קבצים ותיבות הדו־שיח משתמשים עכשיו בעיצוב aqua</string>
     <string name="new_styles">אפשר לראות תצוגה מקדימה של כל עיצוב בהגדרות.</string>
     <string name="new_mini">כדי לעצור את המוזיקה ולרוקן את התור, מחליקים למטה על הנגן הממוזער.</string>
     <string name="new_backing">המילים של קולות הליווי מופיעות מתחת למילים של השירה הראשית.</string>

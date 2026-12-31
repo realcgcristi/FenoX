@@ -827,6 +827,7 @@
     <string name="compare_next">Következő módosítás</string>
     <string name="compare_previous">Előző módosítás</string>
     <string name="compare_swap">Fájlok felcserélése</string>
+    <string name="new_aqua">mostantól a keresés, a fájlok előnézete és a párbeszédablakok is az aqua témát használják</string>
     <string name="new_styles">A beállításokban megnézheted az egyes témák előnézetét.</string>
     <string name="new_mini">Húzd lefelé a minilejátszót a zene leállításához és a lejátszási sor törléséhez.</string>
     <string name="new_backing">A háttérvokál szövege a fő énekszólam szövege alatt jelenik meg.</string>

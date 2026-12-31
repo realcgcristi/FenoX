@@ -826,6 +826,7 @@
     <string name="compare_next">Sonraki değişiklik</string>
     <string name="compare_previous">Önceki değişiklik</string>
     <string name="compare_swap">Dosyaların yerini değiştir</string>
+    <string name="new_aqua">arama, dosya önizlemeleri ve iletişim kutuları da artık aqua temasını kullanıyor</string>
     <string name="new_styles">Ayarlarda her temayı önizleyin.</string>
     <string name="new_mini">Müziği durdurmak ve sırayı temizlemek için mini oynatıcıyı aşağı kaydırın.</string>
     <string name="new_backing">Geri vokallerin sözleri ana şarkı sözlerinin altında görünür.</string>

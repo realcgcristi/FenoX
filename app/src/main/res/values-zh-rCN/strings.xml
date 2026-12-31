@@ -556,6 +556,7 @@
     <string name="compare_next">下一处更改</string>
     <string name="compare_previous">上一处更改</string>
     <string name="compare_swap">交换文件顺序</string>
+    <string name="new_aqua">搜索、文件预览和对话框也用上了 aqua 主题</string>
     <string name="new_styles">在设置中预览每个主题。</string>
     <string name="new_mini">在迷你播放器上向下滑动，即可停止播放并清空播放队列。</string>
     <string name="new_backing">和声歌词显示在主唱歌词下方。</string>

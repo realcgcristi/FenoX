@@ -820,6 +820,7 @@
     <string name="compare_next">下一處變更</string>
     <string name="compare_previous">上一處變更</string>
     <string name="compare_swap">對調檔案順序</string>
+    <string name="new_aqua">搜尋、檔案預覽和對話方塊現在也會套用 aqua 主題</string>
     <string name="new_styles">在設定中預覽各個主題。</string>
     <string name="new_mini">在迷你播放器上向下滑動，即可停止播放音樂並清空播放佇列。</string>
     <string name="new_backing">和聲歌詞會顯示在主唱歌詞下方。</string>

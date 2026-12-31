@@ -832,6 +832,7 @@
     <string name="compare_next">Modifica successiva</string>
     <string name="compare_previous">Modifica precedente</string>
     <string name="compare_swap">Scambia i file</string>
+    <string name="new_aqua">ora anche la ricerca, le anteprime dei file e le finestre di dialogo usano aqua</string>
     <string name="new_styles">Guarda l’anteprima di ogni tema nelle impostazioni.</string>
     <string name="new_mini">Scorri verso il basso sul mini player per fermare la musica e svuotare la coda.</string>
     <string name="new_backing">Il testo dei cori appare sotto quello della voce principale.</string>

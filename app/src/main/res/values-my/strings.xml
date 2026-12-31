@@ -821,6 +821,7 @@
     <string name="compare_next">နောက်အပြောင်းအလဲ</string>
     <string name="compare_previous">ယခင်အပြောင်းအလဲ</string>
     <string name="compare_swap">ဖိုင်များ နေရာချင်းလဲရန်</string>
+    <string name="new_aqua">အခုဆိုရင် ရှာဖွေမှု၊ ဖိုင်အစမ်းကြည့်ရှုမှုနဲ့ ဒိုင်ယာလော့ဂ်တွေမှာလည်း aqua အပြင်အဆင်ကို သုံးထားပါတယ်</string>
     <string name="new_styles">ဆက်တင်များတွင် အပြင်အဆင်တစ်ခုစီကို အစမ်းကြည့်ပါ။</string>
     <string name="new_mini">သီချင်းရပ်ပြီး ဖွင့်ရန်စာရင်းကို ရှင်းရန် ပလေယာအသေးပေါ်တွင် အောက်သို့ ပွတ်ဆွဲပါ။</string>
     <string name="new_backing">အဓိကသီချင်းစာသားအောက်တွင် နောက်ခံအဆိုစာသား ပေါ်လာပါမည်။</string>

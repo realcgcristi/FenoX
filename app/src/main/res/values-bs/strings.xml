@@ -833,6 +833,7 @@
     <string name="compare_next">Sljedeća izmjena</string>
     <string name="compare_previous">Prethodna izmjena</string>
     <string name="compare_swap">Zamijeni mjesta datotekama</string>
+    <string name="new_aqua">pretraga, pregledi datoteka i dijalozi sada koriste i temu aqua</string>
     <string name="new_styles">Pogledajte kako svaka tema izgleda u postavkama.</string>
     <string name="new_mini">Prevucite miniplejer prema dolje da zaustavite muziku i ispraznite red za reprodukciju.</string>
     <string name="new_backing">Tekst pratećih vokala prikazuje se ispod glavnog teksta pjesme.</string>

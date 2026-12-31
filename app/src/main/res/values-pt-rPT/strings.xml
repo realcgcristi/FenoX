@@ -485,6 +485,7 @@
     <string name="compare_next">Alteração seguinte</string>
     <string name="compare_previous">Alteração anterior</string>
     <string name="compare_swap">Trocar a ordem dos ficheiros</string>
+    <string name="new_aqua">a pesquisa, as pré-visualizações de ficheiros e as caixas de diálogo também usam agora o tema aqua</string>
     <string name="new_styles">Veja uma pré-visualização de cada tema nas definições.</string>
     <string name="new_mini">Deslize para baixo no minileitor para parar a música e limpar a fila de reprodução.</string>
     <string name="new_backing">A letra dos coros aparece por baixo da letra principal.</string>

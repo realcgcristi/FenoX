@@ -827,6 +827,7 @@
     <string name="compare_next">পরবর্তী পরিবর্তন</string>
     <string name="compare_previous">আগের পরিবর্তন</string>
     <string name="compare_swap">ফাইল দুটির স্থান বদলান</string>
+    <string name="new_aqua">এখন খোঁজ, ফাইলের প্রিভিউ ও ডায়ালগেও aqua থিম দেখা যাবে</string>
     <string name="new_styles">সেটিংসে প্রতিটি থিমের প্রিভিউ দেখুন।</string>
     <string name="new_mini">গান বন্ধ করতে ও প্লেব্যাকের সারি খালি করতে মিনি প্লেয়ারে নিচের দিকে সোয়াইপ করুন।</string>
     <string name="new_backing">মূল গানের কথার নিচে সহশিল্পীদের গানের কথা দেখা যায়।</string>

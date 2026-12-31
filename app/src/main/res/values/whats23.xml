@@ -1,4 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="new_aqua">search, file previews and dialogs now use aqua too</string>
     <string name="new_styles">preview each theme in settings.</string>
     <string name="new_mini">swipe down on the mini player to stop the music and clear the queue.</string>
     <string name="new_backing">backing vocals appear under the main lyrics.</string>

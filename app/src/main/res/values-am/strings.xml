@@ -827,6 +827,7 @@
     <string name="compare_next">ቀጣይ ለውጥ</string>
     <string name="compare_previous">ቀዳሚ ለውጥ</string>
     <string name="compare_swap">የፋይሎቹን ቦታ ቀይር</string>
+    <string name="new_aqua">ፍለጋ፣ የፋይል ቅድመ ዕይታዎች እና የንግግር ሳጥኖች አሁን aqua ይጠቀማሉ</string>
     <string name="new_styles">የእያንዳንዱን ገጽታ ቅድመ ዕይታ በቅንብሮች ውስጥ ይመልከቱ።</string>
     <string name="new_mini">ሙዚቃውን ለማቆም እና ወረፋውን ለማጽዳት በትንሹ ማጫወቻ ላይ ወደ ታች ያንሸራትቱ።</string>
     <string name="new_backing">የአጃቢ ድምፆች ግጥም ከዋናው ግጥም በታች ይታያል።</string>

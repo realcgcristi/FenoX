@@ -821,6 +821,7 @@
     <string name="compare_next">การเปลี่ยนแปลงถัดไป</string>
     <string name="compare_previous">การเปลี่ยนแปลงก่อนหน้า</string>
     <string name="compare_swap">สลับไฟล์</string>
+    <string name="new_aqua">ตอนนี้หน้าค้นหา ตัวอย่างไฟล์ และกล่องโต้ตอบก็ใช้ธีม aqua แล้ว</string>
     <string name="new_styles">ดูตัวอย่างแต่ละธีมได้ในการตั้งค่า</string>
     <string name="new_mini">ปัดลงบนเครื่องเล่นขนาดเล็กเพื่อหยุดเพลงและล้างคิว</string>
     <string name="new_backing">เนื้อร้องประสานจะแสดงใต้เนื้อร้องหลัก</string>

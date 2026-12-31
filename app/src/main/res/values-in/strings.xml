@@ -820,6 +820,7 @@
     <string name="compare_next">Perubahan berikutnya</string>
     <string name="compare_previous">Perubahan sebelumnya</string>
     <string name="compare_swap">Tukar posisi file</string>
+    <string name="new_aqua">pencarian, pratinjau file, dan dialog kini juga menggunakan tema aqua</string>
     <string name="new_styles">Lihat pratinjau setiap tema di setelan.</string>
     <string name="new_mini">Geser pemutar mini ke bawah untuk menghentikan musik dan mengosongkan antrean.</string>
     <string name="new_backing">Lirik vokal latar muncul di bawah lirik utama.</string>

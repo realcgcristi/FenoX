@@ -839,6 +839,7 @@
     <string name="compare_next">Naslednja sprememba</string>
     <string name="compare_previous">Prejšnja sprememba</string>
     <string name="compare_swap">Zamenjaj vrstni red datotek</string>
+    <string name="new_aqua">tudi iskanje, predogledi datotek in pogovorna okna zdaj uporabljajo temo aqua</string>
     <string name="new_styles">V nastavitvah si oglejte predogled vsake teme.</string>
     <string name="new_mini">Podrsajte navzdol po malem predvajalniku, da ustavite glasbo in izpraznite čakalno vrsto.</string>
     <string name="new_backing">Besedilo spremljevalnih vokalov se prikaže pod glavnim besedilom pesmi.</string>

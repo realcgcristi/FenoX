@@ -58,6 +58,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.MainActivity
 import com.local.filemanager.R
+import androidx.compose.foundation.layout.size
+import com.local.filemanager.ui.icons.AquaIcon
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
@@ -109,19 +112,21 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Note(Icons.Rounded.DesktopWindows, "Aqua · Cover Flow")
-        Note(Icons.Rounded.FolderCopy, R.string.skip_identical_hint)
-        Note(Icons.AutoMirrored.Rounded.Undo, R.string.undo_replaced)
-        Note(Icons.Rounded.DriveFileMove, stringResource(R.string.batch_title) + " · " + stringResource(R.string.images_presets))
-        Note(Icons.Rounded.PictureAsPdf, "PDF · " + stringResource(R.string.action_open_with) + " · " + stringResource(R.string.editor_copy))
-        Note(Icons.Rounded.MusicNote, "M4A · AAC Main · ALAC")
-        for (release in listOf("2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.DesktopWindows, R.string.new_aqua)
+        for (release in listOf("2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
           }
-          if (show && release == "2.5.1") {
+          if (show && release == "2.6") {
+            Note(Icons.Rounded.DesktopWindows, "Aqua · Cover Flow")
+            Note(Icons.Rounded.FolderCopy, R.string.skip_identical_hint)
+            Note(Icons.AutoMirrored.Rounded.Undo, R.string.undo_replaced)
+            Note(Icons.Rounded.DriveFileMove, stringResource(R.string.batch_title) + " · " + stringResource(R.string.images_presets))
+            Note(Icons.Rounded.PictureAsPdf, "PDF · " + stringResource(R.string.action_open_with) + " · " + stringResource(R.string.editor_copy))
+            Note(Icons.Rounded.MusicNote, "M4A · AAC Main · ALAC")
+          } else if (show && release == "2.5.1") {
             Note(Icons.Rounded.Palette, R.string.new_styles)
             Note(Icons.Rounded.MusicNote, R.string.new_mini)
             Note(Icons.Rounded.Lyrics, R.string.new_backing)
@@ -178,7 +183,8 @@ private fun Note(icon: ImageVector, note: Int) = Note(icon, stringResource(note)
 @Composable
 private fun Note(icon: ImageVector, note: String) {
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-    Icon(icon, null, Modifier.padding(top = 2.dp))
+    if (LocalAqua.current && icon == Icons.Rounded.DesktopWindows) AquaIcon("appearance", Modifier.size(28.dp))
+    else Icon(icon, null, Modifier.padding(top = 2.dp))
     Text(note, style = MaterialTheme.typography.bodyMedium)
   }
 }

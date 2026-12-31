@@ -827,6 +827,7 @@
     <string name="compare_next">Келесі өзгеріс</string>
     <string name="compare_previous">Алдыңғы өзгеріс</string>
     <string name="compare_swap">Файлдардың орнын ауыстыру</string>
+    <string name="new_aqua">енді іздеу, файлдарды алдын ала қарау және диалогтік терезелер де aqua тақырыбын қолданады</string>
     <string name="new_styles">Параметрлерден әр тақырыптың қалай көрінетінін қараңыз.</string>
     <string name="new_mini">Музыканы тоқтатып, кезекті тазарту үшін шағын ойнатқышты төмен қарай сырғытыңыз.</string>
     <string name="new_backing">Қосалқы вокалдың сөздері әннің негізгі мәтінінің астында көрсетіледі.</string>

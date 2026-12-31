@@ -821,6 +821,7 @@
     <string name="compare_next">ການປ່ຽນແປງຖັດໄປ</string>
     <string name="compare_previous">ການປ່ຽນແປງກ່ອນໜ້າ</string>
     <string name="compare_swap">ສະຫຼັບຕຳແໜ່ງໄຟລ໌</string>
+    <string name="new_aqua">ຕອນນີ້ການຄົ້ນຫາ, ການເບິ່ງໄຟລ໌ຕົວຢ່າງ ແລະ ກ່ອງໂຕ້ຕອບກໍໃຊ້ຮູບແບບ aqua ແລ້ວ</string>
     <string name="new_styles">ເບິ່ງຕົວຢ່າງແຕ່ລະຮູບແບບໃນການຕັ້ງຄ່າ.</string>
     <string name="new_mini">ປັດລົງເທິງເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ ເພື່ອຢຸດເພງ ແລະ ລ້າງຄິວ.</string>
     <string name="new_backing">ເນື້ອຮ້ອງປະສານສຽງປາກົດຢູ່ລຸ່ມເນື້ອຮ້ອງຫຼັກ.</string>

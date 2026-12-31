@@ -827,6 +827,7 @@
     <string name="compare_next">Следваща промяна</string>
     <string name="compare_previous">Предишна промяна</string>
     <string name="compare_swap">Размяна на файловете</string>
+    <string name="new_aqua">търсенето, визуализациите на файлове и диалоговите прозорци вече използват и темата aqua</string>
     <string name="new_styles">Вижте как изглежда всяка тема в настройките.</string>
     <string name="new_mini">Плъзнете надолу по миниплейъра, за да спрете музиката и да изчистите опашката.</string>
     <string name="new_backing">Текстът на беквокалите се показва под основния текст на песента.</string>

@@ -827,6 +827,7 @@
     <string name="compare_next">Кийинки өзгөртүү</string>
     <string name="compare_previous">Мурунку өзгөртүү</string>
     <string name="compare_swap">Файлдардын ордун алмаштыруу</string>
+    <string name="new_aqua">эми издөө, файлдарды алдын ала көрүү жана диалог терезелери да aqua темасын колдонот</string>
     <string name="new_styles">Жөндөөлөрдөн ар бир теманын көрүнүшүн алдын ала көрүңүз.</string>
     <string name="new_mini">Музыканы токтотуп, кезекти тазалоо үчүн кичи ойноткучту ылдый сүрүңүз.</string>
     <string name="new_backing">Коштоочу үндөрдүн сөздөрү ырдын негизги текстинин астында көрсөтүлөт.</string>

@@ -827,6 +827,7 @@
     <string name="compare_next">Järgmine muudatus</string>
     <string name="compare_previous">Eelmine muudatus</string>
     <string name="compare_swap">Vaheta failide kohad</string>
+    <string name="new_aqua">otsing, failide eelvaated ja dialoogiaknad kasutavad nüüd samuti aqua kujundust</string>
     <string name="new_styles">Vaata seadetes iga kujunduse eelvaadet.</string>
     <string name="new_mini">Muusika peatamiseks ja järjekorra tühjendamiseks nipsa minipleieril alla.</string>
     <string name="new_backing">Taustalaulu sõnad kuvatakse põhiteksti all.</string>

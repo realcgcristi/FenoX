@@ -827,6 +827,7 @@
     <string name="compare_next">Seuraava muutos</string>
     <string name="compare_previous">Edellinen muutos</string>
     <string name="compare_swap">Vaihda tiedostojen paikat</string>
+    <string name="new_aqua">myös haku, tiedostojen esikatselu ja valintaikkunat käyttävät nyt aqua-teemaa</string>
     <string name="new_styles">Esikatsele teemoja asetuksissa.</string>
     <string name="new_mini">Pysäytä musiikki ja tyhjennä jono pyyhkäisemällä minisoitinta alaspäin.</string>
     <string name="new_backing">Taustalaulun sanat näkyvät päälaulun sanojen alla.</string>

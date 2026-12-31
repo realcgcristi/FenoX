@@ -838,6 +838,7 @@
     <string name="compare_next">Наступна зміна</string>
     <string name="compare_previous">Попередня зміна</string>
     <string name="compare_swap">Поміняти файли місцями</string>
+    <string name="new_aqua">пошук, попередній перегляд файлів і діалогові вікна тепер теж використовують тему aqua</string>
     <string name="new_styles">Перегляньте в налаштуваннях, який вигляд має кожна тема.</string>
     <string name="new_mini">Проведіть униз по мініпрогравачу, щоб зупинити музику й очистити чергу.</string>
     <string name="new_backing">Слова бек-вокалу з’являються під основним текстом пісні.</string>

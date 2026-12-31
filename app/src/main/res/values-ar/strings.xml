@@ -850,6 +850,7 @@
     <string name="compare_next">التغيير التالي</string>
     <string name="compare_previous">التغيير السابق</string>
     <string name="compare_swap">تبديل موضعي الملفين</string>
+    <string name="new_aqua">تستخدم الآن واجهة البحث ومعاينات الملفات ومربعات الحوار مظهر aqua أيضًا</string>
     <string name="new_styles">عاين كل مظهر في الإعدادات.</string>
     <string name="new_mini">اسحب المشغّل المصغّر لأسفل لإيقاف الموسيقى وإفراغ قائمة الانتظار.</string>
     <string name="new_backing">تظهر كلمات الغناء المرافق تحت كلمات المغني الرئيسي.</string>

@@ -827,6 +827,7 @@
     <string name="compare_next">შემდეგი ცვლილება</string>
     <string name="compare_previous">წინა ცვლილება</string>
     <string name="compare_swap">ფაილების ადგილების გაცვლა</string>
+    <string name="new_aqua">ძიებისას, ფაილების წინასწარი დათვალიერებისას და დიალოგურ ფანჯრებშიც ახლა aqua თემა გამოიყენება</string>
     <string name="new_styles">პარამეტრებში წინასწარ ნახეთ თითოეული თემა.</string>
     <string name="new_mini">მუსიკის შესაჩერებლად და რიგის გასასუფთავებლად მინი დამკვრელზე თითი ქვემოთ გაასრიალეთ.</string>
     <string name="new_backing">ბექვოკალის სიტყვები სიმღერის ძირითადი ტექსტის ქვეშ გამოჩნდება.</string>

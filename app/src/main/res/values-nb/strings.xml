@@ -827,6 +827,7 @@
     <string name="compare_next">Neste endring</string>
     <string name="compare_previous">Forrige endring</string>
     <string name="compare_swap">Bytt plass på filene</string>
+    <string name="new_aqua">søk, forhåndsvisning av filer og dialogbokser bruker nå også aqua</string>
     <string name="new_styles">Se en forhåndsvisning av hvert tema i innstillingene.</string>
     <string name="new_mini">Sveip ned på minispilleren for å stoppe musikken og tømme køen.</string>
     <string name="new_backing">Teksten til koret vises under hovedvokalens tekst.</string>

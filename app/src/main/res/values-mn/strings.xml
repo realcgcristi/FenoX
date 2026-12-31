@@ -827,6 +827,7 @@
     <string name="compare_next">Дараагийн өөрчлөлт</string>
     <string name="compare_previous">Өмнөх өөрчлөлт</string>
     <string name="compare_swap">Файлуудын байрыг солих</string>
+    <string name="new_aqua">хайлт, файлын урьдчилсан харагдац болон харилцах цонхнууд одоо aqua загварыг мөн ашиглана</string>
     <string name="new_styles">Тохиргооноос загвар бүрийг урьдчилан хараарай.</string>
     <string name="new_mini">Хөгжмийг зогсоож, дарааллыг цэвэрлэхийн тулд жижиг тоглуулагч дээр доош шударна уу.</string>
     <string name="new_backing">Дагалдан дуулагчдын үг дууны үндсэн үгийн доор харагдана.</string>

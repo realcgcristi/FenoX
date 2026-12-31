@@ -832,6 +832,7 @@
     <string name="compare_next">Modification suivante</string>
     <string name="compare_previous">Modification précédente</string>
     <string name="compare_swap">Permuter les fichiers</string>
+    <string name="new_aqua">la recherche, les aperçus de fichiers et les boîtes de dialogue utilisent aussi le thème aqua</string>
     <string name="new_styles">Prévisualisez chaque thème dans les paramètres.</string>
     <string name="new_mini">Balayez le mini-lecteur vers le bas pour arrêter la musique et vider la file d’attente.</string>
     <string name="new_backing">Les paroles des chœurs s’affichent sous les paroles principales.</string>

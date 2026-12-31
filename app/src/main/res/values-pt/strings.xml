@@ -832,6 +832,7 @@
     <string name="compare_next">Próxima alteração</string>
     <string name="compare_previous">Alteração anterior</string>
     <string name="compare_swap">Inverter a ordem dos arquivos</string>
+    <string name="new_aqua">a busca, as prévias de arquivos e as caixas de diálogo agora também usam o tema aqua</string>
     <string name="new_styles">Veja uma prévia de cada tema nas configurações.</string>
     <string name="new_mini">Deslize o miniplayer para baixo para parar a música e limpar a fila.</string>
     <string name="new_backing">A letra dos vocais de apoio aparece abaixo da letra principal.</string>

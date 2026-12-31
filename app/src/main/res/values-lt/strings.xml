@@ -839,6 +839,7 @@
     <string name="compare_next">Kitas pakeitimas</string>
     <string name="compare_previous">Ankstesnis pakeitimas</string>
     <string name="compare_swap">Sukeisti failus vietomis</string>
+    <string name="new_aqua">paieška, failų peržiūros ir dialogo langai dabar taip pat naudoja „aqua“ temą</string>
     <string name="new_styles">Nustatymuose peržiūrėkite, kaip atrodo kiekviena tema.</string>
     <string name="new_mini">Braukite žemyn per mažąjį grotuvą, kad sustabdytumėte muziką ir išvalytumėte eilę.</string>
     <string name="new_backing">Pritariančiųjų vokalistų žodžiai rodomi po pagrindiniu dainos tekstu.</string>
