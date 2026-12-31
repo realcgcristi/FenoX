@@ -434,7 +434,7 @@ object FileOperations {
         session?.started(it)
         preparing(it)
       }
-      session?.validate { if (cancelled()) throw Stopped() }
+      session?.validate(buffer) { if (cancelled()) throw Stopped() }
       if (cancelled()) throw Stopped()
       if (!unchangedSource(source.path) || source.lastModified() != modified || (source.isFile && temporary.length() != source.length())) {
         throw Changed()

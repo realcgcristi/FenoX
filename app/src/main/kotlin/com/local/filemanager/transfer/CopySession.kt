@@ -1,8 +1,10 @@
 package com.local.filemanager.transfer
 
 import android.content.Context
+import android.os.Build
 import android.system.Os
 import android.system.OsConstants
+import android.system.StructStat
 import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.Trash
 import java.io.DataInputStream
@@ -22,7 +24,8 @@ internal class CopySession(
   private var started = false
   private val comparison = ByteArray(64 * 1024)
   private val files = mutableListOf<String>()
-  private val tree = mutableMapOf<File, String>()
+  private class Entry(val source: File, val original: String, val copy: File, val saved: StructStat)
+  private val tree = mutableListOf<Entry>()
   private val problems = mutableMapOf<String, String>()
   private lateinit var root: File
   private var active: Partial? = null
@@ -163,15 +166,49 @@ internal class CopySession(
 
   fun recorded(source: File, original: String?, destination: File) {
     check(original != null && original == version(source))
-    tree[source] = original
-    tree[destination] = checkNotNull(version(destination))
+    tree += Entry(source, original, destination, Os.lstat(destination.path))
   }
 
-  fun validate(checkpoint: () -> Unit) {
-    for ((file, expected) in tree) {
-      checkpoint()
-      check(version(file) == expected)
+  fun validate(buffer: ByteArray, checkpoint: () -> Unit) {
+    try {
+      if (tree.size > 1) checking(true)
+      for (entry in tree) {
+        checkpoint()
+        check(version(entry.source) == entry.original)
+        val saved = entry.saved
+        val now = Os.lstat(entry.copy.path)
+        check(now.st_dev == saved.st_dev && now.st_ino == saved.st_ino && now.st_size == saved.st_size)
+        check(now.st_mtime == saved.st_mtime && (Build.VERSION.SDK_INT < 27 || now.st_mtim.tv_nsec == saved.st_mtim.tv_nsec))
+        if (now.st_ctime != saved.st_ctime || (Build.VERSION.SDK_INT >= 27 && now.st_ctim.tv_nsec != saved.st_ctim.tv_nsec)) {
+          // emulated storage can finish a metadata update after close.
+          checking(true)
+          compare(entry, buffer, checkpoint)
+        }
+      }
+    } finally {
+      checking(false)
     }
+  }
+
+  private fun compare(entry: Entry, buffer: ByteArray, checkpoint: () -> Unit) {
+    check(OsConstants.S_ISREG(entry.saved.st_mode) && entry.copy.canonicalFile == entry.copy)
+    val before = checkNotNull(version(entry.copy))
+    entry.source.inputStream().use { input ->
+      entry.copy.inputStream().use { stream ->
+        val copy = DataInputStream(stream)
+        val stat = Os.fstat(stream.fd)
+        check(stat.st_dev == entry.saved.st_dev && stat.st_ino == entry.saved.st_ino && stat.st_nlink == 1L)
+        while (true) {
+          checkpoint()
+          val n = input.read(buffer)
+          if (n < 0) break
+          copy.readFully(comparison, 0, n)
+          check(buffer.compare(comparison, n))
+        }
+        check(copy.read() == -1)
+      }
+    }
+    check(version(entry.source) == entry.original && version(entry.copy) == before)
   }
 
   fun abandon() {
