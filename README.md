@@ -34,7 +34,20 @@ and now there's [livearea, 3ds home and wii menu](https://github.com/realcgcrist
 
 yes there's a [homebrew channel](https://github.com/realcgcristi/FenoX/releases/tag/v2.7.2) too lol. hit start to pin a folder, fit more channels on screen or turn off channel previews. you can still hold a channel to preview it
 
+remember the old [xbox 360 blades and palm webos](https://github.com/realcgcristi/FenoX/releases/tag/v2.8)? you can go through your downloads with a controller now lmao
+
+on webos open two folders from the dock and go back home. hold a card to stack it with the other one or flick it up to close it
+
+also you can finally move the wii channels around. hold one and drag it to the edge to switch pages
+
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
+
+<p align="center"><b>xbox 360 blades · palm webos · wii menu</b></p>
+<p align="center">
+  <a href=".github/screenshots/blades-home.png"><img src=".github/screenshots/blades-home.png" width="31%" alt="Xbox 360 Blades with Downloads selected and controller shortcuts at the bottom"></a>
+  <a href=".github/screenshots/palm-cards.png"><img src=".github/screenshots/palm-cards.png" width="31%" alt="Main storage and Downloads stacked as Palm webOS cards"></a>
+  <a href=".github/screenshots/wii-drag.png"><img src=".github/screenshots/wii-drag.png" width="31%" alt="Moving the Homebrew Channel on the Wii Menu"></a>
+</p>
 
 <p align="center"><b>livearea · 3ds home · wii menu</b></p>
 <p align="center">
@@ -208,7 +221,7 @@ metro is an unofficial windows phone theme with [selawik](https://github.com/mic
 
 aero is an unofficial windows 7 theme. the windows 7 icons belong to microsoft and are licensed separately from the FenoX code
 
-livearea, 3ds home and wii menu are unofficial themes. [artwork and sound credits](app/src/main/assets/licenses/Consoles.txt)
+livearea, 3ds home, wii menu, xbox 360 blades and palm webos are unofficial themes. [artwork and sound credits](app/src/main/assets/licenses/Consoles.txt)
 
 rar support uses [junrar](https://github.com/junrar/junrar). [unrar license](app/src/main/assets/licenses/UnRAR.txt)
 
