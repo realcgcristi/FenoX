@@ -125,6 +125,7 @@ internal fun AudioPlayerContent(
     return
   }
   Scaffold(
+    containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
     modifier = modifier,
     topBar = {
       val commands: @Composable RowScope.() -> Unit = {

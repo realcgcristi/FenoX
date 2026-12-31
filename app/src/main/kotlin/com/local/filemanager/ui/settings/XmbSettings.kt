@@ -63,7 +63,7 @@ internal fun XmbSettings(
       Updates()
     }
   }
-  Crossbar(listOf(system, appearance, about), 1, modifier) {
+  Crossbar(listOf(system, appearance, about), 1, modifier, back = back) {
     PromptKey(R.drawable.xmb_glyph_circle, R.string.player_back, back)
   }
   if (menu != 0) Options({ menu = 0 }) {

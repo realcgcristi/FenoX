@@ -30,7 +30,7 @@ internal fun XmbPath(
   Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
     val label = stringResource(R.string.home)
     IconButton(onClick = home, modifier = Modifier.semantics { contentDescription = label }) {
-      Symbol(R.drawable.xmb_savedata, Modifier.size(43.dp), state.isRoot)
+      Symbol(R.drawable.xmb_folder, Modifier.size(43.dp), state.isRoot)
     }
     Row(Modifier.weight(1f).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) {
       for (part in listOf(root) + state.segments) {
@@ -61,7 +61,7 @@ internal fun XmbCommand(tool: ToolbarItem?, enabled: Boolean, click: () -> Unit)
   val symbol = when (tool) {
     Tool.Folder -> R.drawable.xmb_item_tex_ps3game_folder
     Tool.Recent -> R.drawable.xmb_playlist
-    Tool.File -> R.drawable.xmb_onlinemanual
+    Tool.File -> R.drawable.xmb_playlist
     Tool.Refresh -> R.drawable.xmb_update
     Tool.Search -> R.drawable.xmb_inet_search
     Tool.Settings -> R.drawable.xmb_setting

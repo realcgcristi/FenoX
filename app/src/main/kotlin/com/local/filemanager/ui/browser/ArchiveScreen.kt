@@ -1,17 +1,20 @@
 package com.local.filemanager.ui.browser
 
 import com.local.filemanager.ui.theme.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -46,6 +49,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -70,10 +74,13 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.home.CompactBar
+import com.local.filemanager.ui.home.XmbBar
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
@@ -193,14 +200,25 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   BackHandler(folder.isNotEmpty() || !selected.isEmpty) { back() }
   val colors = MaterialTheme.colorScheme
   val typography = MaterialTheme.typography
+  val xmb = LocalXmb.current
   Scaffold(
+    containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
     topBar = {
-      CompactBar(
+      val title = current?.name?.ifEmpty { file.name } ?: file.name
+      val path = if (folder.isNotEmpty()) file.name + "/" + folder else null
+      val clear: @Composable RowScope.() -> Unit = {
+        if (!selected.isEmpty) TextButton(onClick = { selected = BitSet() }) {
+          Text(stringResource(R.string.archive_clear))
+        }
+      }
+      if (xmb) {
+        XmbBar(title, R.drawable.xmb_savedata, ::back, path ?: stringResource(R.string.cat_archives), clear)
+      } else CompactBar(
         title = {
           Column {
-            Text(current?.name?.ifEmpty { file.name } ?: file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-            if (folder.isNotEmpty()) Text(
-              file.name + "/" + folder, style = typography.bodySmall, color = colors.onSurfaceVariant,
+            Text(title, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            if (path != null) Text(
+              path, style = typography.bodySmall, color = colors.onSurfaceVariant,
               maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
             )
           }
@@ -210,25 +228,23 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
           }
         },
-        actions = {
-          if (!selected.isEmpty) TextButton(onClick = { selected = BitSet() }) {
-            Text(stringResource(R.string.archive_clear))
-          }
-        },
+        actions = clear,
       )
     },
     bottomBar = {
       if (index != null && current != null && index.leaves.isNotEmpty()) {
         val output = target?.takeIf { it.parentFile == parent }
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-          Column(Modifier.widthIn(max = 760.dp).fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
+        val bar = if (xmb) Modifier.background(Color.Black.copy(.35f)) else Modifier
+        Box(bar.fillMaxWidth(), contentAlignment = Alignment.Center) {
+          Column(Modifier.widthIn(max = 760.dp).fillMaxWidth().navigationBarsPadding().padding(if (xmb) 8.dp else 16.dp)) {
             val change = stringResource(R.string.archive_destination)
             Row(
               Modifier.fillMaxWidth().heightIn(min = 52.dp).crystal().clickable(onClickLabel = change) { picking = true }
                 .padding(horizontal = 12.dp, vertical = 6.dp),
               verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-              Icon(Icons.Rounded.FolderOpen, null)
+              if (xmb) Symbol(R.drawable.xmb_item_tex_ps3game_folder, Modifier.size(40.dp))
+              else Icon(Icons.Rounded.FolderOpen, null)
               Column(Modifier.weight(1f)) {
                 Text(change, style = typography.labelMedium, color = colors.onSurfaceVariant)
                 if (output != null) Text(
@@ -238,23 +254,30 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
               }
               Icon(Icons.Rounded.Edit, null)
             }
-            ActionButton(
-              enabled = output != null && job == null,
+            val label = stringResource(when {
+              !selected.isEmpty -> R.string.archive_selected
+              folder.isNotEmpty() -> R.string.archive_folder
+              else -> R.string.archive_all
+            })
+            val enabled = output != null && job == null
+            fun start() {
+              if (output == null) return
+              val chosen = if (selected.isEmpty && folder.isNotEmpty()) BitSet().apply {
+                set(current.start, current.end)
+              } else selected
+              extract(index, output, chosen)
+            }
+            if (xmb) {
+              TextButton(onClick = ::start, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Symbol(R.drawable.xmb_glyph_cross, Modifier.size(24.dp), glow = enabled)
+                Text(label, Modifier.padding(start = 6.dp))
+              }
+            } else ActionButton(
+              enabled = enabled,
               modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 52.dp),
-              onClick = {
-                if (output != null) {
-                  val chosen = if (selected.isEmpty && folder.isNotEmpty()) BitSet().apply {
-                    set(current.start, current.end)
-                  } else selected
-                  extract(index, output, chosen)
-                }
-              },
+              onClick = ::start,
             ) {
-              Text(stringResource(when {
-                !selected.isEmpty -> R.string.archive_selected
-                folder.isNotEmpty() -> R.string.archive_folder
-                else -> R.string.archive_all
-              }))
+              Text(label)
             }
           }
         }
@@ -432,6 +455,7 @@ private fun ArchiveList(
   toggle: (ArchiveItem) -> Unit,
 ) {
   val colors = MaterialTheme.colorScheme
+  val xmb = LocalXmb.current
   val count = selected.cardinality()
   val detail = when {
     count != 0 -> stringResource(R.string.selected_count, count)
@@ -466,7 +490,11 @@ private fun ArchiveList(
         modifier = Modifier.crystal(shapes.shape),
         shapes = shapes,
         colors = ListItemDefaults.segmentedColors(
-          containerColor = (if (checked) colors.secondaryContainer else colors.surfaceContainer).panel(),
+          containerColor = when {
+            checked -> colors.secondaryContainer.panel()
+            xmb -> Color.Transparent
+            else -> colors.surfaceContainer.panel()
+          },
         ),
         leadingContent = {
           if (item.folder) FolderRowIcon() else FileRowIcon(kind = fileKindFor(item.name))

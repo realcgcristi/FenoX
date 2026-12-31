@@ -15,7 +15,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -52,10 +51,10 @@ internal class ChannelItem(
 internal fun Symbol(id: Int, modifier: Modifier = Modifier, glow: Boolean = false) {
   val painter = painterResource(id)
   Box(modifier, contentAlignment = Alignment.Center) {
-    if (glow) Spacer(Modifier.matchParentSize().graphicsLayer { scaleX = 1.65f; scaleY = 1.65f }
-      .background(Brush.radialGradient(listOf(Color.White.copy(.34f), Color.Transparent))))
+    if (glow) Spacer(Modifier.matchParentSize()
+      .background(Brush.radialGradient(listOf(Color.White.copy(.56f), Color.White.copy(.19f), Color.Transparent))))
     Image(painter, null, Modifier.matchParentSize().offset(y = 2.dp), colorFilter = ColorFilter.tint(Color.Black.copy(.35f)))
-    Image(painter, null, Modifier.matchParentSize())
+    Image(painter, null, Modifier.matchParentSize(), colorFilter = if (glow) ColorFilter.tint(Color.White) else null)
   }
 }
 
@@ -77,7 +76,9 @@ private fun Command(item: ChannelItem, active: Boolean, compact: Boolean) {
   val type = MaterialTheme.typography
   val role = if (item.value == null) Role.Button else Role.Switch
   Row(Modifier.fillMaxWidth().heightIn(min = if (compact) 54.dp else 70.dp)
-    .combinedClickable(source, null, role = role, onLongClick = item.options, onClick = item.open)
+    .semantics {
+      if (item.value != null) toggleableState = androidx.compose.ui.state.ToggleableState(item.value)
+    }.combinedClickable(source, null, role = role, onLongClick = item.options, onClick = item.open)
     .graphicsLayer { alpha = if (active) 1f else .84f }.padding(end = 14.dp),
     verticalAlignment = Alignment.CenterVertically) {
     Box(Modifier.width(if (compact) 62.dp else 78.dp), contentAlignment = Alignment.Center) {
@@ -93,8 +94,13 @@ private fun Command(item: ChannelItem, active: Boolean, compact: Boolean) {
       if (item.detail.isNotBlank()) Text(item.detail, style = type.bodyMedium, color = Color.White.copy(.85f),
         maxLines = if (active) 2 else 1, overflow = TextOverflow.MiddleEllipsis)
     }
-    if (item.value != null) Checkbox(item.value, null)
-    if (item.options != null) IconButton(onClick = item.options) {
+    if (item.value != null) {
+      Box(Modifier.padding(horizontal = 10.dp).size(18.dp).border(1.dp, Color.White.copy(.8f)),
+        contentAlignment = Alignment.Center) {
+        if (item.value) Symbol(R.drawable.xmb_glyph_cross, Modifier.size(17.dp))
+      }
+    }
+    if (active && item.options != null) IconButton(onClick = item.options) {
       val caption = stringResource(R.string.more_options)
       Box(Modifier.semantics { contentDescription = caption }) { Symbol(R.drawable.xmb_glyph_triangle, Modifier.size(21.dp)) }
     }
@@ -106,6 +112,9 @@ internal fun Crossbar(
   channels: List<Channel>,
   start: Int,
   modifier: Modifier = Modifier,
+  search: (() -> Unit)? = null,
+  settings: (() -> Unit)? = null,
+  back: (() -> Unit)? = null,
   commands: @Composable RowScope.() -> Unit,
 ) {
   val pager = rememberPagerState(initialPage = start) { channels.size }
@@ -133,27 +142,40 @@ internal fun Crossbar(
     .onPreviewKeyEvent {
       if (it.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
       when (it.key) {
-        Key.DirectionLeft -> switch(page + if (rtl) 1 else -1)
-        Key.DirectionRight -> switch(page + if (rtl) -1 else 1)
+        Key.DirectionLeft -> switch(pager.targetPage + if (rtl) 1 else -1)
+        Key.DirectionRight -> switch(pager.targetPage + if (rtl) -1 else 1)
         Key.DirectionDown -> step(1)
         Key.DirectionUp -> step(-1)
         Key.Enter, Key.DirectionCenter, Key.ButtonA -> current?.open?.invoke() ?: return@onPreviewKeyEvent false
-        Key.ButtonY -> current?.options?.invoke() ?: return@onPreviewKeyEvent false
+        Key.ButtonB -> back?.invoke() ?: return@onPreviewKeyEvent false
+        Key.ButtonX -> search?.invoke() ?: return@onPreviewKeyEvent false
+        Key.ButtonY -> (current?.options ?: settings)?.invoke() ?: return@onPreviewKeyEvent false
         else -> return@onPreviewKeyEvent false
       }
       true
     }.focusRequester(focus).focusable()) {
     val wide = maxHeight < 465.dp
     val space = (maxWidth / 5.7f).coerceIn(57.dp, 104.dp)
-    val pivot = if (wide) maxWidth * .25f else maxOf(space + 14.dp, maxWidth * .22f)
+    val pivot = if (wide) maxWidth * .25f else maxOf(space * 1.48f, maxWidth * .22f)
     val extent = if (wide) 54.dp else 72.dp
     val header = if (wide) 84.dp else 116.dp
     val threshold = with(LocalDensity.current) { (space * .4f).toPx() }
     var drag by remember { mutableFloatStateOf(0f) }
     val inset = if (wide) 0.dp else minOf(132.dp, maxHeight * .125f)
     Column {
-      Spacer(Modifier.height(inset))
-      Box(Modifier.fillMaxWidth().height(header).clipToBounds().selectableGroup()
+      val previous = entries.getOrNull(active.firstVisibleItemIndex - 1)
+      Box(Modifier.fillMaxWidth().height(inset), contentAlignment = Alignment.BottomStart) {
+        if (previous != null && inset >= 83.dp) {
+          Row(Modifier.padding(start = pivot - 24.dp).height(48.dp)
+            .clickable(role = Role.Button) { step(-1) }.graphicsLayer { alpha = .60f },
+            verticalAlignment = Alignment.CenterVertically) {
+            Symbol(previous.icon, Modifier.size(48.dp))
+            Text(previous.label, Modifier.padding(start = 22.dp, end = 16.dp),
+              style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          }
+        }
+      }
+      Box(Modifier.fillMaxWidth().height(header).selectableGroup()
         .draggable(rememberDraggableState { drag += it }, Orientation.Horizontal, reverseDirection = rtl,
           onDragStarted = { drag = 0f }, onDragStopped = { speed ->
             if (abs(drag) > threshold || abs(speed) > 400) switch(page + if (drag < 0f) 1 else -1)
@@ -165,7 +187,7 @@ internal fun Crossbar(
           val glow by animateFloatAsState(if (selected) 1f else .61f, if (motion) tween(170) else snap())
           Box(Modifier.offset {
             val position = index - pager.currentPage - pager.currentPageOffsetFraction
-            IntOffset((pivot - space / 2 + space * position).roundToPx(), 0)
+            IntOffset((pivot - space / 2 + space * position).roundToPx() + drag.coerceIn(-threshold * 2, threshold * 2).toInt(), 0)
           }.width(space).height(extent).semantics { contentDescription = title }
             .selectable(selected, remember { MutableInteractionSource() }, null, role = Role.Tab) { switch(index) },
             contentAlignment = Alignment.Center) {
@@ -186,7 +208,7 @@ internal fun Crossbar(
         val group = channels[index]
         val scroll = list[index]
         BoxWithConstraints(Modifier.fillMaxSize()) {
-          val bottom = (maxHeight - if (wide) 62.dp else 82.dp).coerceAtLeast(0.dp)
+          val bottom = (maxHeight - if (wide) 54.dp else 70.dp).coerceAtLeast(0.dp)
           val offset = pivot - if (wide) 31.dp else 39.dp
           LazyColumn(Modifier.fillMaxSize(), state = scroll,
             contentPadding = PaddingValues(start = offset, bottom = bottom),

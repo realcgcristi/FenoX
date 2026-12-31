@@ -278,6 +278,7 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
   val backdrop = rememberGlass()
   val xmb = LocalXmb.current
   Scaffold(
+    containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
     modifier = if (xmb || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {

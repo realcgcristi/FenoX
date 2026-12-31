@@ -100,14 +100,15 @@ internal fun Clipboard(
   val colors = MaterialTheme.colorScheme
   val metro = com.local.filemanager.ui.theme.LocalMetro.current
   val aero = LocalAero.current
-  val shape = RoundedCornerShape(if (metro || aero) 0.dp else 32.dp)
+  val xmb = LocalXmb.current
+  val shape = RoundedCornerShape(if (metro || aero || xmb) 0.dp else 32.dp)
   Box(Modifier.fillMaxWidth().then(if (aero) Modifier.aeroPane() else Modifier)
-    .navigationBarsPadding().then(if (metro || aero) Modifier else Modifier.padding(horizontal = 12.dp, vertical = 8.dp)),
+    .navigationBarsPadding().then(if (metro || aero || xmb) Modifier else Modifier.padding(horizontal = 12.dp, vertical = 8.dp)),
     contentAlignment = Alignment.Center) {
     Surface(
       modifier = Modifier.widthIn(max = 530.dp).fillMaxWidth().glass(backdrop, shape),
       color = if (aero) androidx.compose.ui.graphics.Color.Transparent else colors.surfaceContainerHigh.panel(), shape = shape,
-      shadowElevation = if (LocalGlass.current || metro || aero) 0.dp else 4.dp,
+      shadowElevation = if (LocalGlass.current || metro || aero || xmb) 0.dp else 4.dp,
     ) {
       Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(
@@ -129,7 +130,13 @@ internal fun Clipboard(
               maxLines = if (blocked == null) 1 else 2, overflow = TextOverflow.MiddleEllipsis)
           }
         }
-        if (folder != null && aero) {
+        if (folder != null && xmb) {
+          TextButton(onClick = paste, enabled = writable && blocked == null) {
+            Symbol(R.drawable.xmb_glyph_cross, Modifier.size(22.dp))
+            Text(action, Modifier.padding(start = 4.dp).widthIn(max = 108.dp), maxLines = 2,
+              overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+          }
+        } else if (folder != null && aero) {
           AeroCommand(if (cut) R.string.move_here else R.string.copy_here, paste, writable && blocked == null) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
               AeroIcon("ContentPaste", Modifier.size(24.dp))

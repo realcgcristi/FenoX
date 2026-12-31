@@ -230,6 +230,7 @@ fun FileRowIcon(modifier: Modifier = Modifier, kind: FileKind = FileKind.Other) 
       FileKind.Apk -> R.drawable.xmb_game
       FileKind.Archive -> R.drawable.xmb_savedata
       FileKind.Code -> R.drawable.xmb_browser
+      FileKind.Text, FileKind.Document, FileKind.Spreadsheet, FileKind.Presentation -> R.drawable.xmb_playlist
       else -> R.drawable.xmb_onlinemanual
     }
     Symbol(art, modifier.size(44.dp))

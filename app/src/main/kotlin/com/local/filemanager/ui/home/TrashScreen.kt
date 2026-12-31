@@ -139,6 +139,7 @@ fun TrashScreen(onBack: () -> Unit) {
   val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
   val xmb = LocalXmb.current
   Scaffold(
+    containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
     modifier = if (xmb || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {

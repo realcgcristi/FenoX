@@ -246,7 +246,10 @@ private fun Destinations(settingsStore: SettingsStore) {
   val panel = LocalPanel.current
   val recent = { panel { close -> Opened(settingsStore, ::browse, ::open, close) } }
   val feedback = transferFeedback(transfers.isNotEmpty())
-  if (xmb) com.local.filemanager.ui.theme.Wave()
+  if (xmb) com.local.filemanager.ui.theme.Wave(when (currentKey) {
+    Home, Settings, AudioPlayer, Bin, is Connections, is Browser, is LibraryKey, is Archive, is Analysis, is Media, Server -> true
+    else -> false
+  })
   val footer = showMiniPlayer || transfers.isNotEmpty() || showClipboard
   Column(modifier = Modifier.fillMaxSize()) {
     Box(

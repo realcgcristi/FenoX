@@ -35,6 +35,8 @@ import com.local.filemanager.ui.icons.StorageIcon
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.aeroItem
 import com.local.filemanager.ui.theme.LocalFold
 import java.io.File
@@ -70,18 +72,19 @@ internal fun Locations(
             val selected = closest == path
             val metro = LocalMetro.current
             val aero = LocalAero.current
+            val xmb = LocalXmb.current
             Surface(
               modifier = if (aero) Modifier.aeroItem(selected) else Modifier.crystal(RoundedCornerShape(18.dp), selected),
               selected = selected,
               onClick = { if (path != current) navigate(path) },
               shape = if (metro || aero) MaterialTheme.shapes.large else RoundedCornerShape(18.dp),
               color = when {
-                !selected || LocalGlass.current || aero -> Color.Transparent
+                !selected || LocalGlass.current || aero || xmb -> Color.Transparent
                 metro -> colors.primaryContainer
                 else -> colors.primary
               },
               contentColor = when {
-                !selected || aero -> colors.onSurface
+                !selected || aero || xmb -> colors.onSurface
                 metro -> colors.onPrimaryContainer
                 else -> colors.onPrimary
               },
@@ -91,8 +94,15 @@ internal fun Locations(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
               ) {
-                icon(Modifier.size(24.dp))
-                Text(label, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (xmb) {
+                  val art = when (path) {
+                    root.path -> R.drawable.xmb_storage
+                    downloads.path -> R.drawable.xmb_download
+                    else -> R.drawable.xmb_item_tex_ps3game_folder
+                  }
+                  Symbol(art, Modifier.size(39.dp), selected)
+                } else icon(Modifier.size(24.dp))
+                Text(label, style = if (xmb && selected) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
               }
             }
           }

@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.theme
 
+import android.graphics.Bitmap
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -37,10 +38,10 @@ internal fun xmbColors(dark: Boolean, black: Boolean, accent: Int) = remember(da
   val link = lerp(tone, Color.White, .78f)
   darkColorScheme(
     primary = link, onPrimary = panel, secondary = Color.White, onSecondary = panel, tertiary = link,
-    background = Color.Transparent, onBackground = Color.White, surface = surface, onSurface = Color.White,
+    background = surface, onBackground = Color.White, surface = surface, onSurface = Color.White,
     onSurfaceVariant = Color(0xFFE0E7F4), surfaceVariant = panel, surfaceTint = Color.Transparent,
     surfaceContainerLowest = panel, surfaceContainerLow = panel, surfaceContainer = panel.copy(.76f),
-    surfaceContainerHigh = panel.copy(.93f), surfaceContainerHighest = lerp(panel, Color.White, .16f),
+    surfaceContainerHigh = panel.copy(.98f), surfaceContainerHighest = lerp(panel, Color.White, .16f),
     primaryContainer = lerp(panel, tone, .6f), onPrimaryContainer = Color.White, secondaryContainer = tone.copy(.58f),
     onSecondaryContainer = Color.White, outline = Color(0xFFB7CFDF), outlineVariant = Color(0x36FFFFFF),
   )
@@ -51,20 +52,37 @@ internal fun xmbMotion() =
   LocalMotion.current && rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor != 0f
 
 @Composable
-internal fun Wave() {
-  val move = xmbMotion()
+internal fun Wave(moving: Boolean) {
+  val move = moving && xmbMotion()
   val tone = animateColorAsState(waves[LocalWave.current], if (move) tween(450) else snap())
   val surface = MaterialTheme.colorScheme.surface
   val black = surface == Color.Black
   val night = surface.luminance() < .008f
-  val clock = if (move && !black) rememberInfiniteTransition().animateFloat(
-    0f, 6.2831855f, infiniteRepeatable(tween(42000, easing = LinearEasing)),
-  ) else null
+  val clock = remember { mutableFloatStateOf(.55f) }
+  LaunchedEffect(move, black) {
+    if (!move || black) return@LaunchedEffect
+    val phase = clock.floatValue
+    val start = withFrameMillis { it }
+    while (true) {
+      kotlinx.coroutines.delay(25)
+      withFrameMillis { now -> clock.floatValue = phase + (now - start) % 42000L * (6.2831855f / 42000) }
+    }
+  }
   val stars = remember {
     val random = Random(31)
-    List(64) { Offset(random.nextFloat(), random.nextFloat()) }
+    List(48) { Offset(random.nextFloat(), random.nextFloat()) }
   }
-  Spacer(Modifier.fillMaxSize().drawWithCache {
+  val ribbon = remember(black) {
+    val steps = 512
+    val shades = IntArray(steps) { i ->
+      val x = i.toFloat() / steps
+      val glint = sin(x * 13f)
+      val opacity = .018f + .2f * (1f - x) * (1f - x) + .065f * glint * glint
+      Color.White.copy(if (black) opacity * .24f else opacity).toArgb()
+    }
+    Bitmap.createBitmap(shades, 1, steps, Bitmap.Config.ARGB_8888)
+  }
+  Spacer(Modifier.fillMaxSize().graphicsLayer().drawWithCache {
     val w = size.width
     val h = size.height
     val tint = tone.value
@@ -74,50 +92,52 @@ internal fun Wave() {
     val glow = Brush.radialGradient(listOf(lerp(tint, Color.White, .4f).copy(.2f), Color.Transparent),
       Offset(w * .77f, h * .43f), w * .85f)
     val path = Path()
+    val columns = 48
+    val vertices = FloatArray(4 * (columns + 1))
+    val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
     val light = lerp(tint, Color.White, .86f)
     val span = minOf(h * .21f, w * .42f)
     val unit = minOf(w, h) / 400
     onDrawBehind {
-      val t = clock?.value ?: .55f
+      val t = clock.floatValue
       drawRect(sky)
       if (!black) drawRect(glow)
       val center = h * .445f
       val drift = .41f * sin(t) + .1f * sin(3 * t)
       val fold = .36f * cos(t * 2)
-      fun band(edge: Float, begin: Boolean) {
-        val l = center + span * (-.68f + drift + .62f * edge)
-        val r = center + span * (.24f + fold + edge * .86f)
-        val a = center + span * (1.24f + fold - .47f * edge)
-        val b = center + span * (-.56f + drift + .92f * edge)
-        if (begin) {
-          path.moveTo(-2f, l)
-          path.cubicTo(.32f * w, a, .65f * w, b, w + 2, r)
-        } else {
-          path.lineTo(w + 2, r)
-          path.cubicTo(.65f * w, b, .32f * w, a, -2f, l)
-          path.close()
+      fun curve(x: Float, edge: Float): Float {
+        val y = 1f - x
+        val l = -.68f + drift + .62f * edge
+        val r = .24f + fold + edge * .86f
+        val a = 1.24f + fold - .47f * edge
+        val b = -.56f + drift + .92f * edge
+        return center + span * (y * y * y * l + 3 * y * y * x * a + 3 * y * x * x * b + x * x * x * r)
+      }
+      for (i in 0..columns) {
+        val x = i.toFloat() / columns
+        val end = 2 * (i + columns + 1)
+        vertices[i * 2] = w * x
+        vertices[i * 2 + 1] = curve(x, 0f)
+        vertices[end] = w * x
+        vertices[end + 1] = curve(x, 1f)
+      }
+      drawContext.canvas.nativeCanvas.drawBitmapMesh(ribbon, columns, 1, vertices, 0, null, 0, paint)
+      for (i in 0..3) {
+        val edge = i * .123f - .17f + sin(t + i) * .14f
+        path.rewind()
+        path.moveTo(0f, curve(0f, edge))
+        for (j in 1..columns) {
+          val x = j.toFloat() / columns
+          path.lineTo(x * w, curve(x, edge))
         }
-      }
-      for (i in 0 until 29) {
-        val e = i / 29f
-        path.rewind()
-        band(e, true)
-        band((i + 1) / 29f, false)
-        val strength = .022f + .18f * (1 - e) * (1 - e) + .064f * sin(e * 11f + t) * sin(e * 11f + t)
-        drawPath(path, light, if (black) strength * .33f else strength)
-      }
-      for (i in 0..4) {
-        path.rewind()
-        band(i * .123f - .17f + sin(t + i) * .14f, true)
-        band(i * .123f - .166f + sin(t + i) * .14f, false)
-        drawPath(path, light, if (black) .04f else .15f - .017f * i)
+        drawPath(path, light, alpha = if (black) .04f else .15f - .017f * i,
+          style = androidx.compose.ui.graphics.drawscope.Stroke(unit * .55f))
       }
       if (!black) for ((i, point) in stars.withIndex()) {
         val x = w * ((point.x + t / 6.2831855f) % 1f)
         val y = center + span * (point.y * 2.5f - 1.15f + .33f * cos(i + t))
         val alpha = (.27f + .22f * sin(i + t * 5)) * (1 - kotlin.math.abs(point.y - .5f) * 1.8f)
         val radius = unit * (.5f + point.x)
-        drawCircle(light, radius * 2.2f, Offset(x, y), alpha * .16f)
         drawCircle(Color.White, radius, Offset(x, y), alpha)
       }
     }
@@ -150,7 +170,7 @@ internal fun Options(close: () -> Unit, content: @Composable ColumnScope.() -> U
     val move = xmbMotion()
     LaunchedEffect(move) { if (move) open.animateTo(1f, tween(210)) else open.snapTo(1f) }
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
-    val glass = Brush.horizontalGradient(listOf(Color(0xF035424E), Color(0xEE121D29), Color(0xF007101F)))
+    val glass = Brush.horizontalGradient(listOf(Color(0xF7364250), Color(0xFA1A2330), Color(0xFA0B101F)))
     Column(Modifier.widthIn(max = 320.dp).fillMaxWidth(.83f).fillMaxHeight().graphicsLayer {
       translationX = (if (rtl) -1 else 1) * (1f - open.value) * size.width
       alpha = open.value

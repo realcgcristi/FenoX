@@ -611,15 +611,16 @@ internal fun TransferBar(transfers: List<Transfer>, modifier: Modifier = Modifie
     return
   }
   Row(
-    modifier.fillMaxWidth().ground().padding(horizontal = 12.dp, vertical = 6.dp)
-      .crystal(RoundedCornerShape(28.dp))
+    modifier.fillMaxWidth().ground().then(if (LocalXmb.current) Modifier.background(FmCardBg)
+      else Modifier.padding(horizontal = 12.dp, vertical = 6.dp).crystal(RoundedCornerShape(28.dp)))
       .clickable(role = Role.Button, onClickLabel = stringResource(R.string.transfers)) { expanded = true }
       .padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-      Icon(Icons.Rounded.Queue, null)
+      if (LocalXmb.current) com.local.filemanager.ui.theme.Symbol(R.drawable.xmb_download, Modifier.size(34.dp))
+      else Icon(Icons.Rounded.Queue, null)
       if (transfers.size > 1) Text(transfers.size.toString(), style = MaterialTheme.typography.labelSmall)
     }
     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -902,8 +903,8 @@ internal fun BrowserContent(
   val details = if (aero && !grid) remember(available, scale) { AeroColumns(available, scale) } else null
   val downloads = state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path
   val hint = !state.isRoot && !searchActive && !clipboard.isActive && when {
-    aero -> downloads && state.added && state.sources.isNotEmpty()
-    metro || xmb -> downloads
+    aero || xmb -> downloads && state.added && state.sources.isNotEmpty()
+    metro -> downloads
     else -> true
   }
   var landed by rememberSaveable(tab) { mutableStateOf(false) }
@@ -1216,6 +1217,18 @@ internal fun BrowserContent(
                   MoreGlyph()
                 }
                 ActionMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                  if (downloads && xmb) {
+                    DropdownMenuItem(
+                      text = { Text(stringResource(R.string.just_added)) },
+                      leadingIcon = { com.local.filemanager.ui.theme.Symbol(R.drawable.xmb_whatsnew, Modifier.size(28.dp)) },
+                      trailingIcon = if (state.added) ({ CheckGlyph() }) else null,
+                      onClick = {
+                        moreExpanded = false
+                        list.requestScrollToItem(0)
+                        onArrivals(!state.added, null)
+                      },
+                    )
+                  }
                   if (downloads) {
                     DropdownMenuItem(
                       text = { Text(stringResource(R.string.smart_downloads)) },
@@ -2545,7 +2558,7 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, change
     Modifier.fillMaxWidth().padding(horizontal = inset.dp, vertical = if (LocalDots.current) 0.dp else 4.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
-    if (!LocalAero.current) FilterChip(
+    if (!LocalAero.current && !LocalXmb.current) FilterChip(
       selected = state.added, onClick = { change(!state.added, null) }, enabled = enabled,
       modifier = Modifier.crystal(selected = state.added),
       shape = if (LocalDots.current) CircleShape else FilterChipDefaults.shape,

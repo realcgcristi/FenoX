@@ -2,8 +2,6 @@ package com.local.filemanager.ui.home
 
 import android.os.Environment
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -11,6 +9,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
@@ -27,7 +27,7 @@ private fun glyph(link: HomeLink) = when (link.category) {
   HomeCategory.Images -> R.drawable.xmb_photo
   HomeCategory.Audio -> R.drawable.xmb_music
   HomeCategory.Video -> R.drawable.xmb_video
-  HomeCategory.Documents -> R.drawable.xmb_onlinemanual
+  HomeCategory.Documents -> R.drawable.xmb_item_tex_ps3game_folder
   HomeCategory.Providers -> R.drawable.xmb_accessory
   HomeCategory.Remote -> R.drawable.xmb_network
   HomeCategory.NewFiles -> R.drawable.xmb_whatsnew
@@ -35,7 +35,7 @@ private fun glyph(link: HomeLink) = when (link.category) {
   HomeCategory.Trash -> R.drawable.xmb_mp_delete
   HomeCategory.Tags -> R.drawable.xmb_user
   HomeCategory.Apps -> R.drawable.xmb_game
-  else -> R.drawable.xmb_savedata
+  else -> R.drawable.xmb_folder
 }
 
 @Composable
@@ -53,7 +53,7 @@ internal fun XmbHome(
     refreshing -> stringResource(R.string.loading)
     else -> ""
   }
-  val device = if (access) ChannelItem(stringResource(R.string.cat_internal_storage), R.drawable.xmb_savedata, detail, open = storage)
+  val device = if (access) ChannelItem(stringResource(R.string.cat_internal_storage), R.drawable.xmb_storage, detail, open = storage)
   else ChannelItem(stringResource(R.string.permission_grant), R.drawable.xmb_accessory, stringResource(R.string.permission_body), open = grant)
   fun link(entry: HomeLink) = ChannelItem(entry.title, glyph(entry), entry.detail,
     options = { options = entry.key }, open = entry.open)
@@ -77,7 +77,7 @@ internal fun XmbHome(
       shortcuts.analysis?.let { files += link(it) }
       files += shortcuts.folders.map(::link)
     }
-    add(Channel(R.string.glass_device, R.drawable.xmb_savedata, files, drives))
+    add(Channel(R.string.glass_device, R.drawable.xmb_folder, files, drives))
     if (access) {
       fun media(kind: HomeCategory, folder: Int, vararg paths: String) {
         val entry = shortcuts.categories.find { it.category == kind } ?: return
@@ -95,15 +95,18 @@ internal fun XmbHome(
     }
   }
   Box(modifier.fillMaxSize()) {
-    Crossbar(sections, 1, commands = {
+    Crossbar(sections, 1, search = search.takeIf { access }, settings = settings, commands = {
       if (access) {
         PromptKey(R.drawable.xmb_glyph_square, R.string.search, search)
         Customize(shortcuts)
-        IconButton(onClick = refresh, enabled = !refreshing) { Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh)) }
+        val label = stringResource(R.string.refresh)
+        IconButton(onClick = refresh, enabled = !refreshing, modifier = Modifier.semantics { contentDescription = label }) {
+          Symbol(R.drawable.xmb_update, Modifier.size(32.dp))
+        }
       }
       PromptKey(R.drawable.xmb_glyph_triangle, R.string.settings, settings)
     })
-    Row(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(horizontal = 18.dp, vertical = 10.dp),
+    if (LocalConfiguration.current.screenHeightDp >= 540) Row(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(horizontal = 18.dp, vertical = 10.dp),
       verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
       if (refreshing) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
       Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium, color = Color.White)

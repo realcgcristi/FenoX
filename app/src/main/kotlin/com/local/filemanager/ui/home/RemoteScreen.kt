@@ -295,7 +295,7 @@ internal fun RemoteScreen(
   val xmb = LocalXmb.current
   Scaffold(
     modifier = Modifier.ground(),
-    containerColor = MaterialTheme.colorScheme.background.panel(),
+    containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background.panel(),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
       if (xmb) {

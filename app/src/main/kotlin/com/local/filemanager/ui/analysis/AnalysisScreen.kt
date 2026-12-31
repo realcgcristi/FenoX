@@ -230,6 +230,7 @@ internal fun AnalysisContent(
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val backdrop = rememberGlass().takeIf { state.hasAccess && state.stats != null }
   Scaffold(
+    containerColor = if (xmb) Color.Transparent else MaterialTheme.colorScheme.background,
     modifier = if (xmb || metro || LocalGlass.current) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbarHostState) },
     bottomBar = {
@@ -631,7 +632,7 @@ private fun StoragePage.symbol() = when (this) {
   StoragePage.Images -> R.drawable.xmb_photo
   StoragePage.Videos -> R.drawable.xmb_video
   StoragePage.Audio -> R.drawable.xmb_music
-  StoragePage.Documents -> R.drawable.xmb_onlinemanual
+  StoragePage.Documents -> R.drawable.xmb_item_tex_ps3game_folder
   StoragePage.Apps, StoragePage.Apks -> R.drawable.xmb_game
   StoragePage.Treemap -> R.drawable.xmb_display_setting
   StoragePage.Large -> R.drawable.xmb_savedata

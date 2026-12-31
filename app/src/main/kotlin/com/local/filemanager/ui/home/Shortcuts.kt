@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -60,6 +61,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -72,6 +74,8 @@ import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.AeroCommand
 import com.local.filemanager.ui.theme.AeroStrip
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.MetroButton
@@ -180,7 +184,11 @@ internal fun shortcuts(
 internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, compact: Boolean = false) {
   var editing by rememberSaveable { mutableStateOf(false) }
   val title = stringResource(R.string.home_customize)
-  if (LocalAero.current) {
+  if (LocalXmb.current) {
+    IconButton(onClick = { editing = true }, modifier = modifier.semantics { contentDescription = title }) {
+      Symbol(R.drawable.xmb_custom, Modifier.size(31.dp))
+    }
+  } else if (LocalAero.current) {
     Organize(compact) { editing = true }
   } else if (LocalMetro.current) MetroButton(R.string.home_customize, { editing = true }) {
     Icon(Icons.Rounded.Edit, null)

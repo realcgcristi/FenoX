@@ -20,6 +20,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.R
+import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.Signal
 
@@ -77,6 +79,37 @@ internal fun Icon(
   modifier: Modifier = Modifier,
   tint: Color = LocalContentColor.current,
 ) {
+  if (LocalXmb.current) {
+    val art = when (imageVector.name.substringAfterLast('.')) {
+      "PlayArrow" -> R.drawable.xmb_mp_play
+      "Pause" -> R.drawable.xmb_mp_pause
+      "SkipPrevious" -> R.drawable.xmb_mp_prev
+      "SkipNext" -> R.drawable.xmb_mp_next
+      "Shuffle" -> R.drawable.xmb_mp_shuffle
+      "Repeat" -> R.drawable.xmb_mp_repeat
+      "RepeatOne" -> R.drawable.xmb_mp_repeat1
+      "VolumeUp" -> R.drawable.xmb_mp_volume
+      "Search" -> R.drawable.xmb_inet_search
+      "Refresh" -> R.drawable.xmb_update
+      "Settings" -> R.drawable.xmb_setting
+      "ArrowBack" -> R.drawable.xmb_glyph_circle
+      "MoreVert", "MoreHoriz" -> R.drawable.xmb_glyph_triangle
+      "Delete" -> R.drawable.xmb_mp_delete
+      "Folder", "FolderOpen" -> R.drawable.xmb_folder
+      "CreateNewFolder" -> R.drawable.xmb_item_tex_ps3game_folder
+      "FolderZip" -> R.drawable.xmb_savedata
+      "Info" -> R.drawable.xmb_tex_info
+      "LibraryMusic", "MusicNote" -> R.drawable.xmb_music
+      "PhotoLibrary" -> R.drawable.xmb_photo
+      "Movie", "VideoLibrary" -> R.drawable.xmb_video
+      "Storage", "Usb" -> R.drawable.xmb_storage
+      else -> null
+    }
+    if (art != null) {
+      Image(painterResource(art), contentDescription, modifier.size(25.dp), alpha = tint.alpha)
+      return
+    }
+  }
   if (LocalAero.current) {
     val asset = aero(imageVector.name)
     if (asset != null) {

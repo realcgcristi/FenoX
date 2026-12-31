@@ -13,6 +13,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.padding
+import com.local.filemanager.R
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -241,6 +244,13 @@ fun ActionButton(
   enabled: Boolean = true,
   content: @Composable RowScope.() -> Unit,
 ) {
+  if (LocalXmb.current) {
+    androidx.compose.material3.TextButton(onClick, modifier, enabled) {
+      Symbol(R.drawable.xmb_glyph_cross, Modifier.padding(end = 5.dp).size(20.dp))
+      content()
+    }
+    return
+  }
   if (LocalAero.current) {
     AeroButton(onClick, modifier, enabled, content)
     return
