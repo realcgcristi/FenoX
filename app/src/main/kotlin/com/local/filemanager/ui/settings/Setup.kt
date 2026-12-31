@@ -204,7 +204,7 @@ internal fun Setup(close: () -> Unit) {
 private fun Group(part: Section, file: SetupFile?, checked: Boolean, enabled: Boolean, change: (Boolean) -> Unit) {
   val names = file?.samples?.get(part)
   val label = stringResource(part.title)
-  Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).toggleable(checked, enabled, Role.Checkbox, change)
+  Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).toggleable(checked, enabled, Role.Checkbox, onValueChange = change)
     .padding(vertical = 7.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(14.dp)) {
     AquaCheck(checked, null, enabled = enabled)
