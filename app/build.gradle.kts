@@ -19,7 +19,8 @@ android {
 
   buildTypes {
     release {
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
   }
@@ -36,6 +37,7 @@ android {
   }
 
   packaging {
+    jniLibs.useLegacyPackaging = true
     resources {
       excludes += "/META-INF/{AL2.0,LGPL2.1}"
       merges += "/META-INF/{LICENSE.txt,NOTICE.txt,LICENSE.md}"
