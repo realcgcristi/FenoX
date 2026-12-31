@@ -84,24 +84,25 @@ internal class Universal(
               File(hit.location.directory, other.name)
             }
             else -> {
-              check(other.bytes in 0..minOf(16L * 1024 * 1024, budget))
+              val limit = minOf(16L * 1024 * 1024, budget)
+              check(limit > 0 && other.bytes <= limit)
               val suffix = Archives.suffix(other.name).ifEmpty { "." + other.name.substringAfterLast('.').takeLast(12) }
               val scratch = File.createTempFile("search", suffix, context.cacheDir)
               temporary = scratch
-              budget -= other.bytes
               checkNotNull(hit.location).read(context, other) { input ->
                 scratch.outputStream().use { output ->
                   val buffer = ByteArray(64 * 1024)
                   var size = 0L
                   while (true) {
                     job.ensureActive()
-                    val n = input.read(buffer)
+                    val n = input.read(buffer, 0, minOf(buffer.size.toLong(), limit - size + 1).toInt())
                     if (n < 0) break
+                    budget -= n
                     size += n
-                    check(n > 0 && size <= other.bytes)
+                    check(n > 0 && size <= limit && (other.bytes < 0 || size <= other.bytes))
                     output.write(buffer, 0, n)
                   }
-                  check(size == other.bytes)
+                  check(other.bytes < 0 || size == other.bytes)
                 }
               }
               scratch
