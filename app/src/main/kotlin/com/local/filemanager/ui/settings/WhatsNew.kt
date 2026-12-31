@@ -113,16 +113,38 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Note(Icons.Rounded.Palette, R.string.new_palm)
-        Note(Icons.Rounded.SportsEsports, R.string.new_blades)
-        Note(Icons.Rounded.TouchApp, R.string.new_wii_drag)
-        for (release in listOf("2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        val english = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "en"
+        @Composable
+        fun change(symbol: ImageVector, text: String, vararg labels: Int) {
+          val parts = mutableListOf<String>()
+          for (id in labels) parts.add(stringResource(id))
+          Note(symbol, if (english) text else parts.joinToString(" · "))
+        }
+        Note(Icons.Rounded.Palette, "Windows XP Luna · iOS 6 · Walkman · PlayStation 2 · HTC Sense")
+        change(Icons.Rounded.Search, "find a line in a document, a song by artist or a file inside a zip",
+          R.string.universal, R.string.universal_hint)
+        change(Icons.Rounded.Dashboard, "save your tabs and split panes as a workspace",
+          R.string.workspaces, R.string.workspace_detail)
+        change(Icons.Rounded.FolderZip, "add files to a zip, rename entries or take them out",
+          R.string.zip_edit, R.string.zip_hint)
+        change(Icons.Rounded.Subtitles, "turn speech into text or subtitles offline",
+          R.string.transcribe, R.string.speech_hint)
+        change(Icons.Rounded.MusicNote, "trim a clip, pull out the audio, edit tags or fix photo details",
+          R.string.video_tools, R.string.video_extract, R.string.audio_tags, R.string.meta_edit)
+        change(Icons.Rounded.TouchApp, "save a set of file actions and run it again", R.string.custom_actions)
+        change(Icons.Rounded.Downloading, "refresh offline copies hourly or daily on unmetered networks",
+          R.string.connected_offline, R.string.offline_schedule)
+        for (release in listOf("2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
           }
-          if (show && release == "2.7.2") {
+          if (show && release == "2.8") {
+            Note(Icons.Rounded.Palette, R.string.new_palm)
+            Note(Icons.Rounded.SportsEsports, R.string.new_blades)
+            Note(Icons.Rounded.TouchApp, R.string.new_wii_drag)
+          } else if (show && release == "2.7.2") {
             Note(Icons.Rounded.SportsEsports, "Wii Menu → The Homebrew Channel → " + stringResource(R.string.batch_start))
             Note(Icons.Rounded.BookmarkAdd, stringResource(R.string.action_add_bookmark) + " · " + stringResource(R.string.home_customize))
             Note(Icons.Rounded.MusicNote, R.string.new_theme_music)
