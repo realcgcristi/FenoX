@@ -99,13 +99,15 @@ internal fun Clipboard(
   val size = bytes?.let { " · " + formatSize(it) }.orEmpty()
   val colors = MaterialTheme.colorScheme
   val metro = com.local.filemanager.ui.theme.LocalMetro.current
-  val shape = RoundedCornerShape(if (metro) 0.dp else 32.dp)
-  Box(Modifier.fillMaxWidth().navigationBarsPadding().then(if (metro) Modifier else Modifier.padding(horizontal = 12.dp, vertical = 8.dp)),
+  val aero = LocalAero.current
+  val shape = RoundedCornerShape(if (metro || aero) 0.dp else 32.dp)
+  Box(Modifier.fillMaxWidth().then(if (aero) Modifier.aeroPane() else Modifier)
+    .navigationBarsPadding().then(if (metro || aero) Modifier else Modifier.padding(horizontal = 12.dp, vertical = 8.dp)),
     contentAlignment = Alignment.Center) {
     Surface(
       modifier = Modifier.widthIn(max = 530.dp).fillMaxWidth().glass(backdrop, shape),
-      color = colors.surfaceContainerHigh.panel(), shape = shape,
-      shadowElevation = if (LocalGlass.current || metro) 0.dp else 4.dp,
+      color = if (aero) androidx.compose.ui.graphics.Color.Transparent else colors.surfaceContainerHigh.panel(), shape = shape,
+      shadowElevation = if (LocalGlass.current || metro || aero) 0.dp else 4.dp,
     ) {
       Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(
@@ -127,7 +129,15 @@ internal fun Clipboard(
               maxLines = if (blocked == null) 1 else 2, overflow = TextOverflow.MiddleEllipsis)
           }
         }
-        if (folder != null && metro) {
+        if (folder != null && aero) {
+          AeroCommand(if (cut) R.string.move_here else R.string.copy_here, paste, writable && blocked == null) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+              AeroIcon("ContentPaste", Modifier.size(24.dp))
+              Text(action, Modifier.widthIn(max = 104.dp), style = MaterialTheme.typography.bodySmall,
+                maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+          }
+        } else if (folder != null && metro) {
           com.local.filemanager.ui.theme.MetroButton(if (cut) R.string.move_here else R.string.copy_here, paste, writable && blocked == null) {
             Icon(if (cut) Icons.Rounded.DriveFileMove else Icons.Rounded.ContentPaste, null)
           }

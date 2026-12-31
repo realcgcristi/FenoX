@@ -486,6 +486,12 @@
     <string name="copy_package">প্যাকেজের নাম অনুলিপি করুন</string>
     <string name="package_copied">প্যাকেজের নাম কপি করা হয়েছে</string>
     <string name="transfers">ফাইল স্থানান্তর</string>
+    <string name="aero_transparency">উইন্ডোর স্বচ্ছতা</string>
+    <string name="transfer_more">বিবরণ দেখান</string>
+    <string name="transfer_less">বিবরণ লুকান</string>
+    <string name="transfer_remaining">বাকি সময়</string>
+    <string name="transfer_speed">গতি</string>
+    <string name="transfer_finishing">সম্পন্ন করা হচ্ছে…</string>
     <string name="transfer_paused">বিরতি দেওয়া হয়েছে</string>
     <string name="transfer_resume">স্থানান্তর পুনরায় শুরু করুন</string>
     <string name="transfer_cancel">%1$s এর স্থানান্তর বাতিল করুন</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">বেগুনি</string>
     <string name="metro_teal">নীলচে সবুজ</string>
     <string name="metro_orange">কমলা</string>
+    <string name="new_aero">সেটিংসে Aero ব্যবহার করে দেখুন। কাচের রঙ বেছে নিন আর উইন্ডোর স্বচ্ছতা ঠিক করুন।</string>
+    <string name="new_transfer">গতি আর বাকি সময় দেখতে চলমান স্থানান্তরে ট্যাপ করুন। উইন্ডো বন্ধ করলেও কপি চলতে থাকবে।</string>
     <string name="new_metro">সেটিংসে Metro ব্যবহার করে দেখুন। অ্যাকসেন্ট রঙ বেছে নিয়ে টাইলগুলি নিজের মতো করে সাজান।</string>
     <string name="new_clipboard">বিভিন্ন ফোল্ডার থেকে ফাইল একত্র করুন। সব ফাইল একসঙ্গে কপি করুন বা সরান।</string>
     <string name="new_gallery">ছবির প্রিসেট সেভ করুন আর স্ক্রল করার সময় PDF-এর পৃষ্ঠাগুলির প্রিভিউ দেখুন।</string>

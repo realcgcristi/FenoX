@@ -22,9 +22,7 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
@@ -61,7 +59,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.popup
-import com.local.filemanager.ui.theme.actionColors
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.Trash
@@ -72,6 +69,8 @@ import com.local.filemanager.ui.browser.Option
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.theme.AeroHeading
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
@@ -136,10 +135,12 @@ fun TrashScreen(onBack: () -> Unit) {
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh() }
   val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
   Scaffold(
-    modifier = if (LocalGlass.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      if (LocalGlass.current) {
+      if (LocalAero.current) {
+        AeroHeading(stringResource(R.string.trash), onBack, "Delete") { Reload({ refresh() }, !busy) }
+      } else if (LocalGlass.current) {
         GlassBar(backdrop, stringResource(R.string.trash), onBack, enabled = !busy) { refresh() }
       } else MediumFlexibleTopAppBar(
         title = { Text(stringResource(R.string.trash)) },
@@ -174,9 +175,7 @@ fun TrashScreen(onBack: () -> Unit) {
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
           )
-          if (entries == null) FilledTonalButton(
-            onClick = { refresh() }, enabled = !busy, modifier = Modifier.crystal(), colors = actionColors(tonal = true),
-          ) {
+          if (entries == null) HomeButton(onClick = { refresh() }, enabled = !busy, tonal = true) {
             Text(stringResource(R.string.refresh))
           }
         }
@@ -198,10 +197,7 @@ fun TrashScreen(onBack: () -> Unit) {
               modifier = Modifier.padding(bottom = 12.dp),
               horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-              FilledTonalButton(
-                enabled = !busy, onClick = { pending = Change(entries, true) },
-                modifier = Modifier.crystal(), colors = actionColors(tonal = true),
-              ) {
+              HomeButton(enabled = !busy, onClick = { pending = Change(entries, true) }, tonal = true) {
                 Text(stringResource(R.string.trash_restore_all))
               }
               TextButton(enabled = !busy, modifier = Modifier.crystal(), onClick = { pending = Change(entries, false) }) {
@@ -222,7 +218,8 @@ fun TrashScreen(onBack: () -> Unit) {
               onLongClick = { options = item },
               onLongClickLabel = stringResource(R.string.more_options),
               shapes = shapes,
-              colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer.panel()),
+              colors = ListItemDefaults.segmentedColors(containerColor = if (LocalAero.current)
+                MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel()),
               leadingContent = {
                 if (item.isDirectory) FolderRowIcon(Modifier.size(32.dp))
                 else FileRowIcon(Modifier.size(32.dp), fileKindFor(file.name))
@@ -232,9 +229,9 @@ fun TrashScreen(onBack: () -> Unit) {
                   Text(parent, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                   Text(date, style = MaterialTheme.typography.bodySmall)
                   val label = stringResource(R.string.trash_restore_item, target)
-                  FilledTonalButton(
-                    modifier = Modifier.crystal().semantics { contentDescription = label },
-                    colors = actionColors(tonal = true),
+                  HomeButton(
+                    modifier = Modifier.semantics { contentDescription = label },
+                    tonal = true,
                     enabled = !busy,
                     onClick = { refresh(Change(listOf(item), true)) },
                   ) { Text(stringResource(R.string.restore)) }
@@ -287,9 +284,7 @@ fun TrashScreen(onBack: () -> Unit) {
         Text(message, Modifier.verticalScroll(rememberScrollState()))
       },
       confirmButton = {
-        Button(
-          modifier = Modifier.crystal(selected = !busy),
-          colors = actionColors(),
+        HomeButton(
           enabled = !busy,
           onClick = {
             pending = null

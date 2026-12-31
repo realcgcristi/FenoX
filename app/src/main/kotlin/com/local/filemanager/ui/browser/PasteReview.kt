@@ -1,6 +1,8 @@
 package com.local.filemanager.ui.browser
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -27,6 +29,10 @@ import com.local.filemanager.ui.icons.FolderThumbnail
 import com.local.filemanager.ui.icons.rememberFolder
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.AeroButton
+import com.local.filemanager.ui.theme.AeroDialog
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.aeroItem
 import com.local.filemanager.ui.theme.crystal
 import java.io.File
 import java.text.DateFormat
@@ -71,10 +77,24 @@ private fun Review(conflict: Conflict) {
     }
   }
   fun cancel() { conflict.answer.complete(null) }
-  BrowserSheet(stringResource(R.string.paste_conflict), ::cancel) {
+  fun accept() { conflict.answer.complete(Decision(selected, name, apply)) }
+  val ready = selected != Choice.Rename || (error == null && available == name)
+  val aero = LocalAero.current
+  val body: @Composable ColumnScope.() -> Unit = {
     Item(R.string.paste_incoming, conflict.incoming)
     Item(R.string.paste_existing, conflict.existing)
-    FlowRow(
+    if (aero) Column(Modifier.fillMaxWidth().selectableGroup()) {
+      choices.forEach { (choice, label) ->
+        val checked = choice == selected
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).aeroItem(checked)
+          .selectable(checked, role = Role.RadioButton) { selected = choice; apply = false }
+          .padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+          verticalAlignment = Alignment.CenterVertically) {
+          RadioButton(checked, onClick = null)
+          Text(stringResource(label), color = MaterialTheme.colorScheme.primary)
+        }
+      }
+    } else FlowRow(
       Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -106,19 +126,25 @@ private fun Review(conflict: Conflict) {
           .toggleable(value = apply, role = Role.Checkbox, onValueChange = { apply = it }),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        Checkbox(checked = apply, onCheckedChange = null, modifier = Modifier.padding(horizontal = 14.dp))
+        if (aero) AeroCheck(apply, Modifier.padding(horizontal = 14.dp).size(18.dp))
+        else Checkbox(checked = apply, onCheckedChange = null, modifier = Modifier.padding(horizontal = 14.dp))
         Text(stringResource(R.string.paste_apply), style = MaterialTheme.typography.bodyMedium)
       }
     }
+  }
+  val title = stringResource(R.string.paste_conflict)
+  if (aero) AeroDialog(title, ::cancel, if (conflict.copying) "ContentCopy" else "DriveFileMove", buttons = {
+    AeroButton(::accept, Modifier.widthIn(min = 84.dp), ready) { Text(stringResource(choices.getValue(selected))) }
+    AeroButton(::cancel, Modifier.widthIn(min = 84.dp), true) { Text(stringResource(R.string.rename_cancel)) }
+  }, content = body)
+  else BrowserSheet(title, ::cancel) {
+    body()
     FlowRow(
       Modifier.fillMaxWidth().imePadding().padding(top = 8.dp),
       horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
     ) {
       TextButton(onClick = ::cancel) { Text(stringResource(R.string.rename_cancel)) }
-      ActionButton(
-        enabled = selected != Choice.Rename || (error == null && available == name),
-        onClick = { conflict.answer.complete(Decision(selected, name, apply)) },
-      ) { Text(stringResource(choices.getValue(selected))) }
+      ActionButton(onClick = ::accept, enabled = ready) { Text(stringResource(choices.getValue(selected))) }
     }
   }
 }

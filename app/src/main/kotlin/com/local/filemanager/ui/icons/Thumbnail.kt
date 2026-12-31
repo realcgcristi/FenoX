@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.Cover
@@ -104,6 +105,10 @@ fun FolderThumbnail(folder: FolderPreview?, modifier: Modifier, badge: FolderBad
   }
   Box(modifier.onSizeChanged { size = it.width.coerceAtMost(256) }, contentAlignment = Alignment.Center) {
     val image = bitmap
+    if (image != null && LocalAero.current) {
+      AeroInsert(image)
+      return@Box
+    }
     FolderRowIcon(Modifier.fillMaxSize(), if (image == null) badge else FolderBadge.None)
     if (image != null) {
       val shape = RoundedCornerShape(14)
@@ -123,7 +128,7 @@ fun Thumbnail(entry: FileEntry, modifier: Modifier) {
   val cover = cover(entry.name, kind)
   if (cover == null || entry.sizeBytes == 0L || LocalInspectionMode.current) {
     Box(modifier, contentAlignment = Alignment.Center) {
-      FileRowIcon(if (LocalMetro.current) Modifier.fillMaxSize() else Modifier.size(56.dp), kind)
+      FileRowIcon(if (LocalMetro.current || LocalAero.current) Modifier.fillMaxSize() else Modifier.size(56.dp), kind)
     }
     return
   }
@@ -171,13 +176,16 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
     } else {
       val glass = LocalGlass.current
       val page = kind == FileKind.Document
-      val shape = RoundedCornerShape(if (LocalMetro.current) 0 else if (page) 6 else 20)
+      val aero = LocalAero.current
+      val shape = RoundedCornerShape(if (LocalMetro.current || aero) 0 else if (page) 6 else 20)
       val frame = when {
         page -> {
           val ratio = preview.width.toFloat() / preview.height
           val fit = if (ratio > 1f) Modifier.fillMaxWidth() else Modifier.fillMaxHeight()
           fit.aspectRatio(ratio).border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
         }
+        aero && kind != FileKind.Apk -> Modifier.fillMaxSize().border(1.dp, Color(0xFF718A9B))
+          .padding(1.dp).border(2.dp, Color.White)
         glass -> Modifier.fillMaxSize().border(1.dp, Color.White.copy(0.52f), shape)
         else -> Modifier.fillMaxSize()
       }

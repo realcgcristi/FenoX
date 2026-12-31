@@ -1,5 +1,11 @@
 <resources>
     <string name="transfers">文件传输</string>
+    <string name="aero_transparency">窗口透明度</string>
+    <string name="transfer_more">显示详细信息</string>
+    <string name="transfer_less">隐藏详细信息</string>
+    <string name="transfer_remaining">剩余时间</string>
+    <string name="transfer_speed">速度</string>
+    <string name="transfer_finishing">正在完成…</string>
     <string name="transfer_paused">已暂停</string>
     <string name="transfer_resume">继续</string>
     <string name="transfer_cancel">取消传输 %1$s</string>

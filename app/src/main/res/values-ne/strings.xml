@@ -486,6 +486,12 @@
     <string name="copy_package">प्याकेजको नाम प्रतिलिपि गर्नुहोस्</string>
     <string name="package_copied">प्याकेजको नाम प्रतिलिपि गरियो</string>
     <string name="transfers">फाइल स्थानान्तरण</string>
+    <string name="aero_transparency">विन्डोको पारदर्शिता</string>
+    <string name="transfer_more">विवरण देखाउनुहोस्</string>
+    <string name="transfer_less">विवरण लुकाउनुहोस्</string>
+    <string name="transfer_remaining">बाँकी समय</string>
+    <string name="transfer_speed">गति</string>
+    <string name="transfer_finishing">पूरा हुँदै छ…</string>
     <string name="transfer_paused">रोकियो</string>
     <string name="transfer_resume">स्थानान्तरण पुन: सुरु गर्नुहोस्</string>
     <string name="transfer_cancel">%1$s को स्थानान्तरण रद्द गर्नुहोस्</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">बैजनी</string>
     <string name="metro_teal">नीलो मिसिएको हरियो</string>
     <string name="metro_orange">सुन्तला</string>
+    <string name="new_aero">सेटिङहरूमा Aero चलाएर हेर्नुहोस्। सिसाको रङ छान्नुहोस् र विन्डोको पारदर्शिता मिलाउनुहोस्।</string>
+    <string name="new_transfer">गति र बाँकी समय हेर्न स्थानान्तरणमा ट्याप गर्नुहोस्। विन्डो बन्द गरे पनि फाइलहरू कपी भइरहन्छन्।</string>
     <string name="new_metro">सेटिङहरूमा Metro चलाएर हेर्नुहोस्। एक्सेन्ट रङ छान्नुहोस् र टाइलहरू आफूले चाहेजस्तो बनाउनुहोस्।</string>
     <string name="new_clipboard">विभिन्न फोल्डरका फाइलहरू जम्मा गर्नुहोस्। सबैलाई एकै पटक कपी गर्नुहोस् वा सार्नुहोस्।</string>
     <string name="new_gallery">तस्बिरका प्रिसेटहरू सेभ गर्नुहोस् र स्क्रोल गर्दा PDF पृष्ठहरूको पूर्वावलोकन हेर्नुहोस्।</string>

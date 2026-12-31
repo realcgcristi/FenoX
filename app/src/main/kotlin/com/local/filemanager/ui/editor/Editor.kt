@@ -51,6 +51,12 @@ import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.AeroHeading
+import androidx.compose.foundation.layout.RowScope
+import com.local.filemanager.ui.theme.AeroStrip
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -448,109 +454,119 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
     },
     containerColor = MaterialTheme.colorScheme.background.panel(),
     topBar = {
-      TopAppBar(
+      val commands: @Composable RowScope.() -> Unit = {
+        if (document != null) {
+          if (compact && !searching) Controls()
+          if (canPreview) {
+            IconToggleButton(
+              checked = preview,
+              onCheckedChange = { preview = it },
+              modifier = Modifier.crystal(selected = preview),
+              enabled = !session.busy,
+            ) {
+              Icon(
+                Icons.Rounded.Preview, stringResource(R.string.markdown_preview),
+                tint = if (glass && preview) MaterialTheme.colorScheme.onPrimary else androidx.compose.material3.LocalContentColor.current,
+              )
+            }
+          }
+          IconButton(modifier = Modifier.crystal(), onClick = { searching = !searching }, enabled = !session.busy) {
+            if (searching) Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
+            else Icon(Icons.Rounded.Search, stringResource(R.string.search))
+          }
+          FilledIconButton(
+            onClick = { session.save() }, enabled = dirty && !session.busy,
+            modifier = Modifier.crystal(selected = dirty && !session.busy),
+            colors = IconButtonDefaults.filledIconButtonColors(
+              containerColor = Color.Unspecified.panel(),
+              contentColor = MaterialTheme.colorScheme.onPrimary,
+            ),
+          ) {
+            Icon(Icons.Rounded.Save, stringResource(R.string.editor_save))
+          }
+          Box {
+            IconButton(modifier = Modifier.crystal(), onClick = { options = true }, enabled = !session.busy) {
+              Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
+            }
+            ActionMenu(expanded = options, onDismissRequest = { options = false }) {
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.editor_jump)) },
+                onClick = {
+                  options = false
+                  searching = false
+                  jumping = true
+                },
+              )
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.editor_language)) },
+                trailingIcon = { Text(display(language)) },
+                onClick = {
+                  options = false
+                  picking = true
+                },
+              )
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.editor_colors)) },
+                trailingIcon = { Checkbox(colorful, onCheckedChange = null) },
+                enabled = language != null,
+                onClick = {
+                  colorful = !colorful
+                  prefs.syntaxColors = colorful
+                  options = false
+                },
+              )
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.editor_wrap)) },
+                trailingIcon = { Checkbox(wrap, onCheckedChange = null) },
+                onClick = {
+                  wrap = !wrap
+                  options = false
+                },
+              )
+            }
+            ActionMenu(expanded = picking, onDismissRequest = { picking = false }) {
+              (listOf(null) + SyntaxLanguage.entries).forEach { mode ->
+                DropdownMenuItem(
+                  text = { Text(display(mode), fontWeight = if (mode == language) FontWeight.Bold else FontWeight.Normal) },
+                  onClick = {
+                    picking = false
+                    language = mode
+                    wrap = mode == null
+                  },
+                )
+              }
+            }
+          }
+        }
+      }
+      val status: @Composable () -> Unit = {
+        if (document != null) {
+          val label = when {
+            compact -> stringResource(R.string.editor_position, input.row + 1, input.count, input.column + 1)
+            dirty -> stringResource(R.string.editor_unsaved)
+            else -> display(language) + " · " + document.format
+          }
+          Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+      }
+      if (LocalAero.current) Column {
+        AeroHeading(file.name, { if (!session.busy) back() }, "TextSnippet")
+        if (document != null) AeroStrip {
+          Box(Modifier.weight(1f).padding(horizontal = 8.dp)) {
+            androidx.compose.material3.ProvideTextStyle(MaterialTheme.typography.bodySmall, status)
+          }
+          Row(Modifier.horizontalScroll(rememberScrollState()), content = commands)
+        }
+      } else TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface.panel()),
         title = { Text(file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
-        subtitle = {
-          if (document != null) {
-            val label = when {
-              compact -> stringResource(R.string.editor_position, input.row + 1, input.count, input.column + 1)
-              dirty -> stringResource(R.string.editor_unsaved)
-              else -> display(language) + " · " + document.format
-            }
-            Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-          }
-        },
+        subtitle = status,
         navigationIcon = {
           IconButton(modifier = Modifier.crystal(), onClick = ::back, enabled = !session.busy) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
           }
         },
-        actions = {
-          if (document != null) {
-            if (compact && !searching) Controls()
-            if (canPreview) {
-              IconToggleButton(
-                checked = preview,
-                onCheckedChange = { preview = it },
-                modifier = Modifier.crystal(selected = preview),
-                enabled = !session.busy,
-              ) {
-                Icon(
-                  Icons.Rounded.Preview, stringResource(R.string.markdown_preview),
-                  tint = if (glass && preview) MaterialTheme.colorScheme.onPrimary else androidx.compose.material3.LocalContentColor.current,
-                )
-              }
-            }
-            IconButton(modifier = Modifier.crystal(), onClick = { searching = !searching }, enabled = !session.busy) {
-              if (searching) Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
-              else Icon(Icons.Rounded.Search, stringResource(R.string.search))
-            }
-            FilledIconButton(
-              onClick = { session.save() }, enabled = dirty && !session.busy,
-              modifier = Modifier.crystal(selected = dirty && !session.busy),
-              colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = Color.Unspecified.panel(),
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-              ),
-            ) {
-              Icon(Icons.Rounded.Save, stringResource(R.string.editor_save))
-            }
-            Box {
-              IconButton(modifier = Modifier.crystal(), onClick = { options = true }, enabled = !session.busy) {
-                Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
-              }
-              ActionMenu(expanded = options, onDismissRequest = { options = false }) {
-                DropdownMenuItem(
-                  text = { Text(stringResource(R.string.editor_jump)) },
-                  onClick = {
-                    options = false
-                    searching = false
-                    jumping = true
-                  },
-                )
-                DropdownMenuItem(
-                  text = { Text(stringResource(R.string.editor_language)) },
-                  trailingIcon = { Text(display(language)) },
-                  onClick = {
-                    options = false
-                    picking = true
-                  },
-                )
-                DropdownMenuItem(
-                  text = { Text(stringResource(R.string.editor_colors)) },
-                  trailingIcon = { Checkbox(colorful, onCheckedChange = null) },
-                  enabled = language != null,
-                  onClick = {
-                    colorful = !colorful
-                    prefs.syntaxColors = colorful
-                    options = false
-                  },
-                )
-                DropdownMenuItem(
-                  text = { Text(stringResource(R.string.editor_wrap)) },
-                  trailingIcon = { Checkbox(wrap, onCheckedChange = null) },
-                  onClick = {
-                    wrap = !wrap
-                    options = false
-                  },
-                )
-              }
-              ActionMenu(expanded = picking, onDismissRequest = { picking = false }) {
-                (listOf(null) + SyntaxLanguage.entries).forEach { mode ->
-                  DropdownMenuItem(
-                    text = { Text(display(mode), fontWeight = if (mode == language) FontWeight.Bold else FontWeight.Normal) },
-                    onClick = {
-                      picking = false
-                      language = mode
-                      wrap = mode == null
-                    },
-                  )
-                }
-              }
-            }
-          }
-        },
+        actions = commands,
       )
     },
     bottomBar = {
@@ -566,7 +582,8 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
             style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
             maxLines = 2, overflow = TextOverflow.Ellipsis,
           )
-          HorizontalFloatingToolbar(
+          if (LocalAero.current) Controls()
+          else HorizontalFloatingToolbar(
             expanded = true,
             modifier = Modifier.crystal(),
             colors = if (glass) FloatingToolbarDefaults.standardFloatingToolbarColors(

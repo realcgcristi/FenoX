@@ -486,6 +486,12 @@
     <string name="copy_package">Багцын нэрийг хуулах</string>
     <string name="package_copied">Багцын нэрийг хуулсан</string>
     <string name="transfers">Файл шилжүүлэг</string>
+    <string name="aero_transparency">Цонхны тунгалаг байдал</string>
+    <string name="transfer_more">Дэлгэрэнгүй</string>
+    <string name="transfer_less">Хураах</string>
+    <string name="transfer_remaining">Үлдсэн хугацаа</string>
+    <string name="transfer_speed">Хурд</string>
+    <string name="transfer_finishing">Дуусгаж байна…</string>
     <string name="transfer_paused">Түр зогсоосон</string>
     <string name="transfer_resume">Шилжүүлгийг үргэлжлүүлэх</string>
     <string name="transfer_cancel">%1$s шилжүүлгийг цуцлах</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Нил ягаан</string>
     <string name="metro_teal">Хөх ногоон</string>
     <string name="metro_orange">Улбар шар</string>
+    <string name="new_aero">Тохиргооноос Aero-г туршаад үзээрэй. Шилний өнгөө сонгож, цонхны тунгалаг байдлыг тохируулаарай.</string>
+    <string name="new_transfer">Шилжүүлэг дээр товшиж хурд болон үлдсэн хугацааг хараарай. Цонхыг хаасан ч файл хуулах ажиллагаа үргэлжилнэ.</string>
     <string name="new_metro">Тохиргооноос Metro-г туршаад үзээрэй. Онцлох өнгөө сонгож, хавтангуудаа хүссэнээрээ тохируулаарай.</string>
     <string name="new_clipboard">Өөр өөр фолдероос файлуудаа цуглуулж, бүгдийг нь нэг дор хуулах эсвэл зөөх боломжтой.</string>
     <string name="new_gallery">Зургийн урьдчилсан тохиргоогоо хадгалж, гүйлгэх явцдаа PDF хуудсуудыг урьдчилан хараарай.</string>

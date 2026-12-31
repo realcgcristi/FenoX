@@ -485,6 +485,12 @@
     <string name="copy_package">Kopiatu paketearen izena</string>
     <string name="package_copied">Paketearen izena kopiatu da</string>
     <string name="transfers">Fitxategi-transferentziak</string>
+    <string name="aero_transparency">Leihoen gardentasuna</string>
+    <string name="transfer_more">Erakutsi xehetasunak</string>
+    <string name="transfer_less">Ezkutatu xehetasunak</string>
+    <string name="transfer_remaining">Geratzen den denbora</string>
+    <string name="transfer_speed">Abiadura</string>
+    <string name="transfer_finishing">Amaitzen…</string>
     <string name="transfer_paused">Pausatuta</string>
     <string name="transfer_resume">Berrekin</string>
     <string name="transfer_cancel">Utzi honen transferentzia bertan behera: %1$s</string>
@@ -797,6 +803,8 @@
     <string name="metro_purple">Morea</string>
     <string name="metro_teal">Berde urdinxka</string>
     <string name="metro_orange">Laranja</string>
+    <string name="new_aero">probatu Aero ezarpenetan. aukeratu beiraren kolorea eta doitu leihoen gardentasuna.</string>
+    <string name="new_transfer">sakatu transferentzia bat abiadura eta geratzen den denbora ikusteko. leihoa itxita ere, fitxategiak kopiatzen jarraituko da.</string>
     <string name="new_metro">probatu Metro ezarpenetan. aukeratu nabarmentzeko kolorea eta moldatu lauzak zure gustura.</string>
     <string name="new_clipboard">bildu karpeta desberdinetako fitxategiak. kopiatu edo eraman denak batera.</string>
     <string name="new_gallery">gorde irudien aurrezarpenak eta ikusi PDF orrien aurrebistak korritu ahala.</string>

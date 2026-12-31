@@ -11,8 +11,10 @@ import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -27,6 +29,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
@@ -39,6 +42,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
@@ -83,6 +87,11 @@ import com.local.filemanager.ui.browser.Detail
 import com.local.filemanager.ui.browser.External
 import com.local.filemanager.ui.icons.AppsIcon
 import com.local.filemanager.ui.icons.Thumbnail
+import com.local.filemanager.ui.theme.AeroAddress
+import com.local.filemanager.ui.theme.AeroFrame
+import com.local.filemanager.ui.theme.AeroHeading
+import com.local.filemanager.ui.theme.AeroStrip
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.DotTitle
@@ -103,7 +112,28 @@ internal fun CompactBar(
   colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
   backdrop: LayerBackdrop? = null,
 ) {
-  if (LocalGlass.current) {
+  if (LocalAero.current) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+      val stack = maxWidth.value < 368f * LocalDensity.current.fontScale
+      val available = (maxWidth - 180.dp).coerceAtLeast(96.dp)
+      Column {
+        AeroFrame {
+          navigationIcon()
+          AeroAddress(Modifier.weight(1f).padding(horizontal = 4.dp, vertical = 5.dp)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp)) {
+              ProvideTextStyle(MaterialTheme.typography.bodyLarge, title)
+            }
+          }
+          if (!stack) Row(Modifier.widthIn(max = available).horizontalScroll(rememberScrollState()),
+            verticalAlignment = Alignment.CenterVertically, content = actions)
+        }
+        if (stack) AeroStrip(min = 0.dp) {
+          Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically, content = actions)
+        }
+      }
+    }
+  } else if (LocalGlass.current) {
     TopAppBar(
       title = title,
       navigationIcon = { Box(Modifier.glass(backdrop)) { navigationIcon() } },
@@ -202,9 +232,20 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
   }
   val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
   Scaffold(
-    modifier = if (LocalGlass.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     topBar = {
-      if (LocalGlass.current) {
+      if (LocalAero.current) {
+        Column {
+          val title = stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files)
+          AeroHeading(title, onBack, if (apps) "Apps" else "NewReleases") { Reload({ refresh++ }, result != null) }
+          AeroStrip {
+            val label = stringResource(if (apps) R.string.installed_apps else R.string.last_week)
+            val count = result?.getOrNull()?.size
+            Text(if (count == null) label else stringResource(R.string.size_with_count, label, count),
+              Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyMedium)
+          }
+        }
+      } else if (LocalGlass.current) {
         GlassBar(
           backdrop, stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files), onBack,
           subtitle = stringResource(if (apps) R.string.installed_apps else R.string.last_week),
@@ -235,7 +276,7 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
     val overlap = if (backdrop == null) 0.dp else padding.calculateTopPadding()
     Box(Modifier.fillMaxSize().underlay(padding, backdrop), contentAlignment = Alignment.Center) {
       val entries = result?.getOrNull()
-      val flat = apps && LocalDots.current
+      val flat = LocalAero.current || apps && LocalDots.current
       when {
         result == null -> CircularProgressIndicator()
         entries == null -> Text(stringResource(R.string.library_error), Modifier.padding(24.dp))

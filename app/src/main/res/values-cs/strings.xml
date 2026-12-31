@@ -497,6 +497,12 @@
     <string name="copy_package">Zkopírovat název balíčku</string>
     <string name="package_copied">Název balíčku byl zkopírován</string>
     <string name="transfers">Přenosy souborů</string>
+    <string name="aero_transparency">Průhlednost oken</string>
+    <string name="transfer_more">Více podrobností</string>
+    <string name="transfer_less">Méně podrobností</string>
+    <string name="transfer_remaining">Zbývající čas</string>
+    <string name="transfer_speed">Rychlost</string>
+    <string name="transfer_finishing">Dokončování…</string>
     <string name="transfer_paused">Pozastaveno</string>
     <string name="transfer_resume">Pokračovat</string>
     <string name="transfer_cancel">Zrušit přenos %1$s</string>
@@ -809,6 +815,8 @@
     <string name="metro_purple">Fialová</string>
     <string name="metro_teal">Modrozelená</string>
     <string name="metro_orange">Oranžová</string>
+    <string name="new_aero">vyzkoušejte v nastavení styl Aero. vyberte si barvu skla a upravte průhlednost oken.</string>
+    <string name="new_transfer">klepnutím na přenos zobrazíte rychlost a zbývající čas. kopírování pokračuje i po zavření okna.</string>
     <string name="new_metro">vyzkoušejte v nastavení styl Metro. vyberte si barvu zvýraznění a přizpůsobte si dlaždice.</string>
     <string name="new_clipboard">shromážděte soubory z různých složek. zkopírujte nebo přesuňte je najednou.</string>
     <string name="new_gallery">ukládejte předvolby pro obrázky a při posouvání si prohlížejte náhledy stránek PDF.</string>

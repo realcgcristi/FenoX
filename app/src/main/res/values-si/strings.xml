@@ -486,6 +486,12 @@
     <string name="copy_package">පැකේජයේ නම පිටපත් කරන්න</string>
     <string name="package_copied">පැකේජයේ නම පිටපත් කර ඇත</string>
     <string name="transfers">ගොනු මාරු කිරීම්</string>
+    <string name="aero_transparency">කවුළුවල විනිවිදභාවය</string>
+    <string name="transfer_more">විස්තර පෙන්වන්න</string>
+    <string name="transfer_less">විස්තර සඟවන්න</string>
+    <string name="transfer_remaining">ඉතිරි කාලය</string>
+    <string name="transfer_speed">වේගය</string>
+    <string name="transfer_finishing">අවසන් කරමින්…</string>
     <string name="transfer_paused">විරාම කළා</string>
     <string name="transfer_resume">මාරු කිරීම නැවත ආරම්භ කරන්න</string>
     <string name="transfer_cancel">%1$s මාරු කිරීම අවලංගු කරන්න</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">දම්</string>
     <string name="metro_teal">නිල් කොළ</string>
     <string name="metro_orange">තැඹිලි</string>
+    <string name="new_aero">සැකසීම් තුළින් Aero අත්හදා බලන්න. වීදුරුවේ වර්ණය තෝරා කවුළුවල විනිවිදභාවය සකසන්න.</string>
+    <string name="new_transfer">වේගය සහ ඉතිරි කාලය බැලීමට ගොනු මාරුව මත තට්ටු කරන්න. කවුළුව වැසුවත් පිටපත් කිරීම දිගටම සිදු වේ.</string>
     <string name="new_metro">සැකසීම් තුළින් Metro අත්හදා බලන්න. උද්දීපන වර්ණයක් තෝරා ටයිල් ඔබ කැමති පරිදි සකසන්න.</string>
     <string name="new_clipboard">විවිධ ෆෝල්ඩරවලින් ගොනු එකතු කරන්න. ඒවා එකවර පිටපත් කරන්න හෝ ගෙන යන්න.</string>
     <string name="new_gallery">පින්තූර සඳහා පෙර සැකසුම් සුරකින්න. අනුචලනය කරන විට PDF පිටු පෙරදසුන් බලන්න.</string>

@@ -485,6 +485,12 @@
     <string name="copy_package">Pakketnaam kopiëren</string>
     <string name="package_copied">Pakketnaam gekopieerd</string>
     <string name="transfers">Bestandsoverdrachten</string>
+    <string name="aero_transparency">Transparantie van vensters</string>
+    <string name="transfer_more">Meer details</string>
+    <string name="transfer_less">Minder details</string>
+    <string name="transfer_remaining">Resterende tijd</string>
+    <string name="transfer_speed">Snelheid</string>
+    <string name="transfer_finishing">Afronden…</string>
     <string name="transfer_paused">Gepauzeerd</string>
     <string name="transfer_resume">Hervatten</string>
     <string name="transfer_cancel">Overdracht van %1$s annuleren</string>
@@ -797,6 +803,8 @@
     <string name="metro_purple">Paars</string>
     <string name="metro_teal">Blauwgroen</string>
     <string name="metro_orange">Oranje</string>
+    <string name="new_aero">Probeer Aero in de instellingen. Kies een glaskleur en stel in hoe transparant de vensters zijn.</string>
+    <string name="new_transfer">Tik op een overdracht om de snelheid en de resterende tijd te zien. Het kopiëren gaat door als je het venster sluit.</string>
     <string name="new_metro">Probeer Metro in de instellingen. Kies een accentkleur en pas de tegels naar wens aan.</string>
     <string name="new_clipboard">Verzamel bestanden uit verschillende mappen. Kopieer of verplaats ze in één keer.</string>
     <string name="new_gallery">Sla voorinstellingen voor afbeeldingen op en bekijk tijdens het scrollen een voorbeeld van PDF-pagina’s.</string>

@@ -492,6 +492,12 @@
     <string name="copy_package">Kopēt pakotnes nosaukumu</string>
     <string name="package_copied">Pakotnes nosaukums ir nokopēts</string>
     <string name="transfers">Failu pārsūtīšana</string>
+    <string name="aero_transparency">Logu caurspīdīgums</string>
+    <string name="transfer_more">Vairāk informācijas</string>
+    <string name="transfer_less">Mazāk informācijas</string>
+    <string name="transfer_remaining">Atlikušais laiks</string>
+    <string name="transfer_speed">Ātrums</string>
+    <string name="transfer_finishing">Notiek pabeigšana…</string>
     <string name="transfer_paused">Pauzēts</string>
     <string name="transfer_resume">Atsākt</string>
     <string name="transfer_cancel">Atcelt “%1$s” pārsūtīšanu</string>
@@ -804,6 +810,8 @@
     <string name="metro_purple">Violeta</string>
     <string name="metro_teal">Zilganzaļa</string>
     <string name="metro_orange">Oranža</string>
+    <string name="new_aero">Iestatījumos izmēģiniet Aero. Izvēlieties stikla krāsu un pielāgojiet logu caurspīdīgumu.</string>
+    <string name="new_transfer">Pieskarieties pārsūtīšanas ierakstam, lai redzētu ātrumu un atlikušo laiku. Aizverot logu, kopēšana turpināsies.</string>
     <string name="new_metro">Iestatījumos izmēģiniet Metro. Izvēlieties akcenta krāsu un pielāgojiet elementus savai gaumei.</string>
     <string name="new_clipboard">Apkopojiet failus no dažādām mapēm. Kopējiet vai pārvietojiet tos visus reizē.</string>
     <string name="new_gallery">Saglabājiet attēlu priekšiestatījumus un ritināšanas laikā priekšskatiet PDF lapas.</string>

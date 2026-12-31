@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.icons
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,15 +53,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.ui.editor.code
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalDots
 import java.util.Locale
 
@@ -122,6 +127,20 @@ enum class FolderBadge { None, Camera, Download, Film, Music, Picture, Document,
 
 @Composable
 fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadge.None, tint: Color = Color.Unspecified) {
+  if (LocalAero.current && !tint.isSpecified) {
+    val asset = when (badge) {
+      FolderBadge.Download -> R.drawable.aero_download
+      FolderBadge.Music -> R.drawable.aero_folder_music
+      FolderBadge.Film -> R.drawable.aero_folder_video
+      FolderBadge.Picture -> R.drawable.aero_folder_pictures
+      FolderBadge.Document -> R.drawable.aero_folder_documents
+      else -> null
+    }
+    if (asset != null) {
+      Image(painterResource(asset), null, modifier.size(40.dp))
+      return
+    }
+  }
   val symbol = when (badge) {
     FolderBadge.None -> null
     FolderBadge.Camera -> Icons.Rounded.CameraAlt
@@ -135,6 +154,18 @@ fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadg
     FolderBadge.Apps -> Icons.Rounded.Android
   }
   Box(modifier.size(40.dp), contentAlignment = Alignment.Center) {
+    if (LocalAero.current) {
+      AeroFolder(tint)
+      val overlay = when (badge) {
+        FolderBadge.None -> null
+        FolderBadge.Download -> "FileDownload"
+        FolderBadge.Music -> "AudioFile"
+        FolderBadge.Document -> "Article"
+        else -> symbol?.name
+      }
+      if (overlay != null) AeroIcon(overlay, Modifier.align(Alignment.BottomEnd).fillMaxSize(.62f))
+      return@Box
+    }
     val fill = tint.takeOrElse { MaterialTheme.colorScheme.primary }
     if (LocalDots.current) {
       Glyph(Doticon.Folder, Modifier.fillMaxSize().padding(1.dp), fill)
@@ -205,7 +236,9 @@ fun FileRowIcon(modifier: Modifier = Modifier, kind: FileKind = FileKind.Other) 
     FileKind.Apk -> Icons.Rounded.Android
     FileKind.Other -> Icons.AutoMirrored.Rounded.InsertDriveFile
   }
-  if (com.local.filemanager.ui.theme.LocalMetro.current) {
+  if (LocalAero.current) {
+    AeroIcon(if (kind == FileKind.Document) "Article" else symbol.name, modifier.size(40.dp))
+  } else if (com.local.filemanager.ui.theme.LocalMetro.current) {
     Box(modifier.size(40.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
       Icon(symbol, null, Modifier.fillMaxSize(.6f), MaterialTheme.colorScheme.onSurface)
     }

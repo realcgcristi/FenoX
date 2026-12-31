@@ -486,6 +486,12 @@
     <string name="copy_package">Պատճենեք փաթեթի անունը</string>
     <string name="package_copied">Փաթեթի անունը պատճենված է</string>
     <string name="transfers">Ֆայլերի փոխանցումներ</string>
+    <string name="aero_transparency">Պատուհանների թափանցիկություն</string>
+    <string name="transfer_more">Ցույց տալ մանրամասները</string>
+    <string name="transfer_less">Թաքցնել մանրամասները</string>
+    <string name="transfer_remaining">Մնացած ժամանակը</string>
+    <string name="transfer_speed">Արագություն</string>
+    <string name="transfer_finishing">Ավարտվում է…</string>
     <string name="transfer_paused">Դադարեցված է</string>
     <string name="transfer_resume">Վերսկսել փոխանցումը</string>
     <string name="transfer_cancel">Չեղարկել %1$s-ի փոխանցումը</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Մանուշակագույն</string>
     <string name="metro_teal">Կապտականաչ</string>
     <string name="metro_orange">Նարնջագույն</string>
+    <string name="new_aero">Փորձեք Aero-ն կարգավորումներում։ Ընտրեք ապակու գույնը և կարգավորեք պատուհանների թափանցիկությունը։</string>
+    <string name="new_transfer">Հպեք փոխանցմանը՝ արագությունն ու մնացած ժամանակը տեսնելու համար։ Պատուհանը փակելուց հետո էլ պատճենումը կշարունակվի։</string>
     <string name="new_metro">Փորձեք Metro-ն կարգավորումներում։ Ընտրեք շեշտադրման գույնը և հարմարեցրեք սալիկները ձեր ճաշակին։</string>
     <string name="new_clipboard">Հավաքեք ֆայլեր տարբեր պանակներից։ Պատճենեք կամ տեղափոխեք դրանք միանգամից։</string>
     <string name="new_gallery">Պահեք պատկերների նախադրվածքները և ոլորելիս նախադիտեք PDF-ի էջերը։</string>

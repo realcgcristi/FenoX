@@ -486,6 +486,12 @@
     <string name="copy_package">Paket adını kopyalayın</string>
     <string name="package_copied">Paket adı kopyalandı</string>
     <string name="transfers">Fayl köçürmələri</string>
+    <string name="aero_transparency">Pəncərə şəffaflığı</string>
+    <string name="transfer_more">Təfərrüatları göstər</string>
+    <string name="transfer_less">Təfərrüatları gizlət</string>
+    <string name="transfer_remaining">Qalan vaxt</string>
+    <string name="transfer_speed">Sürət</string>
+    <string name="transfer_finishing">Yekunlaşdırılır…</string>
     <string name="transfer_paused">Fasilə verildi</string>
     <string name="transfer_resume">Transferi davam etdirin</string>
     <string name="transfer_cancel">%1$s köçürməsini ləğv edin</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Bənövşəyi</string>
     <string name="metro_teal">Mavi-yaşıl</string>
     <string name="metro_orange">Narıncı</string>
+    <string name="new_aero">ayarlarda Aero-nu sınayın. şüşənin rəngini seçin və pəncərələrin şəffaflığını tənzimləyin.</string>
+    <string name="new_transfer">sürəti və qalan vaxtı görmək üçün köçürməyə toxunun. pəncərəni bağlasanız da, köçürmə davam edəcək.</string>
     <string name="new_metro">ayarlarda Metro-nu sınayın. vurğu rəngi seçin və plitələri zövqünüzə uyğunlaşdırın.</string>
     <string name="new_clipboard">müxtəlif qovluqlardan faylları toplayın. hamısını bir dəfəyə kopyalayın və ya köçürün.</string>
     <string name="new_gallery">şəkil ayarlarını saxlayın və sürüşdürərkən PDF səhifələrinə önizləmədə baxın.</string>

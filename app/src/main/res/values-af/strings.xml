@@ -486,6 +486,12 @@
     <string name="copy_package">Kopieer pakketnaam</string>
     <string name="package_copied">Pakketnaam gekopieer</string>
     <string name="transfers">Lêeroordragte</string>
+    <string name="aero_transparency">Vensterdeursigtigheid</string>
+    <string name="transfer_more">Meer besonderhede</string>
+    <string name="transfer_less">Minder besonderhede</string>
+    <string name="transfer_remaining">Oorblywende tyd</string>
+    <string name="transfer_speed">Spoed</string>
+    <string name="transfer_finishing">Rond tans af…</string>
     <string name="transfer_paused">Onderbreek</string>
     <string name="transfer_resume">Hervat oordrag</string>
     <string name="transfer_cancel">Kanselleer oordrag van %1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Pers</string>
     <string name="metro_teal">Blougroen</string>
     <string name="metro_orange">Oranje</string>
+    <string name="new_aero">probeer Aero in instellings. kies ’n glaskleur en stel die vensters se deursigtigheid in.</string>
+    <string name="new_transfer">tik op ’n oordrag om die spoed en oorblywende tyd te sien. die kopiëring gaan voort as jy die venster toemaak.</string>
     <string name="new_metro">probeer Metro in instellings. kies ’n aksentkleur en pas die teëls aan.</string>
     <string name="new_clipboard">versamel lêers uit verskillende vouers. kopieer of skuif hulle op een slag.</string>
     <string name="new_gallery">stoor voorinstellings vir beelde en bekyk voorskoue van PDF-bladsye terwyl jy blaai.</string>

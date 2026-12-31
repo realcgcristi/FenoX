@@ -210,7 +210,16 @@ fun Modifier.glass(
 }
 
 @Composable
-internal fun Color.panel() = if (LocalGlass.current) Color.Transparent else this
+internal fun Color.panel(): Color {
+  if (LocalGlass.current) return Color.Transparent
+  if (!LocalAero.current) return this
+  val colors = MaterialTheme.colorScheme
+  return when (this) {
+    colors.surface, colors.surfaceContainer, colors.surfaceContainerHigh, colors.surfaceContainerHighest ->
+      copy(LocalWindowAlpha.current)
+    else -> this
+  }
+}
 
 @Composable
 internal fun actionColors(tonal: Boolean = false) = if (tonal) {
@@ -232,6 +241,10 @@ fun ActionButton(
   enabled: Boolean = true,
   content: @Composable RowScope.() -> Unit,
 ) {
+  if (LocalAero.current) {
+    AeroButton(onClick, modifier, enabled, content)
+    return
+  }
   if (LocalMetro.current) {
     val ink = MaterialTheme.colorScheme.onSurface
     Button(
@@ -262,6 +275,8 @@ fun ActionMenu(
       shape = shape, containerColor = Color.Transparent,
       content = content,
     )
+  } else if (LocalAero.current) {
+    AeroMenu(expanded, onDismissRequest, content)
   } else if (LocalMetro.current) {
     val colors = MaterialTheme.colorScheme
     DropdownMenu(

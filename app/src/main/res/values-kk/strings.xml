@@ -486,6 +486,12 @@
     <string name="copy_package">Бума атауын көшіріңіз</string>
     <string name="package_copied">Пакет атауы көшірілді</string>
     <string name="transfers">Файлдарды тасымалдау</string>
+    <string name="aero_transparency">Терезелердің мөлдірлігі</string>
+    <string name="transfer_more">Мәліметтерді көрсету</string>
+    <string name="transfer_less">Мәліметтерді жасыру</string>
+    <string name="transfer_remaining">Қалған уақыт</string>
+    <string name="transfer_speed">Жылдамдық</string>
+    <string name="transfer_finishing">Аяқталуда…</string>
     <string name="transfer_paused">Кідіртілді</string>
     <string name="transfer_resume">Аударуды жалғастыру</string>
     <string name="transfer_cancel">%1$s аударудан бас тарту</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Күлгін</string>
     <string name="metro_teal">Көкшіл жасыл</string>
     <string name="metro_orange">Қызғылт сары</string>
+    <string name="new_aero">Параметрлерден Aero тақырыбын қолданып көріңіз. Әйнектің түсін таңдап, терезелердің мөлдірлігін реттеңіз.</string>
+    <string name="new_transfer">Жылдамдық пен қалған уақытты көру үшін тасымалдауды түртіңіз. Терезені жапсаңыз да, көшіру жалғаса береді.</string>
     <string name="new_metro">Параметрлерден Metro тақырыбын қолданып көріңіз. Екпін түсін таңдап, тақташаларды қалауыңызша реттеңіз.</string>
     <string name="new_clipboard">Әртүрлі қалтадағы файлдарды жинаңыз. Барлығын бірден көшіріңіз немесе жылжытыңыз.</string>
     <string name="new_gallery">Сурет баптауларын сақтап, айналдыру кезінде PDF беттерін алдын ала көріңіз.</string>

@@ -12,7 +12,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 
-enum class Style { Material, Glass, Dots, Metro }
+enum class Style(val title: String) {
+  Material("Material 3"), Glass("Liquid Glass"), Dots("Nothing OS"), Metro("Metro"), Aero("Aero")
+}
 
 enum class ThemeMode { System, Light, Dark, Amoled }
 
@@ -62,12 +64,28 @@ class SettingsStore private constructor(context: Context) {
   val style = _style.asStateFlow()
   private val _accent = MutableStateFlow(prefs.getInt("metro_accent", 0))
   val accent = _accent.asStateFlow()
+  private val _tint = MutableStateFlow(prefs.getInt("aero_tint", 0))
+  val tint = _tint.asStateFlow()
+  private val _transparency = MutableStateFlow(prefs.getInt("aero_transparency", 0).coerceIn(0, 25))
+  val transparency = _transparency.asStateFlow()
   private val _cover = MutableStateFlow(prefs.getBoolean("metro_cover", false))
   val cover = _cover.asStateFlow()
 
   fun accent(index: Int) {
     prefs.edit { putInt("metro_accent", index) }
     _accent.value = index
+  }
+
+  fun tint(index: Int) {
+    prefs.edit { putInt("aero_tint", index) }
+    _tint.value = index
+  }
+
+  fun transparency(percent: Int) {
+    val value = percent.coerceIn(0, 25)
+    if (value == _transparency.value) return
+    prefs.edit { putInt("aero_transparency", value) }
+    _transparency.value = value
   }
 
   fun cover(show: Boolean) {

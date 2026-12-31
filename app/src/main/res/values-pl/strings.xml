@@ -497,6 +497,12 @@
     <string name="copy_package">Skopiuj nazwę pakietu</string>
     <string name="package_copied">Nazwa pakietu skopiowana</string>
     <string name="transfers">Przesyłanie plików</string>
+    <string name="aero_transparency">Przezroczystość okien</string>
+    <string name="transfer_more">Więcej szczegółów</string>
+    <string name="transfer_less">Mniej szczegółów</string>
+    <string name="transfer_remaining">Pozostały czas</string>
+    <string name="transfer_speed">Szybkość</string>
+    <string name="transfer_finishing">Kończenie…</string>
     <string name="transfer_paused">Wstrzymano</string>
     <string name="transfer_resume">Wznów</string>
     <string name="transfer_cancel">Anuluj transfer %1$s</string>
@@ -809,6 +815,8 @@
     <string name="metro_purple">Fioletowy</string>
     <string name="metro_teal">Morski</string>
     <string name="metro_orange">Pomarańczowy</string>
+    <string name="new_aero">wypróbuj Aero w ustawieniach. wybierz kolor szkła i dostosuj przezroczystość okien.</string>
+    <string name="new_transfer">dotknij transferu, aby zobaczyć szybkość i pozostały czas. po zamknięciu okna kopiowanie będzie kontynuowane.</string>
     <string name="new_metro">wypróbuj Metro w ustawieniach. wybierz kolor akcentu i dostosuj kafelki.</string>
     <string name="new_clipboard">zbierz pliki z różnych folderów. skopiuj lub przenieś je za jednym razem.</string>
     <string name="new_gallery">zapisuj ustawienia wstępne obrazów i podglądaj strony PDF podczas przewijania.</string>

@@ -486,6 +486,12 @@
     <string name="copy_package">પેકેજ નામની નકલ કરો</string>
     <string name="package_copied">પૅકેજનું નામ કૉપિ કર્યું</string>
     <string name="transfers">ફાઇલ ટ્રાન્સફર</string>
+    <string name="aero_transparency">વિન્ડોની પારદર્શિતા</string>
+    <string name="transfer_more">વિગતો બતાવો</string>
+    <string name="transfer_less">વિગતો છુપાવો</string>
+    <string name="transfer_remaining">બાકી સમય</string>
+    <string name="transfer_speed">ઝડપ</string>
+    <string name="transfer_finishing">પૂર્ણ કરી રહ્યું છે…</string>
     <string name="transfer_paused">થોભાવ્યું</string>
     <string name="transfer_resume">ટ્રાન્સફર ફરી શરૂ કરો</string>
     <string name="transfer_cancel">%1$sનું ટ્રાન્સફર રદ કરો</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">જાંબલી</string>
     <string name="metro_teal">વાદળી પડતો લીલો</string>
     <string name="metro_orange">નારંગી</string>
+    <string name="new_aero">સેટિંગમાં Aero અજમાવો. કાચનો રંગ પસંદ કરો અને વિન્ડોની પારદર્શિતા ગોઠવો.</string>
+    <string name="new_transfer">ઝડપ અને બાકી સમય જોવા માટે ટ્રાન્સફર પર ટૅપ કરો. વિન્ડો બંધ કરશો તો પણ કૉપિ ચાલુ રહેશે.</string>
     <string name="new_metro">સેટિંગમાં Metro અજમાવો. ઍક્સેન્ટ રંગ પસંદ કરો અને ટાઇલ તમારી પસંદગી પ્રમાણે ગોઠવો.</string>
     <string name="new_clipboard">જુદાં જુદાં ફોલ્ડરમાંથી ફાઇલો ભેગી કરો. બધી ફાઇલો એકસાથે કૉપી કરો અથવા ખસેડો.</string>
     <string name="new_gallery">છબીઓ માટેનાં પ્રીસેટ સાચવો અને સ્ક્રોલ કરતી વખતે PDFનાં પેજનો પ્રીવ્યૂ જુઓ.</string>

@@ -119,6 +119,13 @@ internal fun Drives(open: (String) -> Unit) {
       drive.free?.let { stringResource(R.string.analysis_free_space, formatSize(it)) },
       if (drive.readOnly) stringResource(R.string.drive_read_only) else null,
     ).joinToString(" · ")
+    if (com.local.filemanager.ui.theme.LocalAero.current) {
+      Removable(
+        drive.title, detail.ifBlank { stringResource(R.string.drive_access) },
+        { if (tree == null) connect() else open(tree.toString()) }, if (tree != null) ::connect else null,
+      )
+      continue
+    }
     val shape = RoundedCornerShape(if (com.local.filemanager.ui.theme.LocalMetro.current) 0.dp else 22.dp)
     Surface(
       onClick = { if (tree == null) connect() else open(tree.toString()) },

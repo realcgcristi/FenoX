@@ -486,6 +486,12 @@
     <string name="copy_package">پیکیج کا نام کاپی کریں۔</string>
     <string name="package_copied">پیکیج کا نام کاپی ہو گیا۔</string>
     <string name="transfers">فائل ٹرانسفر</string>
+    <string name="aero_transparency">ونڈو کی شفافیت</string>
+    <string name="transfer_more">مزید تفصیلات</string>
+    <string name="transfer_less">کم تفصیلات</string>
+    <string name="transfer_remaining">باقی وقت</string>
+    <string name="transfer_speed">رفتار</string>
+    <string name="transfer_finishing">مکمل ہو رہا ہے…</string>
     <string name="transfer_paused">روک دیا گیا</string>
     <string name="transfer_resume">منتقلی دوبارہ شروع کریں۔</string>
     <string name="transfer_cancel">%1$s کی منتقلی منسوخ کریں۔</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">جامنی</string>
     <string name="metro_teal">نیلگوں سبز</string>
     <string name="metro_orange">نارنجی</string>
+    <string name="new_aero">ترتیبات میں Aero آزمائیں۔ شیشے کا رنگ منتخب کریں اور ونڈو کی شفافیت اپنی پسند کے مطابق طے کریں۔</string>
+    <string name="new_transfer">رفتار اور باقی وقت دیکھنے کے لیے ٹرانسفر پر ٹیپ کریں۔ ونڈو بند کرنے پر بھی فائلیں کاپی ہوتی رہیں گی۔</string>
     <string name="new_metro">ترتیبات میں Metro آزمائیں۔ نمایاں رنگ منتخب کریں اور ٹائلوں کو اپنی پسند کے مطابق بنائیں۔</string>
     <string name="new_clipboard">مختلف فولڈرز سے فائلیں اکٹھی کریں۔ ان سب کو ایک ساتھ کاپی یا منتقل کریں۔</string>
     <string name="new_gallery">تصاویر کے پری سیٹس محفوظ کریں اور اسکرول کرتے ہوئے PDF صفحات کا پیش منظر دیکھیں۔</string>

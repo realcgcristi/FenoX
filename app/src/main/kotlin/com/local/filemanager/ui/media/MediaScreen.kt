@@ -7,6 +7,7 @@ import com.local.filemanager.ui.theme.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -143,6 +144,12 @@ import com.local.filemanager.ui.theme.FmSearchHint
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.AeroHeading
+import com.local.filemanager.ui.theme.AeroCommand
+import com.local.filemanager.ui.theme.AeroStrip
+import com.local.filemanager.ui.browser.AeroChoice
+import com.local.filemanager.ui.icons.AeroIcon
 import com.local.filemanager.ui.theme.MetroBar
 import com.local.filemanager.ui.theme.MetroButton
 import com.local.filemanager.ui.theme.crystal
@@ -297,7 +304,8 @@ internal fun MediaContent(
 
   BackHandler(enabled = searchActive) { closeSearch() }
   val metro = LocalMetro.current
-  val gallery = (LocalDots.current || metro) && state.kind != MediaKind.Audio
+  val aero = LocalAero.current
+  val gallery = (LocalDots.current || metro || aero) && state.kind != MediaKind.Audio
   val albums = gallery && !inBucket
   val grid = if (inBucket) files else folders
   val fixed = !albums && state.kind != MediaKind.Image
@@ -331,9 +339,9 @@ internal fun MediaContent(
 
   val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
   val backdrop = rememberGlass().takeIf { state.hasAccess && !empty }
-  val behavior = if (albums && !metro && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
-  val gap = if (metro || !gallery) 8.dp else if (albums) 4.dp else 1.dp
-  val inset = if (metro) 18.dp else if (gallery && inBucket) 0.dp else 12.dp
+  val behavior = if (albums && !metro && !aero && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
+  val gap = if (metro || aero || !gallery) 8.dp else if (albums) 4.dp else 1.dp
+  val inset = if (metro) 18.dp else if (gallery && inBucket && !aero) 0.dp else 12.dp
   val pinch = if (state.kind == MediaKind.Audio) Modifier else Modifier.pinch { step, center ->
     val info = grid.layoutInfo
     val next = (info.maxSpan + step).coerceIn(2, limit)
@@ -445,7 +453,31 @@ internal fun MediaContent(
     },
     topBar = {
       Column {
-        if (metro && !searchActive) {
+        if (aero && !searchActive) {
+          val icon = when (state.kind) {
+            MediaKind.Image -> "PhotoLibrary"
+            MediaKind.Audio -> "MusicNote"
+            MediaKind.Video -> "VideoLibrary"
+          }
+          AeroHeading(state.selectedBucket?.name ?: stringResource(mediaTitleRes(state.kind)),
+            if (inBucket) onCloseBucket else onBack, icon) {
+            AeroCommand(R.string.search, { searchActive = true }) { AeroIcon("Search") }
+          }
+          AeroStrip {
+            if (inBucket) AeroCommand(R.string.home, onNavigateHome) { AeroIcon("Computer") }
+            Box {
+              AeroChoice(R.string.sort) { sortExpanded = true }
+              order()
+            }
+            Box(Modifier.weight(1f)) {
+              if (!empty && state.kind != MediaKind.Audio) AeroChoice(R.string.storage_review, menu = false, click = onReview)
+            }
+            Box {
+              AeroCommand(R.string.more_options, { moreExpanded = true }) { AeroIcon("GridView") }
+              options()
+            }
+          }
+        } else if (metro && !searchActive) {
           val title = stringResource(mediaTitleRes(state.kind))
           MetroHeading(if (inBucket) title else stringResource(R.string.app_name), if (inBucket) onCloseBucket else onBack)
           Text(
@@ -525,7 +557,7 @@ internal fun MediaContent(
             actionIconContentColor = FmAppBarContent,
           ),
         )
-        if (!metro && state.selectedBucket != null && !searchActive) {
+        if (!metro && !aero && state.selectedBucket != null && !searchActive) {
           Breadcrumb(state.kind, state.selectedBucket.name, backdrop, onNavigateHome, onCloseBucket)
         }
         if (state.loading || state.busy) LoadingBar(Modifier.fillMaxWidth())
@@ -552,7 +584,7 @@ internal fun MediaContent(
           },
           state = grid,
           modifier = Modifier.widthIn(max = 760.dp).fillMaxSize().onSizeChanged { width = it.width }.then(pinch),
-          contentPadding = if (gallery && inBucket && !metro) PaddingValues(bottom = 8.dp)
+          contentPadding = if (gallery && inBucket && !metro && !aero) PaddingValues(bottom = 8.dp)
           else PaddingValues(start = inset, top = overlap + 8.dp, end = inset, bottom = 8.dp),
           horizontalArrangement = Arrangement.spacedBy(gap),
           verticalArrangement = Arrangement.spacedBy(if (gallery) gap else 12.dp),
@@ -643,6 +675,28 @@ private fun MediaCell(
     onLongClick = { onOptions(item, bucket) },
   )
   val metro = LocalMetro.current
+  if (LocalAero.current) {
+    val type = MaterialTheme.typography
+    Column(Modifier.fillMaxWidth().then(touch).padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+      Box(Modifier.fillMaxWidth().aspectRatio(if (kind == MediaKind.Video) 1.4f else 1f)) {
+        val border = if (kind == MediaKind.Audio) Modifier else Modifier
+          .border(1.dp, Color(0xFF8495A5)).padding(1.dp).border(3.dp, Color.White).padding(3.dp)
+        if (bucket != null) {
+          Box(Modifier.fillMaxSize().padding(start = 7.dp, bottom = 8.dp)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant))
+        }
+        MediaThumbnail(item, kind, sizePx, Modifier.fillMaxSize()
+          .then(if (bucket != null) Modifier.padding(top = 8.dp, end = 7.dp) else Modifier).then(border))
+      }
+      Text(bucket?.name ?: item.name, Modifier.padding(top = 5.dp), style = type.bodyMedium,
+        maxLines = 1, overflow = TextOverflow.MiddleEllipsis, color = FmMediaLabel)
+      val detail = if (bucket != null) pluralStringResource(R.plurals.items_count, bucket.count, bucket.count)
+        else if (item.durationMs > 0) formatDuration(item.durationMs) else null
+      if (detail != null) Text(detail, style = type.bodySmall, color = FmMediaSubLabel)
+    }
+    return
+  }
   if (!metro && gallery && bucket != null) {
     Column(
       Modifier.clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainer)

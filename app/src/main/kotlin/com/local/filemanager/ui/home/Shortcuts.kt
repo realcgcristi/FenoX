@@ -68,6 +68,10 @@ import com.local.filemanager.data.CategoryStats
 import com.local.filemanager.data.HomeLayout
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.AeroCommand
+import com.local.filemanager.ui.theme.AeroStrip
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.MetroButton
@@ -153,7 +157,7 @@ internal fun shortcuts(
   val groups = linkedMapOf(
     R.string.smart_folders to smart,
     R.string.glass_device to listOf(link(HomeCategory.StorageAnalysis, Icons.Outlined.PieChart, used)),
-    R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current || LocalMetro.current) media + files else files + media),
+    R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current || LocalMetro.current || LocalAero.current) media + files else files + media),
     R.string.home_actions to listOf(
       link(HomeCategory.NewFiles, Icons.Outlined.NewReleases, total),
       link(HomeCategory.Opened, Icons.Outlined.History),
@@ -173,10 +177,12 @@ internal fun shortcuts(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier) {
+internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, compact: Boolean = false) {
   var editing by rememberSaveable { mutableStateOf(false) }
   val title = stringResource(R.string.home_customize)
-  if (LocalMetro.current) MetroButton(R.string.home_customize, { editing = true }) {
+  if (LocalAero.current) {
+    Organize(compact) { editing = true }
+  } else if (LocalMetro.current) MetroButton(R.string.home_customize, { editing = true }) {
     Icon(Icons.Rounded.Edit, null)
   } else IconButton(onClick = { editing = true }, modifier = modifier) {
     Icon(Icons.Rounded.Edit, title)
@@ -187,7 +193,13 @@ internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier) {
     onDismissRequest = { editing = false },
     sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
   ) {
-    Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+    if (LocalAero.current) AeroStrip {
+      Text(title, Modifier.weight(1f).padding(start = 16.dp), style = MaterialTheme.typography.titleMedium)
+      AeroCommand(R.string.home_reset, { shortcuts.save(HomeLayout()) }, layout != HomeLayout()) {
+        Icon(Icons.Rounded.Restore, null)
+      }
+      ActionButton({ editing = false }, Modifier.padding(end = 8.dp)) { Text(stringResource(android.R.string.ok)) }
+    } else Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
       Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
       IconButton(onClick = { shortcuts.save(HomeLayout()) }, enabled = layout != HomeLayout(), modifier = Modifier.crystal()) {
         Icon(Icons.Rounded.Restore, stringResource(R.string.home_reset))

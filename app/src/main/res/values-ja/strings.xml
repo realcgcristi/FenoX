@@ -479,6 +479,12 @@
     <string name="copy_package">パッケージ名をコピー</string>
     <string name="package_copied">パッケージ名をコピーしました</string>
     <string name="transfers">ファイル転送</string>
+    <string name="aero_transparency">ウィンドウの透明度</string>
+    <string name="transfer_more">詳細を表示</string>
+    <string name="transfer_less">詳細を非表示</string>
+    <string name="transfer_remaining">残り時間</string>
+    <string name="transfer_speed">速度</string>
+    <string name="transfer_finishing">最終処理中…</string>
     <string name="transfer_paused">一時停止中</string>
     <string name="transfer_resume">再開</string>
     <string name="transfer_cancel">%1$s の転送をキャンセル</string>
@@ -791,6 +797,8 @@
     <string name="metro_purple">紫</string>
     <string name="metro_teal">青緑</string>
     <string name="metro_orange">オレンジ</string>
+    <string name="new_aero">設定で Aero をお試しください。ガラスの色を選んで、ウィンドウの透明度を調整できます。</string>
+    <string name="new_transfer">転送中の項目をタップすると、速度と残り時間を確認できます。ウィンドウを閉じてもコピーは続きます。</string>
     <string name="new_metro">設定で Metro をお試しください。アクセントカラーを選んで、タイルを自分好みに変えられます。</string>
     <string name="new_clipboard">複数のフォルダからファイルを集めて、まとめてコピーや移動ができます。</string>
     <string name="new_gallery">画像のプリセットを保存したり、スクロールしながら PDF のページをプレビューしたりできます。</string>

@@ -486,6 +486,12 @@
     <string name="copy_package">Paket nomidan nusxa oling</string>
     <string name="package_copied">Paket nomi nusxalandi</string>
     <string name="transfers">Fayllarni uzatish</string>
+    <string name="aero_transparency">Oynalar shaffofligi</string>
+    <string name="transfer_more">Tafsilotlarni ko‘rsatish</string>
+    <string name="transfer_less">Tafsilotlarni yashirish</string>
+    <string name="transfer_remaining">Qolgan vaqt</string>
+    <string name="transfer_speed">Tezlik</string>
+    <string name="transfer_finishing">Yakunlanmoqda…</string>
     <string name="transfer_paused">Pauza qilingan</string>
     <string name="transfer_resume">Transferni davom ettirish</string>
     <string name="transfer_cancel">%1$s o\'tkazishni bekor qilish</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Binafsha</string>
     <string name="metro_teal">Koʻkimtir yashil</string>
     <string name="metro_orange">Toʻq sariq</string>
+    <string name="new_aero">sozlamalarda Aero rejimini sinab koʻring. shisha rangini tanlang va oynalar shaffofligini sozlang.</string>
+    <string name="new_transfer">tezlik va qolgan vaqtni koʻrish uchun uzatish ustiga bosing. oynani yopsangiz ham nusxalash davom etadi.</string>
     <string name="new_metro">sozlamalarda Metro rejimini sinab koʻring. ajratish rangini tanlang va plitkalarni oʻzingizga moslang.</string>
     <string name="new_clipboard">turli jildlardagi fayllarni jamlang. ularni bir yoʻla nusxalang yoki koʻchiring.</string>
     <string name="new_gallery">rasmlar uchun sozlamalar toʻplamlarini saqlang va varaqlash paytida PDF sahifalarini oldindan koʻring.</string>

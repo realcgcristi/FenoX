@@ -59,7 +59,9 @@ internal data class Progress(
   val stopping: Boolean = false,
   val checking: Boolean = false,
   val speed: Long = 0,
+  val finishing: Boolean = false,
 ) {
+  val controllable get() = !stopping && !finishing
   val bytes get() = formatSize(copied) + " / " + formatSize(total)
   val fraction get() = if (total > 0) (copied.toFloat() / total).coerceIn(0f, 1f) else 0f
 }
@@ -120,7 +122,7 @@ internal class Transfer(
     (cut || destination.path == path) && clipboard == selection
 
   fun pause(paused: Boolean) {
-    state.update { if (it.stopping) it else it.copy(paused = paused) }
+    state.update { if (!it.controllable || it.paused == paused) it else it.copy(paused = paused, speed = 0L) }
   }
 
   fun stop(interrupted: Boolean = false) {
@@ -130,8 +132,12 @@ internal class Transfer(
 
   suspend fun execute(): PasteResult {
     val (target, sources) = originals.await()
+    var resumed = false
     fun cancelled(): Boolean {
-      if (state.value.paused) runBlocking { state.first { !it.paused } }
+      if (state.value.paused) {
+        runBlocking { state.first { !it.paused } }
+        resumed = true
+      }
       return state.value.stopping
     }
 
@@ -149,7 +155,13 @@ internal class Transfer(
     var rate = 0L
     fun report(file: File) {
       val now = SystemClock.elapsedRealtime()
-      if (now - last < 180L) return
+      if (resumed) {
+        started = now
+        previous = copied
+        rate = 0L
+        resumed = false
+      }
+      if (now - last < 180L && (total == 0L || copied != total)) return
       last = now
       val source = clipboard.paths[index]
       val name = if (file.path == source) file.name else File(source).name + " / " + file.name
@@ -203,7 +215,13 @@ internal class Transfer(
           plan?.bySource?.get(path)?.ready() != false
       },
       preparing = { position, file, stage -> journal?.start(position, file, stage) },
-      completed = recorder::add,
+      completed = { source, destination ->
+        if (source.path == paths.last()) {
+          state.update { it.copy(index = index, file = source.name, copied = copied, total = total,
+            finishing = true, paused = false, checking = false, speed = 0L) }
+        }
+        recorder.add(source, destination)
+      },
       destination = { plan?.bySource?.get(it.path)?.target },
       publish = publish,
       session = session,
@@ -265,6 +283,7 @@ class TransferService : Service() {
     }
 
     internal fun cancel(transfer: Transfer) {
+      if (!transfer.progress.value.controllable) return
       if (pending.value.firstOrNull() === transfer) transfer.stop()
       else {
         pending.value -= transfer
@@ -392,6 +411,8 @@ class TransferService : Service() {
       flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
     }
     val title = when {
+      progress.finishing -> getString(R.string.transfer_finishing)
+      progress.stopping -> getString(R.string.transfer_stopping)
       progress.paused -> getString(R.string.transfer_paused)
       progress.checking -> getString(R.string.verify_checking)
       else -> getString(transfer.label, progress.index + 1, transfer.clipboard.count)
@@ -407,9 +428,13 @@ class TransferService : Service() {
       .setOngoing(true)
       .setProgress(100, (progress.fraction * 100).toInt(), progress.total == 0L && !progress.paused)
       .setContentIntent(PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE))
-      .addAction(0, getString(if (progress.paused) R.string.transfer_resume else R.string.player_pause),
-        action(if (progress.paused) "resume" else "pause"))
-      .addAction(0, getString(R.string.rename_cancel), action("cancel"))
+      .apply {
+        if (progress.controllable) {
+          addAction(0, getString(if (progress.paused) R.string.transfer_resume else R.string.player_pause),
+            action(if (progress.paused) "resume" else "pause"))
+          addAction(0, getString(R.string.rename_cancel), action("cancel"))
+        }
+      }
       .build()
   }
 

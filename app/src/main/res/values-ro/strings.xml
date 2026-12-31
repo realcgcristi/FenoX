@@ -547,6 +547,8 @@
     <string name="metro_purple">Mov</string>
     <string name="metro_teal">Verde-albăstrui</string>
     <string name="metro_orange">Portocaliu</string>
+    <string name="new_aero">încearcă Aero în setări. alege culoarea sticlei și reglează transparența ferestrelor.</string>
+    <string name="new_transfer">atinge un transfer ca să vezi viteza și timpul rămas. copierea continuă chiar dacă închizi fereastra.</string>
     <string name="new_metro">încearcă Metro în setări. alege o culoare de accent și personalizează dalele.</string>
     <string name="new_clipboard">adună fișiere din dosare diferite. copiază-le sau mută-le pe toate odată.</string>
     <string name="new_gallery">salvează presetări pentru imagini și previzualizează paginile PDF când tragi de glisor.</string>

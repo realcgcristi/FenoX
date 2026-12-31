@@ -486,6 +486,12 @@
     <string name="copy_package">পেকেজৰ নাম কপি কৰক</string>
     <string name="package_copied">পেকেজৰ নাম কপি কৰা হৈছে</string>
     <string name="transfers">ফাইল স্থানান্তৰ</string>
+    <string name="aero_transparency">উইণ্ড’ৰ স্বচ্ছতা</string>
+    <string name="transfer_more">বিৱৰণ দেখুৱাওক</string>
+    <string name="transfer_less">বিৱৰণ লুকুৱাওক</string>
+    <string name="transfer_remaining">বাকী থকা সময়</string>
+    <string name="transfer_speed">গতি</string>
+    <string name="transfer_finishing">সম্পূৰ্ণ কৰি থকা হৈছে…</string>
     <string name="transfer_paused">থমকি ৰ’ল</string>
     <string name="transfer_resume">বদলি পুনৰ আৰম্ভ কৰক</string>
     <string name="transfer_cancel">%1$s ৰ বদলি বাতিল কৰক</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">বেঙুনীয়া</string>
     <string name="metro_teal">নীলাভ সেউজীয়া</string>
     <string name="metro_orange">কমলা</string>
+    <string name="new_aero">ছেটিঙত Aero ব্যৱহাৰ কৰি চাওক। কাচৰ ৰং বাছক আৰু উইণ্ড’ৰ স্বচ্ছতা সলনি কৰক।</string>
+    <string name="new_transfer">গতি আৰু বাকী থকা সময় চাবলৈ চলি থকা স্থানান্তৰত টেপ কৰক। উইণ্ড’ বন্ধ কৰিলেও কপি চলি থাকিব।</string>
     <string name="new_metro">ছেটিঙত Metro ব্যৱহাৰ কৰি চাওক। এটা ৰং বাছক আৰু টাইলবোৰ নিজৰ পছন্দমতে সজাওক।</string>
     <string name="new_clipboard">বেলেগ বেলেগ ফ’ল্ডাৰৰ পৰা ফাইল সংগ্ৰহ কৰক। একেলগে কপি বা স্থানান্তৰ কৰক।</string>
     <string name="new_gallery">ছবিৰ বাবে পূৰ্বনিৰ্ধাৰিত ছেটিং সংৰক্ষণ কৰক আৰু স্ক্ৰ’ল কৰোঁতে PDFৰ পৃষ্ঠাৰ পূৰ্বদৰ্শন চাওক।</string>

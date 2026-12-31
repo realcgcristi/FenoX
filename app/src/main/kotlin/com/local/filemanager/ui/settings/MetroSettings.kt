@@ -223,7 +223,7 @@ internal fun MetroSettings(
               themes.indexOfFirst { it.mode == mode }) { theme(themes[it].mode) }
             Picker(R.string.metro_accent, accents.map { stringResource(it.first) }, accent.coerceIn(accents.indices),
               palette = true, choose = prefs::accent)
-            Picker(R.string.interface_style, listOf("Material 3", "Liquid Glass", "Nothing OS", "Metro"),
+            Picker(R.string.interface_style, Style.entries.map { it.title },
               Style.Metro.ordinal) { prefs.style(Style.entries[it]) }
             Toggle(R.string.metro_cover, photo, prefs::cover)
             Toggle(R.string.compact_mode, compact, prefs::compact)

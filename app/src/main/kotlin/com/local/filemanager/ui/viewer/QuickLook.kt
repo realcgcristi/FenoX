@@ -12,12 +12,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -85,6 +92,10 @@ import com.local.filemanager.ui.icons.cover
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.AeroClose
+import com.local.filemanager.ui.theme.AeroFrame
+import com.local.filemanager.ui.theme.aeroPane
 import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.crystal
@@ -132,6 +143,7 @@ fun QuickLook(
   }
   val bounds = origin?.takeIf { !it.isEmpty && entry.path == start }
   val title = stringResource(R.string.quick_look)
+  val aero = LocalAero.current
   Dialog(
     onDismissRequest = { closing = true },
     properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
@@ -148,22 +160,21 @@ fun QuickLook(
           translationY = (bounds.center.y - size.height / 2f) * remaining
         }
         alpha = (progress.value * 3f).coerceAtMost(1f)
-        shape = RoundedCornerShape((36f * remaining).dp)
+        shape = RoundedCornerShape(((if (aero) 5f else 36f) * remaining).dp)
         clip = true
       },
     ) {
-      BoxWithConstraints(Modifier.safeDrawingPadding()) {
+      val insets = if (aero) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+        else Modifier.safeDrawingPadding()
+      BoxWithConstraints(insets) {
         val compact = maxHeight < 420.dp && maxWidth >= 360.dp + 240.dp * LocalDensity.current.fontScale
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-          Row(
-            Modifier.fillMaxWidth().padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-          ) {
-            IconButton(onClick = { closing = true }, modifier = Modifier.crystal()) {
+          val caption: @Composable RowScope.() -> Unit = {
+            if (!aero) IconButton(onClick = { closing = true }, modifier = Modifier.crystal()) {
               Icon(Icons.Rounded.Close, stringResource(R.string.properties_close))
             }
-            Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }) {
+            Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }
+              .then(if (aero) Modifier.padding(horizontal = 8.dp, vertical = 6.dp) else Modifier)) {
               Text(
                 entry.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium,
                 maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
@@ -173,7 +184,8 @@ fun QuickLook(
                 if (entry.lastModified <= 0L) size else "$size · ${formatDate(entry.lastModified)}"
               }
               Text(
-                detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                detail, style = MaterialTheme.typography.bodySmall,
+                color = if (aero) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
               )
             }
@@ -181,7 +193,13 @@ fun QuickLook(
             ActionButton(onClick = { onOpen(entry) }, enabled = ready) {
               Text(stringResource(R.string.quick_open))
             }
+            if (aero) AeroClose(true, { closing = true }, Modifier.align(Alignment.Top))
           }
+          if (aero) AeroFrame(content = caption)
+          else Row(
+            Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp), content = caption,
+          )
           HorizontalPager(
             state = pager,
             modifier = Modifier.fillMaxWidth().weight(1f),
@@ -198,8 +216,9 @@ fun QuickLook(
             }
           }
           Row(
-            Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            (if (aero) Modifier.fillMaxWidth().aeroPane().navigationBarsPadding() else Modifier).padding(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
           ) {
             if (!compact && files.size > 1) Files(index, files.size, Modifier.weight(1f, fill = false), ::select)
             if (onSelect != null) {

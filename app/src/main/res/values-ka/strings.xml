@@ -486,6 +486,12 @@
     <string name="copy_package">დააკოპირეთ პაკეტის სახელი</string>
     <string name="package_copied">პაკეტის სახელი დაკოპირებულია</string>
     <string name="transfers">ფაილების გადატანა</string>
+    <string name="aero_transparency">ფანჯრების გამჭვირვალობა</string>
+    <string name="transfer_more">დეტალების ჩვენება</string>
+    <string name="transfer_less">დეტალების დამალვა</string>
+    <string name="transfer_remaining">დარჩენილი დრო</string>
+    <string name="transfer_speed">სიჩქარე</string>
+    <string name="transfer_finishing">სრულდება…</string>
     <string name="transfer_paused">შეჩერდა</string>
     <string name="transfer_resume">გადაცემის განახლება</string>
     <string name="transfer_cancel">გააუქმეთ %1$s-ის გადაცემა</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">იისფერი</string>
     <string name="metro_teal">მოლურჯო მწვანე</string>
     <string name="metro_orange">ნარინჯისფერი</string>
+    <string name="new_aero">სცადეთ Aero პარამეტრებში. აირჩიეთ მინის ფერი და შეცვალეთ ფანჯრების გამჭვირვალობა.</string>
+    <string name="new_transfer">სიჩქარისა და დარჩენილი დროის სანახავად შეეხეთ მიმდინარე გადაცემას. კოპირება ფანჯრის დახურვის შემდეგაც გაგრძელდება.</string>
     <string name="new_metro">სცადეთ Metro პარამეტრებში. აირჩიეთ აქცენტის ფერი და მოირგეთ ფილები.</string>
     <string name="new_clipboard">შეაგროვეთ ფაილები სხვადასხვა საქაღალდიდან. დააკოპირეთ ან გადაიტანეთ ერთდროულად.</string>
     <string name="new_gallery">შეინახეთ სურათების წინასწარი პარამეტრები და გადახვევისას წინასწარ ნახეთ PDF-ის გვერდები.</string>

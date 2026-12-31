@@ -485,6 +485,12 @@
     <string name="copy_package">Paket adını kopyala</string>
     <string name="package_copied">Paket adı kopyalandı</string>
     <string name="transfers">Dosya aktarımları</string>
+    <string name="aero_transparency">Pencere saydamlığı</string>
+    <string name="transfer_more">Daha fazla ayrıntı</string>
+    <string name="transfer_less">Daha az ayrıntı</string>
+    <string name="transfer_remaining">Kalan süre</string>
+    <string name="transfer_speed">Hız</string>
+    <string name="transfer_finishing">Tamamlanıyor…</string>
     <string name="transfer_paused">Duraklatıldı</string>
     <string name="transfer_resume">Devam et</string>
     <string name="transfer_cancel">Aktarımı iptal et: %1$s</string>
@@ -797,6 +803,8 @@
     <string name="metro_purple">Mor</string>
     <string name="metro_teal">Petrol yeşili</string>
     <string name="metro_orange">Turuncu</string>
+    <string name="new_aero">ayarlardan Aero’yu deneyin. cam rengini seçin ve pencere saydamlığını ayarlayın.</string>
+    <string name="new_transfer">hızı ve kalan süreyi görmek için aktarıma dokunun. pencereyi kapatsanız da kopyalama devam eder.</string>
     <string name="new_metro">ayarlardan Metro’yu deneyin. bir vurgu rengi seçin ve kutucukları kişiselleştirin.</string>
     <string name="new_clipboard">farklı klasörlerdeki dosyaları bir araya getirin. hepsini tek seferde kopyalayın veya taşıyın.</string>
     <string name="new_gallery">resim ön ayarlarını kaydedin ve kaydırırken PDF sayfalarını önizleyin.</string>

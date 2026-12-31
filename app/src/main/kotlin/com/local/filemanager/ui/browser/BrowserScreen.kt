@@ -251,6 +251,15 @@ import com.local.filemanager.ui.theme.FmAppBar
 import com.local.filemanager.ui.theme.DotMeter
 import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.LocalDots
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.AeroAddress
+import com.local.filemanager.ui.theme.AeroCommand
+import com.local.filemanager.ui.theme.AeroButton
+import com.local.filemanager.ui.theme.AeroDialog
+import com.local.filemanager.ui.theme.AeroFrame
+import com.local.filemanager.ui.theme.AeroOrb
+import com.local.filemanager.ui.theme.AeroStrip
+import com.local.filemanager.ui.theme.aeroItem
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.MetroBar
@@ -590,6 +599,10 @@ internal fun TransferBar(transfers: List<Transfer>, modifier: Modifier = Modifie
   val target = if (active.destination == Environment.getExternalStorageDirectory()) {
     stringResource(R.string.internal_storage)
   } else active.destination.name
+  if (LocalAero.current) {
+    AeroTransfers(transfers, progress, status(active, progress), target, modifier)
+    return
+  }
   Row(
     modifier.fillMaxWidth().ground().padding(horizontal = 12.dp, vertical = 6.dp)
       .crystal(RoundedCornerShape(28.dp))
@@ -652,6 +665,7 @@ internal fun TransferBar(transfers: List<Transfer>, modifier: Modifier = Modifie
 
 @Composable
 private fun status(transfer: Transfer, progress: Progress): String = when {
+  progress.finishing -> stringResource(R.string.transfer_finishing)
   progress.stopping -> stringResource(R.string.transfer_stopping)
   progress.paused -> stringResource(R.string.transfer_paused)
   progress.checking -> stringResource(R.string.verify_checking)
@@ -670,9 +684,9 @@ private fun Meter(progress: Progress) {
 }
 
 @Composable
-private fun Controls(transfer: Transfer, progress: Progress?) {
+internal fun Controls(transfer: Transfer, progress: Progress?) {
   if (progress != null) {
-    IconButton(onClick = { transfer.pause(!progress.paused) }, enabled = !progress.stopping) {
+    IconButton(onClick = { transfer.pause(!progress.paused) }, enabled = progress.controllable) {
       if (progress.paused) Icon(Icons.Rounded.PlayArrow, stringResource(R.string.transfer_resume))
       else Icon(Icons.Rounded.Pause, stringResource(R.string.player_pause))
     }
@@ -680,13 +694,13 @@ private fun Controls(transfer: Transfer, progress: Progress?) {
   val cancel = stringResource(R.string.transfer_cancel, File(transfer.clipboard.paths.first()).name)
   IconButton(
     onClick = { TransferService.cancel(transfer) },
-    enabled = progress?.stopping != true,
+    enabled = progress?.controllable != false,
     modifier = Modifier.semantics { contentDescription = cancel },
   ) { CloseGlyph() }
 }
 
 @Composable
-internal fun TransferFeedback(active: Boolean, modifier: Modifier = Modifier) {
+internal fun transferFeedback(active: Boolean): SnackbarHostState {
   PasteReview()
   val host = remember { SnackbarHostState() }
   val context = LocalContext.current
@@ -718,7 +732,7 @@ internal fun TransferFeedback(active: Boolean, modifier: Modifier = Modifier) {
       }
     }
   }
-  SnackbarHost(host, modifier)
+  return host
 }
 
 private fun pasteResultMessage(context: Context, result: PasteResult, retry: Boolean): String {
@@ -876,8 +890,14 @@ internal fun BrowserContent(
   val local = LocalContext.current
   val resources = LocalResources.current
   val metro = LocalMetro.current
+  val aero = LocalAero.current
+  val details = if (aero && !grid) remember(available, scale) { AeroColumns(available, scale) } else null
   val downloads = state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path
-  val hint = !state.isRoot && !searchActive && !clipboard.isActive && (!metro || downloads)
+  val hint = !state.isRoot && !searchActive && !clipboard.isActive && when {
+    aero -> downloads && state.added && state.sources.isNotEmpty()
+    metro -> downloads
+    else -> true
+  }
   var landed by rememberSaveable(tab) { mutableStateOf(false) }
   var marked by remember(tab) { mutableStateOf<String?>(null) }
   LaunchedEffect(tab, state.loading) {
@@ -998,9 +1018,13 @@ internal fun BrowserContent(
   }
 
   val path = @Composable {
+    if (aero) AeroPath(
+      state, previous ?: onBack, next, { history = true }, onNavigateHome,
+      { cancelSelection(); onOpenPath(it) }, { cancelSelection(); searchActive = true },
+    )
     if (tabs != null && tabs.entries.size > 1 && !searchActive) TabStrip(tabs)
     if (metro) MetroPath(state, onNavigateHome, onOpenPath, grid, onToggleGrid)
-    else BreadcrumbBar(
+    else if (!aero) BreadcrumbBar(
       state = state,
       onNavigateHome = onNavigateHome,
       onSegmentClick = onOpenPath,
@@ -1012,11 +1036,12 @@ internal fun BrowserContent(
   }
   Scaffold(
     modifier = modifier,
-    containerColor = if (glass || dots || metro) MaterialTheme.colorScheme.surface else FmCardBg,
+    containerColor = if (glass || dots || metro || aero) MaterialTheme.colorScheme.surface else FmCardBg,
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
       BrowserBar(
         selecting = selectionMode && !searchActive,
+        searching = searchActive,
         backdrop = backdrop,
         path = path,
         title = {
@@ -1067,7 +1092,12 @@ internal fun BrowserContent(
           }
         },
         navigationIcon = {
-          IconButton(
+          if (aero && searchActive && !selectionMode) {
+            AeroOrb(true, R.string.navigate_up) {
+              onClearSearch()
+              searchActive = false
+            }
+          } else IconButton(
             onClick = when {
               selectionMode -> ::cancelSelection
               searchActive -> ({
@@ -1103,12 +1133,14 @@ internal fun BrowserContent(
               }
             }
             else -> {
-              if (Tool.Search !in metroTools) IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
+              if (!aero && Tool.Search !in metroTools) IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
                 SearchGlyph()
               }
               Box {
                 val order = stringResource(if (state.added) R.string.just_added else sortLabelRes(state.sort))
-                if (Tool.Sort !in metroTools) IconButton(
+                if (aero) AeroChoice(R.string.sort, active = sortExpanded,
+                  modifier = Modifier.widthIn(max = 108.dp).semantics { stateDescription = order }) { sortExpanded = true }
+                else if (Tool.Sort !in metroTools) IconButton(
                   onClick = { sortExpanded = true },
                   modifier = Modifier.label(R.string.sort).semantics { stateDescription = order },
                 ) {
@@ -1159,8 +1191,19 @@ internal fun BrowserContent(
                   )
                 }
               }
+              if (aero) {
+                AeroActions(Modifier.weight(1f), downloads, state, writable, arrivals = {
+                  list.requestScrollToItem(0)
+                  onArrivals(!state.added, null)
+                }, folder = { onCreate(true) })
+                AeroCommand(if (grid) R.string.list_view else R.string.grid_view, onToggleGrid) {
+                  Icon(if (grid) Icons.AutoMirrored.Rounded.List else Icons.Rounded.GridView, null, Modifier.size(22.dp))
+                }
+              }
               Box {
-                if (metroTools.isEmpty()) IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) {
+                if (aero) AeroChoice(R.string.action_more, active = moreExpanded,
+                  modifier = Modifier.widthIn(max = 108.dp).label(R.string.more_options)) { moreExpanded = true }
+                else if (metroTools.isEmpty()) IconButton(onClick = { moreExpanded = true }, modifier = Modifier.label(R.string.more_options)) {
                   MoreGlyph()
                 }
                 ActionMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
@@ -1321,56 +1364,66 @@ internal fun BrowserContent(
       )
     },
     bottomBar = {
-      if (selectionMode) {
-        SelectionActionBar(
-          backdrop = backdrop,
-          selectedEntries = selectedEntries,
-          clear = onClearSelection,
-          onTransfer = onTransfer,
-          onReview = {
-            onClearSelection()
-            onReview(selectedEntries.filter { it.reviewable() })
-          },
-          enabled = !state.busy && !state.searching && selectedEntries.isNotEmpty(),
-          onCopy = onCopySelected,
-          onCut = onCutSelected,
-          onRename = { selectedEntries.singleOrNull()?.let(onStartRename) ?: onBatch() },
-          onDelete = onStartDelete,
-          onQuickShare = onShareSelected,
-          onOpenWith = onOpenSelectedWith,
-          onCopyPath = onCopyPath,
-          onLocate = { path ->
-            onClearSelection()
-            reveal?.invoke(path) ?: File(path).parent?.let(onOpenPath)
-          },
-          folder = state.path,
-          onEdit = onEdit,
-          onArchive = onArchive,
-          onExtract = onExtract,
-          onCompress = onCompressSelected,
-          onProperties = onShowProperties,
-        )
-      } else if (clipboard.isActive) {
-        Clipboard(clipboard, state.path, backdrop, writable, onClearClipboard, onPasteHere)
-      } else if (!searchActive && state.hasAccess) {
-        val recent = LocalOpened.current
-        Toolbar(store, backdrop, writable, selectable = writable && state.entries.isNotEmpty(),
-          menuOpen = moreExpanded, more = { moreExpanded = true }) { tool ->
-          when (tool) {
-            Tool.Tabs -> tabs?.visible = true
-            Tool.Folder -> onCreate(true)
-            Tool.File -> onCreate(false)
-            Tool.Panes -> onDual()
-            Tool.Search -> searchActive = true
-            Tool.Sort -> sortExpanded = true
-            Tool.Select -> choosing = true
-            Tool.Refresh -> onRefresh()
-            Tool.Recent -> recent()
-            Tool.History -> history = true
-            Tool.Settings -> onOpenSettings()
+      val commands = @Composable {
+        if (selectionMode) {
+          SelectionActionBar(
+            backdrop = backdrop,
+            selectedEntries = selectedEntries,
+            clear = onClearSelection,
+            onTransfer = onTransfer,
+            onReview = {
+              onClearSelection()
+              onReview(selectedEntries.filter { it.reviewable() })
+            },
+            enabled = !state.busy && !state.searching && selectedEntries.isNotEmpty(),
+            onCopy = onCopySelected,
+            onCut = onCutSelected,
+            onRename = { selectedEntries.singleOrNull()?.let(onStartRename) ?: onBatch() },
+            onDelete = onStartDelete,
+            onQuickShare = onShareSelected,
+            onOpenWith = onOpenSelectedWith,
+            onCopyPath = onCopyPath,
+            onLocate = { path ->
+              onClearSelection()
+              reveal?.invoke(path) ?: File(path).parent?.let(onOpenPath)
+            },
+            folder = state.path,
+            onEdit = onEdit,
+            onArchive = onArchive,
+            onExtract = onExtract,
+            onCompress = onCompressSelected,
+            onProperties = onShowProperties,
+          )
+        } else if (clipboard.isActive) {
+          Clipboard(clipboard, state.path, backdrop, writable, onClearClipboard, onPasteHere)
+        } else if (!searchActive && state.hasAccess) {
+          val recent = LocalOpened.current
+          Toolbar(store, backdrop, writable, selectable = writable && state.entries.isNotEmpty(),
+            menuOpen = moreExpanded, more = { moreExpanded = true }) { tool ->
+            when (tool) {
+              Tool.Tabs -> tabs?.visible = true
+              Tool.Folder -> onCreate(true)
+              Tool.File -> onCreate(false)
+              Tool.Panes -> onDual()
+              Tool.Search -> searchActive = true
+              Tool.Sort -> sortExpanded = true
+              Tool.Select -> choosing = true
+              Tool.Refresh -> onRefresh()
+              Tool.Recent -> recent()
+              Tool.History -> history = true
+              Tool.Settings -> onOpenSettings()
+            }
           }
         }
       }
+      if (aero && (selectionMode || (!searchActive && !clipboard.isActive))) {
+        Column(Modifier.fillMaxWidth().background(FmCardBg).navigationBarsPadding()) {
+          if (!searchActive && state.hasAccess && !state.loading && state.error == null) {
+            AeroDetails(state, selectedEntries, onShowProperties)
+          }
+          commands()
+        }
+      } else commands()
     },
   ) { innerPadding ->
     val overlay = backdrop != null && state.entries.isNotEmpty() && !searchActive && !state.busy && state.hasAccess
@@ -1385,7 +1438,13 @@ internal fun BrowserContent(
       modifier = Modifier.fillMaxSize().then(if (overlay) Modifier else Modifier.ground().padding(insets))
         .then(if (searchActive) Modifier.imePadding() else Modifier),
     ) {
-      if (!glass && !metro) path()
+      if (!glass && !metro && !aero) path()
+      if (details != null && details.date > 0.dp && !searchActive && state.hasAccess && state.error == null) {
+        AeroHead(state, details, enabled = !selectionMode && writable) {
+          list.requestScrollToItem(0)
+          onSortChange(it)
+        }
+      }
       if (searchActive) {
         Row(
           Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
@@ -1450,7 +1509,7 @@ internal fun BrowserContent(
         )
       }
       val navigate = !searchActive && !selectionMode && !state.busy
-      val folders = Modifier.fillMaxSize().swipe(previous.takeIf { navigate }, next.takeIf { navigate })
+      val folders = Modifier.fillMaxSize().swipe(previous.takeIf { navigate }, next.takeIf { navigate }).aeroView(grid)
       when {
         !state.hasAccess -> Column(
           Modifier.fillMaxSize().padding(24.dp),
@@ -1495,7 +1554,7 @@ internal fun BrowserContent(
             modifier = Modifier.fillMaxSize().onSizeChanged { width = it.width }.source(backdrop)
               .pinch { step, _ -> resize(step) }.range(list, state, inset, onRange).then(if (glass) {
                 if (overlay) Modifier.ground() else Modifier
-              } else if (dots || metro) Modifier else Modifier.background(FmCardBg)),
+              } else if (dots || metro || aero) Modifier else Modifier.background(FmCardBg)),
             verticalArrangement = Arrangement.spacedBy(when {
               metro && grid -> 8.dp
               dots -> if (grid) 4.dp else 0.dp
@@ -1510,7 +1569,7 @@ internal fun BrowserContent(
             contentPadding = PaddingValues(
               start = if (inset) 12.dp else 0.dp,
               end = if (inset) 12.dp else 0.dp,
-              top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else if (dots) 4.dp else 10.dp,
+              top = if (overlay) innerPadding.calculateTopPadding() + 10.dp else if (dots || aero) 4.dp else 10.dp,
               bottom = if (overlay || floating) innerPadding.calculateBottomPadding() + 12.dp else 10.dp,
             ),
           ) {
@@ -1555,6 +1614,7 @@ internal fun BrowserContent(
                 grid = grid,
                 compact = compact,
                 wide = !grid && available >= 490f * scale,
+                columns = details,
                 parent = if (deep) {
                   val relative = entry.path.removePrefix(state.path + "/").substringBeforeLast('/', "")
                   relative.ifEmpty { if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName }
@@ -1700,12 +1760,36 @@ internal fun <T> SearchChoice(
 @Composable
 private fun BrowserBar(
   selecting: Boolean,
+  searching: Boolean,
   backdrop: LayerBackdrop?,
   path: @Composable () -> Unit,
   title: @Composable () -> Unit,
   navigationIcon: @Composable () -> Unit,
   actions: @Composable RowScope.() -> Unit,
 ) {
+  if (LocalAero.current) {
+    Column {
+      if (searching) {
+        AeroFrame {
+          navigationIcon()
+          AeroAddress(Modifier.weight(1f)) {
+            Box(Modifier.weight(1f).padding(start = 9.dp)) { title() }
+            actions()
+          }
+        }
+      } else {
+        path()
+        AeroStrip {
+          if (selecting) {
+            navigationIcon()
+            Box(Modifier.weight(1f)) { title() }
+          }
+          actions()
+        }
+      }
+    }
+    return
+  }
   if (LocalMetro.current) {
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(end = 4.dp)) {
       Row(verticalAlignment = Alignment.Bottom) {
@@ -1839,7 +1923,7 @@ private fun SelectionActionBar(
   val images = if (Pick.Images in chosen) imageAction(selectedEntries, clear) else null
   val tags = if (Pick.Tags in chosen) tagAction(remember(selectedEntries) { selectedEntries.map { it.path } }) {} else null
   val metro = LocalMetro.current
-  val inset = if (metro) Modifier else Modifier.dock().navigationBarsPadding().padding(12.dp)
+  val inset = if (metro || LocalAero.current) Modifier else Modifier.dock().navigationBarsPadding().padding(12.dp)
   Box(Modifier.fillMaxWidth().then(inset), contentAlignment = Alignment.Center) {
     SelectionDock(backdrop, expanded, more = { if (enabled) expanded = true }) {
       for (tool in chosen) {
@@ -1972,6 +2056,10 @@ private fun SelectionActionBar(
 
 @Composable
 private fun SelectionDock(backdrop: LayerBackdrop?, menuOpen: Boolean, more: () -> Unit, actions: @Composable RowScope.() -> Unit) {
+  if (LocalAero.current) {
+    AeroToolbar(actions)
+    return
+  }
   if (LocalMetro.current) {
     MetroBar(menuOpen = menuOpen, onMore = more, content = actions)
     return
@@ -2002,6 +2090,18 @@ private fun SelectionAction(
   destructive: Boolean = false,
   icon: @Composable () -> Unit,
 ) {
+  if (LocalAero.current) {
+    Column(
+      Modifier.widthIn(min = 60.dp).heightIn(min = 52.dp).graphicsLayer { alpha = if (enabled) 1f else .5f }
+        .aeroPress(onClick, enabled = enabled).padding(horizontal = 8.dp, vertical = 4.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.Center,
+    ) {
+      icon()
+      Text(label, color = if (destructive) FmError else FmTextPrimary, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+    }
+    return
+  }
   if (LocalDots.current) {
     val ink = if (!enabled) FmTextSecondary else if (destructive) Signal else FmTextPrimary
     Column(
@@ -2030,6 +2130,50 @@ private fun SelectionAction(
 }
 
 @Composable
+private fun Prompt(
+  title: Int,
+  icon: String,
+  dismiss: () -> Unit,
+  busy: Boolean = false,
+  action: Int = R.string.properties_close,
+  confirm: () -> Unit = dismiss,
+  cancel: Int? = null,
+  text: @Composable () -> Unit,
+) {
+  val tone = if (action == R.string.bin_move) FmError else FmPrimary
+  if (LocalAero.current) {
+    AeroDialog(stringResource(title), dismiss, icon, enabled = !busy, buttons = {
+      AeroButton(confirm, Modifier.widthIn(min = 84.dp), !busy) {
+        Text(stringResource(action), color = if (busy) FmTextSecondary else tone)
+      }
+      if (cancel != null) AeroButton(dismiss, Modifier.widthIn(min = 84.dp), !busy) { Text(stringResource(cancel)) }
+    }) { text() }
+    return
+  }
+  AlertDialog(
+    modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
+    onDismissRequest = { if (!busy) dismiss() },
+    containerColor = FmCardBg.panel(),
+    titleContentColor = FmTextPrimary,
+    textContentColor = FmTextPrimary,
+    shape = MaterialTheme.shapes.extraLarge,
+    title = { Text(stringResource(title), fontSize = 19.sp, fontWeight = FontWeight.SemiBold) },
+    text = text,
+    confirmButton = {
+      TextButton(modifier = Modifier.crystal(), onClick = confirm, enabled = !busy) {
+        Text(stringResource(action), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+          color = if (busy) (if (action == R.string.bin_move) FmError else FmTextSecondary).copy(alpha = 0.5f) else tone)
+      }
+    },
+    dismissButton = if (cancel != null) ({
+      TextButton(modifier = Modifier.crystal(), onClick = dismiss, enabled = !busy) {
+        Text(stringResource(cancel), fontSize = 14.sp, color = if (busy) FmTextSecondary.copy(alpha = 0.5f) else FmTextSecondary)
+      }
+    }) else null,
+  )
+}
+
+@Composable
 private fun DeleteDialog(
   dialog: DeleteDialogState,
   busy: Boolean,
@@ -2037,52 +2181,18 @@ private fun DeleteDialog(
   onDismiss: () -> Unit,
 ) {
   val single = dialog.singleName
-  AlertDialog(
-    modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
-    onDismissRequest = { if (!busy) onDismiss() },
-    containerColor = FmCardBg.panel(),
-    titleContentColor = FmTextPrimary,
-    textContentColor = FmTextPrimary,
-    shape = MaterialTheme.shapes.extraLarge,
-    title = {
-      Text(
-        text = stringResource(R.string.delete_title),
-        fontSize = 19.sp,
-        fontWeight = FontWeight.SemiBold,
-      )
-    },
-    text = {
-      Text(
-        text = buildString {
-          append(if (single != null) stringResource(R.string.delete_message_single, single)
-            else stringResource(R.string.delete_message_multiple, dialog.paths.size))
-          if (dialog.includesFolders) append("\n\n" + stringResource(R.string.folder_contents))
-        },
-        fontSize = 14.5.sp,
-        lineHeight = 20.sp,
-        color = FmTextSecondary,
-      )
-    },
-    confirmButton = {
-      TextButton(modifier = Modifier.crystal(), onClick = onConfirm, enabled = !busy) {
-        Text(
-          text = stringResource(R.string.bin_move),
-          fontSize = 14.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = if (busy) FmError.copy(alpha = 0.5f) else FmError,
-        )
-      }
-    },
-    dismissButton = {
-      TextButton(modifier = Modifier.crystal(), onClick = onDismiss, enabled = !busy) {
-        Text(
-          text = stringResource(R.string.delete_cancel),
-          fontSize = 14.sp,
-          color = if (busy) FmTextSecondary.copy(alpha = 0.5f) else FmTextSecondary,
-        )
-      }
-    },
-  )
+  Prompt(R.string.delete_title, "Delete", onDismiss, busy, R.string.bin_move, onConfirm, R.string.delete_cancel) {
+    Text(
+      text = buildString {
+        append(if (single != null) stringResource(R.string.delete_message_single, single)
+          else stringResource(R.string.delete_message_multiple, dialog.paths.size))
+        if (dialog.includesFolders) append("\n\n" + stringResource(R.string.folder_contents))
+      },
+      fontSize = 14.5.sp,
+      lineHeight = 20.sp,
+      color = FmTextSecondary,
+    )
+  }
 }
 
 @Composable
@@ -2090,49 +2200,24 @@ private fun PropertiesDialog(
   dialog: PropertiesDialogState,
   onDismiss: () -> Unit,
 ) {
-  AlertDialog(
-    modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
-    onDismissRequest = onDismiss,
-    containerColor = FmCardBg.panel(),
-    titleContentColor = FmTextPrimary,
-    textContentColor = FmTextPrimary,
-    shape = MaterialTheme.shapes.extraLarge,
-    title = {
-      Text(
-        text = stringResource(R.string.action_properties),
-        fontSize = 19.sp,
-        fontWeight = FontWeight.SemiBold,
-      )
-    },
-    text = {
-      if (dialog.loading) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-          CircularProgressIndicator(modifier = Modifier.size(22.dp), color = FmPrimary, strokeWidth = 2.5.dp)
-          Spacer(Modifier.width(12.dp))
-          Text(stringResource(R.string.loading), fontSize = 14.sp, color = FmTextSecondary)
-        }
-      } else {
-        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-          dialog.entries.forEachIndexed { index, entry ->
-            if (index > 0) {
-              HorizontalDivider(color = FmDivider, modifier = Modifier.padding(vertical = 10.dp))
-            }
-            PropertySection(entry)
+  Prompt(R.string.action_properties, "Info", onDismiss) {
+    if (dialog.loading) {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        CircularProgressIndicator(modifier = Modifier.size(22.dp), color = FmPrimary, strokeWidth = 2.5.dp)
+        Spacer(Modifier.width(12.dp))
+        Text(stringResource(R.string.loading), fontSize = 14.sp, color = FmTextSecondary)
+      }
+    } else {
+      Column(modifier = if (LocalAero.current) Modifier else Modifier.verticalScroll(rememberScrollState())) {
+        dialog.entries.forEachIndexed { index, entry ->
+          if (index > 0) {
+            HorizontalDivider(color = FmDivider, modifier = Modifier.padding(vertical = 10.dp))
           }
+          PropertySection(entry)
         }
       }
-    },
-    confirmButton = {
-      TextButton(modifier = Modifier.crystal(), onClick = onDismiss) {
-        Text(
-          text = stringResource(R.string.properties_close),
-          fontSize = 14.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = FmPrimary,
-        )
-      }
-    },
-  )
+    }
+  }
 }
 
 @Composable
@@ -2224,102 +2309,71 @@ private fun RenameDialog(
     }
   }
 
-  AlertDialog(
-    modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
-    onDismissRequest = { if (!busy) onDismiss() },
-    containerColor = FmCardBg.panel(),
-    titleContentColor = FmTextPrimary,
-    textContentColor = FmTextPrimary,
-    shape = MaterialTheme.shapes.extraLarge,
-    title = {
-      Text(
-        text = stringResource(when {
-          !dialog.creating -> R.string.rename_title
-          dialog.isDirectory -> R.string.new_folder
-          else -> R.string.new_file
-        }),
-        fontSize = 19.sp,
-        fontWeight = FontWeight.SemiBold,
+  val title = when {
+    !dialog.creating -> R.string.rename_title
+    dialog.isDirectory -> R.string.new_folder
+    else -> R.string.new_file
+  }
+  val icon = if (!dialog.creating) "Edit" else if (dialog.isDirectory) "CreateNewFolder" else "Description"
+  Prompt(title, icon, onDismiss, busy, if (dialog.creating) R.string.create else R.string.rename_confirm,
+    onConfirm, R.string.rename_cancel) {
+    Column {
+      if (!parent.isNullOrEmpty()) {
+        Text(parent, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+      }
+      val message = when (dialog.error) {
+        null -> null
+        RenameError.InvalidName -> stringResource(R.string.rename_error_invalid)
+        RenameError.AlreadyExists -> stringResource(R.string.rename_error_exists, value.text.trim())
+        RenameError.Failed -> stringResource(when {
+          !dialog.creating -> R.string.rename_error_failed
+          dialog.isDirectory -> R.string.create_failed
+          else -> R.string.file_failed
+        })
+      }
+      OutlinedTextField(
+        value = value,
+        onValueChange = { updated ->
+          value = updated
+          if (updated.text != dialog.input) onNameChange(updated.text)
+        },
+        singleLine = true,
+        enabled = !busy,
+        isError = dialog.error != null,
+        label = { Text(stringResource(R.string.rename_label)) },
+        textStyle = MaterialTheme.typography.bodyLarge,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { if (!busy) onConfirm() }),
+        colors = OutlinedTextFieldDefaults.colors(
+          focusedTextColor = FmTextPrimary,
+          unfocusedTextColor = FmTextPrimary,
+          disabledTextColor = FmTextSecondary,
+          cursorColor = FmPrimary,
+          focusedBorderColor = FmPrimary,
+          unfocusedBorderColor = FmChipBorder,
+          disabledBorderColor = FmDivider,
+          focusedLabelColor = FmPrimary,
+          unfocusedLabelColor = FmTextSecondary,
+          errorBorderColor = MaterialTheme.colorScheme.error,
+          errorLabelColor = MaterialTheme.colorScheme.error,
+          errorCursorColor = MaterialTheme.colorScheme.error,
+        ),
+        modifier = Modifier
+          .fillMaxWidth()
+          .focusRequester(focusRequester)
+          .semantics { if (message != null) error(message) },
       )
-    },
-    text = {
-      Column {
-        if (!parent.isNullOrEmpty()) {
-          Text(parent, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
-        }
-        val message = when (dialog.error) {
-          null -> null
-          RenameError.InvalidName -> stringResource(R.string.rename_error_invalid)
-          RenameError.AlreadyExists -> stringResource(R.string.rename_error_exists, value.text.trim())
-          RenameError.Failed -> stringResource(when {
-            !dialog.creating -> R.string.rename_error_failed
-            dialog.isDirectory -> R.string.create_failed
-            else -> R.string.file_failed
-          })
-        }
-        OutlinedTextField(
-          value = value,
-          onValueChange = { updated ->
-            value = updated
-            if (updated.text != dialog.input) onNameChange(updated.text)
-          },
-          singleLine = true,
-          enabled = !busy,
-          isError = dialog.error != null,
-          label = { Text(stringResource(R.string.rename_label)) },
-          textStyle = MaterialTheme.typography.bodyLarge,
-          keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-          keyboardActions = KeyboardActions(onDone = { if (!busy) onConfirm() }),
-          colors = OutlinedTextFieldDefaults.colors(
-            focusedTextColor = FmTextPrimary,
-            unfocusedTextColor = FmTextPrimary,
-            disabledTextColor = FmTextSecondary,
-            cursorColor = FmPrimary,
-            focusedBorderColor = FmPrimary,
-            unfocusedBorderColor = FmChipBorder,
-            disabledBorderColor = FmDivider,
-            focusedLabelColor = FmPrimary,
-            unfocusedLabelColor = FmTextSecondary,
-            errorBorderColor = MaterialTheme.colorScheme.error,
-            errorLabelColor = MaterialTheme.colorScheme.error,
-            errorCursorColor = MaterialTheme.colorScheme.error,
-          ),
-          modifier = Modifier
-            .fillMaxWidth()
-            .focusRequester(focusRequester)
-            .semantics { if (message != null) error(message) },
-        )
-        if (message != null) {
-          Spacer(Modifier.height(6.dp))
-          Text(
-            text = message,
-            fontSize = 12.5.sp,
-            lineHeight = 16.sp,
-            color = MaterialTheme.colorScheme.error,
-          )
-        }
-      }
-    },
-    confirmButton = {
-      TextButton(modifier = Modifier.crystal(), onClick = onConfirm, enabled = !busy) {
+      if (message != null) {
+        Spacer(Modifier.height(6.dp))
         Text(
-          text = stringResource(if (dialog.creating) R.string.create else R.string.rename_confirm),
-          fontSize = 14.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = if (busy) FmTextSecondary.copy(alpha = 0.5f) else FmPrimary,
+          text = message,
+          fontSize = 12.5.sp,
+          lineHeight = 16.sp,
+          color = MaterialTheme.colorScheme.error,
         )
       }
-    },
-    dismissButton = {
-      TextButton(modifier = Modifier.crystal(), onClick = onDismiss, enabled = !busy) {
-        Text(
-          text = stringResource(R.string.rename_cancel),
-          fontSize = 14.sp,
-          color = if (busy) FmTextSecondary.copy(alpha = 0.5f) else FmTextSecondary,
-        )
-      }
-    },
-  )
+    }
+  }
 }
 
 @Composable
@@ -2455,7 +2509,7 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, change
     Modifier.fillMaxWidth().padding(horizontal = inset.dp, vertical = if (LocalDots.current) 0.dp else 4.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
-    FilterChip(
+    if (!LocalAero.current) FilterChip(
       selected = state.added, onClick = { change(!state.added, null) }, enabled = enabled,
       modifier = Modifier.crystal(selected = state.added),
       shape = if (LocalDots.current) CircleShape else FilterChipDefaults.shape,
@@ -2500,6 +2554,7 @@ private fun FileRow(
   grid: Boolean,
   compact: Boolean,
   wide: Boolean,
+  columns: AeroColumns?,
   parent: String?,
   included: String?,
   enabled: Boolean,
@@ -2515,12 +2570,13 @@ private fun FileRow(
   val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
   val dots = LocalDots.current
   val metro = LocalMetro.current
+  val aero = LocalAero.current
   val highlight = if (dots) MaterialTheme.colorScheme.surfaceContainerHighest
     else MaterialTheme.colorScheme.secondaryContainer
   val glass = LocalGlass.current
   val motion = LocalMotion.current
   val scale by animateFloatAsState(
-    if (selected && !metro && motion) 0.88f else 1f,
+    if (selected && !metro && !aero && motion) 0.88f else 1f,
     animationSpec = if (motion) spring(dampingRatio = 0.62f, stiffness = 520f) else snap(),
   )
   val shape = if (dots && !grid) {
@@ -2528,7 +2584,10 @@ private fun FileRow(
     val bottom = if (last) 22.dp else 0.dp
     RoundedCornerShape(top, top, bottom, bottom)
   } else RoundedCornerShape(if (dots) 16.dp else if (grid) 24.dp else 22.dp)
-  val surface = if (metro) {
+  val source = if (aero) remember { androidx.compose.foundation.interaction.MutableInteractionSource() } else null
+  val surface = if (aero) {
+    Modifier.padding(horizontal = if (grid) 2.dp else 6.dp).aeroItem(selected || marked, source)
+  } else if (metro) {
     if (marked) Modifier.border(2.dp, FmPrimary) else Modifier
   } else if (glass) {
     val ring = if (selected || marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier
@@ -2553,10 +2612,11 @@ private fun FileRow(
         true
       }
     }
-    .clickable(enabled = enabled && included == null, onClick = onClick)
+    .then(if (source != null) Modifier.clickable(source, null, enabled = enabled && included == null, onClick = onClick)
+      else Modifier.clickable(enabled = enabled && included == null, onClick = onClick))
   val folder = if (entry.isDirectory) rememberFolder(entry, hidden, revision) else null
   val date = entry.received ?: entry.lastModified
-  val bytes = when {
+  val raw = when {
     !entry.isDirectory -> formatSize(entry.sizeBytes)
     sizes && included == null && parent == null -> {
       val size by produceState<Long?>(null, entry, revision) {
@@ -2568,17 +2628,22 @@ private fun FileRow(
     }
     else -> null
   }
-  val detail = included ?: parent ?: if (entry.isDirectory) {
+  val bytes = if (aero) raw?.amount() else raw
+  val separate = columns?.let { it.size > 0.dp } ?: wide
+  val summary = included ?: parent ?: if (entry.isDirectory) {
     val count = folder?.count?.let { pluralStringResource(R.plurals.items_count, it, it) }
       ?: stringResource(R.string.properties_type_folder)
-    if (!wide && bytes != null) "$count · $bytes" else count
+    if (!separate && bytes != null) "$count · $bytes" else count
   } else if (added) {
     listOfNotNull(
-      bytes.takeUnless { wide }, entry.source,
+      bytes.takeUnless { separate }, entry.source,
       if (entry.received == null) stringResource(R.string.properties_modified) else null,
       if (grid) formatDate(date) else null,
     ).joinToString(" · ").ifEmpty { null }
-  } else bytes.takeUnless { wide }
+  } else bytes.takeUnless { separate }
+  val detail = if (columns?.date == 0.dp && included == null && parent == null) {
+    listOfNotNull(summary, formatDate(date)).joinToString(" · ")
+  } else summary
 
   @Composable
   fun visual() {
@@ -2589,6 +2654,8 @@ private fun FileRow(
     val side = if (compact) 44.dp else 64.dp
     if (entry.isDirectory) {
       val size = when {
+        aero && grid -> icon.fillMaxSize()
+        aero -> icon.size(if (compact) 32.dp else 41.dp)
         metro && grid -> icon.fillMaxSize()
         metro -> icon.size(side)
         else -> icon.size(if (grid) 80.dp else if (compact) 34.dp else if (glass || dots || wide) 44.dp else 40.dp)
@@ -2603,7 +2670,7 @@ private fun FileRow(
       val preview = if (enabled && !selectionMode) {
         Modifier.onGloballyPositioned { coordinates = it }
           .semantics { contentDescription = label }
-          .clip(RoundedCornerShape(if (metro) 0.dp else 14.dp))
+          .clip(RoundedCornerShape(if (metro) 0.dp else if (aero) 2.dp else 14.dp))
           .clickable(role = Role.Button) {
             onQuickLook(coordinates?.takeIf { it.isAttached }?.boundsInWindow())
           }
@@ -2637,7 +2704,13 @@ private fun FileRow(
     Column(modifier, horizontalAlignment = if (grid) Alignment.CenterHorizontally else Alignment.Start) {
       Text(
         entry.name,
-        style = if (grid) MaterialTheme.typography.labelLarge else if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
+        style = when {
+          aero && (compact || grid) -> MaterialTheme.typography.bodyMedium
+          aero -> MaterialTheme.typography.bodyLarge
+          grid -> MaterialTheme.typography.labelLarge
+          compact -> MaterialTheme.typography.titleSmall
+          else -> MaterialTheme.typography.titleMedium
+        },
         color = FmTextPrimary,
         maxLines = 1,
         overflow = TextOverflow.MiddleEllipsis,
@@ -2657,7 +2730,9 @@ private fun FileRow(
     Column(target.padding(if (glass) 7.dp else 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
       Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
         visual()
-        if (selectionMode && metro) {
+        if (selectionMode && aero) {
+          AeroCheck(selected, Modifier.align(Alignment.TopStart).size(20.dp))
+        } else if (selectionMode && metro) {
           MetroCheck(selected, Modifier.align(Alignment.TopStart).background(FmAppBar).padding(3.dp).size(22.dp))
         } else if (selectionMode) {
           check(Modifier.align(Alignment.TopEnd).size(28.dp)
@@ -2672,6 +2747,10 @@ private fun FileRow(
         section, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         style = MaterialTheme.typography.titleSmall, color = FmTextSecondary,
       )
+      if (columns != null) {
+        AeroRow(columns, target, compact, wide, date, bytes, selectionMode, selected, { visual() }, { caption(it) })
+        return@Column
+      }
       if (metro) {
         Row(
           target.padding(horizontal = 16.dp, vertical = 4.dp),

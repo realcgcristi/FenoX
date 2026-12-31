@@ -486,6 +486,12 @@
     <string name="copy_package">نام بسته را کپی کنید</string>
     <string name="package_copied">نام بسته کپی شد</string>
     <string name="transfers">انتقال فایل</string>
+    <string name="aero_transparency">شفافیت پنجره‌ها</string>
+    <string name="transfer_more">نمایش جزئیات</string>
+    <string name="transfer_less">پنهان کردن جزئیات</string>
+    <string name="transfer_remaining">زمان باقی‌مانده</string>
+    <string name="transfer_speed">سرعت</string>
+    <string name="transfer_finishing">در حال تکمیل…</string>
     <string name="transfer_paused">مکث کرد</string>
     <string name="transfer_resume">از سرگیری انتقال</string>
     <string name="transfer_cancel">لغو انتقال %1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">بنفش</string>
     <string name="metro_teal">سبزآبی</string>
     <string name="metro_orange">نارنجی</string>
+    <string name="new_aero">در تنظیمات، Aero را امتحان کنید. رنگ شیشه را انتخاب کنید و شفافیت پنجره‌ها را تنظیم کنید.</string>
+    <string name="new_transfer">برای دیدن سرعت و زمان باقی‌مانده، روی انتقال بزنید. با بستن پنجره هم کپی ادامه پیدا می‌کند.</string>
     <string name="new_metro">در تنظیمات، Metro را امتحان کنید. رنگ تأکیدی را انتخاب کنید و کاشی‌ها را به سلیقهٔ خود بچینید.</string>
     <string name="new_clipboard">فایل‌ها را از پوشه‌های مختلف جمع‌آوری کنید و همه را یک‌جا کپی یا منتقل کنید.</string>
     <string name="new_gallery">پیش‌تنظیم‌های تصویر را ذخیره کنید و هنگام پیمایش، پیش‌نمایش صفحه‌های PDF را ببینید.</string>

@@ -486,6 +486,12 @@
     <string name="copy_package">ପ୍ୟାକେଜ୍ ନାମ କପି କରନ୍ତୁ</string>
     <string name="package_copied">ପ୍ୟାକେଜ୍ ନାମ କପି ହେଲା</string>
     <string name="transfers">ଫାଇଲ୍ ଟ୍ରାନ୍ସଫର୍</string>
+    <string name="aero_transparency">ୱିଣ୍ଡୋର ସ୍ୱଚ୍ଛତା</string>
+    <string name="transfer_more">ଅଧିକ ବିବରଣୀ</string>
+    <string name="transfer_less">କମ୍ ବିବରଣୀ</string>
+    <string name="transfer_remaining">ଅବଶିଷ୍ଟ ସମୟ</string>
+    <string name="transfer_speed">ବେଗ</string>
+    <string name="transfer_finishing">ସମ୍ପୂର୍ଣ୍ଣ ହେଉଛି…</string>
     <string name="transfer_paused">ସାମୟିକ ଭାବେ ଅଟକିଛି</string>
     <string name="transfer_resume">ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="transfer_cancel">%1$sର ଟ୍ରାନ୍ସଫର୍ ବାତିଲ କରନ୍ତୁ</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">ବାଇଗଣୀ</string>
     <string name="metro_teal">ନୀଳମିଶା ସବୁଜ</string>
     <string name="metro_orange">କମଳା</string>
+    <string name="new_aero">ସେଟିଂସ୍‌ରେ Aero ବ୍ୟବହାର କରି ଦେଖନ୍ତୁ। କାଚର ରଙ୍ଗ ବାଛନ୍ତୁ ଏବଂ ୱିଣ୍ଡୋର ସ୍ୱଚ୍ଛତା ସଜାଡ଼ନ୍ତୁ।</string>
+    <string name="new_transfer">ବେଗ ଏବଂ ଅବଶିଷ୍ଟ ସମୟ ଦେଖିବାକୁ ଫାଇଲ୍ ଟ୍ରାନ୍ସଫର୍ ଉପରେ ଟାପ୍ କରନ୍ତୁ। ୱିଣ୍ଡୋ ବନ୍ଦ କଲେ ମଧ୍ୟ ଫାଇଲ୍ କପି ହେବା ଜାରି ରହିବ।</string>
     <string name="new_metro">ସେଟିଂସ୍‌ରେ Metro ବ୍ୟବହାର କରି ଦେଖନ୍ତୁ। ଏକ ଆକ୍ସେଣ୍ଟ ରଙ୍ଗ ବାଛନ୍ତୁ ଏବଂ ନିଜ ପସନ୍ଦ ଅନୁସାରେ ଟାଇଲ୍‌ଗୁଡ଼ିକ ସଜାନ୍ତୁ।</string>
     <string name="new_clipboard">ବିଭିନ୍ନ ଫୋଲ୍ଡରରୁ ଫାଇଲ୍ ସଂଗ୍ରହ କରନ୍ତୁ। ସବୁଗୁଡ଼ିକୁ ଏକାଥରକେ କପି କରନ୍ତୁ କିମ୍ବା ଘୁଞ୍ଚାନ୍ତୁ।</string>
     <string name="new_gallery">ଛବି ପ୍ରିସେଟ୍ ସେଭ୍ କରନ୍ତୁ ଏବଂ ସ୍କ୍ରୋଲ୍ କରିବା ବେଳେ PDF ପୃଷ୍ଠାର ପ୍ରିଭ୍ୟୁ ଦେଖନ୍ତୁ।</string>

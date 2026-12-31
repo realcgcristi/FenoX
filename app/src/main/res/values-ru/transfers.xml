@@ -1,5 +1,11 @@
 <resources>
     <string name="transfers">Передача файлов</string>
+    <string name="aero_transparency">Прозрачность окон</string>
+    <string name="transfer_more">Подробнее</string>
+    <string name="transfer_less">Скрыть подробности</string>
+    <string name="transfer_remaining">Оставшееся время</string>
+    <string name="transfer_speed">Скорость</string>
+    <string name="transfer_finishing">Завершение…</string>
     <string name="transfer_paused">Приостановлено</string>
     <string name="transfer_resume">Продолжить</string>
     <string name="transfer_cancel">Отменить передачу %1$s</string>

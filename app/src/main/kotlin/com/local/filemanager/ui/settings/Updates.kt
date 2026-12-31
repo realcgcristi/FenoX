@@ -154,7 +154,7 @@ internal fun Updates() {
     else -> stringResource(R.string.check_updates)
   }
   val button = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 52.dp)
-  if (LocalMetro.current) {
+  if (LocalMetro.current || com.local.filemanager.ui.theme.LocalAero.current) {
     ActionButton({ open = true }, button) { Text(label) }
   } else FilledTonalButton(
     onClick = { open = true },

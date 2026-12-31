@@ -105,6 +105,9 @@ import com.local.filemanager.ui.theme.Matrix
 import com.local.filemanager.ui.theme.Signal
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.AeroHeading
+import androidx.compose.material.icons.rounded.DesktopWindows
 import androidx.compose.material.icons.rounded.Dashboard
 import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.ui.icons.ChevronRightGlyph
@@ -164,6 +167,11 @@ internal fun SettingsContent(
   val compact by prefs.compact.collectAsStateWithLifecycle()
   val panel = LocalPanel.current
   val rows = if (glass) 7 else 6
+  if (LocalAero.current) {
+    AeroSettings(themeMode, transitionMode, appLanguage, versionName, onSelectTheme, onSelectTransition,
+      onOpenLanguages, onBack, modifier, prefs)
+    return
+  }
   if (LocalMetro.current) {
     MetroSettings(themeMode, transitionMode, appLanguage, versionName, onSelectTheme, onSelectTransition,
       onOpenLanguages, onBack, modifier, prefs)
@@ -185,10 +193,11 @@ internal fun SettingsContent(
 
     Heading(R.string.interface_style)
     Options(listOf(
-      Option("Material 3", Icons.Rounded.Category, !glass && !dots && !LocalMetro.current) { prefs.style(Style.Material) },
-      Option("Liquid Glass", Icons.Rounded.BlurOn, glass) { prefs.style(Style.Glass) },
-      Option("Nothing OS", Icons.Rounded.Grain, dots) { prefs.style(Style.Dots) },
-      Option("Metro", Icons.Rounded.Dashboard, LocalMetro.current) { prefs.style(Style.Metro) },
+      Option(Style.Material.title, Icons.Rounded.Category, !glass && !dots) { prefs.style(Style.Material) },
+      Option(Style.Glass.title, Icons.Rounded.BlurOn, glass) { prefs.style(Style.Glass) },
+      Option(Style.Dots.title, Icons.Rounded.Grain, dots) { prefs.style(Style.Dots) },
+      Option(Style.Metro.title, Icons.Rounded.Dashboard, false) { prefs.style(Style.Metro) },
+      Option(Style.Aero.title, Icons.Rounded.DesktopWindows, false) { prefs.style(Style.Aero) },
     ))
     Column(Modifier.padding(top = if (glass) 12.dp else 16.dp), verticalArrangement = gap) {
       if (glass) {
@@ -318,7 +327,7 @@ internal fun settingRadio() = RadioButtonDefaults.colors(
 )
 
 @Composable
-internal fun settingShapes(index: Int, size: Int, paired: Boolean = false) = if (LocalMetro.current) {
+internal fun settingShapes(index: Int, size: Int, paired: Boolean = false) = if (LocalMetro.current || LocalAero.current) {
   val shape = RoundedCornerShape(0.dp)
   ListItemDefaults.segmentedShapes(index, size).copy(shape = shape, selectedShape = shape)
 } else if (LocalDots.current) {
@@ -339,7 +348,8 @@ internal fun SettingIcon(icon: ImageVector) {
 
 @Composable
 internal fun SettingSwitch(checked: Boolean) {
-  if (LocalMetro.current) MetroToggle(checked)
+  if (LocalAero.current) AeroTick(checked)
+  else if (LocalMetro.current) MetroToggle(checked)
   else if (LocalDots.current) {
     Switch(
       checked = checked,
@@ -362,6 +372,8 @@ private fun Options(options: List<Option>) {
     val count = when {
       dots && width < 194f -> 1
       dots && options.size == 3 && width < 282f -> 1
+      options.size == 5 && width < 286f -> 2
+      options.size == 5 && width < 508f -> 3
       options.size == 4 && width < (if (dots) 314f else 400f) -> 2
       else -> options.size
     }
@@ -476,7 +488,8 @@ internal fun SettingsPage(
     modifier = (if (glass) modifier else modifier.nestedScroll(behavior.nestedScrollConnection)).ground(),
     containerColor = MaterialTheme.colorScheme.background.panel(),
     topBar = {
-      if (LocalMetro.current) MetroHeading(stringResource(title), onBack)
+      if (LocalAero.current) AeroHeading(stringResource(title), onBack)
+      else if (LocalMetro.current) MetroHeading(stringResource(title), onBack)
       else if (glass) {
         Row(
           Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))

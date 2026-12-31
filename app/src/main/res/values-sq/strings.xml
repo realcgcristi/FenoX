@@ -486,6 +486,12 @@
     <string name="copy_package">Kopjo emrin e paketës</string>
     <string name="package_copied">Emri i paketës u kopjua</string>
     <string name="transfers">Transferimet e skedarëve</string>
+    <string name="aero_transparency">Tejdukshmëria e dritareve</string>
+    <string name="transfer_more">Më shumë detaje</string>
+    <string name="transfer_less">Më pak detaje</string>
+    <string name="transfer_remaining">Koha e mbetur</string>
+    <string name="transfer_speed">Shpejtësia</string>
+    <string name="transfer_finishing">Po përfundon…</string>
     <string name="transfer_paused">Në pauzë</string>
     <string name="transfer_resume">Rifillo</string>
     <string name="transfer_cancel">Anulo transferimin e %1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Vjollcë</string>
     <string name="metro_teal">Blu në të gjelbër</string>
     <string name="metro_orange">Portokalli</string>
+    <string name="new_aero">provo Aero te cilësimet. zgjidh ngjyrën e xhamit dhe rregullo tejdukshmërinë e dritareve.</string>
+    <string name="new_transfer">prek një transferim për të parë shpejtësinë dhe kohën e mbetur. kopjimi vazhdon edhe nëse e mbyll dritaren.</string>
     <string name="new_metro">provo Metro te cilësimet. zgjidh një ngjyrë theksimi dhe përshtat pllakëzat sipas dëshirës.</string>
     <string name="new_clipboard">mblidh skedarë nga dosje të ndryshme. kopjoji ose zhvendosi të gjithë njëherësh.</string>
     <string name="new_gallery">ruaj paracaktime për imazhet dhe shiko pamjet paraprake të faqeve PDF gjatë lëvizjes.</string>

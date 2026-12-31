@@ -29,6 +29,7 @@ import com.local.filemanager.transfer.Receipts
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.CopyGlyph
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
 import java.text.DateFormat
@@ -44,7 +45,7 @@ internal fun VerifyCopies() {
   val context = LocalContext.current
   var verify by remember { mutableStateOf(Receipts.verify(context)) }
   Row(
-    Modifier.fillMaxWidth().toggleable(verify, role = Role.Switch) {
+    Modifier.fillMaxWidth().toggleable(verify, role = if (LocalAero.current) Role.Checkbox else Role.Switch) {
       verify = it
       context.getSharedPreferences("copy", Context.MODE_PRIVATE).edit().putBoolean("verify", it).apply()
     }.padding(12.dp),
@@ -55,7 +56,8 @@ internal fun VerifyCopies() {
       Text(stringResource(R.string.verify_hint), style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-    Switch(verify, onCheckedChange = null)
+    if (LocalAero.current) AeroCheck(verify, Modifier.size(18.dp))
+    else Switch(verify, onCheckedChange = null)
   }
 }
 
@@ -218,7 +220,8 @@ private fun Resume(job: Receipt, done: () -> Unit) {
       else -> {
         Text(progress.file, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         if (progress.total > 0) {
-          LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
+          if (LocalAero.current) AeroMeter(progress.copy(paused = true), Modifier.height(16.dp))
+          else LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
           Text(progress.bytes, style = MaterialTheme.typography.labelMedium)
         }
         Retry(job, done)

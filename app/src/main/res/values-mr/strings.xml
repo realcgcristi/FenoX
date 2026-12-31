@@ -486,6 +486,12 @@
     <string name="copy_package">पॅकेजचे नाव कॉपी करा</string>
     <string name="package_copied">पॅकेजचे नाव कॉपी केले</string>
     <string name="transfers">फाइल हस्तांतरण</string>
+    <string name="aero_transparency">विंडोची पारदर्शकता</string>
+    <string name="transfer_more">अधिक तपशील</string>
+    <string name="transfer_less">कमी तपशील</string>
+    <string name="transfer_remaining">उर्वरित वेळ</string>
+    <string name="transfer_speed">गती</string>
+    <string name="transfer_finishing">पूर्ण करत आहे…</string>
     <string name="transfer_paused">विराम दिला</string>
     <string name="transfer_resume">हस्तांतरण पुन्हा सुरू करा</string>
     <string name="transfer_cancel">%1$s चे हस्तांतरण रद्द करा</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">जांभळा</string>
     <string name="metro_teal">निळसर हिरवा</string>
     <string name="metro_orange">केशरी</string>
+    <string name="new_aero">सेटिंग्जमध्ये Aero वापरून पाहा. काचेचा रंग निवडा आणि विंडोची पारदर्शकता ठरवा.</string>
+    <string name="new_transfer">गती आणि उर्वरित वेळ पाहण्यासाठी हस्तांतरणावर टॅप करा. विंडो बंद केली तरी फाइली कॉपी होत राहतील.</string>
     <string name="new_metro">सेटिंग्जमध्ये Metro वापरून पाहा. अॅक्सेंट रंग निवडा आणि तुमच्या आवडीनुसार टाइल सानुकूलित करा.</string>
     <string name="new_clipboard">वेगवेगळ्या फोल्डरमधून फाइली गोळा करा. त्या एकाच वेळी कॉपी करा किंवा हलवा.</string>
     <string name="new_gallery">इमेज प्रीसेट सेव्ह करा आणि स्क्रोल करताना PDF पेजचे पूर्वावलोकन पाहा.</string>

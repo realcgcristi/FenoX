@@ -486,6 +486,12 @@
     <string name="copy_package">Kopiér pakkenavn</string>
     <string name="package_copied">Pakkenavnet er kopieret</string>
     <string name="transfers">Filoverførsler</string>
+    <string name="aero_transparency">Vinduers gennemsigtighed</string>
+    <string name="transfer_more">Flere detaljer</string>
+    <string name="transfer_less">Færre detaljer</string>
+    <string name="transfer_remaining">Resterende tid</string>
+    <string name="transfer_speed">Hastighed</string>
+    <string name="transfer_finishing">Afslutter…</string>
     <string name="transfer_paused">Sat på pause</string>
     <string name="transfer_resume">Genoptag</string>
     <string name="transfer_cancel">Annuller overførsel af %1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Lilla</string>
     <string name="metro_teal">Blågrøn</string>
     <string name="metro_orange">Orange</string>
+    <string name="new_aero">prøv Aero i indstillingerne. vælg glassets farve, og juster vinduernes gennemsigtighed.</string>
+    <string name="new_transfer">tryk på en overførsel for at se hastigheden og den resterende tid. kopieringen fortsætter, når du lukker vinduet.</string>
     <string name="new_metro">prøv Metro i indstillingerne. vælg en farve til fremhævning, og tilpas felterne.</string>
     <string name="new_clipboard">saml filer fra forskellige mapper. kopiér eller flyt dem på én gang.</string>
     <string name="new_gallery">gem forudindstillinger for billeder, og se miniaturevisninger af PDF-sider, mens du ruller.</string>

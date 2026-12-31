@@ -480,6 +480,12 @@
     <string name="copy_package">ចម្លងឈ្មោះកញ្ចប់</string>
     <string name="package_copied">ឈ្មោះកញ្ចប់ត្រូវបានចម្លង</string>
     <string name="transfers">ការផ្ទេរឯកសារ</string>
+    <string name="aero_transparency">តម្លាភាពបង្អួច</string>
+    <string name="transfer_more">បង្ហាញព័ត៌មានលម្អិត</string>
+    <string name="transfer_less">លាក់ព័ត៌មានលម្អិត</string>
+    <string name="transfer_remaining">ពេលវេលានៅសល់</string>
+    <string name="transfer_speed">ល្បឿន</string>
+    <string name="transfer_finishing">កំពុងបញ្ចប់…</string>
     <string name="transfer_paused">ផ្អាក</string>
     <string name="transfer_resume">បន្ត</string>
     <string name="transfer_cancel">បោះបង់ការផ្ទេរ %1$s</string>
@@ -792,6 +798,8 @@
     <string name="metro_purple">ស្វាយ</string>
     <string name="metro_teal">បៃតងលាយខៀវ</string>
     <string name="metro_orange">ទឹកក្រូច</string>
+    <string name="new_aero">សាកល្បង Aero ក្នុងការកំណត់។ ជ្រើសរើសពណ៌កញ្ចក់ រួចកែតម្រូវតម្លាភាពបង្អួច។</string>
+    <string name="new_transfer">ចុចលើការផ្ទេរ ដើម្បីមើលល្បឿន និងពេលវេលានៅសល់។ ការចម្លងនៅតែបន្ត ទោះបីជាអ្នកបិទបង្អួចក៏ដោយ។</string>
     <string name="new_metro">សាកល្បង Metro ក្នុងការកំណត់។ ជ្រើសរើសពណ៌រំលេច និងកែតម្រូវក្រឡាតាមចំណូលចិត្ត។</string>
     <string name="new_clipboard">ប្រមូលឯកសារពីថតផ្សេងៗ។ ចម្លង ឬផ្លាស់ទីឯកសារទាំងនោះក្នុងពេលតែមួយ។</string>
     <string name="new_gallery">រក្សាទុកការកំណត់រូបភាពជាមុន និងមើលទំព័រ PDF ជាមុនពេលអ្នករមូរ។</string>

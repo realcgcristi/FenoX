@@ -213,6 +213,12 @@
     <string name="home_reset">Repor atalhos</string>
     <string name="app_info">Informações da aplicação</string>
     <string name="transfers">Transferências de ficheiros</string>
+    <string name="aero_transparency">Transparência das janelas</string>
+    <string name="transfer_more">Mais detalhes</string>
+    <string name="transfer_less">Menos detalhes</string>
+    <string name="transfer_remaining">Tempo restante</string>
+    <string name="transfer_speed">Velocidade</string>
+    <string name="transfer_finishing">A concluir…</string>
     <string name="transfer_stopping">A parar…</string>
     <string name="trash">Reciclagem</string>
     <string name="trash_hint">Os itens na reciclagem continuam a ocupar espaço. Ficam aqui até os restaurar ou eliminar permanentemente.</string>
@@ -457,6 +463,8 @@
     <string name="metro_purple">Roxo</string>
     <string name="metro_teal">Verde-azulado</string>
     <string name="metro_orange">Laranja</string>
+    <string name="new_aero">experimente o Aero nas definições. escolha a cor do vidro e ajuste a transparência das janelas.</string>
+    <string name="new_transfer">toque numa transferência para ver a velocidade e o tempo restante. feche a janela para continuar a copiar em segundo plano.</string>
     <string name="new_metro">experimente o Metro nas definições. escolha uma cor de destaque e personalize os mosaicos.</string>
     <string name="new_clipboard">reúna ficheiros de várias pastas. copie-os ou mova-os de uma só vez.</string>
     <string name="new_gallery">guarde predefinições de imagem e pré-visualize as páginas de um PDF à medida que se desloca pelo documento.</string>

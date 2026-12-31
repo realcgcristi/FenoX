@@ -18,6 +18,9 @@ import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Trash
 import com.local.filemanager.ui.browser.folderLabel
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.AeroButton
+import com.local.filemanager.ui.theme.AeroDialog
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.popup
 import androidx.compose.material3.MaterialTheme
 import java.io.DataInputStream
@@ -146,15 +149,26 @@ internal fun Recovery() {
       busy = false
     }
   }
+  val title = stringResource(R.string.copy_interrupted)
+  val message: @Composable () -> Unit = {
+    val label = stringResource(R.string.copy_unfinished, job.paths.size, folderLabel(job.folder))
+    val partial = if (job.part == null) "" else "\n" + stringResource(R.string.copy_staging)
+    Text(if (failed) stringResource(R.string.paste_error_failed) else label + partial)
+  }
+  if (LocalAero.current) {
+    AeroDialog(title, { jobs = emptyList() }, "ContentCopy", enabled = !busy, buttons = {
+      if (job.paths.isNotEmpty()) AeroButton({ finish(true) }, Modifier, !busy) {
+        Text(stringResource(R.string.folder_retry))
+      }
+      AeroButton({ finish(false) }, Modifier, !busy) { Text(stringResource(R.string.editor_discard)) }
+    }) { message() }
+    return
+  }
   AlertDialog(
     modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
     onDismissRequest = { if (!busy) jobs = emptyList() },
-    title = { Text(stringResource(R.string.copy_interrupted)) },
-    text = {
-      val label = stringResource(R.string.copy_unfinished, job.paths.size, folderLabel(job.folder))
-      val partial = if (job.part == null) "" else "\n" + stringResource(R.string.copy_staging)
-      Text(if (failed) stringResource(R.string.paste_error_failed) else label + partial)
-    },
+    title = { Text(title) },
+    text = message,
     confirmButton = {
       if (job.paths.isNotEmpty()) ActionButton(onClick = { finish(true) }, enabled = !busy) {
         Text(stringResource(R.string.folder_retry))

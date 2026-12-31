@@ -11,6 +11,7 @@ import com.local.filemanager.ui.browser.openFile
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.turnstile
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
@@ -36,6 +37,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
@@ -85,7 +87,8 @@ import com.local.filemanager.ui.browser.BrowserScreen
 import com.local.filemanager.ui.browser.BrowserViewModel
 import com.local.filemanager.ui.browser.TransferBar
 import com.local.filemanager.ui.browser.copyRecovery
-import com.local.filemanager.ui.browser.TransferFeedback
+import com.local.filemanager.ui.browser.AeroFeedback
+import com.local.filemanager.ui.browser.transferFeedback
 import com.local.filemanager.ui.home.Library
 import com.local.filemanager.ui.home.TrashScreen
 import com.local.filemanager.ui.home.Providers
@@ -157,6 +160,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val transfers by TransferService.queue.collectAsStateWithLifecycle()
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
   val metro = LocalMetro.current
+  val aero = LocalAero.current
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
   val recovering = copyRecovery()
   Recovery()
@@ -240,12 +244,14 @@ private fun Destinations(settingsStore: SettingsStore) {
 
   val panel = LocalPanel.current
   val recent = { panel { close -> Opened(settingsStore, ::browse, ::open, close) } }
+  val feedback = transferFeedback(transfers.isNotEmpty())
+  val footer = showMiniPlayer || transfers.isNotEmpty() || showClipboard
   Column(modifier = Modifier.fillMaxSize()) {
     Box(
       modifier = Modifier
         .weight(1f)
         .then(
-          if (showMiniPlayer || transfers.isNotEmpty() || showClipboard) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
+          if (footer || (aero && feedback.currentSnackbarData != null)) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier
         ),
     ) {
       CompositionLocalProvider(
@@ -264,10 +270,10 @@ private fun Destinations(settingsStore: SettingsStore) {
         ),
         modifier = Modifier.fillMaxSize(),
         onBack = { goBack() },
-        transitionSpec = { transitionMode.screenTransition(direction, false, metro) },
-        popTransitionSpec = { transitionMode.screenTransition(direction, true, metro) },
+        transitionSpec = { transitionMode.screenTransition(direction, false, metro, aero, currentKey is Browser) },
+        popTransitionSpec = { transitionMode.screenTransition(direction, true, metro, aero, currentKey is Browser) },
         predictivePopTransitionSpec = { edge ->
-          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true, metro)
+          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true, metro, aero, currentKey is Browser)
         },
         entryProvider =
           entryProvider {
@@ -431,9 +437,10 @@ private fun Destinations(settingsStore: SettingsStore) {
           },
       )
       }
-      TransferFeedback(transfers.isNotEmpty(), Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
+      if (!aero) SnackbarHost(feedback, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
     }
 
+    if (aero) AeroFeedback(feedback, footer)
     if (showClipboard) CompositionLocalProvider(LocalTabs provides tabs) { Clipboard(clipboard) }
     if (transfers.isNotEmpty()) {
       TransferBar(transfers, if (showMiniPlayer) Modifier else Modifier.navigationBarsPadding())
@@ -454,9 +461,21 @@ private fun Destinations(settingsStore: SettingsStore) {
   }
 }
 
-private fun TransitionMode.screenTransition(direction: Int, back: Boolean, metro: Boolean): ContentTransform {
+private fun TransitionMode.screenTransition(
+  direction: Int, back: Boolean, metro: Boolean, aero: Boolean, folder: Boolean,
+): ContentTransform {
   if (this == TransitionMode.Instant) return EnterTransition.None togetherWith ExitTransition.None
   if (metro) return fadeIn(tween(105, 235)) togetherWith fadeOut(tween(110, 169))
+  if (aero) {
+    if (folder) return fadeIn(tween(155)) togetherWith fadeOut(tween(155))
+    val ease = androidx.compose.animation.core.LinearOutSlowInEasing
+    val appear = scaleIn(tween(225, easing = ease), initialScale = .91f) + fadeIn(tween(170)) +
+      slideInVertically(tween(225, easing = ease)) { it / 36 }
+    val vanish = scaleOut(tween(165), targetScale = .92f) + fadeOut(tween(160)) +
+      slideOutVertically(tween(165)) { it / 36 }
+    return if (back) (fadeIn(tween(92)) togetherWith vanish).apply { targetContentZIndex = -1f }
+    else appear togetherWith fadeOut(tween(185, 35))
+  }
   val shift = spring<androidx.compose.ui.unit.IntOffset>(0.95f, 510f)
   val depth = spring<Float>(1f, 480f)
   val reveal = scaleIn(depth, initialScale = 0.96f) + fadeIn(depth)

@@ -486,6 +486,12 @@
     <string name="copy_package">የጥቅል ስም ቅዳ</string>
     <string name="package_copied">የጥቅል ስም ተቀድቷል።</string>
     <string name="transfers">የፋይል ዝውውሮች</string>
+    <string name="aero_transparency">የመስኮት ግልጽነት</string>
+    <string name="transfer_more">ዝርዝሮችን አሳይ</string>
+    <string name="transfer_less">ዝርዝሮችን ደብቅ</string>
+    <string name="transfer_remaining">ቀሪ ጊዜ</string>
+    <string name="transfer_speed">ፍጥነት</string>
+    <string name="transfer_finishing">በማጠናቀቅ ላይ…</string>
     <string name="transfer_paused">ባለበት ቆሟል</string>
     <string name="transfer_resume">ማስተላለፍ ከቆመበት ቀጥል</string>
     <string name="transfer_cancel">የ%1$s ማስተላለፍን ሰርዝ</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">ሐምራዊ</string>
     <string name="metro_teal">ሰማያዊ አረንጓዴ</string>
     <string name="metro_orange">ብርቱካናማ</string>
+    <string name="new_aero">በቅንብሮች ውስጥ Aeroን ይሞክሩ። የመስታወቱን ቀለም ይምረጡና የመስኮቶቹን ግልጽነት ያስተካክሉ።</string>
+    <string name="new_transfer">ፍጥነቱንና ቀሪውን ጊዜ ለማየት ዝውውሩን መታ ያድርጉ። መስኮቱን ቢዘጉትም መቅዳቱ ይቀጥላል።</string>
     <string name="new_metro">በቅንብሮች ውስጥ Metroን ይሞክሩ። የማድመቂያ ቀለም ይምረጡና ንጣፎቹን እንደፈለጉ ያበጁ።</string>
     <string name="new_clipboard">ከተለያዩ አቃፊዎች ፋይሎችን ይሰብስቡ። በአንድ ጊዜ ይቅዱ ወይም ያዛውሩ።</string>
     <string name="new_gallery">የምስል ቅድመ ቅንብሮችን ያስቀምጡ። ሲያሸብልሉ የPDF ገጾችን ቅድመ ዕይታ ይመልከቱ።</string>

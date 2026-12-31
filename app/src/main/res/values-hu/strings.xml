@@ -486,6 +486,12 @@
     <string name="copy_package">Csomagnév másolása</string>
     <string name="package_copied">Csomagnév másolva</string>
     <string name="transfers">Fájlátvitelek</string>
+    <string name="aero_transparency">Ablakok áttetszősége</string>
+    <string name="transfer_more">További részletek</string>
+    <string name="transfer_less">Kevesebb részlet</string>
+    <string name="transfer_remaining">Hátralévő idő</string>
+    <string name="transfer_speed">Sebesség</string>
+    <string name="transfer_finishing">Befejezés…</string>
     <string name="transfer_paused">Szüneteltetve</string>
     <string name="transfer_resume">Folytatás</string>
     <string name="transfer_cancel">Átvitel megszakítása: %1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Lila</string>
     <string name="metro_teal">Kékeszöld</string>
     <string name="metro_orange">Narancssárga</string>
+    <string name="new_aero">próbáld ki az Aero témát a beállításokban. válaszd ki az üveg színét, és állítsd be az ablakok áttetszőségét.</string>
+    <string name="new_transfer">koppints egy fájlátvitelre a sebesség és a hátralévő idő megtekintéséhez. a másolás az ablak bezárása után is folytatódik.</string>
     <string name="new_metro">próbáld ki a Metro témát a beállításokban. válassz kiemelőszínt, és szabd személyre a csempéket.</string>
     <string name="new_clipboard">gyűjts össze fájlokat különböző mappákból. másold vagy helyezd át őket egyszerre.</string>
     <string name="new_gallery">ments el beállításkészleteket a képekhez, és nézd meg a PDF-oldalak előnézetét görgetés közben.</string>

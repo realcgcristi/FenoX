@@ -1,5 +1,11 @@
 <resources>
     <string name="transfers">Transferuri de fișiere</string>
+    <string name="aero_transparency">Transparența ferestrelor</string>
+    <string name="transfer_more">Mai multe detalii</string>
+    <string name="transfer_less">Mai puține detalii</string>
+    <string name="transfer_remaining">Timp rămas</string>
+    <string name="transfer_speed">Viteză</string>
+    <string name="transfer_finishing">Se finalizează…</string>
     <string name="transfer_paused">În pauză</string>
     <string name="transfer_resume">Reia</string>
     <string name="transfer_cancel">Anulează transferul pentru %1$s</string>

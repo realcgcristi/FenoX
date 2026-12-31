@@ -480,6 +480,12 @@
     <string name="copy_package">คัดลอกชื่อแพ็คเกจ</string>
     <string name="package_copied">คัดลอกชื่อแพ็คเกจแล้ว</string>
     <string name="transfers">การถ่ายโอนไฟล์</string>
+    <string name="aero_transparency">ความโปร่งใสของหน้าต่าง</string>
+    <string name="transfer_more">แสดงรายละเอียด</string>
+    <string name="transfer_less">ซ่อนรายละเอียด</string>
+    <string name="transfer_remaining">เวลาที่เหลือ</string>
+    <string name="transfer_speed">ความเร็ว</string>
+    <string name="transfer_finishing">กำลังดำเนินการขั้นสุดท้าย…</string>
     <string name="transfer_paused">หยุดชั่วคราว</string>
     <string name="transfer_resume">ดำเนินการต่อ</string>
     <string name="transfer_cancel">ยกเลิกการโอน %1$s</string>
@@ -792,6 +798,8 @@
     <string name="metro_purple">ม่วง</string>
     <string name="metro_teal">เขียวอมฟ้า</string>
     <string name="metro_orange">ส้ม</string>
+    <string name="new_aero">ลองใช้ Aero ในการตั้งค่า เลือกสีกระจกและปรับความโปร่งใสของหน้าต่าง</string>
+    <string name="new_transfer">แตะรายการถ่ายโอนเพื่อดูความเร็วและเวลาที่เหลือ ปิดหน้าต่างได้เลย ระบบจะคัดลอกไฟล์ต่อไป</string>
     <string name="new_metro">ลองใช้ Metro ในการตั้งค่า เลือกสีเน้นและปรับแต่งไทล์ได้ตามใจ</string>
     <string name="new_clipboard">รวบรวมไฟล์จากหลายโฟลเดอร์ แล้วคัดลอกหรือย้ายทั้งหมดในครั้งเดียว</string>
     <string name="new_gallery">บันทึกค่าที่ตั้งไว้ล่วงหน้าสำหรับรูปภาพและดูตัวอย่างหน้า PDF ขณะเลื่อนดู</string>

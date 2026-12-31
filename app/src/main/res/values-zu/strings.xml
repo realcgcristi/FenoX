@@ -486,6 +486,12 @@
     <string name="copy_package">Kopisha igama lephakheji</string>
     <string name="package_copied">Igama lephakheji likopishiwe</string>
     <string name="transfers">Ukudluliselwa kwamafayela</string>
+    <string name="aero_transparency">Ukukhanya okudlula emawindini</string>
+    <string name="transfer_more">Bonisa imininingwane</string>
+    <string name="transfer_less">Fihla imininingwane</string>
+    <string name="transfer_remaining">Isikhathi esisele</string>
+    <string name="transfer_speed">Isivinini</string>
+    <string name="transfer_finishing">Iyaqedela…</string>
     <string name="transfer_paused">Kumiswe isikhashana</string>
     <string name="transfer_resume">Qhubeka</string>
     <string name="transfer_cancel">Khansela ukudluliswa kwe-%1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Okunsomi</string>
     <string name="metro_teal">Okuluhlaza okusasibhakabhaka nokotshani</string>
     <string name="metro_orange">Okuwolintshi</string>
+    <string name="new_aero">zama i-Aero kuzilungiselelo. khetha umbala wengilazi bese ulungisa ukuthi ubona kangakanani ngale kwamawindi.</string>
+    <string name="new_transfer">thepha ukudluliselwa kwefayela ukuze ubone isivinini nesikhathi esisele. ukukopisha kuyaqhubeka ngisho noma uvala iwindi.</string>
     <string name="new_metro">zama i-Metro kuzilungiselelo. khetha umbala wokugqamisa bese wenza amathayela afanele wena.</string>
     <string name="new_clipboard">qoqa amafayela kumafolda ahlukene. wakopishe noma uwahambise wonke ngesikhathi esisodwa.</string>
     <string name="new_gallery">londoloza izilungiselelo zezithombe futhi uhlole kuqala amakhasi e-PDF njengoba uskrola.</string>

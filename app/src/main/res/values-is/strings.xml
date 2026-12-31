@@ -486,6 +486,12 @@
     <string name="copy_package">Afrita heiti pakka</string>
     <string name="package_copied">Heiti pakka afritað</string>
     <string name="transfers">Skráaflutningar</string>
+    <string name="aero_transparency">Gagnsæi glugga</string>
+    <string name="transfer_more">Sýna upplýsingar</string>
+    <string name="transfer_less">Fela upplýsingar</string>
+    <string name="transfer_remaining">Tími eftir</string>
+    <string name="transfer_speed">Hraði</string>
+    <string name="transfer_finishing">Lýk við…</string>
     <string name="transfer_paused">Í hléi</string>
     <string name="transfer_resume">Halda áfram</string>
     <string name="transfer_cancel">Hætta við flutning á %1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Fjólublár</string>
     <string name="metro_teal">Blágrænn</string>
     <string name="metro_orange">Appelsínugulur</string>
+    <string name="new_aero">Prófaðu Aero í stillingum. Veldu lit á glerið og stilltu gagnsæi glugganna.</string>
+    <string name="new_transfer">Pikkaðu á skráaflutning til að sjá hraðann og hvað er langt eftir. Afritun heldur áfram þótt þú lokir glugganum.</string>
     <string name="new_metro">Prófaðu Metro í stillingum. Veldu áherslulit og sérsníddu flísarnar.</string>
     <string name="new_clipboard">Safnaðu skrám úr mismunandi möppum. Afritaðu þær eða færðu í einu lagi.</string>
     <string name="new_gallery">Vistaðu forstillingar fyrir myndir og forskoðaðu PDF-síður á meðan þú flettir.</string>

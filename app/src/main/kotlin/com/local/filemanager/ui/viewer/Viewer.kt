@@ -58,6 +58,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.AeroHeading
+import androidx.compose.foundation.layout.RowScope
+import com.local.filemanager.ui.theme.AeroStrip
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -213,11 +217,81 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
     modifier = if (searching) Modifier.imePadding() else Modifier,
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
+      val commands: @Composable RowScope.() -> Unit = {
+        if (reader != null) {
+          IconButton(onClick = { searching = true }, modifier = Modifier.crystal()) {
+            Icon(Icons.Rounded.Search, stringResource(R.string.reader_find))
+          }
+          IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
+            Icon(Icons.Rounded.Edit, stringResource(R.string.pdf_edit))
+          }
+        }
+        if (image != null || reader != null) {
+          IconButton(onClick = { reading = page }, modifier = Modifier.crystal()) {
+            Icon(Icons.Rounded.DocumentScanner, stringResource(R.string.ocr_read))
+          }
+        }
+        if (image != null) ZoomButton(zoom)
+        Box {
+          var menu by remember { mutableStateOf(false) }
+          IconButton(onClick = { menu = true }, modifier = Modifier.crystal()) {
+            Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
+          }
+          ActionMenu(menu, { menu = false }) {
+            if (reader != null) {
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.bookmarks)) },
+                leadingIcon = { Icon(Icons.Rounded.Bookmarks, null) },
+                onClick = { menu = false; reader.picker = Reader.Picker.Bookmarks },
+              )
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.pdf_compress)) },
+                leadingIcon = { Icon(Icons.Rounded.Compress, null) },
+                onClick = { menu = false; tool = false },
+              )
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.pdf_searchable)) },
+                leadingIcon = { Icon(Icons.Rounded.TextSnippet, null) },
+                onClick = { menu = false; tool = true },
+              )
+              val reset = reader.scale > 1f
+              DropdownMenuItem(
+                text = { Text(stringResource(if (reset) R.string.viewer_fit else R.string.viewer_zoom)) },
+                leadingIcon = { Icon(if (reset) Icons.Rounded.FitScreen else Icons.Rounded.ZoomIn, null) },
+                onClick = { menu = false; reader.toggleZoom() },
+              )
+            }
+            if (image != null) DropdownMenuItem(
+              text = { Text(stringResource(R.string.image_metadata)) },
+              leadingIcon = { Icon(Icons.Rounded.Info, null) },
+              onClick = { menu = false; details = true },
+            )
+            if (image != null) DropdownMenuItem(
+              text = { Text(stringResource(R.string.redact_copy)) },
+              leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) },
+              onClick = { menu = false; redacting = true },
+            )
+            DropdownMenuItem(
+              text = { Text(stringResource(R.string.action_share)) },
+              leadingIcon = { Icon(Icons.Rounded.Share, null) },
+              onClick = { menu = false; launch(true) },
+            )
+            DropdownMenuItem(
+              text = { Text(stringResource(R.string.action_open_with)) },
+              leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
+              onClick = { menu = false; launch(false) },
+            )
+          }
+        }
+      }
       if (reader != null && searching) {
         PdfSearch(file, reader, { searching = false }) {
           searching = false
           tool = true
         }
+      } else if (LocalAero.current) Column {
+        AeroHeading(file.name, onBack, if (reader == null) "Image" else "Article")
+        AeroStrip { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, content = commands) }
       } else TopAppBar(
         modifier = if (glass) {
           Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets)
@@ -232,73 +306,7 @@ fun Viewer(path: String, onBack: () -> Unit, initialPage: Int, open: (String) ->
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.player_back))
           }
         },
-        actions = {
-          if (reader != null) {
-            IconButton(onClick = { searching = true }, modifier = Modifier.crystal()) {
-              Icon(Icons.Rounded.Search, stringResource(R.string.reader_find))
-            }
-            IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
-              Icon(Icons.Rounded.Edit, stringResource(R.string.pdf_edit))
-            }
-          }
-          if (image != null || reader != null) {
-            IconButton(onClick = { reading = page }, modifier = Modifier.crystal()) {
-              Icon(Icons.Rounded.DocumentScanner, stringResource(R.string.ocr_read))
-            }
-          }
-          if (image != null) ZoomButton(zoom)
-          Box {
-            var menu by remember { mutableStateOf(false) }
-            IconButton(onClick = { menu = true }, modifier = Modifier.crystal()) {
-              Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
-            }
-            ActionMenu(menu, { menu = false }) {
-              if (reader != null) {
-                DropdownMenuItem(
-                  text = { Text(stringResource(R.string.bookmarks)) },
-                  leadingIcon = { Icon(Icons.Rounded.Bookmarks, null) },
-                  onClick = { menu = false; reader.picker = Reader.Picker.Bookmarks },
-                )
-                DropdownMenuItem(
-                  text = { Text(stringResource(R.string.pdf_compress)) },
-                  leadingIcon = { Icon(Icons.Rounded.Compress, null) },
-                  onClick = { menu = false; tool = false },
-                )
-                DropdownMenuItem(
-                  text = { Text(stringResource(R.string.pdf_searchable)) },
-                  leadingIcon = { Icon(Icons.Rounded.TextSnippet, null) },
-                  onClick = { menu = false; tool = true },
-                )
-                val reset = reader.scale > 1f
-                DropdownMenuItem(
-                  text = { Text(stringResource(if (reset) R.string.viewer_fit else R.string.viewer_zoom)) },
-                  leadingIcon = { Icon(if (reset) Icons.Rounded.FitScreen else Icons.Rounded.ZoomIn, null) },
-                  onClick = { menu = false; reader.toggleZoom() },
-                )
-              }
-              if (image != null) DropdownMenuItem(
-                text = { Text(stringResource(R.string.image_metadata)) },
-                leadingIcon = { Icon(Icons.Rounded.Info, null) },
-                onClick = { menu = false; details = true },
-              )
-              if (image != null) DropdownMenuItem(
-                text = { Text(stringResource(R.string.redact_copy)) },
-                leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) },
-                onClick = { menu = false; redacting = true },
-              )
-              DropdownMenuItem(
-                text = { Text(stringResource(R.string.action_share)) },
-                leadingIcon = { Icon(Icons.Rounded.Share, null) },
-                onClick = { menu = false; launch(true) },
-              )
-              DropdownMenuItem(
-                text = { Text(stringResource(R.string.action_open_with)) },
-                leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
-                onClick = { menu = false; launch(false) },
-              )
-            }
-          }
-        },
+        actions = commands,
       )
     },
     bottomBar = {
@@ -410,7 +418,7 @@ internal fun Pages(
   Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(padding), contentAlignment = Alignment.Center) {
     Surface(
       modifier = Modifier.widthIn(max = 520.dp).then(modifier),
-      shape = if (LocalMetro.current) MaterialTheme.shapes.large else RoundedCornerShape(32.dp),
+      shape = if (LocalMetro.current || LocalAero.current) MaterialTheme.shapes.large else RoundedCornerShape(32.dp),
       color = if (LocalGlass.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
     ) {
       Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {

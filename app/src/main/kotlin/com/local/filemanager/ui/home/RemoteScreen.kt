@@ -37,7 +37,6 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import com.local.filemanager.ui.icons.Icon
@@ -72,7 +71,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.popup
-import com.local.filemanager.ui.theme.actionColors
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.Remote
@@ -91,6 +89,9 @@ import com.local.filemanager.ui.icons.FileKind
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.theme.AeroCommand
+import com.local.filemanager.ui.theme.AeroHeading
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
@@ -293,7 +294,16 @@ internal fun RemoteScreen(
     containerColor = MaterialTheme.colorScheme.background.panel(),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      CompactBar(
+      if (LocalAero.current) {
+        AeroHeading(state.path.lastOrNull() ?: stringResource(R.string.cat_remote_storage), ::back, "Lan") {
+          if (connected) {
+            Reload({ state.browse() }, !state.busy)
+            AeroCommand(R.string.remote_disconnect, state::disconnect, !state.busy) {
+              Icon(Icons.AutoMirrored.Rounded.Logout, null)
+            }
+          }
+        }
+      } else CompactBar(
         title = {
           Text(state.path.lastOrNull() ?: stringResource(R.string.cat_remote_storage),
             maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
@@ -330,8 +340,7 @@ internal fun RemoteScreen(
           )
           FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(
-              modifier = Modifier.crystal(selected = true), colors = actionColors(),
+            HomeButton(
               onClick = { upload.launch(arrayOf("*/*")) },
             ) {
               Icon(Icons.Rounded.Upload, null)
@@ -480,10 +489,7 @@ private fun Login(state: Connection) {
       "smb" -> host.substringAfter('/', "").isNotBlank() && state.username.substringAfter('\\').isNotBlank()
       else -> true
     }
-    Button(
-      onClick = { state.browse() }, enabled = ready,
-      modifier = Modifier.fillMaxWidth().crystal(selected = ready), colors = actionColors(),
-    ) {
+    HomeButton(onClick = { state.browse() }, enabled = ready, modifier = Modifier.fillMaxWidth()) {
       Text(stringResource(R.string.remote_connect))
     }
   }

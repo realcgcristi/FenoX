@@ -27,12 +27,18 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.ui.theme.FmTextPrimary
+import com.local.filemanager.ui.theme.AeroDialog
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.crystal
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+  if (LocalAero.current) {
+    AeroDialog(title, dismiss, content = content)
+    return
+  }
   val shape = if (LocalMetro.current) RoundedCornerShape(0.dp) else RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
   ModalBottomSheet(
     onDismissRequest = dismiss,
@@ -61,9 +67,11 @@ internal fun SheetAction(
   onClick: () -> Unit,
 ) {
   val shape = RoundedCornerShape(if (LocalMetro.current) 0.dp else 18.dp)
+  val surface = if (LocalAero.current) Modifier.aeroPress(onClick).padding(horizontal = 8.dp, vertical = 7.dp)
+    else Modifier.clip(shape).crystal(shape).clickable(role = Role.Button, onClick = onClick)
+      .padding(horizontal = 16.dp, vertical = 10.dp)
   Row(
-    Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape).crystal(shape)
-      .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
+    Modifier.fillMaxWidth().heightIn(min = if (LocalAero.current) 48.dp else 52.dp).then(surface),
     horizontalArrangement = Arrangement.spacedBy(18.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {

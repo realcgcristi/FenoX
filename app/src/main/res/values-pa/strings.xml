@@ -486,6 +486,12 @@
     <string name="copy_package">ਪੈਕੇਜ ਦਾ ਨਾਮ ਕਾਪੀ ਕਰੋ</string>
     <string name="package_copied">ਪੈਕੇਜ ਦਾ ਨਾਮ ਕਾਪੀ ਕੀਤਾ ਗਿਆ</string>
     <string name="transfers">ਫਾਈਲ ਟ੍ਰਾਂਸਫਰ</string>
+    <string name="aero_transparency">ਵਿੰਡੋ ਦੀ ਪਾਰਦਰਸ਼ਤਾ</string>
+    <string name="transfer_more">ਹੋਰ ਵੇਰਵੇ</string>
+    <string name="transfer_less">ਘੱਟ ਵੇਰਵੇ</string>
+    <string name="transfer_remaining">ਬਾਕੀ ਸਮਾਂ</string>
+    <string name="transfer_speed">ਗਤੀ</string>
+    <string name="transfer_finishing">ਪੂਰਾ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
     <string name="transfer_paused">ਰੋਕਿਆ ਗਿਆ</string>
     <string name="transfer_resume">ਟ੍ਰਾਂਸਫਰ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="transfer_cancel">%1$s ਦਾ ਤਬਾਦਲਾ ਰੱਦ ਕਰੋ</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">ਜਾਮਣੀ</string>
     <string name="metro_teal">ਨੀਲ-ਹਰਾ</string>
     <string name="metro_orange">ਸੰਤਰੀ</string>
+    <string name="new_aero">ਸੈਟਿੰਗਾਂ ਵਿੱਚ Aero ਅਜ਼ਮਾਓ। ਸ਼ੀਸ਼ੇ ਦਾ ਰੰਗ ਚੁਣੋ ਅਤੇ ਵਿੰਡੋ ਦੀ ਪਾਰਦਰਸ਼ਤਾ ਸੈੱਟ ਕਰੋ।</string>
+    <string name="new_transfer">ਗਤੀ ਅਤੇ ਬਾਕੀ ਸਮਾਂ ਦੇਖਣ ਲਈ ਟ੍ਰਾਂਸਫਰ ’ਤੇ ਟੈਪ ਕਰੋ। ਵਿੰਡੋ ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਫ਼ਾਈਲਾਂ ਕਾਪੀ ਹੁੰਦੀਆਂ ਰਹਿਣਗੀਆਂ।</string>
     <string name="new_metro">ਸੈਟਿੰਗਾਂ ਵਿੱਚ Metro ਅਜ਼ਮਾਓ। ਉਭਾਰਨ ਵਾਲਾ ਰੰਗ ਚੁਣੋ ਅਤੇ ਟਾਈਲਾਂ ਨੂੰ ਆਪਣੀ ਪਸੰਦ ਮੁਤਾਬਕ ਸਜਾਓ।</string>
     <string name="new_clipboard">ਵੱਖ-ਵੱਖ ਫੋਲਡਰਾਂ ਤੋਂ ਫ਼ਾਈਲਾਂ ਇਕੱਠੀਆਂ ਕਰੋ। ਸਾਰੀਆਂ ਨੂੰ ਇੱਕੋ ਵਾਰ ਕਾਪੀ ਕਰੋ ਜਾਂ ਕਿਸੇ ਹੋਰ ਥਾਂ ਲਿਜਾਓ।</string>
     <string name="new_gallery">ਤਸਵੀਰਾਂ ਦੇ ਪ੍ਰੀਸੈੱਟ ਰੱਖਿਅਤ ਕਰੋ ਅਤੇ ਸਕ੍ਰੋਲ ਕਰਦੇ ਸਮੇਂ PDF ਪੰਨਿਆਂ ਦੀ ਝਲਕ ਦੇਖੋ।</string>

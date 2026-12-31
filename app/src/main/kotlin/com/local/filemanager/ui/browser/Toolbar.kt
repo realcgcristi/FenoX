@@ -84,9 +84,14 @@ internal fun picks(): List<Pick> {
 internal fun tools(settings: SettingsStore): List<Tool> {
   val names by settings.toolbar.collectAsStateWithLifecycle()
   val metro = LocalMetro.current
-  return remember(names, metro) {
+  val aero = LocalAero.current
+  return remember(names, metro, aero) {
     names?.mapNotNull { name -> Tool.entries.find { it.name == name } }
-      ?: if (metro) listOf(Tool.Folder, Tool.Select, Tool.Sort, Tool.Search) else Tool.entries.take(4)
+      ?: when {
+        metro -> listOf(Tool.Folder, Tool.Select, Tool.Sort, Tool.Search)
+        aero -> listOf(Tool.Tabs, Tool.Recent, Tool.Panes, Tool.Refresh, Tool.Settings)
+        else -> Tool.entries.take(4)
+      }
   }
 }
 
@@ -133,6 +138,16 @@ internal fun Toolbar(
     Tool.Select -> selectable
     Tool.Folder, Tool.File, Tool.Panes -> writable
     else -> true
+  }
+  if (LocalAero.current) {
+    AeroToolbar {
+      for (tool in tools) {
+        AeroCommand(tool.title, { perform(tool) }, available(tool)) {
+          Icon(tool.icon, null, Modifier.size(24.dp))
+        }
+      }
+    }
+    return
   }
   if (LocalMetro.current) {
     MetroBar(menuOpen = menuOpen, onMore = more) {

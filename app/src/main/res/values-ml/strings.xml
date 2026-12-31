@@ -486,6 +486,12 @@
     <string name="copy_package">പാക്കേജിൻ്റെ പേര് പകർത്തുക</string>
     <string name="package_copied">പാക്കേജിൻ്റെ പേര് പകർത്തി</string>
     <string name="transfers">ഫയൽ കൈമാറ്റങ്ങൾ</string>
+    <string name="aero_transparency">വിൻഡോയുടെ സുതാര്യത</string>
+    <string name="transfer_more">വിശദാംശങ്ങൾ കാണിക്കുക</string>
+    <string name="transfer_less">വിശദാംശങ്ങൾ മറയ്ക്കുക</string>
+    <string name="transfer_remaining">ശേഷിക്കുന്ന സമയം</string>
+    <string name="transfer_speed">വേഗത</string>
+    <string name="transfer_finishing">പൂർത്തിയാക്കുന്നു…</string>
     <string name="transfer_paused">താൽക്കാലികമായി നിർത്തി</string>
     <string name="transfer_resume">കൈമാറ്റം പുനരാരംഭിക്കുക</string>
     <string name="transfer_cancel">%1$s-ൻ്റെ കൈമാറ്റം റദ്ദാക്കുക</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">പർപ്പിൾ</string>
     <string name="metro_teal">നീലകലർന്ന പച്ച</string>
     <string name="metro_orange">ഓറഞ്ച്</string>
+    <string name="new_aero">ക്രമീകരണങ്ങളിൽ Aero പരീക്ഷിക്കുക. ഗ്ലാസിന്റെ നിറം തിരഞ്ഞെടുത്ത് വിൻഡോയുടെ സുതാര്യത ക്രമീകരിക്കുക.</string>
+    <string name="new_transfer">വേഗതയും ശേഷിക്കുന്ന സമയവും കാണാൻ ഫയൽ കൈമാറ്റത്തിൽ ടാപ്പ് ചെയ്യുക. വിൻഡോ അടച്ചാലും പകർത്തൽ തുടരും.</string>
     <string name="new_metro">ക്രമീകരണങ്ങളിൽ Metro പരീക്ഷിക്കുക. ഊന്നൽ നിറം തിരഞ്ഞെടുത്ത് ടൈലുകൾ ഇഷ്ടാനുസരണം മാറ്റുക.</string>
     <string name="new_clipboard">വിവിധ ഫോൾഡറുകളിൽ നിന്ന് ഫയലുകൾ ശേഖരിക്കുക. എല്ലാം ഒറ്റയടിക്ക് പകർത്തുകയോ നീക്കുകയോ ചെയ്യുക.</string>
     <string name="new_gallery">ചിത്രങ്ങളുടെ പ്രീസെറ്റുകൾ സംരക്ഷിക്കുകയും സ്ക്രോൾ ചെയ്യുമ്പോൾ PDF പേജുകളുടെ പ്രിവ്യൂ കാണുകയും ചെയ്യാം.</string>

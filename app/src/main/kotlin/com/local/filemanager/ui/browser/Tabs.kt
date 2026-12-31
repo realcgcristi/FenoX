@@ -23,6 +23,8 @@ import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.LocalMotion
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.aeroItem
 import com.local.filemanager.ui.theme.panel
 import java.io.File
 import org.json.JSONArray
@@ -159,15 +161,18 @@ internal fun TabStrip(tabs: Tabs) {
       items(tabs.entries, key = { it.tab }) { tab ->
         val active = tab.tab == tabs.active
         val colors = MaterialTheme.colorScheme
-        val shape = RoundedCornerShape(18.dp)
+        val aero = LocalAero.current
+        val shape = RoundedCornerShape(if (aero) 3.dp else 18.dp)
         Surface(
           selected = active, onClick = { tabs.switch(tab) }, shape = shape,
-          modifier = Modifier.crystal(shape, active),
-          color = (if (active) colors.primary else colors.surfaceContainerHigh).panel(),
-          contentColor = if (active) colors.onPrimary else colors.onSurface,
+          modifier = if (aero) Modifier.aeroItem(active) else Modifier.crystal(shape, active),
+          color = if (aero) androidx.compose.ui.graphics.Color.Transparent
+            else (if (active) colors.primary else colors.surfaceContainerHigh).panel(),
+          contentColor = if (active && !aero) colors.onPrimary else colors.onSurface,
         ) {
           Row(Modifier.heightIn(min = 48.dp).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             val name = tab.title()
+            if (aero) Icon(Icons.Rounded.Folder, null, Modifier.padding(end = 6.dp).size(20.dp))
             Text(name, Modifier.widthIn(max = 155.dp), maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
               style = MaterialTheme.typography.labelLarge)
             IconButton({ tabs.close(tab.tab) }) {

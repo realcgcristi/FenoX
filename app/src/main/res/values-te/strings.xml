@@ -486,6 +486,12 @@
     <string name="copy_package">ప్యాకేజీ పేరును కాపీ చేయండి</string>
     <string name="package_copied">ప్యాకేజీ పేరు కాపీ చేయబడింది</string>
     <string name="transfers">ఫైల్ బదిలీలు</string>
+    <string name="aero_transparency">విండో పారదర్శకత</string>
+    <string name="transfer_more">వివరాలు చూపించు</string>
+    <string name="transfer_less">వివరాలు దాచు</string>
+    <string name="transfer_remaining">మిగిలిన సమయం</string>
+    <string name="transfer_speed">వేగం</string>
+    <string name="transfer_finishing">పూర్తి చేస్తోంది…</string>
     <string name="transfer_paused">పాజ్ చేయబడింది</string>
     <string name="transfer_resume">బదిలీని పునఃప్రారంభించండి</string>
     <string name="transfer_cancel">%1$s బదిలీని రద్దు చేయండి</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">ఊదా</string>
     <string name="metro_teal">నీలి ఆకుపచ్చ</string>
     <string name="metro_orange">నారింజ</string>
+    <string name="new_aero">సెట్టింగ్‌లలో Aeroని ప్రయత్నించండి. గాజు రంగును ఎంచుకుని విండో పారదర్శకతను సర్దుబాటు చేయండి.</string>
+    <string name="new_transfer">వేగం, మిగిలిన సమయం చూడటానికి ఫైల్ బదిలీపై నొక్కండి. విండోను మూసినా కాపీ చేయడం కొనసాగుతుంది.</string>
     <string name="new_metro">సెట్టింగ్‌లలో Metroని ప్రయత్నించండి. హైలైట్ రంగును ఎంచుకుని టైల్‌లను మీకు నచ్చినట్లు మార్చుకోండి.</string>
     <string name="new_clipboard">వేర్వేరు ఫోల్డర్‌ల నుండి ఫైల్‌లను సేకరించండి. అన్నింటినీ ఒకేసారి కాపీ చేయండి లేదా తరలించండి.</string>
     <string name="new_gallery">చిత్రాల ప్రీసెట్‌లను సేవ్ చేయండి, స్క్రోల్ చేస్తున్నప్పుడు PDF పేజీల ప్రివ్యూలను చూడండి.</string>

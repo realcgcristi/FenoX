@@ -486,6 +486,12 @@
     <string name="copy_package">தொகுப்பின் பெயரை நகலெடுக்கவும்</string>
     <string name="package_copied">தொகுப்பின் பெயர் நகலெடுக்கப்பட்டது</string>
     <string name="transfers">கோப்பு இடமாற்றங்கள்</string>
+    <string name="aero_transparency">சாளரத்தின் வெளிப்படைத்தன்மை</string>
+    <string name="transfer_more">விவரங்களைக் காட்டு</string>
+    <string name="transfer_less">விவரங்களை மறை</string>
+    <string name="transfer_remaining">மீதமுள்ள நேரம்</string>
+    <string name="transfer_speed">வேகம்</string>
+    <string name="transfer_finishing">நிறைவு செய்கிறது…</string>
     <string name="transfer_paused">இடைநிறுத்தப்பட்டது</string>
     <string name="transfer_resume">பரிமாற்றத்தை மீண்டும் தொடங்கவும்</string>
     <string name="transfer_cancel">%1$s பரிமாற்றத்தை ரத்துசெய்</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">ஊதா</string>
     <string name="metro_teal">நீலப்பச்சை</string>
     <string name="metro_orange">ஆரஞ்சு</string>
+    <string name="new_aero">அமைப்புகளில் Aeroவை முயன்று பாருங்கள். கண்ணாடியின் நிறத்தைத் தேர்வுசெய்து சாளரத்தின் வெளிப்படைத்தன்மையை மாற்றுங்கள்.</string>
+    <string name="new_transfer">வேகத்தையும் மீதமுள்ள நேரத்தையும் பார்க்கக் கோப்பு இடமாற்றத்தைத் தட்டுங்கள். சாளரத்தை மூடினாலும் நகலெடுப்பது தொடரும்.</string>
     <string name="new_metro">அமைப்புகளில் Metroவை முயன்று பாருங்கள். சிறப்பு நிறத்தைத் தேர்வுசெய்து டைல்களை விருப்பப்படி மாற்றுங்கள்.</string>
     <string name="new_clipboard">வெவ்வேறு ஃபோல்டர்களிலிருந்து கோப்புகளைச் சேகரியுங்கள். அனைத்தையும் ஒரே நேரத்தில் நகலெடுக்கலாம் அல்லது நகர்த்தலாம்.</string>
     <string name="new_gallery">படங்களுக்கான முன்னமைவுகளைச் சேமிக்கலாம். ஸ்க்ரோல் செய்யும்போதே PDF பக்கங்களின் முன்னோட்டத்தைக் காணலாம்.</string>

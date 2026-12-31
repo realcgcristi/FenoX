@@ -107,6 +107,16 @@ import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.settings.MetroHeading
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.AeroHeading
+import com.local.filemanager.ui.theme.AeroCommand
+import com.local.filemanager.ui.icons.AeroIcon
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import com.local.filemanager.ui.theme.MetroBar
 import com.local.filemanager.ui.theme.MetroButton
 import com.local.filemanager.ui.theme.tilt
@@ -227,7 +237,9 @@ internal fun AnalysisContent(
       } else bottom()
     },
     topBar = {
-      if (metro) MetroHeading(stringResource(R.string.cat_storage_analysis), onBack)
+      if (LocalAero.current) AeroHeading(stringResource(R.string.cat_storage_analysis), onBack, "PhoneAndroid") {
+        AeroCommand(R.string.rescan, onRefresh, ready && state.hasAccess) { AeroIcon("Refresh") }
+      } else if (metro) MetroHeading(stringResource(R.string.cat_storage_analysis), onBack)
       else if (LocalGlass.current) {
         GlassBar(
           backdrop, stringResource(R.string.cat_storage_analysis), onBack,
@@ -302,7 +314,8 @@ private fun AnalysisBody(
   val dots = LocalDots.current
   val metro = LocalMetro.current
   val inset = if (metro) 18.dp else 16.dp
-  val rows = ListItemDefaults.segmentedColors(containerColor = if (metro) colors.surface else colors.surfaceContainer.panel())
+  val aero = LocalAero.current
+  val rows = ListItemDefaults.segmentedColors(containerColor = if (metro || aero) colors.surface else colors.surfaceContainer.panel())
   val sizeStyle = type.labelLarge.copy(fontFeatureSettings = "tnum")
   LazyColumn(
     modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
@@ -310,6 +323,10 @@ private fun AnalysisBody(
     verticalArrangement = Arrangement.spacedBy(2.dp),
   ) {
     item {
+      if (aero && storage.totalBytes > 0) {
+        Disk(storage)
+        return@item
+      }
       if (metro) {
         Phone(storage)
         return@item
@@ -373,7 +390,7 @@ private fun AnalysisBody(
             ChevronRightGlyph()
           }
         },
-      ) { Text(stringResource(page.title), style = type.titleMedium) }
+      ) { Text(stringResource(page.title), style = type.titleMedium, color = if (aero) colors.primary else Color.Unspecified) }
     }
     if (dots) item { Shortcuts(shortcuts, stats.large.sizeBytes, onSelect) }
     item {
@@ -473,6 +490,45 @@ private fun AnalysisBody(
     }
     if (stats.cacheEntries.size > 3) item {
       MoreButton(moreCache) { moreCache = !moreCache }
+    }
+  }
+}
+
+@Composable
+private fun Disk(info: StorageInfo) {
+  val used = Color(0xFF274ADD)
+  val free = Color(0xFFCC47CD)
+  val colors = MaterialTheme.colorScheme
+  val usage = stringResource(R.string.storage_used_percent, info.usedPercent)
+  val occupied = stringResource(R.string.storage_usage, formatSize(info.usedBytes), formatSize(info.totalBytes))
+  val space = stringResource(R.string.analysis_free_space, formatSize(info.freeBytes))
+  Column(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+      AeroIcon("PhoneAndroid", Modifier.size(44.dp))
+      Text(stringResource(R.string.cat_internal_storage), style = MaterialTheme.typography.titleLarge, color = colors.primary)
+    }
+    androidx.compose.material3.HorizontalDivider(color = colors.outlineVariant)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+      Canvas(Modifier.weight(.41f).height(90.dp)) {
+        val ratio = (info.usedBytes.toDouble() / info.totalBytes).coerceIn(0.0, 1.0).toFloat()
+        val body = Size(size.width, minOf(size.width * .49f, size.height * .8f))
+        val top = Offset(0f, (size.height - body.height) / 2f - 3.dp.toPx())
+        val base = top + Offset(0f, 7.dp.toPx())
+        drawOval(Color(0xFF7F2182), base, body)
+        drawRect(Color(0xFF7F2182), top + Offset(0f, body.height / 2f), Size(body.width, base.y - top.y))
+        drawOval(free, top, body)
+        drawArc(used, 180f, ratio * 360f, true, top, body)
+        drawOval(Color(0xFF512359), top, body, style = Stroke(1f))
+      }
+      Column(Modifier.weight(.59f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        for ((swatch, text) in listOf(used to usage, free to space)) {
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Spacer(Modifier.size(13.dp).background(swatch))
+            Text(text, style = MaterialTheme.typography.bodyMedium)
+          }
+        }
+        Text(occupied, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+      }
     }
   }
 }

@@ -553,6 +553,8 @@
     <string name="metro_purple">Фиолетовый</string>
     <string name="metro_teal">Бирюзовый</string>
     <string name="metro_orange">Оранжевый</string>
+    <string name="new_aero">попробуйте Aero в настройках. выберите цвет стекла и настройте прозрачность окон.</string>
+    <string name="new_transfer">нажмите на передачу, чтобы увидеть скорость и оставшееся время. если закрыть окно, копирование продолжится.</string>
     <string name="new_metro">попробуйте Metro в настройках. выберите цвет акцента и настройте плитки под себя.</string>
     <string name="new_clipboard">соберите файлы из разных папок. скопируйте или переместите их за один раз.</string>
     <string name="new_gallery">сохраняйте предустановки для изображений и просматривайте миниатюры страниц PDF при прокрутке.</string>

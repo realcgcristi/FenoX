@@ -535,6 +535,8 @@
     <string name="metro_purple">紫色</string>
     <string name="metro_teal">青绿色</string>
     <string name="metro_orange">橙色</string>
+    <string name="new_aero">在设置中试试 Aero。选个玻璃颜色，调节窗口透明度。</string>
+    <string name="new_transfer">点按传输任务即可查看速度和剩余时间。关闭窗口后，文件仍会继续复制。</string>
     <string name="new_metro">在设置中试试 Metro。选择强调色，打造个性化磁贴。</string>
     <string name="new_clipboard">从不同文件夹收集文件，一次性复制或移动。</string>
     <string name="new_gallery">保存图像预设，滚动时预览 PDF 页面。</string>

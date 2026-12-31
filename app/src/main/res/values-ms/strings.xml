@@ -480,6 +480,12 @@
     <string name="copy_package">Salin nama pakej</string>
     <string name="package_copied">Nama pakej disalin</string>
     <string name="transfers">Pemindahan fail</string>
+    <string name="aero_transparency">Ketelusan tetingkap</string>
+    <string name="transfer_more">Tunjukkan butiran</string>
+    <string name="transfer_less">Sembunyikan butiran</string>
+    <string name="transfer_remaining">Baki masa</string>
+    <string name="transfer_speed">Kelajuan</string>
+    <string name="transfer_finishing">Menyelesaikan…</string>
     <string name="transfer_paused">Dijeda</string>
     <string name="transfer_resume">Sambung semula</string>
     <string name="transfer_cancel">Batalkan pemindahan %1$s</string>
@@ -792,6 +798,8 @@
     <string name="metro_purple">Ungu</string>
     <string name="metro_teal">Hijau kebiruan</string>
     <string name="metro_orange">Jingga</string>
+    <string name="new_aero">Cuba Aero dalam tetapan. Pilih warna kaca dan laraskan ketelusan tetingkap.</string>
+    <string name="new_transfer">Ketik pemindahan untuk melihat kelajuan dan baki masa. Penyalinan akan diteruskan walaupun anda menutup tetingkap.</string>
     <string name="new_metro">Cuba Metro dalam tetapan. Pilih warna aksen dan sesuaikan jubin mengikut cita rasa anda.</string>
     <string name="new_clipboard">Kumpulkan fail daripada folder yang berbeza. Salin atau alihkan semuanya sekali gus.</string>
     <string name="new_gallery">Simpan pratetap imej dan pratonton halaman PDF semasa menatal.</string>

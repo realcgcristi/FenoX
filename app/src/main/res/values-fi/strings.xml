@@ -486,6 +486,12 @@
     <string name="copy_package">Kopioi paketin nimi</string>
     <string name="package_copied">Paketin nimi kopioitu</string>
     <string name="transfers">Tiedostosiirrot</string>
+    <string name="aero_transparency">Ikkunoiden läpinäkyvyys</string>
+    <string name="transfer_more">Näytä tiedot</string>
+    <string name="transfer_less">Piilota tiedot</string>
+    <string name="transfer_remaining">Aikaa jäljellä</string>
+    <string name="transfer_speed">Nopeus</string>
+    <string name="transfer_finishing">Viimeistellään…</string>
     <string name="transfer_paused">Tauolla</string>
     <string name="transfer_resume">Jatka</string>
     <string name="transfer_cancel">Peruuta kohteen %1$s siirto</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Violetti</string>
     <string name="metro_teal">Sinivihreä</string>
     <string name="metro_orange">Oranssi</string>
+    <string name="new_aero">kokeile Aero-teemaa asetuksissa. valitse lasin väri ja säädä ikkunoiden läpinäkyvyyttä.</string>
+    <string name="new_transfer">napauta siirtoa, niin näet nopeuden ja jäljellä olevan ajan. kopiointi jatkuu, vaikka suljet ikkunan.</string>
     <string name="new_metro">kokeile Metroa asetuksissa. valitse korostusväri ja tee ruuduista oman näköisiäsi.</string>
     <string name="new_clipboard">kerää tiedostoja eri kansioista. kopioi tai siirrä ne kerralla.</string>
     <string name="new_gallery">tallenna kuvien esiasetuksia ja katsele PDF-sivujen esikatselukuvia vierittäessäsi.</string>

@@ -486,6 +486,12 @@
     <string name="copy_package">ಪ್ಯಾಕೇಜ್ ಹೆಸರನ್ನು ನಕಲಿಸಿ</string>
     <string name="package_copied">ಪ್ಯಾಕೇಜ್ ಹೆಸರನ್ನು ನಕಲಿಸಲಾಗಿದೆ</string>
     <string name="transfers">ಫೈಲ್ ವರ್ಗಾವಣೆಗಳು</string>
+    <string name="aero_transparency">ವಿಂಡೋದ ಪಾರದರ್ಶಕತೆ</string>
+    <string name="transfer_more">ವಿವರಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="transfer_less">ವಿವರಗಳನ್ನು ಮರೆಮಾಡಿ</string>
+    <string name="transfer_remaining">ಉಳಿದ ಸಮಯ</string>
+    <string name="transfer_speed">ವೇಗ</string>
+    <string name="transfer_finishing">ಪೂರ್ಣಗೊಳಿಸಲಾಗುತ್ತಿದೆ…</string>
     <string name="transfer_paused">ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ</string>
     <string name="transfer_resume">ವರ್ಗಾವಣೆಯನ್ನು ಪುನರಾರಂಭಿಸಿ</string>
     <string name="transfer_cancel">%1$s ರ ವರ್ಗಾವಣೆಯನ್ನು ರದ್ದುಗೊಳಿಸಿ</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">ನೇರಳೆ</string>
     <string name="metro_teal">ನೀಲಿ ಮಿಶ್ರಿತ ಹಸಿರು</string>
     <string name="metro_orange">ಕಿತ್ತಳೆ</string>
+    <string name="new_aero">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ Aero ಪ್ರಯತ್ನಿಸಿ. ಗಾಜಿನ ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ವಿಂಡೋದ ಪಾರದರ್ಶಕತೆಯನ್ನು ಹೊಂದಿಸಿ.</string>
+    <string name="new_transfer">ವೇಗ ಮತ್ತು ಉಳಿದ ಸಮಯ ನೋಡಲು ವರ್ಗಾವಣೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ. ವಿಂಡೋ ಮುಚ್ಚಿದರೂ ನಕಲು ಮುಂದುವರಿಯುತ್ತದೆ.</string>
     <string name="new_metro">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ Metro ಪ್ರಯತ್ನಿಸಿ. ಹೈಲೈಟ್ ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಟೈಲ್‌ಗಳನ್ನು ನಿಮ್ಮಿಷ್ಟಕ್ಕೆ ತಕ್ಕಂತೆ ಹೊಂದಿಸಿ.</string>
     <string name="new_clipboard">ವಿವಿಧ ಫೋಲ್ಡರ್‌ಗಳಿಂದ ಫೈಲ್‌ಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸಿ. ಅವೆಲ್ಲವನ್ನೂ ಒಮ್ಮೆಲೇ ನಕಲಿಸಿ ಅಥವಾ ಸರಿಸಿ.</string>
     <string name="new_gallery">ಚಿತ್ರಗಳ ಪೂರ್ವನಿಗದಿಗಳನ್ನು ಸೇವ್ ಮಾಡಿ ಮತ್ತು ಸ್ಕ್ರಾಲ್ ಮಾಡುವಾಗ PDF ಪುಟಗಳ ಪೂರ್ವವೀಕ್ಷಣೆ ನೋಡಿ.</string>

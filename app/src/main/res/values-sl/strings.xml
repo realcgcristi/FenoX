@@ -498,6 +498,12 @@
     <string name="copy_package">Kopiraj ime paketa</string>
     <string name="package_copied">Ime paketa je kopirano</string>
     <string name="transfers">Prenosi datotek</string>
+    <string name="aero_transparency">Prosojnost oken</string>
+    <string name="transfer_more">Več podrobnosti</string>
+    <string name="transfer_less">Manj podrobnosti</string>
+    <string name="transfer_remaining">Preostali čas</string>
+    <string name="transfer_speed">Hitrost</string>
+    <string name="transfer_finishing">Zaključevanje…</string>
     <string name="transfer_paused">Začasno ustavljeno</string>
     <string name="transfer_resume">Nadaljuj</string>
     <string name="transfer_cancel">Prekliči prenos %1$s</string>
@@ -810,6 +816,8 @@
     <string name="metro_purple">Vijolična</string>
     <string name="metro_teal">Modrozelena</string>
     <string name="metro_orange">Oranžna</string>
+    <string name="new_aero">v nastavitvah preizkusite Aero. izberite barvo stekla in prilagodite prosojnost oken.</string>
+    <string name="new_transfer">tapnite prenos, da si ogledate hitrost in preostali čas. kopiranje se nadaljuje tudi po zaprtju okna.</string>
     <string name="new_metro">v nastavitvah preizkusite Metro. izberite barvo poudarka in prilagodite ploščice po svoje.</string>
     <string name="new_clipboard">zberite datoteke iz različnih map. kopirajte ali premaknite jih vse naenkrat.</string>
     <string name="new_gallery">shranjujte prednastavitve za slike in si med pomikanjem oglejte predoglede strani PDF.</string>

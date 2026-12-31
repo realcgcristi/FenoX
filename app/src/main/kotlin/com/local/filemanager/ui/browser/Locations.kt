@@ -34,6 +34,8 @@ import com.local.filemanager.ui.icons.DownloadIcon
 import com.local.filemanager.ui.icons.StorageIcon
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.aeroItem
 import com.local.filemanager.ui.theme.LocalFold
 import java.io.File
 
@@ -67,18 +69,19 @@ internal fun Locations(
           fun location(path: String, label: String, icon: @Composable (Modifier) -> Unit) {
             val selected = closest == path
             val metro = LocalMetro.current
+            val aero = LocalAero.current
             Surface(
-              modifier = Modifier.crystal(RoundedCornerShape(18.dp), selected),
+              modifier = if (aero) Modifier.aeroItem(selected) else Modifier.crystal(RoundedCornerShape(18.dp), selected),
               selected = selected,
               onClick = { if (path != current) navigate(path) },
-              shape = if (metro) MaterialTheme.shapes.large else RoundedCornerShape(18.dp),
+              shape = if (metro || aero) MaterialTheme.shapes.large else RoundedCornerShape(18.dp),
               color = when {
-                !selected || LocalGlass.current -> Color.Transparent
+                !selected || LocalGlass.current || aero -> Color.Transparent
                 metro -> colors.primaryContainer
                 else -> colors.primary
               },
               contentColor = when {
-                !selected -> colors.onSurface
+                !selected || aero -> colors.onSurface
                 metro -> colors.onPrimaryContainer
                 else -> colors.onPrimary
               },

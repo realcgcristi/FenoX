@@ -479,6 +479,12 @@
     <string name="copy_package">Salin nama paket</string>
     <string name="package_copied">Nama paket disalin</string>
     <string name="transfers">Transfer file</string>
+    <string name="aero_transparency">Transparansi jendela</string>
+    <string name="transfer_more">Tampilkan detail</string>
+    <string name="transfer_less">Sembunyikan detail</string>
+    <string name="transfer_remaining">Sisa waktu</string>
+    <string name="transfer_speed">Kecepatan</string>
+    <string name="transfer_finishing">Menyelesaikan…</string>
     <string name="transfer_paused">Dijeda</string>
     <string name="transfer_resume">Lanjutkan</string>
     <string name="transfer_cancel">Batalkan transfer %1$s</string>
@@ -791,6 +797,8 @@
     <string name="metro_purple">Ungu</string>
     <string name="metro_teal">Hijau kebiruan</string>
     <string name="metro_orange">Oranye</string>
+    <string name="new_aero">Coba Aero di setelan. Pilih warna kaca dan atur transparansi jendela.</string>
+    <string name="new_transfer">Ketuk transfer untuk melihat kecepatan dan sisa waktu. Penyalinan tetap berjalan meski jendela ditutup.</string>
     <string name="new_metro">Coba Metro di setelan. Pilih warna aksen dan sesuaikan ubin sesuka Anda.</string>
     <string name="new_clipboard">Kumpulkan file dari berbagai folder. Salin atau pindahkan semuanya sekaligus.</string>
     <string name="new_gallery">Simpan preset gambar dan lihat pratinjau halaman PDF saat menggulir.</string>

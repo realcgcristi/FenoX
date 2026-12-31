@@ -480,6 +480,12 @@
     <string name="copy_package">ສຳເນົາຊື່ແພັກເກດ</string>
     <string name="package_copied">ສຳເນົາຊື່ແພັກເກດແລ້ວ</string>
     <string name="transfers">ການໂອນໄຟລ໌</string>
+    <string name="aero_transparency">ຄວາມໂປ່ງໃສຂອງປ່ອງຢ້ຽມ</string>
+    <string name="transfer_more">ສະແດງລາຍລະອຽດ</string>
+    <string name="transfer_less">ເຊື່ອງລາຍລະອຽດ</string>
+    <string name="transfer_remaining">ເວລາທີ່ເຫຼືອ</string>
+    <string name="transfer_speed">ຄວາມໄວ</string>
+    <string name="transfer_finishing">ກຳລັງດຳເນີນການຂັ້ນສຸດທ້າຍ…</string>
     <string name="transfer_paused">ຢຸດຊົ່ວຄາວ</string>
     <string name="transfer_resume">ສືບຕໍ່</string>
     <string name="transfer_cancel">ຍົກເລີກການໂອນ %1$s</string>
@@ -792,6 +798,8 @@
     <string name="metro_purple">ສີມ່ວງ</string>
     <string name="metro_teal">ສີຂຽວອົມຟ້າ</string>
     <string name="metro_orange">ສີສົ້ມ</string>
+    <string name="new_aero">ລອງໃຊ້ Aero ໃນການຕັ້ງຄ່າ. ເລືອກສີແກ້ວ ແລະ ປັບຄວາມໂປ່ງໃສຂອງປ່ອງຢ້ຽມ.</string>
+    <string name="new_transfer">ແຕະລາຍການໂອນເພື່ອເບິ່ງຄວາມໄວ ແລະ ເວລາທີ່ເຫຼືອ. ປິດປ່ອງຢ້ຽມໄດ້ ໂດຍການສຳເນົາຈະດຳເນີນຕໍ່ໄປ.</string>
     <string name="new_metro">ລອງໃຊ້ Metro ໃນການຕັ້ງຄ່າ. ເລືອກສີເນັ້ນ ແລະ ປັບແຕ່ງແຜ່ນໄທລ໌ຕາມໃຈມັກ.</string>
     <string name="new_clipboard">ຮວບຮວມໄຟລ໌ຈາກຫຼາຍໂຟນເດີ ແລ້ວສຳເນົາ ຫຼື ຍ້າຍທັງໝົດໃນຄັ້ງດຽວ.</string>
     <string name="new_gallery">ບັນທຶກຄ່າຮູບພາບລ່ວງໜ້າ ແລະ ເບິ່ງຕົວຢ່າງໜ້າ PDF ໃນຂະນະທີ່ເລື່ອນ.</string>

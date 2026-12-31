@@ -486,6 +486,12 @@
     <string name="copy_package">Kopeeri paketi nimi</string>
     <string name="package_copied">Paketi nimi kopeeritud</string>
     <string name="transfers">Failiedastused</string>
+    <string name="aero_transparency">Akende läbipaistvus</string>
+    <string name="transfer_more">Näita üksikasju</string>
+    <string name="transfer_less">Peida üksikasjad</string>
+    <string name="transfer_remaining">Järelejäänud aeg</string>
+    <string name="transfer_speed">Kiirus</string>
+    <string name="transfer_finishing">Lõpetamine…</string>
     <string name="transfer_paused">Peatatud</string>
     <string name="transfer_resume">Jätka</string>
     <string name="transfer_cancel">Tühista üksuse %1$s edastus</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Lilla</string>
     <string name="metro_teal">Sinakasroheline</string>
     <string name="metro_orange">Oranž</string>
+    <string name="new_aero">proovi seadetes Aero kujundust. vali klaasi värv ja reguleeri akende läbipaistvust.</string>
+    <string name="new_transfer">kiiruse ja järelejäänud aja vaatamiseks puuduta failiedastust. kopeerimine jätkub ka pärast akna sulgemist.</string>
     <string name="new_metro">proovi seadetes Metro kujundust. vali rõhuvärv ja kohanda paane oma maitse järgi.</string>
     <string name="new_clipboard">kogu failid eri kaustadest kokku. kopeeri või teisalda need korraga.</string>
     <string name="new_gallery">salvesta piltide eelsätteid ja vaata kerimise ajal PDF-i lehekülgede eelvaateid.</string>

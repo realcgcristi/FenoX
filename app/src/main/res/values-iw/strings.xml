@@ -491,6 +491,12 @@
     <string name="copy_package">העתקת שם החבילה</string>
     <string name="package_copied">שם החבילה הועתק</string>
     <string name="transfers">העברת קבצים</string>
+    <string name="aero_transparency">שקיפות החלונות</string>
+    <string name="transfer_more">הצגת פרטים</string>
+    <string name="transfer_less">הסתרת פרטים</string>
+    <string name="transfer_remaining">זמן שנותר</string>
+    <string name="transfer_speed">מהירות</string>
+    <string name="transfer_finishing">השלמה בתהליך…</string>
     <string name="transfer_paused">מושהה</string>
     <string name="transfer_resume">המשך</string>
     <string name="transfer_cancel">ביטול ההעברה של %1$s</string>
@@ -803,6 +809,8 @@
     <string name="metro_purple">סגול</string>
     <string name="metro_teal">ירוק כחלחל</string>
     <string name="metro_orange">כתום</string>
+    <string name="new_aero">אפשר לנסות את Aero בהגדרות. בוחרים את צבע הזכוכית ומתאימים את שקיפות החלונות.</string>
+    <string name="new_transfer">מקישים על העברה כדי לראות את המהירות ואת הזמן שנותר. ההעתקה נמשכת גם אחרי שסוגרים את החלון.</string>
     <string name="new_metro">אפשר לנסות את Metro בהגדרות. בוחרים צבע הדגשה ומתאימים את האריחים לטעם האישי.</string>
     <string name="new_clipboard">אפשר לאסוף קבצים מתיקיות שונות ולהעתיק או להעביר את כולם בבת אחת.</string>
     <string name="new_gallery">אפשר לשמור הגדרות קבועות מראש לתמונות ולראות תצוגה מקדימה של עמודי PDF בזמן הגלילה.</string>

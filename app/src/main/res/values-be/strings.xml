@@ -498,6 +498,12 @@
     <string name="copy_package">Капіяваць назву пакета</string>
     <string name="package_copied">Назва пакета скапіявана</string>
     <string name="transfers">Перадача файлаў</string>
+    <string name="aero_transparency">Празрыстасць вокнаў</string>
+    <string name="transfer_more">Паказаць звесткі</string>
+    <string name="transfer_less">Схаваць звесткі</string>
+    <string name="transfer_remaining">Засталося часу</string>
+    <string name="transfer_speed">Хуткасць</string>
+    <string name="transfer_finishing">Завяршэнне…</string>
     <string name="transfer_paused">Прыпынена</string>
     <string name="transfer_resume">Працягнуць</string>
     <string name="transfer_cancel">Адмяніць перадачу %1$s</string>
@@ -810,6 +816,8 @@
     <string name="metro_purple">Фіялетавы</string>
     <string name="metro_teal">Сіне-зялёны</string>
     <string name="metro_orange">Аранжавы</string>
+    <string name="new_aero">паспрабуйце Aero ў наладах. выберыце колер шкла і наладзьце празрыстасць вокнаў.</string>
+    <string name="new_transfer">націсніце на перадачу, каб убачыць хуткасць і колькі часу засталося. капіяванне працягнецца і пасля закрыцця акна.</string>
     <string name="new_metro">паспрабуйце Metro ў наладах. выберыце акцэнтны колер і наладзьце пліткі на свой густ.</string>
     <string name="new_clipboard">збярыце файлы з розных папак. скапіруйце або перамясціце іх усе разам.</string>
     <string name="new_gallery">захоўвайце наборы налад для выяў і праглядайце мініяцюры старонак PDF пры прагортванні.</string>

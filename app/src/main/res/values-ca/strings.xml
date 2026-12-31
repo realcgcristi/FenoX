@@ -491,6 +491,12 @@
     <string name="copy_package">Copia el nom del paquet</string>
     <string name="package_copied">S’ha copiat el nom del paquet</string>
     <string name="transfers">Transferències de fitxers</string>
+    <string name="aero_transparency">Transparència de les finestres</string>
+    <string name="transfer_more">Més detalls</string>
+    <string name="transfer_less">Menys detalls</string>
+    <string name="transfer_remaining">Temps restant</string>
+    <string name="transfer_speed">Velocitat</string>
+    <string name="transfer_finishing">S’està finalitzant…</string>
     <string name="transfer_paused">En pausa</string>
     <string name="transfer_resume">Reprèn</string>
     <string name="transfer_cancel">Cancel·la la transferència de %1$s</string>
@@ -803,6 +809,8 @@
     <string name="metro_purple">Porpra</string>
     <string name="metro_teal">Verd blavós</string>
     <string name="metro_orange">Taronja</string>
+    <string name="new_aero">prova Aero a la configuració. tria el color del vidre i ajusta la transparència de les finestres.</string>
+    <string name="new_transfer">toca una transferència per veure la velocitat i el temps restant. la còpia continua encara que tanquis la finestra.</string>
     <string name="new_metro">prova Metro a la configuració. tria un color d’accent i personalitza les peces.</string>
     <string name="new_clipboard">aplega fitxers de diferents carpetes. copia’ls o mou-los tots alhora.</string>
     <string name="new_gallery">desa predefinicions d’imatge i previsualitza les pàgines dels PDF mentre et desplaces.</string>

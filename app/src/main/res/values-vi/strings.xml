@@ -480,6 +480,12 @@
     <string name="copy_package">Sao chép tên gói</string>
     <string name="package_copied">Đã sao chép tên gói</string>
     <string name="transfers">Chuyển tập tin</string>
+    <string name="aero_transparency">Độ trong suốt của cửa sổ</string>
+    <string name="transfer_more">Hiện chi tiết</string>
+    <string name="transfer_less">Ẩn chi tiết</string>
+    <string name="transfer_remaining">Thời gian còn lại</string>
+    <string name="transfer_speed">Tốc độ</string>
+    <string name="transfer_finishing">Đang hoàn tất…</string>
     <string name="transfer_paused">Đã tạm dừng</string>
     <string name="transfer_resume">Tiếp tục</string>
     <string name="transfer_cancel">Hủy chuyển khoản %1$s</string>
@@ -792,6 +798,8 @@
     <string name="metro_purple">Tím</string>
     <string name="metro_teal">Xanh mòng két</string>
     <string name="metro_orange">Cam</string>
+    <string name="new_aero">dùng thử Aero trong phần cài đặt. chọn màu kính và điều chỉnh độ trong suốt của cửa sổ.</string>
+    <string name="new_transfer">nhấn vào một lượt chuyển tập tin để xem tốc độ và thời gian còn lại. quá trình sao chép vẫn tiếp tục khi bạn đóng cửa sổ.</string>
     <string name="new_metro">dùng thử Metro trong phần cài đặt. chọn màu nhấn và tùy chỉnh các ô theo ý bạn.</string>
     <string name="new_clipboard">tập hợp tập tin từ nhiều thư mục. sao chép hoặc di chuyển tất cả cùng lúc.</string>
     <string name="new_gallery">lưu các thiết lập sẵn cho hình ảnh và xem trước các trang PDF khi cuộn.</string>

@@ -480,6 +480,12 @@
     <string name="copy_package">ပက်ကေ့ဂျ်အမည်ကို ကူးယူပါ။</string>
     <string name="package_copied">ပက်ကေ့ခ်ျအမည်ကို ကူးယူထားသည်။</string>
     <string name="transfers">ဖိုင်လွှဲပြောင်းမှုများ</string>
+    <string name="aero_transparency">ဝင်းဒိုး၏ ဖောက်ထွင်းမြင်နိုင်မှု</string>
+    <string name="transfer_more">အသေးစိတ်ပြရန်</string>
+    <string name="transfer_less">အသေးစိတ်ဖျောက်ရန်</string>
+    <string name="transfer_remaining">ကျန်ရှိချိန်</string>
+    <string name="transfer_speed">မြန်နှုန်း</string>
+    <string name="transfer_finishing">အပြီးသတ်နေသည်…</string>
     <string name="transfer_paused">ရပ်ထားသည်။</string>
     <string name="transfer_resume">ဆက်လုပ်ရန်</string>
     <string name="transfer_cancel">%1$s အပြောင်းအရွှေ့ကို ပယ်ဖျက်ပါ။</string>
@@ -792,6 +798,8 @@
     <string name="metro_purple">ခရမ်းရောင်</string>
     <string name="metro_teal">စိမ်းပြာရောင်</string>
     <string name="metro_orange">လိမ္မော်ရောင်</string>
+    <string name="new_aero">ဆက်တင်များတွင် Aero ကို စမ်းသုံးကြည့်ပါ။ မှန်အရောင်ကို ရွေးပြီး ဝင်းဒိုး၏ ဖောက်ထွင်းမြင်နိုင်မှုကို ချိန်ညှိပါ။</string>
+    <string name="new_transfer">မြန်နှုန်းနှင့် ကျန်ရှိချိန်ကို ကြည့်ရန် ဖိုင်လွှဲပြောင်းမှုကို နှိပ်ပါ။ ဝင်းဒိုးကို ပိတ်လိုက်လည်း မိတ္တူဆက်ကူးနေပါမည်။</string>
     <string name="new_metro">ဆက်တင်များတွင် Metro ကို စမ်းသုံးကြည့်ပါ။ အလေးပေးအရောင်ကို ရွေးပြီး အကွက်များကို စိတ်ကြိုက်ပြင်ပါ။</string>
     <string name="new_clipboard">ဖိုင်တွဲအမျိုးမျိုးမှ ဖိုင်များကို စုစည်းပါ။ အားလုံးကို တစ်ခါတည်း မိတ္တူကူးပါ သို့မဟုတ် ရွှေ့ပါ။</string>
     <string name="new_gallery">ပုံများအတွက် ကြိုတင်သတ်မှတ်ချက်များကို သိမ်းပြီး ပွတ်ဆွဲနေစဉ် PDF စာမျက်နှာများကို အစမ်းကြည့်ပါ။</string>

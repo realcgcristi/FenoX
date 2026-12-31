@@ -492,6 +492,12 @@
     <string name="copy_package">Kopiraj naziv paketa</string>
     <string name="package_copied">Naziv paketa kopiran</string>
     <string name="transfers">Prijenosi datoteka</string>
+    <string name="aero_transparency">Prozirnost prozora</string>
+    <string name="transfer_more">Prikaži pojedinosti</string>
+    <string name="transfer_less">Sakrij pojedinosti</string>
+    <string name="transfer_remaining">Preostalo vrijeme</string>
+    <string name="transfer_speed">Brzina</string>
+    <string name="transfer_finishing">Dovršavanje…</string>
     <string name="transfer_paused">Pauzirano</string>
     <string name="transfer_resume">Nastavi</string>
     <string name="transfer_cancel">Otkaži prijenos stavke %1$s</string>
@@ -804,6 +810,8 @@
     <string name="metro_purple">Ljubičasta</string>
     <string name="metro_teal">Plavozelena</string>
     <string name="metro_orange">Narančasta</string>
+    <string name="new_aero">isprobaj Aero u postavkama. odaberi boju stakla i prilagodi prozirnost prozora.</string>
+    <string name="new_transfer">dodirni prijenos za prikaz brzine i preostalog vremena. kopiranje se nastavlja i kad zatvoriš prozor.</string>
     <string name="new_metro">isprobaj Metro u postavkama. odaberi boju isticanja i prilagodi pločice po želji.</string>
     <string name="new_clipboard">prikupi datoteke iz različitih mapa. kopiraj ih ili premjesti odjednom.</string>
     <string name="new_gallery">spremi skupove postavki za slike i pregledavaj minijature stranica PDF-a dok se pomičeš kroz dokument.</string>

@@ -509,6 +509,12 @@
     <string name="copy_package">نسخ اسم الحزمة</string>
     <string name="package_copied">تم نسخ اسم الحزمة</string>
     <string name="transfers">نقل الملفات</string>
+    <string name="aero_transparency">شفافية النوافذ</string>
+    <string name="transfer_more">إظهار التفاصيل</string>
+    <string name="transfer_less">إخفاء التفاصيل</string>
+    <string name="transfer_remaining">الوقت المتبقي</string>
+    <string name="transfer_speed">السرعة</string>
+    <string name="transfer_finishing">جارٍ الإنهاء…</string>
     <string name="transfer_paused">متوقف مؤقتًا</string>
     <string name="transfer_resume">استئناف</string>
     <string name="transfer_cancel">إلغاء نقل %1$s</string>
@@ -821,6 +827,8 @@
     <string name="metro_purple">بنفسجي</string>
     <string name="metro_teal">أخضر مزرقّ</string>
     <string name="metro_orange">برتقالي</string>
+    <string name="new_aero">جرّب Aero في الإعدادات. اختر لون الزجاج واضبط شفافية النوافذ.</string>
+    <string name="new_transfer">انقر على عملية نقل لرؤية السرعة والوقت المتبقي. يستمر النسخ حتى بعد إغلاق النافذة.</string>
     <string name="new_metro">جرّب Metro في الإعدادات. اختر لون التمييز وخصّص المربّعات كما تحب.</string>
     <string name="new_clipboard">اجمع الملفات من مجلّدات مختلفة وانسخها أو انقلها دفعة واحدة.</string>
     <string name="new_gallery">احفظ إعدادات مسبقة للصور وعاين صفحات PDF أثناء التمرير.</string>

@@ -498,6 +498,12 @@
     <string name="copy_package">Kopijuoti paketo pavadinimą</string>
     <string name="package_copied">Paketo pavadinimas nukopijuotas</string>
     <string name="transfers">Failų perdavimas</string>
+    <string name="aero_transparency">Langų skaidrumas</string>
+    <string name="transfer_more">Daugiau informacijos</string>
+    <string name="transfer_less">Mažiau informacijos</string>
+    <string name="transfer_remaining">Likęs laikas</string>
+    <string name="transfer_speed">Greitis</string>
+    <string name="transfer_finishing">Baigiama…</string>
     <string name="transfer_paused">Pristabdyta</string>
     <string name="transfer_resume">Tęsti</string>
     <string name="transfer_cancel">Atšaukti „%1$s“ perdavimą</string>
@@ -810,6 +816,8 @@
     <string name="metro_purple">Violetinė</string>
     <string name="metro_teal">Melsvai žalia</string>
     <string name="metro_orange">Oranžinė</string>
+    <string name="new_aero">Nustatymuose išbandykite „Aero“. Pasirinkite stiklo spalvą ir sureguliuokite langų skaidrumą.</string>
+    <string name="new_transfer">Bakstelėkite failų perdavimą, kad pamatytumėte greitį ir likusį laiką. Užvėrus langą, failai bus kopijuojami toliau.</string>
     <string name="new_metro">Nustatymuose išbandykite „Metro“. Pasirinkite akcento spalvą ir pritaikykite plyteles savo skoniui.</string>
     <string name="new_clipboard">Surinkite failus iš skirtingų aplankų. Nukopijuokite arba perkelkite juos visus iš karto.</string>
     <string name="new_gallery">Išsaugokite išankstines vaizdų nuostatas ir slinkdami peržiūrėkite PDF puslapius.</string>

@@ -486,6 +486,12 @@
     <string name="copy_package">Nakili jina la kifurushi</string>
     <string name="package_copied">Jina la kifurushi limenakiliwa</string>
     <string name="transfers">Uhamisho wa faili</string>
+    <string name="aero_transparency">Uwazi wa madirisha</string>
+    <string name="transfer_more">Onyesha maelezo</string>
+    <string name="transfer_less">Ficha maelezo</string>
+    <string name="transfer_remaining">Muda uliosalia</string>
+    <string name="transfer_speed">Kasi</string>
+    <string name="transfer_finishing">Inakamilisha…</string>
     <string name="transfer_paused">Imesitishwa</string>
     <string name="transfer_resume">Endelea kuhamisha</string>
     <string name="transfer_cancel">Ghairi uhamisho wa %1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Zambarau</string>
     <string name="metro_teal">Kijani samawati</string>
     <string name="metro_orange">Rangi ya chungwa</string>
+    <string name="new_aero">jaribu Aero kwenye mipangilio. chagua rangi ya kioo na urekebishe uwazi wa madirisha.</string>
+    <string name="new_transfer">gusa uhamisho ili uone kasi na muda uliosalia. faili zitaendelea kunakiliwa hata ukifunga dirisha.</string>
     <string name="new_metro">jaribu Metro kwenye mipangilio. chagua rangi ya kuangazia na ubinafsishe vigae.</string>
     <string name="new_clipboard">kusanya faili kutoka folda mbalimbali. zinakili au zihamishe zote kwa pamoja.</string>
     <string name="new_gallery">hifadhi mipangilio ya awali ya picha na uhakiki kurasa za PDF unaposogeza skrini.</string>

@@ -491,6 +491,12 @@
     <string name="copy_package">Копирај назив пакета</string>
     <string name="package_copied">Назив пакета је копиран</string>
     <string name="transfers">Преноси датотека</string>
+    <string name="aero_transparency">Провидност прозора</string>
+    <string name="transfer_more">Више детаља</string>
+    <string name="transfer_less">Мање детаља</string>
+    <string name="transfer_remaining">Преостало време</string>
+    <string name="transfer_speed">Брзина</string>
+    <string name="transfer_finishing">Завршавање…</string>
     <string name="transfer_paused">Паузирано</string>
     <string name="transfer_resume">Настави</string>
     <string name="transfer_cancel">Откажи пренос ставке %1$s</string>
@@ -803,6 +809,8 @@
     <string name="metro_purple">Љубичаста</string>
     <string name="metro_teal">Плавозелена</string>
     <string name="metro_orange">Наранџаста</string>
+    <string name="new_aero">испробајте Aero у подешавањима. изаберите боју стакла и подесите провидност прозора.</string>
+    <string name="new_transfer">додирните пренос да бисте видели брзину и преостало време. копирање се наставља и када затворите прозор.</string>
     <string name="new_metro">испробајте Metro у подешавањима. изаберите боју истицања и прилагодите плочице.</string>
     <string name="new_clipboard">сакупите датотеке из различитих фасцикли. копирајте их или преместите све одједном.</string>
     <string name="new_gallery">сачувајте подешавања за слике и прегледајте странице PDF докумената док се померате кроз њих.</string>

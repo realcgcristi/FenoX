@@ -486,6 +486,12 @@
     <string name="copy_package">Пакеттин атын көчүрүү</string>
     <string name="package_copied">Пакеттин аталышы көчүрүлдү</string>
     <string name="transfers">Файл которуулар</string>
+    <string name="aero_transparency">Терезелердин тунуктугу</string>
+    <string name="transfer_more">Маалыматты көрсөтүү</string>
+    <string name="transfer_less">Маалыматты жашыруу</string>
+    <string name="transfer_remaining">Калган убакыт</string>
+    <string name="transfer_speed">Ылдамдык</string>
+    <string name="transfer_finishing">Аяктоодо…</string>
     <string name="transfer_paused">Тындырылды</string>
     <string name="transfer_resume">Өткөрүүнү улантуу</string>
     <string name="transfer_cancel">%1$s которууну жокко чыгаруу</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Кызгылт көк</string>
     <string name="metro_teal">Көгүш жашыл</string>
     <string name="metro_orange">Кызгылт сары</string>
+    <string name="new_aero">Параметрлерден Aero темасын колдонуп көрүңүз. Айнектин түсүн тандап, терезелердин тунуктугун жөндөңүз.</string>
+    <string name="new_transfer">Ылдамдыкты жана калган убакытты көрүү үчүн жүрүп жаткан өткөрүүнү басыңыз. Терезени жапсаңыз да, көчүрүү улана берет.</string>
     <string name="new_metro">Параметрлерден Metro темасын колдонуп көрүңүз. Басым түсүн тандап, мозаикаларды өзүңүзгө ылайыктаңыз.</string>
     <string name="new_clipboard">Ар кайсы папкадагы файлдарды чогултуңуз. Баарын бир жолудан көчүрүңүз же жылдырыңыз.</string>
     <string name="new_gallery">Сүрөттөрдүн жөндөөлөрүн сактап, сыдырып жатканда PDF барактарын алдын ала көрүңүз.</string>

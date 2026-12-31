@@ -43,6 +43,9 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.AeroHeading
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -117,7 +120,16 @@ internal fun AudioPlayerContent(
   Scaffold(
     modifier = modifier,
     topBar = {
-      CenterAlignedTopAppBar(
+      val commands: @Composable RowScope.() -> Unit = {
+        Row(Modifier.crystal()) {
+          IconButton(onClick = { lyrics = true }, enabled = state.hasTrack) {
+            Icon(Icons.Rounded.Lyrics, stringResource(R.string.lyrics))
+          }
+          Queue(state)
+        }
+      }
+      if (LocalAero.current) AeroHeading(stringResource(R.string.player_now_playing), onBack, "MusicNote", commands)
+      else CenterAlignedTopAppBar(
         modifier = if (glass) Modifier.padding(horizontal = 10.dp) else Modifier,
         colors = if (glass) TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
           else TopAppBarDefaults.topAppBarColors(),
@@ -127,14 +139,7 @@ internal fun AudioPlayerContent(
         navigationIcon = {
           IconButton(onClick = onBack, modifier = Modifier.crystal().label(R.string.player_back)) { BackArrowGlyph() }
         },
-        actions = {
-          Row(Modifier.crystal()) {
-            IconButton(onClick = { lyrics = true }, enabled = state.hasTrack) {
-              Icon(Icons.Rounded.Lyrics, stringResource(R.string.lyrics))
-            }
-            Queue(state)
-          }
-        },
+        actions = commands,
       )
     },
   ) { padding ->

@@ -486,6 +486,12 @@
     <string name="copy_package">Копиране на името на пакета</string>
     <string name="package_copied">Името на пакета е копирано</string>
     <string name="transfers">Прехвърляне на файлове</string>
+    <string name="aero_transparency">Прозрачност на прозорците</string>
+    <string name="transfer_more">Повече подробности</string>
+    <string name="transfer_less">По-малко подробности</string>
+    <string name="transfer_remaining">Оставащо време</string>
+    <string name="transfer_speed">Скорост</string>
+    <string name="transfer_finishing">Завършване…</string>
     <string name="transfer_paused">На пауза</string>
     <string name="transfer_resume">Възобновяване</string>
     <string name="transfer_cancel">Отмяна на прехвърлянето на %1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Лилаво</string>
     <string name="metro_teal">Синьо-зелено</string>
     <string name="metro_orange">Оранжево</string>
+    <string name="new_aero">изпробвайте Aero в настройките. изберете цвят на стъклото и настройте прозрачността на прозорците.</string>
+    <string name="new_transfer">докоснете прехвърляне, за да видите скоростта и оставащото време. копирането продължава и след затваряне на прозореца.</string>
     <string name="new_metro">изпробвайте Metro в настройките. изберете акцентен цвят и настройте плочките по свой вкус.</string>
     <string name="new_clipboard">съберете файлове от различни папки. копирайте или преместете всички наведнъж.</string>
     <string name="new_gallery">запазвайте готови настройки за изображения и преглеждайте миниатюри на страниците в PDF, докато превъртате.</string>

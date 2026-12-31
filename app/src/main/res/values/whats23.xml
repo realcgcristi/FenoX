@@ -1,4 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="new_aero">try Aero in settings. pick a glass color and adjust window transparency.</string>
+    <string name="new_transfer">tap a transfer for speed and time remaining. close the window to keep copying.</string>
     <string name="new_metro">try Metro in settings. pick an accent color and make the tiles yours.</string>
     <string name="new_clipboard">collect files from different folders. copy or move them in one go.</string>
     <string name="new_gallery">save image presets and preview PDF pages as you drag the slider.</string>

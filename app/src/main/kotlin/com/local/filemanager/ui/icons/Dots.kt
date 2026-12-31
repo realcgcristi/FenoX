@@ -1,5 +1,7 @@
 package com.local.filemanager.ui.icons
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
@@ -15,6 +17,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.Signal
 
@@ -72,6 +77,13 @@ internal fun Icon(
   modifier: Modifier = Modifier,
   tint: Color = LocalContentColor.current,
 ) {
+  if (LocalAero.current) {
+    val asset = aero(imageVector.name)
+    if (asset != null) {
+      Image(painterResource(asset), contentDescription, modifier.size(24.dp), alpha = tint.alpha)
+      return
+    }
+  }
   if (com.local.filemanager.ui.theme.LocalMetro.current) {
     MaterialIcon(metro(imageVector.name) ?: outline(imageVector), contentDescription, modifier, tint)
     return

@@ -486,6 +486,12 @@
     <string name="copy_package">Αντιγραφή ονόματος πακέτου</string>
     <string name="package_copied">Το όνομα του πακέτου αντιγράφηκε</string>
     <string name="transfers">Μεταφορές αρχείων</string>
+    <string name="aero_transparency">Διαφάνεια παραθύρων</string>
+    <string name="transfer_more">Περισσότερες λεπτομέρειες</string>
+    <string name="transfer_less">Λιγότερες λεπτομέρειες</string>
+    <string name="transfer_remaining">Χρόνος που απομένει</string>
+    <string name="transfer_speed">Ταχύτητα</string>
+    <string name="transfer_finishing">Ολοκλήρωση…</string>
     <string name="transfer_paused">Σε παύση</string>
     <string name="transfer_resume">Συνέχιση</string>
     <string name="transfer_cancel">Ακύρωση μεταφοράς %1$s</string>
@@ -798,6 +804,8 @@
     <string name="metro_purple">Μοβ</string>
     <string name="metro_teal">Γαλαζοπράσινο</string>
     <string name="metro_orange">Πορτοκαλί</string>
+    <string name="new_aero">δοκιμάστε το Aero στις ρυθμίσεις. επιλέξτε το χρώμα του γυαλιού και ρυθμίστε τη διαφάνεια των παραθύρων.</string>
+    <string name="new_transfer">πατήστε μια μεταφορά για να δείτε την ταχύτητα και τον χρόνο που απομένει. η αντιγραφή συνεχίζεται και αφού κλείσετε το παράθυρο.</string>
     <string name="new_metro">δοκιμάστε το Metro στις ρυθμίσεις. επιλέξτε χρώμα έμφασης και προσαρμόστε τα πλακίδια όπως θέλετε.</string>
     <string name="new_clipboard">συγκεντρώστε αρχεία από διαφορετικούς φακέλους. αντιγράψτε ή μετακινήστε τα όλα μαζί.</string>
     <string name="new_gallery">αποθηκεύστε προεπιλογές για εικόνες και δείτε προεπισκοπήσεις των σελίδων PDF κατά την κύλιση.</string>

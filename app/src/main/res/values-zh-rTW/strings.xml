@@ -479,6 +479,12 @@
     <string name="copy_package">複製套件名稱</string>
     <string name="package_copied">已複製套件名稱</string>
     <string name="transfers">檔案傳輸</string>
+    <string name="aero_transparency">視窗透明度</string>
+    <string name="transfer_more">顯示詳細資料</string>
+    <string name="transfer_less">隱藏詳細資料</string>
+    <string name="transfer_remaining">剩餘時間</string>
+    <string name="transfer_speed">速度</string>
+    <string name="transfer_finishing">正在完成…</string>
     <string name="transfer_paused">已暫停</string>
     <string name="transfer_resume">繼續</string>
     <string name="transfer_cancel">取消傳輸 %1$s</string>
@@ -791,6 +797,8 @@
     <string name="metro_purple">紫色</string>
     <string name="metro_teal">藍綠色</string>
     <string name="metro_orange">橘色</string>
+    <string name="new_aero">在設定中試試 Aero。選擇玻璃顏色，調整視窗透明度。</string>
+    <string name="new_transfer">輕觸傳輸項目即可查看速度和剩餘時間。關閉視窗後，檔案仍會繼續複製。</string>
     <string name="new_metro">在設定中試用 Metro。選擇輔色，依喜好自訂動態磚。</string>
     <string name="new_clipboard">從不同資料夾收集檔案，一次複製或移動所有檔案。</string>
     <string name="new_gallery">儲存圖片預設集，並在捲動時預覽 PDF 頁面。</string>

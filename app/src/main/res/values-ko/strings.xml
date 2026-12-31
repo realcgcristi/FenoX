@@ -479,6 +479,12 @@
     <string name="copy_package">패키지 이름 복사</string>
     <string name="package_copied">패키지 이름 복사됨</string>
     <string name="transfers">파일 전송</string>
+    <string name="aero_transparency">창 투명도</string>
+    <string name="transfer_more">세부정보 표시</string>
+    <string name="transfer_less">세부정보 숨기기</string>
+    <string name="transfer_remaining">남은 시간</string>
+    <string name="transfer_speed">속도</string>
+    <string name="transfer_finishing">마무리 중…</string>
     <string name="transfer_paused">일시중지됨</string>
     <string name="transfer_resume">다시 시작</string>
     <string name="transfer_cancel">%1$s 전송 취소</string>
@@ -791,6 +797,8 @@
     <string name="metro_purple">보라색</string>
     <string name="metro_teal">청록색</string>
     <string name="metro_orange">주황색</string>
+    <string name="new_aero">설정에서 Aero를 사용해 보세요. 유리 색상을 선택하고 창 투명도를 조절할 수 있어요.</string>
+    <string name="new_transfer">전송 중인 항목을 탭하면 속도와 남은 시간을 볼 수 있어요. 창을 닫아도 복사는 계속돼요.</string>
     <string name="new_metro">설정에서 Metro를 사용해 보세요. 강조색을 선택하고 원하는 대로 타일을 꾸밀 수 있습니다.</string>
     <string name="new_clipboard">여러 폴더의 파일을 모아 한 번에 복사하거나 이동하세요.</string>
     <string name="new_gallery">이미지 프리셋을 저장하고 스크롤하면서 PDF 페이지를 미리 볼 수 있습니다.</string>

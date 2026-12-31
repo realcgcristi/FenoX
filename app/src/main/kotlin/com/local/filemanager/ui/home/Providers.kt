@@ -32,7 +32,6 @@ import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
@@ -64,7 +63,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
-import com.local.filemanager.ui.theme.actionColors
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.BrowserSheet
@@ -76,6 +74,8 @@ import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.fileKindFor
+import com.local.filemanager.ui.theme.AeroHeading
+import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
@@ -258,10 +258,12 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val backdrop = rememberGlass()
   Scaffold(
-    modifier = if (LocalGlass.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      if (LocalGlass.current) {
+      if (LocalAero.current) {
+        AeroHeading(page?.title ?: stringResource(R.string.providers), ::back, "Cloud") { Reload({ version++ }) }
+      } else if (LocalGlass.current) {
         GlassBar(backdrop, page?.title ?: stringResource(R.string.providers), ::back) { version++ }
       } else MediumFlexibleTopAppBar(
         title = { Text(page?.title ?: stringResource(R.string.providers), maxLines = 1, overflow = TextOverflow.Ellipsis) },
@@ -287,10 +289,9 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
           Text(stringResource(R.string.provider_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (folder == null || current?.writable == true) item {
-          Button(
+          HomeButton(
             enabled = !copying,
-            modifier = Modifier.padding(vertical = 12.dp).heightIn(min = 48.dp).crystal(selected = !copying),
-            colors = actionColors(),
+            modifier = Modifier.padding(vertical = 12.dp).heightIn(min = 48.dp),
             onClick = {
               try {
                 if (folder == null) picker.launch(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE))
@@ -366,7 +367,7 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
           Surface(
             modifier = Modifier.crystal(shape),
             shape = shape,
-            color = MaterialTheme.colorScheme.surfaceContainer.panel(),
+            color = if (LocalAero.current) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
           ) {
             Row(
               Modifier.fillMaxWidth().heightIn(min = 68.dp).combinedClickable(

@@ -1,5 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="transfers">File transfers</string>
+    <string name="aero_transparency">Window transparency</string>
+    <string name="transfer_more">More details</string>
+    <string name="transfer_less">Fewer details</string>
+    <string name="transfer_remaining">Time remaining</string>
+    <string name="transfer_speed">Speed</string>
+    <string name="transfer_finishing">Finishing…</string>
     <string name="transfer_paused">Paused</string>
     <string name="transfer_resume">Resume</string>
     <string name="transfer_cancel">Cancel transfer of %1$s</string>
