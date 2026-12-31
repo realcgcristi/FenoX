@@ -80,6 +80,7 @@ import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.TrashItem
 import com.local.filemanager.data.Undo
+import com.local.filemanager.data.SyncPairs
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.transfer.Receipts
 import com.local.filemanager.ui.browser.BrowserSheet
@@ -135,6 +136,7 @@ fun TrashScreen(onBack: () -> Unit) {
   var picked by remember { mutableStateOf(emptySet<String>()) }
   var destination by remember { mutableStateOf<List<TrashItem>?>(null) }
   var backups by remember { mutableStateOf(emptySet<String>()) }
+  var versions by remember { mutableStateOf(emptySet<String>()) }
   val entries = result?.getOrNull()
   val visible = remember(entries, query) {
     entries.orEmpty().filter { query.isBlank() || it.path.removePrefix(root).contains(query.trim(), true) }
@@ -162,6 +164,7 @@ fun TrashScreen(onBack: () -> Unit) {
         val undo = Undo.list(context).flatMap { it.changes.mapNotNull { change -> change.backup?.id } }
         undo.toSet() + runCatching { Receipts.get(context).backups() }.getOrDefault(emptySet())
       }
+      versions = withContext(Dispatchers.IO) { runCatching { SyncPairs.get(context).pinned() }.getOrDefault(emptySet()) }
       result = withContext(Dispatchers.IO) {
         runCatching {
           check(repository.hasStorageAccess())
@@ -392,6 +395,9 @@ fun TrashScreen(onBack: () -> Unit) {
           Text(message)
           val affected = change.items.count { it.id in backups }
           if (!change.restore && affected > 0) Text(stringResource(R.string.trash_undo_warning, affected),
+            color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.titleSmall)
+          val saved = change.items.count { it.id in versions }
+          if (!change.restore && saved > 0) Text(stringResource(R.string.sync_undo_warning, saved),
             color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.titleSmall)
           if (!change.all && change.items.size > 1) {
             Text(stringResource(R.string.selected_count, change.items.size), style = MaterialTheme.typography.labelLarge)

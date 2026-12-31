@@ -1,0 +1,29 @@
+<resources>
+    <string name="sync_pairs">Saved pairs</string>
+    <string name="sync_save">Save pair</string>
+    <string name="sync_remove">Forget pair</string>
+    <string name="sync_preserve">Files stay in place. Previous versions remain in Trash.</string>
+    <string name="sync_exclusions">Exclude names or paths</string>
+    <string name="sync_patterns">One pattern per line, such as *.tmp or Photos/cache</string>
+    <string name="sync_independent">Both copies changed since the last match.</string>
+    <string name="sync_changed">Copy changed files over previous versions</string>
+    <string name="sync_schedule">Schedule</string>
+    <string name="sync_manual">Manual</string>
+    <string name="sync_hourly">Hourly</string>
+    <string name="sync_daily">Daily</string>
+    <string name="sync_charging">Only while charging</string>
+    <string name="sync_unmetered">Only on unmetered networks</string>
+    <string name="sync_auto">Automatically copy new files</string>
+    <string name="sync_dry">Scheduled checks start with a preview. Replacements and deletions never run automatically.</string>
+    <string name="sync_preview">Preview</string>
+    <string name="sync_runs">Run history</string>
+    <string name="sync_versions">Previous versions</string>
+    <string name="sync_version_limit">Version limit (MiB)</string>
+    <string name="sync_retention">Track replaced files in Trash up to this limit. Restore a version next to the current file. Emptying Trash removes previous versions.</string>
+    <string name="sync_separate">Restore alongside current file</string>
+    <string name="sync_budget">Offline copy budget (MiB)</string>
+    <string name="sync_mirror">Set a budget for a one-way copy from A to B. Leave blank for normal sync. No files are removed from B.</string>
+    <string name="sync_over">This run exceeds the storage budget. Increase the limit or select fewer files.</string>
+    <string name="sync_pending">Out of date</string>
+    <string name="sync_undo_warning">Saved sync versions will also be lost: %1$d.</string>
+</resources>

@@ -33,20 +33,50 @@ internal class SyncChange(
   val previous: SyncFile?,
   val parent: SyncFile?,
   val conflict: Boolean,
+  val known: Boolean = false,
+  val independent: Boolean = false,
 )
 
-internal class SyncPlan(val changes: List<SyncChange>, val skipped: Int)
+internal class SyncPlan(
+  val changes: List<SyncChange>, val skipped: Int,
+  val matches: MutableMap<String, String>, val size: Long,
+) {
+  fun projected(rows: List<SyncChange>) =
+    size + rows.sumOf { if (it.forward) it.source.bytes - (it.previous?.bytes ?: 0L) else 0L }
+}
 
 internal class FolderSync(
   private val first: File,
   private val second: File,
   private val hidden: Boolean,
   private val busy: (String) -> Boolean,
+  private val baseline: Map<String, String> = emptyMap(),
+  exclusions: String = "",
 ) {
   private val root = Environment.getExternalStorageDirectory()
   private val buffer = ByteArray(128 * 1024)
   private val storage = Os.lstat(root.path).st_dev
   private val excluded = listOf(File(root, "Android/data"), File(root, "Android/obb"))
+  private val patterns = exclusions.lineSequence().map {
+    it.trim().removePrefix("./").trimEnd('/').removeSuffix("/**")
+  }.filter { it.isNotEmpty() }.distinct().toList()
+
+  private fun match(pattern: String, path: String): Boolean {
+    var star = -1
+    var retry = 0
+    var p = 0
+    var i = 0
+    while (i < path.length) {
+      when {
+        p < pattern.length && pattern[p] == '*' -> { star = p++; retry = i }
+        p < pattern.length && (pattern[p] == '?' || pattern[p].equals(path[i], true)) -> { p++; i++ }
+        star >= 0 -> { p = star + 1; i = ++retry }
+        else -> return false
+      }
+    }
+    while (p < pattern.length && pattern[p] == '*') p++
+    return p == pattern.length
+  }
 
   private fun inspect(file: File): SyncFile {
     check(file.startsWith(root) && file.canonicalFile == file)
@@ -104,6 +134,8 @@ internal class FolderSync(
     val pending = ArrayDeque<Pairing>()
     pending.addLast(Pairing("", a, b))
     val changes = ArrayList<SyncChange>()
+    val matches = mutableMapOf<String, String>()
+    var size = 0L
     var skipped = 0
     var visited = 0
     var next = 0L
@@ -130,26 +162,38 @@ internal class FolderSync(
       }
       for (name in (left + right).sorted()) {
         job.ensureActive()
+        val path = pair.path + name
+        if (patterns.any { match(it, if ('/' in it) path else name) }) continue
         visited++
         if (SystemClock.elapsedRealtime() >= next) {
           progress(visited)
           next = SystemClock.elapsedRealtime() + 200L
         }
-        val path = pair.path + name
         try {
           val x = if (name in left) inspect(File(first, path)) else null
           val y = if (name in right) inspect(File(second, path)) else null
           if (x != null && !x.folder) x.digest = read(x)
-          if (y != null && !y.folder) y.digest = read(y)
-          if (x != null && y != null && !x.folder && !y.folder && x.digest.contentEquals(y.digest)) continue
+          if (y != null && !y.folder) {
+            size += y.bytes
+            y.digest = read(y)
+          }
+          if (x != null && y != null && !x.folder && !y.folder && x.digest.contentEquals(y.digest)) {
+            matches[path] = checkNotNull(x.digest).toHexString()
+            continue
+          }
           if (x?.folder != false && y?.folder != false) {
             pending.addLast(Pairing("$path/", x, y))
             if (x != null && y != null) continue
           }
-          val conflict = x != null && y != null && (x.folder != y.folder || x.modified == y.modified)
-          val forward = y == null || x != null && x.modified > y.modified
-          changes += if (forward) SyncChange(path, true, checkNotNull(x), y, pair.b, conflict)
-          else SyncChange(path, false, checkNotNull(y), x, pair.a, conflict)
+          val prior = baseline[path]
+          val changedA = prior != null && x?.digest?.toHexString() != prior
+          val changedB = prior != null && y?.digest?.toHexString() != prior
+          val independent = changedA && changedB && x != null && y != null && !x.folder && !y.folder
+          val conflict = if (prior != null) x == null || y == null || x.folder || y.folder || independent
+            else x != null && y != null && (x.folder != y.folder || x.modified == y.modified)
+          val forward = y == null || x != null && if (prior != null) changedA else x.modified > y.modified
+          changes += if (forward) SyncChange(path, true, checkNotNull(x), y, pair.b, conflict, prior != null, independent)
+          else SyncChange(path, false, checkNotNull(y), x, pair.a, conflict, prior != null, independent)
         } catch (cancel: CancellationException) {
           throw cancel
         } catch (_: Exception) {
@@ -157,16 +201,16 @@ internal class FolderSync(
         }
       }
     }
-    return SyncPlan(changes, skipped)
+    return SyncPlan(changes, skipped, matches, size)
   }
 
-  private suspend fun copy(change: SyncChange, target: File, parent: SyncFile) {
+  private suspend fun copy(change: SyncChange, target: File, parent: SyncFile, repository: FileRepository,
+    retain: (TrashItem, Long) -> Unit) {
     val source = change.source
     val temp = File(parent.file, ".fenox-sync-${UUID.randomUUID()}")
     val flags = OsConstants.O_WRONLY or OsConstants.O_CREAT or OsConstants.O_EXCL or OsConstants.O_NOFOLLOW
     val mode = OsConstants.S_IRUSR or OsConstants.S_IWUSR
     val descriptor = Os.open(temp.path, flags, mode)
-    var reservation: StructStat? = null
     var staged: StructStat? = null
     try {
       try {
@@ -181,34 +225,36 @@ internal class FolderSync(
       check(temp.setLastModified(source.modified))
       val ready = inspect(temp)
       check(ready.bytes == source.bytes && ready.owns(checkNotNull(staged)))
+      check(read(ready).contentEquals(source.digest))
       val old = change.previous
-      val expected = if (old != null) {
-        check(old.file == target && old.modified < source.modified && read(old).contentEquals(old.digest))
-        old
-      } else {
-        val fd = Os.open(target.path, flags, mode)
+      if (old != null) {
+        check(old.file == target && (change.known || old.modified < source.modified))
+        check(read(old).contentEquals(old.digest))
+      }
+      val task = currentCoroutineContext()
+      fun valid(): Boolean {
+        task.ensureActive()
+        verify(source)
+        verify(parent)
+        verify(ready)
+        return !busy(target.path)
+      }
+      synchronized(Trash) {
+        check(valid())
+        val backup = if (old == null) null else checkNotNull(Trash.move(repository.context, listOf(target.path)) {
+          verify(old)
+          valid()
+        }.singleOrNull())
         try {
-          reservation = Os.fstat(fd)
-        } finally {
-          Os.close(fd)
+          if (backup != null) retain(backup, checkNotNull(old).bytes)
+          Trash.transfer(temp, target, false, ::valid)
+          staged = null
+        } catch (error: Exception) {
+          if (backup != null && !target.exists()) Trash.restore(repository.context, backup)
+          throw error
         }
-        inspect(target).also { check(it.bytes == 0L && it.owns(checkNotNull(reservation))) }
       }
-      verify(source)
-      verify(parent)
-      verify(ready)
-      verify(expected)
-      currentCoroutineContext().ensureActive()
-      Os.rename(temp.path, target.path)
-      reservation = null
-      staged = null
     } finally {
-      reservation?.let { id ->
-        runCatching {
-          val stat = Os.lstat(target.path)
-          if (target.canonicalFile == target && stat.st_ino == id.st_ino && stat.st_size == 0L) target.delete()
-        }
-      }
       staged?.let { id ->
         runCatching {
           if (temp.canonicalFile == temp && id.st_ino == Os.lstat(temp.path).st_ino) temp.delete()
@@ -220,6 +266,9 @@ internal class FolderSync(
   suspend fun apply(
     selected: List<SyncChange>,
     repository: FileRepository,
+    matches: MutableMap<String, String> = mutableMapOf(),
+    retain: (TrashItem, Long) -> Unit = { _, _ -> },
+    committed: (SyncChange) -> Unit = {},
     progress: (Int, String) -> Unit,
   ): Int {
     val job = currentCoroutineContext()
@@ -242,8 +291,12 @@ internal class FolderSync(
           if (source.folder) {
             check(change.previous == null && target.mkdir())
             created[target] = inspect(target)
-          } else copy(change, target, parent)
+          } else {
+            copy(change, target, parent, repository, retain)
+            matches[change.path] = checkNotNull(source.digest).toHexString()
+          }
           changed += target.path
+          committed(change)
         } catch (cancel: CancellationException) {
           throw cancel
         } catch (_: Exception) {
