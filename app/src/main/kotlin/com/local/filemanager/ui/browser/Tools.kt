@@ -45,6 +45,12 @@ internal fun Tools(entries: List<FileEntry>, dismiss: () -> Unit) {
       show { close -> AudioTags(entries, reveal, close) }
     }
   }
+  if (item != null && kind in listOf(com.local.filemanager.ui.icons.FileKind.Audio, com.local.filemanager.ui.icons.FileKind.Video)) {
+    Option(R.string.transcribe, Icons.Rounded.Subtitles) {
+      dismiss()
+      show { close -> Transcribe(File(item.path), reveal, close) }
+    }
+  }
   Option(R.string.custom_actions, Icons.Rounded.PlaylistPlay) {
     dismiss()
     show { close -> Actions(entries, reveal, close) }

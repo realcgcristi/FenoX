@@ -10,3 +10,7 @@
 -dontwarn com.gemalto.jp2.JP2Encoder
 -dontwarn javax.el.**
 -dontwarn org.ietf.jgss.**
+
+-keep class org.vosk.** { *; }
+-keep class com.sun.jna.** { *; }
+-keep class com.kyant.taglib.** { *; }

@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="transcribe">Transcribe</string>
+    <string name="speech_hint">Download a language once. Audio stays on this device. Tap a timestamp to listen.</string>
+    <string name="speech_none">No speech detected. Check the language and audio track.</string>
+    <string name="speech_error">Couldn’t transcribe this audio. Check the file and available memory.</string>
+</resources>

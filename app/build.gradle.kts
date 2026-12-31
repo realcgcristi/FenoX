@@ -75,6 +75,8 @@ dependencies {
   implementation("dev.snipme:highlights:1.1.0")
   implementation("io.github.kyant0:backdrop:2.0.1")
   implementation("io.github.kyant0:taglib:1.0.6")
+  implementation("com.alphacephei:vosk-android:0.3.75@aar")
+  implementation("net.java.dev.jna:jna:5.18.1@aar")
 
   val composeBom = platform(libs.androidx.compose.bom)
   implementation(composeBom)
