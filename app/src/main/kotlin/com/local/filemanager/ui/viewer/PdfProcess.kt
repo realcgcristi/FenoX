@@ -91,6 +91,8 @@ internal fun PdfProcess(file: File, searchable: Boolean, close: () -> Unit, open
       }
     } catch (cancelled: CancellationException) {
       throw cancelled
+    } catch (_: com.local.filemanager.data.SignedPdf) {
+      error = R.string.pdf_signed
     } catch (_: UnsupportedOperationException) {
       error = R.string.pdf_unsupported
     } catch (_: Exception) {

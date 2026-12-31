@@ -61,7 +61,7 @@ private const val limit = 1000
 private val searching = Dispatchers.IO.limitedParallelism(1)
 private val spaces = Regex("\\s+")
 
-private fun TextPosition.bounds(): Rect? {
+internal fun TextPosition.bounds(): Rect? {
   val w = if (rotation % 180 == 0) pageWidth else pageHeight
   val h = if (rotation % 180 == 0) pageHeight else pageWidth
   if (w <= 0 || h <= 0) return null

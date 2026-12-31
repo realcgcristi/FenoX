@@ -10,6 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -36,10 +37,13 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
@@ -60,12 +64,12 @@ import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
 import java.io.File
-import java.util.UUID
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.*
 
-private data class Sheet(val source: PdfPage, val marks: List<Mark> = emptyList()) {
-  fun rotate() = Sheet(source.copy(turns = (source.turns + 1) % 4), turn(marks))
+internal data class Sheet(
+  val source: PdfPage, val marks: List<Mark> = emptyList(), val forms: Boolean = false, val count: Int = 0,
+) {
+  fun rotate() = copy(source = source.copy(turns = (source.turns + 1) % 4), marks = turn(marks))
 
   fun render(edge: Int, marked: Boolean): ImageBitmap {
     val fd = ParcelFileDescriptor.open(source.file, ParcelFileDescriptor.MODE_READ_ONLY)
@@ -82,14 +86,28 @@ private data class Sheet(val source: PdfPage, val marks: List<Mark> = emptyList(
   }
 }
 
-private data class Book(val pages: List<Sheet>, val index: Int) {
+internal data class Book(val pages: List<Sheet>, val index: Int) {
   fun replace(sheet: Sheet) = copy(pages = pages.toMutableList().apply { set(index, sheet) })
   fun move(to: Int) = Book(pages.toMutableList().apply { add(to, removeAt(index)) }, to)
   fun remove() = Book(pages.toMutableList().apply { removeAt(index) }, minOf(index, pages.size - 2))
 }
 
-private class Draft(private val app: Application, val file: File, initial: Int) : ViewModel() {
-  private val workspace = File(app.cacheDir, "pdf/" + UUID.randomUUID())
+private class Draft(private val app: Application, val file: File, private val initial: Int) : ViewModel() {
+  private val journal = PdfJournal(app, file)
+  private var writing: Job? = null
+  private var finished = false
+  private var earlier by mutableStateOf(false)
+  var offered by mutableStateOf(false)
+    private set
+  var damaged by mutableStateOf(false)
+    private set
+  var replaced by mutableStateOf(false)
+    private set
+  var warning by mutableStateOf(false)
+    private set
+  var marking by mutableStateOf(false)
+  var live by mutableStateOf<List<Mark>?>(null)
+    private set
   private val undo = mutableStateListOf<Book>()
   private val redo = mutableStateListOf<Book>()
   var book by mutableStateOf(Book(emptyList(), 0))
@@ -107,24 +125,97 @@ private class Draft(private val app: Application, val file: File, initial: Int) 
   var extracting = false
     private set
   fun clear() { saved = emptyList() }
-  val changed get() = undo.isNotEmpty()
+  val changed get() = earlier || undo.isNotEmpty() || live != null
+  val previous get() = undo.isNotEmpty()
   val forward get() = redo.isNotEmpty()
 
   init {
     run(R.string.editor_read) {
-      withContext(Dispatchers.IO) {
-        check(workspace.mkdirs())
-        val expired = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
-        workspace.parentFile?.listFiles()?.filter { it != workspace && it.lastModified() < expired }
-          ?.forEach { it.deleteRecursively() }
+      val saved = try {
+        journal.open()
+      } catch (cancel: CancellationException) {
+        throw cancel
+      } catch (error: Exception) {
+        if (!journal.found) throw error
+        damaged = true
+        offered = true
+        return@run
       }
-      val pages = load(null)
-      book = Book(pages, initial.coerceIn(pages.indices))
+      if (saved != null) {
+        replaced = withContext(Dispatchers.IO) { journal.changed }
+        book = saved
+        earlier = true
+        offered = true
+      } else fresh()
     }
   }
 
+  private suspend fun fresh() {
+    val pages = load(null)
+    book = Book(pages, initial.coerceIn(pages.indices))
+  }
+
+  fun recover(keep: Boolean) {
+    if (keep && !damaged) {
+      offered = false
+      return
+    }
+    run(R.string.editor_read) {
+      journal.store(null)
+      offered = false
+      damaged = false
+      earlier = false
+      book = Book(emptyList(), 0)
+      fresh()
+    }
+  }
+
+  private fun snapshot(): Book? {
+    if (!changed || book.pages.isEmpty()) return null
+    val notes = live ?: return book
+    return book.replace(book.pages[book.index].copy(marks = notes))
+  }
+
+  fun checkpoint(immediate: Boolean = false) {
+    if (finished || offered || book.pages.isEmpty()) return
+    val state = snapshot()
+    writing?.cancel()
+    writing = viewModelScope.launch {
+      try {
+        if (!immediate) delay(180)
+        journal.store(state)
+        warning = false
+      } catch (cancel: CancellationException) {
+        throw cancel
+      } catch (_: Exception) {
+        warning = true
+      }
+    }
+  }
+
+  fun trace(notes: List<Mark>) {
+    val next = notes.takeIf { it != book.pages[book.index].marks }
+    if (live == next) return
+    live = next
+    checkpoint()
+  }
+
+  fun closeMarkup(notes: List<Mark>?) {
+    marking = false
+    live = null
+    if (notes != null) edit(book.replace(book.pages[book.index].copy(marks = notes)))
+    checkpoint(true)
+  }
+
+  fun discard(done: () -> Unit) = run(R.string.editor_write) {
+    writing?.cancel()
+    journal.store(null)
+    finished = true
+    done()
+  }
+
   private suspend fun load(uri: Uri?): List<Sheet> = withContext(Dispatchers.IO) {
-    val copy = File.createTempFile("source", ".pdf", workspace)
+    val copy = File.createTempFile("source", ".pdf", journal.workspace)
     try {
       val before = if (uri == null) checkNotNull(stamp(file.path)) else null
       val stream = if (uri == null) file.inputStream() else {
@@ -140,12 +231,15 @@ private class Draft(private val app: Application, val file: File, initial: Int) 
             if (n < 0) break
             out.write(buffer, 0, n)
           }
+          out.fd.sync()
         }
       }
       if (before != null) check(stamp(file.path) == before)
-      val count = pdfCount(app, copy)
+      if (before != null) journal.version = before
+      var forms = false
+      val count = pdfCount(app, copy) { forms = it }
       require(count > 0)
-      List(count) { Sheet(PdfPage(copy, it)) }
+      List(count) { Sheet(PdfPage(copy, it), forms = forms, count = count) }
     } catch (e: Exception) {
       copy.delete()
       throw e
@@ -157,28 +251,37 @@ private class Draft(private val app: Application, val file: File, initial: Int) 
     if (added.isNotEmpty()) edit(Book(book.pages + added, book.pages.size))
   }
 
-  fun select(i: Int) { book = book.copy(index = i) }
+  fun select(i: Int) {
+    book = book.copy(index = i)
+    if (changed) checkpoint()
+  }
   fun edit(next: Book) {
     if (next == book) return
-    if (undo.size == 24) undo.removeAt(0)
+    if (undo.size == 24) {
+      earlier = true
+      undo.removeAt(0)
+    }
     undo.add(book)
     redo.clear()
     book = next
+    checkpoint()
   }
 
   fun undo() {
     if (undo.isEmpty()) return
     redo.add(book)
     book = undo.removeAt(undo.lastIndex)
+    checkpoint()
   }
 
   fun redo() {
     if (redo.isEmpty()) return
     undo.add(book)
     book = redo.removeAt(redo.lastIndex)
+    checkpoint()
   }
 
-  fun save(name: String, sheets: List<Sheet>, after: Int?, extract: Boolean) = run(R.string.editor_write) {
+  fun save(name: String, sheets: List<Sheet>, after: Int?, extract: Boolean, keep: Boolean) = run(R.string.editor_write) {
     extracting = extract
     val folder = checkNotNull(file.parentFile)
     total = sheets.size
@@ -186,7 +289,12 @@ private class Draft(private val app: Application, val file: File, initial: Int) 
     val draw = { index: Int, width: Int, height: Int -> ink(sheets[index].marks, width, height) }
     val count = { done: Int -> progress = done }
     saved = if (after != null) splitPdf(app, folder, name, pages, after, draw, count)
-      else listOf(exportPdf(app, folder, name, pages, draw, count))
+      else listOf(exportPdf(app, folder, name, pages, draw, count, keep))
+    if (!extract) {
+      finished = true
+      writing?.cancel()
+      withContext(NonCancellable) { journal.store(null) }
+    }
   }
 
   private fun run(failure: Int, action: suspend () -> Unit) {
@@ -198,6 +306,8 @@ private class Draft(private val app: Application, val file: File, initial: Int) 
         action()
       } catch (e: CancellationException) {
         throw e
+      } catch (_: com.local.filemanager.data.SignedPdf) {
+        error = R.string.pdf_signed
       } catch (_: UnsupportedOperationException) {
         error = R.string.pdf_unsupported
       } catch (_: Exception) {
@@ -211,7 +321,8 @@ private class Draft(private val app: Application, val file: File, initial: Int) 
   }
 
   override fun onCleared() {
-    workspace.deleteRecursively()
+    val keep = !finished && (offered || changed || (journal.found && book.pages.isEmpty()))
+    journal.close(keep, if (keep && !offered) snapshot() else null)
   }
 }
 
@@ -231,12 +342,16 @@ private fun preview(sheet: Sheet, edge: Int, marked: Boolean = true): Result<Ima
 internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (String, Boolean) -> Unit) {
   val app = LocalContext.current.applicationContext as Application
   val draft = viewModel<Draft> { Draft(app, File(path), initial) }
+  LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { draft.checkpoint(true) }
+  LaunchedEffect(draft.warning) {
+    if (draft.warning) android.widget.Toast.makeText(app, R.string.editor_draft_warning, android.widget.Toast.LENGTH_LONG).show()
+  }
   val book = draft.book
   val pages = book.pages
   val i = book.index
   var menu by remember { mutableStateOf(false) }
   var leaving by remember { mutableStateOf(false) }
-  var marking by remember { mutableStateOf(false) }
+  val marking = draft.marking
   val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) {
     if (it.isNotEmpty()) draft.merge(it)
   }
@@ -250,6 +365,7 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
   fun close() {
     when {
       draft.task != null -> draft.task?.cancel()
+      draft.offered -> back()
       draft.changed -> leaving = true
       else -> back()
     }
@@ -261,11 +377,8 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
   if (marking && active != null) {
     when {
       image == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-      image.isFailure -> LaunchedEffect(Unit) { marking = false; draft.error = R.string.viewer_failed }
-      else -> Markup(image.getOrThrow(), active.marks, { marking = false }) {
-        draft.edit(book.replace(active.copy(marks = it)))
-        marking = false
-      }
+      image.isFailure -> LaunchedEffect(Unit) { draft.closeMarkup(null); draft.error = R.string.viewer_failed }
+      else -> Markup(image.getOrThrow(), active.marks, { draft.closeMarkup(null) }, draft.live, draft::trace, draft::closeMarkup)
     }
     return
   }
@@ -285,7 +398,7 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
         },
         actions = {
           if (!busy && active != null) {
-            IconButton(onClick = draft::undo, enabled = draft.changed, modifier = Modifier.crystal()) {
+            IconButton(onClick = draft::undo, enabled = draft.previous, modifier = Modifier.crystal()) {
               Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.editor_undo))
             }
             IconButton(onClick = draft::redo, enabled = draft.forward, modifier = Modifier.crystal()) {
@@ -330,6 +443,7 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
           } else LoadingBar(Modifier.fillMaxWidth())
           TextButton(onClick = ::close, modifier = Modifier.crystal()) { Text(stringResource(R.string.rename_cancel)) }
         }
+        draft.offered -> Unit
         active == null -> LaunchedEffect(draft.error) { if (draft.error == 0) back() }
         else -> DocumentLayout(
           content = {
@@ -360,7 +474,7 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
               OutlinedButton(
-                { marking = true }, Modifier.weight(1f).heightIn(min = 48.dp).crystal(),
+                { draft.marking = true }, Modifier.weight(1f).heightIn(min = 48.dp).crystal(),
                 contentPadding = PaddingValues(8.dp), enabled = image?.isSuccess == true,
               ) {
                 Icon(Icons.Rounded.Draw, null, Modifier.size(19.dp))
@@ -376,7 +490,27 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
     }
   }
 
-  if (leaving) Discard({ leaving = false }, back)
+  if (draft.offered && !busy && draft.error == 0) AlertDialog(
+    modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
+    onDismissRequest = back,
+    title = { Text(stringResource(R.string.editor_recovery)) },
+    text = {
+      Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(draft.file.name)
+        if (draft.damaged) Text(stringResource(R.string.editor_draft_bad))
+        else {
+          Text(stringResource(R.string.viewer_page, i + 1, pages.size))
+          if (draft.replaced) Text(stringResource(R.string.pdf_draft_changed))
+        }
+      }
+    },
+    confirmButton = {
+      if (draft.damaged) ActionButton(back) { Text(stringResource(R.string.rename_cancel)) }
+      else ActionButton({ draft.recover(true) }) { Text(stringResource(R.string.restore)) }
+    },
+    dismissButton = { TextButton({ draft.recover(false) }) { Text(stringResource(R.string.editor_discard)) } },
+  )
+  if (leaving) Discard({ leaving = false }) { leaving = false; draft.discard(back) }
   if (draft.dialog != 0 && active != null) Options(draft, draft.dialog) { draft.dialog = 0 }
   if (draft.error != 0) AlertDialog(
     modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
@@ -426,6 +560,14 @@ private fun Options(draft: Draft, title: Int, close: () -> Unit) {
   var input by rememberSaveable { mutableStateOf(minOf(position, limit).toString()) }
   var name by rememberSaveable { mutableStateOf(draft.file.nameWithoutExtension + if (split) "" else " (1)") }
   val selected = remember(input) { if (extract) ranges(input, pages.size) else null }
+  val chosen = selected?.map { pages[it] } ?: pages
+  val forms = !move && chosen.any { it.forms }
+  val supported = forms && !split && !extract && pages.first().count == pages.size &&
+    pages.indices.all { pages[it].source.file == pages.first().source.file && pages[it].source.index == it }
+  var preserve by rememberSaveable { mutableStateOf(true) }
+  val keep = supported && preserve
+  val flatten = (forms && !keep) || (!move && chosen.any { it.marks.isNotEmpty() })
+  var accepted by rememberSaveable(input, keep) { mutableStateOf(false) }
   val number = input.trim().toIntOrNull() ?: 0
   val valid = when {
     extract -> selected != null
@@ -456,15 +598,34 @@ private fun Options(draft: Draft, title: Int, close: () -> Unit) {
           suffix = { if (!name.endsWith(".pdf", true)) Text(".pdf") },
           isError = !allowed, supportingText = { if (!allowed) Text(stringResource(R.string.rename_error_invalid)) },
         )
+        if (supported) {
+          Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(preserve, role = Role.Checkbox) { preserve = it },
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.local.filemanager.ui.theme.AquaCheck(preserve, null)
+            Text(stringResource(R.string.pdf_keep_forms))
+          }
+        }
+        if (flatten) {
+          Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(accepted, role = Role.Checkbox) { accepted = it },
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.local.filemanager.ui.theme.AquaCheck(accepted, null)
+            Text(stringResource(if (forms && !keep) R.string.pdf_flatten else R.string.pdf_flatten_marks))
+          }
+          if (forms && !keep) Text(stringResource(R.string.pdf_flatten_note), style = MaterialTheme.typography.bodySmall)
+        }
       }
     },
     dismissButton = { TextButton(close, modifier = Modifier.crystal()) { Text(stringResource(R.string.delete_cancel)) } },
     confirmButton = {
       ActionButton({
         if (move) draft.edit(draft.book.move(number - 1))
-        else draft.save(filename, selected?.map { pages[it] } ?: pages, number.takeIf { split }, extract)
+        else draft.save(filename, chosen, number.takeIf { split }, extract, keep)
         close()
-      }, enabled = valid && allowed) { Text(stringResource(if (move) R.string.rename_confirm else R.string.editor_save)) }
+      }, enabled = valid && allowed && (!flatten || accepted)) {
+        Text(stringResource(if (move) R.string.rename_confirm else R.string.editor_save))
+      }
     },
   )
 }

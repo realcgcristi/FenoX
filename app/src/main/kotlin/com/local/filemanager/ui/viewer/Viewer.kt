@@ -253,6 +253,7 @@ internal fun Viewer(
           }
           ActionMenu(menu, { menu = false }) {
             if (reader != null) {
+              PdfActions(reader) { menu = false }
               DropdownMenuItem(
                 text = { Text(stringResource(R.string.bookmarks)) },
                 leadingIcon = { Icon(Icons.Rounded.Bookmarks, null) },

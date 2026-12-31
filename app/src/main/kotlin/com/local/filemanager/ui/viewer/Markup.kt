@@ -61,6 +61,8 @@ import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
 import java.io.Serializable
+import java.io.DataInputStream
+import java.io.DataOutputStream
 import kotlin.math.abs
 import kotlin.math.ceil
 
@@ -105,6 +107,43 @@ private data class Note(
   val brush: Brush, val x: Float, val y: Float, val turns: Int = 0,
   val lines: List<FloatArray> = emptyList(), val text: String = "",
 ) : Mark
+
+internal fun DataOutputStream.marks(notes: List<Mark>) {
+  writeInt(notes.size)
+  for (item in notes) {
+    val note = item as Note
+    writeUTF(note.brush.tool.name)
+    writeInt(note.brush.shade)
+    writeInt(note.brush.level)
+    writeFloat(note.x)
+    writeFloat(note.y)
+    writeInt(note.turns)
+    writeUTF(note.text)
+    writeInt(note.lines.size)
+    for (line in note.lines) {
+      writeInt(line.size)
+      for (value in line) writeFloat(value)
+    }
+  }
+}
+
+internal fun DataInputStream.marks(): List<Mark> = List(readInt().also { require(it in 0..50000) }) {
+  val brush = Brush(Tool.valueOf(readUTF()), readInt(), readInt())
+  require(brush.tool != Tool.Select && brush.shade in brush.palette.indices && brush.level in sizes.indices)
+  val x = readFloat()
+  val y = readFloat()
+  val turns = readInt()
+  require(x in 0f..1f && y in 0f..1f && turns in 0..3)
+  val text = readUTF()
+  require(text.length <= 512 && (brush.tool == Tool.Text) == text.isNotEmpty())
+  val lines = List(readInt().also { require(it in 0..10000) }) {
+    val size = readInt()
+    require(size in 4..1000000 && size % 2 == 0)
+    FloatArray(size) { readFloat().also { require(it.isFinite()) } }
+  }
+  require(lines.isEmpty() == text.isNotEmpty())
+  Note(brush, x, y, turns, lines, text)
+}
 
 internal fun turn(marks: List<Mark>): List<Mark> = marks.map {
   val note = it as Note
@@ -202,11 +241,17 @@ internal fun ink(marks: List<Mark>, width: Int, height: Int): Bitmap? {
 }
 
 @Composable
-internal fun Markup(image: ImageBitmap, marks: List<Mark>, cancel: () -> Unit, apply: (List<Mark>) -> Unit) {
+internal fun Markup(
+  image: ImageBitmap, marks: List<Mark>, cancel: () -> Unit, resumed: List<Mark>?,
+  checkpoint: (List<Mark>) -> Unit, apply: (List<Mark>) -> Unit,
+) {
   val initial = remember { marks.map { it as Note } }
-  var steps by remember { mutableStateOf(listOf(initial)) }
-  var index by remember { mutableIntStateOf(0) }
+  var steps by remember {
+    mutableStateOf(if (resumed == null) listOf(initial) else listOf(initial, resumed.map { it as Note }))
+  }
+  var index by remember { mutableIntStateOf(steps.lastIndex) }
   val notes = steps[index]
+  SideEffect { checkpoint(notes) }
   var selected by remember { mutableIntStateOf(-1) }
   val current = notes.getOrNull(selected)
   var tool by remember { mutableStateOf(if (initial.isEmpty()) Tool.Pen else Tool.Select) }

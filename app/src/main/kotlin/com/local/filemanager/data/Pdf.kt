@@ -30,6 +30,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 internal data class PdfPage(val file: File, val index: Int, val turns: Int = 0) : Serializable
+internal class SignedPdf : UnsupportedOperationException()
 
 private typealias Overlay = (index: Int, width: Int, height: Int) -> Bitmap?
 
@@ -46,7 +47,8 @@ private inline fun <T> read(file: File, memory: MemoryUsageSetting, block: (PDDo
   }
   return source.use {
     val form = it.documentCatalog.getAcroForm(null)
-    if (it.isEncrypted || it.signatureDictionaries.isNotEmpty()) throw UnsupportedOperationException()
+    if (it.signatureDictionaries.isNotEmpty()) throw SignedPdf()
+    if (it.isEncrypted) throw UnsupportedOperationException()
     if (form != null) {
       if (form.hasXFA() || form.needAppearances) throw UnsupportedOperationException()
       for (field in form.fieldTree) {
@@ -62,8 +64,11 @@ private inline fun <T> read(file: File, memory: MemoryUsageSetting, block: (PDDo
   }
 }
 
-internal suspend fun pdfCount(context: Context, file: File): Int = withContext(Dispatchers.IO) {
-  read(file, scratch(context)) { it.numberOfPages }
+internal suspend fun pdfCount(context: Context, file: File, forms: ((Boolean) -> Unit)? = null): Int = withContext(Dispatchers.IO) {
+  read(file, scratch(context)) {
+    forms?.invoke(!it.documentCatalog.getAcroForm(null)?.fields.isNullOrEmpty())
+    it.numberOfPages
+  }
 }
 
 private val pageKeys = listOf(
@@ -147,9 +152,31 @@ private fun PDPage.mark(document: PDDocument, index: Int, overlay: Overlay) {
 
 private suspend fun write(
   memory: MemoryUsageSetting, stage: File, pages: List<PdfPage>, range: IntRange, overlay: Overlay, progress: (Int) -> Unit,
+  keepForms: Boolean,
 ) {
   val count = range.last - range.first + 1
-  PDDocument(memory).use { output ->
+  if (keepForms) {
+    val source = pages.first().file
+    require(range == pages.indices && pages.indices.all { pages[it].file == source && pages[it].index == it })
+    fun fields(doc: PDDocument) = checkNotNull(doc.documentCatalog.getAcroForm(null)).fieldTree.map {
+      it.fullyQualifiedName to it.valueAsString
+    }
+    val before = read(source, memory) { document ->
+      check(document.numberOfPages == count)
+      val values = fields(document)
+      for (index in range) {
+        currentCoroutineContext().ensureActive()
+        val page = document.getPage(index)
+        page.rotation = (page.rotation + pages[index].turns * 90) % 360
+        page.mark(document, index, overlay)
+        progress(index + 1)
+      }
+      currentCoroutineContext().ensureActive()
+      document.save(stage)
+      values
+    }
+    read(stage, memory) { check(fields(it) == before) }
+  } else PDDocument(memory).use { output ->
     val copies = arrayOfNulls<PDPage>(count)
     for ((file, indices) in range.groupBy { pages[it].file }) {
       currentCoroutineContext().ensureActive()
@@ -182,9 +209,16 @@ private suspend fun write(
   }
 }
 
+internal suspend fun joinScan(context: Context, target: File, parts: List<File>) = withContext(Dispatchers.IO) {
+  require(parts.isNotEmpty())
+  val pages = parts.map { PdfPage(it, 0) }
+  write(scratch(context), target, pages, pages.indices, { _, _, _ -> null }, {}, false)
+}
+
 internal suspend fun exportPdf(
   context: Context, folder: File, name: String, pages: List<PdfPage>, overlay: Overlay, progress: (Int) -> Unit,
-): File = save(context, folder, name, pages, listOf(pages.indices), overlay, progress).single()
+  keepForms: Boolean = false,
+): File = save(context, folder, name, pages, listOf(pages.indices), overlay, progress, keepForms).single()
 
 internal suspend fun splitPdf(
   context: Context, folder: File, name: String, pages: List<PdfPage>, after: Int, overlay: Overlay, progress: (Int) -> Unit,
@@ -195,7 +229,7 @@ internal suspend fun splitPdf(
 
 private suspend fun save(
   context: Context, folder: File, name: String, pages: List<PdfPage>, parts: List<IntRange>,
-  overlay: Overlay, progress: (Int) -> Unit,
+  overlay: Overlay, progress: (Int) -> Unit, keepForms: Boolean = false,
 ): List<File> = withContext(Dispatchers.IO) {
   require(pages.isNotEmpty() && name.length > 4 && name.endsWith(".pdf", true) && FileOperations.isValidName(name))
   val repo = FileRepository(context)
@@ -211,7 +245,7 @@ private suspend fun save(
       currentCoroutineContext().ensureActive()
       val stage = File.createTempFile(".fenox-", ".part", folder)
       stages[stage] = checkNotNull(stamp(stage.path, true))
-      write(memory, stage, pages, range, overlay, progress)
+      write(memory, stage, pages, range, overlay, progress, keepForms)
     }
     check(inputs.all { (file, before) -> stamp(file.path) == before })
     for ((index, stage) in stages.keys.withIndex()) {

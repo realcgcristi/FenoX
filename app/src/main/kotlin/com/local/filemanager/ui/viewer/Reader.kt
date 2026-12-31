@@ -84,9 +84,14 @@ internal suspend fun readPdf(context: Context, file: File, requested: Int, attac
         val start = (if (requested >= 0) requested else prefs.getInt(key, 0)).coerceIn(0, pdf.pageCount - 1)
         val ratio = pdf.openPage(start).use { it.width.toFloat() / it.height }
         val offset = if (requested >= 0) 0f else prefs.getFloat("offset:$key", 0f)
-        val reader = Reader(pdf, prefs, key, start, ratio, offset)
-        withContext(Dispatchers.Main.immediate) { ready(reader) }
-        awaitCancellation()
+        val info = PdfInfo(context.applicationContext, file)
+        try {
+          val reader = Reader(pdf, prefs, key, start, ratio, offset, info)
+          withContext(Dispatchers.Main.immediate) { ready(reader) }
+          awaitCancellation()
+        } finally {
+          info.close()
+        }
       }
     }
   }
@@ -99,6 +104,7 @@ internal class Reader(
   val start: Int,
   val ratio: Float,
   val offset: Float,
+  val info: PdfInfo,
 ) {
   val count = pdf.pageCount
   val list = LazyListState(start)
@@ -118,7 +124,9 @@ internal class Reader(
     private set
   var viewport by mutableStateOf(IntSize.Zero)
   var match by mutableStateOf<PdfMatch?>(null)
-  enum class Picker { Pages, Bookmarks }
+  var selection by mutableStateOf<PdfSelection?>(null)
+  var request by mutableStateOf<PdfRequest?>(null)
+  enum class Picker { Pages, Bookmarks, Contents }
   var picker by mutableStateOf<Picker?>(null)
   private val previews = LruCache<Int, ImageBitmap>(16)
 
@@ -139,6 +147,7 @@ internal class Reader(
   }
 
   fun jump(index: Int, hit: PdfMatch? = null) {
+    selection = null
     scale = 1f
     x = 0f
     val top = if (hit == null) 0 else (hit.y * viewport.width - viewport.height * .35f).roundToInt()
@@ -212,7 +221,6 @@ internal fun Continuous(reader: Reader) {
           reader.pan(0f)
         }
       }
-      .pointerInput(reader) { detectTapGestures(onDoubleTap = reader::toggleZoom) }
       .pointerInput(reader) {
         awaitEachGesture {
           awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -234,6 +242,7 @@ internal fun Continuous(reader: Reader) {
     ) {
       items(reader.count) { index -> Leaf(reader, index) }
     }
+    PageTools(reader)
   }
 }
 
@@ -272,7 +281,8 @@ private fun Leaf(reader: Reader, index: Int) {
       contentAlignment = Alignment.Center,
     ) {
       when {
-        frame != null -> Canvas(Modifier.fillMaxSize()) {
+        frame != null -> Canvas(Modifier.fillMaxSize()
+          .pdfGestures(reader, index, stringResource(R.string.pdf_select))) {
           val w = size.width * zoom
           val h = size.height
           val left = (size.width - w) / 2f + reader.x
@@ -281,10 +291,12 @@ private fun Leaf(reader: Reader, index: Int) {
           if (hit?.page == index) for (box in hit.boxes) {
             drawRect(Color(0x66FFB900), Offset(left + box.left * w, box.top * h), Size(box.width * w, box.height * h))
           }
+          reader.selection?.takeIf { it.page == index }?.draw(this, left, w)
         }
         failed -> Text(stringResource(R.string.viewer_failed), color = Color.DarkGray)
         else -> CircularProgressIndicator(Modifier.size(24.dp), color = Color.DarkGray)
       }
+      reader.selection?.takeIf { it.page == index }?.let { Handles(it, reader, height) }
     }
   }
 }
@@ -346,16 +358,19 @@ internal fun Destinations(reader: Reader) {
           keyboardActions = KeyboardActions(onGo = { if (page != null) select(page - 1) }),
         )
         val marks = reader.picker == Reader.Picker.Bookmarks
+        val contents = reader.picker == Reader.Picker.Contents
         Row(
           Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          FilterChip(!marks, { reader.picker = Reader.Picker.Pages }, label = { Text(stringResource(R.string.pdf_pages)) })
+          FilterChip(!marks && !contents, { reader.picker = Reader.Picker.Pages }, label = { Text(stringResource(R.string.pdf_pages)) })
           FilterChip(marks, { reader.picker = Reader.Picker.Bookmarks }, label = { Text(stringResource(R.string.bookmarks)) })
+          FilterChip(contents, { reader.picker = Reader.Picker.Contents }, label = { Text(stringResource(R.string.pdf_contents)) })
           if (marks && reader.page !in reader.marks) Bookmark(reader, reader.page)
         }
         val frame = Modifier.fillMaxWidth().heightIn(max = 300.dp)
-        if (marks) LazyColumn(frame) {
+        if (contents) Chapters(reader, ::select, frame)
+        else if (marks) LazyColumn(frame) {
           items(reader.marks, key = { it }) { index ->
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
               TextButton(onClick = { select(index) }, modifier = Modifier.weight(1f).crystal()) {
