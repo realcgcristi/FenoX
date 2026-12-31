@@ -55,9 +55,12 @@ internal data class Step(
   val parent: String,
   val replace: String? = null,
   val partial: Partial? = null,
+  val media: Step? = null,
 ) {
+  private var published = false
+
   fun ready(): Boolean = runCatching {
-    original == version(source) && parent == stamp(target.parent!!, true) &&
+    media?.published != false && original == version(source) && parent == stamp(target.parent!!, true) &&
       !FileOperations.staging(source.path) && !FileOperations.staging(target.path) &&
       source.canonicalFile == source && target.canonicalFile == target
   }.getOrDefault(false)
@@ -69,6 +72,7 @@ internal data class Step(
     }.singleOrNull())
     try {
       Trash.transfer(staged, target, staged.isDirectory) { ready() && valid() }
+      published = true
     } catch (error: Exception) {
       if (old != null && !target.exists()) Trash.restore(context, old)
       throw error
@@ -217,6 +221,21 @@ internal object Paste {
       }
       reserved[target.path.lowercase(Locale.ROOT)] = source
       steps += Step(source, target, item.root, original, parentId, replacement)
+    }
+    val roots = steps.filter { it.source == sources[it.root] }.associateBy { it.source }
+    val related = Companions.review(roots.mapValues { it.value.target }, clipboard.paths, clipboard.mode) ?: return null
+    if (related.isNotEmpty()) {
+      val grouped = related.groupBy { it.media }
+      val expanded = mutableListOf<Step>()
+      for (step in steps) {
+        expanded += step
+        for (row in grouped[step.source].orEmpty()) {
+          check(row.problem == null && !row.target.exists() && step.ready())
+          expanded += Step(row.source, row.target, step.root, row.original, step.parent, media = step)
+        }
+      }
+      steps.clear()
+      steps.addAll(expanded)
     }
     check(destination == stamp(directory.path, true))
     return PastePlan(steps, skipped, merged)

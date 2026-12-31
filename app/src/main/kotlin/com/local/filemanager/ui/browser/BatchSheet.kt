@@ -58,6 +58,7 @@ import com.local.filemanager.data.Rename
 import com.local.filemanager.data.RenamePlan
 import com.local.filemanager.data.RenameResultSet
 import com.local.filemanager.data.Undo
+import com.local.filemanager.transfer.Companions
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
@@ -81,6 +82,7 @@ internal fun BatchActions(
   val scope = rememberCoroutineScope()
   val resources = LocalResources.current
   var report by remember { mutableStateOf<RenameResultSet?>(null) }
+  var reviewing by remember { mutableStateOf(false) }
   val context = LocalContext.current
   fun reverse(result: RenameResultSet) {
     val action = result.action ?: return
@@ -93,8 +95,15 @@ internal fun BatchActions(
     }
   }
   fun run(changes: List<Rename>) {
+    if (reviewing) return
+    reviewing = true
     scope.launch {
-      val result = rename(changes)
+      val reviewed = try {
+        withContext(Dispatchers.IO) { Companions.rename(changes, entries.orEmpty().map { it.path }) }
+      } finally {
+        reviewing = false
+      } ?: return@launch
+      val result = rename(reviewed)
       dismiss()
       host.currentSnackbarData?.dismiss()
       if (result.failed.isNotEmpty()) {
@@ -109,7 +118,7 @@ internal fun BatchActions(
       }
     }
   }
-  if (entries != null) BatchSheet(entries, busy, dismiss) { run(it) }
+  if (entries != null) BatchSheet(entries, busy || reviewing, dismiss) { run(it) }
   report?.let { result ->
     AlertDialog(
       modifier = Modifier.popup(AlertDialogDefaults.shape),

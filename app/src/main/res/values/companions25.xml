@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="companions_title">Keep files together?</string>
+    <string name="companions_hint">Choose any subtitles or lyrics to include. Unchecked files stay unchanged.</string>
+    <string name="companions_shared">Matches more than one media file</string>
+</resources>

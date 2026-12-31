@@ -30,6 +30,7 @@ import com.local.filemanager.data.RenameResult
 import com.local.filemanager.data.SearchResult
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.transfer.Companions
 import com.local.filemanager.transfer.Paste
 import com.local.filemanager.transfer.TransferService
 import kotlinx.coroutines.CancellationException
@@ -129,7 +130,9 @@ data class PropertiesDialogState(
 sealed interface BrowserEvent {
   data class ClipboardChanged(val cut: Boolean, val count: Int) : BrowserEvent
   data object ClipboardCleared : BrowserEvent
-  class Renamed internal constructor(val newName: String, internal val action: Undo.Action?) : BrowserEvent
+  class Renamed internal constructor(
+    val newName: String, internal val action: Undo.Action?, val count: Int = 1, val failed: Int = 0,
+  ) : BrowserEvent
   data class Trashed(val items: List<TrashItem>, val failed: Int) : BrowserEvent
   data class Restored(val failed: Int) : BrowserEvent
   data class Extracted(val folder: String?, val source: String) : BrowserEvent
@@ -409,19 +412,21 @@ class BrowserViewModel(
     if (error != null) return RenameResultSet(emptyList(), changes.map { it.copy(problem = error) })
     _uiState.update { it.copy(busy = true) }
     try {
-      return withContext(Dispatchers.IO + NonCancellable) {
-        val recorder = Undo.Recorder(Undo.Kind.Rename)
-        val result = Batch.apply(changes, TransferService::inUse, recorder)
-        Tags.get(repository.context).moved(result.undo.associate { it.target.path to it.source.path })
-        result.undo.forEach { settings.renamed(it.target.path, it.source.path) }
-        val paths = result.undo.flatMap { listOf(it.source.path, it.target.path) }
-        paths.chunked(256).forEach(repository::notifyFilesChanged)
-        result.copy(action = recorder.save(repository.context))
-      }
+      return apply(changes)
     } finally {
       _uiState.update { it.copy(busy = false, selectedPaths = emptySet()) }
       reload(showLoading = false)
     }
+  }
+
+  private suspend fun apply(changes: List<Rename>) = withContext(Dispatchers.IO + NonCancellable) {
+    val recorder = Undo.Recorder(Undo.Kind.Rename)
+    val result = Batch.apply(changes, TransferService::inUse, recorder)
+    Tags.get(repository.context).moved(result.undo.associate { it.target.path to it.source.path })
+    result.undo.forEach { settings.renamed(it.target.path, it.source.path) }
+    val paths = result.undo.flatMap { listOf(it.source.path, it.target.path) }
+    paths.chunked(256).forEach(repository::notifyFilesChanged)
+    result.copy(action = recorder.save(repository.context))
   }
 
   fun startRename(entry: FileEntry) {
@@ -510,6 +515,24 @@ class BrowserViewModel(
       it.copy(busy = true, renameDialog = dialog.copy(error = null, busy = true))
     }
     viewModelScope.launch {
+      if (!dialog.isDirectory && fileKindFor(source.name) in setOf(FileKind.Video, FileKind.Audio)) {
+        val reviewed = withContext(Dispatchers.IO) {
+          Companions.rename(listOf(Rename(source, newName)), listOf(source.path))
+        }
+        if (reviewed == null) {
+          _uiState.update { it.copy(busy = false, renameDialog = dialog) }
+          return@launch
+        }
+        val result = apply(reviewed)
+        if (result.undo.isEmpty()) {
+          updateRenameError(if (result.failed.any { it.problem == NameProblem.Conflict }) RenameError.AlreadyExists else RenameError.Failed)
+        } else {
+          _uiState.update { it.copy(busy = false, renameDialog = null) }
+          reload(showLoading = false)
+          send(BrowserEvent.Renamed(newName, result.action, result.undo.size, result.failed.size))
+        }
+        return@launch
+      }
       var action: Undo.Action? = null
       val result = withContext(Dispatchers.IO + NonCancellable) {
         FileOperations.rename(source, newName).also {

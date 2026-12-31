@@ -1,6 +1,8 @@
 package com.local.filemanager.ui.browser
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -17,13 +19,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.Choice
+import com.local.filemanager.transfer.Companions
 import com.local.filemanager.transfer.Conflict
 import com.local.filemanager.transfer.Decision
 import com.local.filemanager.transfer.Paste
+import com.local.filemanager.transfer.Review as RelatedReview
 import com.local.filemanager.ui.icons.FolderBadge
 import com.local.filemanager.ui.icons.FolderThumbnail
 import com.local.filemanager.ui.icons.rememberFolder
@@ -44,9 +49,80 @@ import kotlinx.coroutines.withContext
 
 @Composable
 internal fun PasteReview() {
+  val related by Companions.pending.collectAsStateWithLifecycle()
+  related?.let { key(it) { RelatedFiles(it) } }
   val pending by Paste.conflict.collectAsStateWithLifecycle()
   pending?.let { conflict ->
     key(conflict) { Review(conflict) }
+  }
+}
+
+@Composable
+private fun RelatedFiles(review: RelatedReview) {
+  val rows = review.rows
+  val available = remember { rows.filter { it.problem == null }.mapTo(hashSetOf()) { it.source } }
+  var selected by remember { mutableStateOf<Set<File>>(emptySet()) }
+  val aero = LocalAero.current
+  val colors = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
+  val folders = remember { rows.any { it.source.parent != rows.first().source.parent } }
+  fun cancel() { review.answer.complete(null) }
+  fun confirm() { review.answer.complete(rows.filter { it.problem == null && it.source in selected }) }
+  val total = review.count + selected.size
+  val label = when (review.mode) {
+    ClipboardMode.Copy -> stringResource(R.string.copy_here) + " ($total)"
+    ClipboardMode.Cut -> stringResource(R.string.move_here) + " ($total)"
+    null -> stringResource(R.string.batch_apply, total)
+  }
+  val body: @Composable ColumnScope.() -> Unit = {
+    Text(stringResource(R.string.companions_hint), Modifier.padding(horizontal = 10.dp), style = type.bodyMedium)
+    if (available.size > 1) {
+      val all = selected.size == available.size
+      Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+        .toggleable(all, role = Role.Checkbox) { selected = if (it) available else emptySet() },
+        verticalAlignment = Alignment.CenterVertically) {
+        if (aero) AeroCheck(all, Modifier.padding(horizontal = 14.dp).size(18.dp))
+        else Checkbox(all, onCheckedChange = null, modifier = Modifier.padding(horizontal = 12.dp))
+        Text(stringResource(R.string.select_all), style = type.labelLarge)
+      }
+    }
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 340.dp)) {
+      itemsIndexed(rows, key = { _, row -> row.source.path }) { index, row ->
+        if (rows.getOrNull(index - 1)?.media != row.media) {
+          Text(if (folders) folderLabel(row.media) else row.media.name,
+            Modifier.padding(start = 10.dp, end = 10.dp, top = 12.dp), style = type.labelMedium, color = colors.onSurfaceVariant)
+        }
+        val checked = row.source in selected
+        val enabled = row.problem == null
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+          .toggleable(checked, enabled = enabled, role = Role.Checkbox) {
+            selected = if (it) selected + row.source else selected - row.source
+          }.padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+          if (aero) AeroCheck(checked, Modifier.padding(horizontal = 14.dp).size(18.dp))
+          else Checkbox(checked, onCheckedChange = null, enabled = enabled, modifier = Modifier.padding(horizontal = 12.dp))
+          Column(Modifier.weight(1f)) {
+            Text(row.source.name, style = type.bodyMedium)
+            if (row.source != row.target) Text(
+              if (row.source.parent == row.target.parent) row.target.name else folderLabel(row.target),
+              style = type.bodySmall, color = colors.primary,
+            )
+            row.problem?.let { Text(stringResource(it), style = type.bodySmall, color = colors.error) }
+          }
+        }
+      }
+    }
+  }
+  val title = stringResource(R.string.companions_title)
+  if (aero) AeroDialog(title, ::cancel, "VideoLibrary", buttons = {
+    AeroButton(::confirm, Modifier.widthIn(min = 84.dp), true) { Text(label) }
+    AeroButton(::cancel, Modifier.widthIn(min = 84.dp), true) { Text(stringResource(R.string.rename_cancel)) }
+  }, content = body)
+  else BrowserSheet(title, ::cancel) {
+    body()
+    FlowRow(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+      TextButton(onClick = ::cancel) { Text(stringResource(R.string.rename_cancel)) }
+      ActionButton(onClick = ::confirm) { Text(label) }
+    }
   }
 }
 

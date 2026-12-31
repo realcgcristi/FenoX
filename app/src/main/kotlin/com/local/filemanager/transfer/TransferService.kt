@@ -270,12 +270,12 @@ class TransferService : Service() {
           return false
         }
       } else {
-        val sources = clipboard.paths.toSet()
+        val sources = clipboard.paths.toMutableSet().apply { addAll(plan?.paths.orEmpty()) }
         val duplicate = current.any {
           if (device != null && it.device != null) {
             device.source == it.device.source && device.destination == it.device.destination
           } else (it.cut || clipboard.mode == ClipboardMode.Cut || it.destination == destination) &&
-            it.clipboard.paths.any(sources::contains)
+            (it.clipboard.paths.any(sources::contains) || it.plan?.paths?.any(sources::contains) == true)
         }
         if (duplicate) return false
       }
@@ -285,7 +285,7 @@ class TransferService : Service() {
 
     fun inUse(path: String) = pending.value.any { job ->
       val target = job.destination.path
-      target == path || target.startsWith("$path/") || job.clipboard.paths.any {
+      target == path || target.startsWith("$path/") || (job.clipboard.paths.asSequence() + job.plan?.paths.orEmpty()).any {
         it == path || it.startsWith("$path/") || path.startsWith("$it/")
       }
     }

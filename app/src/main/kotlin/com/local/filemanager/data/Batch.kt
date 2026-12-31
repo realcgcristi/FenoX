@@ -46,8 +46,9 @@ private fun version(file: File): RenameStamp? = runCatching {
 internal data class Rename(
   val source: File,
   val name: String,
-  val original: RenameStamp?,
+  val original: RenameStamp? = version(source),
   val problem: NameProblem? = null,
+  val media: File? = null,
 ) {
   val target get() = File(source.parentFile, name)
   val changed get() = source.name != name
@@ -106,10 +107,12 @@ internal object Batch {
     }
     if (failures.isNotEmpty()) return RenameResultSet(emptyList(), failures)
     val undo = ArrayList<Rename>()
+    val failed = hashSetOf<File>()
     for (row in changes) {
       val source = row.source
       val target = row.target
       try {
+        check(row.media == null || row.media !in failed)
         val original = checkNotNull(row.original)
         Trash.transfer(source, target, original.folder) {
           version(source) == original && !busy(source.path) && !busy(target.path)
@@ -118,6 +121,7 @@ internal object Batch {
         undo += Rename(target, source.name, version(target))
         FileClipboard.renamed(source.path, target.path)
       } catch (_: Exception) {
+        failed += source
         failures += row.copy(problem = row.check(busy) ?: NameProblem.Failed)
       }
     }

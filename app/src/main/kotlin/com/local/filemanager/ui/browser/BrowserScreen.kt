@@ -574,7 +574,11 @@ private fun browserEventMessage(context: Context, event: BrowserEvent): String =
   )
   BrowserEvent.ClipboardCleared -> context.getString(R.string.clipboard_cleared)
   BrowserEvent.Busy -> context.getString(R.string.clipboard_busy)
-  is BrowserEvent.Renamed -> context.getString(R.string.renamed_to, event.newName)
+  is BrowserEvent.Renamed -> when {
+    event.failed > 0 -> context.getString(R.string.batch_failed, event.count, event.failed)
+    event.count > 1 -> context.getString(R.string.batch_done, event.count)
+    else -> context.getString(R.string.renamed_to, event.newName)
+  }
   is BrowserEvent.Trashed -> if (event.failed > 0) context.getString(R.string.bin_failed, event.failed)
     else context.getString(R.string.bin_moved)
   is BrowserEvent.Restored -> if (event.failed > 0) context.getString(R.string.bin_undo_failed, event.failed)
