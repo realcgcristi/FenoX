@@ -25,6 +25,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -177,7 +180,10 @@ internal fun MetroSettings(
     Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
       MetroHeading(stringResource(R.string.settings), back)
       BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 18.dp)) {
-        val style = MaterialTheme.typography.displayMedium
+        val display = MaterialTheme.typography.displayMedium
+        val style = if (LocalLayoutDirection.current == LayoutDirection.Rtl) {
+          display.copy(fontFamily = FontFamily.SansSerif, letterSpacing = 0.sp)
+        } else display
         val measure = rememberTextMeasurer()
         val density = LocalDensity.current
         val base = 46f / density.fontScale.coerceAtLeast(1f)
@@ -199,7 +205,7 @@ internal fun MetroSettings(
               ) {
                 controls.launch { if (animate) pager.animateScrollToPage(index) else pager.scrollToPage(index) }
               },
-              style = style, maxLines = 1,
+              style = style, maxLines = 1, softWrap = false,
               fontSize = size,
               color = lerp(colors.onSurface, colors.onSurfaceVariant, distance),
             )
