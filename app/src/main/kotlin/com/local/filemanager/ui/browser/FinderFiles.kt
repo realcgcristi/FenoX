@@ -215,8 +215,8 @@ internal fun FinderHead(state: BrowserUiState, columns: AeroColumns, enabled: Bo
 }
 
 @Composable
-internal fun finderSurface(grid: Boolean, striped: Boolean, selected: Boolean): Modifier {
-  val base = if (grid) Modifier.padding(4.dp).clip(RoundedCornerShape(6.dp)) else Modifier
+internal fun Modifier.finderSurface(grid: Boolean, striped: Boolean, selected: Boolean): Modifier {
+  val base = if (grid) padding(4.dp).clip(RoundedCornerShape(6.dp)) else this
   return when {
     selected -> base.background(shine(Color(0xff3473ce), Color(0xff1a59b8)))
     striped && !grid -> base.background(if (AquaNight) Color(0xff303641) else Color(0xffedf3fe))

@@ -2699,7 +2699,7 @@ private fun FileRow(
   } else RoundedCornerShape(if (dots) 16.dp else if (grid) 24.dp else 22.dp)
   val source = if (aero) remember { androidx.compose.foundation.interaction.MutableInteractionSource() } else null
   val surface = if (aqua) {
-    finderSurface(grid, striped, blue)
+    Modifier.finderSurface(grid, striped, blue)
   } else if (xmb) {
     if (selected || marked) Modifier.background(Brush.horizontalGradient(listOf(
       Color.Transparent, Color.White.copy(.29f), Color.White.copy(.12f), Color.Transparent,

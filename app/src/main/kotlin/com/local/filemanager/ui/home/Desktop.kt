@@ -16,6 +16,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -304,7 +305,7 @@ internal fun Desktop(
             Icon(Icons.Rounded.GridView, null, Modifier.size(19.dp))
           }
           AquaTool(R.string.list_view, { grid = false }, selected = !grid) {
-            Icon(Icons.Rounded.ViewList, null, Modifier.size(21.dp))
+            Icon(Icons.AutoMirrored.Rounded.ViewList, null, Modifier.size(21.dp))
           }
           Customize(links)
           val capsule = RoundedCornerShape(18.dp)

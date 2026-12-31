@@ -48,7 +48,7 @@ internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false)
   }
 }
 
-private class Preference(@StringRes val title: Int, val icon: String, val open: () -> Unit)
+private class Preference(@param:StringRes val title: Int, val icon: String, val open: () -> Unit)
 
 @Composable
 private fun Pane(@StringRes section: Int, items: List<Preference>) {
@@ -89,6 +89,7 @@ private fun Tick(@StringRes title: Int, active: Boolean, change: (Boolean) -> Un
 
 @Composable
 private fun Picker(prefs: SettingsStore) {
+  val tint by prefs.tint.collectAsStateWithLifecycle()
   val colors = MaterialTheme.colorScheme
   BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
     val n = (maxWidth.value / (116f * LocalDensity.current.fontScale.coerceAtLeast(1f))).toInt().coerceIn(1, 4)
@@ -102,7 +103,7 @@ private fun Picker(prefs: SettingsStore) {
               if (active) colors.primary else colors.outlineVariant, shape).background(colors.surface, shape)
               .selectable(active, role = Role.RadioButton) { prefs.style(style) }.padding(vertical = 8.dp),
               horizontalAlignment = Alignment.CenterHorizontally) {
-              Sample(style, glassColors.getOrElse(prefs.tint.value) { glassColors.first() })
+              Sample(style, glassColors.getOrElse(tint) { glassColors.first() })
               Text(style.title, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center,
                 color = if (active) colors.primary else colors.onSurface)
             }
