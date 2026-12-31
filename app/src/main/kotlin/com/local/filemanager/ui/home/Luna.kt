@@ -517,15 +517,15 @@ internal fun Luna(
         (if (fits) listOf(Command(stringResource(R.string.luna_tasks), "details") {
           pane = if (pane == Pane.Tasks) Pane.None else Pane.Tasks
         }) else emptyList()) + reload
-      val context = LocalContext.current
+      val resources = androidx.compose.ui.platform.LocalResources.current
       fun options(link: HomeLink): List<Command> {
-        val commands = mutableListOf(Command(context.getString(R.string.quick_open), link.art(), link.open))
+        val commands = mutableListOf(Command(resources.getString(R.string.quick_open), link.art(), link.open))
         if (link != storage && access) {
           val pins = links.layout.pins
           val pin = link.key !in pins
-          commands += Command(context.getString(if (pin) R.string.home_pin else R.string.home_unpin, link.title),
+          commands += Command(resources.getString(if (pin) R.string.home_pin else R.string.home_unpin, link.title),
             "favorites") { links.save(links.layout.copy(pins = if (pin) pins + link.key else pins - link.key)) }
-          if (link.key.startsWith('/')) commands += Command(context.getString(R.string.action_remove_bookmark),
+          if (link.key.startsWith('/')) commands += Command(resources.getString(R.string.action_remove_bookmark),
             "trash") { remove(link.key) }
         }
         commands += edit
