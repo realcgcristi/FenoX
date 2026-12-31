@@ -1,6 +1,7 @@
 package com.local.filemanager.playback
 
 import android.content.Context
+import android.os.Build
 import android.net.Uri
 import androidx.media3.common.C
 import androidx.media3.common.PlaybackException
@@ -91,9 +92,12 @@ internal fun streamInput(uri: Uri): InputStream? =
 @androidx.annotation.OptIn(UnstableApi::class)
 internal fun mediaPlayer(context: Context): ExoPlayer.Builder {
   val factory = DefaultDataSource.Factory(context, DataSource.Factory { StreamSource() })
-  val platform = DefaultRenderersFactory(context)
-    .setEnableDecoderFallback(true)
-    .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+  val platform = DefaultRenderersFactory(context).setEnableDecoderFallback(true)
+  val sources = DefaultMediaSourceFactory(factory)
+  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+    return ExoPlayer.Builder(context, platform).setMediaSourceFactory(sources)
+  }
+  platform.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
   val renderers = RenderersFactory { handler, video, audio, text, metadata ->
     val all = platform.createRenderers(handler, video, audio, text, metadata)
     val fallback = all.filterIsInstance<FfmpegAudioRenderer>().firstOrNull()
@@ -115,7 +119,7 @@ internal fun mediaPlayer(context: Context): ExoPlayer.Builder {
     }
     all
   }
-  return ExoPlayer.Builder(context, renderers).setMediaSourceFactory(DefaultMediaSourceFactory(factory))
+  return ExoPlayer.Builder(context, renderers).setMediaSourceFactory(sources)
 }
 
 @androidx.annotation.OptIn(UnstableApi::class)

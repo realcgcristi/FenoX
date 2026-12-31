@@ -47,6 +47,10 @@ class PlaybackService : MediaSessionService() {
       .build()
 
     player.addListener(object : Player.Listener {
+      override fun onEvents(player: Player, events: Player.Events) {
+        if (player.playWhenReady && player.unsupported()) player.pause()
+      }
+
       override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
         artwork?.cancel()
         if (mediaItem == null) AudioPlayback.deadline.value = 0L

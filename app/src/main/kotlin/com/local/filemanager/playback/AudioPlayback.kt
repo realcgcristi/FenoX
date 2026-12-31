@@ -22,6 +22,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+internal fun Player.unsupported(): Boolean {
+  if (playbackState != Player.STATE_READY || !isCommandAvailable(Player.COMMAND_GET_TRACKS)) return false
+  val tracks = currentTracks
+  return tracks.containsType(C.TRACK_TYPE_AUDIO) && !tracks.isTypeSupported(C.TRACK_TYPE_AUDIO, true)
+}
+
 /** Snapshot of what the background audio service is doing, for the UI to render. */
 data class AudioPlaybackState(
   val connected: Boolean = false,
@@ -313,7 +319,7 @@ object AudioPlayback {
         repeatMode = c.repeatMode,
         hasNext = count > 0 && c.hasNextMediaItem(),
         hasPrevious = count > 0 && c.hasPreviousMediaItem(),
-        error = c.playerError != null,
+        error = c.playerError != null || c.unsupported(),
       )
     }
   }
