@@ -79,7 +79,7 @@ internal object Offline {
     val manager = WorkManager.getInstance(context)
     val name = "offline-" + place.id
     if (place.hours == 0) {
-      manager.cancelUniqueWork(name)
+      manager.cancelUniqueWork(name).result.get()
       return
     }
     val request = PeriodicWorkRequestBuilder<OfflineWorker>(place.hours.toLong(), TimeUnit.HOURS)
@@ -88,7 +88,7 @@ internal object Offline {
       .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.UNMETERED)
         .setRequiresBatteryNotLow(true).setRequiresStorageNotLow(true).build())
       .build()
-    manager.enqueueUniquePeriodicWork(name, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE, request)
+    manager.enqueueUniquePeriodicWork(name, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE, request).result.get()
   }
 }
 

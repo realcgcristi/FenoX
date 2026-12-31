@@ -5,13 +5,23 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.util.AtomicFile
 import java.io.File
+import java.lang.ref.WeakReference
 import java.net.URI
 import java.security.MessageDigest
 import java.util.UUID
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
+
+internal data class OfflineReview(val files: Int, val folders: Int, val paths: List<String>)
 
 internal data class ConnectedPlace(
   val id: String,
@@ -24,7 +34,7 @@ internal data class ConnectedPlace(
   val limit: Int = 256,
   val hours: Int = 0,
   val login: String = "",
-  val review: List<String> = emptyList(),
+  val review: OfflineReview? = null,
   val failed: Boolean = false,
 ) {
   val server get() = address.isNotBlank()
@@ -41,7 +51,8 @@ internal data class ConnectedPlace(
   fun json() = JSONObject().put("id", id).put("name", name).put("address", address)
     .put("path", JSONArray(path)).put("snapshot", snapshot).put("bytes", bytes)
     .put("updated", updated).put("limit", limit).put("hours", hours).put("login", login)
-    .put("review", JSONArray(review)).put("failed", failed)
+    .put("review", JSONArray(review?.paths.orEmpty())).put("failed", failed)
+    .put("removedFiles", review?.files).put("removedFolders", review?.folders)
 
   init {
     UUID.fromString(id)
@@ -74,72 +85,129 @@ internal data class ConnectedPlace(
 }
 
 internal object ConnectedPlaces {
+  private val changes = MutableStateFlow(0)
+  val revision = changes.asStateFlow()
+  private val cleanup = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+  private val readers = mutableMapOf<String, WeakReference<File>>()
+  private var started = false
+
   private fun file(context: Context) = AtomicFile(File(context.noBackupFilesDir, "drives.json"))
   private fun folder(context: Context, id: String): File {
     require(UUID.fromString(id).toString() == id)
     return File(context.noBackupFilesDir.canonicalFile, "offline/$id")
   }
 
+  @Synchronized
   fun local(context: Context, item: ConnectedPlace): Location.Local {
-    val directory = folder(context, item.snapshot)
+    val id = all(context).first { it.id == item.id && it.pinned }.snapshot
+    // tabs, previews and queued copies share the same root through Location.Local.cache
+    val directory = readers[id]?.get() ?: folder(context, id).also { readers[id] = WeakReference(it) }
     return Location.Local(directory, directory)
+  }
+
+  private fun retire(context: Context, id: String) {
+    val old = folder(context, id)
+    val reader = readers.remove(id)
+    cleanup.launch {
+      while (reader?.get() != null) delay(15_000)
+      runCatching { old.deleteRecursively() }
+    }
   }
 
   @Synchronized
   fun all(context: Context): List<ConnectedPlace> = runCatching {
     val rows = JSONArray(file(context).readFully().toString(Charsets.UTF_8))
-    (0 until rows.length()).mapNotNull { i ->
+    val entries = (0 until rows.length()).mapNotNull { i ->
       runCatching {
         val row = rows.getJSONObject(i)
         val paths = row.getJSONArray("path")
         ConnectedPlace(row.getString("id"), row.getString("name"), row.getString("address"),
           List(paths.length()) { paths.getString(it) }, row.optString("snapshot"), row.optLong("bytes"),
           row.optLong("updated"), row.optInt("limit", 256), row.optInt("hours"), row.optString("login"),
-          row.optJSONArray("review")?.let { values -> List(values.length()) { values.getString(it) } }.orEmpty(),
+          row.optJSONArray("review")?.takeIf { it.length() > 0 }?.let { values ->
+            OfflineReview(row.optInt("removedFiles", -1), row.optInt("removedFolders", -1),
+              List(values.length()) { values.getString(it) })
+          },
           row.optBoolean("failed"))
       }.getOrNull()
     }
+    if (!started && entries.size == rows.length()) {
+      started = true
+      val kept = entries.mapTo(hashSetOf()) { it.snapshot }
+      File(context.noBackupFilesDir, "offline").listFiles()?.forEach { old ->
+        if (old.name !in kept && runCatching { UUID.fromString(old.name).toString() == old.name }.getOrDefault(false)) {
+          retire(context, old.name)
+        }
+      }
+    }
+    entries
   }.getOrDefault(emptyList())
 
   @Synchronized
-  fun save(context: Context, value: ConnectedPlace, remove: Boolean = false) {
+  fun save(context: Context, value: ConnectedPlace, remove: Boolean = false, expected: ConnectedPlace? = null) {
     val saved = all(context)
     val existing = saved.firstOrNull { it.id == value.id }
     val others = saved.filter { it.id != value.id }
+    if (expected != null) check(existing == expected)
     check(if (remove) existing == value else value.hours in listOf(0, 1, 24))
     check(value.hours == 0 || value.pinned && (!value.server || value.login.isNotBlank()))
     check(!value.pinned || folder(context, value.snapshot).isDirectory)
     if (!remove) require(others.none { it.name.equals(value.name, true) })
     val next = if (remove) others else listOf(value) + others
     val file = file(context)
-    val out = file.startWrite()
-    try {
-      out.write(JSONArray(next.map { it.json() }).toString().toByteArray())
-      file.finishWrite(out)
-    } catch (error: Exception) {
-      file.failWrite(out)
-      throw error
+    fun store(entries: List<ConnectedPlace>) {
+      val out = file.startWrite()
+      try {
+        out.write(JSONArray(entries.map { it.json() }).toString().toByteArray())
+        file.finishWrite(out)
+      } catch (error: Exception) {
+        file.failWrite(out)
+        throw error
+      }
     }
+    store(next)
     if ((existing?.hours ?: 0) != value.hours || remove && value.hours > 0) {
       try {
         Offline.schedule(context, if (remove) value.copy(hours = 0) else value)
       } catch (failure: Exception) {
-        val restore = file.startWrite()
-        restore.write(JSONArray(saved.map { it.json() }).toString().toByteArray())
-        file.finishWrite(restore)
+        store(saved)
         throw failure
       }
     }
     if (existing != null && existing.pinned && (remove || existing.snapshot != value.snapshot)) {
-      runCatching { folder(context, existing.snapshot).deleteRecursively() }
+      retire(context, existing.snapshot)
     }
+    changes.value++
+  }
+
+  suspend fun removals(context: Context, place: ConnectedPlace, stage: File? = null): OfflineReview {
+    val old = folder(context, place.snapshot)
+    check(old.isDirectory)
+    val job = currentCoroutineContext()
+    var files = 0
+    var folders = 0
+    val sample = mutableListOf<String>()
+    for (item in old.walkTopDown().onFail { _, error -> throw error }.drop(1)) {
+      job.ensureActive()
+      val path = item.relativeTo(old).path
+      val directory = item.isDirectory
+      if (stage != null) {
+        val fresh = File(stage, path)
+        if (fresh.exists() && fresh.isDirectory == directory) continue
+      }
+      if (directory) folders++ else files++
+      if (sample.size < 12) sample.add(path)
+    }
+    return OfflineReview(files, folders, sample)
   }
 
   suspend fun refresh(
     context: Context, place: ConnectedPlace, source: Location,
-    background: Boolean = false, progress: (String, Long) -> Unit,
-  ) {
+    background: Boolean = false, expected: ConnectedPlace? = if (background) place else null,
+    confirm: suspend (OfflineReview) -> Boolean = { false }, progress: (String, Long) -> Unit,
+  ): Boolean {
     check(place.matches(source) && place.limit in 1..1_048_576)
+    synchronized(this) { started = true }
     val job = currentCoroutineContext()
     val session = UUID.randomUUID().toString()
     val stage = folder(context, session)
@@ -205,28 +273,20 @@ internal object ConnectedPlaces {
       }
       copy(source, stage, 0)
       job.ensureActive()
-      val changes = if (background && place.pinned) {
-        val old = folder(context, place.snapshot)
-        check(old.isDirectory)
-        old.walkTopDown().onFail { _, error -> throw error }.drop(1).mapNotNull { item ->
-          job.ensureActive()
-          val path = item.relativeTo(old).path
-          val fresh = File(stage, path)
-          path.takeIf { !fresh.exists() || fresh.isDirectory != item.isDirectory }
-        }.take(12).toList()
-      } else emptyList()
+      val missing = if (place.pinned) removals(context, place, stage).takeIf { it.paths.isNotEmpty() } else null
+      if (missing != null && !background && !confirm(missing)) return false
       job.ensureActive()
       synchronized(this) {
         val previous = all(context).firstOrNull { it.id == place.id }
-        check(previous?.snapshot.orEmpty() == place.snapshot)
-        if (background) check(previous == place)
-        if (changes.isNotEmpty()) save(context, place.copy(review = changes, failed = false))
+        check(previous == expected)
+        if (missing != null && background) save(context, place.copy(review = missing, failed = false))
         else {
           save(context, place.copy(snapshot = session, bytes = bytes, updated = System.currentTimeMillis(),
-            review = emptyList(), failed = false))
+            review = null, failed = false))
           complete = true
         }
       }
+      return true
     } finally {
       if (!complete) stage.deleteRecursively()
     }
