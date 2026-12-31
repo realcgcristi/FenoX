@@ -41,7 +41,34 @@ private val location = listOf(
   Exif.TAG_GPS_PROCESSING_METHOD, Exif.TAG_GPS_AREA_INFORMATION, Exif.TAG_GPS_DEST_LATITUDE,
   Exif.TAG_GPS_DEST_LATITUDE_REF, Exif.TAG_GPS_DEST_LONGITUDE, Exif.TAG_GPS_DEST_LONGITUDE_REF,
   Exif.TAG_GPS_IMG_DIRECTION, Exif.TAG_GPS_IMG_DIRECTION_REF,
+  Exif.TAG_GPS_VERSION_ID, Exif.TAG_GPS_SATELLITES, Exif.TAG_GPS_STATUS, Exif.TAG_GPS_MEASURE_MODE,
+  Exif.TAG_GPS_DOP, Exif.TAG_GPS_SPEED, Exif.TAG_GPS_SPEED_REF, Exif.TAG_GPS_TRACK, Exif.TAG_GPS_TRACK_REF,
+  Exif.TAG_GPS_MAP_DATUM, Exif.TAG_GPS_DEST_BEARING, Exif.TAG_GPS_DEST_BEARING_REF,
+  Exif.TAG_GPS_DEST_DISTANCE, Exif.TAG_GPS_DEST_DISTANCE_REF, Exif.TAG_GPS_DIFFERENTIAL,
+  "GPSHPositioningError", Exif.TAG_XMP,
 )
+
+// an image can have separate and extended xmp packets in addition to the one exposed by exif
+private val packets = listOf("http://ns.adobe.com/xap/1.0/", "http://ns.adobe.com/xmp/extension/",
+  "XML:com.adobe.xmp", "Raw profile type xmp", "<?xpacket", "<x:xmpmeta")
+
+private suspend fun File.verifyLocation() {
+  val overlap = packets.maxOf { it.length } - 1
+  val bytes = ByteArray(128 * 1024)
+  inputStream().use { input ->
+    var carried = 0
+    while (true) {
+      currentCoroutineContext().ensureActive()
+      val read = input.read(bytes, carried, bytes.size - carried)
+      if (read < 0) break
+      val size = carried + read
+      val block = String(bytes, 0, size, Charsets.ISO_8859_1)
+      check(packets.none { block.contains(it) })
+      carried = minOf(overlap, size)
+      bytes.copyInto(bytes, 0, size - carried, size)
+    }
+  }
+}
 
 private suspend fun Photo.write(changes: Map<String, String>, clear: Boolean): StorageItem {
   check(original.matches() && editable)
@@ -65,12 +92,17 @@ private suspend fun Photo.write(changes: Map<String, String>, clear: Boolean): S
     if (clear) location.forEach { editor.setAttribute(it, null) }
     changes.forEach { (key, value) -> editor.setAttribute(key, value.ifBlank { null }) }
     editor.saveAttributes()
-    val verified = Exif(stage)
-    if (clear) check(verified.latLong == null)
+    val copy = Photo(stage)
+    check(copy.type == type && copy.width == width && copy.height == height)
+    val verified = checkNotNull(copy.exif)
+    if (clear) {
+      check(verified.latLong == null && location.none(verified::hasAttribute))
+      stage.verifyLocation()
+    }
     changes.forEach { (key, value) -> check(verified.getAttribute(key).orEmpty().trim() == value.trim()) }
     currentCoroutineContext().ensureActive()
     val target = FileOperations.uniqueDestination(folder, source.name, false)
-    Trash.transfer(stage, target, false) { original.matches() }
+    Trash.transfer(stage, target, false) { original.matches() && copy.original.matches() }
     return target.snapshot()
   } finally {
     stage.delete()
@@ -107,7 +139,7 @@ internal fun EditMetadata(photo: Photo, close: () -> Unit, saved: (StorageItem) 
         isError = taken && !valid || tag in changes && values.getValue(tag).any { it.code !in 32..126 })
     }
     if (!ascii) Detail(stringResource(R.string.meta_invalid))
-    if (photo.gps != null && task == null) MediaSetting(R.string.meta_clear, clear, { clear = it })
+    if (task == null) MediaSetting(R.string.meta_clear, clear, { clear = it })
     if (failure) Detail(stringResource(R.string.editor_write))
     if (task != null) LoadingBar(Modifier.fillMaxWidth())
     else ActionButton({
