@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Egendefinerte handlinger</string>
+    <string name="custom_start">Kjør handling</string>
+
+    <string name="audio_tags">Rediger lydtagger</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Spornummer</string>
+    <string name="audio_year">År</string>
+    <string name="audio_genre">Sjanger</string>
+    <string name="audio_cover">Albumomslag</string>
+
+    <string name="luna_computer">Min datamaskin</string>
+    <string name="luna_edit">Rediger</string>
+    <string name="luna_view">Vis</string>
+    <string name="luna_address">Adresse</string>
+    <string name="luna_folders">Mapper</string>
+    <string name="luna_tasks">Systemoppgaver</string>
+    <string name="luna_places">Andre steder</string>
+    <string name="luna_details">Detaljer</string>
+    <string name="luna_start">start</string>
+
+    <string name="meta_edit">Rediger metadata</string>
+    <string name="meta_title">Tittel</string>
+    <string name="meta_artist">Artist</string>
+    <string name="meta_rights">Opphavsrett</string>
+    <string name="meta_camera">Kameramodell</string>
+    <string name="meta_taken">Opptaksdato</string>
+    <string name="meta_clear">Fjern posisjon</string>
+
+    <string name="transcribe">Transkriber</string>
+    <string name="universal">Søk overalt</string>
+    <string name="universal_remote">Les filer på tilkoblede stasjoner</string>
+
+    <string name="video_tools">Videoverktøy</string>
+    <string name="video_extract">Trekk ut lyd</string>
+    <string name="video_target">Ønsket størrelse (MB)</string>
+    <string name="workspaces">Arbeidsområder</string>
+    <string name="zip_edit">Rediger ZIP</string>
+
+    <string name="ps2_browser">Filbehandler</string>
+    <string name="ps2_configuration">Systeminnstillinger</string>
+    <string name="ps2_enter">Velg</string>
+    <string name="ps2_version">Versjon</string>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Özel işlemler</string>
+    <string name="custom_start">İşlemi çalıştır</string>
+
+    <string name="audio_tags">Ses etiketlerini düzenle</string>
+    <string name="audio_album">Albüm</string>
+    <string name="audio_track_number">Parça numarası</string>
+    <string name="audio_year">Yıl</string>
+    <string name="audio_genre">Tür</string>
+    <string name="audio_cover">Albüm kapağı</string>
+
+    <string name="luna_computer">Bilgisayarım</string>
+    <string name="luna_edit">Düzen</string>
+    <string name="luna_view">Görünüm</string>
+    <string name="luna_address">Adres</string>
+    <string name="luna_folders">Klasörler</string>
+    <string name="luna_tasks">Sistem Görevleri</string>
+    <string name="luna_places">Diğer Yerler</string>
+    <string name="luna_details">Ayrıntılar</string>
+    <string name="luna_start">başlat</string>
+
+    <string name="meta_edit">Meta verileri düzenle</string>
+    <string name="meta_title">Başlık</string>
+    <string name="meta_artist">Sanatçı</string>
+    <string name="meta_rights">Telif hakkı</string>
+    <string name="meta_camera">Kamera modeli</string>
+    <string name="meta_taken">Çekim tarihi</string>
+    <string name="meta_clear">Konumu kaldır</string>
+
+    <string name="transcribe">Metne dönüştür</string>
+    <string name="universal">Her yerde ara</string>
+    <string name="universal_remote">Bağlı sürücülerdeki dosyaları oku</string>
+
+    <string name="video_tools">Video araçları</string>
+    <string name="video_extract">Sesi ayıkla</string>
+    <string name="video_target">Hedef boyut (MB)</string>
+    <string name="workspaces">Çalışma alanları</string>
+    <string name="zip_edit">ZIP dosyasını düzenle</string>
+
+    <string name="ps2_browser">Tarayıcı</string>
+    <string name="ps2_configuration">Sistem yapılandırması</string>
+    <string name="ps2_enter">Giriş</string>
+    <string name="ps2_version">Sürüm</string>
+</resources>

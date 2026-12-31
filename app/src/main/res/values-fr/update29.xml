@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Actions personnalisées</string>
+    <string name="custom_start">Exécuter l’action</string>
+
+    <string name="audio_tags">Modifier les tags audio</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Numéro de piste</string>
+    <string name="audio_year">Année</string>
+    <string name="audio_genre">Genre</string>
+    <string name="audio_cover">Pochette</string>
+
+    <string name="luna_computer">Poste de travail</string>
+    <string name="luna_edit">Édition</string>
+    <string name="luna_view">Affichage</string>
+    <string name="luna_address">Adresse</string>
+    <string name="luna_folders">Dossiers</string>
+    <string name="luna_tasks">Gestion du système</string>
+    <string name="luna_places">Autres emplacements</string>
+    <string name="luna_details">Détails</string>
+    <string name="luna_start">démarrer</string>
+
+    <string name="meta_edit">Modifier les métadonnées</string>
+    <string name="meta_title">Titre</string>
+    <string name="meta_artist">Artiste</string>
+    <string name="meta_rights">Droits d’auteur</string>
+    <string name="meta_camera">Modèle de l’appareil</string>
+    <string name="meta_taken">Date de prise de vue</string>
+    <string name="meta_clear">Supprimer la localisation</string>
+
+    <string name="transcribe">Transcrire</string>
+    <string name="universal">Recherche globale</string>
+    <string name="universal_remote">Lire les fichiers des lecteurs connectés</string>
+
+    <string name="video_tools">Outils vidéo</string>
+    <string name="video_extract">Extraire l’audio</string>
+    <string name="video_target">Taille cible (Mo)</string>
+    <string name="workspaces">Espaces de travail</string>
+    <string name="zip_edit">Modifier le ZIP</string>
+
+    <string name="ps2_browser">Navigateur</string>
+    <string name="ps2_configuration">Configuration du système</string>
+    <string name="ps2_enter">Valider</string>
+    <string name="ps2_version">Version</string>
+</resources>

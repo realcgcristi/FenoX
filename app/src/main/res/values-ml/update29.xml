@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">ഇഷ്ടാനുസൃത പ്രവർത്തനങ്ങൾ</string>
+    <string name="custom_start">പ്രവർത്തനം നടത്തുക</string>
+
+    <string name="audio_tags">ഓഡിയോ ടാഗുകൾ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="audio_album">ആൽബം</string>
+    <string name="audio_track_number">ട്രാക്ക് നമ്പർ</string>
+    <string name="audio_year">വർഷം</string>
+    <string name="audio_genre">ശൈലി</string>
+    <string name="audio_cover">ആൽബം കവർ</string>
+
+    <string name="luna_computer">എന്റെ കമ്പ്യൂട്ടർ</string>
+    <string name="luna_edit">എഡിറ്റ്</string>
+    <string name="luna_view">കാഴ്ച</string>
+    <string name="luna_address">വിലാസം</string>
+    <string name="luna_folders">ഫോൾഡറുകൾ</string>
+    <string name="luna_tasks">സിസ്റ്റം ജോലികൾ</string>
+    <string name="luna_places">മറ്റ് സ്ഥലങ്ങൾ</string>
+    <string name="luna_details">വിശദാംശങ്ങൾ</string>
+    <string name="luna_start">തുടങ്ങുക</string>
+
+    <string name="meta_edit">മെറ്റാഡാറ്റ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="meta_title">ശീർഷകം</string>
+    <string name="meta_artist">കലാകാരൻ</string>
+    <string name="meta_rights">പകർപ്പവകാശം</string>
+    <string name="meta_camera">ക്യാമറ മോഡൽ</string>
+    <string name="meta_taken">ഫോട്ടോ എടുത്ത തീയതി</string>
+    <string name="meta_clear">ലൊക്കേഷൻ നീക്കുക</string>
+
+    <string name="transcribe">സംസാരം ടെക്‌സ്റ്റാക്കുക</string>
+    <string name="universal">എല്ലായിടത്തും തിരയുക</string>
+    <string name="universal_remote">കണക്‌റ്റ് ചെയ്ത ഡ്രൈവുകളിലെ ഫയലുകൾ വായിക്കുക</string>
+
+    <string name="video_tools">വീഡിയോ ടൂളുകൾ</string>
+    <string name="video_extract">ഓഡിയോ വേർതിരിക്കുക</string>
+    <string name="video_target">ആവശ്യമുള്ള വലുപ്പം (MB)</string>
+    <string name="workspaces">പ്രവർത്തനയിടങ്ങൾ</string>
+    <string name="zip_edit">ZIP എഡിറ്റ് ചെയ്യുക</string>
+
+    <string name="ps2_browser">ബ്രൗസർ</string>
+    <string name="ps2_configuration">സിസ്റ്റം ക്രമീകരണങ്ങൾ</string>
+    <string name="ps2_enter">പ്രവേശിക്കുക</string>
+    <string name="ps2_version">പതിപ്പ്</string>
+</resources>

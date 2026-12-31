@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">सानुकूल कृती</string>
+    <string name="custom_start">कृती चालवा</string>
+
+    <string name="audio_tags">ऑडिओ टॅग संपादित करा</string>
+    <string name="audio_album">अल्बम</string>
+    <string name="audio_track_number">ट्रॅक क्रमांक</string>
+    <string name="audio_year">वर्ष</string>
+    <string name="audio_genre">प्रकार</string>
+    <string name="audio_cover">अल्बमचे मुखपृष्ठ</string>
+
+    <string name="luna_computer">माझा संगणक</string>
+    <string name="luna_edit">संपादन</string>
+    <string name="luna_view">दृश्य</string>
+    <string name="luna_address">पत्ता</string>
+    <string name="luna_folders">फोल्डर</string>
+    <string name="luna_tasks">सिस्टमची कामे</string>
+    <string name="luna_places">इतर ठिकाणे</string>
+    <string name="luna_details">तपशील</string>
+    <string name="luna_start">सुरू करा</string>
+
+    <string name="meta_edit">मेटाडेटा संपादित करा</string>
+    <string name="meta_title">शीर्षक</string>
+    <string name="meta_artist">कलाकार</string>
+    <string name="meta_rights">कॉपीराइट</string>
+    <string name="meta_camera">कॅमेऱ्याचे मॉडेल</string>
+    <string name="meta_taken">फोटो काढल्याची तारीख</string>
+    <string name="meta_clear">स्थान काढून टाका</string>
+
+    <string name="transcribe">बोलणे मजकुरात रूपांतरित करा</string>
+    <string name="universal">सर्वत्र शोधा</string>
+    <string name="universal_remote">जोडलेल्या ड्राइव्हवरील फाइल वाचा</string>
+
+    <string name="video_tools">व्हिडिओ साधने</string>
+    <string name="video_extract">ऑडिओ वेगळा करा</string>
+    <string name="video_target">अपेक्षित आकार (MB)</string>
+    <string name="workspaces">कार्यक्षेत्रे</string>
+    <string name="zip_edit">ZIP संपादित करा</string>
+
+    <string name="ps2_browser">ब्राउझर</string>
+    <string name="ps2_configuration">सिस्टम सेटिंग्ज</string>
+    <string name="ps2_enter">प्रवेश करा</string>
+    <string name="ps2_version">आवृत्ती</string>
+</resources>

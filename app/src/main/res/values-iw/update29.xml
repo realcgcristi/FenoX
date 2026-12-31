@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">פעולות מותאמות אישית</string>
+    <string name="custom_start">הפעלת פעולה</string>
+
+    <string name="audio_tags">עריכת תגיות שמע</string>
+    <string name="audio_album">אלבום</string>
+    <string name="audio_track_number">מספר רצועה</string>
+    <string name="audio_year">שנה</string>
+    <string name="audio_genre">סוגה</string>
+    <string name="audio_cover">עטיפת האלבום</string>
+
+    <string name="luna_computer">המחשב שלי</string>
+    <string name="luna_edit">עריכה</string>
+    <string name="luna_view">תצוגה</string>
+    <string name="luna_address">כתובת</string>
+    <string name="luna_folders">תיקיות</string>
+    <string name="luna_tasks">משימות מערכת</string>
+    <string name="luna_places">מקומות אחרים</string>
+    <string name="luna_details">פרטים</string>
+    <string name="luna_start">התחל</string>
+
+    <string name="meta_edit">עריכת מטא־נתונים</string>
+    <string name="meta_title">כותרת</string>
+    <string name="meta_artist">אמן</string>
+    <string name="meta_rights">זכויות יוצרים</string>
+    <string name="meta_camera">דגם המצלמה</string>
+    <string name="meta_taken">תאריך הצילום</string>
+    <string name="meta_clear">הסרת מיקום</string>
+
+    <string name="transcribe">תמלול</string>
+    <string name="universal">חיפוש כללי</string>
+    <string name="universal_remote">קריאת קבצים מכוננים מחוברים</string>
+
+    <string name="video_tools">כלי וידאו</string>
+    <string name="video_extract">חילוץ שמע</string>
+    <string name="video_target">גודל יעד (MB)</string>
+    <string name="workspaces">סביבות עבודה</string>
+    <string name="zip_edit">עריכת קובץ ZIP</string>
+
+    <string name="ps2_browser">סייר</string>
+    <string name="ps2_configuration">הגדרות מערכת</string>
+    <string name="ps2_enter">אישור</string>
+    <string name="ps2_version">גרסה</string>
+</resources>

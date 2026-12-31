@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Izenzo ezenziwe ngendlela yakho</string>
+    <string name="custom_start">Qalisa isenzo</string>
+
+    <string name="audio_tags">Hlela omaka bomsindo</string>
+    <string name="audio_album">I-albhamu</string>
+    <string name="audio_track_number">Inombolo yengoma</string>
+    <string name="audio_year">Unyaka</string>
+    <string name="audio_genre">Uhlobo</string>
+    <string name="audio_cover">Ikhava ye-albhamu</string>
+
+    <string name="luna_computer">Ikhompyutha yami</string>
+    <string name="luna_edit">Hlela</string>
+    <string name="luna_view">Buka</string>
+    <string name="luna_address">Ikheli</string>
+    <string name="luna_folders">Amafolda</string>
+    <string name="luna_tasks">Imisebenzi yesistimu</string>
+    <string name="luna_places">Ezinye izindawo</string>
+    <string name="luna_details">Imininingwane</string>
+    <string name="luna_start">qala</string>
+
+    <string name="meta_edit">Hlela imethadatha</string>
+    <string name="meta_title">Isihloko</string>
+    <string name="meta_artist">Umculi</string>
+    <string name="meta_rights">Ilungelo lobunikazi</string>
+    <string name="meta_camera">Imodeli yekhamera</string>
+    <string name="meta_taken">Usuku lokuthathwa kwesithombe</string>
+    <string name="meta_clear">Susa indawo</string>
+
+    <string name="transcribe">Guqula inkulumo ibe umbhalo</string>
+    <string name="universal">Sesha yonke indawo</string>
+    <string name="universal_remote">Funda amafayela kumadrayivu axhunyiwe</string>
+
+    <string name="video_tools">Amathuluzi evidiyo</string>
+    <string name="video_extract">Khipha umsindo</string>
+    <string name="video_target">Usayizi oqondiwe (MB)</string>
+    <string name="workspaces">Izindawo zokusebenza</string>
+    <string name="zip_edit">Hlela i-ZIP</string>
+
+    <string name="ps2_browser">Isiphequluli</string>
+    <string name="ps2_configuration">Izilungiselelo zesistimu</string>
+    <string name="ps2_enter">Ngena</string>
+    <string name="ps2_version">Inguqulo</string>
+</resources>

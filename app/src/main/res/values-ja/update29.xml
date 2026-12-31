@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">カスタム操作</string>
+    <string name="custom_start">操作を実行</string>
+
+    <string name="audio_tags">オーディオタグを編集</string>
+    <string name="audio_album">アルバム</string>
+    <string name="audio_track_number">トラック番号</string>
+    <string name="audio_year">年</string>
+    <string name="audio_genre">ジャンル</string>
+    <string name="audio_cover">ジャケット画像</string>
+
+    <string name="luna_computer">マイ コンピュータ</string>
+    <string name="luna_edit">編集</string>
+    <string name="luna_view">表示</string>
+    <string name="luna_address">アドレス</string>
+    <string name="luna_folders">フォルダ</string>
+    <string name="luna_tasks">システムのタスク</string>
+    <string name="luna_places">その他の場所</string>
+    <string name="luna_details">詳細</string>
+    <string name="luna_start">スタート</string>
+
+    <string name="meta_edit">メタデータを編集</string>
+    <string name="meta_title">タイトル</string>
+    <string name="meta_artist">アーティスト</string>
+    <string name="meta_rights">著作権</string>
+    <string name="meta_camera">カメラの機種</string>
+    <string name="meta_taken">撮影日</string>
+    <string name="meta_clear">位置情報を削除</string>
+
+    <string name="transcribe">文字起こし</string>
+    <string name="universal">横断検索</string>
+    <string name="universal_remote">接続先のファイルを読み込む</string>
+
+    <string name="video_tools">動画ツール</string>
+    <string name="video_extract">音声を抽出</string>
+    <string name="video_target">目標サイズ（MB）</string>
+    <string name="workspaces">ワークスペース</string>
+    <string name="zip_edit">ZIP を編集</string>
+
+    <string name="ps2_browser">ブラウザ</string>
+    <string name="ps2_configuration">システム設定</string>
+    <string name="ps2_enter">決定</string>
+    <string name="ps2_version">バージョン</string>
+</resources>

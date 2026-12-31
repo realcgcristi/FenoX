@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Accions personalitzades</string>
+    <string name="custom_start">Executa l’acció</string>
+
+    <string name="audio_tags">Edita les etiquetes d’àudio</string>
+    <string name="audio_album">Àlbum</string>
+    <string name="audio_track_number">Número de pista</string>
+    <string name="audio_year">Any</string>
+    <string name="audio_genre">Gènere</string>
+    <string name="audio_cover">Caràtula</string>
+
+    <string name="luna_computer">El meu ordinador</string>
+    <string name="luna_edit">Edita</string>
+    <string name="luna_view">Visualitza</string>
+    <string name="luna_address">Adreça</string>
+    <string name="luna_folders">Carpetes</string>
+    <string name="luna_tasks">Tasques del sistema</string>
+    <string name="luna_places">Altres llocs</string>
+    <string name="luna_details">Detalls</string>
+    <string name="luna_start">inici</string>
+
+    <string name="meta_edit">Edita les metadades</string>
+    <string name="meta_title">Títol</string>
+    <string name="meta_artist">Artista</string>
+    <string name="meta_rights">Drets d’autor</string>
+    <string name="meta_camera">Model de càmera</string>
+    <string name="meta_taken">Data de captura</string>
+    <string name="meta_clear">Suprimeix la ubicació</string>
+
+    <string name="transcribe">Transcriu</string>
+    <string name="universal">Cerca global</string>
+    <string name="universal_remote">Llegeix fitxers de les unitats connectades</string>
+
+    <string name="video_tools">Eines de vídeo</string>
+    <string name="video_extract">Extreu l’àudio</string>
+    <string name="video_target">Mida desitjada (MB)</string>
+    <string name="workspaces">Espais de treball</string>
+    <string name="zip_edit">Edita el ZIP</string>
+
+    <string name="ps2_browser">Navegador</string>
+    <string name="ps2_configuration">Configuració del sistema</string>
+    <string name="ps2_enter">Entra</string>
+    <string name="ps2_version">Versió</string>
+</resources>

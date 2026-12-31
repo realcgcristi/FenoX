@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Thao tác tuỳ chỉnh</string>
+    <string name="custom_start">Chạy thao tác</string>
+
+    <string name="audio_tags">Chỉnh sửa thẻ âm thanh</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Số thứ tự bài hát</string>
+    <string name="audio_year">Năm</string>
+    <string name="audio_genre">Thể loại</string>
+    <string name="audio_cover">Ảnh bìa album</string>
+
+    <string name="luna_computer">Máy tính của tôi</string>
+    <string name="luna_edit">Chỉnh sửa</string>
+    <string name="luna_view">Xem</string>
+    <string name="luna_address">Địa chỉ</string>
+    <string name="luna_folders">Thư mục</string>
+    <string name="luna_tasks">Tác vụ hệ thống</string>
+    <string name="luna_places">Vị trí khác</string>
+    <string name="luna_details">Chi tiết</string>
+    <string name="luna_start">Bắt đầu</string>
+
+    <string name="meta_edit">Chỉnh sửa siêu dữ liệu</string>
+    <string name="meta_title">Tiêu đề</string>
+    <string name="meta_artist">Nghệ sĩ</string>
+    <string name="meta_rights">Bản quyền</string>
+    <string name="meta_camera">Mẫu máy ảnh</string>
+    <string name="meta_taken">Ngày chụp</string>
+    <string name="meta_clear">Xoá vị trí</string>
+
+    <string name="transcribe">Chuyển lời nói thành văn bản</string>
+    <string name="universal">Tìm kiếm toàn cục</string>
+    <string name="universal_remote">Đọc tệp trên ổ đĩa đã kết nối</string>
+
+    <string name="video_tools">Công cụ video</string>
+    <string name="video_extract">Tách âm thanh</string>
+    <string name="video_target">Kích thước mong muốn (MB)</string>
+    <string name="workspaces">Không gian làm việc</string>
+    <string name="zip_edit">Chỉnh sửa tệp ZIP</string>
+
+    <string name="ps2_browser">Trình duyệt</string>
+    <string name="ps2_configuration">Cấu hình hệ thống</string>
+    <string name="ps2_enter">Chọn</string>
+    <string name="ps2_version">Phiên bản</string>
+</resources>

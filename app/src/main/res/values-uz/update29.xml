@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Maxsus amallar</string>
+    <string name="custom_start">Amalni bajarish</string>
+
+    <string name="audio_tags">Audio teglarini tahrirlash</string>
+    <string name="audio_album">Albom</string>
+    <string name="audio_track_number">Trek raqami</string>
+    <string name="audio_year">Yil</string>
+    <string name="audio_genre">Janr</string>
+    <string name="audio_cover">Albom muqovasi</string>
+
+    <string name="luna_computer">Mening kompyuterim</string>
+    <string name="luna_edit">Tahrirlash</string>
+    <string name="luna_view">Ko‘rinish</string>
+    <string name="luna_address">Manzil</string>
+    <string name="luna_folders">Jildlar</string>
+    <string name="luna_tasks">Tizim vazifalari</string>
+    <string name="luna_places">Boshqa joylar</string>
+    <string name="luna_details">Tafsilotlar</string>
+    <string name="luna_start">Boshlash</string>
+
+    <string name="meta_edit">Metama’lumotlarni tahrirlash</string>
+    <string name="meta_title">Sarlavha</string>
+    <string name="meta_artist">Ijrochi</string>
+    <string name="meta_rights">Mualliflik huquqi</string>
+    <string name="meta_camera">Kamera modeli</string>
+    <string name="meta_taken">Suratga olingan sana</string>
+    <string name="meta_clear">Joylashuvni olib tashlash</string>
+
+    <string name="transcribe">Nutqni matnga aylantirish</string>
+    <string name="universal">Hamma joydan qidirish</string>
+    <string name="universal_remote">Ulangan disklardagi fayllarni o‘qish</string>
+
+    <string name="video_tools">Video vositalari</string>
+    <string name="video_extract">Ovozni ajratib olish</string>
+    <string name="video_target">Kerakli hajm (MB)</string>
+    <string name="workspaces">Ish maydonlari</string>
+    <string name="zip_edit">ZIP arxivini tahrirlash</string>
+
+    <string name="ps2_browser">Fayl brauzeri</string>
+    <string name="ps2_configuration">Tizim sozlamalari</string>
+    <string name="ps2_enter">Kirish</string>
+    <string name="ps2_version">Versiya</string>
+</resources>

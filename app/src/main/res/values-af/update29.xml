@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Gepasmaakte aksies</string>
+    <string name="custom_start">Voer aksie uit</string>
+
+    <string name="audio_tags">Wysig oudiomerke</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Snitnommer</string>
+    <string name="audio_year">Jaar</string>
+    <string name="audio_genre">Genre</string>
+    <string name="audio_cover">Albumomslag</string>
+
+    <string name="luna_computer">My rekenaar</string>
+    <string name="luna_edit">Wysig</string>
+    <string name="luna_view">Bekyk</string>
+    <string name="luna_address">Adres</string>
+    <string name="luna_folders">Vouers</string>
+    <string name="luna_tasks">Stelseltake</string>
+    <string name="luna_places">Ander plekke</string>
+    <string name="luna_details">Besonderhede</string>
+    <string name="luna_start">begin</string>
+
+    <string name="meta_edit">Wysig metadata</string>
+    <string name="meta_title">Titel</string>
+    <string name="meta_artist">Kunstenaar</string>
+    <string name="meta_rights">Kopiereg</string>
+    <string name="meta_camera">Kameramodel</string>
+    <string name="meta_taken">Datum geneem</string>
+    <string name="meta_clear">Verwyder ligging</string>
+
+    <string name="transcribe">Transkribeer</string>
+    <string name="universal">Soek oral</string>
+    <string name="universal_remote">Lees lêers op gekoppelde aandrywers</string>
+
+    <string name="video_tools">Videonutsgoed</string>
+    <string name="video_extract">Onttrek oudio</string>
+    <string name="video_target">Teikengrootte (MB)</string>
+    <string name="workspaces">Werkruimtes</string>
+    <string name="zip_edit">Wysig ZIP</string>
+
+    <string name="ps2_browser">Blaaier</string>
+    <string name="ps2_configuration">Stelselopstelling</string>
+    <string name="ps2_enter">Kies</string>
+    <string name="ps2_version">Weergawe</string>
+</resources>

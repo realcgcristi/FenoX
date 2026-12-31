@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Dejanja po meri</string>
+    <string name="custom_start">Zaženi dejanje</string>
+
+    <string name="audio_tags">Uredi zvočne oznake</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Številka skladbe</string>
+    <string name="audio_year">Leto</string>
+    <string name="audio_genre">Zvrst</string>
+    <string name="audio_cover">Naslovnica albuma</string>
+
+    <string name="luna_computer">Moj računalnik</string>
+    <string name="luna_edit">Uredi</string>
+    <string name="luna_view">Pogled</string>
+    <string name="luna_address">Naslov</string>
+    <string name="luna_folders">Mape</string>
+    <string name="luna_tasks">Sistemska opravila</string>
+    <string name="luna_places">Druga mesta</string>
+    <string name="luna_details">Podrobnosti</string>
+    <string name="luna_start">Start</string>
+
+    <string name="meta_edit">Uredi metapodatke</string>
+    <string name="meta_title">Naslov</string>
+    <string name="meta_artist">Izvajalec</string>
+    <string name="meta_rights">Avtorske pravice</string>
+    <string name="meta_camera">Model fotoaparata</string>
+    <string name="meta_taken">Datum posnetka</string>
+    <string name="meta_clear">Odstrani lokacijo</string>
+
+    <string name="transcribe">Pretvori govor v besedilo</string>
+    <string name="universal">Išči povsod</string>
+    <string name="universal_remote">Beri datoteke na povezanih pogonih</string>
+
+    <string name="video_tools">Orodja za video</string>
+    <string name="video_extract">Izloči zvok</string>
+    <string name="video_target">Ciljna velikost (MB)</string>
+    <string name="workspaces">Delovni prostori</string>
+    <string name="zip_edit">Uredi ZIP</string>
+
+    <string name="ps2_browser">Brskalnik</string>
+    <string name="ps2_configuration">Nastavitve sistema</string>
+    <string name="ps2_enter">Potrdi</string>
+    <string name="ps2_version">Različica</string>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Tindakan kustom</string>
+    <string name="custom_start">Jalankan tindakan</string>
+
+    <string name="audio_tags">Edit tag audio</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Nomor trek</string>
+    <string name="audio_year">Tahun</string>
+    <string name="audio_genre">Genre</string>
+    <string name="audio_cover">Sampul album</string>
+
+    <string name="luna_computer">Komputer Saya</string>
+    <string name="luna_edit">Edit</string>
+    <string name="luna_view">Tampilan</string>
+    <string name="luna_address">Alamat</string>
+    <string name="luna_folders">Folder</string>
+    <string name="luna_tasks">Tugas Sistem</string>
+    <string name="luna_places">Tempat Lain</string>
+    <string name="luna_details">Detail</string>
+    <string name="luna_start">mulai</string>
+
+    <string name="meta_edit">Edit metadata</string>
+    <string name="meta_title">Judul</string>
+    <string name="meta_artist">Artis</string>
+    <string name="meta_rights">Hak cipta</string>
+    <string name="meta_camera">Model kamera</string>
+    <string name="meta_taken">Tanggal pengambilan</string>
+    <string name="meta_clear">Hapus lokasi</string>
+
+    <string name="transcribe">Transkripsikan</string>
+    <string name="universal">Telusuri di mana saja</string>
+    <string name="universal_remote">Baca file di drive yang terhubung</string>
+
+    <string name="video_tools">Alat video</string>
+    <string name="video_extract">Ekstrak audio</string>
+    <string name="video_target">Ukuran target (MB)</string>
+    <string name="workspaces">Ruang kerja</string>
+    <string name="zip_edit">Edit ZIP</string>
+
+    <string name="ps2_browser">Penjelajah</string>
+    <string name="ps2_configuration">Konfigurasi sistem</string>
+    <string name="ps2_enter">Masuk</string>
+    <string name="ps2_version">Versi</string>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Vlastní akce</string>
+    <string name="custom_start">Spustit akci</string>
+
+    <string name="audio_tags">Upravit zvukové tagy</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Číslo stopy</string>
+    <string name="audio_year">Rok</string>
+    <string name="audio_genre">Žánr</string>
+    <string name="audio_cover">Obal alba</string>
+
+    <string name="luna_computer">Tento počítač</string>
+    <string name="luna_edit">Úpravy</string>
+    <string name="luna_view">Zobrazit</string>
+    <string name="luna_address">Adresa</string>
+    <string name="luna_folders">Složky</string>
+    <string name="luna_tasks">Systémové úlohy</string>
+    <string name="luna_places">Další místa</string>
+    <string name="luna_details">Podrobnosti</string>
+    <string name="luna_start">Start</string>
+
+    <string name="meta_edit">Upravit metadata</string>
+    <string name="meta_title">Název</string>
+    <string name="meta_artist">Interpret</string>
+    <string name="meta_rights">Autorská práva</string>
+    <string name="meta_camera">Model fotoaparátu</string>
+    <string name="meta_taken">Datum pořízení</string>
+    <string name="meta_clear">Odstranit polohu</string>
+
+    <string name="transcribe">Přepsat řeč na text</string>
+    <string name="universal">Globální hledání</string>
+    <string name="universal_remote">Číst soubory na připojených jednotkách</string>
+
+    <string name="video_tools">Nástroje pro video</string>
+    <string name="video_extract">Extrahovat zvuk</string>
+    <string name="video_target">Cílová velikost (MB)</string>
+    <string name="workspaces">Pracovní prostory</string>
+    <string name="zip_edit">Upravit ZIP</string>
+
+    <string name="ps2_browser">Prohlížeč</string>
+    <string name="ps2_configuration">Nastavení systému</string>
+    <string name="ps2_enter">Potvrdit</string>
+    <string name="ps2_version">Verze</string>
+</resources>

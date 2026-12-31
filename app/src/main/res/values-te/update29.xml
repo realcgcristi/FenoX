@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">అనుకూల చర్యలు</string>
+    <string name="custom_start">చర్యను అమలు చేయండి</string>
+
+    <string name="audio_tags">ఆడియో ట్యాగ్‌లను ఎడిట్ చేయండి</string>
+    <string name="audio_album">ఆల్బమ్</string>
+    <string name="audio_track_number">ట్రాక్ నంబర్</string>
+    <string name="audio_year">సంవత్సరం</string>
+    <string name="audio_genre">శైలి</string>
+    <string name="audio_cover">ఆల్బమ్ కవర్</string>
+
+    <string name="luna_computer">నా కంప్యూటర్</string>
+    <string name="luna_edit">ఎడిట్</string>
+    <string name="luna_view">వీక్షణ</string>
+    <string name="luna_address">చిరునామా</string>
+    <string name="luna_folders">ఫోల్డర్‌లు</string>
+    <string name="luna_tasks">సిస్టమ్ పనులు</string>
+    <string name="luna_places">ఇతర స్థానాలు</string>
+    <string name="luna_details">వివరాలు</string>
+    <string name="luna_start">ప్రారంభం</string>
+
+    <string name="meta_edit">మెటాడేటాను ఎడిట్ చేయండి</string>
+    <string name="meta_title">శీర్షిక</string>
+    <string name="meta_artist">కళాకారుడు</string>
+    <string name="meta_rights">కాపీరైట్</string>
+    <string name="meta_camera">కెమెరా మోడల్</string>
+    <string name="meta_taken">ఫోటో తీసిన తేదీ</string>
+    <string name="meta_clear">లొకేషన్‌ను తీసివేయండి</string>
+
+    <string name="transcribe">మాటలను టెక్స్ట్‌గా మార్చండి</string>
+    <string name="universal">అన్నిచోట్లా వెతకండి</string>
+    <string name="universal_remote">కనెక్ట్ చేసిన డ్రైవ్‌లలోని ఫైల్‌లను చదవండి</string>
+
+    <string name="video_tools">వీడియో టూల్స్</string>
+    <string name="video_extract">ఆడియోను వేరు చేయండి</string>
+    <string name="video_target">కావలసిన పరిమాణం (MB)</string>
+    <string name="workspaces">వర్క్‌స్పేస్‌లు</string>
+    <string name="zip_edit">ZIPను ఎడిట్ చేయండి</string>
+
+    <string name="ps2_browser">బ్రౌజర్</string>
+    <string name="ps2_configuration">సిస్టమ్ సెట్టింగ్‌లు</string>
+    <string name="ps2_enter">ప్రవేశించండి</string>
+    <string name="ps2_version">వెర్షన్</string>
+</resources>

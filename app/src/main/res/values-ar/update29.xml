@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">إجراءات مخصّصة</string>
+    <string name="custom_start">تنفيذ الإجراء</string>
+
+    <string name="audio_tags">تعديل وسوم الصوت</string>
+    <string name="audio_album">الألبوم</string>
+    <string name="audio_track_number">رقم المقطع</string>
+    <string name="audio_year">السنة</string>
+    <string name="audio_genre">النوع</string>
+    <string name="audio_cover">غلاف الألبوم</string>
+
+    <string name="luna_computer">جهاز الكمبيوتر</string>
+    <string name="luna_edit">تحرير</string>
+    <string name="luna_view">عرض</string>
+    <string name="luna_address">العنوان</string>
+    <string name="luna_folders">المجلدات</string>
+    <string name="luna_tasks">مهام النظام</string>
+    <string name="luna_places">أماكن أخرى</string>
+    <string name="luna_details">التفاصيل</string>
+    <string name="luna_start">ابدأ</string>
+
+    <string name="meta_edit">تعديل البيانات الوصفية</string>
+    <string name="meta_title">العنوان</string>
+    <string name="meta_artist">الفنان</string>
+    <string name="meta_rights">حقوق الطبع والنشر</string>
+    <string name="meta_camera">طراز الكاميرا</string>
+    <string name="meta_taken">تاريخ الالتقاط</string>
+    <string name="meta_clear">إزالة الموقع الجغرافي</string>
+
+    <string name="transcribe">تحويل الكلام إلى نص</string>
+    <string name="universal">بحث شامل</string>
+    <string name="universal_remote">قراءة الملفات من وحدات التخزين المتصلة</string>
+
+    <string name="video_tools">أدوات الفيديو</string>
+    <string name="video_extract">استخراج الصوت</string>
+    <string name="video_target">الحجم المطلوب (ميغابايت)</string>
+    <string name="workspaces">مساحات العمل</string>
+    <string name="zip_edit">تعديل ملف ZIP</string>
+
+    <string name="ps2_browser">المتصفح</string>
+    <string name="ps2_configuration">إعدادات النظام</string>
+    <string name="ps2_enter">دخول</string>
+    <string name="ps2_version">الإصدار</string>
+</resources>

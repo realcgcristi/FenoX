@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">მორგებული მოქმედებები</string>
+    <string name="custom_start">მოქმედების შესრულება</string>
+
+    <string name="audio_tags">აუდიოტეგების რედაქტირება</string>
+    <string name="audio_album">ალბომი</string>
+    <string name="audio_track_number">ტრეკის ნომერი</string>
+    <string name="audio_year">წელი</string>
+    <string name="audio_genre">ჟანრი</string>
+    <string name="audio_cover">ალბომის ყდა</string>
+
+    <string name="luna_computer">ჩემი კომპიუტერი</string>
+    <string name="luna_edit">რედაქტირება</string>
+    <string name="luna_view">ხედი</string>
+    <string name="luna_address">მისამართი</string>
+    <string name="luna_folders">საქაღალდეები</string>
+    <string name="luna_tasks">სისტემური ამოცანები</string>
+    <string name="luna_places">სხვა ადგილები</string>
+    <string name="luna_details">დეტალები</string>
+    <string name="luna_start">დაწყება</string>
+
+    <string name="meta_edit">მეტამონაცემების რედაქტირება</string>
+    <string name="meta_title">სათაური</string>
+    <string name="meta_artist">შემსრულებელი</string>
+    <string name="meta_rights">საავტორო უფლება</string>
+    <string name="meta_camera">კამერის მოდელი</string>
+    <string name="meta_taken">გადაღების თარიღი</string>
+    <string name="meta_clear">მდებარეობის წაშლა</string>
+
+    <string name="transcribe">მეტყველების ტექსტად გარდაქმნა</string>
+    <string name="universal">გლობალური ძიება</string>
+    <string name="universal_remote">მიერთებულ დისკებზე ფაილების წაკითხვა</string>
+
+    <string name="video_tools">ვიდეოს ხელსაწყოები</string>
+    <string name="video_extract">აუდიოს ამოღება</string>
+    <string name="video_target">სასურველი ზომა (მბ)</string>
+    <string name="workspaces">სამუშაო სივრცეები</string>
+    <string name="zip_edit">ZIP არქივის რედაქტირება</string>
+
+    <string name="ps2_browser">ფაილების დათვალიერება</string>
+    <string name="ps2_configuration">სისტემის პარამეტრები</string>
+    <string name="ps2_enter">შესვლა</string>
+    <string name="ps2_version">ვერსია</string>
+</resources>

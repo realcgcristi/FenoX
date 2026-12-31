@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Тохируулсан үйлдлүүд</string>
+    <string name="custom_start">Үйлдлийг ажиллуулах</string>
+
+    <string name="audio_tags">Аудио шошго засах</string>
+    <string name="audio_album">Цомог</string>
+    <string name="audio_track_number">Дууны дугаар</string>
+    <string name="audio_year">Он</string>
+    <string name="audio_genre">Төрөл</string>
+    <string name="audio_cover">Цомгийн хавтас</string>
+
+    <string name="luna_computer">Миний компьютер</string>
+    <string name="luna_edit">Засах</string>
+    <string name="luna_view">Харах</string>
+    <string name="luna_address">Хаяг</string>
+    <string name="luna_folders">Хавтаснууд</string>
+    <string name="luna_tasks">Системийн ажлууд</string>
+    <string name="luna_places">Бусад байрлал</string>
+    <string name="luna_details">Дэлгэрэнгүй</string>
+    <string name="luna_start">Эхлэх</string>
+
+    <string name="meta_edit">Мета өгөгдөл засах</string>
+    <string name="meta_title">Гарчиг</string>
+    <string name="meta_artist">Уран бүтээлч</string>
+    <string name="meta_rights">Зохиогчийн эрх</string>
+    <string name="meta_camera">Камерын загвар</string>
+    <string name="meta_taken">Зураг авсан огноо</string>
+    <string name="meta_clear">Байршлыг арилгах</string>
+
+    <string name="transcribe">Яриаг бичвэр болгох</string>
+    <string name="universal">Бүх газраас хайх</string>
+    <string name="universal_remote">Холбогдсон дискний файлуудыг унших</string>
+
+    <string name="video_tools">Видео хэрэгслүүд</string>
+    <string name="video_extract">Дууг салгах</string>
+    <string name="video_target">Хүссэн хэмжээ (МБ)</string>
+    <string name="workspaces">Ажлын талбарууд</string>
+    <string name="zip_edit">ZIP архив засах</string>
+
+    <string name="ps2_browser">Хөтөч</string>
+    <string name="ps2_configuration">Системийн тохиргоо</string>
+    <string name="ps2_enter">Орох</string>
+    <string name="ps2_version">Хувилбар</string>
+</resources>

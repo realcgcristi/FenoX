@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Fərdi əməliyyatlar</string>
+    <string name="custom_start">Əməliyyatı icra et</string>
+
+    <string name="audio_tags">Audio teqlərini redaktə et</string>
+    <string name="audio_album">Albom</string>
+    <string name="audio_track_number">Trek nömrəsi</string>
+    <string name="audio_year">İl</string>
+    <string name="audio_genre">Janr</string>
+    <string name="audio_cover">Albom üzlüyü</string>
+
+    <string name="luna_computer">Mənim kompüterim</string>
+    <string name="luna_edit">Redaktə</string>
+    <string name="luna_view">Görünüş</string>
+    <string name="luna_address">Ünvan</string>
+    <string name="luna_folders">Qovluqlar</string>
+    <string name="luna_tasks">Sistem tapşırıqları</string>
+    <string name="luna_places">Digər yerlər</string>
+    <string name="luna_details">Təfərrüatlar</string>
+    <string name="luna_start">Başlat</string>
+
+    <string name="meta_edit">Metadatanı redaktə et</string>
+    <string name="meta_title">Başlıq</string>
+    <string name="meta_artist">İfaçı</string>
+    <string name="meta_rights">Müəllif hüququ</string>
+    <string name="meta_camera">Kamera modeli</string>
+    <string name="meta_taken">Çəkiliş tarixi</string>
+    <string name="meta_clear">Məkan məlumatını sil</string>
+
+    <string name="transcribe">Nitqi mətnə çevir</string>
+    <string name="universal">Hər yerdə axtar</string>
+    <string name="universal_remote">Qoşulmuş disklərdəki faylları oxu</string>
+
+    <string name="video_tools">Video alətləri</string>
+    <string name="video_extract">Səsi çıxar</string>
+    <string name="video_target">Hədəf ölçüsü (MB)</string>
+    <string name="workspaces">İş sahələri</string>
+    <string name="zip_edit">ZIP arxivini redaktə et</string>
+
+    <string name="ps2_browser">Fayl brauzeri</string>
+    <string name="ps2_configuration">Sistem parametrləri</string>
+    <string name="ps2_enter">Daxil ol</string>
+    <string name="ps2_version">Versiya</string>
+</resources>

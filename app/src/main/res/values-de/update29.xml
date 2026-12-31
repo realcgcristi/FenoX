@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Eigene Aktionen</string>
+    <string name="custom_start">Aktion ausführen</string>
+
+    <string name="audio_tags">Audio-Tags bearbeiten</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Titelnummer</string>
+    <string name="audio_year">Jahr</string>
+    <string name="audio_genre">Genre</string>
+    <string name="audio_cover">Albumcover</string>
+
+    <string name="luna_computer">Arbeitsplatz</string>
+    <string name="luna_edit">Bearbeiten</string>
+    <string name="luna_view">Ansicht</string>
+    <string name="luna_address">Adresse</string>
+    <string name="luna_folders">Ordner</string>
+    <string name="luna_tasks">Systemaufgaben</string>
+    <string name="luna_places">Andere Orte</string>
+    <string name="luna_details">Details</string>
+    <string name="luna_start">Start</string>
+
+    <string name="meta_edit">Metadaten bearbeiten</string>
+    <string name="meta_title">Titel</string>
+    <string name="meta_artist">Interpret</string>
+    <string name="meta_rights">Urheberrecht</string>
+    <string name="meta_camera">Kameramodell</string>
+    <string name="meta_taken">Aufnahmedatum</string>
+    <string name="meta_clear">Standort entfernen</string>
+
+    <string name="transcribe">Transkribieren</string>
+    <string name="universal">Globale Suche</string>
+    <string name="universal_remote">Dateien auf verbundenen Laufwerken lesen</string>
+
+    <string name="video_tools">Videowerkzeuge</string>
+    <string name="video_extract">Audio extrahieren</string>
+    <string name="video_target">Zielgröße (MB)</string>
+    <string name="workspaces">Arbeitsbereiche</string>
+    <string name="zip_edit">ZIP bearbeiten</string>
+
+    <string name="ps2_browser">Browser</string>
+    <string name="ps2_configuration">Systemkonfiguration</string>
+    <string name="ps2_enter">Eingabe</string>
+    <string name="ps2_version">Version</string>
+</resources>

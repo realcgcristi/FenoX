@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Προσαρμοσμένες ενέργειες</string>
+    <string name="custom_start">Εκτέλεση ενέργειας</string>
+
+    <string name="audio_tags">Επεξεργασία ετικετών ήχου</string>
+    <string name="audio_album">Άλμπουμ</string>
+    <string name="audio_track_number">Αριθμός κομματιού</string>
+    <string name="audio_year">Έτος</string>
+    <string name="audio_genre">Είδος</string>
+    <string name="audio_cover">Εξώφυλλο</string>
+
+    <string name="luna_computer">Ο Υπολογιστής μου</string>
+    <string name="luna_edit">Επεξεργασία</string>
+    <string name="luna_view">Προβολή</string>
+    <string name="luna_address">Διεύθυνση</string>
+    <string name="luna_folders">Φάκελοι</string>
+    <string name="luna_tasks">Εργασίες συστήματος</string>
+    <string name="luna_places">Άλλες θέσεις</string>
+    <string name="luna_details">Λεπτομέρειες</string>
+    <string name="luna_start">έναρξη</string>
+
+    <string name="meta_edit">Επεξεργασία μεταδεδομένων</string>
+    <string name="meta_title">Τίτλος</string>
+    <string name="meta_artist">Καλλιτέχνης</string>
+    <string name="meta_rights">Πνευματικά δικαιώματα</string>
+    <string name="meta_camera">Μοντέλο κάμερας</string>
+    <string name="meta_taken">Ημερομηνία λήψης</string>
+    <string name="meta_clear">Κατάργηση τοποθεσίας</string>
+
+    <string name="transcribe">Μεταγραφή</string>
+    <string name="universal">Καθολική αναζήτηση</string>
+    <string name="universal_remote">Ανάγνωση αρχείων σε συνδεδεμένες μονάδες</string>
+
+    <string name="video_tools">Εργαλεία βίντεο</string>
+    <string name="video_extract">Εξαγωγή ήχου</string>
+    <string name="video_target">Επιθυμητό μέγεθος (MB)</string>
+    <string name="workspaces">Χώροι εργασίας</string>
+    <string name="zip_edit">Επεξεργασία ZIP</string>
+
+    <string name="ps2_browser">Περιήγηση</string>
+    <string name="ps2_configuration">Ρυθμίσεις συστήματος</string>
+    <string name="ps2_enter">Επιλογή</string>
+    <string name="ps2_version">Έκδοση</string>
+</resources>

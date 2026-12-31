@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Свои действия</string>
+    <string name="custom_start">Выполнить действие</string>
+
+    <string name="audio_tags">Изменить аудиотеги</string>
+    <string name="audio_album">Альбом</string>
+    <string name="audio_track_number">Номер трека</string>
+    <string name="audio_year">Год</string>
+    <string name="audio_genre">Жанр</string>
+    <string name="audio_cover">Обложка</string>
+
+    <string name="luna_computer">Мой компьютер</string>
+    <string name="luna_edit">Правка</string>
+    <string name="luna_view">Вид</string>
+    <string name="luna_address">Адрес</string>
+    <string name="luna_folders">Папки</string>
+    <string name="luna_tasks">Системные задачи</string>
+    <string name="luna_places">Другие места</string>
+    <string name="luna_details">Подробно</string>
+    <string name="luna_start">Пуск</string>
+
+    <string name="meta_edit">Изменить метаданные</string>
+    <string name="meta_title">Название</string>
+    <string name="meta_artist">Исполнитель</string>
+    <string name="meta_rights">Авторские права</string>
+    <string name="meta_camera">Модель камеры</string>
+    <string name="meta_taken">Дата съёмки</string>
+    <string name="meta_clear">Удалить геоданные</string>
+
+    <string name="transcribe">Расшифровать речь</string>
+    <string name="universal">Глобальный поиск</string>
+    <string name="universal_remote">Читать файлы на подключённых дисках</string>
+
+    <string name="video_tools">Инструменты для видео</string>
+    <string name="video_extract">Извлечь звук</string>
+    <string name="video_target">Целевой размер (МБ)</string>
+    <string name="workspaces">Рабочие области</string>
+    <string name="zip_edit">Изменить ZIP-архив</string>
+
+    <string name="ps2_browser">Обозреватель</string>
+    <string name="ps2_configuration">Настройка системы</string>
+    <string name="ps2_enter">Выбрать</string>
+    <string name="ps2_version">Версия</string>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Kohandatud toimingud</string>
+    <string name="custom_start">Käivita toiming</string>
+
+    <string name="audio_tags">Muuda helisilte</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Loo number</string>
+    <string name="audio_year">Aasta</string>
+    <string name="audio_genre">Žanr</string>
+    <string name="audio_cover">Albumi kaanepilt</string>
+
+    <string name="luna_computer">Minu arvuti</string>
+    <string name="luna_edit">Redigeeri</string>
+    <string name="luna_view">Vaade</string>
+    <string name="luna_address">Aadress</string>
+    <string name="luna_folders">Kaustad</string>
+    <string name="luna_tasks">Süsteemitoimingud</string>
+    <string name="luna_places">Muud kohad</string>
+    <string name="luna_details">Üksikasjad</string>
+    <string name="luna_start">Start</string>
+
+    <string name="meta_edit">Muuda metaandmeid</string>
+    <string name="meta_title">Pealkiri</string>
+    <string name="meta_artist">Esitaja</string>
+    <string name="meta_rights">Autoriõigus</string>
+    <string name="meta_camera">Kaamera mudel</string>
+    <string name="meta_taken">Pildistamise kuupäev</string>
+    <string name="meta_clear">Eemalda asukoht</string>
+
+    <string name="transcribe">Transkribeeri</string>
+    <string name="universal">Otsi kõikjalt</string>
+    <string name="universal_remote">Loe faile ühendatud ketastelt</string>
+
+    <string name="video_tools">Videotööriistad</string>
+    <string name="video_extract">Eralda heli</string>
+    <string name="video_target">Soovitud suurus (MB)</string>
+    <string name="workspaces">Tööruumid</string>
+    <string name="zip_edit">Muuda ZIP-faili</string>
+
+    <string name="ps2_browser">Sirvija</string>
+    <string name="ps2_configuration">Süsteemi sätted</string>
+    <string name="ps2_enter">Sisene</string>
+    <string name="ps2_version">Versioon</string>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Vitendo maalum</string>
+    <string name="custom_start">Tekeleza kitendo</string>
+
+    <string name="audio_tags">Hariri lebo za sauti</string>
+    <string name="audio_album">Albamu</string>
+    <string name="audio_track_number">Nambari ya wimbo</string>
+    <string name="audio_year">Mwaka</string>
+    <string name="audio_genre">Aina</string>
+    <string name="audio_cover">Jalada la albamu</string>
+
+    <string name="luna_computer">Kompyuta yangu</string>
+    <string name="luna_edit">Hariri</string>
+    <string name="luna_view">Mwonekano</string>
+    <string name="luna_address">Anwani</string>
+    <string name="luna_folders">Folda</string>
+    <string name="luna_tasks">Kazi za mfumo</string>
+    <string name="luna_places">Maeneo mengine</string>
+    <string name="luna_details">Maelezo</string>
+    <string name="luna_start">anza</string>
+
+    <string name="meta_edit">Hariri metadata</string>
+    <string name="meta_title">Kichwa</string>
+    <string name="meta_artist">Msanii</string>
+    <string name="meta_rights">Hakimiliki</string>
+    <string name="meta_camera">Muundo wa kamera</string>
+    <string name="meta_taken">Tarehe ya kupiga picha</string>
+    <string name="meta_clear">Ondoa eneo</string>
+
+    <string name="transcribe">Geuza matamshi kuwa maandishi</string>
+    <string name="universal">Tafuta kila mahali</string>
+    <string name="universal_remote">Soma faili kwenye hifadhi zilizounganishwa</string>
+
+    <string name="video_tools">Zana za video</string>
+    <string name="video_extract">Tenga sauti</string>
+    <string name="video_target">Ukubwa unaolengwa (MB)</string>
+    <string name="workspaces">Maeneo ya kazi</string>
+    <string name="zip_edit">Hariri ZIP</string>
+
+    <string name="ps2_browser">Kivinjari</string>
+    <string name="ps2_configuration">Mipangilio ya mfumo</string>
+    <string name="ps2_enter">Ingia</string>
+    <string name="ps2_version">Toleo</string>
+</resources>

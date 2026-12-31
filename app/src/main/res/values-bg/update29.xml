@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Персонализирани действия</string>
+    <string name="custom_start">Изпълнение на действието</string>
+
+    <string name="audio_tags">Редактиране на аудио тагове</string>
+    <string name="audio_album">Албум</string>
+    <string name="audio_track_number">Номер на песента</string>
+    <string name="audio_year">Година</string>
+    <string name="audio_genre">Жанр</string>
+    <string name="audio_cover">Обложка</string>
+
+    <string name="luna_computer">Моят компютър</string>
+    <string name="luna_edit">Редактиране</string>
+    <string name="luna_view">Изглед</string>
+    <string name="luna_address">Адрес</string>
+    <string name="luna_folders">Папки</string>
+    <string name="luna_tasks">Системни задачи</string>
+    <string name="luna_places">Други места</string>
+    <string name="luna_details">Подробности</string>
+    <string name="luna_start">Старт</string>
+
+    <string name="meta_edit">Редактиране на метаданните</string>
+    <string name="meta_title">Заглавие</string>
+    <string name="meta_artist">Изпълнител</string>
+    <string name="meta_rights">Авторски права</string>
+    <string name="meta_camera">Модел на камерата</string>
+    <string name="meta_taken">Дата на заснемане</string>
+    <string name="meta_clear">Премахване на местоположението</string>
+
+    <string name="transcribe">Транскрибиране</string>
+    <string name="universal">Глобално търсене</string>
+    <string name="universal_remote">Четене на файлове от свързаните устройства</string>
+
+    <string name="video_tools">Инструменти за видео</string>
+    <string name="video_extract">Извличане на звук</string>
+    <string name="video_target">Целеви размер (МБ)</string>
+    <string name="workspaces">Работни пространства</string>
+    <string name="zip_edit">Редактиране на ZIP архив</string>
+
+    <string name="ps2_browser">Браузър</string>
+    <string name="ps2_configuration">Конфигурация на системата</string>
+    <string name="ps2_enter">Потвърждение</string>
+    <string name="ps2_version">Версия</string>
+</resources>

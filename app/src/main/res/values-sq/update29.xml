@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Veprime të personalizuara</string>
+    <string name="custom_start">Kryej veprimin</string>
+
+    <string name="audio_tags">Ndrysho etiketat e audios</string>
+    <string name="audio_album">Albumi</string>
+    <string name="audio_track_number">Numri i këngës</string>
+    <string name="audio_year">Viti</string>
+    <string name="audio_genre">Zhanri</string>
+    <string name="audio_cover">Kopertina e albumit</string>
+
+    <string name="luna_computer">Kompjuteri im</string>
+    <string name="luna_edit">Ndrysho</string>
+    <string name="luna_view">Pamja</string>
+    <string name="luna_address">Adresa</string>
+    <string name="luna_folders">Dosjet</string>
+    <string name="luna_tasks">Detyrat e sistemit</string>
+    <string name="luna_places">Vende të tjera</string>
+    <string name="luna_details">Hollësitë</string>
+    <string name="luna_start">Fillo</string>
+
+    <string name="meta_edit">Ndrysho të metadhënat</string>
+    <string name="meta_title">Titulli</string>
+    <string name="meta_artist">Artisti</string>
+    <string name="meta_rights">Të drejtat e autorit</string>
+    <string name="meta_camera">Modeli i kamerës</string>
+    <string name="meta_taken">Data e shkrepjes</string>
+    <string name="meta_clear">Hiq vendndodhjen</string>
+
+    <string name="transcribe">Transkripto</string>
+    <string name="universal">Kërko kudo</string>
+    <string name="universal_remote">Lexo skedarët nga disqet e lidhura</string>
+
+    <string name="video_tools">Mjetet e videos</string>
+    <string name="video_extract">Nxirr audion</string>
+    <string name="video_target">Madhësia e synuar (MB)</string>
+    <string name="workspaces">Hapësirat e punës</string>
+    <string name="zip_edit">Ndrysho arkivin ZIP</string>
+
+    <string name="ps2_browser">Shfletuesi</string>
+    <string name="ps2_configuration">Konfigurimi i sistemit</string>
+    <string name="ps2_enter">Hyr</string>
+    <string name="ps2_version">Versioni</string>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">اقدام‌های سفارشی</string>
+    <string name="custom_start">اجرای اقدام</string>
+
+    <string name="audio_tags">ویرایش برچسب‌های صوتی</string>
+    <string name="audio_album">آلبوم</string>
+    <string name="audio_track_number">شمارهٔ قطعه</string>
+    <string name="audio_year">سال</string>
+    <string name="audio_genre">سبک</string>
+    <string name="audio_cover">جلد آلبوم</string>
+
+    <string name="luna_computer">رایانهٔ من</string>
+    <string name="luna_edit">ویرایش</string>
+    <string name="luna_view">نمایش</string>
+    <string name="luna_address">نشانی</string>
+    <string name="luna_folders">پوشه‌ها</string>
+    <string name="luna_tasks">کارهای سیستم</string>
+    <string name="luna_places">مکان‌های دیگر</string>
+    <string name="luna_details">جزئیات</string>
+    <string name="luna_start">شروع</string>
+
+    <string name="meta_edit">ویرایش فراداده</string>
+    <string name="meta_title">عنوان</string>
+    <string name="meta_artist">هنرمند</string>
+    <string name="meta_rights">حق نشر</string>
+    <string name="meta_camera">مدل دوربین</string>
+    <string name="meta_taken">تاریخ ثبت عکس</string>
+    <string name="meta_clear">حذف مکان</string>
+
+    <string name="transcribe">تبدیل گفتار به نوشتار</string>
+    <string name="universal">جستجوی سراسری</string>
+    <string name="universal_remote">خواندن فایل‌های درایوهای متصل</string>
+
+    <string name="video_tools">ابزارهای ویدیو</string>
+    <string name="video_extract">استخراج صدا</string>
+    <string name="video_target">حجم دلخواه (مگابایت)</string>
+    <string name="workspaces">فضاهای کاری</string>
+    <string name="zip_edit">ویرایش فایل ZIP</string>
+
+    <string name="ps2_browser">مرورگر</string>
+    <string name="ps2_configuration">تنظیمات سیستم</string>
+    <string name="ps2_enter">ورود</string>
+    <string name="ps2_version">نسخه</string>
+</resources>

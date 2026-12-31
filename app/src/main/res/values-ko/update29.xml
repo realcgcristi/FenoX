@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">맞춤 작업</string>
+    <string name="custom_start">작업 실행</string>
+
+    <string name="audio_tags">오디오 태그 편집</string>
+    <string name="audio_album">앨범</string>
+    <string name="audio_track_number">트랙 번호</string>
+    <string name="audio_year">연도</string>
+    <string name="audio_genre">장르</string>
+    <string name="audio_cover">앨범 표지</string>
+
+    <string name="luna_computer">내 컴퓨터</string>
+    <string name="luna_edit">편집</string>
+    <string name="luna_view">보기</string>
+    <string name="luna_address">주소</string>
+    <string name="luna_folders">폴더</string>
+    <string name="luna_tasks">시스템 작업</string>
+    <string name="luna_places">기타 위치</string>
+    <string name="luna_details">자세히</string>
+    <string name="luna_start">시작</string>
+
+    <string name="meta_edit">메타데이터 편집</string>
+    <string name="meta_title">제목</string>
+    <string name="meta_artist">아티스트</string>
+    <string name="meta_rights">저작권</string>
+    <string name="meta_camera">카메라 모델</string>
+    <string name="meta_taken">촬영일</string>
+    <string name="meta_clear">위치 정보 삭제</string>
+
+    <string name="transcribe">음성을 텍스트로 변환</string>
+    <string name="universal">통합 검색</string>
+    <string name="universal_remote">연결된 드라이브의 파일 읽기</string>
+
+    <string name="video_tools">동영상 도구</string>
+    <string name="video_extract">오디오 추출</string>
+    <string name="video_target">목표 크기(MB)</string>
+    <string name="workspaces">작업 공간</string>
+    <string name="zip_edit">ZIP 편집</string>
+
+    <string name="ps2_browser">브라우저</string>
+    <string name="ps2_configuration">시스템 설정</string>
+    <string name="ps2_enter">결정</string>
+    <string name="ps2_version">버전</string>
+</resources>

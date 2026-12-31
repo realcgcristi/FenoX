@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Теңшелетін әрекеттер</string>
+    <string name="custom_start">Әрекетті орындау</string>
+
+    <string name="audio_tags">Аудио тегтерін өңдеу</string>
+    <string name="audio_album">Альбом</string>
+    <string name="audio_track_number">Трек нөмірі</string>
+    <string name="audio_year">Жыл</string>
+    <string name="audio_genre">Жанр</string>
+    <string name="audio_cover">Альбом мұқабасы</string>
+
+    <string name="luna_computer">Менің компьютерім</string>
+    <string name="luna_edit">Өңдеу</string>
+    <string name="luna_view">Көрініс</string>
+    <string name="luna_address">Мекенжай</string>
+    <string name="luna_folders">Қалталар</string>
+    <string name="luna_tasks">Жүйелік тапсырмалар</string>
+    <string name="luna_places">Басқа орындар</string>
+    <string name="luna_details">Мәліметтер</string>
+    <string name="luna_start">Бастау</string>
+
+    <string name="meta_edit">Метадеректерді өңдеу</string>
+    <string name="meta_title">Атауы</string>
+    <string name="meta_artist">Орындаушы</string>
+    <string name="meta_rights">Авторлық құқық</string>
+    <string name="meta_camera">Камера үлгісі</string>
+    <string name="meta_taken">Түсірілген күні</string>
+    <string name="meta_clear">Орналасқан жерді жою</string>
+
+    <string name="transcribe">Сөзді мәтінге айналдыру</string>
+    <string name="universal">Барлық жерден іздеу</string>
+    <string name="universal_remote">Қосылған дискілердегі файлдарды оқу</string>
+
+    <string name="video_tools">Бейне құралдары</string>
+    <string name="video_extract">Дыбысты бөліп алу</string>
+    <string name="video_target">Қажетті өлшем (МБ)</string>
+    <string name="workspaces">Жұмыс кеңістіктері</string>
+    <string name="zip_edit">ZIP архивін өңдеу</string>
+
+    <string name="ps2_browser">Шолғыш</string>
+    <string name="ps2_configuration">Жүйе параметрлері</string>
+    <string name="ps2_enter">Кіру</string>
+    <string name="ps2_version">Нұсқа</string>
+</resources>

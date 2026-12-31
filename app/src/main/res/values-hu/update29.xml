@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Egyéni műveletek</string>
+    <string name="custom_start">Művelet futtatása</string>
+
+    <string name="audio_tags">Hangcímkék szerkesztése</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Sorszám</string>
+    <string name="audio_year">Év</string>
+    <string name="audio_genre">Műfaj</string>
+    <string name="audio_cover">Albumborító</string>
+
+    <string name="luna_computer">Sajátgép</string>
+    <string name="luna_edit">Szerkesztés</string>
+    <string name="luna_view">Nézet</string>
+    <string name="luna_address">Cím</string>
+    <string name="luna_folders">Mappák</string>
+    <string name="luna_tasks">Rendszerműveletek</string>
+    <string name="luna_places">Más helyek</string>
+    <string name="luna_details">Részletek</string>
+    <string name="luna_start">Start</string>
+
+    <string name="meta_edit">Metaadatok szerkesztése</string>
+    <string name="meta_title">Cím</string>
+    <string name="meta_artist">Előadó</string>
+    <string name="meta_rights">Szerzői jog</string>
+    <string name="meta_camera">Fényképezőgép típusa</string>
+    <string name="meta_taken">Felvétel dátuma</string>
+    <string name="meta_clear">Helyadatok eltávolítása</string>
+
+    <string name="transcribe">Átírás szöveggé</string>
+    <string name="universal">Keresés mindenhol</string>
+    <string name="universal_remote">Fájlok olvasása a csatlakoztatott meghajtókról</string>
+
+    <string name="video_tools">Videóeszközök</string>
+    <string name="video_extract">Hang kinyerése</string>
+    <string name="video_target">Célméret (MB)</string>
+    <string name="workspaces">Munkaterületek</string>
+    <string name="zip_edit">ZIP szerkesztése</string>
+
+    <string name="ps2_browser">Böngésző</string>
+    <string name="ps2_configuration">Rendszerbeállítások</string>
+    <string name="ps2_enter">Kiválasztás</string>
+    <string name="ps2_version">Verzió</string>
+</resources>

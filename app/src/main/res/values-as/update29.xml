@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">নিজৰ পছন্দৰ কাৰ্য</string>
+    <string name="custom_start">কাৰ্য চলাওক</string>
+
+    <string name="audio_tags">অডিঅ’ টেগ সম্পাদনা কৰক</string>
+    <string name="audio_album">এলবাম</string>
+    <string name="audio_track_number">ট্ৰেক নম্বৰ</string>
+    <string name="audio_year">বছৰ</string>
+    <string name="audio_genre">শৈলী</string>
+    <string name="audio_cover">এলবামৰ বেটুপাত</string>
+
+    <string name="luna_computer">মোৰ কম্পিউটাৰ</string>
+    <string name="luna_edit">সম্পাদনা</string>
+    <string name="luna_view">দৰ্শন</string>
+    <string name="luna_address">ঠিকনা</string>
+    <string name="luna_folders">ফ’ল্ডাৰসমূহ</string>
+    <string name="luna_tasks">ছিষ্টেমৰ কামসমূহ</string>
+    <string name="luna_places">অন্য ঠাই</string>
+    <string name="luna_details">সবিশেষ</string>
+    <string name="luna_start">আৰম্ভ</string>
+
+    <string name="meta_edit">মেটাডেটা সম্পাদনা কৰক</string>
+    <string name="meta_title">শীৰ্ষক</string>
+    <string name="meta_artist">শিল্পী</string>
+    <string name="meta_rights">স্বত্বাধিকাৰ</string>
+    <string name="meta_camera">কেমেৰাৰ মডেল</string>
+    <string name="meta_taken">ফটো তোলাৰ তাৰিখ</string>
+    <string name="meta_clear">অৱস্থান আঁতৰাওক</string>
+
+    <string name="transcribe">কথা লিখালৈ ৰূপান্তৰ কৰক</string>
+    <string name="universal">সকলোতে সন্ধান কৰক</string>
+    <string name="universal_remote">সংযুক্ত ড্ৰাইভৰ ফাইল পঢ়ক</string>
+
+    <string name="video_tools">ভিডিঅ’ সঁজুলি</string>
+    <string name="video_extract">অডিঅ’ উলিয়াওক</string>
+    <string name="video_target">কাংক্ষিত আকাৰ (MB)</string>
+    <string name="workspaces">কৰ্মক্ষেত্ৰসমূহ</string>
+    <string name="zip_edit">ZIP সম্পাদনা কৰক</string>
+
+    <string name="ps2_browser">ব্ৰাউজাৰ</string>
+    <string name="ps2_configuration">ছিষ্টেম ছেটিংছ</string>
+    <string name="ps2_enter">প্ৰৱেশ কৰক</string>
+    <string name="ps2_version">সংস্কৰণ</string>
+</resources>

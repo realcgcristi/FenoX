@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Mga custom na pagkilos</string>
+    <string name="custom_start">Patakbuhin ang pagkilos</string>
+
+    <string name="audio_tags">I-edit ang mga tag ng audio</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Numero ng track</string>
+    <string name="audio_year">Taon</string>
+    <string name="audio_genre">Genre</string>
+    <string name="audio_cover">Pabalat ng album</string>
+
+    <string name="luna_computer">Aking Computer</string>
+    <string name="luna_edit">I-edit</string>
+    <string name="luna_view">Tingnan</string>
+    <string name="luna_address">Address</string>
+    <string name="luna_folders">Mga folder</string>
+    <string name="luna_tasks">Mga gawain ng system</string>
+    <string name="luna_places">Iba pang lugar</string>
+    <string name="luna_details">Mga detalye</string>
+    <string name="luna_start">simula</string>
+
+    <string name="meta_edit">I-edit ang metadata</string>
+    <string name="meta_title">Pamagat</string>
+    <string name="meta_artist">Artist</string>
+    <string name="meta_rights">Copyright</string>
+    <string name="meta_camera">Modelo ng camera</string>
+    <string name="meta_taken">Petsa ng pagkuha</string>
+    <string name="meta_clear">Alisin ang lokasyon</string>
+
+    <string name="transcribe">I-transcribe</string>
+    <string name="universal">Maghanap saanman</string>
+    <string name="universal_remote">Basahin ang mga file sa mga nakakonektang drive</string>
+
+    <string name="video_tools">Mga tool sa video</string>
+    <string name="video_extract">Ihiwalay ang audio</string>
+    <string name="video_target">Target na laki (MB)</string>
+    <string name="workspaces">Mga workspace</string>
+    <string name="zip_edit">I-edit ang ZIP</string>
+
+    <string name="ps2_browser">Browser</string>
+    <string name="ps2_configuration">Mga setting ng system</string>
+    <string name="ps2_enter">Piliin</string>
+    <string name="ps2_version">Bersyon</string>
+</resources>

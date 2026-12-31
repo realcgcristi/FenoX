@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Pielāgotas darbības</string>
+    <string name="custom_start">Izpildīt darbību</string>
+
+    <string name="audio_tags">Rediģēt audio tagus</string>
+    <string name="audio_album">Albums</string>
+    <string name="audio_track_number">Celiņa numurs</string>
+    <string name="audio_year">Gads</string>
+    <string name="audio_genre">Žanrs</string>
+    <string name="audio_cover">Albuma vāks</string>
+
+    <string name="luna_computer">Mans dators</string>
+    <string name="luna_edit">Rediģēt</string>
+    <string name="luna_view">Skats</string>
+    <string name="luna_address">Adrese</string>
+    <string name="luna_folders">Mapes</string>
+    <string name="luna_tasks">Sistēmas uzdevumi</string>
+    <string name="luna_places">Citas vietas</string>
+    <string name="luna_details">Detalizēti</string>
+    <string name="luna_start">Sākt</string>
+
+    <string name="meta_edit">Rediģēt metadatus</string>
+    <string name="meta_title">Nosaukums</string>
+    <string name="meta_artist">Izpildītājs</string>
+    <string name="meta_rights">Autortiesības</string>
+    <string name="meta_camera">Kameras modelis</string>
+    <string name="meta_taken">Uzņemšanas datums</string>
+    <string name="meta_clear">Noņemt atrašanās vietu</string>
+
+    <string name="transcribe">Pārvērst runu tekstā</string>
+    <string name="universal">Meklēt visur</string>
+    <string name="universal_remote">Lasīt failus pievienotajos diskos</string>
+
+    <string name="video_tools">Video rīki</string>
+    <string name="video_extract">Izvilkt audio</string>
+    <string name="video_target">Vēlamais lielums (MB)</string>
+    <string name="workspaces">Darbvietas</string>
+    <string name="zip_edit">Rediģēt ZIP</string>
+
+    <string name="ps2_browser">Pārlūks</string>
+    <string name="ps2_configuration">Sistēmas konfigurācija</string>
+    <string name="ps2_enter">Izvēlēties</string>
+    <string name="ps2_version">Versija</string>
+</resources>

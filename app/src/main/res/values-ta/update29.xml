@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">தனிப்பயன் செயல்கள்</string>
+    <string name="custom_start">செயலை இயக்கு</string>
+
+    <string name="audio_tags">ஆடியோ குறிச்சொற்களைத் திருத்து</string>
+    <string name="audio_album">ஆல்பம்</string>
+    <string name="audio_track_number">டிராக் எண்</string>
+    <string name="audio_year">ஆண்டு</string>
+    <string name="audio_genre">வகை</string>
+    <string name="audio_cover">ஆல்பம் அட்டைப்படம்</string>
+
+    <string name="luna_computer">எனது கணினி</string>
+    <string name="luna_edit">திருத்து</string>
+    <string name="luna_view">காட்சி</string>
+    <string name="luna_address">முகவரி</string>
+    <string name="luna_folders">கோப்புறைகள்</string>
+    <string name="luna_tasks">கணினிப் பணிகள்</string>
+    <string name="luna_places">பிற இடங்கள்</string>
+    <string name="luna_details">விவரங்கள்</string>
+    <string name="luna_start">தொடங்கு</string>
+
+    <string name="meta_edit">மெட்டாடேட்டாவைத் திருத்து</string>
+    <string name="meta_title">தலைப்பு</string>
+    <string name="meta_artist">கலைஞர்</string>
+    <string name="meta_rights">பதிப்புரிமை</string>
+    <string name="meta_camera">கேமரா மாடல்</string>
+    <string name="meta_taken">படம் எடுத்த தேதி</string>
+    <string name="meta_clear">இருப்பிடத்தை அகற்று</string>
+
+    <string name="transcribe">பேச்சை உரையாக்கு</string>
+    <string name="universal">எங்கும் தேடு</string>
+    <string name="universal_remote">இணைக்கப்பட்ட இயக்ககங்களில் கோப்புகளைப் படி</string>
+
+    <string name="video_tools">வீடியோ கருவிகள்</string>
+    <string name="video_extract">ஆடியோவைப் பிரித்தெடு</string>
+    <string name="video_target">விரும்பும் அளவு (MB)</string>
+    <string name="workspaces">பணியிடங்கள்</string>
+    <string name="zip_edit">ZIP கோப்பைத் திருத்து</string>
+
+    <string name="ps2_browser">உலாவி</string>
+    <string name="ps2_configuration">கணினி அமைப்புகள்</string>
+    <string name="ps2_enter">உள்ளிடு</string>
+    <string name="ps2_version">பதிப்பு</string>
+</resources>

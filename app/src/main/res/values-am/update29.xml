@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">ብጁ እርምጃዎች</string>
+    <string name="custom_start">እርምጃውን አሂድ</string>
+
+    <string name="audio_tags">የድምፅ መለያዎችን አርትዕ</string>
+    <string name="audio_album">አልበም</string>
+    <string name="audio_track_number">የትራክ ቁጥር</string>
+    <string name="audio_year">ዓመት</string>
+    <string name="audio_genre">ዘውግ</string>
+    <string name="audio_cover">የአልበም ሽፋን</string>
+
+    <string name="luna_computer">የእኔ ኮምፒውተር</string>
+    <string name="luna_edit">አርትዕ</string>
+    <string name="luna_view">እይታ</string>
+    <string name="luna_address">አድራሻ</string>
+    <string name="luna_folders">አቃፊዎች</string>
+    <string name="luna_tasks">የስርዓት ተግባራት</string>
+    <string name="luna_places">ሌሎች ቦታዎች</string>
+    <string name="luna_details">ዝርዝሮች</string>
+    <string name="luna_start">ጀምር</string>
+
+    <string name="meta_edit">ሜታውሂብ አርትዕ</string>
+    <string name="meta_title">ርዕስ</string>
+    <string name="meta_artist">አርቲስት</string>
+    <string name="meta_rights">የቅጂ መብት</string>
+    <string name="meta_camera">የካሜራ ሞዴል</string>
+    <string name="meta_taken">ፎቶው የተነሳበት ቀን</string>
+    <string name="meta_clear">አካባቢን አስወግድ</string>
+
+    <string name="transcribe">ንግግርን ወደ ጽሑፍ ቀይር</string>
+    <string name="universal">በሁሉም ቦታ ፈልግ</string>
+    <string name="universal_remote">በተገናኙ ድራይቮች ላይ ያሉ ፋይሎችን አንብብ</string>
+
+    <string name="video_tools">የቪዲዮ መሣሪያዎች</string>
+    <string name="video_extract">ድምፅ ለይ</string>
+    <string name="video_target">የሚፈለገው መጠን (MB)</string>
+    <string name="workspaces">የሥራ ቦታዎች</string>
+    <string name="zip_edit">ZIP አርትዕ</string>
+
+    <string name="ps2_browser">አሳሽ</string>
+    <string name="ps2_configuration">የስርዓት ቅንብሮች</string>
+    <string name="ps2_enter">ግባ</string>
+    <string name="ps2_version">ስሪት</string>
+</resources>

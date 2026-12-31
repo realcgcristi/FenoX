@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">ಕಸ್ಟಮ್ ಕ್ರಿಯೆಗಳು</string>
+    <string name="custom_start">ಕ್ರಿಯೆಯನ್ನು ರನ್ ಮಾಡಿ</string>
+
+    <string name="audio_tags">ಆಡಿಯೊ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಎಡಿಟ್ ಮಾಡಿ</string>
+    <string name="audio_album">ಆಲ್ಬಮ್</string>
+    <string name="audio_track_number">ಟ್ರ್ಯಾಕ್ ಸಂಖ್ಯೆ</string>
+    <string name="audio_year">ವರ್ಷ</string>
+    <string name="audio_genre">ಪ್ರಕಾರ</string>
+    <string name="audio_cover">ಆಲ್ಬಮ್ ಮುಖಪುಟ</string>
+
+    <string name="luna_computer">ನನ್ನ ಕಂಪ್ಯೂಟರ್</string>
+    <string name="luna_edit">ಎಡಿಟ್</string>
+    <string name="luna_view">ವೀಕ್ಷಿಸಿ</string>
+    <string name="luna_address">ವಿಳಾಸ</string>
+    <string name="luna_folders">ಫೋಲ್ಡರ್‌ಗಳು</string>
+    <string name="luna_tasks">ಸಿಸ್ಟಂ ಕಾರ್ಯಗಳು</string>
+    <string name="luna_places">ಇತರ ಸ್ಥಳಗಳು</string>
+    <string name="luna_details">ವಿವರಗಳು</string>
+    <string name="luna_start">ಪ್ರಾರಂಭ</string>
+
+    <string name="meta_edit">ಮೆಟಾಡೇಟಾ ಎಡಿಟ್ ಮಾಡಿ</string>
+    <string name="meta_title">ಶೀರ್ಷಿಕೆ</string>
+    <string name="meta_artist">ಕಲಾವಿದ</string>
+    <string name="meta_rights">ಹಕ್ಕುಸ್ವಾಮ್ಯ</string>
+    <string name="meta_camera">ಕ್ಯಾಮರಾ ಮಾದರಿ</string>
+    <string name="meta_taken">ಫೋಟೋ ತೆಗೆದ ದಿನಾಂಕ</string>
+    <string name="meta_clear">ಸ್ಥಳವನ್ನು ತೆಗೆದುಹಾಕಿ</string>
+
+    <string name="transcribe">ಮಾತನ್ನು ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸಿ</string>
+    <string name="universal">ಎಲ್ಲೆಡೆ ಹುಡುಕಿ</string>
+    <string name="universal_remote">ಸಂಪರ್ಕಿತ ಡ್ರೈವ್‌ಗಳಲ್ಲಿನ ಫೈಲ್‌ಗಳನ್ನು ಓದಿ</string>
+
+    <string name="video_tools">ವೀಡಿಯೊ ಪರಿಕರಗಳು</string>
+    <string name="video_extract">ಆಡಿಯೊ ಬೇರ್ಪಡಿಸಿ</string>
+    <string name="video_target">ಅಪೇಕ್ಷಿತ ಗಾತ್ರ (MB)</string>
+    <string name="workspaces">ಕಾರ್ಯಸ್ಥಳಗಳು</string>
+    <string name="zip_edit">ZIP ಎಡಿಟ್ ಮಾಡಿ</string>
+
+    <string name="ps2_browser">ಬ್ರೌಸರ್</string>
+    <string name="ps2_configuration">ಸಿಸ್ಟಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="ps2_enter">ಪ್ರವೇಶಿಸಿ</string>
+    <string name="ps2_version">ಆವೃತ್ತಿ</string>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Власні дії</string>
+    <string name="custom_start">Виконати дію</string>
+
+    <string name="audio_tags">Редагувати аудіотеги</string>
+    <string name="audio_album">Альбом</string>
+    <string name="audio_track_number">Номер доріжки</string>
+    <string name="audio_year">Рік</string>
+    <string name="audio_genre">Жанр</string>
+    <string name="audio_cover">Обкладинка</string>
+
+    <string name="luna_computer">Мій комп’ютер</string>
+    <string name="luna_edit">Правка</string>
+    <string name="luna_view">Вигляд</string>
+    <string name="luna_address">Адреса</string>
+    <string name="luna_folders">Папки</string>
+    <string name="luna_tasks">Системні завдання</string>
+    <string name="luna_places">Інші місця</string>
+    <string name="luna_details">Докладно</string>
+    <string name="luna_start">Пуск</string>
+
+    <string name="meta_edit">Редагувати метадані</string>
+    <string name="meta_title">Назва</string>
+    <string name="meta_artist">Виконавець</string>
+    <string name="meta_rights">Авторські права</string>
+    <string name="meta_camera">Модель камери</string>
+    <string name="meta_taken">Дата зйомки</string>
+    <string name="meta_clear">Видалити геодані</string>
+
+    <string name="transcribe">Розшифрувати мовлення</string>
+    <string name="universal">Глобальний пошук</string>
+    <string name="universal_remote">Читати файли на підключених дисках</string>
+
+    <string name="video_tools">Інструменти для відео</string>
+    <string name="video_extract">Видобути звук</string>
+    <string name="video_target">Цільовий розмір (МБ)</string>
+    <string name="workspaces">Робочі області</string>
+    <string name="zip_edit">Редагувати ZIP-архів</string>
+
+    <string name="ps2_browser">Оглядач</string>
+    <string name="ps2_configuration">Налаштування системи</string>
+    <string name="ps2_enter">Вибрати</string>
+    <string name="ps2_version">Версія</string>
+</resources>

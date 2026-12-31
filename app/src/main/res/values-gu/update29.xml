@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">કસ્ટમ ક્રિયાઓ</string>
+    <string name="custom_start">ક્રિયા ચલાવો</string>
+
+    <string name="audio_tags">ઑડિયો ટૅગમાં ફેરફાર કરો</string>
+    <string name="audio_album">આલ્બમ</string>
+    <string name="audio_track_number">ટ્રૅક નંબર</string>
+    <string name="audio_year">વર્ષ</string>
+    <string name="audio_genre">શૈલી</string>
+    <string name="audio_cover">આલ્બમનું કવર</string>
+
+    <string name="luna_computer">મારું કમ્પ્યુટર</string>
+    <string name="luna_edit">ફેરફાર</string>
+    <string name="luna_view">જુઓ</string>
+    <string name="luna_address">સરનામું</string>
+    <string name="luna_folders">ફોલ્ડર</string>
+    <string name="luna_tasks">સિસ્ટમનાં કાર્યો</string>
+    <string name="luna_places">અન્ય સ્થાનો</string>
+    <string name="luna_details">વિગતો</string>
+    <string name="luna_start">શરૂ કરો</string>
+
+    <string name="meta_edit">મેટાડેટામાં ફેરફાર કરો</string>
+    <string name="meta_title">શીર્ષક</string>
+    <string name="meta_artist">કલાકાર</string>
+    <string name="meta_rights">કૉપિરાઇટ</string>
+    <string name="meta_camera">કૅમેરાનું મૉડલ</string>
+    <string name="meta_taken">ફોટો લીધાની તારીખ</string>
+    <string name="meta_clear">સ્થાન કાઢી નાખો</string>
+
+    <string name="transcribe">વાણીને લખાણમાં ફેરવો</string>
+    <string name="universal">બધે શોધો</string>
+    <string name="universal_remote">જોડાયેલી ડ્રાઇવની ફાઇલો વાંચો</string>
+
+    <string name="video_tools">વીડિયો ટૂલ</string>
+    <string name="video_extract">ઑડિયો અલગ કરો</string>
+    <string name="video_target">ઇચ્છિત સાઇઝ (MB)</string>
+    <string name="workspaces">કાર્યસ્થળો</string>
+    <string name="zip_edit">ZIPમાં ફેરફાર કરો</string>
+
+    <string name="ps2_browser">બ્રાઉઝર</string>
+    <string name="ps2_configuration">સિસ્ટમ સેટિંગ</string>
+    <string name="ps2_enter">દાખલ થાઓ</string>
+    <string name="ps2_version">વર્ઝન</string>
+</resources>

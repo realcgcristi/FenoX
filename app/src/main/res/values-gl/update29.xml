@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Accións personalizadas</string>
+    <string name="custom_start">Executar acción</string>
+
+    <string name="audio_tags">Editar etiquetas de son</string>
+    <string name="audio_album">Álbum</string>
+    <string name="audio_track_number">Número de pista</string>
+    <string name="audio_year">Ano</string>
+    <string name="audio_genre">Xénero</string>
+    <string name="audio_cover">Portada</string>
+
+    <string name="luna_computer">O meu computador</string>
+    <string name="luna_edit">Editar</string>
+    <string name="luna_view">Ver</string>
+    <string name="luna_address">Enderezo</string>
+    <string name="luna_folders">Cartafoles</string>
+    <string name="luna_tasks">Tarefas do sistema</string>
+    <string name="luna_places">Outros lugares</string>
+    <string name="luna_details">Detalles</string>
+    <string name="luna_start">inicio</string>
+
+    <string name="meta_edit">Editar metadatos</string>
+    <string name="meta_title">Título</string>
+    <string name="meta_artist">Artista</string>
+    <string name="meta_rights">Dereitos de autor</string>
+    <string name="meta_camera">Modelo da cámara</string>
+    <string name="meta_taken">Data da captura</string>
+    <string name="meta_clear">Eliminar a localización</string>
+
+    <string name="transcribe">Transcribir</string>
+    <string name="universal">Busca global</string>
+    <string name="universal_remote">Ler ficheiros das unidades conectadas</string>
+
+    <string name="video_tools">Ferramentas de vídeo</string>
+    <string name="video_extract">Extraer o son</string>
+    <string name="video_target">Tamaño desexado (MB)</string>
+    <string name="workspaces">Espazos de traballo</string>
+    <string name="zip_edit">Editar ZIP</string>
+
+    <string name="ps2_browser">Navegador</string>
+    <string name="ps2_configuration">Configuración do sistema</string>
+    <string name="ps2_enter">Entrar</string>
+    <string name="ps2_version">Versión</string>
+</resources>

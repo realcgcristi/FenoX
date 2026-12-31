@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Приспособени дејства</string>
+    <string name="custom_start">Изврши го дејството</string>
+
+    <string name="audio_tags">Уреди аудиоознаки</string>
+    <string name="audio_album">Албум</string>
+    <string name="audio_track_number">Број на песна</string>
+    <string name="audio_year">Година</string>
+    <string name="audio_genre">Жанр</string>
+    <string name="audio_cover">Обвивка на албумот</string>
+
+    <string name="luna_computer">Мојот компјутер</string>
+    <string name="luna_edit">Уреди</string>
+    <string name="luna_view">Приказ</string>
+    <string name="luna_address">Адреса</string>
+    <string name="luna_folders">Папки</string>
+    <string name="luna_tasks">Системски задачи</string>
+    <string name="luna_places">Други места</string>
+    <string name="luna_details">Детали</string>
+    <string name="luna_start">Старт</string>
+
+    <string name="meta_edit">Уреди метаподатоци</string>
+    <string name="meta_title">Наслов</string>
+    <string name="meta_artist">Изведувач</string>
+    <string name="meta_rights">Авторски права</string>
+    <string name="meta_camera">Модел на камерата</string>
+    <string name="meta_taken">Датум на снимање</string>
+    <string name="meta_clear">Отстрани ја локацијата</string>
+
+    <string name="transcribe">Претвори говор во текст</string>
+    <string name="universal">Пребарај насекаде</string>
+    <string name="universal_remote">Читај датотеки од поврзаните дискови</string>
+
+    <string name="video_tools">Алатки за видео</string>
+    <string name="video_extract">Издвој звук</string>
+    <string name="video_target">Целна големина (MB)</string>
+    <string name="workspaces">Работни простори</string>
+    <string name="zip_edit">Уреди ZIP-архива</string>
+
+    <string name="ps2_browser">Прелистувач</string>
+    <string name="ps2_configuration">Системски поставки</string>
+    <string name="ps2_enter">Потврди</string>
+    <string name="ps2_version">Верзија</string>
+</resources>

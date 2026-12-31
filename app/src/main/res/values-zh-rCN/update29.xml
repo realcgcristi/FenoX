@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">自定义操作</string>
+    <string name="custom_start">执行操作</string>
+
+    <string name="audio_tags">编辑音频标签</string>
+    <string name="audio_album">专辑</string>
+    <string name="audio_track_number">音轨编号</string>
+    <string name="audio_year">年份</string>
+    <string name="audio_genre">流派</string>
+    <string name="audio_cover">专辑封面</string>
+
+    <string name="luna_computer">我的电脑</string>
+    <string name="luna_edit">编辑</string>
+    <string name="luna_view">查看</string>
+    <string name="luna_address">地址</string>
+    <string name="luna_folders">文件夹</string>
+    <string name="luna_tasks">系统任务</string>
+    <string name="luna_places">其他位置</string>
+    <string name="luna_details">详细信息</string>
+    <string name="luna_start">开始</string>
+
+    <string name="meta_edit">编辑元数据</string>
+    <string name="meta_title">标题</string>
+    <string name="meta_artist">艺术家</string>
+    <string name="meta_rights">版权</string>
+    <string name="meta_camera">相机型号</string>
+    <string name="meta_taken">拍摄日期</string>
+    <string name="meta_clear">移除位置信息</string>
+
+    <string name="transcribe">转写为文字</string>
+    <string name="universal">全局搜索</string>
+    <string name="universal_remote">读取已连接存储设备上的文件</string>
+
+    <string name="video_tools">视频工具</string>
+    <string name="video_extract">提取音频</string>
+    <string name="video_target">目标大小（MB）</string>
+    <string name="workspaces">工作区</string>
+    <string name="zip_edit">编辑 ZIP</string>
+
+    <string name="ps2_browser">浏览器</string>
+    <string name="ps2_configuration">系统设置</string>
+    <string name="ps2_enter">确定</string>
+    <string name="ps2_version">版本</string>
+</resources>

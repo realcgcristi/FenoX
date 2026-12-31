@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Անհատական գործողություններ</string>
+    <string name="custom_start">Կատարել գործողությունը</string>
+
+    <string name="audio_tags">Խմբագրել ձայնագրության պիտակները</string>
+    <string name="audio_album">Ալբոմ</string>
+    <string name="audio_track_number">Երգի համարը</string>
+    <string name="audio_year">Տարի</string>
+    <string name="audio_genre">Ժանր</string>
+    <string name="audio_cover">Ալբոմի շապիկ</string>
+
+    <string name="luna_computer">Իմ համակարգիչը</string>
+    <string name="luna_edit">Խմբագրում</string>
+    <string name="luna_view">Տեսք</string>
+    <string name="luna_address">Հասցե</string>
+    <string name="luna_folders">Պանակներ</string>
+    <string name="luna_tasks">Համակարգային առաջադրանքներ</string>
+    <string name="luna_places">Այլ տեղեր</string>
+    <string name="luna_details">Մանրամասներ</string>
+    <string name="luna_start">Սկսել</string>
+
+    <string name="meta_edit">Խմբագրել մետատվյալները</string>
+    <string name="meta_title">Վերնագիր</string>
+    <string name="meta_artist">Կատարող</string>
+    <string name="meta_rights">Հեղինակային իրավունք</string>
+    <string name="meta_camera">Տեսախցիկի մոդել</string>
+    <string name="meta_taken">Նկարահանման ամսաթիվ</string>
+    <string name="meta_clear">Հեռացնել տեղադրության տվյալները</string>
+
+    <string name="transcribe">Խոսքը վերածել տեքստի</string>
+    <string name="universal">Որոնել ամենուր</string>
+    <string name="universal_remote">Կարդալ միացված կրիչների ֆայլերը</string>
+
+    <string name="video_tools">Տեսանյութի գործիքներ</string>
+    <string name="video_extract">Առանձնացնել ձայնը</string>
+    <string name="video_target">Ցանկալի չափը (ՄԲ)</string>
+    <string name="workspaces">Աշխատանքային տարածքներ</string>
+    <string name="zip_edit">Խմբագրել ZIP արխիվը</string>
+
+    <string name="ps2_browser">Ֆայլերի դիտարկիչ</string>
+    <string name="ps2_configuration">Համակարգի կարգավորումներ</string>
+    <string name="ps2_enter">Մուտք</string>
+    <string name="ps2_version">Տարբերակ</string>
+</resources>

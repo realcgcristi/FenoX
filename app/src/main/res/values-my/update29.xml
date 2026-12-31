@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">စိတ်ကြိုက်လုပ်ဆောင်ချက်များ</string>
+    <string name="custom_start">လုပ်ဆောင်ချက်ကို စတင်ရန်</string>
+
+    <string name="audio_tags">အသံဖိုင် တဂ်များ ပြင်ရန်</string>
+    <string name="audio_album">အယ်လ်ဘမ်</string>
+    <string name="audio_track_number">သီချင်းနံပါတ်</string>
+    <string name="audio_year">နှစ်</string>
+    <string name="audio_genre">အမျိုးအစား</string>
+    <string name="audio_cover">အယ်လ်ဘမ်မျက်နှာဖုံး</string>
+
+    <string name="luna_computer">ကျွန်ုပ်၏ကွန်ပျူတာ</string>
+    <string name="luna_edit">ပြင်ရန်</string>
+    <string name="luna_view">ကြည့်ရန်</string>
+    <string name="luna_address">လိပ်စာ</string>
+    <string name="luna_folders">ဖိုင်တွဲများ</string>
+    <string name="luna_tasks">စနစ်လုပ်ငန်းများ</string>
+    <string name="luna_places">အခြားနေရာများ</string>
+    <string name="luna_details">အသေးစိတ်</string>
+    <string name="luna_start">စတင်ရန်</string>
+
+    <string name="meta_edit">မက်တာဒေတာ ပြင်ရန်</string>
+    <string name="meta_title">ခေါင်းစဉ်</string>
+    <string name="meta_artist">အနုပညာရှင်</string>
+    <string name="meta_rights">မူပိုင်ခွင့်</string>
+    <string name="meta_camera">ကင်မရာမော်ဒယ်</string>
+    <string name="meta_taken">ဓာတ်ပုံရိုက်သည့်ရက်</string>
+    <string name="meta_clear">တည်နေရာ ဖယ်ရှားရန်</string>
+
+    <string name="transcribe">စကားသံကို စာသားပြောင်းရန်</string>
+    <string name="universal">နေရာတိုင်းတွင် ရှာရန်</string>
+    <string name="universal_remote">ချိတ်ဆက်ထားသော ဒရိုက်များမှ ဖိုင်များဖတ်ရန်</string>
+
+    <string name="video_tools">ဗီဒီယို ကိရိယာများ</string>
+    <string name="video_extract">အသံထုတ်ယူရန်</string>
+    <string name="video_target">လိုချင်သောအရွယ်အစား (MB)</string>
+    <string name="workspaces">လုပ်ငန်းခွင်များ</string>
+    <string name="zip_edit">ZIP ပြင်ရန်</string>
+
+    <string name="ps2_browser">ဖိုင်ရှာဖွေစနစ်</string>
+    <string name="ps2_configuration">စနစ်ဆက်တင်များ</string>
+    <string name="ps2_enter">ဝင်ရန်</string>
+    <string name="ps2_version">ဗားရှင်း</string>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Pasirinktiniai veiksmai</string>
+    <string name="custom_start">Vykdyti veiksmą</string>
+
+    <string name="audio_tags">Redaguoti garso žymas</string>
+    <string name="audio_album">Albumas</string>
+    <string name="audio_track_number">Takelio numeris</string>
+    <string name="audio_year">Metai</string>
+    <string name="audio_genre">Žanras</string>
+    <string name="audio_cover">Albumo viršelis</string>
+
+    <string name="luna_computer">Mano kompiuteris</string>
+    <string name="luna_edit">Redaguoti</string>
+    <string name="luna_view">Rodymas</string>
+    <string name="luna_address">Adresas</string>
+    <string name="luna_folders">Aplankai</string>
+    <string name="luna_tasks">Sistemos užduotys</string>
+    <string name="luna_places">Kitos vietos</string>
+    <string name="luna_details">Išsami informacija</string>
+    <string name="luna_start">Pradėti</string>
+
+    <string name="meta_edit">Redaguoti metaduomenis</string>
+    <string name="meta_title">Pavadinimas</string>
+    <string name="meta_artist">Atlikėjas</string>
+    <string name="meta_rights">Autorių teisės</string>
+    <string name="meta_camera">Fotoaparato modelis</string>
+    <string name="meta_taken">Fotografavimo data</string>
+    <string name="meta_clear">Pašalinti vietą</string>
+
+    <string name="transcribe">Perrašyti kalbą į tekstą</string>
+    <string name="universal">Ieškoti visur</string>
+    <string name="universal_remote">Skaityti failus prijungtuose diskuose</string>
+
+    <string name="video_tools">Vaizdo įrašų įrankiai</string>
+    <string name="video_extract">Išgauti garsą</string>
+    <string name="video_target">Norimas dydis (MB)</string>
+    <string name="workspaces">Darbo sritys</string>
+    <string name="zip_edit">Redaguoti ZIP</string>
+
+    <string name="ps2_browser">Naršyklė</string>
+    <string name="ps2_configuration">Sistemos konfigūracija</string>
+    <string name="ps2_enter">Pasirinkti</string>
+    <string name="ps2_version">Versija</string>
+</resources>

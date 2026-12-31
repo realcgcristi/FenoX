@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Omat toiminnot</string>
+    <string name="custom_start">Suorita toiminto</string>
+
+    <string name="audio_tags">Muokkaa äänitunnisteita</string>
+    <string name="audio_album">Albumi</string>
+    <string name="audio_track_number">Raidan numero</string>
+    <string name="audio_year">Vuosi</string>
+    <string name="audio_genre">Tyylilaji</string>
+    <string name="audio_cover">Kansikuva</string>
+
+    <string name="luna_computer">Oma tietokone</string>
+    <string name="luna_edit">Muokkaa</string>
+    <string name="luna_view">Näytä</string>
+    <string name="luna_address">Osoite</string>
+    <string name="luna_folders">Kansiot</string>
+    <string name="luna_tasks">Järjestelmätehtävät</string>
+    <string name="luna_places">Muut sijainnit</string>
+    <string name="luna_details">Tiedot</string>
+    <string name="luna_start">Käynnistä</string>
+
+    <string name="meta_edit">Muokkaa metatietoja</string>
+    <string name="meta_title">Nimi</string>
+    <string name="meta_artist">Esittäjä</string>
+    <string name="meta_rights">Tekijänoikeus</string>
+    <string name="meta_camera">Kameran malli</string>
+    <string name="meta_taken">Kuvauspäivä</string>
+    <string name="meta_clear">Poista sijainti</string>
+
+    <string name="transcribe">Litteroi</string>
+    <string name="universal">Hae kaikkialta</string>
+    <string name="universal_remote">Lue yhdistettyjen asemien tiedostoja</string>
+
+    <string name="video_tools">Videotyökalut</string>
+    <string name="video_extract">Poimi ääni</string>
+    <string name="video_target">Tavoitekoko (Mt)</string>
+    <string name="workspaces">Työtilat</string>
+    <string name="zip_edit">Muokkaa ZIP-tiedostoa</string>
+
+    <string name="ps2_browser">Selain</string>
+    <string name="ps2_configuration">Järjestelmäasetukset</string>
+    <string name="ps2_enter">Valitse</string>
+    <string name="ps2_version">Versio</string>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Sérsniðnar aðgerðir</string>
+    <string name="custom_start">Keyra aðgerð</string>
+
+    <string name="audio_tags">Breyta hljóðmerkjum</string>
+    <string name="audio_album">Plata</string>
+    <string name="audio_track_number">Lagnúmer</string>
+    <string name="audio_year">Ár</string>
+    <string name="audio_genre">Tónlistarstefna</string>
+    <string name="audio_cover">Plötuumslag</string>
+
+    <string name="luna_computer">Tölvan mín</string>
+    <string name="luna_edit">Breyta</string>
+    <string name="luna_view">Skoða</string>
+    <string name="luna_address">Vistfang</string>
+    <string name="luna_folders">Möppur</string>
+    <string name="luna_tasks">Kerfisverkefni</string>
+    <string name="luna_places">Aðrir staðir</string>
+    <string name="luna_details">Upplýsingar</string>
+    <string name="luna_start">Byrja</string>
+
+    <string name="meta_edit">Breyta lýsigögnum</string>
+    <string name="meta_title">Titill</string>
+    <string name="meta_artist">Flytjandi</string>
+    <string name="meta_rights">Höfundarréttur</string>
+    <string name="meta_camera">Gerð myndavélar</string>
+    <string name="meta_taken">Tökudagur</string>
+    <string name="meta_clear">Fjarlægja staðsetningu</string>
+
+    <string name="transcribe">Breyta tali í texta</string>
+    <string name="universal">Leita alls staðar</string>
+    <string name="universal_remote">Lesa skrár á tengdum drifum</string>
+
+    <string name="video_tools">Myndbandsverkfæri</string>
+    <string name="video_extract">Draga út hljóð</string>
+    <string name="video_target">Æskileg stærð (MB)</string>
+    <string name="workspaces">Vinnusvæði</string>
+    <string name="zip_edit">Breyta ZIP-skrá</string>
+
+    <string name="ps2_browser">Vafri</string>
+    <string name="ps2_configuration">Kerfisstillingar</string>
+    <string name="ps2_enter">Velja</string>
+    <string name="ps2_version">Útgáfa</string>
+</resources>

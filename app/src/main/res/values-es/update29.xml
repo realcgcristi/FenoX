@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Acciones personalizadas</string>
+    <string name="custom_start">Ejecutar acción</string>
+
+    <string name="audio_tags">Editar etiquetas de audio</string>
+    <string name="audio_album">Álbum</string>
+    <string name="audio_track_number">Número de pista</string>
+    <string name="audio_year">Año</string>
+    <string name="audio_genre">Género</string>
+    <string name="audio_cover">Carátula</string>
+
+    <string name="luna_computer">Mi PC</string>
+    <string name="luna_edit">Edición</string>
+    <string name="luna_view">Ver</string>
+    <string name="luna_address">Dirección</string>
+    <string name="luna_folders">Carpetas</string>
+    <string name="luna_tasks">Tareas del sistema</string>
+    <string name="luna_places">Otros sitios</string>
+    <string name="luna_details">Detalles</string>
+    <string name="luna_start">inicio</string>
+
+    <string name="meta_edit">Editar metadatos</string>
+    <string name="meta_title">Título</string>
+    <string name="meta_artist">Artista</string>
+    <string name="meta_rights">Derechos de autor</string>
+    <string name="meta_camera">Modelo de cámara</string>
+    <string name="meta_taken">Fecha de captura</string>
+    <string name="meta_clear">Quitar ubicación</string>
+
+    <string name="transcribe">Transcribir</string>
+    <string name="universal">Búsqueda global</string>
+    <string name="universal_remote">Leer archivos de unidades conectadas</string>
+
+    <string name="video_tools">Herramientas de vídeo</string>
+    <string name="video_extract">Extraer audio</string>
+    <string name="video_target">Tamaño deseado (MB)</string>
+    <string name="workspaces">Espacios de trabajo</string>
+    <string name="zip_edit">Editar ZIP</string>
+
+    <string name="ps2_browser">Navegador</string>
+    <string name="ps2_configuration">Configuración del sistema</string>
+    <string name="ps2_enter">Aceptar</string>
+    <string name="ps2_version">Versión</string>
+</resources>

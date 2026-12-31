@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Ekintza pertsonalizatuak</string>
+    <string name="custom_start">Exekutatu ekintza</string>
+
+    <string name="audio_tags">Editatu audio-etiketak</string>
+    <string name="audio_album">Albuma</string>
+    <string name="audio_track_number">Pista-zenbakia</string>
+    <string name="audio_year">Urtea</string>
+    <string name="audio_genre">Generoa</string>
+    <string name="audio_cover">Albumaren azala</string>
+
+    <string name="luna_computer">Nire ordenagailua</string>
+    <string name="luna_edit">Editatu</string>
+    <string name="luna_view">Ikusi</string>
+    <string name="luna_address">Helbidea</string>
+    <string name="luna_folders">Karpetak</string>
+    <string name="luna_tasks">Sistemaren zereginak</string>
+    <string name="luna_places">Beste leku batzuk</string>
+    <string name="luna_details">Xehetasunak</string>
+    <string name="luna_start">hasi</string>
+
+    <string name="meta_edit">Editatu metadatuak</string>
+    <string name="meta_title">Izenburua</string>
+    <string name="meta_artist">Artista</string>
+    <string name="meta_rights">Egile-eskubideak</string>
+    <string name="meta_camera">Kameraren modeloa</string>
+    <string name="meta_taken">Argazkiaren data</string>
+    <string name="meta_clear">Kendu kokapena</string>
+
+    <string name="transcribe">Transkribatu</string>
+    <string name="universal">Bilatu edonon</string>
+    <string name="universal_remote">Irakurri konektatutako unitateetako fitxategiak</string>
+
+    <string name="video_tools">Bideo-tresnak</string>
+    <string name="video_extract">Atera audioa</string>
+    <string name="video_target">Helburuko tamaina (MB)</string>
+    <string name="workspaces">Lan-eremuak</string>
+    <string name="zip_edit">Editatu ZIP fitxategia</string>
+
+    <string name="ps2_browser">Arakatzailea</string>
+    <string name="ps2_configuration">Sistemaren konfigurazioa</string>
+    <string name="ps2_enter">Sartu</string>
+    <string name="ps2_version">Bertsioa</string>
+</resources>

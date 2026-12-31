@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">ຄຳສັ່ງກຳນົດເອງ</string>
+    <string name="custom_start">ເອີ້ນໃຊ້ຄຳສັ່ງ</string>
+
+    <string name="audio_tags">ແກ້ໄຂແທັກສຽງ</string>
+    <string name="audio_album">ອະລະບ້ຳ</string>
+    <string name="audio_track_number">ໝາຍເລກເພງ</string>
+    <string name="audio_year">ປີ</string>
+    <string name="audio_genre">ປະເພດ</string>
+    <string name="audio_cover">ປົກອະລະບ້ຳ</string>
+
+    <string name="luna_computer">ຄອມພິວເຕີຂອງຂ້ອຍ</string>
+    <string name="luna_edit">ແກ້ໄຂ</string>
+    <string name="luna_view">ເບິ່ງ</string>
+    <string name="luna_address">ທີ່ຢູ່</string>
+    <string name="luna_folders">ໂຟນເດີ</string>
+    <string name="luna_tasks">ວຽກຂອງລະບົບ</string>
+    <string name="luna_places">ບ່ອນອື່ນ</string>
+    <string name="luna_details">ລາຍລະອຽດ</string>
+    <string name="luna_start">ເລີ່ມ</string>
+
+    <string name="meta_edit">ແກ້ໄຂເມຕາດາຕາ</string>
+    <string name="meta_title">ຊື່ເລື່ອງ</string>
+    <string name="meta_artist">ສິລະປິນ</string>
+    <string name="meta_rights">ລິຂະສິດ</string>
+    <string name="meta_camera">ລຸ້ນກ້ອງ</string>
+    <string name="meta_taken">ວັນທີຖ່າຍ</string>
+    <string name="meta_clear">ເອົາສະຖານທີ່ອອກ</string>
+
+    <string name="transcribe">ປ່ຽນຄຳເວົ້າເປັນຂໍ້ຄວາມ</string>
+    <string name="universal">ຄົ້ນຫາທຸກບ່ອນ</string>
+    <string name="universal_remote">ອ່ານໄຟລ໌ໃນໄດຣຟ໌ທີ່ເຊື່ອມຕໍ່</string>
+
+    <string name="video_tools">ເຄື່ອງມືວິດີໂອ</string>
+    <string name="video_extract">ແຍກສຽງ</string>
+    <string name="video_target">ຂະໜາດເປົ້າໝາຍ (MB)</string>
+    <string name="workspaces">ພື້ນທີ່ເຮັດວຽກ</string>
+    <string name="zip_edit">ແກ້ໄຂ ZIP</string>
+
+    <string name="ps2_browser">ຕົວທ່ອງໄຟລ໌</string>
+    <string name="ps2_configuration">ການຕັ້ງຄ່າລະບົບ</string>
+    <string name="ps2_enter">ເຂົ້າ</string>
+    <string name="ps2_version">ເວີຊັນ</string>
+</resources>

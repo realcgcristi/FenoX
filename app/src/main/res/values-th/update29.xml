@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">การทำงานที่กำหนดเอง</string>
+    <string name="custom_start">เรียกใช้การทำงาน</string>
+
+    <string name="audio_tags">แก้ไขแท็กเสียง</string>
+    <string name="audio_album">อัลบั้ม</string>
+    <string name="audio_track_number">หมายเลขแทร็ก</string>
+    <string name="audio_year">ปี</string>
+    <string name="audio_genre">แนวเพลง</string>
+    <string name="audio_cover">ปกอัลบั้ม</string>
+
+    <string name="luna_computer">คอมพิวเตอร์ของฉัน</string>
+    <string name="luna_edit">แก้ไข</string>
+    <string name="luna_view">มุมมอง</string>
+    <string name="luna_address">ที่อยู่</string>
+    <string name="luna_folders">โฟลเดอร์</string>
+    <string name="luna_tasks">งานของระบบ</string>
+    <string name="luna_places">ที่อื่นๆ</string>
+    <string name="luna_details">รายละเอียด</string>
+    <string name="luna_start">เริ่ม</string>
+
+    <string name="meta_edit">แก้ไขข้อมูลเมตา</string>
+    <string name="meta_title">ชื่อเรื่อง</string>
+    <string name="meta_artist">ศิลปิน</string>
+    <string name="meta_rights">ลิขสิทธิ์</string>
+    <string name="meta_camera">รุ่นกล้อง</string>
+    <string name="meta_taken">วันที่ถ่าย</string>
+    <string name="meta_clear">นำตำแหน่งออก</string>
+
+    <string name="transcribe">ถอดเสียงเป็นข้อความ</string>
+    <string name="universal">ค้นหาทุกที่</string>
+    <string name="universal_remote">อ่านไฟล์ในไดรฟ์ที่เชื่อมต่อ</string>
+
+    <string name="video_tools">เครื่องมือวิดีโอ</string>
+    <string name="video_extract">แยกเสียง</string>
+    <string name="video_target">ขนาดเป้าหมาย (MB)</string>
+    <string name="workspaces">พื้นที่ทำงาน</string>
+    <string name="zip_edit">แก้ไขไฟล์ ZIP</string>
+
+    <string name="ps2_browser">เบราว์เซอร์</string>
+    <string name="ps2_configuration">การตั้งค่าระบบ</string>
+    <string name="ps2_enter">ยืนยัน</string>
+    <string name="ps2_version">เวอร์ชัน</string>
+</resources>

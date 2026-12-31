@@ -1,0 +1,44 @@
+<resources>
+    <string name="custom_actions">Acțiuni personalizate</string>
+    <string name="custom_start">Execută acțiunea</string>
+
+    <string name="audio_tags">Editează etichetele audio</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track_number">Numărul piesei</string>
+    <string name="audio_year">An</string>
+    <string name="audio_genre">Gen</string>
+    <string name="audio_cover">Coperta albumului</string>
+
+    <string name="luna_computer">Computerul meu</string>
+    <string name="luna_edit">Editare</string>
+    <string name="luna_view">Vizualizare</string>
+    <string name="luna_address">Adresă</string>
+    <string name="luna_folders">Foldere</string>
+    <string name="luna_tasks">Activități de sistem</string>
+    <string name="luna_places">Alte locuri</string>
+    <string name="luna_details">Detalii</string>
+    <string name="luna_start">start</string>
+
+    <string name="meta_edit">Editează metadatele</string>
+    <string name="meta_title">Titlu</string>
+    <string name="meta_artist">Artist</string>
+    <string name="meta_rights">Drepturi de autor</string>
+    <string name="meta_camera">Modelul camerei</string>
+    <string name="meta_taken">Data fotografierii</string>
+    <string name="meta_clear">Elimină locația</string>
+
+    <string name="transcribe">Transcrie</string>
+    <string name="universal">Căutare globală</string>
+    <string name="universal_remote">Citește fișierele de pe unitățile conectate</string>
+
+    <string name="video_tools">Instrumente video</string>
+    <string name="video_extract">Extrage sunetul</string>
+    <string name="video_target">Dimensiunea dorită (MB)</string>
+    <string name="workspaces">Spații de lucru</string>
+    <string name="zip_edit">Editează arhiva ZIP</string>
+
+    <string name="ps2_browser">Navigator</string>
+    <string name="ps2_configuration">Configurarea sistemului</string>
+    <string name="ps2_enter">Confirmă</string>
+    <string name="ps2_version">Versiune</string>
+</resources>
