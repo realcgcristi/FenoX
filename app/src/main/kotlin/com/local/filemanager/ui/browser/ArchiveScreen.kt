@@ -27,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Verified
 import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
@@ -67,6 +68,8 @@ import com.local.filemanager.data.ArchiveConflict
 import com.local.filemanager.data.ArchiveIndex
 import com.local.filemanager.data.ArchiveItem
 import com.local.filemanager.data.ArchiveLocked
+import com.local.filemanager.data.ArchiveParts
+import com.local.filemanager.data.ArchiveRar
 import com.local.filemanager.data.ArchiveSpace
 import com.local.filemanager.data.Archives
 import com.local.filemanager.data.FileEntry
@@ -120,6 +123,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   var parent by remember(path) { mutableStateOf(requireNotNull(file.parentFile)) }
   var picking by remember { mutableStateOf(false) }
   var job by remember { mutableStateOf<Job?>(null) }
+  var testing by remember { mutableStateOf(false) }
   var progress by remember { mutableStateOf(Progress(file.name)) }
   var error by remember { mutableStateOf<Int?>(null) }
   var revision by remember { mutableStateOf(0) }
@@ -144,8 +148,12 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
     } catch (locked: ArchiveLocked) {
       secret?.fill('\u0000')
       challenge = locked.wrong
-    } catch (_: Exception) {
-      error = R.string.archive_unreadable
+    } catch (failure: Exception) {
+      error = when (failure) {
+        is ArchiveParts -> R.string.archive_parts
+        is ArchiveRar -> R.string.archive_rar
+        else -> R.string.archive_unreadable
+      }
     }
   }
 
@@ -155,36 +163,43 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
     value = null
     if (index != null) value = withContext(Dispatchers.IO) { index.destination(parent) }
   }
-  fun extract(archive: ArchiveIndex, output: File, selection: BitSet, key: CharArray? = secret) {
+  fun extract(archive: ArchiveIndex, output: File?, selection: BitSet, key: CharArray? = secret) {
     if (job != null) return
     progress = Progress(file.name)
+    testing = output == null
     job = scope.launch {
       try {
         withContext(Dispatchers.IO) {
-          check(repository.hasStorageAccess() && output.parentFile?.available(repository.root) == true)
-          check(!TransferService.inUse(path) && !FileOperations.staging(output.path))
+          check(repository.hasStorageAccess() && !TransferService.inUse(path))
           var next = 0L
-          Archives.extract(archive, selection, output, { ensureActive() }, key) { name, done, total ->
+          fun report(name: String, done: Long, total: Long) {
             val now = android.os.SystemClock.elapsedRealtime()
             if (now >= next || done == total) {
               progress = Progress(name, done, total)
               next = now + 100
             }
           }
-          repository.notifyFilesChanged(listOf(output.path))
+          if (output == null) Archives.test(archive, key, { ensureActive() }, ::report)
+          else {
+            check(output.parentFile?.available(repository.root) == true && !FileOperations.staging(output.path))
+            Archives.extract(archive, selection, output, { ensureActive() }, key, ::report)
+            repository.notifyFilesChanged(listOf(output.path))
+          }
         }
-        onOpen(output.path)
+        if (output == null) error = R.string.archive_valid else onOpen(output.path)
       } catch (cancelled: CancellationException) {
         throw cancelled
       } catch (locked: ArchiveLocked) {
-        retry = output to selection
+        retry = output?.let { it to selection }
         challenge = locked.wrong
       } catch (failure: Exception) {
         error = when (failure) {
           is ArchiveSpace -> R.string.archive_space
           is ArchiveChanged -> R.string.transfer_changed
           is ArchiveConflict -> R.string.archive_conflict
-          else -> R.string.archive_failed
+          is ArchiveParts -> R.string.archive_parts
+          is ArchiveRar -> R.string.archive_rar
+          else -> if (output == null) R.string.archive_invalid else R.string.archive_failed
         }
       } finally {
         job = null
@@ -214,6 +229,9 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
       val title = current?.name?.ifEmpty { file.name } ?: file.name
       val path = if (folder.isNotEmpty()) file.name + "/" + folder else null
       val clear: @Composable RowScope.() -> Unit = {
+        if (index != null && selected.isEmpty) IconButton(onClick = { extract(index, null, BitSet()) }, enabled = job == null) {
+          Icon(Icons.Rounded.Verified, stringResource(R.string.archive_test))
+        }
         if (!selected.isEmpty) TextButton(onClick = { selected = BitSet() }) {
           Text(stringResource(R.string.archive_clear))
         }
@@ -298,8 +316,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
         current == null -> Unit
         current.children.isEmpty() -> Text(stringResource(R.string.empty_folder))
         else -> key(current) {
-          val zip = file.extension.equals("zip", true)
-          ArchiveList(current, selected, zip, { folder = it }, { preview = it }, ::toggle)
+          ArchiveList(current, selected, { folder = it }, { preview = it }, ::toggle)
         }
       }
     }
@@ -336,12 +353,14 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
       dismiss = {
         challenge = null
         retry = null
+        testing = false
         if (index == null) onBack()
       },
     ) { key ->
       challenge = null
       password = key
-      if (index != null) retry?.let { extract(index, it.first, it.second, key) }
+      if (index != null && testing && preview == null) extract(index, null, BitSet(), key)
+      else if (index != null) retry?.let { extract(index, it.first, it.second, key) }
       retry = null
     }
   }
@@ -350,7 +369,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
     modifier = Modifier.popup(AlertDialogDefaults.shape),
     containerColor = AlertDialogDefaults.containerColor.panel(),
     onDismissRequest = { active.cancel() },
-    title = { Text(stringResource(R.string.archive_working)) },
+    title = { Text(stringResource(if (testing) R.string.archive_testing else R.string.archive_working)) },
     text = {
       Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(progress.name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
@@ -457,7 +476,6 @@ private fun ArchivePage(
 private fun ArchiveList(
   folder: ArchiveItem,
   selected: BitSet,
-  zip: Boolean,
   enter: (String) -> Unit,
   preview: (ArchiveItem) -> Unit,
   toggle: (ArchiveItem) -> Unit,
@@ -487,7 +505,7 @@ private fun ArchiveList(
     itemsIndexed(folder.children, key = { _, item -> item.path }) { index, item ->
       val shapes = ListItemDefaults.segmentedShapes(index, folder.children.size)
       val checked = item.checked(selected)
-      val canPreview = zip && item.previewable()
+      val canPreview = item.previewable()
       val state = when {
         checked -> ToggleableState.On
         selected.nextSetBit(item.start) in item.start until item.end -> ToggleableState.Indeterminate

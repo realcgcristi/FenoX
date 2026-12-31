@@ -11,9 +11,11 @@ import java.util.zip.CRC32
 import java.util.zip.GZIPInputStream
 import net.lingala.zip4j.ZipFile
 import net.lingala.zip4j.exception.ZipException
+import org.apache.commons.compress.PasswordRequiredException
 import org.apache.commons.compress.archivers.sevenz.SevenZFile
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
 import org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream
+import org.apache.commons.compress.utils.MultiReadOnlySeekableByteChannel
 import org.tukaani.xz.XZInputStream
 
 internal class ArchiveItem(val path: String, val folder: Boolean, var size: Long = 0) {
@@ -30,9 +32,11 @@ internal class ArchiveIndex(
   val leaves: List<ArchiveItem>,
   val modified: Long,
   val size: Long,
+  val volumes: Volumes,
 ) {
   fun unchanged() {
     if (!file.isFile || file.lastModified() != modified || file.length() != size) throw ArchiveChanged()
+    volumes.unchanged()
   }
 
   fun destination(parent: File): File {
@@ -51,7 +55,7 @@ internal class ArchiveLocked(val wrong: Boolean) : IOException()
 internal object Archives {
   private val extensions = listOf(
     ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".tgz", ".tbz", ".tbz2", ".txz",
-    ".zip", ".jar", ".7z", ".gz", ".bz2", ".xz",
+    ".zip", ".jar", ".7z", ".gz", ".bz2", ".xz", ".rar", ".7z.001", ".zip.001",
   )
   private val partial = ConcurrentHashMap.newKeySet<String>()
   const val previewLimit = 32L * 1024 * 1024
@@ -66,6 +70,7 @@ internal object Archives {
     checkpoint()
     val modified = file.lastModified()
     val size = file.length()
+    val volumes = Volumes(file)
     val root = ArchiveItem("", true)
     val items = hashMapOf("" to root)
     val leaves = ArrayList<ArchiveItem>()
@@ -85,7 +90,7 @@ internal object Archives {
       return child
     }
 
-    walk(file, password, checkpoint, { path, folder, bytes ->
+    walk(volumes, password, checkpoint, { path, folder, bytes ->
       add(path, folder, bytes)
       false
     }, verify = true)
@@ -103,17 +108,45 @@ internal object Archives {
       item.end = leaves.size
     }
     index(root)
-    return ArchiveIndex(file, items, leaves, modified, size)
+    return ArchiveIndex(file, items, leaves, modified, size, volumes).also { it.unchanged() }
+  }
+
+  fun test(
+    book: ArchiveIndex,
+    password: CharArray?,
+    checkpoint: () -> Unit,
+    progress: (String, Long, Long) -> Unit,
+  ) {
+    book.unchanged()
+    val pending = book.leaves.associateByTo(HashMap()) { it.path }
+    val total = book.items.getValue("").size
+    val buffer = ByteArray(64 * 1024)
+    var done = 0L
+    walk(book.volumes, password, checkpoint, { path, folder, bytes ->
+      val item = book.items[path] ?: throw ArchiveChanged()
+      if (folder != item.folder || !folder && bytes != item.size) throw ArchiveChanged()
+      if (pending.remove(path) == null && !folder) throw ArchiveChanged()
+      !folder
+    }) { path, size, crc, read ->
+      progress(path, done, total)
+      write(null, size, crc, read, checkpoint, buffer, Long.MAX_VALUE) { n ->
+        done = Math.addExact(done, n.toLong())
+        progress(path, done, total)
+      }
+    }
+    checkpoint()
+    book.unchanged()
+    if (pending.isNotEmpty() || total >= 0 && done != total) throw ArchiveChanged()
   }
 
   fun preview(book: ArchiveIndex, path: String, output: File, password: CharArray?, checkpoint: () -> Unit) {
     val item = book.items.getValue(path)
-    require(suffix(book.file.name) == ".zip" && !item.folder && item.size in 0..previewLimit)
+    require(!item.folder && item.size in 0..previewLimit)
     book.unchanged()
     val available = requireNotNull(output.parentFile).usableSpace - reserve
     if (item.size > available) throw ArchiveSpace()
     var found = false
-    walk(book.file, password, checkpoint, { name, folder, size ->
+    walk(book.volumes, password, checkpoint, { name, folder, size ->
       if (name == path && (found || folder || size != item.size)) throw ArchiveChanged()
       name == path
     }) { _, size, crc, read ->
@@ -160,7 +193,7 @@ internal object Archives {
         }
         check(folder.isDirectory && folder.canonicalFile.startsWith(root))
       }
-      walk(book.file, password, checkpoint, { path, folder, bytes ->
+      walk(book.volumes, password, checkpoint, { path, folder, bytes ->
         val item = book.items[path] ?: throw ArchiveChanged()
         if (folder != item.folder || !folder && bytes != item.size) throw ArchiveChanged()
         val wanted = remaining.remove(path) != null
@@ -195,7 +228,7 @@ internal object Archives {
   }
 
   private fun write(
-    output: File,
+    output: File?,
     size: Long,
     crc: Long,
     read: (ByteArray) -> Int,
@@ -206,7 +239,7 @@ internal object Archives {
   ) {
     val checksum = if (crc >= 0L) CRC32() else null
     var written = 0L
-    output.outputStream().use { out ->
+    output?.outputStream().use { out ->
       while (true) {
         checkpoint()
         val n = read(buffer)
@@ -215,7 +248,7 @@ internal object Archives {
         if (written + n > available) throw ArchiveSpace()
         written += n
         check(size < 0 || written <= size)
-        out.write(buffer, 0, n)
+        out?.write(buffer, 0, n)
         checksum?.update(buffer, 0, n)
         progress(n)
       }
@@ -225,13 +258,14 @@ internal object Archives {
   }
 
   private fun walk(
-    file: File,
+    volumes: Volumes,
     password: CharArray?,
     checkpoint: () -> Unit,
     include: (String, Boolean, Long) -> Boolean,
     verify: Boolean = false,
     consume: (String, Long, Long, (ByteArray) -> Int) -> Unit = { _, _, _, _ -> },
   ) {
+    val file = volumes.file
     var count = 0
     fun entry(raw: String, folder: Boolean, bytes: Long): String? {
       checkpoint()
@@ -243,8 +277,8 @@ internal object Archives {
       val path = parts.joinToString("/")
       return path.takeIf { include(it, folder, if (folder) 0 else bytes) }
     }
-    when (val type = suffix(file.name)) {
-      ".zip", ".jar" -> try {
+    when (val type = volumes.type) {
+      ".zip", ".jar", ".zip.001" -> try {
         ZipFile(file, password).use { zip ->
           val headers = zip.fileHeaders
           require(headers.size <= 50_000)
@@ -264,13 +298,22 @@ internal object Archives {
         if (error.type == ZipException.Type.WRONG_PASSWORD) throw ArchiveLocked(password != null)
         throw error
       }
-      ".7z" -> SevenZFile.builder().setFile(file).setMaxMemoryLimitKiB(memory).get().use { zip ->
-        while (true) {
-          val item = zip.nextEntry ?: break
-          require(!item.isAntiItem)
-          val path = entry(requireNotNull(item.name), item.isDirectory, item.size) ?: continue
-          consume(path, item.size, -1, zip::read)
+      ".rar" -> volumes.rar(password, memory * 1024L, checkpoint, ::entry, consume)
+      ".7z", ".7z.001" -> try {
+        MultiReadOnlySeekableByteChannel.forFiles(*volumes.parts.toTypedArray()).use { channel ->
+          val builder = SevenZFile.builder().setSeekableByteChannel(channel).setMaxMemoryLimitKiB(memory)
+          if (password != null) builder.setPassword(password)
+          builder.get().use { zip ->
+            while (true) {
+              val item = zip.nextEntry ?: break
+              require(!item.isAntiItem && item.size >= 0)
+              val path = entry(requireNotNull(item.name), item.isDirectory, item.size) ?: continue
+              consume(path, item.size, if (item.hasCrc) item.crcValue else -1, zip::read)
+            }
+          }
         }
+      } catch (_: PasswordRequiredException) {
+        throw ArchiveLocked(password != null)
       }
       "" -> throw IOException()
       else -> file.inputStream().buffered().use { input ->
