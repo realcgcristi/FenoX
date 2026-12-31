@@ -94,9 +94,10 @@ private data class DriveUpdate(val origin: Location, val items: List<LinkedItem>
 private data class DriveSample(val origin: Location, val item: LinkedItem)
 
 @Composable
-internal fun ConnectedButton(path: String) {
+internal fun ConnectedButton(path: String, labeled: Boolean = false) {
   var opened by remember { mutableStateOf(false) }
-  ToolButton({ opened = true }, Modifier.crystal()) {
+  if (labeled) com.local.filemanager.ui.browser.Option(R.string.connected_files, Icons.Rounded.Storage) { opened = true }
+  else ToolButton({ opened = true }, Modifier.crystal()) {
     Icon(Icons.Rounded.Storage, stringResource(R.string.connected_files))
   }
   if (opened) ConnectedFiles(Location.Local(File(path)), choose = true) { opened = false }
@@ -270,7 +271,8 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
       Row(Modifier.fillMaxWidth().then(if (LocalAqua.current) Modifier.alloy() else Modifier.crystal()),
         verticalAlignment = Alignment.CenterVertically) {
         ToolButton(close, enabled = !busy) { Icon(Icons.Rounded.Close, stringResource(R.string.properties_close)) }
-        Text(stringResource(R.string.connected_files), Modifier.weight(1f), style = type.titleMedium,
+        val compact = LocalConfiguration.current.screenWidthDp < 270 + 190 * LocalConfiguration.current.fontScale
+        Text(stringResource(if (compact) R.string.tabs else R.string.connected_files), Modifier.weight(1f), style = type.titleMedium,
           maxLines = 1, overflow = TextOverflow.Ellipsis)
         ToolButton({ finding = true }, enabled = !busy) { Icon(Icons.Rounded.Search, stringResource(R.string.find_drives)) }
         ToolButton({ add = true }, enabled = !busy) { Icon(Icons.Rounded.Add, stringResource(R.string.new_tab)) }

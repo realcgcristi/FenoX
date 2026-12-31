@@ -281,7 +281,7 @@ internal fun TabPicker(tabs: Tabs) {
     val store = SettingsStore.get(androidx.compose.ui.platform.LocalContext.current)
     val paused by store.paused.collectAsStateWithLifecycle()
     Option(R.string.new_tab, Icons.Rounded.Add) { tabs.new() }
-    com.local.filemanager.ui.home.ConnectedButton(tabs.entries.firstOrNull { it.tab == tabs.active }?.path ?: tabs.root)
+    com.local.filemanager.ui.home.ConnectedButton(tabs.entries.firstOrNull { it.tab == tabs.active }?.path ?: tabs.root, labeled = true)
     Option(R.string.tab_private, Icons.Rounded.Lock) { tabs.new(secret = true) }
     if (tabs.canReopen) Option(R.string.tab_reopen, Icons.Rounded.Restore) { tabs.reopen() }
     com.local.filemanager.ui.player.MediaSetting(R.string.workspace_resume, tabs.restore, tabs::restore)
