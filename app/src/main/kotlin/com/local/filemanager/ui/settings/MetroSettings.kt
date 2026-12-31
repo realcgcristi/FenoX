@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -197,17 +197,19 @@ internal fun MetroSettings(
         }
         Row(Modifier.horizontalScroll(scroll).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
           tabs.forEachIndexed { index, label ->
-            val distance = kotlin.math.abs(pager.currentPage + pager.currentPageOffsetFraction - index).coerceIn(0f, 1f)
             Text(
               label,
-              Modifier.heightIn(min = 48.dp).selectable(
+              Modifier.heightIn(min = 48.dp).graphicsLayer {
+                val distance = kotlin.math.abs(pager.currentPage + pager.currentPageOffsetFraction - index)
+                alpha = 1f - .34f * distance.coerceIn(0f, 1f)
+              }.selectable(
                 selected = index == pager.currentPage, role = Role.Tab,
               ) {
                 controls.launch { if (animate) pager.animateScrollToPage(index) else pager.scrollToPage(index) }
               },
               style = style, maxLines = 1, softWrap = false,
               fontSize = size,
-              color = lerp(colors.onSurface, colors.onSurfaceVariant, distance),
+              color = colors.onSurface,
             )
           }
         }
