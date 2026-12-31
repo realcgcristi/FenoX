@@ -107,7 +107,7 @@ abstract class FenoXActivity : ComponentActivity() {
       FileManagerTheme(
         darkTheme = darkTheme, glass = style == Style.Glass, dots = style == Style.Dots,
         metro = style == Style.Metro, accent = accent,
-        xmb = style == Style.Xmb, wave = wave,
+        xmb = style == Style.Xmb, wave = wave, aqua = style == Style.Aqua,
         aero = style == Style.Aero, tint = tint, transparency = transparency,
         opaque = opaque, amoled = themeMode == ThemeMode.Amoled,
       ) {

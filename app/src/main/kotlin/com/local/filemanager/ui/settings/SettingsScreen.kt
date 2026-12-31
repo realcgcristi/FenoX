@@ -166,6 +166,11 @@ internal fun SettingsContent(
   val compact by prefs.compact.collectAsStateWithLifecycle()
   val panel = LocalPanel.current
   val rows = if (glass) 7 else 6
+  if (com.local.filemanager.ui.theme.LocalAqua.current) {
+    Preferences(themeMode, transitionMode, appLanguage, versionName, onSelectTheme, onSelectTransition,
+      onOpenLanguages, onBack, modifier, prefs)
+    return
+  }
   if (com.local.filemanager.ui.theme.LocalXmb.current) {
     XmbSettings(themeMode, transitionMode, appLanguage, versionName, onSelectTheme, onSelectTransition,
       onOpenLanguages, onBack, modifier, prefs)
@@ -361,7 +366,7 @@ internal fun SettingSwitch(checked: Boolean) {
   } else Switch(checked = checked, onCheckedChange = null)
 }
 
-private val styles = listOf(Style.Material, Style.Glass, Style.Dots, Style.Metro, Style.Xmb, Style.Aero)
+private val styles = listOf(Style.Material, Style.Glass, Style.Dots, Style.Metro, Style.Xmb, Style.Aero, Style.Aqua)
 
 @Composable
 private fun Styles(active: Style, select: (Style) -> Unit) {
@@ -541,7 +546,8 @@ internal fun SettingsPage(
     modifier = (if (glass) modifier else modifier.nestedScroll(behavior.nestedScrollConnection)).ground(),
     containerColor = MaterialTheme.colorScheme.background.panel(),
     topBar = {
-      if (LocalAero.current) AeroHeading(stringResource(title), onBack)
+      if (com.local.filemanager.ui.theme.LocalAqua.current) AquaHeading(stringResource(title), onBack)
+      else if (LocalAero.current) AeroHeading(stringResource(title), onBack)
       else if (LocalMetro.current) MetroHeading(stringResource(title), onBack)
       else if (glass) {
         Row(

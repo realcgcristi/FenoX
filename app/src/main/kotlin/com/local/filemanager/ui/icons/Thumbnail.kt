@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
@@ -128,7 +129,7 @@ fun Thumbnail(entry: FileEntry, modifier: Modifier) {
   val cover = cover(entry.name, kind)
   if (cover == null || entry.sizeBytes == 0L || LocalInspectionMode.current) {
     Box(modifier, contentAlignment = Alignment.Center) {
-      FileRowIcon(if (LocalMetro.current || LocalAero.current) Modifier.fillMaxSize() else Modifier.size(56.dp), kind)
+      FileRowIcon(if (LocalMetro.current || LocalAero.current || LocalAqua.current) Modifier.fillMaxSize() else Modifier.size(56.dp), kind)
     }
     return
   }
@@ -155,7 +156,7 @@ fun Thumbnail(uri: Uri, name: String, mime: String?, modified: Long, bytes: Long
   }
   val cover = if (mime == "application/pdf") Cover.Pdf else cover(name, kind)
   if ((!providerOnly && cover == null) || LocalInspectionMode.current) {
-    FileRowIcon(if (LocalMetro.current) Modifier.fillMaxSize() else Modifier, kind)
+    FileRowIcon(if (LocalMetro.current || LocalAqua.current) Modifier.fillMaxSize() else Modifier, kind)
     return
   }
   val context = LocalContext.current
@@ -176,7 +177,7 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
     } else {
       val glass = LocalGlass.current
       val page = kind == FileKind.Document
-      val aero = LocalAero.current
+      val aero = LocalAero.current || LocalAqua.current
       val shape = RoundedCornerShape(if (LocalMetro.current || aero) 0 else if (page) 6 else 20)
       val frame = when {
         page -> {

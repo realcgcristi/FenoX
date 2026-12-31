@@ -87,13 +87,14 @@ fun FileManagerTheme(
   aero: Boolean = false,
   tint: Int = 0,
   transparency: Int = 0,
+  aqua: Boolean = false,
   xmb: Boolean = false,
   wave: Int = 0,
   content: @Composable () -> Unit,
 ) {
   val base = if (darkTheme) dark else light
   val paper = if (darkTheme) Color(0xFF0D0D0D) else Color(0xFFE7E7E7)
-  val colors = if (xmb) xmbColors(darkTheme, amoled, wave)
+  val colors = if (aqua) aquaColors(darkTheme, amoled) else if (xmb) xmbColors(darkTheme, amoled, wave)
   else if (aero) aeroColors(darkTheme, amoled) else if (metro) metroColors(darkTheme, amoled, accent) else if (dots) {
     if (amoled) blackDots else if (darkTheme) nightDots else dayDots
   } else if (amoled) black else if (glass) base.copy(
@@ -103,13 +104,13 @@ fun FileManagerTheme(
   ) else base
   CompositionLocalProvider(
     LocalGlass provides glass, LocalOpaque provides opaque, LocalDots provides dots, LocalMetro provides metro,
-    LocalXmb provides xmb, LocalWave provides wave,
+    LocalAqua provides aqua, LocalXmb provides xmb, LocalWave provides wave,
     LocalAero provides aero, LocalTint provides tint,
     LocalWindowAlpha provides if (aero) 1f - transparency.coerceIn(0, 25) / 100f else 1f,
   ) {
     MaterialExpressiveTheme(
-      colorScheme = colors, shapes = if (xmb) XmbShapes else if (aero) AeroShapes else if (metro) MetroShapes else null,
-      typography = if (xmb) MetroType else if (aero) AeroType else if (metro) MetroType else if (dots) DotType else Typography, content = content,
+      colorScheme = colors, shapes = if (xmb) XmbShapes else if (aero || aqua) AeroShapes else if (metro) MetroShapes else null,
+      typography = if (aqua) AquaType else if (xmb) MetroType else if (aero) AeroType else if (metro) MetroType else if (dots) DotType else Typography, content = content,
     )
   }
 }

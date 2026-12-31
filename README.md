@@ -24,7 +24,7 @@ grab the apk from [releases](https://github.com/realcgcristi/FenoX/releases) and
 
 android 7 or newer. allow file access if you want to browse local storage. you can connect a folder through the android file picker without giving the app access to everything
 
-material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. want the dots? pick nothing os. miss windows phone? pick metro, choose an accent color and turn on the photo tile if you want it. all six styles have a true black amoled option
+material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. want the dots? pick nothing os. miss windows phone? pick metro, choose an accent color and turn on the photo tile if you want it. want the old mac dock and cover flow? pick aqua. all seven styles have a true black amoled option
 
 miss the green copy bar from windows 7? pick [aero](https://github.com/realcgcristi/FenoX/releases/tag/v2.4) in settings. choose a glass color and set window transparency. tap the bar to see what's copying, how fast it's going and how long it'll take
 
@@ -190,6 +190,8 @@ the nothing os theme uses [geist](https://github.com/vercel/geist-font) and [dot
 metro is an unofficial windows phone theme with [selawik](https://github.com/microsoft/Selawik) and [windows icons by austin andrews](app/src/main/assets/WindowsIcons.txt)
 
 aero is an unofficial windows 7 theme. the windows 7 icons belong to microsoft and are licensed separately from the FenoX code
+
+aqua is inspired by mac os x snow leopard and uses icons from the public domain [tango icon theme](https://deb.debian.org/debian/pool/main/t/tango-icon-theme/tango-icon-theme_0.8.90.orig.tar.gz)
 
 xmb is an unofficial playstation 3 theme with icons from [MaXMB](https://github.com/MaxiBono/MaXMB/tree/21ce8082bb941719fd82c1bd666d065cb6869208/src/assets/icons)
 

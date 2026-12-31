@@ -18,7 +18,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 enum class Style(val title: String) {
-  Material("Material 3"), Glass("Liquid Glass"), Dots("Nothing OS"), Metro("Metro"), Aero("Aero"), Xmb("XMB")
+  Material("Material 3"), Glass("Liquid Glass"), Dots("Nothing OS"), Metro("Metro"), Aero("Aero"), Xmb("XMB"), Aqua("Aqua")
 }
 
 enum class ThemeMode { System, Light, Dark, Amoled }

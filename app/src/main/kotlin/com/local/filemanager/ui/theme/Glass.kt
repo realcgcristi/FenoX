@@ -244,6 +244,10 @@ fun ActionButton(
   enabled: Boolean = true,
   content: @Composable RowScope.() -> Unit,
 ) {
+  if (LocalAqua.current) {
+    AquaButton(onClick, modifier, enabled, content)
+    return
+  }
   if (LocalXmb.current) {
     androidx.compose.material3.TextButton(onClick, modifier, enabled) {
       Symbol(R.drawable.xmb_glyph_cross, Modifier.padding(end = 5.dp).size(20.dp))

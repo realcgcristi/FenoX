@@ -10,7 +10,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.local.filemanager.R
 
-private fun flex(size: Int, line: Int, weight: Int, width: Float, roundness: Float): TextStyle {
+internal fun flex(size: Int, line: Int, weight: Int, width: Float, roundness: Float): TextStyle {
   val family = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
     FontFamily(
       setOf(weight, 400, 500, 600, 700).map { value ->

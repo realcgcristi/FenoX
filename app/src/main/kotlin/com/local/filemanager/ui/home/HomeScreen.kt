@@ -77,6 +77,7 @@ import com.local.filemanager.ui.settings.upgrade
 import com.local.filemanager.ui.settings.UpdateNotice
 import com.local.filemanager.data.CategoryStats
 import com.local.filemanager.data.HomeLayout
+import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.data.SettingsStore
@@ -153,6 +154,7 @@ fun HomeScreen(
   onLibrary: (Boolean) -> Unit,
   onTrash: () -> Unit,
   viewModel: HomeViewModel,
+  onOpenFile: (FileEntry, List<FileEntry>) -> Unit,
   active: Boolean = true,
   bookmarks: List<String> = emptyList(),
   onOpenBookmark: (String) -> Unit = {},
@@ -196,6 +198,7 @@ fun HomeScreen(
 
   HomeContent(
     drives = { Drives(onProviders) },
+    onOpenFile = onOpenFile,
     stats = stats,
     refreshing = refreshing,
     layout = layout,
@@ -240,6 +243,7 @@ fun HomeScreen(
 @Composable
 internal fun HomeContent(
   drives: @Composable () -> Unit = {},
+  onOpenFile: ((FileEntry, List<FileEntry>) -> Unit)? = null,
   stats: HomeStats,
   hasAccess: Boolean,
   snackbarHostState: SnackbarHostState,
@@ -259,6 +263,11 @@ internal fun HomeContent(
   val links = shortcuts(
     if (hasAccess) layout else HomeLayout(), stats, refreshing, bookmarks, onOpenBookmark, onTileClick, onLayout,
   )
+  if (com.local.filemanager.ui.theme.LocalAqua.current) {
+    Desktop(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+      onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+    return
+  }
   if (com.local.filemanager.ui.theme.LocalXmb.current) {
     XmbHome(
       stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,

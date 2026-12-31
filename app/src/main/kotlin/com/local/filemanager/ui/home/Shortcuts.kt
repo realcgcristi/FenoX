@@ -161,7 +161,7 @@ internal fun shortcuts(
   val groups = linkedMapOf(
     R.string.smart_folders to smart,
     R.string.glass_device to listOf(link(HomeCategory.StorageAnalysis, Icons.Outlined.PieChart, used)),
-    R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current || LocalMetro.current || LocalAero.current) media + files else files + media),
+    R.string.categories to listOf(downloads) + (if (LocalGlass.current || LocalDots.current || LocalMetro.current || LocalAero.current || com.local.filemanager.ui.theme.LocalAqua.current) media + files else files + media),
     R.string.home_actions to listOf(
       link(HomeCategory.NewFiles, Icons.Outlined.NewReleases, total),
       link(HomeCategory.Opened, Icons.Outlined.History),
@@ -184,7 +184,11 @@ internal fun shortcuts(
 internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, compact: Boolean = false) {
   var editing by rememberSaveable { mutableStateOf(false) }
   val title = stringResource(R.string.home_customize)
-  if (LocalXmb.current) {
+  if (com.local.filemanager.ui.theme.LocalAqua.current) {
+    com.local.filemanager.ui.theme.AquaTool(R.string.home_customize, { editing = true }) {
+      Icon(Icons.Rounded.Edit, null, Modifier.size(18.dp))
+    }
+  } else if (LocalXmb.current) {
     IconButton(onClick = { editing = true }, modifier = modifier.semantics { contentDescription = title }) {
       Symbol(R.drawable.xmb_custom, Modifier.size(31.dp))
     }

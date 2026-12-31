@@ -65,6 +65,7 @@ import com.local.filemanager.R
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.ui.editor.code
+import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.Symbol
@@ -129,6 +130,21 @@ enum class FolderBadge { None, Camera, Download, Film, Music, Picture, Document,
 
 @Composable
 fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadge.None, tint: Color = Color.Unspecified) {
+  if (LocalAqua.current && !tint.isSpecified) {
+    AquaIcon(when (badge) {
+      FolderBadge.None -> "folder"
+      FolderBadge.Picture -> "pictures"
+      FolderBadge.Camera -> "camera"
+      FolderBadge.Download -> "downloads"
+      FolderBadge.Film -> "movies"
+      FolderBadge.Music -> "music"
+      FolderBadge.Document -> "documents"
+      FolderBadge.Archive -> "zips"
+      FolderBadge.Bell -> "bell"
+      FolderBadge.Apps -> "applications"
+    }, modifier.size(44.dp))
+    return
+  }
   if (LocalXmb.current && !tint.isSpecified) {
     val art = when (badge) {
       FolderBadge.Picture, FolderBadge.Camera -> R.drawable.xmb_photo_folder
@@ -222,6 +238,18 @@ fun fileKindFor(name: String): FileKind {
 
 @Composable
 fun FileRowIcon(modifier: Modifier = Modifier, kind: FileKind = FileKind.Other) {
+  if (LocalAqua.current) {
+    AquaIcon(when (kind) {
+      FileKind.Image -> "image"
+      FileKind.Audio -> "audio"
+      FileKind.Video -> "video"
+      FileKind.Document, FileKind.Presentation -> "pdf"
+      FileKind.Apk -> "apps"
+      FileKind.Archive -> "archive"
+      else -> "text"
+    }, modifier.size(42.dp))
+    return
+  }
   if (LocalXmb.current) {
     val art = when (kind) {
       FileKind.Image -> R.drawable.xmb_photo

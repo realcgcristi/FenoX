@@ -312,6 +312,7 @@ private fun Destinations(settingsStore: SettingsStore) {
               val bookmarks by settingsStore.bookmarks.collectAsStateWithLifecycle()
               HomeScreen(
                 active = currentKey == Home && !recovering,
+                onOpenFile = ::open,
                 onOpenFolder = { path -> browse(path ?: root) },
                 onProviders = { backStack.add(Connections(it)) },
                 onTrash = { backStack.add(Bin) },
