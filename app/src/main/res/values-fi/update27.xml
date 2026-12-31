@@ -35,6 +35,8 @@
     <string name="palm_unstack">Poista pinosta</string>
     <string name="palm_launcher">Käynnistysohjelma</string>
     <string name="palm_cards">Korttinäkymä</string>
+    <string name="new_palm">Pinoa välilehdet Palm webOSissa ja sulje kortti pyyhkäisemällä sitä ylös</string>
+    <string name="new_blades">Vaihda Xbox 360 Bladesin paneelia pyyhkäisemällä tai peliohjaimella</string>
     <string name="wii_previews">Kanavien esikatselut</string>
     <string name="new_theme_music">Valikkomusiikkia ei enää tarvitse ottaa uudelleen käyttöön teeman vaihdon jälkeen</string>
     <string name="new_music">valikon musiikin ja äänet voi kytkeä erikseen päälle ja pois</string>

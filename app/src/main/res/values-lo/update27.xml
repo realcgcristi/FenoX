@@ -35,6 +35,8 @@
     <string name="palm_unstack">ເອົາອອກຈາກກຸ່ມ</string>
     <string name="palm_launcher">ຕົວເປີດແອັບ</string>
     <string name="palm_cards">ມຸມມອງບັດ</string>
+    <string name="new_palm">ຈັດແຖບເປັນກຸ່ມໃນ Palm webOS ແລະ ປັດບັດຂຶ້ນເພື່ອປິດ</string>
+    <string name="new_blades">ປັດເພື່ອສະຫຼັບແຜງໃນ Xbox 360 Blades ຫຼື ໃຊ້ຈອຍເກມ</string>
     <string name="wii_previews">ເບິ່ງຊ່ອງລ່ວງໜ້າ</string>
     <string name="new_theme_music">ເມື່ອປ່ຽນຮູບແບບ ທ່ານບໍ່ຕ້ອງເປີດເພງເມນູຄືນອີກ</string>
     <string name="new_music">ເປີດ ຫຼື ປິດເພງ ແລະ ສຽງເມນູແຍກກັນ</string>

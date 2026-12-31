@@ -36,6 +36,8 @@
     <string name="palm_unstack">Odobrať zo skupiny</string>
     <string name="palm_launcher">Spúšťač</string>
     <string name="palm_cards">Zobrazenie kariet</string>
+    <string name="new_palm">V Palm webOS zoskupujte karty do balíčkov. Kartu zatvoríte potiahnutím nahor</string>
+    <string name="new_blades">Medzi panelmi Xbox 360 Blades prechádzajte potiahnutím prsta alebo ovládačom</string>
     <string name="wii_previews">Ukážky kanálov</string>
     <string name="new_theme_music">Po zmene motívu už nemusíte znova zapínať hudbu v ponuke</string>
     <string name="new_music">hudbu a zvuky ponuky môžeš zapínať samostatne</string>

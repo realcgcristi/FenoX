@@ -36,6 +36,8 @@
     <string name="palm_unstack">Izņemt no grupas</string>
     <string name="palm_launcher">Palaidējs</string>
     <string name="palm_cards">Kartīšu skats</string>
+    <string name="new_palm">Grupējiet cilnes Palm webOS saskarnē un pavelciet kartīti uz augšu, lai to aizvērtu</string>
+    <string name="new_blades">Pārslēdziet Xbox 360 Blades paneļus ar vilkšanas žestu vai spēļu kontrolieri</string>
     <string name="wii_previews">Kanālu priekšskatījumi</string>
     <string name="new_theme_music">Pēc motīva maiņas vairs nav atkārtoti jāieslēdz izvēlnes mūzika</string>
     <string name="new_music">izvēlnes mūziku un skaņas var ieslēgt atsevišķi</string>

@@ -113,16 +113,20 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
     text = {
       Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Note(Icons.Rounded.SportsEsports, "Wii Menu → The Homebrew Channel → " + stringResource(R.string.batch_start))
-        Note(Icons.Rounded.BookmarkAdd, stringResource(R.string.action_add_bookmark) + " · " + stringResource(R.string.home_customize))
-        Note(Icons.Rounded.MusicNote, R.string.new_theme_music)
-        for (release in listOf("2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.Palette, R.string.new_palm)
+        Note(Icons.Rounded.SportsEsports, R.string.new_blades)
+        Note(Icons.Rounded.TouchApp, R.string.new_wii_drag)
+        for (release in listOf("2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
           }
-          if (show && release == "2.7.1") {
+          if (show && release == "2.7.2") {
+            Note(Icons.Rounded.SportsEsports, "Wii Menu → The Homebrew Channel → " + stringResource(R.string.batch_start))
+            Note(Icons.Rounded.BookmarkAdd, stringResource(R.string.action_add_bookmark) + " · " + stringResource(R.string.home_customize))
+            Note(Icons.Rounded.MusicNote, R.string.new_theme_music)
+          } else if (show && release == "2.7.1") {
             Note(Icons.Rounded.MusicNote, R.string.new_music)
             Note(Icons.Rounded.Palette, R.string.new_previews)
           } else if (show && release == "2.7") {

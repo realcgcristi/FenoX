@@ -35,6 +35,8 @@
     <string name="palm_unstack">Бүлгээс хасах</string>
     <string name="palm_launcher">Эхлүүлэгч</string>
     <string name="palm_cards">Картын харагдац</string>
+    <string name="new_palm">Palm webOS дээр табуудыг давхарлаж, картыг хаахын тулд дээш шударна уу</string>
+    <string name="new_blades">Xbox 360 Blades-ийн самбаруудын хооронд шилжихийн тулд шудрах эсвэл тоглоомын удирдлага ашиглана уу</string>
     <string name="wii_previews">Сувгийг урьдчилж харах</string>
     <string name="new_theme_music">Загвар солиход цэсний хөгжмийг дахин асаах шаардлагагүй боллоо</string>
     <string name="new_music">Цэсний хөгжим болон дууг тус тусад нь асааж, унтраана</string>

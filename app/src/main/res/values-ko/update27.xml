@@ -35,6 +35,8 @@
     <string name="palm_unstack">묶음에서 빼기</string>
     <string name="palm_launcher">런처</string>
     <string name="palm_cards">카드 보기</string>
+    <string name="new_palm">Palm webOS에서 탭을 겹쳐 정리하고 카드를 위로 밀어 닫으세요</string>
+    <string name="new_blades">Xbox 360 Blades에서 화면을 쓸어넘기거나 컨트롤러로 패널을 전환하세요</string>
     <string name="wii_previews">채널 미리보기</string>
     <string name="new_theme_music">이제 테마를 바꿔도 메뉴 음악을 다시 켤 필요가 없어요</string>
     <string name="new_music">메뉴 배경 음악과 효과음을 따로 켜거나 끌 수 있어요</string>

@@ -36,6 +36,8 @@
     <string name="palm_unstack">Usuń ze stosu</string>
     <string name="palm_launcher">Program uruchamiający</string>
     <string name="palm_cards">Widok kart</string>
+    <string name="new_palm">W Palm webOS układaj karty w stosy. Przesuń kartę w górę, aby ją zamknąć</string>
+    <string name="new_blades">Zmieniaj panele w Xbox 360 Blades gestem lub za pomocą kontrolera</string>
     <string name="wii_previews">Podgląd kanałów</string>
     <string name="new_theme_music">Po zmianie motywu nie trzeba już ponownie włączać muzyki w menu</string>
     <string name="new_music">muzykę i dźwięki menu możesz włączać oddzielnie</string>

@@ -35,6 +35,8 @@
     <string name="palm_unstack">นำออกจากกลุ่ม</string>
     <string name="palm_launcher">ตัวเปิดแอป</string>
     <string name="palm_cards">มุมมองการ์ด</string>
+    <string name="new_palm">จัดกลุ่มแท็บใน Palm webOS แล้วปัดการ์ดขึ้นเพื่อปิด</string>
+    <string name="new_blades">ปัดเพื่อสลับแผงใน Xbox 360 Blades หรือใช้จอยเกม</string>
     <string name="wii_previews">ตัวอย่างช่อง</string>
     <string name="new_theme_music">เปลี่ยนธีมแล้วไม่ต้องเปิดเพลงเมนูใหม่อีกต่อไป</string>
     <string name="new_music">เปิดหรือปิดเพลงและเสียงเมนูแยกกันได้</string>

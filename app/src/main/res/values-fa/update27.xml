@@ -35,6 +35,8 @@
     <string name="palm_unstack">حذف از گروه</string>
     <string name="palm_launcher">راه‌انداز</string>
     <string name="palm_cards">نمای کارتی</string>
+    <string name="new_palm">زبانه‌ها را در Palm webOS روی هم بچینید و برای بستن کارت آن را به بالا بکشید</string>
+    <string name="new_blades">برای جابه‌جایی بین پنل‌های Xbox 360 Blades انگشتتان را روی صفحه بکشید یا از دستهٔ بازی استفاده کنید</string>
     <string name="wii_previews">پیش‌نمایش کانال‌ها</string>
     <string name="new_theme_music">با تغییر پوسته دیگر لازم نیست موسیقی منو را دوباره روشن کنید</string>
     <string name="new_music">موسیقی و صداهای منو را جداگانه روشن یا خاموش کنید</string>

@@ -36,6 +36,8 @@
     <string name="palm_unstack">Treu de la pila</string>
     <string name="palm_launcher">Llançador</string>
     <string name="palm_cards">Vista de targetes</string>
+    <string name="new_palm">Agrupa les pestanyes al Palm webOS i llisca una targeta cap amunt per tancar-la</string>
+    <string name="new_blades">Llisca per canviar de panell a Xbox 360 Blades o fes servir un comandament</string>
     <string name="wii_previews">Previsualitzacions dels canals</string>
     <string name="new_theme_music">Ja no cal que tornis a activar la música del menú quan canvies de tema</string>
     <string name="new_music">activa o desactiva per separat la música i els sons del menú</string>

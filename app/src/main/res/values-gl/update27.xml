@@ -36,6 +36,8 @@
     <string name="palm_unstack">Retirar da morea</string>
     <string name="palm_launcher">Iniciador</string>
     <string name="palm_cards">Vista de tarxetas</string>
+    <string name="new_palm">Agrupa as lapelas en Palm webOS e desliza unha tarxeta cara arriba para pechala</string>
+    <string name="new_blades">Esvara o dedo para cambiar de panel en Xbox 360 Blades ou usa un mando</string>
     <string name="wii_previews">Vista previa das canles</string>
     <string name="new_theme_music">Xa non tes que volver activar a música do menú ao cambiar de tema</string>
     <string name="new_music">activa ou desactiva por separado a música e os sons do menú</string>

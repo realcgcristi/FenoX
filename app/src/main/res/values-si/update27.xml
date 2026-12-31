@@ -35,6 +35,8 @@
     <string name="palm_unstack">කාණ්ඩයෙන් ඉවත් කරන්න</string>
     <string name="palm_launcher">දියත්කරණය</string>
     <string name="palm_cards">කාඩ්පත් දසුන</string>
+    <string name="new_palm">Palm webOS හි ටැබ් කාණ්ඩගත කර කාඩ්පතක් වැසීමට එය ඉහළට ස්වයිප් කරන්න</string>
+    <string name="new_blades">Xbox 360 Blades හි පැනල මාරු කිරීමට ස්වයිප් කරන්න හෝ ක්‍රීඩා පාලකයක් භාවිත කරන්න</string>
     <string name="wii_previews">නාලිකා පෙරදසුන්</string>
     <string name="new_theme_music">තේමාව මාරු කළ විට දැන් මෙනු සංගීතය නැවත ක්‍රියාත්මක කිරීමට අවශ්‍ය නැහැ</string>
     <string name="new_music">මෙනු සංගීතය සහ ශබ්ද වෙන වෙනම සක්‍රිය හෝ අක්‍රිය කරන්න</string>

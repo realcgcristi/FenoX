@@ -35,6 +35,8 @@
     <string name="palm_unstack">Keluarkan dari tumpukan</string>
     <string name="palm_launcher">Peluncur</string>
     <string name="palm_cards">Tampilan kartu</string>
+    <string name="new_palm">Tumpuk tab di Palm webOS dan usap kartu ke atas untuk menutupnya</string>
+    <string name="new_blades">Geser untuk berpindah panel di Xbox 360 Blades atau gunakan pengontrol</string>
     <string name="wii_previews">Pratinjau saluran</string>
     <string name="new_theme_music">Saat berganti tema, kamu tidak perlu lagi menyalakan ulang musik menu</string>
     <string name="new_music">aktifkan atau matikan musik dan suara menu secara terpisah</string>

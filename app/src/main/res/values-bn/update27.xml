@@ -35,6 +35,8 @@
     <string name="palm_unstack">গ্রুপ থেকে সরান</string>
     <string name="palm_launcher">লঞ্চার</string>
     <string name="palm_cards">কার্ড ভিউ</string>
+    <string name="new_palm">Palm webOS-এ ট্যাবগুলো একসঙ্গে সাজান আর কার্ড বন্ধ করতে ওপরের দিকে সোয়াইপ করুন</string>
+    <string name="new_blades">Xbox 360 Blades-এর প্যানেল বদলাতে সোয়াইপ করুন বা কন্ট্রোলার ব্যবহার করুন</string>
     <string name="wii_previews">চ্যানেলের প্রিভিউ</string>
     <string name="new_theme_music">থিম বদলালে এখন আর মেনুর গান আবার চালু করতে হবে না</string>
     <string name="new_music">মেনুর সঙ্গীত আর শব্দ আলাদাভাবে চালু বা বন্ধ করুন</string>

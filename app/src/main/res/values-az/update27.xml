@@ -35,6 +35,8 @@
     <string name="palm_unstack">Qrupdan çıxar</string>
     <string name="palm_launcher">Başladıcı</string>
     <string name="palm_cards">Kart görünüşü</string>
+    <string name="new_palm">Palm webOS-da vərəqləri qruplaşdırın və kartı bağlamaq üçün yuxarı sürüşdürün</string>
+    <string name="new_blades">Xbox 360 Blades panelləri arasında sürüşdürün və ya oyun pultundan istifadə edin</string>
     <string name="wii_previews">Kanal önizləmələri</string>
     <string name="new_theme_music">Mövzunu dəyişəndə artıq menyu musiqisini yenidən aktivləşdirməyə ehtiyac yoxdur</string>
     <string name="new_music">Menyu musiqisini və səsləri ayrı-ayrılıqda aktiv edin və ya söndürün</string>

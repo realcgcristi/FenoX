@@ -36,6 +36,8 @@
     <string name="palm_unstack">Hiq nga grupi</string>
     <string name="palm_launcher">Nisësi</string>
     <string name="palm_cards">Pamja me karta</string>
+    <string name="new_palm">Gruponi skedat në Palm webOS dhe rrëshqitni një kartë lart për ta mbyllur</string>
+    <string name="new_blades">Kaloni mes paneleve të Xbox 360 Blades duke rrëshqitur gishtin ose me një kontrollues</string>
     <string name="wii_previews">Pamje paraprake e kanaleve</string>
     <string name="new_theme_music">Kur ndryshon temën, nuk ke më nevojë të riaktivizosh muzikën e menysë</string>
     <string name="new_music">aktivizo ose çaktivizo veçmas muzikën dhe tingujt e menysë</string>

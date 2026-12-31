@@ -36,6 +36,8 @@
     <string name="palm_unstack">Eemalda virnast</string>
     <string name="palm_launcher">Käivitaja</string>
     <string name="palm_cards">Kaardivaade</string>
+    <string name="new_palm">Rühmita Palm webOS-is vahelehed virna ja nipsa kaarti selle sulgemiseks üles</string>
+    <string name="new_blades">Liigu Xbox 360 Bladesi paneelide vahel sõrmega pühkides või mängupuldiga</string>
     <string name="wii_previews">Kanalite eelvaated</string>
     <string name="new_theme_music">Pärast teema vahetamist ei pea enam menüümuusikat uuesti sisse lülitama</string>
     <string name="new_music">menüümuusikat ja helisid saab eraldi sisse ja välja lülitada</string>

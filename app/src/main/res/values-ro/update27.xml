@@ -36,6 +36,8 @@
     <string name="palm_unstack">Scoate din grup</string>
     <string name="palm_launcher">Lansator</string>
     <string name="palm_cards">Vizualizare carduri</string>
+    <string name="new_palm">grupează filele în palm webos și glisează un card în sus ca să-l închizi</string>
+    <string name="new_blades">glisează între panourile xbox 360 blades sau folosește un controller</string>
     <string name="wii_previews">Previzualizare canale</string>
     <string name="new_theme_music">nu mai trebuie să repornești muzica din meniu când schimbi tema</string>
     <string name="new_music">vrei doar sunetele, fără muzică? le poți activa separat la aspect</string>

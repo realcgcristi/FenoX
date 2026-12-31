@@ -35,6 +35,8 @@
     <string name="palm_unstack">Gruptan çıkar</string>
     <string name="palm_launcher">Başlatıcı</string>
     <string name="palm_cards">Kart görünümü</string>
+    <string name="new_palm">Palm webOS’ta sekmeleri gruplayın ve kartı kapatmak için yukarı kaydırın</string>
+    <string name="new_blades">Xbox 360 Blades panelleri arasında kaydırarak veya oyun kumandasıyla geçiş yapın</string>
     <string name="wii_previews">Kanal önizlemeleri</string>
     <string name="new_theme_music">Tema değiştirdiğinde artık menü müziğini yeniden açman gerekmiyor</string>
     <string name="new_music">menü müziğini ve seslerini ayrı ayrı açıp kapatabilirsin</string>

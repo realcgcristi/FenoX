@@ -35,6 +35,8 @@
     <string name="palm_unstack">Αφαίρεση από τη στοίβα</string>
     <string name="palm_launcher">Εφαρμογή εκκίνησης</string>
     <string name="palm_cards">Προβολή καρτών</string>
+    <string name="new_palm">Ομαδοποιήστε καρτέλες στο Palm webOS και σύρετε μια κάρτα προς τα πάνω για να την κλείσετε</string>
+    <string name="new_blades">Αλλάξτε πίνακα στο Xbox 360 Blades με σάρωση ή με χειριστήριο</string>
     <string name="wii_previews">Προεπισκοπήσεις καναλιών</string>
     <string name="new_theme_music">Όταν αλλάζεις θέμα, δεν χρειάζεται πια να ενεργοποιείς ξανά τη μουσική του μενού</string>
     <string name="new_music">Ενεργοποίησε χωριστά τη μουσική και τους ήχους του μενού</string>

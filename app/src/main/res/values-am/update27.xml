@@ -35,6 +35,8 @@
     <string name="palm_unstack">ከተደረቡት አስወግድ</string>
     <string name="palm_launcher">ማስጀመሪያ</string>
     <string name="palm_cards">የካርድ እይታ</string>
+    <string name="new_palm">በPalm webOS ውስጥ ትሮችን ደርብ። ካርድ ለመዝጋት ወደ ላይ ጠረግ</string>
+    <string name="new_blades">በXbox 360 Blades መካከል ለመቀየር ማያ ገጹን ጠረግ ወይም የጨዋታ መቆጣጠሪያ ተጠቀም</string>
     <string name="wii_previews">የሰርጥ ቅድመ እይታዎች</string>
     <string name="new_theme_music">ገጽታ ሲቀይሩ የምናሌው ሙዚቃ መጫወቱን ይቀጥላል</string>
     <string name="new_music">የምናሌ ሙዚቃንና ድምፆችን ለየብቻ ያብሩ ወይም ያጥፉ</string>

@@ -36,6 +36,8 @@
     <string name="palm_unstack">Quitar de la pila</string>
     <string name="palm_launcher">Lanzador</string>
     <string name="palm_cards">Vista de tarjetas</string>
+    <string name="new_palm">Agrupa pestañas en Palm webOS y desliza una tarjeta hacia arriba para cerrarla</string>
+    <string name="new_blades">Desliza el dedo para cambiar de panel en Xbox 360 Blades o usa un mando</string>
     <string name="wii_previews">Vista previa de los canales</string>
     <string name="new_theme_music">Ya no tienes que volver a activar la música del menú al cambiar de tema</string>
     <string name="new_music">activa o desactiva por separado la música y los sonidos del menú</string>

@@ -36,6 +36,8 @@
     <string name="palm_unstack">Kendu pilatik</string>
     <string name="palm_launcher">Abiarazlea</string>
     <string name="palm_cards">Txartel-ikuspegia</string>
+    <string name="new_palm">Pilatu fitxak Palm webOSen eta irristatu txartela gora ixteko</string>
+    <string name="new_blades">Pasatu hatza Xbox 360 Bladeseko panel batetik bestera joateko edo erabili agintea</string>
     <string name="wii_previews">Kanalen aurrebistak</string>
     <string name="new_theme_music">Gaia aldatzean ez duzu menuko musika berriro aktibatu behar</string>
     <string name="new_music">aktibatu edo desaktibatu menuko musika eta soinuak bereizita</string>

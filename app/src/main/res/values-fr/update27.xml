@@ -36,6 +36,8 @@
     <string name="palm_unstack">Retirer de la pile</string>
     <string name="palm_launcher">Lanceur</string>
     <string name="palm_cards">Vue en cartes</string>
+    <string name="new_palm">Empile les onglets dans Palm webOS et balaie une carte vers le haut pour la fermer</string>
+    <string name="new_blades">Passe d’un volet à l’autre dans Xbox 360 Blades d’un geste ou avec une manette</string>
     <string name="wii_previews">Aperçu des chaînes</string>
     <string name="new_theme_music">Plus besoin de réactiver la musique du menu quand tu changes de thème</string>
     <string name="new_music">active ou coupe séparément la musique et les sons du menu</string>

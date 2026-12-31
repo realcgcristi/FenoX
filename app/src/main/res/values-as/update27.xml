@@ -35,6 +35,8 @@
     <string name="palm_unstack">গোটৰ পৰা আঁতৰাওক</string>
     <string name="palm_launcher">লঞ্চাৰ</string>
     <string name="palm_cards">কাৰ্ডৰ দৃশ্য</string>
+    <string name="new_palm">Palm webOS ত টেববোৰ একেলগে গোটাওক আৰু কাৰ্ড বন্ধ কৰিবলৈ ওপৰলৈ ছোৱাইপ কৰক</string>
+    <string name="new_blades">Xbox 360 Blades ৰ মাজত সলনি কৰিবলৈ ছোৱাইপ কৰক অথবা নিয়ন্ত্ৰক ব্যৱহাৰ কৰক</string>
     <string name="wii_previews">চেনেলৰ পূৰ্বদৰ্শন</string>
     <string name="new_theme_music">থীম সলনি কৰিলে এতিয়া মেনুৰ সংগীত পুনৰ অন কৰিব নালাগে</string>
     <string name="new_music">মেনুৰ সংগীত আৰু শব্দ পৃথকে অন বা অফ কৰক</string>

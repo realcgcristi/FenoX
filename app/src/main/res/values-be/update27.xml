@@ -36,6 +36,8 @@
     <string name="palm_unstack">Выдаліць са стоса</string>
     <string name="palm_launcher">Сродак запуску</string>
     <string name="palm_cards">Выгляд картак</string>
+    <string name="new_palm">Аб’ядноўвайце ўкладкі ў стосы ў Palm webOS і змахвайце карткі ўверх, каб закрыць іх</string>
+    <string name="new_blades">Гартайце панэлі Xbox 360 Blades пальцам або карыстайцеся геймпадам</string>
     <string name="wii_previews">Папярэдні прагляд каналаў</string>
     <string name="new_theme_music">Пасля змены тэмы больш не трэба зноў уключаць музыку меню</string>
     <string name="new_music">Музыку і гукі меню можна ўключаць асобна</string>

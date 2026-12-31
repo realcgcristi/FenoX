@@ -36,6 +36,8 @@
     <string name="palm_unstack">Премахване от групата</string>
     <string name="palm_launcher">Стартер</string>
     <string name="palm_cards">Изглед с карти</string>
+    <string name="new_palm">Групирайте раздели в Palm webOS и плъзнете карта нагоре, за да я затворите</string>
+    <string name="new_blades">Плъзгайте между панелите на Xbox 360 Blades или използвайте контролер</string>
     <string name="wii_previews">Визуализации на каналите</string>
     <string name="new_theme_music">При смяна на темата вече не е нужно да включвате отново музиката в менюто</string>
     <string name="new_music">Включвай музиката и звуците на менюто поотделно</string>

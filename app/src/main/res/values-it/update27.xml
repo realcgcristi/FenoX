@@ -36,6 +36,8 @@
     <string name="palm_unstack">Rimuovi dal gruppo</string>
     <string name="palm_launcher">Launcher</string>
     <string name="palm_cards">Vista a schede</string>
+    <string name="new_palm">Raggruppa le schede in Palm webOS e scorri verso l’alto su una scheda per chiuderla</string>
+    <string name="new_blades">Passa da un pannello all’altro in Xbox 360 Blades con uno scorrimento o con un controller</string>
     <string name="wii_previews">Anteprima dei canali</string>
     <string name="new_theme_music">Non devi più riattivare la musica del menu quando cambi tema</string>
     <string name="new_music">attiva o disattiva separatamente la musica e i suoni del menu</string>

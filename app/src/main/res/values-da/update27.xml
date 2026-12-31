@@ -35,6 +35,8 @@
     <string name="palm_unstack">Fjern fra stakken</string>
     <string name="palm_launcher">Appstarter</string>
     <string name="palm_cards">Kortvisning</string>
+    <string name="new_palm">Stabl faner i Palm webOS, og stryg et kort op for at lukke det</string>
+    <string name="new_blades">Stryg mellem panelerne i Xbox 360 Blades, eller brug en controller</string>
     <string name="wii_previews">Forhåndsvisning af kanaler</string>
     <string name="new_theme_music">Du behøver ikke længere at slå menumusikken til igen, når du skifter tema</string>
     <string name="new_music">slå menumusik og lyde til eller fra hver for sig</string>

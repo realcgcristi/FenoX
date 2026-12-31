@@ -35,6 +35,8 @@
     <string name="palm_unstack">गटातून काढा</string>
     <string name="palm_launcher">लाँचर</string>
     <string name="palm_cards">कार्ड दृश्य</string>
+    <string name="new_palm">Palm webOS मध्ये टॅबचे गट करा आणि कार्ड बंद करण्यासाठी ते वर स्वाइप करा</string>
+    <string name="new_blades">Xbox 360 Blades मधील पॅनल बदलण्यासाठी स्वाइप करा किंवा कंट्रोलर वापरा</string>
     <string name="wii_previews">चॅनेलचे पूर्वावलोकन</string>
     <string name="new_theme_music">थीम बदलल्यानंतर आता मेनूतील संगीत पुन्हा सुरू करावे लागत नाही</string>
     <string name="new_music">मेनूचे संगीत आणि आवाज स्वतंत्रपणे सुरू किंवा बंद करा</string>

@@ -35,6 +35,8 @@
     <string name="palm_unstack">گروپ سے ہٹائیں</string>
     <string name="palm_launcher">لانچر</string>
     <string name="palm_cards">کارڈ ویو</string>
+    <string name="new_palm">Palm webOS میں ٹیبز کو ایک ساتھ رکھیں اور کارڈ بند کرنے کے لیے اسے اوپر سوائپ کریں</string>
+    <string name="new_blades">Xbox 360 Blades میں پینل بدلنے کے لیے سوائپ کریں یا کنٹرولر استعمال کریں</string>
     <string name="wii_previews">چینلز کا پیش منظر</string>
     <string name="new_theme_music">تھیم بدلنے پر اب مینیو کی موسیقی دوبارہ آن کرنے کی ضرورت نہیں</string>
     <string name="new_music">مینو کی موسیقی اور آوازوں کو الگ الگ آن یا آف کریں</string>

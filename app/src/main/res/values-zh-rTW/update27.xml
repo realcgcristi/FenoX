@@ -35,6 +35,8 @@
     <string name="palm_unstack">移出堆疊</string>
     <string name="palm_launcher">啟動器</string>
     <string name="palm_cards">卡片檢視</string>
+    <string name="new_palm">在 Palm webOS 堆疊分頁，向上滑動即可關閉卡片</string>
+    <string name="new_blades">在 Xbox 360 Blades 滑動或使用控制器切換面板</string>
     <string name="wii_previews">頻道預覽</string>
     <string name="new_theme_music">切換主題後，不必再重新開啟選單音樂</string>
     <string name="new_music">選單背景音樂和音效可以分別開關</string>

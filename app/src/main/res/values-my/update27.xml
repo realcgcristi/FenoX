@@ -36,6 +36,8 @@
     <string name="palm_unstack">အုပ်စုမှ ဖယ်ရန်</string>
     <string name="palm_launcher">လောင်ချာ</string>
     <string name="palm_cards">ကတ်မြင်ကွင်း</string>
+    <string name="new_palm">Palm webOS တွင် တဘ်များကို အုပ်စုဖွဲ့ပြီး ကတ်ကို ပိတ်ရန် အပေါ်သို့ ပွတ်ဆွဲပါ</string>
+    <string name="new_blades">Xbox 360 Blades ရှိ အကန့်များကို ပြောင်းရန် ပွတ်ဆွဲပါ သို့မဟုတ် ဂိမ်းထိန်းချုပ်ကိရိယာကို သုံးပါ</string>
     <string name="wii_previews">ချန်နယ် အစမ်းကြည့်ရန်</string>
     <string name="new_theme_music">အပြင်အဆင်ပြောင်းသည့်အခါ မီနူးတေးဂီတကို ပြန်ဖွင့်ရန် မလိုတော့ပါ</string>
     <string name="new_music">မီနူးတေးဂီတနှင့် အသံများကို သီးခြား ဖွင့်နိုင် ပိတ်နိုင်ပါသည်</string>

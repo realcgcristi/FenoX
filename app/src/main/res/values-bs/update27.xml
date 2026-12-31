@@ -36,6 +36,8 @@
     <string name="palm_unstack">Ukloni iz grupe</string>
     <string name="palm_launcher">Pokretač</string>
     <string name="palm_cards">Prikaz kartica</string>
+    <string name="new_palm">Grupišite kartice u Palm webOS-u i prevucite karticu prema gore da je zatvorite</string>
+    <string name="new_blades">Prelazite između panela Xbox 360 Blades prevlačenjem ili pomoću kontrolera</string>
     <string name="wii_previews">Pregledi kanala</string>
     <string name="new_theme_music">Nakon promjene teme više ne morate ponovo uključivati muziku u meniju</string>
     <string name="new_music">Muziku i zvukove menija možeš uključiti zasebno</string>

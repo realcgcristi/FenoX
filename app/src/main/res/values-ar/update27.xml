@@ -35,6 +35,8 @@
     <string name="palm_unstack">إزالة من المجموعة</string>
     <string name="palm_launcher">مشغّل التطبيقات</string>
     <string name="palm_cards">عرض البطاقات</string>
+    <string name="new_palm">جمّع علامات التبويب في Palm webOS واسحب البطاقة لأعلى لإغلاقها</string>
+    <string name="new_blades">مرّر للتنقل بين لوحات Xbox 360 Blades أو استخدم وحدة تحكم</string>
     <string name="wii_previews">معاينات القنوات</string>
     <string name="new_theme_music">لم تعد بحاجة إلى إيقاف موسيقى القائمة وتشغيلها من جديد عند تغيير المظهر</string>
     <string name="new_music">يمكنك تشغيل موسيقى القائمة والمؤثرات الصوتية أو إيقافهما كلًّا على حدة</string>

@@ -36,6 +36,8 @@
     <string name="palm_unstack">Remover da pilha</string>
     <string name="palm_launcher">Iniciador</string>
     <string name="palm_cards">Visualização de cartões</string>
+    <string name="new_palm">Agrupe as abas no Palm webOS e deslize um cartão para cima para fechá-lo</string>
+    <string name="new_blades">Deslize para alternar entre os painéis do Xbox 360 Blades ou use um controle</string>
     <string name="wii_previews">Prévia dos canais</string>
     <string name="new_theme_music">Não é mais preciso reativar a música do menu ao trocar de tema</string>
     <string name="new_music">ative ou desative a música e os sons do menu separadamente</string>

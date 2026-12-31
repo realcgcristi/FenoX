@@ -35,6 +35,8 @@
     <string name="palm_unstack">ჯგუფიდან ამოღება</string>
     <string name="palm_launcher">გამშვები</string>
     <string name="palm_cards">ბარათების ხედი</string>
+    <string name="new_palm">დააჯგუფეთ ჩანართები Palm webOS-ში და ბარათის დასახურად ასრიალეთ ის ზემოთ</string>
+    <string name="new_blades">Xbox 360 Blades-ის პანელებს შორის გადასასვლელად გაასრიალეთ თითი ან გამოიყენეთ კონტროლერი</string>
     <string name="wii_previews">არხების წინასწარი ნახვა</string>
     <string name="new_theme_music">თემის შეცვლისას მენიუს მუსიკის ხელახლა ჩართვა აღარ გჭირდებათ</string>
     <string name="new_music">მენიუს მუსიკა და ხმები ცალ-ცალკე ჩართე ან გამორთე</string>

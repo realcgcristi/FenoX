@@ -35,6 +35,8 @@
     <string name="palm_unstack">Tách khỏi nhóm</string>
     <string name="palm_launcher">Trình khởi chạy</string>
     <string name="palm_cards">Chế độ xem thẻ</string>
+    <string name="new_palm">Nhóm các thẻ trong Palm webOS và vuốt thẻ lên để đóng</string>
+    <string name="new_blades">Vuốt để chuyển giữa các bảng trong Xbox 360 Blades hoặc dùng tay cầm</string>
     <string name="wii_previews">Xem trước kênh</string>
     <string name="new_theme_music">Không cần bật lại nhạc menu khi đổi giao diện</string>
     <string name="new_music">bật hoặc tắt riêng nhạc nền và âm thanh menu</string>

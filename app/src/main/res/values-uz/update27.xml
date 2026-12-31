@@ -35,6 +35,8 @@
     <string name="palm_unstack">Guruhdan chiqarish</string>
     <string name="palm_launcher">Ishga tushirgich</string>
     <string name="palm_cards">Karta koʻrinishi</string>
+    <string name="new_palm">Palm webOS’da varaqlarni guruhlang va kartani yopish uchun uni yuqoriga suring</string>
+    <string name="new_blades">Xbox 360 Blades panellarini almashtirish uchun ekranda suring yoki geympaddan foydalaning</string>
     <string name="wii_previews">Kanallarni oldindan ko‘rish</string>
     <string name="new_theme_music">Mavzuni o‘zgartirganda menyu musiqasini qayta yoqish shart emas</string>
     <string name="new_music">menyu musiqasi va tovushlarini alohida yoqish yoki oʻchirish mumkin</string>

@@ -35,6 +35,8 @@
     <string name="palm_unstack">Հեռացնել խմբից</string>
     <string name="palm_launcher">Գործարկիչ</string>
     <string name="palm_cards">Քարտերի տեսք</string>
+    <string name="new_palm">Palm webOS-ում ներդիրները խմբավորեք և քարտը փակելու համար սահեցրեք այն վերև</string>
+    <string name="new_blades">Xbox 360 Blades-ի վահանակների միջև անցնելու համար սահեցրեք մատը կամ օգտագործեք խաղային վահանակ</string>
     <string name="wii_previews">Ալիքների նախադիտում</string>
     <string name="new_theme_music">Թեման փոխելուց հետո այլևս պետք չէ նորից միացնել ընտրացանկի երաժշտությունը</string>
     <string name="new_music">Առանձին միացրու կամ անջատիր ընտրացանկի երաժշտությունն ու ձայները</string>

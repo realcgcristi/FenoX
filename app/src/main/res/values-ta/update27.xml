@@ -35,6 +35,8 @@
     <string name="palm_unstack">அடுக்கிலிருந்து அகற்று</string>
     <string name="palm_launcher">துவக்கி</string>
     <string name="palm_cards">கார்டு காட்சி</string>
+    <string name="new_palm">Palm webOS இல் தாவல்களை அடுக்கவும். அட்டையை மூட மேல்நோக்கி ஸ்வைப் செய்யவும்</string>
+    <string name="new_blades">Xbox 360 Blades இல் பலகைகளை மாற்ற ஸ்வைப் செய்யவும் அல்லது கட்டுப்படுத்தியைப் பயன்படுத்தவும்</string>
     <string name="wii_previews">சேனல் மாதிரிக்காட்சிகள்</string>
     <string name="new_theme_music">தீமை மாற்றியதும் மெனு இசையை மீண்டும் இயக்க வேண்டியதில்லை</string>
     <string name="new_music">மெனு இசையையும் ஒலிகளையும் தனித்தனியாக இயக்கலாம் அல்லது நிறுத்தலாம்</string>

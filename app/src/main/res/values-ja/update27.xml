@@ -35,6 +35,8 @@
     <string name="palm_unstack">スタックから外す</string>
     <string name="palm_launcher">ランチャー</string>
     <string name="palm_cards">カード表示</string>
+    <string name="new_palm">Palm webOS ではタブを重ねて整理し、カードを上に払って閉じられます</string>
+    <string name="new_blades">Xbox 360 Blades ではスワイプまたはコントローラーでパネルを切り替えられます</string>
     <string name="wii_previews">チャンネルのプレビュー</string>
     <string name="new_theme_music">テーマを切り替えても、メニューのBGMをオンにし直す必要がなくなりました</string>
     <string name="new_music">メニューのBGMと効果音を個別にオン・オフできます</string>

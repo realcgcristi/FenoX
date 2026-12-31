@@ -36,6 +36,8 @@
     <string name="palm_unstack">Pašalinti iš grupės</string>
     <string name="palm_launcher">Paleidyklė</string>
     <string name="palm_cards">Kortelių rodinys</string>
+    <string name="new_palm">Grupuokite korteles į krūveles „Palm webOS“ sąsajoje. Norėdami užverti kortelę, braukite ją aukštyn</string>
+    <string name="new_blades">Perjunkite „Xbox 360 Blades“ skydelius braukdami arba naudodami žaidimų pultą</string>
     <string name="wii_previews">Kanalų peržiūros</string>
     <string name="new_theme_music">Pakeitus temą nebereikia iš naujo įjungti meniu muzikos</string>
     <string name="new_music">meniu muziką ir garsus galima įjungti atskirai</string>

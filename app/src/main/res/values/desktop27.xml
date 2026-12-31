@@ -10,6 +10,8 @@
     <string name="palm_unstack">Remove from stack</string>
     <string name="palm_launcher">Launcher</string>
     <string name="palm_cards">Card view</string>
+    <string name="new_palm">stack tabs in palm webos and flick a card up to close it</string>
+    <string name="new_blades">swipe between xbox 360 blades or use a controller</string>
     <string name="wii_previews">Channel previews</string>
     <string name="new_theme_music">switch between livearea, 3ds and wii without having to turn menu music off and back on</string>
     <string name="new_music">want the clicks without the music? you can switch them separately in appearance</string>

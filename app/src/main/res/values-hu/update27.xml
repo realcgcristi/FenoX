@@ -35,6 +35,8 @@
     <string name="palm_unstack">Eltávolítás a csoportból</string>
     <string name="palm_launcher">Indító</string>
     <string name="palm_cards">Kártyanézet</string>
+    <string name="new_palm">Rendezd paklikba a lapokat a Palm webOS felületén. A kártyákat felfelé pöccintve zárhatod be</string>
+    <string name="new_blades">Válts az Xbox 360 Blades panelei között ujjhúzással vagy kontrollerrel</string>
     <string name="wii_previews">Csatornák előnézete</string>
     <string name="new_theme_music">Témaváltás után már nem kell újra bekapcsolni a menüzenét</string>
     <string name="new_music">a menüzene és a hangok külön kapcsolhatók be és ki</string>

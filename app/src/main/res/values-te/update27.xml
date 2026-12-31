@@ -35,6 +35,8 @@
     <string name="palm_unstack">సమూహం నుంచి తీసివేయండి</string>
     <string name="palm_launcher">లాంచర్</string>
     <string name="palm_cards">కార్డ్ వీక్షణ</string>
+    <string name="new_palm">Palm webOSలో ట్యాబ్‌లను సమూహాలుగా అమర్చండి. కార్డ్‌ను మూసివేయడానికి పైకి స్వైప్ చేయండి</string>
+    <string name="new_blades">Xbox 360 Bladesలో ప్యానెల్‌లను మార్చడానికి స్వైప్ చేయండి లేదా కంట్రోలర్‌ను వాడండి</string>
     <string name="wii_previews">ఛానెల్ ప్రివ్యూలు</string>
     <string name="new_theme_music">థీమ్ మార్చినప్పుడు ఇకపై మెనూ సంగీతాన్ని మళ్లీ ఆన్ చేయాల్సిన అవసరం లేదు</string>
     <string name="new_music">మెనూ సంగీతం, శబ్దాలను విడివిడిగా ఆన్ లేదా ఆఫ్ చేయండి</string>

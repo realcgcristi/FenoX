@@ -35,6 +35,8 @@
     <string name="palm_unstack">Топтан шығару</string>
     <string name="palm_launcher">Іске қосқыш</string>
     <string name="palm_cards">Карта көрінісі</string>
+    <string name="new_palm">Palm webOS жүйесінде қойындыларды топтастырып, картаны жабу үшін жоғары сырғытыңыз</string>
+    <string name="new_blades">Xbox 360 Blades тақталары арасында ауысу үшін экранды сырғытыңыз немесе геймпадты пайдаланыңыз</string>
     <string name="wii_previews">Арналарды алдын ала қарау</string>
     <string name="new_theme_music">Тақырыпты өзгерткенде мәзір музыкасын қайта қосудың қажеті жоқ</string>
     <string name="new_music">Мәзір музыкасы мен дыбыстарын бөлек қосуға немесе өшіруге болады</string>

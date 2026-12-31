@@ -36,6 +36,8 @@
     <string name="palm_unstack">Убрать из стопки</string>
     <string name="palm_launcher">Меню приложений</string>
     <string name="palm_cards">Режим карточек</string>
+    <string name="new_palm">Собирайте вкладки в стопки в Palm webOS и смахивайте карточки вверх, чтобы закрыть их</string>
+    <string name="new_blades">Переключайте панели Xbox 360 Blades смахиванием или с помощью геймпада</string>
     <string name="wii_previews">Предпросмотр каналов</string>
     <string name="new_theme_music">После смены темы больше не нужно заново включать музыку меню</string>
     <string name="new_music">музыку и звуки меню можно включать по отдельности</string>

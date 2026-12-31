@@ -35,6 +35,8 @@
     <string name="palm_unstack">Alisin sa salansan</string>
     <string name="palm_launcher">Launcher</string>
     <string name="palm_cards">View ng mga card</string>
+    <string name="new_palm">Pagsama-samahin ang mga tab sa Palm webOS at i-swipe pataas ang isang card para isara ito</string>
+    <string name="new_blades">Mag-swipe para lumipat ng panel sa Xbox 360 Blades o gumamit ng controller</string>
     <string name="wii_previews">Mga preview ng channel</string>
     <string name="new_theme_music">Hindi mo na kailangang i-on ulit ang musika sa menu kapag nagpalit ka ng tema</string>
     <string name="new_music">puwede mong i-on o i-off nang hiwalay ang musika at mga tunog ng menu</string>

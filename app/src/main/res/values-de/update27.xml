@@ -36,6 +36,8 @@
     <string name="palm_unstack">Aus Stapel entfernen</string>
     <string name="palm_launcher">Launcher</string>
     <string name="palm_cards">Kartenansicht</string>
+    <string name="new_palm">Stapele Tabs in Palm webOS und wische eine Karte zum Schließen nach oben</string>
+    <string name="new_blades">Wechsle in Xbox 360 Blades per Wischgeste oder Controller zwischen den Bereichen</string>
     <string name="wii_previews">Kanalvorschau</string>
     <string name="new_theme_music">Nach einem Designwechsel musst du die Menümusik nicht mehr neu einschalten</string>
     <string name="new_music">Menümusik und Töne lassen sich getrennt ein- und ausschalten</string>
