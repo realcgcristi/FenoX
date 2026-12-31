@@ -60,6 +60,7 @@ import com.local.filemanager.FenoXActivity
 import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.actionColors
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
@@ -145,21 +146,22 @@ internal fun Updates() {
       ) { Text(stringResource(R.string.update_notify)) }
     }
   }
-  FilledTonalButton(
+  val result = state
+  val label = when {
+    result?.ready == true -> stringResource(R.string.update_install) + " " + result.version
+    result?.progress != null -> stringResource(R.string.remote_download) + " " + result.progress + "%"
+    result?.release != null -> stringResource(R.string.updates_new, result.version.orEmpty())
+    else -> stringResource(R.string.check_updates)
+  }
+  val button = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 52.dp)
+  if (LocalMetro.current) {
+    ActionButton({ open = true }, button) { Text(label) }
+  } else FilledTonalButton(
     onClick = { open = true },
     shapes = ButtonDefaults.shapes(),
     colors = actionColors(tonal = true),
-    modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 52.dp).crystal(),
-  ) {
-    val result = state
-    val label = when {
-      result?.ready == true -> stringResource(R.string.update_install) + " " + result.version
-      result?.progress != null -> stringResource(R.string.remote_download) + " " + result.progress + "%"
-      result?.release != null -> stringResource(R.string.updates_new, result.version.orEmpty())
-      else -> stringResource(R.string.check_updates)
-    }
-    Text(label)
-  }
+    modifier = button.crystal(),
+  ) { Text(label) }
   if (open) UpdateDialog(updater, state?.takeIf { it.ready }?.release?.hash) { open = false }
 }
 
