@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.player
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -55,6 +56,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -76,6 +80,8 @@ import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
 import java.text.NumberFormat
@@ -112,6 +118,7 @@ internal fun AudioPlayerContent(
   modifier: Modifier = Modifier,
 ) {
   val glass = LocalGlass.current
+  val xmb = LocalXmb.current
   var lyrics by rememberSaveable { mutableStateOf(false) }
   if (lyrics && state.hasTrack) {
     LyricsScreen(state, onTogglePlay, onPrevious, onNext, onSeek, { lyrics = false }, modifier)
@@ -131,13 +138,15 @@ internal fun AudioPlayerContent(
       if (LocalAero.current) AeroHeading(stringResource(R.string.player_now_playing), onBack, "MusicNote", commands)
       else CenterAlignedTopAppBar(
         modifier = if (glass) Modifier.padding(horizontal = 10.dp) else Modifier,
-        colors = if (glass) TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+        colors = if (glass || xmb) TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
           else TopAppBarDefaults.topAppBarColors(),
         title = {
           Text(stringResource(R.string.player_now_playing), maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
         navigationIcon = {
-          IconButton(onClick = onBack, modifier = Modifier.crystal().label(R.string.player_back)) { BackArrowGlyph() }
+          IconButton(onClick = onBack, modifier = Modifier.crystal().label(R.string.player_back)) {
+            if (xmb) Symbol(R.drawable.xmb_glyph_circle, Modifier.size(25.dp)) else BackArrowGlyph()
+          }
         },
         actions = commands,
       )
@@ -203,6 +212,7 @@ private fun Controls(
   val type = MaterialTheme.typography
   val colors = MaterialTheme.colorScheme
   val glass = LocalGlass.current
+  val xmb = LocalXmb.current
   val muted = colors.onSurfaceVariant
   var scrub by remember(state.currentIndex) { mutableStateOf<Float?>(null) }
   val duration = state.durationMs
@@ -227,7 +237,8 @@ private fun Controls(
         scrub?.let { onSeek((it * duration).toLong()) }
         scrub = null
       },
-      colors = SliderDefaults.colors(inactiveTrackColor = colors.outline),
+      colors = if (xmb) SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = Color.White,
+        inactiveTrackColor = Color.White.copy(.28f)) else SliderDefaults.colors(inactiveTrackColor = colors.outline),
       enabled = state.hasTrack && state.seekable && duration > 0,
       modifier = Modifier.fillMaxWidth().label(R.string.player_seek),
     )
@@ -261,7 +272,8 @@ private fun Controls(
       ) { SkipNextGlyph(Modifier.size(32.dp), LocalContentColor.current) }
     }
     Spacer(Modifier.height(if (wide) 8.dp else 22.dp))
-    val rail = if (glass) Modifier.crystal() else {
+    val rail = if (xmb) Modifier.background(Brush.verticalGradient(listOf(Color(0x6047586F), Color(0x8C06101C))))
+      .border(1.dp, Color.White.copy(.25f)) else if (glass) Modifier.crystal() else {
       Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
     }
     Row(
@@ -319,7 +331,8 @@ private fun Track(state: AudioPlaybackState) {
         !state.hasTrack -> stringResource(R.string.player_nothing_playing)
         else -> state.title ?: stringResource(R.string.player_unknown_title)
       },
-      style = if (unavailable) type.titleMedium else type.headlineSmall,
+      style = if (unavailable) type.titleMedium else if (LocalXmb.current)
+        type.headlineSmall.copy(shadow = Shadow(Color.Black.copy(.8f), Offset(1f, 2f), 5f)) else type.headlineSmall,
       textAlign = TextAlign.Center,
       maxLines = if (unavailable) 3 else 2,
       overflow = TextOverflow.Ellipsis,
@@ -431,6 +444,18 @@ private fun Timer(state: AudioPlaybackState) {
 internal fun Playback(state: AudioPlaybackState, onClick: () -> Unit, compact: Boolean = false) {
   val size = if (compact) 48.dp else 68.dp
   val glyph = Modifier.size(if (compact) 24.dp else 36.dp)
+  if (LocalXmb.current) {
+    val glow = Brush.radialGradient(listOf(Color.White.copy(.34f), Color.Transparent))
+    IconButton(onClick, Modifier.size(size).background(glow)
+      .label(if (state.isPlaying) R.string.player_pause else R.string.player_play), enabled = state.hasTrack) {
+      when {
+        state.isBuffering -> CircularProgressIndicator(modifier = glyph, color = Color.White, strokeWidth = 2.dp)
+        state.isPlaying -> PauseGlyph(glyph, LocalContentColor.current)
+        else -> PlayGlyph(glyph, LocalContentColor.current)
+      }
+    }
+    return
+  }
   val shape = if (state.isPlaying) RoundedCornerShape(size / 3) else CircleShape
   FilledIconButton(
     onClick = onClick,

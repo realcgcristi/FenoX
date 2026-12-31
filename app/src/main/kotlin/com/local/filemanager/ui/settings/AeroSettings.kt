@@ -53,6 +53,7 @@ private val gloss = Brush.verticalGradient(
 private fun Sample(style: Style, tint: Color) {
   val alpha = LocalWindowAlpha.current
   val color = when (style) {
+    Style.Xmb -> waves.first()
     Style.Aero -> tint
     Style.Metro -> MetroBlue
     Style.Dots -> Color(0xFF383838)
@@ -70,6 +71,11 @@ private fun Sample(style: Style, tint: Color) {
       tile(14f, 5f, 70f, 46f, Color.Black.copy(.18f), 2f)
       tile(12f, 2f, 72f, 48f, Color(0xFF52617A), 1f)
       when (style) {
+        Style.Xmb -> {
+          drawRect(Brush.verticalGradient(listOf(Color(0xFF021332), color, Color(0xFF071223))), origin, screen)
+          for (i in 0..4) drawCircle(Color.White, if (i == 1) 4f else 2f, Offset(22f + i * 13f, 16f))
+          for (i in 0..2) tile(32f, 24f + 7f * i, if (i == 0) 28f else 19f, 2f, Color.White.copy(.8f))
+        }
         Style.Aero -> {
           drawRect(Brush.radialGradient(listOf(Color(0xFF8AE6FF), color, Color(0xFF073879)),
             Offset(39f, 37f), 54f), origin, screen)

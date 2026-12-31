@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -93,6 +94,8 @@ import com.local.filemanager.ui.theme.AeroCommand
 import com.local.filemanager.ui.theme.AeroHeading
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
 import java.net.SocketException
@@ -289,12 +292,23 @@ internal fun RemoteScreen(
 
   BackHandler(enabled = connected) { back() }
   val glass = LocalGlass.current
+  val xmb = LocalXmb.current
   Scaffold(
     modifier = Modifier.ground(),
     containerColor = MaterialTheme.colorScheme.background.panel(),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      if (LocalAero.current) {
+      if (xmb) {
+        XmbBar(state.path.lastOrNull() ?: stringResource(R.string.cat_remote_storage),
+          R.drawable.xmb_network, ::back) {
+          if (connected) {
+            XmbReload({ state.browse() }, !state.busy)
+            IconButton(onClick = state::disconnect, enabled = !state.busy) {
+              Icon(Icons.AutoMirrored.Rounded.Logout, stringResource(R.string.remote_disconnect))
+            }
+          }
+        }
+      } else if (LocalAero.current) {
         AeroHeading(state.path.lastOrNull() ?: stringResource(R.string.cat_remote_storage), ::back, "Lan") {
           if (connected) {
             Reload({ state.browse() }, !state.busy)
@@ -355,7 +369,7 @@ internal fun RemoteScreen(
             Text(stringResource(R.string.empty_folder), Modifier.padding(24.dp))
           }
           LazyColumn(
-            contentPadding = PaddingValues(horizontal = if (glass) 16.dp else 0.dp, vertical = 8.dp),
+            contentPadding = PaddingValues(horizontal = if (glass || xmb) 16.dp else 0.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(if (glass) ListItemDefaults.SegmentedGap else 0.dp),
           ) {
             itemsIndexed(state.entries) { index, item ->
@@ -363,12 +377,13 @@ internal fun RemoteScreen(
               ListItem(
                 modifier = Modifier.crystal(shapes.shape),
                 shapes = shapes,
-                colors = if (glass) ListItemDefaults.segmentedColors(containerColor = Color.Transparent) else ListItemDefaults.colors(),
+                colors = if (glass || xmb) ListItemDefaults.segmentedColors(containerColor = Color.Transparent) else ListItemDefaults.colors(),
                 onClick = { open(item) },
                 onLongClick = { options = item },
                 onLongClickLabel = stringResource(R.string.more_options),
                 leadingContent = {
-                  if (item.directory) FolderRowIcon() else FileRowIcon(kind = fileKindFor(item.name))
+                  if (xmb && item.directory) Symbol(R.drawable.xmb_savedata, Modifier.size(48.dp))
+                  else if (item.directory) FolderRowIcon() else FileRowIcon(kind = fileKindFor(item.name))
                 },
                 trailingContent = {
                   if (playable(item)) {
@@ -381,7 +396,7 @@ internal fun RemoteScreen(
                   val size = formatSize(item.size)
                   Text(if (playable(item)) stringResource(R.string.player_play) + " · " + size else size)
                 }),
-              ) { Text(item.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) }
+              ) { Text(item.name, style = itemStyle(), maxLines = 1, overflow = TextOverflow.MiddleEllipsis) }
             }
           }
         }
@@ -489,7 +504,10 @@ private fun Login(state: Connection) {
       "smb" -> host.substringAfter('/', "").isNotBlank() && state.username.substringAfter('\\').isNotBlank()
       else -> true
     }
-    HomeButton(onClick = { state.browse() }, enabled = ready, modifier = Modifier.fillMaxWidth()) {
+    if (LocalXmb.current) TextButton(onClick = { state.browse() }, enabled = ready, modifier = Modifier.fillMaxWidth()) {
+      Symbol(R.drawable.xmb_glyph_cross, Modifier.size(24.dp))
+      Text(stringResource(R.string.remote_connect), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
+    } else HomeButton(onClick = { state.browse() }, enabled = ready, modifier = Modifier.fillMaxWidth()) {
       Text(stringResource(R.string.remote_connect))
     }
   }

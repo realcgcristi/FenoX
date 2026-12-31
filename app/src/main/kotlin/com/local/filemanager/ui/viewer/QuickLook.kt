@@ -7,6 +7,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -58,6 +59,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -98,6 +101,9 @@ import com.local.filemanager.ui.theme.AeroFrame
 import com.local.filemanager.ui.theme.aeroPane
 import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.LocalMotion
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
+import com.local.filemanager.ui.theme.xmbMotion
 import com.local.filemanager.ui.theme.crystal
 import java.io.File
 import kotlin.math.abs
@@ -129,7 +135,8 @@ fun QuickLook(
   val scope = rememberCoroutineScope()
   val context = LocalContext.current
   val reveal = LocalReveal.current
-  val motion = LocalMotion.current && (Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled())
+  val xmb = LocalXmb.current
+  val motion = if (xmb) xmbMotion() else LocalMotion.current && (Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled())
   fun select(page: Int) {
     scope.launch { if (motion) pager.animateScrollToPage(page) else pager.scrollToPage(page) }
   }
@@ -150,6 +157,8 @@ fun QuickLook(
   ) {
     DialogBars()
     Surface(
+      color = if (xmb) Color.Black else MaterialTheme.colorScheme.surface,
+      contentColor = if (xmb) Color.White else MaterialTheme.colorScheme.onSurface,
       modifier = Modifier.fillMaxSize().semantics { paneTitle = title }.graphicsLayer {
         val remaining = 1f - progress.value
         val initial = if (bounds == null) 0.9f else minOf(bounds.width / size.width, bounds.height / size.height)
@@ -160,7 +169,7 @@ fun QuickLook(
           translationY = (bounds.center.y - size.height / 2f) * remaining
         }
         alpha = (progress.value * 3f).coerceAtMost(1f)
-        shape = RoundedCornerShape(((if (aero) 5f else 36f) * remaining).dp)
+        shape = RoundedCornerShape(((if (aero || xmb) 5f else 36f) * remaining).dp)
         clip = true
       },
     ) {
@@ -170,7 +179,9 @@ fun QuickLook(
         val compact = maxHeight < 420.dp && maxWidth >= 360.dp + 240.dp * LocalDensity.current.fontScale
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
           val caption: @Composable RowScope.() -> Unit = {
-            if (!aero) IconButton(onClick = { closing = true }, modifier = Modifier.crystal()) {
+            if (xmb) IconButton(onClick = { closing = true }, modifier = Modifier.label(R.string.properties_close)) {
+              Symbol(R.drawable.xmb_glyph_circle, Modifier.size(25.dp))
+            } else if (!aero) IconButton(onClick = { closing = true }, modifier = Modifier.crystal()) {
               Icon(Icons.Rounded.Close, stringResource(R.string.properties_close))
             }
             Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }
@@ -197,7 +208,9 @@ fun QuickLook(
           }
           if (aero) AeroFrame(content = caption)
           else Row(
-            Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically,
+            Modifier.fillMaxWidth().then(if (xmb) Modifier.background(Brush.verticalGradient(
+              listOf(MaterialTheme.colorScheme.surface, Color.Black))).padding(horizontal = 10.dp, vertical = 7.dp)
+              else Modifier.padding(12.dp)), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp), content = caption,
           )
           HorizontalPager(
@@ -216,7 +229,9 @@ fun QuickLook(
             }
           }
           Row(
-            (if (aero) Modifier.fillMaxWidth().aeroPane().navigationBarsPadding() else Modifier).padding(8.dp),
+            (if (aero) Modifier.fillMaxWidth().aeroPane().navigationBarsPadding()
+            else if (xmb) Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black, MaterialTheme.colorScheme.surface)))
+            else Modifier).padding(8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
           ) {
@@ -338,7 +353,7 @@ private fun Preview(entry: FileEntry, thumbnailSize: Int?) {
 @Composable
 private fun Document(name: String, text: String, partial: Boolean) {
   val colors = MaterialTheme.colorScheme
-  val shape = RoundedCornerShape(24.dp)
+  val shape = RoundedCornerShape(if (LocalXmb.current) 2.dp else 24.dp)
   Column(
     Modifier.widthIn(max = 760.dp).fillMaxSize().padding(horizontal = 12.dp)
       .background(colors.surfaceContainer, shape).clip(shape),
@@ -369,7 +384,9 @@ private fun Details(file: File, picture: ImageBitmap?) {
     } else {
       val app = file.extension.equals("apk", true)
       val side = if (app) 112.dp else 256.dp
-      Image(picture, file.name, Modifier.size(side).clip(RoundedCornerShape(12)))
+      val frame = if (LocalXmb.current && !app) Modifier.border(2.dp, Color.White).padding(2.dp)
+        else Modifier.clip(RoundedCornerShape(12))
+      Image(picture, file.name, Modifier.size(side).then(frame))
     }
     Text(
       if (type == "*/*") stringResource(R.string.properties_type_file) else type,

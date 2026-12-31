@@ -40,6 +40,7 @@ import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.ProvideTextStyle
@@ -61,6 +62,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
@@ -71,6 +75,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
@@ -86,6 +91,7 @@ import com.local.filemanager.ui.browser.BrowserSheet
 import com.local.filemanager.ui.browser.Detail
 import com.local.filemanager.ui.browser.External
 import com.local.filemanager.ui.icons.AppsIcon
+import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.theme.AeroAddress
 import com.local.filemanager.ui.theme.AeroFrame
@@ -93,6 +99,8 @@ import com.local.filemanager.ui.theme.AeroHeading
 import com.local.filemanager.ui.theme.AeroStrip
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.crystal
@@ -145,6 +153,43 @@ internal fun CompactBar(
     )
   } else {
     TopAppBar(title = title, navigationIcon = navigationIcon, actions = actions, colors = colors)
+  }
+}
+
+private val shadow = Shadow(Color.Black.copy(.77f), Offset(1f, 2f), 5f)
+
+@Composable
+internal fun itemStyle(default: TextStyle = LocalTextStyle.current) =
+  if (LocalXmb.current) MaterialTheme.typography.titleMedium.copy(color = Color.White, shadow = shadow) else default
+
+@Composable
+internal fun XmbBar(
+  title: String, icon: Int, onBack: () -> Unit, detail: String? = null,
+  actions: @Composable RowScope.() -> Unit,
+) {
+  Row(
+    Modifier.fillMaxWidth().windowInsetsPadding(TopAppBarDefaults.windowInsets)
+      .padding(horizontal = 4.dp, vertical = 6.dp).semantics { isTraversalGroup = true },
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    IconButton(onClick = onBack, modifier = Modifier.label(R.string.navigate_up)) {
+      Symbol(R.drawable.xmb_glyph_circle, Modifier.size(24.dp))
+    }
+    Symbol(icon, Modifier.size(64.dp), glow = true)
+    Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
+      Text(title, Modifier.semantics { heading() }, color = Color.White, maxLines = 2,
+        overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge.copy(shadow = shadow))
+      if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(.85f),
+        maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+    actions()
+  }
+}
+
+@Composable
+internal fun XmbReload(refresh: () -> Unit, enabled: Boolean = true, label: Int = R.string.refresh) {
+  IconButton(onClick = refresh, enabled = enabled, modifier = Modifier.label(label)) {
+    Symbol(R.drawable.xmb_update, Modifier.size(38.dp).alpha(if (enabled) 1f else .38f))
   }
 }
 
@@ -231,10 +276,18 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
     }
   }
   val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
+  val xmb = LocalXmb.current
   Scaffold(
-    modifier = if (LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (xmb || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     topBar = {
-      if (LocalAero.current) {
+      if (xmb) {
+        val label = stringResource(if (apps) R.string.installed_apps else R.string.last_week)
+        val count = result?.getOrNull()?.size
+        XmbBar(stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files),
+          if (apps) R.drawable.xmb_game else R.drawable.xmb_whatsnew, onBack,
+          if (count == null) label else stringResource(R.string.size_with_count, label, count),
+        ) { XmbReload({ refresh++ }, result != null) }
+      } else if (LocalAero.current) {
         Column {
           val title = stringResource(if (apps) R.string.cat_apps else R.string.cat_new_files)
           AeroHeading(title, onBack, if (apps) "Apps" else "NewReleases") { Reload({ refresh++ }, result != null) }
@@ -292,7 +345,8 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
               modifier = Modifier.crystal(shapes.shape),
               shapes = shapes,
               colors = ListItemDefaults.segmentedColors(
-                containerColor = if (flat) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
+                containerColor = if (xmb) Color.Transparent
+                  else if (flat) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
               ),
               leadingContent = {
                 if (apps) AppIcon(entry.uri.schemeSpecificPart)
@@ -313,7 +367,7 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
                   Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
                 }
               },
-            ) { Text(entry.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) }
+            ) { Text(entry.name, style = itemStyle(), maxLines = 1, overflow = TextOverflow.MiddleEllipsis) }
           }
         }
       }
@@ -324,7 +378,7 @@ fun Library(apps: Boolean, onBack: () -> Unit) {
 @Composable
 internal fun AppIcon(packageName: String) {
   val manager = LocalContext.current.packageManager
-  val dimension = if (LocalDots.current) 32.dp else 40.dp
+  val dimension = if (LocalXmb.current) 48.dp else if (LocalDots.current) 32.dp else 40.dp
   val size = with(LocalDensity.current) { dimension.roundToPx() }
   val icon by produceState<ImageBitmap?>(null, packageName, size) {
     value = withContext(Dispatchers.IO) {

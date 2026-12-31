@@ -66,6 +66,8 @@ import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.MediaKind
 import com.local.filemanager.ui.editor.code
 import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.LocalDots
 import java.util.Locale
 
@@ -127,6 +129,17 @@ enum class FolderBadge { None, Camera, Download, Film, Music, Picture, Document,
 
 @Composable
 fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadge.None, tint: Color = Color.Unspecified) {
+  if (LocalXmb.current && !tint.isSpecified) {
+    val art = when (badge) {
+      FolderBadge.Picture, FolderBadge.Camera -> R.drawable.xmb_photo_folder
+      FolderBadge.Music -> R.drawable.xmb_music_folder
+      FolderBadge.Film -> R.drawable.xmb_video_folder
+      FolderBadge.Download -> R.drawable.xmb_download
+      else -> R.drawable.xmb_item_tex_ps3game_folder
+    }
+    Symbol(art, modifier.size(48.dp))
+    return
+  }
   if (LocalAero.current && !tint.isSpecified) {
     val asset = when (badge) {
       FolderBadge.Download -> R.drawable.aero_download
@@ -209,6 +222,19 @@ fun fileKindFor(name: String): FileKind {
 
 @Composable
 fun FileRowIcon(modifier: Modifier = Modifier, kind: FileKind = FileKind.Other) {
+  if (LocalXmb.current) {
+    val art = when (kind) {
+      FileKind.Image -> R.drawable.xmb_photo
+      FileKind.Audio -> R.drawable.xmb_music
+      FileKind.Video -> R.drawable.xmb_video
+      FileKind.Apk -> R.drawable.xmb_game
+      FileKind.Archive -> R.drawable.xmb_savedata
+      FileKind.Code -> R.drawable.xmb_browser
+      else -> R.drawable.xmb_onlinemanual
+    }
+    Symbol(art, modifier.size(44.dp))
+    return
+  }
   if (LocalDots.current) {
     val glyph = when (kind) {
       FileKind.Image -> Doticon.Images
@@ -291,15 +317,18 @@ fun MenuGlyph(modifier: Modifier = Modifier, tint: Color = LocalContentColor.cur
 
 @Composable
 fun BackArrowGlyph(modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) =
-  Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, modifier, tint)
+  if (LocalXmb.current) Symbol(R.drawable.xmb_glyph_circle, modifier.size(25.dp))
+  else Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, modifier, tint)
 
 @Composable
 fun MoreGlyph(modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) =
-  Icon(Icons.Rounded.MoreVert, null, modifier, tint)
+  if (LocalXmb.current) Symbol(R.drawable.xmb_glyph_triangle, modifier.size(25.dp))
+  else Icon(Icons.Rounded.MoreVert, null, modifier, tint)
 
 @Composable
 fun SearchGlyph(modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) =
-  Icon(Icons.Rounded.Search, null, modifier, tint)
+  if (LocalXmb.current) Symbol(R.drawable.xmb_inet_search, modifier.size(36.dp))
+  else Icon(Icons.Rounded.Search, null, modifier, tint)
 
 @Composable
 fun SortGlyph(modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) =

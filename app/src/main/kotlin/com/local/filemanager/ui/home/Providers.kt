@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -56,6 +57,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -77,6 +79,8 @@ import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.AeroHeading
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 import kotlinx.coroutines.CancellationException
@@ -257,11 +261,16 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
   }
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val backdrop = rememberGlass()
+  val xmb = LocalXmb.current
   Scaffold(
-    modifier = if (LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (xmb || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      if (LocalAero.current) {
+      if (xmb) {
+        XmbBar(page?.title ?: stringResource(R.string.providers), R.drawable.xmb_accessory, ::back) {
+          XmbReload({ version++ })
+        }
+      } else if (LocalAero.current) {
         AeroHeading(page?.title ?: stringResource(R.string.providers), ::back, "Cloud") { Reload({ version++ }) }
       } else if (LocalGlass.current) {
         GlassBar(backdrop, page?.title ?: stringResource(R.string.providers), ::back) { version++ }
@@ -367,7 +376,8 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
           Surface(
             modifier = Modifier.crystal(shape),
             shape = shape,
-            color = if (LocalAero.current) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
+            color = if (xmb) Color.Transparent
+              else if (LocalAero.current) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel(),
           ) {
             Row(
               Modifier.fillMaxWidth().heightIn(min = 68.dp).combinedClickable(
@@ -377,12 +387,14 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
               verticalAlignment = Alignment.CenterVertically,
             ) {
               when {
+                xmb && item.grant != null -> Symbol(R.drawable.xmb_accessory, Modifier.size(48.dp))
+                xmb && item.folder -> Symbol(R.drawable.xmb_savedata, Modifier.size(48.dp))
                 item.folder -> FolderRowIcon()
                 item.thumbnail -> Thumbnail(item.uri, item.name, item.type, item.modified, item.size, providerOnly = true)
                 else -> FileRowIcon(kind = fileKindFor(item.name))
               }
               Column(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 10.dp)) {
-                Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(item.name, style = itemStyle(MaterialTheme.typography.titleMedium), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val details = item.provider ?: item.size?.let(::formatSize)
                 if (details != null) {
                   Text(details, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

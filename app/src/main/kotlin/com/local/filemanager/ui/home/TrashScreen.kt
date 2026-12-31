@@ -46,6 +46,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -72,6 +73,8 @@ import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.AeroHeading
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
 import java.io.File
@@ -134,11 +137,14 @@ fun TrashScreen(onBack: () -> Unit) {
 
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh() }
   val backdrop = rememberGlass().takeIf { !result?.getOrNull().isNullOrEmpty() }
+  val xmb = LocalXmb.current
   Scaffold(
-    modifier = if (LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (xmb || LocalGlass.current || LocalAero.current) Modifier else Modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
-      if (LocalAero.current) {
+      if (xmb) {
+        XmbBar(stringResource(R.string.trash), R.drawable.xmb_mp_delete, onBack) { XmbReload({ refresh() }, !busy) }
+      } else if (LocalAero.current) {
         AeroHeading(stringResource(R.string.trash), onBack, "Delete") { Reload({ refresh() }, !busy) }
       } else if (LocalGlass.current) {
         GlassBar(backdrop, stringResource(R.string.trash), onBack, enabled = !busy) { refresh() }
@@ -169,7 +175,8 @@ fun TrashScreen(onBack: () -> Unit) {
           horizontalAlignment = Alignment.CenterHorizontally,
           verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-          Icon(Icons.Rounded.DeleteOutline, null, Modifier.size(48.dp))
+          if (xmb) Symbol(R.drawable.xmb_mp_delete, Modifier.size(80.dp))
+          else Icon(Icons.Rounded.DeleteOutline, null, Modifier.size(48.dp))
           Text(
             stringResource(if (entries == null) R.string.trash_unavailable else R.string.trash_empty),
             style = MaterialTheme.typography.titleMedium,
@@ -218,11 +225,12 @@ fun TrashScreen(onBack: () -> Unit) {
               onLongClick = { options = item },
               onLongClickLabel = stringResource(R.string.more_options),
               shapes = shapes,
-              colors = ListItemDefaults.segmentedColors(containerColor = if (LocalAero.current)
-                MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel()),
+              colors = ListItemDefaults.segmentedColors(containerColor = if (xmb) Color.Transparent
+                else if (LocalAero.current) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer.panel()),
               leadingContent = {
-                if (item.isDirectory) FolderRowIcon(Modifier.size(32.dp))
-                else FileRowIcon(Modifier.size(32.dp), fileKindFor(file.name))
+                if (xmb && item.isDirectory) Symbol(R.drawable.xmb_savedata, Modifier.size(48.dp))
+                else if (item.isDirectory) FolderRowIcon(Modifier.size(32.dp))
+                else FileRowIcon(Modifier.size(if (xmb) 48.dp else 32.dp), fileKindFor(file.name))
               },
               supportingContent = {
                 Column {
@@ -243,7 +251,7 @@ fun TrashScreen(onBack: () -> Unit) {
                 }
               },
             ) {
-              Text(file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+              Text(file.name, style = itemStyle(), maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             }
           }
         }

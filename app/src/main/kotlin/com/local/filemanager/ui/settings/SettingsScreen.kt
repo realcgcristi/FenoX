@@ -107,6 +107,7 @@ import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.AeroHeading
+import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.DesktopWindows
 import androidx.compose.material.icons.rounded.Dashboard
 import com.local.filemanager.data.TransitionMode
@@ -167,6 +168,11 @@ internal fun SettingsContent(
   val compact by prefs.compact.collectAsStateWithLifecycle()
   val panel = LocalPanel.current
   val rows = if (glass) 7 else 6
+  if (com.local.filemanager.ui.theme.LocalXmb.current) {
+    XmbSettings(themeMode, transitionMode, appLanguage, versionName, onSelectTheme, onSelectTransition,
+      onOpenLanguages, onBack, modifier, prefs)
+    return
+  }
   if (LocalAero.current) {
     AeroSettings(themeMode, transitionMode, appLanguage, versionName, onSelectTheme, onSelectTransition,
       onOpenLanguages, onBack, modifier, prefs)
@@ -197,6 +203,7 @@ internal fun SettingsContent(
       Option(Style.Glass.title, Icons.Rounded.BlurOn, glass) { prefs.style(Style.Glass) },
       Option(Style.Dots.title, Icons.Rounded.Grain, dots) { prefs.style(Style.Dots) },
       Option(Style.Metro.title, Icons.Rounded.Dashboard, false) { prefs.style(Style.Metro) },
+      Option(Style.Xmb.title, Icons.Rounded.SportsEsports, false) { prefs.style(Style.Xmb) },
       Option(Style.Aero.title, Icons.Rounded.DesktopWindows, false) { prefs.style(Style.Aero) },
     ))
     Column(Modifier.padding(top = if (glass) 12.dp else 16.dp), verticalArrangement = gap) {

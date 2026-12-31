@@ -2,6 +2,7 @@ package com.local.filemanager.ui.player
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,6 +34,9 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.ThumbnailLoader
+import com.local.filemanager.R
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 
@@ -62,6 +66,18 @@ fun AudioCoverArt(
   }
 
   val glass = LocalGlass.current
+  if (LocalXmb.current) {
+    val shape = RoundedCornerShape(4.dp)
+    Box(modifier.shadow(10.dp, shape).border(2.dp, Color.White.copy(.91f), shape).padding(2.dp)
+      .clip(RoundedCornerShape(2.dp)).background(MaterialTheme.colorScheme.surface), contentAlignment = Alignment.Center) {
+      val art = bitmap
+      if (art != null) Image(art, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+      else Symbol(R.drawable.xmb_music, Modifier.fillMaxSize(.78f), glow = true)
+      Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+        0f to Color.White.copy(.18f), .45f to Color.Transparent, 1f to Color.Black.copy(.13f))))
+    }
+    return
+  }
   val shape = RoundedCornerShape(cornerRadius)
   val frame = if (glass) {
     modifier.crystal(shape).padding(if (cornerRadius > 24.dp) 6.dp else 2.dp)

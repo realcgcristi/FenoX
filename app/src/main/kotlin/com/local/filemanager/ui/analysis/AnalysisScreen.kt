@@ -99,6 +99,11 @@ import kotlinx.coroutines.flow.drop
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.home.GlassBar
+import com.local.filemanager.ui.home.itemStyle
+import com.local.filemanager.ui.home.XmbBar
+import com.local.filemanager.ui.home.XmbReload
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.home.underlay
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.CategoryGlyph
@@ -221,10 +226,11 @@ internal fun AnalysisContent(
 ) {
   val ready = !state.loading && !state.busy
   val metro = LocalMetro.current
+  val xmb = LocalXmb.current
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val backdrop = rememberGlass().takeIf { state.hasAccess && state.stats != null }
   Scaffold(
-    modifier = if (metro || LocalGlass.current) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
+    modifier = if (xmb || metro || LocalGlass.current) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
     snackbarHost = { SnackbarHost(snackbarHostState) },
     bottomBar = {
       if (metro) Column {
@@ -237,7 +243,9 @@ internal fun AnalysisContent(
       } else bottom()
     },
     topBar = {
-      if (LocalAero.current) AeroHeading(stringResource(R.string.cat_storage_analysis), onBack, "PhoneAndroid") {
+      if (xmb) XmbBar(stringResource(R.string.cat_storage_analysis), R.drawable.xmb_system_setting, onBack) {
+        XmbReload(onRefresh, ready && state.hasAccess, R.string.rescan)
+      } else if (LocalAero.current) AeroHeading(stringResource(R.string.cat_storage_analysis), onBack, "PhoneAndroid") {
         AeroCommand(R.string.rescan, onRefresh, ready && state.hasAccess) { AeroIcon("Refresh") }
       } else if (metro) MetroHeading(stringResource(R.string.cat_storage_analysis), onBack)
       else if (LocalGlass.current) {
@@ -313,9 +321,12 @@ private fun AnalysisBody(
   val type = MaterialTheme.typography
   val dots = LocalDots.current
   val metro = LocalMetro.current
+  val xmb = LocalXmb.current
   val inset = if (metro) 18.dp else 16.dp
   val aero = LocalAero.current
-  val rows = ListItemDefaults.segmentedColors(containerColor = if (metro || aero) colors.surface else colors.surfaceContainer.panel())
+  val label = itemStyle(type.titleMedium)
+  val rows = ListItemDefaults.segmentedColors(containerColor = if (xmb) Color.Transparent
+    else if (metro || aero) colors.surface else colors.surfaceContainer.panel())
   val sizeStyle = type.labelLarge.copy(fontFeatureSettings = "tnum")
   LazyColumn(
     modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
@@ -323,6 +334,21 @@ private fun AnalysisBody(
     verticalArrangement = Arrangement.spacedBy(2.dp),
   ) {
     item {
+      if (xmb && storage.totalBytes > 0) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 16.dp),
+          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+          Symbol(R.drawable.xmb_savedata, Modifier.size(58.dp))
+          Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.storage_used_percent, storage.usedPercent), style = type.headlineSmall)
+            Meter(storage.usedBytes, storage.totalBytes, 5.dp)
+            Text(stringResource(R.string.storage_usage, formatSize(storage.usedBytes), formatSize(storage.totalBytes)),
+              style = type.bodyMedium)
+            Text(stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)),
+              style = type.bodySmall, color = colors.onSurfaceVariant)
+          }
+        }
+        return@item
+      }
       if (aero && storage.totalBytes > 0) {
         Disk(storage)
         return@item
@@ -382,7 +408,9 @@ private fun AnalysisBody(
         onClick = { onSelect(page) },
         shapes = shapes,
         colors = rows,
-        leadingContent = { Icon(page.icon(dots), null) },
+        leadingContent = {
+          if (xmb) Symbol(page.symbol(), Modifier.size(46.dp)) else Icon(page.icon(dots), null)
+        },
         supportingContent = { Text(stringResource(page.hint())) },
         trailingContent = {
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -390,7 +418,7 @@ private fun AnalysisBody(
             ChevronRightGlyph()
           }
         },
-      ) { Text(stringResource(page.title), style = type.titleMedium, color = if (aero) colors.primary else Color.Unspecified) }
+      ) { Text(stringResource(page.title), style = label, color = if (aero) colors.primary else Color.Unspecified) }
     }
     if (dots) item { Shortcuts(shortcuts, stats.large.sizeBytes, onSelect) }
     item {
@@ -421,19 +449,22 @@ private fun AnalysisBody(
         onClick = { onSelect(page) },
         shapes = shapes,
         colors = rows,
-        leadingContent = { CategoryGlyph(stat.category, Modifier.size(24.dp)) },
+        leadingContent = {
+          if (xmb) Symbol(page.symbol(), Modifier.size(46.dp)) else CategoryGlyph(stat.category, Modifier.size(24.dp))
+        },
         trailingContent = { ChevronRightGlyph() },
       ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
           FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(page.title), style = type.titleMedium)
+            Text(stringResource(page.title), style = label)
             Text(stringResource(R.string.size_with_count, formatSize(stat.sizeBytes), stat.count),
               style = sizeStyle, color = colors.onSurfaceVariant)
           }
           if (page == StoragePage.Apps) {
             Text(stringResource(R.string.storage_packages), style = type.bodySmall)
           } else if (storage.totalBytes > 0) {
-            if (LocalDots.current) DotMeter(
+            if (xmb) Meter(stat.sizeBytes, storage.totalBytes, 3.dp)
+            else if (LocalDots.current) DotMeter(
               stat.sizeBytes.toFloat() / storage.totalBytes, Modifier.fillMaxWidth().height(8.dp), false,
             ) else LinearProgressIndicator(
               progress = { stat.sizeBytes.toFloat() / storage.totalBytes },
@@ -472,7 +503,9 @@ private fun AnalysisBody(
         modifier = Modifier.crystal(shapes.shape),
         shapes = shapes,
         colors = rows,
-        leadingContent = { Icon(Icons.Rounded.Apps, null) },
+        leadingContent = {
+          if (xmb) Symbol(R.drawable.xmb_game, Modifier.size(46.dp)) else Icon(Icons.Rounded.Apps, null)
+        },
         supportingContent = { Text(formatSize(cache.sizeBytes), style = sizeStyle) },
         trailingContent = {
           if (cache.isOwn && cache.sizeBytes > 0) {
@@ -485,7 +518,7 @@ private fun AnalysisBody(
           }
         },
       ) {
-        Text(cache.appName, style = type.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(cache.appName, style = label, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
     if (stats.cacheEntries.size > 3) item {
@@ -592,6 +625,20 @@ private fun Gauge(storage: StorageInfo, modifier: Modifier) {
       }
     }
   }
+}
+
+private fun StoragePage.symbol() = when (this) {
+  StoragePage.Images -> R.drawable.xmb_photo
+  StoragePage.Videos -> R.drawable.xmb_video
+  StoragePage.Audio -> R.drawable.xmb_music
+  StoragePage.Documents -> R.drawable.xmb_onlinemanual
+  StoragePage.Apps, StoragePage.Apks -> R.drawable.xmb_game
+  StoragePage.Treemap -> R.drawable.xmb_display_setting
+  StoragePage.Large -> R.drawable.xmb_savedata
+  StoragePage.Duplicates -> R.drawable.xmb_playlist
+  StoragePage.Similar -> R.drawable.xmb_photo_folder
+  StoragePage.Folders, StoragePage.Archives -> R.drawable.xmb_item_tex_ps3game_folder
+  else -> R.drawable.xmb_tex_info
 }
 
 private fun StoragePage.icon(outline: Boolean) = when (this) {

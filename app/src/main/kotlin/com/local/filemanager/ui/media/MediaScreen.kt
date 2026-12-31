@@ -5,13 +5,21 @@ import android.content.Intent
 import android.net.Uri
 import com.local.filemanager.ui.theme.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.ScrollableDefaults
+import androidx.compose.foundation.gestures.snapping.SnapPosition
+import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -22,13 +30,16 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -76,7 +87,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -113,6 +131,7 @@ import com.local.filemanager.data.MediaKind
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.ThumbnailLoader
 import com.local.filemanager.data.formatDuration
+import com.local.filemanager.data.formatSize
 import com.local.filemanager.playback.AudioTrack
 import com.local.filemanager.playback.toAudioTrack
 import com.local.filemanager.ui.browser.SortOption
@@ -144,6 +163,11 @@ import com.local.filemanager.ui.theme.FmSearchHint
 import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Options
+import com.local.filemanager.ui.theme.PromptKey
+import com.local.filemanager.ui.theme.Symbol
+import com.local.filemanager.ui.theme.xmbMotion
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.AeroHeading
 import com.local.filemanager.ui.theme.AeroCommand
@@ -305,13 +329,16 @@ internal fun MediaContent(
   BackHandler(enabled = searchActive) { closeSearch() }
   val metro = LocalMetro.current
   val aero = LocalAero.current
-  val gallery = (LocalDots.current || metro || aero) && state.kind != MediaKind.Audio
+  val xmb = LocalXmb.current
+  val gallery = (LocalDots.current || metro || aero || xmb) && state.kind != MediaKind.Audio
   val albums = gallery && !inBucket
   val grid = if (inBucket) files else folders
-  val fixed = !albums && state.kind != MediaKind.Image
+  val fixed = !xmb && !albums && state.kind != MediaKind.Image
   val settings = SettingsStore.get(LocalContext.current)
-  val key = "media:${state.kind}:${state.selectedBucket?.id.orEmpty()}"
+  val key = (if (xmb) "xmb:" else "") + "media:${state.kind}:${state.selectedBucket?.id.orEmpty()}"
   var preferred by remember(key) { mutableIntStateOf(settings.columns(key)) }
+  val rail = xmb && preferred == 0 && (!inBucket || state.kind != MediaKind.Image)
+  var height by remember { mutableIntStateOf(0) }
   var width by remember { mutableIntStateOf(0) }
   val density = LocalDensity.current
   val limit = if (fixed) SettingsStore.MAX_GRID_COLUMNS else with(density) {
@@ -338,10 +365,34 @@ internal fun MediaContent(
   }
 
   val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
+  val controls = if (rail && !searchActive && !empty && state.hasAccess) {
+    val focus = remember(grid) { FocusRequester() }
+    val scope = rememberCoroutineScope()
+    val motion = xmbMotion()
+    LaunchedEffect(grid) { focus.requestFocus() }
+    Modifier.onPreviewKeyEvent { event ->
+      if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+      val index = grid.firstVisibleItemIndex
+      val album = if (inBucket) null else state.buckets.getOrNull(index)
+      val current = album?.cover ?: state.items.getOrNull(index) ?: return@onPreviewKeyEvent false
+      when (event.key) {
+        Key.DirectionDown, Key.DirectionUp -> {
+          val last = if (inBucket) state.items.lastIndex else state.buckets.lastIndex
+          val next = (index + if (event.key == Key.DirectionDown) 1 else -1).coerceIn(0, last)
+          scope.launch { if (motion) grid.animateScrollToItem(next) else grid.scrollToItem(next) }
+        }
+        Key.Enter, Key.DirectionCenter, Key.ButtonA -> if (album != null) onOpenBucket(album.id) else onOpenItem(current)
+        Key.ButtonY -> onOptions(current, album)
+        Key.ButtonX -> searchActive = true
+        else -> return@onPreviewKeyEvent false
+      }
+      true
+    }.focusRequester(focus).focusable()
+  } else Modifier
   val backdrop = rememberGlass().takeIf { state.hasAccess && !empty }
-  val behavior = if (albums && !metro && !aero && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
-  val gap = if (metro || aero || !gallery) 8.dp else if (albums) 4.dp else 1.dp
-  val inset = if (metro) 18.dp else if (gallery && inBucket && !aero) 0.dp else 12.dp
+  val behavior = if (albums && !metro && !aero && !xmb && !searchActive) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
+  val gap = if (xmb) 6.dp else if (metro || aero || !gallery) 8.dp else if (albums) 4.dp else 1.dp
+  val inset = if (metro || xmb) 18.dp else if (gallery && inBucket && !aero) 0.dp else 12.dp
   val pinch = if (state.kind == MediaKind.Audio) Modifier else Modifier.pinch { step, center ->
     val info = grid.layoutInfo
     val next = (info.maxSpan + step).coerceIn(2, limit)
@@ -361,11 +412,17 @@ internal fun MediaContent(
     grid.requestScrollToItem(item.index, shift.roundToInt() - item.offset.y)
   }
   @Composable
+  fun menu(open: Boolean, close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    if (xmb) {
+      if (open) Options(close, content)
+    } else DropdownMenu(
+      expanded = open, onDismissRequest = close,
+      modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(), content = content,
+    )
+  }
+  @Composable
   fun order() {
-    DropdownMenu(
-      expanded = sortExpanded, onDismissRequest = { sortExpanded = false },
-      modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(),
-    ) {
+    menu(sortExpanded, { sortExpanded = false }) {
       sortOptions.forEach { option ->
         DropdownMenuItem(
           text = { Text(stringResource(sortLabelRes(option))) },
@@ -381,10 +438,20 @@ internal fun MediaContent(
   }
   @Composable
   fun options() {
-    DropdownMenu(
-      expanded = moreExpanded, onDismissRequest = { moreExpanded = false },
-      modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(),
-    ) {
+    menu(moreExpanded, { moreExpanded = false }) {
+      if (xmb) {
+        DropdownMenuItem(text = { Text(stringResource(R.string.sort)) }, onClick = {
+          moreExpanded = false
+          sortExpanded = true
+        })
+        if (!empty && state.kind != MediaKind.Audio) DropdownMenuItem(
+          text = { Text(stringResource(R.string.storage_review)) },
+          onClick = { moreExpanded = false; onReview() },
+        )
+        if (inBucket) DropdownMenuItem(text = { Text(stringResource(R.string.home)) },
+          onClick = { moreExpanded = false; onNavigateHome() })
+        HorizontalDivider()
+      }
       if (fixed || !empty) {
         Text(
           text = stringResource(R.string.media_grid_section),
@@ -433,9 +500,23 @@ internal fun MediaContent(
   }
   Scaffold(
     modifier = if (behavior == null) modifier else modifier.nestedScroll(behavior.nestedScrollConnection),
-    containerColor = FmMediaBg,
+    containerColor = if (xmb) Color.Transparent else FmMediaBg,
     snackbarHost = { SnackbarHost(snackbarHostState) },
     bottomBar = {
+      if (xmb && !searchActive) {
+        Row(Modifier.fillMaxWidth().navigationBarsPadding().horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp),
+          horizontalArrangement = Arrangement.End) {
+          if (rail && state.hasAccess && !empty && !state.busy) PromptKey(R.drawable.xmb_glyph_cross, R.string.quick_open) {
+            val index = grid.firstVisibleItemIndex
+            if (inBucket) state.items.getOrNull(index)?.let(onOpenItem)
+            else state.buckets.getOrNull(index)?.let { onOpenBucket(it.id) }
+          }
+          PromptKey(R.drawable.xmb_glyph_square, R.string.search) { searchActive = true }
+          PromptKey(R.drawable.xmb_glyph_triangle, R.string.more_options) { moreExpanded = true }
+        }
+        options()
+        order()
+      }
       if (metro && !searchActive) Box {
         MetroBar(menuOpen = moreExpanded, onMore = { moreExpanded = true }) {
           if (inBucket) MetroButton(R.string.home, onNavigateHome) { HomeBreadcrumbIcon() }
@@ -453,7 +534,22 @@ internal fun MediaContent(
     },
     topBar = {
       Column {
-        if (aero && !searchActive) {
+        if (xmb && !searchActive) {
+          Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 10.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = if (inBucket) onCloseBucket else onBack, modifier = Modifier.label(R.string.navigate_up)) {
+              Symbol(R.drawable.xmb_glyph_circle, Modifier.size(25.dp))
+            }
+            Symbol(state.kind.symbol(inBucket), Modifier.size(62.dp), glow = true)
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+              Text(state.selectedBucket?.name ?: stringResource(mediaTitleRes(state.kind)), Modifier.semantics { heading() },
+                style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+              val count = if (inBucket) state.items.size else state.buckets.size
+              Text(pluralStringResource(R.plurals.items_count, count, count), style = MaterialTheme.typography.bodyMedium,
+                color = Color.White.copy(.84f))
+            }
+          }
+        } else if (aero && !searchActive) {
           val icon = when (state.kind) {
             MediaKind.Image -> "PhotoLibrary"
             MediaKind.Audio -> "MusicNote"
@@ -557,7 +653,7 @@ internal fun MediaContent(
             actionIconContentColor = FmAppBarContent,
           ),
         )
-        if (!metro && !aero && state.selectedBucket != null && !searchActive) {
+        if (!xmb && !metro && !aero && state.selectedBucket != null && !searchActive) {
           Breadcrumb(state.kind, state.selectedBucket.name, backdrop, onNavigateHome, onCloseBucket)
         }
         if (state.loading || state.busy) LoadingBar(Modifier.fillMaxWidth())
@@ -576,6 +672,7 @@ internal fun MediaContent(
         empty -> CenteredMessage(stringResource(if (inBucket) R.string.media_empty_bucket else emptyRes(state.kind)))
         else -> LazyVerticalGrid(
           columns = when {
+            rail -> GridCells.Fixed(1)
             columns > 0 -> GridCells.Fixed(columns)
             metro -> GridCells.Adaptive(if (albums) 136.dp else 72.dp)
             albums -> GridCells.Adaptive(144.dp)
@@ -583,19 +680,27 @@ internal fun MediaContent(
             else -> GridCells.Adaptive(96.dp)
           },
           state = grid,
-          modifier = Modifier.widthIn(max = 760.dp).fillMaxSize().onSizeChanged { width = it.width }.then(pinch),
-          contentPadding = if (gallery && inBucket && !metro && !aero) PaddingValues(bottom = 8.dp)
+          modifier = Modifier.widthIn(max = 760.dp).fillMaxSize().onSizeChanged {
+            width = it.width
+            if (xmb) height = it.height
+          }.then(controls).then(pinch),
+          flingBehavior = if (rail) rememberSnapFlingBehavior(grid, SnapPosition.Start) else ScrollableDefaults.flingBehavior(),
+          contentPadding = if (rail) PaddingValues(start = 32.dp, top = 6.dp, end = 12.dp,
+            bottom = with(density) { (height.toDp() - 92.dp).coerceAtLeast(0.dp) })
+          else if (gallery && inBucket && !metro && !aero && !xmb) PaddingValues(bottom = 8.dp)
           else PaddingValues(start = inset, top = overlap + 8.dp, end = inset, bottom = 8.dp),
           horizontalArrangement = Arrangement.spacedBy(gap),
           verticalArrangement = Arrangement.spacedBy(if (gallery) gap else 12.dp),
         ) {
           if (inBucket) {
-            items(state.items, key = { it.id }) { item ->
-              MediaCell(item, state.kind, thumbnailSizePx, gallery, onOptions = onOptions) { onOpenItem(item) }
+            itemsIndexed(state.items, key = { _, it -> it.id }) { index, item ->
+              val active = if (rail) remember(grid, index) { derivedStateOf { grid.firstVisibleItemIndex == index } }.value else null
+              MediaCell(item, state.kind, thumbnailSizePx, gallery, onOptions = onOptions, active = active) { onOpenItem(item) }
             }
           } else {
-            items(state.buckets, key = { it.id }) { bucket ->
-              MediaCell(bucket.cover, state.kind, thumbnailSizePx, gallery, bucket, onOptions) {
+            itemsIndexed(state.buckets, key = { _, it -> it.id }) { index, bucket ->
+              val active = if (rail) remember(grid, index) { derivedStateOf { grid.firstVisibleItemIndex == index } }.value else null
+              MediaCell(bucket.cover, state.kind, thumbnailSizePx, gallery, bucket, onOptions, active) {
                 if (searchActive) closeSearch()
                 onOpenBucket(bucket.id)
               }
@@ -659,6 +764,12 @@ private fun Breadcrumb(
   }
 }
 
+private fun MediaKind.symbol(folder: Boolean) = when (this) {
+  MediaKind.Image -> if (folder) R.drawable.xmb_photo_folder else R.drawable.xmb_photo
+  MediaKind.Audio -> if (folder) R.drawable.xmb_music_folder else R.drawable.xmb_music
+  MediaKind.Video -> if (folder) R.drawable.xmb_video_folder else R.drawable.xmb_video
+}
+
 @Composable
 private fun MediaCell(
   item: MediaItem,
@@ -667,6 +778,7 @@ private fun MediaCell(
   gallery: Boolean,
   bucket: MediaBucket? = null,
   onOptions: (MediaItem, MediaBucket?) -> Unit,
+  active: Boolean? = null,
   onClick: () -> Unit,
 ) {
   val touch = Modifier.combinedClickable(
@@ -675,6 +787,53 @@ private fun MediaCell(
     onLongClick = { onOptions(item, bucket) },
   )
   val metro = LocalMetro.current
+  if (LocalXmb.current) {
+    val type = MaterialTheme.typography
+    val title = bucket?.name ?: item.name
+    val detail = when {
+      bucket != null -> pluralStringResource(R.plurals.items_count, bucket.count, bucket.count) + " · " +
+        remember(bucket) { formatSize(bucket.sizeBytes) }
+      item.durationMs > 0L -> formatDuration(item.durationMs) + " · " + formatSize(item.sizeBytes)
+      else -> formatSize(item.sizeBytes)
+    }
+    val shadow = Shadow(Color.Black.copy(.8f), Offset(1f, 2f), 5f)
+    if (active == null) {
+      Column(Modifier.fillMaxWidth().then(touch).semantics { text = AnnotatedString(title) }) {
+        MediaThumbnail(item, kind, sizePx, Modifier.fillMaxWidth().aspectRatio(1f).border(1.dp, Color.White.copy(.65f)).padding(1.dp))
+        if (bucket != null || kind != MediaKind.Image) {
+          Text(title, style = type.bodyMedium.copy(shadow = shadow), maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+          Text(detail, style = type.bodySmall.copy(shadow = shadow), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+      }
+      return
+    }
+    val emphasis by animateFloatAsState(if (active) 1f else 0f, if (xmbMotion()) tween(170) else snap())
+    Row(Modifier.fillMaxWidth().heightIn(min = 86.dp).then(touch), verticalAlignment = Alignment.CenterVertically) {
+      Box(Modifier.size(80.dp), contentAlignment = Alignment.Center) {
+        if (active) Spacer(Modifier.fillMaxSize().graphicsLayer { scaleX = 1.5f; scaleY = scaleX; alpha = emphasis }
+          .background(Brush.radialGradient(listOf(Color.White.copy(.43f), Color.Transparent))))
+        Box(Modifier.size(72.dp).graphicsLayer {
+          scaleX = .72f + emphasis * .28f
+          scaleY = scaleX
+          alpha = .85f + emphasis * .15f
+        }.border(2.dp, Color.White.copy(.95f), RoundedCornerShape(4.dp)).padding(2.dp)) {
+          MediaThumbnail(item, kind, 240, Modifier.fillMaxSize().clip(RoundedCornerShape(2.dp)))
+          Spacer(Modifier.fillMaxSize().background(Brush.verticalGradient(
+            0f to Color.White.copy(.18f), .38f to Color.Transparent, 1f to Color.Black.copy(.14f))))
+        }
+      }
+      Column(Modifier.weight(1f).padding(start = 12.dp, top = 5.dp, bottom = 5.dp)) {
+        Text(title, style = (if (active) type.titleLarge else type.bodyLarge).copy(shadow = shadow),
+          maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+        Text(detail, style = type.bodyMedium.copy(shadow = shadow), color = Color.White.copy(.86f),
+          maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+      IconButton(onClick = { onOptions(item, bucket) }, modifier = Modifier.label(R.string.more_options)) {
+        Symbol(R.drawable.xmb_glyph_triangle, Modifier.size(22.dp))
+      }
+    }
+    return
+  }
   if (LocalAero.current) {
     val type = MaterialTheme.typography
     Column(Modifier.fillMaxWidth().then(touch).padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -823,6 +982,8 @@ private fun MediaThumbnail(
         contentScale = ContentScale.Crop,
         modifier = Modifier.fillMaxSize(),
       )
+    } else if (LocalXmb.current) {
+      Symbol(kind.symbol(false), Modifier.fillMaxSize(.88f))
     } else CompositionLocalProvider(LocalContentColor provides if (metro) Color.White else LocalContentColor.current) {
       MediaKindGlyph(kind = kind, modifier = Modifier.size(36.dp))
     }

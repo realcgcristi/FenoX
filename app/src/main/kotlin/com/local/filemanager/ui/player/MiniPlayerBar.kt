@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.player
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Forward10
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import com.local.filemanager.ui.icons.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -35,6 +37,7 @@ import com.local.filemanager.playback.AudioPlaybackState
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
 
@@ -50,12 +53,14 @@ fun MiniPlayerBar(
     modifier.fillMaxWidth().ground().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
     contentAlignment = Alignment.Center,
   ) {
-    val shape = RoundedCornerShape(32.dp)
+    val xmb = LocalXmb.current
+    val shape = RoundedCornerShape(if (xmb) 2.dp else 32.dp)
     Surface(
       modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().crystal(shape),
       onClick = onOpen,
       shape = shape,
-      color = if (LocalGlass.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHighest,
+      color = if (LocalGlass.current) Color.Transparent else if (xmb) MaterialTheme.colorScheme.surfaceContainer
+        else MaterialTheme.colorScheme.surfaceContainerHighest,
     ) {
       Row(
         modifier = Modifier.padding(8.dp),
@@ -69,7 +74,13 @@ fun MiniPlayerBar(
             glyphFraction = 0.48f,
             modifier = Modifier.size(40.dp),
           )
-          if (state.durationMs > 0) {
+          if (xmb && state.durationMs > 0) {
+            LinearProgressIndicator(
+              progress = { (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) },
+              modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(2.dp),
+              color = Color.White, trackColor = Color.White.copy(.28f),
+            )
+          } else if (state.durationMs > 0) {
             CircularProgressIndicator(
               progress = { (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) },
               modifier = Modifier.size(48.dp),

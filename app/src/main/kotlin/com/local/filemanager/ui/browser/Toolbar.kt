@@ -139,6 +139,12 @@ internal fun Toolbar(
     Tool.Folder, Tool.File, Tool.Panes -> writable
     else -> true
   }
+  if (LocalXmb.current) {
+    XmbDock {
+      for (tool in tools) XmbCommand(tool, available(tool)) { perform(tool) }
+    }
+    return
+  }
   if (LocalAero.current) {
     AeroToolbar {
       for (tool in tools) {

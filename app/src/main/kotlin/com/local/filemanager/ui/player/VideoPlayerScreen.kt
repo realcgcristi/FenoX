@@ -100,6 +100,8 @@ import com.local.filemanager.data.formatDuration
 import com.local.filemanager.ui.icons.BackArrowGlyph
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
 import java.text.NumberFormat
 import kotlinx.coroutines.delay
@@ -147,6 +149,7 @@ fun VideoPlayerScreen(
   var fill by rememberSaveable { mutableStateOf(false) }
   var locked by rememberSaveable { mutableStateOf(false) }
   val glass = LocalGlass.current
+  val xmb = LocalXmb.current
 
   // Seek-bar scrubbing; non-null while the thumb is being dragged (0..1).
   var scrubFraction by remember { mutableStateOf<Float?>(null) }
@@ -464,8 +467,9 @@ fun VideoPlayerScreen(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           IconButton(onClick = onBack, modifier = Modifier.label(R.string.player_back)) {
-            BackArrowGlyph(tint = Color.White)
+            if (xmb) Symbol(R.drawable.xmb_glyph_circle, Modifier.size(25.dp)) else BackArrowGlyph(tint = Color.White)
           }
+          if (xmb && !wide) Symbol(R.drawable.xmb_video, Modifier.size(36.dp))
           Text(
             text = viewModel.title ?: stringResource(R.string.player_video_title),
             color = Color.White,
@@ -516,7 +520,7 @@ fun VideoPlayerScreen(
             contentColor = Color.White,
             disabledContentColor = Color.White.copy(alpha = 0.48f),
           )
-          val playShape = if (state.isPlaying) RoundedCornerShape(22.dp) else CircleShape
+          val playShape = if (xmb) RoundedCornerShape(4.dp) else if (state.isPlaying) RoundedCornerShape(22.dp) else CircleShape
           Row(
             modifier = Modifier.align(Alignment.Center).displayCutoutPadding().padding(bottom = if (wide) 0.dp else 48.dp),
             horizontalArrangement = Arrangement.spacedBy(20.dp),
@@ -745,7 +749,8 @@ private fun DragHintOverlay(hint: DragHint, modifier: Modifier = Modifier) {
 
 @Composable
 private fun Modifier.plate(shape: RoundedCornerShape = RoundedCornerShape(50)): Modifier =
-  if (LocalGlass.current) crystal(shape, dark = true) else clip(shape).background(Color.Black.copy(alpha = 0.72f))
+  if (LocalXmb.current) background(Brush.verticalGradient(listOf(Color(0xC1384555), Color(0xD709111B))), RoundedCornerShape(3.dp))
+  else if (LocalGlass.current) crystal(shape, dark = true) else clip(shape).background(Color.Black.copy(alpha = 0.72f))
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {
   is Activity -> this

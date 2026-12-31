@@ -13,7 +13,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 enum class Style(val title: String) {
-  Material("Material 3"), Glass("Liquid Glass"), Dots("Nothing OS"), Metro("Metro"), Aero("Aero")
+  Material("Material 3"), Glass("Liquid Glass"), Dots("Nothing OS"), Metro("Metro"), Aero("Aero"), Xmb("XMB")
 }
 
 enum class ThemeMode { System, Light, Dark, Amoled }
@@ -66,6 +66,13 @@ class SettingsStore private constructor(context: Context) {
   val accent = _accent.asStateFlow()
   private val _tint = MutableStateFlow(prefs.getInt("aero_tint", 0))
   val tint = _tint.asStateFlow()
+  private val _wave = MutableStateFlow(prefs.getInt("xmb_wave", 0).coerceIn(0, 6))
+  val wave = _wave.asStateFlow()
+
+  fun wave(index: Int) {
+    prefs.edit { putInt("xmb_wave", index) }
+    _wave.value = index
+  }
   private val _transparency = MutableStateFlow(prefs.getInt("aero_transparency", 0).coerceIn(0, 25))
   val transparency = _transparency.asStateFlow()
   private val _cover = MutableStateFlow(prefs.getBoolean("metro_cover", false))

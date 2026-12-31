@@ -275,6 +275,8 @@ fun ActionMenu(
       shape = shape, containerColor = Color.Transparent,
       content = content,
     )
+  } else if (LocalXmb.current) {
+    if (expanded) Options(onDismissRequest, content)
   } else if (LocalAero.current) {
     AeroMenu(expanded, onDismissRequest, content)
   } else if (LocalMetro.current) {

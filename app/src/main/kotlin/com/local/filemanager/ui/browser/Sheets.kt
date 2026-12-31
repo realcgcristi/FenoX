@@ -30,11 +30,21 @@ import com.local.filemanager.ui.theme.FmTextPrimary
 import com.local.filemanager.ui.theme.AeroDialog
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalMetro
+import com.local.filemanager.ui.theme.LocalXmb
+import com.local.filemanager.ui.theme.Options
 import com.local.filemanager.ui.theme.crystal
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+  if (LocalXmb.current) {
+    Options(dismiss) {
+      Text(title, Modifier.padding(14.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge,
+        maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+      content()
+    }
+    return
+  }
   if (LocalAero.current) {
     AeroDialog(title, dismiss, content = content)
     return
@@ -66,7 +76,7 @@ internal fun SheetAction(
   leadingIcon: @Composable () -> Unit,
   onClick: () -> Unit,
 ) {
-  val shape = RoundedCornerShape(if (LocalMetro.current) 0.dp else 18.dp)
+  val shape = RoundedCornerShape(if (LocalMetro.current || LocalXmb.current) 0.dp else 18.dp)
   val surface = if (LocalAero.current) Modifier.aeroPress(onClick).padding(horizontal = 8.dp, vertical = 7.dp)
     else Modifier.clip(shape).crystal(shape).clickable(role = Role.Button, onClick = onClick)
       .padding(horizontal = 16.dp, vertical = 10.dp)

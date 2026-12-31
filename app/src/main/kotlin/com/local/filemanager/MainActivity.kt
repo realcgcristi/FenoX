@@ -92,12 +92,13 @@ abstract class FenoXActivity : ComponentActivity() {
         if (appLanguage != attachedLanguage) recreate()
       }
 
+      val style by settings.style.collectAsStateWithLifecycle()
       SideEffect {
-        val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme }
+        val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme || style == Style.Xmb }
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
       }
 
-      val style by settings.style.collectAsStateWithLifecycle()
+      val wave by settings.wave.collectAsStateWithLifecycle()
       val opaque by settings.opaque.collectAsStateWithLifecycle()
       val accent by settings.accent.collectAsStateWithLifecycle()
       val tint by settings.tint.collectAsStateWithLifecycle()
@@ -105,6 +106,7 @@ abstract class FenoXActivity : ComponentActivity() {
       FileManagerTheme(
         darkTheme = darkTheme, glass = style == Style.Glass, dots = style == Style.Dots,
         metro = style == Style.Metro, accent = accent,
+        xmb = style == Style.Xmb, wave = wave,
         aero = style == Style.Aero, tint = tint, transparency = transparency,
         opaque = opaque, amoled = themeMode == ThemeMode.Amoled,
       ) {

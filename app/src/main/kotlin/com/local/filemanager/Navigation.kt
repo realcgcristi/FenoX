@@ -161,6 +161,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val transitionMode by settingsStore.transitionMode.collectAsStateWithLifecycle()
   val metro = LocalMetro.current
   val aero = LocalAero.current
+  val xmb = com.local.filemanager.ui.theme.LocalXmb.current
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
   val recovering = copyRecovery()
   Recovery()
@@ -245,6 +246,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val panel = LocalPanel.current
   val recent = { panel { close -> Opened(settingsStore, ::browse, ::open, close) } }
   val feedback = transferFeedback(transfers.isNotEmpty())
+  if (xmb) com.local.filemanager.ui.theme.Wave()
   val footer = showMiniPlayer || transfers.isNotEmpty() || showClipboard
   Column(modifier = Modifier.fillMaxSize()) {
     Box(
@@ -270,10 +272,10 @@ private fun Destinations(settingsStore: SettingsStore) {
         ),
         modifier = Modifier.fillMaxSize(),
         onBack = { goBack() },
-        transitionSpec = { transitionMode.screenTransition(direction, false, metro, aero, currentKey is Browser) },
-        popTransitionSpec = { transitionMode.screenTransition(direction, true, metro, aero, currentKey is Browser) },
+        transitionSpec = { transitionMode.screenTransition(direction, false, metro, aero, currentKey is Browser, xmb) },
+        popTransitionSpec = { transitionMode.screenTransition(direction, true, metro, aero, currentKey is Browser, xmb) },
         predictivePopTransitionSpec = { edge ->
-          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true, metro, aero, currentKey is Browser)
+          transitionMode.screenTransition(if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1, true, metro, aero, currentKey is Browser, xmb)
         },
         entryProvider =
           entryProvider {
@@ -462,9 +464,15 @@ private fun Destinations(settingsStore: SettingsStore) {
 }
 
 private fun TransitionMode.screenTransition(
-  direction: Int, back: Boolean, metro: Boolean, aero: Boolean, folder: Boolean,
+  direction: Int, back: Boolean, metro: Boolean, aero: Boolean, folder: Boolean, xmb: Boolean,
 ): ContentTransform {
   if (this == TransitionMode.Instant) return EnterTransition.None togetherWith ExitTransition.None
+  if (xmb) {
+    val sign = if (back) -direction else direction
+    val enter = slideInHorizontally(tween(265)) { sign * it / 3 } + fadeIn(tween(160, 90))
+    val exit = slideOutHorizontally(tween(190)) { -sign * it / 3 } + fadeOut(tween(135))
+    return enter togetherWith exit
+  }
   if (metro) return fadeIn(tween(105, 235)) togetherWith fadeOut(tween(110, 169))
   if (aero) {
     if (folder) return fadeIn(tween(155)) togetherWith fadeOut(tween(155))
