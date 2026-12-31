@@ -339,13 +339,17 @@ if flow == "upgrade":
 tap("Settings")
 find("Appearance")
 screen("settings")
-for _ in range(2):
+for _ in range(5):
+    if any(n.get("text") == "Check for updates" for n in window().iter("node")):
+        break
     swipe(370, 1320, 370, 380, 500)
 tap("Check for updates")
 find("Close")
 screen("updates")
 back()
-for _ in range(2):
+for _ in range(5):
+    if any(n.get("text") == "Appearance" for n in window().iter("node")):
+        break
     swipe(375, 460, 375, 1400, 450)
 tap("Liquid Glass")
 find("Reduce transparency")
