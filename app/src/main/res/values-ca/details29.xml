@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Desa les pestanyes, les vistes de carpetes i els panells dividits. Obrir un espai de treball substitueix les pestanyes públiques actuals.</string>
+    <string name="offline_schedule">Actualitza la còpia de només lectura en xarxes sense límit de dades. Els canvis no es retornen mai a l’origen.</string>
+    <string name="offline_login">En programar l’actualització, es desen les credencials xifrades en aquest dispositiu. Tria «Manual» per esborrar-les.</string>
+    <string name="offline_review">Falten fitxers a l’origen. Revisa’ls abans d’actualitzar manualment la còpia per treure’ls.</string>
+    <string name="universal_hint">Cerca en noms, etiquetes, documents, entrades d’arxius i detalls multimèdia. Activa «Imatges i fitxers PDF» per reconèixer text sense connexió.</string>
+    <string name="universal_limit">Els fitxers de les unitats connectades es llegeixen temporalment, fins a 16 MB per fitxer i 128 MB per cerca.</string>
+    <string name="zip_hint">Selecciona les entrades per canviar-ne el nom o suprimir-les. Importa fitxers a la carpeta actual.</string>
+    <string name="zip_replace">L’actualització mou el ZIP original a la paperera.</string>
+    <string name="meta_invalid">Els camps de text EXIF només admeten caràcters ASCII bàsics.</string>
+    <string name="video_limit">Prova una mida de destinació més gran o un clip més curt.</string>
+    <string name="video_save_error">No s’ha pogut exportar el clip. Comprova l’espai lliure i la compatibilitat amb el còdec.</string>
+    <string name="speech_error">No s’ha pogut transcriure l’àudio. Comprova el fitxer i la memòria disponible.</string>
+    <string name="speech_hint">Baixa l’idioma un sol cop. L’àudio es queda en aquest dispositiu. Toca una marca de temps per escoltar-lo.</string>
+    <string name="speech_none">No s’ha detectat cap veu. Comprova l’idioma i la pista d’àudio.</string>
+    <string name="custom_trash">Mou els originals a la paperera després de desar les imatges convertides</string>
+    <string name="audio_batch_hint">Només s’aplicaran a totes les pistes seleccionades els camps que modifiquis.</string>
+</resources>

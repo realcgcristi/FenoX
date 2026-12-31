@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Salve abas, visualizações de pastas e painéis divididos. Abrir um espaço de trabalho substitui suas abas públicas atuais.</string>
+    <string name="offline_schedule">Atualizar a cópia somente leitura em redes sem limite de dados. As alterações nunca são enviadas de volta à origem.</string>
+    <string name="offline_login">O agendamento salva as credenciais criptografadas neste dispositivo. Selecione “Manual” para apagá-las.</string>
+    <string name="offline_review">Alguns arquivos não estão mais na origem. Confira a lista antes de atualizar manualmente para removê-los desta cópia.</string>
+    <string name="universal_hint">Pesquise em nomes, tags, documentos, itens de arquivos compactados e detalhes de mídia. Ative “Imagens e PDFs” para reconhecer texto off-line.</string>
+    <string name="universal_limit">Os arquivos das unidades conectadas são lidos temporariamente, até 16 MB por arquivo e 128 MB por pesquisa.</string>
+    <string name="zip_hint">Selecione os itens para renomeá-los ou excluí-los. Importe arquivos para a pasta atual.</string>
+    <string name="zip_replace">A atualização move o ZIP original para a lixeira.</string>
+    <string name="meta_invalid">Os campos de texto EXIF só aceitam caracteres ASCII básicos.</string>
+    <string name="video_limit">Tente um tamanho de destino maior ou um clipe mais curto.</string>
+    <string name="video_save_error">Não foi possível exportar o clipe. Verifique o espaço livre e o suporte ao codec.</string>
+    <string name="speech_error">Não foi possível transcrever o áudio. Verifique o arquivo e a memória disponível.</string>
+    <string name="speech_hint">Baixe o idioma uma única vez. O áudio fica neste dispositivo. Toque em uma marca de tempo para ouvir.</string>
+    <string name="speech_none">Nenhuma fala detectada. Verifique o idioma e a faixa de áudio.</string>
+    <string name="custom_trash">Mover os originais para a lixeira após salvar as imagens convertidas</string>
+    <string name="audio_batch_hint">Só os campos alterados serão aplicados a todas as faixas selecionadas.</string>
+</resources>

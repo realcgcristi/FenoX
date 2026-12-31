@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">אפשר לשמור כרטיסיות, תצוגות תיקיות וחלוניות מפוצלות. פתיחת סביבת עבודה מחליפה את הכרטיסיות הציבוריות הנוכחיות.</string>
+    <string name="offline_schedule">רענון העותק לקריאה בלבד ברשתות ללא הגבלת נתונים. השינויים לעולם לא נשלחים בחזרה למקור.</string>
+    <string name="offline_login">בעת קביעת לוח זמנים פרטי הכניסה נשמרים במכשיר הזה באופן מוצפן. כדי למחוק אותם יש לבחור באפשרות ״ידני״.</string>
+    <string name="offline_review">חלק מהקבצים חסרים במקור. כדאי לבדוק אותם לפני הרענון הידני שיסיר אותם מהעותק הזה.</string>
+    <string name="universal_hint">חיפוש בשמות, בתגים, במסמכים, בפריטים בארכיונים ובפרטי מדיה. לזיהוי טקסט ללא אינטרנט יש להפעיל את ״תמונות וקובצי PDF״.</string>
+    <string name="universal_limit">קבצים בכוננים מחוברים נקראים באופן זמני, עד 16 MB לקובץ ועד 128 MB לחיפוש.</string>
+    <string name="zip_hint">אפשר לבחור פריטים כדי לשנות את שמם או למחוק אותם, ולייבא קבצים לתיקייה הנוכחית.</string>
+    <string name="zip_replace">העדכון מעביר את קובץ ה-ZIP המקורי לאשפה.</string>
+    <string name="meta_invalid">שדות הטקסט של EXIF תומכים רק בתווי ASCII בסיסיים.</string>
+    <string name="video_limit">כדאי לנסות גודל יעד גדול יותר או קטע קצר יותר.</string>
+    <string name="video_save_error">לא ניתן לייצא את הקטע. יש לבדוק את השטח הפנוי ואת התמיכה במקודד.</string>
+    <string name="speech_error">לא ניתן לתמלל את האודיו. יש לבדוק את הקובץ ואת הזיכרון הזמין.</string>
+    <string name="speech_hint">יש להוריד את השפה פעם אחת. האודיו נשאר במכשיר הזה. להאזנה יש להקיש על חותמת זמן.</string>
+    <string name="speech_none">לא זוהה דיבור. יש לבדוק את השפה ואת רצועת האודיו.</string>
+    <string name="custom_trash">העברת המקור לאשפה לאחר שמירת התמונות שהומרו</string>
+    <string name="audio_batch_hint">רק השדות ששונו יחולו על כל הרצועות שנבחרו.</string>
+</resources>

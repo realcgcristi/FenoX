@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">I-save ang mga tab, view ng folder, at hinating panel. Kapag nagbukas ka ng workspace, mapapalitan ang mga kasalukuyang pampublikong tab.</string>
+    <string name="offline_schedule">I-refresh ang kopyang nababasa lang sa mga network na walang limitasyon sa data. Hindi kailanman ibinabalik sa pinagmulan ang mga pagbabago.</string>
+    <string name="offline_login">Kapag nagtakda ka ng iskedyul, mase-save sa device na ito ang naka-encrypt na detalye sa pag-login. Piliin ang “Manu-mano” para burahin ito.</string>
+    <string name="offline_review">May mga file na wala na sa pinagmulan. Suriin ang mga ito bago manu-manong i-refresh para alisin sa kopyang ito.</string>
+    <string name="universal_hint">Maghanap sa mga pangalan, tag, dokumento, entry sa archive, at detalye ng media. I-on ang “Mga larawan at PDF” para makilala ang teksto kahit offline.</string>
+    <string name="universal_limit">Pansamantalang binabasa ang mga file sa mga nakakonektang drive, hanggang 16 MB bawat file at 128 MB bawat paghahanap.</string>
+    <string name="zip_hint">Piliin ang mga entry na papalitan ng pangalan o ide-delete. Mag-import ng mga file sa kasalukuyang folder.</string>
+    <string name="zip_replace">Ililipat sa Basurahan ang orihinal na ZIP kapag nag-update.</string>
+    <string name="meta_invalid">Mga karaniwang ASCII character lang ang puwede sa mga field ng teksto ng EXIF.</string>
+    <string name="video_limit">Subukan ang mas malaking target na laki o mas maikling clip.</string>
+    <string name="video_save_error">Hindi ma-export ang clip. Tingnan ang libreng espasyo at suporta sa codec.</string>
+    <string name="speech_error">Hindi maisalin sa teksto ang audio. Suriin ang file at ang available na memory.</string>
+    <string name="speech_hint">Isang beses lang i-download ang wika. Mananatili sa device na ito ang audio. Mag-tap ng timestamp para makinig.</string>
+    <string name="speech_none">Walang natukoy na pagsasalita. Suriin ang wika at audio track.</string>
+    <string name="custom_trash">Ilipat ang mga orihinal sa Basurahan matapos i-save ang mga na-convert na larawan</string>
+    <string name="audio_batch_hint">Mga binagong field lang ang ilalapat sa lahat ng napiling track.</string>
+</resources>

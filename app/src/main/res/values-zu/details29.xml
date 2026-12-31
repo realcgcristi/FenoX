@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Londoloza amathebhu, ukubukwa kwamafolda namafasitelana ahlukanisiwe. Ukuvula indawo yokusebenza kuzothatha indawo yamathebhu akho asesidlangalaleni amanje.</string>
+    <string name="offline_schedule">Vuselela ikhophi efundwayo kuphela kumanethiwekhi angenamkhawulo wedatha. Izinguquko azibuyiselwa emthonjeni.</string>
+    <string name="offline_login">Uma uhlela isikhathi, imininingwane yokungena igcinwa ibethelwe kule divayisi. Khetha okuthi “Ngokwakho” ukuze uyisuse.</string>
+    <string name="offline_review">Amanye amafayela awekho emthonjeni. Wabuyekeze ngaphambi kokuvuselela mathupha ukuze uwasuse kule khophi.</string>
+    <string name="universal_hint">Sesha emagameni, komaka, kumadokhumenti, kokuqukethwe kwengobo yomlando nasemininingwaneni yemidiya. Vula okuthi “Izithombe namafayela e-PDF” ukuze ubone umbhalo ungaxhunyiwe ku-inthanethi.</string>
+    <string name="universal_limit">Amafayela akumadrayivu axhunyiwe afundwa okwesikhashana, kufika ku-16 MB ifayela ngalinye naku-128 MB ukusesha ngakunye.</string>
+    <string name="zip_hint">Khetha izinto ukuze uziqambe kabusha noma uzisuse. Ngenisa amafayela kufolda yamanje.</string>
+    <string name="zip_replace">Ukubuyekeza kuhambisa ifayela le-ZIP langempela kudoti.</string>
+    <string name="meta_invalid">Izinkambu zombhalo ze-EXIF zamukela izinhlamvu eziyisisekelo ze-ASCII kuphela.</string>
+    <string name="video_limit">Zama usayizi ohlosiwe omkhulu noma isiqeshana esifushane.</string>
+    <string name="video_save_error">Ayikwazanga ukuthumela lesi siqeshana. Hlola indawo etholakalayo nokusekelwa kwekhodekhi.</string>
+    <string name="speech_error">Ayikwazanga ukuguqula lo msindo ube umbhalo. Hlola ifayela nememori etholakalayo.</string>
+    <string name="speech_hint">Landa ulimi kanye kuphela. Umsindo uhlala kule divayisi. Thepha isitembu sesikhathi ukuze ulalele.</string>
+    <string name="speech_none">Ayikho inkulumo etholakele. Hlola ulimi nethrekhi yomsindo.</string>
+    <string name="custom_trash">Hambisa okwangempela kudoti ngemva kokulondoloza izithombe eziguquliwe</string>
+    <string name="audio_batch_hint">Izinkambu ozishintshayo kuphela ezizosetshenziswa kuwo wonke amathrekhi akhethiwe.</string>
+</resources>

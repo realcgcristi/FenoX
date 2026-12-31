@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Uložte karty, zobrazenia priečinkov a rozdelenie panelov. Otvorením pracovného priestoru nahradíte aktuálne verejné karty.</string>
+    <string name="offline_schedule">Obnovovať kópiu iba na čítanie v sieťach bez dátového limitu. Zmeny sa nikdy neposielajú späť do zdroja.</string>
+    <string name="offline_login">Po nastavení plánu sa v zariadení uložia šifrované prihlasovacie údaje. Ak ich chcete vymazať, vyberte možnosť „Ručne“.</string>
+    <string name="offline_review">Niektoré súbory v zdroji chýbajú. Skontrolujte ich pred manuálnym obnovením, ktoré ich z tejto kópie odstráni.</string>
+    <string name="universal_hint">Vyhľadávajte v názvoch, štítkoch, dokumentoch, položkách archívov a podrobnostiach médií. Na rozpoznávanie textu offline zapnite možnosť „Obrázky a súbory PDF“.</string>
+    <string name="universal_limit">Súbory na pripojených diskoch sa čítajú dočasne, najviac 16 MB na súbor a 128 MB na vyhľadávanie.</string>
+    <string name="zip_hint">Vyberte položky na premenovanie alebo odstránenie. Importujte súbory do aktuálneho priečinka.</string>
+    <string name="zip_replace">Pri aktualizácii sa pôvodný súbor ZIP presunie do koša.</string>
+    <string name="meta_invalid">Textové polia EXIF podporujú iba základné znaky ASCII.</string>
+    <string name="video_limit">Skúste väčšiu cieľovú veľkosť alebo kratší klip.</string>
+    <string name="video_save_error">Klip sa nepodarilo exportovať. Skontrolujte voľné miesto a podporu kodeku.</string>
+    <string name="speech_error">Zvuk sa nepodarilo prepísať. Skontrolujte súbor a dostupnú pamäť.</string>
+    <string name="speech_hint">Jazyk stačí stiahnuť raz. Zvuk zostane v zariadení. Klepnutím na časovú značku spustíte prehrávanie.</string>
+    <string name="speech_none">Nezistila sa reč. Skontrolujte jazyk a zvukovú stopu.</string>
+    <string name="custom_trash">Po uložení skonvertovaných obrázkov presunúť originály do koša</string>
+    <string name="audio_batch_hint">Na všetky vybrané skladby sa použijú iba zmenené polia.</string>
+</resources>

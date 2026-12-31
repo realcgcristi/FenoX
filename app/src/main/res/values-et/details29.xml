@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Salvesta vahelehed, kaustavaated ja jagatud paanid. Tööruumi avamisel asendatakse praegused avalikud vahelehed.</string>
+    <string name="offline_schedule">Värskenda kirjutuskaitstud koopiat mahupiiranguta võrkudes. Muudatusi ei saadeta kunagi allikasse tagasi.</string>
+    <string name="offline_login">Ajastamisel salvestatakse sisselogimisandmed seadmesse krüptitult. Nende kustutamiseks vali „Käsitsi“.</string>
+    <string name="offline_review">Mõned failid puuduvad allikast. Vaata need üle enne käsitsi värskendamist, mis eemaldab need koopiast.</string>
+    <string name="universal_hint">Otsi nimedest, siltidest, dokumentidest, arhiivikirjetest ja meediaandmetest. Võrguühenduseta tekstituvastuseks lülita sisse „Pildid ja PDF-failid“.</string>
+    <string name="universal_limit">Ühendatud ketaste faile loetakse ajutiselt, kuni 16 MB faili ja 128 MB otsingu kohta.</string>
+    <string name="zip_hint">Vali kirjed, mida soovid ümber nimetada või kustutada. Impordi failid praegusse kausta.</string>
+    <string name="zip_replace">Värskendamisel teisaldatakse algne ZIP-fail prügikasti.</string>
+    <string name="meta_invalid">EXIF-i tekstiväljad toetavad ainult tavalisi ASCII-märke.</string>
+    <string name="video_limit">Proovi suuremat sihtmahtu või lühemat klippi.</string>
+    <string name="video_save_error">Klippi ei saanud eksportida. Kontrolli vaba ruumi ja kodeki tuge.</string>
+    <string name="speech_error">Heli ei saanud tekstiks teisendada. Kontrolli faili ja vaba mälu.</string>
+    <string name="speech_hint">Laadi keel alla üks kord. Heli jääb seadmesse. Kuulamiseks puuduta ajatemplit.</string>
+    <string name="speech_none">Kõnet ei tuvastatud. Kontrolli keelt ja helirada.</string>
+    <string name="custom_trash">Teisalda originaalid pärast teisendatud piltide salvestamist prügikasti</string>
+    <string name="audio_batch_hint">Kõigile valitud lugudele rakendatakse ainult muudetud välju.</string>
+</resources>

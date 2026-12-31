@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">保存标签页、文件夹视图和分栏布局。打开工作区会替换当前的公开标签页。</string>
+    <string name="offline_schedule">在不计流量的网络上刷新只读副本。更改绝不会传回源位置。</string>
+    <string name="offline_login">设置定时刷新后，登录信息会加密保存在此设备上。选择“手动”可将其清除。</string>
+    <string name="offline_review">源位置缺少部分文件。手动刷新会从此副本中移除这些文件，请先核对。</string>
+    <string name="universal_hint">搜索名称、标签、文档、压缩包内的项目和媒体详情。开启“图片和 PDF”即可离线识别文字。</string>
+    <string name="universal_limit">临时读取已连接存储设备上的文件，每个文件最多 16 MB，每次搜索最多 128 MB。</string>
+    <string name="zip_hint">选择要重命名或删除的项目。可将文件导入当前文件夹。</string>
+    <string name="zip_replace">更新时会将原始 ZIP 文件移至回收站。</string>
+    <string name="meta_invalid">EXIF 文本字段仅支持基本 ASCII 字符。</string>
+    <string name="video_limit">请尝试增大目标大小或缩短视频片段。</string>
+    <string name="video_save_error">无法导出此片段。请检查可用空间和编解码器支持情况。</string>
+    <string name="speech_error">无法转写此音频。请检查文件和可用内存。</string>
+    <string name="speech_hint">每种语言只需下载一次。音频保留在此设备上。点按时间戳即可收听。</string>
+    <string name="speech_none">未检测到语音。请检查语言和音轨。</string>
+    <string name="custom_trash">保存转换后的图片后，将原图移至回收站</string>
+    <string name="audio_batch_hint">只有修改过的字段才会应用到所有选中的音轨。</string>
+</resources>

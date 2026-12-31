@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Hifadhi vichupo, mionekano ya folda na vidirisha vilivyogawanywa. Kufungua eneo la kazi kutabadilisha vichupo vyako vya sasa vya umma.</string>
+    <string name="offline_schedule">Onyesha upya nakala ya kusoma tu kwenye mitandao isiyo na kikomo cha data. Mabadiliko hayarudishwi kamwe kwenye chanzo.</string>
+    <string name="offline_login">Ukiweka ratiba, maelezo ya kuingia katika akaunti huhifadhiwa kwa njia fiche kwenye kifaa hiki. Chagua “Mwenyewe” ili kuyafuta.</string>
+    <string name="offline_review">Baadhi ya faili hazipo kwenye chanzo. Zikague kabla ya kuonyesha upya mwenyewe ili kuziondoa kwenye nakala hii.</string>
+    <string name="universal_hint">Tafuta katika majina, lebo, hati, vipengee vya kumbukumbu na maelezo ya maudhui. Washa “Picha na faili za PDF” ili kutambua maandishi bila intaneti.</string>
+    <string name="universal_limit">Faili za hifadhi zilizounganishwa husomwa kwa muda, hadi MB 16 kwa kila faili na MB 128 kwa kila utafutaji.</string>
+    <string name="zip_hint">Chagua vipengee ili ubadilishe majina au uvifute. Leta faili kwenye folda ya sasa.</string>
+    <string name="zip_replace">Ukisasisha, faili asili ya ZIP itahamishiwa kwenye Tupio.</string>
+    <string name="meta_invalid">Sehemu za maandishi za EXIF zinakubali herufi za msingi za ASCII pekee.</string>
+    <string name="video_limit">Jaribu ukubwa lengwa mkubwa zaidi au klipu fupi zaidi.</string>
+    <string name="video_save_error">Imeshindikana kuhamisha klipu hii. Kagua nafasi iliyopo na uwezo wa kutumia kodeki.</string>
+    <string name="speech_error">Imeshindikana kubadili sauti hii kuwa maandishi. Kagua faili na kumbukumbu inayopatikana.</string>
+    <string name="speech_hint">Pakua lugha mara moja. Sauti husalia kwenye kifaa hiki. Gusa muhuri wa muda ili usikilize.</string>
+    <string name="speech_none">Hakuna usemi uliotambuliwa. Kagua lugha na wimbo wa sauti.</string>
+    <string name="custom_trash">Hamisha faili asili hadi kwenye Tupio baada ya kuhifadhi picha zilizobadilishwa</string>
+    <string name="audio_batch_hint">Sehemu utakazobadilisha pekee ndizo zitatumika kwa nyimbo zote zilizochaguliwa.</string>
+</resources>

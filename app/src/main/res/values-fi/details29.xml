@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Tallenna välilehdet, kansionäkymät ja jaetut ruudut. Työtilan avaaminen korvaa nykyiset julkiset välilehdet.</string>
+    <string name="offline_schedule">Päivitä vain luku -kopio verkoissa, joissa ei ole datarajaa. Muutoksia ei koskaan lähetetä takaisin lähteeseen.</string>
+    <string name="offline_login">Ajastus tallentaa kirjautumistiedot salattuina tälle laitteelle. Poista ne valitsemalla ”Manuaalisesti”.</string>
+    <string name="offline_review">Lähteestä puuttuu tiedostoja. Tarkista ne ennen manuaalista päivitystä, joka poistaa ne tästä kopiosta.</string>
+    <string name="universal_hint">Hae nimistä, tunnisteista, asiakirjoista, arkiston kohteista ja mediatiedoista. Ota ”Kuvat ja PDF-tiedostot” käyttöön, jos haluat tunnistaa tekstiä ilman verkkoyhteyttä.</string>
+    <string name="universal_limit">Yhdistettyjen asemien tiedostoja luetaan tilapäisesti, enintään 16 Mt tiedostoa ja 128 Mt hakua kohti.</string>
+    <string name="zip_hint">Valitse kohteet, jotka haluat nimetä uudelleen tai poistaa. Tuo tiedostoja nykyiseen kansioon.</string>
+    <string name="zip_replace">Päivitys siirtää alkuperäisen ZIP-tiedoston roskakoriin.</string>
+    <string name="meta_invalid">EXIF-tekstikentät tukevat vain tavallisia ASCII-merkkejä.</string>
+    <string name="video_limit">Kokeile suurempaa tavoitekokoa tai lyhyempää leikettä.</string>
+    <string name="video_save_error">Leikkeen vienti epäonnistui. Tarkista vapaa tila ja koodekkituki.</string>
+    <string name="speech_error">Äänen litterointi epäonnistui. Tarkista tiedosto ja käytettävissä oleva muisti.</string>
+    <string name="speech_hint">Lataa kieli kerran. Ääni pysyy tällä laitteella. Kuuntele napauttamalla aikaleimaa.</string>
+    <string name="speech_none">Puhetta ei havaittu. Tarkista kieli ja ääniraita.</string>
+    <string name="custom_trash">Siirrä alkuperäiset roskakoriin muunnettujen kuvien tallennuksen jälkeen</string>
+    <string name="audio_batch_hint">Vain muuttamasi kentät otetaan käyttöön kaikilla valituilla raidoilla.</string>
+</resources>

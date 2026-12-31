@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Lagre faner, mappevisninger og delte ruter. Når du åpner et arbeidsområde, erstattes de gjeldende offentlige fanene.</string>
+    <string name="offline_schedule">Oppdater den skrivebeskyttede kopien på nettverk uten datagrense. Endringer sendes aldri tilbake til kilden.</string>
+    <string name="offline_login">Ved planlegging lagres påloggingsopplysningene kryptert på denne enheten. Velg «Manuelt» for å slette dem.</string>
+    <string name="offline_review">Noen filer mangler i kilden. Se gjennom dem før du oppdaterer manuelt for å fjerne dem fra kopien.</string>
+    <string name="universal_hint">Søk i navn, etiketter, dokumenter, arkivoppføringer og mediedetaljer. Slå på «Bilder og PDF-filer» for frakoblet tekstgjenkjenning.</string>
+    <string name="universal_limit">Filer på tilkoblede stasjoner leses midlertidig, opptil 16 MB per fil og 128 MB per søk.</string>
+    <string name="zip_hint">Velg oppføringer for å gi dem nytt navn eller slette dem. Importer filer til gjeldende mappe.</string>
+    <string name="zip_replace">Ved oppdatering flyttes den opprinnelige ZIP-filen til papirkurven.</string>
+    <string name="meta_invalid">EXIF-tekstfelt støtter bare vanlige ASCII-tegn.</string>
+    <string name="video_limit">Prøv en større målstørrelse eller et kortere klipp.</string>
+    <string name="video_save_error">Kunne ikke eksportere klippet. Sjekk ledig plass og kodekstøtte.</string>
+    <string name="speech_error">Kunne ikke transkribere lyden. Sjekk filen og tilgjengelig minne.</string>
+    <string name="speech_hint">Last ned språket én gang. Lyden blir på denne enheten. Trykk på et tidsstempel for å lytte.</string>
+    <string name="speech_none">Ingen tale registrert. Sjekk språket og lydsporet.</string>
+    <string name="custom_trash">Flytt originalene til papirkurven etter at de konverterte bildene er lagret</string>
+    <string name="audio_batch_hint">Bare feltene du endrer, brukes på alle valgte spor.</string>
+</resources>

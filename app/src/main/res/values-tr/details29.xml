@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Sekmeleri, klasör görünümlerini ve bölünmüş panelleri kaydedin. Bir çalışma alanı açıldığında mevcut herkese açık sekmeler değiştirilir.</string>
+    <string name="offline_schedule">Salt okunur kopyayı kotasız ağlarda yenile. Değişiklikler hiçbir zaman kaynağa geri gönderilmez.</string>
+    <string name="offline_login">Zamanlama, giriş bilgilerini bu cihazda şifreli olarak saklar. Silmek için “Elle” seçeneğini belirleyin.</string>
+    <string name="offline_review">Bazı dosyalar kaynakta yok. Bu kopyadan kaldırmak için elle yenilemeden önce dosyaları gözden geçirin.</string>
+    <string name="universal_hint">Adlarda, etiketlerde, belgelerde, arşiv öğelerinde ve medya ayrıntılarında arayın. Çevrimdışı metin tanıma için “Resimler ve PDF’ler” seçeneğini açın.</string>
+    <string name="universal_limit">Bağlı sürücülerdeki dosyalar geçici olarak okunur. Sınır dosya başına 16 MB, arama başına 128 MB’tır.</string>
+    <string name="zip_hint">Yeniden adlandırmak veya silmek istediğiniz öğeleri seçin. Dosyaları geçerli klasöre aktarın.</string>
+    <string name="zip_replace">Güncelleme, özgün ZIP dosyasını çöp kutusuna taşır.</string>
+    <string name="meta_invalid">EXIF metin alanları yalnızca temel ASCII karakterlerini destekler.</string>
+    <string name="video_limit">Daha büyük bir hedef boyut veya daha kısa bir klip deneyin.</string>
+    <string name="video_save_error">Klip dışa aktarılamadı. Boş alanı ve codec desteğini kontrol edin.</string>
+    <string name="speech_error">Ses yazıya dökülemedi. Dosyayı ve kullanılabilir belleği kontrol edin.</string>
+    <string name="speech_hint">Dili bir kez indirin. Ses bu cihazda kalır. Dinlemek için zaman damgasına dokunun.</string>
+    <string name="speech_none">Konuşma algılanmadı. Dili ve ses parçasını kontrol edin.</string>
+    <string name="custom_trash">Dönüştürülen resimler kaydedildikten sonra özgün dosyaları çöp kutusuna taşı</string>
+    <string name="audio_batch_hint">Seçili tüm parçalara yalnızca değiştirdiğiniz alanlar uygulanır.</string>
+</resources>

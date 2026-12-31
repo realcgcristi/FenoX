@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">ትሮችን፣ የአቃፊ እይታዎችንና የተከፈሉ ክፍሎችን ያስቀምጡ። የሥራ ቦታ ሲከፍቱ የአሁኑ ይፋዊ ትሮች ይተካሉ።</string>
+    <string name="offline_schedule">የንባብ ብቻ ቅጂውን የውሂብ ገደብ በሌላቸው አውታረ መረቦች ላይ ያድሱ። ለውጦች ወደ ምንጩ ፈጽሞ አይላኩም።</string>
+    <string name="offline_login">መርሐግብር ሲያዘጋጁ የመግቢያ መረጃዎ ተመስጥሮ በዚህ መሣሪያ ላይ ይቀመጣል። ለመሰረዝ «በእጅ» ይምረጡ።</string>
+    <string name="offline_review">አንዳንድ ፋይሎች በምንጩ ላይ የሉም። በእጅ ሲያድሱ ከዚህ ቅጂ ስለሚወገዱ መጀመሪያ ይገምግሟቸው።</string>
+    <string name="universal_hint">በስሞች፣ መለያዎች፣ ሰነዶች፣ የማኅደር ይዘትና የሚዲያ ዝርዝሮች ውስጥ ይፈልጉ። ያለ በይነመረብ ጽሑፍ ለመለየት «ምስሎች እና የPDF ፋይሎች» ያብሩ።</string>
+    <string name="universal_limit">በተገናኙ ድራይቮች ላይ ያሉ ፋይሎች ለጊዜው ይነበባሉ። በአንድ ፋይል እስከ 16 MB እና በአንድ ፍለጋ እስከ 128 MB።</string>
+    <string name="zip_hint">ስማቸውን ለመቀየር ወይም ለመሰረዝ ንጥሎችን ይምረጡ። ፋይሎችን ወደ አሁኑ አቃፊ ያስገቡ።</string>
+    <string name="zip_replace">ሲያዘምኑ ዋናው የZIP ፋይል ወደ መጣያ ይዛወራል።</string>
+    <string name="meta_invalid">የEXIF ጽሑፍ መስኮች መሠረታዊ የASCII ቁምፊዎችን ብቻ ይቀበላሉ።</string>
+    <string name="video_limit">የታለመውን መጠን ያሳድጉ ወይም አጠር ያለ ቅንጥብ ይሞክሩ።</string>
+    <string name="video_save_error">ቅንጥቡን መላክ አልተቻለም። ነፃ ቦታና የኮዴክ ድጋፍ ያረጋግጡ።</string>
+    <string name="speech_error">ድምፁን ወደ ጽሑፍ መቀየር አልተቻለም። ፋይሉንና ያለውን ማህደረ ትውስታ ያረጋግጡ።</string>
+    <string name="speech_hint">ቋንቋውን አንድ ጊዜ ያውርዱ። ድምፁ በዚህ መሣሪያ ላይ ይቆያል። ለማዳመጥ የጊዜ ምልክት ይንኩ።</string>
+    <string name="speech_none">ንግግር አልተገኘም። ቋንቋውንና የድምፅ ትራኩን ያረጋግጡ።</string>
+    <string name="custom_trash">የተቀየሩትን ምስሎች ካስቀመጡ በኋላ ዋናዎቹን ወደ መጣያ ያዛውሩ</string>
+    <string name="audio_batch_hint">በተመረጡት ትራኮች ሁሉ ላይ የሚተገበሩት የለወጧቸው መስኮች ብቻ ናቸው።</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Uložte karty, zobrazení složek a rozdělení panelů. Otevřením pracovního prostoru nahradíte aktuální veřejné karty.</string>
+    <string name="offline_schedule">Aktualizovat kopii jen pro čtení v sítích bez datového limitu. Změny se nikdy neposílají zpět ke zdroji.</string>
+    <string name="offline_login">Při nastavení plánu se v zařízení uloží zašifrované přihlašovací údaje. Chcete-li je smazat, vyberte „Ručně“.</string>
+    <string name="offline_review">Některé soubory ve zdroji chybí. Zkontrolujte je před ruční aktualizací, která je z této kopie odstraní.</string>
+    <string name="universal_hint">Vyhledávejte v názvech, štítcích, dokumentech, položkách archivů a údajích o médiích. Pro rozpoznávání textu offline zapněte „Obrázky a soubory PDF“.</string>
+    <string name="universal_limit">Soubory na připojených discích se čtou dočasně, nejvýše 16 MB na soubor a 128 MB na vyhledávání.</string>
+    <string name="zip_hint">Vyberte položky k přejmenování nebo odstranění. Importujte soubory do aktuální složky.</string>
+    <string name="zip_replace">Při aktualizaci se původní soubor ZIP přesune do koše.</string>
+    <string name="meta_invalid">Textová pole EXIF podporují jen základní znaky ASCII.</string>
+    <string name="video_limit">Zkuste větší cílovou velikost nebo kratší klip.</string>
+    <string name="video_save_error">Klip se nepodařilo exportovat. Zkontrolujte volné místo a podporu kodeku.</string>
+    <string name="speech_error">Zvuk se nepodařilo přepsat. Zkontrolujte soubor a dostupnou paměť.</string>
+    <string name="speech_hint">Jazyk stačí stáhnout jednou. Zvuk zůstane v zařízení. Klepnutím na časovou značku spustíte přehrávání.</string>
+    <string name="speech_none">Nebyla rozpoznána řeč. Zkontrolujte jazyk a zvukovou stopu.</string>
+    <string name="custom_trash">Po uložení převedených obrázků přesunout originály do koše</string>
+    <string name="audio_batch_hint">Na všechny vybrané skladby se použijí pouze změněná pole.</string>
+</resources>

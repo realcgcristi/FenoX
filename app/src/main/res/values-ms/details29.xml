@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Simpan tab, paparan folder dan anak tetingkap terbahagi. Membuka ruang kerja akan menggantikan tab awam semasa.</string>
+    <string name="offline_schedule">Muat semula salinan baca sahaja pada rangkaian tanpa had data. Perubahan tidak akan dihantar semula ke sumber.</string>
+    <string name="offline_login">Penjadualan menyimpan butiran log masuk yang disulitkan pada peranti ini. Pilih “Manual” untuk memadamkannya.</string>
+    <string name="offline_review">Sesetengah fail tiada di sumber. Semak fail tersebut sebelum memuat semula secara manual untuk mengalih keluarnya daripada salinan ini.</string>
+    <string name="universal_hint">Cari nama, teg, dokumen, entri arkib dan butiran media. Hidupkan “Imej dan PDF” untuk pengecaman teks luar talian.</string>
+    <string name="universal_limit">Fail pada pemacu yang disambungkan dibaca buat sementara waktu, sehingga 16 MB setiap fail dan 128 MB setiap carian.</string>
+    <string name="zip_hint">Pilih entri untuk menamakan semula atau memadamkannya. Import fail ke folder semasa.</string>
+    <string name="zip_replace">Kemas kini mengalihkan ZIP asal ke Sampah.</string>
+    <string name="meta_invalid">Medan teks EXIF hanya menyokong aksara ASCII asas.</string>
+    <string name="video_limit">Cuba saiz sasaran yang lebih besar atau klip yang lebih pendek.</string>
+    <string name="video_save_error">Klip tidak dapat dieksport. Semak ruang kosong dan sokongan kodek.</string>
+    <string name="speech_error">Audio tidak dapat ditranskripsikan. Semak fail dan memori yang tersedia.</string>
+    <string name="speech_hint">Muat turun bahasa sekali sahaja. Audio kekal pada peranti ini. Ketik cap masa untuk mendengar.</string>
+    <string name="speech_none">Tiada pertuturan dikesan. Semak bahasa dan runut audio.</string>
+    <string name="custom_trash">Alihkan fail asal ke Sampah selepas menyimpan imej yang ditukar</string>
+    <string name="audio_batch_hint">Hanya medan yang anda ubah akan digunakan pada semua runut yang dipilih.</string>
+</resources>

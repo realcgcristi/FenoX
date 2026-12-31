@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Salva schede, viste delle cartelle e riquadri divisi. Aprendo un’area di lavoro sostituisci le schede pubbliche attuali.</string>
+    <string name="offline_schedule">Aggiorna la copia di sola lettura su reti non a consumo. Le modifiche non vengono mai inviate all’origine.</string>
+    <string name="offline_login">La pianificazione salva le credenziali cifrate su questo dispositivo. Scegli «Manuale» per cancellarle.</string>
+    <string name="offline_review">Alcuni file mancano all’origine. Controllali prima di aggiornare manualmente la copia per rimuoverli.</string>
+    <string name="universal_hint">Cerca in nomi, tag, documenti, voci degli archivi e dettagli multimediali. Attiva «Immagini e PDF» per riconoscere il testo offline.</string>
+    <string name="universal_limit">I file delle unità connesse vengono letti temporaneamente, fino a 16 MB per file e 128 MB per ricerca.</string>
+    <string name="zip_hint">Seleziona le voci da rinominare o eliminare. Importa file nella cartella corrente.</string>
+    <string name="zip_replace">L’aggiornamento sposta lo ZIP originale nel cestino.</string>
+    <string name="meta_invalid">I campi di testo EXIF accettano solo caratteri ASCII di base.</string>
+    <string name="video_limit">Prova con una dimensione di destinazione maggiore o un filmato più breve.</string>
+    <string name="video_save_error">Impossibile esportare il filmato. Controlla lo spazio libero e il supporto del codec.</string>
+    <string name="speech_error">Impossibile trascrivere l’audio. Controlla il file e la memoria disponibile.</string>
+    <string name="speech_hint">Scarica la lingua una sola volta. L’audio rimane sul dispositivo. Tocca un riferimento temporale per ascoltare.</string>
+    <string name="speech_none">Nessuna voce rilevata. Controlla la lingua e la traccia audio.</string>
+    <string name="custom_trash">Sposta gli originali nel cestino dopo aver salvato le immagini convertite</string>
+    <string name="audio_batch_hint">Solo i campi modificati verranno applicati a tutte le tracce selezionate.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">儲存分頁、資料夾檢視方式和分割窗格。開啟工作區會取代目前的公開分頁。</string>
+    <string name="offline_schedule">使用不計流量的網路更新唯讀副本。變更絕不會傳回來源。</string>
+    <string name="offline_login">設定排程後，登入資訊會加密儲存在這部裝置上。選取「手動」即可清除。</string>
+    <string name="offline_review">來源缺少部分檔案。手動更新會從這份副本移除這些檔案，請先確認。</string>
+    <string name="universal_hint">搜尋名稱、標籤、文件、壓縮檔內的項目和媒體詳細資料。開啟「圖片與 PDF」即可離線辨識文字。</string>
+    <string name="universal_limit">暫時讀取已連接磁碟上的檔案，每個檔案上限為 16 MB，每次搜尋上限為 128 MB。</string>
+    <string name="zip_hint">選取要重新命名或刪除的項目。可將檔案匯入目前的資料夾。</string>
+    <string name="zip_replace">更新時會將原始 ZIP 檔移至垃圾桶。</string>
+    <string name="meta_invalid">EXIF 文字欄位僅支援基本 ASCII 字元。</string>
+    <string name="video_limit">請嘗試增加目標大小或縮短影片片段。</string>
+    <string name="video_save_error">無法匯出此片段。請檢查可用空間和編解碼器支援情形。</string>
+    <string name="speech_error">無法將音訊轉為文字。請檢查檔案和可用記憶體。</string>
+    <string name="speech_hint">每種語言只需下載一次。音訊會留在這部裝置上。輕觸時間戳記即可聆聽。</string>
+    <string name="speech_none">未偵測到語音。請檢查語言和音軌。</string>
+    <string name="custom_trash">儲存轉換後的圖片後，將原圖移至垃圾桶</string>
+    <string name="audio_batch_hint">只有修改過的欄位會套用至所有選取的音軌。</string>
+</resources>

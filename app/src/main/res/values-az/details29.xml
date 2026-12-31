@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Vərəqləri, qovluq görünüşlərini və bölünmüş panelləri yadda saxlayın. İş sahəsi açıldıqda cari ictimai vərəqlər əvəzlənir.</string>
+    <string name="offline_schedule">Yalnız oxumaq üçün olan nüsxəni trafik limiti olmayan şəbəkələrdə yenilə. Dəyişikliklər heç vaxt mənbəyə göndərilmir.</string>
+    <string name="offline_login">Cədvəl qurduqda giriş məlumatları bu cihazda şifrələnmiş şəkildə saxlanır. Silmək üçün “Əl ilə” seçin.</string>
+    <string name="offline_review">Bəzi fayllar mənbədə yoxdur. Bu nüsxədən silmək üçün əl ilə yeniləməzdən əvvəl onları nəzərdən keçirin.</string>
+    <string name="universal_hint">Adlarda, etiketlərdə, sənədlərdə, arxiv elementlərində və media məlumatlarında axtarın. Oflayn mətn tanıma üçün “Şəkillər və PDF faylları” seçimini aktiv edin.</string>
+    <string name="universal_limit">Qoşulmuş disklərdəki fayllar müvəqqəti oxunur. Hər fayl üçün 16 MB, hər axtarış üçün 128 MB həddi var.</string>
+    <string name="zip_hint">Adını dəyişmək və ya silmək istədiyiniz elementləri seçin. Faylları cari qovluğa idxal edin.</string>
+    <string name="zip_replace">Yeniləmə zamanı ilkin ZIP faylı zibil qutusuna köçürülür.</string>
+    <string name="meta_invalid">EXIF mətn sahələri yalnız əsas ASCII simvollarını dəstəkləyir.</string>
+    <string name="video_limit">Daha böyük hədəf ölçüsü və ya daha qısa klip sınayın.</string>
+    <string name="video_save_error">Klip ixrac edilmədi. Boş yeri və kodek dəstəyini yoxlayın.</string>
+    <string name="speech_error">Səsi mətnə çevirmək olmadı. Faylı və mövcud yaddaşı yoxlayın.</string>
+    <string name="speech_hint">Dili bir dəfə endirin. Səs bu cihazda qalır. Dinləmək üçün vaxt nişanına toxunun.</string>
+    <string name="speech_none">Nitq aşkarlanmadı. Dili və səs trekini yoxlayın.</string>
+    <string name="custom_trash">Çevrilmiş şəkilləri saxladıqdan sonra orijinalları zibil qutusuna köçür</string>
+    <string name="audio_batch_hint">Bütün seçilmiş treklərə yalnız dəyişdirdiyiniz sahələr tətbiq olunacaq.</string>
+</resources>

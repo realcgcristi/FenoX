@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Spremite kartice, prikaze mapa i podijeljena okna. Otvaranje radnog prostora zamjenjuje trenutačne javne kartice.</string>
+    <string name="offline_schedule">Osvježavaj kopiju samo za čitanje na mrežama bez ograničenja podatkovnog prometa. Promjene se nikad ne šalju natrag na izvor.</string>
+    <string name="offline_login">Zakazivanjem se na uređaju spremaju šifrirani podaci za prijavu. Odaberite „Ručno” da biste ih izbrisali.</string>
+    <string name="offline_review">Na izvoru nedostaju neke datoteke. Pregledajte ih prije nego što ih ručnim osvježavanjem uklonite iz ove kopije.</string>
+    <string name="universal_hint">Pretražujte nazive, oznake, dokumente, stavke arhiva i pojedinosti o medijima. Uključite „Slike i PDF datoteke” za izvanmrežno prepoznavanje teksta.</string>
+    <string name="universal_limit">Datoteke na povezanim pogonima čitaju se privremeno, do 16 MB po datoteci i 128 MB po pretraživanju.</string>
+    <string name="zip_hint">Odaberite stavke da biste ih preimenovali ili izbrisali. Uvezite datoteke u trenutačnu mapu.</string>
+    <string name="zip_replace">Ažuriranjem se izvorna ZIP datoteka premješta u otpad.</string>
+    <string name="meta_invalid">Tekstna polja EXIF podržavaju samo osnovne ASCII znakove.</string>
+    <string name="video_limit">Pokušajte s većom ciljnom veličinom ili kraćim isječkom.</string>
+    <string name="video_save_error">Nije moguće izvesti isječak. Provjerite slobodan prostor i podršku za kodek.</string>
+    <string name="speech_error">Nije moguće transkribirati zvuk. Provjerite datoteku i dostupnu memoriju.</string>
+    <string name="speech_hint">Preuzmite jezik jednom. Zvuk ostaje na uređaju. Dodirnite vremensku oznaku za slušanje.</string>
+    <string name="speech_none">Govor nije prepoznat. Provjerite jezik i zvučni zapis.</string>
+    <string name="custom_trash">Premjesti izvornike u otpad nakon spremanja pretvorenih slika</string>
+    <string name="audio_batch_hint">Na sve odabrane pjesme primijenit će se samo izmijenjena polja.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Spara flikar, mappvyer och delade paneler. När du öppnar en arbetsyta ersätts dina nuvarande offentliga flikar.</string>
+    <string name="offline_schedule">Uppdatera den skrivskyddade kopian i nätverk utan datagräns. Ändringar skickas aldrig tillbaka till källan.</string>
+    <string name="offline_login">Vid schemaläggning sparas inloggningsuppgifterna krypterade på enheten. Välj ”Manuellt” för att ta bort dem.</string>
+    <string name="offline_review">Vissa filer saknas i källan. Granska dem innan du uppdaterar manuellt för att ta bort dem från kopian.</string>
+    <string name="universal_hint">Sök i namn, taggar, dokument, arkivposter och medieuppgifter. Aktivera ”Bilder och PDF-filer” för att känna igen text offline.</string>
+    <string name="universal_limit">Filer på anslutna enheter läses tillfälligt, upp till 16 MB per fil och 128 MB per sökning.</string>
+    <string name="zip_hint">Markera poster för att byta namn på dem eller ta bort dem. Importera filer till den aktuella mappen.</string>
+    <string name="zip_replace">Vid uppdatering flyttas den ursprungliga ZIP-filen till papperskorgen.</string>
+    <string name="meta_invalid">EXIF-textfält stöder bara vanliga ASCII-tecken.</string>
+    <string name="video_limit">Prova en större målstorlek eller ett kortare klipp.</string>
+    <string name="video_save_error">Det gick inte att exportera klippet. Kontrollera ledigt utrymme och kodekstöd.</string>
+    <string name="speech_error">Det gick inte att transkribera ljudet. Kontrollera filen och tillgängligt minne.</string>
+    <string name="speech_hint">Ladda ned språket en gång. Ljudet stannar på enheten. Tryck på en tidsstämpel för att lyssna.</string>
+    <string name="speech_none">Inget tal upptäcktes. Kontrollera språket och ljudspåret.</string>
+    <string name="custom_trash">Flytta originalen till papperskorgen när de konverterade bilderna har sparats</string>
+    <string name="audio_batch_hint">Bara de fält du ändrar tillämpas på alla markerade spår.</string>
+</resources>

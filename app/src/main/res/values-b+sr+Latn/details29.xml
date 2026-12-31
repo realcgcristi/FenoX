@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Sačuvajte kartice, prikaze fascikli i podeljene panele. Otvaranje radnog prostora zamenjuje trenutne javne kartice.</string>
+    <string name="offline_schedule">Osvežavaj kopiju samo za čitanje na mrežama bez ograničenja prenosa podataka. Izmene se nikad ne šalju nazad na izvor.</string>
+    <string name="offline_login">Zakazivanjem se na uređaju čuvaju šifrovani podaci za prijavljivanje. Izaberite „Ručno“ da ih izbrišete.</string>
+    <string name="offline_review">Na izvoru nedostaju neke datoteke. Pregledajte ih pre nego što ih ručnim osvežavanjem uklonite iz ove kopije.</string>
+    <string name="universal_hint">Pretražujte nazive, oznake, dokumente, stavke arhiva i detalje o medijima. Uključite „Slike i PDF datoteke“ za prepoznavanje teksta bez interneta.</string>
+    <string name="universal_limit">Datoteke na povezanim diskovima čitaju se privremeno, do 16 MB po datoteci i 128 MB po pretrazi.</string>
+    <string name="zip_hint">Izaberite stavke da biste ih preimenovali ili izbrisali. Uvezite datoteke u trenutnu fasciklu.</string>
+    <string name="zip_replace">Ažuriranje premešta originalnu ZIP arhivu u otpad.</string>
+    <string name="meta_invalid">Tekstualna EXIF polja podržavaju samo osnovne ASCII znakove.</string>
+    <string name="video_limit">Probajte veću ciljnu veličinu ili kraći snimak.</string>
+    <string name="video_save_error">Izvoz snimka nije uspeo. Proverite slobodan prostor i podršku za kodek.</string>
+    <string name="speech_error">Transkripcija zvuka nije uspela. Proverite datoteku i dostupnu memoriju.</string>
+    <string name="speech_hint">Preuzmite jezik jednom. Zvuk ostaje na uređaju. Dodirnite vremensku oznaku da biste slušali.</string>
+    <string name="speech_none">Govor nije otkriven. Proverite jezik i zvučni zapis.</string>
+    <string name="custom_trash">Premesti originale u otpad posle čuvanja konvertovanih slika</string>
+    <string name="audio_batch_hint">Samo izmenjena polja će se primeniti na sve izabrane numere.</string>
+</resources>

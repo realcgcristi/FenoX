@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Zapisz karty, widoki folderów i podział na panele. Otwarcie obszaru roboczego zastąpi bieżące karty publiczne.</string>
+    <string name="offline_schedule">Odświeżaj kopię tylko do odczytu w sieciach bez limitu danych. Zmiany nigdy nie są wysyłane do źródła.</string>
+    <string name="offline_login">Ustawienie harmonogramu zapisuje na urządzeniu zaszyfrowane dane logowania. Wybierz „Ręcznie”, aby je usunąć.</string>
+    <string name="offline_review">W źródle brakuje niektórych plików. Sprawdź je przed ręcznym odświeżeniem, które usunie je z tej kopii.</string>
+    <string name="universal_hint">Szukaj w nazwach, tagach, dokumentach, wpisach archiwów i szczegółach multimediów. Włącz „Obrazy i pliki PDF”, aby rozpoznawać tekst offline.</string>
+    <string name="universal_limit">Pliki z podłączonych dysków są odczytywane tymczasowo, do 16 MB na plik i 128 MB na wyszukiwanie.</string>
+    <string name="zip_hint">Wybierz elementy, aby zmienić ich nazwy lub je usunąć. Zaimportuj pliki do bieżącego folderu.</string>
+    <string name="zip_replace">Aktualizacja przenosi oryginalny plik ZIP do kosza.</string>
+    <string name="meta_invalid">Pola tekstowe EXIF obsługują tylko podstawowe znaki ASCII.</string>
+    <string name="video_limit">Spróbuj zwiększyć rozmiar docelowy lub skrócić klip.</string>
+    <string name="video_save_error">Nie udało się wyeksportować klipu. Sprawdź wolne miejsce i obsługę kodeka.</string>
+    <string name="speech_error">Nie udało się zapisać mowy jako tekstu. Sprawdź plik i dostępną pamięć.</string>
+    <string name="speech_hint">Pobierz język raz. Nagranie pozostaje na urządzeniu. Dotknij znacznika czasu, aby posłuchać.</string>
+    <string name="speech_none">Nie wykryto mowy. Sprawdź język i ścieżkę audio.</string>
+    <string name="custom_trash">Przenieś oryginały do kosza po zapisaniu przekonwertowanych obrazów</string>
+    <string name="audio_batch_hint">Tylko zmienione pola zostaną zastosowane do wszystkich wybranych utworów.</string>
+</resources>

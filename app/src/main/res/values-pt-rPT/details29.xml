@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Guarde abas, vistas de pastas e painéis divididos. Abrir uma área de trabalho substitui as abas públicas atuais.</string>
+    <string name="offline_schedule">Atualizar a cópia só de leitura em redes sem limite de dados. As alterações nunca são enviadas para a origem.</string>
+    <string name="offline_login">O agendamento guarda as credenciais encriptadas neste dispositivo. Selecione «Manual» para as apagar.</string>
+    <string name="offline_review">Faltam ficheiros na origem. Reveja-os antes de atualizar manualmente a cópia para os remover.</string>
+    <string name="universal_hint">Pesquise em nomes, etiquetas, documentos, entradas de arquivos comprimidos e detalhes multimédia. Ative «Imagens e PDFs» para reconhecer texto offline.</string>
+    <string name="universal_limit">Os ficheiros das unidades ligadas são lidos temporariamente, até 16 MB por ficheiro e 128 MB por pesquisa.</string>
+    <string name="zip_hint">Selecione as entradas a mudar de nome ou eliminar. Importe ficheiros para a pasta atual.</string>
+    <string name="zip_replace">A atualização move o ZIP original para a reciclagem.</string>
+    <string name="meta_invalid">Os campos de texto EXIF só aceitam carateres ASCII básicos.</string>
+    <string name="video_limit">Experimente um tamanho final maior ou um clipe mais curto.</string>
+    <string name="video_save_error">Não foi possível exportar o clipe. Verifique o espaço livre e a compatibilidade com o codec.</string>
+    <string name="speech_error">Não foi possível transcrever o áudio. Verifique o ficheiro e a memória disponível.</string>
+    <string name="speech_hint">Transfira o idioma uma só vez. O áudio permanece neste dispositivo. Toque numa marca temporal para ouvir.</string>
+    <string name="speech_none">Não foi detetada fala. Verifique o idioma e a faixa de áudio.</string>
+    <string name="custom_trash">Mover os originais para a reciclagem após guardar as imagens convertidas</string>
+    <string name="audio_batch_hint">Apenas os campos alterados serão aplicados a todas as faixas selecionadas.</string>
+</resources>

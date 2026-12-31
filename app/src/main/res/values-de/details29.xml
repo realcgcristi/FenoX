@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Speichere Tabs, Ordneransichten und geteilte Fenster. Beim Öffnen eines Arbeitsbereichs werden die aktuellen öffentlichen Tabs ersetzt.</string>
+    <string name="offline_schedule">Schreibgeschützte Kopie in ungetakteten Netzwerken aktualisieren. Änderungen werden nie an die Quelle zurückgesendet.</string>
+    <string name="offline_login">Bei der Zeitplanung werden die Anmeldedaten verschlüsselt auf diesem Gerät gespeichert. Wähle „Manuell“, um sie zu löschen.</string>
+    <string name="offline_review">An der Quelle fehlen Dateien. Prüfe sie, bevor du sie durch manuelles Aktualisieren aus dieser Kopie entfernst.</string>
+    <string name="universal_hint">Durchsuche Namen, Tags, Dokumente, Archiveinträge und Mediendetails. Aktiviere „Bilder und PDFs“ für die Offline-Texterkennung.</string>
+    <string name="universal_limit">Dateien auf verbundenen Laufwerken werden vorübergehend gelesen, bis zu 16 MB pro Datei und 128 MB pro Suche.</string>
+    <string name="zip_hint">Wähle Einträge zum Umbenennen oder Löschen aus. Importiere Dateien in den aktuellen Ordner.</string>
+    <string name="zip_replace">Beim Aktualisieren wird die ursprüngliche ZIP-Datei in den Papierkorb verschoben.</string>
+    <string name="meta_invalid">EXIF-Textfelder unterstützen nur einfache ASCII-Zeichen.</string>
+    <string name="video_limit">Versuche es mit einer größeren Zieldatei oder einem kürzeren Clip.</string>
+    <string name="video_save_error">Clip konnte nicht exportiert werden. Prüfe freien Speicherplatz und Codec-Unterstützung.</string>
+    <string name="speech_error">Audio konnte nicht transkribiert werden. Prüfe die Datei und den verfügbaren Arbeitsspeicher.</string>
+    <string name="speech_hint">Lade die Sprache einmal herunter. Die Aufnahme bleibt auf diesem Gerät. Tippe zum Anhören auf einen Zeitstempel.</string>
+    <string name="speech_none">Keine Sprache erkannt. Prüfe die Sprache und die Tonspur.</string>
+    <string name="custom_trash">Originale nach dem Speichern der konvertierten Bilder in den Papierkorb verschieben</string>
+    <string name="audio_batch_hint">Nur geänderte Felder werden für alle ausgewählten Titel übernommen.</string>
+</resources>

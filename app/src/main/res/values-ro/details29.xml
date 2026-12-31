@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Salvează filele, modul de afișare a dosarelor și panourile divizate. Deschiderea unui spațiu de lucru înlocuiește filele publice curente.</string>
+    <string name="offline_schedule">Actualizează copia doar pentru citire în rețele fără trafic contorizat. Modificările nu se trimit înapoi la sursă.</string>
+    <string name="offline_login">Programarea salvează datele de conectare criptate pe acest dispozitiv. Alege „Manual” pentru a le șterge.</string>
+    <string name="offline_review">Unele fișiere lipsesc de la sursă. Verifică-le înainte de actualizarea manuală care le va elimina din copie.</string>
+    <string name="universal_hint">Caută în nume, etichete, documente, conținutul arhivelor și detaliile fișierelor media. Activează „Imagini și PDF-uri” pentru recunoașterea offline a textului.</string>
+    <string name="universal_limit">Fișierele de pe unitățile conectate sunt citite temporar, în limita a 16 MB per fișier și 128 MB per căutare.</string>
+    <string name="zip_hint">Selectează elementele pe care vrei să le redenumești sau să le ștergi. Importă fișiere în dosarul curent.</string>
+    <string name="zip_replace">La actualizare, arhiva ZIP originală va fi mutată în coșul de gunoi.</string>
+    <string name="meta_invalid">Câmpurile de text EXIF acceptă doar caractere ASCII simple.</string>
+    <string name="video_limit">Încearcă o dimensiune țintă mai mare sau un clip mai scurt.</string>
+    <string name="video_save_error">Nu s-a putut exporta clipul. Verifică spațiul liber și compatibilitatea cu codecul.</string>
+    <string name="speech_error">Nu s-a putut transcrie înregistrarea. Verifică fișierul și memoria disponibilă.</string>
+    <string name="speech_hint">Descarcă limba o singură dată. Înregistrarea rămâne pe dispozitiv. Atinge un marcaj de timp pentru a asculta.</string>
+    <string name="speech_none">Nu s-a detectat vorbire. Verifică limba și pista audio.</string>
+    <string name="custom_trash">Mută originalele în coșul de gunoi după salvarea imaginilor convertite</string>
+    <string name="audio_batch_hint">Doar câmpurile modificate se aplică tuturor pieselor selectate.</string>
+</resources>

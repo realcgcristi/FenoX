@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Ruaj skedat, pamjet e dosjeve dhe panelet e ndara. Hapja e një hapësire pune zëvendëson skedat e tanishme publike.</string>
+    <string name="offline_schedule">Rifresko kopjen vetëm për lexim në rrjete pa kufi të dhënash. Ndryshimet nuk dërgohen kurrë te burimi.</string>
+    <string name="offline_login">Planifikimi i ruan të dhënat e hyrjes të enkriptuara në këtë pajisje. Zgjidh “Manualisht” për t’i fshirë.</string>
+    <string name="offline_review">Disa skedarë mungojnë te burimi. Kontrolloji para rifreskimit manual që do t’i heqë nga kjo kopje.</string>
+    <string name="universal_hint">Kërko te emrat, etiketat, dokumentet, përmbajtja e arkivave dhe hollësitë e medias. Aktivizo “Imazhe dhe skedarë PDF” për njohjen e tekstit pa internet.</string>
+    <string name="universal_limit">Skedarët në disqet e lidhura lexohen përkohësisht, deri në 16 MB për skedar dhe 128 MB për kërkim.</string>
+    <string name="zip_hint">Zgjidh elementet për t’i riemërtuar ose fshirë. Importo skedarë në dosjen aktuale.</string>
+    <string name="zip_replace">Përditësimi e zhvendos ZIP-in origjinal në kosh.</string>
+    <string name="meta_invalid">Fushat e tekstit EXIF pranojnë vetëm shenjat bazë ASCII.</string>
+    <string name="video_limit">Provo një madhësi përfundimtare më të madhe ose një klip më të shkurtër.</string>
+    <string name="video_save_error">Klipi nuk u eksportua. Kontrollo hapësirën e lirë dhe mbështetjen për kodekun.</string>
+    <string name="speech_error">Audioja nuk u transkriptua. Kontrollo skedarin dhe kujtesën e disponueshme.</string>
+    <string name="speech_hint">Shkarko gjuhën vetëm një herë. Audioja mbetet në këtë pajisje. Prek një shenjë kohore për të dëgjuar.</string>
+    <string name="speech_none">Nuk u zbulua të folur. Kontrollo gjuhën dhe pistën e audios.</string>
+    <string name="custom_trash">Zhvendos origjinalet në kosh pasi të ruhen imazhet e konvertuara</string>
+    <string name="audio_batch_hint">Vetëm fushat që ndryshon do të zbatohen për të gjitha këngët e zgjedhura.</string>
+</resources>

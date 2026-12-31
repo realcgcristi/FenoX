@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Saglabājiet cilnes, mapju skatus un sadalītās rūtis. Atverot darbvietu, pašreizējās publiskās cilnes tiks aizstātas.</string>
+    <string name="offline_schedule">Atsvaidzināt tikai lasāmo kopiju tīklos bez datu apjoma ierobežojuma. Izmaiņas nekad netiek nosūtītas atpakaļ uz avotu.</string>
+    <string name="offline_login">Plānojot atjaunināšanu, pieteikšanās dati ierīcē tiek saglabāti šifrēti. Lai tos dzēstu, izvēlieties “Manuāli”.</string>
+    <string name="offline_review">Avotā trūkst failu. Pārskatiet tos pirms manuālas atsvaidzināšanas, kas tos noņems no šīs kopijas.</string>
+    <string name="universal_hint">Meklējiet nosaukumos, tagos, dokumentos, arhīva ierakstos un multivides datos. Teksta atpazīšanai bezsaistē ieslēdziet “Attēli un PDF faili”.</string>
+    <string name="universal_limit">Pievienoto disku faili tiek lasīti īslaicīgi, līdz 16 MB katram failam un 128 MB vienā meklēšanā.</string>
+    <string name="zip_hint">Atlasiet ierakstus, ko pārdēvēt vai dzēst. Importējiet failus pašreizējā mapē.</string>
+    <string name="zip_replace">Atjauninot sākotnējais ZIP fails tiks pārvietots uz atkritni.</string>
+    <string name="meta_invalid">EXIF teksta laukos var izmantot tikai standarta ASCII rakstzīmes.</string>
+    <string name="video_limit">Izmēģiniet lielāku mērķa izmēru vai īsāku klipu.</string>
+    <string name="video_save_error">Neizdevās eksportēt klipu. Pārbaudiet brīvo vietu un kodeka atbalstu.</string>
+    <string name="speech_error">Neizdevās pārrakstīt audio tekstā. Pārbaudiet failu un pieejamo atmiņu.</string>
+    <string name="speech_hint">Lejupielādējiet valodu vienreiz. Audio paliek ierīcē. Lai klausītos, pieskarieties laikspiedolam.</string>
+    <string name="speech_none">Runa netika atrasta. Pārbaudiet valodu un audio celiņu.</string>
+    <string name="custom_trash">Pēc pārveidoto attēlu saglabāšanas pārvietot oriģinālus uz atkritni</string>
+    <string name="audio_batch_hint">Visiem atlasītajiem ierakstiem tiks lietoti tikai mainītie lauki.</string>
+</resources>

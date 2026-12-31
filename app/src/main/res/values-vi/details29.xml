@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Lưu các thẻ, chế độ xem thư mục và các ngăn chia đôi. Khi bạn mở một không gian làm việc, các thẻ công khai hiện tại sẽ bị thay thế.</string>
+    <string name="offline_schedule">Làm mới bản sao chỉ đọc trên mạng không tính lưu lượng. Các thay đổi không bao giờ được gửi về nguồn.</string>
+    <string name="offline_login">Khi bạn đặt lịch, thông tin đăng nhập được mã hóa và lưu trên thiết bị này. Chọn “Thủ công” để xóa thông tin đó.</string>
+    <string name="offline_review">Một số tệp không còn ở nguồn. Hãy xem lại trước khi làm mới thủ công để loại bỏ chúng khỏi bản sao này.</string>
+    <string name="universal_hint">Tìm trong tên, nhãn, tài liệu, các mục trong tệp nén và thông tin đa phương tiện. Bật “Hình ảnh và tệp PDF” để nhận dạng văn bản khi ngoại tuyến.</string>
+    <string name="universal_limit">Các tệp trên ổ đĩa đã kết nối được đọc tạm thời, tối đa 16 MB mỗi tệp và 128 MB mỗi lần tìm.</string>
+    <string name="zip_hint">Chọn các mục cần đổi tên hoặc xóa. Nhập tệp vào thư mục hiện tại.</string>
+    <string name="zip_replace">Khi cập nhật, tệp ZIP gốc sẽ được chuyển vào Thùng rác.</string>
+    <string name="meta_invalid">Các trường văn bản EXIF chỉ hỗ trợ ký tự ASCII cơ bản.</string>
+    <string name="video_limit">Hãy thử tăng dung lượng đích hoặc dùng đoạn video ngắn hơn.</string>
+    <string name="video_save_error">Không thể xuất đoạn video này. Hãy kiểm tra dung lượng trống và khả năng hỗ trợ bộ mã hóa.</string>
+    <string name="speech_error">Không thể chuyển âm thanh thành văn bản. Hãy kiểm tra tệp và bộ nhớ khả dụng.</string>
+    <string name="speech_hint">Chỉ cần tải ngôn ngữ xuống một lần. Âm thanh vẫn ở trên thiết bị này. Nhấn vào mốc thời gian để nghe.</string>
+    <string name="speech_none">Không phát hiện lời nói. Hãy kiểm tra ngôn ngữ và bản âm thanh.</string>
+    <string name="custom_trash">Chuyển ảnh gốc vào Thùng rác sau khi lưu ảnh đã chuyển đổi</string>
+    <string name="audio_batch_hint">Chỉ các trường bạn thay đổi mới được áp dụng cho tất cả các bản nhạc đã chọn.</string>
+</resources>

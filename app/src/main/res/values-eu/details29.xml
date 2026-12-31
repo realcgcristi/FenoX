@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Gorde fitxak, karpeten ikuspegiak eta zatitutako panelak. Lan-eremu bat irekitzean, uneko fitxa publikoak ordezten dira.</string>
+    <string name="offline_schedule">Eguneratu irakurtzeko soilik den kopia datu-mugarik gabeko sareetan. Aldaketak ez dira inoiz jatorrira bidaltzen.</string>
+    <string name="offline_login">Programatzean, saioa hasteko datuak zifratuta gordetzen dira gailuan. Hautatu «Eskuz» ezabatzeko.</string>
+    <string name="offline_review">Fitxategi batzuk falta dira jatorrian. Berrikusi eskuz eguneratu aurretik, kopia honetatik kenduko baitira.</string>
+    <string name="universal_hint">Bilatu izenetan, etiketetan, dokumentuetan, artxiboetako sarreretan eta multimedia-datuetan. Aktibatu «Irudiak eta PDF fitxategiak» testua konexiorik gabe ezagutzeko.</string>
+    <string name="universal_limit">Konektatutako unitateetako fitxategiak aldi baterako irakurtzen dira, gehienez 16 MB fitxategiko eta 128 MB bilaketako.</string>
+    <string name="zip_hint">Hautatu sarrerak izena aldatzeko edo ezabatzeko. Inportatu fitxategiak uneko karpetara.</string>
+    <string name="zip_replace">Eguneratzean, jatorrizko ZIP fitxategia zakarrontzira mugitzen da.</string>
+    <string name="meta_invalid">EXIF testu-eremuek oinarrizko ASCII karaktereak soilik onartzen dituzte.</string>
+    <string name="video_limit">Saiatu helburuko tamaina handiago batekin edo bideo laburrago batekin.</string>
+    <string name="video_save_error">Ezin izan da bideoa esportatu. Egiaztatu leku librea eta kodekaren bateragarritasuna.</string>
+    <string name="speech_error">Ezin izan da audioa transkribatu. Egiaztatu fitxategia eta memoria librea.</string>
+    <string name="speech_hint">Deskargatu hizkuntza behin. Audioa gailuan geratzen da. Sakatu denbora-marka bat entzuteko.</string>
+    <string name="speech_none">Ez da hizketarik hauteman. Egiaztatu hizkuntza eta audio-pista.</string>
+    <string name="custom_trash">Mugitu jatorrizkoak zakarrontzira irudi bihurtuak gorde ondoren</string>
+    <string name="audio_batch_hint">Aldatutako eremuak soilik aplikatuko zaizkie hautatutako pista guztiei.</string>
+</resources>

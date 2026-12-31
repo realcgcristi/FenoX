@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">タブ、フォルダの表示設定、分割ペインを保存します。ワークスペースを開くと、現在の公開タブが置き換わります。</string>
+    <string name="offline_schedule">データ通信量に制限のないネットワークで読み取り専用のコピーを更新します。変更内容がコピー元に送信されることはありません。</string>
+    <string name="offline_login">スケジュールを設定すると、ログイン情報が暗号化されてこの端末に保存されます。削除するには「手動」を選択します。</string>
+    <string name="offline_review">コピー元にないファイルがあります。手動で更新するとこのコピーから削除されるため、事前にご確認ください。</string>
+    <string name="universal_hint">名前、タグ、文書、アーカイブ内の項目、メディアの詳細を検索します。オフラインで文字を認識するには「画像と PDF」をオンにしてください。</string>
+    <string name="universal_limit">接続先のファイルを一時的に読み取ります。上限はファイルごとに 16 MB、検索ごとに 128 MB です。</string>
+    <string name="zip_hint">名前を変更または削除する項目を選択します。現在のフォルダにファイルを取り込めます。</string>
+    <string name="zip_replace">更新すると元の ZIP ファイルはゴミ箱に移動します。</string>
+    <string name="meta_invalid">EXIF のテキスト欄には基本 ASCII 文字のみ使用できます。</string>
+    <string name="video_limit">目標サイズを大きくするか、クリップを短くしてください。</string>
+    <string name="video_save_error">クリップを書き出せませんでした。空き容量とコーデックの対応状況を確認してください。</string>
+    <string name="speech_error">音声を文字に起こせませんでした。ファイルと空きメモリを確認してください。</string>
+    <string name="speech_hint">言語のダウンロードは一度だけです。音声はこの端末に残ります。タイムスタンプをタップすると再生できます。</string>
+    <string name="speech_none">話し声が検出されませんでした。言語と音声トラックを確認してください。</string>
+    <string name="custom_trash">変換後の画像を保存したら元の画像をゴミ箱に移動する</string>
+    <string name="audio_batch_hint">変更した項目だけが、選択したすべてのトラックに適用されます。</string>
+</resources>

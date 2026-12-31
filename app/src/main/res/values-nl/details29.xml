@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Sla tabbladen, mapweergaven en gesplitste panelen op. Als je een werkruimte opent, vervangt die je huidige openbare tabbladen.</string>
+    <string name="offline_schedule">Vernieuw de alleen-lezen kopie op netwerken zonder datalimiet. Wijzigingen worden nooit teruggestuurd naar de bron.</string>
+    <string name="offline_login">Bij het plannen worden de inloggegevens versleuteld op dit apparaat opgeslagen. Kies ‘Handmatig’ om ze te wissen.</string>
+    <string name="offline_review">Er ontbreken bestanden op de bronlocatie. Controleer ze voordat je ze verwijdert door deze kopie handmatig te vernieuwen.</string>
+    <string name="universal_hint">Zoek in namen, tags, documenten, archiefitems en mediagegevens. Schakel ‘Afbeeldingen en pdf’s’ in voor offline tekstherkenning.</string>
+    <string name="universal_limit">Bestanden op verbonden stations worden tijdelijk gelezen, tot 16 MB per bestand en 128 MB per zoekopdracht.</string>
+    <string name="zip_hint">Selecteer items om ze te hernoemen of te verwijderen. Importeer bestanden in de huidige map.</string>
+    <string name="zip_replace">Bij het bijwerken gaat het oorspronkelijke ZIP-bestand naar de prullenbak.</string>
+    <string name="meta_invalid">EXIF-tekstvelden ondersteunen alleen standaard ASCII-tekens.</string>
+    <string name="video_limit">Probeer een grotere doelgrootte of een kortere clip.</string>
+    <string name="video_save_error">Kan de clip niet exporteren. Controleer de vrije ruimte en codec-ondersteuning.</string>
+    <string name="speech_error">Kan de audio niet transcriberen. Controleer het bestand en het beschikbare geheugen.</string>
+    <string name="speech_hint">Download de taal één keer. De audio blijft op dit apparaat. Tik op een tijdstempel om te luisteren.</string>
+    <string name="speech_none">Geen spraak gedetecteerd. Controleer de taal en het audiospoor.</string>
+    <string name="custom_trash">Originelen naar de prullenbak verplaatsen na het opslaan van de geconverteerde afbeeldingen</string>
+    <string name="audio_batch_hint">Alleen de velden die je wijzigt, worden op alle geselecteerde nummers toegepast.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Mentheted a lapokat, a mappanézeteket és az osztott paneleket. A munkaterület megnyitása lecseréli az aktuális nyilvános lapokat.</string>
+    <string name="offline_schedule">Az írásvédett másolat frissítése adatkorlát nélküli hálózatokon. A módosítások sosem kerülnek vissza a forrásba.</string>
+    <string name="offline_login">Ütemezéskor a bejelentkezési adatok titkosítva mentődnek az eszközre. A törlésükhöz válaszd a „Kézi” lehetőséget.</string>
+    <string name="offline_review">Néhány fájl hiányzik a forrásból. Ellenőrizd őket a kézi frissítés előtt, mert az eltávolítja őket a másolatból.</string>
+    <string name="universal_hint">Keress nevekben, címkékben, dokumentumokban, archívumok bejegyzéseiben és médiaadatokban. Az offline szövegfelismeréshez kapcsold be a „Képek és PDF-fájlok” lehetőséget.</string>
+    <string name="universal_limit">A csatlakoztatott meghajtók fájljait ideiglenesen olvassuk be, fájlonként legfeljebb 16 MB, keresésenként 128 MB méretig.</string>
+    <string name="zip_hint">Jelöld ki az átnevezni vagy törölni kívánt elemeket. Importálj fájlokat az aktuális mappába.</string>
+    <string name="zip_replace">Frissítéskor az eredeti ZIP-fájl a kukába kerül.</string>
+    <string name="meta_invalid">Az EXIF szövegmezői csak alapvető ASCII-karaktereket fogadnak el.</string>
+    <string name="video_limit">Próbálj nagyobb célméretet vagy rövidebb klipet.</string>
+    <string name="video_save_error">A klip exportálása sikertelen. Ellenőrizd a szabad helyet és a kodek támogatását.</string>
+    <string name="speech_error">Nem sikerült leírni a hanganyagot. Ellenőrizd a fájlt és a rendelkezésre álló memóriát.</string>
+    <string name="speech_hint">A nyelvet csak egyszer kell letölteni. A hanganyag az eszközön marad. A meghallgatáshoz koppints egy időbélyegre.</string>
+    <string name="speech_none">Nem észleltünk beszédet. Ellenőrizd a nyelvet és a hangsávot.</string>
+    <string name="custom_trash">Az eredetik áthelyezése a kukába az átalakított képek mentése után</string>
+    <string name="audio_batch_hint">Csak a módosított mezők érvényesülnek az összes kijelölt számon.</string>
+</resources>

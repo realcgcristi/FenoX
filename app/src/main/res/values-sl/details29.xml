@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Shranite zavihke, poglede map in razdeljena podokna. Ko odprete delovni prostor, se trenutni javni zavihki zamenjajo.</string>
+    <string name="offline_schedule">Osveži kopijo samo za branje v omrežjih brez omejitve prenosa podatkov. Spremembe se nikoli ne pošljejo nazaj v vir.</string>
+    <string name="offline_login">Ob nastavitvi urnika se v napravo shranijo šifrirani podatki za prijavo. Če jih želite izbrisati, izberite »Ročno«.</string>
+    <string name="offline_review">V viru manjkajo nekatere datoteke. Preglejte jih, preden jih z ročno osvežitvijo odstranite iz te kopije.</string>
+    <string name="universal_hint">Iščite po imenih, oznakah, dokumentih, vnosih v arhivih in podatkih o predstavnosti. Za prepoznavanje besedila brez povezave vklopite »Slike in datoteke PDF«.</string>
+    <string name="universal_limit">Datoteke na povezanih pogonih se berejo začasno, do 16 MB na datoteko in 128 MB na iskanje.</string>
+    <string name="zip_hint">Izberite vnose, ki jih želite preimenovati ali izbrisati. Uvozite datoteke v trenutno mapo.</string>
+    <string name="zip_replace">Ob posodobitvi se izvirna datoteka ZIP premakne v koš.</string>
+    <string name="meta_invalid">Besedilna polja EXIF podpirajo le osnovne znake ASCII.</string>
+    <string name="video_limit">Poskusite z večjo ciljno velikostjo ali krajšim posnetkom.</string>
+    <string name="video_save_error">Posnetka ni bilo mogoče izvoziti. Preverite razpoložljivi prostor in podporo za kodek.</string>
+    <string name="speech_error">Zvoka ni bilo mogoče prepisati. Preverite datoteko in razpoložljivi pomnilnik.</string>
+    <string name="speech_hint">Jezik prenesite enkrat. Zvok ostane v napravi. Za poslušanje se dotaknite časovne oznake.</string>
+    <string name="speech_none">Govor ni bil zaznan. Preverite jezik in zvočni posnetek.</string>
+    <string name="custom_trash">Po shranjevanju pretvorjenih slik premakni izvirnike v koš</string>
+    <string name="audio_batch_hint">Za vse izbrane skladbe bodo uporabljena samo spremenjena polja.</string>
+</resources>

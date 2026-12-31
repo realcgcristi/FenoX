@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Enregistrez les onglets, l’affichage des dossiers et les volets fractionnés. Ouvrir un espace de travail remplace vos onglets publics actuels.</string>
+    <string name="offline_schedule">Actualiser la copie en lecture seule sur les réseaux sans limite de données. Aucune modification n’est renvoyée à la source.</string>
+    <string name="offline_login">La planification enregistre vos données de connexion chiffrées sur cet appareil. Choisissez « Manuelle » pour les effacer.</string>
+    <string name="offline_review">Des fichiers manquent à la source. Vérifiez-les avant de lancer une actualisation manuelle qui les retirera de cette copie.</string>
+    <string name="universal_hint">Recherchez dans les noms, étiquettes, documents, archives et détails multimédias. Activez « Images et PDF » pour reconnaître le texte hors ligne.</string>
+    <string name="universal_limit">Les fichiers des lecteurs connectés sont lus temporairement, dans la limite de 16 Mo par fichier et de 128 Mo par recherche.</string>
+    <string name="zip_hint">Sélectionnez les éléments à renommer ou à supprimer. Importez des fichiers dans le dossier actuel.</string>
+    <string name="zip_replace">La mise à jour déplace le fichier ZIP d’origine vers la corbeille.</string>
+    <string name="meta_invalid">Les champs de texte EXIF n’acceptent que les caractères ASCII de base.</string>
+    <string name="video_limit">Essayez une taille cible plus grande ou un extrait plus court.</string>
+    <string name="video_save_error">Impossible d’exporter cet extrait. Vérifiez l’espace libre et la prise en charge du codec.</string>
+    <string name="speech_error">Transcription audio impossible. Vérifiez le fichier et la mémoire disponible.</string>
+    <string name="speech_hint">Téléchargez la langue une seule fois. L’audio reste sur cet appareil. Touchez un horodatage pour écouter.</string>
+    <string name="speech_none">Aucune parole détectée. Vérifiez la langue et la piste audio.</string>
+    <string name="custom_trash">Mettre les originaux à la corbeille après l’enregistrement des images converties</string>
+    <string name="audio_batch_hint">Seuls les champs modifiés seront appliqués à toutes les pistes sélectionnées.</string>
+</resources>

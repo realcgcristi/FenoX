@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Varaqlar, jild ko‘rinishlari va bo‘lingan panellarni saqlang. Ish maydoni ochilganda joriy ochiq varaqlar almashtiriladi.</string>
+    <string name="offline_schedule">Faqat o‘qish uchun nusxani trafik cheklanmagan tarmoqlarda yangilash. O‘zgarishlar hech qachon manbaga yuborilmaydi.</string>
+    <string name="offline_login">Jadval tuzilganda kirish ma’lumotlari shu qurilmada shifrlangan holda saqlanadi. Ularni o‘chirish uchun “Qo‘lda”ni tanlang.</string>
+    <string name="offline_review">Ayrim fayllar manbada yo‘q. Ularni shu nusxadan olib tashlash uchun qo‘lda yangilashdan oldin tekshiring.</string>
+    <string name="universal_hint">Nomlar, teglar, hujjatlar, arxiv tarkibi va media tafsilotlaridan qidiring. Matnni oflayn aniqlash uchun “Rasmlar va PDF fayllar”ni yoqing.</string>
+    <string name="universal_limit">Ulangan disklardagi fayllar vaqtincha o‘qiladi. Har bir fayl uchun 16 MB, har bir qidiruv uchun 128 MB gacha.</string>
+    <string name="zip_hint">Nomini o‘zgartirish yoki o‘chirish uchun elementlarni tanlang. Fayllarni joriy jildga import qiling.</string>
+    <string name="zip_replace">Yangilashda asl ZIP fayli chiqindiga ko‘chiriladi.</string>
+    <string name="meta_invalid">EXIF matn maydonlari faqat oddiy ASCII belgilarini qabul qiladi.</string>
+    <string name="video_limit">Kattaroq yakuniy hajm yoki qisqaroq lavhani sinab ko‘ring.</string>
+    <string name="video_save_error">Lavhani eksport qilib bo‘lmadi. Bo‘sh joy va kodek mosligini tekshiring.</string>
+    <string name="speech_error">Ovozni matnga aylantirib bo‘lmadi. Fayl va bo‘sh xotirani tekshiring.</string>
+    <string name="speech_hint">Tilni bir marta yuklab oling. Ovoz shu qurilmada qoladi. Tinglash uchun vaqt belgisini bosing.</string>
+    <string name="speech_none">Nutq aniqlanmadi. Til va audio trekni tekshiring.</string>
+    <string name="custom_trash">O‘girilgan rasmlarni saqlagach, asl nusxalarni chiqindiga ko‘chirish</string>
+    <string name="audio_batch_hint">Barcha tanlangan treklarga faqat o‘zgartirilgan maydonlar qo‘llanadi.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Simpan tab, tampilan folder, dan panel terpisah. Membuka ruang kerja akan menggantikan tab publik saat ini.</string>
+    <string name="offline_schedule">Perbarui salinan hanya baca di jaringan tanpa batas kuota. Perubahan tidak pernah dikirim kembali ke sumber.</string>
+    <string name="offline_login">Penjadwalan menyimpan info login terenkripsi di perangkat ini. Pilih “Manual” untuk menghapusnya.</string>
+    <string name="offline_review">Beberapa file tidak ada di sumber. Tinjau sebelum memperbarui secara manual untuk menghapusnya dari salinan ini.</string>
+    <string name="universal_hint">Cari nama, tag, dokumen, isi arsip, dan detail media. Aktifkan “Gambar dan PDF” untuk mengenali teks secara offline.</string>
+    <string name="universal_limit">File di drive yang terhubung dibaca sementara, maksimal 16 MB per file dan 128 MB per pencarian.</string>
+    <string name="zip_hint">Pilih entri untuk mengganti nama atau menghapusnya. Impor file ke folder saat ini.</string>
+    <string name="zip_replace">Pembaruan akan memindahkan ZIP asli ke Sampah.</string>
+    <string name="meta_invalid">Kolom teks EXIF hanya mendukung karakter ASCII dasar.</string>
+    <string name="video_limit">Coba ukuran target yang lebih besar atau klip yang lebih pendek.</string>
+    <string name="video_save_error">Tidak dapat mengekspor klip. Periksa ruang kosong dan dukungan codec.</string>
+    <string name="speech_error">Tidak dapat mentranskripsikan audio. Periksa file dan memori yang tersedia.</string>
+    <string name="speech_hint">Download bahasa satu kali. Audio tetap di perangkat ini. Ketuk stempel waktu untuk mendengarkan.</string>
+    <string name="speech_none">Tidak ada ucapan yang terdeteksi. Periksa bahasa dan trek audio.</string>
+    <string name="custom_trash">Pindahkan file asli ke Sampah setelah menyimpan gambar hasil konversi</string>
+    <string name="audio_batch_hint">Hanya kolom yang Anda ubah yang akan diterapkan ke semua trek yang dipilih.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Išsaugokite skirtukus, aplankų rodinius ir padalytas sritis. Atidarius darbo sritį pakeičiami dabartiniai viešieji skirtukai.</string>
+    <string name="offline_schedule">Atnaujinti tik skaitomą kopiją tinkluose, kuriuose duomenų kiekis neribojamas. Pakeitimai niekada nesiunčiami atgal į šaltinį.</string>
+    <string name="offline_login">Nustačius tvarkaraštį, prisijungimo duomenys saugomi įrenginyje užšifruoti. Norėdami juos ištrinti, pasirinkite „Rankiniu būdu“.</string>
+    <string name="offline_review">Šaltinyje trūksta failų. Peržiūrėkite juos prieš atnaujindami rankiniu būdu, nes jie bus pašalinti iš kopijos.</string>
+    <string name="universal_hint">Ieškokite pavadinimuose, žymose, dokumentuose, archyvų įrašuose ir medijos duomenyse. Įjunkite „Vaizdai ir PDF failai“, kad tekstas būtų atpažįstamas neprisijungus.</string>
+    <string name="universal_limit">Prijungtų diskų failai skaitomi laikinai, iki 16 MB vienam failui ir 128 MB vienai paieškai.</string>
+    <string name="zip_hint">Pasirinkite įrašus, kuriuos norite pervadinti arba ištrinti. Importuokite failus į dabartinį aplanką.</string>
+    <string name="zip_replace">Atnaujinant pradinis ZIP failas perkeliamas į šiukšliadėžę.</string>
+    <string name="meta_invalid">EXIF teksto laukuose leidžiami tik pagrindiniai ASCII simboliai.</string>
+    <string name="video_limit">Išbandykite didesnį galutinį dydį arba trumpesnį klipą.</string>
+    <string name="video_save_error">Nepavyko eksportuoti klipo. Patikrinkite laisvą vietą ir kodeko palaikymą.</string>
+    <string name="speech_error">Nepavyko perrašyti garso įrašo tekstu. Patikrinkite failą ir laisvą atmintį.</string>
+    <string name="speech_hint">Atsisiųskite kalbą vieną kartą. Garso įrašas lieka įrenginyje. Norėdami klausytis, palieskite laiko žymą.</string>
+    <string name="speech_none">Kalbos neaptikta. Patikrinkite kalbą ir garso takelį.</string>
+    <string name="custom_trash">Išsaugojus konvertuotus vaizdus, perkelti originalus į šiukšliadėžę</string>
+    <string name="audio_batch_hint">Visiems pasirinktiems takeliams bus pritaikyti tik pakeisti laukai.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Garda as lapelas, as vistas dos cartafoles e os paneis divididos. Abrir un espazo de traballo substitúe as lapelas públicas actuais.</string>
+    <string name="offline_schedule">Actualizar a copia de só lectura en redes sen límite de datos. Os cambios nunca se envían á orixe.</string>
+    <string name="offline_login">A programación garda as credenciais cifradas neste dispositivo. Escolle «Manual» para borralas.</string>
+    <string name="offline_review">Faltan ficheiros na orixe. Revisa a lista antes de actualizar a copia manualmente para retiralos.</string>
+    <string name="universal_hint">Busca en nomes, etiquetas, documentos, entradas de arquivos e datos multimedia. Activa «Imaxes e ficheiros PDF» para recoñecer texto sen conexión.</string>
+    <string name="universal_limit">Os ficheiros das unidades conectadas lense temporalmente, ata 16 MB por ficheiro e 128 MB por busca.</string>
+    <string name="zip_hint">Selecciona as entradas que queiras renomear ou eliminar. Importa ficheiros ao cartafol actual.</string>
+    <string name="zip_replace">Ao actualizar, o ZIP orixinal móvese á papeleira.</string>
+    <string name="meta_invalid">Os campos de texto EXIF só admiten caracteres ASCII básicos.</string>
+    <string name="video_limit">Proba cun tamaño de destino maior ou un vídeo máis curto.</string>
+    <string name="video_save_error">Non se puido exportar o vídeo. Comproba o espazo libre e a compatibilidade co códec.</string>
+    <string name="speech_error">Non se puido transcribir o son. Comproba o ficheiro e a memoria dispoñible.</string>
+    <string name="speech_hint">Descarga o idioma unha soa vez. O son queda neste dispositivo. Toca unha marca de tempo para escoitalo.</string>
+    <string name="speech_none">Non se detectou voz. Comproba o idioma e a pista de son.</string>
+    <string name="custom_trash">Mover os orixinais á papeleira tras gardar as imaxes convertidas</string>
+    <string name="audio_batch_hint">Só se aplicarán a todas as pistas seleccionadas os campos que modifiques.</string>
+</resources>

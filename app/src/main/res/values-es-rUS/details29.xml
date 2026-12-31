@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Guarda las pestañas, las vistas de carpetas y los paneles divididos. Al abrir un espacio de trabajo se reemplazan las pestañas públicas actuales.</string>
+    <string name="offline_schedule">Actualizar la copia de solo lectura en redes sin límite de datos. Los cambios nunca se envían al origen.</string>
+    <string name="offline_login">Al programar las actualizaciones, se guardan las credenciales cifradas en este dispositivo. Elige «Manual» para borrarlas.</string>
+    <string name="offline_review">Faltan archivos en el origen. Revísalos antes de actualizar la copia manualmente para quitarlos de ella.</string>
+    <string name="universal_hint">Busca en nombres, etiquetas, documentos, entradas de archivos comprimidos y detalles multimedia. Activa «Imágenes y PDF» para reconocer texto sin conexión.</string>
+    <string name="universal_limit">Los archivos de las unidades conectadas se leen temporalmente, hasta 16 MB por archivo y 128 MB por búsqueda.</string>
+    <string name="zip_hint">Selecciona los elementos que quieras renombrar o eliminar. Importa archivos a la carpeta actual.</string>
+    <string name="zip_replace">Al actualizar, el ZIP original se mueve a la papelera.</string>
+    <string name="meta_invalid">Los campos de texto EXIF solo admiten caracteres ASCII básicos.</string>
+    <string name="video_limit">Prueba con un tamaño de destino mayor o un video más corto.</string>
+    <string name="video_save_error">No se pudo exportar el video. Verifica el espacio libre y la compatibilidad con el códec.</string>
+    <string name="speech_error">No se pudo transcribir el audio. Verifica el archivo y la memoria disponible.</string>
+    <string name="speech_hint">Descarga el idioma una sola vez. El audio se queda en este dispositivo. Toca una marca de tiempo para escuchar.</string>
+    <string name="speech_none">No se detectó voz. Verifica el idioma y la pista de audio.</string>
+    <string name="custom_trash">Mover los originales a la papelera después de guardar las imágenes convertidas</string>
+    <string name="audio_batch_hint">Solo se aplicarán a todas las pistas seleccionadas los campos que modifiques.</string>
+</resources>

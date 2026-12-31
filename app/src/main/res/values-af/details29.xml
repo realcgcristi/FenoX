@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Stoor oortjies, voueraansigte en verdeelde panele. Wanneer jy ’n werkruimte oopmaak, vervang dit jou huidige openbare oortjies.</string>
+    <string name="offline_schedule">Verfris die leesalleen-kopie op netwerke sonder datalimiete. Veranderinge word nooit na die bron teruggestuur nie.</string>
+    <string name="offline_login">Skedulering stoor geënkripteerde aanmeldbesonderhede op hierdie toestel. Kies “Handmatig” om dit te verwyder.</string>
+    <string name="offline_review">Party lêers ontbreek by die bron. Gaan dit na voordat jy die kopie handmatig verfris om hulle te verwyder.</string>
+    <string name="universal_hint">Soek in name, merkers, dokumente, argiefinskrywings en mediabesonderhede. Skakel “Prente en PDF’s” aan vir vanlyn teksherkenning.</string>
+    <string name="universal_limit">Lêers op gekoppelde aandrywers word tydelik gelees, tot 16 MB per lêer en 128 MB per soektog.</string>
+    <string name="zip_hint">Kies inskrywings om hulle te hernoem of uit te vee. Voer lêers in die huidige vouer in.</string>
+    <string name="zip_replace">Die oorspronklike ZIP-lêer skuif na die asblik wanneer jy dit bywerk.</string>
+    <string name="meta_invalid">EXIF-teksvelde aanvaar net gewone ASCII-karakters.</string>
+    <string name="video_limit">Probeer ’n groter teikengrootte of ’n korter snit.</string>
+    <string name="video_save_error">Kon nie die snit uitvoer nie. Gaan vrye spasie en kodeksteun na.</string>
+    <string name="speech_error">Kon nie die oudio transkribeer nie. Gaan die lêer en beskikbare geheue na.</string>
+    <string name="speech_hint">Laai die taal een keer af. Die oudio bly op hierdie toestel. Tik op ’n tydstempel om te luister.</string>
+    <string name="speech_none">Geen spraak bespeur nie. Gaan die taal en oudiosnit na.</string>
+    <string name="custom_trash">Skuif oorspronklikes na die asblik nadat die omgeskakelde prente gestoor is</string>
+    <string name="audio_batch_hint">Net die velde wat jy verander, word op al die gekose snitte toegepas.</string>
+</resources>

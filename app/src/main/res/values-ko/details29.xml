@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">탭, 폴더 보기, 분할 창을 저장합니다. 작업 공간을 열면 현재 공개 탭이 교체됩니다.</string>
+    <string name="offline_schedule">데이터 사용량 제한이 없는 네트워크에서 읽기 전용 사본을 새로고침합니다. 변경사항은 원본에 전송되지 않습니다.</string>
+    <string name="offline_login">일정을 설정하면 로그인 정보가 암호화되어 이 기기에 저장됩니다. 삭제하려면 ‘수동’을 선택하세요.</string>
+    <string name="offline_review">원본 위치에 없는 파일이 있습니다. 수동으로 새로고침하면 이 사본에서 삭제되므로 먼저 확인하세요.</string>
+    <string name="universal_hint">이름, 태그, 문서, 압축 파일 내 항목 및 미디어 세부정보를 검색합니다. 오프라인으로 텍스트를 인식하려면 ‘이미지 및 PDF’를 켜세요.</string>
+    <string name="universal_limit">연결된 드라이브의 파일을 일시적으로 읽습니다. 파일당 최대 16MB, 검색당 최대 128MB입니다.</string>
+    <string name="zip_hint">이름을 바꾸거나 삭제할 항목을 선택하세요. 현재 폴더로 파일을 가져올 수 있습니다.</string>
+    <string name="zip_replace">업데이트하면 원본 ZIP 파일이 휴지통으로 이동합니다.</string>
+    <string name="meta_invalid">EXIF 텍스트 필드는 기본 ASCII 문자만 지원합니다.</string>
+    <string name="video_limit">목표 크기를 늘리거나 더 짧은 클립으로 시도하세요.</string>
+    <string name="video_save_error">클립을 내보낼 수 없습니다. 여유 공간과 코덱 지원 여부를 확인하세요.</string>
+    <string name="speech_error">오디오를 텍스트로 변환하지 못했습니다. 파일과 사용 가능한 메모리를 확인하세요.</string>
+    <string name="speech_hint">언어는 한 번만 다운로드하면 됩니다. 오디오는 이 기기에 보관됩니다. 타임스탬프를 탭하면 들을 수 있습니다.</string>
+    <string name="speech_none">음성이 감지되지 않았습니다. 언어와 오디오 트랙을 확인하세요.</string>
+    <string name="custom_trash">변환한 이미지를 저장한 후 원본을 휴지통으로 이동</string>
+    <string name="audio_batch_hint">변경한 필드만 선택한 모든 트랙에 적용됩니다.</string>
+</resources>

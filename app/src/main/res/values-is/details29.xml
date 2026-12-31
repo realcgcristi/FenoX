@@ -1,0 +1,18 @@
+<resources>
+    <string name="workspace_detail">Vistaðu flipa, möppusýnir og skipta glugga. Þegar vinnusvæði er opnað kemur það í stað núverandi opinberra flipa.</string>
+    <string name="offline_schedule">Uppfæra skrifvarða afritið á netum án gagnatakmarkana. Breytingar eru aldrei sendar til baka.</string>
+    <string name="offline_login">Við tímasetningu eru innskráningarupplýsingar vistaðar dulkóðaðar á tækinu. Veldu „Handvirkt“ til að eyða þeim.</string>
+    <string name="offline_review">Sumar skrár vantar á upprunastað. Farðu yfir þær áður en þú uppfærir handvirkt til að fjarlægja þær úr afritinu.</string>
+    <string name="universal_hint">Leitaðu í nöfnum, merkjum, skjölum, færslum í safnskrám og miðlaupplýsingum. Kveiktu á „Myndir og PDF-skjöl“ fyrir textagreiningu án nettengingar.</string>
+    <string name="universal_limit">Skrár á tengdum drifum eru lesnar tímabundið, allt að 16 MB á skrá og 128 MB í hverri leit.</string>
+    <string name="zip_hint">Veldu færslur til að endurnefna þær eða eyða þeim. Flyttu skrár inn í núverandi möppu.</string>
+    <string name="zip_replace">Við uppfærslu færist upprunalega ZIP-skráin í ruslið.</string>
+    <string name="meta_invalid">EXIF-textareitir styðja aðeins venjulega ASCII-stafi.</string>
+    <string name="video_limit">Prófaðu stærri markstærð eða styttra myndskeið.</string>
+    <string name="video_save_error">Ekki tókst að flytja myndskeiðið út. Athugaðu laust pláss og stuðning við kóðara.</string>
+    <string name="speech_error">Ekki tókst að umrita hljóðið. Athugaðu skrána og laust minni.</string>
+    <string name="speech_hint">Sæktu tungumálið einu sinni. Hljóðið verður áfram í tækinu. Ýttu á tímamerki til að hlusta.</string>
+    <string name="speech_none">Ekkert tal greindist. Athugaðu tungumálið og hljóðrásina.</string>
+    <string name="custom_trash">Færa frumrit í ruslið þegar umbreyttu myndirnar hafa verið vistaðar</string>
+    <string name="audio_batch_hint">Aðeins reitir sem þú breytir verða notaðir fyrir öll valin lög.</string>
+</resources>
