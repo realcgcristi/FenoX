@@ -83,46 +83,6 @@ internal fun DsApplet(index: Int, modifier: Modifier) {
 }
 
 @Composable
-private fun Lattice(dark: Boolean, black: Boolean, modifier: Modifier) {
-  val mask = ImageBitmap.imageResource(R.drawable.ds27_mask)
-  Spacer(modifier.drawWithCache {
-    val wash = Brush.verticalGradient(when {
-      black -> listOf(Color.Black, Color.Black)
-      dark -> listOf(Color(0xFF303239), Color(0xFF15161C))
-      else -> listOf(Color(0xFFF9F9FA), Color(0xFFDFDFE4), Color(0xFFCBCBD7))
-    })
-    val step = (size.width / 6.35f).coerceIn(34.dp.toPx(), 110.dp.toPx())
-    val dim = step.roundToInt()
-    val stamp = IntSize(dim, dim)
-    val origin = (size.height - step) / 2f % step
-    val strip = Brush.verticalGradient(
-      0f to Color.White.copy(.65f), .19f to Color.Transparent,
-      .8f to Color.Transparent, 1f to Color.White.copy(.4f))
-    val maskColor = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
-      0f, 0f, 0f, 0f, 255f,
-      0f, 0f, 0f, 0f, 255f,
-      0f, 0f, 0f, 0f, 255f,
-      if (dark) .076f else .38f, 0f, 0f, 0f, 0f,
-    )))
-    onDrawBehind {
-      drawRect(wash)
-      if (!black) {
-        for (row in -1..(size.height / step).toInt()) {
-          for (col in -1..(size.width / step).toInt()) {
-            val left = ((col + .13f) * step).roundToInt()
-            val top = (row * step + origin).roundToInt()
-            drawImage(mask, dstOffset = IntOffset(left + dim / 9, top + dim / 9), dstSize = stamp,
-              colorFilter = maskColor)
-            drawImage(mask, dstOffset = IntOffset(left, top), dstSize = stamp, colorFilter = maskColor)
-          }
-        }
-        if (!dark) drawRect(strip)
-      }
-    }
-  })
-}
-
-@Composable
 private fun DsConnection() {
   val manager = LocalContext.current.getSystemService(ConnectivityManager::class.java)
   val network by produceState<NetworkCapabilities?>(null, manager) {
@@ -792,14 +752,16 @@ internal fun ThreeDS(
     }) {
     val wide = fold?.vertical ?: (maxWidth > maxHeight)
     val upper = @Composable { bounds: Modifier ->
-      Box(bounds.clipToBounds()) {
-        Lattice(dark, black, Modifier.matchParentSize())
-        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-          Status(stats, dark)
-          Banner(selected, stats, access, dark, motion, wave, phase, Modifier.fillMaxWidth().weight(1f))
-          if (access) ShortcutsBar(dark, refreshing, search, refresh) { open(HomeCategory.Images) }
-          else Spacer(Modifier.height(18.dp))
-        }
+      val background = when {
+        black -> bounds
+        dark -> bounds.background(Brush.verticalGradient(listOf(Color(0xFF303239), Color(0xFF15161C))))
+        else -> bounds.background(Brush.verticalGradient(listOf(Color.White, Color(0xFFEEEFF4), Color(0xFFDCDDE5))))
+      }
+      Column(background.clipToBounds(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Status(stats, dark)
+        Banner(selected, stats, access, dark, motion, wave, phase, Modifier.fillMaxWidth().weight(1f))
+        if (access) ShortcutsBar(dark, refreshing, search, refresh) { open(HomeCategory.Images) }
+        else Spacer(Modifier.height(18.dp))
       }
     }
     val lower = @Composable { bounds: Modifier ->
@@ -808,14 +770,7 @@ internal fun ThreeDS(
         val columns = (if (density > 0) density else (maxWidth / 114.dp).roundToInt().coerceIn(3, 5))
           .coerceIn(2, maximum)
         val driveHeight = minOf(106.dp, maxHeight * .27f)
-        Column(Modifier.fillMaxSize().drawBehind {
-          val gap = 3.dp.toPx()
-          var y = 0f
-          while (y < size.height) {
-            drawLine(Color.Black.copy(.034f), Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
-            y += gap
-          }
-        }) {
+        Column(Modifier.fillMaxSize()) {
           Dock(links, access, dark, columns, maximum, {
             density = it
             store.columns("home:3ds", it)
