@@ -218,7 +218,7 @@ private fun ImportReview(
 
 @Composable
 private fun Choice(label: Int, checked: Boolean, enabled: Boolean, change: (Boolean) -> Unit) {
-  Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(checked, enabled, Role.Checkbox, change),
+  Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(checked, enabled, Role.Checkbox, onValueChange = change),
     verticalAlignment = Alignment.CenterVertically) {
     AquaCheck(checked, null, enabled = enabled)
     Text(stringResource(label), Modifier.padding(start = 12.dp))
