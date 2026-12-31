@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="ps2_browser">Browser</string>
     <string name="ps2_configuration">System Configuration</string>
     <string name="ps2_enter">Enter</string>
