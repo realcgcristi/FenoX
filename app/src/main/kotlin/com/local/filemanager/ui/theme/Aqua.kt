@@ -385,7 +385,7 @@ internal fun AquaCheck(
     return
   }
   val touch = if (onCheckedChange == null) Modifier else Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-    .toggleable(checked, enabled, Role.Checkbox, onCheckedChange)
+    .toggleable(checked, enabled, Role.Checkbox, onValueChange = onCheckedChange)
   Box(modifier.then(touch).alpha(if (enabled) 1f else .45f), contentAlignment = Alignment.Center) {
     Box(Modifier.size(20.dp).bezel(active = checked), contentAlignment = Alignment.Center) {
       if (checked) Icon(Icons.Rounded.Check, null, Modifier.size(18.dp), tint = Color.White)
@@ -664,8 +664,8 @@ internal fun PreferenceLine(
   val scheme = MaterialTheme.colorScheme
   val active = selected == true
   val interaction = when {
-    checked != null && onCheckedChange != null -> Modifier.toggleable(checked, enabled, Role.Checkbox, onCheckedChange)
-    selected != null && onClick != null -> Modifier.selectable(selected, enabled, Role.RadioButton, onClick)
+    checked != null && onCheckedChange != null -> Modifier.toggleable(checked, enabled, Role.Checkbox, onValueChange = onCheckedChange)
+    selected != null && onClick != null -> Modifier.selectable(selected, enabled, Role.RadioButton, onClick = onClick)
     onClick != null -> Modifier.combinedClickable(enabled = enabled, onLongClick = onLongClick,
       onLongClickLabel = onLongClickLabel, onClick = onClick)
     else -> Modifier
