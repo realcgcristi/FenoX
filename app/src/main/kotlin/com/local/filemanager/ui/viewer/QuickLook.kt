@@ -122,6 +122,7 @@ fun QuickLook(
   selected: Set<String> = emptySet(),
   keeper: String? = null,
   onSelect: ((String) -> Unit)? = null,
+  archive: (@Composable (FileEntry) -> Unit)? = null,
 ) {
   val files = remember(entries) { entries.filterNot { it.isDirectory } }
   val first = remember(files, start) { files.indexOfFirst { it.path == start } }
@@ -202,7 +203,11 @@ fun QuickLook(
             }
             if (compact && files.size > 1) Files(index, files.size, Modifier, ::select)
             ActionButton(onClick = { onOpen(entry) }, enabled = ready) {
-              Text(stringResource(R.string.quick_open))
+              Text(stringResource(when {
+                archive == null -> R.string.quick_open
+                entry.path in selected -> R.string.deselect_item
+                else -> R.string.select_item
+              }))
             }
             if (aero) AeroClose(true, { closing = true }, Modifier.align(Alignment.Top))
           }
@@ -225,7 +230,8 @@ fun QuickLook(
               scaleY = scaleX
               alpha = 1f - distance * 0.35f
             }) {
-              Preview(files[page], origin?.width?.roundToInt()?.coerceIn(1, 512))
+              if (archive == null) Preview(files[page], origin?.width?.roundToInt()?.coerceIn(1, 512))
+              else if (abs(page - index) <= 1) archive(files[page])
             }
           }
           Row(
@@ -249,7 +255,12 @@ fun QuickLook(
                 modifier = Modifier.label(action),
               ) { SelectionCheckGlyph(checked) }
             }
-            IconButton(enabled = ready, onClick = {
+            if (archive != null && selected.isNotEmpty()) Text(
+              stringResource(R.string.selected_count, selected.size),
+              Modifier.padding(horizontal = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+              style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            if (archive == null) IconButton(enabled = ready, onClick = {
               sharing = true
               scope.launch {
                 val intent = withContext(Dispatchers.IO) {
@@ -261,7 +272,7 @@ fun QuickLook(
                 sharing = false
               }
             }) { Icon(Icons.Rounded.Share, stringResource(R.string.action_share)) }
-            if (reveal != null) IconButton(enabled = ready, onClick = {
+            if (archive == null && reveal != null) IconButton(enabled = ready, onClick = {
               onDismiss()
               reveal(entry.path)
             }) { Icon(Icons.Rounded.FolderOpen, stringResource(R.string.open_location)) }
@@ -294,9 +305,9 @@ private fun Files(index: Int, count: Int, modifier: Modifier, select: (Int) -> U
 }
 
 @Composable
-private fun Preview(entry: FileEntry, thumbnailSize: Int?) {
+internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null) {
   val context = LocalContext.current
-  val file = remember(entry) { File(entry.path) }
+  val file = source ?: remember(entry) { File(entry.path) }
   val type = remember(entry) { cover(entry.name) }
   val metrics = LocalResources.current.displayMetrics
   val edge = maxOf(metrics.widthPixels, metrics.heightPixels).coerceIn(1024, 1600)
@@ -320,7 +331,7 @@ private fun Preview(entry: FileEntry, thumbnailSize: Int?) {
           if (result != null) count = result.second
         }
         null -> Unit
-        else -> image = ThumbnailLoader.load(context, entry, if (type == Cover.Video) 1024 else 512, type)
+        else -> if (source == null) image = ThumbnailLoader.load(context, entry, if (type == Cover.Video) 1024 else 512, type)
       }
     }
     loading = false
@@ -343,6 +354,7 @@ private fun Preview(entry: FileEntry, thumbnailSize: Int?) {
               .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape),
           )
         }
+        source != null -> Text(stringResource(R.string.viewer_failed))
         else -> Details(file, picture)
       }
     }

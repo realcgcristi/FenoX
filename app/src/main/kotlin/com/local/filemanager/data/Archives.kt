@@ -31,6 +31,10 @@ internal class ArchiveIndex(
   val modified: Long,
   val size: Long,
 ) {
+  fun unchanged() {
+    if (!file.isFile || file.lastModified() != modified || file.length() != size) throw ArchiveChanged()
+  }
+
   fun destination(parent: File): File {
     val name = file.name.dropLast(Archives.suffix(file.name).length).trim().takeIf {
       FileOperations.isValidName(it) && !it.startsWith('.')
@@ -50,6 +54,7 @@ internal object Archives {
     ".zip", ".jar", ".7z", ".gz", ".bz2", ".xz",
   )
   private val partial = ConcurrentHashMap.newKeySet<String>()
+  const val previewLimit = 32L * 1024 * 1024
   private const val memory = 48 * 1024
   private const val reserve = 16L * 1024 * 1024
 
@@ -101,6 +106,24 @@ internal object Archives {
     return ArchiveIndex(file, items, leaves, modified, size)
   }
 
+  fun preview(book: ArchiveIndex, path: String, output: File, password: CharArray?, checkpoint: () -> Unit) {
+    val item = book.items.getValue(path)
+    require(suffix(book.file.name) == ".zip" && !item.folder && item.size in 0..previewLimit)
+    book.unchanged()
+    val available = requireNotNull(output.parentFile).usableSpace - reserve
+    if (item.size > available) throw ArchiveSpace()
+    var found = false
+    walk(book.file, password, checkpoint, { name, folder, size ->
+      if (name == path && (found || folder || size != item.size)) throw ArchiveChanged()
+      name == path
+    }) { _, size, crc, read ->
+      found = true
+      write(output, size, crc, read, checkpoint, ByteArray(64 * 1024), available)
+    }
+    if (!found) throw ArchiveChanged()
+    book.unchanged()
+  }
+
   fun extract(
     book: ArchiveIndex,
     selected: BitSet,
@@ -109,10 +132,7 @@ internal object Archives {
     password: CharArray? = null,
     progress: (String, Long, Long) -> Unit = { _, _, _ -> },
   ) {
-    fun unchanged() {
-      if (!book.file.isFile || book.file.lastModified() != book.modified || book.file.length() != book.size) throw ArchiveChanged()
-    }
-    unchanged()
+    book.unchanged()
     val parent = requireNotNull(target.parentFile)
     require(parent.isDirectory && FileOperations.isValidName(target.name) && !target.name.startsWith('.'))
     if (target.exists()) throw ArchiveConflict()
@@ -151,28 +171,13 @@ internal object Archives {
         directory(requireNotNull(output.parentFile))
         check(output.canonicalFile.startsWith(root) && output.createNewFile())
         created += output
-        val checksum = if (crc >= 0L) CRC32() else null
-        var written = 0L
-        output.outputStream().use { out ->
-          while (true) {
-            checkpoint()
-            val n = read(buffer)
-            if (n < 0) break
-            check(n > 0)
-            if (done + n > available) throw ArchiveSpace()
-            written += n
-            check(size < 0 || written <= size)
-            out.write(buffer, 0, n)
-            checksum?.update(buffer, 0, n)
-            done += n
-            progress(path, done, total)
-          }
+        write(output, size, crc, read, checkpoint, buffer, available - done) { n ->
+          done += n
+          progress(path, done, total)
         }
-        check(size < 0 || written == size)
-        check(checksum == null || checksum.value == crc)
       }
       checkpoint()
-      unchanged()
+      book.unchanged()
       if (remaining.isNotEmpty()) throw ArchiveChanged()
       if (!target.mkdir()) {
         if (target.exists()) throw ArchiveConflict()
@@ -187,6 +192,36 @@ internal object Archives {
       if (!committed) created.asReversed().forEach { runCatching { it.delete() } }
       partial.remove(stage.path)
     }
+  }
+
+  private fun write(
+    output: File,
+    size: Long,
+    crc: Long,
+    read: (ByteArray) -> Int,
+    checkpoint: () -> Unit,
+    buffer: ByteArray,
+    available: Long,
+    progress: (Int) -> Unit = {},
+  ) {
+    val checksum = if (crc >= 0L) CRC32() else null
+    var written = 0L
+    output.outputStream().use { out ->
+      while (true) {
+        checkpoint()
+        val n = read(buffer)
+        if (n < 0) break
+        check(n > 0)
+        if (written + n > available) throw ArchiveSpace()
+        written += n
+        check(size < 0 || written <= size)
+        out.write(buffer, 0, n)
+        checksum?.update(buffer, 0, n)
+        progress(n)
+      }
+    }
+    check(size < 0 || written == size)
+    check(checksum == null || checksum.value == crc)
   }
 
   private fun walk(

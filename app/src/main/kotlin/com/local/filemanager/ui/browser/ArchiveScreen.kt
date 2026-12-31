@@ -62,11 +62,13 @@ import com.local.filemanager.data.ArchiveItem
 import com.local.filemanager.data.ArchiveLocked
 import com.local.filemanager.data.ArchiveSpace
 import com.local.filemanager.data.Archives
+import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
@@ -75,13 +77,19 @@ import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.viewer.Preview
+import com.local.filemanager.ui.viewer.QuickLook
+import com.local.filemanager.ui.viewer.viewable
 import java.io.File
 import java.util.BitSet
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 
 private data class Progress(val name: String, val done: Long = 0, val total: Long = 0)
@@ -95,6 +103,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   var book by remember(path) { mutableStateOf<ArchiveIndex?>(null) }
   var folder by remember(path) { mutableStateOf("") }
   var selected by remember(path) { mutableStateOf(BitSet()) }
+  var preview by remember(path, folder) { mutableStateOf<ArchiveItem?>(null) }
   var parent by remember(path) { mutableStateOf(requireNotNull(file.parentFile)) }
   var picking by remember { mutableStateOf(false) }
   var job by remember { mutableStateOf<Job?>(null) }
@@ -168,6 +177,10 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
         job = null
       }
     }
+  }
+
+  fun toggle(item: ArchiveItem) {
+    selected = (selected.clone() as BitSet).apply { set(item.start, item.end, !item.checked(selected)) }
   }
 
   fun back() {
@@ -254,12 +267,32 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
         current == null -> Unit
         current.children.isEmpty() -> Text(stringResource(R.string.empty_folder))
         else -> key(current) {
-          ArchiveList(current, selected, { folder = it }) {
-            selected = (selected.clone() as BitSet).apply { set(it.start, it.end, !it.checked(selected)) }
-          }
+          val zip = file.extension.equals("zip", true)
+          ArchiveList(current, selected, zip, { folder = it }, { preview = it }, ::toggle)
         }
       }
     }
+  }
+  if (index != null && current != null) preview?.let { start ->
+    val files = remember(current) {
+      current.children.filter { it.previewable() }.map { FileEntry(it.name, it.path, false, it.size, 0) }
+    }
+    val chosen = remember(selected) {
+      buildSet {
+        var i = selected.nextSetBit(0)
+        while (i >= 0) {
+          add(index.leaves[i].path)
+          i = selected.nextSetBit(i + 1)
+        }
+      }
+    }
+    QuickLook(
+      files, start.path, onDismiss = { preview = null },
+      onOpen = { toggle(index.items.getValue(it.path)) }, selected = chosen,
+      archive = { entry ->
+        ArchivePage(repository, index, entry, secret) { challenge = it }
+      },
+    )
   }
   if (picking) Destination(parent.path, { picking = false }) {
     parent = File(it)
@@ -318,8 +351,86 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   }
 }
 
+private fun ArchiveItem.previewable() = !folder && (viewable(name) || editable(name))
+
+private val previews = Dispatchers.IO.limitedParallelism(1)
+private const val previewSlots = 3
+private val slots = Semaphore(previewSlots)
+
 @Composable
-private fun ArchiveList(folder: ArchiveItem, selected: BitSet, enter: (String) -> Unit, toggle: (ArchiveItem) -> Unit) {
+private fun ArchivePage(
+  repository: FileRepository,
+  index: ArchiveIndex,
+  entry: FileEntry,
+  password: CharArray?,
+  retry: (Boolean) -> Unit,
+) {
+  if (entry.sizeBytes !in 0..Archives.previewLimit) {
+    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+      Text(stringResource(R.string.archive_preview_limit))
+    }
+    return
+  }
+  var source by remember(entry, password) { mutableStateOf<File?>(null) }
+  var error by remember(entry, password) { mutableStateOf<Exception?>(null) }
+  LaunchedEffect(entry, password) {
+    try {
+      withContext(previews) {
+        check(repository.hasStorageAccess() && index.file.canonicalFile.startsWith(repository.root.canonicalFile))
+        check(!Trash.reserved(index.file.path) && !FileOperations.staging(index.file.path))
+        val directory = File(repository.context.cacheDir.canonicalFile, "archive-previews")
+        check(directory.canonicalFile == directory && (directory.isDirectory || directory.mkdir()))
+        // clear previews left by a process death without disturbing neighboring pages
+        if (slots.availablePermits == previewSlots) directory.listFiles()?.forEach {
+          if (it.name.startsWith("entry")) check(it.delete() || !it.exists())
+        }
+        slots.withPermit {
+          val suffix = if (entry.name.endsWith(".pdf", true)) ".pdf" else ".tmp"
+          val file = File.createTempFile("entry", suffix, directory)
+          try {
+            Archives.preview(index, entry.path, file, password) { ensureActive() }
+            withContext(Dispatchers.Main.immediate) { source = file }
+            awaitCancellation()
+          } finally {
+            file.delete()
+          }
+        }
+      }
+    } catch (cancelled: CancellationException) {
+      throw cancelled
+    } catch (failure: Exception) {
+      error = failure
+    }
+  }
+  val file = source
+  val failure = error
+  if (file != null) Preview(entry, null, file)
+  else Column(
+    Modifier.fillMaxSize().padding(24.dp),
+    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally,
+  ) {
+    when (failure) {
+      null -> CircularProgressIndicator()
+      is ArchiveLocked -> {
+        Text(stringResource(R.string.archive_wrong))
+        TextButton(onClick = { retry(failure.wrong) }) { Text(stringResource(R.string.folder_retry)) }
+      }
+      is ArchiveChanged -> Text(stringResource(R.string.transfer_changed))
+      is ArchiveSpace -> Text(stringResource(R.string.archive_space))
+      else -> Text(stringResource(R.string.viewer_failed))
+    }
+  }
+}
+
+@Composable
+private fun ArchiveList(
+  folder: ArchiveItem,
+  selected: BitSet,
+  zip: Boolean,
+  enter: (String) -> Unit,
+  preview: (ArchiveItem) -> Unit,
+  toggle: (ArchiveItem) -> Unit,
+) {
   val colors = MaterialTheme.colorScheme
   val count = selected.cardinality()
   val detail = when {
@@ -343,6 +454,7 @@ private fun ArchiveList(folder: ArchiveItem, selected: BitSet, enter: (String) -
     itemsIndexed(folder.children, key = { _, item -> item.path }) { index, item ->
       val shapes = ListItemDefaults.segmentedShapes(index, folder.children.size)
       val checked = item.checked(selected)
+      val canPreview = zip && item.previewable()
       val state = when {
         checked -> ToggleableState.On
         selected.nextSetBit(item.start) in item.start until item.end -> ToggleableState.Indeterminate
@@ -361,12 +473,19 @@ private fun ArchiveList(folder: ArchiveItem, selected: BitSet, enter: (String) -
         },
         supportingContent = {
           if (item.folder) Text(pluralStringResource(R.plurals.items_count, item.children.size, item.children.size))
+          else if (canPreview) Text(formatSize(item.size) + " · " + stringResource(R.string.quick_look))
           else if (item.size >= 0) Text(formatSize(item.size))
         },
         trailingContent = {
           TriStateCheckbox(state, onClick = { toggle(item) }, modifier = Modifier.semantics { contentDescription = label })
         },
-        onClick = { if (item.folder) enter(item.path) else toggle(item) },
+        onClick = {
+          when {
+            item.folder -> enter(item.path)
+            canPreview -> preview(item)
+            else -> toggle(item)
+          }
+        },
       ) {
         Text(item.name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
       }
