@@ -530,6 +530,7 @@ internal fun ThreeDS(
   var chosen by rememberSaveable { mutableStateOf(device.key) }
   val index = entries.indexOfFirst { it.key == chosen }.coerceAtLeast(0)
   val selected = entries[index]
+  com.local.filemanager.ui.theme.ticks { chosen }
   val surface = MaterialTheme.colorScheme.surface
   val dark = surface.luminance() < .4f
   val black = surface == Color.Black

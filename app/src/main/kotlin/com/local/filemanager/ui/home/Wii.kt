@@ -94,6 +94,7 @@ internal fun Wii(
   val motion = LocalMotion.current
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   var selected by rememberSaveable { mutableStateOf<String?>(null) }
+  com.local.filemanager.ui.theme.gate(selected)
   BackHandler(selected != null) { selected = null }
   BoxWithConstraints(modifier.fillMaxSize().background(paper).windowInsetsPadding(WindowInsets.safeDrawing)
     .raster(if (dark) Color.White.copy(.023f) else Color(0x0C6A7D90)), contentAlignment = Alignment.Center) {
@@ -118,6 +119,7 @@ internal fun Wii(
     val gridHeight = ((width - margin * 2) / columns / 1.28f * rows + 8.dp).coerceAtLeast(60.dp * rows * scale)
     val count = rows * columns
     val pager = rememberPagerState { (channels.size + count - 1) / count }
+    com.local.filemanager.ui.theme.ticks { pager.settledPage }
     val scope = rememberCoroutineScope()
     fun turn(index: Int) {
       scope.launch {

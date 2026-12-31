@@ -280,6 +280,7 @@ internal fun Vita(
     addAll(links.network)
   }
   var selected by rememberSaveable { mutableStateOf<String?>(null) }
+  com.local.filemanager.ui.theme.gate(selected)
   val active = entries.firstOrNull { it.key == selected }
   BoxWithConstraints(modifier.fillMaxSize()) {
     val horizontal = maxWidth >= 540.dp && maxWidth > maxHeight
@@ -323,6 +324,7 @@ internal fun Vita(
         val count = layout.sum()
         val pages = (entries.size + count - 1) / count
         val pager = rememberPagerState { pages }
+        com.local.filemanager.ui.theme.ticks { pager.settledPage }
         val diameter = minOf(slot * .8f, room / lines - (17 * labels * scale + 10).dp).coerceIn(46.dp, 118.dp)
         val settle = if (motion) tween<Float>(240, easing = LinearOutSlowInEasing) else snap<Float>()
         fun go(to: Int) {

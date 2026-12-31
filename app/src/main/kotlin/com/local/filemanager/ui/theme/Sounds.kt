@@ -25,6 +25,7 @@ internal class Sounds(private val view: View) : SoundEffect {
   private var tap = 0
   private var enter = 0
   private var exit = 0
+  private var page = 0
   private var last = 0L
   private val click = Runnable { play(tap) }
 
@@ -35,6 +36,22 @@ internal class Sounds(private val view: View) : SoundEffect {
     pool = SoundPool.Builder().setMaxStreams(2).setAudioAttributes(attributes).build()
     fun sample(id: Int) = pool.load(view.context, id, 1)
     when (style) {
+      Style.Vita -> {
+        tap = sample(R.raw.vita_tap)
+        enter = sample(R.raw.vita_open)
+        exit = sample(R.raw.vita_back)
+        page = sample(R.raw.vita_swipe)
+      }
+      Style.ThreeDS -> {
+        tap = sample(R.raw.ds_tap)
+        enter = sample(R.raw.ds_open)
+        exit = sample(R.raw.ds_back)
+      }
+      Style.Wii -> {
+        tap = sample(R.raw.wii_tap)
+        enter = sample(R.raw.wii_open)
+        exit = sample(R.raw.wii_back)
+      }
       Style.Xmb -> {
         tap = sample(R.raw.xmb_move)
         enter = sample(R.raw.xmb_open)
@@ -74,14 +91,14 @@ internal class Sounds(private val view: View) : SoundEffect {
     view.postDelayed(click, 32)
   }
 
-  fun move() = play(tap)
+  fun move() = play(if (page == 0) tap else page)
   fun open(back: Boolean = false) = play(if (back) exit else enter)
 }
 
 @Composable
 internal fun InterfaceSounds(style: Style, enabled: Boolean, content: @Composable () -> Unit) {
   val view = LocalView.current
-  val custom = style == Style.Xmb || style == Style.Metro || style == Style.Aero
+  val custom = style == Style.Xmb || style == Style.Metro || style == Style.Aero || style.console
   val player = remember(view, style, enabled) { if (custom && enabled) Sounds(view) else null }
   DisposableEffect(player) {
     player?.load(style)
@@ -89,6 +106,16 @@ internal fun InterfaceSounds(style: Style, enabled: Boolean, content: @Composabl
   }
   val click = if (custom) player ?: Silent else LocalSoundEffect.current
   CompositionLocalProvider(LocalSounds provides player, LocalSoundEffect provides click, content = content)
+}
+
+@Composable
+internal fun gate(key: String?) {
+  val sounds = LocalSounds.current ?: return
+  var previous by remember(sounds) { mutableStateOf(key) }
+  LaunchedEffect(key, sounds) {
+    if (previous != key) sounds.open(back = key == null)
+    previous = key
+  }
 }
 
 @Composable
