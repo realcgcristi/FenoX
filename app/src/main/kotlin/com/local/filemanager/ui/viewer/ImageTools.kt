@@ -32,8 +32,12 @@ import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.bezel
@@ -256,13 +260,21 @@ private fun Presets(recipe: Recipe, dismiss: () -> Unit, apply: (Recipe) -> Unit
         Encoding.valueOf(row.getString("format")),
         Resize(row.getInt("edge"), row.getInt("percent")),
         row.getInt("quality"), row.getInt("limit"), row.getInt("turns"),
+        Aspect.valueOf(row.optString("crop", Aspect.Original.name)), row.optInt("anchor", 4).coerceIn(0, 8),
+        Watermark(row.optString("mark").take(120), row.optInt("size", 6).coerceIn(2, 20),
+          row.optInt("opacity", 75).coerceIn(10, 100), row.optInt("position", 8).coerceIn(0, 8)),
       )
     },
     write = {
       JSONObject().put("format", recipe.format.name)
         .put("edge", recipe.resize.edge).put("percent", recipe.resize.percent)
         .put("quality", recipe.quality).put("limit", recipe.limit).put("turns", recipe.turns)
+        .put("crop", recipe.crop.name).put("anchor", recipe.anchor)
+        .put("mark", recipe.watermark.text).put("size", recipe.watermark.size)
+        .put("opacity", recipe.watermark.alpha).put("position", recipe.watermark.anchor)
     },
+    summary = { preset -> listOfNotNull(preset.format.name, preset.crop.takeUnless { it == Aspect.Original }?.label,
+      preset.watermark.text.takeIf { it.isNotBlank() }).joinToString(" · ") },
   )
 }
 
@@ -349,6 +361,9 @@ private fun Studio(
 ) {
   val current = entries[pager.currentPage]
   var original by remember { mutableStateOf(false) }
+  var split by remember { mutableStateOf(false) }
+  var comparing by remember { mutableStateOf(false) }
+  if (comparing && entries.size > 1) ComparePhotos(entries, current.path) { comparing = false }
   var sample by remember(current, recipe) { mutableStateOf<Sample?>(null) }
   var error by remember(current, recipe) { mutableIntStateOf(0) }
   var loading by remember(current, recipe) { mutableStateOf(true) }
@@ -372,8 +387,16 @@ private fun Studio(
           val source by produceState<ImageBitmap?>(null, file) {
             value = render(File(file.path), 0, 1440)?.first
           }
-          val image = if (original || file != current) source else preview?.image ?: source
-          if (image != null) Picture(image, file.name, remember(file) { Zoom() }, paging = true)
+          val before = source
+          if (split && current == file && preview != null && before != null) {
+            Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+              Box(Modifier.weight(1f)) { Proof(before, stringResource(R.string.images_original)) }
+              Box(Modifier.weight(1f)) { Proof(preview.image, stringResource(R.string.images_copy)) }
+            }
+          } else {
+            val image = if (original || file != current) before else preview?.image ?: before
+            if (image != null) Proof(image, file.name)
+          }
         }
         if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (error != 0) Text(stringResource(error), Modifier.padding(top = 6.dp), color = MaterialTheme.colorScheme.error)
@@ -391,12 +414,45 @@ private fun Studio(
     },
     tools = {
       Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Compare(R.string.images_original, preview?.before, current.sizeBytes, original) { original = true }
-        Compare(R.string.images_copy, preview?.after, preview?.bytes, !original) { original = false }
+        Compare(R.string.images_original, preview?.before, current.sizeBytes, original && !split) { original = true; split = false }
+        Compare(R.string.images_copy, preview?.after, preview?.bytes, !original && !split) { original = false; split = false }
+      }
+      Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilterChip(split, { split = !split }, label = { Text(stringResource(R.string.photo_split)) },
+          leadingIcon = { Icon(Icons.Rounded.Compare, null, Modifier.size(18.dp)) })
+        if (entries.size > 1) TextButton({ comparing = true }) { Text(stringResource(R.string.photo_compare)) }
+      }
+      if (preview != null && (preview.transparent || preview.bytes > current.sizeBytes)) {
+        val note = listOfNotNull(
+          if (preview.transparent) stringResource(R.string.images_alpha) else null,
+          if (preview.bytes > current.sizeBytes) stringResource(R.string.photo_larger) else null,
+        ).joinToString(" ")
+        Text(note, Modifier.fillMaxWidth().padding(horizontal = 8.dp), style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.error)
       }
       Controls(recipe, update)
     },
   )
+}
+
+@Composable
+private fun Proof(image: ImageBitmap, label: String) {
+  Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    if (image.hasAlpha) Spacer(Modifier.aspectRatio(image.width.toFloat() / image.height).drawWithCache {
+      val step = 9.dp.toPx()
+      val squares = Path()
+      for (y in 0..(size.height / step).toInt()) {
+        for (x in y % 2..(size.width / step).toInt() step 2) {
+          squares.addRect(Rect(x * step, y * step, minOf(size.width, (x + 1) * step), minOf(size.height, (y + 1) * step)))
+        }
+      }
+      onDrawBehind {
+        drawRect(Color(0xFFA8ABB1))
+        drawPath(squares, Color(0xFFDDDFE2))
+      }
+    })
+    Picture(image, label, remember(image) { Zoom() }, paging = true)
+  }
 }
 
 @Composable
@@ -441,6 +497,7 @@ private fun Controls(recipe: Recipe, change: (Recipe) -> Unit) {
   val lossless = recipe.format == Encoding.PNG
   var sizing by remember { mutableStateOf(false) }
   var limiting by remember { mutableStateOf(false) }
+  var panel by remember { mutableIntStateOf(0) }
   Row(
     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -486,6 +543,36 @@ private fun Controls(recipe: Recipe, change: (Recipe) -> Unit) {
     )
     Text(recipe.quality.toString(), style = MaterialTheme.typography.labelLarge)
   }
+  Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    val off = stringResource(R.string.video_captions_off)
+    Setting(R.string.photo_crop, if (recipe.crop == Aspect.Original) off else recipe.crop.label) {
+      panel = if (panel == 1) 0 else 1
+    }
+    Setting(R.string.photo_watermark, recipe.watermark.text.take(20).ifBlank { off }) {
+      panel = if (panel == 2) 0 else 2
+    }
+  }
+  if (panel == 1) {
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+      for (aspect in Aspect.entries) FilterChip(recipe.crop == aspect, { change(recipe.copy(crop = aspect)) },
+        label = { Text(if (aspect == Aspect.Original) stringResource(R.string.images_original) else aspect.label) })
+    }
+    if (recipe.crop != Aspect.Original) Anchor(recipe.anchor) { change(recipe.copy(anchor = it)) }
+  }
+  if (panel == 2) {
+    val mark = recipe.watermark
+    fun apply(value: Watermark) = change(recipe.copy(watermark = value))
+    OutlinedTextField(mark.text, { apply(mark.copy(text = it.take(120).filterNot(Char::isISOControl))) },
+      Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.photo_watermark)) }, singleLine = true,
+      trailingIcon = if (mark.text.isEmpty()) null else ({
+        IconButton({ apply(mark.copy(text = "")) }) { Icon(Icons.Rounded.Close, stringResource(R.string.video_captions_off)) }
+      }))
+    if (mark.text.isNotBlank()) {
+      Level(R.string.photo_size, mark.size, 2f..20f) { apply(mark.copy(size = it)) }
+      Level(R.string.photo_opacity, mark.alpha, 10f..100f) { apply(mark.copy(alpha = it)) }
+      Anchor(mark.anchor) { apply(mark.copy(anchor = it)) }
+    }
+  }
   Text(
     stringResource(R.string.images_private) +
       (if (recipe.format == Encoding.JPEG) " " + stringResource(R.string.images_alpha) else ""),
@@ -496,6 +583,41 @@ private fun Controls(recipe: Recipe, change: (Recipe) -> Unit) {
     change(it)
     sizing = false
     limiting = false
+  }
+}
+
+@Composable
+private fun Level(title: Int, number: Int, range: ClosedFloatingPointRange<Float>, set: (Int) -> Unit) {
+  val label = stringResource(title)
+  Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Text(label, Modifier.weight(.6f), style = MaterialTheme.typography.labelLarge)
+    Slider(number.toFloat(), { set(it.roundToInt()) }, Modifier.weight(1f).semantics { contentDescription = label },
+      valueRange = range)
+    Text("$number%", style = MaterialTheme.typography.labelLarge)
+  }
+}
+
+@Composable
+private fun Anchor(anchor: Int, set: (Int) -> Unit) {
+  val label = stringResource(R.string.photo_anchor)
+  val colors = MaterialTheme.colorScheme
+  val angles = listOf(-45f, 0f, 45f, -90f, 0f, 90f, -135f, 180f, 135f)
+  Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Text(label, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+    Column(Modifier.selectableGroup()) {
+      for (row in 0..2) Row {
+        for (col in 0..2) {
+          val index = row * 3 + col
+          val chosen = anchor == index
+          Surface({ set(index) }, Modifier.size(48.dp).semantics { selected = chosen },
+            shape = RoundedCornerShape(8.dp), color = if (chosen) colors.primary else colors.surfaceContainerHigh) {
+            Icon(if (index == 4) Icons.Rounded.CenterFocusStrong else Icons.Rounded.ArrowUpward,
+              "$label ${col * 50}% × ${row * 50}%", Modifier.padding(10.dp).rotate(angles[index]))
+          }
+        }
+      }
+    }
   }
 }
 

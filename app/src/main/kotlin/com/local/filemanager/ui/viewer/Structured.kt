@@ -1,0 +1,204 @@
+package com.local.filemanager.ui.viewer
+
+import android.util.JsonReader
+import android.util.JsonToken
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.ui.icons.Icon
+import com.local.filemanager.ui.theme.ScopeButton
+import java.io.StringReader
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+
+private data class Cell(val key: String, val value: String, val depth: Int, val next: Int)
+private class Structure(val nodes: List<Cell>? = null, val rows: List<List<String>>? = null)
+
+private fun tree(text: String): List<Cell> = JsonReader(StringReader(text)).use { input ->
+  val nodes = ArrayList<Cell>()
+  fun read(key: String, depth: Int) {
+    require(depth <= 32 && nodes.size < 5000)
+    val index = nodes.size
+    val token = input.peek()
+    nodes.add(Cell(key, "", depth, index + 1))
+    val value = when (token) {
+      JsonToken.BEGIN_ARRAY, JsonToken.BEGIN_OBJECT -> {
+        val array = token == JsonToken.BEGIN_ARRAY
+        if (array) input.beginArray() else input.beginObject()
+        var count = 0
+        while (input.hasNext()) {
+          read(if (array) "[$count]" else JSONObject.quote(input.nextName()), depth + 1)
+          count++
+        }
+        if (array) input.endArray() else input.endObject()
+        if (array) "[ $count ]" else "{ $count }"
+      }
+      JsonToken.STRING -> JSONObject.quote(input.nextString())
+      JsonToken.NUMBER -> input.nextString()
+      JsonToken.BOOLEAN -> input.nextBoolean().toString()
+      JsonToken.NULL -> { input.nextNull(); "null" }
+      else -> error("json")
+    }
+    nodes[index] = Cell(key, value, depth, nodes.size)
+  }
+  read("", 0)
+  require(input.peek() == JsonToken.END_DOCUMENT)
+  nodes
+}
+
+private fun table(text: String, separator: Char, partial: Boolean): List<List<String>> {
+  val rows = mutableListOf<List<String>>()
+  var row = mutableListOf<String>()
+  val field = StringBuilder()
+  fun add() {
+    require(row.size < 64)
+    row.add(field.toString())
+    field.setLength(0)
+  }
+  var quoted = false
+  var i = 0
+  while (i < text.length) {
+    val c = text[i++]
+    when {
+      quoted && c == '"' && text.getOrNull(i) == '"' -> { field.append('"'); i++ }
+      quoted && c == '"' -> quoted = false
+      quoted -> field.append(c)
+      c == '"' && field.isEmpty() -> quoted = true
+      c == separator -> add()
+      c == '\n' || c == '\r' -> {
+        if (c == '\r' && text.getOrNull(i) == '\n') i++
+        add()
+        rows.add(row)
+        row = mutableListOf()
+      }
+      else -> field.append(c)
+    }
+  }
+  require(!quoted || partial)
+  if (!quoted && !partial && (field.isNotEmpty() || row.isNotEmpty() || text.endsWith('"'))) {
+    add()
+    rows.add(row)
+  }
+  require(rows.isNotEmpty())
+  return rows
+}
+
+@Composable
+internal fun Structured(name: String, text: String, partial: Boolean, raw: @Composable () -> Unit) {
+  val type = name.substringAfterLast('.').lowercase()
+  if (type !in listOf("csv", "tsv", "json") || type == "json" && partial) {
+    raw()
+    return
+  }
+  val parsed by produceState<Result<Structure>?>(null, text, type, partial) {
+    value = withContext(Dispatchers.Default) {
+      runCatching {
+        if (type == "json") Structure(nodes = tree(text))
+        else Structure(rows = table(text, if (type == "csv") ',' else '\t', partial))
+      }
+    }
+  }
+  val result = parsed?.getOrNull()
+  if (parsed == null) return
+  if (result == null) {
+    raw()
+    return
+  }
+  var source by rememberSaveable(name) { mutableStateOf(false) }
+  Column(Modifier.fillMaxSize()) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      ScopeButton(!source, { source = false }, { Text(stringResource(if (type == "json") R.string.preview_tree else R.string.preview_table)) })
+      ScopeButton(source, { source = true }, { Text(stringResource(R.string.preview_raw)) })
+    }
+    when {
+      source -> raw()
+      result.rows != null -> Grid(result.rows)
+      result.nodes != null -> Branches(result.nodes)
+    }
+  }
+}
+
+@Composable
+private fun Grid(rows: List<List<String>>) {
+  val colors = MaterialTheme.colorScheme
+  val widths = remember(rows) { List(rows.maxOf { it.size }) { col ->
+    (rows.maxOf { it.getOrNull(col)?.length ?: 0 }.coerceIn(8, 24) * 9 + 20).dp
+  } }
+  SelectionContainer {
+    Box(Modifier.fillMaxSize().horizontalScroll(rememberScrollState())) {
+      LazyColumn {
+        itemsIndexed(rows) { index, cells ->
+          val tint = when {
+            index == 0 -> colors.primaryContainer
+            index % 2 == 0 -> colors.surfaceContainerHigh
+            else -> colors.surface
+          }
+          Row(Modifier.background(tint), verticalAlignment = Alignment.CenterVertically) {
+            Text((index + 1).toString(), Modifier.width(44.dp).padding(6.dp), style = MaterialTheme.typography.labelSmall,
+              color = if (index == 0) colors.onPrimaryContainer else colors.onSurfaceVariant)
+            for ((col, width) in widths.withIndex()) Text(cells.getOrNull(col).orEmpty(), Modifier.width(width).padding(9.dp),
+              style = if (index == 0) MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodyMedium,
+              color = if (index == 0) colors.onPrimaryContainer else colors.onSurface,
+              maxLines = 5, overflow = TextOverflow.Ellipsis)
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun Branches(nodes: List<Cell>) {
+  val open = remember(nodes) { mutableStateMapOf(0 to true) }
+  val visible by remember(nodes) { derivedStateOf {
+    buildList {
+      var i = 0
+      while (i < nodes.size) {
+        add(i)
+        i = if (open[i] == true) i + 1 else nodes[i].next
+      }
+    }
+  } }
+  val colors = MaterialTheme.colorScheme
+  LazyColumn(Modifier.fillMaxSize()) {
+    itemsIndexed(visible, key = { _, i -> i }) { _, index ->
+      val item = nodes[index]
+      val expanded = open[index] == true
+      val parent = item.next > index + 1
+      val action = if (parent) Modifier.clickable(role = Role.Button) { open[index] = !expanded } else Modifier
+      Row(Modifier.fillMaxWidth().then(action).heightIn(min = if (parent) 48.dp else 36.dp)
+        .padding(start = (item.depth.coerceAtMost(10) * 12 + 8).dp, end = 10.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        if (parent) Icon(if (expanded) Icons.Rounded.ExpandMore else Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+          stringResource(if (expanded) R.string.preview_collapse else R.string.preview_expand), Modifier.size(26.dp))
+        else Spacer(Modifier.width(26.dp))
+        if (item.key.isNotEmpty()) Text(item.key, Modifier.weight(.42f).padding(end = 8.dp), color = colors.primary,
+          maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
+        Box(Modifier.weight(.58f)) {
+          SelectionContainer { Text(item.value, color = colors.onSurface, maxLines = 6, overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.bodyMedium) }
+        }
+      }
+    }
+  }
+}

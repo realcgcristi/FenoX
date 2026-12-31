@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Typeface
 import android.os.Build
 import android.system.Os
 import androidx.annotation.StringRes
@@ -44,15 +45,27 @@ internal enum class Encoding(val extension: String) {
 
 internal data class Resize(val edge: Int = 0, val percent: Int = 100)
 
+internal enum class Aspect(val w: Int, val h: Int) {
+  Original(0, 0), Square(1, 1), Wide(16, 9), Story(9, 16), Print(3, 2), Portrait(2, 3), Classic(4, 3),
+  Vertical(3, 4), Landscape(5, 4), Tall(4, 5);
+
+  val label get() = "$w:$h"
+}
+
+internal data class Watermark(val text: String = "", val size: Int = 6, val alpha: Int = 75, val anchor: Int = 8)
+
 internal data class Recipe(
   val format: Encoding,
   val resize: Resize = Resize(2048),
   val quality: Int = 85,
   val limit: Int = 0,
   val turns: Int = 0,
+  val crop: Aspect = Aspect.Original,
+  val anchor: Int = 4,
+  val watermark: Watermark = Watermark(),
 )
 
-internal class Sample(val image: ImageBitmap, val before: String, val after: String, val bytes: Long)
+internal class Sample(val image: ImageBitmap, val before: String, val after: String, val bytes: Long, val transparent: Boolean)
 internal class Output(val entry: FileEntry, val copy: StorageItem?, @StringRes val error: Int = 0)
 internal val encoder = Dispatchers.IO.limitedParallelism(1)
 
@@ -93,8 +106,38 @@ private fun FileEntry.original(root: File): Photo {
   return photo
 }
 
-private fun Recipe.render(photo: Photo): Bitmap {
-  val factor = if (resize.edge > 0) minOf(1f, resize.edge.toFloat() / maxOf(photo.width, photo.height))
+private fun Canvas.stamp(mark: Watermark) {
+  val text = mark.text.trim()
+  if (text.isEmpty()) return
+  val edge = minOf(width, height)
+  val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    typeface = Typeface.DEFAULT_BOLD
+    textSize = edge * mark.size / 100f
+  }
+  val inset = edge * .04f
+  val max = width - 2 * inset
+  val measured = paint.measureText(text)
+  if (measured > max) paint.textSize *= max / measured
+  val x = inset + (max - paint.measureText(text)) * (mark.anchor % 3) / 2f
+  val y = inset - paint.ascent() + (height - 2 * inset - paint.descent() + paint.ascent()) * (mark.anchor / 3) / 2f
+  paint.style = Paint.Style.STROKE
+  paint.strokeJoin = Paint.Join.ROUND
+  paint.strokeWidth = paint.textSize / 12f
+  paint.color = Color.argb(mark.alpha * 2, 0, 0, 0)
+  drawText(text, x, y, paint)
+  paint.style = Paint.Style.FILL
+  paint.color = Color.argb(mark.alpha * 255 / 100, 255, 255, 255)
+  drawText(text, x, y, paint)
+}
+
+private fun Recipe.render(photo: Photo, inspect: ((Bitmap) -> Unit)?): Bitmap {
+  val rotated = turns % 2 != 0
+  val width = if (rotated) photo.height else photo.width
+  val height = if (rotated) photo.width else photo.height
+  val desired = if (crop == Aspect.Original) width.toDouble() / height else crop.w.toDouble() / crop.h
+  val trimmedWidth = minOf(width, (height * desired).roundToInt()).coerceAtLeast(1)
+  val trimmedHeight = minOf(height, (width / desired).roundToInt()).coerceAtLeast(1)
+  val factor = if (resize.edge > 0) minOf(1f, resize.edge.toFloat() / maxOf(trimmedWidth, trimmedHeight))
     else resize.percent / 100f
   val w = (photo.width * factor).roundToInt().coerceAtLeast(1)
   val h = (photo.height * factor).roundToInt().coerceAtLeast(1)
@@ -108,15 +151,24 @@ private fun Recipe.render(photo: Photo): Bitmap {
     throw Issue(R.string.images_unsupported)
   }
   val white = format == Encoding.JPEG && bitmap.hasAlpha()
-  if (!white && turns == 0 && bitmap.width == w && bitmap.height == h) return bitmap
+  if (!white && turns == 0 && crop == Aspect.Original && watermark.text.isBlank() && bitmap.width == w && bitmap.height == h) return bitmap
   try {
-    val rotated = turns % 2 != 0
-    val copy = Bitmap.createBitmap(if (rotated) h else w, if (rotated) w else h, Bitmap.Config.ARGB_8888)
+    if (white) inspect?.invoke(bitmap)
+    val outWidth = (trimmedWidth * factor).roundToInt().coerceAtLeast(1)
+    val outHeight = (trimmedHeight * factor).roundToInt().coerceAtLeast(1)
+    val copy = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888)
     if (white) copy.eraseColor(Color.WHITE)
     val canvas = Canvas(copy)
-    canvas.translate(copy.width / 2f, copy.height / 2f)
+    val fullWidth = if (rotated) h else w
+    val fullHeight = if (rotated) w else h
+    val x = (fullWidth - outWidth) * (anchor % 3)
+    val y = (fullHeight - outHeight) * (anchor / 3)
+    canvas.save()
+    canvas.translate(fullWidth / 2f - x / 2f, fullHeight / 2f - y / 2f)
     canvas.rotate(turns * 90f)
     canvas.drawBitmap(bitmap, null, RectF(-w / 2f, -h / 2f, w / 2f, h / 2f), Paint(Paint.FILTER_BITMAP_FLAG))
+    canvas.restore()
+    canvas.stamp(watermark)
     return copy
   } finally {
     bitmap.recycle()
@@ -129,10 +181,18 @@ private class Counter : OutputStream() {
   override fun write(data: ByteArray, off: Int, len: Int) { count += len }
 }
 
-private suspend fun Recipe.encode(photo: Photo, stage: File): String {
+private fun dimensions(width: Int, height: Int): String {
+  tailrec fun gcd(a: Int, b: Int): Int = if (b == 0) a else gcd(b, a % b)
+  val divisor = gcd(width, height)
+  val ratio = if (maxOf(width, height) / divisor <= 64) "${width / divisor}:${height / divisor}"
+    else "%.2f:1".format(width.toDouble() / height)
+  return "$width × $height · $ratio"
+}
+
+private suspend fun Recipe.encode(photo: Photo, stage: File, inspect: ((Bitmap) -> Unit)? = null): String {
   val job = currentCoroutineContext()
   job.ensureActive()
-  var bitmap = render(photo)
+  var bitmap = render(photo, inspect)
   val codec = format.codec
   val cap = if (format == Encoding.PNG) 0L else limit * 1024L
   fun size(q: Int): Long {
@@ -172,7 +232,7 @@ private suspend fun Recipe.encode(photo: Photo, stage: File): String {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeFile(stage.path, bounds)
     check(bounds.outWidth == bitmap.width && bounds.outHeight == bitmap.height)
-    return "${bitmap.width} × ${bitmap.height}"
+    return dimensions(bitmap.width, bitmap.height)
   } finally {
     bitmap.recycle()
   }
@@ -182,11 +242,24 @@ internal suspend fun Recipe.sample(repo: FileRepository, entry: FileEntry): Samp
   val photo = entry.original(repo.root)
   val stage = File.createTempFile("sample", ".tmp", repo.context.cacheDir)
   try {
-    val dimensions = encode(photo, stage)
+    var transparent = false
+    val after = encode(photo, stage) { bitmap ->
+      val row = IntArray(bitmap.width.coerceAtMost(4096))
+      for (y in 0 until bitmap.height) {
+        for (x in 0 until bitmap.width step row.size) {
+          val n = minOf(row.size, bitmap.width - x)
+          bitmap.getPixels(row, 0, n, x, y, n, 1)
+          if ((0 until n).any { row[it] ushr 24 != 255 }) {
+            transparent = true
+            return@encode
+          }
+        }
+      }
+    }
     currentCoroutineContext().ensureActive()
     check(photo.original.matches())
     val image = ThumbnailLoader.image(stage, 1440, 1_500_000).asImageBitmap()
-    return Sample(image, photo.dimensions, dimensions, stage.length())
+    return Sample(image, dimensions(photo.width, photo.height), after, stage.length(), transparent)
   } finally {
     stage.delete()
   }

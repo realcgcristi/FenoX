@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
@@ -37,6 +38,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Compare
+import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.CircularProgressIndicator
@@ -89,6 +92,7 @@ import com.local.filemanager.ui.editor.CodePreview
 import com.local.filemanager.ui.editor.code
 import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.editor.excerpt
+import com.local.filemanager.ui.editor.sourceText
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.SelectionCheckGlyph
 import com.local.filemanager.ui.icons.cover
@@ -97,6 +101,10 @@ import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.LocalConsole
+import com.local.filemanager.ui.theme.consoleBar
+import com.local.filemanager.ui.theme.consoleKey
+import com.local.filemanager.ui.theme.radius
 import com.local.filemanager.ui.theme.aquaColors
 import com.local.filemanager.ui.theme.AeroClose
 import com.local.filemanager.ui.theme.AeroFrame
@@ -179,6 +187,15 @@ fun QuickLook(
   val title = stringResource(R.string.quick_look)
   val aero = LocalAero.current
   val aqua = LocalAqua.current
+  val console = LocalConsole.current
+  val pictures = remember(files, archive == null) {
+    if (archive != null) emptyList() else files.filter { viewable(it.name) && cover(it.name) == Cover.Image }
+  }
+  var comparing by rememberSaveable { mutableStateOf(false) }
+  if (comparing && pictures.size >= 2) {
+    ComparePhotos(pictures, entry.path) { comparing = false }
+    return
+  }
   PreviewWindow({ closing = true }) {
     val frame = if (aqua) Modifier.safeDrawingPadding().padding(7.dp) else Modifier
     Surface(
@@ -214,7 +231,8 @@ fun QuickLook(
               Icon(Icons.Rounded.Close, stringResource(R.string.properties_close),
                 Modifier.size(23.dp).background(Color.Black.copy(.55f), CircleShape)
                   .border(1.dp, Color.White.copy(.72f), CircleShape).padding(3.dp))
-            } else if (!aero) IconButton(onClick = { closing = true }, modifier = Modifier.crystal()) {
+            } else if (!aero) IconButton(onClick = { closing = true },
+              modifier = if (console == null) Modifier.crystal() else Modifier.consoleKey(console, false, false)) {
               Icon(Icons.Rounded.Close, stringResource(R.string.properties_close))
             }
             Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }
@@ -244,6 +262,10 @@ fun QuickLook(
             if (aero) AeroClose(true, { closing = true }, Modifier.align(Alignment.Top))
           }
           if (aero) AeroFrame(content = caption)
+          else if (console != null) Row(
+            Modifier.fillMaxWidth().consoleBar(console, true).padding(horizontal = 8.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), content = caption,
+          )
           else if (aqua) Row(
             Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFF515256), Color(0xFF27282A))))
               .padding(end = 8.dp, top = 4.dp, bottom = 4.dp),
@@ -267,12 +289,20 @@ fun QuickLook(
               scaleY = scaleX
               alpha = 1f - distance * 0.35f
             }) {
-              if (archive == null) Preview(files[page], origin?.width?.roundToInt()?.coerceIn(1, 512))
-              else if (abs(page - index) <= 1) archive(files[page])
+              if (archive == null) {
+                Preview(files[page], origin?.width?.roundToInt()?.coerceIn(1, 512), active = page == index && ready)
+                if (pictures.size >= 2 && page == index && cover(entry.name) == Cover.Image) {
+                  IconButton({ comparing = true }, Modifier.align(Alignment.TopStart).padding(12.dp)
+                    .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape), enabled = ready) {
+                    Icon(Icons.Rounded.Compare, stringResource(R.string.photo_compare))
+                  }
+                }
+              } else if (abs(page - index) <= 1) archive(files[page])
             }
           }
           Row(
             if (aqua) Modifier.padding(horizontal = 4.dp, vertical = 7.dp).hud().padding(horizontal = 3.dp)
+            else if (console != null) Modifier.fillMaxWidth().consoleBar(console, false).padding(6.dp)
             else (if (aero) Modifier.fillMaxWidth().aeroPane().navigationBarsPadding()
             else if (xmb) Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black, MaterialTheme.colorScheme.surface)))
             else Modifier).padding(8.dp),
@@ -322,6 +352,56 @@ fun QuickLook(
 }
 
 @Composable
+internal fun ComparePhotos(files: List<FileEntry>, start: String, close: () -> Unit) {
+  if (files.size < 2) return
+  val first = files.indexOfFirst { it.path == start }.coerceAtLeast(0)
+  val a = rememberPagerState(initialPage = first) { files.size }
+  val b = rememberPagerState(initialPage = (first + 1) % files.size) { files.size }
+  val scope = rememberCoroutineScope()
+  val motion = LocalMotion.current
+  val console = LocalConsole.current
+  val title = stringResource(R.string.photo_compare)
+  PreviewWindow(close) {
+    val colors = MaterialTheme.colorScheme
+    Surface(Modifier.fillMaxSize().semantics { paneTitle = title }) {
+      Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        Row(if (console == null) Modifier.fillMaxWidth() else Modifier.fillMaxWidth().consoleBar(console, true),
+          verticalAlignment = Alignment.CenterVertically) {
+          IconButton(close) { Icon(Icons.Rounded.Close, stringResource(R.string.properties_close)) }
+          Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          IconButton({
+            val left = a.currentPage
+            val right = b.currentPage
+            scope.launch { a.scrollToPage(right); b.scrollToPage(left) }
+          }) { Icon(Icons.Rounded.SwapHoriz, stringResource(R.string.compare_swap)) }
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).background(colors.outlineVariant)) {
+          val pane: @Composable (androidx.compose.foundation.pager.PagerState, Modifier) -> Unit = { pager, size ->
+            Column(size.background(colors.surface), horizontalAlignment = Alignment.CenterHorizontally) {
+              Text(files[pager.currentPage.coerceIn(files.indices)].name, Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+              HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f), key = { files[it].path }) { page ->
+                Preview(files[page], null, active = page == pager.currentPage && !pager.isScrollInProgress)
+              }
+              Files(pager.currentPage, files.size, Modifier.widthIn(max = 280.dp)) {
+                scope.launch { if (motion) pager.animateScrollToPage(it) else pager.scrollToPage(it) }
+              }
+            }
+          }
+          if (maxWidth > maxHeight) Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+            pane(a, Modifier.fillMaxHeight().weight(1f))
+            pane(b, Modifier.fillMaxHeight().weight(1f))
+          } else Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            pane(a, Modifier.fillMaxWidth().weight(1f))
+            pane(b, Modifier.fillMaxWidth().weight(1f))
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
 private fun Files(index: Int, count: Int, modifier: Modifier, select: (Int) -> Unit) {
   Row(
     modifier.widthIn(max = 400.dp).crystal().padding(horizontal = if (LocalAqua.current) 0.dp else 4.dp),
@@ -343,7 +423,7 @@ private fun Files(index: Int, count: Int, modifier: Modifier, select: (Int) -> U
 }
 
 @Composable
-internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null) {
+internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null, active: Boolean = true) {
   val context = LocalContext.current
   val file = source ?: remember(entry) { File(entry.path) }
   val type = remember(entry) { cover(entry.name) }
@@ -359,7 +439,11 @@ internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null
   }
   LaunchedEffect(entry, page, edge) {
     if (editable(entry.name)) {
-      text = withContext(Dispatchers.IO) { runCatching { excerpt(file) }.getOrNull() }
+      text = withContext(Dispatchers.IO) {
+        runCatching {
+          if (entry.name.endsWith(".json", true) && file.length() <= 128 * 1024L) sourceText(file) to false else excerpt(file)
+        }.getOrNull()
+      }
     }
     if (text == null && entry.sizeBytes > 0L) {
       when (type) {
@@ -380,13 +464,15 @@ internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null
       val picture = image
       val sample = text
       when {
+        active && source == null && (type == Cover.Audio || type == Cover.Video) && sample == null && !loading ->
+          PreviewPlayer(file, picture ?: thumbnail, type == Cover.Video)
         loading && thumbnail != null && page == 0 -> Image(thumbnail, null, Modifier.fillMaxSize())
         loading -> CircularProgressIndicator()
         sample != null && sample.first.isNotEmpty() -> Document(entry.name, sample.first, sample.second)
         sample != null -> Text(stringResource(R.string.quick_empty))
         picture != null && type != Cover.Apk && type != Cover.Audio -> {
           val zoom = remember(picture) { Zoom() }
-          Picture(picture, entry.name, zoom, paging = true)
+          Picture(picture, entry.name, zoom, paging = true, source = file.takeIf { active && type == Cover.Image })
           ZoomButton(
             zoom, Modifier.align(Alignment.TopEnd).padding(12.dp)
               .then(if (LocalAqua.current) Modifier else Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)),
@@ -403,15 +489,17 @@ internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null
 @Composable
 private fun Document(name: String, text: String, partial: Boolean) {
   val colors = MaterialTheme.colorScheme
-  val shape = RoundedCornerShape(if (LocalAqua.current || LocalXmb.current) 2.dp else 24.dp)
+  val shape = RoundedCornerShape(LocalConsole.current?.radius() ?: if (LocalAqua.current || LocalXmb.current) 2.dp else 24.dp)
   Column(
     Modifier.widthIn(max = 760.dp).fillMaxSize().padding(horizontal = 12.dp)
       .background(colors.surfaceContainer, shape).clip(shape),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
     Box(Modifier.weight(1f).fillMaxWidth()) {
-      if (code(name)) CodePreview(name, text) else SelectionContainer {
-        Text(text, Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp))
+      Structured(name, text, partial) {
+        if (code(name)) CodePreview(name, text) else SelectionContainer {
+          Text(text, Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp))
+        }
       }
     }
     if (partial) Text(

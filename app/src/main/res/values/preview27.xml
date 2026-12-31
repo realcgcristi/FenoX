@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_compare">Compare photos</string>
+    <string name="photo_split">Side by side</string>
+    <string name="photo_crop">Crop</string>
+    <string name="photo_anchor">Position</string>
+    <string name="photo_watermark">Watermark</string>
+    <string name="photo_opacity">Opacity</string>
+    <string name="photo_size">Text size</string>
+    <string name="photo_larger">This copy is larger than the original.</string>
+    <string name="preview_table">Table</string>
+    <string name="preview_tree">Tree</string>
+    <string name="preview_raw">Source</string>
+    <string name="preview_expand">Expand</string>
+    <string name="preview_collapse">Collapse</string>
+</resources>

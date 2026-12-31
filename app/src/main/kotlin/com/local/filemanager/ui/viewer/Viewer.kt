@@ -356,7 +356,7 @@ internal fun Viewer(
         }
         reader != null -> Continuous(reader)
         image == null -> CircularProgressIndicator()
-        else -> Picture(image, file.name, zoom)
+        else -> Picture(image, file.name, zoom, source = file)
       }
       if (reader != null && !searching && slider.collectIsDraggedAsState().value) {
         Surface(
@@ -393,7 +393,7 @@ internal fun ZoomButton(zoom: Zoom, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun Picture(image: ImageBitmap, name: String, zoom: Zoom, paging: Boolean = false) {
+internal fun Picture(image: ImageBitmap, name: String, zoom: Zoom, paging: Boolean = false, source: File? = null) {
   var viewport by remember { mutableStateOf(IntSize.Zero) }
   fun transform(center: Offset, pan: Offset, factor: Float) = zoom.transform(viewport, image, center, pan, factor)
 
@@ -416,16 +416,7 @@ internal fun Picture(image: ImageBitmap, name: String, zoom: Zoom, paging: Boole
       }
       .then(gestures),
   ) {
-    Image(
-      bitmap = image,
-      contentDescription = name,
-      modifier = Modifier.fillMaxSize().graphicsLayer {
-        scaleX = zoom.scale
-        scaleY = zoom.scale
-        translationX = zoom.offset.x
-        translationY = zoom.offset.y
-      },
-    )
+    Detail(image, name, zoom, source, viewport)
   }
 }
 
