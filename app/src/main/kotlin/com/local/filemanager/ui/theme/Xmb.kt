@@ -17,9 +17,10 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.*
-import androidx.compose.ui.window.Popup
-import androidx.compose.ui.window.PopupPositionProvider
-import androidx.compose.ui.window.PopupProperties
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.res.stringResource
+import com.local.filemanager.R
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
@@ -158,24 +159,25 @@ internal fun Emblem(icon: ImageVector, modifier: Modifier, glow: Boolean = false
   }
 }
 
-private object Edge : PopupPositionProvider {
-  override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection,
-    popupContentSize: IntSize) = IntOffset(if (layoutDirection == LayoutDirection.Ltr) windowSize.width - popupContentSize.width else 0, 0)
-}
-
 @Composable
 internal fun Options(close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-  Popup(Edge, onDismissRequest = close, properties = PopupProperties(focusable = true)) {
+  Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    DialogBars()
     val open = remember { Animatable(0f) }
     val move = xmbMotion()
     LaunchedEffect(move) { if (move) open.animateTo(1f, tween(210)) else open.snapTo(1f) }
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
     val glass = Brush.horizontalGradient(listOf(Color(0xF7364250), Color(0xFA1A2330), Color(0xFA0B101F)))
-    Column(Modifier.widthIn(max = 320.dp).fillMaxWidth(.83f).fillMaxHeight().graphicsLayer {
-      translationX = (if (rtl) -1 else 1) * (1f - open.value) * size.width
-      alpha = open.value
-    }.background(glass).border(1.dp, Color.White.copy(.24f)).safeDrawingPadding()
-      .verticalScroll(rememberScrollState()).padding(vertical = 18.dp, horizontal = 8.dp),
-      verticalArrangement = Arrangement.Center, content = content)
+    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.End) {
+      val label = stringResource(R.string.properties_close)
+      Spacer(Modifier.weight(1f).fillMaxHeight().semantics { contentDescription = label }
+        .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = close))
+      Column(Modifier.widthIn(max = 368.dp).fillMaxWidth(.83f).fillMaxHeight().graphicsLayer {
+        translationX = (if (rtl) -1 else 1) * (1f - open.value) * size.width
+        alpha = open.value
+      }.background(glass).border(1.dp, Color.White.copy(.24f)).safeDrawingPadding()
+        .verticalScroll(rememberScrollState()).padding(vertical = 18.dp, horizontal = 8.dp),
+        verticalArrangement = Arrangement.Center, content = content)
+    }
   }
 }

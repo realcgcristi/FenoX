@@ -231,7 +231,10 @@ fun FileRowIcon(modifier: Modifier = Modifier, kind: FileKind = FileKind.Other) 
       FileKind.Archive -> R.drawable.xmb_savedata
       FileKind.Code -> R.drawable.xmb_browser
       FileKind.Text, FileKind.Document, FileKind.Spreadsheet, FileKind.Presentation -> R.drawable.xmb_playlist
-      else -> R.drawable.xmb_onlinemanual
+      FileKind.Other -> {
+        com.local.filemanager.ui.theme.Emblem(Icons.AutoMirrored.Rounded.InsertDriveFile, modifier.size(42.dp).padding(6.dp))
+        return
+      }
     }
     Symbol(art, modifier.size(44.dp))
     return

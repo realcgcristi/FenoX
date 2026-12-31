@@ -54,7 +54,7 @@ internal fun Symbol(id: Int, modifier: Modifier = Modifier, glow: Boolean = fals
     if (glow) Spacer(Modifier.matchParentSize()
       .background(Brush.radialGradient(listOf(Color.White.copy(.56f), Color.White.copy(.19f), Color.Transparent))))
     Image(painter, null, Modifier.matchParentSize().offset(y = 2.dp), colorFilter = ColorFilter.tint(Color.Black.copy(.35f)))
-    Image(painter, null, Modifier.matchParentSize(), colorFilter = if (glow) ColorFilter.tint(Color.White) else null)
+    Image(painter, null, Modifier.matchParentSize(), colorFilter = if (glow && id != R.drawable.xmb_whatsnew) ColorFilter.tint(Color.White) else null)
   }
 }
 
@@ -126,7 +126,8 @@ internal fun Crossbar(
   val list = channels.map { key(it.id) { rememberLazyListState() } }
   val active = list[page]
   val entries = channels[page].items
-  val current = entries.getOrNull(active.firstVisibleItemIndex)
+  val row by remember(active) { derivedStateOf { active.firstVisibleItemIndex } }
+  val current = entries.getOrNull(row)
   fun switch(index: Int) {
     scope.launch {
       val target = index.coerceIn(channels.indices)
@@ -163,7 +164,7 @@ internal fun Crossbar(
     var drag by remember { mutableFloatStateOf(0f) }
     val inset = if (wide) 0.dp else minOf(132.dp, maxHeight * .125f)
     Column {
-      val previous = entries.getOrNull(active.firstVisibleItemIndex - 1)
+      val previous = entries.getOrNull(row - 1)
       Box(Modifier.fillMaxWidth().height(inset), contentAlignment = Alignment.BottomStart) {
         if (previous != null && inset >= 83.dp) {
           Row(Modifier.padding(start = pivot - 24.dp).height(48.dp)

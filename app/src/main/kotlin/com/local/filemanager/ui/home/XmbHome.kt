@@ -10,7 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
@@ -106,7 +107,8 @@ internal fun XmbHome(
       }
       PromptKey(R.drawable.xmb_glyph_triangle, R.string.settings, settings)
     })
-    if (LocalConfiguration.current.screenHeightDp >= 540) Row(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(horizontal = 18.dp, vertical = 10.dp),
+    val height = LocalWindowInfo.current.containerSize.height
+    if (height >= with(LocalDensity.current) { 540.dp.roundToPx() }) Row(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(horizontal = 18.dp, vertical = 10.dp),
       verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
       if (refreshing) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
       Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium, color = Color.White)
