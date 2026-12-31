@@ -295,7 +295,8 @@ internal fun Desktop(
       horizontalAlignment = Alignment.CenterHorizontally) {
       Column(Modifier.fillMaxWidth().weight(1f).shadow(10.dp, window).background(palette.surface)) {
         AquaTitle(stringResource(R.string.app_name))
-        AquaBar(Modifier.padding(start = 6.dp, end = 9.dp)) {
+        AquaBar {
+          Spacer(Modifier.width(6.dp))
           AquaTool(R.string.refresh, refresh, enabled = access && !refreshing) {
             Icon(Icons.Rounded.Refresh, null, Modifier.size(20.dp))
           }
@@ -307,7 +308,7 @@ internal fun Desktop(
           }
           Customize(links)
           val capsule = RoundedCornerShape(18.dp)
-          Row(Modifier.weight(1f).clickable(onClick = search).padding(vertical = 8.dp)
+          Row(Modifier.weight(1f).padding(end = 9.dp).clickable(onClick = search).padding(vertical = 8.dp)
             .background(palette.surface, capsule).border(1.dp, palette.outline, capsule)
             .heightIn(min = 32.dp).padding(horizontal = 9.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Rounded.Search, null, Modifier.size(18.dp), tint = palette.onSurfaceVariant)

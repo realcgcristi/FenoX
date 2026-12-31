@@ -289,12 +289,13 @@ private fun Artwork(entry: FileEntry, side: Dp) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Scrubber(pager: PagerState, page: Int, last: Int) {
+private fun Scrubber(pager: PagerState, page: Int, last: Int, enabled: Boolean) {
   val scope = rememberCoroutineScope()
   val slider = key(last) { rememberSliderState(page.toFloat(), 0, 0f..last.toFloat()) }
   LaunchedEffect(page, slider) { slider.value = page.toFloat() }
   Slider(
     state = slider,
+    enabled = enabled,
     onValueChange = { value ->
       slider.value = value
       val target = value.roundToInt()
@@ -334,7 +335,10 @@ internal fun FinderFlow(
   }
   LaunchedEffect(pager, list, header) {
     snapshotFlow { pager.currentPage }.collectLatest { current ->
-      if (!list.isScrollInProgress && list.layoutInfo.visibleItemsInfo.none { it.index == current + header }) {
+      val layout = list.layoutInfo
+      val row = layout.visibleItemsInfo.firstOrNull { it.index == current + header }
+      if (!list.isScrollInProgress && (row == null || row.offset.y < layout.viewportStartOffset ||
+        row.offset.y + row.size.height > layout.viewportEndOffset)) {
         list.scrollToItem(current + header)
       }
     }
@@ -387,7 +391,7 @@ internal fun FinderFlow(
       horizontalAlignment = Alignment.CenterHorizontally) {
       Text(entries[page].name, Modifier.padding(horizontal = 16.dp), color = Color.White,
         style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-      if (slider) Scrubber(pager, page, entries.lastIndex)
+      if (slider) Scrubber(pager, page, entries.lastIndex, enabled)
     }
   }
 }

@@ -36,12 +36,13 @@ import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.theme.*
 
 @Composable
-internal fun AquaHeading(title: String, back: () -> Unit) {
+internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   Column(Modifier.background(if (AquaNight) Color(0xFF626368) else Color(0xFFE9E9E9)).statusBarsPadding()) {
     AquaTitle(title)
     AquaBar {
       AquaTool(R.string.navigate_up, back) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null) }
-      Text(stringResource(R.string.settings), Modifier.clickable(onClick = back).padding(10.dp),
+      Text(stringResource(if (root) R.string.home else R.string.settings),
+        Modifier.clickable(onClick = back).padding(horizontal = 10.dp, vertical = 14.dp),
         style = MaterialTheme.typography.titleSmall)
     }
   }
@@ -126,7 +127,7 @@ internal fun Preferences(
   fun up() { if (page == 0) back() else page = 0 }
   BackHandler(page != 0) { up() }
   Scaffold(modifier, containerColor = colors.surfaceContainer, topBar = {
-    AquaHeading(stringResource(if (page == 0) R.string.settings else page), ::up)
+    AquaHeading(stringResource(if (page == 0) R.string.settings else page), ::up, root = page == 0)
   }) { padding ->
     key(page) {
       Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
