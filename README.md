@@ -58,6 +58,13 @@ FenoX follows your phone's language. want to use a different one? go to settings
   <a href=".github/screenshots/metro-settings.png"><img src=".github/screenshots/metro-settings.png" width="31%" alt="Metro system settings with the blue accent"></a>
 </p>
 
+<p align="center"><b>aero</b></p>
+<p align="center">
+  <a href=".github/screenshots/aero-home.png"><img src=".github/screenshots/aero-home.png" width="31%" alt="Aero home with storage, downloads and media shortcuts"></a>
+  <a href=".github/screenshots/aero-transfer.png"><img src=".github/screenshots/aero-transfer.png" width="31%" alt="Aero copy window showing speed and time remaining over a folder"></a>
+  <a href=".github/screenshots/aero-settings.png"><img src=".github/screenshots/aero-settings.png" width="31%" alt="Aero settings with glass colors and window transparency"></a>
+</p>
+
 ## stuff you can do
 
 - add the storage widget to see how much space you have left. quick actions gets you to downloads, just added, scan and search. pin a bookmarked folder on home to put it in the search spot
