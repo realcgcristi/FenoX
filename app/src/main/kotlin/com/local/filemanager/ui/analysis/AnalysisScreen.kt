@@ -116,7 +116,6 @@ import com.local.filemanager.ui.theme.DotMeter
 import com.local.filemanager.ui.theme.gauge
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.rememberGlass
-import java.util.Locale
 
 enum class StoragePage(val title: Int, val category: AnalysisCategory? = null, val reviewHint: Int? = null) {
   Overview(R.string.cat_storage_analysis),
@@ -436,7 +435,7 @@ private fun AnalysisBody(
       itemsIndexed(tools) { _, page ->
         Column(Modifier.fillMaxWidth().tilt { onSelect(page) }.padding(vertical = 8.dp)) {
           FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(page.title).lowercase(Locale.getDefault()), style = type.headlineSmall)
+            Text(stringResource(page.title).lowercase(LocalResources.current.configuration.locales[0]), style = type.headlineSmall)
             if (page == StoragePage.Large) Text(formatSize(stats.large.sizeBytes), style = type.bodyMedium, color = colors.primary)
           }
           Text(stringResource(page.hint()), style = type.bodyMedium, color = colors.onSurfaceVariant)
@@ -484,7 +483,7 @@ private fun Phone(storage: StorageInfo) {
   val type = MaterialTheme.typography
   val ready = storage.totalBytes > 0
   FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-    Text(stringResource(R.string.metro_phone).lowercase(Locale.getDefault()), Modifier.padding(end = 12.dp),
+    Text(stringResource(R.string.metro_phone).lowercase(LocalResources.current.configuration.locales[0]), Modifier.padding(end = 12.dp),
       style = type.displayMedium)
     if (ready) Text(stringResource(R.string.storage_used_percent, storage.usedPercent),
       Modifier.align(Alignment.Bottom).padding(bottom = 4.dp), style = type.headlineSmall, color = colors.primary)
@@ -593,7 +592,7 @@ private fun Section(title: String, value: String, description: String) {
   Column(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp)) {
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
       val type = MaterialTheme.typography
-      if (LocalMetro.current) Text(title.lowercase(Locale.getDefault()), Modifier.semantics { heading() }, style = type.headlineMedium)
+      if (LocalMetro.current) Text(title.lowercase(LocalResources.current.configuration.locales[0]), Modifier.semantics { heading() }, style = type.headlineMedium)
       else Text(title, Modifier.semantics { heading() }, style = if (LocalDots.current) type.titleMedium else type.titleLarge)
       Text(value, style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"))
     }
