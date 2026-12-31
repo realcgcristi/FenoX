@@ -387,9 +387,15 @@ internal fun AquaCheck(
   val touch = if (onCheckedChange == null) Modifier else Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
     .toggleable(checked, enabled, Role.Checkbox, onValueChange = onCheckedChange)
   Box(modifier.then(touch).alpha(if (enabled) 1f else .45f), contentAlignment = Alignment.Center) {
-    Box(Modifier.size(20.dp).bezel(active = checked), contentAlignment = Alignment.Center) {
-      if (checked) Icon(Icons.Rounded.Check, null, Modifier.size(18.dp), tint = Color.White)
-    }
+    AquaMark(checked)
+  }
+}
+
+@Composable
+internal fun AquaMark(checked: Boolean, partial: Boolean = false) {
+  Box(Modifier.size(20.dp).bezel(active = checked || partial), contentAlignment = Alignment.Center) {
+    if (partial) Spacer(Modifier.size(12.dp, 3.dp).background(Color.White, CircleShape))
+    else if (checked) Icon(Icons.Rounded.Check, null, Modifier.size(18.dp), tint = Color.White)
   }
 }
 

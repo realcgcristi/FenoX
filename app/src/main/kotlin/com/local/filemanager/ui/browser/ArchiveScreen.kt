@@ -3,6 +3,9 @@ package com.local.filemanager.ui.browser
 import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.triStateToggleable
+import androidx.compose.ui.semantics.Role
+import com.local.filemanager.ui.theme.AquaMark
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -516,7 +519,10 @@ private fun ArchiveList(
           Text(item.name, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
           androidx.compose.material3.ProvideTextStyle(MaterialTheme.typography.bodySmall) { info() }
         }
-        TriStateCheckbox(state, onClick = { toggle(item) }, modifier = Modifier.semantics { contentDescription = label })
+        Box(Modifier.size(48.dp).semantics { contentDescription = label }
+          .triStateToggleable(state, role = Role.Checkbox) { toggle(item) }, contentAlignment = Alignment.Center) {
+          AquaMark(checked, state == ToggleableState.Indeterminate)
+        }
       } else SegmentedListItem(
         modifier = Modifier.crystal(shapes.shape),
         shapes = shapes,

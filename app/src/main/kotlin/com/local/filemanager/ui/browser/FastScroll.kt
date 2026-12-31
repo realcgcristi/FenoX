@@ -2,6 +2,10 @@ package com.local.filemanager.ui.browser
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -47,6 +51,11 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import kotlin.math.roundToInt
 
+private val thumb = Brush.horizontalGradient(
+  0f to Color(0xFFA3CAFE), .27f to Color(0xFF61A7FE), .48f to Color(0xFF237AE0),
+  .52f to Color(0xFF0064D4), 1f to Color(0xFF80D1FF),
+)
+
 @Composable
 internal fun FastScroll(
   list: LazyGridState,
@@ -65,7 +74,10 @@ internal fun FastScroll(
   var travel by remember { mutableFloatStateOf(1f) }
   var drag by remember(entries, sort) { mutableStateOf<Float?>(null) }
   var marker by remember { mutableStateOf("") }
-  val width by animateDpAsState(if (drag != null) 10.dp else 5.dp)
+  val aqua = LocalAqua.current
+  val width by animateDpAsState(if (aqua) {
+    if (drag != null) 13.dp else 8.dp
+  } else if (drag != null) 10.dp else 5.dp)
   var extent by remember { mutableStateOf(1) }
   val length by remember(list, headers, entries.size) {
     derivedStateOf {
@@ -108,9 +120,9 @@ internal fun FastScroll(
       if (drag != null && marker.isNotEmpty()) {
         Surface(
           modifier = Modifier.crystal(RoundedCornerShape(18.dp), selected = true),
-          color = MaterialTheme.colorScheme.inverseSurface.panel(),
-          contentColor = MaterialTheme.colorScheme.inverseOnSurface,
-          shape = RoundedCornerShape(18.dp),
+          color = if (aqua) Color.Black.copy(.82f) else MaterialTheme.colorScheme.inverseSurface.panel(),
+          contentColor = if (aqua) Color.White else MaterialTheme.colorScheme.inverseOnSurface,
+          shape = RoundedCornerShape(if (aqua) 6.dp else 18.dp),
         ) {
           Text(marker, Modifier.padding(horizontal = 16.dp, vertical = 10.dp), style = MaterialTheme.typography.titleLarge)
         }
@@ -145,9 +157,9 @@ internal fun FastScroll(
           }.padding(end = 4.dp),
         contentAlignment = Alignment.CenterEnd,
       ) {
-        Box(Modifier.size(width, 44.dp).background(
-          MaterialTheme.colorScheme.onSurface.copy(alpha = if (drag != null) 1f else 0.53f), CircleShape,
-        ))
+        val handle = Modifier.size(width, 44.dp)
+        if (aqua) Box(handle.background(thumb, CircleShape).border(1.dp, Color(0xB2265284), CircleShape))
+        else Box(handle.background(MaterialTheme.colorScheme.onSurface.copy(alpha = if (drag != null) 1f else 0.53f), CircleShape))
       }
     }
   }

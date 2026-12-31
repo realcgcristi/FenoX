@@ -10,7 +10,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.*
 import com.local.filemanager.ui.theme.AquaRadio as RadioButton
 import androidx.compose.runtime.*
@@ -81,9 +80,7 @@ private fun Pane(@StringRes section: Int, items: List<Preference>) {
 private fun Tick(@StringRes title: Int, active: Boolean, change: (Boolean) -> Unit) {
   Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(active, role = Role.Checkbox, onValueChange = change)
     .padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-    Box(Modifier.size(20.dp).bezel(active = active), contentAlignment = Alignment.Center) {
-      if (active) Icon(Icons.Rounded.Check, null, tint = Color.Black)
-    }
+    AquaMark(active)
     Text(stringResource(title), Modifier.padding(start = 9.dp), style = MaterialTheme.typography.bodyMedium)
   }
 }

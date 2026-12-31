@@ -2274,10 +2274,15 @@ private fun Prompt(
     titleContentColor = FmTextPrimary,
     textContentColor = FmTextPrimary,
     shape = MaterialTheme.shapes.extraLarge,
-    title = { Text(stringResource(title), fontSize = 19.sp, fontWeight = FontWeight.SemiBold) },
+    title = {
+      if (LocalAqua.current) Text(stringResource(title))
+      else Text(stringResource(title), fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
+    },
     text = text,
     confirmButton = {
-      TextButton(modifier = Modifier.crystal(), onClick = confirm, enabled = !busy) {
+      if (LocalAqua.current && action != R.string.bin_move) {
+        ActionButton(onClick = confirm, enabled = !busy) { Text(stringResource(action)) }
+      } else TextButton(modifier = Modifier.crystal(), onClick = confirm, enabled = !busy) {
         Text(stringResource(action), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
           color = if (busy) (if (action == R.string.bin_move) FmError else FmTextSecondary).copy(alpha = 0.5f) else tone)
       }

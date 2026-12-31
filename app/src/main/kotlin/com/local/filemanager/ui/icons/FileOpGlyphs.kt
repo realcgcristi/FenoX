@@ -1,6 +1,10 @@
 package com.local.filemanager.ui.icons
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
+import com.local.filemanager.ui.theme.AquaMark
+import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Bookmark
@@ -78,6 +82,10 @@ fun CheckGlyph(modifier: Modifier = Modifier, tint: Color = LocalContentColor.cu
 
 @Composable
 fun SelectionCheckGlyph(selected: Boolean, modifier: Modifier = Modifier.size(22.dp)) {
+  if (LocalAqua.current) {
+    Box(modifier, contentAlignment = Alignment.Center) { AquaMark(selected) }
+    return
+  }
   Icon(
     imageVector = if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
     contentDescription = null,
