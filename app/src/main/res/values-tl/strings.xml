@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Madilim na teksto sa maliwanag na background</string>
     <string name="settings_theme_dark_desc">Madidilim na kulay na magaan sa mata kapag mahina ang ilaw</string>
     <string name="interface_sounds">Mga tunog ng interface</string>
+    <string name="menu_music">Musika sa menu</string>
     <string name="settings_transitions">Paglipat ng screen</string>
     <string name="settings_transition_fade">Unti-unting paglabo</string>
     <string name="settings_transition_instant">Agad</string>

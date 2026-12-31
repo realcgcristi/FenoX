@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">پس زمینه روشن با متن تیره</string>
     <string name="settings_theme_dark_desc">رنگ های تیره دوستدار نور کم</string>
     <string name="interface_sounds">صداهای رابط کاربری</string>
+    <string name="menu_music">موسیقی منو</string>
     <string name="settings_transitions">انتقال ها</string>
     <string name="settings_transition_fade">تدریجی</string>
     <string name="settings_transition_instant">فوری</string>

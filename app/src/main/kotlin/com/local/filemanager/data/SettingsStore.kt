@@ -131,8 +131,19 @@ class SettingsStore private constructor(context: Context) {
     android.provider.Settings.System.getInt(app.contentResolver, android.provider.Settings.System.SOUND_EFFECTS_ENABLED, 1) != 0))
   val sounds = _sounds.asStateFlow()
 
+  private val _music = MutableStateFlow(prefs.getBoolean("menu_music", _sounds.value))
+  val music = _music.asStateFlow()
+
+  fun music(enabled: Boolean) {
+    prefs.edit { putBoolean("menu_music", enabled) }
+    _music.value = enabled
+  }
+
   fun sounds(enabled: Boolean) {
-    prefs.edit { putBoolean("interface_sounds", enabled) }
+    prefs.edit {
+      putBoolean("interface_sounds", enabled)
+      putBoolean("menu_music", _music.value)
+    }
     _sounds.value = enabled
   }
 

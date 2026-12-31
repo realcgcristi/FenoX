@@ -158,6 +158,7 @@
     <string name="settings_theme_light_desc">អក្សរពណ៌ចាស់លើផ្ទៃខាងក្រោយភ្លឺ</string>
     <string name="settings_theme_dark_desc">ពណ៌ងងឹតងាយមើលនៅកន្លែងដែលមានពន្លឺតិច</string>
     <string name="interface_sounds">សំឡេងចំណុចប្រទាក់</string>
+    <string name="menu_music">តន្ត្រីម៉ឺនុយ</string>
     <string name="settings_transitions">ការប្ដូរអេក្រង់</string>
     <string name="settings_transition_fade">ស្រអាប់បន្តិចម្ដងៗ</string>
     <string name="settings_transition_instant">ភ្លាមៗ</string>

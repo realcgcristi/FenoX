@@ -176,6 +176,7 @@
     <string name="settings_theme_light_desc">Šviesus fonas su tamsiu tekstu</string>
     <string name="settings_theme_dark_desc">Tamsios spalvos, tinkamos esant silpnam apšvietimui</string>
     <string name="interface_sounds">Sąsajos garsai</string>
+    <string name="menu_music">Meniu muzika</string>
     <string name="settings_transitions">Perėjimai</string>
     <string name="settings_transition_fade">Laipsniški</string>
     <string name="settings_transition_instant">Momentiniai</string>

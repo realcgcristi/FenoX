@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">ಗಾಢ ಪಠ್ಯದೊಂದಿಗೆ ಪ್ರಕಾಶಮಾನವಾದ ಹಿನ್ನೆಲೆ</string>
     <string name="settings_theme_dark_desc">ಕಡಿಮೆ-ಬೆಳಕಿನ ಸ್ನೇಹಿ ಗಾಢ ಬಣ್ಣಗಳು</string>
     <string name="interface_sounds">ಇಂಟರ್‌ಫೇಸ್ ಧ್ವನಿಗಳು</string>
+    <string name="menu_music">ಮೆನು ಸಂಗೀತ</string>
     <string name="settings_transitions">ಪರಿವರ್ತನೆಗಳು</string>
     <string name="settings_transition_fade">ನಿಧಾನವಾಗಿ ಮಸುಕು</string>
     <string name="settings_transition_instant">ತಕ್ಷಣ</string>

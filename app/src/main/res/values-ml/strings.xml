@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">ഇരുണ്ട വാചകത്തോടുകൂടിയ തിളക്കമുള്ള പശ്ചാത്തലം</string>
     <string name="settings_theme_dark_desc">ലോ-ലൈറ്റ് ഫ്രണ്ട്ലി ഇരുണ്ട നിറങ്ങൾ</string>
     <string name="interface_sounds">ഇന്റർഫേസ് ശബ്ദങ്ങൾ</string>
+    <string name="menu_music">മെനു സംഗീതം</string>
     <string name="settings_transitions">സംക്രമണങ്ങൾ</string>
     <string name="settings_transition_fade">പതുക്കെ മായുക</string>
     <string name="settings_transition_instant">തൽക്ഷണം</string>

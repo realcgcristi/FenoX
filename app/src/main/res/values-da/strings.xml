@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Lys baggrund med mørk tekst</string>
     <string name="settings_theme_dark_desc">Mørke farver til svag belysning</string>
     <string name="interface_sounds">Grænsefladelyde</string>
+    <string name="menu_music">Menumusik</string>
     <string name="settings_transitions">Overgange</string>
     <string name="settings_transition_fade">Overtoning</string>
     <string name="settings_transition_instant">Øjeblikkelig</string>

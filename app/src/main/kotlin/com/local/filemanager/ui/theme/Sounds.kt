@@ -1,14 +1,27 @@
 package com.local.filemanager.ui.theme
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.SoundPool
 import android.os.SystemClock
 import android.view.View
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoundEffect
 import androidx.compose.ui.platform.SoundEffect
 import androidx.compose.ui.platform.LocalView
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.media3.common.AudioAttributes as MediaAttributes
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
 import com.local.filemanager.R
 import com.local.filemanager.data.Style
 import kotlinx.coroutines.flow.drop
@@ -124,6 +137,60 @@ internal fun InterfaceSounds(style: Style, enabled: Boolean, content: @Composabl
   }
   val click = if (custom) player ?: Silent else LocalSoundEffect.current
   CompositionLocalProvider(LocalSounds provides player, LocalSoundEffect provides click, content = content)
+}
+
+@Composable
+internal fun MenuMusic(style: Style, active: Boolean) {
+  val tracks = remember(style) {
+    when (style) {
+      Style.Vita -> listOf(R.raw.vita_intro, R.raw.vita_music)
+      Style.ThreeDS -> listOf(R.raw.ds_intro, R.raw.ds_music)
+      Style.Wii -> listOf(R.raw.wii_intro, R.raw.wii_music)
+      else -> emptyList()
+    }
+  }
+  var item by rememberSaveable(style) { mutableIntStateOf(0) }
+  var position by rememberSaveable(style) { mutableLongStateOf(0L) }
+  if (!active || tracks.isEmpty()) return
+  val context = LocalContext.current.applicationContext
+  val audio = remember(context) { context.getSystemService(AudioManager::class.java) } ?: return
+  LifecycleResumeEffect(style, audio) {
+    var player: ExoPlayer? = null
+    fun stop() {
+      val current = player ?: return
+      player = null
+      item = current.currentMediaItemIndex
+      position = current.currentPosition
+      current.release()
+    }
+    fun start() {
+      if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return stop()
+      if (player != null || audio.isMusicActive || audio.mode != AudioManager.MODE_NORMAL) return
+      val attributes = MediaAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
+      val music = ExoPlayer.Builder(context).setAudioAttributes(attributes, true)
+        .setHandleAudioBecomingNoisy(true).build()
+      player = music
+      music.volume = .26f
+      music.addListener(object : Player.Listener {
+        override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+          if (music.currentMediaItemIndex == 1) music.repeatMode = Player.REPEAT_MODE_ONE
+        }
+      })
+      music.setMediaItems(tracks.map { MediaItem.fromUri("android.resource://${context.packageName}/$it") }, item, position)
+      music.prepare()
+      music.play()
+    }
+    val receiver = object : BroadcastReceiver() {
+      override fun onReceive(context: Context, intent: Intent) = start()
+    }
+    ContextCompat.registerReceiver(context, receiver, IntentFilter(AudioManager.RINGER_MODE_CHANGED_ACTION),
+      ContextCompat.RECEIVER_NOT_EXPORTED)
+    start()
+    onPauseOrDispose {
+      context.unregisterReceiver(receiver)
+      stop()
+    }
+  }
 }
 
 @Composable

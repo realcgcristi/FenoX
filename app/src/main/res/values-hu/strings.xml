@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Világos háttér sötét szöveggel</string>
     <string name="settings_theme_dark_desc">Sötét színek gyenge fényviszonyokhoz</string>
     <string name="interface_sounds">A kezelőfelület hangjai</string>
+    <string name="menu_music">Menüzene</string>
     <string name="settings_transitions">Átmenetek</string>
     <string name="settings_transition_fade">Áttűnés</string>
     <string name="settings_transition_instant">Azonnali</string>

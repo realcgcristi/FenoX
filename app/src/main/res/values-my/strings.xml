@@ -158,6 +158,7 @@
     <string name="settings_theme_light_desc">နောက်ခံအလင်းပေါ်တွင် စာသားအရောင်ရင့်</string>
     <string name="settings_theme_dark_desc">အလင်းရောင်နည်းချိန်တွင် မျက်စိသက်သာစေသော အရောင်ရင့်များ</string>
     <string name="interface_sounds">အင်တာဖေ့စ်အသံများ</string>
+    <string name="menu_music">မီနူးတေးဂီတ</string>
     <string name="settings_transitions">မျက်နှာပြင် အကူးအပြောင်းများ</string>
     <string name="settings_transition_fade">တဖြည်းဖြည်းမှိန်</string>
     <string name="settings_transition_instant">ချက်ချင်း</string>

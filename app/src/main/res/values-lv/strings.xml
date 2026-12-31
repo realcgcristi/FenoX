@@ -170,6 +170,7 @@
     <string name="settings_theme_light_desc">Gaišs fons ar tumšu tekstu</string>
     <string name="settings_theme_dark_desc">Tumšas krāsas vājam apgaismojumam</string>
     <string name="interface_sounds">Saskarnes skaņas</string>
+    <string name="menu_music">Izvēlnes mūzika</string>
     <string name="settings_transitions">Pārejas</string>
     <string name="settings_transition_fade">Pakāpeniskas</string>
     <string name="settings_transition_instant">Tūlītējas</string>

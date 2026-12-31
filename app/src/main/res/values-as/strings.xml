@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">গাঢ় লিখনীৰ সৈতে উজ্জ্বল পটভূমি</string>
     <string name="settings_theme_dark_desc">কম পোহৰৰ বন্ধুত্বপূৰ্ণ গাঢ় ৰং</string>
     <string name="interface_sounds">ইণ্টাৰফেচৰ শব্দ</string>
+    <string name="menu_music">মেনুৰ সংগীত</string>
     <string name="settings_transitions">পৰিৱৰ্তন</string>
     <string name="settings_transition_fade">লাহে লাহে ম্লান</string>
     <string name="settings_transition_instant">লগে লগে</string>

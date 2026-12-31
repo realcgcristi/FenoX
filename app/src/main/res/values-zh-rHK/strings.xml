@@ -157,6 +157,7 @@
     <string name="settings_theme_light_desc">淺色背景搭配深色文字</string>
     <string name="settings_theme_dark_desc">適合在昏暗環境使用的深色配色</string>
     <string name="interface_sounds">操作音效</string>
+    <string name="menu_music">選單背景音樂</string>
     <string name="settings_transitions">畫面轉場</string>
     <string name="settings_transition_fade">淡入淡出</string>
     <string name="settings_transition_instant">立即切換</string>

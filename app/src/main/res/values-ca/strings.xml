@@ -169,6 +169,7 @@
     <string name="settings_theme_light_desc">Fons clar amb text fosc</string>
     <string name="settings_theme_dark_desc">Colors foscos per a entorns amb poca llum</string>
     <string name="interface_sounds">Sons de la interfície</string>
+    <string name="menu_music">Música del menú</string>
     <string name="settings_transitions">Transicions</string>
     <string name="settings_transition_fade">Fosa</string>
     <string name="settings_transition_instant">Instantànies</string>

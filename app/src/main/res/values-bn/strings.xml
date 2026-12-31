@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">অন্ধকার পাঠ্য সহ উজ্জ্বল পটভূমি</string>
     <string name="settings_theme_dark_desc">কম আলো বন্ধুত্বপূর্ণ গাঢ় রং</string>
     <string name="interface_sounds">ইন্টারফেসের শব্দ</string>
+    <string name="menu_music">মেনুর সঙ্গীত</string>
     <string name="settings_transitions">রূপান্তর</string>
     <string name="settings_transition_fade">ধীরে মিলিয়ে যাওয়া</string>
     <string name="settings_transition_instant">তাৎক্ষণিক</string>

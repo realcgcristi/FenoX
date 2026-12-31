@@ -6,12 +6,14 @@ LiveArea
 PlayStation Vita home, application and Content Manager icons from the PlayStation Vita User's Guide
 https://manuals.playstation.net/document/en/psvita/basic/screens.html
 https://manuals.playstation.net/document/en/psvita/cm/content_mc.html
-Navigation sounds from Nouveau-Vita
+Navigation sounds and Home Menu music from Nouveau-Vita
 https://github.com/krnelpan1c/Nouveau-Vita/tree/cd97ecfb752b6b4d4cf2b4c7148ba735cc34a804/audio
 
 3DS HOME
 System icons and sounds from 3DSEmu
 https://github.com/nahalewski/3DSEmu/tree/f7d6756779f7d0f0f68b3061435d3398e7edfab4/fold3ds
+Home Menu music from the Nintendo 3DS system soundtrack, track 02
+https://nnty.fun/downloads/music/nintendo/3ds_system/3DS%20System%20OST/
 Menu textures from 3DS Theme Editor
 https://github.com/usagirei/3DS-Theme-Editor/tree/master/ThemeEditor.WPF/Resources
 
@@ -20,7 +22,7 @@ Channel, backdrop, label and disc graphics from Onliine
 https://github.com/jerosajose/onliine/tree/bd3bd968b1a4b36988c174d50b0f3253de45c283
 Clock artwork and interface sounds from WiiMenu
 https://github.com/zuvv/WiiMenu/tree/5324ed389b8eddde92d715518bc34b96198165c0/public
-Channel hover sound from Wii Menu HTML
+Channel hover sound and menu music from Wii Menu HTML
 https://github.com/danintosh/Wii-Menu-HTML/tree/e112a5eefed4b7a2f9f3881cb84f3cb376129ee8
 Menu buttons from WiiMenuSite
 https://github.com/zachebrow/WiiMenuSite/tree/9d3ce2018bd17481f085244a2c213c02a9dd4643

@@ -158,6 +158,7 @@
     <string name="settings_theme_light_desc">ตัวอักษรสีเข้มบนพื้นหลังสว่าง</string>
     <string name="settings_theme_dark_desc">โทนสีเข้มที่สบายตาเมื่อแสงน้อย</string>
     <string name="interface_sounds">เสียงตอบสนองการใช้งาน</string>
+    <string name="menu_music">เพลงในเมนู</string>
     <string name="settings_transitions">การเปลี่ยนหน้าจอ</string>
     <string name="settings_transition_fade">ค่อยๆ จาง</string>
     <string name="settings_transition_instant">ทันที</string>

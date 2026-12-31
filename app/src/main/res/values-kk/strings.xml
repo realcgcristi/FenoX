@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Қараңғы мәтіні бар ашық фон</string>
     <string name="settings_theme_dark_desc">Төмен жарыққа қолайлы қара түстер</string>
     <string name="interface_sounds">Интерфейс дыбыстары</string>
+    <string name="menu_music">Мәзір музыкасы</string>
     <string name="settings_transitions">Өтпелер</string>
     <string name="settings_transition_fade">Біртіндеп</string>
     <string name="settings_transition_instant">Бірден</string>

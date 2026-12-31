@@ -175,6 +175,7 @@
     <string name="settings_theme_light_desc">Světlé pozadí s tmavým textem</string>
     <string name="settings_theme_dark_desc">Tmavé barvy vhodné při slabém osvětlení</string>
     <string name="interface_sounds">Zvuky rozhraní</string>
+    <string name="menu_music">Hudba v nabídce</string>
     <string name="settings_transitions">Přechody</string>
     <string name="settings_transition_fade">Prolínání</string>
     <string name="settings_transition_instant">Okamžité</string>

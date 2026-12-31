@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Vaalea tausta ja tumma teksti</string>
     <string name="settings_theme_dark_desc">Hämärään sopivat tummat värit</string>
     <string name="interface_sounds">Käyttöliittymän äänet</string>
+    <string name="menu_music">Valikon musiikki</string>
     <string name="settings_transitions">Siirtymät</string>
     <string name="settings_transition_fade">Häivytys</string>
     <string name="settings_transition_instant">Välitön</string>

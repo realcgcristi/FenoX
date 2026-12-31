@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Караңгы текст менен жарык фон</string>
     <string name="settings_theme_dark_desc">Төмөн жарык достук кара түстөр</string>
     <string name="interface_sounds">Интерфейстин үндөрү</string>
+    <string name="menu_music">Меню музыкасы</string>
     <string name="settings_transitions">Өткөөлдөр</string>
     <string name="settings_transition_fade">Акырын</string>
     <string name="settings_transition_instant">Заматта</string>

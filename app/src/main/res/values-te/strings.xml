@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">ముదురు వచనంతో ప్రకాశవంతమైన నేపథ్యం</string>
     <string name="settings_theme_dark_desc">తక్కువ-కాంతి స్నేహపూర్వక ముదురు రంగులు</string>
     <string name="interface_sounds">ఇంటర్‌ఫేస్ శబ్దాలు</string>
+    <string name="menu_music">మెనూ సంగీతం</string>
     <string name="settings_transitions">పరివర్తనాలు</string>
     <string name="settings_transition_fade">క్రమంగా మసకబారడం</string>
     <string name="settings_transition_instant">వెంటనే</string>

@@ -163,6 +163,7 @@
     <string name="settings_theme_light_desc">Açık renkli arka planda koyu metin</string>
     <string name="settings_theme_dark_desc">Loş ortamlara uygun koyu renkler</string>
     <string name="interface_sounds">Arayüz sesleri</string>
+    <string name="menu_music">Menü müziği</string>
     <string name="settings_transitions">Geçişler</string>
     <string name="settings_transition_fade">Soluklaşarak</string>
     <string name="settings_transition_instant">Anında</string>

@@ -163,6 +163,7 @@
     <string name="settings_theme_light_desc">Atzeko plano argia eta testu iluna</string>
     <string name="settings_theme_dark_desc">Argi gutxirako kolore ilunak</string>
     <string name="interface_sounds">Interfazearen soinuak</string>
+    <string name="menu_music">Menuko musika</string>
     <string name="settings_transitions">Trantsizioak</string>
     <string name="settings_transition_fade">Lausotzea</string>
     <string name="settings_transition_instant">Berehalakoak</string>

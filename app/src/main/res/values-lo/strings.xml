@@ -158,6 +158,7 @@
     <string name="settings_theme_light_desc">ຕົວໜັງສືສີເຂັ້ມເທິງພື້ນຫຼັງສະຫວ່າງ</string>
     <string name="settings_theme_dark_desc">ສີເຂັ້ມທີ່ສະບາຍຕາເມື່ອແສງໜ້ອຍ</string>
     <string name="interface_sounds">ສຽງການໃຊ້ງານ</string>
+    <string name="menu_music">ເພງໃນເມນູ</string>
     <string name="settings_transitions">ການປ່ຽນໜ້າຈໍ</string>
     <string name="settings_transition_fade">ຄ່ອຍໆ ຈາງ</string>
     <string name="settings_transition_instant">ທັນທີ</string>

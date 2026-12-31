@@ -131,7 +131,7 @@ internal fun Context.export(parts: Set<Section>): ByteArray {
       .put("transition", prefs.transitionMode.value.name).put("accent", prefs.accent.value)
       .put("tint", prefs.tint.value).put("wave", prefs.wave.value).put("cover", prefs.cover.value)
       .put("transparency", prefs.transparency.value).put("opaque", prefs.opaque.value)
-      .put("compact", prefs.compact.value).put("sounds", prefs.sounds.value))
+      .put("compact", prefs.compact.value).put("sounds", prefs.sounds.value).put("music", prefs.music.value))
   }
   if (Section.Options in parts) out.put(Section.Options.name, JSONObject()
     .put("grid", prefs.mediaGridColumns.value).put("syntax", prefs.syntaxColors))
@@ -247,7 +247,8 @@ internal class SetupFile private constructor(data: JSONObject) {
       }
     }
     appearance?.apply {
-      keys("style", "theme", "transition", "accent", "tint", "wave", "cover", "transparency", "opaque", "compact", "sounds")
+      keys("style", "theme", "transition", "accent", "tint", "wave", "cover", "transparency", "opaque", "compact", "sounds", "music")
+      if (has("music")) bool("music")
       Style.valueOf(text("style"))
       ThemeMode.valueOf(text("theme"))
       TransitionMode.valueOf(text("transition"))
@@ -381,6 +382,7 @@ internal class SetupFile private constructor(data: JSONObject) {
         settings.compact(bool("compact"))
         settings.cover(bool("cover"))
         settings.sounds(bool("sounds"))
+        if (has("music")) settings.music(bool("music"))
         settings.setTransitionMode(TransitionMode.valueOf(text("transition")))
         settings.setThemeMode(ThemeMode.valueOf(text("theme")))
         settings.style(Style.valueOf(text("style")))

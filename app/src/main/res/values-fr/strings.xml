@@ -169,6 +169,7 @@
     <string name="settings_theme_light_desc">Fond clair et texte sombre</string>
     <string name="settings_theme_dark_desc">Couleurs sombres adaptées à une faible luminosité</string>
     <string name="interface_sounds">Sons de l’interface</string>
+    <string name="menu_music">Musique du menu</string>
     <string name="settings_transitions">Transitions</string>
     <string name="settings_transition_fade">Fondu</string>
     <string name="settings_transition_instant">Instantanées</string>

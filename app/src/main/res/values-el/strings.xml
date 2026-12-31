@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Φωτεινό φόντο με σκούρο κείμενο</string>
     <string name="settings_theme_dark_desc">Σκούρα χρώματα για συνθήκες χαμηλού φωτισμού</string>
     <string name="interface_sounds">Ήχοι διεπαφής</string>
+    <string name="menu_music">Μουσική μενού</string>
     <string name="settings_transitions">Μεταβάσεις</string>
     <string name="settings_transition_fade">Σταδιακές</string>
     <string name="settings_transition_instant">Άμεσες</string>

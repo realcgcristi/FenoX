@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">இருண்ட உரையுடன் பிரகாசமான பின்னணி</string>
     <string name="settings_theme_dark_desc">குறைந்த ஒளி நட்பு இருண்ட நிறங்கள்</string>
     <string name="interface_sounds">இடைமுக ஒலிகள்</string>
+    <string name="menu_music">மெனு இசை</string>
     <string name="settings_transitions">மாற்றங்கள்</string>
     <string name="settings_transition_fade">படிப்படியாக மங்கும்</string>
     <string name="settings_transition_instant">உடனடி</string>

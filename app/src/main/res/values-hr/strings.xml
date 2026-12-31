@@ -170,6 +170,7 @@
     <string name="settings_theme_light_desc">Svijetla pozadina s tamnim tekstom</string>
     <string name="settings_theme_dark_desc">Tamne boje ugodne pri slabom osvjetljenju</string>
     <string name="interface_sounds">Zvukovi sučelja</string>
+    <string name="menu_music">Glazba u izborniku</string>
     <string name="settings_transitions">Prijelazi</string>
     <string name="settings_transition_fade">Postupni</string>
     <string name="settings_transition_instant">Trenutačni</string>

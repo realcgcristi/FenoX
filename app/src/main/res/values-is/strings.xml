@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Ljós bakgrunnur með dökkum texta</string>
     <string name="settings_theme_dark_desc">Dökkir litir fyrir litla birtu</string>
     <string name="interface_sounds">Hljóð viðmóts</string>
+    <string name="menu_music">Tónlist í valmynd</string>
     <string name="settings_transitions">Skiptingar</string>
     <string name="settings_transition_fade">Dofnun</string>
     <string name="settings_transition_instant">Samstundis</string>

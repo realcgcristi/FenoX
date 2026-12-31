@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Светъл фон с тъмен текст</string>
     <string name="settings_theme_dark_desc">Тъмни цветове, подходящи за слабо осветление</string>
     <string name="interface_sounds">Звуци на интерфейса</string>
+    <string name="menu_music">Музика в менюто</string>
     <string name="settings_transitions">Преходи</string>
     <string name="settings_transition_fade">Плавни</string>
     <string name="settings_transition_instant">Мигновени</string>

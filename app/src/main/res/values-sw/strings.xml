@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Mandharinyuma angavu na maandishi meusi</string>
     <string name="settings_theme_dark_desc">Rangi nyeusi zinazofaa penye mwanga hafifu</string>
     <string name="interface_sounds">Sauti za kiolesura</string>
+    <string name="menu_music">Muziki wa menyu</string>
     <string name="settings_transitions">Mpito kati ya skrini</string>
     <string name="settings_transition_fade">Kufifia</string>
     <string name="settings_transition_instant">Papo hapo</string>

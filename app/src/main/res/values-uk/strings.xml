@@ -175,6 +175,7 @@
     <string name="settings_theme_light_desc">Світле тло з темним текстом</string>
     <string name="settings_theme_dark_desc">Темні кольори для слабкого освітлення</string>
     <string name="interface_sounds">Звуки інтерфейсу</string>
+    <string name="menu_music">Музика в меню</string>
     <string name="settings_transitions">Переходи</string>
     <string name="settings_transition_fade">Плавні</string>
     <string name="settings_transition_instant">Миттєві</string>

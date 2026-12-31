@@ -187,6 +187,7 @@
     <string name="settings_theme_light_desc">خلفية فاتحة ونص داكن</string>
     <string name="settings_theme_dark_desc">ألوان داكنة تناسب الإضاءة الخافتة</string>
     <string name="interface_sounds">أصوات الواجهة</string>
+    <string name="menu_music">موسيقى القائمة</string>
     <string name="settings_transitions">انتقالات الشاشة</string>
     <string name="settings_transition_fade">تلاشي تدريجي</string>
     <string name="settings_transition_instant">فوري</string>

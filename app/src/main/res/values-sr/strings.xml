@@ -169,6 +169,7 @@
     <string name="settings_theme_light_desc">Светла позадина са тамним текстом</string>
     <string name="settings_theme_dark_desc">Тамне боје погодне за слабо осветљење</string>
     <string name="interface_sounds">Звукови интерфејса</string>
+    <string name="menu_music">Музика у менију</string>
     <string name="settings_transitions">Прелази</string>
     <string name="settings_transition_fade">Постепени</string>
     <string name="settings_transition_instant">Тренутни</string>

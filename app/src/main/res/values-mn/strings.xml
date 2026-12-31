@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Бараан тексттэй тод дэвсгэр</string>
     <string name="settings_theme_dark_desc">Бага гэрэлд ээлтэй бараан өнгө</string>
     <string name="interface_sounds">Интерфэйсийн дуу</string>
+    <string name="menu_music">Цэсний хөгжим</string>
     <string name="settings_transitions">Шилжилтүүд</string>
     <string name="settings_transition_fade">Аажмаар</string>
     <string name="settings_transition_instant">Шууд</string>

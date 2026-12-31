@@ -164,6 +164,7 @@
     <string name="settings_theme_light_desc">Պայծառ ֆոն մուգ տեքստով</string>
     <string name="settings_theme_dark_desc">Ցածր լույսի համար հարմար մուգ գույներ</string>
     <string name="interface_sounds">Միջերեսի ձայներ</string>
+    <string name="menu_music">Ընտրացանկի երաժշտություն</string>
     <string name="settings_transitions">Անցումներ</string>
     <string name="settings_transition_fade">Աստիճանաբար</string>
     <string name="settings_transition_instant">Անմիջապես</string>

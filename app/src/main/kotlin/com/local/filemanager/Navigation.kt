@@ -223,6 +223,11 @@ private fun Destinations(settingsStore: SettingsStore) {
   val aqua = LocalAqua.current
   val console = LocalConsole.current
   com.local.filemanager.ui.theme.Immersive(console != null && currentKey == Home)
+  if (console != null && !independent) {
+    val music by settingsStore.music.collectAsStateWithLifecycle()
+    val menu = currentKey == Home || currentKey == Settings
+    com.local.filemanager.ui.theme.MenuMusic(console, music && menu && !playback.hasTrack && !playback.isBuffering)
+  }
   val xmb = com.local.filemanager.ui.theme.LocalXmb.current
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
   val recovering = copyRecovery()

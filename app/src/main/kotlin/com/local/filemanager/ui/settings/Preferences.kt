@@ -251,7 +251,9 @@ internal fun Preferences(
               com.local.filemanager.ui.player.ResumePlayback()
               if (LocalConsole.current != null) {
                 val sounds by prefs.sounds.collectAsStateWithLifecycle()
+                val music by prefs.music.collectAsStateWithLifecycle()
                 Tick(R.string.interface_sounds, sounds, prefs::sounds)
+                Tick(R.string.menu_music, music, prefs::music)
               }
               Tick(R.string.settings_transitions, transition == TransitionMode.Fade) {
                 motion(if (it) TransitionMode.Fade else TransitionMode.Instant)

@@ -158,6 +158,7 @@
     <string name="settings_theme_light_desc">Chữ tối trên nền sáng</string>
     <string name="settings_theme_dark_desc">Tông màu tối dịu mắt khi thiếu sáng</string>
     <string name="interface_sounds">Âm thanh giao diện</string>
+    <string name="menu_music">Nhạc nền menu</string>
     <string name="settings_transitions">Hiệu ứng chuyển màn hình</string>
     <string name="settings_transition_fade">Mờ dần</string>
     <string name="settings_transition_instant">Tức thì</string>

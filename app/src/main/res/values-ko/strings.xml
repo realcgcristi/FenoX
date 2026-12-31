@@ -157,6 +157,7 @@
     <string name="settings_theme_light_desc">밝은 배경에 어두운 글자</string>
     <string name="settings_theme_dark_desc">어두운 곳에서 보기 편한 색상</string>
     <string name="interface_sounds">조작음</string>
+    <string name="menu_music">메뉴 배경 음악</string>
     <string name="settings_transitions">화면 전환</string>
     <string name="settings_transition_fade">페이드</string>
     <string name="settings_transition_instant">즉시</string>

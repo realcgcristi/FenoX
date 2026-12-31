@@ -157,6 +157,7 @@
     <string name="settings_theme_light_desc">明るい背景に暗い文字</string>
     <string name="settings_theme_dark_desc">暗い場所でも見やすい配色</string>
     <string name="interface_sounds">操作音</string>
+    <string name="menu_music">メニューのBGM</string>
     <string name="settings_transitions">画面の切り替え</string>
     <string name="settings_transition_fade">フェード</string>
     <string name="settings_transition_instant">即時</string>
