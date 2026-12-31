@@ -342,6 +342,7 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
             try {
               if (item.grant != null) {
                 resolver.releasePersistableUriPermission(item.grant, permissions)
+                scope.launch(Dispatchers.IO) { runCatching { com.local.filemanager.data.FindIndex.clear(context, item.grant.toString()) } }
                 version++
               } else {
                 pending = item.uri

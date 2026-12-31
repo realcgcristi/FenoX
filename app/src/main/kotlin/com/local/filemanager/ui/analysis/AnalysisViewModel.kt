@@ -4,6 +4,7 @@ import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.local.filemanager.R
+import com.local.filemanager.data.FindIndex
 import com.local.filemanager.data.AnalysisStats
 import com.local.filemanager.data.CacheEntry
 import com.local.filemanager.data.FileClipboard
@@ -40,6 +41,8 @@ data class AnalysisUiState(
   val scanned: Int = 0,
   val busy: Boolean = false,
   val batch: List<Removed> = emptyList(),
+  val indexing: Boolean = false,
+  val indexFailed: Boolean = false,
 )
 
 class AnalysisViewModel(private val repository: FileRepository, private val filesOnly: Boolean = false) : ViewModel() {
@@ -52,6 +55,7 @@ class AnalysisViewModel(private val repository: FileRepository, private val file
   private val messages = Channel<Pair<Int, List<Any>>>(Channel.BUFFERED)
   internal val events = messages.receiveAsFlow()
   private var scan: Job? = null
+  private var indexing: Job? = null
   private var version = -1L
   private var hidden = false
   private var updated = 0L
@@ -64,6 +68,7 @@ class AnalysisViewModel(private val repository: FileRepository, private val file
     if (state.value.busy) return
     if (!repository.hasStorageAccess()) {
       scan?.cancel()
+      indexing?.cancel()
       state.value = AnalysisUiState(loading = false, hasAccess = false)
       return
     }
@@ -80,10 +85,13 @@ class AnalysisViewModel(private val repository: FileRepository, private val file
 
   private fun load(force: Boolean) {
     scan?.cancel()
+    indexing?.cancel()
+    val ticket = FindIndex.token(repository.context)
+    val previous = state.value.stats
     if (hidden != repository.hidden) state.update { it.copy(stats = null) }
     hidden = repository.hidden
     version = repository.version
-    state.update { it.copy(loading = true, scanned = 0, hasAccess = true) }
+    state.update { it.copy(loading = true, scanned = 0, hasAccess = true, indexing = false, indexFailed = false) }
     scan = viewModelScope.launch {
       val stats = try {
         withContext(Dispatchers.IO) {
@@ -97,6 +105,20 @@ class AnalysisViewModel(private val repository: FileRepository, private val file
       updated = SystemClock.elapsedRealtime()
       state.update { it.copy(loading = false, stats = stats, hasAccess = repository.hasStorageAccess()) }
       if (!state.value.hasAccess) onResume()
+      else if (stats != null && previous !== stats && ticket != null && !stats.skipped) {
+        state.update { it.copy(indexing = true) }
+        indexing = viewModelScope.launch {
+          val saved = try {
+            withContext(Dispatchers.IO) { FindIndex.capture(repository.context, ticket, stats, filesOnly) }
+            true
+          } catch (cancelled: CancellationException) {
+            throw cancelled
+          } catch (_: Exception) {
+            false
+          }
+          state.update { it.copy(indexing = false, indexFailed = !saved) }
+        }
+      }
     }
   }
 

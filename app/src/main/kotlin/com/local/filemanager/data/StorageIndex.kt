@@ -25,6 +25,7 @@ class StorageItem internal constructor(
   private val device = stat.st_dev
   private val inode = stat.st_ino
   private val changed = stat.st_ctime
+  internal val identity get() = if (single) "$device:$inode" else null
 
   internal fun matches(): Boolean = runCatching {
     val now = Os.lstat(path)

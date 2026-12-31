@@ -159,6 +159,7 @@ data class BrowserUiState(
   val searching: Boolean = false,
   val truncated: Boolean = false,
   val skipped: Boolean = false,
+  val skips: Map<String, Int> = emptyMap(),
   val sort: SortOption = SortOption.NameAsc,
   val grid: Boolean = false,
   val hasAccess: Boolean = true,
@@ -207,6 +208,7 @@ class BrowserViewModel(
   }
   private val savedSort = settings.order(currentPath)
   private var rawEntries: List<FileEntry>? = null
+  private var matches: List<FileEntry>? = null
   private var lookup: Job? = null
   private var archiveJob: Job? = null
 
@@ -249,6 +251,14 @@ class BrowserViewModel(
     if (enabled != _uiState.value.recursive) browse(_uiState.value.query, enabled)
   }
 
+  fun more() {
+    val all = matches ?: return
+    _uiState.update { state ->
+      val end = (state.entries.size * 2).coerceAtLeast(2048).coerceAtMost(all.size)
+      state.copy(entries = all.subList(0, end), truncated = end < all.size)
+    }
+  }
+
   fun toggleGrid() {
     val state = _uiState.value
     settings.layout(currentPath, !state.grid, state.sort.takeUnless { it == defaultSort }?.name)
@@ -274,8 +284,10 @@ class BrowserViewModel(
     settings.layout(currentPath, _uiState.value.grid, sort.takeUnless { it == defaultSort }?.name)
     val previous = rawEntries
     rawEntries = previous?.let { sorted(it, sort) }
+    matches = matches?.let { sorted(it, sort) }
     _uiState.update { state ->
-      val rows = if (state.entries === previous) rawEntries.orEmpty() else sorted(state.entries, sort)
+      val rows = matches?.subList(0, state.entries.size)
+        ?: if (state.entries === previous) rawEntries.orEmpty() else sorted(state.entries, sort)
       state.copy(sort = sort, entries = rows)
     }
   }
@@ -745,6 +757,7 @@ class BrowserViewModel(
     filters: Filters = _uiState.value.filters,
   ) {
     lookup?.cancel()
+    matches = null
     val access = if (refresh) repository.hasStorageAccess() else _uiState.value.hasAccess
     val deep = access && recursive && (query.isNotBlank() || filters.active)
     val now = System.currentTimeMillis()
@@ -759,6 +772,7 @@ class BrowserViewModel(
         searching = deep,
         truncated = false,
         skipped = false,
+        skips = emptyMap(),
         loading = access && !deep && cache == null && (reset || state.loading),
         hasAccess = access,
         error = null,
@@ -797,16 +811,18 @@ class BrowserViewModel(
         val rows = if (added || current == order) result.entries else sorted(result.entries, current)
         val sources = if (added) rows.mapNotNull { it.source }.distinct().sorted() else emptyList()
         if (!deep) rawEntries = rows
+        if (deep && rows.size > 2048) matches = rows
         _uiState.update { state ->
           val source = state.source?.takeIf { deep || it in sources }
-          val entries = if (deep) rows else filter(rows, query, filters, now, source)
+          val entries = matches?.subList(0, 2048) ?: if (deep) rows else filter(rows, query, filters, now, source)
           val selected = entries.mapNotNullTo(mutableSetOf()) { it.path.takeIf(state.selectedPaths::contains) }
           val unchanged = selected == state.selectedPaths
           state.copy(
             loading = false,
             searching = false,
-            truncated = result.truncated,
+            truncated = matches != null,
             skipped = result.skipped,
+            skips = result.skips,
             revision = state.revision + 1,
             entries = entries,
             sources = sources,

@@ -34,6 +34,7 @@ import androidx.compose.material.icons.outlined.FileCopy
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.ViewQuilt
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.FileCopy
@@ -43,6 +44,7 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.ViewQuilt
 import com.local.filemanager.ui.theme.TonalAction as FilledTonalButton
 import com.local.filemanager.ui.theme.TonalTool as FilledTonalIconButton
@@ -145,6 +147,7 @@ enum class StoragePage(val title: Int, val category: AnalysisCategory? = null, v
   Duplicates(R.string.storage_duplicates),
   Similar(R.string.similar_photos),
   Folders(R.string.storage_folders),
+  Growth(R.string.growth_title),
   Treemap(R.string.treemap),
   OldDownloads(R.string.cleanup_downloads, reviewHint = R.string.cleanup_age),
   Screenshots(R.string.cleanup_shots, reviewHint = R.string.cleanup_age),
@@ -207,6 +210,8 @@ fun AnalysisScreen(
         bottom = { if (state.batch.isNotEmpty()) Batch(state.batch, viewModel, !state.loading && !state.busy) },
         modifier = modifier,
       )
+    } else if (current == StoragePage.Growth) {
+      Growth(state, viewModel, ::back, onBrowse, modifier)
     } else if (current == StoragePage.Similar) {
       Similar(state, viewModel, snackbar, ::back, onBrowse, onOpen, modifier)
     } else if (current == StoragePage.Treemap) {
@@ -425,14 +430,14 @@ private fun AnalysisBody(
       } else Suggestions(suggestions, ready, onSelect)
     }
     val shortcuts = listOf(StoragePage.Large, StoragePage.Duplicates, StoragePage.Similar, StoragePage.Folders)
-    val tools = if (dots) listOf(StoragePage.Treemap) else listOf(StoragePage.Treemap) + shortcuts
+    val tools = listOf(StoragePage.Treemap, StoragePage.Growth) + if (dots) emptyList() else shortcuts
     if (!metro) itemsIndexed(tools) { index, page ->
       CatalogRow(index, tools.size, rows,
         onClick = { onSelect(page) },
         leadingContent = {
           if (aqua) AquaIcon(when (page) {
             StoragePage.Folders -> "folder"
-            StoragePage.Treemap -> "storage"
+            StoragePage.Treemap, StoragePage.Growth -> "storage"
             StoragePage.Similar -> "pictures"
             StoragePage.Duplicates -> "smart"
             else -> "search"
@@ -667,7 +672,7 @@ private fun StoragePage.symbol() = when (this) {
   StoragePage.Audio -> R.drawable.xmb_music
   StoragePage.Documents -> R.drawable.xmb_item_tex_ps3game_folder
   StoragePage.Apps, StoragePage.Apks -> R.drawable.xmb_game
-  StoragePage.Treemap -> R.drawable.xmb_display_setting
+  StoragePage.Treemap, StoragePage.Growth -> R.drawable.xmb_display_setting
   StoragePage.Large -> R.drawable.xmb_savedata
   StoragePage.Duplicates -> R.drawable.xmb_playlist
   StoragePage.Similar -> R.drawable.xmb_photo_folder
@@ -676,6 +681,7 @@ private fun StoragePage.symbol() = when (this) {
 }
 
 private fun StoragePage.icon(outline: Boolean) = when (this) {
+  StoragePage.Growth -> if (outline) Icons.Outlined.TrendingUp else Icons.Rounded.TrendingUp
   StoragePage.Treemap -> if (outline) Icons.Outlined.ViewQuilt else Icons.Rounded.ViewQuilt
   StoragePage.Large -> if (outline) Icons.Outlined.InsertDriveFile else Icons.Rounded.InsertDriveFile
   StoragePage.Duplicates -> if (outline) Icons.Outlined.FileCopy else Icons.Rounded.FileCopy
@@ -684,6 +690,7 @@ private fun StoragePage.icon(outline: Boolean) = when (this) {
 }
 
 private fun StoragePage.hint() = when (this) {
+  StoragePage.Growth -> R.string.growth_detail
   StoragePage.Treemap -> R.string.storage_scope
   StoragePage.Large -> R.string.analysis_large_files_desc
   StoragePage.Duplicates -> R.string.storage_duplicates_hint

@@ -1,0 +1,227 @@
+package com.local.filemanager.data
+
+import android.content.Context
+import android.net.Uri
+import android.os.Build
+import android.os.Environment
+import android.os.SystemClock
+import android.os.storage.StorageManager
+import android.provider.DocumentsContract
+import com.local.filemanager.R
+import java.io.File
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+
+internal data class SearchDrive(
+  val key: String, val label: String, val root: Location?, val available: Boolean, val indexed: IndexedDrive?,
+)
+internal data class DriveHit(
+  val drive: String, val path: String, val location: Location?, val focus: String, val folder: Boolean,
+  val bytes: Long, val cached: Long = 0L,
+)
+internal data class DriveMatches(
+  val checked: Int = 0, val found: List<DriveHit> = emptyList(), val skipped: Map<String, Int> = emptyMap(),
+  val offline: Set<String> = emptySet(), val count: Int = found.size,
+)
+
+internal object DriveScanner {
+  private const val storage = "com.android.externalstorage.documents"
+
+  private fun connected(context: Context, tree: Uri): Boolean {
+    if (tree.authority != storage) return true
+    val id = DocumentsContract.getTreeDocumentId(tree).substringBefore(':')
+    if (id.equals("primary", true) || id.equals("home", true)) return true
+    return runCatching {
+      val manager = context.getSystemService(StorageManager::class.java) ?: return false
+      manager.storageVolumes.any {
+        (it.uuid.equals(id, true) || Build.VERSION.SDK_INT >= 30 && it.directory?.name.equals(id, true)) &&
+          (it.state == Environment.MEDIA_MOUNTED || it.state == Environment.MEDIA_MOUNTED_READ_ONLY)
+      }
+    }.getOrDefault(false)
+  }
+
+  fun locations(context: Context, active: List<Location> = emptyList(), hidden: Boolean = false): List<SearchDrive> {
+    val index = FindIndex.drives(context).associateBy { it.key }
+    val places = ConnectedPlaces.all(context)
+    val root = Environment.getExternalStorageDirectory()
+    val result = mutableListOf(SearchDrive(
+      FindIndex.local, context.getString(R.string.internal_storage), Location.Local(root),
+      FileRepository(context).hasStorageAccess(), index[FindIndex.local],
+    ))
+    val grants = runCatching { context.contentResolver.persistedUriPermissions }.getOrDefault(emptyList())
+      .filter { it.isReadPermission && DocumentsContract.isTreeUri(it.uri) }
+    for (permission in grants) {
+      val tree = permission.uri
+      val id = runCatching { DocumentsContract.getTreeDocumentId(tree) }.getOrNull() ?: continue
+      if (!hidden && id.substringAfter(':').split('/').any { it.startsWith('.') }) continue
+      val doc = DocumentsContract.buildDocumentUriUsingTree(tree, id)
+      val source = Location.Device(listOf(doc))
+      val key = tree.toString()
+      val indexed = index[key]
+      val label = places.firstOrNull { it.matches(source) }?.name
+        ?: tree.lastPathSegment?.takeIf { it.isNotBlank() } ?: tree.authority.orEmpty()
+      result += SearchDrive(key, label, source, connected(context, tree), indexed)
+    }
+    if (active.isEmpty()) for (place in places) {
+      if (!place.pinned) continue
+      val saved = runCatching { ConnectedPlaces.local(context, place) }.getOrNull() ?: continue
+      result += SearchDrive("offline/" + place.id, place.name, saved, saved.directory.isDirectory, null)
+    }
+    for ((i, location) in active.distinct().withIndex()) {
+      if (location is Location.Server) result += SearchDrive("server/$i",
+        location.client.address.trimEnd('/') + "/" + location.path.joinToString("/"), location, true, null)
+      else if (location is Location.Local && location.cache != null)
+        result += SearchDrive("offline/$i", context.getString(R.string.connected_saved), location, true, null)
+    }
+    return result
+  }
+
+  suspend fun scan(
+    context: Context, drives: List<SearchDrive>, query: String, hidden: Boolean, update: (DriveMatches) -> Unit,
+  ): DriveMatches {
+    val job = currentCoroutineContext()
+    val ticket = FindIndex.token(context)
+    val result = mutableListOf<DriveHit>()
+    val skipped = linkedMapOf<String, Int>()
+    val offline = linkedSetOf<String>()
+    var checked = 0
+    var next = 0L
+    fun skip(label: String, reason: Int) {
+      if (skipped.size < 100) skipped[label] = reason
+    }
+    fun report() {
+      val now = SystemClock.elapsedRealtime()
+      if (now >= next) {
+        update(DriveMatches(checked, result.take(2048), skipped.toMap(), offline.toSet(), result.size))
+        next = now + 250
+      }
+    }
+    for (drive in drives) {
+      job.ensureActive()
+      val source = drive.root
+      if (source == null) {
+        skip(drive.label, R.string.find_access)
+        continue
+      }
+      if (drive.key == FindIndex.local) {
+        if (!drive.available) {
+          skip(drive.label, R.string.permission_denied)
+          continue
+        }
+        try {
+          val repository = FileRepository(context)
+          if (query.isNotBlank() && drive.indexed != null) {
+            val early = FindIndex.early(context, repository.root, query).map { file ->
+              DriveHit(drive.label, file.path, Location.Local(File(file.path.substringBeforeLast('/'))),
+                file.name, file.isDirectory, file.sizeBytes)
+            }
+            if (early.isNotEmpty()) update(DriveMatches(found = early))
+          }
+          val (files, partial, missing) = com.local.filemanager.data.scan(repository.root, hidden, StorageAnalyzer(context)::categoryFor) {
+            checked = it
+            report()
+          }
+          checked = files.size
+          for ((path, reason) in missing) skip(path, reason)
+          for (file in files) {
+            job.ensureActive()
+            if (query.isNotBlank() && file.name.contains(query, true)) result += DriveHit(drive.label, file.path,
+              Location.Local(File(file.parent)), file.name, file.folder, file.bytes)
+          }
+          report()
+          if (!partial && drive.indexed == null) runCatching {
+            FindIndex.save(context, ticket, FindIndex.local, "", files.asSequence().map {
+              IndexRow(it.path, it.bytes, it.modified, it.folder, it.identity)
+            })
+          }
+          job.ensureActive()
+        } catch (cancelled: CancellationException) {
+          throw cancelled
+        } catch (_: Exception) {
+          skip(drive.label, R.string.skip_unreadable)
+        }
+        continue
+      }
+
+      val snapshot = if (source is Location.Device && ticket != null &&
+        source.tree.substringAfter(':').split('/').none { it.startsWith('.') }) mutableListOf<IndexRow>() else null
+      val seen = hashSetOf<Uri>()
+      val start = result.size
+      val pending = ArrayDeque<Pair<Location, String>>()
+      var complete = true
+      var unreadable = if (source is Location.Device) !connected(context, source.folder) else !drive.available
+      if (!unreadable) pending.addLast(source to "")
+      while (pending.isNotEmpty()) {
+        job.ensureActive()
+        val (folder, prefix) = pending.removeFirst()
+        val page = try {
+          folder.listing(context, hidden)
+        } catch (error: Exception) {
+          job.ensureActive()
+          complete = false
+          if (folder == source) unreadable = true
+          skip(drive.label + prefix, R.string.skip_unreadable)
+          continue
+        }
+        for (item in page.items) {
+          job.ensureActive()
+          checked++
+          val path = "$prefix/${item.name}"
+          val uri = item.grant?.uri
+          if (uri != null && !seen.add(uri)) continue
+          if (query.isNotBlank() && item.name.contains(query, true))
+            result += DriveHit(drive.label, path, folder, item.id, item.folder, item.bytes)
+          if (path.length > 4096 || '/' in item.name || item.name == ".." || item.name == ".") {
+            skip(drive.label + path, R.string.skip_unreadable)
+            complete = false
+            continue
+          }
+          snapshot?.add(IndexRow(path, item.bytes, item.modified, item.folder))
+          if (item.folder) {
+            val child = runCatching { folder.child(item) }.getOrNull()
+            if (child != null) pending.addLast(child to path)
+            else {
+              skip(drive.label + path, R.string.skip_unreadable)
+              complete = false
+            }
+          }
+          if (checked % 128 == 0) report()
+        }
+        report()
+      }
+      if (source is Location.Device && !connected(context, source.folder)) unreadable = true
+      if (unreadable) {
+        result.subList(start, result.size).clear()
+        offline += drive.label
+        if (drive.indexed != null && source is Location.Device && FindIndex.token(context) == ticket &&
+          context.contentResolver.persistedUriPermissions.any { it.isReadPermission && it.uri.toString() == drive.key }) {
+          val saved = FindIndex.find(context, drive.key, query)
+          for (row in saved) result += DriveHit(drive.label, row.path, null, row.path.substringAfterLast('/'),
+            row.folder, row.size, drive.indexed.scanned)
+        }
+      } else if (snapshot != null && complete && source is Location.Device) {
+        runCatching {
+          FindIndex.save(context, ticket, drive.key, drive.label, snapshot.asSequence())
+        }.onFailure { skip(drive.label, R.string.growth_incomplete) }
+        job.ensureActive()
+      }
+      report()
+    }
+    return DriveMatches(checked, result, skipped, offline)
+  }
+
+  suspend fun resolve(context: Context, drive: SearchDrive, path: String): Pair<Location, String> {
+    val job = currentCoroutineContext()
+    check(drive.available)
+    val pieces = path.trimStart('/').split('/')
+    var location = checkNotNull(drive.root)
+    for (name in pieces.dropLast(1)) {
+      job.ensureActive()
+      val folder = location.listing(context, false).items.single { it.name == name && it.folder }
+      location = location.child(folder)
+    }
+    val item = location.listing(context, false).items.single { it.name == pieces.last() }
+    return location to item.id
+  }
+}

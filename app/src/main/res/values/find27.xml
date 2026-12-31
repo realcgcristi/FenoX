@@ -1,0 +1,25 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="find_more">Show more matches</string>
+    <string name="find_drives">Search across drives</string>
+    <string name="find_scope">Search filenames in the selected locations, including subfolders.</string>
+    <string name="find_scanned">Checked %1$d · Found %2$d</string>
+    <string name="find_unavailable">Reconnect %1$s to open these saved results</string>
+    <string name="find_disconnected">%1$s is unavailable</string>
+    <string name="find_cached">Last indexed %1$s</string>
+    <string name="find_access">Folder access was removed</string>
+    <string name="find_index">Filename index</string>
+    <string name="find_privacy">FenoX keeps filenames and sizes on this device for faster searches and storage comparisons. Hidden files and private tabs are excluded.</string>
+    <string name="find_reset">Clear index and storage snapshots</string>
+    <string name="find_paused">Indexing is paused while history is off or this tab is private.</string>
+    <string name="growth_title">What grew?</string>
+    <string name="growth_detail">Compare folders with the previous scan</string>
+    <string name="growth_baseline">First snapshot saved. Scan again after files change to see what grew.</string>
+    <string name="growth_incomplete">The scan was incomplete. The last snapshot is unchanged.</string>
+    <string name="growth_since">Since %1$s</string>
+    <string name="growth_empty">No changes in storage usage</string>
+    <string name="growth_moved">Moved from %1$s</string>
+    <string name="growth_added">New file</string>
+    <string name="growth_changed">Previously %1$s</string>
+    <string name="growth_removed">Removed or moved</string>
+    <string name="growth_files">Files directly in this folder</string>
+</resources>

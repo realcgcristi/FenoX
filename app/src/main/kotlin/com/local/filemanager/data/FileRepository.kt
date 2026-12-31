@@ -15,6 +15,7 @@ import android.provider.MediaStore.Files.FileColumns
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
+import com.local.filemanager.R
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.File
@@ -60,6 +61,7 @@ data class SearchResult(
   val entries: List<FileEntry>,
   val truncated: Boolean = false,
   val skipped: Boolean = false,
+  val skips: Map<String, Int> = emptyMap(),
 )
 
 private class Formats(val locale: Locale) {
@@ -176,8 +178,14 @@ class FileRepository(internal val context: Context) {
     require(OsConstants.S_ISDIR(first.st_mode))
     seen.add(first.st_dev to first.st_ino)
     pending.addLast(folder)
-    var skipped = false
-    var examined = 0
+    val skips = linkedMapOf<String, Int>()
+    fun skip(path: String, reason: Int) {
+      if (skips.size < 100) skips[path] = reason
+    }
+    if (needle.isNotBlank()) {
+      val recent = FindIndex.early(context, folder, needle).filter(matches)
+      if (recent.isNotEmpty()) progress(recent)
+    }
     var reported = 0
     var next = android.os.SystemClock.elapsedRealtime() + 400
     while (pending.isNotEmpty()) {
@@ -190,24 +198,32 @@ class FileRepository(internal val context: Context) {
       }
       if (names == null) {
         if (dir == folder) throw SecurityException()
-        skipped = true
+        skip(dir.path, R.string.skip_unreadable)
         continue
       }
       for (name in names) {
         job.ensureActive()
-        if (found.size != reported && android.os.SystemClock.elapsedRealtime() >= next) {
-          progress(found.toList())
-          reported = found.size
+        if (found.size > reported && reported < 2048 && android.os.SystemClock.elapsedRealtime() >= next) {
+          val batch = found.take(2048)
+          progress(batch)
+          reported = batch.size
           next = android.os.SystemClock.elapsedRealtime() + 400
         }
-        if (++examined > 50_000) return SearchResult(found, truncated = true, skipped = skipped)
         if (!hidden && name.startsWith('.')) continue
         val child = File(dir, name)
+        if (dir.parent == root.path && dir.name == "Android" && (name == "data" || name == "obb")) {
+          skip(child.path, R.string.skip_android)
+          continue
+        }
         if (FileOperations.staging(child.path) || (dir == root && Trash.reserved(child.path))) continue
         val stat = try {
           Os.lstat(child.path)
         } catch (_: ErrnoException) {
-          skipped = true
+          skip(child.path, R.string.skip_unreadable)
+          continue
+        }
+        if (stat.st_dev != first.st_dev) {
+          skip(child.path, R.string.skip_volume)
           continue
         }
         val directory = OsConstants.S_ISDIR(stat.st_mode)
@@ -218,11 +234,10 @@ class FileRepository(internal val context: Context) {
         if (!name.contains(needle, ignoreCase = true)) continue
         val entry = FileEntry(name, child.path, directory, if (directory) 0L else stat.st_size, stat.st_mtime * 1000L)
         if (!matches(entry)) continue
-        if (found.size == 1_000) return SearchResult(found, truncated = true, skipped = skipped)
         found.add(entry)
       }
     }
-    return SearchResult(found, skipped = skipped)
+    return SearchResult(found, skipped = skips.isNotEmpty(), skips = skips)
   }
 
   /** (name, absolutePath) for each folder between the storage root and [path], inclusive. */
@@ -412,6 +427,12 @@ class FileRepository(internal val context: Context) {
     val base = root.path + "/"
     val show = hidden
     val found = ArrayList<StorageItem>()
+    for (entry in FindIndex.early(context, root, text)) {
+      val stat = runCatching { Os.lstat(entry.path) }.getOrNull() ?: continue
+      val parent = File(entry.path).parent ?: continue
+      found += StorageItem(parent, entry.name, if (entry.isDirectory) null else analyzer.categoryFor(entry.name), stat)
+    }
+    if (found.isNotEmpty()) return AnalysisStats(storageInfo(), files = found)
     val uri = MediaStore.Files.getContentUri("external")
     val needle = text.replace('%', '_')
     try {

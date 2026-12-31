@@ -42,6 +42,7 @@ import com.local.filemanager.data.*
 import com.local.filemanager.transfer.DeviceCopy
 import com.local.filemanager.transfer.ServerCopy
 import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.ui.analysis.Find
 import com.local.filemanager.ui.icons.FileRowIcon
 import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.Icon
@@ -52,6 +53,7 @@ import com.local.filemanager.ui.viewer.Preview
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -64,8 +66,9 @@ private fun Location.description() = when (this) {
   is Location.Server -> client.address.trimEnd('/') + "/" + path.joinToString("/")
 }
 
-private class DriveTab(initial: Location, val title: String) {
+private class DriveTab(initial: Location, val title: String, focus: String? = null) {
   var location by mutableStateOf(initial)
+  var highlighted by mutableStateOf(focus)
   var page by mutableStateOf<Listing?>(null)
   var loading by mutableStateOf(true)
   var revision by mutableIntStateOf(0)
@@ -78,6 +81,7 @@ private class DriveTab(initial: Location, val title: String) {
   }
   fun open(next: Location) {
     location = next
+    highlighted = null
     page = null
     loading = true
     list.requestScrollToItem(0)
@@ -99,7 +103,7 @@ internal fun ConnectedButton(path: String) {
 }
 
 @Composable
-internal fun ConnectedFiles(initial: Location, choose: Boolean, close: () -> Unit) {
+internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? = null, close: () -> Unit) {
   Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
     dismissOnBackPress = false, dismissOnClickOutside = false)) {
     DialogBars()
@@ -108,7 +112,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, close: () -> Uni
     val root = Environment.getExternalStorageDirectory()
     val initialLabel = if (initial is Location.Local && initial.cache == null) storage else initial.description()
     val tabs = remember {
-      val first = DriveTab(initial, initialLabel)
+      val first = DriveTab(initial, initialLabel, focus)
       mutableStateListOf(first).apply {
         if (initial.local() == null) add(DriveTab(Location.Local(root), storage))
       }
@@ -119,6 +123,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, close: () -> Uni
     var split by remember { mutableStateOf(choose || wide) }
     var add by remember { mutableStateOf(choose) }
     var expanded by remember { mutableStateOf(false) }
+    var finding by remember { mutableStateOf(false) }
     var mark by remember { mutableStateOf<DriveSelection?>(null) }
     var preview by remember { mutableStateOf<DriveSample?>(null) }
     var rememberFolder by remember { mutableStateOf<Boolean?>(null) }
@@ -267,6 +272,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, close: () -> Uni
         ToolButton(close, enabled = !busy) { Icon(Icons.Rounded.Close, stringResource(R.string.properties_close)) }
         Text(stringResource(R.string.connected_files), Modifier.weight(1f), style = type.titleMedium,
           maxLines = 1, overflow = TextOverflow.Ellipsis)
+        ToolButton({ finding = true }, enabled = !busy) { Icon(Icons.Rounded.Search, stringResource(R.string.find_drives)) }
         ToolButton({ add = true }, enabled = !busy) { Icon(Icons.Rounded.Add, stringResource(R.string.new_tab)) }
         ToolButton({
           if (tabs.size == 1) { split = true; add = true }
@@ -386,6 +392,11 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, close: () -> Uni
       }
     }
     if (add) LocationPicker({ add = false }, ::append)
+    if (finding) Find("", { finding = false }, tabs.map { it.location }) { location, id ->
+      val tab = tabs.find { it.location == location }
+      if (tab == null) append(location, if (location.local() != null) storage else id) else activate(tab)
+      active.highlighted = id
+    }
     rememberFolder?.let { pin -> RememberLocation(here, active.label, pin) { rememberFolder = null } }
     preview?.let { sample -> DrivePreview(sample) { preview = null } }
     change?.let { request -> DriveChange(request, { change = null }) { action(request, it) } }
@@ -425,6 +436,17 @@ private fun DrivePane(
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   val chosen = remember(picked) { picked?.files.orEmpty().toHashSet() }
+  val context = LocalContext.current
+  val focus = drive.highlighted
+  LaunchedEffect(page, focus) {
+    if (page == null || focus == null) return@LaunchedEffect
+    val index = page.items.indexOfFirst { it.id == focus }
+    if (index >= 0) {
+      drive.list.scrollToItem(index)
+      delay(2300)
+    } else Toast.makeText(context, R.string.paste_error_not_found, Toast.LENGTH_SHORT).show()
+    drive.highlighted = null
+  }
   Column(modifier) {
     Row(Modifier.fillMaxWidth().background(if (active) colors.secondaryContainer else colors.surfaceContainerHigh)
       .clickable(enabled, onClick = activate), verticalAlignment = Alignment.CenterVertically) {
@@ -452,7 +474,7 @@ private fun DrivePane(
         items(page.items, key = { it.id }) { item ->
           val selected = item in chosen
           Row(Modifier.fillMaxWidth().heightIn(min = 56.dp)
-            .background(if (selected) colors.primaryContainer else colors.surface)
+            .background(if (selected || focus == item.id) colors.primaryContainer else colors.surface)
             .semantics { this.selected = selected }
             .combinedClickable(enabled = enabled && !drive.loading, role = Role.Button, onClick = { open(item) },
               onLongClick = { toggle(item) }, onLongClickLabel = stringResource(R.string.select_item))

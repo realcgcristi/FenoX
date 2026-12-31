@@ -476,6 +476,7 @@ internal fun BrowserScreen(
       onRefresh = { viewModel.refresh() },
       onQueryChange = { viewModel.setQuery(it) },
       onRecursive = viewModel::recursive,
+      onMore = viewModel::more,
       onFilters = viewModel::filter,
       onArrivals = viewModel::arrivals,
       onClearSearch = viewModel::clearSearch,
@@ -822,6 +823,7 @@ internal fun BrowserContent(
   onBack: () -> Unit = onNavigateHome,
   onOpenFile: (FileEntry) -> Unit = {},
   onRecursive: (Boolean) -> Unit = {},
+  onMore: () -> Unit = {},
   onFilters: (Filters) -> Unit = {},
   onArrivals: (Boolean, String?) -> Unit = { _, _ -> },
   onClearSearch: () -> Unit = {},
@@ -1650,11 +1652,12 @@ internal fun BrowserContent(
             verticalAlignment = Alignment.CenterVertically,
           ) {
             Text(stringResource(R.string.search_skipped), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+            com.local.filemanager.ui.analysis.SkippedButton(state.skips)
             TextButton(onClick = onRefresh, modifier = Modifier.crystal()) { Text(stringResource(R.string.folder_retry)) }
           }
         }
-        if (state.truncated) {
-          Text(stringResource(R.string.search_truncated), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall)
+        if (state.truncated) TextButton(onClick = onMore, enabled = !state.searching) {
+          Text(stringResource(R.string.find_more))
         }
       }
       if (deep && remember(state.entries) { state.entries.any { it.isDirectory } }) {

@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Storage
 import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import com.local.filemanager.ui.theme.ScopeButton as FilterChip
@@ -170,7 +171,7 @@ internal fun SearchAll(text: String, filters: Filters) {
 }
 
 @Composable
-internal fun SearchField(value: String, autofocus: Boolean, update: (String) -> Unit) {
+internal fun SearchField(value: String, autofocus: Boolean, submit: (() -> Unit)? = null, update: (String) -> Unit) {
   val focus = remember { FocusRequester() }
   val manager = LocalFocusManager.current
   val title = stringResource(R.string.storage_search)
@@ -187,7 +188,7 @@ internal fun SearchField(value: String, autofocus: Boolean, update: (String) -> 
       cursorBrush = SolidColor(colors.primary),
       singleLine = true,
       keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-      keyboardActions = KeyboardActions(onSearch = { manager.clearFocus() }),
+      keyboardActions = KeyboardActions(onSearch = { manager.clearFocus(); submit?.invoke() }),
       decorationBox = { input ->
         Box(Modifier.padding(horizontal = 10.dp, vertical = 12.dp)) {
           if (value.isEmpty()) Text(title, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge,
@@ -213,6 +214,7 @@ internal fun Choices(
 ) {
   var saved by remember { mutableStateOf(false) }
   var editing by remember { mutableStateOf(false) }
+  var across by remember { mutableStateOf(false) }
   val scheme = MaterialTheme.colorScheme
   val colors = FilterChipDefaults.filterChipColors(
     selectedContainerColor = scheme.primary.panel(),
@@ -223,6 +225,9 @@ internal fun Choices(
       Icon(Icons.Rounded.Bookmarks, stringResource(R.string.search_saved))
     }
     folder()
+    IconButton(modifier = Modifier.crystal(), onClick = { across = true }) {
+      Icon(Icons.Rounded.Storage, stringResource(R.string.find_drives))
+    }
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       FilterChip(
         selected = query.rules.isNotEmpty(), modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.rules.isNotEmpty()),
@@ -257,6 +262,7 @@ internal fun Choices(
     SearchChoice(Modified.entries, query.modified, { it.label }, R.string.search_any_time) { change(query.copy(modified = it)) }
     SearchChoice(Size.entries, query.size, { it.label }, R.string.storage_any_size) { change(query.copy(size = it)) }
   }
+  if (across) Find(query.text, { across = false })
   if (editing) Conditions(query.rules, skips, { editing = false }) {
     change(query.copy(rules = it))
     editing = false
