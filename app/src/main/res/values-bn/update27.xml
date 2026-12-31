@@ -30,6 +30,7 @@
     <string name="file_drag">বেছে নেওয়া আইটেমের সংখ্যা চেপে ধরে অন্য অ্যাপে টেনে নিয়ে যান বা শেয়ার বেছে নিন।</string>
     <string name="keyboard_extend">নির্বাচনের পরিসর বাড়ান</string>
     <string name="wii_previews">চ্যানেলের প্রিভিউ</string>
+    <string name="new_theme_music">থিম বদলালে এখন আর মেনুর গান আবার চালু করতে হবে না</string>
     <string name="new_music">মেনুর সঙ্গীত আর শব্দ আলাদাভাবে চালু বা বন্ধ করুন</string>
     <string name="new_previews">বেছে নেওয়ার আগে ১০টি স্টাইলই দেখে নিন</string>
     <string name="new_consoles">ইন্টারফেস স্টাইলে এখন livearea, 3ds home আর wii মেনু। হ্যাঁ, তিনটেই বানিয়েছি হাহা</string>

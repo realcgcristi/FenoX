@@ -30,6 +30,7 @@
     <string name="file_drag">Paina valittujen kohteiden lukumäärää pitkään ja vedä se toiseen sovellukseen tai valitse Jaa.</string>
     <string name="keyboard_extend">Laajenna valintaa</string>
     <string name="wii_previews">Kanavien esikatselut</string>
+    <string name="new_theme_music">Valikkomusiikkia ei enää tarvitse ottaa uudelleen käyttöön teeman vaihdon jälkeen</string>
     <string name="new_music">valikon musiikin ja äänet voi kytkeä erikseen päälle ja pois</string>
     <string name="new_previews">katso kaikki 10 tyyliä ennen valintaa</string>
     <string name="new_consoles">livearea, 3ds home ja wii menu löytyvät nyt käyttöliittymän tyyleistä. jep, tehtiin kaikki kolme haha</string>

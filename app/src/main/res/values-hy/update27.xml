@@ -30,6 +30,7 @@
     <string name="file_drag">Սեղմած պահեք ընտրած տարրերի քանակը և քաշեք այլ հավելված կամ ընտրեք «Կիսվել»։</string>
     <string name="keyboard_extend">Ընդլայնել ընտրությունը</string>
     <string name="wii_previews">Ալիքների նախադիտում</string>
+    <string name="new_theme_music">Թեման փոխելուց հետո այլևս պետք չէ նորից միացնել ընտրացանկի երաժշտությունը</string>
     <string name="new_music">Առանձին միացրու կամ անջատիր ընտրացանկի երաժշտությունն ու ձայները</string>
     <string name="new_previews">Ընտրելուց առաջ դիտիր բոլոր 10 ոճերը</string>
     <string name="new_consoles">ինտերֆեյսի ոճերում կան livearea, 3ds home ու wii menu։ հա, երեքն էլ արել ենք հահա</string>

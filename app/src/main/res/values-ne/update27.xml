@@ -30,6 +30,7 @@
     <string name="file_drag">छानिएका वस्तुको सङ्ख्या थिचिराखेर अर्को एपमा तान्नुहोस् वा सेयर गर्ने विकल्प छान्नुहोस्।</string>
     <string name="keyboard_extend">चयन बढाउनुहोस्</string>
     <string name="wii_previews">च्यानलको पूर्वावलोकन</string>
+    <string name="new_theme_music">थिम बदल्दा अब मेनुको सङ्गीत फेरि खोल्नु पर्दैन</string>
     <string name="new_music">मेनुको सङ्गीत र ध्वनि छुट्टाछुट्टै अन वा अफ गर्नुहोस्</string>
     <string name="new_previews">छान्नुअघि सबै १० शैली हेर्नुहोस्</string>
     <string name="new_consoles">इन्टरफेस शैलीमा अब livearea, 3ds home र wii मेनु छन्। हो, हामीले तीनवटै बनायौँ हाहा</string>

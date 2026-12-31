@@ -30,6 +30,7 @@
     <string name="file_drag">แตะจำนวนรายการที่เลือกค้างไว้แล้วลากไปยังแอปอื่น หรือเลือกแชร์</string>
     <string name="keyboard_extend">ขยายช่วงที่เลือก</string>
     <string name="wii_previews">ตัวอย่างช่อง</string>
+    <string name="new_theme_music">เปลี่ยนธีมแล้วไม่ต้องเปิดเพลงเมนูใหม่อีกต่อไป</string>
     <string name="new_music">เปิดหรือปิดเพลงและเสียงเมนูแยกกันได้</string>
     <string name="new_previews">ดูตัวอย่างทั้ง 10 รูปแบบก่อนเลือก</string>
     <string name="new_consoles">เพิ่ม livearea, 3ds home และเมนู wii ไว้ในรูปแบบอินเทอร์เฟซแล้ว ใช่ ทำครบทั้งสามแบบเลย 555</string>

@@ -30,6 +30,7 @@
     <string name="file_drag">चुने गए आइटम की संख्या दबाकर रखें और उसे दूसरे ऐप्लिकेशन में खींचें या शेयर करें चुनें।</string>
     <string name="keyboard_extend">चयन बढ़ाएँ</string>
     <string name="wii_previews">चैनल का प्रीव्यू</string>
+    <string name="new_theme_music">थीम बदलने के बाद अब मेन्यू का संगीत फिर से चालू नहीं करना पड़ता</string>
     <string name="new_music">मेन्यू का संगीत और आवाज़ें अलग-अलग चालू या बंद करें</string>
     <string name="new_previews">चुनने से पहले सभी 10 शैलियाँ देखें</string>
     <string name="new_consoles">इंटरफ़ेस स्टाइल में अब livearea, 3ds home और wii मेन्यू हैं। हाँ, हमने तीनों बना दिए हाहा</string>

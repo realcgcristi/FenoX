@@ -30,6 +30,7 @@
     <string name="file_drag">Таңдалған файлдар санын басып тұрып басқа қолданбаға сүйреңіз немесе «Бөлісу» тармағын таңдаңыз.</string>
     <string name="keyboard_extend">Таңдауды кеңейту</string>
     <string name="wii_previews">Арналарды алдын ала қарау</string>
+    <string name="new_theme_music">Тақырыпты өзгерткенде мәзір музыкасын қайта қосудың қажеті жоқ</string>
     <string name="new_music">Мәзір музыкасы мен дыбыстарын бөлек қосуға немесе өшіруге болады</string>
     <string name="new_previews">Таңдамас бұрын барлық 10 стильді қарап шығыңыз</string>
     <string name="new_consoles">интерфейс стилінде livearea, 3ds home және wii menu бар. иә, үшеуін де жасадық хаха</string>

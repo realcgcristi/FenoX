@@ -30,6 +30,7 @@
     <string name="file_drag">Tanlanganlar sonini bosib turib boshqa ilovaga torting yoki Ulashishni tanlang.</string>
     <string name="keyboard_extend">Tanlovni kengaytirish</string>
     <string name="wii_previews">Kanallarni oldindan ko‘rish</string>
+    <string name="new_theme_music">Mavzuni o‘zgartirganda menyu musiqasini qayta yoqish shart emas</string>
     <string name="new_music">menyu musiqasi va tovushlarini alohida yoqish yoki oʻchirish mumkin</string>
     <string name="new_previews">tanlashdan oldin barcha 10 uslubni koʻrib chiqing</string>
     <string name="new_consoles">interfeys uslubida livearea, 3ds home va wii menu bor. ha, uchalasini ham qildik haha</string>

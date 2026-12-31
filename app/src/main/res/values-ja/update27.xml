@@ -30,6 +30,7 @@
     <string name="file_drag">選択件数を長押しして別のアプリにドラッグするか、［共有］を選択してください。</string>
     <string name="keyboard_extend">選択範囲を広げる</string>
     <string name="wii_previews">チャンネルのプレビュー</string>
+    <string name="new_theme_music">テーマを切り替えても、メニューのBGMをオンにし直す必要がなくなりました</string>
     <string name="new_music">メニューのBGMと効果音を個別にオン・オフできます</string>
     <string name="new_previews">全10種類のスタイルをプレビューしてから選べます</string>
     <string name="new_consoles">画面スタイルに livearea、3ds home、wii メニューを追加。そう、3つとも作ったよ笑</string>

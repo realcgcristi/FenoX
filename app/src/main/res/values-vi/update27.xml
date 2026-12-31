@@ -30,6 +30,7 @@
     <string name="file_drag">Nhấn giữ số lượng mục đã chọn rồi kéo sang ứng dụng khác hoặc chọn Chia sẻ.</string>
     <string name="keyboard_extend">Mở rộng vùng chọn</string>
     <string name="wii_previews">Xem trước kênh</string>
+    <string name="new_theme_music">Không cần bật lại nhạc menu khi đổi giao diện</string>
     <string name="new_music">bật hoặc tắt riêng nhạc nền và âm thanh menu</string>
     <string name="new_previews">xem trước cả 10 kiểu giao diện trước khi chọn</string>
     <string name="new_consoles">livearea, 3ds home và menu wii đã có trong kiểu giao diện. đúng rồi, tụi mình làm cả ba luôn haha</string>

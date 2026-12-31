@@ -31,6 +31,7 @@
     <string name="file_drag">Pridržte počet vybraných položiek a presuňte ho do inej aplikácie alebo vyberte Zdieľať.</string>
     <string name="keyboard_extend">Rozšíriť výber</string>
     <string name="wii_previews">Ukážky kanálov</string>
+    <string name="new_theme_music">Po zmene motívu už nemusíte znova zapínať hudbu v ponuke</string>
     <string name="new_music">hudbu a zvuky ponuky môžeš zapínať samostatne</string>
     <string name="new_previews">pred výberom si pozri všetkých 10 štýlov</string>
     <string name="new_consoles">livearea, 3ds home aj wii menu nájdete v štýloch rozhrania. áno, dali sme tam všetky tri lol</string>

@@ -31,6 +31,7 @@
     <string name="file_drag">Нажмите на число выбранных элементов и, не отпуская, перетащите его в другое приложение или выберите «Поделиться».</string>
     <string name="keyboard_extend">Расширить выделение</string>
     <string name="wii_previews">Предпросмотр каналов</string>
+    <string name="new_theme_music">После смены темы больше не нужно заново включать музыку меню</string>
     <string name="new_music">музыку и звуки меню можно включать по отдельности</string>
     <string name="new_previews">посмотри все 10 стилей перед выбором</string>
     <string name="new_consoles">livearea, 3ds home и wii menu уже в разделе «стиль интерфейса». да, сделали все три лол</string>

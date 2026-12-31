@@ -30,6 +30,7 @@
     <string name="file_drag">Tartsd nyomva a kijelölt elemek számát, és húzd át egy másik alkalmazásba, vagy válaszd a Megosztást.</string>
     <string name="keyboard_extend">Kijelölés bővítése</string>
     <string name="wii_previews">Csatornák előnézete</string>
+    <string name="new_theme_music">Témaváltás után már nem kell újra bekapcsolni a menüzenét</string>
     <string name="new_music">a menüzene és a hangok külön kapcsolhatók be és ki</string>
     <string name="new_previews">nézd meg mind a 10 stílust, mielőtt választasz</string>
     <string name="new_consoles">a felület stílusai közt ott a livearea, a 3ds home és a wii menu. igen, mindhármat megcsináltuk haha</string>

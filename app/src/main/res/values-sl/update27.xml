@@ -31,6 +31,7 @@
     <string name="file_drag">Pridržite število izbranih elementov in ga povlecite v drugo aplikacijo ali izberite Deli.</string>
     <string name="keyboard_extend">Razširi izbor</string>
     <string name="wii_previews">Predogled kanalov</string>
+    <string name="new_theme_music">Po zamenjavi teme ni več treba znova vklopiti glasbe v meniju</string>
     <string name="new_music">glasbo in zvoke menija lahko vklopiš ločeno</string>
     <string name="new_previews">pred izbiro si oglej vseh 10 slogov</string>
     <string name="new_consoles">livearea, 3ds home in wii menu so med slogi vmesnika. ja, dodali smo vse tri lol</string>

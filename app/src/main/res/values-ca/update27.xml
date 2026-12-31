@@ -31,6 +31,7 @@
     <string name="file_drag">Manteniu premut el nombre d’elements seleccionats i arrossegueu-lo a una altra aplicació o trieu Comparteix.</string>
     <string name="keyboard_extend">Amplia la selecció</string>
     <string name="wii_previews">Previsualitzacions dels canals</string>
+    <string name="new_theme_music">Ja no cal que tornis a activar la música del menú quan canvies de tema</string>
     <string name="new_music">activa o desactiva per separat la música i els sons del menú</string>
     <string name="new_previews">previsualitza els 10 estils abans de triar</string>
     <string name="new_consoles">trobareu livearea, 3ds home i wii menu a l’estil de la interfície. sí, els hem fet tots tres lol</string>

@@ -12,6 +12,7 @@
     <string name="file_import">Importar ficheiros</string>
     <string name="file_drag">Toque sem soltar no número de itens selecionados e arraste-o para outra aplicação ou escolha Partilhar.</string>
     <string name="wii_previews">Pré-visualização dos canais</string>
+    <string name="new_theme_music">Já não precisas de voltar a ativar a música do menu quando mudas de tema</string>
     <string name="new_music">ativa ou desativa a música e os sons do menu em separado</string>
     <string name="new_previews">vê os 10 estilos antes de escolheres</string>
     <string name="new_consoles">livearea, 3ds home e wii menu já estão no estilo da interface. sim, fizemos os três lol</string>

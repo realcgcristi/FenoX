@@ -31,6 +31,7 @@
     <string name="file_drag">Luze sakatu hautatutako elementuen kopurua eta arrastatu beste aplikazio batera, edo aukeratu Partekatu.</string>
     <string name="keyboard_extend">Zabaldu hautapena</string>
     <string name="wii_previews">Kanalen aurrebistak</string>
+    <string name="new_theme_music">Gaia aldatzean ez duzu menuko musika berriro aktibatu behar</string>
     <string name="new_music">aktibatu edo desaktibatu menuko musika eta soinuak bereizita</string>
     <string name="new_previews">ikusi 10 estiloak aukeratu aurretik</string>
     <string name="new_consoles">livearea, 3ds home eta wii menu interfazearen estiloetan dituzu. bai, hirurak egin ditugu lol</string>

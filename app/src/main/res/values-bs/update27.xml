@@ -31,6 +31,7 @@
     <string name="file_drag">Zadržite prst na broju odabranih stavki i povucite ga u drugu aplikaciju ili odaberite Podijeli.</string>
     <string name="keyboard_extend">Proširi izbor</string>
     <string name="wii_previews">Pregledi kanala</string>
+    <string name="new_theme_music">Nakon promjene teme više ne morate ponovo uključivati muziku u meniju</string>
     <string name="new_music">Muziku i zvukove menija možeš uključiti zasebno</string>
     <string name="new_previews">Pogledaj svih 10 stilova prije nego što izabereš</string>
     <string name="new_consoles">livearea, 3ds home i wii menu su u stilu interfejsa. da, uradili smo sva tri lol</string>

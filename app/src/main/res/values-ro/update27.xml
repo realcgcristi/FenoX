@@ -31,6 +31,7 @@
     <string name="file_drag">Ține apăsat pe numărul de elemente selectate și trage-l într-o altă aplicație sau alege Partajează.</string>
     <string name="keyboard_extend">Extinde selecția</string>
     <string name="wii_previews">Previzualizare canale</string>
+    <string name="new_theme_music">nu mai trebuie să repornești muzica din meniu când schimbi tema</string>
     <string name="new_music">vrei doar sunetele, fără muzică? le poți activa separat la aspect</string>
     <string name="new_previews">vezi toate cele 10 stiluri înainte să alegi</string>
     <string name="new_consoles">găsești livearea, 3ds home și wii menu la stilul interfeței. da, le-am făcut pe toate trei lol</string>

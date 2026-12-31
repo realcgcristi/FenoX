@@ -30,6 +30,7 @@
     <string name="file_drag">ხანგრძლივად დააჭირეთ არჩეული ფაილების რაოდენობას და გადაიტანეთ სხვა აპში ან აირჩიეთ გაზიარება.</string>
     <string name="keyboard_extend">მონიშვნის გაფართოება</string>
     <string name="wii_previews">არხების წინასწარი ნახვა</string>
+    <string name="new_theme_music">თემის შეცვლისას მენიუს მუსიკის ხელახლა ჩართვა აღარ გჭირდებათ</string>
     <string name="new_music">მენიუს მუსიკა და ხმები ცალ-ცალკე ჩართე ან გამორთე</string>
     <string name="new_previews">არჩევამდე ნახე ათივე სტილი</string>
     <string name="new_consoles">ინტერფეისის სტილებშია livearea, 3ds home და wii menu. კი, სამივე გავაკეთეთ ჰაჰა</string>
