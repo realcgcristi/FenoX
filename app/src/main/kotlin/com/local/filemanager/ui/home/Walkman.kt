@@ -412,7 +412,8 @@ private fun Handset(
               }
             }
             if (labels) {
-              BasicText(link.title, Modifier.height(caption).padding(horizontal = 3.dp), style = itemText,
+              val title = if (link.category == Providers) stringResource(R.string.providers) else link.title
+              BasicText(title, Modifier.height(caption).padding(horizontal = 3.dp), style = itemText,
                 autoSize = TextAutoSize.StepBased(11.sp, if (active) 17.sp else 16.sp, 1.sp),
                 overflow = TextOverflow.Ellipsis, maxLines = 1)
             }
