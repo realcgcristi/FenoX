@@ -122,11 +122,9 @@ class Remote(val address: String, val username: String, private val password: St
       if (files != null) {
         files.stream(root + path, offset, read)
       } else {
-        val request = dav(path)
-          .header("Accept-Encoding", "identity")
-          .header("Range", "bytes=$offset-")
-          .build()
-        val response = read.keep(http.newCall(request).execute())
+        val request = dav(path).header("Accept-Encoding", "identity")
+        if (offset > 0) request.header("Range", "bytes=$offset-")
+        val response = read.keep(http.newCall(request.build()).execute())
         if (!response.header("Content-Encoding", "identity").equals("identity", true)) throw IOException()
         val length = response.body.contentLength()
         when {
