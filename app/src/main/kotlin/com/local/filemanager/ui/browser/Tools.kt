@@ -22,6 +22,7 @@ import com.local.filemanager.ui.player.MediaSetting
 import com.local.filemanager.ui.theme.*
 import com.local.filemanager.ui.viewer.*
 import com.local.filemanager.ui.viewer.Encoding
+import com.local.filemanager.ui.viewer.Photo
 import java.io.File
 import kotlinx.coroutines.*
 import org.json.JSONObject
