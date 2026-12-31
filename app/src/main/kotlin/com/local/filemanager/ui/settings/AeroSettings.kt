@@ -26,7 +26,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.core.graphics.drawable.toBitmap
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -74,6 +77,14 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
   }
   val frame = if (framed) Modifier.size(86.dp, 62.dp)
     else Modifier.size(60.dp, 40.dp).border(1.dp, Color(0x409198A3), RoundedCornerShape(8.dp)).clip(RoundedCornerShape(8.dp))
+  val preview = when (style) {
+    Style.Luna -> R.drawable.wide_luna
+    Style.Ios6 -> R.drawable.wide_ios6
+    Style.Walkman -> R.drawable.wide_walkman
+    Style.Ps2 -> R.drawable.wide_ps2
+    Style.Sense -> R.drawable.wide_sense
+    else -> null
+  }?.let { ImageBitmap.imageResource(it) }
   Canvas(frame) {
     withTransform({
       if (framed) scale(size.width / 86f, size.height / 62f, Offset.Zero)
@@ -128,15 +139,9 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
           drawCircle(Color(0xffe13c34), 1.9f, Offset(56f, 45f))
         }
         Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense -> {
-          tile(13f, 3f, 70f, 46f, color)
-          val night = style == Style.Ps2 || style == Style.Sense
-          val paper = if (night) Color(0xff101529) else Color(0xffeef0f4)
-          tile(13f, 11f, 70f, 31f, paper)
-          if (style == Style.Luna) tile(13f, 11f, 18f, 31f, Color(0xff7894ea))
-          repeat(4) { i ->
-            tile(33f, 14f + i * 7f, 4f, 4f, color)
-            tile(40f, 15f + i * 7f, 26f - 3f * i, 2f, if (night) Color.White else ink)
-          }
+          tile(13f, 3f, 70f, 46f, Color.Black)
+          if (preview != null) drawImage(preview, dstOffset = IntOffset(13, 10), dstSize = IntSize(70, 32),
+            filterQuality = FilterQuality.Medium)
         }
         Style.Palm -> {
           tile(13f, 3f, 70f, 46f, color)

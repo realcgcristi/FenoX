@@ -403,6 +403,11 @@ private val styles = listOf(
   Style.Wii to R.drawable.style_wii,
   Style.Blades to R.drawable.style_blades,
   Style.Palm to R.drawable.style_palm,
+  Style.Luna to R.drawable.style_luna,
+  Style.Ios6 to R.drawable.style_ios6,
+  Style.Walkman to R.drawable.style_walkman,
+  Style.Ps2 to R.drawable.style_ps2,
+  Style.Sense to R.drawable.style_sense,
 )
 
 @Composable
