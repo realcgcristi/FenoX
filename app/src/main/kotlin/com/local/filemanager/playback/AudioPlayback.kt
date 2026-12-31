@@ -159,6 +159,17 @@ object AudioPlayback {
     refresh()
   }
 
+  internal fun dismiss() {
+    pendingQueue = null
+    deadline.value = 0L
+    controller?.run {
+      stop()
+      clearMediaItems()
+    }
+    Streams.releaseAudio()
+    refresh()
+  }
+
   internal fun stopRemote() {
     if (pendingQueue?.first?.firstOrNull()?.uri?.startsWith("fenox-stream:") == true) pendingQueue = null
     val player = controller ?: return

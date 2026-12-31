@@ -1,5 +1,12 @@
 package com.local.filemanager.ui.player
 
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.AnchoredDraggableDefaults
+import androidx.compose.foundation.gestures.AnchoredDraggableState
+import androidx.compose.foundation.gestures.DraggableAnchors
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.anchoredDraggable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
@@ -23,9 +30,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.dismiss
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -37,9 +50,32 @@ import com.local.filemanager.playback.AudioPlaybackState
 import com.local.filemanager.ui.icons.label
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
+
+@Composable
+private fun Modifier.swipe(): Modifier {
+  val drag = remember { AnchoredDraggableState(false) }
+  val fling = AnchoredDraggableDefaults.flingBehavior(drag,
+    positionalThreshold = { it * .4f }, animationSpec = if (LocalMotion.current) tween(150) else snap())
+  LaunchedEffect(drag.settledValue) {
+    if (drag.settledValue) AudioPlayback.dismiss()
+  }
+  return onSizeChanged { size ->
+    drag.updateAnchors(DraggableAnchors { false at 0f; true at size.height.toFloat() })
+  }.anchoredDraggable(drag, Orientation.Vertical, flingBehavior = fling)
+    .graphicsLayer {
+      translationY = drag.offset.takeUnless { it.isNaN() } ?: 0f
+      alpha = (1f - translationY / size.height.coerceAtLeast(1f)).coerceIn(0f, 1f)
+    }.semantics {
+      dismiss {
+        AudioPlayback.dismiss()
+        true
+      }
+    }
+}
 
 @Composable
 fun MiniPlayerBar(
@@ -56,7 +92,7 @@ fun MiniPlayerBar(
     val xmb = LocalXmb.current
     val shape = RoundedCornerShape(if (xmb) 2.dp else 32.dp)
     Surface(
-      modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().crystal(shape),
+      modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().swipe().crystal(shape),
       onClick = onOpen,
       shape = shape,
       color = if (LocalGlass.current) Color.Transparent else if (xmb) MaterialTheme.colorScheme.surfaceContainer
