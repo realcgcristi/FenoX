@@ -11,6 +11,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -259,6 +260,14 @@ fun ActionMenu(
     DropdownMenu(
       expanded, onDismissRequest, modifier = Modifier.popup(shape),
       shape = shape, containerColor = Color.Transparent,
+      content = content,
+    )
+  } else if (LocalMetro.current) {
+    val colors = MaterialTheme.colorScheme
+    DropdownMenu(
+      expanded, onDismissRequest, modifier = Modifier.heightIn(max = 480.dp),
+      shape = MaterialTheme.shapes.large, containerColor = colors.surfaceContainerHigh,
+      border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
       content = content,
     )
   } else DropdownMenu(expanded, onDismissRequest, content = content)

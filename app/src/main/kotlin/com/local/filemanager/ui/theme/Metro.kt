@@ -139,7 +139,7 @@ internal fun Modifier.tilt(onClick: () -> Unit): Modifier {
   }.clickable(interaction, indication = null, role = Role.Button, onClick = onClick)
 }
 
-private val returning = compositionLocalOf { false }
+private val LocalReturning = compositionLocalOf { false }
 
 @Composable
 internal fun turnstile(depth: Int): NavEntryDecorator<NavKey> {
@@ -148,7 +148,7 @@ internal fun turnstile(depth: Int): NavEntryDecorator<NavKey> {
   SideEffect { last[0] = depth }
   return remember {
     NavEntryDecorator { entry ->
-      CompositionLocalProvider(returning provides back) {
+      CompositionLocalProvider(LocalReturning provides back) {
         val page = LocalMetro.current && entry.contentKey != Home.toString()
         val frame = if (page) Modifier.turn() else Modifier
         Box(frame.fillMaxSize(), propagateMinConstraints = true) { entry.Content() }
@@ -160,7 +160,7 @@ internal fun turnstile(depth: Int): NavEntryDecorator<NavKey> {
 @Composable
 internal fun Modifier.turn(row: Int = 0): Modifier {
   if (!LocalMotion.current) return this
-  val back = returning.current
+  val back = LocalReturning.current
   val transition = LocalNavAnimatedContentScope.current.transition
   val wait = row.coerceAtMost(3) * 55
   val degrees by transition.animateFloat(
@@ -204,7 +204,7 @@ internal fun Traveling(modifier: Modifier) {
   }
 }
 
-private val labels = compositionLocalOf { false }
+private val LocalLabels = compositionLocalOf { false }
 
 @Composable
 internal fun MetroBar(
@@ -216,7 +216,7 @@ internal fun MetroBar(
   var expanded by remember { mutableStateOf(false) }
   BackHandler(expanded) { expanded = false }
   Box(modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh).navigationBarsPadding()) {
-    CompositionLocalProvider(labels provides (expanded || menuOpen)) {
+    CompositionLocalProvider(LocalLabels provides (expanded || menuOpen)) {
       Row(
         Modifier.align(Alignment.TopCenter).padding(horizontal = 46.dp).widthIn(max = 332.dp)
           .fillMaxWidth().heightIn(min = 54.dp).horizontalScroll(rememberScrollState()),
@@ -254,7 +254,7 @@ internal fun MetroButton(
       Box(Modifier.size(36.dp).border(2.5.dp, color, CircleShape), contentAlignment = Alignment.Center) {
         icon()
       }
-      if (labels.current) Text(title, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+      if (LocalLabels.current) Text(title, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
     }
   }
 }
