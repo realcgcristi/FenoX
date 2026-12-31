@@ -1,6 +1,7 @@
 package com.local.filemanager.ui.theme
 
 import androidx.compose.animation.core.*
+import androidx.compose.animation.rememberSplineBasedDecay
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.*
 import androidx.compose.foundation.gestures.snapping.*
@@ -31,6 +32,9 @@ import androidx.compose.ui.unit.*
 import com.local.filemanager.R
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 internal class Channel(
@@ -69,32 +73,75 @@ internal fun PromptKey(icon: Int, label: Int, click: () -> Unit) {
   }
 }
 
+private class Cursor(val scroll: LazyListState) {
+  private val position by derivedStateOf {
+    val index = scroll.firstVisibleItemIndex
+    val height = scroll.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.size ?: 0
+    if (height > 0) index + scroll.firstVisibleItemScrollOffset.toFloat() / height else index.toFloat()
+  }
+  val nearest by derivedStateOf { position.roundToInt() }
+  private var job: Job? = null
+  private var target = 0
+  val row get() = if (job?.isActive == true) target else nearest
+
+  fun focus(index: Int) = (1f - abs(position - index)).coerceAtLeast(0f)
+
+  fun step(scope: CoroutineScope, index: Int, motion: Boolean) {
+    if (index == row && (job?.isActive == true || scroll.firstVisibleItemScrollOffset == 0)) return
+    job?.cancel()
+    target = index
+    job = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+      if (!motion || scroll.layoutInfo.visibleItemsInfo.isEmpty()) {
+        scroll.scrollToItem(index)
+      } else scroll.scroll {
+        val list = LazyLayoutScrollScope(scroll, this)
+        var previous = 0f
+        animate(0f, 1f, animationSpec = tween(150, easing = LinearOutSlowInEasing)) { progress, _ ->
+          if (progress > previous) {
+            scrollBy(list.calculateDistanceTo(index) * (progress - previous) / (1f - previous))
+            previous = progress
+          }
+        }
+        if (list.calculateDistanceTo(index) != 0) list.snapToItem(index, 0)
+      }
+    }
+  }
+}
+
 @Composable
-private fun Command(item: ChannelItem, active: Boolean, compact: Boolean) {
+private fun Command(item: ChannelItem, cursor: Cursor, index: Int, compact: Boolean, motion: Boolean) {
+  val active by remember(cursor, index) { derivedStateOf { cursor.nearest == index } }
   val source = remember { MutableInteractionSource() }
   val down by source.collectIsPressedAsState()
-  val tone by animateFloatAsState(if (down) .85f else if (active) 1f else .71f,
-    if (xmbMotion()) tween(160) else snap())
+  val press by animateFloatAsState(if (down) .86f else 1f, if (motion) tween(90) else snap())
+  val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   val type = MaterialTheme.typography
   val role = if (item.value == null) Role.Button else Role.Switch
   Row(Modifier.fillMaxWidth().heightIn(min = if (compact) 54.dp else 70.dp)
     .semantics {
       if (item.value != null) toggleableState = androidx.compose.ui.state.ToggleableState(item.value)
     }.combinedClickable(source, null, role = role, onLongClick = item.options, onClick = item.open)
-    .graphicsLayer { alpha = if (active) 1f else .84f }.padding(end = 14.dp),
+    .graphicsLayer {
+      compositingStrategy = CompositingStrategy.ModulateAlpha
+      alpha = .84f + .16f * cursor.focus(index)
+    }.padding(end = 14.dp),
     verticalAlignment = Alignment.CenterVertically) {
     Box(Modifier.width(if (compact) 62.dp else 78.dp), contentAlignment = Alignment.Center) {
       Symbol(item.icon, Modifier.size(if (compact) 54.dp else 68.dp).graphicsLayer {
-        scaleX = tone * 1.22f
+        scaleX = (.87f + .35f * cursor.focus(index)) * press
         scaleY = scaleX
       }, active)
     }
     Column(Modifier.weight(1f).padding(start = 7.dp, top = 6.dp, bottom = 6.dp)) {
-      Text(item.label, style = (if (active) type.titleLarge else type.bodyLarge).copy(
+      Text(item.label, Modifier.graphicsLayer {
+        transformOrigin = TransformOrigin(if (rtl) 1f else 0f, if (item.detail.isBlank()) .5f else 1f)
+        scaleX = .78f + .22f * cursor.focus(index)
+        scaleY = scaleX
+      }, style = type.titleLarge.copy(
         shadow = Shadow(Color.Black.copy(.77f), Offset(1f, 2f), 5f)), color = Color.White,
         maxLines = 2, overflow = TextOverflow.Ellipsis)
       if (item.detail.isNotBlank()) Text(item.detail, style = type.bodyMedium, color = Color.White.copy(.85f),
-        maxLines = if (active) 2 else 1, overflow = TextOverflow.MiddleEllipsis)
+        maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
     }
     if (item.value != null) {
       Box(Modifier.padding(horizontal = 10.dp).size(18.dp).border(1.dp, Color.White.copy(.8f)),
@@ -102,11 +149,40 @@ private fun Command(item: ChannelItem, active: Boolean, compact: Boolean) {
         if (item.value) Symbol(R.drawable.xmb_glyph_cross, Modifier.size(17.dp))
       }
     }
-    if (active && item.options != null) IconButton(onClick = item.options) {
-      val caption = stringResource(R.string.more_options)
-      Box(Modifier.semantics { contentDescription = caption }) { Symbol(R.drawable.xmb_glyph_triangle, Modifier.size(21.dp)) }
+    if (item.options != null) Box(Modifier.size(48.dp)) {
+      if (active) IconButton(onClick = item.options) {
+        val caption = stringResource(R.string.more_options)
+        Box(Modifier.semantics { contentDescription = caption }) { Symbol(R.drawable.xmb_glyph_triangle, Modifier.size(21.dp)) }
+      }
     }
   }
+}
+
+@Composable
+private fun Previous(channels: List<Channel>, cursors: List<Cursor>, pager: PagerState, pivot: Dp, inset: Dp, up: () -> Unit) {
+  if (inset < 83.dp) return
+  val page = pager.currentPage.coerceIn(channels.indices)
+  val previous = channels[page].items.getOrNull(cursors[page].nearest - 1) ?: return
+  Row(Modifier.padding(start = pivot - 24.dp).height(48.dp)
+    .clickable(role = Role.Button, onClick = up).graphicsLayer {
+      compositingStrategy = CompositingStrategy.ModulateAlpha
+      alpha = .60f
+    }, verticalAlignment = Alignment.CenterVertically) {
+    Symbol(previous.icon, Modifier.size(48.dp))
+    Text(previous.label, Modifier.padding(start = 22.dp, end = 16.dp),
+      style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  }
+}
+
+@Composable
+private fun Category(channels: List<Channel>, pager: PagerState, modifier: Modifier) {
+  val page = pager.currentPage.coerceIn(channels.indices)
+  Text(stringResource(channels[page].id), modifier.graphicsLayer {
+    compositingStrategy = CompositingStrategy.ModulateAlpha
+    alpha = 1f - 1.65f * abs(pager.currentPageOffsetFraction)
+  }.clearAndSetSemantics {}, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+    color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis,
+    style = MaterialTheme.typography.titleMedium.copy(shadow = Shadow(Color.Black, Offset(1f, 2f), 6f)))
 }
 
 @Composable
@@ -124,22 +200,33 @@ internal fun Crossbar(
   val focus = remember { FocusRequester() }
   val motion = xmbMotion()
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-  val page = pager.currentPage.coerceIn(channels.indices)
-  val list = channels.map { key(it.id) { rememberLazyListState() } }
-  val active = list[page]
-  val entries = channels[page].items
-  val row by remember(active) { derivedStateOf { active.firstVisibleItemIndex } }
-  ticks { pager.currentPage to list[pager.currentPage.coerceIn(list.indices)].firstVisibleItemIndex }
-  val current = entries.getOrNull(row)
+  val cursors = channels.map { channel ->
+    key(channel.id) {
+      val scroll = rememberLazyListState()
+      remember(scroll) { Cursor(scroll) }
+    }
+  }
+  fun page() = pager.targetPage.coerceIn(channels.indices)
+  fun current(): ChannelItem? {
+    val index = page()
+    return channels[index].items.getOrNull(cursors[index].row)
+  }
+  ticks {
+    val index = pager.currentPage.coerceIn(cursors.indices)
+    index to cursors[index].nearest
+  }
   fun switch(index: Int) {
-    scope.launch {
-      val target = index.coerceIn(channels.indices)
-      if (motion) pager.animateScrollToPage(target, animationSpec = tween(210, easing = FastOutSlowInEasing)) else pager.scrollToPage(target)
+    val target = index.coerceIn(channels.indices)
+    scope.launch(start = CoroutineStart.UNDISPATCHED) {
+      if (motion) pager.animateScrollToPage(target, animationSpec = tween(165, easing = LinearOutSlowInEasing))
+      else pager.scrollToPage(target)
     }
   }
   fun step(delta: Int) {
-    val index = (active.firstVisibleItemIndex + delta).coerceIn(0, entries.lastIndex.coerceAtLeast(0))
-    scope.launch { if (motion) active.animateScrollToItem(index) else active.scrollToItem(index) }
+    val index = page()
+    val cursor = cursors[index]
+    val last = channels[index].items.lastIndex
+    if (last >= 0) cursor.step(scope, (cursor.row + delta).coerceIn(0, last), motion)
   }
   LaunchedEffect(Unit) { focus.requestFocus() }
   BoxWithConstraints(modifier.fillMaxSize().safeDrawingPadding()
@@ -150,10 +237,10 @@ internal fun Crossbar(
         Key.DirectionRight -> switch(pager.targetPage + if (rtl) -1 else 1)
         Key.DirectionDown -> step(1)
         Key.DirectionUp -> step(-1)
-        Key.Enter, Key.DirectionCenter, Key.ButtonA -> current?.open?.invoke() ?: return@onPreviewKeyEvent false
+        Key.Enter, Key.DirectionCenter, Key.ButtonA -> current()?.open?.invoke() ?: return@onPreviewKeyEvent false
         Key.ButtonB -> back?.invoke() ?: return@onPreviewKeyEvent false
         Key.ButtonX -> search?.invoke() ?: return@onPreviewKeyEvent false
-        Key.ButtonY -> (current?.options ?: settings)?.invoke() ?: return@onPreviewKeyEvent false
+        Key.ButtonY -> (current()?.options ?: settings)?.invoke() ?: return@onPreviewKeyEvent false
         else -> return@onPreviewKeyEvent false
       }
       true
@@ -165,32 +252,29 @@ internal fun Crossbar(
     val header = if (wide) 84.dp else 116.dp
     val spacing = with(LocalDensity.current) { space.toPx() }
     val direction = if (rtl) -1f else 1f
+    var position by remember(pager) { mutableFloatStateOf(0f) }
     val drag = rememberDraggableState { delta ->
-      pager.dispatchRawDelta(-delta * pager.layoutInfo.pageSize / spacing)
+      position = (position - delta / spacing).coerceIn(0f, channels.lastIndex.toFloat())
+      val index = position.roundToInt()
+      pager.requestScrollToPage(index, position - index)
     }
     val inset = if (wide) 0.dp else minOf(132.dp, maxHeight * .125f)
     Column {
-      val previous = entries.getOrNull(row - 1)
       Box(Modifier.fillMaxWidth().height(inset), contentAlignment = Alignment.BottomStart) {
-        if (previous != null && inset >= 83.dp) {
-          Row(Modifier.padding(start = pivot - 24.dp).height(48.dp)
-            .clickable(role = Role.Button) { step(-1) }.graphicsLayer { alpha = .60f },
-            verticalAlignment = Alignment.CenterVertically) {
-            Symbol(previous.icon, Modifier.size(48.dp))
-            Text(previous.label, Modifier.padding(start = 22.dp, end = 16.dp),
-              style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-          }
-        }
+        Previous(channels, cursors, pager, pivot, inset) { step(-1) }
       }
       Box(Modifier.fillMaxWidth().height(header).selectableGroup()
         .draggable(drag, Orientation.Horizontal, reverseDirection = rtl,
-          onDragStarted = { pager.stopScroll() }, onDragStopped = { speed ->
+          onDragStarted = {
+            pager.stopScroll()
+            position = pager.currentPage + pager.currentPageOffsetFraction
+          }, onDragStopped = { speed ->
             val coast = (speed * .09f / spacing).coerceIn(-.6f, .6f)
-            switch((pager.currentPage + pager.currentPageOffsetFraction - coast).roundToInt())
+            switch((position - coast).roundToInt())
           })) {
         SoundEffectOnInteraction(enabled = false) {
           channels.forEachIndexed { index, group ->
-            val selected = index == page
+            val selected by remember(pager, index) { derivedStateOf { index == pager.currentPage } }
             val title = stringResource(group.id)
             Box(Modifier.offset(x = pivot - space / 2).width(space).height(extent).graphicsLayer {
               translationX = direction * spacing * (index - pager.currentPage - pager.currentPageOffsetFraction)
@@ -199,6 +283,7 @@ internal fun Crossbar(
               contentAlignment = Alignment.Center) {
               Symbol(group.icon, Modifier.size(extent).graphicsLayer {
                 val distance = abs(index - pager.currentPage - pager.currentPageOffsetFraction).coerceAtMost(1f)
+                compositingStrategy = CompositingStrategy.ModulateAlpha
                 alpha = 1f - .26f * distance
                 scaleX = 1.38f - .54f * distance
                 scaleY = scaleX
@@ -207,28 +292,30 @@ internal fun Crossbar(
           }
         }
         val span = (pivot * 2 - 8.dp).coerceAtMost(260.dp)
-        Text(stringResource(channels[page].id), Modifier.offset(x = pivot - span / 2, y = extent).width(span)
-          .graphicsLayer { alpha = 1f - 1.65f * abs(pager.currentPageOffsetFraction) }
-          .clearAndSetSemantics {}, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-          color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis,
-          style = MaterialTheme.typography.titleMedium.copy(shadow = Shadow(Color.Black, Offset(1f, 2f), 6f)))
+        Category(channels, pager, Modifier.offset(x = pivot - span / 2, y = extent).width(span))
       }
-      HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.Top) { index ->
+      val settle = if (motion) tween<Float>(155, easing = LinearOutSlowInEasing) else snap<Float>()
+      val decay = rememberSplineBasedDecay<Float>()
+      HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.Top,
+        flingBehavior = PagerDefaults.flingBehavior(pager, snapAnimationSpec = settle)) { index ->
         val group = channels[index]
-        val scroll = list[index]
+        val cursor = cursors[index]
+        val scroll = cursor.scroll
         BoxWithConstraints(Modifier.fillMaxSize()) {
           val bottom = (maxHeight - if (wide) 54.dp else 70.dp).coerceAtLeast(0.dp)
           val offset = pivot - if (wide) 31.dp else 39.dp
           LazyColumn(Modifier.fillMaxSize().graphicsLayer {
             val distance = pager.currentPage - index + pager.currentPageOffsetFraction
+            compositingStrategy = CompositingStrategy.ModulateAlpha
             translationX = direction * size.width * .72f * distance
             alpha = (1f - abs(distance) * 1.7f).coerceIn(0f, 1f)
           }, state = scroll,
             contentPadding = PaddingValues(start = offset, bottom = bottom),
-            flingBehavior = rememberSnapFlingBehavior(scroll, SnapPosition.Start)) {
+            flingBehavior = remember(scroll, decay, settle) {
+              snapFlingBehavior(SnapLayoutInfoProvider(scroll, SnapPosition.Start), decay, settle)
+            }) {
             itemsIndexed(group.items) { row, entry ->
-              val selected by remember(scroll, row) { derivedStateOf { scroll.firstVisibleItemIndex == row } }
-              Command(entry, selected, wide)
+              Command(entry, cursor, row, wide, motion)
             }
             group.extra?.let { block -> item { block() } }
           }

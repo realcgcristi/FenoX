@@ -15,8 +15,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Dialog
@@ -24,6 +27,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.res.stringResource
 import com.local.filemanager.R
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -61,7 +65,8 @@ internal fun Wave(moving: Boolean) {
   val night = surface.luminance() < .008f
   val move = moving && xmbMotion() && !black
   val index = LocalWave.current
-  val tone = animateColorAsState(if (index == 0) Color(0xFF1742BE) else waves[index], if (move) tween(450) else snap())
+  val target = if (index == 0) Color(0xFF1742BE) else waves[index]
+  val tone = animateColorAsState(target, if (move) tween(450) else snap())
   val clock = remember { mutableFloatStateOf(0f) }
   LaunchedEffect(move) {
     if (!move) return@LaunchedEffect
@@ -95,6 +100,7 @@ internal fun Wave(moving: Boolean) {
     }
     Bitmap.createBitmap(shades, 1, shades.size, Bitmap.Config.ARGB_8888)
   }
+  val coverage = 4.2f
   val speed = if (move) Modifier.preferredFrameRate(FrameRateCategory.High) else Modifier
   Spacer(Modifier.fillMaxSize().drawWithCache {
     val tint = tone.value
@@ -102,20 +108,37 @@ internal fun Wave(moving: Boolean) {
     val horizon = lerp(tint, Color(0xFF010829), if (night) .63f else .46f)
     val floor = lerp(tint, Color(0xFF7979AD), .30f)
     val sky = Brush.verticalGradient(0f to top, .55f to horizon, 1f to lerp(floor, Color.Black, if (night) .39f else .12f))
+    val scale = if (move && tint == target) (512f / size.maxDimension).coerceAtMost(1f) else 1f
     val glow = Brush.radialGradient(listOf(lerp(tint, Color.White, .35f).copy(.28f), Color.Transparent),
-      Offset(0f, size.height * .6f), size.minDimension * .73f)
+      Offset(0f, size.height * .6f * scale), size.minDimension * .73f * scale)
+    val background = if (scale < 1f) {
+      val bitmap = ImageBitmap((size.width * scale).roundToInt().coerceAtLeast(1), (size.height * scale).roundToInt().coerceAtLeast(1))
+      CanvasDrawScope().draw(this, layoutDirection, Canvas(bitmap), Size(bitmap.width.toFloat(), bitmap.height.toFloat())) {
+        drawRect(sky)
+        drawRect(glow)
+      }
+      bitmap
+    } else null
     onDrawBehind {
-      if (black) drawRect(Color.Black) else {
+      if (black) drawRect(Color.Black)
+      else if (background != null) drawImage(background, dstSize = size.toIntSize())
+      else {
         drawRect(sky)
         drawRect(glow)
       }
     }
+  }.layout { measurable, constraints ->
+    val w = constraints.maxWidth
+    val h = constraints.maxHeight
+    // keep the animated layer inside the full sweep of the ribbons and particles
+    val height = (minOf(h * .175f, w * .31f) * coverage).roundToInt()
+    val band = measurable.measure(Constraints.fixed(w, height))
+    layout(w, h) { band.place(0, (h * .53f - height * .5f).roundToInt()) }
   }.graphicsLayer().then(speed).drawWithCache {
     val w = size.width
-    val h = size.height
-    val center = h * .53f
-    val span = minOf(h * .175f, w * .31f)
-    val unit = minOf(w, h) / 400
+    val center = size.height * .5f
+    val span = size.height / coverage
+    val unit = minOf(w, span / .175f) / 400
     val columns = 36
     val vertices = FloatArray(4 * (columns + 1))
     val track = FloatArray(columns + 1)
