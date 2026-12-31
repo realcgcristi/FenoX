@@ -6,7 +6,15 @@ import kotlin.math.roundToLong
 import org.xmlpull.v1.XmlPullParser
 
 internal data class LyricWord(val time: Long, val text: String, val end: Long? = null)
-internal data class LyricLine(val time: Long?, val text: String, val words: List<LyricWord> = emptyList(), val voice: Int? = null)
+internal data class LyricLine(
+  val time: Long?,
+  val text: String,
+  val words: List<LyricWord> = emptyList(),
+  val voice: Int? = null,
+  val backing: List<LyricLine> = emptyList(),
+) {
+  val karaoke get() = words.size > 1 || backing.any { it.words.size > 1 }
+}
 
 internal const val LYRIC_LIMIT = 512 * 1024
 private val offset = Regex("""(?im)^[ \t]*\[offset:[ \t]*([+-]?\d{1,9})[ \t]*]""")
@@ -14,6 +22,7 @@ private val label = Regex("""(?i)^\[(?:ar|al|ti|au|by|length|offset|re|ve|la|too
 private const val CLOCK = """(\d{1,4}):([0-5]?\d)(?:[.,:](\d{1,3}))?"""
 private val lineTag = Regex("""\[$CLOCK]\s*""")
 private val wordTag = Regex("""<$CLOCK>""")
+private val background = Regex("""(?i)\[bg\s*[:：]\s*((?:\[$CLOCK])?[^\[\]]*)]""")
 private val singer = Regex("""(?i)^\s*v([12])\s*[:：]\s*""")
 private val markup = Regex("""^<(?:\?xml\b|(?:[\w.-]+:)?tt\b)""")
 
@@ -34,11 +43,31 @@ private fun MatchResult.millis(): Long {
   return minutes.toLong() * 60_000L + seconds.toLong() * 1_000L + fraction.padEnd(3, '0').toLong()
 }
 
+private fun verse(text: String, start: Long?, voice: Int?): LyricLine? {
+  val verse = Verse(start, voice)
+  var index = 0
+  for (match in wordTag.findAll(text)) {
+    verse.text.append(text, index, match.range.first)
+    verse.mark(match.millis())
+    index = match.range.last + 1
+  }
+  verse.text.append(text, index, text.length)
+  return verse.line()
+}
+
+private fun LyricLine.shift(delta: Long): LyricLine {
+  if (delta == 0L) return this
+  fun move(time: Long) = (time + delta).coerceAtLeast(0L)
+  return copy(time = time?.let(::move), words = words.map { it.copy(time = move(it.time), end = it.end?.let(::move)) },
+    backing = backing.map { it.shift(delta) })
+}
+
 private fun lrc(source: String): List<LyricLine> {
+  data class Row(val lyric: LyricLine, val times: List<Long>, val backing: MutableList<LyricLine>)
   val advance = offset.find(source)?.groupValues?.get(1)?.toLong() ?: 0L
-  val lines = mutableListOf<LyricLine>()
-  var words = 0
+  val rows = mutableListOf<Row>()
   for (row in source.lineSequence()) {
+    if (rows.size >= 8192) break
     val line = row.trim()
     if (line.isEmpty() || line.length > 4096 || label.matches(line)) continue
     val times = mutableListOf<Long>()
@@ -49,35 +78,44 @@ private fun lrc(source: String): List<LyricLine> {
       times += match.millis()
       index = match.range.last + 1
     }
-    val verse = Verse(times.firstOrNull(), prefix?.groupValues?.get(1)?.toInt())
-    for (match in wordTag.findAll(line, index)) {
-      verse.text.append(line, index, match.range.first)
-      verse.mark(match.millis())
-      index = match.range.last + 1
+    val voice = prefix?.groupValues?.get(1)?.toInt()
+    val parts = mutableListOf<LyricLine>()
+    val body = background.replace(line.substring(index)) { match ->
+      val raw = match.groupValues[1].trim()
+      val tag = lineTag.matchAt(raw, 0)
+      val text = raw.substring(tag?.value?.length ?: 0)
+      verse(text, tag?.millis(), voice)?.let { if (parts.size < 32) parts += it }
+      ""
     }
-    verse.text.append(line, index, line.length)
-    val lyric = verse.line() ?: continue
-    if (lyric.time == null) {
-      lines += lyric
-    } else {
-      if (times.isEmpty()) times += lyric.time
-      words += times.size * lyric.words.size
-      if (words > 32768) break
-      for (time in times) {
-        val shift = time - lyric.time - advance
-        if (shift == 0L) lines += lyric else {
-          lines += lyric.copy(time = (time - advance).coerceAtLeast(0L), words = lyric.words.map {
-            it.copy(time = (it.time + shift).coerceAtLeast(0L), end = it.end?.let { end -> (end + shift).coerceAtLeast(0L) })
-          })
+    val lead = verse(body.trim(), times.firstOrNull(), voice)
+    if (lead == null) {
+      if (parts.isEmpty()) continue
+      val last = rows.lastOrNull()
+      if (last != null && last.lyric.text.isNotEmpty()) {
+        for (part in parts) {
+          if (last.backing.size >= 32) break
+          last.backing += if (part.time != null) part else part.copy(time = times.firstOrNull())
         }
+        continue
       }
     }
-    if (lines.size >= 8192) break
+    val lyric = lead ?: LyricLine(times.firstOrNull() ?: parts.first().time, "", voice = voice)
+    if (times.isEmpty() && lyric.time != null) times += lyric.time
+    rows += Row(lyric, times, parts)
+  }
+  val lines = mutableListOf<LyricLine>()
+  var words = 0
+  for ((lyric, times, backing) in rows) {
+    val line = if (backing.isEmpty()) lyric else lyric.copy(backing = backing)
+    words += times.size.coerceAtLeast(1) * (line.words.size + backing.sumOf { 1 + it.words.size })
+    if (words > 32768 || lines.size >= 8192) break
+    if (line.time == null) lines += line
+    else for (time in times) lines += line.shift(time - line.time - advance)
   }
   return lines
 }
 
-internal class Verse(private val start: Long? = null, var voice: Int? = null) {
+internal class Verse(val start: Long? = null, var voice: Int? = null) {
   private data class Mark(val index: Int, val time: Long, val end: Long?)
   val text = StringBuilder()
   private val marks = mutableListOf<Mark>()
@@ -122,15 +160,13 @@ private fun String.clock(): Long? {
 
 private val indentation = Regex("""[\r\n][ \t\r\n]*""")
 
-private fun XmlPullParser.singer(): Int? {
-  for (i in 0 until attributeCount) {
-    if (getAttributeName(i) == "agent") return when (getAttributeValue(i).lowercase()) {
-      "v1" -> 1
-      "v2" -> 2
-      else -> null
-    }
-  }
-  return null
+private fun XmlPullParser.attribute(name: String): String? =
+  (0 until attributeCount).firstOrNull { getAttributeName(it) == name }?.let { getAttributeValue(it) }
+
+private fun XmlPullParser.singer(): Int? = when (attribute("agent")?.lowercase()) {
+  "v1" -> 1
+  "v2" -> 2
+  else -> null
 }
 
 private fun ttml(source: String): List<LyricLine> {
@@ -141,6 +177,9 @@ private fun ttml(source: String): List<LyricLine> {
   }
   val lines = mutableListOf<LyricLine>()
   var verse: Verse? = null
+  val parts = mutableListOf<LyricLine>()
+  var backing: Verse? = null
+  var depth = 0
   var skip = 0
   while (xml.next() != XmlPullParser.END_DOCUMENT && lines.size < 8192) {
     if (xml.depth > 48) return emptyList()
@@ -154,20 +193,34 @@ private fun ttml(source: String): List<LyricLine> {
         when (xml.name) {
           "head", "metadata", "translation", "transliteration" -> skip = xml.depth
           "p" -> verse = Verse(begin, xml.singer())
-          "br" -> verse?.text?.append('\n')
-          "span" -> when (xml.getAttributeValue(null, "role")) {
+          "br" -> (backing ?: verse)?.text?.append('\n')
+          "span" -> when (xml.attribute("role")) {
             "x-translation", "x-transliteration" -> skip = xml.depth
-            else -> verse?.let {
+            "x-bg" -> if (verse != null && backing == null) {
+              depth = xml.depth
+              backing = Verse(begin, xml.singer())
+              if (begin != null) backing.mark(begin, xml.getAttributeValue(null, "end")?.clock())
+            }
+            else -> (backing ?: verse)?.let {
               if (it.voice == null) it.voice = xml.singer()
               if (begin != null) it.mark(begin, xml.getAttributeValue(null, "end")?.clock())
             }
           }
         }
       }
-      XmlPullParser.TEXT -> verse?.text?.append(xml.text.replace(indentation, " "))
-      XmlPullParser.END_TAG -> if (xml.name == "p") {
-        verse?.line()?.let { lines += it }
-        verse = null
+      XmlPullParser.TEXT -> (backing ?: verse)?.text?.append(xml.text.replace(indentation, " "))
+      XmlPullParser.END_TAG -> when {
+        xml.depth == depth -> {
+          backing?.line()?.let { if (parts.size < 32) parts += it }
+          backing = null
+          depth = 0
+        }
+        xml.name == "p" -> {
+          val lead = verse?.line() ?: parts.firstOrNull()?.let { LyricLine(verse?.start ?: it.time, "", voice = verse?.voice) }
+          if (lead != null) lines += lead.copy(backing = parts.toList())
+          verse = null
+          parts.clear()
+        }
       }
     }
   }

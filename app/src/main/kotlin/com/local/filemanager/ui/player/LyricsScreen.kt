@@ -100,7 +100,7 @@ private data class Lyrics(
   val lines: List<LyricLine> = emptyList(),
 ) {
   val timed = lines.firstOrNull()?.time != null
-  val words = lines.any { it.words.size > 1 }
+  val words = lines.any { it.karaoke }
 }
 
 @Composable
@@ -248,6 +248,7 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
   var follow by remember { mutableStateOf(true) }
   val lifecycle = LocalLifecycleOwner.current.lifecycle
   var position by remember { mutableLongStateOf(AudioPlayback.position()) }
+  val clock = remember(offset) { { position - offset } }
   val lines = lyrics.lines
   val active by remember(lines, offset) {
     derivedStateOf {
@@ -277,35 +278,23 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
       itemsIndexed(lines) { index, line ->
         val current = index == active || line.time != null && line.time == lines.getOrNull(active)?.time
         val colors = MaterialTheme.colorScheme
-        val ink by animateColorAsState(if (current || !lyrics.timed) colors.onSurface else colors.onSurfaceVariant)
         val shape = RoundedCornerShape(20.dp)
         val fill by animateColorAsState(if (current && !LocalGlass.current) colors.primary.copy(.13f) else Color.Transparent)
-        val word by remember(line, offset, current) {
-          derivedStateOf { if (!current) -1 else line.words.indexOfLast { it.time <= position - offset } }
-        }
-        val text = if (current && line.words.size > 1) buildAnnotatedString {
-          line.words.forEachIndexed { i, part ->
-            val color = if (i <= word) colors.primary else colors.onSurfaceVariant.copy(alpha = .72f)
-            withStyle(SpanStyle(color = color)) { append(part.text) }
-          }
-        } else AnnotatedString(line.text)
         val time = line.time
         val action = if (time != null && seekable) Modifier.clickable(onClickLabel = stringResource(R.string.lyrics_seek)) {
           position = (time + offset).coerceAtLeast(0)
           seek(position)
           follow = true
         } else Modifier
-        Text(
-          text, style = if (lyrics.timed) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
-          textAlign = when (line.voice) {
-            1 -> TextAlign.Left
-            2 -> TextAlign.Right
-            else -> TextAlign.Start
-          },
-          color = ink, modifier = Modifier.fillMaxWidth().clip(shape).background(fill)
+        Column(
+          modifier = Modifier.fillMaxWidth().clip(shape).background(fill)
             .then(if (current) Modifier.crystal(shape) else Modifier)
             .then(action).semantics { selected = current }.padding(horizontal = 16.dp, vertical = 11.dp),
-        )
+          verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+          if (line.text.isNotEmpty()) Lyric(line, current, lyrics.timed, clock)
+          for (part in line.backing) Lyric(part, current, lyrics.timed, clock, backing = true, voice = part.voice ?: line.voice)
+        }
       }
     }
     if (!follow) {
@@ -314,6 +303,58 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
       }
     }
   }
+}
+
+@Composable
+private fun Lyric(
+  line: LyricLine, current: Boolean, timed: Boolean, clock: () -> Long,
+  backing: Boolean = false, voice: Int? = line.voice,
+) {
+  val colors = MaterialTheme.colorScheme
+  val singing by remember(line, current, clock, backing) {
+    derivedStateOf {
+      val start = line.words.firstOrNull()?.time ?: line.time
+      val end = line.words.lastOrNull()?.end
+      when {
+        !backing || start == null -> current
+        end == null -> current && clock() >= start
+        else -> clock() in start until end
+      }
+    }
+  }
+  val ink by animateColorAsState(when {
+    singing && backing -> colors.primary
+    singing || !timed && !backing -> colors.onSurface
+    else -> colors.onSurfaceVariant
+  })
+  val wrap = backing && !(line.text.startsWith('(') && line.text.endsWith(')') ||
+    line.text.startsWith('（') && line.text.endsWith('）'))
+  val text = if (singing && line.words.size > 1) {
+    val word by remember(line, clock) {
+      derivedStateOf { line.words.indexOfLast { it.time <= clock() } }
+    }
+    buildAnnotatedString {
+      if (wrap) append('(')
+      append(line.text.take((line.text.length - line.words.sumOf { it.text.length }).coerceAtLeast(0)))
+      line.words.forEachIndexed { i, part ->
+        val color = if (i <= word) colors.primary else colors.onSurfaceVariant.copy(alpha = .72f)
+        withStyle(SpanStyle(color = color)) { append(part.text) }
+      }
+      if (wrap) append(')')
+    }
+  } else AnnotatedString(if (wrap) "(${line.text})" else line.text)
+  Text(text, Modifier.fillMaxWidth(), color = ink,
+    style = when {
+      backing -> MaterialTheme.typography.bodyLarge
+      timed -> MaterialTheme.typography.headlineSmall
+      else -> MaterialTheme.typography.titleLarge
+    },
+    textAlign = when (voice) {
+      1 -> TextAlign.Left
+      2 -> TextAlign.Right
+      else -> TextAlign.Start
+    },
+  )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

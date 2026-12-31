@@ -40,7 +40,7 @@ internal fun localLyrics(context: Context, uri: Uri): Pair<String, List<LyricLin
 
 private fun List<LyricLine>.quality(): Int = when {
   isEmpty() -> 0
-  any { it.words.size > 1 } -> 3
+  any { it.karaoke } -> 3
   first().time != null -> 2
   else -> 1
 }
