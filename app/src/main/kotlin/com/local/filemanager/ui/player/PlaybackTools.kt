@@ -18,6 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -91,6 +92,7 @@ internal fun Chapters(markers: List<Marker>, position: Long, seek: (Long) -> Uni
 @Composable
 internal fun Playlist(tracks: List<MediaItem>, dismiss: () -> Unit) {
   val context = LocalContext.current
+  val resources = LocalResources.current
   val scope = rememberCoroutineScope()
   val root = Environment.getExternalStorageDirectory()
   var path by rememberSaveable {
@@ -123,7 +125,7 @@ internal fun Playlist(tracks: List<MediaItem>, dismiss: () -> Unit) {
       scope.launch {
         try {
           val result = savePlaylist(context, tracks, path, file)
-          Toast.makeText(context, context.getString(R.string.editor_saved, result.name), Toast.LENGTH_SHORT).show()
+          Toast.makeText(context, resources.getString(R.string.editor_saved, result.name), Toast.LENGTH_SHORT).show()
           dismiss()
         } catch (e: CancellationException) {
           throw e
