@@ -150,8 +150,11 @@ internal fun Find(
       try {
         val language = if (deep && ocr) pack?.code?.takeUnless { it == "eng" }?.plus("+eng") ?: "eng+ron" else null
         val content = if (deep) Universal(context.applicationContext, term, language, remote) else null
+        val request = this
         result = withContext(Dispatchers.IO) {
-          DriveScanner.scan(context, available, term, hidden, content) { result = it }
+          DriveScanner.scan(context, available, term, hidden, content) { page ->
+            request.launch { result = page }
+          }
         }
       } catch (cancelled: CancellationException) {
         stopped = true

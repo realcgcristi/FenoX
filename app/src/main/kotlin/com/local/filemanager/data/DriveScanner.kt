@@ -92,6 +92,7 @@ internal object DriveScanner {
       if (skipped.size < 100) skipped[label] = reason
     }
     fun report() {
+      job.ensureActive()
       val now = SystemClock.elapsedRealtime()
       if (now >= next) {
         update(DriveMatches(checked, result.take(2048), skipped.toMap(), offline.toSet(), result.size))
