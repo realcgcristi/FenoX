@@ -25,7 +25,7 @@
     <string name="meta_rights">Copyright</string>
     <string name="meta_camera">Modello fotocamera</string>
     <string name="meta_taken">Data di scatto</string>
-    <string name="meta_clear">Rimuovi posizione</string>
+    <string name="meta_clear">Rimuovi posizione + XMP</string>
 
     <string name="transcribe">Trascrivi</string>
     <string name="universal">Ricerca globale</string>

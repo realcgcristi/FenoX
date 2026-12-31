@@ -25,7 +25,7 @@
     <string name="meta_rights">版权</string>
     <string name="meta_camera">相机型号</string>
     <string name="meta_taken">拍摄日期</string>
-    <string name="meta_clear">移除位置信息</string>
+    <string name="meta_clear">移除位置信息 + XMP</string>
 
     <string name="transcribe">转写为文字</string>
     <string name="universal">全局搜索</string>

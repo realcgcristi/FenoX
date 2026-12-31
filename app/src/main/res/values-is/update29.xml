@@ -25,7 +25,7 @@
     <string name="meta_rights">Höfundarréttur</string>
     <string name="meta_camera">Gerð myndavélar</string>
     <string name="meta_taken">Tökudagur</string>
-    <string name="meta_clear">Fjarlægja staðsetningu</string>
+    <string name="meta_clear">Fjarlægja staðsetningu + XMP</string>
 
     <string name="transcribe">Breyta tali í texta</string>
     <string name="universal">Leita alls staðar</string>

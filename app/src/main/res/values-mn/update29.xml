@@ -25,7 +25,7 @@
     <string name="meta_rights">Зохиогчийн эрх</string>
     <string name="meta_camera">Камерын загвар</string>
     <string name="meta_taken">Зураг авсан огноо</string>
-    <string name="meta_clear">Байршлыг арилгах</string>
+    <string name="meta_clear">Байршлыг арилгах + XMP</string>
 
     <string name="transcribe">Яриаг бичвэр болгох</string>
     <string name="universal">Бүх газраас хайх</string>

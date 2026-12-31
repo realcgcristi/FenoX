@@ -25,7 +25,7 @@
     <string name="meta_rights">Авторские права</string>
     <string name="meta_camera">Модель камеры</string>
     <string name="meta_taken">Дата съёмки</string>
-    <string name="meta_clear">Удалить геоданные</string>
+    <string name="meta_clear">Удалить геоданные + XMP</string>
 
     <string name="transcribe">Расшифровать речь</string>
     <string name="universal">Глобальный поиск</string>

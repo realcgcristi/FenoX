@@ -25,7 +25,7 @@
     <string name="meta_rights">זכויות יוצרים</string>
     <string name="meta_camera">דגם המצלמה</string>
     <string name="meta_taken">תאריך הצילום</string>
-    <string name="meta_clear">הסרת מיקום</string>
+    <string name="meta_clear">הסרת מיקום + XMP</string>
 
     <string name="transcribe">תמלול</string>
     <string name="universal">חיפוש כללי</string>

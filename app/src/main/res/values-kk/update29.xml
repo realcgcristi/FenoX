@@ -25,7 +25,7 @@
     <string name="meta_rights">Авторлық құқық</string>
     <string name="meta_camera">Камера үлгісі</string>
     <string name="meta_taken">Түсірілген күні</string>
-    <string name="meta_clear">Орналасқан жерді жою</string>
+    <string name="meta_clear">Орналасқан жерді жою + XMP</string>
 
     <string name="transcribe">Сөзді мәтінге айналдыру</string>
     <string name="universal">Барлық жерден іздеу</string>

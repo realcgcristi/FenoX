@@ -25,7 +25,7 @@
     <string name="meta_rights">కాపీరైట్</string>
     <string name="meta_camera">కెమెరా మోడల్</string>
     <string name="meta_taken">ఫోటో తీసిన తేదీ</string>
-    <string name="meta_clear">లొకేషన్‌ను తీసివేయండి</string>
+    <string name="meta_clear">లొకేషన్‌ను తీసివేయండి + XMP</string>
 
     <string name="transcribe">మాటలను టెక్స్ట్‌గా మార్చండి</string>
     <string name="universal">అన్నిచోట్లా వెతకండి</string>

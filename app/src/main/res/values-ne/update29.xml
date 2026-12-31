@@ -25,7 +25,7 @@
     <string name="meta_rights">प्रतिलिपि अधिकार</string>
     <string name="meta_camera">क्यामेराको मोडेल</string>
     <string name="meta_taken">फोटो खिचेको मिति</string>
-    <string name="meta_clear">स्थान हटाउनुहोस्</string>
+    <string name="meta_clear">स्थान हटाउनुहोस् + XMP</string>
 
     <string name="transcribe">बोलीलाई पाठमा बदल्नुहोस्</string>
     <string name="universal">सबैतिर खोज्नुहोस्</string>

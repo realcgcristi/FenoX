@@ -25,7 +25,7 @@
     <string name="meta_rights">著作権</string>
     <string name="meta_camera">カメラの機種</string>
     <string name="meta_taken">撮影日</string>
-    <string name="meta_clear">位置情報を削除</string>
+    <string name="meta_clear">位置情報を削除 + XMP</string>
 
     <string name="transcribe">文字起こし</string>
     <string name="universal">横断検索</string>

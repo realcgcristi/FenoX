@@ -25,7 +25,7 @@
     <string name="meta_rights">ລິຂະສິດ</string>
     <string name="meta_camera">ລຸ້ນກ້ອງ</string>
     <string name="meta_taken">ວັນທີຖ່າຍ</string>
-    <string name="meta_clear">ເອົາສະຖານທີ່ອອກ</string>
+    <string name="meta_clear">ເອົາສະຖານທີ່ອອກ + XMP</string>
 
     <string name="transcribe">ປ່ຽນຄຳເວົ້າເປັນຂໍ້ຄວາມ</string>
     <string name="universal">ຄົ້ນຫາທຸກບ່ອນ</string>

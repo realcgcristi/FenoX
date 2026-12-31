@@ -25,7 +25,7 @@
     <string name="meta_rights">Prawa autorskie</string>
     <string name="meta_camera">Model aparatu</string>
     <string name="meta_taken">Data wykonania</string>
-    <string name="meta_clear">Usuń lokalizację</string>
+    <string name="meta_clear">Usuń lokalizację + XMP</string>
 
     <string name="transcribe">Transkrybuj</string>
     <string name="universal">Szukaj wszędzie</string>

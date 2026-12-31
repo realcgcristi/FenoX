@@ -25,7 +25,7 @@
     <string name="meta_rights">Telif hakkı</string>
     <string name="meta_camera">Kamera modeli</string>
     <string name="meta_taken">Çekim tarihi</string>
-    <string name="meta_clear">Konumu kaldır</string>
+    <string name="meta_clear">Konumu kaldır + XMP</string>
 
     <string name="transcribe">Metne dönüştür</string>
     <string name="universal">Her yerde ara</string>

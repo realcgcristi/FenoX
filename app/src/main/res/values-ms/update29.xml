@@ -25,7 +25,7 @@
     <string name="meta_rights">Hak cipta</string>
     <string name="meta_camera">Model kamera</string>
     <string name="meta_taken">Tarikh diambil</string>
-    <string name="meta_clear">Alih keluar lokasi</string>
+    <string name="meta_clear">Alih keluar lokasi + XMP</string>
 
     <string name="transcribe">Transkripsikan</string>
     <string name="universal">Cari di semua tempat</string>

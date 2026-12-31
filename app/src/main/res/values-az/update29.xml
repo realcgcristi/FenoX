@@ -25,7 +25,7 @@
     <string name="meta_rights">Müəllif hüququ</string>
     <string name="meta_camera">Kamera modeli</string>
     <string name="meta_taken">Çəkiliş tarixi</string>
-    <string name="meta_clear">Məkan məlumatını sil</string>
+    <string name="meta_clear">Məkan məlumatını sil + XMP</string>
 
     <string name="transcribe">Nitqi mətnə çevir</string>
     <string name="universal">Hər yerdə axtar</string>

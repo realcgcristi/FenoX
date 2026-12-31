@@ -25,7 +25,7 @@
     <string name="meta_rights">Kopiereg</string>
     <string name="meta_camera">Kameramodel</string>
     <string name="meta_taken">Datum geneem</string>
-    <string name="meta_clear">Verwyder ligging</string>
+    <string name="meta_clear">Verwyder ligging + XMP</string>
 
     <string name="transcribe">Transkribeer</string>
     <string name="universal">Soek oral</string>

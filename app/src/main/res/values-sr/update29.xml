@@ -25,7 +25,7 @@
     <string name="meta_rights">Ауторска права</string>
     <string name="meta_camera">Модел фотоапарата</string>
     <string name="meta_taken">Датум снимања</string>
-    <string name="meta_clear">Уклони локацију</string>
+    <string name="meta_clear">Уклони локацију + XMP</string>
 
     <string name="transcribe">Претвори говор у текст</string>
     <string name="universal">Претражи свуда</string>

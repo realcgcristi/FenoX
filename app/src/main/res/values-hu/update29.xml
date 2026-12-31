@@ -25,7 +25,7 @@
     <string name="meta_rights">Szerzői jog</string>
     <string name="meta_camera">Fényképezőgép típusa</string>
     <string name="meta_taken">Felvétel dátuma</string>
-    <string name="meta_clear">Helyadatok eltávolítása</string>
+    <string name="meta_clear">Helyadatok eltávolítása + XMP</string>
 
     <string name="transcribe">Átírás szöveggé</string>
     <string name="universal">Keresés mindenhol</string>

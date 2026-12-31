@@ -25,7 +25,7 @@
     <string name="meta_rights">Πνευματικά δικαιώματα</string>
     <string name="meta_camera">Μοντέλο κάμερας</string>
     <string name="meta_taken">Ημερομηνία λήψης</string>
-    <string name="meta_clear">Κατάργηση τοποθεσίας</string>
+    <string name="meta_clear">Κατάργηση τοποθεσίας + XMP</string>
 
     <string name="transcribe">Μεταγραφή</string>
     <string name="universal">Καθολική αναζήτηση</string>

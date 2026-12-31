@@ -25,7 +25,7 @@
     <string name="meta_rights">କପିରାଇଟ୍</string>
     <string name="meta_camera">କ୍ୟାମେରା ମଡେଲ୍</string>
     <string name="meta_taken">ଫଟୋ ଉଠାଇବା ତାରିଖ</string>
-    <string name="meta_clear">ଅବସ୍ଥାନ ହଟାନ୍ତୁ</string>
+    <string name="meta_clear">ଅବସ୍ଥାନ ହଟାନ୍ତୁ + XMP</string>
 
     <string name="transcribe">କଥାକୁ ଲେଖାରେ ବଦଳାନ୍ତୁ</string>
     <string name="universal">ସବୁଠି ଖୋଜନ୍ତୁ</string>

@@ -25,7 +25,7 @@
     <string name="meta_rights">Ophavsret</string>
     <string name="meta_camera">Kameramodel</string>
     <string name="meta_taken">Optagelsesdato</string>
-    <string name="meta_clear">Fjern placering</string>
+    <string name="meta_clear">Fjern placering + XMP</string>
 
     <string name="transcribe">Transskriber</string>
     <string name="universal">Søg overalt</string>

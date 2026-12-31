@@ -25,7 +25,7 @@
     <string name="meta_rights">حق نشر</string>
     <string name="meta_camera">مدل دوربین</string>
     <string name="meta_taken">تاریخ ثبت عکس</string>
-    <string name="meta_clear">حذف مکان</string>
+    <string name="meta_clear">حذف مکان + XMP</string>
 
     <string name="transcribe">تبدیل گفتار به نوشتار</string>
     <string name="universal">جستجوی سراسری</string>

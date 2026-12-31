@@ -25,7 +25,7 @@
     <string name="meta_rights">Bản quyền</string>
     <string name="meta_camera">Mẫu máy ảnh</string>
     <string name="meta_taken">Ngày chụp</string>
-    <string name="meta_clear">Xoá vị trí</string>
+    <string name="meta_clear">Xoá vị trí + XMP</string>
 
     <string name="transcribe">Chuyển lời nói thành văn bản</string>
     <string name="universal">Tìm kiếm toàn cục</string>

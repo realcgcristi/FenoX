@@ -25,7 +25,7 @@
     <string name="meta_rights">Egile-eskubideak</string>
     <string name="meta_camera">Kameraren modeloa</string>
     <string name="meta_taken">Argazkiaren data</string>
-    <string name="meta_clear">Kendu kokapena</string>
+    <string name="meta_clear">Kendu kokapena + XMP</string>
 
     <string name="transcribe">Transkribatu</string>
     <string name="universal">Bilatu edonon</string>

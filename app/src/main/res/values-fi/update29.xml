@@ -25,7 +25,7 @@
     <string name="meta_rights">Tekijänoikeus</string>
     <string name="meta_camera">Kameran malli</string>
     <string name="meta_taken">Kuvauspäivä</string>
-    <string name="meta_clear">Poista sijainti</string>
+    <string name="meta_clear">Poista sijainti + XMP</string>
 
     <string name="transcribe">Litteroi</string>
     <string name="universal">Hae kaikkialta</string>

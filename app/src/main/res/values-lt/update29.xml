@@ -25,7 +25,7 @@
     <string name="meta_rights">Autorių teisės</string>
     <string name="meta_camera">Fotoaparato modelis</string>
     <string name="meta_taken">Fotografavimo data</string>
-    <string name="meta_clear">Pašalinti vietą</string>
+    <string name="meta_clear">Pašalinti vietą + XMP</string>
 
     <string name="transcribe">Perrašyti kalbą į tekstą</string>
     <string name="universal">Ieškoti visur</string>

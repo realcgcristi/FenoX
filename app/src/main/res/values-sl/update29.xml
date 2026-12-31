@@ -25,7 +25,7 @@
     <string name="meta_rights">Avtorske pravice</string>
     <string name="meta_camera">Model fotoaparata</string>
     <string name="meta_taken">Datum posnetka</string>
-    <string name="meta_clear">Odstrani lokacijo</string>
+    <string name="meta_clear">Odstrani lokacijo + XMP</string>
 
     <string name="transcribe">Pretvori govor v besedilo</string>
     <string name="universal">Išči povsod</string>

@@ -25,7 +25,7 @@
     <string name="meta_rights">Upphovsrätt</string>
     <string name="meta_camera">Kameramodell</string>
     <string name="meta_taken">Fotodatum</string>
-    <string name="meta_clear">Ta bort plats</string>
+    <string name="meta_clear">Ta bort plats + XMP</string>
 
     <string name="transcribe">Transkribera</string>
     <string name="universal">Sök överallt</string>

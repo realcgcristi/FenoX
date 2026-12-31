@@ -25,7 +25,7 @@
     <string name="meta_rights">பதிப்புரிமை</string>
     <string name="meta_camera">கேமரா மாடல்</string>
     <string name="meta_taken">படம் எடுத்த தேதி</string>
-    <string name="meta_clear">இருப்பிடத்தை அகற்று</string>
+    <string name="meta_clear">இருப்பிடத்தை அகற்று + XMP</string>
 
     <string name="transcribe">பேச்சை உரையாக்கு</string>
     <string name="universal">எங்கும் தேடு</string>

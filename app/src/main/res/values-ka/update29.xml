@@ -25,7 +25,7 @@
     <string name="meta_rights">საავტორო უფლება</string>
     <string name="meta_camera">კამერის მოდელი</string>
     <string name="meta_taken">გადაღების თარიღი</string>
-    <string name="meta_clear">მდებარეობის წაშლა</string>
+    <string name="meta_clear">მდებარეობის წაშლა + XMP</string>
 
     <string name="transcribe">მეტყველების ტექსტად გარდაქმნა</string>
     <string name="universal">გლობალური ძიება</string>

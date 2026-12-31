@@ -25,7 +25,7 @@
     <string name="meta_rights">Të drejtat e autorit</string>
     <string name="meta_camera">Modeli i kamerës</string>
     <string name="meta_taken">Data e shkrepjes</string>
-    <string name="meta_clear">Hiq vendndodhjen</string>
+    <string name="meta_clear">Hiq vendndodhjen + XMP</string>
 
     <string name="transcribe">Transkripto</string>
     <string name="universal">Kërko kudo</string>

@@ -25,7 +25,7 @@
     <string name="meta_rights">Drepturi de autor</string>
     <string name="meta_camera">Modelul camerei</string>
     <string name="meta_taken">Data fotografierii</string>
-    <string name="meta_clear">Elimină locația</string>
+    <string name="meta_clear">Elimină locația + XMP</string>
 
     <string name="transcribe">Transcrie</string>
     <string name="universal">Căutare globală</string>

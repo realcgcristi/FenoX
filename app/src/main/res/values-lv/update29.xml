@@ -25,7 +25,7 @@
     <string name="meta_rights">Autortiesības</string>
     <string name="meta_camera">Kameras modelis</string>
     <string name="meta_taken">Uzņemšanas datums</string>
-    <string name="meta_clear">Noņemt atrašanās vietu</string>
+    <string name="meta_clear">Noņemt atrašanās vietu + XMP</string>
 
     <string name="transcribe">Pārvērst runu tekstā</string>
     <string name="universal">Meklēt visur</string>

@@ -25,7 +25,7 @@
     <string name="meta_rights">حقوق الطبع والنشر</string>
     <string name="meta_camera">طراز الكاميرا</string>
     <string name="meta_taken">تاريخ الالتقاط</string>
-    <string name="meta_clear">إزالة الموقع الجغرافي</string>
+    <string name="meta_clear">إزالة الموقع الجغرافي + XMP</string>
 
     <string name="transcribe">تحويل الكلام إلى نص</string>
     <string name="universal">بحث شامل</string>

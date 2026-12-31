@@ -25,7 +25,7 @@
     <string name="meta_rights">പകർപ്പവകാശം</string>
     <string name="meta_camera">ക്യാമറ മോഡൽ</string>
     <string name="meta_taken">ഫോട്ടോ എടുത്ത തീയതി</string>
-    <string name="meta_clear">ലൊക്കേഷൻ നീക്കുക</string>
+    <string name="meta_clear">ലൊക്കേഷൻ നീക്കുക + XMP</string>
 
     <string name="transcribe">സംസാരം ടെക്‌സ്റ്റാക്കുക</string>
     <string name="universal">എല്ലായിടത്തും തിരയുക</string>

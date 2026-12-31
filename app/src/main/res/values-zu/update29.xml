@@ -25,7 +25,7 @@
     <string name="meta_rights">Ilungelo lobunikazi</string>
     <string name="meta_camera">Imodeli yekhamera</string>
     <string name="meta_taken">Usuku lokuthathwa kwesithombe</string>
-    <string name="meta_clear">Susa indawo</string>
+    <string name="meta_clear">Susa indawo + XMP</string>
 
     <string name="transcribe">Guqula inkulumo ibe umbhalo</string>
     <string name="universal">Sesha yonke indawo</string>

@@ -25,7 +25,7 @@
     <string name="meta_rights">Mualliflik huquqi</string>
     <string name="meta_camera">Kamera modeli</string>
     <string name="meta_taken">Suratga olingan sana</string>
-    <string name="meta_clear">Joylashuvni olib tashlash</string>
+    <string name="meta_clear">Joylashuvni olib tashlash + XMP</string>
 
     <string name="transcribe">Nutqni matnga aylantirish</string>
     <string name="universal">Hamma joydan qidirish</string>

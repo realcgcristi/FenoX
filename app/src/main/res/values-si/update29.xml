@@ -25,7 +25,7 @@
     <string name="meta_rights">ප්‍රකාශන හිමිකම</string>
     <string name="meta_camera">කැමරා මාදිලිය</string>
     <string name="meta_taken">ඡායාරූපය ගත් දිනය</string>
-    <string name="meta_clear">ස්ථානය ඉවත් කරන්න</string>
+    <string name="meta_clear">ස්ථානය ඉවත් කරන්න + XMP</string>
 
     <string name="transcribe">කථනය පෙළට හරවන්න</string>
     <string name="universal">සෑම තැනම සොයන්න</string>

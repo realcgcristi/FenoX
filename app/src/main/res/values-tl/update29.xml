@@ -25,7 +25,7 @@
     <string name="meta_rights">Copyright</string>
     <string name="meta_camera">Modelo ng camera</string>
     <string name="meta_taken">Petsa ng pagkuha</string>
-    <string name="meta_clear">Alisin ang lokasyon</string>
+    <string name="meta_clear">Alisin ang lokasyon + XMP</string>
 
     <string name="transcribe">I-transcribe</string>
     <string name="universal">Maghanap saanman</string>

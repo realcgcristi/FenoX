@@ -25,7 +25,7 @@
     <string name="meta_rights">Հեղինակային իրավունք</string>
     <string name="meta_camera">Տեսախցիկի մոդել</string>
     <string name="meta_taken">Նկարահանման ամսաթիվ</string>
-    <string name="meta_clear">Հեռացնել տեղադրության տվյալները</string>
+    <string name="meta_clear">Հեռացնել տեղադրության տվյալները + XMP</string>
 
     <string name="transcribe">Խոսքը վերածել տեքստի</string>
     <string name="universal">Որոնել ամենուր</string>

@@ -25,7 +25,7 @@
     <string name="meta_rights">저작권</string>
     <string name="meta_camera">카메라 모델</string>
     <string name="meta_taken">촬영일</string>
-    <string name="meta_clear">위치 정보 삭제</string>
+    <string name="meta_clear">위치 정보 삭제 + XMP</string>
 
     <string name="transcribe">음성을 텍스트로 변환</string>
     <string name="universal">통합 검색</string>

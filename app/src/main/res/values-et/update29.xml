@@ -25,7 +25,7 @@
     <string name="meta_rights">Autoriõigus</string>
     <string name="meta_camera">Kaamera mudel</string>
     <string name="meta_taken">Pildistamise kuupäev</string>
-    <string name="meta_clear">Eemalda asukoht</string>
+    <string name="meta_clear">Eemalda asukoht + XMP</string>
 
     <string name="transcribe">Transkribeeri</string>
     <string name="universal">Otsi kõikjalt</string>

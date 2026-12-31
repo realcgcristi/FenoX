@@ -25,7 +25,7 @@
     <string name="meta_rights">សិទ្ធិអ្នកនិពន្ធ</string>
     <string name="meta_camera">ម៉ូដែលកាមេរ៉ា</string>
     <string name="meta_taken">កាលបរិច្ឆេទថត</string>
-    <string name="meta_clear">លុបទីតាំង</string>
+    <string name="meta_clear">លុបទីតាំង + XMP</string>
 
     <string name="transcribe">បម្លែងសម្ដីទៅជាអក្សរ</string>
     <string name="universal">ស្វែងរកគ្រប់ទីកន្លែង</string>

@@ -25,7 +25,7 @@
     <string name="meta_rights">Hakimiliki</string>
     <string name="meta_camera">Muundo wa kamera</string>
     <string name="meta_taken">Tarehe ya kupiga picha</string>
-    <string name="meta_clear">Ondoa eneo</string>
+    <string name="meta_clear">Ondoa eneo + XMP</string>
 
     <string name="transcribe">Geuza matamshi kuwa maandishi</string>
     <string name="universal">Tafuta kila mahali</string>

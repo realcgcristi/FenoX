@@ -25,7 +25,7 @@
     <string name="meta_rights">কপিরাইট</string>
     <string name="meta_camera">ক্যামেরার মডেল</string>
     <string name="meta_taken">ছবি তোলার তারিখ</string>
-    <string name="meta_clear">লোকেশন সরান</string>
+    <string name="meta_clear">লোকেশন সরান + XMP</string>
 
     <string name="transcribe">কথা থেকে লেখায় রূপান্তর করুন</string>
     <string name="universal">সব জায়গায় খুঁজুন</string>

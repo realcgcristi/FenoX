@@ -25,7 +25,7 @@
     <string name="meta_rights">ಹಕ್ಕುಸ್ವಾಮ್ಯ</string>
     <string name="meta_camera">ಕ್ಯಾಮರಾ ಮಾದರಿ</string>
     <string name="meta_taken">ಫೋಟೋ ತೆಗೆದ ದಿನಾಂಕ</string>
-    <string name="meta_clear">ಸ್ಥಳವನ್ನು ತೆಗೆದುಹಾಕಿ</string>
+    <string name="meta_clear">ಸ್ಥಳವನ್ನು ತೆಗೆದುಹಾಕಿ + XMP</string>
 
     <string name="transcribe">ಮಾತನ್ನು ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸಿ</string>
     <string name="universal">ಎಲ್ಲೆಡೆ ಹುಡುಕಿ</string>

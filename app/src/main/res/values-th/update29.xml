@@ -25,7 +25,7 @@
     <string name="meta_rights">ลิขสิทธิ์</string>
     <string name="meta_camera">รุ่นกล้อง</string>
     <string name="meta_taken">วันที่ถ่าย</string>
-    <string name="meta_clear">นำตำแหน่งออก</string>
+    <string name="meta_clear">นำตำแหน่งออก + XMP</string>
 
     <string name="transcribe">ถอดเสียงเป็นข้อความ</string>
     <string name="universal">ค้นหาทุกที่</string>

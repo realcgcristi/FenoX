@@ -25,7 +25,7 @@
     <string name="meta_rights">የቅጂ መብት</string>
     <string name="meta_camera">የካሜራ ሞዴል</string>
     <string name="meta_taken">ፎቶው የተነሳበት ቀን</string>
-    <string name="meta_clear">አካባቢን አስወግድ</string>
+    <string name="meta_clear">አካባቢን አስወግድ + XMP</string>
 
     <string name="transcribe">ንግግርን ወደ ጽሑፍ ቀይር</string>
     <string name="universal">በሁሉም ቦታ ፈልግ</string>

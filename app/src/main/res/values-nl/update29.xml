@@ -25,7 +25,7 @@
     <string name="meta_rights">Auteursrecht</string>
     <string name="meta_camera">Cameramodel</string>
     <string name="meta_taken">Opnamedatum</string>
-    <string name="meta_clear">Locatie verwijderen</string>
+    <string name="meta_clear">Locatie verwijderen + XMP</string>
 
     <string name="transcribe">Transcriberen</string>
     <string name="universal">Overal zoeken</string>

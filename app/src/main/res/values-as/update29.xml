@@ -25,7 +25,7 @@
     <string name="meta_rights">স্বত্বাধিকাৰ</string>
     <string name="meta_camera">কেমেৰাৰ মডেল</string>
     <string name="meta_taken">ফটো তোলাৰ তাৰিখ</string>
-    <string name="meta_clear">অৱস্থান আঁতৰাওক</string>
+    <string name="meta_clear">অৱস্থান আঁতৰাওক + XMP</string>
 
     <string name="transcribe">কথা লিখালৈ ৰূপান্তৰ কৰক</string>
     <string name="universal">সকলোতে সন্ধান কৰক</string>

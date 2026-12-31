@@ -25,7 +25,7 @@
     <string name="meta_rights">کاپی رائٹ</string>
     <string name="meta_camera">کیمرے کا ماڈل</string>
     <string name="meta_taken">تصویر لینے کی تاریخ</string>
-    <string name="meta_clear">مقام ہٹائیں</string>
+    <string name="meta_clear">مقام ہٹائیں + XMP</string>
 
     <string name="transcribe">گفتگو کو متن میں بدلیں</string>
     <string name="universal">ہر جگہ تلاش کریں</string>

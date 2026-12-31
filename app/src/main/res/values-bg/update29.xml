@@ -25,7 +25,7 @@
     <string name="meta_rights">Авторски права</string>
     <string name="meta_camera">Модел на камерата</string>
     <string name="meta_taken">Дата на заснемане</string>
-    <string name="meta_clear">Премахване на местоположението</string>
+    <string name="meta_clear">Премахване на местоположението + XMP</string>
 
     <string name="transcribe">Транскрибиране</string>
     <string name="universal">Глобално търсене</string>

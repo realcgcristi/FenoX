@@ -25,7 +25,7 @@
     <string name="meta_rights">Автордук укук</string>
     <string name="meta_camera">Камеранын модели</string>
     <string name="meta_taken">Тартылган күнү</string>
-    <string name="meta_clear">Жайгашкан жерди өчүрүү</string>
+    <string name="meta_clear">Жайгашкан жерди өчүрүү + XMP</string>
 
     <string name="transcribe">Кепти текстке айландыруу</string>
     <string name="universal">Бардык жерден издөө</string>
