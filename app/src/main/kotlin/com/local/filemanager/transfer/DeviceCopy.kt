@@ -10,6 +10,8 @@ import android.os.SystemClock
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.widget.Toast
+import androidx.core.database.sqlite.transaction
+import androidx.core.net.toUri
 import com.local.filemanager.R
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileClipboardState
@@ -94,7 +96,7 @@ internal object DeviceCopies {
       FROM jobs j LEFT JOIN entries e ON j.id=e.job AND e.dir=0 GROUP BY j.id ORDER BY j.rowid DESC""", null).use { rows ->
       buildList {
         while (rows.moveToNext()) add(DeviceCopy(
-          Uri.parse(rows.getString(0)), Uri.parse(rows.getString(1)), rows.getString(2), rows.getString(3),
+          rows.getString(0).toUri(), rows.getString(1).toUri(), rows.getString(2), rows.getString(3),
           rows.getString(4), rows.getInt(5), rows.getInt(6),
         ))
       }
@@ -102,13 +104,9 @@ internal object DeviceCopies {
 
   fun forget(context: Context, id: String) {
     val db = db(context)
-    db.beginTransactionNonExclusive()
-    try {
+    db.transaction(exclusive = false) {
       db.delete("entries", "job=?", arrayOf(id))
       db.delete("jobs", "id=?", arrayOf(id))
-      db.setTransactionSuccessful()
-    } finally {
-      db.endTransaction()
     }
   }
 }
@@ -167,8 +165,7 @@ private class Session(
   // plan on disk before creating anything so a retry has the original list, even after a disconnect
   private fun scan() {
     if (db.rawQuery("SELECT 1 FROM entries WHERE job=? LIMIT 1", arrayOf(job.id)).use { it.moveToFirst() }) return
-    db.beginTransactionNonExclusive()
-    try {
+    db.transaction(exclusive = false) {
       db.compileStatement("INSERT INTO entries(job,parent,source,name,dir,size,modified) VALUES(?,?,?,?,?,?,?)").use { insert ->
         fun add(parent: Long, item: Entry) {
           ready()
@@ -189,7 +186,7 @@ private class Session(
         while (true) {
           val next = db.rawQuery("SELECT id,source FROM entries WHERE job=? AND id>? AND dir=1 ORDER BY id LIMIT 1",
             arrayOf(job.id, last.toString())).use { rows ->
-            if (!rows.moveToFirst()) null else rows.getLong(0) to Uri.parse(rows.getString(1))
+            if (!rows.moveToFirst()) null else rows.getLong(0) to rows.getString(1).toUri()
           } ?: break
           ready()
           last = next.first
@@ -200,9 +197,6 @@ private class Session(
           } else for (file in checkNotNull(folder.file.listFiles())) add(last, inspect(Uri.fromFile(file)))
         }
       }
-      db.setTransactionSuccessful()
-    } finally {
-      db.endTransaction()
     }
   }
 
@@ -386,7 +380,7 @@ private class Session(
     if (id == 0L) return Folder(job.destination)
     return db.rawQuery("SELECT target,serial FROM entries WHERE id=?", arrayOf(id.toString())).use {
       check(it.moveToFirst() && !it.isNull(0))
-      Folder(Uri.parse(it.getString(0)), it.getString(1))
+      Folder(it.getString(0).toUri(), it.getString(1))
     }
   }
 
@@ -409,7 +403,7 @@ private class Session(
         ready()
         if (!rows.isNull(7)) continue
         val id = rows.getLong(0)
-        val item = Entry(Uri.parse(rows.getString(2)), rows.getString(3), rows.getInt(4) == 1, rows.getLong(5), rows.getLong(6))
+        val item = Entry(rows.getString(2).toUri(), rows.getString(3), rows.getInt(4) == 1, rows.getLong(5), rows.getLong(6))
         if (!item.directory) progress = progress.copy(index = index++, file = item.name)
         val before = copied
         try {
@@ -420,7 +414,7 @@ private class Session(
           }
           val dir = folder ?: continue
           if (!rows.isNull(8)) {
-            val partial = Uri.parse(rows.getString(8))
+            val partial = rows.getString(8).toUri()
             val marker = ".fenox-${job.id}-$id.part"
             dir.clean(partial, marker, rows.getString(9))
           }
@@ -450,7 +444,7 @@ private class Session(
       report(progress.copy(copied = copied, checking = false, finishing = true))
       val paths = if (job.importing) db.rawQuery("SELECT target FROM entries WHERE job=? AND parent=0", arrayOf(job.id)).use {
         check(it.moveToFirst())
-        listOf(Uri.parse(it.getString(0)).file.path)
+        listOf(it.getString(0).toUri().file.path)
       } else emptyList()
       DeviceCopies.forget(context, job.id)
       PasteResult(completedSources = listOf(job.name), completedDestinations = paths, verified = true)
