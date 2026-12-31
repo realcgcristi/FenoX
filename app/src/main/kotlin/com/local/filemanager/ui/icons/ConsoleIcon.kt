@@ -54,6 +54,7 @@ private fun ds(name: String) = when (name) {
 }
 
 private fun wii(name: String) = when (name) {
+  "folder", "smart" -> R.drawable.wii27_channel_manager
   "drive", "storage", "downloads", "archive" -> R.drawable.wii27_sd
   "settings", "preferences" -> R.drawable.wii27_button
   "network", "remote", "language" -> R.drawable.wii27_news_map_colour
@@ -74,6 +75,8 @@ internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
   }
   val area = modifier.padding(3.dp)
   when {
+    image == R.drawable.vita27_c_folder || image == R.drawable.vita27_changebg ->
+      Image(painterResource(image), null, area, colorFilter = ColorFilter.tint(Color(0xffc7e9ff)))
     image != null -> Image(painterResource(image), null, area)
     style == Style.ThreeDS && name in listOf("audio", "disc", "music") -> {
       val sprite = ImageBitmap.imageResource(R.drawable.ds27_sound)
