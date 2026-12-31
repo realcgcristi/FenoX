@@ -24,13 +24,22 @@ grab the apk from [releases](https://github.com/realcgcristi/FenoX/releases) and
 
 android 7 or newer. allow file access if you want to browse local storage. you can connect a folder through the android file picker without giving the app access to everything
 
-material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. want the dots? pick nothing os. miss windows phone? pick metro, choose an accent color and turn on the photo tile if you want it. want the old mac dock and cover flow? pick aqua. all seven styles have a true black amoled option
+material 3 is the default. if you like the way files looks on ios, go to settings and pick liquid glass. you can turn down the transparency there too. want the dots? pick nothing os. miss windows phone? pick metro, choose an accent color and turn on the photo tile if you want it. want the old mac dock and cover flow? pick aqua. you can also turn on true black for amoled
 
 miss the green copy bar from windows 7? pick [aero](https://github.com/realcgcristi/FenoX/releases/tag/v2.4) in settings. choose a glass color and set window transparency. tap the bar to see what's copying, how fast it's going and how long it'll take
 
 remember the ps3? pick [xmb](https://github.com/realcgcristi/FenoX/releases/tag/v2.5) and swipe left or right to switch categories, up or down to go through your files
 
+and now there's [livearea, 3ds home and wii menu](https://github.com/realcgcristi/FenoX/releases/tag/v2.7). yes all three lol. pick one in settings > interface style. want it quiet? turn off interface sounds in appearance
+
 FenoX follows your phone's language. want to use a different one? go to settings > language and search by name or country. all 74 languages work offline
+
+<p align="center"><b>livearea · 3ds home · wii menu</b></p>
+<p align="center">
+  <a href=".github/screenshots/livearea-home.png"><img src=".github/screenshots/livearea-home.png" width="31%" alt="LiveArea with staggered shortcuts on a portrait phone"></a>
+  <a href=".github/screenshots/3ds-home.png"><img src=".github/screenshots/3ds-home.png" width="31%" alt="3DS HOME with main storage selected"></a>
+  <a href=".github/screenshots/wii-home.png"><img src=".github/screenshots/wii-home.png" width="31%" alt="Wii Menu with file categories as channels"></a>
+</p>
 
 <p align="center"><b>material 3 expressive</b></p>
 <p align="center">
@@ -190,6 +199,10 @@ the nothing os theme uses [geist](https://github.com/vercel/geist-font) and [dot
 metro is an unofficial windows phone theme with [selawik](https://github.com/microsoft/Selawik) and [windows icons by austin andrews](app/src/main/assets/WindowsIcons.txt)
 
 aero is an unofficial windows 7 theme. the windows 7 icons belong to microsoft and are licensed separately from the FenoX code
+
+livearea, 3ds home and wii menu are unofficial themes. [artwork and sound credits](app/src/main/assets/licenses/Consoles.txt)
+
+rar support uses [junrar](https://github.com/junrar/junrar). [unrar license](app/src/main/assets/licenses/UnRAR.txt)
 
 aqua is inspired by mac os x snow leopard and uses icons from the public domain [tango icon theme](https://deb.debian.org/debian/pool/main/t/tango-icon-theme/tango-icon-theme_0.8.90.orig.tar.gz)
 

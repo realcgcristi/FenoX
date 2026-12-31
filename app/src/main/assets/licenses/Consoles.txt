@@ -1,0 +1,34 @@
+FenoX console themes
+
+These are unofficial file manager themes. The following artwork and sounds are credited separately from the FenoX code.
+
+LiveArea
+PlayStation Vita home, application and Content Manager icons from the PlayStation Vita User's Guide
+https://manuals.playstation.net/document/en/psvita/basic/screens.html
+https://manuals.playstation.net/document/en/psvita/cm/content_mc.html
+Navigation sounds from Nouveau-Vita
+https://github.com/krnelpan1c/Nouveau-Vita/tree/main/audio
+
+3DS HOME
+System icons and sounds from 3DSEmu
+https://github.com/nahalewski/3DSEmu/tree/main/fold3ds
+Menu textures from 3DS Theme Editor
+https://github.com/usagirei/3DS-Theme-Editor/tree/master/ThemeEditor.WPF/Resources
+
+Wii Menu
+Channel, backdrop, label and disc graphics from Onliine
+https://github.com/jerosajose/onliine/tree/bd3bd968b1a4b36988c174d50b0f3253de45c283
+Clock artwork and interface sounds from WiiMenu
+https://github.com/zuvv/WiiMenu/tree/5324ed389b8eddde92d715518bc34b96198165c0/public
+Menu buttons from WiiMenuSite
+https://github.com/zachebrow/WiiMenuSite/tree/9d3ce2018bd17481f085244a2c213c02a9dd4643
+Channel manager from WiiDesk
+https://github.com/WiiDesk/WiiDesk/blob/d5beb9050103982f0219eb74df074ede6136ed88/assets/channel-manager.png
+TV and folder images from WiiLink
+https://github.com/WiiLink24/web/tree/007151b86d426ea94bfb56249bdc974d150820f0/public/img
+Memo texture
+https://github.com/koikurasu/wiimenu/blob/30a8c84946aaba2057f3217f9f2c659afbe37eae/assets/message.png
+Music icon from Wii Themed Icons for Android
+https://github.com/Galatony0311/Wii-Themed-Icons-for-Android/tree/7fd342a0c559f7f01e7a52e37e0d8359d7291d43
+
+Original PlayStation, Nintendo and third-party assets belong to their respective owners.
