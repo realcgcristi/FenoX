@@ -398,6 +398,7 @@ class TransferService : Service() {
           val message = when {
             result.stopped -> R.string.transfer_cancelled
             result.verified -> R.string.verify_passed
+            result.failed.any { it.issue == PasteIssue.Changed } -> R.string.transfer_changed
             else -> R.string.device_retry
           }
           android.widget.Toast.makeText(this@TransferService,

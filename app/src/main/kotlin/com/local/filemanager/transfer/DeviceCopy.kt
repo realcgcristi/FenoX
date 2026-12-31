@@ -86,6 +86,10 @@ internal object DeviceCopies {
       execSQL("""CREATE TABLE IF NOT EXISTS entries(
         id INTEGER PRIMARY KEY, job TEXT, parent INTEGER, source TEXT, name TEXT, dir INTEGER, size INTEGER,
         modified INTEGER, target TEXT, serial TEXT, stage TEXT, UNIQUE(job,source))""")
+      if (version == 0) transaction {
+        execSQL("ALTER TABLE entries ADD COLUMN digest BLOB")
+        version = 1
+      }
       execSQL("CREATE INDEX IF NOT EXISTS byJob ON entries(job,id)")
       database = this
     }
@@ -221,6 +225,24 @@ private class Session(
       check(uri.file.available(root) && (serial == null || serial == stamp(uri.file.path, true)))
     }
 
+    fun verified(target: Uri, item: Entry, identity: String?, expected: ByteArray?): Boolean {
+      if (uri.local) {
+        checkLocal()
+        if (target.file.parentFile != uri.file || !target.file.exists()) return false
+        if (item.directory && (identity == null || stamp(target.file.path, true) != identity)) return false
+      } else if (target !in ids) return false
+      val existing = inspect(target)
+      if (existing.directory != item.directory) return false
+      if (item.directory) return true
+      if (item.size >= 0 && existing.size >= 0 && item.size != existing.size) return false
+      publish(true)
+      val source = digest(item.uri, item.size)
+      if (expected != null && !source.contentEquals(expected)) throw Changed()
+      val matches = source.contentEquals(digest(target, existing.size))
+      unchanged(item)
+      return matches
+    }
+
     fun name(item: Entry): String {
       if (uri.local) {
         checkLocal()
@@ -235,7 +257,8 @@ private class Session(
     fun clean(partial: Uri, marker: String, identity: String?) {
       if (partial.local) {
         checkLocal()
-        check(partial.file == File(uri.file, marker))
+        if (partial.file.parentFile != uri.file) return
+        check(partial.file.name == marker)
         if (partial.file.exists()) {
           check(identity != null && stamp(partial.file.path, true) == identity)
           remove(partial)
@@ -326,12 +349,15 @@ private class Session(
     else check(DocumentsContract.deleteDocument(resolver, uri))
   }
 
-  private fun copy(id: Long, item: Entry, folder: Folder, name: String): Uri {
-    fun unchanged() {
-      val current = inspect(item.uri)
-      check(!current.directory && current.name == item.name && current.size == item.size && current.modified == item.modified)
-    }
-    unchanged()
+  private class Changed : Exception()
+
+  private fun unchanged(item: Entry) {
+    val current = inspect(item.uri)
+    if (current.directory != item.directory || current.name != item.name ||
+      !item.directory && (current.size != item.size || current.modified != item.modified)) throw Changed()
+  }
+
+  private fun copy(id: Long, item: Entry, folder: Folder, name: String, expected: ByteArray?): Pair<Uri, ByteArray> {
     val stageName = if (folder.staging) ".fenox-${job.id}-$id.part" else name
     val type = if (folder.staging) "application/octet-stream"
       else FileSharing.mimeTypeFor(File(name)).takeUnless { it == "*/*" } ?: "application/octet-stream"
@@ -350,18 +376,19 @@ private class Session(
         result
       }
       publish(true)
+      if (expected != null && !hash.contentEquals(expected)) throw Changed()
       check(hash.contentEquals(digest(stage, copied - before)))
-      unchanged()
+      unchanged(item)
       ready()
-      if (!folder.staging) return stage
+      if (!folder.staging) return stage to hash
       if (stage.local) {
         folder.checkLocal()
         val target = Trash.original(File(folder.uri.file, name).path)
         check(!FileOperations.staging(target.path))
         Trash.transfer(stage.file, target, false) { !cancelled() && stamp(stage.file.path, true) == identity }
-        return Uri.fromFile(target)
+        return Uri.fromFile(target) to hash
       }
-      return folder.renamed(stage, stageName, name)
+      return folder.renamed(stage, stageName, name) to hash
     } catch (error: Exception) {
       runCatching {
         if (!stage.local || stamp(stage.file.path, true) == identity) {
@@ -385,7 +412,7 @@ private class Session(
   }
 
   private fun transfer() {
-    db.rawQuery("SELECT COUNT(*),MIN(size),SUM(size) FROM entries WHERE job=? AND target IS NULL AND dir=0",
+    db.rawQuery("SELECT COUNT(*),MIN(size),SUM(size) FROM entries WHERE job=? AND dir=0",
       arrayOf(job.id)).use {
       check(it.moveToFirst())
       progress = progress.copy(count = it.getInt(0).coerceAtLeast(1), total = if (it.getLong(1) < 0) 0L else it.getLong(2))
@@ -397,13 +424,14 @@ private class Session(
     var index = 0
     var errors = 0
     // keep the result set stable when the cursor moves to another window
-    db.rawQuery("SELECT id,parent,source,name,dir,size,modified,target,stage,serial FROM entries WHERE job=? ORDER BY id",
+    db.rawQuery("SELECT id,parent,source,name,dir,size,modified,target,stage,serial,digest FROM entries WHERE job=? ORDER BY id",
       arrayOf(job.id)).use { rows ->
       while (rows.moveToNext()) {
         ready()
-        if (!rows.isNull(7)) continue
         val id = rows.getLong(0)
         val item = Entry(rows.getString(2).toUri(), rows.getString(3), rows.getInt(4) == 1, rows.getLong(5), rows.getLong(6))
+        val saved = rows.getString(7)?.toUri()
+        val expected = if (rows.isNull(10)) null else rows.getBlob(10)
         if (!item.directory) progress = progress.copy(index = index++, file = item.name)
         val before = copied
         try {
@@ -413,21 +441,36 @@ private class Session(
             folder = loadFolder(parent)
           }
           val dir = folder ?: continue
+          unchanged(item)
+          if (saved != null) {
+            if (dir.verified(saved, item, rows.getString(9), expected)) {
+              if (!item.directory) {
+                copied += item.size.coerceAtLeast(0)
+                previous = copied
+                publish(true)
+              }
+              errors = 0
+              continue
+            }
+            db.execSQL("UPDATE entries SET target=NULL,serial=NULL WHERE id=?", arrayOf(id))
+          }
           if (!rows.isNull(8)) {
             val partial = rows.getString(8).toUri()
             val marker = ".fenox-${job.id}-$id.part"
             dir.clean(partial, marker, rows.getString(9))
           }
           val name = dir.name(item)
-          val target = if (item.directory) dir.create(name, Document.MIME_TYPE_DIR) else copy(id, item, dir, name)
+          val (target, hash) = if (item.directory) dir.create(name, Document.MIME_TYPE_DIR) to null
+            else copy(id, item, dir, name, expected)
           val serial = if (target.local && item.directory) checkNotNull(stamp(target.file.path, true)) else null
-          db.execSQL("UPDATE entries SET target=?,serial=?,stage=NULL WHERE id=?", arrayOf<Any?>(target.toString(), serial, id))
+          db.execSQL("UPDATE entries SET target=?,serial=?,stage=NULL,digest=? WHERE id=?",
+            arrayOf<Any?>(target.toString(), serial, hash, id))
           errors = 0
           publish(false)
         } catch (error: Exception) {
           copied = before
           previous = copied
-          if (cancelled()) throw error
+          if (cancelled() || saved != null || error is Changed) throw error
           if (++errors % 3 == 0) inspect(job.provider)
         }
       }
@@ -448,8 +491,9 @@ private class Session(
       } else emptyList()
       DeviceCopies.forget(context, job.id)
       PasteResult(completedSources = listOf(job.name), completedDestinations = paths, verified = true)
-    } catch (_: Exception) {
+    } catch (error: Exception) {
       if (cancelled()) PasteResult(stopped = true)
+      else if (error is Changed) PasteResult(failed = listOf(PasteFailure(job.name, PasteIssue.Changed)))
       else PasteResult(failed = listOf(PasteFailure(job.name, PasteIssue.Failed)))
     }
   }

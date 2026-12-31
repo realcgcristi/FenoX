@@ -101,7 +101,7 @@ internal fun DeviceRetries(folder: Uri?) {
             Text(target, style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
             val pending = stringResource(R.string.verify_pending) + if (job.remaining > 0) " · " + job.remaining else ""
-            val done = if (job.verified > 0) "    " + stringResource(R.string.verify_passed) + " · " + job.verified else ""
+            val done = if (job.verified > 0) "    " + stringResource(R.string.verify_copied) + " · " + job.verified else ""
             Text(pending + done, style = MaterialTheme.typography.bodySmall)
           }
           IconButton(enabled = !busy, onClick = {
