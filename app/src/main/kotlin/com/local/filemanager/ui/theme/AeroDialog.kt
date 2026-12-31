@@ -1,7 +1,5 @@
 package com.local.filemanager.ui.theme
 
-import android.os.Build
-import android.view.WindowManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -22,14 +20,12 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.key.*
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
 import com.local.filemanager.R
 import com.local.filemanager.ui.icons.AeroIcon
 
@@ -49,22 +45,6 @@ internal fun AeroDialog(
     DialogBars()
     val colors = MaterialTheme.colorScheme
     val opacity = LocalWindowAlpha.current
-    val window = (LocalView.current.parent as? DialogWindowProvider)?.window
-    DisposableEffect(window, opacity) {
-      if (window == null || opacity == 1f) return@DisposableEffect onDispose {}
-      val previous = window.attributes.dimAmount
-      window.setDimAmount(.38f)
-      if (Build.VERSION.SDK_INT >= 31) {
-        window.attributes = window.attributes.apply {
-          flags = flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
-          blurBehindRadius = 16
-        }
-      }
-      onDispose {
-        window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-        window.setDimAmount(previous)
-      }
-    }
     val animate = LocalMotion.current
     val opening = remember { Animatable(if (animate) 0f else 1f) }
     LaunchedEffect(animate) {
