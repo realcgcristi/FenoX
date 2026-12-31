@@ -274,6 +274,7 @@ internal fun Preferences(
                 Preference(R.string.settings_language, "language", languages),
                 Preference(R.string.ocr_packs, "text") { panel { OcrLanguages(it) } },
                 Preference(R.string.shortcuts, "tags") { panel { KeyboardHelp(it) } },
+                Preference(R.string.setup_title, "drive") { panel { Setup(it) } },
               ))
               Text(language.label(), Modifier.padding(horizontal = 16.dp), color = if (wii) Color.White else colors.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall)

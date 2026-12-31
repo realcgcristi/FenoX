@@ -464,6 +464,7 @@ internal fun AeroSettings(
             }
             Control(R.string.toolbar, "Tune") { panel { CustomizeToolbar(prefs, it) } }
             Control(R.string.shortcuts, "Keyboard") { panel { KeyboardHelp(it) } }
+            Control(R.string.setup_title, "Restore") { panel { Setup(it) } }
           }
         }
       }

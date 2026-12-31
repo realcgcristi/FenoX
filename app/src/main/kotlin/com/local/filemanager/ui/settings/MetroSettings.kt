@@ -241,6 +241,7 @@ internal fun MetroSettings(
             Link(R.string.ocr_packs, pack?.native() ?: stringResource(R.string.loading)) { panel { OcrLanguages(it) } }
             Link(R.string.toolbar) { panel { CustomizeToolbar(prefs, it) } }
             Link(R.string.shortcuts) { panel { KeyboardHelp(it) } }
+            Link(R.string.setup_title) { panel { Setup(it) } }
           } else {
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(R.string.settings_version, version), color = colors.onSurfaceVariant)

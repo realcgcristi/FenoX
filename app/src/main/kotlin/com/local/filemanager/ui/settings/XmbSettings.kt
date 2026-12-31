@@ -56,6 +56,7 @@ internal fun XmbSettings(
       pack?.native() ?: stringResource(R.string.loading)) { panel { OcrLanguages(it) } },
     ChannelItem(stringResource(R.string.toolbar), R.drawable.xmb_setting) { panel { CustomizeToolbar(prefs, it) } },
     ChannelItem(stringResource(R.string.shortcuts), R.drawable.xmb_accessory) { panel { KeyboardHelp(it) } },
+    ChannelItem(stringResource(R.string.setup_title), R.drawable.xmb_savedata) { panel { Setup(it) } },
   ))
   val about = Channel(R.string.settings_about, R.drawable.xmb_tex_info, listOf(
     ChannelItem(stringResource(R.string.whats_new), R.drawable.xmb_whatsnew,

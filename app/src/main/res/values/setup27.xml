@@ -1,0 +1,34 @@
+<resources>
+  <string name="setup_title">Backup and restore</string>
+  <string name="setup_export">Export setup</string>
+  <string name="setup_open">Open a setup file</string>
+  <string name="setup_apply">Import selected</string>
+  <string name="setup_review">Review this setup</string>
+  <string name="setup_intro">Choose what to save in one readable JSON file. Keep it private. Bookmarks can include folder names, and smart folders can include saved search text.</string>
+  <string name="setup_exclusions">Passwords, accounts, connections, permissions, history and file contents stay out of the backup.</string>
+  <string name="setup_merge">Selected settings and toolbars replace yours. Existing names and bookmarks are kept. Missing local folders or required tags are skipped.</string>
+  <string name="setup_appearance">Theme, colors, sound and motion</string>
+  <string name="setup_tools">Toolbars and home shortcuts</string>
+  <string name="setup_options">Media grid and editor settings</string>
+  <string name="setup_colors">Syntax colors on</string>
+  <string name="setup_plain">Syntax colors off</string>
+  <string name="setup_tags">Tags and colors</string>
+  <string name="setup_tags_note">File assignments and Android picker access stay on this device.</string>
+  <string name="setup_folders_note">Include your tags if a saved search uses them.</string>
+  <string name="setup_presets">Rename presets</string>
+  <string name="setup_drives">Connected folder names</string>
+  <string name="setup_drives_note">Choose each device or provider folder again after importing. No addresses or access grants are copied.</string>
+  <string name="setup_relink">Reconnect folders</string>
+  <string name="setup_count">%1$s (%2$d)</string>
+  <string name="setup_saved">Setup exported</string>
+  <string name="setup_empty">There’s nothing to save in the selected groups.</string>
+  <string name="setup_incomplete">Couldn’t finish importing. Review the selected settings before trying again.</string>
+  <string name="setup_defaults">Use defaults</string>
+  <string name="setup_restored">Setup imported</string>
+  <string name="setup_skipped">Existing or unavailable items skipped · %1$d</string>
+  <string name="setup_invalid">This file is invalid, too large or from an unsupported version. No changes were made.</string>
+  <string name="setup_failed">Couldn’t save the setup. Check access and available space.</string>
+  <string name="setup_unavailable">Couldn’t open this file. Check access and try again.</string>
+  <string name="setup_diagnostics">Preview diagnostics</string>
+  <string name="setup_diagnostics_note">Only the details shown here will be shared. No logs, paths, files or device identifiers are included.</string>
+</resources>

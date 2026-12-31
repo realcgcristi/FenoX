@@ -30,6 +30,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.BlurOff
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.SettingsBackupRestore
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Keyboard
 import com.local.filemanager.ui.browser.KeyboardHelp
@@ -165,7 +166,7 @@ internal fun SettingsContent(
   val prefs = remember(context) { SettingsStore.get(context) }
   val compact by prefs.compact.collectAsStateWithLifecycle()
   val panel = LocalPanel.current
-  val rows = if (glass) 7 else 6
+  val rows = if (glass) 8 else 7
   if (com.local.filemanager.ui.theme.LocalAqua.current) {
     Preferences(themeMode, transitionMode, appLanguage, versionName, onSelectTheme, onSelectTransition,
       onOpenLanguages, onBack, modifier, prefs)
@@ -222,7 +223,7 @@ internal fun SettingsContent(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = compact,
         onCheckedChange = prefs::compact,
-        shapes = settingShapes(rows - 6, rows, paired = true),
+        shapes = settingShapes(rows - 7, rows, paired = true),
         colors = colors,
         leadingContent = { SettingIcon(Icons.Rounded.DensitySmall) },
         supportingContent = { Text(stringResource(R.string.compact_description)) },
@@ -233,7 +234,7 @@ internal fun SettingsContent(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = fade,
         onCheckedChange = { onSelectTransition(if (it) TransitionMode.Fade else TransitionMode.Instant) },
-        shapes = settingShapes(rows - 5, rows, paired = true),
+        shapes = settingShapes(rows - 6, rows, paired = true),
         colors = colors,
         leadingContent = { SettingIcon(Icons.Rounded.Animation) },
         supportingContent = {
@@ -245,7 +246,7 @@ internal fun SettingsContent(
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = onOpenLanguages,
-        shapes = settingShapes(rows - 4, rows, paired = true),
+        shapes = settingShapes(rows - 5, rows, paired = true),
         colors = colors,
         leadingContent = { SettingIcon(Icons.Rounded.Translate) },
         supportingContent = { Text(appLanguage.label()) },
@@ -254,7 +255,7 @@ internal fun SettingsContent(
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = { panel { close -> OcrLanguages(close) } },
-        shapes = settingShapes(rows - 3, rows, paired = true),
+        shapes = settingShapes(rows - 4, rows, paired = true),
         colors = colors,
         leadingContent = { SettingIcon(Icons.Rounded.DocumentScanner) },
         supportingContent = { Text(language?.native() ?: stringResource(R.string.loading)) },
@@ -264,7 +265,7 @@ internal fun SettingsContent(
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = { panel { close -> CustomizeToolbar(prefs, close) } },
-        shapes = settingShapes(rows - 2, rows, paired = true),
+        shapes = settingShapes(rows - 3, rows, paired = true),
         colors = colors,
         leadingContent = { SettingIcon(Icons.Rounded.Tune) },
         trailingContent = { ChevronRightGlyph() },
@@ -272,11 +273,20 @@ internal fun SettingsContent(
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape),
         onClick = { panel { close -> KeyboardHelp(close) } },
-        shapes = settingShapes(rows - 1, rows, paired = true),
+        shapes = settingShapes(rows - 2, rows, paired = true),
         colors = colors,
         leadingContent = { SettingIcon(Icons.Rounded.Keyboard) },
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.shortcuts)) }
+      if (dots) Spacer(Modifier.height(10.dp))
+      SegmentedListItem(
+        modifier = Modifier.crystal(rowShape),
+        onClick = { panel { Setup(it) } },
+        shapes = if (dots) settingShapes(0, 1) else settingShapes(rows - 1, rows),
+        colors = colors,
+        leadingContent = { SettingIcon(Icons.Rounded.SettingsBackupRestore) },
+        trailingContent = { ChevronRightGlyph() },
+      ) { Text(stringResource(R.string.setup_title)) }
     }
 
     Heading(R.string.settings_about)

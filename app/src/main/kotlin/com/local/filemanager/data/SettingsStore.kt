@@ -492,6 +492,25 @@ class SettingsStore private constructor(context: Context) {
     _mediaGridColumns.value = clamped
   }
 
+  internal fun restore(folders: List<SmartFolder>, links: List<String>, layout: HomeLayout) {
+    val updated = _folders.value + folders
+    val saved = _bookmarks.value + links
+    prefs.edit {
+      if (folders.isNotEmpty()) putString("smart_folders", JSONArray(updated.map {
+        JSONObject().put("id", it.id).put("title", it.title).put("query", it.query).toString()
+      }).toString())
+      if (links.isNotEmpty()) putString(KEY_BOOKMARKS, JSONArray(saved).toString())
+      if (_home.value != layout) {
+        putString("home_order", JSONArray(layout.order).toString())
+        putString("home_pins", JSONArray(layout.pins).toString())
+        putStringSet("home_hidden", layout.hidden)
+      }
+    }
+    _folders.value = updated
+    _bookmarks.value = saved
+    _home.value = layout
+  }
+
   /** Adds [path] to the bookmarks; returns false when it was already bookmarked. */
   fun addBookmark(path: String): Boolean {
     val current = _bookmarks.value
