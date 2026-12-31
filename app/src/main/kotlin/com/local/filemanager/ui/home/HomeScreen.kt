@@ -280,6 +280,8 @@ internal fun HomeContent(
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Luna -> Luna(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      Style.Ios6 -> Ios6(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Palm -> Palm(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       else -> Desktop(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,

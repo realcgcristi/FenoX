@@ -67,6 +67,7 @@ private fun wii(name: String) = when (name) {
 
 @Composable
 internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
+  if (style == Style.Ios6) return IosIcon(name, modifier)
   val image = when (style) {
     Style.Vita -> vita(name)
     Style.ThreeDS -> ds(name)
