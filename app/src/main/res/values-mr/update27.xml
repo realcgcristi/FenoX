@@ -29,6 +29,7 @@
     <string name="file_drop">%1$s येथे कॉपी करण्यासाठी सोडा</string>
     <string name="file_drag">निवडलेल्या आयटमची संख्या दाबून धरून दुसऱ्या ॲपमध्ये ड्रॅग करा किंवा शेअर करा निवडा.</string>
     <string name="keyboard_extend">निवड वाढवा</string>
+    <string name="new_wii_drag">पेज बदलण्यासाठी Wii चॅनल दाबून ठेवा आणि कडेपर्यंत ड्रॅग करा</string>
     <string name="wii_previews">चॅनेलचे पूर्वावलोकन</string>
     <string name="new_theme_music">थीम बदलल्यानंतर आता मेनूतील संगीत पुन्हा सुरू करावे लागत नाही</string>
     <string name="new_music">मेनूचे संगीत आणि आवाज स्वतंत्रपणे सुरू किंवा बंद करा</string>

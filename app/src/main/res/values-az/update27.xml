@@ -29,6 +29,7 @@
     <string name="file_drop">%1$s məkanına kopyalamaq üçün buraxın</string>
     <string name="file_drag">Seçilənlərin sayını basıb saxlayaraq başqa tətbiqə sürüşdürün və ya Paylaş seçin.</string>
     <string name="keyboard_extend">Seçimi genişləndir</string>
+    <string name="new_wii_drag">Səhifəni dəyişmək üçün Wii kanalına basıb saxlayın və kənara sürükləyin</string>
     <string name="wii_previews">Kanal önizləmələri</string>
     <string name="new_theme_music">Mövzunu dəyişəndə artıq menyu musiqisini yenidən aktivləşdirməyə ehtiyac yoxdur</string>
     <string name="new_music">Menyu musiqisini və səsləri ayrı-ayrılıqda aktiv edin və ya söndürün</string>

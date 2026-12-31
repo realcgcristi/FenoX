@@ -29,6 +29,7 @@
     <string name="file_drop">Puštěním zkopírujete do %1$s</string>
     <string name="file_drag">Podržte počet vybraných položek a přetáhněte ho do jiné aplikace nebo zvolte Sdílet.</string>
     <string name="keyboard_extend">Rozšířit výběr</string>
+    <string name="new_wii_drag">Pokud chcete přejít na jinou stránku, podržte kanál Wii a přetáhněte ho k okraji</string>
     <string name="wii_previews">Náhledy kanálů</string>
     <string name="new_theme_music">Po změně motivu už nemusíte znovu zapínat hudbu v nabídce</string>
     <string name="new_music">hudbu a zvuky nabídky můžeš zapínat zvlášť</string>

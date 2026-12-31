@@ -29,6 +29,7 @@
     <string name="file_drop">Αφήστε για αντιγραφή στο %1$s</string>
     <string name="file_drag">Πατήστε παρατεταμένα τον αριθμό επιλεγμένων στοιχείων και σύρετέ τον σε άλλη εφαρμογή ή επιλέξτε Κοινοποίηση.</string>
     <string name="keyboard_extend">Επέκταση επιλογής</string>
+    <string name="new_wii_drag">Κράτησε πατημένο ένα κανάλι Wii και σύρε το στην άκρη για να αλλάξεις σελίδα</string>
     <string name="wii_previews">Προεπισκοπήσεις καναλιών</string>
     <string name="new_theme_music">Όταν αλλάζεις θέμα, δεν χρειάζεται πια να ενεργοποιείς ξανά τη μουσική του μενού</string>
     <string name="new_music">Ενεργοποίησε χωριστά τη μουσική και τους ήχους του μενού</string>

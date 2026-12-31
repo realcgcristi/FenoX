@@ -151,6 +151,22 @@ class SettingsStore private constructor(context: Context) {
     get() = prefs.getBoolean("wii_compact", false)
     set(value) { prefs.edit { putBoolean("wii_compact", value) } }
 
+  private val _channels = MutableStateFlow(readList("wii_channels"))
+  internal val channels = _channels.asStateFlow()
+
+  internal fun channels(slots: List<String>) {
+    val next = slots.dropLastWhile { it.isEmpty() }
+    if (next == _channels.value) return
+    prefs.edit {
+      if (next.isEmpty()) remove("wii_channels") else putString("wii_channels", JSONArray(next).toString())
+    }
+    _channels.value = next
+  }
+
+  private fun unplace(key: String) {
+    if (key in _channels.value) channels(_channels.value.map { if (it == key) "" else it })
+  }
+
   var wiiPreview: Boolean
     get() = prefs.getBoolean("wii_preview", true)
     set(value) { prefs.edit { putBoolean("wii_preview", value) } }
@@ -215,6 +231,7 @@ class SettingsStore private constructor(context: Context) {
     keep("home_order", _home.value.order)
     keep("home_pins", _home.value.pins)
     keep("home_hidden", _home.value.hidden)
+    keep("wii_channels", _channels.value)
     runCatching {
       val saved = JSONArray(tabs)
       for (i in 0 until saved.length()) {
@@ -268,6 +285,10 @@ class SettingsStore private constructor(context: Context) {
         }
       }
 
+      val channels = _channels.value.map { path ->
+        if (path.startsWith('/') && "wii_channels:$path" !in savedLinks) move(path) else path
+      }
+      if (channels != _channels.value) editor.putString("wii_channels", JSONArray(channels).toString())
       val bookmarks = paths(_bookmarks.value, KEY_BOOKMARKS)
       val destinations = paths(_destinations.value, "recent_destinations").filterNot { "/." in it }
       if (bookmarks != _bookmarks.value) editor.putString(KEY_BOOKMARKS, JSONArray(bookmarks).toString())
@@ -311,6 +332,7 @@ class SettingsStore private constructor(context: Context) {
         if (saved.toString() != rules) editor.putString("download_rules", saved.toString())
       }
       editor.apply()
+      _channels.value = channels
       _bookmarks.value = bookmarks
       _destinations.value = destinations
       _home.value = updated
@@ -361,6 +383,33 @@ class SettingsStore private constructor(context: Context) {
   val home = _home.asStateFlow()
 
   fun home(layout: HomeLayout) {
+    val old = _home.value
+    if (_channels.value.isNotEmpty()) {
+      val slots = _channels.value.toMutableList()
+      fun order(keys: List<String>) {
+        val members = keys.toSet()
+        val indices = slots.indices.filter { slots[it] in members }
+        val present = indices.map { slots[it] }.toSet()
+        val sorted = keys.filter { it in present }
+        indices.zip(sorted) { index, key -> slots[index] = key }
+      }
+      if (layout.order != old.order) order(layout.order)
+      if (layout.pins != old.pins) {
+        for (key in (layout.pins - old.pins.toSet()).asReversed()) {
+          val index = slots.indexOf(key)
+          if (index >= 0) slots[index] = ""
+          if (slots.size < 2) slots.add("")
+          val other = slots[1]
+          slots[1] = key
+          if (other.isNotEmpty()) {
+            val free = slots.indexOf("")
+            if (free >= 0) slots[free] = other else slots.add(other)
+          }
+        }
+        order(layout.pins)
+      }
+      channels(slots)
+    }
     prefs.edit()
       .putString("home_order", JSONArray(layout.order).toString())
       .putString("home_pins", JSONArray(layout.pins).toString())
@@ -383,6 +432,7 @@ class SettingsStore private constructor(context: Context) {
     val next = current.toMutableList()
     if (remove) {
       next.removeAll { it.id == folder.id }
+      unplace(folder.id)
       val layout = home.value
       home(layout.copy(order = layout.order - folder.id, pins = layout.pins - folder.id, hidden = layout.hidden - folder.id))
     } else if (existing < 0) {
@@ -550,6 +600,7 @@ class SettingsStore private constructor(context: Context) {
     val current = _bookmarks.value
     if (path !in current) return
     val updated = current - path
+    unplace(path)
     val layout = _home.value
     if (path in layout.order || path in layout.pins || path in layout.hidden) {
       home(layout.copy(order = layout.order - path, pins = layout.pins - path, hidden = layout.hidden - path))
@@ -578,7 +629,7 @@ class SettingsStore private constructor(context: Context) {
       buildList {
         for (index in 0 until array.length()) {
           val path = array.optString(index)
-          if (path.isNotEmpty() && path !in this) add(path)
+          if (key == "wii_channels" || (path.isNotEmpty() && path !in this)) add(path)
         }
       }
     }.getOrDefault(emptyList())

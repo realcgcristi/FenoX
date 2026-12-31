@@ -30,6 +30,7 @@
     <string name="file_drop">Deixeu anar per copiar a %1$s</string>
     <string name="file_drag">Manteniu premut el nombre d’elements seleccionats i arrossegueu-lo a una altra aplicació o trieu Comparteix.</string>
     <string name="keyboard_extend">Amplia la selecció</string>
+    <string name="new_wii_drag">Mantén premut un canal de la Wii i arrossega’l fins a la vora per canviar de pàgina</string>
     <string name="wii_previews">Previsualitzacions dels canals</string>
     <string name="new_theme_music">Ja no cal que tornis a activar la música del menú quan canvies de tema</string>
     <string name="new_music">activa o desactiva per separat la música i els sons del menú</string>

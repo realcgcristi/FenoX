@@ -30,6 +30,7 @@
     <string name="file_drop">Atlaidiet, lai kopētu uz %1$s</string>
     <string name="file_drag">Pieskarieties atlasīto vienumu skaitam, turiet un velciet to uz citu lietotni vai izvēlieties Kopīgot.</string>
     <string name="keyboard_extend">Paplašināt atlasi</string>
+    <string name="new_wii_drag">Lai pārslēgtu lapu, turiet nospiestu Wii kanālu un velciet to līdz malai</string>
     <string name="wii_previews">Kanālu priekšskatījumi</string>
     <string name="new_theme_music">Pēc motīva maiņas vairs nav atkārtoti jāieslēdz izvēlnes mūzika</string>
     <string name="new_music">izvēlnes mūziku un skaņas var ieslēgt atsevišķi</string>

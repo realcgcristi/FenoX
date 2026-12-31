@@ -29,6 +29,7 @@
     <string name="file_drop">%1$s ичине көчүрүү үчүн коё бериңиз</string>
     <string name="file_drag">Тандалгандардын санын басып кармап, башка колдонмого сүйрөңүз же «Бөлүшүүнү» тандаңыз.</string>
     <string name="keyboard_extend">Тандоону кеңейтүү</string>
+    <string name="new_wii_drag">Баракты алмаштыруу үчүн Wii каналын басып кармап, четине сүйрөңүз</string>
     <string name="wii_previews">Каналдарды алдын ала көрүү</string>
     <string name="new_theme_music">Теманы алмаштырганда менюдагы музыканы кайра күйгүзүүнүн кереги жок</string>
     <string name="new_music">Меню музыкасын жана үндөрүн өз-өзүнчө күйгүзүп же өчүрүңүз</string>

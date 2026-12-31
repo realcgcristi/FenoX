@@ -29,6 +29,7 @@
     <string name="file_drop">%1$s වෙත පිටපත් කිරීමට මෙහි අතහරින්න</string>
     <string name="file_drag">තෝරාගත් අයිතම ගණන ඔබාගෙන වෙනත් යෙදුමකට අදින්න හෝ බෙදාගන්න තෝරන්න.</string>
     <string name="keyboard_extend">තේරීම පුළුල් කරන්න</string>
+    <string name="new_wii_drag">පිටුව මාරු කිරීමට Wii නාලිකාවක් ඔබාගෙන කෙළවරට අදින්න</string>
     <string name="wii_previews">නාලිකා පෙරදසුන්</string>
     <string name="new_theme_music">තේමාව මාරු කළ විට දැන් මෙනු සංගීතය නැවත ක්‍රියාත්මක කිරීමට අවශ්‍ය නැහැ</string>
     <string name="new_music">මෙනු සංගීතය සහ ශබ්ද වෙන වෙනම සක්‍රිය හෝ අක්‍රිය කරන්න</string>

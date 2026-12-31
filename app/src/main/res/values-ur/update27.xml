@@ -29,6 +29,7 @@
     <string name="file_drop">%1$s میں کاپی کرنے کے لیے یہاں چھوڑیں</string>
     <string name="file_drag">منتخب اشیا کی تعداد دبا کر رکھیں اور اسے دوسری ایپ میں گھسیٹیں یا شیئر کرنے کا اختیار چنیں۔</string>
     <string name="keyboard_extend">انتخاب بڑھائیں</string>
+    <string name="new_wii_drag">صفحہ بدلنے کے لیے Wii چینل کو دبا کر رکھیں اور کنارے تک کھینچیں</string>
     <string name="wii_previews">چینلز کا پیش منظر</string>
     <string name="new_theme_music">تھیم بدلنے پر اب مینیو کی موسیقی دوبارہ آن کرنے کی ضرورت نہیں</string>
     <string name="new_music">مینو کی موسیقی اور آوازوں کو الگ الگ آن یا آف کریں</string>

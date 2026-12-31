@@ -30,6 +30,7 @@
     <string name="file_drop">Askatu hemen kopiatzeko · %1$s</string>
     <string name="file_drag">Luze sakatu hautatutako elementuen kopurua eta arrastatu beste aplikazio batera, edo aukeratu Partekatu.</string>
     <string name="keyboard_extend">Zabaldu hautapena</string>
+    <string name="new_wii_drag">Orriz aldatzeko, luze sakatu Wii kanal bat eta arrastatu ertzera</string>
     <string name="wii_previews">Kanalen aurrebistak</string>
     <string name="new_theme_music">Gaia aldatzean ez duzu menuko musika berriro aktibatu behar</string>
     <string name="new_music">aktibatu edo desaktibatu menuko musika eta soinuak bereizita</string>

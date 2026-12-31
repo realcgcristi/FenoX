@@ -30,6 +30,7 @@
     <string name="file_drop">Lëshoje për ta kopjuar te %1$s</string>
     <string name="file_drag">Mbaje shtypur numrin e elementeve të zgjedhura dhe tërhiqe te një aplikacion tjetër ose zgjidh Ndaj.</string>
     <string name="keyboard_extend">Zgjero përzgjedhjen</string>
+    <string name="new_wii_drag">Mbaje shtypur një kanal Wii dhe tërhiqe te skaji për të ndërruar faqen</string>
     <string name="wii_previews">Pamje paraprake e kanaleve</string>
     <string name="new_theme_music">Kur ndryshon temën, nuk ke më nevojë të riaktivizosh muzikën e menysë</string>
     <string name="new_music">aktivizo ose çaktivizo veçmas muzikën dhe tingujt e menysë</string>

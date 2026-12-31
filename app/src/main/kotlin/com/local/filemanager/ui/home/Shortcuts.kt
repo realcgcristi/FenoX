@@ -221,8 +221,13 @@ internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, comp
   val layout = shortcuts.layout
   val aqua = LocalAqua.current
   if (aqua) {
+    val wii = if (LocalConsole.current == Style.Wii) SettingsStore.get(LocalContext.current) else null
+    val positioned = wii?.channels?.collectAsStateWithLifecycle()?.value?.isNotEmpty() == true
     AquaWindow({ editing = false }, { Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis) }, {
-      AquaTool(R.string.home_reset, { shortcuts.save(HomeLayout()) }, layout != HomeLayout()) {
+      AquaTool(R.string.home_reset, {
+        wii?.channels(emptyList())
+        shortcuts.save(HomeLayout())
+      }, positioned || layout != HomeLayout()) {
         Icon(Icons.Rounded.Restore, null)
       }
       ActionButton({ editing = false }) { Text(stringResource(android.R.string.ok)) }

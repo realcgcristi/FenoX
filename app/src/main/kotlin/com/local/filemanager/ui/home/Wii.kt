@@ -6,9 +6,13 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.interaction.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.GenericShape
@@ -30,6 +34,13 @@ import androidx.compose.ui.draw.*
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -106,9 +117,22 @@ internal fun Wii(
   var preview by remember { mutableStateOf(prefs.wiiPreview) }
   var selected by (LocalWiiChannel.current ?: rememberSaveable { mutableStateOf<String?>(null) })
   val homebrew = HomeLink(null, "The Homebrew Channel", Icons.Rounded.Settings, "", homebrewKey) { selected = launchKey }
-  val channels = (listOf(storage) + links.pinned + links.categories + links.actions + find +
+  val placed by prefs.channels.collectAsStateWithLifecycle()
+  val defaults = (listOf(storage) + links.pinned + links.categories + links.actions + find +
     listOfNotNull(links.analysis) + links.folders + links.sections.getValue(R.string.bookmarks) + links.network)
     .toMutableList().apply { add(3.coerceAtMost(size), homebrew) }
+  val slots = arrange(defaults, placed)
+  val channels = slots.filterNotNull()
+  fun swap(from: Int, to: Int) {
+    if (from == to || to < 0 || slots.getOrNull(from) == null) return
+    val keys = MutableList(maxOf(slots.size, to + 1)) { slots.getOrNull(it)?.key.orEmpty() }
+    java.util.Collections.swap(keys, from, to)
+    prefs.channels(keys)
+  }
+  fun direct(link: HomeLink) = !preview && link.key != homebrewKey && link.key != searchKey
+  fun select(link: HomeLink) {
+    if (link.key == searchKey) search() else selected = link.key
+  }
   val motion = LocalMotion.current
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   com.local.filemanager.ui.theme.gate(selected)
@@ -138,7 +162,7 @@ internal fun Wii(
       val headroom = minOf(if (landscape) maxHeight * .066f else maxHeight * .041f,
         (available - 53.dp * rows).coerceAtLeast(0.dp))
       val count = rows * columns
-      val pager = rememberPagerState { maxOf(4, (channels.size + count - 1) / count) }
+      val pager = rememberPagerState { maxOf(4, (slots.size + count - 1) / count) }
       com.local.filemanager.ui.theme.ticks { pager.settledPage }
       val scope = rememberCoroutineScope()
       fun turn(index: Int) {
@@ -147,7 +171,7 @@ internal fun Wii(
         }
       }
       fun origin(key: String?): TransformOrigin {
-        val index = channels.indexOfFirst { it.key == if (key == launchKey) homebrewKey else key }
+        val index = slots.indexOfFirst { it?.key == if (key == launchKey) homebrewKey else key }
         if (index < 0) return TransformOrigin(if (rtl) .9f else .1f, .94f)
         val x = .081f + .838f * (index % columns + .5f) / columns
         val y = (index % count / columns + .5f) / rows
@@ -182,10 +206,28 @@ internal fun Wii(
             if (index > 0) ({ selected = channels[index - 1].key }) else null,
             if (index < channels.lastIndex) ({ selected = channels[index + 1].key }) else null)
           else -> Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.width(width).weight(1f).padding(top = headroom, bottom = gap)) {
+            val lift = remember(columns, rows, width, available) { Lift() }
+            BackHandler(lift.source >= 0) { lift.cancel() }
+            LaunchedEffect(lift.edge, pager.settledPage) {
+              val next = pager.settledPage + lift.edge
+              if (lift.edge != 0 && next in 0 until pager.pageCount) {
+                delay(if (lift.turns == 0) 560 else 1050)
+                lift.turns++
+                lift.target = -1
+                turn(next)
+              }
+            }
+            Box(Modifier.width(width).weight(1f).padding(top = headroom, bottom = gap)
+              .arrange(lift, pager, slots, count, rtl, margin, { link ->
+                if (direct(link)) select(link) else link.open()
+              }, ::swap)) {
               HorizontalPager(pager, Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = margin)) { page ->
                 val moving = motion && page == pager.settledPage && !pager.isScrollInProgress
-                val blanks = page * count + count > channels.size
+                val first = page * count
+                DisposableEffect(lift, first) {
+                  onDispose { repeat(count) { lift.cells.remove(first + it) } }
+                }
+                val blanks = (first until first + count).any { slots.getOrNull(it) == null }
                 val snow = if (blanks) ImageBitmap.imageResource(R.drawable.wii27_channel_spritesheet) else null
                 val noise = remember { mutableIntStateOf(0) }
                 LaunchedEffect(moving, blanks) {
@@ -196,7 +238,7 @@ internal fun Wii(
                 }
                 val glint = remember { Animatable(-1f) }
                 LaunchedEffect(moving) {
-                  if (moving && page * count < channels.size) {
+                  if (moving && first < slots.size) {
                     glint.snapTo(-1f)
                     glint.animateTo(columns + .5f, tween(1250, easing = LinearEasing))
                   }
@@ -208,12 +250,24 @@ internal fun Wii(
                       repeat(columns) { col ->
                         if (fold?.vertical == true && col == columns / 2) Spacer(Modifier.width(fold.gap))
                         val i = row * columns + col
-                        val channel = channels.getOrNull(page * count + i)
-                        val slot = Modifier.weight(1f).fillMaxHeight().padding(gap)
-                        if (channel == null) Static(slot, requireNotNull(snow), noise, i)
-                        else Channel(channel, disk.usedPercent, slot, glint, col, row, page == pager.currentPage,
-                          !preview && channel.key != homebrewKey && channel.key != searchKey) {
-                          if (channel.key == searchKey) search() else selected = channel.key
+                        val index = first + i
+                        val channel = slots.getOrNull(index)
+                        Box(Modifier.weight(1f).fillMaxHeight().onGloballyPositioned { lift.cells[index] = it }) {
+                          val slot = Modifier.matchParentSize().padding(gap)
+                          if (channel == null) Static(slot, requireNotNull(snow), noise, i)
+                          else {
+                            val up = stringResource(R.string.home_up, channel.title)
+                            val down = stringResource(R.string.home_down, channel.title)
+                            val actions = Modifier.semantics {
+                              customActions = buildList {
+                                if (index > 0) add(CustomAccessibilityAction(up) { swap(index, index - 1); true })
+                                if (index + 1 < pager.pageCount * count) add(CustomAccessibilityAction(down) { swap(index, index + 1); true })
+                              }
+                            }
+                            Channel(channel, disk.usedPercent, slot.then(actions).alpha(if (lift.source == index) .24f else 1f),
+                              glint, col, row, page == pager.currentPage, direct(channel)) { select(channel) }
+                          }
+                          if (lift.target == index) Art(R.drawable.wii27_channel_hover, slot)
                         }
                       }
                     }
@@ -223,6 +277,7 @@ internal fun Wii(
               val page = pager.currentPage
               if (page > 0) WiiArrow(false, Modifier.align(Alignment.CenterStart), margin) { turn(page - 1) }
               if (page < pager.pageCount - 1) WiiArrow(true, Modifier.align(Alignment.CenterEnd), margin) { turn(page + 1) }
+              slots.getOrNull(lift.source)?.let { FloatingChannel(it, lift, gap, disk.usedPercent) }
             }
             WiiFooter(footer, landscape, if (access) stats.newFiles.count else 0,
               { selected = optionsKey }, storage.open, { open(HomeCategory.NewFiles) })
@@ -231,6 +286,119 @@ internal fun Wii(
       }
       Notice(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = footer))
     }
+  }
+}
+
+private fun arrange(links: List<HomeLink>, saved: List<String>): List<HomeLink?> {
+  if (saved.isEmpty()) return links
+  val available = links.associateByTo(linkedMapOf()) { it.key }
+  val slots = saved.mapTo(mutableListOf()) { available.remove(it) }
+  val remaining = available.values.iterator()
+  for (i in slots.indices) {
+    if (!remaining.hasNext()) break
+    if (slots[i] == null) slots[i] = remaining.next()
+  }
+  slots.addAll(remaining.asSequence())
+  return slots.dropLastWhile { it == null }
+}
+
+private class Lift {
+  val cells = mutableMapOf<Int, LayoutCoordinates>()
+  var board: LayoutCoordinates? = null
+  var source by mutableIntStateOf(-1)
+  var target by mutableIntStateOf(-1)
+  var edge by mutableIntStateOf(0)
+  var turns = 0
+  var origin = Rect.Zero
+  var delta by mutableStateOf(Offset.Zero)
+
+  fun bounds(i: Int): Rect? {
+    val cell = cells[i]?.takeIf { it.isAttached } ?: return null
+    return board?.takeIf { it.isAttached }?.localBoundingBoxOf(cell, clipBounds = false)
+  }
+
+  fun slot(at: Offset, page: Int, count: Int): Int {
+    val first = page * count
+    return (first until first + count).firstOrNull { bounds(it)?.contains(at) == true } ?: -1
+  }
+
+  fun cancel() {
+    source = -1
+    target = -1
+    edge = 0
+    turns = 0
+    delta = Offset.Zero
+  }
+}
+
+@Composable
+private fun Modifier.arrange(
+  lift: Lift, pager: PagerState, slots: List<HomeLink?>, count: Int, rtl: Boolean, margin: Dp,
+  hold: (HomeLink) -> Unit, swap: (Int, Int) -> Unit,
+): Modifier {
+  val feedback = LocalHapticFeedback.current
+  val current by rememberUpdatedState(slots)
+  val release by rememberUpdatedState(hold)
+  val move by rememberUpdatedState(swap)
+  return onGloballyPositioned { lift.board = it }.pointerInput(lift, pager, slots.map { it?.key }, rtl, margin) {
+    val edge = maxOf(24.dp.toPx(), margin.toPx())
+    awaitEachGesture {
+      val down = awaitFirstDown(requireUnconsumed = false)
+      if (pager.isScrollInProgress) return@awaitEachGesture
+      val start = lift.slot(down.position, pager.currentPage, count)
+      val item = current.getOrNull(start) ?: return@awaitEachGesture
+      val press = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
+      if (pager.isScrollInProgress || lift.slot(press.position, pager.currentPage, count) != start) return@awaitEachGesture
+      lift.origin = lift.bounds(start) ?: return@awaitEachGesture
+      lift.source = start
+      feedback.performHapticFeedback(HapticFeedbackType.LongPress)
+      var moved = false
+      try {
+        while (true) {
+          val event = awaitPointerEvent(PointerEventPass.Initial)
+          val change = event.changes.singleOrNull()?.takeIf { it.id == press.id && !it.isConsumed } ?: break
+          change.consume()
+          if (lift.source != start) break
+          val at = change.position
+          val offset = at - press.position
+          if (!moved && offset.getDistance() > viewConfiguration.touchSlop) moved = true
+          if (moved) {
+            lift.delta = offset
+            lift.edge = when {
+              at.y < 0f || at.y >= size.height -> 0
+              at.x < edge -> if (rtl) 1 else -1
+              at.x >= size.width - edge -> if (rtl) -1 else 1
+              else -> 0
+            }
+            if (lift.edge == 0) lift.turns = 0
+            lift.target = if (pager.isScrollInProgress) -1 else lift.slot(at, pager.currentPage, count)
+          }
+          if (!change.pressed) {
+            if (!moved) release(item)
+            else if (lift.target >= 0 && lift.target != start) {
+              move(start, lift.target)
+              feedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
+            }
+            break
+          }
+        }
+      } finally {
+        lift.cancel()
+      }
+    }
+  }
+}
+
+@Composable
+private fun BoxScope.FloatingChannel(link: HomeLink, lift: Lift, gap: Dp, used: Int) {
+  val area = lift.origin
+  val density = LocalDensity.current
+  val width = with(density) { area.width.toDp() }
+  val height = with(density) { area.height.toDp() }
+  WiiScreen(Modifier.absoluteOffset { (area.topLeft + lift.delta).round() }.size(width, height)
+    .padding(gap).clearAndSetSemantics {}.graphicsLayer { scaleX = 1.06f; scaleY = 1.06f; alpha = .94f }
+    .shadow(10.dp, tv), true) {
+    Broadcast(link, used, Modifier.matchParentSize(), false)
   }
 }
 
@@ -347,9 +515,9 @@ private fun Channel(
   val hold = stringResource(if (direct) R.string.sync_preview else R.string.quick_open)
   WiiScreen(modifier.graphicsLayer { scaleX = zoom; scaleY = zoom }
     .then(if (visible) Modifier else Modifier.alpha(.78f).clearAndSetSemantics {})
-    .combinedClickable(enabled = visible, interactionSource = input, indication = null, role = Role.Button,
-      onLongClickLabel = hold, onLongClick = if (direct) select else link.open, onClick = if (direct) link.open else select)
+    .clickable(input, null, enabled = visible, role = Role.Button, onClick = if (direct) link.open else select)
     .semantics {
+      onLongClick(hold) { if (direct) select() else link.open(); true }
       contentDescription = link.title
       if (link.detail.isNotBlank()) stateDescription = link.detail
     }, lit) {
@@ -738,6 +906,7 @@ private fun Homebrew(
 ) {
   val music by prefs.music.collectAsStateWithLifecycle()
   val sounds by prefs.sounds.collectAsStateWithLifecycle()
+  val placed by prefs.channels.collectAsStateWithLifecycle()
   var choosing by rememberSaveable { mutableStateOf(false) }
   val t by tide(true)
   val air = bubbles()
@@ -754,6 +923,7 @@ private fun Homebrew(
           BrewRow(R.string.action_add_bookmark, Icons.Rounded.BookmarkAdd) { choosing = true }
           Customize(links, trigger = { edit -> BrewRow(R.string.home_customize, Icons.Rounded.Dashboard, click = edit) })
         } else BrewRow(R.string.permission_grant, Icons.Rounded.Storage, click = grant)
+        if (placed.isNotEmpty()) BrewRow(R.string.home_reset, Icons.Rounded.Restore) { prefs.channels(emptyList()) }
         BrewRow(R.string.compact_mode, Icons.Rounded.ViewCompact, compact) { density(!compact) }
       }
       val options: @Composable () -> Unit = {

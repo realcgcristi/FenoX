@@ -29,6 +29,7 @@
     <string name="file_drop">שחרור להעתקה אל %1$s</string>
     <string name="file_drag">אפשר ללחוץ לחיצה ארוכה על מספר הפריטים שנבחרו ולגרור אותו לאפליקציה אחרת או לבחור בשיתוף.</string>
     <string name="keyboard_extend">הרחבת הבחירה</string>
+    <string name="new_wii_drag">כדי לעבור לדף אחר, יש ללחוץ לחיצה ארוכה על ערוץ Wii ולגרור אותו לקצה</string>
     <string name="wii_previews">תצוגה מקדימה של ערוצים</string>
     <string name="new_theme_music">אחרי החלפת ערכת הנושא כבר אין צורך להפעיל מחדש את מוזיקת התפריט</string>
     <string name="new_music">אפשר להפעיל ולכבות בנפרד את המוזיקה ואת צלילי התפריט</string>

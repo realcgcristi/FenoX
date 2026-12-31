@@ -30,6 +30,7 @@
     <string name="file_drop">Déposez ici pour copier dans %1$s</string>
     <string name="file_drag">Appuyez longuement sur le nombre d’éléments sélectionnés et faites-le glisser vers une autre application, ou choisissez « Partager ».</string>
     <string name="keyboard_extend">Étendre la sélection</string>
+    <string name="new_wii_drag">Maintenez une chaîne Wii appuyée et faites-la glisser vers le bord pour changer de page</string>
     <string name="wii_previews">Aperçu des chaînes</string>
     <string name="new_theme_music">Plus besoin de réactiver la musique du menu quand tu changes de thème</string>
     <string name="new_music">active ou coupe séparément la musique et les sons du menu</string>

@@ -29,6 +29,7 @@
     <string name="file_drop">ドロップして %1$s にコピー</string>
     <string name="file_drag">選択件数を長押しして別のアプリにドラッグするか、［共有］を選択してください。</string>
     <string name="keyboard_extend">選択範囲を広げる</string>
+    <string name="new_wii_drag">Wiiチャンネルを長押しして画面の端までドラッグするとページが切り替わります</string>
     <string name="wii_previews">チャンネルのプレビュー</string>
     <string name="new_theme_music">テーマを切り替えても、メニューのBGMをオンにし直す必要がなくなりました</string>
     <string name="new_music">メニューのBGMと効果音を個別にオン・オフできます</string>

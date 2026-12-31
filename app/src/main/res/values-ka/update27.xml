@@ -29,6 +29,7 @@
     <string name="file_drop">გაუშვით აქ დასაკოპირებლად: %1$s</string>
     <string name="file_drag">ხანგრძლივად დააჭირეთ არჩეული ფაილების რაოდენობას და გადაიტანეთ სხვა აპში ან აირჩიეთ გაზიარება.</string>
     <string name="keyboard_extend">მონიშვნის გაფართოება</string>
+    <string name="new_wii_drag">გვერდის შესაცვლელად ხანგრძლივად დააჭირეთ Wii არხს და გადაათრიეთ კიდისკენ</string>
     <string name="wii_previews">არხების წინასწარი ნახვა</string>
     <string name="new_theme_music">თემის შეცვლისას მენიუს მუსიკის ხელახლა ჩართვა აღარ გჭირდებათ</string>
     <string name="new_music">მენიუს მუსიკა და ხმები ცალ-ცალკე ჩართე ან გამორთე</string>

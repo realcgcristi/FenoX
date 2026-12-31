@@ -30,6 +30,7 @@
     <string name="file_drop">Paleiskite, kad nukopijuotumėte į %1$s</string>
     <string name="file_drag">Palieskite ir palaikykite pasirinktų elementų skaičių, tada nuvilkite jį į kitą programą arba pasirinkite „Bendrinti“.</string>
     <string name="keyboard_extend">Išplėsti pasirinkimą</string>
+    <string name="new_wii_drag">Norėdami perjungti puslapį, palaikykite nuspaudę Wii kanalą ir vilkite jį iki krašto</string>
     <string name="wii_previews">Kanalų peržiūros</string>
     <string name="new_theme_music">Pakeitus temą nebereikia iš naujo įjungti meniu muzikos</string>
     <string name="new_music">meniu muziką ir garsus galima įjungti atskirai</string>

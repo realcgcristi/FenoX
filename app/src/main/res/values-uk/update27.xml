@@ -30,6 +30,7 @@
     <string name="file_drop">Відпустіть, щоб скопіювати в %1$s</string>
     <string name="file_drag">Натисніть і утримуйте кількість вибраних елементів, а потім перетягніть її в інший додаток або виберіть «Поділитися».</string>
     <string name="keyboard_extend">Розширити виділення</string>
+    <string name="new_wii_drag">Утримуйте канал Wii й перетягніть його до краю екрана, щоб змінити сторінку</string>
     <string name="wii_previews">Попередній перегляд каналів</string>
     <string name="new_theme_music">Після зміни теми більше не потрібно знову вмикати музику меню</string>
     <string name="new_music">музику та звуки меню можна вмикати окремо</string>

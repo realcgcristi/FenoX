@@ -29,6 +29,7 @@
     <string name="file_drop">Slipp for å kopiere til %1$s</string>
     <string name="file_drag">Trykk og hold på antallet merkede elementer og dra det til en annen app, eller velg Del.</string>
     <string name="keyboard_extend">Utvid utvalget</string>
+    <string name="new_wii_drag">Hold inne en Wii-kanal og dra den til kanten for å bytte side</string>
     <string name="wii_previews">Forhåndsvisning av kanaler</string>
     <string name="new_theme_music">Du trenger ikke lenger å slå på menymusikken på nytt når du bytter tema</string>
     <string name="new_music">slå menymusikk og lyder av og på hver for seg</string>

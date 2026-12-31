@@ -30,6 +30,7 @@
     <string name="file_drop">%1$s သို့ ကူးယူရန် လွှတ်လိုက်ပါ</string>
     <string name="file_drag">ရွေးထားသည့် အရေအတွက်ကို ဖိထားပြီး အခြားအက်ပ်သို့ ဆွဲရွှေ့ပါ သို့မဟုတ် “မျှဝေရန်” ကို ရွေးပါ။</string>
     <string name="keyboard_extend">ရွေးချယ်မှု တိုးချဲ့ရန်</string>
+    <string name="new_wii_drag">စာမျက်နှာပြောင်းရန် Wii ချန်နယ်ကို ဖိထားပြီး အစွန်းသို့ ဆွဲပါ</string>
     <string name="wii_previews">ချန်နယ် အစမ်းကြည့်ရန်</string>
     <string name="new_theme_music">အပြင်အဆင်ပြောင်းသည့်အခါ မီနူးတေးဂီတကို ပြန်ဖွင့်ရန် မလိုတော့ပါ</string>
     <string name="new_music">မီနူးတေးဂီတနှင့် အသံများကို သီးခြား ဖွင့်နိုင် ပိတ်နိုင်ပါသည်</string>

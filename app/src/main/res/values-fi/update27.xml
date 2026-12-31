@@ -29,6 +29,7 @@
     <string name="file_drop">Kopioi pudottamalla kohteeseen %1$s</string>
     <string name="file_drag">Paina valittujen kohteiden lukumäärää pitkään ja vedä se toiseen sovellukseen tai valitse Jaa.</string>
     <string name="keyboard_extend">Laajenna valintaa</string>
+    <string name="new_wii_drag">Vaihda sivua pitämällä Wii-kanavaa painettuna ja vetämällä se reunaan</string>
     <string name="wii_previews">Kanavien esikatselut</string>
     <string name="new_theme_music">Valikkomusiikkia ei enää tarvitse ottaa uudelleen käyttöön teeman vaihdon jälkeen</string>
     <string name="new_music">valikon musiikin ja äänet voi kytkeä erikseen päälle ja pois</string>

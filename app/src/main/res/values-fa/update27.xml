@@ -29,6 +29,7 @@
     <string name="file_drop">برای کپی در %1$s رها کنید</string>
     <string name="file_drag">انگشتتان را روی تعداد موارد انتخاب‌شده نگه دارید و آن را به برنامهٔ دیگری بکشید یا «هم‌رسانی» را انتخاب کنید.</string>
     <string name="keyboard_extend">گسترش انتخاب</string>
+    <string name="new_wii_drag">برای تغییر صفحه، کانال Wii را نگه دارید و به لبهٔ صفحه بکشید</string>
     <string name="wii_previews">پیش‌نمایش کانال‌ها</string>
     <string name="new_theme_music">با تغییر پوسته دیگر لازم نیست موسیقی منو را دوباره روشن کنید</string>
     <string name="new_music">موسیقی و صداهای منو را جداگانه روشن یا خاموش کنید</string>
