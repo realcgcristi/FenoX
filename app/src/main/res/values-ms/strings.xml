@@ -157,6 +157,7 @@
     <string name="settings_theme_dark">Gelap</string>
     <string name="settings_theme_light_desc">Teks gelap pada latar belakang cerah</string>
     <string name="settings_theme_dark_desc">Warna gelap yang selesa dilihat dalam cahaya malap</string>
+    <string name="interface_sounds">Bunyi antara muka</string>
     <string name="settings_transitions">Peralihan skrin</string>
     <string name="settings_transition_fade">Pudar</string>
     <string name="settings_transition_instant">Serta-merta</string>

@@ -175,6 +175,7 @@
     <string name="settings_theme_dark">Temna</string>
     <string name="settings_theme_light_desc">Svetlo ozadje s temnim besedilom</string>
     <string name="settings_theme_dark_desc">Temne barve za šibko svetlobo</string>
+    <string name="interface_sounds">Zvoki vmesnika</string>
     <string name="settings_transitions">Prehodi</string>
     <string name="settings_transition_fade">Prelivanje</string>
     <string name="settings_transition_instant">Takojšnji</string>

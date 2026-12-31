@@ -162,6 +162,7 @@
     <string name="settings_theme_dark">Donker</string>
     <string name="settings_theme_light_desc">Lichte achtergrond met donkere tekst</string>
     <string name="settings_theme_dark_desc">Donkere kleuren voor gebruik bij weinig licht</string>
+    <string name="interface_sounds">Interfacegeluiden</string>
     <string name="settings_transitions">Overgangen</string>
     <string name="settings_transition_fade">Vervagen</string>
     <string name="settings_transition_instant">Direct</string>

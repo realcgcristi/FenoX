@@ -121,6 +121,15 @@ class SettingsStore private constructor(context: Context) {
     get() = prefs.getBoolean("online_lyrics", false)
     set(value) { prefs.edit().putBoolean("online_lyrics", value).apply() }
 
+  private val _sounds = MutableStateFlow(prefs.getBoolean("interface_sounds",
+    android.provider.Settings.System.getInt(app.contentResolver, android.provider.Settings.System.SOUND_EFFECTS_ENABLED, 1) != 0))
+  val sounds = _sounds.asStateFlow()
+
+  fun sounds(enabled: Boolean) {
+    prefs.edit { putBoolean("interface_sounds", enabled) }
+    _sounds.value = enabled
+  }
+
   private val _compact = MutableStateFlow(prefs.getBoolean("compact_mode", false))
   val compact = _compact.asStateFlow()
 

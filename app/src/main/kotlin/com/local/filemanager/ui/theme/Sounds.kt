@@ -1,0 +1,101 @@
+package com.local.filemanager.ui.theme
+
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.media.SoundPool
+import android.os.SystemClock
+import android.view.View
+import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalSoundEffect
+import androidx.compose.ui.platform.SoundEffect
+import androidx.compose.ui.platform.LocalView
+import com.local.filemanager.R
+import com.local.filemanager.data.Style
+import kotlinx.coroutines.flow.drop
+
+internal val LocalSounds = staticCompositionLocalOf<Sounds?> { null }
+
+private object Silent : SoundEffect {
+  override fun playClickSound() = Unit
+}
+
+internal class Sounds(private val view: View) : SoundEffect {
+  private val audio = view.context.getSystemService(AudioManager::class.java)
+  private lateinit var pool: SoundPool
+  private var tap = 0
+  private var enter = 0
+  private var exit = 0
+  private var last = 0L
+  private val click = Runnable { play(tap) }
+
+  fun load(style: Style) {
+    val attributes = AudioAttributes.Builder()
+      .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+      .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
+    pool = SoundPool.Builder().setMaxStreams(2).setAudioAttributes(attributes).build()
+    fun sample(id: Int) = pool.load(view.context, id, 1)
+    when (style) {
+      Style.Xmb -> {
+        tap = sample(R.raw.xmb_move)
+        enter = sample(R.raw.xmb_open)
+        exit = sample(R.raw.xmb_back)
+      }
+      Style.Metro -> {
+        tap = sample(R.raw.metro_tap)
+        enter = sample(R.raw.metro_open)
+        exit = enter
+      }
+      Style.Aero -> {
+        tap = sample(R.raw.aero_tap)
+        enter = sample(R.raw.aero_open)
+        exit = enter
+      }
+      else -> Unit
+    }
+  }
+
+  fun release() {
+    view.removeCallbacks(click)
+    pool.release()
+  }
+
+  private fun play(id: Int) {
+    view.removeCallbacks(click)
+    val now = SystemClock.uptimeMillis()
+    if (now - last < 55 || audio?.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
+    last = now
+    val volume = if (id == tap) .33f else .50f
+    pool.play(id, volume, volume, 1, 0, 1f)
+  }
+
+  // give a route change the first chance to play its own sound
+  override fun playClickSound() {
+    view.removeCallbacks(click)
+    view.postDelayed(click, 32)
+  }
+
+  fun move() = play(tap)
+  fun open(back: Boolean = false) = play(if (back) exit else enter)
+}
+
+@Composable
+internal fun InterfaceSounds(style: Style, enabled: Boolean, content: @Composable () -> Unit) {
+  val view = LocalView.current
+  val custom = style == Style.Xmb || style == Style.Metro || style == Style.Aero
+  val player = remember(view, style, enabled) { if (custom && enabled) Sounds(view) else null }
+  DisposableEffect(player) {
+    player?.load(style)
+    onDispose { player?.release() }
+  }
+  val click = if (custom) player ?: Silent else LocalSoundEffect.current
+  CompositionLocalProvider(LocalSounds provides player, LocalSoundEffect provides click, content = content)
+}
+
+@Composable
+internal fun ticks(position: () -> Any) {
+  val sounds = LocalSounds.current ?: return
+  val current by rememberUpdatedState(position)
+  LaunchedEffect(sounds) {
+    snapshotFlow { current() }.drop(1).collect { sounds.move() }
+  }
+}

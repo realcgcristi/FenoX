@@ -192,6 +192,7 @@
     <string name="settings_theme_dark">Тёмная</string>
     <string name="settings_theme_light_desc">Светлый фон и тёмный текст</string>
     <string name="settings_theme_dark_desc">Тёмные цвета для слабого освещения</string>
+    <string name="interface_sounds">Звуки интерфейса</string>
     <string name="settings_transitions">Переходы</string>
     <string name="settings_transition_fade">Плавные</string>
     <string name="settings_transition_instant">Мгновенные</string>

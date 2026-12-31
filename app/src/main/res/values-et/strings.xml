@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">Tume</string>
     <string name="settings_theme_light_desc">Hele taust tumeda tekstiga</string>
     <string name="settings_theme_dark_desc">Hämarasse sobivad tumedad värvid</string>
+    <string name="interface_sounds">Kasutajaliidese helid</string>
     <string name="settings_transitions">Üleminekud</string>
     <string name="settings_transition_fade">Hajumine</string>
     <string name="settings_transition_instant">Kohene</string>

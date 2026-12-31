@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">ਗੂੜ੍ਹਾ ਥੀਮ</string>
     <string name="settings_theme_light_desc">ਗੂੜ੍ਹੇ ਟੈਕਸਟ ਦੇ ਨਾਲ ਚਮਕਦਾਰ ਬੈਕਗ੍ਰਾਊਂਡ</string>
     <string name="settings_theme_dark_desc">ਘੱਟ ਰੋਸ਼ਨੀ ਦੇ ਅਨੁਕੂਲ ਹਨੇਰੇ ਰੰਗ</string>
+    <string name="interface_sounds">ਇੰਟਰਫੇਸ ਦੀਆਂ ਆਵਾਜ਼ਾਂ</string>
     <string name="settings_transitions">ਪਰਿਵਰਤਨ</string>
     <string name="settings_transition_fade">ਹੌਲੀ-ਹੌਲੀ ਫਿੱਕਾ</string>
     <string name="settings_transition_instant">ਤੁਰੰਤ</string>

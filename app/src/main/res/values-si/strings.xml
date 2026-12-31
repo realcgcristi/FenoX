@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">අඳුරු තේමාව</string>
     <string name="settings_theme_light_desc">අඳුරු පෙළ සහිත දීප්තිමත් පසුබිම</string>
     <string name="settings_theme_dark_desc">අඩු ආලෝකය හිතකාමී අඳුරු වර්ණ</string>
+    <string name="interface_sounds">අතුරුමුහුණත් ශබ්ද</string>
     <string name="settings_transitions">සංක්රාන්ති</string>
     <string name="settings_transition_fade">ක්‍රමයෙන් මැකීම</string>
     <string name="settings_transition_instant">ක්ෂණිකව</string>

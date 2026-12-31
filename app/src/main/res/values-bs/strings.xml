@@ -169,6 +169,7 @@
     <string name="settings_theme_dark">Tamna</string>
     <string name="settings_theme_light_desc">Svijetla pozadina s tamnim tekstom</string>
     <string name="settings_theme_dark_desc">Tamne boje ugodne pri slabom osvjetljenju</string>
+    <string name="interface_sounds">Zvukovi interfejsa</string>
     <string name="settings_transitions">Prijelazi</string>
     <string name="settings_transition_fade">Postepeni</string>
     <string name="settings_transition_instant">Trenutni</string>

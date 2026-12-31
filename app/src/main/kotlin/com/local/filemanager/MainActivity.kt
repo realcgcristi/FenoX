@@ -32,6 +32,7 @@ import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.BackSurface
 import com.local.filemanager.ui.theme.FoldLayout
+import com.local.filemanager.ui.theme.InterfaceSounds
 import com.local.filemanager.data.TransitionMode
 import java.util.Locale
 
@@ -112,7 +113,10 @@ abstract class FenoXActivity : ComponentActivity() {
       ) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
           val motion by settings.transitionMode.collectAsStateWithLifecycle()
-          BackSurface(motion != TransitionMode.Instant) { FoldLayout { Content(settings) } }
+          val enabled by settings.sounds.collectAsStateWithLifecycle()
+          InterfaceSounds(style, enabled) {
+            BackSurface(motion != TransitionMode.Instant) { FoldLayout { Content(settings) } }
+          }
         }
       }
     }

@@ -21,6 +21,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -127,6 +128,7 @@ internal fun Crossbar(
   val active = list[page]
   val entries = channels[page].items
   val row by remember(active) { derivedStateOf { active.firstVisibleItemIndex } }
+  ticks { pager.currentPage to list[pager.currentPage.coerceIn(list.indices)].firstVisibleItemIndex }
   val current = entries.getOrNull(row)
   fun switch(index: Int) {
     scope.launch {
@@ -182,21 +184,23 @@ internal fun Crossbar(
             if (abs(drag) > threshold || abs(speed) > 400) switch(page + if (drag < 0f) 1 else -1)
             drag = 0f
           })) {
-        channels.forEachIndexed { index, group ->
-          val selected = index == page
-          val title = stringResource(group.id)
-          val glow by animateFloatAsState(if (selected) 1f else .61f, if (motion) tween(170) else snap())
-          Box(Modifier.offset {
-            val position = index - pager.currentPage - pager.currentPageOffsetFraction
-            IntOffset((pivot - space / 2 + space * position).roundToPx() + drag.coerceIn(-threshold * 2, threshold * 2).toInt(), 0)
-          }.width(space).height(extent).semantics { contentDescription = title }
-            .selectable(selected, remember { MutableInteractionSource() }, null, role = Role.Tab) { switch(index) },
-            contentAlignment = Alignment.Center) {
-            Symbol(group.icon, Modifier.size(extent).graphicsLayer {
-              alpha = if (selected) 1f else .8f
-              scaleX = glow * 1.38f
-              scaleY = scaleX
-            }, selected)
+        SoundEffectOnInteraction(enabled = false) {
+          channels.forEachIndexed { index, group ->
+            val selected = index == page
+            val title = stringResource(group.id)
+            val glow by animateFloatAsState(if (selected) 1f else .61f, if (motion) tween(170) else snap())
+            Box(Modifier.offset {
+              val position = index - pager.currentPage - pager.currentPageOffsetFraction
+              IntOffset((pivot - space / 2 + space * position).roundToPx() + drag.coerceIn(-threshold * 2, threshold * 2).toInt(), 0)
+            }.width(space).height(extent).semantics { contentDescription = title }
+              .selectable(selected, remember { MutableInteractionSource() }, null, role = Role.Tab) { switch(index) },
+              contentAlignment = Alignment.Center) {
+              Symbol(group.icon, Modifier.size(extent).graphicsLayer {
+                alpha = if (selected) 1f else .8f
+                scaleX = glow * 1.38f
+                scaleY = scaleX
+              }, selected)
+            }
           }
         }
         val span = (pivot * 2 - 8.dp).coerceAtMost(260.dp)

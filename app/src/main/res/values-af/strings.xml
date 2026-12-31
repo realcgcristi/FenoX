@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">Donker</string>
     <string name="settings_theme_light_desc">Ligte agtergrond met donker teks</string>
     <string name="settings_theme_dark_desc">Donker kleure vir dowwe lig</string>
+    <string name="interface_sounds">Koppelvlakklanke</string>
     <string name="settings_transitions">Oorgange</string>
     <string name="settings_transition_fade">Vervaging</string>
     <string name="settings_transition_instant">Onmiddellik</string>

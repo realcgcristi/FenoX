@@ -180,6 +180,7 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_light_desc">Bright background with dark text</string>
     <string name="settings_theme_dark_desc">Low-light friendly dark colors</string>
+    <string name="interface_sounds">Interface sounds</string>
     <string name="settings_transitions">Transitions</string>
     <string name="settings_transition_fade">Faded</string>
     <string name="settings_transition_instant">Instant</string>

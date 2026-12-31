@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">गडद थीम</string>
     <string name="settings_theme_light_desc">गडद मजकुरासह उजळ पार्श्वभूमी</string>
     <string name="settings_theme_dark_desc">कमी-प्रकाश अनुकूल गडद रंग</string>
+    <string name="interface_sounds">इंटरफेसचे आवाज</string>
     <string name="settings_transitions">संक्रमणे</string>
     <string name="settings_transition_fade">हळूहळू फिकट होणे</string>
     <string name="settings_transition_instant">लगेच</string>

@@ -26,6 +26,7 @@ internal fun XmbSettings(
   modifier: Modifier, prefs: SettingsStore,
 ) {
   val compact by prefs.compact.collectAsStateWithLifecycle()
+  val sounds by prefs.sounds.collectAsStateWithLifecycle()
   val accent = LocalWave.current
   val panel = LocalPanel.current
   val pack = currentOcr()
@@ -40,6 +41,7 @@ internal fun XmbSettings(
     ChannelItem(stringResource(R.string.settings_appearance), R.drawable.xmb_system_setting,
       stringResource(themes.first { it.mode == mode }.title)) { menu = R.string.settings_appearance },
     ChannelItem(stringResource(R.string.compact_mode), R.drawable.xmb_accessory, value = compact) { prefs.compact(!compact) },
+    ChannelItem(stringResource(R.string.interface_sounds), R.drawable.xmb_mp_volume, value = sounds) { prefs.sounds(!sounds) },
     ChannelItem(stringResource(R.string.settings_transitions), R.drawable.xmb_music_setting,
       value = transition != TransitionMode.Instant) {
       motion(if (transition == TransitionMode.Instant) TransitionMode.Fade else TransitionMode.Instant)

@@ -186,6 +186,7 @@
     <string name="settings_theme_dark">Întunecat</string>
     <string name="settings_theme_light_desc">Fundal deschis cu text închis</string>
     <string name="settings_theme_dark_desc">Culori întunecate, potrivite pentru lumină slabă</string>
+    <string name="interface_sounds">Sunetele interfeței</string>
     <string name="settings_transitions">Tranziții</string>
     <string name="settings_transition_fade">Estompată</string>
     <string name="settings_transition_instant">Instant</string>

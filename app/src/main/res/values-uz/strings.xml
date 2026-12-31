@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">Tungi</string>
     <string name="settings_theme_light_desc">Qorong\'i matnli yorqin fon</string>
     <string name="settings_theme_dark_desc">Kam nurli do\'stona quyuq ranglar</string>
+    <string name="interface_sounds">Interfeys tovushlari</string>
     <string name="settings_transitions">O\'tishlar</string>
     <string name="settings_transition_fade">Asta-sekin</string>
     <string name="settings_transition_instant">Darhol</string>

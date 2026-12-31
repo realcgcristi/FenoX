@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">ડાર્ક થીમ</string>
     <string name="settings_theme_light_desc">ઘેરા ટેક્સ્ટ સાથે તેજસ્વી પૃષ્ઠભૂમિ</string>
     <string name="settings_theme_dark_desc">ઓછા પ્રકાશ મૈત્રીપૂર્ણ ઘેરા રંગો</string>
+    <string name="interface_sounds">ઇન્ટરફેસના અવાજો</string>
     <string name="settings_transitions">સંક્રમણો</string>
     <string name="settings_transition_fade">ધીમે ઝાંખું થાય</string>
     <string name="settings_transition_instant">તરત જ</string>

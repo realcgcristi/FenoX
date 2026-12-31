@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">Mørkt</string>
     <string name="settings_theme_light_desc">Lys bakgrunn med mørk tekst</string>
     <string name="settings_theme_dark_desc">Mørke farger for svakt lys</string>
+    <string name="interface_sounds">Grensesnittlyder</string>
     <string name="settings_transitions">Overganger</string>
     <string name="settings_transition_fade">Overtoning</string>
     <string name="settings_transition_instant">Umiddelbar</string>

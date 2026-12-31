@@ -162,6 +162,7 @@
     <string name="settings_theme_dark">Dunkel</string>
     <string name="settings_theme_light_desc">Heller Hintergrund mit dunklem Text</string>
     <string name="settings_theme_dark_desc">Dunkle Farben bei wenig Licht</string>
+    <string name="interface_sounds">Töne der Benutzeroberfläche</string>
     <string name="settings_transitions">Übergänge</string>
     <string name="settings_transition_fade">Überblenden</string>
     <string name="settings_transition_instant">Sofort</string>

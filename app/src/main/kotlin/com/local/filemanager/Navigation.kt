@@ -10,6 +10,8 @@ import com.local.filemanager.ui.browser.ArchiveScreen
 import com.local.filemanager.ui.browser.openFile
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
+import androidx.compose.runtime.snapshotFlow
+import com.local.filemanager.ui.theme.LocalSounds
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.turnstile
@@ -120,6 +122,15 @@ fun MainNavigation(settingsStore: SettingsStore) {
 @Composable
 private fun Destinations(settingsStore: SettingsStore) {
   val backStack = rememberNavBackStack(Home)
+  val sounds = LocalSounds.current
+  LaunchedEffect(backStack, sounds) {
+    if (sounds == null) return@LaunchedEffect
+    var previous = backStack.size to backStack.lastOrNull()
+    snapshotFlow { backStack.size to backStack.lastOrNull() }.collect { next ->
+      if (next != previous) sounds.open(back = next.first < previous.first)
+      previous = next
+    }
+  }
   val context = LocalContext.current
   val appContext = context.applicationContext
   val activity = context as? Activity

@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">Tünd</string>
     <string name="settings_theme_light_desc">Qara mətn ilə parlaq fon</string>
     <string name="settings_theme_dark_desc">Aşağı işığa uyğun tünd rənglər</string>
+    <string name="interface_sounds">İnterfeys səsləri</string>
     <string name="settings_transitions">Keçidlər</string>
     <string name="settings_transition_fade">Tədricən</string>
     <string name="settings_transition_instant">Dərhal</string>

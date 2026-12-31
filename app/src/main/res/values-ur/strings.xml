@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">ڈارک تھیم</string>
     <string name="settings_theme_light_desc">سیاہ متن کے ساتھ روشن پس منظر</string>
     <string name="settings_theme_dark_desc">کم روشنی دوستانہ گہرے رنگ</string>
+    <string name="interface_sounds">انٹرفیس کی آوازیں</string>
     <string name="settings_transitions">ٹرانزیشنز</string>
     <string name="settings_transition_fade">بتدریج مدھم</string>
     <string name="settings_transition_instant">فوراً</string>

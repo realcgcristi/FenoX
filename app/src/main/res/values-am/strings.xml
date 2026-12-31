@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">ጨለማ</string>
     <string name="settings_theme_light_desc">ከጨለማ ጽሑፍ ጋር ብሩህ ዳራ</string>
     <string name="settings_theme_dark_desc">ዝቅተኛ-ብርሃን ተስማሚ ጥቁር ቀለሞች</string>
+    <string name="interface_sounds">የበይነገጽ ድምፆች</string>
     <string name="settings_transitions">ሽግግሮች</string>
     <string name="settings_transition_fade">ቀስ በቀስ</string>
     <string name="settings_transition_instant">ወዲያውኑ</string>

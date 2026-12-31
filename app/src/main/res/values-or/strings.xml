@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">ଗାଢ଼</string>
     <string name="settings_theme_light_desc">ହାଲୁକା ପୃଷ୍ଠଭୂମିରେ ଗାଢ଼ ଅକ୍ଷର</string>
     <string name="settings_theme_dark_desc">କମ୍ ଆଲୋକରେ ଆଖିକୁ ଆରାମ ଦେଉଥିବା ଗାଢ଼ ରଙ୍ଗ</string>
+    <string name="interface_sounds">ଇଣ୍ଟରଫେସ୍ ଶବ୍ଦ</string>
     <string name="settings_transitions">ସ୍କ୍ରିନ୍ ପରିବର୍ତ୍ତନ</string>
     <string name="settings_transition_fade">ଧୀରେ ଧୀରେ</string>
     <string name="settings_transition_instant">ତୁରନ୍ତ</string>

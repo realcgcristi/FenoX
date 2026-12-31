@@ -168,6 +168,7 @@
     <string name="settings_theme_dark">Escuro</string>
     <string name="settings_theme_light_desc">Fundo claro com texto escuro</string>
     <string name="settings_theme_dark_desc">Cores escuras para ambientes com pouca luz</string>
+    <string name="interface_sounds">Sons da interface</string>
     <string name="settings_transitions">Transições</string>
     <string name="settings_transition_fade">Suaves</string>
     <string name="settings_transition_instant">Instantâneas</string>

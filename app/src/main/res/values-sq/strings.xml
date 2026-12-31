@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">E errët</string>
     <string name="settings_theme_light_desc">Sfond i çelët me tekst të errët</string>
     <string name="settings_theme_dark_desc">Ngjyra të errëta për mjedise me pak dritë</string>
+    <string name="interface_sounds">Tingujt e ndërfaqes</string>
     <string name="settings_transitions">Kalimet</string>
     <string name="settings_transition_fade">Me zbehje</string>
     <string name="settings_transition_instant">Të menjëhershme</string>

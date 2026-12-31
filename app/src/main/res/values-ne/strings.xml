@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">गाढा विषयवस्तु</string>
     <string name="settings_theme_light_desc">अँध्यारो पाठको साथ उज्यालो पृष्ठभूमि</string>
     <string name="settings_theme_dark_desc">कम प्रकाश अनुकूल गाढा रंग</string>
+    <string name="interface_sounds">इन्टरफेसका आवाजहरू</string>
     <string name="settings_transitions">संक्रमण</string>
     <string name="settings_transition_fade">बिस्तारै फिका हुने</string>
     <string name="settings_transition_instant">तुरुन्तै</string>

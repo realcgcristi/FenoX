@@ -174,6 +174,7 @@
     <string name="settings_theme_dark">Ciemny</string>
     <string name="settings_theme_light_desc">Jasne tło z ciemnym tekstem</string>
     <string name="settings_theme_dark_desc">Ciemne kolory wygodne przy słabym oświetleniu</string>
+    <string name="interface_sounds">Dźwięki interfejsu</string>
     <string name="settings_transitions">Przejścia</string>
     <string name="settings_transition_fade">Przenikanie</string>
     <string name="settings_transition_instant">Natychmiastowe</string>

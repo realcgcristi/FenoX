@@ -22,6 +22,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -166,12 +167,14 @@ internal fun MetroSettings(
   prefs: SettingsStore,
 ) {
   val pager = rememberPagerState { 2 }
+  ticks { pager.currentPage }
   val controls = rememberCoroutineScope()
   val animate = LocalMotion.current
   val colors = MaterialTheme.colorScheme
   val panel = LocalPanel.current
   val accent by prefs.accent.collectAsStateWithLifecycle()
   val compact by prefs.compact.collectAsStateWithLifecycle()
+  val sounds by prefs.sounds.collectAsStateWithLifecycle()
   val photo by prefs.cover.collectAsStateWithLifecycle()
   val pack = currentOcr()
   val locale = LocalResources.current.configuration.locales[0]
@@ -196,21 +199,23 @@ internal fun MetroSettings(
           if (animate) scroll.animateScrollTo(edge) else scroll.scrollTo(edge)
         }
         Row(Modifier.horizontalScroll(scroll).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-          tabs.forEachIndexed { index, label ->
-            Text(
-              label,
-              Modifier.heightIn(min = 48.dp).graphicsLayer {
-                val distance = kotlin.math.abs(pager.currentPage + pager.currentPageOffsetFraction - index)
-                alpha = 1f - .34f * distance.coerceIn(0f, 1f)
-              }.selectable(
-                selected = index == pager.currentPage, role = Role.Tab,
-              ) {
-                controls.launch { if (animate) pager.animateScrollToPage(index) else pager.scrollToPage(index) }
-              },
-              style = style, maxLines = 1, softWrap = false,
-              fontSize = size,
-              color = colors.onSurface,
-            )
+          SoundEffectOnInteraction(enabled = false) {
+            tabs.forEachIndexed { index, label ->
+              Text(
+                label,
+                Modifier.heightIn(min = 48.dp).graphicsLayer {
+                  val distance = kotlin.math.abs(pager.currentPage + pager.currentPageOffsetFraction - index)
+                  alpha = 1f - .34f * distance.coerceIn(0f, 1f)
+                }.selectable(
+                  selected = index == pager.currentPage, role = Role.Tab,
+                ) {
+                  controls.launch { if (animate) pager.animateScrollToPage(index) else pager.scrollToPage(index) }
+                },
+                style = style, maxLines = 1, softWrap = false,
+                fontSize = size,
+                color = colors.onSurface,
+              )
+            }
           }
         }
       }
@@ -227,6 +232,7 @@ internal fun MetroSettings(
               Style.Metro.ordinal) { prefs.style(Style.entries[it]) }
             Toggle(R.string.metro_cover, photo, prefs::cover)
             Toggle(R.string.compact_mode, compact, prefs::compact)
+            Toggle(R.string.interface_sounds, sounds, prefs::sounds)
             Toggle(R.string.settings_transitions, transition != TransitionMode.Instant) {
               motion(if (it) TransitionMode.Fade else TransitionMode.Instant)
             }

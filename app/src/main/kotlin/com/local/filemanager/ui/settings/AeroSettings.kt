@@ -327,6 +327,7 @@ internal fun AeroSettings(
 ) {
   val colors = MaterialTheme.colorScheme
   val compact by prefs.compact.collectAsStateWithLifecycle()
+  val sounds by prefs.sounds.collectAsStateWithLifecycle()
   val tint by prefs.tint.collectAsStateWithLifecycle()
   val accent = tint.coerceIn(glassColors.indices)
   val panel = LocalPanel.current
@@ -390,6 +391,7 @@ internal fun AeroSettings(
             Label(R.string.settings_appearance)
             Mode(mode, theme)
             Check(R.string.compact_mode, compact, prefs::compact)
+            Check(R.string.interface_sounds, sounds, prefs::sounds)
             Check(R.string.settings_transitions, transition != TransitionMode.Instant) {
               motion(if (it) TransitionMode.Fade else TransitionMode.Instant)
             }

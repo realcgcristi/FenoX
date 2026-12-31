@@ -163,6 +163,8 @@ internal fun Emblem(icon: ImageVector, modifier: Modifier, glow: Boolean = false
 internal fun Options(close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
   Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
     DialogBars()
+    val sounds = LocalSounds.current
+    LaunchedEffect(Unit) { sounds?.open() }
     val open = remember { Animatable(0f) }
     val move = xmbMotion()
     LaunchedEffect(move) { if (move) open.animateTo(1f, tween(210)) else open.snapTo(1f) }

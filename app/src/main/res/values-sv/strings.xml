@@ -163,6 +163,7 @@
     <string name="settings_theme_dark">Mörkt</string>
     <string name="settings_theme_light_desc">Ljus bakgrund med mörk text</string>
     <string name="settings_theme_dark_desc">Mörka färger för svagt ljus</string>
+    <string name="interface_sounds">Gränssnittsljud</string>
     <string name="settings_transitions">Övergångar</string>
     <string name="settings_transition_fade">Toning</string>
     <string name="settings_transition_instant">Direkt</string>
