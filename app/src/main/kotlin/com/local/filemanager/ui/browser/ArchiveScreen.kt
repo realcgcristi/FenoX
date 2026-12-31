@@ -122,6 +122,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   var preview by remember(path, folder) { mutableStateOf<ArchiveItem?>(null) }
   var parent by remember(path) { mutableStateOf(requireNotNull(file.parentFile)) }
   var picking by remember { mutableStateOf(false) }
+  var editing by remember(path) { mutableStateOf(false) }
   var job by remember { mutableStateOf<Job?>(null) }
   var testing by remember { mutableStateOf(false) }
   var progress by remember { mutableStateOf(Progress(file.name)) }
@@ -135,7 +136,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   DisposableEffect(secret) {
     onDispose { secret?.fill('\u0000') }
   }
-  LaunchedEffect(file, secret) {
+  LaunchedEffect(file, secret, revision) {
     if (book != null) return@LaunchedEffect
     try {
       book = withContext(Dispatchers.IO) {
@@ -229,6 +230,11 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
       val title = current?.name?.ifEmpty { file.name } ?: file.name
       val path = if (folder.isNotEmpty()) file.name + "/" + folder else null
       val clear: @Composable RowScope.() -> Unit = {
+        if (index != null && index.volumes.type == ".zip" && index.volumes.parts.size == 1) {
+          IconButton(onClick = { editing = true }, enabled = job == null) {
+            Icon(Icons.Rounded.Edit, stringResource(R.string.zip_edit))
+          }
+        }
         if (index != null && selected.isEmpty) IconButton(onClick = { extract(index, null, BitSet()) }, enabled = job == null) {
           Icon(Icons.Rounded.Verified, stringResource(R.string.archive_test))
         }
@@ -341,6 +347,18 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
         ArchivePage(repository, index, entry, secret) { challenge = it }
       },
     )
+  }
+  if (editing && index != null && current != null) {
+    ZipEditor(index, current, selected, secret, { editing = false }) { saved ->
+      editing = false
+      selected = BitSet()
+      android.widget.Toast.makeText(context, context.getString(R.string.editor_saved, saved.name), android.widget.Toast.LENGTH_LONG).show()
+      if (saved == file) {
+        book = null
+        folder = ""
+        revision++
+      }
+    }
   }
   if (picking) Destination(parent.path, { picking = false }) {
     parent = File(it)

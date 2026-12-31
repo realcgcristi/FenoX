@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="zip_edit">Edit ZIP</string>
+    <string name="zip_hint">Select entries to rename or delete them. Import files into the current folder.</string>
+    <string name="zip_replace">Updating moves the original ZIP to Trash.</string>
+</resources>
