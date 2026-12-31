@@ -60,6 +60,7 @@ internal data class Progress(
   val checking: Boolean = false,
   val speed: Long = 0,
   val finishing: Boolean = false,
+  val count: Int? = null,
 ) {
   val controllable get() = !stopping && !finishing
   val bytes get() = formatSize(copied) + " / " + formatSize(total)
@@ -76,6 +77,7 @@ internal class Transfer(
   recovery: Interrupted?,
   val incoming: List<Attachment>? = null,
   val plan: PastePlan? = null,
+  val device: DeviceCopy? = null,
 ) {
   val cut = clipboard.mode == ClipboardMode.Cut
   var undo: Undo.Action? = null
@@ -95,8 +97,8 @@ internal class Transfer(
   }
 
   private val originals = CoroutineScope(Dispatchers.IO).async {
-    val target = recovery?.id ?: stamp(destination.path, true)
-    val sources = if (incoming != null) emptyMap() else recovery?.paths ?: paths.associateWith {
+    val target = if (device != null) null else recovery?.id ?: stamp(destination.path, true)
+    val sources = if (incoming != null || device != null) emptyMap() else recovery?.paths ?: paths.associateWith {
       ensureActive()
       stamp(it)
     }
@@ -119,7 +121,7 @@ internal class Transfer(
   val label = if (cut) R.string.transfer_moving else R.string.transfer_progress
 
   fun matches(selection: FileClipboardState, path: String) =
-    (cut || destination.path == path) && clipboard == selection
+    device == null && (cut || destination.path == path) && clipboard == selection
 
   fun pause(paused: Boolean) {
     state.update { if (!it.controllable || it.paused == paused) it else it.copy(paused = paused, speed = 0L) }
@@ -128,6 +130,7 @@ internal class Transfer(
   fun stop(interrupted: Boolean = false) {
     if (interrupted && !state.value.stopping) session?.interrupted = true
     state.update { it.copy(stopping = true, paused = false) }
+    if (device != null) CoroutineScope(Dispatchers.IO).launch { device.cancel() }
   }
 
   suspend fun execute(): PasteResult {
@@ -141,6 +144,9 @@ internal class Transfer(
       return state.value.stopping
     }
 
+    if (device != null) return device.execute(context, ::cancelled) { progress ->
+      state.update { progress.copy(paused = it.paused && !progress.finishing, stopping = it.stopping) }
+    }
     val total = when {
       cut -> 0L
       incoming == null -> FileOperations.bytes(paths, ::cancelled)
@@ -244,10 +250,10 @@ class TransferService : Service() {
 
     internal fun enqueue(
       context: Context, clipboard: FileClipboardState, destination: File, recovery: Interrupted? = null,
-      incoming: List<Attachment>? = null, plan: PastePlan? = null,
+      incoming: List<Attachment>? = null, plan: PastePlan? = null, device: DeviceCopy? = null,
     ): Boolean {
       if (!clipboard.isActive) return false
-      if (plan == null && incoming == null && recovery == null) return Paste.request(context, clipboard, destination) != null
+      if (device == null && plan == null && incoming == null && recovery == null) return Paste.request(context, clipboard, destination) != null
       val current = pending.value
       if (current.isEmpty() || incoming != null) {
         try {
@@ -266,12 +272,14 @@ class TransferService : Service() {
       } else {
         val sources = clipboard.paths.toSet()
         val duplicate = current.any {
-          (it.cut || clipboard.mode == ClipboardMode.Cut || it.destination == destination) &&
+          if (device != null && it.device != null) {
+            device.source == it.device.source && device.destination == it.device.destination
+          } else (it.cut || clipboard.mode == ClipboardMode.Cut || it.destination == destination) &&
             it.clipboard.paths.any(sources::contains)
         }
         if (duplicate) return false
       }
-      pending.value = current + Transfer(++next, clipboard, destination, context.applicationContext, recovery, incoming, plan)
+      pending.value = current + Transfer(++next, clipboard, destination, context.applicationContext, recovery, incoming, plan, device)
       return true
     }
 
@@ -383,8 +391,19 @@ class TransferService : Service() {
           updates.cancel()
           release()
         }
-        if (result.pastedCount > 0) SettingsStore.get(applicationContext).destination(transfer.destination.path)
-        if (transfer.incoming == null) {
+        if (result.pastedCount > 0 && transfer.device?.importing != false) {
+          SettingsStore.get(applicationContext).destination(transfer.destination.path)
+        }
+        if (transfer.device != null) {
+          val message = when {
+            result.stopped -> R.string.transfer_cancelled
+            result.verified -> R.string.verify_passed
+            else -> R.string.device_retry
+          }
+          android.widget.Toast.makeText(this@TransferService,
+            if (message == R.string.device_retry) getString(message) else transfer.device.name + " · " + getString(message),
+            android.widget.Toast.LENGTH_LONG).show()
+        } else if (transfer.incoming == null) {
           val retry = FileClipboard.finish(transfer.clipboard, result, transfer.plan?.merged.orEmpty())
           if (result.cut) FileClipboard.prune(result.completedSources)
           results.trySend(Triple(result, retry, transfer.undo))
@@ -415,7 +434,7 @@ class TransferService : Service() {
       progress.stopping -> getString(R.string.transfer_stopping)
       progress.paused -> getString(R.string.transfer_paused)
       progress.checking -> getString(R.string.verify_checking)
-      else -> getString(transfer.label, progress.index + 1, transfer.clipboard.count)
+      else -> getString(transfer.label, progress.index + 1, progress.count ?: transfer.clipboard.count)
     }
     return NotificationCompat.Builder(this, CHANNEL)
       .setSmallIcon(android.R.drawable.stat_sys_download)

@@ -1,0 +1,6 @@
+<resources>
+    <string name="device_send">Copy to USB, SD card or provider…</string>
+    <string name="device_import">Copy a folder here</string>
+    <string name="device_export">Copy this folder to…</string>
+    <string name="device_retry">Check access and free space, then retry in Connected folders.</string>
+</resources>

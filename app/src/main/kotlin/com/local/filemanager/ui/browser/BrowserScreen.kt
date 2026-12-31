@@ -24,6 +24,7 @@ import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.DriveFileMove
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.SdStorage
 import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.ui.geometry.Rect
@@ -671,7 +672,7 @@ private fun status(transfer: Transfer, progress: Progress): String = when {
   progress.stopping -> stringResource(R.string.transfer_stopping)
   progress.paused -> stringResource(R.string.transfer_paused)
   progress.checking -> stringResource(R.string.verify_checking)
-  else -> stringResource(transfer.label, progress.index + 1, transfer.clipboard.count)
+  else -> stringResource(transfer.label, progress.index + 1, progress.count ?: transfer.clipboard.count)
 }
 
 @Composable
@@ -1937,6 +1938,7 @@ private fun SelectionActionBar(
   var expanded by remember { mutableStateOf(false) }
   var transfer by remember { mutableStateOf<FileClipboardState?>(null) }
   transfer?.let { TransferTo(folder, it, { transfer = null }, onTransfer) }
+  val send = if (single?.isDirectory == true) devicePicker(single.path, clear) else null
   val canShare = selectedEntries.none { it.isDirectory }
   val chosen = picks()
   val images = if (Pick.Images in chosen) imageAction(selectedEntries, clear) else null
@@ -2001,6 +2003,7 @@ private fun SelectionActionBar(
             leadingIcon = { CopyGlyph() },
             onClick = { run { transfer = FileClipboardState(ClipboardMode.Copy, selectedEntries.map { it.path }) } },
           )
+          if (send != null) Option(R.string.device_send, Icons.Rounded.SdStorage) { run(send) }
           Option(R.string.transfer_move_to, Icons.Rounded.DriveFileMove) {
             run { transfer = FileClipboardState(ClipboardMode.Cut, selectedEntries.map { it.path }) }
           }

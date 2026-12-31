@@ -355,6 +355,7 @@ internal fun AeroTransfers(
       if (percent != null) Text(percent, style = MaterialTheme.typography.titleMedium, color = FmPrimary)
     }
     val start = when {
+      active.device?.importing == true -> active.device.name
       active.incoming != null -> null
       source == null -> stringResource(R.string.multiple_folders)
       source == Environment.getExternalStorageDirectory() -> stringResource(R.string.internal_storage)

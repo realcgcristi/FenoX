@@ -93,6 +93,7 @@ internal fun Destination(
   initial: String,
   onDismiss: () -> Unit,
   transfer: FileClipboardState? = null,
+  source: Boolean = false,
   onSelect: (String) -> Unit,
 ) {
   val context = LocalContext.current
@@ -142,7 +143,7 @@ internal fun Destination(
               (hidden || !it.name.startsWith('.')) && it.isDirectory &&
                 !Trash.reserved(it.path) && !FileOperations.staging(it.path) && it.canonicalFile == it
             }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
-            folder.available(root) to children
+            (if (source) folder != root && folder.canRead() else folder.available(root)) to children
           }
         }
       }
@@ -165,7 +166,7 @@ internal fun Destination(
               }
             },
             actions = {
-              IconButton(
+              if (!source) IconButton(
                 enabled = writable, modifier = Modifier.crystal(),
                 onClick = { create = true; name = ""; error = false },
               ) { Icon(Icons.Rounded.CreateNewFolder, stringResource(R.string.new_folder)) }

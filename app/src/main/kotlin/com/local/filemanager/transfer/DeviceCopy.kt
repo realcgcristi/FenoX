@@ -1,0 +1,462 @@
+package com.local.filemanager.transfer
+
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.net.Uri
+import android.os.Build
+import android.os.CancellationSignal
+import android.os.Environment
+import android.os.SystemClock
+import android.provider.DocumentsContract
+import android.provider.DocumentsContract.Document
+import android.widget.Toast
+import com.local.filemanager.R
+import com.local.filemanager.data.ClipboardMode
+import com.local.filemanager.data.FileClipboardState
+import com.local.filemanager.data.FileOperations
+import com.local.filemanager.data.FileSharing
+import com.local.filemanager.data.PasteFailure
+import com.local.filemanager.data.PasteIssue
+import com.local.filemanager.data.PasteResult
+import com.local.filemanager.data.Trash
+import com.local.filemanager.ui.browser.available
+import java.io.Closeable
+import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStream
+import java.nio.file.Files
+import java.security.MessageDigest
+import java.util.UUID
+
+private val root get() = Environment.getExternalStorageDirectory()
+private val Uri.local get() = scheme == "file"
+private val Uri.file get() = File(checkNotNull(path))
+
+private fun Uri.primary(): File? {
+  if (local) return file
+  if (authority != "com.android.externalstorage.documents") return null
+  val id = DocumentsContract.getDocumentId(this)
+  return if (id.startsWith("primary:")) File(root, id.substringAfter(':')).normalize() else null
+}
+
+internal data class DeviceCopy(
+  val source: Uri, val destination: Uri, val name: String, val label: String,
+  val id: String = UUID.randomUUID().toString(), val verified: Int = 0, val remaining: Int = 0,
+) {
+  val importing get() = destination.local
+  val provider get() = if (importing) source else destination
+  val signal = CancellationSignal()
+  @Volatile var reading: Closeable? = null
+  @Volatile var writing: Closeable? = null
+
+  fun cancel() {
+    signal.cancel()
+    runCatching { reading?.close() }
+    runCatching { writing?.close() }
+  }
+
+  fun enqueue(context: Context): Boolean {
+    val from = source.primary()?.path?.lowercase()
+    val to = destination.primary()?.path?.lowercase()
+    val error = when {
+      from != null && to != null && (to == from || to.startsWith("$from/")) -> R.string.paste_error_into_itself
+      !TransferService.enqueue(context,
+        FileClipboardState(ClipboardMode.Copy, listOf(if (source.local) source.file.path else name)),
+        if (importing) destination.file else File(label), device = copy(),
+      ) -> R.string.clipboard_busy
+      else -> return true
+    }
+    Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
+    return false
+  }
+
+  fun execute(context: Context, cancelled: () -> Boolean, report: (Progress) -> Unit): PasteResult =
+    Session(context, this, cancelled, report).run()
+}
+
+internal object DeviceCopies {
+  @Volatile private var database: SQLiteDatabase? = null
+
+  fun db(context: Context) = database ?: synchronized(this) {
+    database ?: SQLiteDatabase.openOrCreateDatabase(File(context.noBackupFilesDir, "devices.db"), null).apply {
+      enableWriteAheadLogging()
+      execSQL("CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, source TEXT, destination TEXT, name TEXT, label TEXT)")
+      execSQL("""CREATE TABLE IF NOT EXISTS entries(
+        id INTEGER PRIMARY KEY, job TEXT, parent INTEGER, source TEXT, name TEXT, dir INTEGER, size INTEGER,
+        modified INTEGER, target TEXT, serial TEXT, stage TEXT, UNIQUE(job,source))""")
+      execSQL("CREATE INDEX IF NOT EXISTS byJob ON entries(job,id)")
+      database = this
+    }
+  }
+
+  fun pending(context: Context): List<DeviceCopy> =
+    db(context).rawQuery("""SELECT j.source,j.destination,j.name,j.label,j.id,COUNT(e.target),COUNT(e.id)-COUNT(e.target)
+      FROM jobs j LEFT JOIN entries e ON j.id=e.job AND e.dir=0 GROUP BY j.id ORDER BY j.rowid DESC""", null).use { rows ->
+      buildList {
+        while (rows.moveToNext()) add(DeviceCopy(
+          Uri.parse(rows.getString(0)), Uri.parse(rows.getString(1)), rows.getString(2), rows.getString(3),
+          rows.getString(4), rows.getInt(5), rows.getInt(6),
+        ))
+      }
+    }
+
+  fun forget(context: Context, id: String) {
+    val db = db(context)
+    db.beginTransactionNonExclusive()
+    try {
+      db.delete("entries", "job=?", arrayOf(id))
+      db.delete("jobs", "id=?", arrayOf(id))
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+}
+
+private data class Entry(
+  val uri: Uri, val name: String, val directory: Boolean, val size: Long, val modified: Long, val flags: Int = 0,
+)
+
+private class Session(
+  private val context: Context, private val job: DeviceCopy, private val cancelled: () -> Boolean,
+  private val report: (Progress) -> Unit,
+) {
+  private val resolver = context.contentResolver
+  private val db = DeviceCopies.db(context)
+  private val buffer = ByteArray(128 * 1024)
+  private val columns = arrayOf(
+    Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE,
+    Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED, Document.COLUMN_FLAGS,
+  )
+
+  private fun ready() = check(!cancelled())
+
+  private fun documents(uri: Uri, children: Boolean, visit: (Entry) -> Unit) {
+    val query = if (children) DocumentsContract.buildChildDocumentsUriUsingTree(uri, DocumentsContract.getDocumentId(uri)) else uri
+    val deadline = SystemClock.elapsedRealtime() + 30_000L
+    while (true) {
+      ready()
+      checkNotNull(resolver.query(query, columns, null, null, null, job.signal)).use { rows ->
+        check(!rows.extras.containsKey(DocumentsContract.EXTRA_ERROR))
+        if (!rows.extras.getBoolean(DocumentsContract.EXTRA_LOADING)) {
+          while (rows.moveToNext()) {
+            ready()
+            val document = DocumentsContract.buildDocumentUriUsingTree(uri, rows.getString(0))
+            visit(Entry(document, rows.getString(1), rows.getString(2) == Document.MIME_TYPE_DIR,
+              if (rows.isNull(3)) -1 else rows.getLong(3), rows.getLong(4), rows.getInt(5)))
+          }
+          return
+        }
+      }
+      check(SystemClock.elapsedRealtime() < deadline)
+      Thread.sleep(250)
+    }
+  }
+
+  private fun inspect(uri: Uri): Entry {
+    if (uri.local) {
+      val file = Trash.original(uri.file.path)
+      check(!FileOperations.staging(file.path) && (file.isFile || file.isDirectory))
+      return Entry(uri, file.name, file.isDirectory, file.length(), file.lastModified())
+    }
+    var item: Entry? = null
+    documents(uri, false) { item = it }
+    return checkNotNull(item)
+  }
+
+  // plan on disk before creating anything so a retry has the original list, even after a disconnect
+  private fun scan() {
+    if (db.rawQuery("SELECT 1 FROM entries WHERE job=? LIMIT 1", arrayOf(job.id)).use { it.moveToFirst() }) return
+    db.beginTransactionNonExclusive()
+    try {
+      db.compileStatement("INSERT INTO entries(job,parent,source,name,dir,size,modified) VALUES(?,?,?,?,?,?,?)").use { insert ->
+        fun add(parent: Long, item: Entry) {
+          ready()
+          check(FileOperations.isValidName(item.name))
+          insert.bindString(1, job.id)
+          insert.bindLong(2, parent)
+          insert.bindString(3, item.uri.toString())
+          insert.bindString(4, item.name)
+          insert.bindLong(5, if (item.directory) 1L else 0L)
+          insert.bindLong(6, if (item.directory) 0L else item.size)
+          insert.bindLong(7, item.modified)
+          insert.executeInsert()
+        }
+        val source = inspect(job.source)
+        check(source.directory && source.name == job.name)
+        add(0, source)
+        var last = 0L
+        while (true) {
+          val next = db.rawQuery("SELECT id,source FROM entries WHERE job=? AND id>? AND dir=1 ORDER BY id LIMIT 1",
+            arrayOf(job.id, last.toString())).use { rows ->
+            if (!rows.moveToFirst()) null else rows.getLong(0) to Uri.parse(rows.getString(1))
+          } ?: break
+          ready()
+          last = next.first
+          val folder = next.second
+          if (!folder.local) documents(folder, true) { add(last, it) }
+          else if (Build.VERSION.SDK_INT >= 26) Files.newDirectoryStream(folder.file.toPath()).use { files ->
+            for (path in files) add(last, inspect(Uri.fromFile(path.toFile())))
+          } else for (file in checkNotNull(folder.file.listFiles())) add(last, inspect(Uri.fromFile(file)))
+        }
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  private inner class Folder(val uri: Uri, val serial: String? = null) {
+    private val names = HashSet<String>()
+    private val ids = HashSet<Uri>()
+    val staging: Boolean
+    init {
+      if (uri.local) {
+        checkLocal()
+        staging = true
+      } else {
+        val folder = inspect(uri)
+        check(folder.directory && folder.flags and Document.FLAG_DIR_SUPPORTS_CREATE != 0)
+        staging = uri.authority == "com.android.externalstorage.documents" ||
+          folder.flags and Document.FLAG_SUPPORTS_RENAME != 0
+        documents(uri, true) { names.add(it.name.lowercase()); ids.add(it.uri) }
+      }
+    }
+
+    fun checkLocal() {
+      check(uri.file.available(root) && (serial == null || serial == stamp(uri.file.path, true)))
+    }
+
+    fun name(item: Entry): String {
+      if (uri.local) {
+        checkLocal()
+        return FileOperations.uniqueDestination(uri.file, item.name, item.directory).name
+      }
+      var name = item.name
+      var index = 1
+      while (name.lowercase() in names) name = FileOperations.numberedName(item.name, item.directory, index++)
+      return name
+    }
+
+    fun clean(partial: Uri, marker: String, identity: String?) {
+      if (partial.local) {
+        checkLocal()
+        check(partial.file == File(uri.file, marker))
+        if (partial.file.exists()) {
+          check(identity != null && stamp(partial.file.path, true) == identity)
+          remove(partial)
+        }
+      } else if (partial in ids) {
+        val existing = inspect(partial)
+        check(!existing.directory && existing.name.startsWith(marker))
+        remove(partial)
+        ids.remove(partial)
+        names.remove(existing.name.lowercase())
+      }
+    }
+
+    fun renamed(stage: Uri, marker: String, name: String): Uri {
+      val target = checkNotNull(DocumentsContract.renameDocument(resolver, stage, name))
+      names.remove(marker.lowercase())
+      ids.remove(stage)
+      names.add(name.lowercase())
+      ids.add(target)
+      return target
+    }
+
+    fun create(name: String, type: String): Uri {
+      ready()
+      check(FileOperations.isValidName(name))
+      if (uri.local) {
+        val file = Trash.original(File(uri.file, name).path)
+        check(!FileOperations.staging(file.path))
+        check(if (type == Document.MIME_TYPE_DIR) file.mkdir() else file.createNewFile())
+        return Uri.fromFile(file)
+      }
+      check(name.lowercase() !in names)
+      val created = checkNotNull(DocumentsContract.createDocument(resolver, uri, type, name))
+      check(created.authority == uri.authority && ids.add(created))
+      names.add(name.lowercase())
+      return created
+    }
+  }
+
+  private var progress = Progress(file = job.name)
+  private var last = 0L
+  private var previous = 0L
+  private var started = 0L
+  private var copied = 0L
+
+  private fun publish(checking: Boolean, force: Boolean = false) {
+    val now = SystemClock.elapsedRealtime()
+    if (!force && now - last < 180L) return
+    last = now
+    var speed = progress.speed
+    if (now - started >= 750L) {
+      speed = (copied - previous) * 1000L / (now - started)
+      previous = copied
+      started = now
+    }
+    progress = progress.copy(copied = copied, checking = checking, speed = speed)
+    report(progress)
+  }
+
+  private fun digest(uri: Uri, expected: Long, output: OutputStream? = null): ByteArray {
+    val digest = MessageDigest.getInstance("SHA-256")
+    var size = 0L
+    val input = if (uri.local) Trash.original(uri.file.path).inputStream()
+      else checkNotNull(resolver.openAssetFileDescriptor(uri, "r", job.signal)).createInputStream()
+    input.use {
+      job.reading = it
+      while (true) {
+        ready()
+        val n = it.read(buffer)
+        if (n < 0) break
+        size += n
+        check(expected < 0 || size <= expected)
+        digest.update(buffer, 0, n)
+        if (output != null) {
+          output.write(buffer, 0, n)
+          copied += n
+        }
+        publish(output == null)
+      }
+    }
+    job.reading = null
+    check(expected < 0 || size == expected)
+    return digest.digest()
+  }
+
+  private fun remove(uri: Uri) {
+    if (uri.local) check(Trash.original(uri.file.path).isFile && uri.file.delete())
+    else check(DocumentsContract.deleteDocument(resolver, uri))
+  }
+
+  private fun copy(id: Long, item: Entry, folder: Folder, name: String): Uri {
+    fun unchanged() {
+      val current = inspect(item.uri)
+      check(!current.directory && current.name == item.name && current.size == item.size && current.modified == item.modified)
+    }
+    unchanged()
+    val stageName = if (folder.staging) ".fenox-${job.id}-$id.part" else name
+    val type = if (folder.staging) "application/octet-stream"
+      else FileSharing.mimeTypeFor(File(name)).takeUnless { it == "*/*" } ?: "application/octet-stream"
+    val stage = folder.create(stageName, type)
+    val identity = if (stage.local) checkNotNull(stamp(stage.file.path, true)) else null
+    try {
+      if (folder.staging) db.execSQL("UPDATE entries SET stage=?,serial=? WHERE id=?", arrayOf<Any?>(stage.toString(), identity, id))
+      ready()
+      val output = if (stage.local) stage.file.outputStream()
+        else checkNotNull(resolver.openAssetFileDescriptor(stage, "w", job.signal)).createOutputStream()
+      val before = copied
+      val hash = output.use {
+        job.writing = it
+        val result = digest(item.uri, item.size, it)
+        if (stage.local && it is FileOutputStream) it.fd.sync()
+        result
+      }
+      publish(true)
+      check(hash.contentEquals(digest(stage, copied - before)))
+      unchanged()
+      ready()
+      if (!folder.staging) return stage
+      if (stage.local) {
+        folder.checkLocal()
+        val target = Trash.original(File(folder.uri.file, name).path)
+        check(!FileOperations.staging(target.path))
+        Trash.transfer(stage.file, target, false) { !cancelled() && stamp(stage.file.path, true) == identity }
+        return Uri.fromFile(target)
+      }
+      return folder.renamed(stage, stageName, name)
+    } catch (error: Exception) {
+      runCatching {
+        if (!stage.local || stamp(stage.file.path, true) == identity) {
+          remove(stage)
+          db.execSQL("UPDATE entries SET stage=NULL,serial=NULL WHERE id=?", arrayOf(id))
+        }
+      }
+      throw error
+    } finally {
+      job.writing = null
+      job.reading = null
+    }
+  }
+
+  private fun loadFolder(id: Long): Folder {
+    if (id == 0L) return Folder(job.destination)
+    return db.rawQuery("SELECT target,serial FROM entries WHERE id=?", arrayOf(id.toString())).use {
+      check(it.moveToFirst() && !it.isNull(0))
+      Folder(Uri.parse(it.getString(0)), it.getString(1))
+    }
+  }
+
+  private fun transfer() {
+    db.rawQuery("SELECT COUNT(*),MIN(size),SUM(size) FROM entries WHERE job=? AND target IS NULL AND dir=0",
+      arrayOf(job.id)).use {
+      check(it.moveToFirst())
+      progress = progress.copy(count = it.getInt(0).coerceAtLeast(1), total = if (it.getLong(1) < 0) 0L else it.getLong(2))
+    }
+    started = SystemClock.elapsedRealtime()
+    publish(false, true)
+    var parent = -1L
+    var folder: Folder? = null
+    var index = 0
+    var errors = 0
+    // keep the result set stable when the cursor moves to another window
+    db.rawQuery("SELECT id,parent,source,name,dir,size,modified,target,stage,serial FROM entries WHERE job=? ORDER BY id",
+      arrayOf(job.id)).use { rows ->
+      while (rows.moveToNext()) {
+        ready()
+        if (!rows.isNull(7)) continue
+        val id = rows.getLong(0)
+        val item = Entry(Uri.parse(rows.getString(2)), rows.getString(3), rows.getInt(4) == 1, rows.getLong(5), rows.getLong(6))
+        if (!item.directory) progress = progress.copy(index = index++, file = item.name)
+        val before = copied
+        try {
+          if (parent != rows.getLong(1)) {
+            parent = rows.getLong(1)
+            folder = null
+            folder = loadFolder(parent)
+          }
+          val dir = folder ?: continue
+          if (!rows.isNull(8)) {
+            val partial = Uri.parse(rows.getString(8))
+            val marker = ".fenox-${job.id}-$id.part"
+            dir.clean(partial, marker, rows.getString(9))
+          }
+          val name = dir.name(item)
+          val target = if (item.directory) dir.create(name, Document.MIME_TYPE_DIR) else copy(id, item, dir, name)
+          val serial = if (target.local && item.directory) checkNotNull(stamp(target.file.path, true)) else null
+          db.execSQL("UPDATE entries SET target=?,serial=?,stage=NULL WHERE id=?", arrayOf<Any?>(target.toString(), serial, id))
+          errors = 0
+          publish(false)
+        } catch (error: Exception) {
+          copied = before
+          previous = copied
+          if (cancelled()) throw error
+          if (++errors % 3 == 0) inspect(job.provider)
+        }
+      }
+    }
+    check(!db.rawQuery("SELECT 1 FROM entries WHERE job=? AND target IS NULL LIMIT 1", arrayOf(job.id)).use { it.moveToFirst() })
+  }
+
+  fun run(): PasteResult {
+    db.execSQL("INSERT OR IGNORE INTO jobs VALUES(?,?,?,?,?)",
+      arrayOf(job.id, job.source.toString(), job.destination.toString(), job.name, job.label))
+    return try {
+      scan()
+      transfer()
+      report(progress.copy(copied = copied, checking = false, finishing = true))
+      val paths = if (job.importing) db.rawQuery("SELECT target FROM entries WHERE job=? AND parent=0", arrayOf(job.id)).use {
+        check(it.moveToFirst())
+        listOf(Uri.parse(it.getString(0)).file.path)
+      } else emptyList()
+      DeviceCopies.forget(context, job.id)
+      PasteResult(completedSources = listOf(job.name), completedDestinations = paths, verified = true)
+    } catch (_: Exception) {
+      if (cancelled()) PasteResult(stopped = true)
+      else PasteResult(failed = listOf(PasteFailure(job.name, PasteIssue.Failed)))
+    }
+  }
+}

@@ -31,6 +31,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.DriveFileMove
 import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -70,6 +71,10 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.BrowserSheet
 import com.local.filemanager.ui.browser.CopyPath
 import com.local.filemanager.ui.browser.External
+import com.local.filemanager.ui.browser.DeviceFolder
+import com.local.filemanager.ui.browser.DeviceRetries
+import com.local.filemanager.transfer.TransferService
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.ui.browser.Option
 import com.local.filemanager.ui.browser.SheetAction
 import com.local.filemanager.ui.icons.FileRowIcon
@@ -194,6 +199,16 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
   var failed by remember(folder) { mutableStateOf(false) }
   var version by remember { mutableIntStateOf(0) }
   var copying by remember { mutableStateOf(false) }
+  val revision by TransferService.revision.collectAsStateWithLifecycle()
+  var selected by rememberSaveable { mutableStateOf<Uri?>(null) }
+  var name by rememberSaveable { mutableStateOf("") }
+  var sending by rememberSaveable { mutableStateOf(false) }
+  fun choose(uri: Uri, title: String, send: Boolean) {
+    selected = uri
+    name = title
+    sending = send
+  }
+  selected?.let { DeviceFolder(it, name, sending) { selected = null } }
   val permissions = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
   fun notify(message: Int) {
     scope.launch { snackbar.showSnackbar(resources.getString(message)) }
@@ -202,7 +217,7 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
     if (path.isEmpty() || initial != null && path.size == 1) onBack() else path = ArrayList(path.dropLast(1))
   }
   BackHandler(enabled = folder != null) { back() }
-  LaunchedEffect(folder, version) {
+  LaunchedEffect(folder, version, revision) {
     failed = false
     try {
       do {
@@ -297,6 +312,15 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
         if (folder == null) item {
           Text(stringResource(R.string.provider_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        item { DeviceRetries(folder) }
+        if (folder != null && !failed && current?.title != null) item {
+          Column {
+            Option(R.string.device_export, Icons.Rounded.Download) { choose(folder, current.title, false) }
+            if (current.writable) Option(R.string.device_import, Icons.Rounded.DriveFileMove) {
+              choose(folder, current.title, true)
+            }
+          }
+        }
         if (folder == null || current?.writable == true) item {
           HomeButton(
             enabled = !copying,
@@ -368,8 +392,13 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
           }
           val glyph = if (item.grant != null) Icons.Rounded.LinkOff else Icons.Rounded.Download
           if (options) BrowserSheet(item.name, { options = false }) {
-            if (item.folder) Option(R.string.quick_open, Icons.Rounded.FolderOpen, ::open)
-            else External(item.name, item.uri, item.type) { options = false }
+            if (item.folder) {
+              Option(R.string.quick_open, Icons.Rounded.FolderOpen, ::open)
+              Option(R.string.transfer_copy_to, Icons.Rounded.Download) {
+                options = false
+                choose(item.uri, item.name, false)
+              }
+            } else External(item.name, item.uri, item.type) { options = false }
             CopyPath(item.uri.toString()) { options = false }
             if (label != null && !copying) SheetAction({ Text(label) }, { Icon(glyph, null) }, ::action)
           }
