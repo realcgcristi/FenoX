@@ -554,8 +554,9 @@ internal fun SettingsPage(
   val glass = LocalGlass.current
   val dots = LocalDots.current
   val backdrop = rememberGlass()
+  val fixed = glass || LocalMetro.current || LocalAero.current || com.local.filemanager.ui.theme.LocalAqua.current
   Scaffold(
-    modifier = (if (glass) modifier else modifier.nestedScroll(behavior.nestedScrollConnection)).ground(),
+    modifier = (if (fixed) modifier else modifier.nestedScroll(behavior.nestedScrollConnection)).ground(),
     containerColor = MaterialTheme.colorScheme.background.panel(),
     topBar = {
       if (com.local.filemanager.ui.theme.LocalAqua.current) AquaHeading(stringResource(title), onBack)
