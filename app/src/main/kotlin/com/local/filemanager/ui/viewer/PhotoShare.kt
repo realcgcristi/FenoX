@@ -49,8 +49,17 @@ class PhotoCleanup(context: Context, params: WorkerParameters) : CoroutineWorker
   }
 }
 
+internal fun shareFolder(context: Context): File {
+  val folder = File(context.cacheDir, "photo-shares/${UUID.randomUUID()}")
+  val request = OneTimeWorkRequestBuilder<PhotoCleanup>().setInitialDelay(1, TimeUnit.DAYS)
+    .setInputData(workDataOf("album" to folder.name)).build()
+  WorkManager.getInstance(context).enqueue(request).result.get()
+  check(folder.mkdirs())
+  return folder
+}
+
 @Composable
-internal fun PhotoShare(repo: FileRepository, entries: List<FileEntry>, recipe: Recipe, close: () -> Unit) {
+internal fun PhotoShare(repo: FileRepository, entries: List<FileEntry>, recipe: Recipe, motion: Boolean, close: () -> Unit) {
   var number by remember { mutableStateOf("10") }
   var mb by remember { mutableStateOf(true) }
   var gps by remember { mutableStateOf(false) }
@@ -65,6 +74,7 @@ internal fun PhotoShare(repo: FileRepository, entries: List<FileEntry>, recipe: 
   WindowPrompt(close, title = { Text(stringResource(R.string.share_limit)) }, text = {
     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
       Text(stringResource(R.string.selected_count, entries.size) + " · " + formatSize(entries.sumOf { it.sizeBytes }))
+      if (motion) Text(stringResource(R.string.media_motion_hint), style = MaterialTheme.typography.bodySmall)
       Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         for (n in listOf(5, 10, 20, 25)) ScopeButton(mb && number == "$n", { mb = true; number = "$n" }, { Text("$n MB") })
       }
@@ -101,20 +111,18 @@ private fun ReviewShare(
   var error by remember { mutableIntStateOf(0) }
   var index by remember { mutableIntStateOf(0) }
   LaunchedEffect(Unit) {
-    val folder = File(repo.context.cacheDir, "photo-shares/${UUID.randomUUID()}")
+    var pending: File? = null
     try {
       attachments = withContext(encoder) {
-        check(folder.mkdirs())
-        val request = OneTimeWorkRequestBuilder<PhotoCleanup>().setInitialDelay(1, TimeUnit.DAYS)
-          .setInputData(workDataOf("album" to folder.name)).build()
-        WorkManager.getInstance(repo.context).enqueue(request).result.get()
+        val folder = shareFolder(repo.context)
+        pending = folder
         recipe.attach(repo, entries, folder.canonicalFile, cap, gps) { index = it }
       }
       awaitCancellation()
     } catch (failure: Throwable) {
       error = failure.problem()
     } finally {
-      if (!sent) withContext(Dispatchers.IO + NonCancellable) { folder.deleteRecursively() }
+      if (!sent) withContext(Dispatchers.IO + NonCancellable) { pending?.deleteRecursively() }
     }
   }
   Dialog(back, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {

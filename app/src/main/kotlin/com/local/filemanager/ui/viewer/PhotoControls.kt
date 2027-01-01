@@ -37,7 +37,7 @@ internal val LocalLens = compositionLocalOf<LayerBackdrop?> { null }
 internal fun photoAccent(): Color {
   val console = LocalConsole.current
   return when {
-    console == Style.Next || console == Style.Newton -> MaterialTheme.colorScheme.primary
+    console == Style.Next || console == Style.Newton || console == Style.S60 || console == Style.Mobile65 || console == Style.Beos -> MaterialTheme.colorScheme.primary
     console != null -> console.trim()
     LocalDots.current -> Signal
     LocalAqua.current -> Color(0xFF1673ED)
@@ -81,7 +81,7 @@ internal fun PhotoStage() {
 private fun Glyph(symbol: ImageVector, label: Int, title: String?) {
   val style = LocalConsole.current
   val art = when (style) {
-    Style.Next, Style.Newton -> when (label) {
+    Style.Beos, Style.S60, Style.Mobile65, Style.Next, Style.Newton -> when (label) {
       R.string.image_metadata -> "details"
       R.string.luna_edit, R.string.markup -> "edit"
       R.string.viewer_zoom -> "search"
@@ -136,7 +136,7 @@ internal fun PhotoKey(
     LocalAero.current && back -> AeroOrb(true, label, click)
     LocalAero.current && description == null -> AeroCommand(label, click, enabled) { Icon(symbol, null) }
     LocalMetro.current && description == null && !header -> MetroButton(label, click, enabled) { Icon(symbol, null) }
-    LocalAqua.current && description == null && (LocalConsole.current == Style.Next || LocalConsole.current == Style.Newton || header || LocalConsole.current == null || LocalConsole.current == Style.Ios6) ->
+    LocalAqua.current && description == null && (LocalConsole.current == Style.Next || LocalConsole.current == Style.Newton || LocalConsole.current == Style.Beos || LocalConsole.current == Style.S60 || LocalConsole.current == Style.Mobile65 || header || LocalConsole.current == null || LocalConsole.current == Style.Ios6) ->
       AquaTool(label, click, enabled) { Glyph(symbol, label, null) }
     LocalAqua.current -> ToolButton(click, enabled = enabled) { Glyph(symbol, label, title) }
     else -> {

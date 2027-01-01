@@ -58,7 +58,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private enum class Panel { Menu, Info, Compare, Edit, Read, Redact, Download }
+private enum class Panel { Menu, Info, Compare, Edit, Read, Redact, Download, Motion }
 
 @Composable
 internal fun Gallery(path: String, onBack: () -> Unit) {
@@ -115,12 +115,13 @@ internal fun Album(
       }
     }
   }
-  val details by produceState<Pair<String, Boolean>?>(null, item.path, ready) {
+  val details by produceState<Triple<String, Boolean, MotionClip?>?>(null, item.path, ready) {
     value = null
     if (!ready) return@produceState
     value = withContext(Dispatchers.IO) {
       runCatching { Photo(file).run {
-        (dimensions + "  ·  " + formatSize(original.bytes)) to editablePhoto(file, type)
+        Triple(dimensions + "  ·  " + formatSize(original.bytes), editablePhoto(file, type),
+          if (local) this.motion() else null)
       } }.getOrNull()
     }
   }
@@ -280,13 +281,16 @@ internal fun Album(
               horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
               if (local) PhotoKey(Icons.Rounded.Share, R.string.action_share, { send(true) })
               if (network != null) PhotoKey(Icons.Rounded.Download, R.string.remote_download, { open(Panel.Download) })
-              if ((local || network != null) && ready && details?.second == true) PhotoKey(Icons.Rounded.Edit, R.string.luna_edit, { open(Panel.Edit) })
+              if ((local || network != null) && ready && details?.second == true) PhotoKey(Icons.Rounded.Edit,
+                R.string.luna_edit, { open(if (details?.third != null) Panel.Motion else Panel.Edit) })
               if (enlarged) PhotoKey(Icons.Rounded.FitScreen, R.string.viewer_fit, ::resize)
               else PhotoKey(Icons.Rounded.ZoomIn, R.string.viewer_zoom, ::resize, ready)
               PhotoKey(Icons.Rounded.Info, R.string.image_metadata, { open(Panel.Info) }, ready)
               if (local) Box {
                 PhotoKey(Icons.Rounded.MoreVert, R.string.more_options, { open(Panel.Menu) })
                 ActionMenu(panel == Panel.Menu, ::dismiss) {
+                  if (details?.third != null) MenuEntry({ Text(stringResource(R.string.media_motion)) },
+                    { open(Panel.Motion) }, leadingIcon = { Icon(Icons.Rounded.Movie, null) })
                   if (many) MenuEntry({ Text(stringResource(R.string.photo_compare)) }, { open(Panel.Compare) },
                     leadingIcon = { Icon(Icons.Rounded.Compare, null) })
                   MenuEntry({ Text(stringResource(R.string.ocr_read)) }, { open(Panel.Read) },
@@ -304,6 +308,9 @@ internal fun Album(
     }
   }
   when (panel) {
+    Panel.Motion -> details?.third?.let { clip ->
+      MotionPhoto(clip, if (details?.second == true) ({ open(Panel.Edit) }) else null, ::dismiss)
+    }
     Panel.Edit -> key(file) {
       PhotoEdit(file, ::dismiss, remote = network != null) {
         if (network == null) saved(position, it)

@@ -13,6 +13,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.bumptech.glide.gifdecoder.GifDecoder
+import com.bumptech.glide.gifdecoder.StandardGifDecoder
 import com.bumptech.glide.gifencoder.AnimatedGifEncoder
 import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
@@ -36,6 +38,55 @@ private fun ByteArray.put(i: Int, value: Int, bytes: Int = 3) {
   for (n in 0 until bytes) this[i + n] = (value ushr (n * 8)).toByte()
 }
 
+private object FrameBuffers : GifDecoder.BitmapProvider {
+  override fun obtain(width: Int, height: Int, config: Bitmap.Config) = Bitmap.createBitmap(width, height, config)
+  override fun release(bitmap: Bitmap) = bitmap.recycle()
+  override fun obtainIntArray(size: Int) = IntArray(size)
+  override fun release(array: IntArray) = Unit
+  override fun obtainByteArray(size: Int) = ByteArray(size)
+  override fun release(bytes: ByteArray) = Unit
+}
+
+// glide replaces delays under 20 ms, so retain the original hundredths before decoding.
+private fun ByteArray.delays(memory: Long): List<Int> {
+  require(size >= 13 && String(this, 0, 6) in setOf("GIF87a", "GIF89a"))
+  val width = num(6, 2)
+  val height = num(8, 2)
+  val pixels = width.toLong() * height
+  require(pixels in 1..4_000_000L)
+  fun palette(flags: Int) = if (flags and 128 == 0) 0 else 6 shl (flags and 7)
+  var at = 13 + palette(num(10, 1))
+  val result = mutableListOf<Int>()
+  var delay = 0
+  while (at < size) {
+    when (num(at++, 1)) {
+      0x3b -> return result
+      0x21 -> if (num(at++, 1) == 0xf9) {
+        require(num(at, 1) == 4 && num(at + 5, 1) == 0)
+        delay = num(at + 2, 2) * 10
+      }
+      0x2c -> {
+        val w = num(at + 4, 2)
+        val h = num(at + 6, 2)
+        require(w > 0 && h > 0 && num(at, 2) + w <= width && num(at + 2, 2) + h <= height)
+        at += 9 + palette(num(at + 8, 1))
+        require(num(at++, 1) in 2..8)
+        result.add(delay)
+        require(result.size <= 360 && result.size * pixels * 4 <= memory)
+        delay = 0
+      }
+      else -> error("GIF")
+    }
+    while (true) {
+      val length = num(at++, 1)
+      if (length == 0) break
+      at += length
+      require(at < size)
+    }
+  }
+  error("GIF")
+}
+
 internal suspend fun File.frames(): List<AnimatedCell> {
   require(length() in 1..16L * 1024 * 1024)
   val bytes = ByteArray(length().toInt())
@@ -46,23 +97,22 @@ internal suspend fun File.frames(): List<AnimatedCell> {
   fun add(frame: Bitmap, ms: Int) {
     job.ensureActive()
     require(frames.size < 360 && (frames.size + 1L) * frame.byteCount <= memory)
-    frames.add(AnimatedCell(frame.copy(Bitmap.Config.ARGB_8888, false), ms.coerceIn(20, 60000)))
+    frames.add(AnimatedCell(frame.copy(Bitmap.Config.ARGB_8888, false), ms))
   }
   if (extension.equals("gif", true)) {
-    require(String(bytes, 0, 3) == "GIF" && bytes.num(6, 2).toLong() * bytes.num(8, 2) in 1..4_000_000L)
-    val movie = checkNotNull(Movie.decodeByteArray(bytes, 0, bytes.size))
-    val image = Bitmap.createBitmap(movie.width(), movie.height(), Bitmap.Config.ARGB_8888)
-    val canvas = Canvas(image)
-    val count = minOf(240L, memory / image.byteCount, (movie.duration() + 49L) / 50).toInt()
-    require(count > 1)
-    for (i in 0 until count) {
-      val time = i * movie.duration().toLong() / count
-      movie.setTime(time.toInt())
-      image.eraseColor(Color.TRANSPARENT)
-      movie.draw(canvas, 0f, 0f)
-      add(image, ((i + 1L) * movie.duration() / count - time).toInt())
-    }
-    image.recycle()
+    val times = bytes.delays(memory)
+    require(times.size > 1)
+    val decoder = StandardGifDecoder(FrameBuffers)
+    try {
+      require(decoder.read(bytes) == GifDecoder.STATUS_OK && decoder.frameCount == times.size)
+      for (ms in times) {
+        job.ensureActive()
+        decoder.advance()
+        val image = checkNotNull(decoder.nextFrame)
+        require(decoder.status == GifDecoder.STATUS_OK)
+        frames.add(AnimatedCell(image, ms))
+      }
+    } finally { decoder.clear() }
   } else {
     require(String(bytes, 8, 8) == "WEBPVP8X")
     val width = bytes.num(24) + 1
@@ -214,14 +264,21 @@ internal fun AnimatedEditor(item: FileEntry, close: () -> Unit) {
       failed -> Detail(stringResource(R.string.viewer_failed) + " · GIF / WebP")
       source == null -> LoadingBar(Modifier.fillMaxWidth())
       else -> {
-        val frames = remember(source, reversed, rate, first, last) {
-          source.subList(first, last + 1).map { it.copy(ms = (it.ms / rate).roundToInt().coerceAtLeast(20)) }
+        val scaled = remember(source, reversed, rate, first, last) {
+          source.subList(first, last + 1).map { it.copy(ms = (it.ms / rate).roundToInt()) }
             .let { if (reversed) it.asReversed() else it }
+        }
+        val frames = remember(scaled, format) {
+          scaled.map {
+            val ms = if (format == "webp") it.ms.coerceAtMost(0xffffff)
+              else if (it.ms == 0) 0 else ((it.ms + 5) / 10).coerceIn(1, 65535) * 10
+            it.copy(ms = ms)
+          }
         }
         var active by remember(frames, loop) { mutableIntStateOf(0) }
         LaunchedEffect(frames, loop) {
           while (true) {
-            delay(frames[active].ms.toLong())
+            delay(frames[active].ms.toLong().coerceAtLeast(10L))
             if (active == frames.lastIndex && !loop) break
             active = (active + 1) % frames.size
           }
@@ -241,6 +298,11 @@ internal fun AnimatedEditor(item: FileEntry, close: () -> Unit) {
         Choice(R.string.player_repeat, loop) { loop = it }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
           for (ext in listOf("gif", "webp")) ScopeButton(format == ext, { format = ext }, { Text(ext.uppercase()) })
+        }
+        if (scaled != frames) {
+          val changed = scaled.indices.first { scaled[it].ms != frames[it].ms }
+          Detail(format.uppercase() + " · " + stringResource(R.string.video_ms, scaled[changed].ms) +
+            " → " + stringResource(R.string.video_ms, frames[changed].ms))
         }
         Run(R.string.editor_copy) {
           work.run({
