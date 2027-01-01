@@ -115,14 +115,18 @@ internal fun shelfEntries(): List<Pair<FileEntry, String>> {
 @Composable
 internal fun PickerSwitch(key: String, name: String, paths: () -> List<String>) {
   val app = LocalContext.current.applicationContext
-  if (!SettingsStore.get(app).recording) return
+  val settings = SettingsStore.get(app)
+  val paused by settings.paused.collectAsState()
+  val publish = !paused && settings.recording
   var enabled by remember(key) { mutableStateOf<Boolean?>(null) }
   var failed by remember(key) { mutableStateOf(false) }
   val scope = rememberCoroutineScope()
   LaunchedEffect(key) { enabled = withContext(Dispatchers.IO) { Picker.active(app, key) } }
   val current = enabled
+  if (!publish && current != true) return
   if (current == null) LinearProgressIndicator(Modifier.fillMaxWidth()) else {
     Choice(R.string.tag_picker, current) { change ->
+      if (change && !publish) return@Choice
       enabled = null
       scope.launch {
         failed = withContext(Dispatchers.IO) {
@@ -151,6 +155,7 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
   var busy by remember { mutableStateOf(true) }
   var failed by remember { mutableStateOf(false) }
   var locate by remember { mutableStateOf<String?>(null) }
+  var sharing by remember { mutableStateOf<List<FileEntry>?>(null) }
   fun update(remove: String? = null, additions: List<String> = emptyList()) {
     busy = true
     failed = false
@@ -183,6 +188,7 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
   }
   LaunchedEffect(key) { update(additions = add) }
   val picks = remember(saved, selected) { saved.keys.filter { it in selected } }
+  val zip = picks.any { valid[it]?.isDirectory == true }
   fun use(cut: Boolean, share: Boolean = false) {
     if (busy || picks.isEmpty()) return
     busy = true
@@ -193,6 +199,10 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
       busy = false
       if (!ok) { update(); return@launch }
       if (share) {
+        if (zip) {
+          sharing = picks.mapNotNull(valid::get)
+          return@launch
+        }
         busy = true
         val intent = withContext(Dispatchers.IO) { FileSharing.buildShareIntent(context, picks.map(::File)) }
         busy = false
@@ -206,6 +216,10 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
       }
       close()
     }
+  }
+  sharing?.let {
+    ZipShare(it, { sharing = null }, close)
+    return
   }
   locate?.let { old ->
     Destination(android.os.Environment.getExternalStorageDirectory().path, { locate = null }, source = true) { dir ->
@@ -245,8 +259,8 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
         Text(picks.size.toString(), Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.titleMedium)
         TextButton({ use(false) }, enabled = picks.isNotEmpty()) { Text(stringResource(R.string.action_copy)) }
         if (temporary == null) TextButton({ use(true) }, enabled = picks.isNotEmpty()) { Text(stringResource(R.string.action_cut)) }
-        else TextButton({ use(false, share = true) }, enabled = picks.isNotEmpty() && picks.none { valid[it]?.isDirectory != false }) {
-          Text(stringResource(R.string.action_share))
+        else TextButton({ use(false, share = true) }, enabled = picks.isNotEmpty()) {
+          Text(stringResource(if (zip) R.string.share_zip else R.string.action_share))
         }
         Spacer(Modifier.weight(1f))
         IconButton({ selected = if (selected.isNotEmpty()) emptySet() else valid.keys }) {

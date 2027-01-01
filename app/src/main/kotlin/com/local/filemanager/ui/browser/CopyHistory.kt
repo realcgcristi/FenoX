@@ -98,14 +98,48 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
     value = withContext(Dispatchers.IO) { runCatching { Receipts.get(context).list(hidden) } }
   }
   val jobs = history?.getOrNull().orEmpty()
+  var updates by remember { mutableIntStateOf(0) }
+  val shares by produceState<List<com.local.filemanager.transfer.Imports>>(emptyList(), revision, hidden, updates) {
+    value = withContext(Dispatchers.IO) { com.local.filemanager.transfer.Imports.pending(context, hidden) }
+  }
+  var undo by remember { mutableStateOf(false) }
+  if (undo) { UndoHistory(hidden) { undo = false }; return }
+  val reveal = LocalReveal.current
   BrowserSheet(stringResource(R.string.transfer_history), dismiss) {
     VerifyCopies()
     TransferOptions()
     com.local.filemanager.ui.home.InterruptedCopies()
+    shares.firstOrNull()?.let { share ->
+      Detail(stringResource(R.string.received, share.paths.size, share.total) + " · " + folderLabel(share.folder))
+      if (share.paths.size != share.total) Detail(stringResource(R.string.share_again))
+      if (share.partial) Detail(stringResource(R.string.copy_staging))
+      LazyColumn(Modifier.fillMaxWidth().heightIn(max = 155.dp)) {
+        items(share.paths) { path ->
+          TextButton(onClick = {
+            scope.launch {
+              if (withContext(Dispatchers.IO) { share.available(path) }) {
+                dismiss()
+                reveal?.invoke(path)
+              } else android.widget.Toast.makeText(context, R.string.not_available, android.widget.Toast.LENGTH_SHORT).show()
+            }
+          }, enabled = reveal != null) { Text(java.io.File(path).name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) }
+        }
+      }
+      Row {
+        if (share.paths.isNotEmpty()) TextButton({ undo = true }) { Text(stringResource(R.string.undo_history)) }
+        TextButton({
+          scope.launch {
+            if (withContext(Dispatchers.IO) { share.discard() }) updates++
+            else android.widget.Toast.makeText(context, R.string.action_problem, android.widget.Toast.LENGTH_SHORT).show()
+          }
+        }) { Text(stringResource(R.string.editor_discard)) }
+      }
+    }
     when {
       busy || history == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
       history?.isFailure == true -> Detail(stringResource(R.string.paste_error_failed))
-      jobs.isEmpty() -> Detail(stringResource(R.string.verify_empty))
+      jobs.isEmpty() && shares.isEmpty() -> Detail(stringResource(R.string.verify_empty))
+      jobs.isEmpty() -> Unit
       else -> {
         ExportHistory(jobs, hidden)
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {

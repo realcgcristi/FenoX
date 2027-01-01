@@ -3,6 +3,7 @@ package com.local.filemanager.ui.browser
 import android.content.Context
 import android.view.KeyEvent
 import android.view.KeyEvent.*
+import android.view.KeyboardShortcutInfo
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +20,10 @@ internal class Bindings(context: Context) {
   private val prefs = context.getSharedPreferences("keys", Context.MODE_PRIVATE)
   private fun code(key: Int, modifiers: Int) = key or (modifiers shl 16)
   private fun code(command: Command) = prefs.getInt(command.name, code(command.key, command.modifiers))
+  fun shortcut(context: Context, command: Command): KeyboardShortcutInfo {
+    val value = code(command)
+    return KeyboardShortcutInfo(context.getString(command.title), value and 65535, value ushr 16)
+  }
   fun label(command: Command): String {
     if (!prefs.contains(command.name)) return command.label
     val binding = code(command)

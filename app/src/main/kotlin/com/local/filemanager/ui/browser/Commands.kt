@@ -94,12 +94,16 @@ internal fun Commands(
   val needle = query.trim()
   var index by remember(query) { mutableIntStateOf(0) }
   var results by remember(needle) { mutableStateOf(emptyList<com.local.filemanager.data.FileEntry>()) }
-  LaunchedEffect(needle, hidden) {
-    if (needle.length >= 2 && (tabs == null || !tabs.isPrivate(tabs.active))) {
+  val paused by settings.paused.collectAsStateWithLifecycle()
+  val privateTab = tabs != null && tabs.isPrivate(tabs.active)
+  LaunchedEffect(needle, hidden, paused, privateTab) {
+    results = emptyList()
+    if (needle.length >= 2 && !privateTab && !paused) {
       kotlinx.coroutines.delay(135)
       results = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        com.local.filemanager.data.FindIndex.early(context, android.os.Environment.getExternalStorageDirectory(), needle)
-          .filter { hidden || "/." !in it.path }.take(12)
+        val index = com.local.filemanager.data.FindIndex
+        (index.locations(context, needle) + index.early(context, android.os.Environment.getExternalStorageDirectory(), needle))
+          .distinctBy { it.path }.filter { hidden || "/." !in it.path }.take(12)
       }
     }
   }
@@ -119,7 +123,7 @@ internal fun Commands(
         place(name, path, Icons.Rounded.Tab) { tabs.switch(tab) }
       }
     }
-    bookmarks.filter { hidden || "/." !in it }.forEach { path ->
+    bookmarks.filter { !settings.omitted(it) && (hidden || "/." !in it) }.forEach { path ->
       place(File(path).name, path, Icons.Rounded.Bookmark) { open(path) }
     }
     folders.forEach { folder ->

@@ -106,6 +106,7 @@ internal fun Destination(
   onDismiss: () -> Unit,
   transfer: FileClipboardState? = null,
   source: Boolean = false,
+  incoming: Boolean = false,
   onSelect: (String) -> Unit,
 ) {
   val context = LocalContext.current
@@ -116,6 +117,7 @@ internal fun Destination(
   val folder = File(path)
   val scope = rememberCoroutineScope()
   val bookmarks by settings.bookmarks.collectAsState()
+  val layout by settings.home.collectAsState()
   val destinations by settings.destinations.collectAsState()
   val hidden by settings.hidden.collectAsState()
   val blocked = remember(transfer, path) { transfer?.blocked(path) }
@@ -123,11 +125,16 @@ internal fun Destination(
     manager.entries.filter(manager::suggested).map { it.path ?: root.path }
   }.orEmpty()
   val paused by settings.paused.collectAsState()
-  val shortcuts by produceState<Map<Int, List<File>>>(emptyMap(), transfer, tabs, bookmarks, destinations, hidden, paused, source) {
+  val omissions by settings.omissions.collectAsState()
+  val shortcuts by produceState<Map<Int, List<File>>>(emptyMap(), transfer, tabs, bookmarks, destinations, hidden, paused, source, incoming, layout, omissions) {
     val frequent = destinations.groupingBy { it }.eachCount().filterValues { it > 1 }
     val groups = mapOf(
       R.string.tabs to if (transfer == null) emptyList() else tabs,
-      R.string.bookmarks to if (transfer == null) emptyList() else bookmarks,
+      R.string.bookmarks to when {
+        incoming -> bookmarks.filter { it !in layout.hidden && "/." !in it }
+        transfer == null -> emptyList()
+        else -> bookmarks
+      },
       R.string.destination_frequent to if (settings.recording && !source)
         frequent.keys.sortedByDescending { frequent[it] }.take(5) else emptyList(),
       R.string.destination_recent to if (settings.recording && !source)
@@ -136,7 +143,8 @@ internal fun Destination(
     value = withContext(Dispatchers.IO) {
       groups.mapValues { (_, paths) ->
         paths.distinct().map(::File).filter { file ->
-          (hidden || !file.path.contains("/.")) && transfer?.blocked(file.path) == null &&
+          !settings.omitted(file.path) && ((hidden && !incoming) || !file.path.contains("/.")) && (!incoming || file.path !in layout.hidden) &&
+            transfer?.blocked(file.path) == null &&
             runCatching { file.available(root) }.getOrDefault(false)
         }
       }

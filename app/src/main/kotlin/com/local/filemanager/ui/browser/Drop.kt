@@ -33,7 +33,30 @@ import com.local.filemanager.ui.theme.EntryField
 import java.io.File
 import kotlinx.coroutines.*
 
-internal class Drag(val files: List<String>)
+internal class Drag(val files: List<String>) {
+  private val key = java.util.UUID.randomUUID().toString()
+  private val expires = android.os.SystemClock.elapsedRealtime() + 120000L
+
+  fun start(clip: android.content.ClipData) {
+    clip.description.extras = android.os.PersistableBundle().apply { putString("fenox.drag", key) }
+    pending = this
+    android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ if (pending === this) pending = null }, 120000L)
+  }
+
+  companion object {
+    private var pending: Drag? = null
+
+    fun read(event: DragEvent): Drag? {
+      (event.localState as? Drag)?.let { return it }
+      val active = pending ?: return null
+      if (android.os.SystemClock.elapsedRealtime() >= active.expires) return null
+      val token = event.clipDescription?.extras?.getString("fenox.drag")
+      return active.takeIf { it.key == token }
+    }
+
+    fun finish() { pending = null }
+  }
+}
 
 private class Landing(val path: String?, val spring: (() -> Unit)?, val receive: ((List<String>) -> Unit)?) {
   var bounds: LayoutCoordinates? = null
@@ -95,7 +118,12 @@ internal fun DragDestinations(content: @Composable () -> Unit) {
       active = null
     }
     layer.setOnDragListener { view, event ->
-      val payload = event.localState as? Drag ?: return@setOnDragListener false
+      if (event.action == DragEvent.ACTION_DRAG_ENDED) {
+        Drag.finish()
+        reset()
+        return@setOnDragListener true
+      }
+      val payload = Drag.read(event) ?: return@setOnDragListener false
       when (event.action) {
         DragEvent.ACTION_DRAG_STARTED -> {
           view.getLocationInWindow(position)
@@ -123,7 +151,7 @@ internal fun DragDestinations(content: @Composable () -> Unit) {
           if (target.path == null) target.receive?.invoke(payload.files)
           else show { close -> Drop(payload, target.path, close) }
         }
-        DragEvent.ACTION_DRAG_EXITED, DragEvent.ACTION_DRAG_ENDED -> reset()
+        DragEvent.ACTION_DRAG_EXITED -> reset()
       }
       true
     }
