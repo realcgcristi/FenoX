@@ -22,6 +22,9 @@ import com.local.filemanager.ui.theme.PreferenceSwitch as Switch
 import com.local.filemanager.ui.theme.ScopeButton as FilterChip
 import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
 import com.local.filemanager.data.*
+import com.local.filemanager.ui.editor.editable
+import com.local.filemanager.ui.icons.FileKind
+import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.WindowPrompt
 import java.io.File
 import java.text.DateFormat
@@ -40,6 +43,13 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
   var version by remember { mutableLongStateOf(0L) }
   var history by remember { mutableStateOf(emptyList<FolderVersion>()) }
   var daily by remember { mutableStateOf(false) }
+  var retention by remember(folder) { mutableIntStateOf(7) }
+  var destination by remember(folder) { mutableStateOf<String?>(null) }
+  var output by remember { mutableStateOf<File?>(null) }
+  var selecting by remember { mutableStateOf(false) }
+  var pending by remember(folder) { mutableStateOf<String?>(null) }
+  var comparison by remember { mutableStateOf<LiveVersion?>(null) }
+  var text by remember { mutableStateOf(false) }
   var active by remember { mutableStateOf<FolderVersion?>(null) }
   var delta by remember { mutableStateOf(false) }
   var rows by remember { mutableStateOf(emptyList<RevisionChange>()) }
@@ -65,7 +75,8 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
   }
 
   fun capture(path: String, copies: Boolean) = run {
-    repo.capture(File(path), copies) { count, name -> progress = "$count · $name" }
+    val id = repo.capture(File(path), copies) { count, name -> progress = "$count · $name" }
+    output = repo.exported(id)
   }
 
   LaunchedEffect(folder, version) {
@@ -74,6 +85,10 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
       val result = withContext(Dispatchers.IO) { repo.history(path) to (path?.let(repo::daily) == true) }
       history = result.first
       daily = result.second
+      if (path != null) {
+        retention = repo.keep(path)
+        destination = repo.target(path)
+      }
     } catch (e: CancellationException) { throw e }
     catch (_: Exception) { error = true }
   }
@@ -93,6 +108,7 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
   }
   fun back() {
     if (job != null) job?.cancel()
+    else if (comparison != null) { comparison = null; text = false }
     else if (active != null) { active = null; restored = null; delta = false }
     else if (folder != null && initial == null) folder = null
     else close()
@@ -105,7 +121,55 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
     }
     return
   }
+  val path = folder
+  if (selecting && path != null) {
+    Destination(destination ?: root, { selecting = false }) {
+      selecting = false
+      pending = it
+    }
+    return
+  }
+  val proposed = pending
+  if (proposed != null && path != null) {
+    WindowPrompt({ pending = null }, {
+      Button({
+        pending = null
+        run { repo.target(path, proposed) }
+      }) { Text(stringResource(R.string.editor_save)) }
+    }, title = { Text(stringResource(R.string.vault_export) + " · ZIP") },
+      text = { Text(path + " → " + proposed) },
+      dismissButton = { TextButton({ pending = null }) { Text(stringResource(R.string.rename_cancel)) } })
+    return
+  }
   val item = active
+  val live = comparison
+  if (live != null) {
+    val now = live.now
+    val before = live.row
+    val blob = live.saved
+    val label = stringResource(R.string.snapshot_title) + " · " + before.name
+    if (text && blob != null) {
+      Compare(blob, live.source, false, { text = false }, firstLabel = label)
+      return
+    }
+    BrowserSheet(stringResource(R.string.compare_files), ::back) {
+      Detail(live.source.path)
+      Text(stringResource(R.string.snapshot_title), Modifier.padding(12.dp))
+      Detail(format.format(Date(before.stamp)) + " · " + formatSize(before.bytes))
+      Detail("SHA-256 · " + before.digest)
+      if (now == null) Detail(stringResource(R.string.folder_lost))
+      else {
+        Text(stringResource(R.string.images_original), Modifier.padding(12.dp))
+        Detail(format.format(Date(now.stamp)) + " · " + formatSize(now.bytes))
+        Detail("SHA-256 · " + now.digest)
+        Detail(stringResource(if (before.digest == now.digest) R.string.checksum_match else R.string.checksum_mismatch))
+        if (blob != null && (editable(before.name) || fileKindFor(before.name) == FileKind.Other))
+          Option(R.string.compare_text, Icons.Rounded.Difference) { text = true }
+      }
+      Option(R.string.properties_close, Icons.Rounded.Close, ::back)
+    }
+    return
+  }
   if (deleting && item != null) {
     WindowPrompt({ deleting = false }, {
       TextButton(onClick = {
@@ -135,16 +199,35 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
     }
     if (item == null) {
       Option(R.string.choose_destination, Icons.Rounded.FolderOpen) { picker = true }
-      val path = folder
       if (path != null) {
         Detail(path)
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
           OutlinedButton({ capture(path, false) }, Modifier.weight(1f)) { Text(stringResource(R.string.snapshot_save)) }
           Button({ capture(path, true) }, Modifier.weight(1f)) { Text(stringResource(R.string.version_save)) }
         }
+        Option(R.string.backup_target, Icons.Rounded.FolderOpen) { selecting = true }
+        val target = destination
+        if (target != null) {
+          Detail(stringResource(R.string.vault_export) + " · ZIP")
+          Detail(target)
+          Option(R.string.setup_defaults, Icons.Rounded.RestartAlt) { run { repo.target(path, null) } }
+        }
+        output?.takeIf { it.parent == target }?.let { file ->
+          Detail(file.path)
+          if (reveal != null) Option(R.string.open_location, Icons.Rounded.FolderOpen) { close(); reveal(file.path) }
+        }
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-          Text(stringResource(R.string.version_daily), Modifier.weight(1f))
+          Text(stringResource(R.string.sync_daily), Modifier.weight(1f))
           Switch(daily, { enable -> run { repo.schedule(path, enable) } })
+        }
+        if (daily) {
+          Detail(stringResource(R.string.backup_keep))
+          FlowRow(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            for (count in listOf(1, 3, 7, 14, 30, 90)) FilterChip(retention == count, {
+              repo.keep(path, count)
+              retention = count
+            }, { Text(count.toString()) })
+          }
         }
       }
       Detail(stringResource(R.string.version_help))
@@ -182,6 +265,9 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
             if (entry.bytes >= 0) Text(formatSize(entry.bytes) + " · " + format.format(Date(entry.stamp)),
               style = MaterialTheme.typography.bodySmall)
           }
+          if (source != null && entry.bytes >= 0) IconButton({
+            run { comparison = repo.current(source, entry) }
+          }) { Icon(Icons.Rounded.Difference, stringResource(R.string.compare_files)) }
           if (source?.copies == true && entry.bytes >= 0) IconButton({
             run { restored = repo.restore(source, entry) }
           }) { Icon(Icons.Rounded.Restore, stringResource(R.string.version_restore)) }
