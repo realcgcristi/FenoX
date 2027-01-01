@@ -1,0 +1,4 @@
+<resources>
+    <item type="drawable" name="aero_package">@drawable/aero_apps</item>
+    <item type="drawable" name="u31_folder_remote">@drawable/u31_network_workgroup</item>
+</resources>
