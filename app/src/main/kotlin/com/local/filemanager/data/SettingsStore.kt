@@ -27,10 +27,16 @@ enum class Style(val title: String, val console: Boolean = false) {
   Xbox("Original Xbox", true),
   Holo("Android 4.4 Holo", true),
   Win11("Windows 11", true),
-  Platinum("Mac OS 9 Platinum", true);
+  Platinum("Mac OS 9 Platinum", true),
+  Win98("Windows 98 SE", true),
+  Switch("Nintendo Switch", true),
+  Ps4("PlayStation 4", true),
+  Ipod("iPod classic", true),
+  Unity("Ubuntu Unity", true);
 
   val classic get() = this == Luna || this == Ios6 || this == Walkman || this == Ps2 || this == Sense ||
-    this == TouchWiz || this == Winamp || this == Xbox || this == Holo || this == Win11 || this == Platinum
+    this == TouchWiz || this == Winamp || this == Xbox || this == Holo || this == Win11 || this == Platinum ||
+    this == Win98 || this == Switch || this == Ps4 || this == Ipod || this == Unity
 }
 
 enum class ThemeMode { System, Light, Dark, Amoled }

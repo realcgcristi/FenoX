@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.Style
 
 internal val Style.dim get() = this == Style.Walkman || this == Style.Ps2 || this == Style.Sense ||
-  this == Style.Xbox || this == Style.Winamp || this == Style.Holo || this == Style.TouchWiz
+  this == Style.Ps4 || this == Style.Xbox || this == Style.Winamp || this == Style.Holo || this == Style.TouchWiz
 
 @Composable
 internal fun classicColors(style: Style, dark: Boolean, black: Boolean): androidx.compose.material3.ColorScheme {
@@ -35,6 +35,11 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
       Style.Xbox -> Color(0xff184400)
       Style.Holo -> Color(0xff006691)
       Style.Win11 -> Color(0xff145ca5)
+      Style.Win98 -> Color(0xff000080)
+      Style.Switch -> Color(0xff006d71)
+      Style.Ps4 -> Color(0xff1366d5)
+      Style.Ipod -> Color(0xff185ca8)
+      Style.Unity -> Color(0xffae380d)
       Style.Platinum -> Color(0xff343478)
       Style.Luna -> Color(0xff1952a6)
       Style.Ios6 -> Color(0xff285286)
@@ -48,6 +53,11 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
       style == Style.Winamp -> Color(0xff171723)
       style == Style.Xbox -> Color(0xff030903)
       style == Style.Holo -> Color(0xff111111)
+      style == Style.Ps4 -> Color(0xff073e9e)
+      style == Style.Switch -> if (night) Color(0xff2d2d2d) else Color(0xffebebeb)
+      style == Style.Unity -> if (night) Color(0xff302f2b) else Color(0xfff2f1f0)
+      style == Style.Win98 -> if (night) Color(0xff202020) else Color.White
+      style == Style.Ipod -> if (night) Color(0xff141517) else Color.White
       !night && style == Style.Win11 -> Color(0xfff5f8fc)
       !night && style == Style.Platinum -> Color(0xffefefef)
       style == Style.Walkman -> Color(0xff672006)
@@ -62,6 +72,11 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
       Style.Xbox -> Color(0xff11200c)
       Style.Holo -> Color(0xff262626)
       Style.Win11 -> if (night) Color(0xff26292f) else Color(0xffe3eaf3)
+      Style.Win98 -> if (night) Color(0xff424242) else Color(0xffc0c0c0)
+      Style.Switch -> if (night) Color(0xff3f3f3f) else Color.White
+      Style.Ps4 -> Color(0xff1257b6)
+      Style.Ipod -> if (night) Color(0xff2f3134) else Color(0xffe6e9ec)
+      Style.Unity -> if (night) Color(0xff454440) else Color(0xffe4e0dc)
       Style.Platinum -> if (night) Color(0xff424242) else Color(0xffcecece)
       Style.Walkman -> Color(0xff8a3109)
       Style.Ps2 -> Color(0xff101b46)
@@ -110,6 +125,11 @@ internal fun classicSelection(style: Style): Brush = when (style) {
   Style.Holo -> SolidColor(Color(0xff007cae))
   Style.Winamp -> SolidColor(Color(0xff03008a))
   Style.Xbox -> vertical(0f to 0xff659718, .56f to 0xff336900, 1f to 0xff204b03)
+  Style.Switch -> SolidColor(Color(0xff007175))
+  Style.Ps4 -> vertical(0f to 0xff2a78cf, 1f to 0xff00428d)
+  Style.Ipod -> vertical(0f to 0xff66baff, .07f to 0xff4aa8fa, .96f to 0xff106ed0, 1f to 0xff06519b)
+  Style.Unity -> vertical(0f to 0xffe85b2a, 1f to 0xffb6390e)
+  Style.Win98,
   Style.Platinum -> SolidColor(Color(0xff000080))
   Style.Win11 -> SolidColor(Color(0xff005a9e))
   Style.Luna -> SolidColor(Color(0xff316ac5))
@@ -125,6 +145,11 @@ internal fun face(style: Style, night: Boolean, pressed: Boolean, active: Boolea
   style == Style.Winamp -> vertical(0f to 0xff929abe, .08f to 0xff565876, .88f to 0xff303349, 1f to 0xff171825)
   style == Style.TouchWiz -> vertical(0f to 0xff51758d, 1f to 0xff22425d)
   style == Style.Xbox -> vertical(0f to 0xff38601c, 1f to 0xff13220a)
+  style == Style.Win98 -> SolidColor(if (night) Color(0xff424242) else Color(0xffc0c0c0))
+  style == Style.Ps4 -> SolidColor(Color(0xff1657ae))
+  style == Style.Switch -> SolidColor(if (night) Color(0xff444444) else Color.White)
+  style == Style.Ipod -> if (night) carbon else vertical(0f to 0xffffffff, 1f to 0xffd0d4db)
+  style == Style.Unity -> if (night) carbon else vertical(0f to 0xfffbfbfa, 1f to 0xffdad8d4)
   style == Style.Platinum -> vertical(0f to 0xffffffff, .09f to 0xffe7e7e7, .93f to 0xffbbbbbb, 1f to 0xff5d5d5d)
   style == Style.Win11 -> SolidColor(if (night) Color(0xff323337) else Color.White)
   style == Style.Ios6 -> iosKey
@@ -137,7 +162,7 @@ internal fun face(style: Style, night: Boolean, pressed: Boolean, active: Boolea
 @Composable
 internal fun Style.headerInk() = when (this) {
   Style.Walkman -> Color(0xff421800)
-  Style.Platinum, Style.Win11 -> MaterialTheme.colorScheme.onSurface
+  Style.Ipod, Style.Switch, Style.Platinum, Style.Win11 -> MaterialTheme.colorScheme.onSurface
   Style.Xbox -> Color(0xffc4ff7b)
   Style.Winamp -> Color(0xfffaf8ca)
   else -> Color.White
@@ -150,7 +175,7 @@ internal fun classicTitle(style: Style) = MaterialTheme.typography.titleMedium.c
     Style.Ps2, Style.Sense -> FontWeight.Normal
     else -> FontWeight.Bold
   }, shadow = when (style) {
-    Style.Win11, Style.Holo, Style.Platinum -> null
+    Style.Win11, Style.Holo, Style.Platinum, Style.Switch, Style.Ipod, Style.Ps4 -> null
     Style.Ps2 -> Shadow(Color(0xff168cff), Offset(0f, 1f), 9f)
     Style.Walkman -> Shadow(Color.White.copy(.65f), Offset(0f, 1f), 1f)
     Style.Ios6 -> Shadow(Color.Black.copy(.6f), Offset(0f, -2f), 1f)
@@ -163,6 +188,12 @@ internal fun Modifier.classicBar(style: Style, title: Boolean, dark: Boolean) = 
   Style.Winamp -> vertical(0f to 0xff6a6b93, .12f to 0xff242245, .5f to 0xff3f4060, .89f to 0xff1a1b37, 1f to 0xff77768c)
   Style.Xbox -> Brush.horizontalGradient(listOf(Color(0xff0e2307), Color(0xff284314), Color(0xff0e2307)))
   Style.Win11 -> SolidColor(if (dark) Color(0xff22252c) else Color(0xffe4edf8))
+  Style.Win98 -> if (title) Brush.horizontalGradient(listOf(Color(0xff000080), Color(0xff1084d0)))
+    else SolidColor(if (dark) Color(0xff3a3a3a) else Color(0xffc0c0c0))
+  Style.Switch -> SolidColor(if (dark) Color(0xff2d2d2d) else Color(0xffebebeb))
+  Style.Ps4 -> vertical(0f to 0xff05317c, 1f to 0xff0748a8)
+  Style.Ipod -> if (dark) carbon else vertical(0f to 0xffffffff, .96f to 0xffc2c6cb, 1f to 0xff85888b)
+  Style.Unity -> vertical(0f to 0xff565550, 1f to 0xff3c3b37)
   Style.Platinum -> if (dark) carbon else vertical(0f to 0xfffbfbfb, .06f to 0xffdedede, .94f to 0xffc7c7c7, 1f to 0xff707070)
   Style.Luna -> if (title) lunaBlue else if (dark) carbon else SolidColor(Color(0xffece9d8))
   Style.Ios6 -> if (title) iosBlue else if (dark) iosBlack else vertical(0f to 0xfffcfcfe, .08f to 0xffd3dbe6, 1f to 0xff9eafc5)

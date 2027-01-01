@@ -44,6 +44,24 @@ internal fun consoleType(style: Style) = remember(style) {
     Style.Xbox -> consoleFont(0f, 505, 109f)
     Style.Holo -> consoleFont(0f, 385, 99f)
     Style.Win11 -> consoleFont(0f, 420, 98f)
+    Style.Win98 -> consoleFont(0f, 450, 90f)
+    Style.Switch -> consoleFont(5f, 465, 99f)
+    Style.Ps4 -> consoleFont(0f, 365, 102f)
+    Style.Ipod -> consoleFont(0f, 580, 95f)
+    Style.Unity -> {
+      val family = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(R.font.ubuntu31))
+      with(consoleFont(0f, 410, 98f)) {
+        copy(titleLarge = titleLarge.copy(fontFamily = family),
+          titleMedium = titleMedium.copy(fontFamily = family),
+          titleSmall = titleSmall.copy(fontFamily = family),
+          bodyLarge = bodyLarge.copy(fontFamily = family),
+          bodyMedium = bodyMedium.copy(fontFamily = family),
+          bodySmall = bodySmall.copy(fontFamily = family),
+          labelLarge = labelLarge.copy(fontFamily = family),
+          labelMedium = labelMedium.copy(fontFamily = family),
+          labelSmall = labelSmall.copy(fontFamily = family))
+      }
+    }
     Style.Platinum -> consoleFont(0f, 530, 93f)
     Style.Luna -> consoleFont(0f, 450, 94f)
     Style.Ios6 -> consoleFont(0f, 495, 98f)
@@ -111,6 +129,9 @@ internal fun Style.radius() = when (this) {
   Style.Xbox -> 18.dp
   Style.Holo -> 0.dp
   Style.Win11 -> 8.dp
+  Style.Win98, Style.Ps4, Style.Ipod -> 0.dp
+  Style.Switch -> 4.dp
+  Style.Unity -> 5.dp
   Style.Platinum -> 2.dp
   Style.Luna -> 3.dp
   Style.Ios6 -> 9.dp
@@ -130,6 +151,11 @@ internal fun Style.trim() = when (this) {
   Style.Xbox -> Color(0xffa1fd2f)
   Style.Holo -> Color(0xff33b5e5)
   Style.Win11 -> Color(0xff1870c6)
+  Style.Win98 -> Color(0xff000080)
+  Style.Switch -> Color(0xff28f4d0)
+  Style.Ps4 -> Color(0xff91ecff)
+  Style.Ipod -> Color(0xff48a3ef)
+  Style.Unity -> Color(0xffdd4814)
   Style.Platinum -> Color(0xff444499)
   Style.Luna -> Color(0xFF2068DB)
   Style.Ios6 -> Color(0xFF7396C7)
@@ -184,7 +210,8 @@ private val glassy = Brush.verticalGradient(0f to Color(0xFF9395A1), .42f to Col
 
 internal fun Style.active() = when (this) {
   Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
-      Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum -> classicSelection(this)
+      Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity -> classicSelection(this)
   Style.Palm -> palmPress
   Style.Blades -> blade
   Style.Vita -> marine

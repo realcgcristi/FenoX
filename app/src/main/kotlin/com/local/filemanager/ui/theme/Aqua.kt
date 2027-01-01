@@ -463,7 +463,7 @@ internal fun PreferenceSwitch(
   checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, colors: SwitchColors = SwitchDefaults.colors(),
 ) {
   val style = LocalConsole.current
-  if (style == Style.Palm || style in listOf(Style.Ios6, Style.Sense, Style.Walkman, Style.TouchWiz, Style.Win11, Style.Holo, Style.Xbox, Style.Ps2)) {
+  if (style == Style.Palm || style in listOf(Style.Ipod, Style.Switch, Style.Unity, Style.Ios6, Style.Sense, Style.Walkman, Style.TouchWiz, Style.Win11, Style.Holo, Style.Xbox, Style.Ps2)) {
     val tap = if (onCheckedChange == null) Modifier else Modifier.heightIn(min = 48.dp)
       .toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange)
     Box(tap, contentAlignment = Alignment.Center) {

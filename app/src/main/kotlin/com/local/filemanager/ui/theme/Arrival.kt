@@ -31,7 +31,7 @@ internal fun Arrival(content: @Composable () -> Unit) {
     previous = style?.name.orEmpty()
     if (enabled) {
       val duration = when (style) {
-        Style.Platinum, Style.Winamp -> 160
+        Style.Win98, Style.Platinum, Style.Winamp -> 160
         Style.Ps2, Style.Xbox -> 465
         Style.Ios6, Style.Sense -> 340
         else -> 270
