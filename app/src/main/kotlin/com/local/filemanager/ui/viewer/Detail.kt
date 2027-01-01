@@ -56,6 +56,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -128,7 +129,7 @@ private class GridSource(private val decoder: BitmapRegionDecoder, file: File) {
     return emptyList()
   }
 
-  fun decode(tile: Tile): Piece {
+  fun decode(tile: Tile): Bitmap {
     val raw = RectF(tile.x.toFloat(), tile.y.toFloat(), tile.right.toFloat(), tile.bottom.toFloat())
     inverse.mapRect(raw)
     val bounds = Rect().also { raw.round(it) }
@@ -137,7 +138,19 @@ private class GridSource(private val decoder: BitmapRegionDecoder, file: File) {
     val bitmap = requireNotNull(decoder.decodeRegion(bounds, options))
     val upright = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, rotation, false)
     if (upright !== bitmap) bitmap.recycle()
-    return Piece(tile, upright.asImageBitmap())
+    return upright
+  }
+}
+
+@Suppress("DEPRECATION")
+internal fun region(file: File, area: IntRect, step: Int): Bitmap {
+  val decoder = requireNotNull(BitmapRegionDecoder.newInstance(file.path, false))
+  try {
+    val source = GridSource(decoder, file)
+    require(area.left >= 0 && area.top >= 0 && area.right <= source.width && area.bottom <= source.height)
+    return source.decode(Tile(area.left, area.top, area.right, area.bottom, step))
+  } finally {
+    decoder.recycle()
   }
 }
 
@@ -161,7 +174,7 @@ private fun Tiles(file: File, image: ImageBitmap, viewport: IntSize, zoom: Zoom)
           delay(45L)
           for (tile in tiles) {
             if (visible.any { it.tile == tile }) continue
-            val piece = source.decode(tile)
+            val piece = Piece(tile, source.decode(tile).asImageBitmap())
             withContext(Dispatchers.Main.immediate) { visible = visible + piece }
           }
         }

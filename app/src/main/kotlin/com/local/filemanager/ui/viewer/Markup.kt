@@ -231,14 +231,17 @@ private class Shape(val note: Note, val paper: Paper) {
   }
 }
 
+internal fun Sheet.ink(marks: List<Mark>, width: Int, height: Int) {
+  val paper = Paper(width, height)
+  scale(paper.scale, paper.scale)
+  for (mark in marks) Shape(mark as Note, paper).draw(this)
+}
+
 internal fun ink(marks: List<Mark>, width: Int, height: Int): Bitmap? {
   if (marks.isEmpty()) return null
-  val paper = Paper(width, height)
   val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
   try {
-    val canvas = Sheet(bitmap)
-    canvas.scale(paper.scale, paper.scale)
-    for (mark in marks) Shape(mark as Note, paper).draw(canvas)
+    Sheet(bitmap).ink(marks, width, height)
     return bitmap
   } catch (error: Throwable) {
     bitmap.recycle()

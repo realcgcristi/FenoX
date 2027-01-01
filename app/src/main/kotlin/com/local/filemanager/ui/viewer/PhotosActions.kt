@@ -108,6 +108,15 @@ private data class Frame(val area: IntRect, val turns: Int = 0, val flipped: Boo
   val width = if (turns % 2 == 0) area.width else area.height
   val height = if (turns % 2 == 0) area.height else area.width
   val scale = minOf(1f, 1440f / maxOf(width, height))
+  val step = run {
+    val divisor = if (Build.VERSION.SDK_INT >= 28) 16 else 30
+    val budget = minOf(20_000_000L, Runtime.getRuntime().maxMemory() / divisor)
+    var sample = 1
+    while (((width - 1L) / sample + 1) * ((height - 1L) / sample + 1) > budget) sample *= 2
+    sample
+  }
+  val outputWidth = (width / step.toFloat()).roundToInt().coerceAtLeast(1)
+  val outputHeight = (height / step.toFloat()).roundToInt().coerceAtLeast(1)
   val matrix = Matrix().apply {
     setTranslate(-area.left - area.width / 2f, -area.top - area.height / 2f)
     postRotate(90f * turns)
@@ -128,40 +137,33 @@ private data class Frame(val area: IntRect, val turns: Int = 0, val flipped: Boo
 
 private data class AnnotationLayer(val frame: Frame, val notes: List<Mark>)
 private data class Changes(val frame: Frame, val tone: Tone = Tone(), val layers: List<AnnotationLayer> = emptyList()) {
-  fun draw(sheet: Sheet, source: Bitmap, photo: Photo, width: Float, height: Float) {
+  fun draw(sheet: Sheet, source: Bitmap, photo: Photo, width: Float, height: Float, cropped: Boolean = false) {
     val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply { colorFilter = tone.filter() }
     sheet.save()
     sheet.clipRect(0f, 0f, width, height)
     sheet.scale(width / frame.width, height / frame.height)
     sheet.concat(frame.matrix)
-    sheet.drawBitmap(source, null, RectF(0f, 0f, photo.width.toFloat(), photo.height.toFloat()), paint)
+    val bounds = if (cropped) frame.area.run { RectF(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat()) }
+      else RectF(0f, 0f, photo.width.toFloat(), photo.height.toFloat())
+    sheet.drawBitmap(source, null, bounds, paint)
     sheet.restore()
   }
 
   fun bitmap(source: Bitmap?, photo: Photo, preview: Boolean): Bitmap {
-    val factor = if (preview) frame.scale else 1f
-    val w = (frame.width * factor).roundToInt().coerceAtLeast(1)
-    val h = (frame.height * factor).roundToInt().coerceAtLeast(1)
+    val w = if (preview) (frame.width * frame.scale).roundToInt().coerceAtLeast(1) else frame.outputWidth
+    val h = if (preview) (frame.height * frame.scale).roundToInt().coerceAtLeast(1) else frame.outputHeight
     val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
     try {
       val canvas = Sheet(out)
-      if (source != null) draw(canvas, source, photo, w.toFloat(), h.toFloat())
+      if (source != null) draw(canvas, source, photo, w.toFloat(), h.toFloat(), !preview && photo.type == "JPEG")
       canvas.scale(w.toFloat() / frame.width, h.toFloat() / frame.height)
       canvas.concat(frame.matrix)
-      val paint = Paint(Paint.FILTER_BITMAP_FLAG)
       for (layer in layers) {
         val page = layer.frame
-        val ratio = if (preview) page.scale else 1f
-        val overlay = ink(layer.notes, (page.width * ratio).roundToInt().coerceAtLeast(1),
-          (page.height * ratio).roundToInt().coerceAtLeast(1)) ?: continue
-        try {
-          canvas.save()
-          canvas.concat(page.inverse)
-          canvas.drawBitmap(overlay, null, RectF(0f, 0f, page.width.toFloat(), page.height.toFloat()), paint)
-          canvas.restore()
-        } finally {
-          overlay.recycle()
-        }
+        canvas.save()
+        canvas.concat(page.inverse)
+        canvas.ink(layer.notes, page.width, page.height)
+        canvas.restore()
       }
       return out
     } catch (failure: Throwable) {
@@ -190,7 +192,7 @@ private suspend fun Changes.export(repo: FileRepository, photo: Photo, file: Fil
       }
       val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
       BitmapFactory.decodeFile(stage.path, bounds)
-      check(bounds.outWidth == frame.width && bounds.outHeight == frame.height)
+      check(bounds.outWidth == frame.outputWidth && bounds.outHeight == frame.outputHeight)
     } finally {
       result.recycle()
     }
@@ -393,13 +395,13 @@ internal fun PhotoEdit(file: File, close: () -> Unit, saved: (FileEntry) -> Unit
         image to preview
       }
       photo = image
-      val divisor = if (Build.VERSION.SDK_INT >= 28) 16 else 30
-      if (image.width.toLong() * image.height > minOf(20_000_000L, Runtime.getRuntime().maxMemory() / divisor)) {
+      val frame = Frame(IntRect(0, 0, image.width, image.height))
+      if (frame.step > 1 && image.type != "JPEG") {
         preview.recycle()
         error = R.string.images_smaller
       } else {
         source = preview
-        history += Changes(Frame(IntRect(0, 0, image.width, image.height)))
+        history += Changes(frame)
       }
     } catch (cancelled: CancellationException) {
       throw cancelled
