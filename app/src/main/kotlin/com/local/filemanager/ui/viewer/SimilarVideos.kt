@@ -26,12 +26,12 @@ import java.io.File
 import kotlin.math.abs
 import kotlinx.coroutines.*
 
-private class Movie(val file: StorageItem, val length: Long) {
-  fun close(other: Movie) = abs(length - other.length) <= (minOf(length, other.length) / 100).coerceIn(80, 550)
+internal class MediaSampleFile(val file: StorageItem, val length: Long) {
+  fun close(other: MediaSampleFile) = abs(length - other.length) <= (minOf(length, other.length) / 100).coerceIn(80, 550)
   fun ready() = file.matches() && !TransferService.inUse(file.path)
 }
 
-private class MovieSample(val video: Movie, val ratio: Float, val frames: List<IntArray>) {
+private class MovieSample(val video: MediaSampleFile, val ratio: Float, val frames: List<IntArray>) {
   suspend fun matches(other: MovieSample): Boolean {
     if (!video.close(other.video) || ratio / other.ratio !in .954f..1.048f) return false
     var detailed = 0
@@ -55,7 +55,7 @@ private class MovieSample(val video: Movie, val ratio: Float, val frames: List<I
   }
 }
 
-private suspend fun Movie.sample(): MovieSample {
+private suspend fun MediaSampleFile.sample(): MovieSample {
   val job = currentCoroutineContext()
   return File(file.path).inspect {
     var ratio = 1f
@@ -74,10 +74,10 @@ private suspend fun Movie.sample(): MovieSample {
   }
 }
 
-private class Matches(val groups: List<List<Movie>>, val skipped: Boolean)
+internal class MediaGroups(val groups: List<List<MediaSampleFile>>, val skipped: Boolean)
 private val comparing = Dispatchers.IO.limitedParallelism(1)
 
-private suspend fun FileRepository.matches(progress: (Int, Int) -> Unit): Matches {
+private suspend fun FileRepository.matches(progress: (Int, Int) -> Unit): MediaGroups {
   val job = currentCoroutineContext()
   val index = scan(root, false, StorageAnalyzer(context)::categoryFor) { progress(it, 0) }
   val files = index.first.filter { it.category == AnalysisCategory.Videos }
@@ -90,7 +90,7 @@ private suspend fun FileRepository.matches(progress: (Int, Int) -> Unit): Matche
       next = now + 140
     }
   }
-  val videos = ArrayList<Movie>()
+  val videos = ArrayList<MediaSampleFile>()
   for ((i, file) in files.withIndex()) {
     job.ensureActive()
     update(i, files.size * 2)
@@ -101,12 +101,12 @@ private suspend fun FileRepository.matches(progress: (Int, Int) -> Unit): Matche
         checkNotNull(extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull())
       }
       check(length in 1..Long.MAX_VALUE / 1000)
-      videos += Movie(file, length)
+      videos += MediaSampleFile(file, length)
     } catch (_: Exception) { skipped = true }
   }
   videos.sortBy { it.length }
-  val anchors = ArrayDeque<Pair<MovieSample, MutableList<Movie>>>()
-  val result = mutableListOf<List<Movie>>()
+  val anchors = ArrayDeque<Pair<MovieSample, MutableList<MediaSampleFile>>>()
+  val result = mutableListOf<List<MediaSampleFile>>()
   for ((i, video) in videos.withIndex()) {
     job.ensureActive()
     update(files.size + i, files.size + videos.size)
@@ -133,30 +133,40 @@ private suspend fun FileRepository.matches(progress: (Int, Int) -> Unit): Matche
       match.second.add(video)
     }
   }
-  return Matches(result.map { it.sortedByDescending { match -> match.file.bytes } }, skipped)
+  return MediaGroups(result.map { it.sortedByDescending { match -> match.file.bytes } }, skipped)
 }
 
 @Composable
 internal fun SimilarVideos(close: () -> Unit) {
+  SimilarReview(R.string.video_similar, R.string.video_sample, R.string.video_review, close) { progress ->
+    matches(progress)
+  }
+}
+
+@Composable
+internal fun SimilarReview(
+  title: Int, status: Int, review: Int, close: () -> Unit,
+  scan: suspend FileRepository.((Int, Int) -> Unit) -> MediaGroups,
+) {
   val context = LocalContext.current
   val repo = remember(context) { FileRepository(context.applicationContext) }
   var generation by remember { mutableIntStateOf(0) }
-  var matches by remember(generation) { mutableStateOf<Matches?>(null) }
+  var matches by remember(generation) { mutableStateOf<MediaGroups?>(null) }
   var error by remember(generation) { mutableIntStateOf(0) }
   var progress by remember(generation) { mutableStateOf(0 to 0) }
-  var preview by remember { mutableStateOf<Pair<List<Movie>, Movie>?>(null) }
-  var pending by remember { mutableStateOf<Pair<List<Movie>, Movie>?>(null) }
+  var preview by remember { mutableStateOf<Pair<List<MediaSampleFile>, MediaSampleFile>?>(null) }
+  var pending by remember { mutableStateOf<Pair<List<MediaSampleFile>, MediaSampleFile>?>(null) }
   var moved by remember { mutableStateOf<TrashItem?>(null) }
   var busy by remember { mutableStateOf(false) }
   val scope = rememberCoroutineScope()
   LaunchedEffect(generation) {
     if (!repo.hasStorageAccess()) error = R.string.permission_denied
     else try {
-      matches = withContext(comparing) { repo.matches { n, total -> progress = n to total } }
+      matches = withContext(comparing) { repo.scan { n, total -> progress = n to total } }
     } catch (e: CancellationException) { throw e }
     catch (_: Exception) { error = R.string.analysis_failed }
   }
-  fun change(item: TrashItem?, group: List<Movie>, movie: Movie?) {
+  fun change(item: TrashItem?, group: List<MediaSampleFile>, movie: MediaSampleFile?) {
     if (busy) return
     busy = true
     scope.launch {
@@ -179,7 +189,7 @@ internal fun SimilarVideos(close: () -> Unit) {
         moved = result
         if (result == null) generation++
         else matches?.let { old ->
-          matches = Matches(old.groups.map { it.filterNot { video -> video === movie } }.filter { it.size > 1 }, old.skipped)
+          matches = MediaGroups(old.groups.map { it.filterNot { video -> video === movie } }.filter { it.size > 1 }, old.skipped)
         }
       } catch (e: CancellationException) { throw e }
       catch (_: Exception) {
@@ -188,14 +198,14 @@ internal fun SimilarVideos(close: () -> Unit) {
       } finally { busy = false }
     }
   }
-  BrowserSheet(stringResource(R.string.video_similar), close) {
+  BrowserSheet(stringResource(title), { if (!busy) close() }) {
     val result = matches
     val confirm = pending
     if (error != 0) Detail(stringResource(error))
     if (busy) LoadingBar(Modifier.fillMaxWidth())
     when {
       confirm != null -> {
-        Detail(stringResource(R.string.video_review))
+        Detail(stringResource(review))
         Detail(confirm.second.file.path)
         ActionButton({ change(null, confirm.first, confirm.second) }, Modifier.fillMaxWidth(), enabled = !busy) {
           Text(stringResource(R.string.bin_move))
@@ -203,10 +213,13 @@ internal fun SimilarVideos(close: () -> Unit) {
         PearlButton({ pending = null }, Modifier.fillMaxWidth(), enabled = !busy) { Text(stringResource(R.string.rename_cancel)) }
       }
       result == null && error == 0 -> {
-        Detail(stringResource(R.string.video_sample))
+        Detail(stringResource(status))
         val (done, total) = progress
         if (total == 0) LoadingBar(Modifier.fillMaxWidth())
-        else LoadingBar(Modifier.fillMaxWidth(), progress = { done.toFloat() / total })
+        else {
+          LoadingBar(Modifier.fillMaxWidth(), progress = { done.toFloat() / total })
+          Detail("$done / $total")
+        }
       }
       else -> {
         moved?.let { item ->
@@ -219,7 +232,7 @@ internal fun SimilarVideos(close: () -> Unit) {
           if (result.skipped) Detail(stringResource(R.string.search_skipped))
           if (result.groups.isEmpty()) Detail(stringResource(R.string.storage_no_duplicates))
           else {
-            Detail(stringResource(R.string.video_review))
+            Detail(stringResource(review))
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 434.dp)) {
               for (group in result.groups) {
                 item {
@@ -245,7 +258,7 @@ internal fun SimilarVideos(close: () -> Unit) {
         PearlButton({ generation++ }, Modifier.fillMaxWidth(), enabled = !busy) { Text(stringResource(R.string.rescan)) }
       }
     }
-    if (confirm == null) PearlButton(close, Modifier.fillMaxWidth()) {
+    if (confirm == null) PearlButton(close, Modifier.fillMaxWidth(), enabled = !busy) {
       Text(stringResource(if (result == null && error == 0) R.string.rename_cancel else R.string.review_done))
     }
   }
