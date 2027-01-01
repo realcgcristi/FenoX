@@ -25,9 +25,10 @@ internal class Recognition(private val context: Context, private val language: S
     val root = File(context.noBackupFilesDir, "ocr")
     val data = File(root, "tessdata")
     check(data.isDirectory || data.mkdirs())
-    for (language in listOf("eng", "ron")) {
+    val bundled = context.assets.list("tessdata").orEmpty().toSet()
+    for (language in language.split('+')) {
       val file = File(data, "$language.traineddata")
-      if (file.isFile) continue
+      if (file.isFile || file.name !in bundled) continue
       val temp = File.createTempFile("ocr", null, data)
       try {
         context.assets.open("tessdata/" + file.name).use { input ->
@@ -40,8 +41,10 @@ internal class Recognition(private val context: Context, private val language: S
     }
     val api = TessBaseAPI()
     try {
-      check(language.isNotEmpty() && language.split('+').all { File(data, "$it.traineddata").isFile })
-      check(api.init(root.absolutePath, language))
+      val requested = language.split('+')
+      val available = requested.filter { File(data, "$it.traineddata").isFile }
+      check(available.isNotEmpty() && (available == requested || requested.toSet() == setOf("eng", "ron")))
+      check(api.init(root.absolutePath, available.joinToString("+")))
       return api
     } catch (error: Exception) {
       api.recycle()

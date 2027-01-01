@@ -15,6 +15,14 @@ android {
     versionName = "3.1"
   }
 
+  providers.gradleProperty("fenoxAbi").orNull?.let { abi ->
+    require(abi in setOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64"))
+    defaultConfig.ndk.abiFilters += abi
+  }
+  if (providers.gradleProperty("fenoxLean").orNull == "true") {
+    androidResources.ignoreAssetsPatterns.add("ron.traineddata")
+  }
+
   bundle.language.enableSplit = false
 
   buildTypes {
