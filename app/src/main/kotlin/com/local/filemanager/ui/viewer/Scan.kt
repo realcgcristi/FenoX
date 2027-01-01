@@ -487,7 +487,7 @@ private fun Filters(page: ScanPage, batch: Boolean, change: (ScanPage) -> Unit, 
       }
       AquaSlider(angle, { angle = kotlin.math.round(it * 10) / 10f }, Modifier.weight(1f),
         valueRange = -8f..8f, onValueChangeFinished = { change(page.copy(angle = angle)) })
-      Text(String.format(Locale.getDefault(), "%.1f°", angle), Modifier.padding(start = 9.dp))
+      Text(String.format(androidx.compose.ui.platform.LocalConfiguration.current.locales[0], "%.1f°", angle), Modifier.padding(start = 9.dp))
     }
     if (batch) Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).toggleable(all, role = Role.Checkbox) { all = it },
       verticalAlignment = Alignment.CenterVertically) {

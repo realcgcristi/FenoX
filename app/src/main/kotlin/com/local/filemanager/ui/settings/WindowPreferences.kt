@@ -210,7 +210,7 @@ private fun WindowsSearch(query: String, onChange: (String) -> Unit) {
 private fun WindowsSettings(sections: Sections, values: Map<Int, String>) {
   var query by rememberSaveable { mutableStateOf("") }
   var selected by rememberSaveable { mutableIntStateOf(0) }
-  val context = LocalContext.current
+  val resources = LocalResources.current
   val density = LocalDensity.current.fontScale.coerceAtLeast(1f)
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   val shape = RoundedCornerShape(7.dp)
@@ -222,7 +222,7 @@ private fun WindowsSettings(sections: Sections, values: Map<Int, String>) {
     val current = if (wide && query.isBlank()) selected else 0
     val groups = sections.mapIndexedNotNull { i, (id, items) ->
       val visible = items.filter {
-        context.getString(it.title).contains(query.trim(), true) || values[it.title]?.contains(query.trim(), true) == true
+        resources.getString(it.title).contains(query.trim(), true) || values[it.title]?.contains(query.trim(), true) == true
       }
       if (visible.isEmpty() || (current != 0 && current != i + 1)) null else id to visible
     }
@@ -301,9 +301,10 @@ private fun WindowsSettings(sections: Sections, values: Map<Int, String>) {
 private fun Panels(items: List<Preference>, values: Map<Int, String>) {
   var grid by rememberSaveable { mutableStateOf(true) }
   var descending by rememberSaveable { mutableStateOf(false) }
-  val context = LocalContext.current
-  val collator = remember(LocalConfiguration.current) { Collator.getInstance() }
-  val ordered = items.sortedWith { a, b -> collator.compare(context.getString(a.title), context.getString(b.title)) }
+  val resources = LocalResources.current
+  val language = LocalConfiguration.current.locales[0]
+  val collator = remember(language) { Collator.getInstance(language) }
+  val ordered = items.sortedWith { a, b -> collator.compare(resources.getString(a.title), resources.getString(b.title)) }
   val list = if (descending) ordered.reversed() else ordered
   val density = LocalDensity.current.fontScale.coerceAtLeast(1f)
   val dark = PlatinumPaint.dark

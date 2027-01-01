@@ -35,7 +35,6 @@ import com.local.filemanager.ui.browser.Bindings
 import com.local.filemanager.ui.browser.Command
 import com.local.filemanager.ui.home.*
 import com.local.filemanager.ui.theme.classicBar
-import java.util.Locale
 
 private val phoneText = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 18.sp,
   lineHeight = 23.sp, color = Color.White)
@@ -111,7 +110,7 @@ internal fun PhonePreferences(style: Style, sections: List<Pair<Int, List<Prefer
           .semantics { heading() }, style = phoneText.copy(fontSize = 14.sp, lineHeight = 18.sp,
             fontWeight = FontWeight.Bold, color = Color(0xffb3dffe), shadow = emboss))
         else {
-          Text(title.uppercase(Locale.getDefault()), Modifier.padding(top = 12.dp, bottom = 3.dp).semantics { heading() },
+          Text(title.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]), Modifier.padding(top = 12.dp, bottom = 3.dp).semantics { heading() },
             style = phoneText.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold),
             color = Color(0xffbababa))
           Spacer(Modifier.fillMaxWidth().height(2.dp).background(Color(0xff565656)))
