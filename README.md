@@ -142,8 +142,26 @@ FenoX follows your phone's language. want to use a different one? go to settings
   <a href=".github/screenshots/ps4-home.webp"><img src=".github/screenshots/ps4-home.webp" width="31%" alt="PlayStation 4 with the storage tile selected"></a>
 </p>
 
+<p align="center"><b>nextstep</b></p>
+<p align="center">
+  <a href=".github/screenshots/next-home.webp"><img src=".github/screenshots/next-home.webp" width="31%" alt="NeXTSTEP file viewer and dock"></a>
+  <a href=".github/screenshots/next-downloads.webp"><img src=".github/screenshots/next-downloads.webp" width="31%" alt="Downloads with the NeXTSTEP shelf"></a>
+  <a href=".github/screenshots/next-compact.webp"><img src=".github/screenshots/next-compact.webp" width="31%" alt="Collapsed NeXTSTEP shelf and compact path bar"></a>
+</p>
+
+<p align="center"><b>apple newton</b></p>
+<p align="center">
+  <a href=".github/screenshots/newton-home.webp"><img src=".github/screenshots/newton-home.webp" width="31%" alt="Apple Newton notebook and dock"></a>
+  <a href=".github/screenshots/newton-downloads.webp"><img src=".github/screenshots/newton-downloads.webp" width="31%" alt="Downloads with pen selection controls"></a>
+  <a href=".github/screenshots/newton-extras.webp"><img src=".github/screenshots/newton-extras.webp" width="31%" alt="Extras in dark mode"></a>
+</p>
+
 ## stuff you can do
 
+- open a folder, tap the three dots > file tools > wi-fi drop folder. scan the code on another device and approve each file on your phone. use a trusted network, it's plain http
+- tap the clipboard to preview a transfer and skip exact copies, even if the names are different
+- hold a markdown file or playlist and pick more > portable project to zip it with the files it links to
+- try apple newton in settings. hold and draw a circle around the files you want to select
 - only remember a line from a document, an artist or a file inside a zip? open search > universal search. tap a result to jump to the file
 - open tabs > workspaces to save your folders and split panes together. private tabs stay out
 - open a zip, select an entry and tap edit zip. rename it, delete it or add files. save a copy or move the original to trash when you replace it
