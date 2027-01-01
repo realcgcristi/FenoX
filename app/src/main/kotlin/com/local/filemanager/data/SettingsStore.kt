@@ -34,11 +34,15 @@ enum class Style(val title: String, val console: Boolean = false) {
   Ipod("iPod classic", true),
   Unity("Ubuntu Unity", true),
   Next("NeXTSTEP", true),
-  Newton("Apple Newton", true);
+  Newton("Apple Newton", true),
+  Beos("BeOS Tracker", true),
+  S60("Nokia N95", true),
+  Mobile65("Windows Mobile 6.5", true);
 
   val classic get() = this == Luna || this == Ios6 || this == Walkman || this == Ps2 || this == Sense ||
     this == TouchWiz || this == Winamp || this == Xbox || this == Holo || this == Win11 || this == Platinum ||
-    this == Win98 || this == Switch || this == Ps4 || this == Ipod || this == Unity || this == Next || this == Newton
+    this == Win98 || this == Switch || this == Ps4 || this == Ipod || this == Unity || this == Next || this == Newton ||
+    this == Beos || this == S60 || this == Mobile65
 }
 
 enum class ThemeMode { System, Light, Dark, Amoled }
@@ -244,9 +248,56 @@ class SettingsStore private constructor(context: Context) {
 
   val defaultGrid get() = prefs.getBoolean("browser_grid", false)
 
-  fun grid(path: String) = prefs.getBoolean("grid:$path", defaultGrid)
+  private val _height = MutableStateFlow(prefs.getInt("row_height", 0))
+  val height = _height.asStateFlow()
+  fun height(value: Int) {
+    prefs.edit { putInt("row_height", value) }
+    _height.value = value
+  }
 
-  fun columns(path: String) = prefs.getInt("columns:$path", 0)
+  private val _omissions = MutableStateFlow(prefs.getStringSet("omitted", null).orEmpty().toSet())
+  val omissions = _omissions.asStateFlow()
+
+  fun omitted(path: String): Boolean = omissions.value.any { path == it || path.startsWith("$it/") }
+
+  private fun omissions(paths: Set<String>) {
+    prefs.edit { putStringSet("omitted", paths) }
+    _omissions.value = paths
+    visible.value = _bookmarks.value.filterNot(::omitted)
+  }
+
+  fun omit(path: String, enabled: Boolean) {
+    if (!path.startsWith(android.os.Environment.getExternalStorageDirectory().path + "/")) return
+    omissions(if (enabled) omissions.value + path else omissions.value - path)
+    if (enabled) {
+      opened = opened.filterNot(::omitted)
+      count()
+    }
+  }
+
+  fun cascade(path: String) = prefs.getBoolean("tree:$path", false)
+
+  fun cascade(path: String, enabled: Boolean) {
+    if (!recording) return
+    prefs.edit { if (enabled) putBoolean("tree:$path", true) else remove("tree:$path") }
+  }
+
+  fun inherited(path: String): String? {
+    if (!path.startsWith('/')) return null
+    var folder = java.io.File(path).parentFile
+    while (folder != null) {
+      if (cascade(folder.path)) return folder.path
+      folder = folder.parentFile
+    }
+    return null
+  }
+
+  private fun source(path: String, key: String) =
+    if (prefs.contains("$key:$path")) path else inherited(path) ?: path
+
+  fun grid(path: String) = prefs.getBoolean("grid:" + source(path, "grid"), defaultGrid)
+
+  fun columns(path: String) = prefs.getInt("columns:" + source(path, "columns"), 0)
 
   fun columns(path: String, count: Int) {
     if (!recording && path.startsWith("/")) return
@@ -342,7 +393,8 @@ class SettingsStore private constructor(context: Context) {
         }
       }.toList()
       val editor = prefs.edit()
-      val keys = setOf("style", "grid", "columns", "order", "group")
+      omissions(omissions.value.map { move(it) }.toSet())
+      val keys = setOf("style", "grid", "columns", "order", "group", "tree")
       for ((key, value) in prefs.all) {
         val kind = key.substringBefore(':')
         if (kind !in keys) continue
@@ -415,10 +467,10 @@ class SettingsStore private constructor(context: Context) {
       }
       editor.apply()
       _channels.value = channels
-      _bookmarks.value = bookmarks
+      publishBookmarks(bookmarks)
       _destinations.value = destinations
       _home.value = updated
-      val recent = paths(opened).filterNot { "/." in it }
+      val recent = paths(opened).filterNot { omitted(it) || "/." in it }
       if (opened != recent) opened = recent
       if (positions.isNotEmpty()) {
         val saved = positions.toMap()
@@ -436,14 +488,20 @@ class SettingsStore private constructor(context: Context) {
     }
   }
 
-  fun order(path: String) = prefs.getString("order:$path", null)
+  fun order(path: String) = prefs.getString("order:" + source(path, "order"), null)?.takeIf { it.isNotBlank() }
+
+  fun defaults(path: String) {
+    if (!recording) return
+    prefs.edit { for (key in listOf("grid", "columns", "order", "tree")) remove("$key:$path") }
+  }
 
   fun layout(path: String, grid: Boolean, order: String?) {
     if (!recording) return
     val editor = prefs.edit()
-    if (grid == defaultGrid) editor.remove("grid:$path")
+    val shared = inherited(path) != null || cascade(path)
+    if (!shared && grid == defaultGrid) editor.remove("grid:$path")
     else editor.putBoolean("grid:$path", grid)
-    editor.putString("order:$path", order).apply()
+    editor.putString("order:$path", if (shared) order.orEmpty() else order).apply()
   }
 
   private val _hidden = MutableStateFlow(prefs.getBoolean("show_hidden", false))
@@ -627,10 +685,21 @@ class SettingsStore private constructor(context: Context) {
       prefs.edit { putString("recent_opened", if (value.isEmpty()) null else JSONArray(value).toString()) }
     }
 
+  private val visits = runCatching { JSONObject(prefs.getString("recent_counts", "{}")!!) }.getOrElse { JSONObject() }
+
+  internal fun frequency(path: String) = synchronized(visits) { visits.optInt(path) }
+
+  private fun count(path: String? = null) = synchronized(visits) {
+    visits.keys().asSequence().filterNot { it in opened }.toList().forEach { visits.remove(it) }
+    if (path != null) visits.put(path, minOf(20, visits.optInt(path) + 1))
+    prefs.edit { putString("recent_counts", visits.toString().takeIf { visits.length() > 0 }) }
+  }
+
   fun visit(path: String) {
     if (!recording) return
-    if (path.startsWith('/') && !path.contains("/.") && path != opened.firstOrNull()) {
+    if (!omitted(path) && path.startsWith('/') && !path.contains("/.") && path != opened.firstOrNull()) {
       opened = (listOf(path) + (opened - path)).take(40)
+      count(path)
     }
   }
 
@@ -639,8 +708,9 @@ class SettingsStore private constructor(context: Context) {
     if (index < 0) return {}
     val before = cleared
     opened = opened - path
+    count()
     return {
-      if (recording && before == cleared && path !in opened) {
+      if (recording && before == cleared && !omitted(path) && path !in opened) {
         opened = opened.toMutableList().apply { add(index.coerceAtMost(size), path) }.take(40)
       }
     }
@@ -648,6 +718,7 @@ class SettingsStore private constructor(context: Context) {
 
   fun clearOpened() {
     opened = emptyList()
+    count()
     prefs.edit { remove("recent_destinations") }
     _destinations.value = emptyList()
     positions.clear()
@@ -677,8 +748,13 @@ class SettingsStore private constructor(context: Context) {
   }
 
   private val _bookmarks = MutableStateFlow(readList(KEY_BOOKMARKS))
-  /** Folder paths bookmarked by the user, newest first. */
-  val bookmarks: StateFlow<List<String>> = _bookmarks.asStateFlow()
+  private val visible = MutableStateFlow(_bookmarks.value.filterNot(::omitted))
+  val bookmarks: StateFlow<List<String>> = visible.asStateFlow()
+
+  private fun publishBookmarks(paths: List<String>) {
+    _bookmarks.value = paths
+    visible.value = paths.filterNot(::omitted)
+  }
 
   fun setThemeMode(mode: ThemeMode) {
     if (_themeMode.value == mode) return
@@ -729,7 +805,7 @@ class SettingsStore private constructor(context: Context) {
       }
     }
     _folders.value = updated
-    _bookmarks.value = saved
+    publishBookmarks(saved)
     _home.value = layout
   }
 
@@ -739,7 +815,7 @@ class SettingsStore private constructor(context: Context) {
     if (path in current) return false
     val updated = listOf(path) + current
     prefs.edit().putString(KEY_BOOKMARKS, JSONArray(updated).toString()).apply()
-    _bookmarks.value = updated
+    publishBookmarks(updated)
     return true
   }
 
@@ -754,7 +830,7 @@ class SettingsStore private constructor(context: Context) {
       home(layout.copy(order = layout.order - path, pins = layout.pins - path, hidden = layout.hidden - path))
     }
     prefs.edit().putString(KEY_BOOKMARKS, JSONArray(updated).toString()).apply()
-    _bookmarks.value = updated
+    publishBookmarks(updated)
   }
 
   private fun readThemeMode(): ThemeMode {

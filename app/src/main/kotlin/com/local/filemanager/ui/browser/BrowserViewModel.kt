@@ -237,7 +237,11 @@ class BrowserViewModel(
   val events = _events.receiveAsFlow()
 
   init {
-    viewModelScope.launch { hidden.collect { reload(showLoading = true) } }
+    viewModelScope.launch {
+      kotlinx.coroutines.flow.combine(hidden, settings.omissions) { show, skipped -> show to skipped }.collect {
+        reload(showLoading = true)
+      }
+    }
   }
 
   fun resume() {
@@ -278,8 +282,9 @@ class BrowserViewModel(
   }
 
   fun reset() {
-    if (_uiState.value.grid != settings.defaultGrid) toggleGrid()
-    setSort(defaultSort)
+    settings.defaults(currentPath)
+    _uiState.update { it.copy(grid = settings.grid(currentPath)) }
+    setSort(SortOption.entries.firstOrNull { it.name == settings.order(currentPath) } ?: defaultSort, persist = false)
   }
 
   fun arrivals(added: Boolean, source: String?) {
@@ -290,10 +295,14 @@ class BrowserViewModel(
     else browse(state.query, state.recursive)
   }
 
-  fun setSort(sort: SortOption) {
+  fun setSort(sort: SortOption) = setSort(sort, persist = true)
+
+  internal fun arrange(sort: SortOption) = setSort(sort, persist = false)
+
+  private fun setSort(sort: SortOption, persist: Boolean) {
     if (_uiState.value.added) arrivals(false, null)
     if (sort == _uiState.value.sort) return
-    settings.layout(currentPath, _uiState.value.grid, sort.takeUnless { it == defaultSort }?.name)
+    if (persist) settings.layout(currentPath, _uiState.value.grid, sort.takeUnless { it == defaultSort }?.name)
     ordered?.cancel()
     val previous = rawEntries
     val deep = matches
@@ -463,16 +472,7 @@ class BrowserViewModel(
     }
   }
 
-  private suspend fun apply(changes: List<Rename>) = withContext(Dispatchers.IO + NonCancellable) {
-    val recorder = Undo.Recorder(Undo.Kind.Rename)
-    val result = Batch.apply(changes, TransferService::inUse, recorder)
-    val moves = result.undo.associate { it.target.path to it.source.path }
-    Tags.get(repository.context).moved(moves)
-    settings.renamed(moves)
-    val paths = result.undo.flatMap { listOf(it.source.path, it.target.path) }
-    paths.chunked(256).forEach(repository::notifyFilesChanged)
-    result.copy(action = recorder.save(repository.context))
-  }
+  private suspend fun apply(changes: List<Rename>) = com.local.filemanager.data.RenameLog.run(repository, changes)
 
   fun startRename(entry: FileEntry) {
     val state = _uiState.value
@@ -552,7 +552,7 @@ class BrowserViewModel(
       }
       return
     }
-    if (File(source.parentFile, newName).exists()) {
+    if (File(source.parentFile, newName).let { it.exists() && !com.local.filemanager.data.alias(source, it) }) {
       updateRenameError(RenameError.AlreadyExists)
       return
     }
@@ -560,9 +560,11 @@ class BrowserViewModel(
       it.copy(busy = true, renameDialog = dialog.copy(error = null, busy = true))
     }
     viewModelScope.launch {
-      if (!dialog.isDirectory && (Companions.photo(source.name) || fileKindFor(source.name) in setOf(FileKind.Video, FileKind.Audio))) {
+      val paired = !dialog.isDirectory && (Companions.photo(source.name) || fileKindFor(source.name) in setOf(FileKind.Video, FileKind.Audio))
+      if (paired || source.name.equals(newName, true)) {
         val reviewed = withContext(Dispatchers.IO) {
-          Companions.rename(listOf(Rename(source, newName)), listOf(source.path))
+          val rows = listOf(Rename(source, newName))
+          if (paired) Companions.rename(rows, listOf(source.path)) else rows
         }
         if (reviewed == null) {
           _uiState.update { it.copy(busy = false, renameDialog = dialog) }
@@ -850,7 +852,7 @@ class BrowserViewModel(
             if (initial && settings.recording) recent?.takeIf {
               it.path == currentPath && it.sort == order && it.hidden == showHidden && it.version == stamp
             }?.let { cached ->
-              if (cached.rows.all { File(it.path).localEntry() == it }) show(cached.rows)
+              if (cached.rows.all { !settings.omitted(it.path) && File(it.path).localEntry() == it }) show(cached.rows)
             }
             SearchResult(repository.listDirectory(currentPath, showHidden, orderNames) { batch ->
               show(sorted(batch, order))

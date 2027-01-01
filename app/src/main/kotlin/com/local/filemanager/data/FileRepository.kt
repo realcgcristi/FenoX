@@ -115,6 +115,7 @@ fun formatDate(millis: Long): String {
 
 class FileRepository(internal val context: Context) {
 
+  private val preferences by lazy { SettingsStore.get(context) }
   val root: File
     get() = Environment.getExternalStorageDirectory()
 
@@ -182,7 +183,7 @@ class FileRepository(internal val context: Context) {
       job.ensureActive()
       if (!hidden && name.startsWith('.')) continue
       val path = File(dir, name).absolutePath
-      if (FileOperations.staging(path) || dir == root && Trash.reserved(path)) continue
+      if (preferences.omitted(path) || FileOperations.staging(path) || dir == root && Trash.reserved(path)) continue
       val stat = try { Os.lstat(path) } catch (e: ErrnoException) {
         if (e.errno == OsConstants.ENOENT) continue
         throw e
@@ -248,7 +249,7 @@ class FileRepository(internal val context: Context) {
           skip(child.path, R.string.skip_android)
           continue
         }
-        if (FileOperations.staging(child.path) || (dir == root && Trash.reserved(child.path))) continue
+        if (preferences.omitted(child.path) || FileOperations.staging(child.path) || (dir == root && Trash.reserved(child.path))) continue
         val stat = try {
           Os.lstat(child.path)
         } catch (_: ErrnoException) {
@@ -360,7 +361,7 @@ class FileRepository(internal val context: Context) {
           while (cursor.moveToNext()) {
             val path = cursor.getString(0) ?: continue
             if (!show && "/." in path) continue
-            if (path.startsWith(data) || path.startsWith(obb) || Trash.reserved(path) || FileOperations.staging(path)) continue
+            if (preferences.omitted(path) || path.startsWith(data) || path.startsWith(obb) || Trash.reserved(path) || FileOperations.staging(path)) continue
             add(analyzer.categoryFor(path.substringAfterLast('/')), cursor.getLong(2) * 1000L, cursor.getLong(1))
           }
         }
@@ -415,7 +416,7 @@ class FileRepository(internal val context: Context) {
   private val mediaRepository = MediaRepository(context)
   private val analyzer = StorageAnalyzer(context)
 
-  private class Snapshot(val version: Long, val hidden: Boolean, stats: AnalysisStats) {
+  private class Snapshot(val version: Long, val hidden: Boolean, val omitted: Set<String>, stats: AnalysisStats) {
     val scanned = SystemClock.elapsedRealtime()
     val result = WeakReference(stats)
   }
@@ -434,7 +435,7 @@ class FileRepository(internal val context: Context) {
 
   private fun cached(start: Long, show: Boolean): AnalysisStats? {
     val last = snapshot ?: return null
-    if (last.version != start || last.hidden != show || SystemClock.elapsedRealtime() - last.scanned >= 15_000L) return null
+    if (last.version != start || last.hidden != show || last.omitted != preferences.omissions.value || SystemClock.elapsedRealtime() - last.scanned >= 15_000L) return null
     return last.result.get()
   }
 
@@ -496,7 +497,7 @@ class FileRepository(internal val context: Context) {
         while (found.size < 256 && cursor.moveToNext()) {
           job.ensureActive()
           val path = cursor.getString(0) ?: continue
-          if (!path.startsWith(base) || !show && path.contains("/.") || Trash.reserved(path) ||
+          if (preferences.omitted(path) || !path.startsWith(base) || !show && path.contains("/.") || Trash.reserved(path) ||
             FileOperations.staging(path) || path.startsWith(base + "Android/data/") ||
             path.startsWith(base + "Android/obb/")) continue
           val file = File(path)
@@ -518,11 +519,12 @@ class FileRepository(internal val context: Context) {
     val show = hidden
     if (!force) cached(start, show)?.let { return it }
     if (filesOnly) {
-      val (files, skipped, skips) = scan(root, show, analyzer::categoryFor, progress)
+      val (files, skipped, skips) = scan(root, show, analyzer::categoryFor, progress, null, preferences.omissions.value)
       return AnalysisStats(storageInfo(), files = files, skipped = skipped, skips = skips)
     }
+    val omitted = preferences.omissions.value
     val stats = analyzer.analyze(root, show, storageInfo(), progress)
-    snapshot = Snapshot(start, show, stats)
+    snapshot = Snapshot(start, show, omitted, stats)
     return stats
   }
 

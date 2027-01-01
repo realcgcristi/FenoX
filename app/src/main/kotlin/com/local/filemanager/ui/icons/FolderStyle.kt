@@ -28,8 +28,11 @@ private val colors = listOf(
   Color(0xFF359360), Color(0xFF148991), Color(0xFF456CDE), Color(0xFF9255C9),
 )
 
+private val hues = listOf(R.string.theme_system, R.string.markup_red, R.string.metro_orange, R.string.markup_yellow,
+  R.string.markup_green, R.string.metro_teal, R.string.markup_blue, R.string.metro_purple)
+
 private val labels = listOf(
-  R.string.properties_type_folder, R.string.cat_images, R.string.cat_downloads, R.string.cat_video,
+  R.string.properties_type_folder, R.string.meta_camera, R.string.cat_downloads, R.string.cat_video,
   R.string.cat_audio, R.string.cat_images, R.string.cat_documents, R.string.cat_archives,
   R.string.cat_others, R.string.cat_apps,
 )
@@ -47,6 +50,8 @@ internal fun StyledFolder(path: String, modifier: Modifier, content: @Composable
 internal fun FolderStyle(path: String, dismiss: () -> Unit) {
   val settings = SettingsStore.get(LocalContext.current)
   val style = settings.style(path) ?: 0
+  var cascade by remember(path) { mutableStateOf(settings.cascade(path)) }
+  var hidden by remember(path) { mutableStateOf(settings.omitted(path)) }
   var icon by remember { mutableIntStateOf(style / 10) }
   var color by remember { mutableIntStateOf(style % 10) }
   BrowserSheet(File(path).name, dismiss) {
@@ -63,12 +68,17 @@ internal fun FolderStyle(path: String, dismiss: () -> Unit) {
         }
       }
       Swatches(color) { color = it }
+      com.local.filemanager.ui.browser.Choice(R.string.folder_inherit, cascade) { cascade = it }
+      settings.inherited(path)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+      if (path != android.os.Environment.getExternalStorageDirectory().path) {
+        com.local.filemanager.ui.browser.Choice(R.string.folder_omit, hidden) { hidden = it }
+      }
     }
     Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-      TextButton({ settings.style(path, null); dismiss() }, Modifier.weight(1f, fill = false)) {
+      TextButton({ settings.style(path, null); settings.defaults(path); dismiss() }, Modifier.weight(1f, fill = false)) {
         Text(stringResource(R.string.reset_layout))
       }
-      ActionButton({ settings.style(path, icon * 10 + color); dismiss() }) {
+      ActionButton({ settings.style(path, icon * 10 + color); settings.cascade(path, cascade); settings.omit(path, hidden); dismiss() }) {
         Text(stringResource(R.string.editor_save))
       }
     }
@@ -84,7 +94,7 @@ internal fun Swatches(color: Int, onChange: (Int) -> Unit) {
   FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.Center) {
     colors.forEachIndexed { index, tone ->
       val label = if (index == 0) stringResource(R.string.theme_system)
-        else "#" + tone.toArgb().toUInt().toString(16).takeLast(6).uppercase()
+        else stringResource(hues[index]) + " #" + tone.toArgb().toUInt().toString(16).takeLast(6).uppercase()
       FilledTonalIconToggleButton(checked = color == index, onCheckedChange = { onChange(index) }) {
         Icon(Icons.Rounded.Circle, label, tint = tone.takeOrElse { LocalContentColor.current })
       }
