@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.data.*
 import com.local.filemanager.ui.theme.*
+import com.local.filemanager.ui.viewer.Presets
 import java.io.File
 import kotlinx.coroutines.*
 import android.os.Environment
@@ -82,55 +83,100 @@ internal fun Address(start: String, open: (String) -> Unit, close: () -> Unit) {
   }
 }
 
-private fun glob(input: String) = input.split(';').joinToString("|") { value ->
-  val pattern = value.trim().ifEmpty { "*" }
+private fun glob(input: String) = input.split(';').map { it.trim() }.filter { it.isNotEmpty() }.joinToString("|") { pattern ->
   pattern.split('*').joinToString(".*") { part -> part.split('?').joinToString(".") { Pattern.quote(it) } }
+}
+
+internal data class SelectionRule(
+  val name: String = "", val regex: Boolean = false, val folders: Boolean = false,
+  val larger: String = "", val smaller: String = "", val after: String = "", val before: String = "",
+) {
+  fun json() = JSONObject().put("name", name).put("regex", regex).put("folders", folders)
+    .put("larger", larger).put("smaller", smaller).put("after", after).put("before", before)
+
+  companion object {
+    fun read(o: JSONObject) = SelectionRule(o.getString("name"), o.getBoolean("regex"), o.getBoolean("folders"),
+      o.getString("larger"), o.getString("smaller"), o.getString("after"), o.getString("before"))
+  }
+
+  suspend fun matches(entries: List<FileEntry>): Set<String> {
+    val rule = if (name.isBlank()) null else Pattern.compile(if (regex) name else glob(name), Pattern.CASE_INSENSITIVE)
+    val min = if (folders || larger.isBlank()) 0L else larger.trim().toLong()
+    val max = if (folders || smaller.isBlank()) Long.MAX_VALUE else smaller.trim().toLong()
+    require(min in 0..max)
+    val zone = ZoneId.systemDefault()
+    fun day(d: String, next: Long) = LocalDate.parse(d.trim()).plusDays(next).atStartOfDay(zone).toInstant().toEpochMilli()
+    val since = if (after.isBlank()) Long.MIN_VALUE else day(after, 0)
+    val end = if (before.isBlank()) Long.MAX_VALUE else day(before, 1)
+    if (since >= end) throw java.time.DateTimeException("date range")
+    val task = currentCoroutineContext()
+    return buildSet {
+      for (entry in entries) {
+        task.ensureActive()
+        if (entry.isDirectory != folders || entry.lastModified !in since until end) continue
+        if (!folders && entry.sizeBytes !in min..max) continue
+        if (rule == null || rule.matcher(entry.name).let { if (regex) it.find() else it.matches() }) add(entry.path)
+      }
+    }
+  }
 }
 
 @Composable
 internal fun SelectPattern(entries: List<FileEntry>, select: (Set<String>) -> Unit, close: () -> Unit) {
-  var name by remember { mutableStateOf("") }
-  var regex by remember { mutableStateOf(false) }
-  var larger by remember { mutableStateOf("") }
-  var smaller by remember { mutableStateOf("") }
-  var after by remember { mutableStateOf("") }
-  var before by remember { mutableStateOf("") }
-  var folders by remember { mutableStateOf(false) }
-  val input = listOf(name, regex, larger, smaller, after, before, folders, entries)
-  val result by produceState<Result<Set<String>>?>(null, input) {
-    value = null
+  val context = LocalContext.current
+  var input by remember { mutableStateOf(SelectionRule()) }
+  val rule = input
+  var result by remember(rule, entries) { mutableStateOf<Result<Set<String>>?>(null) }
+  LaunchedEffect(rule, entries) {
     delay(90)
-    value = withContext(Dispatchers.Default) {
-      runCatching {
-        val rule = Pattern.compile(if (regex) name else glob(name), Pattern.CASE_INSENSITIVE)
-        val min = larger.takeIf { it.isNotBlank() }?.toLong() ?: 0L
-        val max = smaller.takeIf { it.isNotBlank() }?.toLong() ?: Long.MAX_VALUE
-        fun day(d: String, next: Long) = LocalDate.parse(d).plusDays(next).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        val since = if (after.isBlank()) 0 else day(after, 0)
-        val end = if (before.isBlank()) Long.MAX_VALUE else day(before, 1)
-        require(min in 0..max && since < end)
-        entries.asSequence().filter {
-          it.isDirectory == folders && it.lastModified in since until end && (folders || it.sizeBytes in min..max) &&
-            (name.isBlank() || rule.matcher(it.name).let { m -> if (regex) m.find() else m.matches() })
-        }.map { it.path }.toSet()
-      }
+    result = withContext(Dispatchers.Default) {
+      try { Result.success(rule.matches(entries)) }
+      catch (e: CancellationException) { throw e }
+      catch (e: Exception) { Result.failure(e) }
     }
   }
+  val paths = result?.getOrNull()
+  val ready = paths != null && rule != SelectionRule()
+  val recording = SettingsStore.get(context).recording
+  val prefs = remember(context) { context.getSharedPreferences("selection_presets", Context.MODE_PRIVATE) }
+  var presets by remember { mutableStateOf(false) }
+  if (presets && recording) {
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    Presets(prefs, rule, { presets = false }, { input = it; presets = false },
+      read = SelectionRule::read, write = rule::json, ready = ready, summary = { preset ->
+        listOfNotNull(resources.getString(if (preset.folders) R.string.search_folders else R.string.search_files),
+          preset.name.takeIf { it.isNotBlank() }, preset.larger.takeIf { !preset.folders && it.isNotBlank() }?.let { "≥ $it B" },
+          preset.smaller.takeIf { !preset.folders && it.isNotBlank() }?.let { "≤ $it B" },
+          preset.after.takeIf { it.isNotBlank() }?.let { "≥ $it" }, preset.before.takeIf { it.isNotBlank() }?.let { "≤ $it" }
+        ).joinToString(" · ")
+      })
+    return
+  }
   BrowserSheet(stringResource(R.string.select_pattern), close) {
-    ShortField(R.string.batch_name, name) { name = it }
-    if (!regex) Detail("*.jpg; *.png; IMG_????.webp")
-    Choice(R.string.search_pattern, regex) { regex = it }
-    Choice(R.string.search_folders, folders) { folders = it }
-    if (!folders) Bounds(stringResource(R.string.properties_size) + " (B)", larger, smaller, { larger = it }, { smaller = it })
-    Bounds(stringResource(R.string.properties_modified) + " (YYYY-MM-DD)", after, before, { after = it }, { before = it })
-    val paths = result?.getOrNull()
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+      if (recording) {
+        val saved = remember(prefs) { prefs.all.isNotEmpty() }
+        PearlButton({ presets = true }, enabled = saved || ready) {
+          Text(stringResource(if (saved) R.string.images_presets else R.string.images_save_preset))
+        }
+      }
+      if (rule != SelectionRule()) PearlButton({ input = SelectionRule() }) { Text(stringResource(R.string.archive_clear)) }
+    }
+    ShortField(R.string.batch_name, rule.name) { input = input.copy(name = it) }
+    if (!rule.regex) Detail("*.jpg; *.png; IMG_????.webp")
+    Choice(R.string.search_pattern, rule.regex) { input = input.copy(regex = it) }
+    Choice(R.string.search_folders, rule.folders) { input = input.copy(folders = it) }
+    if (!rule.folders) Bounds(stringResource(R.string.properties_size) + " (B)", rule.larger, rule.smaller,
+      { input = input.copy(larger = it) }, { input = input.copy(smaller = it) })
+    Bounds(stringResource(R.string.properties_modified) + " (YYYY-MM-DD)", rule.after, rule.before,
+      { input = input.copy(after = it) }, { input = input.copy(before = it) })
     if (result?.isFailure == true) Detail(when (result?.exceptionOrNull()) {
       is com.google.re2j.PatternSyntaxException -> stringResource(R.string.search_invalid)
-      is java.time.format.DateTimeParseException -> stringResource(R.string.properties_modified) + " · YYYY-MM-DD"
+      is java.time.DateTimeException, is ArithmeticException -> stringResource(R.string.query_dates)
       else -> "0 ≤ min ≤ max"
     })
     ActionButton({ if (paths != null) { select(paths); close() } }, Modifier.fillMaxWidth(), enabled = !paths.isNullOrEmpty()) {
-      Text(stringResource(R.string.selected_count, paths?.size ?: 0))
+      Text(if (result == null) stringResource(R.string.loading) else stringResource(R.string.selected_count, paths?.size ?: 0))
     }
   }
 }
