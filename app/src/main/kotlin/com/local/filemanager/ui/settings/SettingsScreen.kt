@@ -215,21 +215,13 @@ internal fun SettingsContent(
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 
-    Styles(when {
-      glass -> Style.Glass
-      dots -> Style.Dots
-      else -> Style.Material
-    }, prefs::style)
-    com.local.filemanager.ui.theme.BorderButton({ panel { close -> Studio(prefs, close) } }, Modifier.fillMaxWidth()) {
-      Text(stringResource(R.string.style_studio))
-    }
-    Column(Modifier.padding(top = 24.dp), verticalArrangement = gap) {
+    Column(Modifier.padding(top = 12.dp), verticalArrangement = gap) {
       if (glass) {
         SegmentedListItem(
           modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
           checked = opaque,
           onCheckedChange = prefs::opaque,
-          shapes = ListItemDefaults.segmentedShapes(0, rows),
+          shapes = ListItemDefaults.segmentedShapes(0, 2),
           colors = colors,
           leadingContent = { Icon(Icons.Rounded.BlurOff, null) },
           trailingContent = { Switch(checked = opaque, onCheckedChange = null) },
@@ -239,12 +231,22 @@ internal fun SettingsContent(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
         checked = compact,
         onCheckedChange = prefs::compact,
-        shapes = settingShapes(rows - 7, rows, paired = true),
+        shapes = settingShapes(if (glass) 1 else 0, if (glass) 2 else 1),
         colors = colors,
         leadingContent = { SettingIcon(Icons.Rounded.DensitySmall) },
         supportingContent = { Text(stringResource(R.string.compact_description)) },
         trailingContent = { SettingSwitch(compact) },
       ) { Text(stringResource(R.string.compact_mode)) }
+    }
+    Styles(when {
+      glass -> Style.Glass
+      dots -> Style.Dots
+      else -> Style.Material
+    }, prefs::style)
+    com.local.filemanager.ui.theme.BorderButton({ panel { close -> Studio(prefs, close) } }, Modifier.fillMaxWidth()) {
+      Text(stringResource(R.string.style_studio))
+    }
+    Column(Modifier.padding(top = 24.dp), verticalArrangement = gap) {
       com.local.filemanager.ui.player.ResumePlayback()
       SegmentedListItem(
         modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
@@ -417,6 +419,11 @@ private val styles = listOf(
   Style.Holo to R.drawable.style_holo,
   Style.Win11 to R.drawable.style_win11,
   Style.Platinum to R.drawable.style_platinum,
+  Style.Win98 to R.drawable.style_win98,
+  Style.Switch to R.drawable.style_switch,
+  Style.Ps4 to R.drawable.style_ps4,
+  Style.Ipod to R.drawable.style_ipod,
+  Style.Unity to R.drawable.style_unity,
 )
 
 @Composable
@@ -432,8 +439,8 @@ private fun Styles(active: Style, select: (Style) -> Unit) {
   val measure = rememberTextMeasurer()
   val gap = 12.dp
   BoxWithConstraints(Modifier.fillMaxWidth()) {
-    val longest = with(LocalDensity.current) { styles.maxOf { measure.measure(it.first.title, label).size.width }.toDp() }
-    val step = ((maxWidth + gap) / (maxOf(98.dp, longest + 6.dp) + gap)).toInt().coerceIn(1, styles.size)
+    val cell = with(LocalDensity.current) { measure.measure(Style.Glass.title, label).size.width.toDp() + 12.dp }.coerceAtLeast(92.dp)
+    val step = ((maxWidth + gap) / (cell + gap)).toInt().coerceIn(1, styles.size)
     val width = ((maxWidth + gap) / step - gap).coerceAtMost(156.dp)
     LaunchedEffect(active, step) {
       val index = styles.indexOfFirst { it.first == active }

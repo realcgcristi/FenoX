@@ -62,6 +62,11 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
     Style.Xbox -> Color(0xff184400)
     Style.Holo -> Color(0xff006691)
     Style.Win11 -> Color(0xff145ca5)
+    Style.Win98 -> Color(0xff008080)
+    Style.Switch -> Color(0xffebebeb)
+    Style.Ps4 -> Color(0xff073e9e)
+    Style.Ipod -> Color(0xffb7bcc1)
+    Style.Unity -> Color(0xff5a1640)
     Style.Platinum -> Color(0xff343478)
     Style.Luna -> Color(0xff225ce0)
     Style.Ios6 -> Color(0xff617795)
@@ -94,6 +99,11 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
     Style.Holo -> R.drawable.wide_holo
     Style.Win11 -> R.drawable.wide_win11
     Style.Platinum -> R.drawable.wide_platinum
+    Style.Win98 -> R.drawable.wide_win98
+    Style.Switch -> R.drawable.wide_switch
+    Style.Ps4 -> R.drawable.wide_ps4
+    Style.Ipod -> R.drawable.wide_ipod
+    Style.Unity -> R.drawable.wide_unity
     Style.Sense -> R.drawable.wide_sense
     else -> null
   }?.let { ImageBitmap.imageResource(it) }
@@ -151,7 +161,8 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
           drawCircle(Color(0xffe13c34), 1.9f, Offset(56f, 45f))
         }
         Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
-      Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum -> {
+      Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity -> {
           tile(13f, 3f, 70f, 46f, Color.Black)
           if (preview != null) drawImage(preview, dstOffset = IntOffset(13, 10), dstSize = IntSize(70, 32),
             filterQuality = FilterQuality.Medium)
