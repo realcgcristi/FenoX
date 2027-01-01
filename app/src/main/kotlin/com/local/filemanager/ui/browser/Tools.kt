@@ -43,6 +43,12 @@ private fun MediaActions(entries: List<FileEntry>, dismiss: () -> Unit) {
       show { close -> Ticket(File(item.path), close) }
     }
   }
+  if (entries.all { it.isDirectory || photoImage(it.name) || it.name.substringAfterLast('.').lowercase() in rawExtensions }) {
+    Option(R.string.camera_clock, Icons.Rounded.Schedule) {
+      dismiss()
+      show { close -> CameraClock(entries, close) }
+    }
+  }
 }
 
 @Composable

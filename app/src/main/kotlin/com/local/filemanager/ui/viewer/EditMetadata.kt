@@ -9,12 +9,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.exifinterface.media.ExifInterface as Exif
 import com.local.filemanager.R
+import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.StorageItem
 import com.local.filemanager.data.Trash
+import com.local.filemanager.data.visibleFiles
+import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.browser.BrowserSheet
 import com.local.filemanager.ui.browser.Detail
+import com.local.filemanager.ui.browser.Run
+import com.local.filemanager.ui.browser.ShortField
+import com.local.filemanager.ui.browser.Workshop
 import com.local.filemanager.ui.player.MediaSetting
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.EntryField
@@ -70,7 +76,7 @@ private suspend fun File.verifyLocation() {
   }
 }
 
-internal suspend fun Photo.write(changes: Map<String, String>, clear: Boolean): StorageItem {
+internal suspend fun Photo.write(changes: Map<String, String>, clear: Boolean, modified: Long? = null): StorageItem {
   check(original.matches() && editable)
   val source = File(original.path)
   val folder = checkNotNull(source.parentFile)
@@ -92,6 +98,7 @@ internal suspend fun Photo.write(changes: Map<String, String>, clear: Boolean): 
     if (clear) location.forEach { editor.setAttribute(it, null) }
     changes.forEach { (key, value) -> editor.setAttribute(key, value.ifBlank { null }) }
     editor.saveAttributes()
+    if (modified != null) check(stage.setLastModified(modified) && stage.lastModified() == modified)
     val copy = Photo(stage)
     check(copy.type == type && copy.width == width && copy.height == height)
     val verified = checkNotNull(copy.exif)
@@ -106,6 +113,106 @@ internal suspend fun Photo.write(changes: Map<String, String>, clear: Boolean): 
     return target.snapshot()
   } finally {
     stage.delete()
+  }
+}
+
+private val cameraDates = listOf(Exif.TAG_DATETIME_ORIGINAL, Exif.TAG_DATETIME_DIGITIZED, Exif.TAG_DATETIME)
+private val clock = Regex("""([+−-]?)(\d{1,6}):([0-5]\d):([0-5]\d)""")
+
+private suspend fun FileRepository.correct(entry: FileEntry, seconds: Long): File {
+  val source = File(entry.path)
+  val before = mediaInput(entry)
+  val modified = Math.addExact(source.lastModified(), seconds * 1000)
+  require(modified >= 0)
+  if (source.extension.lowercase() in setOf("jpg", "jpeg", "png", "webp")) {
+    val photo = Photo(source)
+    val tags = cameraDates.mapNotNull { key ->
+      val value = photo.exif?.getAttribute(key)?.trim() ?: return@mapNotNull null
+      val shifted = LocalDateTime.parse(value, date).plusSeconds(seconds)
+      require(shifted.year in 1..9999)
+      key to shifted.format(date)
+    }.toMap()
+    if (tags.isNotEmpty()) {
+      check(before.matches() && !TransferService.inUse(entry.path))
+      val saved = photo.write(tags, false, modified)
+      notifyFilesChanged(listOf(saved.path))
+      TransferService.changed()
+      return File(saved.path)
+    }
+  }
+  return mediaCopy(checkNotNull(source.parentFile), source.name, { before.matches() && !TransferService.inUse(entry.path) }) { stage ->
+    source.inputStream().use { input ->
+      stage.outputStream().use { output ->
+        val buffer = ByteArray(128 * 1024)
+        while (true) {
+          currentCoroutineContext().ensureActive()
+          val n = input.read(buffer)
+          if (n < 0) break
+          output.write(buffer, 0, n)
+        }
+      }
+    }
+    check(stage.length() == before.bytes && stage.setLastModified(modified) && stage.lastModified() == modified)
+  }
+}
+
+@Composable
+internal fun CameraClock(entries: List<FileEntry>, close: () -> Unit) {
+  val context = LocalContext.current.applicationContext
+  val repo = remember(context) { FileRepository(context) }
+  val reveal = com.local.filemanager.ui.browser.LocalReveal.current
+  var input by remember { mutableStateOf("+00:00:00") }
+  var files by remember(input) { mutableStateOf<List<FileEntry>?>(null) }
+  var result by remember { mutableStateOf<Pair<File?, List<String>>?>(null) }
+  val seconds = clock.matchEntire(input)?.destructured?.let { (sign, hours, minutes, seconds) ->
+    (hours.toLong() * 3600 + minutes.toLong() * 60 + seconds.toLong()) * if (sign == "-" || sign == "−") -1 else 1
+  } ?: 0L
+  Workshop(R.string.camera_clock, close) { work ->
+    val done = result
+    val photos = files
+    if (done != null && photos != null) {
+      Detail(stringResource(R.string.connected_partial, photos.size - done.second.size, done.second.size))
+      done.second.take(12).forEach { Detail(it) }
+      val first = done.first
+      if (first != null && reveal != null) Run(R.string.open_location) { close(); reveal(first.path) }
+      Run(R.string.review_done, action = close)
+      return@Workshop
+    }
+    Detail(stringResource(R.string.camera_help))
+    ShortField(R.string.camera_offset, input) { input = it.take(13) }
+    Detail(stringResource(R.string.camera_copies))
+    if (photos == null) Run(R.string.sync_preview, seconds != 0L) {
+      work.run({
+        entries.flatMap { entry ->
+          if (!entry.isDirectory) listOf(entry) else visibleFiles(repo.root, File(entry.path)) { work.status = it }
+            .filter { photoImage(it.name) || it.extension.lowercase() in com.local.filemanager.data.rawExtensions }
+            .map { FileEntry(it.name, it.path, false, it.length(), it.lastModified()) }
+        }.distinctBy { it.path }
+      }) { files = it }
+    } else {
+      Detail(stringResource(R.string.selected_count, photos.size))
+      val format = java.text.DateFormat.getDateTimeInstance()
+      photos.take(3).forEach { photo ->
+        Detail(photo.name + "\n" + format.format(java.util.Date(photo.lastModified)) + " → " +
+          format.format(java.util.Date(photo.lastModified + seconds * 1000)))
+      }
+      Run(R.string.editor_copy, photos.isNotEmpty()) {
+        work.run({
+          val failed = mutableListOf<String>()
+          var first: File? = null
+          for (photo in photos) {
+            currentCoroutineContext().ensureActive()
+            work.status = photo.name
+            try {
+              val copy = repo.correct(photo, seconds)
+              if (first == null) first = copy
+            } catch (e: CancellationException) { throw e }
+            catch (_: Exception) { failed.add(photo.name) }
+          }
+          first to failed
+        }) { result = it }
+      }
+    }
   }
 }
 
