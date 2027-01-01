@@ -371,6 +371,14 @@ private fun Destinations(settingsStore: SettingsStore) {
     add(R.string.tags) { panel { close -> Collections(settingsStore, ::browse, ::open, close) } }
     add(R.string.mount_list) { panel { close -> com.local.filemanager.ui.browser.Mounted(null, { backStack.add(Archive(it)) }, close) } }
     if (settingsStore.recording) add(R.string.clips_title) { panel { close -> com.local.filemanager.ui.browser.ClipHistory(close) } }
+    add(R.string.go_path) { panel { close -> com.local.filemanager.ui.browser.Address(root, ::browse, close) } }
+    add(R.string.offline_packs) { panel { close -> com.local.filemanager.ui.browser.Packs(close) } }
+    add(R.string.menu_order) { panel { close -> com.local.filemanager.ui.browser.Orders(close) } }
+    add(R.string.saved_groups) { panel { close -> com.local.filemanager.ui.browser.Groups(::browse, close) } }
+    add(R.string.root_files) { panel { close -> com.local.filemanager.ui.browser.SystemFiles(false, close) } }
+    add(R.string.shizuku) { panel { close -> com.local.filemanager.ui.browser.SystemFiles(true, close) } }
+    add(R.string.mtp) { panel { close -> com.local.filemanager.ui.browser.Portable(close) } }
+    add(R.string.archive_tools) { panel { close -> com.local.filemanager.ui.browser.ArchiveTools(emptyList(), close) } }
     add(R.string.scan_tools) { panel { close -> com.local.filemanager.ui.browser.Scan31(emptyList(), close) } }
     add(R.string.media_tools) { panel { close -> com.local.filemanager.ui.browser.Media31(emptyList(), close) } }
     add(R.string.drive_catalog) { panel { close -> com.local.filemanager.ui.browser.Catalog(emptyList(), close) } }

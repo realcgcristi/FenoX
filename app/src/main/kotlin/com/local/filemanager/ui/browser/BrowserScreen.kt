@@ -494,6 +494,7 @@ internal fun BrowserScreen(
       },
       onCreate = viewModel::create,
       onSelectAll = viewModel::selectAll,
+      onChoose = viewModel::choose,
       onInvert = viewModel::invert,
       grid = state.grid,
       onToggleGrid = viewModel::toggleGrid,
@@ -839,6 +840,7 @@ internal fun BrowserContent(
   onEdit: (String) -> Unit = {},
   onCreate: (Boolean) -> Unit = {},
   onSelectAll: () -> Unit = {},
+  onChoose: (Set<String>) -> Unit = {},
   onInvert: () -> Unit = {},
   onRange: (Int, Int, Set<String>) -> Unit = { _, _, _ -> },
   onToggleEntry: (String) -> Unit = {},
@@ -1082,8 +1084,19 @@ internal fun BrowserContent(
     origin = null
     preview = entry.path
   }
+  fun fileTools() {
+    panel { close ->
+      FileTools(state, onOpenPath, onChoose, close)
+    }
+  }
   val revealVersion = LocalReveal.current
   if (commands) Commands(tabs, store, onOpenPath, { commands = false }) {
+    add(R.string.power_files) { fileTools() }
+    add(R.string.go_path) { panel { close -> Address(state.path, onOpenPath, close) } }
+    if (state.entries.isNotEmpty()) {
+      add(R.string.select_pattern) { panel { close -> SelectPattern(state.entries, onChoose, close) } }
+      add(R.string.list_export) { panel { close -> FileList(selectedEntries.ifEmpty { state.entries }, close) } }
+    }
     val single = selectedEntries.singleOrNull()
     val folder = single?.takeIf { it.isDirectory }?.path ?: state.path
     if (com.local.filemanager.ui.viewer.repository(File(folder))) {
@@ -1451,6 +1464,14 @@ internal fun BrowserContent(
                       },
                     )
                   }
+                  DropdownMenuItem(
+                    text = { Text(stringResource(R.string.power_files)) },
+                    leadingIcon = { Icon(Icons.Rounded.DriveFileMove, null) },
+                    onClick = {
+                      moreExpanded = false
+                      fileTools()
+                    },
+                  )
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.new_folder)) },
                     leadingIcon = { Icon(Icons.Rounded.CreateNewFolder, null) },
