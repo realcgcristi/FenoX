@@ -116,15 +116,21 @@ internal object Paste {
     if (comparing.value != null) planning?.cancel()
   }
 
-  fun request(context: Context, clipboard: FileClipboardState, destination: File): Deferred<Boolean>? {
+  fun request(context: Context, clipboard: FileClipboardState, destination: File, schedule: Schedule? = null): Deferred<Boolean>? {
     if (!clipboard.isActive || planning?.isCompleted == false) return null
+    if (schedule != null && clipboard.mode != ClipboardMode.Copy) return null
     val app = context.applicationContext
     return CoroutineScope(Dispatchers.Main).async {
       try {
-        val plan = withContext(Dispatchers.IO) { prepare(clipboard, destination) } ?: return@async false
+        val plan = withContext(Dispatchers.IO) { prepare(clipboard, destination, schedule != null) } ?: return@async false
         val error = when {
           plan.entries.isEmpty() -> app.getString(R.string.paste_skipped, plan.skipped.size)
           !capacity(destination, plan, clipboard.mode == ClipboardMode.Cut) -> return@async false
+          schedule != null -> {
+            schedule.enqueue(app, destination, plan)
+            Toast.makeText(context, app.getString(R.string.transfer_scheduled) + " · " + schedule.date, Toast.LENGTH_LONG).show()
+            null
+          }
           !TransferService.enqueue(app, clipboard, destination, plan = plan) -> app.getString(R.string.clipboard_busy)
           else -> null
         }
@@ -152,9 +158,9 @@ internal object Paste {
       volume.check(budget, TransferService.queue.value)
     }
     comparing.value = null
-    if (!result.short && !result.uncertain) return true
+    if (!result.blocked && !result.uncertain) return true
     warning.value = result
-    return result.answer.await() && !result.short
+    return result.answer.await() && !result.blocked
   }
 
   private class Candidate(val source: File, val parent: File, val root: Int, var matching: Boolean = false) {
@@ -162,7 +168,7 @@ internal object Paste {
     val parentId = checkNotNull(stamp(parent.path, true))
   }
 
-  private suspend fun prepare(clipboard: FileClipboardState, directory: File): PastePlan? {
+  private suspend fun prepare(clipboard: FileClipboardState, directory: File, delayed: Boolean): PastePlan? {
     val root = Environment.getExternalStorageDirectory()
     check(directory.available(root))
     val destination = checkNotNull(stamp(directory.path, true))
@@ -210,8 +216,8 @@ internal object Paste {
         val protectedTarget = planned != null || sources.any { it.startsWith(target) } ||
           stamp(source.path, true) == stamp(existing.path, true) || TransferService.inUse(target.path) ||
           FileOperations.staging(target.path)
-        val merge = !protectedTarget && folder && existing.isDirectory
-        val replace = !protectedTarget && folder == existing.isDirectory
+        val merge = !delayed && !protectedTarget && folder && existing.isDirectory
+        val replace = !delayed && !protectedTarget && folder == existing.isDirectory
         val comparable = copying && replace && source.isFile && existing.isFile && source.length() == existing.length()
         if (matching && comparable) {
           comparing.value = source
@@ -298,7 +304,7 @@ internal object Paste {
         }
       }
       reserved[target.path.lowercase(Locale.ROOT)] = source
-      val snapshot = if (folder && (!copying || replacement != null)) Trash.signature(source) else null
+      val snapshot = if (folder && (delayed || !copying || replacement != null)) Trash.signature(source) else null
       steps += Step(source, target, item.root, original, parentId, replacement, snapshot = snapshot)
     }
     comparing.value = null

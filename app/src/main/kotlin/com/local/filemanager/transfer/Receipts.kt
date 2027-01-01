@@ -33,7 +33,8 @@ internal data class Receipt(
   val priority: Long,
   val staged: Boolean,
 ) {
-  val active get() = owner == process
+  val scheduled get() = owner == "scheduled"
+  val active get() = owner == process || scheduled
   val interrupted get() = owner.isNotEmpty() && !active && remaining > 0
   val review get() = moving || replacements > 0
 }
@@ -90,10 +91,10 @@ internal class Receipts private constructor(context: Context) {
   }
 
   fun start(id: String, folder: File, identity: String, plan: PastePlan, verify: Boolean, moving: Boolean,
-    queued: Long) = transaction {
+    queued: Long, scheduled: Boolean = false) = transaction {
     val retry = plan.retry
     if (retry != null) {
-      check(!retry.active && retry.moving == moving && retry in list())
+      check((!retry.active || retry.scheduled) && retry.moving == moving && retry in list())
       val mount = mapping(retry)
       check((mount?.invoke(retry.directoryId) ?: retry.directoryId) == identity)
       if (mount != null) {
@@ -106,7 +107,8 @@ internal class Receipts private constructor(context: Context) {
       db.execSQL("UPDATE jobs SET owner=?, directoryId=? WHERE id=?", arrayOf(process, identity, id))
     } else {
       db.execSQL("INSERT INTO jobs(id,folder,directoryId,time,verify,owner,moving) VALUES (?,?,?,?,?,?,?)",
-        arrayOf(id, folder.path, identity, queued, if (verify) 1 else 0, process, if (moving) 1 else 0))
+        arrayOf(id, folder.path, identity, queued, if (verify) 1 else 0, if (scheduled) "scheduled" else process,
+          if (moving) 1 else 0))
       db.compileStatement("INSERT INTO steps(job,source,target,original,parent,replacement,media,snapshot) VALUES (?,?,?,?,?,?,?,?)").use { insert ->
         for (step in plan.entries) {
           insert.bindString(1, id)
@@ -131,8 +133,22 @@ internal class Receipts private constructor(context: Context) {
     }
   }
 
-  fun prioritize(id: String) {
-    db.execSQL("UPDATE jobs SET priority=? WHERE id=? AND owner=?", arrayOf<Any>(System.currentTimeMillis(), id, process))
+  fun prioritize(id: String, last: Boolean) {
+    val now = System.currentTimeMillis()
+    db.execSQL("UPDATE jobs SET priority=? WHERE id=? AND owner=?", arrayOf<Any>(if (last) -now else now, id, process))
+  }
+
+  fun planned(job: Receipt): PastePlan {
+    check(job.scheduled && !job.review)
+    val steps = remaining(job)
+    check(steps.isNotEmpty() && steps.size == job.remaining)
+    return PastePlan(steps, emptyList(), emptySet(), job)
+  }
+
+  fun unschedule(id: String, failed: Boolean) = transaction {
+    if (list().none { it.id == id && it.scheduled }) return@transaction
+    if (failed) db.execSQL("UPDATE jobs SET owner='' WHERE id=?", arrayOf(id))
+    else delete(id)
   }
 
   fun backups(): Set<String> = db.rawQuery(
