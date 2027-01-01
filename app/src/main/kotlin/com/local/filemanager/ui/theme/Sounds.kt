@@ -56,6 +56,34 @@ internal class Sounds(private val view: View) : SoundEffect {
     pool = SoundPool.Builder().setMaxStreams(2).setAudioAttributes(attributes).build()
     fun sample(id: Int) = pool.load(view.context, id, 1)
     when (style) {
+      Style.Win98 -> {
+        tap = sample(R.raw.w98_31_tap)
+        enter = sample(R.raw.w98_31_open)
+        exit = sample(R.raw.w98_31_back)
+        page = tap
+        scroll = tap
+      }
+      Style.Switch -> {
+        tap = sample(R.raw.switch31_tap)
+        enter = sample(R.raw.switch31_open)
+        exit = sample(R.raw.switch31_back)
+        page = tap
+        scroll = tap
+      }
+      Style.Ps4 -> {
+        tap = sample(R.raw.ps431_tap)
+        enter = sample(R.raw.ps431_open)
+        exit = sample(R.raw.ps431_back)
+        page = tap
+        scroll = tap
+      }
+      Style.Unity -> {
+        tap = sample(R.raw.unity_31_tap)
+        enter = sample(R.raw.unity_31_open)
+        exit = sample(R.raw.unity_31_back)
+        page = tap
+        scroll = tap
+      }
       Style.Luna -> {
         tap = sample(R.raw.luna30_tap)
         enter = sample(R.raw.luna30_open)
@@ -68,7 +96,8 @@ internal class Sounds(private val view: View) : SoundEffect {
         exit = sample(R.raw.win30_back)
         page = tap
       }
-      Style.Ios6 -> {
+      Style.Ipod, Style.Ios6 -> {
+        scroll = sample(R.raw.ios30_tap)
         tap = sample(R.raw.ios30_tap)
         enter = sample(R.raw.ios30_open)
         exit = sample(R.raw.ios30_back)
