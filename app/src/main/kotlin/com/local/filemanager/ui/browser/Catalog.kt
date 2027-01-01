@@ -25,6 +25,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.text.DateFormat
 import java.util.Date
 
+private data class CatalogHit(val drive: IndexedDrive, val row: IndexRow, val label: String)
+
 @Composable
 internal fun Catalog(active: List<Location>, close: () -> Unit) {
   val context = LocalContext.current.applicationContext
@@ -41,11 +43,15 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
   LaunchedEffect(allowed, revision) {
     if (!allowed) return@LaunchedEffect
     val data = withContext(Dispatchers.IO) {
+      val plan = IndexPlan.read(context)
       val available = DriveScanner.locations(context, active).mapNotNull { drive ->
         val location = drive.root
         when {
           !drive.available -> null
-          location is Location.Server -> drive.copy(key = "catalog/" + drive.label)
+          location is Location.Server -> {
+            val account = android.util.Base64.encodeToString(location.client.account, android.util.Base64.NO_WRAP)
+            drive.copy(key = "catalog/$account/" + drive.label)
+          }
           location is Location.Device || drive.key == FindIndex.local -> drive
           else -> null
         }
@@ -53,16 +59,22 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
       val catalog = FindIndex.drives(context).map {
         if (it.key == FindIndex.local) it.copy(title = context.getString(R.string.internal_storage)) else it
       }
-      available to catalog
+      available.filter { plan.allows(it.key) } to catalog
     }
     drives = data.first
     saved = data.second
   }
-  var matches by remember(query, saved, chosen) { mutableStateOf<List<String>?>(null) }
-  LaunchedEffect(query, saved, chosen) {
+  val ui = LocalContext.current
+  val parsed = remember(query, ui) { natural(ui, query) }
+  var interpret by remember(query) { mutableStateOf(true) }
+  var target by remember { mutableStateOf<Pair<Location, String>?>(null) }
+  val reveal = LocalReveal.current
+  var matches by remember(query, saved, chosen, interpret) { mutableStateOf<List<CatalogHit>?>(null) }
+  LaunchedEffect(query, saved, chosen, interpret) {
     if (query.isBlank() || !allowed) return@LaunchedEffect
     delay(180)
-    val term = query.trim()
+    val filters = parsed.takeIf { interpret }
+    val term = filters?.term ?: query.trim()
     val key = chosen
     val index = saved
     matches = withContext(Dispatchers.IO) {
@@ -70,8 +82,9 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
         for (drive in index) {
           if (key != null && key != drive.key) continue
           val date = DateFormat.getDateInstance().format(Date(drive.scanned))
-          for (row in FindIndex.find(context, drive.key, term, limit = 256)) {
-            add(drive.title + " · " + date + (if (!row.folder) " · " + formatSize(row.size) else "") + "\n" + row.path)
+          for (row in FindIndex.find(context, drive.key, term, filters = filters, limit = 256)) {
+            val suffix = if (!row.folder && row.size >= 0) " · " + formatSize(row.size) else ""
+            add(CatalogHit(drive, row, drive.title + " · " + date + suffix + "\n" + row.path))
             if (size >= 1000) return@buildList
           }
         }
@@ -80,10 +93,14 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
   }
   Workshop(R.string.drive_catalog, close) { work ->
     if (!allowed) { Detail(stringResource(R.string.find_paused)); return@Workshop }
-    Text(stringResource(R.string.catalog_help), style = MaterialTheme.typography.bodyMedium)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+      Text(stringResource(R.string.catalog_help), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+      com.local.filemanager.ui.analysis.IndexButton(true) { chosen = null; forgetting = null; revision++ }
+    }
     if (excluded.isNotEmpty()) Detail(stringResource(R.string.skip_android) + " · " + excluded.joinToString())
     if (saved.isNotEmpty()) {
       ShortField(R.string.search, query) { query = it.take(160) }
+      if (parsed != null) ScopeButton(interpret, { interpret = !interpret }, { Text(parsed.label) })
       Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         saved.forEach { drive ->
           ScopeButton(chosen == drive.key, { chosen = drive.key.takeIf { chosen != it }; forgetting = null }, { Text(drive.title) })
@@ -93,7 +110,18 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
         val lines = matches
         if (lines == null) LoadingBar(Modifier.fillMaxWidth())
         else if (lines.isEmpty()) Detail(stringResource(R.string.search_no_match))
-        else ReviewRows(lines)
+        else ReviewRows(lines.map { it.label }) { i ->
+          val hit = lines[i]
+          val drive = drives.firstOrNull { it.key == hit.drive.key }
+          if (drive == null) android.widget.Toast.makeText(context,
+            context.getString(R.string.find_unavailable, hit.drive.title), android.widget.Toast.LENGTH_LONG).show()
+          else work.run({ DriveScanner.resolve(context, drive, hit.row.path) }) { location ->
+            if (drive.key == FindIndex.local && reveal != null) {
+              close()
+              reveal(hit.row.path)
+            } else target = location
+          }
+        }
       }
     }
     if (query.isBlank()) {
@@ -122,5 +150,8 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
       }
     }
     PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+  }
+  target?.let { (folder, focus) ->
+    com.local.filemanager.ui.home.ConnectedFiles(folder, false, focus) { target = null }
   }
 }

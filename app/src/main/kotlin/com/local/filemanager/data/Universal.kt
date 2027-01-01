@@ -42,13 +42,14 @@ internal class Universal(
     val tag = tags.firstOrNull { file.path in it.paths }?.name
     if (tag == null && (file.folder || !accepts(file.name))) return
     if (pending.size >= 30000) { exhausted = true; return }
-    pending.add(Candidate(DriveHit(drive, file.path, Location.Local(File(file.parent)), file.name, file.folder, file.bytes), file, null, tag))
+    val hit = DriveHit(drive, file.path, Location.Local(File(file.parent)), file.name, file.folder, file.bytes, modified = file.modified)
+    pending.add(Candidate(hit, file, null, tag))
   }
 
   fun collect(drive: String, path: String, folder: Location, item: LinkedItem) {
     if (item.folder || !remote && folder !is Location.Local || !accepts(item.name)) return
     if (pending.size >= 30000) { exhausted = true; return }
-    pending.add(Candidate(DriveHit(drive, path, folder, item.id, false, item.bytes), null, item, null))
+    pending.add(Candidate(DriveHit(drive, path, folder, item.id, false, item.bytes, modified = item.modified), null, item, null))
   }
 
   suspend fun search(add: (DriveHit) -> Unit, skip: (String, Int) -> Unit, report: () -> Unit) {

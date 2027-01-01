@@ -18,7 +18,7 @@ internal data class SearchDrive(
 )
 internal data class DriveHit(
   val drive: String, val path: String, val location: Location?, val focus: String, val folder: Boolean,
-  val bytes: Long, val cached: Long = 0L, val excerpt: String? = null, val cue: Cue? = null,
+  val bytes: Long, val cached: Long = 0L, val excerpt: String? = null, val cue: Cue? = null, val modified: Long = 0L,
 )
 internal data class DriveMatches(
   val checked: Int = 0, val found: List<DriveHit> = emptyList(), val skipped: Map<String, Int> = emptyMap(),
@@ -83,6 +83,7 @@ internal object DriveScanner {
   ): DriveMatches {
     val job = currentCoroutineContext()
     val ticket = FindIndex.token(context)
+    val plan = IndexPlan.read(context)
     val result = mutableListOf<DriveHit>()
     val skipped = linkedMapOf<String, Int>()
     val offline = linkedSetOf<String>()
@@ -113,10 +114,10 @@ internal object DriveScanner {
         }
         try {
           val repository = FileRepository(context)
-          if (filters == null && query.isNotBlank() && drive.indexed != null) {
-            val early = FindIndex.early(context, repository.root, query).map { file ->
+          if ((filters != null || query.isNotBlank()) && drive.indexed != null) {
+            val early = FindIndex.early(context, repository.root, query, filters).map { file ->
               DriveHit(drive.label, file.path, Location.Local(File(file.path.substringBeforeLast('/'))),
-                file.name, file.isDirectory, file.sizeBytes)
+                file.name, file.isDirectory, file.sizeBytes, modified = file.lastModified)
             }
             if (early.isNotEmpty()) update(DriveMatches(found = early))
           }
@@ -130,7 +131,7 @@ internal object DriveScanner {
             job.ensureActive()
             if (filters?.accepts(file.path, file.folder, file.bytes, file.modified) == false) continue
             if ((query.isNotBlank() || filters != null) && file.name.contains(query, true)) result += DriveHit(drive.label, file.path,
-              Location.Local(File(file.parent)), file.name, file.folder, file.bytes)
+              Location.Local(File(file.parent)), file.name, file.folder, file.bytes, modified = file.modified)
             else if (deep != null) deep.collect(drive.label, file)
           }
           report()
@@ -150,7 +151,7 @@ internal object DriveScanner {
 
       val record = source is Location.Device && source.tree.substringAfter(':').split('/').none { it.startsWith('.') } ||
         catalog && source is Location.Server && source.path.none { it.startsWith('.') }
-      val snapshot = if (record && ticket != null) mutableListOf<IndexRow>() else null
+      val snapshot = if (record && ticket != null && plan.allows(drive.key)) mutableListOf<IndexRow>() else null
       val seen = hashSetOf<Uri>()
       val start = result.size
       val pending = ArrayDeque<Pair<Location, String>>()
@@ -180,9 +181,9 @@ internal object DriveScanner {
             complete = false
             continue
           }
-          if (filters?.accepts(path, item.folder, item.bytes, item.modified) != false) {
+          if (filters?.accepts(path, item.folder, item.bytes, item.modified, local = false) != false) {
             if ((query.isNotBlank() || filters != null) && item.name.contains(query, true))
-              result += DriveHit(drive.label, path, folder, item.id, item.folder, item.bytes)
+              result += DriveHit(drive.label, path, folder, item.id, item.folder, item.bytes, modified = item.modified)
             else if (query.isNotBlank()) deep?.collect(drive.label, path, folder, item)
           }
           snapshot?.add(IndexRow(path, item.bytes, item.modified, item.folder))
@@ -206,7 +207,7 @@ internal object DriveScanner {
           context.contentResolver.persistedUriPermissions.any { it.isReadPermission && it.uri.toString() == drive.key }) {
           val saved = FindIndex.find(context, drive.key, query, filters = filters)
           for (row in saved) result += DriveHit(drive.label, row.path, null, row.path.substringAfterLast('/'),
-            row.folder, row.size, drive.indexed.scanned)
+            row.folder, row.size, drive.indexed.scanned, modified = row.modified)
         }
       } else if (snapshot != null && complete) {
         runCatching {
@@ -217,14 +218,27 @@ internal object DriveScanner {
       report()
     }
     deep?.search({ result += it; report() }, ::skip, ::report)
+    when (filters?.order) {
+      QueryOrder.Newest -> result.sortByDescending { it.modified }
+      QueryOrder.Oldest -> result.sortBy { it.modified }
+      QueryOrder.Largest -> result.sortByDescending { it.bytes }
+      QueryOrder.Smallest -> result.sortBy { it.bytes }
+      null -> Unit
+    }
     return DriveMatches(checked, result, skipped, offline)
   }
 
   suspend fun resolve(context: Context, drive: SearchDrive, path: String): Pair<Location, String> {
     val job = currentCoroutineContext()
     check(drive.available)
-    val pieces = path.trimStart('/').split('/')
     var location = checkNotNull(drive.root)
+    val relative = if (drive.key == FindIndex.local) {
+      val root = checkNotNull(location.local()).path + "/"
+      check(path.startsWith(root))
+      path.removePrefix(root)
+    } else path.trimStart('/')
+    val pieces = relative.split('/')
+    require(pieces.none { it.isBlank() || it.startsWith('.') })
     for (name in pieces.dropLast(1)) {
       job.ensureActive()
       val folder = location.listing(context, false).items.single { it.name == name && it.folder }

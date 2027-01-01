@@ -214,10 +214,16 @@ internal object FindIndex {
   }
 
   suspend fun find(context: Context, key: String, text: String, root: String = "", filters: Natural? = null, limit: Int = Int.MAX_VALUE): List<IndexRow> {
-    if (!allowed(context) || text.isBlank() && filters == null) return emptyList()
+    if (!allowed(context) || text.isBlank() && filters == null || !IndexPlan.read(context).allows(key)) return emptyList()
     val job = currentCoroutineContext()
+    val order = when (filters?.order) {
+      QueryOrder.Largest -> "bytes DESC"
+      QueryOrder.Smallest -> "bytes ASC"
+      QueryOrder.Oldest -> "modified ASC"
+      else -> "modified DESC"
+    }
     return db(context).rawQuery("""SELECT path,bytes,modified FROM files
-      WHERE drive=? AND instr(folded,?)>0 AND instr(path,?)=1 ORDER BY modified DESC""",
+      WHERE drive=? AND instr(folded,?)>0 AND instr(path,?)=1 ORDER BY $order""",
       arrayOf(key, text.lowercase(), root)).use { cursor ->
       buildList {
         while (cursor.moveToNext()) {
@@ -225,7 +231,7 @@ internal object FindIndex {
           val path = cursor.getString(0)
           if (path.contains("/.")) continue
           val row = IndexRow(path, cursor.getLong(1), cursor.getLong(2), cursor.isNull(1))
-          if (filters?.accepts(path, row.folder, row.size, row.modified) == false) continue
+          if (filters?.accepts(path, row.folder, row.size, row.modified, key == local) == false) continue
           add(row)
           if (size >= limit || key == local && size >= 256) break
         }
@@ -233,12 +239,13 @@ internal object FindIndex {
     }
   }
 
-  suspend fun early(context: Context, root: File, text: String): List<FileEntry> {
-    if (!allowed(context) || text.isBlank() || !FileRepository(context).hasStorageAccess()) return emptyList()
+  suspend fun early(context: Context, root: File, text: String, filters: Natural? = null): List<FileEntry> {
+    if (!allowed(context) || (text.isBlank() && filters == null) || !FileRepository(context).hasStorageAccess())
+      return emptyList()
     val storage = Environment.getExternalStorageDirectory().path
     val job = currentCoroutineContext()
     return try {
-      find(context, local, text, root.path + "/").mapNotNull { item ->
+      find(context, local, text, root.path + "/", filters).mapNotNull { item ->
         job.ensureActive()
         val path = item.path
         if (!path.startsWith("$storage/") || Trash.reserved(path) || FileOperations.staging(path) ||
@@ -248,6 +255,7 @@ internal object FindIndex {
         val directory = OsConstants.S_ISDIR(stat.st_mode)
         if (!directory && !OsConstants.S_ISREG(stat.st_mode) || runCatching { file.canonicalPath }.getOrNull() != path)
           return@mapNotNull null
+        if (filters?.accepts(path, directory, stat.st_size, stat.st_mtime * 1000) == false) return@mapNotNull null
         FileEntry(file.name, path, directory, if (directory) 0 else stat.st_size, stat.st_mtime * 1000)
       }
     } catch (cancelled: CancellationException) {
