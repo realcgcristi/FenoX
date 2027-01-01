@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Meklēt tuvumā esošos serverus</string>
+    <string name="remote_key">Privātā atslēga</string>
+    <string name="remote_token">Piekļuves pilnvara</string>
+    <string name="remote_login">Saglabāt šifrētus pieteikšanās datus</string>
+    <string name="remote_forget">Aizmirst saglabātos pieteikšanās datus?</string>
+</resources>

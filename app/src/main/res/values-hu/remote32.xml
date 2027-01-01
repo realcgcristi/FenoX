@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Közeli kiszolgálók keresése</string>
+    <string name="remote_key">Privát kulcs</string>
+    <string name="remote_token">Hozzáférési token</string>
+    <string name="remote_login">Bejelentkezési adatok mentése titkosítva</string>
+    <string name="remote_forget">Törli a mentett bejelentkezési adatokat?</string>
+</resources>

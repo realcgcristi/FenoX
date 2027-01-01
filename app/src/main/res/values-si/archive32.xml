@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">සංරක්ෂිත මෙවලම්</string>
+  <string name="archive_portable">අතේ ගෙන යා හැකි සේප්පුව</string>
+  <string name="archive_split">ගොනුව බෙදන්න</string>
+  <string name="archive_join">කොටස් එක් කරන්න</string>
+  <string name="archive_repair">ZIP ගොනුවෙන් හානි නොවූ ගොනු ප්‍රතිසාධනය කරන්න</string>
+  <string name="package_export">APK නිර්යාත කරන්න</string>
+  <string name="package_install">APK ගොනු ස්ථාපනය කරන්න</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Alat arkib</string>
+  <string name="archive_portable">Peti besi mudah alih</string>
+  <string name="archive_split">Pisahkan fail</string>
+  <string name="archive_join">Gabungkan bahagian</string>
+  <string name="archive_repair">Pulihkan fail yang tidak rosak daripada ZIP</string>
+  <string name="package_export">Eksport APK</string>
+  <string name="package_install">Pasang fail APK</string>
+</resources>

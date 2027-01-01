@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Ֆայլերի գործիքներ</string>
+  <string name="go_path">Անցնել պանակին</string>
+  <string name="select_pattern">Ընտրել ըստ ձևանմուշի</string>
+  <string name="list_export">Արտահանել ֆայլերի ցանկը</string>
+  <string name="file_links">Ֆայլերի հղումներ</string>
+  <string name="time_edit">Փոխել ժամանակային դրոշմները</string>
+  <string name="side_compare">Համեմատել պանակները</string>
+  <string name="menu_order">Անհատականացնել գործողությունները</string>
+  <string name="saved_groups">Էջանիշների խմբեր</string>
+  <string name="merge_three">Եռակողմ միաձուլում</string>
+  <string name="references">Կապակցված ֆայլեր</string>
+  <string name="mtp_empty">Միացրեք տեսախցիկը կամ հեռախոսը ֆայլերի փոխանցման ռեժիմում</string>
+  <string name="hardlink">Կոշտ հղում</string>
+  <string name="hex_insert">Զետեղել բայթեր</string>
+  <string name="save_query">Գործարկել հարցումը</string>
+  <string name="base_copy">Բնօրինակ</string>
+  <string name="field">Սյունակ</string>
+  <string name="offline_packs">Անցանց փաթեթներ</string>
+  <string name="backup_target">Պահուստային պատճենների պանակ</string>
+</resources>

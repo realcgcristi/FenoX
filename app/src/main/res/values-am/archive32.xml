@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">የማህደር መሣሪያዎች</string>
+  <string name="archive_portable">ተንቀሳቃሽ ካዝና</string>
+  <string name="archive_split">ፋይል ክፈል</string>
+  <string name="archive_join">ክፍሎችን አጣምር</string>
+  <string name="archive_repair">ያልተበላሹ የZIP ፋይሎችን መልስ</string>
+  <string name="package_export">APK ወደ ውጭ ላክ</string>
+  <string name="package_install">የAPK ፋይሎችን ጫን</string>
+</resources>

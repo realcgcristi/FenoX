@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Multimediální studio</string>
+  <string name="studio_library">Hudební knihovna</string>
+  <string name="studio_wave">Editor průběhu zvuku</string>
+  <string name="studio_fade">Postupné zesílení a zeslabení</string>
+  <string name="studio_match">Pro spojení stop se musí shodovat vzorkovací frekvence a počet kanálů.</string>
+  <string name="studio_translate">Přeložit titulky</string>
+  <string name="studio_model">Stáhněte si jazykové balíčky přes Wi-Fi. Překlad probíhá v tomto zařízení.</string>
+  <string name="studio_labels">Zobrazovat časové značky</string>
+  <string name="studio_fonts">Náhled písma</string>
+  <string name="studio_sheet">Upravit tuto stránku</string>
+  <string name="studio_reversed">Obrátit pořadí snímků</string>
+  <string name="studio_lock">Zabezpečit PDF</string>
+  <string name="studio_cast">Odeslat na obrazovku</string>
+  <string name="studio_receiver">Vyberte důvěryhodné zařízení ve své síti. Zavřením tohoto okna sdílení ukončíte.</string>
+</resources>

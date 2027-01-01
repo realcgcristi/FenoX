@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Mga tool sa archive</string>
+  <string name="archive_portable">Nadadalang vault</string>
+  <string name="archive_split">Hatiin ang file</string>
+  <string name="archive_join">Pagsamahin ang mga bahagi</string>
+  <string name="archive_repair">I-recover ang mga hindi sirang file mula sa ZIP</string>
+  <string name="package_export">I-export ang APK</string>
+  <string name="package_install">I-install ang mga APK</string>
+</resources>

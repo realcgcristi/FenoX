@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">ಮಾಧ್ಯಮ ಸ್ಟುಡಿಯೋ</string>
+  <string name="studio_library">ಸಂಗೀತ ಲೈಬ್ರರಿ</string>
+  <string name="studio_wave">ತರಂಗರೂಪ ಸಂಪಾದಕ</string>
+  <string name="studio_fade">ಧ್ವನಿಯನ್ನು ನಿಧಾನವಾಗಿ ಹೆಚ್ಚಿಸಿ ಮತ್ತು ಕಡಿಮೆ ಮಾಡಿ</string>
+  <string name="studio_match">ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಜೋಡಿಸಲು ಸ್ಯಾಂಪಲ್ ದರ ಮತ್ತು ಚಾನಲ್‌ಗಳ ಸಂಖ್ಯೆ ಒಂದೇ ಆಗಿರಬೇಕು.</string>
+  <string name="studio_translate">ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಅನುವಾದಿಸಿ</string>
+  <string name="studio_model">Wi-Fi ಮೂಲಕ ಭಾಷಾ ಪ್ಯಾಕ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ಅನುವಾದ ಈ ಸಾಧನದಲ್ಲೇ ನಡೆಯುತ್ತದೆ.</string>
+  <string name="studio_labels">ಸಮಯದ ಗುರುತುಗಳನ್ನು ತೋರಿಸಿ</string>
+  <string name="studio_fonts">ಫಾಂಟ್ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
+  <string name="studio_sheet">ಈ ಪುಟವನ್ನು ಸಂಪಾದಿಸಿ</string>
+  <string name="studio_reversed">ಫ್ರೇಮ್‌ಗಳ ಕ್ರಮವನ್ನು ತಿರುಗಿಸಿ</string>
+  <string name="studio_lock">PDF ರಕ್ಷಿಸಿ</string>
+  <string name="studio_cast">ಸ್ಕ್ರೀನ್‌ಗೆ ಕಾಸ್ಟ್ ಮಾಡಿ</string>
+  <string name="studio_receiver">ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ವಿಶ್ವಾಸಾರ್ಹ ಸಾಧನವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಈ ವಿಂಡೋ ಮುಚ್ಚಿದಾಗ ಹಂಚಿಕೊಳ್ಳುವುದು ನಿಲ್ಲುತ್ತದೆ.</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Còpies en paral·lel</string>
+  <string name="backup_keep">Còpies de seguretat que cal conservar</string>
+</resources>

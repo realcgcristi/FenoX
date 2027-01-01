@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Dateiwerkzeuge</string>
+  <string name="go_path">Zum Ordner wechseln</string>
+  <string name="select_pattern">Nach Muster auswählen</string>
+  <string name="list_export">Dateiliste exportieren</string>
+  <string name="file_links">Dateiverknüpfungen</string>
+  <string name="time_edit">Zeitstempel ändern</string>
+  <string name="side_compare">Ordner vergleichen</string>
+  <string name="menu_order">Aktionen anpassen</string>
+  <string name="saved_groups">Lesezeichengruppen</string>
+  <string name="merge_three">Drei-Wege-Zusammenführung</string>
+  <string name="references">Verknüpfte Dateien</string>
+  <string name="mtp_empty">Kamera oder Telefon im Dateiübertragungsmodus anschließen</string>
+  <string name="hardlink">Harter Link</string>
+  <string name="hex_insert">Bytes einfügen</string>
+  <string name="save_query">Abfrage ausführen</string>
+  <string name="base_copy">Original</string>
+  <string name="field">Spalte</string>
+  <string name="offline_packs">Offlinepakete</string>
+  <string name="backup_target">Sicherungsordner</string>
+</resources>

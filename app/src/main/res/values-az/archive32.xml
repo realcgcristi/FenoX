@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Arxiv alətləri</string>
+  <string name="archive_portable">Daşına bilən seyf</string>
+  <string name="archive_split">Faylı böl</string>
+  <string name="archive_join">Hissələri birləşdir</string>
+  <string name="archive_repair">ZIP arxivindəki zədələnməmiş faylları bərpa et</string>
+  <string name="package_export">APK-nı ixrac et</string>
+  <string name="package_install">APK fayllarını quraşdır</string>
+</resources>

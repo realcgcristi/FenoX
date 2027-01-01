@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">በአንድ ጊዜ የሚቀዱ ፋይሎች</string>
+  <string name="backup_keep">የሚቀመጡ የምትኬ ቅጂዎች</string>
+</resources>

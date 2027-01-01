@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Server in der Nähe suchen</string>
+    <string name="remote_key">Privater Schlüssel</string>
+    <string name="remote_token">Zugriffstoken</string>
+    <string name="remote_login">Anmeldedaten verschlüsselt speichern</string>
+    <string name="remote_forget">Gespeicherte Anmeldedaten löschen?</string>
+</resources>

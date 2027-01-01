@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">የሚዲያ ስቱዲዮ</string>
+  <string name="studio_library">የሙዚቃ ቤተ መጻሕፍት</string>
+  <string name="studio_wave">የድምፅ ሞገድ አርታዒ</string>
+  <string name="studio_fade">ድምፅን ቀስ በቀስ ይጨምሩ እና ይቀንሱ</string>
+  <string name="studio_match">ትራኮችን ለማገናኘት የናሙና ድግግሞሹና የቻናሎቹ ብዛት አንድ መሆን አለበት።</string>
+  <string name="studio_translate">የግርጌ ጽሑፎችን ይተርጉሙ</string>
+  <string name="studio_model">የቋንቋ ጥቅሎችን በWi-Fi ያውርዱ። ትርጉም በዚህ መሣሪያ ላይ ይከናወናል።</string>
+  <string name="studio_labels">የጊዜ ምልክቶችን አሳይ</string>
+  <string name="studio_fonts">የቅርጸ ቁምፊ ቅድመ እይታ</string>
+  <string name="studio_sheet">ይህን ገጽ ያርትዑ</string>
+  <string name="studio_reversed">የፍሬሞችን ቅደም ተከተል ይቀልብሱ</string>
+  <string name="studio_lock">PDFን ይጠብቁ</string>
+  <string name="studio_cast">ወደ ማያ ገጽ ያስተላልፉ</string>
+  <string name="studio_receiver">በአውታረ መረብዎ ላይ የሚያምኑትን መሣሪያ ይምረጡ። ይህን መስኮት ሲዘጉ ማጋራት ይቆማል።</string>
+</resources>

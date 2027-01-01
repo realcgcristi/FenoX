@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">মিডিয়া ষ্টুডিঅ’</string>
+  <string name="studio_library">সংগীতৰ লাইব্ৰেৰী</string>
+  <string name="studio_wave">তৰংগৰূপ সম্পাদক</string>
+  <string name="studio_fade">শব্দ লাহে লাহে বঢ়াওক আৰু কমাওক</string>
+  <string name="studio_match">ট্ৰেক জোৰা দিবলৈ নমুনা সংগ্ৰহৰ হাৰ আৰু চেনেলৰ সংখ্যা একে হ’ব লাগিব।</string>
+  <string name="studio_translate">ছাবটাইটেল অনুবাদ কৰক</string>
+  <string name="studio_model">Wi-Fi যোগে ভাষাৰ পেক ডাউনল’ড কৰক। এই ডিভাইচতে অনুবাদ হয়।</string>
+  <string name="studio_labels">সময়ৰ চিহ্ন দেখুৱাওক</string>
+  <string name="studio_fonts">ফণ্টৰ পূৰ্বদৰ্শন</string>
+  <string name="studio_sheet">এই পৃষ্ঠাটো সম্পাদনা কৰক</string>
+  <string name="studio_reversed">ফ্ৰেমৰ ক্ৰম ওলোটা কৰক</string>
+  <string name="studio_lock">PDF সুৰক্ষিত কৰক</string>
+  <string name="studio_cast">স্ক্ৰীণলৈ কাষ্ট কৰক</string>
+  <string name="studio_receiver">আপোনাৰ নেটৱৰ্কৰ এটা বিশ্বাসযোগ্য ডিভাইচ বাছক। এই উইণ্ড’ বন্ধ কৰিলে শ্বেয়াৰ কৰা বন্ধ হ’ব।</string>
+</resources>

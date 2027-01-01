@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Εργαλεία αρχειοθέτησης</string>
+  <string name="archive_portable">Φορητή θυρίδα</string>
+  <string name="archive_split">Διαχωρισμός αρχείου</string>
+  <string name="archive_join">Συνένωση τμημάτων</string>
+  <string name="archive_repair">Ανάκτηση άθικτων αρχείων από ZIP</string>
+  <string name="package_export">Εξαγωγή APK</string>
+  <string name="package_install">Εγκατάσταση αρχείων APK</string>
+</resources>

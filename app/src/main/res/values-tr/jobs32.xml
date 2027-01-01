@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Eş zamanlı kopyalamalar</string>
+  <string name="backup_keep">Saklanacak yedek sayısı</string>
+</resources>

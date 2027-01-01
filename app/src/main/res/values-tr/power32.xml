@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Dosya araçları</string>
+  <string name="go_path">Klasöre git</string>
+  <string name="select_pattern">Desene göre seç</string>
+  <string name="list_export">Dosya listesini dışa aktar</string>
+  <string name="file_links">Dosya bağlantıları</string>
+  <string name="time_edit">Zaman damgalarını değiştir</string>
+  <string name="side_compare">Klasörleri karşılaştır</string>
+  <string name="menu_order">İşlemleri özelleştir</string>
+  <string name="saved_groups">Yer işareti grupları</string>
+  <string name="merge_three">Üç yönlü birleştirme</string>
+  <string name="references">Bağlantılı dosyalar</string>
+  <string name="mtp_empty">Dosya aktarımı modunda bir kamera veya telefon bağlayın</string>
+  <string name="hardlink">Sabit bağlantı</string>
+  <string name="hex_insert">Bayt ekle</string>
+  <string name="save_query">Sorguyu çalıştır</string>
+  <string name="base_copy">Özgün</string>
+  <string name="field">Sütun</string>
+  <string name="offline_packs">Çevrimdışı paketler</string>
+  <string name="backup_target">Yedekleme klasörü</string>
+</resources>

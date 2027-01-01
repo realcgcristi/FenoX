@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Kopiowanie równoległe</string>
+  <string name="backup_keep">Liczba przechowywanych kopii zapasowych</string>
+</resources>

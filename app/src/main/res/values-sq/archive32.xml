@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Mjete për arkivat</string>
+  <string name="archive_portable">Kasafortë portative</string>
+  <string name="archive_split">Ndaj skedarin</string>
+  <string name="archive_join">Bashko pjesët</string>
+  <string name="archive_repair">Rikupero skedarët e padëmtuar nga ZIP</string>
+  <string name="package_export">Eksporto APK</string>
+  <string name="package_install">Instalo skedarët APK</string>
+</resources>

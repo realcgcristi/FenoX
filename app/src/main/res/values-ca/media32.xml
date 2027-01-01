@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Estudi multimèdia</string>
+  <string name="studio_library">Biblioteca de música</string>
+  <string name="studio_wave">Editor de formes d’ona</string>
+  <string name="studio_fade">Entrada i sortida graduals</string>
+  <string name="studio_match">Per unir les pistes, cal que coincideixin la freqüència de mostreig i el nombre de canals.</string>
+  <string name="studio_translate">Tradueix els subtítols</string>
+  <string name="studio_model">Baixa els paquets d’idiomes per Wi-Fi. La traducció es fa en aquest dispositiu.</string>
+  <string name="studio_labels">Mostra les marques de temps</string>
+  <string name="studio_fonts">Vista prèvia del tipus de lletra</string>
+  <string name="studio_sheet">Edita aquesta pàgina</string>
+  <string name="studio_reversed">Inverteix l’ordre dels fotogrames</string>
+  <string name="studio_lock">Protegeix el PDF</string>
+  <string name="studio_cast">Emet a una pantalla</string>
+  <string name="studio_receiver">Tria un dispositiu de confiança de la teva xarxa. Quan tanquis aquesta finestra, es deixarà de compartir.</string>
+</resources>

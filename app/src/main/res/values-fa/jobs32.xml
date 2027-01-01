@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">کپی‌های هم‌زمان</string>
+  <string name="backup_keep">تعداد نسخه‌های پشتیبان برای نگهداری</string>
+</resources>

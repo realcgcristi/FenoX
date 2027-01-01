@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Medya stüdyosu</string>
+  <string name="studio_library">Müzik kitaplığı</string>
+  <string name="studio_wave">Dalga biçimi düzenleyicisi</string>
+  <string name="studio_fade">Sesi yavaşça artır ve azalt</string>
+  <string name="studio_match">Parçaları birleştirmek için örnekleme hızları ve kanal sayıları aynı olmalıdır.</string>
+  <string name="studio_translate">Altyazıları çevir</string>
+  <string name="studio_model">Dil paketlerini Wi-Fi üzerinden indirin. Çeviri bu cihazda yapılır.</string>
+  <string name="studio_labels">Zaman damgalarını göster</string>
+  <string name="studio_fonts">Yazı tipi önizlemesi</string>
+  <string name="studio_sheet">Bu sayfayı düzenle</string>
+  <string name="studio_reversed">Kare sırasını tersine çevir</string>
+  <string name="studio_lock">PDF’yi koru</string>
+  <string name="studio_cast">Ekrana yayınla</string>
+  <string name="studio_receiver">Ağınızda güvendiğiniz bir cihaz seçin. Bu pencereyi kapattığınızda paylaşım durur.</string>
+</resources>

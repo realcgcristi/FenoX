@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Soek bedieners naby</string>
+    <string name="remote_key">Privaat sleutel</string>
+    <string name="remote_token">Toegangsteken</string>
+    <string name="remote_login">Stoor aanmeldbesonderhede geënkripteer</string>
+    <string name="remote_forget">Vergeet gestoorde aanmeldbesonderhede?</string>
+</resources>

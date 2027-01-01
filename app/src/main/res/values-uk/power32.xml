@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Інструменти для файлів</string>
+  <string name="go_path">Перейти до папки</string>
+  <string name="select_pattern">Вибрати за шаблоном</string>
+  <string name="list_export">Експортувати список файлів</string>
+  <string name="file_links">Посилання на файли</string>
+  <string name="time_edit">Змінити часові позначки</string>
+  <string name="side_compare">Порівняти папки</string>
+  <string name="menu_order">Налаштувати дії</string>
+  <string name="saved_groups">Групи закладок</string>
+  <string name="merge_three">Тристороннє злиття</string>
+  <string name="references">Пов’язані файли</string>
+  <string name="mtp_empty">Під’єднайте камеру або телефон у режимі передавання файлів</string>
+  <string name="hardlink">Жорстке посилання</string>
+  <string name="hex_insert">Вставити байти</string>
+  <string name="save_query">Виконати запит</string>
+  <string name="base_copy">Оригінал</string>
+  <string name="field">Стовпець</string>
+  <string name="offline_packs">Офлайн-пакети</string>
+  <string name="backup_target">Папка резервних копій</string>
+</resources>

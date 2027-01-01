@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">கோப்புக் கருவிகள்</string>
+  <string name="go_path">கோப்புறைக்குச் செல்லவும்</string>
+  <string name="select_pattern">வடிவத்தின்படி தேர்ந்தெடுக்கவும்</string>
+  <string name="list_export">கோப்புப் பட்டியலை ஏற்றுமதி செய்</string>
+  <string name="file_links">கோப்பு இணைப்புகள்</string>
+  <string name="time_edit">நேர முத்திரைகளை மாற்று</string>
+  <string name="side_compare">கோப்புறைகளை ஒப்பிடு</string>
+  <string name="menu_order">செயல்களைத் தனிப்பயனாக்கு</string>
+  <string name="saved_groups">புக்மார்க் குழுக்கள்</string>
+  <string name="merge_three">மூன்று பதிப்புகளை ஒன்றிணை</string>
+  <string name="references">இணைக்கப்பட்ட கோப்புகள்</string>
+  <string name="mtp_empty">கோப்புப் பரிமாற்றப் பயன்முறையில் கேமரா அல்லது மொபைலை இணைக்கவும்</string>
+  <string name="hardlink">கடின இணைப்பு</string>
+  <string name="hex_insert">பைட்டுகளைச் செருகு</string>
+  <string name="save_query">வினவலை இயக்கு</string>
+  <string name="base_copy">அசல்</string>
+  <string name="field">நெடுவரிசை</string>
+  <string name="offline_packs">ஆஃப்லைன் தொகுப்புகள்</string>
+  <string name="backup_target">காப்புப்பிரதிக் கோப்புறை</string>
+</resources>

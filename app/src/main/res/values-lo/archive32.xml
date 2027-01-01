@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">ເຄື່ອງມືຈັດເກັບໄຟລ໌</string>
+  <string name="archive_portable">ຕູ້ນິລະໄພແບບພົກພາ</string>
+  <string name="archive_split">ແບ່ງໄຟລ໌</string>
+  <string name="archive_join">ລວມສ່ວນຕ່າງໆ</string>
+  <string name="archive_repair">ກູ້ຄືນໄຟລ໌ທີ່ບໍ່ເສຍຫາຍຈາກ ZIP</string>
+  <string name="package_export">ສົ່ງອອກ APK</string>
+  <string name="package_install">ຕິດຕັ້ງໄຟລ໌ APK</string>
+</resources>

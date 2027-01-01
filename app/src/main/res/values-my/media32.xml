@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">မီဒီယာစတူဒီယို</string>
+  <string name="studio_library">သီချင်းစုစည်းမှု</string>
+  <string name="studio_wave">အသံလှိုင်းပုံစံ တည်းဖြတ်ကိရိယာ</string>
+  <string name="studio_fade">အသံကို ဖြည်းဖြည်းချင်း တိုးပြီး လျှော့ရန်</string>
+  <string name="studio_match">အသံဖိုင်များ ဆက်ရန် နမူနာယူနှုန်းနှင့် ချန်နယ်အရေအတွက် တူရပါမည်။</string>
+  <string name="studio_translate">စာတန်းထိုးများ ဘာသာပြန်ရန်</string>
+  <string name="studio_model">ဘာသာစကားအထုပ်များကို Wi-Fi ဖြင့် ဒေါင်းလုဒ်လုပ်ပါ။ ဤစက်တွင်ပင် ဘာသာပြန်ပါမည်။</string>
+  <string name="studio_labels">အချိန်အမှတ်အသားများ ပြရန်</string>
+  <string name="studio_fonts">ဖောင့်အကြိုကြည့်ရန်</string>
+  <string name="studio_sheet">ဤစာမျက်နှာကို တည်းဖြတ်ရန်</string>
+  <string name="studio_reversed">ဖရိမ်အစဉ်ကို ပြောင်းပြန်လှန်ရန်</string>
+  <string name="studio_lock">PDF ကို ကာကွယ်ရန်</string>
+  <string name="studio_cast">မျက်နှာပြင်သို့ ထုတ်လွှင့်ရန်</string>
+  <string name="studio_receiver">သင့်ကွန်ရက်ရှိ ယုံကြည်ရသော စက်တစ်ခုကို ရွေးပါ။ ဤဝင်းဒိုးကို ပိတ်လျှင် မျှဝေမှု ရပ်ပါမည်။</string>
+</resources>

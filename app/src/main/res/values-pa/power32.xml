@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ਫ਼ਾਈਲ ਟੂਲ</string>
+  <string name="go_path">ਫੋਲਡਰ ’ਤੇ ਜਾਓ</string>
+  <string name="select_pattern">ਪੈਟਰਨ ਮੁਤਾਬਕ ਚੁਣੋ</string>
+  <string name="list_export">ਫ਼ਾਈਲ ਸੂਚੀ ਨਿਰਯਾਤ ਕਰੋ</string>
+  <string name="file_links">ਫ਼ਾਈਲ ਲਿੰਕ</string>
+  <string name="time_edit">ਟਾਈਮਸਟੈਂਪ ਬਦਲੋ</string>
+  <string name="side_compare">ਫੋਲਡਰਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ</string>
+  <string name="menu_order">ਕਾਰਵਾਈਆਂ ਨੂੰ ਮਨਮੁਤਾਬਕ ਬਣਾਓ</string>
+  <string name="saved_groups">ਬੁੱਕਮਾਰਕ ਗਰੁੱਪ</string>
+  <string name="merge_three">ਤਿੰਨ ਵਰਜਨ ਮਿਲਾਓ</string>
+  <string name="references">ਲਿੰਕ ਕੀਤੀਆਂ ਫ਼ਾਈਲਾਂ</string>
+  <string name="mtp_empty">ਫ਼ਾਈਲ ਟ੍ਰਾਂਸਫ਼ਰ ਮੋਡ ਵਿੱਚ ਕੈਮਰਾ ਜਾਂ ਫ਼ੋਨ ਕਨੈਕਟ ਕਰੋ</string>
+  <string name="hardlink">ਹਾਰਡ ਲਿੰਕ</string>
+  <string name="hex_insert">ਬਾਈਟ ਪਾਓ</string>
+  <string name="save_query">ਕੁਐਰੀ ਚਲਾਓ</string>
+  <string name="base_copy">ਮੂਲ</string>
+  <string name="field">ਕਾਲਮ</string>
+  <string name="offline_packs">ਆਫ਼ਲਾਈਨ ਪੈਕ</string>
+  <string name="backup_target">ਬੈਕਅੱਪ ਫੋਲਡਰ</string>
+</resources>

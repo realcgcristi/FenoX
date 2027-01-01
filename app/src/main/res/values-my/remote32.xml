@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">အနီးရှိ ဆာဗာများကို ရှာရန်</string>
+    <string name="remote_key">ကိုယ်ပိုင်သော့</string>
+    <string name="remote_token">အသုံးပြုခွင့် တိုကင်</string>
+    <string name="remote_login">အကောင့်ဝင်အချက်အလက်ကို ကုဒ်ဝှက်ပြီး သိမ်းရန်</string>
+    <string name="remote_forget">သိမ်းထားသော အကောင့်ဝင်အချက်အလက်ကို ဖယ်ရှားမလား။</string>
+</resources>

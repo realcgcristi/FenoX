@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">媒体工作室</string>
+  <string name="studio_library">音乐库</string>
+  <string name="studio_wave">波形编辑器</string>
+  <string name="studio_fade">淡入淡出</string>
+  <string name="studio_match">合并音轨需要相同的采样率和声道数。</string>
+  <string name="studio_translate">翻译字幕</string>
+  <string name="studio_model">通过 Wi-Fi 下载语言包。翻译在此设备上完成。</string>
+  <string name="studio_labels">显示时间戳</string>
+  <string name="studio_fonts">字体预览</string>
+  <string name="studio_sheet">编辑此页</string>
+  <string name="studio_reversed">倒转帧顺序</string>
+  <string name="studio_lock">保护 PDF</string>
+  <string name="studio_cast">投屏</string>
+  <string name="studio_receiver">请选择网络中可信的设备。关闭此窗口即停止共享。</string>
+</resources>

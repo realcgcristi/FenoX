@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Archívumeszközök</string>
+  <string name="archive_portable">Hordozható széf</string>
+  <string name="archive_split">Fájl darabolása</string>
+  <string name="archive_join">Részek egyesítése</string>
+  <string name="archive_repair">Ép fájlok helyreállítása a ZIP-archívumból</string>
+  <string name="package_export">APK exportálása</string>
+  <string name="package_install">APK-fájlok telepítése</string>
+</resources>

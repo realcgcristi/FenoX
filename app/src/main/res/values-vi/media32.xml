@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Phòng thu đa phương tiện</string>
+  <string name="studio_library">Thư viện nhạc</string>
+  <string name="studio_wave">Trình chỉnh sửa dạng sóng</string>
+  <string name="studio_fade">Tăng và giảm dần âm lượng</string>
+  <string name="studio_match">Để ghép các bản nhạc, tần số lấy mẫu và số kênh phải giống nhau.</string>
+  <string name="studio_translate">Dịch phụ đề</string>
+  <string name="studio_model">Tải gói ngôn ngữ qua Wi-Fi. Quá trình dịch diễn ra ngay trên thiết bị này.</string>
+  <string name="studio_labels">Hiện mốc thời gian</string>
+  <string name="studio_fonts">Xem trước phông chữ</string>
+  <string name="studio_sheet">Chỉnh sửa trang này</string>
+  <string name="studio_reversed">Đảo thứ tự khung hình</string>
+  <string name="studio_lock">Bảo vệ PDF</string>
+  <string name="studio_cast">Truyền đến màn hình</string>
+  <string name="studio_receiver">Chọn một thiết bị đáng tin cậy trên mạng của bạn. Việc chia sẻ sẽ dừng khi bạn đóng cửa sổ này.</string>
+</resources>

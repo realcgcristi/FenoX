@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">एकै समयमा प्रतिलिपि गरिने फाइलहरू</string>
+  <string name="backup_keep">राख्नुपर्ने ब्याकअपहरू</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="parallel_files">Parallel copies</string>
+  <string name="backup_keep">Backups to keep</string>
+</resources>

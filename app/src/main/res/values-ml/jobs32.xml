@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">ഒരേസമയം പകർത്തുന്ന ഫയലുകൾ</string>
+  <string name="backup_keep">സൂക്ഷിക്കേണ്ട ബാക്കപ്പുകൾ</string>
+</resources>

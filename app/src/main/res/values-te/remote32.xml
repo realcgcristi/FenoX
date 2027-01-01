@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">సమీపంలోని సర్వర్‌లను కనుగొనండి</string>
+    <string name="remote_key">ప్రైవేట్ కీ</string>
+    <string name="remote_token">యాక్సెస్ టోకెన్</string>
+    <string name="remote_login">లాగిన్ వివరాలను ఎన్‌క్రిప్ట్ చేసి సేవ్ చేయండి</string>
+    <string name="remote_forget">సేవ్ చేసిన లాగిన్ వివరాలను తీసివేయాలా?</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">ಆರ್ಕೈವ್ ಪರಿಕರಗಳು</string>
+  <string name="archive_portable">ಪೋರ್ಟಬಲ್ ವಾಲ್ಟ್</string>
+  <string name="archive_split">ಫೈಲ್ ವಿಭಜಿಸಿ</string>
+  <string name="archive_join">ಭಾಗಗಳನ್ನು ಸೇರಿಸಿ</string>
+  <string name="archive_repair">ZIP ನಿಂದ ಹಾನಿಯಾಗದ ಫೈಲ್‌ಗಳನ್ನು ಮರುಪಡೆಯಿರಿ</string>
+  <string name="package_export">APK ರಫ್ತು ಮಾಡಿ</string>
+  <string name="package_install">APK ಫೈಲ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</string>
+</resources>

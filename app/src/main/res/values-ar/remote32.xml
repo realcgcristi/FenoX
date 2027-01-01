@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">البحث عن خوادم قريبة</string>
+    <string name="remote_key">المفتاح الخاص</string>
+    <string name="remote_token">رمز الوصول</string>
+    <string name="remote_login">حفظ بيانات تسجيل الدخول مشفّرة</string>
+    <string name="remote_forget">نسيان بيانات تسجيل الدخول المحفوظة؟</string>
+</resources>

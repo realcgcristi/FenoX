@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Медыястудыя</string>
+  <string name="studio_library">Музычная бібліятэка</string>
+  <string name="studio_wave">Рэдактар гукавой хвалі</string>
+  <string name="studio_fade">Плаўнае нарастанне і згасанне гуку</string>
+  <string name="studio_match">Каб аб’яднаць трэкі, частата дыскрэтызацыі і колькасць каналаў павінны супадаць.</string>
+  <string name="studio_translate">Перакласці субцітры</string>
+  <string name="studio_model">Спампуйце моўныя пакеты праз Wi-Fi. Пераклад выконваецца на гэтай прыладзе.</string>
+  <string name="studio_labels">Паказваць пазнакі часу</string>
+  <string name="studio_fonts">Перадпрагляд шрыфту</string>
+  <string name="studio_sheet">Рэдагаваць гэтую старонку</string>
+  <string name="studio_reversed">Змяніць парадак кадраў на адваротны</string>
+  <string name="studio_lock">Абараніць PDF</string>
+  <string name="studio_cast">Трансляваць на экран</string>
+  <string name="studio_receiver">Выберыце надзейную прыладу ў сваёй сетцы. Калі вы закрыеце гэтае акно, трансляцыя спыніцца.</string>
+</resources>

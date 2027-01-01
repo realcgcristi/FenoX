@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Hitta servrar i närheten</string>
+    <string name="remote_key">Privat nyckel</string>
+    <string name="remote_token">Åtkomsttoken</string>
+    <string name="remote_login">Spara krypterade inloggningsuppgifter</string>
+    <string name="remote_forget">Glöm sparade inloggningsuppgifter?</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">මාධ්‍ය චිත්‍රාගාරය</string>
+  <string name="studio_library">සංගීත පුස්තකාලය</string>
+  <string name="studio_wave">තරංග ආකෘති සංස්කාරකය</string>
+  <string name="studio_fade">ශබ්දය ක්‍රමයෙන් වැඩි කර අඩු කරන්න</string>
+  <string name="studio_match">පථ එක් කිරීමට නියැදි අනුපාතය සහ නාලිකා ගණන සමාන විය යුතුය.</string>
+  <string name="studio_translate">උපසිරැසි පරිවර්තනය කරන්න</string>
+  <string name="studio_model">Wi-Fi හරහා භාෂා ඇසුරුම් බාගන්න. පරිවර්තනය මෙම උපාංගයේ සිදු වේ.</string>
+  <string name="studio_labels">වේලා සලකුණු පෙන්වන්න</string>
+  <string name="studio_fonts">අකුරු පෙරදසුන</string>
+  <string name="studio_sheet">මෙම පිටුව සංස්කරණය කරන්න</string>
+  <string name="studio_reversed">රාමු අනුපිළිවෙළ ආපසු හරවන්න</string>
+  <string name="studio_lock">PDF ආරක්ෂා කරන්න</string>
+  <string name="studio_cast">තිරයට විකාශය කරන්න</string>
+  <string name="studio_receiver">ඔබේ ජාලයේ විශ්වාසදායී උපාංගයක් තෝරන්න. මෙම කවුළුව වැසූ විට බෙදා ගැනීම නවතියි.</string>
+</resources>

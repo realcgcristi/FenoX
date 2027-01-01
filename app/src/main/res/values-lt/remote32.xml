@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Rasti netoliese esančius serverius</string>
+    <string name="remote_key">Privatusis raktas</string>
+    <string name="remote_token">Prieigos atpažinimo ženklas</string>
+    <string name="remote_login">Išsaugoti užšifruotus prisijungimo duomenis</string>
+    <string name="remote_forget">Pamiršti išsaugotus prisijungimo duomenis?</string>
+</resources>

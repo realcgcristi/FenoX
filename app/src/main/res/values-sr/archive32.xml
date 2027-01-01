@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Алатке за архиве</string>
+  <string name="archive_portable">Преносиви сеф</string>
+  <string name="archive_split">Подели датотеку</string>
+  <string name="archive_join">Споји делове</string>
+  <string name="archive_repair">Опорави неоштећене датотеке из ZIP архиве</string>
+  <string name="package_export">Извези APK</string>
+  <string name="package_install">Инсталирај APK датотеке</string>
+</resources>

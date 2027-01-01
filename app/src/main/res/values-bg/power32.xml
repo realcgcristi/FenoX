@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Инструменти за файлове</string>
+  <string name="go_path">Отиване в папка</string>
+  <string name="select_pattern">Избор по шаблон</string>
+  <string name="list_export">Експортиране на списъка с файлове</string>
+  <string name="file_links">Връзки към файлове</string>
+  <string name="time_edit">Промяна на времевите печати</string>
+  <string name="side_compare">Сравняване на папки</string>
+  <string name="menu_order">Персонализиране на действията</string>
+  <string name="saved_groups">Групи отметки</string>
+  <string name="merge_three">Тристранно сливане</string>
+  <string name="references">Свързани файлове</string>
+  <string name="mtp_empty">Свържете камера или телефон в режим за прехвърляне на файлове</string>
+  <string name="hardlink">Твърда връзка</string>
+  <string name="hex_insert">Вмъкване на байтове</string>
+  <string name="save_query">Изпълнение на заявка</string>
+  <string name="base_copy">Оригинал</string>
+  <string name="field">Колона</string>
+  <string name="offline_packs">Офлайн пакети</string>
+  <string name="backup_target">Папка за резервни копия</string>
+</resources>

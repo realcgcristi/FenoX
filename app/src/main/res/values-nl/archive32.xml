@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Archiefhulpmiddelen</string>
+  <string name="archive_portable">Draagbare kluis</string>
+  <string name="archive_split">Bestand splitsen</string>
+  <string name="archive_join">Delen samenvoegen</string>
+  <string name="archive_repair">Onbeschadigde bestanden uit ZIP herstellen</string>
+  <string name="package_export">APK exporteren</string>
+  <string name="package_install">APK’s installeren</string>
+</resources>

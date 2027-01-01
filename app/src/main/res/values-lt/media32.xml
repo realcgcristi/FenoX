@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Medijos studija</string>
+  <string name="studio_library">Muzikos biblioteka</string>
+  <string name="studio_wave">Garso bangos redaktorius</string>
+  <string name="studio_fade">Laipsniškas garso stiprėjimas ir silpnėjimas</string>
+  <string name="studio_match">Norint sujungti takelius, turi sutapti diskretizavimo dažnis ir kanalų skaičius.</string>
+  <string name="studio_translate">Versti subtitrus</string>
+  <string name="studio_model">Atsisiųskite kalbų paketus per „Wi-Fi“. Vertimas vyksta šiame įrenginyje.</string>
+  <string name="studio_labels">Rodyti laiko žymas</string>
+  <string name="studio_fonts">Šrifto peržiūra</string>
+  <string name="studio_sheet">Redaguoti šį puslapį</string>
+  <string name="studio_reversed">Apversti kadrų tvarką</string>
+  <string name="studio_lock">Apsaugoti PDF</string>
+  <string name="studio_cast">Perduoti į ekraną</string>
+  <string name="studio_receiver">Tinkle pasirinkite patikimą įrenginį. Uždarius šį langą bendrinimas nutrūks.</string>
+</resources>

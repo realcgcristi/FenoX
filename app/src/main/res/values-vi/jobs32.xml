@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Số tệp sao chép đồng thời</string>
+  <string name="backup_keep">Số bản sao lưu cần giữ</string>
+</resources>

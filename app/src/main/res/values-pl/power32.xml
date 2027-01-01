@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Narzędzia plików</string>
+  <string name="go_path">Przejdź do folderu</string>
+  <string name="select_pattern">Zaznacz według wzorca</string>
+  <string name="list_export">Eksportuj listę plików</string>
+  <string name="file_links">Łącza do plików</string>
+  <string name="time_edit">Zmień znaczniki czasu</string>
+  <string name="side_compare">Porównaj foldery</string>
+  <string name="menu_order">Dostosuj działania</string>
+  <string name="saved_groups">Grupy zakładek</string>
+  <string name="merge_three">Scalanie trójstronne</string>
+  <string name="references">Powiązane pliki</string>
+  <string name="mtp_empty">Podłącz aparat lub telefon w trybie przesyłania plików</string>
+  <string name="hardlink">Dowiązanie twarde</string>
+  <string name="hex_insert">Wstaw bajty</string>
+  <string name="save_query">Wykonaj zapytanie</string>
+  <string name="base_copy">Oryginał</string>
+  <string name="field">Kolumna</string>
+  <string name="offline_packs">Pakiety offline</string>
+  <string name="backup_target">Folder kopii zapasowych</string>
+</resources>

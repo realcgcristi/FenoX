@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Argiefnutsgoed</string>
+  <string name="archive_portable">Draagbare kluis</string>
+  <string name="archive_split">Verdeel lêer</string>
+  <string name="archive_join">Voeg dele saam</string>
+  <string name="archive_repair">Herstel onbeskadigde ZIP-inskrywings</string>
+  <string name="package_export">Voer APK uit</string>
+  <string name="package_install">Installeer APK’s</string>
+</resources>

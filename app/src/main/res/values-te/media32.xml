@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">మీడియా స్టూడియో</string>
+  <string name="studio_library">సంగీత లైబ్రరీ</string>
+  <string name="studio_wave">తరంగరూప ఎడిటర్</string>
+  <string name="studio_fade">ధ్వనిని మెల్లగా పెంచి తగ్గించండి</string>
+  <string name="studio_match">ట్రాక్‌లు కలపాలంటే శాంపిల్ రేటు, ఛానల్‌ల సంఖ్య ఒకేలా ఉండాలి.</string>
+  <string name="studio_translate">సబ్‌టైటిల్‌లను అనువదించండి</string>
+  <string name="studio_model">Wi-Fi ద్వారా భాషా ప్యాక్‌లను డౌన్‌లోడ్ చేయండి. అనువాదం ఈ పరికరంలోనే జరుగుతుంది.</string>
+  <string name="studio_labels">సమయ ముద్రలను చూపండి</string>
+  <string name="studio_fonts">ఫాంట్ ప్రివ్యూ</string>
+  <string name="studio_sheet">ఈ పేజీని ఎడిట్ చేయండి</string>
+  <string name="studio_reversed">ఫ్రేమ్‌ల క్రమాన్ని తిప్పండి</string>
+  <string name="studio_lock">PDFను రక్షించండి</string>
+  <string name="studio_cast">స్క్రీన్‌కు కాస్ట్ చేయండి</string>
+  <string name="studio_receiver">మీ నెట్‌వర్క్‌లో నమ్మదగిన పరికరాన్ని ఎంచుకోండి. ఈ విండోను మూసివేస్తే షేరింగ్ ఆగుతుంది.</string>
+</resources>

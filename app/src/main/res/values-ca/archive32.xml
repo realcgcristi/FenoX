@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Eines d’arxiu</string>
+  <string name="archive_portable">Caixa forta portàtil</string>
+  <string name="archive_split">Divideix el fitxer</string>
+  <string name="archive_join">Uneix les parts</string>
+  <string name="archive_repair">Recupera els fitxers intactes del ZIP</string>
+  <string name="package_export">Exporta l’APK</string>
+  <string name="package_install">Instal·la els fitxers APK</string>
+</resources>

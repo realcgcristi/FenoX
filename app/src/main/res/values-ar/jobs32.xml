@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">عمليات النسخ المتزامنة</string>
+  <string name="backup_keep">عدد النسخ الاحتياطية المحفوظة</string>
+</resources>

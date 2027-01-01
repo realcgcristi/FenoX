@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">ការចម្លងក្នុងពេលតែមួយ</string>
+  <string name="backup_keep">ចំនួនច្បាប់បម្រុងដែលត្រូវរក្សាទុក</string>
+</resources>

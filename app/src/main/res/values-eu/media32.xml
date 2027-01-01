@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Multimedia-estudioa</string>
+  <string name="studio_library">Musika-liburutegia</string>
+  <string name="studio_wave">Uhin-formen editorea</string>
+  <string name="studio_fade">Igo eta jaitsi bolumena pixkanaka</string>
+  <string name="studio_match">Pistak elkartzeko, laginketa-maiztasun eta kanal kopuru bera izan behar dute.</string>
+  <string name="studio_translate">Itzuli azpitituluak</string>
+  <string name="studio_model">Deskargatu hizkuntza-paketeak Wi-Fi bidez. Itzulpena gailu honetan egiten da.</string>
+  <string name="studio_labels">Erakutsi denbora-markak</string>
+  <string name="studio_fonts">Letra-tipoaren aurrebista</string>
+  <string name="studio_sheet">Editatu orri hau</string>
+  <string name="studio_reversed">Alderantzikatu fotogramen ordena</string>
+  <string name="studio_lock">Babestu PDFa</string>
+  <string name="studio_cast">Igorri pantailara</string>
+  <string name="studio_receiver">Aukeratu zure sareko gailu fidagarri bat. Leiho hau ixtean partekatzeari utziko zaio.</string>
+</resources>

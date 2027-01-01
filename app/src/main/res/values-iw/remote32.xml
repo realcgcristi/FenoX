@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">חיפוש שרתים בקרבת מקום</string>
+    <string name="remote_key">מפתח פרטי</string>
+    <string name="remote_token">אסימון גישה</string>
+    <string name="remote_login">שמירת פרטי הכניסה בהצפנה</string>
+    <string name="remote_forget">לשכוח את פרטי הכניסה השמורים?</string>
+</resources>

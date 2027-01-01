@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">அருகிலுள்ள சேவையகங்களைக் கண்டறியவும்</string>
+    <string name="remote_key">தனிப்பட்ட விசை</string>
+    <string name="remote_token">அணுகல் டோக்கன்</string>
+    <string name="remote_login">உள்நுழைவு விவரங்களை என்க்ரிப்ட் செய்து சேமி</string>
+    <string name="remote_forget">சேமித்த உள்நுழைவு விவரங்களை நீக்கவா?</string>
+</resources>

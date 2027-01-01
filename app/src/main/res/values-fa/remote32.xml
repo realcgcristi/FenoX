@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">یافتن سرورهای اطراف</string>
+    <string name="remote_key">کلید خصوصی</string>
+    <string name="remote_token">توکن دسترسی</string>
+    <string name="remote_login">ذخیرهٔ رمزگذاری‌شدهٔ اطلاعات ورود</string>
+    <string name="remote_forget">اطلاعات ورود ذخیره‌شده فراموش شود؟</string>
+</resources>

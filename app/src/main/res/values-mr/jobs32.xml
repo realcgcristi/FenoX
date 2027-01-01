@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">एकाच वेळी कॉपी होणाऱ्या फाइल</string>
+  <string name="backup_keep">ठेवायचे बॅकअप</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">மீடியா ஸ்டுடியோ</string>
+  <string name="studio_library">இசைத் தொகுப்பு</string>
+  <string name="studio_wave">அலைவடிவத் திருத்தி</string>
+  <string name="studio_fade">ஒலியை மெதுவாகக் கூட்டிக் குறைத்தல்</string>
+  <string name="studio_match">ஒலித்தடங்களை இணைக்க மாதிரி வீதமும் சேனல்களின் எண்ணிக்கையும் ஒரே மாதிரியாக இருக்க வேண்டும்.</string>
+  <string name="studio_translate">வசனங்களை மொழிபெயர்</string>
+  <string name="studio_model">மொழித் தொகுப்புகளை Wi-Fi மூலம் பதிவிறக்கவும். மொழிபெயர்ப்பு இந்தச் சாதனத்திலேயே நடைபெறும்.</string>
+  <string name="studio_labels">நேரக் குறிகளைக் காட்டு</string>
+  <string name="studio_fonts">எழுத்துரு மாதிரிக்காட்சி</string>
+  <string name="studio_sheet">இந்தப் பக்கத்தைத் திருத்து</string>
+  <string name="studio_reversed">ஃபிரேம்களின் வரிசையைத் தலைகீழாக்கு</string>
+  <string name="studio_lock">PDFஐப் பாதுகாக்கவும்</string>
+  <string name="studio_cast">திரைக்கு அனுப்பு</string>
+  <string name="studio_receiver">உங்கள் நெட்வொர்க்கில் நம்பகமான சாதனத்தைத் தேர்வுசெய்யவும். இந்தச் சாளரத்தை மூடும்போது பகிர்வு நிறுத்தப்படும்.</string>
+</resources>

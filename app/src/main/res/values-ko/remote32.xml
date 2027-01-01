@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">주변 서버 찾기</string>
+    <string name="remote_key">개인 키</string>
+    <string name="remote_token">액세스 토큰</string>
+    <string name="remote_login">로그인 정보 암호화하여 저장</string>
+    <string name="remote_forget">저장된 로그인 정보를 삭제하시겠습니까?</string>
+</resources>

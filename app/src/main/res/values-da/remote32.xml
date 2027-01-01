@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Find servere i nærheden</string>
+    <string name="remote_key">Privat nøgle</string>
+    <string name="remote_token">Adgangstoken</string>
+    <string name="remote_login">Gem krypterede loginoplysninger</string>
+    <string name="remote_forget">Glem de gemte loginoplysninger?</string>
+</resources>

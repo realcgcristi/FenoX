@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ફાઇલનાં સાધનો</string>
+  <string name="go_path">ફોલ્ડરમાં જાઓ</string>
+  <string name="select_pattern">પૅટર્ન મુજબ પસંદ કરો</string>
+  <string name="list_export">ફાઇલની સૂચિ નિકાસ કરો</string>
+  <string name="file_links">ફાઇલની લિંક</string>
+  <string name="time_edit">ટાઇમસ્ટૅમ્પ બદલો</string>
+  <string name="side_compare">ફોલ્ડરની સરખામણી કરો</string>
+  <string name="menu_order">ક્રિયાઓ કસ્ટમાઇઝ કરો</string>
+  <string name="saved_groups">બુકમાર્કના જૂથો</string>
+  <string name="merge_three">ત્રણ આવૃત્તિઓ મર્જ કરો</string>
+  <string name="references">લિંક કરેલી ફાઇલો</string>
+  <string name="mtp_empty">ફાઇલ ટ્રાન્સફર મોડમાં કૅમેરા અથવા ફોન કનેક્ટ કરો</string>
+  <string name="hardlink">હાર્ડ લિંક</string>
+  <string name="hex_insert">બાઇટ દાખલ કરો</string>
+  <string name="save_query">ક્વેરી ચલાવો</string>
+  <string name="base_copy">મૂળ</string>
+  <string name="field">કૉલમ</string>
+  <string name="offline_packs">ઑફલાઇન પૅક</string>
+  <string name="backup_target">બૅકઅપ ફોલ્ડર</string>
+</resources>

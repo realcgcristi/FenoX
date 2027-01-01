@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ಫೈಲ್ ಪರಿಕರಗಳು</string>
+  <string name="go_path">ಫೋಲ್ಡರ್‌ಗೆ ಹೋಗಿ</string>
+  <string name="select_pattern">ಮಾದರಿಯ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ</string>
+  <string name="list_export">ಫೈಲ್ ಪಟ್ಟಿಯನ್ನು ರಫ್ತು ಮಾಡಿ</string>
+  <string name="file_links">ಫೈಲ್ ಲಿಂಕ್‌ಗಳು</string>
+  <string name="time_edit">ಸಮಯ ಮುದ್ರೆಗಳನ್ನು ಬದಲಿಸಿ</string>
+  <string name="side_compare">ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಹೋಲಿಸಿ</string>
+  <string name="menu_order">ಕ್ರಿಯೆಗಳನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ</string>
+  <string name="saved_groups">ಬುಕ್‌ಮಾರ್ಕ್ ಗುಂಪುಗಳು</string>
+  <string name="merge_three">ಮೂರು ಆವೃತ್ತಿಗಳನ್ನು ವಿಲೀನಗೊಳಿಸಿ</string>
+  <string name="references">ಲಿಂಕ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳು</string>
+  <string name="mtp_empty">ಫೈಲ್ ವರ್ಗಾವಣೆ ಮೋಡ್‌ನಲ್ಲಿ ಕ್ಯಾಮರಾ ಅಥವಾ ಫೋನ್ ಸಂಪರ್ಕಿಸಿ</string>
+  <string name="hardlink">ಹಾರ್ಡ್ ಲಿಂಕ್</string>
+  <string name="hex_insert">ಬೈಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ</string>
+  <string name="save_query">ಪ್ರಶ್ನೆಯನ್ನು ರನ್ ಮಾಡಿ</string>
+  <string name="base_copy">ಮೂಲ</string>
+  <string name="field">ಕಾಲಮ್</string>
+  <string name="offline_packs">ಆಫ್‌ಲೈನ್ ಪ್ಯಾಕ್‌ಗಳು</string>
+  <string name="backup_target">ಬ್ಯಾಕಪ್ ಫೋಲ್ಡರ್</string>
+</resources>

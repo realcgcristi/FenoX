@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">压缩包工具</string>
+  <string name="archive_portable">便携保险箱</string>
+  <string name="archive_split">分割文件</string>
+  <string name="archive_join">合并分卷</string>
+  <string name="archive_repair">恢复 ZIP 中完好的文件</string>
+  <string name="package_export">导出 APK</string>
+  <string name="package_install">安装 APK</string>
+</resources>

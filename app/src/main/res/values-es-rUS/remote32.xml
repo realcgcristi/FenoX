@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Buscar servidores cercanos</string>
+    <string name="remote_key">Clave privada</string>
+    <string name="remote_token">Token de acceso</string>
+    <string name="remote_login">Guardar credenciales cifradas</string>
+    <string name="remote_forget">¿Olvidar las credenciales guardadas?</string>
+</resources>

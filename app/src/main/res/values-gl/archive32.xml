@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Ferramentas de arquivo</string>
+  <string name="archive_portable">Caixa forte portátil</string>
+  <string name="archive_split">Dividir o ficheiro</string>
+  <string name="archive_join">Unir as partes</string>
+  <string name="archive_repair">Recuperar os ficheiros intactos do ZIP</string>
+  <string name="package_export">Exportar o APK</string>
+  <string name="package_install">Instalar os ficheiros APK</string>
+</resources>

@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">የፋይል መሣሪያዎች</string>
+  <string name="go_path">ወደ አቃፊ ሂድ</string>
+  <string name="select_pattern">በስርዓተ ጥለት ምረጥ</string>
+  <string name="list_export">የፋይል ዝርዝርን ወደ ውጭ ላክ</string>
+  <string name="file_links">የፋይል አገናኞች</string>
+  <string name="time_edit">የጊዜ ማህተሞችን ቀይር</string>
+  <string name="side_compare">አቃፊዎችን አወዳድር</string>
+  <string name="menu_order">ድርጊቶችን አብጅ</string>
+  <string name="saved_groups">የዕልባት ቡድኖች</string>
+  <string name="merge_three">ሦስት ስሪቶችን አዋህድ</string>
+  <string name="references">የተገናኙ ፋይሎች</string>
+  <string name="mtp_empty">ካሜራ ወይም ስልክ በፋይል ማስተላለፊያ ሁነታ ያገናኙ</string>
+  <string name="hardlink">ጠንካራ አገናኝ</string>
+  <string name="hex_insert">ባይቶችን አስገባ</string>
+  <string name="save_query">ጥያቄውን አስኪድ</string>
+  <string name="base_copy">ዋናው</string>
+  <string name="field">ዓምድ</string>
+  <string name="offline_packs">ከመስመር ውጭ የሚሠሩ ጥቅሎች</string>
+  <string name="backup_target">የምትኬ አቃፊ</string>
+</resources>

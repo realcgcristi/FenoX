@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Studio ng media</string>
+  <string name="studio_library">Koleksyon ng musika</string>
+  <string name="studio_wave">Editor ng waveform</string>
+  <string name="studio_fade">Dahan-dahang lakasan at hinaan</string>
+  <string name="studio_match">Para mapagsama ang mga track, dapat pareho ang sample rate at bilang ng channel.</string>
+  <string name="studio_translate">Isalin ang mga subtitle</string>
+  <string name="studio_model">I-download ang mga language pack gamit ang Wi-Fi. Sa device na ito ginagawa ang pagsasalin.</string>
+  <string name="studio_labels">Ipakita ang mga timestamp</string>
+  <string name="studio_fonts">Preview ng font</string>
+  <string name="studio_sheet">I-edit ang pahinang ito</string>
+  <string name="studio_reversed">Baliktarin ang pagkakasunod-sunod ng mga frame</string>
+  <string name="studio_lock">Protektahan ang PDF</string>
+  <string name="studio_cast">I-cast sa screen</string>
+  <string name="studio_receiver">Pumili ng pinagkakatiwalaang device sa network mo. Hihinto ang pagbabahagi kapag isinara mo ang window na ito.</string>
+</resources>

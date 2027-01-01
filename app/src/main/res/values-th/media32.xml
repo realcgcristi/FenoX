@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">สตูดิโอสื่อ</string>
+  <string name="studio_library">คลังเพลง</string>
+  <string name="studio_wave">ตัวแก้ไขรูปคลื่นเสียง</string>
+  <string name="studio_fade">ค่อย ๆ เพิ่มและลดเสียง</string>
+  <string name="studio_match">แทร็กที่จะนำมาต่อกันต้องมีอัตราสุ่มตัวอย่างและจำนวนช่องเสียงเท่ากัน</string>
+  <string name="studio_translate">แปลคำบรรยาย</string>
+  <string name="studio_model">ดาวน์โหลดชุดภาษาผ่าน Wi-Fi การแปลจะทำบนอุปกรณ์นี้</string>
+  <string name="studio_labels">แสดงเวลา</string>
+  <string name="studio_fonts">ตัวอย่างแบบอักษร</string>
+  <string name="studio_sheet">แก้ไขหน้านี้</string>
+  <string name="studio_reversed">ย้อนลำดับเฟรม</string>
+  <string name="studio_lock">ป้องกัน PDF</string>
+  <string name="studio_cast">แคสต์ไปยังหน้าจอ</string>
+  <string name="studio_receiver">เลือกอุปกรณ์ที่เชื่อถือได้ในเครือข่ายของคุณ การแชร์จะหยุดเมื่อปิดหน้าต่างนี้</string>
+</resources>

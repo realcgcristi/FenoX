@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Studio media</string>
+  <string name="studio_library">Pustaka muzik</string>
+  <string name="studio_wave">Editor bentuk gelombang</string>
+  <string name="studio_fade">Kuatkan dan perlahankan bunyi beransur-ansur</string>
+  <string name="studio_match">Kadar sampel dan bilangan saluran mesti sama untuk menggabungkan trek.</string>
+  <string name="studio_translate">Terjemah sari kata</string>
+  <string name="studio_model">Muat turun pek bahasa melalui Wi-Fi. Terjemahan dilakukan pada peranti ini.</string>
+  <string name="studio_labels">Tunjukkan cap masa</string>
+  <string name="studio_fonts">Pratonton fon</string>
+  <string name="studio_sheet">Edit halaman ini</string>
+  <string name="studio_reversed">Terbalikkan urutan bingkai</string>
+  <string name="studio_lock">Lindungi PDF</string>
+  <string name="studio_cast">Hantar ke skrin</string>
+  <string name="studio_receiver">Pilih peranti yang dipercayai pada rangkaian anda. Perkongsian berhenti apabila tetingkap ini ditutup.</string>
+</resources>

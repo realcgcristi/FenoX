@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Gelijktijdige kopieeracties</string>
+  <string name="backup_keep">Aantal te bewaren back-ups</string>
+</resources>

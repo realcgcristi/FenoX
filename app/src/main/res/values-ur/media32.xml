@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">میڈیا اسٹوڈیو</string>
+  <string name="studio_library">موسیقی کی لائبریری</string>
+  <string name="studio_wave">ویو فارم ایڈیٹر</string>
+  <string name="studio_fade">آواز آہستہ آہستہ بڑھائیں اور کم کریں</string>
+  <string name="studio_match">ٹریک جوڑنے کے لیے سیمپل ریٹ اور چینلز کی تعداد ایک جیسی ہونی چاہیے۔</string>
+  <string name="studio_translate">سب ٹائٹلز کا ترجمہ کریں</string>
+  <string name="studio_model">زبان کے پیک Wi-Fi کے ذریعے ڈاؤن لوڈ کریں۔ ترجمہ اسی آلے پر ہوتا ہے۔</string>
+  <string name="studio_labels">وقت کے نشان دکھائیں</string>
+  <string name="studio_fonts">فونٹ کا پیش منظر</string>
+  <string name="studio_sheet">اس صفحے میں ترمیم کریں</string>
+  <string name="studio_reversed">فریموں کی ترتیب الٹیں</string>
+  <string name="studio_lock">PDF کو محفوظ بنائیں</string>
+  <string name="studio_cast">اسکرین پر کاسٹ کریں</string>
+  <string name="studio_receiver">اپنے نیٹ ورک پر کوئی قابل اعتماد آلہ منتخب کریں۔ یہ ونڈو بند کرنے سے اشتراک رک جائے گا۔</string>
+</resources>

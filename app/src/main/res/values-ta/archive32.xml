@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">காப்பகக் கருவிகள்</string>
+  <string name="archive_portable">எடுத்துச் செல்லக்கூடிய பாதுகாப்புப் பெட்டகம்</string>
+  <string name="archive_split">கோப்பைப் பிரி</string>
+  <string name="archive_join">பகுதிகளை இணை</string>
+  <string name="archive_repair">ZIP இல் சேதமடையாத கோப்புகளை மீட்டெடு</string>
+  <string name="package_export">APK ஐ ஏற்றுமதி செய்</string>
+  <string name="package_install">APK கோப்புகளை நிறுவு</string>
+</resources>

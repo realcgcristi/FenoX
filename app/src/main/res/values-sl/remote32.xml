@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Poišči strežnike v bližini</string>
+    <string name="remote_key">Zasebni ključ</string>
+    <string name="remote_token">Žeton za dostop</string>
+    <string name="remote_login">Shrani šifrirane podatke za prijavo</string>
+    <string name="remote_forget">Pozabim shranjene podatke za prijavo?</string>
+</resources>

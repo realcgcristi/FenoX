@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Arxiv vositalari</string>
+  <string name="archive_portable">Ko‘chma seyf</string>
+  <string name="archive_split">Faylni bo‘lish</string>
+  <string name="archive_join">Qismlarni birlashtirish</string>
+  <string name="archive_repair">ZIP arxividan shikastlanmagan fayllarni tiklash</string>
+  <string name="package_export">APK faylini eksport qilish</string>
+  <string name="package_install">APK fayllarini o‘rnatish</string>
+</resources>

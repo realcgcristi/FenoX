@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Verkfæri fyrir safnskrár</string>
+  <string name="archive_portable">Færanlegt öryggishólf</string>
+  <string name="archive_split">Skipta skrá</string>
+  <string name="archive_join">Sameina hluta</string>
+  <string name="archive_repair">Endurheimta óskemmdar skrár úr ZIP-safni</string>
+  <string name="package_export">Flytja út APK</string>
+  <string name="package_install">Setja upp APK-skrár</string>
+</resources>

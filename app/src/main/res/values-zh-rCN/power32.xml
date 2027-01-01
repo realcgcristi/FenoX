@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">文件工具</string>
+  <string name="go_path">前往文件夹</string>
+  <string name="select_pattern">按模式选择</string>
+  <string name="list_export">导出文件列表</string>
+  <string name="file_links">文件链接</string>
+  <string name="time_edit">更改时间戳</string>
+  <string name="side_compare">比较文件夹</string>
+  <string name="menu_order">自定义操作</string>
+  <string name="saved_groups">书签分组</string>
+  <string name="merge_three">三方合并</string>
+  <string name="references">关联文件</string>
+  <string name="mtp_empty">请连接相机或手机，并开启文件传输模式</string>
+  <string name="hardlink">硬链接</string>
+  <string name="hex_insert">插入字节</string>
+  <string name="save_query">执行查询</string>
+  <string name="base_copy">原始版本</string>
+  <string name="field">列</string>
+  <string name="offline_packs">离线包</string>
+  <string name="backup_target">备份文件夹</string>
+</resources>

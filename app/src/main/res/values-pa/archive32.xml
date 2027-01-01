@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">ਪੁਰਾਲੇਖ ਦੇ ਟੂਲ</string>
+  <string name="archive_portable">ਪੋਰਟੇਬਲ ਵਾਲਟ</string>
+  <string name="archive_split">ਫ਼ਾਈਲ ਵੰਡੋ</string>
+  <string name="archive_join">ਹਿੱਸੇ ਜੋੜੋ</string>
+  <string name="archive_repair">ZIP ਵਿੱਚੋਂ ਸਹੀ-ਸਲਾਮਤ ਫ਼ਾਈਲਾਂ ਵਾਪਸ ਲਵੋ</string>
+  <string name="package_export">APK ਐਕਸਪੋਰਟ ਕਰੋ</string>
+  <string name="package_install">APK ਫ਼ਾਈਲਾਂ ਸਥਾਪਤ ਕਰੋ</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">ਨੇੜਲੇ ਸਰਵਰ ਲੱਭੋ</string>
+    <string name="remote_key">ਨਿੱਜੀ ਕੁੰਜੀ</string>
+    <string name="remote_token">ਪਹੁੰਚ ਟੋਕਨ</string>
+    <string name="remote_login">ਲੌਗਇਨ ਜਾਣਕਾਰੀ ਇਨਕ੍ਰਿਪਟ ਕਰਕੇ ਰੱਖੋ</string>
+    <string name="remote_forget">ਰੱਖੀ ਹੋਈ ਲੌਗਇਨ ਜਾਣਕਾਰੀ ਹਟਾਉਣੀ ਹੈ?</string>
+</resources>

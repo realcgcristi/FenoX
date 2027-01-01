@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">ერთდროული კოპირებები</string>
+  <string name="backup_keep">შესანახი სარეზერვო ასლები</string>
+</resources>

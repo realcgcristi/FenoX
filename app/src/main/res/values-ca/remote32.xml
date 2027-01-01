@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Cerca servidors propers</string>
+    <string name="remote_key">Clau privada</string>
+    <string name="remote_token">Testimoni d’accés</string>
+    <string name="remote_login">Desa les credencials xifrades</string>
+    <string name="remote_forget">Vols oblidar les credencials desades?</string>
+</resources>

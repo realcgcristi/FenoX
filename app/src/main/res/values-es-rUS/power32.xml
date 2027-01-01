@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Herramientas de archivos</string>
+  <string name="go_path">Ir a la carpeta</string>
+  <string name="select_pattern">Seleccionar por patrón</string>
+  <string name="list_export">Exportar lista de archivos</string>
+  <string name="file_links">Enlaces de archivos</string>
+  <string name="time_edit">Cambiar marcas de tiempo</string>
+  <string name="side_compare">Comparar carpetas</string>
+  <string name="menu_order">Personalizar acciones</string>
+  <string name="saved_groups">Grupos de marcadores</string>
+  <string name="merge_three">Fusión de tres vías</string>
+  <string name="references">Archivos vinculados</string>
+  <string name="mtp_empty">Conecta una cámara o un teléfono en modo de transferencia de archivos</string>
+  <string name="hardlink">Enlace duro</string>
+  <string name="hex_insert">Insertar bytes</string>
+  <string name="save_query">Ejecutar consulta</string>
+  <string name="base_copy">Original</string>
+  <string name="field">Columna</string>
+  <string name="offline_packs">Paquetes sin conexión</string>
+  <string name="backup_target">Carpeta de copias de seguridad</string>
+</resources>

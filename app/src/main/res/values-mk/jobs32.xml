@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Паралелни копирања</string>
+  <string name="backup_keep">Број на резервни копии за чување</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">ଆର୍କାଇଭ୍ ଟୁଲ୍</string>
+  <string name="archive_portable">ବହନଯୋଗ୍ୟ ଭଲ୍ଟ</string>
+  <string name="archive_split">ଫାଇଲ୍ ଭାଗ କରନ୍ତୁ</string>
+  <string name="archive_join">ଅଂଶଗୁଡ଼ିକ ଯୋଡ଼ନ୍ତୁ</string>
+  <string name="archive_repair">ZIPରୁ ଅକ୍ଷତ ଫାଇଲ୍ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ</string>
+  <string name="package_export">APK ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ</string>
+  <string name="package_install">APK ଫାଇଲ୍ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ</string>
+</resources>

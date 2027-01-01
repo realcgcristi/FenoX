@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Знайти сервери поблизу</string>
+    <string name="remote_key">Закритий ключ</string>
+    <string name="remote_token">Токен доступу</string>
+    <string name="remote_login">Зберегти зашифровані дані для входу</string>
+    <string name="remote_forget">Забути збережені дані для входу?</string>
+</resources>

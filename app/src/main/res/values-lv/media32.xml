@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Multivides studija</string>
+  <string name="studio_library">Mūzikas bibliotēka</string>
+  <string name="studio_wave">Viļņa formas redaktors</string>
+  <string name="studio_fade">Pakāpeniska skaņas pastiprināšana un vājināšana</string>
+  <string name="studio_match">Lai apvienotu celiņus, jāatbilst diskretizācijas frekvencei un kanālu skaitam.</string>
+  <string name="studio_translate">Tulkot subtitrus</string>
+  <string name="studio_model">Lejupielādējiet valodu pakotnes, izmantojot Wi-Fi. Tulkošana notiek šajā ierīcē.</string>
+  <string name="studio_labels">Rādīt laikspiedolus</string>
+  <string name="studio_fonts">Fonta priekšskatījums</string>
+  <string name="studio_sheet">Rediģēt šo lapu</string>
+  <string name="studio_reversed">Apgriezt kadru secību</string>
+  <string name="studio_lock">Aizsargāt PDF</string>
+  <string name="studio_cast">Apraidīt ekrānā</string>
+  <string name="studio_receiver">Izvēlieties uzticamu ierīci savā tīklā. Aizverot šo logu, kopīgošana tiks apturēta.</string>
+</resources>

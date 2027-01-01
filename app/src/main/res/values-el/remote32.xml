@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Εύρεση κοντινών διακομιστών</string>
+    <string name="remote_key">Ιδιωτικό κλειδί</string>
+    <string name="remote_token">Διακριτικό πρόσβασης</string>
+    <string name="remote_login">Αποθήκευση κρυπτογραφημένων στοιχείων σύνδεσης</string>
+    <string name="remote_forget">Να διαγραφούν τα αποθηκευμένα στοιχεία σύνδεσης;</string>
+</resources>

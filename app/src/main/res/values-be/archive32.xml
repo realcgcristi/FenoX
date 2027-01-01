@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Інструменты архівацыі</string>
+  <string name="archive_portable">Пераносны сейф</string>
+  <string name="archive_split">Падзяліць файл</string>
+  <string name="archive_join">Аб’яднаць часткі</string>
+  <string name="archive_repair">Аднавіць непашкоджаныя файлы з ZIP</string>
+  <string name="package_export">Экспартаваць APK</string>
+  <string name="package_install">Усталяваць файлы APK</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">จำนวนไฟล์ที่คัดลอกพร้อมกัน</string>
+  <string name="backup_keep">จำนวนข้อมูลสำรองที่จะเก็บ</string>
+</resources>

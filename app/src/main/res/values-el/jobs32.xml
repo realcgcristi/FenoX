@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Παράλληλες αντιγραφές</string>
+  <string name="backup_keep">Αντίγραφα ασφαλείας προς διατήρηση</string>
+</resources>

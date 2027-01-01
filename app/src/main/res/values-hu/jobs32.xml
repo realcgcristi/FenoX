@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Párhuzamos másolások</string>
+  <string name="backup_keep">Megtartandó biztonsági mentések</string>
+</resources>

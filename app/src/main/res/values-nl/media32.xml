@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Mediastudio</string>
+  <string name="studio_library">Muziekbibliotheek</string>
+  <string name="studio_wave">Golfvormeditor</string>
+  <string name="studio_fade">In- en uitfaden</string>
+  <string name="studio_match">Voor het samenvoegen moeten de samplefrequentie en het aantal kanalen van de nummers gelijk zijn.</string>
+  <string name="studio_translate">Ondertiteling vertalen</string>
+  <string name="studio_model">Download taalpakketten via wifi. Het vertalen gebeurt op dit apparaat.</string>
+  <string name="studio_labels">Tijdstempels tonen</string>
+  <string name="studio_fonts">Lettertypevoorbeeld</string>
+  <string name="studio_sheet">Deze pagina bewerken</string>
+  <string name="studio_reversed">Volgorde van frames omkeren</string>
+  <string name="studio_lock">Pdf beveiligen</string>
+  <string name="studio_cast">Casten naar scherm</string>
+  <string name="studio_receiver">Kies een vertrouwd apparaat in je netwerk. Het delen stopt wanneer je dit venster sluit.</string>
+</resources>

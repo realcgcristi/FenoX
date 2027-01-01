@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Ойролцоох серверүүдийг олох</string>
+    <string name="remote_key">Хувийн түлхүүр</string>
+    <string name="remote_token">Хандалтын токен</string>
+    <string name="remote_login">Нэвтрэх мэдээллийг шифрлэж хадгалах</string>
+    <string name="remote_forget">Хадгалсан нэвтрэх мэдээллийг устгах уу?</string>
+</resources>

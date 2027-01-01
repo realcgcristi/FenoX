@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Istodobna kopiranja</string>
+  <string name="backup_keep">Broj sigurnosnih kopija za čuvanje</string>
+</resources>

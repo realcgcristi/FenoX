@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Медиа студи</string>
+  <string name="studio_library">Хөгжмийн сан</string>
+  <string name="studio_wave">Дууны долгион засварлагч</string>
+  <string name="studio_fade">Дууг аажмаар чангалж сулруулах</string>
+  <string name="studio_match">Дуунуудыг нэгтгэхийн тулд түүвэрлэлтийн давтамж болон сувгийн тоо ижил байх ёстой.</string>
+  <string name="studio_translate">Хадмал орчуулах</string>
+  <string name="studio_model">Хэлний багцыг Wi-Fi-аар татаж авна уу. Орчуулгыг энэ төхөөрөмж дээр хийнэ.</string>
+  <string name="studio_labels">Цагийн тэмдэглэгээ харуулах</string>
+  <string name="studio_fonts">Фонтыг урьдчилан харах</string>
+  <string name="studio_sheet">Энэ хуудсыг засах</string>
+  <string name="studio_reversed">Кадрын дарааллыг урвуулах</string>
+  <string name="studio_lock">PDF хамгаалах</string>
+  <string name="studio_cast">Дэлгэц рүү дамжуулах</string>
+  <string name="studio_receiver">Сүлжээнээсээ итгэлтэй төхөөрөмж сонгоно уу. Энэ цонхыг хаахад хуваалцахаа зогсооно.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">નજીકના સર્વર શોધો</string>
+    <string name="remote_key">ખાનગી કી</string>
+    <string name="remote_token">ઍક્સેસ ટોકન</string>
+    <string name="remote_login">લૉગિનની માહિતી એન્ક્રિપ્ટ કરીને સાચવો</string>
+    <string name="remote_forget">સાચવેલી લૉગિન માહિતી દૂર કરીએ?</string>
+</resources>

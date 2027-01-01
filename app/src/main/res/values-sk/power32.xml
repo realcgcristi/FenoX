@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Nástroje pre súbory</string>
+  <string name="go_path">Prejsť do priečinka</string>
+  <string name="select_pattern">Vybrať podľa vzoru</string>
+  <string name="list_export">Exportovať zoznam súborov</string>
+  <string name="file_links">Odkazy na súbory</string>
+  <string name="time_edit">Zmeniť časové pečiatky</string>
+  <string name="side_compare">Porovnať priečinky</string>
+  <string name="menu_order">Prispôsobiť akcie</string>
+  <string name="saved_groups">Skupiny záložiek</string>
+  <string name="merge_three">Trojcestné zlúčenie</string>
+  <string name="references">Prepojené súbory</string>
+  <string name="mtp_empty">Pripojte fotoaparát alebo telefón v režime prenosu súborov</string>
+  <string name="hardlink">Pevný odkaz</string>
+  <string name="hex_insert">Vložiť bajty</string>
+  <string name="save_query">Spustiť dopyt</string>
+  <string name="base_copy">Originál</string>
+  <string name="field">Stĺpec</string>
+  <string name="offline_packs">Offline balíky</string>
+  <string name="backup_target">Priečinok záloh</string>
+</resources>

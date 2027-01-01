@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">በአቅራቢያ ያሉ አገልጋዮችን ያግኙ</string>
+    <string name="remote_key">የግል ቁልፍ</string>
+    <string name="remote_token">የመዳረሻ ማስመሰያ</string>
+    <string name="remote_login">የመግቢያ መረጃን በምስጠራ ያስቀምጡ</string>
+    <string name="remote_forget">የተቀመጠውን የመግቢያ መረጃ ይሰረዝ?</string>
+</resources>

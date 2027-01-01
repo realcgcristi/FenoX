@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Στούντιο πολυμέσων</string>
+  <string name="studio_library">Μουσική βιβλιοθήκη</string>
+  <string name="studio_wave">Επεξεργασία κυματομορφής</string>
+  <string name="studio_fade">Σταδιακή αύξηση και μείωση έντασης</string>
+  <string name="studio_match">Για τη συνένωση κομματιών απαιτούνται ίδια συχνότητα δειγματοληψίας και ίδιο πλήθος καναλιών.</string>
+  <string name="studio_translate">Μετάφραση υποτίτλων</string>
+  <string name="studio_model">Κατεβάστε τα πακέτα γλωσσών μέσω Wi-Fi. Η μετάφραση γίνεται σε αυτή τη συσκευή.</string>
+  <string name="studio_labels">Εμφάνιση χρονικών σημάνσεων</string>
+  <string name="studio_fonts">Προεπισκόπηση γραμματοσειράς</string>
+  <string name="studio_sheet">Επεξεργασία αυτής της σελίδας</string>
+  <string name="studio_reversed">Αντιστροφή σειράς καρέ</string>
+  <string name="studio_lock">Προστασία PDF</string>
+  <string name="studio_cast">Μετάδοση σε οθόνη</string>
+  <string name="studio_receiver">Επιλέξτε μια αξιόπιστη συσκευή στο δίκτυό σας. Η κοινή χρήση σταματά όταν κλείσετε αυτό το παράθυρο.</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Mediastudio</string>
+  <string name="studio_library">Musiikkikirjasto</string>
+  <string name="studio_wave">Aaltomuotoeditori</string>
+  <string name="studio_fade">Alku- ja loppuhäivytys</string>
+  <string name="studio_match">Yhdistettävillä raidoilla on oltava sama näytteenottotaajuus ja kanavamäärä.</string>
+  <string name="studio_translate">Käännä tekstitys</string>
+  <string name="studio_model">Lataa kielipaketit Wi-Fi-yhteydellä. Käännös tehdään tällä laitteella.</string>
+  <string name="studio_labels">Näytä aikaleimat</string>
+  <string name="studio_fonts">Fontin esikatselu</string>
+  <string name="studio_sheet">Muokkaa tätä sivua</string>
+  <string name="studio_reversed">Käännä kuvien järjestys</string>
+  <string name="studio_lock">Suojaa PDF</string>
+  <string name="studio_cast">Suoratoista näytölle</string>
+  <string name="studio_receiver">Valitse verkostasi luotettava laite. Jakaminen päättyy, kun suljet tämän ikkunan.</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Công cụ lưu trữ</string>
+  <string name="archive_portable">Két bảo mật di động</string>
+  <string name="archive_split">Chia nhỏ tệp</string>
+  <string name="archive_join">Ghép các phần</string>
+  <string name="archive_repair">Khôi phục các tệp còn nguyên vẹn trong ZIP</string>
+  <string name="package_export">Xuất APK</string>
+  <string name="package_install">Cài đặt các tệp APK</string>
+</resources>

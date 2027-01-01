@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Tiedostotyökalut</string>
+  <string name="go_path">Siirry kansioon</string>
+  <string name="select_pattern">Valitse mallin mukaan</string>
+  <string name="list_export">Vie tiedostoluettelo</string>
+  <string name="file_links">Tiedostolinkit</string>
+  <string name="time_edit">Muuta aikaleimoja</string>
+  <string name="side_compare">Vertaa kansioita</string>
+  <string name="menu_order">Mukauta toimintoja</string>
+  <string name="saved_groups">Kirjanmerkkiryhmät</string>
+  <string name="merge_three">Kolmisuuntainen yhdistäminen</string>
+  <string name="references">Linkitetyt tiedostot</string>
+  <string name="mtp_empty">Yhdistä kamera tai puhelin tiedostonsiirtotilassa</string>
+  <string name="hardlink">Kova linkki</string>
+  <string name="hex_insert">Lisää tavuja</string>
+  <string name="save_query">Suorita kysely</string>
+  <string name="base_copy">Alkuperäinen</string>
+  <string name="field">Sarake</string>
+  <string name="offline_packs">Offline-paketit</string>
+  <string name="backup_target">Varmuuskopiokansio</string>
+</resources>

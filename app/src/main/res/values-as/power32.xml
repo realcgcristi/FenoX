@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ফাইলৰ সঁজুলি</string>
+  <string name="go_path">ফ’ল্ডাৰলৈ যাওক</string>
+  <string name="select_pattern">আৰ্হি অনুসৰি বাছক</string>
+  <string name="list_export">ফাইলৰ তালিকা ৰপ্তানি কৰক</string>
+  <string name="file_links">ফাইলৰ লিংক</string>
+  <string name="time_edit">সময়ৰ মোহৰ সলনি কৰক</string>
+  <string name="side_compare">ফ’ল্ডাৰ তুলনা কৰক</string>
+  <string name="menu_order">কাৰ্যসমূহ নিজৰ মতে সজাওক</string>
+  <string name="saved_groups">বুকমাৰ্কৰ গোট</string>
+  <string name="merge_three">তিনিটা সংস্কৰণ একত্ৰিত কৰক</string>
+  <string name="references">সংযুক্ত ফাইল</string>
+  <string name="mtp_empty">ফাইল স্থানান্তৰ ম’ডত কেমেৰা বা ফোন সংযোগ কৰক</string>
+  <string name="hardlink">হাৰ্ড লিংক</string>
+  <string name="hex_insert">বাইট সুমুৱাওক</string>
+  <string name="save_query">কুৱেৰী চলাওক</string>
+  <string name="base_copy">মূল</string>
+  <string name="field">স্তম্ভ</string>
+  <string name="offline_packs">অফলাইন পেক</string>
+  <string name="backup_target">বেকআপ ফ’ল্ডাৰ</string>
+</resources>

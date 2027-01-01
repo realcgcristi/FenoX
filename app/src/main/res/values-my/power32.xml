@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ဖိုင်တူးလ်များ</string>
+  <string name="go_path">ဖိုင်တွဲသို့ သွားရန်</string>
+  <string name="select_pattern">ပုံစံအလိုက် ရွေးရန်</string>
+  <string name="list_export">ဖိုင်စာရင်း ထုတ်ယူရန်</string>
+  <string name="file_links">ဖိုင်လင့်ခ်များ</string>
+  <string name="time_edit">အချိန်မှတ်တမ်းများ ပြောင်းရန်</string>
+  <string name="side_compare">ဖိုင်တွဲများ နှိုင်းယှဉ်ရန်</string>
+  <string name="menu_order">လုပ်ဆောင်ချက်များ စိတ်ကြိုက်ပြင်ရန်</string>
+  <string name="saved_groups">စာညှပ်အုပ်စုများ</string>
+  <string name="merge_three">ဗားရှင်းသုံးခု ပေါင်းစည်းရန်</string>
+  <string name="references">ချိတ်ဆက်ထားသော ဖိုင်များ</string>
+  <string name="mtp_empty">ဖိုင်လွှဲပြောင်းမုဒ်ဖြင့် ကင်မရာ သို့မဟုတ် ဖုန်းကို ချိတ်ဆက်ပါ</string>
+  <string name="hardlink">ဟာ့ဒ်လင့်ခ်</string>
+  <string name="hex_insert">ဘိုက်များ ထည့်ရန်</string>
+  <string name="save_query">ကွယ်ရီ လုပ်ဆောင်ရန်</string>
+  <string name="base_copy">မူရင်း</string>
+  <string name="field">ကော်လံ</string>
+  <string name="offline_packs">အော့ဖ်လိုင်း ပက်ကေ့ဂျ်များ</string>
+  <string name="backup_target">အရန်မိတ္တူ ဖိုင်တွဲ</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Etsi lähellä olevia palvelimia</string>
+    <string name="remote_key">Yksityinen avain</string>
+    <string name="remote_token">Käyttöoikeustunnus</string>
+    <string name="remote_login">Tallenna kirjautumistiedot salattuina</string>
+    <string name="remote_forget">Unohdetaanko tallennetut kirjautumistiedot?</string>
+</resources>

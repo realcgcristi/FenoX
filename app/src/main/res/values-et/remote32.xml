@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Leia lähedal olevad serverid</string>
+    <string name="remote_key">Privaatvõti</string>
+    <string name="remote_token">Pääsutõend</string>
+    <string name="remote_login">Salvesta sisselogimisandmed krüptitult</string>
+    <string name="remote_forget">Kas unustada salvestatud sisselogimisandmed?</string>
+</resources>

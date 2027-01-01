@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Studio multimediale</string>
+  <string name="studio_library">Raccolta musicale</string>
+  <string name="studio_wave">Editor della forma d’onda</string>
+  <string name="studio_fade">Dissolvenza in entrata e in uscita</string>
+  <string name="studio_match">Per unire le tracce, la frequenza di campionamento e il numero di canali devono coincidere.</string>
+  <string name="studio_translate">Traduci sottotitoli</string>
+  <string name="studio_model">Scarica i pacchetti di lingue tramite Wi-Fi. La traduzione avviene su questo dispositivo.</string>
+  <string name="studio_labels">Mostra riferimenti temporali</string>
+  <string name="studio_fonts">Anteprima del carattere</string>
+  <string name="studio_sheet">Modifica questa pagina</string>
+  <string name="studio_reversed">Inverti l’ordine dei fotogrammi</string>
+  <string name="studio_lock">Proteggi PDF</string>
+  <string name="studio_cast">Trasmetti a uno schermo</string>
+  <string name="studio_receiver">Scegli un dispositivo affidabile sulla tua rete. La condivisione si interrompe quando chiudi questa finestra.</string>
+</resources>

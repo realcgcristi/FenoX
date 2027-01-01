@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Samhliða afritanir</string>
+  <string name="backup_keep">Fjöldi öryggisafrita sem á að geyma</string>
+</resources>

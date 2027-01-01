@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Studio ya midia</string>
+  <string name="studio_library">Maktaba ya muziki</string>
+  <string name="studio_wave">Kihariri cha mawimbi ya sauti</string>
+  <string name="studio_fade">Ongeza na upunguze sauti taratibu</string>
+  <string name="studio_match">Ili kuunganisha nyimbo, kiwango cha sampuli na idadi ya chaneli lazima zilingane.</string>
+  <string name="studio_translate">Tafsiri manukuu</string>
+  <string name="studio_model">Pakua vifurushi vya lugha kupitia Wi-Fi. Tafsiri hufanywa kwenye kifaa hiki.</string>
+  <string name="studio_labels">Onyesha alama za muda</string>
+  <string name="studio_fonts">Onyesho la kukagua fonti</string>
+  <string name="studio_sheet">Hariri ukurasa huu</string>
+  <string name="studio_reversed">Geuza mpangilio wa fremu</string>
+  <string name="studio_lock">Linda PDF</string>
+  <string name="studio_cast">Tuma kwenye skrini</string>
+  <string name="studio_receiver">Chagua kifaa unachokiamini kwenye mtandao wako. Ukifunga dirisha hili, utaacha kushiriki.</string>
+</resources>

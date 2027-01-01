@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Yaqin atrofdagi serverlarni topish</string>
+    <string name="remote_key">Shaxsiy kalit</string>
+    <string name="remote_token">Kirish tokeni</string>
+    <string name="remote_login">Kirish ma’lumotlarini shifrlab saqlash</string>
+    <string name="remote_forget">Saqlangan kirish ma’lumotlari oʻchirilsinmi?</string>
+</resources>

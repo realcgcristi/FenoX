@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ფაილის ხელსაწყოები</string>
+  <string name="go_path">საქაღალდეში გადასვლა</string>
+  <string name="select_pattern">შაბლონით მონიშვნა</string>
+  <string name="list_export">ფაილების სიის ექსპორტი</string>
+  <string name="file_links">ფაილების ბმულები</string>
+  <string name="time_edit">დროის ნიშნულების შეცვლა</string>
+  <string name="side_compare">საქაღალდეების შედარება</string>
+  <string name="menu_order">მოქმედებების მორგება</string>
+  <string name="saved_groups">სანიშნეების ჯგუფები</string>
+  <string name="merge_three">სამმხრივი შერწყმა</string>
+  <string name="references">დაკავშირებული ფაილები</string>
+  <string name="mtp_empty">შეაერთეთ კამერა ან ტელეფონი ფაილების გადაცემის რეჟიმში</string>
+  <string name="hardlink">მყარი ბმული</string>
+  <string name="hex_insert">ბაიტების ჩასმა</string>
+  <string name="save_query">მოთხოვნის შესრულება</string>
+  <string name="base_copy">ორიგინალი</string>
+  <string name="field">სვეტი</string>
+  <string name="offline_packs">ოფლაინ პაკეტები</string>
+  <string name="backup_target">სარეზერვო ასლების საქაღალდე</string>
+</resources>

@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Lêernutsgoed</string>
+  <string name="go_path">Gaan na vouer</string>
+  <string name="select_pattern">Kies volgens patroon</string>
+  <string name="list_export">Voer lêerlys uit</string>
+  <string name="file_links">Lêerskakels</string>
+  <string name="time_edit">Verander tydstempels</string>
+  <string name="side_compare">Vergelyk vouers</string>
+  <string name="menu_order">Pas aksies aan</string>
+  <string name="saved_groups">Boekmerkgroepe</string>
+  <string name="merge_three">Drieledige samevoeging</string>
+  <string name="references">Gekoppelde lêers</string>
+  <string name="mtp_empty">Koppel ’n kamera of foon in lêeroordragmodus</string>
+  <string name="hardlink">Harde skakel</string>
+  <string name="hex_insert">Voeg grepe in</string>
+  <string name="save_query">Voer navraag uit</string>
+  <string name="base_copy">Oorspronklike</string>
+  <string name="field">Kolom</string>
+  <string name="offline_packs">Vanlyn pakkette</string>
+  <string name="backup_target">Rugsteunvouer</string>
+</resources>

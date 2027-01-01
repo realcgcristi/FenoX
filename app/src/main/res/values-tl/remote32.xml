@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Maghanap ng mga kalapit na server</string>
+    <string name="remote_key">Pribadong key</string>
+    <string name="remote_token">Token ng access</string>
+    <string name="remote_login">I-save ang naka-encrypt na impormasyon sa pag-login</string>
+    <string name="remote_forget">Kalimutan ang naka-save na impormasyon sa pag-login?</string>
+</resources>

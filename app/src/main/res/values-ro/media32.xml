@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Studio multimedia</string>
+  <string name="studio_library">Bibliotecă muzicală</string>
+  <string name="studio_wave">Editor de forme de undă</string>
+  <string name="studio_fade">Creștere și reducere treptată a volumului</string>
+  <string name="studio_match">Pentru a uni pistele, frecvența de eșantionare și numărul de canale trebuie să coincidă.</string>
+  <string name="studio_translate">Tradu subtitrările</string>
+  <string name="studio_model">Descarcă pachetele lingvistice prin Wi-Fi. Traducerea se face pe acest dispozitiv.</string>
+  <string name="studio_labels">Arată marcajele de timp</string>
+  <string name="studio_fonts">Previzualizare font</string>
+  <string name="studio_sheet">Editează această pagină</string>
+  <string name="studio_reversed">Inversează ordinea cadrelor</string>
+  <string name="studio_lock">Protejează PDF-ul</string>
+  <string name="studio_cast">Transmite pe ecran</string>
+  <string name="studio_receiver">Alege un dispozitiv de încredere din rețea. Transmisia se oprește când închizi această fereastră.</string>
+</resources>

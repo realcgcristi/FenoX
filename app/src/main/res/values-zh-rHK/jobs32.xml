@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">同時複製的檔案數目</string>
+  <string name="backup_keep">保留的備份數目</string>
+</resources>

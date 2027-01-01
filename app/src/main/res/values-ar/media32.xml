@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">استوديو الوسائط</string>
+  <string name="studio_library">مكتبة الموسيقى</string>
+  <string name="studio_wave">محرّر الموجة الصوتية</string>
+  <string name="studio_fade">رفع الصوت وخفضه تدريجيًا</string>
+  <string name="studio_match">لدمج المقاطع، يجب تطابق معدّل أخذ العينات وعدد القنوات.</string>
+  <string name="studio_translate">ترجمة نصوص الفيديو</string>
+  <string name="studio_model">نزّل حِزم اللغات عبر Wi-Fi. تتم الترجمة على هذا الجهاز.</string>
+  <string name="studio_labels">إظهار الطوابع الزمنية</string>
+  <string name="studio_fonts">معاينة الخط</string>
+  <string name="studio_sheet">تعديل هذه الصفحة</string>
+  <string name="studio_reversed">عكس ترتيب الإطارات</string>
+  <string name="studio_lock">حماية ملف PDF</string>
+  <string name="studio_cast">البث إلى شاشة</string>
+  <string name="studio_receiver">اختر جهازًا موثوقًا على شبكتك. تتوقف المشاركة عند إغلاق هذه النافذة.</string>
+</resources>

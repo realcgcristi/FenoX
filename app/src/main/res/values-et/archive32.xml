@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Arhiivitööriistad</string>
+  <string name="archive_portable">Kaasaskantav seif</string>
+  <string name="archive_split">Tükelda fail</string>
+  <string name="archive_join">Ühenda osad</string>
+  <string name="archive_repair">Taasta ZIP-arhiivist kahjustamata failid</string>
+  <string name="package_export">Ekspordi APK</string>
+  <string name="package_install">Installi APK-failid</string>
+</resources>

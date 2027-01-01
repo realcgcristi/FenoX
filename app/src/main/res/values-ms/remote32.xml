@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Cari pelayan berdekatan</string>
+    <string name="remote_key">Kunci peribadi</string>
+    <string name="remote_token">Token akses</string>
+    <string name="remote_login">Simpan maklumat log masuk yang disulitkan</string>
+    <string name="remote_forget">Lupakan maklumat log masuk yang disimpan?</string>
+</resources>

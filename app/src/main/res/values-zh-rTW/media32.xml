@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">媒體工作室</string>
+  <string name="studio_library">音樂庫</string>
+  <string name="studio_wave">波形編輯器</string>
+  <string name="studio_fade">淡入淡出</string>
+  <string name="studio_match">音軌的取樣率和聲道數必須相同才能合併。</string>
+  <string name="studio_translate">翻譯字幕</string>
+  <string name="studio_model">透過 Wi-Fi 下載語言套件。系統會在這部裝置上進行翻譯。</string>
+  <string name="studio_labels">顯示時間戳記</string>
+  <string name="studio_fonts">字型預覽</string>
+  <string name="studio_sheet">編輯這一頁</string>
+  <string name="studio_reversed">反轉影格順序</string>
+  <string name="studio_lock">保護 PDF</string>
+  <string name="studio_cast">投放到螢幕</string>
+  <string name="studio_receiver">請選擇網路中可信任的裝置。關閉這個視窗就會停止分享。</string>
+</resources>

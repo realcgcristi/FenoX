@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Архив куралдары</string>
+  <string name="archive_portable">Көчмө сейф</string>
+  <string name="archive_split">Файлды бөлүү</string>
+  <string name="archive_join">Бөлүктөрдү бириктирүү</string>
+  <string name="archive_repair">ZIP архивинен бузулбаган файлдарды калыбына келтирүү</string>
+  <string name="package_export">APK файлын экспорттоо</string>
+  <string name="package_install">APK файлдарын орнотуу</string>
+</resources>

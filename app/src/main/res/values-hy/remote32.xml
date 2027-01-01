@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Գտնել մոտակա սերվերները</string>
+    <string name="remote_key">Մասնավոր բանալի</string>
+    <string name="remote_token">Մուտքի նշան</string>
+    <string name="remote_login">Պահել մուտքի տվյալները գաղտնագրված</string>
+    <string name="remote_forget">Մոռանա՞լ մուտքի պահպանված տվյալները</string>
+</resources>

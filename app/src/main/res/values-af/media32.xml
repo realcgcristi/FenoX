@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Mediastudio</string>
+  <string name="studio_library">Musiekbiblioteek</string>
+  <string name="studio_wave">Golfvormredigeerder</string>
+  <string name="studio_fade">Doof in en uit</string>
+  <string name="studio_match">Snitte moet dieselfde monstertempo en aantal kanale hê om saamgevoeg te word.</string>
+  <string name="studio_translate">Vertaal onderskrifte</string>
+  <string name="studio_model">Laai taalpakke oor Wi-Fi af. Vertaling vind op hierdie toestel plaas.</string>
+  <string name="studio_labels">Wys tydstempels</string>
+  <string name="studio_fonts">Lettertipevoorskou</string>
+  <string name="studio_sheet">Redigeer hierdie bladsy</string>
+  <string name="studio_reversed">Keer raamvolgorde om</string>
+  <string name="studio_lock">Beskerm PDF</string>
+  <string name="studio_cast">Saai na skerm uit</string>
+  <string name="studio_receiver">Kies ’n vertroude toestel op jou netwerk. Deling stop wanneer jy hierdie venster sluit.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="remote_nearby">Find nearby servers</string>
+    <string name="remote_key">Private key</string>
+    <string name="remote_token">Access token</string>
+    <string name="remote_login">Save encrypted login</string>
+    <string name="remote_forget">Forget saved login?</string>
+</resources>

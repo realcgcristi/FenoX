@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">ନିକଟସ୍ଥ ସର୍ଭର ଖୋଜନ୍ତୁ</string>
+    <string name="remote_key">ଗୋପନୀୟ କୀ</string>
+    <string name="remote_token">ଆକ୍ସେସ୍ ଟୋକେନ୍</string>
+    <string name="remote_login">ଲଗଇନ୍ ସୂଚନା ଏନକ୍ରିପ୍ଟ କରି ସେଭ୍ କରନ୍ତୁ</string>
+    <string name="remote_forget">ସେଭ୍ ହୋଇଥିବା ଲଗଇନ୍ ସୂଚନା ହଟାଇବେ?</string>
+</resources>

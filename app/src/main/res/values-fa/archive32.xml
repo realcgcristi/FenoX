@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">ابزارهای بایگانی</string>
+  <string name="archive_portable">گاوصندوق قابل‌حمل</string>
+  <string name="archive_split">تقسیم فایل</string>
+  <string name="archive_join">اتصال بخش‌ها</string>
+  <string name="archive_repair">بازیابی فایل‌های سالم از ZIP</string>
+  <string name="package_export">صدور فایل APK</string>
+  <string name="package_install">نصب فایل‌های APK</string>
+</resources>

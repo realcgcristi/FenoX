@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">മീഡിയ സ്റ്റുഡിയോ</string>
+  <string name="studio_library">സംഗീത ലൈബ്രറി</string>
+  <string name="studio_wave">തരംഗരൂപ എഡിറ്റർ</string>
+  <string name="studio_fade">ശബ്ദം പതുക്കെ കൂട്ടുകയും കുറയ്ക്കുകയും ചെയ്യുക</string>
+  <string name="studio_match">ട്രാക്കുകൾ ചേർക്കാൻ സാമ്പിൾ നിരക്കും ചാനലുകളുടെ എണ്ണവും ഒരുപോലെയായിരിക്കണം.</string>
+  <string name="studio_translate">സബ്‌ടൈറ്റിലുകൾ വിവർത്തനം ചെയ്യുക</string>
+  <string name="studio_model">Wi-Fi വഴി ഭാഷാ പാക്കുകൾ ഡൗൺലോഡ് ചെയ്യുക. വിവർത്തനം ഈ ഉപകരണത്തിൽ തന്നെയാണ് നടക്കുന്നത്.</string>
+  <string name="studio_labels">സമയമുദ്രകൾ കാണിക്കുക</string>
+  <string name="studio_fonts">ഫോണ്ട് പ്രിവ്യൂ</string>
+  <string name="studio_sheet">ഈ പേജ് എഡിറ്റ് ചെയ്യുക</string>
+  <string name="studio_reversed">ഫ്രെയിമുകളുടെ ക്രമം മറിക്കുക</string>
+  <string name="studio_lock">PDF സംരക്ഷിക്കുക</string>
+  <string name="studio_cast">സ്‌ക്രീനിലേക്ക് കാസ്റ്റ് ചെയ്യുക</string>
+  <string name="studio_receiver">നിങ്ങളുടെ നെറ്റ്‌വർക്കിലെ വിശ്വസനീയമായ ഉപകരണം തിരഞ്ഞെടുക്കുക. ഈ വിൻഡോ അടച്ചാൽ പങ്കിടൽ നിൽക്കും.</string>
+</resources>

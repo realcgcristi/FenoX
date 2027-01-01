@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Failu rīki</string>
+  <string name="go_path">Pāriet uz mapi</string>
+  <string name="select_pattern">Atlasīt pēc parauga</string>
+  <string name="list_export">Eksportēt failu sarakstu</string>
+  <string name="file_links">Failu saites</string>
+  <string name="time_edit">Mainīt laika zīmogus</string>
+  <string name="side_compare">Salīdzināt mapes</string>
+  <string name="menu_order">Pielāgot darbības</string>
+  <string name="saved_groups">Grāmatzīmju grupas</string>
+  <string name="merge_three">Trīs versiju sapludināšana</string>
+  <string name="references">Saistītie faili</string>
+  <string name="mtp_empty">Pievienojiet kameru vai tālruni failu pārsūtīšanas režīmā</string>
+  <string name="hardlink">Stingrā saite</string>
+  <string name="hex_insert">Ievietot baitus</string>
+  <string name="save_query">Izpildīt vaicājumu</string>
+  <string name="base_copy">Oriģināls</string>
+  <string name="field">Kolonna</string>
+  <string name="offline_packs">Bezsaistes pakotnes</string>
+  <string name="backup_target">Dublējumu mape</string>
+</resources>

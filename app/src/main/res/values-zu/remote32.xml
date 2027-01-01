@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Thola amaseva aseduze</string>
+    <string name="remote_key">Ukhiye oyimfihlo</string>
+    <string name="remote_token">Ithokheni yokufinyelela</string>
+    <string name="remote_login">Londoloza imininingwane yokungena ngemfihlo</string>
+    <string name="remote_forget">Ukhohlwe imininingwane yokungena elondoloziwe?</string>
+</resources>

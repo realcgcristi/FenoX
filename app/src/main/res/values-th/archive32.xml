@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">เครื่องมือจัดการไฟล์บีบอัด</string>
+  <string name="archive_portable">ตู้นิรภัยแบบพกพา</string>
+  <string name="archive_split">แบ่งไฟล์</string>
+  <string name="archive_join">รวมส่วนต่าง ๆ</string>
+  <string name="archive_repair">กู้คืนไฟล์ที่ไม่เสียหายจาก ZIP</string>
+  <string name="package_export">ส่งออก APK</string>
+  <string name="package_install">ติดตั้งไฟล์ APK</string>
+</resources>

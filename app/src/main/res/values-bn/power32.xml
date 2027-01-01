@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ফাইলের টুল</string>
+  <string name="go_path">ফোল্ডারে যান</string>
+  <string name="select_pattern">প্যাটার্ন অনুযায়ী বাছুন</string>
+  <string name="list_export">ফাইলের তালিকা এক্সপোর্ট করুন</string>
+  <string name="file_links">ফাইলের লিঙ্ক</string>
+  <string name="time_edit">টাইমস্ট্যাম্প পরিবর্তন করুন</string>
+  <string name="side_compare">ফোল্ডার তুলনা করুন</string>
+  <string name="menu_order">অ্যাকশন কাস্টমাইজ করুন</string>
+  <string name="saved_groups">বুকমার্কের গ্রুপ</string>
+  <string name="merge_three">তিনটি সংস্করণ একত্র করুন</string>
+  <string name="references">লিঙ্ক করা ফাইল</string>
+  <string name="mtp_empty">ফাইল ট্রান্সফার মোডে ক্যামেরা বা ফোন সংযুক্ত করুন</string>
+  <string name="hardlink">হার্ড লিঙ্ক</string>
+  <string name="hex_insert">বাইট ঢোকান</string>
+  <string name="save_query">কোয়েরি চালান</string>
+  <string name="base_copy">মূল</string>
+  <string name="field">কলাম</string>
+  <string name="offline_packs">অফলাইন প্যাক</string>
+  <string name="backup_target">ব্যাকআপের ফোল্ডার</string>
+</resources>

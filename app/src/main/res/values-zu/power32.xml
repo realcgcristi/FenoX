@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Amathuluzi efayela</string>
+  <string name="go_path">Iya kufolda</string>
+  <string name="select_pattern">Khetha ngephethini</string>
+  <string name="list_export">Thumela uhlu lwamafayela</string>
+  <string name="file_links">Izixhumanisi zamafayela</string>
+  <string name="time_edit">Shintsha izitembu zesikhathi</string>
+  <string name="side_compare">Qhathanisa amafolda</string>
+  <string name="menu_order">Enza izenzo ngokwezifiso</string>
+  <string name="saved_groups">Amaqembu amabhukhimakhi</string>
+  <string name="merge_three">Hlanganisa izinguqulo ezintathu</string>
+  <string name="references">Amafayela axhunyiwe</string>
+  <string name="mtp_empty">Xhuma ikhamera noma ifoni kumodi yokudlulisa amafayela</string>
+  <string name="hardlink">Isixhumanisi esiqinile</string>
+  <string name="hex_insert">Faka amabhayithi</string>
+  <string name="save_query">Qalisa umbuzo</string>
+  <string name="base_copy">Okwangempela</string>
+  <string name="field">Ikholomu</string>
+  <string name="offline_packs">Amaphekhi angaxhunyiwe ku-inthanethi</string>
+  <string name="backup_target">Ifolda yezipele</string>
+</resources>

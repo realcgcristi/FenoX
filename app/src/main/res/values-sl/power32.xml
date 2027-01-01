@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Orodja za datoteke</string>
+  <string name="go_path">Pojdi v mapo</string>
+  <string name="select_pattern">Izberi po vzorcu</string>
+  <string name="list_export">Izvozi seznam datotek</string>
+  <string name="file_links">Povezave do datotek</string>
+  <string name="time_edit">Spremeni časovne žige</string>
+  <string name="side_compare">Primerjaj mape</string>
+  <string name="menu_order">Prilagodi dejanja</string>
+  <string name="saved_groups">Skupine zaznamkov</string>
+  <string name="merge_three">Trismerno združevanje</string>
+  <string name="references">Povezane datoteke</string>
+  <string name="mtp_empty">Povežite fotoaparat ali telefon v načinu prenosa datotek</string>
+  <string name="hardlink">Trda povezava</string>
+  <string name="hex_insert">Vstavi bajte</string>
+  <string name="save_query">Zaženi poizvedbo</string>
+  <string name="base_copy">Izvirnik</string>
+  <string name="field">Stolpec</string>
+  <string name="offline_packs">Paketi brez povezave</string>
+  <string name="backup_target">Mapa za varnostne kopije</string>
+</resources>

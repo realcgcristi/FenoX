@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Vienlaicīgas kopēšanas</string>
+  <string name="backup_keep">Saglabājamo dublējumu skaits</string>
+</resources>

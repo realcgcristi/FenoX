@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Медиумско студио</string>
+  <string name="studio_library">Музичка библиотека</string>
+  <string name="studio_wave">Уредник на звучни бранови</string>
+  <string name="studio_fade">Постепено засилување и стишување</string>
+  <string name="studio_match">За спојување на записите, фреквенцијата на земање примероци и бројот на канали мора да се совпаѓаат.</string>
+  <string name="studio_translate">Преведи ги титловите</string>
+  <string name="studio_model">Преземете јазични пакети преку Wi-Fi. Преводот се врши на овој уред.</string>
+  <string name="studio_labels">Прикажи временски ознаки</string>
+  <string name="studio_fonts">Преглед на фонтот</string>
+  <string name="studio_sheet">Уреди ја страницава</string>
+  <string name="studio_reversed">Преврти го редоследот на кадрите</string>
+  <string name="studio_lock">Заштити PDF</string>
+  <string name="studio_cast">Емитувај на екран</string>
+  <string name="studio_receiver">Изберете доверлив уред од вашата мрежа. Споделувањето престанува кога ќе го затворите прозорецов.</string>
+</resources>

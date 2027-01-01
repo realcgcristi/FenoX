@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Արխիվի գործիքներ</string>
+  <string name="archive_portable">Շարժական պահոց</string>
+  <string name="archive_split">Բաժանել ֆայլը</string>
+  <string name="archive_join">Միացնել մասերը</string>
+  <string name="archive_repair">Վերականգնել ZIP-ի չվնասված ֆայլերը</string>
+  <string name="package_export">Արտահանել APK-ն</string>
+  <string name="package_install">Տեղադրել APK ֆայլերը</string>
+</resources>

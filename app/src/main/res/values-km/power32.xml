@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ឧបករណ៍ឯកសារ</string>
+  <string name="go_path">ចូលទៅថត</string>
+  <string name="select_pattern">ជ្រើសតាមលំនាំ</string>
+  <string name="list_export">នាំចេញបញ្ជីឯកសារ</string>
+  <string name="file_links">តំណឯកសារ</string>
+  <string name="time_edit">ប្តូរស្លាកពេលវេលា</string>
+  <string name="side_compare">ប្រៀបធៀបថត</string>
+  <string name="menu_order">ប្ដូរសកម្មភាពតាមចិត្ត</string>
+  <string name="saved_groups">ក្រុមចំណាំ</string>
+  <string name="merge_three">បញ្ចូលបីកំណែចូលគ្នា</string>
+  <string name="references">ឯកសារដែលបានភ្ជាប់</string>
+  <string name="mtp_empty">ភ្ជាប់កាមេរ៉ា ឬទូរសព្ទក្នុងមុខងារផ្ទេរឯកសារ</string>
+  <string name="hardlink">តំណរឹង</string>
+  <string name="hex_insert">បញ្ចូលបៃ</string>
+  <string name="save_query">ដំណើរការសំណួរ</string>
+  <string name="base_copy">ឯកសារដើម</string>
+  <string name="field">ជួរឈរ</string>
+  <string name="offline_packs">កញ្ចប់ក្រៅបណ្ដាញ</string>
+  <string name="backup_target">ថតឯកសារបម្រុង</string>
+</resources>

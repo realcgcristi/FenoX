@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">壓縮檔工具</string>
+  <string name="archive_portable">可攜式保險箱</string>
+  <string name="archive_split">分割檔案</string>
+  <string name="archive_join">合併分割檔</string>
+  <string name="archive_repair">復原 ZIP 中未損毀的檔案</string>
+  <string name="package_export">匯出 APK</string>
+  <string name="package_install">安裝 APK</string>
+</resources>

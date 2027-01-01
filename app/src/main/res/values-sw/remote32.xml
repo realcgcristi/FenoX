@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Tafuta seva zilizo karibu</string>
+    <string name="remote_key">Ufunguo binafsi</string>
+    <string name="remote_token">Tokeni ya ufikiaji</string>
+    <string name="remote_login">Hifadhi taarifa za kuingia kwa usimbaji fiche</string>
+    <string name="remote_forget">Je, ungependa kufuta taarifa za kuingia zilizohifadhiwa?</string>
+</resources>

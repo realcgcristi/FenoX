@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">압축 도구</string>
+  <string name="archive_portable">휴대용 금고</string>
+  <string name="archive_split">파일 분할</string>
+  <string name="archive_join">분할 파일 합치기</string>
+  <string name="archive_repair">ZIP에서 손상되지 않은 파일 복구</string>
+  <string name="package_export">APK 내보내기</string>
+  <string name="package_install">APK 파일 설치</string>
+</resources>

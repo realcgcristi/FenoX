@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">メディアスタジオ</string>
+  <string name="studio_library">音楽ライブラリ</string>
+  <string name="studio_wave">波形エディタ</string>
+  <string name="studio_fade">フェードインとフェードアウト</string>
+  <string name="studio_match">トラックを結合するには、サンプリング周波数とチャンネル数が一致している必要があります。</string>
+  <string name="studio_translate">字幕を翻訳</string>
+  <string name="studio_model">Wi-Fi で言語パックをダウンロードします。翻訳はこのデバイス上で行われます。</string>
+  <string name="studio_labels">タイムスタンプを表示</string>
+  <string name="studio_fonts">フォントのプレビュー</string>
+  <string name="studio_sheet">このページを編集</string>
+  <string name="studio_reversed">フレームの順序を逆にする</string>
+  <string name="studio_lock">PDF を保護</string>
+  <string name="studio_cast">画面にキャスト</string>
+  <string name="studio_receiver">ネットワーク上の信頼できるデバイスを選択してください。このウィンドウを閉じると共有が停止します。</string>
+</resources>

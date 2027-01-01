@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Failitööriistad</string>
+  <string name="go_path">Mine kausta</string>
+  <string name="select_pattern">Vali mustri järgi</string>
+  <string name="list_export">Ekspordi faililoend</string>
+  <string name="file_links">Faililingid</string>
+  <string name="time_edit">Muuda ajatempleid</string>
+  <string name="side_compare">Võrdle kaustu</string>
+  <string name="menu_order">Kohanda toiminguid</string>
+  <string name="saved_groups">Järjehoidjate rühmad</string>
+  <string name="merge_three">Kolmepoolne ühendamine</string>
+  <string name="references">Lingitud failid</string>
+  <string name="mtp_empty">Ühenda kaamera või telefon failiedastusrežiimis</string>
+  <string name="hardlink">Püsilink</string>
+  <string name="hex_insert">Lisa baite</string>
+  <string name="save_query">Käivita päring</string>
+  <string name="base_copy">Originaal</string>
+  <string name="field">Veerg</string>
+  <string name="offline_packs">Võrguühenduseta paketid</string>
+  <string name="backup_target">Varukoopiate kaust</string>
+</resources>

@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Instrumente pentru fișiere</string>
+  <string name="go_path">Mergi la dosar</string>
+  <string name="select_pattern">Selectează după model</string>
+  <string name="list_export">Exportă lista de fișiere</string>
+  <string name="file_links">Legături către fișiere</string>
+  <string name="time_edit">Modifică marcajele temporale</string>
+  <string name="side_compare">Compară dosare</string>
+  <string name="menu_order">Personalizează acțiunile</string>
+  <string name="saved_groups">Grupuri de marcaje</string>
+  <string name="merge_three">Îmbinare în trei direcții</string>
+  <string name="references">Fișiere asociate</string>
+  <string name="mtp_empty">Conectează o cameră sau un telefon în modul de transfer de fișiere</string>
+  <string name="hardlink">Legătură fizică</string>
+  <string name="hex_insert">Inserează octeți</string>
+  <string name="save_query">Execută interogarea</string>
+  <string name="base_copy">Original</string>
+  <string name="field">Coloană</string>
+  <string name="offline_packs">Pachete offline</string>
+  <string name="backup_target">Dosar pentru copii de rezervă</string>
+</resources>

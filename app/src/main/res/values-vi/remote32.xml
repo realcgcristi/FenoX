@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Tìm máy chủ ở gần</string>
+    <string name="remote_key">Khóa riêng tư</string>
+    <string name="remote_token">Mã truy cập</string>
+    <string name="remote_login">Mã hóa và lưu thông tin đăng nhập</string>
+    <string name="remote_forget">Quên thông tin đăng nhập đã lưu?</string>
+</resources>

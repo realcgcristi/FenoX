@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Yaxınlıqdakı serverləri tap</string>
+    <string name="remote_key">Şəxsi açar</string>
+    <string name="remote_token">Giriş tokeni</string>
+    <string name="remote_login">Giriş məlumatlarını şifrələyib saxla</string>
+    <string name="remote_forget">Saxlanmış giriş məlumatları silinsin?</string>
+</resources>

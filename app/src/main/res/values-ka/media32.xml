@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">მედიასტუდია</string>
+  <string name="studio_library">მუსიკის ბიბლიოთეკა</string>
+  <string name="studio_wave">ტალღის ფორმის რედაქტორი</string>
+  <string name="studio_fade">ხმის თანდათან გაძლიერება და შესუსტება</string>
+  <string name="studio_match">ჩანაწერების გასაერთიანებლად დისკრეტიზაციის სიხშირე და არხების რაოდენობა უნდა ემთხვეოდეს.</string>
+  <string name="studio_translate">სუბტიტრების თარგმნა</string>
+  <string name="studio_model">ჩამოტვირთეთ ენების პაკეტები Wi-Fi-ით. თარგმნა ამ მოწყობილობაზე სრულდება.</string>
+  <string name="studio_labels">დროის ნიშნულების ჩვენება</string>
+  <string name="studio_fonts">შრიფტის გადახედვა</string>
+  <string name="studio_sheet">ამ გვერდის რედაქტირება</string>
+  <string name="studio_reversed">კადრების რიგის შებრუნება</string>
+  <string name="studio_lock">PDF-ის დაცვა</string>
+  <string name="studio_cast">ეკრანზე გადაცემა</string>
+  <string name="studio_receiver">აირჩიეთ სანდო მოწყობილობა თქვენს ქსელში. ამ ფანჯრის დახურვა გაზიარებას შეწყვეტს.</string>
+</resources>

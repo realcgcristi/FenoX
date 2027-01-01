@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Procurar servidores próximos</string>
+    <string name="remote_key">Chave privada</string>
+    <string name="remote_token">Token de acesso</string>
+    <string name="remote_login">Guardar dados de início de sessão encriptados</string>
+    <string name="remote_forget">Esquecer os dados de início de sessão guardados?</string>
+</resources>

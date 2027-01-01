@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">സമീപത്തുള്ള സെർവറുകൾ കണ്ടെത്തുക</string>
+    <string name="remote_key">സ്വകാര്യ കീ</string>
+    <string name="remote_token">ആക്‌സസ് ടോക്കൺ</string>
+    <string name="remote_login">ലോഗിൻ വിവരങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്ത് സംരക്ഷിക്കുക</string>
+    <string name="remote_forget">സംരക്ഷിച്ച ലോഗിൻ വിവരങ്ങൾ നീക്കം ചെയ്യണോ?</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Amathuluzi engobo yomlando</string>
+  <string name="archive_portable">Isefu ephathekayo</string>
+  <string name="archive_split">Hlukanisa ifayela</string>
+  <string name="archive_join">Hlanganisa izingxenye</string>
+  <string name="archive_repair">Buyisela amafayela angonakele ku-ZIP</string>
+  <string name="package_export">Khipha i-APK</string>
+  <string name="package_install">Faka amafayela e-APK</string>
+</resources>

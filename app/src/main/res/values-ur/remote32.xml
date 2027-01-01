@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">قریبی سرورز تلاش کریں</string>
+    <string name="remote_key">نجی کلید</string>
+    <string name="remote_token">رسائی کا ٹوکن</string>
+    <string name="remote_login">لاگ ان کی معلومات انکرپٹ کر کے محفوظ کریں</string>
+    <string name="remote_forget">محفوظ کردہ لاگ ان کی معلومات بھول جائیں؟</string>
+</resources>

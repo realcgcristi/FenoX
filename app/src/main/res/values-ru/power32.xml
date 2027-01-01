@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Инструменты для файлов</string>
+  <string name="go_path">Перейти в папку</string>
+  <string name="select_pattern">Выбрать по шаблону</string>
+  <string name="list_export">Экспортировать список файлов</string>
+  <string name="file_links">Ссылки на файлы</string>
+  <string name="time_edit">Изменить отметки времени</string>
+  <string name="side_compare">Сравнить папки</string>
+  <string name="menu_order">Настроить действия</string>
+  <string name="saved_groups">Группы закладок</string>
+  <string name="merge_three">Трёхстороннее слияние</string>
+  <string name="references">Связанные файлы</string>
+  <string name="mtp_empty">Подключите камеру или телефон в режиме передачи файлов</string>
+  <string name="hardlink">Жёсткая ссылка</string>
+  <string name="hex_insert">Вставить байты</string>
+  <string name="save_query">Выполнить запрос</string>
+  <string name="base_copy">Оригинал</string>
+  <string name="field">Столбец</string>
+  <string name="offline_packs">Офлайн-пакеты</string>
+  <string name="backup_target">Папка резервных копий</string>
+</resources>

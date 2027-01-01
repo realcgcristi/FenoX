@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Одночасні копіювання</string>
+  <string name="backup_keep">Кількість резервних копій для зберігання</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">अभिलेखका उपकरणहरू</string>
+  <string name="archive_portable">बोक्न मिल्ने सेफ</string>
+  <string name="archive_split">फाइल विभाजन गर्नुहोस्</string>
+  <string name="archive_join">भागहरू जोड्नुहोस्</string>
+  <string name="archive_repair">ZIP बाट नबिग्रिएका फाइलहरू पुनः प्राप्त गर्नुहोस्</string>
+  <string name="package_export">APK निर्यात गर्नुहोस्</string>
+  <string name="package_install">APK फाइलहरू स्थापना गर्नुहोस्</string>
+</resources>

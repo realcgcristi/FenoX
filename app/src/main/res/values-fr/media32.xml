@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Studio multimédia</string>
+  <string name="studio_library">Bibliothèque musicale</string>
+  <string name="studio_wave">Éditeur de forme d’onde</string>
+  <string name="studio_fade">Fondu en ouverture et en fermeture</string>
+  <string name="studio_match">Pour assembler des pistes, leur fréquence d’échantillonnage et leur nombre de canaux doivent être identiques.</string>
+  <string name="studio_translate">Traduire les sous-titres</string>
+  <string name="studio_model">Téléchargez les packs de langues en Wi-Fi. La traduction s’effectue sur cet appareil.</string>
+  <string name="studio_labels">Afficher les repères temporels</string>
+  <string name="studio_fonts">Aperçu de la police</string>
+  <string name="studio_sheet">Modifier cette page</string>
+  <string name="studio_reversed">Inverser l’ordre des images</string>
+  <string name="studio_lock">Protéger le PDF</string>
+  <string name="studio_cast">Diffuser sur un écran</string>
+  <string name="studio_receiver">Choisissez un appareil de confiance sur votre réseau. La diffusion s’arrête à la fermeture de cette fenêtre.</string>
+</resources>

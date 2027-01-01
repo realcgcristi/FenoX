@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Filverktøy</string>
+  <string name="go_path">Gå til mappe</string>
+  <string name="select_pattern">Velg etter mønster</string>
+  <string name="list_export">Eksporter filliste</string>
+  <string name="file_links">Filkoblinger</string>
+  <string name="time_edit">Endre tidsstempler</string>
+  <string name="side_compare">Sammenlign mapper</string>
+  <string name="menu_order">Tilpass handlinger</string>
+  <string name="saved_groups">Bokmerkegrupper</string>
+  <string name="merge_three">Treveis fletting</string>
+  <string name="references">Tilknyttede filer</string>
+  <string name="mtp_empty">Koble til et kamera eller en telefon i filoverføringsmodus</string>
+  <string name="hardlink">Hard lenke</string>
+  <string name="hex_insert">Sett inn byte</string>
+  <string name="save_query">Kjør spørring</string>
+  <string name="base_copy">Original</string>
+  <string name="field">Kolonne</string>
+  <string name="offline_packs">Frakoblede pakker</string>
+  <string name="backup_target">Mappe for sikkerhetskopier</string>
+</resources>

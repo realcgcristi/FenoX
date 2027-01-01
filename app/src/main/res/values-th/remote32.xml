@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">ค้นหาเซิร์ฟเวอร์ใกล้เคียง</string>
+    <string name="remote_key">คีย์ส่วนตัว</string>
+    <string name="remote_token">โทเค็นเพื่อการเข้าถึง</string>
+    <string name="remote_login">บันทึกข้อมูลเข้าสู่ระบบแบบเข้ารหัส</string>
+    <string name="remote_forget">ลืมข้อมูลเข้าสู่ระบบที่บันทึกไว้ไหม</string>
+</resources>

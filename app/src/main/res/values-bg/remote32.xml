@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Намиране на сървъри наблизо</string>
+    <string name="remote_key">Частен ключ</string>
+    <string name="remote_token">Токен за достъп</string>
+    <string name="remote_login">Запазване на шифровани данни за вход</string>
+    <string name="remote_forget">Да се забравят ли запазените данни за вход?</string>
+</resources>

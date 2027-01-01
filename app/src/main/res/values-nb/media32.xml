@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Mediestudio</string>
+  <string name="studio_library">Musikkbibliotek</string>
+  <string name="studio_wave">Bølgeformredigering</string>
+  <string name="studio_fade">Ton inn og ut</string>
+  <string name="studio_match">Spor må ha samme samplingsfrekvens og antall kanaler for å kunne slås sammen.</string>
+  <string name="studio_translate">Oversett undertekster</string>
+  <string name="studio_model">Last ned språkpakker via Wi-Fi. Oversettelsen skjer på denne enheten.</string>
+  <string name="studio_labels">Vis tidsstempler</string>
+  <string name="studio_fonts">Forhåndsvisning av skrifttype</string>
+  <string name="studio_sheet">Rediger denne siden</string>
+  <string name="studio_reversed">Snu rekkefølgen på bildene</string>
+  <string name="studio_lock">Beskytt PDF</string>
+  <string name="studio_cast">Cast til skjerm</string>
+  <string name="studio_receiver">Velg en enhet du stoler på i nettverket ditt. Delingen stopper når du lukker dette vinduet.</string>
+</resources>

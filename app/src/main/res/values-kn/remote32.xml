@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">ಹತ್ತಿರದ ಸರ್ವರ್‌ಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="remote_key">ಖಾಸಗಿ ಕೀ</string>
+    <string name="remote_token">ಪ್ರವೇಶ ಟೋಕನ್</string>
+    <string name="remote_login">ಲಾಗಿನ್ ಮಾಹಿತಿಯನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಉಳಿಸಿ</string>
+    <string name="remote_forget">ಉಳಿಸಿದ ಲಾಗಿನ್ ಮಾಹಿತಿಯನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ?</string>
+</resources>

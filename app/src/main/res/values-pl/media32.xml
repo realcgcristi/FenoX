@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Studio multimedialne</string>
+  <string name="studio_library">Biblioteka muzyki</string>
+  <string name="studio_wave">Edytor przebiegu dźwięku</string>
+  <string name="studio_fade">Stopniowe zgłaśnianie i wyciszanie</string>
+  <string name="studio_match">Łączone ścieżki muszą mieć taką samą częstotliwość próbkowania i liczbę kanałów.</string>
+  <string name="studio_translate">Przetłumacz napisy</string>
+  <string name="studio_model">Pobierz pakiety językowe przez Wi-Fi. Tłumaczenie odbywa się na tym urządzeniu.</string>
+  <string name="studio_labels">Pokaż znaczniki czasu</string>
+  <string name="studio_fonts">Podgląd czcionki</string>
+  <string name="studio_sheet">Edytuj tę stronę</string>
+  <string name="studio_reversed">Odwróć kolejność klatek</string>
+  <string name="studio_lock">Zabezpiecz PDF</string>
+  <string name="studio_cast">Przesyłaj na ekran</string>
+  <string name="studio_receiver">Wybierz zaufane urządzenie w swojej sieci. Zamknięcie tego okna zakończy udostępnianie.</string>
+</resources>

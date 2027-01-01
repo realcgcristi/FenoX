@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">फाइल उपकरणहरू</string>
+  <string name="go_path">फोल्डरमा जानुहोस्</string>
+  <string name="select_pattern">ढाँचाअनुसार छान्नुहोस्</string>
+  <string name="list_export">फाइलको सूची निर्यात गर्नुहोस्</string>
+  <string name="file_links">फाइलका लिङ्कहरू</string>
+  <string name="time_edit">समय छापहरू बदल्नुहोस्</string>
+  <string name="side_compare">फोल्डरहरू तुलना गर्नुहोस्</string>
+  <string name="menu_order">कार्यहरू आफूअनुकूल बनाउनुहोस्</string>
+  <string name="saved_groups">बुकमार्क समूहहरू</string>
+  <string name="merge_three">तीन संस्करण मिलाउनुहोस्</string>
+  <string name="references">लिङ्क गरिएका फाइलहरू</string>
+  <string name="mtp_empty">फाइल स्थानान्तरण मोडमा क्यामेरा वा फोन जडान गर्नुहोस्</string>
+  <string name="hardlink">हार्ड लिङ्क</string>
+  <string name="hex_insert">बाइटहरू थप्नुहोस्</string>
+  <string name="save_query">क्वेरी चलाउनुहोस्</string>
+  <string name="base_copy">मूल</string>
+  <string name="field">स्तम्भ</string>
+  <string name="offline_packs">अफलाइन प्याकहरू</string>
+  <string name="backup_target">ब्याकअप फोल्डर</string>
+</resources>

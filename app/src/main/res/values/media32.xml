@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="studio_media">Media studio</string>
+  <string name="studio_library">Music library</string>
+  <string name="studio_wave">Waveform editor</string>
+  <string name="studio_fade">Fade in and out</string>
+  <string name="studio_match">Joining tracks requires matching sample rates and channel counts.</string>
+  <string name="studio_translate">Translate subtitles</string>
+  <string name="studio_model">Download language packs on Wi-Fi. Translation runs on this device.</string>
+  <string name="studio_labels">Show timestamps</string>
+  <string name="studio_fonts">Font preview</string>
+  <string name="studio_sheet">Edit this page</string>
+  <string name="studio_reversed">Reverse frames</string>
+  <string name="studio_lock">Protect PDF</string>
+  <string name="studio_cast">Cast to screen</string>
+  <string name="studio_receiver">Choose a trusted device on your network. Closing this window stops sharing.</string>
+</resources>

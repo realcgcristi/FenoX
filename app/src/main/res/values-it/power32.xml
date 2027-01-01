@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Strumenti per i file</string>
+  <string name="go_path">Vai alla cartella</string>
+  <string name="select_pattern">Seleziona per modello</string>
+  <string name="list_export">Esporta elenco file</string>
+  <string name="file_links">Collegamenti ai file</string>
+  <string name="time_edit">Modifica data e ora</string>
+  <string name="side_compare">Confronta cartelle</string>
+  <string name="menu_order">Personalizza azioni</string>
+  <string name="saved_groups">Gruppi di preferiti</string>
+  <string name="merge_three">Unione a tre vie</string>
+  <string name="references">File collegati</string>
+  <string name="mtp_empty">Collega una fotocamera o un telefono in modalità trasferimento file</string>
+  <string name="hardlink">Collegamento fisico</string>
+  <string name="hex_insert">Inserisci byte</string>
+  <string name="save_query">Esegui query</string>
+  <string name="base_copy">Originale</string>
+  <string name="field">Colonna</string>
+  <string name="offline_packs">Pacchetti offline</string>
+  <string name="backup_target">Cartella di backup</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Մեդիա ստուդիա</string>
+  <string name="studio_library">Երաժշտադարան</string>
+  <string name="studio_wave">Ձայնային ալիքի խմբագրիչ</string>
+  <string name="studio_fade">Ձայնի աստիճանական ուժեղացում և թուլացում</string>
+  <string name="studio_match">Ձայնահետքերը միացնելու համար նմուշառման հաճախականությունը և ալիքների քանակը պետք է համընկնեն։</string>
+  <string name="studio_translate">Թարգմանել ենթագրերը</string>
+  <string name="studio_model">Ներբեռնեք լեզվական փաթեթները Wi-Fi-ով։ Թարգմանությունը կատարվում է այս սարքում։</string>
+  <string name="studio_labels">Ցույց տալ ժամանակի նշումները</string>
+  <string name="studio_fonts">Տառատեսակի նախադիտում</string>
+  <string name="studio_sheet">Խմբագրել այս էջը</string>
+  <string name="studio_reversed">Շրջել կադրերի հերթականությունը</string>
+  <string name="studio_lock">Պաշտպանել PDF-ը</string>
+  <string name="studio_cast">Հեռարձակել էկրանին</string>
+  <string name="studio_receiver">Ձեր ցանցում ընտրեք վստահելի սարք։ Այս պատուհանը փակելուց հետո համօգտագործումը կդադարի։</string>
+</resources>

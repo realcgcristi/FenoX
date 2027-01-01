@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">미디어 스튜디오</string>
+  <string name="studio_library">음악 라이브러리</string>
+  <string name="studio_wave">파형 편집기</string>
+  <string name="studio_fade">페이드 인 및 페이드 아웃</string>
+  <string name="studio_match">트랙을 연결하려면 샘플링 주파수와 채널 수가 같아야 합니다.</string>
+  <string name="studio_translate">자막 번역</string>
+  <string name="studio_model">Wi-Fi로 언어 팩을 다운로드하세요. 번역은 이 기기에서 처리됩니다.</string>
+  <string name="studio_labels">타임스탬프 표시</string>
+  <string name="studio_fonts">글꼴 미리보기</string>
+  <string name="studio_sheet">이 페이지 편집</string>
+  <string name="studio_reversed">프레임 순서 뒤집기</string>
+  <string name="studio_lock">PDF 보호</string>
+  <string name="studio_cast">화면으로 전송</string>
+  <string name="studio_receiver">네트워크에서 신뢰할 수 있는 기기를 선택하세요. 이 창을 닫으면 공유가 중지됩니다.</string>
+</resources>

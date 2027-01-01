@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Жакын жердеги серверлерди табуу</string>
+    <string name="remote_key">Жеке ачкыч</string>
+    <string name="remote_token">Кирүү токени</string>
+    <string name="remote_login">Кирүү дайындарын шифрлеп сактоо</string>
+    <string name="remote_forget">Сакталган кирүү дайындары өчүрүлсүнбү?</string>
+</resources>

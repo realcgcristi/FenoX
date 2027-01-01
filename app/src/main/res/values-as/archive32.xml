@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">আৰ্কাইভৰ সঁজুলি</string>
+  <string name="archive_portable">বহনযোগ্য ভল্ট</string>
+  <string name="archive_split">ফাইল বিভাজন কৰক</string>
+  <string name="archive_join">অংশসমূহ জোৰা লগাওক</string>
+  <string name="archive_repair">ZIPৰ অক্ষত ফাইলসমূহ পুনৰুদ্ধাৰ কৰক</string>
+  <string name="package_export">APK ৰপ্তানি কৰক</string>
+  <string name="package_install">APK ফাইলসমূহ ইনষ্টল কৰক</string>
+</resources>

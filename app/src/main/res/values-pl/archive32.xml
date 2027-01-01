@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Narzędzia archiwów</string>
+  <string name="archive_portable">Przenośny sejf</string>
+  <string name="archive_split">Podziel plik</string>
+  <string name="archive_join">Połącz części</string>
+  <string name="archive_repair">Odzyskaj nieuszkodzone pliki z ZIP</string>
+  <string name="package_export">Eksportuj APK</string>
+  <string name="package_install">Zainstaluj pliki APK</string>
+</resources>

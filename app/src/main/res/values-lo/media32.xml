@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">ສະຕູດິໂອສື່</string>
+  <string name="studio_library">ຄັງເພງ</string>
+  <string name="studio_wave">ຕົວແກ້ໄຂຮູບຄື້ນສຽງ</string>
+  <string name="studio_fade">ຄ່ອຍໆເພີ່ມແລະຫຼຸດສຽງ</string>
+  <string name="studio_match">ການຕໍ່ແທຣັກຕ້ອງມີອັດຕາເກັບຕົວຢ່າງແລະຈຳນວນຊ່ອງສຽງເທົ່າກັນ.</string>
+  <string name="studio_translate">ແປຄຳບັນຍາຍ</string>
+  <string name="studio_model">ດາວໂຫຼດຊຸດພາສາຜ່ານ Wi-Fi. ການແປຈະເຮັດຢູ່ໃນອຸປະກອນນີ້.</string>
+  <string name="studio_labels">ສະແດງເວລາ</string>
+  <string name="studio_fonts">ເບິ່ງຕົວຢ່າງຟອນ</string>
+  <string name="studio_sheet">ແກ້ໄຂໜ້ານີ້</string>
+  <string name="studio_reversed">ປີ້ນລຳດັບເຟຣມ</string>
+  <string name="studio_lock">ປ້ອງກັນ PDF</string>
+  <string name="studio_cast">ສົ່ງໄປໜ້າຈໍ</string>
+  <string name="studio_receiver">ເລືອກອຸປະກອນທີ່ໄວ້ໃຈໃນເຄືອຂ່າຍຂອງທ່ານ. ເມື່ອປິດໜ້າຕ່າງນີ້ ການແບ່ງປັນຈະຢຸດ.</string>
+</resources>

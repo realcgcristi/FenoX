@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">استودیوی رسانه</string>
+  <string name="studio_library">کتابخانهٔ موسیقی</string>
+  <string name="studio_wave">ویرایشگر شکل موج</string>
+  <string name="studio_fade">افزایش و کاهش تدریجی صدا</string>
+  <string name="studio_match">برای پیوند قطعه‌ها، نرخ نمونه‌برداری و تعداد کانال‌ها باید یکسان باشد.</string>
+  <string name="studio_translate">ترجمهٔ زیرنویس</string>
+  <string name="studio_model">بسته‌های زبان را با Wi-Fi بارگیری کنید. ترجمه در همین دستگاه انجام می‌شود.</string>
+  <string name="studio_labels">نمایش برچسب‌های زمانی</string>
+  <string name="studio_fonts">پیش‌نمایش قلم</string>
+  <string name="studio_sheet">ویرایش این صفحه</string>
+  <string name="studio_reversed">معکوس کردن ترتیب فریم‌ها</string>
+  <string name="studio_lock">محافظت از PDF</string>
+  <string name="studio_cast">پخش روی نمایشگر</string>
+  <string name="studio_receiver">دستگاهی مورداعتماد در شبکه‌تان انتخاب کنید. با بستن این پنجره هم‌رسانی متوقف می‌شود.</string>
+</resources>

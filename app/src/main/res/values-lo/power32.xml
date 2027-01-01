@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ເຄື່ອງມືໄຟລ໌</string>
+  <string name="go_path">ໄປທີ່ໂຟນເດີ</string>
+  <string name="select_pattern">ເລືອກຕາມຮູບແບບ</string>
+  <string name="list_export">ສົ່ງອອກລາຍການໄຟລ໌</string>
+  <string name="file_links">ລິ້ງໄຟລ໌</string>
+  <string name="time_edit">ປ່ຽນການປະທັບເວລາ</string>
+  <string name="side_compare">ປຽບທຽບໂຟນເດີ</string>
+  <string name="menu_order">ປັບແຕ່ງຄຳສັ່ງ</string>
+  <string name="saved_groups">ກຸ່ມບຸກມາກ</string>
+  <string name="merge_three">ຮວມສາມເວີຊັນ</string>
+  <string name="references">ໄຟລ໌ທີ່ເຊື່ອມໂຍງ</string>
+  <string name="mtp_empty">ເຊື່ອມຕໍ່ກ້ອງ ຫຼື ໂທລະສັບໃນໂໝດໂອນໄຟລ໌</string>
+  <string name="hardlink">ຮາດລິ້ງ</string>
+  <string name="hex_insert">ແຊກໄບຕ໌</string>
+  <string name="save_query">ດຳເນີນຄຳສັ່ງຄົ້ນຫາ</string>
+  <string name="base_copy">ຕົ້ນສະບັບ</string>
+  <string name="field">ຖັນ</string>
+  <string name="offline_packs">ຊຸດອອບລາຍ</string>
+  <string name="backup_target">ໂຟນເດີສຳຮອງ</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">查找附近的服务器</string>
+    <string name="remote_key">私钥</string>
+    <string name="remote_token">访问令牌</string>
+    <string name="remote_login">加密保存登录信息</string>
+    <string name="remote_forget">忘记已保存的登录信息？</string>
+</resources>

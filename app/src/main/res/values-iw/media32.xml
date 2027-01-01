@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">אולפן מדיה</string>
+  <string name="studio_library">ספריית מוזיקה</string>
+  <string name="studio_wave">עורך צורת גל</string>
+  <string name="studio_fade">הגברה והנמכה בהדרגה</string>
+  <string name="studio_match">כדי לחבר רצועות, קצב הדגימה ומספר הערוצים צריכים להיות זהים.</string>
+  <string name="studio_translate">תרגום כתוביות</string>
+  <string name="studio_model">אפשר להוריד חבילות שפה דרך Wi-Fi. התרגום מתבצע במכשיר הזה.</string>
+  <string name="studio_labels">הצגת חותמות זמן</string>
+  <string name="studio_fonts">תצוגה מקדימה של הגופן</string>
+  <string name="studio_sheet">עריכת הדף הזה</string>
+  <string name="studio_reversed">היפוך סדר הפריימים</string>
+  <string name="studio_lock">הגנה על PDF</string>
+  <string name="studio_cast">העברה למסך</string>
+  <string name="studio_receiver">יש לבחור מכשיר מהימן ברשת שלך. סגירת החלון הזה תפסיק את השיתוף.</string>
+</resources>

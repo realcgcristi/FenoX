@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Công cụ tệp</string>
+  <string name="go_path">Đi đến thư mục</string>
+  <string name="select_pattern">Chọn theo mẫu</string>
+  <string name="list_export">Xuất danh sách tệp</string>
+  <string name="file_links">Liên kết tệp</string>
+  <string name="time_edit">Thay đổi dấu thời gian</string>
+  <string name="side_compare">So sánh thư mục</string>
+  <string name="menu_order">Tùy chỉnh thao tác</string>
+  <string name="saved_groups">Nhóm dấu trang</string>
+  <string name="merge_three">Hợp nhất ba chiều</string>
+  <string name="references">Tệp được liên kết</string>
+  <string name="mtp_empty">Kết nối máy ảnh hoặc điện thoại ở chế độ truyền tệp</string>
+  <string name="hardlink">Liên kết cứng</string>
+  <string name="hex_insert">Chèn byte</string>
+  <string name="save_query">Chạy truy vấn</string>
+  <string name="base_copy">Bản gốc</string>
+  <string name="field">Cột</string>
+  <string name="offline_packs">Gói ngoại tuyến</string>
+  <string name="backup_target">Thư mục sao lưu</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">ស្ទូឌីយោមេឌៀ</string>
+  <string name="studio_library">បណ្ណាល័យតន្ត្រី</string>
+  <string name="studio_wave">កម្មវិធីកែទម្រង់រលកសំឡេង</string>
+  <string name="studio_fade">បង្កើននិងបន្ថយសំឡេងបន្តិចម្ដងៗ</string>
+  <string name="studio_match">ដើម្បីភ្ជាប់បទ អត្រាគំរូនិងចំនួនឆានែលត្រូវតែដូចគ្នា។</string>
+  <string name="studio_translate">បកប្រែចំណងជើងរង</string>
+  <string name="studio_model">ទាញយកកញ្ចប់ភាសាតាម Wi-Fi។ ការបកប្រែធ្វើឡើងលើឧបករណ៍នេះ។</string>
+  <string name="studio_labels">បង្ហាញសញ្ញាពេលវេលា</string>
+  <string name="studio_fonts">មើលពុម្ពអក្សរជាមុន</string>
+  <string name="studio_sheet">កែទំព័រនេះ</string>
+  <string name="studio_reversed">បញ្ច្រាសលំដាប់ស៊ុម</string>
+  <string name="studio_lock">ការពារ PDF</string>
+  <string name="studio_cast">បញ្ជូនទៅអេក្រង់</string>
+  <string name="studio_receiver">ជ្រើសរើសឧបករណ៍ដែលទុកចិត្តនៅលើបណ្ដាញរបស់អ្នក។ ការចែករំលែកនឹងឈប់ពេលបិទផ្ទាំងនេះ។</string>
+</resources>

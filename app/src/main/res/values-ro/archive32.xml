@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Instrumente pentru arhive</string>
+  <string name="archive_portable">Seif portabil</string>
+  <string name="archive_split">Împarte fișierul</string>
+  <string name="archive_join">Unește părțile</string>
+  <string name="archive_repair">Recuperează fișierele intacte din ZIP</string>
+  <string name="package_export">Exportă APK-ul</string>
+  <string name="package_install">Instalează fișierele APK</string>
+</resources>

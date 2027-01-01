@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Artxibo-tresnak</string>
+  <string name="archive_portable">Kutxa gotor eramangarria</string>
+  <string name="archive_split">Zatitu fitxategia</string>
+  <string name="archive_join">Elkartu zatiak</string>
+  <string name="archive_repair">Berreskuratu ZIPeko kaltetu gabeko fitxategiak</string>
+  <string name="package_export">Esportatu APK fitxategia</string>
+  <string name="package_install">Instalatu APK fitxategiak</string>
+</resources>

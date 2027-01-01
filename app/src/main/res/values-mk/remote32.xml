@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Најди сервери во близина</string>
+    <string name="remote_key">Приватен клуч</string>
+    <string name="remote_token">Токен за пристап</string>
+    <string name="remote_login">Зачувај шифрирани податоци за најава</string>
+    <string name="remote_forget">Да се заборават зачуваните податоци за најава?</string>
+</resources>

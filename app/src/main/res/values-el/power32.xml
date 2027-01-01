@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Εργαλεία αρχείων</string>
+  <string name="go_path">Μετάβαση σε φάκελο</string>
+  <string name="select_pattern">Επιλογή βάσει μοτίβου</string>
+  <string name="list_export">Εξαγωγή λίστας αρχείων</string>
+  <string name="file_links">Σύνδεσμοι αρχείων</string>
+  <string name="time_edit">Αλλαγή χρονικών σημάνσεων</string>
+  <string name="side_compare">Σύγκριση φακέλων</string>
+  <string name="menu_order">Προσαρμογή ενεργειών</string>
+  <string name="saved_groups">Ομάδες σελιδοδεικτών</string>
+  <string name="merge_three">Τριμερής συγχώνευση</string>
+  <string name="references">Συνδεδεμένα αρχεία</string>
+  <string name="mtp_empty">Συνδέστε κάμερα ή τηλέφωνο σε λειτουργία μεταφοράς αρχείων</string>
+  <string name="hardlink">Σκληρός σύνδεσμος</string>
+  <string name="hex_insert">Εισαγωγή byte</string>
+  <string name="save_query">Εκτέλεση ερωτήματος</string>
+  <string name="base_copy">Πρωτότυπο</string>
+  <string name="field">Στήλη</string>
+  <string name="offline_packs">Πακέτα εκτός σύνδεσης</string>
+  <string name="backup_target">Φάκελος αντιγράφων ασφαλείας</string>
+</resources>

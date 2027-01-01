@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ابزارهای فایل</string>
+  <string name="go_path">رفتن به پوشه</string>
+  <string name="select_pattern">انتخاب براساس الگو</string>
+  <string name="list_export">صدور فهرست فایل‌ها</string>
+  <string name="file_links">پیوندهای فایل</string>
+  <string name="time_edit">تغییر برچسب‌های زمانی</string>
+  <string name="side_compare">مقایسه پوشه‌ها</string>
+  <string name="menu_order">سفارشی‌سازی کنش‌ها</string>
+  <string name="saved_groups">گروه‌های نشانک</string>
+  <string name="merge_three">ادغام سه‌طرفه</string>
+  <string name="references">فایل‌های پیوندشده</string>
+  <string name="mtp_empty">دوربین یا تلفن را در حالت انتقال فایل وصل کنید</string>
+  <string name="hardlink">پیوند سخت</string>
+  <string name="hex_insert">درج بایت‌ها</string>
+  <string name="save_query">اجرای پرس‌وجو</string>
+  <string name="base_copy">نسخه اصلی</string>
+  <string name="field">ستون</string>
+  <string name="offline_packs">بسته‌های آفلاین</string>
+  <string name="backup_target">پوشهٔ نسخه‌های پشتیبان</string>
+</resources>

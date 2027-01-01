@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">ఫైల్ సాధనాలు</string>
+  <string name="go_path">ఫోల్డర్‌కు వెళ్లండి</string>
+  <string name="select_pattern">నమూనా ప్రకారం ఎంచుకోండి</string>
+  <string name="list_export">ఫైల్ జాబితాను ఎగుమతి చేయండి</string>
+  <string name="file_links">ఫైల్ లింక్‌లు</string>
+  <string name="time_edit">టైమ్‌స్టాంప్‌లను మార్చండి</string>
+  <string name="side_compare">ఫోల్డర్‌లను పోల్చండి</string>
+  <string name="menu_order">చర్యలను అనుకూలీకరించండి</string>
+  <string name="saved_groups">బుక్‌మార్క్ సమూహాలు</string>
+  <string name="merge_three">మూడు వెర్షన్‌లను విలీనం చేయండి</string>
+  <string name="references">లింక్ చేసిన ఫైల్‌లు</string>
+  <string name="mtp_empty">ఫైల్ బదిలీ మోడ్‌లో కెమెరా లేదా ఫోన్‌ను కనెక్ట్ చేయండి</string>
+  <string name="hardlink">హార్డ్ లింక్</string>
+  <string name="hex_insert">బైట్‌లను చొప్పించండి</string>
+  <string name="save_query">క్వెరీని అమలు చేయండి</string>
+  <string name="base_copy">అసలు</string>
+  <string name="field">నిలువు వరుస</string>
+  <string name="offline_packs">ఆఫ్‌లైన్ ప్యాక్‌లు</string>
+  <string name="backup_target">బ్యాకప్ ఫోల్డర్</string>
+</resources>

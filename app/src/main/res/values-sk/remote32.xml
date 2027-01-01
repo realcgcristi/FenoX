@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Vyhľadať servery v okolí</string>
+    <string name="remote_key">Súkromný kľúč</string>
+    <string name="remote_token">Prístupový token</string>
+    <string name="remote_login">Uložiť šifrované prihlasovacie údaje</string>
+    <string name="remote_forget">Zabudnúť uložené prihlasovacie údaje?</string>
+</resources>

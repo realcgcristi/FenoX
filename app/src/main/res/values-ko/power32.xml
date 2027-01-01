@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">파일 도구</string>
+  <string name="go_path">폴더로 이동</string>
+  <string name="select_pattern">패턴으로 선택</string>
+  <string name="list_export">파일 목록 내보내기</string>
+  <string name="file_links">파일 링크</string>
+  <string name="time_edit">타임스탬프 변경</string>
+  <string name="side_compare">폴더 비교</string>
+  <string name="menu_order">작업 맞춤설정</string>
+  <string name="saved_groups">북마크 그룹</string>
+  <string name="merge_three">3방향 병합</string>
+  <string name="references">연결된 파일</string>
+  <string name="mtp_empty">파일 전송 모드로 카메라나 휴대전화를 연결하세요</string>
+  <string name="hardlink">하드 링크</string>
+  <string name="hex_insert">바이트 삽입</string>
+  <string name="save_query">쿼리 실행</string>
+  <string name="base_copy">원본</string>
+  <string name="field">열</string>
+  <string name="offline_packs">오프라인 팩</string>
+  <string name="backup_target">백업 폴더</string>
+</resources>

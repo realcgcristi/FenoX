@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Alati za datoteke</string>
+  <string name="go_path">Idi u folder</string>
+  <string name="select_pattern">Odaberi prema uzorku</string>
+  <string name="list_export">Izvezi spisak datoteka</string>
+  <string name="file_links">Veze do datoteka</string>
+  <string name="time_edit">Promijeni vremenske oznake</string>
+  <string name="side_compare">Uporedi foldere</string>
+  <string name="menu_order">Prilagodi radnje</string>
+  <string name="saved_groups">Grupe oznaka</string>
+  <string name="merge_three">Trostruko spajanje</string>
+  <string name="references">Povezane datoteke</string>
+  <string name="mtp_empty">Povežite kameru ili telefon u načinu prijenosa datoteka</string>
+  <string name="hardlink">Čvrsta veza</string>
+  <string name="hex_insert">Umetni bajtove</string>
+  <string name="save_query">Pokreni upit</string>
+  <string name="base_copy">Original</string>
+  <string name="field">Kolona</string>
+  <string name="offline_packs">Vanmrežni paketi</string>
+  <string name="backup_target">Folder za sigurnosne kopije</string>
+</resources>

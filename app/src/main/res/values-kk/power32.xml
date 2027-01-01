@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Файл құралдары</string>
+  <string name="go_path">Қалтаға өту</string>
+  <string name="select_pattern">Үлгі бойынша таңдау</string>
+  <string name="list_export">Файлдар тізімін экспорттау</string>
+  <string name="file_links">Файл сілтемелері</string>
+  <string name="time_edit">Уақыт белгілерін өзгерту</string>
+  <string name="side_compare">Қалталарды салыстыру</string>
+  <string name="menu_order">Әрекеттерді реттеу</string>
+  <string name="saved_groups">Бетбелгі топтары</string>
+  <string name="merge_three">Үш жақты біріктіру</string>
+  <string name="references">Байланыстырылған файлдар</string>
+  <string name="mtp_empty">Камераны немесе телефонды файл тасымалдау режимінде қосыңыз</string>
+  <string name="hardlink">Қатаң сілтеме</string>
+  <string name="hex_insert">Байттарды кірістіру</string>
+  <string name="save_query">Сұрауды орындау</string>
+  <string name="base_copy">Түпнұсқа</string>
+  <string name="field">Баған</string>
+  <string name="offline_packs">Офлайн топтамалар</string>
+  <string name="backup_target">Сақтық көшірме қалтасы</string>
+</resources>

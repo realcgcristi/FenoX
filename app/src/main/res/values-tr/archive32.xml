@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Arşiv araçları</string>
+  <string name="archive_portable">Taşınabilir kasa</string>
+  <string name="archive_split">Dosyayı böl</string>
+  <string name="archive_join">Parçaları birleştir</string>
+  <string name="archive_repair">ZIP arşivinden sağlam dosyaları kurtar</string>
+  <string name="package_export">APK’yı dışa aktar</string>
+  <string name="package_install">APK dosyalarını yükle</string>
+</resources>

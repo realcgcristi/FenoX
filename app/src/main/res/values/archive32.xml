@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="archive_tools">Archive tools</string>
+  <string name="archive_portable">Portable vault</string>
+  <string name="archive_split">Split file</string>
+  <string name="archive_join">Join parts</string>
+  <string name="archive_repair">Recover intact ZIP entries</string>
+  <string name="package_export">Export APK</string>
+  <string name="package_install">Install APKs</string>
+</resources>

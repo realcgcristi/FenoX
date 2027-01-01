@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Медийно студио</string>
+  <string name="studio_library">Музикална библиотека</string>
+  <string name="studio_wave">Редактор на звукови вълни</string>
+  <string name="studio_fade">Плавно усилване и затихване</string>
+  <string name="studio_match">За обединяване на записи са нужни еднаква честота на дискретизация и еднакъв брой канали.</string>
+  <string name="studio_translate">Превод на субтитрите</string>
+  <string name="studio_model">Изтеглете езиковите пакети през Wi-Fi. Преводът се извършва на това устройство.</string>
+  <string name="studio_labels">Показване на времеви маркери</string>
+  <string name="studio_fonts">Преглед на шрифта</string>
+  <string name="studio_sheet">Редактиране на страницата</string>
+  <string name="studio_reversed">Обратен ред на кадрите</string>
+  <string name="studio_lock">Защита на PDF</string>
+  <string name="studio_cast">Предаване към екран</string>
+  <string name="studio_receiver">Изберете надеждно устройство в мрежата си. Споделянето спира, когато затворите този прозорец.</string>
+</resources>

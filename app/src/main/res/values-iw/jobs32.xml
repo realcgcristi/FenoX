@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">העתקות במקביל</string>
+  <string name="backup_keep">מספר הגיבויים לשמירה</string>
+</resources>

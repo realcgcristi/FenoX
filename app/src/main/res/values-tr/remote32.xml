@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Yakındaki sunucuları bul</string>
+    <string name="remote_key">Özel anahtar</string>
+    <string name="remote_token">Erişim jetonu</string>
+    <string name="remote_login">Oturum açma bilgilerini şifreleyerek kaydet</string>
+    <string name="remote_forget">Kayıtlı oturum açma bilgileri unutulsun mu?</string>
+</resources>

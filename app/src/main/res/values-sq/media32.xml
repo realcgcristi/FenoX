@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Studio mediatike</string>
+  <string name="studio_library">Biblioteka e muzikës</string>
+  <string name="studio_wave">Redaktuesi i formës së valës</string>
+  <string name="studio_fade">Rritje dhe ulje graduale e zërit</string>
+  <string name="studio_match">Për të bashkuar pjesët, frekuenca e kampionimit dhe numri i kanaleve duhet të përputhen.</string>
+  <string name="studio_translate">Përkthe titrat</string>
+  <string name="studio_model">Shkarko paketat gjuhësore përmes Wi-Fi. Përkthimi bëhet në këtë pajisje.</string>
+  <string name="studio_labels">Shfaq shenjat kohore</string>
+  <string name="studio_fonts">Pamja paraprake e shkronjave</string>
+  <string name="studio_sheet">Redakto këtë faqe</string>
+  <string name="studio_reversed">Kthe rendin e kuadrove</string>
+  <string name="studio_lock">Mbro PDF-në</string>
+  <string name="studio_cast">Transmeto në ekran</string>
+  <string name="studio_receiver">Zgjidh një pajisje të besuar në rrjetin tënd. Ndarja ndalon kur mbyll këtë dritare.</string>
+</resources>

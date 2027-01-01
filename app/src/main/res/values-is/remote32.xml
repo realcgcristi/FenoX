@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Finna netþjóna í nágrenninu</string>
+    <string name="remote_key">Einkalykill</string>
+    <string name="remote_token">Aðgangsteikn</string>
+    <string name="remote_login">Vista innskráningarupplýsingar dulkóðaðar</string>
+    <string name="remote_forget">Gleyma vistuðum innskráningarupplýsingum?</string>
+</resources>

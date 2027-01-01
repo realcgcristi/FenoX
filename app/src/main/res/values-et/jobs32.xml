@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Paralleelsed kopeerimised</string>
+  <string name="backup_keep">Säilitatavate varukoopiate arv</string>
+</resources>

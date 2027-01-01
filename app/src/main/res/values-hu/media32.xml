@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Médiastúdió</string>
+  <string name="studio_library">Zenekönyvtár</string>
+  <string name="studio_wave">Hullámforma-szerkesztő</string>
+  <string name="studio_fade">Fokozatos fel- és lehalkítás</string>
+  <string name="studio_match">Csak azonos mintavételi frekvenciájú és csatornaszámú hangsávok egyesíthetők.</string>
+  <string name="studio_translate">Feliratok fordítása</string>
+  <string name="studio_model">A nyelvi csomagokat Wi-Fi-n töltheted le. A fordítás ezen az eszközön történik.</string>
+  <string name="studio_labels">Időbélyegek megjelenítése</string>
+  <string name="studio_fonts">Betűtípus előnézete</string>
+  <string name="studio_sheet">Oldal szerkesztése</string>
+  <string name="studio_reversed">Képkockák sorrendjének megfordítása</string>
+  <string name="studio_lock">PDF védelme</string>
+  <string name="studio_cast">Átküldés képernyőre</string>
+  <string name="studio_receiver">Válassz megbízható eszközt a hálózatodon. Az ablak bezárásával leáll a megosztás.</string>
+</resources>

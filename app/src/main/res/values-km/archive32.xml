@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">ឧបករណ៍បណ្ណសារ</string>
+  <string name="archive_portable">ទូសុវត្ថិភាពចល័ត</string>
+  <string name="archive_split">បំបែកឯកសារ</string>
+  <string name="archive_join">បញ្ចូលផ្នែកចូលគ្នា</string>
+  <string name="archive_repair">ស្ដារឯកសារដែលមិនខូចពី ZIP</string>
+  <string name="package_export">នាំចេញ APK</string>
+  <string name="package_install">ដំឡើងឯកសារ APK</string>
+</resources>

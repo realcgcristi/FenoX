@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">आर्काइव के टूल</string>
+  <string name="archive_portable">पोर्टेबल वॉल्ट</string>
+  <string name="archive_split">फ़ाइल के हिस्से करें</string>
+  <string name="archive_join">हिस्से जोड़ें</string>
+  <string name="archive_repair">ZIP से सही-सलामत फ़ाइलें वापस पाएँ</string>
+  <string name="package_export">APK एक्सपोर्ट करें</string>
+  <string name="package_install">APK फ़ाइलें इंस्टॉल करें</string>
+</resources>

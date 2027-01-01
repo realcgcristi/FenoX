@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Mga sabay na pagkopya</string>
+  <string name="backup_keep">Bilang ng mga backup na itatago</string>
+</resources>

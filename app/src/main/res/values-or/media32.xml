@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">ମିଡିଆ ଷ୍ଟୁଡିଓ</string>
+  <string name="studio_library">ସଙ୍ଗୀତ ଲାଇବ୍ରେରୀ</string>
+  <string name="studio_wave">ତରଙ୍ଗରୂପ ସମ୍ପାଦକ</string>
+  <string name="studio_fade">ଧୀରେ ଧୀରେ ଶବ୍ଦ ବଢ଼ାନ୍ତୁ ଓ କମାନ୍ତୁ</string>
+  <string name="studio_match">ଟ୍ରାକ୍ ଯୋଡ଼ିବାକୁ ସାମ୍ପଲ୍ ହାର ଓ ଚ୍ୟାନେଲ୍ ସଂଖ୍ୟା ସମାନ ହେବା ଦରକାର।</string>
+  <string name="studio_translate">ସବ୍‌ଟାଇଟଲ୍ ଅନୁବାଦ କରନ୍ତୁ</string>
+  <string name="studio_model">Wi-Fi ମାଧ୍ୟମରେ ଭାଷା ପ୍ୟାକ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ। ଅନୁବାଦ ଏହି ଡିଭାଇସ୍‌ରେ ହୁଏ।</string>
+  <string name="studio_labels">ସମୟ ଚିହ୍ନ ଦେଖାନ୍ତୁ</string>
+  <string name="studio_fonts">ଫଣ୍ଟର ପୂର୍ବାବଲୋକନ</string>
+  <string name="studio_sheet">ଏହି ପୃଷ୍ଠା ସମ୍ପାଦନା କରନ୍ତୁ</string>
+  <string name="studio_reversed">ଫ୍ରେମ୍‌ର କ୍ରମ ଓଲଟାନ୍ତୁ</string>
+  <string name="studio_lock">PDF ସୁରକ୍ଷିତ କରନ୍ତୁ</string>
+  <string name="studio_cast">ସ୍କ୍ରିନକୁ କାଷ୍ଟ କରନ୍ତୁ</string>
+  <string name="studio_receiver">ଆପଣଙ୍କ ନେଟୱର୍କରେ ଏକ ବିଶ୍ୱସ୍ତ ଡିଭାଇସ୍ ବାଛନ୍ତୁ। ଏହି ୱିଣ୍ଡୋ ବନ୍ଦ କଲେ ସେୟାର୍ କରିବା ବନ୍ଦ ହେବ।</string>
+</resources>

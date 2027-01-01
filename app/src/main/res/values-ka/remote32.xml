@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">ახლომდებარე სერვერების ძიება</string>
+    <string name="remote_key">პირადი გასაღები</string>
+    <string name="remote_token">წვდომის ჟეტონი</string>
+    <string name="remote_login">შესვლის მონაცემების დაშიფრულად შენახვა</string>
+    <string name="remote_forget">წაიშალოს შესვლის შენახული მონაცემები?</string>
+</resources>

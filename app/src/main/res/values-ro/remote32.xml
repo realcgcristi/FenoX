@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Caută servere în apropiere</string>
+    <string name="remote_key">Cheie privată</string>
+    <string name="remote_token">Token de acces</string>
+    <string name="remote_login">Salvează datele de conectare criptate</string>
+    <string name="remote_forget">Ștergi datele de conectare salvate?</string>
+</resources>

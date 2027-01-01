@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Filverktyg</string>
+  <string name="go_path">Gå till mapp</string>
+  <string name="select_pattern">Markera efter mönster</string>
+  <string name="list_export">Exportera fillista</string>
+  <string name="file_links">Fillänkar</string>
+  <string name="time_edit">Ändra tidsstämplar</string>
+  <string name="side_compare">Jämför mappar</string>
+  <string name="menu_order">Anpassa åtgärder</string>
+  <string name="saved_groups">Bokmärkesgrupper</string>
+  <string name="merge_three">Trevägssammanslagning</string>
+  <string name="references">Länkade filer</string>
+  <string name="mtp_empty">Anslut en kamera eller telefon i filöverföringsläge</string>
+  <string name="hardlink">Hård länk</string>
+  <string name="hex_insert">Infoga byte</string>
+  <string name="save_query">Kör fråga</string>
+  <string name="base_copy">Original</string>
+  <string name="field">Kolumn</string>
+  <string name="offline_packs">Offlinepaket</string>
+  <string name="backup_target">Mapp för säkerhetskopior</string>
+</resources>

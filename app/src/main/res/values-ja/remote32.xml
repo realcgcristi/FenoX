@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">近くのサーバーを検索</string>
+    <string name="remote_key">秘密鍵</string>
+    <string name="remote_token">アクセストークン</string>
+    <string name="remote_login">ログイン情報を暗号化して保存</string>
+    <string name="remote_forget">保存したログイン情報を削除しますか？</string>
+</resources>

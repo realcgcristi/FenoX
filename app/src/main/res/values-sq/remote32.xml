@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Gjej serverë pranë</string>
+    <string name="remote_key">Çelësi privat</string>
+    <string name="remote_token">Tokeni i qasjes</string>
+    <string name="remote_login">Ruaj të dhënat e hyrjes të enkriptuara</string>
+    <string name="remote_forget">Të harrohen të dhënat e ruajtura të hyrjes?</string>
+</resources>

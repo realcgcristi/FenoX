@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">কাছাকাছি সার্ভার খুঁজুন</string>
+    <string name="remote_key">ব্যক্তিগত কী</string>
+    <string name="remote_token">অ্যাক্সেস টোকেন</string>
+    <string name="remote_login">লগইনের তথ্য এনক্রিপ্ট করে সংরক্ষণ করুন</string>
+    <string name="remote_forget">সংরক্ষিত লগইন তথ্য মুছে ফেলবেন?</string>
+</resources>

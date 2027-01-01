@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Алатке за датотеке</string>
+  <string name="go_path">Иди у фасциклу</string>
+  <string name="select_pattern">Изабери по обрасцу</string>
+  <string name="list_export">Извези листу датотека</string>
+  <string name="file_links">Везе ка датотекама</string>
+  <string name="time_edit">Промени временске ознаке</string>
+  <string name="side_compare">Упореди фасцикле</string>
+  <string name="menu_order">Прилагоди радње</string>
+  <string name="saved_groups">Групе обележивача</string>
+  <string name="merge_three">Троструко спајање</string>
+  <string name="references">Повезане датотеке</string>
+  <string name="mtp_empty">Повежите камеру или телефон у режиму преноса датотека</string>
+  <string name="hardlink">Чврста веза</string>
+  <string name="hex_insert">Уметни бајтове</string>
+  <string name="save_query">Покрени упит</string>
+  <string name="base_copy">Оригинал</string>
+  <string name="field">Колона</string>
+  <string name="offline_packs">Пакети за рад ван мреже</string>
+  <string name="backup_target">Фасцикла за резервне копије</string>
+</resources>

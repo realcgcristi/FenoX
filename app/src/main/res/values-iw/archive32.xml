@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">כלי ארכיון</string>
+  <string name="archive_portable">כספת ניידת</string>
+  <string name="archive_split">פיצול קובץ</string>
+  <string name="archive_join">חיבור חלקים</string>
+  <string name="archive_repair">שחזור קבצים תקינים מארכיון ZIP</string>
+  <string name="package_export">ייצוא APK</string>
+  <string name="package_install">התקנת קובצי APK</string>
+</resources>

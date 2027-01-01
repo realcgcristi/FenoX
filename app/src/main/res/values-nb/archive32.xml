@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Arkivverktøy</string>
+  <string name="archive_portable">Bærbart hvelv</string>
+  <string name="archive_split">Del opp fil</string>
+  <string name="archive_join">Slå sammen deler</string>
+  <string name="archive_repair">Gjenopprett intakte filer fra ZIP-arkivet</string>
+  <string name="package_export">Eksporter APK</string>
+  <string name="package_install">Installer APK-filer</string>
+</resources>

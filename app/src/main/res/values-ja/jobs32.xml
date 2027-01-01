@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">同時コピー数</string>
+  <string name="backup_keep">保持するバックアップ数</string>
+</resources>

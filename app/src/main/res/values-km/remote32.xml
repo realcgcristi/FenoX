@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">ស្វែងរកម៉ាស៊ីនមេនៅក្បែរ</string>
+    <string name="remote_key">សោឯកជន</string>
+    <string name="remote_token">ថូខឹនចូលប្រើ</string>
+    <string name="remote_login">រក្សាទុកព័ត៌មានចូលដោយអ៊ិនគ្រីប</string>
+    <string name="remote_forget">លុបព័ត៌មានចូលដែលបានរក្សាទុក?</string>
+</resources>

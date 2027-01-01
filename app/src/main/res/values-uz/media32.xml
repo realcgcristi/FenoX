@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Media studiyasi</string>
+  <string name="studio_library">Musiqa kutubxonasi</string>
+  <string name="studio_wave">Ovoz to‘lqini muharriri</string>
+  <string name="studio_fade">Ovozni asta-sekin oshirish va pasaytirish</string>
+  <string name="studio_match">Treklarni birlashtirish uchun namuna olish chastotasi va kanallar soni bir xil bo‘lishi kerak.</string>
+  <string name="studio_translate">Subtitrlarni tarjima qilish</string>
+  <string name="studio_model">Til paketlarini Wi-Fi orqali yuklab oling. Tarjima shu qurilmada bajariladi.</string>
+  <string name="studio_labels">Vaqt belgilarini ko‘rsatish</string>
+  <string name="studio_fonts">Shriftni oldindan ko‘rish</string>
+  <string name="studio_sheet">Bu sahifani tahrirlash</string>
+  <string name="studio_reversed">Kadrlar tartibini teskarilash</string>
+  <string name="studio_lock">PDF faylni himoyalash</string>
+  <string name="studio_cast">Ekranga uzatish</string>
+  <string name="studio_receiver">Tarmog‘ingizdagi ishonchli qurilmani tanlang. Bu oynani yopganingizda ulashish to‘xtaydi.</string>
+</resources>

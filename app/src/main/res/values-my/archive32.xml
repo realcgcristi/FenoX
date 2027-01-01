@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">ဖိုင်တွဲချုံ့ ကိရိယာများ</string>
+  <string name="archive_portable">သယ်ဆောင်ရလွယ်သော ဖိုင်လုံခြုံခန်း</string>
+  <string name="archive_split">ဖိုင်ခွဲရန်</string>
+  <string name="archive_join">အပိုင်းများ ပေါင်းရန်</string>
+  <string name="archive_repair">ZIP မှ မပျက်စီးသေးသော ဖိုင်များကို ပြန်ယူရန်</string>
+  <string name="package_export">APK ထုတ်ယူရန်</string>
+  <string name="package_install">APK ဖိုင်များ ထည့်သွင်းရန်</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Miðlastúdíó</string>
+  <string name="studio_library">Tónlistarsafn</string>
+  <string name="studio_wave">Bylgjuformaritill</string>
+  <string name="studio_fade">Hækka og lækka hljóð smám saman</string>
+  <string name="studio_match">Til að sameina lög þurfa þau að hafa sömu sýnatökutíðni og jafnmargar rásir.</string>
+  <string name="studio_translate">Þýða skjátexta</string>
+  <string name="studio_model">Sæktu tungumálapakka um Wi-Fi. Þýðingin fer fram í þessu tæki.</string>
+  <string name="studio_labels">Sýna tímastimpla</string>
+  <string name="studio_fonts">Forskoðun leturs</string>
+  <string name="studio_sheet">Breyta þessari síðu</string>
+  <string name="studio_reversed">Snúa röð ramma við</string>
+  <string name="studio_lock">Vernda PDF</string>
+  <string name="studio_cast">Varpa á skjá</string>
+  <string name="studio_receiver">Veldu tæki sem þú treystir á netinu þínu. Deilingu lýkur þegar glugganum er lokað.</string>
+</resources>

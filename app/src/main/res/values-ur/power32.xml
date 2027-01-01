@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">فائل ٹولز</string>
+  <string name="go_path">فولڈر میں جائیں</string>
+  <string name="select_pattern">پیٹرن کے مطابق منتخب کریں</string>
+  <string name="list_export">فائلوں کی فہرست برآمد کریں</string>
+  <string name="file_links">فائل کے لنکس</string>
+  <string name="time_edit">ٹائم اسٹیمپ تبدیل کریں</string>
+  <string name="side_compare">فولڈرز کا موازنہ کریں</string>
+  <string name="menu_order">کارروائیاں حسب پسند بنائیں</string>
+  <string name="saved_groups">بک مارک گروپس</string>
+  <string name="merge_three">تین ورژن یکجا کریں</string>
+  <string name="references">منسلک فائلیں</string>
+  <string name="mtp_empty">فائل منتقلی کے موڈ میں کیمرا یا فون منسلک کریں</string>
+  <string name="hardlink">ہارڈ لنک</string>
+  <string name="hex_insert">بائٹس داخل کریں</string>
+  <string name="save_query">استفسار چلائیں</string>
+  <string name="base_copy">اصل</string>
+  <string name="field">کالم</string>
+  <string name="offline_packs">آف لائن پیک</string>
+  <string name="backup_target">بیک اپ فولڈر</string>
+</resources>

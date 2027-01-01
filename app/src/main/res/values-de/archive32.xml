@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Archivwerkzeuge</string>
+  <string name="archive_portable">Portabler Tresor</string>
+  <string name="archive_split">Datei aufteilen</string>
+  <string name="archive_join">Teile zusammenfügen</string>
+  <string name="archive_repair">Intakte Dateien aus ZIP-Archiv retten</string>
+  <string name="package_export">APK exportieren</string>
+  <string name="package_install">APKs installieren</string>
+</resources>

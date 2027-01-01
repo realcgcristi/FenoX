@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Servers in de buurt zoeken</string>
+    <string name="remote_key">Privésleutel</string>
+    <string name="remote_token">Toegangstoken</string>
+    <string name="remote_login">Inloggegevens versleuteld opslaan</string>
+    <string name="remote_forget">Opgeslagen inloggegevens vergeten?</string>
+</resources>

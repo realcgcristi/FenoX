@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Finn tjenere i nærheten</string>
+    <string name="remote_key">Privat nøkkel</string>
+    <string name="remote_token">Tilgangstoken</string>
+    <string name="remote_login">Lagre kryptert påloggingsinformasjon</string>
+    <string name="remote_forget">Glem lagret påloggingsinformasjon?</string>
+</resources>

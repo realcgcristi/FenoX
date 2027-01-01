@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Файлын хэрэгслүүд</string>
+  <string name="go_path">Хавтас руу очих</string>
+  <string name="select_pattern">Загвараар сонгох</string>
+  <string name="list_export">Файлын жагсаалтыг экспортлох</string>
+  <string name="file_links">Файлын холбоосууд</string>
+  <string name="time_edit">Цагийн тэмдэглэгээг өөрчлөх</string>
+  <string name="side_compare">Хавтаснуудыг харьцуулах</string>
+  <string name="menu_order">Үйлдлүүдийг тохируулах</string>
+  <string name="saved_groups">Хавчуургын бүлгүүд</string>
+  <string name="merge_three">Гурван хувилбарыг нэгтгэх</string>
+  <string name="references">Холбогдсон файлууд</string>
+  <string name="mtp_empty">Камер эсвэл утсаа файл дамжуулах горимоор холбоно уу</string>
+  <string name="hardlink">Хатуу холбоос</string>
+  <string name="hex_insert">Байт оруулах</string>
+  <string name="save_query">Асуулга ажиллуулах</string>
+  <string name="base_copy">Эх хувь</string>
+  <string name="field">Багана</string>
+  <string name="offline_packs">Офлайн багцууд</string>
+  <string name="backup_target">Нөөц хуулбарын хавтас</string>
+</resources>

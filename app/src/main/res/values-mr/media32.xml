@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">मीडिया स्टुडिओ</string>
+  <string name="studio_library">संगीत लायब्ररी</string>
+  <string name="studio_wave">तरंगरूप संपादक</string>
+  <string name="studio_fade">आवाज हळूहळू वाढवा आणि कमी करा</string>
+  <string name="studio_match">ट्रॅक जोडण्यासाठी सॅम्पल रेट आणि चॅनेलची संख्या समान असावी लागते.</string>
+  <string name="studio_translate">उपशीर्षकांचे भाषांतर करा</string>
+  <string name="studio_model">Wi-Fi वरून भाषा पॅक डाउनलोड करा. भाषांतर याच डिव्हाइसवर होते.</string>
+  <string name="studio_labels">टाइमस्टॅम्प दाखवा</string>
+  <string name="studio_fonts">फॉन्टचे पूर्वावलोकन</string>
+  <string name="studio_sheet">हे पृष्ठ संपादित करा</string>
+  <string name="studio_reversed">फ्रेमचा क्रम उलट करा</string>
+  <string name="studio_lock">PDF संरक्षित करा</string>
+  <string name="studio_cast">स्क्रीनवर कास्ट करा</string>
+  <string name="studio_receiver">तुमच्या नेटवर्कवरील विश्वासार्ह डिव्हाइस निवडा. ही विंडो बंद केल्यावर शेअर करणे थांबेल.</string>
+</resources>

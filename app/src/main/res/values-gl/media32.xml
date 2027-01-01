@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Estudio multimedia</string>
+  <string name="studio_library">Biblioteca de música</string>
+  <string name="studio_wave">Editor de forma de onda</string>
+  <string name="studio_fade">Entrada e saída graduais</string>
+  <string name="studio_match">Para unir pistas, deben coincidir a frecuencia de mostraxe e o número de canles.</string>
+  <string name="studio_translate">Traducir subtítulos</string>
+  <string name="studio_model">Descarga os paquetes de idiomas por Wi-Fi. A tradución faise neste dispositivo.</string>
+  <string name="studio_labels">Amosar marcas de tempo</string>
+  <string name="studio_fonts">Vista previa do tipo de letra</string>
+  <string name="studio_sheet">Editar esta páxina</string>
+  <string name="studio_reversed">Inverter a orde dos fotogramas</string>
+  <string name="studio_lock">Protexer o PDF</string>
+  <string name="studio_cast">Transmitir a unha pantalla</string>
+  <string name="studio_receiver">Escolle un dispositivo de confianza na túa rede. Ao pechar esta xanela deterase a transmisión.</string>
+</resources>

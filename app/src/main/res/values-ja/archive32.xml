@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">アーカイブツール</string>
+  <string name="archive_portable">ポータブル保管庫</string>
+  <string name="archive_split">ファイルを分割</string>
+  <string name="archive_join">分割ファイルを結合</string>
+  <string name="archive_repair">ZIP 内の破損していないファイルを復元</string>
+  <string name="package_export">APK をエクスポート</string>
+  <string name="package_install">APK をインストール</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Media studiyası</string>
+  <string name="studio_library">Musiqi kitabxanası</string>
+  <string name="studio_wave">Səs dalğası redaktoru</string>
+  <string name="studio_fade">Səsi tədricən artır və azalt</string>
+  <string name="studio_match">Trekləri birləşdirmək üçün diskretləşdirmə tezliyi və kanal sayı eyni olmalıdır.</string>
+  <string name="studio_translate">Altyazıları tərcümə et</string>
+  <string name="studio_model">Dil paketlərini Wi-Fi ilə endirin. Tərcümə bu cihazda aparılır.</string>
+  <string name="studio_labels">Vaxt nişanlarını göstər</string>
+  <string name="studio_fonts">Şriftə önbaxış</string>
+  <string name="studio_sheet">Bu səhifəni redaktə et</string>
+  <string name="studio_reversed">Kadrları tərs sırala</string>
+  <string name="studio_lock">PDF-i qoru</string>
+  <string name="studio_cast">Ekrana yayımla</string>
+  <string name="studio_receiver">Şəbəkənizdə etibar etdiyiniz cihazı seçin. Bu pəncərəni bağlayanda paylaşım dayanır.</string>
+</resources>

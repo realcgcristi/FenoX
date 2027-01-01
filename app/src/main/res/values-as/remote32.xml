@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">ওচৰৰ ছাৰ্ভাৰ বিচাৰক</string>
+    <string name="remote_key">ব্যক্তিগত কী</string>
+    <string name="remote_token">প্ৰৱেশ টোকেন</string>
+    <string name="remote_login">লগইনৰ তথ্য এনক্ৰিপ্ট কৰি সংৰক্ষণ কৰক</string>
+    <string name="remote_forget">সংৰক্ষিত লগইনৰ তথ্য আঁতৰাবনে?</string>
+</resources>

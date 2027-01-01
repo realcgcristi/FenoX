@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Isitudiyo semidiya</string>
+  <string name="studio_library">Ilabhulali yomculo</string>
+  <string name="studio_wave">Umhleli wamagagasi omsindo</string>
+  <string name="studio_fade">Khuphula futhi wehlise umsindo kancane</string>
+  <string name="studio_match">Ukuhlanganisa amathrekhi kudinga isilinganiso samasampula nenani lamashaneli okufanayo.</string>
+  <string name="studio_translate">Humusha imibhalo engezansi</string>
+  <string name="studio_model">Landa amaphakethe ezilimi nge-Wi-Fi. Ukuhumusha kwenzeka kule divayisi.</string>
+  <string name="studio_labels">Bonisa izimpawu zesikhathi</string>
+  <string name="studio_fonts">Buka kuqala ifonti</string>
+  <string name="studio_sheet">Hlela leli khasi</string>
+  <string name="studio_reversed">Hlehlisa ukuhleleka kwamafreyimu</string>
+  <string name="studio_lock">Vikela i-PDF</string>
+  <string name="studio_cast">Sakaza esikrinini</string>
+  <string name="studio_receiver">Khetha idivayisi oyethembayo kunethiwekhi yakho. Ukwabelana kuyama uma uvala leli windi.</string>
+</resources>

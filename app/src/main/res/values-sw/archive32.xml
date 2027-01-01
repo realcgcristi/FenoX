@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Zana za kumbukumbu</string>
+  <string name="archive_portable">Hifadhi salama inayobebeka</string>
+  <string name="archive_split">Gawanya faili</string>
+  <string name="archive_join">Unganisha sehemu</string>
+  <string name="archive_repair">Rejesha faili zisizoharibika kutoka ZIP</string>
+  <string name="package_export">Hamisha APK</string>
+  <string name="package_install">Sakinisha faili za APK</string>
+</resources>

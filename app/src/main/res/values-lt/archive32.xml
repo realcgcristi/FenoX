@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Archyvų įrankiai</string>
+  <string name="archive_portable">Nešiojamasis seifas</string>
+  <string name="archive_split">Skaidyti failą</string>
+  <string name="archive_join">Sujungti dalis</string>
+  <string name="archive_repair">Atkurti nepažeistus ZIP archyvo failus</string>
+  <string name="package_export">Eksportuoti APK</string>
+  <string name="package_install">Įdiegti APK failus</string>
+</resources>

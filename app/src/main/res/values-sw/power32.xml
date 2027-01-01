@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Zana za faili</string>
+  <string name="go_path">Nenda kwenye folda</string>
+  <string name="select_pattern">Chagua kulingana na mchoro</string>
+  <string name="list_export">Hamisha orodha ya faili</string>
+  <string name="file_links">Viungo vya faili</string>
+  <string name="time_edit">Badilisha mihuri ya muda</string>
+  <string name="side_compare">Linganisha folda</string>
+  <string name="menu_order">Geuza vitendo kukufaa</string>
+  <string name="saved_groups">Vikundi vya vialamisho</string>
+  <string name="merge_three">Unganisha matoleo matatu</string>
+  <string name="references">Faili zilizounganishwa</string>
+  <string name="mtp_empty">Unganisha kamera au simu katika hali ya kuhamisha faili</string>
+  <string name="hardlink">Kiungo thabiti</string>
+  <string name="hex_insert">Ingiza baiti</string>
+  <string name="save_query">Tekeleza hoja</string>
+  <string name="base_copy">Asili</string>
+  <string name="field">Safu wima</string>
+  <string name="offline_packs">Vifurushi vya nje ya mtandao</string>
+  <string name="backup_target">Folda ya nakala rudufu</string>
+</resources>

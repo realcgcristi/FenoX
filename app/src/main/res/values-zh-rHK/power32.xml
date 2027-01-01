@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">檔案工具</string>
+  <string name="go_path">前往資料夾</string>
+  <string name="select_pattern">按模式選取</string>
+  <string name="list_export">匯出檔案清單</string>
+  <string name="file_links">檔案連結</string>
+  <string name="time_edit">更改時間戳記</string>
+  <string name="side_compare">比較資料夾</string>
+  <string name="menu_order">自訂操作</string>
+  <string name="saved_groups">書籤群組</string>
+  <string name="merge_three">三方合併</string>
+  <string name="references">已連結的檔案</string>
+  <string name="mtp_empty">請連接相機或手機，並開啟檔案傳輸模式</string>
+  <string name="hardlink">硬連結</string>
+  <string name="hex_insert">插入位元組</string>
+  <string name="save_query">執行查詢</string>
+  <string name="base_copy">原始版本</string>
+  <string name="field">欄</string>
+  <string name="offline_packs">離線套件</string>
+  <string name="backup_target">備份資料夾</string>
+</resources>

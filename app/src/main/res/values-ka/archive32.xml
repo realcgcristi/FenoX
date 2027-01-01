@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">არქივის ხელსაწყოები</string>
+  <string name="archive_portable">გადასატანი სეიფი</string>
+  <string name="archive_split">ფაილის დაყოფა</string>
+  <string name="archive_join">ნაწილების გაერთიანება</string>
+  <string name="archive_repair">ZIP არქივიდან დაუზიანებელი ფაილების აღდგენა</string>
+  <string name="package_export">APK-ის ექსპორტი</string>
+  <string name="package_install">APK ფაილების დაყენება</string>
+</resources>

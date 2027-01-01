@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Bestandshulpmiddelen</string>
+  <string name="go_path">Naar map gaan</string>
+  <string name="select_pattern">Selecteren op patroon</string>
+  <string name="list_export">Bestandslijst exporteren</string>
+  <string name="file_links">Bestandskoppelingen</string>
+  <string name="time_edit">Tijdstempels wijzigen</string>
+  <string name="side_compare">Mappen vergelijken</string>
+  <string name="menu_order">Acties aanpassen</string>
+  <string name="saved_groups">Bladwijzergroepen</string>
+  <string name="merge_three">Driewegsamenvoeging</string>
+  <string name="references">Gekoppelde bestanden</string>
+  <string name="mtp_empty">Sluit een camera of telefoon aan in de modus voor bestandsoverdracht</string>
+  <string name="hardlink">Harde koppeling</string>
+  <string name="hex_insert">Bytes invoegen</string>
+  <string name="save_query">Query uitvoeren</string>
+  <string name="base_copy">Origineel</string>
+  <string name="field">Kolom</string>
+  <string name="offline_packs">Offlinepakketten</string>
+  <string name="backup_target">Back-upmap</string>
+</resources>

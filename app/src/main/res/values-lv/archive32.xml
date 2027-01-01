@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Arhīvu rīki</string>
+  <string name="archive_portable">Pārnēsājams seifs</string>
+  <string name="archive_split">Sadalīt failu</string>
+  <string name="archive_join">Apvienot daļas</string>
+  <string name="archive_repair">Atgūt nebojātos failus no ZIP arhīva</string>
+  <string name="package_export">Eksportēt APK</string>
+  <string name="package_install">Instalēt APK failus</string>
+</resources>

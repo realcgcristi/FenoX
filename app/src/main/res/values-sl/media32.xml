@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Predstavnostni studio</string>
+  <string name="studio_library">Glasbena knjižnica</string>
+  <string name="studio_wave">Urejevalnik valovne oblike</string>
+  <string name="studio_fade">Postopna okrepitev in pojemanje zvoka</string>
+  <string name="studio_match">Za združevanje skladb se morata frekvenca vzorčenja in število kanalov ujemati.</string>
+  <string name="studio_translate">Prevedi podnapise</string>
+  <string name="studio_model">Prenesite jezikovne pakete prek omrežja Wi-Fi. Prevajanje poteka v tej napravi.</string>
+  <string name="studio_labels">Prikaži časovne oznake</string>
+  <string name="studio_fonts">Predogled pisave</string>
+  <string name="studio_sheet">Uredi to stran</string>
+  <string name="studio_reversed">Obrni vrstni red sličic</string>
+  <string name="studio_lock">Zaščiti PDF</string>
+  <string name="studio_cast">Predvajaj na zaslonu</string>
+  <string name="studio_receiver">Izberite zaupanja vredno napravo v svojem omrežju. Ko zaprete to okno, se deljenje ustavi.</string>
+</resources>

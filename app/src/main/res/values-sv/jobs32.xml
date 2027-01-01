@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Samtidiga kopieringar</string>
+  <string name="backup_keep">Antal säkerhetskopior att behålla</string>
+</resources>

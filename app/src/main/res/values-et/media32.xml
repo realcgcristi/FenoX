@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Meediastuudio</string>
+  <string name="studio_library">Muusikakogu</string>
+  <string name="studio_wave">Lainekuju redaktor</string>
+  <string name="studio_fade">Heli sujuv tugevnemine ja vaibumine</string>
+  <string name="studio_match">Radade ühendamiseks peavad diskreetimissagedus ja kanalite arv kattuma.</string>
+  <string name="studio_translate">Tõlgi subtiitrid</string>
+  <string name="studio_model">Laadi keelepaketid alla Wi-Fi kaudu. Tõlkimine toimub selles seadmes.</string>
+  <string name="studio_labels">Näita ajatempleid</string>
+  <string name="studio_fonts">Fondi eelvaade</string>
+  <string name="studio_sheet">Muuda seda lehte</string>
+  <string name="studio_reversed">Pööra kaadrite järjekord ümber</string>
+  <string name="studio_lock">Kaitse PDF-i</string>
+  <string name="studio_cast">Edasta ekraanile</string>
+  <string name="studio_receiver">Vali oma võrgust usaldusväärne seade. Akna sulgemine lõpetab jagamise.</string>
+</resources>

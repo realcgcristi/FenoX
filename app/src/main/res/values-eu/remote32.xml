@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Bilatu inguruko zerbitzariak</string>
+    <string name="remote_key">Gako pribatua</string>
+    <string name="remote_token">Sarbide-tokena</string>
+    <string name="remote_login">Gorde saioa hasteko datuak zifratuta</string>
+    <string name="remote_forget">Ahaztu gordetako saio-hasierako datuak?</string>
+</resources>

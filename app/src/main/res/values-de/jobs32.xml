@@ -1,0 +1,4 @@
+<resources>
+  <string name="parallel_files">Parallele Kopiervorgänge</string>
+  <string name="backup_keep">Aufzubewahrende Sicherungen</string>
+</resources>

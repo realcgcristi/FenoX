@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">Rechercher des serveurs à proximité</string>
+    <string name="remote_key">Clé privée</string>
+    <string name="remote_token">Jeton d’accès</string>
+    <string name="remote_login">Enregistrer les identifiants chiffrés</string>
+    <string name="remote_forget">Oublier les identifiants enregistrés ?</string>
+</resources>

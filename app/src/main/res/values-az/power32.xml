@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">Fayl alətləri</string>
+  <string name="go_path">Qovluğa keç</string>
+  <string name="select_pattern">Şablona görə seç</string>
+  <string name="list_export">Fayl siyahısını ixrac et</string>
+  <string name="file_links">Fayl keçidləri</string>
+  <string name="time_edit">Vaxt damğalarını dəyiş</string>
+  <string name="side_compare">Qovluqları müqayisə et</string>
+  <string name="menu_order">Əməliyyatları fərdiləşdir</string>
+  <string name="saved_groups">Əlfəcin qrupları</string>
+  <string name="merge_three">Üçtərəfli birləşdirmə</string>
+  <string name="references">Əlaqəli fayllar</string>
+  <string name="mtp_empty">Kameranı və ya telefonu fayl ötürmə rejimində qoşun</string>
+  <string name="hardlink">Sərt keçid</string>
+  <string name="hex_insert">Baytlar əlavə et</string>
+  <string name="save_query">Sorğunu icra et</string>
+  <string name="base_copy">Orijinal</string>
+  <string name="field">Sütun</string>
+  <string name="offline_packs">Oflayn paketlər</string>
+  <string name="backup_target">Ehtiyat nüsxə qovluğu</string>
+</resources>

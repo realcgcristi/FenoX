@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Arkistotyökalut</string>
+  <string name="archive_portable">Siirrettävä holvi</string>
+  <string name="archive_split">Jaa tiedosto osiin</string>
+  <string name="archive_join">Yhdistä osat</string>
+  <string name="archive_repair">Palauta ehjät tiedostot ZIP-arkistosta</string>
+  <string name="package_export">Vie APK</string>
+  <string name="package_install">Asenna APK-tiedostot</string>
+</resources>

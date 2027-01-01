@@ -1,0 +1,21 @@
+<resources>
+  <string name="power_files">फाइल साधने</string>
+  <string name="go_path">फोल्डरवर जा</string>
+  <string name="select_pattern">नमुन्यानुसार निवडा</string>
+  <string name="list_export">फाइलची सूची निर्यात करा</string>
+  <string name="file_links">फाइल लिंक</string>
+  <string name="time_edit">टाइमस्टॅम्प बदला</string>
+  <string name="side_compare">फोल्डरची तुलना करा</string>
+  <string name="menu_order">कृती कस्टमाइझ करा</string>
+  <string name="saved_groups">बुकमार्क गट</string>
+  <string name="merge_three">तीन आवृत्त्या विलीन करा</string>
+  <string name="references">लिंक केलेल्या फाइल</string>
+  <string name="mtp_empty">फाइल ट्रान्सफर मोडमध्ये कॅमेरा किंवा फोन जोडा</string>
+  <string name="hardlink">हार्ड लिंक</string>
+  <string name="hex_insert">बाइट घाला</string>
+  <string name="save_query">क्वेरी चालवा</string>
+  <string name="base_copy">मूळ</string>
+  <string name="field">स्तंभ</string>
+  <string name="offline_packs">ऑफलाइन पॅक</string>
+  <string name="backup_target">बॅकअप फोल्डर</string>
+</resources>

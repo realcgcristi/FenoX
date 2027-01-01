@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">Nástroje na prácu s archívmi</string>
+  <string name="archive_portable">Prenosný trezor</string>
+  <string name="archive_split">Rozdeliť súbor</string>
+  <string name="archive_join">Spojiť časti</string>
+  <string name="archive_repair">Obnoviť nepoškodené súbory zo ZIPu</string>
+  <string name="package_export">Exportovať APK</string>
+  <string name="package_install">Nainštalovať súbory APK</string>
+</resources>

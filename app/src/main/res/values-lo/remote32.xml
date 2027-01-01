@@ -1,0 +1,7 @@
+<resources>
+    <string name="remote_nearby">ຊອກຫາເຊີບເວີໃກ້ຄຽງ</string>
+    <string name="remote_key">ກະແຈສ່ວນຕົວ</string>
+    <string name="remote_token">ໂທເຄັນການເຂົ້າເຖິງ</string>
+    <string name="remote_login">ບັນທຶກຂໍ້ມູນການເຂົ້າລະບົບແບບເຂົ້າລະຫັດ</string>
+    <string name="remote_forget">ລຶບຂໍ້ມູນການເຂົ້າລະບົບທີ່ບັນທຶກໄວ້ບໍ?</string>
+</resources>

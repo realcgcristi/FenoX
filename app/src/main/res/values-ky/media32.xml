@@ -1,0 +1,16 @@
+<resources>
+  <string name="studio_media">Медиа студиясы</string>
+  <string name="studio_library">Музыка китепканасы</string>
+  <string name="studio_wave">Үн толкунунун редактору</string>
+  <string name="studio_fade">Үндү акырындап күчөтүү жана басаңдатуу</string>
+  <string name="studio_match">Тректерди бириктирүү үчүн дискреттөө жыштыгы жана каналдардын саны бирдей болушу керек.</string>
+  <string name="studio_translate">Субтитрлерди которуу</string>
+  <string name="studio_model">Тил топтомдорун Wi-Fi аркылуу жүктөп алыңыз. Котормо ушул түзмөктө аткарылат.</string>
+  <string name="studio_labels">Убакыт белгилерин көрсөтүү</string>
+  <string name="studio_fonts">Арипти алдын ала көрүү</string>
+  <string name="studio_sheet">Бул баракты түзөтүү</string>
+  <string name="studio_reversed">Кадрлардын иретин тескерисине өзгөртүү</string>
+  <string name="studio_lock">PDF файлын коргоо</string>
+  <string name="studio_cast">Экранга берүү</string>
+  <string name="studio_receiver">Тармагыңыздагы ишенимдүү түзмөктү тандаңыз. Бул терезени жапканда бөлүшүү токтойт.</string>
+</resources>

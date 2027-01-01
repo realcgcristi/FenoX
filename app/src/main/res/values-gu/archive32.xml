@@ -1,0 +1,9 @@
+<resources>
+  <string name="archive_tools">આર્કાઇવ સાધનો</string>
+  <string name="archive_portable">પોર્ટેબલ તિજોરી</string>
+  <string name="archive_split">ફાઇલને ભાગોમાં વહેંચો</string>
+  <string name="archive_join">ભાગો જોડો</string>
+  <string name="archive_repair">ZIPમાંથી અખંડ ફાઇલો પુનઃપ્રાપ્ત કરો</string>
+  <string name="package_export">APK નિકાસ કરો</string>
+  <string name="package_install">APK ફાઇલો ઇન્સ્ટોલ કરો</string>
+</resources>
