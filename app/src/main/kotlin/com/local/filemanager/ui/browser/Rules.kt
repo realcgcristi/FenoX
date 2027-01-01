@@ -37,7 +37,7 @@ internal data class Rule(
       (days == 0 || file.lastModified() in 1..(now - days * 86_400_000L))
 }
 
-private fun read(store: SettingsStore): List<Rule> = runCatching {
+internal fun sortingRules(store: SettingsStore): List<Rule> = runCatching {
   val data = JSONArray(store.rules)
   List(data.length()) {
     val row = data.getJSONArray(it)
@@ -54,7 +54,7 @@ internal fun Rule.reason() = listOfNotNull(
 
 @Composable
 internal fun Rules(store: SettingsStore, selected: List<Rule>, busy: Boolean, select: (List<Rule>) -> Unit) {
-  var rules by remember(store) { mutableStateOf(read(store)) }
+  var rules by remember(store) { mutableStateOf(sortingRules(store)) }
   val active = selected.singleOrNull()
   var open by remember { mutableStateOf(false) }
   var ordering by remember { mutableStateOf(false) }

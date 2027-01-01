@@ -1082,6 +1082,8 @@ internal fun BrowserContent(
   val panel = LocalPanel.current
   val picture = LocalPicture.current
   val binary = LocalHex.current
+  val inbox = downloads && !secret && store.recording
+  fun reviewDownloads() { panel { close -> Inbox(close) } }
   fun peek() {
     val index = (list.firstVisibleItemIndex - if (hint) 1 else 0).coerceAtLeast(0)
     val entry = if (selectionMode) selectedEntries.singleOrNull() else state.entries.getOrNull(focusIndex)
@@ -1098,6 +1100,7 @@ internal fun BrowserContent(
   val revealVersion = LocalReveal.current
   if (commands) Commands(tabs, store, onOpenPath, { commands = false }) {
     add(R.string.power_files) { fileTools() }
+    if (inbox) add(R.string.download_inbox, ::reviewDownloads)
     add(R.string.go_path) { panel { close -> Address(state.path, onOpenPath, close) } }
     if (state.entries.isNotEmpty()) {
       add(R.string.select_pattern) { panel { close -> SelectPattern(state.entries, onChoose, close) } }
@@ -1446,6 +1449,11 @@ internal fun BrowserContent(
                       moreExpanded = false
                       pane = !pane
                     },
+                  )
+                  if (inbox) DropdownMenuItem(
+                    text = { Text(stringResource(R.string.download_inbox)) },
+                    leadingIcon = { Icon(Icons.Rounded.History, null) },
+                    onClick = { moreExpanded = false; reviewDownloads() },
                   )
                   if (downloads && (xmb || aqua)) {
                     DropdownMenuItem(
@@ -1851,7 +1859,7 @@ internal fun BrowserContent(
             if (hint) {
               item(span = { GridItemSpan(maxLineSpan) }) {
                 if (downloads) {
-                  Arrivals(state, if (dots) 0 else if (inset) 4 else 16, !state.busy && !selectionMode) { active, source ->
+                  Arrivals(state, if (dots) 0 else if (inset) 4 else 16, !state.busy && !selectionMode, if (inbox) ::reviewDownloads else null) { active, source ->
                     list.requestScrollToItem(0)
                     onArrivals(active, source)
                   }
@@ -2879,7 +2887,7 @@ private val statistics = Dispatchers.IO.limitedParallelism(2)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, change: (Boolean, String?) -> Unit) {
+private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, inbox: (() -> Unit)?, change: (Boolean, String?) -> Unit) {
   var expanded by remember { mutableStateOf(false) }
   Row(
     Modifier.fillMaxWidth().padding(horizontal = inset.dp, vertical = if (LocalDots.current) 0.dp else 4.dp),
@@ -2899,6 +2907,9 @@ private fun Arrivals(state: BrowserUiState, inset: Int, enabled: Boolean, change
       label = { Text(stringResource(R.string.just_added), maxLines = 1, overflow = TextOverflow.Ellipsis) },
       leadingIcon = if (state.added) ({ CheckGlyph() }) else null,
     )
+    if (inbox != null && state.added) IconButton(onClick = inbox, enabled = enabled) {
+      Icon(Icons.Rounded.History, stringResource(R.string.download_inbox))
+    }
     if (state.added && state.sources.isNotEmpty()) Box(Modifier.weight(1f, fill = false)) {
       FilterChip(
         selected = state.source != null, onClick = { expanded = true }, enabled = enabled,
