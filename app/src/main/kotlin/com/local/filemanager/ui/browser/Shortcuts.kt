@@ -55,7 +55,15 @@ internal fun Shortcuts(handle: (Command) -> Boolean) {
     val previous = window.callback
     val callback = object : Window.Callback by previous {
       private var previewed = -1L
+      private var forwarded = -1L
       override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KEYCODE_SPACE && event.hasNoModifiers()) {
+          if (forwarded == event.downTime) return previous.dispatchKeyEvent(event)
+          if (event.action == ACTION_DOWN && event.repeatCount == 0 && previous.dispatchKeyEvent(event)) {
+            forwarded = event.downTime
+            return true
+          }
+        }
         if (event.keyCode == KEYCODE_SPACE && event.hasNoModifiers() && event.action == ACTION_UP) {
           if (previewed == event.downTime) return true
           if (!event.isCanceled && latest(Command.Peek)) return true
@@ -67,6 +75,8 @@ internal fun Shortcuts(handle: (Command) -> Boolean) {
             return true
           }
         }
+        if (event.keyCode == KEYCODE_SPACE && event.hasNoModifiers() &&
+          event.action == ACTION_DOWN && event.repeatCount == 0) return false
         return previous.dispatchKeyEvent(event)
       }
     }
