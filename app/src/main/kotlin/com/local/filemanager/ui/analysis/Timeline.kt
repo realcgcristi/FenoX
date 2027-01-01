@@ -1,5 +1,7 @@
 package com.local.filemanager.ui.analysis
 
+import android.os.Environment
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -21,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.*
 import com.local.filemanager.ui.browser.BrowserSheet
@@ -41,6 +44,7 @@ private class Forecast(val rate: Long, val at: Long?)
 private fun projection(readings: List<Reading>): Forecast? {
   val latest = readings.lastOrNull() ?: return null
   val recent = readings.takeLastWhile { it.total == latest.total && it.total > 0L }
+    .asReversed().distinctBy { it.at / day }.asReversed()
   if (recent.size < 3 || latest.at - recent.first().at < 2 * day) return null
   val rates = mutableListOf<Double>()
   for (i in recent.indices) for (j in 0 until i) {
@@ -55,9 +59,68 @@ private fun projection(readings: List<Reading>): Forecast? {
 }
 
 @Composable
+internal fun GrowthWarning(open: (() -> Unit)? = null) {
+  val context = LocalContext.current
+  val settings = SettingsStore.get(context)
+  val paused by settings.paused.collectAsStateWithLifecycle()
+  if (paused || !settings.recording) return
+  val revision by FindIndex.revision.collectAsStateWithLifecycle()
+  val current by produceState<GrowthAlert?>(null, revision) {
+    value = withContext(Dispatchers.IO) { runCatching { FindIndex.alert(context) }.getOrNull() }
+  }
+  val alert = current ?: return
+  val scope = rememberCoroutineScope()
+  val type = MaterialTheme.typography
+  alert.path?.let { path ->
+    val folder = path.removePrefix(Environment.getExternalStorageDirectory().path).ifEmpty { stringResource(R.string.internal_storage) }
+    val modifier = if (open == null) Modifier else Modifier.clickable(onClick = open).padding(12.dp)
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+      Column(Modifier.weight(1f)) {
+        Text(stringResource(R.string.growth_alert, folder, formatSize(alert.bytes)), style = type.titleSmall,
+          color = MaterialTheme.colorScheme.error, maxLines = 3, overflow = TextOverflow.MiddleEllipsis)
+        Text(scanned(alert.at), style = type.bodySmall)
+      }
+      if (open == null) PearlButton({
+        scope.launch(Dispatchers.IO) { runCatching { FindIndex.dismiss(context, alert) } }
+      }) { Text(stringResource(R.string.properties_close)) }
+    }
+  }
+  if (open == null) {
+    Text(stringResource(R.string.growth_watch), style = type.bodySmall)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+      for (size in listOf(0, 100, 500, 1024, 5120)) ScopeButton(alert.threshold == size, {
+        if (alert.threshold != size) scope.launch(Dispatchers.IO) { runCatching { FindIndex.watch(context, size) } }
+      }, { Text(if (size == 0) stringResource(R.string.video_captions_off) else formatSize(size * 1_048_576L)) })
+    }
+  }
+}
+
+@Composable
+private fun HistoryMap(sample: Reading, previous: Reading?) {
+  val rows = sample.folders
+  if (rows.isEmpty()) return
+  val root = stringResource(R.string.growth_files)
+  val other = stringResource(R.string.cat_others)
+  val blocks = remember(rows, root, other) {
+    Blocks(rows.sumOf { it.second }, rows.size, { i ->
+      when (val name = rows[i].first) { "" -> root; "." -> other; else -> name }
+    }, { rows[it].second })
+  }
+  var selected by remember(sample) { mutableIntStateOf(0) }
+  fun select(i: Int) { selected = i }
+  Mosaic(blocks, Modifier.fillMaxWidth().height(170.dp), true, ::select, ::select)
+  val (name, bytes) = rows[selected]
+  val before = previous?.folders?.firstOrNull { it.first == name }?.second
+  val delta = if (before == null || before == bytes || name == ".") ""
+    else " · " + (if (bytes > before) "+" else "−") + formatSize(abs(bytes - before))
+  Text(blocks.name(selected) + " · " + formatSize(bytes) + delta, style = MaterialTheme.typography.bodyMedium)
+}
+
+@Composable
 internal fun StorageHistory(index: IndexedDrive, timeline: () -> Unit) {
   val context = LocalContext.current
-  val data by produceState<List<Reading>>(emptyList(), index) {
+  val revision by FindIndex.revision.collectAsStateWithLifecycle()
+  val data by produceState<List<Reading>>(emptyList(), index, revision) {
     value = withContext(Dispatchers.IO) { runCatching { FindIndex.history(context, index.key) }.getOrDefault(emptyList()) }
   }
   val type = MaterialTheme.typography
@@ -123,6 +186,14 @@ internal fun StorageHistory(index: IndexedDrive, timeline: () -> Unit) {
         }
       }
     }
+    if (data.size > 1) {
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        PearlButton({ picked = (picked - 1).coerceAtLeast(0) }, enabled = picked > 0) { Text(stringResource(R.string.player_previous)) }
+        Text("${picked + 1} / ${data.size}", style = type.labelMedium)
+        PearlButton({ picked = (picked + 1).coerceAtMost(data.lastIndex) }, enabled = picked < data.lastIndex) { Text(stringResource(R.string.player_next)) }
+      }
+    }
+    HistoryMap(sample, data.getOrNull(picked - 1))
     if (local) {
       val target = when {
         estimate == null -> stringResource(R.string.forecast_minimum)
@@ -137,6 +208,7 @@ internal fun StorageHistory(index: IndexedDrive, timeline: () -> Unit) {
       if (estimate != null && estimate.rate > 0) Text(stringResource(R.string.forecast_limit), style = type.bodySmall)
     }
   }
+  if (local) GrowthWarning()
   BorderButton(timeline) { Text(stringResource(R.string.storage_timeline)) }
 }
 

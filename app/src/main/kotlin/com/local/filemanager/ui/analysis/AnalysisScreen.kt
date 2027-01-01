@@ -447,6 +447,7 @@ private fun AnalysisBody(
         }
       } else Suggestions(suggestions, ready, onSelect)
     }
+    item { GrowthWarning { onSelect(StoragePage.Growth) } }
     val shortcuts = listOf(StoragePage.Large, StoragePage.Duplicates, StoragePage.Similar, StoragePage.Folders)
     val tools = listOf(StoragePage.Treemap, StoragePage.Growth) + if (dots) emptyList() else shortcuts
     if (!metro) itemsIndexed(tools) { index, page ->

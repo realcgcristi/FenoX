@@ -14,6 +14,10 @@ import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import org.json.JSONArray
 
 internal data class IndexRow(
   val path: String, val size: Long, val modified: Long, val folder: Boolean, val identity: String? = null,
@@ -21,12 +25,15 @@ internal data class IndexRow(
 internal data class IndexedDrive(val key: String, val title: String, val scanned: Long, val previous: Long)
 internal data class FolderDelta(val path: String, val bytes: Long, val count: Int)
 internal data class FileDelta(val path: String, val before: Long?, val after: Long?, val moved: String?)
-internal data class Reading(val at: Long, val bytes: Long, val total: Long)
+internal data class Reading(val at: Long, val bytes: Long, val total: Long, val folders: List<Pair<String, Long>> = emptyList())
+internal data class GrowthAlert(val threshold: Int = 0, val at: Long = 0, val path: String? = null, val bytes: Long = 0)
 internal data class FileDay(val date: LocalDate, val count: Int, val bytes: Long)
 
 internal object FindIndex {
   const val local = "local"
   private val generation = AtomicLong()
+  private val changes = MutableStateFlow(0)
+  val revision = changes.asStateFlow()
   @Volatile private var opened: SQLiteDatabase? = null
   @Volatile private var last: WeakReference<AnalysisStats>? = null
 
@@ -40,6 +47,9 @@ internal object FindIndex {
       execSQL("CREATE INDEX IF NOT EXISTS files_time ON files(drive,modified)")
       execSQL("""CREATE TABLE IF NOT EXISTS readings(drive TEXT,day TEXT,at INTEGER,bytes INTEGER,total INTEGER,
         PRIMARY KEY(drive,day))""")
+      execSQL("""CREATE TABLE IF NOT EXISTS maps(drive TEXT,at INTEGER,bytes INTEGER,total INTEGER,folders TEXT,
+        PRIMARY KEY(drive,at))""")
+      execSQL("CREATE TABLE IF NOT EXISTS alerts(drive TEXT PRIMARY KEY,threshold INTEGER,at INTEGER,path TEXT,bytes INTEGER)")
       execSQL("""CREATE TABLE IF NOT EXISTS changes(drive TEXT,parent TEXT,path TEXT,oldSize INTEGER,
         newSize INTEGER,moved TEXT)""")
       execSQL("CREATE INDEX IF NOT EXISTS changes_folder ON changes(drive,parent)")
@@ -85,9 +95,12 @@ internal object FindIndex {
         db.delete("files", "drive=?", args)
         db.delete("changes", "drive=?", args)
         db.delete("readings", "drive=?", args)
+        db.delete("maps", "drive=?", args)
+        db.delete("alerts", "drive=?", args)
         db.delete("volumes", "id=?", args)
       }
     }
+    changes.update { it + 1 }
   }
 
   fun clear(context: Context, drive: String? = null) {
@@ -104,8 +117,11 @@ internal object FindIndex {
       db.delete("files", drive?.let { "drive=?" }, args)
       db.delete("changes", drive?.let { "drive=?" }, args)
       db.delete("readings", drive?.let { "drive=?" }, args)
+      db.delete("maps", drive?.let { "drive=?" }, args)
+      db.delete("alerts", drive?.let { "drive=?" }, args)
       db.delete("volumes", drive?.let { "id=?" }, args)
     }
+    changes.update { it + 1 }
   }
 
   suspend fun extract(
@@ -201,10 +217,16 @@ internal object FindIndex {
       }
       active()
       db.delete("incoming", null, null)
+      val root = if (key == local) Environment.getExternalStorageDirectory().path + "/" else "/"
+      val sizes = mutableMapOf<String, Long>()
       db.compileStatement("INSERT INTO incoming VALUES(?,?,?,?,?,?)").use { insert ->
         for (item in entries) {
           active()
           if ("/." in item.path || item.path.startsWith('.') || item.path.length > 4096 || !included(item.path)) continue
+          if (!item.folder && item.size > 0) {
+            val name = item.path.removePrefix(root).substringBefore('/', "")
+            sizes[name] = (sizes[name] ?: 0L) + item.size
+          }
           insert.bindString(1, item.path)
           insert.bindString(2, item.path.substringBeforeLast('/', ""))
           insert.bindString(3, item.path.substringAfterLast('/').lowercase())
@@ -228,6 +250,18 @@ internal object FindIndex {
           arrayOf<Any?>(key, day.toString(), now, storage.usedBytes, storage.totalBytes))
       }
       db.delete("readings", "drive=? AND day<?", arrayOf(key, day.minusDays(89).toString()))
+      val folders = JSONArray()
+      var rest = sizes.values.sum()
+      for ((name, size) in sizes.entries.sortedByDescending { it.value }.take(15)) {
+        folders.put(JSONArray().put(name).put(size))
+        rest -= size
+      }
+      if (rest > 0L) folders.put(JSONArray().put(".").put(rest))
+      db.execSQL("""INSERT OR REPLACE INTO maps SELECT drive,at,bytes,total,? FROM readings
+        WHERE drive=? AND at=?""", arrayOf<Any>(folders.toString(), key, now))
+      db.execSQL("""DELETE FROM maps WHERE drive=? AND (at<? OR at NOT IN
+        (SELECT at FROM maps WHERE drive=? ORDER BY at DESC LIMIT 90))""",
+        arrayOf<Any>(key, now - 90L * 86_400_000L, key))
       db.delete("changes", "drive=?", arrayOf(key))
       if (then > 0) {
         db.execSQL("""INSERT INTO changes
@@ -243,6 +277,13 @@ internal object FindIndex {
           SELECT ?,o.parent,o.path,o.bytes,NULL,NULL FROM files o
             LEFT JOIN incoming n ON n.path=o.path
           WHERE o.drive=? AND o.bytes>=0 AND n.bytes IS NULL""", arrayOf(key, key))
+        if (key == local) {
+          val threshold = alert(context).threshold
+          if (threshold > 0) db.execSQL("""INSERT OR REPLACE INTO alerts
+            SELECT ?,?,?,parent,sum(ifnull(newSize,0)-ifnull(oldSize,0)) AS delta
+            FROM changes WHERE drive=? GROUP BY parent HAVING delta>=? ORDER BY delta DESC,parent LIMIT 1""",
+            arrayOf<Any>(key, threshold, now, key, threshold * 1_048_576L))
+        }
       }
       active()
       if (key == local) db.execSQL("DELETE FROM extracted WHERE path NOT IN (SELECT path FROM incoming)")
@@ -252,6 +293,7 @@ internal object FindIndex {
       db.execSQL("INSERT OR REPLACE INTO volumes VALUES(?,?,?,?)", arrayOf<Any?>(key, title, now, then))
       active()
     }
+    changes.update { it + 1 }
   }
 
   suspend fun capture(context: Context, ticket: Long?, stats: AnalysisStats, filesOnly: Boolean) {
@@ -327,14 +369,40 @@ internal object FindIndex {
   }
 
   fun history(context: Context, drive: String): List<Reading> {
-    if (!allowed(context)) return emptyList()
+    if (!allowed(context) || !IndexPlan.read(context).allows(drive)) return emptyList()
     val args = arrayOf(drive, LocalDate.now().minusDays(89).toString(), System.currentTimeMillis().toString())
-    return db(context).rawQuery("""SELECT at,bytes,total FROM readings
-      WHERE drive=? AND day>=? AND at<=? ORDER BY at""", args).use { rows ->
+    return db(context).rawQuery("""SELECT at,bytes,total,NULL AS folders FROM readings r
+      WHERE drive=? AND day>=? AND at<=? AND NOT EXISTS(SELECT 1 FROM maps m WHERE m.drive=r.drive AND m.at=r.at)
+      UNION ALL SELECT at,bytes,total,folders FROM maps WHERE drive=? AND at>=? AND at<=? ORDER BY at""",
+      args + arrayOf(drive, (System.currentTimeMillis() - 90L * 86_400_000L).toString(), args.last())).use { rows ->
       buildList {
-        while (rows.moveToNext()) add(Reading(rows.getLong(0), rows.getLong(1), rows.getLong(2)))
+        while (rows.moveToNext()) {
+          val folders = if (rows.isNull(3)) JSONArray() else JSONArray(rows.getString(3))
+          add(Reading(rows.getLong(0), rows.getLong(1), rows.getLong(2), List(folders.length()) {
+            val folder = folders.getJSONArray(it)
+            folder.getString(0) to folder.getLong(1)
+          }))
+        }
       }
     }
+  }
+
+  fun alert(context: Context): GrowthAlert {
+    if (!allowed(context) || !IndexPlan.read(context).local) return GrowthAlert()
+    return db(context).rawQuery("SELECT threshold,at,path,bytes FROM alerts WHERE drive=?", arrayOf(local)).use {
+      if (!it.moveToFirst()) GrowthAlert() else GrowthAlert(it.getInt(0), it.getLong(1), it.getString(2), it.getLong(3))
+    }
+  }
+
+  fun watch(context: Context, threshold: Int) {
+    require(threshold >= 0 && allowed(context) && IndexPlan.read(context).local)
+    db(context).execSQL("INSERT OR REPLACE INTO alerts(drive,threshold) VALUES(?,?)", arrayOf<Any>(local, threshold))
+    changes.update { it + 1 }
+  }
+
+  fun dismiss(context: Context, alert: GrowthAlert) {
+    db(context).execSQL("UPDATE alerts SET at=NULL,path=NULL,bytes=NULL WHERE drive=? AND at=?", arrayOf<Any>(local, alert.at))
+    changes.update { it + 1 }
   }
 
   suspend fun timeline(context: Context, drive: String): List<FileDay> {
