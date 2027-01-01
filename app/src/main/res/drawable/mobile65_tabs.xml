@@ -1,0 +1,78 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:pathData="M5,82a44,7 0,1 0,88,0a44,7 0,1 0,-88,0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="49" android:centerY="82" android:gradientRadius="44" android:startColor="#88030f1d" android:centerColor="#4306101c" android:endColor="#00000000" />
+        </aapt:attr>
+    </path>
+    <group android:translateX="21" android:translateY="-4" android:scaleX="0.837" android:scaleY="0.837">
+        <path android:strokeColor="#254361" android:strokeWidth="2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M8,15H84V78H8Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="20" android:startY="15" android:endX="68" android:endY="85">
+                    <item android:offset="0" android:color="#ffffff" />
+                    <item android:offset="0.333" android:color="#dce9f5" />
+                    <item android:offset="0.667" android:color="#91a3b2" />
+                    <item android:offset="1" android:color="#41566e" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M11,17h70q1,0 1,1v14q0,1 -1,1h-70q-1,0 -1,-1v-14q0,-1 1,-1Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="18" android:startY="9" android:endX="62" android:endY="90">
+                    <item android:offset="0" android:color="#a8f3ff" />
+                    <item android:offset="0.333" android:color="#238ee1" />
+                    <item android:offset="0.667" android:color="#004397" />
+                    <item android:offset="1" android:color="#03145c" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#f5faff" android:strokeColor="#738fac" android:strokeWidth="1" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M12,35h68q0,0 0,0v39q0,0 -0,0h-68q-0,0 -0,-0v-39q0,-0 0,-0Z" />
+        <path android:strokeColor="#9d3115" android:strokeWidth="1" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M67,19h9q1,0 1,1v9q0,1 -1,1h-9q-1,0 -1,-1v-9q0,-1 1,-1Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="24" android:startY="16" android:endX="57" android:endY="79">
+                    <item android:offset="0" android:color="#ffc094" />
+                    <item android:offset="0.333" android:color="#fd5418" />
+                    <item android:offset="0.667" android:color="#d90a06" />
+                    <item android:offset="1" android:color="#7d0f0b" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:strokeColor="#ffffff" android:strokeWidth="1.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M68,21L75,28M75,21L68,28" />
+        <path android:strokeColor="#84a5c1" android:strokeWidth="3" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M18,44H55M18,52H67M18,60H56M18,68H45" />
+    </group>
+    <group android:translateX="-1" android:translateY="20" android:scaleX="0.84" android:scaleY="0.84">
+        <path android:strokeColor="#254361" android:strokeWidth="2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M8,15H84V78H8Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="20" android:startY="15" android:endX="68" android:endY="85">
+                    <item android:offset="0" android:color="#ffffff" />
+                    <item android:offset="0.333" android:color="#dce9f5" />
+                    <item android:offset="0.667" android:color="#91a3b2" />
+                    <item android:offset="1" android:color="#41566e" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M11,17h70q1,0 1,1v14q0,1 -1,1h-70q-1,0 -1,-1v-14q0,-1 1,-1Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="18" android:startY="9" android:endX="62" android:endY="90">
+                    <item android:offset="0" android:color="#a8f3ff" />
+                    <item android:offset="0.333" android:color="#238ee1" />
+                    <item android:offset="0.667" android:color="#004397" />
+                    <item android:offset="1" android:color="#03145c" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#f5faff" android:strokeColor="#738fac" android:strokeWidth="1" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M12,35h68q0,0 0,0v39q0,0 -0,0h-68q-0,0 -0,-0v-39q0,-0 0,-0Z" />
+        <path android:strokeColor="#9d3115" android:strokeWidth="1" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M67,19h9q1,0 1,1v9q0,1 -1,1h-9q-1,0 -1,-1v-9q0,-1 1,-1Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="24" android:startY="16" android:endX="57" android:endY="79">
+                    <item android:offset="0" android:color="#ffc094" />
+                    <item android:offset="0.333" android:color="#fd5418" />
+                    <item android:offset="0.667" android:color="#d90a06" />
+                    <item android:offset="1" android:color="#7d0f0b" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:strokeColor="#ffffff" android:strokeWidth="1.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M68,21L75,28M75,21L68,28" />
+        <path android:strokeColor="#84a5c1" android:strokeWidth="3" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M18,44H55M18,52H67M18,60H56M18,68H45" />
+    </group>
+</vector>
