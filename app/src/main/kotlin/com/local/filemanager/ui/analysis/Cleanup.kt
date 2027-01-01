@@ -22,6 +22,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import com.local.filemanager.ui.theme.PearlButton as TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
+import com.local.filemanager.ui.browser.BrowserSheet
+import com.local.filemanager.ui.browser.Choice
+import com.local.filemanager.ui.browser.Detail
+import com.local.filemanager.ui.browser.ShortField
+import com.local.filemanager.data.FileRepository
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -162,4 +168,44 @@ private fun ReviewDialog(
       TextButton(onClick = dismiss, modifier = Modifier.crystal()) { Text(stringResource(R.string.delete_cancel)) }
     },
   )
+}
+
+@Composable
+internal fun CleanupPreview(groups: List<Suggestion>, close: () -> Unit) {
+  val app = LocalContext.current.applicationContext
+  val storage by produceState<com.local.filemanager.data.StorageInfo?>(null) {
+    value = withContext(Dispatchers.IO) { FileRepository(app).storageInfo() }
+  }
+  var include by remember(groups) { mutableStateOf(groups.map { it.page }.toSet()) }
+  var excluded by remember(groups) { mutableStateOf(emptySet<String>()) }
+  var query by remember { mutableStateOf("") }
+  val files = remember(groups, include) {
+    groups.filter { it.page in include }.flatMap { it.files }.distinctBy { it.path }.sortedByDescending { it.bytes }
+  }
+  val visible = remember(files, query) { files.filter { it.path.contains(query.trim(), true) } }
+  val selected = remember(files, excluded) { files.filterNot { it.path in excluded } }
+  val bytes = remember(selected) { selected.sumOf { it.bytes } }
+  BrowserSheet(stringResource(R.string.cleanup_preview), close) {
+    Detail(stringResource(R.string.size_with_count, formatSize(bytes), selected.size))
+    storage?.let { Detail(stringResource(R.string.cleanup_after, formatSize((it.freeBytes + bytes).coerceAtMost(it.totalBytes)))) }
+    for (group in groups) Choice(group.page.title, group.page in include) { checked ->
+      include = if (checked) include + group.page else include - group.page
+    }
+    ShortField(R.string.narrow_hits, query) { query = it }
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 270.dp)) {
+      items(visible.size, key = { visible[it].path }) { index ->
+        val file = visible[index]
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+          com.local.filemanager.ui.theme.AquaCheck(file.path !in excluded, { checked ->
+            excluded = if (checked) excluded - file.path else excluded + file.path
+          })
+          Column(Modifier.weight(1f)) {
+            Text(file.name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+            Text(formatSize(file.bytes) + " · " + file.parent, style = MaterialTheme.typography.bodySmall)
+          }
+        }
+      }
+    }
+    ActionButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+  }
 }

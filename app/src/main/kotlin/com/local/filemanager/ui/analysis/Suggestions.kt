@@ -125,6 +125,8 @@ internal fun Suggestions(groups: List<Suggestion>?, ready: Boolean, select: (Sto
   var expanded by rememberSaveable { mutableStateOf(false) }
   val available = !groups.isNullOrEmpty()
   val open = expanded && available
+  var preview by rememberSaveable { mutableStateOf(false) }
+  if (preview && !groups.isNullOrEmpty()) CleanupPreview(groups) { preview = false }
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   val aqua = LocalAqua.current
@@ -153,6 +155,9 @@ internal fun Suggestions(groups: List<Suggestion>?, ready: Boolean, select: (Sto
     ) { Text(stringResource(R.string.cleanup_title), style = type.titleMedium) }
     AnimatedVisibility(open) {
       Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        com.local.filemanager.ui.theme.BorderButton({ preview = true }, Modifier.fillMaxWidth(), enabled = ready) {
+          Text(stringResource(R.string.cleanup_preview))
+        }
         groups?.forEachIndexed { index, group ->
           val page = group.page
           CatalogRow(index, groups.size, colors.surfaceContainer.panel(),
