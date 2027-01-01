@@ -45,6 +45,23 @@ internal class SyncPlan(
     size + rows.sumOf { if (it.forward) it.source.bytes - (it.previous?.bytes ?: 0L) else 0L }
 }
 
+internal fun glob(pattern: String, path: String): Boolean {
+  var star = -1
+  var retry = 0
+  var p = 0
+  var i = 0
+  while (i < path.length) {
+    when {
+      p < pattern.length && pattern[p] == '*' -> { star = p++; retry = i }
+      p < pattern.length && (pattern[p] == '?' || pattern[p].equals(path[i], true)) -> { p++; i++ }
+      star >= 0 -> { p = star + 1; i = ++retry }
+      else -> return false
+    }
+  }
+  while (p < pattern.length && pattern[p] == '*') p++
+  return p == pattern.length
+}
+
 internal class FolderSync(
   private val first: File,
   private val second: File,
@@ -60,23 +77,6 @@ internal class FolderSync(
   private val patterns = exclusions.lineSequence().map {
     it.trim().removePrefix("./").trimEnd('/').removeSuffix("/**")
   }.filter { it.isNotEmpty() }.distinct().toList()
-
-  private fun match(pattern: String, path: String): Boolean {
-    var star = -1
-    var retry = 0
-    var p = 0
-    var i = 0
-    while (i < path.length) {
-      when {
-        p < pattern.length && pattern[p] == '*' -> { star = p++; retry = i }
-        p < pattern.length && (pattern[p] == '?' || pattern[p].equals(path[i], true)) -> { p++; i++ }
-        star >= 0 -> { p = star + 1; i = ++retry }
-        else -> return false
-      }
-    }
-    while (p < pattern.length && pattern[p] == '*') p++
-    return p == pattern.length
-  }
 
   private fun inspect(file: File): SyncFile {
     check(file.startsWith(root) && file.canonicalFile == file)
@@ -163,7 +163,7 @@ internal class FolderSync(
       for (name in (left + right).sorted()) {
         job.ensureActive()
         val path = pair.path + name
-        if (patterns.any { match(it, if ('/' in it) path else name) }) continue
+        if (patterns.any { glob(it, if ('/' in it) path else name) }) continue
         visited++
         if (SystemClock.elapsedRealtime() >= next) {
           progress(visited)

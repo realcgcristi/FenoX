@@ -54,6 +54,25 @@ internal object FindIndex {
   private fun allowed(context: Context) = SettingsStore.get(context).recording
   fun token(context: Context): Long? = generation.get().takeIf { allowed(context) }
 
+  fun restrict(context: Context, previous: IndexPlan, plan: IndexPlan) {
+    generation.incrementAndGet()
+    last = null
+    val db = db(context)
+    db.transaction(exclusive = false) {
+      val keys = db.rawQuery("SELECT id FROM volumes", null).use { rows ->
+        buildList { while (rows.moveToNext()) add(rows.getString(0)) }
+      }
+      for (key in keys) {
+        if (plan.allows(key) && plan.exclusions.trim() == previous.exclusions) continue
+        val args = arrayOf(key)
+        db.delete("files", "drive=?", args)
+        db.delete("changes", "drive=?", args)
+        db.delete("readings", "drive=?", args)
+        db.delete("volumes", "id=?", args)
+      }
+    }
+  }
+
   fun clear(context: Context, drive: String? = null) {
     generation.incrementAndGet()
     if (drive == null || drive == local) last = null
@@ -120,6 +139,9 @@ internal object FindIndex {
 
   suspend fun save(context: Context, ticket: Long?, key: String, title: String, entries: Sequence<IndexRow>) {
     if (ticket == null || ticket != token(context)) return
+    val plan = IndexPlan.read(context)
+    if (!plan.allows(key)) return
+    val included = plan.filter(key)
     val job = currentCoroutineContext()
     val db = db(context)
     db.transaction(exclusive = false) {
@@ -132,7 +154,7 @@ internal object FindIndex {
       db.compileStatement("INSERT INTO incoming VALUES(?,?,?,?,?,?)").use { insert ->
         for (item in entries) {
           active()
-          if ("/." in item.path || item.path.startsWith('.') || item.path.length > 4096) continue
+          if ("/." in item.path || item.path.startsWith('.') || item.path.length > 4096 || !included(item.path)) continue
           insert.bindString(1, item.path)
           insert.bindString(2, item.path.substringBeforeLast('/', ""))
           insert.bindString(3, item.path.substringAfterLast('/').lowercase())
@@ -182,7 +204,8 @@ internal object FindIndex {
   }
 
   suspend fun capture(context: Context, ticket: Long?, stats: AnalysisStats, filesOnly: Boolean) {
-    if (stats.skipped || last?.get() === stats || !FileRepository(context).hasStorageAccess()) return
+    if (stats.skipped || last?.get() === stats || !FileRepository(context).hasStorageAccess() ||
+      !IndexPlan.read(context).local) return
     if (filesOnly && drives(context).any { it.key == local }) return
     save(context, ticket, local, "", stats.files.asSequence().map {
       IndexRow(it.path, it.bytes, it.modified, it.folder, it.identity)

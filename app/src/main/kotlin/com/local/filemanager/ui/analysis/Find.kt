@@ -77,25 +77,77 @@ internal fun IndexButton(enabled: Boolean, cleared: () -> Unit) {
   val title = stringResource(R.string.find_index)
   ToolButton({ open = true }, enabled = enabled) { Icon(Icons.Rounded.ManageSearch, title) }
   if (!open) return
+  val initial = remember { IndexPlan.read(context) }
+  var plan by remember { mutableStateOf(initial) }
+  var busy by remember { mutableStateOf(false) }
+  var clearing by remember { mutableStateOf(false) }
+  var changing by remember { mutableStateOf(false) }
+  fun save() {
+    val update = plan
+    busy = true
+    scope.launch {
+      val ok = withContext(Dispatchers.IO) {
+        runCatching { if (clearing) FindIndex.clear(context) else update.save(context) }.isSuccess
+      }
+      busy = false
+      if (ok) {
+        open = false
+        cleared()
+      } else Toast.makeText(context, R.string.analysis_failed, Toast.LENGTH_SHORT).show()
+    }
+  }
   WindowPrompt(
-    onDismissRequest = { open = false }, modifier = Modifier.popup(AlertDialogDefaults.shape),
+    onDismissRequest = { if (!busy) open = false }, modifier = Modifier.popup(AlertDialogDefaults.shape),
     containerColor = AlertDialogDefaults.containerColor.panel(), title = { Text(title) },
     text = {
       Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.find_privacy))
-        if (FindIndex.token(context) == null) Text(stringResource(R.string.find_paused))
+        if (busy) LoadingBar(Modifier.fillMaxWidth())
+        else if (clearing || changing) {
+          Text(stringResource(R.string.find_reset))
+          if (clearing) Text(stringResource(R.string.index_remove))
+        } else {
+          Text(stringResource(R.string.find_privacy))
+          if (FindIndex.token(context) == null) Text(stringResource(R.string.find_paused))
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ScopeButton(plan.local, { plan = plan.copy(local = !plan.local) },
+              label = { Text(stringResource(R.string.internal_storage)) })
+            ScopeButton(plan.providers, { plan = plan.copy(providers = !plan.providers) },
+              label = { Text(stringResource(R.string.providers)) })
+            ScopeButton(plan.servers, { plan = plan.copy(servers = !plan.servers) },
+              label = { Text(stringResource(R.string.cat_remote_storage)) })
+          }
+          EntryField(plan.exclusions, { if (it.length <= 4096) plan = plan.copy(exclusions = it) },
+            Modifier.fillMaxWidth(), maxLines = 5, label = { Text(stringResource(R.string.sync_exclusions)) },
+            supportingText = { Text(stringResource(R.string.sync_patterns)) })
+          if (plan.local) {
+            Text(stringResource(R.string.sync_schedule) + " · " + stringResource(R.string.internal_storage),
+              style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+              for ((hour, label) in listOf(0 to R.string.sync_manual, 1 to R.string.sync_hourly, 24 to R.string.sync_daily)) {
+                ScopeButton(hour == plan.hours, { plan = plan.copy(hours = hour) }, label = { Text(stringResource(label)) })
+              }
+              if (plan.hours > 0) ScopeButton(plan.charging, { plan = plan.copy(charging = !plan.charging) },
+                label = { Text(stringResource(R.string.sync_charging)) })
+            }
+          }
+          PearlButton({ clearing = true }, enabled = !busy) {
+            Text(stringResource(R.string.find_reset), color = MaterialTheme.colorScheme.error)
+          }
+        }
       }
     },
     confirmButton = {
-      PearlButton({
-        open = false
-        scope.launch {
-          val ok = withContext(Dispatchers.IO) { runCatching { FindIndex.clear(context) }.isSuccess }
-          if (ok) cleared() else Toast.makeText(context, R.string.analysis_failed, Toast.LENGTH_SHORT).show()
-        }
-      }) { Text(stringResource(R.string.find_reset), color = MaterialTheme.colorScheme.error) }
+      ActionButton({
+        if (!changing && !clearing && plan.reset(initial)) changing = true else save()
+      }, enabled = !busy && (clearing || plan != initial)) {
+        Text(stringResource(if (clearing) R.string.action_delete else R.string.editor_save))
+      }
     },
-    dismissButton = { PearlButton({ open = false }) { Text(stringResource(R.string.properties_close)) } },
+    dismissButton = {
+      PearlButton({
+        if (clearing || changing) { clearing = false; changing = false } else open = false
+      }, enabled = !busy) { Text(stringResource(R.string.delete_cancel)) }
+    },
   )
 }
 
@@ -240,6 +292,13 @@ internal fun Find(
       if (current == null) {
         Text(stringResource(if (deep) R.string.universal_hint else R.string.find_scope),
           Modifier.padding(16.dp), style = type.bodyMedium)
+        if (query.isBlank()) {
+          val examples = listOf(stringResource(R.string.cat_video) + " > 200 MB",
+            stringResource(R.string.cat_images) + " " + stringResource(R.string.search_week))
+          FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            for (example in examples) ScopeButton(false, { query = example }, label = { Text(example) })
+          }
+        }
         if (deep && remote) Text(stringResource(R.string.universal_limit), Modifier.padding(horizontal = 16.dp), style = type.bodySmall)
         if (FindIndex.token(context) == null) Text(stringResource(R.string.find_paused), Modifier.padding(horizontal = 16.dp))
       } else {
