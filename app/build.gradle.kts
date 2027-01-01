@@ -22,9 +22,10 @@ android {
   if (abi != null) require(abi in supported)
   defaultConfig.ndk.abiFilters += abi?.let { setOf(it) } ?: supported
   if (providers.gradleProperty("fenoxLean").orNull == "true") {
-    androidResources.ignoreAssetsPatterns.add("ron.traineddata")
+    androidResources.ignoreAssetsPatterns.add("ron.traineddata.xz")
   }
 
+  androidResources.noCompress += listOf("flac", "xz")
   bundle.language.enableSplit = false
 
   buildTypes {

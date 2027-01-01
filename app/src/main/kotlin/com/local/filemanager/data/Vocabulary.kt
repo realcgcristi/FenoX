@@ -4,15 +4,16 @@ import android.content.Context
 import java.io.DataInputStream
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
+import org.tukaani.xz.XZInputStream
 
 internal class Vocabulary(context: Context) {
   private val vectors = HashMap<String, ByteArray>(48_000)
   init {
-    DataInputStream(context.assets.open("words.bin").buffered(65536)).use { input ->
+    DataInputStream(XZInputStream(context.assets.open("words.bin.xz")).buffered(65536)).use { input ->
       val count = input.readInt()
       require(count in 1..50_000)
-      repeat(count) {
-        val token = input.readUTF()
+      val words = List(count) { input.readUTF() }
+      for (token in words) {
         vectors[token] = ByteArray(width).also(input::readFully)
       }
     }

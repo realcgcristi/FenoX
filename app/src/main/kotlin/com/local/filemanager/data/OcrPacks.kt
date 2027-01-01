@@ -69,7 +69,7 @@ internal class OcrPacks private constructor(context: Context) {
       val packs = context.assets.open("tessdata/catalog.tsv").bufferedReader().useLines { lines ->
         lines.map { line ->
           val (code, tag, name, size, hash) = line.split('\t')
-          OcrPack(code, Locale.forLanguageTag(tag), name, size.toLong(), hash, "$code.traineddata" in builtIn)
+          OcrPack(code, Locale.forLanguageTag(tag), name, size.toLong(), hash, "$code.traineddata.xz" in builtIn)
         }.toList()
       }
       val installed = mutableSetOf<String>()

@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import org.tukaani.xz.XZInputStream
 
 private val recognition = Dispatchers.IO.limitedParallelism(1)
 
@@ -28,10 +29,11 @@ internal class Recognition(private val context: Context, private val language: S
     val bundled = context.assets.list("tessdata").orEmpty().toSet()
     for (language in language.split('+')) {
       val file = File(data, "$language.traineddata")
-      if (file.isFile || file.name !in bundled) continue
+      val asset = "${file.name}.xz"
+      if (file.isFile || asset !in bundled) continue
       val temp = File.createTempFile("ocr", null, data)
       try {
-        context.assets.open("tessdata/" + file.name).use { input ->
+        XZInputStream(context.assets.open("tessdata/$asset")).use { input ->
           temp.outputStream().use { input.copyTo(it) }
         }
         check(temp.renameTo(file))
