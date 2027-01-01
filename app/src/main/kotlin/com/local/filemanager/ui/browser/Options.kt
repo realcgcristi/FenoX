@@ -70,46 +70,48 @@ internal val LocalPanel = staticCompositionLocalOf<(Panel) -> Unit> { {} }
 @Composable
 internal fun StyleOption(path: String, dismiss: () -> Unit) {
   val show = LocalPanel.current
-  Option(R.string.project_title, Icons.Rounded.Search) {
-    dismiss()
-    show { close -> ProjectReview(path, false, close) }
-  }
-  Option(R.string.project_links, Icons.Rounded.Link) {
-    dismiss()
-    show { close -> ProjectReview(path, true, close) }
-  }
-  Option(R.string.templates, Icons.Rounded.FolderOpen) {
-    dismiss()
-    show { close -> Templates(path, close) }
-  }
-  Option(R.string.folder_twins, Icons.Rounded.Fingerprint) {
-    dismiss()
-    show { close -> DuplicateFolders(path, close) }
-  }
-  Option(R.string.flatten_here, Icons.Rounded.FolderOpen) {
-    dismiss()
-    show { close -> Flatten(listOf(path), close) }
-  }
-  Option(R.string.checksums, Icons.Rounded.Fingerprint) {
-    dismiss()
-    show { close -> Checksums(path, close) }
-  }
   val reveal = LocalReveal.current
-  Option(R.string.automation, Icons.Rounded.Autorenew) {
-    dismiss()
-    show { close -> Automations(path, close) }
-  }
-  Option(R.string.snapshot_title, Icons.Rounded.Restore) {
-    dismiss()
-    show { close -> Versions(path, reveal, close) }
-  }
-  if (com.local.filemanager.ui.viewer.repository(File(path))) Option(R.string.git_open, Icons.Rounded.Code) {
-    dismiss()
-    show { close -> com.local.filemanager.ui.viewer.Repository(File(path), close) }
-  }
-  Option(R.string.folder_style, Icons.Rounded.Palette) {
-    dismiss()
-    show { close -> FolderStyle(path, close) }
+  Ordered {
+    add(R.string.project_title, Icons.Rounded.Search) {
+      dismiss()
+      show { close -> ProjectReview(path, false, close) }
+    }
+    add(R.string.project_links, Icons.Rounded.Link) {
+      dismiss()
+      show { close -> ProjectReview(path, true, close) }
+    }
+    add(R.string.templates, Icons.Rounded.FolderOpen) {
+      dismiss()
+      show { close -> Templates(path, close) }
+    }
+    add(R.string.folder_twins, Icons.Rounded.Fingerprint) {
+      dismiss()
+      show { close -> DuplicateFolders(path, close) }
+    }
+    add(R.string.flatten_here, Icons.Rounded.FolderOpen) {
+      dismiss()
+      show { close -> Flatten(listOf(path), close) }
+    }
+    add(R.string.checksums, Icons.Rounded.Fingerprint) {
+      dismiss()
+      show { close -> Checksums(path, close) }
+    }
+    add(R.string.automation, Icons.Rounded.Autorenew) {
+      dismiss()
+      show { close -> Automations(path, close) }
+    }
+    add(R.string.snapshot_title, Icons.Rounded.Restore) {
+      dismiss()
+      show { close -> Versions(path, reveal, close) }
+    }
+    if (com.local.filemanager.ui.viewer.repository(File(path))) add(R.string.git_open, Icons.Rounded.Code) {
+      dismiss()
+      show { close -> com.local.filemanager.ui.viewer.Repository(File(path), close) }
+    }
+    add(R.string.folder_style, Icons.Rounded.Palette) {
+      dismiss()
+      show { close -> FolderStyle(path, close) }
+    }
   }
 }
 
