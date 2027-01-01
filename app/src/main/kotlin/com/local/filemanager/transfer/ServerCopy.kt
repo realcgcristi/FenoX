@@ -65,6 +65,7 @@ internal class ServerCopy(
     val context: Context, val cancelled: () -> Boolean, val report: (Progress) -> Unit,
   ) {
     private var done = 0L
+    private var cached = false
     private var total = 0L
     private var index = -1
     private var last = 0L
@@ -93,7 +94,7 @@ internal class ServerCopy(
       }
       val child = location.child(item)
       check(!child.same(target))
-      val page = child.listing(context)
+      val page = page(child)
       val siblings = HashSet<String>()
       for (entry in page.items) volume.inspect(entry.name, entry.bytes, siblings)
       check(volume.budget().problem?.blocks != true)
@@ -123,11 +124,11 @@ internal class ServerCopy(
             hash.update(b, off, n)
             size = Math.addExact(size, n.toLong())
             check(item.bytes < 0 || size <= item.bytes)
-            if (write != null) {
+            if (write != null && !cached) {
               throttle?.invoke(n)
               done += n
             }
-            publish(item, write == null)
+            publish(item, write == null || cached)
           }
           return n
         }
@@ -178,32 +179,66 @@ internal class ServerCopy(
     }
 
     private fun copy(step: Step, folder: Location) {
+      val start = done
+      var retries = 0
+      while (true) {
+        try {
+          write(step, folder)
+          return
+        } catch (failure: Exception) {
+          // only replay a write when the destination rejects replacement
+          if (folder !is Location.Server || !folder.client.createOnly || step.location !is Location.Local) throw failure
+          RemoteCopies.retry(failure, retries++, ::ready)
+          done = start
+        }
+      }
+    }
+
+    private fun write(step: Step, folder: Location) {
       val (source, item) = step
       ready()
       publish(item, force = true)
-      val page = folder.listing(context)
+      val page = page(folder)
       check(page.writable && page.items.none { it.name.equals(item.name, true) })
       source.current(context, item)
       var document: Uri? = null
       try {
-        val expected = source.read(context, item) { input ->
-          when (folder) {
-            is Location.Local -> local(input, item, folder)
-            is Location.Server -> digest(input, item) { folder.client.upload(folder.path + item.name, it) }
-            is Location.Device -> digest(input, item) { stream ->
-              val resolver = context.contentResolver
-              val mime = item.grant?.type ?: FileSharing.mimeTypeFor(File(item.name))
-              val uri = checkNotNull(DocumentsContract.createDocument(resolver, folder.folder, mime, item.name))
-              check(uri.authority == folder.folder.authority && DocumentsContract.getTreeDocumentId(uri) == folder.tree)
-              check(uri !in folder.trail && page.items.none { it.grant?.uri == uri })
-              document = uri
-              checkNotNull(resolver.openOutputStream(uri, "w")).use { out ->
-                writing = out
-                stream.copyTo(out, 128 * 1024)
-              }
+        fun write(input: InputStream) = when (folder) {
+          is Location.Local -> local(input, item, folder)
+          is Location.Server -> digest(input, item) { folder.client.upload(folder.path + item.name, it, item.bytes) }
+          is Location.Device -> digest(input, item) { stream ->
+            val resolver = context.contentResolver
+            val mime = item.grant?.type ?: FileSharing.mimeTypeFor(File(item.name))
+            val uri = checkNotNull(DocumentsContract.createDocument(resolver, folder.folder, mime, item.name))
+            check(uri.authority == folder.folder.authority && DocumentsContract.getTreeDocumentId(uri) == folder.tree)
+            check(uri !in folder.trail && page.items.none { it.grant?.uri == uri })
+            document = uri
+            checkNotNull(resolver.openOutputStream(uri, "w")).use { out ->
+              writing = out
+              stream.copyTo(out, 128 * 1024)
             }
           }
         }
+        val server = source as? Location.Server
+        val incoming = server?.let { RemoteCopies(context, it) }
+        val remote = item.remote
+        val expected = if (incoming != null && remote != null && incoming.possible(remote)) {
+          val start = done
+          cached = true
+          try {
+            incoming.receive(remote, ::ready, { bytes ->
+              val added = start + bytes - done
+              if (added in 1..131072L) throttle?.invoke(added.toInt())
+              done = start + bytes
+              publish(item)
+            }, ::write)
+          } catch (failure: Exception) {
+            if (cancelled()) runCatching { incoming.discard(remote) }
+            throw failure
+          } finally {
+            cached = false
+          }
+        } else source.read(context, item, ::write)
         if (folder !is Location.Local) {
           publish(item, true, true)
           val entry = folder.listing(context).items.single {
@@ -226,11 +261,22 @@ internal class ServerCopy(
       }
     }
 
+    private fun page(location: Location): Listing {
+      var retries = 0
+      while (true) try {
+        ready()
+        return location.listing(context)
+      } catch (failure: Exception) {
+        if (location !is Location.Server) throw failure
+        RemoteCopies.retry(failure, retries++, ::ready)
+      }
+    }
+
     fun run(): PasteResult {
-      val destination = target.listing(context)
+      val destination = page(target)
       check(destination.writable && !origin.same(target))
       val names = destination.items.associateTo(hashMapOf()) { it.name.lowercase() to it.name }
-      val current = origin.listing(context).items.toHashSet()
+      val current = page(origin).items.toHashSet()
       for (item in items) {
         if (cancelled()) break
         val existing = names.put(item.name.lowercase(), item.name)
