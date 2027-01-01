@@ -29,6 +29,7 @@ internal fun XmbSettings(
   val resume by memory.enabled.collectAsStateWithLifecycle()
   val compact by prefs.compact.collectAsStateWithLifecycle()
   val sounds by prefs.sounds.collectAsStateWithLifecycle()
+  val original by prefs.original.collectAsStateWithLifecycle()
   val accent = LocalWave.current
   val panel = LocalPanel.current
   val pack = currentOcr()
@@ -37,6 +38,9 @@ internal fun XmbSettings(
     ChannelItem(stringResource(R.string.interface_style), R.drawable.xmb_display_setting, Style.Xmb.title) {
       menu = R.string.interface_style
     },
+    ChannelItem(stringResource(R.string.search), R.drawable.xmb_display_setting, stringResource(R.string.interface_style), open = stylesMenu(prefs)),
+    ChannelItem(stringResource(R.string.launcher_icon), R.drawable.xmb_display_setting, stringResource(R.string.images_original),
+      value = original) { prefs.original(!original) },
     ChannelItem(stringResource(R.string.metro_accent), R.drawable.xmb_theme_setting, stringResource(accents[accent].first)) {
       menu = R.string.metro_accent
     },

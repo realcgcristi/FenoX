@@ -359,6 +359,7 @@ internal fun Preferences(
         Column(Modifier.widthIn(max = 690.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 20.dp)) {
           when (page) {
             R.string.interface_style -> Column(Modifier.padding(14.dp)) {
+              BrowseStyles(prefs)
               val show = com.local.filemanager.ui.browser.LocalPanel.current
               BorderButton({ show { close -> Studio(prefs, close) } }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.style_studio)) }
               Picker(prefs)

@@ -271,7 +271,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   }
   review?.let { Review(it) { review = null } }
 
-  val photo = currentKey is PreviewFile && photoImage(currentKey.path)
+  val photo = currentKey == ThemePhotos || currentKey is PreviewFile && photoImage(currentKey.path)
   val fullscreen = currentKey is VideoPlayer || photo
   val showMiniPlayer = playback.hasTrack && currentKey != AudioPlayer && !fullscreen
 
@@ -422,9 +422,17 @@ private fun Destinations(settingsStore: SettingsStore) {
       CompositionLocalProvider(
         com.local.filemanager.ui.analysis.LocalSmart provides { id -> backStack.add(Analysis(StoragePage.Search.name, id)) },
         com.local.filemanager.ui.analysis.LocalSearch provides { backStack.add(Analysis(StoragePage.Search.name, query = it)) },
+        com.local.filemanager.ui.settings.LocalSample provides { page ->
+          when (page) {
+            R.string.cat_downloads -> browse(downloads.path)
+            R.string.cat_images -> backStack.add(ThemePhotos)
+            else -> goHome()
+          }
+        },
         LocalCommands provides global, LocalPalette provides { palette = true },
         LocalWiiChannel provides channel,
         LocalReveal provides ::reveal,
+        com.local.filemanager.ui.browser.LocalShelfFile provides { open(it, listOf(it)) },
         com.local.filemanager.ui.browser.LocalPicture provides { backStack.add(PreviewFile(it)) },
         LocalOpened provides recent, LocalTabs provides tabs, LocalHex provides { backStack.add(HexFile(it)) },
         LocalTags provides { panel { close -> Collections(settingsStore, ::browse, ::open, close) } },
@@ -518,6 +526,7 @@ private fun Destinations(settingsStore: SettingsStore) {
                 browse(it)
               }
             }
+            entry<ThemePhotos> { com.local.filemanager.ui.settings.SampleAlbum(::goBack) }
             entry<HexFile> { key -> HexViewer(key.path, ::goBack) }
             entry<TextFile> { key -> Editor(key.path, ::goBack, line = key.line) }
             entry<PreviewFile> { key ->

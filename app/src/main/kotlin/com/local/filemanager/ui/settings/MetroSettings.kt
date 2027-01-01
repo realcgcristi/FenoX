@@ -230,6 +230,8 @@ internal fun MetroSettings(
               palette = true, choose = prefs::accent)
             Picker(R.string.interface_style, Style.entries.map { it.title },
               Style.Metro.ordinal) { prefs.style(Style.entries[it]) }
+            Link(R.string.interface_style, stringResource(R.string.search), stylesMenu(prefs))
+            Original(prefs)
             Toggle(R.string.metro_cover, photo, prefs::cover)
             Toggle(R.string.compact_mode, compact, prefs::compact)
             com.local.filemanager.ui.player.ResumePlayback()

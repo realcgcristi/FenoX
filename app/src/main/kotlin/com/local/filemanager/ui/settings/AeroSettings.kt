@@ -539,6 +539,7 @@ internal fun AeroSettings(
             Updates()
           } else {
             Label(R.string.interface_style)
+            BrowseStyles(prefs)
             StylePicker(prefs, glassColors[accent])
             Label(R.string.metro_accent)
             Colors(accent, prefs::tint)

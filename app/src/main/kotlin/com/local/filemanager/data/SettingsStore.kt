@@ -86,6 +86,30 @@ class SettingsStore private constructor(context: Context) {
       ?: if (prefs.getBoolean("liquid_glass", false)) Style.Glass else Style.Material,
   )
   val style = _style.asStateFlow()
+  private val _icon = MutableStateFlow(Style.entries.find { it.name == prefs.getString("pinned_icon", null) })
+  val icon = _icon.asStateFlow()
+  private val _original = MutableStateFlow(prefs.getBoolean("original_icon", false))
+  val original = _original.asStateFlow()
+  private val _stars = MutableStateFlow(prefs.getStringSet("style_stars", null).orEmpty().toSet())
+  val stars = _stars.asStateFlow()
+
+  fun icon(style: Style?) {
+    prefs.edit { putString("pinned_icon", style?.name) }
+    _icon.value = style
+  }
+
+  fun original(enabled: Boolean) {
+    prefs.edit { putBoolean("original_icon", enabled) }
+    _original.value = enabled
+  }
+
+  fun star(style: Style) {
+    val items = _stars.value
+    val updated = if (style.name in items) items - style.name else items + style.name
+    prefs.edit { putStringSet("style_stars", updated) }
+    _stars.value = updated
+  }
+
   private val _accent = MutableStateFlow(prefs.getInt("metro_accent", 0))
   val accent = _accent.asStateFlow()
   private val _tint = MutableStateFlow(prefs.getInt("aero_tint", 0))

@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.alias
 import com.local.filemanager.data.SettingsStore
@@ -54,6 +55,21 @@ internal data class Trial(val style: Style, val mode: ThemeMode, val sound: Bool
 }
 
 internal val LocalTrial = staticCompositionLocalOf<(Trial?) -> Unit> { {} }
+
+@Composable
+internal fun LauncherSample(style: Style?, modifier: Modifier) {
+  val context = LocalContext.current
+  val resources = LocalResources.current
+  val icon by produceState<ImageBitmap?>(null, style, resources) {
+    value = withContext(Dispatchers.IO) {
+      runCatching {
+        val info = context.packageManager.getActivityInfo(style.alias(context), PackageManager.MATCH_DISABLED_COMPONENTS)
+        androidx.core.content.res.ResourcesCompat.getDrawable(resources, info.icon, null)?.toBitmap(180, 180)?.asImageBitmap()
+      }.getOrNull()
+    }
+  }
+  Box(modifier) { icon?.let { Image(it, null, Modifier.fillMaxSize()) } }
+}
 
 @Composable
 internal fun Studio(prefs: SettingsStore, dismiss: () -> Unit, initial: Trial? = null) {
@@ -97,17 +113,10 @@ internal fun Studio(prefs: SettingsStore, dismiss: () -> Unit, initial: Trial? =
   val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { io(it, false) }
   BrowserSheet(stringResource(R.string.style_studio), dismiss) {
     val style = state.style
-    val resources = LocalResources.current
-    val icon by produceState<ImageBitmap?>(null, style, resources) {
-      value = withContext(Dispatchers.IO) {
-        runCatching {
-          val info = context.packageManager.getActivityInfo(style.alias(context), PackageManager.MATCH_DISABLED_COMPONENTS)
-          androidx.core.content.res.ResourcesCompat.getDrawable(resources, info.icon, null)?.toBitmap(180, 180)?.asImageBitmap()
-        }.getOrNull()
-      }
-    }
+    val original by prefs.original.collectAsStateWithLifecycle()
+    val pinned by prefs.icon.collectAsStateWithLifecycle()
     Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-      Box(Modifier.size(52.dp)) { icon?.let { Image(it, null, Modifier.fillMaxSize()) } }
+      LauncherSample(if (original) null else pinned ?: style, Modifier.size(52.dp))
       Text(style.title, Modifier.padding(start = 12.dp), style = MaterialTheme.typography.titleLarge)
     }
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

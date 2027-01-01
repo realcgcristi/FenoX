@@ -38,9 +38,9 @@ internal fun shortcutId(path: String) = UUID.nameUUIDFromBytes(path.toByteArray(
 private const val prefix = "com.local.filemanager.launcher."
 private val changes = Mutex()
 
-internal fun Style.alias(context: Context) = ComponentName(context, prefix + name)
+internal fun Style?.alias(context: Context) = ComponentName(context, prefix + (this?.name ?: "Original"))
 
-private fun activate(context: Context, style: Style): ComponentName {
+private fun activate(context: Context, style: Style?): ComponentName {
   val manager = context.packageManager
   val target = style.alias(context)
   val request = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(context.packageName)
@@ -116,7 +116,7 @@ internal suspend fun launcher(context: Context, upgrade: Boolean = false): Compo
   changes.withLock {
     val app = context.applicationContext
     val settings = SettingsStore.get(app)
-    val alias = activate(app, settings.style.value)
+    val alias = activate(app, if (settings.original.value) null else settings.icon.value ?: settings.style.value)
     if (Build.VERSION.SDK_INT >= 25) publish(settings.appLanguage.value.localizedContext(app), settings, alias, upgrade)
     alias
   }
@@ -143,13 +143,15 @@ class LauncherUpgrade : BroadcastReceiver() {
 internal fun Launcher(settings: SettingsStore, browse: (String) -> Unit, action: (String) -> Unit) {
   val activity = LocalActivity.current as? MainActivity ?: return
   val style by settings.style.collectAsStateWithLifecycle()
+  val icon by settings.icon.collectAsStateWithLifecycle()
+  val original by settings.original.collectAsStateWithLifecycle()
   val mode by settings.themeMode.collectAsStateWithLifecycle()
   val accent by settings.accent.collectAsStateWithLifecycle()
   val wave by settings.wave.collectAsStateWithLifecycle()
   val bookmarks by settings.bookmarks.collectAsStateWithLifecycle()
   val layout by settings.home.collectAsStateWithLifecycle()
   val config = LocalConfiguration.current
-  LaunchedEffect(activity, style, mode, accent, wave, bookmarks, layout, config.locales, config.uiMode) {
+  LaunchedEffect(activity, style, icon, original, mode, accent, wave, bookmarks, layout, config.locales, config.uiMode) {
     refresh(activity)
   }
   val request = activity.shortcut.value ?: return

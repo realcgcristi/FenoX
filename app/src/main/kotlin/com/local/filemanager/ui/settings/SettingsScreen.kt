@@ -244,13 +244,14 @@ internal fun SettingsContent(
       dots -> Style.Dots
       else -> Style.Material
     }, prefs::style)
+    BrowseStyles(prefs)
     com.local.filemanager.ui.theme.BorderButton({ panel { close -> Studio(prefs, close) } }, Modifier.fillMaxWidth()) {
       Text(stringResource(R.string.style_studio))
     }
-    Column(Modifier.padding(top = 24.dp), verticalArrangement = gap) {
+    Column(Modifier.padding(top = 24.dp).then(group), verticalArrangement = gap) {
       com.local.filemanager.ui.player.ResumePlayback()
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
+        modifier = row.semantics { role = Role.Switch },
         checked = fade,
         onCheckedChange = { onSelectTransition(if (it) TransitionMode.Fade else TransitionMode.Instant) },
         shapes = settingShapes(rows - 6, rows, paired = true),
@@ -396,7 +397,7 @@ internal fun SettingSwitch(checked: Boolean) {
   } else Switch(checked = checked, onCheckedChange = null)
 }
 
-private val styles = listOf(
+internal val styles = listOf(
   Style.Material to R.drawable.style_material,
   Style.Glass to R.drawable.style_glass,
   Style.Dots to R.drawable.style_dots,
