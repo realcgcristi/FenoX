@@ -67,9 +67,9 @@ FenoX follows your phone's language. want to use a different one? go to settings
 
 <p align="center"><b>liquid glass</b></p>
 <p align="center">
-  <a href=".github/screenshots/glass-home.png"><img src=".github/screenshots/glass-home.png" width="31%" alt="Home in Liquid Glass"></a>
-  <a href=".github/screenshots/glass-downloads.png"><img src=".github/screenshots/glass-downloads.png" width="31%" alt="Downloads in Liquid Glass"></a>
-  <a href=".github/screenshots/glass-settings.png"><img src=".github/screenshots/glass-settings.png" width="31%" alt="Settings in Liquid Glass"></a>
+  <a href=".github/screenshots/glass-home.webp"><img src=".github/screenshots/glass-home.webp" width="31%" alt="Home in Liquid Glass"></a>
+  <a href=".github/screenshots/glass-downloads.webp"><img src=".github/screenshots/glass-downloads.webp" width="31%" alt="Downloads in Liquid Glass"></a>
+  <a href=".github/screenshots/glass-settings.webp"><img src=".github/screenshots/glass-settings.webp" width="31%" alt="Settings in Liquid Glass"></a>
 </p>
 
 <p align="center"><b>nothing os</b></p>
@@ -98,6 +98,48 @@ FenoX follows your phone's language. want to use a different one? go to settings
   <a href=".github/screenshots/xmb-home.png"><img src=".github/screenshots/xmb-home.png" width="31%" alt="XMB device shortcuts and storage usage"></a>
   <a href=".github/screenshots/xmb-downloads.png"><img src=".github/screenshots/xmb-downloads.png" width="31%" alt="Downloads in XMB grid view"></a>
   <a href=".github/screenshots/xmb-music.png"><img src=".github/screenshots/xmb-music.png" width="31%" alt="XMB music player with album art and playback controls"></a>
+</p>
+
+<p align="center"><b>windows 98 se · windows xp luna · windows 11</b></p>
+<p align="center">
+  <a href=".github/screenshots/win98-home.webp"><img src=".github/screenshots/win98-home.webp" width="31%" alt="Windows 98 SE with My Computer open"></a>
+  <a href=".github/screenshots/luna-home.webp"><img src=".github/screenshots/luna-home.webp" width="31%" alt="The Windows XP folders sidebar and taskbar"></a>
+  <a href=".github/screenshots/win11-home.webp"><img src=".github/screenshots/win11-home.webp" width="31%" alt="Windows 11 with pinned folders and recent files"></a>
+</p>
+
+<p align="center"><b>mac os 9 platinum · mac os x aqua · ubuntu unity</b></p>
+<p align="center">
+  <a href=".github/screenshots/platinum-home.webp"><img src=".github/screenshots/platinum-home.webp" width="31%" alt="Classic Mac icons in a Platinum window"></a>
+  <a href=".github/screenshots/aqua-home.webp"><img src=".github/screenshots/aqua-home.webp" width="31%" alt="Aqua window with the Dock and blue folders"></a>
+  <a href=".github/screenshots/unity-home.webp"><img src=".github/screenshots/unity-home.webp" width="31%" alt="Ubuntu Unity launcher and file browser"></a>
+</p>
+
+<p align="center"><b>ios 6 · ipod classic · walkman</b></p>
+<p align="center">
+  <a href=".github/screenshots/ios6-home.webp"><img src=".github/screenshots/ios6-home.webp" width="31%" alt="The iOS 6 list with its bottom tab bar"></a>
+  <a href=".github/screenshots/ipod-home.webp"><img src=".github/screenshots/ipod-home.webp" width="31%" alt="The iPod click wheel and split menu"></a>
+  <a href=".github/screenshots/walkman-home.webp"><img src=".github/screenshots/walkman-home.webp" width="31%" alt="Walkman with Main storage selected"></a>
+</p>
+
+<p align="center"><b>htc sense · touchwiz s3 · android 4.4 holo</b></p>
+<p align="center">
+  <a href=".github/screenshots/sense-home.webp"><img src=".github/screenshots/sense-home.webp" width="31%" alt="The HTC Sense flip clock and file shortcuts"></a>
+  <a href=".github/screenshots/touchwiz-home.webp"><img src=".github/screenshots/touchwiz-home.webp" width="31%" alt="TouchWiz with storage usage beneath the clock"></a>
+  <a href=".github/screenshots/holo-home.webp"><img src=".github/screenshots/holo-home.webp" width="31%" alt="Holo storage widget and file shortcuts"></a>
+</p>
+
+<p align="center"><b>winamp classic · original xbox · nintendo switch</b></p>
+<p align="center">
+  <a href=".github/screenshots/winamp-home.webp"><img src=".github/screenshots/winamp-home.webp" width="31%" alt="Winamp controls and the file list"></a>
+  <a href=".github/screenshots/xbox-home.webp"><img src=".github/screenshots/xbox-home.webp" width="31%" alt="The original Xbox menu with Main storage highlighted"></a>
+  <a href=".github/screenshots/switch-home.webp"><img src=".github/screenshots/switch-home.webp" width="31%" alt="Switch HOME with the FenoX tile selected"></a>
+</p>
+
+<p align="center"><b>playstation 2 · storage analysis · playstation 4</b></p>
+<p align="center">
+  <a href=".github/screenshots/ps2-home.webp"><img src=".github/screenshots/ps2-home.webp" width="31%" alt="PlayStation 2 with a skyline built from files on the device"></a>
+  <a href=".github/screenshots/ps2-storage.webp"><img src=".github/screenshots/ps2-storage.webp" width="31%" alt="PlayStation 2 storage categories and the size of the selected district"></a>
+  <a href=".github/screenshots/ps4-home.webp"><img src=".github/screenshots/ps4-home.webp" width="31%" alt="PlayStation 4 with the storage tile selected"></a>
 </p>
 
 ## stuff you can do
@@ -242,4 +284,4 @@ audio playback uses [media3](https://github.com/androidx/media) and, when availa
 
 some translations use labels from [android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/) and [its files app](https://android.googlesource.com/platform/packages/apps/DocumentsUI/+/refs/heads/main/res/). the translations are machine-assisted. if something sounds off, [let me know](https://github.com/realcgcristi/FenoX/issues)
 
-[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [geist](app/src/main/assets/Geist-OFL.txt) · [selawik](app/src/main/assets/Selawik-OFL.txt) · [doticons](app/src/main/assets/Doticons-MIT.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [vosk](https://alphacephei.com/vosk/models) · [jna](https://github.com/java-native-access/jna) · [taglib](https://github.com/kyant0/taglib) · [luna artwork](app/src/main/assets/licenses/Luna.txt) · [walkman artwork](app/src/main/assets/licenses/Walkman.txt) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/) · [pdfbox-android](https://github.com/TomRoush/PdfBox-Android) · [tesseract4android](https://github.com/adaptech-cz/Tesseract4Android) · [ocr language data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774)
+[apache 2.0](LICENSE) · [google sans flex](app/src/main/assets/google_sans_flex_OFL.txt) · [geist](app/src/main/assets/Geist-OFL.txt) · [selawik](app/src/main/assets/Selawik-OFL.txt) · [doticons](app/src/main/assets/Doticons-MIT.txt) · [launcher artwork](app/src/main/assets/licenses/Launcher.txt) · [backdrop](https://github.com/Kyant0/AndroidLiquidGlass) · [highlights](https://github.com/SnipMeDev/Highlights) · [markwon](https://github.com/noties/Markwon) · [re2/j](https://github.com/google/re2j) · [zip4j](https://github.com/srikanth-lingala/zip4j) · [vosk](https://alphacephei.com/vosk/models) · [jna](https://github.com/java-native-access/jna) · [taglib](https://github.com/kyant0/taglib) · [luna artwork](app/src/main/assets/licenses/Luna.txt) · [walkman artwork](app/src/main/assets/licenses/Walkman.txt) · [jsch](https://github.com/mwiede/jsch) · [smbj](https://github.com/hierynomus/smbj) · [bouncy castle](https://www.bouncycastle.org/) · [pdfbox-android](https://github.com/TomRoush/PdfBox-Android) · [tesseract4android](https://github.com/adaptech-cz/Tesseract4Android) · [ocr language data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774)
