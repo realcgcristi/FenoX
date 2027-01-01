@@ -117,7 +117,7 @@ import kotlinx.coroutines.withContext
 private val rendering = Dispatchers.IO.limitedParallelism(1)
 
 fun viewable(name: String): Boolean = when (name.substringAfterLast('.', "").lowercase()) {
-  in com.local.filemanager.data.rawExtensions -> true
+  in com.local.filemanager.data.rawExtensions, in layered -> true
   "pdf", "jpg", "jpeg", "png", "gif", "webp", "bmp" -> true
   "heic", "heif" -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
   "avif" -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -125,6 +125,8 @@ fun viewable(name: String): Boolean = when (name.substringAfterLast('.', "").low
 }
 
 private fun bitmap(file: File, index: Int, edge: Int): Pair<ImageBitmap, Int> {
+  if (file.extension.lowercase() in layered) return file.layer(index, edge).let { it.bitmap.asImageBitmap() to it.names.size }
+  if (file.extension.lowercase() in com.local.filemanager.data.rawExtensions) return file.fullRaw(edge).asImageBitmap() to 0
   if (!file.extension.equals("pdf", true)) return ThumbnailLoader.image(file, edge).asImageBitmap() to 0
   val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
   val (bitmap, count) = ThumbnailLoader.page(descriptor, index, edge)
@@ -167,6 +169,7 @@ internal fun Viewer(
 ) {
   val context = LocalContext.current
   val file = remember(path) { File(path) }
+  if (file.extension.lowercase() in layered) return Layers(file, onBack)
   val resources = LocalResources.current
   val metrics = resources.displayMetrics
   val edge = (maxOf(metrics.widthPixels, metrics.heightPixels) * 2).coerceIn(1600, 3072)
