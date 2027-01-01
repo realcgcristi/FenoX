@@ -120,20 +120,31 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
           for (id in labels) parts.add(stringResource(id))
           Note(symbol, if (english) text else parts.joinToString(" · "))
         }
-        Note(Icons.Rounded.Palette, "Windows 98 SE · Nintendo Switch · PlayStation 4 · iPod classic · Ubuntu Unity")
-        change(Icons.Rounded.MusicNote, "yes the click wheel works, spin it and press the middle button", R.string.menu, R.string.queue_title)
-        change(Icons.Rounded.FolderCopy, "save a folder layout, find duplicate folders or copy everything into one", R.string.templates, R.string.folder_twins, R.string.flatten_here)
-        change(Icons.Rounded.Search, "unplug a drive and still search its catalog, or find a file you copied earlier", R.string.drive_catalog, R.string.clips_title)
-        change(Icons.Rounded.DocumentScanner, "stitch screenshots, name scans from the text and split a pdf at a blank page", R.string.scan_tools)
-        change(Icons.Rounded.Subtitles, "find similar songs, fix a playlist, convert audio or cut clips from a video", R.string.media_tools)
-        change(Icons.Rounded.Difference, "fix broken links and replace text across a folder with a preview and undo", R.string.project_title, R.string.project_links)
-        change(Icons.Rounded.DriveFileMove, "schedule a copy, cap its speed or copy two files at once", R.string.transfer_scheduled, R.string.transfer_limit, R.string.transfer_parallel)
-        change(Icons.Rounded.Widgets, "check an apk against the installed app before you update", R.string.apk_inspector)
-        for (release in listOf("3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        change(Icons.Rounded.MusicNote, "spin the ipod wheel as far as you want in one go", R.string.menu, R.string.queue_title)
+        change(Icons.Rounded.FolderCopy, "compare two folders, pick files by pattern and move your favorite actions up", R.string.side_compare, R.string.select_pattern, R.string.menu_order)
+        change(Icons.Rounded.Search, "try videos over 200 mb or photos last week, even in your offline catalog", R.string.drive_catalog, R.string.search)
+        change(Icons.Rounded.Difference, "rename a file and update the playlists and pages that link to it", R.string.references, R.string.rename_title)
+        change(Icons.Rounded.DesktopWindows, "find nearby servers or connect a camera over usb", R.string.remote_nearby, R.string.mtp)
+        change(Icons.Rounded.FolderZip, "pack a portable vault, split large files and recover readable files from a damaged zip", R.string.archive_portable, R.string.archive_split, R.string.archive_repair)
+        change(Icons.Rounded.Subtitles, "cut audio on a waveform, edit a document or protect a pdf", R.string.studio_wave, R.string.studio_sheet, R.string.studio_lock)
+        change(Icons.Rounded.Filter, "merge three drafts or edit a copy of a binary file or sqlite database", R.string.merge_three, R.string.hex_viewer, R.string.sqlite_open)
+        change(Icons.AutoMirrored.Rounded.Undo, "compare snapshots and save backups to a folder you choose", R.string.snapshot_title, R.string.backup_target)
+        for (release in listOf("3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+          }
+          if (show && release == "3.1") {
+            Note(Icons.Rounded.Palette, "Windows 98 SE · Nintendo Switch · PlayStation 4 · iPod classic · Ubuntu Unity")
+            change(Icons.Rounded.MusicNote, "yes the click wheel works, spin it and press the middle button", R.string.menu, R.string.queue_title)
+            change(Icons.Rounded.FolderCopy, "save a folder layout, find duplicate folders or copy everything into one", R.string.templates, R.string.folder_twins, R.string.flatten_here)
+            change(Icons.Rounded.Search, "unplug a drive and still search its catalog, or find a file you copied earlier", R.string.drive_catalog, R.string.clips_title)
+            change(Icons.Rounded.DocumentScanner, "stitch screenshots, name scans from the text and split a pdf at a blank page", R.string.scan_tools)
+            change(Icons.Rounded.Subtitles, "find similar songs, fix a playlist, convert audio or cut clips from a video", R.string.media_tools)
+            change(Icons.Rounded.Difference, "fix broken links and replace text across a folder with a preview and undo", R.string.project_title, R.string.project_links)
+            change(Icons.Rounded.DriveFileMove, "schedule a copy, cap its speed or copy two files at once", R.string.transfer_scheduled, R.string.transfer_limit, R.string.transfer_parallel)
+            change(Icons.Rounded.Widgets, "check an apk against the installed app before you update", R.string.apk_inspector)
           }
           if (show && release == "3.0") {
             Note(Icons.Rounded.Palette, "TouchWiz S3 · Winamp Classic · Original Xbox · Android 4.4 Holo · Windows 11 · Mac OS 9 Platinum")
