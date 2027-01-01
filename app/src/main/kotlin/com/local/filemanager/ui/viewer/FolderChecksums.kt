@@ -78,6 +78,7 @@ private class DigestReport(val folder: File, val comparing: Boolean) {
   var matched = 0
   var partial = false
   var invalid = false
+  var mhl = false
 
   suspend fun save(context: Context, parent: File): String {
     check(!partial && !invalid && manifest.isNotEmpty())
@@ -121,7 +122,7 @@ private suspend fun scan(
   val report = DigestReport(folder, source != null)
   val task = currentCoroutineContext()
   val digest = MessageDigest.getInstance("SHA-256")
-  val expected = linkedMapOf<String, String>()
+  val expected = linkedMapOf<String, Map<String, String>>()
   var manifestName: String? = null
   var manifestHash: String? = null
   var scanned = 0
@@ -136,6 +137,13 @@ private suspend fun scan(
     update(Reading(name, scanned, part))
     next = now + 120L
   }
+  fun register(path: String, hashes: Map<String, String>) {
+    val name = path.removePrefix("./")
+    val parts = name.split('/')
+    require('\u0000' !in name && parts.none { it.isEmpty() || it == "." || it == ".." })
+    if (!hidden && parts.any { it.startsWith('.') }) return
+    require(expected.size < limit && expected.put(name, hashes) == null)
+  }
   fun accept(line: String) {
     if (line.isBlank() || line.startsWith('#')) return
     val escaped = line.startsWith('\\')
@@ -144,11 +152,7 @@ private suspend fun scan(
     val hash = text.substring(0, 64).lowercase()
     require(hash.all { it in "0123456789abcdef" })
     val path = text.substring(66)
-    val name = (if (escaped) decode(path) else path).removePrefix("./")
-    val parts = name.split('/')
-    require('\u0000' !in name && parts.none { it.isEmpty() || it == "." || it == ".." })
-    if (!hidden && parts.any { it.startsWith('.') }) return
-    require(expected.size < limit && expected.put(name, hash) == null)
+    register(if (escaped) decode(path) else path, mapOf("SHA-256" to hash))
   }
   fun read(uri: Uri) {
     val resolver = context.contentResolver
@@ -158,7 +162,9 @@ private suspend fun scan(
       }
     }.getOrNull()
     val input = DigestInputStream(checkNotNull(resolver.openInputStream(uri)), digest)
-    InputStreamReader(input, Charsets.UTF_8.newDecoder()).buffered().use { reader ->
+    report.mhl = (manifestName ?: uri.lastPathSegment).orEmpty().endsWith(".mhl", true)
+    if (report.mhl) input.use { it.manifest(::checkpoint, ::register) }
+    else InputStreamReader(input, Charsets.UTF_8.newDecoder()).buffered().use { reader ->
       val line = StringBuilder()
       var length = 0
       while (true) {
@@ -177,10 +183,10 @@ private suspend fun scan(
     manifestHash = digest.digest().toHexString()
   }
   val buffer = ByteArray(128 * 1024)
-  fun hash(file: File, name: String): String {
+  fun hash(file: File, name: String, wanted: Map<String, String>?): Map<String, String> {
     val before = checkNotNull(version(file))
     val original = file.snapshot()
-    digest.reset()
+    val digests = (wanted?.keys ?: setOf("SHA-256")).associateWith { MessageDigest.getInstance(it) }
     file.inputStream().use { stream ->
       var done = 0L
       while (true) {
@@ -189,12 +195,12 @@ private suspend fun scan(
         if (count < 0) break
         done += count
         check(done <= original.bytes)
-        digest.update(buffer, 0, count)
+        for (hash in digests.values) hash.update(buffer, 0, count)
         progress(name, done.toFloat() / original.bytes.coerceAtLeast(1L))
       }
       check(done == original.bytes && original.matches() && before == version(file))
     }
-    return digest.digest().toHexString()
+    return digests.mapValues { it.value.digest().toHexString() }
   }
   try {
     if (source != null) {
@@ -230,14 +236,19 @@ private suspend fun scan(
           }
           continue
         }
-        val value = hash(current, name)
-        if (source == null) report.manifest[name] = value
+        val wanted = expected.remove(name)
+        if (wanted != null && wanted.isEmpty()) {
+          report.issues.add(Finding(name, R.string.media_unsupported))
+          scanned++
+          continue
+        }
+        val value = hash(current, name, wanted)
+        if (source == null) report.manifest[name] = value.getValue("SHA-256")
         else {
-          val wanted = expected.remove(name)
           when {
             wanted == value -> report.matched++
             wanted != null -> report.issues.add(Finding(name, R.string.folder_changed))
-            current.name == manifestName && value == manifestHash -> continue
+            current.name == manifestName && value["SHA-256"] == manifestHash -> continue
             else -> report.issues.add(Finding(name, R.string.folder_added))
           }
         }
@@ -323,7 +334,10 @@ internal fun FolderChecksums(folder: File, dismiss: () -> Unit) {
       }
       saving -> LoadingBar(Modifier.fillMaxWidth())
       else -> {
-        if (report != null) Findings(report) else Detail(stringResource(R.string.folder_digest_hint))
+        if (report != null) Findings(report) else {
+          Detail(stringResource(R.string.folder_digest_hint))
+          Detail("ASC MHL · C4 / MD5 / SHA-1 / SHA-256")
+        }
         saved?.let { Detail(stringResource(R.string.editor_saved, it)) }
         if (report != null && !report.comparing && !report.partial && report.manifest.isNotEmpty()) {
           ActionButton(onClick = { destination = true }) { Text(stringResource(R.string.editor_save)) }
@@ -348,7 +362,7 @@ internal fun FolderChecksums(folder: File, dismiss: () -> Unit) {
 @Composable
 private fun Findings(report: DigestReport) {
   if (report.invalid) {
-    Detail(stringResource(R.string.folder_bad_digest))
+    Detail(stringResource(if (report.mhl) R.string.setup_invalid else R.string.folder_bad_digest))
     return
   }
   val groups = remember(report) { report.issues.groupingBy { it.state }.eachCount() }
