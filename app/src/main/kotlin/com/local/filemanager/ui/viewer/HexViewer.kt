@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Tag
 import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
@@ -106,6 +107,8 @@ private fun load(file: File, first: Long): Page {
 fun HexViewer(path: String, onBack: () -> Unit) {
   val file = remember(path) { File(path) }
   var offset by rememberSaveable(path) { mutableLongStateOf(0L) }
+  var edit by remember(path) { mutableStateOf(false) }
+  if (edit) HexEdit(file, offset) { edit = false }
   var jump by remember(path) { mutableStateOf(false) }
   var revision by remember(path) { mutableIntStateOf(0) }
   val first = offset / block * block
@@ -142,6 +145,9 @@ fun HexViewer(path: String, onBack: () -> Unit) {
         if (!aqua) Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         val label = stringResource(R.string.hex_viewer)
         Text(if (page == null) label else "$label  ·  ${formatSize(page.size)}", style = MaterialTheme.typography.bodySmall)
+      }
+      IconButton(onClick = { edit = true }, enabled = page != null, modifier = Modifier.crystal()) {
+        Icon(Icons.Rounded.Edit, stringResource(R.string.hex_insert))
       }
       IconButton(onClick = { jump = true }, enabled = last >= 0, modifier = Modifier.crystal()) {
         Icon(Icons.Rounded.Tag, stringResource(R.string.hex_offset))
