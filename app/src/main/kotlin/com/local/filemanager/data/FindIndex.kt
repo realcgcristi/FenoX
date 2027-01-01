@@ -8,6 +8,8 @@ import android.system.OsConstants
 import androidx.core.database.sqlite.transaction
 import java.io.File
 import java.lang.ref.WeakReference
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -19,6 +21,8 @@ internal data class IndexRow(
 internal data class IndexedDrive(val key: String, val title: String, val scanned: Long, val previous: Long)
 internal data class FolderDelta(val path: String, val bytes: Long, val count: Int)
 internal data class FileDelta(val path: String, val before: Long?, val after: Long?, val moved: String?)
+internal data class Reading(val at: Long, val bytes: Long, val total: Long)
+internal data class FileDay(val date: LocalDate, val count: Int, val bytes: Long)
 
 internal object FindIndex {
   const val local = "local"
@@ -33,11 +37,16 @@ internal object FindIndex {
       execSQL("""CREATE TABLE IF NOT EXISTS files(drive TEXT,path TEXT,parent TEXT,folded TEXT,
         bytes INTEGER,modified INTEGER,identity TEXT,PRIMARY KEY(drive,path))""")
       execSQL("CREATE INDEX IF NOT EXISTS files_identity ON files(drive,identity)")
+      execSQL("CREATE INDEX IF NOT EXISTS files_time ON files(drive,modified)")
+      execSQL("""CREATE TABLE IF NOT EXISTS readings(drive TEXT,day TEXT,at INTEGER,bytes INTEGER,total INTEGER,
+        PRIMARY KEY(drive,day))""")
       execSQL("""CREATE TABLE IF NOT EXISTS changes(drive TEXT,parent TEXT,path TEXT,oldSize INTEGER,
         newSize INTEGER,moved TEXT)""")
       execSQL("CREATE INDEX IF NOT EXISTS changes_folder ON changes(drive,parent)")
       execSQL("""CREATE TABLE IF NOT EXISTS incoming(path TEXT PRIMARY KEY,parent TEXT,folded TEXT,
         bytes INTEGER,modified INTEGER,identity TEXT)""")
+      execSQL("""CREATE TABLE IF NOT EXISTS spoken(path TEXT,bytes INTEGER,modified INTEGER,start INTEGER,end INTEGER,
+        text TEXT,folded TEXT,PRIMARY KEY(path,start))""")
       opened = this
     }
   }
@@ -51,9 +60,50 @@ internal object FindIndex {
     val db = db(context)
     db.transaction(exclusive = false) {
       val args = drive?.let { arrayOf(it) }
+      if (drive == null || drive == local) db.delete("spoken", null, null)
       db.delete("files", drive?.let { "drive=?" }, args)
       db.delete("changes", drive?.let { "drive=?" }, args)
+      db.delete("readings", drive?.let { "drive=?" }, args)
       db.delete("volumes", drive?.let { "id=?" }, args)
+    }
+  }
+
+  suspend fun store(context: Context, file: File, cues: List<Cue>) {
+    val mark = checkNotNull(token(context))
+    val task = currentCoroutineContext()
+    val path = file.path
+    val size = file.length()
+    val changed = file.lastModified()
+    require(file.isFile && file.canonicalPath == path && "/." !in path && !Trash.reserved(path))
+    val db = db(context)
+    db.transaction(exclusive = false) {
+      db.delete("spoken", "path=?", arrayOf(path))
+      db.compileStatement("INSERT OR REPLACE INTO spoken VALUES(?,?,?,?,?,?,?)").use { row ->
+        row.bindString(1, path)
+        row.bindLong(2, size)
+        row.bindLong(3, changed)
+        for (cue in cues) {
+          task.ensureActive()
+          row.bindLong(4, cue.start)
+          row.bindLong(5, cue.end)
+          row.bindString(6, cue.text)
+          row.bindString(7, cue.text.lowercase())
+          row.executeInsert()
+        }
+      }
+      check(mark == token(context) && size == file.length() && changed == file.lastModified())
+    }
+  }
+
+  fun speech(context: Context, file: File, term: String = ""): List<Cue> {
+    if (!allowed(context) || "/." in file.path || !file.isFile || file.canonicalFile != file) return emptyList()
+    val cap = if (term.isEmpty()) 50000 else 1
+    val args = arrayOf(file.path, file.length().toString(), file.lastModified().toString(), term.lowercase())
+    return db(context).rawQuery("""SELECT start,end,text FROM spoken WHERE path=? AND bytes=? AND modified=?
+      AND instr(folded,?)>0 ORDER BY start LIMIT $cap""", args).use { rows ->
+      buildList {
+        while (rows.moveToNext()) add(Cue(rows.getLong(0), rows.getLong(1), rows.getString(2)))
+      }
     }
   }
 
@@ -96,6 +146,16 @@ internal object FindIndex {
         if (it.moveToFirst()) it.getLong(0) else 0L
       }
       val now = System.currentTimeMillis()
+      val storage = if (key == local) FileRepository(context).storageInfo() else null
+      val day = LocalDate.now()
+      if (storage == null) {
+        db.execSQL("""INSERT OR REPLACE INTO readings SELECT ?,?,?,coalesce(sum(bytes),0),0
+          FROM incoming WHERE bytes>=0""", arrayOf<Any?>(key, day.toString(), now))
+      } else if (storage.totalBytes > 0L) {
+        db.execSQL("INSERT OR REPLACE INTO readings VALUES(?,?,?,?,?)",
+          arrayOf<Any?>(key, day.toString(), now, storage.usedBytes, storage.totalBytes))
+      }
+      db.delete("readings", "drive=? AND day<?", arrayOf(key, day.minusDays(89).toString()))
       db.delete("changes", "drive=?", arrayOf(key))
       if (then > 0) {
         db.execSQL("""INSERT INTO changes
@@ -130,8 +190,8 @@ internal object FindIndex {
     if (ticket != null && ticket == token(context)) last = WeakReference(stats)
   }
 
-  suspend fun find(context: Context, key: String, text: String, root: String = ""): List<IndexRow> {
-    if (!allowed(context) || text.isBlank()) return emptyList()
+  suspend fun find(context: Context, key: String, text: String, root: String = "", filters: Natural? = null): List<IndexRow> {
+    if (!allowed(context) || text.isBlank() && filters == null) return emptyList()
     val job = currentCoroutineContext()
     return db(context).rawQuery("""SELECT path,bytes,modified FROM files
       WHERE drive=? AND instr(folded,?)>0 AND instr(path,?)=1 ORDER BY modified DESC""",
@@ -141,7 +201,9 @@ internal object FindIndex {
           job.ensureActive()
           val path = cursor.getString(0)
           if (path.contains("/.")) continue
-          add(IndexRow(path, cursor.getLong(1), cursor.getLong(2), cursor.isNull(1)))
+          val row = IndexRow(path, cursor.getLong(1), cursor.getLong(2), cursor.isNull(1))
+          if (filters?.accepts(path, row.folder, row.size, row.modified) == false) continue
+          add(row)
           if (key == local && size >= 256) break
         }
       }
@@ -178,6 +240,48 @@ internal object FindIndex {
       FROM changes WHERE drive=? GROUP BY parent ORDER BY delta DESC,parent""", arrayOf(drive)).use { cursor ->
       buildList {
         while (cursor.moveToNext()) add(FolderDelta(cursor.getString(0), cursor.getLong(1), cursor.getInt(2)))
+      }
+    }
+  }
+
+  fun history(context: Context, drive: String): List<Reading> {
+    if (!allowed(context)) return emptyList()
+    val args = arrayOf(drive, LocalDate.now().minusDays(89).toString(), System.currentTimeMillis().toString())
+    return db(context).rawQuery("""SELECT at,bytes,total FROM readings
+      WHERE drive=? AND day>=? AND at<=? ORDER BY at""", args).use { rows ->
+      buildList {
+        while (rows.moveToNext()) add(Reading(rows.getLong(0), rows.getLong(1), rows.getLong(2)))
+      }
+    }
+  }
+
+  suspend fun timeline(context: Context, drive: String): List<FileDay> {
+    if (!allowed(context)) return emptyList()
+    val job = currentCoroutineContext()
+    return db(context).rawQuery("""SELECT date(modified/1000,'unixepoch','localtime') AS day,
+      count(*),sum(bytes) FROM files WHERE drive=? AND modified>0 AND bytes>=0
+      GROUP BY day ORDER BY day DESC""", arrayOf(drive)).use { rows ->
+      buildList {
+        while (rows.moveToNext()) {
+          job.ensureActive()
+          if (!rows.isNull(0)) add(FileDay(LocalDate.parse(rows.getString(0)), rows.getInt(1), rows.getLong(2)))
+        }
+      }
+    }
+  }
+
+  suspend fun dated(context: Context, drive: String, date: LocalDate, limit: Int): List<IndexRow> {
+    if (!allowed(context)) return emptyList()
+    val job = currentCoroutineContext()
+    fun start(day: LocalDate) = day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli().toString()
+    val args = arrayOf(drive, start(date), start(date.plusDays(1)), limit.toString())
+    return db(context).rawQuery("""SELECT path,bytes,modified FROM files WHERE drive=?
+      AND modified>=? AND modified<? AND bytes>=0 ORDER BY modified DESC,path LIMIT ?""", args).use { rows ->
+      buildList {
+        while (rows.moveToNext()) {
+          job.ensureActive()
+          add(IndexRow(rows.getString(0), rows.getLong(1), rows.getLong(2), false))
+        }
       }
     }
   }
