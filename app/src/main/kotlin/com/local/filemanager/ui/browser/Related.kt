@@ -65,3 +65,84 @@ internal fun References(file: File, close: () -> Unit) {
     }
   }
 }
+
+internal class Siblings(val path: String, val left: FileEntry?, val right: FileEntry?, val state: Int)
+
+internal suspend fun differences(root: File, first: File, second: File, status: (String) -> Unit): List<Siblings> {
+  suspend fun index(folder: File) = visibleFiles(root, folder, status).associateBy { it.relativeTo(folder).path }
+  val left = index(first)
+  val right = index(second)
+  fun File.info() = FileEntry(name, path, false, length(), lastModified())
+  return (left.keys + right.keys).sorted().mapIndexed { i, path ->
+    currentCoroutineContext().ensureActive()
+    if (i % 16 == 0) status(path)
+    val a = left[path]
+    val b = right[path]
+    val state = when {
+      a == null -> R.string.folder_added
+      b == null -> R.string.folder_lost
+      !a.canRead() || !b.canRead() -> R.string.folder_unchecked
+      else -> {
+        val av = version(a)
+        val bv = version(b)
+        val same = a.length() == b.length() && sameBytes(a, b, a.length())
+        when {
+          av == null || bv == null || av != version(a) || bv != version(b) -> R.string.folder_unchecked
+          same -> R.string.batch_unchanged
+          else -> R.string.folder_changed
+        }
+      }
+    }
+    Siblings(path, a?.info(), b?.info(), state)
+  }
+}
+
+@Composable
+internal fun Folders(entries: List<FileEntry>, close: () -> Unit) {
+  val context = LocalContext.current
+  val repo = remember { FileRepository(context) }
+  val reveal = LocalReveal.current
+  var result by remember { mutableStateOf<List<Siblings>?>(null) }
+  var showSame by remember { mutableStateOf(false) }
+  var pair by remember { mutableStateOf<List<FileEntry>?>(null) }
+  pair?.let { files ->
+    CompareFiles(files) { pair = null }
+    return
+  }
+  Workshop(R.string.side_compare, close) { work ->
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+      for (file in entries) Text(file.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+    }
+    val all = result
+    if (all == null) {
+      Detail(stringResource(R.string.twins_hint))
+      Run(R.string.side_compare) {
+        work.run({ differences(repo.root, File(entries[0].path), File(entries[1].path)) { work.status = it } }) { result = it }
+      }
+    } else {
+      val rows = remember(all, showSame) { if (showSame) all else all.filter { it.state != R.string.batch_unchanged } }
+      Detail("${rows.size} / ${all.size}")
+      Choice(R.string.batch_unchanged, showSame) { showSame = it }
+      if (rows.isEmpty()) Detail(stringResource(R.string.batch_unchanged))
+      LazyColumn(Modifier.fillMaxWidth().heightIn(max = 380.dp)) {
+        items(rows, key = { it.path }) { match ->
+          val files = listOfNotNull(match.left, match.right)
+          val compare = comparableFiles(files)
+          Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+            Text(stringResource(match.state), style = MaterialTheme.typography.labelMedium,
+              color = if (match.state == R.string.batch_unchanged) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+              for (entry in listOf(match.left, match.right)) {
+                if (entry == null) Spacer(Modifier.weight(1f))
+                else Text(match.path + "\n" + Formatter.formatShortFileSize(context, entry.sizeBytes),
+                  Modifier.weight(1f).heightIn(min = 48.dp).clickable(enabled = compare || reveal != null) {
+                    if (compare) pair = files else { close(); reveal?.invoke(entry.path) }
+                  }.padding(vertical = 6.dp), style = MaterialTheme.typography.bodyMedium)
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
