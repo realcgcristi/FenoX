@@ -87,6 +87,21 @@ private fun glob(input: String) = input.split(';').map { it.trim() }.filter { it
   pattern.split('*').joinToString(".*") { part -> part.split('?').joinToString(".") { Pattern.quote(it) } }
 }
 
+private val magnitude = Regex("""([0-9]+(?:[.,][0-9]+)?)\s*([kmgt]?i?b)?""", RegexOption.IGNORE_CASE)
+
+private fun quantity(value: String): Long {
+  val (number, unit) = requireNotNull(magnitude.matchEntire(value.trim())).destructured
+  val power = when (unit.lowercase().removeSuffix("b").removeSuffix("i")) {
+    "k" -> 1
+    "m" -> 2
+    "g" -> 3
+    "t" -> 4
+    else -> 0
+  }
+  val scale = if (unit.contains('i', true)) 1024L else 1000L
+  return number.replace(',', '.').toBigDecimal().multiply(scale.toBigDecimal().pow(power)).longValueExact()
+}
+
 internal data class SelectionRule(
   val name: String = "", val regex: Boolean = false, val folders: Boolean = false,
   val larger: String = "", val smaller: String = "", val after: String = "", val before: String = "",
@@ -101,8 +116,8 @@ internal data class SelectionRule(
 
   suspend fun matches(entries: List<FileEntry>): Set<String> {
     val rule = if (name.isBlank()) null else Pattern.compile(if (regex) name else glob(name), Pattern.CASE_INSENSITIVE)
-    val min = if (folders || larger.isBlank()) 0L else larger.trim().toLong()
-    val max = if (folders || smaller.isBlank()) Long.MAX_VALUE else smaller.trim().toLong()
+    val min = if (folders || larger.isBlank()) 0L else quantity(larger)
+    val max = if (folders || smaller.isBlank()) Long.MAX_VALUE else quantity(smaller)
     require(min in 0..max)
     val zone = ZoneId.systemDefault()
     fun day(d: String, next: Long) = LocalDate.parse(d.trim()).plusDays(next).atStartOfDay(zone).toInstant().toEpochMilli()
@@ -145,8 +160,8 @@ internal fun SelectPattern(entries: List<FileEntry>, select: (Set<String>) -> Un
     Presets(prefs, rule, { presets = false }, { input = it; presets = false },
       read = SelectionRule::read, write = rule::json, ready = ready, summary = { preset ->
         listOfNotNull(resources.getString(if (preset.folders) R.string.search_folders else R.string.search_files),
-          preset.name.takeIf { it.isNotBlank() }, preset.larger.takeIf { !preset.folders && it.isNotBlank() }?.let { "≥ $it B" },
-          preset.smaller.takeIf { !preset.folders && it.isNotBlank() }?.let { "≤ $it B" },
+          preset.name.takeIf { it.isNotBlank() }, preset.larger.takeIf { !preset.folders && it.isNotBlank() }?.let { "≥ $it" },
+          preset.smaller.takeIf { !preset.folders && it.isNotBlank() }?.let { "≤ $it" },
           preset.after.takeIf { it.isNotBlank() }?.let { "≥ $it" }, preset.before.takeIf { it.isNotBlank() }?.let { "≤ $it" }
         ).joinToString(" · ")
       })
@@ -166,27 +181,47 @@ internal fun SelectPattern(entries: List<FileEntry>, select: (Set<String>) -> Un
     if (!rule.regex) Detail("*.jpg; *.png; IMG_????.webp")
     Choice(R.string.search_pattern, rule.regex) { input = input.copy(regex = it) }
     Choice(R.string.search_folders, rule.folders) { input = input.copy(folders = it) }
-    if (!rule.folders) Bounds(stringResource(R.string.properties_size) + " (B)", rule.larger, rule.smaller,
+    if (!rule.folders) Bounds(stringResource(R.string.properties_size) + " · 20 MB, 2 GB", rule.larger, rule.smaller,
       { input = input.copy(larger = it) }, { input = input.copy(smaller = it) })
-    Bounds(stringResource(R.string.properties_modified) + " (YYYY-MM-DD)", rule.after, rule.before,
-      { input = input.copy(after = it) }, { input = input.copy(before = it) })
+    Bounds(stringResource(R.string.properties_modified), rule.after, rule.before,
+      { input = input.copy(after = it) }, { input = input.copy(before = it) }, calendar = true)
     if (result?.isFailure == true) Detail(when (result?.exceptionOrNull()) {
       is com.google.re2j.PatternSyntaxException -> stringResource(R.string.search_invalid)
-      is java.time.DateTimeException, is ArithmeticException -> stringResource(R.string.query_dates)
+      is java.time.DateTimeException -> stringResource(R.string.query_dates)
       else -> "0 ≤ min ≤ max"
     })
     ActionButton({ if (paths != null) { select(paths); close() } }, Modifier.fillMaxWidth(), enabled = !paths.isNullOrEmpty()) {
-      Text(if (result == null) stringResource(R.string.loading) else stringResource(R.string.selected_count, paths?.size ?: 0))
+      Text(if (result == null) stringResource(R.string.loading) else stringResource(R.string.select_item) + " (" + (paths?.size ?: 0) + ")")
     }
   }
 }
 
 @Composable
-private fun Bounds(title: String, from: String, to: String, lower: (String) -> Unit, upper: (String) -> Unit) {
+private fun Bounds(
+  title: String, from: String, to: String, lower: (String) -> Unit, upper: (String) -> Unit, calendar: Boolean = false,
+) {
+  val context = LocalContext.current
+  val clear = stringResource(R.string.archive_clear)
   Detail(title)
   Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-    EntryField(from, lower, Modifier.weight(1f), singleLine = true, label = { Text("≥") })
-    EntryField(to, upper, Modifier.weight(1f), singleLine = true, label = { Text("≤") })
+    @Composable
+    fun RowScope.bound(label: String, value: String, apply: (String) -> Unit) {
+      if (!calendar) EntryField(value, apply, Modifier.weight(1f), singleLine = true, label = { Text(label) })
+      else {
+        val date = runCatching { LocalDate.parse(value) }.getOrNull() ?: LocalDate.now()
+        BorderButton({
+          android.app.DatePickerDialog(context, { _, y, m, d -> apply(LocalDate.of(y, m + 1, d).toString()) },
+            date.year, date.monthValue - 1, date.dayOfMonth).apply {
+            setButton(android.content.DialogInterface.BUTTON_NEUTRAL, clear) { _, _ -> apply("") }
+            show()
+          }
+        }, Modifier.weight(1f)) {
+          Text(if (value.isBlank()) label else label + "\n" + date.format(DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.SHORT)))
+        }
+      }
+    }
+    bound(stringResource(if (calendar) R.string.date_from else R.string.minimum_size), from, lower)
+    bound(stringResource(if (calendar) R.string.date_until else R.string.maximum_size), to, upper)
   }
 }
 
