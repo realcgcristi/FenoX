@@ -58,6 +58,8 @@ private class Tint(private val kind: Ink, private val color: Int) : CharacterSty
   }
 }
 
+// the editor uses the platform edittext style to disable system undo
+@android.annotation.SuppressLint("AppCompatCustomView")
 internal class CodeField(
   context: Context, private val draft: Draft, private val preview: Boolean, private val lineBase: Long? = 0L,
 ) :
