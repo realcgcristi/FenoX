@@ -91,7 +91,8 @@ internal fun StepBar(
 ) {
   val colors = MaterialTheme.colorScheme
   val tabs = LocalTabs.current
-  var folded by rememberSaveable { mutableStateOf(false) }
+  val fallback = rememberSaveable { mutableStateOf(false) }
+  val folded = tabs?.folded ?: fallback
   Column(Modifier.fillMaxWidth().background(Color.Black).statusBarsPadding().background(colors.surfaceContainer)) {
     if (selecting || searching) {
       Row(Modifier.fillMaxWidth().stepEdge(), verticalAlignment = Alignment.CenterVertically) {
@@ -99,15 +100,21 @@ internal fun StepBar(
         Box(Modifier.weight(1f).then(if (searching) Modifier.background(colors.surface).stepEdge(true).padding(7.dp) else Modifier)) { title() }
         actions()
       }
-      if (selecting) Row(Modifier.fillMaxWidth()) { finder() }
+      if (selecting && !folded.value) Row(Modifier.fillMaxWidth()) { finder() }
     } else {
-      StepTitle(folder, if (folded) R.string.preview_expand else R.string.preview_collapse, { folded = !folded }) {
-        if (tabs != null) IconButton({ tabs.visible = true }) { Icon(Icons.Filled.FilterNone, stringResource(R.string.tabs)) }
+      StepTitle(folder, if (folded.value) R.string.preview_expand else R.string.preview_collapse, { folded.value = !folded.value },
+        leading = if (folded.value) navigationIcon else null) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          if (tabs != null) IconButton({ tabs.visible = true }) { Icon(Icons.Filled.FilterNone, stringResource(R.string.tabs)) }
+          if (folded.value) actions()
+        }
       }
-      if (!folded) Row(Modifier.fillMaxWidth()) { finder() }
-      Row(Modifier.fillMaxWidth().stepEdge(), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) { path() }
-        actions()
+      if (!folded.value) {
+        Row(Modifier.fillMaxWidth()) { finder() }
+        Row(Modifier.fillMaxWidth().stepEdge(), verticalAlignment = Alignment.CenterVertically) {
+          Column(Modifier.weight(1f)) { path() }
+          actions()
+        }
       }
     }
   }

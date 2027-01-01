@@ -58,7 +58,9 @@ internal fun StepKey(label: String, click: () -> Unit, modifier: Modifier = Modi
 }
 
 @Composable
-internal fun StepTitle(title: String, control: Int, click: () -> Unit, trailing: @Composable (() -> Unit)? = null) {
+internal fun StepTitle(title: String, control: Int, click: () -> Unit,
+  leading: @Composable (() -> Unit)? = null, trailing: @Composable (() -> Unit)? = null,
+) {
   Row(Modifier.fillMaxWidth().background(Color.Black).stepEdge(), verticalAlignment = Alignment.CenterVertically) {
     val label = stringResource(control)
     Box(Modifier.size(46.dp, 44.dp).semantics { contentDescription = label }.clickable(role = Role.Button, onClick = click),
@@ -67,9 +69,11 @@ internal fun StepTitle(title: String, control: Int, click: () -> Unit, trailing:
         if (control == R.string.properties_close || control == R.string.navigate_up) Canvas(Modifier.fillMaxSize()) {
           drawLine(Color.Black, Offset.Zero, Offset(size.width, size.height), 2.dp.toPx())
           drawLine(Color.Black, Offset(size.width, 0f), Offset(0f, size.height), 2.dp.toPx())
-        } else Spacer(Modifier.fillMaxSize().background(Color.White).stepEdge(true))
+        } else Spacer(Modifier.fillMaxWidth().fillMaxHeight(if (control == R.string.preview_expand) .32f else 1f)
+          .background(Color.White).stepEdge(true))
       }
     }
+    if (leading != null) CompositionLocalProvider(LocalContentColor provides Color.White, content = leading)
     Text(title, Modifier.weight(1f).semantics { heading() }.padding(vertical = 5.dp), color = Color.White,
       fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
       textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
