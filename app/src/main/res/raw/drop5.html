@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Send to FenoX</title>
+<style>
+:root{color-scheme:light dark;font:17px system-ui}body{max-width:29rem;margin:14vh auto;padding:0 6vw}
+h1{font-size:clamp(2rem,7vw,3rem);letter-spacing:-.05em;margin:.4em 0}p{line-height:1.55}
+label{display:block;border:1.5px dashed;padding:2rem 1rem;border-radius:20px;text-align:center;cursor:pointer;font-weight:650}
+label:focus-within{outline:3px solid Highlight}input{width:1px;opacity:0}output{display:block;margin:1.3rem 0;overflow-wrap:anywhere;white-space:pre-line}
+</style>
+<main><b>FenoX</b><h1>Send to phone</h1><p>Keep this page open and approve each file on the phone. Use a trusted network. Files travel over HTTP.</p>
+<label>Choose files · 512 MiB each<input type="file" multiple></label><output aria-live="polite"></output></main>
+<script>
+const input=document.querySelector('input'),statusText=document.querySelector('output')
+input.onchange=async()=>{
+  input.disabled=true
+  let summary=''
+  for(const file of input.files){
+    statusText.textContent=summary+'Waiting for approval · '+file.name
+    let received=false
+    try {
+      if(file.size<=536870912) received=(await fetch(location.pathname,{method:'POST',headers:{'X-Filename':encodeURIComponent(file.name)},body:file})).ok
+    } catch {}
+    summary+=(received?'Saved · ':'Could not send · ')+file.name+'\n'
+    statusText.textContent=summary
+  }
+  input.value=''
+  input.disabled=false
+}
+</script></html>
