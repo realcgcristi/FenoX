@@ -30,6 +30,36 @@ jobs:
           name: FenoX
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - name: compress the universal apk
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends advancecomp
+          apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          cp "$apk" "$work/release.apk"
+          advzip -z -2 "$work/release.apk"
+          python3 - "$apk" "$work" <<'PY'
+          import os, subprocess, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as source:
+              os.chdir(sys.argv[2])
+              with zipfile.ZipFile("release.apk") as packed:
+                  stored = [i.filename for i in source.infolist()
+                            if not i.compress_type and packed.getinfo(i.filename).compress_type]
+              for name in stored:
+                  os.utime(source.extract(name), (347155200, 347155200))
+              if stored:
+                  subprocess.run(["zip", "-q0X", "release.apk", "-@"], check=True,
+                                 input="\n".join(stored)+"\n", text=True)
+              with zipfile.ZipFile("release.apk") as packed:
+                  assert sorted(source.namelist()) == sorted(packed.namelist())
+                  for item in source.infolist():
+                      other = packed.getinfo(item.filename)
+                      if item.compress_type != other.compress_type:
+                          assert item.filename.startswith("META-INF/") and not other.compress_type
+                      assert source.read(item) == packed.read(other), item.filename
+          PY
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -f -P 16 4 "$work/release.apk" "$apk"
       - name: inspect release
         run: |
           apk=app/build/outputs/apk/release/app-release-unsigned.apk
