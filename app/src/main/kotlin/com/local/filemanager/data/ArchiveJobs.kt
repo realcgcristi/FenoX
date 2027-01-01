@@ -223,4 +223,77 @@ internal class ArchiveJobs(
       task.ensureActive()
     }
   }
+
+  suspend fun recover(file: File): Pair<File, Int> {
+    validate(file)
+    val task = currentCoroutineContext()
+    val source = ArchiveSource(file, file.name)
+    val names = mutableSetOf<String>()
+    val scratch = File.createTempFile("salvage", ".part", Archives.scratch(repo.context.cacheDir))
+    var recovered = 0
+    try {
+      val saved = Archives.save(parent, file.nameWithoutExtension + ".recovered.zip") { stage ->
+        ZipOutputStream(stage.outputStream().buffered()).use { out ->
+          var remaining = minOf(parent.usableSpace, scratch.parentFile!!.usableSpace) - 16L * 1024 * 1024
+          var budget = 8 * 1024 * 1024
+          fun copy(entry: ZipEntry, input: InputStream): Boolean {
+            val name = entry.name
+            budget -= name.length
+            require(name.length <= 4096 && budget >= 0)
+            status(name)
+            val checksum = CRC32()
+            // wait for both the size and crc before committing a member
+            scratch.outputStream().use { temp ->
+              while (true) {
+                task.ensureActive()
+                val count = try { input.read(buffer) } catch (_: IOException) { return false }
+                if (count < 0) break
+                remaining -= count
+                if (remaining < 0) throw ArchiveSpace()
+                temp.write(buffer, 0, count)
+                checksum.update(buffer, 0, count)
+              }
+            }
+            if (entry.isDirectory || entry.crc != checksum.value || entry.size != scratch.length()) return true
+            val pieces = name.split('/')
+            if (pieces.size > 64 || !pieces.all(FileOperations::isValidName) || !names.add(name)) return true
+            out.putNextEntry(ZipEntry(name))
+            scratch.inputStream().use { chunk ->
+              while (true) {
+                task.ensureActive()
+                val n = chunk.read(buffer)
+                if (n < 0) break
+                out.write(buffer, 0, n)
+              }
+            }
+            out.closeEntry()
+            recovered++
+            return true
+          }
+          val index = try { ZipFile(file) } catch (_: IOException) { null }
+          if (index != null) index.use { zip ->
+            require(zip.size() <= 50000)
+            for (entry in zip.entries()) {
+              task.ensureActive()
+              if (entry.isDirectory) continue
+              val stream = try { zip.getInputStream(entry) } catch (_: IOException) { continue }
+              stream?.use { copy(entry, it) }
+            }
+          } else ZipInputStream(file.inputStream().buffered()).use { stream ->
+            for (i in 1..50000) {
+              task.ensureActive()
+              val entry = try { stream.nextEntry } catch (_: IOException) { break }
+              if (entry == null || !copy(entry, stream)) break
+            }
+          }
+        }
+        check(recovered > 0)
+        source.unchanged()
+        task.ensureActive()
+      }
+      return saved to recovered
+    } finally {
+      scratch.delete()
+    }
+  }
 }
