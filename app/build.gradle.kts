@@ -54,6 +54,7 @@ dependencies {
   implementation("androidx.work:work-runtime:2.12.0")
   implementation("com.google.re2j:re2j:1.8")
   implementation("org.eclipse.jgit:org.eclipse.jgit:6.10.1.202505221210-r")
+  implementation("com.github.bumptech.glide:gifencoder-integration:4.16.0")
   implementation("com.google.mlkit:image-labeling:17.0.9")
   implementation("com.google.crypto.tink:tink-android:1.24.0")
   implementation("net.lingala.zip4j:zip4j:2.11.5")

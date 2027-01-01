@@ -50,7 +50,7 @@ private data class Clip(
   val valid get() = duration > 0 && (audio || bytes == 0L || rate >= 96000)
 }
 
-private inline fun <T> File.inspect(block: MediaMetadataRetriever.() -> T): T {
+internal inline fun <T> File.inspect(block: MediaMetadataRetriever.() -> T): T {
   val reader = MediaMetadataRetriever()
   try {
     reader.setDataSource(path)
@@ -59,14 +59,24 @@ private inline fun <T> File.inspect(block: MediaMetadataRetriever.() -> T): T {
 }
 
 @androidx.annotation.OptIn(UnstableApi::class)
-private suspend fun Clip.export(context: Context, source: File, status: (Int) -> Unit): File {
+private suspend fun Clip.export(context: Context, source: File, frames: Frames, status: (Int) -> Unit): File {
   val repo = FileRepository(context)
   val folder = checkNotNull(source.parentFile)
   require(folder.available(repo.root) && source.canonicalFile == source && !FileOperations.staging(source.path))
   val before = source.snapshot()
-  val ext = if (audio) ".m4a" else ".mp4"
+  val ext = if (audio) ".m4a" else "." + frames.type.ext
   val stage = File.createTempFile(".fenox-", ext, folder)
   try {
+    if (frames.type != VideoOutput.Movie) {
+      frames.export(source, stage, start, end, turns, aspect, status)
+      val suffix = if (frames.type == VideoOutput.Frame) "-$start" else ""
+      val copy = FileOperations.uniqueDestination(folder, source.nameWithoutExtension + suffix + ext, false)
+      val job = currentCoroutineContext()
+      job.ensureActive()
+      Trash.transfer(stage, copy, false) { job.isActive && before.matches() && folder.available(repo.root) }
+      repo.notifyFilesChanged(listOf(copy.path))
+      return copy
+    }
     val input = MediaItem.Builder().setUri(Uri.fromFile(source)).setClippingConfiguration(
       MediaItem.ClippingConfiguration.Builder().setStartPositionMs(start).setEndPositionMs(end).build()).build()
     val effects = mutableListOf<Effect>()
@@ -152,21 +162,31 @@ internal fun VideoTools(file: File, reveal: ((String) -> Unit)?, close: () -> Un
   }
   val length = info?.first ?: 0L
   var clip by remember(length) { mutableStateOf(Clip(0, length, mute = info?.second == false)) }
+  var frames by remember(file) { mutableStateOf(Frames()) }
+  val movie = frames.type == VideoOutput.Movie
+  val singleFrame = frames.type == VideoOutput.Frame
+  val gif = frames.type == VideoOutput.Gif
+  val valid = if (movie) clip.valid else frames.valid(clip.duration)
   var target by remember { mutableStateOf("") }
   var position by remember { mutableLongStateOf(0) }
   var progress by remember { mutableIntStateOf(0) }
   var task by remember { mutableStateOf<Job?>(null) }
   var result by remember { mutableStateOf<File?>(null) }
   var failure by remember { mutableIntStateOf(0) }
+  fun configure(next: Frames) {
+    failure = 0
+    val start = if (singleFrame) position else clip.start
+    val previousEnd = if (singleFrame) length else clip.end
+    val end = if (next.type == VideoOutput.Gif) minOf(previousEnd, start + next.maximum) else previousEnd
+    frames = next
+    position = start
+    clip = clip.copy(start = start, end = maxOf(start + 1, end), audio = false)
+  }
   val still by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, file, position, clip.audio) {
     if (clip.audio) return@produceState
     delay(140)
     value = withContext(Dispatchers.IO) {
-      runCatching { file.inspect {
-        val method = MediaMetadataRetriever.OPTION_CLOSEST
-        if (android.os.Build.VERSION.SDK_INT >= 27) getScaledFrameAtTime(position * 1000, method, 620, 420)
-        else getFrameAtTime(position * 1000, method)
-      }?.asImageBitmap() }.getOrNull()
+      runCatching { file.inspect { frame(position, 620) }.asImageBitmap() }.getOrNull()
     }
   }
   fun dismiss() {
@@ -188,6 +208,7 @@ internal fun VideoTools(file: File, reveal: ((String) -> Unit)?, close: () -> Un
         Detail("$progress%")
       }
       else -> {
+        OutputMode({ configure(frames.copy(type = it)) }, frames.type)
         if (!clip.audio) still?.let { bitmap ->
           val turns = clip.turns
           val sideways = turns % 2 != 0
@@ -203,15 +224,31 @@ internal fun VideoTools(file: File, reveal: ((String) -> Unit)?, close: () -> Un
             }
           }
         }
-        Detail(formatDuration(clip.start) + "   →   " + formatDuration(clip.end) + "   ·   " + formatDuration(clip.duration))
-        RangeSlider(value = clip.start.toFloat()..clip.end.toFloat(), valueRange = 0f..length.toFloat(),
+        if (singleFrame) {
+          Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceEvenly) {
+            PearlButton({ position = (position - 100).coerceAtLeast(0) }) { Text("−0.1 s") }
+            Text(timestamp(position))
+            PearlButton({ position = (position + 100).coerceAtMost(length - 1) }) { Text("+0.1 s") }
+          }
+          AquaSlider(position.toFloat(), { position = it.toLong().coerceIn(0, length - 1) },
+            Modifier.fillMaxWidth(), valueRange = 0f..length.toFloat())
+        } else {
+          Detail(timestamp(clip.start) + "   →   " + timestamp(clip.end) + "   ·   " + formatDuration(clip.duration))
+          RangeSlider(value = clip.start.toFloat()..clip.end.toFloat(), valueRange = 0f..length.toFloat(),
           onValueChange = { range ->
-            val start = range.start.toLong().coerceIn(0L, length - 1)
-            val end = range.endInclusive.toLong().coerceIn(start + 1, length)
-            position = if (start != clip.start) start else end - 1
+            var start = range.start.toLong().coerceIn(0L, length - 1)
+            var end = range.endInclusive.toLong().coerceIn(start + 1, length)
+            val left = start != clip.start
+            if (gif && end - start > frames.maximum) {
+              if (left) end = start + frames.maximum else start = end - frames.maximum
+            }
+            position = if (left) start else end - 1
             clip = clip.copy(start = start, end = end)
           }, modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp))
-        if (info?.second == true) {
+          FrameSettings(frames, clip.duration, ::configure)
+        }
+        if (movie && info?.second == true) {
           MediaSetting(R.string.video_extract, clip.audio, { clip = clip.copy(audio = it, mute = false) })
           if (!clip.audio) MediaSetting(R.string.video_mute, clip.mute, { clip = clip.copy(mute = it) })
         }
@@ -227,7 +264,7 @@ internal fun VideoTools(file: File, reveal: ((String) -> Unit)?, close: () -> Un
               })
             }
           }
-          EntryField(target, {
+          if (movie) EntryField(target, {
             if (it.length <= 5 && it.all(Char::isDigit)) {
               target = it
               clip = clip.copy(bytes = (it.toLongOrNull() ?: 0L) * 1000000)
@@ -235,15 +272,16 @@ internal fun VideoTools(file: File, reveal: ((String) -> Unit)?, close: () -> Un
           }, Modifier.fillMaxWidth().padding(8.dp), label = { Text(stringResource(R.string.video_target)) },
             singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
         }
-        if (failure != 0 || !clip.valid) Text(stringResource(if (!clip.valid) R.string.video_limit else failure),
+        if (failure != 0 || !valid) Text(stringResource(if (!valid) R.string.video_limit else failure),
           color = MaterialTheme.colorScheme.error)
         ActionButton({
-          val plan = clip
+          val plan = if (singleFrame) clip.copy(start = position, end = position + 1) else clip
+          val output = frames
           failure = 0
           progress = 0
           task = scope.launch {
             try {
-              result = withContext(Dispatchers.IO) { plan.export(context, file) { progress = it } }
+              result = withContext(Dispatchers.IO) { plan.export(context, file, output) { progress = it } }
             } catch (cancelled: CancellationException) {
               throw cancelled
             } catch (_: Oversize) {
@@ -252,7 +290,7 @@ internal fun VideoTools(file: File, reveal: ((String) -> Unit)?, close: () -> Un
               failure = R.string.video_save_error
             } finally { task = null }
           }
-        }, Modifier.fillMaxWidth(), enabled = clip.valid) { Text(stringResource(R.string.editor_copy)) }
+        }, Modifier.fillMaxWidth(), enabled = valid) { Text(stringResource(R.string.editor_copy)) }
       }
     }
     PearlButton(::dismiss, Modifier.fillMaxWidth()) { Text(stringResource(if (task == null) R.string.review_done else R.string.rename_cancel)) }
