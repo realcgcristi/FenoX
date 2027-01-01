@@ -341,8 +341,9 @@ internal fun TabStrip(tabs: Tabs) {
         val shape = RoundedCornerShape(com.local.filemanager.ui.theme.LocalConsole.current?.radius() ?: if (aero || aqua) 3.dp else 18.dp)
         Surface(
           selected = active, onClick = { tabs.switch(tab) }, shape = shape,
-          modifier = if (aqua) Modifier.padding(vertical = 3.dp).bezel(pressed = active)
-            else if (aero) Modifier.aeroItem(active) else Modifier.crystal(shape, active),
+          modifier = Modifier.landing(tab.path ?: tabs.root) { if (!active) tabs.switch(tab) }
+            .then(if (aqua) Modifier.padding(vertical = 3.dp).bezel(pressed = active)
+            else if (aero) Modifier.aeroItem(active) else Modifier.crystal(shape, active)),
           color = if (aero || aqua) androidx.compose.ui.graphics.Color.Transparent
             else (if (active) colors.primary else colors.surfaceContainerHigh).panel(),
           contentColor = if (active && aqua) androidx.compose.ui.graphics.Color.White else if (active && !aero) colors.onPrimary else colors.onSurface,

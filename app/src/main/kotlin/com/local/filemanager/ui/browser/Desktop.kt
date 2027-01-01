@@ -9,7 +9,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.draganddrop.dragAndDropSource
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -44,18 +45,43 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
-internal fun Modifier.outbound(files: List<FileEntry>): Modifier {
+internal fun Modifier.outbound(files: List<FileEntry>, review: () -> Unit): Modifier {
   val activity = LocalActivity.current ?: return this
-  if (files.isEmpty() || files.any { it.isDirectory }) return this
-  return dragAndDropSource { _ ->
-    runCatching {
-      val authority = activity.packageName + ".fileprovider"
-      val uris = files.map { FileProvider.getUriForFile(activity, authority, File(it.path)) }
-      val data = ClipData.newUri(activity.contentResolver, files.first().name, uris.first())
-      for (i in 1 until uris.size) data.addItem(ClipData.Item(uris[i]))
-      DragAndDropTransferData(data, flags = View.DRAG_FLAG_GLOBAL or View.DRAG_FLAG_GLOBAL_URI_READ)
-    }.getOrNull()
-  }
+  val view = androidx.compose.ui.platform.LocalView.current
+  val colors = MaterialTheme.colorScheme
+  val count = stringResource(R.string.selected_count, files.size)
+  return combinedClickable(
+    enabled = files.isNotEmpty(), role = androidx.compose.ui.semantics.Role.Button,
+    onClickLabel = stringResource(R.string.selection_review), onClick = review,
+    onLongClickLabel = stringResource(R.string.transfer_copy_to),
+    onLongClick = {
+      val data = if (files.size > 64 || files.any { it.isDirectory }) null else runCatching {
+        val authority = activity.packageName + ".fileprovider"
+        val uris = files.map { FileProvider.getUriForFile(activity, authority, File(it.path)) }
+        ClipData.newUri(activity.contentResolver, files.first().name, uris.first()).apply {
+          for (i in 1 until uris.size) addItem(ClipData.Item(uris[i]))
+        }
+      }.getOrNull()
+      val shadow = object : View.DragShadowBuilder(view) {
+        val scale = view.resources.displayMetrics.density
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textSize = scale * 15 }
+        val width = (paint.measureText(count) + scale * 40).toInt()
+        override fun onProvideShadowMetrics(size: android.graphics.Point, touch: android.graphics.Point) {
+          size.set(width, (scale * 68).toInt())
+          touch.set(width / 2, size.y)
+        }
+        override fun onDrawShadow(canvas: android.graphics.Canvas) {
+          paint.color = colors.primary.toArgb()
+          canvas.drawRoundRect(0f, 0f, width.toFloat(), scale * 42, 16 * scale, 16 * scale, paint)
+          paint.color = colors.onPrimary.toArgb()
+          canvas.drawText(count, 20 * scale, 26 * scale, paint)
+        }
+      }
+      val flags = if (data == null) 0 else View.DRAG_FLAG_GLOBAL or View.DRAG_FLAG_GLOBAL_URI_READ
+      val payload = Drag(files.map { it.path })
+      if (!view.startDragAndDrop(data ?: ClipData.newPlainText("", ""), shadow, payload, flags)) review()
+    },
+  )
 }
 
 private class Offer(val uris: List<Uri>, val permission: DragAndDropPermissions? = null)
@@ -125,7 +151,7 @@ internal fun imports(path: String, enabled: Boolean, launch: Boolean, finish: ()
       }
     }
   }
-  val drop = Modifier.dragAndDropTarget({ it.toAndroidDragEvent().clipDescription != null }, target)
+  val drop = Modifier.dragAndDropTarget({ it.toAndroidDragEvent().localState !is Drag && it.toAndroidDragEvent().clipDescription != null }, target)
   if (!hovering) return drop
   return drop.border(3.dp, MaterialTheme.colorScheme.primary)
 }
