@@ -97,6 +97,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
   val jobs = history?.getOrNull().orEmpty()
   BrowserSheet(stringResource(R.string.transfer_history), dismiss) {
     VerifyCopies()
+    TransferOptions()
     when {
       busy || history == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
       history?.isFailure == true -> Detail(stringResource(R.string.paste_error_failed))
@@ -113,6 +114,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
                     maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                   val count = job.completed
                   val state = when {
+                    job.scheduled -> stringResource(R.string.transfer_scheduled) + " · " + job.remaining
                     job.remaining > 0 -> stringResource(R.string.verify_pending) + " · " + job.remaining
                     job.moving -> pluralStringResource(R.plurals.paste_moved_done, count, count)
                     job.verify -> stringResource(R.string.verify_passed) + " · " + count
@@ -200,6 +202,9 @@ private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: ()
                 PasteIssue.CannotMove.name -> R.string.paste_cannot_move
                 PasteIssue.PermissionDenied.name -> R.string.paste_error_permission
                 "Space" -> R.string.transfer_full
+                "Name" -> R.string.copy_bad_name
+                "Case" -> R.string.copy_case
+                "FAT32" -> R.string.copy_fat
                 else -> R.string.paste_error_failed
               }
               Text(stringResource(reason), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
@@ -217,6 +222,7 @@ private fun Report(job: Receipt, hidden: Boolean, close: () -> Unit, dismiss: ()
     },
     dismissButton = { TextButton(onClick = close) { Text(stringResource(R.string.player_back)) } },
     confirmButton = {
+      if (job.scheduled) CancelScheduled(job, close)
       if (!job.active && report?.getOrNull()?.any { (it.state == "pending" || it.state == "failed") && it.backup == null } == true) {
         Retry(job, dismiss)
       }

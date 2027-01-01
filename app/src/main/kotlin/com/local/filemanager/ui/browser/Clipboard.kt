@@ -58,6 +58,7 @@ internal fun Collect(entries: List<FileEntry>, done: () -> Unit) {
     onClick = {
       val busy = TransferService.queue.value.any { it.clipboard === start }
       val count = if (busy) null else FileClipboard.add(start, entries.map { it.path })
+      if (count != null && count > 0) rememberCopy(context, entries.map { it.path })
       val message = when (count) {
         null -> resources.getString(R.string.clipboard_busy)
         0 -> resources.getString(R.string.clipboard_duplicate)
@@ -167,6 +168,11 @@ internal fun Clipboard(
   }
   if (picking) TransferTo(folder ?: root.path, clipboard, { picking = false })
   if (expanded) BrowserSheet("$title · $count$size", { expanded = false }) {
+    val show = LocalPanel.current
+    Option(R.string.clips_title, Icons.Rounded.History) {
+      expanded = false
+      show { close -> ClipHistory(close) }
+    }
     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 340.dp)) {
       items(clipboard.paths, key = { it }) { path ->
         val file = File(path)
@@ -184,6 +190,7 @@ internal fun Clipboard(
       }
     }
     if (!cut) VerifyCopies()
+    if (!cut) TransferOptions(clipboard, folder?.takeIf { writable && !busy && blocked == null }) { expanded = false }
     TextButton(onClick = { expanded = false; picking = true }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
       Text(stringResource(if (cut) R.string.transfer_move_to else R.string.transfer_copy_to))
     }
