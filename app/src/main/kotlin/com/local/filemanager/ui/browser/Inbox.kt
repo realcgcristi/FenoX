@@ -39,6 +39,9 @@ internal fun Inbox(close: () -> Unit) {
   var selected by remember { mutableStateOf(emptySet<String>()) }
   var entries by remember { mutableStateOf<List<InboxItem>?>(null) }
   var copies by remember { mutableStateOf<Map<String, String>?>(null) }
+  val reveal = LocalReveal.current
+  var elsewhere by remember { mutableStateOf(false) }
+  var incomplete by remember { mutableStateOf(false) }
   var history by remember { mutableStateOf(false) }
   var failed by remember { mutableStateOf(false) }
   var undo by remember { mutableStateOf(emptyList<InboxItem>()) }
@@ -46,7 +49,7 @@ internal fun Inbox(close: () -> Unit) {
   var revision by remember { mutableIntStateOf(0) }
   val scope = rememberCoroutineScope()
   if (!store.recording) { LaunchedEffect(Unit) { close() }; return }
-  LaunchedEffect(revision) {
+  LaunchedEffect(revision, elsewhere) {
     entries = null
     selected = emptySet()
     copies = null
@@ -74,15 +77,24 @@ internal fun Inbox(close: () -> Unit) {
       entries = pending
       copies = withContext(Dispatchers.IO) {
         val sizes = pending.mapTo(hashSetOf()) { it.item.sizeBytes }
-        val batch = items.mapNotNull { row ->
+        val pendingPaths = pending.mapTo(hashSetOf()) { it.item.path }
+        val candidates = if (elsewhere && pending.isNotEmpty()) {
+          val snapshot = scan(FileRepository(app).root, false, { AnalysisCategory.Others }) {}
+          withContext(Dispatchers.Main) { incomplete = snapshot.second }
+          snapshot.first.filter { !it.folder && it.bytes in sizes && it.parent != dir.path }
+        } else emptyList()
+        val batch = candidates + items.mapNotNull { row ->
           if (row.sizeBytes !in sizes || row.sizeBytes <= 0L) return@mapNotNull null
           val stat = tagged(row.path) ?: return@mapNotNull null
           StorageItem(dir.path, row.name, AnalysisCategory.Others, stat)
         }
         val groups = duplicates(batch, { TransferService.inUse(it) }) { _, _ -> }.first
         buildMap {
-          for (group in groups) for (entry in group.files) {
-            put(entry.path, if (entry === group.keep) group.files[1].name else group.keep.name)
+          for (group in groups) {
+            val keep = group.files.firstOrNull { it.path !in pendingPaths } ?: group.keep
+            for (entry in group.files) if (entry !== keep && entry.path in pendingPaths && identical(entry, keep)) {
+              put(entry.path, keep.path)
+            }
           }
         }
       }
@@ -123,6 +135,9 @@ internal fun Inbox(close: () -> Unit) {
     val rows = entries
     if (failed) Detail(stringResource(R.string.storage_failed))
     if (copies == null && !failed) LoadingBar(Modifier.fillMaxWidth())
+    if (elsewhere && incomplete) Detail(stringResource(R.string.folder_partial))
+    if (!rows.isNullOrEmpty()) ScopeButton(elsewhere, { elsewhere = !elsewhere },
+      label = { Text(stringResource(R.string.already_filed)) })
     if (undo.isNotEmpty()) {
       PearlButton({
         val editor = prefs.edit()
@@ -156,7 +171,9 @@ internal fun Inbox(close: () -> Unit) {
                 Text(listOfNotNull(file.received?.let { formatDate(it) }, formatSize(file.sizeBytes), row.rule?.name)
                   .joinToString(" · "), style = MaterialTheme.typography.bodySmall)
                 copies?.get(file.path)?.let { match ->
-                  Text(stringResource(R.string.storage_duplicates) + " · " + match,
+                  Text(stringResource(R.string.storage_duplicates) + " · " + stringResource(R.string.review_keep) +
+                    " " + match.removePrefix(dir.parent.orEmpty() + "/"),
+                    Modifier.clickable(enabled = reveal != null) { close(); reveal?.invoke(match) }.padding(vertical = 5.dp),
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
               }
