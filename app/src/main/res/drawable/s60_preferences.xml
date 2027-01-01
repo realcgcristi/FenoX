@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp" android:height="64dp" android:viewportWidth="64" android:viewportHeight="64">
+    <path android:fillColor="#27001c49" android:pathData="M7,56a25,4 0,1 0,50,0a25,4 0,1 0,-50,0z" />
+    <path android:fillColor="#47000e2d" android:pathData="M11,56a21,2 0,1 0,42,0a21,2 0,1 0,-42,0z" />
+    <path android:strokeColor="#263e59" android:strokeWidth="1" android:pathData="M7,8H56Q59,8 59,12V51Q59,54 55,54H8Q5,54 5,50V11Q5,8 7,8Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="22" android:startY="6" android:endX="35" android:endY="57" android:startColor="#effbff" android:centerColor="#b2c5d6" android:endColor="#748da4" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#9eabb2" android:strokeWidth="1" android:pathData="M9,12H55V50H9Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="22" android:startY="6" android:endX="35" android:endY="57" android:startColor="#f8fcff" android:centerColor="#d3dfeb" android:endColor="#9cb9d1" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#eaf6ff" android:strokeWidth="4" android:pathData="M15,21H49M15,32H49M15,43H49" />
+    <path android:strokeColor="#405672" android:strokeWidth="3" android:pathData="M15,20H49M15,31H49M15,42H49" />
+    <path android:strokeColor="#263e59" android:strokeWidth="1" android:pathData="M21,15H30V24H21Z M33,27H42V36H33Z M24,38H33V47H24Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="22" android:startY="6" android:endX="35" android:endY="57" android:startColor="#2dbdff" android:centerColor="#055aaf" android:endColor="#012c6a" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#cdf7ff" android:strokeWidth="1.5" android:pathData="M22,17H29M34,29H41M25,40H32" />
+    <path android:strokeColor="#ffffff" android:strokeWidth="1.2" android:pathData="M11,13H53" />
+</vector>

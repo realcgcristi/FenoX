@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp" android:height="64dp" android:viewportWidth="64" android:viewportHeight="64">
+    <path android:fillColor="#27001c49" android:pathData="M7,56a25,4 0,1 0,50,0a25,4 0,1 0,-50,0z" />
+    <path android:fillColor="#47000e2d" android:pathData="M11,56a21,2 0,1 0,42,0a21,2 0,1 0,-42,0z" />
+    <path android:strokeColor="#263e59" android:strokeWidth="1" android:pathData="M9,56L23,32L31,39Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="16" android:startY="9" android:endX="50" android:endY="53" android:startColor="#ffffff" android:centerColor="#a6c6d9" android:endColor="#536b84" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#721309" android:strokeWidth="1" android:pathData="M14,20Q25,13 34,16L39,10L50,22L45,28Q51,36 42,46Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="22" android:startY="15" android:endX="35" android:endY="39" android:startColor="#ff6322" android:centerColor="#d5230b" android:endColor="#96130a" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#962919" android:strokeWidth="1" android:pathData="M18,18L45,43L40,47L13,22Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="22" android:startY="21" android:endX="35" android:endY="42" android:startColor="#ff9983" android:endColor="#c53607" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#982105" android:strokeWidth="1" android:pathData="M35,11Q42,5 51,12Q59,21 53,28Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="22" android:startY="7" android:endX="35" android:endY="28" android:startColor="#fff3c1" android:centerColor="#e53606" android:endColor="#b61904" />
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#fed1b8" android:strokeWidth="1.8" android:pathData="M25,19L39,34M41,10L52,22" />
+</vector>
