@@ -57,6 +57,12 @@ private val gloss = Brush.verticalGradient(
 internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
   val alpha = LocalWindowAlpha.current
   val color = when (style) {
+    Style.TouchWiz -> Color(0xff28607e)
+    Style.Winamp -> Color(0xff312f51)
+    Style.Xbox -> Color(0xff184400)
+    Style.Holo -> Color(0xff006691)
+    Style.Win11 -> Color(0xff145ca5)
+    Style.Platinum -> Color(0xff343478)
     Style.Luna -> Color(0xff225ce0)
     Style.Ios6 -> Color(0xff617795)
     Style.Walkman -> Color(0xfff8750d)
@@ -82,6 +88,12 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
     Style.Ios6 -> R.drawable.wide_ios6
     Style.Walkman -> R.drawable.wide_walkman
     Style.Ps2 -> R.drawable.wide_ps2
+    Style.TouchWiz -> R.drawable.wide_touchwiz
+    Style.Winamp -> R.drawable.wide_winamp
+    Style.Xbox -> R.drawable.wide_xbox
+    Style.Holo -> R.drawable.wide_holo
+    Style.Win11 -> R.drawable.wide_win11
+    Style.Platinum -> R.drawable.wide_platinum
     Style.Sense -> R.drawable.wide_sense
     else -> null
   }?.let { ImageBitmap.imageResource(it) }
@@ -138,7 +150,8 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
           drawCircle(Color(0xff88e95f), 1.9f, Offset(62f, 45f))
           drawCircle(Color(0xffe13c34), 1.9f, Offset(56f, 45f))
         }
-        Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense -> {
+        Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
+      Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum -> {
           tile(13f, 3f, 70f, 46f, Color.Black)
           if (preview != null) drawImage(preview, dstOffset = IntOffset(13, 10), dstSize = IntSize(70, 32),
             filterQuality = FilterQuality.Medium)

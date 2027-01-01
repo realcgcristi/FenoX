@@ -49,19 +49,11 @@ import com.local.filemanager.ui.theme.*
 @Composable
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   val style = LocalConsole.current
-  if (style?.classic == true) {
-    val ink = style.headerInk()
-    Row(Modifier.fillMaxWidth().background(if (style == Style.Ios6) Color(0xff344969) else Color.Black)
-      .statusBarsPadding().classicBar(style, true, AquaNight).heightIn(min = 48.dp)
-      .padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-      AquaTool(R.string.navigate_up, back) {
-        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null, Modifier.size(28.dp),
-          tint = if (style == Style.Walkman) Color(0xff301100) else Color.White)
-      }
-      Text(title, Modifier.weight(1f).semantics { heading() }, color = ink, style = classicTitle(style))
-      Spacer(Modifier.width(48.dp))
-    }
-    return
+  when (style) {
+    Style.Luna, Style.Win11, Style.Platinum, Style.Ios6 -> return WindowHeading(style, title, back)
+    Style.Winamp, Style.Xbox, Style.Ps2, Style.Walkman -> return AudioHeading(style, title, back)
+    Style.Holo, Style.TouchWiz, Style.Sense -> return PhoneHeading(style, title, back)
+    else -> Unit
   }
   if (style == Style.Palm) {
     PalmHeading(title, back)
@@ -100,44 +92,12 @@ internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false)
   }
 }
 
-private class Preference(@param:StringRes val title: Int, val icon: String, val open: () -> Unit)
+internal class Preference(@param:StringRes val title: Int, val icon: String, val open: () -> Unit)
 
 @Composable
 private fun Pane(@StringRes section: Int, items: List<Preference>) {
   val colors = MaterialTheme.colorScheme
   val console = LocalConsole.current
-  if (console?.classic == true) {
-    val shape = RoundedCornerShape(console.radius())
-    val ios = console == Style.Ios6
-    val luna = console == Style.Luna
-    val edge = if (luna) 9.dp else if (ios) 10.dp else 0.dp
-    Column(Modifier.fillMaxWidth().padding(horizontal = edge).padding(top = if (ios) 19.dp else 9.dp)) {
-      Text(stringResource(section), Modifier.padding(start = 11.dp, bottom = 5.dp).semantics { heading() },
-        style = MaterialTheme.typography.titleSmall, color = if (console.dim) colors.primary else colors.onSurfaceVariant)
-      Column(Modifier.fillMaxWidth().clip(shape).background(colors.surface)
-        .then(if (luna || ios) Modifier.border(1.dp, colors.outlineVariant, shape) else Modifier)) {
-        items.forEachIndexed { index, item ->
-          if (index > 0) HorizontalDivider(color = colors.outlineVariant)
-          val source = remember { MutableInteractionSource() }
-          val down by source.collectIsPressedAsState()
-          val focused by source.collectIsFocusedAsState()
-          val active = down || focused
-          Row(Modifier.fillMaxWidth().then(if (active) Modifier.background(console.active()) else Modifier)
-            .clickable(source, null, role = Role.Button, onClick = item.open)
-            .heightIn(min = if (ios) 49.dp else 54.dp).padding(horizontal = 10.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            AquaIcon(item.icon, Modifier.size(if (ios) 34.dp else 37.dp))
-            Text(stringResource(item.title), Modifier.weight(1f), color = if (active) Color.White else colors.onSurface,
-              style = MaterialTheme.typography.bodyLarge,
-              fontWeight = if (ios) androidx.compose.ui.text.font.FontWeight.Bold else null)
-            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, Modifier.size(22.dp),
-              tint = (if (active || AquaNight) Color.White else Color.Black).copy(.55f))
-          }
-        }
-      }
-    }
-    return
-  }
   if (console == Style.Palm) {
     val shape = RoundedCornerShape(15.dp)
     val night = AquaNight
@@ -392,7 +352,11 @@ internal fun Preferences(
           listOf(Color(0xff19280f), Color(0xff34482c), Color(0xff38552e)))))
         Column(Modifier.widthIn(max = 690.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 20.dp)) {
           when (page) {
-            R.string.interface_style -> Box(Modifier.padding(14.dp)) { Picker(prefs) }
+            R.string.interface_style -> Column(Modifier.padding(14.dp)) {
+              val show = com.local.filemanager.ui.browser.LocalPanel.current
+              BorderButton({ show { close -> Studio(prefs, close) } }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.style_studio)) }
+              Picker(prefs)
+            }
             R.string.settings_appearance -> {
               Column(Modifier.padding(14.dp).selectableGroup().background(colors.surface, RoundedCornerShape(6.dp))) {
                 for (choice in themes) {
@@ -405,7 +369,7 @@ internal fun Preferences(
               }
               Tick(R.string.compact_mode, compact, prefs::compact)
               com.local.filemanager.ui.player.ResumePlayback()
-              if (console != null && !console.classic) {
+              if (console != null && console != Style.Winamp) {
                 val sounds by prefs.sounds.collectAsStateWithLifecycle()
                 Tick(R.string.interface_sounds, sounds, prefs::sounds)
                 if (console == Style.Wii || console == Style.ThreeDS || console == Style.Vita) {
@@ -425,24 +389,38 @@ internal fun Preferences(
             }
             R.string.check_updates -> Column(Modifier.padding(16.dp)) { Updates() }
             else -> {
-              Pane(R.string.settings_appearance, listOf(
-                Preference(R.string.interface_style, "preferences") { page = R.string.interface_style },
-                Preference(R.string.settings_appearance, "appearance") { page = R.string.settings_appearance },
-                Preference(R.string.toolbar, "settings") { panel { CustomizeToolbar(prefs, it) } },
-              ))
-              Pane(R.string.settings_language, listOf(
-                Preference(R.string.settings_language, "language", languages),
-                Preference(R.string.ocr_packs, "text") { panel { OcrLanguages(it) } },
-                Preference(R.string.shortcuts, "tags") { panel { KeyboardHelp(it) } },
-                Preference(R.string.setup_title, "drive") { panel { Setup(it) } },
-              ))
-              Text(language.label(), Modifier.padding(horizontal = 16.dp), color = if (wii) Color.White else colors.onSurfaceVariant,
-                style = MaterialTheme.typography.bodySmall)
-              Pane(R.string.settings_about, listOf(
-                Preference(R.string.settings_about, "details") { page = R.string.settings_about },
-                Preference(R.string.whats_new, "recent") { panel { WhatsNew(version, it) } },
-                Preference(R.string.check_updates, "update") { page = R.string.check_updates },
-              ))
+              val quick = com.local.filemanager.ui.browser.LocalPalette.current
+              val sections = listOf(
+                R.string.settings_appearance to listOf(
+                  Preference(R.string.interface_style, "preferences") { page = R.string.interface_style },
+                  Preference(R.string.settings_appearance, "appearance") { page = R.string.settings_appearance },
+                  Preference(R.string.home_actions, "search", quick),
+                  Preference(R.string.toolbar, "settings") { panel { CustomizeToolbar(prefs, it) } },
+                ),
+                R.string.settings_language to listOf(
+                  Preference(R.string.settings_language, "language", languages),
+                  Preference(R.string.ocr_packs, "text") { panel { OcrLanguages(it) } },
+                  Preference(R.string.shortcuts, "tags") { panel { KeyboardHelp(it) } },
+                  Preference(R.string.setup_title, "drive") { panel { Setup(it) } },
+                ),
+                R.string.settings_about to listOf(
+                  Preference(R.string.settings_about, "details") { page = R.string.settings_about },
+                  Preference(R.string.whats_new, "recent") { panel { WhatsNew(version, it) } },
+                  Preference(R.string.check_updates, "update") { page = R.string.check_updates },
+                ),
+              )
+              when (console) {
+                Style.Luna, Style.Win11, Style.Platinum, Style.Ios6 -> WindowPreferences(console, sections)
+                Style.Winamp, Style.Xbox, Style.Ps2, Style.Walkman -> AudioPreferences(console, sections)
+                Style.Holo, Style.TouchWiz, Style.Sense -> PhonePreferences(console, sections)
+                else -> for ((section, items) in sections) {
+                  Pane(section, items)
+                  if (section == R.string.settings_language) {
+                    Text(language.label(), Modifier.padding(horizontal = 16.dp), color = if (wii) Color.White else colors.onSurfaceVariant,
+                      style = MaterialTheme.typography.bodySmall)
+                  }
+                }
+              }
             }
           }
         }
