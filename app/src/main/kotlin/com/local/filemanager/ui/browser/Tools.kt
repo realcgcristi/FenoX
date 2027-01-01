@@ -36,6 +36,26 @@ internal fun Tools(entries: List<FileEntry>, dismiss: () -> Unit) {
     dismiss()
     show { close -> Shelf(entries.map { it.path }, reveal, close) }
   }
+  val folder = entries.singleOrNull()?.isDirectory == true
+  if (folder || entries.any { com.local.filemanager.ui.icons.fileKindFor(it.name) in
+      listOf(com.local.filemanager.ui.icons.FileKind.Audio, com.local.filemanager.ui.icons.FileKind.Video) ||
+      com.local.filemanager.playback.playlist(it.name) }) {
+    Option(R.string.media_tools, Icons.Rounded.LibraryMusic) {
+      dismiss()
+      show { close -> Media31(entries, close) }
+    }
+  }
+  if (folder || entries.all { it.name.endsWith(".pdf", true) ||
+      com.local.filemanager.ui.icons.fileKindFor(it.name) == com.local.filemanager.ui.icons.FileKind.Image }) {
+    Option(R.string.scan_tools, Icons.Rounded.DocumentScanner) {
+      dismiss()
+      show { close -> Scan31(entries, close) }
+    }
+  }
+  if (entries.size > 1 && entries.all { it.isDirectory }) Option(R.string.flatten_here, Icons.Rounded.FolderOpen) {
+    dismiss()
+    show { close -> Flatten(entries.map { it.path }, close) }
+  }
   if (entries.any { it.isDirectory }) return
   val item = entries.singleOrNull()
   if (entries.size > 1) {
@@ -47,6 +67,10 @@ internal fun Tools(entries: List<FileEntry>, dismiss: () -> Unit) {
       dismiss()
       show { close -> MetadataInspector(entries, close) }
     }
+  }
+  if (item != null && item.name.endsWith(".apk", true)) Option(R.string.apk_inspector, Icons.Rounded.Apps) {
+    dismiss()
+    show { close -> ApkInspector(item.path, close) }
   }
   if (item != null && item.name.endsWith(".pdf", true)) {
     Option(R.string.pdf_forms, Icons.Rounded.EditNote) {

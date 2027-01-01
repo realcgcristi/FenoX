@@ -515,6 +515,7 @@ internal fun BrowserScreen(
       onShareSelected = { shareSelected() },
       onCopyPath = { path ->
         val manager = context.getSystemService(ClipboardManager::class.java)
+        rememberCopy(context, listOf(path), true)
         manager?.setPrimaryClip(ClipData.newPlainText(resources.getString(R.string.properties_path), path))
         viewModel.clearSelection()
         if (android.os.Build.VERSION.SDK_INT < 33) showMessage(resources.getString(R.string.copied_path))
@@ -715,6 +716,7 @@ private fun Meter(progress: Progress) {
 
 @Composable
 internal fun Controls(transfer: Transfer, progress: Progress?) {
+  ActiveOptions(transfer)
   if (progress == null) Prioritize(transfer)
   if (progress != null) {
     IconButton(onClick = { transfer.pause(!progress.paused) }, enabled = progress.controllable) {
@@ -1087,6 +1089,14 @@ internal fun BrowserContent(
     if (com.local.filemanager.ui.viewer.repository(File(folder))) {
       add(R.string.git_open) { panel { close -> com.local.filemanager.ui.viewer.Repository(File(folder), close) } }
     }
+    if (writable && (single?.isDirectory == true || !selectionMode)) {
+      add(R.string.project_title) { panel { close -> ProjectReview(folder, false, close) } }
+      add(R.string.project_links) { panel { close -> ProjectReview(folder, true, close) } }
+      add(R.string.templates) { panel { close -> Templates(folder, close) } }
+      add(R.string.folder_twins) { panel { close -> DuplicateFolders(folder, close) } }
+      add(R.string.flatten_here) { panel { close -> Flatten(listOf(folder), close) } }
+    }
+    if (!secret) add(R.string.clips_title) { panel { close -> ClipHistory(close) } }
     if (!secret) add(R.string.snapshot_title) { panel { close -> Versions(folder, revealVersion, close) } }
     if (selectedEntries.isNotEmpty()) {
       if (writable) {
@@ -2037,6 +2047,14 @@ private fun BrowserBar(
   navigationIcon: @Composable () -> Unit,
   actions: @Composable RowScope.() -> Unit,
 ) {
+  if (LocalConsole.current == Style.Ps4 || LocalConsole.current == Style.Switch)
+    return GameBar31(selecting, searching, path, folder, finder, title, navigationIcon, actions)
+  if (LocalConsole.current == Style.Ipod && !selecting && !searching)
+    return Column(Modifier.fillMaxWidth().background(Color.Black).statusBarsPadding().background(MaterialTheme.colorScheme.surface)) {
+      com.local.filemanager.ui.home.IpodTitle(folder)
+      path()
+      AquaBar { finder(); actions() }
+    }
   if (LocalConsole.current.windowed) return WindowBar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   if (LocalAqua.current) {
     val console = LocalConsole.current

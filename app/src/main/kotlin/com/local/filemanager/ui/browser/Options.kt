@@ -18,6 +18,7 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Autorenew
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Image
@@ -68,6 +69,26 @@ internal val LocalPanel = staticCompositionLocalOf<(Panel) -> Unit> { {} }
 @Composable
 internal fun StyleOption(path: String, dismiss: () -> Unit) {
   val show = LocalPanel.current
+  Option(R.string.project_title, Icons.Rounded.Search) {
+    dismiss()
+    show { close -> ProjectReview(path, false, close) }
+  }
+  Option(R.string.project_links, Icons.Rounded.Link) {
+    dismiss()
+    show { close -> ProjectReview(path, true, close) }
+  }
+  Option(R.string.templates, Icons.Rounded.FolderOpen) {
+    dismiss()
+    show { close -> Templates(path, close) }
+  }
+  Option(R.string.folder_twins, Icons.Rounded.Fingerprint) {
+    dismiss()
+    show { close -> DuplicateFolders(path, close) }
+  }
+  Option(R.string.flatten_here, Icons.Rounded.FolderOpen) {
+    dismiss()
+    show { close -> Flatten(listOf(path), close) }
+  }
   Option(R.string.checksums, Icons.Rounded.Fingerprint) {
     dismiss()
     show { close -> Checksums(path, close) }
@@ -139,6 +160,7 @@ internal fun CopyPath(path: String, dismiss: () -> Unit) {
   val context = LocalContext.current
   Option(R.string.copy_path, Icons.Rounded.Link) {
     dismiss()
+    rememberCopy(context, listOf(path), true)
     context.copy(R.string.properties_path, path, R.string.copied_path)
   }
 }
@@ -223,6 +245,7 @@ internal fun FileOptions(
         return@launch
       }
       val paths = listOf(item.path)
+      rememberCopy(context, paths)
       if (cut) FileClipboard.cut(paths) else FileClipboard.copy(paths)
       val label = if (cut) R.plurals.cut_to_clipboard else R.plurals.copied_to_clipboard
       Toast.makeText(context, resources.getQuantityString(label, 1, 1), Toast.LENGTH_SHORT).show()

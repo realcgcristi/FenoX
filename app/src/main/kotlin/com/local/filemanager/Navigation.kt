@@ -370,6 +370,10 @@ private fun Destinations(settingsStore: SettingsStore) {
     add(R.string.shortcuts) { panel { close -> com.local.filemanager.ui.browser.KeyboardHelp(close) } }
     add(R.string.tags) { panel { close -> Collections(settingsStore, ::browse, ::open, close) } }
     add(R.string.mount_list) { panel { close -> com.local.filemanager.ui.browser.Mounted(null, { backStack.add(Archive(it)) }, close) } }
+    if (settingsStore.recording) add(R.string.clips_title) { panel { close -> com.local.filemanager.ui.browser.ClipHistory(close) } }
+    add(R.string.scan_tools) { panel { close -> com.local.filemanager.ui.browser.Scan31(emptyList(), close) } }
+    add(R.string.media_tools) { panel { close -> com.local.filemanager.ui.browser.Media31(emptyList(), close) } }
+    add(R.string.drive_catalog) { panel { close -> com.local.filemanager.ui.browser.Catalog(emptyList(), close) } }
     add(R.string.concept_search) { panel { close -> com.local.filemanager.ui.viewer.ConceptSearch(close, ::reveal) } }
     add(R.string.video_similar) { panel { close -> com.local.filemanager.ui.viewer.SimilarVideos(close) } }
     add(R.string.vault_title) { panel { close -> com.local.filemanager.ui.browser.Safe(emptyList(), close) } }
@@ -637,7 +641,7 @@ private fun TransitionMode.screenTransition(
       Style.Win11 -> (slideInVertically(tween(205)) { if (back) -it / 12 else it / 10 } + fadeIn(tween(140))) togetherWith fadeOut(tween(90))
       Style.Xbox -> (scaleIn(tween(320), initialScale = if (back) 1.16f else .72f) + fadeIn(tween(260))) togetherWith
         (scaleOut(tween(210), targetScale = if (back) .85f else 1.18f) + fadeOut(tween(165)))
-      Style.Platinum, Style.Winamp -> fadeIn(tween(70)) togetherWith fadeOut(tween(45))
+      Style.Win98, Style.Platinum, Style.Winamp -> fadeIn(tween(70)) togetherWith fadeOut(tween(45))
       Style.Sense -> (slideInVertically(tween(240)) { if (back) -it / 5 else it / 5 } + fadeIn(tween(190))) togetherWith
         (slideOutVertically(tween(175)) { if (back) it / 5 else -it / 5 } + fadeOut(tween(145)))
       Style.Walkman -> (slideInHorizontally(tween(160)) { sign * it } + fadeIn(tween(110))) togetherWith
