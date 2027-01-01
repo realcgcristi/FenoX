@@ -47,6 +47,8 @@ internal object FindIndex {
         bytes INTEGER,modified INTEGER,identity TEXT)""")
       execSQL("""CREATE TABLE IF NOT EXISTS spoken(path TEXT,bytes INTEGER,modified INTEGER,start INTEGER,end INTEGER,
         text TEXT,folded TEXT,PRIMARY KEY(path,start))""")
+      execSQL("""CREATE TABLE IF NOT EXISTS extracted(path TEXT,version TEXT,kind TEXT,page INTEGER,
+        text TEXT,PRIMARY KEY(path,kind,page))""")
       opened = this
     }
   }
@@ -59,6 +61,20 @@ internal object FindIndex {
     last = null
     val db = db(context)
     db.transaction(exclusive = false) {
+      if (!plan.local) {
+        db.delete("extracted", null, null)
+        db.delete("spoken", null, null)
+      } else if (previous.exclusions != plan.exclusions || !plan.folders.containsAll(previous.folders)) {
+        val included = plan.filter(local)
+        fun prune(table: String, keep: (String) -> Boolean) {
+          val removed = db.rawQuery("SELECT DISTINCT path FROM $table", null).use { rows ->
+            buildList { while (rows.moveToNext()) if (!keep(rows.getString(0))) add(rows.getString(0)) }
+          }
+          for (path in removed) db.delete(table, "path=?", arrayOf(path))
+        }
+        prune("extracted") { path -> included(path) && plan.folders.any { path.startsWith("$it/") } }
+        if (previous.exclusions != plan.exclusions) prune("spoken", included)
+      }
       val keys = db.rawQuery("SELECT id FROM volumes", null).use { rows ->
         buildList { while (rows.moveToNext()) add(rows.getString(0)) }
       }
@@ -92,12 +108,39 @@ internal object FindIndex {
     }
   }
 
+  suspend fun extract(
+    context: Context, mark: Long?, file: File, version: String?, kind: String, page: Int,
+    read: suspend () -> String,
+  ): String {
+    val path = file.path
+    if (mark == null || version == null || token(context) != mark || tagged(path) == null) return read()
+    val saved = runCatching {
+      db(context).rawQuery("SELECT text FROM extracted WHERE path=? AND kind=? AND page=? AND version=?",
+        arrayOf(path, kind, page.toString(), version)).use { rows -> if (rows.moveToFirst()) rows.getString(0) else null }
+    }.getOrNull()
+    if (saved != null && mark == token(context)) return saved
+    val text = read()
+    currentCoroutineContext().ensureActive()
+    if (text.length <= 65536 && com.local.filemanager.transfer.version(file) == version) runCatching {
+      val db = db(context)
+      db.transaction(exclusive = false) {
+        if (mark != token(context)) return@transaction
+        db.execSQL("INSERT OR REPLACE INTO extracted VALUES(?,?,?,?,?)", arrayOf<Any?>(path, version, kind, page, text))
+        db.execSQL("DELETE FROM extracted WHERE rowid <= (SELECT rowid FROM extracted ORDER BY rowid DESC LIMIT 1 OFFSET 512)")
+        check(mark == token(context))
+      }
+    }
+    return text
+  }
+
   suspend fun store(context: Context, file: File, cues: List<Cue>) {
     val mark = checkNotNull(token(context))
     val task = currentCoroutineContext()
     val path = file.path
     val size = file.length()
     val changed = file.lastModified()
+    val plan = IndexPlan.read(context)
+    require(cues.isEmpty() || plan.local && plan.filter(local)(path) && tagged(path) != null)
     require(file.isFile && file.canonicalPath == path && "/." !in path && !Trash.reserved(path))
     val db = db(context)
     db.transaction(exclusive = false) {
@@ -121,6 +164,8 @@ internal object FindIndex {
 
   fun speech(context: Context, file: File, term: String = ""): List<Cue> {
     if (!allowed(context) || "/." in file.path || !file.isFile || file.canonicalFile != file) return emptyList()
+    val plan = IndexPlan.read(context)
+    if (!plan.local || !plan.filter(local)(file.path)) return emptyList()
     val cap = if (term.isEmpty()) 50000 else 1
     val args = arrayOf(file.path, file.length().toString(), file.lastModified().toString(), term.lowercase())
     return db(context).rawQuery("""SELECT start,end,text FROM spoken WHERE path=? AND bytes=? AND modified=?
@@ -200,6 +245,7 @@ internal object FindIndex {
           WHERE o.drive=? AND o.bytes>=0 AND n.bytes IS NULL""", arrayOf(key, key))
       }
       active()
+      if (key == local) db.execSQL("DELETE FROM extracted WHERE path NOT IN (SELECT path FROM incoming)")
       db.delete("files", "drive=?", arrayOf(key))
       db.execSQL("INSERT INTO files SELECT ?,path,parent,folded,bytes,modified,identity FROM incoming", arrayOf(key))
       db.delete("incoming", null, null)

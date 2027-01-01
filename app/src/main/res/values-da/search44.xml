@@ -1,0 +1,4 @@
+<resources>
+  <string name="search_transcripts">Transskriptioner</string>
+  <string name="search_retain">Gem tekst udtrukket fra disse mapper på denne enhed</string>
+</resources>

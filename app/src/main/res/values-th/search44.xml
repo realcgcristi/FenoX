@@ -1,0 +1,4 @@
+<resources>
+  <string name="search_transcripts">ข้อความถอดเสียง</string>
+  <string name="search_retain">เก็บข้อความที่ดึงมาจากโฟลเดอร์เหล่านี้ไว้ในอุปกรณ์นี้</string>
+</resources>

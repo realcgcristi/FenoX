@@ -95,9 +95,9 @@ internal class Pane(val book: Notebook, val sheet: Sheet, val split: Boolean)
 internal val LocalPane = staticCompositionLocalOf<Pane?> { null }
 
 @Composable
-internal fun Editor(paths: List<String>, onBack: () -> Unit) {
+internal fun Editor(paths: List<String>, onBack: () -> Unit, line: Int = 0) {
   require(paths.size in 1..capacity)
-  val book = remember(paths) { Notebook(paths) }
+  val book = remember(paths, line) { Notebook(paths, line) }
   DisposableEffect(book) { onDispose { book.release() } }
   Dialog({ book.active.requested = true },
     properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false, dismissOnClickOutside = false)) {

@@ -1,0 +1,4 @@
+<resources>
+  <string name="search_transcripts">Расшифровки</string>
+  <string name="search_retain">Хранить на этом устройстве текст, извлечённый из этих папок</string>
+</resources>

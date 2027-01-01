@@ -456,13 +456,15 @@ private fun Files(index: Int, count: Int, modifier: Modifier, select: (Int) -> U
 }
 
 @Composable
-internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null, active: Boolean = true) {
+internal fun Preview(
+  entry: FileEntry, thumbnailSize: Int?, source: File? = null, active: Boolean = true, initialPage: Int = 0, line: Int = 0,
+) {
   val context = LocalContext.current
   val file = source ?: remember(entry) { File(entry.path) }
   val type = remember(entry) { cover(entry.name) }
   val metrics = LocalResources.current.displayMetrics
   val edge = maxOf(metrics.widthPixels, metrics.heightPixels).coerceIn(1024, 1600)
-  var page by rememberSaveable(entry) { mutableIntStateOf(0) }
+  var page by rememberSaveable(entry, initialPage) { mutableIntStateOf(initialPage) }
   var count by remember(entry) { mutableIntStateOf(0) }
   var loading by remember(entry, page) { mutableStateOf(type != null || editable(entry.name)) }
   var image by remember(entry, page) { mutableStateOf<ImageBitmap?>(null) }
@@ -471,10 +473,11 @@ internal fun Preview(entry: FileEntry, thumbnailSize: Int?, source: File? = null
     thumbnailSize?.let { ThumbnailLoader.cached(ThumbnailLoader.cacheKey(entry, it)) }
   }
   LaunchedEffect(entry, page, edge) {
-    if (editable(entry.name)) {
+    if (line > 0 || editable(entry.name)) {
       text = withContext(Dispatchers.IO) {
         runCatching {
-          if (entry.name.endsWith(".json", true) && file.length() <= 128 * 1024L) sourceText(file) to false else excerpt(file)
+          if (line > 0) sourceText(file).lineSequence().drop(line - 1).take(320).joinToString("\n").take(16384) to true
+          else if (entry.name.endsWith(".json", true) && file.length() <= 128 * 1024L) sourceText(file) to false else excerpt(file)
         }.getOrNull()
       }
     }

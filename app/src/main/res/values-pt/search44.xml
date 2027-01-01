@@ -1,0 +1,4 @@
+<resources>
+  <string name="search_transcripts">Transcrições</string>
+  <string name="search_retain">Manter neste dispositivo o texto extraído destas pastas</string>
+</resources>

@@ -92,7 +92,10 @@ private class DriveTab(initial: Location, val title: String, focus: String? = nu
 private data class DriveSelection(val drive: DriveTab, val source: Location, val files: List<LinkedItem>)
 private data class DriveTransfer(val selection: DriveSelection, val target: Location, val title: String, val move: Boolean)
 private data class DriveUpdate(val origin: Location, val items: List<LinkedItem>, val action: Int, val target: Location? = null)
-internal data class DriveSample(val origin: Location, val item: LinkedItem)
+internal data class DriveSample(
+  val origin: Location, val item: LinkedItem, val album: List<LinkedItem> = emptyList(),
+  val page: Int = 0, val line: Int = 0,
+)
 
 @Composable
 internal fun ConnectedButton(path: String, labeled: Boolean = false) {
@@ -617,7 +620,8 @@ internal fun DrivePreview(sample: DriveSample, close: () -> Unit) {
         ToolButton(close) { Icon(Icons.Rounded.Close, stringResource(R.string.properties_close)) }
       }
       val opened = file
-      if (opened != null) Preview(FileEntry(item.name, opened.path, false, opened.length(), item.modified), null)
+      if (opened != null) Preview(FileEntry(item.name, opened.path, false, opened.length(), item.modified), null,
+        initialPage = sample.page, line = sample.line)
       else error?.let { Text(stringResource(it), Modifier.padding(16.dp)) } ?: LoadingBar(Modifier.fillMaxWidth())
     }
   }

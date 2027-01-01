@@ -74,9 +74,12 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
   }
   var stored by remember(file) { mutableStateOf(emptyList<Cue>()) }
   var sidecar by remember(file) { mutableStateOf<File?>(null) }
-  val allow = SettingsStore.get(context).recording && "/." !in file.path
+  var eligible by remember(file) { mutableStateOf(false) }
+  val allow = eligible && SettingsStore.get(context).recording
   LaunchedEffect(file) {
     run(R.string.speech_error) {
+      val plan = IndexPlan.read(context)
+      eligible = plan.local && plan.filter(FindIndex.local)(file.path) && tagged(file.path) != null
       val existing = FindIndex.speech(context, file)
       stored = existing
       rows = existing

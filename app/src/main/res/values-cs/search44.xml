@@ -1,0 +1,4 @@
+<resources>
+  <string name="search_transcripts">Přepisy</string>
+  <string name="search_retain">Ukládat text získaný z těchto složek v tomto zařízení</string>
+</resources>

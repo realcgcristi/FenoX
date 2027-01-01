@@ -1,0 +1,4 @@
+<resources>
+  <string name="search_transcripts">文字起こし</string>
+  <string name="search_retain">これらのフォルダから抽出したテキストをこのデバイスに保存</string>
+</resources>

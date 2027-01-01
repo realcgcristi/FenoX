@@ -1,0 +1,4 @@
+<resources>
+  <string name="search_transcripts">逐字稿</string>
+  <string name="search_retain">將從這些資料夾擷取的文字保存在這部裝置上</string>
+</resources>

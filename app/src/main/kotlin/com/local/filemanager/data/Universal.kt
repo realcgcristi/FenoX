@@ -5,6 +5,7 @@ import android.media.MediaMetadataRetriever
 import androidx.exifinterface.media.ExifInterface as Exif
 import com.local.filemanager.R
 import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.transfer.version
 import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.editor.sourceText
 import com.local.filemanager.ui.viewer.viewable
@@ -23,31 +24,39 @@ internal class Universal(
   private val term: String,
   private val language: String?,
   private val remote: Boolean,
+  val names: Boolean = true,
+  private val documents: Boolean = true,
+  private val transcripts: Boolean = true,
 ) {
   private val media = setOf("mp3", "m4a", "aac", "mp4", "m4v", "mkv", "webm", "ogg", "opus", "flac", "wav", "mov", "3gp")
   private val office = setOf("docx", "xlsx", "pptx", "odt", "ods", "odp")
-  private val tags = Tags.get(context).all.value.filter { it.name.contains(term, true) }
+  private val tags = if (documents) Tags.get(context).all.value.filter { it.name.contains(term, true) } else emptyList()
+  private val ticket = FindIndex.token(context)
+  private val plan = IndexPlan.read(context)
+  private val included = plan.filter(FindIndex.local)
   private val pending = ArrayList<Candidate>()
   private var exhausted = false
   private var budget = 128L * 1024 * 1024
   private class Candidate(val hit: DriveHit, val local: StorageItem?, val other: LinkedItem?, val tag: String?)
 
-  private fun accepts(name: String): Boolean {
+  private fun accepts(name: String, local: Boolean): Boolean {
     val type = name.substringAfterLast('.', "").lowercase()
-    return type in media || type in office || type in setOf("vtt", "srt", "lrc") ||
-      editable(name) || viewable(name) || Archives.suffix(name).isNotBlank()
+    if (type in media) return documents || transcripts && local
+    if (viewable(name)) return documents || language != null
+    return documents && (type in office || type in setOf("vtt", "srt", "lrc") ||
+      editable(name) || Archives.suffix(name).isNotBlank())
   }
 
   fun collect(drive: String, file: StorageItem) {
     val tag = tags.firstOrNull { file.path in it.paths }?.name
-    if (tag == null && (file.folder || !accepts(file.name))) return
+    if (tag == null && (file.folder || !accepts(file.name, true))) return
     if (pending.size >= 30000) { exhausted = true; return }
     val hit = DriveHit(drive, file.path, Location.Local(File(file.parent)), file.name, file.folder, file.bytes, modified = file.modified)
     pending.add(Candidate(hit, file, null, tag))
   }
 
   fun collect(drive: String, path: String, folder: Location, item: LinkedItem) {
-    if (item.folder || !remote && folder !is Location.Local || !accepts(item.name)) return
+    if (item.folder || !remote && folder !is Location.Local || !accepts(item.name, false)) return
     if (pending.size >= 30000) { exhausted = true; return }
     pending.add(Candidate(DriveHit(drive, path, folder, item.id, false, item.bytes, modified = item.modified), null, item, null))
   }
@@ -70,8 +79,8 @@ internal class Universal(
         val hit = entry.hit
         var temporary: File? = null
         try {
-          if (entry.tag != null) {
-            add(hit.copy(excerpt = entry.tag))
+          if (entry.tag != null && (hit.folder || !accepts(hit.path.substringAfterLast('/'), true))) {
+            add(hit.copy(excerpt = entry.tag, reason = R.string.tags))
             continue
           }
           val other = entry.other
@@ -109,18 +118,23 @@ internal class Universal(
               scratch
             }
           }
-          if (other == null && file.extension.lowercase() in media) {
+          val revision = if (other == null) checkNotNull(version(file)) else null
+          val candidate = hit.copy(version = revision, linked = other)
+          if (transcripts && other == null && file.extension.lowercase() in media) {
             val cue = FindIndex.speech(context, file, term).firstOrNull()
             if (cue != null) {
-              add(hit.copy(excerpt = cue.time(cue.start, true) + " · " + cue.text, cue = cue))
+              check(version(file) == revision)
+              add(candidate.copy(excerpt = cue.time(cue.start, true) + " · " + cue.text, cue = cue, reason = R.string.search_transcripts))
               continue
             }
           }
-          val match = inspect(file)
-          if (match != null && entry.local?.matches() != false) add(hit.copy(excerpt = match))
+          val match = inspect(file, candidate) ?: entry.tag?.let { candidate.copy(excerpt = it, reason = R.string.tags) }
+          if (match != null && entry.local?.matches() != false && (revision == null || version(file) == revision)) add(match)
         } catch (cancelled: CancellationException) {
           throw cancelled
         } catch (_: Exception) {
+          if (entry.tag != null && entry.local?.matches() == true)
+            add(hit.copy(excerpt = entry.tag, reason = R.string.tags))
           skip(hit.drive + " · " + hit.path, R.string.skip_unreadable)
         } finally {
           temporary?.delete()
@@ -138,18 +152,26 @@ internal class Universal(
       .replace('\n', ' ').replace('\r', ' ').trim()
   }
 
-  private suspend fun Recognition.Reader.inspect(file: File): String? {
+  private suspend fun Recognition.Reader.inspect(file: File, hit: DriveHit): DriveHit? {
     val type = file.extension.lowercase()
     val job = currentCoroutineContext()
+    val keep = ticket?.takeIf {
+      hit.version != null && plan.local && plan.folders.any { root -> file.path.startsWith("$root/") } && included(file.path)
+    }
+    suspend fun extract(kind: String, page: Int, block: suspend () -> String) =
+      FindIndex.extract(context, keep, file, hit.version, kind, page, block)
     when {
       type in media -> {
+        if (!documents) return null
         val reader = MediaMetadataRetriever()
         try {
           reader.setDataSource(file.path)
           for (key in listOf(MediaMetadataRetriever.METADATA_KEY_TITLE, MediaMetadataRetriever.METADATA_KEY_ARTIST,
               MediaMetadataRetriever.METADATA_KEY_ALBUM, MediaMetadataRetriever.METADATA_KEY_ALBUMARTIST,
               MediaMetadataRetriever.METADATA_KEY_GENRE, MediaMetadataRetriever.METADATA_KEY_COMPOSER,
-              MediaMetadataRetriever.METADATA_KEY_YEAR)) match(reader.extractMetadata(key))?.let { return it }
+              MediaMetadataRetriever.METADATA_KEY_YEAR)) match(reader.extractMetadata(key))?.let {
+            return hit.copy(excerpt = it, reason = R.string.metadata_inspector)
+          }
         } finally { reader.release() }
       }
       type == "pdf" -> {
@@ -162,19 +184,25 @@ internal class Universal(
             job.ensureActive()
             strip.startPage = page
             strip.endPage = page
-            val text = strip.getText(document)
-            match(text)?.let { return "$page · $it" }
-            if (language != null && text.isBlank()) match(read(file, page - 1).text)?.let { return "$page · $it" }
+            val text = if (documents) extract("pdf", page) { strip.getText(document) } else ""
+            if (documents) match(text)?.let {
+              return hit.copy(excerpt = it, reason = R.string.search_contents, page = page - 1, pages = document.numberOfPages)
+            }
+            if (language != null && text.isBlank()) match(extract("ocr:$language", page) { read(file, page - 1).text })?.let {
+              return hit.copy(excerpt = it, reason = R.string.ocr_search, page = page - 1, pages = document.numberOfPages)
+            }
           }
         }
       }
       viewable(file.name) -> {
-        val exif = runCatching { Exif(file) }.getOrNull()
+        if (language != null) match(extract("ocr:$language", 0) { read(file, 0).text })?.let {
+          return hit.copy(excerpt = it, reason = R.string.ocr_search, page = 0)
+        }
+        val exif = if (documents) runCatching { Exif(file) }.getOrNull() else null
         if (exif != null) for (key in listOf(Exif.TAG_ARTIST, Exif.TAG_COPYRIGHT, Exif.TAG_IMAGE_DESCRIPTION,
             Exif.TAG_DATETIME_ORIGINAL, Exif.TAG_MAKE, Exif.TAG_MODEL, Exif.TAG_LENS_MODEL, Exif.TAG_SOFTWARE)) {
-          match(exif.getAttribute(key))?.let { return it }
+          match(exif.getAttribute(key))?.let { return hit.copy(excerpt = it, reason = R.string.image_metadata) }
         }
-        if (language != null) return match(read(file, 0).text)
       }
       type in office -> ZipFile(file).use { archive ->
         var remaining = 8 * 1024 * 1024
@@ -191,15 +219,26 @@ internal class Universal(
           val xml = android.util.Xml.newPullParser()
           xml.setInput(bytes.inputStream(), null)
           while (xml.next() != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
-            if (xml.eventType == org.xmlpull.v1.XmlPullParser.TEXT) match(xml.text)?.let { return it }
+            if (xml.eventType == org.xmlpull.v1.XmlPullParser.TEXT) match(xml.text)?.let {
+              return hit.copy(excerpt = it, reason = R.string.cat_documents)
+            }
           }
         }
       }
       Archives.suffix(file.name).isNotEmpty() -> {
         val archive = Archives.read(file) { job.ensureActive() }
-        archive.items.keys.firstOrNull { it.contains(term, true) }?.let { return it }
+        archive.items.keys.firstOrNull { it.contains(term, true) }?.let {
+          return hit.copy(excerpt = it, reason = R.string.cat_archives)
+        }
       }
-      else -> return match(sourceText(file))
+      else -> {
+        val text = extract("text", 0) { sourceText(file) }
+        val excerpt = match(text) ?: return null
+        val at = text.indexOf(term, ignoreCase = true)
+        var line = 1
+        for (i in 0 until at) if (text[i] == '\n') line++
+        return hit.copy(excerpt = excerpt, reason = R.string.search_contents, line = line)
+      }
     }
     return null
   }

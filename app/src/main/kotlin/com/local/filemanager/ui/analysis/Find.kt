@@ -34,6 +34,7 @@ import com.local.filemanager.ui.icons.FolderRowIcon
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.*
+import java.io.File
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.CancellationException
@@ -82,6 +83,7 @@ internal fun IndexButton(enabled: Boolean, cleared: () -> Unit) {
   var busy by remember { mutableStateOf(false) }
   var clearing by remember { mutableStateOf(false) }
   var changing by remember { mutableStateOf(false) }
+  var picking by remember { mutableStateOf(false) }
   fun save() {
     val update = plan
     busy = true
@@ -104,7 +106,7 @@ internal fun IndexButton(enabled: Boolean, cleared: () -> Unit) {
         if (busy) LoadingBar(Modifier.fillMaxWidth())
         else if (clearing || changing) {
           Text(stringResource(R.string.find_reset))
-          if (clearing) Text(stringResource(R.string.index_remove))
+          if (clearing || !plan.local || initial.exclusions != plan.exclusions) Text(stringResource(R.string.index_remove))
         } else {
           Text(stringResource(R.string.find_privacy))
           if (FindIndex.token(context) == null) Text(stringResource(R.string.find_paused))
@@ -120,6 +122,20 @@ internal fun IndexButton(enabled: Boolean, cleared: () -> Unit) {
             Modifier.fillMaxWidth(), maxLines = 5, label = { Text(stringResource(R.string.sync_exclusions)) },
             supportingText = { Text(stringResource(R.string.sync_patterns)) })
           if (plan.local) {
+            Text(stringResource(R.string.search_retain), style = MaterialTheme.typography.titleSmall)
+            for (folder in plan.folders.sorted()) {
+              Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(folder, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 2,
+                  overflow = TextOverflow.MiddleEllipsis)
+                ToolButton({ plan = plan.copy(folders = plan.folders - folder) }) {
+                  Icon(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.action_delete) + " · " + folder)
+                }
+              }
+            }
+            PearlButton({ picking = true }, enabled = FindIndex.token(context) != null) {
+              Icon(Icons.Rounded.Add, null)
+              Text(stringResource(R.string.choose_destination))
+            }
             Text(stringResource(R.string.sync_schedule) + " · " + stringResource(R.string.internal_storage),
               style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -149,6 +165,15 @@ internal fun IndexButton(enabled: Boolean, cleared: () -> Unit) {
       }, enabled = !busy) { Text(stringResource(R.string.delete_cancel)) }
     },
   )
+  if (picking) Destination(FileRepository(context).root.path, { picking = false }, source = true) { path ->
+    picking = false
+    val match = plan.filter(FindIndex.local)
+    if ("/." in path || !match(path) || FindIndex.token(context) == null) {
+      Toast.makeText(context, R.string.skip_unreadable, Toast.LENGTH_SHORT).show()
+    } else if (plan.folders.none { path.startsWith("$it/") }) {
+      plan = plan.copy(folders = plan.folders.filterNot { it.startsWith("$path/") }.toSet() + path)
+    }
+  }
 }
 
 @Composable
@@ -168,8 +193,11 @@ internal fun Find(
   var query by remember { mutableStateOf(initial) }
   val parsed = remember(query, context) { natural(context, query) }
   var interpret by remember(query) { mutableStateOf(true) }
-  var deep by remember { mutableStateOf(universal) }
+  var names by remember { mutableStateOf(true) }
+  var documents by remember { mutableStateOf(universal) }
+  var transcripts by remember { mutableStateOf(universal) }
   var ocr by remember { mutableStateOf(universal) }
+  val deep = documents || transcripts || ocr
   var remote by remember { mutableStateOf(false) }
   val pack = if (deep && ocr) com.local.filemanager.ui.settings.currentOcr() else null
   val drives by produceState(emptyList<SearchDrive>(), revision, paused, active, hidden) {
@@ -187,9 +215,21 @@ internal fun Find(
   var loading by remember { mutableStateOf(false) }
   var stopped by remember { mutableStateOf(false) }
   var catalog by remember { mutableStateOf(false) }
-  var spoken by remember { mutableStateOf<DriveHit?>(null) }
+  var exact by remember { mutableStateOf<DriveHit?>(null) }
   var target by remember { mutableStateOf<DriveHit?>(null) }
+  var requestFile by remember { mutableStateOf<Fetch?>(null) }
+  requestFile?.let { RequestFile(it) { requestFile = null } }
   val reveal = LocalReveal.current
+  fun locate(hit: DriveHit) {
+    val owner = hit.location ?: return
+    if (select != null) {
+      close()
+      select(owner, hit.focus)
+    } else if (owner.local() != null && reveal != null) {
+      close()
+      reveal(hit.path)
+    } else target = hit
+  }
   LaunchedEffect(hidden, paused) {
     pending?.cancel()
     result = null
@@ -200,13 +240,15 @@ internal fun Find(
     if (available.isEmpty()) return
     val filters = parsed.takeIf { interpret }
     val term = filters?.term ?: query.trim()
+    if (!names && term.isBlank()) return
     loading = true
     stopped = false
     result = DriveMatches()
     pending = scope.launch {
       try {
         val language = if (deep && ocr) pack?.code?.takeUnless { it == "eng" }?.plus("+eng") ?: "eng+ron" else null
-        val content = if (deep && term.isNotBlank()) Universal(context.applicationContext, term, language, remote) else null
+        val content = if (deep && term.isNotBlank())
+          Universal(context.applicationContext, term, language, remote, names, documents, transcripts) else null
         val request = this
         result = withContext(Dispatchers.IO) {
           DriveScanner.scan(context, available, term, hidden, content, filters) { page ->
@@ -275,12 +317,16 @@ internal fun Find(
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         if (parsed != null) ScopeButton(interpret, { interpret = !interpret; result = null }, enabled = !loading,
           label = { Text(parsed.label) })
-        ScopeButton(deep, { deep = !deep; result = null }, enabled = !loading,
+        ScopeButton(names, { names = !names; result = null }, enabled = !loading && deep,
+          label = { Text(stringResource(R.string.batch_name)) })
+        ScopeButton(documents, { documents = !documents; result = null }, enabled = !loading && (names || transcripts || ocr),
           label = { Text(stringResource(R.string.search_contents)) })
-        if (deep) {
-          ScopeButton(ocr, { ocr = !ocr; result = null }, enabled = !loading,
-            label = { Text(stringResource(R.string.ocr_search)) })
-          if (ocr && !loading) com.local.filemanager.ui.settings.OcrButton(pack, Modifier.widthIn(max = 170.dp))
+        ScopeButton(ocr, { ocr = !ocr; result = null }, enabled = !loading && (names || documents || transcripts),
+          label = { Text(stringResource(R.string.ocr_search)) })
+        ScopeButton(transcripts, { transcripts = !transcripts; result = null }, enabled = !loading && (names || documents || ocr),
+          label = { Text(stringResource(R.string.search_transcripts)) })
+        if (ocr && !loading) com.local.filemanager.ui.settings.OcrButton(pack, Modifier.widthIn(max = 170.dp))
+        if (documents || ocr) {
           if (drives.any { it.key in selection && (it.root is Location.Device || it.root is Location.Server) }) {
             ScopeButton(remote, { remote = !remote; result = null }, enabled = !loading,
               label = { Text(stringResource(R.string.universal_remote)) })
@@ -317,16 +363,12 @@ internal fun Find(
           items(current.found) { hit ->
             val owner = hit.location
             val name = hit.path.substringAfterLast('/')
-            Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).crystal().clickable(enabled = owner != null) {
-              if (owner == null) return@clickable
-              if (hit.cue != null && select == null) spoken = hit
-              else if (select != null) {
-                close()
-                select(owner, hit.focus)
-              } else if (owner.local() != null && reveal != null) {
-                close()
-                reveal(hit.path)
-              } else target = hit
+            val matched = hit.cue != null || hit.page >= 0 || hit.line > 0
+            val fetch = if (owner == null && !hit.folder && select == null && settings.recording)
+              Fetch(hit.driveKey, hit.drive, hit.path, hit.bytes, hit.modified).takeIf { it.valid() } else null
+            Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).crystal().clickable(enabled = owner != null || fetch != null) {
+              if (owner == null) { requestFile = fetch; return@clickable }
+              if (matched) exact = hit else locate(hit)
             }.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
               when {
                 owner == null -> Icon(Icons.Rounded.LinkOff, null)
@@ -337,23 +379,65 @@ internal fun Find(
                 Text(name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis, style = type.titleSmall)
                 Text(hit.drive + " · " + hit.path.substringBeforeLast('/', ""), style = type.bodySmall,
                   color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+                if (deep) {
+                  val reason = stringResource(hit.reason)
+                  val label = when {
+                    hit.line > 0 -> stringResource(R.string.editor_jump) + " " + hit.line
+                    hit.pages > 0 -> reason + " · " + stringResource(R.string.viewer_page, hit.page + 1, hit.pages)
+                    else -> reason
+                  }
+                  Text(label, style = type.labelMedium, color = colors.onSurfaceVariant)
+                }
                 hit.excerpt?.let { Text(it, style = type.bodyMedium, color = colors.primary,
                   maxLines = 3, overflow = TextOverflow.Ellipsis) }
                 if (owner == null) {
-                  Text(stringResource(R.string.find_unavailable, hit.drive), style = type.bodySmall)
+                  if (fetch != null) Text(stringResource(R.string.fetch_on_return), color = colors.primary)
+                  else Text(stringResource(R.string.find_unavailable, hit.drive), style = type.bodySmall)
                   Text(stringResource(R.string.find_cached, scanned(hit.cached)), style = type.labelSmall)
                 }
               }
-              if (!hit.folder && hit.bytes >= 0) Text(formatSize(hit.bytes), style = type.bodySmall)
+              if (matched) ToolButton({ locate(hit) }) {
+                Icon(Icons.Rounded.FolderOpen, stringResource(R.string.open_location))
+              } else if (!hit.folder && hit.bytes >= 0) Text(formatSize(hit.bytes), style = type.bodySmall)
             }
           }
         }
       }
     }
   }
-  spoken?.let { hit ->
-    com.local.filemanager.ui.viewer.Spoken(java.io.File(hit.path), checkNotNull(hit.cue),
-      reveal?.let { jump -> { spoken = null; close(); jump(hit.path) } }) { spoken = null }
-  }
+  exact?.let { hit -> Exact(hit, { exact = null; locate(hit) }) { exact = null } }
   target?.let { hit -> ConnectedFiles(checkNotNull(hit.location), false, hit.focus) { target = null } }
+}
+
+@Composable
+private fun Exact(hit: DriveHit, folder: (() -> Unit)?, back: () -> Unit) {
+  if (hit.linked != null) {
+    val sample = com.local.filemanager.ui.home.DriveSample(checkNotNull(hit.location), hit.linked,
+      page = hit.page.coerceAtLeast(0), line = hit.line)
+    com.local.filemanager.ui.home.DrivePreview(sample, back)
+    return
+  }
+  val file = remember(hit) { File(hit.path) }
+  val context = LocalContext.current
+  val valid by produceState(false, hit) {
+    value = withContext(Dispatchers.IO) {
+      runCatching {
+        hit.version != null && hit.version == com.local.filemanager.transfer.version(file) &&
+          file.canonicalFile == file && file.isFile && !Trash.reserved(file.path) && !FileOperations.staging(file.path)
+      }.getOrDefault(false)
+    }
+    if (!value) {
+      Toast.makeText(context, R.string.transfer_changed, Toast.LENGTH_SHORT).show()
+      back()
+    }
+  }
+  if (!valid) return
+  when {
+    hit.cue != null -> com.local.filemanager.ui.viewer.Spoken(file, hit.cue, folder, back)
+    hit.line > 0 -> com.local.filemanager.ui.editor.Editor(listOf(hit.path), back, hit.line)
+    else -> Dialog(back, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+      DialogBars()
+      com.local.filemanager.ui.viewer.Viewer(hit.path, back, hit.page)
+    }
+  }
 }

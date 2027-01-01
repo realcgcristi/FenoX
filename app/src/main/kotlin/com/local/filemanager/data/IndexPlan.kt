@@ -16,6 +16,7 @@ import kotlinx.coroutines.withContext
 internal data class IndexPlan(
   val local: Boolean, val providers: Boolean, val servers: Boolean, val exclusions: String,
   val hours: Int, val charging: Boolean,
+  val folders: Set<String> = emptySet(),
 ) {
   fun allows(key: String) = when {
     key == FindIndex.local -> local
@@ -64,8 +65,9 @@ internal data class IndexPlan(
     }
     check(prefs(context).edit().putBoolean("local", local).putBoolean("providers", providers)
       .putBoolean("servers", servers).putString("exclusions", exclusions.trim())
+      .putStringSet("texts", if (local) folders else emptySet())
       .putInt("hours", if (local) hours else 0).putBoolean("charging", charging).commit())
-    if (reset(previous)) FindIndex.restrict(context, previous, this)
+    if (reset(previous) || !folders.containsAll(previous.folders)) FindIndex.restrict(context, previous, this)
   }
 
   companion object {
@@ -76,7 +78,7 @@ internal data class IndexPlan(
       val store = prefs(context)
       return IndexPlan(store.getBoolean("local", true), store.getBoolean("providers", true),
         store.getBoolean("servers", true), store.getString("exclusions", "").orEmpty(),
-        store.getInt("hours", 0), store.getBoolean("charging", true))
+        store.getInt("hours", 0), store.getBoolean("charging", true), store.getStringSet("texts", emptySet()).orEmpty().toSet())
     }
   }
 }
