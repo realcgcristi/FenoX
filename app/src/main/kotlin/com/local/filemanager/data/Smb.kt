@@ -68,7 +68,7 @@ internal class Smb(endpoint: URI, username: String, private val password: String
       if (!valid(item.fileName)) return@mapNotNull null
       if (item.fileAttributes and FileAttributes.FILE_ATTRIBUTE_REPARSE_POINT.value != 0L) return@mapNotNull null
       val directory = item.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value != 0L
-      RemoteEntry(item.fileName, directory, item.endOfFile, item.lastWriteTime.toString())
+      RemoteEntry(item.fileName, directory, item.endOfFile, item.lastWriteTime.toString(), modified = item.lastWriteTime.toEpochMillis())
     }
   }
 

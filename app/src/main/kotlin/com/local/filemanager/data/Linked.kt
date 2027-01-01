@@ -28,7 +28,8 @@ internal data class LinkedItem(
   val id get() = grant?.uri?.toString() ?: name
   fun supports(flag: Int) = when {
     grant != null -> grant.flags and flag != 0
-    remote != null -> !folder && remote.revision != null
+    remote != null -> !folder && remote.revision != null &&
+      (if (flag == Document.FLAG_SUPPORTS_DELETE) remote.canDelete else remote.canMove)
     else -> true
   }
 }
@@ -61,7 +62,7 @@ internal fun Location.same(other: Location) = when {
   this == other -> true
   this is Location.Device && other is Location.Device -> folder.authority == other.folder.authority &&
     DocumentsContract.getDocumentId(folder) == DocumentsContract.getDocumentId(other.folder)
-  this is Location.Server && other is Location.Server -> client.address == other.client.address && path == other.path
+  this is Location.Server && other is Location.Server -> client.account.contentEquals(other.client.account) && path == other.path
   else -> false
 }
 
@@ -111,7 +112,7 @@ internal fun Location.listing(context: Context, hidden: Boolean = true): Listing
       val entries = client.list(path)
       require(entries.distinctBy { it.name }.size == entries.size)
       Listing(path.lastOrNull() ?: client.address, entries.map {
-        LinkedItem(it.name, it.directory, it.size, remote = it)
+        LinkedItem(it.name, it.directory, it.size, it.modified, remote = it)
       }, writable && client.streams)
     }
   }

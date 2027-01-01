@@ -98,7 +98,9 @@ internal fun mediaPlayer(context: Context, subtitleDelay: AtomicInteger? = null)
   val sources = DefaultMediaSourceFactory(factory)
   // on nougat the native library may be missing required platform symbols
   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O || FfmpegLibrary.isAvailable()) {
-    platform.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+    val prefer = context.getSharedPreferences("codecs", Context.MODE_PRIVATE).getBoolean("ffmpeg", false)
+    platform.setExtensionRendererMode(if (prefer) DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER
+      else DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
   } else if (subtitleDelay == null) {
     return ExoPlayer.Builder(context, platform).setMediaSourceFactory(sources)
   }

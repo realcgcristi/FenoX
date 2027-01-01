@@ -30,7 +30,18 @@ import org.xmlpull.v1.XmlPullParser
 
 class RemoteError(val status: Int) : IOException()
 
-data class RemoteEntry(val name: String, val directory: Boolean, val size: Long, val revision: String? = null)
+data class RemoteEntry(
+  val name: String, val directory: Boolean, val size: Long, val revision: String? = null,
+  val canMove: Boolean = true, val canDelete: Boolean = canMove, val modified: Long = 0L,
+)
+
+internal fun remoteTime(value: String): Long {
+  if (value.isBlank()) return 0L
+  return runCatching { java.time.Instant.parse(value).toEpochMilli() }.getOrElse {
+    runCatching { java.time.ZonedDateTime.parse(value, java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME)
+      .toInstant().toEpochMilli() }.getOrDefault(0L)
+  }
+}
 
 internal class RemoteRead : Closeable {
   private val handles = ArrayDeque<AutoCloseable>()
@@ -57,24 +68,32 @@ internal interface RemoteFiles {
   fun edit(path: List<String>, item: RemoteEntry, target: List<String>?)
 }
 
-class Remote(val address: String, val username: String, private val password: String, private val trusted: HostKey? = null) {
+class Remote(
+  val address: String, val username: String, private val password: String, private val trusted: HostKey? = null,
+  private val identity: ByteArray? = null, private val region: String = "",
+) {
   private val endpoint = requireNotNull(runCatching { URI(address.replace(" ", "%20")) }.getOrNull())
   private val protocol = endpoint.scheme?.lowercase()
   private val root = endpoint.path.orEmpty().trim('/').split('/').filter { it.isNotEmpty() }
 
   init {
-    require(protocol in setOf("https", "ftp", "ftps", "sftp", "smb"))
+    require(protocol in setOf("https", "ftp", "ftps", "sftp", "smb", "cloud", "s3"))
     require(endpoint.host != null && endpoint.userInfo == null && endpoint.query == null && endpoint.fragment == null)
     require(endpoint.port == -1 || endpoint.port in 1..65535)
     require(root.all(::valid))
     require(username.none { it.isISOControl() } && password.none { it.isISOControl() })
+    require(identity == null || protocol == "sftp")
+    require(protocol != "cloud" || root.isEmpty() && endpoint.port == -1)
+    require(protocol != "s3" || root.isNotEmpty())
     require(protocol != "https" || ':' !in username)
     require(protocol != "sftp" || username.isNotBlank())
     require(protocol != "smb" || (root.isNotEmpty() && username.substringAfter('\\').isNotBlank()))
   }
 
   private val files: RemoteFiles? = when (protocol) {
-    "sftp" -> Sftp(endpoint, username, password, trusted)
+    "sftp" -> Sftp(endpoint, username, password, trusted, identity)
+    "s3" -> Bucket(endpoint, region, username, password, http)
+    "cloud" -> Cloud(endpoint.host, password, http)
     "smb" -> Smb(endpoint, username, password)
     else -> null
   }
@@ -95,13 +114,24 @@ class Remote(val address: String, val username: String, private val password: St
 
   internal fun offline(place: ConnectedPlace): String {
     require(place.address == address && streams)
-    return Offline.seal(place, username, password, trusted)
+    return Offline.seal(place, username, password, trusted, identity, region)
   }
 
-  internal val streams get() = files != null || protocol == "https"
+  internal val account by lazy {
+    val scope = org.json.JSONArray().put(address).put(username).put(region)
+      .put(trusted?.key.orEmpty()).put(if (protocol == "cloud") password else "")
+    java.security.MessageDigest.getInstance("SHA-256").digest(scope.toString().toByteArray())
+  }
+
+  internal val createOnly get() = protocol in setOf("https", "s3", "smb") ||
+    (files is Cloud && files.editable)
+  internal val editable get() = canMove || files is Bucket || (files is Cloud && files.editable)
+  internal val canMove get() = protocol in setOf("https", "sftp", "smb")
+  internal val streams get() = files != null || protocol == "https" || protocol == "ftps" || protocol == "ftp"
 
   internal fun edit(path: List<String>, item: RemoteEntry, target: List<String>?) {
     require(streams && !item.directory && item.revision != null && valid(item.name) && path.all(::valid))
+    require(if (target == null) item.canDelete else item.canMove)
     require(target == null || target.isNotEmpty() && target.all(::valid))
     val source = path + item.name
     require(source != target)
@@ -121,32 +151,93 @@ class Remote(val address: String, val username: String, private val password: St
     try {
       if (files != null) {
         files.stream(root + path, offset, read)
+      } else if (protocol == "ftp" || protocol == "ftps") {
+        ftp(path.dropLast(1), read) {
+          val entry = entries().single { it.name == path.last() && !it.directory }
+          read.size = entry.size
+          if (offset > 0) setRestartOffset(offset)
+          val stream = retrieveFileStream(entry.name) ?: throw RemoteError(replyCode)
+          val client = this
+          read.input = read.keep(object : java.io.FilterInputStream(stream) {
+            private var complete = false
+            private fun checked(n: Int): Int {
+              if (n < 0 && !complete) {
+                complete = true
+                super.close()
+                client.verify(client.completePendingCommand())
+              }
+              return n
+            }
+            override fun read(): Int = if (complete) -1 else checked(super.read())
+            override fun read(bytes: ByteArray, offset: Int, length: Int): Int =
+              if (complete) -1 else checked(super.read(bytes, offset, length))
+          })
+        }
       } else {
         val request = dav(path).header("Accept-Encoding", "identity")
         if (offset > 0) request.header("Range", "bytes=$offset-")
-        val response = read.keep(http.newCall(request.build()).execute())
-        if (!response.header("Content-Encoding", "identity").equals("identity", true)) throw IOException()
-        val length = response.body.contentLength()
-        when {
-          response.code == 200 && offset == 0L -> read.size = length
-          response.code == 206 -> {
-            val range = contentRange.matchEntire(response.header("Content-Range").orEmpty()) ?: throw IOException()
-            val (from, to, total) = range.destructured
-            read.size = total.toLong()
-            val last = to.toLong()
-            if (from.toLong() != offset || last !in offset until read.size) throw IOException()
-            read.end = last + 1
-            if (length >= 0 && length != read.end - offset) throw IOException()
-          }
-          else -> throw RemoteError(response.code)
-        }
-        read.input = response.body.byteStream()
+        read.accept(http.newCall(request.build()).execute(), offset)
       }
       return read
     } catch (failure: Throwable) {
       read.close()
       throw failure
     }
+  }
+
+  internal fun replace(path: List<String>, item: RemoteEntry, previous: ByteArray, updated: ByteArray) {
+    require(item.revision != null && !item.directory && valid(item.name) && path.all(::valid))
+    val target = path + item.name
+    check(list(path).single { it.name == item.name } == item && contents(target, previous.size).contentEquals(previous))
+    if (updated.contentEquals(previous)) return
+    when {
+      files is Cloud -> files.put(target, updated.inputStream(), updated.size.toLong(), item.revision)
+      files is Bucket -> files.put(root + target, updated.inputStream(), updated.size.toLong(), item.revision)
+      protocol == "https" -> {
+        val request = dav(target).header("If-Match", item.revision).put(updated.toRequestBody()).build()
+        http.newCall(request).execute().use { if (!it.isSuccessful) throw RemoteError(it.code) }
+      }
+      files is Sftp || files is Smb -> {
+        val stage = ".fenox-" + java.util.UUID.randomUUID()
+        val backup = "FenoX-" + java.util.UUID.randomUUID() + ".bak"
+        upload(path + stage, updated.inputStream(), updated.size.toLong())
+        val pending = list(path).single { it.name == stage }
+        try {
+          check(contents(path + stage, updated.size).contentEquals(updated))
+          edit(path, item, path + backup)
+          var saved = item.copy(name = backup)
+          try {
+            saved = list(path).single { it.name == backup }
+            check(contents(path + backup, previous.size).contentEquals(previous))
+            edit(path, pending, target)
+            check(contents(target, updated.size).contentEquals(updated))
+          } catch (failure: Exception) {
+            runCatching { edit(path, saved, target) }
+            throw failure
+          }
+          runCatching {
+            if (contents(path + backup, previous.size).contentEquals(previous)) edit(path, saved, null)
+          }
+          return
+        } catch (failure: Exception) {
+          runCatching {
+            if (contents(path + stage, updated.size).contentEquals(updated)) edit(path, pending, null)
+          }
+          throw failure
+        }
+      }
+      else -> throw RemoteError(403)
+    }
+    check(contents(target, updated.size).contentEquals(updated))
+  }
+
+  internal fun contents(path: List<String>, expected: Int): ByteArray = stream(path, 0).use { read ->
+    require(read.size == -1L || read.size == expected.toLong())
+    require(read.end == -1L || read.end == expected.toLong())
+    val bytes = ByteArray(expected)
+    java.io.DataInputStream(read.input).readFully(bytes)
+    check(read.input.read() < 0)
+    bytes
   }
 
   fun download(path: List<String>, output: OutputStream) {
@@ -162,8 +253,10 @@ class Remote(val address: String, val username: String, private val password: St
     }
   }
 
-  fun upload(path: List<String>, input: InputStream) {
+  fun upload(path: List<String>, input: InputStream, size: Long = -1L) {
     require(path.isNotEmpty() && path.all(::valid))
+    if (files is Bucket) return files.put(root + path, input, size)
+    if (files is Cloud) return files.put(path, input, size)
     files?.let { return it.upload(root + path, input) }
     if (protocol == "https") {
       val body = object : RequestBody() {
@@ -199,8 +292,9 @@ class Remote(val address: String, val username: String, private val password: St
     }
   }
 
-  private fun <T> ftp(path: List<String>, block: FTPClient.() -> T): T {
+  private fun <T> ftp(path: List<String>, read: RemoteRead? = null, block: FTPClient.() -> T): T {
     val client = if (protocol == "ftps") SecureFtp(endpoint.host) else FTPClient()
+    read?.keep(AutoCloseable { client.disconnect() })
     try {
       client.connectTimeout = 10_000
       client.defaultTimeout = 30_000
@@ -221,7 +315,7 @@ class Remote(val address: String, val username: String, private val password: St
       if (folder.isNotEmpty() || prefix.isNotEmpty()) client.verify(client.changeWorkingDirectory(prefix + folder))
       return client.block()
     } finally {
-      client.disconnect()
+      if (read == null) client.disconnect()
     }
   }
 
@@ -233,7 +327,11 @@ class Remote(val address: String, val username: String, private val password: St
     var files = mlistDir()
     if (!FTPReply.isPositiveCompletion(replyCode)) files = listFiles()
     verify(FTPReply.isPositiveCompletion(replyCode))
-    return files.filter { valid(it.name) }.map { RemoteEntry(it.name, it.isDirectory, it.size) }
+    return files.filter { valid(it.name) && (it.isFile || it.isDirectory) }.map {
+      val modified = runCatching { it.timestampInstant.toEpochMilli() }.getOrDefault(0L)
+      RemoteEntry(it.name, it.isDirectory, it.size, modified.takeIf { time -> time > 0 }?.toString(),
+        canMove = false, modified = modified)
+    }
   }
 
   private fun dav(path: List<String>, directory: Boolean = false): Request.Builder {
@@ -255,6 +353,7 @@ class Remote(val address: String, val username: String, private val password: St
     var folder = false
     var size = -1L
     var etag: String? = null
+    var modified = 0L
     while (true) {
       when (parser.nextToken()) {
         XmlPullParser.END_DOCUMENT -> return entries
@@ -266,10 +365,12 @@ class Remote(val address: String, val username: String, private val password: St
               folder = false
               size = -1L
               etag = null
+              modified = 0L
             }
             "href" -> if (parser.depth == 3) href = base.resolve(parser.nextText().trim())
             "collection" -> folder = true
             "getcontentlength" -> size = parser.nextText().trim().toLongOrNull() ?: -1L
+            "getlastmodified" -> modified = remoteTime(parser.nextText().trim())
             "getetag" -> etag = parser.nextText().trim().takeIf {
               it.length in 2..512 && it.first() == '"' && it.last() == '"' &&
                 it.substring(1, it.lastIndex).all { c -> c in '!'..'~' && c != '"' }
@@ -282,14 +383,13 @@ class Remote(val address: String, val username: String, private val password: St
           val segments = url.pathSegments.dropLastWhile { it.isEmpty() }
           if (segments.size != parent.size + 1 || segments.dropLast(1) != parent) continue
           val name = segments.last()
-          if (valid(name)) entries.add(RemoteEntry(name, folder, size, etag))
+          if (valid(name)) entries.add(RemoteEntry(name, folder, size, etag, modified = modified))
         }
       }
     }
   }
 
   private companion object {
-    val contentRange = Regex("bytes ([0-9]+)-([0-9]+)/([0-9]+)", RegexOption.IGNORE_CASE)
     val http = OkHttpClient.Builder()
       .followRedirects(false)
       .followSslRedirects(false)
@@ -299,7 +399,7 @@ class Remote(val address: String, val username: String, private val password: St
       .writeTimeout(30, TimeUnit.SECONDS)
       .build()
 
-    val properties = """<propfind xmlns="DAV:"><prop><resourcetype/><getcontentlength/><getetag/></prop></propfind>"""
+    val properties = """<propfind xmlns="DAV:"><prop><resourcetype/><getcontentlength/><getetag/><getlastmodified/></prop></propfind>"""
       .toRequestBody("application/xml; charset=utf-8".toMediaType())
 
     fun valid(name: String): Boolean =
