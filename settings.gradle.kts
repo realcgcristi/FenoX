@@ -24,7 +24,10 @@ dependencyResolutionManagement {
     }
     mavenCentral()
     maven("https://jitpack.io") {
-      content { includeGroup("cz.adaptech.tesseract4android") }
+      content {
+        includeGroup("cz.adaptech.tesseract4android")
+        includeGroup("com.github.topjohnwu.libsu")
+      }
     }
   }
 }

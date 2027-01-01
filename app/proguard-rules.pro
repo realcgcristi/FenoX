@@ -46,3 +46,6 @@
 -keep class com.google.mlkit.** implements com.google.firebase.components.ComponentRegistrar {
     public <init>();
 }
+
+-keep class com.local.filemanager.data.FileBridge { public <init>(); }
+-keep class com.local.filemanager.data.FileRoot { public <init>(); }

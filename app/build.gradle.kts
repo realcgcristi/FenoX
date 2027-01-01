@@ -39,7 +39,7 @@ android {
   }
   buildFeatures {
     compose = true
-    aidl = false
+    aidl = true
     buildConfig = false
     shaders = false
   }
@@ -58,6 +58,9 @@ kotlin {
 }
 
 dependencies {
+  implementation("com.github.topjohnwu.libsu:service:6.0.0")
+  implementation("dev.rikka.shizuku:api:13.1.5")
+  implementation("dev.rikka.shizuku:provider:13.1.5")
   implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
   implementation("androidx.work:work-runtime:2.12.0")
   implementation("com.google.re2j:re2j:1.8")
