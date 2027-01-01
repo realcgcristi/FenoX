@@ -200,6 +200,7 @@ fun HomeScreen(
 
   HomeContent(
     drives = { Drives(onProviders) },
+    openDrive = onProviders,
     analysis = { if (hasAccess) onOpenAnalysis(it) else requestAccess() },
     onOpenFile = onOpenFile,
     stats = stats,
@@ -246,6 +247,7 @@ fun HomeScreen(
 @Composable
 internal fun HomeContent(
   drives: @Composable () -> Unit = {},
+  openDrive: (String) -> Unit = {},
   analysis: (StoragePage) -> Unit = {},
   onOpenFile: ((FileEntry, List<FileEntry>) -> Unit)? = null,
   stats: HomeStats,
@@ -295,7 +297,7 @@ internal fun HomeContent(
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Ps4 -> Ps4(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
-      Style.Ipod -> Ipod(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+      Style.Ipod -> Ipod(stats, links, hasAccess, refreshing, snackbarHostState, openDrive, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Unity -> Unity(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)

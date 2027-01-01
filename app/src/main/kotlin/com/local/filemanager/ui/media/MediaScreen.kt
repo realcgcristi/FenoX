@@ -403,6 +403,16 @@ internal fun MediaContent(
   }
 
   val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
+  val ipod = if (state.hasAccess) com.local.filemanager.ui.home.ipodGrid(
+    grid, if (inBucket) state.items.size else state.buckets.size,
+  ) { index ->
+    if (!state.busy) {
+      if (inBucket) onOpenItem(state.items[index]) else {
+        if (searchActive) closeSearch()
+        onOpenBucket(state.buckets[index].id)
+      }
+    }
+  } else null
   val controls = if (rail && !searchActive && !empty && state.hasAccess) {
     val focus = remember(grid) { FocusRequester() }
     val scope = rememberCoroutineScope()
@@ -760,12 +770,12 @@ internal fun MediaContent(
         ) {
           if (inBucket) {
             itemsIndexed(state.items, key = { _, it -> it.id }) { index, item ->
-              val active = if (rail) remember(grid, index) { derivedStateOf { grid.firstVisibleItemIndex == index } }.value else null
+              val active = if (rail) remember(grid, index) { derivedStateOf { grid.firstVisibleItemIndex == index } }.value else ipod?.let { it == index }
               MediaCell(item, state.kind, thumbnailSizePx, gallery, onOptions = onOptions, active = active) { onOpenItem(item) }
             }
           } else {
             itemsIndexed(state.buckets, key = { _, it -> it.id }) { index, bucket ->
-              val active = if (rail) remember(grid, index) { derivedStateOf { grid.firstVisibleItemIndex == index } }.value else null
+              val active = if (rail) remember(grid, index) { derivedStateOf { grid.firstVisibleItemIndex == index } }.value else ipod?.let { it == index }
               MediaCell(bucket.cover, state.kind, thumbnailSizePx, gallery, bucket, onOptions, active) {
                 if (searchActive) closeSearch()
                 onOpenBucket(bucket.id)
@@ -904,7 +914,8 @@ private fun MediaCell(
     val type = MaterialTheme.typography
     val scheme = MaterialTheme.colorScheme
     val audio = kind == MediaKind.Audio
-    Column(Modifier.fillMaxWidth().then(touch).padding(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    val cursor = if (active == true) Modifier.border(3.dp, scheme.primary).semantics { selected = true } else Modifier
+    Column(Modifier.fillMaxWidth().then(cursor).then(touch).padding(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
       Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(4.dp)) {
         val frame = Modifier.fillMaxSize().shadow(3.dp).background(Color.White)
           .border(1.dp, Color.Black.copy(.35f)).padding(if (audio) 1.dp else 4.dp)

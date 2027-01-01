@@ -2,13 +2,17 @@ package com.local.filemanager.ui.home
 
 import android.os.BatteryManager
 import android.view.HapticFeedbackConstants
+import android.view.KeyEvent as AndroidKey
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -19,7 +23,21 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
+import androidx.compose.ui.focus.*
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.pointer.*
@@ -32,6 +50,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.util.fastFirstOrNull
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.*
@@ -95,13 +115,13 @@ internal fun IpodTitle(title: String, back: (() -> Unit)? = null) {
 }
 
 @Composable
-private fun Wheel(modifier: Modifier, dark: Boolean, click: () -> Unit, back: () -> Unit,
+private fun Wheel(modifier: Modifier, dark: Boolean, compact: Boolean, click: () -> Unit, back: () -> Unit,
   rotate: (Int) -> Unit, play: () -> Unit, previous: () -> Unit, next: () -> Unit) {
   val view = LocalView.current
   val sounds = LocalSounds.current
   val turn by rememberUpdatedState(rotate)
   val base = if (dark) Color(0xff19191b) else Color(0xfff6f6f6)
-  val print = if (dark) Color(0xffedeef0) else Color(0xff7c7e83)
+  val print = if (dark) Color(0xffedeef0) else Color(0xff65676b)
   val playing by remember { AudioPlayback.state.map { it.isPlaying }.distinctUntilChanged() }.collectAsStateWithLifecycle(false)
   Box(modifier.aspectRatio(1f).clip(CircleShape).background(base)
     .border(1.dp, if (dark) Color.Black else Color(0xff929498), CircleShape)
@@ -133,9 +153,10 @@ private fun Wheel(modifier: Modifier, dark: Boolean, click: () -> Unit, back: ()
         } while (finger.pressed)
       }
     }, contentAlignment = Alignment.Center) {
-    val hit = Modifier.fillMaxSize(.29f)
-    Box(hit.align(Alignment.TopCenter).clickable(onClick = back, role = Role.Button), contentAlignment = Alignment.Center) {
-      Text("MENU", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = print, maxLines = 1)
+    val key = Modifier.focusProperties { canFocus = false }
+    val hit = key.fillMaxSize(.29f)
+    Box(key.fillMaxWidth(.44f).fillMaxHeight(.29f).align(Alignment.TopCenter).clickable(onClick = back, role = Role.Button), contentAlignment = Alignment.Center) {
+      Text("MENU", fontSize = if (compact) 12.sp else 16.sp, fontWeight = FontWeight.Bold, color = print, maxLines = 1)
     }
     Box(hit.align(Alignment.CenterStart).clickable(onClick = previous, role = Role.Button), contentAlignment = Alignment.Center) {
       Icon(Icons.Filled.FastRewind, stringResource(R.string.player_previous), Modifier.size(31.dp), print)
@@ -150,9 +171,183 @@ private fun Wheel(modifier: Modifier, dark: Boolean, click: () -> Unit, back: ()
       Icon(Icons.Filled.Pause, null, Modifier.offset(x = (-5).dp).size(20.dp), print)
     }
     val confirm = stringResource(R.string.quick_open)
-    Box(Modifier.fillMaxSize(.41f).shadow(1.dp, CircleShape).clip(CircleShape)
+    Box(key.fillMaxSize(.41f).shadow(1.dp, CircleShape).clip(CircleShape)
       .background(if (dark) graphite else titanium).border(1.dp, print.copy(.42f), CircleShape)
       .semantics { contentDescription = confirm }.clickable(role = Role.Button, onClick = click))
+  }
+}
+
+private class Controls(
+  val lifecycle: Lifecycle,
+  val turn: (Int) -> Unit, val click: () -> Unit, val menu: (() -> Unit)?,
+  val play: (() -> Unit)?, val previous: (() -> Unit)?, val next: (() -> Unit)?,
+)
+
+private val LocalWheel = staticCompositionLocalOf<MutableList<State<Controls>>?> { null }
+
+@Composable
+internal fun IpodControls(
+  turn: (Int) -> Unit, click: () -> Unit, menu: (() -> Unit)? = null,
+  play: (() -> Unit)? = null, previous: (() -> Unit)? = null, next: (() -> Unit)? = null,
+) {
+  val wheel = LocalWheel.current ?: return
+  val controls = rememberUpdatedState(Controls(LocalLifecycleOwner.current.lifecycle, turn, click, menu, play, previous, next))
+  DisposableEffect(wheel) {
+    wheel.add(controls)
+    onDispose { wheel.remove(controls) }
+  }
+}
+
+@Composable
+internal fun ipodGrid(
+  grid: LazyGridState, count: Int, header: Int = 0, pager: PagerState? = null, open: (Int) -> Unit,
+): Int? {
+  if (LocalWheel.current == null || count == 0) return null
+  var cursor by rememberSaveable(grid) { mutableIntStateOf(grid.firstVisibleItemIndex - header) }
+  fun index() = (pager?.currentPage ?: cursor).coerceIn(0, count - 1)
+  fun turn(step: Int) {
+    cursor = (index() + step).coerceIn(0, count - 1)
+    if (pager != null) return pager.requestScrollToPage(cursor)
+    val info = grid.layoutInfo
+    val row = info.visibleItemsInfo.firstOrNull { it.index == cursor + header }
+    if (row == null || row.offset.y < info.viewportStartOffset || row.offset.y + row.size.height > info.viewportEndOffset) {
+      grid.requestScrollToItem(cursor + header, -((info.viewportEndOffset - (row?.size?.height ?: 0)) / 2).coerceAtLeast(0))
+    }
+  }
+  LaunchedEffect(grid, count, header) {
+    snapshotFlow { grid.isScrollInProgress }.collect { moving ->
+      if (!moving && grid.layoutInfo.visibleItemsInfo.none { it.index == cursor + header }) {
+        cursor = (grid.firstVisibleItemIndex - header).coerceIn(0, count - 1)
+      }
+    }
+  }
+  IpodControls(::turn, { open(index()) })
+  return index()
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun IpodFrame(enabled: Boolean, dialog: Boolean = false, content: @Composable () -> Unit) {
+  if (!dialog) Immersive(enabled)
+  val controls = remember { mutableListOf<State<Controls>>() }
+  val dark = AquaNight
+  val ime = enabled && WindowInsets.ime.getBottom(LocalDensity.current) > 0
+  val overlay = dialog && !ime
+  val body = when {
+    !enabled -> Modifier
+    overlay -> Modifier.safeDrawingPadding()
+    else -> Modifier.background(if (dark) graphite else titanium).safeDrawingPadding()
+  }
+  BoxWithConstraints(Modifier.fillMaxSize().then(body)) {
+    val landscape = maxWidth > maxHeight && maxWidth >= 500.dp
+    val padding = if (ime) 4.dp else 12.dp
+    val space = when {
+      !enabled -> 0.dp
+      landscape -> minOf(maxWidth * .42f, maxHeight - padding * 2, 400.dp)
+      ime && maxHeight >= 390.dp -> minOf(maxWidth - padding * 2, (maxHeight * .36f).coerceIn(168.dp, 182.dp))
+      ime -> 0.dp
+      else -> minOf(maxWidth - padding * 2, maxHeight * .47f, 400.dp)
+    }.coerceAtLeast(0.dp)
+    val wheel = if (space >= 168.dp) space else 0.dp
+    val end = if (landscape) wheel else 0.dp
+    val bottom = if (landscape) 0.dp else wheel
+    val target = remember { FocusRequester() }
+    var screen by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    var bounds by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+    val mode = LocalInputModeManager.current
+    val bezel = when {
+      !enabled -> Modifier
+      overlay -> Modifier.padding(10.dp)
+      else -> Modifier.shadow(2.dp, RoundedCornerShape(12.dp)).background(Color(0xff0a0a0b))
+        .padding(if (ime) 4.dp else 9.dp).border(1.dp, Color.DarkGray).padding(1.dp)
+        .background(MaterialTheme.colorScheme.surface)
+    }
+    val frame = if (!enabled) Modifier else Modifier.padding(padding).padding(end = end, bottom = bottom)
+      .then(bezel).clipToBounds()
+      .onPlaced { screen = it }.focusRequester(target)
+      .onFocusedBoundsChanged { child ->
+        val display = screen
+        bounds = if (child?.isAttached == true && display?.isAttached == true) {
+          target.saveFocusedChild()
+          display.localBoundingBoxOf(child)
+        } else null
+      }.focusGroup().drawWithContent {
+        drawContent()
+        if (mode.inputMode == InputMode.Keyboard && controls.isEmpty()) {
+          bounds?.let { drawRect(Color(0xff1477d8), it.topLeft, it.size, style = Stroke(3.dp.toPx())) }
+        }
+      }
+    CompositionLocalProvider(LocalWheel provides if (enabled) controls else null) {
+      Box(Modifier.fillMaxSize().then(frame)) { content() }
+    }
+    if (!enabled || wheel == 0.dp) return@BoxWithConstraints
+    val manager = LocalFocusManager.current
+    val view = LocalView.current
+    val back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    fun current() = controls.lastOrNull { it.value.lifecycle.currentState == Lifecycle.State.RESUMED }?.value
+    fun focus() {
+      mode.requestInputMode(InputMode.Keyboard)
+      if (bounds == null) target.restoreFocusedChild()
+    }
+    fun turn(steps: Int) {
+      current()?.let { return it.turn(steps) }
+      focus()
+      repeat(abs(steps)) { manager.moveFocus(if (steps > 0) FocusDirection.Next else FocusDirection.Previous) }
+    }
+    fun select() {
+      current()?.let { return it.click() }
+      focus()
+      if (bounds == null) manager.moveFocus(FocusDirection.Next)
+      else {
+        view.dispatchKeyEvent(AndroidKey(AndroidKey.ACTION_DOWN, AndroidKey.KEYCODE_DPAD_CENTER))
+        view.dispatchKeyEvent(AndroidKey(AndroidKey.ACTION_UP, AndroidKey.KEYCODE_DPAD_CENTER))
+      }
+    }
+    fun skip(forward: Boolean) {
+      val action = if (forward) current()?.next else current()?.previous
+      if (action != null) action()
+      else if (!AudioPlayback.state.value.hasTrack) turn(if (forward) 1 else -1)
+      else if (forward) AudioPlayback.skipNext() else AudioPlayback.skipPrevious()
+    }
+    val size = maxOf(168.dp, wheel * .92f)
+    val alignment = if (landscape) Alignment.CenterEnd else Alignment.BottomCenter
+    Box(Modifier.align(alignment).padding(padding).size(wheel), contentAlignment = Alignment.Center) {
+      Wheel(Modifier.size(size), dark, size < 220.dp, ::select,
+        { current()?.menu?.invoke() ?: back?.onBackPressed() }, ::turn,
+        { current()?.play?.invoke() ?: AudioPlayback.togglePlayPause() }, { skip(false) }, { skip(true) })
+    }
+  }
+}
+
+@Composable
+internal fun WindowDialog(
+  onDismissRequest: () -> Unit, properties: DialogProperties = DialogProperties(), content: @Composable () -> Unit,
+) {
+  if (LocalWheel.current == null) return Dialog(onDismissRequest, properties, content)
+  val window = DialogProperties(
+    dismissOnBackPress = properties.dismissOnBackPress, dismissOnClickOutside = properties.dismissOnClickOutside,
+    securePolicy = properties.securePolicy, usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
+    windowTitle = properties.windowTitle,
+  )
+  Dialog(onDismissRequest, window) {
+    val view = LocalView.current
+    LaunchedEffect(view) {
+      (view.parent as? DialogWindowProvider)?.window?.let {
+        it.setDimAmount(0f)
+        WindowCompat.getInsetsController(it, view).apply {
+          systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+          hide(WindowInsetsCompat.Type.systemBars())
+        }
+      }
+    }
+    IpodFrame(true, dialog = true) {
+      Box(Modifier.fillMaxSize().background(Color.Black.copy(.35f)), contentAlignment = Alignment.Center) {
+        if (properties.dismissOnClickOutside) Spacer(Modifier.matchParentSize().pointerInput(onDismissRequest) {
+          detectTapGestures { onDismissRequest() }
+        })
+        Box(Modifier.pointerInput(Unit) {}, contentAlignment = Alignment.Center) { content() }
+      }
+    }
   }
 }
 
@@ -223,7 +418,7 @@ private fun CoverFlow(items: List<DeskItem>, focus: Int, tracks: List<Track>, tu
 @Composable
 internal fun Ipod(
   stats: HomeStats, links: Shortcuts, access: Boolean, refreshing: Boolean, snackbar: SnackbarHostState,
-  drives: @Composable () -> Unit, grant: () -> Unit, open: (HomeCategory) -> Unit, refresh: () -> Unit,
+  openDrive: (String) -> Unit, grant: () -> Unit, open: (HomeCategory) -> Unit, refresh: () -> Unit,
   search: () -> Unit, settings: () -> Unit, remove: (String) -> Unit, launch: ((FileEntry, List<FileEntry>) -> Unit)?,
   modifier: Modifier,
 ) {
@@ -241,7 +436,6 @@ internal fun Ipod(
     var page by rememberSaveable { mutableIntStateOf(0) }
     var cursor by rememberSaveable { mutableIntStateOf(0) }
     var origin by rememberSaveable { mutableIntStateOf(0) }
-    val dark = AquaNight
     val motion = LocalMotion.current
     val list = rememberLazyListState()
     fun enter(id: Int) {
@@ -255,6 +449,7 @@ internal fun Ipod(
     gate(if (page == 0) null else "ipod/$page")
     BackHandler(page != 0, ::home)
     val flow = DeskItem("Cover Flow", "disc") { enter(-1) }
+    val drives = if (access) volumes(openDrive) else emptyList()
     val main = buildList {
       add(desk.storage)
       desk.find(HomeCategory.Downloads)?.let(::add)
@@ -269,7 +464,11 @@ internal fun Ipod(
       if (desk.windows.isNotEmpty()) add(DeskItem(resources.getString(R.string.tabs), "folder") { enter(-2) })
       add(desk.customize)
       add(desk.refresh)
-    }.distinctBy { it.shortcut?.key ?: it.label }
+    }.distinctBy { it.shortcut?.key ?: it.label } + drives.flatMap { drive ->
+      listOfNotNull(DeskItem(drive.title, "drive", drive.detail, run = drive.open), drive.choose?.let {
+        DeskItem(resources.getString(R.string.choose_destination), "folder", drive.title, run = it)
+      })
+    }
     val items = when (page) {
       -1 -> playback.mapIndexed { index, track ->
         DeskItem(track.name, "audio", track.artist.orEmpty()) { AudioPlayback.play(index) }
@@ -302,72 +501,60 @@ internal fun Ipod(
         else list.scrollToItem(index)
       }
     }
-    val screen: @Composable (Modifier) -> Unit = { area ->
-      Box(area.shadow(2.dp, RoundedCornerShape(12.dp)).background(Color(0xff0a0a0b)).padding(9.dp)
-        .border(1.dp, Color.DarkGray).padding(1.dp).background(Color.White)) {
-        Column {
-          IpodTitle(heading, if (page == 0) null else ::home)
-          if (page == -1) CoverFlow(items, index, playback, ::turn)
-          else Row(Modifier.fillMaxSize()) {
-            BoxWithConstraints(Modifier.weight(1.12f).fillMaxHeight()) {
-              val minimum = with(androidx.compose.ui.platform.LocalDensity.current) { maxOf(40.dp, 38.sp.toDp()) }
-              val height = maxOf(minimum, maxHeight / (maxHeight / minimum).toInt().coerceAtLeast(1))
-              LazyColumn(Modifier.fillMaxSize(), state = list) {
-                itemsIndexed(items) { i, row ->
-                  val selected = index == i
-                  val ink = if (selected) Color.White else Color.Black
-                  Row(Modifier.fillMaxWidth().then(if (selected) Modifier.background(classicSelection(Style.Ipod)) else Modifier)
-                    .semantics { this.selected = selected }.clickable { cursor = i; row.run() }.heightIn(min = height).padding(horizontal = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Text(row.label, Modifier.weight(1f), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp,
-                      lineHeight = 19.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    if (selected) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(21.dp), tint = ink)
-                  }
-                }
-                if (access && page == 0) item { drives() }
-              }
-            }
-            VerticalDivider(color = Color(0xffa5a9ae))
-            BoxWithConstraints(Modifier.weight(1f).fillMaxHeight().background(Brush.verticalGradient(
-              listOf(Color.White, Color(0xffeff2f5)))), contentAlignment = Alignment.Center) {
-              val edge = minOf(maxWidth * .88f, maxHeight * .54f)
-              Crossfade(item.picture, animationSpec = if (motion) tween(175) else snap(), label = "category") { symbol ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                  val track = if (symbol == "audio") playback.getOrNull(current) else null
-                  Reflection(DeskItem("", symbol) {}, edge, track)
-                  Text(item.note.ifBlank { item.label }, Modifier.padding(horizontal = 5.dp), color = Color(0xff60656a),
-                    textAlign = TextAlign.Center, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
+    LaunchedEffect(page, items.size) {
+      if (page != -1) snapshotFlow { list.isScrollInProgress }.drop(1).collect { moving ->
+        if (!moving && list.layoutInfo.visibleItemsInfo.none { it.index == cursor }) {
+          cursor = list.firstVisibleItemIndex.coerceIn(items.indices)
+        }
+      }
+    }
+    IpodControls(::turn, item.run, ::home, ::play, {
+      if (page == -1 || playback.isEmpty()) turn(-1) else AudioPlayback.skipPrevious()
+    }, { if (page == -1 || playback.isEmpty()) turn(1) else AudioPlayback.skipNext() })
+    Box(modifier.fillMaxSize().background(Color.White).onPreviewKeyEvent {
+      if (it.type != KeyEventType.KeyDown) false
+      else when (it.key) {
+        Key.DirectionUp, Key.DirectionLeft -> { turn(-1); true }
+        Key.DirectionDown, Key.DirectionRight -> { turn(1); true }
+        Key.Enter, Key.DirectionCenter -> { item.run(); true }
+        else -> false
+      }
+    }.focusable()) {
+      Column {
+        IpodTitle(heading, if (page == 0) null else ::home)
+        if (page == -1) CoverFlow(items, index, playback, ::turn)
+        else Row(Modifier.fillMaxSize()) {
+          BoxWithConstraints(Modifier.weight(1.12f).fillMaxHeight()) {
+            val minimum = with(androidx.compose.ui.platform.LocalDensity.current) { maxOf(40.dp, 38.sp.toDp()) }
+            val height = maxOf(minimum, maxHeight / (maxHeight / minimum).toInt().coerceAtLeast(1))
+            LazyColumn(Modifier.fillMaxSize(), state = list) {
+              itemsIndexed(items) { i, row ->
+                val selected = index == i
+                val ink = if (selected) Color.White else Color.Black
+                Row(Modifier.fillMaxWidth().then(if (selected) Modifier.background(classicSelection(Style.Ipod)) else Modifier)
+                  .semantics { this.selected = selected }.clickable { cursor = i; row.run() }.heightIn(min = height).padding(horizontal = 7.dp),
+                  verticalAlignment = Alignment.CenterVertically) {
+                  Text(row.label, Modifier.weight(1f), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp,
+                    lineHeight = 19.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                  if (selected) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(21.dp), tint = ink)
                 }
               }
             }
           }
+          VerticalDivider(color = Color(0xffa5a9ae))
+          BoxWithConstraints(Modifier.weight(1f).fillMaxHeight().background(Brush.verticalGradient(
+            listOf(Color.White, Color(0xffeff2f5)))), contentAlignment = Alignment.Center) {
+            val edge = minOf(maxWidth * .88f, maxHeight * .54f)
+            Crossfade(item.picture, animationSpec = if (motion) tween(175) else snap(), label = "category") { symbol ->
+              Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                val track = if (symbol == "audio") playback.getOrNull(current) else null
+                Reflection(DeskItem("", symbol) {}, edge, track)
+                Text(item.note.ifBlank { item.label }, Modifier.padding(horizontal = 5.dp), color = Color(0xff60656a),
+                  textAlign = TextAlign.Center, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
+              }
+            }
+          }
         }
-      }
-    }
-    val wheel: @Composable (Modifier) -> Unit = { area ->
-      BoxWithConstraints(area, contentAlignment = Alignment.Center) {
-        Wheel(Modifier.size(minOf(maxWidth, maxHeight) * .92f), dark, item.run, ::home, ::turn, ::play, {
-          if (page == -1 || playback.isEmpty()) turn(-1) else AudioPlayback.skipPrevious()
-        }, { if (page == -1 || playback.isEmpty()) turn(1) else AudioPlayback.skipNext() })
-      }
-    }
-    BoxWithConstraints(modifier.fillMaxSize().background(if (dark) graphite else titanium).safeDrawingPadding()
-      .padding(12.dp).onPreviewKeyEvent {
-        if (it.type != KeyEventType.KeyDown) false
-        else when (it.key) {
-          Key.DirectionUp, Key.DirectionLeft -> { turn(-1); true }
-          Key.DirectionDown, Key.DirectionRight -> { turn(1); true }
-          Key.Enter, Key.DirectionCenter -> { item.run(); true }
-          else -> false
-        }
-      }.focusable()) {
-      val space = minOf(maxWidth, maxHeight * .49f, 400.dp)
-      if (maxWidth > maxHeight) Row(verticalAlignment = Alignment.CenterVertically) {
-        screen(Modifier.weight(1.2f).fillMaxHeight())
-        wheel(Modifier.weight(1f).fillMaxHeight())
-      } else Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        screen(Modifier.weight(1f).fillMaxWidth())
-        wheel(Modifier.height(space).width(space))
       }
       Notice(snackbar, Modifier.align(Alignment.BottomCenter))
     }

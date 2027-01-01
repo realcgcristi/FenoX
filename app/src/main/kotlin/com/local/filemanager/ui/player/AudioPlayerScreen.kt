@@ -137,6 +137,10 @@ internal fun AudioPlayerContent(
   val aqua = style == Style.Aqua
   val deck = style?.takeIf { it.deck }
   var lyrics by rememberSaveable { mutableStateOf(false) }
+  if (style == Style.Ipod) com.local.filemanager.ui.home.IpodControls(
+    turn = { if (state.seekable) onSeek(AudioPlayback.position() + it * 5_000L) },
+    click = onTogglePlay, play = onTogglePlay, previous = onPrevious, next = onNext,
+  )
   if (lyrics && state.hasTrack) {
     LyricsScreen(state, onTogglePlay, onPrevious, onNext, onSeek, { lyrics = false }, modifier)
     return

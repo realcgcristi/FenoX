@@ -22,11 +22,14 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.local.filemanager.ui.home.WindowDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.ui.browser.Fetch
+import com.local.filemanager.ui.browser.RequestFile
 import com.local.filemanager.data.*
+import com.local.filemanager.ui.browser.Destination
 import com.local.filemanager.ui.browser.LocalReveal
 import com.local.filemanager.ui.home.ConnectedFiles
 import com.local.filemanager.ui.icons.FileRowIcon

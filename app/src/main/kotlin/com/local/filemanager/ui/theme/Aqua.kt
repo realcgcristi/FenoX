@@ -27,7 +27,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.window.Dialog
+import com.local.filemanager.ui.home.WindowDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
 import com.local.filemanager.data.Style
@@ -111,6 +111,7 @@ internal fun Modifier.alloy(title: Boolean = false): Modifier {
 
 @Composable
 internal fun AquaTitle(title: String, modifier: Modifier = Modifier) {
+  if (LocalConsole.current == Style.Ipod) return Column(modifier) { com.local.filemanager.ui.home.IpodTitle(title) }
   AquaTitle(modifier) { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) }
 }
 
@@ -252,7 +253,7 @@ internal fun AquaWindow(
     val progress = remember { Animatable(if (animate) 0f else 1f) }
     LaunchedEffect(Unit) { if (animate) progress.animateTo(1f, tween(175)) }
     Surface(
-      modifier = Modifier.widthIn(max = 530.dp).fillMaxWidth().padding(14.dp).graphicsLayer {
+      modifier = Modifier.widthIn(max = 530.dp).fillMaxWidth().padding(if (LocalConsole.current == Style.Ipod) 4.dp else 14.dp).graphicsLayer {
         alpha = .3f + .7f * progress.value
         translationY = -18.dp.toPx() * (1f - progress.value)
         scaleX = .975f + progress.value * .025f
@@ -386,6 +387,15 @@ internal val selection = Brush.verticalGradient(listOf(Color(0xFF437FCE), Color(
 @Composable
 internal fun AquaMenu(expanded: Boolean, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
   val colors = MaterialTheme.colorScheme
+  if (LocalConsole.current == Style.Ipod) {
+    if (expanded) Dialog(dismiss) {
+      Surface(Modifier.widthIn(max = 330.dp).fillMaxWidth().padding(6.dp),
+        border = BorderStroke(1.dp, colors.outline.copy(.67f))) {
+        Column(Modifier.verticalScroll(rememberScrollState()), content = content)
+      }
+    }
+    return
+  }
   val palm = LocalConsole.current == Style.Palm
   DropdownMenu(expanded, dismiss, modifier = Modifier.widthIn(min = 184.dp, max = 330.dp),
     shape = RoundedCornerShape(LocalConsole.current?.radius() ?: 6.dp), containerColor = if (palm) Color(0xf1353739) else colors.surface.copy(.985f),

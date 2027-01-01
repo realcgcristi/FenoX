@@ -216,6 +216,17 @@ fun VideoPlayerScreen(
     if (!hudVisible) seekHint = SeekHint(forward, if (forward) "+10s" else "−10s")
   }
 
+  if (style == Style.Ipod) com.local.filemanager.ui.home.IpodControls(
+    turn = { if (!locked && state.seekable) { hudVisible = true; touch(); viewModel.seekBy(it * 5_000L) } },
+    click = { if (locked) unlock() else { hudVisible = !hudVisible; touch() } },
+    play = {
+      if (!locked) {
+        touch()
+        if (state.hasEnded) viewModel.replay() else viewModel.togglePlayPause()
+      }
+    },
+    previous = { jump(false) }, next = { jump(true) },
+  )
   val timeout = LocalAccessibilityManager.current?.calculateRecommendedTimeoutMillis(
     originalTimeoutMillis = 3500L,
     containsIcons = true,
@@ -254,7 +265,7 @@ fun VideoPlayerScreen(
     var controller: WindowInsetsControllerCompat? = null
     if (window != null) {
       window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-      controller = WindowCompat.getInsetsController(window, window.decorView).also { c ->
+      if (style != Style.Ipod) controller = WindowCompat.getInsetsController(window, window.decorView).also { c ->
         c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         c.hide(WindowInsetsCompat.Type.systemBars())
       }

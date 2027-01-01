@@ -1050,6 +1050,19 @@ internal fun BrowserContent(
   val screen = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
   val split = screen >= 680 * scale
   val side = if (split && pane && state.hasAccess && !state.loading && !searchActive) (screen / 3).dp else 0.dp
+  val ipod = if (state.hasAccess && state.error == null) com.local.filemanager.ui.home.ipodGrid(
+    list, state.entries.size, if (hint) 1 else 0, pager,
+  ) { index ->
+    val entry = state.entries[index]
+    if (writable && (!selectionMode || state.included(entry.path) == null)) {
+      focusIndex = index
+      when {
+        selectionMode -> onToggleEntry(entry.path)
+        entry.isDirectory -> onOpenPath(entry.path)
+        else -> onOpenFile(entry)
+      }
+    }
+  } else null
   fun extend(index: Int) {
     if (index !in state.entries.indices) return
     if (originIndex < 0) {
@@ -1908,12 +1921,12 @@ internal fun BrowserContent(
                     commands = true
                   },
                 ),
-                focused = focused || pager?.currentPage == index,
+                focused = focused || pager?.currentPage == index || ipod == index,
                 striped = index % 2 == 1,
                 section = section,
                 first = index == 0 || section != null,
                 last = index == state.entries.lastIndex ||
-                  (dots && grouped && day != state.entries.getOrNull(index + 1)?.received?.let(::formatDate)),
+                  ((glass || dots) && grouped && day != state.entries.getOrNull(index + 1)?.received?.let(::formatDate)),
                 marked = marked == entry.path,
                 added = state.added && !deep,
                 tags = tags,

@@ -70,8 +70,10 @@ private fun Context.drives(): List<Drive> {
   }
 }
 
+internal class Volume(val title: String, val detail: String, val open: () -> Unit, val choose: (() -> Unit)?)
+
 @Composable
-internal fun Drives(open: (String) -> Unit) {
+internal fun volumes(open: (String) -> Unit): List<Volume> {
   val context = LocalContext.current
   val resolver = context.contentResolver
   var revision by remember { mutableIntStateOf(0) }
@@ -110,7 +112,7 @@ internal fun Drives(open: (String) -> Unit) {
       open(tree.toString())
     }.onFailure { unavailable() }
   }
-  for (drive in drives) {
+  return drives.map { drive ->
     fun connect() {
       wanted = drive.volume.uuid
       val intent = if (Build.VERSION.SDK_INT >= 29) drive.volume.createOpenDocumentTreeIntent()
@@ -124,29 +126,34 @@ internal fun Drives(open: (String) -> Unit) {
       drive.free?.let { stringResource(R.string.analysis_free_space, formatSize(it)) },
       if (drive.readOnly) stringResource(R.string.drive_read_only) else null,
     ).joinToString(" · ")
+    Volume(drive.title, detail.ifBlank { stringResource(R.string.drive_access) },
+      { if (tree == null) connect() else open(tree.toString()) }, if (tree != null) ::connect else null)
+  }
+}
+
+@Composable
+internal fun Drives(open: (String) -> Unit) {
+  for (drive in volumes(open)) {
     if (LocalAqua.current) {
-      Row(Modifier.fillMaxWidth().clickable { if (tree == null) connect() else open(tree.toString()) }
+      Row(Modifier.fillMaxWidth().clickable(onClick = drive.open)
         .heightIn(min = 52.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         AquaIcon("drive", Modifier.size(40.dp))
         Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp).weight(1f)) {
           Text(drive.title, style = MaterialTheme.typography.labelLarge)
-          Text(detail.ifBlank { stringResource(R.string.drive_access) },
+          Text(drive.detail,
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (tree != null) AquaTool(R.string.choose_destination, ::connect) { Icon(Icons.Rounded.FolderOpen, null) }
+        if (drive.choose != null) AquaTool(R.string.choose_destination, drive.choose) { Icon(Icons.Rounded.FolderOpen, null) }
       }
       continue
     }
     if (com.local.filemanager.ui.theme.LocalAero.current) {
-      Removable(
-        drive.title, detail.ifBlank { stringResource(R.string.drive_access) },
-        { if (tree == null) connect() else open(tree.toString()) }, if (tree != null) ::connect else null,
-      )
+      Removable(drive.title, drive.detail, drive.open, drive.choose)
       continue
     }
     val shape = RoundedCornerShape(if (com.local.filemanager.ui.theme.LocalMetro.current) 0.dp else 22.dp)
     Surface(
-      onClick = { if (tree == null) connect() else open(tree.toString()) },
+      onClick = drive.open,
       modifier = Modifier.fillMaxWidth().padding(top = 8.dp).crystal(shape),
       shape = shape, color = MaterialTheme.colorScheme.surfaceContainer.panel(),
     ) {
@@ -155,10 +162,10 @@ internal fun Drives(open: (String) -> Unit) {
         Icon(Icons.Rounded.SdStorage, null)
         Column(Modifier.weight(1f)) {
           Text(drive.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-          Text(detail.ifBlank { stringResource(R.string.drive_access) }, style = MaterialTheme.typography.bodySmall,
+          Text(drive.detail, style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
         }
-        if (tree != null) IconButton(onClick = ::connect, modifier = Modifier.crystal()) {
+        if (drive.choose != null) IconButton(onClick = drive.choose, modifier = Modifier.crystal()) {
           Icon(Icons.Rounded.FolderOpen, stringResource(R.string.choose_destination))
         } else ChevronRightGlyph(Modifier.padding(end = 8.dp))
       }

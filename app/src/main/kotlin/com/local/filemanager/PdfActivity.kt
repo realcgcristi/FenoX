@@ -13,7 +13,7 @@ import com.local.filemanager.ui.theme.Spinner as CircularProgressIndicator
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.window.Dialog
+import com.local.filemanager.ui.home.WindowDialog as Dialog
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.transfer.Attachment

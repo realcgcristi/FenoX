@@ -253,7 +253,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val aqua = LocalAqua.current
   val console = LocalConsole.current
   val channel = androidx.compose.runtime.saveable.rememberSaveable(console) { mutableStateOf<String?>(null) }
-  com.local.filemanager.ui.theme.Immersive(console != null && currentKey == Home &&
+  com.local.filemanager.ui.theme.Immersive(console != null && console != Style.Ipod && currentKey == Home &&
     console != Style.Ios6 && console != Style.Sense && console != Style.Holo && console != Style.TouchWiz)
   if (console != null && !independent) {
     val music by settingsStore.music.collectAsStateWithLifecycle()
@@ -665,6 +665,8 @@ private fun TransitionMode.screenTransition(
         val exit = slideOutHorizontally(tween(325)) { -sign * it / if (back) 1 else 3 }
         (enter togetherWith exit).apply { if (back) targetContentZIndex = -1f }
       }
+      Style.Ipod -> slideInHorizontally(tween(190)) { sign * it } togetherWith
+        slideOutHorizontally(tween(190)) { -sign * it }
       Style.Holo, Style.TouchWiz -> (slideInHorizontally(tween(225)) { sign * it } + fadeIn(tween(140))) togetherWith
         (slideOutHorizontally(tween(210)) { -sign * it / 3 } + fadeOut(tween(150)))
       Style.Win11 -> (slideInVertically(tween(205)) { if (back) -it / 12 else it / 10 } + fadeIn(tween(140))) togetherWith fadeOut(tween(90))

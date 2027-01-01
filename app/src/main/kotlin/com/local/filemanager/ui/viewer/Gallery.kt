@@ -190,9 +190,18 @@ internal fun Album(
     shown = true
     zoom.reset()
   }
-  Immersive(true)
+  if (LocalConsole.current == com.local.filemanager.data.Style.Ipod) {
+    if (panel == null) com.local.filemanager.ui.home.IpodControls(
+      turn = { select((pager.targetPage + it).coerceIn(files.indices)) },
+      click = { shown = !shown }, play = { if (many) play() else shown = !shown },
+      previous = { select(position - 1) }, next = { select(position + 1) },
+    )
+  } else if (network == null) Immersive(true)
   val keys = Modifier.onPreviewKeyEvent {
     if (panel != null || it.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+    if (!ready && it.nativeKeyEvent.keyCode !in listOf(Key.KEYCODE_DPAD_LEFT, Key.KEYCODE_DPAD_RIGHT, Key.KEYCODE_ESCAPE)) {
+      return@onPreviewKeyEvent false
+    }
     when (it.nativeKeyEvent.keyCode) {
       Key.KEYCODE_DPAD_LEFT -> select(position + if (rtl) 1 else -1)
       Key.KEYCODE_DPAD_RIGHT -> select(position + if (rtl) -1 else 1)

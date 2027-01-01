@@ -44,6 +44,7 @@ import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.BackSurface
 import com.local.filemanager.ui.theme.FoldLayout
 import com.local.filemanager.ui.theme.InterfaceSounds
+import com.local.filemanager.ui.home.IpodFrame
 import com.local.filemanager.data.TransitionMode
 import java.util.Locale
 
@@ -141,13 +142,15 @@ abstract class FenoXActivity : ComponentActivity() {
           val scaled = Density(base.density, base.fontScale * (trial?.scale ?: type) / 100f)
           CompositionLocalProvider(LocalTrial provides { trial = it }, LocalDensity provides scaled) {
             InterfaceSounds(style, trial?.sound ?: enabled) {
-              Column(Modifier.fillMaxSize()) {
-                Box(Modifier.weight(1f)) {
-                  BackSurface(trial?.motion ?: (motion != TransitionMode.Instant)) {
-                    com.local.filemanager.ui.theme.Arrival { FoldLayout { Content(settings) } }
+              IpodFrame(style == Style.Ipod) {
+                Column(Modifier.fillMaxSize()) {
+                  Box(Modifier.weight(1f)) {
+                    BackSurface(trial?.motion ?: (motion != TransitionMode.Instant)) {
+                      com.local.filemanager.ui.theme.Arrival { FoldLayout { Content(settings) } }
+                    }
                   }
+                  trial?.let { TrialBar(it, settings) { trial = null } }
                 }
-                trial?.let { TrialBar(it, settings) { trial = null } }
               }
             }
           }
