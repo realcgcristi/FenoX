@@ -25,6 +25,7 @@ import com.local.filemanager.data.Trash
 import com.local.filemanager.ui.analysis.Query
 import com.local.filemanager.ui.analysis.filters
 import com.local.filemanager.ui.browser.Pick
+import com.local.filemanager.ui.browser.SortOption
 import com.local.filemanager.ui.browser.Tool
 import com.local.filemanager.ui.home.HomeCategory
 import com.local.filemanager.ui.theme.accents
@@ -45,6 +46,7 @@ internal enum class Section(val title: Int, val note: Int = 0) {
   Tags(R.string.setup_tags, R.string.setup_tags_note),
   Folders(R.string.smart_folders, R.string.setup_folders_note),
   Presets(R.string.setup_presets),
+  Workspaces(R.string.workspaces),
   Bookmarks(R.string.bookmarks),
   Drives(R.string.setup_drives, R.string.setup_drives_note),
 }
@@ -120,6 +122,58 @@ private data class Place(val pin: Int, val order: Int, val hidden: Boolean) {
 
 private data class Saved(val name: String, val query: Query, val place: Place)
 
+private fun JSONObject.workspace(export: Boolean): JSONObject {
+  if (!export) keys("tabs", "views", "panes")
+  fun path(value: String): String {
+    val folder = if (export) File(value) else local(value)
+    require("/." !in folder.path && folder.path.length < 4096)
+    return if (export) relative(folder.path) else folder.path
+  }
+  val paths = mutableSetOf<String>()
+  val ids = mutableMapOf<Long, Int>()
+  val tabs = getJSONArray("tabs")
+  val rows = JSONArray()
+  val used = mutableSetOf<Int>()
+  require(tabs.length() in 1..48)
+  for (i in 0 until tabs.length()) {
+    val row = tabs.getJSONObject(i)
+    if (!export) row.keys("id", "active", "path", "group")
+    fun id(key: String): Int {
+      val source = if (export) row.getLong(key) else row.number(key, 1..96).toLong()
+      require(source > 0)
+      return ids.getOrPut(source) { ids.size + 1 }
+    }
+    val index = id("id")
+    require(used.add(index))
+    val target = path(row.text("path")).also(paths::add)
+    val tab = JSONObject().put("id", index).put("path", target).put("active", row.bool("active"))
+    if (row.has("group")) tab.put("group", id("group"))
+    rows.put(tab)
+  }
+  val state = JSONObject().put("tabs", rows)
+  if (has("panes")) {
+    val panes = getJSONObject("panes")
+    panes.keys("source", "first", "second", "primary")
+    val output = JSONObject().put("primary", panes.bool("primary"))
+    for (key in listOf("source", "first", "second")) output.put(key, path(panes.text(key)).also(paths::add))
+    state.put("panes", output)
+  }
+  val views = getJSONArray("views")
+  val options = JSONArray()
+  require(views.length() <= 50)
+  for (i in 0 until views.length()) {
+    val view = views.getJSONObject(i)
+    view.keys("path", "grid", "columns", "sort")
+    val target = path(view.text("path"))
+    require(paths.remove(target))
+    val option = JSONObject().put("path", target).put("grid", view.bool("grid"))
+      .put("columns", view.number("columns", 0..32))
+    if (view.has("sort")) option.put("sort", SortOption.valueOf(view.text("sort")).name)
+    options.put(option)
+  }
+  return state.put("views", options)
+}
+
 internal fun Context.export(parts: Set<Section>): ByteArray {
   require(parts.isNotEmpty())
   val prefs = SettingsStore.get(this)
@@ -163,6 +217,12 @@ internal fun Context.export(parts: Set<Section>): ByteArray {
   if (Section.Presets in parts) out.put(Section.Presets.name, JSONArray(presets.all.map { (name, value) ->
     JSONObject().put("name", name).put("pattern", Pattern.read(JSONObject(value as String)).json())
   }))
+  if (Section.Workspaces in parts) {
+    val spaces = JSONObject(prefs.workspaces)
+    out.put(Section.Workspaces.name, JSONArray(spaces.keys().asSequence().map { key ->
+      JSONObject().put("name", key).put("layout", spaces.getJSONObject(key).workspace(true))
+    }.toList()))
+  }
   if (Section.Drives in parts) out.put(Section.Drives.name,
     JSONArray(ConnectedPlaces.all(this).filterNot { it.server }.map { it.name }))
   return out.toString().encodeToByteArray().also { bytes ->
@@ -227,6 +287,10 @@ internal class SetupFile private constructor(data: JSONObject) {
     val query = parsed.convert({ path -> local(path).path }, { tag -> tag.label() })
     Saved(it.text("name").label(80), query, Place(it))
   }
+  private val spaces = data.rows(Section.Workspaces, 128).map {
+    it.keys("name", "layout")
+    it.text("name").label(64) to it.getJSONObject("layout").workspace(false)
+  }
   private val patterns = data.rows(Section.Presets, 128).map {
     it.keys("name", "pattern")
     val row = it.getJSONObject("pattern")
@@ -268,7 +332,7 @@ internal class SetupFile private constructor(data: JSONObject) {
       if (has("browse")) requireNotNull(browse)
       if (has("selection")) requireNotNull(selection)
     }
-    for (names in listOf(tags.map { it.first }, folders.map { it.name }, patterns.map { it.first }, drives)) {
+    for (names in listOf(tags.map { it.first }, folders.map { it.name }, patterns.map { it.first }, spaces.map { it.first }, drives)) {
       require(names.toSortedSet(String.CASE_INSENSITIVE_ORDER).size == names.size)
     }
     require(bookmarks.distinctBy { it.first }.size == bookmarks.size)
@@ -287,6 +351,7 @@ internal class SetupFile private constructor(data: JSONObject) {
     Section.Bookmarks to bookmarks.map { relative(it.first.path) },
     Section.Presets to patterns.map { it.first },
     Section.Drives to drives,
+    Section.Workspaces to spaces.map { it.first },
   )
 
   suspend fun restore(context: Context, selected: Set<Section>): ImportSummary {
@@ -325,6 +390,19 @@ internal class SetupFile private constructor(data: JSONObject) {
           else putString(key, value.json().toString())
         }
       }
+    }
+    if (Section.Workspaces in selected) {
+      val saved = JSONObject(settings.workspaces)
+      val names = saved.keys().asSequence().toList().toSortedSet(String.CASE_INSENSITIVE_ORDER)
+      for ((key, layout) in spaces) {
+        val tabs = layout.getJSONArray("tabs")
+        val panes = layout.optJSONObject("panes")
+        val folders = (0 until tabs.length()).map { tabs.getJSONObject(it).text("path") } +
+          listOfNotNull(panes?.text("source"), panes?.text("first"), panes?.text("second"))
+        if (key in names || folders.any { !File(it).isDirectory }) skipped++
+        else saved.put(key, layout)
+      }
+      settings.workspaces = saved.toString()
     }
     val missing = if (Section.Drives in selected) {
       val saved = ConnectedPlaces.all(context)
