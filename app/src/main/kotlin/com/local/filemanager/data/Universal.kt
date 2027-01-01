@@ -108,6 +108,13 @@ internal class Universal(
               scratch
             }
           }
+          if (other == null && file.extension.lowercase() in media) {
+            val cue = FindIndex.speech(context, file, term).firstOrNull()
+            if (cue != null) {
+              add(hit.copy(excerpt = cue.time(cue.start, true) + " · " + cue.text, cue = cue))
+              continue
+            }
+          }
           val match = inspect(file)
           if (match != null && entry.local?.matches() != false) add(hit.copy(excerpt = match))
         } catch (cancelled: CancellationException) {

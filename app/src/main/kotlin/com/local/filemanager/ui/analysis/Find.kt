@@ -114,6 +114,8 @@ internal fun Find(
   val paused by settings.paused.collectAsStateWithLifecycle()
   var revision by remember { mutableIntStateOf(0) }
   var query by remember { mutableStateOf(initial) }
+  val parsed = remember(query, context) { natural(context, query) }
+  var interpret by remember(query) { mutableStateOf(true) }
   var deep by remember { mutableStateOf(universal) }
   var ocr by remember { mutableStateOf(universal) }
   var remote by remember { mutableStateOf(false) }
@@ -132,6 +134,7 @@ internal fun Find(
   var pending by remember { mutableStateOf<Job?>(null) }
   var loading by remember { mutableStateOf(false) }
   var stopped by remember { mutableStateOf(false) }
+  var spoken by remember { mutableStateOf<DriveHit?>(null) }
   var target by remember { mutableStateOf<DriveHit?>(null) }
   val reveal = LocalReveal.current
   LaunchedEffect(hidden, paused) {
@@ -142,17 +145,18 @@ internal fun Find(
     if (loading || query.isBlank()) return
     val available = drives.filter { it.key in selection }
     if (available.isEmpty()) return
-    val term = query.trim()
+    val filters = parsed.takeIf { interpret }
+    val term = filters?.term ?: query.trim()
     loading = true
     stopped = false
     result = DriveMatches()
     pending = scope.launch {
       try {
         val language = if (deep && ocr) pack?.code?.takeUnless { it == "eng" }?.plus("+eng") ?: "eng+ron" else null
-        val content = if (deep) Universal(context.applicationContext, term, language, remote) else null
+        val content = if (deep && term.isNotBlank()) Universal(context.applicationContext, term, language, remote) else null
         val request = this
         result = withContext(Dispatchers.IO) {
-          DriveScanner.scan(context, available, term, hidden, content) { page ->
+          DriveScanner.scan(context, available, term, hidden, content, filters) { page ->
             request.launch { result = page }
           }
         }
@@ -209,6 +213,8 @@ internal fun Find(
       }
       Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (parsed != null) ScopeButton(interpret, { interpret = !interpret; result = null }, enabled = !loading,
+          label = { Text(parsed.label) })
         ScopeButton(deep, { deep = !deep; result = null }, enabled = !loading,
           label = { Text(stringResource(R.string.search_contents)) })
         if (deep) {
@@ -246,7 +252,8 @@ internal fun Find(
             val name = hit.path.substringAfterLast('/')
             Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).crystal().clickable(enabled = owner != null) {
               if (owner == null) return@clickable
-              if (select != null) {
+              if (hit.cue != null && select == null) spoken = hit
+              else if (select != null) {
                 close()
                 select(owner, hit.focus)
               } else if (owner.local() != null && reveal != null) {
@@ -276,6 +283,10 @@ internal fun Find(
         }
       }
     }
+  }
+  spoken?.let { hit ->
+    com.local.filemanager.ui.viewer.Spoken(java.io.File(hit.path), checkNotNull(hit.cue),
+      reveal?.let { jump -> { spoken = null; close(); jump(hit.path) } }) { spoken = null }
   }
   target?.let { hit -> ConnectedFiles(checkNotNull(hit.location), false, hit.focus) { target = null } }
 }
