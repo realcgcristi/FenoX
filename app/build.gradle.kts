@@ -11,8 +11,8 @@ android {
     applicationId = "com.realcgcristi.FenoX"
     minSdk = 24
     targetSdk = 37
-    versionCode = 29
-    versionName = "3.1"
+    versionCode = 30
+    versionName = "3.2"
   }
 
   providers.gradleProperty("fenoxAbi").orNull?.let { abi ->
