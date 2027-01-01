@@ -896,9 +896,10 @@ internal fun BrowserContent(
   val tabs = LocalTabs.current
   val reveal = LocalReveal.current
   val position = remember(tab) { tab?.let { tabs?.position(it) } }
-  val list = rememberLazyGridState(position?.first ?: 0, position?.second ?: 0)
-  if (tab != null && tabs != null && !state.loading && !searchActive) DisposableEffect(tab, list) {
-    onDispose { tabs.remember(tab, list) }
+  val list = rememberLazyGridState(position?.index ?: 0, position?.offset ?: 0)
+  val browsing = state.hasAccess && !state.loading && state.error == null && !searchActive && !state.filtering
+  if (tab != null && tabs != null && browsing) DisposableEffect(tab, list) {
+    onDispose { if (list.isScrollInProgress) tabs.remember(tab, list) }
   }
   val store = SettingsStore.get(LocalContext.current)
   val compact by store.compact.collectAsStateWithLifecycle()
@@ -941,13 +942,13 @@ internal fun BrowserContent(
     metro -> downloads
     else -> true
   }
-  val anchor = remember(tab) { tab?.let { tabs?.anchor(it) } }
+  val anchor = position?.file
   var restored by rememberSaveable(tab) { mutableStateOf(false) }
-  LaunchedEffect(tab, state.loading, searchActive) {
-    if (tabs == null || tab == null || state.loading || searchActive) return@LaunchedEffect
+  LaunchedEffect(tab, browsing) {
+    if (tabs == null || tab == null || !browsing) return@LaunchedEffect
     if (!restored && tab.reveal == null && anchor != null) {
       val index = state.entries.indexOfFirst { it.path == anchor }
-      if (index >= 0) list.scrollToItem(index + if (hint) 1 else 0, position?.second ?: 0)
+      if (index >= 0) list.scrollToItem(index + if (hint) 1 else 0, position?.offset ?: 0)
     }
     restored = true
     androidx.compose.runtime.snapshotFlow { list.isScrollInProgress }.collect { moving ->

@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.Browser
 import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.SettingsStore.Place
 import com.local.filemanager.ui.theme.radius
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.LocalMotion
@@ -51,14 +52,16 @@ internal class Tabs(
   val root = Environment.getExternalStorageDirectory().path
   val entries = mutableStateListOf<Browser>()
   private val stacks = mutableMapOf<Long, List<Browser>>()
+  private var unsaved = mutableSetOf<Browser>()
   private val groups = mutableStateMapOf<Long, Long>()
-  private data class Place(val index: Int, val offset: Int, val file: String?)
   private data class Closed(val stack: List<Browser>, val position: Place?, val sibling: Long?)
   private val positions = LinkedHashMap<Pair<Long, String>, Place>()
+  private var cleared = settings.cleared
   private val closed = mutableStateListOf<Closed>()
   private var sequence = 0L
   var active by mutableLongStateOf(0L)
     private set
+  val folded = mutableStateOf(false)
   var visible by mutableStateOf(false)
   var workspaces by mutableStateOf(false)
   var panes: JSONObject? = null
@@ -70,6 +73,15 @@ internal class Tabs(
   private fun valid(path: String) = (path == root || path.startsWith("$root/")) && "/." !in path && path.length < 4096
   private fun Browser.key() = tab to (path ?: root)
   private fun Browser.folder() = Browser(path, tab)
+  fun suggested(tab: Browser) = !isPrivate(tab.tab) && tab.folder() !in unsaved
+  private fun history(id: Long) = stacks[id].orEmpty().filterNot(unsaved::contains)
+
+  private fun reset() {
+    if (cleared == settings.cleared) return
+    cleared = settings.cleared
+    positions.clear()
+    closed.clear()
+  }
 
   init {
     val saved = if (independent) JSONArray() else runCatching { JSONArray(settings.tabs) }.getOrNull() ?: JSONArray()
@@ -95,7 +107,7 @@ internal class Tabs(
       fields.optLong("group").takeIf { it > 0 }?.let { groups[id] = it }
       if (fields.optBoolean("active")) active = id
       val file = fields.optString("anchor").takeIf { valid(it) && File(it).parent == path }
-      positions[page.key()] = Place(fields.optInt("index").coerceIn(0, 10000000), fields.optInt("offset").coerceIn(0, 10000), file)
+      if (fields.has("index")) positions[page.key()] = Place(fields.optInt("index").coerceIn(0, 10000000), fields.optInt("offset").coerceIn(0, 10000), file)
       sequence = maxOf(sequence, id)
     }
     groups.values.toSet().forEach(::normalize)
@@ -112,14 +124,17 @@ internal class Tabs(
   }
 
   private fun snapshot(): JSONArray {
+    reset()
     val array = JSONArray()
     val keep = entries.filter { it.tab != active }.take(47).mapTo(mutableSetOf(active)) { it.tab }
-    entries.filter { it.tab in keep }.forEach { tab ->
+    entries.filter { it.tab in keep }.forEach { entry ->
+      val stack = history(entry.tab)
+      val tab = stack.lastOrNull() ?: return@forEach
       val path = tab.path ?: root
       if (isPrivate(tab.tab) || !valid(path)) return@forEach
       val fields = JSONObject().put("id", tab.tab).put("path", path).put("active", active == tab.tab)
       groups[tab.tab]?.let { fields.put("group", it) }
-      val paths = stacks[tab.tab].orEmpty().dropLast(1).map { it.path ?: root }.filter(::valid).takeLast(16)
+      val paths = stack.dropLast(1).map { it.path ?: root }.filter(::valid).takeLast(16)
       fields.put("history", JSONArray(paths))
       positions[tab.key()]?.let {
         fields.put("index", it.index).put("offset", it.offset).put("anchor", it.file?.takeIf(::valid))
@@ -190,7 +205,13 @@ internal class Tabs(
     val tab = stack.lastOrNull() ?: return
     active = tab.tab
     sequence = maxOf(sequence, kotlin.math.abs(active))
-    stacks[active] = stack.filter { it.tab == active }.map { it.folder() }
+    val pages = stack.filter { it.tab == active }.map { it.folder() }
+    if (!isPrivate(active)) {
+      if (settings.paused.value) unsaved.addAll(pages - stacks[active].orEmpty().toSet())
+      else unsaved.remove(tab.folder())
+      unsaved.removeAll { it.tab == active && it !in pages }
+    }
+    stacks[active] = pages
     val index = entries.indexOfFirst { it.tab == active }
     if (index < 0) entries.add(tab.folder()) else entries[index] = tab.folder()
     save()
@@ -207,6 +228,7 @@ internal class Tabs(
   fun remap(move: SettingsStore.Relocation) {
     for (i in entries.indices) entries[i] = entries[i].remap(move)
     stacks.replaceAll { _, stack -> stack.map { it.remap(move) } }
+    unsaved = unsaved.mapTo(mutableSetOf()) { it.remap(move) }
     val anchors = positions.map { (key, p) ->
       (key.first to move(key.second, key.first)) to p.copy(file = p.file?.let { move(it, key.first) })
     }
@@ -263,6 +285,7 @@ internal class Tabs(
   private fun remove(id: Long) {
     entries.removeAll { it.tab == id }
     stacks.remove(id)
+    unsaved.removeAll { it.tab == id }
     groups.remove(id)?.let(::normalize)
     positions.keys.removeAll { it.first == id }
     if (isPrivate(id)) com.local.filemanager.data.ThumbnailLoader.clear()
@@ -271,10 +294,10 @@ internal class Tabs(
   fun close(id: Long = active, stayHome: Boolean = false) {
     val index = entries.indexOfFirst { it.tab == id }
     if (index < 0) return
-    val stack = stacks[id].orEmpty()
+    val stack = history(id)
     if (!isPrivate(id) && !settings.paused.value && stack.isNotEmpty()) {
       val sibling = groups[id]?.let { key -> groups.keys.firstOrNull { it != id && groups[it] == key } }
-      closed.add(Closed(stack, positions[entries[index].key()], sibling))
+      closed.add(Closed(stack, positions[stack.last().key()], sibling))
       if (closed.size > 12) closed.removeAt(0)
     }
     remove(id)
@@ -292,6 +315,7 @@ internal class Tabs(
   }
 
   fun reopen() {
+    reset()
     val item = closed.removeLastOrNull() ?: return
     item.position?.let { positions[item.stack.last().key()] = it }
     visible = false
@@ -300,14 +324,23 @@ internal class Tabs(
     change(item.stack)
   }
 
-  fun position(tab: Browser) = positions[tab.key()]?.let { it.index to it.offset }
-  fun anchor(tab: Browser) = positions[tab.key()]?.file
+  fun position(tab: Browser): Place? {
+    reset()
+    val key = tab.key()
+    if (isPrivate(tab.tab)) return positions[key]
+    if (!settings.recording) return null
+    return positions[key] ?: settings.position(key.second)
+  }
 
   fun remember(tab: Browser, state: LazyGridState) {
-    if (tab.tab !in stacks) return
+    reset()
+    if (tab.tab !in stacks || tab.folder() in unsaved || state.layoutInfo.totalItemsCount == 0) return
+    if (!isPrivate(tab.tab) && !settings.recording) return
     val index = state.firstVisibleItemIndex
     val file = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.key as? String
     val next = Place(index, state.firstVisibleItemScrollOffset, file?.takeIf { it.startsWith('/') })
+    val path = tab.path ?: root
+    if (!isPrivate(tab.tab) && valid(path) && (next.file == null || File(next.file).parent == path)) settings.position(path, next)
     if (positions.put(tab.key(), next) == next) return
     if (positions.size > 96) positions.remove(positions.keys.first())
     if (tab.tab == active && !isPrivate(tab.tab)) save()

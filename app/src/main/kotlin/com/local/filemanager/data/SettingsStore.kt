@@ -370,7 +370,8 @@ class SettingsStore private constructor(context: Context) {
       }
       if (channels != _channels.value) editor.putString("wii_channels", JSONArray(channels).toString())
       val bookmarks = paths(_bookmarks.value, KEY_BOOKMARKS)
-      val destinations = paths(_destinations.value, "recent_destinations").filterNot { "/." in it }
+      val destinations = _destinations.value.flatMap { paths(listOf(it), "recent_destinations") }
+        .filterNot { "/." in it }.take(40)
       if (bookmarks != _bookmarks.value) editor.putString(KEY_BOOKMARKS, JSONArray(bookmarks).toString())
       if (destinations != _destinations.value) editor.putString("recent_destinations", JSONArray(destinations).toString())
       val layout = _home.value
@@ -418,6 +419,18 @@ class SettingsStore private constructor(context: Context) {
       _home.value = updated
       val recent = paths(opened).filterNot { "/." in it }
       if (opened != recent) opened = recent
+      if (positions.isNotEmpty()) {
+        val saved = positions.toMap()
+        positions.clear()
+        for ((path, place) in saved) {
+          val folder = move(path)
+          val file = place.file?.let { move(it) }
+          if ("/." !in folder && (file == null || "/." !in file && java.io.File(file).parent == folder)) {
+            positions[folder] = place.copy(file = file)
+          }
+        }
+        if (positions != saved) persist()
+      }
       moves.emit(move)
     }
   }
@@ -573,6 +586,40 @@ class SettingsStore private constructor(context: Context) {
     get() = prefs.getString("tabs", null) ?: "[]"
     set(value) { prefs.edit().putString("tabs", value).apply() }
 
+  internal data class Place(val index: Int, val offset: Int, val file: String?)
+  internal var cleared = 0
+    private set
+  private val positions = linkedMapOf<String, Place>().apply {
+    runCatching {
+      val rows = JSONArray(prefs.getString("positions", null) ?: "[]")
+      for (i in 0 until minOf(rows.length(), 24)) {
+        val row = rows.getJSONArray(i)
+        val path = row.getString(0)
+        val name = row.optString(3).takeIf { it.isNotEmpty() && !it.startsWith('.') && '/' !in it }
+        put(path, Place(row.getInt(1).coerceIn(0, 10000000), row.getInt(2).coerceIn(0, 10000), name?.let { "$path/$it" }))
+      }
+    }
+  }
+  internal val hasPositions get() = positions.isNotEmpty()
+  internal fun position(path: String) = positions[path]?.takeIf { recording }
+
+  internal fun position(path: String, place: Place) {
+    if (!recording || "/." in path || place.file?.contains("/.") == true) return
+    if (positions.keys.lastOrNull() == path && positions[path] == place) return
+    val old = positions.remove(path)
+    if (place.index != 0 || place.offset != 0) positions[path] = place else if (old == null) return
+    if (positions.size > 24) positions.remove(positions.keys.first())
+    persist()
+  }
+
+  private fun persist() {
+    val rows = JSONArray()
+    for ((path, place) in positions) {
+      rows.put(JSONArray().put(path).put(place.index).put(place.offset).put(place.file?.substringAfterLast('/').orEmpty()))
+    }
+    prefs.edit { putString("positions", rows.toString().takeIf { positions.isNotEmpty() }) }
+  }
+
   var opened = readList("recent_opened")
     private set(value) {
       field = value
@@ -589,9 +636,10 @@ class SettingsStore private constructor(context: Context) {
   internal fun forget(path: String): () -> Unit {
     val index = opened.indexOf(path)
     if (index < 0) return {}
+    val before = cleared
     opened = opened - path
     return {
-      if (path !in opened) {
+      if (recording && before == cleared && path !in opened) {
         opened = opened.toMutableList().apply { add(index.coerceAtMost(size), path) }.take(40)
       }
     }

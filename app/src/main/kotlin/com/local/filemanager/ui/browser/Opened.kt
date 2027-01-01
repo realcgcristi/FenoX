@@ -47,6 +47,9 @@ internal fun Opened(
   val resources = LocalResources.current
   val snackbar = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
+  val paused by settings.paused.collectAsState()
+  val destinations by settings.destinations.collectAsState()
+  val visible = !paused && settings.recording
   val removed = remember { mutableStateListOf<String>() }
   fun forget(path: String, name: String) {
     val restore = settings.forget(path)
@@ -63,7 +66,11 @@ internal fun Opened(
       }
     }
   }
-  val entries by produceState<List<FileEntry>?>(null) {
+  val entries by produceState<List<FileEntry>?>(null, visible) {
+    if (!visible) {
+      value = null
+      return@produceState
+    }
     value = withContext(Dispatchers.IO) {
       settings.opened.mapNotNull { path ->
         val file = File(path)
@@ -88,6 +95,7 @@ internal fun Opened(
       it.path !in removed && (type == SearchType.Any || it.isDirectory == (type == SearchType.Folders))
     }
     when {
+      !visible -> Detail(stringResource(R.string.find_paused))
       files == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
       files.isEmpty() && type != SearchType.Any -> Detail(stringResource(R.string.search_no_match))
       files.isEmpty() -> Detail(stringResource(R.string.storage_empty))
@@ -99,7 +107,9 @@ internal fun Opened(
               Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                   Text(name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-                  if (item.path != root.path) Detail(File(item.path).parent.orEmpty())
+                  if (item.path != root.path) Text(File(item.path).parent.orEmpty().removePrefix(root.path).ifEmpty { stringResource(R.string.internal_storage) },
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                 }
                 IconButton(onClick = { forget(item.path, name) }) {
                   Icon(Icons.Rounded.Close, stringResource(R.string.recent_remove) + " " + name)
@@ -119,7 +129,8 @@ internal fun Opened(
         }
       }
     }
-    TextButton(onClick = { settings.clearOpened(); dismiss() }, enabled = settings.opened.isNotEmpty()) {
+    TextButton(onClick = { settings.clearOpened(); dismiss() },
+      enabled = settings.opened.isNotEmpty() || settings.hasPositions || destinations.isNotEmpty()) {
       Text(stringResource(R.string.clear_history))
     }
   }
