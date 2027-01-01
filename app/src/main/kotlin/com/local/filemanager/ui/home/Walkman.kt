@@ -186,7 +186,11 @@ internal fun Walkman(
           }
         } else {
           for (link in places) if (link !in grid) add(Shortcut(link.title, link.symbol(), link.open))
-          if (access && tabs != null) add(Shortcut(stringResource(R.string.tabs), "folder") { tabs.visible = true })
+          if (access && tabs != null) {
+            add(Shortcut(stringResource(R.string.tabs), "folder") { tabs.visible = true })
+            add(Shortcut(stringResource(R.string.workspaces), "smart") { tabs.workspaces = true })
+            add(Shortcut(stringResource(R.string.new_tab), "new") { tabs.new() })
+          }
         }
         if (access) {
           add(Shortcut(stringResource(R.string.home_customize), "edit", customize))
@@ -228,7 +232,8 @@ internal fun Walkman(
             AndroidKey.KEYCODE_DPAD_RIGHT -> step(1, 0)
             AndroidKey.KEYCODE_DPAD_UP -> step(0, -1)
             AndroidKey.KEYCODE_DPAD_DOWN -> step(0, 1)
-            AndroidKey.KEYCODE_F1, AndroidKey.KEYCODE_BUTTON_A, AndroidKey.KEYCODE_SOFT_LEFT -> choose()
+            AndroidKey.KEYCODE_F1, AndroidKey.KEYCODE_BUTTON_A, AndroidKey.KEYCODE_SOFT_LEFT,
+            AndroidKey.KEYCODE_DPAD_CENTER, AndroidKey.KEYCODE_ENTER -> choose()
             AndroidKey.KEYCODE_F2, AndroidKey.KEYCODE_MENU, AndroidKey.KEYCODE_SOFT_RIGHT ->
               if (menu) back() else show(false)
             AndroidKey.KEYCODE_ESCAPE, AndroidKey.KEYCODE_BUTTON_B -> if (menu) back() else return@onPreviewKeyEvent false
@@ -252,11 +257,6 @@ internal fun Walkman(
             }
           }
           true
-        }.onKeyEvent {
-          if (it.type == KeyEventType.KeyDown && (it.key == Key.Enter || it.key == Key.DirectionCenter)) {
-            choose()
-            true
-          } else false
         }.focusRequester(focus).focusable()
         Column(screen) {
           WalkmanStatus(refreshing, compact)
