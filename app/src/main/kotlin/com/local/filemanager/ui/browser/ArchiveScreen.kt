@@ -1,5 +1,7 @@
 package com.local.filemanager.ui.browser
 
+import android.view.WindowManager
+import androidx.activity.compose.LocalActivity
 import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -98,6 +100,7 @@ import com.local.filemanager.ui.viewer.QuickLook
 import com.local.filemanager.ui.viewer.viewable
 import java.io.File
 import java.util.BitSet
+import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -112,6 +115,11 @@ private data class Progress(val name: String, val done: Long = 0, val total: Lon
 
 @Composable
 internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
+  key(path) { ArchiveLayer(path, requireNotNull(File(path).parentFile), 0, onBack, onOpen) }
+}
+
+@Composable
+private fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: () -> Unit, onOpen: (String) -> Unit) {
   val context = LocalContext.current.applicationContext
   val repository = remember(context) { FileRepository(context) }
   val file = remember(path) { File(path) }
@@ -120,7 +128,8 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   var folder by remember(path) { mutableStateOf("") }
   var selected by remember(path) { mutableStateOf(BitSet()) }
   var preview by remember(path, folder) { mutableStateOf<ArchiveItem?>(null) }
-  var parent by remember(path) { mutableStateOf(requireNotNull(file.parentFile)) }
+  var parent by remember(path) { mutableStateOf(destination) }
+  var nested by remember { mutableStateOf<ArchiveItem?>(null) }
   var picking by remember { mutableStateOf(false) }
   var editing by remember(path) { mutableStateOf(false) }
   var job by remember { mutableStateOf<Job?>(null) }
@@ -132,6 +141,15 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
   var challenge by remember(path) { mutableStateOf<Boolean?>(null) }
   var retry by remember(path) { mutableStateOf<Pair<File, BitSet>?>(null) }
 
+  if (file.name.endsWith(".fxv", true)) {
+    val window = LocalActivity.current?.window
+    DisposableEffect(window) {
+      val secure = WindowManager.LayoutParams.FLAG_SECURE
+      val changed = window != null && window.attributes.flags and secure == 0
+      if (changed) window?.addFlags(secure)
+      onDispose { if (changed) window?.clearFlags(secure) }
+    }
+  }
   val secret = password
   DisposableEffect(secret) {
     onDispose { secret?.fill('\u0000') }
@@ -140,7 +158,8 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
     if (book != null) return@LaunchedEffect
     try {
       book = withContext(Dispatchers.IO) {
-        check(repository.hasStorageAccess() && file.canonicalFile.startsWith(repository.root.canonicalFile))
+        val base = if (depth == 0) repository.root else context.cacheDir
+        check(repository.hasStorageAccess() && file.canonicalFile.startsWith(base.canonicalFile))
         check(!Trash.reserved(path) && !FileOperations.staging(path))
         Archives.read(file, secret) { ensureActive() }
       }
@@ -219,7 +238,39 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
       else -> onBack()
     }
   }
-  BackHandler(folder.isNotEmpty() || !selected.isEmpty) { back() }
+  val child = nested
+  if (child != null && index != null) {
+    var source by remember(child) { mutableStateOf<File?>(null) }
+    BackHandler { nested = null }
+    LaunchedEffect(child) {
+      try {
+        withContext(Dispatchers.IO) {
+          val directory = File(Archives.scratch(context.cacheDir), "inner-${UUID.randomUUID()}")
+          check(directory.mkdir())
+          val item = File(directory, child.name)
+          try {
+            check(item.createNewFile())
+            Archives.member(index, child.path, item, secret) { ensureActive() }
+            withContext(Dispatchers.Main.immediate) { source = item }
+            awaitCancellation()
+          } finally {
+            item.delete()
+            directory.delete()
+          }
+        }
+      } catch (cancelled: CancellationException) {
+        throw cancelled
+      } catch (failure: Exception) {
+        nested = null
+        error = if (failure is ArchiveSpace) R.string.archive_space else R.string.archive_unreadable
+      }
+    }
+    val member = source
+    if (member == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+    else ArchiveLayer(member.path, parent, depth + 1, { nested = null }, onOpen)
+    return
+  }
+  BackHandler(depth > 0 || folder.isNotEmpty() || !selected.isEmpty) { back() }
   val colors = MaterialTheme.colorScheme
   val typography = MaterialTheme.typography
   val xmb = LocalXmb.current
@@ -230,7 +281,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
       val title = current?.name?.ifEmpty { file.name } ?: file.name
       val path = if (folder.isNotEmpty()) file.name + "/" + folder else null
       val clear: @Composable RowScope.() -> Unit = {
-        if (index != null && index.volumes.type == ".zip" && index.volumes.parts.size == 1) {
+        if (depth == 0 && index != null && index.volumes.type == ".zip" && index.volumes.parts.size == 1) {
           IconButton(onClick = { editing = true }, enabled = job == null) {
             Icon(Icons.Rounded.Edit, stringResource(R.string.zip_edit))
           }
@@ -322,7 +373,10 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
         current == null -> Unit
         current.children.isEmpty() -> Text(stringResource(R.string.empty_folder))
         else -> key(current) {
-          ArchiveList(current, selected, { folder = it }, { preview = it }, ::toggle)
+          ArchiveList(current, selected, { folder = it }, { preview = it }, ::toggle) {
+            if (depth >= 4 || it.size !in 0..256L * 1024 * 1024) error = R.string.archive_preview_limit
+            else nested = it
+          }
         }
       }
     }
@@ -344,7 +398,7 @@ internal fun ArchiveScreen(path: String, onBack: () -> Unit, onOpen: (String) ->
       files, start.path, onDismiss = { preview = null },
       onOpen = { toggle(index.items.getValue(it.path)) }, selected = chosen,
       archive = { entry ->
-        ArchivePage(repository, index, entry, secret) { challenge = it }
+        ArchivePage(repository, index, entry, secret, depth > 0) { challenge = it }
       },
     )
   }
@@ -431,6 +485,7 @@ private fun ArchivePage(
   index: ArchiveIndex,
   entry: FileEntry,
   password: CharArray?,
+  nested: Boolean,
   retry: (Boolean) -> Unit,
 ) {
   if (entry.sizeBytes !in 0..Archives.previewLimit) {
@@ -444,7 +499,8 @@ private fun ArchivePage(
   LaunchedEffect(entry, password) {
     try {
       withContext(previews) {
-        check(repository.hasStorageAccess() && index.file.canonicalFile.startsWith(repository.root.canonicalFile))
+        val base = if (nested) repository.context.cacheDir else repository.root
+        check(repository.hasStorageAccess() && index.file.canonicalFile.startsWith(base.canonicalFile))
         check(!Trash.reserved(index.file.path) && !FileOperations.staging(index.file.path))
         val directory = File(repository.context.cacheDir.canonicalFile, "archive-previews")
         check(directory.canonicalFile == directory && (directory.isDirectory || directory.mkdir()))
@@ -497,6 +553,7 @@ private fun ArchiveList(
   enter: (String) -> Unit,
   preview: (ArchiveItem) -> Unit,
   toggle: (ArchiveItem) -> Unit,
+  nested: (ArchiveItem) -> Unit,
 ) {
   val colors = MaterialTheme.colorScheme
   val xmb = LocalXmb.current
@@ -523,6 +580,7 @@ private fun ArchiveList(
     itemsIndexed(folder.children, key = { _, item -> item.path }) { index, item ->
       val shapes = ListItemDefaults.segmentedShapes(index, folder.children.size)
       val checked = item.checked(selected)
+      val archive = !item.folder && Archives.suffix(item.name).isNotEmpty()
       val canPreview = item.previewable()
       val state = when {
         checked -> ToggleableState.On
@@ -534,6 +592,7 @@ private fun ArchiveList(
       fun activate() {
         when {
           item.folder -> enter(item.path)
+          archive -> nested(item)
           canPreview -> preview(item)
           else -> toggle(item)
         }
@@ -541,6 +600,7 @@ private fun ArchiveList(
       @Composable
       fun info() {
         if (item.folder) Text(pluralStringResource(R.plurals.items_count, item.children.size, item.children.size))
+        else if (archive) Text(stringResource(R.string.archive_browse))
         else if (canPreview) Text(formatSize(item.size) + " · " + stringResource(R.string.quick_look))
         else if (item.size >= 0) Text(formatSize(item.size))
       }
