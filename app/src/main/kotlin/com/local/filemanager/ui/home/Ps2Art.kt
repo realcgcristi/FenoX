@@ -2,6 +2,7 @@ package com.local.filemanager.ui.home
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -10,7 +11,13 @@ import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.local.filemanager.data.CategoryStats
+import com.local.filemanager.ui.analysis.StoragePage
+import kotlin.math.ln
+import kotlin.math.pow
 import com.local.filemanager.ui.theme.LocalMotion
 import kotlin.math.cos
 import kotlin.math.sin
@@ -24,6 +31,124 @@ internal fun ps2Phase(): State<Float> {
   return rememberInfiniteTransition(label = "clock").animateFloat(start, start + 1f,
     infiniteRepeatable(tween(60000, easing = LinearEasing)), label = "seconds")
 }
+
+private val lights = listOf(0xFF8FE5FF, 0xFFA8B7FF, 0xFFB493FF, 0xFF75D7E4, 0xFF91ACFF, 0xFF68C5FF).map { Color(it) }
+
+@Composable
+internal fun Skyline(
+  districts: List<Pair<StoragePage, CategoryStats>>,
+  selected: Int,
+  modifier: Modifier,
+  select: (Int) -> Unit,
+) {
+  val motion = LocalMotion.current
+  val rise = remember { Animatable(if (motion) 0f else 1f) }
+  val populated = districts.any { it.second.count > 0 }
+  LaunchedEffect(motion, populated) {
+    if (!motion) rise.snapTo(1f)
+    else if (populated) rise.animateTo(1f, tween(1450, easing = FastOutSlowInEasing))
+  }
+  val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+  val action by rememberUpdatedState(select)
+  val count = districts.size
+  if (count == 0) return
+  Box(modifier.pointerInput(count, rtl) {
+    detectTapGestures { point ->
+      val i = (point.x * count / size.width).toInt().coerceIn(0, count - 1)
+      action(if (rtl) count - 1 - i else i)
+    }
+  }.drawWithCache {
+    val w = size.width
+    val h = size.height
+    val lane = w / count
+    val horizon = h * .54f
+    val mist = Brush.radialGradient(0f to Color(0xBD28448F), .38f to Color(0x77495293),
+      .67f to Color(0x49132860), 1f to Color.Transparent, center = Offset.Zero, radius = 1f)
+    val star = Brush.radialGradient(0f to Color.White, .12f to Color(0xCFB8E9FF),
+      .42f to Color(0x76287CFF), 1f to Color.Transparent, center = Offset.Zero, radius = 1f)
+    val seed = kotlin.random.Random(128)
+    val dust = List(116) { Offset(seed.nextFloat() * w, seed.nextFloat() * h * .80f) }
+    val path = Path()
+    val largest = districts.maxOf { it.second.sizeBytes }.coerceAtLeast(1)
+    val towers = buildList {
+      for ((index, group) in districts.withIndex()) {
+        val stats = group.second
+        val ratio = (stats.sizeBytes.toDouble() / largest).pow(.28).toFloat()
+        val rows = if (stats.count == 0) 0 else (3 + 2 * ln(1f + stats.count)).toInt().coerceAtMost(17)
+        val x = ((if (rtl) count - 1 - index else index) + .5f) * lane
+        val rng = kotlin.random.Random(index * 17)
+        for (i in 0 until rows) {
+          val depth = if (i == 0) .6f else rng.nextFloat()
+          val radius = minOf(lane, h * .32f) * (if (i == 0) .165f else .045f + .11f * depth)
+          val base = horizon + h * depth * .34f
+          val center = x + (if (i == 0) 0f else (rng.nextFloat() - .5f) * lane * .88f)
+          val tall = h * (.115f + .54f * ratio) * if (i == 0) 1f else .15f + rng.nextFloat() * .52f
+          val tint = lights[index]
+          val face = Brush.verticalGradient(listOf(tint, tint.copy(alpha = .46f), Color(0x142A3891)), -1f, 0f)
+          add(Tower(index, center, base, radius, tall, tint, face, depth))
+        }
+      }
+    }.sortedBy { it.y }
+    onDrawBehind {
+      fun haze(x: Float, y: Float, width: Float, height: Float, color: Brush, alpha: Float) {
+        translate(x, y) { scale(width, height, Offset.Zero) { drawCircle(color, 1f, Offset.Zero, alpha) } }
+      }
+      haze(w / 2f, horizon, w * .85f, h * .47f, mist, .88f)
+      for ((i, point) in dust.withIndex()) {
+        drawCircle(Color(0xFFBDDFFF), if (i % 7 == 0) 1.1.dp.toPx() else .55.dp.toPx(),
+          point, alpha = .12f + (i % 7) * .075f)
+      }
+      val plane = Color(0x352D73BE)
+      for (i in -14..14) drawLine(plane, Offset(w / 2 + lane * i * .17f, horizon), Offset(w / 2 + lane * i, h * .95f))
+      for (i in 0..7) {
+        val y = horizon + h * i * i * .008f
+        drawLine(plane, Offset(0f, y), Offset(w, y))
+      }
+      for (b in towers) {
+        val lift = ((rise.value - .19f * (1f - b.depth)) * 1.24f).coerceIn(0f, 1f)
+        if (lift == 0f) continue
+        val top = b.y - b.height * lift
+        val bright = selected == b.index
+        val intensity = if (bright) 1f else if (selected < 0) .83f else .48f
+        val alpha = (.44f + .55f * b.depth) * intensity
+        val r = b.radius
+        val d = r * .38f
+        val x = b.x
+        path.rewind()
+        path.moveTo(x - r, top)
+        path.lineTo(x, top + d)
+        path.lineTo(x, b.y + d)
+        path.lineTo(x - r, b.y)
+        path.close()
+        translate(0f, b.y) {
+          scale(1f, b.y - top, Offset.Zero) {
+            drawRect(b.face, Offset(x - r, -1f), Size(2f * r, 1f), alpha)
+          }
+        }
+        drawPath(path, Color(0xFF071336), alpha * .92f)
+        path.rewind()
+        path.moveTo(x - r, top)
+        path.lineTo(x, top - d)
+        path.lineTo(x + r, top)
+        path.lineTo(x, top + d)
+        path.close()
+        drawPath(path, lerp(b.color, Color.White, .70f), intensity)
+        drawLine(b.color, Offset(x, top + d), Offset(x, b.y + d), .68.dp.toPx(), alpha = intensity)
+        drawLine(b.color, Offset(x - r, top), Offset(x - r, b.y), .48.dp.toPx(), alpha = intensity * .7f)
+        if (bright || r > lane * .15f) haze(x, top, r * 2.8f, r * 1.65f, star, intensity * .82f)
+      }
+      haze(w * .47f, h * .79f, w, h * .23f, mist, .72f)
+      if (selected >= 0) {
+        val x = ((if (rtl) count - selected - 1 else selected) + .5f) * lane
+        haze(x, h * .90f, lane, lane * .29f, star, 1f)
+        drawLine(lights[selected], Offset(x - lane * .4f, h * .9f), Offset(x + lane * .4f, h * .9f), 1.dp.toPx())
+      }
+    }
+  })
+}
+
+private class Tower(val index: Int, val x: Float, val y: Float, val radius: Float, val height: Float,
+  val color: Color, val face: Brush, val depth: Float)
 
 @Composable
 internal fun Ps2Orbs(modifier: Modifier = Modifier) {

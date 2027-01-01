@@ -73,6 +73,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.ui.analysis.StoragePage
 import com.local.filemanager.ui.settings.upgrade
 import com.local.filemanager.ui.settings.UpdateNotice
 import com.local.filemanager.data.CategoryStats
@@ -145,7 +146,7 @@ internal fun labelRes(category: HomeCategory): Int = when (category) {
 @Composable
 fun HomeScreen(
   onOpenFolder: (String?) -> Unit,
-  onOpenAnalysis: () -> Unit,
+  onOpenAnalysis: (StoragePage) -> Unit,
   onSearch: () -> Unit,
   onDocuments: () -> Unit,
   onOpenMedia: (MediaKind) -> Unit,
@@ -199,6 +200,7 @@ fun HomeScreen(
 
   HomeContent(
     drives = { Drives(onProviders) },
+    analysis = { if (hasAccess) onOpenAnalysis(it) else requestAccess() },
     onOpenFile = onOpenFile,
     stats = stats,
     refreshing = refreshing,
@@ -224,7 +226,7 @@ fun HomeScreen(
             requestAccess()
           }
         HomeCategory.Documents -> if (hasAccess) onDocuments() else requestAccess()
-        HomeCategory.StorageAnalysis -> if (hasAccess) onOpenAnalysis() else requestAccess()
+        HomeCategory.StorageAnalysis -> if (hasAccess) onOpenAnalysis(StoragePage.Overview) else requestAccess()
         HomeCategory.Images -> if (hasAccess) onOpenMedia(MediaKind.Image) else requestAccess()
         HomeCategory.Audio -> if (hasAccess) onOpenMedia(MediaKind.Audio) else requestAccess()
         HomeCategory.Video -> if (hasAccess) onOpenMedia(MediaKind.Video) else requestAccess()
@@ -244,6 +246,7 @@ fun HomeScreen(
 @Composable
 internal fun HomeContent(
   drives: @Composable () -> Unit = {},
+  analysis: (StoragePage) -> Unit = {},
   onOpenFile: ((FileEntry, List<FileEntry>) -> Unit)? = null,
   stats: HomeStats,
   hasAccess: Boolean,
@@ -304,7 +307,7 @@ internal fun HomeContent(
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Ios6 -> Ios6(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
-      Style.Ps2 -> Ps2(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+      Style.Ps2 -> Ps2(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess, analysis,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Palm -> Palm(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)

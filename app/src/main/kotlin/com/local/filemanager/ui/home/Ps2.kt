@@ -3,7 +3,10 @@ package com.local.filemanager.ui.home
 import android.view.KeyEvent as Pad
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -21,7 +24,9 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -29,6 +34,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.ui.analysis.StoragePage
+import com.local.filemanager.data.CategoryStats
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.data.SettingsStore
@@ -42,7 +49,7 @@ import com.local.filemanager.ui.theme.Notice
 import com.local.filemanager.ui.theme.gate
 import com.local.filemanager.ui.theme.ticks
 
-private enum class SystemPage { Start, Browser, Shortcuts, Version }
+private enum class SystemPage { Start, Browser, Shortcuts, Version, City }
 internal class Ps2Option(val name: String, val open: () -> Unit)
 
 @Composable
@@ -54,6 +61,7 @@ internal fun Ps2(
   snackbar: SnackbarHostState,
   drives: @Composable () -> Unit,
   grant: () -> Unit,
+  analysis: (StoragePage) -> Unit,
   open: (HomeCategory) -> Unit,
   refresh: () -> Unit,
   search: () -> Unit,
@@ -71,7 +79,29 @@ internal fun Ps2(
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   val focus = remember { FocusRequester() }
   var page by rememberSaveable { mutableStateOf(SystemPage.Start) }
-  var config by rememberSaveable { mutableStateOf(false) }
+  var item by rememberSaveable { mutableIntStateOf(0) }
+  var district by rememberSaveable { mutableIntStateOf(0) }
+  val city = page == SystemPage.City
+  val districts = remember(stats, access) {
+    if (access) listOf(StoragePage.Images to stats.images, StoragePage.Audio to stats.audio,
+      StoragePage.Videos to stats.video, StoragePage.Apks to stats.apks,
+      StoragePage.Documents to stats.documents, StoragePage.Archives to stats.archives) else emptyList()
+  }
+  val menuSize = if (access) 3 else 2
+  fun start(choice: Int) {
+    item = choice
+    when (choice) {
+      0 -> page = SystemPage.Browser
+      1 -> settings()
+      else -> if (access) page = SystemPage.City else grant()
+    }
+  }
+  LaunchedEffect(access) {
+    if (!access) {
+      if (city) page = SystemPage.Start
+      if (item >= menuSize) item = 0
+    }
+  }
   var news by rememberSaveable { mutableStateOf(false) }
   var pending by rememberSaveable { mutableStateOf(false) }
   var row by rememberSaveable { mutableIntStateOf(0) }
@@ -112,6 +142,7 @@ internal fun Ps2(
     when {
       pending -> back()
       boot -> page = SystemPage.Version
+      city -> analysis(StoragePage.Overview)
       info -> settings()
       library -> menu(current)
       else -> {
@@ -126,7 +157,7 @@ internal fun Ps2(
   }
   BackHandler(!boot || pending, ::back)
   gate(if (boot) null else if (pending) "options" else page.name)
-  ticks { if (pending) row else if (boot) config else if (library) file else device }
+  ticks { if (pending) row else if (boot) item else if (city) district else if (library) file else device }
   LaunchedEffect(page, pending) { focus.requestFocus() }
   LaunchedEffect(page, motion) {
     if (motion) {
@@ -171,7 +202,8 @@ internal fun Ps2(
           option.open()
         }
         info -> news = true
-        boot -> if (config) settings() else page = SystemPage.Browser
+        boot -> start(item)
+        city -> districts.getOrNull(district)?.let { analysis(it.first) }
         else -> current.open()
       }
     }
@@ -184,7 +216,11 @@ internal fun Ps2(
         val x = if (rtl) -dx else dx
         when {
           pending -> row = (row + x + dy).mod(options.size)
-          boot -> config = !config
+          boot -> if (dx != 0 && access) {
+            page = SystemPage.City
+            district = if (x > 0) 0 else districts.lastIndex
+          } else item = (item + x + dy).mod(menuSize)
+          city -> if (access) district = (district + x + dy * (if (wide && maxHeight - (if (compact) 52.dp else 62.dp) >= 310.dp) 1 else 2)).mod(districts.size)
           !info -> {
             val width = if (library) columns else if (!wide && !compact && slots.size == 3) 2 else slots.size
             val rows = (choices.size + width - 1) / width
@@ -215,6 +251,7 @@ internal fun Ps2(
       }.focusRequester(focus).focusable()
       val extra = when {
         boot -> R.string.ps2_version
+        city -> R.string.cat_storage_analysis
         info -> R.string.settings
         library -> R.string.more_options
         else -> R.string.action_more
@@ -222,10 +259,9 @@ internal fun Ps2(
       Column(input) {
         Box(Modifier.fillMaxWidth().weight(1f).graphicsLayer { alpha = flip.value }) {
           when {
-            boot -> StartScreen(config, wide, compact, { config = it }, { chosen ->
-              config = chosen
-              if (chosen) settings() else page = SystemPage.Browser
-            }, { storage.open() }, ::more)
+            boot -> StartScreen(item, wide, compact, districts, { item = it }, ::start, { storage.open() }, ::more,
+              { district = it; page = SystemPage.City })
+            city -> Districts(districts, district, wide, { district = it }, analysis)
             info -> Ps2Version(version, wide, ::enter)
             else -> Ps2Browser(choices, index, library, columns, wide, compact, options, row, ::select,
               ::menu, { row = it }, ::enter) { if (access) drives() }
@@ -240,37 +276,107 @@ internal fun Ps2(
 }
 
 @Composable
+private fun Districts(
+  districts: List<Pair<StoragePage, CategoryStats>>,
+  active: Int,
+  wide: Boolean,
+  select: (Int) -> Unit,
+  open: (StoragePage) -> Unit,
+) {
+  if (districts.isEmpty()) return
+  val fold = LocalFold.current
+  val (section, group) = districts[active]
+  BoxWithConstraints(Modifier.fillMaxSize()) {
+    val width = if (wide) (fold?.start ?: maxWidth / 2) else maxWidth
+    val height = if (wide) maxHeight else (fold?.start ?: (maxHeight * .60f).coerceAtMost(maxHeight - 170.dp)).coerceAtLeast(0.dp)
+    Column(Modifier.align(Alignment.TopStart).size(width, height), horizontalAlignment = Alignment.CenterHorizontally) {
+      Spacer(Modifier.weight(.22f))
+      Ps2Text(stringResource(section.title), 29, ps2Blue, Modifier.fillMaxWidth().padding(horizontal = 10.dp), true)
+      val total = pluralStringResource(R.plurals.items_count, group.count, group.count)
+      Ps2Text(total + " · " + formatSize(group.sizeBytes), 18, Color(0xFFCDD4ED), Modifier.padding(top = 5.dp))
+      Skyline(districts, active, Modifier.weight(1f).fillMaxWidth()) {
+        if (it == active) open(section) else select(it)
+      }
+    }
+    val rail = if (wide) Modifier.width(maxWidth - (fold?.end ?: width)) else Modifier.height(maxHeight - (fold?.end ?: height))
+    val columns = if (wide && maxHeight >= 310.dp) 1 else 2
+    val scroll = rememberScrollState()
+    val density = LocalDensity.current
+    LaunchedEffect(active, columns, density) {
+      scroll.scrollTo(with(density) { (48.dp * (active / columns)).roundToPx() })
+    }
+    Column(Modifier.align(Alignment.BottomEnd).then(rail).verticalScroll(scroll).fillMaxWidth(),
+      verticalArrangement = Arrangement.Center) {
+      for (row in districts.indices step columns) {
+        Row(Modifier.fillMaxWidth()) {
+          for (i in row until row + columns) {
+            val (page, stats) = districts[i]
+            val chosen = active == i
+            val focus = remember { MutableInteractionSource() }
+            val down by focus.collectIsPressedAsState()
+            Column(Modifier.weight(1f).heightIn(min = if (columns == 1) 48.dp else 58.dp)
+              .semantics { selected = chosen }.onFocusChanged { if (it.isFocused) select(i) }
+              .clickable(focus, null, role = Role.Button) { select(i); open(page) }
+              .background(if (chosen) Brush.horizontalGradient(listOf(Color.Transparent, Color(0x80324CA1), Color.Transparent))
+                else SolidColor(Color.Transparent)).padding(horizontal = 6.dp),
+              horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+              Ps2Text(stringResource(page.title), 19, if (down) Color.White else if (chosen) ps2Blue else Color(0xFFBEC5DC), glow = chosen)
+              Ps2Text(formatSize(stats.sizeBytes), 14, if (chosen) Color.White else Color(0xFF9AA1BE))
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
 private fun StartScreen(
-  config: Boolean,
+  item: Int,
   wide: Boolean,
   compact: Boolean,
-  focus: (Boolean) -> Unit,
-  enter: (Boolean) -> Unit,
+  districts: List<Pair<StoragePage, CategoryStats>>,
+  focus: (Int) -> Unit,
+  enter: (Int) -> Unit,
   storage: () -> Unit,
   version: () -> Unit,
+  city: (Int) -> Unit,
 ) {
   BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-    val diameter = if (wide) minOf(maxWidth * .42f, maxHeight * .74f, 442.dp)
-      else minOf(maxWidth * .83f, maxHeight * .55f, 450.dp)
-    val rail = if (wide) maxWidth * .30f else 0.dp
-    val split = LocalFold.current?.gap ?: 0.dp
-    Ps2Orbs(Modifier.size(diameter).offset(if (wide) -(maxWidth * .107f + split) else 0.dp,
-      if (wide) 0.dp else -(diameter * .26f + split)))
-    val text = minOf(if (wide) maxWidth * .52f else maxWidth * .95f, 500.dp)
-    Column(Modifier.width(text).offset(rail / 2, if (wide) 0.dp else diameter * .42f + split),
+    val labels = listOf(R.string.ps2_browser, R.string.ps2_configuration, R.string.cat_storage_analysis)
+    val count = if (districts.isEmpty()) 2 else 3
+    val gap = LocalFold.current?.gap ?: 0.dp
+    val width = if (wide) maxWidth * .50f - gap else maxWidth
+    val height = if (wide) maxHeight else minOf(maxHeight * .67f, maxHeight - 52.dp * count - gap).coerceAtLeast(0.dp)
+    Box(Modifier.align(if (wide) Alignment.CenterStart else Alignment.TopCenter).size(width, height)) {
+      val diameter = minOf(width * .86f, height * .78f, 450.dp)
+      Ps2Orbs(Modifier.align(Alignment.Center).offset(y = if (count == 3) -(height * .115f) else 0.dp).size(diameter))
+      if (count == 3) Skyline(districts, -1, Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(.60f), city)
+    }
+    val rail = if (wide) Modifier.align(Alignment.CenterEnd) else Modifier.align(Alignment.BottomCenter)
+      .height((maxHeight - height).coerceAtLeast(0.dp))
+    Column(rail.width(minOf(width * .96f, 500.dp)), verticalArrangement = Arrangement.Center,
       horizontalAlignment = Alignment.CenterHorizontally) {
-      for (setting in listOf(false, true)) {
-        val active = config == setting
-        val label = stringResource(if (setting) R.string.ps2_configuration else R.string.ps2_browser)
-        val hold = stringResource(if (setting) R.string.ps2_version else R.string.cat_internal_storage)
+      for (choice in 0 until count) {
+        val active = item == choice
+        val label = stringResource(labels[choice])
+        val hold = when (choice) {
+          0 -> stringResource(R.string.cat_internal_storage)
+          1 -> stringResource(R.string.ps2_version)
+          else -> null
+        }
         val source = remember { MutableInteractionSource() }
         val pressed by source.collectIsPressedAsState()
         val scale = animateFloatAsState(if (pressed) .93f else if (active) 1f else .975f,
           if (LocalMotion.current) tween(135) else snap(), label = "choice")
         Box(Modifier.fillMaxWidth().heightIn(min = if (compact) 48.dp else 52.dp)
-          .semantics { selected = active }.onFocusChanged { if (it.isFocused) focus(setting) }
+          .semantics { selected = active }.onFocusChanged { if (it.isFocused) focus(choice) }
           .combinedClickable(source, null, role = Role.Button, onClickLabel = stringResource(R.string.ps2_enter),
-            onLongClickLabel = hold, onLongClick = if (setting) version else storage, onClick = { enter(setting) })
+            onLongClickLabel = hold, onLongClick = when (choice) {
+              0 -> storage
+              1 -> version
+              else -> null
+            }, onClick = { enter(choice) })
           .graphicsLayer {
             scaleX = scale.value
             scaleY = scale.value

@@ -44,6 +44,8 @@ data class HomeStats(
   val downloads: CategoryStats = CategoryStats(),
   val apps: CategoryStats = CategoryStats(),
   val newFiles: CategoryStats = CategoryStats(),
+  val apks: CategoryStats = CategoryStats(),
+  val archives: CategoryStats = CategoryStats(),
 )
 
 data class FileEntry(
@@ -125,16 +127,13 @@ class FileRepository(internal val context: Context) {
 
   fun loadHomeStats(): HomeStats {
     val storage = storageInfo()
-    val (documents, recent) = fileStats()
-    return HomeStats(
+    return fileStats().copy(
       storage = storage,
       images = mediaStats(MediaStore.Images.Media.EXTERNAL_CONTENT_URI),
       audio = mediaStats(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI),
       video = mediaStats(MediaStore.Video.Media.EXTERNAL_CONTENT_URI),
-      documents = documents,
       downloads = dirStats(File(root, Environment.DIRECTORY_DOWNLOADS)),
       apps = appStats(),
-      newFiles = recent,
     )
   }
 
@@ -275,16 +274,31 @@ class FileRepository(internal val context: Context) {
     return CategoryStats(size, count)
   }
 
-  private fun fileStats(): Pair<CategoryStats, CategoryStats> {
+  private fun fileStats(): HomeStats {
     val since = System.currentTimeMillis() - 7L * 86_400_000L
     var documents = 0L
     var documentCount = 0
+    var apks = 0L
+    var apkCount = 0
+    var archives = 0L
+    var archiveCount = 0
     var recent = 0L
     var recentCount = 0
     fun add(category: AnalysisCategory, modified: Long, bytes: Long) {
-      if (category == AnalysisCategory.Documents) {
-        documents += bytes
-        documentCount++
+      when (category) {
+        AnalysisCategory.Documents -> {
+          documents += bytes
+          documentCount++
+        }
+        AnalysisCategory.Apks -> {
+          apks += bytes
+          apkCount++
+        }
+        AnalysisCategory.Archives -> {
+          archives += bytes
+          archiveCount++
+        }
+        else -> Unit
       }
       if (modified >= since) {
         recent += bytes
@@ -317,10 +331,15 @@ class FileRepository(internal val context: Context) {
           }
         }
       } catch (_: Exception) {
-        return dirStats(File(root, Environment.DIRECTORY_DOCUMENTS)) to CategoryStats()
+        return HomeStats(documents = dirStats(File(root, Environment.DIRECTORY_DOCUMENTS)))
       }
     }
-    return CategoryStats(documents, documentCount) to CategoryStats(recent, recentCount)
+    return HomeStats(
+      documents = CategoryStats(documents, documentCount),
+      newFiles = CategoryStats(recent, recentCount),
+      apks = CategoryStats(apks, apkCount),
+      archives = CategoryStats(archives, archiveCount),
+    )
   }
 
   private fun dirStats(dir: File): CategoryStats {

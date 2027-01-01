@@ -450,7 +450,7 @@ private fun Destinations(settingsStore: SettingsStore) {
                 onLibrary = { backStack.add(if (it) LibraryKey(true) else Analysis(StoragePage.Recent.name)) },
                 onSearch = { backStack.add(Analysis(StoragePage.Search.name)) },
                 onDocuments = { backStack.add(Analysis(StoragePage.Documents.name)) },
-                onOpenAnalysis = { backStack.add(Analysis()) },
+                onOpenAnalysis = { backStack.add(Analysis(it.name)) },
                 onOpenMedia = { kind -> backStack.add(Media(kind.name)) },
                 onOpenSettings = { backStack.add(Settings) },
                 viewModel = vm,
