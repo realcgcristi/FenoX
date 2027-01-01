@@ -59,3 +59,28 @@ internal fun Templates(path: String, close: () -> Unit) {
     }
   }
 }
+
+@Composable
+internal fun DuplicateFolders(path: String, close: () -> Unit) {
+  val context = LocalContext.current.applicationContext
+  val reveal = LocalReveal.current
+  var groups by remember { mutableStateOf<List<List<File>>?>(null) }
+  Workshop(R.string.folder_twins, close) { work ->
+    Detail(stringResource(R.string.twins_hint))
+    Detail(path)
+    val list = groups
+    if (list != null) {
+      if (list.isEmpty()) Detail(stringResource(R.string.search_no_match))
+      else {
+        val rows = remember(list) { list.flatMapIndexed { i, group -> group.map { i + 1 to it.path } } }
+        ReviewRows(rows.map { (id, name) -> "#$id   $name" }) { index ->
+          close()
+          reveal?.invoke(rows[index].second)
+        }
+      }
+    }
+    Run(if (groups == null) R.string.search else R.string.rescan) {
+      work.run({ twins(FileRepository(context).root, File(path)) { work.status = it } }) { groups = it }
+    }
+  }
+}

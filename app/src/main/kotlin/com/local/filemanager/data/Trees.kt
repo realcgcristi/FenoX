@@ -10,6 +10,71 @@ import kotlinx.coroutines.*
 internal fun File.ordinary(root: File) = startsWith(root) && canonicalFile == this &&
   !Trash.reserved(path) && !FileOperations.staging(path)
 
+private class Tree(val dir: File, val digest: String, val size: Long, val count: Int)
+
+internal suspend fun twins(root: File, base: File, progress: (String) -> Unit): List<List<File>> {
+  val task = currentCoroutineContext()
+  val matches = mutableMapOf<String, MutableList<Tree>>()
+  val buf = ByteArray(128 * 1024)
+  var scanned = 0
+  fun digest(file: File): ByteArray {
+    check(!TransferService.inUse(file.path))
+    val before = checkNotNull(stamp(file.path))
+    val hash = MessageDigest.getInstance("SHA-256")
+    file.inputStream().use { input ->
+      while (true) {
+        task.ensureActive()
+        val n = input.read(buf)
+        if (n < 0) break
+        hash.update(buf, 0, n)
+      }
+    }
+    check(before == stamp(file.path))
+    return hash.digest()
+  }
+  fun walk(dir: File, depth: Int): Tree? {
+    task.ensureActive()
+    if (depth > 96 || !dir.ordinary(root)) return null
+    val paths = dir.listFiles()?.sortedBy(File::getName) ?: return null
+    val hash = MessageDigest.getInstance("SHA-256")
+    var complete = true
+    var size = 0L
+    var count = 0
+    for (file in paths) {
+      task.ensureActive()
+      if (file.isHidden) { complete = false; continue }
+      try {
+        check(file.ordinary(root))
+        hash.update(file.name.toByteArray())
+        hash.update(0.toByte())
+        if (file.isDirectory) {
+          val nested = checkNotNull(walk(file, depth + 1))
+          hash.update(1.toByte())
+          hash.update(nested.digest.toByteArray())
+          size += nested.size
+          count += nested.count
+        } else {
+          check(file.isFile)
+          if (scanned++ % 16 == 0) progress(file.name)
+          hash.update(2.toByte())
+          hash.update(digest(file))
+          size += file.length()
+          count++
+        }
+      } catch (e: CancellationException) { throw e }
+      catch (_: Exception) { complete = false }
+    }
+    if (!complete) return null
+    val key = android.util.Base64.encodeToString(hash.digest(), android.util.Base64.NO_WRAP)
+    val tree = Tree(dir, key, size, count)
+    if (count != 0 && dir != base) matches.getOrPut(key) { mutableListOf() }.add(tree)
+    return tree
+  }
+  walk(base, 0)
+  return matches.values.filter { it.size > 1 }.sortedByDescending { it.first().size }
+    .map { group -> group.map { it.dir } }
+}
+
 internal fun makeTemplate(context: Context, parent: File, name: String, body: String): File {
   val root = FileRepository(context).root
   require(parent.ordinary(root) && parent.isDirectory && FileOperations.isValidName(name))
