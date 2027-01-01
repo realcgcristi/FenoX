@@ -206,7 +206,8 @@ private fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: ()
             repository.notifyFilesChanged(listOf(output.path))
           }
         }
-        if (output == null) error = R.string.archive_valid else onOpen(output.path)
+        if (output == null) error = R.string.archive_valid
+        else onOpen(if (archive.single?.folder == false) parent.path else output.path)
       } catch (cancelled: CancellationException) {
         throw cancelled
       } catch (locked: ArchiveLocked) {

@@ -40,7 +40,10 @@ internal class ArchiveIndex(
     volumes.unchanged()
   }
 
+  val single = items.getValue("").children.singleOrNull()?.takeUnless { it.name.startsWith('.') }
+
   fun destination(parent: File): File {
+    single?.let { return FileOperations.uniqueDestination(parent, it.name, it.folder) }
     val name = file.name.dropLast(Archives.suffix(file.name).length).trim().takeIf {
       FileOperations.isValidName(it) && !it.startsWith('.')
     } ?: "Archive"
@@ -263,14 +266,15 @@ internal object Archives {
       checkpoint()
       book.unchanged()
       if (remaining.isNotEmpty()) throw ArchiveChanged()
-      if (!target.mkdir()) {
+      val single = book.single
+      val source = if (single == null) stage else File(stage, single.name)
+      try {
+        Trash.transfer(source, target, single?.folder != false)
+      } catch (failure: Exception) {
         if (target.exists()) throw ArchiveConflict()
-        throw IOException()
+        throw failure
       }
-      if (!stage.renameTo(target)) {
-        target.delete()
-        throw IOException()
-      }
+      if (single != null) stage.delete()
       committed = true
     } finally {
       if (!committed) created.asReversed().forEach { runCatching { it.delete() } }
