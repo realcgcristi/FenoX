@@ -53,6 +53,7 @@ dependencies {
   implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
   implementation("androidx.work:work-runtime:2.12.0")
   implementation("com.google.re2j:re2j:1.8")
+  implementation("org.eclipse.jgit:org.eclipse.jgit:6.10.1.202505221210-r")
   implementation("net.lingala.zip4j:zip4j:2.11.5")
   implementation("androidx.exifinterface:exifinterface:1.4.2")
   implementation("io.noties.markwon:core:4.6.2")

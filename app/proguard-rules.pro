@@ -20,3 +20,24 @@
 -keep class org.vosk.** { *; }
 -keep class com.sun.jna.** { *; }
 -keep class com.kyant.taglib.** { *; }
+
+# jgit's optional jmx statistics have no android runtime
+-assumenosideeffects class org.eclipse.jgit.util.Monitoring {
+    public static javax.management.ObjectInstance registerMBean(java.lang.Object, java.lang.String);
+}
+-dontwarn java.lang.management.ManagementFactory
+-dontwarn javax.management.InstanceAlreadyExistsException
+-dontwarn javax.management.InstanceNotFoundException
+-dontwarn javax.management.JMException
+-dontwarn javax.management.MBeanRegistrationException
+-dontwarn javax.management.MBeanServer
+-dontwarn javax.management.MalformedObjectNameException
+-dontwarn javax.management.NotCompliantMBeanException
+-dontwarn javax.management.ObjectInstance
+-dontwarn javax.management.ObjectName
+
+# jgit loads localized messages by class and field name
+-keep class * extends org.eclipse.jgit.nls.TranslationBundle {
+    public <init>();
+    public java.lang.String *;
+}
