@@ -98,6 +98,7 @@ internal fun Orders(close: () -> Unit) {
 @Composable
 internal fun SelectionActions(entries: List<FileEntry>, dismiss: () -> Unit) {
   val single = entries.singleOrNull()
+  val recording = SettingsStore.get(LocalContext.current).recording
   val show = LocalPanel.current
   val reveal = LocalReveal.current
   val audio = entries.any {
@@ -108,7 +109,7 @@ internal fun SelectionActions(entries: List<FileEntry>, dismiss: () -> Unit) {
   }
   Ordered {
     fun tool(title: Int, icon: ImageVector, panel: Panel) = add(title, icon) { dismiss(); show(panel) }
-    tool(R.string.shelf_add, Icons.Rounded.CollectionsBookmark) { Shelf(entries.map { e -> e.path }, reveal, it) }
+    if (recording) tool(R.string.shelf_add, Icons.Rounded.CollectionsBookmark) { Shelf(entries.map { e -> e.path }, reveal, it) }
     if (single?.isDirectory == true || entries.all { it.name.endsWith(".pdf", true) ||
         com.local.filemanager.ui.icons.fileKindFor(it.name) == com.local.filemanager.ui.icons.FileKind.Image })
       tool(R.string.scan_tools, Icons.Rounded.DocumentScanner) { Scan31(entries, it) }

@@ -149,7 +149,7 @@ internal class Tabs(
     return JSONObject().put("tabs", rows).put("views", views).put("panes", panes)
   }
 
-  fun apply(workspace: JSONObject) {
+  fun apply(workspace: JSONObject, applied: () -> Unit = {}) {
     if (!settings.recording) return
     val saved = workspace.getJSONArray("tabs")
     val rows = JSONArray()
@@ -170,6 +170,7 @@ internal class Tabs(
       settings.layout(path, view.getBoolean("grid"), view.optString("sort").takeIf { it.isNotBlank() })
       settings.columns(path, view.optInt("columns"))
     }
+    applied()
     entries.toList().filterNot { isPrivate(it.tab) }.forEach { remove(it.tab) }
     active = 0L
     read(rows)

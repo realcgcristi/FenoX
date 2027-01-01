@@ -311,10 +311,20 @@ private fun OfflineButton(place: ConnectedPlace, open: (Location.Local) -> Unit)
         style = MaterialTheme.typography.bodySmall)
     }
   }
+  com.local.filemanager.ui.browser.PickerSwitch("offline:" + place.snapshot, place.name) {
+    synchronized(ConnectedPlaces) {
+      val root = ConnectedPlaces.local(context, place).directory
+      check(root.name == place.snapshot)
+      root.walkTopDown().onEnter { !it.isHidden && it.canonicalFile == it }.filter { it.isFile && !it.isHidden }
+        .map { it.path }.toList()
+    }
+  }
 }
 
 @Composable
-internal fun LocationPicker(close: () -> Unit, open: (Location, String) -> Unit) {
+internal fun LocationPicker(
+  close: () -> Unit, open: (Location, String) -> Unit, reconnect: ConnectedPlace? = null, backup: Boolean = false,
+) {
   val context = LocalContext.current
   val revision by ConnectedPlaces.revision.collectAsStateWithLifecycle()
   val entries by produceState(emptyList<ConnectedPlace>(), revision) {

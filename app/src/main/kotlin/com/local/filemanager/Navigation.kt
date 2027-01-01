@@ -394,7 +394,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     add(R.string.video_similar) { panel { close -> com.local.filemanager.ui.viewer.SimilarVideos(close) } }
     add(R.string.vault_title) { panel { close -> com.local.filemanager.ui.browser.Safe(emptyList(), close) } }
     add(R.string.automation) { panel { close -> com.local.filemanager.ui.browser.Automations(null, close) } }
-    add(R.string.shelf_title) { panel { close -> com.local.filemanager.ui.browser.Shelf(emptyList(), ::reveal, close) } }
+    if (settingsStore.recording) add(R.string.shelf_title) { panel { close -> com.local.filemanager.ui.browser.Shelf(emptyList(), ::reveal, close) } }
     add(R.string.file_handlers) { panel { close -> com.local.filemanager.ui.browser.Handlers(null, close) } }
     add(R.string.time_machine) { panel { close -> com.local.filemanager.ui.browser.Versions(null, ::reveal, close) } }
     add(R.string.recent_opened, recent)

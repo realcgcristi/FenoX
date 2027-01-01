@@ -25,86 +25,236 @@ import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import com.local.filemanager.ui.theme.AquaCheck as Checkbox
 import com.local.filemanager.data.*
 import com.local.filemanager.transfer.Receipt
+import com.local.filemanager.transfer.version
 import com.local.filemanager.transfer.Receipts
 import java.io.File
 import kotlinx.coroutines.*
 import org.json.JSONArray
 import org.json.JSONObject
 
-@Composable
-internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> Unit) {
-  val app = LocalContext.current.applicationContext
-  val store = remember { app.getSharedPreferences("shelf", Context.MODE_PRIVATE) }
-  val scope = rememberCoroutineScope()
-  var paths by remember { mutableStateOf(emptyList<String>()) }
-  var selected by remember { mutableStateOf(emptySet<String>()) }
-  var loaded by remember { mutableStateOf(false) }
-  var checking by remember { mutableStateOf(false) }
-  var failed by remember { mutableStateOf(false) }
-  fun change(next: List<String>) {
-    store.edit().putString("items", JSONArray(next).toString()).apply()
-    paths = next
-    selected = selected.intersect(next.toSet())
+internal object Shelves {
+  private fun prefs(app: Context) = app.getSharedPreferences("shelf", Context.MODE_PRIVATE)
+  fun current(app: Context) = prefs(app).getString("workspace", "").orEmpty()
+  fun key(name: String) = if (name.isBlank()) "items" else "workspace:$name"
+  fun activate(app: Context, name: String, separate: Boolean) {
+    prefs(app).edit().putString("workspace", name).putBoolean("linked", separate).apply()
   }
-  LaunchedEffect(Unit) {
-    val saved = JSONArray(store.getString("items", "[]"))
-    val all = (List(saved.length()) { saved.getString(it) } + add).distinct()
-    change(all)
-    selected = add.toSet()
-    loaded = true
+  fun forget(app: Context, name: String) {
+    val key = key(name)
+    if (name == current(app)) activate(app, "", false)
+    prefs(app).edit().remove(key).apply()
+    Picker.publish(app, "shelf:$key", "", null)
   }
-  val picks = remember(paths, selected) { paths.filter { it in selected } }
-  fun use(cut: Boolean) {
-    if (checking || picks.isEmpty()) return
-    val chosen = selected
-    checking = true
-    failed = false
-    scope.launch {
-      val valid = withContext(Dispatchers.IO) {
-        try {
-          picks.all { path ->
-            ensureActive()
-            val file = File(path)
-            file.exists() && file.canonicalFile == file && !Trash.reserved(path) && !FileOperations.staging(path)
-          }
-        } catch (_: java.io.IOException) { false }
-        catch (_: SecurityException) { false }
-      }
-      checking = false
-      if (chosen != selected) return@launch
-      if (!valid) failed = true else {
-        rememberCopy(app, picks)
-        if (cut) FileClipboard.cut(picks) else FileClipboard.copy(picks)
-        close()
+
+  fun inspect(path: String): FileEntry? = runCatching {
+    val file = File(path)
+    require(file.ordinary(android.os.Environment.getExternalStorageDirectory()) && file.canRead())
+    require(file.isFile || file.isDirectory)
+    file.localEntry()
+  }.getOrNull()
+
+  fun read(app: Context, key: String): Map<String, String> {
+    val saved = JSONArray(prefs(app).getString(key, "[]"))
+    return buildMap {
+      for (i in 0 until saved.length()) {
+        val row = saved.optJSONArray(i)
+        if (row == null) {
+          val path = saved.getString(i)
+          put(path, version(File(path)).orEmpty())
+        } else put(row.getString(0), row.getString(1))
       }
     }
   }
-  BrowserSheet(stringResource(R.string.shelf_title), close) {
-    Detail(stringResource(R.string.shelf_hint))
+
+  fun save(app: Context, key: String, values: Map<String, String>) {
+    Picker.publish(app, "shelf:$key", "", null)
+    val rows = JSONArray(values.map { JSONArray(listOf(it.key, it.value)) })
+    prefs(app).edit().putString(key, rows.toString()).apply()
+  }
+}
+
+@Composable
+private fun shelfKey(): Pair<String, String> {
+  val app = LocalContext.current.applicationContext
+  val store = remember { app.getSharedPreferences("shelf", Context.MODE_PRIVATE) }
+  var revision by remember { mutableIntStateOf(0) }
+  DisposableEffect(store) {
+    val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> revision++ }
+    store.registerOnSharedPreferenceChangeListener(listener)
+    onDispose { store.unregisterOnSharedPreferenceChangeListener(listener) }
+  }
+  return remember(revision) {
+    val key = Shelves.key(Shelves.current(app).takeIf { store.getBoolean("linked", false) }.orEmpty())
+    key to store.getString(key, "[]").orEmpty()
+  }
+}
+
+@Composable
+internal fun shelfEntries(): List<Pair<FileEntry, String>> {
+  val app = LocalContext.current.applicationContext
+  val store = SettingsStore.get(app)
+  val tabs = LocalTabs.current
+  val paused by store.paused.collectAsState()
+  if (paused || !store.recording || tabs?.isPrivate(tabs.active) == true) return emptyList()
+  val shelf = shelfKey()
+  return key(shelf) {
+    val items by produceState(emptyList<Pair<FileEntry, String>>()) {
+      value = withContext(Dispatchers.IO) {
+        val pins = try { Shelves.read(app, shelf.first) } catch (_: org.json.JSONException) { emptyMap() }
+        pins.mapNotNull { (path, stamp) ->
+          ensureActive()
+          val file = if ("/." in path) null else Shelves.inspect(path)
+          if (file != null && stamp == version(File(path))) file to stamp else null
+        }
+      }
+    }
+    items
+  }
+}
+
+@Composable
+internal fun PickerSwitch(key: String, name: String, paths: () -> List<String>) {
+  val app = LocalContext.current.applicationContext
+  if (!SettingsStore.get(app).recording) return
+  var enabled by remember(key) { mutableStateOf<Boolean?>(null) }
+  var failed by remember(key) { mutableStateOf(false) }
+  val scope = rememberCoroutineScope()
+  LaunchedEffect(key) { enabled = withContext(Dispatchers.IO) { Picker.active(app, key) } }
+  val current = enabled
+  if (current == null) LinearProgressIndicator(Modifier.fillMaxWidth()) else {
+    Choice(R.string.tag_picker, current) { change ->
+      enabled = null
+      scope.launch {
+        failed = withContext(Dispatchers.IO) {
+          runCatching { Picker.publish(app, key, name, if (change) paths() else null) }.isFailure
+        }
+        enabled = if (failed) current else change
+      }
+    }
+    Detail(stringResource(if (failed) R.string.storage_failed else R.string.picker_snapshot))
+  }
+}
+
+@Composable
+internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> Unit) {
+  val app = LocalContext.current.applicationContext
+  val scope = rememberCoroutineScope()
+  val store = remember { app.getSharedPreferences("shelf", Context.MODE_PRIVATE) }
+  val workspace = Shelves.current(app)
+  var linked by remember { mutableStateOf(store.getBoolean("linked", false)) }
+  val key = Shelves.key(workspace.takeIf { linked }.orEmpty())
+  val title = stringResource(R.string.shelf_title) + if (linked) " · $workspace" else ""
+  var saved by remember(key) { mutableStateOf(emptyMap<String, String>()) }
+  var valid by remember(key) { mutableStateOf(emptyMap<String, FileEntry>()) }
+  var selected by remember(key) { mutableStateOf(emptySet<String>()) }
+  var busy by remember { mutableStateOf(true) }
+  var failed by remember { mutableStateOf(false) }
+  var locate by remember { mutableStateOf<String?>(null) }
+  fun update(remove: String? = null, additions: List<String> = emptyList()) {
+    busy = true
+    failed = false
+    scope.launch {
+      try {
+        val (all, available) = withContext(Dispatchers.IO) {
+          val values = Shelves.read(app, key).toMutableMap()
+          if (remove != null) values.remove(remove)
+          for (path in additions) {
+            require(Shelves.inspect(path) != null)
+            values[path] = checkNotNull(version(File(path)))
+          }
+          val files = values.keys.mapNotNull { path ->
+            ensureActive()
+            if (version(File(path)) == values[path]) Shelves.inspect(path) else null
+          }.associateBy { it.path }
+          if (remove != null || additions.isNotEmpty() || store.getString(key, "")?.startsWith("[\"") == true) {
+            Shelves.save(app, key, values)
+          }
+          values to files
+        }
+        saved = all
+        valid = available
+        selected = (selected + additions).intersect(available.keys)
+      } catch (e: CancellationException) { throw e }
+      catch (_: Exception) { failed = true }
+      finally { busy = false }
+    }
+  }
+  LaunchedEffect(key) { update(additions = add) }
+  val picks = remember(saved, selected) { saved.keys.filter { it in selected } }
+  fun use(cut: Boolean) {
+    if (busy || picks.isEmpty()) return
+    busy = true
+    scope.launch {
+      val ok = withContext(Dispatchers.IO) {
+        picks.all { Shelves.inspect(it) != null && version(File(it)) == saved[it] }
+      }
+      busy = false
+      if (!ok) { update(); return@launch }
+      rememberCopy(app, picks)
+      if (cut) FileClipboard.cut(picks) else FileClipboard.copy(picks)
+      close()
+    }
+  }
+  locate?.let { old ->
+    Destination(android.os.Environment.getExternalStorageDirectory().path, { locate = null }, source = true) { dir ->
+      locate = null
+      update(old, listOf(File(dir, File(old).name).path))
+    }
+    return
+  }
+  BrowserSheet(title, close) {
+    if (workspace.isNotEmpty() && add.isEmpty()) {
+      Choice(R.string.workspace_shelf, linked) {
+        if (!busy) {
+          val settings = SettingsStore.get(app)
+          val spaces = runCatching { JSONObject(settings.workspaces) }.getOrNull()
+          if (spaces?.optJSONObject(workspace)?.put("shelf", it) != null) {
+            settings.workspaces = spaces.toString()
+            Shelves.activate(app, workspace, it)
+            linked = it
+          } else failed = true
+        }
+      }
+    }
     if (failed) Detail(stringResource(R.string.storage_failed))
-    if (loaded && paths.isNotEmpty()) {
+    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+    else if (saved.isEmpty()) Detail(stringResource(R.string.shelf_hint))
+    else {
+      Detail(formatSize(valid.values.filterNot { it.isDirectory }.sumOf { it.sizeBytes }) +
+        if (valid.size == saved.size) "" else " · " + stringResource(R.string.not_available) + " (" + (saved.size - valid.size) + ")")
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(picks.size.toString(), Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.titleMedium)
-        TextButton({ use(false) }, enabled = picks.isNotEmpty() && !checking) { Text(stringResource(R.string.action_copy)) }
-        TextButton({ use(true) }, enabled = picks.isNotEmpty() && !checking) { Text(stringResource(R.string.action_cut)) }
+        TextButton({ use(false) }, enabled = picks.isNotEmpty()) { Text(stringResource(R.string.action_copy)) }
+        TextButton({ use(true) }, enabled = picks.isNotEmpty()) { Text(stringResource(R.string.action_cut)) }
         Spacer(Modifier.weight(1f))
-        IconButton({ selected = if (selected.isNotEmpty()) emptySet() else paths.toSet() }) {
+        IconButton({ selected = if (selected.isNotEmpty()) emptySet() else valid.keys }) {
           Icon(Icons.Rounded.SelectAll, stringResource(if (selected.isNotEmpty()) R.string.archive_none else R.string.select_all))
         }
       }
       LazyColumn(Modifier.heightIn(max = 370.dp)) {
-        items(paths, key = { it }) { path ->
+        items(saved.keys.toList(), key = { it }) { path ->
           val file = File(path)
+          val entry = valid[path]
           Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(path in selected, { selected = if (it) selected + path else selected - path },
-              Modifier.semantics { contentDescription = path })
-            Column(Modifier.weight(1f).clickable(enabled = reveal != null) { close(); reveal?.invoke(path) }.padding(vertical = 8.dp)) {
+            if (entry != null) {
+              Checkbox(path in selected, { selected = if (it) selected + path else selected - path },
+                Modifier.semantics { contentDescription = path })
+              com.local.filemanager.ui.icons.Thumbnail(entry, Modifier.size(36.dp))
+            } else IconButton({ locate = path }) { Icon(Icons.Rounded.FolderOpen, stringResource(R.string.setup_relink)) }
+            Column(Modifier.weight(1f).clickable(enabled = entry == null || reveal != null) {
+              if (entry == null) locate = path else { close(); reveal?.invoke(path) }
+            }.padding(8.dp)) {
               Text(file.name)
-              Text(file.parent.orEmpty(), style = MaterialTheme.typography.bodySmall)
+              if (entry == null) Text(stringResource(R.string.not_available), color = MaterialTheme.colorScheme.error)
+              Text(file.parent.orEmpty().removePrefix(android.os.Environment.getExternalStorageDirectory().path),
+                style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.MiddleEllipsis)
             }
-            IconButton({ change(paths - path) }) { Icon(Icons.Rounded.Close, stringResource(R.string.archive_clear) + " " + file.name) }
+            IconButton({ update(path) }) { Icon(Icons.Rounded.Close, stringResource(R.string.archive_clear) + " " + file.name) }
           }
         }
+      }
+      PickerSwitch("shelf:$key", title) {
+        valid.filter { (path, entry) -> !entry.isDirectory && version(File(path)) == saved[path] }.keys.toList()
       }
     }
     Option(R.string.properties_close, Icons.Rounded.Close, close)

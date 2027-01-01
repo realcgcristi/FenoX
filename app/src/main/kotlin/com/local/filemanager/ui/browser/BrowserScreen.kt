@@ -1126,7 +1126,7 @@ internal fun BrowserContent(
         add(R.string.action_copy, onCopySelected)
         add(R.string.action_cut, onCutSelected)
       }
-      if (!secret) add(R.string.shelf_add) {
+      if (!secret && store.recording) add(R.string.shelf_add) {
         panel { close -> Shelf(selectedEntries.map { it.path }, revealVersion, close) }
       }
       add(R.string.action_properties, onShowProperties)

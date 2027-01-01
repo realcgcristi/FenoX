@@ -24,6 +24,8 @@ import java.io.File
 
 @Composable
 internal fun Workspaces(tabs: Tabs, settings: SettingsStore) {
+  val app = androidx.compose.ui.platform.LocalContext.current.applicationContext
+  var separate by rememberSaveable { mutableStateOf(false) }
   var saved by remember { mutableStateOf(settings.workspaces) }
   val spaces = remember(saved) { runCatching { JSONObject(saved) }.getOrElse { JSONObject() } }
   val names = remember(saved) { spaces.keys().asSequence().sortedWith(String.CASE_INSENSITIVE_ORDER).toList() }
@@ -39,12 +41,16 @@ internal fun Workspaces(tabs: Tabs, settings: SettingsStore) {
   }
   fun store(key: String) {
     val state = tabs.capture() ?: return
+    val separateShelf = spaces.optJSONObject(key)?.optBoolean("shelf", separate) ?: separate
+    state.put("shelf", separateShelf)
     spaces.put(key, state)
+    Shelves.activate(app, key, separateShelf)
     persist()
   }
   BrowserSheet(stringResource(R.string.workspaces), { tabs.workspaces = false }) {
     Detail(stringResource(R.string.workspace_detail))
     if (tabs.cards().isNotEmpty()) {
+      Choice(R.string.workspace_shelf, separate) { separate = it }
       Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         EntryField(name, { name = it.take(64) }, Modifier.weight(1f), singleLine = true,
@@ -72,7 +78,16 @@ internal fun Workspaces(tabs: Tabs, settings: SettingsStore) {
             }
           }, {
             Icon(if (panes == null) Icons.Rounded.Tab else Icons.Rounded.VerticalSplit, null)
-          }) { tabs.apply(item) }
+          }) { tabs.apply(item) { Shelves.activate(app, key, item.optBoolean("shelf")) } }
+        }
+        val linked = item.optBoolean("shelf")
+        ToolButton({
+          item.put("shelf", !linked)
+          if (Shelves.current(app) == key) Shelves.activate(app, key, !linked)
+          persist()
+        }) {
+          Icon(if (linked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+            stringResource(R.string.workspace_shelf) + " · " + key)
         }
         ToolButton({ remove = key }) {
           Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.action_delete) + " " + key)
@@ -90,6 +105,7 @@ internal fun Workspaces(tabs: Tabs, settings: SettingsStore) {
     confirmButton = {
       ActionButton({
         if (remove == null) store(key) else {
+          Shelves.forget(app, key)
           spaces.remove(key)
           persist()
         }
