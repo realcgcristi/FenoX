@@ -1,0 +1,8 @@
+Fugue Icons by Yusuke Kamiyamane, copyright 2011
+http://p.yusukekamiyamane.com/
+https://github.com/unikent/fugue-icons/tree/4c7d8df700646e4d0c6555fdfd4e0f0ce11921ae/icons-shadowless
+Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+
+The pl30_*.png files are original 16 px Fugue shadowless icons, renamed for
+Android. FenoX displays some as badges over its own folder artwork.
