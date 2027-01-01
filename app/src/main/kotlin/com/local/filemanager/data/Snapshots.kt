@@ -17,6 +17,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 internal data class FolderVersion(val id: Long, val path: String, val date: Long, val copies: Boolean, val count: Int, val bytes: Long)
+internal data class FileVersion(val folder: String, val date: Long, val copies: Boolean, val bytes: Long)
 internal data class RevisionFile(val name: String, val bytes: Long, val stamp: Long, val digest: String)
 internal data class RevisionChange(val before: RevisionFile?, val after: RevisionFile?)
 
@@ -54,6 +55,16 @@ internal class Snapshots(private val context: Context) {
       }
     }
   }
+
+  fun timeline(path: String): List<FileVersion> =
+    db().rawQuery("""SELECT v.folder,v.created,v.copies,COALESCE(e.bytes,-1) FROM versions v
+      LEFT JOIN entries e ON e.version=v.id AND e.name=substr(?,length(v.folder)+2)
+      WHERE v.folder=? OR (substr(?,1,length(v.folder)+1)=v.folder||'/' AND e.name IS NOT NULL)""",
+      arrayOf(path, path, path)).use { rows ->
+      buildList {
+        while (rows.moveToNext()) add(FileVersion(rows.getString(0), rows.getLong(1), rows.getInt(2) != 0, rows.getLong(3)))
+      }
+    }
 
   fun files(id: Long): List<RevisionFile> =
     db().rawQuery("SELECT name,bytes,changed,digest FROM entries WHERE version=? ORDER BY name COLLATE NOCASE",
