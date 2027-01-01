@@ -6,6 +6,7 @@ import android.system.Os
 import android.system.OsConstants
 import androidx.core.database.sqlite.transaction
 import androidx.work.*
+import com.local.filemanager.transfer.stamp
 import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
@@ -207,8 +208,14 @@ internal class Snapshots(private val context: Context) {
     LiveVersion(source, blob, row, latest)
   }
 
-  suspend fun capture(folder: File, copies: Boolean, report: (Int, String) -> Unit): Long = lock.withLock {
+  suspend fun capture(folder: File, copies: Boolean, scheduled: Boolean = false, report: (Int, String) -> Unit): Long = lock.withLock {
     require(valid(folder))
+    val source = checkNotNull(stamp(folder.path, true))
+    if (scheduled) {
+      val expected = prefs.getString("source:${folder.path}", null)
+      check(daily(folder.path) && (expected == null || expected == source))
+    }
+    val verified = hashSetOf<String>()
     val database = db()
     val output = if (copies) target(folder.path)?.let(::File) else null
     val task = currentCoroutineContext()
@@ -247,7 +254,8 @@ internal class Snapshots(private val context: Context) {
               } else {
                 val digest = copy(file, null)
                 val blob = File(vault, digest)
-                if (copies && !blob.exists()) {
+                if (copies && verified.add(digest) &&
+                  (!blob.exists() || blob.length() != stat.st_size || copy(blob, null) != digest)) {
                   val temp = File.createTempFile("pending", ".part", vault)
                   try {
                     require(copy(file, temp) == digest)
@@ -267,6 +275,12 @@ internal class Snapshots(private val context: Context) {
           }
         }
         task.ensureActive()
+        check(source == stamp(folder.path, true))
+        if (scheduled) {
+          check(daily(folder.path))
+          check(database.rawQuery("SELECT 1 FROM entries WHERE version=? AND bytes>=0 LIMIT 1",
+            arrayOf(id.toString())).use { it.moveToFirst() })
+        }
         if (output != null) publish(folder, id, output, report)
         id
       }
@@ -308,10 +322,16 @@ internal class Snapshots(private val context: Context) {
     } finally { temp.delete() }
   }
 
-  fun daily(folder: String) = prefs.getBoolean(folder, false)
+  fun daily(folder: String): Boolean {
+    if (!prefs.getBoolean(folder, false)) return false
+    val source = prefs.getString("source:$folder", null) ?: return true
+    return stamp(folder, true) == source
+  }
+
   fun schedule(folder: String, enabled: Boolean) {
     val name = "versions:" + java.util.UUID.nameUUIDFromBytes(folder.toByteArray())
     val work = WorkManager.getInstance(context)
+    val identity = if (enabled) checkNotNull(stamp(folder, true)) else null
     if (enabled) {
       val request = PeriodicWorkRequestBuilder<VersionWorker>(1, TimeUnit.DAYS)
         .setInitialDelay(1, TimeUnit.DAYS)
@@ -319,7 +339,7 @@ internal class Snapshots(private val context: Context) {
         .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).setRequiresStorageNotLow(true).build()).build()
       work.enqueueUniquePeriodicWork(name, ExistingPeriodicWorkPolicy.UPDATE, request).result.get()
     } else work.cancelUniqueWork(name).result.get()
-    check(prefs.edit().putBoolean(folder,enabled).commit())
+    check(prefs.edit().putBoolean(folder, enabled).putString("source:$folder", identity).commit())
   }
 }
 
@@ -329,8 +349,11 @@ class VersionWorker(context: Context, params: WorkerParameters) : CoroutineWorke
     val versions = Snapshots(applicationContext)
     if (!versions.daily(path)) return@withContext Result.success()
     try {
-      val id = versions.capture(File(path),true) { _,_ -> }
+      val source = checkNotNull(stamp(path, true))
+      val id = versions.capture(File(path), true, scheduled = true) { _, _ -> }
       val prefs = applicationContext.getSharedPreferences("backups", Context.MODE_PRIVATE)
+      check(source == stamp(path, true) && versions.daily(path))
+      if (!prefs.contains("source:$path")) prefs.edit().putString("source:$path", source).apply()
       val ids = (prefs.getStringSet("auto:$path", null).orEmpty().mapNotNull { it.toLongOrNull() } + id).sortedDescending()
       val keep = versions.keep(path)
       for (old in ids.drop(keep)) versions.remove(old, expired = true)
