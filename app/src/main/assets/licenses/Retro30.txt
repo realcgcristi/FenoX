@@ -1,0 +1,48 @@
+Xbox dashboard
+Microsoft Corporation
+
+https://github.com/OfficialTeamUIX/UIX-Lite/tree/d3b034634b654526929776372bf580e9f8a47199/Xip%20Source/xboxdashdata.185ead00
+The xbox30 bitmaps are PNG conversions of the following Xbox dashboard textures.
+default.xip/cellwall.xbx
+mainmenu5.xip/xbox4.xbx
+music_playedit2.xip/folder.xbx
+skin.xip/button.xbx, dvd_button.xbx, GameHilite_01.xbx, outline.xbx, play.xbx and xboxlogo128.xbx
+
+https://github.com/austinbaccus/re-xbox-dashboard/tree/3d92a642e8719a07ff55483aacdb2fe264b9872c/Data
+xbox30.ttf uses a subset of the outlines in Fonts/xbox.xtf, converted to TrueType.
+XTF format reference https://github.com/XboxDev/xtf-converter
+The xbox30 sounds come from Audio/MainAudio, converted to mono Ogg Vorbis at 32 kHz.
+tap = Global A Button Select.wav
+open = Global Main MenuFwd3ver2.wav
+back = Global B Button Back.wav
+scroll = Global Scroll Beep.wav
+
+Winamp Classic 2.91
+Nullsoft
+
+https://github.com/captbaritone/webamp/tree/b0c800aacedfbe5ffcf3eac765b724d28caaa87a/packages/webamp-demo
+The winamp30 skin bitmaps are the original BMP sheets in skins/base-2.91.wsz converted to PNG.
+winamp30_icon.png = images/icons/winamp2-32x32.png
+winamp30_open.mp3 = mp3/llama-2.91.mp3
+
+PlayStation 2
+Sony Computer Entertainment
+
+https://github.com/Junomede/PS2-System-Sounds/tree/8cfa8a744186d6edd5375565ade9209c91562375/PS2-System-Sounds
+The ps230 sounds use Junomede's PS2 System Sounds pack, with silence trimmed and converted to mono Ogg Vorbis at 32 kHz.
+tap = deck_ui_navigation.wav
+open = deck_ui_into_game_detail.wav
+back = deck_ui_out_of_game_detail.wav
+
+Sony Ericsson Walkman W810i
+Sony Ericsson Mobile Communications
+
+https://3.onj.me/phonetones/unzipped/Sony%20Ericsson/W810i/system/SOUND/
+The walk30 sounds use the handset's original MIDI files. They were rendered to mono Ogg Vorbis at 32 kHz
+using FluidSynth with Tim Brechbill's TimGM6mb General MIDI SoundFont. Timbre can differ from the phone.
+https://deb.debian.org/debian/pool/main/t/timgm6mb-soundfont/
+tap = KEYCLICK.MID
+open = GOMUSIC.MID
+back = messageclick.mid
+
+FenoX is independent of the above manufacturers.
