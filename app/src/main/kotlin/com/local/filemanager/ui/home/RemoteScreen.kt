@@ -88,9 +88,13 @@ import com.local.filemanager.ui.theme.popup
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.ConnectedPlace
+import com.local.filemanager.data.export
+import com.local.filemanager.data.IncompleteExport
+import com.local.filemanager.transfer.serial
 import com.local.filemanager.data.Location
 import com.local.filemanager.data.Remote
 import com.local.filemanager.data.Offline
+import com.local.filemanager.data.Profiles
 import com.local.filemanager.data.RemoteEntry
 import com.local.filemanager.transfer.RemoteCopies
 import kotlinx.coroutines.currentCoroutineContext
@@ -142,7 +146,9 @@ internal class Connection : ViewModel() {
   var busy by mutableStateOf(false)
     private set
   var message by mutableStateOf<Int?>(null)
+  var staged by mutableStateOf<String?>(null)
   var pending: RemoteEntry? = null
+  var uploading: Location.Server? = null
   var partials by mutableStateOf<Map<String, Long>>(emptyMap())
     private set
   var progress by mutableStateOf<String?>(null)
@@ -183,11 +189,12 @@ internal class Connection : ViewModel() {
     identity = bytes
   }
 
-  fun restore(profile: ConnectedPlace) {
+  fun restore(context: Context, profile: ConnectedPlace) {
     disconnect()
     execute {
-      val source = withContext(Dispatchers.IO) { Offline.source(profile) as Location.Server }
+      val source = withContext(Dispatchers.IO) { Profiles.open(context, profile) }
       entries = children(source.client, source.path)
+      bookmark = profile
       address = source.client.address
       username = source.client.username
       path = source.path
@@ -212,8 +219,10 @@ internal class Connection : ViewModel() {
     entries = emptyList()
     path = emptyList()
     pending = null
+    uploading = null
     partials = emptyMap()
     message = null
+    staged = null
     verification = null
     bookmark = null
     writable = false
@@ -231,6 +240,12 @@ internal class Connection : ViewModel() {
         verification = key
       } catch (error: Exception) {
         message = when (error) {
+          is IncompleteExport -> R.string.export_incomplete
+          is com.local.filemanager.data.PendingUpload -> {
+            staged = error.name
+            R.string.remote_failed
+          }
+          is Offline.Space -> R.string.archive_space
           is SSLException -> R.string.remote_certificate
           is SocketException, is SocketTimeoutException, is UnknownHostException -> R.string.remote_unreachable
           is IllegalArgumentException -> if (server == null) R.string.remote_address_error else R.string.remote_failed
@@ -253,9 +268,15 @@ internal class Connection : ViewModel() {
     client.list(target).sortedWith(compareByDescending<RemoteEntry> { it.directory }.thenBy { it.name.lowercase() })
   }
 
-  fun browse(target: List<String> = if (server == null) bookmark?.path ?: path else path, verified: VerifyKey? = null) = execute {
+  fun browse(target: List<String> = if (server == null) bookmark?.path ?: path else path, verified: VerifyKey? = null,
+    login: Remote? = null) = execute {
     verification = null
-    val client = server ?: Remote(address.trim(), username, password, verified?.key, identity?.copyOf(), region)
+    val client = server ?: login ?: Remote(address.trim(), username, password, verified?.key, identity?.copyOf(), region)
+    if (client.cloud) password = ""
+    if (server == null && bookmark?.owner?.let { it.isNotEmpty() && it != client.account.serial() } == true) {
+      message = R.string.offline_account
+      return@execute
+    }
     val result = children(client, target)
     server = client
     identity?.fill(0)
@@ -288,9 +309,8 @@ internal class Connection : ViewModel() {
       withContext(Dispatchers.IO) {
         val resolver = context.contentResolver
         val receiver = RemoteCopies(context, folder)
-        fun output() = requireNotNull(resolver.openOutputStream(uri, "wt"))
+        val job = currentCoroutineContext()
         if (client.streams && receiver.possible(item)) {
-          val job = currentCoroutineContext()
           var then = 0L
           receiver.receive(item, { job.ensureActive() }, { bytes ->
             val now = android.os.SystemClock.elapsedRealtime()
@@ -298,10 +318,24 @@ internal class Connection : ViewModel() {
               progress = formatSize(bytes) + " / " + formatSize(item.size)
               then = now
             }
-          }) { source -> output().use { out -> check(source.copyTo(out, 128 * 1024) == item.size) } }
-        } else output().use { client.download(path + item.name, it) }
+          }) { source -> resolver.export(uri, source, item.size, job) }
+        } else {
+          check(client.list(folder.path).single { it.name == item.name } == item)
+          client.stream(folder.path + item.name, 0, item.revision).use { read ->
+            check(read.end < 0 || read.size == read.end)
+            check(item.size < 0 || read.size < 0 || read.size == item.size)
+            resolver.export(uri, read.input, if (item.size < 0) read.size else item.size, job)
+          }
+          check(client.list(folder.path).single { it.name == item.name } == item)
+        }
       }
       message = R.string.remote_done
+    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+      throw cancelled
+    } catch (space: Offline.Space) {
+      throw space
+    } catch (error: Exception) {
+      throw IncompleteExport(error)
     } finally {
       progress = null
     }
@@ -340,10 +374,19 @@ internal fun RemoteScreen(
   val snackbar = remember { SnackbarHostState() }
   val connected = state.server != null
   val upload = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-    if (uri != null && connected) state.upload(resolver, uri)
+    val target = state.uploading
+    state.uploading = null
+    if (uri != null) {
+      if (target != null && target.client === state.server && target.path == state.path && state.writable && !state.busy)
+        state.upload(resolver, uri)
+      else state.message = R.string.transfer_changed
+    }
   }
   val download = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-    if (uri != null && connected) state.download(context.applicationContext, uri) else state.pending = null
+    if (uri != null && connected && state.pending != null) state.download(context.applicationContext, uri) else {
+      state.pending = null
+      if (uri != null) state.message = R.string.export_incomplete
+    }
   }
   var creating by remember { mutableStateOf(false) }
   var provider by remember { mutableStateOf<Location.Device?>(null) }
@@ -436,7 +479,9 @@ internal fun RemoteScreen(
   }
   LaunchedEffect(state.message) {
     val message = state.message ?: return@LaunchedEffect
-    snackbar.showSnackbar(resources.getString(message))
+    val text = resources.getString(message) + state.staged?.let { "\nFTP · $it" }.orEmpty()
+    state.staged = null
+    snackbar.showSnackbar(text)
     state.message = null
   }
 
@@ -546,7 +591,10 @@ internal fun RemoteScreen(
                 Text(stringResource(R.string.connected_writes))
               }
             } else {
-              HomeButton(onClick = { upload.launch(arrayOf("*/*")) }) {
+              HomeButton(onClick = {
+                state.uploading = current
+                upload.launch(arrayOf("*/*"))
+              }) {
                 Icon(Icons.Rounded.Upload, null)
                 Text(stringResource(R.string.remote_upload))
               }
@@ -758,6 +806,9 @@ internal fun Login(
     if (Build.VERSION.SDK_INT >= 37) {
       val permission = Manifest.permission.ACCESS_LOCAL_NETWORK
       var allowed by remember { mutableStateOf(context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) }
+      androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+        allowed = !Offline.denied(context)
+      }
       val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
       if (!allowed) {
         TextButton(modifier = Modifier.crystal(), onClick = { request.launch(permission) }) { Text(stringResource(R.string.remote_local)) }

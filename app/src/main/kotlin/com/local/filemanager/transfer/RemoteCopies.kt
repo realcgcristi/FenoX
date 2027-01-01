@@ -21,7 +21,8 @@ internal class RemoteCopies(context: Context, private val source: Location.Serve
     private const val block = 4 * 1024 * 1024
     private val active = ConcurrentHashMap.newKeySet<File>()
 
-    private fun transient(error: Exception): Boolean = when (error) {
+    fun transient(error: Exception): Boolean = when (error) {
+      is com.local.filemanager.data.PendingUpload -> (error.cause as? Exception)?.let { transient(it) } == true
       is SSLException, is com.local.filemanager.data.VerifyKey -> false
       is RemoteError -> error.status in listOf(408, 421, 425, 426, 429, 450, 451, 500, 502, 503, 504)
       is com.jcraft.jsch.SftpException -> error.id == com.jcraft.jsch.ChannelSftp.SSH_FX_CONNECTION_LOST ||
@@ -68,7 +69,7 @@ internal class RemoteCopies(context: Context, private val source: Location.Serve
       for (item in entries) {
         if (item.directory || item.revision == null || item.size <= 0) continue
         val file = key(item)
-        if (file.name in files && file !in active && possible(item)) {
+        if (file.name in files && file !in active) {
           val count = min(item.size, hashes(file).length() / 32 * block)
           if (count > 0L && count <= file.length()) put(item.name, count)
         }
@@ -87,8 +88,17 @@ internal class RemoteCopies(context: Context, private val source: Location.Serve
     }
   }
 
-  fun possible(item: RemoteEntry) = item.revision != null && item.size > 0 &&
-    item.size < (directory.parentFile!!.usableSpace - 16L * 1024 * 1024) / 2
+  fun possible(item: RemoteEntry): Boolean {
+    if (item.revision == null || item.size <= 0) return false
+    val file = key(item)
+    val saved = min(item.size, min(file.length(), hashes(file).length() / 32 * block))
+    return saved > 0 || enough(item, 0)
+  }
+
+  private fun enough(item: RemoteEntry, saved: Long): Boolean {
+    val remaining = item.size - saved
+    return item.size < directory.parentFile!!.usableSpace - 16L * 1024 * 1024 - remaining
+  }
 
   // a completed block is reusable only when its private checkpoint still matches
   private fun checked(file: File, item: RemoteEntry, ready: () -> Unit): Long {
@@ -158,6 +168,7 @@ internal class RemoteCopies(context: Context, private val source: Location.Serve
       while (true) {
         ready()
         var offset = checked(file, item, ready)
+        if (!enough(item, offset)) throw com.local.filemanager.data.Offline.Space()
         try {
           check(client.list(source.path).single { it.name == item.name } == item)
           progress(offset)

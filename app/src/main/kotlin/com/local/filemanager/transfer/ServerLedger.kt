@@ -33,6 +33,7 @@ internal data class CopyRecord(
   val id: String, val local: File, val identity: String, val place: ConnectedPlace, val account: String,
   val upload: Boolean, val backup: Boolean, val time: Long, val verified: Boolean, val completed: Int,
   val files: Int, val bytes: Long, val first: String, val remaining: Int, val weekly: Boolean, val health: Health?,
+  val progress: Int? = null, val attempted: Long = 0, val incomplete: Health? = null,
 ) {
   val destination get() = if (place.server) place.address.trimEnd('/') + "/" + place.path.joinToString("/")
     else DocumentsContract.getDocumentId(place.device().folder)
@@ -55,13 +56,18 @@ internal data class CopyRecord(
     val phone = Location.Local(local)
     val from = if (upload) phone else volume
     val to = if (upload) volume else phone
-    check(to.listing(context).writable)
+    val destination = to.listing(context)
+    check(destination.writable)
     val visible = from.listing(context).items.associateBy { it.name }
     val ledger = ServerLedger.get(context)
     val items = ledger.roots(id).map { (name, value) ->
       visible.getValue(name).also { check(it.proof() == value) }
     }
-    return ServerCopy(from, to, items, target, backup, id)
+    val conflicts = if (to is Location.Server && to.client.cloud) {
+      val names = items.mapTo(hashSetOf()) { it.name.lowercase() }
+      destination.items.filter { it.name.lowercase() in names }
+    } else emptyList()
+    return ServerCopy(from, to, items, target, backup, id, conflicts)
   }
 }
 
@@ -82,6 +88,9 @@ internal class ServerLedger private constructor(private val context: Context) {
     execSQL("CREATE TABLE IF NOT EXISTS stages (job TEXT PRIMARY KEY, parent TEXT, uri TEXT, marker TEXT)")
     execSQL("""CREATE TABLE IF NOT EXISTS health (job TEXT PRIMARY KEY, login TEXT, checked INTEGER,
       damaged INTEGER, missing INTEGER, unreadable INTEGER, paths TEXT)""")
+    execSQL("""CREATE TABLE IF NOT EXISTS attempts (job TEXT PRIMARY KEY, done INTEGER, time INTEGER,
+      damaged INTEGER, missing INTEGER, unreadable INTEGER, paths TEXT)""")
+    execSQL("CREATE TABLE IF NOT EXISTS proofs (job TEXT, path TEXT, revision TEXT, time INTEGER, PRIMARY KEY(job,path))")
   }
 
   private fun insert(id: String, items: Sequence<Pair<String, LinkedItem>>) {
@@ -98,11 +107,11 @@ internal class ServerLedger private constructor(private val context: Context) {
     }
   }
 
-  fun register(id: String, copy: ServerCopy) {
+  fun register(id: String, copy: ServerCopy, manifest: Sequence<Pair<String, LinkedItem>>? = null) {
     val local = checkNotNull(copy.origin.local() ?: copy.localTarget)
     val upload = copy.localTarget == null
     val volume = if (upload) copy.target else copy.origin
-    check(volume.archiveDrive() && (volume is Location.Server || copy.backup))
+    check(if (copy.cloudUpload) manifest != null else volume.archiveDrive() && (volume is Location.Server || copy.backup))
     val place = ConnectedPlace.from("FenoX", volume)
     val account = (volume as? Location.Server)?.client?.account?.serial().orEmpty()
     val serial = checkNotNull(stamp(local.path, true))
@@ -111,7 +120,8 @@ internal class ServerLedger private constructor(private val context: Context) {
       db.execSQL("""INSERT INTO jobs(id,local,serial,address,trail,account,upload,backup,time)
         VALUES(?,?,?,?,?,?,?,?,?)""", arrayOf<Any>(id, local.path, serial, place.address, JSONArray(place.path).toString(),
         account, if (upload) 1 else 0, if (copy.backup) 1 else 0, System.currentTimeMillis()))
-      this@ServerLedger.insert(id, copy.items.asSequence().map { it.name to it })
+      this@ServerLedger.insert(id, manifest ?: copy.items.asSequence().map { it.name to it })
+      if (manifest != null) execSQL("UPDATE jobs SET scanned=1 WHERE id=?", arrayOf(id))
     }
   }
 
@@ -128,8 +138,9 @@ internal class ServerLedger private constructor(private val context: Context) {
       j.verified, count(n.hash), sum(CASE WHEN n.folder=0 THEN 1 ELSE 0 END),
       sum(CASE WHEN n.folder=0 AND n.hash IS NOT NULL AND n.trashed=0 THEN max(0,n.size) ELSE 0 END),
       min(CASE WHEN instr(n.path,'/')=0 THEN n.path END), sum(n.folder=0 AND n.trashed=0),
-      h.login IS NOT NULL,h.checked,h.damaged,h.missing,h.unreadable,h.paths
-      FROM jobs j JOIN nodes n ON j.id=n.job LEFT JOIN health h ON h.job=j.id
+      h.login IS NOT NULL,h.checked,h.damaged,h.missing,h.unreadable,h.paths,
+      a.done,a.time,a.damaged,a.missing,a.unreadable,a.paths
+      FROM jobs j JOIN nodes n ON j.id=n.job LEFT JOIN health h ON h.job=j.id LEFT JOIN attempts a ON a.job=j.id
       GROUP BY j.id ORDER BY j.time DESC""", null).use { rows ->
       buildList {
         while (rows.moveToNext()) {
@@ -137,14 +148,15 @@ internal class ServerLedger private constructor(private val context: Context) {
           if (id in active) continue
           val path = JSONArray(rows.getString(4))
           val place = ConnectedPlace(id, "FenoX", rows.getString(3), List(path.length()) { path.getString(it) })
-          val health = if (rows.isNull(16)) null else {
-            val paths = JSONArray(rows.getString(20))
-            Health(rows.getLong(16), rows.getInt(17), rows.getInt(18), rows.getInt(19),
+          fun health(index: Int) = if (rows.isNull(index)) null else {
+            val paths = JSONArray(rows.getString(index + 4))
+            Health(rows.getLong(index), rows.getInt(index + 1), rows.getInt(index + 2), rows.getInt(index + 3),
               List(paths.length()) { paths.getString(it) })
           }
           add(CopyRecord(id, File(rows.getString(1)), rows.getString(2), place, rows.getString(5),
             rows.getInt(6) != 0, rows.getInt(7) != 0, rows.getLong(8), rows.getInt(9) != 0, rows.getInt(10),
-            rows.getInt(11), rows.getLong(12), rows.getString(13), rows.getInt(14), rows.getInt(15) == 1, health))
+            rows.getInt(11), rows.getLong(12), rows.getString(13), rows.getInt(14), rows.getInt(15) == 1, health(16),
+            if (rows.isNull(21)) null else rows.getInt(21), rows.getLong(22), health(22)))
         }
       }
     }
@@ -214,6 +226,8 @@ internal class ServerLedger private constructor(private val context: Context) {
     val scheduled = login(id) != null
     db.transaction(exclusive = false) {
       delete("health", "job=?", arrayOf(id))
+      delete("attempts", "job=?", arrayOf(id))
+      delete("proofs", "job=?", arrayOf(id))
       delete("stages", "job=?", arrayOf(id))
       delete("nodes", "job=?", arrayOf(id))
       delete("jobs", "id=?", arrayOf(id))
@@ -257,8 +271,32 @@ internal class ServerLedger private constructor(private val context: Context) {
     TransferService.changed()
   }
 
+  fun proofs(id: String) = db.rawQuery("SELECT path,revision FROM proofs WHERE job=? AND time>=?",
+    arrayOf(id, (System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)).toString())).use { rows ->
+    buildMap { while (rows.moveToNext()) put(rows.getString(0), rows.getString(1)) }
+  }
+
+  fun checkpoint(id: String, count: Int, health: Health, verified: Map<String, String> = emptyMap()) {
+    db.transaction(exclusive = false) {
+      check(rawQuery("SELECT 1 FROM jobs WHERE id=? AND verified=1 AND backup=1", arrayOf(id)).use { it.moveToFirst() })
+      execSQL("INSERT OR REPLACE INTO attempts VALUES(?,?,?,?,?,?,?)", arrayOf<Any>(
+        id, count, health.time, health.damaged, health.missing, health.unreadable, JSONArray(health.paths).toString()))
+      if (verified.isNotEmpty()) compileStatement("INSERT OR REPLACE INTO proofs VALUES (?,?,?,?)").use { add ->
+        add.bindString(1, id)
+        add.bindLong(4, health.time)
+        for ((path, revision) in verified) {
+          add.bindString(2, path)
+          add.bindString(3, revision)
+          add.executeInsert()
+        }
+      }
+    }
+  }
+
   fun report(id: String, health: Health) {
     db.transaction(exclusive = false) {
+      delete("attempts", "job=?", arrayOf(id))
+      delete("proofs", "job=?", arrayOf(id))
       prepare(id)
       execSQL("UPDATE health SET checked=?,damaged=?,missing=?,unreadable=?,paths=? WHERE job=?",
         arrayOf<Any>(health.time, health.damaged, health.missing, health.unreadable, JSONArray(health.paths).toString(), id))
@@ -273,6 +311,9 @@ internal class ServerLedger private constructor(private val context: Context) {
         rows.getString(3), rows.getInt(4) != 0))
     }
   }
+
+  fun folders(id: String): List<String> = db.rawQuery("SELECT path FROM nodes WHERE job=? AND folder=1 ORDER BY path",
+    arrayOf(id)).use { rows -> buildList { while (rows.moveToNext()) add(rows.getString(0)) } }
 
   fun cleanup(id: String, entries: List<StoredCopy>) {
     db.transaction(exclusive = false) {

@@ -46,12 +46,18 @@ internal class CloudAuth(
   private var interval = 0L
   var user: String? = null
     private set
+  var account: String? = null
+    private set
 
   private fun post(endpoint: String, form: FormBody.Builder): JSONObject {
     val request = Request.Builder().url(endpoint).post(form.add("client_id", app).build()).build()
     http.newCall(request).execute().use { response ->
       if (response.code != 400 && !response.isSuccessful) throw RemoteError(response.code)
-      val result = JSONObject(response.peekBody(128 * 1024L).string())
+      val result = try {
+        JSONObject(response.peekBody(128 * 1024L).string())
+      } catch (_: org.json.JSONException) {
+        throw RemoteError(401)
+      }
       if (!response.isSuccessful && !result.has("error")) throw RemoteError(401)
       return result
     }
@@ -59,6 +65,7 @@ internal class CloudAuth(
 
   fun start(): String {
     check(secret == null)
+    account = null
     if (service == "dropbox") {
       val verifier = encode(ByteArray(64).also { SecureRandom().nextBytes(it) })
       val challenge = encode(MessageDigest.getInstance("SHA-256").digest(verifier.toByteArray()))
@@ -122,6 +129,10 @@ internal class CloudAuth(
     }
     return reply.getString("access_token").also {
       require(it.length in 1..16384 && it.all { c -> c in '!'..'~' })
+      if (service == "dropbox") {
+        val id = reply.opt("account_id") as? String
+        if (!id.isNullOrBlank() && id != "null") account = "$app:$id"
+      }
     }
   }
 }

@@ -29,6 +29,7 @@ import org.apache.commons.net.ftp.FTPSClient
 import org.xmlpull.v1.XmlPullParser
 
 class RemoteError(val status: Int) : IOException()
+internal class PendingUpload(val name: String, failure: Exception) : IOException(failure)
 
 data class RemoteEntry(
   val name: String, val directory: Boolean, val size: Long, val revision: String? = null,
@@ -71,6 +72,7 @@ internal interface RemoteFiles {
 class Remote(
   val address: String, val username: String, private val password: String, private val trusted: HostKey? = null,
   private val identity: ByteArray? = null, private val region: String = "",
+  private val cloudScope: String? = null,
 ) {
   private val endpoint = requireNotNull(runCatching { URI(address.replace(" ", "%20")) }.getOrNull())
   private val protocol = endpoint.scheme?.lowercase()
@@ -84,6 +86,7 @@ class Remote(
     require(username.none { it.isISOControl() } && password.none { it.isISOControl() })
     require(identity == null || protocol == "sftp")
     require(protocol != "cloud" || root.isEmpty() && endpoint.port == -1)
+    require(cloudScope == null || protocol == "cloud" && endpoint.host == "dropbox" && cloudScope.isNotBlank())
     require(protocol != "s3" || root.isNotEmpty())
     require(protocol != "https" || ':' !in username)
     require(protocol != "sftp" || username.isNotBlank())
@@ -114,11 +117,13 @@ class Remote(
 
   internal fun offline(place: ConnectedPlace): String {
     require(place.address == address && streams)
-    return Offline.seal(place, username, password, trusted, identity, region)
+    return Offline.seal(place, username, password, trusted, identity, region, cloudScope)
   }
 
+  internal val cloud get() = files is Cloud
   internal val account by lazy {
-    val scope = org.json.JSONArray().put(address).put(username).put(region)
+    val scope = if (cloudScope != null) org.json.JSONArray().put(address).put("oauth").put(cloudScope)
+      else org.json.JSONArray().put(address).put(username).put(region)
       .put(trusted?.key.orEmpty()).put(if (protocol == "cloud") password else "")
     java.security.MessageDigest.getInstance("SHA-256").digest(scope.toString().toByteArray())
   }
@@ -274,8 +279,26 @@ class Remote(
     } else {
       ftp(path.dropLast(1)) {
         val name = path.last()
-        if (entries().any { it.name.equals(name, ignoreCase = true) }) throw RemoteError(553)
-        verify(storeFile(name, input))
+        val temp = "FenoX-${java.util.UUID.randomUUID()}.part"
+        if (entries(true).any { it.name.equals(name, true) || it.name.equals(temp, true) }) throw RemoteError(553)
+        var sent = 0L
+        val counted = object : java.io.FilterInputStream(input) {
+          override fun read(): Int = super.read().also { if (it >= 0) sent++ }
+          override fun read(bytes: ByteArray, offset: Int, length: Int): Int =
+            super.read(bytes, offset, length).also { if (it > 0) sent += it }
+        }
+        try {
+          verify(storeFile(temp, counted))
+          check(size < 0 || sent == size)
+          synchronized(publication) {
+            val staged = entries(true)
+            check(staged.single { it.name == temp && !it.directory }.size == sent)
+            if (staged.any { it.name.equals(name, true) }) throw RemoteError(553)
+            verify(rename(temp, name))
+          }
+        } catch (error: Exception) {
+          throw PendingUpload(temp, error)
+        }
       }
     }
   }
@@ -324,11 +347,11 @@ class Remote(
     if (!success) throw RemoteError(replyCode)
   }
 
-  private fun FTPClient.entries(): List<RemoteEntry> {
+  private fun FTPClient.entries(all: Boolean = false): List<RemoteEntry> {
     var files = mlistDir()
     if (!FTPReply.isPositiveCompletion(replyCode)) files = listFiles()
     verify(FTPReply.isPositiveCompletion(replyCode))
-    return files.filter { valid(it.name) && (it.isFile || it.isDirectory) }.map {
+    return files.filter { valid(it.name) && (all || it.isFile || it.isDirectory) }.map {
       val modified = runCatching { it.timestampInstant.toEpochMilli() }.getOrDefault(0L)
       RemoteEntry(it.name, it.isDirectory, it.size, modified.takeIf { time -> time > 0 }?.toString(),
         canMove = false, modified = modified)
@@ -390,8 +413,10 @@ class Remote(
     }
   }
 
-  private companion object {
-    val http = OkHttpClient.Builder()
+  companion object {
+    internal val stage = Regex("FenoX-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}[.]part")
+    private val publication = Any()
+    private val http = OkHttpClient.Builder()
       .followRedirects(false)
       .followSslRedirects(false)
       .retryOnConnectionFailure(false)
@@ -400,10 +425,10 @@ class Remote(
       .writeTimeout(30, TimeUnit.SECONDS)
       .build()
 
-    val properties = """<propfind xmlns="DAV:"><prop><resourcetype/><getcontentlength/><getetag/><getlastmodified/></prop></propfind>"""
+    private val properties = """<propfind xmlns="DAV:"><prop><resourcetype/><getcontentlength/><getetag/><getlastmodified/></prop></propfind>"""
       .toRequestBody("application/xml; charset=utf-8".toMediaType())
 
-    fun valid(name: String): Boolean =
+    private fun valid(name: String): Boolean =
       name.isNotBlank() && name != "." && name != ".." && name.none { it == '/' || it == '\\' || it.isISOControl() }
   }
 

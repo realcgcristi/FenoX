@@ -60,6 +60,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -93,7 +94,8 @@ private class DriveTab(initial: Location, val title: String, focus: String? = nu
 }
 
 private data class DriveSelection(val drive: DriveTab, val source: Location, val files: List<LinkedItem>)
-private data class DriveTransfer(val selection: DriveSelection, val target: Location, val title: String, val move: Boolean)
+private data class DriveTransfer(val selection: DriveSelection, val target: Location, val title: String, val move: Boolean,
+  val deferred: Boolean = false)
 private data class DriveUpdate(val origin: Location, val items: List<LinkedItem>, val action: Int, val target: Location? = null)
 internal data class DriveSample(
   val origin: Location, val item: LinkedItem, val album: List<LinkedItem> = emptyList(),
@@ -111,7 +113,8 @@ internal fun ConnectedButton(path: String, labeled: Boolean = false) {
 }
 
 @Composable
-internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? = null, close: () -> Unit) {
+internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? = null,
+  upload: Pair<Location.Server, String>? = null, close: () -> Unit) {
   Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
     dismissOnBackPress = false, dismissOnClickOutside = false)) {
     DialogBars()
@@ -142,6 +145,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
     var analysis by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Pair<Location.Server, RemoteEntry>?>(null) }
     var change by remember { mutableStateOf<DriveUpdate?>(null) }
+    var trash by remember { mutableStateOf<Location.Server?>(null) }
     var send by remember { mutableStateOf<DriveTransfer?>(null) }
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -207,7 +211,10 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
             if (action.items.isEmpty()) {
               if (runCatching { action.origin.create(context, name) }.isSuccess) 1 else 0
             } else action.items.count { item ->
-              runCatching { action.origin.change(context, item, action.target, name.ifEmpty { item.name }) }.isSuccess
+              runCatching {
+                if (action.action == R.string.remote_trash) RemoteTrash(context, action.origin as Location.Server).move(item)
+                else action.origin.change(context, item, action.target, name.ifEmpty { item.name })
+              }.isSuccess
             }
           }
           val expected = action.items.size.coerceAtLeast(1)
@@ -224,6 +231,24 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
       val source = request.selection.source
       val destination = request.target
       val files = request.selection.files
+      if (request.deferred) {
+        busy = true
+        scope.launch {
+          try {
+            val transfer = ServerCopy(source, destination, files, request.title)
+            withContext(Dispatchers.IO) { transfer.hold(context) { !isActive } }
+            mark = null
+            Toast.makeText(context, R.string.connected_progress, Toast.LENGTH_SHORT).show()
+          } catch (cancelled: CancellationException) {
+            throw cancelled
+          } catch (_: Exception) {
+            Toast.makeText(context, R.string.transfer_changed, Toast.LENGTH_LONG).show()
+          } finally {
+            busy = false
+          }
+        }
+        return
+      }
       if (source.local() != null && destination.local() != null) {
         val mode = if (request.move) ClipboardMode.Cut else ClipboardMode.Copy
         val paths = files.map { File(source.local(), it.name).path }
@@ -285,7 +310,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
         verticalAlignment = Alignment.CenterVertically) {
         ToolButton(close, enabled = !busy) { Icon(Icons.Rounded.Close, stringResource(R.string.properties_close)) }
         val compact = LocalConfiguration.current.screenWidthDp < 270 + 190 * LocalConfiguration.current.fontScale
-        Text(stringResource(if (compact) R.string.tabs else R.string.connected_files), Modifier.weight(1f), style = type.titleMedium,
+        Text(upload?.second ?: stringResource(if (compact) R.string.tabs else R.string.connected_files), Modifier.weight(1f), style = type.titleMedium,
           maxLines = 1, overflow = TextOverflow.Ellipsis)
         ToolButton({ finding = true }, enabled = !busy) { Icon(Icons.Rounded.Search, stringResource(R.string.find_drives)) }
         ToolButton({ add = true }, enabled = !busy) { Icon(Icons.Rounded.Add, stringResource(R.string.new_tab)) }
@@ -322,6 +347,9 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
             if (here is Location.Server && here.client.canMove) MenuEntry(
               { Text(stringResource(R.string.sync_folders)) }, { expanded = false; pairing = true },
             )
+            if (here is Location.Server && here.client.canMove) MenuEntry(
+              { Text(stringResource(R.string.remote_trash)) }, { expanded = false; trash = here },
+            )
             if (here is Location.Server) MenuEntry(
               { Text(stringResource(R.string.connected_writes)) },
               {
@@ -357,6 +385,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
         }
       }
       if (here is Location.Server) InterruptedCopies(here)
+      else if (upload != null) InterruptedCopies(upload.first.copy(writable = false))
       if (busy) LoadingBar(Modifier.fillMaxWidth())
       BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
         @Composable
@@ -398,6 +427,11 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
           verticalAlignment = Alignment.CenterVertically) {
           ToolButton({ mark = null }, enabled = !busy) { Icon(Icons.Rounded.Close, stringResource(R.string.archive_none)) }
           Text(stringResource(R.string.selected_count, files.size), style = type.labelLarge)
+          if (upload != null && source.local() != null) PearlButton({
+            send = DriveTransfer(selected, upload.first, upload.second, move = false, deferred = true)
+          }, enabled = !busy) {
+            Text(stringResource(R.string.remote_upload) + " · " + upload.second)
+          }
           if (target != null && target.page?.writable == true && !source.same(target.location)) {
             PearlButton({ send = DriveTransfer(selected, target.location, target.label, false) }, enabled = !busy && !target.loading) {
               Text(stringResource(R.string.copy_here) + " · " + target.label.take(18))
@@ -415,13 +449,17 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
               Icon(Icons.Rounded.Edit, stringResource(R.string.action_rename))
             }
           if (canChange && files.all { it.supports(Document.FLAG_SUPPORTS_DELETE) })
-            ToolButton({ change = DriveUpdate(source, files, R.string.action_delete) }) {
+            ToolButton({
+              val action = if (RemoteTrash.supports(source, files)) R.string.remote_trash else R.string.action_delete
+              change = DriveUpdate(source, files, action)
+            }) {
               Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.action_delete))
             }
         }
       }
     }
     if (profile && here is Location.Server) SaveServer(here) { profile = false }
+    trash?.let { server -> RemoteBin(server) { trash = null; tabs.forEach { it.revision++ } } }
     if (analysis) DriveUsage(here) { analysis = false; tabs.forEach { it.revision++ } }
     editing?.let { (server, entry) ->
       ServerEditor(server, entry) { editing = null; mark = null; tabs.forEach { it.revision++ } }
@@ -440,6 +478,14 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
     send?.let { request ->
       val moving = request.move
       val local = request.selection.source.local() != null && request.target.local() != null
+      val conflicts = remember(request, target?.page) {
+        if (!request.deferred && request.selection.source.local() != null &&
+          request.target is Location.Server && request.target.client.cloud) {
+          val names = target?.takeIf { it.location == request.target }?.page?.items.orEmpty()
+            .mapTo(hashSetOf()) { it.name.lowercase() }
+          request.selection.files.filter { it.name.lowercase() in names }
+        } else emptyList()
+      }
       WindowPrompt(
         onDismissRequest = { send = null }, modifier = Modifier.popup(AlertDialogDefaults.shape),
         containerColor = AlertDialogDefaults.containerColor.panel(),
@@ -449,15 +495,30 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
             Text(stringResource(R.string.source_folder, request.selection.source.description()))
             Text(stringResource(R.string.dual_to, request.target.description()), style = type.titleMedium)
             Text(stringResource(R.string.selected_count, request.selection.files.size))
-            if (!moving && !local) {
+            if (request.deferred) {
+              Text(request.title, style = type.titleMedium)
+              Text(stringResource(R.string.transfer_interrupted) + " → " + stringResource(R.string.transfer_resume))
+              Text(stringResource(R.string.transfer_review))
+            } else if (!moving && !local) {
               Text(stringResource(R.string.connected_copy))
+              if (conflicts.isNotEmpty()) {
+                Text(stringResource(R.string.paste_conflict), color = colors.error)
+                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 180.dp)) {
+                  items(conflicts) { Text(it.name, style = type.bodySmall) }
+                }
+              }
               if (request.target.local() == null) Text(stringResource(R.string.connected_capacity))
             }
           }
         },
         dismissButton = { PearlButton({ send = null }) { Text(stringResource(R.string.delete_cancel)) } },
         confirmButton = {
-          ActionButton({ queue(request) }) { Text(stringResource(if (moving) R.string.move_here else R.string.copy_here)) }
+          if (conflicts.isEmpty()) ActionButton({ queue(request) }) {
+            Text(stringResource(if (moving) R.string.move_here else R.string.copy_here))
+          } else ActionButton({
+            val files = request.selection.files - conflicts.toSet()
+            queue(request.copy(selection = request.selection.copy(files = files)))
+          }, enabled = conflicts.size < request.selection.files.size) { Text(stringResource(R.string.paste_skip)) }
         },
       )
     }
@@ -539,11 +600,13 @@ private fun DrivePane(
 
 @Composable
 private fun DriveChange(request: DriveUpdate, close: () -> Unit, run: (String) -> Unit) {
-  val deleting = request.action == R.string.action_delete
+  val recycle = request.action == R.string.remote_trash
+  val deleting = request.action == R.string.action_delete || recycle
   val local = request.origin.local() != null
   var name by remember { mutableStateOf(request.items.singleOrNull()?.name.orEmpty()) }
   val label = when {
     !deleting -> request.action
+    recycle -> R.string.remote_trash
     local -> R.string.delete_title
     else -> R.string.connected_delete
   }
@@ -554,7 +617,11 @@ private fun DriveChange(request: DriveUpdate, close: () -> Unit, run: (String) -
     text = {
       if (deleting) Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(request.origin.description(), style = MaterialTheme.typography.titleSmall)
-        Text(if (local) stringResource(R.string.delete_message_multiple, request.items.size) else stringResource(R.string.connected_permanent))
+        Text(when {
+          recycle -> stringResource(R.string.remote_recycle)
+          local -> stringResource(R.string.delete_message_multiple, request.items.size)
+          else -> stringResource(R.string.connected_permanent)
+        })
         for (item in request.items.take(12)) Text(item.name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
         if (request.items.size > 12) Text(stringResource(R.string.selected_count, request.items.size))
       } else EntryField(name, { name = it }, Modifier.fillMaxWidth(), singleLine = true,
@@ -564,10 +631,62 @@ private fun DriveChange(request: DriveUpdate, close: () -> Unit, run: (String) -
     confirmButton = {
       ActionButton({ run(if (deleting) "" else name) },
         enabled = deleting || FileOperations.isValidName(name) && name != request.items.singleOrNull()?.name) {
-        Text(stringResource(if (deleting) R.string.action_delete else R.string.rename_confirm))
+        Text(stringResource(if (deleting) request.action else R.string.rename_confirm))
       }
     },
   )
+}
+
+@Composable
+private fun RemoteBin(server: Location.Server, close: () -> Unit) {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  val resources = LocalResources.current
+  val store = remember(server) { RemoteTrash(context.applicationContext, server) }
+  var refresh by remember { mutableIntStateOf(0) }
+  val entries by produceState<List<RemoteRemoval>?>(null, refresh) {
+    value = withContext(Dispatchers.IO) { store.list() }
+  }
+  var busy by remember { mutableStateOf(false) }
+  var failed by remember { mutableStateOf(false) }
+  var pending by remember { mutableStateOf<RemoteRemoval?>(null) }
+  fun finish(row: RemoteRemoval, remove: Boolean) {
+    if (busy) return
+    busy = true
+    failed = false
+    scope.launch {
+      try {
+        val result = withContext(Dispatchers.IO) { store.finish(row, remove) }
+        if (!remove) Toast.makeText(context, resources.getString(R.string.trash_restored, result), Toast.LENGTH_LONG).show()
+      } catch (cancel: CancellationException) {
+        throw cancel
+      } catch (_: Exception) { failed = true }
+      finally { busy = false; refresh++ }
+    }
+  }
+  com.local.filemanager.ui.viewer.Inspect(stringResource(R.string.remote_trash), server.client.address,
+    { if (!busy) close() }, { refresh++ }) {
+    if (busy || entries == null) LoadingBar(Modifier.fillMaxWidth())
+    if (!server.writable) Text(stringResource(R.string.connected_readonly))
+    if (failed) Text(stringResource(R.string.transfer_changed), color = MaterialTheme.colorScheme.error)
+    if (entries?.isEmpty() == true) Text(stringResource(R.string.empty_folder))
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp)) {
+      items(entries.orEmpty(), key = { it.id }) { row ->
+        Text((row.path + row.name).joinToString("/"))
+        Text(formatDate(row.time) + " · " + row.marker, style = MaterialTheme.typography.bodySmall)
+        Row {
+          PearlButton({ finish(row, false) }, enabled = !busy && server.writable) { Text(stringResource(R.string.restore)) }
+          PearlButton({ pending = row }, enabled = !busy && server.writable) { Text(stringResource(R.string.trash_permanent)) }
+        }
+      }
+    }
+    pending?.let { row ->
+      WindowPrompt({ pending = null }, title = { Text(stringResource(R.string.connected_delete)) },
+        text = { Text(row.name + "\n" + stringResource(R.string.connected_permanent)) },
+        confirmButton = { ActionButton({ pending = null; finish(row, true) }) { Text(stringResource(R.string.trash_permanent)) } },
+        dismissButton = { PearlButton({ pending = null }) { Text(stringResource(R.string.delete_cancel)) } })
+    }
+  }
 }
 
 @Composable

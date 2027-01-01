@@ -4,7 +4,9 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.util.AtomicFile
+import com.local.filemanager.transfer.serial
 import java.io.File
+import java.io.InputStream
 import java.lang.ref.WeakReference
 import java.net.URI
 import java.security.MessageDigest
@@ -23,6 +25,11 @@ import org.json.JSONObject
 
 internal data class OfflineReview(val files: Int, val folders: Int, val paths: List<String>)
 
+private const val uuid = "[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}"
+private val internalName = Regex("""\.fenox-(?:(?:trash-)?$uuid|(?:$uuid(?:-(?:$uuid|\d+))?|\d+)\.part)""")
+
+internal fun Location.excluded(name: String) = internalName.matches(name) || this is Location.Server && Remote.stage.matches(name)
+
 internal data class ConnectedPlace(
   val id: String,
   val name: String,
@@ -36,6 +43,8 @@ internal data class ConnectedPlace(
   val login: String = "",
   val review: OfflineReview? = null,
   val failed: Boolean = false,
+  val owner: String = "",
+  val reason: String = "",
 ) {
   val server get() = address.isNotBlank()
   val pinned get() = snapshot.isNotEmpty()
@@ -43,7 +52,7 @@ internal data class ConnectedPlace(
   fun device() = Location.Device(path.map { Uri.parse(it) })
 
   fun matches(location: Location) = when (location) {
-    is Location.Server -> location.client.address == address && location.path == path
+    is Location.Server -> location.client.address == address && location.path == path && owner == location.client.account.serial()
     is Location.Device -> !server && location.same(device())
     else -> false
   }
@@ -52,6 +61,7 @@ internal data class ConnectedPlace(
     .put("path", JSONArray(path)).put("snapshot", snapshot).put("bytes", bytes)
     .put("updated", updated).put("limit", limit).put("hours", hours).put("login", login)
     .put("review", JSONArray(review?.paths.orEmpty())).put("failed", failed)
+    .put("owner", owner).put("reason", reason)
     .put("removedFiles", review?.files).put("removedFolders", review?.folders)
 
   init {
@@ -78,7 +88,8 @@ internal data class ConnectedPlace(
       val id = UUID.randomUUID().toString()
       return when (location) {
         is Location.Device -> ConnectedPlace(id, name, "", location.trail.map { it.toString() })
-        is Location.Server -> ConnectedPlace(id, name, location.client.address, location.path)
+        is Location.Server -> ConnectedPlace(id, name, location.client.address, location.path,
+          owner = location.client.account.serial())
         is Location.Local -> error("local")
       }
     }
@@ -108,6 +119,7 @@ internal object ConnectedPlaces {
 
   private fun retire(context: Context, id: String) {
     val old = folder(context, id)
+    File(old.parentFile, "$id.etags").delete()
     val reader = readers.remove(id)
     cleanup.launch {
       while (reader?.get() != null) delay(15_000)
@@ -129,7 +141,7 @@ internal object ConnectedPlaces {
             OfflineReview(row.optInt("removedFiles", -1), row.optInt("removedFolders", -1),
               List(values.length()) { values.getString(it) })
           },
-          row.optBoolean("failed"))
+          row.optBoolean("failed"), row.optString("owner"), row.optString("reason"))
       }.getOrNull()
     }
     if (!started && entries.size == rows.length()) {
@@ -137,6 +149,7 @@ internal object ConnectedPlaces {
       val kept = entries.mapTo(hashSetOf()) { it.snapshot }
       runCatching { Picker.prune(context, kept) }
       File(context.noBackupFilesDir, "offline").listFiles()?.forEach { old ->
+        if (old.name.endsWith(".etags") && old.name.removeSuffix(".etags") !in kept) old.delete()
         if (old.name !in kept && runCatching { UUID.fromString(old.name).toString() == old.name }.getOrDefault(false)) {
           retire(context, old.name)
         }
@@ -151,9 +164,13 @@ internal object ConnectedPlaces {
     val existing = saved.firstOrNull { it.id == value.id }
     val others = saved.filter { it.id != value.id }
     if (expected != null) check(existing == expected)
+    if (existing != null && existing.server) {
+      check(existing.address == value.address && existing.path == value.path)
+      check(existing.owner == value.owner || existing.owner.isEmpty() && expected == existing)
+    }
     check(if (remove) existing == value else value.hours in listOf(0, 1, 24))
     check(value.hours == 0 || value.pinned && (!value.server || value.login.isNotBlank()))
-    check(!value.pinned || folder(context, value.snapshot).isDirectory)
+    check(remove || !value.pinned || folder(context, value.snapshot).isDirectory)
     if (!remove) require(others.none { it.name.equals(value.name, true) })
     val next = if (remove) others else listOf(value) + others
     val file = file(context)
@@ -219,6 +236,13 @@ internal object ConnectedPlaces {
     val job = currentCoroutineContext()
     val session = UUID.randomUUID().toString()
     val stage = folder(context, session)
+    val cache = if (place.address.startsWith("https:", true) && place.pinned && place.owner == expected?.owner)
+      folder(context, place.snapshot) else null
+    val etags = File(stage.parentFile, "$session.etags")
+    val prior = cache?.let { old ->
+      runCatching { JSONObject(File(old.parentFile, "${old.name}.etags").readText()) }.getOrNull()
+    }
+    val proofs = JSONObject()
     val maximum = place.limit * 1_048_576L
     var bytes = 0L
     var last = 0L
@@ -233,6 +257,7 @@ internal object ConnectedPlaces {
         val original = location.listing(context)
         for (item in original.items) {
           job.ensureActive()
+          if (location.excluded(item.name)) continue
           check(++count <= 100_000 && FileOperations.isValidName(item.name))
           val file = File(folder, item.name)
           check(file.canonicalFile == file && file.startsWith(stage))
@@ -240,19 +265,21 @@ internal object ConnectedPlaces {
             check(file.mkdir())
             copy(location.child(item), file, depth + 1)
           } else {
-            check(item.bytes <= maximum - bytes && file.createNewFile())
+            if (item.bytes > maximum - bytes) throw Offline.Limit()
+            check(file.createNewFile())
             val before = bytes
             val hash = MessageDigest.getInstance("SHA-256")
-            location.read(context, item) { input ->
+            fun write(input: InputStream) {
               file.outputStream().use { output ->
                 while (true) {
                   job.ensureActive()
                   val n = input.read(buffer)
                   if (n < 0) break
-                  check(n > 0 && n <= maximum - bytes)
+                  check(n > 0)
+                  if (n > maximum - bytes) throw Offline.Limit()
                   val now = android.os.SystemClock.elapsedRealtime()
                   if (now - last >= 100 || before == bytes) {
-                    check(stage.usableSpace > 16L * 1024 * 1024)
+                    if (stage.usableSpace <= 16L * 1024 * 1024) throw Offline.Space()
                     progress(item.name, bytes)
                     last = now
                   }
@@ -263,8 +290,23 @@ internal object ConnectedPlaces {
                 output.fd.sync()
               }
             }
+            val revision = item.remote?.revision?.takeIf { place.address.startsWith("https:", true) && item.bytes >= 0 }
+            val relative = file.relativeTo(stage).path
+            val old = if (cache != null && revision != null) File(cache, relative) else null
+            val saved = prior?.optJSONArray(relative)
+            val reused = old != null && old.isFile && old.canonicalFile == old && old.length() == item.bytes &&
+              saved != null && saved.optString(0) == revision && runCatching {
+                old.inputStream().use(::write)
+                hash.digest().serial() == saved.getString(1)
+              }.getOrDefault(false)
+            if (!reused) {
+              job.ensureActive()
+              hash.reset()
+              bytes = before
+              location.read(context, item, ::write)
+            }
             check(item.bytes < 0 || bytes - before == item.bytes)
-            val expected = hash.digest()
+            val expected = if (reused) checkNotNull(saved).getString(1) else hash.digest().serial()
             file.inputStream().use { input ->
               while (true) {
                 job.ensureActive()
@@ -273,7 +315,8 @@ internal object ConnectedPlaces {
                 hash.update(buffer, 0, n)
               }
             }
-            check(expected.contentEquals(hash.digest()))
+            check(expected == hash.digest().serial())
+            if (revision != null) proofs.put(relative, JSONArray().put(revision).put(expected))
             if (item.modified > 0) file.setLastModified(item.modified)
           }
         }
@@ -287,16 +330,20 @@ internal object ConnectedPlaces {
       synchronized(this) {
         val previous = all(context).firstOrNull { it.id == place.id }
         check(previous == expected)
-        if (missing != null && background) save(context, place.copy(review = missing, failed = false))
+        if (missing != null && background) save(context, place.copy(review = missing, failed = false, reason = ""))
         else {
+          if (proofs.length() > 0) etags.writeText(proofs.toString())
           save(context, place.copy(snapshot = session, bytes = bytes, updated = System.currentTimeMillis(),
-            review = null, failed = false))
+            review = null, failed = false, reason = ""), expected = expected)
           complete = true
         }
       }
       return true
     } finally {
-      if (!complete) stage.deleteRecursively()
+      if (!complete) {
+        stage.deleteRecursively()
+        etags.delete()
+      }
     }
   }
 }

@@ -1,13 +1,12 @@
 package com.local.filemanager.ui.home
 
-import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.os.Environment
 import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import android.content.pm.PackageManager
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
@@ -36,6 +35,12 @@ import com.local.filemanager.R
 import com.local.filemanager.data.CloudAuth
 import com.local.filemanager.data.ConnectedPlace
 import com.local.filemanager.data.Profiles
+import com.local.filemanager.data.Remote
+import com.local.filemanager.data.Offline
+import com.local.filemanager.data.GrantedItem
+import com.local.filemanager.data.granted
+import com.local.filemanager.ui.browser.DeviceFolder
+import com.local.filemanager.ui.browser.DeviceRetries
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.*
 import java.net.URI
@@ -106,8 +111,8 @@ internal fun Authorize(state: Connection, service: String, label: String) {
         if (state.address == "cloud://$service" && !state.busy) {
           dialog = false
           state.writable = changes
-          state.password = value
-          state.browse()
+          state.password = ""
+          state.browse(login = Remote(state.address, "", value, region = state.region, cloudScope = auth.account))
         }
       } catch (cancelled: kotlinx.coroutines.CancellationException) {
         throw cancelled
@@ -161,6 +166,17 @@ private const val mega = "mega.privacy.android.app"
 internal fun CloudFolders(open: (Location.Device) -> Unit) {
   val context = LocalContext.current
   var missing by remember { mutableStateOf(false) }
+  var refresh by remember { mutableIntStateOf(0) }
+  var selected by remember { mutableStateOf<GrantedItem?>(null) }
+  var removing by remember { mutableStateOf<GrantedItem?>(null) }
+  androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { refresh++ }
+  val roots by produceState(emptyList<GrantedItem>(), refresh) {
+    value = withContext(Dispatchers.IO) {
+      runCatching { context.contentResolver.granted(null, context.packageManager).items.filter {
+        it.uri.authority != "com.android.externalstorage.documents"
+      } }.getOrDefault(emptyList())
+    }
+  }
   fun unavailable() = Toast.makeText(context, R.string.provider_unavailable, Toast.LENGTH_LONG).show()
   val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
     if (result.resultCode == Activity.RESULT_OK) try {
@@ -192,6 +208,37 @@ internal fun CloudFolders(open: (Location.Device) -> Unit) {
       if (authority == null) missing = true else choose(authority)
     }) { Text("MEGA · Android") }
     PearlButton({ choose() }) { Text(stringResource(R.string.provider_add)) }
+  }
+  for (root in roots) key(root.uri) {
+    val expanded = selected == root
+    PearlButton({ selected = root.takeUnless { expanded } }, Modifier.fillMaxWidth()) {
+      Icon(Icons.Rounded.Cloud, null)
+      Text(listOfNotNull(root.provider ?: root.uri.authority, root.name).joinToString(" · "),
+        Modifier.weight(1f).padding(start = 8.dp), maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+      Icon(Icons.Rounded.ArrowDropDown, null)
+    }
+    if (expanded) {
+      val location = Location.Device(listOf(root.uri))
+      var pin by remember { mutableStateOf(false) }
+      var sending by remember { mutableStateOf<Boolean?>(null) }
+      val status by produceState(0, refresh) {
+        value = withContext(Dispatchers.IO) { context.contentResolver.access(root.uri) }
+      }
+      if (status != 0) Text(stringResource(status), style = MaterialTheme.typography.bodySmall)
+      DeviceRetries(root.uri)
+      FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        PearlButton({ open(location) }) { Text(stringResource(R.string.quick_open)) }
+        PearlButton({ pin = true }) { Text(stringResource(R.string.connected_offline)) }
+        PearlButton({ sending = false }) { Text(stringResource(R.string.device_export)) }
+        if (status == R.string.access_write) PearlButton({ sending = true }) { Text(stringResource(R.string.device_import)) }
+        PearlButton({ removing = root }) { Text(stringResource(R.string.provider_remove, root.name)) }
+      }
+      if (pin) RememberLocation(location, root.name, pin = true) { pin = false }
+      sending?.let { DeviceFolder(root.uri, root.name, it) { sending = null } }
+    }
+  }
+  removing?.let { item ->
+    Disconnect(item) { removing = null; selected = null; refresh++ }
   }
   if (missing) WindowPrompt(
     onDismissRequest = { missing = false }, title = { Text("MEGA") },
@@ -252,29 +299,46 @@ internal fun SavedServers(state: Connection) {
     entries = withContext(Dispatchers.IO) { runCatching { Profiles.list(context) }.getOrDefault(emptyList()) }
   }
   var confirm by remember { mutableStateOf<ConnectedPlace?>(null) }
+  var upload by remember { mutableStateOf<Pair<Location.Server, String>?>(null) }
   for (profile in entries) Row(verticalAlignment = Alignment.CenterVertically) {
-    PearlButton({ state.restore(profile) }, Modifier.weight(1f)) {
+    val cloud = profile.address.startsWith("cloud:", true)
+    PearlButton({ state.restore(context.applicationContext, profile) }, Modifier.weight(1f)) {
       Icon(Icons.Rounded.Lock, null)
       Column(Modifier.weight(1f).padding(start = 8.dp)) {
         Text(profile.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(profile.address, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
+    if (cloud) ToolButton({
+      scope.launch {
+        val saved = withContext(Dispatchers.IO) { runCatching { Profiles.open(context, profile) } }
+        saved.onSuccess { upload = it.copy(writable = true) to profile.name }
+          .onFailure { state.message = R.string.remote_credentials }
+      }
+    }) {
+      Icon(Icons.Rounded.Upload, stringResource(R.string.remote_upload) + " · " + profile.name)
+    }
     ToolButton({ confirm = profile }) {
-      Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.action_delete) + " · " + profile.name)
+      Icon(if (cloud) Icons.Rounded.LinkOff else Icons.Rounded.DeleteOutline,
+        stringResource(if (cloud) R.string.remote_disconnect else R.string.action_delete) + " · " + profile.name)
     }
   }
+  upload?.let { target ->
+    ConnectedFiles(Location.Local(Environment.getExternalStorageDirectory()), choose = false, upload = target) { upload = null }
+  }
   confirm?.let { profile ->
+    val cloud = profile.address.startsWith("cloud:", true)
     WindowPrompt(onDismissRequest = { confirm = null }, title = { Text(stringResource(R.string.remote_forget)) },
-      text = { Text(profile.name + "\n" + profile.address) },
+      text = { Text(profile.name + "\n" + profile.address + if (cloud) "\n" + stringResource(R.string.provider_disconnect) else "") },
       confirmButton = {
         ActionButton({
           confirm = null
           scope.launch {
             val result = withContext(Dispatchers.IO) { runCatching { Profiles.update(context, profile, remove = true) } }
-            if (result.isSuccess) entries = entries - profile else state.message = R.string.action_problem
+            if (result.isSuccess) entries = entries - profile
+            else state.message = if (result.exceptionOrNull() is Profiles.Busy) R.string.clipboard_busy else R.string.action_problem
           }
-        }) { Text(stringResource(R.string.action_delete)) }
+        }) { Text(stringResource(if (cloud) R.string.remote_disconnect else R.string.action_delete)) }
       },
       dismissButton = { PearlButton({ confirm = null }) { Text(stringResource(R.string.delete_cancel)) } })
   }
@@ -293,6 +357,10 @@ internal fun Servers(scheme: String, select: (String) -> Unit) {
   var starting by remember(type) { mutableIntStateOf(0) }
   val found = remember(type) { mutableStateMapOf<String, NsdServiceInfo>() }
   var failed by remember(type) { mutableStateOf(false) }
+  var denied by remember(type) { mutableStateOf(false) }
+  androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+    if (!Offline.denied(context)) denied = false
+  }
   var picking by remember(type) { mutableStateOf(false) }
   val scope = rememberCoroutineScope()
   var alive by remember(type) { mutableStateOf(false) }
@@ -327,9 +395,9 @@ internal fun Servers(scheme: String, select: (String) -> Unit) {
     LaunchedEffect(type, starting) { delay(12_000); searching = false }
   }
   PearlButton({
-    if (Build.VERSION.SDK_INT >= 37 &&
-      context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
-      failed = true
+    denied = Offline.denied(context)
+    if (denied) {
+      searching = false
     } else {
       failed = false
       if (!searching) { found.clear(); starting++ }
@@ -340,7 +408,8 @@ internal fun Servers(scheme: String, select: (String) -> Unit) {
     Text(stringResource(if (searching) R.string.delete_cancel else R.string.remote_nearby), Modifier.padding(start = 8.dp))
   }
   if (searching || picking) LoadingBar(Modifier.fillMaxWidth())
-  if (failed) Text(stringResource(R.string.remote_unreachable), color = MaterialTheme.colorScheme.error)
+  if (denied) Text(stringResource(R.string.remote_local), color = MaterialTheme.colorScheme.error)
+  else if (failed) Text(stringResource(R.string.remote_unreachable), color = MaterialTheme.colorScheme.error)
   else if (!searching && starting > 0 && found.isEmpty()) Text(stringResource(R.string.search_no_match))
   for ((name, service) in found.toSortedMap()) PearlButton({
     searching = false

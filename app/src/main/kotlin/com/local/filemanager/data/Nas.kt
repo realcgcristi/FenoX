@@ -13,6 +13,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.local.filemanager.transfer.ServerCopy
+import com.local.filemanager.transfer.RemoteCopies
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.transfer.stamp
 import java.io.File
@@ -28,7 +29,8 @@ import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 
 private fun ByteArray.encoded() = Base64.encodeToString(this, Base64.NO_WRAP)
-private fun Remote.account() = MessageDigest.getInstance("SHA-256").digest(username.toByteArray()).encoded()
+private fun Remote.account() = if (address.startsWith("cloud:", true)) account.encoded()
+  else MessageDigest.getInstance("SHA-256").digest(username.toByteArray()).encoded()
 
 internal data class NasPair(
   val id: String, val local: String, val identity: String, val address: String, val path: List<String>, val user: String,
@@ -65,8 +67,12 @@ internal class NasChange(
 
 internal class NasPlan(
   val pair: NasPair, val server: Location.Server, val rows: List<NasChange>, val matched: Map<String, String>,
+  val interrupted: List<NasReplacement> = emptyList(),
 )
-internal class NasResult(val copied: Int, val skipped: Int, val failed: Int)
+internal data class NasReplacement(
+  val path: String, val upload: Boolean, val backup: String, val original: String, val incoming: String,
+)
+internal class NasResult(val copied: Int, val skipped: Int, val failed: Int, val retry: Boolean = false)
 
 internal class Nas private constructor(private val context: Context) {
   private val db by lazy {
@@ -79,6 +85,9 @@ internal class Nas private constructor(private val context: Context) {
       execSQL("""CREATE TABLE IF NOT EXISTS scans (
         site TEXT, path TEXT, version TEXT, hash TEXT, saved INTEGER, PRIMARY KEY(site,path))""")
       execSQL("CREATE TABLE IF NOT EXISTS matches (pair TEXT, path TEXT, hash TEXT, PRIMARY KEY(pair,path))")
+      execSQL("""CREATE TABLE IF NOT EXISTS replacements (
+        site TEXT, local TEXT, serial TEXT, path TEXT, upload INTEGER, backup TEXT, original TEXT, incoming TEXT,
+        PRIMARY KEY(site,local,path))""")
     }
   }
   private val mutex = Mutex()
@@ -100,6 +109,61 @@ internal class Nas private constructor(private val context: Context) {
   }
 
   private fun current(pair: NasPair) = pairs().firstOrNull { it.id == pair.id }
+
+  fun interrupted(server: Location.Server): List<String> {
+    val site = NasPair("", "", "", server.client.address, server.path, server.client.account()).site
+    return db.rawQuery("SELECT DISTINCT local FROM replacements WHERE site=?", arrayOf(site)).use { rows ->
+      buildList { while (rows.moveToNext()) add(rows.getString(0)) }
+    }
+  }
+
+  private fun pending(pair: NasPair) = db.rawQuery(
+    "SELECT path,upload,backup,original,incoming,serial FROM replacements WHERE site=? AND local=?",
+    arrayOf(pair.site, pair.local)).use { rows ->
+    buildList {
+      while (rows.moveToNext()) {
+        check(rows.getString(5) == pair.identity)
+        add(NasReplacement(rows.getString(0), rows.getInt(1) != 0, rows.getString(2), rows.getString(3), rows.getString(4)))
+      }
+    }
+  }
+
+  private fun resolved(pair: NasPair, row: NasReplacement) {
+    check(db.delete("replacements", "site=? AND local=? AND path=? AND backup=?",
+      arrayOf(pair.site, pair.local, row.path, row.backup)) == 1)
+    changes.update { it + 1 }
+  }
+
+  private suspend fun recover(pair: NasPair, target: Location, row: NasReplacement) {
+    val name = row.path.substringAfterLast('/')
+    val items = target.listing(context).items
+    val file = items.singleOrNull { it.name == name }
+    val saved = items.singleOrNull { it.name == row.backup }
+    if (file != null) {
+      val value = hash(target, file)
+      check(value == row.original || value == row.incoming)
+      if (value == row.incoming && current(pair) != null) record(pair, mapOf(row.path to value))
+    } else {
+      check(saved != null && previous.matches(saved.name) && hash(target, saved) == row.original)
+      target.change(context, saved, target, name)
+      val restored = target.listing(context).items.single { it.name == name }
+      check(hash(target, restored) == row.original)
+    }
+    resolved(pair, row)
+  }
+
+  suspend fun recover(plan: NasPlan, row: NasReplacement, keep: Boolean) = mutex.withLock {
+    val pair = plan.pair
+    val local = File(pair.local)
+    check(identity(local) == pair.identity && plan.server.writable && pair.matches(plan.server))
+    check(row in pending(pair))
+    if (keep) resolved(pair, row) else {
+      val path = row.path.split('/')
+      check(path.all { FileOperations.isValidName(it) })
+      val target = directory(if (row.upload) plan.server else Location.Local(local), path, false)
+      recover(pair, target, row)
+    }
+  }
   private fun identity(folder: File): String {
     val repository = FileRepository(context)
     check(folder != repository.root && folder.startsWith(repository.root) && folder.canonicalFile == folder)
@@ -146,6 +210,7 @@ internal class Nas private constructor(private val context: Context) {
 
   suspend fun save(plan: NasPlan, hours: Int, auto: Boolean, charging: Boolean): NasPlan = mutex.withLock {
     val pair = plan.pair
+    check(pending(pair).isEmpty())
     require(hours in listOf(0, 1, 24) && pair.matches(plan.server))
     check(identity(File(pair.local)) == pair.identity && plan.server.writable)
     val login = if (hours == 0) "" else plan.server.client.offline(pair.place())
@@ -204,6 +269,8 @@ internal class Nas private constructor(private val context: Context) {
     val pair = pairs().firstOrNull { it.matches(server) && it.local == folder.path }
       ?: NasPair(UUID.randomUUID().toString(), folder.path, serial, server.client.address, server.path, server.client.account())
     check(pair.identity == serial)
+    val unresolved = pending(pair)
+    if (unresolved.isNotEmpty()) return@withLock NasPlan(pair, server, emptyList(), emptyMap(), unresolved)
     val job = currentCoroutineContext()
     val matched = mutableMapOf<String, String>()
     val rows = mutableListOf<NasChange>()
@@ -232,7 +299,9 @@ internal class Nas private constructor(private val context: Context) {
     }
     var tick = 0L
     fun children(location: Location?): List<LinkedItem> {
-      val items = location?.listing(context, false)?.items.orEmpty().filterNot { previous.matches(it.name) }
+      val items = location?.listing(context, false)?.items.orEmpty().filterNot {
+        previous.matches(it.name) || location is Location.Server && Remote.stage.matches(it.name)
+      }
         .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
       for (i in 1 until items.size) check(!items[i].name.equals(items[i - 1].name, true))
       return items
@@ -345,24 +414,34 @@ internal class Nas private constructor(private val context: Context) {
       to.create(context, source.name)
       return "directory"
     }
-    if (previous != null) {
-      check(hash(to, previous) == if (upload) row.right else row.left)
+    val replacement = previous?.let {
+      val original = checkNotNull(if (upload) row.right else row.left)
+      check(hash(to, it) == original)
+      NasReplacement(row.relative, upload, checkNotNull(row.backup), original, checkNotNull(expected))
+    }
+    if (replacement != null) {
       job.ensureActive()
-      to.change(context, previous, to, checkNotNull(row.backup))
+      val pair = plan.pair
+      db.execSQL("INSERT INTO replacements VALUES(?,?,?,?,?,?,?,?)", arrayOf<Any>(
+        pair.site, pair.local, pair.identity, replacement.path, upload, replacement.backup, replacement.original, replacement.incoming))
+      changes.update { it + 1 }
     }
     try {
+      if (replacement != null) to.change(context, checkNotNull(previous), to, replacement.backup)
       val operation = ServerCopy(from, to, listOf(source), plan.pair.target)
       val result = operation.execute(context, { !job.isActive }) { }
+      operation.failure?.let { throw it }
       check(result.pastedCount == 1 && result.verified)
       val copied = to.listing(context).items.single { it.name == source.name }
       check(hash(to, copied) == expected)
+      if (replacement != null) {
+        if (current(plan.pair) != null) record(plan.pair, mapOf(row.relative to replacement.incoming))
+        resolved(plan.pair, replacement)
+      }
       return checkNotNull(expected)
     } catch (e: Exception) {
-      if (previous != null) withContext(NonCancellable) {
-        runCatching {
-          val saved = to.listing(context).items.single { it.name == row.backup }
-          to.change(context, saved, to, source.name)
-        }
+      if (replacement != null) withContext(NonCancellable) {
+        runCatching { recover(plan.pair, to, replacement) }
       }
       throw e
     }
@@ -374,9 +453,11 @@ internal class Nas private constructor(private val context: Context) {
     val pair = plan.pair
     val job = currentCoroutineContext()
     val known = current(pair)
+    check(plan.interrupted.isEmpty() && pending(pair).isEmpty())
     check(known == pair || known == null && pair.last == 0L && !scheduled)
     val hashes = mutableMapOf<String, String>()
     var failed = 0
+    var retry = false
     var complete = false
     try {
       for (row in plan.rows) {
@@ -389,6 +470,7 @@ internal class Nas private constructor(private val context: Context) {
           hashes[row.relative] = transfer(plan, row, upload)
         } catch (e: Exception) {
           job.ensureActive()
+          if (RemoteCopies.transient(e)) retry = true
           failed++
         }
       }
@@ -406,18 +488,19 @@ internal class Nas private constructor(private val context: Context) {
       }
       if (hashes.isNotEmpty()) TransferService.changed()
     }
-    NasResult(hashes.size, plan.rows.size - hashes.size - failed, failed)
+    NasResult(hashes.size, plan.rows.size - hashes.size - failed, failed, retry)
   }
 
-  suspend fun background(id: String) {
-    val pair = pairs().firstOrNull { it.id == id && it.hours > 0 } ?: return
+  suspend fun background(id: String): Boolean {
+    val pair = pairs().firstOrNull { it.id == id && it.hours > 0 } ?: return false
     try {
+      check(!Offline.denied(context) || !Offline.local(pair.address))
       val server = (Offline.source(pair.place()) as Location.Server).copy(writable = true)
       val plan = preview(File(pair.local), server) {}
-      if (plan.pair != pair) return
+      check(plan.pair == pair && plan.interrupted.isEmpty())
       val choices = if (pair.automatic && pair.reviewed) plan.rows.filter { it.fresh }
         .associate { it.relative to (it.local != null) } else emptyMap()
-      apply(plan, choices, true) {}
+      return apply(plan, choices, true) {}.retry
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
@@ -438,12 +521,11 @@ class NasWorker(context: Context, args: WorkerParameters) : CoroutineWorker(cont
   override suspend fun doWork() = withContext(Dispatchers.IO) {
     val id = inputData.getString("pair") ?: return@withContext Result.success()
     try {
-      Nas.get(applicationContext).background(id)
-      Result.success()
+      if (Nas.get(applicationContext).background(id) && runAttemptCount < 2) Result.retry() else Result.success()
     } catch (e: CancellationException) {
       throw e
-    } catch (_: Exception) {
-      if (runAttemptCount < 2) Result.retry() else Result.success()
+    } catch (error: Exception) {
+      if (runAttemptCount < 2 && RemoteCopies.transient(error)) Result.retry() else Result.success()
     }
   }
 }

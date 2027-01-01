@@ -109,7 +109,7 @@ private data class Change(val items: List<TrashItem>, val restore: Boolean, val 
     val completed = items.mapNotNull { item ->
       if (TransferService.inUse(item.path)) return@mapNotNull null
       runCatching {
-        if (restore) Trash.restore(repository.context, item, folder)?.absolutePath
+        if (restore) Trash.restore(repository.context, item, folder, allowPartial = true)?.absolutePath
         else item.path.takeIf { Trash.delete(repository.context, item) }
       }.getOrNull()
     }
@@ -155,8 +155,12 @@ fun TrashScreen(onBack: () -> Unit) {
   }
   BackHandler(selecting || query.isNotEmpty()) { leave() }
 
-  fun refresh(change: Change? = null) {
+  fun refresh(change: Change? = null, confirmed: Boolean = false) {
     if (busy) return
+    if (!confirmed && change?.restore == true && change.items.any { it.partial }) {
+      pending = change
+      return
+    }
     busy = true
     scope.launch {
       val completed = withContext(Dispatchers.IO) { change?.apply(repository).orEmpty() }
@@ -324,6 +328,7 @@ fun TrashScreen(onBack: () -> Unit) {
                 Column {
                   Text(parent, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                   Text(date, style = MaterialTheme.typography.bodySmall)
+                  if (item.partial) Text(stringResource(R.string.trash_partial), color = MaterialTheme.colorScheme.error)
                   val label = stringResource(R.string.trash_restore_item, target)
                   if (item.id in backups) Icon(Icons.Rounded.Undo, stringResource(R.string.editor_undo), Modifier.size(18.dp))
                   if (!selecting) HomeButton(
@@ -357,6 +362,7 @@ fun TrashScreen(onBack: () -> Unit) {
   options?.let { item ->
     BrowserSheet(File(item.path).name, { options = null }) {
       Detail(item.path)
+      if (item.partial) Detail(stringResource(R.string.trash_partial))
       TrashPreview(item)
       Option(R.string.select_item, Icons.Rounded.SelectAll) { options = null; toggle(item) }
       Option(R.string.restore, Icons.Rounded.RestoreFromTrash) {
@@ -393,6 +399,8 @@ fun TrashScreen(onBack: () -> Unit) {
         }
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
           Text(message)
+          if (change.items.any { it.partial }) Text(stringResource(R.string.trash_partial),
+            color = MaterialTheme.colorScheme.error)
           val affected = change.items.count { it.id in backups }
           if (!change.restore && affected > 0) Text(stringResource(R.string.trash_undo_warning, affected),
             color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.titleSmall)
@@ -410,7 +418,7 @@ fun TrashScreen(onBack: () -> Unit) {
           enabled = !busy,
           onClick = {
             pending = null
-            refresh(change)
+            refresh(change, confirmed = true)
           },
         ) { Text(stringResource(if (change.restore) action else R.string.trash_permanent)) }
       },

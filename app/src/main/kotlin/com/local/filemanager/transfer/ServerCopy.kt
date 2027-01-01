@@ -24,15 +24,20 @@ internal class ServerCopy(
   val label: String,
   val backup: Boolean = false,
   restored: String? = null,
+  val conflicts: List<LinkedItem> = emptyList(),
 ) {
   @Volatile var ticket: String? = restored
     private set
   @Volatile var interrupted = false
   val retry = restored != null
   val localTarget = target.local()
+  val cloudUpload = !backup && origin.local() != null && target is Location.Server && target.client.cloud && target.writable
+  private var skip = false
   @Volatile var budget: Budget? = null
   var throttle: ((Int) -> Unit)? = null
   @Volatile var shortage: Space? = null
+  var failure: Exception? = null
+    private set
   @Volatile private var reading: Closeable? = null
   @Volatile private var writing: Closeable? = null
 
@@ -41,10 +46,12 @@ internal class ServerCopy(
     fun staging(path: String) = path in temporary
   }
 
-  fun enqueue(context: Context): Boolean {
+  fun enqueue(context: Context, skipConflicts: Boolean? = null): Boolean {
     if (items.isEmpty() || origin.same(target)) return false
+    if (conflicts.isNotEmpty() && skipConflicts == null) return false
+    skip = skipConflicts == true
     val volume = if (origin.local() != null) target else if (localTarget != null) origin else null
-    if (ticket == null && volume?.archiveDrive() == true && (backup || volume is Location.Server)) {
+    if (ticket == null && (cloudUpload || volume?.archiveDrive() == true && (backup || volume is Location.Server))) {
       ticket = UUID.randomUUID().toString()
     }
     val paths = items.map { item -> origin.local()?.let { File(it, item.name).path } ?: item.name }
@@ -52,9 +59,19 @@ internal class ServerCopy(
       localTarget ?: File(label), server = this)
   }
 
-  fun record(context: Context) {
+  fun hold(context: Context, cancelled: () -> Boolean) {
+    check(cloudUpload && ticket == null && items.isNotEmpty())
+    ticket = UUID.randomUUID().toString()
+    record(context, cancelled)
+    TransferService.changed()
+  }
+
+  fun record(context: Context, cancelled: () -> Boolean = { false }) {
     if (backup) checkNotNull(ticket)
-    if (!retry) ticket?.let { ServerLedger.get(context).register(it, this) }
+    if (!retry) ticket?.let {
+      val manifest = if (cloudUpload) Session(context, cancelled) {}.capture() else null
+      ServerLedger.get(context).register(it, this, manifest)
+    }
   }
 
   fun finish(context: Context, result: PasteResult) {
@@ -69,6 +86,7 @@ internal class ServerCopy(
   fun notice(context: Context, result: PasteResult) {
     val label = when {
       result.stopped -> context.getString(R.string.transfer_cancelled)
+      cloudUpload && result.failed.isNotEmpty() -> context.getString(R.string.transfer_interrupted)
       else -> context.getString(R.string.connected_finished, result.pastedCount, result.skipped.size, result.failed.size)
     }
     Toast.makeText(context, label, Toast.LENGTH_LONG).show()
@@ -104,6 +122,17 @@ internal class ServerCopy(
 
     private fun ready() = check(!cancelled())
 
+    fun capture(): Sequence<Pair<String, LinkedItem>> {
+      val current = page(origin).items.toHashSet()
+      val names = hashSetOf<String>()
+      val steps = mutableListOf<Step>()
+      for (item in items) {
+        check(item in current && names.add(item.name.lowercase()))
+        scan(origin, item, steps)
+      }
+      return steps.asSequence().map { ready(); it.path to it.item }
+    }
+
     private fun clean(target: Location.Device, id: String) {
       val (parent, uri, marker) = ledger.partial(id) ?: return
       check(parent.authority == target.folder.authority && DocumentsContract.getTreeDocumentId(parent) == target.tree)
@@ -125,15 +154,15 @@ internal class ServerCopy(
       }
       val child = location.child(item)
       check(!child.same(target))
-      val page = page(child)
+      val children = page(child).items.filterNot { child.excluded(it.name) }
       if (backup && child is Location.Local) {
         val listed = checkNotNull(child.directory.list()).filterNot { it.startsWith('.') }
-        check(listed.toSet() == page.items.mapTo(hashSetOf()) { it.name })
+        check(listed.toSet() == children.mapTo(hashSetOf()) { it.name })
       }
       val siblings = HashSet<String>()
-      for (entry in page.items) volume.inspect(entry.name, entry.bytes, siblings)
+      for (entry in children) volume.inspect(entry.name, entry.bytes, siblings)
       check(volume.budget().problem?.blocks != true)
-      for (entry in page.items) scan(child, entry, steps, "$path/${entry.name}", depth + 1)
+      for (entry in children) scan(child, entry, steps, "$path/${entry.name}", depth + 1)
     }
 
     private fun publish(item: LinkedItem, checking: Boolean = false, force: Boolean = false) {
@@ -345,13 +374,18 @@ internal class ServerCopy(
       val destination = page(target)
       check(destination.writable && !origin.same(target))
       val names = destination.items.associateTo(hashMapOf()) { it.name.lowercase() to it.name }
+      val reviewed = conflicts.mapTo(hashSetOf()) { it.name.lowercase() }
+      if (cloudUpload) {
+        val roots = items.mapTo(hashSetOf()) { it.name.lowercase() }
+        check(destination.items.filter { it.name.lowercase() in roots } == conflicts)
+      }
       val current = page(origin).items.toHashSet()
       val resuming = retry && ledger.scanned(checkNotNull(ticket))
       for (item in items) {
         if (cancelled()) break
         val existing = names.put(item.name.lowercase(), item.name)
         if (existing != null) {
-          if (existing != item.name) {
+          if (existing != item.name && !skip) {
             shortage = Space(0L, 0L, null, false, Obstacle(R.string.copy_case, item.name))
             return PasteResult(failed = items.map { PasteFailure(it.name, PasteIssue.Failed) })
           }
@@ -365,7 +399,8 @@ internal class ServerCopy(
           val steps = mutableListOf<Step>()
           scan(origin, item, steps)
           plan[item] = steps
-        } catch (_: Exception) {
+        } catch (error: Exception) {
+          failure = error
           failed += PasteFailure(item.name, PasteIssue.Changed)
         }
       }
@@ -393,6 +428,10 @@ internal class ServerCopy(
       val before = localTarget?.let { checkNotNull(stamp(it.path, true)) }
       for ((root, steps) in plan) {
         if (cancelled()) break
+        if (skip && root.name.lowercase() in reviewed) {
+          skipped += root.name
+          continue
+        }
         index++
         try {
           val directories = hashMapOf(origin to target)
@@ -402,7 +441,8 @@ internal class ServerCopy(
             val directory = directories.getValue(step.location)
             if (step.item.folder) {
               step.location.current(context, step.item)
-              val existing = if (step.path in prior) page(directory).items.singleOrNull { it.name == step.item.name } else null
+              val existing = if (step.path in prior && (!cloudUpload || root.name.lowercase() in reviewed))
+                page(directory).items.singleOrNull { it.name == step.item.name } else null
               val next = if (existing == null) directory.create(context, step.item.name) else directory.child(existing)
               if (backup && next is Location.Device) {
                 check(page(directory).items.single { it.grant?.uri == next.folder }.name == step.item.name)
@@ -412,7 +452,8 @@ internal class ServerCopy(
           }
           completed += root.name
           if (localTarget != null) destinations += File(localTarget, root.name).path
-        } catch (_: Exception) {
+        } catch (error: Exception) {
+          failure = error
           if (!cancelled()) failed += PasteFailure(root.name, PasteIssue.Failed)
         }
       }
