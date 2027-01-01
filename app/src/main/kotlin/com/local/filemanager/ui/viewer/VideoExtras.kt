@@ -37,12 +37,14 @@ internal data class Frames(
   val fps: Int = 8,
   val edge: Int = 360,
   val grid: Int = 3,
+  val rows: Int = 3,
+  val labels: Boolean = true,
 ) {
   val maximum get() = 80_000L / fps
   fun count(duration: Long) = ((duration * fps + 999) / 1000).coerceIn(1, 80).toInt()
   fun valid(duration: Long) = when (type) {
     VideoOutput.Gif -> duration in 1..maximum && count(duration) > 1
-    VideoOutput.Sheet -> duration >= grid * grid
+    VideoOutput.Sheet -> duration >= grid * rows
     else -> true
   }
 }
@@ -73,8 +75,10 @@ internal fun FrameSettings(set: Frames, duration: Long, change: (Frames) -> Unit
     choices(listOf(5, 8, 10, 12, 15), set.fps, Int::toString) { change(set.copy(fps = it)) }
     choices(listOf(240, 360, 480), set.edge, { "$it px" }) { change(set.copy(edge = it)) }
   } else if (set.type == VideoOutput.Sheet) {
-    Detail(stringResource(R.string.video_frames) + " " + (set.grid * set.grid))
-    choices(listOf(2, 3, 4, 5), set.grid, { it.toString() + " × " + it }) { change(set.copy(grid = it)) }
+    Detail(stringResource(R.string.video_frames) + " " + (set.grid * set.rows))
+    choices((2..6).toList(), set.grid, { "$it ×" }) { change(set.copy(grid = it)) }
+    choices((1..6).toList(), set.rows, { "× $it" }) { change(set.copy(rows = it)) }
+    com.local.filemanager.ui.player.MediaSetting(R.string.studio_labels, set.labels, { change(set.copy(labels = it)) })
   }
 }
 
@@ -116,11 +120,11 @@ internal suspend fun Frames.export(
   val gif = type == VideoOutput.Gif
   val sheet = type == VideoOutput.Sheet
   val cells = if (sheet) grid else 1
-  val frames = if (sheet) grid * grid else if (gif) count(duration) else 1
+  val frames = if (sheet) grid * rows else if (gif) count(duration) else 1
   val limit = when (type) {
     VideoOutput.Frame -> 4096
     VideoOutput.Gif -> edge
-    VideoOutput.Sheet -> 1800 / cells
+    VideoOutput.Sheet -> 2160 / maxOf(cells, rows)
     else -> error("output")
   }
   source.inspect {
@@ -154,15 +158,15 @@ internal suspend fun Frames.export(
             val width = minOf(longest, (longest * ratio).roundToInt()).coerceAtLeast(1)
             val height = minOf(longest, (longest / ratio).roundToInt()).coerceAtLeast(1)
             val direct = !sheet && !gif && turns == 0 && w == width && h == height
-            val image = if (direct) bitmap else buffer ?: Bitmap.createBitmap(width * cells, height * cells,
+            val image = if (direct) bitmap else buffer ?: Bitmap.createBitmap(width * cells, height * if (sheet) rows else 1,
               Bitmap.Config.ARGB_8888).also { buffer = it }
             if (!direct) {
               val canvas = Canvas(image)
               val cw = image.width.toFloat() / cells
-              val ch = image.height.toFloat() / cells
+              val ch = image.height.toFloat() / if (sheet) rows else 1
               val cell = RectF(0f, 0f, cw, ch).apply { offset(cw * (i % cells), ch * (i / cells)) }
               draw(canvas, bitmap, cell, turns, pixels)
-              if (sheet) {
+              if (sheet && labels) {
                 val label = timestamp(ms)
                 caption.textSize = minOf(27f, cw / (label.length * .72f), ch * .16f)
                 val space = caption.textSize * .3f
