@@ -3,10 +3,13 @@ package com.local.filemanager.ui.settings
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.Environment
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +29,7 @@ import com.local.filemanager.ui.home.WindowDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.ui.browser.Destination
 import com.local.filemanager.ui.home.StorageAccess
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.AquaCheck
@@ -33,6 +37,7 @@ import com.local.filemanager.ui.theme.BorderButton
 import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.LoadingBar
 import com.local.filemanager.ui.theme.PearlButton
+import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -55,6 +60,9 @@ internal fun Setup(close: () -> Unit) {
   var access by remember { mutableStateOf(false) }
   val file = incoming
   val summary = report
+  val portable = Section.Assignments in selected
+  var picking by remember(file, portable) { mutableStateOf(false) }
+  var review by remember(file, portable) { mutableStateOf<Relink?>(null) }
 
   fun notify(message: Int) = Toast.makeText(context, message, Toast.LENGTH_LONG).show()
   fun task(failure: Int, block: suspend () -> Unit) {
@@ -119,6 +127,17 @@ internal fun Setup(close: () -> Unit) {
       notify(R.string.bookmark_added)
     }
   }
+  if (picking) {
+    Destination(review?.folder?.path ?: Environment.getExternalStorageDirectory().path,
+      { picking = false }, source = true) { path ->
+      picking = false
+      review = null
+      task(R.string.action_problem) {
+        review = withContext(Dispatchers.IO) { context.preview(File(path), file) }
+      }
+    }
+    return
+  }
   Dialog(::back, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
     DialogBars()
     val title = when {
@@ -170,7 +189,27 @@ internal fun Setup(close: () -> Unit) {
                   val examples = file?.samples?.get(part)
                   if (examples != null && examples.isEmpty()) continue
                   Group(part, file, part in selected, !busy) { on ->
-                    selected = if (on) selected + part else selected - part
+                    selected = when {
+                      on && part == Section.Assignments -> selected + Section.Tags + part
+                      on -> selected + part
+                      part == Section.Tags -> selected - part - Section.Assignments
+                      else -> selected - part
+                    }
+                  }
+                }
+              }
+              if (portable) {
+                BorderButton({ picking = true }, Modifier.fillMaxWidth(), enabled = !busy) {
+                  Text(review?.folder?.path ?: stringResource(R.string.tag_root))
+                }
+                review?.let { preview ->
+                  Text(stringResource(R.string.setup_count, stringResource(R.string.verify_passed), preview.rows.size))
+                  if (preview.skipped > 0) Text(stringResource(R.string.setup_skipped, preview.skipped))
+                  LazyColumn(Modifier.fillMaxWidth().heightIn(max = 192.dp)) {
+                    items(preview.rows, key = { it.path }) { row ->
+                      Text(row.path + " · " + row.tags.joinToString(), Modifier.padding(vertical = 4.dp),
+                        style = MaterialTheme.typography.bodyMedium)
+                    }
                   }
                 }
               }
@@ -179,14 +218,15 @@ internal fun Setup(close: () -> Unit) {
               ActionButton({
                 val parts = selected
                 if (file == null) task(R.string.setup_failed) {
-                  val bytes = withContext(Dispatchers.IO) { context.export(parts) }
+                  val bytes = withContext(Dispatchers.IO) { context.export(parts, review) }
                   pending = bytes
                   create.launch("FenoX-setup.json")
                 } else task(R.string.setup_incomplete) {
-                  report = withContext(Dispatchers.IO) { file.restore(context, parts) }
+                  report = withContext(Dispatchers.IO) { file.restore(context, parts, review) }
                   incoming = null
                 }
-              }, Modifier.fillMaxWidth(), enabled = !busy && selected.isNotEmpty()) {
+              }, Modifier.fillMaxWidth(), enabled = !busy && selected.isNotEmpty() &&
+                (!portable || review?.rows?.isNotEmpty() == true)) {
                 Text(stringResource(if (file == null) R.string.setup_export else R.string.setup_apply))
               }
               if (file == null) {

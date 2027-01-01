@@ -61,6 +61,14 @@ internal class Tags private constructor(context: Context) {
     }
   }
 
+  @Synchronized
+  fun attach(name: String, paths: Set<String>): Int {
+    val tag = tags.value.singleOrNull { it.name.equals(name, true) && it.picker == null } ?: return 0
+    val added = paths - tag.paths
+    if (added.isNotEmpty()) assign(tag.id, added, true)
+    return added.size
+  }
+
   fun moved(paths: Map<String, String>) = remap(paths)
 
   fun removed(paths: Collection<String>) = remap(paths.associateWith { null })

@@ -12,6 +12,7 @@ import com.local.filemanager.R
 import com.local.filemanager.data.ConnectedPlace
 import com.local.filemanager.data.ConnectedPlaces
 import com.local.filemanager.data.FileOperations
+import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.HomeLayout
 import com.local.filemanager.data.Location
 import com.local.filemanager.data.Pattern
@@ -22,6 +23,10 @@ import com.local.filemanager.data.Tags
 import com.local.filemanager.data.ThemeMode
 import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.data.Trash
+import com.local.filemanager.data.ordinary
+import com.local.filemanager.data.stamp
+import com.local.filemanager.data.tagged
+import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.analysis.Query
 import com.local.filemanager.ui.analysis.filters
 import com.local.filemanager.ui.browser.Pick
@@ -30,10 +35,12 @@ import com.local.filemanager.ui.browser.Tool
 import com.local.filemanager.ui.home.HomeCategory
 import com.local.filemanager.ui.theme.accents
 import com.local.filemanager.ui.theme.glassColors
+import com.local.filemanager.ui.viewer.calculate
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.StringReader
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -43,7 +50,8 @@ internal enum class Section(val title: Int, val note: Int = 0) {
   Appearance(R.string.setup_appearance),
   Toolbar(R.string.setup_tools),
   Options(R.string.setup_options),
-  Tags(R.string.setup_tags, R.string.setup_tags_note),
+  Tags(R.string.setup_tags),
+  Assignments(R.string.tag_files, R.string.tag_files_note),
   Folders(R.string.smart_folders, R.string.setup_folders_note),
   Presets(R.string.setup_presets),
   Workspaces(R.string.workspaces),
@@ -90,11 +98,15 @@ private fun relative(path: String): String {
   return path.substring(root.path.length + 1)
 }
 
-private fun local(value: String): File {
-  if (value == ".") return root
+private fun validate(value: String) {
   require(value.length in 1..4096 && value.none(Char::isISOControl) && '\\' !in value)
   val parts = value.split('/')
   require(parts.size <= 128 && parts.all { it != "." && it != ".." && FileOperations.isValidName(it) })
+}
+
+private fun local(value: String): File {
+  if (value == ".") return root
+  validate(value)
   val folder = File(root, value)
   require(folder.startsWith(root) && folder.canonicalFile == folder)
   require(!Trash.reserved(folder.path) && !FileOperations.staging(folder.path))
@@ -174,7 +186,55 @@ private fun JSONObject.workspace(export: Boolean): JSONObject {
   return state.put("views", options)
 }
 
-internal fun Context.export(parts: Set<Section>): ByteArray {
+internal data class Assignment(val path: String, val hash: String, val tags: List<String>)
+internal class Relink(val folder: File, val rows: List<Assignment>, val skipped: Int)
+
+private suspend fun File.fingerprint(): String {
+  val before = checkNotNull(tagged(path)).stamp()
+  check(!TransferService.inUse(path))
+  val hash = calculate(this, listOf("SHA-256")) {}.getValue("SHA-256")
+  check(tagged(path)?.stamp() == before)
+  return hash
+}
+
+internal suspend fun Context.preview(folder: File, incoming: SetupFile?): Relink {
+  require(FileRepository(this).hasStorageAccess() && folder.ordinary(root) && folder.isDirectory && "/." !in folder.path)
+  val tags = Tags.get(this).all.value
+  val paths = linkedMapOf<String, MutableList<String>>()
+  val current = tags.associateByTo(sortedMapOf(String.CASE_INSENSITIVE_ORDER)) { it.name }
+  val rows = incoming?.assignments ?: run {
+    for (tag in tags) for (path in tag.paths) {
+      val file = File(path)
+      if (file != folder && file.startsWith(folder) && tagged(path) != null) {
+        paths.getOrPut(file.relativeTo(folder).path) { mutableListOf() }.add(tag.name)
+      }
+    }
+    require(paths.size <= 1024)
+    paths.map { (path, names) -> Assignment(path, "", names) }
+  }
+  var skipped = 0
+  val matches = rows.mapNotNull { row ->
+    val file = File(folder, row.path)
+    val names = if (incoming == null) row.tags else row.tags.filter { name ->
+      val existing = current[name]
+      existing == null || existing.picker == null && file.path !in existing.paths
+    }
+    val verified = try {
+      if (names.isEmpty() || !file.ordinary(folder)) null else file.fingerprint()
+    } catch (cancel: CancellationException) { throw cancel }
+    catch (_: Exception) { null }
+    if (verified == null || incoming != null && verified != row.hash) {
+      skipped += row.tags.size
+      null
+    } else {
+      skipped += row.tags.size - names.size
+      Assignment(row.path, verified, names)
+    }
+  }
+  return Relink(folder, matches, skipped)
+}
+
+internal fun Context.export(parts: Set<Section>, review: Relink? = null): ByteArray {
   require(parts.isNotEmpty())
   val prefs = SettingsStore.get(this)
   val layout = prefs.home.value
@@ -202,6 +262,9 @@ internal fun Context.export(parts: Set<Section>): ByteArray {
     val tags = Tags.get(this).all.value
     if (Section.Tags in parts) out.put(Section.Tags.name, JSONArray(tags.map {
       JSONObject().put("name", it.name).put("color", it.color)
+    }))
+    if (Section.Assignments in parts) out.put(Section.Assignments.name, JSONArray(requireNotNull(review).rows.map {
+      JSONObject().put("path", it.path).put("hash", it.hash).put("tags", JSONArray(it.tags))
     }))
     if (Section.Folders in parts) {
       val names = tags.associate { it.id to it.name }
@@ -274,6 +337,17 @@ internal class SetupFile private constructor(data: JSONObject) {
     it.keys("name", "color")
     it.text("name").label() to it.number("color", 0..7)
   }
+  val assignments = data.rows(Section.Assignments, 1024).map {
+    it.keys("path", "hash", "tags")
+    val path = it.text("path")
+    validate(path)
+    require(!path.startsWith('.') && "/." !in path)
+    val hash = it.text("hash")
+    require(hash.length == 64 && hash.all { c -> c in "0123456789abcdef" })
+    val names = it.getJSONArray("tags").strings()
+    require(names.isNotEmpty() && names.all { name -> tags.any { tag -> tag.first == name } })
+    Assignment(path, hash, names)
+  }
   private val bookmarks = data.rows(Section.Bookmarks, 512).map {
     it.keys("path", "pin", "order", "hidden", "group")
     local(it.text("path")) to Place(it).copy(group = if (it.has("group")) it.text("group").label(64) else "")
@@ -336,6 +410,7 @@ internal class SetupFile private constructor(data: JSONObject) {
       require(names.toSortedSet(String.CASE_INSENSITIVE_ORDER).size == names.size)
     }
     require(bookmarks.distinctBy { it.first }.size == bookmarks.size)
+    require(assignments.distinctBy { it.path }.size == assignments.size)
   }
 
   val parts = Section.entries.filter { data.has(it.name) }
@@ -347,6 +422,7 @@ internal class SetupFile private constructor(data: JSONObject) {
   val theme get() = appearance?.let { ThemeMode.valueOf(it.text("theme")) }
   val samples = mapOf(
     Section.Tags to tags.map { it.first },
+    Section.Assignments to assignments.map { it.path },
     Section.Folders to folders.map { it.name },
     Section.Bookmarks to bookmarks.map { relative(it.first.path) },
     Section.Presets to patterns.map { it.first },
@@ -354,8 +430,9 @@ internal class SetupFile private constructor(data: JSONObject) {
     Section.Workspaces to spaces.map { it.first },
   )
 
-  suspend fun restore(context: Context, selected: Set<Section>): ImportSummary {
+  suspend fun restore(context: Context, selected: Set<Section>, review: Relink? = null): ImportSummary {
     require(selected.isNotEmpty() && parts.containsAll(selected))
+    if (Section.Assignments in selected) require(Section.Tags in selected && review != null)
     val settings = SettingsStore.get(context)
     val existing = Tags.get(context)
     val locations = linkedMapOf<String, Place>()
@@ -363,6 +440,21 @@ internal class SetupFile private constructor(data: JSONObject) {
     if (Section.Tags in selected) for ((name, color) in tags) {
       if (existing.all.value.any { it.name.equals(name, true) }) skipped++
       else existing.save(null, name, color, emptySet(), show = false)
+    }
+    if (Section.Assignments in selected && review != null) {
+      val approved = review.rows.associateBy { it.path }
+      val additions = mutableMapOf<String, MutableSet<String>>()
+      skipped += review.skipped
+      for (row in assignments) {
+        val match = approved[row.path] ?: continue
+        val file = File(review.folder, row.path)
+        val valid = try { file.ordinary(review.folder) && file.fingerprint() == row.hash }
+        catch (cancel: CancellationException) { throw cancel }
+        catch (_: Exception) { false }
+        if (!valid) skipped += match.tags.size
+        else for (name in match.tags) additions.getOrPut(name) { mutableSetOf() }.add(file.path)
+      }
+      for ((name, paths) in additions) skipped += paths.size - existing.attach(name, paths)
     }
     val tagsByName = existing.all.value.associateByTo(sortedMapOf(String.CASE_INSENSITIVE_ORDER)) { it.name }
     val added = mutableListOf<Pair<SmartFolder, Place>>()
