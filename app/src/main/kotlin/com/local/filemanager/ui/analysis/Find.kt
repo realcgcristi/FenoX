@@ -213,6 +213,7 @@ internal fun Find(
           active.any { it is Location.Device && it.tree == drive.root.tree && it.folder.authority == drive.root.folder.authority })
     }.mapTo(mutableSetOf()) { it.key }.toSet())
   }
+  var narrow by remember(query) { mutableStateOf<String?>(null) }
   var result by remember { mutableStateOf<DriveMatches?>(null) }
   var pending by remember { mutableStateOf<Job?>(null) }
   var loading by remember { mutableStateOf(false) }
@@ -354,16 +355,34 @@ internal fun Find(
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
           Text(stringResource(R.string.find_scanned, current.checked, current.count), Modifier.weight(1f), style = type.bodySmall)
           if (stopped) PearlButton(::run, enabled = !loading) { Text(stringResource(R.string.rescan)) }
+          if (current.found.isNotEmpty() || narrow != null) ToolButton({ narrow = if (narrow == null) "" else null }) {
+            Icon(if (narrow == null) Icons.Rounded.FilterList else Icons.Rounded.Close, stringResource(R.string.narrow_hits))
+          }
           SkippedButton(current.skipped)
+        }
+        val visible = remember(current.found, narrow) {
+          val words = narrow.orEmpty().split(' ').filter(String::isNotBlank)
+          if (words.isEmpty()) current.found else current.found.filter { hit ->
+            words.all { word -> hit.path.contains(word, true) || hit.drive.contains(word, true) ||
+              hit.excerpt?.contains(word, true) == true }
+          }
+        }
+        narrow?.let { value ->
+          Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) {
+              SearchField(value, true, { focus.clearFocus() }) { narrow = it }
+            }
+            Text("${visible.size} / ${current.found.size}", Modifier.padding(start = 8.dp), style = type.labelMedium)
+          }
         }
         LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
           items(current.offline.toList()) {
             Text(stringResource(R.string.find_disconnected, it), Modifier.padding(12.dp), color = colors.error)
           }
-          if (!loading && current.found.isEmpty()) item {
+          if (!loading && visible.isEmpty()) item {
             Text(stringResource(R.string.search_no_match), Modifier.padding(16.dp))
           }
-          items(current.found) { hit ->
+          items(visible) { hit ->
             val owner = hit.location
             val name = hit.path.substringAfterLast('/')
             val matched = hit.cue != null || hit.page >= 0 || hit.line > 0
