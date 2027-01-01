@@ -18,4 +18,8 @@
   <string name="field">欄</string>
   <string name="offline_packs">離線套件</string>
   <string name="backup_target">備份資料夾</string>
+  <string name="photo_slideshow">幻燈片播放</string>
+  <string name="photo_contrast">對比</string>
+  <string name="photo_saturation">飽和度</string>
+  <string name="photo_flip">水平翻轉</string>
 </resources>

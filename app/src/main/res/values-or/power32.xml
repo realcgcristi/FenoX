@@ -18,4 +18,8 @@
   <string name="field">ସ୍ତମ୍ଭ</string>
   <string name="offline_packs">ଅଫଲାଇନ୍ ପ୍ୟାକ୍</string>
   <string name="backup_target">ବ୍ୟାକଅପ୍ ଫୋଲ୍ଡର</string>
+  <string name="photo_slideshow">ସ୍ଲାଇଡ୍ ଶୋ</string>
+  <string name="photo_contrast">କଣ୍ଟ୍ରାଷ୍ଟ</string>
+  <string name="photo_saturation">ରଙ୍ଗର ସନ୍ତୃପ୍ତି</string>
+  <string name="photo_flip">ଭୂସମାନ୍ତର ଭାବେ ଓଲଟାନ୍ତୁ</string>
 </resources>

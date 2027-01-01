@@ -18,4 +18,8 @@
   <string name="field">Colonne</string>
   <string name="offline_packs">Packs hors connexion</string>
   <string name="backup_target">Dossier de sauvegarde</string>
+  <string name="photo_slideshow">Diaporama</string>
+  <string name="photo_contrast">Contraste</string>
+  <string name="photo_saturation">Saturation</string>
+  <string name="photo_flip">Retourner horizontalement</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">Cột</string>
   <string name="offline_packs">Gói ngoại tuyến</string>
   <string name="backup_target">Thư mục sao lưu</string>
+  <string name="photo_slideshow">Trình chiếu</string>
+  <string name="photo_contrast">Độ tương phản</string>
+  <string name="photo_saturation">Độ bão hòa</string>
+  <string name="photo_flip">Lật ngang</string>
 </resources>

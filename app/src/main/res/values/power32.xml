@@ -21,4 +21,8 @@
     <string name="root_files" translatable="false">Root</string>
     <string name="shizuku" translatable="false">Shizuku</string>
     <string name="mtp" translatable="false">MTP</string>
+    <string name="photo_slideshow">Slideshow</string>
+    <string name="photo_contrast">Contrast</string>
+    <string name="photo_saturation">Saturation</string>
+    <string name="photo_flip">Flip horizontally</string>
 </resources>

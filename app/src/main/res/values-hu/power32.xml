@@ -18,4 +18,8 @@
   <string name="field">Oszlop</string>
   <string name="offline_packs">Offline csomagok</string>
   <string name="backup_target">Biztonsági mentések mappája</string>
+  <string name="photo_slideshow">Diavetítés</string>
+  <string name="photo_contrast">Kontraszt</string>
+  <string name="photo_saturation">Telítettség</string>
+  <string name="photo_flip">Vízszintes tükrözés</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">कॉलम</string>
   <string name="offline_packs">ऑफ़लाइन पैक</string>
   <string name="backup_target">बैकअप फ़ोल्डर</string>
+  <string name="photo_slideshow">स्लाइड शो</string>
+  <string name="photo_contrast">कंट्रास्ट</string>
+  <string name="photo_saturation">रंग की संतृप्ति</string>
+  <string name="photo_flip">क्षैतिज रूप से पलटें</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">স্তম্ভ</string>
   <string name="offline_packs">অফলাইন পেক</string>
   <string name="backup_target">বেকআপ ফ’ল্ডাৰ</string>
+  <string name="photo_slideshow">স্লাইড শ্ব’</string>
+  <string name="photo_contrast">বৈপৰীত্য</string>
+  <string name="photo_saturation">ৰঙৰ সংপৃক্ততা</string>
+  <string name="photo_flip">অনুভূমিকভাৱে ওলোটাওক</string>
 </resources>

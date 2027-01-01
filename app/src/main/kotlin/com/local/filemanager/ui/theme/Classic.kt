@@ -157,7 +157,7 @@ internal fun face(style: Style, night: Boolean, pressed: Boolean, active: Boolea
   style == Style.Switch -> SolidColor(if (night) Color(0xff444444) else Color.White)
   style == Style.Ipod -> if (night) carbon else vertical(0f to 0xffffffff, 1f to 0xffd0d4db)
   style == Style.Unity -> if (night) carbon else vertical(0f to 0xfffbfbfa, 1f to 0xffdad8d4)
-  style == Style.Platinum -> vertical(0f to 0xffffffff, .09f to 0xffe7e7e7, .93f to 0xffbbbbbb, 1f to 0xff5d5d5d)
+  style == Style.Platinum -> if (night) carbon else vertical(0f to 0xffffffff, .09f to 0xffe7e7e7, .93f to 0xffbbbbbb, 1f to 0xff5d5d5d)
   style == Style.Win11 -> SolidColor(if (night) Color(0xff323337) else Color.White)
   style == Style.Ios6 -> iosKey
   style == Style.Walkman -> amber

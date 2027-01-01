@@ -18,4 +18,8 @@
   <string name="field">Колона</string>
   <string name="offline_packs">Пакети за рад ван мреже</string>
   <string name="backup_target">Фасцикла за резервне копије</string>
+  <string name="photo_slideshow">Пројекција слајдова</string>
+  <string name="photo_contrast">Контраст</string>
+  <string name="photo_saturation">Засићеност</string>
+  <string name="photo_flip">Пресликај хоризонтално</string>
 </resources>

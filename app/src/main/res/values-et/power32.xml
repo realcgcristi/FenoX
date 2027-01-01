@@ -18,4 +18,8 @@
   <string name="field">Veerg</string>
   <string name="offline_packs">Võrguühenduseta paketid</string>
   <string name="backup_target">Varukoopiate kaust</string>
+  <string name="photo_slideshow">Slaidiseanss</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Küllastus</string>
+  <string name="photo_flip">Peegelda horisontaalselt</string>
 </resources>

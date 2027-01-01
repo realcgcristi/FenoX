@@ -18,4 +18,8 @@
   <string name="field">നിര</string>
   <string name="offline_packs">ഓഫ്‌ലൈൻ പാക്കുകൾ</string>
   <string name="backup_target">ബാക്കപ്പ് ഫോൾഡർ</string>
+  <string name="photo_slideshow">സ്ലൈഡ് ഷോ</string>
+  <string name="photo_contrast">കോൺട്രാസ്റ്റ്</string>
+  <string name="photo_saturation">നിറസാന്ദ്രത</string>
+  <string name="photo_flip">തിരശ്ചീനമായി മറിക്കുക</string>
 </resources>

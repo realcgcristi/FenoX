@@ -18,4 +18,8 @@
   <string name="field">Kolonne</string>
   <string name="offline_packs">Frakoblede pakker</string>
   <string name="backup_target">Mappe for sikkerhetskopier</string>
+  <string name="photo_slideshow">Lysbildefremvisning</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Metning</string>
+  <string name="photo_flip">Speilvend vannrett</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">કૉલમ</string>
   <string name="offline_packs">ઑફલાઇન પૅક</string>
   <string name="backup_target">બૅકઅપ ફોલ્ડર</string>
+  <string name="photo_slideshow">સ્લાઇડ શો</string>
+  <string name="photo_contrast">કોન્ટ્રાસ્ટ</string>
+  <string name="photo_saturation">રંગની સંતૃપ્તિ</string>
+  <string name="photo_flip">આડું પલટાવો</string>
 </resources>

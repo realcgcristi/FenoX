@@ -18,4 +18,8 @@
   <string name="field">Columna</string>
   <string name="offline_packs">Paquetes sen conexión</string>
   <string name="backup_target">Cartafol de copias de seguranza</string>
+  <string name="photo_slideshow">Presentación de diapositivas</string>
+  <string name="photo_contrast">Contraste</string>
+  <string name="photo_saturation">Saturación</string>
+  <string name="photo_flip">Voltear horizontalmente</string>
 </resources>

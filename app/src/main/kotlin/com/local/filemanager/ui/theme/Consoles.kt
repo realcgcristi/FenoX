@@ -407,7 +407,7 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
   val colors = MaterialTheme.colorScheme
   val tint = if (enabled) 1f else .38f
   val ink = if (active) Color.White else colors.onSurface
-  val prev = label == R.string.navigate_up || label == R.string.folder_previous
+  val prev = label == R.string.navigate_up || label == R.string.folder_previous || label == R.string.player_back
   val next = label == R.string.folder_next
   val more = label == R.string.more_options || label == R.string.action_more
   val icon = when {

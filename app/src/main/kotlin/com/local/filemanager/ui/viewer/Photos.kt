@@ -115,7 +115,7 @@ internal class Photo(file: File) {
   }
 }
 
-private fun File.animatedWebp(): Boolean = DataInputStream(inputStream()).use {
+internal fun File.animatedWebp(): Boolean = DataInputStream(inputStream()).use {
   val header = ByteArray(21)
   it.readFully(header)
   String(header, 12, 4, Charsets.US_ASCII) == "VP8X" && (header[20].toInt() and 2) != 0

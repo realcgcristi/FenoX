@@ -378,7 +378,7 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
     when {
       image == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
       image.isFailure -> LaunchedEffect(Unit) { draft.closeMarkup(null); draft.error = R.string.viewer_failed }
-      else -> Markup(image.getOrThrow(), active.marks, { draft.closeMarkup(null) }, draft.live, draft::trace, draft::closeMarkup)
+      else -> Markup(image.getOrThrow(), active.marks, { draft.closeMarkup(null) }, draft.live, draft::trace, apply = draft::closeMarkup)
     }
     return
   }

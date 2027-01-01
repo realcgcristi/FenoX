@@ -18,4 +18,8 @@
   <string name="field">ستون</string>
   <string name="offline_packs">بسته‌های آفلاین</string>
   <string name="backup_target">پوشهٔ نسخه‌های پشتیبان</string>
+  <string name="photo_slideshow">نمایش اسلاید</string>
+  <string name="photo_contrast">کنتراست</string>
+  <string name="photo_saturation">اشباع رنگ</string>
+  <string name="photo_flip">وارونه کردن افقی</string>
 </resources>

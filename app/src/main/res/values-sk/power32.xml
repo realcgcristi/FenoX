@@ -18,4 +18,8 @@
   <string name="field">Stĺpec</string>
   <string name="offline_packs">Offline balíky</string>
   <string name="backup_target">Priečinok záloh</string>
+  <string name="photo_slideshow">Prezentácia</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Sýtosť</string>
+  <string name="photo_flip">Prevrátiť vodorovne</string>
 </resources>

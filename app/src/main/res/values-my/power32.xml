@@ -18,4 +18,8 @@
   <string name="field">ကော်လံ</string>
   <string name="offline_packs">အော့ဖ်လိုင်း ပက်ကေ့ဂျ်များ</string>
   <string name="backup_target">အရန်မိတ္တူ ဖိုင်တွဲ</string>
+  <string name="photo_slideshow">ဆလိုက်ရှိုး</string>
+  <string name="photo_contrast">အလင်းအမှောင် ကွာခြားမှု</string>
+  <string name="photo_saturation">အရောင်ပြည့်ဝမှု</string>
+  <string name="photo_flip">ရေပြင်ညီ လှန်ရန်</string>
 </resources>

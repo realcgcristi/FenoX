@@ -18,4 +18,8 @@
   <string name="field">ਕਾਲਮ</string>
   <string name="offline_packs">ਆਫ਼ਲਾਈਨ ਪੈਕ</string>
   <string name="backup_target">ਬੈਕਅੱਪ ਫੋਲਡਰ</string>
+  <string name="photo_slideshow">ਸਲਾਈਡ ਸ਼ੋਅ</string>
+  <string name="photo_contrast">ਕੰਟ੍ਰਾਸਟ</string>
+  <string name="photo_saturation">ਰੰਗ ਦੀ ਸੰਤ੍ਰਿਪਤੀ</string>
+  <string name="photo_flip">ਲੇਟਵੇਂ ਰੂਪ ਵਿੱਚ ਪਲਟੋ</string>
 </resources>

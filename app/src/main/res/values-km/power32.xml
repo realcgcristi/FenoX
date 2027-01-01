@@ -18,4 +18,8 @@
   <string name="field">ជួរឈរ</string>
   <string name="offline_packs">កញ្ចប់ក្រៅបណ្ដាញ</string>
   <string name="backup_target">ថតឯកសារបម្រុង</string>
+  <string name="photo_slideshow">ការបញ្ចាំងស្លាយ</string>
+  <string name="photo_contrast">កម្រិតពណ៌ផ្ទុយគ្នា</string>
+  <string name="photo_saturation">កម្រិតឆ្អែតពណ៌</string>
+  <string name="photo_flip">ត្រឡប់ផ្ដេក</string>
 </resources>

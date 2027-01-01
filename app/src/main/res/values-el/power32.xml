@@ -18,4 +18,8 @@
   <string name="field">Στήλη</string>
   <string name="offline_packs">Πακέτα εκτός σύνδεσης</string>
   <string name="backup_target">Φάκελος αντιγράφων ασφαλείας</string>
+  <string name="photo_slideshow">Προβολή διαφανειών</string>
+  <string name="photo_contrast">Αντίθεση</string>
+  <string name="photo_saturation">Κορεσμός</string>
+  <string name="photo_flip">Οριζόντια αναστροφή</string>
 </resources>

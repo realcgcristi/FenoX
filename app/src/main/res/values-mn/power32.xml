@@ -18,4 +18,8 @@
   <string name="field">Багана</string>
   <string name="offline_packs">Офлайн багцууд</string>
   <string name="backup_target">Нөөц хуулбарын хавтас</string>
+  <string name="photo_slideshow">Слайд үзүүлэх</string>
+  <string name="photo_contrast">Ялгарал</string>
+  <string name="photo_saturation">Өнгөний ханалт</string>
+  <string name="photo_flip">Хэвтээгээр эргүүлэх</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">Kolumn</string>
   <string name="offline_packs">Offlinepaket</string>
   <string name="backup_target">Mapp för säkerhetskopior</string>
+  <string name="photo_slideshow">Bildspel</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Mättnad</string>
+  <string name="photo_flip">Spegla vågrätt</string>
 </resources>

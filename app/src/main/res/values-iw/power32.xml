@@ -18,4 +18,8 @@
   <string name="field">עמודה</string>
   <string name="offline_packs">חבילות לשימוש לא מקוון</string>
   <string name="backup_target">תיקיית גיבוי</string>
+  <string name="photo_slideshow">מצגת שקופיות</string>
+  <string name="photo_contrast">ניגודיות</string>
+  <string name="photo_saturation">רוויה</string>
+  <string name="photo_flip">היפוך אופקי</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">Spalte</string>
   <string name="offline_packs">Offlinepakete</string>
   <string name="backup_target">Sicherungsordner</string>
+  <string name="photo_slideshow">Diashow</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Sättigung</string>
+  <string name="photo_flip">Horizontal spiegeln</string>
 </resources>

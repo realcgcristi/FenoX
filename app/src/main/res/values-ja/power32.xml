@@ -18,4 +18,8 @@
   <string name="field">列</string>
   <string name="offline_packs">オフラインパック</string>
   <string name="backup_target">バックアップフォルダ</string>
+  <string name="photo_slideshow">スライドショー</string>
+  <string name="photo_contrast">コントラスト</string>
+  <string name="photo_saturation">彩度</string>
+  <string name="photo_flip">左右反転</string>
 </resources>

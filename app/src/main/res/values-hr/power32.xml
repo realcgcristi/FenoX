@@ -18,4 +18,8 @@
   <string name="field">Stupac</string>
   <string name="offline_packs">Izvanmrežni paketi</string>
   <string name="backup_target">Mapa za sigurnosne kopije</string>
+  <string name="photo_slideshow">Dijaprojekcija</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Zasićenost</string>
+  <string name="photo_flip">Zrcali vodoravno</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">Стовпець</string>
   <string name="offline_packs">Офлайн-пакети</string>
   <string name="backup_target">Папка резервних копій</string>
+  <string name="photo_slideshow">Показ слайдів</string>
+  <string name="photo_contrast">Контрастність</string>
+  <string name="photo_saturation">Насиченість</string>
+  <string name="photo_flip">Віддзеркалити по горизонталі</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">Колона</string>
   <string name="offline_packs">Офлајн пакети</string>
   <string name="backup_target">Папка за резервни копии</string>
+  <string name="photo_slideshow">Слајдшоу</string>
+  <string name="photo_contrast">Контраст</string>
+  <string name="photo_saturation">Заситеност</string>
+  <string name="photo_flip">Преврти хоризонтално</string>
 </resources>

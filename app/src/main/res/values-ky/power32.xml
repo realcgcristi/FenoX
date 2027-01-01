@@ -18,4 +18,8 @@
   <string name="field">Мамыча</string>
   <string name="offline_packs">Офлайн топтомдор</string>
   <string name="backup_target">Камдык көчүрмөлөр папкасы</string>
+  <string name="photo_slideshow">Слайд-шоу</string>
+  <string name="photo_contrast">Контраст</string>
+  <string name="photo_saturation">Түстүн каныктыгы</string>
+  <string name="photo_flip">Туурасынан оодаруу</string>
 </resources>

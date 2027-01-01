@@ -18,4 +18,8 @@
   <string name="field">Dálkur</string>
   <string name="offline_packs">Pakkar fyrir notkun án nets</string>
   <string name="backup_target">Mappa fyrir öryggisafrit</string>
+  <string name="photo_slideshow">Skyggnusýning</string>
+  <string name="photo_contrast">Birtuskil</string>
+  <string name="photo_saturation">Litmettun</string>
+  <string name="photo_flip">Spegla lárétt</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">තීරුව</string>
   <string name="offline_packs">නොබැඳි පැකේජ</string>
   <string name="backup_target">උපස්ථ ෆෝල්ඩරය</string>
+  <string name="photo_slideshow">විනිවිදක දර්ශනය</string>
+  <string name="photo_contrast">ප්‍රතිවිරුද්ධතාව</string>
+  <string name="photo_saturation">වර්ණ සන්තෘප්තිය</string>
+  <string name="photo_flip">තිරස් අතට පෙරළන්න</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">열</string>
   <string name="offline_packs">오프라인 팩</string>
   <string name="backup_target">백업 폴더</string>
+  <string name="photo_slideshow">슬라이드쇼</string>
+  <string name="photo_contrast">대비</string>
+  <string name="photo_saturation">채도</string>
+  <string name="photo_flip">좌우 반전</string>
 </resources>

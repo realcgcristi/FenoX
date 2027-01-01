@@ -18,4 +18,8 @@
   <string name="field">Столбец</string>
   <string name="offline_packs">Офлайн-пакеты</string>
   <string name="backup_target">Папка резервных копий</string>
+  <string name="photo_slideshow">Слайд-шоу</string>
+  <string name="photo_contrast">Контрастность</string>
+  <string name="photo_saturation">Насыщенность</string>
+  <string name="photo_flip">Отразить по горизонтали</string>
 </resources>

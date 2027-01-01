@@ -18,4 +18,8 @@
   <string name="field">Zutabea</string>
   <string name="offline_packs">Lineaz kanpoko paketeak</string>
   <string name="backup_target">Babeskopien karpeta</string>
+  <string name="photo_slideshow">Diapositiba-aurkezpena</string>
+  <string name="photo_contrast">Kontrastea</string>
+  <string name="photo_saturation">Asetasuna</string>
+  <string name="photo_flip">Irauli horizontalki</string>
 </resources>

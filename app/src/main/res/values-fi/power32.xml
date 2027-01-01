@@ -18,4 +18,8 @@
   <string name="field">Sarake</string>
   <string name="offline_packs">Offline-paketit</string>
   <string name="backup_target">Varmuuskopiokansio</string>
+  <string name="photo_slideshow">Diaesitys</string>
+  <string name="photo_contrast">Kontrasti</string>
+  <string name="photo_saturation">Värikylläisyys</string>
+  <string name="photo_flip">Peilaa vaakasuunnassa</string>
 </resources>

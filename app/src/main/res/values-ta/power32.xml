@@ -18,4 +18,8 @@
   <string name="field">நெடுவரிசை</string>
   <string name="offline_packs">ஆஃப்லைன் தொகுப்புகள்</string>
   <string name="backup_target">காப்புப்பிரதிக் கோப்புறை</string>
+  <string name="photo_slideshow">ஸ்லைடு காட்சி</string>
+  <string name="photo_contrast">மாறுபாடு</string>
+  <string name="photo_saturation">நிறச் செறிவு</string>
+  <string name="photo_flip">கிடைமட்டமாகப் புரட்டு</string>
 </resources>

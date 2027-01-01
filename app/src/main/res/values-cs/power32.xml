@@ -18,4 +18,8 @@
   <string name="field">Sloupec</string>
   <string name="offline_packs">Offline balíčky</string>
   <string name="backup_target">Složka se zálohami</string>
+  <string name="photo_slideshow">Prezentace</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Sytost</string>
+  <string name="photo_flip">Překlopit vodorovně</string>
 </resources>

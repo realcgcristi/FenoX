@@ -18,4 +18,8 @@
   <string name="field">Sütun</string>
   <string name="offline_packs">Oflayn paketlər</string>
   <string name="backup_target">Ehtiyat nüsxə qovluğu</string>
+  <string name="photo_slideshow">Slayd nümayişi</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Doyma</string>
+  <string name="photo_flip">Üfüqi çevir</string>
 </resources>

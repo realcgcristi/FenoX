@@ -18,4 +18,8 @@
   <string name="field">स्तंभ</string>
   <string name="offline_packs">ऑफलाइन पॅक</string>
   <string name="backup_target">बॅकअप फोल्डर</string>
+  <string name="photo_slideshow">स्लाइड शो</string>
+  <string name="photo_contrast">कॉन्ट्रास्ट</string>
+  <string name="photo_saturation">रंगाची संपृक्तता</string>
+  <string name="photo_flip">आडवे पलटा</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">عمود</string>
   <string name="offline_packs">حزم بلا إنترنت</string>
   <string name="backup_target">مجلد النسخ الاحتياطي</string>
+  <string name="photo_slideshow">عرض الشرائح</string>
+  <string name="photo_contrast">التباين</string>
+  <string name="photo_saturation">التشبع</string>
+  <string name="photo_flip">قلب أفقي</string>
 </resources>

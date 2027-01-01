@@ -18,4 +18,8 @@
   <string name="field">ዓምድ</string>
   <string name="offline_packs">ከመስመር ውጭ የሚሠሩ ጥቅሎች</string>
   <string name="backup_target">የምትኬ አቃፊ</string>
+  <string name="photo_slideshow">የስላይድ ትዕይንት</string>
+  <string name="photo_contrast">ንፅፅር</string>
+  <string name="photo_saturation">የቀለም ሙሌት</string>
+  <string name="photo_flip">በአግድም ገልብጥ</string>
 </resources>

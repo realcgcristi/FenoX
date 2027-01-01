@@ -18,4 +18,8 @@
   <string name="field">Kolona</string>
   <string name="offline_packs">Paketa jashtë linje</string>
   <string name="backup_target">Dosja e kopjeve rezervë</string>
+  <string name="photo_slideshow">Shfaqje me diapozitiva</string>
+  <string name="photo_contrast">Kontrasti</string>
+  <string name="photo_saturation">Ngopja e ngjyrave</string>
+  <string name="photo_flip">Pasqyro horizontalisht</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">Ustun</string>
   <string name="offline_packs">Oflayn paketlar</string>
   <string name="backup_target">Zaxira nusxalar jildi</string>
+  <string name="photo_slideshow">Slayd-shou</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Rang toʻyinganligi</string>
+  <string name="photo_flip">Gorizontal akslantirish</string>
 </resources>

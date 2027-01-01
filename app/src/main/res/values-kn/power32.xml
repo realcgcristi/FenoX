@@ -18,4 +18,8 @@
   <string name="field">ಕಾಲಮ್</string>
   <string name="offline_packs">ಆಫ್‌ಲೈನ್ ಪ್ಯಾಕ್‌ಗಳು</string>
   <string name="backup_target">ಬ್ಯಾಕಪ್ ಫೋಲ್ಡರ್</string>
+  <string name="photo_slideshow">ಸ್ಲೈಡ್ ಶೋ</string>
+  <string name="photo_contrast">ಕಾಂಟ್ರಾಸ್ಟ್</string>
+  <string name="photo_saturation">ಬಣ್ಣದ ಸಾಂದ್ರತೆ</string>
+  <string name="photo_flip">ಅಡ್ಡಲಾಗಿ ತಿರುಗಿಸಿ</string>
 </resources>

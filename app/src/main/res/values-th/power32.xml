@@ -18,4 +18,8 @@
   <string name="field">คอลัมน์</string>
   <string name="offline_packs">แพ็กออฟไลน์</string>
   <string name="backup_target">โฟลเดอร์สำรองข้อมูล</string>
+  <string name="photo_slideshow">สไลด์โชว์</string>
+  <string name="photo_contrast">คอนทราสต์</string>
+  <string name="photo_saturation">ความอิ่มตัวของสี</string>
+  <string name="photo_flip">พลิกแนวนอน</string>
 </resources>

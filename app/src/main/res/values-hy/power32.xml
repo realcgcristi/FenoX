@@ -18,4 +18,8 @@
   <string name="field">Սյունակ</string>
   <string name="offline_packs">Անցանց փաթեթներ</string>
   <string name="backup_target">Պահուստային պատճենների պանակ</string>
+  <string name="photo_slideshow">Սահիկաշար</string>
+  <string name="photo_contrast">Հակադրություն</string>
+  <string name="photo_saturation">Հագեցվածություն</string>
+  <string name="photo_flip">Շրջել հորիզոնական</string>
 </resources>

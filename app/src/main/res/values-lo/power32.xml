@@ -18,4 +18,8 @@
   <string name="field">ຖັນ</string>
   <string name="offline_packs">ຊຸດອອບລາຍ</string>
   <string name="backup_target">ໂຟນເດີສຳຮອງ</string>
+  <string name="photo_slideshow">ສະໄລດ໌ໂຊ</string>
+  <string name="photo_contrast">ຄວາມຕັດກັນ</string>
+  <string name="photo_saturation">ຄວາມອີ່ມຕົວຂອງສີ</string>
+  <string name="photo_flip">ປີ້ນຕາມແນວນອນ</string>
 </resources>

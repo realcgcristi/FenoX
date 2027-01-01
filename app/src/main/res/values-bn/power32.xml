@@ -18,4 +18,8 @@
   <string name="field">কলাম</string>
   <string name="offline_packs">অফলাইন প্যাক</string>
   <string name="backup_target">ব্যাকআপের ফোল্ডার</string>
+  <string name="photo_slideshow">স্লাইডশো</string>
+  <string name="photo_contrast">কনট্রাস্ট</string>
+  <string name="photo_saturation">রঙের সম্পৃক্ততা</string>
+  <string name="photo_flip">অনুভূমিকভাবে উল্টান</string>
 </resources>

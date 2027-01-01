@@ -18,4 +18,8 @@
   <string name="field">Sütun</string>
   <string name="offline_packs">Çevrimdışı paketler</string>
   <string name="backup_target">Yedekleme klasörü</string>
+  <string name="photo_slideshow">Slayt gösterisi</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Doygunluk</string>
+  <string name="photo_flip">Yatay çevir</string>
 </resources>

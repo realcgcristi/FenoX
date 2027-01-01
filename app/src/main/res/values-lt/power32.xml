@@ -18,4 +18,8 @@
   <string name="field">Stulpelis</string>
   <string name="offline_packs">Paketai neprisijungus</string>
   <string name="backup_target">Atsarginių kopijų aplankas</string>
+  <string name="photo_slideshow">Skaidrių demonstravimas</string>
+  <string name="photo_contrast">Kontrastas</string>
+  <string name="photo_saturation">Sodrumas</string>
+  <string name="photo_flip">Apversti horizontaliai</string>
 </resources>

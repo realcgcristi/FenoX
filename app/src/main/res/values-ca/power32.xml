@@ -18,4 +18,8 @@
   <string name="field">Columna</string>
   <string name="offline_packs">Paquets sense connexió</string>
   <string name="backup_target">Carpeta de còpies de seguretat</string>
+  <string name="photo_slideshow">Presentació de diapositives</string>
+  <string name="photo_contrast">Contrast</string>
+  <string name="photo_saturation">Saturació</string>
+  <string name="photo_flip">Capgira horitzontalment</string>
 </resources>

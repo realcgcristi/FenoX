@@ -18,4 +18,8 @@
   <string name="field">Баған</string>
   <string name="offline_packs">Офлайн топтамалар</string>
   <string name="backup_target">Сақтық көшірме қалтасы</string>
+  <string name="photo_slideshow">Слайдшоу</string>
+  <string name="photo_contrast">Контраст</string>
+  <string name="photo_saturation">Қанықтық</string>
+  <string name="photo_flip">Көлденеңінен аудару</string>
 </resources>

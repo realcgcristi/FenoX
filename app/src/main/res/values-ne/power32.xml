@@ -18,4 +18,8 @@
   <string name="field">स्तम्भ</string>
   <string name="offline_packs">अफलाइन प्याकहरू</string>
   <string name="backup_target">ब्याकअप फोल्डर</string>
+  <string name="photo_slideshow">स्लाइड शो</string>
+  <string name="photo_contrast">कन्ट्रास्ट</string>
+  <string name="photo_saturation">रङको संतृप्ति</string>
+  <string name="photo_flip">तेर्सो रूपमा पल्टाउनुहोस्</string>
 </resources>

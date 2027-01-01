@@ -18,4 +18,8 @@
   <string name="field">Kolom</string>
   <string name="offline_packs">Vanlyn pakkette</string>
   <string name="backup_target">Rugsteunvouer</string>
+  <string name="photo_slideshow">Skyfievertoning</string>
+  <string name="photo_contrast">Kontras</string>
+  <string name="photo_saturation">Versadiging</string>
+  <string name="photo_flip">Spieël horisontaal</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">Stolpec</string>
   <string name="offline_packs">Paketi brez povezave</string>
   <string name="backup_target">Mapa za varnostne kopije</string>
+  <string name="photo_slideshow">Diaprojekcija</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Nasičenost</string>
+  <string name="photo_flip">Prezrcali vodoravno</string>
 </resources>

@@ -18,4 +18,8 @@
   <string name="field">کالم</string>
   <string name="offline_packs">آف لائن پیک</string>
   <string name="backup_target">بیک اپ فولڈر</string>
+  <string name="photo_slideshow">سلائیڈ شو</string>
+  <string name="photo_contrast">کنٹراسٹ</string>
+  <string name="photo_saturation">رنگ کی شدت</string>
+  <string name="photo_flip">افقی طور پر پلٹیں</string>
 </resources>

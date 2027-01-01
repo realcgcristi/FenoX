@@ -18,4 +18,8 @@
   <string name="field">Safu wima</string>
   <string name="offline_packs">Vifurushi vya nje ya mtandao</string>
   <string name="backup_target">Folda ya nakala rudufu</string>
+  <string name="photo_slideshow">Onyesho la slaidi</string>
+  <string name="photo_contrast">Utofautishaji</string>
+  <string name="photo_saturation">Ukolezi wa rangi</string>
+  <string name="photo_flip">Geuza mlalo</string>
 </resources>

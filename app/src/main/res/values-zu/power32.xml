@@ -18,4 +18,8 @@
   <string name="field">Ikholomu</string>
   <string name="offline_packs">Amaphekhi angaxhunyiwe ku-inthanethi</string>
   <string name="backup_target">Ifolda yezipele</string>
+  <string name="photo_slideshow">Umbukiso wamaslayidi</string>
+  <string name="photo_contrast">Ukugqama</string>
+  <string name="photo_saturation">Ukujiya kombala</string>
+  <string name="photo_flip">Phendukisa ngokuvundlile</string>
 </resources>

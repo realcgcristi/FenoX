@@ -18,4 +18,8 @@
   <string name="field">Kolonna</string>
   <string name="offline_packs">Bezsaistes pakotnes</string>
   <string name="backup_target">Dublējumu mape</string>
+  <string name="photo_slideshow">Slaidrāde</string>
+  <string name="photo_contrast">Kontrasts</string>
+  <string name="photo_saturation">Piesātinājums</string>
+  <string name="photo_flip">Apvērst horizontāli</string>
 </resources>

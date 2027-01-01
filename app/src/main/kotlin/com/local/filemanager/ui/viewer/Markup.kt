@@ -12,7 +12,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.*
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -56,10 +58,14 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.LocalAero
+import com.local.filemanager.ui.theme.LocalConsole
+import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
+import com.local.filemanager.ui.theme.radius
 import java.io.Serializable
 import java.io.DataInputStream
 import java.io.DataOutputStream
@@ -243,7 +249,7 @@ internal fun ink(marks: List<Mark>, width: Int, height: Int): Bitmap? {
 @Composable
 internal fun Markup(
   image: ImageBitmap, marks: List<Mark>, cancel: () -> Unit, resumed: List<Mark>?,
-  checkpoint: (List<Mark>) -> Unit, apply: (List<Mark>) -> Unit,
+  checkpoint: (List<Mark>) -> Unit, photo: Boolean = false, apply: (List<Mark>) -> Unit,
 ) {
   val initial = remember { marks.map { it as Note } }
   var steps by remember {
@@ -279,11 +285,30 @@ internal fun Markup(
   fun back() {
     if (notes == initial) cancel() else leaving = true
   }
+  fun choose(item: Tool) {
+    if (item == Tool.Sign) signing = true else {
+      tool = item
+      selected = -1
+    }
+  }
 
   BackHandler { back() }
   Scaffold(
     topBar = {
-      CompactBar(
+      if (photo) PhotoHeader(
+        title = stringResource(R.string.markup),
+        description = stringResource(tool.title),
+        navigation = { PhotoKey(Icons.Rounded.Close, R.string.rename_cancel, ::back, header = true) },
+        actions = {
+          PhotoKey(Icons.AutoMirrored.Rounded.Undo, R.string.editor_undo, { selected = -1; index-- },
+            enabled = index > 0, header = true)
+          PhotoKey(Icons.AutoMirrored.Rounded.Redo, R.string.editor_redo, { selected = -1; index++ },
+            enabled = index < steps.lastIndex, header = true)
+          if (zoom.scale > 1f) PhotoKey(Icons.Rounded.FitScreen, R.string.viewer_fit, { zoom.reset() }, header = true)
+          else PhotoKey(Icons.Rounded.ZoomIn, R.string.viewer_zoom, { zoom.reset(2f) }, header = true)
+          PhotoKey(Icons.Rounded.Check, R.string.review_done, { apply(notes) }, header = true)
+        },
+      ) else CompactBar(
         title = { Text(stringResource(R.string.markup), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         navigationIcon = {
           IconButton(onClick = ::back) { Icon(Icons.Rounded.Close, stringResource(R.string.rename_cancel)) }
@@ -306,7 +331,8 @@ internal fun Markup(
     },
   ) { insets ->
     Box(Modifier.fillMaxSize().ground().padding(insets)) {
-      DocumentLayout(
+      MarkupLayout(
+        photo = photo,
         content = {
           Board(image, notes, zoom, tool, brush, selected, { selected = it; tool = Tool.Select }, ::update) {
             if (it.brush.tool == Tool.Text) writing = it else add(it)
@@ -315,7 +341,12 @@ internal fun Markup(
         tools = {
           Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(tool.hint), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-            if (current != null) {
+            if (photo && current != null) {
+              if (current.text.isNotEmpty()) PhotoKey(Icons.Rounded.Edit, R.string.markup_text, { writing = current })
+              PhotoKey(Icons.Rounded.DeleteOutline, R.string.action_delete, {
+                change(notes.toMutableList().apply { removeAt(selected) })
+              })
+            } else if (current != null) {
               if (current.text.isNotEmpty()) IconButton(onClick = { writing = current }, modifier = Modifier.crystal()) {
                 Icon(Icons.Rounded.Edit, stringResource(R.string.markup_text))
               }
@@ -324,11 +355,11 @@ internal fun Markup(
               }
             }
           }
-          if (tool != Tool.Select || current != null) Options(brush) { next ->
+          if (tool != Tool.Select || current != null) Options(brush, photo) { next ->
             if (current == null) brushes[tool] = next else update(selected, current.copy(brush = next))
           }
           val aqua = LocalAqua.current
-          Row(
+          if (photo) PhotoPens(tool, ::choose) else Row(
             Modifier.fillMaxWidth().selectableGroup().then(if (aqua) Modifier else
               Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape).padding(4.dp)),
             horizontalArrangement = Arrangement.SpaceEvenly,
@@ -339,12 +370,8 @@ internal fun Markup(
               Box(
                 Modifier.size(48.dp).then(if (aqua) Modifier else Modifier.clip(CircleShape).crystal(selected = active)
                   .background(if (active) colors.primary.panel() else Color.Transparent))
-                  .selectable(active, role = Role.RadioButton) {
-                    if (item == Tool.Sign) signing = true else {
-                      tool = item
-                      selected = -1
-                    }
-                  }.then(if (aqua) Modifier.padding(horizontal = 3.dp, vertical = 8.dp).bezel(pressed = active) else Modifier),
+                  .selectable(active, role = Role.RadioButton) { choose(item) }
+                  .then(if (aqua) Modifier.padding(horizontal = 3.dp, vertical = 8.dp).bezel(pressed = active) else Modifier),
                 contentAlignment = Alignment.Center,
               ) {
                 Icon(item.icon, stringResource(item.title), tint = when {
@@ -376,15 +403,64 @@ internal fun Markup(
 }
 
 @Composable
-private fun Options(brush: Brush, change: (Brush) -> Unit) {
+private fun MarkupLayout(
+  photo: Boolean, content: @Composable BoxScope.() -> Unit, tools: @Composable ColumnScope.() -> Unit,
+) {
+  if (photo) PhotoLayout(content, tools) else DocumentLayout(content, tools)
+}
+
+@Composable
+private fun BrushRow(photo: Boolean, group: Boolean = false, content: @Composable RowScope.() -> Unit) {
+  if (photo) BoxWithConstraints(Modifier.fillMaxWidth()) {
+    Row(
+      Modifier.horizontalScroll(rememberScrollState()).widthIn(min = maxWidth)
+        .then(if (group) Modifier.selectableGroup() else Modifier),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.SpaceEvenly,
+      content = content,
+    )
+  } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.SpaceEvenly, content = content)
+}
+
+@Composable
+private fun PhotoPens(tool: Tool, choose: (Tool) -> Unit) {
+  BrushRow(photo = true, group = true) {
+    for (item in Tool.entries) {
+      val active = tool == item
+      val title = stringResource(item.title)
+      Box(
+        Modifier.clearAndSetSemantics {
+          role = Role.RadioButton
+          selected = active
+          contentDescription = title
+          onClick { choose(item); true }
+        },
+        contentAlignment = Alignment.BottomCenter,
+      ) {
+        PhotoKey(item.icon, item.title, { choose(item) })
+        if (active) Spacer(Modifier.size(24.dp, 3.dp).background(LocalContentColor.current, MaterialTheme.shapes.extraSmall))
+      }
+    }
+  }
+}
+
+@Composable
+private fun Options(brush: Brush, photo: Boolean, change: (Brush) -> Unit) {
   val label = stringResource(R.string.properties_size)
-  Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
+  val console = LocalConsole.current
+  val shape = when {
+    photo && console != null -> RoundedCornerShape(console.radius())
+    photo && (LocalMetro.current || LocalAero.current) -> MaterialTheme.shapes.extraSmall
+    LocalAqua.current -> RoundedCornerShape(4.dp)
+    else -> CircleShape
+  }
+  BrushRow(photo) {
     Row(Modifier.selectableGroup()) {
       brush.palette.forEachIndexed { index, (argb, name) ->
         val checked = brush.shade == index
         val color = Color(argb)
         val title = stringResource(name)
-        val shape = if (LocalAqua.current) RoundedCornerShape(4.dp) else CircleShape
         Box(
           Modifier.size(48.dp).clip(shape).selectable(checked, role = Role.RadioButton) { change(brush.copy(shade = index)) }
             .semantics { contentDescription = title }.padding(8.dp).background(color, shape)
@@ -395,11 +471,15 @@ private fun Options(brush: Brush, change: (Brush) -> Unit) {
         }
       }
     }
-    IconButton(onClick = { change(brush.copy(level = brush.level - 1)) }, enabled = brush.level > 0, modifier = Modifier.crystal()) {
+    if (photo) PhotoKey(Icons.Rounded.Remove, R.string.properties_size, { change(brush.copy(level = brush.level - 1)) },
+      enabled = brush.level > 0, description = stringResource(R.string.video_less, label))
+    else IconButton(onClick = { change(brush.copy(level = brush.level - 1)) }, enabled = brush.level > 0, modifier = Modifier.crystal()) {
       Icon(Icons.Rounded.Remove, stringResource(R.string.video_less, label))
     }
     Text((brush.level + 1).toString(), style = MaterialTheme.typography.labelLarge)
-    IconButton(
+    if (photo) PhotoKey(Icons.Rounded.Add, R.string.properties_size, { change(brush.copy(level = brush.level + 1)) },
+      enabled = brush.level < sizes.lastIndex, description = stringResource(R.string.video_more, label))
+    else IconButton(
       onClick = { change(brush.copy(level = brush.level + 1)) }, enabled = brush.level < sizes.lastIndex, modifier = Modifier.crystal(),
     ) {
       Icon(Icons.Rounded.Add, stringResource(R.string.video_more, label))

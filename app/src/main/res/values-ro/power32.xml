@@ -18,4 +18,8 @@
   <string name="field">Coloană</string>
   <string name="offline_packs">Pachete offline</string>
   <string name="backup_target">Dosar pentru copii de rezervă</string>
+  <string name="photo_slideshow">Prezentare de diapozitive</string>
+  <string name="photo_contrast">Contrast</string>
+  <string name="photo_saturation">Saturație</string>
+  <string name="photo_flip">Oglindește pe orizontală</string>
 </resources>

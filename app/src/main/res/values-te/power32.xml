@@ -18,4 +18,8 @@
   <string name="field">నిలువు వరుస</string>
   <string name="offline_packs">ఆఫ్‌లైన్ ప్యాక్‌లు</string>
   <string name="backup_target">బ్యాకప్ ఫోల్డర్</string>
+  <string name="photo_slideshow">స్లైడ్ షో</string>
+  <string name="photo_contrast">కాంట్రాస్ట్</string>
+  <string name="photo_saturation">రంగు సంతృప్తత</string>
+  <string name="photo_flip">అడ్డంగా తిప్పండి</string>
 </resources>

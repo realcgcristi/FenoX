@@ -18,4 +18,8 @@
   <string name="field">列</string>
   <string name="offline_packs">离线包</string>
   <string name="backup_target">备份文件夹</string>
+  <string name="photo_slideshow">幻灯片放映</string>
+  <string name="photo_contrast">对比度</string>
+  <string name="photo_saturation">饱和度</string>
+  <string name="photo_flip">水平翻转</string>
 </resources>

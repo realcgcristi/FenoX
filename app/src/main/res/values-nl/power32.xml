@@ -18,4 +18,8 @@
   <string name="field">Kolom</string>
   <string name="offline_packs">Offlinepakketten</string>
   <string name="backup_target">Back-upmap</string>
+  <string name="photo_slideshow">Diavoorstelling</string>
+  <string name="photo_contrast">Contrast</string>
+  <string name="photo_saturation">Verzadiging</string>
+  <string name="photo_flip">Horizontaal spiegelen</string>
 </resources>

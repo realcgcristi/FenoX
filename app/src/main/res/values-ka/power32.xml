@@ -18,4 +18,8 @@
   <string name="field">სვეტი</string>
   <string name="offline_packs">ოფლაინ პაკეტები</string>
   <string name="backup_target">სარეზერვო ასლების საქაღალდე</string>
+  <string name="photo_slideshow">სლაიდშოუ</string>
+  <string name="photo_contrast">კონტრასტი</string>
+  <string name="photo_saturation">გაჯერება</string>
+  <string name="photo_flip">ჰორიზონტალურად გადაბრუნება</string>
 </resources>

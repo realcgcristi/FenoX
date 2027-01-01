@@ -18,4 +18,8 @@
   <string name="field">Kolona</string>
   <string name="offline_packs">Vanmrežni paketi</string>
   <string name="backup_target">Folder za sigurnosne kopije</string>
+  <string name="photo_slideshow">Projekcija slajdova</string>
+  <string name="photo_contrast">Kontrast</string>
+  <string name="photo_saturation">Zasićenost</string>
+  <string name="photo_flip">Okreni vodoravno</string>
 </resources>
