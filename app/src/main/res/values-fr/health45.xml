@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">Originaux sur cet appareil · %1$d · %2$s</string>
+    <string name="health_check">Vérifier la sauvegarde maintenant</string>
+    <string name="health_weekly">Vérifier chaque semaine pendant la charge</string>
+    <string name="health_login">Les vérifications hebdomadaires utilisent un réseau sans limite de données. Vos identifiants sont conservés sous forme chiffrée sur cet appareil jusqu’à la désactivation de ces vérifications.</string>
+    <string name="health_checked">Dernière vérification · %1$s</string>
+    <string name="health_attention">Sauvegarde à vérifier</string>
+    <string name="health_issues">Endommagés %1$d · Manquants %2$d · Illisibles %3$d</string>
+    <string name="tag_files">Fichiers avec étiquettes</string>
+    <string name="tag_files_note">Choisissez un dossier pour un maximum de 1 024 fichiers visibles. Seuls les chemins relatifs, les étiquettes et les sommes de contrôle sont enregistrés. L’importation ignore les fichiers modifiés et les étiquettes déjà partagées avec le sélecteur de fichiers Android.</string>
+    <string name="tag_root">Choisissez le dossier contenant les fichiers étiquetés</string>
+    <string name="access_title">Accès au stockage</string>
+    <string name="access_expired">L’accès a expiré. Reconnectez ce dossier.</string>
+    <string name="access_write">Lecture et création de fichiers autorisées</string>
+    <string name="growth_watch">Afficher une alerte dans Analyse du stockage si la taille d’un dossier augmente d’au moins cette valeur entre deux analyses complètes.</string>
+    <string name="growth_alert">La taille de %1$s a augmenté de %2$s</string>
+    <string name="file_activity">Activité des fichiers</string>
+</resources>

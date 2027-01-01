@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="collections_title">Temporary collections</string>
+    <string name="collections_add">Add to collection</string>
+    <string name="collections_hint">Group files for this session. Closing a collection leaves the originals in place.</string>
+    <string name="collections_remove">Remove collection “%1$s”</string>
+    <string name="timeline_hint">Local records for this path can include older files with the same name.</string>
+    <string name="timeline_backup">Backed up</string>
+    <string name="timeline_moved">Moved</string>
+    <string name="timeline_renamed">Renamed</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="portable_project">Portables Projekt</string>
+    <string name="portable_review">Prüfe vor dem Speichern die Markdown-Dateien, Wiedergabelisten und verknüpften Dateien. Nur die Links im ZIP-Archiv werden angepasst.</string>
+    <string name="portable_skipped">Nicht verfügbare lokale Links unverändert belassen: %1$d</string>
+    <string name="portable_save">ZIP speichern</string>
+    <string name="ticket_mode">Ticketmodus</string>
+    <string name="ticket_full">Ganzes Bild anzeigen</string>
+    <string name="ticket_code">Code %1$d von %2$d anzeigen</string>
+    <string name="ticket_manual">Kein Code erkannt. Zum Vergrößern zwei Finger auseinanderziehen oder doppelt tippen.</string>
+    <string name="camera_clock">Kamerauhr korrigieren</string>
+    <string name="camera_offset">Zeitversatz (±HH:mm:ss)</string>
+    <string name="camera_help">Mit + stellst du die Aufnahmezeit vor, mit − zurück. Alle Fotos werden um denselben Zeitraum verschoben.</string>
+    <string name="camera_copies">Speichert Kopien neben den Originalen. Passt die Änderungszeiten und vorhandenen EXIF-Datumsangaben in JPEG-, PNG- und WebP-Dateien an.</string>
+</resources>

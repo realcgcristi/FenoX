@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">Ya guardado en otro lugar</string>
+  <string name="narrow_hits">Filtrar estos resultados</string>
+  <string name="dry_run">Vista previa de la transferencia</string>
+  <string name="existing_copy">Ya hay una copia idéntica aquí</string>
+  <string name="skip_exact">Omitir copias idénticas</string>
+  <string name="wifi_drop">Carpeta de recepción por Wi-Fi</string>
+  <string name="drop_hint">Usa solo una red Wi-Fi de confianza. Cualquiera que tenga el enlace puede solicitar una subida. El tráfico HTTP no está cifrado. Aprueba cada archivo por separado, hasta 512 MiB por archivo. Mantén esta pantalla abierta durante un máximo de 10 minutos.</string>
+  <string name="integrity_scan">Verificar archivos multimedia y comprimidos</string>
+  <string name="inspection_scope">Comprueba el contenido de los archivos comprimidos, la decodificación de imágenes, las pistas de audio y las vistas previas de vídeo en esta carpeta y sus subcarpetas. Los archivos multimedia se comprueban por muestreo. Los archivos no se modifican.</string>
+  <string name="inspect_media_issue">Archivo multimedia ilegible o no compatible</string>
+  <string name="inspect_count">Comprobados: %1$d · Por revisar: %2$d</string>
+  <string name="cleanup_preview">Vista previa de la limpieza</string>
+  <string name="cleanup_after">Tras eliminar estos elementos de la papelera · %1$s libres</string>
+  <string name="inventory">Inventario de la carpeta</string>
+  <string name="report_hashes">Incluir sumas de verificación SHA-256</string>
+  <string name="inspect_files_hint">Incluir subcarpetas visibles</string>
+  <string name="destination_frequent">Destinos frecuentes</string>
+  <string name="drop_stop">Dejar de recibir</string>
+</resources>

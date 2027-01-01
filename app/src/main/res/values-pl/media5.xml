@@ -1,0 +1,14 @@
+<resources>
+    <string name="portable_project">Projekt przenośny</string>
+    <string name="portable_review">Przed zapisaniem sprawdź pliki Markdown, listy odtwarzania i powiązane pliki. Zmienią się tylko łącza w archiwum ZIP.</string>
+    <string name="portable_skipped">Liczba niedostępnych łączy lokalnych pozostawionych bez zmian: %1$d</string>
+    <string name="portable_save">Zapisz ZIP</string>
+    <string name="ticket_mode">Tryb biletu</string>
+    <string name="ticket_full">Pokaż cały obraz</string>
+    <string name="ticket_code">Pokaż kod %1$d z %2$d</string>
+    <string name="ticket_manual">Nie wykryto kodu. Rozsuń dwa palce lub stuknij dwukrotnie, aby powiększyć obraz.</string>
+    <string name="camera_clock">Skoryguj zegar aparatu</string>
+    <string name="camera_offset">Przesunięcie czasu (±HH:mm:ss)</string>
+    <string name="camera_help">Użyj +, aby przesunąć czas wykonania zdjęć do przodu, lub −, aby go cofnąć. To samo przesunięcie dotyczy każdego zdjęcia.</string>
+    <string name="camera_copies">Zapisuje kopie obok oryginałów. Przesuwa czas modyfikacji i istniejące daty EXIF w plikach JPEG, PNG i WebP.</string>
+</resources>

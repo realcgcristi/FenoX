@@ -1,0 +1,14 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="portable_project">Portable project</string>
+    <string name="portable_review">Review the Markdown files, playlists and linked files before saving. Only the links in the ZIP change.</string>
+    <string name="portable_skipped">Left %1$d unavailable local links unchanged.</string>
+    <string name="portable_save">Save ZIP</string>
+    <string name="ticket_mode">Ticket mode</string>
+    <string name="ticket_full">Show full image</string>
+    <string name="ticket_code">Show code %1$d of %2$d</string>
+    <string name="ticket_manual">No code detected. Pinch or double tap to zoom in.</string>
+    <string name="camera_clock">Correct camera clock</string>
+    <string name="camera_offset">Time shift (±HH:mm:ss)</string>
+    <string name="camera_help">Use + to move photos later or − to move them earlier. The same shift applies to each photo.</string>
+    <string name="camera_copies">Saves copies beside the originals. Shifts modification times and existing EXIF dates in JPEG, PNG and WebP files.</string>
+</resources>

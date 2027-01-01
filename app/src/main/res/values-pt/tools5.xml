@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">Já salvo em outro local</string>
+  <string name="narrow_hits">Filtrar estes resultados</string>
+  <string name="dry_run">Prévia da transferência</string>
+  <string name="existing_copy">Já existe uma cópia idêntica aqui</string>
+  <string name="skip_exact">Pular cópias idênticas</string>
+  <string name="wifi_drop">Pasta de recebimento por Wi-Fi</string>
+  <string name="drop_hint">Use apenas uma rede Wi-Fi confiável. Qualquer pessoa com o link pode solicitar um envio. O tráfego HTTP não é criptografado. Aprove cada arquivo individualmente, até 512 MiB por arquivo. Mantenha esta tela aberta por até 10 minutos.</string>
+  <string name="integrity_scan">Verificar mídias e arquivos compactados</string>
+  <string name="inspection_scope">Testa os itens dos arquivos compactados, a decodificação de imagens, as faixas de áudio e as prévias de vídeo nesta pasta e nas subpastas. O conteúdo de mídia é verificado por amostragem. Os arquivos não são alterados.</string>
+  <string name="inspect_media_issue">Mídia ilegível ou incompatível</string>
+  <string name="inspect_count">Verificados: %1$d · Para revisar: %2$d</string>
+  <string name="cleanup_preview">Prévia da limpeza</string>
+  <string name="cleanup_after">Após excluir estes itens da lixeira · %1$s livres</string>
+  <string name="inventory">Inventário da pasta</string>
+  <string name="report_hashes">Incluir somas de verificação SHA-256</string>
+  <string name="inspect_files_hint">Incluir subpastas visíveis</string>
+  <string name="destination_frequent">Destinos frequentes</string>
+  <string name="drop_stop">Parar de receber</string>
+</resources>

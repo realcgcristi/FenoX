@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">已存放在其他位置</string>
+  <string name="narrow_hits">篩選這些結果</string>
+  <string name="dry_run">預覽傳輸內容</string>
+  <string name="existing_copy">此處已有完全相同的副本</string>
+  <string name="skip_exact">略過完全相同的副本</string>
+  <string name="wifi_drop">Wi-Fi 接收資料夾</string>
+  <string name="drop_hint">請只使用可信任的 Wi-Fi 網絡。任何取得連結的人都可要求上載。HTTP 傳輸未加密。請逐一批准檔案，每個檔案上限為 512 MiB。請保持此畫面開啟，最長 10 分鐘。</string>
+  <string name="integrity_scan">檢查媒體檔案及壓縮檔</string>
+  <string name="inspection_scope">檢查此資料夾及子資料夾內的壓縮檔項目、圖片解碼、音軌及影片預覽。媒體內容會以抽樣方式檢查，檔案不會更改。</string>
+  <string name="inspect_media_issue">無法讀取或不支援的媒體檔案</string>
+  <string name="inspect_count">已檢查 %1$d 項 · 待檢視 %2$d 項</string>
+  <string name="cleanup_preview">預覽清理結果</string>
+  <string name="cleanup_after">從垃圾桶刪除這些項目後 · 可用空間 %1$s</string>
+  <string name="inventory">資料夾內容清單</string>
+  <string name="report_hashes">包括 SHA-256 校驗和</string>
+  <string name="inspect_files_hint">包括可見的子資料夾</string>
+  <string name="destination_frequent">常用目的地</string>
+  <string name="drop_stop">停止接收</string>
+</resources>

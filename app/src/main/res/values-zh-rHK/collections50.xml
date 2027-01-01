@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">暫存集合</string>
+    <string name="collections_add">加入集合</string>
+    <string name="collections_hint">在此工作階段將檔案分組。關閉集合後，原始檔案仍會留在原位。</string>
+    <string name="collections_remove">移除集合「%1$s」</string>
+    <string name="timeline_hint">此路徑的本機記錄可能包括之前的同名檔案。</string>
+    <string name="timeline_backup">已備份</string>
+    <string name="timeline_moved">已移動</string>
+    <string name="timeline_renamed">已重新命名</string>
+</resources>

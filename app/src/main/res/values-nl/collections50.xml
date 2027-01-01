@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">Tijdelijke verzamelingen</string>
+    <string name="collections_add">Toevoegen aan verzameling</string>
+    <string name="collections_hint">Groepeer bestanden voor deze sessie. Als je een verzameling sluit, blijven de originele bestanden op hun plek staan.</string>
+    <string name="collections_remove">Verzameling ‘%1$s’ verwijderen</string>
+    <string name="timeline_hint">De lokale geschiedenis van dit pad kan oudere bestanden met dezelfde naam bevatten.</string>
+    <string name="timeline_backup">Back-up gemaakt</string>
+    <string name="timeline_moved">Verplaatst</string>
+    <string name="timeline_renamed">Hernoemd</string>
+</resources>

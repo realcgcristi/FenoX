@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">Deja salvat în altă parte</string>
+  <string name="narrow_hits">Filtrează aceste rezultate</string>
+  <string name="dry_run">Previzualizează transferul</string>
+  <string name="existing_copy">Există deja o copie identică aici</string>
+  <string name="skip_exact">Omite copiile identice</string>
+  <string name="wifi_drop">Dosar de primire prin Wi-Fi</string>
+  <string name="drop_hint">Folosește doar o rețea Wi-Fi de încredere. Oricine are linkul poate solicita o încărcare. Traficul HTTP nu este criptat. Aprobă fiecare fișier de cel mult 512 MiB. Ține acest ecran deschis până la 10 minute.</string>
+  <string name="integrity_scan">Verifică fișierele media și arhivele</string>
+  <string name="inspection_scope">Testează conținutul arhivelor, decodarea imaginilor, pistele audio și previzualizările video din acest dosar și din subdosare. Verifică prin sondaj conținutul media. Fișierele rămân neschimbate.</string>
+  <string name="inspect_media_issue">Fișier media ilizibil sau neacceptat</string>
+  <string name="inspect_count">Verificate: %1$d · De analizat: %2$d</string>
+  <string name="cleanup_preview">Previzualizează curățarea</string>
+  <string name="cleanup_after">După eliminarea acestor elemente din coș · %1$s liberi</string>
+  <string name="inventory">Inventarul dosarului</string>
+  <string name="report_hashes">Include sumele de control SHA-256</string>
+  <string name="inspect_files_hint">Include subdosarele vizibile</string>
+  <string name="destination_frequent">Destinații frecvente</string>
+  <string name="drop_stop">Oprește primirea</string>
+</resources>

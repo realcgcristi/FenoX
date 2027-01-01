@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">Już zapisano w innym miejscu</string>
+  <string name="narrow_hits">Filtruj te wyniki</string>
+  <string name="dry_run">Podgląd transferu</string>
+  <string name="existing_copy">Identyczna kopia już tu jest</string>
+  <string name="skip_exact">Pomiń identyczne kopie</string>
+  <string name="wifi_drop">Folder odbioru przez Wi-Fi</string>
+  <string name="drop_hint">Korzystaj wyłącznie z zaufanej sieci Wi-Fi. Każda osoba z linkiem może poprosić o przesłanie pliku. Ruch HTTP nie jest szyfrowany. Zatwierdź każdy plik osobno, do 512 MiB na plik. Pozostaw ten ekran otwarty przez maksymalnie 10 minut.</string>
+  <string name="integrity_scan">Sprawdź multimedia i archiwa</string>
+  <string name="inspection_scope">Sprawdza elementy archiwów, dekodowanie obrazów, ścieżki audio i podglądy wideo w tym folderze i jego podfolderach. Multimedia są sprawdzane wyrywkowo. Pliki pozostają bez zmian.</string>
+  <string name="inspect_media_issue">Multimedia nieczytelne lub nieobsługiwane</string>
+  <string name="inspect_count">Sprawdzono: %1$d · Do przejrzenia: %2$d</string>
+  <string name="cleanup_preview">Podgląd czyszczenia</string>
+  <string name="cleanup_after">Po usunięciu tych elementów z kosza · %1$s wolnego miejsca</string>
+  <string name="inventory">Spis zawartości folderu</string>
+  <string name="report_hashes">Uwzględnij sumy kontrolne SHA-256</string>
+  <string name="inspect_files_hint">Uwzględnij widoczne podfoldery</string>
+  <string name="destination_frequent">Częste miejsca docelowe</string>
+  <string name="drop_stop">Zatrzymaj odbieranie</string>
+</resources>

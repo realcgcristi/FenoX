@@ -1,0 +1,14 @@
+<resources>
+    <string name="portable_project">Переносимый проект</string>
+    <string name="portable_review">Перед сохранением проверьте файлы Markdown, плейлисты и связанные файлы. Изменятся только ссылки внутри ZIP-архива.</string>
+    <string name="portable_skipped">Недоступных локальных ссылок оставлено без изменений: %1$d</string>
+    <string name="portable_save">Сохранить ZIP</string>
+    <string name="ticket_mode">Режим билета</string>
+    <string name="ticket_full">Показать изображение целиком</string>
+    <string name="ticket_code">Показать код %1$d из %2$d</string>
+    <string name="ticket_manual">Код не найден. Разведите два пальца или дважды коснитесь экрана, чтобы увеличить изображение.</string>
+    <string name="camera_clock">Исправить время на камере</string>
+    <string name="camera_offset">Сдвиг времени (±HH:mm:ss)</string>
+    <string name="camera_help">Используйте +, чтобы перевести время съёмки вперёд, или −, чтобы перевести его назад. Сдвиг одинаков для всех фотографий.</string>
+    <string name="camera_copies">Сохраняет копии рядом с оригиналами. Сдвигает время изменения и имеющиеся даты EXIF в файлах JPEG, PNG и WebP.</string>
+</resources>

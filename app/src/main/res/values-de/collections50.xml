@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">Temporäre Sammlungen</string>
+    <string name="collections_add">Zu einer Sammlung hinzufügen</string>
+    <string name="collections_hint">Fasse Dateien für diese Sitzung zusammen. Wenn du eine Sammlung schließt, bleiben die Originale an ihrem Platz.</string>
+    <string name="collections_remove">Sammlung „%1$s“ entfernen</string>
+    <string name="timeline_hint">Der lokale Verlauf für diesen Pfad kann ältere Dateien mit demselben Namen enthalten.</string>
+    <string name="timeline_backup">Gesichert</string>
+    <string name="timeline_moved">Verschoben</string>
+    <string name="timeline_renamed">Umbenannt</string>
+</resources>

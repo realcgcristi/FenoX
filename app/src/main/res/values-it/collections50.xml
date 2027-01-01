@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">Raccolte temporanee</string>
+    <string name="collections_add">Aggiungi a una raccolta</string>
+    <string name="collections_hint">Raggruppa i file per questa sessione. Quando chiudi una raccolta, gli originali restano al loro posto.</string>
+    <string name="collections_remove">Rimuovi la raccolta «%1$s»</string>
+    <string name="timeline_hint">La cronologia locale di questo percorso può includere file meno recenti con lo stesso nome.</string>
+    <string name="timeline_backup">Backup eseguito</string>
+    <string name="timeline_moved">Spostato</string>
+    <string name="timeline_renamed">Rinominato</string>
+</resources>

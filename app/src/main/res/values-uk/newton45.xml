@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">Назви</string>
+    <string name="newton_dates">Дати</string>
+    <string name="newton_extras">Додатки</string>
+    <string name="newton_assist">Довідка</string>
+    <string name="newton_overview">Огляд</string>
+    <string name="newton_hint">Натисніть і утримуйте, а потім обведіть файли, щоб вибрати їх. Перетягніть вибрані файли до краю екрана, а потім у папку, щоб скопіювати або перемістити їх.</string>
+</resources>

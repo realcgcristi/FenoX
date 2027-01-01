@@ -1,0 +1,14 @@
+<resources>
+    <string name="portable_project">Progetto portatile</string>
+    <string name="portable_review">Prima di salvare, controlla i file Markdown, le playlist e i file collegati. Vengono modificati solo i collegamenti nello ZIP.</string>
+    <string name="portable_skipped">Collegamenti locali non disponibili lasciati invariati: %1$d</string>
+    <string name="portable_save">Salva ZIP</string>
+    <string name="ticket_mode">Modalità biglietto</string>
+    <string name="ticket_full">Mostra immagine intera</string>
+    <string name="ticket_code">Mostra codice %1$d di %2$d</string>
+    <string name="ticket_manual">Nessun codice rilevato. Allarga due dita o tocca due volte per ingrandire.</string>
+    <string name="camera_clock">Correggi l’orologio della fotocamera</string>
+    <string name="camera_offset">Scarto orario (±HH:mm:ss)</string>
+    <string name="camera_help">Usa + per spostare l’ora delle foto in avanti o − per spostarla indietro. Lo stesso scarto si applica a ogni foto.</string>
+    <string name="camera_copies">Salva le copie accanto agli originali. Modifica gli orari di ultima modifica e le date EXIF già presenti nei file JPEG, PNG e WebP.</string>
+</resources>

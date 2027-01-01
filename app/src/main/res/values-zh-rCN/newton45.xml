@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">名称</string>
+    <string name="newton_dates">日期</string>
+    <string name="newton_extras">更多</string>
+    <string name="newton_assist">帮助</string>
+    <string name="newton_overview">概览</string>
+    <string name="newton_hint">长按并圈出文件即可选中。将选中的文件拖到屏幕边缘，再拖入文件夹即可复制或移动。</string>
+</resources>

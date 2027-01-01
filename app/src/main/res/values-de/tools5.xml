@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">Bereits anderswo abgelegt</string>
+  <string name="narrow_hits">Diese Ergebnisse filtern</string>
+  <string name="dry_run">Transfervorschau</string>
+  <string name="existing_copy">Hier ist bereits eine identische Kopie vorhanden</string>
+  <string name="skip_exact">Identische Kopien überspringen</string>
+  <string name="wifi_drop">WLAN-Eingangsordner</string>
+  <string name="drop_hint">Nutze nur ein vertrauenswürdiges WLAN. Wer den Link hat, kann einen Upload anfragen. HTTP ist unverschlüsselt. Bestätige jede Datei einzeln, maximal 512 MiB pro Datei. Lass diesen Bildschirm höchstens 10 Minuten geöffnet.</string>
+  <string name="integrity_scan">Medien und Archive prüfen</string>
+  <string name="inspection_scope">Prüft Archiveinträge, Bilddekodierung, Audiospuren und Videovorschauen in diesem Ordner und seinen Unterordnern. Medieninhalte werden stichprobenartig geprüft. Alle Dateien bleiben unverändert.</string>
+  <string name="inspect_media_issue">Medium nicht lesbar oder nicht unterstützt</string>
+  <string name="inspect_count">Geprüft: %1$d · Zu überprüfen: %2$d</string>
+  <string name="cleanup_preview">Bereinigungsvorschau</string>
+  <string name="cleanup_after">Nach dem Entfernen dieser Elemente aus dem Papierkorb · %1$s frei</string>
+  <string name="inventory">Ordnerinventar</string>
+  <string name="report_hashes">SHA-256-Prüfsummen einschließen</string>
+  <string name="inspect_files_hint">Sichtbare Unterordner einschließen</string>
+  <string name="destination_frequent">Häufige Ziele</string>
+  <string name="drop_stop">Empfang beenden</string>
+</resources>

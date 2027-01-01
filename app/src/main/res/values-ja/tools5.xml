@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">別の場所に保存済み</string>
+  <string name="narrow_hits">この結果を絞り込む</string>
+  <string name="dry_run">転送内容を確認</string>
+  <string name="existing_copy">ここにはすでに同じコピーがあります</string>
+  <string name="skip_exact">完全に一致するコピーをスキップ</string>
+  <string name="wifi_drop">Wi-Fi 受信フォルダ</string>
+  <string name="drop_hint">信頼できる Wi-Fi のみ使用してください。リンクを知っている人は誰でもアップロードをリクエストできます。HTTP 通信は暗号化されません。ファイルごとに承認してください。上限は 1 ファイル 512 MiB です。この画面を開いたままにできるのは最長 10 分です。</string>
+  <string name="integrity_scan">メディアとアーカイブを確認</string>
+  <string name="inspection_scope">このフォルダとサブフォルダ内のアーカイブの各項目、画像のデコード、音声トラック、動画プレビューを検査します。メディアは内容の一部を抽出して検査します。ファイルは変更されません。</string>
+  <string name="inspect_media_issue">読み込めないか、対応していないメディア</string>
+  <string name="inspect_count">確認済み %1$d 件 · 要確認 %2$d 件</string>
+  <string name="cleanup_preview">クリーンアップのプレビュー</string>
+  <string name="cleanup_after">これらの項目をごみ箱から削除した後の空き容量 · %1$s</string>
+  <string name="inventory">フォルダの内容一覧</string>
+  <string name="report_hashes">SHA-256 チェックサムを含める</string>
+  <string name="inspect_files_hint">表示されているサブフォルダを含める</string>
+  <string name="destination_frequent">よく使う保存先</string>
+  <string name="drop_stop">受信を停止</string>
+</resources>

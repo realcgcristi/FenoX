@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">Coleções temporárias</string>
+    <string name="collections_add">Adicionar a uma coleção</string>
+    <string name="collections_hint">Agrupe arquivos nesta sessão. Ao fechar uma coleção, os originais ficam no mesmo lugar.</string>
+    <string name="collections_remove">Remover a coleção “%1$s”</string>
+    <string name="timeline_hint">O histórico local deste caminho pode incluir arquivos antigos com o mesmo nome.</string>
+    <string name="timeline_backup">Backup feito</string>
+    <string name="timeline_moved">Movido</string>
+    <string name="timeline_renamed">Renomeado</string>
+</resources>

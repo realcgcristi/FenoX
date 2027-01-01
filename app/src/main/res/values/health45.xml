@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="health_originals">Originals on device · %1$d · %2$s</string>
+  <string name="health_check">Check backup now</string>
+  <string name="health_weekly">Check weekly while charging</string>
+  <string name="health_login">Weekly checks use an unmetered network and save an encrypted login on this device until you turn them off.</string>
+  <string name="health_checked">Last check · %1$s</string>
+  <string name="health_attention">Backup needs attention</string>
+  <string name="health_issues">Damaged %1$d · Missing %2$d · Unreadable %3$d</string>
+  <string name="tag_files">Tagged files</string>
+  <string name="tag_files_note">Choose a folder for up to 1,024 visible files. Only relative paths, tags and checksums are saved. Import skips changed files and tags already shared with the Android picker.</string>
+  <string name="tag_root">Choose the folder containing the tagged files</string>
+  <string name="access_title">Storage access</string>
+  <string name="access_expired">Access expired. Reconnect this folder.</string>
+  <string name="access_write">Can read and create files</string>
+  <string name="growth_watch">Warn in Storage analysis when a folder grows by at least this much between full scans.</string>
+  <string name="growth_alert">%1$s grew by %2$s</string>
+  <string name="file_activity">File activity</string>
+</resources>

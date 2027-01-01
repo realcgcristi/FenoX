@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">Nombres</string>
+    <string name="newton_dates">Fechas</string>
+    <string name="newton_extras">Extras</string>
+    <string name="newton_assist">Ayuda</string>
+    <string name="newton_overview">Vista general</string>
+    <string name="newton_hint">Mantén pulsado y rodea los archivos para seleccionarlos. Arrastra la selección hasta el borde de la pantalla y luego a una carpeta para copiarlos o moverlos.</string>
+</resources>

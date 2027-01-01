@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">Originelen op dit apparaat · %1$d · %2$s</string>
+    <string name="health_check">Back-up nu controleren</string>
+    <string name="health_weekly">Wekelijks controleren tijdens het opladen</string>
+    <string name="health_login">De wekelijkse controles gebruiken een netwerk zonder datalimiet. Je inloggegevens worden versleuteld op dit apparaat bewaard totdat je de controles uitschakelt.</string>
+    <string name="health_checked">Laatste controle · %1$s</string>
+    <string name="health_attention">Back-up vereist aandacht</string>
+    <string name="health_issues">Beschadigd %1$d · Ontbrekend %2$d · Onleesbaar %3$d</string>
+    <string name="tag_files">Bestanden met tags</string>
+    <string name="tag_files_note">Kies een map voor maximaal 1.024 zichtbare bestanden. Alleen relatieve paden, tags en controlesommen worden opgeslagen. Bij het importeren worden gewijzigde bestanden en tags die al met de bestandskiezer van Android zijn gedeeld, overgeslagen.</string>
+    <string name="tag_root">Kies de map met de bestanden met tags</string>
+    <string name="access_title">Toegang tot opslag</string>
+    <string name="access_expired">Toegang verlopen. Koppel deze map opnieuw.</string>
+    <string name="access_write">Bestanden lezen en maken toegestaan</string>
+    <string name="growth_watch">Toon een waarschuwing in Opslaganalyse als een map tussen twee volledige scans met minstens deze hoeveelheid groeit.</string>
+    <string name="growth_alert">%1$s is met %2$s gegroeid</string>
+    <string name="file_activity">Bestandsactiviteit</string>
+</resources>

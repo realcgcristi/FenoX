@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">Kolekcje tymczasowe</string>
+    <string name="collections_add">Dodaj do kolekcji</string>
+    <string name="collections_hint">Grupuj pliki na czas tej sesji. Po zamknięciu kolekcji oryginały pozostaną na swoim miejscu.</string>
+    <string name="collections_remove">Usuń kolekcję „%1$s”</string>
+    <string name="timeline_hint">Lokalna historia tej ścieżki może obejmować starsze pliki o tej samej nazwie.</string>
+    <string name="timeline_backup">Utworzono kopię zapasową</string>
+    <string name="timeline_moved">Przeniesiono</string>
+    <string name="timeline_renamed">Zmieniono nazwę</string>
+</resources>

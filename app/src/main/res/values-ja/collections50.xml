@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">一時コレクション</string>
+    <string name="collections_add">コレクションに追加</string>
+    <string name="collections_hint">このセッション中だけファイルをまとめておけます。コレクションを閉じても、元のファイルは移動しません。</string>
+    <string name="collections_remove">コレクション「%1$s」を削除</string>
+    <string name="timeline_hint">このパスのローカル履歴には、以前ここにあった同名のファイルも含まれることがあります。</string>
+    <string name="timeline_backup">バックアップ済み</string>
+    <string name="timeline_moved">移動済み</string>
+    <string name="timeline_renamed">名前を変更</string>
+</resources>

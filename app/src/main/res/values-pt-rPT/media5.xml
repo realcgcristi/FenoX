@@ -1,0 +1,14 @@
+<resources>
+    <string name="portable_project">Projeto portátil</string>
+    <string name="portable_review">Reveja os ficheiros Markdown, as listas de reprodução e os ficheiros associados antes de guardar. Só são alteradas as ligações no ZIP.</string>
+    <string name="portable_skipped">Ligações locais indisponíveis que ficaram inalteradas: %1$d</string>
+    <string name="portable_save">Guardar ZIP</string>
+    <string name="ticket_mode">Modo bilhete</string>
+    <string name="ticket_full">Mostrar imagem completa</string>
+    <string name="ticket_code">Mostrar código %1$d de %2$d</string>
+    <string name="ticket_manual">Nenhum código detetado. Afaste dois dedos no ecrã ou toque duas vezes para ampliar.</string>
+    <string name="camera_clock">Corrigir o relógio da câmara</string>
+    <string name="camera_offset">Ajuste da hora (±HH:mm:ss)</string>
+    <string name="camera_help">Use + para adiantar a hora das fotografias ou − para a atrasar. O mesmo ajuste aplica-se a todas as fotografias.</string>
+    <string name="camera_copies">Guarda as cópias junto aos originais. Ajusta as horas de modificação e as datas EXIF existentes nos ficheiros JPEG, PNG e WebP.</string>
+</resources>

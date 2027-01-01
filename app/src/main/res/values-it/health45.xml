@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">Originali sul dispositivo · %1$d · %2$s</string>
+    <string name="health_check">Verifica ora il backup</string>
+    <string name="health_weekly">Verifica ogni settimana durante la ricarica</string>
+    <string name="health_login">Le verifiche settimanali usano una rete senza limiti di dati. Le credenziali rimangono salvate in forma cifrata su questo dispositivo finché non disattivi le verifiche.</string>
+    <string name="health_checked">Ultima verifica · %1$s</string>
+    <string name="health_attention">Il backup richiede attenzione</string>
+    <string name="health_issues">Danneggiati %1$d · Mancanti %2$d · Illeggibili %3$d</string>
+    <string name="tag_files">File con tag</string>
+    <string name="tag_files_note">Scegli una cartella per un massimo di 1.024 file visibili. Vengono salvati solo percorsi relativi, tag e somme di controllo. L’importazione ignora i file modificati e i tag già condivisi con il selettore di file di Android.</string>
+    <string name="tag_root">Scegli la cartella che contiene i file con tag</string>
+    <string name="access_title">Accesso alla memoria</string>
+    <string name="access_expired">Accesso scaduto. Ricollega questa cartella.</string>
+    <string name="access_write">È possibile leggere e creare file</string>
+    <string name="growth_watch">Mostra un avviso in Analisi della memoria se le dimensioni di una cartella aumentano di almeno questo valore tra due scansioni complete.</string>
+    <string name="growth_alert">Le dimensioni di %1$s sono aumentate di %2$s</string>
+    <string name="file_activity">Attività dei file</string>
+</resources>

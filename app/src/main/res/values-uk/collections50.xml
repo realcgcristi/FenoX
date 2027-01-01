@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">Тимчасові колекції</string>
+    <string name="collections_add">Додати до колекції</string>
+    <string name="collections_hint">Згрупуйте файли на час цього сеансу. Коли ви закриєте колекцію, оригінали залишаться на місці.</string>
+    <string name="collections_remove">Вилучити колекцію «%1$s»</string>
+    <string name="timeline_hint">Локальна історія цього шляху може містити старіші файли з такою самою назвою.</string>
+    <string name="timeline_backup">Створено резервну копію</string>
+    <string name="timeline_moved">Переміщено</string>
+    <string name="timeline_renamed">Перейменовано</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">Nomes</string>
+    <string name="newton_dates">Datas</string>
+    <string name="newton_extras">Extras</string>
+    <string name="newton_assist">Ajuda</string>
+    <string name="newton_overview">Vista geral</string>
+    <string name="newton_hint">Toque sem soltar e faça um círculo à volta dos ficheiros para os selecionar. Arraste a seleção até à extremidade do ecrã e depois para uma pasta para copiar ou mover os ficheiros.</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="newton_names">Names</string>
+    <string name="newton_dates">Dates</string>
+    <string name="newton_extras">Extras</string>
+    <string name="newton_assist">Assist</string>
+    <string name="newton_overview">Overview</string>
+    <string name="newton_hint">Hold and circle files to select them. Drag a selection to the edge, then pull it into a folder to copy or move it.</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">Nazwy</string>
+    <string name="newton_dates">Daty</string>
+    <string name="newton_extras">Dodatki</string>
+    <string name="newton_assist">Pomoc</string>
+    <string name="newton_overview">Przegląd</string>
+    <string name="newton_hint">Przytrzymaj palec na ekranie i otocz pliki kółkiem, aby je zaznaczyć. Przeciągnij zaznaczenie do krawędzi ekranu, a potem do folderu, aby skopiować lub przenieść pliki.</string>
+</resources>

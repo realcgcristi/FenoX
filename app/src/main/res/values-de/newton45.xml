@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">Namen</string>
+    <string name="newton_dates">Daten</string>
+    <string name="newton_extras">Extras</string>
+    <string name="newton_assist">Hilfe</string>
+    <string name="newton_overview">Übersicht</string>
+    <string name="newton_hint">Halte den Finger gedrückt und kreise die Dateien ein, um sie auszuwählen. Ziehe die Auswahl zum Bildschirmrand und dann in einen Ordner, um die Dateien zu kopieren oder zu verschieben.</string>
+</resources>

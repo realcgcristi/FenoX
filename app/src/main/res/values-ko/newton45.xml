@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">이름</string>
+    <string name="newton_dates">날짜</string>
+    <string name="newton_extras">기타</string>
+    <string name="newton_assist">도움말</string>
+    <string name="newton_overview">한눈에 보기</string>
+    <string name="newton_hint">화면을 길게 누른 채 파일을 동그라미로 둘러싸면 선택됩니다. 선택한 파일을 화면 가장자리로 끈 다음 폴더 안으로 끌어오면 복사하거나 이동할 수 있습니다.</string>
+</resources>

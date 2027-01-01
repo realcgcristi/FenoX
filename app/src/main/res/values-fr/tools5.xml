@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">Déjà classé ailleurs</string>
+  <string name="narrow_hits">Filtrer ces résultats</string>
+  <string name="dry_run">Aperçu du transfert</string>
+  <string name="existing_copy">Une copie identique se trouve déjà ici</string>
+  <string name="skip_exact">Ignorer les copies identiques</string>
+  <string name="wifi_drop">Dossier de dépôt Wi-Fi</string>
+  <string name="drop_hint">Utilisez uniquement un réseau Wi-Fi de confiance. Toute personne disposant du lien peut demander à envoyer un fichier. Le trafic HTTP n’est pas chiffré. Approuvez chaque fichier de 512 Mio maximum. Gardez cet écran ouvert pendant 10 minutes au maximum.</string>
+  <string name="integrity_scan">Vérifier les médias et les archives</string>
+  <string name="inspection_scope">Teste les éléments des archives, le décodage des images, les pistes audio et les aperçus vidéo de ce dossier et de ses sous-dossiers. Les médias sont vérifiés par échantillonnage. Les fichiers restent intacts.</string>
+  <string name="inspect_media_issue">Média illisible ou non pris en charge</string>
+  <string name="inspect_count">Éléments vérifiés : %1$d · À examiner : %2$d</string>
+  <string name="cleanup_preview">Aperçu du nettoyage</string>
+  <string name="cleanup_after">Après suppression de ces éléments de la corbeille · %1$s d’espace libre</string>
+  <string name="inventory">Inventaire du dossier</string>
+  <string name="report_hashes">Inclure les sommes de contrôle SHA-256</string>
+  <string name="inspect_files_hint">Inclure les sous-dossiers visibles</string>
+  <string name="destination_frequent">Destinations fréquentes</string>
+  <string name="drop_stop">Arrêter la réception</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">Nume</string>
+    <string name="newton_dates">Date</string>
+    <string name="newton_extras">Extra</string>
+    <string name="newton_assist">Ajutor</string>
+    <string name="newton_overview">Prezentare generală</string>
+    <string name="newton_hint">Ține apăsat și încercuiește fișierele pentru a le selecta. Trage selecția la marginea ecranului, apoi într-un dosar pentru a copia sau muta fișierele.</string>
+</resources>

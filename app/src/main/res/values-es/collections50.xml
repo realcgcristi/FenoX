@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">Colecciones temporales</string>
+    <string name="collections_add">Añadir a una colección</string>
+    <string name="collections_hint">Agrupa archivos durante esta sesión. Al cerrar una colección, los originales se quedan en su sitio.</string>
+    <string name="collections_remove">Quitar la colección «%1$s»</string>
+    <string name="timeline_hint">El historial local de esta ruta puede incluir archivos anteriores con el mismo nombre.</string>
+    <string name="timeline_backup">Copia de seguridad creada</string>
+    <string name="timeline_moved">Movido</string>
+    <string name="timeline_renamed">Renombrado</string>
+</resources>

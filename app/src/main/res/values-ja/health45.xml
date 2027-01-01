@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">デバイス上の元のファイル · %1$d 件 · %2$s</string>
+    <string name="health_check">今すぐバックアップを検証</string>
+    <string name="health_weekly">毎週、充電中に検証</string>
+    <string name="health_login">毎週の検証には従量制ではないネットワークを使用します。検証をオフにするまで、ログイン情報はこのデバイスに暗号化して保存されます。</string>
+    <string name="health_checked">前回の検証 · %1$s</string>
+    <string name="health_attention">バックアップの確認が必要です</string>
+    <string name="health_issues">破損 %1$d 件 · 見つからない %2$d 件 · 読み取り不可 %3$d 件</string>
+    <string name="tag_files">タグ付きファイル</string>
+    <string name="tag_files_note">フォルダを選択してください。非表示のファイルを除き、最大 1,024 件が対象です。保存されるのは相対パス、タグ、チェックサムのみです。インポート時には、変更されたファイルと Android のファイル選択画面で共有済みのタグをスキップします。</string>
+    <string name="tag_root">タグ付きファイルがあるフォルダを選択</string>
+    <string name="access_title">ストレージへのアクセス</string>
+    <string name="access_expired">アクセス権の期限が切れました。このフォルダに再接続してください。</string>
+    <string name="access_write">ファイルの読み取りと作成が可能</string>
+    <string name="growth_watch">前回のフルスキャンからフォルダのサイズがこの値以上増えた場合、ストレージ分析に警告を表示します。</string>
+    <string name="growth_alert">%1$s が %2$s 増加しました</string>
+    <string name="file_activity">ファイルの操作履歴</string>
+</resources>

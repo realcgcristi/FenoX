@@ -1,0 +1,14 @@
+<resources>
+    <string name="portable_project">Projet portable</string>
+    <string name="portable_review">Vérifiez les fichiers Markdown, les listes de lecture et les fichiers liés avant d’enregistrer. Seuls les liens dans l’archive ZIP sont modifiés.</string>
+    <string name="portable_skipped">Liens locaux indisponibles laissés en l’état : %1$d</string>
+    <string name="portable_save">Enregistrer le ZIP</string>
+    <string name="ticket_mode">Mode billet</string>
+    <string name="ticket_full">Afficher l’image entière</string>
+    <string name="ticket_code">Afficher le code %1$d sur %2$d</string>
+    <string name="ticket_manual">Aucun code détecté. Écartez deux doigts ou appuyez deux fois pour agrandir.</string>
+    <string name="camera_clock">Corriger l’horloge de l’appareil photo</string>
+    <string name="camera_offset">Décalage horaire (±HH:mm:ss)</string>
+    <string name="camera_help">Utilisez + pour avancer l’heure des photos ou − pour la reculer. Le même décalage s’applique à chaque photo.</string>
+    <string name="camera_copies">Enregistre les copies à côté des originaux. Ajuste les dates de modification et les dates EXIF existantes des fichiers JPEG, PNG et WebP.</string>
+</resources>

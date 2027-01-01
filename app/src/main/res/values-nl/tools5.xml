@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">Al ergens anders opgeslagen</string>
+  <string name="narrow_hits">Deze resultaten filteren</string>
+  <string name="dry_run">Overdracht vooraf bekijken</string>
+  <string name="existing_copy">Hier staat al een identieke kopie</string>
+  <string name="skip_exact">Identieke kopieën overslaan</string>
+  <string name="wifi_drop">Ontvangstmap voor wifi</string>
+  <string name="drop_hint">Gebruik alleen een vertrouwd wifinetwerk. Iedereen met de link kan een upload aanvragen. HTTP is niet versleuteld. Keur elk bestand afzonderlijk goed, tot 512 MiB per bestand. Houd dit scherm maximaal 10 minuten open.</string>
+  <string name="integrity_scan">Media en archieven controleren</string>
+  <string name="inspection_scope">Controleert archiefitems, het decoderen van afbeeldingen, audiosporen en videovoorbeelden in deze map en de submappen. De media-inhoud wordt steekproefsgewijs gecontroleerd. De bestanden blijven ongewijzigd.</string>
+  <string name="inspect_media_issue">Mediabestand onleesbaar of niet ondersteund</string>
+  <string name="inspect_count">Gecontroleerd: %1$d · Te bekijken: %2$d</string>
+  <string name="cleanup_preview">Opschonen vooraf bekijken</string>
+  <string name="cleanup_after">Na het verwijderen van deze items uit de prullenbak · %1$s vrij</string>
+  <string name="inventory">Mapinventaris</string>
+  <string name="report_hashes">SHA-256-controlesommen opnemen</string>
+  <string name="inspect_files_hint">Zichtbare submappen opnemen</string>
+  <string name="destination_frequent">Veelgebruikte bestemmingen</string>
+  <string name="drop_stop">Ontvangen stoppen</string>
+</resources>

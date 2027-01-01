@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">临时合集</string>
+    <string name="collections_add">添加到合集</string>
+    <string name="collections_hint">在本次会话中将文件归为一组。关闭合集后，原文件仍保留在原处。</string>
+    <string name="collections_remove">移除合集“%1$s”</string>
+    <string name="timeline_hint">此路径的本地记录可能包含以前的同名文件。</string>
+    <string name="timeline_backup">已备份</string>
+    <string name="timeline_moved">已移动</string>
+    <string name="timeline_renamed">已重命名</string>
+</resources>

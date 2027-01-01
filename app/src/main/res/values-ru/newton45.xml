@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">Имена</string>
+    <string name="newton_dates">Даты</string>
+    <string name="newton_extras">Ещё</string>
+    <string name="newton_assist">Помощь</string>
+    <string name="newton_overview">Обзор</string>
+    <string name="newton_hint">Нажмите и удерживайте, затем обведите файлы, чтобы выбрать их. Перетащите выбранные файлы к краю экрана, а затем в папку, чтобы скопировать или переместить их.</string>
+</resources>

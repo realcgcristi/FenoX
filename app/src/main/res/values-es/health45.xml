@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">Originales en el dispositivo · %1$d · %2$s</string>
+    <string name="health_check">Verificar copia de seguridad ahora</string>
+    <string name="health_weekly">Verificar cada semana durante la carga</string>
+    <string name="health_login">Las verificaciones semanales usan una red sin límite de datos. Las credenciales se guardan cifradas en este dispositivo hasta que desactives las verificaciones.</string>
+    <string name="health_checked">Última verificación · %1$s</string>
+    <string name="health_attention">Revisa la copia de seguridad</string>
+    <string name="health_issues">Dañados %1$d · Faltantes %2$d · Ilegibles %3$d</string>
+    <string name="tag_files">Archivos etiquetados</string>
+    <string name="tag_files_note">Elige una carpeta para un máximo de 1024 archivos visibles. Solo se guardan las rutas relativas, las etiquetas y las sumas de verificación. Al importar, se omiten los archivos modificados y las etiquetas ya compartidas con el selector de archivos de Android.</string>
+    <string name="tag_root">Elige la carpeta que contiene los archivos etiquetados</string>
+    <string name="access_title">Acceso al almacenamiento</string>
+    <string name="access_expired">El acceso ha caducado. Vuelve a conectar esta carpeta.</string>
+    <string name="access_write">Se pueden leer y crear archivos</string>
+    <string name="growth_watch">Avisar en Análisis del almacenamiento cuando una carpeta aumente al menos esta cantidad entre dos análisis completos.</string>
+    <string name="growth_alert">%1$s aumentó en %2$s</string>
+    <string name="file_activity">Actividad de archivos</string>
+</resources>

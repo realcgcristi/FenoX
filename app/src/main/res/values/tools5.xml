@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="already_filed">Already filed elsewhere</string>
+  <string name="narrow_hits">Filter these results</string>
+  <string name="dry_run">Preview transfer</string>
+  <string name="existing_copy">Identical copy already here</string>
+  <string name="skip_exact">Skip exact copies</string>
+  <string name="wifi_drop">Wi-Fi drop folder</string>
+  <string name="drop_hint">Use trusted Wi-Fi only. Anyone with the link can request an upload. HTTP is unencrypted. Approve each file up to 512 MiB. Keep this screen open for up to 10 minutes.</string>
+  <string name="integrity_scan">Check media and archives</string>
+  <string name="inspection_scope">Tests archive entries, image decoding, audio tracks and video previews in this folder and its subfolders. Media checks sample content. Files stay untouched.</string>
+  <string name="inspect_media_issue">Unreadable or unsupported media</string>
+  <string name="inspect_count">%1$d checked · %2$d to review</string>
+  <string name="cleanup_preview">Preview cleanup</string>
+  <string name="cleanup_after">After emptying these items from Trash · %1$s free</string>
+  <string name="inventory">Folder inventory</string>
+  <string name="report_hashes">Include SHA-256 checksums</string>
+  <string name="inspect_files_hint">Include visible subfolders</string>
+  <string name="destination_frequent">Frequent destinations</string>
+  <string name="drop_stop">Stop receiving</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">Оригінали на пристрої · %1$d · %2$s</string>
+    <string name="health_check">Перевірити резервну копію зараз</string>
+    <string name="health_weekly">Перевіряти щотижня під час заряджання</string>
+    <string name="health_login">Для щотижневих перевірок використовується безлімітна мережа. Дані для входу зберігаються на цьому пристрої в зашифрованому вигляді, доки ви не вимкнете перевірки.</string>
+    <string name="health_checked">Остання перевірка · %1$s</string>
+    <string name="health_attention">Перевірте резервну копію</string>
+    <string name="health_issues">Пошкоджено %1$d · Бракує %2$d · Не вдалося прочитати %3$d</string>
+    <string name="tag_files">Файли з тегами</string>
+    <string name="tag_files_note">Виберіть папку для обробки щонайбільше 1 024 видимих файлів. Зберігаються лише відносні шляхи, теги й контрольні суми. Під час імпорту пропускаються змінені файли й теги, уже доступні у вікні вибору файлів Android.</string>
+    <string name="tag_root">Виберіть папку з файлами, позначеними тегами</string>
+    <string name="access_title">Доступ до сховища</string>
+    <string name="access_expired">Термін дії доступу минув. Під’єднайте цю папку знову.</string>
+    <string name="access_write">Можна читати й створювати файли</string>
+    <string name="growth_watch">Показувати попередження в розділі «Аналіз сховища», якщо між повними скануваннями розмір папки збільшиться принаймні на це значення.</string>
+    <string name="growth_alert">Розмір папки %1$s збільшився на %2$s</string>
+    <string name="file_activity">Операції з файлами</string>
+</resources>

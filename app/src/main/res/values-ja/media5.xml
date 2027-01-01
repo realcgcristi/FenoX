@@ -1,0 +1,14 @@
+<resources>
+    <string name="portable_project">ポータブルプロジェクト</string>
+    <string name="portable_review">保存前に Markdown ファイル、プレイリスト、リンク先のファイルを確認してください。変更されるのは ZIP 内のリンクだけです。</string>
+    <string name="portable_skipped">参照先が見つからないローカルリンク %1$d 件は変更しませんでした。</string>
+    <string name="portable_save">ZIP を保存</string>
+    <string name="ticket_mode">チケットモード</string>
+    <string name="ticket_full">画像全体を表示</string>
+    <string name="ticket_code">コードを表示（%1$d / %2$d）</string>
+    <string name="ticket_manual">コードが見つかりません。2 本指で広げるか、ダブルタップすると拡大できます。</string>
+    <string name="camera_clock">カメラの時計を補正</string>
+    <string name="camera_offset">時刻の補正量（±HH:mm:ss）</string>
+    <string name="camera_help">写真の時刻を進めるには +、戻すには − を使います。すべての写真に同じ補正量が適用されます。</string>
+    <string name="camera_copies">元のファイルと同じフォルダにコピーを保存します。JPEG、PNG、WebP ファイルの更新日時と既存の EXIF 日時を補正します。</string>
+</resources>

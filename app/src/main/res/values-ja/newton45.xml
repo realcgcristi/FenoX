@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">名前</string>
+    <string name="newton_dates">日付</string>
+    <string name="newton_extras">その他</string>
+    <string name="newton_assist">ヘルプ</string>
+    <string name="newton_overview">一覧</string>
+    <string name="newton_hint">長押ししてファイルを囲むと選択できます。選択したファイルを画面の端までドラッグし、そこからフォルダに引き込むと、コピーまたは移動できます。</string>
+</resources>

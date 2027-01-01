@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">Originale auf dem Gerät · %1$d · %2$s</string>
+    <string name="health_check">Sicherung jetzt prüfen</string>
+    <string name="health_weekly">Wöchentlich beim Laden prüfen</string>
+    <string name="health_login">Die wöchentliche Prüfung nutzt ein Netzwerk ohne Datenlimit. Deine Anmeldedaten bleiben auf diesem Gerät verschlüsselt gespeichert, bis du die Prüfung deaktivierst.</string>
+    <string name="health_checked">Letzte Prüfung · %1$s</string>
+    <string name="health_attention">Sicherung erfordert Aufmerksamkeit</string>
+    <string name="health_issues">Beschädigt %1$d · Fehlend %2$d · Nicht lesbar %3$d</string>
+    <string name="tag_files">Dateien mit Tags</string>
+    <string name="tag_files_note">Wähle einen Ordner mit bis zu 1.024 sichtbaren Dateien. Nur relative Pfade, Tags und Prüfsummen werden gespeichert. Beim Import werden geänderte Dateien und bereits in der Android-Dateiauswahl freigegebene Tags übersprungen.</string>
+    <string name="tag_root">Ordner mit den getaggten Dateien auswählen</string>
+    <string name="access_title">Speicherzugriff</string>
+    <string name="access_expired">Zugriff abgelaufen. Verbinde diesen Ordner erneut.</string>
+    <string name="access_write">Dateien können gelesen und erstellt werden</string>
+    <string name="growth_watch">In der Speicheranalyse warnen, wenn ein Ordner zwischen zwei vollständigen Scans um mindestens diesen Wert wächst.</string>
+    <string name="growth_alert">%1$s ist um %2$s gewachsen</string>
+    <string name="file_activity">Dateiaktivität</string>
+</resources>

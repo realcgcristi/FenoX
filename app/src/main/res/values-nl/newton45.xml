@@ -1,0 +1,8 @@
+<resources>
+    <string name="newton_names">Namen</string>
+    <string name="newton_dates">Datums</string>
+    <string name="newton_extras">Extra’s</string>
+    <string name="newton_assist">Hulp</string>
+    <string name="newton_overview">Overzicht</string>
+    <string name="newton_hint">Houd ingedrukt en omcirkel de bestanden die je wilt selecteren. Sleep de selectie naar de schermrand en daarna naar een map om de bestanden te kopiëren of te verplaatsen.</string>
+</resources>

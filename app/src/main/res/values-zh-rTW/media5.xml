@@ -1,0 +1,14 @@
+<resources>
+    <string name="portable_project">可攜式專案</string>
+    <string name="portable_review">儲存前請檢查 Markdown 檔案、播放清單和連結的檔案。只會變更 ZIP 壓縮檔內的連結。</string>
+    <string name="portable_skipped">已保留 %1$d 個無法使用的本機連結，未做變更。</string>
+    <string name="portable_save">儲存 ZIP</string>
+    <string name="ticket_mode">票券模式</string>
+    <string name="ticket_full">顯示完整圖片</string>
+    <string name="ticket_code">顯示第 %1$d 個條碼，共 %2$d 個</string>
+    <string name="ticket_manual">未偵測到條碼。請用兩指向外滑動或輕點兩下來放大。</string>
+    <string name="camera_clock">校正相機時鐘</string>
+    <string name="camera_offset">時間偏移量（±HH:mm:ss）</string>
+    <string name="camera_help">使用 + 將相片時間調晚，或用 − 將時間調早。每張相片都會套用相同的偏移量。</string>
+    <string name="camera_copies">將副本儲存在原始檔案所在的資料夾。調整 JPEG、PNG 和 WebP 檔案的修改時間及現有的 EXIF 日期。</string>
+</resources>

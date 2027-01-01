@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">Originais no dispositivo · %1$d · %2$s</string>
+    <string name="health_check">Verificar backup agora</string>
+    <string name="health_weekly">Verificar toda semana durante a recarga</string>
+    <string name="health_login">As verificações semanais usam uma rede sem limite de dados. Os dados de login ficam criptografados neste dispositivo até você desativar as verificações.</string>
+    <string name="health_checked">Última verificação · %1$s</string>
+    <string name="health_attention">O backup precisa de atenção</string>
+    <string name="health_issues">Danificados %1$d · Ausentes %2$d · Ilegíveis %3$d</string>
+    <string name="tag_files">Arquivos com tags</string>
+    <string name="tag_files_note">Escolha uma pasta para até 1.024 arquivos visíveis. Apenas caminhos relativos, tags e somas de verificação são salvos. A importação ignora arquivos modificados e tags já compartilhadas com o seletor de arquivos do Android.</string>
+    <string name="tag_root">Escolha a pasta que contém os arquivos com tags</string>
+    <string name="access_title">Acesso ao armazenamento</string>
+    <string name="access_expired">O acesso expirou. Reconecte esta pasta.</string>
+    <string name="access_write">É possível ler e criar arquivos</string>
+    <string name="growth_watch">Mostrar um aviso em Análise do armazenamento quando uma pasta crescer pelo menos esse valor entre duas verificações completas.</string>
+    <string name="growth_alert">%1$s aumentou em %2$s</string>
+    <string name="file_activity">Atividade dos arquivos</string>
+</resources>

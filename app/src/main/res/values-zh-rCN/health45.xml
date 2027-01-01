@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">设备上的原文件 · %1$d 个 · %2$s</string>
+    <string name="health_check">立即校验备份</string>
+    <string name="health_weekly">每周在充电时校验</string>
+    <string name="health_login">每周校验使用不按流量计费的网络。登录信息会加密保存在此设备上，直到你关闭每周校验。</string>
+    <string name="health_checked">上次校验 · %1$s</string>
+    <string name="health_attention">备份需要检查</string>
+    <string name="health_issues">已损坏 %1$d 个 · 缺失 %2$d 个 · 无法读取 %3$d 个</string>
+    <string name="tag_files">已添加标签的文件</string>
+    <string name="tag_files_note">请选择一个文件夹，最多可处理 1,024 个可见文件。仅保存相对路径、标签和校验和。导入时会跳过已修改的文件和已与 Android 文件选择器共享的标签。</string>
+    <string name="tag_root">选择包含已标记文件的文件夹</string>
+    <string name="access_title">存储访问权限</string>
+    <string name="access_expired">访问权限已过期。请重新连接此文件夹。</string>
+    <string name="access_write">可以读取和创建文件</string>
+    <string name="growth_watch">如果文件夹大小在两次完整扫描之间的增量达到此值，在“主存分析”中显示警告。</string>
+    <string name="growth_alert">%1$s 增加了 %2$s</string>
+    <string name="file_activity">文件活动</string>
+</resources>

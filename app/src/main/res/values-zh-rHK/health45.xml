@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">裝置上的原始檔案 · %1$d 個 · %2$s</string>
+    <string name="health_check">立即驗證備份</string>
+    <string name="health_weekly">每星期在充電時驗證</string>
+    <string name="health_login">每星期驗證時會使用不計量付費的網絡。登入資料會加密儲存在此裝置上，直至你關閉每星期驗證功能。</string>
+    <string name="health_checked">上次驗證 · %1$s</string>
+    <string name="health_attention">備份需要檢查</string>
+    <string name="health_issues">已損壞 %1$d 個 · 遺失 %2$d 個 · 無法讀取 %3$d 個</string>
+    <string name="tag_files">已加標籤的檔案</string>
+    <string name="tag_files_note">請選擇一個資料夾，最多可處理 1,024 個可見檔案。只會儲存相對路徑、標籤及校驗和。匯入時會略過已修改的檔案，以及已與 Android 檔案選擇器共用的標籤。</string>
+    <string name="tag_root">選擇包含已加標籤檔案的資料夾</string>
+    <string name="access_title">儲存空間存取權</string>
+    <string name="access_expired">存取權已過期。請重新連接此資料夾。</string>
+    <string name="access_write">可以讀取及建立檔案</string>
+    <string name="growth_watch">如果資料夾在兩次完整掃描之間增加的容量達到此數值，在「儲存空間分析」中顯示警告。</string>
+    <string name="growth_alert">%1$s 增加了 %2$s</string>
+    <string name="file_activity">檔案活動</string>
+</resources>

@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">Уже збережено в іншому місці</string>
+  <string name="narrow_hits">Фільтрувати ці результати</string>
+  <string name="dry_run">Попередній перегляд передавання</string>
+  <string name="existing_copy">Тут уже є ідентична копія</string>
+  <string name="skip_exact">Пропускати точні копії</string>
+  <string name="wifi_drop">Папка для отримання через Wi-Fi</string>
+  <string name="drop_hint">Використовуйте лише надійну мережу Wi-Fi. Будь-хто з посиланням може надіслати запит на завантаження. Трафік HTTP не шифрується. Схвалюйте кожен файл окремо, до 512 МіБ на файл. Тримайте цей екран відкритим до 10 хвилин.</string>
+  <string name="integrity_scan">Перевірити медіафайли й архіви</string>
+  <string name="inspection_scope">Перевіряє вміст архівів, декодування зображень, аудіодоріжки та попередній перегляд відео в цій папці й підпапках. Вміст медіафайлів перевіряється вибірково. Файли залишаються без змін.</string>
+  <string name="inspect_media_issue">Медіафайл не читається або не підтримується</string>
+  <string name="inspect_count">Перевірено: %1$d · Потребують уваги: %2$d</string>
+  <string name="cleanup_preview">Попередній перегляд очищення</string>
+  <string name="cleanup_after">Після видалення цих елементів із кошика · Вільно %1$s</string>
+  <string name="inventory">Опис вмісту папки</string>
+  <string name="report_hashes">Включити контрольні суми SHA-256</string>
+  <string name="inspect_files_hint">Включити видимі підпапки</string>
+  <string name="destination_frequent">Часті місця призначення</string>
+  <string name="drop_stop">Припинити отримання</string>
+</resources>

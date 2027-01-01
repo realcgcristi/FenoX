@@ -1,0 +1,20 @@
+<resources>
+  <string name="already_filed">Già archiviato altrove</string>
+  <string name="narrow_hits">Filtra questi risultati</string>
+  <string name="dry_run">Anteprima del trasferimento</string>
+  <string name="existing_copy">Qui è già presente una copia identica</string>
+  <string name="skip_exact">Salta le copie identiche</string>
+  <string name="wifi_drop">Cartella di ricezione Wi-Fi</string>
+  <string name="drop_hint">Usa solo una rete Wi-Fi affidabile. Chiunque abbia il link può richiedere un caricamento. Il traffico HTTP non è cifrato. Approva ogni file singolarmente, fino a 512 MiB per file. Tieni aperta questa schermata per un massimo di 10 minuti.</string>
+  <string name="integrity_scan">Controlla contenuti multimediali e archivi</string>
+  <string name="inspection_scope">Verifica le voci degli archivi, la decodifica delle immagini, le tracce audio e le anteprime video in questa cartella e nelle sottocartelle. I contenuti multimediali vengono controllati a campione. I file restano invariati.</string>
+  <string name="inspect_media_issue">Contenuto multimediale illeggibile o non supportato</string>
+  <string name="inspect_count">Verificati: %1$d · Da esaminare: %2$d</string>
+  <string name="cleanup_preview">Anteprima della pulizia</string>
+  <string name="cleanup_after">Dopo la rimozione di questi elementi dal cestino · %1$s disponibili</string>
+  <string name="inventory">Inventario della cartella</string>
+  <string name="report_hashes">Includi somme di controllo SHA-256</string>
+  <string name="inspect_files_hint">Includi le sottocartelle visibili</string>
+  <string name="destination_frequent">Destinazioni frequenti</string>
+  <string name="drop_stop">Interrompi ricezione</string>
+</resources>

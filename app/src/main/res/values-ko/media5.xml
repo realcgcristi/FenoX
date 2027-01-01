@@ -1,0 +1,14 @@
+<resources>
+    <string name="portable_project">휴대용 프로젝트</string>
+    <string name="portable_review">저장하기 전에 Markdown 파일, 재생목록, 연결된 파일을 확인하세요. ZIP 내의 링크만 변경됩니다.</string>
+    <string name="portable_skipped">사용할 수 없는 로컬 링크 %1$d개는 변경하지 않았습니다.</string>
+    <string name="portable_save">ZIP 저장</string>
+    <string name="ticket_mode">티켓 모드</string>
+    <string name="ticket_full">전체 이미지 보기</string>
+    <string name="ticket_code">코드 보기 (%1$d/%2$d)</string>
+    <string name="ticket_manual">코드를 찾지 못했습니다. 두 손가락을 벌리거나 화면을 두 번 탭해 확대하세요.</string>
+    <string name="camera_clock">카메라 시계 보정</string>
+    <string name="camera_offset">시간 조정 (±HH:mm:ss)</string>
+    <string name="camera_help">사진의 시간을 더 늦게 설정하려면 +를, 더 이르게 설정하려면 −를 사용하세요. 모든 사진의 시간이 같은 만큼 조정됩니다.</string>
+    <string name="camera_copies">원본과 같은 폴더에 사본을 저장합니다. JPEG, PNG, WebP 파일의 수정 시간과 기존 EXIF 날짜를 조정합니다.</string>
+</resources>

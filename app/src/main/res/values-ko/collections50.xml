@@ -1,0 +1,10 @@
+<resources>
+    <string name="collections_title">임시 모음</string>
+    <string name="collections_add">모음에 추가</string>
+    <string name="collections_hint">이번 세션에서 사용할 파일을 모아 두세요. 모음을 닫아도 원본은 그대로 남습니다.</string>
+    <string name="collections_remove">‘%1$s’ 모음 삭제</string>
+    <string name="timeline_hint">이 경로의 로컬 기록에는 이름이 같은 이전 파일도 포함될 수 있습니다.</string>
+    <string name="timeline_backup">백업됨</string>
+    <string name="timeline_moved">이동됨</string>
+    <string name="timeline_renamed">이름 변경됨</string>
+</resources>

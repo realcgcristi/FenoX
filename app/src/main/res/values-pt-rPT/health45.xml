@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">Originais no dispositivo · %1$d · %2$s</string>
+    <string name="health_check">Verificar cópia de segurança agora</string>
+    <string name="health_weekly">Verificar semanalmente durante o carregamento</string>
+    <string name="health_login">As verificações semanais utilizam uma rede sem limite de dados. Os dados de início de sessão ficam guardados de forma encriptada neste dispositivo até desativar as verificações.</string>
+    <string name="health_checked">Última verificação · %1$s</string>
+    <string name="health_attention">A cópia de segurança requer atenção</string>
+    <string name="health_issues">Danificados %1$d · Em falta %2$d · Ilegíveis %3$d</string>
+    <string name="tag_files">Ficheiros com etiquetas</string>
+    <string name="tag_files_note">Escolha uma pasta para um máximo de 1024 ficheiros visíveis. Apenas os caminhos relativos, as etiquetas e as somas de verificação são guardados. A importação ignora os ficheiros alterados e as etiquetas já partilhadas com o seletor de ficheiros do Android.</string>
+    <string name="tag_root">Escolha a pasta que contém os ficheiros com etiquetas</string>
+    <string name="access_title">Acesso ao armazenamento</string>
+    <string name="access_expired">O acesso expirou. Volte a ligar esta pasta.</string>
+    <string name="access_write">É possível ler e criar ficheiros</string>
+    <string name="growth_watch">Mostrar um aviso em Análise do armazenamento quando o tamanho de uma pasta aumentar pelo menos este valor entre duas análises completas.</string>
+    <string name="growth_alert">O tamanho de %1$s aumentou %2$s</string>
+    <string name="file_activity">Atividade dos ficheiros</string>
+</resources>

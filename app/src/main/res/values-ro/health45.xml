@@ -1,0 +1,18 @@
+<resources>
+    <string name="health_originals">Originale pe dispozitiv · %1$d · %2$s</string>
+    <string name="health_check">Verifică acum copia de rezervă</string>
+    <string name="health_weekly">Verifică săptămânal în timpul încărcării</string>
+    <string name="health_login">Verificările săptămânale folosesc o rețea fără limită de date. Datele de conectare rămân criptate pe acest dispozitiv până când dezactivezi verificările.</string>
+    <string name="health_checked">Ultima verificare · %1$s</string>
+    <string name="health_attention">Copia de rezervă necesită atenție</string>
+    <string name="health_issues">Deteriorate %1$d · Lipsă %2$d · Ilizibile %3$d</string>
+    <string name="tag_files">Fișiere cu etichete</string>
+    <string name="tag_files_note">Alege un dosar pentru cel mult 1.024 de fișiere vizibile. Se salvează doar căile relative, etichetele și sumele de control. La import se omit fișierele modificate și etichetele deja partajate cu selectorul de fișiere Android.</string>
+    <string name="tag_root">Alege dosarul care conține fișierele cu etichete</string>
+    <string name="access_title">Acces la stocare</string>
+    <string name="access_expired">Accesul a expirat. Reconectează acest dosar.</string>
+    <string name="access_write">Poți citi și crea fișiere</string>
+    <string name="growth_watch">Afișează un avertisment în Analiză stocare când dimensiunea unui dosar crește cu cel puțin această valoare între două scanări complete.</string>
+    <string name="growth_alert">Dimensiunea dosarului %1$s a crescut cu %2$s</string>
+    <string name="file_activity">Activitatea fișierelor</string>
+</resources>
