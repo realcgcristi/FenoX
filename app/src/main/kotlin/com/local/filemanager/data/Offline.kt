@@ -42,11 +42,12 @@ internal object Offline {
   private fun binding(place: ConnectedPlace) = JSONArray().put(place.id).put(place.address)
     .put(JSONArray(place.path)).toString().toByteArray()
 
-  fun seal(place: ConnectedPlace, username: String, password: String, trusted: HostKey?): String {
+  fun seal(place: ConnectedPlace, username: String, password: String, trusted: HostKey?, identity: ByteArray?, region: String): String {
     val cipher = Cipher.getInstance("AES/GCM/NoPadding")
     cipher.init(Cipher.ENCRYPT_MODE, key())
     cipher.updateAAD(binding(place))
     val bytes = JSONArray().put(username).put(password).put(trusted?.host.orEmpty()).put(trusted?.key.orEmpty())
+      .put(identity?.let { Base64.encodeToString(it, Base64.NO_WRAP) }.orEmpty()).put(region)
       .toString().toByteArray()
     return try {
       check(cipher.iv.size == 12)
@@ -68,7 +69,8 @@ internal object Offline {
       val host = fields.getString(2).takeIf { it.isNotEmpty() }?.let {
         HostKey(it, Base64.decode(fields.getString(3), Base64.DEFAULT))
       }
-      val client = Remote(place.address, fields.getString(0), fields.getString(1), host)
+      val privateKey = fields.optString(4).takeIf { it.isNotEmpty() }?.let { Base64.decode(it, Base64.NO_WRAP) }
+      val client = Remote(place.address, fields.getString(0), fields.getString(1), host, privateKey, fields.optString(5))
       Location.Server(client, place.path, false)
     } finally {
       bytes.fill(0)

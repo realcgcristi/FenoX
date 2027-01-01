@@ -59,7 +59,7 @@ internal data class ConnectedPlace(
     require(name.isNotBlank() && name.length <= 96)
     if (server) {
       val uri = URI(address.replace(" ", "%20"))
-      require(uri.host != null && uri.scheme.lowercase() in setOf("https", "sftp", "smb"))
+      require(uri.host != null && uri.scheme.lowercase() in setOf("https", "sftp", "smb", "s3", "cloud", "ftps", "ftp"))
       require(uri.userInfo == null && uri.query == null && uri.fragment == null)
       require(path.all { FileOperations.isValidName(it) && it.none(Char::isISOControl) })
     } else {
