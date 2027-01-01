@@ -375,33 +375,38 @@ internal class Nas private constructor(private val context: Context) {
     val job = currentCoroutineContext()
     val known = current(pair)
     check(known == pair || known == null && pair.last == 0L && !scheduled)
-    val hashes = plan.matched.toMutableMap()
-    var copied = 0
+    val hashes = mutableMapOf<String, String>()
     var failed = 0
-    for (row in plan.rows) {
-      val upload = choices[row.relative] ?: continue
-      job.ensureActive()
-      if (scheduled) check(row.fresh && pair.automatic && pair.reviewed && pair.hours > 0)
-      check(identity(File(pair.local)) == pair.identity && (known == null || current(pair) == known))
-      progress(row.relative)
-      try {
-        hashes[row.relative] = transfer(plan, row, upload)
-        copied++
-      } catch (e: Exception) {
+    var complete = false
+    try {
+      for (row in plan.rows) {
+        val upload = choices[row.relative] ?: continue
         job.ensureActive()
-        failed++
+        if (scheduled) check(row.fresh && pair.automatic && pair.reviewed && pair.hours > 0)
+        check(identity(File(pair.local)) == pair.identity && (known == null || current(pair) == known))
+        progress(row.relative)
+        try {
+          hashes[row.relative] = transfer(plan, row, upload)
+        } catch (e: Exception) {
+          job.ensureActive()
+          failed++
+        }
       }
-    }
-    job.ensureActive()
-    if (known != null) synchronized(this) {
-      if (current(pair) == known) {
-        record(pair, hashes)
-        write(pair.copy(last = System.currentTimeMillis(), copied = copied, pending = plan.rows.size - copied,
-          failed = failed != 0, reviewed = scheduled || pair.reviewed))
+      job.ensureActive()
+      complete = true
+    } finally {
+      if (known != null) synchronized(this) {
+        if (current(pair) == known) {
+          if (complete) {
+            record(pair, plan.matched + hashes)
+            write(pair.copy(last = System.currentTimeMillis(), copied = hashes.size, pending = plan.rows.size - hashes.size,
+              failed = failed != 0, reviewed = scheduled || pair.reviewed))
+          } else if (hashes.isNotEmpty()) record(pair, hashes)
+        }
       }
+      if (hashes.isNotEmpty()) TransferService.changed()
     }
-    if (copied > 0) TransferService.changed()
-    NasResult(copied, plan.rows.size - copied - failed, failed)
+    NasResult(hashes.size, plan.rows.size - hashes.size - failed, failed)
   }
 
   suspend fun background(id: String) {

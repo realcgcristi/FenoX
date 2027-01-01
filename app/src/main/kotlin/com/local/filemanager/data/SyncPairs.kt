@@ -196,10 +196,13 @@ internal class SyncPairs private constructor(private val context: Context) {
     val remaining = (plan?.changes?.count(pair::relevant) ?: 0) - completed.size
     db.transaction(exclusive = false) {
       if (list(true).none { it.id == pair.id }) return@transaction
-      if (plan != null && state in setOf(SyncState.Preview, SyncState.Applied)) {
+      val complete = state == SyncState.Preview || state == SyncState.Applied
+      if (plan != null && (complete || completed.isNotEmpty())) {
+        val copied = if (complete) null else completed.mapTo(hashSetOf()) { it.path }
         compileStatement("INSERT OR REPLACE INTO matches VALUES(?,?,?)").use { insert ->
           insert.bindString(1, pair.id)
           for ((path, hash) in plan.matches) {
+            if (copied != null && path !in copied) continue
             insert.bindString(2, path)
             insert.bindString(3, hash)
             insert.executeInsert()
