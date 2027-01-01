@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">文字起こしを全体検索に追加</string>
+    <string name="index_remove">文字起こしを検索から除外</string>
+    <string name="subtitle_open">対応する字幕を編集</string>
+    <string name="subtitle_hint">検索できるテキストのコピーをこのデバイスに保存します。すべての文字起こしを削除するには、ファイル名のインデックスを消去してください。</string>
+</resources>

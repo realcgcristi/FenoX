@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">మౌంట్ చేసిన ఆర్కైవ్‌లు</string>
+  <string name="mount_archive">Android ఫైల్ పికర్‌లో మౌంట్ చేయండి</string>
+  <string name="mount_hint">ఎన్‌క్రిప్ట్ చేయని ఒక ఆర్కైవ్‌ను Android ఫైల్ పికర్‌లో చదవడానికి మాత్రమే అనుమతించే ఫోల్డర్‌గా చూపండి. మీరు తెరిచే ఫైల్‌లు మాత్రమే సంగ్రహించబడతాయి. ఇక్కడ ఎప్పుడైనా అన్‌మౌంట్ చేయవచ్చు.</string>
+  <string name="unmount_archive">అన్‌మౌంట్ చేయండి</string>
+</resources>

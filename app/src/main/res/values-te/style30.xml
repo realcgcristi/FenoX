@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">థీమ్ ఎడిటర్</string>
+    <string name="style_preview">ఈ థీమ్‌ను ప్రయత్నించండి</string>
+    <string name="style_import">థీమ్‌ను దిగుమతి చేయండి</string>
+    <string name="style_export">థీమ్‌ను ఎగుమతి చేయండి</string>
+    <string name="style_file_error">థీమ్‌ను తెరవడం లేదా సేవ్ చేయడం కుదరలేదు. ఫైల్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+</resources>

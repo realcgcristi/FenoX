@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Баримт уншигч</string>
+    <string name="document_limit">Энэ баримт урьдчилан харахад хэтэрхий том байна.</string>
+    <string name="document_header">Эхний мөрийг гарчиг хэвээр үлдээх</string>
+    <string name="pdf_forms">Маягт бөглөх</string>
+    <string name="pdf_no_forms">Энэ PDF-д засварлах боломжтой дэмжигдсэн талбар алга.</string>
+    <string name="pdf_redaction">PDF-ийн мэдээллийг нуух</string>
+    <string name="pdf_redact_hint">Нууц хэсгүүд дээгүүр хуруугаа чирнэ үү. Хуулбарт зөвхөн хуудасны зургууд үлдэх ба тэмдэглэсэн хэсгүүдийг бүрмөсөн харлуулна.</string>
+    <string name="scan_cleanup">Скан хийсэн зургийг цэвэрлэх</string>
+    <string name="scan_shadows">Сүүдэр арилгах</string>
+    <string name="scan_ink">Хар цагаан</string>
+    <string name="scan_all">Энэ шүүлтүүрийг бүх хуудсанд хэрэглэх</string>
+</resources>

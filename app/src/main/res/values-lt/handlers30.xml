@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Failų tipų programos</string>
+  <string name="handler_always">Visada atverti .%1$s failus šia programa</string>
+  <string name="handler_type">MIME tipas</string>
+  <string name="handler_help">Kitiems failų tipams naudokite įdiegtas „Android“ programas. Bendrinamas tik atvertas failas ir tik skaityti.</string>
+  <string name="drag_tip">Palaikykite nuspaudę pasirinktų elementų skaičių ir vilkite ant aplanko ar kortelės. Trumpai palaukite, kad atvertumėte. Palaikykite nuspaudę kelio dalį, kad pamatytumėte gretimus aplankus.</string>
+</resources>

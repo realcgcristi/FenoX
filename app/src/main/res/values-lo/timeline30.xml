@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ເສັ້ນເວລາໄຟລ໌</string>
+    <string name="forecast_full">ວັນທີຄາດວ່າພື້ນທີ່ຈະເຕັມ</string>
+    <string name="forecast_minimum">ຕ້ອງສະແກນໃນ 3 ມື້ທີ່ຕ່າງກັນ ແລະ ກວມເວລາຢ່າງໜ້ອຍ 48 ຊົ່ວໂມງ ຈຶ່ງຈະຄາດຄະເນໄດ້.</string>
+    <string name="forecast_stable">ການໃຊ້ພື້ນທີ່ບໍ່ໄດ້ເພີ່ມຂຶ້ນຢ່າງຕໍ່ເນື່ອງ</string>
+    <string name="forecast_limit">ອີງຕາມການສະແກນສູງສຸດ 90 ມື້. ການຄາດຄະເນຈະປ່ຽນຕາມການໃຊ້ງານ.</string>
+</resources>

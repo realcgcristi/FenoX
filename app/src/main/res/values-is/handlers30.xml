@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Forrit fyrir skráargerðir</string>
+  <string name="handler_always">Opna alltaf .%1$s-skrár með þessu forriti</string>
+  <string name="handler_type">MIME-gerð</string>
+  <string name="handler_help">Notaðu uppsett Android-forrit fyrir aðrar skráargerðir. Aðeins skránni sem þú opnar er deilt og einungis til lestrar.</string>
+  <string name="drag_tip">Haltu inni fjölda valinna atriða og dragðu hann á möppu eða flipa. Bíddu aðeins til að opna. Haltu inni hluta slóðarinnar til að sjá nálægar möppur.</string>
+</resources>

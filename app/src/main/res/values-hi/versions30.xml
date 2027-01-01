@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">फ़ोल्डर के स्नैपशॉट</string>
+  <string name="snapshot_save">स्नैपशॉट</string>
+  <string name="version_save">अभी बैकअप लें</string>
+  <string name="version_daily">रोज़ बैकअप · आखिरी 7 रखें</string>
+  <string name="version_help">«झटपट कार्रवाइयाँ» में फ़ोल्डर चुनें। स्नैपशॉट दिखाई देने वाली फ़ाइलों और बदलावों का रिकॉर्ड रखते हैं। बैकअप लेने पर इसी डिवाइस पर निजी कॉपियां भी सेव होती हैं। ऐप्लिकेशन अनइंस्टॉल करने पर वे मिट जाती हैं।</string>
+  <string name="version_delta">पिछले स्नैपशॉट के बाद हुए बदलाव</string>
+  <string name="version_failed">फ़ोल्डर, अनुमतियां और खाली जगह देखें।</string>
+  <string name="version_restore">एक कॉपी वापस लाएं</string>
+</resources>

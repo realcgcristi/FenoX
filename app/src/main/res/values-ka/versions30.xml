@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">საქაღალდის მდგომარეობის ასლები</string>
+  <string name="snapshot_save">მდგომარეობის ასლი</string>
+  <string name="version_save">სარეზერვო ასლის შექმნა</string>
+  <string name="version_daily">ყოველდღიური ასლები · ბოლო 7-ის შენახვა</string>
+  <string name="version_help">აირჩიეთ საქაღალდე განყოფილებაში „სწრაფი მოქმედებები“. მდგომარეობის ასლები აღრიცხავს ხილულ ფაილებსა და ცვლილებებს. სარეზერვო ასლები ამ მოწყობილობაზე პირად ასლებსაც ინახავს. აპის წაშლისას ისინიც იშლება.</string>
+  <string name="version_delta">ცვლილებები წინა ასლის შემდეგ</string>
+  <string name="version_failed">შეამოწმეთ საქაღალდე, ნებართვები და თავისუფალი ადგილი.</string>
+  <string name="version_restore">ასლის აღდგენა</string>
+</resources>

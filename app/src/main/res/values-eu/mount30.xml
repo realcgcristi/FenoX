@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Muntatutako artxiboak</string>
+  <string name="mount_archive">Muntatu Android-en fitxategi-hautatzailean</string>
+  <string name="mount_hint">Erakutsi zifratu gabeko artxibo bakarra irakurtzeko soilik den karpeta gisa Android-en fitxategi-hautatzailean. Irekitzen dituzun fitxategiak baino ez dira erauziko. Edonoiz desmunta dezakezu hemen.</string>
+  <string name="unmount_archive">Desmuntatu</string>
+</resources>

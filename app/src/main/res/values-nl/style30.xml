@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Thema-editor</string>
+    <string name="style_preview">Dit thema proberen</string>
+    <string name="style_import">Thema importeren</string>
+    <string name="style_export">Thema exporteren</string>
+    <string name="style_file_error">Kan dit thema niet openen of opslaan. Controleer het bestand en probeer het opnieuw.</string>
+</resources>

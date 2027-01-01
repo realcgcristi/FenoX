@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Автоматизація роботи з файлами</string>
+  <string name="automation_hint">Копіюйте нові й змінені файли з однієї папки. Вкладені папки, приховані файли й файли, змінені протягом останньої хвилини, пропускаються. Заплановані дії ніколи не переміщують і не замінюють оригінали.</string>
+  <string name="automation_conflict">Виберіть окремі папки. Папка призначення запланованої дії не може бути джерелом іншого правила.</string>
+  <string name="automation_run">Запустити зараз</string>
+  <string name="automation_source">Вихідна папка</string>
+  <string name="automation_target">Папка призначення</string>
+  <string name="automation_preview">Переглянути збіги</string>
+  <string name="automation_save">Зберегти правило</string>
+  <string name="shelf_title">Полиця файлів</string>
+  <string name="shelf_add">Додати на полицю</string>
+  <string name="shelf_hint">Збирайте файли з різних папок для подальшої роботи. Якщо прибрати файли з полиці, вони залишаться на місці.</string>
+  <string name="receipts_export">Експортувати історію передавання</string>
+</resources>

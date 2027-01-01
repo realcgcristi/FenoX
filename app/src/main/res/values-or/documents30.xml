@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">ଡକ୍ୟୁମେଣ୍ଟ ରିଡର୍</string>
+    <string name="document_limit">ପ୍ରିଭ୍ୟୁ ପାଇଁ ଏହି ଡକ୍ୟୁମେଣ୍ଟଟି ଅତି ବଡ଼ ଅଟେ।</string>
+    <string name="document_header">ପ୍ରଥମ ଧାଡ଼ିକୁ ଶୀର୍ଷକ ଭାବେ ରଖନ୍ତୁ</string>
+    <string name="pdf_forms">ଫର୍ମ ପୂରଣ କରନ୍ତୁ</string>
+    <string name="pdf_no_forms">ଏହି PDFରେ ଏଡିଟ୍ କରିହେବା ଭଳି କୌଣସି ସମର୍ଥିତ ଫିଲ୍ଡ ନାହିଁ।</string>
+    <string name="pdf_redaction">PDFର ତଥ୍ୟ ଘୋଡ଼ାନ୍ତୁ</string>
+    <string name="pdf_redact_hint">ସମ୍ବେଦନଶୀଳ ଅଂଶ ଉପରେ ଆଙ୍ଗୁଳି ଟାଣନ୍ତୁ। କପିରେ କେବଳ ପୃଷ୍ଠାଗୁଡ଼ିକର ଛବି ରହିବ ଏବଂ ଚିହ୍ନିତ ଅଂଶ ସ୍ଥାୟୀ ଭାବେ କଳା ହୋଇଯିବ।</string>
+    <string name="scan_cleanup">ସ୍କାନ୍ ସଫା କରନ୍ତୁ</string>
+    <string name="scan_shadows">ଛାଇ ହଟାନ୍ତୁ</string>
+    <string name="scan_ink">କଳା ଓ ଧଳା</string>
+    <string name="scan_all">ସବୁ ପୃଷ୍ଠାରେ ଏହି ଫିଲ୍ଟର୍ ଲଗାନ୍ତୁ</string>
+</resources>

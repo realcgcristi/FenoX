@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Shto transkriptin në kërkimin e përgjithshëm</string>
+    <string name="index_remove">Hiq transkriptin nga kërkimi</string>
+    <string name="subtitle_open">Redakto titrat përkatës</string>
+    <string name="subtitle_hint">Ruani një kopje të kërkueshme të tekstit në këtë pajisje. Pastroni indeksin e emrave të skedarëve për të hequr të gjitha transkriptet.</string>
+</resources>

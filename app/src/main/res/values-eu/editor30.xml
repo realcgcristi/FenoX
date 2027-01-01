@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Ireki editoreko fitxetan</string>
+  <string name="editor_add">Ireki beste fitxategi bat</string>
+  <string name="editor_split">Zatitu editorea</string>
+  <string name="editor_minimap">Minimapa</string>
+  <string name="editor_fold">Tolestu kodea</string>
+  <string name="editor_unfold">Zabaldu dena</string>
+  <string name="sqlite_open">Arakatu SQLite datu-basea</string>
+  <string name="sqlite_tables">Taulak</string>
+  <string name="sqlite_schema">Eskema</string>
+  <string name="sqlite_empty">Ez dago errenkadarik</string>
+  <string name="git_open">Ikusi Git biltegia</string>
+  <string name="git_status">Aldaketak</string>
+  <string name="git_log">Commitak</string>
+  <string name="git_clean">Ez dago tokiko aldaketarik</string>
+  <string name="git_staged">Commiterako prestatuta</string>
+  <string name="git_untracked">Jarraipenik gabe</string>
+  <string name="git_diff_limit">Aldaketa handiegia da aurrebistarako.</string>
+</resources>

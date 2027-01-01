@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Tallenna ruutu</string>
+    <string name="video_gif">Animoitu GIF</string>
+    <string name="video_sheet">Pienoiskuvataulukko</string>
+    <string name="video_similar">Samankaltaiset videot</string>
+    <string name="video_sample">Vertaa ruutuja</string>
+    <string name="video_review">Tarkista nämä videot ennen kuin poistat mitään</string>
+    <string name="video_frames">Ruudut</string>
+    <string name="video_rate">Ruutua sekunnissa</string>
+    <string name="concept_search">Hae merkityksen perusteella</string>
+    <string name="concept_index">Indeksoi kansio</string>
+    <string name="concept_help">Etsi kuvia ja tekstiä aiheen perusteella. Hakemisto säilyy tällä laitteella.</string>
+</resources>

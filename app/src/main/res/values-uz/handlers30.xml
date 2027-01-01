@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Fayl ochuvchi ilovalar</string>
+  <string name="handler_always">.%1$s fayllarini doim shu ilovada ochish</string>
+  <string name="handler_type">MIME turi</string>
+  <string name="handler_help">Boshqa fayl turlari uchun oʻrnatilgan Android ilovalaridan foydalaning. Faqat ochilgan faylni oʻqishga ruxsat beriladi.</string>
+  <string name="drag_tip">Tanlanganlar sonini bosib turing va jild yoki varaqqa sudrang. Ochish uchun biroz kuting. Yaqin jildlarni koʻrish uchun yoʻlning bir qismini bosib turing.</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ইকুয়ালাইজার ও A-B পুনরাবৃত্তি</string>
+    <string name="eq_none">এই অডিও সেশনে ইকুয়ালাইজার পাওয়া যাচ্ছে না। প্লেব্যাক শুরু করুন বা অন্য আউটপুট বেছে নিন।</string>
+    <string name="gain_reduce">ReplayGain · জোরে বাজা ট্র্যাকের ভলিউম কমান</string>
+    <string name="waveform">তরঙ্গরূপ</string>
+    <string name="waveform_error">এই রেকর্ডিংয়ের তরঙ্গরূপ পড়া যাচ্ছে না।</string>
+    <string name="subtitle_time">সাবটাইটেলের সময় সেকেন্ডে</string>
+</resources>

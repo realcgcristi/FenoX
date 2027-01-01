@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Отвори во картички на уредувачот</string>
+  <string name="editor_add">Отвори друга датотека</string>
+  <string name="editor_split">Подели го уредувачот</string>
+  <string name="editor_minimap">Миникарта</string>
+  <string name="editor_fold">Собери го кодот</string>
+  <string name="editor_unfold">Прошири сѐ</string>
+  <string name="sqlite_open">Прелистај ја базата на податоци SQLite</string>
+  <string name="sqlite_tables">Табели</string>
+  <string name="sqlite_schema">Шема</string>
+  <string name="sqlite_empty">Нема редови</string>
+  <string name="git_open">Прикажи го складиштето на Git</string>
+  <string name="git_status">Промени</string>
+  <string name="git_log">Комити</string>
+  <string name="git_clean">Нема локални промени</string>
+  <string name="git_staged">Подготвено за комит</string>
+  <string name="git_untracked">Не се следи</string>
+  <string name="git_diff_limit">Промената е преголема за преглед.</string>
+</resources>

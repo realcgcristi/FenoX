@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Kryptert hvelv</string>
+  <string name="vault_copy">Kopier til hvelvet</string>
+  <string name="vault_unlock">Lås opp hvelvet</string>
+  <string name="vault_lock">Lås hvelvet</string>
+  <string name="vault_info">Skjermlåsen beskytter disse krypterte kopiene. Originalene blir liggende der de er. Eksporter en kopi før du fjerner skjermlåsen, sletter appdata eller avinstallerer FenoX.</string>
+  <string name="vault_screen">Konfigurer først en sikker skjermlås i Android-innstillingene.</string>
+  <string name="vault_failed">Kunne ikke åpne hvelvet eller fullføre handlingen. Sjekk skjermlåsen og ledig plass.</string>
+  <string name="vault_export">Eksporter ukryptert kopi</string>
+</resources>

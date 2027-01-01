@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="document_reader">Document reader</string>
+    <string name="document_limit">This document is too large to preview.</string>
+    <string name="document_header">Keep the first row as a header</string>
+    <string name="pdf_forms">Fill in forms</string>
+    <string name="pdf_no_forms">No supported editable fields in this PDF.</string>
+    <string name="pdf_redaction">Redact PDF</string>
+    <string name="pdf_redact_hint">Drag over sensitive areas. The copy contains only page images, with marked areas permanently blacked out.</string>
+    <string name="scan_cleanup">Clean up scan</string>
+    <string name="scan_shadows">Remove shadows</string>
+    <string name="scan_ink">Black and white</string>
+    <string name="scan_all">Apply this filter to all pages</string>
+</resources>

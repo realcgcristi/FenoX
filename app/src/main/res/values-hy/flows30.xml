@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Ֆայլերի ավտոմատացում</string>
+  <string name="automation_hint">Պատճենեք մեկ պանակի նոր և փոփոխված ֆայլերը։ Ենթապանակները, թաքնված և վերջին րոպեին փոփոխված ֆայլերը բաց են թողնվում։ Պլանավորված գործողությունները երբեք չեն տեղափոխում կամ փոխարինում բնօրինակները։</string>
+  <string name="automation_conflict">Ընտրեք տարբեր պանակներ։ Պլանավորված գործողության արդյունքը չի կարող հետ փոխանցվել մեկ այլ կանոնի։</string>
+  <string name="automation_run">Գործարկել հիմա</string>
+  <string name="automation_source">Աղբյուրի պանակ</string>
+  <string name="automation_target">Արդյունքի պանակ</string>
+  <string name="automation_preview">Ստուգել համընկնումները</string>
+  <string name="automation_save">Պահել կանոնը</string>
+  <string name="shelf_title">Ֆայլերի դարակ</string>
+  <string name="shelf_add">Ավելացնել դարակին</string>
+  <string name="shelf_hint">Տարբեր պանակների ֆայլերը հավաքեք մեկ տեղում՝ հետագայում օգտագործելու համար։ Դարակից հեռացնելուց հետո ֆայլերը մնում են իրենց տեղում։</string>
+  <string name="receipts_export">Արտահանել փոխանցումների պատմությունը</string>
+</resources>

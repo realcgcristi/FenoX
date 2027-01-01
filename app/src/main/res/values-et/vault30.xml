@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Krüptitud seif</string>
+  <string name="vault_copy">Kopeeri seifi</string>
+  <string name="vault_unlock">Ava seif</string>
+  <string name="vault_lock">Lukusta seif</string>
+  <string name="vault_info">Ekraanilukk kaitseb neid krüptitud koopiaid. Originaalid jäävad oma kohale. Ekspordi koopia enne ekraaniluku eemaldamist, rakenduse andmete kustutamist või FenoX-i desinstallimist.</string>
+  <string name="vault_screen">Seadista kõigepealt Androidi seadetes turvaline ekraanilukk.</string>
+  <string name="vault_failed">Seifi avamine või toimingu lõpuleviimine nurjus. Kontrolli ekraanilukku ja vaba ruumi.</string>
+  <string name="vault_export">Ekspordi krüptimata koopia</string>
+</resources>

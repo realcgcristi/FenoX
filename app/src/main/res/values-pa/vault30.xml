@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">ਇਨਕ੍ਰਿਪਟ ਕੀਤੀ ਤਿਜੋਰੀ</string>
+  <string name="vault_copy">ਤਿਜੋਰੀ ਵਿੱਚ ਕਾਪੀ ਕਰੋ</string>
+  <string name="vault_unlock">ਤਿਜੋਰੀ ਦਾ ਲਾਕ ਖੋਲ੍ਹੋ</string>
+  <string name="vault_lock">ਤਿਜੋਰੀ ਲਾਕ ਕਰੋ</string>
+  <string name="vault_info">ਤੁਹਾਡਾ ਸਕ੍ਰੀਨ ਲਾਕ ਇਹਨਾਂ ਇਨਕ੍ਰਿਪਟ ਕੀਤੀਆਂ ਕਾਪੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਦਾ ਹੈ। ਅਸਲ ਫ਼ਾਈਲਾਂ ਆਪਣੀ ਥਾਂ ’ਤੇ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਸਕ੍ਰੀਨ ਲਾਕ ਹਟਾਉਣ, ਐਪ ਦਾ ਡੇਟਾ ਸਾਫ਼ ਕਰਨ ਜਾਂ FenoX ਨੂੰ ਅਣਇੰਸਟੌਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਕਾਪੀ ਐਕਸਪੋਰਟ ਕਰੋ।</string>
+  <string name="vault_screen">ਪਹਿਲਾਂ Android ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਸਕ੍ਰੀਨ ਲਾਕ ਸੈੱਟ ਕਰੋ।</string>
+  <string name="vault_failed">ਤਿਜੋਰੀ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕੀ ਜਾਂ ਇਹ ਕਾਰਵਾਈ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਸਕ੍ਰੀਨ ਲਾਕ ਅਤੇ ਉਪਲਬਧ ਥਾਂ ਜਾਂਚੋ।</string>
+  <string name="vault_export">ਬਿਨਾਂ ਇਨਕ੍ਰਿਪਸ਼ਨ ਵਾਲੀ ਕਾਪੀ ਐਕਸਪੋਰਟ ਕਰੋ</string>
+</resources>

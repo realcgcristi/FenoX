@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">ချိတ်ဆက်ထားသော ဖိုင်တွဲများ</string>
+  <string name="mount_archive">Android ဖိုင်ရွေးကိရိယာတွင် ချိတ်ဆက်ရန်</string>
+  <string name="mount_hint">ကုဒ်မဝှက်ထားသော ချုံ့ဖိုင်တစ်ခုကို Android ဖိုင်ရွေးကိရိယာတွင် ဖတ်ရန်သီးသန့် ဖိုင်တွဲအဖြစ် ပြပါ။ ဖွင့်သည့်ဖိုင်များကိုသာ ဖြည်ပါမည်။ ဤနေရာတွင် အချိန်မရွေး ချိတ်ဆက်မှု ဖြုတ်နိုင်သည်။</string>
+  <string name="unmount_archive">ချိတ်ဆက်မှုဖြုတ်ရန်</string>
+</resources>

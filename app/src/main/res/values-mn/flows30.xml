@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Файлын автоматжуулалт</string>
+  <string name="automation_hint">Нэг фолдероос шинэ болон өөрчлөгдсөн файлуудыг хуулна. Дэд фолдер, далд файл, сүүлийн минутад өөрчлөгдсөн файлыг алгасана. Хуваарьт үйлдэл эх файлыг хэзээ ч зөөхгүй, солихгүй.</string>
+  <string name="automation_conflict">Тусдаа фолдер сонгоно уу. Хуваарьт үйлдлийн үр дүнг өөр дүрэм рүү буцааж дамжуулах боломжгүй.</string>
+  <string name="automation_run">Одоо ажиллуулах</string>
+  <string name="automation_source">Эх фолдер</string>
+  <string name="automation_target">Гаралтын фолдер</string>
+  <string name="automation_preview">Тохирсон файлуудыг шалгах</string>
+  <string name="automation_save">Дүрэм хадгалах</string>
+  <string name="shelf_title">Файлын тавиур</string>
+  <string name="shelf_add">Тавиурт нэмэх</string>
+  <string name="shelf_hint">Өөр өөр фолдерын файлыг дараа ашиглахаар нэг дор хадгална. Тавиураас хассан ч файлууд байрандаа үлдэнэ.</string>
+  <string name="receipts_export">Шилжүүлгийн түүхийг экспортлох</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Προσαρτημένες αρχειοθήκες</string>
+  <string name="mount_archive">Προσάρτηση στην επιλογή αρχείων του Android</string>
+  <string name="mount_hint">Εμφανίστε μία μη κρυπτογραφημένη αρχειοθήκη ως φάκελο μόνο για ανάγνωση στην επιλογή αρχείων του Android. Εξάγονται μόνο τα αρχεία που ανοίγετε. Μπορείτε να την αποπροσαρτήσετε εδώ ανά πάσα στιγμή.</string>
+  <string name="unmount_archive">Αποπροσάρτηση</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">ເພີ່ມບົດຖອດສຽງໃນການຊອກຫາທົ່ວໄປ</string>
+    <string name="index_remove">ເອົາບົດຖອດສຽງອອກຈາກການຊອກຫາ</string>
+    <string name="subtitle_open">ແກ້ໄຂຄຳບັນຍາຍທີ່ກົງກັນ</string>
+    <string name="subtitle_hint">ບັນທຶກສຳເນົາຂໍ້ຄວາມທີ່ຊອກຫາໄດ້ໃນອຸປະກອນນີ້. ລ້າງດັດຊະນີຊື່ໄຟລ໌ເພື່ອລຶບບົດຖອດສຽງທັງໝົດ.</string>
+</resources>

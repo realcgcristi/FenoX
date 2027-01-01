@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">ਦਸਤਾਵੇਜ਼ ਰੀਡਰ</string>
+    <string name="document_limit">ਇਹ ਦਸਤਾਵੇਜ਼ ਪੂਰਵ-ਝਲਕ ਲਈ ਬਹੁਤ ਵੱਡਾ ਹੈ।</string>
+    <string name="document_header">ਪਹਿਲੀ ਕਤਾਰ ਨੂੰ ਸਿਰਲੇਖ ਵਜੋਂ ਰੱਖੋ</string>
+    <string name="pdf_forms">ਫਾਰਮ ਭਰੋ</string>
+    <string name="pdf_no_forms">ਇਸ PDF ਵਿੱਚ ਸੰਪਾਦਨ ਕਰਨ ਯੋਗ ਕੋਈ ਸਮਰਥਿਤ ਖੇਤਰ ਨਹੀਂ ਹੈ।</string>
+    <string name="pdf_redaction">PDF ਵਿੱਚ ਜਾਣਕਾਰੀ ਲੁਕਾਓ</string>
+    <string name="pdf_redact_hint">ਸੰਵੇਦਨਸ਼ੀਲ ਹਿੱਸਿਆਂ ਉੱਤੇ ਉਂਗਲ ਖਿੱਚੋ। ਕਾਪੀ ਵਿੱਚ ਸਿਰਫ਼ ਸਫ਼ਿਆਂ ਦੀਆਂ ਤਸਵੀਰਾਂ ਹੋਣਗੀਆਂ ਅਤੇ ਨਿਸ਼ਾਨਬੱਧ ਹਿੱਸੇ ਪੱਕੇ ਤੌਰ ’ਤੇ ਕਾਲੇ ਕਰ ਦਿੱਤੇ ਜਾਣਗੇ।</string>
+    <string name="scan_cleanup">ਸਕੈਨ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="scan_shadows">ਪਰਛਾਵੇਂ ਹਟਾਓ</string>
+    <string name="scan_ink">ਕਾਲਾ ਤੇ ਚਿੱਟਾ</string>
+    <string name="scan_all">ਇਹ ਫਿਲਟਰ ਸਾਰੇ ਸਫ਼ਿਆਂ ’ਤੇ ਲਾਗੂ ਕਰੋ</string>
+</resources>

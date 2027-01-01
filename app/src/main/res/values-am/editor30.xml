@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">በአርታዒ ትሮች ውስጥ ክፈት</string>
+  <string name="editor_add">ሌላ ፋይል ክፈት</string>
+  <string name="editor_split">አርታዒውን ክፈል</string>
+  <string name="editor_minimap">አነስተኛ ካርታ</string>
+  <string name="editor_fold">ኮዱን ሰብስብ</string>
+  <string name="editor_unfold">ሁሉንም ዘርጋ</string>
+  <string name="sqlite_open">የSQLite ውሂብ ጎታን አስስ</string>
+  <string name="sqlite_tables">ሰንጠረዦች</string>
+  <string name="sqlite_schema">መዋቅር</string>
+  <string name="sqlite_empty">ምንም ረድፎች የሉም</string>
+  <string name="git_open">የGit ማከማቻን አሳይ</string>
+  <string name="git_status">ለውጦች</string>
+  <string name="git_log">ኮሚቶች</string>
+  <string name="git_clean">ምንም የአካባቢ ለውጦች የሉም</string>
+  <string name="git_staged">ለኮሚት ዝግጁ</string>
+  <string name="git_untracked">የማይከታተል</string>
+  <string name="git_diff_limit">ይህ ለውጥ ለቅድመ እይታ በጣም ትልቅ ነው።</string>
+</resources>

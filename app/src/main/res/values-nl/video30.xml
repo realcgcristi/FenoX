@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Frame opslaan</string>
+    <string name="video_gif">Geanimeerde GIF</string>
+    <string name="video_sheet">Contactblad</string>
+    <string name="video_similar">Vergelijkbare video\'s</string>
+    <string name="video_sample">Frames vergelijken</string>
+    <string name="video_review">Bekijk deze video\'s voordat je iets verwijdert</string>
+    <string name="video_frames">Frames</string>
+    <string name="video_rate">Frames per seconde</string>
+    <string name="concept_search">Zoeken op betekenis</string>
+    <string name="concept_index">Map indexeren</string>
+    <string name="concept_help">Zoek foto\'s en tekst op onderwerp. De index blijft op dit apparaat.</string>
+</resources>

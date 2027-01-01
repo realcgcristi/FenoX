@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Tengd skráasöfn</string>
+  <string name="mount_archive">Tengja í skráavali Android</string>
+  <string name="mount_hint">Sýndu eitt ódulkóðað skráasafn sem skrifvarða möppu í skráavali Android. Aðeins skrárnar sem þú opnar eru afpakkaðar. Þú getur aftengt skráasafnið hér hvenær sem er.</string>
+  <string name="unmount_archive">Aftengja</string>
+</resources>

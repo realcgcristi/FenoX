@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Читач на документи</string>
+    <string name="document_limit">Документот е преголем за преглед.</string>
+    <string name="document_header">Задржи го првиот ред како заглавие</string>
+    <string name="pdf_forms">Пополнете обрасци</string>
+    <string name="pdf_no_forms">Овој PDF нема поддржани полиња што може да се уредуваат.</string>
+    <string name="pdf_redaction">Затемни делови од PDF</string>
+    <string name="pdf_redact_hint">Повлечете преку чувствителните области. Копијата ќе содржи само слики од страниците на кои означените области ќе бидат трајно покриени со црна боја.</string>
+    <string name="scan_cleanup">Исчисти го скенираниот документ</string>
+    <string name="scan_shadows">Отстрани сенки</string>
+    <string name="scan_ink">Црно-бело</string>
+    <string name="scan_all">Примени го филтеров на сите страници</string>
+</resources>

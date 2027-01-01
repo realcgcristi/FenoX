@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Trình chỉnh sửa giao diện</string>
+    <string name="style_preview">Thử giao diện này</string>
+    <string name="style_import">Nhập giao diện</string>
+    <string name="style_export">Xuất giao diện</string>
+    <string name="style_file_error">Không thể mở hoặc lưu giao diện này. Kiểm tra tệp rồi thử lại.</string>
+</resources>

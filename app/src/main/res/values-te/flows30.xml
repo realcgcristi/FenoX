@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ఫైల్ పనుల ఆటోమేషన్</string>
+  <string name="automation_hint">ఒక ఫోల్డర్ నుండి కొత్త, మారిన ఫైల్‌లను కాపీ చేయండి. సబ్‌ఫోల్డర్‌లు, దాచిన ఫైల్‌లు, గత నిమిషంలో మారిన ఫైల్‌లను వదిలివేస్తారు. షెడ్యూల్ చేసిన చర్యలు అసలు ఫైల్‌లను ఎప్పుడూ తరలించవు లేదా మార్చవు.</string>
+  <string name="automation_conflict">వేర్వేరు ఫోల్డర్‌లను ఎంచుకోండి. షెడ్యూల్ చేసిన చర్య ఫలితాన్ని మరో నియమానికి తిరిగి పంపలేరు.</string>
+  <string name="automation_run">ఇప్పుడే అమలు చేయండి</string>
+  <string name="automation_source">మూల ఫోల్డర్</string>
+  <string name="automation_target">అవుట్‌పుట్ ఫోల్డర్</string>
+  <string name="automation_preview">సరిపోలిన వాటిని చూడండి</string>
+  <string name="automation_save">నియమాన్ని సేవ్ చేయండి</string>
+  <string name="shelf_title">ఫైల్ షెల్ఫ్</string>
+  <string name="shelf_add">షెల్ఫ్‌కు జోడించండి</string>
+  <string name="shelf_hint">తర్వాత ఉపయోగించడానికి వేర్వేరు ఫోల్డర్‌లలోని ఫైల్‌లను ఒకచోట ఉంచండి. షెల్ఫ్ నుంచి తీసేసినా అవి వాటి స్థానాల్లోనే ఉంటాయి.</string>
+  <string name="receipts_export">బదిలీ చరిత్రను ఎగుమతి చేయండి</string>
+</resources>

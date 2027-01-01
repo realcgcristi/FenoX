@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Şifrələnmiş seyf</string>
+  <string name="vault_copy">Seyfə kopyala</string>
+  <string name="vault_unlock">Seyfin kilidini aç</string>
+  <string name="vault_lock">Seyfi kilidlə</string>
+  <string name="vault_info">Ekran kilidi bu şifrələnmiş nüsxələri qoruyur. Orijinal fayllar yerində qalır. Ekran kilidini silməzdən, tətbiq məlumatlarını təmizləməzdən və ya FenoX tətbiqini silməzdən əvvəl bir nüsxə ixrac edin.</string>
+  <string name="vault_screen">Əvvəlcə Android ayarlarında təhlükəsiz ekran kilidi təyin edin.</string>
+  <string name="vault_failed">Seyfi açmaq və ya əməliyyatı tamamlamaq mümkün olmadı. Ekran kilidini və boş yeri yoxlayın.</string>
+  <string name="vault_export">Şifrələnməmiş nüsxə ixrac et</string>
+</resources>

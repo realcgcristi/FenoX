@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Syot kilat folder</string>
+  <string name="snapshot_save">Syot kilat</string>
+  <string name="version_save">Sandarkan sekarang</string>
+  <string name="version_daily">Sandaran harian · simpan 7 terakhir</string>
+  <string name="version_help">Pilih folder dalam Tindakan pantas. Syot kilat menjejaki fail yang kelihatan dan perubahan. Sandaran turut menyimpan salinan peribadi pada peranti ini. Salinan akan dipadam apabila apl dinyahpasang.</string>
+  <string name="version_delta">Perubahan sejak syot kilat sebelumnya</string>
+  <string name="version_failed">Semak folder, kebenaran dan ruang kosong.</string>
+  <string name="version_restore">Pulihkan salinan</string>
+</resources>

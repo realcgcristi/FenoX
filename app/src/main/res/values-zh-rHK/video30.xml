@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">儲存影格</string>
+    <string name="video_gif">GIF 動畫</string>
+    <string name="video_sheet">縮圖總覽</string>
+    <string name="video_similar">相似影片</string>
+    <string name="video_sample">比較影格</string>
+    <string name="video_review">移除任何內容前，請先檢查這些影片</string>
+    <string name="video_frames">影格數目</string>
+    <string name="video_rate">每秒影格數目</string>
+    <string name="concept_search">按意思搜尋</string>
+    <string name="concept_index">為資料夾建立索引</string>
+    <string name="concept_help">按主題尋找相片和文字。索引只會儲存在此裝置上。</string>
+</resources>

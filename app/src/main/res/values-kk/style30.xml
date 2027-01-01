@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Тақырып өңдегіші</string>
+    <string name="style_preview">Осы тақырыпты сынау</string>
+    <string name="style_import">Тақырыпты импорттау</string>
+    <string name="style_export">Тақырыпты экспорттау</string>
+    <string name="style_file_error">Тақырыпты ашу немесе сақтау мүмкін болмады. Файлды тексеріп, әрекетті қайталаңыз.</string>
+</resources>

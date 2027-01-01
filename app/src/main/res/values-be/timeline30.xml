@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Храналогія файлаў</string>
+    <string name="forecast_full">Меркаваная дата запаўнення сховішча</string>
+    <string name="forecast_minimum">Для прагнозу патрэбныя сканаванні ў 3 розныя дні за перыяд не менш за 48 гадзін.</string>
+    <string name="forecast_stable">Выкарыстанне сховішча не расце ўстойліва</string>
+    <string name="forecast_limit">На падставе сканаванняў за перыяд да 90 дзён. Ацэнка залежыць ад выкарыстання.</string>
+</resources>

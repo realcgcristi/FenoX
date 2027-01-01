@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Arxius muntats</string>
+  <string name="mount_archive">Munta al selector de fitxers d’Android</string>
+  <string name="mount_hint">Mostra un sol arxiu sense xifrar com a carpeta de només lectura al selector de fitxers d’Android. Només s’extreuen els fitxers que obres. Pots desmuntar-lo aquí en qualsevol moment.</string>
+  <string name="unmount_archive">Desmunta</string>
+</resources>

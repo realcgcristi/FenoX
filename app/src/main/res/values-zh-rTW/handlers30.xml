@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">開啟檔案的應用程式</string>
+  <string name="handler_always">一律使用這個應用程式開啟 .%1$s 檔案</string>
+  <string name="handler_type">MIME 類型</string>
+  <string name="handler_help">使用已安裝的 Android 應用程式開啟其他類型的檔案。系統只會以唯讀方式分享你開啟的檔案。</string>
+  <string name="drag_tip">按住所選項目數量並拖曳到資料夾或分頁上。稍作停留即可開啟。按住路徑的一部分以查看相鄰的資料夾。</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Instantáneas do cartafol</string>
+  <string name="snapshot_save">Instantánea</string>
+  <string name="version_save">Facer copia de seguranza agora</string>
+  <string name="version_daily">Copia diaria · conservar as 7 últimas</string>
+  <string name="version_help">Escolle un cartafol en «Accións rápidas». As instantáneas rexistran os ficheiros visibles e os cambios. As copias de seguranza tamén gardan copias privadas neste dispositivo. Ao desinstalar a aplicación elimínanse.</string>
+  <string name="version_delta">Cambios desde a instantánea anterior</string>
+  <string name="version_failed">Comproba o cartafol, os permisos e o espazo libre.</string>
+  <string name="version_restore">Restaurar unha copia</string>
+</resources>

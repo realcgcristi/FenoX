@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">පිටපත පොදු සෙවුමට එක් කරන්න</string>
+    <string name="index_remove">සෙවුමෙන් පිටපත ඉවත් කරන්න</string>
+    <string name="subtitle_open">ගැළපෙන උපසිරැසි සංස්කරණය කරන්න</string>
+    <string name="subtitle_hint">සෙවිය හැකි පෙළ පිටපතක් මෙම උපාංගයේ සුරකින්න. සියලු පිටපත් ඉවත් කිරීමට ගොනු නාම සුචිය හිස් කරන්න.</string>
+</resources>

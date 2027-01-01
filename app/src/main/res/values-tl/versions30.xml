@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Mga snapshot ng folder</string>
+  <string name="snapshot_save">Snapshot</string>
+  <string name="version_save">Mag-back up ngayon</string>
+  <string name="version_daily">Araw-araw na backup · itago ang huling 7</string>
+  <string name="version_help">Pumili ng folder sa Mabibilis na pagkilos. Sinusubaybayan ng mga snapshot ang mga nakikitang file at pagbabago. Nagse-save din ang mga backup ng mga pribadong kopya sa device na ito. Mabubura ang mga ito kapag na-uninstall ang app.</string>
+  <string name="version_delta">Mga pagbabago mula noong nakaraan</string>
+  <string name="version_failed">Suriin ang folder, mga pahintulot at libreng espasyo.</string>
+  <string name="version_restore">Ibalik ang isang kopya</string>
+</resources>

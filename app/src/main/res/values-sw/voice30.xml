@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Ongeza nakala ya sauti kwenye utafutaji wa jumla</string>
+    <string name="index_remove">Ondoa nakala kwenye utafutaji</string>
+    <string name="subtitle_open">Hariri manukuu yanayolingana</string>
+    <string name="subtitle_hint">Hifadhi nakala ya maandishi inayoweza kutafutwa kwenye kifaa hiki. Futa faharasa ya majina ya faili ili kuondoa nakala zote za sauti.</string>
+</resources>

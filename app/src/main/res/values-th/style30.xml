@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">เครื่องมือแก้ไขธีม</string>
+    <string name="style_preview">ลองใช้ธีมนี้</string>
+    <string name="style_import">นำเข้าธีม</string>
+    <string name="style_export">ส่งออกธีม</string>
+    <string name="style_file_error">เปิดหรือบันทึกธีมนี้ไม่ได้ ตรวจสอบไฟล์แล้วลองอีกครั้ง</string>
+</resources>

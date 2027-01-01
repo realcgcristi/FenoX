@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Enregistrer une image</string>
+    <string name="video_gif">GIF animé</string>
+    <string name="video_sheet">Planche-contact</string>
+    <string name="video_similar">Vidéos similaires</string>
+    <string name="video_sample">Comparer les images</string>
+    <string name="video_review">Vérifiez ces vidéos avant de supprimer quoi que ce soit</string>
+    <string name="video_frames">Images</string>
+    <string name="video_rate">Images par seconde</string>
+    <string name="concept_search">Recherche par sens</string>
+    <string name="concept_index">Indexer un dossier</string>
+    <string name="concept_help">Trouvez des photos et du texte par sujet. L’index reste sur cet appareil.</string>
+</resources>

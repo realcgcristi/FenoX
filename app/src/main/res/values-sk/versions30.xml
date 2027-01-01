@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Snímky priečinka</string>
+  <string name="snapshot_save">Snímka</string>
+  <string name="version_save">Zálohovať teraz</string>
+  <string name="version_daily">Denné zálohy · ponechať posledných 7</string>
+  <string name="version_help">Vyberte priečinok v časti „Rýchle akcie“. Snímky sledujú viditeľné súbory a zmeny. Zálohy ukladajú aj súkromné kópie v tomto zariadení. Odinštalovaním aplikácie sa odstránia.</string>
+  <string name="version_delta">Zmeny od poslednej snímky</string>
+  <string name="version_failed">Skontrolujte priečinok, povolenia a voľné miesto.</string>
+  <string name="version_restore">Obnoviť kópiu</string>
+</resources>

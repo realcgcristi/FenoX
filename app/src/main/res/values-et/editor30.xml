@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Ava redaktori vahekaartidel</string>
+  <string name="editor_add">Ava teine fail</string>
+  <string name="editor_split">Jaga redaktor osadeks</string>
+  <string name="editor_minimap">Minikaart</string>
+  <string name="editor_fold">Ahenda kood</string>
+  <string name="editor_unfold">Laienda kõik</string>
+  <string name="sqlite_open">Sirvi SQLite’i andmebaasi</string>
+  <string name="sqlite_tables">Tabelid</string>
+  <string name="sqlite_schema">Skeem</string>
+  <string name="sqlite_empty">Ridu pole</string>
+  <string name="git_open">Vaata Giti hoidlat</string>
+  <string name="git_status">Muudatused</string>
+  <string name="git_log">Sissekanded</string>
+  <string name="git_clean">Kohalikke muudatusi pole</string>
+  <string name="git_staged">Sissekandeks valmis</string>
+  <string name="git_untracked">Jälgimata</string>
+  <string name="git_diff_limit">Muudatus on eelvaate jaoks liiga suur.</string>
+</resources>

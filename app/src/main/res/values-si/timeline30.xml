@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ගොනු කාලරේඛාව</string>
+    <string name="forecast_full">ආචයනය පිරෙන ඇස්තමේන්තුගත දිනය</string>
+    <string name="forecast_minimum">පුරෝකථනය සඳහා අවම වශයෙන් පැය 48ක් ආවරණය වන වෙනස් දින 3ක ස්කෑන් අවශ්‍යයි.</string>
+    <string name="forecast_stable">ආචයන භාවිතය අඛණ්ඩව වැඩි නොවේ</string>
+    <string name="forecast_limit">උපරිම දින 90ක ස්කෑන් මත පදනම් වේ. භාවිතය අනුව ඇස්තමේන්තුව වෙනස් වේ.</string>
+</resources>

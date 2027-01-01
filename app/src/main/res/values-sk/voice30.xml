@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Pridať prepis do globálneho vyhľadávania</string>
+    <string name="index_remove">Odstrániť prepis z vyhľadávania</string>
+    <string name="subtitle_open">Upraviť príslušné titulky</string>
+    <string name="subtitle_hint">Uložte do zariadenia kópiu textu s možnosťou vyhľadávania. Všetky prepisy odstránite vymazaním indexu názvov súborov.</string>
+</resources>

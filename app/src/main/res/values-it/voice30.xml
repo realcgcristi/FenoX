@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Aggiungi trascrizione alla ricerca globale</string>
+    <string name="index_remove">Rimuovi trascrizione dalla ricerca</string>
+    <string name="subtitle_open">Modifica i sottotitoli associati</string>
+    <string name="subtitle_hint">Salva su questo dispositivo una copia del testo in cui effettuare ricerche. Svuota l’indice dei nomi dei file per rimuovere tutte le trascrizioni.</string>
+</resources>

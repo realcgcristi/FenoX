@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">ලේඛන කියවනය</string>
+    <string name="document_limit">මෙම ලේඛනය පෙරදසුනක් සඳහා විශාල වැඩිය.</string>
+    <string name="document_header">පළමු පේළිය ශීර්ෂය ලෙස තබා ගන්න</string>
+    <string name="pdf_forms">පෝරම පුරවන්න</string>
+    <string name="pdf_no_forms">මෙම PDF ගොනුවේ සංස්කරණයට සහාය දක්වන ක්ෂේත්‍ර නැත.</string>
+    <string name="pdf_redaction">PDF තොරතුරු වසන්න</string>
+    <string name="pdf_redact_hint">සංවේදී කොටස් මතින් ඇඟිල්ල ඇදගෙන යන්න. පිටපතේ අඩංගු වන්නේ පිටුවල රූප පමණක් වන අතර සලකුණු කළ කොටස් ස්ථිරවම කළු පැහැයෙන් ආවරණය කෙරේ.</string>
+    <string name="scan_cleanup">ස්කෑන් කළ රූපය පිරිසිදු කරන්න</string>
+    <string name="scan_shadows">සෙවණැලි ඉවත් කරන්න</string>
+    <string name="scan_ink">කළු සහ සුදු</string>
+    <string name="scan_all">සියලුම පිටු සඳහා මෙම පෙරහන යොදන්න</string>
+</resources>

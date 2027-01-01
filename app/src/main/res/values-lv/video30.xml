@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Saglabāt kadru</string>
+    <string name="video_gif">Animēts GIF</string>
+    <string name="video_sheet">Kadru pārskats</string>
+    <string name="video_similar">Līdzīgi videoklipi</string>
+    <string name="video_sample">Salīdzināt kadrus</string>
+    <string name="video_review">Pirms kaut ko noņemat, pārskatiet šos videoklipus</string>
+    <string name="video_frames">Kadri</string>
+    <string name="video_rate">Kadri sekundē</string>
+    <string name="concept_search">Meklēt pēc nozīmes</string>
+    <string name="concept_index">Indeksēt mapi</string>
+    <string name="concept_help">Atrodiet fotoattēlus un tekstu pēc tēmas. Indekss paliek šajā ierīcē.</string>
+</resources>

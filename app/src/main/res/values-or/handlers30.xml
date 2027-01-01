@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ଫାଇଲ୍ ଖୋଲୁଥିବା ଆପ୍</string>
+  <string name="handler_always">ସର୍ବଦା ଏହି ଆପ୍‌ରେ .%1$s ଫାଇଲ୍ ଖୋଲନ୍ତୁ</string>
+  <string name="handler_type">MIME ପ୍ରକାର</string>
+  <string name="handler_help">ଅନ୍ୟ ପ୍ରକାରର ଫାଇଲ୍ ପାଇଁ ଇନଷ୍ଟଲ୍ ହୋଇଥିବା Android ଆପ୍ ବ୍ୟବହାର କରନ୍ତୁ। କେବଳ ଖୋଲାଯାଇଥିବା ଫାଇଲ୍ ପଢ଼ିବା ଅନୁମତି ସହ ସେୟାର୍ ହୁଏ।</string>
+  <string name="drag_tip">ଚୟନିତ ଆଇଟମ୍ ସଂଖ୍ୟା ଦବାଇ ଧରି ଫୋଲ୍ଡର୍ କିମ୍ବା ଟ୍ୟାବ୍ ଉପରକୁ ଟାଣନ୍ତୁ। ଖୋଲିବାକୁ ଅଳ୍ପ ଅପେକ୍ଷା କରନ୍ତୁ। ନିକଟସ୍ଥ ଫୋଲ୍ଡର୍ ଦେଖିବାକୁ ପାଥ୍‌ର ଅଂଶ ଦବାଇ ଧରନ୍ତୁ।</string>
+</resources>

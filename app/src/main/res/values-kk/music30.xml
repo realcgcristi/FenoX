@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Эквалайзер және A-B қайталау</string>
+    <string name="eq_none">Бұл аудио сеанста эквалайзер қолжетімсіз. Ойнатуды бастаңыз немесе басқа шығысты қолданып көріңіз.</string>
+    <string name="gain_reduce">ReplayGain · қатты естілетін тректердің дыбысын бәсеңдету</string>
+    <string name="waveform">Толқын пішіні</string>
+    <string name="waveform_error">Бұл жазбаның толқын пішінін оқу мүмкін емес.</string>
+    <string name="subtitle_time">Субтитр уақыты секундпен</string>
+</resources>

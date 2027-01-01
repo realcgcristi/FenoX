@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Cronologia dels fitxers</string>
+    <string name="forecast_full">Data estimada en què s\'omplirà l\'espai</string>
+    <string name="forecast_minimum">Calen anàlisis en 3 dies que cobreixin almenys 48 hores per fer una previsió.</string>
+    <string name="forecast_stable">L\'ús de l\'espai no creix de manera sostinguda</string>
+    <string name="forecast_limit">Es basa en anàlisis de fins a 90 dies. L\'estimació varia segons l\'ús.</string>
+</resources>

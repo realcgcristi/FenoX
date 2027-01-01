@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Tónjafnari og A-B-endurtekning</string>
+    <string name="eq_none">Enginn tónjafnari er tiltækur fyrir þessa hljóðlotu. Hefjið spilun eða prófaðu annað hljóðúttak.</string>
+    <string name="gain_reduce">ReplayGain · lækka í háværum lögum</string>
+    <string name="waveform">Bylgjuform</string>
+    <string name="waveform_error">Ekki er hægt að lesa bylgjuform þessarar upptöku.</string>
+    <string name="subtitle_time">Tímasetningar skjátexta í sekúndum</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Şifreli kasa</string>
+  <string name="vault_copy">Kasaya kopyala</string>
+  <string name="vault_unlock">Kasanın kilidini aç</string>
+  <string name="vault_lock">Kasayı kilitle</string>
+  <string name="vault_info">Ekran kilidiniz bu şifreli kopyaları korur. Orijinal dosyalar yerinde kalır. Ekran kilidini kaldırmadan, uygulama verilerini temizlemeden veya FenoX’i kaldırmadan önce bir kopyayı dışa aktarın.</string>
+  <string name="vault_screen">Önce Android ayarlarında güvenli bir ekran kilidi oluşturun.</string>
+  <string name="vault_failed">Kasa açılamadı veya işlem tamamlanamadı. Ekran kilidinizi ve boş alanı kontrol edin.</string>
+  <string name="vault_export">Şifrelenmemiş kopyayı dışa aktar</string>
+</resources>

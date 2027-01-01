@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Archivos comprimidos montados</string>
+  <string name="mount_archive">Montar en el selector de archivos de Android</string>
+  <string name="mount_hint">Muestra un único archivo comprimido sin cifrar como carpeta de solo lectura en el selector de archivos de Android. Solo se extraen los archivos que abres. Puedes desmontarlo aquí cuando quieras.</string>
+  <string name="unmount_archive">Desmontar</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ফাইল খোলার অ্যাপ</string>
+  <string name="handler_always">.%1$s ফাইল সব সময় এই অ্যাপে খুলুন</string>
+  <string name="handler_type">MIME টাইপ</string>
+  <string name="handler_help">অন্য ধরনের ফাইলের জন্য ইনস্টল করা Android অ্যাপ ব্যবহার করুন। শুধু আপনি যে ফাইলটি খোলেন সেটিই শেয়ার করা হয়, তাও শুধু পড়ার অনুমতি দিয়ে।</string>
+  <string name="drag_tip">নির্বাচিত আইটেমের সংখ্যা চেপে ধরে ফোল্ডার বা ট্যাবের ওপর টেনে আনুন। খুলতে একটু অপেক্ষা করুন। আশেপাশের ফোল্ডার দেখতে পাথের অংশ চেপে ধরুন।</string>
+</resources>

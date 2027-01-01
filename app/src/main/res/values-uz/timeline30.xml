@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Fayllar vaqt jadvali</string>
+    <string name="forecast_full">Xotiraning taxminiy toʻlish sanasi</string>
+    <string name="forecast_minimum">Prognoz uchun kamida 48 soatni qamrab oluvchi 3 xil kunda skanerlash kerak.</string>
+    <string name="forecast_stable">Xotiradan foydalanish muttasil oshmayapti</string>
+    <string name="forecast_limit">90 kungacha boʻlgan skanerlash natijalariga asoslanadi. Taxmin foydalanishga qarab oʻzgaradi.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">រក្សាទុកស៊ុម</string>
+    <string name="video_gif">GIF មានចលនា</string>
+    <string name="video_sheet">សន្លឹករូបភាពតូចៗ</string>
+    <string name="video_similar">វីដេអូស្រដៀងគ្នា</string>
+    <string name="video_sample">ប្រៀបធៀបស៊ុម</string>
+    <string name="video_review">ពិនិត្យវីដេអូទាំងនេះមុនពេលលុបអ្វីមួយ</string>
+    <string name="video_frames">ស៊ុម</string>
+    <string name="video_rate">ស៊ុមក្នុងមួយវិនាទី</string>
+    <string name="concept_search">ស្វែងរកតាមអត្ថន័យ</string>
+    <string name="concept_index">បង្កើតលិបិក្រមថត</string>
+    <string name="concept_help">ស្វែងរករូបថត និងអត្ថបទតាមប្រធានបទ។ លិបិក្រមស្ថិតនៅលើឧបករណ៍នេះ។</string>
+</resources>

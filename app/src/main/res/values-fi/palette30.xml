@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Avaa pikatoiminnot pyyhkäisemällä kahdella sormella alaspäin näytön yläosasta. Napauta alla olevaa pikanäppäintä ja paina Ctrl- tai Alt-näppäintä yhdessä kirjaimen tai numeron kanssa tai paina toimintonäppäintä.</string>
+    <string name="key_conflict">Pikanäppäin on käytössä tai sitä ei tueta. Kokeile toista yhdistelmää.</string>
+    <string name="key_reset">Palauta pikanäppäimet</string>
+    <string name="reach_mode">Yhden käden tila</string>
+    <string name="all_results">Hae kaikista tiedostoista tekstiä ”%1$s”</string>
+</resources>

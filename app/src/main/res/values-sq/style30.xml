@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Redaktuesi i temave</string>
+    <string name="style_preview">Provo këtë temë</string>
+    <string name="style_import">Importo temë</string>
+    <string name="style_export">Eksporto temë</string>
+    <string name="style_file_error">Nuk u hap ose ruajt tema. Kontrolloni skedarin dhe provoni përsëri.</string>
+</resources>

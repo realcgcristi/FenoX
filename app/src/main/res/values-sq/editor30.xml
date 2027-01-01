@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Hap në skedat e redaktuesit</string>
+  <string name="editor_add">Hap një skedar tjetër</string>
+  <string name="editor_split">Ndaj redaktuesin</string>
+  <string name="editor_minimap">Minihartë</string>
+  <string name="editor_fold">Palos kodin</string>
+  <string name="editor_unfold">Zgjero të gjitha</string>
+  <string name="sqlite_open">Shfleto bazën e të dhënave SQLite</string>
+  <string name="sqlite_tables">Tabelat</string>
+  <string name="sqlite_schema">Skema</string>
+  <string name="sqlite_empty">Nuk ka rreshta</string>
+  <string name="git_open">Shiko depon e Git</string>
+  <string name="git_status">Ndryshimet</string>
+  <string name="git_log">Commit-et</string>
+  <string name="git_clean">Nuk ka ndryshime lokale</string>
+  <string name="git_staged">Gati për commit</string>
+  <string name="git_untracked">I pagjurmuar</string>
+  <string name="git_diff_limit">Ndryshimi është shumë i madh për parapamjen.</string>
+</resources>

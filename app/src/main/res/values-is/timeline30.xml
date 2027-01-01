@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Tímalína skráa</string>
+    <string name="forecast_full">Áætlaður dagur þegar geymslan fyllist</string>
+    <string name="forecast_minimum">Spá krefst skönnunar á 3 dögum yfir að minnsta kosti 48 klukkustundir.</string>
+    <string name="forecast_stable">Geymslunotkun eykst ekki stöðugt</string>
+    <string name="forecast_limit">Byggt á skönnunum í allt að 90 daga. Áætlunin breytist með notkun.</string>
+</resources>

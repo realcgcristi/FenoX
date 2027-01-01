@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Spremi kadar</string>
+    <string name="video_gif">Animirani GIF</string>
+    <string name="video_sheet">Pregled kadrova</string>
+    <string name="video_similar">Slični videozapisi</string>
+    <string name="video_sample">Usporedi kadrove</string>
+    <string name="video_review">Pregledajte ove videozapise prije nego što išta uklonite</string>
+    <string name="video_frames">Kadrovi</string>
+    <string name="video_rate">Kadrova u sekundi</string>
+    <string name="concept_search">Pretraži po značenju</string>
+    <string name="concept_index">Indeksiraj mapu</string>
+    <string name="concept_help">Pronađite fotografije i tekst po temi. Indeks ostaje na ovom uređaju.</string>
+</resources>

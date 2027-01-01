@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Isilinganisi somsindo nokuphinda i-A-B</string>
+    <string name="eq_none">Asikho isilinganisi somsindo esitholakalayo kule seshini. Qala ukudlala noma uzame enye indlela yokukhipha umsindo.</string>
+    <string name="gain_reduce">ReplayGain · yehlisa ivolumu yezingoma ezinomsindo omkhulu</string>
+    <string name="waveform">Ukuma kwegagasi</string>
+    <string name="waveform_error">Ayikwazi ukufunda ukuma kwegagasi kwalokhu okurekhodiwe.</string>
+    <string name="subtitle_time">Izikhathi zemibhalo engezansi ngamasekhondi</string>
+</resources>

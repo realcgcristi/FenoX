@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">ਐਡੀਟਰ ਦੀਆਂ ਟੈਬਾਂ ਵਿੱਚ ਖੋਲ੍ਹੋ</string>
+  <string name="editor_add">ਹੋਰ ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ</string>
+  <string name="editor_split">ਐਡੀਟਰ ਵੰਡੋ</string>
+  <string name="editor_minimap">ਛੋਟਾ ਨਕਸ਼ਾ</string>
+  <string name="editor_fold">ਕੋਡ ਸਮੇਟੋ</string>
+  <string name="editor_unfold">ਸਭ ਨੂੰ ਫੈਲਾਓ</string>
+  <string name="sqlite_open">SQLite ਡਾਟਾਬੇਸ ਬ੍ਰਾਊਜ਼ ਕਰੋ</string>
+  <string name="sqlite_tables">ਸਾਰਣੀਆਂ</string>
+  <string name="sqlite_schema">ਸਕੀਮਾ</string>
+  <string name="sqlite_empty">ਕੋਈ ਕਤਾਰ ਨਹੀਂ</string>
+  <string name="git_open">Git ਰਿਪੋਜ਼ਟਰੀ ਦੇਖੋ</string>
+  <string name="git_status">ਤਬਦੀਲੀਆਂ</string>
+  <string name="git_log">ਕਮਿਟ</string>
+  <string name="git_clean">ਕੋਈ ਸਥਾਨਕ ਤਬਦੀਲੀ ਨਹੀਂ</string>
+  <string name="git_staged">ਕਮਿਟ ਲਈ ਤਿਆਰ</string>
+  <string name="git_untracked">ਟ੍ਰੈਕ ਨਹੀਂ ਕੀਤਾ ਗਿਆ</string>
+  <string name="git_diff_limit">ਇਹ ਤਬਦੀਲੀ ਪੂਰਵਦਰਸ਼ਨ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ।</string>
+</resources>

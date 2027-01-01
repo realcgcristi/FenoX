@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Salvesta kaader</string>
+    <string name="video_gif">Animeeritud GIF</string>
+    <string name="video_sheet">Kaadrite ülevaade</string>
+    <string name="video_similar">Sarnased videod</string>
+    <string name="video_sample">Võrdle kaadreid</string>
+    <string name="video_review">Vaata need videod enne eemaldamist üle</string>
+    <string name="video_frames">Kaadrid</string>
+    <string name="video_rate">Kaadrit sekundis</string>
+    <string name="concept_search">Otsi tähenduse järgi</string>
+    <string name="concept_index">Indekseeri kaust</string>
+    <string name="concept_help">Leia fotosid ja teksti teema järgi. Indeks jääb sellesse seadmesse.</string>
+</resources>

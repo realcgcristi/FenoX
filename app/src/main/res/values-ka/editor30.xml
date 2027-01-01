@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">გახსნა რედაქტორის ჩანართებში</string>
+  <string name="editor_add">სხვა ფაილის გახსნა</string>
+  <string name="editor_split">რედაქტორის გაყოფა</string>
+  <string name="editor_minimap">მინირუკა</string>
+  <string name="editor_fold">კოდის დაკეცვა</string>
+  <string name="editor_unfold">ყველას გაშლა</string>
+  <string name="sqlite_open">SQLite მონაცემთა ბაზის დათვალიერება</string>
+  <string name="sqlite_tables">ცხრილები</string>
+  <string name="sqlite_schema">სქემა</string>
+  <string name="sqlite_empty">სტრიქონები არ არის</string>
+  <string name="git_open">Git რეპოზიტორიის ნახვა</string>
+  <string name="git_status">ცვლილებები</string>
+  <string name="git_log">კომიტები</string>
+  <string name="git_clean">ადგილობრივი ცვლილებები არ არის</string>
+  <string name="git_staged">მომზადებულია კომიტისთვის</string>
+  <string name="git_untracked">თვალყურის დევნების გარეშე</string>
+  <string name="git_diff_limit">ცვლილება ზედმეტად დიდია წინასწარი ნახვისთვის.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">झटपट कृतींसाठी स्क्रीनच्या वरच्या अर्ध्या भागातून दोन बोटांनी खाली स्वाइप करा. खालील शॉर्टकटवर टॅप करून Ctrl किंवा Alt सोबत एखादे अक्षर किंवा अंक दाबा अथवा फंक्शन की दाबा.</string>
+    <string name="key_conflict">हा शॉर्टकट वापरात आहे किंवा समर्थित नाही. दुसरे संयोजन वापरून पहा.</string>
+    <string name="key_reset">कीबोर्ड शॉर्टकट रीसेट करा</string>
+    <string name="reach_mode">एका हाताने वापरण्याचा मोड</string>
+    <string name="all_results">सर्व फाइलमध्ये “%1$s” शोधा</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Peti besi disulitkan</string>
+  <string name="vault_copy">Salin ke peti besi</string>
+  <string name="vault_unlock">Buka kunci peti besi</string>
+  <string name="vault_lock">Kunci peti besi</string>
+  <string name="vault_info">Kunci skrin melindungi salinan yang disulitkan ini. Fail asal kekal di tempatnya. Eksport salinan sebelum mengalih keluar kunci skrin, mengosongkan data apl atau menyahpasang FenoX.</string>
+  <string name="vault_screen">Tetapkan kunci skrin yang selamat dalam tetapan Android terlebih dahulu.</string>
+  <string name="vault_failed">Peti besi tidak dapat dibuka atau operasi ini tidak dapat diselesaikan. Semak kunci skrin dan ruang yang tersedia.</string>
+  <string name="vault_export">Eksport salinan tanpa penyulitan</string>
+</resources>

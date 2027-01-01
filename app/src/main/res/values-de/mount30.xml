@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Eingebundene Archive</string>
+  <string name="mount_archive">In die Android-Dateiauswahl einbinden</string>
+  <string name="mount_hint">Ein einzelnes unverschlüsseltes Archiv als schreibgeschützten Ordner in der Android-Dateiauswahl anzeigen. Nur geöffnete Dateien werden entpackt. Du kannst das Archiv hier jederzeit aushängen.</string>
+  <string name="unmount_archive">Aushängen</string>
+</resources>

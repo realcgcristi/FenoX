@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">নথি রিডার</string>
+    <string name="document_limit">নথিটি প্রিভিউ দেখানোর জন্য খুব বড়।</string>
+    <string name="document_header">প্রথম সারিটি শিরোনাম হিসেবে রাখুন</string>
+    <string name="pdf_forms">ফর্ম পূরণ করুন</string>
+    <string name="pdf_no_forms">এই PDF-এ সম্পাদনাযোগ্য কোনও সমর্থিত ক্ষেত্র নেই।</string>
+    <string name="pdf_redaction">PDF-এর তথ্য ঢেকে দিন</string>
+    <string name="pdf_redact_hint">সংবেদনশীল অংশের ওপর দিয়ে টানুন। কপিতে শুধু পৃষ্ঠার ছবিগুলি থাকবে এবং চিহ্নিত অংশগুলি স্থায়ীভাবে কালো করে দেওয়া হবে।</string>
+    <string name="scan_cleanup">স্ক্যান পরিষ্কার করুন</string>
+    <string name="scan_shadows">ছায়া সরান</string>
+    <string name="scan_ink">সাদা-কালো</string>
+    <string name="scan_all">সব পৃষ্ঠায় এই ফিল্টার প্রয়োগ করুন</string>
+</resources>

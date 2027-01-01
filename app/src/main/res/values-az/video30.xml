@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Kadrı saxla</string>
+    <string name="video_gif">Animasiyalı GIF</string>
+    <string name="video_sheet">Kadr cədvəli</string>
+    <string name="video_similar">Oxşar videolar</string>
+    <string name="video_sample">Kadrları müqayisə et</string>
+    <string name="video_review">Nəsə silməzdən əvvəl bu videoları nəzərdən keçirin</string>
+    <string name="video_frames">Kadrlar</string>
+    <string name="video_rate">Saniyədə kadr sayı</string>
+    <string name="concept_search">Mənaya görə axtar</string>
+    <string name="concept_index">Qovluğu indekslə</string>
+    <string name="concept_help">Foto və mətnləri mövzuya görə tapın. İndeks bu cihazda qalır.</string>
+</resources>

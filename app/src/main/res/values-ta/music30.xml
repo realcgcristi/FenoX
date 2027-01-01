@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">சமநிலைப்படுத்தியும் A-B மீளியக்கமும்</string>
+    <string name="eq_none">இந்த ஆடியோ அமர்வில் சமநிலைப்படுத்தி கிடைக்கவில்லை. இயக்கத்தைத் தொடங்கவும் அல்லது வேறொரு வெளியீட்டை முயலவும்.</string>
+    <string name="gain_reduce">ReplayGain · சத்தம் அதிகமான பாடல்களின் ஒலியளவைக் குறை</string>
+    <string name="waveform">அலைவடிவம்</string>
+    <string name="waveform_error">இந்தப் பதிவின் அலைவடிவத்தைப் படிக்க முடியவில்லை.</string>
+    <string name="subtitle_time">வசன நேரங்கள் வினாடிகளில்</string>
+</resources>

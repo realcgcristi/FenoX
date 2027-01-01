@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Snímky složky</string>
+  <string name="snapshot_save">Snímek</string>
+  <string name="version_save">Zálohovat nyní</string>
+  <string name="version_daily">Denní záloha · ponechat posledních 7</string>
+  <string name="version_help">Vyberte složku v sekci „Rychlé akce“. Snímky sledují viditelné soubory a změny. Zálohy také ukládají soukromé kopie do tohoto zařízení. Odinstalací aplikace se smažou.</string>
+  <string name="version_delta">Změny od minulého snímku</string>
+  <string name="version_failed">Zkontrolujte složku, oprávnění a volné místo.</string>
+  <string name="version_restore">Obnovit kopii</string>
+</resources>

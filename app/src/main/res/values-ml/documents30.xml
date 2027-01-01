@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">ഡോക്യുമെന്റ് റീഡർ</string>
+    <string name="document_limit">പ്രിവ്യൂ കാണിക്കാൻ ഈ ഡോക്യുമെന്റ് വളരെ വലുതാണ്.</string>
+    <string name="document_header">ആദ്യ വരി തലക്കെട്ടായി നിലനിർത്തുക</string>
+    <string name="pdf_forms">ഫോമുകൾ പൂരിപ്പിക്കുക</string>
+    <string name="pdf_no_forms">ഈ PDF-ൽ എഡിറ്റ് ചെയ്യാൻ കഴിയുന്ന പിന്തുണയുള്ള ഫീൽഡുകളില്ല.</string>
+    <string name="pdf_redaction">PDF-ലെ വിവരങ്ങൾ മറയ്ക്കുക</string>
+    <string name="pdf_redact_hint">സ്വകാര്യ വിവരങ്ങളുള്ള ഭാഗങ്ങളിലൂടെ വിരൽ വലിക്കുക. പകർപ്പിൽ പേജുകളുടെ ചിത്രങ്ങൾ മാത്രമേ ഉണ്ടാകൂ. അടയാളപ്പെടുത്തിയ ഭാഗങ്ങൾ കറുപ്പുനിറത്തിൽ ശാശ്വതമായി മറയ്ക്കും.</string>
+    <string name="scan_cleanup">സ്കാൻ വൃത്തിയാക്കുക</string>
+    <string name="scan_shadows">നിഴലുകൾ നീക്കുക</string>
+    <string name="scan_ink">കറുപ്പും വെളുപ്പും</string>
+    <string name="scan_all">എല്ലാ പേജുകളിലും ഈ ഫിൽട്ടർ പ്രയോഗിക്കുക</string>
+</resources>

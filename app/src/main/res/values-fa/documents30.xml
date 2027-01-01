@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">نمایشگر اسناد</string>
+    <string name="document_limit">این سند برای پیش‌نمایش بیش از حد بزرگ است.</string>
+    <string name="document_header">ردیف اول به‌عنوان سرستون حفظ شود</string>
+    <string name="pdf_forms">پر کردن فرم‌ها</string>
+    <string name="pdf_no_forms">این PDF فیلد قابل ویرایش پشتیبانی‌شده‌ای ندارد.</string>
+    <string name="pdf_redaction">پوشاندن اطلاعات PDF</string>
+    <string name="pdf_redact_hint">انگشتتان را روی بخش‌های حساس بکشید. نسخهٔ کپی فقط شامل تصویر صفحات است و قسمت‌های مشخص‌شده برای همیشه سیاه می‌شوند.</string>
+    <string name="scan_cleanup">پاک‌سازی اسکن</string>
+    <string name="scan_shadows">حذف سایه‌ها</string>
+    <string name="scan_ink">سیاه و سفید</string>
+    <string name="scan_all">اعمال این فیلتر روی همهٔ صفحات</string>
+</resources>

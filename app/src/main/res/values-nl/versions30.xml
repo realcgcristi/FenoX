@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Momentopnamen van map</string>
+  <string name="snapshot_save">Momentopname</string>
+  <string name="version_save">Nu een back-up maken</string>
+  <string name="version_daily">Dagelijkse back-up · bewaar de laatste 7</string>
+  <string name="version_help">Kies een map onder ‘Snelle acties’. Momentopnamen houden zichtbare bestanden en wijzigingen bij. Back-ups bewaren ook privékopieën op dit apparaat. Als je de app verwijdert, worden die gewist.</string>
+  <string name="version_delta">Wijzigingen sinds de vorige momentopname</string>
+  <string name="version_failed">Controleer de map, de rechten en de vrije ruimte.</string>
+  <string name="version_restore">Een kopie terugzetten</string>
+</resources>

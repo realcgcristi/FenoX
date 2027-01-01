@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Añadir transcripción a la búsqueda global</string>
+    <string name="index_remove">Quitar transcripción de la búsqueda</string>
+    <string name="subtitle_open">Editar subtítulos asociados</string>
+    <string name="subtitle_hint">Guarda en este dispositivo una copia del texto en la que podrás buscar. Borra el índice de nombres de archivo para eliminar todas las transcripciones.</string>
+</resources>

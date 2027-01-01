@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">ለፈጣን ተግባራት ከማያ ገጹ የላይኛው ግማሽ በሁለት ጣቶች ወደ ታች ያንሸራትቱ። ከታች አቋራጭን ይንኩ። ከዚያ Ctrl ወይም Alt ከፊደል ወይም ቁጥር ጋር ይጫኑ ወይም የተግባር ቁልፍ ይጫኑ።</string>
+    <string name="key_conflict">አቋራጩ በሥራ ላይ ነው ወይም አይደገፍም። ሌላ ጥምረት ይሞክሩ።</string>
+    <string name="key_reset">የቁልፍ ሰሌዳ አቋራጮችን ዳግም አስጀምር</string>
+    <string name="reach_mode">የአንድ እጅ ሁነታ</string>
+    <string name="all_results">በሁሉም ፋይሎች ውስጥ «%1$s» ፈልግ</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">සමකරනය සහ A-B පුනරාවර්තනය</string>
+    <string name="eq_none">මෙම ශ්‍රව්‍ය සැසියට සමකරනයක් නැත. වාදනය අරඹන්න හෝ වෙනත් ප්‍රතිදානයක් උත්සාහ කරන්න.</string>
+    <string name="gain_reduce">ReplayGain · හඬ වැඩි ගීතවල ශබ්දය අඩු කරන්න</string>
+    <string name="waveform">තරංග ආකාරය</string>
+    <string name="waveform_error">මෙම පටිගත කිරීමේ තරංග ආකාරය කියවිය නොහැක.</string>
+    <string name="subtitle_time">උපසිරැසි වේලාව තත්පරවලින්</string>
+</resources>

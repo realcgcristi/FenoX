@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Dökümü genel aramaya ekle</string>
+    <string name="index_remove">Dökümü aramadan kaldır</string>
+    <string name="subtitle_open">Eşleşen altyazıları düzenle</string>
+    <string name="subtitle_hint">Metnin aranabilir bir kopyasını bu cihaza kaydedin. Tüm dökümleri kaldırmak için dosya adı dizinini temizleyin.</string>
+</resources>

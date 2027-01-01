@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ファイル操作の自動化</string>
+  <string name="automation_hint">1 つのフォルダから新規ファイルと変更されたファイルをコピーします。サブフォルダ、隠しファイル、直近 1 分以内に変更されたファイルは除外されます。定期実行で元のファイルを移動したり置き換えたりすることはありません。</string>
+  <string name="automation_conflict">別々のフォルダを選択してください。定期実行の出力を別のルールの入力に戻すことはできません。</string>
+  <string name="automation_run">今すぐ実行</string>
+  <string name="automation_source">コピー元フォルダ</string>
+  <string name="automation_target">出力先フォルダ</string>
+  <string name="automation_preview">一致するファイルを確認</string>
+  <string name="automation_save">ルールを保存</string>
+  <string name="shelf_title">ファイルシェルフ</string>
+  <string name="shelf_add">シェルフに追加</string>
+  <string name="shelf_hint">別々のフォルダにあるファイルを後で使うためにまとめます。シェルフから外しても元のファイルは移動しません。</string>
+  <string name="receipts_export">転送履歴をエクスポート</string>
+</resources>

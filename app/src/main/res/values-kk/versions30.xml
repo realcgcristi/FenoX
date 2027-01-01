@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Қалта күйінің көшірмелері</string>
+  <string name="snapshot_save">Күй көшірмесі</string>
+  <string name="version_save">Қазір сақтық көшірме жасау</string>
+  <string name="version_daily">Күнделікті сақтық көшірме · соңғы 7 нұсқаны сақтау</string>
+  <string name="version_help">«Жылдам әрекеттер» бөлімінде қалтаны таңдаңыз. Күй көшірмелері көрінетін файлдар мен өзгерістерді тіркейді. Сақтық көшірмелер құрылғыда жеке көшірмелерді де сақтайды. Қолданбаны жойғанда олар да жойылады.</string>
+  <string name="version_delta">Алдыңғы көшірмеден кейінгі өзгерістер</string>
+  <string name="version_failed">Қалтаны, рұқсаттарды және бос орынды тексеріңіз.</string>
+  <string name="version_restore">Көшірмені қалпына келтіру</string>
+</resources>

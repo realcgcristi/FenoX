@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">暗号化された保管庫</string>
+  <string name="vault_copy">保管庫にコピー</string>
+  <string name="vault_unlock">保管庫のロックを解除</string>
+  <string name="vault_lock">保管庫をロック</string>
+  <string name="vault_info">暗号化されたコピーは画面ロックで保護されます。元のファイルはそのまま残ります。画面ロックの解除、アプリデータの消去、FenoX のアンインストールを行う前に、コピーをエクスポートしてください。</string>
+  <string name="vault_screen">先に Android の設定で安全な画面ロックを設定してください。</string>
+  <string name="vault_failed">保管庫を開けないか、操作を完了できませんでした。画面ロックと空き容量をご確認ください。</string>
+  <string name="vault_export">暗号化していないコピーをエクスポート</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">فریم محفوظ کریں</string>
+    <string name="video_gif">متحرک GIF</string>
+    <string name="video_sheet">تھمب نیلز کی شیٹ</string>
+    <string name="video_similar">ملتی جلتی ویڈیوز</string>
+    <string name="video_sample">فریموں کا موازنہ کریں</string>
+    <string name="video_review">کچھ بھی ہٹانے سے پہلے ان ویڈیوز کا جائزہ لیں</string>
+    <string name="video_frames">فریم</string>
+    <string name="video_rate">فریم فی سیکنڈ</string>
+    <string name="concept_search">معنی کے لحاظ سے تلاش کریں</string>
+    <string name="concept_index">فولڈر کا اشاریہ بنائیں</string>
+    <string name="concept_help">موضوع کے لحاظ سے تصاویر اور متن تلاش کریں۔ اشاریہ اسی آلے پر رہتا ہے۔</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatizarea fișierelor</string>
+  <string name="automation_hint">Copiază fișierele noi și modificate dintr-un dosar. Sunt omise subdosarele, fișierele ascunse și cele modificate în ultimul minut. Acțiunile programate nu mută și nu înlocuiesc niciodată originalele.</string>
+  <string name="automation_conflict">Alege dosare separate. Rezultatul unei acțiuni programate nu poate fi retrimis către altă regulă.</string>
+  <string name="automation_run">Rulează acum</string>
+  <string name="automation_source">Dosar sursă</string>
+  <string name="automation_target">Dosar de destinație</string>
+  <string name="automation_preview">Verifică potrivirile</string>
+  <string name="automation_save">Salvează regula</string>
+  <string name="shelf_title">Raft pentru fișiere</string>
+  <string name="shelf_add">Adaugă pe raft</string>
+  <string name="shelf_hint">Adună fișiere din dosare diferite pentru mai târziu. Când le scoți de pe raft, fișierele rămân la locul lor.</string>
+  <string name="receipts_export">Exportă istoricul transferurilor</string>
+</resources>

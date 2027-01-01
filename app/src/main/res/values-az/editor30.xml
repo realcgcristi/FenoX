@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Redaktor vərəqlərində aç</string>
+  <string name="editor_add">Başqa fayl aç</string>
+  <string name="editor_split">Redaktoru böl</string>
+  <string name="editor_minimap">Mini xəritə</string>
+  <string name="editor_fold">Kodu yığ</string>
+  <string name="editor_unfold">Hamısını genişləndir</string>
+  <string name="sqlite_open">SQLite verilənlər bazasına bax</string>
+  <string name="sqlite_tables">Cədvəllər</string>
+  <string name="sqlite_schema">Sxem</string>
+  <string name="sqlite_empty">Sətir yoxdur</string>
+  <string name="git_open">Git repozitoriyasına bax</string>
+  <string name="git_status">Dəyişikliklər</string>
+  <string name="git_log">Kommitlər</string>
+  <string name="git_clean">Yerli dəyişiklik yoxdur</string>
+  <string name="git_staged">Kommit üçün hazır</string>
+  <string name="git_untracked">İzlənmir</string>
+  <string name="git_diff_limit">Bu dəyişiklik önizləmə üçün çox böyükdür.</string>
+</resources>

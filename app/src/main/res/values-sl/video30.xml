@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Shrani sličico</string>
+    <string name="video_gif">Animirani GIF</string>
+    <string name="video_sheet">Pregled sličic</string>
+    <string name="video_similar">Podobni videoposnetki</string>
+    <string name="video_sample">Primerjaj sličice</string>
+    <string name="video_review">Preden kar koli odstranite, preglejte te videoposnetke</string>
+    <string name="video_frames">Sličice</string>
+    <string name="video_rate">Sličic na sekundo</string>
+    <string name="concept_search">Iskanje po pomenu</string>
+    <string name="concept_index">Indeksiraj mapo</string>
+    <string name="concept_help">Poiščite fotografije in besedilo po temi. Indeks ostane v tej napravi.</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Туташкан архивдер</string>
+  <string name="mount_archive">Android файл тандагычына туташтыруу</string>
+  <string name="mount_hint">Шифрленбеген бир архивди Android файл тандагычында окуу үчүн гана папка катары көрсөтүңүз. Сиз ачкан файлдар гана архивден чыгарылат. Архивди бул жерден каалаган убакта ажырата аласыз.</string>
+  <string name="unmount_archive">Ажыратуу</string>
+</resources>

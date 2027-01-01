@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Öppna i redigeringsflikar</string>
+  <string name="editor_add">Öppna en annan fil</string>
+  <string name="editor_split">Dela redigeraren</string>
+  <string name="editor_minimap">Minikarta</string>
+  <string name="editor_fold">Fäll ihop koden</string>
+  <string name="editor_unfold">Fäll ut alla</string>
+  <string name="sqlite_open">Bläddra i SQLite-databas</string>
+  <string name="sqlite_tables">Tabeller</string>
+  <string name="sqlite_schema">Schema</string>
+  <string name="sqlite_empty">Inga rader</string>
+  <string name="git_open">Visa Git-arkiv</string>
+  <string name="git_status">Ändringar</string>
+  <string name="git_log">Commits</string>
+  <string name="git_clean">Inga lokala ändringar</string>
+  <string name="git_staged">Förberedd för commit</string>
+  <string name="git_untracked">Spåras inte</string>
+  <string name="git_diff_limit">Ändringen är för stor för att förhandsvisas.</string>
+</resources>

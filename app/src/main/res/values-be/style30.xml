@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Рэдактар тэм</string>
+    <string name="style_preview">Паспрабаваць тэму</string>
+    <string name="style_import">Імпартаваць тэму</string>
+    <string name="style_export">Экспартаваць тэму</string>
+    <string name="style_file_error">Не ўдалося адкрыць ці захаваць тэму. Праверце файл і паўтарыце спробу.</string>
+</resources>

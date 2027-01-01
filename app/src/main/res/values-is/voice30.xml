@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Bæta uppskrift við almenna leit</string>
+    <string name="index_remove">Fjarlægja uppskrift úr leit</string>
+    <string name="subtitle_open">Breyta tilheyrandi skjátexta</string>
+    <string name="subtitle_hint">Vistaðu leitanlegt afrit af textanum á þessu tæki. Hreinsaðu skráarnafnaskrána til að fjarlægja allar uppskriftir.</string>
+</resources>

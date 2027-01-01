@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Để mở thao tác nhanh, hãy vuốt hai ngón tay xuống từ nửa trên màn hình. Nhấn vào phím tắt bên dưới, rồi nhấn Ctrl hoặc Alt cùng với chữ cái hoặc số, hoặc nhấn phím chức năng.</string>
+    <string name="key_conflict">Phím tắt đã được dùng hoặc không được hỗ trợ. Hãy thử tổ hợp khác.</string>
+    <string name="key_reset">Đặt lại phím tắt</string>
+    <string name="reach_mode">Chế độ một tay</string>
+    <string name="all_results">Tìm “%1$s” trong tất cả tệp</string>
+</resources>

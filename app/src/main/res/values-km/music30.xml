@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ឧបករណ៍តម្រូវសំឡេង និងការចាក់ A-B ឡើងវិញ</string>
+    <string name="eq_none">គ្មានឧបករណ៍តម្រូវសំឡេងសម្រាប់វគ្គនេះទេ។ ចាប់ផ្ដើមចាក់ ឬសាកល្បងឧបករណ៍បញ្ចេញសំឡេងផ្សេង។</string>
+    <string name="gain_reduce">ReplayGain · បន្ថយកម្រិតសំឡេងបទដែលឮខ្លាំង</string>
+    <string name="waveform">ទម្រង់រលក</string>
+    <string name="waveform_error">មិនអាចអានទម្រង់រលកនៃការថតនេះបានទេ។</string>
+    <string name="subtitle_time">ពេលវេលាចំណងជើងរងគិតជាវិនាទី</string>
+</resources>

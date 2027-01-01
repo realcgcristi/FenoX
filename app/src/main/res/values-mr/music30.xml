@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">इक्वलायझर आणि A-B पुनरावृत्ती</string>
+    <string name="eq_none">या ऑडिओ सत्रासाठी इक्वलायझर उपलब्ध नाही. प्लेबॅक सुरू करा किंवा दुसरे आउटपुट वापरून पहा.</string>
+    <string name="gain_reduce">ReplayGain · मोठ्या आवाजातील गाण्यांचा आवाज कमी करा</string>
+    <string name="waveform">तरंगरूप</string>
+    <string name="waveform_error">या रेकॉर्डिंगचे तरंगरूप वाचता येत नाही.</string>
+    <string name="subtitle_time">सबटायटलची वेळ सेकंदांत</string>
+</resources>

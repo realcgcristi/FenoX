@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">المخطط الزمني للملفات</string>
+    <string name="forecast_full">موعد امتلاء التخزين المقدّر</string>
+    <string name="forecast_minimum">يتطلب التوقع عمليات فحص في 3 أيام تمتد على 48 ساعة على الأقل.</string>
+    <string name="forecast_stable">لا توجد زيادة مستمرة في استخدام مساحة التخزين</string>
+    <string name="forecast_limit">يستند التقدير إلى فحوصات تصل إلى 90 يومًا ويتغيّر مع الاستخدام.</string>
+</resources>

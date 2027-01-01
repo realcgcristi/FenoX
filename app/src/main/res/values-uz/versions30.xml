@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Jildning oniy nusxalari</string>
+  <string name="snapshot_save">Oniy nusxa</string>
+  <string name="version_save">Hozir zaxiralash</string>
+  <string name="version_daily">Kunlik zaxiralash · oxirgi 7 tasini saqlash</string>
+  <string name="version_help">«Tezkor harakatlar» boʻlimida jildni tanlang. Oniy nusxalar koʻrinadigan fayllar va oʻzgarishlarni qayd etadi. Zaxiralashda bu qurilmada shaxsiy nusxalar ham saqlanadi. Ilova oʻchirilsa, ular ham oʻchadi.</string>
+  <string name="version_delta">Oldingi nusxadan keyingi oʻzgarishlar</string>
+  <string name="version_failed">Jild, ruxsatlar va boʻsh joyni tekshiring.</string>
+  <string name="version_restore">Nusxani tiklash</string>
+</resources>

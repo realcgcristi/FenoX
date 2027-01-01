@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ଫାଇଲ୍‌ର ସମୟରେଖା</string>
+    <string name="forecast_full">ଷ୍ଟୋରେଜ୍ ଭରିବାର ଆନୁମାନିକ ତାରିଖ</string>
+    <string name="forecast_minimum">ପୂର୍ବାନୁମାନ ପାଇଁ ଅତି କମରେ ୪୮ ଘଣ୍ଟା ଅବଧି ମଧ୍ୟରେ ୩ଟି ଭିନ୍ନ ଦିନରେ ସ୍କାନ୍ ଆବଶ୍ୟକ।</string>
+    <string name="forecast_stable">ଷ୍ଟୋରେଜ୍ ବ୍ୟବହାର କ୍ରମାଗତ ଭାବେ ବଢ଼ୁନାହିଁ</string>
+    <string name="forecast_limit">ସର୍ବାଧିକ ୯୦ ଦିନର ସ୍କାନ୍ ଉପରେ ଆଧାରିତ। ବ୍ୟବହାର ଅନୁସାରେ ଅନୁମାନ ବଦଳେ।</string>
+</resources>

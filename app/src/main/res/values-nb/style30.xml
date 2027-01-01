@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Temaredigering</string>
+    <string name="style_preview">Prøv dette temaet</string>
+    <string name="style_import">Importer tema</string>
+    <string name="style_export">Eksporter tema</string>
+    <string name="style_file_error">Kunne ikke åpne eller lagre temaet. Sjekk filen og prøv igjen.</string>
+</resources>

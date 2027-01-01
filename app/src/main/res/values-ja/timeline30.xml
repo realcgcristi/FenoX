@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ファイルのタイムライン</string>
+    <string name="forecast_full">空き容量がなくなる予測日</string>
+    <string name="forecast_minimum">予測には、少なくとも 48 時間にわたる 3 日分のスキャンが必要です。</string>
+    <string name="forecast_stable">ストレージ使用量は継続的に増加していません</string>
+    <string name="forecast_limit">最大 90 日分のスキャンに基づく予測です。使用状況により変わります。</string>
+</resources>

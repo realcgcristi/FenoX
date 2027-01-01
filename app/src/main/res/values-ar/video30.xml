@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">حفظ الإطار</string>
+    <string name="video_gif">صورة GIF متحركة</string>
+    <string name="video_sheet">لوحة مصغّرات</string>
+    <string name="video_similar">فيديوهات متشابهة</string>
+    <string name="video_sample">مقارنة الإطارات</string>
+    <string name="video_review">راجِع هذه الفيديوهات قبل إزالة أي شيء</string>
+    <string name="video_frames">الإطارات</string>
+    <string name="video_rate">الإطارات في الثانية</string>
+    <string name="concept_search">البحث بالمعنى</string>
+    <string name="concept_index">فهرسة مجلد</string>
+    <string name="concept_help">ابحث عن الصور والنصوص حسب الموضوع. يبقى الفهرس على هذا الجهاز.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Pentru acțiuni rapide, glisează în jos cu două degete din jumătatea de sus a ecranului. Atinge o scurtătură de mai jos, apoi apasă Ctrl sau Alt împreună cu o literă ori o cifră sau apasă o tastă funcțională.</string>
+    <string name="key_conflict">Scurtătura e deja folosită sau nu e acceptată. Încearcă altă combinație.</string>
+    <string name="key_reset">Resetează scurtăturile de la tastatură</string>
+    <string name="reach_mode">Mod pentru o singură mână</string>
+    <string name="all_results">Caută „%1$s” în toate fișierele</string>
+</resources>

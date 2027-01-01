@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Garis masa fail</string>
+    <string name="forecast_full">Anggaran tarikh storan penuh</string>
+    <string name="forecast_minimum">Ramalan memerlukan imbasan pada 3 hari berbeza dalam tempoh sekurang-kurangnya 48 jam.</string>
+    <string name="forecast_stable">Tiada peningkatan berterusan dalam penggunaan storan</string>
+    <string name="forecast_limit">Berdasarkan imbasan sehingga 90 hari. Anggaran berubah mengikut penggunaan.</string>
+</resources>

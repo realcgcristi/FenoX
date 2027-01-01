@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">ドキュメントビューア</string>
+    <string name="document_limit">ドキュメントが大きすぎるためプレビューできません。</string>
+    <string name="document_header">先頭行を見出しとして保持</string>
+    <string name="pdf_forms">フォームに入力</string>
+    <string name="pdf_no_forms">この PDF には編集に対応したフィールドがありません。</string>
+    <string name="pdf_redaction">PDF を墨消し</string>
+    <string name="pdf_redact_hint">機密情報の上をドラッグしてください。コピーにはページの画像のみが含まれ、指定した領域は復元できないように黒く塗りつぶされます。</string>
+    <string name="scan_cleanup">スキャン画像を補正</string>
+    <string name="scan_shadows">影を除去</string>
+    <string name="scan_ink">白黒</string>
+    <string name="scan_all">すべてのページにこのフィルタを適用</string>
+</resources>

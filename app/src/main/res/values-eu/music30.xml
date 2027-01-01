@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekualizadorea eta A-B errepikapena</string>
+    <string name="eq_none">Ez dago saio honetarako ekualizadorerik. Hasi erreprodukzioa edo probatu beste irteera bat.</string>
+    <string name="gain_reduce">ReplayGain · jaitsi ozenegi dauden pisten bolumena</string>
+    <string name="waveform">Uhin-forma</string>
+    <string name="waveform_error">Ezin da grabazio honen uhin-forma irakurri.</string>
+    <string name="subtitle_time">Azpitituluen denborak segundotan</string>
+</resources>

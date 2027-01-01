@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ဖရိမ်သိမ်းရန်</string>
+    <string name="video_gif">လှုပ်ရှားသည့် GIF</string>
+    <string name="video_sheet">ဖရိမ်ပုံငယ်များ စုစည်းထားသည့်စာရွက်</string>
+    <string name="video_similar">ဆင်တူသည့် ဗီဒီယိုများ</string>
+    <string name="video_sample">ဖရိမ်များကို နှိုင်းယှဉ်ရန်</string>
+    <string name="video_review">တစ်ခုခု မဖယ်ရှားမီ ဤဗီဒီယိုများကို စစ်ဆေးပါ</string>
+    <string name="video_frames">ဖရိမ်များ</string>
+    <string name="video_rate">တစ်စက္ကန့်လျှင် ဖရိမ်အရေအတွက်</string>
+    <string name="concept_search">အဓိပ္ပာယ်အရ ရှာရန်</string>
+    <string name="concept_index">ဖိုင်တွဲအတွက် အညွှန်းပြုလုပ်ရန်</string>
+    <string name="concept_help">အကြောင်းအရာအလိုက် ဓာတ်ပုံနှင့် စာသားများ ရှာပါ။ အညွှန်းကို ဤစက်တွင်သာ သိမ်းထားသည်။</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Časová os súborov</string>
+    <string name="forecast_full">Odhadovaný dátum zaplnenia</string>
+    <string name="forecast_minimum">Odhad vyžaduje kontroly počas 3 dní v rozpätí aspoň 48 hodín.</string>
+    <string name="forecast_stable">Využitie úložiska sústavne nerastie</string>
+    <string name="forecast_limit">Na základe kontrol za najviac 90 dní. Odhad sa mení podľa využitia.</string>
+</resources>

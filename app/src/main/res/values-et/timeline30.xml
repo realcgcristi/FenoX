@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Failide ajajoon</string>
+    <string name="forecast_full">Salvestusruumi eeldatav täitumiskuupäev</string>
+    <string name="forecast_minimum">Prognoosiks on vaja skannimist 3 päeval vähemalt 48 tunni jooksul.</string>
+    <string name="forecast_stable">Salvestusruumi kasutus ei kasva püsivalt</string>
+    <string name="forecast_limit">Põhineb kuni 90 päeva skannimistel. Hinnang muutub koos kasutusega.</string>
+</resources>

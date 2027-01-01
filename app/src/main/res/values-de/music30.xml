@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Equalizer und A-B-Wiederholung</string>
+    <string name="eq_none">Für diese Audiositzung ist kein Equalizer verfügbar. Starte die Wiedergabe oder versuche einen anderen Ausgang.</string>
+    <string name="gain_reduce">ReplayGain · laute Titel leiser abspielen</string>
+    <string name="waveform">Wellenform</string>
+    <string name="waveform_error">Die Wellenform dieser Aufnahme lässt sich nicht lesen.</string>
+    <string name="subtitle_time">Untertitelzeiten in Sekunden</string>
+</resources>

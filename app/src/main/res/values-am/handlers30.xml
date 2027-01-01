@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ፋይል መክፈቻ መተግበሪያዎች</string>
+  <string name="handler_always">የ.%1$s ፋይሎችን ሁልጊዜ በዚህ መተግበሪያ ክፈት</string>
+  <string name="handler_type">የMIME ዓይነት</string>
+  <string name="handler_help">ለሌሎች የፋይል ዓይነቶች የተጫኑ የAndroid መተግበሪያዎችን ይጠቀሙ። የሚያጋሩት የከፈቱትን ፋይል ብቻ ሲሆን ለማንበብ ብቻ ነው።</string>
+  <string name="drag_tip">የተመረጡትን ብዛት ተጭነው ይያዙና ወደ አቃፊ ወይም ትር ይጎትቱ። ለመክፈት ትንሽ ይጠብቁ። በአቅራቢያ ያሉ አቃፊዎችን ለማየት የዱካውን ክፍል ተጭነው ይያዙ።</string>
+</resources>

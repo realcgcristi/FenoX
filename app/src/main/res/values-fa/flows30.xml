@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">خودکارسازی فایل‌ها</string>
+  <string name="automation_hint">فایل‌های جدید و تغییریافتهٔ یک پوشه را کپی کنید. زیرپوشه‌ها، فایل‌های پنهان و فایل‌های تغییریافته در یک دقیقهٔ گذشته نادیده گرفته می‌شوند. کارهای زمان‌بندی‌شده هرگز فایل‌های اصلی را جابه‌جا یا جایگزین نمی‌کنند.</string>
+  <string name="automation_conflict">پوشه‌های جدا انتخاب کنید. خروجی کار زمان‌بندی‌شده نباید دوباره به قاعده‌ای دیگر فرستاده شود.</string>
+  <string name="automation_run">اجرای فوری</string>
+  <string name="automation_source">پوشهٔ مبدأ</string>
+  <string name="automation_target">پوشهٔ خروجی</string>
+  <string name="automation_preview">بررسی موارد منطبق</string>
+  <string name="automation_save">ذخیرهٔ قاعده</string>
+  <string name="shelf_title">قفسهٔ فایل‌ها</string>
+  <string name="shelf_add">افزودن به قفسه</string>
+  <string name="shelf_hint">فایل‌های پوشه‌های مختلف را برای بعد کنار هم بگذارید. با برداشتن از قفسه، فایل‌ها در جای خود می‌مانند.</string>
+  <string name="receipts_export">برون‌بری سابقهٔ انتقال</string>
+</resources>

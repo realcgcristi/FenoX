@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Klasör anlık görüntüleri</string>
+  <string name="snapshot_save">Anlık görüntü</string>
+  <string name="version_save">Şimdi yedekle</string>
+  <string name="version_daily">Günlük yedekleme · son 7 yedeği sakla</string>
+  <string name="version_help">Hızlı eylemler bölümünden bir klasör seçin. Anlık görüntüler görünür dosyaları ve değişiklikleri izler. Yedekleme ayrıca bu cihazda özel kopyalar saklar. Uygulama kaldırıldığında bunlar silinir.</string>
+  <string name="version_delta">Öncekinden bu yana yapılan değişiklikler</string>
+  <string name="version_failed">Klasörü, izinleri ve boş alanı kontrol edin.</string>
+  <string name="version_restore">Bir kopyayı geri yükle</string>
+</resources>

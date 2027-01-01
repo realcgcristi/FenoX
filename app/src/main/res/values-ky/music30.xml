@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Эквалайзер жана A-B кайталоо</string>
+    <string name="eq_none">Бул аудио сеанс үчүн эквалайзер жеткиликсиз. Ойнотууну баштаңыз же башка чыгууну байкап көрүңүз.</string>
+    <string name="gain_reduce">ReplayGain · катуу угулган ырлардын үнүн басаңдатуу</string>
+    <string name="waveform">Толкун формасы</string>
+    <string name="waveform_error">Бул жазуунун толкун формасын окуу мүмкүн эмес.</string>
+    <string name="subtitle_time">Субтитрлердин убактысы секунда менен</string>
+</resources>

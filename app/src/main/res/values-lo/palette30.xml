@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">ເພື່ອເບິ່ງຄຳສັ່ງດ່ວນ ໃຫ້ໃຊ້ສອງນິ້ວປັດລົງຈາກເຄິ່ງເທິງຂອງໜ້າຈໍ. ແຕະທາງລັດດ້ານລຸ່ມ ແລ້ວກົດ Ctrl ຫຼື Alt ພ້ອມຕົວອັກສອນ ຫຼື ຕົວເລກ ຫຼື ກົດປຸ່ມຟັງຊັນ.</string>
+    <string name="key_conflict">ທາງລັດນີ້ຖືກໃຊ້ແລ້ວ ຫຼື ບໍ່ຮອງຮັບ. ລອງໃຊ້ປຸ່ມປະສົມອື່ນ.</string>
+    <string name="key_reset">ຣີເຊັດທາງລັດແປ້ນພິມ</string>
+    <string name="reach_mode">ໂໝດມືດຽວ</string>
+    <string name="all_results">ຊອກຫາ “%1$s” ໃນທຸກໄຟລ໌</string>
+</resources>

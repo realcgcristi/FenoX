@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ဖိုင်အချိန်ဇယား</string>
+    <string name="forecast_full">သိုလှောင်ခန်းပြည့်မည့် ခန့်မှန်းရက်</string>
+    <string name="forecast_minimum">ခန့်မှန်းရန် အနည်းဆုံး ၄၈ နာရီကြာ ကာလအတွင်း မတူညီသော ၃ ရက်တွင် စကင်ဖတ်ရန် လိုသည်။</string>
+    <string name="forecast_stable">သိုလှောင်ခန်းအသုံးပြုမှု ဆက်တိုက်တိုးမလာပါ</string>
+    <string name="forecast_limit">ရက် ၉၀ အထိ စကင်ဖတ်ချက်များကို အခြေခံထားသည်။ အသုံးပြုမှုပေါ်မူတည်၍ ခန့်မှန်းချက် ပြောင်းလဲနိုင်သည်။</string>
+</resources>

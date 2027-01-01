@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ఫ్రేమ్‌ను సేవ్ చేయండి</string>
+    <string name="video_gif">యానిమేటెడ్ GIF</string>
+    <string name="video_sheet">ఫ్రేమ్‌ల థంబ్‌నెయిల్ షీట్</string>
+    <string name="video_similar">ఒకేలా ఉన్న వీడియోలు</string>
+    <string name="video_sample">ఫ్రేమ్‌లను పోల్చండి</string>
+    <string name="video_review">ఏదైనా తీసివేసే ముందు ఈ వీడియోలను చూడండి</string>
+    <string name="video_frames">ఫ్రేమ్‌లు</string>
+    <string name="video_rate">సెకనుకు ఫ్రేమ్‌లు</string>
+    <string name="concept_search">అర్థాన్ని బట్టి వెతకండి</string>
+    <string name="concept_index">ఫోల్డర్‌కు సూచికను రూపొందించండి</string>
+    <string name="concept_help">అంశాన్ని బట్టి ఫోటోలు, టెక్స్ట్‌ను కనుగొనండి. సూచిక ఈ పరికరంలోనే ఉంటుంది.</string>
+</resources>

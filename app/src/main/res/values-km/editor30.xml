@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">បើកក្នុងផ្ទាំងកម្មវិធីកែសម្រួល</string>
+  <string name="editor_add">បើកឯកសារមួយទៀត</string>
+  <string name="editor_split">បំបែកផ្ទាំងកែសម្រួល</string>
+  <string name="editor_minimap">ផែនទីតូច</string>
+  <string name="editor_fold">បត់កូដ</string>
+  <string name="editor_unfold">ពង្រីកទាំងអស់</string>
+  <string name="sqlite_open">រុករកមូលដ្ឋានទិន្នន័យ SQLite</string>
+  <string name="sqlite_tables">តារាង</string>
+  <string name="sqlite_schema">រចនាសម្ព័ន្ធ</string>
+  <string name="sqlite_empty">គ្មានជួរដេក</string>
+  <string name="git_open">មើលឃ្លាំង Git</string>
+  <string name="git_status">ការផ្លាស់ប្ដូរ</string>
+  <string name="git_log">ការរក្សាទុកក្នុង Git</string>
+  <string name="git_clean">គ្មានការផ្លាស់ប្ដូរក្នុងឧបករណ៍</string>
+  <string name="git_staged">ត្រៀមសម្រាប់ commit</string>
+  <string name="git_untracked">មិនបានតាមដាន</string>
+  <string name="git_diff_limit">ការផ្លាស់ប្ដូរនេះធំពេកសម្រាប់ការមើលជាមុន។</string>
+</resources>

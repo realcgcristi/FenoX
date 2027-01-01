@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekualiser dan pengulangan A-B</string>
+    <string name="eq_none">Ekualiser tidak tersedia untuk sesi audio ini. Mulai pemutaran atau coba keluaran lain.</string>
+    <string name="gain_reduce">ReplayGain · turunkan volume lagu yang terlalu keras</string>
+    <string name="waveform">Bentuk gelombang</string>
+    <string name="waveform_error">Bentuk gelombang rekaman ini tidak dapat dibaca.</string>
+    <string name="subtitle_time">Waktu subtitel dalam detik</string>
+</resources>

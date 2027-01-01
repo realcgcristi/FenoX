@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Temaeditor</string>
+    <string name="style_preview">Prøv dette tema</string>
+    <string name="style_import">Importér tema</string>
+    <string name="style_export">Eksportér tema</string>
+    <string name="style_file_error">Temaet kunne ikke åbnes eller gemmes. Tjek filen, og prøv igen.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Čítačka dokumentov</string>
+    <string name="document_limit">Dokument je príliš veľký na zobrazenie ukážky.</string>
+    <string name="document_header">Ponechať prvý riadok ako hlavičku</string>
+    <string name="pdf_forms">Vyplniť formuláre</string>
+    <string name="pdf_no_forms">Tento PDF súbor neobsahuje podporované upraviteľné polia.</string>
+    <string name="pdf_redaction">Začierniť časti PDF</string>
+    <string name="pdf_redact_hint">Potiahnite prstom po citlivých oblastiach. Kópia bude obsahovať iba obrázky strán s trvalo začiernenými označenými oblasťami.</string>
+    <string name="scan_cleanup">Vyčistiť sken</string>
+    <string name="scan_shadows">Odstrániť tiene</string>
+    <string name="scan_ink">Čiernobielo</string>
+    <string name="scan_all">Použiť tento filter na všetky strany</string>
+</resources>

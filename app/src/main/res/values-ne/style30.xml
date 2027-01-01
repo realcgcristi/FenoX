@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">थिम सम्पादक</string>
+    <string name="style_preview">यो थिम चलाएर हेर्नुहोस्</string>
+    <string name="style_import">थिम आयात गर्नुहोस्</string>
+    <string name="style_export">थिम निर्यात गर्नुहोस्</string>
+    <string name="style_file_error">थिम खोल्न वा सुरक्षित गर्न सकिएन। फाइल जाँचेर फेरि प्रयास गर्नुहोस्।</string>
+</resources>

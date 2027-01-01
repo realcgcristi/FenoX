@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Per le azioni rapide, scorri verso il basso con due dita dalla metà superiore dello schermo. Tocca una scorciatoia qui sotto, poi premi Ctrl o Alt insieme a una lettera o a un numero, oppure un tasto funzione.</string>
+    <string name="key_conflict">Scorciatoia già in uso o non supportata. Prova un’altra combinazione.</string>
+    <string name="key_reset">Ripristina scorciatoie da tastiera</string>
+    <string name="reach_mode">Modalità a una mano</string>
+    <string name="all_results">Cerca «%1$s» in tutti i file</string>
+</resources>

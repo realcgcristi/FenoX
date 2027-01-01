@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">หากต้องการเปิดการทำงานด่วน ให้ใช้สองนิ้วปัดลงจากครึ่งบนของหน้าจอ แตะทางลัดด้านล่าง แล้วกด Ctrl หรือ Alt พร้อมตัวอักษรหรือตัวเลข หรือกดแป้นฟังก์ชัน</string>
+    <string name="key_conflict">ทางลัดนี้ถูกใช้แล้วหรือไม่รองรับ ลองใช้แป้นอื่นร่วมกัน</string>
+    <string name="key_reset">รีเซ็ตแป้นพิมพ์ลัด</string>
+    <string name="reach_mode">โหมดมือเดียว</string>
+    <string name="all_results">ค้นหา “%1$s” ในทุกไฟล์</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Faylların zaman xətti</string>
+    <string name="forecast_full">Yaddaşın təxmini dolma tarixi</string>
+    <string name="forecast_minimum">Proqnoz üçün ən azı 48 saatı əhatə edən 3 ayrı gündə skan lazımdır.</string>
+    <string name="forecast_stable">Yaddaş istifadəsi davamlı artmır</string>
+    <string name="forecast_limit">Ən çox 90 günlük skanlara əsaslanır. Təxmin istifadəyə görə dəyişir.</string>
+</resources>

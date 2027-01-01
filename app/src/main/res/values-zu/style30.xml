@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Isihleli sezindikimba</string>
+    <string name="style_preview">Zama le ndikimba</string>
+    <string name="style_import">Ngenisa indikimba</string>
+    <string name="style_export">Khipha indikimba</string>
+    <string name="style_file_error">Ayikwazanga ukuvula noma ukulondoloza indikimba. Hlola ifayela bese uzama futhi.</string>
+</resources>

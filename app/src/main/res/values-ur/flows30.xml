@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">فائلوں کے خودکار کام</string>
+  <string name="automation_hint">ایک فولڈر سے نئی اور تبدیل شدہ فائلیں کاپی کریں۔ ذیلی فولڈرز، پوشیدہ فائلیں اور پچھلے ایک منٹ میں تبدیل شدہ فائلیں چھوڑ دی جاتی ہیں۔ طے شدہ کام کبھی بھی اصل فائلوں کو منتقل یا تبدیل نہیں کرتے۔</string>
+  <string name="automation_conflict">الگ الگ فولڈرز منتخب کریں۔ کسی طے شدہ کام کے نتیجے کو دوسرے اصول کے ماخذ کے طور پر استعمال نہیں کیا جا سکتا۔</string>
+  <string name="automation_run">ابھی چلائیں</string>
+  <string name="automation_source">ماخذ فولڈر</string>
+  <string name="automation_target">منزل کا فولڈر</string>
+  <string name="automation_preview">مماثل فائلیں دیکھیں</string>
+  <string name="automation_save">اصول محفوظ کریں</string>
+  <string name="shelf_title">فائل شیلف</string>
+  <string name="shelf_add">شیلف میں شامل کریں</string>
+  <string name="shelf_hint">مختلف فولڈرز کی فائلیں بعد کے لیے ایک جگہ رکھیں۔ شیلف سے ہٹانے پر فائلیں اپنی جگہ رہیں گی۔</string>
+  <string name="receipts_export">منتقلی کی سرگزشت برآمد کریں</string>
+</resources>

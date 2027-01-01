@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ഫയലുകളുടെ സമയരേഖ</string>
+    <string name="forecast_full">സ്‌റ്റോറേജ് നിറയുമെന്ന് പ്രതീക്ഷിക്കുന്ന തീയതി</string>
+    <string name="forecast_minimum">പ്രവചനത്തിനായി കുറഞ്ഞത് 48 മണിക്കൂർ ഉൾക്കൊള്ളുന്ന 3 ദിവസങ്ങളിലെ സ്‌കാനുകൾ വേണം.</string>
+    <string name="forecast_stable">സ്‌റ്റോറേജ് ഉപയോഗം തുടർച്ചയായി കൂടുന്നില്ല</string>
+    <string name="forecast_limit">പരമാവധി 90 ദിവസത്തെ സ്‌കാനുകളെ അടിസ്ഥാനമാക്കിയുള്ളതാണ്. ഉപയോഗമനുസരിച്ച് കണക്ക് മാറും.</string>
+</resources>

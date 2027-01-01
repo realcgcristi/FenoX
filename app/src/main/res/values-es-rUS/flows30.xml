@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatización de archivos</string>
+  <string name="automation_hint">Copia los archivos nuevos y modificados de una carpeta. Se omiten las subcarpetas, los archivos ocultos y los modificados en el último minuto. Las acciones programadas nunca mueven ni reemplazan los originales.</string>
+  <string name="automation_conflict">Elige carpetas separadas. El resultado de una acción programada no puede volver a activar otra regla.</string>
+  <string name="automation_run">Ejecutar ahora</string>
+  <string name="automation_source">Carpeta de origen</string>
+  <string name="automation_target">Carpeta de destino</string>
+  <string name="automation_preview">Revisar coincidencias</string>
+  <string name="automation_save">Guardar regla</string>
+  <string name="shelf_title">Estante de archivos</string>
+  <string name="shelf_add">Agregar al estante</string>
+  <string name="shelf_hint">Agrupa archivos de distintas carpetas para usarlos después. Si los quitas del estante, los archivos permanecen en su lugar.</string>
+  <string name="receipts_export">Exportar historial de transferencias</string>
+</resources>

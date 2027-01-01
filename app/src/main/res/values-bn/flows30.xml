@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ফাইলের স্বয়ংক্রিয় কাজ</string>
+  <string name="automation_hint">একটি ফোল্ডার থেকে নতুন ও পরিবর্তিত ফাইল কপি করুন। সাবফোল্ডার, লুকানো ফাইল এবং গত এক মিনিটে পরিবর্তিত ফাইল বাদ দেওয়া হয়। নির্ধারিত কাজ কখনও মূল ফাইল সরায় না বা বদলে দেয় না।</string>
+  <string name="automation_conflict">আলাদা ফোল্ডার বাছুন। নির্ধারিত কাজের আউটপুট আবার অন্য নিয়মে পাঠানো যাবে না।</string>
+  <string name="automation_run">এখনই চালান</string>
+  <string name="automation_source">উৎস ফোল্ডার</string>
+  <string name="automation_target">আউটপুট ফোল্ডার</string>
+  <string name="automation_preview">মিলে যাওয়া ফাইল দেখুন</string>
+  <string name="automation_save">নিয়ম সংরক্ষণ করুন</string>
+  <string name="shelf_title">ফাইলের তাক</string>
+  <string name="shelf_add">তাকে যোগ করুন</string>
+  <string name="shelf_hint">পরে ব্যবহারের জন্য বিভিন্ন ফোল্ডারের ফাইল একসঙ্গে রাখুন। তাক থেকে সরালেও ফাইল নিজ নিজ জায়গায় থাকে।</string>
+  <string name="receipts_export">স্থানান্তরের ইতিহাস এক্সপোর্ট করুন</string>
+</resources>

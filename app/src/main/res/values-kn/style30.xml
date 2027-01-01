@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">ಥೀಮ್ ಎಡಿಟರ್</string>
+    <string name="style_preview">ಈ ಥೀಮ್ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="style_import">ಥೀಮ್ ಆಮದು ಮಾಡಿ</string>
+    <string name="style_export">ಥೀಮ್ ರಫ್ತು ಮಾಡಿ</string>
+    <string name="style_file_error">ಥೀಮ್ ತೆರೆಯಲು ಅಥವಾ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಫೈಲ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+</resources>

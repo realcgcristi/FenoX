@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Migawki folderu</string>
+  <string name="snapshot_save">Migawka</string>
+  <string name="version_save">Utwórz kopię zapasową teraz</string>
+  <string name="version_daily">Codzienna kopia zapasowa · zachowaj 7 ostatnich</string>
+  <string name="version_help">Wybierz folder w sekcji „Szybkie działania”. Migawki rejestrują widoczne pliki i zmiany. Kopie zapasowe zawierają też prywatne kopie na tym urządzeniu. Odinstalowanie aplikacji je usuwa.</string>
+  <string name="version_delta">Zmiany od poprzedniej migawki</string>
+  <string name="version_failed">Sprawdź folder, uprawnienia i wolne miejsce.</string>
+  <string name="version_restore">Przywróć kopię</string>
+</resources>

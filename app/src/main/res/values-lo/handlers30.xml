@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ແອັບເປີດໄຟລ໌</string>
+  <string name="handler_always">ໃຊ້ແອັບນີ້ເປີດໄຟລ໌ .%1$s ສະເໝີ</string>
+  <string name="handler_type">ປະເພດ MIME</string>
+  <string name="handler_help">ໃຊ້ແອັບ Android ທີ່ຕິດຕັ້ງແລ້ວສຳລັບໄຟລ໌ປະເພດອື່ນ. ແຊສະເພາະໄຟລ໌ທີ່ເປີດໂດຍໃຫ້ສິດອ່ານເທົ່ານັ້ນ.</string>
+  <string name="drag_tip">ແຕະຈຳນວນລາຍການທີ່ເລືອກຄ້າງໄວ້ ແລ້ວລາກໄປວາງເທິງໂຟນເດີ ຫຼື ແຖບ. ຢຸດຈັກໜ້ອຍເພື່ອເປີດ. ແຕະສ່ວນໜຶ່ງຂອງເສັ້ນທາງຄ້າງໄວ້ເພື່ອເບິ່ງໂຟນເດີໃກ້ຄຽງ.</string>
+</resources>

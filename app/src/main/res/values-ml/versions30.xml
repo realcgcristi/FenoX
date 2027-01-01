@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ഫോൾഡർ സ്‌നാപ്‌ഷോട്ടുകൾ</string>
+  <string name="snapshot_save">സ്‌നാപ്‌ഷോട്ട്</string>
+  <string name="version_save">ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക</string>
+  <string name="version_daily">ദിവസേന ബാക്കപ്പ് · അവസാനത്തെ 7 സൂക്ഷിക്കുക</string>
+  <string name="version_help">«ദ്രുത പ്രവർത്തനങ്ങൾ» എന്നതിൽ ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക. സ്‌നാപ്‌ഷോട്ടുകൾ ദൃശ്യമായ ഫയലുകളും മാറ്റങ്ങളും രേഖപ്പെടുത്തും. ബാക്കപ്പുകൾ ഈ ഉപകരണത്തിൽ സ്വകാര്യ പകർപ്പുകളും സൂക്ഷിക്കും. ആപ്പ് അൺഇൻസ്റ്റാൾ ചെയ്‌താൽ അവ ഇല്ലാതാകും.</string>
+  <string name="version_delta">മുമ്പത്തെ സ്‌നാപ്‌ഷോട്ടിന് ശേഷമുള്ള മാറ്റങ്ങൾ</string>
+  <string name="version_failed">ഫോൾഡർ, അനുമതികൾ, ഒഴിവുള്ള സ്ഥലം എന്നിവ പരിശോധിക്കുക.</string>
+  <string name="version_restore">പകർപ്പ് പുനഃസ്ഥാപിക്കുക</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Zaszyfrowany sejf</string>
+  <string name="vault_copy">Kopiuj do sejfu</string>
+  <string name="vault_unlock">Odblokuj sejf</string>
+  <string name="vault_lock">Zablokuj sejf</string>
+  <string name="vault_info">Blokada ekranu chroni te zaszyfrowane kopie. Oryginały pozostają na miejscu. Wyeksportuj kopię przed usunięciem blokady ekranu, wyczyszczeniem danych aplikacji lub odinstalowaniem FenoX.</string>
+  <string name="vault_screen">Najpierw ustaw bezpieczną blokadę ekranu w ustawieniach Androida.</string>
+  <string name="vault_failed">Nie udało się otworzyć sejfu lub ukończyć operacji. Sprawdź blokadę ekranu i ilość wolnego miejsca.</string>
+  <string name="vault_export">Eksportuj niezaszyfrowaną kopię</string>
+</resources>

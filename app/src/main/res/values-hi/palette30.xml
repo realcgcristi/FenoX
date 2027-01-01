@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">झटपट कार्रवाइयों के लिए स्क्रीन के ऊपरी आधे हिस्से से दो उँगलियों से नीचे स्वाइप करें। नीचे किसी शॉर्टकट पर टैप करें, फिर Ctrl या Alt के साथ कोई अक्षर या अंक दबाएँ या कोई फ़ंक्शन कुंजी दबाएँ।</string>
+    <string name="key_conflict">यह शॉर्टकट पहले से इस्तेमाल में है या काम नहीं करता। दूसरा संयोजन आज़माएँ।</string>
+    <string name="key_reset">कीबोर्ड शॉर्टकट रीसेट करें</string>
+    <string name="reach_mode">एक हाथ का मोड</string>
+    <string name="all_results">सभी फ़ाइलों में “%1$s” खोजें</string>
+</resources>

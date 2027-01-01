@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Снимки на състоянието на папката</string>
+  <string name="snapshot_save">Снимка</string>
+  <string name="version_save">Архивиране сега</string>
+  <string name="version_daily">Ежедневно архивиране · пази последните 7</string>
+  <string name="version_help">Изберете папка в „Бързи действия“. Снимките проследяват видимите файлове и промените. При архивиране се запазват и частни копия на това устройство. Те се изтриват при деинсталиране.</string>
+  <string name="version_delta">Промени след предишната снимка</string>
+  <string name="version_failed">Проверете папката, разрешенията и свободното място.</string>
+  <string name="version_restore">Възстановяване на копие</string>
+</resources>

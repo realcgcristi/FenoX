@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">فائلوں کی ٹائم لائن</string>
+    <string name="forecast_full">اسٹوریج بھرنے کی متوقع تاریخ</string>
+    <string name="forecast_minimum">اندازے کے لیے کم از کم 48 گھنٹوں کے دوران 3 مختلف دنوں میں اسکین ضروری ہیں۔</string>
+    <string name="forecast_stable">اسٹوریج کا استعمال مسلسل نہیں بڑھ رہا</string>
+    <string name="forecast_limit">یہ تخمینہ زیادہ سے زیادہ 90 دن کے اسکین پر مبنی ہے اور استعمال کے ساتھ بدلتا ہے۔</string>
+</resources>

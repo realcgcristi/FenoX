@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Хронология на файловете</string>
+    <string name="forecast_full">Прогнозна дата на запълване</string>
+    <string name="forecast_minimum">За прогноза са нужни сканирания в 3 дни за период от поне 48 часа.</string>
+    <string name="forecast_stable">Няма трайно увеличение на заетото място</string>
+    <string name="forecast_limit">Въз основа на сканирания за до 90 дни. Прогнозата се променя според използването.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Theme editor</string>
+    <string name="style_preview">Try this theme</string>
+    <string name="style_import">Import theme</string>
+    <string name="style_export">Export theme</string>
+    <string name="style_file_error">Couldn’t open or save this theme. Check the file and try again.</string>
+</resources>

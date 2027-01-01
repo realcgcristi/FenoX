@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Թեմաների խմբագրիչ</string>
+    <string name="style_preview">Փորձել այս թեման</string>
+    <string name="style_import">Ներմուծել թեմա</string>
+    <string name="style_export">Արտահանել թեման</string>
+    <string name="style_file_error">Չհաջողվեց բացել կամ պահել թեման։ Ստուգեք ֆայլը և նորից փորձեք։</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">אקולייזר וחזרה על קטע A-B</string>
+    <string name="eq_none">אין אקולייזר זמין להפעלת האודיו הזו. אפשר להתחיל את ההפעלה או לנסות פלט אחר.</string>
+    <string name="gain_reduce">ReplayGain · הנמכת עוצמת הקול ברצועות חזקות</string>
+    <string name="waveform">צורת גל</string>
+    <string name="waveform_error">לא ניתן לקרוא את צורת הגל של ההקלטה הזו.</string>
+    <string name="subtitle_time">תזמון כתוביות בשניות</string>
+</resources>

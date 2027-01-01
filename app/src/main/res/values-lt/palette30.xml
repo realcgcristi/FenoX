@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Norėdami atverti sparčiuosius veiksmus, dviem pirštais braukite žemyn nuo viršutinės ekrano pusės. Palieskite spartųjį klavišą žemiau, tada paspauskite Ctrl arba Alt su raide ar skaitmeniu arba paspauskite funkcinį klavišą.</string>
+    <string name="key_conflict">Šis derinys naudojamas arba nepalaikomas. Išbandykite kitą derinį.</string>
+    <string name="key_reset">Atkurti sparčiuosius klavišus</string>
+    <string name="reach_mode">Valdymas viena ranka</string>
+    <string name="all_results">Ieškoti „%1$s“ visuose failuose</string>
+</resources>

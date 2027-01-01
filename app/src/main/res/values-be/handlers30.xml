@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Праграмы для файлаў</string>
+  <string name="handler_always">Заўсёды адкрываць .%1$s у гэтай праграме</string>
+  <string name="handler_type">Тып MIME</string>
+  <string name="handler_help">Адкрывайце іншыя тыпы файлаў ва ўсталяваных праграмах Android. Праграма можа толькі чытаць адкрыты файл.</string>
+  <string name="drag_tip">Утрымлівайце лічыльнік выбраных файлаў і перацягніце яго на папку ці ўкладку. Затрымайцеся, каб яе адкрыць. Утрымлівайце частку шляху, каб убачыць суседнія папкі.</string>
+</resources>

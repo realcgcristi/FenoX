@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Geënkripteerde kluis</string>
+  <string name="vault_copy">Kopieer na kluis</string>
+  <string name="vault_unlock">Ontsluit kluis</string>
+  <string name="vault_lock">Sluit kluis</string>
+  <string name="vault_info">Jou skermslot beskerm hierdie geënkripteerde kopieë. Die oorspronklikes bly waar hulle is. Voer ’n kopie uit voordat jy jou skermslot verwyder, die programdata uitvee of FenoX deïnstalleer.</string>
+  <string name="vault_screen">Stel eers ’n veilige skermslot in Android se instellings op.</string>
+  <string name="vault_failed">Kon nie die kluis oopmaak of die handeling voltooi nie. Gaan jou skermslot en beskikbare spasie na.</string>
+  <string name="vault_export">Voer ongeënkripteerde kopie uit</string>
+</resources>

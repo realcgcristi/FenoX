@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ფაილების ქრონოლოგია</string>
+    <string name="forecast_full">საცავის შევსების სავარაუდო თარიღი</string>
+    <string name="forecast_minimum">პროგნოზისთვის საჭიროა სკანირება 3 სხვადასხვა დღეს, სულ მცირე 48 საათის შუალედით.</string>
+    <string name="forecast_stable">საცავის გამოყენება მუდმივად არ იზრდება</string>
+    <string name="forecast_limit">ეფუძნება მაქსიმუმ 90 დღის სკანირებას. შეფასება გამოყენების მიხედვით იცვლება.</string>
+</resources>

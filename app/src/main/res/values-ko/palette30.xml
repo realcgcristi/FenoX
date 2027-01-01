@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">빠른 작업을 열려면 화면 상단 절반에서 두 손가락으로 아래로 스와이프하세요. 아래 단축키를 탭한 다음 Ctrl 또는 Alt와 문자나 숫자 키를 함께 누르거나 기능 키를 누르세요.</string>
+    <string name="key_conflict">이미 사용 중이거나 지원되지 않는 단축키입니다. 다른 조합을 사용해 보세요.</string>
+    <string name="key_reset">키보드 단축키 초기화</string>
+    <string name="reach_mode">한 손 모드</string>
+    <string name="all_results">모든 파일에서 ‘%1$s’ 검색</string>
+</resources>

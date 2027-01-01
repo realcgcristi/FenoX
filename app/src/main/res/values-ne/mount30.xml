@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">माउन्ट गरिएका सङ्ग्रहहरू</string>
+  <string name="mount_archive">Android फाइल पिकरमा माउन्ट गर्नुहोस्</string>
+  <string name="mount_hint">इन्क्रिप्ट नगरिएको एउटा सङ्ग्रह Android फाइल पिकरमा पढ्न मात्र मिल्ने फोल्डरका रूपमा देखाउनुहोस्। तपाईंले खोलेका फाइल मात्र निकालिन्छन्। यहाँ जुनसुकै बेला अनमाउन्ट गर्न सक्नुहुन्छ।</string>
+  <string name="unmount_archive">अनमाउन्ट गर्नुहोस्</string>
+</resources>

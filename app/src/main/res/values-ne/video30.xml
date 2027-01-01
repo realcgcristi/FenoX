@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">फ्रेम सेभ गर्नुहोस्</string>
+    <string name="video_gif">एनिमेटेड GIF</string>
+    <string name="video_sheet">फ्रेमका थम्बनेलहरूको पाना</string>
+    <string name="video_similar">मिल्दाजुल्दा भिडियोहरू</string>
+    <string name="video_sample">फ्रेमहरू तुलना गर्नुहोस्</string>
+    <string name="video_review">कुनै कुरा हटाउनुअघि यी भिडियोहरू हेर्नुहोस्</string>
+    <string name="video_frames">फ्रेमहरू</string>
+    <string name="video_rate">प्रति सेकेन्ड फ्रेमहरू</string>
+    <string name="concept_search">अर्थअनुसार खोज्नुहोस्</string>
+    <string name="concept_index">फोल्डरको अनुक्रमणिका बनाउनुहोस्</string>
+    <string name="concept_help">विषयअनुसार फोटो र पाठ फेला पार्नुहोस्। अनुक्रमणिका यही डिभाइसमा रहन्छ।</string>
+</resources>

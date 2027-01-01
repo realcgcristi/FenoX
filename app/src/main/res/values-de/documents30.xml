@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Dokumentbetrachter</string>
+    <string name="document_limit">Dieses Dokument ist zu groß für die Vorschau.</string>
+    <string name="document_header">Erste Zeile als Kopfzeile beibehalten</string>
+    <string name="pdf_forms">Formulare ausfüllen</string>
+    <string name="pdf_no_forms">Diese PDF enthält keine unterstützten bearbeitbaren Felder.</string>
+    <string name="pdf_redaction">PDF schwärzen</string>
+    <string name="pdf_redact_hint">Über vertrauliche Bereiche ziehen. Die Kopie enthält nur Seitenbilder, auf denen die markierten Bereiche dauerhaft geschwärzt sind.</string>
+    <string name="scan_cleanup">Scan bereinigen</string>
+    <string name="scan_shadows">Schatten entfernen</string>
+    <string name="scan_ink">Schwarzweiß</string>
+    <string name="scan_all">Diesen Filter auf alle Seiten anwenden</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Øyeblikksbilder av mapper</string>
+  <string name="snapshot_save">Øyeblikksbilde</string>
+  <string name="version_save">Sikkerhetskopier nå</string>
+  <string name="version_daily">Daglig sikkerhetskopi · behold de siste 7</string>
+  <string name="version_help">Velg en mappe under Hurtighandlinger. Øyeblikksbilder registrerer synlige filer og endringer. Sikkerhetskopier lagrer også private kopier på denne enheten. De slettes hvis du avinstallerer appen.</string>
+  <string name="version_delta">Endringer siden forrige øyeblikksbilde</string>
+  <string name="version_failed">Sjekk mappen, tillatelsene og ledig plass.</string>
+  <string name="version_restore">Gjenopprett en kopi</string>
+</resources>

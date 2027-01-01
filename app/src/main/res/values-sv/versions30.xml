@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Ögonblicksbilder av mappen</string>
+  <string name="snapshot_save">Ögonblicksbild</string>
+  <string name="version_save">Säkerhetskopiera nu</string>
+  <string name="version_daily">Daglig säkerhetskopiering · behåll de senaste 7</string>
+  <string name="version_help">Välj en mapp under Snabbåtgärder. Ögonblicksbilder följer synliga filer och ändringar. Säkerhetskopior lagrar även privata kopior på den här enheten. De tas bort när appen avinstalleras.</string>
+  <string name="version_delta">Ändringar sedan föregående ögonblicksbild</string>
+  <string name="version_failed">Kontrollera mappen, behörigheterna och ledigt utrymme.</string>
+  <string name="version_restore">Återställ en kopia</string>
+</resources>

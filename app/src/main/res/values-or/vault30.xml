@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ଭଲ୍ଟ</string>
+  <string name="vault_copy">ଭଲ୍ଟକୁ କପି କରନ୍ତୁ</string>
+  <string name="vault_unlock">ଭଲ୍ଟ ଅନଲକ୍ କରନ୍ତୁ</string>
+  <string name="vault_lock">ଭଲ୍ଟ ଲକ୍ କରନ୍ତୁ</string>
+  <string name="vault_info">ଆପଣଙ୍କ ସ୍କ୍ରିନ୍ ଲକ୍ ଏହି ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା କପିଗୁଡ଼ିକୁ ସୁରକ୍ଷିତ ରଖେ। ମୂଳ ଫାଇଲଗୁଡ଼ିକ ନିଜ ସ୍ଥାନରେ ରହେ। ସ୍କ୍ରିନ୍ ଲକ୍ ହଟାଇବା, ଆପ୍ ଡାଟା ସଫା କରିବା କିମ୍ବା FenoX ଅନଇନଷ୍ଟଲ୍ କରିବା ପୂର୍ବରୁ ଏକ କପି ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ।</string>
+  <string name="vault_screen">ପ୍ରଥମେ Android ସେଟିଂସରେ ଏକ ସୁରକ୍ଷିତ ସ୍କ୍ରିନ୍ ଲକ୍ ସେଟ୍ କରନ୍ତୁ।</string>
+  <string name="vault_failed">ଭଲ୍ଟ ଖୋଲିହେଲା ନାହିଁ କିମ୍ବା ଏହି କାମ ପୂରା ହେଲା ନାହିଁ। ସ୍କ୍ରିନ୍ ଲକ୍ ଓ ଖାଲି ସ୍ଥାନ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+  <string name="vault_export">ଏନକ୍ରିପ୍ଟ ହୋଇନଥିବା କପି ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ</string>
+</resources>

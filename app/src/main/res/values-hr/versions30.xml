@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Snimke stanja mape</string>
+  <string name="snapshot_save">Snimka stanja</string>
+  <string name="version_save">Izradi sigurnosnu kopiju odmah</string>
+  <string name="version_daily">Dnevne sigurnosne kopije · zadrži zadnjih 7</string>
+  <string name="version_help">Odaberite mapu u odjeljku „Brze radnje“. Snimke prate vidljive datoteke i promjene. Sigurnosne kopije čuvaju i privatne primjerke na ovom uređaju. Deinstalacijom aplikacije oni se uklanjaju.</string>
+  <string name="version_delta">Promjene od prethodne snimke</string>
+  <string name="version_failed">Provjerite mapu, dopuštenja i slobodan prostor.</string>
+  <string name="version_restore">Vrati kopiju</string>
+</resources>

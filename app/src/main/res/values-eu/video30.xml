@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Gorde fotograma</string>
+    <string name="video_gif">GIF animatua</string>
+    <string name="video_sheet">Kontaktu-orria</string>
+    <string name="video_similar">Antzeko bideoak</string>
+    <string name="video_sample">Konparatu fotogramak</string>
+    <string name="video_review">Berrikusi bideo hauek ezer kendu aurretik</string>
+    <string name="video_frames">Fotogramak</string>
+    <string name="video_rate">Fotogramak segundoko</string>
+    <string name="concept_search">Bilatu esanahiaren arabera</string>
+    <string name="concept_index">Indexatu karpeta</string>
+    <string name="concept_help">Bilatu argazkiak eta testua gaiaren arabera. Indizea gailu honetan geratzen da.</string>
+</resources>

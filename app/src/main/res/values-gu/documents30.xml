@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">દસ્તાવેજ રીડર</string>
+    <string name="document_limit">આ દસ્તાવેજ પ્રીવ્યૂ માટે ખૂબ મોટો છે.</string>
+    <string name="document_header">પહેલી પંક્તિને હેડર તરીકે રાખો</string>
+    <string name="pdf_forms">ફૉર્મ ભરો</string>
+    <string name="pdf_no_forms">આ PDFમાં ફેરફાર કરી શકાય એવા કોઈ સમર્થિત ફીલ્ડ નથી.</string>
+    <string name="pdf_redaction">PDFની માહિતી ઢાંકો</string>
+    <string name="pdf_redact_hint">સંવેદનશીલ ભાગો પર આંગળી ખેંચો. કૉપિમાં ફક્ત પૃષ્ઠોની છબીઓ હશે અને ચિહ્નિત કરેલા ભાગો કાયમ માટે કાળા થઈ જશે.</string>
+    <string name="scan_cleanup">સ્કૅન સાફ કરો</string>
+    <string name="scan_shadows">પડછાયા દૂર કરો</string>
+    <string name="scan_ink">બ્લૅક ઍન્ડ વ્હાઇટ</string>
+    <string name="scan_all">બધા પૃષ્ઠો પર આ ફિલ્ટર લાગુ કરો</string>
+</resources>

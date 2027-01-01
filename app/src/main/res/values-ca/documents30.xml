@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Lector de documents</string>
+    <string name="document_limit">Aquest document és massa gran per previsualitzar-lo.</string>
+    <string name="document_header">Conserva la primera fila com a capçalera</string>
+    <string name="pdf_forms">Emplena formularis</string>
+    <string name="pdf_no_forms">Aquest PDF no té camps editables compatibles.</string>
+    <string name="pdf_redaction">Oculta dades del PDF</string>
+    <string name="pdf_redact_hint">Arrossega el dit sobre les zones sensibles. La còpia només contindrà imatges de les pàgines amb les zones marcades tapades de manera permanent en negre.</string>
+    <string name="scan_cleanup">Neteja l’escaneig</string>
+    <string name="scan_shadows">Elimina les ombres</string>
+    <string name="scan_ink">Blanc i negre</string>
+    <string name="scan_all">Aplica aquest filtre a totes les pàgines</string>
+</resources>

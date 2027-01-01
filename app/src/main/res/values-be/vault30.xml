@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Зашыфраваны сейф</string>
+  <string name="vault_copy">Скапіраваць у сейф</string>
+  <string name="vault_unlock">Разблакіраваць сейф</string>
+  <string name="vault_lock">Заблакіраваць сейф</string>
+  <string name="vault_info">Блакіроўка экрана абараняе гэтыя зашыфраваныя копіі. Арыгіналы застаюцца на месцы. Экспартуйце копію, перш чым выключыць блакіроўку экрана, ачысціць даныя праграмы або выдаліць FenoX.</string>
+  <string name="vault_screen">Спачатку задайце надзейную блакіроўку экрана ў наладах Android.</string>
+  <string name="vault_failed">Не ўдалося адкрыць сейф або завяршыць аперацыю. Праверце блакіроўку экрана і вольнае месца.</string>
+  <string name="vault_export">Экспартаваць незашыфраваную копію</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Sehemu salama iliyosimbwa kwa njia fiche</string>
+  <string name="vault_copy">Nakili kwenye sehemu salama</string>
+  <string name="vault_unlock">Fungua sehemu salama</string>
+  <string name="vault_lock">Funga sehemu salama</string>
+  <string name="vault_info">Kufuli ya skrini hulinda nakala hizi zilizosimbwa kwa njia fiche. Faili halisi hubaki zilipo. Hamisha nakala kabla ya kuondoa kufuli ya skrini, kufuta data ya programu au kuondoa FenoX.</string>
+  <string name="vault_screen">Kwanza weka kufuli salama ya skrini katika mipangilio ya Android.</string>
+  <string name="vault_failed">Imeshindikana kufungua sehemu salama au kukamilisha hatua hii. Angalia kufuli ya skrini na nafasi iliyo wazi.</string>
+  <string name="vault_export">Hamisha nakala isiyosimbwa kwa njia fiche</string>
+</resources>

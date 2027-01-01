@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Hifadhi fremu</string>
+    <string name="video_gif">GIF inayosonga</string>
+    <string name="video_sheet">Karatasi ya vijipicha</string>
+    <string name="video_similar">Video zinazofanana</string>
+    <string name="video_sample">Linganisha fremu</string>
+    <string name="video_review">Kagua video hizi kabla ya kuondoa chochote</string>
+    <string name="video_frames">Fremu</string>
+    <string name="video_rate">Fremu kwa sekunde</string>
+    <string name="concept_search">Tafuta kwa maana</string>
+    <string name="concept_index">Unda faharasa ya folda</string>
+    <string name="concept_help">Tafuta picha na maandishi kulingana na mada. Faharasa hubaki kwenye kifaa hiki.</string>
+</resources>

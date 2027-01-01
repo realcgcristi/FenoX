@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">माउंट किए गए संग्रह</string>
+  <string name="mount_archive">Android के फ़ाइल पिकर में माउंट करें</string>
+  <string name="mount_hint">Android के फ़ाइल पिकर में बिना एन्क्रिप्शन वाले एक संग्रह को ऐसे फ़ोल्डर के रूप में दिखाएं जिसे सिर्फ़ पढ़ा जा सके। सिर्फ़ वही फ़ाइलें अनपैक होती हैं जिन्हें आप खोलते हैं। यहां कभी भी इसे अनमाउंट कर सकते हैं।</string>
+  <string name="unmount_archive">अनमाउंट करें</string>
+</resources>

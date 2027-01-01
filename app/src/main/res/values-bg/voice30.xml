@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Добавяне на транскрипцията към общото търсене</string>
+    <string name="index_remove">Премахване на транскрипцията от търсенето</string>
+    <string name="subtitle_open">Редактиране на съответните субтитри</string>
+    <string name="subtitle_hint">Запазете копие на текста на устройството, за да търсите в него. Изчистете индекса на имената на файловете, за да премахнете всички транскрипции.</string>
+</resources>

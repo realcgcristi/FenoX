@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Transkriptni umumiy qidiruvga qoʻshish</string>
+    <string name="index_remove">Transkriptni qidiruvdan olib tashlash</string>
+    <string name="subtitle_open">Mos subtitrlarni tahrirlash</string>
+    <string name="subtitle_hint">Matnning qidiriladigan nusxasini bu qurilmaga saqlang. Barcha transkriptlarni olib tashlash uchun fayl nomlari indeksini tozalang.</string>
+</resources>

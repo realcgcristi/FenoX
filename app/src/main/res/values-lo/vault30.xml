@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">ຕູ້ນິລະໄພທີ່ເຂົ້າລະຫັດ</string>
+  <string name="vault_copy">ສຳເນົາໃສ່ຕູ້ນິລະໄພ</string>
+  <string name="vault_unlock">ປົດລັອກຕູ້ນິລະໄພ</string>
+  <string name="vault_lock">ລັອກຕູ້ນິລະໄພ</string>
+  <string name="vault_info">ການລັອກໜ້າຈໍປົກປ້ອງສຳເນົາທີ່ເຂົ້າລະຫັດເຫຼົ່ານີ້. ໄຟລ໌ຕົ້ນສະບັບຍັງຢູ່ບ່ອນເກົ່າ. ສົ່ງອອກສຳເນົາກ່ອນປິດການລັອກໜ້າຈໍ, ລ້າງຂໍ້ມູນແອັບ ຫຼື ຖອນການຕິດຕັ້ງ FenoX.</string>
+  <string name="vault_screen">ຕັ້ງການລັອກໜ້າຈໍທີ່ປອດໄພໃນການຕັ້ງຄ່າ Android ກ່ອນ.</string>
+  <string name="vault_failed">ບໍ່ສາມາດເປີດຕູ້ນິລະໄພ ຫຼື ເຮັດວຽກນີ້ໃຫ້ສຳເລັດໄດ້. ກວດການລັອກໜ້າຈໍ ແລະ ພື້ນທີ່ວ່າງ.</string>
+  <string name="vault_export">ສົ່ງອອກສຳເນົາທີ່ບໍ່ເຂົ້າລະຫັດ</string>
+</resources>

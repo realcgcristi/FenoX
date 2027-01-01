@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Dòng thời gian của tệp</string>
+    <string name="forecast_full">Ngày dự kiến đầy bộ nhớ</string>
+    <string name="forecast_minimum">Cần quét trong 3 ngày khác nhau, trải dài ít nhất 48 giờ để dự báo.</string>
+    <string name="forecast_stable">Dung lượng sử dụng không tăng liên tục</string>
+    <string name="forecast_limit">Dựa trên kết quả quét trong tối đa 90 ngày. Ước tính thay đổi theo mức sử dụng.</string>
+</resources>

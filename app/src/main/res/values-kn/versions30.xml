@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ಫೋಲ್ಡರ್ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್‌ಗಳು</string>
+  <string name="snapshot_save">ಸ್ನ್ಯಾಪ್‌ಶಾಟ್</string>
+  <string name="version_save">ಈಗ ಬ್ಯಾಕಪ್ ಮಾಡಿ</string>
+  <string name="version_daily">ದೈನಂದಿನ ಬ್ಯಾಕಪ್ · ಕೊನೆಯ 7 ಉಳಿಸಿ</string>
+  <string name="version_help">«ತ್ವರಿತ ಕ್ರಮಗಳು» ಅಡಿಯಲ್ಲಿ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ. ಸ್ನ್ಯಾಪ್‌ಶಾಟ್‌ಗಳು ಕಾಣುವ ಫೈಲ್‌ಗಳು ಮತ್ತು ಬದಲಾವಣೆಗಳನ್ನು ದಾಖಲಿಸುತ್ತವೆ. ಬ್ಯಾಕಪ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಖಾಸಗಿ ಪ್ರತಿಗಳನ್ನೂ ಉಳಿಸುತ್ತವೆ. ಆ್ಯಪ್ ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದರೆ ಅವು ಅಳಿಯುತ್ತವೆ.</string>
+  <string name="version_delta">ಹಿಂದಿನ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ನಂತರದ ಬದಲಾವಣೆಗಳು</string>
+  <string name="version_failed">ಫೋಲ್ಡರ್, ಅನುಮತಿಗಳು ಮತ್ತು ಖಾಲಿ ಜಾಗ ಪರಿಶೀಲಿಸಿ.</string>
+  <string name="version_restore">ಪ್ರತಿ ಮರುಸ್ಥಾಪಿಸಿ</string>
+</resources>

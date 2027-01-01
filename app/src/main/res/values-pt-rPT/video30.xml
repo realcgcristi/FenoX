@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Guardar fotograma</string>
+    <string name="video_gif">GIF animado</string>
+    <string name="video_sheet">Folha de contactos</string>
+    <string name="video_similar">Vídeos semelhantes</string>
+    <string name="video_sample">Comparar fotogramas</string>
+    <string name="video_review">Reveja estes vídeos antes de remover seja o que for</string>
+    <string name="video_frames">Fotogramas</string>
+    <string name="video_rate">Fotogramas por segundo</string>
+    <string name="concept_search">Pesquisar por significado</string>
+    <string name="concept_index">Indexar pasta</string>
+    <string name="concept_help">Encontre fotos e texto por tema. O índice fica neste dispositivo.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">အပြင်အဆင်တည်းဖြတ်စက်</string>
+    <string name="style_preview">ဤအပြင်အဆင်ကို စမ်းရန်</string>
+    <string name="style_import">အပြင်အဆင် တင်သွင်းရန်</string>
+    <string name="style_export">အပြင်အဆင် ထုတ်ယူရန်</string>
+    <string name="style_file_error">ဤအပြင်အဆင်ကို ဖွင့်၍ သို့မဟုတ် သိမ်း၍မရပါ။ ဖိုင်စစ်ပြီး ပြန်စမ်းပါ။</string>
+</resources>

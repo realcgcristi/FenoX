@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">將逐字稿加入全域搜尋</string>
+    <string name="index_remove">從搜尋中移除逐字稿</string>
+    <string name="subtitle_open">編輯相符的字幕</string>
+    <string name="subtitle_hint">在這部裝置上儲存可搜尋的文字副本。清除檔名索引即可移除所有逐字稿。</string>
+</resources>

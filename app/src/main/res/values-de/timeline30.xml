@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Dateizeitleiste</string>
+    <string name="forecast_full">Speicher voraussichtlich voll am</string>
+    <string name="forecast_minimum">Die Prognose benötigt Scans an 3 Tagen über mindestens 48 Stunden.</string>
+    <string name="forecast_stable">Keine anhaltende Zunahme der Speicherbelegung</string>
+    <string name="forecast_limit">Basiert auf Scans aus bis zu 90 Tagen. Die Schätzung ändert sich mit der Nutzung.</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Қосылған архивтер</string>
+  <string name="mount_archive">Android файл таңдау құралында қосу</string>
+  <string name="mount_hint">Шифрланбаған бір архивті Android файл таңдау құралында тек оқуға болатын қалта ретінде көрсетіңіз. Тек ашылған файлдар архивтен шығарылады. Архивті осы жерден кез келген уақытта ажыратуға болады.</string>
+  <string name="unmount_archive">Ажырату</string>
+</resources>

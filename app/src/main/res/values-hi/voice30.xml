@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">ट्रांसक्रिप्ट को ग्लोबल खोज में जोड़ें</string>
+    <string name="index_remove">ट्रांसक्रिप्ट को खोज से हटाएँ</string>
+    <string name="subtitle_open">मिलते हुए सबटाइटल बदलें</string>
+    <string name="subtitle_hint">इस डिवाइस पर टेक्स्ट की ऐसी कॉपी सेव करें जिसमें खोजा जा सके। सभी ट्रांसक्रिप्ट हटाने के लिए फ़ाइल नामों का इंडेक्स साफ़ करें।</string>
+</resources>

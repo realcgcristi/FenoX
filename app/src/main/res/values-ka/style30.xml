@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">თემების რედაქტორი</string>
+    <string name="style_preview">თემის გამოცდა</string>
+    <string name="style_import">თემის იმპორტი</string>
+    <string name="style_export">თემის ექსპორტი</string>
+    <string name="style_file_error">თემა ვერ გაიხსნა ან ვერ შეინახა. შეამოწმეთ ფაილი და სცადეთ ხელახლა.</string>
+</resources>

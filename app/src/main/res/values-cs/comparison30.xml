@@ -1,0 +1,4 @@
+<resources>
+    <string name="compare_files">Porovnat soubory</string>
+    <string name="metadata_inspector">Prohlédnout metadata</string>
+</resources>

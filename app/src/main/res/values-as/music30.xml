@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ইকুৱেলাইজাৰ আৰু A-B পুনৰাবৃত্তি</string>
+    <string name="eq_none">এই অডিঅ’ ছেছনত ইকুৱেলাইজাৰ উপলব্ধ নহয়। প্লেবেক আৰম্ভ কৰক বা আন আউটপুট ব্যৱহাৰ কৰি চাওক।</string>
+    <string name="gain_reduce">ReplayGain · বেছি জোৰে বজোৱা ট্ৰেকৰ শব্দ কমাওক</string>
+    <string name="waveform">তৰংগৰ ৰূপ</string>
+    <string name="waveform_error">এই ৰেকৰ্ডিঙৰ তৰংগৰ ৰূপ পঢ়িব পৰা নাই।</string>
+    <string name="subtitle_time">ছাবটাইটেলৰ সময় ছেকেণ্ডত</string>
+</resources>

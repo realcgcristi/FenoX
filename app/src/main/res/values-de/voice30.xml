@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Transkript zur globalen Suche hinzufügen</string>
+    <string name="index_remove">Transkript aus der Suche entfernen</string>
+    <string name="subtitle_open">Zugehörige Untertitel bearbeiten</string>
+    <string name="subtitle_hint">Speichere eine durchsuchbare Kopie des Textes auf diesem Gerät. Leere den Dateinamenindex, um alle Transkripte zu entfernen.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Verschlüsselter Tresor</string>
+  <string name="vault_copy">In den Tresor kopieren</string>
+  <string name="vault_unlock">Tresor entsperren</string>
+  <string name="vault_lock">Tresor sperren</string>
+  <string name="vault_info">Die Displaysperre schützt diese verschlüsselten Kopien. Die Originale bleiben an ihrem Speicherort. Exportiere eine Kopie, bevor du die Displaysperre entfernst, die App-Daten löschst oder FenoX deinstallierst.</string>
+  <string name="vault_screen">Richte zuerst in den Android-Einstellungen eine sichere Displaysperre ein.</string>
+  <string name="vault_failed">Der Tresor konnte nicht geöffnet oder der Vorgang nicht abgeschlossen werden. Prüfe die Displaysperre und den verfügbaren Speicherplatz.</string>
+  <string name="vault_export">Unverschlüsselte Kopie exportieren</string>
+</resources>

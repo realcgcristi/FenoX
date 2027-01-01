@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ಫ್ರೇಮ್ ಉಳಿಸಿ</string>
+    <string name="video_gif">ಅನಿಮೇಟೆಡ್ GIF</string>
+    <string name="video_sheet">ಫ್ರೇಮ್‌ಗಳ ಕಿರುಚಿತ್ರಗಳ ಹಾಳೆ</string>
+    <string name="video_similar">ಹೋಲುವ ವೀಡಿಯೊಗಳು</string>
+    <string name="video_sample">ಫ್ರೇಮ್‌ಗಳನ್ನು ಹೋಲಿಸಿ</string>
+    <string name="video_review">ಏನನ್ನಾದರೂ ತೆಗೆದುಹಾಕುವ ಮೊದಲು ಈ ವೀಡಿಯೊಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+    <string name="video_frames">ಫ್ರೇಮ್‌ಗಳು</string>
+    <string name="video_rate">ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಫ್ರೇಮ್‌ಗಳು</string>
+    <string name="concept_search">ಅರ್ಥದ ಆಧಾರದ ಮೇಲೆ ಹುಡುಕಿ</string>
+    <string name="concept_index">ಫೋಲ್ಡರ್‌ನ ಸೂಚಿ ರಚಿಸಿ</string>
+    <string name="concept_help">ವಿಷಯದ ಆಧಾರದ ಮೇಲೆ ಫೋಟೋ ಮತ್ತು ಪಠ್ಯವನ್ನು ಹುಡುಕಿ. ಸೂಚಿಯು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+</resources>

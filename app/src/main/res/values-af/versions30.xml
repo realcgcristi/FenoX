@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Momentopnames van vouers</string>
+  <string name="snapshot_save">Momentopname</string>
+  <string name="version_save">Rugsteun nou</string>
+  <string name="version_daily">Daaglikse rugsteun · hou die laaste 7</string>
+  <string name="version_help">Kies \'n vouer onder Vinnige handelinge. Momentopnames volg sigbare lêers en veranderinge. Rugsteun stoor ook private kopieë op hierdie toestel. Hulle word verwyder as jy die program deïnstalleer.</string>
+  <string name="version_delta">Veranderinge sedert die vorige opname</string>
+  <string name="version_failed">Kontroleer die vouer, toestemmings en beskikbare spasie.</string>
+  <string name="version_restore">Herstel \'n kopie</string>
+</resources>

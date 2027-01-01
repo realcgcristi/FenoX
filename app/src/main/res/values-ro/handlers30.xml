@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Aplicații pentru fișiere</string>
+  <string name="handler_always">Deschide mereu fișierele .%1$s cu această aplicație</string>
+  <string name="handler_type">Tip MIME</string>
+  <string name="handler_help">Folosește aplicațiile Android instalate pentru alte tipuri de fișiere. Aplicația primește acces doar pentru citire la fișierul deschis.</string>
+  <string name="drag_tip">Ține apăsat pe numărul de elemente selectate și trage-l peste un dosar sau o filă. Așteaptă puțin pentru a deschide destinația. Ține apăsat pe o parte din cale pentru a vedea dosarele din apropiere.</string>
+</resources>

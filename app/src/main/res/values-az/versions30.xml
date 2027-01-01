@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Qovluğun vəziyyət görüntüləri</string>
+  <string name="snapshot_save">Vəziyyət görüntüsü</string>
+  <string name="version_save">İndi yedəklə</string>
+  <string name="version_daily">Gündəlik yedəkləmə · son 7-ni saxla</string>
+  <string name="version_help">«Sürətli hərəkətlər» bölməsində qovluq seçin. Görüntülər görünən faylları və dəyişiklikləri izləyir. Yedəkləmə bu cihazda şəxsi nüsxələri də saxlayır. Tətbiq silindikdə onlar da silinir.</string>
+  <string name="version_delta">Əvvəlki görüntüdən sonra dəyişikliklər</string>
+  <string name="version_failed">Qovluğu, icazələri və boş yeri yoxlayın.</string>
+  <string name="version_restore">Nüsxəni bərpa et</string>
+</resources>

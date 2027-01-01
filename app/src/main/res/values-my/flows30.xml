@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">အလိုအလျောက် ဖိုင်စီမံမှု</string>
+  <string name="automation_hint">ဖိုင်တွဲတစ်ခုမှ အသစ်နှင့် ပြင်ဆင်ထားသော ဖိုင်များကို မိတ္တူကူးပါ။ ဖိုင်တွဲခွဲများ၊ ဝှက်ထားသောဖိုင်များနှင့် ပြီးခဲ့သည့် တစ်မိနစ်အတွင်း ပြင်ထားသောဖိုင်များကို ကျော်ပါမည်။ အချိန်ဇယားအရ လုပ်ဆောင်မှုများက မူရင်းဖိုင်များကို မရွှေ့ပါ၊ အစားမထိုးပါ။</string>
+  <string name="automation_conflict">သီးခြားဖိုင်တွဲများ ရွေးပါ။ အချိန်ဇယားပါလုပ်ဆောင်မှု၏ ရလဒ်ကို အခြားစည်းမျဉ်းသို့ ပြန်မပို့နိုင်ပါ။</string>
+  <string name="automation_run">ယခုပင် လုပ်ဆောင်ရန်</string>
+  <string name="automation_source">မူရင်းဖိုင်တွဲ</string>
+  <string name="automation_target">ရလဒ်ဖိုင်တွဲ</string>
+  <string name="automation_preview">ကိုက်ညီမှုများ စစ်ဆေးရန်</string>
+  <string name="automation_save">စည်းမျဉ်းသိမ်းရန်</string>
+  <string name="shelf_title">ဖိုင်စင်</string>
+  <string name="shelf_add">စင်ပေါ်ထည့်ရန်</string>
+  <string name="shelf_hint">ဖိုင်တွဲအမျိုးမျိုးမှ ဖိုင်များကို နောက်မှသုံးရန် စုထားပါ။ စင်မှဖယ်ရှားသော်လည်း ဖိုင်များ မူလနေရာတွင် ကျန်ရှိပါမည်။</string>
+  <string name="receipts_export">လွှဲပြောင်းမှုမှတ်တမ်း ထုတ်ယူရန်</string>
+</resources>

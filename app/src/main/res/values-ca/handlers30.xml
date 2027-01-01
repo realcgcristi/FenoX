@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Aplicacions per tipus de fitxer</string>
+  <string name="handler_always">Obre sempre els fitxers .%1$s amb aquesta aplicació</string>
+  <string name="handler_type">Tipus MIME</string>
+  <string name="handler_help">Fes servir les aplicacions d’Android instal·lades per obrir altres tipus de fitxer. Només es comparteix el fitxer que obris i només per llegir-lo.</string>
+  <string name="drag_tip">Mantén premut el nombre d’elements seleccionats i arrossega’l a una carpeta o pestanya. Espera un moment per obrir-la. Mantén premuda una part del camí per veure les carpetes properes.</string>
+</resources>

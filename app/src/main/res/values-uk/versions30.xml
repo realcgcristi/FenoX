@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Знімки папки</string>
+  <string name="snapshot_save">Знімок</string>
+  <string name="version_save">Створити резервну копію зараз</string>
+  <string name="version_daily">Щоденні копії · зберігати останні 7</string>
+  <string name="version_help">Виберіть папку в розділі «Швидкі дії». Знімки відстежують видимі файли та зміни. Під час резервного копіювання на цьому пристрої також зберігаються приватні копії. Коли ви видалите застосунок, копії буде стерто.</string>
+  <string name="version_delta">Зміни з часу попереднього знімка</string>
+  <string name="version_failed">Перевірте папку, дозволи й вільне місце.</string>
+  <string name="version_restore">Відновити копію</string>
+</resources>

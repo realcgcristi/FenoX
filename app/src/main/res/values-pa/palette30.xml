@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ ਲਈ ਸਕ੍ਰੀਨ ਦੇ ਉੱਪਰਲੇ ਅੱਧ ਤੋਂ ਦੋ ਉਂਗਲਾਂ ਨਾਲ ਹੇਠਾਂ ਸਵਾਈਪ ਕਰੋ। ਹੇਠਾਂ ਕਿਸੇ ਸ਼ਾਰਟਕੱਟ ’ਤੇ ਟੈਪ ਕਰੋ ਅਤੇ Ctrl ਜਾਂ Alt ਨਾਲ ਅੱਖਰ ਜਾਂ ਅੰਕ ਦਬਾਓ ਜਾਂ ਫੰਕਸ਼ਨ ਕੁੰਜੀ ਦਬਾਓ।</string>
+    <string name="key_conflict">ਇਹ ਸ਼ਾਰਟਕੱਟ ਵਰਤੋਂ ਵਿੱਚ ਹੈ ਜਾਂ ਸਮਰਥਿਤ ਨਹੀਂ। ਕੋਈ ਹੋਰ ਸੁਮੇਲ ਅਜ਼ਮਾਓ।</string>
+    <string name="key_reset">ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਰੀਸੈੱਟ ਕਰੋ</string>
+    <string name="reach_mode">ਇੱਕ ਹੱਥ ਦਾ ਮੋਡ</string>
+    <string name="all_results">ਸਾਰੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ “%1$s” ਖੋਜੋ</string>
+</resources>

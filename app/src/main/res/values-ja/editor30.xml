@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">エディタのタブで開く</string>
+  <string name="editor_add">別のファイルを開く</string>
+  <string name="editor_split">エディタを分割</string>
+  <string name="editor_minimap">ミニマップ</string>
+  <string name="editor_fold">コードを折りたたむ</string>
+  <string name="editor_unfold">すべて展開</string>
+  <string name="sqlite_open">SQLite データベースを参照</string>
+  <string name="sqlite_tables">テーブル</string>
+  <string name="sqlite_schema">スキーマ</string>
+  <string name="sqlite_empty">行がありません</string>
+  <string name="git_open">Git リポジトリを表示</string>
+  <string name="git_status">変更</string>
+  <string name="git_log">コミット</string>
+  <string name="git_clean">ローカルの変更はありません</string>
+  <string name="git_staged">ステージ済み</string>
+  <string name="git_untracked">未追跡</string>
+  <string name="git_diff_limit">変更が大きすぎるためプレビューできません。</string>
+</resources>

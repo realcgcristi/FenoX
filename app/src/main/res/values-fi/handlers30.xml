@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Tiedostotyyppien sovellukset</string>
+  <string name="handler_always">Avaa .%1$s-tiedostot aina tällä sovelluksella</string>
+  <string name="handler_type">MIME-tyyppi</string>
+  <string name="handler_help">Käytä asennettuja Android-sovelluksia muiden tiedostotyyppien avaamiseen. Sovellus saa vain lukuoikeuden avaamaasi tiedostoon.</string>
+  <string name="drag_tip">Paina valittujen kohteiden lukumäärää pitkään ja vedä se kansion tai välilehden päälle. Avaa kohde odottamalla hetki. Näet viereiset kansiot painamalla polun osaa pitkään.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Փաստաթղթերի ընթերցիչ</string>
+    <string name="document_limit">Փաստաթուղթը չափազանց մեծ է նախադիտման համար։</string>
+    <string name="document_header">Առաջին տողը պահել որպես վերնագիր</string>
+    <string name="pdf_forms">Լրացնել ձևաթղթեր</string>
+    <string name="pdf_no_forms">Այս PDF-ում խմբագրման համար աջակցվող դաշտեր չկան։</string>
+    <string name="pdf_redaction">Ծածկել PDF-ի տվյալները</string>
+    <string name="pdf_redact_hint">Մատը սահեցրեք գաղտնի հատվածների վրայով։ Պատճենը կպարունակի միայն էջերի պատկերները, իսկ նշված հատվածները մշտապես կծածկվեն սևով։</string>
+    <string name="scan_cleanup">Մաքրել սկանավորած պատկերը</string>
+    <string name="scan_shadows">Հեռացնել ստվերները</string>
+    <string name="scan_ink">Սև ու սպիտակ</string>
+    <string name="scan_all">Կիրառել այս զտիչը բոլոր էջերի համար</string>
+</resources>

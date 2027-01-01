@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Kadrni saqlash</string>
+    <string name="video_gif">Animatsiyali GIF</string>
+    <string name="video_sheet">Kadrlar varagʻi</string>
+    <string name="video_similar">Oʻxshash videolar</string>
+    <string name="video_sample">Kadrlarni solishtirish</string>
+    <string name="video_review">Biror narsani olib tashlashdan oldin bu videolarni koʻrib chiqing</string>
+    <string name="video_frames">Kadrlar</string>
+    <string name="video_rate">Soniyadagi kadrlar soni</string>
+    <string name="concept_search">Maʼno boʻyicha qidirish</string>
+    <string name="concept_index">Jildni indekslash</string>
+    <string name="concept_help">Rasm va matnlarni mavzu boʻyicha toping. Indeks shu qurilmada qoladi.</string>
+</resources>

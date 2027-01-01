@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Þemaritill</string>
+    <string name="style_preview">Prófa þetta þema</string>
+    <string name="style_import">Flytja inn þema</string>
+    <string name="style_export">Flytja út þema</string>
+    <string name="style_file_error">Ekki tókst að opna eða vista þemað. Athugaðu skrána og reyndu aftur.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Umugqa wesikhathi wamafayela</string>
+    <string name="forecast_full">Usuku olulinganiselwe lokugcwala kwesitoreji</string>
+    <string name="forecast_minimum">Isibikezelo sidinga ukuskena ngezinsuku ezi-3 ezihlukene ezihlanganisa okungenani amahora angu-48.</string>
+    <string name="forecast_stable">Ukusetshenziswa kwesitoreji akukhuli ngokuqhubekayo</string>
+    <string name="forecast_limit">Kusekelwe ekuskeneni kwezinsuku ezingafika kwezingu-90. Isilinganiso siyashintsha ngokusetshenziswa.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ফ্রেম সংরক্ষণ করুন</string>
+    <string name="video_gif">অ্যানিমেটেড GIF</string>
+    <string name="video_sheet">ফ্রেমের থাম্বনেল শিট</string>
+    <string name="video_similar">একই রকম ভিডিও</string>
+    <string name="video_sample">ফ্রেম তুলনা করুন</string>
+    <string name="video_review">কিছু সরানোর আগে এই ভিডিওগুলো দেখে নিন</string>
+    <string name="video_frames">ফ্রেম</string>
+    <string name="video_rate">প্রতি সেকেন্ডে ফ্রেম</string>
+    <string name="concept_search">অর্থ অনুযায়ী খুঁজুন</string>
+    <string name="concept_index">ফোল্ডার সূচিভুক্ত করুন</string>
+    <string name="concept_help">বিষয় অনুযায়ী ছবি ও লেখা খুঁজুন। সূচি এই ডিভাইসেই থাকে।</string>
+</resources>

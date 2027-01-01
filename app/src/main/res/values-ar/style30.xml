@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">محرّر المظاهر</string>
+    <string name="style_preview">تجربة هذا المظهر</string>
+    <string name="style_import">استيراد مظهر</string>
+    <string name="style_export">تصدير المظهر</string>
+    <string name="style_file_error">تعذّر فتح المظهر أو حفظه. تحقّق من الملف وأعِد المحاولة.</string>
+</resources>

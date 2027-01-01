@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Для швидких дій проведіть двома пальцями вниз із верхньої половини екрана. Торкніться комбінації нижче, а потім натисніть Ctrl або Alt разом із літерою чи цифрою або функціональну клавішу.</string>
+    <string name="key_conflict">Ця комбінація зайнята або не підтримується. Спробуйте іншу.</string>
+    <string name="key_reset">Скинути комбінації клавіш</string>
+    <string name="reach_mode">Режим однієї руки</string>
+    <string name="all_results">Шукати «%1$s» в усіх файлах</string>
+</resources>

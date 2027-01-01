@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Pievienot atšifrējumu vispārējai meklēšanai</string>
+    <string name="index_remove">Noņemt atšifrējumu no meklēšanas</string>
+    <string name="subtitle_open">Rediģēt atbilstošos subtitrus</string>
+    <string name="subtitle_hint">Saglabājiet šajā ierīcē teksta kopiju, kurā var meklēt. Lai dzēstu visus atšifrējumus, notīriet failu nosaukumu indeksu.</string>
+</resources>

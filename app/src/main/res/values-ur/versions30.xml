@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">فولڈر کے اسنیپ شاٹس</string>
+  <string name="snapshot_save">اسنیپ شاٹ</string>
+  <string name="version_save">ابھی بیک اپ لیں</string>
+  <string name="version_daily">روزانہ بیک اپ · آخری 7 رکھیں</string>
+  <string name="version_help">«فوری اقدامات» میں فولڈر منتخب کریں۔ اسنیپ شاٹس نظر آنے والی فائلوں اور تبدیلیوں کا ریکارڈ رکھتے ہیں۔ بیک اپ اس آلے پر نجی نقول بھی محفوظ کرتے ہیں۔ ایپ اَن انسٹال کرنے پر یہ نقول حذف ہو جائیں گی۔</string>
+  <string name="version_delta">پچھلے اسنیپ شاٹ کے بعد کی تبدیلیاں</string>
+  <string name="version_failed">فولڈر، اجازتیں اور خالی جگہ چیک کریں۔</string>
+  <string name="version_restore">ایک نقل بحال کریں</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Folder snapshots</string>
+  <string name="snapshot_save">Snapshot</string>
+  <string name="version_save">Back up now</string>
+  <string name="version_daily">Daily backup · keep last 7</string>
+  <string name="version_help">Choose a folder in Quick actions. Snapshots track visible files and changes. Backups also save private copies on this device. Uninstalling removes them.</string>
+  <string name="version_delta">Changes since previous</string>
+  <string name="version_failed">Check the folder, permissions and free space.</string>
+  <string name="version_restore">Restore a copy</string>
+</resources>

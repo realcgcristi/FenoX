@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Korektor i powtarzanie A-B</string>
+    <string name="eq_none">Korektor jest niedostępny w tej sesji dźwiękowej. Rozpocznij odtwarzanie lub wypróbuj inne wyjście.</string>
+    <string name="gain_reduce">ReplayGain · ścisz głośne utwory</string>
+    <string name="waveform">Przebieg fali</string>
+    <string name="waveform_error">Nie można odczytać przebiegu fali tego nagrania.</string>
+    <string name="subtitle_time">Czasy napisów w sekundach</string>
+</resources>

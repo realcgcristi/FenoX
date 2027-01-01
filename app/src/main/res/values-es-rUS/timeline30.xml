@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Cronología de archivos</string>
+    <string name="forecast_full">Fecha estimada en que se llenará el espacio</string>
+    <string name="forecast_minimum">El pronóstico requiere análisis en 3 días que abarquen al menos 48 horas.</string>
+    <string name="forecast_stable">El uso de almacenamiento no crece de forma sostenida</string>
+    <string name="forecast_limit">Se basa en análisis de hasta 90 días. La estimación cambia con el uso.</string>
+</resources>

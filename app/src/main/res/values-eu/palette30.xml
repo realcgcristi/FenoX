@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Ekintza bizkorrak ikusteko, irristatu bi hatz behera pantailaren goiko erditik. Sakatu beheko lasterbide bat eta, ondoren, Ctrl edo Alt letra edo zenbaki batekin, edo sakatu funtzio-tekla bat.</string>
+    <string name="key_conflict">Lasterbidea erabilita dago edo ez da onartzen. Saiatu beste konbinazio batekin.</string>
+    <string name="key_reset">Berrezarri teklatuko lasterbideak</string>
+    <string name="reach_mode">Esku bakarreko modua</string>
+    <string name="all_results">Bilatu «%1$s» fitxategi guztietan</string>
+</resources>

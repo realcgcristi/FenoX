@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">文件自动化</string>
+  <string name="automation_hint">从一个文件夹复制新增和修改过的文件。将跳过子文件夹、隐藏文件和最近一分钟内修改过的文件。定时任务绝不会移动或替换原文件。</string>
+  <string name="automation_conflict">请选择不同的文件夹。定时任务的输出文件夹不能作为其他规则的来源。</string>
+  <string name="automation_run">立即运行</string>
+  <string name="automation_source">源文件夹</string>
+  <string name="automation_target">输出文件夹</string>
+  <string name="automation_preview">查看匹配项</string>
+  <string name="automation_save">保存规则</string>
+  <string name="shelf_title">文件暂存架</string>
+  <string name="shelf_add">添加到暂存架</string>
+  <string name="shelf_hint">把不同文件夹中的文件放在一起，方便稍后使用。从暂存架移除文件后，原文件仍保留在原处。</string>
+  <string name="receipts_export">导出传输记录</string>
+</resources>

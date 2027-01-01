@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Транскриптти жалпы издөөгө кошуу</string>
+    <string name="index_remove">Транскриптти издөөдөн алып салуу</string>
+    <string name="subtitle_open">Тиешелүү субтитрлерди түзөтүү</string>
+    <string name="subtitle_hint">Тексттин издөө жүргүзүүгө мүмкүн болгон көчүрмөсүн түзмөккө сактаңыз. Бардык транскрипттерди алып салуу үчүн файл аттарынын индексин тазалаңыз.</string>
+</resources>

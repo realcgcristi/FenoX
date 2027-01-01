@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">加密保險箱</string>
+  <string name="vault_copy">複製至保險箱</string>
+  <string name="vault_unlock">解除保險箱鎖定</string>
+  <string name="vault_lock">鎖定保險箱</string>
+  <string name="vault_info">螢幕鎖定功能會保護這些加密副本。原始檔案會保留在原位。移除螢幕鎖定、清除應用程式資料或解除安裝 FenoX 前，請先匯出副本。</string>
+  <string name="vault_screen">請先在 Android 設定中設定安全的螢幕鎖定方式。</string>
+  <string name="vault_failed">無法開啟保險箱或完成操作。請檢查螢幕鎖定和可用空間。</string>
+  <string name="vault_export">匯出未加密的副本</string>
+</resources>

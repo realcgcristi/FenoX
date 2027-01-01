@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Lisa transkriptsioon üldotsingusse</string>
+    <string name="index_remove">Eemalda transkriptsioon otsingust</string>
+    <string name="subtitle_open">Muuda vastavaid subtiitreid</string>
+    <string name="subtitle_hint">Salvesta teksti otsitav koopia sellesse seadmesse. Kõigi transkriptsioonide eemaldamiseks tühjenda failinimede register.</string>
+</resources>

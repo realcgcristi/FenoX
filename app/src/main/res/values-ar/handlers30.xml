@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">تطبيقات فتح الملفات</string>
+  <string name="handler_always">استخدام هذا التطبيق دائمًا لملفات ‎.%1$s</string>
+  <string name="handler_type">نوع MIME</string>
+  <string name="handler_help">استخدم تطبيقات Android المثبّتة لفتح أنواع ملفات أخرى. لا تتم مشاركة سوى الملف الذي تفتحه، مع إذن القراءة فقط.</string>
+  <string name="drag_tip">اضغط مطوّلًا على عدد العناصر المحدّدة واسحبه إلى مجلد أو علامة تبويب. انتظر قليلًا لفتحه. اضغط مطوّلًا على جزء من المسار لرؤية المجلدات المجاورة.</string>
+</resources>

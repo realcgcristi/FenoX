@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">फ़ाइल खोलने वाले ऐप्लिकेशन</string>
+  <string name="handler_always">.%1$s फ़ाइलें हमेशा इस ऐप्लिकेशन में खोलें</string>
+  <string name="handler_type">MIME टाइप</string>
+  <string name="handler_help">अन्य तरह की फ़ाइलों के लिए इंस्टॉल किए गए Android ऐप्लिकेशन इस्तेमाल करें। सिर्फ़ खोली गई फ़ाइल साझा होती है और उसे सिर्फ़ पढ़ा जा सकता है।</string>
+  <string name="drag_tip">चुने गए आइटम की संख्या को दबाकर रखें और फ़ोल्डर या टैब पर खींचें। खोलने के लिए थोड़ी देर रुकें। पास के फ़ोल्डर देखने के लिए पाथ के किसी हिस्से को दबाकर रखें।</string>
+</resources>

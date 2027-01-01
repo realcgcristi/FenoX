@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatizacija datoteka</string>
+  <string name="automation_hint">Kopirajte nove i izmijenjene datoteke iz jednog foldera. Preskaču se podfolderi, skrivene datoteke i datoteke izmijenjene u zadnjoj minuti. Zakazane radnje nikad ne premještaju niti zamjenjuju originale.</string>
+  <string name="automation_conflict">Odaberite odvojene foldere. Izlaz zakazane radnje ne smije se vraćati u drugo pravilo.</string>
+  <string name="automation_run">Pokreni odmah</string>
+  <string name="automation_source">Izvorni folder</string>
+  <string name="automation_target">Izlazni folder</string>
+  <string name="automation_preview">Pregledaj podudaranja</string>
+  <string name="automation_save">Sačuvaj pravilo</string>
+  <string name="shelf_title">Polica za datoteke</string>
+  <string name="shelf_add">Dodaj na policu</string>
+  <string name="shelf_hint">Držite datoteke iz raznih foldera na okupu za kasnije. Kad ih uklonite s police, datoteke ostaju na svojim mjestima.</string>
+  <string name="receipts_export">Izvezi historiju prijenosa</string>
+</resources>

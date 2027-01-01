@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">የገጽታ አርታዒ</string>
+    <string name="style_preview">ይህን ገጽታ ይሞክሩ</string>
+    <string name="style_import">ገጽታ አስመጣ</string>
+    <string name="style_export">ገጽታ ላክ</string>
+    <string name="style_file_error">ገጽታውን መክፈት ወይም ማስቀመጥ አልተቻለም። ፋይሉን ያረጋግጡና እንደገና ይሞክሩ።</string>
+</resources>

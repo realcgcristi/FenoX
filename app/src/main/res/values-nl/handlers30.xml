@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Apps voor bestandstypen</string>
+  <string name="handler_always">.%1$s-bestanden altijd met deze app openen</string>
+  <string name="handler_type">MIME-type</string>
+  <string name="handler_help">Gebruik geïnstalleerde Android-apps voor andere bestandstypen. Alleen het geopende bestand wordt gedeeld, met alleen leestoegang.</string>
+  <string name="drag_tip">Houd het aantal geselecteerde items ingedrukt en sleep het naar een map of tabblad. Wacht even om deze te openen. Houd een deel van het pad ingedrukt om naastgelegen mappen te zien.</string>
+</resources>

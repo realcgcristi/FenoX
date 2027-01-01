@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Снимки папки</string>
+  <string name="snapshot_save">Снимок</string>
+  <string name="version_save">Создать резервную копию</string>
+  <string name="version_daily">Ежедневные копии · хранить последние 7</string>
+  <string name="version_help">Выберите папку в разделе «Быстрые действия». Снимки отслеживают видимые файлы и изменения. При резервном копировании на устройстве также сохраняются личные копии. При удалении приложения они стираются.</string>
+  <string name="version_delta">Изменения с предыдущего снимка</string>
+  <string name="version_failed">Проверьте папку, разрешения и свободное место.</string>
+  <string name="version_restore">Восстановить копию</string>
+</resources>

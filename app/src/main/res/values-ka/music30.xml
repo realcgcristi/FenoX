@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ეკვალაიზერი და A-B გამეორება</string>
+    <string name="eq_none">ამ აუდიოსესიისთვის ეკვალაიზერი მიუწვდომელია. დაიწყეთ დაკვრა ან სცადეთ სხვა გამოსასვლელი.</string>
+    <string name="gain_reduce">ReplayGain · ხმამაღალი ჩანაწერების ხმის დაწევა</string>
+    <string name="waveform">ტალღის ფორმა</string>
+    <string name="waveform_error">ამ ჩანაწერის ტალღის ფორმის წაკითხვა ვერ მოხერხდა.</string>
+    <string name="subtitle_time">სუბტიტრების დრო წამებში</string>
+</resources>

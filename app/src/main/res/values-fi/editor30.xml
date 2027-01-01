@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Avaa muokkaimen välilehdissä</string>
+  <string name="editor_add">Avaa toinen tiedosto</string>
+  <string name="editor_split">Jaa muokkain</string>
+  <string name="editor_minimap">Pienoiskartta</string>
+  <string name="editor_fold">Tiivistä koodi</string>
+  <string name="editor_unfold">Laajenna kaikki</string>
+  <string name="sqlite_open">Selaa SQLite-tietokantaa</string>
+  <string name="sqlite_tables">Taulut</string>
+  <string name="sqlite_schema">Rakenne</string>
+  <string name="sqlite_empty">Ei rivejä</string>
+  <string name="git_open">Näytä Git-tietovarasto</string>
+  <string name="git_status">Muutokset</string>
+  <string name="git_log">Commitit</string>
+  <string name="git_clean">Ei paikallisia muutoksia</string>
+  <string name="git_staged">Valmisteltu committiin</string>
+  <string name="git_untracked">Ei seurannassa</string>
+  <string name="git_diff_limit">Muutos on liian suuri esikatseltavaksi.</string>
+</resources>

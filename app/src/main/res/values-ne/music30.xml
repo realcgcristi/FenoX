@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">इक्वलाइजर र A-B दोहोर्‍याउने सुविधा</string>
+    <string name="eq_none">यो अडियो सत्रमा इक्वलाइजर उपलब्ध छैन। प्लेब्याक सुरु गर्नुहोस् वा अर्को आउटपुट चलाएर हेर्नुहोस्।</string>
+    <string name="gain_reduce">ReplayGain · चर्को आवाज भएका ट्र्याकको भोल्युम घटाउनुहोस्</string>
+    <string name="waveform">तरङ्गको रूप</string>
+    <string name="waveform_error">यो रेकर्डिङको तरङ्गको रूप पढ्न सकिएन।</string>
+    <string name="subtitle_time">सबटाइटलको समय सेकेन्डमा</string>
+</resources>

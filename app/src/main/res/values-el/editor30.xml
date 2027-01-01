@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Άνοιγμα σε καρτέλες επεξεργαστή</string>
+  <string name="editor_add">Άνοιγμα άλλου αρχείου</string>
+  <string name="editor_split">Διαίρεση επεξεργαστή</string>
+  <string name="editor_minimap">Μικρογραφία κώδικα</string>
+  <string name="editor_fold">Σύμπτυξη κώδικα</string>
+  <string name="editor_unfold">Ανάπτυξη όλων</string>
+  <string name="sqlite_open">Περιήγηση στη βάση δεδομένων SQLite</string>
+  <string name="sqlite_tables">Πίνακες</string>
+  <string name="sqlite_schema">Σχήμα</string>
+  <string name="sqlite_empty">Δεν υπάρχουν γραμμές</string>
+  <string name="git_open">Προβολή αποθετηρίου Git</string>
+  <string name="git_status">Αλλαγές</string>
+  <string name="git_log">Υποβολές</string>
+  <string name="git_clean">Δεν υπάρχουν τοπικές αλλαγές</string>
+  <string name="git_staged">Έτοιμο για υποβολή</string>
+  <string name="git_untracked">Δεν παρακολουθείται</string>
+  <string name="git_diff_limit">Η αλλαγή είναι πολύ μεγάλη για προεπισκόπηση.</string>
+</resources>

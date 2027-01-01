@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">फोल्डरचे स्नॅपशॉट</string>
+  <string name="snapshot_save">स्नॅपशॉट</string>
+  <string name="version_save">आता बॅकअप घ्या</string>
+  <string name="version_daily">दररोज बॅकअप · शेवटचे ७ ठेवा</string>
+  <string name="version_help">«जलद कृती» मध्ये फोल्डर निवडा. स्नॅपशॉटमध्ये दिसणाऱ्या फाइल आणि बदलांची नोंद ठेवली जाते. बॅकअप घेतल्यावर या डिव्हाइसवर वैयक्तिक प्रतीही सेव्ह होतात. अ‍ॅप अनइंस्टॉल केल्यावर त्या मिटतात.</string>
+  <string name="version_delta">मागील स्नॅपशॉटनंतरचे बदल</string>
+  <string name="version_failed">फोल्डर, परवानग्या आणि मोकळी जागा तपासा.</string>
+  <string name="version_restore">प्रत रिस्टोअर करा</string>
+</resources>

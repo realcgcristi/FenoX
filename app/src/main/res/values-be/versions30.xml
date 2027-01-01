@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Здымкі стану папкі</string>
+  <string name="snapshot_save">Здымак</string>
+  <string name="version_save">Стварыць рэзервовую копію зараз</string>
+  <string name="version_daily">Штодзённыя копіі · захоўваць апошнія 7</string>
+  <string name="version_help">Выберыце папку ў раздзеле «Хуткія дзеянні». Здымкі адсочваюць бачныя файлы і змены. Рэзервовыя копіі таксама захоўваюць прыватныя асобнікі на гэтай прыладзе. Пры выдаленні праграмы яны выдаляюцца.</string>
+  <string name="version_delta">Змены з папярэдняга здымка</string>
+  <string name="version_failed">Праверце папку, дазволы і вольнае месца.</string>
+  <string name="version_restore">Аднавіць копію</string>
+</resources>

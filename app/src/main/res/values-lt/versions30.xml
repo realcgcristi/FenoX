@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Aplanko momentinės kopijos</string>
+  <string name="snapshot_save">Momentinė kopija</string>
+  <string name="version_save">Kurti atsarginę kopiją dabar</string>
+  <string name="version_daily">Kasdienė kopija · saugoti paskutines 7</string>
+  <string name="version_help">Skiltyje „Spartieji veiksmai“ pasirinkite aplanką. Momentinės kopijos fiksuoja matomus failus ir pakeitimus. Atsarginės kopijos taip pat saugo privačias kopijas šiame įrenginyje. Pašalinus programą jos ištrinamos.</string>
+  <string name="version_delta">Pakeitimai nuo ankstesnės kopijos</string>
+  <string name="version_failed">Patikrinkite aplanką, leidimus ir laisvą vietą.</string>
+  <string name="version_restore">Atkurti kopiją</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Tiedostojen automatisointi</string>
+  <string name="automation_hint">Kopioi yhden kansion uudet ja muuttuneet tiedostot. Alikansiot, piilotiedostot ja viimeisen minuutin aikana muuttuneet tiedostot ohitetaan. Ajastetut toiminnot eivät koskaan siirrä tai korvaa alkuperäisiä.</string>
+  <string name="automation_conflict">Valitse erilliset kansiot. Ajastetun toiminnon tulosta ei voi ohjata takaisin toiseen sääntöön.</string>
+  <string name="automation_run">Suorita nyt</string>
+  <string name="automation_source">Lähdekansio</string>
+  <string name="automation_target">Kohdekansio</string>
+  <string name="automation_preview">Tarkista osumat</string>
+  <string name="automation_save">Tallenna sääntö</string>
+  <string name="shelf_title">Tiedostohylly</string>
+  <string name="shelf_add">Lisää hyllylle</string>
+  <string name="shelf_hint">Kokoa eri kansioiden tiedostoja myöhempää käyttöä varten. Kun poistat ne hyllyltä, tiedostot jäävät paikoilleen.</string>
+  <string name="receipts_export">Vie siirtohistoria</string>
+</resources>

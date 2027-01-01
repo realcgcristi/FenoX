@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ਫ਼ਾਈਲਾਂ ਦੀ ਸਮਾਂ-ਰੇਖਾ</string>
+    <string name="forecast_full">ਸਟੋਰੇਜ ਭਰਨ ਦੀ ਅਨੁਮਾਨਿਤ ਤਾਰੀਖ</string>
+    <string name="forecast_minimum">ਅਨੁਮਾਨ ਲਈ ਘੱਟੋ-ਘੱਟ 48 ਘੰਟਿਆਂ ਦੇ ਅਰਸੇ ਵਿੱਚ 3 ਵੱਖਰੇ ਦਿਨਾਂ ’ਤੇ ਸਕੈਨ ਲੋੜੀਂਦੇ ਹਨ।</string>
+    <string name="forecast_stable">ਸਟੋਰੇਜ ਦੀ ਵਰਤੋਂ ਲਗਾਤਾਰ ਨਹੀਂ ਵਧ ਰਹੀ</string>
+    <string name="forecast_limit">ਵੱਧ ਤੋਂ ਵੱਧ 90 ਦਿਨਾਂ ਦੇ ਸਕੈਨਾਂ ’ਤੇ ਆਧਾਰਿਤ। ਵਰਤੋਂ ਦੇ ਨਾਲ ਅਨੁਮਾਨ ਬਦਲਦਾ ਹੈ।</string>
+</resources>

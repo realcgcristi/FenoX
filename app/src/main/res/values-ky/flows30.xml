@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Файл иштерин автоматташтыруу</string>
+  <string name="automation_hint">Бир папкадан жаңы жана өзгөргөн файлдарды көчүрүңүз. Ички папкалар, жашыруун жана акыркы мүнөттө өзгөргөн файлдар өткөрүлөт. Пландалган аракеттер түп нускаларды жылдырбайт же алмаштырбайт.</string>
+  <string name="automation_conflict">Өзүнчө папкаларды тандаңыз. Пландалган аракеттин натыйжасын башка эрежеге кайра жөнөтүүгө болбойт.</string>
+  <string name="automation_run">Азыр иштетүү</string>
+  <string name="automation_source">Булак папка</string>
+  <string name="automation_target">Натыйжа папкасы</string>
+  <string name="automation_preview">Дал келгендерди кароо</string>
+  <string name="automation_save">Эрежени сактоо</string>
+  <string name="shelf_title">Файл текчеси</string>
+  <string name="shelf_add">Текчеге кошуу</string>
+  <string name="shelf_hint">Ар кайсы папкалардагы файлдарды кийин колдонуу үчүн чогуу кармаңыз. Текчеден алынганда файлдар өз ордунда калат.</string>
+  <string name="receipts_export">Өткөрүү таржымалын экспорттоо</string>
+</resources>

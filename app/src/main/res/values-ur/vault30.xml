@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">رمز کردہ تجوری</string>
+  <string name="vault_copy">تجوری میں کاپی کریں</string>
+  <string name="vault_unlock">تجوری کا لاک کھولیں</string>
+  <string name="vault_lock">تجوری لاک کریں</string>
+  <string name="vault_info">اسکرین لاک ان رمز کردہ نقول کو محفوظ رکھتا ہے۔ اصل فائلیں اپنی جگہ رہتی ہیں۔ اسکرین لاک ہٹانے، ایپ کا ڈیٹا صاف کرنے یا FenoX اَن انسٹال کرنے سے پہلے ایک نقل ایکسپورٹ کریں۔</string>
+  <string name="vault_screen">پہلے Android کی ترتیبات میں محفوظ اسکرین لاک لگائیں۔</string>
+  <string name="vault_failed">تجوری نہیں کھل سکی یا یہ کارروائی مکمل نہیں ہو سکی۔ اسکرین لاک اور دستیاب جگہ چیک کریں۔</string>
+  <string name="vault_export">بغیر رمزکاری کے نقل ایکسپورٹ کریں</string>
+</resources>

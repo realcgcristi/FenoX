@@ -1,0 +1,4 @@
+<resources>
+    <string name="compare_files">Сравнить файлы</string>
+    <string name="metadata_inspector">Проверить метаданные</string>
+</resources>

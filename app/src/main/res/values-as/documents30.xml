@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">নথিপত্ৰ পঢ়ক</string>
+    <string name="document_limit">এই নথিপত্ৰখন পূৰ্বদৰ্শনৰ বাবে অতি ডাঙৰ।</string>
+    <string name="document_header">প্ৰথম শাৰীটো শিৰোনাম হিচাপে ৰাখক</string>
+    <string name="pdf_forms">প্ৰপত্ৰ পূৰণ কৰক</string>
+    <string name="pdf_no_forms">এই PDF-ত সম্পাদনা কৰিব পৰা কোনো সমৰ্থিত ক্ষেত্ৰ নাই।</string>
+    <string name="pdf_redaction">PDF-ৰ অংশ ঢাকক</string>
+    <string name="pdf_redact_hint">গোপনীয় অংশৰ ওপৰেৰে টানক। প্ৰতিলিপিত কেৱল পৃষ্ঠাৰ ছবিবোৰ থাকিব আৰু চিহ্নিত অংশবোৰ স্থায়ীভাৱে ক’লা কৰি দিয়া হ’ব।</string>
+    <string name="scan_cleanup">স্কেন পৰিষ্কাৰ কৰক</string>
+    <string name="scan_shadows">ছাঁ আঁতৰাওক</string>
+    <string name="scan_ink">ক’লা-বগা</string>
+    <string name="scan_all">সকলো পৃষ্ঠাত এই ফিল্টাৰ প্ৰয়োগ কৰক</string>
+</resources>

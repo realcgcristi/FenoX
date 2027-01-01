@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ไทม์ไลน์ไฟล์</string>
+    <string name="forecast_full">วันที่คาดว่าพื้นที่จัดเก็บจะเต็ม</string>
+    <string name="forecast_minimum">ต้องสแกน 3 วันแยกกันโดยครอบคลุมอย่างน้อย 48 ชั่วโมงจึงจะคาดการณ์ได้</string>
+    <string name="forecast_stable">การใช้พื้นที่จัดเก็บไม่ได้เพิ่มขึ้นอย่างต่อเนื่อง</string>
+    <string name="forecast_limit">อิงจากการสแกนสูงสุด 90 วัน ค่าประมาณจะเปลี่ยนไปตามการใช้งาน</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">ຕົວແກ້ໄຂຮູບແບບ</string>
+    <string name="style_preview">ລອງໃຊ້ຮູບແບບນີ້</string>
+    <string name="style_import">ນຳເຂົ້າຮູບແບບ</string>
+    <string name="style_export">ສົ່ງອອກຮູບແບບ</string>
+    <string name="style_file_error">ເປີດ ຫຼື ບັນທຶກຮູບແບບນີ້ບໍ່ໄດ້. ກວດໄຟລ໌ແລ້ວລອງໃໝ່.</string>
+</resources>

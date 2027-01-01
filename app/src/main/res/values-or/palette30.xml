@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">ଦ୍ରୁତ କାର୍ଯ୍ୟ ପାଇଁ ସ୍କ୍ରିନ୍‌ର ଉପର ଅଧାରୁ ଦୁଇ ଆଙ୍ଗୁଠିରେ ତଳକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ। ତଳେ ଏକ ସର୍ଟକଟ୍ ଟାପ୍ କରି Ctrl କିମ୍ବା Alt ସହ ଅକ୍ଷର ବା ଅଙ୍କ ଦବାନ୍ତୁ କିମ୍ବା ଫଙ୍କସନ୍ କୀ ଦବାନ୍ତୁ।</string>
+    <string name="key_conflict">ସର୍ଟକଟ୍ ବ୍ୟବହୃତ ହେଉଛି କିମ୍ବା ସମର୍ଥିତ ନୁହେଁ। ଅନ୍ୟ ସଂଯୋଗ ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="key_reset">କୀବୋର୍ଡ ସର୍ଟକଟ୍ ରିସେଟ୍ କରନ୍ତୁ</string>
+    <string name="reach_mode">ଗୋଟିଏ ହାତ ମୋଡ୍</string>
+    <string name="all_results">ସମସ୍ତ ଫାଇଲ୍‌ରେ “%1$s” ଖୋଜନ୍ତୁ</string>
+</resources>

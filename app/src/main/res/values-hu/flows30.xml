@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Fájlműveletek automatizálása</string>
+  <string name="automation_hint">Másold egy mappa új és módosult fájljait. Az almappák, a rejtett fájlok és az utolsó percben módosult fájlok kimaradnak. Az ütemezett műveletek sosem helyezik át vagy írják felül az eredetiket.</string>
+  <string name="automation_conflict">Válassz külön mappákat. Az ütemezett művelet eredménye nem vezethető vissza másik szabályba.</string>
+  <string name="automation_run">Futtatás most</string>
+  <string name="automation_source">Forrásmappa</string>
+  <string name="automation_target">Kimeneti mappa</string>
+  <string name="automation_preview">Találatok áttekintése</string>
+  <string name="automation_save">Szabály mentése</string>
+  <string name="shelf_title">Fájlpolc</string>
+  <string name="shelf_add">Hozzáadás a polchoz</string>
+  <string name="shelf_hint">Gyűjts különböző mappákból fájlokat későbbre. A polcról eltávolítva az eredeti helyükön maradnak.</string>
+  <string name="receipts_export">Átviteli előzmények exportálása</string>
+</resources>

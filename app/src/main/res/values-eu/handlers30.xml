@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Fitxategietarako aplikazioak</string>
+  <string name="handler_always">Ireki beti .%1$s fitxategiak aplikazio honekin</string>
+  <string name="handler_type">MIME mota</string>
+  <string name="handler_help">Erabili instalatutako Android aplikazioak beste fitxategi mota batzuk irekitzeko. Irekitzen duzun fitxategia soilik partekatzen da, irakurtzeko baimenarekin.</string>
+  <string name="drag_tip">Eduki sakatuta hautatutako elementuen kopurua eta arrastatu karpeta edo fitxa batera. Itxaron pixka bat irekitzeko. Eduki sakatuta bidearen zati bat inguruko karpetak ikusteko.</string>
+</resources>

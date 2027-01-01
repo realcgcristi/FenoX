@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">文件夹快照</string>
+  <string name="snapshot_save">快照</string>
+  <string name="version_save">立即备份</string>
+  <string name="version_daily">每天备份 · 保留最近 7 份</string>
+  <string name="version_help">在“快捷操作”中选择文件夹。快照会记录可见文件及其变化。备份还会在此设备上保存私有副本。卸载应用会删除这些副本。</string>
+  <string name="version_delta">与上次相比的变化</string>
+  <string name="version_failed">请检查文件夹、权限和可用空间。</string>
+  <string name="version_restore">恢复副本</string>
+</resources>

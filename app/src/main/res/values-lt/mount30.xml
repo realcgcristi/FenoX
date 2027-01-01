@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Prijungti archyvai</string>
+  <string name="mount_archive">Prijungti „Android“ failų parinkiklyje</string>
+  <string name="mount_hint">Rodykite vieną nešifruotą archyvą kaip tik skaitomą aplanką „Android“ failų parinkiklyje. Išskleidžiami tik atidaromi failai. Archyvą galite bet kada čia atjungti.</string>
+  <string name="unmount_archive">Atjungti</string>
+</resources>

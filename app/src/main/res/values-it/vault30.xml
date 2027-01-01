@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Cassaforte crittografata</string>
+  <string name="vault_copy">Copia nella cassaforte</string>
+  <string name="vault_unlock">Sblocca cassaforte</string>
+  <string name="vault_lock">Blocca cassaforte</string>
+  <string name="vault_info">Il blocco schermo protegge queste copie crittografate. Gli originali rimangono al loro posto. Esporta una copia prima di rimuovere il blocco schermo, cancellare i dati dell’app o disinstallare FenoX.</string>
+  <string name="vault_screen">Prima imposta un blocco schermo sicuro nelle impostazioni di Android.</string>
+  <string name="vault_failed">Impossibile aprire la cassaforte o completare l’operazione. Controlla il blocco schermo e lo spazio disponibile.</string>
+  <string name="vault_export">Esporta copia non crittografata</string>
+</resources>

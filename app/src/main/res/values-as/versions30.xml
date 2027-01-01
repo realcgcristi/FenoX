@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ফ’ল্ডাৰৰ স্নেপশ্বটসমূহ</string>
+  <string name="snapshot_save">স্নেপশ্বট</string>
+  <string name="version_save">এতিয়াই বেকআপ লওক</string>
+  <string name="version_daily">দৈনিক বেকআপ · শেষৰ ৭টা ৰাখক</string>
+  <string name="version_help">«দ্ৰুত কাৰ্য্য»ত এটা ফ’ল্ডাৰ বাছক। স্নেপশ্বটে দেখা পোৱা ফাইল আৰু পৰিৱৰ্তনৰ তথ্য ৰাখে। বেকআপে এই ডিভাইচত ব্যক্তিগত প্ৰতিলিপিও ৰাখে। এপটো আনইনষ্টল কৰিলে সেইবোৰ মচি যায়।</string>
+  <string name="version_delta">আগৰ স্নেপশ্বটৰ পিছৰ পৰিৱৰ্তন</string>
+  <string name="version_failed">ফ’ল্ডাৰ, অনুমতি আৰু খালী ঠাই পৰীক্ষা কৰক।</string>
+  <string name="version_restore">এটা প্ৰতিলিপি পুনৰুদ্ধাৰ কৰক</string>
+</resources>

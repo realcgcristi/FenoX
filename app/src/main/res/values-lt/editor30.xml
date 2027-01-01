@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Atverti rengyklės kortelėse</string>
+  <string name="editor_add">Atverti kitą failą</string>
+  <string name="editor_split">Padalyti rengyklę</string>
+  <string name="editor_minimap">Mažasis žemėlapis</string>
+  <string name="editor_fold">Suskleisti kodą</string>
+  <string name="editor_unfold">Išskleisti viską</string>
+  <string name="sqlite_open">Naršyti „SQLite“ duomenų bazę</string>
+  <string name="sqlite_tables">Lentelės</string>
+  <string name="sqlite_schema">Schema</string>
+  <string name="sqlite_empty">Nėra eilučių</string>
+  <string name="git_open">Peržiūrėti „Git“ saugyklą</string>
+  <string name="git_status">Pakeitimai</string>
+  <string name="git_log">Patvirtinimai</string>
+  <string name="git_clean">Vietinių pakeitimų nėra</string>
+  <string name="git_staged">Paruošta patvirtinti</string>
+  <string name="git_untracked">Nesekama</string>
+  <string name="git_diff_limit">Pakeitimas per didelis peržiūrai.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Apps para tipos de arquivo</string>
+  <string name="handler_always">Sempre abrir arquivos .%1$s com este app</string>
+  <string name="handler_type">Tipo MIME</string>
+  <string name="handler_help">Use os apps Android instalados para abrir outros tipos de arquivo. Apenas o arquivo aberto é compartilhado, com acesso somente para leitura.</string>
+  <string name="drag_tip">Toque e segure o número de itens selecionados e arraste-o para uma pasta ou aba. Aguarde um instante para abri-la. Toque e segure uma parte do caminho para ver pastas próximas.</string>
+</resources>

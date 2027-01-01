@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">گاوصندوق رمزگذاری‌شده</string>
+  <string name="vault_copy">کپی در گاوصندوق</string>
+  <string name="vault_unlock">باز کردن قفل گاوصندوق</string>
+  <string name="vault_lock">قفل کردن گاوصندوق</string>
+  <string name="vault_info">قفل صفحه از این نسخه‌های رمزگذاری‌شده محافظت می‌کند. فایل‌های اصلی در جای خود می‌مانند. پیش از برداشتن قفل صفحه، پاک کردن داده‌های برنامه یا حذف نصب FenoX، از فایل‌ها یک نسخه صادر کنید.</string>
+  <string name="vault_screen">ابتدا در تنظیمات Android قفل صفحهٔ امنی تنظیم کنید.</string>
+  <string name="vault_failed">باز کردن گاوصندوق یا تکمیل این عملیات ممکن نشد. قفل صفحه و فضای خالی را بررسی کنید.</string>
+  <string name="vault_export">صدور نسخهٔ رمزگذاری‌نشده</string>
+</resources>

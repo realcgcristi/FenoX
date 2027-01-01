@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="compare_files">Compare files</string>
+    <string name="metadata_inspector">Inspect metadata</string>
+</resources>

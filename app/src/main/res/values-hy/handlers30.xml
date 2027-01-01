@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Ֆայլեր բացող հավելվածներ</string>
+  <string name="handler_always">.%1$s ֆայլերը միշտ բացել այս հավելվածով</string>
+  <string name="handler_type">MIME տեսակ</string>
+  <string name="handler_help">Ֆայլերի այլ տեսակների համար օգտագործեք տեղադրված Android հավելվածները։ Միայն բացված ֆայլն է հասանելի և միայն կարդալու համար։</string>
+  <string name="drag_tip">Սեղմած պահեք ընտրվածների քանակը և քաշեք պանակի կամ ներդիրի վրա։ Մի պահ սպասեք, որ այն բացվի։ Սեղմած պահեք ուղու մի մասը՝ հարևան պանակները տեսնելու համար։</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Lưu khung hình</string>
+    <string name="video_gif">Ảnh GIF động</string>
+    <string name="video_sheet">Bảng ảnh thu nhỏ</string>
+    <string name="video_similar">Video tương tự</string>
+    <string name="video_sample">So sánh khung hình</string>
+    <string name="video_review">Xem lại các video này trước khi xóa bất cứ nội dung nào</string>
+    <string name="video_frames">Khung hình</string>
+    <string name="video_rate">Khung hình mỗi giây</string>
+    <string name="concept_search">Tìm theo ý nghĩa</string>
+    <string name="concept_index">Lập chỉ mục thư mục</string>
+    <string name="concept_help">Tìm ảnh và văn bản theo chủ đề. Chỉ mục được lưu trên thiết bị này.</string>
+</resources>

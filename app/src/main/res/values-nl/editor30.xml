@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Openen in editortabbladen</string>
+  <string name="editor_add">Nog een bestand openen</string>
+  <string name="editor_split">Editor splitsen</string>
+  <string name="editor_minimap">Minikaart</string>
+  <string name="editor_fold">Code invouwen</string>
+  <string name="editor_unfold">Alles uitvouwen</string>
+  <string name="sqlite_open">Door SQLite-database bladeren</string>
+  <string name="sqlite_tables">Tabellen</string>
+  <string name="sqlite_schema">Schema</string>
+  <string name="sqlite_empty">Geen rijen</string>
+  <string name="git_open">Git-opslagplaats bekijken</string>
+  <string name="git_status">Wijzigingen</string>
+  <string name="git_log">Commits</string>
+  <string name="git_clean">Geen lokale wijzigingen</string>
+  <string name="git_staged">Klaar voor commit</string>
+  <string name="git_untracked">Niet gevolgd</string>
+  <string name="git_diff_limit">Deze wijziging is te groot voor een voorbeeld.</string>
+</resources>

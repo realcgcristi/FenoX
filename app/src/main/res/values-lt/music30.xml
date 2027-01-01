@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekvalaizeris ir A-B kartojimas</string>
+    <string name="eq_none">Šiam garso seansui ekvalaizeris nepasiekiamas. Pradėkite leisti arba išbandykite kitą garso išvestį.</string>
+    <string name="gain_reduce">ReplayGain · pritildyti garsius takelius</string>
+    <string name="waveform">Bangos forma</string>
+    <string name="waveform_error">Nepavyko nuskaityti šio įrašo bangos formos.</string>
+    <string name="subtitle_time">Subtitrų laikas sekundėmis</string>
+</resources>

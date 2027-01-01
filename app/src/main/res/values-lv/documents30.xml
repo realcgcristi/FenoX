@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Dokumentu lasītājs</string>
+    <string name="document_limit">Dokuments ir pārāk liels priekšskatījumam.</string>
+    <string name="document_header">Saglabāt pirmo rindu kā galveni</string>
+    <string name="pdf_forms">Aizpildīt veidlapas</string>
+    <string name="pdf_no_forms">Šajā PDF failā nav atbalstītu rediģējamu lauku.</string>
+    <string name="pdf_redaction">Aizklāt PDF datus</string>
+    <string name="pdf_redact_hint">Velciet pāri sensitīvajiem apgabaliem. Kopijā būs tikai lapu attēli, kuros atzīmētie apgabali būs neatgriezeniski aizklāti melnā krāsā.</string>
+    <string name="scan_cleanup">Notīrīt skenējumu</string>
+    <string name="scan_shadows">Noņemt ēnas</string>
+    <string name="scan_ink">Melnbalts</string>
+    <string name="scan_all">Lietot šo filtru visām lapām</string>
+</resources>

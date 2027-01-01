@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">문서 뷰어</string>
+    <string name="document_limit">문서가 너무 커서 미리 볼 수 없습니다.</string>
+    <string name="document_header">첫 행을 머리글로 유지</string>
+    <string name="pdf_forms">양식 작성</string>
+    <string name="pdf_no_forms">이 PDF에 편집을 지원하는 필드가 없습니다.</string>
+    <string name="pdf_redaction">PDF 정보 가리기</string>
+    <string name="pdf_redact_hint">민감한 영역을 드래그하세요. 사본에는 페이지 이미지만 포함되며 표시한 영역은 복구할 수 없도록 검은색으로 가려집니다.</string>
+    <string name="scan_cleanup">스캔 이미지 보정</string>
+    <string name="scan_shadows">그림자 제거</string>
+    <string name="scan_ink">흑백</string>
+    <string name="scan_all">모든 페이지에 이 필터 적용</string>
+</resources>

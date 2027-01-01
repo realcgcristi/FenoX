@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Izenačevalnik in ponavljanje A-B</string>
+    <string name="eq_none">Izenačevalnik za to zvočno sejo ni na voljo. Zaženite predvajanje ali poskusite z drugim izhodom.</string>
+    <string name="gain_reduce">ReplayGain · utišaj glasne skladbe</string>
+    <string name="waveform">Valovna oblika</string>
+    <string name="waveform_error">Valovne oblike tega posnetka ni mogoče prebrati.</string>
+    <string name="subtitle_time">Časi podnapisov v sekundah</string>
+</resources>

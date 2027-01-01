@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Save frame</string>
+    <string name="video_gif">Animated GIF</string>
+    <string name="video_sheet">Contact sheet</string>
+    <string name="video_similar">Similar videos</string>
+    <string name="video_sample">Compare frames</string>
+    <string name="video_review">Review these videos before removing anything</string>
+    <string name="video_frames">Frames</string>
+    <string name="video_rate">Frames per second</string>
+    <string name="concept_search">Search by meaning</string>
+    <string name="concept_index">Index folder</string>
+    <string name="concept_help">Find photos and text by topic. The index stays on this device.</string>
+</resources>

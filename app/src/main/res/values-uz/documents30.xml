@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Hujjat oʻquvchi</string>
+    <string name="document_limit">Bu hujjat oldindan koʻrish uchun juda katta.</string>
+    <string name="document_header">Birinchi qatorni sarlavha sifatida saqlash</string>
+    <string name="pdf_forms">Shakllarni toʻldirish</string>
+    <string name="pdf_no_forms">Bu PDF faylda tahrirlash uchun qoʻllab-quvvatlanadigan maydonlar yoʻq.</string>
+    <string name="pdf_redaction">PDF fayldagi maʼlumotlarni yashirish</string>
+    <string name="pdf_redact_hint">Maxfiy joylar ustidan barmogʻingizni yurgizing. Nusxada faqat sahifalar rasmlari qoladi, belgilangan joylar esa butunlay qoraytiriladi.</string>
+    <string name="scan_cleanup">Skanerlangan rasmni tozalash</string>
+    <string name="scan_shadows">Soyalarni olib tashlash</string>
+    <string name="scan_ink">Oq-qora</string>
+    <string name="scan_all">Bu filtrni barcha sahifalarga qoʻllash</string>
+</resources>

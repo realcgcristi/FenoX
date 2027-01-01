@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Rýchle akcie zobrazíte potiahnutím dvoma prstami nadol z hornej polovice obrazovky. Klepnite na skratku nižšie a potom stlačte Ctrl alebo Alt s písmenom či číslicou alebo funkčný kláves.</string>
+    <string name="key_conflict">Skratka sa už používa alebo nie je podporovaná. Skúste inú kombináciu.</string>
+    <string name="key_reset">Obnoviť klávesové skratky</string>
+    <string name="reach_mode">Režim jednej ruky</string>
+    <string name="all_results">Hľadať „%1$s“ vo všetkých súboroch</string>
+</resources>

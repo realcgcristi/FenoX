@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Шифрленген сейф</string>
+  <string name="vault_copy">Сейфке көчүрүү</string>
+  <string name="vault_unlock">Сейфтин кулпусун ачуу</string>
+  <string name="vault_lock">Сейфти кулпулоо</string>
+  <string name="vault_info">Бул шифрленген көчүрмөлөрдү экран кулпусу коргойт. Түпнускалар өз ордунда калат. Экран кулпусун алып салуудан, колдонмонун дайындарын тазалоодон же FenoX колдонмосун чыгарып салуудан мурун көчүрмөнү экспорттоңуз.</string>
+  <string name="vault_screen">Адегенде Android жөндөөлөрүндө коопсуз экран кулпусун коюңуз.</string>
+  <string name="vault_failed">Сейфти ачуу же аракетти бүтүрүү мүмкүн болгон жок. Экран кулпусун жана бош орунду текшериңиз.</string>
+  <string name="vault_export">Шифрленбеген көчүрмөнү экспорттоо</string>
+</resources>

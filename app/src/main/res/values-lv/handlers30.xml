@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Lietotnes failu tipiem</string>
+  <string name="handler_always">Vienmēr atvērt .%1$s failus ar šo lietotni</string>
+  <string name="handler_type">MIME tips</string>
+  <string name="handler_help">Citiem failu tipiem izmantojiet instalētās Android lietotnes. Tiek kopīgots tikai atvērtais fails ar lasīšanas tiesībām.</string>
+  <string name="drag_tip">Turiet nospiestu atlasīto vienumu skaitu un velciet to uz mapi vai cilni. Lai atvērtu, brīdi uzgaidiet. Turiet nospiestu ceļa daļu, lai skatītu tuvējās mapes.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Χρονολόγιο αρχείων</string>
+    <string name="forecast_full">Εκτιμώμενη ημερομηνία πλήρωσης</string>
+    <string name="forecast_minimum">Η πρόβλεψη απαιτεί σαρώσεις σε 3 ημέρες που καλύπτουν τουλάχιστον 48 ώρες.</string>
+    <string name="forecast_stable">Δεν αυξάνεται σταθερά η χρήση χώρου</string>
+    <string name="forecast_limit">Με βάση σαρώσεις έως και 90 ημερών. Η εκτίμηση αλλάζει ανάλογα με τη χρήση.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Urejevalnik tem</string>
+    <string name="style_preview">Preizkusi to temo</string>
+    <string name="style_import">Uvozi temo</string>
+    <string name="style_export">Izvozi temo</string>
+    <string name="style_file_error">Teme ni bilo mogoče odpreti ali shraniti. Preverite datoteko in poskusite znova.</string>
+</resources>

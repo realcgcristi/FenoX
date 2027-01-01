@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Instantanee ale dosarului</string>
+  <string name="snapshot_save">Instantaneu</string>
+  <string name="version_save">Fă o copie de siguranță acum</string>
+  <string name="version_daily">Copie zilnică · păstrează ultimele 7</string>
+  <string name="version_help">Alege un dosar din „Acțiuni rapide”. Instantaneele urmăresc fișierele vizibile și modificările. Copiile de siguranță includ și copii private pe acest dispozitiv. Dezinstalarea aplicației le șterge.</string>
+  <string name="version_delta">Modificări de la ultimul instantaneu</string>
+  <string name="version_failed">Verifică dosarul, permisiunile și spațiul liber.</string>
+  <string name="version_restore">Restaurează o copie</string>
+</resources>

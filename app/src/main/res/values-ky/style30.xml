@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Темаларды түзөткүч</string>
+    <string name="style_preview">Бул теманы сынап көрүү</string>
+    <string name="style_import">Теманы импорттоо</string>
+    <string name="style_export">Теманы экспорттоо</string>
+    <string name="style_file_error">Теманы ачуу же сактоо мүмкүн болбоду. Файлды текшерип, кайра аракет кылыңыз.</string>
+</resources>

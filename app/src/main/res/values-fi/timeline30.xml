@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Tiedostojen aikajana</string>
+    <string name="forecast_full">Arvioitu täyttymispäivä</string>
+    <string name="forecast_minimum">Ennuste vaatii tarkistukset 3 päivänä vähintään 48 tunnin ajalta.</string>
+    <string name="forecast_stable">Tallennustilan käyttö ei kasva jatkuvasti</string>
+    <string name="forecast_limit">Perustuu enintään 90 päivän tarkistuksiin. Arvio muuttuu käytön mukaan.</string>
+</resources>

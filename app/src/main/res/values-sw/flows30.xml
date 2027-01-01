@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Otomatiki ya faili</string>
+  <string name="automation_hint">Nakili faili mpya na zilizobadilishwa kutoka folda moja. Folda ndogo, faili zilizofichwa na zilizobadilishwa katika dakika iliyopita hurukwa. Vitendo vilivyoratibiwa havihamishi wala kubadilisha faili asili.</string>
+  <string name="automation_conflict">Chagua folda tofauti. Matokeo ya kitendo kilichoratibiwa hayawezi kurudishwa kwenye kanuni nyingine.</string>
+  <string name="automation_run">Endesha sasa</string>
+  <string name="automation_source">Folda chanzo</string>
+  <string name="automation_target">Folda lengwa</string>
+  <string name="automation_preview">Kagua zinazolingana</string>
+  <string name="automation_save">Hifadhi kanuni</string>
+  <string name="shelf_title">Rafu ya faili</string>
+  <string name="shelf_add">Ongeza kwenye rafu</string>
+  <string name="shelf_hint">Kusanya faili kutoka folda tofauti kwa matumizi ya baadaye. Ukiziondoa kwenye rafu, faili hubaki mahali pake.</string>
+  <string name="receipts_export">Hamisha historia ya uhamishaji</string>
+</resources>

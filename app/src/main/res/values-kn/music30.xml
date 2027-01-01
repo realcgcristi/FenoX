@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ಈಕ್ವಲೈಜರ್ ಮತ್ತು A-B ಪುನರಾವರ್ತನೆ</string>
+    <string name="eq_none">ಈ ಆಡಿಯೊ ಸೆಶನ್‌ಗೆ ಈಕ್ವಲೈಜರ್ ಲಭ್ಯವಿಲ್ಲ. ಪ್ಲೇಬ್ಯಾಕ್ ಪ್ರಾರಂಭಿಸಿ ಅಥವಾ ಬೇರೆ ಔಟ್‌ಪುಟ್ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gain_reduce">ReplayGain · ಜೋರಾಗಿರುವ ಟ್ರ್ಯಾಕ್‌ಗಳ ಧ್ವನಿ ಕಡಿಮೆ ಮಾಡಿ</string>
+    <string name="waveform">ತರಂಗ ರೂಪ</string>
+    <string name="waveform_error">ಈ ರೆಕಾರ್ಡಿಂಗ್‌ನ ತರಂಗ ರೂಪವನ್ನು ಓದಲಾಗಲಿಲ್ಲ.</string>
+    <string name="subtitle_time">ಉಪಶೀರ್ಷಿಕೆಗಳ ಸಮಯ ಸೆಕೆಂಡುಗಳಲ್ಲಿ</string>
+</resources>

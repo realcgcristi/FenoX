@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Apper for filtyper</string>
+  <string name="handler_always">Åpne alltid .%1$s-filer med denne appen</string>
+  <string name="handler_type">MIME-type</string>
+  <string name="handler_help">Bruk installerte Android-apper for andre filtyper. Bare filen du åpner, deles med lesetilgang.</string>
+  <string name="drag_tip">Hold fingeren på antallet valgte elementer og dra det til en mappe eller fane. Vent litt for å åpne den. Hold fingeren på en del av banen for å se nærliggende mapper.</string>
+</resources>

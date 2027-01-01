@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">დაშიფრული საცავი</string>
+  <string name="vault_copy">საცავში კოპირება</string>
+  <string name="vault_unlock">საცავის განბლოკვა</string>
+  <string name="vault_lock">საცავის დაბლოკვა</string>
+  <string name="vault_info">ეკრანის დაბლოკვა იცავს ამ დაშიფრულ ასლებს. ორიგინალები ადგილზე რჩება. ეკრანის დაბლოკვის გამორთვამდე, აპის მონაცემების გასუფთავებამდე ან FenoX-ის წაშლამდე გაიტანეთ ასლი.</string>
+  <string name="vault_screen">ჯერ Android-ის პარამეტრებში დააყენეთ ეკრანის უსაფრთხო დაბლოკვა.</string>
+  <string name="vault_failed">საცავის გახსნა ან მოქმედების დასრულება ვერ მოხერხდა. შეამოწმეთ ეკრანის დაბლოკვა და თავისუფალი ადგილი.</string>
+  <string name="vault_export">დაუშიფრავი ასლის ექსპორტი</string>
+</resources>

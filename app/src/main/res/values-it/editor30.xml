@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Apri nelle schede dell’editor</string>
+  <string name="editor_add">Apri un altro file</string>
+  <string name="editor_split">Dividi editor</string>
+  <string name="editor_minimap">Minimappa</string>
+  <string name="editor_fold">Comprimi codice</string>
+  <string name="editor_unfold">Espandi tutto</string>
+  <string name="sqlite_open">Esplora database SQLite</string>
+  <string name="sqlite_tables">Tabelle</string>
+  <string name="sqlite_schema">Schema</string>
+  <string name="sqlite_empty">Nessuna riga</string>
+  <string name="git_open">Visualizza repository Git</string>
+  <string name="git_status">Modifiche</string>
+  <string name="git_log">Commit</string>
+  <string name="git_clean">Nessuna modifica locale</string>
+  <string name="git_staged">Nell’area di staging</string>
+  <string name="git_untracked">Non tracciato</string>
+  <string name="git_diff_limit">La modifica è troppo grande per l’anteprima.</string>
+</resources>

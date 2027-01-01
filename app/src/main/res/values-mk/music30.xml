@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Еквилајзер и повторување A-B</string>
+    <string name="eq_none">Нема еквилајзер за оваа аудиосесија. Почнете со репродукција или пробајте друг излез.</string>
+    <string name="gain_reduce">ReplayGain · намали ја јачината на гласните песни</string>
+    <string name="waveform">Бранова форма</string>
+    <string name="waveform_error">Брановата форма на оваа снимка не може да се прочита.</string>
+    <string name="subtitle_time">Времиња на титловите во секунди</string>
+</resources>

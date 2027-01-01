@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Аўтаматызацыя працы з файламі</string>
+  <string name="automation_hint">Капіруйце новыя і змененыя файлы з адной папкі. Укладзеныя папкі, схаваныя файлы і файлы, змененыя за апошнюю хвіліну, прапускаюцца. Запланаваныя дзеянні ніколі не перамяшчаюць і не замяняюць арыгіналы.</string>
+  <string name="automation_conflict">Выберыце асобныя папкі. Вынік запланаванага дзеяння нельга перадаваць назад у іншае правіла.</string>
+  <string name="automation_run">Запусціць зараз</string>
+  <string name="automation_source">Зыходная папка</string>
+  <string name="automation_target">Мэтавая папка</string>
+  <string name="automation_preview">Праглядзець супадзенні</string>
+  <string name="automation_save">Захаваць правіла</string>
+  <string name="shelf_title">Паліца файлаў</string>
+  <string name="shelf_add">Дадаць на паліцу</string>
+  <string name="shelf_hint">Збярыце файлы з розных папак разам на потым. Калі прыбраць іх з паліцы, файлы застануцца на месцы.</string>
+  <string name="receipts_export">Экспартаваць гісторыю перадач</string>
+</resources>

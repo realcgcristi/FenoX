@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Karpetaren argazkiak</string>
+  <string name="snapshot_save">Uneko argazkia</string>
+  <string name="version_save">Egin babeskopia orain</string>
+  <string name="version_daily">Eguneko babeskopia · gorde azken 7ak</string>
+  <string name="version_help">Aukeratu karpeta bat «Ekintza bizkorrak» atalean. Argazkiek fitxategi ikusgaiak eta aldaketak erregistratzen dituzte. Babeskopiek kopia pribatuak ere gordetzen dituzte gailuan. Aplikazioa desinstalatzean ezabatu egiten dira.</string>
+  <string name="version_delta">Aurreko argazkitik egindako aldaketak</string>
+  <string name="version_failed">Egiaztatu karpeta, baimenak eta leku librea.</string>
+  <string name="version_restore">Leheneratu kopia bat</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">થીમ એડિટર</string>
+    <string name="style_preview">આ થીમ અજમાવો</string>
+    <string name="style_import">થીમ ઇમ્પોર્ટ કરો</string>
+    <string name="style_export">થીમ એક્સપોર્ટ કરો</string>
+    <string name="style_file_error">થીમ ખોલી કે સાચવી શકાઈ નથી. ફાઇલ તપાસીને ફરી પ્રયાસ કરો.</string>
+</resources>

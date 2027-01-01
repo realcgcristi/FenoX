@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Միացված արխիվներ</string>
+  <string name="mount_archive">Միացնել Android-ի ֆայլերի ընտրիչում</string>
+  <string name="mount_hint">Մեկ չգաղտնագրված արխիվը ցուցադրեք որպես միայն կարդալու համար նախատեսված պանակ Android-ի ֆայլերի ընտրիչում։ Ապափաթեթավորվում են միայն ձեր բացած ֆայլերը։ Այստեղ կարող եք ցանկացած պահի անջատել արխիվը։</string>
+  <string name="unmount_archive">Անջատել</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">အသံမှတ်တမ်းစာသားကို အထွေထွေရှာဖွေမှုသို့ ထည့်ရန်</string>
+    <string name="index_remove">စာသားကို ရှာဖွေမှုမှ ဖယ်ရန်</string>
+    <string name="subtitle_open">သက်ဆိုင်ရာ စာတန်းထိုးများ ပြင်ရန်</string>
+    <string name="subtitle_hint">ဤစက်တွင် ရှာဖွေနိုင်သော စာသားမိတ္တူကို သိမ်းပါ။ အသံမှတ်တမ်းစာသားအားလုံး ဖယ်ရန် ဖိုင်အမည်အညွှန်းကို ရှင်းပါ။</string>
+</resources>

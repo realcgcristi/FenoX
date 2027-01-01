@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Témaszerkesztő</string>
+    <string name="style_preview">Téma kipróbálása</string>
+    <string name="style_import">Téma importálása</string>
+    <string name="style_export">Téma exportálása</string>
+    <string name="style_file_error">Nem sikerült megnyitni vagy menteni a témát. Ellenőrizd a fájlt, és próbáld újra.</string>
+</resources>

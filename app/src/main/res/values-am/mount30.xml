@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">የተገናኙ ማህደሮች</string>
+  <string name="mount_archive">በAndroid ፋይል መራጭ ውስጥ አገናኝ</string>
+  <string name="mount_hint">አንድ ያልተመሰጠረ ማህደር በAndroid ፋይል መራጭ ውስጥ ለንባብ ብቻ እንደሚያገለግል አቃፊ ያቅርቡ። የሚወጡት የሚከፍቷቸው ፋይሎች ብቻ ናቸው። በማንኛውም ጊዜ ከዚህ ማቋረጥ ይችላሉ።</string>
+  <string name="unmount_archive">ግንኙነቱን አቋርጥ</string>
+</resources>

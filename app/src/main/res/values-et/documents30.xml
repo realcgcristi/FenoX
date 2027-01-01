@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Dokumendilugeja</string>
+    <string name="document_limit">See dokument on eelvaateks liiga suur.</string>
+    <string name="document_header">Jäta esimene rida päiseks</string>
+    <string name="pdf_forms">Täida vormid</string>
+    <string name="pdf_no_forms">Selles PDF-is pole toetatud muudetavaid välju.</string>
+    <string name="pdf_redaction">Varja PDF-i sisu</string>
+    <string name="pdf_redact_hint">Lohista üle tundlike alade. Koopia sisaldab üksnes lehekülgede pilte, millel märgitud alad on jäädavalt mustaks tehtud.</string>
+    <string name="scan_cleanup">Puhasta skannitud pilti</string>
+    <string name="scan_shadows">Eemalda varjud</string>
+    <string name="scan_ink">Mustvalge</string>
+    <string name="scan_all">Rakenda see filter kõigile lehtedele</string>
+</resources>

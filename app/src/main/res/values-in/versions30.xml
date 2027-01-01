@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Snapshot folder</string>
+  <string name="snapshot_save">Snapshot</string>
+  <string name="version_save">Cadangkan sekarang</string>
+  <string name="version_daily">Pencadangan harian · simpan 7 terakhir</string>
+  <string name="version_help">Pilih folder di Tindakan cepat. Snapshot melacak file yang terlihat dan perubahannya. Pencadangan juga menyimpan salinan pribadi di perangkat ini. Salinan akan terhapus jika aplikasi di-uninstal.</string>
+  <string name="version_delta">Perubahan sejak snapshot sebelumnya</string>
+  <string name="version_failed">Periksa folder, izin, dan ruang kosong.</string>
+  <string name="version_restore">Pulihkan salinan</string>
+</resources>

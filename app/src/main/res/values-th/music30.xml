@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">อีควอไลเซอร์และการเล่นซ้ำ A-B</string>
+    <string name="eq_none">เซสชันเสียงนี้ไม่มีอีควอไลเซอร์ให้ใช้ เริ่มเล่นหรือลองเลือกเอาต์พุตอื่น</string>
+    <string name="gain_reduce">ReplayGain · ลดระดับเสียงของเพลงที่ดังเกินไป</string>
+    <string name="waveform">รูปคลื่น</string>
+    <string name="waveform_error">อ่านรูปคลื่นของเสียงบันทึกนี้ไม่ได้</string>
+    <string name="subtitle_time">เวลาคำบรรยายเป็นวินาที</string>
+</resources>

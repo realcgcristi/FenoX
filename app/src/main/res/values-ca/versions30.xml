@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Instantànies de carpeta</string>
+  <string name="snapshot_save">Instantània</string>
+  <string name="version_save">Fes una còpia de seguretat ara</string>
+  <string name="version_daily">Còpia diària · conserva les 7 últimes</string>
+  <string name="version_help">Tria una carpeta a «Accions ràpides». Les instantànies registren els fitxers visibles i els canvis. Les còpies de seguretat també desen còpies privades en aquest dispositiu. Es perden si desinstal·les l\'aplicació.</string>
+  <string name="version_delta">Canvis des de la instantània anterior</string>
+  <string name="version_failed">Comprova la carpeta, els permisos i l\'espai lliure.</string>
+  <string name="version_restore">Restaura una còpia</string>
+</resources>

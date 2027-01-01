@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Uložit snímek</string>
+    <string name="video_gif">Animovaný GIF</string>
+    <string name="video_sheet">Přehled snímků</string>
+    <string name="video_similar">Podobná videa</string>
+    <string name="video_sample">Porovnat snímky</string>
+    <string name="video_review">Než něco odstraníte, prohlédněte si tato videa</string>
+    <string name="video_frames">Snímky</string>
+    <string name="video_rate">Snímků za sekundu</string>
+    <string name="concept_search">Hledat podle významu</string>
+    <string name="concept_index">Indexovat složku</string>
+    <string name="concept_help">Vyhledejte fotky a text podle tématu. Index zůstane v tomto zařízení.</string>
+</resources>

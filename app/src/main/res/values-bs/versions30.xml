@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Snimci stanja foldera</string>
+  <string name="snapshot_save">Snimak stanja</string>
+  <string name="version_save">Napravi sigurnosnu kopiju odmah</string>
+  <string name="version_daily">Dnevne sigurnosne kopije · zadrži zadnjih 7</string>
+  <string name="version_help">Odaberite folder u odjeljku „Brze radnje“. Snimci prate vidljive datoteke i promjene. Sigurnosne kopije čuvaju i privatne primjerke na ovom uređaju. Deinstaliranjem aplikacije oni se uklanjaju.</string>
+  <string name="version_delta">Promjene od prethodnog snimka</string>
+  <string name="version_failed">Provjerite folder, dozvole i slobodan prostor.</string>
+  <string name="version_restore">Vrati kopiju</string>
+</resources>

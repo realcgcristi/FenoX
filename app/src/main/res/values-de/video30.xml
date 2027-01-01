@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Einzelbild speichern</string>
+    <string name="video_gif">Animiertes GIF</string>
+    <string name="video_sheet">Kontaktabzug</string>
+    <string name="video_similar">Ähnliche Videos</string>
+    <string name="video_sample">Einzelbilder vergleichen</string>
+    <string name="video_review">Prüfe diese Videos, bevor du etwas entfernst</string>
+    <string name="video_frames">Einzelbilder</string>
+    <string name="video_rate">Bilder pro Sekunde</string>
+    <string name="concept_search">Nach Bedeutung suchen</string>
+    <string name="concept_index">Ordner indizieren</string>
+    <string name="concept_help">Finde Fotos und Texte nach Thema. Der Index bleibt auf diesem Gerät.</string>
+</resources>

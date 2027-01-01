@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">프레임 저장</string>
+    <string name="video_gif">움직이는 GIF</string>
+    <string name="video_sheet">썸네일 모음</string>
+    <string name="video_similar">비슷한 동영상</string>
+    <string name="video_sample">프레임 비교</string>
+    <string name="video_review">삭제하기 전에 이 동영상을 확인하세요</string>
+    <string name="video_frames">프레임</string>
+    <string name="video_rate">초당 프레임 수</string>
+    <string name="concept_search">의미로 검색</string>
+    <string name="concept_index">폴더 색인 생성</string>
+    <string name="concept_help">주제별로 사진과 텍스트를 찾으세요. 색인은 이 기기에 저장됩니다.</string>
+</resources>

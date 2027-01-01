@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Fayl tətbiqləri</string>
+  <string name="handler_always">.%1$s fayllarını həmişə bu tətbiqlə aç</string>
+  <string name="handler_type">MIME növü</string>
+  <string name="handler_help">Digər fayl növləri üçün quraşdırılmış Android tətbiqlərindən istifadə edin. Tətbiq yalnız açdığınız faylı oxuya bilər.</string>
+  <string name="drag_tip">Seçim sayını basıb saxlayın və qovluğa və ya vərəqə sürüşdürün. Açmaq üçün bir az gözləyin. Yaxın qovluqları görmək üçün yolun bir hissəsini basıb saxlayın.</string>
+</resources>

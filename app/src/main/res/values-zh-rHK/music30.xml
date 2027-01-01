@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">等化器和 A-B 重複播放</string>
+    <string name="eq_none">這個音訊工作階段沒有可用的等化器。請開始播放或嘗試其他輸出裝置。</string>
+    <string name="gain_reduce">ReplayGain · 降低過大聲的曲目音量</string>
+    <string name="waveform">波形</string>
+    <string name="waveform_error">無法讀取這段錄音的波形。</string>
+    <string name="subtitle_time">字幕時間（秒）</string>
+</resources>

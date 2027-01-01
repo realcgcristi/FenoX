@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ଫୋଲ୍ଡର ସ୍ନାପ୍‌ଶଟ୍</string>
+  <string name="snapshot_save">ସ୍ନାପ୍‌ଶଟ୍</string>
+  <string name="version_save">ଏବେ ବ୍ୟାକଅପ୍ ନିଅନ୍ତୁ</string>
+  <string name="version_daily">ଦୈନିକ ବ୍ୟାକଅପ୍ · ଶେଷ ୭ଟି ରଖନ୍ତୁ</string>
+  <string name="version_help">«ତୁରନ୍ତ କାର୍ଯ୍ୟ»ରୁ ଫୋଲ୍ଡର ବାଛନ୍ତୁ। ସ୍ନାପ୍‌ଶଟ୍ ଦୃଶ୍ୟମାନ ଫାଇଲ୍ ଓ ପରିବର୍ତ୍ତନର ରେକର୍ଡ ରଖେ। ବ୍ୟାକଅପ୍ ଏହି ଡିଭାଇସ୍‌ରେ ବ୍ୟକ୍ତିଗତ କପି ମଧ୍ୟ ରଖେ। ଆପ୍ ଅନଇନଷ୍ଟଲ୍ କଲେ ସେଗୁଡ଼ିକ ଡିଲିଟ୍ ହୁଏ।</string>
+  <string name="version_delta">ପୂର୍ବ ସ୍ନାପ୍‌ଶଟ୍ ପରର ପରିବର୍ତ୍ତନ</string>
+  <string name="version_failed">ଫୋଲ୍ଡର, ଅନୁମତି ଓ ଖାଲି ସ୍ଥାନ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+  <string name="version_restore">ଏକ କପି ପୁନରୁଦ୍ଧାର କରନ୍ତୁ</string>
+</resources>

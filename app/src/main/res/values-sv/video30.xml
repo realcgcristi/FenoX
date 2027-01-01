@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Spara bildruta</string>
+    <string name="video_gif">Animerad GIF</string>
+    <string name="video_sheet">Kontaktkarta</string>
+    <string name="video_similar">Liknande videor</string>
+    <string name="video_sample">Jämför bildrutor</string>
+    <string name="video_review">Granska videorna innan du tar bort något</string>
+    <string name="video_frames">Bildrutor</string>
+    <string name="video_rate">Bildrutor per sekund</string>
+    <string name="concept_search">Sök efter betydelse</string>
+    <string name="concept_index">Indexera mapp</string>
+    <string name="concept_help">Hitta foton och text efter ämne. Indexet finns kvar på den här enheten.</string>
+</resources>

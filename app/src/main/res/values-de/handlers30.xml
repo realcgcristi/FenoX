@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Apps für Dateitypen</string>
+  <string name="handler_always">.%1$s immer mit dieser App öffnen</string>
+  <string name="handler_type">MIME-Typ</string>
+  <string name="handler_help">Nutze installierte Android-Apps für weitere Dateitypen. Nur die geöffnete Datei wird zum Lesen freigegeben.</string>
+  <string name="drag_tip">Halte die Anzahl der ausgewählten Elemente gedrückt und ziehe sie auf einen Ordner oder Tab. Warte kurz, um ihn zu öffnen. Halte einen Pfadabschnitt gedrückt, um benachbarte Ordner zu sehen.</string>
+</resources>

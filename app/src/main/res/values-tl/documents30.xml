@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Reader ng dokumento</string>
+    <string name="document_limit">Masyadong malaki ang dokumentong ito para ma-preview.</string>
+    <string name="document_header">Panatilihin ang unang row bilang header</string>
+    <string name="pdf_forms">Sagutan ang mga form</string>
+    <string name="pdf_no_forms">Walang sinusuportahang field na puwedeng i-edit sa PDF na ito.</string>
+    <string name="pdf_redaction">Takpan ang impormasyon sa PDF</string>
+    <string name="pdf_redact_hint">I-drag sa mga sensitibong bahagi. Mga larawan lang ng mga pahina ang nasa kopya, at permanenteng tatakpan ng itim ang mga minarkahang bahagi.</string>
+    <string name="scan_cleanup">Linisin ang scan</string>
+    <string name="scan_shadows">Alisin ang mga anino</string>
+    <string name="scan_ink">Itim at puti</string>
+    <string name="scan_all">Ilapat ang filter na ito sa lahat ng pahina</string>
+</resources>

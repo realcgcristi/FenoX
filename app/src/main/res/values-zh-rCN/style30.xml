@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">主题编辑器</string>
+    <string name="style_preview">试用此主题</string>
+    <string name="style_import">导入主题</string>
+    <string name="style_export">导出主题</string>
+    <string name="style_file_error">无法打开或保存此主题。请检查文件后重试。</string>
+</resources>

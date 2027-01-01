@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Գաղտնագրված պահոց</string>
+  <string name="vault_copy">Պատճենել պահոցում</string>
+  <string name="vault_unlock">Ապակողպել պահոցը</string>
+  <string name="vault_lock">Կողպել պահոցը</string>
+  <string name="vault_info">Էկրանի կողպումը պաշտպանում է այս գաղտնագրված պատճենները։ Բնօրինակները մնում են իրենց տեղում։ Արտահանեք պատճենը՝ նախքան էկրանի կողպումն անջատելը, հավելվածի տվյալները մաքրելը կամ FenoX-ը հեռացնելը։</string>
+  <string name="vault_screen">Նախ Android-ի կարգավորումներում սահմանեք էկրանի անվտանգ կողպում։</string>
+  <string name="vault_failed">Չհաջողվեց բացել պահոցը կամ ավարտել գործողությունը։ Ստուգեք էկրանի կողպումը և ազատ տարածքը։</string>
+  <string name="vault_export">Արտահանել չգաղտնագրված պատճեն</string>
+</resources>

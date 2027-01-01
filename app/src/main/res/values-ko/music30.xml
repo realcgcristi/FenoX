@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">이퀄라이저 및 A-B 구간 반복</string>
+    <string name="eq_none">이 오디오 세션에는 이퀄라이저를 사용할 수 없습니다. 재생을 시작하거나 다른 출력 장치를 사용해 보세요.</string>
+    <string name="gain_reduce">ReplayGain · 소리가 큰 트랙의 볼륨 줄이기</string>
+    <string name="waveform">파형</string>
+    <string name="waveform_error">이 녹음의 파형을 읽을 수 없습니다.</string>
+    <string name="subtitle_time">자막 시간(초)</string>
+</resources>

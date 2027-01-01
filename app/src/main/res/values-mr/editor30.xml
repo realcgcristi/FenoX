@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">एडिटरच्या टॅबमध्ये उघडा</string>
+  <string name="editor_add">दुसरी फाइल उघडा</string>
+  <string name="editor_split">एडिटर विभाजित करा</string>
+  <string name="editor_minimap">लघुनकाशा</string>
+  <string name="editor_fold">कोड संकुचित करा</string>
+  <string name="editor_unfold">सर्व विस्तृत करा</string>
+  <string name="sqlite_open">SQLite डेटाबेस ब्राउझ करा</string>
+  <string name="sqlite_tables">तक्ते</string>
+  <string name="sqlite_schema">स्कीमा</string>
+  <string name="sqlite_empty">पंक्ती नाहीत</string>
+  <string name="git_open">Git रिपॉझिटरी पाहा</string>
+  <string name="git_status">बदल</string>
+  <string name="git_log">कमिट</string>
+  <string name="git_clean">स्थानिक बदल नाहीत</string>
+  <string name="git_staged">कमिटसाठी तयार</string>
+  <string name="git_untracked">ट्रॅक केलेले नाही</string>
+  <string name="git_diff_limit">हा बदल पूर्वावलोकनासाठी खूप मोठा आहे.</string>
+</resources>

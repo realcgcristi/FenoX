@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">In Editor-Tabs öffnen</string>
+  <string name="editor_add">Weitere Datei öffnen</string>
+  <string name="editor_split">Editor teilen</string>
+  <string name="editor_minimap">Minikarte</string>
+  <string name="editor_fold">Code einklappen</string>
+  <string name="editor_unfold">Alle ausklappen</string>
+  <string name="sqlite_open">SQLite-Datenbank durchsuchen</string>
+  <string name="sqlite_tables">Tabellen</string>
+  <string name="sqlite_schema">Schema</string>
+  <string name="sqlite_empty">Keine Zeilen</string>
+  <string name="git_open">Git-Repository anzeigen</string>
+  <string name="git_status">Änderungen</string>
+  <string name="git_log">Commits</string>
+  <string name="git_clean">Keine lokalen Änderungen</string>
+  <string name="git_staged">Zum Commit vorgemerkt</string>
+  <string name="git_untracked">Nicht versioniert</string>
+  <string name="git_diff_limit">Diese Änderung ist für eine Vorschau zu groß.</string>
+</resources>

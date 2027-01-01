@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">การทำงานไฟล์อัตโนมัติ</string>
+  <string name="automation_hint">คัดลอกไฟล์ใหม่และไฟล์ที่เปลี่ยนแปลงจากโฟลเดอร์เดียว โดยข้ามโฟลเดอร์ย่อย ไฟล์ที่ซ่อน และไฟล์ที่เปลี่ยนในนาทีที่ผ่านมา งานตามกำหนดเวลาจะไม่ย้ายหรือแทนที่ไฟล์ต้นฉบับ</string>
+  <string name="automation_conflict">เลือกโฟลเดอร์แยกกัน ผลลัพธ์ของงานตามกำหนดเวลาจะป้อนกลับเข้ากฎอื่นไม่ได้</string>
+  <string name="automation_run">เรียกใช้เลย</string>
+  <string name="automation_source">โฟลเดอร์ต้นทาง</string>
+  <string name="automation_target">โฟลเดอร์ปลายทาง</string>
+  <string name="automation_preview">ตรวจสอบไฟล์ที่ตรงกัน</string>
+  <string name="automation_save">บันทึกกฎ</string>
+  <string name="shelf_title">ชั้นวางไฟล์</string>
+  <string name="shelf_add">เพิ่มไปยังชั้นวาง</string>
+  <string name="shelf_hint">รวมไฟล์จากหลายโฟลเดอร์ไว้ใช้ภายหลัง เมื่อนำออกจากชั้นวาง ไฟล์จะยังอยู่ในตำแหน่งเดิม</string>
+  <string name="receipts_export">ส่งออกประวัติการโอน</string>
+</resources>

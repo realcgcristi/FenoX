@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Equalizer og A-B-gjentakelse</string>
+    <string name="eq_none">Ingen equalizer er tilgjengelig for denne lydøkten. Start avspilling eller prøv en annen lydutgang.</string>
+    <string name="gain_reduce">ReplayGain · demp spor med høyt volum</string>
+    <string name="waveform">Bølgeform</string>
+    <string name="waveform_error">Kan ikke lese bølgeformen for dette opptaket.</string>
+    <string name="subtitle_time">Tider for undertekster i sekunder</string>
+</resources>

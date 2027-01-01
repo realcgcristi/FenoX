@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ذخیرهٔ فریم</string>
+    <string name="video_gif">GIF متحرک</string>
+    <string name="video_sheet">برگهٔ تصاویر بندانگشتی</string>
+    <string name="video_similar">ویدیوهای مشابه</string>
+    <string name="video_sample">مقایسهٔ فریم‌ها</string>
+    <string name="video_review">پیش از حذف هر چیزی این ویدیوها را بررسی کنید</string>
+    <string name="video_frames">فریم‌ها</string>
+    <string name="video_rate">فریم در ثانیه</string>
+    <string name="concept_search">جست‌وجو بر اساس معنی</string>
+    <string name="concept_index">نمایه‌سازی پوشه</string>
+    <string name="concept_help">عکس‌ها و متن‌ها را بر اساس موضوع پیدا کنید. نمایه در این دستگاه می‌ماند.</string>
+</resources>

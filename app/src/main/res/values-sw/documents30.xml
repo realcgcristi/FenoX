@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Kisoma hati</string>
+    <string name="document_limit">Hati hii ni kubwa mno kwa onyesho la kukagua.</string>
+    <string name="document_header">Weka safu mlalo ya kwanza kama kichwa</string>
+    <string name="pdf_forms">Jaza fomu</string>
+    <string name="pdf_no_forms">PDF hii haina sehemu zinazoweza kuhaririwa zinazotumika.</string>
+    <string name="pdf_redaction">Ficha maelezo kwenye PDF</string>
+    <string name="pdf_redact_hint">Buruta kidole juu ya sehemu nyeti. Nakala itakuwa na picha za kurasa pekee, huku sehemu zilizowekwa alama zikifunikwa kwa rangi nyeusi kabisa na zisizoweza kurejeshwa.</string>
+    <string name="scan_cleanup">Safisha picha iliyochanganuliwa</string>
+    <string name="scan_shadows">Ondoa vivuli</string>
+    <string name="scan_ink">Nyeusi na nyeupe</string>
+    <string name="scan_all">Tumia kichujio hiki kwenye kurasa zote</string>
+</resources>

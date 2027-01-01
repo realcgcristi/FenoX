@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatizace souborů</string>
+  <string name="automation_hint">Kopírujte nové a změněné soubory z jedné složky. Podsložky, skryté soubory a soubory změněné za poslední minutu se přeskočí. Plánované akce nikdy nepřesouvají ani nenahrazují originály.</string>
+  <string name="automation_conflict">Vyberte oddělené složky. Výstup plánované akce nesmí zpětně spouštět jiné pravidlo.</string>
+  <string name="automation_run">Spustit nyní</string>
+  <string name="automation_source">Zdrojová složka</string>
+  <string name="automation_target">Výstupní složka</string>
+  <string name="automation_preview">Zkontrolovat shody</string>
+  <string name="automation_save">Uložit pravidlo</string>
+  <string name="shelf_title">Police souborů</string>
+  <string name="shelf_add">Přidat na polici</string>
+  <string name="shelf_hint">Shromážděte soubory z různých složek na později. Po odstranění z police zůstanou na původním místě.</string>
+  <string name="receipts_export">Exportovat historii přenosů</string>
+</resources>

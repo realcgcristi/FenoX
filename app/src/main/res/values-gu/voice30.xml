@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">ટ્રાન્સક્રિપ્ટને સાર્વત્રિક શોધમાં ઉમેરો</string>
+    <string name="index_remove">શોધમાંથી ટ્રાન્સક્રિપ્ટ દૂર કરો</string>
+    <string name="subtitle_open">મેળ ખાતાં સબટાઇટલમાં ફેરફાર કરો</string>
+    <string name="subtitle_hint">આ ઉપકરણ પર લખાણની શોધી શકાય તેવી નકલ સાચવો. બધી ટ્રાન્સક્રિપ્ટ દૂર કરવા ફાઇલનાં નામની અનુક્રમણિકા સાફ કરો.</string>
+</resources>

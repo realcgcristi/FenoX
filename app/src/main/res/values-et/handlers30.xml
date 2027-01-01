@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Failitüüpide rakendused</string>
+  <string name="handler_always">Ava .%1$s-failid alati selle rakendusega</string>
+  <string name="handler_type">MIME-tüüp</string>
+  <string name="handler_help">Kasuta teiste failitüüpide jaoks installitud Androidi rakendusi. Jagatakse ainult avatavat faili ja ainult lugemisõigusega.</string>
+  <string name="drag_tip">Hoia valitud üksuste arvu all ja lohista see kaustale või vahekaardile. Avamiseks oota hetk. Lähedal asuvate kaustade nägemiseks hoia tee osa all.</string>
+</resources>

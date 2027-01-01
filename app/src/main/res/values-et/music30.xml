@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekvalaiser ja A-B kordus</string>
+    <string name="eq_none">Selle heliseansi jaoks pole ekvalaiserit saadaval. Alusta taasesitust või proovi teist väljundit.</string>
+    <string name="gain_reduce">ReplayGain · vaigista liiga valje lugusid</string>
+    <string name="waveform">Lainekuju</string>
+    <string name="waveform_error">Salvestise lainekuju ei saa lugeda.</string>
+    <string name="subtitle_time">Subtiitrite ajad sekundites</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Izifinyezo zefolda</string>
+  <string name="snapshot_save">Isifinyezo</string>
+  <string name="version_save">Yenza ikhophi yasenqolobaneni manje</string>
+  <string name="version_daily">Kopisha nsuku zonke · gcina amakhophi angu-7 okugcina</string>
+  <string name="version_help">Khetha ifolda kokuthi Izenzo ezisheshayo. Izifinyezo zilandelela amafayela abonakalayo nezinguquko. Ukwenza isipele kugcina namakhophi ayimfihlo kule divayisi. Ukukhipha uhlelo lokusebenza kuyawasusa.</string>
+  <string name="version_delta">Izinguquko kusukela kokugcina</string>
+  <string name="version_failed">Hlola ifolda, izimvume nesikhala esingenalutho.</string>
+  <string name="version_restore">Buyisela ikhophi</string>
+</resources>

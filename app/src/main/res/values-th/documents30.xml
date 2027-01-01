@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">โปรแกรมอ่านเอกสาร</string>
+    <string name="document_limit">เอกสารนี้ใหญ่เกินกว่าจะแสดงตัวอย่างได้</string>
+    <string name="document_header">เก็บแถวแรกไว้เป็นหัวตาราง</string>
+    <string name="pdf_forms">กรอกแบบฟอร์ม</string>
+    <string name="pdf_no_forms">PDF นี้ไม่มีช่องที่รองรับการแก้ไข</string>
+    <string name="pdf_redaction">ปกปิดข้อมูลใน PDF</string>
+    <string name="pdf_redact_hint">ลากนิ้วผ่านส่วนที่มีข้อมูลละเอียดอ่อน สำเนาจะมีเฉพาะภาพของแต่ละหน้า โดยบริเวณที่ทำเครื่องหมายจะถูกปิดทับด้วยสีดำอย่างถาวร</string>
+    <string name="scan_cleanup">ปรับภาพสแกนให้ชัด</string>
+    <string name="scan_shadows">ลบเงา</string>
+    <string name="scan_ink">ขาวดำ</string>
+    <string name="scan_all">ใช้ตัวกรองนี้กับทุกหน้า</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">កម្មវិធីបើកឯកសារ</string>
+  <string name="handler_always">តែងតែប្រើកម្មវិធីនេះសម្រាប់ឯកសារ .%1$s</string>
+  <string name="handler_type">ប្រភេទ MIME</string>
+  <string name="handler_help">ប្រើកម្មវិធី Android ដែលបានដំឡើងសម្រាប់ឯកសារប្រភេទផ្សេង។ មានតែឯកសារដែលអ្នកបើកប៉ុណ្ណោះដែលត្រូវបានចែករំលែកសម្រាប់អាន។</string>
+  <string name="drag_tip">ចុចឱ្យជាប់លើចំនួនដែលបានជ្រើស រួចអូសទៅលើថត ឬផ្ទាំង។ ឈប់បន្តិចដើម្បីបើកវា។ ចុចឱ្យជាប់លើផ្នែកនៃផ្លូវដើម្បីមើលថតនៅជិត។</string>
+</resources>

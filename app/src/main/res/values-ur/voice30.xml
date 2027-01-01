@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">نقل کو عمومی تلاش میں شامل کریں</string>
+    <string name="index_remove">نقل کو تلاش سے ہٹائیں</string>
+    <string name="subtitle_open">متعلقہ سب ٹائٹلز میں ترمیم کریں</string>
+    <string name="subtitle_hint">اس آلے پر متن کی قابل تلاش نقل محفوظ کریں۔ تمام تحریری نقلیں ہٹانے کے لیے فائل ناموں کا اشاریہ صاف کریں۔</string>
+</resources>

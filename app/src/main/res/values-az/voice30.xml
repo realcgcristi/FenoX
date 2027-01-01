@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Transkripti ümumi axtarışa əlavə et</string>
+    <string name="index_remove">Transkripti axtarışdan çıxar</string>
+    <string name="subtitle_open">Uyğun altyazıları redaktə et</string>
+    <string name="subtitle_hint">Mətnin axtarış edilə bilən nüsxəsini bu cihazda saxlayın. Bütün transkriptləri silmək üçün fayl adları indeksini təmizləyin.</string>
+</resources>

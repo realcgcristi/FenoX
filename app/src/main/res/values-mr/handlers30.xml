@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">फाइल उघडणारी अ‍ॅप्स</string>
+  <string name="handler_always">.%1$s फाइल नेहमी या अ‍ॅपने उघडा</string>
+  <string name="handler_type">MIME प्रकार</string>
+  <string name="handler_help">इतर प्रकारच्या फाइलसाठी इंस्टॉल केलेली Android अ‍ॅप्स वापरा. फक्त उघडलेली फाइल केवळ वाचनाच्या परवानगीसह शेअर केली जाते.</string>
+  <string name="drag_tip">निवडलेल्या आयटमची संख्या दाबून ठेवा आणि फोल्डर किंवा टॅबवर ड्रॅग करा. उघडण्यासाठी क्षणभर थांबा. जवळचे फोल्डर पाहण्यासाठी पाथचा भाग दाबून ठेवा.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Ruaj kuadrin</string>
+    <string name="video_gif">GIF i animuar</string>
+    <string name="video_sheet">Fletë me miniatura</string>
+    <string name="video_similar">Video të ngjashme</string>
+    <string name="video_sample">Krahaso kuadrot</string>
+    <string name="video_review">Shiko këto video përpara se të heqësh ndonjë gjë</string>
+    <string name="video_frames">Kuadro</string>
+    <string name="video_rate">Kuadro në sekondë</string>
+    <string name="concept_search">Kërko sipas kuptimit</string>
+    <string name="concept_index">Indekso dosjen</string>
+    <string name="concept_help">Gjej fotografi dhe tekst sipas temës. Indeksi mbetet në këtë pajisje.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Instantanés du dossier</string>
+  <string name="snapshot_save">Instantané</string>
+  <string name="version_save">Sauvegarder maintenant</string>
+  <string name="version_daily">Sauvegarde quotidienne · garder les 7 dernières</string>
+  <string name="version_help">Choisissez un dossier dans « Actions rapides ». Les instantanés suivent les fichiers visibles et les modifications. Les sauvegardes conservent aussi des copies privées sur cet appareil. La désinstallation les efface.</string>
+  <string name="version_delta">Changements depuis le dernier instantané</string>
+  <string name="version_failed">Vérifiez le dossier, les autorisations et l’espace libre.</string>
+  <string name="version_restore">Restaurer une copie</string>
+</resources>

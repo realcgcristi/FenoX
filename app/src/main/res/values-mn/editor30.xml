@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Засварлагчийн табуудад нээх</string>
+  <string name="editor_add">Өөр файл нээх</string>
+  <string name="editor_split">Засварлагчийг хуваах</string>
+  <string name="editor_minimap">Жижиг зураглал</string>
+  <string name="editor_fold">Кодыг хураах</string>
+  <string name="editor_unfold">Бүгдийг дэлгэх</string>
+  <string name="sqlite_open">SQLite өгөгдлийн санг үзэх</string>
+  <string name="sqlite_tables">Хүснэгтүүд</string>
+  <string name="sqlite_schema">Схем</string>
+  <string name="sqlite_empty">Мөр алга</string>
+  <string name="git_open">Git санг үзэх</string>
+  <string name="git_status">Өөрчлөлтүүд</string>
+  <string name="git_log">Коммитууд</string>
+  <string name="git_clean">Дотоод өөрчлөлт алга</string>
+  <string name="git_staged">Коммит хийхэд бэлэн</string>
+  <string name="git_untracked">Хянагдаагүй</string>
+  <string name="git_diff_limit">Энэ өөрчлөлт урьдчилан харахад хэт том байна.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">لقطات المجلد</string>
+  <string name="snapshot_save">لقطة</string>
+  <string name="version_save">النسخ الاحتياطي الآن</string>
+  <string name="version_daily">نسخ احتياطي يومي · الاحتفاظ بآخر 7 نسخ</string>
+  <string name="version_help">اختر مجلدًا من «إجراءات سريعة». تتتبّع اللقطات الملفات الظاهرة والتغييرات. يحفظ النسخ الاحتياطي أيضًا نُسخًا خاصة على هذا الجهاز. تُحذف هذه النسخ عند إلغاء تثبيت التطبيق.</string>
+  <string name="version_delta">التغييرات منذ اللقطة السابقة</string>
+  <string name="version_failed">تحقق من المجلد والأذونات والمساحة المتاحة.</string>
+  <string name="version_restore">استعادة نسخة</string>
+</resources>

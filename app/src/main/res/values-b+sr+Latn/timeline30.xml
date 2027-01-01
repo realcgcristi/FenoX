@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Vremenska linija datoteka</string>
+    <string name="forecast_full">Procenjeni datum popunjavanja memorije</string>
+    <string name="forecast_minimum">Prognoza zahteva skeniranja tokom 3 dana u rasponu od najmanje 48 sati.</string>
+    <string name="forecast_stable">Zauzeće memorije ne raste stalno</string>
+    <string name="forecast_limit">Na osnovu skeniranja tokom najviše 90 dana. Procena se menja sa korišćenjem.</string>
+</resources>

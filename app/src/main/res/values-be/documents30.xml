@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Чытанне дакументаў</string>
+    <string name="document_limit">Гэты дакумент завялікі для папярэдняга прагляду.</string>
+    <string name="document_header">Пакінуць першы радок як загаловак</string>
+    <string name="pdf_forms">Запоўніць формы</string>
+    <string name="pdf_no_forms">У гэтым PDF няма падтрымоўваных палёў для рэдагавання.</string>
+    <string name="pdf_redaction">Зафарбаваць часткі PDF</string>
+    <string name="pdf_redact_hint">Правядзіце па канфідэнцыяльных участках. Копія будзе змяшчаць толькі выявы старонак, на якіх пазначаныя ўчасткі незваротна зафарбаваны чорным.</string>
+    <string name="scan_cleanup">Ачысціць скан</string>
+    <string name="scan_shadows">Прыбраць цені</string>
+    <string name="scan_ink">Чорна-белы</string>
+    <string name="scan_all">Ужыць гэты фільтр да ўсіх старонак</string>
+</resources>

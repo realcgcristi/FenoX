@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Открыть во вкладках редактора</string>
+  <string name="editor_add">Открыть ещё один файл</string>
+  <string name="editor_split">Разделить редактор</string>
+  <string name="editor_minimap">Мини-карта</string>
+  <string name="editor_fold">Свернуть код</string>
+  <string name="editor_unfold">Развернуть всё</string>
+  <string name="sqlite_open">Просмотреть базу данных SQLite</string>
+  <string name="sqlite_tables">Таблицы</string>
+  <string name="sqlite_schema">Схема</string>
+  <string name="sqlite_empty">Нет строк</string>
+  <string name="git_open">Просмотреть репозиторий Git</string>
+  <string name="git_status">Изменения</string>
+  <string name="git_log">Коммиты</string>
+  <string name="git_clean">Нет локальных изменений</string>
+  <string name="git_staged">В индексе</string>
+  <string name="git_untracked">Не отслеживается</string>
+  <string name="git_diff_limit">Изменение слишком велико для предпросмотра.</string>
+</resources>

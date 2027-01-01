@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Снимци стања фасцикле</string>
+  <string name="snapshot_save">Снимак стања</string>
+  <string name="version_save">Направи резервну копију одмах</string>
+  <string name="version_daily">Дневне резервне копије · задржи последњих 7</string>
+  <string name="version_help">Изаберите фасциклу у одељку „Брзе радње“. Снимци прате видљиве датотеке и промене. Резервне копије чувају и приватне примерке на овом уређају. Деинсталацијом апликације они се уклањају.</string>
+  <string name="version_delta">Промене од претходног снимка</string>
+  <string name="version_failed">Проверите фасциклу, дозволе и слободан простор.</string>
+  <string name="version_restore">Врати копију</string>
+</resources>

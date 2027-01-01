@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Londoloza ifreyimu</string>
+    <string name="video_gif">I-GIF enyakazayo</string>
+    <string name="video_sheet">Ishidi lezithonjana</string>
+    <string name="video_similar">Amavidiyo afanayo</string>
+    <string name="video_sample">Qhathanisa amafreyimu</string>
+    <string name="video_review">Buyekeza la mavidiyo ngaphambi kokususa noma yini</string>
+    <string name="video_frames">Amafreyimu</string>
+    <string name="video_rate">Amafreyimu ngomzuzwana</string>
+    <string name="concept_search">Sesha ngencazelo</string>
+    <string name="concept_index">Faka ifolda enkombeni</string>
+    <string name="concept_help">Thola izithombe nombhalo ngesihloko. Inkomba ihlala kule divayisi.</string>
+</resources>

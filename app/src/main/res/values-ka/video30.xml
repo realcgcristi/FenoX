@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">კადრის შენახვა</string>
+    <string name="video_gif">ანიმაციური GIF</string>
+    <string name="video_sheet">მინიატურების ფურცელი</string>
+    <string name="video_similar">მსგავსი ვიდეოები</string>
+    <string name="video_sample">კადრების შედარება</string>
+    <string name="video_review">რაიმეს წაშლამდე გადახედეთ ამ ვიდეოებს</string>
+    <string name="video_frames">კადრები</string>
+    <string name="video_rate">კადრები წამში</string>
+    <string name="concept_search">ძიება მნიშვნელობით</string>
+    <string name="concept_index">საქაღალდის ინდექსირება</string>
+    <string name="concept_help">იპოვეთ ფოტოები და ტექსტი თემის მიხედვით. ინდექსი ამ მოწყობილობაზე რჩება.</string>
+</resources>

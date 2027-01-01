@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Belge okuyucu</string>
+    <string name="document_limit">Bu belge önizleme için çok büyük.</string>
+    <string name="document_header">İlk satırı başlık olarak tut</string>
+    <string name="pdf_forms">Formları doldur</string>
+    <string name="pdf_no_forms">Bu PDF’de düzenlenebilir, desteklenen alan yok.</string>
+    <string name="pdf_redaction">PDF’deki bilgileri karart</string>
+    <string name="pdf_redact_hint">Hassas alanların üzerinde parmağınızı sürükleyin. Kopyada yalnızca sayfa görüntüleri yer alır ve işaretli alanlar kalıcı olarak karartılır.</string>
+    <string name="scan_cleanup">Taramayı temizle</string>
+    <string name="scan_shadows">Gölgeleri kaldır</string>
+    <string name="scan_ink">Siyah beyaz</string>
+    <string name="scan_all">Bu filtreyi tüm sayfalara uygula</string>
+</resources>

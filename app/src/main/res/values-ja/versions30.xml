@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">フォルダのスナップショット</string>
+  <string name="snapshot_save">スナップショット</string>
+  <string name="version_save">今すぐバックアップ</string>
+  <string name="version_daily">毎日バックアップ · 最新 7 件を保持</string>
+  <string name="version_help">「クイック操作」でフォルダを選択します。スナップショットは表示可能なファイルとその変更を記録します。バックアップでは、この端末に非公開のコピーも保存されます。アプリをアンインストールすると削除されます。</string>
+  <string name="version_delta">前回からの変更</string>
+  <string name="version_failed">フォルダ、権限、空き容量を確認してください。</string>
+  <string name="version_restore">コピーを復元</string>
+</resources>

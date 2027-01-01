@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Эквалайзер ба A-B давталт</string>
+    <string name="eq_none">Энэ аудио сешнд эквалайзер ашиглах боломжгүй. Тоглуулж эхлэх эсвэл өөр гаралт туршина уу.</string>
+    <string name="gain_reduce">ReplayGain · чанга дууны түвшнийг бууруулах</string>
+    <string name="waveform">Долгионы хэлбэр</string>
+    <string name="waveform_error">Энэ бичлэгийн долгионы хэлбэрийг уншиж чадсангүй.</string>
+    <string name="subtitle_time">Хадмалын хугацаа секундээр</string>
+</resources>

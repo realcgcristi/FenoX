@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">සංකේතනය කළ සේප්පුව</string>
+  <string name="vault_copy">සේප්පුවට පිටපත් කරන්න</string>
+  <string name="vault_unlock">සේප්පුවේ අගුල හරින්න</string>
+  <string name="vault_lock">සේප්පුව අගුළු දමන්න</string>
+  <string name="vault_info">තිර අගුල මඟින් මෙම සංකේතනය කළ පිටපත් ආරක්ෂා කරයි. මුල් ගොනු තිබූ ස්ථානයේම පවතී. තිර අගුල ඉවත් කිරීමට, යෙදුම් දත්ත මැකීමට හෝ FenoX අස්ථාපනය කිරීමට පෙර පිටපතක් නිර්යාත කරන්න.</string>
+  <string name="vault_screen">පළමුව Android සැකසීම් තුළ ආරක්ෂිත තිර අගුලක් සකසන්න.</string>
+  <string name="vault_failed">සේප්පුව විවෘත කිරීමට හෝ මෙම ක්‍රියාව සම්පූර්ණ කිරීමට නොහැකි විය. තිර අගුල සහ තිබෙන ඉඩ පරීක්ෂා කරන්න.</string>
+  <string name="vault_export">සංකේතනය නොකළ පිටපතක් නිර්යාත කරන්න</string>
+</resources>

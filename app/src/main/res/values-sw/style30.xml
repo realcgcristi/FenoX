@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Kihariri cha mandhari</string>
+    <string name="style_preview">Jaribu mandhari haya</string>
+    <string name="style_import">Leta mandhari</string>
+    <string name="style_export">Hamisha mandhari</string>
+    <string name="style_file_error">Imeshindikana kufungua au kuhifadhi mandhari haya. Angalia faili kisha ujaribu tena.</string>
+</resources>

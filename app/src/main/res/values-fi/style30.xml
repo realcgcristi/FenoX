@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Teeman muokkain</string>
+    <string name="style_preview">Kokeile tätä teemaa</string>
+    <string name="style_import">Tuo teema</string>
+    <string name="style_export">Vie teema</string>
+    <string name="style_file_error">Teemaa ei voitu avata tai tallentaa. Tarkista tiedosto ja yritä uudelleen.</string>
+</resources>

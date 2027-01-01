@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">फाइलका काम स्वतः गर्ने</string>
+  <string name="automation_hint">एउटा फोल्डरका नयाँ र फेरिएका फाइलहरू कपी गर्नुहोस्। सबफोल्डर, लुकेका फाइल र पछिल्लो एक मिनेटमा फेरिएका फाइल छोडिन्छन्। निर्धारित कामले मूल फाइल कहिल्यै सार्दैन वा प्रतिस्थापन गर्दैन।</string>
+  <string name="automation_conflict">छुट्टाछुट्टै फोल्डर छान्नुहोस्। निर्धारित कामको नतिजा अर्को नियममा फिर्ता पठाउन मिल्दैन।</string>
+  <string name="automation_run">अहिले नै चलाउनुहोस्</string>
+  <string name="automation_source">स्रोत फोल्डर</string>
+  <string name="automation_target">आउटपुट फोल्डर</string>
+  <string name="automation_preview">मिल्ने फाइलहरू हेर्नुहोस्</string>
+  <string name="automation_save">नियम सेभ गर्नुहोस्</string>
+  <string name="shelf_title">फाइल शेल्फ</string>
+  <string name="shelf_add">शेल्फमा थप्नुहोस्</string>
+  <string name="shelf_hint">पछिका लागि विभिन्न फोल्डरका फाइलहरू एकै ठाउँमा राख्नुहोस्। शेल्फबाट हटाउँदा फाइलहरू आ-आफ्नो ठाउँमै रहन्छन्।</string>
+  <string name="receipts_export">स्थानान्तरणको इतिहास एक्सपोर्ट गर्नुहोस्</string>
+</resources>

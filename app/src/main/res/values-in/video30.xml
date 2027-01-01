@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Simpan frame</string>
+    <string name="video_gif">GIF animasi</string>
+    <string name="video_sheet">Lembar kontak</string>
+    <string name="video_similar">Video serupa</string>
+    <string name="video_sample">Bandingkan frame</string>
+    <string name="video_review">Tinjau video ini sebelum menghapus apa pun</string>
+    <string name="video_frames">Frame</string>
+    <string name="video_rate">Frame per detik</string>
+    <string name="concept_search">Cari berdasarkan makna</string>
+    <string name="concept_index">Indeks folder</string>
+    <string name="concept_help">Temukan foto dan teks berdasarkan topik. Indeks tetap tersimpan di perangkat ini.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Зачувај кадар</string>
+    <string name="video_gif">Анимиран GIF</string>
+    <string name="video_sheet">Преглед на кадри</string>
+    <string name="video_similar">Слични видеа</string>
+    <string name="video_sample">Спореди кадри</string>
+    <string name="video_review">Прегледајте ги видеата пред да отстраните нешто</string>
+    <string name="video_frames">Кадри</string>
+    <string name="video_rate">Кадри во секунда</string>
+    <string name="concept_search">Пребарај по значење</string>
+    <string name="concept_index">Индексирај папка</string>
+    <string name="concept_help">Најдете фотографии и текст според тема. Индексот останува на овој уред.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Загвар засварлагч</string>
+    <string name="style_preview">Загварыг турших</string>
+    <string name="style_import">Загвар импортлох</string>
+    <string name="style_export">Загвар экспортлох</string>
+    <string name="style_file_error">Загварыг нээж эсвэл хадгалж чадсангүй. Файлыг шалгаад дахин оролдоно уу.</string>
+</resources>

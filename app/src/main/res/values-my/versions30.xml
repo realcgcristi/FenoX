@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ဖိုင်တွဲအခြေအနေ မှတ်တမ်းများ</string>
+  <string name="snapshot_save">အခြေအနေမှတ်တမ်း</string>
+  <string name="version_save">ယခု အရန်သိမ်းရန်</string>
+  <string name="version_daily">နေ့စဉ် အရန်သိမ်းမှု · နောက်ဆုံး ၇ ခု သိမ်းရန်</string>
+  <string name="version_help">«အမြန်လုပ်ဆောင်ချက်များ» တွင် ဖိုင်တွဲရွေးပါ။ အခြေအနေမှတ်တမ်းတွင် မြင်ရသော ဖိုင်များနှင့် ပြောင်းလဲမှုများကို မှတ်ထားသည်။ အရန်သိမ်းလျှင် ဤစက်တွင် သီးသန့်မိတ္တူများပါ သိမ်းမည်။ အက်ပ်ကို ဖယ်ရှားလျှင် ထိုမိတ္တူများ ပျက်သွားမည်။</string>
+  <string name="version_delta">ယခင်မှတ်တမ်းနောက်ပိုင်း အပြောင်းအလဲများ</string>
+  <string name="version_failed">ဖိုင်တွဲ၊ ခွင့်ပြုချက်နှင့် နေရာလွတ်ကို စစ်ဆေးပါ။</string>
+  <string name="version_restore">မိတ္တူတစ်ခု ပြန်ယူရန်</string>
+</resources>

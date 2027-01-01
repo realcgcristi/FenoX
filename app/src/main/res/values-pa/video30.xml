@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ਫ੍ਰੇਮ ਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="video_gif">ਐਨੀਮੇਟਿਡ GIF</string>
+    <string name="video_sheet">ਫ੍ਰੇਮਾਂ ਦੀ ਥੰਬਨੇਲ ਸ਼ੀਟ</string>
+    <string name="video_similar">ਮਿਲਦੇ-ਜੁਲਦੇ ਵੀਡੀਓ</string>
+    <string name="video_sample">ਫ੍ਰੇਮਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ</string>
+    <string name="video_review">ਕੁਝ ਵੀ ਹਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਇਹ ਵੀਡੀਓ ਦੇਖੋ</string>
+    <string name="video_frames">ਫ੍ਰੇਮ</string>
+    <string name="video_rate">ਫ੍ਰੇਮ ਪ੍ਰਤੀ ਸਕਿੰਟ</string>
+    <string name="concept_search">ਅਰਥ ਮੁਤਾਬਕ ਖੋਜੋ</string>
+    <string name="concept_index">ਫੋਲਡਰ ਦੀ ਸੂਚੀ ਬਣਾਓ</string>
+    <string name="concept_help">ਵਿਸ਼ੇ ਮੁਤਾਬਕ ਫ਼ੋਟੋਆਂ ਅਤੇ ਲਿਖਤ ਲੱਭੋ। ਸੂਚੀ ਇਸ ਡੀਵਾਈਸ ਉੱਤੇ ਹੀ ਰਹਿੰਦੀ ਹੈ।</string>
+</resources>

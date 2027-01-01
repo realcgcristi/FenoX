@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Kisawazisha sauti na kurudia A-B</string>
+    <string name="eq_none">Hakuna kisawazisha sauti kwa kipindi hiki. Anza kucheza au ujaribu kifaa kingine cha kutoa sauti.</string>
+    <string name="gain_reduce">ReplayGain · punguza sauti ya nyimbo zinazocheza kwa sauti kubwa</string>
+    <string name="waveform">Umbo la wimbi</string>
+    <string name="waveform_error">Imeshindikana kusoma umbo la wimbi la rekodi hii.</string>
+    <string name="subtitle_time">Muda wa manukuu kwa sekunde</string>
+</resources>

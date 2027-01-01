@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Equalizer and A-B repeat</string>
+    <string name="eq_none">No equalizer is available for this audio session. Start playback or try another output.</string>
+    <string name="gain_reduce">ReplayGain · reduce loud tracks</string>
+    <string name="waveform">Waveform</string>
+    <string name="waveform_error">Can’t read a waveform for this recording.</string>
+    <string name="subtitle_time">Cue times in seconds</string>
+</resources>

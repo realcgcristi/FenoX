@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Файл ачкан колдонмолор</string>
+  <string name="handler_always">.%1$s файлдарын дайыма ушул колдонмо менен ачуу</string>
+  <string name="handler_type">MIME түрү</string>
+  <string name="handler_help">Башка файл түрлөрү үчүн орнотулган Android колдонмолорун колдонуңуз. Ачылган файлды гана окууга уруксат берилет.</string>
+  <string name="drag_tip">Тандалгандардын санын басып туруп, папкага же өтмөккө сүйрөңүз. Ачуу үчүн бир аз күтүңүз. Жакын папкаларды көрүү үчүн жолдун бир бөлүгүн басып туруңуз.</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">எழுத்துப்பதிவைப் பொதுத் தேடலில் சேர்</string>
+    <string name="index_remove">தேடலில் இருந்து எழுத்துப்பதிவை அகற்று</string>
+    <string name="subtitle_open">பொருந்தும் வசனங்களைத் திருத்து</string>
+    <string name="subtitle_hint">தேடக்கூடிய உரையின் நகலை இந்தச் சாதனத்தில் சேமிக்கவும். எல்லா எழுத்துப்பதிவுகளையும் அகற்றக் கோப்புப் பெயர்களின் குறியீட்டை அழிக்கவும்.</string>
+</resources>

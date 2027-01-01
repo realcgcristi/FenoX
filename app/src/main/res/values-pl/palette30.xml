@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Aby wyświetlić szybkie działania, przesuń dwoma palcami w dół od górnej połowy ekranu. Kliknij skrót poniżej, a następnie naciśnij Ctrl lub Alt z literą albo cyfrą lub naciśnij klawisz funkcyjny.</string>
+    <string name="key_conflict">Ten skrót jest zajęty lub nieobsługiwany. Spróbuj innej kombinacji.</string>
+    <string name="key_reset">Zresetuj skróty klawiaturowe</string>
+    <string name="reach_mode">Tryb obsługi jedną ręką</string>
+    <string name="all_results">Szukaj „%1$s” we wszystkich plikach</string>
+</resources>

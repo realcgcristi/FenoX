@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekvalizér a opakovanie A-B</string>
+    <string name="eq_none">Pre túto zvukovú reláciu nie je dostupný ekvalizér. Spustite prehrávanie alebo skúste iný výstup.</string>
+    <string name="gain_reduce">ReplayGain · stíšiť hlasné skladby</string>
+    <string name="waveform">Priebeh zvuku</string>
+    <string name="waveform_error">Nedá sa načítať priebeh zvuku tejto nahrávky.</string>
+    <string name="subtitle_time">Časovanie titulkov v sekundách</string>
+</resources>

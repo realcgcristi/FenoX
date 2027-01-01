@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Monterte arkiver</string>
+  <string name="mount_archive">Monter i Androids filvelger</string>
+  <string name="mount_hint">Vis ett ukryptert arkiv som en skrivebeskyttet mappe i Androids filvelger. Bare filene du åpner, pakkes ut. Du kan avmontere arkivet her når som helst.</string>
+  <string name="unmount_archive">Avmonter</string>
+</resources>

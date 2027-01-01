@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Obre en pestanyes de l’editor</string>
+  <string name="editor_add">Obre un altre fitxer</string>
+  <string name="editor_split">Divideix l’editor</string>
+  <string name="editor_minimap">Minimapa</string>
+  <string name="editor_fold">Plega el codi</string>
+  <string name="editor_unfold">Desplega-ho tot</string>
+  <string name="sqlite_open">Explora la base de dades SQLite</string>
+  <string name="sqlite_tables">Taules</string>
+  <string name="sqlite_schema">Esquema</string>
+  <string name="sqlite_empty">No hi ha files</string>
+  <string name="git_open">Mostra el repositori Git</string>
+  <string name="git_status">Canvis</string>
+  <string name="git_log">Commits</string>
+  <string name="git_clean">No hi ha canvis locals</string>
+  <string name="git_staged">Preparat per al commit</string>
+  <string name="git_untracked">Sense seguiment</string>
+  <string name="git_diff_limit">El canvi és massa gran per previsualitzar-lo.</string>
+</resources>

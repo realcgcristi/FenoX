@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Апликације за датотеке</string>
+  <string name="handler_always">Увек отварај датотеке .%1$s овом апликацијом</string>
+  <string name="handler_type">MIME тип</string>
+  <string name="handler_help">За друге типове датотека користите инсталиране Android апликације. Дели се само датотека коју отворите, уз приступ само за читање.</string>
+  <string name="drag_tip">Задржите број изабраних ставки и превуците га на директоријум или картицу. Сачекајте тренутак да се отвори. Задржите део путање да бисте видели суседне директоријуме.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Swiep met twee vingers af vanaf die boonste helfte van die skerm vir vinnige aksies. Tik op ’n kortpad hieronder en druk dan Ctrl of Alt saam met ’n letter of syfer, of druk ’n funksiesleutel.</string>
+    <string name="key_conflict">Dié kortpad is reeds in gebruik of word nie gesteun nie. Probeer ’n ander kombinasie.</string>
+    <string name="key_reset">Stel sleutelbordkortpaaie terug</string>
+    <string name="reach_mode">Eenhandmodus</string>
+    <string name="all_results">Soek in alle lêers na “%1$s”</string>
+</resources>

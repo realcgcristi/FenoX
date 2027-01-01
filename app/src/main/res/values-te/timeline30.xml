@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ఫైల్‌ల కాలక్రమం</string>
+    <string name="forecast_full">స్టోరేజ్ నిండే అంచనా తేదీ</string>
+    <string name="forecast_minimum">అంచనా కోసం కనీసం 48 గంటల వ్యవధిలో 3 వేర్వేరు రోజుల్లో స్కాన్ చేయాలి.</string>
+    <string name="forecast_stable">స్టోరేజ్ వినియోగం స్థిరంగా పెరగడం లేదు</string>
+    <string name="forecast_limit">గరిష్ఠంగా 90 రోజుల స్కాన్‌ల ఆధారంగా లెక్కించబడింది. వినియోగాన్ని బట్టి అంచనా మారుతుంది.</string>
+</resources>

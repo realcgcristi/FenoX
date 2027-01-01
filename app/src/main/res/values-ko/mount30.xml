@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">마운트된 압축 파일</string>
+  <string name="mount_archive">Android 파일 선택기에 마운트</string>
+  <string name="mount_hint">암호화되지 않은 압축 파일 하나를 Android 파일 선택기에 읽기 전용 폴더로 표시합니다. 여는 파일만 압축이 풀립니다. 언제든지 여기에서 마운트를 해제할 수 있습니다.</string>
+  <string name="unmount_archive">마운트 해제</string>
+</resources>

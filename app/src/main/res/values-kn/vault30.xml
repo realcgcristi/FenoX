@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ವಾಲ್ಟ್</string>
+  <string name="vault_copy">ವಾಲ್ಟ್‌ಗೆ ನಕಲಿಸಿ</string>
+  <string name="vault_unlock">ವಾಲ್ಟ್ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+  <string name="vault_lock">ವಾಲ್ಟ್ ಲಾಕ್ ಮಾಡಿ</string>
+  <string name="vault_info">ಈ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಪ್ರತಿಗಳನ್ನು ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ರಕ್ಷಿಸುತ್ತದೆ. ಮೂಲ ಫೈಲ್‌ಗಳು ಅದೇ ಸ್ಥಳದಲ್ಲಿರುತ್ತವೆ. ಸ್ಕ್ರೀನ್ ಲಾಕ್ ತೆಗೆದುಹಾಕುವ, ಆ್ಯಪ್ ಡೇಟಾ ತೆರವುಗೊಳಿಸುವ ಅಥವಾ FenoX ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವ ಮೊದಲು ಪ್ರತಿಯನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ.</string>
+  <string name="vault_screen">ಮೊದಲು Android ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸುರಕ್ಷಿತ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಹೊಂದಿಸಿ.</string>
+  <string name="vault_failed">ವಾಲ್ಟ್ ತೆರೆಯಲು ಅಥವಾ ಈ ಕಾರ್ಯವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಮತ್ತು ಲಭ್ಯವಿರುವ ಸ್ಥಳವನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+  <string name="vault_export">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡದ ಪ್ರತಿಯನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ</string>
+</resources>

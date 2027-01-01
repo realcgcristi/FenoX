@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">فائل کھولنے والی ایپس</string>
+  <string name="handler_always">‎.%1$s فائلوں کے لیے ہمیشہ یہ ایپ استعمال کریں</string>
+  <string name="handler_type">MIME قسم</string>
+  <string name="handler_help">دیگر اقسام کی فائلوں کے لیے انسٹال شدہ Android ایپس استعمال کریں۔ صرف آپ کی کھولی گئی فائل تک پڑھنے کی رسائی دی جاتی ہے۔</string>
+  <string name="drag_tip">منتخب آئٹمز کی تعداد دبا کر رکھیں اور اسے فولڈر یا ٹیب پر کھینچیں۔ کھولنے کے لیے تھوڑی دیر رکیں۔ قریبی فولڈرز دیکھنے کے لیے راستے کا کوئی حصہ دبا کر رکھیں۔</string>
+</resources>

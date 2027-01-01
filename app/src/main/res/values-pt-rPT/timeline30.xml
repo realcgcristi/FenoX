@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Cronologia dos ficheiros</string>
+    <string name="forecast_full">Data prevista de esgotamento do espaço</string>
+    <string name="forecast_minimum">A previsão requer análises em 3 dias ao longo de pelo menos 48 horas.</string>
+    <string name="forecast_stable">A utilização do armazenamento não aumenta de forma contínua</string>
+    <string name="forecast_limit">Com base em até 90 dias de análises. A estimativa varia de acordo com a utilização.</string>
+</resources>

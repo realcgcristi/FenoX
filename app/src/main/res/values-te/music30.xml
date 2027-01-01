@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ఈక్వలైజర్ మరియు A-B పునరావృతం</string>
+    <string name="eq_none">ఈ ఆడియో సెషన్‌కు ఈక్వలైజర్ అందుబాటులో లేదు. ప్లేబ్యాక్ ప్రారంభించండి లేదా మరో అవుట్‌పుట్‌ను ప్రయత్నించండి.</string>
+    <string name="gain_reduce">ReplayGain · బిగ్గరగా వినిపించే ట్రాక్‌ల వాల్యూమ్ తగ్గించండి</string>
+    <string name="waveform">తరంగ రూపం</string>
+    <string name="waveform_error">ఈ రికార్డింగ్ తరంగ రూపాన్ని చదవలేకపోయాము.</string>
+    <string name="subtitle_time">ఉపశీర్షికల సమయం సెకన్లలో</string>
+</resources>

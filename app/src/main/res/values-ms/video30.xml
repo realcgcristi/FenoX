@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Simpan bingkai</string>
+    <string name="video_gif">GIF animasi</string>
+    <string name="video_sheet">Helaian kenalan</string>
+    <string name="video_similar">Video serupa</string>
+    <string name="video_sample">Bandingkan bingkai</string>
+    <string name="video_review">Semak video ini sebelum mengalih keluar apa-apa</string>
+    <string name="video_frames">Bingkai</string>
+    <string name="video_rate">Bingkai sesaat</string>
+    <string name="concept_search">Cari mengikut makna</string>
+    <string name="concept_index">Indekskan folder</string>
+    <string name="concept_help">Cari foto dan teks mengikut topik. Indeks kekal pada peranti ini.</string>
+</resources>

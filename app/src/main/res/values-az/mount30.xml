@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Qoşulmuş arxivlər</string>
+  <string name="mount_archive">Android fayl seçicisində qoş</string>
+  <string name="mount_hint">Şifrələnməmiş bir arxivi Android fayl seçicisində yalnız oxuna bilən qovluq kimi göstərin. Yalnız açdığınız fayllar arxivdən çıxarılır. İstənilən vaxt burada ayıra bilərsiniz.</string>
+  <string name="unmount_archive">Ayır</string>
+</resources>

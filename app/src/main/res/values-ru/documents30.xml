@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Чтение документов</string>
+    <string name="document_limit">Документ слишком большой для предпросмотра.</string>
+    <string name="document_header">Оставить первую строку заголовком</string>
+    <string name="pdf_forms">Заполнить формы</string>
+    <string name="pdf_no_forms">В этом PDF нет поддерживаемых полей для редактирования.</string>
+    <string name="pdf_redaction">Скрыть данные в PDF</string>
+    <string name="pdf_redact_hint">Проведите пальцем по конфиденциальным областям. В копии останутся только изображения страниц, где выделенные области необратимо закрашены чёрным.</string>
+    <string name="scan_cleanup">Очистить скан</string>
+    <string name="scan_shadows">Убрать тени</string>
+    <string name="scan_ink">Чёрно-белый</string>
+    <string name="scan_all">Применить фильтр ко всем страницам</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Кадр хадгалах</string>
+    <string name="video_gif">Хөдөлгөөнт GIF</string>
+    <string name="video_sheet">Кадрын тойм</string>
+    <string name="video_similar">Төстэй видеонууд</string>
+    <string name="video_sample">Кадруудыг харьцуулах</string>
+    <string name="video_review">Аливаа зүйлийг устгахаасаа өмнө эдгээр видеог шалгана уу</string>
+    <string name="video_frames">Кадрууд</string>
+    <string name="video_rate">Секунд дэх кадрын тоо</string>
+    <string name="concept_search">Утгаар хайх</string>
+    <string name="concept_index">Фолдерын индекс үүсгэх</string>
+    <string name="concept_help">Зураг, бичвэрийг сэдвээр нь олоорой. Индекс энэ төхөөрөмж дээр хадгалагдана.</string>
+</resources>

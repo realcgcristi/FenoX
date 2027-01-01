@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Instantâneos da pasta</string>
+  <string name="snapshot_save">Instantâneo</string>
+  <string name="version_save">Fazer backup agora</string>
+  <string name="version_daily">Backup diário · manter os 7 últimos</string>
+  <string name="version_help">Escolha uma pasta em “Ações rápidas”. Os instantâneos registram arquivos visíveis e alterações. Os backups também salvam cópias privadas neste dispositivo. Desinstalar o app apaga essas cópias.</string>
+  <string name="version_delta">Alterações desde o instantâneo anterior</string>
+  <string name="version_failed">Confira a pasta, as permissões e o espaço livre.</string>
+  <string name="version_restore">Restaurar uma cópia</string>
+</resources>

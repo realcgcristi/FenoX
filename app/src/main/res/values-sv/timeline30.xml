@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Tidslinje för filer</string>
+    <string name="forecast_full">Beräknat datum då lagringen blir full</string>
+    <string name="forecast_minimum">Prognosen kräver skanningar på 3 dagar under minst 48 timmar.</string>
+    <string name="forecast_stable">Lagringsanvändningen ökar inte stadigt</string>
+    <string name="forecast_limit">Baserat på skanningar från högst 90 dagar. Uppskattningen ändras med användningen.</string>
+</resources>

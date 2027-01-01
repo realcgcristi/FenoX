@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Salattu holvi</string>
+  <string name="vault_copy">Kopioi holviin</string>
+  <string name="vault_unlock">Avaa holvin lukitus</string>
+  <string name="vault_lock">Lukitse holvi</string>
+  <string name="vault_info">Näytön lukitus suojaa näitä salattuja kopioita. Alkuperäiset jäävät paikoilleen. Vie kopio ennen kuin poistat näytön lukituksen, tyhjennät sovelluksen tiedot tai poistat FenoX-sovelluksen.</string>
+  <string name="vault_screen">Määritä ensin turvallinen näytön lukitus Androidin asetuksissa.</string>
+  <string name="vault_failed">Holvin avaaminen tai toiminnon suorittaminen epäonnistui. Tarkista näytön lukitus ja vapaa tila.</string>
+  <string name="vault_export">Vie salaamaton kopio</string>
+</resources>

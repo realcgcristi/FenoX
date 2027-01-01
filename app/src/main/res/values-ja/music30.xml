@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">イコライザーと A-B リピート</string>
+    <string name="eq_none">このオーディオ セッションではイコライザーを使用できません。再生を開始するか、別の出力先をお試しください。</string>
+    <string name="gain_reduce">ReplayGain · 音量が大きい曲の音量を下げる</string>
+    <string name="waveform">波形</string>
+    <string name="waveform_error">この録音の波形を読み取れません。</string>
+    <string name="subtitle_time">字幕の表示時間（秒）</string>
+</resources>

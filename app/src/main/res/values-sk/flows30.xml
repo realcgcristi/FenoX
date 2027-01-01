@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatizácia súborov</string>
+  <string name="automation_hint">Kopírujte nové a zmenené súbory z jedného priečinka. Podpriečinky, skryté súbory a súbory zmenené za poslednú minútu sa preskočia. Naplánované akcie nikdy nepresúvajú ani nenahrádzajú originály.</string>
+  <string name="automation_conflict">Vyberte samostatné priečinky. Výstup naplánovanej akcie nesmie spätne vstupovať do iného pravidla.</string>
+  <string name="automation_run">Spustiť teraz</string>
+  <string name="automation_source">Zdrojový priečinok</string>
+  <string name="automation_target">Výstupný priečinok</string>
+  <string name="automation_preview">Skontrolovať zhody</string>
+  <string name="automation_save">Uložiť pravidlo</string>
+  <string name="shelf_title">Polica súborov</string>
+  <string name="shelf_add">Pridať na policu</string>
+  <string name="shelf_hint">Zhromaždite súbory z rôznych priečinkov na neskôr. Po odstránení z police zostanú na svojom mieste.</string>
+  <string name="receipts_export">Exportovať históriu prenosov</string>
+</resources>

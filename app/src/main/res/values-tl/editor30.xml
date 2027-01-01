@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Buksan sa mga tab ng editor</string>
+  <string name="editor_add">Magbukas ng isa pang file</string>
+  <string name="editor_split">Hatiin ang editor</string>
+  <string name="editor_minimap">Maliit na mapa</string>
+  <string name="editor_fold">Tiklopin ang code</string>
+  <string name="editor_unfold">Palawakin lahat</string>
+  <string name="sqlite_open">I-browse ang SQLite database</string>
+  <string name="sqlite_tables">Mga talahanayan</string>
+  <string name="sqlite_schema">Schema</string>
+  <string name="sqlite_empty">Walang row</string>
+  <string name="git_open">Tingnan ang Git repository</string>
+  <string name="git_status">Mga pagbabago</string>
+  <string name="git_log">Mga commit</string>
+  <string name="git_clean">Walang lokal na pagbabago</string>
+  <string name="git_staged">Handa nang i-commit</string>
+  <string name="git_untracked">Hindi sinusubaybayan</string>
+  <string name="git_diff_limit">Masyadong malaki ang pagbabagong ito para i-preview.</string>
+</resources>

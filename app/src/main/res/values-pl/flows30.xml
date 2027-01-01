@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatyzacja plików</string>
+  <string name="automation_hint">Kopiuj nowe i zmienione pliki z jednego folderu. Podfoldery, ukryte pliki i pliki zmienione w ostatniej minucie są pomijane. Zaplanowane działania nigdy nie przenoszą ani nie zastępują oryginałów.</string>
+  <string name="automation_conflict">Wybierz oddzielne foldery. Wynik zaplanowanego działania nie może trafić z powrotem do innej reguły.</string>
+  <string name="automation_run">Uruchom teraz</string>
+  <string name="automation_source">Folder źródłowy</string>
+  <string name="automation_target">Folder docelowy</string>
+  <string name="automation_preview">Sprawdź dopasowania</string>
+  <string name="automation_save">Zapisz regułę</string>
+  <string name="shelf_title">Półka na pliki</string>
+  <string name="shelf_add">Dodaj na półkę</string>
+  <string name="shelf_hint">Zbierz pliki z różnych folderów na później. Po usunięciu z półki pliki pozostaną na swoim miejscu.</string>
+  <string name="receipts_export">Eksportuj historię transferów</string>
+</resources>

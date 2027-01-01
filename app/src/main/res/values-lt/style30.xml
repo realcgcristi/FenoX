@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Temų rengyklė</string>
+    <string name="style_preview">Išbandyti temą</string>
+    <string name="style_import">Importuoti temą</string>
+    <string name="style_export">Eksportuoti temą</string>
+    <string name="style_file_error">Nepavyko atverti arba įrašyti temos. Patikrinkite failą ir bandykite dar kartą.</string>
+</resources>

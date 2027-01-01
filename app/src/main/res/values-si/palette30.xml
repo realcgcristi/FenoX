@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">ඉක්මන් ක්‍රියා සඳහා තිරයේ ඉහළ අඩෙන් ඇඟිලි දෙකකින් පහළට ස්වයිප් කරන්න. පහත කෙටිමඟක් තට්ටු කර Ctrl හෝ Alt සමඟ අකුරක් හෝ ඉලක්කමක් ඔබන්න, නැතහොත් ක්‍රියාකාරී යතුරක් ඔබන්න.</string>
+    <string name="key_conflict">මෙම කෙටිමඟ භාවිතයේ ඇත හෝ සහාය නොදක්වයි. වෙනත් සංයෝජනයක් උත්සාහ කරන්න.</string>
+    <string name="key_reset">යතුරුපුවරු කෙටිමං යළි සකසන්න</string>
+    <string name="reach_mode">එක් අතකින් භාවිත කරන ප්‍රකාරය</string>
+    <string name="all_results">සියලුම ගොනුවල “%1$s” සොයන්න</string>
+</resources>

@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Deschide în filele editorului</string>
+  <string name="editor_add">Deschide încă un fișier</string>
+  <string name="editor_split">Împarte editorul</string>
+  <string name="editor_minimap">Minihartă</string>
+  <string name="editor_fold">Restrânge codul</string>
+  <string name="editor_unfold">Extinde tot</string>
+  <string name="sqlite_open">Explorează baza de date SQLite</string>
+  <string name="sqlite_tables">Tabele</string>
+  <string name="sqlite_schema">Schemă</string>
+  <string name="sqlite_empty">Niciun rând</string>
+  <string name="git_open">Vezi depozitul Git</string>
+  <string name="git_status">Modificări</string>
+  <string name="git_log">Commituri</string>
+  <string name="git_clean">Nicio modificare locală</string>
+  <string name="git_staged">Pregătit pentru commit</string>
+  <string name="git_untracked">Neurmărit</string>
+  <string name="git_diff_limit">Modificarea este prea mare pentru previzualizare.</string>
+</resources>

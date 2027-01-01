@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">फ़ाइलों की टाइमलाइन</string>
+    <string name="forecast_full">स्टोरेज भरने की अनुमानित तारीख</string>
+    <string name="forecast_minimum">अनुमान के लिए कम से कम 48 घंटे के अंतराल में 3 अलग-अलग दिनों पर स्कैन ज़रूरी हैं।</string>
+    <string name="forecast_stable">स्टोरेज का इस्तेमाल लगातार नहीं बढ़ रहा है</string>
+    <string name="forecast_limit">यह अनुमान ज़्यादा से ज़्यादा 90 दिनों के स्कैन पर आधारित है और इस्तेमाल के साथ बदलता है।</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Файлдар хронологиясы</string>
+    <string name="forecast_full">Жадтың толуының болжалды күні</string>
+    <string name="forecast_minimum">Болжам жасау үшін кемінде 48 сағатты қамтитын 3 күнде сканерлеу қажет.</string>
+    <string name="forecast_stable">Жадты пайдалану тұрақты өсіп жатқан жоқ</string>
+    <string name="forecast_limit">90 күнге дейінгі сканерлеу нәтижелеріне негізделген. Болжам пайдалануға қарай өзгереді.</string>
+</resources>

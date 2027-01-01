@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Mở trong các thẻ trình soạn thảo</string>
+  <string name="editor_add">Mở tệp khác</string>
+  <string name="editor_split">Chia đôi trình soạn thảo</string>
+  <string name="editor_minimap">Bản đồ thu nhỏ</string>
+  <string name="editor_fold">Thu gọn mã</string>
+  <string name="editor_unfold">Mở rộng tất cả</string>
+  <string name="sqlite_open">Duyệt cơ sở dữ liệu SQLite</string>
+  <string name="sqlite_tables">Bảng</string>
+  <string name="sqlite_schema">Lược đồ</string>
+  <string name="sqlite_empty">Không có hàng</string>
+  <string name="git_open">Xem kho Git</string>
+  <string name="git_status">Thay đổi</string>
+  <string name="git_log">Các lần commit</string>
+  <string name="git_clean">Không có thay đổi cục bộ</string>
+  <string name="git_staged">Đã đưa vào vùng chờ</string>
+  <string name="git_untracked">Chưa được theo dõi</string>
+  <string name="git_diff_limit">Thay đổi này quá lớn để xem trước.</string>
+</resources>

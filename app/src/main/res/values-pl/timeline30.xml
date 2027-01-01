@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Oś czasu plików</string>
+    <string name="forecast_full">Przewidywana data zapełnienia</string>
+    <string name="forecast_minimum">Prognoza wymaga skanowania w 3 różnych dniach na przestrzeni co najmniej 48 godzin.</string>
+    <string name="forecast_stable">Brak trwałego wzrostu zajętości pamięci</string>
+    <string name="forecast_limit">Na podstawie skanów z maksymalnie 90 dni. Prognoza zmienia się wraz z użyciem.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ফাইল খোলা এপ</string>
+  <string name="handler_always">.%1$s ফাইল সদায় এই এপেৰে খোলক</string>
+  <string name="handler_type">MIME প্ৰকাৰ</string>
+  <string name="handler_help">আন প্ৰকাৰৰ ফাইলৰ বাবে ইনষ্টল কৰা Android এপ ব্যৱহাৰ কৰক। কেৱল আপুনি খোলা ফাইলটো পঢ়াৰ অনুমতিৰে শ্বেয়াৰ কৰা হয়।</string>
+  <string name="drag_tip">বাছনি কৰা বস্তুৰ সংখ্যা টিপি ধৰি ফ’ল্ডাৰ বা টেবলৈ টানি নিয়ক। খুলিবলৈ অলপ ৰ’ব। ওচৰৰ ফ’ল্ডাৰ চাবলৈ পথৰ এটা অংশ টিপি ধৰক।</string>
+</resources>

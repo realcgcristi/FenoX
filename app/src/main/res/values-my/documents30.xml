@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">စာရွက်စာတမ်းဖတ်စက်</string>
+    <string name="document_limit">ဤစာရွက်စာတမ်းသည် အစမ်းကြည့်ရန် ကြီးလွန်းသည်။</string>
+    <string name="document_header">ပထမအတန်းကို ခေါင်းစီးအဖြစ် ထားရန်</string>
+    <string name="pdf_forms">ဖောင်များဖြည့်ရန်</string>
+    <string name="pdf_no_forms">ဤ PDF တွင် တည်းဖြတ်နိုင်သည့် ပံ့ပိုးထားသော အကွက်များ မရှိပါ။</string>
+    <string name="pdf_redaction">PDF ရှိ အချက်အလက်များကို ဖုံးရန်</string>
+    <string name="pdf_redact_hint">အရေးကြီးသောနေရာများပေါ်တွင် လက်ဖြင့်ဆွဲပါ။ မိတ္တူတွင် စာမျက်နှာပုံများသာပါဝင်ပြီး အမှတ်အသားပြုထားသော နေရာများကို အနက်ရောင်ဖြင့် အပြီးအပိုင်ဖုံးထားပါမည်။</string>
+    <string name="scan_cleanup">စကင်ဖတ်ထားသောပုံကို ရှင်းလင်းရန်</string>
+    <string name="scan_shadows">အရိပ်များ ဖယ်ရန်</string>
+    <string name="scan_ink">အဖြူအမည်း</string>
+    <string name="scan_all">စာမျက်နှာအားလုံးတွင် ဤစစ်ထုတ်ကိရိယာကို သုံးရန်</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">დოკუმენტების წამკითხველი</string>
+    <string name="document_limit">ეს დოკუმენტი ძალიან დიდია წინასწარი ნახვისთვის.</string>
+    <string name="document_header">პირველი რიგის სათაურად დატოვება</string>
+    <string name="pdf_forms">ფორმების შევსება</string>
+    <string name="pdf_no_forms">ამ PDF-ში მხარდაჭერილი რედაქტირებადი ველები არ არის.</string>
+    <string name="pdf_redaction">PDF-ში მონაცემების დაფარვა</string>
+    <string name="pdf_redact_hint">გადაატარეთ თითი კონფიდენციალურ არეებს. ასლი შეიცავს მხოლოდ გვერდების სურათებს, სადაც მონიშნული არეები სამუდამოდ გაშავდება.</string>
+    <string name="scan_cleanup">სკანირებული სურათის გასუფთავება</string>
+    <string name="scan_shadows">ჩრდილების მოცილება</string>
+    <string name="scan_ink">შავ-თეთრი</string>
+    <string name="scan_all">ამ ფილტრის ყველა გვერდზე გამოყენება</string>
+</resources>

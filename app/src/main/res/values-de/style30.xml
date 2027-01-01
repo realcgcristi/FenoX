@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Designeditor</string>
+    <string name="style_preview">Design ausprobieren</string>
+    <string name="style_import">Design importieren</string>
+    <string name="style_export">Design exportieren</string>
+    <string name="style_file_error">Design konnte nicht geöffnet oder gespeichert werden. Prüfe die Datei und versuche es erneut.</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Gehitu transkripzioa bilaketa orokorrean</string>
+    <string name="index_remove">Kendu transkripzioa bilaketatik</string>
+    <string name="subtitle_open">Editatu dagozkion azpitituluak</string>
+    <string name="subtitle_hint">Gorde gailu honetan bilaketak egiteko moduko testu-kopia bat. Garbitu fitxategi-izenen indizea transkripzio guztiak kentzeko.</string>
+</resources>

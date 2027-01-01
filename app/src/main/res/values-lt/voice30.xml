@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Įtraukti transkripciją į bendrąją paiešką</string>
+    <string name="index_remove">Pašalinti transkripciją iš paieškos</string>
+    <string name="subtitle_open">Redaguoti susijusius subtitrus</string>
+    <string name="subtitle_hint">Išsaugokite teksto kopiją su paieškos funkcija šiame įrenginyje. Išvalykite failų pavadinimų indeksą, kad pašalintumėte visas transkripcijas.</string>
+</resources>

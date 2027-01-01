@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Документ окугуч</string>
+    <string name="document_limit">Бул документ алдын ала көрүү үчүн өтө чоң.</string>
+    <string name="document_header">Биринчи сапты аталыш катары калтыруу</string>
+    <string name="pdf_forms">Формаларды толтуруу</string>
+    <string name="pdf_no_forms">Бул PDF файлында түзөтүүгө боло турган колдоого алынган талаалар жок.</string>
+    <string name="pdf_redaction">PDF файлындагы маалыматты жашыруу</string>
+    <string name="pdf_redact_hint">Купуя жерлердин үстүнөн манжаңызды жылдырыңыз. Көчүрмөдө барактардын сүрөттөрү гана болот жана белгиленген жерлер биротоло кара түскө боёлот.</string>
+    <string name="scan_cleanup">Скандалган сүрөттү тазалоо</string>
+    <string name="scan_shadows">Көлөкөлөрдү алып салуу</string>
+    <string name="scan_ink">Ак-кара</string>
+    <string name="scan_all">Бул чыпканы бардык барактарга колдонуу</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Четец на документи</string>
+    <string name="document_limit">Документът е твърде голям за визуализация.</string>
+    <string name="document_header">Запазване на първия ред като заглавка</string>
+    <string name="pdf_forms">Попълване на формуляри</string>
+    <string name="pdf_no_forms">В този PDF няма поддържани полета за редактиране.</string>
+    <string name="pdf_redaction">Заличаване на данни в PDF</string>
+    <string name="pdf_redact_hint">Плъзнете върху поверителните области. Копието ще съдържа само изображения на страниците, а маркираните области ще са трайно заличени в черно.</string>
+    <string name="scan_cleanup">Изчистване на сканирания документ</string>
+    <string name="scan_shadows">Премахване на сенките</string>
+    <string name="scan_ink">Черно-бяло</string>
+    <string name="scan_all">Прилагане на филтъра към всички страници</string>
+</resources>

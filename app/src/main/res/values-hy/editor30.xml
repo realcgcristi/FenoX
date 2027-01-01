@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Բացել խմբագրիչի ներդիրներում</string>
+  <string name="editor_add">Բացել ևս մեկ ֆայլ</string>
+  <string name="editor_split">Բաժանել խմբագրիչը</string>
+  <string name="editor_minimap">Փոքր քարտեզ</string>
+  <string name="editor_fold">Ծալել կոդը</string>
+  <string name="editor_unfold">Բացել բոլորը</string>
+  <string name="sqlite_open">Դիտել SQLite տվյալների բազան</string>
+  <string name="sqlite_tables">Աղյուսակներ</string>
+  <string name="sqlite_schema">Սխեմա</string>
+  <string name="sqlite_empty">Տողեր չկան</string>
+  <string name="git_open">Դիտել Git շտեմարանը</string>
+  <string name="git_status">Փոփոխություններ</string>
+  <string name="git_log">Կոմիտներ</string>
+  <string name="git_clean">Տեղային փոփոխություններ չկան</string>
+  <string name="git_staged">Պատրաստ է կոմիտին</string>
+  <string name="git_untracked">Չհետևվող</string>
+  <string name="git_diff_limit">Այս փոփոխությունը չափազանց մեծ է նախադիտման համար։</string>
+</resources>

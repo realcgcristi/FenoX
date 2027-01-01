@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Programme vir lêertipes</string>
+  <string name="handler_always">Maak .%1$s-lêers altyd met dié program oop</string>
+  <string name="handler_type">MIME-tipe</string>
+  <string name="handler_help">Gebruik geïnstalleerde Android-programme vir ander lêertipes. Net die lêer wat jy oopmaak, word gedeel, met slegs leestoegang.</string>
+  <string name="drag_tip">Hou die aantal gekose items in en sleep dit na ’n vouer of oortjie. Wag ’n oomblik om dit oop te maak. Hou ’n deel van die pad in om nabygeleë vouers te sien.</string>
+</resources>

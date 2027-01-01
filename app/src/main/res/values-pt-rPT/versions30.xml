@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Instantâneos da pasta</string>
+  <string name="snapshot_save">Instantâneo</string>
+  <string name="version_save">Criar cópia de segurança agora</string>
+  <string name="version_daily">Cópia diária · manter as últimas 7</string>
+  <string name="version_help">Escolha uma pasta em «Ações rápidas». Os instantâneos registam ficheiros visíveis e alterações. As cópias de segurança também guardam cópias privadas neste dispositivo. Ao desinstalar a aplicação, estas são eliminadas.</string>
+  <string name="version_delta">Alterações desde o instantâneo anterior</string>
+  <string name="version_failed">Verifique a pasta, as permissões e o espaço livre.</string>
+  <string name="version_restore">Restaurar uma cópia</string>
+</resources>

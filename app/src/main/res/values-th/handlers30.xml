@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">แอปสำหรับเปิดไฟล์</string>
+  <string name="handler_always">ใช้แอปนี้เปิดไฟล์ .%1$s เสมอ</string>
+  <string name="handler_type">ประเภท MIME</string>
+  <string name="handler_help">ใช้แอป Android ที่ติดตั้งไว้เพื่อเปิดไฟล์ประเภทอื่น ระบบจะแชร์เฉพาะไฟล์ที่คุณเปิดและให้สิทธิ์อ่านเท่านั้น</string>
+  <string name="drag_tip">แตะจำนวนรายการที่เลือกค้างไว้แล้วลากไปวางบนโฟลเดอร์หรือแท็บ หยุดสักครู่เพื่อเปิด แตะส่วนหนึ่งของเส้นทางค้างไว้เพื่อดูโฟลเดอร์ใกล้เคียง</string>
+</resources>

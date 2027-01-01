@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Kronologjia e skedarëve</string>
+    <string name="forecast_full">Data e parashikuar e mbushjes</string>
+    <string name="forecast_minimum">Parashikimi kërkon skanime në 3 ditë të ndryshme që mbulojnë të paktën 48 orë.</string>
+    <string name="forecast_stable">Përdorimi i hapësirës nuk po rritet vazhdimisht</string>
+    <string name="forecast_limit">Bazuar në skanime deri në 90 ditë. Vlerësimi ndryshon sipas përdorimit.</string>
+</resources>

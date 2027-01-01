@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Liitetyt arkistot</string>
+  <string name="mount_archive">Liitä Androidin tiedostovalitsimeen</string>
+  <string name="mount_hint">Näytä yksi salaamaton arkisto vain luku -kansiona Androidin tiedostovalitsimessa. Vain avaamasi tiedostot puretaan. Voit irrottaa arkiston täällä milloin tahansa.</string>
+  <string name="unmount_archive">Irrota</string>
+</resources>

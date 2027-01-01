@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">የድምፅ ማመጣጠኛና የA-B ድግግሞሽ</string>
+    <string name="eq_none">ለዚህ የድምፅ ክፍለ ጊዜ ማመጣጠኛ የለም። ማጫወት ይጀምሩ ወይም ሌላ የድምፅ ውጤት ይሞክሩ።</string>
+    <string name="gain_reduce">ReplayGain · ጮክ ያሉ ዘፈኖችን ድምፅ ዝቅ አድርግ</string>
+    <string name="waveform">የሞገድ ቅርጽ</string>
+    <string name="waveform_error">የዚህን ቀረጻ ሞገድ ቅርጽ ማንበብ አልተቻለም።</string>
+    <string name="subtitle_time">የግርጌ ጽሑፍ ጊዜ በሰከንዶች</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Krypteret boks</string>
+  <string name="vault_copy">Kopiér til boks</string>
+  <string name="vault_unlock">Lås boks op</string>
+  <string name="vault_lock">Lås boks</string>
+  <string name="vault_info">Skærmlåsen beskytter disse krypterede kopier. Originalerne bliver, hvor de er. Eksportér en kopi, før du fjerner skærmlåsen, rydder appdata eller afinstallerer FenoX.</string>
+  <string name="vault_screen">Konfigurer først en sikker skærmlås i Android-indstillingerne.</string>
+  <string name="vault_failed">Kunne ikke åbne boksen eller fuldføre handlingen. Tjek din skærmlås og den ledige plads.</string>
+  <string name="vault_export">Eksportér ukrypteret kopi</string>
+</resources>

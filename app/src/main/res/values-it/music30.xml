@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Equalizzatore e ripetizione A-B</string>
+    <string name="eq_none">Nessun equalizzatore disponibile per questa sessione audio. Avvia la riproduzione o prova un’altra uscita.</string>
+    <string name="gain_reduce">ReplayGain · riduci il volume dei brani più forti</string>
+    <string name="waveform">Forma d’onda</string>
+    <string name="waveform_error">Impossibile leggere la forma d’onda di questa registrazione.</string>
+    <string name="subtitle_time">Tempi dei sottotitoli in secondi</string>
+</resources>

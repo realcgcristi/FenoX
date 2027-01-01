@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">כספת מוצפנת</string>
+  <string name="vault_copy">העתקה לכספת</string>
+  <string name="vault_unlock">פתיחת נעילת הכספת</string>
+  <string name="vault_lock">נעילת הכספת</string>
+  <string name="vault_info">נעילת המסך מגינה על העותקים המוצפנים האלה. קובצי המקור נשארים במקומם. לפני הסרת נעילת המסך, ניקוי נתוני האפליקציה או הסרת ההתקנה של FenoX, יש לייצא עותק.</string>
+  <string name="vault_screen">תחילה יש להגדיר נעילת מסך מאובטחת בהגדרות Android.</string>
+  <string name="vault_failed">לא ניתן לפתוח את הכספת או להשלים את הפעולה. יש לבדוק את נעילת המסך ואת נפח האחסון הפנוי.</string>
+  <string name="vault_export">ייצוא עותק לא מוצפן</string>
+</resources>

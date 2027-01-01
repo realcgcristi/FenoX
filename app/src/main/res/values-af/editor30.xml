@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Maak in redigeerderoortjies oop</string>
+  <string name="editor_add">Maak nog ’n lêer oop</string>
+  <string name="editor_split">Verdeel redigeerder</string>
+  <string name="editor_minimap">Minikaart</string>
+  <string name="editor_fold">Vou kode in</string>
+  <string name="editor_unfold">Vou alles uit</string>
+  <string name="sqlite_open">Blaai deur SQLite-databasis</string>
+  <string name="sqlite_tables">Tabelle</string>
+  <string name="sqlite_schema">Skema</string>
+  <string name="sqlite_empty">Geen rye nie</string>
+  <string name="git_open">Bekyk Git-bewaarplek</string>
+  <string name="git_status">Wysigings</string>
+  <string name="git_log">Vasleggings</string>
+  <string name="git_clean">Geen plaaslike wysigings nie</string>
+  <string name="git_staged">Gereed vir vaslegging</string>
+  <string name="git_untracked">Ongenaspoor</string>
+  <string name="git_diff_limit">Hierdie wysiging is te groot vir ’n voorskou.</string>
+</resources>

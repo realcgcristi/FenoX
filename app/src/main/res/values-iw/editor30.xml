@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">פתיחה בכרטיסיות העורך</string>
+  <string name="editor_add">פתיחת קובץ נוסף</string>
+  <string name="editor_split">פיצול העורך</string>
+  <string name="editor_minimap">מפה ממוזערת</string>
+  <string name="editor_fold">קיפול קוד</string>
+  <string name="editor_unfold">הרחבת הכול</string>
+  <string name="sqlite_open">עיון במסד נתוני SQLite</string>
+  <string name="sqlite_tables">טבלאות</string>
+  <string name="sqlite_schema">סכמה</string>
+  <string name="sqlite_empty">אין שורות</string>
+  <string name="git_open">הצגת מאגר Git</string>
+  <string name="git_status">שינויים</string>
+  <string name="git_log">קומיטים</string>
+  <string name="git_clean">אין שינויים מקומיים</string>
+  <string name="git_staged">מוכן לקומיט</string>
+  <string name="git_untracked">לא במעקב</string>
+  <string name="git_diff_limit">השינוי גדול מדי לתצוגה מקדימה.</string>
+</resources>

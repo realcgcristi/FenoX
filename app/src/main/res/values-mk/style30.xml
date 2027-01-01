@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Уредувач на теми</string>
+    <string name="style_preview">Пробај ја темата</string>
+    <string name="style_import">Увези тема</string>
+    <string name="style_export">Извези тема</string>
+    <string name="style_file_error">Темата не може да се отвори или зачува. Проверете ја датотеката и обидете се повторно.</string>
+</resources>

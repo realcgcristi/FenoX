@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ਫੋਲਡਰ ਸਨੈਪਸ਼ਾਟ</string>
+  <string name="snapshot_save">ਸਨੈਪਸ਼ਾਟ</string>
+  <string name="version_save">ਹੁਣੇ ਬੈਕਅੱਪ ਲਓ</string>
+  <string name="version_daily">ਰੋਜ਼ਾਨਾ ਬੈਕਅੱਪ · ਆਖਰੀ 7 ਰੱਖੋ</string>
+  <string name="version_help">«ਤੇਜ਼ ਕਾਰਵਾਈਆਂ» ਵਿੱਚ ਫੋਲਡਰ ਚੁਣੋ। ਸਨੈਪਸ਼ਾਟ ਦਿਖਾਈ ਦੇਣ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ ਅਤੇ ਬਦਲਾਵਾਂ ਦਾ ਰਿਕਾਰਡ ਰੱਖਦੇ ਹਨ। ਬੈਕਅੱਪ ਇਸ ਡੀਵਾਈਸ ਉੱਤੇ ਨਿੱਜੀ ਕਾਪੀਆਂ ਵੀ ਰੱਖਦਾ ਹੈ। ਐਪ ਅਣਇੰਸਟੌਲ ਕਰਨ ਨਾਲ ਉਹ ਮਿਟ ਜਾਂਦੀਆਂ ਹਨ।</string>
+  <string name="version_delta">ਪਿਛਲੇ ਸਨੈਪਸ਼ਾਟ ਤੋਂ ਬਾਅਦ ਦੇ ਬਦਲਾਅ</string>
+  <string name="version_failed">ਫੋਲਡਰ, ਇਜਾਜ਼ਤਾਂ ਅਤੇ ਖਾਲੀ ਥਾਂ ਵੇਖੋ।</string>
+  <string name="version_restore">ਕਾਪੀ ਮੁੜ-ਬਹਾਲ ਕਰੋ</string>
+</resources>

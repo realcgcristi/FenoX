@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">সার্বিক সার্চে প্রতিলিপি যোগ করুন</string>
+    <string name="index_remove">সার্চ থেকে প্রতিলিপি সরান</string>
+    <string name="subtitle_open">মিলে যাওয়া সাবটাইটেল সম্পাদনা করুন</string>
+    <string name="subtitle_hint">এই ডিভাইসে খোঁজা যায় এমন একটি টেক্সট কপি সেভ করুন। সব প্রতিলিপি সরাতে ফাইলের নামের সূচি মুছুন।</string>
+</resources>

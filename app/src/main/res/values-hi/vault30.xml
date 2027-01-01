@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">एन्क्रिप्ट की गई तिजोरी</string>
+  <string name="vault_copy">तिजोरी में कॉपी करें</string>
+  <string name="vault_unlock">तिजोरी का लॉक खोलें</string>
+  <string name="vault_lock">तिजोरी लॉक करें</string>
+  <string name="vault_info">स्क्रीन लॉक इन एन्क्रिप्ट की गई कॉपियों को सुरक्षित रखता है। मूल फ़ाइलें अपनी जगह पर रहती हैं। स्क्रीन लॉक हटाने, ऐप्लिकेशन का डेटा मिटाने या FenoX अनइंस्टॉल करने से पहले एक कॉपी एक्सपोर्ट करें।</string>
+  <string name="vault_screen">पहले Android की सेटिंग में सुरक्षित स्क्रीन लॉक सेट करें।</string>
+  <string name="vault_failed">तिजोरी नहीं खुली या यह काम पूरा नहीं हो सका। स्क्रीन लॉक और खाली जगह जाँचें।</string>
+  <string name="vault_export">बिना एन्क्रिप्शन वाली कॉपी एक्सपोर्ट करें</string>
+</resources>

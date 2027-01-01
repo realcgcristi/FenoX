@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ፍሬም አስቀምጥ</string>
+    <string name="video_gif">ተንቀሳቃሽ GIF</string>
+    <string name="video_sheet">የፍሬሞች ቅድመ እይታ</string>
+    <string name="video_similar">ተመሳሳይ ቪዲዮዎች</string>
+    <string name="video_sample">ፍሬሞችን አወዳድር</string>
+    <string name="video_review">ምንም ከማስወገድዎ በፊት እነዚህን ቪዲዮዎች ይመልከቱ</string>
+    <string name="video_frames">ፍሬሞች</string>
+    <string name="video_rate">ፍሬሞች በሰከንድ</string>
+    <string name="concept_search">በትርጉም ፈልግ</string>
+    <string name="concept_index">የአቃፊ መረጃ ጠቋሚ ፍጠር</string>
+    <string name="concept_help">ፎቶዎችንና ጽሑፍን በርዕስ ያግኙ። መረጃ ጠቋሚው በዚህ መሣሪያ ላይ ይቆያል።</string>
+</resources>

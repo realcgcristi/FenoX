@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">ארכיונים מחוברים</string>
+  <string name="mount_archive">חיבור בבורר הקבצים של Android</string>
+  <string name="mount_hint">אפשר להציג ארכיון אחד לא מוצפן כתיקייה לקריאה בלבד בבורר הקבצים של Android. רק קבצים שפותחים מחולצים. אפשר לנתק את הארכיון כאן בכל עת.</string>
+  <string name="unmount_archive">ניתוק</string>
+</resources>

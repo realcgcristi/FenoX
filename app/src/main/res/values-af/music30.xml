@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Gelykmaker en A-B-herhaling</string>
+    <string name="eq_none">Geen gelykmaker is vir hierdie oudiosessie beskikbaar nie. Begin terugspeel of probeer ’n ander uitset.</string>
+    <string name="gain_reduce">ReplayGain · verlaag die volume van harde snitte</string>
+    <string name="waveform">Golfvorm</string>
+    <string name="waveform_error">Kan nie dié opname se golfvorm lees nie.</string>
+    <string name="subtitle_time">Tydsberekening van onderskrifte in sekondes</string>
+</resources>

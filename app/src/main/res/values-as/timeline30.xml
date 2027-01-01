@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ফাইলৰ সময়ৰেখা</string>
+    <string name="forecast_full">ষ্ট’ৰেজ ভৰ্তি হোৱাৰ আনুমানিক তাৰিখ</string>
+    <string name="forecast_minimum">পূৰ্বানুমানৰ বাবে অন্ততঃ ৪৮ ঘণ্টা জুৰি ৩টা দিনত স্কেন কৰিব লাগিব।</string>
+    <string name="forecast_stable">ষ্ট’ৰেজৰ ব্যৱহাৰ একেৰাহে বৃদ্ধি পোৱা নাই</string>
+    <string name="forecast_limit">সৰ্বাধিক ৯০ দিনৰ স্কেনৰ ওপৰত আধাৰিত। ব্যৱহাৰ অনুসৰি অনুমান সলনি হয়।</string>
+</resources>

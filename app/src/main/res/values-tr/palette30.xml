@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Hızlı işlemler için ekranın üst yarısından iki parmağınızla aşağı kaydırın. Aşağıdan bir kısayola dokunun. Ardından Ctrl veya Alt ile bir harf ya da rakama veya bir işlev tuşuna basın.</string>
+    <string name="key_conflict">Bu kısayol kullanımda veya desteklenmiyor. Başka bir kombinasyon deneyin.</string>
+    <string name="key_reset">Klavye kısayollarını sıfırla</string>
+    <string name="reach_mode">Tek el modu</string>
+    <string name="all_results">Tüm dosyalarda “%1$s” ara</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Dokumentų skaitytuvas</string>
+    <string name="document_limit">Dokumentas per didelis peržiūrėti.</string>
+    <string name="document_header">Pirmąją eilutę palikti kaip antraštę</string>
+    <string name="pdf_forms">Pildyti formas</string>
+    <string name="pdf_no_forms">Šiame PDF nėra palaikomų redaguojamų laukų.</string>
+    <string name="pdf_redaction">Užtušuoti PDF duomenis</string>
+    <string name="pdf_redact_hint">Braukite per konfidencialias sritis. Kopijoje bus tik puslapių vaizdai su visam laikui juodai užtušuotomis pažymėtomis sritimis.</string>
+    <string name="scan_cleanup">Išvalyti nuskaitytą vaizdą</string>
+    <string name="scan_shadows">Pašalinti šešėlius</string>
+    <string name="scan_ink">Nespalvotas</string>
+    <string name="scan_all">Taikyti šį filtrą visiems puslapiams</string>
+</resources>

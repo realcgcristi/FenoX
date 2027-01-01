@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Kansion tilannevedokset</string>
+  <string name="snapshot_save">Tilannevedos</string>
+  <string name="version_save">Varmuuskopioi nyt</string>
+  <string name="version_daily">Päivittäinen varmuuskopio · säilytä 7 uusinta</string>
+  <string name="version_help">Valitse kansio kohdasta Pikatoiminnot. Tilannevedokset seuraavat näkyviä tiedostoja ja muutoksia. Varmuuskopiot tallentavat myös yksityiset kopiot tälle laitteelle. Ne poistetaan, jos poistat sovelluksen.</string>
+  <string name="version_delta">Muutokset edellisen tilannevedoksen jälkeen</string>
+  <string name="version_failed">Tarkista kansio, oikeudet ja vapaa tila.</string>
+  <string name="version_restore">Palauta kopio</string>
+</resources>

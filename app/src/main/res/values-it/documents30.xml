@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Lettore di documenti</string>
+    <string name="document_limit">Questo documento è troppo grande per l’anteprima.</string>
+    <string name="document_header">Mantieni la prima riga come intestazione</string>
+    <string name="pdf_forms">Compila moduli</string>
+    <string name="pdf_no_forms">Questo PDF non contiene campi modificabili supportati.</string>
+    <string name="pdf_redaction">Oscura dati nel PDF</string>
+    <string name="pdf_redact_hint">Trascina il dito sulle aree sensibili. La copia contiene solo immagini delle pagine con le aree contrassegnate oscurate in modo permanente.</string>
+    <string name="scan_cleanup">Pulisci scansione</string>
+    <string name="scan_shadows">Rimuovi ombre</string>
+    <string name="scan_ink">Bianco e nero</string>
+    <string name="scan_all">Applica questo filtro a tutte le pagine</string>
+</resources>

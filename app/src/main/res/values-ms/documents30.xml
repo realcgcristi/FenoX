@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Pembaca dokumen</string>
+    <string name="document_limit">Dokumen ini terlalu besar untuk dipratonton.</string>
+    <string name="document_header">Kekalkan baris pertama sebagai pengepala</string>
+    <string name="pdf_forms">Isi borang</string>
+    <string name="pdf_no_forms">PDF ini tiada medan yang disokong untuk diedit.</string>
+    <string name="pdf_redaction">Gelapkan maklumat dalam PDF</string>
+    <string name="pdf_redact_hint">Seret jari pada bahagian sensitif. Salinan hanya mengandungi imej halaman dengan bahagian yang ditandakan dihitamkan secara kekal.</string>
+    <string name="scan_cleanup">Bersihkan imbasan</string>
+    <string name="scan_shadows">Buang bayang</string>
+    <string name="scan_ink">Hitam putih</string>
+    <string name="scan_all">Gunakan penapis ini pada semua halaman</string>
+</resources>

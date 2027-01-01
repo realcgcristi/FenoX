@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">فوری کارروائیوں کے لیے اسکرین کے اوپری نصف حصے سے دو انگلیوں سے نیچے سوائپ کریں۔ نیچے کوئی شارٹ کٹ تھپتھپائیں، پھر Ctrl یا Alt کے ساتھ کوئی حرف یا ہندسہ دبائیں، یا فنکشن کی دبائیں۔</string>
+    <string name="key_conflict">یہ شارٹ کٹ پہلے سے استعمال میں ہے یا غیر معاون ہے۔ کوئی دوسرا مجموعہ آزمائیں۔</string>
+    <string name="key_reset">کی بورڈ شارٹ کٹس ری سیٹ کریں</string>
+    <string name="reach_mode">ایک ہاتھ کا موڈ</string>
+    <string name="all_results">تمام فائلوں میں ”%1$s“ تلاش کریں</string>
+</resources>

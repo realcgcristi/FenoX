@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Šifrovaný trezor</string>
+  <string name="vault_copy">Kopírovať do trezora</string>
+  <string name="vault_unlock">Odomknúť trezor</string>
+  <string name="vault_lock">Zamknúť trezor</string>
+  <string name="vault_info">Zámka obrazovky chráni tieto šifrované kópie. Originály zostanú na svojom mieste. Pred odstránením zámky obrazovky, vymazaním údajov aplikácie alebo odinštalovaním FenoX exportujte kópiu.</string>
+  <string name="vault_screen">Najprv nastavte bezpečnú zámku obrazovky v nastaveniach Androidu.</string>
+  <string name="vault_failed">Trezor sa nepodarilo otvoriť alebo operáciu dokončiť. Skontrolujte zámku obrazovky a voľné miesto.</string>
+  <string name="vault_export">Exportovať nešifrovanú kópiu</string>
+</resources>

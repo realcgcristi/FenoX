@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Tema düzenleyici</string>
+    <string name="style_preview">Bu temayı dene</string>
+    <string name="style_import">Tema içe aktar</string>
+    <string name="style_export">Temayı dışa aktar</string>
+    <string name="style_file_error">Tema açılamadı veya kaydedilemedi. Dosyayı kontrol edip tekrar deneyin.</string>
+</resources>

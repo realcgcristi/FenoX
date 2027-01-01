@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">फाइलची टाइमलाइन</string>
+    <string name="forecast_full">स्टोरेज भरण्याची अंदाजित तारीख</string>
+    <string name="forecast_minimum">अंदाजासाठी किमान ४८ तासांच्या कालावधीत ३ वेगवेगळ्या दिवशी स्कॅन आवश्यक आहेत.</string>
+    <string name="forecast_stable">स्टोरेजचा वापर सातत्याने वाढत नाही</string>
+    <string name="forecast_limit">कमाल ९० दिवसांच्या स्कॅनवर आधारित. वापरानुसार अंदाज बदलतो.</string>
+</resources>

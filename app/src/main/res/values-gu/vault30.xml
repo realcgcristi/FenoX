@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">એન્ક્રિપ્ટ કરેલી તિજોરી</string>
+  <string name="vault_copy">તિજોરીમાં કૉપિ કરો</string>
+  <string name="vault_unlock">તિજોરી અનલૉક કરો</string>
+  <string name="vault_lock">તિજોરી લૉક કરો</string>
+  <string name="vault_info">તમારું સ્ક્રીન લૉક આ એન્ક્રિપ્ટ કરેલી કૉપિઓને સુરક્ષિત રાખે છે. મૂળ ફાઇલો તેમની જગ્યાએ જ રહે છે. સ્ક્રીન લૉક હટાવતા, ઍપનો ડેટા સાફ કરતા અથવા FenoX અનઇન્સ્ટૉલ કરતા પહેલાં કૉપિ એક્સપોર્ટ કરો.</string>
+  <string name="vault_screen">પહેલાં Android સેટિંગમાં સુરક્ષિત સ્ક્રીન લૉક સેટ કરો.</string>
+  <string name="vault_failed">તિજોરી ખોલી શકાઈ નહીં અથવા આ કાર્ય પૂર્ણ થઈ શક્યું નહીં. સ્ક્રીન લૉક અને ઉપલબ્ધ જગ્યા તપાસો.</string>
+  <string name="vault_export">એન્ક્રિપ્ટ ન કરેલી કૉપિ એક્સપોર્ટ કરો</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Αυτοματοποίηση αρχείων</string>
+  <string name="automation_hint">Αντιγράψτε νέα και τροποποιημένα αρχεία από έναν φάκελο. Παραλείπονται οι υποφάκελοι, τα κρυφά αρχεία και όσα άλλαξαν το τελευταίο λεπτό. Οι προγραμματισμένες ενέργειες δεν μετακινούν ούτε αντικαθιστούν ποτέ τα πρωτότυπα.</string>
+  <string name="automation_conflict">Επιλέξτε ξεχωριστούς φακέλους. Η έξοδος προγραμματισμένης ενέργειας δεν μπορεί να τροφοδοτεί ξανά άλλον κανόνα.</string>
+  <string name="automation_run">Εκτέλεση τώρα</string>
+  <string name="automation_source">Φάκελος προέλευσης</string>
+  <string name="automation_target">Φάκελος εξόδου</string>
+  <string name="automation_preview">Έλεγχος αντιστοιχιών</string>
+  <string name="automation_save">Αποθήκευση κανόνα</string>
+  <string name="shelf_title">Ράφι αρχείων</string>
+  <string name="shelf_add">Προσθήκη στο ράφι</string>
+  <string name="shelf_hint">Συγκεντρώστε αρχεία από διαφορετικούς φακέλους για αργότερα. Αν τα αφαιρέσετε από το ράφι, παραμένουν στη θέση τους.</string>
+  <string name="receipts_export">Εξαγωγή ιστορικού μεταφορών</string>
+</resources>

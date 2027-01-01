@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Файл нээх аппууд</string>
+  <string name="handler_always">.%1$s файлыг үргэлж энэ аппаар нээх</string>
+  <string name="handler_type">MIME төрөл</string>
+  <string name="handler_help">Бусад төрлийн файлд суулгасан Android апп ашиглаарай. Зөвхөн нээсэн файлыг унших эрхтэйгээр хуваалцана.</string>
+  <string name="drag_tip">Сонгосон тоог удаан дараад хавтас эсвэл таб руу чирнэ үү. Нээхийн тулд түр хүлээнэ үү. Ойролцоох хавтсыг харахын тулд замын хэсгийг удаан дарна уу.</string>
+</resources>

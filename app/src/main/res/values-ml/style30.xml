@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">തീം എഡിറ്റർ</string>
+    <string name="style_preview">ഈ തീം പരീക്ഷിക്കുക</string>
+    <string name="style_import">തീം ഇമ്പോർട്ട് ചെയ്യുക</string>
+    <string name="style_export">തീം എക്സ്പോർട്ട് ചെയ്യുക</string>
+    <string name="style_file_error">തീം തുറക്കാനോ സംരക്ഷിക്കാനോ കഴിഞ്ഞില്ല. ഫയൽ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">డాక్యుమెంట్ రీడర్</string>
+    <string name="document_limit">ప్రివ్యూ చూపడానికి ఈ డాక్యుమెంట్ చాలా పెద్దది.</string>
+    <string name="document_header">మొదటి అడ్డు వరుసను హెడర్‌గా ఉంచండి</string>
+    <string name="pdf_forms">ఫారమ్‌లను పూరించండి</string>
+    <string name="pdf_no_forms">ఈ PDFలో ఎడిట్ చేయడానికి మద్దతు ఉన్న ఫీల్డ్‌లు లేవు.</string>
+    <string name="pdf_redaction">PDFలోని సమాచారాన్ని దాచండి</string>
+    <string name="pdf_redact_hint">సున్నితమైన భాగాలపై వేలితో లాగండి. కాపీలో పేజీల చిత్రాలు మాత్రమే ఉంటాయి. గుర్తించిన భాగాలు శాశ్వతంగా నలుపు రంగుతో కప్పబడతాయి.</string>
+    <string name="scan_cleanup">స్కాన్‌ను శుభ్రం చేయండి</string>
+    <string name="scan_shadows">నీడలను తొలగించండి</string>
+    <string name="scan_ink">నలుపు తెలుపు</string>
+    <string name="scan_all">ఈ ఫిల్టర్‌ను అన్ని పేజీలకు వర్తింపజేయండి</string>
+</resources>

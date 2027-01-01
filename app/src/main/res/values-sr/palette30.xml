@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">За брзе радње превуците надоле са два прста од горње половине екрана. Додирните пречицу испод, а затим притисните Ctrl или Alt са словом или бројем или притисните функцијски тастер.</string>
+    <string name="key_conflict">Пречица је заузета или није подржана. Пробајте другу комбинацију.</string>
+    <string name="key_reset">Ресетуј тастерске пречице</string>
+    <string name="reach_mode">Режим за једну руку</string>
+    <string name="all_results">Потражи „%1$s“ у свим датотекама</string>
+</resources>

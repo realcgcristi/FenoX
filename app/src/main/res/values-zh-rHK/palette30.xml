@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">用兩隻手指從螢幕上半部向下滑動，即可開啟快速操作。輕觸下方的快速鍵，然後同時按 Ctrl 或 Alt 和字母或數字，或按功能鍵。</string>
+    <string name="key_conflict">此快速鍵已被使用或不受支援。請嘗試其他組合。</string>
+    <string name="key_reset">重設鍵盤快速鍵</string>
+    <string name="reach_mode">單手模式</string>
+    <string name="all_results">在所有檔案中搜尋「%1$s」</string>
+</resources>

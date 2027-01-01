@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">אפליקציות לפתיחת קבצים</string>
+  <string name="handler_always">תמיד לפתוח קובצי ‎.%1$s באפליקציה הזו</string>
+  <string name="handler_type">סוג MIME</string>
+  <string name="handler_help">אפשר לפתוח סוגי קבצים נוספים באפליקציות Android מותקנות. רק הקובץ שנפתח משותף, עם גישה לקריאה בלבד.</string>
+  <string name="drag_tip">יש ללחוץ לחיצה ארוכה על מספר הפריטים שנבחרו ולגרור אותו לתיקייה או לכרטיסייה. עצירה קצרה תפתח אותה. לחיצה ארוכה על חלק מהנתיב תציג תיקיות סמוכות.</string>
+</resources>

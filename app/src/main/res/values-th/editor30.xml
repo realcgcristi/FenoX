@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">เปิดในแท็บตัวแก้ไข</string>
+  <string name="editor_add">เปิดไฟล์อื่น</string>
+  <string name="editor_split">แบ่งหน้าต่างตัวแก้ไข</string>
+  <string name="editor_minimap">แผนที่ย่อ</string>
+  <string name="editor_fold">พับโค้ด</string>
+  <string name="editor_unfold">ขยายทั้งหมด</string>
+  <string name="sqlite_open">เรียกดูฐานข้อมูล SQLite</string>
+  <string name="sqlite_tables">ตาราง</string>
+  <string name="sqlite_schema">สคีมา</string>
+  <string name="sqlite_empty">ไม่มีแถว</string>
+  <string name="git_open">ดูที่เก็บ Git</string>
+  <string name="git_status">การเปลี่ยนแปลง</string>
+  <string name="git_log">คอมมิต</string>
+  <string name="git_clean">ไม่มีการเปลี่ยนแปลงในเครื่อง</string>
+  <string name="git_staged">เตรียมคอมมิตแล้ว</string>
+  <string name="git_untracked">ไม่ได้ติดตาม</string>
+  <string name="git_diff_limit">การเปลี่ยนแปลงนี้ใหญ่เกินกว่าจะแสดงตัวอย่างได้</string>
+</resources>

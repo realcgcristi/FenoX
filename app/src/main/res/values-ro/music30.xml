@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Egalizator și repetare A-B</string>
+    <string name="eq_none">Egalizatorul nu e disponibil pentru această sesiune audio. Pornește redarea sau încearcă altă ieșire audio.</string>
+    <string name="gain_reduce">ReplayGain · redu volumul pieselor prea puternice</string>
+    <string name="waveform">Forma de undă</string>
+    <string name="waveform_error">Nu pot citi forma de undă a acestei înregistrări.</string>
+    <string name="subtitle_time">Timpii subtitrărilor în secunde</string>
+</resources>

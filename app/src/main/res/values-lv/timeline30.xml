@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Failu laika skala</string>
+    <string name="forecast_full">Paredzamais krātuves piepildīšanās datums</string>
+    <string name="forecast_minimum">Prognozei nepieciešama skenēšana 3 dažādās dienās vismaz 48 stundu periodā.</string>
+    <string name="forecast_stable">Krātuves lietojums pastāvīgi nepieaug</string>
+    <string name="forecast_limit">Pamatojas uz skenēšanu līdz 90 dienu periodā. Prognoze mainās atbilstoši lietojumam.</string>
+</resources>

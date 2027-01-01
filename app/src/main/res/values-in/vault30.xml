@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Brankas terenkripsi</string>
+  <string name="vault_copy">Salin ke brankas</string>
+  <string name="vault_unlock">Buka kunci brankas</string>
+  <string name="vault_lock">Kunci brankas</string>
+  <string name="vault_info">Kunci layar melindungi salinan terenkripsi ini. File asli tetap di tempatnya. Ekspor salinan sebelum menghapus kunci layar, menghapus data aplikasi, atau meng-uninstal FenoX.</string>
+  <string name="vault_screen">Siapkan kunci layar yang aman di setelan Android terlebih dahulu.</string>
+  <string name="vault_failed">Tidak dapat membuka brankas atau menyelesaikan operasi ini. Periksa kunci layar dan ruang yang tersedia.</string>
+  <string name="vault_export">Ekspor salinan tanpa enkripsi</string>
+</resources>

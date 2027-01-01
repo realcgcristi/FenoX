@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Stryg ned med to fingre fra skærmens øverste halvdel for at se hurtige handlinger. Tryk på en genvej nedenfor, og tryk derefter på Ctrl eller Alt sammen med et bogstav eller et tal, eller på en funktionstast.</string>
+    <string name="key_conflict">Genvejen er i brug eller understøttes ikke. Prøv en anden kombination.</string>
+    <string name="key_reset">Nulstil tastaturgenveje</string>
+    <string name="reach_mode">Enhåndstilstand</string>
+    <string name="all_results">Søg efter »%1$s« i alle filer</string>
+</resources>

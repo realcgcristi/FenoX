@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Untuk tindakan pantas, leret ke bawah dengan dua jari dari separuh atas skrin. Ketik pintasan di bawah, kemudian tekan Ctrl atau Alt bersama huruf atau nombor, atau tekan kekunci fungsi.</string>
+    <string name="key_conflict">Pintasan ini sudah digunakan atau tidak disokong. Cuba gabungan lain.</string>
+    <string name="key_reset">Tetapkan semula pintasan papan kekunci</string>
+    <string name="reach_mode">Mod sebelah tangan</string>
+    <string name="all_results">Cari “%1$s” dalam semua fail</string>
+</resources>

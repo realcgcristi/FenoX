@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Sənəd oxuyucusu</string>
+    <string name="document_limit">Bu sənəd önizləmə üçün çox böyükdür.</string>
+    <string name="document_header">İlk sətri başlıq kimi saxla</string>
+    <string name="pdf_forms">Formaları doldur</string>
+    <string name="pdf_no_forms">Bu PDF-də dəstəklənən redaktə edilə bilən xana yoxdur.</string>
+    <string name="pdf_redaction">PDF-də məlumatları gizlət</string>
+    <string name="pdf_redact_hint">Məxfi sahələrin üzərindən sürüşdürün. Nüsxədə yalnız səhifələrin şəkilləri olacaq və işarələnmiş sahələr həmişəlik qaraldılacaq.</string>
+    <string name="scan_cleanup">Skanı təmizlə</string>
+    <string name="scan_shadows">Kölgələri sil</string>
+    <string name="scan_ink">Ağ-qara</string>
+    <string name="scan_all">Bu filtri bütün səhifələrə tətbiq et</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekvalayzer va A-B takrori</string>
+    <string name="eq_none">Bu audio seansda ekvalayzer mavjud emas. Ijroni boshlang yoki boshqa chiqishni sinab koʻring.</string>
+    <string name="gain_reduce">ReplayGain · baland ovozli treklarning ovozini pasaytirish</string>
+    <string name="waveform">Toʻlqin shakli</string>
+    <string name="waveform_error">Bu yozuvning toʻlqin shaklini oʻqib boʻlmadi.</string>
+    <string name="subtitle_time">Subtitr vaqti soniyalarda</string>
+</resources>

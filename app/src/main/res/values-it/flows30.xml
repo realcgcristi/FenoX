@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automazione dei file</string>
+  <string name="automation_hint">Copia i file nuovi e modificati da una cartella. Le sottocartelle, i file nascosti e quelli modificati nell’ultimo minuto vengono ignorati. Le azioni pianificate non spostano né sostituiscono mai gli originali.</string>
+  <string name="automation_conflict">Scegli cartelle separate. L’output di un’azione pianificata non può rientrare in un’altra regola.</string>
+  <string name="automation_run">Esegui ora</string>
+  <string name="automation_source">Cartella di origine</string>
+  <string name="automation_target">Cartella di destinazione</string>
+  <string name="automation_preview">Controlla le corrispondenze</string>
+  <string name="automation_save">Salva regola</string>
+  <string name="shelf_title">Scaffale dei file</string>
+  <string name="shelf_add">Aggiungi allo scaffale</string>
+  <string name="shelf_hint">Raccogli file da cartelle diverse per usarli in seguito. Se li rimuovi dallo scaffale, restano dove sono.</string>
+  <string name="receipts_export">Esporta cronologia trasferimenti</string>
+</resources>

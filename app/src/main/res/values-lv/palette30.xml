@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Lai skatītu ātrās darbības, velciet ar diviem pirkstiem lejup no ekrāna augšējās puses. Pieskarieties tālāk norādītajam īsinājumtaustiņam, tad nospiediet Ctrl vai Alt kopā ar burtu vai ciparu vai nospiediet funkciju taustiņu.</string>
+    <string name="key_conflict">Šis īsinājumtaustiņš jau tiek lietots vai netiek atbalstīts. Izmēģiniet citu kombināciju.</string>
+    <string name="key_reset">Atiestatīt īsinājumtaustiņus</string>
+    <string name="reach_mode">Vienas rokas režīms</string>
+    <string name="all_results">Meklēt “%1$s” visos failos</string>
+</resources>

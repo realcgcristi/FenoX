@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">দ্রুত কাজের জন্য স্ক্রিনের উপরের অর্ধেক থেকে দুই আঙুল দিয়ে নিচে সোয়াইপ করুন। নিচের একটি শর্টকাটে ট্যাপ করে Ctrl বা Alt-এর সঙ্গে একটি অক্ষর বা সংখ্যা চাপুন অথবা ফাংশন কী চাপুন।</string>
+    <string name="key_conflict">এই শর্টকাট ইতিমধ্যে ব্যবহৃত হচ্ছে বা সমর্থিত নয়। অন্য সমন্বয় ব্যবহার করে দেখুন।</string>
+    <string name="key_reset">কীবোর্ড শর্টকাট রিসেট করুন</string>
+    <string name="reach_mode">এক হাতে ব্যবহারের মোড</string>
+    <string name="all_results">সব ফাইলে “%1$s” খুঁজুন</string>
+</resources>

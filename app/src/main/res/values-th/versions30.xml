@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ภาพสถานะโฟลเดอร์</string>
+  <string name="snapshot_save">ภาพสถานะ</string>
+  <string name="version_save">สำรองข้อมูลเลย</string>
+  <string name="version_daily">สำรองข้อมูลรายวัน · เก็บ 7 ชุดล่าสุด</string>
+  <string name="version_help">เลือกโฟลเดอร์ใน “การทำงานด่วน” ภาพสถานะจะบันทึกไฟล์ที่มองเห็นและการเปลี่ยนแปลง การสำรองข้อมูลยังเก็บสำเนาส่วนตัวในอุปกรณ์นี้ด้วย สำเนาจะถูกลบเมื่อถอนการติดตั้งแอป</string>
+  <string name="version_delta">การเปลี่ยนแปลงนับจากภาพสถานะก่อนหน้า</string>
+  <string name="version_failed">ตรวจสอบโฟลเดอร์ สิทธิ์ และพื้นที่ว่าง</string>
+  <string name="version_restore">กู้คืนสำเนา</string>
+</resources>

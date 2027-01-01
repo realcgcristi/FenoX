@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Ordner-Schnappschüsse</string>
+  <string name="snapshot_save">Schnappschuss</string>
+  <string name="version_save">Jetzt sichern</string>
+  <string name="version_daily">Tägliche Sicherung · letzte 7 behalten</string>
+  <string name="version_help">Wähle unter „Schnellaktionen“ einen Ordner. Schnappschüsse erfassen sichtbare Dateien und Änderungen. Sicherungen speichern außerdem private Kopien auf diesem Gerät. Bei der Deinstallation werden diese gelöscht.</string>
+  <string name="version_delta">Änderungen seit dem letzten Schnappschuss</string>
+  <string name="version_failed">Prüfe Ordner, Berechtigungen und freien Speicherplatz.</string>
+  <string name="version_restore">Kopie wiederherstellen</string>
+</resources>

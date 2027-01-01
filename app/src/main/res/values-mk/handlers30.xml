@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Апликации за датотеки</string>
+  <string name="handler_always">Секогаш отворај .%1$s со оваа апликација</string>
+  <string name="handler_type">Тип MIME</string>
+  <string name="handler_help">Користете инсталирани апликации за Android за други типови датотеки. Апликацијата може само да ја чита отворената датотека.</string>
+  <string name="drag_tip">Задржете го бројот на избрани датотеки и повлечете го врз папка или картичка. Почекајте да се отвори. Задржете дел од патеката за да видите соседни папки.</string>
+</resources>

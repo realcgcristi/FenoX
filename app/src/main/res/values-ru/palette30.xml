@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Чтобы открыть быстрые действия, проведите двумя пальцами вниз от верхней половины экрана. Нажмите на сочетание ниже, затем нажмите Ctrl или Alt вместе с буквой или цифрой либо функциональную клавишу.</string>
+    <string name="key_conflict">Сочетание занято или не поддерживается. Попробуйте другое.</string>
+    <string name="key_reset">Сбросить сочетания клавиш</string>
+    <string name="reach_mode">Режим одной руки</string>
+    <string name="all_results">Искать «%1$s» во всех файлах</string>
+</resources>

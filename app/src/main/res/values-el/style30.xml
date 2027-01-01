@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Επεξεργαστής θεμάτων</string>
+    <string name="style_preview">Δοκιμή θέματος</string>
+    <string name="style_import">Εισαγωγή θέματος</string>
+    <string name="style_export">Εξαγωγή θέματος</string>
+    <string name="style_file_error">Δεν ήταν δυνατό το άνοιγμα ή η αποθήκευση του θέματος. Ελέγξτε το αρχείο και δοκιμάστε ξανά.</string>
+</resources>

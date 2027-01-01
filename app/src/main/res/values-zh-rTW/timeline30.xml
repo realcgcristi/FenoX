@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">檔案時間軸</string>
+    <string name="forecast_full">預計用盡空間的日期</string>
+    <string name="forecast_minimum">需要在 3 個不同日期掃描，期間至少涵蓋 48 小時，才能進行預測。</string>
+    <string name="forecast_stable">儲存空間用量未持續增加</string>
+    <string name="forecast_limit">根據最多 90 天的掃描資料估算。預計日期會隨用量改變。</string>
+</resources>

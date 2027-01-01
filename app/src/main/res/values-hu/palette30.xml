@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">A gyorsműveletekhez húzd lefelé két ujjad a képernyő felső feléről. Koppints egy alábbi gyorsbillentyűre, majd nyomd meg a Ctrl vagy az Alt billentyűt egy betűvel vagy számmal együtt, vagy egy funkcióbillentyűt.</string>
+    <string name="key_conflict">Ez a gyorsbillentyű foglalt vagy nem támogatott. Próbálj másik kombinációt.</string>
+    <string name="key_reset">Gyorsbillentyűk visszaállítása</string>
+    <string name="reach_mode">Egykezes mód</string>
+    <string name="all_results">„%1$s” keresése az összes fájlban</string>
+</resources>

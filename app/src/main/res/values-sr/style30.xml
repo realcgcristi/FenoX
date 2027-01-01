@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Уређивач тема</string>
+    <string name="style_preview">Испробај ову тему</string>
+    <string name="style_import">Увези тему</string>
+    <string name="style_export">Извези тему</string>
+    <string name="style_file_error">Није могуће отворити или сачувати тему. Проверите датотеку и покушајте поново.</string>
+</resources>

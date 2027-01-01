@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ພາບສະຖານະໂຟນເດີ</string>
+  <string name="snapshot_save">ພາບສະຖານະ</string>
+  <string name="version_save">ສຳຮອງດຽວນີ້</string>
+  <string name="version_daily">ສຳຮອງທຸກມື້ · ເກັບ 7 ຊຸດລ່າສຸດ</string>
+  <string name="version_help">ເລືອກໂຟນເດີໃນ «ການດຳເນີນການດ່ວນ». ພາບສະຖານະຕິດຕາມໄຟລ໌ທີ່ເຫັນ ແລະ ການປ່ຽນແປງ. ການສຳຮອງຍັງເກັບສຳເນົາສ່ວນຕົວໃນອຸປະກອນນີ້. ການຖອນການຕິດຕັ້ງແອັບຈະລຶບສຳເນົາເຫຼົ່ານັ້ນ.</string>
+  <string name="version_delta">ການປ່ຽນແປງຈາກຄັ້ງກ່ອນ</string>
+  <string name="version_failed">ກວດສອບໂຟນເດີ, ສິດ ແລະ ພື້ນທີ່ວ່າງ.</string>
+  <string name="version_restore">ກູ້ຄືນສຳເນົາ</string>
+</resources>

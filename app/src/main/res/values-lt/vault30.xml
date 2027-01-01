@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Šifruota saugykla</string>
+  <string name="vault_copy">Kopijuoti į saugyklą</string>
+  <string name="vault_unlock">Atrakinti saugyklą</string>
+  <string name="vault_lock">Užrakinti saugyklą</string>
+  <string name="vault_info">Ekrano užraktas apsaugo šias šifruotas kopijas. Originalai lieka savo vietoje. Prieš pašalindami ekrano užraktą, išvalydami programos duomenis arba pašalindami „FenoX“, eksportuokite kopiją.</string>
+  <string name="vault_screen">Pirmiausia „Android“ nustatymuose nustatykite saugų ekrano užraktą.</string>
+  <string name="vault_failed">Nepavyko atidaryti saugyklos arba atlikti veiksmo. Patikrinkite ekrano užraktą ir laisvą vietą.</string>
+  <string name="vault_export">Eksportuoti nešifruotą kopiją</string>
+</resources>

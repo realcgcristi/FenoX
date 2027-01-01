@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Editor ng tema</string>
+    <string name="style_preview">Subukan ang temang ito</string>
+    <string name="style_import">Mag-import ng tema</string>
+    <string name="style_export">I-export ang tema</string>
+    <string name="style_file_error">Hindi mabuksan o ma-save ang tema. Suriin ang file at subukan ulit.</string>
+</resources>

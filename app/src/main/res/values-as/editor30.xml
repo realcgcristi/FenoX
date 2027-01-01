@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">সম্পাদকৰ টেবত খোলক</string>
+  <string name="editor_add">আন এটা ফাইল খোলক</string>
+  <string name="editor_split">সম্পাদক বিভাজন কৰক</string>
+  <string name="editor_minimap">সৰু মানচিত্ৰ</string>
+  <string name="editor_fold">কোড সংকুচিত কৰক</string>
+  <string name="editor_unfold">সকলো প্ৰসাৰিত কৰক</string>
+  <string name="sqlite_open">SQLite ডেটাবেছ চাওক</string>
+  <string name="sqlite_tables">তালিকাসমূহ</string>
+  <string name="sqlite_schema">গাঁথনি</string>
+  <string name="sqlite_empty">কোনো শাৰী নাই</string>
+  <string name="git_open">Git ভঁৰাল চাওক</string>
+  <string name="git_status">সলনিসমূহ</string>
+  <string name="git_log">কমিটসমূহ</string>
+  <string name="git_clean">কোনো স্থানীয় সলনি নাই</string>
+  <string name="git_staged">কমিটৰ বাবে সাজু</string>
+  <string name="git_untracked">অনুসৰণ কৰা হোৱা নাই</string>
+  <string name="git_diff_limit">এই সলনি পূৰ্বদৰ্শনৰ বাবে অতি ডাঙৰ।</string>
+</resources>

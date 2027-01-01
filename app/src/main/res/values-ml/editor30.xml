@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">എഡിറ്റർ ടാബുകളിൽ തുറക്കുക</string>
+  <string name="editor_add">മറ്റൊരു ഫയൽ തുറക്കുക</string>
+  <string name="editor_split">എഡിറ്റർ വിഭജിക്കുക</string>
+  <string name="editor_minimap">ചെറുഭൂപടം</string>
+  <string name="editor_fold">കോഡ് മടക്കുക</string>
+  <string name="editor_unfold">എല്ലാം വികസിപ്പിക്കുക</string>
+  <string name="sqlite_open">SQLite ഡാറ്റാബേസ് ബ്രൗസ് ചെയ്യുക</string>
+  <string name="sqlite_tables">പട്ടികകൾ</string>
+  <string name="sqlite_schema">സ്കീമ</string>
+  <string name="sqlite_empty">വരികളില്ല</string>
+  <string name="git_open">Git റെപ്പോസിറ്ററി കാണുക</string>
+  <string name="git_status">മാറ്റങ്ങൾ</string>
+  <string name="git_log">കമ്മിറ്റുകൾ</string>
+  <string name="git_clean">പ്രാദേശിക മാറ്റങ്ങളില്ല</string>
+  <string name="git_staged">കമ്മിറ്റിന് തയ്യാറാണ്</string>
+  <string name="git_untracked">ട്രാക്ക് ചെയ്യുന്നില്ല</string>
+  <string name="git_diff_limit">ഈ മാറ്റം പ്രിവ്യൂ കാണിക്കാൻ കഴിയാത്തത്ര വലുതാണ്.</string>
+</resources>

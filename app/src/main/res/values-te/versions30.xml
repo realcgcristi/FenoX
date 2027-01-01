@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ఫోల్డర్ స్నాప్‌షాట్‌లు</string>
+  <string name="snapshot_save">స్నాప్‌షాట్</string>
+  <string name="version_save">ఇప్పుడే బ్యాకప్ చేయండి</string>
+  <string name="version_daily">రోజువారీ బ్యాకప్ · చివరి 7 ఉంచండి</string>
+  <string name="version_help">«త్వరిత చర్యలు»లో ఫోల్డర్‌ను ఎంచుకోండి. స్నాప్‌షాట్‌లు కనిపించే ఫైల్‌లను, మార్పులను నమోదు చేస్తాయి. బ్యాకప్‌లు ఈ పరికరంలో ప్రైవేట్ కాపీలనూ సేవ్ చేస్తాయి. యాప్‌ను అన్‌ఇన్‌స్టాల్ చేస్తే అవి తొలగిపోతాయి.</string>
+  <string name="version_delta">గత స్నాప్‌షాట్ తర్వాతి మార్పులు</string>
+  <string name="version_failed">ఫోల్డర్, అనుమతులు, ఖాళీ స్థలాన్ని తనిఖీ చేయండి.</string>
+  <string name="version_restore">కాపీని పునరుద్ధరించండి</string>
+</resources>

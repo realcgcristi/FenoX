@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Documentlezer</string>
+    <string name="document_limit">Dit document is te groot voor een voorbeeld.</string>
+    <string name="document_header">Eerste rij als koptekst behouden</string>
+    <string name="pdf_forms">Formulieren invullen</string>
+    <string name="pdf_no_forms">Deze pdf bevat geen ondersteunde bewerkbare velden.</string>
+    <string name="pdf_redaction">Informatie in pdf zwartmaken</string>
+    <string name="pdf_redact_hint">Sleep over gevoelige delen. De kopie bevat alleen afbeeldingen van de pagina’s waarop de gemarkeerde delen definitief zwart zijn gemaakt.</string>
+    <string name="scan_cleanup">Scan opschonen</string>
+    <string name="scan_shadows">Schaduwen verwijderen</string>
+    <string name="scan_ink">Zwart-wit</string>
+    <string name="scan_all">Dit filter op alle pagina’s toepassen</string>
+</resources>

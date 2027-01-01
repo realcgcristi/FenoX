@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Coffre-fort chiffré</string>
+  <string name="vault_copy">Copier dans le coffre-fort</string>
+  <string name="vault_unlock">Déverrouiller le coffre-fort</string>
+  <string name="vault_lock">Verrouiller le coffre-fort</string>
+  <string name="vault_info">Le verrouillage de l’écran protège ces copies chiffrées. Les originaux restent à leur emplacement. Exportez une copie avant de désactiver le verrouillage de l’écran, d’effacer les données de l’application ou de désinstaller FenoX.</string>
+  <string name="vault_screen">Configurez d’abord un verrouillage d’écran sécurisé dans les paramètres Android.</string>
+  <string name="vault_failed">Impossible d’ouvrir le coffre-fort ou de terminer l’opération. Vérifiez le verrouillage de l’écran et l’espace disponible.</string>
+  <string name="vault_export">Exporter une copie non chiffrée</string>
+</resources>

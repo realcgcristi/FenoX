@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Thêm bản chép lời vào tìm kiếm toàn cục</string>
+    <string name="index_remove">Xóa bản chép lời khỏi tìm kiếm</string>
+    <string name="subtitle_open">Sửa phụ đề tương ứng</string>
+    <string name="subtitle_hint">Lưu bản sao văn bản có thể tìm kiếm trên thiết bị này. Xóa chỉ mục tên tệp để xóa tất cả bản chép lời.</string>
+</resources>

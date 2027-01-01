@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Picha za hali ya folda</string>
+  <string name="snapshot_save">Picha ya hali</string>
+  <string name="version_save">Hifadhi nakala sasa</string>
+  <string name="version_daily">Nakala za kila siku · weka 7 za mwisho</string>
+  <string name="version_help">Chagua folda katika “Vitendo vya haraka”. Picha za hali hufuatilia faili zinazoonekana na mabadiliko. Nakala za akiba pia huhifadhi nakala binafsi kwenye kifaa hiki. Ukiondoa programu, zitafutwa.</string>
+  <string name="version_delta">Mabadiliko tangu picha iliyopita</string>
+  <string name="version_failed">Kagua folda, ruhusa na nafasi iliyo wazi.</string>
+  <string name="version_restore">Rejesha nakala</string>
+</resources>

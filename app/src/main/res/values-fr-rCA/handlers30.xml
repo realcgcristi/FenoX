@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Applications par type de fichier</string>
+  <string name="handler_always">Toujours ouvrir les fichiers .%1$s avec cette application</string>
+  <string name="handler_type">Type MIME</string>
+  <string name="handler_help">Utilisez les applications Android installées pour ouvrir d’autres types de fichiers. Seul le fichier ouvert est partagé, en lecture seule.</string>
+  <string name="drag_tip">Maintenez le nombre d’éléments sélectionnés et faites-le glisser sur un dossier ou un onglet. Attendez un instant pour l’ouvrir. Appuyez longuement sur une partie du chemin pour voir les dossiers voisins.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Editor dei temi</string>
+    <string name="style_preview">Prova questo tema</string>
+    <string name="style_import">Importa tema</string>
+    <string name="style_export">Esporta tema</string>
+    <string name="style_file_error">Impossibile aprire o salvare questo tema. Controlla il file e riprova.</string>
+</resources>

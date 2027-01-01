@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Posnetki stanja mape</string>
+  <string name="snapshot_save">Posnetek stanja</string>
+  <string name="version_save">Varnostno kopiraj zdaj</string>
+  <string name="version_daily">Dnevne varnostne kopije · ohrani zadnjih 7</string>
+  <string name="version_help">Izberite mapo v razdelku »Hitra dejanja«. Posnetki spremljajo vidne datoteke in spremembe. Varnostne kopije v tej napravi shranijo tudi zasebne kopije. Ob odstranitvi aplikacije se izbrišejo.</string>
+  <string name="version_delta">Spremembe od prejšnjega posnetka</string>
+  <string name="version_failed">Preverite mapo, dovoljenja in prosti prostor.</string>
+  <string name="version_restore">Obnovi kopijo</string>
+</resources>

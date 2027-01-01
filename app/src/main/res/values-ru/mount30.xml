@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Подключённые архивы</string>
+  <string name="mount_archive">Подключить в окне выбора файлов Android</string>
+  <string name="mount_hint">Показать один незашифрованный архив как папку только для чтения в окне выбора файлов Android. Распаковываются только открываемые файлы. Здесь можно в любой момент отключить архив.</string>
+  <string name="unmount_archive">Отключить</string>
+</resources>

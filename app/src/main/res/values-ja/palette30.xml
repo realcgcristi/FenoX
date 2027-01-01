@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">画面の上半分から 2 本指で下にスワイプすると、クイック操作が開きます。下のショートカットをタップして、Ctrl または Alt と英数字キーを同時に押すか、ファンクション キーを押してください。</string>
+    <string name="key_conflict">このショートカットは使用中か、サポートされていません。別の組み合わせをお試しください。</string>
+    <string name="key_reset">キーボード ショートカットをリセット</string>
+    <string name="reach_mode">片手モード</string>
+    <string name="all_results">すべてのファイルから「%1$s」を検索</string>
+</resources>

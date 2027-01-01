@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Еквалайзер и повторение A-B</string>
+    <string name="eq_none">Няма еквалайзер за тази аудиосесия. Стартирайте възпроизвеждане или пробвайте друг изход.</string>
+    <string name="gain_reduce">ReplayGain · намаляване на силния звук на песните</string>
+    <string name="waveform">Форма на вълната</string>
+    <string name="waveform_error">Формата на вълната за записа не може да се прочете.</string>
+    <string name="subtitle_time">Времена на субтитрите в секунди</string>
+</resources>

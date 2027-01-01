@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Aplicacións por tipo de ficheiro</string>
+  <string name="handler_always">Abrir sempre os ficheiros .%1$s con esta aplicación</string>
+  <string name="handler_type">Tipo MIME</string>
+  <string name="handler_help">Usa as aplicacións de Android instaladas para outros tipos de ficheiros. Só se comparte o ficheiro que abres e só para lectura.</string>
+  <string name="drag_tip">Mantén premido o número de elementos seleccionados e arrástrao a un cartafol ou unha lapela. Agarda para abrilo. Mantén premida unha parte da ruta para ver os cartafoles próximos.</string>
+</resources>

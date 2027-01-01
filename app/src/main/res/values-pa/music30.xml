@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ਇਕੁਆਲਾਈਜ਼ਰ ਅਤੇ A-B ਦੁਹਰਾਓ</string>
+    <string name="eq_none">ਇਸ ਆਡੀਓ ਸੈਸ਼ਨ ਲਈ ਇਕੁਆਲਾਈਜ਼ਰ ਉਪਲਬਧ ਨਹੀਂ। ਪਲੇਬੈਕ ਸ਼ੁਰੂ ਕਰੋ ਜਾਂ ਕੋਈ ਹੋਰ ਆਉਟਪੁੱਟ ਅਜ਼ਮਾਓ।</string>
+    <string name="gain_reduce">ReplayGain · ਉੱਚੀ ਆਵਾਜ਼ ਵਾਲੇ ਗੀਤਾਂ ਦੀ ਆਵਾਜ਼ ਘਟਾਓ</string>
+    <string name="waveform">ਤਰੰਗ ਦਾ ਰੂਪ</string>
+    <string name="waveform_error">ਇਸ ਰਿਕਾਰਡਿੰਗ ਦਾ ਤਰੰਗ ਰੂਪ ਨਹੀਂ ਪੜ੍ਹਿਆ ਜਾ ਸਕਿਆ।</string>
+    <string name="subtitle_time">ਉਪਸਿਰਲੇਖਾਂ ਦਾ ਸਮਾਂ ਸਕਿੰਟਾਂ ਵਿੱਚ</string>
+</resources>

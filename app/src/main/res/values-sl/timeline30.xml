@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Časovnica datotek</string>
+    <string name="forecast_full">Predvideni datum zapolnitve</string>
+    <string name="forecast_minimum">Napoved zahteva preglede v 3 različnih dneh v razponu vsaj 48 ur.</string>
+    <string name="forecast_stable">Poraba prostora ne narašča stalno</string>
+    <string name="forecast_limit">Na podlagi pregledov v obdobju do 90 dni. Ocena se spreminja z uporabo.</string>
+</resources>

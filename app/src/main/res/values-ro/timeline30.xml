@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Cronologia fișierelor</string>
+    <string name="forecast_full">Data estimată la care se umple spațiul</string>
+    <string name="forecast_minimum">Estimarea necesită scanări în 3 zile diferite, pe o perioadă de cel puțin 48 de ore.</string>
+    <string name="forecast_stable">Spațiul ocupat nu crește constant</string>
+    <string name="forecast_limit">Calculul folosește până la 90 de zile de scanări. Estimarea se schimbă în funcție de utilizare.</string>
+</resources>

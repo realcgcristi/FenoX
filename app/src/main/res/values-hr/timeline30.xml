@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Vremenska crta datoteka</string>
+    <string name="forecast_full">Procijenjeni datum popunjavanja pohrane</string>
+    <string name="forecast_minimum">Za procjenu su potrebna skeniranja tijekom 3 dana u rasponu od najmanje 48 sati.</string>
+    <string name="forecast_stable">Iskorištenost pohrane ne raste stalno</string>
+    <string name="forecast_limit">Temelji se na skeniranjima tijekom najviše 90 dana. Procjena se mijenja s upotrebom.</string>
+</resources>

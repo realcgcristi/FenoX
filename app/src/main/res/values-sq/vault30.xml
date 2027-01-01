@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Kasafortë e enkriptuar</string>
+  <string name="vault_copy">Kopjo në kasafortë</string>
+  <string name="vault_unlock">Shkyç kasafortën</string>
+  <string name="vault_lock">Kyç kasafortën</string>
+  <string name="vault_info">Kyçja e ekranit i mbron këto kopje të enkriptuara. Origjinalet qëndrojnë në vendin e tyre. Eksporto një kopje para se të heqësh kyçjen e ekranit, të pastrosh të dhënat e aplikacionit ose të çinstalosh FenoX.</string>
+  <string name="vault_screen">Fillimisht cakto një kyçje të sigurt ekrani te cilësimet e Android.</string>
+  <string name="vault_failed">Nuk u hap dot kasaforta ose nuk u përfundua veprimi. Kontrollo kyçjen e ekranit dhe hapësirën e lirë.</string>
+  <string name="vault_export">Eksporto kopje të paenkriptuar</string>
+</resources>

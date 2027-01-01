@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">文档阅读器</string>
+    <string name="document_limit">此文档过大，无法预览。</string>
+    <string name="document_header">将首行保留为表头</string>
+    <string name="pdf_forms">填写表单</string>
+    <string name="pdf_no_forms">此 PDF 中没有支持编辑的字段。</string>
+    <string name="pdf_redaction">涂黑 PDF 中的敏感信息</string>
+    <string name="pdf_redact_hint">在敏感区域上拖动。副本仅包含各页的图像，标记的区域将被永久涂黑。</string>
+    <string name="scan_cleanup">优化扫描件</string>
+    <string name="scan_shadows">移除阴影</string>
+    <string name="scan_ink">黑白</string>
+    <string name="scan_all">将此滤镜应用于所有页面</string>
+</resources>

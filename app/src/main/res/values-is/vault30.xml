@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Dulkóðuð hirsla</string>
+  <string name="vault_copy">Afrita í hirslu</string>
+  <string name="vault_unlock">Aflæsa hirslu</string>
+  <string name="vault_lock">Læsa hirslu</string>
+  <string name="vault_info">Skjálásinn verndar þessi dulkóðuðu afrit. Frumritin verða áfram á sínum stað. Flyttu út afrit áður en þú fjarlægir skjálásinn, hreinsar gögn forritsins eða fjarlægir FenoX.</string>
+  <string name="vault_screen">Settu fyrst upp öruggan skjálás í stillingum Android.</string>
+  <string name="vault_failed">Ekki tókst að opna hirsluna eða ljúka aðgerðinni. Athugaðu skjálásinn og laust pláss.</string>
+  <string name="vault_export">Flytja út ódulkóðað afrit</string>
+</resources>

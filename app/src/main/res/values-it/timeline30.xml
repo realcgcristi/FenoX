@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Cronologia dei file</string>
+    <string name="forecast_full">Data di esaurimento stimata</string>
+    <string name="forecast_minimum">La stima richiede scansioni in 3 giorni per un periodo di almeno 48 ore.</string>
+    <string name="forecast_stable">L’uso dello spazio non cresce in modo costante</string>
+    <string name="forecast_limit">La stima si basa su un massimo di 90 giorni di scansioni e varia con l’utilizzo.</string>
+</resources>

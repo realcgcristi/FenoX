@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Za brze radnje prijeđite dvama prstima prema dolje s gornje polovice zaslona. Dodirnite prečac u nastavku pa pritisnite Ctrl ili Alt uz slovo ili broj ili pritisnite funkcijsku tipku.</string>
+    <string name="key_conflict">Prečac je zauzet ili nije podržan. Pokušajte s drugom kombinacijom.</string>
+    <string name="key_reset">Vrati tipkovničke prečace</string>
+    <string name="reach_mode">Način rada jednom rukom</string>
+    <string name="all_results">Potraži „%1$s” u svim datotekama</string>
+</resources>

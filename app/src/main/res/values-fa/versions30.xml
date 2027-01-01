@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">تصاویر لحظه‌ای پوشه</string>
+  <string name="snapshot_save">تصویر لحظه‌ای</string>
+  <string name="version_save">پشتیبان‌گیری اکنون</string>
+  <string name="version_daily">پشتیبان‌گیری روزانه · نگهداری ۷ نسخهٔ آخر</string>
+  <string name="version_help">از بخش «اقدامات سریع» پوشه‌ای را انتخاب کنید. تصاویر لحظه‌ای فایل‌های قابل‌مشاهده و تغییرات را ثبت می‌کنند. پشتیبان‌گیری نسخه‌های خصوصی را نیز در این دستگاه ذخیره می‌کند. با حذف نصب برنامه این نسخه‌ها پاک می‌شوند.</string>
+  <string name="version_delta">تغییرات از تصویر لحظه‌ای قبلی</string>
+  <string name="version_failed">پوشه، مجوزها و فضای آزاد را بررسی کنید.</string>
+  <string name="version_restore">بازیابی یک نسخه</string>
+</resources>

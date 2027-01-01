@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ស្វ័យប្រវត្តិកម្មឯកសារ</string>
+  <string name="automation_hint">ចម្លងឯកសារថ្មី និងឯកសារដែលបានកែប្រែពីថតមួយ។ រំលងថតរង ឯកសារលាក់ និងឯកសារដែលបានកែប្រែក្នុងនាទីចុងក្រោយ។ សកម្មភាពតាមកាលវិភាគមិនផ្លាស់ទី ឬជំនួសឯកសារដើមទេ។</string>
+  <string name="automation_conflict">ជ្រើសរើសថតដាច់ដោយឡែក។ លទ្ធផលសកម្មភាពតាមកាលវិភាគមិនអាចបញ្ជូនត្រឡប់ទៅច្បាប់ផ្សេងទៀតបានទេ។</string>
+  <string name="automation_run">ដំណើរការឥឡូវនេះ</string>
+  <string name="automation_source">ថតប្រភព</string>
+  <string name="automation_target">ថតលទ្ធផល</string>
+  <string name="automation_preview">ពិនិត្យឯកសារដែលត្រូវគ្នា</string>
+  <string name="automation_save">រក្សាទុកច្បាប់</string>
+  <string name="shelf_title">ធ្នើឯកសារ</string>
+  <string name="shelf_add">បន្ថែមទៅធ្នើ</string>
+  <string name="shelf_hint">ប្រមូលឯកសារពីថតផ្សេងៗសម្រាប់ពេលក្រោយ។ ការយកចេញពីធ្នើមិនប្ដូរទីតាំងឯកសារទេ។</string>
+  <string name="receipts_export">នាំចេញប្រវត្តិផ្ទេរ</string>
+</resources>

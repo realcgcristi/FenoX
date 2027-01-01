@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">தீம் திருத்தி</string>
+    <string name="style_preview">இந்தத் தீமை முயற்சி செய்</string>
+    <string name="style_import">தீமை இறக்குமதி செய்</string>
+    <string name="style_export">தீமை ஏற்றுமதி செய்</string>
+    <string name="style_file_error">இந்தத் தீமைத் திறக்கவோ சேமிக்கவோ முடியவில்லை. கோப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+</resources>

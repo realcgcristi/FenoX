@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Lagre bilde</string>
+    <string name="video_gif">Animert GIF</string>
+    <string name="video_sheet">Kontaktark</string>
+    <string name="video_similar">Lignende videoer</string>
+    <string name="video_sample">Sammenlign bilder</string>
+    <string name="video_review">Se gjennom disse videoene før du fjerner noe</string>
+    <string name="video_frames">Bilder</string>
+    <string name="video_rate">Bilder per sekund</string>
+    <string name="concept_search">Søk etter betydning</string>
+    <string name="concept_index">Indekser mappe</string>
+    <string name="concept_help">Finn bilder og tekst etter emne. Indeksen blir på denne enheten.</string>
+</resources>

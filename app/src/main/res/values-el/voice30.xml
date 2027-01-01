@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Προσθήκη μεταγραφής στην καθολική αναζήτηση</string>
+    <string name="index_remove">Αφαίρεση μεταγραφής από την αναζήτηση</string>
+    <string name="subtitle_open">Επεξεργασία σχετικών υποτίτλων</string>
+    <string name="subtitle_hint">Αποθηκεύστε αντίγραφο του κειμένου με δυνατότητα αναζήτησης στη συσκευή. Εκκαθαρίστε το ευρετήριο ονομάτων αρχείων για να αφαιρέσετε όλες τις μεταγραφές.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Salvar quadro</string>
+    <string name="video_gif">GIF animado</string>
+    <string name="video_sheet">Folha de contatos</string>
+    <string name="video_similar">Vídeos semelhantes</string>
+    <string name="video_sample">Comparar quadros</string>
+    <string name="video_review">Confira estes vídeos antes de remover qualquer item</string>
+    <string name="video_frames">Quadros</string>
+    <string name="video_rate">Quadros por segundo</string>
+    <string name="concept_search">Buscar por significado</string>
+    <string name="concept_index">Indexar pasta</string>
+    <string name="concept_help">Encontre fotos e textos por assunto. O índice fica neste dispositivo.</string>
+</resources>

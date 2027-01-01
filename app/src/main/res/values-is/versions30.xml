@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Skyndimyndir möppu</string>
+  <string name="snapshot_save">Skyndimynd</string>
+  <string name="version_save">Taka öryggisafrit núna</string>
+  <string name="version_daily">Dagleg öryggisafrit · geyma síðustu 7</string>
+  <string name="version_help">Veldu möppu undir „Flýtiaðgerðir“. Skyndimyndir skrá sýnilegar skrár og breytingar. Öryggisafrit vista einnig einkaeintök í þessu tæki. Þeim er eytt ef forritið er fjarlægt.</string>
+  <string name="version_delta">Breytingar frá síðustu skyndimynd</string>
+  <string name="version_failed">Athugaðu möppuna, heimildir og laust pláss.</string>
+  <string name="version_restore">Endurheimta afrit</string>
+</resources>

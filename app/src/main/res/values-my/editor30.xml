@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">တည်းဖြတ်ကိရိယာ တဘ်များတွင် ဖွင့်ရန်</string>
+  <string name="editor_add">အခြားဖိုင်တစ်ခု ဖွင့်ရန်</string>
+  <string name="editor_split">တည်းဖြတ်မျက်နှာပြင် ခွဲရန်</string>
+  <string name="editor_minimap">မြေပုံငယ်</string>
+  <string name="editor_fold">ကုဒ်ကို ခေါက်ရန်</string>
+  <string name="editor_unfold">အားလုံးဖြန့်ရန်</string>
+  <string name="sqlite_open">SQLite ဒေတာဘေ့စ်ကို ကြည့်ရန်</string>
+  <string name="sqlite_tables">ဇယားများ</string>
+  <string name="sqlite_schema">ဖွဲ့စည်းပုံ</string>
+  <string name="sqlite_empty">အတန်းမရှိပါ</string>
+  <string name="git_open">Git သိုလှောင်ရုံကို ကြည့်ရန်</string>
+  <string name="git_status">အပြောင်းအလဲများ</string>
+  <string name="git_log">ကွန်မစ်များ</string>
+  <string name="git_clean">စက်တွင်း အပြောင်းအလဲမရှိပါ</string>
+  <string name="git_staged">ကွန်မစ်လုပ်ရန် အသင့်ဖြစ်သည်</string>
+  <string name="git_untracked">ခြေရာမခံထားပါ</string>
+  <string name="git_diff_limit">ဤအပြောင်းအလဲသည် အစမ်းကြည့်ရန် ကြီးလွန်းပါသည်။</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">معادل الصوت وتكرار A-B</string>
+    <string name="eq_none">معادل الصوت غير متاح لجلسة الصوت هذه. ابدأ التشغيل أو جرّب مخرجًا آخر.</string>
+    <string name="gain_reduce">ReplayGain · خفض مستوى المقاطع المرتفعة الصوت</string>
+    <string name="waveform">شكل الموجة</string>
+    <string name="waveform_error">تعذّرت قراءة شكل الموجة لهذا التسجيل.</string>
+    <string name="subtitle_time">توقيت الترجمة بالثواني</string>
+</resources>

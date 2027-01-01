@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Chronologie des fichiers</string>
+    <string name="forecast_full">Date de saturation estimée</string>
+    <string name="forecast_minimum">La prévision nécessite des analyses sur 3 jours couvrant au moins 48 heures.</string>
+    <string name="forecast_stable">L’espace utilisé n’augmente pas de façon durable</string>
+    <string name="forecast_limit">Estimation basée sur 90 jours d’analyses au maximum. Elle varie selon l’utilisation.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Ứng dụng mở tệp</string>
+  <string name="handler_always">Luôn dùng ứng dụng này để mở tệp .%1$s</string>
+  <string name="handler_type">Loại MIME</string>
+  <string name="handler_help">Dùng các ứng dụng Android đã cài đặt để mở loại tệp khác. Chỉ tệp bạn mở được chia sẻ với quyền chỉ đọc.</string>
+  <string name="drag_tip">Nhấn giữ số lượng mục đã chọn rồi kéo vào thư mục hoặc thẻ. Dừng một lát để mở. Nhấn giữ một phần đường dẫn để xem các thư mục lân cận.</string>
+</resources>

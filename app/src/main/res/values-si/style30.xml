@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">තේමා සංස්කාරකය</string>
+    <string name="style_preview">මේ තේමාව උත්සාහ කරන්න</string>
+    <string name="style_import">තේමාව ආයාත කරන්න</string>
+    <string name="style_export">තේමාව නිර්යාත කරන්න</string>
+    <string name="style_file_error">තේමාව විවෘත කිරීමට හෝ සුරැකීමට නොහැකි විය. ගොනුව පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+</resources>

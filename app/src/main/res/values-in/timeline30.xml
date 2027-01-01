@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Linimasa file</string>
+    <string name="forecast_full">Perkiraan tanggal penyimpanan penuh</string>
+    <string name="forecast_minimum">Perkiraan memerlukan pemindaian pada 3 hari dengan rentang minimal 48 jam.</string>
+    <string name="forecast_stable">Penggunaan penyimpanan tidak terus meningkat</string>
+    <string name="forecast_limit">Berdasarkan pemindaian hingga 90 hari. Perkiraan berubah sesuai penggunaan.</string>
+</resources>

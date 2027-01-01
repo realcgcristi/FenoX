@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">ಡಾಕ್ಯುಮೆಂಟ್ ರೀಡರ್</string>
+    <string name="document_limit">ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಪೂರ್ವವೀಕ್ಷಣೆಗೆ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ.</string>
+    <string name="document_header">ಮೊದಲ ಸಾಲನ್ನು ಶೀರ್ಷಿಕೆಯಾಗಿ ಇರಿಸಿ</string>
+    <string name="pdf_forms">ಫಾರ್ಮ್‌ಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ</string>
+    <string name="pdf_no_forms">ಈ PDF ನಲ್ಲಿ ಎಡಿಟ್ ಮಾಡಬಹುದಾದ ಬೆಂಬಲಿತ ಕ್ಷೇತ್ರಗಳಿಲ್ಲ.</string>
+    <string name="pdf_redaction">PDF ನಲ್ಲಿನ ಮಾಹಿತಿಯನ್ನು ಮರೆಮಾಡಿ</string>
+    <string name="pdf_redact_hint">ಸೂಕ್ಷ್ಮ ಭಾಗಗಳ ಮೇಲೆ ಬೆರಳನ್ನು ಎಳೆಯಿರಿ. ಪ್ರತಿಯಲ್ಲಿ ಪುಟಗಳ ಚಿತ್ರಗಳು ಮಾತ್ರ ಇರುತ್ತವೆ ಮತ್ತು ಗುರುತಿಸಿದ ಭಾಗಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಕಪ್ಪಾಗಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="scan_cleanup">ಸ್ಕ್ಯಾನ್ ಸ್ವಚ್ಛಗೊಳಿಸಿ</string>
+    <string name="scan_shadows">ನೆರಳುಗಳನ್ನು ತೆಗೆದುಹಾಕಿ</string>
+    <string name="scan_ink">ಕಪ್ಪು ಮತ್ತು ಬಿಳಿ</string>
+    <string name="scan_all">ಎಲ್ಲಾ ಪುಟಗಳಿಗೆ ಈ ಫಿಲ್ಟರ್ ಅನ್ವಯಿಸಿ</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Dokumentlæser</string>
+    <string name="document_limit">Dokumentet er for stort til forhåndsvisning.</string>
+    <string name="document_header">Behold første række som overskrift</string>
+    <string name="pdf_forms">Udfyld formularer</string>
+    <string name="pdf_no_forms">Denne PDF har ingen understøttede felter, der kan redigeres.</string>
+    <string name="pdf_redaction">Overstreg oplysninger i PDF</string>
+    <string name="pdf_redact_hint">Træk hen over følsomme områder. Kopien indeholder kun billeder af siderne med de markerede områder permanent dækket af sort.</string>
+    <string name="scan_cleanup">Rens scanning</string>
+    <string name="scan_shadows">Fjern skygger</string>
+    <string name="scan_ink">Sort-hvid</string>
+    <string name="scan_all">Anvend dette filter på alle sider</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">এনক্রিপ্ট করা ভল্ট</string>
+  <string name="vault_copy">ভল্টে কপি করুন</string>
+  <string name="vault_unlock">ভল্ট আনলক করুন</string>
+  <string name="vault_lock">ভল্ট লক করুন</string>
+  <string name="vault_info">স্ক্রিন লক এই এনক্রিপ্ট করা কপিগুলি সুরক্ষিত রাখে। আসল ফাইলগুলি আগের জায়গাতেই থাকে। স্ক্রিন লক সরানো, অ্যাপের ডেটা মুছে ফেলা বা FenoX আনইনস্টল করার আগে একটি কপি এক্সপোর্ট করুন।</string>
+  <string name="vault_screen">প্রথমে Android সেটিংসে একটি সুরক্ষিত স্ক্রিন লক সেট করুন।</string>
+  <string name="vault_failed">ভল্ট খোলা বা এই কাজ সম্পূর্ণ করা যায়নি। স্ক্রিন লক ও খালি জায়গা পরীক্ষা করুন।</string>
+  <string name="vault_export">এনক্রিপ্ট না করা কপি এক্সপোর্ট করুন</string>
+</resources>

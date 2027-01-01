@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">থীম সম্পাদক</string>
+    <string name="style_preview">এই থীমটো ব্যৱহাৰ কৰি চাওক</string>
+    <string name="style_import">থীম আমদানি কৰক</string>
+    <string name="style_export">থীম ৰপ্তানি কৰক</string>
+    <string name="style_file_error">থীমটো খুলিব বা ছেভ কৰিব পৰা নগ’ল। ফাইলটো চাই পুনৰ চেষ্টা কৰক।</string>
+</resources>

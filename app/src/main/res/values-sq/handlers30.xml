@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Aplikacionet për skedarë</string>
+  <string name="handler_always">Hap gjithmonë skedarët .%1$s me këtë aplikacion</string>
+  <string name="handler_type">Lloji MIME</string>
+  <string name="handler_help">Përdorni aplikacionet e instaluara të Android për lloje të tjera skedarësh. Ndahet vetëm skedari që hapni, vetëm për lexim.</string>
+  <string name="drag_tip">Mbani shtypur numrin e elementeve të zgjedhura dhe tërhiqeni mbi një dosje ose skedë. Prisni pak që të hapet. Mbani shtypur një pjesë të shtegut për të parë dosjet pranë.</string>
+</resources>

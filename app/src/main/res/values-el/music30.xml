@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ισοσταθμιστής και επανάληψη A-B</string>
+    <string name="eq_none">Δεν υπάρχει διαθέσιμος ισοσταθμιστής για αυτή την περίοδο ήχου. Ξεκινήστε αναπαραγωγή ή δοκιμάστε άλλη έξοδο.</string>
+    <string name="gain_reduce">ReplayGain · χαμήλωμα της έντασης στα δυνατά κομμάτια</string>
+    <string name="waveform">Κυματομορφή</string>
+    <string name="waveform_error">Δεν είναι δυνατή η ανάγνωση της κυματομορφής αυτής της εγγραφής.</string>
+    <string name="subtitle_time">Χρόνοι υποτίτλων σε δευτερόλεπτα</string>
+</resources>

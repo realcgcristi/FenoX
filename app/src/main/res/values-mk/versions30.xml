@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Снимки на состојбата на папката</string>
+  <string name="snapshot_save">Снимка</string>
+  <string name="version_save">Направи резервна копија сега</string>
+  <string name="version_daily">Дневна копија · задржи ги последните 7</string>
+  <string name="version_help">Изберете папка во „Брзи дејства“. Снимките ги следат видливите датотеки и промените. Резервните копии зачувуваат и приватни примероци на овој уред. Со деинсталирање се бришат.</string>
+  <string name="version_delta">Промени од претходната снимка</string>
+  <string name="version_failed">Проверете ги папката, дозволите и слободниот простор.</string>
+  <string name="version_restore">Врати копија</string>
+</resources>

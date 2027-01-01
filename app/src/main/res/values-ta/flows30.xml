@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">கோப்புப் பணிகளைத் தானியக்குதல்</string>
+  <string name="automation_hint">ஒரு கோப்புறையிலிருந்து புதிய மற்றும் மாற்றிய கோப்புகளை நகலெடுக்கவும். துணைக் கோப்புறைகள், மறைத்த கோப்புகள், கடைசி நிமிடத்தில் மாற்றிய கோப்புகள் தவிர்க்கப்படும். திட்டமிட்ட செயல்கள் மூலக் கோப்புகளை நகர்த்தவோ மாற்றவோ செய்யாது.</string>
+  <string name="automation_conflict">தனித்தனி கோப்புறைகளைத் தேர்ந்தெடுக்கவும். திட்டமிட்ட செயலின் வெளியீட்டை மற்றொரு விதிக்கு மீண்டும் அனுப்ப முடியாது.</string>
+  <string name="automation_run">இப்போது இயக்கு</string>
+  <string name="automation_source">மூலக் கோப்புறை</string>
+  <string name="automation_target">வெளியீட்டுக் கோப்புறை</string>
+  <string name="automation_preview">பொருத்தங்களைச் சரிபார்</string>
+  <string name="automation_save">விதியைச் சேமி</string>
+  <string name="shelf_title">கோப்பு அலமாரி</string>
+  <string name="shelf_add">அலமாரியில் சேர்</string>
+  <string name="shelf_hint">வெவ்வேறு கோப்புறைகளிலுள்ள கோப்புகளைப் பின்னர் பயன்படுத்த ஒன்றாக வைக்கவும். அலமாரியிலிருந்து அகற்றினாலும் அவை இருந்த இடத்திலேயே இருக்கும்.</string>
+  <string name="receipts_export">பரிமாற்ற வரலாற்றை ஏற்றுமதி செய்</string>
+</resources>

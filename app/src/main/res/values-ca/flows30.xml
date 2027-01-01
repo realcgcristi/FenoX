@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatització de fitxers</string>
+  <string name="automation_hint">Copia els fitxers nous i modificats d\'una carpeta. S\'ometen les subcarpetes, els fitxers ocults i els modificats durant l\'últim minut. Les accions programades mai no mouen ni substitueixen els originals.</string>
+  <string name="automation_conflict">Tria carpetes separades. La sortida d\'una acció programada no pot tornar a alimentar una altra regla.</string>
+  <string name="automation_run">Executa ara</string>
+  <string name="automation_source">Carpeta d\'origen</string>
+  <string name="automation_target">Carpeta de sortida</string>
+  <string name="automation_preview">Revisa les coincidències</string>
+  <string name="automation_save">Desa la regla</string>
+  <string name="shelf_title">Prestatge de fitxers</string>
+  <string name="shelf_add">Afegeix al prestatge</string>
+  <string name="shelf_hint">Agrupa fitxers de carpetes diferents per fer-los servir més tard. Si els treus del prestatge, els fitxers continuaran al seu lloc.</string>
+  <string name="receipts_export">Exporta l\'historial de transferències</string>
+</resources>

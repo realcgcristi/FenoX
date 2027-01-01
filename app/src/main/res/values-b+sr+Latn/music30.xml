@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekvilajzer i A-B ponavljanje</string>
+    <string name="eq_none">Ekvilajzer nije dostupan za ovu audio-sesiju. Pokrenite reprodukciju ili probajte drugi izlaz.</string>
+    <string name="gain_reduce">ReplayGain · utišaj glasne numere</string>
+    <string name="waveform">Talasni oblik</string>
+    <string name="waveform_error">Nije moguće pročitati talasni oblik ovog snimka.</string>
+    <string name="subtitle_time">Vremena titlova u sekundama</string>
+</resources>

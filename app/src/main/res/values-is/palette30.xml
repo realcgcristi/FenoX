@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Strjúktu niður með tveimur fingrum frá efri hluta skjásins til að sjá flýtiaðgerðir. Pikkaðu á flýtilykil hér fyrir neðan og ýttu svo á Ctrl eða Alt ásamt staf eða tölustaf, eða á aðgerðarlykil.</string>
+    <string name="key_conflict">Flýtilykillinn er í notkun eða ekki studdur. Prófaðu aðra samsetningu.</string>
+    <string name="key_reset">Endurstilla flýtilykla</string>
+    <string name="reach_mode">Einnar handar stilling</string>
+    <string name="all_results">Leita að „%1$s“ í öllum skrám</string>
+</resources>

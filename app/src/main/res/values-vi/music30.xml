@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Bộ chỉnh âm và lặp A-B</string>
+    <string name="eq_none">Không có bộ chỉnh âm cho phiên âm thanh này. Hãy bắt đầu phát hoặc thử đầu ra khác.</string>
+    <string name="gain_reduce">ReplayGain · giảm âm lượng các bản nhạc quá lớn</string>
+    <string name="waveform">Dạng sóng</string>
+    <string name="waveform_error">Không thể đọc dạng sóng của bản ghi này.</string>
+    <string name="subtitle_time">Thời gian phụ đề tính bằng giây</string>
+</resources>

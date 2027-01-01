@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ফাইলের সময়রেখা</string>
+    <string name="forecast_full">স্টোরেজ পূর্ণ হওয়ার আনুমানিক তারিখ</string>
+    <string name="forecast_minimum">পূর্বাভাসের জন্য অন্তত ৪৮ ঘণ্টা জুড়ে ৩টি আলাদা দিনে স্ক্যান করতে হবে।</string>
+    <string name="forecast_stable">স্টোরেজের ব্যবহার ধারাবাহিকভাবে বাড়ছে না</string>
+    <string name="forecast_limit">সর্বোচ্চ ৯০ দিনের স্ক্যানের ভিত্তিতে। ব্যবহার অনুযায়ী অনুমান বদলায়।</string>
+</resources>

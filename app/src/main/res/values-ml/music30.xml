@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ഇക്വലൈസറും A-B ആവർത്തനവും</string>
+    <string name="eq_none">ഈ ഓഡിയോ സെഷനിൽ ഇക്വലൈസർ ലഭ്യമല്ല. പ്ലേബാക്ക് ആരംഭിക്കുക അല്ലെങ്കിൽ മറ്റൊരു ഔട്ട്പുട്ട് പരീക്ഷിക്കുക.</string>
+    <string name="gain_reduce">ReplayGain · ശബ്ദം കൂടിയ ട്രാക്കുകളുടെ വോളിയം കുറയ്ക്കുക</string>
+    <string name="waveform">തരംഗരൂപം</string>
+    <string name="waveform_error">ഈ റെക്കോർഡിങ്ങിന്റെ തരംഗരൂപം വായിക്കാനാകുന്നില്ല.</string>
+    <string name="subtitle_time">സബ്‌ടൈറ്റിൽ സമയം സെക്കൻഡിൽ</string>
+</resources>

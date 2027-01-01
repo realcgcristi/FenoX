@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Kareyi kaydet</string>
+    <string name="video_gif">Hareketli GIF</string>
+    <string name="video_sheet">Küçük resim sayfası</string>
+    <string name="video_similar">Benzer videolar</string>
+    <string name="video_sample">Kareleri karşılaştır</string>
+    <string name="video_review">Bir şey kaldırmadan önce bu videoları inceleyin</string>
+    <string name="video_frames">Kareler</string>
+    <string name="video_rate">Saniyedeki kare sayısı</string>
+    <string name="concept_search">Anlama göre ara</string>
+    <string name="concept_index">Klasörü dizine ekle</string>
+    <string name="concept_help">Fotoğraf ve metinleri konuya göre bulun. Dizin bu cihazda kalır.</string>
+</resources>

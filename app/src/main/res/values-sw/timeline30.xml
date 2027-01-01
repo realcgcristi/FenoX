@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Rekodi ya matukio ya faili</string>
+    <string name="forecast_full">Tarehe inayokadiriwa ya nafasi kujaa</string>
+    <string name="forecast_minimum">Utabiri unahitaji uchanganuzi katika siku 3 tofauti kwa muda wa angalau saa 48.</string>
+    <string name="forecast_stable">Matumizi ya nafasi hayaongezeki kwa mfululizo</string>
+    <string name="forecast_limit">Kulingana na uchanganuzi wa hadi siku 90. Makadirio hubadilika kulingana na matumizi.</string>
+</resources>

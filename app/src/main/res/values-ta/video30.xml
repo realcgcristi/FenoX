@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ஃபிரேமைச் சேமி</string>
+    <string name="video_gif">அனிமேஷன் GIF</string>
+    <string name="video_sheet">ஃபிரேம்களின் சிறுபடத் தாள்</string>
+    <string name="video_similar">ஒத்த வீடியோக்கள்</string>
+    <string name="video_sample">ஃபிரேம்களை ஒப்பிடு</string>
+    <string name="video_review">எதையும் அகற்றும் முன் இந்த வீடியோக்களைப் பார்க்கவும்</string>
+    <string name="video_frames">ஃபிரேம்கள்</string>
+    <string name="video_rate">வினாடிக்கான ஃபிரேம்கள்</string>
+    <string name="concept_search">பொருளின் அடிப்படையில் தேடு</string>
+    <string name="concept_index">கோப்புறைக்கு அட்டவணை உருவாக்கு</string>
+    <string name="concept_help">தலைப்பின்படி படங்களையும் உரையையும் கண்டறியுங்கள். அட்டவணை இந்தச் சாதனத்திலேயே இருக்கும்.</string>
+</resources>

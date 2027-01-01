@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ഫയൽ ജോലികളുടെ ഓട്ടോമേഷൻ</string>
+  <string name="automation_hint">ഒരു ഫോൾഡറിലെ പുതിയതും മാറിയതുമായ ഫയലുകൾ പകർത്തുക. ഉപഫോൾഡറുകൾ, മറച്ച ഫയലുകൾ, അവസാന മിനിറ്റിൽ മാറിയ ഫയലുകൾ എന്നിവ ഒഴിവാക്കും. ഷെഡ്യൂൾ ചെയ്‌ത ജോലികൾ ഒറിജിനലുകൾ നീക്കുകയോ മാറ്റിസ്ഥാപിക്കുകയോ ഇല്ല.</string>
+  <string name="automation_conflict">വേറെ വേറെ ഫോൾഡറുകൾ തിരഞ്ഞെടുക്കുക. ഷെഡ്യൂൾ ചെയ്‌ത ജോലിയുടെ ഫലം മറ്റൊരു നിയമത്തിലേക്ക് തിരികെ നൽകാനാവില്ല.</string>
+  <string name="automation_run">ഇപ്പോൾ പ്രവർത്തിപ്പിക്കുക</string>
+  <string name="automation_source">ഉറവിട ഫോൾഡർ</string>
+  <string name="automation_target">ഔട്ട്‌പുട്ട് ഫോൾഡർ</string>
+  <string name="automation_preview">പൊരുത്തങ്ങൾ പരിശോധിക്കുക</string>
+  <string name="automation_save">നിയമം സംരക്ഷിക്കുക</string>
+  <string name="shelf_title">ഫയൽ ഷെൽഫ്</string>
+  <string name="shelf_add">ഷെൽഫിൽ ചേർക്കുക</string>
+  <string name="shelf_hint">വിവിധ ഫോൾഡറുകളിലെ ഫയലുകൾ പിന്നീടുപയോഗിക്കാൻ ഒരുമിച്ച് സൂക്ഷിക്കുക. ഷെൽഫിൽനിന്ന് നീക്കിയാലും ഫയലുകൾ അതത് സ്ഥാനത്ത് തുടരും.</string>
+  <string name="receipts_export">കൈമാറ്റ ചരിത്രം എക്‌സ്‌പോർട്ട് ചെയ്യുക</string>
+</resources>

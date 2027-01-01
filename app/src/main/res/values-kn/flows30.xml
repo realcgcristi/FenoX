@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ಫೈಲ್ ಕೆಲಸಗಳ ಸ್ವಯಂಚಾಲನೆ</string>
+  <string name="automation_hint">ಒಂದು ಫೋಲ್ಡರ್‌ನ ಹೊಸ ಮತ್ತು ಬದಲಾದ ಫೈಲ್‌ಗಳನ್ನು ನಕಲಿಸಿ. ಉಪಫೋಲ್ಡರ್‌ಗಳು, ಮರೆಮಾಡಿದ ಫೈಲ್‌ಗಳು ಮತ್ತು ಕಳೆದ ನಿಮಿಷದಲ್ಲಿ ಬದಲಾದ ಫೈಲ್‌ಗಳನ್ನು ಬಿಡಲಾಗುತ್ತದೆ. ನಿಗದಿತ ಕೆಲಸಗಳು ಮೂಲ ಫೈಲ್‌ಗಳನ್ನು ಸರಿಸುವುದಿಲ್ಲ ಅಥವಾ ಬದಲಿಸುವುದಿಲ್ಲ.</string>
+  <string name="automation_conflict">ಪ್ರತ್ಯೇಕ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ. ನಿಗದಿತ ಕೆಲಸದ ಫಲಿತಾಂಶವನ್ನು ಇನ್ನೊಂದು ನಿಯಮಕ್ಕೆ ಮರಳಿ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+  <string name="automation_run">ಈಗ ಚಲಾಯಿಸಿ</string>
+  <string name="automation_source">ಮೂಲ ಫೋಲ್ಡರ್</string>
+  <string name="automation_target">ಔಟ್‌ಪುಟ್ ಫೋಲ್ಡರ್</string>
+  <string name="automation_preview">ಹೊಂದಾಣಿಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+  <string name="automation_save">ನಿಯಮ ಉಳಿಸಿ</string>
+  <string name="shelf_title">ಫೈಲ್ ಶೆಲ್ಫ್</string>
+  <string name="shelf_add">ಶೆಲ್ಫ್‌ಗೆ ಸೇರಿಸಿ</string>
+  <string name="shelf_hint">ವಿವಿಧ ಫೋಲ್ಡರ್‌ಗಳ ಫೈಲ್‌ಗಳನ್ನು ನಂತರಕ್ಕಾಗಿ ಒಟ್ಟಿಗೆ ಇರಿಸಿ. ಶೆಲ್ಫ್‌ನಿಂದ ತೆಗೆದರೂ ಫೈಲ್‌ಗಳು ತಮ್ಮ ಸ್ಥಳದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.</string>
+  <string name="receipts_export">ವರ್ಗಾವಣೆ ಇತಿಹಾಸ ರಫ್ತು ಮಾಡಿ</string>
+</resources>

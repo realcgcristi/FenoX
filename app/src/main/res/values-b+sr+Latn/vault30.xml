@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Šifrovani sef</string>
+  <string name="vault_copy">Kopiraj u sef</string>
+  <string name="vault_unlock">Otključaj sef</string>
+  <string name="vault_lock">Zaključaj sef</string>
+  <string name="vault_info">Zaključavanje ekrana štiti ove šifrovane kopije. Originali ostaju na mestu. Izvezite kopiju pre nego što uklonite zaključavanje ekrana, obrišete podatke aplikacije ili deinstalirate FenoX.</string>
+  <string name="vault_screen">Prvo podesite bezbedno zaključavanje ekrana u podešavanjima za Android.</string>
+  <string name="vault_failed">Nije moguće otvoriti sef ili dovršiti radnju. Proverite zaključavanje ekrana i slobodan prostor.</string>
+  <string name="vault_export">Izvezi nešifrovanu kopiju</string>
+</resources>

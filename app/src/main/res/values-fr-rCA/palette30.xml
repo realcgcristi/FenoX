@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Pour afficher les actions rapides, faites glisser deux doigts vers le bas depuis la moitié supérieure de l’écran. Touchez un raccourci ci-dessous, puis appuyez sur Ctrl ou Alt avec une lettre ou un chiffre, ou sur une touche de fonction.</string>
+    <string name="key_conflict">Ce raccourci est déjà utilisé ou incompatible. Essayez une autre combinaison.</string>
+    <string name="key_reset">Réinitialiser les raccourcis clavier</string>
+    <string name="reach_mode">Mode à une main</string>
+    <string name="all_results">Rechercher « %1$s » dans tous les fichiers</string>
+</resources>

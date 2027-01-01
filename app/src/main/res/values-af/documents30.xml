@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Dokumentleser</string>
+    <string name="document_limit">Hierdie dokument is te groot vir ’n voorskou.</string>
+    <string name="document_header">Hou die eerste ry as opskrif</string>
+    <string name="pdf_forms">Vul vorms in</string>
+    <string name="pdf_no_forms">Geen ondersteunde redigeerbare velde in hierdie PDF nie.</string>
+    <string name="pdf_redaction">Maak dele van die PDF swart</string>
+    <string name="pdf_redact_hint">Sleep oor sensitiewe dele. Die kopie bevat net bladsybeelde met die gemerkte dele permanent swart gemaak.</string>
+    <string name="scan_cleanup">Maak skandering skoon</string>
+    <string name="scan_shadows">Verwyder skaduwees</string>
+    <string name="scan_ink">Swart en wit</string>
+    <string name="scan_all">Pas hierdie filter op alle bladsye toe</string>
+</resources>

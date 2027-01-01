@@ -1,0 +1,4 @@
+<resources>
+    <string name="compare_files">파일 비교</string>
+    <string name="metadata_inspector">메타데이터 확인</string>
+</resources>

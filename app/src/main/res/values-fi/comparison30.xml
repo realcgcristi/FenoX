@@ -1,0 +1,4 @@
+<resources>
+    <string name="compare_files">Vertaa tiedostoja</string>
+    <string name="metadata_inspector">Tarkista metatiedot</string>
+</resources>

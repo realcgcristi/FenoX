@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Dodaj transkrypcję do wyszukiwania globalnego</string>
+    <string name="index_remove">Usuń transkrypcję z wyszukiwania</string>
+    <string name="subtitle_open">Edytuj powiązane napisy</string>
+    <string name="subtitle_hint">Zapisz na tym urządzeniu kopię tekstu, którą można przeszukiwać. Wyczyść indeks nazw plików, aby usunąć wszystkie transkrypcje.</string>
+</resources>

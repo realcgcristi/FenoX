@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Buka dalam tab penyunting</string>
+  <string name="editor_add">Buka fail lain</string>
+  <string name="editor_split">Pisahkan penyunting</string>
+  <string name="editor_minimap">Peta mini</string>
+  <string name="editor_fold">Lipat kod</string>
+  <string name="editor_unfold">Kembangkan semua</string>
+  <string name="sqlite_open">Semak imbas pangkalan data SQLite</string>
+  <string name="sqlite_tables">Jadual</string>
+  <string name="sqlite_schema">Skema</string>
+  <string name="sqlite_empty">Tiada baris</string>
+  <string name="git_open">Lihat repositori Git</string>
+  <string name="git_status">Perubahan</string>
+  <string name="git_log">Komit</string>
+  <string name="git_clean">Tiada perubahan setempat</string>
+  <string name="git_staged">Sedia untuk dikomit</string>
+  <string name="git_untracked">Tidak dijejaki</string>
+  <string name="git_diff_limit">Perubahan ini terlalu besar untuk dipratonton.</string>
+</resources>

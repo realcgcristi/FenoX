@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ایکولائزر اور A-B کی تکرار</string>
+    <string name="eq_none">اس آڈیو سیشن کے لیے ایکولائزر دستیاب نہیں۔ پلے بیک شروع کریں یا کوئی دوسرا آؤٹ پٹ آزمائیں۔</string>
+    <string name="gain_reduce">ReplayGain · تیز آواز والے ٹریکس کی آواز کم کریں</string>
+    <string name="waveform">ویو فارم</string>
+    <string name="waveform_error">اس ریکارڈنگ کی ویو فارم نہیں پڑھی جا سکتی۔</string>
+    <string name="subtitle_time">سب ٹائٹلز کے اوقات سیکنڈ میں</string>
+</resources>

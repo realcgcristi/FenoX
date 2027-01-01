@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">전체 검색에 스크립트 추가</string>
+    <string name="index_remove">검색에서 스크립트 삭제</string>
+    <string name="subtitle_open">일치하는 자막 편집</string>
+    <string name="subtitle_hint">이 기기에 검색할 수 있는 텍스트 사본을 저장합니다. 모든 스크립트를 삭제하려면 파일 이름 색인을 지우세요.</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatisation des fichiers</string>
+  <string name="automation_hint">Copiez les fichiers nouveaux et modifiés d’un dossier. Les sous-dossiers, les fichiers masqués et ceux modifiés au cours de la dernière minute sont ignorés. Les actions planifiées ne déplacent ni ne remplacent jamais les originaux.</string>
+  <string name="automation_conflict">Choisissez des dossiers distincts. Le résultat d’une action planifiée ne peut pas réalimenter une autre règle.</string>
+  <string name="automation_run">Exécuter maintenant</string>
+  <string name="automation_source">Dossier source</string>
+  <string name="automation_target">Dossier de destination</string>
+  <string name="automation_preview">Vérifier les correspondances</string>
+  <string name="automation_save">Enregistrer la règle</string>
+  <string name="shelf_title">Étagère de fichiers</string>
+  <string name="shelf_add">Ajouter à l’étagère</string>
+  <string name="shelf_hint">Regroupez des fichiers de différents dossiers pour plus tard. Les retirer de l’étagère ne change pas leur emplacement.</string>
+  <string name="receipts_export">Exporter l’historique des transferts</string>
+</resources>

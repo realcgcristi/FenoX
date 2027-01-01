@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ਫ਼ਾਈਲ ਕਾਰਜਾਂ ਦਾ ਸਵੈਚਾਲਨ</string>
+  <string name="automation_hint">ਇੱਕ ਫੋਲਡਰ ਵਿੱਚੋਂ ਨਵੀਆਂ ਅਤੇ ਬਦਲੀਆਂ ਫ਼ਾਈਲਾਂ ਕਾਪੀ ਕਰੋ। ਉਪ-ਫੋਲਡਰਾਂ, ਲੁਕੀਆਂ ਫ਼ਾਈਲਾਂ ਅਤੇ ਪਿਛਲੇ ਮਿੰਟ ਵਿੱਚ ਬਦਲੀਆਂ ਫ਼ਾਈਲਾਂ ਨੂੰ ਛੱਡਿਆ ਜਾਂਦਾ ਹੈ। ਨਿਯਤ ਕਾਰਵਾਈਆਂ ਮੂਲ ਫ਼ਾਈਲਾਂ ਨੂੰ ਕਦੇ ਵੀ ਨਹੀਂ ਹਿਲਾਉਂਦੀਆਂ ਜਾਂ ਬਦਲਦੀਆਂ।</string>
+  <string name="automation_conflict">ਵੱਖਰੇ ਫੋਲਡਰ ਚੁਣੋ। ਨਿਯਤ ਕਾਰਵਾਈ ਦਾ ਨਤੀਜਾ ਕਿਸੇ ਹੋਰ ਨਿਯਮ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਭੇਜਿਆ ਜਾ ਸਕਦਾ।</string>
+  <string name="automation_run">ਹੁਣੇ ਚਲਾਓ</string>
+  <string name="automation_source">ਸਰੋਤ ਫੋਲਡਰ</string>
+  <string name="automation_target">ਆਉਟਪੁੱਟ ਫੋਲਡਰ</string>
+  <string name="automation_preview">ਮੇਲ ਖਾਂਦੀਆਂ ਫ਼ਾਈਲਾਂ ਵੇਖੋ</string>
+  <string name="automation_save">ਨਿਯਮ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
+  <string name="shelf_title">ਫ਼ਾਈਲ ਸ਼ੈਲਫ</string>
+  <string name="shelf_add">ਸ਼ੈਲਫ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
+  <string name="shelf_hint">ਵੱਖ-ਵੱਖ ਫੋਲਡਰਾਂ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਬਾਅਦ ਲਈ ਇਕੱਠੀਆਂ ਰੱਖੋ। ਸ਼ੈਲਫ ਤੋਂ ਹਟਾਉਣ ਨਾਲ ਫ਼ਾਈਲਾਂ ਆਪਣੀ ਥਾਂ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+  <string name="receipts_export">ਟ੍ਰਾਂਸਫ਼ਰ ਇਤਿਹਾਸ ਐਕਸਪੋਰਟ ਕਰੋ</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">ไฟล์เก็บถาวรที่เชื่อมต่ออยู่</string>
+  <string name="mount_archive">เชื่อมต่อในเครื่องมือเลือกไฟล์ของ Android</string>
+  <string name="mount_hint">แสดงไฟล์เก็บถาวรที่ไม่เข้ารหัส 1 ไฟล์เป็นโฟลเดอร์แบบอ่านอย่างเดียวในเครื่องมือเลือกไฟล์ของ Android ระบบจะแตกเฉพาะไฟล์ที่คุณเปิด คุณยกเลิกการเชื่อมต่อที่นี่ได้ทุกเมื่อ</string>
+  <string name="unmount_archive">ยกเลิกการเชื่อมต่อ</string>
+</resources>

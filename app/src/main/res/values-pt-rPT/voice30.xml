@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Adicionar transcrição à pesquisa global</string>
+    <string name="index_remove">Remover transcrição da pesquisa</string>
+    <string name="subtitle_open">Editar legendas associadas</string>
+    <string name="subtitle_hint">Guarde uma cópia pesquisável do texto neste dispositivo. Limpe o índice de nomes dos ficheiros para remover todas as transcrições.</string>
+</resources>

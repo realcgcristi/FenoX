@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Dokumentumolvasó</string>
+    <string name="document_limit">A dokumentum túl nagy az előnézethez.</string>
+    <string name="document_header">Az első sor megtartása fejlécként</string>
+    <string name="pdf_forms">Űrlapok kitöltése</string>
+    <string name="pdf_no_forms">A PDF nem tartalmaz támogatott, szerkeszthető mezőt.</string>
+    <string name="pdf_redaction">Adatok kitakarása a PDF-ben</string>
+    <string name="pdf_redact_hint">Húzza végig az ujját az érzékeny részeken. A másolat csak az oldalak képeit tartalmazza, a megjelölt részeket véglegesen fekete szín takarja.</string>
+    <string name="scan_cleanup">Beolvasott kép tisztítása</string>
+    <string name="scan_shadows">Árnyékok eltávolítása</string>
+    <string name="scan_ink">Fekete-fehér</string>
+    <string name="scan_all">A szűrő alkalmazása az összes oldalra</string>
+</resources>

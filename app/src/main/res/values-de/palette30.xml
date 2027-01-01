@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Wische für Schnellaktionen mit zwei Fingern von der oberen Bildschirmhälfte nach unten. Tippe unten auf ein Tastenkürzel. Drücke dann Strg (Ctrl) oder Alt mit einem Buchstaben oder einer Ziffer oder drücke eine Funktionstaste.</string>
+    <string name="key_conflict">Dieses Kürzel ist belegt oder wird nicht unterstützt. Versuche eine andere Kombination.</string>
+    <string name="key_reset">Tastenkürzel zurücksetzen</string>
+    <string name="reach_mode">Einhandmodus</string>
+    <string name="all_results">Alle Dateien nach „%1$s“ durchsuchen</string>
+</resources>

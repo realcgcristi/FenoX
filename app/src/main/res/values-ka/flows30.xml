@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ფაილების ავტომატიზაცია</string>
+  <string name="automation_hint">დააკოპირეთ ახალი და შეცვლილი ფაილები ერთი საქაღალდიდან. ქვესაქაღალდეები, დამალული და ბოლო წუთში შეცვლილი ფაილები გამოტოვებული იქნება. დაგეგმილი მოქმედებები არასოდეს გადაადგილებს ან ჩაანაცვლებს ორიგინალებს.</string>
+  <string name="automation_conflict">აირჩიეთ ცალკე საქაღალდეები. დაგეგმილი მოქმედების შედეგი ვერ დაუბრუნდება სხვა წესს.</string>
+  <string name="automation_run">ახლავე გაშვება</string>
+  <string name="automation_source">წყაროს საქაღალდე</string>
+  <string name="automation_target">შედეგის საქაღალდე</string>
+  <string name="automation_preview">დამთხვევების გადახედვა</string>
+  <string name="automation_save">წესის შენახვა</string>
+  <string name="shelf_title">ფაილების თარო</string>
+  <string name="shelf_add">თაროზე დამატება</string>
+  <string name="shelf_hint">შეაგროვეთ სხვადასხვა საქაღალდის ფაილები მოგვიანებით გამოსაყენებლად. თაროდან მოცილებისას ფაილები თავის ადგილას რჩება.</string>
+  <string name="receipts_export">გადაცემის ისტორიის ექსპორტი</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatización de ficheiros</string>
+  <string name="automation_hint">Copia os ficheiros novos e modificados dun cartafol. Omítense os subcartafoles, os ficheiros ocultos e os modificados no último minuto. As accións programadas nunca moven nin substitúen os orixinais.</string>
+  <string name="automation_conflict">Escolle cartafoles separados. A saída dunha acción programada non pode volver activar outra regra.</string>
+  <string name="automation_run">Executar agora</string>
+  <string name="automation_source">Cartafol de orixe</string>
+  <string name="automation_target">Cartafol de saída</string>
+  <string name="automation_preview">Revisar coincidencias</string>
+  <string name="automation_save">Gardar regra</string>
+  <string name="shelf_title">Andel de ficheiros</string>
+  <string name="shelf_add">Engadir ao andel</string>
+  <string name="shelf_hint">Agrupa ficheiros de varios cartafoles para máis tarde. Ao quitalos do andel, permanecen no seu sitio.</string>
+  <string name="receipts_export">Exportar o historial de transferencias</string>
+</resources>

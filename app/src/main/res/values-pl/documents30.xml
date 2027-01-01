@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Czytnik dokumentów</string>
+    <string name="document_limit">Dokument jest zbyt duży, aby wyświetlić podgląd.</string>
+    <string name="document_header">Zachowaj pierwszy wiersz jako nagłówek</string>
+    <string name="pdf_forms">Wypełnij formularze</string>
+    <string name="pdf_no_forms">Ten PDF nie zawiera obsługiwanych pól do edycji.</string>
+    <string name="pdf_redaction">Zaczernij dane w PDF</string>
+    <string name="pdf_redact_hint">Przeciągnij palcem po poufnych obszarach. Kopia zawiera wyłącznie obrazy stron z trwale zaczernionymi zaznaczonymi obszarami.</string>
+    <string name="scan_cleanup">Oczyść skan</string>
+    <string name="scan_shadows">Usuń cienie</string>
+    <string name="scan_ink">Czarno-białe</string>
+    <string name="scan_all">Zastosuj ten filtr do wszystkich stron</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Bralnik dokumentov</string>
+    <string name="document_limit">Dokument je prevelik za predogled.</string>
+    <string name="document_header">Ohrani prvo vrstico kot glavo</string>
+    <string name="pdf_forms">Izpolni obrazce</string>
+    <string name="pdf_no_forms">Ta PDF ne vsebuje podprtih polj za urejanje.</string>
+    <string name="pdf_redaction">Prekrij podatke v PDF-ju</string>
+    <string name="pdf_redact_hint">Povlecite čez občutljiva območja. Kopija bo vsebovala samo slike strani, na katerih bodo označena območja trajno prekrita s črno.</string>
+    <string name="scan_cleanup">Očisti optično prebrano sliko</string>
+    <string name="scan_shadows">Odstrani sence</string>
+    <string name="scan_ink">Črno-belo</string>
+    <string name="scan_all">Uporabi ta filter na vseh straneh</string>
+</resources>

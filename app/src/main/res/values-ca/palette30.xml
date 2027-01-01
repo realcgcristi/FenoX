@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Per veure les accions ràpides, llisca dos dits cap avall des de la meitat superior de la pantalla. Toca una drecera a continuació i prem Ctrl o Alt amb una lletra o un número, o prem una tecla de funció.</string>
+    <string name="key_conflict">Aquesta drecera ja està en ús o no és compatible. Prova una altra combinació.</string>
+    <string name="key_reset">Restableix les dreceres de teclat</string>
+    <string name="reach_mode">Mode d’una mà</string>
+    <string name="all_results">Cerca «%1$s» a tots els fitxers</string>
+</resources>

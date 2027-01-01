@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">برنامه‌های باز کردن فایل</string>
+  <string name="handler_always">همیشه فایل‌های ‎.%1$s را با این برنامه باز کن</string>
+  <string name="handler_type">نوع MIME</string>
+  <string name="handler_help">از برنامه‌های نصب‌شدهٔ Android برای انواع دیگر فایل‌ها استفاده کنید. فقط فایلی که باز می‌کنید با دسترسی فقط‌خواندنی به اشتراک گذاشته می‌شود.</string>
+  <string name="drag_tip">تعداد موارد انتخاب‌شده را نگه دارید و روی پوشه یا برگه بکشید. کمی مکث کنید تا باز شود. برای دیدن پوشه‌های مجاور، بخشی از مسیر را نگه دارید.</string>
+</resources>

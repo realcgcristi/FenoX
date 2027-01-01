@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">폴더 스냅샷</string>
+  <string name="snapshot_save">스냅샷</string>
+  <string name="version_save">지금 백업</string>
+  <string name="version_daily">매일 백업 · 최근 7개 보관</string>
+  <string name="version_help">‘빠른 작업’에서 폴더를 선택하세요. 스냅샷은 표시되는 파일과 변경 사항을 기록합니다. 백업하면 이 기기에 비공개 사본도 저장됩니다. 앱을 제거하면 사본도 삭제됩니다.</string>
+  <string name="version_delta">이전 스냅샷 이후 변경 사항</string>
+  <string name="version_failed">폴더, 권한, 여유 공간을 확인하세요.</string>
+  <string name="version_restore">사본 복원</string>
+</resources>

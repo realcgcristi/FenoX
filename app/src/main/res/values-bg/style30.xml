@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Редактор на теми</string>
+    <string name="style_preview">Изпробване на темата</string>
+    <string name="style_import">Импортиране на тема</string>
+    <string name="style_export">Експортиране на тема</string>
+    <string name="style_file_error">Темата не може да се отвори или запази. Проверете файла и опитайте отново.</string>
+</resources>

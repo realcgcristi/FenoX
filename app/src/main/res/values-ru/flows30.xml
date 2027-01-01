@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Автоматизация работы с файлами</string>
+  <string name="automation_hint">Копируйте новые и изменённые файлы из одной папки. Вложенные папки, скрытые файлы и файлы, изменённые за последнюю минуту, пропускаются. Запланированные действия никогда не перемещают и не заменяют оригиналы.</string>
+  <string name="automation_conflict">Выберите отдельные папки. Результат запланированного действия нельзя передавать обратно в другое правило.</string>
+  <string name="automation_run">Запустить сейчас</string>
+  <string name="automation_source">Исходная папка</string>
+  <string name="automation_target">Папка назначения</string>
+  <string name="automation_preview">Проверить совпадения</string>
+  <string name="automation_save">Сохранить правило</string>
+  <string name="shelf_title">Полка для файлов</string>
+  <string name="shelf_add">Добавить на полку</string>
+  <string name="shelf_hint">Соберите файлы из разных папок на потом. Если убрать их с полки, сами файлы останутся на месте.</string>
+  <string name="receipts_export">Экспортировать историю передач</string>
+</resources>

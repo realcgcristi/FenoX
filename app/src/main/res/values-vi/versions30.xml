@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Ảnh chụp trạng thái thư mục</string>
+  <string name="snapshot_save">Ảnh chụp trạng thái</string>
+  <string name="version_save">Sao lưu ngay</string>
+  <string name="version_daily">Sao lưu hằng ngày · giữ 7 bản gần nhất</string>
+  <string name="version_help">Chọn một thư mục trong Thao tác nhanh. Ảnh chụp trạng thái theo dõi các tệp hiển thị và các thay đổi. Khi sao lưu, các bản sao riêng tư cũng được lưu trên thiết bị này. Các bản sao này sẽ bị xóa khi gỡ cài đặt ứng dụng.</string>
+  <string name="version_delta">Thay đổi từ lần trước</string>
+  <string name="version_failed">Kiểm tra thư mục, quyền và dung lượng trống.</string>
+  <string name="version_restore">Khôi phục một bản sao</string>
+</resources>

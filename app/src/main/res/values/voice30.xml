@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Add transcript to universal search</string>
+    <string name="index_remove">Remove transcript from search</string>
+    <string name="subtitle_open">Edit matching subtitles</string>
+    <string name="subtitle_hint">Save a searchable copy of the words on this device. Clear the filename index to remove all transcripts.</string>
+</resources>

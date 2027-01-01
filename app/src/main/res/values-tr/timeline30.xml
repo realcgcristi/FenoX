@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Dosya zaman çizelgesi</string>
+    <string name="forecast_full">Tahmini dolma tarihi</string>
+    <string name="forecast_minimum">Tahmin için en az 48 saatlik bir dönemde 3 farklı günde tarama gerekir.</string>
+    <string name="forecast_stable">Depolama kullanımı sürekli artmıyor</string>
+    <string name="forecast_limit">En fazla 90 günlük taramalara dayanır. Tahmin kullanıma göre değişir.</string>
+</resources>

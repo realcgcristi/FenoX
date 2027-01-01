@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Պահել կադրը</string>
+    <string name="video_gif">Շարժական GIF</string>
+    <string name="video_sheet">Կադրերի մանրապատկերներ</string>
+    <string name="video_similar">Նմանատիպ տեսանյութեր</string>
+    <string name="video_sample">Համեմատել կադրերը</string>
+    <string name="video_review">Նախքան որևէ բան հեռացնելը ստուգեք այս տեսանյութերը</string>
+    <string name="video_frames">Կադրեր</string>
+    <string name="video_rate">Կադր վայրկյանում</string>
+    <string name="concept_search">Որոնել ըստ իմաստի</string>
+    <string name="concept_index">Ինդեքսավորել պանակը</string>
+    <string name="concept_help">Գտեք լուսանկարներ ու տեքստ ըստ թեմայի։ Ինդեքսը մնում է այս սարքում։</string>
+</resources>

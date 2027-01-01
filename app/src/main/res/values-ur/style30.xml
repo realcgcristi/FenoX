@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">تھیم ایڈیٹر</string>
+    <string name="style_preview">یہ تھیم آزمائیں</string>
+    <string name="style_import">تھیم درآمد کریں</string>
+    <string name="style_export">تھیم برآمد کریں</string>
+    <string name="style_file_error">تھیم نہیں کھولی یا محفوظ کی جا سکی۔ فائل چیک کرکے دوبارہ کوشش کریں۔</string>
+</resources>

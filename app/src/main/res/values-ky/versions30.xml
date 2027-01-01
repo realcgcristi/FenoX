@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Папканын абалынын көчүрмөлөрү</string>
+  <string name="snapshot_save">Абал көчүрмөсү</string>
+  <string name="version_save">Азыр камдык көчүрмө түзүү</string>
+  <string name="version_daily">Күнүмдүк көчүрмө · акыркы 7ни сактоо</string>
+  <string name="version_help">«Ыкчам аракеттер» бөлүмүнөн папка тандаңыз. Абал көчүрмөлөрү көрүнгөн файлдар менен өзгөрүүлөрдү каттайт. Камдык көчүрмөлөр түзмөктө жеке нускаларды да сактайт. Колдонмо өчүрүлсө, алар да өчөт.</string>
+  <string name="version_delta">Мурунку көчүрмөдөн кийинки өзгөрүүлөр</string>
+  <string name="version_failed">Папканы, уруксаттарды жана бош орунду текшериңиз.</string>
+  <string name="version_restore">Көчүрмөнү калыбына келтирүү</string>
+</resources>

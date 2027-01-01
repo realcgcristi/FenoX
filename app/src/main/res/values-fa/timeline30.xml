@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">خط زمانی فایل‌ها</string>
+    <string name="forecast_full">تاریخ تخمینی پر شدن حافظه</string>
+    <string name="forecast_minimum">برای پیش‌بینی به اسکن در ۳ روز با فاصلهٔ زمانی دست‌کم ۴۸ ساعت نیاز است.</string>
+    <string name="forecast_stable">مصرف فضای ذخیره‌سازی رشد مستمری ندارد</string>
+    <string name="forecast_limit">بر پایهٔ اسکن‌های حداکثر ۹۰ روز گذشته است. تخمین با میزان استفاده تغییر می‌کند.</string>
+</resources>

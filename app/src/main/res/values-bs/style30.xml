@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Uređivač tema</string>
+    <string name="style_preview">Isprobaj ovu temu</string>
+    <string name="style_import">Uvezi temu</string>
+    <string name="style_export">Izvezi temu</string>
+    <string name="style_file_error">Nije moguće otvoriti ili sačuvati temu. Provjerite datoteku i pokušajte ponovo.</string>
+</resources>

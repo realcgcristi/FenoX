@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">इक्वलाइज़र और A-B दोहराव</string>
+    <string name="eq_none">इस ऑडियो सत्र के लिए इक्वलाइज़र उपलब्ध नहीं है। प्लेबैक शुरू करें या दूसरा आउटपुट आज़माएँ।</string>
+    <string name="gain_reduce">ReplayGain · तेज़ आवाज़ वाले ट्रैक का वॉल्यूम कम करें</string>
+    <string name="waveform">वेवफ़ॉर्म</string>
+    <string name="waveform_error">इस रिकॉर्डिंग का वेवफ़ॉर्म नहीं पढ़ा जा सका।</string>
+    <string name="subtitle_time">सबटाइटल का समय सेकंड में</string>
+</resources>

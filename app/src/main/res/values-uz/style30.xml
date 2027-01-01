@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Mavzu muharriri</string>
+    <string name="style_preview">Bu mavzuni sinash</string>
+    <string name="style_import">Mavzuni import qilish</string>
+    <string name="style_export">Mavzuni eksport qilish</string>
+    <string name="style_file_error">Mavzuni ochish yoki saqlash imkonsiz. Faylni tekshirib, qayta urining.</string>
+</resources>

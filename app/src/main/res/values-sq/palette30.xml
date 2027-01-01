@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Për veprime të shpejta, rrëshqitni dy gishta poshtë nga gjysma e sipërme e ekranit. Prekni një shkurtore më poshtë, pastaj shtypni Ctrl ose Alt me një shkronjë ose numër, ose shtypni një tast funksioni.</string>
+    <string name="key_conflict">Kjo shkurtore është në përdorim ose nuk mbështetet. Provoni një kombinim tjetër.</string>
+    <string name="key_reset">Rivendos shkurtoret e tastierës</string>
+    <string name="reach_mode">Modaliteti me një dorë</string>
+    <string name="all_results">Kërko “%1$s” në të gjithë skedarët</string>
+</resources>

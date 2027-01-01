@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Отваряне в раздели на редактора</string>
+  <string name="editor_add">Отваряне на друг файл</string>
+  <string name="editor_split">Разделяне на редактора</string>
+  <string name="editor_minimap">Миникарта</string>
+  <string name="editor_fold">Свиване на кода</string>
+  <string name="editor_unfold">Разгъване на всичко</string>
+  <string name="sqlite_open">Преглед на база данни SQLite</string>
+  <string name="sqlite_tables">Таблици</string>
+  <string name="sqlite_schema">Схема</string>
+  <string name="sqlite_empty">Няма редове</string>
+  <string name="git_open">Преглед на хранилище на Git</string>
+  <string name="git_status">Промени</string>
+  <string name="git_log">Комити</string>
+  <string name="git_clean">Няма локални промени</string>
+  <string name="git_staged">Подготвено за комит</string>
+  <string name="git_untracked">Непроследявано</string>
+  <string name="git_diff_limit">Промяната е твърде голяма за предварителен преглед.</string>
+</resources>

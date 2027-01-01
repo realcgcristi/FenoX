@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Fitxategien denbora-lerroa</string>
+    <string name="forecast_full">Biltegiratzea betetzeko aurreikusitako data</string>
+    <string name="forecast_minimum">Aurreikuspena egiteko, gutxienez 48 ordu hartzen dituzten 3 egunetan eskaneatu behar da.</string>
+    <string name="forecast_stable">Biltegiratze-erabilerak ez du etengabe gora egiten</string>
+    <string name="forecast_limit">Gehienez 90 eguneko eskaneatzeetan oinarrituta. Aurreikuspena erabileraren arabera aldatzen da.</string>
+</resources>

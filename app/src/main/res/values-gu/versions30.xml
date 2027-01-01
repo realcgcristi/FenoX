@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ફોલ્ડરના સ્નૅપશૉટ</string>
+  <string name="snapshot_save">સ્નૅપશૉટ</string>
+  <string name="version_save">હમણાં બૅકઅપ લો</string>
+  <string name="version_daily">દૈનિક બૅકઅપ · છેલ્લા ૭ રાખો</string>
+  <string name="version_help">«ઝડપી ક્રિયાઓ»માં ફોલ્ડર પસંદ કરો. સ્નૅપશૉટ દેખાતી ફાઇલો અને ફેરફારોની નોંધ રાખે છે. બૅકઅપ આ ડિવાઇસ પર ખાનગી કૉપિઓ પણ સાચવે છે. ઍપ અનઇન્સ્ટૉલ કરવાથી તે કાઢી નંખાય છે.</string>
+  <string name="version_delta">છેલ્લા સ્નૅપશૉટ પછીના ફેરફારો</string>
+  <string name="version_failed">ફોલ્ડર, પરવાનગીઓ અને ખાલી જગ્યા તપાસો.</string>
+  <string name="version_restore">કૉપિ પાછી મેળવો</string>
+</resources>

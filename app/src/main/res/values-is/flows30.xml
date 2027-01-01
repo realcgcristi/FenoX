@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Sjálfvirkar skráaraðgerðir</string>
+  <string name="automation_hint">Afritaðu nýjar og breyttar skrár úr einni möppu. Undirmöppum, földum skrám og skrám sem breytt var á síðustu mínútu er sleppt. Tímasettar aðgerðir færa aldrei frumrit eða skrifa yfir þau.</string>
+  <string name="automation_conflict">Veldu aðskildar möppur. Úttak tímasettrar aðgerðar má ekki berast til baka í aðra reglu.</string>
+  <string name="automation_run">Keyra núna</string>
+  <string name="automation_source">Upprunamappa</string>
+  <string name="automation_target">Úttaksmappa</string>
+  <string name="automation_preview">Fara yfir samsvaranir</string>
+  <string name="automation_save">Vista reglu</string>
+  <string name="shelf_title">Skráahilla</string>
+  <string name="shelf_add">Bæta á hillu</string>
+  <string name="shelf_hint">Safnaðu skrám úr mismunandi möppum til að nota síðar. Þegar þú tekur þær af hillunni haldast þær á sínum stað.</string>
+  <string name="receipts_export">Flytja út flutningsferil</string>
+</resources>

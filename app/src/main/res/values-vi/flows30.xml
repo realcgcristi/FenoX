@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Tự động hóa tác vụ tệp</string>
+  <string name="automation_hint">Sao chép tệp mới và tệp đã thay đổi từ một thư mục. Bỏ qua thư mục con, tệp ẩn và tệp thay đổi trong phút vừa qua. Tác vụ theo lịch không bao giờ di chuyển hoặc thay thế bản gốc.</string>
+  <string name="automation_conflict">Chọn các thư mục riêng biệt. Không thể dùng đầu ra của tác vụ theo lịch làm đầu vào của quy tắc khác.</string>
+  <string name="automation_run">Chạy ngay</string>
+  <string name="automation_source">Thư mục nguồn</string>
+  <string name="automation_target">Thư mục đích</string>
+  <string name="automation_preview">Xem các tệp phù hợp</string>
+  <string name="automation_save">Lưu quy tắc</string>
+  <string name="shelf_title">Kệ tệp</string>
+  <string name="shelf_add">Thêm vào kệ</string>
+  <string name="shelf_hint">Gom các tệp từ nhiều thư mục để dùng sau. Khi bạn gỡ tệp khỏi kệ, tệp vẫn ở nguyên vị trí.</string>
+  <string name="receipts_export">Xuất lịch sử chuyển tệp</string>
+</resources>

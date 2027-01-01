@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">បន្ថែមអត្ថបទចម្លងសំឡេងទៅការស្វែងរកទូទៅ</string>
+    <string name="index_remove">ដកអត្ថបទចម្លងចេញពីការស្វែងរក</string>
+    <string name="subtitle_open">កែចំណងជើងរងដែលត្រូវគ្នា</string>
+    <string name="subtitle_hint">រក្សាទុកច្បាប់ចម្លងអត្ថបទដែលអាចស្វែងរកបានលើឧបករណ៍នេះ។ សម្អាតលិបិក្រមឈ្មោះឯកសារ ដើម្បីដកអត្ថបទចម្លងទាំងអស់។</string>
+</resources>

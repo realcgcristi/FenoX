@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">ទូសុវត្ថិភាពដែលបានអ៊ិនគ្រីប</string>
+  <string name="vault_copy">ចម្លងទៅទូសុវត្ថិភាព</string>
+  <string name="vault_unlock">ដោះសោទូសុវត្ថិភាព</string>
+  <string name="vault_lock">ចាក់ទូសុវត្ថិភាព</string>
+  <string name="vault_info">ការចាក់សោអេក្រង់ការពារច្បាប់ចម្លងដែលបានអ៊ិនគ្រីបទាំងនេះ។ ឯកសារដើមនៅរក្សាទីតាំងដដែល។ សូមនាំចេញច្បាប់ចម្លងមុនពេលដកការចាក់សោអេក្រង់ សម្អាតទិន្នន័យកម្មវិធី ឬលុប FenoX ចេញ។</string>
+  <string name="vault_screen">ជាដំបូង សូមកំណត់ការចាក់សោអេក្រង់ដែលមានសុវត្ថិភាពក្នុងការកំណត់ Android។</string>
+  <string name="vault_failed">មិនអាចបើកទូសុវត្ថិភាព ឬបញ្ចប់ប្រតិបត្តិការនេះបានទេ។ សូមពិនិត្យការចាក់សោអេក្រង់ និងទំហំទំនេរ។</string>
+  <string name="vault_export">នាំចេញច្បាប់ចម្លងដែលមិនបានអ៊ិនគ្រីប</string>
+</resources>

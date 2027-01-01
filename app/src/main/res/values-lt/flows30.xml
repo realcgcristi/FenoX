@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Failų automatizavimas</string>
+  <string name="automation_hint">Kopijuokite naujus ir pakeistus failus iš vieno aplanko. Poaplankiai, paslėpti failai ir per paskutinę minutę pakeisti failai praleidžiami. Suplanuoti veiksmai niekada neperkelia ir nepakeičia originalų.</string>
+  <string name="automation_conflict">Pasirinkite atskirus aplankus. Suplanuoto veiksmo rezultatas negali būti grąžinamas kitai taisyklei.</string>
+  <string name="automation_run">Paleisti dabar</string>
+  <string name="automation_source">Šaltinio aplankas</string>
+  <string name="automation_target">Paskirties aplankas</string>
+  <string name="automation_preview">Peržiūrėti atitikmenis</string>
+  <string name="automation_save">Išsaugoti taisyklę</string>
+  <string name="shelf_title">Failų lentyna</string>
+  <string name="shelf_add">Pridėti į lentyną</string>
+  <string name="shelf_hint">Surinkite failus iš įvairių aplankų vėlesniam laikui. Pašalinus iš lentynos, failai lieka savo vietose.</string>
+  <string name="receipts_export">Eksportuoti perdavimo istoriją</string>
+</resources>

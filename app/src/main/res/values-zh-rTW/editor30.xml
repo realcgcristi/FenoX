@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">在編輯器分頁中開啟</string>
+  <string name="editor_add">開啟其他檔案</string>
+  <string name="editor_split">分割編輯器</string>
+  <string name="editor_minimap">縮圖</string>
+  <string name="editor_fold">摺疊程式碼</string>
+  <string name="editor_unfold">全部展開</string>
+  <string name="sqlite_open">瀏覽 SQLite 資料庫</string>
+  <string name="sqlite_tables">資料表</string>
+  <string name="sqlite_schema">結構描述</string>
+  <string name="sqlite_empty">沒有資料列</string>
+  <string name="git_open">檢視 Git 存放庫</string>
+  <string name="git_status">變更</string>
+  <string name="git_log">提交記錄</string>
+  <string name="git_clean">沒有本機變更</string>
+  <string name="git_staged">已暫存</string>
+  <string name="git_untracked">未追蹤</string>
+  <string name="git_diff_limit">這項變更太大，無法預覽。</string>
+</resources>

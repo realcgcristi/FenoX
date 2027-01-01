@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Editor de teme</string>
+    <string name="style_preview">Încearcă tema</string>
+    <string name="style_import">Importă tema</string>
+    <string name="style_export">Exportă tema</string>
+    <string name="style_file_error">Nu pot deschide sau salva tema. Verifică fișierul și încearcă din nou.</string>
+</resources>

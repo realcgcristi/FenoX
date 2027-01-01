@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Vula kumathebhu esihleli</string>
+  <string name="editor_add">Vula elinye ifayela</string>
+  <string name="editor_split">Hlukanisa isihleli</string>
+  <string name="editor_minimap">Imephu encane</string>
+  <string name="editor_fold">Goqa ikhodi</string>
+  <string name="editor_unfold">Nweba konke</string>
+  <string name="sqlite_open">Phequlula isizindalwazi se-SQLite</string>
+  <string name="sqlite_tables">Amathebula</string>
+  <string name="sqlite_schema">Isakhiwo</string>
+  <string name="sqlite_empty">Ayikho imigqa</string>
+  <string name="git_open">Buka inqolobane ye-Git</string>
+  <string name="git_status">Izinguquko</string>
+  <string name="git_log">Ama-commit</string>
+  <string name="git_clean">Azikho izinguquko zasendaweni</string>
+  <string name="git_staged">Kulungele i-commit</string>
+  <string name="git_untracked">Akulandelelwa</string>
+  <string name="git_diff_limit">Lolu shintsho lukhulu kakhulu ukuthi lungabukwa kuqala.</string>
+</resources>

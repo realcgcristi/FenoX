@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Ֆայլերի ժամանակագիծ</string>
+    <string name="forecast_full">Հիշողության լցվելու մոտավոր ամսաթիվը</string>
+    <string name="forecast_minimum">Կանխատեսման համար անհրաժեշտ է սկանավորել 3 տարբեր օրերի ընթացքում՝ ընդգրկելով առնվազն 48 ժամ։</string>
+    <string name="forecast_stable">Հիշողության օգտագործումը կայուն չի աճում</string>
+    <string name="forecast_limit">Հիմնված է մինչև 90 օրվա սկանավորումների վրա։ Գնահատականը փոխվում է ըստ օգտագործման։</string>
+</resources>

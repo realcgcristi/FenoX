@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">සංස්කාරක ටැබ්වල විවෘත කරන්න</string>
+  <string name="editor_add">වෙනත් ගොනුවක් විවෘත කරන්න</string>
+  <string name="editor_split">සංස්කාරකය බෙදන්න</string>
+  <string name="editor_minimap">කුඩා සිතියම</string>
+  <string name="editor_fold">කේතය හකුළන්න</string>
+  <string name="editor_unfold">සියල්ල දිගහරින්න</string>
+  <string name="sqlite_open">SQLite දත්ත සමුදාය පිරික්සන්න</string>
+  <string name="sqlite_tables">වගු</string>
+  <string name="sqlite_schema">ව්‍යුහය</string>
+  <string name="sqlite_empty">පේළි නැත</string>
+  <string name="git_open">Git ගබඩාව බලන්න</string>
+  <string name="git_status">වෙනස්කම්</string>
+  <string name="git_log">කමිට්</string>
+  <string name="git_clean">දේශීය වෙනස්කම් නැත</string>
+  <string name="git_staged">කමිට් කිරීමට සූදානම්</string>
+  <string name="git_untracked">හඹා නොයයි</string>
+  <string name="git_diff_limit">මෙම වෙනස පෙරදසුනක් පෙන්වීමට තරම් විශාල වැඩිය.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Lecteur de documents</string>
+    <string name="document_limit">Ce document est trop volumineux pour en afficher un aperçu.</string>
+    <string name="document_header">Garder la première ligne comme en-tête</string>
+    <string name="pdf_forms">Remplir des formulaires</string>
+    <string name="pdf_no_forms">Ce PDF ne contient aucun champ modifiable pris en charge.</string>
+    <string name="pdf_redaction">Caviarder le PDF</string>
+    <string name="pdf_redact_hint">Faites glisser votre doigt sur les zones sensibles. La copie contient seulement des images des pages où les zones marquées sont définitivement masquées en noir.</string>
+    <string name="scan_cleanup">Nettoyer la numérisation</string>
+    <string name="scan_shadows">Supprimer les ombres</string>
+    <string name="scan_ink">Noir et blanc</string>
+    <string name="scan_all">Appliquer ce filtre à toutes les pages</string>
+</resources>

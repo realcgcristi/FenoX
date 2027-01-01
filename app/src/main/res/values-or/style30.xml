@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">ଥିମ୍ ଏଡିଟର୍</string>
+    <string name="style_preview">ଏହି ଥିମ୍ ଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="style_import">ଥିମ୍ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ</string>
+    <string name="style_export">ଥିମ୍ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ</string>
+    <string name="style_file_error">ଥିମ୍ ଖୋଲି କିମ୍ବା ସେଭ୍ କରିହେଲା ନାହିଁ। ଫାଇଲ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+</resources>

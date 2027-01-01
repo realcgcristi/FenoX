@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">文件閱讀器</string>
+    <string name="document_limit">此文件太大，無法預覽。</string>
+    <string name="document_header">保留第一列作為標題</string>
+    <string name="pdf_forms">填寫表格</string>
+    <string name="pdf_no_forms">此 PDF 沒有支援編輯的欄位。</string>
+    <string name="pdf_redaction">遮蓋 PDF 內容</string>
+    <string name="pdf_redact_hint">在敏感範圍上拖曳。副本只包含各頁的影像，標記的範圍會以黑色永久遮蓋。</string>
+    <string name="scan_cleanup">清理掃描影像</string>
+    <string name="scan_shadows">移除陰影</string>
+    <string name="scan_ink">黑白</string>
+    <string name="scan_all">將此濾鏡套用至所有頁面</string>
+</resources>

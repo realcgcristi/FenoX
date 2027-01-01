@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Sürətli əməliyyatlar üçün ekranın yuxarı yarısından iki barmağınızla aşağı sürüşdürün. Aşağıda qısayola toxunun, sonra Ctrl və ya Alt ilə hərf və ya rəqəmə, yaxud funksiya düyməsinə basın.</string>
+    <string name="key_conflict">Qısayol artıq istifadə olunur və ya dəstəklənmir. Başqa kombinasiya sınayın.</string>
+    <string name="key_reset">Klaviatura qısayollarını sıfırla</string>
+    <string name="reach_mode">Tək əl rejimi</string>
+    <string name="all_results">Bütün fayllarda “%1$s” axtar</string>
+</resources>

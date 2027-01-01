@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ບັນທຶກເຟຣມ</string>
+    <string name="video_gif">GIF ເຄື່ອນໄຫວ</string>
+    <string name="video_sheet">ແຜ່ນຮູບຕົວຢ່າງ</string>
+    <string name="video_similar">ວິດີໂອທີ່ຄ້າຍກັນ</string>
+    <string name="video_sample">ປຽບທຽບເຟຣມ</string>
+    <string name="video_review">ກວດເບິ່ງວິດີໂອເຫຼົ່ານີ້ກ່ອນລຶບສິ່ງໃດໜຶ່ງ</string>
+    <string name="video_frames">ເຟຣມ</string>
+    <string name="video_rate">ເຟຣມຕໍ່ວິນາທີ</string>
+    <string name="concept_search">ຄົ້ນຫາຕາມຄວາມໝາຍ</string>
+    <string name="concept_index">ສ້າງດັດຊະນີໂຟນເດີ</string>
+    <string name="concept_help">ຊອກຫາຮູບ ແລະ ຂໍ້ຄວາມຕາມຫົວຂໍ້. ດັດຊະນີຈະຢູ່ໃນອຸປະກອນນີ້.</string>
+</resources>

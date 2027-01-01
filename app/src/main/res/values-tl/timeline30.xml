@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Timeline ng mga file</string>
+    <string name="forecast_full">Tinatayang petsa ng pagkapuno</string>
+    <string name="forecast_minimum">Kailangan ng mga pag-scan sa 3 araw sa loob ng hindi bababa sa 48 oras para makagawa ng pagtataya.</string>
+    <string name="forecast_stable">Hindi tuloy-tuloy ang pagtaas ng paggamit ng storage</string>
+    <string name="forecast_limit">Batay sa hanggang 90 araw ng mga pag-scan. Nagbabago ang pagtataya ayon sa paggamit.</string>
+</resources>

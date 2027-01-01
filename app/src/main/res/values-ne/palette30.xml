@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">द्रुत कार्यहरूका लागि स्क्रिनको माथिल्लो आधा भागबाट दुई औँलाले तल स्वाइप गर्नुहोस्। तलको सर्टकटमा ट्याप गरेर Ctrl वा Alt सँग अक्षर वा अङ्क थिच्नुहोस् वा फङ्सन की थिच्नुहोस्।</string>
+    <string name="key_conflict">यो सर्टकट प्रयोगमा छ वा समर्थित छैन। अर्को संयोजन प्रयोग गर्नुहोस्।</string>
+    <string name="key_reset">किबोर्ड सर्टकट रिसेट गर्नुहोस्</string>
+    <string name="reach_mode">एक हातले चलाउने मोड</string>
+    <string name="all_results">सबै फाइलमा “%1$s” खोज्नुहोस्</string>
+</resources>

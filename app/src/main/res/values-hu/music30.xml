@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Hangszínszabályzó és A-B ismétlés</string>
+    <string name="eq_none">Ehhez a hangmunkamenethez nincs hangszínszabályzó. Indítsd el a lejátszást, vagy próbálj másik kimenetet.</string>
+    <string name="gain_reduce">ReplayGain · hangos számok halkítása</string>
+    <string name="waveform">Hullámforma</string>
+    <string name="waveform_error">A felvétel hullámformája nem olvasható.</string>
+    <string name="subtitle_time">Feliratok időzítése másodpercben</string>
+</resources>

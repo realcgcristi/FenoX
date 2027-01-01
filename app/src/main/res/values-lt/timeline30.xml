@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Failų laiko juosta</string>
+    <string name="forecast_full">Numatoma užsipildymo data</string>
+    <string name="forecast_minimum">Prognozei reikia skenavimų 3 skirtingomis dienomis per bent 48 valandas.</string>
+    <string name="forecast_stable">Naudojama saugyklos vieta nuolat nedidėja</string>
+    <string name="forecast_limit">Pagal ne daugiau kaip 90 dienų skenavimus. Prognozė kinta priklausomai nuo naudojimo.</string>
+</resources>

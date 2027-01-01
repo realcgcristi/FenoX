@@ -1,0 +1,4 @@
+<resources>
+    <string name="compare_files">比较文件</string>
+    <string name="metadata_inspector">查看元数据</string>
+</resources>

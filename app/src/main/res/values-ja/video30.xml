@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">フレームを保存</string>
+    <string name="video_gif">アニメーション GIF</string>
+    <string name="video_sheet">コンタクトシート</string>
+    <string name="video_similar">似ている動画</string>
+    <string name="video_sample">フレームを比較</string>
+    <string name="video_review">削除する前にこれらの動画を確認してください</string>
+    <string name="video_frames">フレーム</string>
+    <string name="video_rate">1 秒あたりのフレーム数</string>
+    <string name="concept_search">意味で検索</string>
+    <string name="concept_index">フォルダのインデックスを作成</string>
+    <string name="concept_help">トピック別に写真やテキストを検索できます。インデックスはこのデバイスに保存されます。</string>
+</resources>

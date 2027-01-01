@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">የፋይሎች የጊዜ መስመር</string>
+    <string name="forecast_full">ማከማቻው የሚሞላበት ግምታዊ ቀን</string>
+    <string name="forecast_minimum">ለትንበያ ቢያንስ 48 ሰዓታትን የሚሸፍኑ በ3 የተለያዩ ቀናት የተደረጉ ቅኝቶች ያስፈልጋሉ።</string>
+    <string name="forecast_stable">የማከማቻ አጠቃቀም ያለማቋረጥ እየጨመረ አይደለም</string>
+    <string name="forecast_limit">እስከ 90 ቀናት ባሉ ቅኝቶች ላይ የተመሠረተ ነው። ግምቱ እንደ አጠቃቀሙ ይለወጣል።</string>
+</resources>

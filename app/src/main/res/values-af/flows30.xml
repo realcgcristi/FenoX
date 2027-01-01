@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Lêeroutomatisering</string>
+  <string name="automation_hint">Kopieer nuwe en gewysigde lêers uit een vouer. Subvouers, versteekte lêers en lêers wat in die afgelope minuut verander het, word oorgeslaan. Geskeduleerde handelinge skuif of vervang nooit die oorspronklikes nie.</string>
+  <string name="automation_conflict">Kies aparte vouers. Geskeduleerde handelinge mag nie hul uitvoer na \'n ander reël terugvoer nie.</string>
+  <string name="automation_run">Voer nou uit</string>
+  <string name="automation_source">Bronvouer</string>
+  <string name="automation_target">Uitvoervouer</string>
+  <string name="automation_preview">Gaan treffers na</string>
+  <string name="automation_save">Stoor reël</string>
+  <string name="shelf_title">Lêerrak</string>
+  <string name="shelf_add">Voeg by rak</string>
+  <string name="shelf_hint">Hou lêers uit verskillende vouers bymekaar vir later. As jy hulle van die rak verwyder, bly die lêers waar hulle is.</string>
+  <string name="receipts_export">Voer oordraggeskiedenis uit</string>
+</resources>

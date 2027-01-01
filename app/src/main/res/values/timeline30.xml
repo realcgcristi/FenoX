@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">File timeline</string>
+    <string name="forecast_full">Estimated full date</string>
+    <string name="forecast_minimum">A forecast needs scans on 3 days spanning at least 48 hours.</string>
+    <string name="forecast_stable">No sustained growth in storage use</string>
+    <string name="forecast_limit">Based on up to 90 days of scans. The estimate changes with usage.</string>
+</resources>

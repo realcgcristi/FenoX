@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ફાઇલ ખોલતી ઍપ</string>
+  <string name="handler_always">.%1$s ફાઇલો હંમેશાં આ ઍપ વડે ખોલો</string>
+  <string name="handler_type">MIME પ્રકાર</string>
+  <string name="handler_help">અન્ય ફાઇલ પ્રકારો માટે ઇન્સ્ટૉલ કરેલી Android ઍપ વાપરો. ફક્ત તમે ખોલેલી ફાઇલ જ વાંચવાની મંજૂરી સાથે શેર થાય છે.</string>
+  <string name="drag_tip">પસંદ કરેલી આઇટમની સંખ્યા દબાવી રાખીને ફોલ્ડર અથવા ટૅબ પર ખેંચો. ખોલવા માટે થોડી વાર થોભો. નજીકનાં ફોલ્ડર જોવા પાથનો કોઈ ભાગ દબાવી રાખો.</string>
+</resources>

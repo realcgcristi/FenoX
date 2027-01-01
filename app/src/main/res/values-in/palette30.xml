@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Usap ke bawah dengan dua jari dari separuh atas layar untuk membuka tindakan cepat. Ketuk pintasan di bawah, lalu tekan Ctrl atau Alt beserta huruf atau angka, atau tekan tombol fungsi.</string>
+    <string name="key_conflict">Pintasan ini sudah digunakan atau tidak didukung. Coba kombinasi lain.</string>
+    <string name="key_reset">Reset pintasan keyboard</string>
+    <string name="reach_mode">Mode satu tangan</string>
+    <string name="all_results">Cari “%1$s” di semua file</string>
+</resources>

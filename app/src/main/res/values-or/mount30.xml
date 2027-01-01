@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">ମାଉଣ୍ଟ ହୋଇଥିବା ଆର୍କାଇଭ୍</string>
+  <string name="mount_archive">Android ଫାଇଲ୍ ପିକରରେ ମାଉଣ୍ଟ କରନ୍ତୁ</string>
+  <string name="mount_hint">ଏନକ୍ରିପ୍ଟ ହୋଇନଥିବା ଗୋଟିଏ ଆର୍କାଇଭ୍‌କୁ Android ଫାଇଲ୍ ପିକରରେ କେବଳ ପଢ଼ିହେଉଥିବା ଫୋଲ୍ଡର ଭାବେ ଦେଖାନ୍ତୁ। ଆପଣ ଖୋଲୁଥିବା ଫାଇଲଗୁଡ଼ିକ ହିଁ ବାହାର କରାଯାଏ। ଏଠାରେ ଯେକୌଣସି ସମୟରେ ଅନମାଉଣ୍ଟ କରିପାରିବେ।</string>
+  <string name="unmount_archive">ଅନମାଉଣ୍ଟ କରନ୍ତୁ</string>
+</resources>

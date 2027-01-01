@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Para ver as accións rápidas, desliza dous dedos cara abaixo desde a metade superior da pantalla. Toca un atallo abaixo e preme Ctrl ou Alt cunha letra ou un número, ou preme unha tecla de función.</string>
+    <string name="key_conflict">O atallo xa está en uso ou non é compatible. Proba outra combinación.</string>
+    <string name="key_reset">Restablecer atallos de teclado</string>
+    <string name="reach_mode">Modo dunha man</string>
+    <string name="all_results">Buscar «%1$s» en todos os ficheiros</string>
+</resources>

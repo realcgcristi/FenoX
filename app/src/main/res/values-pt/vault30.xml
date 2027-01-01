@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Cofre criptografado</string>
+  <string name="vault_copy">Copiar para o cofre</string>
+  <string name="vault_unlock">Desbloquear cofre</string>
+  <string name="vault_lock">Bloquear cofre</string>
+  <string name="vault_info">O bloqueio de tela protege estas cópias criptografadas. Os originais ficam onde estão. Exporte uma cópia antes de remover o bloqueio de tela, limpar os dados do app ou desinstalar o FenoX.</string>
+  <string name="vault_screen">Primeiro, configure um bloqueio de tela seguro nas configurações do Android.</string>
+  <string name="vault_failed">Não foi possível abrir o cofre ou concluir a operação. Confira o bloqueio de tela e o espaço disponível.</string>
+  <string name="vault_export">Exportar cópia sem criptografia</string>
+</resources>

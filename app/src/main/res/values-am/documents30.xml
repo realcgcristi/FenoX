@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">የሰነድ አንባቢ</string>
+    <string name="document_limit">ይህ ሰነድ ቅድመ እይታ ለማሳየት በጣም ትልቅ ነው።</string>
+    <string name="document_header">የመጀመሪያውን ረድፍ እንደ ራስጌ አቆይ</string>
+    <string name="pdf_forms">ቅጾችን ሙላ</string>
+    <string name="pdf_no_forms">በዚህ PDF ውስጥ ሊስተካከሉ የሚችሉ የሚደገፉ መስኮች የሉም።</string>
+    <string name="pdf_redaction">የPDF ክፍሎችን ደብቅ</string>
+    <string name="pdf_redact_hint">ሚስጥራዊ በሆኑ ቦታዎች ላይ ይጎትቱ። ቅጂው የገጾቹን ምስሎች ብቻ ይይዛል። የተመረጡት ቦታዎች በቋሚነት በጥቁር ይሸፈናሉ።</string>
+    <string name="scan_cleanup">ቅኝቱን አጽዳ</string>
+    <string name="scan_shadows">ጥላዎችን አስወግድ</string>
+    <string name="scan_ink">ጥቁር እና ነጭ</string>
+    <string name="scan_all">ይህን ማጣሪያ በሁሉም ገጾች ላይ ተግብር</string>
+</resources>

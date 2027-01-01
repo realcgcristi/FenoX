@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Equalizer at pag-ulit ng A-B</string>
+    <string name="eq_none">Walang available na equalizer para sa audio session na ito. Simulan ang pag-play o sumubok ng ibang output.</string>
+    <string name="gain_reduce">ReplayGain · hinaan ang mga track na masyadong malakas</string>
+    <string name="waveform">Waveform</string>
+    <string name="waveform_error">Hindi mabasa ang waveform ng recording na ito.</string>
+    <string name="subtitle_time">Oras ng mga subtitle sa segundo</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">לפעולות מהירות, יש להחליק בשתי אצבעות למטה מהחצי העליון של המסך. יש להקיש על קיצור דרך למטה ואז ללחוץ על Ctrl או Alt עם אות או ספרה, או על מקש פונקציה.</string>
+    <string name="key_conflict">קיצור הדרך תפוס או לא נתמך. כדאי לנסות צירוף אחר.</string>
+    <string name="key_reset">איפוס קיצורי מקשים</string>
+    <string name="reach_mode">מצב יד אחת</string>
+    <string name="all_results">חיפוש „%1$s” בכל הקבצים</string>
+</resources>

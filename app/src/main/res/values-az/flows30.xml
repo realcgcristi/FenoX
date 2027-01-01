@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Faylların avtomatlaşdırılması</string>
+  <string name="automation_hint">Bir qovluqdakı yeni və dəyişdirilmiş faylları kopyalayın. Alt qovluqlar, gizli fayllar və son dəqiqədə dəyişmiş fayllar ötürülür. Planlı əməliyyatlar orijinalları heç vaxt köçürmür və ya əvəz etmir.</string>
+  <string name="automation_conflict">Ayrı qovluqlar seçin. Planlı əməliyyatın nəticəsi başqa qaydaya geri ötürülə bilməz.</string>
+  <string name="automation_run">İndi işə sal</string>
+  <string name="automation_source">Mənbə qovluğu</string>
+  <string name="automation_target">Çıxış qovluğu</string>
+  <string name="automation_preview">Uyğun faylları nəzərdən keçir</string>
+  <string name="automation_save">Qaydanı saxla</string>
+  <string name="shelf_title">Fayl rəfi</string>
+  <string name="shelf_add">Rəfə əlavə et</string>
+  <string name="shelf_hint">Müxtəlif qovluqlardakı faylları sonradan istifadə etmək üçün bir yerdə saxlayın. Rəfdən çıxarsanız, fayllar öz yerlərində qalacaq.</string>
+  <string name="receipts_export">Ötürmə tarixçəsini ixrac et</string>
+</resources>

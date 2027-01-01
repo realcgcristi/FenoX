@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Mappa pillanatképei</string>
+  <string name="snapshot_save">Pillanatkép</string>
+  <string name="version_save">Biztonsági mentés most</string>
+  <string name="version_daily">Napi mentés · utolsó 7 megőrzése</string>
+  <string name="version_help">Válassz mappát a „Gyorsműveletek” részben. A pillanatképek a látható fájlokat és a változásokat követik. A mentések privát másolatokat is tárolnak ezen az eszközön. Az alkalmazás eltávolítása törli őket.</string>
+  <string name="version_delta">Változások az előző pillanatkép óta</string>
+  <string name="version_failed">Ellenőrizd a mappát, az engedélyeket és a szabad helyet.</string>
+  <string name="version_restore">Másolat visszaállítása</string>
+</resources>

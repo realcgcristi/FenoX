@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Еквалайзер і повтор A-B</string>
+    <string name="eq_none">Еквалайзер недоступний для цього аудіосеансу. Почніть відтворення або виберіть інший аудіовихід.</string>
+    <string name="gain_reduce">ReplayGain · зменшувати гучність надто гучних композицій</string>
+    <string name="waveform">Форма хвилі</string>
+    <string name="waveform_error">Не вдалося прочитати форму хвилі цього запису.</string>
+    <string name="subtitle_time">Час показу субтитрів у секундах</string>
+</resources>

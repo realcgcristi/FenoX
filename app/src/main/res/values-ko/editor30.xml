@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">편집기 탭에서 열기</string>
+  <string name="editor_add">다른 파일 열기</string>
+  <string name="editor_split">편집기 분할</string>
+  <string name="editor_minimap">미니맵</string>
+  <string name="editor_fold">코드 접기</string>
+  <string name="editor_unfold">모두 펼치기</string>
+  <string name="sqlite_open">SQLite 데이터베이스 탐색</string>
+  <string name="sqlite_tables">테이블</string>
+  <string name="sqlite_schema">스키마</string>
+  <string name="sqlite_empty">행 없음</string>
+  <string name="git_open">Git 저장소 보기</string>
+  <string name="git_status">변경 사항</string>
+  <string name="git_log">커밋</string>
+  <string name="git_clean">로컬 변경 사항 없음</string>
+  <string name="git_staged">스테이징됨</string>
+  <string name="git_untracked">추적되지 않음</string>
+  <string name="git_diff_limit">변경 내용이 너무 커서 미리 볼 수 없습니다.</string>
+</resources>

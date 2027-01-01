@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Gekoppelde argiewe</string>
+  <string name="mount_archive">Koppel in Android se lêerkieser</string>
+  <string name="mount_hint">Stel een ongeënkripteerde argief as ’n leesalleen-vouer in Android se lêerkieser beskikbaar. Net die lêers wat jy oopmaak, word uitgepak. Ontkoppel dit enige tyd hier.</string>
+  <string name="unmount_archive">Ontkoppel</string>
+</resources>

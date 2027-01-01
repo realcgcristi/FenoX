@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Caja fuerte cifrada</string>
+  <string name="vault_copy">Copiar a la caja fuerte</string>
+  <string name="vault_unlock">Desbloquear caja fuerte</string>
+  <string name="vault_lock">Bloquear caja fuerte</string>
+  <string name="vault_info">El bloqueo de pantalla protege estas copias cifradas. Los originales se quedan donde están. Exporta una copia antes de quitar el bloqueo de pantalla, borrar los datos de la aplicación o desinstalar FenoX.</string>
+  <string name="vault_screen">Primero configura un bloqueo de pantalla seguro en los ajustes de Android.</string>
+  <string name="vault_failed">No se ha podido abrir la caja fuerte o completar la operación. Comprueba el bloqueo de pantalla y el espacio disponible.</string>
+  <string name="vault_export">Exportar copia sin cifrar</string>
+</resources>

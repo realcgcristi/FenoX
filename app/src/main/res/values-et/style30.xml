@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Teemaredaktor</string>
+    <string name="style_preview">Proovi seda teemat</string>
+    <string name="style_import">Impordi teema</string>
+    <string name="style_export">Ekspordi teema</string>
+    <string name="style_file_error">Teemat ei saanud avada või salvestada. Kontrolli faili ja proovi uuesti.</string>
+</resources>

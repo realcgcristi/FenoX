@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Svep nedåt med två fingrar från skärmens övre halva för att visa snabbåtgärder. Tryck på ett kortkommando nedan och tryck sedan på Ctrl eller Alt tillsammans med en bokstav eller siffra, eller på en funktionstangent.</string>
+    <string name="key_conflict">Kortkommandot används redan eller stöds inte. Prova en annan kombination.</string>
+    <string name="key_reset">Återställ kortkommandon</string>
+    <string name="reach_mode">Enhandsläge</string>
+    <string name="all_results">Sök efter ”%1$s” i alla filer</string>
+</resources>

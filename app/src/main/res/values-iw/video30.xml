@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">שמירת פריים</string>
+    <string name="video_gif">GIF מונפש</string>
+    <string name="video_sheet">גיליון תמונות ממוזערות</string>
+    <string name="video_similar">סרטונים דומים</string>
+    <string name="video_sample">השוואת פריימים</string>
+    <string name="video_review">כדאי לבדוק את הסרטונים האלה לפני שמסירים משהו</string>
+    <string name="video_frames">פריימים</string>
+    <string name="video_rate">פריימים בשנייה</string>
+    <string name="concept_search">חיפוש לפי משמעות</string>
+    <string name="concept_index">הוספת תיקייה לאינדקס</string>
+    <string name="concept_help">אפשר למצוא תמונות וטקסט לפי נושא. האינדקס נשאר במכשיר הזה.</string>
+</resources>

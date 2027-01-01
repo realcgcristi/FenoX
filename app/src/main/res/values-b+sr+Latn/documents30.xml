@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Čitač dokumenata</string>
+    <string name="document_limit">Dokument je prevelik za pregled.</string>
+    <string name="document_header">Zadrži prvi red kao zaglavlje</string>
+    <string name="pdf_forms">Popuni obrasce</string>
+    <string name="pdf_no_forms">Ovaj PDF nema podržana polja za uređivanje.</string>
+    <string name="pdf_redaction">Zacrni delove PDF-a</string>
+    <string name="pdf_redact_hint">Prevucite preko osetljivih delova. Kopija sadrži samo slike stranica sa trajno zacrnjenim označenim delovima.</string>
+    <string name="scan_cleanup">Očisti sken</string>
+    <string name="scan_shadows">Ukloni senke</string>
+    <string name="scan_ink">Crno-belo</string>
+    <string name="scan_all">Primeni ovaj filter na sve stranice</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Tambahkan transkrip ke penelusuran global</string>
+    <string name="index_remove">Hapus transkrip dari penelusuran</string>
+    <string name="subtitle_open">Edit subtitel yang sesuai</string>
+    <string name="subtitle_hint">Simpan salinan teks yang dapat ditelusuri di perangkat ini. Hapus indeks nama file untuk menghapus semua transkrip.</string>
+</resources>

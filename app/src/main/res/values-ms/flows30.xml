@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automasi fail</string>
+  <string name="automation_hint">Salin fail baharu dan yang berubah daripada satu folder. Subfolder, fail tersembunyi dan fail yang berubah dalam minit terakhir dilangkau. Tindakan berjadual tidak pernah mengalihkan atau menggantikan fail asal.</string>
+  <string name="automation_conflict">Pilih folder berasingan. Hasil tindakan berjadual tidak boleh disalurkan semula kepada peraturan lain.</string>
+  <string name="automation_run">Jalankan sekarang</string>
+  <string name="automation_source">Folder sumber</string>
+  <string name="automation_target">Folder output</string>
+  <string name="automation_preview">Semak padanan</string>
+  <string name="automation_save">Simpan peraturan</string>
+  <string name="shelf_title">Rak fail</string>
+  <string name="shelf_add">Tambahkan pada rak</string>
+  <string name="shelf_hint">Kumpulkan fail daripada folder berlainan untuk digunakan kemudian. Apabila dialih keluar daripada rak, fail kekal di tempat asalnya.</string>
+  <string name="receipts_export">Eksport sejarah pemindahan</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">保存帧</string>
+    <string name="video_gif">GIF 动图</string>
+    <string name="video_sheet">缩略图集</string>
+    <string name="video_similar">相似视频</string>
+    <string name="video_sample">对比画面</string>
+    <string name="video_review">移除任何内容前，请先检查这些视频</string>
+    <string name="video_frames">帧数</string>
+    <string name="video_rate">每秒帧数</string>
+    <string name="concept_search">语义搜索</string>
+    <string name="concept_index">为文件夹建立索引</string>
+    <string name="concept_help">按主题查找照片和文本。索引只保存在此设备上。</string>
+</resources>

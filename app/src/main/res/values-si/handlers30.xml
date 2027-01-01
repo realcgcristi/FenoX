@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ගොනු විවෘත කරන යෙදුම්</string>
+  <string name="handler_always">.%1$s ගොනු සැමවිටම මෙම යෙදුමෙන් විවෘත කරන්න</string>
+  <string name="handler_type">MIME වර්ගය</string>
+  <string name="handler_help">වෙනත් ගොනු වර්ග සඳහා ස්ථාපිත Android යෙදුම් භාවිත කරන්න. ඔබ විවෘත කරන ගොනුව පමණක් කියවීමේ අවසරය සමඟ බෙදා ගනී.</string>
+  <string name="drag_tip">තෝරාගත් ගණන ඔබා අල්ලා ෆෝල්ඩරයක් හෝ ටැබයක් මතට අදින්න. විවෘත කිරීමට මඳක් රැඳෙන්න. අසල ෆෝල්ඩර බැලීමට මාර්ගයේ කොටසක් ඔබා අල්ලා සිටින්න.</string>
+</resources>

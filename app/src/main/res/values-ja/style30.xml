@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">テーマ エディタ</string>
+    <string name="style_preview">このテーマを試す</string>
+    <string name="style_import">テーマをインポート</string>
+    <string name="style_export">テーマをエクスポート</string>
+    <string name="style_file_error">テーマを開くか保存することができませんでした。ファイルを確認してもう一度お試しください。</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Pag-automate ng mga file</string>
+  <string name="automation_hint">Kopyahin ang mga bago at nabagong file mula sa isang folder. Nilalaktawan ang mga subfolder, nakatagong file at file na binago sa nakaraang minuto. Hindi kailanman inililipat o pinapalitan ng mga nakaiskedyul na pagkilos ang mga orihinal.</string>
+  <string name="automation_conflict">Pumili ng magkahiwalay na folder. Hindi puwedeng gamiting input ng ibang panuntunan ang output ng nakaiskedyul na pagkilos.</string>
+  <string name="automation_run">Patakbuhin ngayon</string>
+  <string name="automation_source">Pinagmulang folder</string>
+  <string name="automation_target">Patutunguhang folder</string>
+  <string name="automation_preview">Suriin ang mga tugma</string>
+  <string name="automation_save">I-save ang panuntunan</string>
+  <string name="shelf_title">Istante ng mga file</string>
+  <string name="shelf_add">Idagdag sa istante</string>
+  <string name="shelf_hint">Pagsama-samahin ang mga file mula sa iba’t ibang folder para sa susunod. Kapag inalis sa istante, mananatili ang mga file sa kanilang lokasyon.</string>
+  <string name="receipts_export">I-export ang kasaysayan ng paglilipat</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Запазване на кадър</string>
+    <string name="video_gif">Анимиран GIF</string>
+    <string name="video_sheet">Лист с миниатюри</string>
+    <string name="video_similar">Подобни видеоклипове</string>
+    <string name="video_sample">Сравняване на кадри</string>
+    <string name="video_review">Прегледайте тези видеоклипове, преди да премахнете нещо</string>
+    <string name="video_frames">Кадри</string>
+    <string name="video_rate">Кадри в секунда</string>
+    <string name="concept_search">Търсене по смисъл</string>
+    <string name="concept_index">Индексиране на папка</string>
+    <string name="concept_help">Намирайте снимки и текст по тема. Индексът остава на това устройство.</string>
+</resources>

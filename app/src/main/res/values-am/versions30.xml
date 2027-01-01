@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">የአቃፊ ሁኔታ ቅጂዎች</string>
+  <string name="snapshot_save">የሁኔታ ቅጂ</string>
+  <string name="version_save">አሁን ምትኬ ፍጠር</string>
+  <string name="version_daily">ዕለታዊ ምትኬ · የመጨረሻዎቹን 7 አቆይ</string>
+  <string name="version_help">ከ«ፈጣን እርምጃዎች» ውስጥ አቃፊ ይምረጡ። የሁኔታ ቅጂዎች የሚታዩ ፋይሎችንና ለውጦችን ይከታተላሉ። ምትኬዎች የግል ቅጂዎችንም በዚህ መሣሪያ ላይ ያስቀምጣሉ። መተግበሪያውን ሲያራግፉ ይሰረዛሉ።</string>
+  <string name="version_delta">ካለፈው ቅጂ ጀምሮ የተደረጉ ለውጦች</string>
+  <string name="version_failed">አቃፊውን፣ ፈቃዶችንና ነፃ ቦታውን ያረጋግጡ።</string>
+  <string name="version_restore">ቅጂ ወደነበረበት መልስ</string>
+</resources>

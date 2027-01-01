@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">कागजात रिडर</string>
+    <string name="document_limit">यो कागजात पूर्वावलोकन गर्न निकै ठूलो छ।</string>
+    <string name="document_header">पहिलो पङ्क्तिलाई शीर्षकका रूपमा राख्नुहोस्</string>
+    <string name="pdf_forms">फारामहरू भर्नुहोस्</string>
+    <string name="pdf_no_forms">यो PDF मा सम्पादन गर्न मिल्ने कुनै पनि समर्थित फिल्ड छैन।</string>
+    <string name="pdf_redaction">PDF का जानकारी छोप्नुहोस्</string>
+    <string name="pdf_redact_hint">संवेदनशील भागमा औँला तान्नुहोस्। प्रतिलिपिमा पृष्ठका तस्बिर मात्र रहनेछन् र चिन्ह लगाइएका भाग स्थायी रूपमा कालो बनाइनेछन्।</string>
+    <string name="scan_cleanup">स्क्यान सफा गर्नुहोस्</string>
+    <string name="scan_shadows">छाया हटाउनुहोस्</string>
+    <string name="scan_ink">श्यामश्वेत</string>
+    <string name="scan_all">यो फिल्टर सबै पृष्ठमा लागू गर्नुहोस्</string>
+</resources>

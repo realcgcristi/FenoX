@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ファイルを開くアプリ</string>
+  <string name="handler_always">.%1$s ファイルを常にこのアプリで開く</string>
+  <string name="handler_type">MIME タイプ</string>
+  <string name="handler_help">他の種類のファイルはインストール済みの Android アプリで開けます。開くファイルだけが読み取り専用で共有されます。</string>
+  <string name="drag_tip">選択した件数を長押しして、フォルダやタブにドラッグします。その場で少し待つと開きます。パスの一部を長押しすると、同じ階層のフォルダを表示できます。</string>
+</resources>

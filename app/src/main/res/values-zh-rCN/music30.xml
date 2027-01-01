@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">均衡器和 A-B 循环</string>
+    <string name="eq_none">当前音频会话没有可用的均衡器。请开始播放或尝试其他输出设备。</string>
+    <string name="gain_reduce">ReplayGain · 降低音量过大的曲目的音量</string>
+    <string name="waveform">波形</string>
+    <string name="waveform_error">无法读取这段录音的波形。</string>
+    <string name="subtitle_time">字幕时间（秒）</string>
+</resources>

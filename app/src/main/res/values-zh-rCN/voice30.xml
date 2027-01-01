@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">将转写文本添加到全局搜索</string>
+    <string name="index_remove">从搜索中移除转写文本</string>
+    <string name="subtitle_open">编辑匹配的字幕</string>
+    <string name="subtitle_hint">在此设备上保存一份可搜索的文本副本。清除文件名索引即可移除所有转写文本。</string>
+</resources>

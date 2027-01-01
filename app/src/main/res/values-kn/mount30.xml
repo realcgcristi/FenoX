@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">ಮೌಂಟ್ ಮಾಡಿದ ಆರ್ಕೈವ್‌ಗಳು</string>
+  <string name="mount_archive">Android ಫೈಲ್ ಪಿಕರ್‌ನಲ್ಲಿ ಮೌಂಟ್ ಮಾಡಿ</string>
+  <string name="mount_hint">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡದ ಒಂದು ಆರ್ಕೈವ್ ಅನ್ನು Android ಫೈಲ್ ಪಿಕರ್‌ನಲ್ಲಿ ಓದಲು ಮಾತ್ರ ಸಾಧ್ಯವಿರುವ ಫೋಲ್ಡರ್ ಆಗಿ ತೋರಿಸಿ. ನೀವು ತೆರೆಯುವ ಫೈಲ್‌ಗಳನ್ನು ಮಾತ್ರ ಹೊರತೆಗೆಯಲಾಗುತ್ತದೆ. ಇಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ಅನ್‌ಮೌಂಟ್ ಮಾಡಬಹುದು.</string>
+  <string name="unmount_archive">ಅನ್‌ಮೌಂಟ್ ಮಾಡಿ</string>
+</resources>

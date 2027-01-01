@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Fitxategien automatizazioa</string>
+  <string name="automation_hint">Kopiatu karpeta bateko fitxategi berriak eta aldatuak. Azpikarpetak, ezkutuko fitxategiak eta azken minutuan aldatutakoak saltatzen dira. Programatutako ekintzek ez dituzte jatorrizkoak inoiz mugitzen edo ordezten.</string>
+  <string name="automation_conflict">Aukeratu karpeta bereiziak. Programatutako ekintza baten irteera ezin da beste arau batera itzuli.</string>
+  <string name="automation_run">Exekutatu orain</string>
+  <string name="automation_source">Iturburuko karpeta</string>
+  <string name="automation_target">Irteerako karpeta</string>
+  <string name="automation_preview">Berrikusi bat-etortzeak</string>
+  <string name="automation_save">Gorde araua</string>
+  <string name="shelf_title">Fitxategien apala</string>
+  <string name="shelf_add">Gehitu apalera</string>
+  <string name="shelf_hint">Bildu karpeta desberdinetako fitxategiak gero erabiltzeko. Apaletik kenduta ere beren lekuan geratuko dira.</string>
+  <string name="receipts_export">Esportatu transferentzien historia</string>
+</resources>

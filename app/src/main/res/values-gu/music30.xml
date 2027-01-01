@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ઇક્વલાઇઝર અને A-B પુનરાવર્તન</string>
+    <string name="eq_none">આ ઑડિયો સત્ર માટે ઇક્વલાઇઝર ઉપલબ્ધ નથી. પ્લેબૅક શરૂ કરો અથવા બીજું આઉટપુટ અજમાવો.</string>
+    <string name="gain_reduce">ReplayGain · મોટા અવાજવાળા ટ્રૅકનું વૉલ્યૂમ ઘટાડો</string>
+    <string name="waveform">તરંગનું સ્વરૂપ</string>
+    <string name="waveform_error">આ રેકોર્ડિંગનું તરંગ સ્વરૂપ વાંચી શકાતું નથી.</string>
+    <string name="subtitle_time">સબટાઇટલનો સમય સેકન્ડમાં</string>
+</resources>

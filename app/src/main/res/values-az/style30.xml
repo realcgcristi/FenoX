@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Mövzu redaktoru</string>
+    <string name="style_preview">Bu mövzunu sına</string>
+    <string name="style_import">Mövzunu idxal et</string>
+    <string name="style_export">Mövzunu ixrac et</string>
+    <string name="style_file_error">Mövzunu açmaq və ya saxlamaq olmadı. Faylı yoxlayıb yenidən cəhd edin.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">برای دسترسی به اقدامات سریع، از نیمهٔ بالایی صفحه دو انگشت را به پایین بکشید. روی میان‌بری در زیر بزنید و سپس Ctrl یا Alt را همراه حرف یا عدد فشار دهید، یا یکی از کلیدهای تابع را بزنید.</string>
+    <string name="key_conflict">این میان‌بر قبلاً استفاده شده یا پشتیبانی نمی‌شود. ترکیب دیگری را امتحان کنید.</string>
+    <string name="key_reset">بازنشانی میان‌برهای صفحه‌کلید</string>
+    <string name="reach_mode">حالت تک‌دستی</string>
+    <string name="all_results">جستجوی «%1$s» در همهٔ فایل‌ها</string>
+</resources>

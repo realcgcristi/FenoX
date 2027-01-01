@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">บันทึกเฟรม</string>
+    <string name="video_gif">GIF แบบเคลื่อนไหว</string>
+    <string name="video_sheet">แผ่นรวมภาพย่อ</string>
+    <string name="video_similar">วิดีโอที่คล้ายกัน</string>
+    <string name="video_sample">เปรียบเทียบเฟรม</string>
+    <string name="video_review">ตรวจสอบวิดีโอเหล่านี้ก่อนนำสิ่งใดออก</string>
+    <string name="video_frames">เฟรม</string>
+    <string name="video_rate">เฟรมต่อวินาที</string>
+    <string name="concept_search">ค้นหาตามความหมาย</string>
+    <string name="concept_index">จัดทำดัชนีโฟลเดอร์</string>
+    <string name="concept_help">ค้นหารูปภาพและข้อความตามหัวข้อ ดัชนีจะอยู่ในอุปกรณ์นี้</string>
+</resources>

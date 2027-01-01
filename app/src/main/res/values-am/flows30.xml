@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">የፋይል ስራዎችን በራስ ሰር ማከናወን</string>
+  <string name="automation_hint">አዲስና የተቀየሩ ፋይሎችን ከአንድ አቃፊ ይቅዱ። ንዑስ አቃፊዎች፣ የተደበቁ ፋይሎችና ባለፈው ደቂቃ የተቀየሩ ፋይሎች ይዘለላሉ። የታቀዱ ስራዎች ዋናዎቹን ፋይሎች አያንቀሳቅሱም ወይም አይተኩም።</string>
+  <string name="automation_conflict">የተለያዩ አቃፊዎችን ይምረጡ። የታቀደ ስራ ውጤት ወደ ሌላ ደንብ ተመልሶ መግባት አይችልም።</string>
+  <string name="automation_run">አሁን አሂድ</string>
+  <string name="automation_source">የምንጭ አቃፊ</string>
+  <string name="automation_target">የውጤት አቃፊ</string>
+  <string name="automation_preview">የተዛመዱትን ይገምግሙ</string>
+  <string name="automation_save">ደንቡን አስቀምጥ</string>
+  <string name="shelf_title">የፋይል መደርደሪያ</string>
+  <string name="shelf_add">ወደ መደርደሪያ አክል</string>
+  <string name="shelf_hint">ከተለያዩ አቃፊዎች የመጡ ፋይሎችን ለበኋላ አንድ ላይ ያስቀምጡ። ከመደርደሪያው ሲያስወግዷቸው ፋይሎቹ ባሉበት ይቀራሉ።</string>
+  <string name="receipts_export">የማስተላለፍ ታሪክን ላክ</string>
+</resources>

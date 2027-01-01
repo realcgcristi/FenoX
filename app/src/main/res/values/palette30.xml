@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Pull down with two fingers from the top half of the screen for quick actions. Tap a shortcut below, then press Ctrl or Alt with a letter or number, or a function key.</string>
+    <string name="key_conflict">That shortcut is taken or unsupported. Try another combination.</string>
+    <string name="key_reset">Reset keyboard shortcuts</string>
+    <string name="reach_mode">One-handed mode</string>
+    <string name="all_results">Search all files for “%1$s”</string>
+</resources>

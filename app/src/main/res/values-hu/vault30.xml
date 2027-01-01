@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Titkosított széf</string>
+  <string name="vault_copy">Másolás a széfbe</string>
+  <string name="vault_unlock">Széf feloldása</string>
+  <string name="vault_lock">Széf zárolása</string>
+  <string name="vault_info">A képernyőzár védi ezeket a titkosított másolatokat. Az eredeti fájlok a helyükön maradnak. Exportáljon egy másolatot a képernyőzár eltávolítása, az alkalmazásadatok törlése vagy a FenoX eltávolítása előtt.</string>
+  <string name="vault_screen">Előbb állítson be biztonságos képernyőzárat az Android beállításaiban.</string>
+  <string name="vault_failed">Nem sikerült megnyitni a széfet vagy befejezni a műveletet. Ellenőrizze a képernyőzárat és a szabad helyet.</string>
+  <string name="vault_export">Titkosítatlan másolat exportálása</string>
+</resources>

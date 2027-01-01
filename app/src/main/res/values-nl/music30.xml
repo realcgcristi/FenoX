@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Equalizer en A-B-herhaling</string>
+    <string name="eq_none">Er is geen equalizer beschikbaar voor deze audiosessie. Start het afspelen of probeer een andere uitvoer.</string>
+    <string name="gain_reduce">ReplayGain · volume van luide nummers verlagen</string>
+    <string name="waveform">Golfvorm</string>
+    <string name="waveform_error">Kan de golfvorm van deze opname niet lezen.</string>
+    <string name="subtitle_time">Tijden van ondertitels in seconden</string>
+</resources>

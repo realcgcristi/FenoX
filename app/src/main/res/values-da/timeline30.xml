@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Tidslinje for filer</string>
+    <string name="forecast_full">Forventet dato for fuldt lager</string>
+    <string name="forecast_minimum">Prognosen kræver scanninger på 3 dage over mindst 48 timer.</string>
+    <string name="forecast_stable">Ingen vedvarende stigning i lagerforbruget</string>
+    <string name="forecast_limit">Baseret på scanninger fra op til 90 dage. Skønnet ændrer sig med forbruget.</string>
+</resources>

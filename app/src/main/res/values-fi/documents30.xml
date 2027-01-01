@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Asiakirjanlukija</string>
+    <string name="document_limit">Asiakirja on liian suuri esikatseltavaksi.</string>
+    <string name="document_header">Säilytä ensimmäinen rivi otsikkorivinä</string>
+    <string name="pdf_forms">Täytä lomakkeet</string>
+    <string name="pdf_no_forms">Tässä PDF-tiedostossa ei ole tuettuja muokattavia kenttiä.</string>
+    <string name="pdf_redaction">Peitä tietoja PDF-tiedostosta</string>
+    <string name="pdf_redact_hint">Vedä arkaluontoisten kohtien yli. Kopio sisältää vain sivujen kuvat, joissa merkityt kohdat on peitetty pysyvästi mustalla.</string>
+    <string name="scan_cleanup">Siisti skannaus</string>
+    <string name="scan_shadows">Poista varjot</string>
+    <string name="scan_ink">Mustavalkoinen</string>
+    <string name="scan_all">Käytä suodatinta kaikilla sivuilla</string>
+</resources>

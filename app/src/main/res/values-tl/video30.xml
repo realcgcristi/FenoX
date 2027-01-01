@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">I-save ang frame</string>
+    <string name="video_gif">Animated na GIF</string>
+    <string name="video_sheet">Sheet ng mga thumbnail</string>
+    <string name="video_similar">Magkakatulad na video</string>
+    <string name="video_sample">Paghambingin ang mga frame</string>
+    <string name="video_review">Suriin ang mga video na ito bago mag-alis ng anuman</string>
+    <string name="video_frames">Mga frame</string>
+    <string name="video_rate">Mga frame bawat segundo</string>
+    <string name="concept_search">Maghanap ayon sa kahulugan</string>
+    <string name="concept_index">I-index ang folder</string>
+    <string name="concept_help">Maghanap ng mga larawan at text ayon sa paksa. Mananatili ang index sa device na ito.</string>
+</resources>

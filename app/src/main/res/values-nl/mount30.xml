@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Gekoppelde archieven</string>
+  <string name="mount_archive">Koppelen in de Android-bestandskiezer</string>
+  <string name="mount_hint">Toon één onversleuteld archief als alleen-lezenmap in de Android-bestandskiezer. Alleen de bestanden die je opent, worden uitgepakt. Je kunt het archief hier altijd ontkoppelen.</string>
+  <string name="unmount_archive">Ontkoppelen</string>
+</resources>

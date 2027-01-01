@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Kutxa gotor zifratua</string>
+  <string name="vault_copy">Kopiatu kutxa gotorrean</string>
+  <string name="vault_unlock">Desblokeatu kutxa gotorra</string>
+  <string name="vault_lock">Blokeatu kutxa gotorra</string>
+  <string name="vault_info">Pantailaren blokeoak babesten ditu kopia zifratu hauek. Jatorrizkoak dauden lekuan geratuko dira. Esportatu kopia bat pantailaren blokeoa kendu, aplikazioaren datuak garbitu edo FenoX desinstalatu aurretik.</string>
+  <string name="vault_screen">Lehenik, konfiguratu pantailaren blokeo segurua Android-en ezarpenetan.</string>
+  <string name="vault_failed">Ezin izan da kutxa gotorra ireki edo eragiketa osatu. Egiaztatu pantailaren blokeoa eta leku librea.</string>
+  <string name="vault_export">Esportatu zifratu gabeko kopia</string>
+</resources>

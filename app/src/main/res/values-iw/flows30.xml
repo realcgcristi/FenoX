@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">אוטומציה של קבצים</string>
+  <string name="automation_hint">העתקת קבצים חדשים וקבצים ששונו מתיקייה אחת. המערכת מדלגת על תיקיות משנה, קבצים מוסתרים וקבצים ששונו בדקה האחרונה. פעולות מתוזמנות לא מעבירות ולא מחליפות את קובצי המקור.</string>
+  <string name="automation_conflict">יש לבחור תיקיות נפרדות. אי אפשר להזין את הפלט של פעולה מתוזמנת בחזרה לכלל אחר.</string>
+  <string name="automation_run">הפעלה עכשיו</string>
+  <string name="automation_source">תיקיית מקור</string>
+  <string name="automation_target">תיקיית פלט</string>
+  <string name="automation_preview">בדיקת התאמות</string>
+  <string name="automation_save">שמירת כלל</string>
+  <string name="shelf_title">מדף הקבצים</string>
+  <string name="shelf_add">הוספה למדף</string>
+  <string name="shelf_hint">אפשר לרכז קבצים מתיקיות שונות לשימוש מאוחר יותר. הסרה מהמדף משאירה את הקבצים במקומם.</string>
+  <string name="receipts_export">ייצוא היסטוריית ההעברות</string>
+</resources>

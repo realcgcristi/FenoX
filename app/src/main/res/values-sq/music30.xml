@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Barazuesi dhe përsëritja A-B</string>
+    <string name="eq_none">Nuk ka barazues për këtë sesion audio. Nisni luajtjen ose provoni një dalje tjetër.</string>
+    <string name="gain_reduce">ReplayGain · ul zërin e këngëve me volum të lartë</string>
+    <string name="waveform">Forma e valës</string>
+    <string name="waveform_error">Forma e valës së këtij regjistrimi nuk mund të lexohet.</string>
+    <string name="subtitle_time">Kohët e titrave në sekonda</string>
+</resources>

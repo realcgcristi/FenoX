@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Para sa mabilisang pagkilos, mag-swipe pababa gamit ang dalawang daliri mula sa itaas na kalahati ng screen. I-tap ang shortcut sa ibaba, saka pindutin ang Ctrl o Alt kasabay ng titik o numero, o pindutin ang isang function key.</string>
+    <string name="key_conflict">Ginagamit na o hindi sinusuportahan ang shortcut na ito. Sumubok ng ibang kombinasyon.</string>
+    <string name="key_reset">I-reset ang mga keyboard shortcut</string>
+    <string name="reach_mode">Mode na pang-isang kamay</string>
+    <string name="all_results">Hanapin ang “%1$s” sa lahat ng file</string>
+</resources>

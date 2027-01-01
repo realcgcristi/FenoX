@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Dosya otomasyonu</string>
+  <string name="automation_hint">Bir klasördeki yeni ve değiştirilen dosyaları kopyalayın. Alt klasörler, gizli dosyalar ve son bir dakika içinde değiştirilen dosyalar atlanır. Zamanlanmış işlemler asıl dosyaları asla taşımaz veya değiştirmez.</string>
+  <string name="automation_conflict">Ayrı klasörler seçin. Zamanlanmış bir işlemin çıktısı başka bir kuralın girdisi olamaz.</string>
+  <string name="automation_run">Şimdi çalıştır</string>
+  <string name="automation_source">Kaynak klasör</string>
+  <string name="automation_target">Çıktı klasörü</string>
+  <string name="automation_preview">Eşleşmeleri incele</string>
+  <string name="automation_save">Kuralı kaydet</string>
+  <string name="shelf_title">Dosya rafı</string>
+  <string name="shelf_add">Rafa ekle</string>
+  <string name="shelf_hint">Farklı klasörlerdeki dosyaları daha sonra kullanmak için bir arada tutun. Raftan kaldırdığınız dosyalar yerinde kalır.</string>
+  <string name="receipts_export">Aktarım geçmişini dışa aktar</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">بایگانی‌های متصل</string>
+  <string name="mount_archive">اتصال در انتخابگر فایل Android</string>
+  <string name="mount_hint">یک بایگانی رمزگذاری‌نشده را به صورت پوشه‌ای فقط‌خواندنی در انتخابگر فایل Android نمایش دهید. فقط فایل‌هایی که باز می‌کنید استخراج می‌شوند. هر زمان بخواهید می‌توانید از اینجا اتصال آن را قطع کنید.</string>
+  <string name="unmount_archive">قطع اتصال</string>
+</resources>

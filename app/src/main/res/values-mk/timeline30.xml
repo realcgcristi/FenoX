@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Временска линија на датотеките</string>
+    <string name="forecast_full">Проценет датум на пополнување</string>
+    <string name="forecast_minimum">За прогноза се потребни скенирања во 3 дена во распон од најмалку 48 часа.</string>
+    <string name="forecast_stable">Нема постојан раст на искористениот простор</string>
+    <string name="forecast_limit">Се заснова на скенирања од најмногу 90 дена. Процената се менува со користењето.</string>
+</resources>

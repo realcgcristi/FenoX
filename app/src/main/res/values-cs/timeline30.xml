@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Časová osa souborů</string>
+    <string name="forecast_full">Odhadované datum zaplnění</string>
+    <string name="forecast_minimum">K odhadu je třeba provést kontroly ve 3 dnech v rozmezí alespoň 48 hodin.</string>
+    <string name="forecast_stable">Využití úložiště trvale neroste</string>
+    <string name="forecast_limit">Vychází z kontrol za nejvýše 90 dní. Odhad se mění podle využití.</string>
+</resources>

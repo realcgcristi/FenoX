@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">កម្មវិធីកែសម្រួលរូបរាង</string>
+    <string name="style_preview">សាកល្បងរូបរាងនេះ</string>
+    <string name="style_import">នាំចូលរូបរាង</string>
+    <string name="style_export">នាំចេញរូបរាង</string>
+    <string name="style_file_error">មិនអាចបើក ឬរក្សាទុករូបរាងនេះបានទេ។ ពិនិត្យឯកសារ រួចព្យាយាមម្ដងទៀត។</string>
+</resources>

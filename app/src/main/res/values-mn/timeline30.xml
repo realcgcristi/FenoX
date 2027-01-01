@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Файлын цагийн хэлхээс</string>
+    <string name="forecast_full">Багтаамж дүүрэх магадлалтай огноо</string>
+    <string name="forecast_minimum">Тооцоолохын тулд дор хаяж 48 цагийг хамарсан 3 өөр өдөр скан хийх шаардлагатай.</string>
+    <string name="forecast_stable">Санах ойн хэрэглээ тогтмол өсөхгүй байна</string>
+    <string name="forecast_limit">90 хүртэлх өдрийн сканд үндэслэв. Хэрэглээнээс хамаарч тооцоо өөрчлөгдөнө.</string>
+</resources>

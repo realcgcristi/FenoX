@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Kausta hetktõmmised</string>
+  <string name="snapshot_save">Hetktõmmis</string>
+  <string name="version_save">Varunda kohe</string>
+  <string name="version_daily">Igapäevane varundus · säilita viimased 7</string>
+  <string name="version_help">Vali kaust jaotises „Kiirtoimingud“. Hetktõmmised jälgivad nähtavaid faile ja muudatusi. Varundamisel salvestatakse seadmesse ka privaatsed koopiad. Rakenduse desinstallimine kustutab need.</string>
+  <string name="version_delta">Muudatused alates eelmisest tõmmisest</string>
+  <string name="version_failed">Kontrolli kausta, õigusi ja vaba ruumi.</string>
+  <string name="version_restore">Taasta koopia</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">اکولایزر و تکرار A-B</string>
+    <string name="eq_none">اکولایزر برای این نشست صوتی در دسترس نیست. پخش را شروع کنید یا خروجی دیگری را امتحان کنید.</string>
+    <string name="gain_reduce">ReplayGain · کم کردن صدای قطعه‌های بلند</string>
+    <string name="waveform">شکل موج</string>
+    <string name="waveform_error">خواندن شکل موج این ضبط ممکن نیست.</string>
+    <string name="subtitle_time">زمان زیرنویس به ثانیه</string>
+</resources>

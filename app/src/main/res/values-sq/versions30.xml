@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Pamjet e gjendjes së dosjes</string>
+  <string name="snapshot_save">Pamje e gjendjes</string>
+  <string name="version_save">Rezervo tani</string>
+  <string name="version_daily">Kopje rezervë ditore · mbaj 7 të fundit</string>
+  <string name="version_help">Zgjidh një dosje te «Veprime të shpejta». Pamjet regjistrojnë skedarët e dukshëm dhe ndryshimet. Rezervimi ruan edhe kopje private në këtë pajisje. Ato fshihen nëse çinstalon aplikacionin.</string>
+  <string name="version_delta">Ndryshimet nga pamja e mëparshme</string>
+  <string name="version_failed">Kontrollo dosjen, lejet dhe hapësirën e lirë.</string>
+  <string name="version_restore">Rikthe një kopje</string>
+</resources>

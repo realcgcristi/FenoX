@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekvalizator i ponavljanje A-B</string>
+    <string name="eq_none">Za ovu zvučnu sesiju nema dostupnog ekvalizatora. Pokrenite reprodukciju ili pokušajte s drugim izlazom.</string>
+    <string name="gain_reduce">ReplayGain · stišaj glasne pjesme</string>
+    <string name="waveform">Valni oblik</string>
+    <string name="waveform_error">Nije moguće pročitati valni oblik ove snimke.</string>
+    <string name="subtitle_time">Vremena titlova u sekundama</string>
+</resources>

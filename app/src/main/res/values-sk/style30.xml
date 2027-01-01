@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Editor motívov</string>
+    <string name="style_preview">Vyskúšať tento motív</string>
+    <string name="style_import">Importovať motív</string>
+    <string name="style_export">Exportovať motív</string>
+    <string name="style_file_error">Motív sa nepodarilo otvoriť alebo uložiť. Skontrolujte súbor a skúste to znova.</string>
+</resources>

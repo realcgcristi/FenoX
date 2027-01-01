@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Tidslinje for filer</string>
+    <string name="forecast_full">Anslått dato for full lagring</string>
+    <string name="forecast_minimum">Prognosen krever skanninger på 3 dager over minst 48 timer.</string>
+    <string name="forecast_stable">Ingen vedvarende økning i lagringsbruk</string>
+    <string name="forecast_limit">Basert på skanninger fra opptil 90 dager. Anslaget endres med bruken.</string>
+</resources>

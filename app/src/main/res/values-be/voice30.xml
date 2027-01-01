@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Дадаць расшыфроўку ў агульны пошук</string>
+    <string name="index_remove">Выдаліць расшыфроўку з пошуку</string>
+    <string name="subtitle_open">Змяніць адпаведныя субцітры</string>
+    <string name="subtitle_hint">Захавайце на прыладзе копію тэксту з магчымасцю пошуку. Каб выдаліць усе расшыфроўкі, ачысціце індэкс назваў файлаў.</string>
+</resources>

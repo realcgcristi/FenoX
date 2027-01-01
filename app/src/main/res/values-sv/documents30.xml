@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Dokumentläsare</string>
+    <string name="document_limit">Dokumentet är för stort för förhandsvisning.</string>
+    <string name="document_header">Behåll första raden som rubrik</string>
+    <string name="pdf_forms">Fyll i formulär</string>
+    <string name="pdf_no_forms">Den här PDF-filen saknar redigerbara fält som stöds.</string>
+    <string name="pdf_redaction">Maskera uppgifter i PDF</string>
+    <string name="pdf_redact_hint">Dra över känsliga områden. Kopian innehåller endast bilder av sidorna där de markerade områdena är permanent maskerade med svart.</string>
+    <string name="scan_cleanup">Rensa skannad bild</string>
+    <string name="scan_shadows">Ta bort skuggor</string>
+    <string name="scan_ink">Svartvitt</string>
+    <string name="scan_all">Använd filtret på alla sidor</string>
+</resources>

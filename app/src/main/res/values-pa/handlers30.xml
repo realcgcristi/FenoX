@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ਫ਼ਾਈਲ ਖੋਲ੍ਹਣ ਵਾਲੀਆਂ ਐਪਾਂ</string>
+  <string name="handler_always">.%1$s ਫ਼ਾਈਲਾਂ ਹਮੇਸ਼ਾਂ ਇਸ ਐਪ ਵਿੱਚ ਖੋਲ੍ਹੋ</string>
+  <string name="handler_type">MIME ਕਿਸਮ</string>
+  <string name="handler_help">ਹੋਰ ਕਿਸਮ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਲਈ ਇੰਸਟਾਲ ਕੀਤੀਆਂ Android ਐਪਾਂ ਵਰਤੋ। ਸਿਰਫ਼ ਤੁਹਾਡੀ ਖੋਲ੍ਹੀ ਫ਼ਾਈਲ ਹੀ ਪੜ੍ਹਨ ਦੀ ਇਜਾਜ਼ਤ ਨਾਲ ਸਾਂਝੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।</string>
+  <string name="drag_tip">ਚੁਣੀਆਂ ਆਈਟਮਾਂ ਦੀ ਗਿਣਤੀ ਦਬਾ ਕੇ ਰੱਖੋ ਅਤੇ ਫੋਲਡਰ ਜਾਂ ਟੈਬ ਉੱਤੇ ਖਿੱਚੋ। ਖੋਲ੍ਹਣ ਲਈ ਥੋੜ੍ਹਾ ਰੁਕੋ। ਨੇੜਲੇ ਫੋਲਡਰ ਦੇਖਣ ਲਈ ਪਾਥ ਦਾ ਹਿੱਸਾ ਦਬਾ ਕੇ ਰੱਖੋ।</string>
+</resources>

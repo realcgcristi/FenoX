@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Seif criptat</string>
+  <string name="vault_copy">Copiază în seif</string>
+  <string name="vault_unlock">Deblochează seiful</string>
+  <string name="vault_lock">Blochează seiful</string>
+  <string name="vault_info">Blocarea ecranului protejează aceste copii criptate. Originalele rămân la locul lor. Exportă o copie înainte de a dezactiva blocarea ecranului, de a șterge datele aplicației sau de a dezinstala FenoX.</string>
+  <string name="vault_screen">Mai întâi, setează o metodă sigură de blocare a ecranului în setările Android.</string>
+  <string name="vault_failed">Nu s-a putut deschide seiful sau finaliza operațiunea. Verifică blocarea ecranului și spațiul disponibil.</string>
+  <string name="vault_export">Exportă o copie necriptată</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ફાઇલોની સમયરેખા</string>
+    <string name="forecast_full">સ્ટોરેજ ભરાવાની અંદાજિત તારીખ</string>
+    <string name="forecast_minimum">અનુમાન માટે ઓછામાં ઓછા ૪૮ કલાકના ગાળામાં ૩ અલગ દિવસે સ્કૅન કરવું જરૂરી છે.</string>
+    <string name="forecast_stable">સ્ટોરેજનો વપરાશ સતત વધી રહ્યો નથી</string>
+    <string name="forecast_limit">આ અંદાજ વધુમાં વધુ ૯૦ દિવસના સ્કૅન પર આધારિત છે અને વપરાશ પ્રમાણે બદલાય છે.</string>
+</resources>

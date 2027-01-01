@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">قارئ المستندات</string>
+    <string name="document_limit">هذا المستند كبير جدًا للمعاينة.</string>
+    <string name="document_header">الاحتفاظ بالصف الأول كعنوان للأعمدة</string>
+    <string name="pdf_forms">تعبئة النماذج</string>
+    <string name="pdf_no_forms">لا توجد حقول مدعومة قابلة للتعديل في ملف PDF هذا.</string>
+    <string name="pdf_redaction">حجب محتوى PDF</string>
+    <string name="pdf_redact_hint">اسحب فوق المناطق الحساسة. تضم النسخة صور الصفحات فقط، مع تعتيم المناطق المحددة باللون الأسود بشكل دائم.</string>
+    <string name="scan_cleanup">تحسين المسح الضوئي</string>
+    <string name="scan_shadows">إزالة الظلال</string>
+    <string name="scan_ink">أبيض وأسود</string>
+    <string name="scan_all">تطبيق هذا الفلتر على كل الصفحات</string>
+</resources>

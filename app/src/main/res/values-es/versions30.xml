@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Instantáneas de carpeta</string>
+  <string name="snapshot_save">Instantánea</string>
+  <string name="version_save">Hacer copia de seguridad ahora</string>
+  <string name="version_daily">Copia diaria · conservar las 7 últimas</string>
+  <string name="version_help">Elige una carpeta en «Acciones rápidas». Las instantáneas registran los archivos visibles y los cambios. Las copias de seguridad también guardan copias privadas en este dispositivo. Se borran al desinstalar la aplicación.</string>
+  <string name="version_delta">Cambios desde la instantánea anterior</string>
+  <string name="version_failed">Comprueba la carpeta, los permisos y el espacio libre.</string>
+  <string name="version_restore">Restaurar una copia</string>
+</resources>

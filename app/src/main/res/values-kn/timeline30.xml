@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ಫೈಲ್‌ಗಳ ಕಾಲರೇಖೆ</string>
+    <string name="forecast_full">ಸಂಗ್ರಹಣೆ ತುಂಬುವ ಅಂದಾಜು ದಿನಾಂಕ</string>
+    <string name="forecast_minimum">ಅಂದಾಜಿಗಾಗಿ ಕನಿಷ್ಠ 48 ಗಂಟೆಗಳ ಅವಧಿಯಲ್ಲಿ 3 ಪ್ರತ್ಯೇಕ ದಿನಗಳಲ್ಲಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಬೇಕು.</string>
+    <string name="forecast_stable">ಸಂಗ್ರಹಣೆಯ ಬಳಕೆ ನಿರಂತರವಾಗಿ ಹೆಚ್ಚುತ್ತಿಲ್ಲ</string>
+    <string name="forecast_limit">ಗರಿಷ್ಠ 90 ದಿನಗಳ ಸ್ಕ್ಯಾನ್‌ಗಳನ್ನು ಆಧರಿಸಿದೆ. ಬಳಕೆಗೆ ಅನುಗುಣವಾಗಿ ಅಂದಾಜು ಬದಲಾಗುತ್ತದೆ.</string>
+</resources>

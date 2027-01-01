@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Автоматизация на файлове</string>
+  <string name="automation_hint">Копирайте новите и променените файлове от една папка. Подпапките, скритите файлове и файловете, променени през последната минута, се пропускат. Планираните действия никога не преместват и не заменят оригиналите.</string>
+  <string name="automation_conflict">Изберете отделни папки. Резултатът от планирано действие не може да се подава обратно към друго правило.</string>
+  <string name="automation_run">Стартиране сега</string>
+  <string name="automation_source">Изходна папка</string>
+  <string name="automation_target">Целева папка</string>
+  <string name="automation_preview">Преглед на съвпаденията</string>
+  <string name="automation_save">Запазване на правилото</string>
+  <string name="shelf_title">Рафт за файлове</string>
+  <string name="shelf_add">Добавяне на рафта</string>
+  <string name="shelf_hint">Съберете файлове от различни папки за по-късно. При премахване от рафта файловете остават на местата си.</string>
+  <string name="receipts_export">Експортиране на историята на прехвърлянията</string>
+</resources>

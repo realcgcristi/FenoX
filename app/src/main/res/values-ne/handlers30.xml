@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">फाइल खोल्ने एपहरू</string>
+  <string name="handler_always">.%1$s फाइल सधैँ यही एपमा खोल्नुहोस्</string>
+  <string name="handler_type">MIME प्रकार</string>
+  <string name="handler_help">अन्य फाइल प्रकारका लागि इन्स्टल गरिएका Android एप प्रयोग गर्नुहोस्। खोलेको फाइल मात्र पढ्ने अनुमतिसहित सेयर गरिन्छ।</string>
+  <string name="drag_tip">चयन गरिएका वस्तुको सङ्ख्या थिचिराखेर फोल्डर वा ट्याबमा तान्नुहोस्। खोल्न केहीबेर पर्खनुहोस्। नजिकका फोल्डर हेर्न पाथको कुनै भाग थिचिराख्नुहोस्।</string>
+</resources>

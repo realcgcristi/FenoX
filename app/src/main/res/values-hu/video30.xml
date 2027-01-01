@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Képkocka mentése</string>
+    <string name="video_gif">Animált GIF</string>
+    <string name="video_sheet">Bélyegképlap</string>
+    <string name="video_similar">Hasonló videók</string>
+    <string name="video_sample">Képkockák összehasonlítása</string>
+    <string name="video_review">Nézd át ezeket a videókat, mielőtt bármit eltávolítasz</string>
+    <string name="video_frames">Képkockák</string>
+    <string name="video_rate">Képkocka másodpercenként</string>
+    <string name="concept_search">Keresés jelentés alapján</string>
+    <string name="concept_index">Mappa indexelése</string>
+    <string name="concept_help">Keress képeket és szöveget téma szerint. Az index ezen az eszközön marad.</string>
+</resources>

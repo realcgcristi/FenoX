@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ফোল্ডারের স্ন্যাপশট</string>
+  <string name="snapshot_save">স্ন্যাপশট</string>
+  <string name="version_save">এখনই ব্যাকআপ নিন</string>
+  <string name="version_daily">দৈনিক ব্যাকআপ · সর্বশেষ ৭টি রাখুন</string>
+  <string name="version_help">«দ্রুত কর্ম» থেকে ফোল্ডার বাছুন। স্ন্যাপশট দৃশ্যমান ফাইল ও পরিবর্তনের রেকর্ড রাখে। ব্যাকআপ নিলে এই ডিভাইসে ব্যক্তিগত কপিও থাকে। অ্যাপ আনইনস্টল করলে সেগুলো মুছে যায়।</string>
+  <string name="version_delta">আগের স্ন্যাপশটের পরের পরিবর্তন</string>
+  <string name="version_failed">ফোল্ডার, অনুমতি ও ফাঁকা জায়গা পরীক্ষা করুন।</string>
+  <string name="version_restore">একটি কপি ফিরিয়ে আনুন</string>
+</resources>

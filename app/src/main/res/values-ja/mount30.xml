@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">マウント済みアーカイブ</string>
+  <string name="mount_archive">Android のファイル選択画面にマウント</string>
+  <string name="mount_hint">暗号化されていないアーカイブを 1 つ、Android のファイル選択画面に読み取り専用フォルダとして表示します。開いたファイルだけが展開されます。ここでいつでもマウントを解除できます。</string>
+  <string name="unmount_archive">マウントを解除</string>
+</resources>

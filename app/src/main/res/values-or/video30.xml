@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ଫ୍ରେମ୍ ସେଭ୍ କରନ୍ତୁ</string>
+    <string name="video_gif">ଆନିମେଟେଡ୍ GIF</string>
+    <string name="video_sheet">ଫ୍ରେମ୍‌ର ଥମ୍ବନେଲ୍ ସିଟ୍</string>
+    <string name="video_similar">ସମାନ ଭିଡିଓ</string>
+    <string name="video_sample">ଫ୍ରେମ୍ ତୁଳନା କରନ୍ତୁ</string>
+    <string name="video_review">କିଛି ହଟାଇବା ପୂର୍ବରୁ ଏହି ଭିଡିଓଗୁଡ଼ିକ ଦେଖନ୍ତୁ</string>
+    <string name="video_frames">ଫ୍ରେମ୍</string>
+    <string name="video_rate">ପ୍ରତି ସେକେଣ୍ଡରେ ଫ୍ରେମ୍</string>
+    <string name="concept_search">ଅର୍ଥ ଅନୁସାରେ ଖୋଜନ୍ତୁ</string>
+    <string name="concept_index">ଫୋଲ୍ଡରର ସୂଚୀ ତିଆରି କରନ୍ତୁ</string>
+    <string name="concept_help">ବିଷୟ ଅନୁସାରେ ଫଟୋ ଏବଂ ଟେକ୍ସଟ୍ ଖୋଜନ୍ତୁ। ସୂଚୀ ଏହି ଡିଭାଇସ୍‌ରେ ହିଁ ରହେ।</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Čtečka dokumentů</string>
+    <string name="document_limit">Dokument je pro náhled příliš velký.</string>
+    <string name="document_header">Ponechat první řádek jako záhlaví</string>
+    <string name="pdf_forms">Vyplnit formuláře</string>
+    <string name="pdf_no_forms">Tento PDF soubor neobsahuje podporovaná upravitelná pole.</string>
+    <string name="pdf_redaction">Začernit části PDF</string>
+    <string name="pdf_redact_hint">Přetáhněte prstem přes citlivé oblasti. Kopie bude obsahovat pouze obrázky stránek s trvale začerněnými označenými oblastmi.</string>
+    <string name="scan_cleanup">Vyčistit sken</string>
+    <string name="scan_shadows">Odstranit stíny</string>
+    <string name="scan_ink">Černobíle</string>
+    <string name="scan_all">Použít tento filtr na všechny stránky</string>
+</resources>

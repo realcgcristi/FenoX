@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">ដើម្បីមើលសកម្មភាពរហ័ស សូមអូសម្រាមដៃពីរចុះពីពាក់កណ្ដាលខាងលើនៃអេក្រង់។ ចុចផ្លូវកាត់ខាងក្រោម រួចចុច Ctrl ឬ Alt ជាមួយអក្សរ ឬលេខ ឬចុចគ្រាប់ចុចមុខងារ។</string>
+    <string name="key_conflict">ផ្លូវកាត់នេះត្រូវបានប្រើរួចហើយ ឬមិនគាំទ្រ។ សាកល្បងបន្សំផ្សេង។</string>
+    <string name="key_reset">កំណត់ផ្លូវកាត់ក្ដារចុចឡើងវិញ</string>
+    <string name="reach_mode">មុខងារដៃម្ខាង</string>
+    <string name="all_results">ស្វែងរក “%1$s” ក្នុងឯកសារទាំងអស់</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatizacija datoteka</string>
+  <string name="automation_hint">Kopirajte nove i izmenjene datoteke iz jedne fascikle. Preskaču se potfascikle, skrivene datoteke i datoteke izmenjene u poslednjem minutu. Zakazane radnje nikad ne premeštaju niti zamenjuju originale.</string>
+  <string name="automation_conflict">Izaberite odvojene fascikle. Izlaz zakazane radnje ne može se vraćati u drugo pravilo.</string>
+  <string name="automation_run">Pokreni odmah</string>
+  <string name="automation_source">Izvorna fascikla</string>
+  <string name="automation_target">Izlazna fascikla</string>
+  <string name="automation_preview">Pregledaj podudaranja</string>
+  <string name="automation_save">Sačuvaj pravilo</string>
+  <string name="shelf_title">Polica za datoteke</string>
+  <string name="shelf_add">Dodaj na policu</string>
+  <string name="shelf_hint">Držite datoteke iz različitih fascikli na okupu za kasnije. Kad ih uklonite sa police, one ostaju na svojim mestima.</string>
+  <string name="receipts_export">Izvezi istoriju prenosa</string>
+</resources>

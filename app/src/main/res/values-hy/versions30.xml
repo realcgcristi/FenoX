@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Պանակի վիճակի պատկերներ</string>
+  <string name="snapshot_save">Վիճակի պատկեր</string>
+  <string name="version_save">Կրկնօրինակել հիմա</string>
+  <string name="version_daily">Ամենօրյա կրկնօրինակում · պահել վերջին 7-ը</string>
+  <string name="version_help">Ընտրեք պանակ «Արագ գործողություններ» բաժնում։ Պատկերները հետևում են տեսանելի ֆայլերին ու փոփոխություններին։ Կրկնօրինակելիս այս սարքում պահվում են նաև անձնական պատճեններ։ Հավելվածն ապատեղադրելիս դրանք ջնջվում են։</string>
+  <string name="version_delta">Փոփոխություններ նախորդ պատկերից հետո</string>
+  <string name="version_failed">Ստուգեք պանակը, թույլտվությունները և ազատ տարածքը։</string>
+  <string name="version_restore">Վերականգնել պատճենը</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Fájlok idővonala</string>
+    <string name="forecast_full">A tárhely várható megtelése</string>
+    <string name="forecast_minimum">A becsléshez 3 napon végzett, legalább 48 órát átfogó vizsgálatok kellenek.</string>
+    <string name="forecast_stable">A tárhelyhasználat nem növekszik tartósan</string>
+    <string name="forecast_limit">Legfeljebb 90 nap vizsgálatain alapul. A becslés a használattal változik.</string>
+</resources>

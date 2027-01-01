@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Motīvu redaktors</string>
+    <string name="style_preview">Izmēģināt šo motīvu</string>
+    <string name="style_import">Importēt motīvu</string>
+    <string name="style_export">Eksportēt motīvu</string>
+    <string name="style_file_error">Neizdevās atvērt vai saglabāt šo motīvu. Pārbaudiet failu un mēģiniet vēlreiz.</string>
+</resources>

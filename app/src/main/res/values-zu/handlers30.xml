@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Izinhlelo zokuvula amafayela</string>
+  <string name="handler_always">Vula amafayela e-.%1$s ngalolu hlelo njalo</string>
+  <string name="handler_type">Uhlobo lwe-MIME</string>
+  <string name="handler_help">Sebenzisa izinhlelo ze-Android ezifakiwe kwezinye izinhlobo zamafayela. Ifayela olivulayo kuphela elabiwayo, ngemvume yokufunda kuphela.</string>
+  <string name="drag_tip">Cindezela ubambe inani lezinto ezikhethiwe bese ulihudulela kufolda noma kuthebhu. Linda isikhashana ukuze uyivule. Cindezela ubambe ingxenye yendlela ukuze ubone amafolda aseduze.</string>
+</resources>

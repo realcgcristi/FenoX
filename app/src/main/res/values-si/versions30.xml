@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">ෆෝල්ඩරයේ තත්ත්ව සටහන්</string>
+  <string name="snapshot_save">තත්ත්ව සටහන</string>
+  <string name="version_save">දැන් උපස්ථ කරන්න</string>
+  <string name="version_daily">දෛනික උපස්ථ · අවසන් 7 තබාගන්න</string>
+  <string name="version_help">«ඉක්මන් ක්‍රියා» තුළ ෆෝල්ඩරයක් තෝරන්න. තත්ත්ව සටහන් දෘශ්‍ය ගොනු සහ වෙනස්කම් සටහන් කරයි. උපස්ථ මෙම උපාංගයේ පෞද්ගලික පිටපත් ද තබාගනී. යෙදුම අස්ථාපනය කළ විට ඒවා මැකේ.</string>
+  <string name="version_delta">පෙර සටහනෙන් පසු වෙනස්කම්</string>
+  <string name="version_failed">ෆෝල්ඩරය, අවසර සහ නිදහස් ඉඩ පරීක්ෂා කරන්න.</string>
+  <string name="version_restore">පිටපතක් ප්‍රතිසාධනය කරන්න</string>
+</resources>

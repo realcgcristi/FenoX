@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">ফ্ৰেম ছেভ কৰক</string>
+    <string name="video_gif">এনিমেট কৰা GIF</string>
+    <string name="video_sheet">ফ্ৰেমৰ থাম্বনেইল শ্বীট</string>
+    <string name="video_similar">একে ধৰণৰ ভিডিঅ’</string>
+    <string name="video_sample">ফ্ৰেমবোৰ তুলনা কৰক</string>
+    <string name="video_review">কিবা আঁতৰোৱাৰ আগতে এই ভিডিঅ’বোৰ চাই লওক</string>
+    <string name="video_frames">ফ্ৰেম</string>
+    <string name="video_rate">প্ৰতি ছেকেণ্ডত ফ্ৰেম</string>
+    <string name="concept_search">অৰ্থ অনুসৰি সন্ধান কৰক</string>
+    <string name="concept_index">ফ’ল্ডাৰৰ সূচী বনাওক</string>
+    <string name="concept_help">বিষয় অনুসৰি ফটো আৰু পাঠ বিচাৰক। সূচীখন এই ডিভাইচতে থাকে।</string>
+</resources>

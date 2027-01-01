@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">خزنة مشفّرة</string>
+  <string name="vault_copy">نسخ إلى الخزنة</string>
+  <string name="vault_unlock">فتح قفل الخزنة</string>
+  <string name="vault_lock">قفل الخزنة</string>
+  <string name="vault_info">يحمي قفل الشاشة هذه النسخ المشفّرة. تبقى الملفات الأصلية في مكانها. صدِّر نسخة قبل إزالة قفل الشاشة أو محو بيانات التطبيق أو إلغاء تثبيت FenoX.</string>
+  <string name="vault_screen">اضبط أولًا قفل شاشة آمنًا في إعدادات Android.</string>
+  <string name="vault_failed">تعذّر فتح الخزنة أو إكمال العملية. تحقّق من قفل الشاشة والمساحة المتاحة.</string>
+  <string name="vault_export">تصدير نسخة غير مشفّرة</string>
+</resources>

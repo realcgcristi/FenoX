@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">इन्क्रिप्ट गरिएको भल्ट</string>
+  <string name="vault_copy">भल्टमा प्रतिलिपि बनाउनुहोस्</string>
+  <string name="vault_unlock">भल्टको लक खोल्नुहोस्</string>
+  <string name="vault_lock">भल्ट लक गर्नुहोस्</string>
+  <string name="vault_info">स्क्रिन लकले यी इन्क्रिप्ट गरिएका प्रतिलिपिहरू सुरक्षित राख्छ। मूल फाइलहरू आफ्नै ठाउँमा रहन्छन्। स्क्रिन लक हटाउनुअघि, एपको डेटा मेट्नुअघि वा FenoX अनइन्स्टल गर्नुअघि एउटा प्रतिलिपि एक्सपोर्ट गर्नुहोस्।</string>
+  <string name="vault_screen">पहिले Android का सेटिङमा सुरक्षित स्क्रिन लक सेट गर्नुहोस्।</string>
+  <string name="vault_failed">भल्ट खोल्न वा यो काम पूरा गर्न सकिएन। स्क्रिन लक र खाली ठाउँ जाँच्नुहोस्।</string>
+  <string name="vault_export">इन्क्रिप्ट नगरिएको प्रतिलिपि एक्सपोर्ट गर्नुहोस्</string>
+</resources>

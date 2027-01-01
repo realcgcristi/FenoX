@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Za hitra dejanja z dvema prstoma povlecite navzdol z zgornje polovice zaslona. Tapnite spodnjo bližnjico in pritisnite Ctrl ali Alt skupaj s črko ali številko ali pritisnite funkcijsko tipko.</string>
+    <string name="key_conflict">Bližnjica je zasedena ali ni podprta. Poskusite drugo kombinacijo.</string>
+    <string name="key_reset">Ponastavi bližnjice na tipkovnici</string>
+    <string name="reach_mode">Enoročni način</string>
+    <string name="all_results">Poišči »%1$s« v vseh datotekah</string>
+</resources>

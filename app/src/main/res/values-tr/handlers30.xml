@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Dosya açan uygulamalar</string>
+  <string name="handler_always">.%1$s dosyalarını her zaman bu uygulamayla aç</string>
+  <string name="handler_type">MIME türü</string>
+  <string name="handler_help">Diğer dosya türleri için yüklü Android uygulamalarını kullanın. Uygulama yalnızca açtığınız dosyayı okuyabilir.</string>
+  <string name="drag_tip">Seçim sayısını basılı tutup bir klasör veya sekmeye sürükleyin. Açmak için biraz bekleyin. Yakındaki klasörleri görmek için yolun bir bölümünü basılı tutun.</string>
+</resources>

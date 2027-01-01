@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekvalaizers un A-B atkārtošana</string>
+    <string name="eq_none">Šai audio sesijai ekvalaizers nav pieejams. Sāciet atskaņošanu vai izmēģiniet citu izvadi.</string>
+    <string name="gain_reduce">ReplayGain · samazināt skaļu ierakstu skaļumu</string>
+    <string name="waveform">Viļņa forma</string>
+    <string name="waveform_error">Nevar nolasīt šī ieraksta viļņa formu.</string>
+    <string name="subtitle_time">Subtitru laiki sekundēs</string>
+</resources>

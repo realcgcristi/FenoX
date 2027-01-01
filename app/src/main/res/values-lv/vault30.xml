@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Šifrēts seifs</string>
+  <string name="vault_copy">Kopēt seifā</string>
+  <string name="vault_unlock">Atbloķēt seifu</string>
+  <string name="vault_lock">Bloķēt seifu</string>
+  <string name="vault_info">Ekrāna bloķēšana aizsargā šīs šifrētās kopijas. Oriģināli paliek savā vietā. Pirms ekrāna bloķēšanas noņemšanas, lietotnes datu dzēšanas vai FenoX atinstalēšanas eksportējiet kopiju.</string>
+  <string name="vault_screen">Vispirms Android iestatījumos iestatiet drošu ekrāna bloķēšanu.</string>
+  <string name="vault_failed">Neizdevās atvērt seifu vai pabeigt darbību. Pārbaudiet ekrāna bloķēšanu un brīvo vietu.</string>
+  <string name="vault_export">Eksportēt nešifrētu kopiju</string>
+</resources>

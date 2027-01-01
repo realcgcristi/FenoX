@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Gardar fotograma</string>
+    <string name="video_gif">GIF animado</string>
+    <string name="video_sheet">Folla de contactos</string>
+    <string name="video_similar">Vídeos semellantes</string>
+    <string name="video_sample">Comparar fotogramas</string>
+    <string name="video_review">Revisa estes vídeos antes de eliminar nada</string>
+    <string name="video_frames">Fotogramas</string>
+    <string name="video_rate">Fotogramas por segundo</string>
+    <string name="concept_search">Buscar por significado</string>
+    <string name="concept_index">Indexar cartafol</string>
+    <string name="concept_help">Busca fotos e texto por tema. O índice queda neste dispositivo.</string>
+</resources>

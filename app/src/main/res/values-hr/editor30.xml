@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Otvori u karticama uređivača</string>
+  <string name="editor_add">Otvori drugu datoteku</string>
+  <string name="editor_split">Podijeli uređivač</string>
+  <string name="editor_minimap">Minikarta</string>
+  <string name="editor_fold">Sažmi kôd</string>
+  <string name="editor_unfold">Proširi sve</string>
+  <string name="sqlite_open">Pregledaj bazu podataka SQLite</string>
+  <string name="sqlite_tables">Tablice</string>
+  <string name="sqlite_schema">Shema</string>
+  <string name="sqlite_empty">Nema redaka</string>
+  <string name="git_open">Prikaži Git repozitorij</string>
+  <string name="git_status">Promjene</string>
+  <string name="git_log">Commitovi</string>
+  <string name="git_clean">Nema lokalnih promjena</string>
+  <string name="git_staged">Pripremljeno za commit</string>
+  <string name="git_untracked">Ne prati se</string>
+  <string name="git_diff_limit">Promjena je prevelika za pretpregled.</string>
+</resources>

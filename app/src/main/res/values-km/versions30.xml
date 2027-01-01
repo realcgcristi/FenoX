@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">រូបថតស្ថានភាពថត</string>
+  <string name="snapshot_save">រូបថតស្ថានភាព</string>
+  <string name="version_save">បម្រុងទុកឥឡូវនេះ</string>
+  <string name="version_daily">បម្រុងទុកប្រចាំថ្ងៃ · រក្សា ៧ ចុងក្រោយ</string>
+  <string name="version_help">ជ្រើសថតក្នុង «សកម្មភាពរហ័ស»។ រូបថតស្ថានភាពកត់ត្រាឯកសារដែលមើលឃើញ និងការផ្លាស់ប្ដូរ។ ការបម្រុងទុកក៏រក្សាច្បាប់ចម្លងឯកជនលើឧបករណ៍នេះដែរ។ ពេលលុបកម្មវិធី ច្បាប់ចម្លងទាំងនោះត្រូវបានលុប។</string>
+  <string name="version_delta">ការផ្លាស់ប្ដូរពីលើកមុន</string>
+  <string name="version_failed">ពិនិត្យថត សិទ្ធិ និងទំហំទំនេរ។</string>
+  <string name="version_restore">ស្ដារច្បាប់ចម្លង</string>
+</resources>

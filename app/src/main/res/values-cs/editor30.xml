@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Otevřít na kartách editoru</string>
+  <string name="editor_add">Otevřít další soubor</string>
+  <string name="editor_split">Rozdělit editor</string>
+  <string name="editor_minimap">Minimapa</string>
+  <string name="editor_fold">Sbalit kód</string>
+  <string name="editor_unfold">Rozbalit vše</string>
+  <string name="sqlite_open">Procházet databázi SQLite</string>
+  <string name="sqlite_tables">Tabulky</string>
+  <string name="sqlite_schema">Schéma</string>
+  <string name="sqlite_empty">Žádné řádky</string>
+  <string name="git_open">Zobrazit repozitář Git</string>
+  <string name="git_status">Změny</string>
+  <string name="git_log">Commity</string>
+  <string name="git_clean">Žádné místní změny</string>
+  <string name="git_staged">Připraveno ke commitu</string>
+  <string name="git_untracked">Nesledováno</string>
+  <string name="git_diff_limit">Změna je pro náhled příliš velká.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Aplikacje do plików</string>
+  <string name="handler_always">Zawsze otwieraj pliki .%1$s w tej aplikacji</string>
+  <string name="handler_type">Typ MIME</string>
+  <string name="handler_help">Do otwierania innych typów plików używaj zainstalowanych aplikacji na Androida. Udostępniany jest tylko otwierany plik i tylko do odczytu.</string>
+  <string name="drag_tip">Przytrzymaj licznik zaznaczenia i przeciągnij go na folder lub kartę. Poczekaj chwilę, aby otworzyć. Przytrzymaj fragment ścieżki, aby zobaczyć sąsiednie foldery.</string>
+</resources>

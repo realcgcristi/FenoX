@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">ట్రాన్స్‌క్రిప్ట్‌ను సమగ్ర శోధనకు జోడించండి</string>
+    <string name="index_remove">శోధన నుంచి ట్రాన్స్‌క్రిప్ట్‌ను తీసివేయండి</string>
+    <string name="subtitle_open">సరిపోలే ఉపశీర్షికలను సవరించండి</string>
+    <string name="subtitle_hint">ఈ పరికరంలో శోధించగల టెక్స్ట్ కాపీని సేవ్ చేయండి. అన్ని ట్రాన్స్‌క్రిప్ట్‌లను తీసివేయడానికి ఫైల్ పేర్ల సూచికను క్లియర్ చేయండి.</string>
+</resources>

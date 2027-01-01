@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Salva fotogramma</string>
+    <string name="video_gif">GIF animata</string>
+    <string name="video_sheet">Provino a contatto</string>
+    <string name="video_similar">Video simili</string>
+    <string name="video_sample">Confronta fotogrammi</string>
+    <string name="video_review">Controlla questi video prima di rimuovere qualsiasi elemento</string>
+    <string name="video_frames">Fotogrammi</string>
+    <string name="video_rate">Fotogrammi al secondo</string>
+    <string name="concept_search">Cerca per significato</string>
+    <string name="concept_index">Indicizza cartella</string>
+    <string name="concept_help">Trova foto e testo per argomento. L’indice rimane su questo dispositivo.</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Otomatisasi file</string>
+  <string name="automation_hint">Salin file baru dan yang berubah dari satu folder. Subfolder, file tersembunyi, dan file yang diubah dalam satu menit terakhir dilewati. Tindakan terjadwal tidak pernah memindahkan atau mengganti file asli.</string>
+  <string name="automation_conflict">Pilih folder terpisah. Hasil tindakan terjadwal tidak boleh diumpankan kembali ke aturan lain.</string>
+  <string name="automation_run">Jalankan sekarang</string>
+  <string name="automation_source">Folder sumber</string>
+  <string name="automation_target">Folder keluaran</string>
+  <string name="automation_preview">Tinjau kecocokan</string>
+  <string name="automation_save">Simpan aturan</string>
+  <string name="shelf_title">Rak file</string>
+  <string name="shelf_add">Tambahkan ke rak</string>
+  <string name="shelf_hint">Kumpulkan file dari berbagai folder untuk nanti. Saat dihapus dari rak, file tetap di tempat asalnya.</string>
+  <string name="receipts_export">Ekspor riwayat transfer</string>
+</resources>

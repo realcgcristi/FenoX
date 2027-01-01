@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Salvează cadrul</string>
+    <string name="video_gif">GIF animat</string>
+    <string name="video_sheet">Planșă de cadre</string>
+    <string name="video_similar">Videoclipuri similare</string>
+    <string name="video_sample">Compară cadrele</string>
+    <string name="video_review">Verifică aceste videoclipuri înainte să ștergi ceva</string>
+    <string name="video_frames">Cadre</string>
+    <string name="video_rate">Cadre pe secundă</string>
+    <string name="concept_search">Caută după sens</string>
+    <string name="concept_index">Indexează dosarul</string>
+    <string name="concept_help">Găsește fotografii și texte după subiect. Indexul rămâne pe acest dispozitiv.</string>
+</resources>

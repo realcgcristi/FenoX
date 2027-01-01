@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Arsip terpasang</string>
+  <string name="mount_archive">Pasang di pemilih file Android</string>
+  <string name="mount_hint">Tampilkan satu arsip tanpa enkripsi sebagai folder hanya baca di pemilih file Android. Hanya file yang Anda buka yang diekstrak. Anda dapat melepasnya di sini kapan saja.</string>
+  <string name="unmount_archive">Lepas</string>
+</resources>

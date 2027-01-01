@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Gai-editorea</string>
+    <string name="style_preview">Probatu gai hau</string>
+    <string name="style_import">Inportatu gaia</string>
+    <string name="style_export">Esportatu gaia</string>
+    <string name="style_file_error">Ezin izan da gaia ireki edo gorde. Egiaztatu fitxategia eta saiatu berriro.</string>
+</resources>

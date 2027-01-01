@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">ເຄື່ອງອ່ານເອກະສານ</string>
+    <string name="document_limit">ເອກະສານນີ້ໃຫຍ່ເກີນໄປສຳລັບການເບິ່ງຕົວຢ່າງ.</string>
+    <string name="document_header">ຮັກສາແຖວທຳອິດໄວ້ເປັນຫົວຕາຕະລາງ</string>
+    <string name="pdf_forms">ຕື່ມແບບຟອມ</string>
+    <string name="pdf_no_forms">PDF ນີ້ບໍ່ມີຊ່ອງທີ່ຮອງຮັບການແກ້ໄຂ.</string>
+    <string name="pdf_redaction">ປິດບັງຂໍ້ມູນໃນ PDF</string>
+    <string name="pdf_redact_hint">ລາກນິ້ວຜ່ານສ່ວນທີ່ມີຂໍ້ມູນລັບ. ສຳເນົາຈະມີພຽງຮູບພາບຂອງໜ້າຕ່າງໆ ແລະ ສ່ວນທີ່ໝາຍໄວ້ຈະຖືກປິດດ້ວຍສີດຳຢ່າງຖາວອນ.</string>
+    <string name="scan_cleanup">ປັບຮູບສະແກນໃຫ້ສະອາດ</string>
+    <string name="scan_shadows">ລຶບເງົາ</string>
+    <string name="scan_ink">ຂາວດຳ</string>
+    <string name="scan_all">ນຳໃຊ້ຕົວກອງນີ້ກັບທຸກໜ້າ</string>
+</resources>

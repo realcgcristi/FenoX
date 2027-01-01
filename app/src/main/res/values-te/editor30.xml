@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">ఎడిటర్ ట్యాబ్‌లలో తెరవండి</string>
+  <string name="editor_add">మరొక ఫైల్ తెరవండి</string>
+  <string name="editor_split">ఎడిటర్‌ను విభజించండి</string>
+  <string name="editor_minimap">చిన్న మ్యాప్</string>
+  <string name="editor_fold">కోడ్‌ను మడవండి</string>
+  <string name="editor_unfold">అన్నింటినీ విస్తరించండి</string>
+  <string name="sqlite_open">SQLite డేటాబేస్‌ను బ్రౌజ్ చేయండి</string>
+  <string name="sqlite_tables">పట్టికలు</string>
+  <string name="sqlite_schema">స్కీమా</string>
+  <string name="sqlite_empty">అడ్డు వరుసలు లేవు</string>
+  <string name="git_open">Git రిపోజిటరీని చూడండి</string>
+  <string name="git_status">మార్పులు</string>
+  <string name="git_log">కమిట్‌లు</string>
+  <string name="git_clean">స్థానిక మార్పులు లేవు</string>
+  <string name="git_staged">కమిట్‌కు సిద్ధంగా ఉంది</string>
+  <string name="git_untracked">ట్రాక్ చేయలేదు</string>
+  <string name="git_diff_limit">ఈ మార్పు ప్రివ్యూకి చాలా పెద్దదిగా ఉంది.</string>
+</resources>

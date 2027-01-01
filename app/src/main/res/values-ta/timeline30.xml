@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">கோப்புகளின் காலவரிசை</string>
+    <string name="forecast_full">சேமிப்பகம் நிரம்பும் என எதிர்பார்க்கப்படும் தேதி</string>
+    <string name="forecast_minimum">கணிப்புக்கு குறைந்தது 48 மணிநேர இடைவெளியில் 3 வெவ்வேறு நாட்களில் ஸ்கேன் செய்ய வேண்டும்.</string>
+    <string name="forecast_stable">சேமிப்பகப் பயன்பாடு தொடர்ந்து அதிகரிக்கவில்லை</string>
+    <string name="forecast_limit">அதிகபட்சம் 90 நாட்களின் ஸ்கேன்களை அடிப்படையாகக் கொண்டது. பயன்பாட்டைப் பொறுத்துக் கணிப்பு மாறும்.</string>
+</resources>

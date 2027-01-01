@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Хронологія файлів</string>
+    <string name="forecast_full">Орієнтовна дата заповнення</string>
+    <string name="forecast_minimum">Для прогнозу потрібні сканування у 3 різні дні протягом щонайменше 48 годин.</string>
+    <string name="forecast_stable">Використання сховища не зростає стабільно</string>
+    <string name="forecast_limit">За даними сканувань за період до 90 днів. Прогноз змінюється залежно від використання.</string>
+</resources>

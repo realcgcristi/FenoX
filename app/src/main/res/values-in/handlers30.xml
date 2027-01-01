@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Aplikasi pembuka file</string>
+  <string name="handler_always">Selalu gunakan aplikasi ini untuk file .%1$s</string>
+  <string name="handler_type">Jenis MIME</string>
+  <string name="handler_help">Gunakan aplikasi Android yang terinstal untuk membuka jenis file lain. Hanya file yang Anda buka yang dibagikan dengan akses baca saja.</string>
+  <string name="drag_tip">Tekan lama jumlah item yang dipilih, lalu tarik ke folder atau tab. Berhenti sebentar untuk membukanya. Tekan lama bagian jalur untuk melihat folder di sekitarnya.</string>
+</resources>

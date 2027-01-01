@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Apl pembuka fail</string>
+  <string name="handler_always">Sentiasa buka fail .%1$s dengan apl ini</string>
+  <string name="handler_type">Jenis MIME</string>
+  <string name="handler_help">Gunakan apl Android yang dipasang untuk jenis fail lain. Hanya fail yang anda buka dikongsi dengan akses baca sahaja.</string>
+  <string name="drag_tip">Tekan lama bilangan item yang dipilih dan seret ke folder atau tab. Berhenti seketika untuk membukanya. Tekan lama bahagian laluan untuk melihat folder berdekatan.</string>
+</resources>

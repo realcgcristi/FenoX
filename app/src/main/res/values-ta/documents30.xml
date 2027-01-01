@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">ஆவணப் படிப்பான்</string>
+    <string name="document_limit">முன்னோட்டம் காட்ட இந்த ஆவணம் மிகவும் பெரியது.</string>
+    <string name="document_header">முதல் வரிசையைத் தலைப்பாக வைத்திரு</string>
+    <string name="pdf_forms">படிவங்களை நிரப்பு</string>
+    <string name="pdf_no_forms">இந்த PDF இல் திருத்தக்கூடிய ஆதரிக்கப்படும் புலங்கள் இல்லை.</string>
+    <string name="pdf_redaction">PDF தகவல்களை மறை</string>
+    <string name="pdf_redact_hint">முக்கியத் தகவல்கள் உள்ள பகுதிகளின் மீது விரலை இழுக்கவும். நகலில் பக்கங்களின் படங்கள் மட்டுமே இருக்கும். குறித்த பகுதிகள் கருப்பு நிறத்தில் நிரந்தரமாக மறைக்கப்படும்.</string>
+    <string name="scan_cleanup">ஸ்கேனைச் சுத்தப்படுத்து</string>
+    <string name="scan_shadows">நிழல்களை அகற்று</string>
+    <string name="scan_ink">கருப்பு வெள்ளை</string>
+    <string name="scan_all">இந்த வடிப்பானை எல்லாப் பக்கங்களுக்கும் பயன்படுத்து</string>
+</resources>

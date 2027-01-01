@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">File automation</string>
+  <string name="automation_hint">Copy new and changed files from one folder. Subfolders, hidden files and files changed in the last minute are skipped. Scheduled actions never move or replace originals.</string>
+  <string name="automation_conflict">Choose separate folders. Scheduled actions cannot feed back into another rule.</string>
+  <string name="automation_run">Run now</string>
+  <string name="automation_source">Source folder</string>
+  <string name="automation_target">Output folder</string>
+  <string name="automation_preview">Review matches</string>
+  <string name="automation_save">Save rule</string>
+  <string name="shelf_title">File shelf</string>
+  <string name="shelf_add">Add to shelf</string>
+  <string name="shelf_hint">Keep files from different folders together for later. Removing them from the shelf leaves your files in place.</string>
+  <string name="receipts_export">Export transfer history</string>
+</resources>

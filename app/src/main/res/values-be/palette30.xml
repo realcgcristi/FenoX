@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Для хуткіх дзеянняў правядзіце двума пальцамі ўніз з верхняй паловы экрана. Націсніце спалучэнне ніжэй, затым Ctrl або Alt разам з літарай ці лічбай або функцыянальную клавішу.</string>
+    <string name="key_conflict">Спалучэнне занятае або не падтрымліваецца. Паспрабуйце іншае.</string>
+    <string name="key_reset">Скінуць спалучэнні клавіш</string>
+    <string name="reach_mode">Рэжым адной рукі</string>
+    <string name="all_results">Шукаць «%1$s» ва ўсіх файлах</string>
+</resources>

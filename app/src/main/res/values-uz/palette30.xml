@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Tezkor amallar uchun ekranning yuqori yarmidan ikki barmoq bilan pastga suring. Quyidagi yorliqni bosing, keyin Ctrl yoki Alt bilan birga harf yoki raqamni yoxud funksiya tugmasini bosing.</string>
+    <string name="key_conflict">Bu tugmalar birikmasi band yoki qoʻllab-quvvatlanmaydi. Boshqasini sinab koʻring.</string>
+    <string name="key_reset">Klaviatura yorliqlarini tiklash</string>
+    <string name="reach_mode">Bir qoʻl rejimi</string>
+    <string name="all_results">Barcha fayllardan “%1$s” ni qidirish</string>
+</resources>

@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Opna í flipum ritils</string>
+  <string name="editor_add">Opna aðra skrá</string>
+  <string name="editor_split">Skipta ritli</string>
+  <string name="editor_minimap">Smákort</string>
+  <string name="editor_fold">Fella kóða saman</string>
+  <string name="editor_unfold">Þenja allt út</string>
+  <string name="sqlite_open">Skoða SQLite-gagnagrunn</string>
+  <string name="sqlite_tables">Töflur</string>
+  <string name="sqlite_schema">Skema</string>
+  <string name="sqlite_empty">Engar raðir</string>
+  <string name="git_open">Skoða Git-safn</string>
+  <string name="git_status">Breytingar</string>
+  <string name="git_log">Framlög</string>
+  <string name="git_clean">Engar staðbundnar breytingar</string>
+  <string name="git_staged">Tilbúið til staðfestingar</string>
+  <string name="git_untracked">Ekki rakið</string>
+  <string name="git_diff_limit">Breytingin er of stór fyrir forskoðun.</string>
+</resources>

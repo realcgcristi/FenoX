@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Montirane arhive</string>
+  <string name="mount_archive">Montiraj u biraču datoteka Androida</string>
+  <string name="mount_hint">Prikažite jednu nešifriranu arhivu kao mapu samo za čitanje u biraču datoteka Androida. Raspakiravaju se samo datoteke koje otvorite. Ovdje je možete demontirati u bilo kojem trenutku.</string>
+  <string name="unmount_archive">Demontiraj</string>
+</resources>

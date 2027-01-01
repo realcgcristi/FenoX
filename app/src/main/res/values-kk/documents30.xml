@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Құжат оқу құралы</string>
+    <string name="document_limit">Құжат алдын ала көру үшін тым үлкен.</string>
+    <string name="document_header">Бірінші жолды тақырып ретінде сақтау</string>
+    <string name="pdf_forms">Пішіндерді толтыру</string>
+    <string name="pdf_no_forms">Бұл PDF файлында өңдеуге болатын қолдаулы өрістер жоқ.</string>
+    <string name="pdf_redaction">PDF ішіндегі деректерді жасыру</string>
+    <string name="pdf_redact_hint">Құпия бөліктердің үстінен саусағыңызды жүргізіңіз. Көшірмеде тек беттердің суреттері болады және белгіленген бөліктер біржола қара түспен жабылады.</string>
+    <string name="scan_cleanup">Сканерленген суретті тазалау</string>
+    <string name="scan_shadows">Көлеңкелерді жою</string>
+    <string name="scan_ink">Ақ-қара</string>
+    <string name="scan_all">Бұл сүзгіні барлық бетке қолдану</string>
+</resources>

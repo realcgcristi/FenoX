@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">文件时间轴</string>
+    <string name="forecast_full">预计存满日期</string>
+    <string name="forecast_minimum">需要在 3 个不同日期进行扫描，跨度至少为 48 小时，才能预测。</string>
+    <string name="forecast_stable">存储空间用量未持续增长</string>
+    <string name="forecast_limit">根据最多 90 天的扫描数据估算。预计日期会随用量变化。</string>
+</resources>

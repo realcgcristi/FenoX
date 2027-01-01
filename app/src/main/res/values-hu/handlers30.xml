@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Fájltípusok alkalmazásai</string>
+  <string name="handler_always">A .%1$s fájlok mindig ezzel az alkalmazással nyíljanak meg</string>
+  <string name="handler_type">MIME-típus</string>
+  <string name="handler_help">Más fájltípusokhoz használd a telepített Android-alkalmazásokat. Csak a megnyitott fájlt osztod meg, kizárólag olvasásra.</string>
+  <string name="drag_tip">Tartsd nyomva a kijelölt elemek számát, és húzd egy mappára vagy lapra. Várj egy pillanatot a megnyitáshoz. A szomszédos mappákhoz tartsd nyomva az útvonal egy részét.</string>
+</resources>

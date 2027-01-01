@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Edytor motywów</string>
+    <string name="style_preview">Wypróbuj ten motyw</string>
+    <string name="style_import">Importuj motyw</string>
+    <string name="style_export">Eksportuj motyw</string>
+    <string name="style_file_error">Nie udało się otworzyć lub zapisać motywu. Sprawdź plik i spróbuj ponownie.</string>
+</resources>

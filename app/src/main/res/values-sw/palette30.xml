@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Ili kuona vitendo vya haraka, telezesha vidole viwili chini kuanzia nusu ya juu ya skrini. Gusa njia ya mkato hapa chini, kisha ubonyeze Ctrl au Alt pamoja na herufi au nambari, au ubonyeze kitufe cha utendaji.</string>
+    <string name="key_conflict">Njia hii ya mkato inatumika au haitumiki kwenye kifaa hiki. Jaribu mchanganyiko mwingine.</string>
+    <string name="key_reset">Weka upya njia za mkato za kibodi</string>
+    <string name="reach_mode">Hali ya kutumia mkono mmoja</string>
+    <string name="all_results">Tafuta “%1$s” katika faili zote</string>
+</resources>

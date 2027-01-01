@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Temaredigeerder</string>
+    <string name="style_preview">Probeer dié tema</string>
+    <string name="style_import">Voer tema in</string>
+    <string name="style_export">Voer tema uit</string>
+    <string name="style_file_error">Kon nie die tema oopmaak of stoor nie. Gaan die lêer na en probeer weer.</string>
+</resources>

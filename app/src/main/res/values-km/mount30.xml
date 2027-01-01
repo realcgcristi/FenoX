@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">បណ្ណសារដែលបានភ្ជាប់</string>
+  <string name="mount_archive">ភ្ជាប់ក្នុងកម្មវិធីជ្រើសឯកសារ Android</string>
+  <string name="mount_hint">បង្ហាញបណ្ណសារមួយដែលមិនបានអ៊ិនគ្រីប ជាថតសម្រាប់អានតែប៉ុណ្ណោះក្នុងកម្មវិធីជ្រើសឯកសារ Android។ មានតែឯកសារដែលអ្នកបើកប៉ុណ្ណោះដែលត្រូវបានស្រង់ចេញ។ អ្នកអាចផ្តាច់វានៅទីនេះបានគ្រប់ពេល។</string>
+  <string name="unmount_archive">ផ្តាច់</string>
+</resources>

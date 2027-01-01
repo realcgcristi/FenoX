@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Aplikacije za datoteke</string>
+  <string name="handler_always">Uvek otvaraj datoteke .%1$s ovom aplikacijom</string>
+  <string name="handler_type">MIME tip</string>
+  <string name="handler_help">Za druge tipove datoteka koristite instalirane Android aplikacije. Deli se samo datoteka koju otvorite, uz pristup samo za čitanje.</string>
+  <string name="drag_tip">Zadržite broj izabranih stavki i prevucite ga na direktorijum ili karticu. Sačekajte trenutak da se otvori. Zadržite deo putanje da biste videli susedne direktorijume.</string>
+</resources>

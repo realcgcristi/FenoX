@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Penyunting tema</string>
+    <string name="style_preview">Cuba tema ini</string>
+    <string name="style_import">Import tema</string>
+    <string name="style_export">Eksport tema</string>
+    <string name="style_file_error">Tema tidak dapat dibuka atau disimpan. Semak fail dan cuba lagi.</string>
+</resources>

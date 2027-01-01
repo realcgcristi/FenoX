@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">已掛載的壓縮檔</string>
+  <string name="mount_archive">掛載至 Android 檔案選擇器</string>
+  <string name="mount_hint">在 Android 檔案選擇器中將一個未加密的壓縮檔顯示為唯讀資料夾。只會解壓縮你開啟的檔案。你可以隨時在這裏卸載壓縮檔。</string>
+  <string name="unmount_archive">卸載</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Krypterat valv</string>
+  <string name="vault_copy">Kopiera till valvet</string>
+  <string name="vault_unlock">Lås upp valvet</string>
+  <string name="vault_lock">Lås valvet</string>
+  <string name="vault_info">Skärmlåset skyddar de här krypterade kopiorna. Originalen ligger kvar där de är. Exportera en kopia innan du tar bort skärmlåset, rensar appdata eller avinstallerar FenoX.</string>
+  <string name="vault_screen">Ställ först in ett säkert skärmlås i Android-inställningarna.</string>
+  <string name="vault_failed">Det gick inte att öppna valvet eller slutföra åtgärden. Kontrollera skärmlåset och tillgängligt utrymme.</string>
+  <string name="vault_export">Exportera okrypterad kopia</string>
+</resources>

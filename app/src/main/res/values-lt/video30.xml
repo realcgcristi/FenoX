@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Išsaugoti kadrą</string>
+    <string name="video_gif">Animuotas GIF</string>
+    <string name="video_sheet">Kadrų suvestinė</string>
+    <string name="video_similar">Panašūs vaizdo įrašai</string>
+    <string name="video_sample">Palyginti kadrus</string>
+    <string name="video_review">Prieš ką nors pašalindami peržiūrėkite šiuos vaizdo įrašus</string>
+    <string name="video_frames">Kadrai</string>
+    <string name="video_rate">Kadrų per sekundę</string>
+    <string name="concept_search">Ieškoti pagal prasmę</string>
+    <string name="concept_index">Indeksuoti aplanką</string>
+    <string name="concept_help">Raskite nuotraukas ir tekstą pagal temą. Indeksas lieka šiame įrenginyje.</string>
+</resources>

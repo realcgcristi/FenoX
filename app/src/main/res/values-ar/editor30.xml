@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">فتح في علامات تبويب المحرّر</string>
+  <string name="editor_add">فتح ملف آخر</string>
+  <string name="editor_split">تقسيم المحرّر</string>
+  <string name="editor_minimap">خريطة مصغّرة</string>
+  <string name="editor_fold">طيّ الشفرة</string>
+  <string name="editor_unfold">توسيع الكل</string>
+  <string name="sqlite_open">تصفّح قاعدة بيانات SQLite</string>
+  <string name="sqlite_tables">الجداول</string>
+  <string name="sqlite_schema">المخطط</string>
+  <string name="sqlite_empty">لا توجد صفوف</string>
+  <string name="git_open">عرض مستودع Git</string>
+  <string name="git_status">التغييرات</string>
+  <string name="git_log">الإيداعات</string>
+  <string name="git_clean">لا توجد تغييرات محلية</string>
+  <string name="git_staged">جاهز للإيداع</string>
+  <string name="git_untracked">غير متتبّع</string>
+  <string name="git_diff_limit">هذا التغيير كبير جدًا ولا يمكن معاينته.</string>
+</resources>

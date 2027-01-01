@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Հավասարիչ և A-B կրկնում</string>
+    <string name="eq_none">Այս ձայնային աշխատաշրջանի համար հավասարիչը հասանելի չէ։ Սկսեք նվագարկումը կամ փորձեք այլ ելք։</string>
+    <string name="gain_reduce">ReplayGain · նվազեցնել բարձր հնչող երգերի ձայնը</string>
+    <string name="waveform">Ալիքի տեսք</string>
+    <string name="waveform_error">Հնարավոր չէ կարդալ այս ձայնագրության ալիքի տեսքը։</string>
+    <string name="subtitle_time">Ենթագրերի ժամանակը վայրկյաններով</string>
+</resources>

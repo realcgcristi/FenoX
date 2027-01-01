@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Stoor raam</string>
+    <string name="video_gif">Geanimeerde GIF</string>
+    <string name="video_sheet">Kontakblad</string>
+    <string name="video_similar">Soortgelyke video\'s</string>
+    <string name="video_sample">Vergelyk rame</string>
+    <string name="video_review">Gaan hierdie video\'s na voordat jy iets verwyder</string>
+    <string name="video_frames">Rame</string>
+    <string name="video_rate">Rame per sekonde</string>
+    <string name="concept_search">Soek volgens betekenis</string>
+    <string name="concept_index">Indekseer vouer</string>
+    <string name="concept_help">Vind foto\'s en teks volgens onderwerp. Die indeks bly op hierdie toestel.</string>
+</resources>

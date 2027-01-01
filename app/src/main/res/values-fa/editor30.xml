@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">باز کردن در برگه‌های ویرایشگر</string>
+  <string name="editor_add">باز کردن فایل دیگر</string>
+  <string name="editor_split">تقسیم ویرایشگر</string>
+  <string name="editor_minimap">نقشهٔ کوچک</string>
+  <string name="editor_fold">جمع کردن کد</string>
+  <string name="editor_unfold">باز کردن همه</string>
+  <string name="sqlite_open">مرور پایگاه دادهٔ SQLite</string>
+  <string name="sqlite_tables">جدول‌ها</string>
+  <string name="sqlite_schema">ساختار</string>
+  <string name="sqlite_empty">ردیفی وجود ندارد</string>
+  <string name="git_open">نمایش مخزن Git</string>
+  <string name="git_status">تغییرات</string>
+  <string name="git_log">کامیت‌ها</string>
+  <string name="git_clean">تغییر محلی وجود ندارد</string>
+  <string name="git_staged">آمادهٔ کامیت</string>
+  <string name="git_untracked">ردیابی‌نشده</string>
+  <string name="git_diff_limit">این تغییر برای پیش‌نمایش بیش از حد بزرگ است.</string>
+</resources>

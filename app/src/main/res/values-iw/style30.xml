@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">עורך ערכות נושא</string>
+    <string name="style_preview">ניסיון של ערכת הנושא</string>
+    <string name="style_import">ייבוא ערכת נושא</string>
+    <string name="style_export">ייצוא ערכת נושא</string>
+    <string name="style_file_error">לא ניתן לפתוח או לשמור את ערכת הנושא. יש לבדוק את הקובץ ולנסות שוב.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Istantanee della cartella</string>
+  <string name="snapshot_save">Istantanea</string>
+  <string name="version_save">Esegui backup ora</string>
+  <string name="version_daily">Backup giornaliero · conserva gli ultimi 7</string>
+  <string name="version_help">Scegli una cartella in «Azioni rapide». Le istantanee registrano i file visibili e le modifiche. I backup salvano anche copie private su questo dispositivo. La disinstallazione dell’app le elimina.</string>
+  <string name="version_delta">Modifiche dall’ultima istantanea</string>
+  <string name="version_failed">Controlla la cartella, le autorizzazioni e lo spazio libero.</string>
+  <string name="version_restore">Ripristina una copia</string>
+</resources>

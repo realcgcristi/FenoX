@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">फोल्डरका स्न्यापसटहरू</string>
+  <string name="snapshot_save">स्न्यापसट</string>
+  <string name="version_save">अहिले नै ब्याकअप गर्नुहोस्</string>
+  <string name="version_daily">दैनिक ब्याकअप · पछिल्ला ७ राख्नुहोस्</string>
+  <string name="version_help">«द्रुत कार्यहरू» मा फोल्डर छान्नुहोस्। स्न्यापसटले देखिने फाइल र परिवर्तनको रेकर्ड राख्छ। ब्याकअपले यस डिभाइसमा निजी प्रतिलिपि पनि राख्छ। एप अनइन्स्टल गर्दा ती मेटिन्छन्।</string>
+  <string name="version_delta">अघिल्लो स्न्यापसटपछिका परिवर्तनहरू</string>
+  <string name="version_failed">फोल्डर, अनुमति र खाली ठाउँ जाँच्नुहोस्।</string>
+  <string name="version_restore">एउटा प्रतिलिपि पुनर्स्थापना गर्नुहोस्</string>
+</resources>

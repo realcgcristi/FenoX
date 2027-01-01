@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">ಪ್ರತಿಲಿಪಿಯನ್ನು ಸಾರ್ವತ್ರಿಕ ಹುಡುಕಾಟಕ್ಕೆ ಸೇರಿಸಿ</string>
+    <string name="index_remove">ಹುಡುಕಾಟದಿಂದ ಪ್ರತಿಲಿಪಿ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="subtitle_open">ಹೊಂದುವ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಎಡಿಟ್ ಮಾಡಿ</string>
+    <string name="subtitle_hint">ಈ ಸಾಧನದಲ್ಲಿ ಹುಡುಕಬಹುದಾದ ಪಠ್ಯದ ಪ್ರತಿಯನ್ನು ಉಳಿಸಿ. ಎಲ್ಲಾ ಪ್ರತಿಲಿಪಿಗಳನ್ನು ತೆಗೆದುಹಾಕಲು ಫೈಲ್ ಹೆಸರುಗಳ ಸೂಚಿಯನ್ನು ತೆರವುಗೊಳಿಸಿ.</string>
+</resources>

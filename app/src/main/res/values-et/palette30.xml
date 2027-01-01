@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Kiirtoimingute avamiseks pühi kahe sõrmega ekraani ülemisest poolest alla. Puuduta all otseteed, seejärel vajuta Ctrl või Alt koos tähe või numbriga või vajuta funktsiooniklahvi.</string>
+    <string name="key_conflict">Otsetee on kasutusel või pole toetatud. Proovi teist kombinatsiooni.</string>
+    <string name="key_reset">Lähtesta kiirklahvid</string>
+    <string name="reach_mode">Ühe käe režiim</string>
+    <string name="all_results">Otsi teksti „%1$s“ kõigist failidest</string>
+</resources>

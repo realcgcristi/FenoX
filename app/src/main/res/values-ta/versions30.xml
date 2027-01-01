@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">கோப்புறை நிலைப் பதிவுகள்</string>
+  <string name="snapshot_save">நிலைப் பதிவு</string>
+  <string name="version_save">இப்போது காப்புப் பிரதி எடு</string>
+  <string name="version_daily">தினசரிக் காப்புப் பிரதி · கடைசி 7 பிரதிகளை வைத்திரு</string>
+  <string name="version_help">«விரைவான செயல்கள்» என்பதில் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும். நிலைப் பதிவுகள் தெரியும் கோப்புகளையும் மாற்றங்களையும் கண்காணிக்கும். காப்புப் பிரதிகள் இந்தச் சாதனத்தில் தனிப்பட்ட நகல்களையும் சேமிக்கும். ஆப்ஸை நிறுவல் நீக்கினால் அவை நீங்கும்.</string>
+  <string name="version_delta">முந்தைய பதிவுக்குப் பிந்தைய மாற்றங்கள்</string>
+  <string name="version_failed">கோப்புறை, அனுமதிகள், காலி இடத்தைச் சரிபார்க்கவும்.</string>
+  <string name="version_restore">நகலை மீட்டமை</string>
+</resources>

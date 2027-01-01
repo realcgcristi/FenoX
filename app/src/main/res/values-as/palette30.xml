@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">দ্ৰুত কাৰ্যৰ বাবে স্ক্ৰীণৰ ওপৰৰ আধা অংশৰ পৰা দুটা আঙুলিৰে তললৈ ছোৱাইপ কৰক। তলৰ এটা চৰ্টকাটত টেপ কৰি Ctrl বা Alt ৰ সৈতে এটা আখৰ বা অংক টিপক বা এটা ফাংচন কী টিপক।</string>
+    <string name="key_conflict">এই চৰ্টকাট ব্যৱহৃত হৈছে বা সমৰ্থিত নহয়। আন এটা সংমিশ্ৰণ চেষ্টা কৰক।</string>
+    <string name="key_reset">কীব’ৰ্ডৰ চৰ্টকাট ৰিছেট কৰক</string>
+    <string name="reach_mode">এখন হাতেৰে ব্যৱহাৰৰ ম’ড</string>
+    <string name="all_results">সকলো ফাইলত “%1$s” বিচাৰক</string>
+</resources>

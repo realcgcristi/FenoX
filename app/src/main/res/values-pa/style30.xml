@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">ਥੀਮ ਐਡੀਟਰ</string>
+    <string name="style_preview">ਇਹ ਥੀਮ ਅਜ਼ਮਾਓ</string>
+    <string name="style_import">ਥੀਮ ਇੰਪੋਰਟ ਕਰੋ</string>
+    <string name="style_export">ਥੀਮ ਐਕਸਪੋਰਟ ਕਰੋ</string>
+    <string name="style_file_error">ਥੀਮ ਖੋਲ੍ਹੀ ਜਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਫ਼ਾਈਲ ਜਾਂਚ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+</resources>

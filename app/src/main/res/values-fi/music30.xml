@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Taajuuskorjain ja A-B-toisto</string>
+    <string name="eq_none">Tässä ääni-istunnossa ei ole käytettävissä taajuuskorjainta. Aloita toisto tai kokeile toista äänilähtöä.</string>
+    <string name="gain_reduce">ReplayGain · hiljennä liian voimakkaita kappaleita</string>
+    <string name="waveform">Aaltomuoto</string>
+    <string name="waveform_error">Tallenteen aaltomuotoa ei voi lukea.</string>
+    <string name="subtitle_time">Tekstitysten ajoitus sekunteina</string>
+</resources>

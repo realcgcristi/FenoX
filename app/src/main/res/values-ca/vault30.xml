@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Caixa forta xifrada</string>
+  <string name="vault_copy">Copia a la caixa forta</string>
+  <string name="vault_unlock">Desbloqueja la caixa forta</string>
+  <string name="vault_lock">Bloqueja la caixa forta</string>
+  <string name="vault_info">El bloqueig de pantalla protegeix aquestes còpies xifrades. Els originals es queden on són. Exporta una còpia abans de treure el bloqueig de pantalla, esborrar les dades de l’aplicació o desinstal·lar FenoX.</string>
+  <string name="vault_screen">Primer configura un bloqueig de pantalla segur a la configuració d’Android.</string>
+  <string name="vault_failed">No s’ha pogut obrir la caixa forta o completar l’operació. Comprova el bloqueig de pantalla i l’espai disponible.</string>
+  <string name="vault_export">Exporta una còpia sense xifrar</string>
+</resources>

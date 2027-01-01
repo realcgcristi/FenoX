@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">תמונות מצב של תיקייה</string>
+  <string name="snapshot_save">תמונת מצב</string>
+  <string name="version_save">גיבוי עכשיו</string>
+  <string name="version_daily">גיבוי יומי · שמירת 7 האחרונים</string>
+  <string name="version_help">בחרו תיקייה בקטע ״פעולות מהירות״. תמונות המצב עוקבות אחר הקבצים הגלויים והשינויים. הגיבויים שומרים גם עותקים פרטיים במכשיר הזה. הסרת האפליקציה מוחקת אותם.</string>
+  <string name="version_delta">שינויים מאז תמונת המצב הקודמת</string>
+  <string name="version_failed">בדקו את התיקייה, ההרשאות והמקום הפנוי.</string>
+  <string name="version_restore">שחזור עותק</string>
+</resources>

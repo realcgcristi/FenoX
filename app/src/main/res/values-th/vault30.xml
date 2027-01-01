@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">ตู้นิรภัยที่เข้ารหัส</string>
+  <string name="vault_copy">คัดลอกไปยังตู้นิรภัย</string>
+  <string name="vault_unlock">ปลดล็อกตู้นิรภัย</string>
+  <string name="vault_lock">ล็อกตู้นิรภัย</string>
+  <string name="vault_info">การล็อกหน้าจอจะปกป้องสำเนาที่เข้ารหัสเหล่านี้ ไฟล์ต้นฉบับยังคงอยู่ที่เดิม โปรดส่งออกสำเนาก่อนปิดการล็อกหน้าจอ ล้างข้อมูลแอป หรือถอนการติดตั้ง FenoX</string>
+  <string name="vault_screen">ตั้งค่าการล็อกหน้าจอที่ปลอดภัยในการตั้งค่า Android ก่อน</string>
+  <string name="vault_failed">เปิดตู้นิรภัยหรือดำเนินการนี้ให้เสร็จไม่ได้ โปรดตรวจสอบการล็อกหน้าจอและพื้นที่ว่าง</string>
+  <string name="vault_export">ส่งออกสำเนาที่ไม่เข้ารหัส</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Хронология файлов</string>
+    <string name="forecast_full">Ожидаемая дата заполнения</string>
+    <string name="forecast_minimum">Для прогноза нужны сканирования в 3 разных дня за период не менее 48 часов.</string>
+    <string name="forecast_stable">Объём занятого места не растёт стабильно</string>
+    <string name="forecast_limit">По данным сканирований за период до 90 дней. Прогноз меняется в зависимости от использования.</string>
+</resources>

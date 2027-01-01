@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">文件打开方式</string>
+  <string name="handler_always">始终使用此应用打开 .%1$s 文件</string>
+  <string name="handler_type">MIME 类型</string>
+  <string name="handler_help">使用已安装的 Android 应用打开其他类型的文件。只有你打开的文件会以只读方式共享。</string>
+  <string name="drag_tip">按住所选项目数，将其拖到文件夹或标签页上。稍作停留即可打开。按住路径中的一段可查看相邻文件夹。</string>
+</resources>

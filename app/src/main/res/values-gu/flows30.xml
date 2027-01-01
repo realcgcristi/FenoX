@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ફાઇલના કામનું ઑટોમેશન</string>
+  <string name="automation_hint">એક ફોલ્ડરની નવી અને બદલાયેલી ફાઇલો કૉપિ કરો. સબફોલ્ડર, છુપાયેલી ફાઇલો અને છેલ્લી મિનિટમાં બદલાયેલી ફાઇલો છોડવામાં આવે છે. શેડ્યૂલ કરેલા કામ મૂળ ફાઇલોને ક્યારેય ખસેડતાં કે બદલતાં નથી.</string>
+  <string name="automation_conflict">અલગ ફોલ્ડર પસંદ કરો. શેડ્યૂલ કરેલા કામનું આઉટપુટ બીજા નિયમમાં પાછું મોકલી શકાતું નથી.</string>
+  <string name="automation_run">હમણાં ચલાવો</string>
+  <string name="automation_source">સ્રોત ફોલ્ડર</string>
+  <string name="automation_target">આઉટપુટ ફોલ્ડર</string>
+  <string name="automation_preview">મેળ ખાતી ફાઇલો તપાસો</string>
+  <string name="automation_save">નિયમ સાચવો</string>
+  <string name="shelf_title">ફાઇલ શેલ્ફ</string>
+  <string name="shelf_add">શેલ્ફમાં ઉમેરો</string>
+  <string name="shelf_hint">અલગ ફોલ્ડરની ફાઇલો પછી માટે એકસાથે રાખો. શેલ્ફમાંથી કાઢવાથી ફાઇલો તેમની જગ્યાએ જ રહે છે.</string>
+  <string name="receipts_export">ટ્રાન્સફરનો ઇતિહાસ નિકાસ કરો</string>
+</resources>

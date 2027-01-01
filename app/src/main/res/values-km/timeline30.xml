@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">បន្ទាត់ពេលវេលាឯកសារ</string>
+    <string name="forecast_full">កាលបរិច្ឆេទប៉ាន់ស្មានដែលទំហំផ្ទុកនឹងពេញ</string>
+    <string name="forecast_minimum">ការព្យាករណ៍ត្រូវការការស្កេនក្នុង ៣ ថ្ងៃផ្សេងគ្នា ដែលគ្របដណ្តប់យ៉ាងតិច ៤៨ ម៉ោង។</string>
+    <string name="forecast_stable">ការប្រើទំហំផ្ទុកមិនកើនឡើងជាបន្តបន្ទាប់ទេ</string>
+    <string name="forecast_limit">ផ្អែកលើការស្កេនរយៈពេលរហូតដល់ ៩០ ថ្ងៃ។ ការប៉ាន់ស្មានប្រែប្រួលតាមការប្រើប្រាស់។</string>
+</resources>

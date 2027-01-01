@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ఫైల్ తెరిచే యాప్‌లు</string>
+  <string name="handler_always">.%1$s ఫైళ్లను ఎల్లప్పుడూ ఈ యాప్‌తో తెరవండి</string>
+  <string name="handler_type">MIME రకం</string>
+  <string name="handler_help">ఇతర ఫైల్ రకాల కోసం ఇన్‌స్టాల్ చేసిన Android యాప్‌లను ఉపయోగించండి. మీరు తెరిచే ఫైల్ మాత్రమే చదివే అనుమతితో షేర్ అవుతుంది.</string>
+  <string name="drag_tip">ఎంచుకున్న అంశాల సంఖ్యను నొక్కి పట్టుకుని ఫోల్డర్ లేదా ట్యాబ్‌పైకి లాగండి. తెరవడానికి కొద్దిసేపు ఆగండి. సమీప ఫోల్డర్‌లను చూడటానికి మార్గంలోని భాగాన్ని నొక్కి పట్టుకోండి.</string>
+</resources>

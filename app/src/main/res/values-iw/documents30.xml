@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">קורא מסמכים</string>
+    <string name="document_limit">המסמך גדול מדי לתצוגה מקדימה.</string>
+    <string name="document_header">שמירת השורה הראשונה ככותרת</string>
+    <string name="pdf_forms">מילוי טפסים</string>
+    <string name="pdf_no_forms">אין בקובץ PDF זה שדות נתמכים שניתנים לעריכה.</string>
+    <string name="pdf_redaction">השחרת מידע ב‑PDF</string>
+    <string name="pdf_redact_hint">יש לגרור את האצבע על אזורים רגישים. העותק יכיל רק תמונות של העמודים, והאזורים שסומנו יושחרו לצמיתות.</string>
+    <string name="scan_cleanup">ניקוי הסריקה</string>
+    <string name="scan_shadows">הסרת צללים</string>
+    <string name="scan_ink">שחור ולבן</string>
+    <string name="scan_all">החלת המסנן הזה על כל העמודים</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Encrypted vault</string>
+  <string name="vault_copy">Copy to vault</string>
+  <string name="vault_unlock">Unlock vault</string>
+  <string name="vault_lock">Lock vault</string>
+  <string name="vault_info">Your screen lock protects these encrypted copies. Originals stay where they are. Export a copy before removing your screen lock, clearing app data or uninstalling FenoX.</string>
+  <string name="vault_screen">Set a secure screen lock in Android settings first.</string>
+  <string name="vault_failed">Couldn’t open the vault or complete this operation. Check your screen lock and available space.</string>
+  <string name="vault_export">Export unencrypted copy</string>
+</resources>

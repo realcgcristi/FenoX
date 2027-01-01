@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Ibhokisi elibethelwe</string>
+  <string name="vault_copy">Kopishela ebhokisini</string>
+  <string name="vault_unlock">Vula ibhokisi</string>
+  <string name="vault_lock">Khiya ibhokisi</string>
+  <string name="vault_info">Ukukhiya isikrini kuvikela lawa makhophi abethelwe. Amafayela oqobo ahlala lapho ekhona. Khipha ikhophi ngaphambi kokususa ukukhiya isikrini, ukusula idatha yohlelo lokusebenza noma ukukhipha i-FenoX.</string>
+  <string name="vault_screen">Qala ngokusetha ukukhiya isikrini okuphephile kuzilungiselelo ze-Android.</string>
+  <string name="vault_failed">Ayikwazanga ukuvula ibhokisi noma ukuqedela lesi senzo. Hlola ukukhiya isikrini nendawo etholakalayo.</string>
+  <string name="vault_export">Khipha ikhophi engabethelwe</string>
+</resources>

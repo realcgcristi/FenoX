@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ຕົວປັບສຽງ ແລະ ການຫຼິ້ນຊ້ຳ A-B</string>
+    <string name="eq_none">ບໍ່ມີຕົວປັບສຽງສຳລັບຮອບນີ້. ເລີ່ມຫຼິ້ນ ຫຼື ລອງໃຊ້ອຸປະກອນສົ່ງສຽງອື່ນ.</string>
+    <string name="gain_reduce">ReplayGain · ຫຼຸດສຽງເພງທີ່ດັງເກີນໄປ</string>
+    <string name="waveform">ຮູບຄື້ນສຽງ</string>
+    <string name="waveform_error">ອ່ານຮູບຄື້ນຂອງສຽງບັນທຶກນີ້ບໍ່ໄດ້.</string>
+    <string name="subtitle_time">ເວລາຄຳບັນຍາຍເປັນວິນາທີ</string>
+</resources>

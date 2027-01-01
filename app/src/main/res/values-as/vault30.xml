@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">এনক্ৰিপ্ট কৰা ভল্ট</string>
+  <string name="vault_copy">ভল্টলৈ প্ৰতিলিপি কৰক</string>
+  <string name="vault_unlock">ভল্ট আনলক কৰক</string>
+  <string name="vault_lock">ভল্ট লক কৰক</string>
+  <string name="vault_info">আপোনাৰ স্ক্ৰীন লকে এই এনক্ৰিপ্ট কৰা প্ৰতিলিপিবোৰ সুৰক্ষিত ৰাখে। মূল ফাইলবোৰ আগৰ ঠাইতে থাকে। স্ক্ৰীন লক আঁতৰোৱা, এপৰ ডেটা মচা বা FenoX আনইনষ্টল কৰাৰ আগতে এটা প্ৰতিলিপি এক্সপ’ৰ্ট কৰক।</string>
+  <string name="vault_screen">প্ৰথমে Android ছেটিঙত এটা সুৰক্ষিত স্ক্ৰীন লক ছেট কৰক।</string>
+  <string name="vault_failed">ভল্ট খুলিব পৰা নগ’ল বা এই কামটো সম্পূৰ্ণ কৰিব পৰা নগ’ল। স্ক্ৰীন লক আৰু উপলব্ধ ঠাই পৰীক্ষা কৰক।</string>
+  <string name="vault_export">এনক্ৰিপ্ট নকৰা প্ৰতিলিপি এক্সপ’ৰ্ট কৰক</string>
+</resources>

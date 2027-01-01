@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Bestandsautomatisering</string>
+  <string name="automation_hint">Kopieer nieuwe en gewijzigde bestanden uit één map. Submappen, verborgen bestanden en bestanden die de afgelopen minuut zijn gewijzigd worden overgeslagen. Geplande acties verplaatsen of vervangen de originelen nooit.</string>
+  <string name="automation_conflict">Kies aparte mappen. De uitvoer van een geplande actie mag niet terugvloeien naar een andere regel.</string>
+  <string name="automation_run">Nu uitvoeren</string>
+  <string name="automation_source">Bronmap</string>
+  <string name="automation_target">Doelmap</string>
+  <string name="automation_preview">Overeenkomsten bekijken</string>
+  <string name="automation_save">Regel opslaan</string>
+  <string name="shelf_title">Bestandsplank</string>
+  <string name="shelf_add">Op de plank zetten</string>
+  <string name="shelf_hint">Verzamel bestanden uit verschillende mappen voor later. Als je ze van de plank haalt, blijven ze op hun plek staan.</string>
+  <string name="receipts_export">Overdrachtsgeschiedenis exporteren</string>
+</resources>

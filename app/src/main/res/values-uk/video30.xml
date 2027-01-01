@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Зберегти кадр</string>
+    <string name="video_gif">Анімований GIF</string>
+    <string name="video_sheet">Аркуш мініатюр</string>
+    <string name="video_similar">Схожі відео</string>
+    <string name="video_sample">Порівняти кадри</string>
+    <string name="video_review">Перегляньте ці відео, перш ніж щось видаляти</string>
+    <string name="video_frames">Кадри</string>
+    <string name="video_rate">Кадрів за секунду</string>
+    <string name="concept_search">Пошук за змістом</string>
+    <string name="concept_index">Індексувати папку</string>
+    <string name="concept_help">Знаходьте фотографії й текст за темою. Індекс залишається на цьому пристрої.</string>
+</resources>

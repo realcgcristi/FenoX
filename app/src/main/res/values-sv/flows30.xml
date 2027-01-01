@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Filautomatisering</string>
+  <string name="automation_hint">Kopiera nya och ändrade filer från en mapp. Undermappar, dolda filer och filer som ändrats den senaste minuten hoppas över. Schemalagda åtgärder flyttar eller ersätter aldrig originalen.</string>
+  <string name="automation_conflict">Välj separata mappar. Resultatet av en schemalagd åtgärd får inte matas tillbaka till en annan regel.</string>
+  <string name="automation_run">Kör nu</string>
+  <string name="automation_source">Källmapp</string>
+  <string name="automation_target">Målmapp</string>
+  <string name="automation_preview">Granska träffar</string>
+  <string name="automation_save">Spara regel</string>
+  <string name="shelf_title">Filhylla</string>
+  <string name="shelf_add">Lägg på hyllan</string>
+  <string name="shelf_hint">Samla filer från olika mappar till senare. När du tar bort dem från hyllan ligger filerna kvar på sin plats.</string>
+  <string name="receipts_export">Exportera överföringshistorik</string>
+</resources>

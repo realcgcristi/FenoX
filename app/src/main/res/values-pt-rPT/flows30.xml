@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatização de ficheiros</string>
+  <string name="automation_hint">Copie ficheiros novos e alterados de uma pasta. São ignoradas as subpastas, os ficheiros ocultos e os alterados no último minuto. As ações agendadas nunca movem nem substituem os originais.</string>
+  <string name="automation_conflict">Escolha pastas separadas. O resultado de uma ação agendada não pode voltar a alimentar outra regra.</string>
+  <string name="automation_run">Executar agora</string>
+  <string name="automation_source">Pasta de origem</string>
+  <string name="automation_target">Pasta de destino</string>
+  <string name="automation_preview">Rever correspondências</string>
+  <string name="automation_save">Guardar regra</string>
+  <string name="shelf_title">Prateleira de ficheiros</string>
+  <string name="shelf_add">Adicionar à prateleira</string>
+  <string name="shelf_hint">Junte ficheiros de várias pastas para usar mais tarde. Ao retirá-los da prateleira, os ficheiros ficam no mesmo local.</string>
+  <string name="receipts_export">Exportar histórico de transferências</string>
+</resources>

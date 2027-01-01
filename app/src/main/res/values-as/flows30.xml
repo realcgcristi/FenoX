@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">স্বয়ংক্ৰিয় ফাইলৰ কাম</string>
+  <string name="automation_hint">এটা ফ’ল্ডাৰৰ পৰা নতুন আৰু সলনি হোৱা ফাইল কপি কৰক। উপ-ফ’ল্ডাৰ, লুকুৱাই ৰখা ফাইল আৰু যোৱা এক মিনিটত সলনি হোৱা ফাইল এৰি যোৱা হয়। নিৰ্ধাৰিত কামে মূল ফাইল কেতিয়াও স্থানান্তৰ বা সলনি নকৰে।</string>
+  <string name="automation_conflict">পৃথক ফ’ল্ডাৰ বাছক। নিৰ্ধাৰিত কামৰ ফলাফল আন এটা নিয়মলৈ ঘূৰাই পঠিয়াব নোৱাৰি।</string>
+  <string name="automation_run">এতিয়াই চলাওক</string>
+  <string name="automation_source">উৎস ফ’ল্ডাৰ</string>
+  <string name="automation_target">আউটপুট ফ’ল্ডাৰ</string>
+  <string name="automation_preview">মিলা ফাইল চাওক</string>
+  <string name="automation_save">নিয়ম ছেভ কৰক</string>
+  <string name="shelf_title">ফাইলৰ শ্বেল্ফ</string>
+  <string name="shelf_add">শ্বেল্ফত যোগ কৰক</string>
+  <string name="shelf_hint">বিভিন্ন ফ’ল্ডাৰৰ ফাইল পিছৰ বাবে একেলগে ৰাখক। শ্বেল্ফৰ পৰা আঁতৰালেও ফাইলবোৰ আগৰ ঠাইতে থাকে।</string>
+  <string name="receipts_export">স্থানান্তৰৰ ইতিহাস এক্সপ’ৰ্ট কৰক</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Skjalalesari</string>
+    <string name="document_limit">Skjalið er of stórt fyrir forskoðun.</string>
+    <string name="document_header">Halda fyrstu línu sem haus</string>
+    <string name="pdf_forms">Fylla út eyðublöð</string>
+    <string name="pdf_no_forms">Engir studdir breytanlegir reitir eru í þessu PDF-skjali.</string>
+    <string name="pdf_redaction">Hylja upplýsingar í PDF-skjali</string>
+    <string name="pdf_redact_hint">Dragðu yfir viðkvæm svæði. Afritið inniheldur aðeins myndir af síðunum þar sem merktu svæðin eru varanlega hulin með svörtum lit.</string>
+    <string name="scan_cleanup">Hreinsa skönnun</string>
+    <string name="scan_shadows">Fjarlægja skugga</string>
+    <string name="scan_ink">Svarthvítt</string>
+    <string name="scan_all">Nota þessa síu á allar síður</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">የተመሰጠረ ማከማቻ</string>
+  <string name="vault_copy">ወደ ማከማቻው ቅዳ</string>
+  <string name="vault_unlock">ማከማቻውን ክፈት</string>
+  <string name="vault_lock">ማከማቻውን ቆልፍ</string>
+  <string name="vault_info">የማያ ገጽ ቁልፍዎ እነዚህን የተመሰጠሩ ቅጂዎች ይጠብቃል። ዋናዎቹ ፋይሎች ባሉበት ይቆያሉ። የማያ ገጽ ቁልፍዎን ከማስወገድዎ፣ የመተግበሪያውን ውሂብ ከማጽዳትዎ ወይም FenoXን ከማራገፍዎ በፊት ቅጂ ወደ ውጭ ይላኩ።</string>
+  <string name="vault_screen">መጀመሪያ በAndroid ቅንብሮች ውስጥ ደህንነቱ የተጠበቀ የማያ ገጽ ቁልፍ ያዘጋጁ።</string>
+  <string name="vault_failed">ማከማቻውን መክፈት ወይም ይህን ተግባር ማጠናቀቅ አልተቻለም። የማያ ገጽ ቁልፍዎንና ነፃ ቦታውን ያረጋግጡ።</string>
+  <string name="vault_export">ያልተመሰጠረ ቅጂ ወደ ውጭ ላክ</string>
+</resources>

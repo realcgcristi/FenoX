@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">රාමුව සුරකින්න</string>
+    <string name="video_gif">සජීවිකරණ GIF</string>
+    <string name="video_sheet">රාමු සිඟිති රූ පත්‍රය</string>
+    <string name="video_similar">සමාන වීඩියෝ</string>
+    <string name="video_sample">රාමු සසඳන්න</string>
+    <string name="video_review">කිසිවක් ඉවත් කිරීමට පෙර මෙම වීඩියෝ සමාලෝචනය කරන්න</string>
+    <string name="video_frames">රාමු</string>
+    <string name="video_rate">තත්පරයකට රාමු</string>
+    <string name="concept_search">අර්ථය අනුව සොයන්න</string>
+    <string name="concept_index">ෆෝල්ඩරය සුචිගත කරන්න</string>
+    <string name="concept_help">මාතෘකාව අනුව ඡායාරූප සහ පෙළ සොයන්න. සුචිය මෙම උපාංගයේම පවතී.</string>
+</resources>

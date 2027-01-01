@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Аутоматизација датотека</string>
+  <string name="automation_hint">Копирајте нове и измењене датотеке из једне фасцикле. Прескачу се потфасцикле, скривене датотеке и датотеке измењене у последњем минуту. Заказане радње никад не премештају нити замењују оригинале.</string>
+  <string name="automation_conflict">Изаберите одвојене фасцикле. Излаз заказане радње не може се враћати у друго правило.</string>
+  <string name="automation_run">Покрени одмах</string>
+  <string name="automation_source">Изворна фасцикла</string>
+  <string name="automation_target">Излазна фасцикла</string>
+  <string name="automation_preview">Прегледај подударања</string>
+  <string name="automation_save">Сачувај правило</string>
+  <string name="shelf_title">Полица за датотеке</string>
+  <string name="shelf_add">Додај на полицу</string>
+  <string name="shelf_hint">Држите датотеке из различитих фасцикли на окупу за касније. Кад их уклоните са полице, оне остају на својим местима.</string>
+  <string name="receipts_export">Извези историју преноса</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Στιγμιότυπα φακέλου</string>
+  <string name="snapshot_save">Στιγμιότυπο</string>
+  <string name="version_save">Αντίγραφο ασφαλείας τώρα</string>
+  <string name="version_daily">Καθημερινά αντίγραφα · διατήρηση των τελευταίων 7</string>
+  <string name="version_help">Επιλέξτε φάκελο στην ενότητα «Γρήγορες ενέργειες». Τα στιγμιότυπα καταγράφουν ορατά αρχεία και αλλαγές. Τα αντίγραφα ασφαλείας αποθηκεύουν επίσης ιδιωτικά αντίγραφα στη συσκευή. Η απεγκατάσταση τα διαγράφει.</string>
+  <string name="version_delta">Αλλαγές από το προηγούμενο στιγμιότυπο</string>
+  <string name="version_failed">Ελέγξτε τον φάκελο, τα δικαιώματα και τον ελεύθερο χώρο.</string>
+  <string name="version_restore">Επαναφορά αντιγράφου</string>
+</resources>

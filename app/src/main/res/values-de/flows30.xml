@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Dateiautomatisierung</string>
+  <string name="automation_hint">Kopiere neue und geänderte Dateien aus einem Ordner. Unterordner, versteckte Dateien und Änderungen der letzten Minute werden übersprungen. Geplante Aktionen verschieben oder ersetzen nie die Originale.</string>
+  <string name="automation_conflict">Wähle getrennte Ordner. Die Ausgabe einer geplanten Aktion darf nicht an eine andere Regel zurückfließen.</string>
+  <string name="automation_run">Jetzt ausführen</string>
+  <string name="automation_source">Quellordner</string>
+  <string name="automation_target">Zielordner</string>
+  <string name="automation_preview">Treffer prüfen</string>
+  <string name="automation_save">Regel speichern</string>
+  <string name="shelf_title">Dateiablage</string>
+  <string name="shelf_add">Zur Ablage hinzufügen</string>
+  <string name="shelf_hint">Sammle Dateien aus verschiedenen Ordnern für später. Wenn du sie aus der Ablage entfernst, bleiben sie an ihrem ursprünglichen Ort.</string>
+  <string name="receipts_export">Übertragungsverlauf exportieren</string>
+</resources>

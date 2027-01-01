@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Mapes momentuzņēmumi</string>
+  <string name="snapshot_save">Momentuzņēmums</string>
+  <string name="version_save">Dublēt tūlīt</string>
+  <string name="version_daily">Ikdienas dublējums · paturēt pēdējos 7</string>
+  <string name="version_help">Sadaļā “Ātrās darbības” izvēlieties mapi. Momentuzņēmumos reģistrē redzamos failus un izmaiņas. Dublējot šajā ierīcē tiek glabātas arī privātas kopijas. Atinstalējot lietotni, tās tiek izdzēstas.</string>
+  <string name="version_delta">Izmaiņas kopš iepriekšējā momentuzņēmuma</string>
+  <string name="version_failed">Pārbaudiet mapi, atļaujas un brīvo vietu.</string>
+  <string name="version_restore">Atjaunot kopiju</string>
+</resources>

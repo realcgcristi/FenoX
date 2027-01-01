@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Προβολή εγγράφων</string>
+    <string name="document_limit">Το έγγραφο είναι πολύ μεγάλο για προεπισκόπηση.</string>
+    <string name="document_header">Διατήρηση της πρώτης γραμμής ως κεφαλίδας</string>
+    <string name="pdf_forms">Συμπλήρωση φορμών</string>
+    <string name="pdf_no_forms">Αυτό το PDF δεν περιέχει υποστηριζόμενα επεξεργάσιμα πεδία.</string>
+    <string name="pdf_redaction">Απόκρυψη στοιχείων PDF</string>
+    <string name="pdf_redact_hint">Σύρετε πάνω από ευαίσθητες περιοχές. Το αντίγραφο περιέχει μόνο εικόνες των σελίδων με τις επιλεγμένες περιοχές μόνιμα καλυμμένες με μαύρο.</string>
+    <string name="scan_cleanup">Καθαρισμός σάρωσης</string>
+    <string name="scan_shadows">Αφαίρεση σκιών</string>
+    <string name="scan_ink">Ασπρόμαυρο</string>
+    <string name="scan_all">Εφαρμογή του φίλτρου σε όλες τις σελίδες</string>
+</resources>

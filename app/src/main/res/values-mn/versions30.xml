@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">Фолдерын төлөвийн агшин зураг</string>
+  <string name="snapshot_save">Агшин зураг</string>
+  <string name="version_save">Одоо нөөцлөх</string>
+  <string name="version_daily">Өдөр бүр нөөцлөх · сүүлийн 7-г хадгалах</string>
+  <string name="version_help">«Шуурхай үйлдэл» хэсгээс фолдер сонгоно уу. Агшин зураг ил харагдах файл, өөрчлөлтийг бүртгэнэ. Нөөцлөхөд энэ төхөөрөмж дээр хувийн хуулбарууд бас хадгалагдана. Аппыг устгахад тэдгээр нь устана.</string>
+  <string name="version_delta">Өмнөх агшин зургаас хойших өөрчлөлт</string>
+  <string name="version_failed">Фолдер, зөвшөөрөл, сул зайг шалгана уу.</string>
+  <string name="version_restore">Хуулбарыг сэргээх</string>
+</resources>

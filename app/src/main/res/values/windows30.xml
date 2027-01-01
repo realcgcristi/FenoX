@@ -1,0 +1,3 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="windows_quick">Quick access</string>
+</resources>

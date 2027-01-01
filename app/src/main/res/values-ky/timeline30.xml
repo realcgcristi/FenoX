@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Файлдардын убакыт тилкеси</string>
+    <string name="forecast_full">Эс тутумдун толушунун болжолдуу күнү</string>
+    <string name="forecast_minimum">Болжол үчүн кеминде 48 саатты камтыган 3 башка күндө скандоо керек.</string>
+    <string name="forecast_stable">Эс тутумдун колдонулушу туруктуу өспөй жатат</string>
+    <string name="forecast_limit">90 күнгө чейинки скандоого негизделген. Болжол колдонууга жараша өзгөрөт.</string>
+</resources>

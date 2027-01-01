@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Кадрды сақтау</string>
+    <string name="video_gif">Анимациялық GIF</string>
+    <string name="video_sheet">Кадрлар парағы</string>
+    <string name="video_similar">Ұқсас видеолар</string>
+    <string name="video_sample">Кадрларды салыстыру</string>
+    <string name="video_review">Бірдеңені жоймас бұрын осы видеоларды қарап шығыңыз</string>
+    <string name="video_frames">Кадрлар</string>
+    <string name="video_rate">Секундына кадр саны</string>
+    <string name="concept_search">Мағынасы бойынша іздеу</string>
+    <string name="concept_index">Қалтаны индекстеу</string>
+    <string name="concept_help">Фотосуреттер мен мәтінді тақырып бойынша табыңыз. Индекс осы құрылғыда қалады.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Programu za kufungua faili</string>
+  <string name="handler_always">Fungua faili za .%1$s kila wakati kwa programu hii</string>
+  <string name="handler_type">Aina ya MIME</string>
+  <string name="handler_help">Tumia programu za Android zilizosakinishwa kwa aina nyingine za faili. Ni faili unayofungua pekee inayoshirikiwa kwa ruhusa ya kusoma tu.</string>
+  <string name="drag_tip">Bonyeza kwa muda idadi ya vipengee vilivyochaguliwa na uiburute hadi kwenye folda au kichupo. Subiri kidogo ili kufungua. Bonyeza kwa muda sehemu ya njia ili kuona folda zilizo karibu.</string>
+</resources>

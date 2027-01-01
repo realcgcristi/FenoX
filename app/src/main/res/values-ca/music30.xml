@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Equalitzador i repetició A-B</string>
+    <string name="eq_none">No hi ha cap equalitzador disponible per a aquesta sessió d’àudio. Inicia la reproducció o prova una altra sortida.</string>
+    <string name="gain_reduce">ReplayGain · abaixa el volum de les pistes massa fortes</string>
+    <string name="waveform">Forma d’ona</string>
+    <string name="waveform_error">No es pot llegir la forma d’ona d’aquest enregistrament.</string>
+    <string name="subtitle_time">Temps dels subtítols en segons</string>
+</resources>

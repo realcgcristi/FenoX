@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Kho lưu trữ mã hóa</string>
+  <string name="vault_copy">Sao chép vào kho</string>
+  <string name="vault_unlock">Mở khóa kho</string>
+  <string name="vault_lock">Khóa kho</string>
+  <string name="vault_info">Khóa màn hình bảo vệ các bản sao đã mã hóa này. Bản gốc vẫn ở vị trí cũ. Hãy xuất một bản sao trước khi bỏ khóa màn hình, xóa dữ liệu ứng dụng hoặc gỡ cài đặt FenoX.</string>
+  <string name="vault_screen">Trước tiên, hãy thiết lập phương thức khóa màn hình an toàn trong phần cài đặt Android.</string>
+  <string name="vault_failed">Không thể mở kho hoặc hoàn tất thao tác. Hãy kiểm tra khóa màn hình và dung lượng còn trống.</string>
+  <string name="vault_export">Xuất bản sao không mã hóa</string>
+</resources>

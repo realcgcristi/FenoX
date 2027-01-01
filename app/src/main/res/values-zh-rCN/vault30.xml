@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">加密保险箱</string>
+  <string name="vault_copy">复制到保险箱</string>
+  <string name="vault_unlock">解锁保险箱</string>
+  <string name="vault_lock">锁定保险箱</string>
+  <string name="vault_info">屏幕锁会保护这些加密副本。原文件仍保留在原位置。请在移除屏幕锁、清除应用数据或卸载 FenoX 前导出副本。</string>
+  <string name="vault_screen">请先在 Android 设置中设置安全的屏幕锁。</string>
+  <string name="vault_failed">无法打开保险箱或完成此操作。请检查屏幕锁和可用空间。</string>
+  <string name="vault_export">导出未加密的副本</string>
+</resources>

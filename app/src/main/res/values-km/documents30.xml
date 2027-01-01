@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">កម្មវិធីអានឯកសារ</string>
+    <string name="document_limit">ឯកសារនេះធំពេកសម្រាប់ការមើលជាមុន។</string>
+    <string name="document_header">រក្សាជួរដេកទីមួយជាបឋមកថា</string>
+    <string name="pdf_forms">បំពេញទម្រង់</string>
+    <string name="pdf_no_forms">PDF នេះមិនមានប្រអប់ដែលអាចកែសម្រួលបាន និងត្រូវបានគាំទ្រទេ។</string>
+    <string name="pdf_redaction">បិទបាំងទិន្នន័យក្នុង PDF</string>
+    <string name="pdf_redact_hint">អូសលើផ្នែកដែលមានព័ត៌មានរសើប។ ច្បាប់ចម្លងមានតែរូបភាពនៃទំព័រ ហើយផ្នែកដែលបានសម្គាល់នឹងត្រូវបិទបាំងដោយពណ៌ខ្មៅជាអចិន្ត្រៃយ៍។</string>
+    <string name="scan_cleanup">សម្អាតរូបភាពស្កេន</string>
+    <string name="scan_shadows">លុបស្រមោល</string>
+    <string name="scan_ink">សខ្មៅ</string>
+    <string name="scan_all">អនុវត្តតម្រងនេះលើគ្រប់ទំព័រ</string>
+</resources>

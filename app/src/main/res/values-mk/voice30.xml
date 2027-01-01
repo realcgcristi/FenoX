@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Додај транскрипт во општото пребарување</string>
+    <string name="index_remove">Отстрани транскрипт од пребарувањето</string>
+    <string name="subtitle_open">Уреди ги соодветните титлови</string>
+    <string name="subtitle_hint">Зачувајте копија од текстот на уредот за да пребарувате во неа. Исчистете го индексот на имињата на датотеките за да ги отстраните сите транскрипти.</string>
+</resources>

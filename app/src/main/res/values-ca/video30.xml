@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Desa el fotograma</string>
+    <string name="video_gif">GIF animat</string>
+    <string name="video_sheet">Full de contactes</string>
+    <string name="video_similar">Vídeos semblants</string>
+    <string name="video_sample">Compara els fotogrames</string>
+    <string name="video_review">Revisa aquests vídeos abans de suprimir res</string>
+    <string name="video_frames">Fotogrames</string>
+    <string name="video_rate">Fotogrames per segon</string>
+    <string name="concept_search">Cerca per significat</string>
+    <string name="concept_index">Indexa una carpeta</string>
+    <string name="concept_help">Troba fotos i text per tema. L\'índex es desa en aquest dispositiu.</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Failu automatizācija</string>
+  <string name="automation_hint">Kopējiet jaunos un mainītos failus no vienas mapes. Apakšmapes, slēptie faili un pēdējā minūtē mainītie faili tiek izlaisti. Plānotās darbības nekad nepārvieto un neaizstāj oriģinālus.</string>
+  <string name="automation_conflict">Izvēlieties atsevišķas mapes. Plānotās darbības rezultātu nevar novirzīt atpakaļ uz citu kārtulu.</string>
+  <string name="automation_run">Palaist tūlīt</string>
+  <string name="automation_source">Avota mape</string>
+  <string name="automation_target">Izvades mape</string>
+  <string name="automation_preview">Pārskatīt atbilstības</string>
+  <string name="automation_save">Saglabāt kārtulu</string>
+  <string name="shelf_title">Failu plaukts</string>
+  <string name="shelf_add">Pievienot plauktam</string>
+  <string name="shelf_hint">Apkopojiet failus no dažādām mapēm vēlākai lietošanai. Noņemot tos no plaukta, faili paliek savās vietās.</string>
+  <string name="receipts_export">Eksportēt pārsūtīšanas vēsturi</string>
+</resources>

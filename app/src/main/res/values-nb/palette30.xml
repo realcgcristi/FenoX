@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Sveip ned med to fingre fra øvre halvdel av skjermen for å se hurtighandlinger. Trykk på en snarvei nedenfor. Trykk deretter på Ctrl eller Alt sammen med en bokstav eller et tall, eller på en funksjonstast.</string>
+    <string name="key_conflict">Snarveien er i bruk eller støttes ikke. Prøv en annen kombinasjon.</string>
+    <string name="key_reset">Tilbakestill hurtigtaster</string>
+    <string name="reach_mode">Enhåndsmodus</string>
+    <string name="all_results">Søk etter «%1$s» i alle filer</string>
+</resources>

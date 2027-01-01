@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Veeg voor snelle acties met twee vingers omlaag vanaf de bovenste helft van het scherm. Tik hieronder op een sneltoets en druk op Ctrl of Alt met een letter of cijfer, of druk op een functietoets.</string>
+    <string name="key_conflict">Deze sneltoets is al in gebruik of wordt niet ondersteund. Probeer een andere combinatie.</string>
+    <string name="key_reset">Sneltoetsen resetten</string>
+    <string name="reach_mode">Modus voor één hand</string>
+    <string name="all_results">Alle bestanden doorzoeken op ‘%1$s’</string>
+</resources>

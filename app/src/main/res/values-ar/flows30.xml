@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">أتمتة الملفات</string>
+  <string name="automation_hint">انسخ الملفات الجديدة والمعدّلة من مجلد واحد. يتم تخطي المجلدات الفرعية والملفات المخفية وما عُدّل خلال الدقيقة الأخيرة. لا تنقل الإجراءات المجدولة الملفات الأصلية ولا تستبدلها أبدًا.</string>
+  <string name="automation_conflict">اختر مجلدات منفصلة. لا يمكن إعادة توجيه ناتج إجراء مجدول إلى قاعدة أخرى.</string>
+  <string name="automation_run">تشغيل الآن</string>
+  <string name="automation_source">مجلد المصدر</string>
+  <string name="automation_target">مجلد الإخراج</string>
+  <string name="automation_preview">مراجعة النتائج المطابقة</string>
+  <string name="automation_save">حفظ القاعدة</string>
+  <string name="shelf_title">رفّ الملفات</string>
+  <string name="shelf_add">إضافة إلى الرفّ</string>
+  <string name="shelf_hint">اجمع ملفات من مجلدات مختلفة لاستخدامها لاحقًا. عند إزالتها من الرفّ تبقى الملفات في أماكنها.</string>
+  <string name="receipts_export">تصدير سجل النقل</string>
+</resources>

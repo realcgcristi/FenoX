@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Fayllar bilan ishlashni avtomatlashtirish</string>
+  <string name="automation_hint">Bitta jilddagi yangi va oʻzgartirilgan fayllarni nusxalang. Ichki jildlar, yashirin fayllar va oxirgi bir daqiqada oʻzgartirilgan fayllar oʻtkazib yuboriladi. Rejalashtirilgan amallar asl fayllarni hech qachon koʻchirmaydi yoki almashtirmaydi.</string>
+  <string name="automation_conflict">Alohida jildlar tanlang. Rejalashtirilgan amal natijasi boshqa qoida uchun manba boʻla olmaydi.</string>
+  <string name="automation_run">Hozir ishga tushirish</string>
+  <string name="automation_source">Manba jildi</string>
+  <string name="automation_target">Natija jildi</string>
+  <string name="automation_preview">Mos fayllarni koʻrib chiqish</string>
+  <string name="automation_save">Qoidani saqlash</string>
+  <string name="shelf_title">Fayllar javoni</string>
+  <string name="shelf_add">Javonga qoʻshish</string>
+  <string name="shelf_hint">Turli jildlardagi fayllarni keyinroq ishlatish uchun bir joyga yigʻing. Javondan olib tashlaganingizda fayllar oʻz joyida qoladi.</string>
+  <string name="receipts_export">Uzatish tarixini eksport qilish</string>
+</resources>

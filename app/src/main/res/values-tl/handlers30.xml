@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Mga app na pambukas ng file</string>
+  <string name="handler_always">Palaging gamitin ang app na ito para sa .%1$s</string>
+  <string name="handler_type">Uri ng MIME</string>
+  <string name="handler_help">Gamitin ang mga naka-install na Android app para sa ibang uri ng file. Ang file lang na binuksan mo ang ibinabahagi at mababasa lang ito.</string>
+  <string name="drag_tip">Pindutin nang matagal ang bilang ng napili at i-drag ito sa folder o tab. Maghintay sandali para buksan ito. Pindutin nang matagal ang bahagi ng path para makita ang mga folder na malapit.</string>
+</resources>

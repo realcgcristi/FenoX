@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatizacija datoteka</string>
+  <string name="automation_hint">Kopirajte nove i izmijenjene datoteke iz jedne mape. Preskaču se podmape, skrivene datoteke i datoteke izmijenjene u zadnjoj minuti. Zakazane radnje nikad ne premještaju niti zamjenjuju izvornike.</string>
+  <string name="automation_conflict">Odaberite odvojene mape. Izlaz zakazane radnje ne smije se vraćati u drugo pravilo.</string>
+  <string name="automation_run">Pokreni odmah</string>
+  <string name="automation_source">Izvorna mapa</string>
+  <string name="automation_target">Izlazna mapa</string>
+  <string name="automation_preview">Pregledaj podudaranja</string>
+  <string name="automation_save">Spremi pravilo</string>
+  <string name="shelf_title">Polica za datoteke</string>
+  <string name="shelf_add">Dodaj na policu</string>
+  <string name="shelf_hint">Držite datoteke iz različitih mapa na okupu za kasnije. Uklanjanjem s police ostaju na svojim mjestima.</string>
+  <string name="receipts_export">Izvezi povijest prijenosa</string>
+</resources>

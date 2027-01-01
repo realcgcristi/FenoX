@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Penyama dan ulang A-B</string>
+    <string name="eq_none">Penyama tidak tersedia untuk sesi audio ini. Mulakan main balik atau cuba output lain.</string>
+    <string name="gain_reduce">ReplayGain · kurangkan kelantangan lagu yang terlalu kuat</string>
+    <string name="waveform">Bentuk gelombang</string>
+    <string name="waveform_error">Bentuk gelombang rakaman ini tidak dapat dibaca.</string>
+    <string name="subtitle_time">Masa sari kata dalam saat</string>
+</resources>

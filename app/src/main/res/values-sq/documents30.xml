@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Lexues dokumentesh</string>
+    <string name="document_limit">Dokumenti është shumë i madh për parapamje.</string>
+    <string name="document_header">Mbaje rreshtin e parë si krye</string>
+    <string name="pdf_forms">Plotëso formularët</string>
+    <string name="pdf_no_forms">Ky PDF nuk ka fusha të mbështetura që mund të redaktohen.</string>
+    <string name="pdf_redaction">Mbulo të dhënat në PDF</string>
+    <string name="pdf_redact_hint">Zvarrit gishtin mbi zonat delikate. Kopja përmban vetëm imazhet e faqeve me zonat e shënuara të mbuluara përgjithmonë me të zezë.</string>
+    <string name="scan_cleanup">Pastro skanimin</string>
+    <string name="scan_shadows">Hiq hijet</string>
+    <string name="scan_ink">Bardhezi</string>
+    <string name="scan_all">Zbatoje këtë filtër në të gjitha faqet</string>
+</resources>

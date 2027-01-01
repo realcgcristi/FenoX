@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Linha do tempo dos arquivos</string>
+    <string name="forecast_full">Previsão de armazenamento cheio</string>
+    <string name="forecast_minimum">A previsão exige análises em 3 dias ao longo de pelo menos 48 horas.</string>
+    <string name="forecast_stable">O uso do armazenamento não cresce de forma contínua</string>
+    <string name="forecast_limit">Com base em até 90 dias de análises. A estimativa muda conforme o uso.</string>
+</resources>

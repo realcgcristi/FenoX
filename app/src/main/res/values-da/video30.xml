@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Gem billede</string>
+    <string name="video_gif">Animeret GIF</string>
+    <string name="video_sheet">Kontaktark</string>
+    <string name="video_similar">Lignende videoer</string>
+    <string name="video_sample">Sammenlign billeder</string>
+    <string name="video_review">Gennemgå disse videoer, før du fjerner noget</string>
+    <string name="video_frames">Billeder</string>
+    <string name="video_rate">Billeder pr. sekund</string>
+    <string name="concept_search">Søg efter betydning</string>
+    <string name="concept_index">Indeksér mappe</string>
+    <string name="concept_help">Find billeder og tekst efter emne. Indekset forbliver på denne enhed.</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ଫାଇଲ୍ ଅଟୋମେସନ୍</string>
+  <string name="automation_hint">ଗୋଟିଏ ଫୋଲ୍ଡରରୁ ନୂଆ ଓ ବଦଳିଥିବା ଫାଇଲ୍ କପି କରନ୍ତୁ। ସବ୍‌ଫୋଲ୍ଡର, ଲୁଚାଯାଇଥିବା ଫାଇଲ୍ ଓ ଗତ ଏକ ମିନିଟ୍‌ରେ ବଦଳିଥିବା ଫାଇଲ୍ ଛାଡ଼ି ଦିଆଯାଏ। ନିର୍ଦ୍ଧାରିତ କାମ ମୂଳ ଫାଇଲ୍‌କୁ କେବେ ବି ଘୁଞ୍ଚାଏ କିମ୍ବା ବଦଳାଏ ନାହିଁ।</string>
+  <string name="automation_conflict">ଅଲଗା ଫୋଲ୍ଡର ବାଛନ୍ତୁ। ନିର୍ଦ୍ଧାରିତ କାମର ଫଳାଫଳ ଅନ୍ୟ ନିୟମକୁ ପୁଣି ପଠାଇହେବ ନାହିଁ।</string>
+  <string name="automation_run">ଏବେ ଚଲାନ୍ତୁ</string>
+  <string name="automation_source">ଉତ୍ସ ଫୋଲ୍ଡର</string>
+  <string name="automation_target">ଆଉଟପୁଟ୍ ଫୋଲ୍ଡର</string>
+  <string name="automation_preview">ମେଳ ଖାଉଥିବା ଫାଇଲ୍ ଯାଞ୍ଚ କରନ୍ତୁ</string>
+  <string name="automation_save">ନିୟମ ସେଭ୍ କରନ୍ତୁ</string>
+  <string name="shelf_title">ଫାଇଲ୍ ସେଲ୍ଫ</string>
+  <string name="shelf_add">ସେଲ୍ଫରେ ଯୋଗ କରନ୍ତୁ</string>
+  <string name="shelf_hint">ପରେ ବ୍ୟବହାର ପାଇଁ ଅଲଗା ଫୋଲ୍ଡରର ଫାଇଲ୍ ଏକାଠି ରଖନ୍ତୁ। ସେଲ୍ଫରୁ ହଟାଇଲେ ମଧ୍ୟ ଫାଇଲ୍ ନିଜ ସ୍ଥାନରେ ରହେ।</string>
+  <string name="receipts_export">ଟ୍ରାନ୍ସଫର୍ ଇତିହାସ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Automatizimi i skedarëve</string>
+  <string name="automation_hint">Kopjo skedarët e rinj dhe të ndryshuar nga një dosje. Anashkalohen nëndosjet, skedarët e fshehur dhe ata të ndryshuar në minutën e fundit. Veprimet e planifikuara nuk i zhvendosin ose zëvendësojnë kurrë origjinalet.</string>
+  <string name="automation_conflict">Zgjidh dosje të ndara. Rezultati i një veprimi të planifikuar nuk mund t’i kthehet një rregulli tjetër.</string>
+  <string name="automation_run">Ekzekuto tani</string>
+  <string name="automation_source">Dosja burimore</string>
+  <string name="automation_target">Dosja e daljes</string>
+  <string name="automation_preview">Kontrollo përputhjet</string>
+  <string name="automation_save">Ruaj rregullin</string>
+  <string name="shelf_title">Rafti i skedarëve</string>
+  <string name="shelf_add">Shto në raft</string>
+  <string name="shelf_hint">Mblidh skedarë nga dosje të ndryshme për më vonë. Nëse i heq nga rafti, skedarët mbeten në vendin e tyre.</string>
+  <string name="receipts_export">Eksporto historikun e transferimeve</string>
+</resources>

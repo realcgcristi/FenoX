@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Dokumentu-irakurgailua</string>
+    <string name="document_limit">Dokumentu hau handiegia da aurrebistarako.</string>
+    <string name="document_header">Mantendu lehen errenkada goiburu gisa</string>
+    <string name="pdf_forms">Bete inprimakiak</string>
+    <string name="pdf_no_forms">PDF honek ez du edita daitekeen eremu bateragarririk.</string>
+    <string name="pdf_redaction">Ezkutatu PDFko datuak</string>
+    <string name="pdf_redact_hint">Arrastatu hatza eremu sentikorren gainetik. Kopiak orrien irudiak baino ez ditu izango, markatutako eremuak betiko belztuta.</string>
+    <string name="scan_cleanup">Garbitu eskaneatutako irudia</string>
+    <string name="scan_shadows">Kendu itzalak</string>
+    <string name="scan_ink">Zuri-beltza</string>
+    <string name="scan_all">Aplikatu iragazki hau orri guztiei</string>
+</resources>

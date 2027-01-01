@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">ઝડપી ક્રિયાઓ માટે સ્ક્રીનના ઉપરના અડધા ભાગમાંથી બે આંગળીઓ વડે નીચે સ્વાઇપ કરો. નીચેનો શૉર્ટકટ ટૅપ કરીને Ctrl અથવા Alt સાથે અક્ષર કે અંક દબાવો અથવા ફંક્શન કી દબાવો.</string>
+    <string name="key_conflict">આ શૉર્ટકટ વપરાય છે અથવા સમર્થિત નથી. બીજું સંયોજન અજમાવો.</string>
+    <string name="key_reset">કીબોર્ડ શૉર્ટકટ રીસેટ કરો</string>
+    <string name="reach_mode">એક હાથનો મોડ</string>
+    <string name="all_results">બધી ફાઇલોમાં “%1$s” શોધો</string>
+</resources>

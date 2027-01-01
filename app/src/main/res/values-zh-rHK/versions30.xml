@@ -1,0 +1,11 @@
+<resources>
+  <string name="time_machine">Time Machine</string>
+  <string name="snapshot_title">資料夾快照</string>
+  <string name="snapshot_save">快照</string>
+  <string name="version_save">立即備份</string>
+  <string name="version_daily">每日備份 · 保留最近 7 份</string>
+  <string name="version_help">在「快捷操作」中選擇資料夾。快照會記錄可見的檔案及變更。備份亦會在此裝置儲存私人副本。解除安裝應用程式時，系統會刪除這些副本。</string>
+  <string name="version_delta">自上次以來的變更</string>
+  <string name="version_failed">請檢查資料夾、權限及可用空間。</string>
+  <string name="version_restore">還原副本</string>
+</resources>

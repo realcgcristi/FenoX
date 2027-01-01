@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">থিম এডিটর</string>
+    <string name="style_preview">এই থিমটি ব্যবহার করে দেখুন</string>
+    <string name="style_import">থিম ইম্পোর্ট করুন</string>
+    <string name="style_export">থিম এক্সপোর্ট করুন</string>
+    <string name="style_file_error">থিম খোলা বা সেভ করা যায়নি। ফাইলটি দেখে আবার চেষ্টা করুন।</string>
+</resources>

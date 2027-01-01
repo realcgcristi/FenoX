@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">အသံညှိစက်နှင့် A-B ထပ်ဖွင့်ခြင်း</string>
+    <string name="eq_none">ဤအသံဖွင့်ချိန်အတွက် အသံညှိစက် မရနိုင်ပါ။ စတင်ဖွင့်ပါ သို့မဟုတ် အခြားအသံထွက်ကိရိယာကို စမ်းပါ။</string>
+    <string name="gain_reduce">ReplayGain · အသံကျယ်သော သီချင်းများ၏ အသံလျှော့ရန်</string>
+    <string name="waveform">လှိုင်းပုံစံ</string>
+    <string name="waveform_error">ဤအသံဖမ်းချက်၏ လှိုင်းပုံစံကို မဖတ်နိုင်ပါ။</string>
+    <string name="subtitle_time">စာတန်းထိုးချိန်ကို စက္ကန့်ဖြင့်ပြရန်</string>
+</resources>

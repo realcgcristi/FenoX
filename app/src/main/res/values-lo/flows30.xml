@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ການຈັດການໄຟລ໌ອັດຕະໂນມັດ</string>
+  <string name="automation_hint">ສຳເນົາໄຟລ໌ໃໝ່ ແລະ ໄຟລ໌ທີ່ປ່ຽນຈາກໂຟນເດີດຽວ. ຂ້າມໂຟນເດີຍ່ອຍ, ໄຟລ໌ທີ່ເຊື່ອງ ແລະ ໄຟລ໌ທີ່ປ່ຽນໃນນາທີຜ່ານມາ. ວຽກຕາມກຳນົດບໍ່ຍ້າຍ ຫຼື ແທນທີ່ຕົ້ນສະບັບ.</string>
+  <string name="automation_conflict">ເລືອກໂຟນເດີແຍກກັນ. ຜົນຂອງວຽກຕາມກຳນົດບໍ່ສາມາດສົ່ງກັບໄປຫາກົດອື່ນໄດ້.</string>
+  <string name="automation_run">ເຮັດວຽກດຽວນີ້</string>
+  <string name="automation_source">ໂຟນເດີຕົ້ນທາງ</string>
+  <string name="automation_target">ໂຟນເດີປາຍທາງ</string>
+  <string name="automation_preview">ກວດເບິ່ງໄຟລ໌ທີ່ກົງກັນ</string>
+  <string name="automation_save">ບັນທຶກກົດ</string>
+  <string name="shelf_title">ຊັ້ນວາງໄຟລ໌</string>
+  <string name="shelf_add">ເພີ່ມໃສ່ຊັ້ນວາງ</string>
+  <string name="shelf_hint">ເກັບໄຟລ໌ຈາກຫຼາຍໂຟນເດີໄວ້ນຳກັນເພື່ອໃຊ້ພາຍຫຼັງ. ເມື່ອເອົາອອກຈາກຊັ້ນວາງ ໄຟລ໌ຍັງຢູ່ບ່ອນເດີມ.</string>
+  <string name="receipts_export">ສົ່ງອອກປະຫວັດການໂອນ</string>
+</resources>

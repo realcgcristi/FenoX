@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Trình đọc tài liệu</string>
+    <string name="document_limit">Tài liệu này quá lớn để xem trước.</string>
+    <string name="document_header">Giữ hàng đầu tiên làm tiêu đề</string>
+    <string name="pdf_forms">Điền biểu mẫu</string>
+    <string name="pdf_no_forms">Tệp PDF này không có trường nào hỗ trợ chỉnh sửa.</string>
+    <string name="pdf_redaction">Che thông tin trong PDF</string>
+    <string name="pdf_redact_hint">Kéo ngón tay qua các vùng nhạy cảm. Bản sao chỉ chứa hình ảnh của các trang, trong đó các vùng được đánh dấu sẽ bị bôi đen vĩnh viễn.</string>
+    <string name="scan_cleanup">Làm sạch bản quét</string>
+    <string name="scan_shadows">Xóa bóng</string>
+    <string name="scan_ink">Đen trắng</string>
+    <string name="scan_all">Áp dụng bộ lọc này cho tất cả các trang</string>
+</resources>

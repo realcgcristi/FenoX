@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Ekolayzır ve A-B tekrarı</string>
+    <string name="eq_none">Bu ses oturumunda ekolayzır kullanılamıyor. Oynatmayı başlatın veya başka bir çıkış deneyin.</string>
+    <string name="gain_reduce">ReplayGain · yüksek sesli parçaların sesini kıs</string>
+    <string name="waveform">Dalga biçimi</string>
+    <string name="waveform_error">Bu kaydın dalga biçimi okunamıyor.</string>
+    <string name="subtitle_time">Saniye cinsinden altyazı zamanları</string>
+</resources>

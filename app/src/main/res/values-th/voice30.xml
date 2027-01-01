@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">เพิ่มข้อความถอดเสียงในการค้นหาทั้งหมด</string>
+    <string name="index_remove">นำข้อความถอดเสียงออกจากการค้นหา</string>
+    <string name="subtitle_open">แก้ไขคำบรรยายที่ตรงกัน</string>
+    <string name="subtitle_hint">บันทึกสำเนาข้อความที่ค้นหาได้ในอุปกรณ์นี้ ล้างดัชนีชื่อไฟล์เพื่อลบข้อความถอดเสียงทั้งหมด</string>
+</resources>

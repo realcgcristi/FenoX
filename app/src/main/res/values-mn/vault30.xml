@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Шифрлэсэн сан</string>
+  <string name="vault_copy">Сан руу хуулах</string>
+  <string name="vault_unlock">Сангийн түгжээг тайлах</string>
+  <string name="vault_lock">Санг түгжих</string>
+  <string name="vault_info">Дэлгэцийн түгжээ эдгээр шифрлэсэн хуулбарыг хамгаална. Эх файлууд байрандаа үлдэнэ. Дэлгэцийн түгжээг арилгах, аппын өгөгдлийг цэвэрлэх эсвэл FenoX-ийг устгахаас өмнө хуулбарыг экспортлоно уу.</string>
+  <string name="vault_screen">Эхлээд Android тохиргоонд дэлгэцийн найдвартай түгжээ тохируулна уу.</string>
+  <string name="vault_failed">Санг нээх эсвэл үйлдлийг дуусгаж чадсангүй. Дэлгэцийн түгжээ болон сул зайг шалгана уу.</string>
+  <string name="vault_export">Шифрлээгүй хуулбарыг экспортлох</string>
+</resources>

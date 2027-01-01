@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Ukuze uthole izenzo ezisheshayo, swayiphela phansi ngeminwe emibili usuka engxenyeni ephezulu yesikrini. Thepha isinqamuleli ngezansi, bese ucindezela u-Ctrl noma u-Alt kanye nohlamvu noma inombolo, noma ucindezele ukhiye womsebenzi.</string>
+    <string name="key_conflict">Lesi sinqamuleli sesisetshenziswa noma asisekelwa. Zama enye inhlanganisela.</string>
+    <string name="key_reset">Setha kabusha izinqamuleli zekhibhodi</string>
+    <string name="reach_mode">Imodi yesandla esisodwa</string>
+    <string name="all_results">Sesha u-“%1$s” kuwo wonke amafayela</string>
+</resources>

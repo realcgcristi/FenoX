@@ -1,0 +1,6 @@
+<resources>
+    <string name="index_spoken">Dodaj transkript u globalnu pretragu</string>
+    <string name="index_remove">Ukloni transkript iz pretrage</string>
+    <string name="subtitle_open">Uredi odgovarajuće titlove</string>
+    <string name="subtitle_hint">Sačuvajte na uređaju kopiju teksta koju možete pretraživati. Očistite indeks naziva datoteka kako biste uklonili sve transkripte.</string>
+</resources>

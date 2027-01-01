@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Cronoloxía dos ficheiros</string>
+    <string name="forecast_full">Data estimada de enchido</string>
+    <string name="forecast_minimum">A previsión precisa análises en 3 días que abrangan polo menos 48 horas.</string>
+    <string name="forecast_stable">O uso do almacenamento non medra de forma sostida</string>
+    <string name="forecast_limit">Baséase en análises de ata 90 días. A estimación varía co uso.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Tijdlijn van bestanden</string>
+    <string name="forecast_full">Verwachte datum waarop opslag vol is</string>
+    <string name="forecast_minimum">Voor een schatting zijn scans op 3 dagen over minstens 48 uur nodig.</string>
+    <string name="forecast_stable">Het opslaggebruik neemt niet voortdurend toe</string>
+    <string name="forecast_limit">Gebaseerd op maximaal 90 dagen aan scans. De schatting verandert met het gebruik.</string>
+</resources>

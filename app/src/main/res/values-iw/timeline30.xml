@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">ציר זמן של קבצים</string>
+    <string name="forecast_full">מועד משוער למילוי האחסון</string>
+    <string name="forecast_minimum">לתחזית דרושות סריקות ב-3 ימים שונים לאורך 48 שעות לפחות.</string>
+    <string name="forecast_stable">אין עלייה מתמשכת בשימוש באחסון</string>
+    <string name="forecast_limit">ההערכה מבוססת על סריקות של עד 90 יום ומשתנה לפי השימוש.</string>
+</resources>

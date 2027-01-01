@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Muharrir varaqlarida ochish</string>
+  <string name="editor_add">Yana bir faylni ochish</string>
+  <string name="editor_split">Muharrirni boʻlish</string>
+  <string name="editor_minimap">Kichik xarita</string>
+  <string name="editor_fold">Kodni yigʻish</string>
+  <string name="editor_unfold">Hammasini yoyish</string>
+  <string name="sqlite_open">SQLite maʼlumotlar bazasini koʻrish</string>
+  <string name="sqlite_tables">Jadvallar</string>
+  <string name="sqlite_schema">Sxema</string>
+  <string name="sqlite_empty">Qatorlar yoʻq</string>
+  <string name="git_open">Git repozitoriysini koʻrish</string>
+  <string name="git_status">Oʻzgarishlar</string>
+  <string name="git_log">Kommitlar</string>
+  <string name="git_clean">Mahalliy oʻzgarishlar yoʻq</string>
+  <string name="git_staged">Kommitga tayyor</string>
+  <string name="git_untracked">Kuzatilmaydi</string>
+  <string name="git_diff_limit">Bu oʻzgarish oldindan koʻrish uchun juda katta.</string>
+</resources>

@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Atvērt redaktora cilnēs</string>
+  <string name="editor_add">Atvērt citu failu</string>
+  <string name="editor_split">Sadalīt redaktoru</string>
+  <string name="editor_minimap">Minikarte</string>
+  <string name="editor_fold">Sakļaut kodu</string>
+  <string name="editor_unfold">Izvērst visu</string>
+  <string name="sqlite_open">Pārlūkot SQLite datubāzi</string>
+  <string name="sqlite_tables">Tabulas</string>
+  <string name="sqlite_schema">Shēma</string>
+  <string name="sqlite_empty">Nav rindu</string>
+  <string name="git_open">Skatīt Git krātuvi</string>
+  <string name="git_status">Izmaiņas</string>
+  <string name="git_log">Iesniegumi</string>
+  <string name="git_clean">Nav vietējo izmaiņu</string>
+  <string name="git_staged">Sagatavots iesniegšanai</string>
+  <string name="git_untracked">Netiek izsekots</string>
+  <string name="git_diff_limit">Izmaiņas ir pārāk lielas priekšskatījumam.</string>
+</resources>

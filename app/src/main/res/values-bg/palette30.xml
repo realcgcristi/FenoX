@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">За бързи действия плъзнете с два пръста надолу от горната половина на екрана. Докоснете пряк път по-долу и натиснете Ctrl или Alt с буква или цифра или натиснете функционален клавиш.</string>
+    <string name="key_conflict">Комбинацията е заета или не се поддържа. Опитайте друга.</string>
+    <string name="key_reset">Нулиране на клавишните комбинации</string>
+    <string name="reach_mode">Режим за една ръка</string>
+    <string name="all_results">Търсене на „%1$s“ във всички файлове</string>
+</resources>

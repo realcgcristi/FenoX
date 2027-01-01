@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Filautomatisering</string>
+  <string name="automation_hint">Kopiér nye og ændrede filer fra én mappe. Undermapper, skjulte filer og filer ændret inden for det sidste minut springes over. Planlagte handlinger flytter eller erstatter aldrig originalerne.</string>
+  <string name="automation_conflict">Vælg separate mapper. Resultatet af en planlagt handling må ikke føres tilbage til en anden regel.</string>
+  <string name="automation_run">Kør nu</string>
+  <string name="automation_source">Kildemappe</string>
+  <string name="automation_target">Outputmappe</string>
+  <string name="automation_preview">Gennemgå resultater</string>
+  <string name="automation_save">Gem regel</string>
+  <string name="shelf_title">Filhylde</string>
+  <string name="shelf_add">Føj til hylden</string>
+  <string name="shelf_hint">Saml filer fra forskellige mapper til senere. Når du fjerner dem fra hylden, bliver filerne liggende.</string>
+  <string name="receipts_export">Eksportér overførselshistorik</string>
+</resources>

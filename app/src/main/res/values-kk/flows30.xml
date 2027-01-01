@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Файлдармен жұмысты автоматтандыру</string>
+  <string name="automation_hint">Бір қалтадағы жаңа және өзгертілген файлдарды көшіріңіз. Ішкі қалталар, жасырын және соңғы минутта өзгертілген файлдар өткізіп жіберіледі. Жоспарлы әрекеттер түпнұсқаларды жылжытпайды немесе алмастырмайды.</string>
+  <string name="automation_conflict">Бөлек қалталарды таңдаңыз. Жоспарлы әрекет нәтижесін басқа ережеге қайта жіберуге болмайды.</string>
+  <string name="automation_run">Қазір орындау</string>
+  <string name="automation_source">Бастапқы қалта</string>
+  <string name="automation_target">Нәтиже қалтасы</string>
+  <string name="automation_preview">Сәйкестіктерді тексеру</string>
+  <string name="automation_save">Ережені сақтау</string>
+  <string name="shelf_title">Файлдар сөресі</string>
+  <string name="shelf_add">Сөреге қосу</string>
+  <string name="shelf_hint">Әртүрлі қалтадағы файлдарды кейін пайдалану үшін жинаңыз. Сөреден алғанда файлдар өз орнында қалады.</string>
+  <string name="receipts_export">Тасымалдау тарихын экспорттау</string>
+</resources>

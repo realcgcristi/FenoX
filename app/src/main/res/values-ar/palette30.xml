@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">للوصول إلى الإجراءات السريعة، مرّر إصبعين للأسفل من النصف العلوي للشاشة. انقر على اختصار أدناه، ثم اضغط على Ctrl أو Alt مع حرف أو رقم، أو اضغط على مفتاح وظيفة.</string>
+    <string name="key_conflict">هذا الاختصار مستخدم أو غير متوافق. جرّب مجموعة مفاتيح أخرى.</string>
+    <string name="key_reset">إعادة ضبط اختصارات لوحة المفاتيح</string>
+    <string name="reach_mode">وضع اليد الواحدة</string>
+    <string name="all_results">البحث عن «%1$s» في كل الملفات</string>
+</resources>

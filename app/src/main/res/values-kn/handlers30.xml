@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">ಫೈಲ್ ತೆರೆಯುವ ಆ್ಯಪ್‌ಗಳು</string>
+  <string name="handler_always">.%1$s ಫೈಲ್‌ಗಳನ್ನು ಯಾವಾಗಲೂ ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</string>
+  <string name="handler_type">MIME ಪ್ರಕಾರ</string>
+  <string name="handler_help">ಇತರ ಫೈಲ್ ಪ್ರಕಾರಗಳಿಗೆ ಸ್ಥಾಪಿಸಿದ Android ಆ್ಯಪ್‌ಗಳನ್ನು ಬಳಸಿ. ನೀವು ತೆರೆಯುವ ಫೈಲ್ ಮಾತ್ರ ಓದುವ ಅನುಮತಿಯೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ.</string>
+  <string name="drag_tip">ಆಯ್ಕೆ ಮಾಡಿದ ಐಟಂಗಳ ಸಂಖ್ಯೆಯನ್ನು ಒತ್ತಿ ಹಿಡಿದು ಫೋಲ್ಡರ್ ಅಥವಾ ಟ್ಯಾಬ್ ಮೇಲೆ ಎಳೆಯಿರಿ. ತೆರೆಯಲು ಸ್ವಲ್ಪ ಕಾಯಿರಿ. ಹತ್ತಿರದ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ನೋಡಲು ಪಥದ ಭಾಗವನ್ನು ಒತ್ತಿ ಹಿಡಿಯಿರಿ.</string>
+</resources>

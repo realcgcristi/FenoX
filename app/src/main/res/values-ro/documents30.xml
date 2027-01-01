@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Cititor de documente</string>
+    <string name="document_limit">Documentul este prea mare pentru previzualizare.</string>
+    <string name="document_header">Păstrează primul rând ca antet</string>
+    <string name="pdf_forms">Completează formulare</string>
+    <string name="pdf_no_forms">Acest PDF nu conține câmpuri editabile acceptate.</string>
+    <string name="pdf_redaction">Maschează datele din PDF</string>
+    <string name="pdf_redact_hint">Trage degetul peste zonele sensibile. Copia va conține doar imaginile paginilor, cu zonele marcate acoperite definitiv cu negru.</string>
+    <string name="scan_cleanup">Curăță scanarea</string>
+    <string name="scan_shadows">Elimină umbrele</string>
+    <string name="scan_ink">Alb-negru</string>
+    <string name="scan_all">Aplică acest filtru pe toate paginile</string>
+</resources>

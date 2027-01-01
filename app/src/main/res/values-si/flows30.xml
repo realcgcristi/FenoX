@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">ගොනු ස්වයංක්‍රීයකරණය</string>
+  <string name="automation_hint">එක් ෆෝල්ඩරයකින් අලුත් සහ වෙනස් වූ ගොනු පිටපත් කරන්න. උප ෆෝල්ඩර, සැඟවූ ගොනු සහ පසුගිය මිනිත්තුවේ වෙනස් කළ ගොනු මඟ හැරේ. නියමිත ක්‍රියා කිසිවිටෙක මුල් ගොනු ගෙන යන්නේ හෝ ප්‍රතිස්ථාපනය කරන්නේ නැත.</string>
+  <string name="automation_conflict">වෙන වෙනම ෆෝල්ඩර තෝරන්න. නියමිත ක්‍රියාවක ප්‍රතිදානය වෙනත් රීතියකට ආපසු යැවිය නොහැක.</string>
+  <string name="automation_run">දැන් ධාවනය කරන්න</string>
+  <string name="automation_source">මූලාශ්‍ර ෆෝල්ඩරය</string>
+  <string name="automation_target">ප්‍රතිදාන ෆෝල්ඩරය</string>
+  <string name="automation_preview">ගැළපීම් බලන්න</string>
+  <string name="automation_save">රීතිය සුරකින්න</string>
+  <string name="shelf_title">ගොනු රාක්කය</string>
+  <string name="shelf_add">රාක්කයට එක් කරන්න</string>
+  <string name="shelf_hint">විවිධ ෆෝල්ඩරවල ගොනු පසුවට එකට තබන්න. රාක්කයෙන් ඉවත් කළත් ගොනු තිබූ තැනම පවතී.</string>
+  <string name="receipts_export">මාරු ඉතිහාසය අපනයනය කරන්න</string>
+</resources>

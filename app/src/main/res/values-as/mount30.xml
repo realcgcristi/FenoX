@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">মাউণ্ট কৰা আৰ্কাইভ</string>
+  <string name="mount_archive">Android ফাইল বাছনিত মাউণ্ট কৰক</string>
+  <string name="mount_hint">Android ফাইল বাছনিত এটা এনক্ৰিপ্ট নকৰা আৰ্কাইভ কেৱল পঢ়িব পৰা ফ’ল্ডাৰ হিচাপে দেখুৱাওক। আপুনি খোলা ফাইলবোৰহে আনপেক কৰা হয়। ইয়াত যিকোনো সময়তে আনমাউণ্ট কৰিব পাৰে।</string>
+  <string name="unmount_archive">আনমাউণ্ট কৰক</string>
+</resources>

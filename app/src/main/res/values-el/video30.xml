@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Αποθήκευση καρέ</string>
+    <string name="video_gif">Κινούμενο GIF</string>
+    <string name="video_sheet">Φύλλο μικρογραφιών</string>
+    <string name="video_similar">Παρόμοια βίντεο</string>
+    <string name="video_sample">Σύγκριση καρέ</string>
+    <string name="video_review">Ελέγξτε αυτά τα βίντεο πριν αφαιρέσετε οτιδήποτε</string>
+    <string name="video_frames">Καρέ</string>
+    <string name="video_rate">Καρέ ανά δευτερόλεπτο</string>
+    <string name="concept_search">Αναζήτηση βάσει νοήματος</string>
+    <string name="concept_index">Ευρετηρίαση φακέλου</string>
+    <string name="concept_help">Βρείτε φωτογραφίες και κείμενα ανά θέμα. Το ευρετήριο παραμένει σε αυτή τη συσκευή.</string>
+</resources>

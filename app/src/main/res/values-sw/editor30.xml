@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Fungua kwenye vichupo vya kihariri</string>
+  <string name="editor_add">Fungua faili nyingine</string>
+  <string name="editor_split">Gawanya kihariri</string>
+  <string name="editor_minimap">Ramani ndogo</string>
+  <string name="editor_fold">Kunja msimbo</string>
+  <string name="editor_unfold">Panua yote</string>
+  <string name="sqlite_open">Vinjari hifadhidata ya SQLite</string>
+  <string name="sqlite_tables">Majedwali</string>
+  <string name="sqlite_schema">Muundo</string>
+  <string name="sqlite_empty">Hakuna safu mlalo</string>
+  <string name="git_open">Angalia hazina ya Git</string>
+  <string name="git_status">Mabadiliko</string>
+  <string name="git_log">Commit za Git</string>
+  <string name="git_clean">Hakuna mabadiliko ya ndani</string>
+  <string name="git_staged">Tayari kwa commit</string>
+  <string name="git_untracked">Haifuatiliwi</string>
+  <string name="git_diff_limit">Badiliko hili ni kubwa mno kwa onyesho la kuchungulia.</string>
+</resources>

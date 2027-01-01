@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Editor de temes</string>
+    <string name="style_preview">Prova aquest tema</string>
+    <string name="style_import">Importa un tema</string>
+    <string name="style_export">Exporta el tema</string>
+    <string name="style_file_error">No s’ha pogut obrir o desar el tema. Comprova el fitxer i torna-ho a provar.</string>
+</resources>

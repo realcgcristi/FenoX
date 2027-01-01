@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">ଇକ୍ୱାଲାଇଜର୍ ଏବଂ A-B ପୁନରାବୃତ୍ତି</string>
+    <string name="eq_none">ଏହି ଅଡିଓ ସେସନ୍ ପାଇଁ ଇକ୍ୱାଲାଇଜର୍ ଉପଲବ୍ଧ ନାହିଁ। ପ୍ଲେବ୍ୟାକ୍ ଆରମ୍ଭ କରନ୍ତୁ କିମ୍ବା ଅନ୍ୟ ଆଉଟପୁଟ୍ ବ୍ୟବହାର କରନ୍ତୁ।</string>
+    <string name="gain_reduce">ReplayGain · ଜୋରରେ ବାଜୁଥିବା ଟ୍ରାକ୍‌ର ଶବ୍ଦ କମାନ୍ତୁ</string>
+    <string name="waveform">ତରଙ୍ଗ ରୂପ</string>
+    <string name="waveform_error">ଏହି ରେକର୍ଡିଂର ତରଙ୍ଗ ରୂପ ପଢ଼ିହେଉନାହିଁ।</string>
+    <string name="subtitle_time">ସବ୍‌ଟାଇଟଲ୍ ସମୟ ସେକେଣ୍ଡରେ</string>
+</resources>

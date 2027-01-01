@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">Megnyitás szerkesztőlapokon</string>
+  <string name="editor_add">Másik fájl megnyitása</string>
+  <string name="editor_split">Szerkesztő felosztása</string>
+  <string name="editor_minimap">Minitérkép</string>
+  <string name="editor_fold">Kód összecsukása</string>
+  <string name="editor_unfold">Összes kibontása</string>
+  <string name="sqlite_open">SQLite-adatbázis böngészése</string>
+  <string name="sqlite_tables">Táblák</string>
+  <string name="sqlite_schema">Séma</string>
+  <string name="sqlite_empty">Nincsenek sorok</string>
+  <string name="git_open">Git-tároló megtekintése</string>
+  <string name="git_status">Módosítások</string>
+  <string name="git_log">Commitok</string>
+  <string name="git_clean">Nincsenek helyi módosítások</string>
+  <string name="git_staged">Commitra előkészítve</string>
+  <string name="git_untracked">Nem követett</string>
+  <string name="git_diff_limit">A módosítás túl nagy az előnézethez.</string>
+</resources>

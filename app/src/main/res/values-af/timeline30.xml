@@ -1,0 +1,7 @@
+<resources>
+    <string name="storage_timeline">Lêertydlyn</string>
+    <string name="forecast_full">Geskatte datum wanneer berging vol is</string>
+    <string name="forecast_minimum">Die raming vereis skanderings op 3 dae oor minstens 48 uur.</string>
+    <string name="forecast_stable">Geen volgehoue groei in berginggebruik nie</string>
+    <string name="forecast_limit">Gebaseer op tot 90 dae se skanderings. Die raming verander met gebruik.</string>
+</resources>

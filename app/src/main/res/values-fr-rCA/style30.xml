@@ -1,0 +1,7 @@
+<resources>
+    <string name="style_studio">Éditeur de thèmes</string>
+    <string name="style_preview">Essayer ce thème</string>
+    <string name="style_import">Importer un thème</string>
+    <string name="style_export">Exporter le thème</string>
+    <string name="style_file_error">Impossible d’ouvrir ou d’enregistrer ce thème. Vérifiez le fichier et réessayez.</string>
+</resources>

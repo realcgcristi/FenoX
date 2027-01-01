@@ -1,0 +1,19 @@
+<resources>
+  <string name="editor_tabs">திருத்தியின் தாவல்களில் திற</string>
+  <string name="editor_add">வேறொரு கோப்பைத் திற</string>
+  <string name="editor_split">திருத்தியைப் பிரி</string>
+  <string name="editor_minimap">சிறு வரைபடம்</string>
+  <string name="editor_fold">குறியீட்டை மடி</string>
+  <string name="editor_unfold">அனைத்தையும் விரி</string>
+  <string name="sqlite_open">SQLite தரவுத்தளத்தில் உலாவு</string>
+  <string name="sqlite_tables">அட்டவணைகள்</string>
+  <string name="sqlite_schema">கட்டமைப்பு</string>
+  <string name="sqlite_empty">வரிசைகள் இல்லை</string>
+  <string name="git_open">Git களஞ்சியத்தைப் பார்</string>
+  <string name="git_status">மாற்றங்கள்</string>
+  <string name="git_log">கமிட்கள்</string>
+  <string name="git_clean">உள்ளூர் மாற்றங்கள் இல்லை</string>
+  <string name="git_staged">கமிட் செய்யத் தயார்</string>
+  <string name="git_untracked">கண்காணிக்கப்படவில்லை</string>
+  <string name="git_diff_limit">மாற்றம் மிகவும் பெரியதாக உள்ளதால் முன்னோட்டம் காட்ட முடியாது.</string>
+</resources>

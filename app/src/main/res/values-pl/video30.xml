@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Zapisz klatkę</string>
+    <string name="video_gif">Animowany GIF</string>
+    <string name="video_sheet">Arkusz stykowy</string>
+    <string name="video_similar">Podobne filmy</string>
+    <string name="video_sample">Porównaj klatki</string>
+    <string name="video_review">Przejrzyj te filmy, zanim cokolwiek usuniesz</string>
+    <string name="video_frames">Klatki</string>
+    <string name="video_rate">Klatki na sekundę</string>
+    <string name="concept_search">Szukaj według znaczenia</string>
+    <string name="concept_index">Indeksuj folder</string>
+    <string name="concept_help">Znajdź zdjęcia i tekst według tematu. Indeks pozostaje na tym urządzeniu.</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">ਮਾਊਂਟ ਕੀਤੇ ਆਰਕਾਈਵ</string>
+  <string name="mount_archive">Android ਫ਼ਾਈਲ ਪਿਕਰ ਵਿੱਚ ਮਾਊਂਟ ਕਰੋ</string>
+  <string name="mount_hint">ਬਿਨਾਂ ਇਨਕ੍ਰਿਪਸ਼ਨ ਵਾਲਾ ਇੱਕ ਆਰਕਾਈਵ Android ਫ਼ਾਈਲ ਪਿਕਰ ਵਿੱਚ ਸਿਰਫ਼ ਪੜ੍ਹਨਯੋਗ ਫੋਲਡਰ ਵਜੋਂ ਦਿਖਾਓ। ਸਿਰਫ਼ ਉਹੀ ਫ਼ਾਈਲਾਂ ਅਨਪੈਕ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਜੋ ਤੁਸੀਂ ਖੋਲ੍ਹਦੇ ਹੋ। ਇੱਥੇ ਕਿਸੇ ਵੀ ਵੇਲੇ ਅਣਮਾਊਂਟ ਕਰ ਸਕਦੇ ਹੋ।</string>
+  <string name="unmount_archive">ਅਣਮਾਊਂਟ ਕਰੋ</string>
+</resources>

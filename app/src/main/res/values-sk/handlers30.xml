@@ -1,0 +1,7 @@
+<resources>
+  <string name="file_handlers">Aplikácie pre typy súborov</string>
+  <string name="handler_always">Vždy otvárať súbory .%1$s touto aplikáciou</string>
+  <string name="handler_type">Typ MIME</string>
+  <string name="handler_help">Na ďalšie typy súborov použite nainštalované aplikácie pre Android. Zdieľa sa len otvorený súbor a iba na čítanie.</string>
+  <string name="drag_tip">Podržte počet vybraných položiek a presuňte ho na priečinok alebo kartu. Chvíľu počkajte na otvorenie. Podržaním časti cesty zobrazíte susedné priečinky.</string>
+</resources>

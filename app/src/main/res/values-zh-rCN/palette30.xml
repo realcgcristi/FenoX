@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">从屏幕上半部分用双指向下滑动即可打开快捷操作。点按下方的快捷键，然后按 Ctrl 或 Alt 加字母或数字，或按功能键。</string>
+    <string name="key_conflict">此快捷键已被占用或不受支持。请尝试其他组合。</string>
+    <string name="key_reset">重置键盘快捷键</string>
+    <string name="reach_mode">单手模式</string>
+    <string name="all_results">在所有文件中搜索“%1$s”</string>
+</resources>

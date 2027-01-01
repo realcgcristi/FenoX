@@ -1,0 +1,7 @@
+<resources>
+    <string name="key_hint">Шуурхай үйлдлүүдийг харахын тулд дэлгэцийн дээд хагасаас хоёр хуруугаар доош шударна уу. Доорх товчлолыг товшоод Ctrl эсвэл Alt товчийг үсэг, тоотой хамт эсвэл функцийн товчийг дарна уу.</string>
+    <string name="key_conflict">Энэ товчлол ашиглагдаж байна эсвэл дэмжигдэхгүй. Өөр хослол туршина уу.</string>
+    <string name="key_reset">Гарын товчлолыг сэргээх</string>
+    <string name="reach_mode">Нэг гараар ашиглах горим</string>
+    <string name="all_results">Бүх файлаас “%1$s” хайх</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Ukwenza imisebenzi yamafayela ngokuzenzakalela</string>
+  <string name="automation_hint">Kopisha amafayela amasha nashintshiwe kufolda eyodwa. Kweqiwa amafolda angaphansi, amafayela afihliwe nashintshwe ngomzuzu odlule. Imisebenzi ehleliwe ayiwahambisi noma ishintshe amafayela oqobo.</string>
+  <string name="automation_conflict">Khetha amafolda ahlukene. Ifolda lapho kugcinwa khona imiphumela yomsebenzi ohleliwe ayikwazi ukuba umthombo womunye umthetho.</string>
+  <string name="automation_run">Qalisa manje</string>
+  <string name="automation_source">Ifolda yomthombo</string>
+  <string name="automation_target">Ifolda yemiphumela</string>
+  <string name="automation_preview">Buyekeza amafayela afanayo</string>
+  <string name="automation_save">Londoloza umthetho</string>
+  <string name="shelf_title">Ishalofu lamafayela</string>
+  <string name="shelf_add">Engeza eshalofini</string>
+  <string name="shelf_hint">Hlanganisa amafayela avela kumafolda ahlukene ukuze uwasebenzise kamuva. Ukuwasusa eshalofini kuwashiya endaweni yawo.</string>
+  <string name="receipts_export">Khipha umlando wokudlulisa</string>
+</resources>

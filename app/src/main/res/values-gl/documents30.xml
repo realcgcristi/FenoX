@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Lector de documentos</string>
+    <string name="document_limit">Este documento é demasiado grande para a vista previa.</string>
+    <string name="document_header">Manter a primeira fila como cabeceira</string>
+    <string name="pdf_forms">Cubrir formularios</string>
+    <string name="pdf_no_forms">Este PDF non ten campos editables compatibles.</string>
+    <string name="pdf_redaction">Ocultar datos do PDF</string>
+    <string name="pdf_redact_hint">Arrastra o dedo sobre as zonas sensibles. A copia só conterá imaxes das páxinas coas zonas marcadas cubertas de negro de forma permanente.</string>
+    <string name="scan_cleanup">Limpar a dixitalización</string>
+    <string name="scan_shadows">Eliminar sombras</string>
+    <string name="scan_ink">Branco e negro</string>
+    <string name="scan_all">Aplicar este filtro a todas as páxinas</string>
+</resources>

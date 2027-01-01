@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Bóveda encriptada</string>
+  <string name="vault_copy">Copiar a la bóveda</string>
+  <string name="vault_unlock">Desbloquear bóveda</string>
+  <string name="vault_lock">Bloquear bóveda</string>
+  <string name="vault_info">El bloqueo de pantalla protege estas copias encriptadas. Los originales se quedan donde están. Exporta una copia antes de quitar el bloqueo de pantalla, borrar los datos de la app o desinstalar FenoX.</string>
+  <string name="vault_screen">Primero configura un bloqueo de pantalla seguro en la configuración de Android.</string>
+  <string name="vault_failed">No se pudo abrir la bóveda o completar la operación. Revisa el bloqueo de pantalla y el espacio disponible.</string>
+  <string name="vault_export">Exportar copia sin encriptar</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="video_frame">Vista ramma</string>
+    <string name="video_gif">Hreyfimynd á GIF-sniði</string>
+    <string name="video_sheet">Yfirlit smámynda</string>
+    <string name="video_similar">Svipuð myndskeið</string>
+    <string name="video_sample">Bera saman ramma</string>
+    <string name="video_review">Farðu yfir þessi myndskeið áður en þú fjarlægir nokkuð</string>
+    <string name="video_frames">Rammar</string>
+    <string name="video_rate">Rammar á sekúndu</string>
+    <string name="concept_search">Leita eftir merkingu</string>
+    <string name="concept_index">Skrá möppu í atriðaskrá</string>
+    <string name="concept_help">Finndu myndir og texta eftir efni. Atriðaskráin verður áfram í þessu tæki.</string>
+</resources>

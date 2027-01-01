@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">दस्तऐवज रीडर</string>
+    <string name="document_limit">पूर्वावलोकनासाठी हा दस्तऐवज खूप मोठा आहे.</string>
+    <string name="document_header">पहिली ओळ शीर्षक म्हणून ठेवा</string>
+    <string name="pdf_forms">फॉर्म भरा</string>
+    <string name="pdf_no_forms">या PDF मध्ये संपादित करता येतील अशी समर्थित फील्ड नाहीत.</string>
+    <string name="pdf_redaction">PDF मधील माहिती झाका</string>
+    <string name="pdf_redact_hint">संवेदनशील भागांवरून बोट ओढा. प्रतीमध्ये फक्त पृष्ठांची चित्रे असतील आणि चिन्हांकित भाग कायमचे काळे केले जातील.</string>
+    <string name="scan_cleanup">स्कॅन स्वच्छ करा</string>
+    <string name="scan_shadows">सावल्या काढा</string>
+    <string name="scan_ink">कृष्णधवल</string>
+    <string name="scan_all">सर्व पृष्ठांना हा फिल्टर लागू करा</string>
+</resources>

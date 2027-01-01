@@ -1,0 +1,13 @@
+<resources>
+    <string name="document_reader">Isifundi samadokhumenti</string>
+    <string name="document_limit">Le dokhumenti inkulu kakhulu ukuba ibukwe kuqala.</string>
+    <string name="document_header">Gcina umugqa wokuqala njengesihloko</string>
+    <string name="pdf_forms">Gcwalisa amafomu</string>
+    <string name="pdf_no_forms">Ayikho inkambu esekelwayo ehlelekayo kule PDF.</string>
+    <string name="pdf_redaction">Fihla imininingwane ku-PDF</string>
+    <string name="pdf_redact_hint">Hudula umunwe phezu kwezindawo ezibucayi. Ikhophi izoba nezithombe zamakhasi kuphela, kuthi izindawo ezimakiwe zimbozwe ngokumnyama unomphela.</string>
+    <string name="scan_cleanup">Hlanza iskena</string>
+    <string name="scan_shadows">Susa izithunzi</string>
+    <string name="scan_ink">Okumnyama nokumhlophe</string>
+    <string name="scan_all">Sebenzisa lesi sihlungi kuwo wonke amakhasi</string>
+</resources>

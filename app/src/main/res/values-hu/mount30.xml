@@ -1,0 +1,6 @@
+<resources>
+  <string name="mount_list">Csatolt archívumok</string>
+  <string name="mount_archive">Csatolás az Android fájlválasztójában</string>
+  <string name="mount_hint">Egyetlen titkosítatlan archívum megjelenítése írásvédett mappaként az Android fájlválasztójában. Csak a megnyitott fájlok lesznek kicsomagolva. Az archívum itt bármikor leválasztható.</string>
+  <string name="unmount_archive">Leválasztás</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="sound_tools">Equalizer och A-B-upprepning</string>
+    <string name="eq_none">Ingen equalizer finns tillgänglig för den här ljudsessionen. Starta uppspelningen eller prova en annan ljudutgång.</string>
+    <string name="gain_reduce">ReplayGain · sänk volymen på högljudda spår</string>
+    <string name="waveform">Vågform</string>
+    <string name="waveform_error">Det går inte att läsa inspelningens vågform.</string>
+    <string name="subtitle_time">Tider för undertexter i sekunder</string>
+</resources>

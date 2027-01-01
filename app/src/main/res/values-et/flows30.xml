@@ -1,0 +1,14 @@
+<resources>
+  <string name="automation">Failitoimingute automatiseerimine</string>
+  <string name="automation_hint">Kopeeri ühest kaustast uued ja muudetud failid. Alamkaustad, peidetud failid ning viimase minuti jooksul muudetud failid jäetakse vahele. Ajastatud toimingud ei teisalda ega asenda originaale.</string>
+  <string name="automation_conflict">Vali eraldi kaustad. Ajastatud toimingu väljund ei tohi suunduda tagasi teise reeglisse.</string>
+  <string name="automation_run">Käivita kohe</string>
+  <string name="automation_source">Lähtekaust</string>
+  <string name="automation_target">Väljundkaust</string>
+  <string name="automation_preview">Vaata vasted üle</string>
+  <string name="automation_save">Salvesta reegel</string>
+  <string name="shelf_title">Failiriiul</string>
+  <string name="shelf_add">Lisa riiulile</string>
+  <string name="shelf_hint">Kogu eri kaustadest failid hilisemaks kokku. Riiulilt eemaldades jäävad failid oma kohale.</string>
+  <string name="receipts_export">Ekspordi edastuste ajalugu</string>
+</resources>

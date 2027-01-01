@@ -1,0 +1,10 @@
+<resources>
+  <string name="vault_title">Versleutelde kluis</string>
+  <string name="vault_copy">Naar kluis kopiëren</string>
+  <string name="vault_unlock">Kluis ontgrendelen</string>
+  <string name="vault_lock">Kluis vergrendelen</string>
+  <string name="vault_info">Je schermvergrendeling beschermt deze versleutelde kopieën. De originelen blijven staan. Exporteer een kopie voordat je de schermvergrendeling verwijdert, appgegevens wist of FenoX verwijdert.</string>
+  <string name="vault_screen">Stel eerst een veilige schermvergrendeling in via de Android-instellingen.</string>
+  <string name="vault_failed">Kan de kluis niet openen of de bewerking niet voltooien. Controleer de schermvergrendeling en de beschikbare ruimte.</string>
+  <string name="vault_export">Onversleutelde kopie exporteren</string>
+</resources>
