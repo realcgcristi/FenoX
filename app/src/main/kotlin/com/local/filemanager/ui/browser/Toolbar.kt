@@ -210,7 +210,7 @@ internal fun Toolbar(
       Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         tools.forEach { tool ->
           val enabled = available(tool)
-          IconButton(onClick = { perform(tool) }, enabled = enabled, modifier = Modifier.crystal()) {
+          IconButton(onClick = { perform(tool) }, enabled = enabled) {
             Icon(tool.icon, stringResource(tool.title))
           }
         }

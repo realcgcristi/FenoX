@@ -9,7 +9,9 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
@@ -95,17 +97,19 @@ fun FileManagerTheme(
   content: @Composable () -> Unit,
 ) {
   val base = if (darkTheme) dark else light
-  val paper = if (darkTheme) Color(0xFF0D0D0D) else Color(0xFFE7E7E7)
+  val paper = if (darkTheme) Color(0xFF0B0D10) else Color(0xFFE6E9ED)
   val colors = if (console != null) consoleColors(console, darkTheme, amoled)
   else if (aqua) aquaColors(darkTheme, amoled) else if (xmb) xmbColors(darkTheme, amoled, wave)
   else if (aero) aeroColors(darkTheme, amoled) else if (metro) metroColors(darkTheme, amoled, accent) else if (dots) {
     if (amoled) blackDots else if (darkTheme) nightDots else dayDots
   } else if (amoled) black else if (glass) base.copy(
     surface = paper, background = paper,
-    surfaceContainer = if (darkTheme) Color(0xFF222222) else Color.White,
-    outlineVariant = if (darkTheme) Color(0xFF3A3A3A) else Color(0xFFD8D8D8),
+    surfaceContainer = if (darkTheme) Color(0xFF24262A) else Color.White,
+    outlineVariant = if (darkTheme) Color(0xFF494C51) else Color(0xFFCFD3D7),
+    onSurfaceVariant = if (darkTheme) Color(0xFFC5C8CD) else Color(0xFF45494F),
   ) else base
   CompositionLocalProvider(
+    LocalGlassMotion provides (glass && rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor != 0f),
     LocalGlass provides glass, LocalOpaque provides opaque, LocalDots provides dots, LocalMetro provides metro,
     LocalAqua provides (aqua || console != null), LocalConsole provides console,
     LocalXmb provides xmb, LocalWave provides wave,

@@ -63,7 +63,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shadow
@@ -71,7 +70,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -114,6 +112,7 @@ import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.DotTitle
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.veil
 import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.ui.theme.source
@@ -164,11 +163,10 @@ internal fun CompactBar(
   } else if (LocalGlass.current) {
     TopAppBar(
       title = title,
+      modifier = Modifier.veil(backdrop),
       navigationIcon = { Box(Modifier.glass(backdrop)) { navigationIcon() } },
       actions = { Row(Modifier.glass(backdrop), content = actions) },
-      colors = colors.copy(
-        containerColor = if (backdrop == null) Color.Transparent else MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
-      ),
+      colors = colors.copy(containerColor = Color.Transparent),
       contentPadding = PaddingValues(horizontal = 12.dp),
     )
   } else {
@@ -278,12 +276,8 @@ internal fun GlassBar(
   onRefresh: () -> Unit,
 ) {
   val colors = MaterialTheme.colorScheme
-  val surface = colors.surface
-  val fade = if (backdrop == null) Modifier else Modifier.background(
-    Brush.verticalGradient(0f to surface, 0.75f to surface.copy(alpha = 0.94f), 1f to surface.copy(alpha = 0f)),
-  )
   Row(
-    Modifier.fillMaxWidth().then(fade).semantics { isTraversalGroup = true }.pointerInput(Unit) {}
+    Modifier.fillMaxWidth().veil(backdrop).semantics { isTraversalGroup = true }
       .windowInsetsPadding(TopAppBarDefaults.windowInsets).padding(horizontal = 16.dp, vertical = 8.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {

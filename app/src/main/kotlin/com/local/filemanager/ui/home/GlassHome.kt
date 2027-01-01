@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -51,6 +52,7 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -72,6 +74,7 @@ import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.ui.theme.source
+import com.local.filemanager.ui.theme.veil
 import java.io.File
 
 @Composable
@@ -110,20 +113,26 @@ internal fun GlassHome(
       contentWindowInsets = WindowInsets(0, 0, 0, 0),
       snackbarHost = { SnackbarHost(snackbarHostState) },
       topBar = {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-          Box(page.padding(top = 6.dp), contentAlignment = Alignment.CenterEnd) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.fillMaxWidth().veil(backdrop), contentAlignment = Alignment.TopCenter) {
+          Row(page.padding(top = 6.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (hasAccess) {
+              IconButton(onClick = onSearch, modifier = Modifier.glass(backdrop)) {
+                Icon(Icons.Outlined.Search, stringResource(R.string.storage_search))
+              }
+            }
+            Spacer(Modifier.weight(1f))
+            Row(
+              Modifier.glass(backdrop).padding(horizontal = if (hasAccess) 4.dp else 0.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
               if (hasAccess) {
-                IconButton(onClick = onSearch, modifier = Modifier.glass(backdrop)) {
-                  Icon(Icons.Outlined.Search, stringResource(R.string.storage_search))
-                }
-                Customize(links, Modifier.glass(backdrop))
-                IconButton(onClick = onRefresh, modifier = Modifier.glass(backdrop), enabled = !refreshing) {
+                Customize(links)
+                IconButton(onClick = onRefresh, enabled = !refreshing) {
                   if (refreshing) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
                   else Icon(Icons.Outlined.Refresh, stringResource(R.string.refresh))
                 }
               }
-              IconButton(onClick = onOpenSettings, modifier = Modifier.glass(backdrop)) {
+              IconButton(onClick = onOpenSettings) {
                 Icon(Icons.Outlined.Settings, stringResource(R.string.settings))
               }
             }
@@ -135,14 +144,11 @@ internal fun GlassHome(
           Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
             val width = 122.dp * links.actions.size * scale.coerceAtMost(1.5f)
             val columns = if (split) 2 else links.actions.size
-            Column(Modifier.widthIn(max = width), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.widthIn(max = width).glass(backdrop, RoundedCornerShape(34.dp)).padding(4.dp)) {
               links.actions.chunked(columns).forEach { group ->
-                Row(
-                  Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                  horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                  val action = Modifier.weight(1f).fillMaxHeight()
-                  group.forEach { link -> Action(link, action.glass(backdrop)) }
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                  val action = Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(28.dp))
+                  group.forEach { link -> Action(link, action) }
                 }
               }
             }
@@ -243,25 +249,16 @@ internal fun GlassHome(
 
 @Composable
 private fun Group(@StringRes title: Int, action: @Composable (() -> Unit)? = null, content: @Composable () -> Unit) {
-  val heading = @Composable {
-    Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-  }
-  BoxWithConstraints(Modifier.fillMaxWidth().padding(start = 12.dp, top = 10.dp, bottom = 6.dp)) {
-    if (action != null && maxWidth.value / LocalDensity.current.fontScale < 280) {
-      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        heading()
-        action()
-      }
-    } else {
-      Row(
-        Modifier.fillMaxWidth().heightIn(min = 40.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
-      ) {
-        heading()
-        action?.invoke()
-      }
-    }
+  FlowRow(
+    Modifier.fillMaxWidth().padding(start = 12.dp, top = 12.dp, bottom = 7.dp),
+    horizontalArrangement = Arrangement.SpaceBetween,
+    verticalArrangement = Arrangement.spacedBy(6.dp),
+  ) {
+    Text(
+      stringResource(title), Modifier.align(Alignment.CenterVertically).padding(end = 8.dp).semantics { heading() },
+      style = MaterialTheme.typography.titleLarge,
+    )
+    if (action != null) Box(Modifier.align(Alignment.CenterVertically)) { action() }
   }
   Column(Modifier.fillMaxWidth().crystal(RoundedCornerShape(26.dp))) {
     content()
@@ -326,41 +323,37 @@ private fun Entry(
     verticalAlignment = Alignment.CenterVertically,
   ) {
     if (primary) {
-      Icon(icon, null, Modifier.size(34.dp).crystal(RoundedCornerShape(11.dp), selected = true).padding(6.dp), colors.onPrimary)
+      Icon(icon, null, Modifier.size(34.dp).crystal(RoundedCornerShape(11.dp), selected = true, interactive = false).padding(6.dp), colors.onPrimary)
     } else {
       Icon(icon, null, Modifier.padding(5.dp).size(24.dp))
     }
     Spacer(Modifier.width(11.dp))
-    BoxWithConstraints(Modifier.weight(1f)) {
-      val stacked = maxWidth.value / LocalDensity.current.fontScale < 214 || detail.startsWith('/')
-      val name = @Composable { Text(label, style = if (primary) type.titleMedium else type.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis) }
-      val info = @Composable {
+    Column(Modifier.weight(1f)) {
+      FlowRow(
+        Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+        maxItemsInEachRow = if (detail.startsWith('/')) 1 else 2,
+      ) {
+        Text(
+          label, Modifier.align(Alignment.CenterVertically).padding(end = 8.dp),
+          style = if (primary) type.titleMedium else type.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
+        )
         if (detail.isNotEmpty()) {
-          Text(detail, color = colors.onSurfaceVariant, style = type.bodyMedium.copy(fontFeatureSettings = "tnum"),
-            maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-        }
-      }
-      Column {
-        if (stacked) {
-          name()
-          info()
-        } else {
-          Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f).padding(end = 8.dp)) { name() }
-            info()
-          }
-        }
-        if (progress != null) {
-          Spacer(Modifier.height(9.dp))
-          LinearProgressIndicator(
-            progress = { progress.coerceIn(0f, 1f) },
-            modifier = Modifier.fillMaxWidth().height(5.dp),
-            color = colors.onSurface,
-            trackColor = colors.surfaceContainerHighest,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
+          Text(
+            detail, Modifier.align(Alignment.CenterVertically), color = colors.onSurfaceVariant,
+            style = type.bodyMedium.copy(fontFeatureSettings = "tnum"), maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
           )
         }
+      }
+      if (progress != null) {
+        Spacer(Modifier.height(9.dp))
+        LinearProgressIndicator(
+          progress = { progress.coerceIn(0f, 1f) },
+          modifier = Modifier.fillMaxWidth().height(5.dp),
+          color = colors.onSurface,
+          trackColor = colors.surfaceContainerHighest,
+          gapSize = 0.dp,
+          drawStopIndicator = {},
+        )
       }
     }
     ChevronRightGlyph(Modifier.padding(start = 8.dp).size(20.dp), colors.outline)
@@ -395,11 +388,11 @@ private fun Action(link: HomeLink, modifier: Modifier) {
   Column(
     modifier.clickable(role = Role.Button, onClick = link.open)
       .semantics { if (link.detail.isNotEmpty()) stateDescription = link.detail }
-      .heightIn(min = 64.dp).padding(horizontal = 4.dp, vertical = 9.dp),
+      .heightIn(min = 56.dp).padding(horizontal = 4.dp, vertical = 6.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.Center,
   ) {
     Icon(link.icon, null, Modifier.size(24.dp))
+    Spacer(Modifier.height(2.dp))
     Text(link.title, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
       maxLines = 2, overflow = TextOverflow.Ellipsis)
   }

@@ -112,6 +112,7 @@ import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalOpaque
 import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.veil
 import com.local.filemanager.ui.theme.source
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.data.Style
@@ -625,7 +626,7 @@ internal fun SettingsPage(
       else if (LocalMetro.current) MetroHeading(stringResource(title), onBack)
       else if (glass) {
         Row(
-          Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
+          Modifier.fillMaxWidth().veil(backdrop)
             .statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
           verticalAlignment = Alignment.CenterVertically,
         ) {

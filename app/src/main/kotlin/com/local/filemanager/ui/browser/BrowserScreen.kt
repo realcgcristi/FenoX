@@ -246,6 +246,7 @@ import com.local.filemanager.ui.theme.LocalGlass
 import androidx.compose.foundation.border
 import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.glass
+import com.local.filemanager.ui.theme.veil
 import com.local.filemanager.ui.theme.rememberGlass
 import com.local.filemanager.ui.theme.source
 import com.local.filemanager.ui.theme.FileManagerTheme
@@ -1007,7 +1008,9 @@ internal fun BrowserContent(
   val glass = LocalGlass.current
   val dots = LocalDots.current
   val metroTools = if (metro && !clipboard.isActive && state.hasAccess) tools(store) else emptyList()
-  val backdrop = rememberGlass()
+  val backdrop = rememberGlass().takeIf {
+    state.entries.isNotEmpty() && !searchActive && !state.busy && state.hasAccess && state.error == null
+  }
   val keyboard = LocalSoftwareKeyboardController.current
   val deep = state.recursive && state.filtering
   var choosing by rememberSaveable(state.path) { mutableStateOf(false) }
@@ -1681,7 +1684,7 @@ internal fun BrowserContent(
       } else dock()
     },
   ) { innerPadding ->
-    val overlay = backdrop != null && state.entries.isNotEmpty() && !searchActive && !state.busy && state.hasAccess
+    val overlay = backdrop != null
     val floating = dots && state.hasAccess && !state.loading && !searchActive && !clipboard.isActive && state.entries.isNotEmpty()
     val direction = LocalLayoutDirection.current
     val insets = if (floating) PaddingValues(
@@ -2166,10 +2169,7 @@ private fun BrowserBar(
     )
     return
   }
-  val surface = MaterialTheme.colorScheme.surface
-  val scrim = Brush.verticalGradient(listOf(surface, surface.copy(alpha = 0.89f), surface.copy(alpha = 0.79f)))
-  val shade = if (backdrop == null) Modifier.background(surface) else Modifier.background(scrim)
-  Column(Modifier.fillMaxWidth().then(shade).pointerInput(Unit) {}.statusBarsPadding()) {
+  Column(Modifier.fillMaxWidth().veil(backdrop).statusBarsPadding()) {
     Row(
       Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
       verticalAlignment = Alignment.CenterVertically,
@@ -2486,7 +2486,7 @@ private fun SelectionAction(
   Column(
     modifier = Modifier.widthIn(min = 60.dp).height(60.dp)
       .graphicsLayer { alpha = if (enabled) 1f else .4f }
-      .then(if (LocalGlass.current) Modifier.padding(3.dp).crystal() else Modifier.clip(RoundedCornerShape(20.dp)))
+      .then(if (LocalGlass.current) Modifier.padding(3.dp).clip(RoundedCornerShape(27.dp)) else Modifier.clip(RoundedCornerShape(20.dp)))
       .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,

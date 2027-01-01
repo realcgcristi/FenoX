@@ -244,25 +244,25 @@ internal fun Viewer(
     topBar = {
       val commands: @Composable RowScope.() -> Unit = {
         if (reader != null) {
-          IconButton(onClick = { searching = true }, modifier = Modifier.crystal()) {
+          IconButton(onClick = { searching = true }) {
             Icon(Icons.Rounded.Search, stringResource(R.string.reader_find))
           }
-          if (password == null && edit != null) IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
+          if (password == null && edit != null) IconButton(onClick = { edit(page) }) {
             Icon(Icons.Rounded.Edit, stringResource(R.string.pdf_edit))
           }
-          if (copy != null) IconButton(onClick = copy.save, modifier = Modifier.crystal()) {
+          if (copy != null) IconButton(onClick = copy.save) {
             Icon(Icons.Rounded.Save, stringResource(R.string.editor_copy))
           }
         }
         if (image != null || reader != null && password == null) {
-          IconButton(onClick = { reading = page }, modifier = Modifier.crystal()) {
+          IconButton(onClick = { reading = page }) {
             Icon(Icons.Rounded.DocumentScanner, stringResource(R.string.ocr_read))
           }
         }
         if (image != null) ZoomButton(zoom)
         if (copy == null || reader != null) Box {
           var menu by remember { mutableStateOf(false) }
-          IconButton(onClick = { menu = true }, modifier = Modifier.crystal()) {
+          IconButton(onClick = { menu = true }) {
             Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
           }
           ActionMenu(menu, { menu = false }) {
@@ -333,7 +333,7 @@ internal fun Viewer(
           else TopAppBarDefaults.topAppBarColors(),
         title = { Text(file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
         navigationIcon = {
-          IconButton(onClick = onBack, modifier = Modifier.crystal()) {
+          IconButton(onClick = onBack) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.player_back))
           }
         },
@@ -456,7 +456,7 @@ internal fun Pages(
     ) {
       Row(if (aqua) Modifier else Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
         if (count > 1) {
-          if (!compact) IconButton(modifier = Modifier.crystal(), enabled = page > 0, onClick = { onPage(page - 1) }) {
+          if (!compact) IconButton(modifier = if (reader == null) Modifier.crystal() else Modifier, enabled = page > 0, onClick = { onPage(page - 1) }) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.player_previous))
           }
           Slider(
@@ -484,7 +484,7 @@ internal fun Pages(
           }
         } else Text(label, Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.labelLarge)
         if (count > 1 && !compact) {
-          IconButton(modifier = Modifier.crystal(), enabled = page + 1 < count, onClick = { onPage(page + 1) }) {
+          IconButton(modifier = if (reader == null) Modifier.crystal() else Modifier, enabled = page + 1 < count, onClick = { onPage(page + 1) }) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.player_next))
           }
         }

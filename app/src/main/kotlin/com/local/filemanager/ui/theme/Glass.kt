@@ -54,6 +54,7 @@ import kotlinx.coroutines.launch
 
 val LocalGlass = staticCompositionLocalOf { false }
 val LocalOpaque = staticCompositionLocalOf { false }
+internal val LocalGlassMotion = staticCompositionLocalOf { true }
 
 @Composable
 fun rememberGlass(): LayerBackdrop? {
@@ -64,29 +65,69 @@ fun rememberGlass(): LayerBackdrop? {
 fun Modifier.source(backdrop: LayerBackdrop?): Modifier = if (backdrop != null) layerBackdrop(backdrop) else this
 
 @Composable
-fun Modifier.ground(): Modifier = if (LocalGlass.current) background(MaterialTheme.colorScheme.surface) else this
+fun Modifier.ground(): Modifier {
+  if (!LocalGlass.current) return this
+  val surface = MaterialTheme.colorScheme.surface
+  if (LocalOpaque.current || surface == Color.Black) return background(surface)
+  val light = remember(surface) {
+    val night = surface.luminance() < 0.5f
+    Brush.linearGradient(
+      0f to if (night) Color(0xFF25282D) else Color(0xFFF3F5F7),
+      0.56f to surface,
+      1f to if (night) Color(0xFF171A1D) else Color(0xFFD3D8DE),
+    )
+  }
+  return background(light)
+}
+
+@Composable
+internal fun Modifier.veil(backdrop: LayerBackdrop?): Modifier {
+  val surface = MaterialTheme.colorScheme.surface
+  val bar = pointerInput(Unit) {}
+  if (backdrop == null) return bar.background(surface)
+  return bar.background(remember(surface) {
+    Brush.verticalGradient(
+      0f to surface,
+      0.55f to surface.copy(0.94f),
+      0.78f to surface.copy(0.8f),
+      1f to surface.copy(0f),
+    )
+  })
+}
 
 private class Reflection {
   var point by mutableStateOf<Offset?>(null)
   val intensity = Animatable(0f)
 }
 
-private fun Modifier.press(light: Reflection): Modifier = graphicsLayer {
-  val point = light.point
-  val amount = light.intensity.value
-  if (point != null && size.minDimension > 0f) {
-    transformOrigin = TransformOrigin(
-      (point.x / size.width).coerceIn(0.25f, 0.75f),
-      (point.y / size.height).coerceIn(0.25f, 0.75f),
-    )
+@Composable
+private fun reflection(enabled: Boolean = true) =
+  if (enabled && LocalGlassMotion.current && LocalMotion.current) remember { Reflection() } else null
+
+private fun Modifier.press(light: Reflection?, mask: Shape? = null): Modifier {
+  if (light == null) return if (mask == null) this else clip(mask)
+  return graphicsLayer {
+    if (mask != null) {
+      shape = mask
+      clip = true
+    }
+    val point = light.point
+    if (point != null && size.minDimension > 0f && size.minDimension < 100.dp.toPx()) {
+      transformOrigin = TransformOrigin(
+        (point.x / size.width).coerceIn(0.25f, 0.75f),
+        (point.y / size.height).coerceIn(0.25f, 0.75f),
+      )
+      scaleX = 1f - light.intensity.value * minOf(0.035f, 3.dp.toPx() / size.maxDimension)
+      scaleY = scaleX
+    } else {
+      scaleX = 1f
+      scaleY = 1f
+    }
   }
-  scaleX = 1f - amount * minOf(0.035f, 3.dp.toPx() / size.maxDimension.coerceAtLeast(1f))
-  scaleY = scaleX
 }
 
-@Composable
-private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection): Modifier {
-  if (!LocalMotion.current) return this
+private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection?): Modifier {
+  if (light == null) return this
   return pointerInput(light) {
     coroutineScope {
       awaitEachGesture {
@@ -96,7 +137,8 @@ private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection):
         try {
           while (true) {
             val change = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == down.id } ?: break
-            if (!change.pressed || (change.previousPressed && change.isConsumed)) break
+            if (!change.pressed || (change.previousPressed && change.isConsumed) || change.position.x !in 0f..size.width.toFloat() ||
+              change.position.y !in 0f..size.height.toFloat()) break
             light.point = change.position
           }
         } finally {
@@ -114,7 +156,7 @@ private fun Modifier.reflection(shape: Shape, dark: Boolean, light: Reflection):
     val rim = Stroke(3.dp.toPx())
     val radius = (size.minDimension * 1.15f).coerceIn(48.dp.toPx(), 112.dp.toPx())
     val glow = Brush.radialGradient(
-      0f to Color.White.copy(if (dark) 0.18f else 0.8f),
+      0f to Color.White.copy(if (dark) 0.13f else 0.6f),
       0.55f to Color.White.copy(0f),
       0.8f to Color.Black.copy(if (dark) 0.06f else 0.09f),
       1f to Color.Black.copy(0f),
@@ -143,6 +185,7 @@ fun Modifier.crystal(
   shape: Shape = RoundedCornerShape(50),
   selected: Boolean = false,
   dark: Boolean = false,
+  interactive: Boolean = true,
 ): Modifier {
   if (!LocalGlass.current) return this
   val colors = MaterialTheme.colorScheme
@@ -155,29 +198,37 @@ fun Modifier.crystal(
     }
     return background(fill, shape).border(1.dp, colors.outlineVariant, shape).clip(shape)
   }
-  val rim = remember(night) {
-    val edge = Color.White.copy(if (night) 0.35f else 0.98f)
-    val shade = if (night) Color.White.copy(0.12f) else Color.Black.copy(0.12f)
-    Brush.linearGradient(0f to edge, 0.36f to shade, 0.68f to shade, 1f to edge)
+  val light = reflection(interactive)
+  val tint = when {
+    selected && !dark -> colors.primary
+    dark -> Color(0xFF17181B).copy(0.92f)
+    night -> Color(0xFF383B40).copy(0.56f)
+    else -> Color.White.copy(0.42f)
   }
-  val glaze = remember(night, selected, dark) {
-    val tint = if (night) Color(0xFF292929) else Color.White
-    val alpha = when {
-      selected -> 0.96f
-      dark -> 0.90f
-      night -> 0.73f
-      else -> 0.67f
-    }
-    Brush.verticalGradient(
-      0f to if (night) Color(0xFF424242).copy(alpha) else Color.White.copy(0.92f),
-      0.13f to tint.copy(alpha),
-      0.80f to tint.copy(alpha * 0.94f),
-      1f to if (night) Color(0xFF353535).copy(alpha) else Color.White.copy(0.76f),
+  return press(light, shape).drawWithCache {
+    if (size.minDimension <= 0f) return@drawWithCache onDrawWithContent { drawContent() }
+    val outline = shape.createOutline(size, layoutDirection, this)
+    val width = Stroke(1.5.dp.toPx())
+    val edge = minOf(0.22f, 7.dp.toPx() / size.height)
+    val surface = Brush.verticalGradient(
+      0f to if (night) Color(0xFF777B81).copy(0.64f) else Color.White,
+      edge to tint,
+      1f - edge to tint,
+      1f to if (night) Color(0xFF52555B).copy(0.56f) else Color.White.copy(0.9f),
     )
-  }
-  val light = remember { Reflection() }
-  return press(light).border(1.dp, rim, shape).clip(shape)
-    .background(glaze).reflection(shape, night, light)
+    val shine = Color.White.copy(if (night) 0.58f else 1f)
+    val shade = Color.Black.copy(if (night) 0.18f else 0.12f)
+    val rim = Brush.linearGradient(
+      0f to shine, 0.18f to shine.copy(shine.alpha * 0.38f), 0.42f to shade,
+      0.64f to shade, 0.91f to shine.copy(shine.alpha * 0.8f), 1f to shade,
+      end = Offset(size.width * 0.87f, size.height * 1.15f),
+    )
+    onDrawWithContent {
+      drawRect(surface)
+      drawContent()
+      drawOutline(outline, rim, style = width)
+    }
+  }.reflection(shape, night, light)
 }
 
 @Composable
@@ -186,30 +237,45 @@ fun Modifier.glass(
   shape: RoundedCornerShape = RoundedCornerShape(50),
 ): Modifier {
   if (!LocalGlass.current) return this
-  val colors = MaterialTheme.colorScheme
-  val dark = colors.surface.luminance() < 0.5f
-  val tint = if (dark) Color(0xFF282828) else Color.White
-  if (backdrop == null || LocalOpaque.current) return crystal(shape)
-  val light = remember { Reflection() }
+  val surface = MaterialTheme.colorScheme.surface
+  if (LocalOpaque.current) return crystal(shape)
+  if (backdrop == null) return background(surface, shape).crystal(shape)
+  val dark = surface.luminance() < 0.5f
+  val tint = if (dark) Color(0xFF111317) else Color.White
+  val light = reflection()
   return press(light).drawBackdrop(
     backdrop = backdrop,
     shape = { shape },
     effects = {
       if (size.isSpecified && size.minDimension > 0f) {
-        val edge = minOf(size.minDimension * 0.3f, 18.dp.toPx())
-        blur(minOf(edge * 0.58f, 8.dp.toPx()))
-        lens(edge, edge * (1.25f + 0.45f * light.intensity.value), depthEffect = true)
+        val edge = minOf(size.minDimension * 0.35f, 20.dp.toPx())
+        blur(if (size.width > size.height * 3f) minOf(edge * 0.4f, 7.dp.toPx()) else minOf(edge * 0.33f, 5.dp.toPx()))
+        lens(edge, edge * (1.1f + 0.4f * (light?.intensity?.value ?: 0f)), depthEffect = true)
       }
     },
     highlight = {
-      Highlight(width = 1.25.dp + 0.5.dp * light.intensity.value, alpha = if (dark) 0.66f else 1f)
+      Highlight(width = 1.dp + 0.5.dp * (light?.intensity?.value ?: 0f), alpha = if (dark) 0.86f else 1f)
     },
-    shadow = { Shadow(radius = 13.dp, color = Color.Black.copy(alpha = if (dark) 0.3f else 0.14f)) },
-    onDrawSurface = {
-      val opacity = if (dark) 0.68f else 0.62f
-      drawRect(tint.copy(alpha = opacity - 0.08f * light.intensity.value))
-    },
-  ).clip(shape).reflection(shape, dark, light)
+    shadow = { Shadow(radius = 12.dp, color = Color.Black.copy(alpha = if (dark) 0.45f else 0.16f)) },
+  ).clip(shape).drawWithCache {
+    if (size.minDimension <= 0f) return@drawWithCache onDrawWithContent { drawContent() }
+    val body = tint.copy(if (dark) 0.74f else 0.66f)
+    val edge = minOf(0.22f, 12.dp.toPx() / size.height)
+    val frost = Brush.verticalGradient(
+      0f to tint.copy(0.16f), edge to body, 1f - edge to body, 1f to tint.copy(0.18f),
+    )
+    val shine = Brush.linearGradient(
+      0f to Color.White.copy(if (dark) 0.22f else 0.5f),
+      0.38f to Color.White.copy(0f),
+      0.69f to Color.White.copy(0f),
+      1f to Color.White.copy(if (dark) 0.14f else 0.36f),
+    )
+    onDrawWithContent {
+      drawRect(frost, alpha = 1f - 0.08f * (light?.intensity?.value ?: 0f))
+      drawRect(shine)
+      drawContent()
+    }
+  }.reflection(shape, dark, light)
 }
 
 @Composable
@@ -234,7 +300,7 @@ internal fun actionColors(tonal: Boolean = false) = if (tonal) {
 @Composable
 internal fun Modifier.popup(shape: Shape): Modifier {
   if (!LocalGlass.current) return this
-  return background(MaterialTheme.colorScheme.surface.copy(alpha = 0.97f), shape).crystal(shape)
+  return background(MaterialTheme.colorScheme.surface, shape).crystal(shape, interactive = false)
 }
 
 @Composable

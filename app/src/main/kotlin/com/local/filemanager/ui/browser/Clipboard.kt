@@ -160,7 +160,7 @@ internal fun Clipboard(
         } else if (folder != null) FilledIconButton(onClick = paste, enabled = writable && blocked == null) {
           Icon(if (cut) Icons.Rounded.DriveFileMove else Icons.Rounded.ContentPaste, action)
         }
-        IconButton(onClick = clear, enabled = !busy, modifier = Modifier.crystal()) {
+        IconButton(onClick = clear, enabled = !busy) {
           Icon(Icons.Rounded.Close, stringResource(R.string.action_clear_clipboard))
         }
       }
