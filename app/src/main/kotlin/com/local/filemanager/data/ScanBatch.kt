@@ -65,7 +65,8 @@ internal class ScanBatch(private val context: Context, val folder: File) {
     if (!record.baseFile.exists() && !File(workspace, "batch.bak").exists()) return ScanDraft()
     val crc = CRC32()
     DataInputStream(CheckedInputStream(record.openRead().buffered(), crc)).use { data ->
-      check(data.readInt() == 1 && data.readUTF() == folder.absolutePath)
+      val format = data.readInt()
+      check(format in 1..2 && data.readUTF() == folder.absolutePath)
       fun strings() = List(data.readInt().also { require(it in 0..10000) }) { data.readUTF() }
       val revision = data.readUTF()
       val worker = data.readUTF()
@@ -83,7 +84,9 @@ internal class ScanBatch(private val context: Context, val folder: File) {
         require(file.startsWith("page") && file.endsWith(".jpg") && '/' !in file)
         val turns = data.readInt().also { require(it in 0..3) }
         val points = FloatArray(8) { data.readFloat().also { require(it in 0f..1f) } }
-        ScanPage(File(workspace, file), turns, points, data.readFloat().also { require(it in -8f..8f) })
+        val angle = data.readFloat().also { require(it in -8f..8f) }
+        val tone = if (format >= 2) ScanTone.valueOf(data.readUTF()) else ScanTone.Original
+        ScanPage(File(workspace, file), turns, points, angle, tone)
       }
       check(crc.value == data.readLong() && data.read() == -1)
       require(index in 0..pages.lastIndex.coerceAtLeast(0))
@@ -107,7 +110,7 @@ internal class ScanBatch(private val context: Context, val folder: File) {
         data.writeInt(values.size)
         values.forEach(data::writeUTF)
       }
-      data.writeInt(1)
+      data.writeInt(2)
       data.writeUTF(folder.absolutePath)
       data.writeUTF(next.revision)
       data.writeUTF(next.worker)
@@ -126,6 +129,7 @@ internal class ScanBatch(private val context: Context, val folder: File) {
         data.writeInt(page.turns)
         page.crop.forEach(data::writeFloat)
         data.writeFloat(page.angle)
+        data.writeUTF(page.tone.name)
       }
       data.writeLong(crc.value)
       data.flush()

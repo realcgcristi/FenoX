@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
@@ -57,6 +58,8 @@ import androidx.core.content.FileProvider
 import com.local.filemanager.R
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.ScanPage
+import com.local.filemanager.data.ScanTone
+import com.local.filemanager.data.straighten
 import com.local.filemanager.data.corners
 import com.local.filemanager.data.ScanBatch
 import com.local.filemanager.data.ScanDraft
@@ -71,6 +74,8 @@ import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.settings.native
 import com.local.filemanager.ui.settings.OcrLanguages
 import com.local.filemanager.ui.theme.AquaCheck
+import com.local.filemanager.ui.theme.AquaRadio
+import com.local.filemanager.ui.theme.AquaSlider
 import com.local.filemanager.ui.settings.currentOcr
 import com.local.filemanager.ui.theme.LoadingBar
 import com.local.filemanager.ui.theme.ActionButton
@@ -116,6 +121,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
   var resume by remember(batch) { mutableStateOf(false) }
   var pending by remember(batch) { mutableStateOf<List<Uri?>>(emptyList()) }
   var crop by remember { mutableStateOf<FloatArray?>(null) }
+  var cleanup by remember(page) { mutableStateOf<ScanPage?>(null) }
   var task by remember { mutableStateOf<Job?>(null) }
   val slow by produceState(false, task) {
     value = false
@@ -212,6 +218,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
     when {
       task != null -> return
       loading || locked || worker.isNotEmpty() -> close()
+      cleanup != null -> cleanup = null
       crop != null -> crop = null
       pages.isNotEmpty() || draft.pending.isNotEmpty() -> leaving = true
       else -> discard()
@@ -260,6 +267,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
         CompactBar(
           title = {
             val label = when {
+              cleanup != null -> stringResource(R.string.scan_cleanup)
               crop != null -> stringResource(R.string.scan_crop)
               page == null -> stringResource(R.string.scan_document)
               else -> stringResource(R.string.viewer_page, index + 1, pages.size)
@@ -270,7 +278,7 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
             IconButton(onClick = ::back) { Icon(Icons.Rounded.Close, stringResource(R.string.rename_cancel)) }
           },
           actions = {
-            if (page != null && task == null && worker.isEmpty() && crop == null && !loading && !locked) {
+            if (page != null && task == null && worker.isEmpty() && crop == null && cleanup == null && !loading && !locked) {
               IconButton(onClick = ::capture) { Icon(Icons.Rounded.AddAPhoto, stringResource(R.string.scan_camera)) }
               IconButton(onClick = ::choose) { Icon(Icons.Rounded.AddPhotoAlternate, stringResource(R.string.scan_images)) }
             }
@@ -313,37 +321,58 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
           else -> DocumentLayout(
             content = {
               val editing = crop != null
-              val image = preview(page, 1600, editing)
+              val image = preview(cleanup ?: page, if (cleanup != null) 1024 else 1600, editing)
               when {
                 image == null -> CircularProgressIndicator()
                 image.isFailure -> Text(stringResource(R.string.viewer_failed))
                 editing -> Crop(image.getOrThrow(), crop ?: page.crop) { crop = it }
-                else -> Picture(image.getOrThrow(), stringResource(R.string.viewer_page, index + 1, pages.size), remember(page) { Zoom() })
+                else -> Picture(image.getOrThrow(), stringResource(R.string.viewer_page, index + 1, pages.size), remember(cleanup ?: page) { Zoom() })
               }
             },
             tools = {
               val points = crop
-              if (points != null) {
+              val adjusted = cleanup
+              if (adjusted != null) {
+                Filters(adjusted, pages.size > 1, { cleanup = it }) { all ->
+                  val result = pages.mapIndexed { i, item ->
+                    when {
+                      i == index -> adjusted
+                      all -> item.copy(tone = adjusted.tone)
+                      else -> item
+                    }
+                  }
+                  commit(draft.copy(pages = result))
+                  cleanup = null
+                }
+              } else if (points != null) {
                 Text(stringResource(R.string.scan_corners), style = MaterialTheme.typography.bodyMedium)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                   IconButton(onClick = { crop = corners() }, modifier = Modifier.crystal()) {
                     Icon(Icons.Rounded.CropFree, stringResource(R.string.viewer_fit))
                   }
                   ActionButton({
-                    replace(page.copy(crop = points, angle = 0f))
-                    crop = null
+                    run(R.string.scan_failed) {
+                      draft = withContext(Dispatchers.IO) {
+                        val item = page.copy(crop = points, angle = 0f).straighten()
+                        batch.save(draft.copy(pages = ArrayList(pages).apply { set(index, item) }))
+                      }
+                      crop = null
+                    }
                   }, Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.review_done)) }
                 }
               } else {
                 PageStrip(pages, index, { it.file.name }, { preview(it, 180)?.getOrNull() }) {
                   draft = draft.copy(index = it)
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.SpaceEvenly) {
                   IconButton(onClick = { move(index - 1) }, enabled = index > 0, modifier = Modifier.crystal()) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.home_up, (index + 1).toString()))
                   }
                   IconButton(onClick = { crop = page.crop }, modifier = Modifier.crystal()) {
                     Icon(Icons.Rounded.Crop, stringResource(R.string.scan_crop))
+                  }
+                  IconButton(onClick = { cleanup = page }, modifier = Modifier.crystal()) {
+                    Icon(Icons.Rounded.Tune, stringResource(R.string.scan_cleanup))
                   }
                   IconButton(onClick = { replace(page.rotate()) }, modifier = Modifier.crystal()) {
                     Icon(Icons.Rounded.RotateRight, stringResource(R.string.scan_rotate))
@@ -431,6 +460,41 @@ internal fun Scan(folder: File, close: () -> Unit, saved: (File) -> Unit) {
       text = { Text(stringResource(message)) },
       confirmButton = { TextButton({ failure = null; if (locked) close() }) { Text(stringResource(R.string.rename_confirm)) } },
     )
+  }
+}
+
+@Composable
+private fun Filters(page: ScanPage, batch: Boolean, change: (ScanPage) -> Unit, save: (Boolean) -> Unit) {
+  var all by remember { mutableStateOf(false) }
+  var angle by remember(page.angle) { mutableFloatStateOf(page.angle) }
+  Column(Modifier.fillMaxWidth()) {
+    for (tone in ScanTone.entries) {
+      val label = when (tone) {
+        ScanTone.Original -> R.string.images_original
+        ScanTone.Paper -> R.string.scan_shadows
+        ScanTone.Ink -> R.string.scan_ink
+      }
+      Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).clickable(role = Role.RadioButton) {
+        change(page.copy(tone = tone))
+      }, verticalAlignment = Alignment.CenterVertically) {
+        AquaRadio(page.tone == tone, null)
+        Text(stringResource(label), Modifier.padding(start = 9.dp))
+      }
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+      IconButton({ angle = 0f; change(page.copy(angle = 0f)) }) {
+        Icon(Icons.Rounded.Straighten, stringResource(R.string.scan_rotate))
+      }
+      AquaSlider(angle, { angle = kotlin.math.round(it * 10) / 10f }, Modifier.weight(1f),
+        valueRange = -8f..8f, onValueChangeFinished = { change(page.copy(angle = angle)) })
+      Text(String.format(Locale.getDefault(), "%.1f°", angle), Modifier.padding(start = 9.dp))
+    }
+    if (batch) Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).toggleable(all, role = Role.Checkbox) { all = it },
+      verticalAlignment = Alignment.CenterVertically) {
+      AquaCheck(all, null)
+      Text(stringResource(R.string.scan_all), Modifier.padding(start = 9.dp))
+    }
+    ActionButton({ save(all) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
   }
 }
 

@@ -165,15 +165,28 @@ private class Sample(bitmap: Bitmap) {
         angle = step * .5f
       }
     }
-    return if (best > initial * 1.18 && abs(angle) < 8f) angle else 0f
+    if (best <= initial * 1.08 || abs(angle) >= 8f) return 0f
+    val coarse = angle
+    for (step in -4..4) {
+      val candidate = coarse + step * .1f
+      val value = score(candidate)
+      if (value > best) {
+        best = value
+        angle = candidate
+      }
+    }
+    return if (best > initial * 1.15) angle else 0f
   }
 }
 
+private fun sample(item: ScanPage): Sample {
+  val image = item.copy(tone = ScanTone.Original).render(640)
+  return try { Sample(image) } finally { image.recycle() }
+}
+
+internal fun ScanPage.straighten() = copy(angle = sample(copy(angle = 0f)).skew())
+
 internal fun ScanPage.detect(): ScanPage {
-  fun sample(item: ScanPage): Sample {
-    val image = item.render(640)
-    return try { Sample(image) } finally { image.recycle() }
-  }
   val full = copy(crop = corners(), angle = 0f)
   val image = sample(full)
   val cut = full.copy(crop = image.bounds())

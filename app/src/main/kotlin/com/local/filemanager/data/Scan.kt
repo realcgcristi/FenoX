@@ -27,6 +27,7 @@ internal data class ScanPage(
   val turns: Int = 0,
   val crop: FloatArray = corners(),
   val angle: Float = 0f,
+  val tone: ScanTone = ScanTone.Original,
 ) {
   fun rotate(): ScanPage {
     val result = FloatArray(8)
@@ -75,6 +76,7 @@ internal data class ScanPage(
       return Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888).also {
         it.eraseColor(Color.WHITE)
         Canvas(it).drawBitmap(source, transform, Paint(Paint.FILTER_BITMAP_FLAG))
+        if (!uncut) it.clean(tone)
       }
     } finally {
       source.recycle()
@@ -142,7 +144,7 @@ internal suspend fun Recognition.Reader.renderScan(pdf: File, jpeg: File, count:
 
 internal suspend fun Recognition.Reader.segment(page: ScanPage, language: String): File {
   val folder = checkNotNull(page.file.parentFile)
-  val key = "${page.file.name}:${page.turns}:${page.crop.joinToString()}:${page.angle}:$language"
+  val key = "${page.file.name}:${page.turns}:${page.crop.joinToString()}:${page.angle}:${page.tone}:$language"
   val output = File(folder, java.util.UUID.nameUUIDFromBytes(key.encodeToByteArray()).toString() + ".pdf")
   fun valid(file: File): Boolean = file.isFile && runCatching {
     ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
