@@ -129,10 +129,14 @@ internal fun PhotoKey(
   val back = label == R.string.player_back
   val title = description ?: stringResource(label)
   when {
+    LocalGlass.current -> IconButton(click, Modifier.size(48.dp), enabled) {
+      if (back) com.local.filemanager.ui.icons.BackArrowGlyph(Modifier.semantics { contentDescription = title })
+      else Icon(symbol, title)
+    }
     LocalAero.current && back -> AeroOrb(true, label, click)
     LocalAero.current && description == null -> AeroCommand(label, click, enabled) { Icon(symbol, null) }
     LocalMetro.current && description == null && !header -> MetroButton(label, click, enabled) { Icon(symbol, null) }
-    LocalAqua.current && description == null && (header || LocalConsole.current == null || LocalConsole.current == Style.Ios6) ->
+    LocalAqua.current && description == null && (LocalConsole.current == Style.Next || header || LocalConsole.current == null || LocalConsole.current == Style.Ios6) ->
       AquaTool(label, click, enabled) { Glyph(symbol, label, null) }
     LocalAqua.current -> ToolButton(click, enabled = enabled) { Glyph(symbol, label, title) }
     else -> {
@@ -140,11 +144,11 @@ internal fun PhotoKey(
       val prominent = label == R.string.luna_edit || label == R.string.review_done
       val ink = LocalContentColor.current
       val box = if (LocalDots.current && prominent) Signal else if (LocalDots.current) colors.surface
-        else if (prominent && !LocalGlass.current && !LocalXmb.current) ink else Color.Transparent
+        else if (prominent && !LocalXmb.current) ink else Color.Transparent
       val foreground = if (box == Signal) Color.White else if (box == ink) colors.surface else ink
       IconButton(click, Modifier.size(48.dp), enabled,
         colors = IconButtonDefaults.iconButtonColors(contentColor = foreground, disabledContentColor = ink.copy(.36f))) {
-        Box(Modifier.size(40.dp).background(box, CircleShape).crystal(), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(40.dp).background(box, CircleShape), contentAlignment = Alignment.Center) {
           Icon(symbol, title)
         }
       }
@@ -185,7 +189,7 @@ internal fun PhotoHeader(
     } else {
       val frame = when {
         LocalAqua.current -> Modifier.alloy(title = true)
-        LocalGlass.current -> Modifier.padding(horizontal = 10.dp, vertical = 9.dp).glass(LocalLens.current, RoundedCornerShape(28.dp))
+        LocalGlass.current -> Modifier.padding(horizontal = 16.dp, vertical = 8.dp).glass(LocalLens.current)
         LocalMetro.current -> Modifier.background(colors.surface)
         LocalXmb.current -> Modifier.background(Brush.verticalGradient(listOf(colors.surfaceVariant, colors.surface.copy(.78f))))
         else -> Modifier.background(colors.surfaceContainer)
@@ -217,7 +221,7 @@ internal fun PhotoTray(
   val colors = MaterialTheme.colorScheme
   val curved = RoundedCornerShape(26.dp)
   val panel = when {
-    LocalGlass.current -> Modifier.padding(10.dp).glass(LocalLens.current, curved)
+    LocalGlass.current -> Modifier.padding(horizontal = 16.dp, vertical = 10.dp).glass(LocalLens.current, curved)
     LocalAero.current -> Modifier.aeroPane()
     LocalAqua.current && style == null -> Modifier.alloy()
     style == Style.Walkman || style == Style.Unity -> Modifier.background(colors.surfaceContainer).ridge(style.trim())

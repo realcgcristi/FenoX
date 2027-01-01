@@ -1859,7 +1859,7 @@ internal fun BrowserContent(
             verticalArrangement = Arrangement.spacedBy(when {
               metro && grid -> 8.dp
               dots -> if (grid) 4.dp else 0.dp
-              glass -> if (compact) 3.dp else 6.dp
+              glass && grid -> 8.dp
               else -> 0.dp
             }),
             horizontalArrangement = Arrangement.spacedBy(when {
@@ -2202,7 +2202,7 @@ private fun BrowserBar(
   }
   Column(Modifier.fillMaxWidth().veil(backdrop).statusBarsPadding()) {
     Row(
-      Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+      Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
       verticalAlignment = Alignment.CenterVertically,
     ) {
       Box(Modifier.glass(backdrop)) { navigationIcon() }
@@ -2794,15 +2794,17 @@ private fun BreadcrumbBar(
   LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
   Row(
     modifier = if (dots) Modifier.fillMaxWidth().padding(horizontal = 4.dp)
-    else Modifier.fillMaxWidth().background(if (LocalGlass.current) Color.Transparent else FmAppBar)
+    else if (LocalGlass.current) Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 6.dp)
+      .glass(backdrop)
+    else Modifier.fillMaxWidth().background(FmAppBar)
       .padding(start = 8.dp, end = 8.dp, bottom = 12.dp, top = 4.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
-    IconButton(onClick = onNavigateHome, modifier = Modifier.glass(backdrop).label(R.string.home)) {
+    IconButton(onClick = onNavigateHome, modifier = Modifier.label(R.string.home)) {
       HomeBreadcrumbIcon()
     }
     Row(
-      Modifier.weight(1f).then(if (LocalGlass.current) Modifier.padding(horizontal = 6.dp).glass(backdrop) else Modifier)
+      Modifier.weight(1f)
         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithContent {
           drawContent()
@@ -2829,8 +2831,8 @@ private fun BreadcrumbBar(
             total == 0 || state.selectedPaths.isNotEmpty() || state.busy -> count
             else -> count + " · " + stringResource(R.string.hold_to_select)
           },
-          if (LocalGlass.current) Modifier.padding(horizontal = 12.dp, vertical = 14.dp) else Modifier.padding(start = 4.dp),
-          style = MaterialTheme.typography.labelLarge,
+          if (LocalGlass.current) Modifier.padding(horizontal = 8.dp, vertical = 14.dp) else Modifier.padding(start = 4.dp),
+          style = if (LocalGlass.current) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelLarge,
           color = FmTextSecondary,
         )
         return@path
@@ -2853,7 +2855,7 @@ private fun BreadcrumbBar(
           shape = RoundedCornerShape(24.dp),
           color = if (current && !dots && !LocalGlass.current) MaterialTheme.colorScheme.secondaryContainer
             else Color.Transparent,
-          contentColor = if (!current && dots) FmTextSecondary else FmTextPrimary,
+          contentColor = if (!current && dots) FmTextSecondary else if (!current && LocalGlass.current) FmPrimary else FmTextPrimary,
         ) {
           Text(
             segment.name,
@@ -2870,7 +2872,7 @@ private fun BreadcrumbBar(
     }
     IconButton(
       onClick = onToggleGrid,
-      modifier = Modifier.glass(backdrop).label(if (grid) R.string.list_view else R.string.grid_view),
+      modifier = Modifier.label(if (grid) R.string.list_view else R.string.grid_view),
     ) {
       Icon(if (grid) Icons.AutoMirrored.Rounded.List else Icons.Rounded.GridView, null, tint = FmAppBarContent)
     }
@@ -2991,9 +2993,10 @@ private fun FileRow(
     if (xmb && !grid) { if (focused) 1.12f else .88f } else if (selected && !metro && !aero && motion) 0.88f else 1f,
     animationSpec = if (motion) spring(dampingRatio = 0.62f, stiffness = 520f) else snap(),
   )
-  val shape = if (dots && !grid) {
-    val top = if (first) 22.dp else 0.dp
-    val bottom = if (last) 22.dp else 0.dp
+  val shape = if ((glass || dots) && !grid) {
+    val radius = if (glass) 24.dp else 22.dp
+    val top = if (first) radius else 0.dp
+    val bottom = if (last) radius else 0.dp
     RoundedCornerShape(top, top, bottom, bottom)
   } else RoundedCornerShape(if (dots) 16.dp else if (grid) 24.dp else 22.dp)
   val source = if (aero) remember { androidx.compose.foundation.interaction.MutableInteractionSource() } else null
@@ -3008,8 +3011,8 @@ private fun FileRow(
   } else if (metro) {
     if (marked) Modifier.border(2.dp, FmPrimary) else Modifier
   } else if (glass) {
-    val ring = if (selected || marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier
-    Modifier.crystal(shape).then(ring)
+    val fill = if (selected || marked) highlight else if (grid) Color.Transparent else FmCardBg
+    Modifier.clip(shape).background(fill).then(if (marked) Modifier.border(2.dp, FmPrimary, shape) else Modifier)
   } else {
     val tile = when {
       dots -> Modifier.clip(shape)
@@ -3132,6 +3135,7 @@ private fun FileRow(
           xmb && !grid -> MaterialTheme.typography.bodyLarge
           aero && (compact || grid) -> MaterialTheme.typography.bodyMedium
           aero -> MaterialTheme.typography.bodyLarge
+          glass && !grid -> if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge
           grid -> MaterialTheme.typography.labelLarge
           compact -> MaterialTheme.typography.titleSmall
           else -> MaterialTheme.typography.titleMedium
@@ -3177,7 +3181,7 @@ private fun FileRow(
       caption(Modifier.fillMaxWidth().padding(vertical = 6.dp))
     }
   } else {
-    Column {
+    Column(if (glass) Modifier.padding(horizontal = 4.dp) else Modifier) {
       if (section != null) Text(
         section, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         style = MaterialTheme.typography.titleSmall, color = FmTextSecondary,
@@ -3235,7 +3239,7 @@ private fun FileRow(
         target.padding(horizontal = if (glass || dots) 12.dp else 16.dp, vertical = when {
           compact -> 6.dp
           dots -> 11.dp
-          glass -> 9.dp
+          glass -> 6.dp
           else -> 12.dp
         }),
         verticalAlignment = Alignment.CenterVertically,
@@ -3250,8 +3254,14 @@ private fun FileRow(
         } else if (!wide) {
           Text(formatDate(date), style = MaterialTheme.typography.bodySmall, color = FmTextSecondary, maxLines = 1)
         }
+        if (glass && entry.isDirectory && !selectionMode) {
+          ChevronRightGlyph(Modifier.padding(start = 5.dp).size(20.dp), MaterialTheme.colorScheme.outline)
+        }
       }
-      if (!glass && !dots) HorizontalDivider(Modifier.padding(start = if (compact) 62.dp else 68.dp), color = FmDivider)
+      if (glass && !last) HorizontalDivider(
+        Modifier.background(FmCardBg).padding(start = if (compact) 58.dp else 68.dp),
+        thickness = androidx.compose.ui.unit.Dp.Hairline, color = FmDivider,
+      ) else if (!glass && !dots) HorizontalDivider(Modifier.padding(start = if (compact) 62.dp else 68.dp), color = FmDivider)
     }
   }
 }

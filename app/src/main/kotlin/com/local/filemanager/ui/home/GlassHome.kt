@@ -1,8 +1,12 @@
 package com.local.filemanager.ui.home
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -10,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -48,8 +51,9 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,6 +65,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -69,6 +74,9 @@ import com.local.filemanager.R
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.ChevronRightGlyph
+import com.local.filemanager.ui.theme.LocalGlassMotion
+import com.local.filemanager.ui.theme.LocalMotion
+import com.local.filemanager.ui.theme.collapse
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.ground
@@ -97,6 +105,12 @@ internal fun GlassHome(
   val colors = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   val backdrop = rememberGlass()
+  val scroll = rememberScrollState()
+  val measure = rememberTextMeasurer()
+  val density = LocalDensity.current
+  val widths = links.actions.associateWith {
+    with(density) { (measure.measure(it.title, type.labelSmall).size.width.toDp() + 14.dp).coerceAtLeast(56.dp) }
+  }
   val storage = stats.storage
   val ready = storage.totalBytes > 0L
   val loading = stringResource(if (refreshing) R.string.loading else R.string.unknown)
@@ -107,7 +121,7 @@ internal fun GlassHome(
     val fold = com.local.filemanager.ui.theme.LocalFold.current?.takeIf { it.vertical }
     val wide = (fold != null || maxWidth >= 700.dp || maxWidth >= 620.dp && maxHeight < 500.dp) && (!hasAccess || items.isNotEmpty() || links.bookmarks.isNotEmpty())
     val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
-    val split = maxHeight >= 450.dp && (maxWidth.value - 32) / scale < 72 * links.actions.size
+    val split = maxHeight >= 450.dp && maxWidth - 40.dp < widths.values.fold(0.dp) { total, width -> total + width }
     val page = Modifier.widthIn(max = 1080.dp).fillMaxWidth().padding(horizontal = if (wide) 28.dp else 16.dp)
     Scaffold(
       contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -120,7 +134,11 @@ internal fun GlassHome(
                 Icon(Icons.Outlined.Search, stringResource(R.string.storage_search))
               }
             }
-            Spacer(Modifier.weight(1f))
+            Text(
+              stringResource(R.string.app_name),
+              Modifier.weight(1f).padding(horizontal = 10.dp).collapse(scroll),
+              style = type.titleMedium, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
             Row(
               Modifier.glass(backdrop).padding(horizontal = if (hasAccess) 4.dp else 0.dp),
               verticalAlignment = Alignment.CenterVertically,
@@ -147,8 +165,10 @@ internal fun GlassHome(
             Column(Modifier.widthIn(max = width).glass(backdrop, RoundedCornerShape(34.dp)).padding(4.dp)) {
               links.actions.chunked(columns).forEach { group ->
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
-                  val action = Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(28.dp))
-                  group.forEach { link -> Action(link, action) }
+                  group.forEach { link ->
+                    val weight = if (split) 1f else widths.getValue(link).value
+                    Action(link, Modifier.weight(weight).fillMaxHeight().clip(RoundedCornerShape(28.dp)))
+                  }
                 }
               }
             }
@@ -158,20 +178,20 @@ internal fun GlassHome(
     ) { padding ->
       Column(
         Modifier.fillMaxSize().source(backdrop).ground()
-          .verticalScroll(rememberScrollState()).padding(padding),
+          .verticalScroll(scroll).padding(padding),
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         Column(page.padding(top = 6.dp, bottom = 16.dp)) {
           Text(
             stringResource(R.string.app_name),
             Modifier.padding(start = 4.dp).semantics { heading() },
-            style = if (wide) type.displayMedium else type.displaySmall,
+            style = type.displaySmall,
           )
           val device = @Composable {
             if (hasAccess) {
               val analysis = links.analysis
               Group(R.string.glass_device, action = {
-                if (analysis != null) TextButton(onClick = analysis.open, modifier = Modifier.crystal()) {
+                if (analysis != null) TextButton(onClick = analysis.open) {
                   Icon(analysis.icon, null, Modifier.size(18.dp))
                   Spacer(Modifier.width(6.dp))
                   Text(analysis.title, textAlign = TextAlign.End)
@@ -180,11 +200,11 @@ internal fun GlassHome(
                 Entry(
                   stringResource(R.string.cat_internal_storage), Icons.Outlined.PhoneAndroid,
                   if (ready) stringResource(R.string.analysis_free_space, formatSize(storage.freeBytes)) else loading,
-                  primary = true, progress = if (ready) storage.usedBytes.toFloat() / storage.totalBytes else null,
+                  progress = if (ready) storage.usedBytes.toFloat() / storage.totalBytes else null,
                 ) { onTileClick(HomeCategory.InternalStorage) }
                 if (downloads != null) {
                   Line()
-                  Entry(downloads.title, downloads.icon, downloads.detail, primary = true, onClick = downloads.open)
+                  Entry(downloads.title, downloads.icon, downloads.detail, onClick = downloads.open)
                 }
               }
               drives()
@@ -195,23 +215,7 @@ internal fun GlassHome(
             }
           }
           val categories = @Composable {
-            if (items.isNotEmpty()) Group(R.string.categories) {
-              BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val count = if (maxWidth.value / LocalDensity.current.fontScale >= 312) minOf(3, items.size) else 0
-                Column {
-                  if (count > 1) {
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
-                      items.take(count).forEachIndexed { index, link ->
-                        if (index > 0) VerticalDivider(Modifier.height(52.dp), Dp.Hairline, colors.outlineVariant)
-                        Media(link)
-                      }
-                    }
-                    if (count < items.size) HorizontalDivider(Modifier.padding(horizontal = 16.dp), Dp.Hairline, colors.outlineVariant)
-                  }
-                  Rows(if (count > 1) items.drop(count) else items)
-                }
-              }
-            }
+            Entries(R.string.categories, items)
           }
           val saved = @Composable {
             if (hasAccess && links.bookmarks.isNotEmpty()) {
@@ -250,7 +254,7 @@ internal fun GlassHome(
 @Composable
 private fun Group(@StringRes title: Int, action: @Composable (() -> Unit)? = null, content: @Composable () -> Unit) {
   FlowRow(
-    Modifier.fillMaxWidth().padding(start = 12.dp, top = 12.dp, bottom = 7.dp),
+    Modifier.fillMaxWidth().padding(start = 12.dp, top = if (action == null) 22.dp else 6.dp, bottom = if (action == null) 8.dp else 0.dp),
     horizontalArrangement = Arrangement.SpaceBetween,
     verticalArrangement = Arrangement.spacedBy(6.dp),
   ) {
@@ -260,7 +264,7 @@ private fun Group(@StringRes title: Int, action: @Composable (() -> Unit)? = nul
     )
     if (action != null) Box(Modifier.align(Alignment.CenterVertically)) { action() }
   }
-  Column(Modifier.fillMaxWidth().crystal(RoundedCornerShape(26.dp))) {
+  Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.surfaceContainer)) {
     content()
   }
 }
@@ -279,28 +283,9 @@ private fun Rows(links: List<HomeLink>) {
 }
 
 @Composable
-private fun RowScope.Media(link: HomeLink) {
-  val type = MaterialTheme.typography
-  Column(
-    Modifier.weight(1f).fillMaxHeight().clickable(role = Role.Button, onClick = link.open)
-      .padding(horizontal = 4.dp, vertical = 13.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.Center,
-  ) {
-    Icon(link.icon, null, Modifier.size(28.dp))
-    Spacer(Modifier.height(6.dp))
-    Text(link.title, style = type.titleSmall, textAlign = TextAlign.Center)
-    Text(
-      link.detail, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
-      style = type.bodySmall.copy(fontFeatureSettings = "tnum"),
-    )
-  }
-}
-
-@Composable
 private fun Line() {
   HorizontalDivider(
-    Modifier.padding(start = 56.dp, end = 16.dp),
+    Modifier.padding(start = 56.dp),
     thickness = Dp.Hairline,
     color = MaterialTheme.colorScheme.outlineVariant,
   )
@@ -311,7 +296,6 @@ private fun Entry(
   label: String,
   icon: ImageVector,
   detail: String = "",
-  primary: Boolean = false,
   progress: Float? = null,
   onClick: () -> Unit,
 ) {
@@ -319,15 +303,11 @@ private fun Entry(
   val type = MaterialTheme.typography
   Row(
     Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)
-      .heightIn(min = 50.dp).padding(start = 11.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+      .heightIn(min = 52.dp).padding(start = 16.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
-    if (primary) {
-      Icon(icon, null, Modifier.size(34.dp).crystal(RoundedCornerShape(11.dp), selected = true, interactive = false).padding(6.dp), colors.onPrimary)
-    } else {
-      Icon(icon, null, Modifier.padding(5.dp).size(24.dp))
-    }
-    Spacer(Modifier.width(11.dp))
+    Icon(icon, null, Modifier.size(25.dp), colors.primary)
+    Spacer(Modifier.width(15.dp))
     Column(Modifier.weight(1f)) {
       FlowRow(
         Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
@@ -335,7 +315,7 @@ private fun Entry(
       ) {
         Text(
           label, Modifier.align(Alignment.CenterVertically).padding(end = 8.dp),
-          style = if (primary) type.titleMedium else type.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
+          style = type.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
         )
         if (detail.isNotEmpty()) {
           Text(
@@ -349,14 +329,14 @@ private fun Entry(
         LinearProgressIndicator(
           progress = { progress.coerceIn(0f, 1f) },
           modifier = Modifier.fillMaxWidth().height(5.dp),
-          color = colors.onSurface,
+          color = colors.primary,
           trackColor = colors.surfaceContainerHighest,
           gapSize = 0.dp,
           drawStopIndicator = {},
         )
       }
     }
-    ChevronRightGlyph(Modifier.padding(start = 8.dp).size(20.dp), colors.outline)
+    ChevronRightGlyph(Modifier.padding(start = 6.dp).size(20.dp), colors.outline)
   }
 }
 
@@ -368,7 +348,7 @@ private fun Bookmark(path: String, open: (String) -> Unit, remove: (String) -> U
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-      Icon(Icons.Outlined.Folder, null, Modifier.size(24.dp))
+      Icon(Icons.Outlined.Folder, null, Modifier.size(24.dp), MaterialTheme.colorScheme.primary)
       Column {
         Text(File(path).name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         Text(
@@ -377,7 +357,7 @@ private fun Bookmark(path: String, open: (String) -> Unit, remove: (String) -> U
         )
       }
     }
-    IconButton(onClick = { remove(path) }, modifier = Modifier.crystal()) {
+    IconButton(onClick = { remove(path) }) {
       Icon(Icons.Outlined.Bookmark, stringResource(R.string.action_remove_bookmark))
     }
   }
@@ -385,16 +365,23 @@ private fun Bookmark(path: String, open: (String) -> Unit, remove: (String) -> U
 
 @Composable
 private fun Action(link: HomeLink, modifier: Modifier) {
+  val source = remember { MutableInteractionSource() }
+  val pressed by source.collectIsPressedAsState()
+  val colors = MaterialTheme.colorScheme
+  val fill = colors.onSurface.copy(if (pressed) .1f else 0f)
+  val highlight = if (LocalMotion.current && LocalGlassMotion.current) animateColorAsState(fill).value else fill
   Column(
-    modifier.clickable(role = Role.Button, onClick = link.open)
+    modifier.background(highlight).clickable(source, LocalIndication.current, role = Role.Button, onClick = link.open)
       .semantics { if (link.detail.isNotEmpty()) stateDescription = link.detail }
-      .heightIn(min = 56.dp).padding(horizontal = 4.dp, vertical = 6.dp),
+      .heightIn(min = 52.dp).padding(horizontal = 4.dp, vertical = 6.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.Center,
   ) {
-    Icon(link.icon, null, Modifier.size(24.dp))
+    val ink = if (pressed) colors.primary else colors.onSurface
+    Icon(link.icon, null, Modifier.size(24.dp), ink)
     Spacer(Modifier.height(2.dp))
-    Text(link.title, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
-      maxLines = 2, overflow = TextOverflow.Ellipsis)
+    Text(link.title, color = ink, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center,
+      maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
 
@@ -402,10 +389,10 @@ private fun Action(link: HomeLink, modifier: Modifier) {
 private fun Permission(grant: () -> Unit) {
   val colors = MaterialTheme.colorScheme
   Column(
-    Modifier.fillMaxWidth().padding(top = 18.dp).crystal(RoundedCornerShape(26.dp)).padding(22.dp),
+    Modifier.fillMaxWidth().padding(top = 18.dp).background(colors.surfaceContainer, RoundedCornerShape(24.dp)).padding(22.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
-    Icon(Icons.Outlined.FolderOpen, null, Modifier.size(38.dp))
+    Icon(Icons.Outlined.FolderOpen, null, Modifier.size(38.dp), colors.primary)
     Text(stringResource(R.string.permission_title), style = MaterialTheme.typography.headlineSmall)
     Text(stringResource(R.string.permission_body), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
     Button(

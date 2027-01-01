@@ -78,6 +78,46 @@ private val dayDots = matrix(false)
 private val nightDots = matrix(true)
 private val blackDots = matrix(true, true)
 
+private fun glassColors(night: Boolean, amoled: Boolean = false) = with(if (amoled) black else if (night) dark else light) {
+  val paper = if (amoled) Color.Black else if (night) Color(0xFF0C0C0E) else Color(0xFFF2F2F6)
+  val group = if (night) Color(0xFF1C1C1E) else Color.White
+  val ink = if (night) Color.White else Color.Black
+  val blue = if (night) Color(0xFF409CFF) else Color(0xFF0068DF)
+  val active = if (night) Color(0xFF15395E) else Color(0xFFDCEBFF)
+  val fill = if (night) Color(0xFF3A3A3C) else Color(0xFFE5E5EA)
+  copy(
+    primary = blue, onPrimary = if (night) Color.Black else Color.White,
+    primaryContainer = active, onPrimaryContainer = ink,
+    secondary = blue, onSecondary = if (night) Color.Black else Color.White,
+    secondaryContainer = active, onSecondaryContainer = ink,
+    surface = paper, background = paper, onSurface = ink, onBackground = ink,
+    surfaceContainer = group, surfaceContainerLow = group, surfaceContainerLowest = group,
+    surfaceContainerHigh = if (night) Color(0xFF2C2C2E) else Color(0xFFF7F7FA),
+    surfaceContainerHighest = fill, surfaceVariant = fill,
+    onSurfaceVariant = if (night) Color(0xFFAEAEB2) else Color(0xFF67676E),
+    outline = if (night) Color(0xFF8E8E93) else Color(0xFF909097),
+    outlineVariant = if (night) Color(0xFF464649) else Color(0xFFC6C6C8),
+    error = if (night) Color(0xFFFF6961) else Color(0xFFC52820),
+  )
+}
+
+private val dayGlass = glassColors(false)
+private val nightGlass = glassColors(true)
+private val blackGlass = glassColors(true, true)
+
+private val glassType = Typography.copy(
+  displaySmall = flex(34, 41, 700, 99f, 0f),
+  titleLarge = flex(20, 25, 600, 99f, 0f),
+  titleMedium = flex(17, 22, 600, 98f, 0f),
+  titleSmall = flex(15, 20, 600, 98f, 0f),
+  bodyLarge = flex(17, 22, 400, 98f, 0f),
+  bodyMedium = flex(15, 20, 400, 98f, 0f),
+  bodySmall = flex(13, 17, 400, 98f, 0f),
+  labelLarge = flex(15, 20, 500, 98f, 0f),
+  labelMedium = flex(13, 17, 500, 98f, 0f),
+  labelSmall = flex(11, 14, 600, 97f, 0f),
+)
+
 @Composable
 fun FileManagerTheme(
   darkTheme: Boolean = isSystemInDarkTheme(),
@@ -97,17 +137,13 @@ fun FileManagerTheme(
   content: @Composable () -> Unit,
 ) {
   val base = if (darkTheme) dark else light
-  val paper = if (darkTheme) Color(0xFF0B0D10) else Color(0xFFE6E9ED)
   val colors = if (console != null) consoleColors(console, darkTheme, amoled)
   else if (aqua) aquaColors(darkTheme, amoled) else if (xmb) xmbColors(darkTheme, amoled, wave)
   else if (aero) aeroColors(darkTheme, amoled) else if (metro) metroColors(darkTheme, amoled, accent) else if (dots) {
     if (amoled) blackDots else if (darkTheme) nightDots else dayDots
-  } else if (amoled) black else if (glass) base.copy(
-    surface = paper, background = paper,
-    surfaceContainer = if (darkTheme) Color(0xFF24262A) else Color.White,
-    outlineVariant = if (darkTheme) Color(0xFF494C51) else Color(0xFFCFD3D7),
-    onSurfaceVariant = if (darkTheme) Color(0xFFC5C8CD) else Color(0xFF45494F),
-  ) else base
+  } else if (glass) {
+    if (amoled) blackGlass else if (darkTheme) nightGlass else dayGlass
+  } else if (amoled) black else base
   CompositionLocalProvider(
     LocalGlassMotion provides (glass && rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor != 0f),
     LocalGlass provides glass, LocalOpaque provides opaque, LocalDots provides dots, LocalMetro provides metro,
@@ -118,7 +154,7 @@ fun FileManagerTheme(
   ) {
     MaterialExpressiveTheme(
       colorScheme = colors, shapes = if (xmb) XmbShapes else if (aero || aqua || console != null) AeroShapes else if (metro) MetroShapes else null,
-      typography = if (console != null) consoleType(console) else if (aqua) AquaType else if (xmb) MetroType else if (aero) AeroType else if (metro) MetroType else if (dots) DotType else Typography, content = content,
+      typography = if (console != null) consoleType(console) else if (aqua) AquaType else if (xmb) MetroType else if (aero) AeroType else if (metro) MetroType else if (dots) DotType else if (glass) glassType else Typography, content = content,
     )
   }
 }

@@ -290,10 +290,10 @@ internal fun AquaSheet(title: String, dismiss: () -> Unit, content: @Composable 
 @Composable
 internal fun WindowPrompt(
   onDismissRequest: () -> Unit, confirmButton: @Composable () -> Unit,
-  modifier: Modifier = Modifier, dismissButton: (@Composable () -> Unit)? = null,
+  modifier: Modifier = Modifier.popup(AlertDialogDefaults.shape), dismissButton: (@Composable () -> Unit)? = null,
   title: (@Composable () -> Unit)? = null, text: (@Composable () -> Unit)? = null,
   shape: Shape = AlertDialogDefaults.shape,
-  containerColor: Color = AlertDialogDefaults.containerColor,
+  containerColor: Color = AlertDialogDefaults.containerColor.panel(),
   titleContentColor: Color = AlertDialogDefaults.titleContentColor,
   textContentColor: Color = AlertDialogDefaults.textContentColor,
   properties: DialogProperties? = null,
@@ -478,7 +478,12 @@ internal fun PalmSwitch(checked: Boolean) {
 
 @Composable
 internal fun PreferenceSwitch(
-  checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, colors: SwitchColors = SwitchDefaults.colors(),
+  checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?,
+  colors: SwitchColors = if (LocalGlass.current) SwitchDefaults.colors(
+    checkedTrackColor = Color(0xFF34C759), checkedThumbColor = Color.White,
+    uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+    uncheckedThumbColor = Color.White, uncheckedBorderColor = Color.Transparent,
+  ) else SwitchDefaults.colors(),
 ) {
   val style = LocalConsole.current
   if (style == Style.Palm || style in listOf(Style.Ipod, Style.Switch, Style.Unity, Style.Ios6, Style.Sense, Style.Walkman, Style.TouchWiz, Style.Win11, Style.Holo, Style.Xbox, Style.Ps2)) {

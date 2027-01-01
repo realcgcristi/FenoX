@@ -83,6 +83,8 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -98,6 +100,7 @@ import androidx.compose.ui.text.font.FontFamily
 import com.local.filemanager.ui.theme.DotTitle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -106,6 +109,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.ground
+import com.local.filemanager.ui.theme.collapse
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.AppLanguage
 import com.local.filemanager.data.SettingsStore
@@ -176,7 +180,14 @@ internal fun SettingsContent(
   val dots = LocalDots.current
   val opaque = LocalOpaque.current
   val colors = settingsColors()
-  val gap = Arrangement.spacedBy(if (glass) 5.dp else ListItemDefaults.SegmentedGap)
+  val gap = Arrangement.spacedBy(if (glass) 0.dp else ListItemDefaults.SegmentedGap)
+  val scheme = MaterialTheme.colorScheme
+  val group = if (glass) Modifier.clip(RoundedCornerShape(24.dp)).background(scheme.surfaceContainer) else Modifier
+  val row = if (glass) Modifier.drawBehind {
+    val inset = 56.dp.toPx()
+    val start = if (layoutDirection == LayoutDirection.Ltr) inset else 0f
+    drawLine(scheme.outlineVariant, Offset(start, .5f), Offset(size.width - inset + start, .5f))
+  } else Modifier
   val context = LocalContext.current
   val prefs = remember(context) { SettingsStore.get(context) }
   val compact by prefs.compact.collectAsStateWithLifecycle()
@@ -216,20 +227,20 @@ internal fun SettingsContent(
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 
-    Column(Modifier.padding(top = 12.dp), verticalArrangement = gap) {
+    Column(Modifier.padding(top = 12.dp).then(group), verticalArrangement = gap) {
       if (glass) {
         SegmentedListItem(
-          modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
+          modifier = Modifier.semantics { role = Role.Switch },
           checked = opaque,
           onCheckedChange = prefs::opaque,
           shapes = ListItemDefaults.segmentedShapes(0, 2),
           colors = colors,
-          leadingContent = { Icon(Icons.Rounded.BlurOff, null) },
-          trailingContent = { Switch(checked = opaque, onCheckedChange = null) },
+          leadingContent = { SettingIcon(Icons.Rounded.BlurOff) },
+          trailingContent = { SettingSwitch(opaque) },
         ) { Text(stringResource(R.string.reduce_transparency)) }
       }
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape).semantics { role = Role.Switch },
+        modifier = row.semantics { role = Role.Switch },
         checked = compact,
         onCheckedChange = prefs::compact,
         shapes = settingShapes(if (glass) 1 else 0, if (glass) 2 else 1),
@@ -264,7 +275,7 @@ internal fun SettingsContent(
       ) { Text(stringResource(R.string.settings_transitions)) }
       if (dots) Spacer(Modifier.height(10.dp))
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape),
+        modifier = row,
         onClick = onOpenLanguages,
         shapes = settingShapes(rows - 5, rows, paired = true),
         colors = colors,
@@ -273,7 +284,7 @@ internal fun SettingsContent(
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.settings_language)) }
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape),
+        modifier = row,
         onClick = { panel { close -> OcrLanguages(close) } },
         shapes = settingShapes(rows - 4, rows, paired = true),
         colors = colors,
@@ -283,7 +294,7 @@ internal fun SettingsContent(
       ) { Text(stringResource(R.string.ocr_packs)) }
       if (dots) Spacer(Modifier.height(10.dp))
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape),
+        modifier = row,
         onClick = { panel { close -> CustomizeToolbar(prefs, close) } },
         shapes = settingShapes(rows - 3, rows, paired = true),
         colors = colors,
@@ -291,7 +302,7 @@ internal fun SettingsContent(
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.toolbar)) }
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape),
+        modifier = row,
         onClick = { panel { close -> KeyboardHelp(close) } },
         shapes = settingShapes(rows - 2, rows, paired = true),
         colors = colors,
@@ -300,7 +311,7 @@ internal fun SettingsContent(
       ) { Text(stringResource(R.string.shortcuts)) }
       if (dots) Spacer(Modifier.height(10.dp))
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape),
+        modifier = row,
         onClick = { panel { Setup(it) } },
         shapes = if (dots) settingShapes(0, 1) else settingShapes(rows - 1, rows),
         colors = colors,
@@ -310,9 +321,8 @@ internal fun SettingsContent(
     }
 
     Heading(R.string.settings_about)
-    Column(verticalArrangement = gap) {
+    Column(group, verticalArrangement = gap) {
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape),
         shapes = ListItemDefaults.segmentedShapes(0, 3),
         colors = colors,
         leadingContent = { SettingIcon(Icons.Rounded.Info) },
@@ -329,7 +339,7 @@ internal fun SettingsContent(
         else Text(name, style = MaterialTheme.typography.titleMedium)
       }
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape),
+        modifier = row,
         onClick = { panel { close -> WhatsNew(versionName, close) } },
         shapes = ListItemDefaults.segmentedShapes(1, 3),
         colors = colors,
@@ -337,7 +347,7 @@ internal fun SettingsContent(
         trailingContent = { ChevronRightGlyph() },
       ) { Text(stringResource(R.string.whats_new)) }
       SegmentedListItem(
-        modifier = Modifier.crystal(rowShape),
+        modifier = row,
         shapes = ListItemDefaults.segmentedShapes(2, 3),
         colors = colors,
         leadingContent = { SettingIcon(Icons.Rounded.Lock) },
@@ -381,7 +391,8 @@ internal fun SettingIcon(icon: ImageVector) {
     Box(Modifier.size(36.dp).background(colors.surfaceContainerHighest, CircleShape), contentAlignment = Alignment.Center) {
       Icon(icon, null, Modifier.size(20.dp), colors.onSurface)
     }
-  } else Icon(icon, null)
+  } else if (LocalGlass.current) Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+  else Icon(icon, null)
 }
 
 @Composable
@@ -602,7 +613,7 @@ private fun Heading(@StringRes title: Int) {
   Text(
     stringResource(title),
     Modifier.padding(start = 8.dp, top = if (LocalGlass.current) 12.dp else 20.dp, bottom = 10.dp).semantics { heading() },
-    style = MaterialTheme.typography.titleMedium,
+    style = if (LocalGlass.current) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
   )
 }
 
@@ -618,6 +629,7 @@ internal fun SettingsPage(
   val glass = LocalGlass.current
   val dots = LocalDots.current
   val backdrop = rememberGlass()
+  val scroll = rememberScrollState()
   val fixed = glass || LocalMetro.current || LocalAero.current || com.local.filemanager.ui.theme.LocalAqua.current
   Scaffold(
     modifier = (if (fixed) modifier else modifier.nestedScroll(behavior.nestedScrollConnection)).ground(),
@@ -633,10 +645,11 @@ internal fun SettingsPage(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           IconButton(onClick = onBack, modifier = Modifier.glass(backdrop)) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.navigate_up))
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.navigate_up), Modifier.size(32.dp))
           }
+          val fade = if (scrollable) Modifier.collapse(scroll) else Modifier
           Text(
-            stringResource(title), Modifier.weight(1f).padding(end = 48.dp),
+            stringResource(title), Modifier.weight(1f).padding(end = 48.dp).then(fade),
             style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
           )
         }
@@ -657,12 +670,18 @@ internal fun SettingsPage(
   ) { padding ->
     val top = padding.calculateTopPadding()
     val inset = if (glass) Modifier.padding(bottom = padding.calculateBottomPadding()) else Modifier.padding(padding)
-    Box(Modifier.fillMaxSize().then(inset), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().then(inset).source(backdrop).ground(), contentAlignment = Alignment.TopCenter) {
       Column(
-        Modifier.widthIn(max = 640.dp).fillMaxWidth().source(backdrop)
-          .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier.fillMaxHeight())
+        Modifier.widthIn(max = 640.dp).fillMaxWidth()
+          .then(if (scrollable) Modifier.verticalScroll(scroll) else Modifier.fillMaxHeight())
           .padding(start = 16.dp, end = 16.dp, top = if (glass) top else 0.dp, bottom = if (scrollable) 24.dp else 0.dp),
-      ) { content() }
+      ) {
+        if (glass && scrollable) Text(
+          stringResource(title), Modifier.padding(start = 4.dp).semantics { heading() },
+          style = MaterialTheme.typography.displaySmall,
+        )
+        content()
+      }
     }
   }
 }

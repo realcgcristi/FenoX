@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.automirrored.rounded.TextSnippet
@@ -52,7 +53,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.takeOrElse
@@ -70,6 +74,7 @@ import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.LocalDots
+import com.local.filemanager.ui.theme.LocalGlass
 import java.util.Locale
 
 @Composable
@@ -196,6 +201,17 @@ fun FolderRowIcon(modifier: Modifier = Modifier, badge: FolderBadge = FolderBadg
       return@Box
     }
     val fill = tint.takeOrElse { MaterialTheme.colorScheme.primary }
+    if (LocalGlass.current) {
+      Image(
+        painterResource(R.drawable.launch_glass_fg), null, Modifier.fillMaxSize().scale(1.82f),
+        colorFilter = if (tint.isSpecified) ColorFilter.tint(tint.copy(.86f), BlendMode.SrcAtop) else null,
+      )
+      if (symbol != null) {
+        val ink = if (tint.isSpecified && tint.luminance() > .4f) Color.Black.copy(.72f) else Color.White
+        Icon(symbol, null, Modifier.padding(top = 5.dp).fillMaxSize(.45f), ink)
+      }
+      return@Box
+    }
     if (LocalDots.current) {
       Glyph(Doticon.Folder, Modifier.fillMaxSize().padding(1.dp), fill)
       if (symbol != null) {
@@ -298,6 +314,8 @@ fun FileRowIcon(modifier: Modifier = Modifier, kind: FileKind = FileKind.Other) 
   }
   if (LocalAero.current) {
     AeroIcon(if (kind == FileKind.Document) "Article" else symbol.name, modifier.size(40.dp))
+  } else if (LocalGlass.current) {
+    Icon(symbol, null, modifier.size(40.dp).padding(2.dp), MaterialTheme.colorScheme.primary)
   } else if (com.local.filemanager.ui.theme.LocalMetro.current) {
     Box(modifier.size(40.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
       Icon(symbol, null, Modifier.fillMaxSize(.6f), MaterialTheme.colorScheme.onSurface)
@@ -352,11 +370,13 @@ fun MenuGlyph(modifier: Modifier = Modifier, tint: Color = LocalContentColor.cur
 @Composable
 fun BackArrowGlyph(modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) =
   if (LocalXmb.current) Symbol(R.drawable.xmb_glyph_circle, modifier.size(25.dp))
+  else if (LocalGlass.current) Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, null, modifier.size(32.dp), tint)
   else Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, modifier, tint)
 
 @Composable
 fun MoreGlyph(modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) =
   if (LocalXmb.current) Symbol(R.drawable.xmb_glyph_triangle, modifier.size(25.dp))
+  else if (LocalGlass.current) Icon(Icons.Rounded.MoreHoriz, null, modifier, tint)
   else Icon(Icons.Rounded.MoreVert, null, modifier, tint)
 
 @Composable
