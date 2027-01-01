@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="style_studio">Theme editor</string>
     <string name="style_preview">Try this theme</string>
     <string name="style_import">Import theme</string>

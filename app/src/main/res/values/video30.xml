@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="video_frame">Save frame</string>
     <string name="video_gif">Animated GIF</string>
     <string name="video_sheet">Contact sheet</string>

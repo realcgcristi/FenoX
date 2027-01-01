@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="vault_title">Encrypted vault</string>
   <string name="vault_copy">Copy to vault</string>
   <string name="vault_unlock">Unlock vault</string>

@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="file_handlers">File handlers</string>
   <string name="handler_always">Always use this app for .%1$s</string>
   <string name="handler_type">MIME type</string>

@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="editor_tabs">Open in editor tabs</string>
   <string name="editor_add">Open another file</string>
   <string name="editor_split">Split editor</string>

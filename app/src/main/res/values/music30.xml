@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="sound_tools">Equalizer and A-B repeat</string>
     <string name="eq_none">No equalizer is available for this audio session. Start playback or try another output.</string>
     <string name="gain_reduce">ReplayGain · reduce loud tracks</string>

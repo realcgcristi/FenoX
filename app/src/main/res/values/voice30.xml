@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="index_spoken">Add transcript to universal search</string>
     <string name="index_remove">Remove transcript from search</string>
     <string name="subtitle_open">Edit matching subtitles</string>

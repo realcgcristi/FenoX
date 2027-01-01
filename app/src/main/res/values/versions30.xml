@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="time_machine">Time Machine</string>
   <string name="snapshot_title">Folder snapshots</string>
   <string name="snapshot_save">Snapshot</string>

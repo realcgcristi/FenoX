@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="automation">File automation</string>
   <string name="automation_hint">Copy new and changed files from one folder. Subfolders, hidden files and files changed in the last minute are skipped. Scheduled actions never move or replace originals.</string>
   <string name="automation_conflict">Choose separate folders. Scheduled actions cannot feed back into another rule.</string>

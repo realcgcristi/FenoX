@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
   <string name="mount_list">Mounted archives</string>
   <string name="mount_archive">Mount in Android file picker</string>
   <string name="mount_hint">Make a single unencrypted archive available as a read-only folder in the Android file picker. Only files you open are unpacked. Unmount it here at any time.</string>

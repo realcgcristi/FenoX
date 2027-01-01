@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="storage_timeline">File timeline</string>
     <string name="forecast_full">Estimated full date</string>
     <string name="forecast_minimum">A forecast needs scans on 3 days spanning at least 48 hours.</string>
