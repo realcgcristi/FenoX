@@ -200,3 +200,47 @@ internal fun FileList(entries: List<FileEntry>, close: () -> Unit) {
     }
   }
 }
+
+@Composable
+internal fun Attributes(entries: List<FileEntry>, close: () -> Unit) {
+  val context = LocalContext.current
+  val repo = remember { FileRepository(context) }
+  val formatter = remember { DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss", java.util.Locale.ROOT)
+    .withResolverStyle(java.time.format.ResolverStyle.STRICT) }
+  val zone = remember { ZoneId.systemDefault() }
+  var time by remember { mutableStateOf(Instant.ofEpochMilli(entries.first().lastModified).atZone(zone).format(formatter)) }
+  var done by remember { mutableStateOf<Int?>(null) }
+  val target = runCatching { LocalDateTime.parse(time, formatter).atZone(zone).toInstant().toEpochMilli() }.getOrNull()
+  Workshop(R.string.time_edit, close) { work ->
+    Text(stringResource(R.string.selected_count, entries.size))
+    if (done == null) {
+      ShortField(R.string.properties_modified, time) { time = it }
+      Detail("YYYY-MM-DD HH:mm:ss · " + zone.id)
+      Run(R.string.editor_save, target != null && target >= 0L) {
+        work.run({
+          val changed = mutableListOf<String>()
+          try {
+            for (entry in entries) {
+              currentCoroutineContext().ensureActive()
+              val file = File(entry.path)
+              val ok = runCatching {
+                file.ordinary(repo.root) && file.lastModified() == entry.lastModified && file.isDirectory == entry.isDirectory &&
+                  !com.local.filemanager.transfer.TransferService.inUse(file.path) && file.setLastModified(requireNotNull(target))
+              }.getOrDefault(false)
+              if (ok) changed.add(entry.path)
+            }
+            changed.size
+          } finally {
+            if (changed.isNotEmpty()) {
+              changed.chunked(256).forEach(repo::notifyFilesChanged)
+              com.local.filemanager.transfer.TransferService.changed()
+            }
+          }
+        }) { done = it }
+      }
+    } else {
+      Detail(stringResource(R.string.connected_partial, done ?: 0, entries.size - (done ?: 0)))
+      Run(R.string.review_done, action = close)
+    }
+  }
+}
