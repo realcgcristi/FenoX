@@ -151,6 +151,7 @@ internal fun PairSettings(
   }
 
   BrowserSheet(stringResource(R.string.sync_pairs), dismiss) {
+    com.local.filemanager.ui.home.NasSchedules()
     if (busy || state == null) LoadingBar(Modifier.fillMaxWidth())
     if (failed || state?.isFailure == true) Detail(stringResource(R.string.storage_failed))
     restored?.let { Detail(stringResource(R.string.trash_restored, it)) }

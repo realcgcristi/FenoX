@@ -130,6 +130,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
     var mark by remember { mutableStateOf<DriveSelection?>(null) }
     var preview by remember { mutableStateOf<DriveSample?>(null) }
     var rememberFolder by remember { mutableStateOf<Boolean?>(null) }
+    var pairing by remember { mutableStateOf(false) }
     var change by remember { mutableStateOf<DriveUpdate?>(null) }
     var send by remember { mutableStateOf<DriveTransfer?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -300,6 +301,9 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
               MenuEntry({ Text(stringResource(R.string.action_add_bookmark)) }, { expanded = false; rememberFolder = false })
               MenuEntry({ Text(stringResource(R.string.connected_offline)) }, { expanded = false; rememberFolder = true })
             }
+            if (here is Location.Server && here.client.streams) MenuEntry(
+              { Text(stringResource(R.string.sync_folders)) }, { expanded = false; pairing = true },
+            )
             if (here is Location.Server) MenuEntry(
               { Text(stringResource(R.string.connected_writes)) },
               {
@@ -402,6 +406,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
       active.highlighted = id
     }
     rememberFolder?.let { pin -> RememberLocation(here, active.label, pin) { rememberFolder = null } }
+    if (pairing && here is Location.Server) NasSync(here, secondary?.location?.local()) { pairing = false }
     preview?.let { sample -> DrivePreview(sample) { preview = null } }
     change?.let { request -> DriveChange(request, { change = null }) { action(request, it) } }
     send?.let { request ->
