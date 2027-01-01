@@ -194,6 +194,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     launched = true
   }
   if (tabs.workspaces) com.local.filemanager.ui.browser.Workspaces(tabs, settingsStore)
+  else if (!independent && !tabs.visible && currentKey == Home && settingsStore.recording) com.local.filemanager.ui.browser.FetchRequests()
   else if (tabs.visible) TabPicker(tabs)
   LaunchedEffect(tabs) {
     settingsStore.moved.collect { move ->

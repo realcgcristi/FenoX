@@ -39,6 +39,10 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
   var saved by remember(allowed) { mutableStateOf<List<IndexedDrive>>(emptyList()) }
   var chosen by remember { mutableStateOf<String?>(null) }
   var query by remember { mutableStateOf("") }
+  var request by remember { mutableStateOf<Fetch?>(null) }
+  var queue by remember { mutableStateOf(false) }
+  request?.let { RequestFile(it) { request = null } }
+  if (queue) { FetchRequests(true) { queue = false }; return }
   var forgetting by remember { mutableStateOf<String?>(null) }
   LaunchedEffect(allowed, revision) {
     if (!allowed) return@LaunchedEffect
@@ -113,7 +117,9 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
         else ReviewRows(lines.map { it.label }) { i ->
           val hit = lines[i]
           val drive = drives.firstOrNull { it.key == hit.drive.key }
-          if (drive == null) android.widget.Toast.makeText(context,
+          val fetch = Fetch(hit.drive.key, hit.drive.title, hit.row.path, hit.row.size, hit.row.modified)
+          if (drive == null && !hit.row.folder && fetch.valid()) request = fetch
+          else if (drive == null) android.widget.Toast.makeText(context,
             context.getString(R.string.find_unavailable, hit.drive.title), android.widget.Toast.LENGTH_LONG).show()
           else work.run({ DriveScanner.resolve(context, drive, hit.row.path) }) { location ->
             if (drive.key == FindIndex.local && reveal != null) {
@@ -125,6 +131,7 @@ internal fun Catalog(active: List<Location>, close: () -> Unit) {
       }
     }
     if (query.isBlank()) {
+      if (Fetch.all(context).isNotEmpty()) BorderButton({ queue = true }) { Text(stringResource(R.string.fetch_on_return)) }
       val stamp = remember { DateFormat.getDateTimeInstance() }
       for (item in saved.filter { chosen == null || it.key == chosen }) {
         Detail(item.title + " · " + stamp.format(Date(item.scanned)))

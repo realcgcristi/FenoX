@@ -64,6 +64,7 @@ internal object FindIndex {
       }
       for (key in keys) {
         if (plan.allows(key) && plan.exclusions.trim() == previous.exclusions) continue
+        com.local.filemanager.ui.browser.Fetch.clear(context, key)
         val args = arrayOf(key)
         db.delete("files", "drive=?", args)
         db.delete("changes", "drive=?", args)
@@ -74,12 +75,16 @@ internal object FindIndex {
   }
 
   fun clear(context: Context, drive: String? = null) {
+    com.local.filemanager.ui.browser.Fetch.clear(context, drive)
     generation.incrementAndGet()
     if (drive == null || drive == local) last = null
     val db = db(context)
     db.transaction(exclusive = false) {
       val args = drive?.let { arrayOf(it) }
-      if (drive == null || drive == local) db.delete("spoken", null, null)
+      if (drive == null || drive == local) {
+        db.delete("spoken", null, null)
+        db.delete("extracted", null, null)
+      }
       db.delete("files", drive?.let { "drive=?" }, args)
       db.delete("changes", drive?.let { "drive=?" }, args)
       db.delete("readings", drive?.let { "drive=?" }, args)
