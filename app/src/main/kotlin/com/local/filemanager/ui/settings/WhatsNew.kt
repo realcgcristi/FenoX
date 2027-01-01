@@ -120,27 +120,37 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
           for (id in labels) parts.add(stringResource(id))
           Note(symbol, if (english) text else parts.joinToString(" · "))
         }
-        Note(Icons.Rounded.Palette, "Windows XP Luna · iOS 6 · Walkman · PlayStation 2 · HTC Sense")
-        change(Icons.Rounded.Search, "find a line in a document, a song by artist or a file inside a zip",
-          R.string.universal, R.string.universal_hint)
-        change(Icons.Rounded.Dashboard, "save your tabs and split panes as a workspace",
-          R.string.workspaces, R.string.workspace_detail)
-        change(Icons.Rounded.FolderZip, "add files to a zip, rename entries or take them out",
-          R.string.zip_edit, R.string.zip_hint)
-        change(Icons.Rounded.Subtitles, "turn speech into text or subtitles offline",
-          R.string.transcribe, R.string.speech_hint)
-        change(Icons.Rounded.MusicNote, "trim a clip, pull out the audio, edit tags or fix photo details",
-          R.string.video_tools, R.string.video_extract, R.string.audio_tags, R.string.meta_edit)
-        change(Icons.Rounded.TouchApp, "save a set of file actions and run it again", R.string.custom_actions)
-        change(Icons.Rounded.Downloading, "refresh offline copies hourly or daily on unmetered networks",
-          R.string.connected_offline, R.string.offline_schedule)
-        for (release in listOf("2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.Palette, "TouchWiz S3 · Winamp Classic · Original Xbox · Android 4.4 Holo · Windows 11 · Mac OS 9 Platinum")
+        change(Icons.Rounded.TouchApp, "two fingers down or ctrl+k opens quick actions from anywhere", R.string.home_actions, R.string.key_hint)
+        change(Icons.AutoMirrored.Rounded.Undo, "back up a folder, see what changed and bring back a copy", R.string.time_machine, R.string.snapshot_title, R.string.version_restore)
+        change(Icons.Rounded.FolderCopy, "keep a private copy in the vault or collect files on the shelf", R.string.vault_title, R.string.shelf_title)
+        change(Icons.Rounded.Search, "find a photo by what’s in it or jump to a word in a saved transcript", R.string.concept_search, R.string.index_spoken)
+        change(Icons.Rounded.FolderZip, "mount archives in the android picker and automate the boring copies", R.string.mount_list, R.string.automation)
+        change(Icons.Rounded.Dashboard, "read books and office files, compare two drafts or fill out a pdf", R.string.document_reader, R.string.compare_files, R.string.pdf_forms)
+        change(Icons.Rounded.MusicNote, "loop a section, tune the eq, edit subtitles or make a gif", R.string.sound_tools, R.string.subtitle_open, R.string.video_gif)
+        change(Icons.Rounded.Filter, "split the editor, fold code or look through a git repo or sqlite database", R.string.editor_split, R.string.git_open, R.string.sqlite_open)
+        for (release in listOf("2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
           }
-          if (show && release == "2.8") {
+          if (show && release == "2.9") {
+            Note(Icons.Rounded.Palette, "Windows XP Luna · iOS 6 · Walkman · PlayStation 2 · HTC Sense")
+            change(Icons.Rounded.Search, "find a line in a document, a song by artist or a file inside a zip",
+              R.string.universal, R.string.universal_hint)
+            change(Icons.Rounded.Dashboard, "save your tabs and split panes as a workspace",
+              R.string.workspaces, R.string.workspace_detail)
+            change(Icons.Rounded.FolderZip, "add files to a zip, rename entries or take them out",
+              R.string.zip_edit, R.string.zip_hint)
+            change(Icons.Rounded.Subtitles, "turn speech into text or subtitles offline",
+              R.string.transcribe, R.string.speech_hint)
+            change(Icons.Rounded.MusicNote, "trim a clip, pull out the audio, edit tags or fix photo details",
+              R.string.video_tools, R.string.video_extract, R.string.audio_tags, R.string.meta_edit)
+            change(Icons.Rounded.TouchApp, "save a set of file actions and run it again", R.string.custom_actions)
+            change(Icons.Rounded.Downloading, "refresh offline copies hourly or daily on unmetered networks",
+              R.string.connected_offline, R.string.offline_schedule)
+          } else if (show && release == "2.8") {
             Note(Icons.Rounded.Palette, R.string.new_palm)
             Note(Icons.Rounded.SportsEsports, R.string.new_blades)
             Note(Icons.Rounded.TouchApp, R.string.new_wii_drag)
