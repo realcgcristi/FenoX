@@ -142,3 +142,61 @@ private fun Bounds(title: String, from: String, to: String, lower: (String) -> U
     EntryField(to, upper, Modifier.weight(1f), singleLine = true, label = { Text("≤") })
   }
 }
+
+internal fun csv(cell: String): String {
+  val prefix = if (cell.trimStart().firstOrNull() in listOf('=', '+', '-', '@') || cell.startsWith('\t')) "'" else ""
+  return "\"" + prefix + cell.replace("\"", "\"\"") + "\""
+}
+
+@Composable
+internal fun FileList(entries: List<FileEntry>, close: () -> Unit) {
+  val app = LocalContext.current
+  val scope = rememberCoroutineScope()
+  var busy by remember { mutableStateOf(false) }
+  var failure by remember { mutableStateOf(false) }
+  var type by remember { mutableStateOf("csv") }
+  val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+    if (uri != null) scope.launch {
+      busy = true
+      try {
+        withContext(Dispatchers.IO) {
+          requireNotNull(app.contentResolver.openOutputStream(uri)).bufferedWriter().use { out ->
+            when (type) {
+              "csv" -> out.appendLine("name,path,type,bytes,modified")
+              "json" -> out.append("[")
+              "html" -> out.appendLine("<!doctype html><meta charset=utf-8><title>FenoX</title><table><thead><tr><th>Path<th>Bytes<th>Modified</thead><tbody>")
+            }
+            entries.forEachIndexed { index, item ->
+              ensureActive()
+              val date = Instant.ofEpochMilli(item.lastModified).toString()
+              val kind = if (item.isDirectory) "folder" else "file"
+              when (type) {
+                "csv" -> out.appendLine(listOf(csv(item.name), csv(item.path), kind, item.sizeBytes.toString(), date).joinToString(","))
+                "json" -> {
+                  if (index > 0) out.append(',')
+                  out.appendLine(JSONObject().put("name", item.name).put("path", item.path).put("type", kind)
+                    .put("bytes", item.sizeBytes).put("modified", date).toString())
+                }
+                "html" -> out.appendLine("<tr><td>" + android.text.TextUtils.htmlEncode(item.path) + "<td>" + item.sizeBytes + "<td>" + date)
+                else -> out.appendLine(item.path)
+              }
+            }
+            if (type == "json") out.append("]")
+            if (type == "html") out.appendLine("</tbody></table>")
+          }
+        }
+        close()
+      } catch (e: CancellationException) { throw e }
+      catch (_: Exception) { failure = true }
+      finally { busy = false }
+    }
+  }
+  BrowserSheet(stringResource(R.string.list_export), close) {
+    Detail(stringResource(R.string.selected_count, entries.size))
+    if (failure) Detail(stringResource(R.string.action_problem))
+    if (busy) LoadingBar(Modifier.fillMaxWidth())
+    else for (ext in listOf("csv", "html", "json", "txt")) {
+      BorderButton({ type = ext; save.launch("FenoX.$ext") }, Modifier.fillMaxWidth(), enabled = entries.isNotEmpty()) { Text(ext.uppercase()) }
+    }
+  }
+}
