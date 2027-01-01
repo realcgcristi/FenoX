@@ -125,6 +125,12 @@ internal fun Folders(entries: List<FileEntry>, close: () -> Unit) {
   var pair by remember { mutableStateOf<List<FileEntry>?>(null) }
   val first = File(entries[0].path)
   val second = File(entries[1].path)
+  @Composable
+  fun label(state: Int) = when (state) {
+    R.string.folder_lost -> stringResource(R.string.only_in, first.name)
+    R.string.folder_added -> stringResource(R.string.only_in, second.name)
+    else -> stringResource(state)
+  }
   shelf?.let { paths ->
     Shelf(paths, reveal, close)
     return
@@ -145,7 +151,7 @@ internal fun Folders(entries: List<FileEntry>, close: () -> Unit) {
           R.string.folder_unchecked, R.string.batch_unchanged)) {
           val count = counts[state] ?: continue
           ScopeButton(filter == state, { filter = if (filter == state) null else state },
-            { Text(stringResource(state) + " · " + count) })
+            { Text(label(state) + " · " + count) })
         }
       }
       Detail("${rows.size} / ${all.size}")
@@ -155,6 +161,10 @@ internal fun Folders(entries: List<FileEntry>, close: () -> Unit) {
         val count = remember(rows, index) { rows.count { it.source(index == 0) != null } }
         Column(Modifier.weight(1f)) {
           Text(file.name, style = MaterialTheme.typography.titleSmall)
+          if (count > 0) {
+            val size = remember(rows, index) { rows.sumOf { it.source(index == 0)?.sizeBytes ?: 0L } }
+            Detail(Formatter.formatShortFileSize(context, size))
+          }
           if (SettingsStore.get(context).recording && count > 0) {
             BorderButton({
               work.run({
@@ -166,7 +176,7 @@ internal fun Folders(entries: List<FileEntry>, close: () -> Unit) {
                 }
               }) { shelf = it }
             }, Modifier.fillMaxWidth(), contentPadding = PaddingValues(8.dp)) {
-              Text(stringResource(R.string.shelf_add) + " · " + count)
+              Text(stringResource(R.string.shelf_add) + " · " + file.name + " ($count)")
             }
           }
         }
@@ -184,7 +194,7 @@ internal fun Folders(entries: List<FileEntry>, close: () -> Unit) {
           val files = listOfNotNull(match.left, match.right)
           val compare = match.state != R.string.folder_unchecked && comparableFiles(files)
           Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-            Text(stringResource(match.state), style = MaterialTheme.typography.labelMedium,
+            Text(label(match.state), style = MaterialTheme.typography.labelMedium,
               color = if (match.state == R.string.batch_unchanged) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
               for (entry in listOf(match.left, match.right)) {
