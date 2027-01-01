@@ -168,7 +168,7 @@ internal fun CompareOption(first: File, second: File, conflict: Boolean = false,
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Compare(first: File, second: File, conflict: Boolean, close: () -> Unit) {
+internal fun Compare(first: File, second: File, conflict: Boolean, close: () -> Unit, firstLabel: String? = null) {
   val title = stringResource(R.string.compare_text)
   var swap by rememberSaveable { mutableStateOf(false) }
   val left = if (swap) second else first
@@ -212,8 +212,9 @@ private fun Compare(first: File, second: File, conflict: Boolean, close: () -> U
         },
       ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-          Legend(left, if (conflict) R.string.paste_existing else null, "−", data?.removed, red)
-          Legend(right, if (conflict) R.string.paste_incoming else null, "+", data?.added, green)
+          fun label(file: File) = if (file == first && firstLabel != null) firstLabel else file.path
+          Legend(label(left), if (conflict) R.string.paste_existing else null, "−", data?.removed, red)
+          Legend(label(right), if (conflict) R.string.paste_incoming else null, "+", data?.added, green)
           HorizontalDivider()
           Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             when {
@@ -249,11 +250,11 @@ private fun Compare(first: File, second: File, conflict: Boolean, close: () -> U
 }
 
 @Composable
-private fun Legend(file: File, label: Int?, sign: String, count: Int?, color: Color) {
+private fun Legend(path: String, label: Int?, sign: String, count: Int?, color: Color) {
   Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
     val prefix = if (label == null) "" else stringResource(label) + " · "
-    Text(prefix + file.path, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface,
+    Text(prefix + path, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface,
       style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
     Text(if (count == null) sign else "$sign$count", color = color, style = MaterialTheme.typography.labelLarge,
       fontFamily = FontFamily.Monospace)

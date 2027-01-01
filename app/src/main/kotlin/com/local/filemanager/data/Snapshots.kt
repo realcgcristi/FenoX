@@ -9,6 +9,8 @@ import androidx.work.*
 import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -16,6 +18,8 @@ import kotlinx.coroutines.sync.withLock
 internal data class FolderVersion(val id: Long, val path: String, val date: Long, val copies: Boolean, val count: Int, val bytes: Long)
 internal data class RevisionFile(val name: String, val bytes: Long, val stamp: Long, val digest: String)
 internal data class RevisionChange(val before: RevisionFile?, val after: RevisionFile?)
+
+internal data class LiveVersion(val source: File, val saved: File?, val row: RevisionFile, val now: RevisionFile?)
 
 internal class Snapshots(private val context: Context) {
   private val repository = FileRepository(context)
@@ -33,6 +37,7 @@ internal class Snapshots(private val context: Context) {
       execSQL("CREATE TABLE IF NOT EXISTS versions(id INTEGER PRIMARY KEY AUTOINCREMENT,folder TEXT,created INTEGER,copies INTEGER)")
       execSQL("CREATE TABLE IF NOT EXISTS entries(version INTEGER,name TEXT,bytes INTEGER,changed INTEGER,digest TEXT,PRIMARY KEY(version,name))")
       execSQL("CREATE INDEX IF NOT EXISTS by_hash ON entries(digest)")
+      execSQL("CREATE TABLE IF NOT EXISTS exports(version INTEGER PRIMARY KEY,path TEXT,identity TEXT)")
       opened = this
     }
   }
@@ -100,7 +105,7 @@ internal class Snapshots(private val context: Context) {
       }
     }
     val after = Os.lstat(file.path)
-    check(after.st_size == info.st_size && after.st_mtime == info.st_mtime && after.st_ino == info.st_ino)
+    check(after.stamp() == info.stamp())
     return hash.digest().joinToString("") { "%02x".format(it) }
   }
 
@@ -114,9 +119,98 @@ internal class Snapshots(private val context: Context) {
   private fun valid(folder: File) = folder.isDirectory && folder.canonicalFile == folder && "/." !in folder.path &&
     !Trash.reserved(folder.path) && !FileOperations.staging(folder.path) && folder != repository.root && !folder.startsWith(context.applicationInfo.dataDir)
 
+  fun keep(path: String) = prefs.getInt("keep:$path", 7).coerceIn(1, 90)
+  fun target(path: String) = prefs.getString("target:$path", null)
+
+  fun keep(path: String, count: Int) {
+    require(count in 1..90)
+    prefs.edit().putInt("keep:$path", count).apply()
+  }
+
+  private fun destination(path: String, target: File): String {
+    require(target.startsWith(repository.root) && target.isDirectory && target.canonicalFile == target && "/." !in target.path &&
+      !target.startsWith(File(path)) && !Trash.reserved(target.path) && !FileOperations.staging(target.path))
+    return checkNotNull(com.local.filemanager.transfer.stamp(target.path, true))
+  }
+
+  fun target(path: String, folder: String?) {
+    val identity = folder?.let { destination(path, File(it)) }
+    check(prefs.edit().putString("target:$path", folder).putString("identity:$path", identity).commit())
+  }
+
+  fun exported(id: Long): File? = db().rawQuery("SELECT path,identity FROM exports WHERE version=?", arrayOf(id.toString())).use { row ->
+    if (!row.moveToFirst()) return@use null
+    val file = File(row.getString(0))
+    file.takeIf { tagged(file.path)?.stamp() == row.getString(1) }
+  }
+
+  private suspend fun publish(folder: File, id: Long, target: File, report: (Int, String) -> Unit) {
+    val task = currentCoroutineContext()
+    val serial = destination(folder.path, target)
+    require(serial == prefs.getString("identity:${folder.path}", null))
+    val entries = files(id)
+    require(entries.size <= 50000)
+    val name = folder.name.take(40) + "-FenoX-" + System.currentTimeMillis() + ".zip"
+    val result = Archives.save(target, name) { file ->
+      ZipOutputStream(file.outputStream().buffered()).use { zip ->
+        zip.setLevel(1)
+        val buffer = ByteArray(65536)
+        for ((i, row) in entries.withIndex()) {
+          task.ensureActive()
+          val path = row.name.split('/')
+          require(path.size in 1..64 && path.all(FileOperations::isValidName))
+          if (i % 50 == 0) report(i, row.name)
+          val entry = ZipEntry(if (row.bytes < 0) row.name + "/" else row.name)
+          entry.time = row.stamp
+          zip.putNextEntry(entry)
+          if (row.bytes >= 0) {
+            val hash = MessageDigest.getInstance("SHA-256")
+            val blob = File(vault, row.digest)
+            require(blob.parentFile == vault && blob.length() == row.bytes)
+            blob.inputStream().use { input ->
+              while (true) {
+                task.ensureActive()
+                val count = input.read(buffer)
+                if (count < 0) break
+                hash.update(buffer, 0, count)
+                zip.write(buffer, 0, count)
+              }
+            }
+            check(hash.digest().toHexString() == row.digest)
+          }
+          zip.closeEntry()
+        }
+      }
+      check(destination(folder.path, target) == serial && this.target(folder.path) == target.path)
+      task.ensureActive()
+    }
+    val identity = Os.lstat(result.path).stamp()
+    db().execSQL("INSERT INTO exports VALUES(?,?,?)", arrayOf(id, result.path, identity))
+    repository.notifyFilesChanged(listOf(result.path))
+  }
+
+  suspend fun current(revision: FolderVersion, row: RevisionFile): LiveVersion = lock.withLock {
+    require(row.bytes >= 0 && row.digest.matches(Regex("[a-f0-9]{64}")))
+    val folder = File(revision.path)
+    val source = File(folder, row.name)
+    require(source.startsWith(repository.root) && source.startsWith(folder) && source.canonicalFile == source)
+    val latest = if (!source.exists()) null else {
+      val stat = checkNotNull(tagged(source.path))
+      val digest = copy(source, null)
+      check(tagged(source.path)?.stamp() == stat.stamp())
+      RevisionFile(row.name, stat.st_size, source.lastModified(), digest)
+    }
+    val blob = File(vault, row.digest).takeIf {
+      revision.copies && latest != null && latest.bytes <= 1048576 && row.bytes <= 1048576 &&
+        it.isFile && it.length() == row.bytes && copy(it, null) == row.digest
+    }
+    LiveVersion(source, blob, row, latest)
+  }
+
   suspend fun capture(folder: File, copies: Boolean, report: (Int, String) -> Unit): Long = lock.withLock {
     require(valid(folder))
     val database = db()
+    val output = if (copies) target(folder.path)?.let(::File) else null
     val task = currentCoroutineContext()
     check(vault.mkdirs() || vault.isDirectory)
     val start = System.currentTimeMillis()
@@ -173,14 +267,19 @@ internal class Snapshots(private val context: Context) {
           }
         }
         task.ensureActive()
+        if (output != null) publish(folder, id, output, report)
         id
       }
     } finally { purge() }
   }
 
-  suspend fun remove(id: Long) = lock.withLock {
+  suspend fun remove(id: Long, expired: Boolean = false) = lock.withLock {
     val database = db()
+    if (expired) exported(id)?.let { file ->
+      Trash.move(context, listOf(file.path)) { exported(id) == file }
+    }
     database.transaction {
+      database.delete("exports", "version=?", arrayOf(id.toString()))
       database.delete("entries", "version=?", arrayOf(id.toString()))
       database.delete("versions", "id=?", arrayOf(id.toString()))
     }
@@ -233,8 +332,9 @@ class VersionWorker(context: Context, params: WorkerParameters) : CoroutineWorke
       val id = versions.capture(File(path),true) { _,_ -> }
       val prefs = applicationContext.getSharedPreferences("backups", Context.MODE_PRIVATE)
       val ids = (prefs.getStringSet("auto:$path", null).orEmpty().mapNotNull { it.toLongOrNull() } + id).sortedDescending()
-      for (old in ids.drop(7)) versions.remove(old)
-      prefs.edit().putStringSet("auto:$path", ids.take(7).map { it.toString() }.toSet()).apply()
+      val keep = versions.keep(path)
+      for (old in ids.drop(keep)) versions.remove(old, expired = true)
+      prefs.edit().putStringSet("auto:$path", ids.take(keep).map { it.toString() }.toSet()).apply()
       Result.success()
     } catch (e: CancellationException) { throw e }
     catch (_: Exception) { if (runAttemptCount < 2) Result.retry() else Result.failure() }
