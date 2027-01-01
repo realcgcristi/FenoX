@@ -142,6 +142,7 @@ internal fun Database(file: File, close: () -> Unit) {
       }
     }
   }
+  var sql by remember { mutableStateOf(false) }
   fun back() {
     if (selected == null) close() else selected = null
   }
@@ -150,7 +151,11 @@ internal fun Database(file: File, close: () -> Unit) {
     Inspection(result) { catalog ->
       val table = catalog.tables.firstOrNull { it.name == selected }
       when {
-        table != null -> Records(catalog.source, table)
+        table != null -> {
+          if (sql) SqlTool(file, table.name, catalog.source) { sql = false }
+          com.local.filemanager.ui.theme.PearlButton({ sql = true }) { Text("SQL · CSV") }
+          Records(catalog.source, table)
+        }
         catalog.tables.isEmpty() -> Text(stringResource(R.string.sqlite_empty), Modifier.padding(14.dp))
         else -> LazyColumn {
           items(catalog.tables, key = { it.name }) { item ->
