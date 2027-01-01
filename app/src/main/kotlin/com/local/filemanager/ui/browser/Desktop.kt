@@ -79,7 +79,12 @@ internal fun Modifier.outbound(files: List<FileEntry>, review: () -> Unit): Modi
       }
       val flags = if (data == null) 0 else View.DRAG_FLAG_GLOBAL or View.DRAG_FLAG_GLOBAL_URI_READ
       val payload = Drag(files.map { it.path })
-      if (!view.startDragAndDrop(data ?: ClipData.newPlainText("", ""), shadow, payload, flags)) review()
+      val clip = data ?: ClipData.newPlainText("", "")
+      payload.start(clip)
+      if (!view.startDragAndDrop(clip, shadow, payload, flags)) {
+        Drag.finish()
+        review()
+      }
     },
   )
 }
@@ -151,7 +156,7 @@ internal fun imports(path: String, enabled: Boolean, launch: Boolean, finish: ()
       }
     }
   }
-  val drop = Modifier.dragAndDropTarget({ it.toAndroidDragEvent().localState !is Drag && it.toAndroidDragEvent().clipDescription != null }, target)
+  val drop = Modifier.dragAndDropTarget({ Drag.read(it.toAndroidDragEvent()) == null && it.toAndroidDragEvent().clipDescription != null }, target)
   if (!hovering) return drop
   return drop.border(3.dp, MaterialTheme.colorScheme.primary)
 }

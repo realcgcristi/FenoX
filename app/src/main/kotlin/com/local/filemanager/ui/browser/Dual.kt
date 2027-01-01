@@ -1,6 +1,16 @@
 package com.local.filemanager.ui.browser
 
 import android.os.Environment
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.HorizontalRule
+import androidx.compose.material.icons.rounded.DragIndicator
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import com.local.filemanager.ui.theme.PearlButton
+import com.local.filemanager.ui.theme.EntryField
 import android.widget.Toast
 import com.local.filemanager.ui.theme.BackHandler
 import androidx.compose.foundation.background
@@ -12,8 +22,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -22,7 +33,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -110,10 +120,14 @@ private class Pane(
   val model: BrowserViewModel,
   state: State<BrowserUiState>,
   val list: LazyListState,
+  val pages: List<String>,
+  val index: Int,
+  val switch: (Int) -> Unit,
   val visit: (String) -> Unit,
 ) {
   val folder by state
   var bounds by mutableStateOf(Rect.Zero)
+  val options = mutableStateOf(false)
 
   fun up() {
     if (!folder.isRoot) File(folder.path).parent?.let(visit)
@@ -123,8 +137,12 @@ private class Pane(
 @Composable
 private fun pane(start: String): Pane {
   val context = LocalContext.current.applicationContext
-  var path by rememberSaveable { mutableStateOf(start) }
-  return key(path) {
+  var pages by rememberSaveable { mutableStateOf(listOf(start)) }
+  var index by rememberSaveable { mutableStateOf(0) }
+  val path = pages[index]
+  val positions = remember { linkedMapOf<Pair<Int, String>, LazyListState>() }
+  val views = remember { linkedMapOf<Pair<Int, String>, BrowserUiState>() }
+  return key(index, path) {
     val owner = remember {
       object : ViewModelStoreOwner {
         override val viewModelStore = ViewModelStore()
@@ -137,8 +155,42 @@ private fun pane(start: String): Pane {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.refresh() }
     LaunchedEffect(model) { TransferService.revision.drop(1).collect { model.refresh() } }
     val state = model.uiState.collectAsStateWithLifecycle()
-    val list = rememberLazyListState()
-    remember(model) { Pane(model, state, list) { path = it } }
+    val slot = index to path
+    val list = remember(slot) { positions.getOrPut(slot) { LazyListState() } }
+    LaunchedEffect(model) {
+      views[slot]?.let { old ->
+        model.arrange(old.sort)
+        if (old.filters.active) model.filter(old.filters)
+        if (old.query.isNotEmpty()) model.setQuery(old.query)
+      }
+    }
+    DisposableEffect(model) {
+      onDispose {
+        views[slot] = model.uiState.value.let { BrowserUiState(sort = it.sort, filters = it.filters, query = it.query) }
+        while (views.size > 64) {
+          val first = views.keys.first()
+          positions.remove(first)
+          views.remove(first)
+        }
+      }
+    }
+    remember(model, pages) {
+      Pane(model, state, list, pages, index, { choice ->
+        when {
+          choice == -1 && pages.size < 12 -> {
+            pages = pages + path
+            index = pages.lastIndex
+          }
+          choice == -2 && pages.size > 1 -> {
+            positions.clear()
+            views.clear()
+            pages = pages.toMutableList().apply { removeAt(index) }
+            index = index.coerceAtMost(pages.lastIndex)
+          }
+          choice in pages.indices -> index = choice
+        }
+      }) { next -> pages = pages.toMutableList().apply { set(index, next) } }
+    }
   }
 }
 
@@ -180,11 +232,14 @@ internal fun Dual(
   fun side(key: String, fallback: String) = saved?.optString(key)?.takeIf {
     (it == base || it.startsWith("$base/")) && "/." !in it
   } ?: fallback
-  val first = pane(side("first", path))
-  val second = pane(side("second", base))
+  val left = pane(side("first", path))
+  val right = pane(side("second", base))
+  var swapped by rememberSaveable { mutableStateOf(false) }
+  val first = if (swapped) right else left
+  val second = if (swapped) left else right
   var primary by rememberSaveable { mutableStateOf(saved?.optBoolean("primary", true) ?: true) }
   LaunchedEffect(first.folder.path, second.folder.path, primary) {
-    if (settings.restoreTabs && listOf(path, first.folder.path, second.folder.path).none { "/." in it }) {
+    if (settings.restoreTabs && settings.recording && listOf(path, first.folder.path, second.folder.path).none { "/." in it }) {
       settings.panes = org.json.JSONObject().put("source", path).put("first", first.folder.path)
         .put("second", second.folder.path).put("primary", primary).toString()
     }
@@ -311,9 +366,29 @@ internal fun Dual(
       }
 
       val fold = LocalFold.current
-      val spacing = Arrangement.spacedBy(fold?.gap ?: 10.dp)
+      val spacing = Arrangement.spacedBy(fold?.gap ?: 0.dp)
+      val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+      var fraction by rememberSaveable { mutableStateOf(.5f) }
+      @Composable fun divider(vertical: Boolean) {
+        val width = if (vertical) frame.width else frame.height
+        val region = if (vertical) Modifier.width(24.dp).fillMaxHeight() else Modifier.height(26.dp).fillMaxWidth()
+        val flip = stringResource(R.string.dual_flip)
+        Box(region.semantics { contentDescription = flip }.clickable {
+          swapped = !swapped
+          primary = !primary
+        }.pointerInput(vertical, width, rtl) {
+          detectDragGestures { event, amount ->
+            event.consume()
+            val delta = if (vertical) amount.x * (if (rtl) -1 else 1) else amount.y
+            if (width > 0) fraction = (fraction + delta / width).coerceIn(.3f, .7f)
+          }
+        }, contentAlignment = Alignment.Center) {
+          Icon(if (vertical) Icons.Rounded.DragIndicator else Icons.Rounded.HorizontalRule, null)
+        }
+      }
       val density = androidx.compose.ui.platform.LocalDensity.current
-      if (fold?.vertical ?: (maxWidth >= 600.dp || maxWidth > maxHeight)) {
+      val landscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+      if (fold?.vertical ?: (maxWidth >= 600.dp || landscape)) {
         Row(Modifier.fillMaxSize(), horizontalArrangement = spacing) {
           val firstWidth = fold?.let {
             with(density) {
@@ -321,21 +396,23 @@ internal fun Dual(
             }
           }
           Panel(first, second, if (firstWidth != null && firstWidth in 120.dp..(this@BoxWithConstraints.maxWidth - 120.dp))
-            Modifier.width(firstWidth) else Modifier.weight(1f))
-          Panel(second, first, Modifier.weight(1f))
+            Modifier.width(firstWidth) else Modifier.weight(if (fold == null) fraction else 1f))
+          if (fold == null) divider(true)
+          Panel(second, first, Modifier.weight(if (fold == null) 1f - fraction else 1f))
         }
       } else {
         Column(Modifier.fillMaxSize(), verticalArrangement = spacing) {
           val firstHeight = fold?.let { it.start - with(density) { frame.top.toDp() } - 8.dp }
           Panel(first, second, if (firstHeight != null && firstHeight in 100.dp..(this@BoxWithConstraints.maxHeight - 100.dp))
-            Modifier.height(firstHeight) else Modifier.weight(1f))
-          Panel(second, first, Modifier.weight(1f))
+            Modifier.height(firstHeight) else Modifier.weight(if (fold == null) fraction else 1f))
+          if (fold == null) divider(false)
+          Panel(second, first, Modifier.weight(if (fold == null) 1f - fraction else 1f))
         }
       }
       drag?.let { drop ->
         Text(
           drop.title(),
-          Modifier.offset {
+          Modifier.absoluteOffset {
             val point = drop.point - frame.topLeft
             val end = (frame.width - 168.dp.toPx()).coerceAtLeast(0f)
             IntOffset(
@@ -364,6 +441,34 @@ private fun Directory(
   release: (Drop) -> Unit,
 ) {
   val state = pane.folder
+  var options by pane.options
+  if (options) BrowserSheet(stringResource(R.string.dual_panes), { options = false }) {
+    Detail(state.path)
+    EntryField(state.query, pane.model::setQuery, Modifier.fillMaxWidth(), singleLine = true,
+      label = { Text(stringResource(R.string.search)) })
+    Row(Modifier.horizontalScroll(rememberScrollState())) {
+      SearchChoice(SortOption.entries.take(6), state.sort, ::sortLabelRes, R.string.sort_name_asc, onSelect = pane.model::arrange)
+      SearchChoice(SearchType.entries, state.filters.type, { it.label }, R.string.search_all_types) {
+        pane.model.filter(state.filters.copy(type = it))
+      }
+      SearchChoice(Modified.entries, state.filters.modified, { it.label }, R.string.search_any_time) {
+        pane.model.filter(state.filters.copy(modified = it))
+      }
+    }
+    Detail(stringResource(R.string.tabs))
+    for ((i, page) in pane.pages.withIndex()) PearlButton({ options = false; pane.switch(i) }, Modifier.fillMaxWidth()) {
+      Text((if (pane.index == i) "✓ " else "") + page, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+    }
+    Row {
+      PearlButton({ options = false; pane.switch(-1) }, Modifier.weight(1f), enabled = pane.pages.size < 12) {
+        Text(stringResource(R.string.new_tab))
+      }
+      PearlButton({ options = false; pane.switch(-2) }, Modifier.weight(1f), enabled = pane.pages.size > 1) {
+        Text(stringResource(R.string.close_tab))
+      }
+    }
+    ActionButton({ options = false }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+  }
   val colors = MaterialTheme.colorScheme
   val aqua = LocalAqua.current
   val shape = RoundedCornerShape(if (aqua) 2.dp else 24.dp)
@@ -388,6 +493,9 @@ private fun Directory(
         },
       ) { Icon(Icons.Rounded.ArrowUpward, stringResource(R.string.navigate_up)) }
       Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+      IconButton(onClick = { focus(); options = true }) {
+        Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options) + " · " + title)
+      }
       val description = stringResource(R.string.dual_open, title)
       IconButton(onClick = { onBrowse(state.path) }, modifier = Modifier.semantics { contentDescription = description }) {
         OpenWithGlyph()

@@ -60,11 +60,11 @@ import kotlinx.coroutines.withContext
 
 private class Limit : Exception()
 
-private class Line(val left: Int, val right: Int, val text: String) {
+internal class Line(val left: Int, val right: Int, val text: String) {
   val changed = left == 0 || right == 0
 }
 
-private class Difference(val rows: List<Line> = emptyList(), val error: Int? = null) {
+internal class Difference(val rows: List<Line> = emptyList(), val error: Int? = null) {
   val changes = rows.indices.filter { rows[it].changed && (it == 0 || !rows[it - 1].changed) }
   val added = rows.count { it.left == 0 }
   val removed = rows.count { it.right == 0 }
@@ -86,7 +86,7 @@ private fun lines(file: File): List<String> {
   }
 }
 
-private suspend fun diff(left: List<String>, right: List<String>): Difference {
+internal suspend fun diff(left: List<String>, right: List<String>): Difference {
   val job = currentCoroutineContext()
   var start = 0
   while (start < minOf(left.size, right.size) && left[start] == right[start]) start++

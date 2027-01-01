@@ -37,7 +37,7 @@ import com.local.filemanager.ui.icons.IosIcon
 import com.local.filemanager.ui.theme.*
 
 private val Style?.desktop31 get() = this == Style.Win98 || this == Style.Unity
-internal val Style?.windowed get() = desktop31 || this == Style.Next || this == Style.Luna || this == Style.Ios6 || this == Style.Win11 || this == Style.Platinum
+internal val Style?.windowed get() = desktop31 || this == Style.Beos || this == Style.S60 || this == Style.Mobile65 || this == Style.Next || this == Style.Luna || this == Style.Ios6 || this == Style.Win11 || this == Style.Platinum
 
 @Composable
 private fun WindowTitle(folder: String, folded: Boolean, toggle: () -> Unit) {
@@ -97,7 +97,10 @@ internal fun WindowBar(
   title: @Composable () -> Unit, navigationIcon: @Composable () -> Unit, actions: @Composable RowScope.() -> Unit,
 ) {
   val style = LocalConsole.current
+  if (style == Style.Mobile65) return Mobile65Bar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
+  if (style == Style.S60) return S60Bar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   if (style == Style.Next) return StepBar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
+  if (style == Style.Beos) return BeBar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   if (style.desktop31) return DeskBar31(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   val active = selecting || searching
   var folded by rememberSaveable(style) { mutableStateOf(false) }
@@ -134,15 +137,18 @@ internal fun WindowBar(
 @Composable
 internal fun WindowDock(content: @Composable RowScope.() -> Unit) {
   val style = LocalConsole.current
+  if (style == Style.Beos) return BeDock(content)
   if (style.desktop31) return DeskDock31(content)
   val fill = when (style) {
+    Style.Mobile65 -> Modifier.mobile65Rule(false)
+    Style.S60 -> Modifier.s60Rule(false)
     Style.Next -> Modifier.alloy()
     Style.Luna -> Modifier.background(LunaPaint.bar)
     Style.Ios6 -> Modifier.background(iosBlack)
     Style.Platinum -> Modifier.background(PlatinumPaint.metal).platinumEdge()
     else -> Modifier.background(WinPaint.mica)
   }
-  val ink = if (style == Style.Luna || style == Style.Ios6) Color.White else MaterialTheme.colorScheme.onSurface
+  val ink = if (style == Style.Luna || style == Style.Ios6 || style == Style.S60) Color.White else MaterialTheme.colorScheme.onSurface
   CompositionLocalProvider(LocalContentColor provides ink) {
     Row(fill.fillMaxWidth().navigationBarsPadding().horizontalScroll(rememberScrollState()).padding(horizontal = 4.dp),
       horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically, content = content)
@@ -201,6 +207,7 @@ internal fun WindowToolbar(
 ) {
   val style = LocalConsole.current
   if (style == Style.Next) return StepToolbar(back, next, grid, covers, search, view)
+  if (style == Style.Beos) return BeToolbar(back, next, grid, covers, search, view)
   if (style.desktop31) return DeskToolbar31(back, next, grid, covers, search, view)
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 0f else 180f
   BoxWithConstraints(Modifier.fillMaxWidth().windowBar(style)) {
@@ -266,6 +273,7 @@ internal fun WindowIcon(name: String, edge: Dp) {
 internal fun WindowPath(state: BrowserUiState, modifier: Modifier, home: () -> Unit, open: (String) -> Unit) {
   val style = LocalConsole.current
   if (style == Style.Next) return StepPath(state, modifier, home, open)
+  if (style == Style.Beos) return BePath(state, modifier, home, open)
   if (style.desktop31) return DeskPath31(state, modifier, home, open)
   val scroll = rememberScrollState()
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
@@ -313,6 +321,7 @@ internal fun WindowPath(state: BrowserUiState, modifier: Modifier, home: () -> U
 @Composable
 internal fun WindowHead(state: BrowserUiState, columns: AeroColumns, enabled: Boolean, change: (SortOption) -> Unit) {
   val style = LocalConsole.current
+  if (style == Style.Beos) return BeHead(state, columns, enabled, change)
   if (style.desktop31) return DeskHead31(state, columns, enabled, change)
   val colors = MaterialTheme.colorScheme
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -367,6 +376,7 @@ internal fun WindowHead(state: BrowserUiState, columns: AeroColumns, enabled: Bo
 @Composable
 internal fun Modifier.windowSurface(grid: Boolean, striped: Boolean, selected: Boolean): Modifier {
   val style = LocalConsole.current
+  if (style == Style.Beos) return beSurface(grid, striped, selected)
   if (style.desktop31) return deskSurface31(grid, striped, selected)
   val panel = if (grid) padding(4.dp) else this
   return when (style) {
@@ -384,6 +394,8 @@ internal fun Modifier.windowSurface(grid: Boolean, striped: Boolean, selected: B
       if (selected) tile.clip(shape).background(Color(0xff005a9e)).border(1.dp, WinPaint.blue, shape)
       else tile.clip(shape).background(WinPaint.surface)
     }
+    Style.Mobile65 -> if (selected) panel.background(mobile65Selection()) else panel.background(MaterialTheme.colorScheme.surface)
+    Style.S60 -> if (selected) panel.background(s60Selection()) else panel.background(MaterialTheme.colorScheme.surface)
     Style.Next -> panel.background(if (selected) Color.Black else MaterialTheme.colorScheme.surface)
     Style.Luna -> panel.background(if (selected) LunaPaint.blue else LunaPaint.paper)
     else -> {
