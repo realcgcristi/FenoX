@@ -8,6 +8,7 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
+import org.json.JSONObject
 import java.util.zip.CRC32
 import java.util.zip.ZipFile
 import java.util.zip.ZipEntry
@@ -67,6 +68,16 @@ internal class ArchiveJobs(
     require(file.canonicalFile == file && FileOperations.isValidName(file.name))
     require(parent.startsWith(repo.root) && parent.canonicalFile == parent && parent.isDirectory &&
       !FileOperations.staging(parent.path) && !Trash.reserved(parent.path))
+  }
+
+  suspend fun unpack(source: File, output: File): File {
+    validate(source)
+    val task = currentCoroutineContext()
+    val book = Archives.read(source) { task.ensureActive() }
+    check(!output.exists() && output.parentFile == parent)
+    status(source.name)
+    Archives.extract(book, java.util.BitSet(), output, { task.ensureActive() }, wrap = true)
+    return output
   }
 
   suspend fun pack(
@@ -140,6 +151,17 @@ internal class ArchiveJobs(
   private fun checksum(name: String) = if (name.endsWith(".zip", true) || name.endsWith(".7z", true))
     "SHA256-$name.txt" else "$name.sha256"
 
+  private fun manifest(directory: File, name: String): File {
+    val key = MessageDigest.getInstance("SHA-256").digest(name.toByteArray()).toHexString().take(24)
+    return File(directory, "FenoX-$key.parts.json")
+  }
+
+  fun verifiable(first: File): Boolean {
+    val name = first.nameWithoutExtension
+    val directory = requireNotNull(first.parentFile)
+    return manifest(directory, name).exists() || File(directory, checksum(name)).exists()
+  }
+
   private fun divide(file: File, directory: File, part: Long, checkpoint: () -> Unit) {
     val identity = Os.lstat(file.path)
     require(file.canonicalFile == file && OsConstants.S_ISREG(identity.st_mode))
@@ -171,7 +193,12 @@ internal class ArchiveJobs(
     }
     val hash = File(directory, checksum(file.name))
     check(hash.createNewFile())
-    hash.writeText(digest.digest().toHexString() + "  " + file.name + "\n")
+    val hex = digest.digest().toHexString()
+    hash.writeText(hex + "  " + file.name + "\n")
+    val record = manifest(directory, file.name)
+    check(record.createNewFile())
+    record.writeText(JSONObject().put("name", file.name).put("bytes", identity.st_size)
+      .put("parts", index).put("partBytes", part).put("sha256", hex).toString())
     checkpoint()
   }
 
@@ -186,7 +213,7 @@ internal class ArchiveJobs(
     }
   }
 
-  suspend fun join(first: File): File {
+  suspend fun join(first: File, unchecked: Boolean = false): File {
     val task = currentCoroutineContext()
     validate(first)
     require(first.extension == "001")
@@ -201,12 +228,25 @@ internal class ArchiveJobs(
       ArchiveSource(file, file.name).also { require(!it.folder) }
     }
     val hash = File(directory, checksum(name))
-    val expected = if (hash.exists()) {
+    val checksum = if (hash.exists()) {
       check(hash.canonicalFile == hash && hash.isFile && hash.length() in 64..512)
       DataInputStream(hash.inputStream()).use { input ->
         String(ByteArray(64).also(input::readFully), Charsets.US_ASCII)
       }
     } else null
+    val record = manifest(directory, name)
+    val expected = if (record.exists()) {
+      val source = ArchiveSource(record, record.name)
+      if (source.size !in 1..4096) throw ArchiveParts()
+      val info = JSONObject(record.readText())
+      source.unchanged()
+      val width = info.getLong("partBytes")
+      if (info.getString("name") != name || width !in 1..8192L * 1024 * 1024 ||
+        sources.size != info.getInt("parts") || sources.dropLast(1).any { it.size != width } ||
+        sources.last().size !in 1..width || sources.sumOf { it.size } != info.getLong("bytes")) throw ArchiveParts()
+      info.getString("sha256").also { if (checksum != null && !it.equals(checksum, true)) throw ArchiveParts() }
+    } else checksum
+    if (expected == null && !unchecked) throw ArchiveParts()
     val digest = MessageDigest.getInstance("SHA-256")
     return Archives.save(parent, name) { output ->
       output.outputStream().use { out ->
@@ -219,6 +259,7 @@ internal class ArchiveJobs(
         }
         out.fd.sync()
       }
+      sources.forEach { it.unchanged() }
       if (expected != null && !digest.digest().toHexString().equals(expected, true)) throw ArchiveParts()
       task.ensureActive()
     }

@@ -204,6 +204,85 @@ private fun Installer(files: List<File>, back: () -> Unit, close: () -> Unit) {
   }
 }
 
+private class ArchiveProgress {
+  val successes = mutableStateMapOf<File, File>()
+  val failures = mutableStateMapOf<File, Int>()
+}
+
+@Composable
+private fun Queue(files: List<File>, packing: Boolean, parent: File, repo: FileRepository,
+  progress: ArchiveProgress, choose: () -> Unit, work: Operation, close: () -> Unit) {
+  val reveal = LocalReveal.current
+  val successes = progress.successes
+  val failures = progress.failures
+  val jobs = ArchiveJobs(repo, parent) { work.status = it }
+  val targets by produceState<Map<File, File>?>(null, files, parent) {
+    value = withContext(Dispatchers.IO) {
+      val reserved = hashSetOf<String>()
+      val sources = files.toHashSet()
+      files.filter { file -> packing || rarLeader(file).let { it == file || it !in sources } }.associateWith { file ->
+        val name = if (packing) file.name + ".zip" else file.name.dropLast(Archives.suffix(file.name).length)
+          .trim().takeIf { FileOperations.isValidName(it) && !it.startsWith('.') } ?: "Archive"
+        var next = name
+        var n = 0
+        while (File(parent, next).exists() || !reserved.add(next.lowercase())) {
+          ensureActive()
+          next = FileOperations.numberedName(name, !packing, ++n)
+        }
+        File(parent, next)
+      }
+    }
+  }
+  Detail(folderLabel(parent))
+  if (successes.isEmpty()) Option(R.string.archive_destination, Icons.Rounded.FolderOpen, choose)
+  val queue = targets ?: return LoadingBar(Modifier.fillMaxWidth())
+  Detail(stringResource(R.string.connected_partial, successes.size, failures.size))
+  LazyColumn(Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
+    items(queue.keys.toList(), key = { it.path }) { source ->
+      val done = successes[source]
+      val target = done ?: queue.getValue(source)
+      Column(Modifier.fillMaxWidth().clickable(enabled = done != null && reveal != null) {
+        close()
+        reveal?.invoke(target.path)
+      }.padding(vertical = 7.dp)) {
+        Text(source.name, style = MaterialTheme.typography.titleSmall)
+        Text((if (done == null) "→ " else "✓ ") + target.name, style = MaterialTheme.typography.bodyMedium)
+        failures[source]?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+      }
+    }
+  }
+  if (successes.size == queue.size) return Run(R.string.review_done, action = close)
+  Run(if (failures.isEmpty()) R.string.batch_start else R.string.updates_retry,
+    !packing || files.none { parent.startsWith(it) }) {
+    val pending = queue.filterKeys { it !in successes }
+    work.run({
+      for ((source, target) in pending) {
+        currentCoroutineContext().ensureActive()
+        val attempt = runCatching {
+          if (packing) jobs.pack(listOf(source), ".zip", target.name.removeSuffix(".zip"), null)
+          else jobs.unpack(source, target)
+        }
+        withContext(NonCancellable + Dispatchers.Main) {
+          attempt.onSuccess {
+            successes[source] = it
+            failures.remove(source)
+            repo.notifyFilesChanged(listOf(it.path))
+          }.onFailure {
+            if (it is CancellationException) throw it
+            failures[source] = when (it) {
+              is ArchiveSpace -> R.string.archive_space
+              is ArchiveConflict -> R.string.archive_conflict
+              is ArchiveLocked -> R.string.archive_protect
+              is ArchiveParts -> R.string.archive_parts
+              else -> R.string.action_problem
+            }
+          }
+        }
+      }
+    }) {}
+  }
+}
+
 @Composable
 internal fun ArchiveTools(entries: List<FileEntry>, close: () -> Unit) {
   val context = LocalContext.current.applicationContext
@@ -227,10 +306,12 @@ internal fun ArchiveTools(entries: List<FileEntry>, close: () -> Unit) {
   var parent by remember(files) { mutableStateOf(files.firstOrNull()?.parentFile?.takeIf { it.startsWith(repo.root) } ?: repo.root) }
   var picking by remember { mutableStateOf(false) }
   var mode by remember { mutableIntStateOf(0) }
+  val progress = remember(files, parent, mode) { ArchiveProgress() }
   var saved by remember { mutableStateOf<File?>(null) }
   var count by remember { mutableIntStateOf(0) }
   var name by remember(files) { mutableStateOf(files.singleOrNull()?.name ?: "Archive") }
   var vault by remember { mutableStateOf("Vault") }
+  var unchecked by remember(first, mode) { mutableStateOf(false) }
   var challenge by remember { mutableStateOf(false) }
   var split by remember { mutableStateOf(false) }
   var block by remember { mutableStateOf("64") }
@@ -252,6 +333,7 @@ internal fun ArchiveTools(entries: List<FileEntry>, close: () -> Unit) {
     }
     saved?.let {
       if (count > 0) Detail(stringResource(R.string.review_restored, count))
+      if (unchecked) Detail(stringResource(R.string.join_unverified))
       ResultPath(it, close)
       return@Workshop
     }
@@ -260,6 +342,10 @@ internal fun ArchiveTools(entries: List<FileEntry>, close: () -> Unit) {
       if (files.isNotEmpty()) {
         Detail(files.joinToString(limit = 3) { it.name })
         Option(R.string.action_compress, Icons.Rounded.FolderZip) { mode = R.string.action_compress }
+        if (files.size > 1 && selection.all { it.isDirectory })
+          Option(R.string.archive_per_folder, Icons.Rounded.FolderZip) { mode = R.string.archive_per_folder }
+        if (files.size > 1 && selection.all { !it.isDirectory && Archives.suffix(it.name).isNotBlank() })
+          Option(R.string.archive_all, Icons.Rounded.FolderOpen) { mode = R.string.archive_all }
         Option(R.string.archive_portable, Icons.Rounded.Lock) { mode = R.string.archive_portable }
         if (single != null) Option(R.string.archive_split, Icons.Rounded.ContentCut) { mode = R.string.archive_split }
         if (first != null) Option(R.string.archive_join, Icons.Rounded.JoinFull) { mode = R.string.archive_join }
@@ -272,7 +358,18 @@ internal fun ArchiveTools(entries: List<FileEntry>, close: () -> Unit) {
       Option(R.string.package_export, Icons.Rounded.Apps) { mode = R.string.package_export }
       return@Workshop
     }
+    if (mode == R.string.archive_per_folder || mode == R.string.archive_all) {
+      Queue(files, mode == R.string.archive_per_folder, parent, repo, progress, { picking = true }, work, close)
+      return@Workshop
+    }
     val jobs = ArchiveJobs(repo, parent) { work.status = it }
+    val verified by produceState<Boolean?>(null, mode, first) {
+      value = if (mode == R.string.archive_join && first != null) withContext(Dispatchers.IO) { jobs.verifiable(first) } else true
+    }
+    if (verified == false) {
+      Detail(stringResource(R.string.join_unverified))
+      Choice(R.string.join_anyway, unchecked) { unchecked = it }
+    }
     val packing = mode == R.string.action_compress
     val portable = mode == R.string.archive_portable
     val divisible = format == ".7z" || format == ".zip"
@@ -310,10 +407,10 @@ internal fun ArchiveTools(entries: List<FileEntry>, close: () -> Unit) {
     val target = if (packing && pieces) File(File(parent, name), "$output.001") else File(parent, output)
     Detail(folderLabel(target))
     Option(R.string.archive_destination, Icons.Rounded.FolderOpen) { picking = true }
-    Run(if (portable) R.string.archive_protect else R.string.batch_start, valid && !blocked && (!pieces || bytes > 0)) {
+    Run(if (portable) R.string.archive_protect else R.string.batch_start, valid && !blocked && (verified == true || unchecked) && (!pieces || bytes > 0)) {
       when (mode) {
         R.string.archive_split -> work.run({ jobs.split(files.single(), bytes) }, ::finish)
-        R.string.archive_join -> work.run({ jobs.join(requireNotNull(first)) }, ::finish)
+        R.string.archive_join -> work.run({ jobs.join(requireNotNull(first), unchecked) }, ::finish)
         R.string.archive_repair -> work.run({ jobs.recover(files.single()) }) { (file, n) -> count = n; finish(file) }
         R.string.action_compress -> if (format == ".zip") challenge = true
           else work.run({ jobs.pack(files, format, name, null, if (pieces) bytes else 0L) }, ::finish)

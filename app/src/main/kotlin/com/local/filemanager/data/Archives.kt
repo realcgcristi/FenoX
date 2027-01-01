@@ -211,6 +211,33 @@ internal object Archives {
     book.unchanged()
   }
 
+  fun search(book: ArchiveIndex, term: String, checkpoint: () -> Unit): String? {
+    var budget = 4L * 1024 * 1024
+    var candidates = 128
+    var match: String? = null
+    if (book.leaves.any { it.size < 0 } || book.leaves.sumOf { it.size.coerceAtMost(67108865) } > 67108864) return null
+    book.unchanged()
+    walk(book.volumes, null, checkpoint, { name, folder, size ->
+      match == null && !folder && size in 1..minOf(budget, 524288L) && candidates > 0 &&
+        com.local.filemanager.ui.editor.editable(name.substringAfterLast('/'))
+    }) { path, size, crc, read ->
+      candidates--
+      budget -= size
+      val bytes = java.io.ByteArrayOutputStream(size.toInt())
+      write(null, size, crc, { buffer ->
+        read(buffer).also { n -> if (n > 0 && n <= size - bytes.size()) bytes.write(buffer, 0, n) }
+      }, checkpoint, ByteArray(16384), size)
+      val text = bytes.toString("UTF-8")
+      val at = text.indexOf(term, ignoreCase = true)
+      if (at >= 0 && '\u0000' !in text) {
+        val excerpt = text.substring(maxOf(0, at - 24), minOf(text.length, at + term.length + 60))
+        match = path + " · " + excerpt.replace('\n', ' ').replace('\r', ' ').trim()
+      }
+    }
+    book.unchanged()
+    return match
+  }
+
   fun extract(
     book: ArchiveIndex,
     selected: BitSet,
@@ -218,6 +245,7 @@ internal object Archives {
     checkpoint: () -> Unit,
     password: CharArray? = null,
     progress: (String, Long, Long) -> Unit = { _, _, _ -> },
+    wrap: Boolean = false,
   ) {
     book.unchanged()
     val parent = requireNotNull(target.parentFile)
@@ -266,7 +294,7 @@ internal object Archives {
       checkpoint()
       book.unchanged()
       if (remaining.isNotEmpty()) throw ArchiveChanged()
-      val single = book.single
+      val single = book.single.takeUnless { wrap }
       val source = if (single == null) stage else File(stage, single.name)
       try {
         Trash.transfer(source, target, single?.folder != false)
