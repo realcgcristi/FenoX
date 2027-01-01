@@ -15,6 +15,7 @@ android {
     targetSdk = 37
     versionCode = 32
     versionName = "4.4"
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
   val supported = setOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")

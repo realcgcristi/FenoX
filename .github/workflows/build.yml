@@ -3,6 +3,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      performance:
+        description: Measure the first visible row in a 10,000-file folder
+        type: boolean
+        default: false
+      refresh_themes:
+        description: Accept reviewed theme changes and compare only against a fresh launch
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -11,10 +20,14 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      debug: ${{ steps.debug.outcome }}
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: check translations
+        run: python3 .github/check.py
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -25,7 +38,8 @@ jobs:
           packages: platform-tools platforms;android-37.0 build-tools;36.0.0
       - id: apk
         run: ./gradlew assembleDebug assembleRelease --no-configuration-cache
-      - uses: actions/upload-artifact@v4
+      - id: debug
+        uses: actions/upload-artifact@v4
         with:
           name: FenoX
           path: app/build/outputs/apk/debug/*.apk
@@ -39,6 +53,9 @@ jobs:
           trap 'rm -rf -- "$work"' EXIT
           cp "$apk" "$work/release.apk"
           advzip -z -2 "$work/release.apk"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            advzip -z -4 -i 2 "$work/release.apk"
+          fi
           python3 - "$apk" "$work" <<'PY'
           import os, subprocess, sys, zipfile
           with zipfile.ZipFile(sys.argv[1]) as source:
@@ -63,6 +80,7 @@ jobs:
       - name: inspect release
         run: |
           apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          python3 .github/check.py "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep '^package:'
       - uses: actions/upload-artifact@v4
@@ -107,3 +125,77 @@ jobs:
           path: |
             *.png
             app/build/reports/
+
+  device:
+    needs: android
+    if: "!cancelled() && needs.android.outputs.debug == 'success'"
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        flow: ${{ fromJSON(inputs.performance && '["themes","interrupt","performance"]' || '["themes","interrupt"]') }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: FenoX
+      - name: find last successful theme captures
+        id: baseline
+        if: matrix.flow == 'themes' && !inputs.refresh_themes
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const result = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: "build.yml", branch: "main", status: "success", per_page: 10
+            })
+            for (const run of result.data.workflow_runs) {
+              if (!["push", "workflow_dispatch"].includes(run.event)) continue
+              const {data} = await github.rest.actions.listWorkflowRunArtifacts({
+                ...context.repo, run_id: run.id, name: "device-themes"
+              })
+              if (data.artifacts.some(a => a.name === "device-themes" && !a.expired)) return run.id
+            }
+            return 0
+      - uses: actions/download-artifact@v4
+        if: steps.baseline.outcome == 'success' && steps.baseline.outputs.result != '0'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.baseline.outputs.result }}
+          name: device-themes
+          path: previous-themes
+      - name: prepare disposable emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if [[ "${{ matrix.flow }}" == themes ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends python3-pil
+          fi
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          FENOX_TEST_AVD: fenox-checks
+        with:
+          avd-name: fenox-checks
+          api-level: 35
+          arch: x86_64
+          target: default
+          profile: pixel_6
+          ram-size: 2048M
+          emulator-options: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
+          emulator-boot-timeout: 300
+          script: |
+            adb install app-debug.apk
+            /usr/bin/python3 .github/emulator.py ${{ matrix.flow }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-${{ matrix.flow }}
+          path: device-review/
+          if-no-files-found: ignore

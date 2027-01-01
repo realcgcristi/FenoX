@@ -1,3 +1,4 @@
+import os
 import re
 import subprocess
 import sys
@@ -11,6 +12,12 @@ package = "com.realcgcristi.FenoX"
 
 def adb(*args):
     return subprocess.check_output(["adb", *args])
+
+
+def installed(expected):
+    info = adb("shell", "dumpsys", "package", package).decode()
+    if not re.search(r"(?m)^\s*versionName=" + re.escape(expected) + r"\s*$", info):
+        raise RuntimeError(f"Expected installed FenoX {expected}")
 
 
 def window():
@@ -322,12 +329,10 @@ if flow == "upgrade":
     tap("Liquid Glass")
     find("Reduce transparency")
     time.sleep(2)
-    if b"versionName=1.3" not in adb("shell", "dumpsys", "package", package):
-        raise RuntimeError("Missing previous version")
+    installed(os.environ["PREVIOUS_VERSION"])
     if b"Success" not in adb("install", "-r", "candidate.apk"):
         raise RuntimeError("Could not upgrade")
-    if b"versionName=1.4" not in adb("shell", "dumpsys", "package", package):
-        raise RuntimeError("Unexpected upgrade version")
+    installed(os.environ["CANDIDATE_VERSION"])
     adb("shell", "am", "start", "-W", "-n", package + "/com.local.filemanager.MainActivity")
     find("Main storage")
     tap("Settings")

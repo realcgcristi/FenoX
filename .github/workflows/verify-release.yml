@@ -51,18 +51,44 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: candidate
-      - name: verify both apks
+      - name: verify candidate
         env:
           EXPECTED: ${{ inputs.sha256 }}
         run: |
           [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
           echo "$EXPECTED  candidate.apk" | sha256sum -c
-          curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.3/FenoX-1.3.apk" -o previous.apk
-          echo "e5652570b703b2ddfed9cb35cb583e95b9a922c7f5d5ff54e7c8ab7ca575678d  previous.apk" | sha256sum -c
+          python3 .github/check.py candidate.apk
           tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
           "$tools/apksigner" verify --verbose --print-certs candidate.apk
           "$tools/zipalign" -c -P 16 4 candidate.apk
-          "$tools/aapt" dump badging candidate.apk | grep '^package:'
+          package=$("$tools/aapt" dump badging candidate.apk | grep '^package:')
+          [[ "$package" == *"name='com.realcgcristi.FenoX'"* ]]
+          version=$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" <<< "$package")
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          echo "CANDIDATE_VERSION=$version" >> "$GITHUB_ENV"
+      - name: verify previous stable release
+        if: matrix.flow == 'upgrade'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const releases = await github.paginate(github.rest.repos.listReleases, { ...context.repo, per_page: 100 })
+            const compare = (a, b) => a.localeCompare(b, "en", { numeric: true })
+            const previous = releases.filter(r => !r.draft && !r.prerelease && /^v\d+(?:\.\d+)+$/.test(r.tag_name))
+              .map(r => ({ version: r.tag_name.slice(1), assets: r.assets }))
+              .filter(r => compare(r.version, process.env.CANDIDATE_VERSION) < 0)
+              .sort((a, b) => compare(b.version, a.version))[0]
+            if (!previous) throw Error("No earlier stable release")
+            const apk = previous.assets.find(a => a.name === `FenoX-${previous.version}.apk` && a.state === "uploaded")
+            if (!apk?.digest?.startsWith("sha256:")) throw Error("Missing previous APK or SHA-256")
+            const response = await github.rest.repos.getReleaseAsset({
+              ...context.repo, asset_id: apk.id, headers: { accept: "application/octet-stream" }
+            })
+            const bytes = Buffer.from(response.data)
+            const digest = require("node:crypto").createHash("sha256").update(bytes).digest("hex")
+            if ("sha256:" + digest !== apk.digest) throw Error("Previous APK checksum mismatch")
+            require("node:fs").writeFileSync("previous.apk", bytes)
+            core.exportVariable("PREVIOUS_VERSION", previous.version)
+            core.info(`Testing ${previous.version} to ${process.env.CANDIDATE_VERSION}`)
       - name: enable kvm
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
