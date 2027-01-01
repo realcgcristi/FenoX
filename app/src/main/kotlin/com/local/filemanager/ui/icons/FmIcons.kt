@@ -223,7 +223,8 @@ fun fileKindFor(name: String): FileKind {
   val ext = name.substringAfterLast('.', "").lowercase(Locale.US)
   if (ext != "ts" && ext != "svg" && code(name)) return FileKind.Code
   return when (ext) {
-    "jpg", "jpeg", "avif", "png", "gif", "webp", "bmp", "heic", "heif", "tif", "tiff", "svg", "dng", "raw" -> FileKind.Image
+    "jpg", "jpeg", "avif", "png", "gif", "webp", "bmp", "heic", "heif", "tif", "tiff", "svg",
+    in com.local.filemanager.data.rawExtensions -> FileKind.Image
     "mp3", "wav", "flac", "aac", "ogg", "oga", "opus", "m4a", "m4b", "wma", "amr", "mid", "midi", "awb" -> FileKind.Audio
     "mp4", "mkv", "avi", "mov", "webm", "3gp", "3g2", "m4v", "flv", "wmv", "mpg", "mpeg", "ts", "m2ts", "mts" -> FileKind.Video
     "txt", "md", "log", "rtf", "text", "markdown", "rst", "env", "cfg" -> FileKind.Text

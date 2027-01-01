@@ -175,6 +175,10 @@ object ThumbnailLoader {
   }
 
   internal fun image(file: File, edge: Int, pixels: Int = 4_000_000): Bitmap {
+    if (file.extension.lowercase() in rawExtensions) {
+      val preview = runCatching { file.rawPreview(edge, pixels) }.getOrNull()
+      if (preview != null) return oriented(preview.first, preview.second)
+    }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
       return ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
         decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE

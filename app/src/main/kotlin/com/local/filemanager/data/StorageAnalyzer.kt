@@ -91,7 +91,7 @@ class StorageAnalyzer(private val context: Context) {
   internal fun categoryFor(name: String): AnalysisCategory {
     val ext = name.substringAfterLast('.', "").lowercase(Locale.US)
     return when (ext) {
-      "jpg", "jpeg", "avif", "png", "gif", "webp", "bmp", "heic", "heif", "tif", "tiff", "svg", "dng", "raw" ->
+      "jpg", "jpeg", "avif", "png", "gif", "webp", "bmp", "heic", "heif", "tif", "tiff", "svg", in rawExtensions ->
         AnalysisCategory.Images
       "mp4", "mkv", "avi", "mov", "webm", "3gp", "3g2", "m4v", "flv", "wmv", "mpg", "mpeg", "ts", "m2ts", "mts" ->
         AnalysisCategory.Videos

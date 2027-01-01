@@ -117,6 +117,7 @@ import kotlinx.coroutines.withContext
 private val rendering = Dispatchers.IO.limitedParallelism(1)
 
 fun viewable(name: String): Boolean = when (name.substringAfterLast('.', "").lowercase()) {
+  in com.local.filemanager.data.rawExtensions -> true
   "pdf", "jpg", "jpeg", "png", "gif", "webp", "bmp" -> true
   "heic", "heif" -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
   "avif" -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
