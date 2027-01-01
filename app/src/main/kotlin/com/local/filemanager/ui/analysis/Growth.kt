@@ -61,6 +61,7 @@ internal fun Growth(
   var selected by remember { mutableStateOf(FindIndex.local) }
   var path by remember { mutableStateOf<String?>(null) }
   var finding by remember { mutableStateOf(false) }
+  var timeline by remember { mutableStateOf(false) }
   var busy by remember { mutableStateOf(false) }
   var partial by remember { mutableStateOf<DriveMatches?>(null) }
   var opened by remember { mutableStateOf<Pair<Location, String>?>(null) }
@@ -179,6 +180,7 @@ internal fun Growth(
                   }
                 }
                 if (index != null) {
+                  if (folder == null) key(index) { StorageHistory(index) { timeline = true } }
                   Text(stringResource(R.string.find_cached, scanned(index.scanned)), style = type.bodySmall)
                   if (index.previous > 0) Text(stringResource(R.string.growth_since, scanned(index.previous)), style = type.titleMedium)
                   if (index.previous == 0L) Text(stringResource(R.string.growth_baseline))
@@ -230,5 +232,6 @@ internal fun Growth(
     }
   }
   if (finding) Find("", { finding = false; revision++ })
+  if (timeline && index != null && visible) Timeline(index, !busy && drive?.available == true, { timeline = false }, ::open)
   opened?.let { (location, focus) -> ConnectedFiles(location, false, focus) { opened = null } }
 }
