@@ -40,7 +40,7 @@ internal class Log(private val file: RandomAccessFile, private val modified: Lon
   }
 
   // both neighbours choose the same boundary, including for CRLF and surrogate pairs
-  private fun boundary(part: Long): Long {
+  internal fun boundary(part: Long): Long {
     if (part >= pages) return bytes
     val offset = start + part * block
     if (offset <= start) return start

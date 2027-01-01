@@ -132,6 +132,13 @@ internal fun Logs(file: File, line: Int, back: () -> Unit, open: () -> Unit) {
   val reader = remember(file) { Reader(file, scope) }
   val page = reader.page
   var last by rememberSaveable(file.path) { mutableLongStateOf(-1L) }
+  var editing by remember(file) { mutableStateOf<LogPage?>(null) }
+  val context = androidx.compose.ui.platform.LocalContext.current
+  val repo = remember(context) { com.local.filemanager.data.FileRepository(context.applicationContext) }
+  editing?.let { current ->
+    PageEditor(repo, file, current) { editing = null }
+    return
+  }
   var searching by remember { mutableStateOf(false) }
   var query by remember { mutableStateOf("") }
   var flags by remember { mutableStateOf(Match()) }
@@ -201,6 +208,13 @@ internal fun Logs(file: File, line: Int, back: () -> Unit, open: () -> Unit) {
           Box {
             ToolButton({ menu = true }, Modifier.crystal()) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options)) }
             ActionMenu(menu, { menu = false }) {
+              if (page != null && !reader.busy && file.startsWith(repo.root)) {
+                MenuEntry({ Text(stringResource(R.string.studio_sheet)) }, {
+                  menu = false
+                  reader.cancel()
+                  editing = page
+                })
+              }
               MenuEntry({ Text(stringResource(R.string.editor_jump)) }, { menu = false; byPage = false; jump = true })
               MenuEntry({ Text(stringResource(R.string.editor_tail)) }, { menu = false; follow() },
                 trailingIcon = { AquaCheck(reader.following, null) })

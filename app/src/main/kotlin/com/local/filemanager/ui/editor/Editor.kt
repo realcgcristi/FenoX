@@ -125,7 +125,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal const val limit = 4 * 1024 * 1024
-private val languages = buildMap<String, SyntaxLanguage> {
+internal val languages = buildMap<String, SyntaxLanguage> {
   fun register(language: SyntaxLanguage, extensions: String) {
     extensions.split(' ').forEach { put(it, language) }
   }
