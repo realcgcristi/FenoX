@@ -100,3 +100,63 @@ internal fun HexEdit(file: File, first: Long, close: () -> Unit) {
     }
   }
 }
+
+internal fun mergeText(files: List<File>): Pair<String, Boolean> {
+  require(files.size == 3 && files.distinct().size == 3)
+  val input = files.map {
+    require(it.isFile && it.canonicalFile == it && it.length() <= 512 * 1024)
+    val raw = it.readBytes()
+    raw.decodeToString(throwOnInvalidSequence = true)
+    require(!RawText.isBinary(raw))
+    RawText(raw)
+  }
+  val merged = MergeAlgorithm().merge(RawTextComparator.DEFAULT, input[0], input[1], input[2])
+  val stream = ByteArrayOutputStream()
+  MergeFormatter().formatMergeDiff3(stream, merged, files.map { it.name }, Charsets.UTF_8)
+  return stream.toString("UTF-8") to merged.containsConflicts()
+}
+
+@Composable
+internal fun MergeThree(entries: List<FileEntry>, close: () -> Unit) {
+  val context = LocalContext.current
+  var files by remember { mutableStateOf(entries.map { File(it.path) }) }
+  var result by remember(files) { mutableStateOf<String?>(null) }
+  var stamps by remember(files) { mutableStateOf(emptyList<String>()) }
+  var conflict by remember(files) { mutableStateOf(false) }
+  var saved by remember { mutableStateOf<File?>(null) }
+  Workshop(R.string.merge_three, close) { work ->
+    if (saved != null) {
+      Detail(saved!!.path)
+      Run(R.string.review_done, action = close)
+    } else {
+      val text = result
+      if (text == null) {
+        files.forEachIndexed { index, file ->
+          Detail(stringResource(listOf(R.string.base_copy, R.string.paste_existing, R.string.paste_incoming)[index]))
+          Text(file.name, Modifier.fillMaxWidth().clickable {
+            files = listOf(file) + (files - file)
+          }.padding(vertical = 14.dp))
+        }
+        Option(R.string.compare_swap, Icons.Rounded.SwapVert) { files = listOf(files[0], files[2], files[1]) }
+        Run(R.string.sync_preview) {
+          work.run({
+            val ids = files.map { requireNotNull(version(it)) }
+            ids to mergeText(files)
+          }) { (ids, row) -> stamps = ids; result = row.first; conflict = row.second }
+        }
+      } else {
+        val markers = conflict && text.lineSequence().any { it.startsWith("<<<<<<<") || it.startsWith(">>>>>>>") || it.startsWith("|||||||") }
+        if (markers) Detail(stringResource(R.string.sync_conflicts))
+        EntryField(text, { result = it }, Modifier.fillMaxWidth().heightIn(min = 142.dp, max = 310.dp),
+          label = { Text(stringResource(R.string.merge_three)) })
+        Run(R.string.editor_copy, !markers && text.isNotEmpty()) {
+          work.run({
+            FileRepository(context).mediaCopy(files.first().parentFile!!, files.first().name,
+              { files.map(::version) == stamps }) { it.writeText(text) }
+          }) { saved = it }
+        }
+        Option(R.string.navigate_up, Icons.Rounded.ArrowUpward) { result = null }
+      }
+    }
+  }
+}
