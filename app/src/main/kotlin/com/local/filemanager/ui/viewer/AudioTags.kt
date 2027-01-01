@@ -40,7 +40,7 @@ private val fields = linkedMapOf(
 private fun File.descriptor(write: Boolean = false): Int = ParcelFileDescriptor.open(this,
   if (write) ParcelFileDescriptor.MODE_READ_WRITE else ParcelFileDescriptor.MODE_READ_ONLY).detachFd()
 
-private fun File.metadata() = checkNotNull(TagLib.getMetadata(descriptor()))
+internal fun File.metadata() = checkNotNull(TagLib.getMetadata(descriptor()))
 
 private fun cover(context: Context, uri: Uri): Picture {
   val out = ByteArrayOutputStream()
@@ -60,7 +60,7 @@ private fun cover(context: Context, uri: Uri): Picture {
   return Picture(bytes, "", "Front Cover", options.outMimeType)
 }
 
-private suspend fun FileEntry.tag(
+internal suspend fun FileEntry.tag(
   repo: FileRepository, changes: Map<String, String>, artwork: Picture?, update: Boolean,
 ): File {
   val job = currentCoroutineContext()
@@ -126,6 +126,7 @@ internal fun AudioTags(entries: List<FileEntry>, reveal: ((String) -> Unit)?, cl
   var original by remember { mutableStateOf(emptyMap<String, String>()) }
   var count by remember { mutableIntStateOf(0) }
   var complete by remember { mutableStateOf<List<File>?>(null) }
+  var organize by remember { mutableStateOf(false) }
   LaunchedEffect(entries) {
     try {
       if (!batch) {
@@ -199,6 +200,10 @@ internal fun AudioTags(entries: List<FileEntry>, reveal: ((String) -> Unit)?, cl
     val task = busy
     if (task == null) close() else task.cancel()
   }
+  if (organize) {
+    AudioNames(entries, { organize = false }, close)
+    return
+  }
   BrowserSheet(stringResource(R.string.audio_tags), ::dismiss) {
     val saved = complete
     when {
@@ -215,6 +220,7 @@ internal fun AudioTags(entries: List<FileEntry>, reveal: ((String) -> Unit)?, cl
       }
       loaded -> {
         if (batch) Detail(stringResource(R.string.audio_batch_hint)) else Detail(entries.single().name)
+        if (changes.isEmpty() && !update) Option(R.string.batch_title, Icons.Rounded.DriveFileRenameOutline) { organize = true }
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
           image?.let { Image(it, null, Modifier.size(66.dp).padding(5.dp)) }
           PearlButton({ runCatching { pick.launch(arrayOf("image/png", "image/jpeg")) }.onFailure { failed = true } }) {

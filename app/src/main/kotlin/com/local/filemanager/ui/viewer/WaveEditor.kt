@@ -91,10 +91,12 @@ internal suspend fun FileRepository.join(cuts: List<WaveCut>, type: SoundOutput,
 }
 
 @Composable
-internal fun WaveEditor(tracks: List<FileEntry>, close: () -> Unit) {
+internal fun WaveEditor(tracks: List<FileEntry>, close: () -> Unit, passage: LongRange? = null) {
   val context = LocalContext.current.applicationContext
   val repo = remember(context) { FileRepository(context) }
-  var cuts by remember(tracks) { mutableStateOf(tracks.map(::WaveCut)) }
+  var cuts by remember(tracks, passage) {
+    mutableStateOf(tracks.map { if (passage == null) WaveCut(it) else WaveCut(it, passage.first, passage.last) })
+  }
   var index by remember { mutableIntStateOf(0) }
   var type by remember { mutableStateOf(SoundOutput.WAV) }
   val cut = cuts[index]
@@ -142,12 +144,15 @@ internal fun WaveEditor(tracks: List<FileEntry>, close: () -> Unit) {
       }
       if (cuts.size > 1) Detail(stringResource(R.string.studio_match))
       if (wave == null) LoadingBar(Modifier.fillMaxWidth())
-      else if (duration < 2) Detail(stringResource(R.string.waveform_error))
+      else if (duration < 2 || cut.start >= duration || end <= cut.start) Detail(stringResource(R.string.waveform_error))
       else {
+        LaunchedEffect(end, duration) {
+          if (end > duration) change(cut.copy(end = duration))
+        }
         Waveform(wave, if (playing) at else cut.start, cut.start, end) { time ->
           if (time in cut.start until end) { player.seekTo(time); player.play(); playing = true }
         }
-        RangeSlider(value = cut.start.toFloat()..end.toFloat(), valueRange = 0f..duration.toFloat(), onValueChange = { range ->
+        RangeSlider(value = cut.start.toFloat()..minOf(end, duration).toFloat(), valueRange = 0f..duration.toFloat(), onValueChange = { range ->
           val a = range.start.toLong().coerceIn(0, duration - 1)
           change(cut.copy(start = a, end = range.endInclusive.toLong().coerceIn(a + 1, duration)))
         })
