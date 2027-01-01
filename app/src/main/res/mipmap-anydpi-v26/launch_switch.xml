@@ -1,10 +1,8 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/launch_switch_bg" />
     <foreground>
-        <inset android:insetLeft="13.889%" android:insetRight="13.889%"
-            android:insetTop="13.889%" android:insetBottom="13.889%">
-            <bitmap android:src="@drawable/switch31_album" android:gravity="fill" android:filter="true" />
-        </inset>
+        <inset android:drawable="@drawable/launch_switch_fg" android:insetLeft="17.6%" android:insetRight="17.6%"
+            android:insetTop="17.6%" android:insetBottom="17.6%" />
     </foreground>
     <monochrome android:drawable="@drawable/launch_switch_mono" />
 </adaptive-icon>

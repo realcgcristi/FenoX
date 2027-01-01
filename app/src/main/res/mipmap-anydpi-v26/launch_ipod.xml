@@ -1,10 +1,8 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/launch_ipod_bg" />
     <foreground>
-        <inset android:insetLeft="34.259%" android:insetRight="34.259%"
-            android:insetTop="25.463%" android:insetBottom="25.463%">
-            <bitmap android:src="@drawable/launch_ipod_art" android:gravity="fill" android:filter="true" />
-        </inset>
+        <inset android:drawable="@drawable/launch_ipod_fg" android:insetLeft="17.6%" android:insetRight="17.6%"
+            android:insetTop="17.6%" android:insetBottom="17.6%" />
     </foreground>
     <monochrome android:drawable="@drawable/launch_ipod_mono" />
 </adaptive-icon>

@@ -1,10 +1,8 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/launch_ps2_bg" />
     <foreground>
-        <inset android:insetLeft="31.944%" android:insetRight="31.944%"
-            android:insetTop="25.463%" android:insetBottom="25.463%">
-            <bitmap android:src="@drawable/launch_ps2_art" android:gravity="fill" android:filter="true" />
-        </inset>
+        <inset android:drawable="@drawable/launch_ps2_fg" android:insetLeft="17.6%" android:insetRight="17.6%"
+            android:insetTop="17.6%" android:insetBottom="17.6%" />
     </foreground>
     <monochrome android:drawable="@drawable/launch_ps2_mono" />
 </adaptive-icon>

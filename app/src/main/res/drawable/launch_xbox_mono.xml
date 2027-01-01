@@ -2,5 +2,5 @@
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
     <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
-        android:pathData="M27 54a27 27 0 1 0 54 0a27 27 0 1 0 -54 0ZM32 36Q43 34 54 46Q66 34 76 36L61 54L76 74Q63 70 54 61Q41 73 32 74L47 54Z" />
+        android:pathData="M27 37Q27 32 32 32H45Q47 32 49 34L54 39H76Q81 39 81 44V71Q81 76 76 76H32Q27 76 27 71ZM31 45Q31 43 33 43H75Q77 43 77 45V46H31ZM38 49Q45 48 54 54Q63 48 70 49Q63 54 59 59Q63 64 68 72Q61 66 54 63Q47 66 40 72Q45 64 49 59Q45 54 38 49Z" />
 </vector>

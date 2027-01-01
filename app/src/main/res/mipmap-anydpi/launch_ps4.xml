@@ -1,6 +1,4 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@drawable/launch_ps4_bg" />
-    <item android:width="46dp" android:height="46dp" android:gravity="center">
-        <bitmap android:src="@drawable/ps431_library" android:gravity="fill" android:filter="true" />
-    </item>
+    <item android:drawable="@drawable/launch_ps4_fg" />
 </layer-list>

@@ -1,10 +1,8 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/launch_xbox_bg" />
     <foreground>
-        <inset android:insetLeft="12.963%" android:insetRight="12.963%"
-            android:insetTop="12.963%" android:insetBottom="12.963%">
-            <bitmap android:src="@drawable/xbox30_xbox4" android:gravity="fill" android:filter="true" />
-        </inset>
+        <inset android:drawable="@drawable/launch_xbox_fg" android:insetLeft="17.6%" android:insetRight="17.6%"
+            android:insetTop="17.6%" android:insetBottom="17.6%" />
     </foreground>
     <monochrome android:drawable="@drawable/launch_xbox_mono" />
 </adaptive-icon>
