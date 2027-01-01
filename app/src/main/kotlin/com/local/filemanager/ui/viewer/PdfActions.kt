@@ -53,7 +53,7 @@ internal fun PdfActions(reader: Reader, close: () -> Unit) {
     { choose(PdfTool.Select) }, leadingIcon = { Icon(Icons.Rounded.TextFields, null) })
   MenuEntry({ Text(stringResource(R.string.pdf_links)) },
     { choose(PdfTool.Links) }, leadingIcon = { Icon(Icons.Rounded.Link, null) })
-  if (reader.info.file.startsWith(android.os.Environment.getExternalStorageDirectory())) {
+  if (reader.info.password == null && reader.info.file.startsWith(android.os.Environment.getExternalStorageDirectory())) {
     MenuEntry({ Text(stringResource(R.string.pdf_forms)) },
       { choose(PdfTool.Forms) }, leadingIcon = { Icon(Icons.Rounded.EditNote, null) })
     MenuEntry({ Text(stringResource(R.string.pdf_redaction)) },

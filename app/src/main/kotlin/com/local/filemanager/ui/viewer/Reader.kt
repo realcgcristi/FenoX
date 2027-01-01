@@ -73,18 +73,21 @@ import kotlinx.coroutines.flow.first
 // serialize page rendering and closing on the same dispatcher
 private val raster = Dispatchers.IO.limitedParallelism(1)
 
-internal suspend fun readPdf(context: Context, file: File, requested: Int, attachment: String?, ready: (Reader) -> Unit) {
+internal suspend fun readPdf(context: Context, file: File, requested: Int, attachment: String?, password: String?, ready: (Reader) -> Unit) {
   withContext(raster) {
     val identity = "${file.path}:${file.length()}:${file.lastModified()}"
     val key = attachment ?: UUID.nameUUIDFromBytes(identity.toByteArray()).toString()
     val prefs = context.getSharedPreferences("reader", Context.MODE_PRIVATE)
-    ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
-      PdfRenderer(descriptor).use { pdf ->
+    context.forReading(file, password).use { descriptor ->
+      val renderer = if (password != null && android.os.Build.VERSION.SDK_INT >= 35) {
+        PdfRenderer(descriptor, android.graphics.pdf.LoadParams.Builder().setPassword(password).build())
+      } else PdfRenderer(descriptor)
+      renderer.use { pdf ->
         require(pdf.pageCount > 0)
         val start = (if (requested >= 0) requested else prefs.getInt(key, 0)).coerceIn(0, pdf.pageCount - 1)
         val ratio = pdf.openPage(start).use { it.width.toFloat() / it.height }
         val offset = if (requested >= 0) 0f else prefs.getFloat("offset:$key", 0f)
-        val info = PdfInfo(context.applicationContext, file)
+        val info = PdfInfo(context.applicationContext, file, password)
         try {
           val reader = Reader(pdf, prefs, key, start, ratio, offset, info)
           withContext(Dispatchers.Main.immediate) { ready(reader) }

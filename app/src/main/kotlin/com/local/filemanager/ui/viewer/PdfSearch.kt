@@ -133,11 +133,11 @@ private class Locator(
   }
 }
 
-private suspend fun matches(context: Context, file: File, query: String, progress: (Int) -> Unit) =
+private suspend fun matches(context: Context, file: File, query: String, password: String?, progress: (Int) -> Unit) =
   withContext(searching) {
     PDFBoxResourceLoader.init(context)
     val storage = MemoryUsageSetting.setupMixed(4L * 1024 * 1024).setTempDir(context.cacheDir)
-    PDDocument.load(file, storage).use { doc ->
+    PDDocument.load(file, password.orEmpty(), storage).use { doc ->
       check(doc.currentAccessPermission.canExtractContent())
       val locator = Locator(query, currentCoroutineContext().job, progress)
       locator.sortByPosition = true
@@ -168,7 +168,7 @@ internal fun PdfSearch(file: File, reader: Reader, close: () -> Unit, recognize:
     if (query.isBlank()) return@LaunchedEffect
     delay(280)
     try {
-      val (hits, text) = matches(context, file, query) { page = it }
+      val (hits, text) = matches(context, file, query, reader.info.password) { page = it }
       scanned = !text
       result = hits
     } catch (e: CancellationException) {

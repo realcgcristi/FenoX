@@ -178,15 +178,25 @@ internal fun Viewer(
   val zoom = remember(path) { Zoom() }
   val snackbar = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
-  LaunchedEffect(file, if (pdf) 0 else edge) {
+  var password by remember(path) { mutableStateOf<String?>(null) }
+  var locked by remember(path) { mutableStateOf(false) }
+  if (locked) AskPassword(file.name, password != null, onBack) { value ->
+    if (value != password) {
+      locked = false
+      password = value
+    }
+  }
+  LaunchedEffect(file, if (pdf) 0 else edge, password) {
     if (pdf) {
       try {
-        readPdf(context.applicationContext, file, start, copy?.key) {
+        readPdf(context.applicationContext, file, start, copy?.key, password) {
           document = it
           start = -1
         }
       } catch (e: CancellationException) {
         throw e
+      } catch (_: SecurityException) {
+        locked = true
       } catch (_: Exception) {
         failed = true
       }
@@ -234,14 +244,14 @@ internal fun Viewer(
           IconButton(onClick = { searching = true }, modifier = Modifier.crystal()) {
             Icon(Icons.Rounded.Search, stringResource(R.string.reader_find))
           }
-          if (edit != null) IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
+          if (password == null && edit != null) IconButton(onClick = { edit(page) }, modifier = Modifier.crystal()) {
             Icon(Icons.Rounded.Edit, stringResource(R.string.pdf_edit))
           }
           if (copy != null) IconButton(onClick = copy.save, modifier = Modifier.crystal()) {
             Icon(Icons.Rounded.Save, stringResource(R.string.editor_copy))
           }
         }
-        if (image != null || reader != null) {
+        if (image != null || reader != null && password == null) {
           IconButton(onClick = { reading = page }, modifier = Modifier.crystal()) {
             Icon(Icons.Rounded.DocumentScanner, stringResource(R.string.ocr_read))
           }
@@ -260,12 +270,12 @@ internal fun Viewer(
                 leadingIcon = { Icon(Icons.Rounded.Bookmarks, null) },
                 onClick = { menu = false; reader.picker = Reader.Picker.Bookmarks },
               )
-              if (open != null) DropdownMenuItem(
+              if (open != null && password == null) DropdownMenuItem(
                 text = { Text(stringResource(R.string.pdf_compress)) },
                 leadingIcon = { Icon(Icons.Rounded.Compress, null) },
                 onClick = { menu = false; tool = false },
               )
-              if (open != null) DropdownMenuItem(
+              if (open != null && password == null) DropdownMenuItem(
                 text = { Text(stringResource(R.string.pdf_searchable)) },
                 leadingIcon = { Icon(Icons.Rounded.TextSnippet, null) },
                 onClick = { menu = false; tool = true },
@@ -301,7 +311,7 @@ internal fun Viewer(
         }
       }
       if (reader != null && searching) {
-        val recognize: (() -> Unit)? = if (open == null) null else {
+        val recognize: (() -> Unit)? = if (open == null || password != null) null else {
           { searching = false; tool = true }
         }
         PdfSearch(file, reader, { searching = false }, recognize)

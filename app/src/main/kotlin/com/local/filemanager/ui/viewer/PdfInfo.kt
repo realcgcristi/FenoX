@@ -91,7 +91,7 @@ private class Letters(private val job: Job) : PDFTextStripper() {
 
 private val parsing = Dispatchers.IO.limitedParallelism(1)
 
-internal class PdfInfo(private val context: Context, val file: File) {
+internal class PdfInfo(private val context: Context, val file: File, val password: String? = null) {
   val version = stamp(file.path)
   private var document: PDDocument? = null
   private var closed = false
@@ -102,7 +102,7 @@ internal class PdfInfo(private val context: Context, val file: File) {
     val source = document ?: run {
       PDFBoxResourceLoader.init(context)
       val storage = MemoryUsageSetting.setupMixed(4L * 1024 * 1024).setTempDir(context.cacheDir)
-      PDDocument.load(file, storage).also { document = it }
+      PDDocument.load(file, password.orEmpty(), storage).also { document = it }
     }
     source.block(currentCoroutineContext().job)
   }
