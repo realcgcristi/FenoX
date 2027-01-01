@@ -15,7 +15,7 @@ import kotlin.math.max
 import kotlinx.coroutines.*
 import org.xmlpull.v1.XmlPullParser
 
-private val supported = setOf("epub", "cbz", "cbr", "docx", "xlsx", "pptx", "odt", "ods", "odp", "csv", "tsv")
+private val supported = storyFormats + specimens + markupPages + setOf("epub", "cbz", "cbr", "docx", "xlsx", "pptx", "odt", "ods", "odp", "csv", "tsv")
 private val images = setOf("jpg", "jpeg", "png", "webp", "bmp", "gif", "avif", "heic", "heif")
 internal fun readableDocument(name: String) = name.substringAfterLast('.', "").lowercase() in supported
 internal class DocumentLimit : IOException()
@@ -334,7 +334,8 @@ private fun <T> File.openZip(job: Job, read: DocumentInput.() -> T) = ZipFile(th
 
 internal val documentWork = Dispatchers.IO.limitedParallelism(2)
 
-internal class Publication(val file: File, val version: String, val pages: List<Folio>, private val rar: Volumes?) {
+internal class Publication(val file: File, val version: String, val pages: List<Folio>, private val rar: Volumes?,
+  private val stories: List<DocumentPage>? = null) {
   val type = file.extension.lowercase()
   val comic = type == "cbr" || type == "cbz"
   val table = type in setOf("csv", "tsv", "xlsx", "ods")
@@ -344,6 +345,7 @@ internal class Publication(val file: File, val version: String, val pages: List<
     val part = pages[index]
     val job = currentCoroutineContext().job
     val result = when {
+      stories != null -> stories[index]
       comic || isPicture(part.path) -> DocumentPage(listOf(Paragraph(image = part.path)))
       type == "csv" || type == "tsv" -> DocumentPage(rows = separated(file, type == "tsv", job))
       else -> file.openZip(job) {
@@ -383,7 +385,9 @@ internal suspend fun publication(file: File) = withContext(documentWork) {
   val job = currentCoroutineContext().job
   val ext = file.extension.lowercase()
   val parts = if (ext == "cbr") Volumes(file) else null
+  val stories = if (ext in storyFormats) file.stories(job) else null
   val pages = when {
+    stories != null -> stories.map { Folio(file.name, it.text.firstOrNull { line -> line.heading }?.text.orEmpty().take(80)) }
     parts != null -> {
       val names = mutableListOf<String>()
       comic(parts, job) { names += it; false }
@@ -394,5 +398,5 @@ internal suspend fun publication(file: File) = withContext(documentWork) {
   }
   check(pages.isNotEmpty())
   file.checkVersion(version)
-  Publication(file, version, pages, parts)
+  Publication(file, version, pages, parts, stories)
 }
