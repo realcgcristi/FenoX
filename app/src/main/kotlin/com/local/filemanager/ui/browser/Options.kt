@@ -11,6 +11,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Archive
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ContentCut
@@ -187,6 +188,7 @@ internal fun External(name: String, uri: Uri, mime: String, dismiss: () -> Unit)
 @Composable
 internal fun AppOptions(name: String, packageName: String, dismiss: () -> Unit) {
   val context = LocalContext.current
+  val show = LocalPanel.current
   val launch = remember(packageName) { context.packageManager.getLaunchIntentForPackage(packageName) }
   fun open(intent: Intent) {
     dismiss()
@@ -199,6 +201,10 @@ internal fun AppOptions(name: String, packageName: String, dismiss: () -> Unit) 
     if (launch != null) Option(R.string.quick_open, Icons.AutoMirrored.Rounded.OpenInNew) { open(launch) }
     Option(R.string.app_info, Icons.Rounded.Info) {
       open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+    }
+    Option(R.string.package_export, Icons.Rounded.Archive) {
+      dismiss()
+      show { close -> ExportApk(packageName, close) }
     }
     Option(R.string.copy_package, Icons.Rounded.ContentCopy) {
       dismiss()

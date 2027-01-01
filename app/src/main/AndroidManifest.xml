@@ -78,6 +78,7 @@
                 <action android:name="com.twofortyfouram.locale.intent.action.FIRE_SETTING" />
             </intent-filter>
         </receiver>
+        <receiver android:name=".data.PackageResult" android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:supportsPictureInPicture="true"
