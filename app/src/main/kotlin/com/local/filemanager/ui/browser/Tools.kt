@@ -30,10 +30,17 @@ import org.json.JSONObject
 @Composable
 private fun MediaActions(entries: List<FileEntry>, dismiss: () -> Unit) {
   val show = LocalPanel.current
+  val item = entries.singleOrNull()
   if (entries.all { it.isDirectory || projectFile(it.name) }) {
     Option(R.string.portable_project, Icons.Rounded.FolderZip) {
       dismiss()
       show { close -> PortableProject(entries, close) }
+    }
+  }
+  if (item != null && !item.isDirectory && (photoImage(item.name) || item.name.endsWith(".pdf", true))) {
+    Option(R.string.ticket_mode, Icons.Rounded.QrCode) {
+      dismiss()
+      show { close -> Ticket(File(item.path), close) }
     }
   }
 }
