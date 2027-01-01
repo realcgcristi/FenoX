@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.player
 
+import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -95,10 +96,18 @@ internal fun Queue(state: AudioPlaybackState, modifier: Modifier = Modifier) {
     }
     return
   }
+  var effects by rememberSaveable { mutableStateOf(false) }
+  if (effects) {
+    EqualizerPanel { effects = false }
+    return
+  }
   PlayerPanel(label, { open = false }) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
       Text(if (aqua) "" else label, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge,
         maxLines = 1, overflow = TextOverflow.Ellipsis)
+      IconButton(onClick = { effects = true }) {
+        Icon(Icons.Rounded.Equalizer, stringResource(R.string.sound_tools))
+      }
       if (chapters.isNotEmpty() && state.seekable) IconButton(onClick = { markers = true }) {
         Icon(Icons.Rounded.Bookmarks, stringResource(R.string.media_chapters))
       }

@@ -93,6 +93,10 @@ import com.local.filemanager.ui.theme.FileManagerTheme
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
+import com.local.filemanager.ui.home.WinampDeck
+import com.local.filemanager.ui.home.WinampDock
+import com.local.filemanager.ui.home.WinampFrame
+import com.local.filemanager.ui.home.WinampQueue
 import com.local.filemanager.ui.theme.ground
 import java.text.NumberFormat
 
@@ -199,6 +203,36 @@ internal fun AudioPlayerContent(
       )
     },
   ) { padding ->
+    if (deck == Style.Winamp) {
+      var playlist by rememberSaveable { mutableStateOf(true) }
+      val listing = playlist && state.queue.isNotEmpty()
+      val lyricsKey = { lyrics = true }
+      WinampDock(Modifier.fillMaxSize().padding(padding), deck = {
+        Column {
+          WinampDeck(state, stringResource(R.string.player_nothing_playing), listing, onBack,
+            queue = { playlist = !playlist }, open = onBack, menu = lyricsKey, close = onBack)
+          Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            JumpKey(deck, state, false)
+            Box(Modifier.weight(1f)) { Speed(state) }
+            Box(Modifier.weight(1f)) { Timer(state) }
+            JumpKey(deck, state, true)
+          }
+        }
+      }) {
+        if (listing) WinampQueue(state, Modifier.fillMaxSize())
+        else WinampFrame(stringResource(R.string.player_now_playing), Modifier.fillMaxSize()) {
+          BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            val side = minOf(maxWidth * .84f, maxHeight * .64f)
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(8.dp),
+              horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+              Album(state.artworkUri, side, 0.dp)
+              Track(state)
+            }
+          }
+        }
+      }
+      return@Scaffold
+    }
     if (deck?.classic == true) {
       ClassicAudio(deck, state, AudioPlayback::previousTrack.takeIf { state.hasPrevious },
         onNext.takeIf { state.hasNext }, Modifier.fillMaxSize().padding(padding),
@@ -643,6 +677,8 @@ private fun Speed(state: AudioPlaybackState) {
   val numbers = remember(locale) { NumberFormat.getNumberInstance(locale) }
   fun rate(value: Float) = numbers.format(value.toDouble()) + "×"
   val current = rate(state.speed)
+  var effects by remember { mutableStateOf(false) }
+  if (effects) EqualizerPanel { effects = false }
   val title = stringResource(R.string.audio_speed)
   BoxWithConstraints {
     val icon = maxWidth.value / LocalDensity.current.fontScale > 92
@@ -661,6 +697,10 @@ private fun Speed(state: AudioPlaybackState) {
     }
     ActionMenu(expanded, { expanded = false }) {
       Text(title, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleMedium)
+      DropdownMenuItem(text = { Text(stringResource(R.string.sound_tools)) }, onClick = {
+        expanded = false
+        effects = true
+      })
       for (step in 2..8) {
         val value = step / 4f
         DropdownMenuItem(

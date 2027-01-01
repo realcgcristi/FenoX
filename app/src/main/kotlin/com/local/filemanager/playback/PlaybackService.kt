@@ -49,6 +49,7 @@ class PlaybackService : MediaSessionService() {
       .setHandleAudioBecomingNoisy(true)
       .build()
 
+    Mixer.start(applicationContext, player, scope)
     var changed = false
     var touched = false
     player.addListener(object : Player.Listener {
@@ -166,6 +167,7 @@ class PlaybackService : MediaSessionService() {
 
   override fun onDestroy() {
     scope.cancel()
+    Mixer.close()
     AudioPlayback.deadline.value = 0L
     AudioPlayback.chapters.value = emptyList()
     mediaSession?.run {
