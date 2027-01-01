@@ -28,7 +28,7 @@ internal class ServerCopy(
   @Volatile var ticket: String? = restored
     private set
   @Volatile var interrupted = false
-  private val retry = restored != null
+  val retry = restored != null
   val localTarget = target.local()
   @Volatile var budget: Budget? = null
   var throttle: ((Int) -> Unit)? = null
@@ -103,6 +103,16 @@ internal class ServerCopy(
     private val plan = linkedMapOf<LinkedItem, List<Step>>()
 
     private fun ready() = check(!cancelled())
+
+    private fun clean(target: Location.Device, id: String) {
+      val (parent, uri, marker) = ledger.partial(id) ?: return
+      check(parent.authority == target.folder.authority && DocumentsContract.getTreeDocumentId(parent) == target.tree)
+      val entry = page(Location.Device(listOf(parent))).items.singleOrNull { it.grant?.uri == uri } ?: return
+      if (entry.name != marker || !marker.startsWith(".fenox-$id-")) return
+      check(!entry.folder && entry.supports(Document.FLAG_SUPPORTS_DELETE))
+      ready()
+      check(DocumentsContract.deleteDocument(context.contentResolver, uri))
+    }
 
     private fun scan(location: Location, item: LinkedItem, steps: MutableList<Step>, path: String = item.name, depth: Int = 0) {
       ready()
@@ -223,10 +233,10 @@ internal class ServerCopy(
       val (source, item) = step
       ready()
       publish(item, force = true)
-      val page = page(folder)
-      check(page.writable)
+      val listing = page(folder)
+      check(listing.writable)
       source.current(context, item)
-      val collisions = page.items.filter { it.name.equals(item.name, true) }
+      val collisions = listing.items.filter { it.name.equals(item.name, true) }
       if (collisions.isNotEmpty()) {
         val existing = collisions.single()
         check(step.path in prior && existing.name == item.name && !existing.folder)
@@ -246,17 +256,21 @@ internal class ServerCopy(
       }
       check(prior[step.path] == null)
       var document: Uri? = null
+      val staging = backup && folder is Location.Device
+      val name = if (staging) ".fenox-${checkNotNull(ticket)}-${UUID.randomUUID()}.part" else item.name
       try {
         fun write(input: InputStream) = when (folder) {
           is Location.Local -> local(input, item, folder)
           is Location.Server -> digest(input, item) { folder.client.upload(folder.path + item.name, it, item.bytes) }
           is Location.Device -> digest(input, item) { stream ->
             val resolver = context.contentResolver
-            val mime = item.grant?.type ?: FileSharing.mimeTypeFor(File(item.name))
-            val uri = checkNotNull(DocumentsContract.createDocument(resolver, folder.folder, mime, item.name))
+            val mime = if (staging) "application/octet-stream" else item.grant?.type ?: FileSharing.mimeTypeFor(File(item.name))
+            if (staging) check(listing.items.none { it.name.equals(name, true) })
+            val uri = checkNotNull(DocumentsContract.createDocument(resolver, folder.folder, mime, name))
             check(uri.authority == folder.folder.authority && DocumentsContract.getTreeDocumentId(uri) == folder.tree)
-            check(uri !in folder.trail && page.items.none { it.grant?.uri == uri })
+            check(uri !in folder.trail && listing.items.none { it.grant?.uri == uri })
             document = uri
+            if (staging) ledger.stage(checkNotNull(ticket), folder.folder, uri, name)
             checkNotNull(resolver.openOutputStream(uri, "w")).use { out ->
               writing = out
               stream.copyTo(out, 128 * 1024)
@@ -288,9 +302,18 @@ internal class ServerCopy(
           val entry = folder.listing(context).items.single {
             if (document != null) it.grant?.uri == document else it.name == item.name
           }
-          if (backup) check(entry.name == item.name)
+          if (backup) check(entry.name == name)
           val actual = folder.read(context, entry) { digest(it, entry) }
           check(expected.contentEquals(actual))
+          if (staging) {
+            source.current(context, item)
+            val current = page(folder)
+            check(entry in current.items && current.items.none { it.name.equals(item.name, true) })
+            ready()
+            val uri = checkNotNull(DocumentsContract.renameDocument(context.contentResolver, checkNotNull(document), item.name))
+            document = null
+            check(page(folder).items.single { it.grant?.uri == uri }.name == item.name)
+          }
           document = null
         }
         source.current(context, item)
@@ -300,7 +323,7 @@ internal class ServerCopy(
         document?.let { uri ->
           runCatching {
             val partial = folder.listing(context).items.single { it.grant?.uri == uri }
-            if (partial.name == item.name && partial.supports(Document.FLAG_SUPPORTS_DELETE))
+            if (partial.name == name && !partial.folder && partial.supports(Document.FLAG_SUPPORTS_DELETE))
               DocumentsContract.deleteDocument(context.contentResolver, uri)
           }
         }
@@ -352,6 +375,7 @@ internal class ServerCopy(
         }
         prior = ledger.manifest(id, checkNotNull(origin.local() ?: localTarget),
           plan.values.asSequence().flatten().map { it.path to it.item })
+        if (resuming && backup && target is Location.Device) clean(target, id)
       }
       for (steps in plan.values) for (step in steps) {
         if (prior[step.path] == null) volume.add(step.item.bytes, step.item.folder)

@@ -93,7 +93,8 @@ internal fun prepareBackup(context: Context, source: File, target: Location): Se
 internal class CopySet(val files: List<StoredCopy>) {
   val name = files.first().path
   val size = files.sumOf { it.bytes }
-  val available = files.none { it.trashed }
+  val remaining = files.filterNot { it.trashed }
+  val available = remaining.isNotEmpty()
 }
 
 internal class Backup(
@@ -258,7 +259,7 @@ internal class Backup(
       check(stamp(source.path) == entry.signature)
       return source
     }
-    val selected = groups.flatMap { it.files }
+    val selected = groups.flatMap { it.remaining }
     val signatures = mutableMapOf<String, String>()
     val parents = selected.groupBy { checkNotNull(original(it).parentFile) }
     independent(context, record.root, volume)
@@ -287,6 +288,7 @@ internal class Backup(
     val moved = mutableListOf<TrashItem>()
     try {
       synchronized(Trash) {
+        ledger.cleanup(record.id, selected)
         try {
           for (entry in selected) {
             ready()
@@ -298,11 +300,12 @@ internal class Backup(
             }.single()
           }
           ready()
-          ledger.trashed(record.id, selected)
         } catch (failure: Exception) {
           for (item in moved.asReversed()) Trash.restore(context, item)
           ready()
           throw failure
+        } finally {
+          ledger.reconcile()
         }
       }
     } finally {

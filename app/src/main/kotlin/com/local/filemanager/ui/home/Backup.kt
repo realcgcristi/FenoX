@@ -477,7 +477,10 @@ private fun ReviewBackup(record: CopyRecord, server: Location.Server?, close: ()
             }, verticalAlignment = Alignment.CenterVertically) {
             if (enabled) AquaCheck(checked, null, Modifier.padding(end = 10.dp))
             Column(Modifier.weight(1f)) {
-              for (entry in group.files) Text(entry.path, style = type.bodyMedium)
+              for (entry in group.files) {
+                Text(entry.path, style = type.bodyMedium)
+                if (group.available && entry.trashed) Text(stringResource(R.string.bin_moved), style = type.labelLarge)
+              }
               Text(formatSize(group.size), style = type.bodySmall)
               if (!group.available) Text(stringResource(R.string.bin_moved), style = type.labelLarge)
             }
@@ -488,8 +491,8 @@ private fun ReviewBackup(record: CopyRecord, server: Location.Server?, close: ()
     }
     if (selected.isNotEmpty()) {
       val chosen = selected.values.toList()
-      val size = formatSize(chosen.sumOf { it.size })
-      val count = chosen.sumOf { it.files.size }
+      val size = formatSize(chosen.sumOf { group -> group.remaining.sumOf { it.bytes } })
+      val count = chosen.sumOf { it.remaining.size }
       ActionButton({ prompt = true }, Modifier.fillMaxWidth().padding(12.dp)) {
         Text(stringResource(R.string.bin_move) + " · $count · $size")
       }
@@ -507,10 +510,13 @@ private fun ReviewBackup(record: CopyRecord, server: Location.Server?, close: ()
           ActionButton({
             prompt = false
             perform {
-              withContext(Dispatchers.IO) { session.trash(chosen) { progress = it } }
-              Toast.makeText(context, R.string.bin_moved, Toast.LENGTH_LONG).show()
-              selected.clear()
-              reload++
+              try {
+                withContext(Dispatchers.IO) { session.trash(chosen) { progress = it } }
+                Toast.makeText(context, R.string.bin_moved, Toast.LENGTH_LONG).show()
+              } finally {
+                selected.clear()
+                reload++
+              }
             }
           }) { Text(stringResource(R.string.bin_move)) }
         })
