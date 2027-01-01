@@ -27,6 +27,9 @@ import android.widget.EditText
 import android.widget.OverScroller
 import android.widget.Toast
 import androidx.compose.material3.ColorScheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.TextRange
@@ -39,6 +42,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -62,6 +66,16 @@ internal class CodeField(
   private val scope = MainScope()
   private var worker: Job? = null
   private var changes: Channel<Patch>? = null
+  private var observer: ((IntRange) -> Unit)? = null
+  private var folding: Job? = null
+  private var ranges = emptyMap<Int, Int>()
+  private val hidden = mutableMapOf<Int, FoldSpan>()
+  private var target: Int? = null
+  private var spacing = 0f
+  var collapsed by mutableStateOf(false)
+    private set
+  var foldable by mutableStateOf(false)
+    private set
   private var language: SyntaxLanguage? = null
   private val lines = ArrayList<SourceLine>()
   private val attached = LinkedHashMap<Token, Tint>()
@@ -113,7 +127,8 @@ internal class CodeField(
     typeface = Typeface.MONOSPACE
     textSize = 14f
     includeFontPadding = false
-    setLineSpacing((sp(22f) - paint.fontSpacing).coerceAtLeast(0f), 1f)
+    spacing = (sp(22f) - paint.fontSpacing).coerceAtLeast(0f)
+    setLineSpacing(spacing, 1f)
     isVerticalScrollBarEnabled = true
     if (preview) {
       keyListener = null
@@ -135,6 +150,11 @@ internal class CodeField(
       } else normalized
     })
     if (!preview) addTextChangedListener(
+      beforeTextChanged = { _, start, before, _ ->
+        if (collapsed && hidden.values.any { content.getSpanStart(it) <= start + before && content.getSpanEnd(it) >= start }) {
+          expand()
+        }
+      },
       onTextChanged = { s, start, before, count ->
         if (ready && s != null) changed(s, start, before, count)
       },
@@ -150,10 +170,12 @@ internal class CodeField(
 
   private fun sp(size: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, resources.displayMetrics)
 
+  private val rail get() = if (language != null && !preview) margin * 2 else 0
+
   private fun gutter() {
     val base = lineBase ?: return setPadding(margin, 0, 0, 0)
     val width = numbers.measureText("0") * (base + draft.count).toString().length
-    setPadding(width.roundToInt() + 2 * margin, 0, 0, 0)
+    setPadding(width.roundToInt() + 2 * margin + rail, 0, 0, 0)
   }
 
   fun configure(
@@ -192,7 +214,9 @@ internal class CodeField(
       post { refresh() }
     }
     if (language != mode) {
+      expand()
       language = mode
+      gutter()
       textDirection = if (mode == null) TEXT_DIRECTION_FIRST_STRONG_LTR else TEXT_DIRECTION_LTR
       parse()
     }
@@ -200,6 +224,7 @@ internal class CodeField(
       match = hit
       result?.let { content.removeSpan(it) }
       if (hit != null && hit.end <= draft.length) {
+        expand()
         if (hit.start !in draft.head until draft.tail) jump(hit.start)
         val first = hit.start - draft.head
         val end = minOf(hit.end, draft.tail) - draft.head
@@ -216,7 +241,79 @@ internal class CodeField(
     scope.cancel()
   }
 
+  fun observe(listener: ((IntRange) -> Unit)?) {
+    observer = listener
+    viewport()
+  }
+
+  private fun viewport() {
+    val notify = observer ?: return
+    val current = layout ?: return
+    fun row(y: Int) = draft.line(draft.head + current.getLineStart(current.getLineForVertical(y)))
+    notify(row(scrollY)..row(scrollY + height))
+  }
+
+  private fun sections(mode: SyntaxLanguage, version: Int) {
+    if (preview || version != draft.revision) return
+    folding?.cancel()
+    folding = scope.launch {
+      delay(150)
+      val source = lines.toList()
+      val next = withContext(Dispatchers.Default) { folds(source, mode) }
+      if (draft.revision != version) return@launch
+      ranges = next
+      foldable = next.isNotEmpty()
+      invalidate()
+    }
+  }
+
+  private fun expand() {
+    if (hidden.isEmpty()) return
+    for (span in hidden.values) content.removeSpan(span)
+    hidden.clear()
+    collapsed = false
+    setLineSpacing(spacing, 1f)
+    invalidate()
+  }
+
+  private fun toggle(row: Int) {
+    val before = hidden.remove(row)
+    if (before != null) {
+      content.removeSpan(before)
+    } else {
+      val end = ranges[row] ?: return
+      val first = draft.first
+      if (first + row + 1 >= draft.count) return
+      val start = draft.start(first + row + 1) - draft.head
+      val stop = if (first + end >= draft.count) length() else minOf(length(), draft.start(first + end) - draft.head)
+      if (start !in 0 until stop) return
+      if (selectionEnd in start until stop || selectionStart in start until stop) setSelection((start - 1).coerceAtLeast(0))
+      val span = FoldSpan()
+      content.setSpan(span, start, stop, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+      hidden[row] = span
+    }
+    collapsed = hidden.isNotEmpty()
+    setLineSpacing(if (collapsed) 0f else spacing, 1f)
+    invalidate()
+  }
+
+  fun fold() {
+    if (collapsed) return expand()
+    if (revision != draft.revision) return
+    var skip = -1
+    for ((row, stop) in ranges.toSortedMap()) {
+      if (row < skip) continue
+      toggle(row)
+      skip = stop
+      if (hidden.size >= 96) break
+    }
+  }
+
   private fun parse() {
+    expand()
+    ranges = emptyMap()
+    foldable = false
+    folding?.cancel()
     changes?.cancel()
     changes = null
     worker?.cancel()
@@ -237,6 +334,7 @@ internal class CodeField(
           lines.replace(patch.first, next, updated)
           revision = patch.revision
           refresh()
+          sections(mode, revision)
         }
       }
       apply(Patch(0, 0, source.split('\n'), version))
@@ -305,6 +403,8 @@ internal class CodeField(
 
   private fun changed(s: CharSequence, start: Int, before: Int, count: Int) {
     val size = draft.count
+    ranges = emptyMap()
+    foldable = false
     val patch = draft.change(draft.head + start, before, TextUtils.substring(s, start, start + count))
     if (patch == null) {
       ready = false
@@ -312,7 +412,11 @@ internal class CodeField(
       return
     }
     draft.select(draft.head + selectionEnd)
-    if (draft.count != size) gutter()
+    if (draft.count != size) {
+      expand()
+      gutter()
+    }
+    viewport()
     if (changes?.trySend(patch)?.isFailure == true) parse()
   }
 
@@ -320,11 +424,13 @@ internal class CodeField(
     super.onSelectionChanged(start, end)
     if (ready && end >= 0) {
       draft.select(draft.head + end)
+      if (collapsed && hidden.values.any { end in content.getSpanStart(it) until content.getSpanEnd(it) }) expand()
       invalidate()
     }
   }
 
   fun replace(at: Int, count: Int, value: String) {
+    expand()
     val text = content
     BaseInputConnection.removeComposingSpans(text)
     if (at < draft.head || at + count > draft.tail || value.length > 128 * 1024) {
@@ -362,6 +468,7 @@ internal class CodeField(
   }
 
   fun jump(offset: Int) {
+    expand()
     if (offset !in draft.head until draft.tail) {
       draft.locate(offset)
       reload()
@@ -377,6 +484,7 @@ internal class CodeField(
   }
 
   private fun reload() {
+    expand()
     ready = false
     motion.forceFinished(true)
     clear()
@@ -399,6 +507,23 @@ internal class CodeField(
   }
 
   override fun onTouchEvent(event: MotionEvent): Boolean {
+    if (rail > 0 && isEnabled && event.actionMasked == MotionEvent.ACTION_DOWN && event.x < paddingLeft &&
+      event.x >= paddingLeft - rail) {
+      val text = layout ?: return super.onTouchEvent(event)
+      val row = text.getLineForVertical(scrollY + event.y.toInt())
+      val index = draft.line(draft.head + text.getLineStart(row)) - draft.first
+      target = index.takeIf { it in ranges || it in hidden }
+    }
+    target?.let { row ->
+      when (event.actionMasked) {
+        MotionEvent.ACTION_CANCEL -> target = null
+        MotionEvent.ACTION_UP -> {
+          target = null
+          toggle(row)
+        }
+      }
+      return true
+    }
     gesture.onTouchEvent(event)
     return super.onTouchEvent(event)
   }
@@ -412,13 +537,14 @@ internal class CodeField(
 
   override fun onScrollChanged(x: Int, y: Int, oldX: Int, oldY: Int) {
     super.onScrollChanged(x, y, oldX, oldY)
+    if (ready && y != oldY) viewport()
     if (ready && (y != oldY || dense && x != oldX)) refresh(false)
   }
 
   override fun onSizeChanged(w: Int, h: Int, oldW: Int, oldH: Int) {
     super.onSizeChanged(w, h, oldW, oldH)
     if (ready && isFocused && h < oldH && selectionEnd >= 0) reveal(selectionEnd)
-    if (ready) post { refresh() }
+    if (ready) post { refresh(); viewport() }
   }
 
   override fun onDraw(canvas: Canvas) {
@@ -426,8 +552,8 @@ internal class CodeField(
     val base = lineBase ?: return
     val layout = layout ?: return
     val colors = scheme ?: return
-    val x = (scrollX + paddingLeft - margin).toFloat()
-    val edge = x + margin * .5f
+    val x = (scrollX + paddingLeft - margin - rail).toFloat()
+    val edge = x + rail + margin * .5f
     val strip = ruler
     if (strip != null) {
       val top = scrollY.toFloat()
@@ -439,6 +565,7 @@ internal class CodeField(
     val first = layout.getLineForVertical(scrollY)
     val last = layout.getLineForVertical(scrollY + height)
     for (row in first..last) {
+      if (collapsed && layout.getLineTop(row) == layout.getLineBottom(row)) continue
       val offset = draft.head + layout.getLineStart(row)
       val line = draft.line(offset)
       if (offset != draft.head && draft.start(line) != offset) continue
@@ -449,7 +576,13 @@ internal class CodeField(
       }
       numbers.isFakeBoldText = active
       numbers.color = (if (active) colors.onSurface else colors.onSurfaceVariant).toArgb()
-      canvas.drawText((base + line + 1).toString(), x, layout.getLineBaseline(row).toFloat(), numbers)
+      val baseline = layout.getLineBaseline(row).toFloat()
+      canvas.drawText((base + line + 1).toString(), x, baseline, numbers)
+      val local = line - draft.first
+      if (rail > 0 && (local in ranges || local in hidden)) {
+        numbers.color = colors.primary.toArgb()
+        canvas.drawText(if (local in hidden) "▶" else "▼", x + rail * .82f, baseline, numbers)
+      }
     }
   }
 }
