@@ -57,7 +57,7 @@ internal class PdfMatch(
   val page: Int, val boxes: List<Rect>, val y: Float, val excerpt: String, val from: Int, val to: Int,
 )
 
-private const val limit = 1000
+internal const val pdfLimit = 1000
 private val searching = Dispatchers.IO.limitedParallelism(1)
 private val spaces = Regex("\\s+")
 
@@ -79,7 +79,7 @@ internal fun TextPosition.bounds(): Rect? {
 }
 
 private class Locator(
-  private val needle: String, private val job: Job, private val progress: (Int) -> Unit,
+  private val needle: String, private val job: Job, private val strict: Boolean, private val progress: (Int) -> Unit,
 ) : PDFTextStripper() {
   val found = mutableListOf<PdfMatch>()
   var readable = false
@@ -102,10 +102,22 @@ private class Locator(
 
   override fun writeString(word: String, positions: MutableList<TextPosition>) {
     job.ensureActive()
+    if (strict) {
+      val exact = word == positions.joinToString("") { it.unicode.orEmpty() }
+      if (exact) {
+        for (glyph in positions) for (c in glyph.unicode.orEmpty()) {
+          if (c.isWhitespace()) writeWordSeparator() else {
+            text.append(c)
+            glyphs.add(glyph)
+          }
+        }
+        return
+      }
+    }
     for ((i, c) in word.withIndex()) {
       if (c.isWhitespace()) writeWordSeparator() else {
         text.append(c)
-        glyphs.add(positions.getOrNull((i.toLong() * positions.size / word.length).toInt()))
+        glyphs.add(if (strict) null else positions.getOrNull((i.toLong() * positions.size / word.length).toInt()))
       }
     }
   }
@@ -116,30 +128,34 @@ private class Locator(
     val ratio = if (page.rotation % 180 == 0) crop.height / crop.width else crop.width / crop.height
     val source = text.toString()
     var start = 0
-    while (found.size < limit) {
+    while (found.size < pdfLimit) {
       job.ensureActive()
       val at = source.indexOf(needle, start, ignoreCase = true)
       if (at < 0) break
       start = at + needle.length
       val from = maxOf(0, at - 24)
       val excerpt = source.substring(from, minOf(source.length, start + 40))
-      val boxes = glyphs.subList(at, start).mapNotNull { it?.bounds() }
+      val located = glyphs.subList(at, start).mapNotNull { it?.bounds() }
+      val boxes = if (strict && located.size != needle.count { !it.isWhitespace() }) emptyList() else located
       val y = (boxes.firstOrNull()?.center?.y ?: 0f) * ratio
       found.add(PdfMatch(getCurrentPageNo() - 1, boxes, y.takeIf { it.isFinite() } ?: 0f, excerpt, at - from, start - from))
+      if (strict) start = at + 1
     }
-    if (found.size == limit) setEndPage(getCurrentPageNo())
+    if (found.size == pdfLimit) setEndPage(getCurrentPageNo())
     text.clear()
     glyphs.clear()
   }
 }
 
-private suspend fun matches(context: Context, file: File, query: String, password: String?, progress: (Int) -> Unit) =
+internal suspend fun pdfMatches(context: Context, file: File, query: String, password: String?,
+  strict: Boolean = false, progress: (Int) -> Unit) =
   withContext(searching) {
+    require(query.isNotBlank() && query.length <= 256)
     PDFBoxResourceLoader.init(context)
     val storage = MemoryUsageSetting.setupMixed(4L * 1024 * 1024).setTempDir(context.cacheDir)
     PDDocument.load(file, password.orEmpty(), storage).use { doc ->
       check(doc.currentAccessPermission.canExtractContent())
-      val locator = Locator(query, currentCoroutineContext().job, progress)
+      val locator = Locator(query, currentCoroutineContext().job, strict, progress)
       locator.sortByPosition = true
       locator.writeText(doc, StringWriter())
       locator.found.toList() to locator.readable
@@ -168,7 +184,7 @@ internal fun PdfSearch(file: File, reader: Reader, close: () -> Unit, recognize:
     if (query.isBlank()) return@LaunchedEffect
     delay(280)
     try {
-      val (hits, text) = matches(context, file, query, reader.info.password) { page = it }
+      val (hits, text) = pdfMatches(context, file, query, reader.info.password) { page = it }
       scanned = !text
       result = hits
     } catch (e: CancellationException) {
@@ -216,7 +232,7 @@ internal fun PdfSearch(file: File, reader: Reader, close: () -> Unit, recognize:
         },
       )
       if (total > 0) {
-        Text("${current + 1} / $total" + if (total == limit) "+" else "", style = MaterialTheme.typography.labelLarge)
+        Text("${current + 1} / $total" + if (total == pdfLimit) "+" else "", style = MaterialTheme.typography.labelLarge)
         IconButton(onClick = { step(-1) }, enabled = total > 1, modifier = Modifier.crystal()) {
           Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.editor_previous))
         }

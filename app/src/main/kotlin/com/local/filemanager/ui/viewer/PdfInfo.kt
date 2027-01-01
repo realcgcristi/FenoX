@@ -154,4 +154,6 @@ internal class PdfInfo(private val context: Context, val file: File, val passwor
   }
 
   suspend fun printable() = read { currentAccessPermission.canPrint() }
+
+  suspend fun extractable() = read { !isEncrypted && currentAccessPermission.canExtractContent() }
 }

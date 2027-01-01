@@ -51,6 +51,8 @@ internal fun PdfActions(reader: Reader, close: () -> Unit) {
     { close(); reader.picker = Reader.Picker.Contents }, leadingIcon = { Icon(Icons.Rounded.MenuBook, null) })
   MenuEntry({ Text(stringResource(R.string.pdf_select)) },
     { choose(PdfTool.Select) }, leadingIcon = { Icon(Icons.Rounded.TextFields, null) })
+  if (reader.info.canNote(LocalContext.current)) MenuEntry({ Text(stringResource(R.string.media_notes)) },
+    { close(); reader.notes = true }, leadingIcon = { Icon(Icons.Rounded.NoteAdd, null) })
   MenuEntry({ Text(stringResource(R.string.pdf_links)) },
     { choose(PdfTool.Links) }, leadingIcon = { Icon(Icons.Rounded.Link, null) })
   if (reader.info.password == null && reader.info.file.startsWith(android.os.Environment.getExternalStorageDirectory())) {
@@ -102,6 +104,7 @@ internal fun BoxScope.PageTools(reader: Reader) {
   val activity = LocalActivity.current
   val request = reader.request
   val selection = reader.selection
+  if (reader.notes) PdfNotebook(reader) { reader.notes = false }
   var links by remember(reader) { mutableStateOf<List<PageLink>?>(null) }
   var website by remember(reader) { mutableStateOf<Uri?>(null) }
   fun visit(link: PageLink) {
@@ -157,6 +160,9 @@ internal fun BoxScope.PageTools(reader: Reader) {
         Text(selection.selected, Modifier.weight(1f).padding(horizontal = 4.dp),
           style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
         ToolButton(selection::all) { Icon(Icons.Rounded.SelectAll, stringResource(R.string.select_all)) }
+        if (reader.info.canNote(context)) ToolButton({ reader.notes = true }) {
+          Icon(Icons.Rounded.NoteAdd, stringResource(R.string.media_notes))
+        }
         ActionButton({
           context.copyText(selection.selected)
           reader.selection = null

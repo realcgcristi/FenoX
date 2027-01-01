@@ -24,13 +24,16 @@ import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
 import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
 import com.tom_roush.pdfbox.pdmodel.graphics.image.LosslessFactory
 import com.tom_roush.pdfbox.pdmodel.interactive.form.*
+import com.tom_roush.pdfbox.text.PDFTextStripper
 import java.io.File
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlinx.coroutines.*
 
-internal data class Concealed(val page: Int, val area: Rect)
+internal data class Concealed(val page: Int, val area: Rect, val extra: List<Rect> = emptyList()) {
+  val boxes = listOf(area) + extra
+}
 internal enum class InputKind { Text, Check, Single, Multiple }
 internal class PdfInput(
   val id: String,
@@ -154,6 +157,13 @@ internal class PdfOrigin private constructor(
     result
   }
 
+  suspend fun locate(context: Context, query: String, progress: (Int) -> Unit) = withContext(documentWork) {
+    validate()
+    val hits = pdfMatches(context, file, query, null, strict = true, progress = progress)
+    validate()
+    hits
+  }
+
   private fun PdfRenderer.Page.render(edge: Int): Bitmap {
     bound(width > 0 && height > 0 && width <= 24000 && height <= 24000)
     val ratio = minOf(3.2f, edge.toFloat() / maxOf(width, height))
@@ -197,9 +207,9 @@ internal class PdfOrigin private constructor(
   }
 
   private fun conceal(context: Context, draft: File, areas: List<Concealed>, job: Job, progress: (Int) -> Unit) {
-    require(areas.isNotEmpty() && areas.all { it.page in 0 until count &&
-      it.area.left >= 0f && it.area.top >= 0f && it.area.right <= 1f && it.area.bottom <= 1f &&
-      it.area.width > 0f && it.area.height > 0f })
+    require(areas.isNotEmpty() && areas.all { it.page in 0 until count && it.boxes.all { box ->
+      box.left >= 0f && box.top >= 0f && box.right <= 1f && box.bottom <= 1f && !box.isEmpty
+    } })
     val masks = areas.groupBy { it.page }
     val black = Paint().apply { color = Color.BLACK; isAntiAlias = false }
     file.pages { source ->
@@ -210,8 +220,7 @@ internal class PdfOrigin private constructor(
           val image = page.render(2400)
           try {
             val canvas = Canvas(image)
-            for (mark in masks[i].orEmpty()) {
-              val box = mark.area
+            for (mark in masks[i].orEmpty()) for (box in mark.boxes) {
               canvas.drawRect(floor(box.left * image.width) - 1f, floor(box.top * image.height) - 1f,
                 ceil(box.right * image.width) + 1f, ceil(box.bottom * image.height) + 1f, black)
             }
@@ -233,6 +242,20 @@ internal class PdfOrigin private constructor(
     draft.document(context).use { pdf ->
       check(pdf.numberOfPages == count && pdf.documentCatalog.getAcroForm(null) == null)
       for (page in pdf.pages) check(page.annotations.isEmpty() && page.resources.getXObjectNames().count() == 1)
+      check(PDFTextStripper().getText(pdf).isBlank())
+    }
+    draft.pages { source ->
+      for ((index, group) in masks) source.openPage(index).use { page ->
+        job.ensureActive()
+        val image = page.render(2400)
+        try {
+          for (mark in group) for (box in mark.boxes) {
+            val x = (box.center.x * image.width).toInt().coerceIn(0, image.width - 1)
+            val y = (box.center.y * image.height).toInt().coerceIn(0, image.height - 1)
+            check(image.getPixel(x, y) == Color.BLACK)
+          }
+        } finally { image.recycle() }
+      }
     }
   }
 
