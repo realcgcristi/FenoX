@@ -10,6 +10,7 @@ import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -236,17 +237,19 @@ internal fun FileList(entries: List<FileEntry>, close: () -> Unit) {
   val scope = rememberCoroutineScope()
   var busy by remember { mutableStateOf(false) }
   var failure by remember { mutableStateOf(false) }
-  var type by remember { mutableStateOf("csv") }
+  var type by rememberSaveable { mutableStateOf("csv") }
+  var nested by rememberSaveable { mutableStateOf(false) }
+  var hashes by rememberSaveable { mutableStateOf(false) }
   val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
     if (uri != null) scope.launch {
       busy = true
       try {
         withContext(Dispatchers.IO) {
-          requireNotNull(app.contentResolver.openOutputStream(uri)).bufferedWriter().use { out ->
+          if (type == "html") inventory(app, uri, entries, nested, hashes)
+          else requireNotNull(app.contentResolver.openOutputStream(uri)).bufferedWriter().use { out ->
             when (type) {
               "csv" -> out.appendLine("name,path,type,bytes,modified")
               "json" -> out.append("[")
-              "html" -> out.appendLine("<!doctype html><meta charset=utf-8><title>FenoX</title><table><thead><tr><th>Path<th>Bytes<th>Modified</thead><tbody>")
             }
             entries.forEachIndexed { index, item ->
               ensureActive()
@@ -259,12 +262,10 @@ internal fun FileList(entries: List<FileEntry>, close: () -> Unit) {
                   out.appendLine(JSONObject().put("name", item.name).put("path", item.path).put("type", kind)
                     .put("bytes", item.sizeBytes).put("modified", date).toString())
                 }
-                "html" -> out.appendLine("<tr><td>" + android.text.TextUtils.htmlEncode(item.path) + "<td>" + item.sizeBytes + "<td>" + date)
                 else -> out.appendLine(item.path)
               }
             }
             if (type == "json") out.append("]")
-            if (type == "html") out.appendLine("</tbody></table>")
           }
         }
         close()
@@ -277,8 +278,16 @@ internal fun FileList(entries: List<FileEntry>, close: () -> Unit) {
     Detail(stringResource(R.string.selected_count, entries.size))
     if (failure) Detail(stringResource(R.string.action_problem))
     if (busy) LoadingBar(Modifier.fillMaxWidth())
-    else for (ext in listOf("csv", "html", "json", "txt")) {
-      BorderButton({ type = ext; save.launch("FenoX.$ext") }, Modifier.fillMaxWidth(), enabled = entries.isNotEmpty()) { Text(ext.uppercase()) }
+    else {
+      Text(stringResource(R.string.inventory), style = MaterialTheme.typography.titleMedium)
+      if (entries.any { it.isDirectory }) Choice(R.string.inspect_files_hint, nested) { nested = it }
+      Choice(R.string.report_hashes, hashes) { hashes = it }
+      ActionButton({ type = "html"; save.launch("FenoX.html") }, Modifier.fillMaxWidth(), enabled = entries.isNotEmpty()) { Text("HTML") }
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (ext in listOf("csv", "json", "txt")) {
+          BorderButton({ type = ext; save.launch("FenoX.$ext") }, Modifier.weight(1f), enabled = entries.isNotEmpty()) { Text(ext.uppercase()) }
+        }
+      }
     }
   }
 }

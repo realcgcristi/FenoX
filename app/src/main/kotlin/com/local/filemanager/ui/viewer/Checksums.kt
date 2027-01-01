@@ -55,10 +55,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
-private suspend fun calculate(file: File, report: (Float) -> Unit): Map<String, String> {
+internal suspend fun calculate(file: File, algorithms: List<String> = listOf("SHA-256", "SHA-512", "SHA-1", "MD5"),
+  report: (Float) -> Unit): Map<String, String> {
   val job = currentCoroutineContext()
   val original = file.snapshot()
-  val hashes = listOf("SHA-256", "SHA-512", "SHA-1", "MD5").associateWith { MessageDigest.getInstance(it) }
+  val hashes = algorithms.associateWith { MessageDigest.getInstance(it) }
   val buffer = ByteArray(128 * 1024)
   var next = 0L
   file.inputStream().use { input ->

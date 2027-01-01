@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FenoX · File inventory</title>
+<style>
+:root{color-scheme:light dark;font:15px system-ui}body{max-width:90rem;margin:auto;padding:3vw}
+h1{font-size:clamp(1.7rem,5vw,3rem);letter-spacing:-.04em;margin:.25em 0}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:1.75rem 0}
+input,button{font:inherit;color:inherit;border:0;background:transparent}input{border:1px solid #8889;border-radius:20px;padding:10px 16px}
+table{width:100%;border-spacing:0;font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:Canvas;text-align:left}
+th,td{padding:10px 6px;border-bottom:1px solid #8885;overflow-wrap:anywhere;vertical-align:top}
+td:first-child{width:42%}td:nth-child(2){width:12%}td:last-child{font:12px ui-monospace,monospace;width:25%}
+button{font-weight:bold;cursor:pointer;padding:7px 0}tr:hover{background:#8881}
+tr[hidden]{display:none!important}@media(max-width:600px){tbody tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;border-bottom:1px solid #8886}
+table,thead,tbody{display:block}tbody tr{grid-template-columns:1fr auto}
+td,td:first-child,td:nth-child(2),td:last-child{width:auto;border:none;padding:4px}td:first-child,td:last-child{grid-column:span 2}
+td:nth-child(2):not(:empty)::after{content:" B"}td:nth-child(3){font-size:13px}
+thead tr{display:flex;flex-wrap:wrap;gap:12px}th{font-size:13px}}
+</style>
+<b>FenoX</b><h1>File inventory</h1>
+<header><output aria-live="polite"></output><input type="search" aria-label="Filter inventory" placeholder="Filter by path or checksum"></header>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const body=document.querySelector('tbody'),search=document.querySelector('input'),rows=Array.from(body.rows)
+  function filter(){
+    const term=search.value.toLowerCase()
+    let count=0,size=0
+    for(const row of rows){
+      row.hidden=!row.textContent.toLowerCase().includes(term)
+      if(!row.hidden){count++;size+=Number(row.cells[1].textContent)||0}
+    }
+    document.querySelector('output').value=count+' / '+rows.length+' entries · '+size.toLocaleString()+' bytes'
+  }
+  search.oninput=filter
+  let prev=-1,dir=1
+  document.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+    dir=i===prev?-dir:1
+    prev=i
+    rows.sort((a,b)=>{
+      const x=a.cells[i].textContent,y=b.cells[i].textContent
+      return dir*(i===1?((Number(x)||0)-(Number(y)||0)):x.localeCompare(y))
+    })
+    for(const row of rows)body.append(row)
+  })
+  filter()
+})
+</script>
+<table><thead><tr><th><button>Path ↕</button><th><button>Bytes ↕</button><th><button>Modified ↕</button><th><button>SHA-256 ↕</button></thead><tbody>
