@@ -33,11 +33,21 @@ internal object Picker {
   }
 
   fun stat(app: Context, key: String, path: String) = if (key.startsWith("offline:")) runCatching {
-    val root = File(app.noBackupFilesDir, "offline/" + UUID.fromString(key.substringAfter(':')))
+    val root = File(app.noBackupFilesDir.canonicalFile, "offline/" + UUID.fromString(key.substringAfter(':')))
     val file = File(path)
     require(file.startsWith(root) && file.canonicalFile == file && "/." !in path && !FileOperations.staging(path))
     Os.lstat(path).also { require(OsConstants.S_ISREG(it.st_mode) && it.st_nlink == 1L) }
   }.getOrNull() else tagged(path)
+
+  @Synchronized
+  fun prune(app: Context, kept: Set<String>) {
+    val items = rows(app)
+    val stale = items.keys().asSequence().filter { it.startsWith("offline:") && it.substringAfter(':') !in kept }.toList()
+    if (stale.isEmpty()) return
+    val before = folders(app)
+    stale.forEach { items.remove(it) }
+    save(app, items, before)
+  }
 
   @Synchronized
   fun publish(app: Context, key: String, name: String, paths: List<String>?) {
@@ -55,6 +65,10 @@ internal object Picker {
       require(files.length() > 0)
       items.put(key, JSONObject().put("folder", id()).put("name", name).put("files", files))
     }
+    save(app, items, before)
+  }
+
+  private fun save(app: Context, items: JSONObject, before: List<Tag>) {
     val file = state(app)
     val stream = file.startWrite()
     try {

@@ -23,9 +23,13 @@ class TagProvider : DocumentsProvider() {
 
   override fun onCreate() = true
 
-  private fun folders(): List<Tag> = if (FileRepository(app).hasStorageAccess()) {
-    store.all.value.filter { it.picker != null } + Picker.folders(app)
-  } else emptyList()
+  private fun folders(): List<Tag> {
+    val access = FileRepository(app).hasStorageAccess()
+    val tags = if (access) store.all.value.filter { it.picker != null } else emptyList()
+    val snapshots = Picker.folders(app)
+    val active by lazy { ConnectedPlaces.all(app).filter { it.pinned }.mapTo(hashSetOf()) { "offline:" + it.snapshot } }
+    return tags + snapshots.filter { if (it.id.startsWith("offline:")) it.id in active else access }
+  }
 
   override fun queryRoots(projection: Array<out String>?): MatrixCursor {
     val cursor = MatrixCursor(projection ?: roots)

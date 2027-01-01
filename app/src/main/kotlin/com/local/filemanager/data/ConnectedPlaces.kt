@@ -135,6 +135,7 @@ internal object ConnectedPlaces {
     if (!started && entries.size == rows.length()) {
       started = true
       val kept = entries.mapTo(hashSetOf()) { it.snapshot }
+      runCatching { Picker.prune(context, kept) }
       File(context.noBackupFilesDir, "offline").listFiles()?.forEach { old ->
         if (old.name !in kept && runCatching { UUID.fromString(old.name).toString() == old.name }.getOrDefault(false)) {
           retire(context, old.name)
@@ -181,6 +182,7 @@ internal object ConnectedPlaces {
       }
     }
     if (existing != null && existing.pinned && (remove || existing.snapshot != value.snapshot)) {
+      runCatching { Picker.publish(context, "offline:" + existing.snapshot, "", null) }
       retire(context, existing.snapshot)
     }
     changes.value++
