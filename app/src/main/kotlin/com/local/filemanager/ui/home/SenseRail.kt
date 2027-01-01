@@ -124,7 +124,7 @@ internal fun Modifier.senseGlass() = drawWithCache {
 }
 
 @Composable
-private fun Silver(art: ImageVector, label: String?, active: Boolean, modifier: Modifier) {
+internal fun Silver(art: ImageVector, label: String?, active: Boolean, modifier: Modifier) {
   val ink = if (active) Brush.verticalGradient(0f to Color.White, .46f to Color(0xfff9f9f9),
     1f to Color(0xffbababc)) else Brush.verticalGradient(listOf(Color(0xffaaaaac), Color(0xff79797b)))
   Icon(art, label, modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
@@ -140,10 +140,9 @@ internal fun SenseRail(
 ) {
   val motion = LocalMotion.current
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-  val active = drag ?: pager.currentPage
+  val active = (drag ?: pager.currentPage).coerceIn(tabs.indices)
   val position by animateFloatAsState(active.toFloat(), tween(if (motion) 150 else 0), label = "tab")
   val height = if (compact) 59.dp else 74.dp
-  val finger = rememberUpdatedState(drag)
   val choose = rememberUpdatedState(select)
   BoxWithConstraints(Modifier.fillMaxWidth().height(height).clipToBounds().selectableGroup()
     .pointerInput(tabs.size, rtl) {
@@ -151,11 +150,16 @@ internal fun SenseRail(
         val fraction = (x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
         return ((if (rtl) 1f - fraction else fraction) * tabs.lastIndex).roundToInt()
       }
+      var held = -1
+      fun preview(x: Float) {
+        held = tab(x)
+        scrub(held)
+      }
       detectHorizontalDragGestures(
-        onDragStart = { scrub(tab(it.x)) },
+        onDragStart = { preview(it.x) },
         onDragCancel = { scrub(null) },
-        onDragEnd = { finger.value?.let(choose.value); scrub(null) },
-        onHorizontalDrag = { change, _ -> change.consume(); scrub(tab(change.position.x)) },
+        onDragEnd = { if (held in tabs.indices) choose.value(held); scrub(null) },
+        onHorizontalDrag = { change, _ -> change.consume(); preview(change.position.x) },
       )
     }) {
     val count = if (maxWidth < 500.dp) minOf(5, tabs.size) else tabs.size

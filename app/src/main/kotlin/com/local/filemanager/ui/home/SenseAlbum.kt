@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -62,7 +61,20 @@ private fun covers(context: Context, kind: Cover): List<FileEntry> {
 }
 
 @Composable
-private fun Sleeve(entry: FileEntry, kind: Cover, image: Int, modifier: Modifier) {
+private fun CoverArt(kind: Cover, modifier: Modifier) {
+  val material = Brush.linearGradient(listOf(Color(0xff565659), Color(0xff101011), Color(0xff252527)))
+  Box(modifier.background(material).border(1.dp, Color(0xff858586)), contentAlignment = Alignment.Center) {
+    val art = when (kind) {
+      Cover.Image -> Manila.camera
+      Cover.Audio -> Manila.music
+      else -> Icons.Filled.Movie
+    }
+    Silver(art, null, true, Modifier.fillMaxSize(.5f))
+  }
+}
+
+@Composable
+private fun Sleeve(entry: FileEntry, kind: Cover, modifier: Modifier) {
   val context = LocalContext.current
   val cover by produceState<ImageBitmap?>(null, entry) {
     value = ThumbnailLoader.load(context.applicationContext, entry, 540, kind)
@@ -71,7 +83,7 @@ private fun Sleeve(entry: FileEntry, kind: Cover, image: Int, modifier: Modifier
     .padding(if (kind == Cover.Audio) 1.dp else 5.dp), contentAlignment = Alignment.Center) {
     val bitmap = cover
     if (bitmap == null) {
-      Image(painterResource(image), null, Modifier.fillMaxSize(.88f))
+      CoverArt(kind, Modifier.fillMaxSize())
     } else Image(bitmap, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
     if (kind == Cover.Audio) Spacer(Modifier.matchParentSize().background(Brush.linearGradient(
       0f to Color.White.copy(.22f), .38f to Color.White.copy(.055f), .385f to Color.Transparent, 1f to Color.Transparent)))
@@ -97,11 +109,6 @@ internal fun SenseAlbum(
     HomeCategory.Audio -> Cover.Audio
     HomeCategory.Images -> Cover.Image
     else -> Cover.Video
-  }
-  val badge = when (kind) {
-    Cover.Audio -> R.drawable.palm28_music
-    Cover.Image -> R.drawable.aero_camera
-    else -> R.drawable.palm28_video
   }
   var revision by remember { mutableIntStateOf(0) }
   LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { revision++ }
@@ -132,14 +139,18 @@ internal fun SenseAlbum(
         contentAlignment = Alignment.Center) {
         val depth = minOf(maxWidth, maxHeight, 395.dp)
         if (entry == null) {
-          Image(painterResource(badge), null, Modifier.size(depth * .69f))
+          CoverArt(kind, Modifier.size(depth * .69f).graphicsLayer {
+            cameraDistance = 11 * density
+            rotationY = if (kind == Cover.Audio) -32f else 17f
+            rotationZ = if (kind == Cover.Audio) 0f else 4f
+          })
         } else {
           val size = depth * .78f
           val album = kind == Cover.Audio
           for (offset in minOf(2, files.lastIndex) downTo 1) {
             val behind = files[(at + offset) % files.size]
             val shrink = 1f - .19f * offset
-            Sleeve(behind, kind, badge, Modifier.size(size * shrink)
+            Sleeve(behind, kind, Modifier.size(size * shrink)
               .offset(x = depth * (-.125f * offset), y = depth * (.067f * offset)).graphicsLayer {
                 cameraDistance = 11 * density
                 rotationY = if (album) -47f else 17f
@@ -155,7 +166,7 @@ internal fun SenseAlbum(
                 (slideOutVertically(tween(190)) { if (next) -it else it } + fadeOut(tween(155)))
             }
           }, label = "media") { current ->
-            Sleeve(current, kind, badge, Modifier.size(size).offset(x = depth * .06f).graphicsLayer {
+            Sleeve(current, kind, Modifier.size(size).offset(x = depth * .06f).graphicsLayer {
               cameraDistance = 11 * density
               rotationY = if (album) -32f else 19f
               rotationZ = if (album) 0f else 4f

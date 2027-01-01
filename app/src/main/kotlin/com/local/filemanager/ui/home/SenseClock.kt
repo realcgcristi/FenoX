@@ -19,6 +19,8 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.Lifecycle
@@ -50,10 +52,12 @@ internal fun SenseClock(time: Long, modifier: Modifier) {
   val hour = if (full) hours.toString().padStart(2, '0') else ((hours + 11) % 12 + 1).toString()
   val minute = calendar[Calendar.MINUTE].toString().padStart(2, '0')
   val period = if (full) "" else DateFormat.format("a", time).toString()
-  Row(modifier.aspectRatio(1.95f).semantics { contentDescription = "$hour:$minute $period" }) {
-    Dial(hour, period, Modifier.weight(1f).fillMaxHeight())
-    Spacer(Modifier.weight(.205f))
-    Dial(minute, "", Modifier.weight(1f).fillMaxHeight())
+  CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+    Row(modifier.aspectRatio(1.95f).semantics { contentDescription = "$hour:$minute $period" }) {
+      Dial(hour, period, Modifier.weight(1f).fillMaxHeight())
+      Spacer(Modifier.weight(.205f))
+      Dial(minute, "", Modifier.weight(1f).fillMaxHeight())
+    }
   }
 }
 

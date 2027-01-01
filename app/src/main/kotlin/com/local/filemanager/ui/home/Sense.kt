@@ -21,7 +21,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -52,7 +56,7 @@ import com.local.filemanager.ui.theme.ticks
 import kotlinx.coroutines.launch
 import java.util.Date
 
-private val soft = flex(18, 22, 565, 98f, 0f)
+private val soft = flex(19, 24, 355, 98f, 0f)
 private val caption = flex(14, 17, 440, 98f, 0f)
 private val key = flex(18, 23, 410, 98f, 0f)
 private val black = Color(0xff080808)
@@ -78,7 +82,7 @@ internal fun Sense(
   val tabs = LocalTabs.current
   val paused by SettingsStore.get(LocalContext.current).paused.collectAsStateWithLifecycle()
   val motion = LocalMotion.current
-  val statsText = if (stats.storage.totalBytes > 0) stringResource(R.string.analysis_free_space,
+  val statsText = if (access && stats.storage.totalBytes > 0) stringResource(R.string.analysis_free_space,
     formatSize(stats.storage.freeBytes)) else ""
   val storage = HomeLink(InternalStorage, stringResource(if (access) R.string.cat_internal_storage else R.string.permission_grant),
     Icons.Filled.Storage, statsText) { if (access) open(InternalStorage) else grant() }
@@ -91,16 +95,12 @@ internal fun Sense(
   val places = shortcuts.filter { it.category in listOf(Providers, Remote) }
   val analysis = shortcuts.firstOrNull { it.category == StorageAnalysis }
   val sections = buildList {
-    add(SenseTab(stringResource(R.string.home), Icons.Filled.Home))
-    add(SenseTab(stringResource(R.string.categories), Icons.Filled.Folder))
-    if (places.isNotEmpty()) add(SenseTab(stringResource(R.string.cat_network), Icons.Filled.Language, places.first()))
+    add(SenseTab(stringResource(R.string.home), Manila.home))
+    add(SenseTab(stringResource(R.string.categories), Manila.folder))
+    if (places.isNotEmpty()) add(SenseTab(stringResource(R.string.cat_network), Manila.globe, places.first()))
     for (category in listOf(Images, Audio, Video)) {
       val link = shortcuts.firstOrNull { it.category == category } ?: continue
-      add(SenseTab(link.title, when (category) {
-        Images -> Icons.Filled.PhotoCamera
-        Audio -> Icons.Filled.MusicNote
-        else -> Icons.Filled.Movie
-      }, link))
+      add(SenseTab(link.title, senseArt(link.art()), link))
     }
     add(SenseTab(preferences.title, preferences.icon, preferences))
   }
@@ -333,26 +333,12 @@ private fun Section(links: List<HomeLink>, connected: Boolean, drives: @Composab
 
 @Composable
 private fun SenseLine(link: HomeLink, hold: (HomeLink) -> Unit, plain: Boolean = false, count: Int = 0) {
-  val vector = when (link.category) {
-    InternalStorage -> Icons.Filled.Storage
-    Downloads -> Icons.Filled.Download
-    NewFiles -> Icons.Filled.CalendarToday
-    Opened -> Icons.Filled.History
-    Audio -> Icons.Filled.MusicNote
-    Images -> Icons.Filled.PhotoCamera
-    Video -> Icons.Filled.Movie
-    Documents -> Icons.Filled.Description
-    StorageAnalysis -> Icons.Filled.PieChart
-    Apps -> Icons.Filled.Apps
-    Providers -> Icons.Filled.Language
-    Remote -> Icons.Filled.Computer
-    else -> link.icon
-  }
+  val vector = if (link.category != null || link.key.startsWith('/')) senseArt(link.art()) else link.icon
   Row(Modifier.fillMaxWidth().senseRule().combinedClickable(role = Role.Button,
     onLongClick = { hold(link) }, onClick = link.open)
     .heightIn(min = if (plain) 53.dp else 60.dp).padding(vertical = 6.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-    Icon(vector, null, Modifier.size(if (plain) 26.dp else 33.dp), tint = Color.White)
+    Silver(vector, null, true, Modifier.size(if (plain) 26.dp else 33.dp))
     Column(Modifier.weight(1f)) {
       Text(link.title, style = if (plain) senseBody else key, color = Color.White,
         maxLines = if (plain) 1 else 2, overflow = TextOverflow.Ellipsis)
@@ -367,11 +353,29 @@ private fun SenseLine(link: HomeLink, hold: (HomeLink) -> Unit, plain: Boolean =
   }
 }
 
+private fun Modifier.orbits() = drawWithCache {
+  val w = size.minDimension
+  val center = Offset(size.width * .5f, size.height * .5f)
+  val glow = Brush.radialGradient(0f to Color.Transparent, .84f to Color.Transparent,
+    .88f to Color(0x9fe5faff), 1f to Color.Transparent, center = center, radius = (w * .5f).coerceAtLeast(1f))
+  val band = Brush.horizontalGradient(listOf(Color(0xff9bebff), Color(0x4749bded), Color(0xff60c7ff)))
+  val line = Stroke(w * .009f)
+  val position = center - Offset(w * .48f, w * .12f)
+  val orbit = Size(w * .96f, w * .24f)
+  val angles = floatArrayOf(32f, -39f, 85f)
+  onDrawWithContent {
+    for (angle in angles) rotate(angle) { drawOval(band, position, orbit, style = line) }
+    drawContent()
+    drawCircle(glow)
+    for (angle in angles) rotate(angle) { drawArc(band, 0f, 180f, false, position, orbit, style = line) }
+  }
+}
+
 @Composable
 private fun Internet(places: List<HomeLink>, bookmarks: List<HomeLink>, landscape: Boolean, hold: (HomeLink) -> Unit) {
   val hero: @Composable () -> Unit = {
     Image(painterResource(R.drawable.palm28_globe), null,
-      Modifier.size(if (landscape) 162.dp else 218.dp).clickable(role = Role.Button,
+      Modifier.size(if (landscape) 162.dp else 218.dp).orbits().clickable(role = Role.Button,
         onClickLabel = places.first().title, onClick = places.first().open))
   }
   if (landscape) {
