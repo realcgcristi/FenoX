@@ -10,7 +10,6 @@ import android.os.Environment
 import android.system.Os
 import android.system.OsConstants
 import androidx.compose.runtime.*
-import androidx.compose.ui.platform.LocalContext
 import androidx.exifinterface.media.ExifInterface as Exif
 import com.local.filemanager.data.AnalysisCategory
 import com.local.filemanager.data.FileEntry
@@ -48,11 +47,10 @@ internal fun photoViewed(context: Context, path: String) {
   if (photoLocal(path)) SettingsStore.get(context).visit(path)
 }
 
-internal suspend fun neighboring(context: Context, current: FileEntry, source: List<FileEntry>?): List<FileEntry> {
+internal suspend fun neighboring(current: FileEntry, source: List<FileEntry>?): List<FileEntry> {
   val file = File(current.path)
   val single = listOf(current)
-  val settings = SettingsStore.get(context)
-  if (!settings.recording || !photoImage(file.name)) return single
+  if (!photoLocal(file.path) || !photoImage(file.name)) return single
   val original = tagged(current.path) ?: return single
   val seen = HashSet<String>()
   val directories = HashMap<String, Boolean>()
@@ -84,19 +82,18 @@ internal suspend fun neighboring(context: Context, current: FileEntry, source: L
     for (name in directory.list() ?: return single) include(name, "${directory.path}/$name")
     photos.sortWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
   }
-  if (!settings.recording || photos.none { it.path == current.path }) return single
+  if (photos.none { it.path == current.path }) return single
   return photos
 }
 
 @Composable
 internal fun photoSequence(path: String): List<FileEntry> {
-  val context = LocalContext.current.applicationContext
   val source = LocalPhotos.current
   val current = remember(path) { FileEntry(File(path).name, path, false, 0, 0) }
   var photos by remember(path, source) { mutableStateOf(listOf(current)) }
   LaunchedEffect(path, source) {
     try {
-      photos = withContext(Dispatchers.IO) { neighboring(context, current, source) }
+      photos = withContext(Dispatchers.IO) { neighboring(current, source) }
     } catch (e: CancellationException) { throw e }
     catch (_: java.io.IOException) {}
     catch (_: SecurityException) {}

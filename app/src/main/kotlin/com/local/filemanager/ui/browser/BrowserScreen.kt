@@ -96,6 +96,7 @@ import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Edit
@@ -1642,6 +1643,7 @@ internal fun BrowserContent(
             onQuickShare = onShareSelected,
             onOpenWith = onOpenSelectedWith,
             onCopyPath = onCopyPath,
+            onPreview = ::peek,
             onLocate = { path ->
               onClearSelection()
               reveal?.invoke(path) ?: File(path).parent?.let(onOpenPath)
@@ -2252,6 +2254,7 @@ private fun SelectionActionBar(
   onQuickShare: () -> Unit,
   onOpenWith: () -> Unit,
   onCopyPath: (String) -> Unit,
+  onPreview: () -> Unit,
   onLocate: (String) -> Unit,
   folder: String,
   onEdit: (String) -> Unit,
@@ -2313,6 +2316,10 @@ private fun SelectionActionBar(
             expanded = false
             action()
           }
+          if (single != null) {
+            Option(R.string.copy_path, Icons.Rounded.Link) { run { onCopyPath(single.path) } }
+            if (!single.isDirectory) Option(R.string.quick_look, Icons.Rounded.Visibility) { run(onPreview) }
+          }
           SheetAction({ Text(stringResource(R.string.home_actions)) }, { SearchGlyph() }) { run(onCommands) }
           if (Pick.Copy !in chosen) Option(R.string.action_copy, Pick.Copy.icon) { run(onCopy) }
           if (Pick.Cut !in chosen) Option(R.string.action_cut, Pick.Cut.icon) { run(onCut) }
@@ -2363,11 +2370,6 @@ private fun SelectionActionBar(
                 onClick = { run { onLocate(single.path) } },
               )
             }
-            SheetAction(
-              text = { Text(stringResource(R.string.copy_path)) },
-              leadingIcon = { Icon(Icons.Rounded.Link, null) },
-              onClick = { run { onCopyPath(single.path) } },
-            )
           }
           if (single != null && !single.isDirectory) {
             SheetAction(
@@ -3056,7 +3058,7 @@ private fun FileRow(
     } else {
       var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
       val label = stringResource(R.string.quick_look) + " · " + entry.name
-      val preview = if (enabled && !selectionMode && !photoImage(entry.name)) {
+      val preview = if (enabled && !selectionMode && !grid) {
         Modifier.onGloballyPositioned { coordinates = it }
           .semantics { contentDescription = label }
           .clip(RoundedCornerShape(if (metro || xmb) 0.dp else if (aero || aqua) 2.dp else 14.dp))
