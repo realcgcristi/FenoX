@@ -88,6 +88,9 @@ internal class Transfer(
   val server: ServerCopy? = null,
 ) {
   val cut = clipboard.mode == ClipboardMode.Cut
+  val destinationToken = SettingsStore.get(context).destinationToken?.takeIf {
+    recovery == null && server?.retry != true && (plan == null || plan.destinationToken == it)
+  }
   val scheduled = plan?.retry?.scheduled == true
   val speed = Speed(plan?.limits ?: CopyLimits.defaults(context))
   val canParallel = MutableStateFlow(false)
@@ -561,9 +564,9 @@ class TransferService : Service() {
           updates.cancel()
           release()
         }
-        if (result.pastedCount > 0 && transfer.device?.importing != false &&
+        if (result.pastedCount > 0 && transfer.device?.importing != false && transfer.device?.fresh != false &&
           (transfer.server == null || transfer.server.localTarget != null)) {
-          SettingsStore.get(applicationContext).destination(transfer.destination.path)
+          SettingsStore.get(applicationContext).destination(transfer.destination.path, transfer.destinationToken)
         }
         val shortage = transfer.shortage
         if (shortage != null) {

@@ -119,18 +119,24 @@ internal fun Destination(
   val destinations by settings.destinations.collectAsState()
   val hidden by settings.hidden.collectAsState()
   val blocked = remember(transfer, path) { transfer?.blocked(path) }
-  val tabs = LocalTabs.current?.entries.orEmpty().map { it.path ?: root.path }
-  val shortcuts by produceState<Map<Int, List<File>>>(emptyMap(), transfer, tabs, bookmarks, destinations, hidden) {
-    if (transfer == null) return@produceState
+  val tabs = LocalTabs.current?.let { manager ->
+    manager.entries.filter(manager::suggested).map { it.path ?: root.path }
+  }.orEmpty()
+  val paused by settings.paused.collectAsState()
+  val shortcuts by produceState<Map<Int, List<File>>>(emptyMap(), transfer, tabs, bookmarks, destinations, hidden, paused, source) {
+    val frequent = destinations.groupingBy { it }.eachCount().filterValues { it > 1 }
     val groups = mapOf(
-      R.string.tabs to tabs,
-      R.string.bookmarks to bookmarks,
-      R.string.destination_recent to (destinations + settings.opened),
+      R.string.tabs to if (transfer == null) emptyList() else tabs,
+      R.string.bookmarks to if (transfer == null) emptyList() else bookmarks,
+      R.string.destination_frequent to if (settings.recording && !source)
+        frequent.keys.sortedByDescending { frequent[it] }.take(5) else emptyList(),
+      R.string.destination_recent to if (settings.recording && !source)
+        destinations.distinct().take(12) + settings.opened else emptyList(),
     )
     value = withContext(Dispatchers.IO) {
       groups.mapValues { (_, paths) ->
         paths.distinct().map(::File).filter { file ->
-          (hidden || !file.path.contains("/.")) && transfer.blocked(file.path) == null &&
+          (hidden || !file.path.contains("/.")) && transfer?.blocked(file.path) == null &&
             runCatching { file.available(root) }.getOrDefault(false)
         }
       }

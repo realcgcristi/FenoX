@@ -647,16 +647,30 @@ class SettingsStore private constructor(context: Context) {
 
   fun clearOpened() {
     opened = emptyList()
+    prefs.edit { remove("recent_destinations") }
+    _destinations.value = emptyList()
+    positions.clear()
+    cleared++
+    persist()
+    runCatching {
+      val rows = JSONArray(tabs)
+      for (i in 0 until rows.length()) {
+        val row = rows.getJSONObject(i)
+        for (key in listOf("index", "offset", "anchor")) row.remove(key)
+      }
+      tabs = rows.toString()
+    }
   }
 
   private val _destinations = MutableStateFlow(readList("recent_destinations"))
   internal val destinations = _destinations.asStateFlow()
+  internal val destinationToken get() = cleared.takeIf { recording }
 
-  internal fun destination(path: String) {
-    if (!recording) return
+  internal fun destination(path: String, token: Int?) {
+    if (token == null || token != destinationToken) return
     val current = _destinations.value
-    if (!path.startsWith('/') || path.contains("/.") || path == current.firstOrNull()) return
-    val next = (listOf(path) + (current - path)).take(12)
+    if (!path.startsWith('/') || path.contains("/.")) return
+    val next = (listOf(path) + current).take(40)
     prefs.edit { putString("recent_destinations", JSONArray(next).toString()) }
     _destinations.value = next
   }
@@ -762,7 +776,7 @@ class SettingsStore private constructor(context: Context) {
       buildList {
         for (index in 0 until array.length()) {
           val path = array.optString(index)
-          if (key == "wii_channels" || (path.isNotEmpty() && path !in this)) add(path)
+          if (key == "wii_channels" || (path.isNotEmpty() && (key == "recent_destinations" || path !in this))) add(path)
         }
       }
     }.getOrDefault(emptyList())

@@ -101,6 +101,7 @@ internal class PastePlan(
 ) {
   var limits: CopyLimits? = null
   var budget: Budget? = null
+  var destinationToken: Int? = null
   val paths = entries.map { it.source.path }
   val bySource = entries.associateBy { it.source.path }
 }
