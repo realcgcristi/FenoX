@@ -24,18 +24,19 @@ class TagProvider : DocumentsProvider() {
   override fun onCreate() = true
 
   private fun folders(): List<Tag> = if (FileRepository(app).hasStorageAccess()) {
-    store.all.value.filter { it.picker != null }
+    store.all.value.filter { it.picker != null } + Picker.folders(app)
   } else emptyList()
 
   override fun queryRoots(projection: Array<out String>?): MatrixCursor {
     val cursor = MatrixCursor(projection ?: roots)
     cursor.setNotificationUri(app.contentResolver, Documents.buildRootsUri(authority))
-    if (folders().isNotEmpty()) cursor.addRow(cursor.columnNames.map { column ->
+    val exposed = folders()
+    if (exposed.isNotEmpty()) cursor.addRow(cursor.columnNames.map { column ->
       when (column) {
         Root.COLUMN_ROOT_ID, Root.COLUMN_DOCUMENT_ID -> ROOT
         Root.COLUMN_ICON -> R.mipmap.ic_launcher
         Root.COLUMN_TITLE -> app.getString(R.string.app_name)
-        Root.COLUMN_SUMMARY -> app.getString(R.string.tags)
+        Root.COLUMN_SUMMARY -> exposed.take(3).joinToString(" · ") { it.name }
         Root.COLUMN_MIME_TYPES -> "*/*"
         Root.COLUMN_FLAGS -> Root.FLAG_LOCAL_ONLY
         else -> null
@@ -65,7 +66,7 @@ class TagProvider : DocumentsProvider() {
   private fun resolve(id: String, folders: List<Tag>): Pair<String, StructStat> {
     for (tag in folders) {
       val file = tag.picker?.files?.entries?.find { it.value.id == id } ?: continue
-      val stat = tagged(file.key) ?: break
+      val stat = Picker.stat(app, tag.id, file.key) ?: break
       if (file.key in tag.paths && stat.stamp() == file.value.stamp) return file.key to stat
       break
     }
@@ -102,15 +103,17 @@ class TagProvider : DocumentsProvider() {
     } else {
       val tag = tags.find { it.picker?.id == parentDocumentId } ?: throw FileNotFoundException()
       val previous = checkNotNull(tag.picker).files
+      val frozen = tag.id.startsWith("offline:") || tag.id.startsWith("shelf:")
       val files = mutableMapOf<String, TaggedFile>()
       for (path in tag.paths) {
-        val stat = tagged(path) ?: continue
+        val stat = Picker.stat(app, tag.id, path) ?: continue
         val stamp = stat.stamp()
+        if (frozen && previous[path]?.stamp != stamp) continue
         val file = previous[path]?.takeIf { it.stamp == stamp } ?: TaggedFile(UUID.randomUUID().toString(), stamp)
         files[path] = file
         cursor.document(file.id, File(path).name, stat)
       }
-      if (!store.bind(tag, files)) throw FileNotFoundException()
+      if (!frozen && !store.bind(tag, files)) throw FileNotFoundException()
     }
     cursor.setNotificationUri(app.contentResolver, Documents.buildChildDocumentsUri(authority, parentDocumentId))
     return cursor
