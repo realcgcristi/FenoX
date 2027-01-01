@@ -227,6 +227,14 @@ internal suspend fun splitPdf(
   return save(context, folder, name, pages, listOf(0 until after, after..pages.lastIndex), overlay, progress)
 }
 
+internal suspend fun exportRanges(
+  context: Context, source: File, pages: Int, ranges: List<IntRange>, progress: (Int) -> Unit,
+): List<File> {
+  require(ranges.isNotEmpty() && ranges.all { !it.isEmpty() && it.first >= 0 && it.last < pages })
+  return save(context, checkNotNull(source.parentFile), source.name, List(pages) { PdfPage(source, it) },
+    ranges, { _, _, _ -> null }, progress)
+}
+
 private suspend fun save(
   context: Context, folder: File, name: String, pages: List<PdfPage>, parts: List<IntRange>,
   overlay: Overlay, progress: (Int) -> Unit, keepForms: Boolean = false,
