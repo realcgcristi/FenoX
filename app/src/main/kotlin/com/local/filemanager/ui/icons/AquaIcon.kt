@@ -24,6 +24,11 @@ internal fun AquaIcon(name: String, modifier: Modifier) {
     ConsoleIcon(console, name, modifier)
     return
   }
+  AppleIcon(name, modifier)
+}
+
+@Composable
+internal fun AppleIcon(name: String, modifier: Modifier) {
   val art = when (name) {
     "drive" -> R.drawable.aqua_drive
     "storage" -> R.drawable.aqua_storage
