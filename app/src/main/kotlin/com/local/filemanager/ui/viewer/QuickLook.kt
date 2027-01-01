@@ -31,6 +31,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -54,6 +55,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -64,11 +66,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -82,7 +91,10 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogWindowProvider
 import com.local.filemanager.ui.home.WindowDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
@@ -184,11 +196,11 @@ fun QuickLook(
   var closing by remember { mutableStateOf(false) }
   var sharing by remember { mutableStateOf(false) }
   val ready = !closing && !sharing && !pager.isScrollInProgress
-  LaunchedEffect(closing, motion) {
-    if (motion) progress.animateTo(if (closing) 0f else 1f, tween(if (closing) 180 else 300))
-    if (closing) onDismiss()
-  }
   val bounds = origin?.takeIf { !it.isEmpty && entry.path == start }
+  val edge = origin?.let { maxOf(it.width, it.height).roundToInt().coerceIn(1, 512) }
+  val sample = remember(motion, bounds, entry) {
+    if (motion && bounds != null && edge != null) ThumbnailLoader.cached(ThumbnailLoader.cacheKey(entry, edge)) else null
+  }
   val title = stringResource(R.string.quick_look)
   val aero = LocalAero.current
   val aqua = LocalAqua.current
@@ -206,6 +218,17 @@ fun QuickLook(
     return
   }
   PreviewWindow({ closing = true }) {
+    val view = LocalView.current
+    SideEffect {
+      val window = (view.parent as? DialogWindowProvider)?.window
+      if (window != null && window.attributes.windowAnimations != 0) window.setWindowAnimations(0)
+    }
+    var offset by remember { mutableStateOf<Offset?>(null) }
+    val measured = offset != null
+    LaunchedEffect(closing, motion, measured) {
+      if (motion && measured) progress.animateTo(if (closing) 0f else 1f, tween(if (closing) 180 else 300))
+      if (closing) onDismiss()
+    }
     val frame = if (aqua) Modifier.safeDrawingPadding().padding(7.dp) else Modifier
     Surface(
       color = when {
@@ -214,19 +237,44 @@ fun QuickLook(
         else -> MaterialTheme.colorScheme.surface
       },
       contentColor = if (xmb || aqua) Color.White else MaterialTheme.colorScheme.onSurface,
-      modifier = Modifier.fillMaxSize().then(frame).semantics { paneTitle = title }.graphicsLayer {
-        val remaining = 1f - progress.value
-        val initial = if (bounds == null) 0.9f else minOf(bounds.width / size.width, bounds.height / size.height)
-        scaleX = 1f - (1f - initial) * remaining
-        scaleY = scaleX
-        if (bounds != null) {
-          translationX = (bounds.center.x - size.width / 2f) * remaining
-          translationY = (bounds.center.y - size.height / 2f) * remaining
-        }
-        alpha = (progress.value * 3f).coerceAtMost(1f)
-        shape = if (aqua) glassPanel else RoundedCornerShape(((if (aero || xmb) 5f else 36f) * remaining).dp)
-        clip = true
-      }.then(if (aqua) Modifier.border(1.dp, Color.White.copy(.36f), glassPanel) else Modifier),
+      modifier = Modifier.fillMaxSize().then(frame).semantics { paneTitle = title }
+        .onPlaced { offset = it.positionInWindow() }.graphicsLayer {
+          val t = progress.value
+          val remaining = 1f - t
+          val initial = if (bounds == null) .9f else maxOf(bounds.width / size.width, bounds.height / size.height)
+          scaleX = initial * remaining + t
+          scaleY = scaleX
+          if (bounds != null) {
+            val center = bounds.center - (offset ?: Offset.Zero)
+            translationX = (center.x - size.width / 2f) * remaining
+            translationY = (center.y - size.height / 2f) * remaining
+          }
+          alpha = (t * if (bounds == null) 3f else 8f).coerceAtMost(1f)
+          shape = if (bounds != null && remaining > 0f) {
+            val w = (bounds.width * remaining + size.width * t) / scaleX
+            val h = (bounds.height * remaining + size.height * t) / scaleY
+            val radius = ((if (aero || xmb || aqua) 2.dp else 14.dp).toPx() * remaining +
+              (if (aqua) 10.dp.toPx() * t else 0f)) / scaleX
+            GenericShape { area, _ ->
+              val x = (area.width - w) / 2f
+              val y = (area.height - h) / 2f
+              addRoundRect(RoundRect(Rect(x, y, x + w, y + h), CornerRadius(radius)))
+            }
+          } else if (aqua) glassPanel else RoundedCornerShape(((if (aero || xmb) 5f else 36f) * remaining).dp)
+          clip = true
+        }.drawWithContent {
+          drawContent()
+          if (sample == null || bounds == null || progress.value >= .7f) return@drawWithContent
+          val t = progress.value
+          val initial = maxOf(bounds.width / size.width, bounds.height / size.height)
+          val crop = maxOf(bounds.width / sample.width, bounds.height / sample.height)
+          val fit = minOf(size.width / sample.width, size.height / sample.height)
+          val zoom = (crop * (1f - t) + fit * t) / (initial * (1f - t) + t)
+          val w = (sample.width * zoom).roundToInt()
+          val h = (sample.height * zoom).roundToInt()
+          drawImage(sample, dstOffset = IntOffset((size.width.toInt() - w) / 2, (size.height.toInt() - h) / 2),
+            dstSize = IntSize(w, h), alpha = 1f - t / .7f)
+        }.then(if (aqua) Modifier.border(1.dp, Color.White.copy(.36f), glassPanel) else Modifier),
     ) {
       val insets = if (aero) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
         else Modifier.safeDrawingPadding()
@@ -299,7 +347,7 @@ fun QuickLook(
               alpha = 1f - distance * 0.35f
             }) {
               if (archive == null) {
-                Preview(files[page], origin?.width?.roundToInt()?.coerceIn(1, 512), active = page == index && ready)
+                Preview(files[page], edge, active = page == index && ready)
                 if (candidates.size >= 2 && page == index && comparableFile(entry)) {
                   IconButton({ comparing = true }, Modifier.align(Alignment.TopStart).padding(12.dp)
                     .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape), enabled = ready) {

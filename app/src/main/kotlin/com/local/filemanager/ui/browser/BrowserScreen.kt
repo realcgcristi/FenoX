@@ -877,6 +877,11 @@ internal fun BrowserContent(
 ) {
   var preview by rememberSaveable(state.path) { mutableStateOf<String?>(null) }
   var origin by remember { mutableStateOf<Rect?>(null) }
+  val thumbnails = remember(state.path) { mutableMapOf<String, LayoutCoordinates>() }
+  fun inspect(entry: FileEntry) {
+    origin = thumbnails[entry.path]?.takeIf { it.isAttached }?.boundsInWindow()
+    preview = entry.path
+  }
   preview?.let { start ->
     if (state.entries.isNotEmpty() || !state.loading && !state.searching) QuickLook(
       entries = state.entries,
@@ -1103,12 +1108,12 @@ internal fun BrowserContent(
     val entry = if (selectionMode) selectedEntries.singleOrNull() else state.entries.getOrNull(focusIndex)
       ?: state.entries.asSequence().drop(index).firstOrNull { !it.isDirectory }
     if (entry == null || entry.isDirectory) return
-    origin = null
-    preview = entry.path
+    inspect(entry)
   }
+  val latest by rememberUpdatedState(state)
   fun fileTools() {
     panel { close ->
-      FileTools(state, onOpenPath, onChoose, close)
+      FileTools(latest, onOpenPath, onChoose, close)
     }
   }
   val revealVersion = LocalReveal.current
@@ -1959,10 +1964,8 @@ internal fun BrowserContent(
                   }
                 },
                 onSelect = { onToggleEntry(entry.path) },
-                onQuickLook = {
-                  origin = it
-                  preview = entry.path
-                },
+                thumbnails = thumbnails,
+                onQuickLook = { inspect(entry) },
               )
             }
           }
@@ -2977,9 +2980,10 @@ private fun FileRow(
   selectionMode: Boolean,
   onClick: () -> Unit,
   onSelect: () -> Unit,
-  onQuickLook: (Rect?) -> Unit,
+  thumbnails: MutableMap<String, LayoutCoordinates>,
+  onQuickLook: () -> Unit,
 ) {
-  val label = stringResource(if (selected) R.string.deselect_item else R.string.select_item)
+  val label = stringResource(R.string.dual_select, stringResource(if (selected) R.string.deselect_item else R.string.select_item), entry.name)
   val dots = LocalDots.current
   val metro = LocalMetro.current
   val aero = LocalAero.current
@@ -3090,18 +3094,23 @@ private fun FileRow(
         else FolderThumbnail(folder, size, badgeFor(entry.name))
       }
     } else {
-      var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
-      val label = stringResource(R.string.quick_look) + " · " + entry.name
-      val preview = if (enabled && !selectionMode && !grid) {
-        Modifier.onGloballyPositioned { coordinates = it }
-          .semantics { contentDescription = label }
-          .clip(RoundedCornerShape(if (metro || xmb) 0.dp else if (aero || aqua) 2.dp else 14.dp))
-          .clickable(role = Role.Button) {
-            onQuickLook(coordinates?.takeIf { it.isAttached }?.boundsInWindow())
-          }
-      } else Modifier
+      DisposableEffect(thumbnails, entry.path) { onDispose { thumbnails.remove(entry.path) } }
       val frame = if (grid) icon.fillMaxSize() else icon.size(if (metro || xmb) side else if (compact) 34.dp else 44.dp)
-      Thumbnail(entry, frame.then(preview))
+      val anchor = frame.onGloballyPositioned { thumbnails[entry.path] = it }
+      if (selectionMode || !enabled) Thumbnail(entry, anchor)
+      else {
+        val label = stringResource(R.string.quick_look) + " · " + entry.name
+        if (grid) Box(Modifier.fillMaxSize()) {
+          Thumbnail(entry, anchor)
+          Box(Modifier.align(Alignment.TopEnd).padding(2.dp).size(28.dp).clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surface.copy(.92f))
+            .clickable(role = Role.Button, onClick = onQuickLook), contentAlignment = Alignment.Center) {
+            Icon(Icons.Rounded.Visibility, label, Modifier.size(18.dp), MaterialTheme.colorScheme.onSurface)
+          }
+        } else Thumbnail(entry, anchor.semantics { contentDescription = label }
+          .clip(RoundedCornerShape(if (metro || xmb) 0.dp else if (aero || aqua) 2.dp else 14.dp))
+          .clickable(role = Role.Button, onClick = onQuickLook))
+      }
     }
   }
 
