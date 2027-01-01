@@ -16,10 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SheetValue
+import com.local.filemanager.ui.theme.WindowSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -35,7 +33,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.local.filemanager.ui.theme.FmTextPrimary
 import com.local.filemanager.ui.theme.AeroDialog
 import com.local.filemanager.ui.theme.AquaSheet
 import com.local.filemanager.ui.theme.LocalAqua
@@ -64,14 +61,7 @@ internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composab
     AeroDialog(title, dismiss, content = content)
     return
   }
-  val shape = if (LocalMetro.current) RoundedCornerShape(0.dp) else RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
-  ModalBottomSheet(
-    onDismissRequest = dismiss,
-    sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
-    shape = shape,
-    containerColor = if (LocalMetro.current) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow,
-    contentColor = FmTextPrimary,
-  ) {
+  WindowSheet(dismiss) {
     Column(
       Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
       verticalArrangement = Arrangement.spacedBy(3.dp),

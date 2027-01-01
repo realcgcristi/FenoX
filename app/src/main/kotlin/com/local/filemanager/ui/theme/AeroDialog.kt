@@ -36,6 +36,7 @@ internal fun AeroDialog(
   icon: String = "Folder",
   enabled: Boolean = true,
   buttons: (@Composable () -> Unit)? = null,
+  scrollable: Boolean = true,
   content: @Composable ColumnScope.() -> Unit,
 ) {
   Dialog(
@@ -75,7 +76,7 @@ internal fun AeroDialog(
         Column(Modifier.weight(1f, fill = false).fillMaxWidth().padding(start = 5.dp, end = 5.dp, bottom = 5.dp)
           .border(1.dp, colors.outlineVariant)) {
           Column(Modifier.weight(1f, fill = false).fillMaxWidth().background(colors.surface.copy(opacity))
-            .verticalScroll(rememberScrollState()).padding(14.dp),
+            .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(3.dp), content = content)
           if (buttons != null) {
             FlowRow(Modifier.fillMaxWidth().aeroPane().padding(horizontal = 12.dp, vertical = 8.dp),

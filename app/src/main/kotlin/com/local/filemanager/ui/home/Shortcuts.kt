@@ -50,9 +50,7 @@ import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.ToolButton as IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SheetValue
-import androidx.compose.material3.rememberBottomSheetState
+import com.local.filemanager.ui.theme.WindowSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -234,10 +232,7 @@ internal fun Customize(shortcuts: Shortcuts, modifier: Modifier = Modifier, comp
     }) { ShortcutList(shortcuts) }
     return
   }
-  ModalBottomSheet(
-    onDismissRequest = { editing = false },
-    sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
-  ) {
+  WindowSheet({ editing = false }) {
     if (LocalAero.current) AeroStrip {
       Text(title, Modifier.weight(1f).padding(start = 16.dp), style = MaterialTheme.typography.titleMedium)
       AeroCommand(R.string.home_reset, { shortcuts.save(HomeLayout()) }, layout != HomeLayout()) {

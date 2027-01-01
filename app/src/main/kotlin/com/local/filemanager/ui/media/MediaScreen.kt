@@ -48,7 +48,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.DropdownMenu
 import com.local.filemanager.ui.theme.MenuEntry as DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material.icons.Icons
@@ -60,7 +59,6 @@ import com.local.filemanager.ui.theme.LoadingBar
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Scaffold
 import com.local.filemanager.ui.theme.Notice as SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -127,7 +125,6 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.local.filemanager.R
-import com.local.filemanager.ui.theme.popup
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.MediaBucket
 import com.local.filemanager.data.MediaItem
@@ -175,7 +172,6 @@ import com.local.filemanager.ui.theme.LocalDots
 import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.LocalMetro
 import com.local.filemanager.ui.theme.LocalXmb
-import com.local.filemanager.ui.theme.Options
 import com.local.filemanager.ui.theme.PromptKey
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.xmbMotion
@@ -460,18 +456,8 @@ internal fun MediaContent(
     grid.requestScrollToItem(item.index, shift.roundToInt() - item.offset.y)
   }
   @Composable
-  fun menu(open: Boolean, close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    if (xmb) {
-      if (open) Options(close, content)
-    } else if (aqua) ActionMenu(open, close, content)
-    else DropdownMenu(
-      expanded = open, onDismissRequest = close,
-      modifier = Modifier.popup(MenuDefaults.shape), containerColor = MenuDefaults.containerColor.panel(), content = content,
-    )
-  }
-  @Composable
   fun order() {
-    menu(sortExpanded, { sortExpanded = false }) {
+    ActionMenu(sortExpanded, { sortExpanded = false }) {
       sortOptions.forEach { option ->
         DropdownMenuItem(
           text = { Text(stringResource(sortLabelRes(option))) },
@@ -487,7 +473,7 @@ internal fun MediaContent(
   }
   @Composable
   fun options() {
-    menu(moreExpanded, { moreExpanded = false }) {
+    ActionMenu(moreExpanded, { moreExpanded = false }) {
       if (xmb) {
         DropdownMenuItem(text = { Text(stringResource(R.string.sort)) }, onClick = {
           moreExpanded = false

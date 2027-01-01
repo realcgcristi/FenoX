@@ -23,15 +23,13 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.local.filemanager.ui.theme.ScopeButton as FilterChip
 import com.local.filemanager.ui.theme.Meter as LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import com.local.filemanager.ui.theme.WindowSheet
 import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import com.local.filemanager.ui.theme.PearlButton as TextButton
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -354,9 +352,5 @@ private fun BatchSheet(
   }
   if (aqua) {
     AquaWindow({ if (!busy) dismiss() }, { Text(stringResource(R.string.batch_title)) }) { content() }
-  } else ModalBottomSheet(
-    onDismissRequest = { if (!busy) dismiss() },
-    sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
-    containerColor = colors.surfaceContainerLow,
-  ) { content() }
+  } else WindowSheet({ if (!busy) dismiss() }) { content() }
 }

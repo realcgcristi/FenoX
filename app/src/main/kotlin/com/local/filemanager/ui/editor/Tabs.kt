@@ -14,7 +14,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.VerticalSplit
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import com.local.filemanager.ui.theme.EntryField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -211,8 +211,8 @@ private fun Choose(book: Notebook) {
     PearlButton(dismiss) { Text(stringResource(R.string.rename_cancel)) }
   }, title = { Text(stringResource(R.string.editor_add)) }, text = {
     Column {
-      OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
-        placeholder = { Text(stringResource(R.string.search_hint)) })
+      EntryField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
+        label = { Text(stringResource(R.string.search_hint)) })
       if (choices.isNullOrEmpty()) Text(stringResource(if (choices == null) R.string.loading else R.string.search_no_match),
         Modifier.padding(12.dp))
       else LazyColumn(Modifier.heightIn(max = 375.dp)) {

@@ -331,6 +331,9 @@ internal fun BorderButton(
   contentPadding: PaddingValues = ButtonDefaults.ContentPadding, content: @Composable RowScope.() -> Unit,
 ) {
   if (LocalAqua.current) AquaButton(onClick, modifier, enabled, primary = false, content = content)
+  else if (LocalAero.current || LocalMetro.current) ActionButton(onClick, modifier, enabled, content)
+  else if (LocalGlass.current) Button(onClick, modifier.crystal(), enabled, contentPadding = contentPadding,
+    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.primary), content = content)
   else OutlinedButton(onClick, modifier, enabled, contentPadding = contentPadding, content = content)
 }
 
@@ -647,15 +650,27 @@ private fun FieldFrame(
 ) {
   val scheme = MaterialTheme.colorScheme
   val focused by source.collectIsFocusedAsState()
-  val line = if (invalid) scheme.error else if (focused) scheme.primary else scheme.outline
-  val shape = RoundedCornerShape(LocalConsole.current?.radius()?.coerceAtMost(14.dp) ?: 4.dp)
+  val glass = LocalGlass.current
+  val line = when {
+    invalid -> scheme.error
+    focused -> scheme.primary
+    glass -> Color.Transparent
+    else -> scheme.outline
+  }
+  val shape = RoundedCornerShape(when {
+    glass -> 14.dp
+    LocalMetro.current -> 0.dp
+    LocalAero.current -> 2.dp
+    else -> LocalConsole.current?.radius()?.coerceAtMost(14.dp) ?: 4.dp
+  })
+  val fill = if (glass) scheme.surfaceContainerHighest.copy(.66f) else scheme.surface
   val caption = if (invalid) scheme.error else scheme.onSurfaceVariant
   Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
     if (label != null) CompositionLocalProvider(LocalContentColor provides caption) {
       ProvideTextStyle(MaterialTheme.typography.labelMedium, label)
     }
-    Row(Modifier.fillMaxWidth().heightIn(min = 45.dp).background(scheme.surface, shape)
-      .border(if (focused) 2.dp else 1.dp, line, shape).padding(horizontal = 10.dp, vertical = 4.dp),
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).background(fill, shape)
+      .border(if (focused && !glass) 2.dp else 1.dp, line, shape).padding(horizontal = 12.dp, vertical = 4.dp),
       horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
       leading?.invoke()
       Box(Modifier.weight(1f)) { input() }
@@ -680,7 +695,7 @@ internal fun EntryField(
   singleLine: Boolean = false, maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE, minLines: Int = 1,
   shape: Shape = OutlinedTextFieldDefaults.shape,
 ) {
-  if (!LocalAqua.current) {
+  if (!LocalAqua.current && !LocalGlass.current && !LocalMetro.current && !LocalAero.current && !LocalXmb.current) {
     OutlinedTextField(value, onValueChange, modifier, enabled, textStyle = textStyle,
       label = label, leadingIcon = leadingIcon, trailingIcon = trailingIcon, suffix = suffix,
       supportingText = supportingText, isError = isError, visualTransformation = visualTransformation,
@@ -704,7 +719,7 @@ internal fun EntryField(
   isError: Boolean, keyboardOptions: KeyboardOptions, keyboardActions: KeyboardActions,
   singleLine: Boolean, colors: TextFieldColors,
 ) {
-  if (!LocalAqua.current) {
+  if (!LocalAqua.current && !LocalGlass.current && !LocalMetro.current && !LocalAero.current && !LocalXmb.current) {
     OutlinedTextField(value, onValueChange, modifier, enabled, textStyle = textStyle, label = label,
       isError = isError, keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
       singleLine = singleLine, colors = colors)
@@ -789,7 +804,28 @@ internal fun PlayerPanel(
     AquaWindow(onDismissRequest, { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) }, {
       AquaButton(onDismissRequest, Modifier, true) { Text(stringResource(R.string.review_done)) }
     }, content = content)
-  } else ModalBottomSheet(onDismissRequest = onDismissRequest, content = content)
+  } else if (LocalAero.current) AeroDialog(title, onDismissRequest, scrollable = false, content = content)
+  else WindowSheet(onDismissRequest, partial = true, content = content)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun WindowSheet(
+  dismiss: () -> Unit, partial: Boolean = false, content: @Composable ColumnScope.() -> Unit,
+) {
+  if (LocalXmb.current) {
+    SidePanel(dismiss, false, content)
+    return
+  }
+  val colors = MaterialTheme.colorScheme
+  val shape = if (LocalMetro.current) RectangleShape else RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+  val states = if (partial) SheetValue.entries.toSet() else setOf(SheetValue.Hidden, SheetValue.Expanded)
+  ModalBottomSheet(
+    onDismissRequest = dismiss, modifier = Modifier.popup(shape), shape = shape,
+    sheetState = rememberBottomSheetState(SheetValue.Hidden, states),
+    containerColor = if (LocalMetro.current) colors.surfaceContainerHigh else colors.surfaceContainerLow.panel(),
+    contentColor = colors.onSurface, content = content,
+  )
 }
 
 @Composable

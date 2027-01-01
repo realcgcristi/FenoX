@@ -212,7 +212,10 @@ internal fun Emblem(icon: ImageVector, modifier: Modifier, glow: Boolean = false
 }
 
 @Composable
-internal fun Options(close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+internal fun Options(close: () -> Unit, content: @Composable ColumnScope.() -> Unit) = SidePanel(close, true, content)
+
+@Composable
+internal fun SidePanel(close: () -> Unit, scrollable: Boolean, content: @Composable ColumnScope.() -> Unit) {
   Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
     DialogBars()
     val sounds = LocalSounds.current
@@ -230,7 +233,7 @@ internal fun Options(close: () -> Unit, content: @Composable ColumnScope.() -> U
         translationX = (if (rtl) -1 else 1) * (1f - open.value) * size.width
         alpha = open.value
       }.background(glass).border(1.dp, Color.White.copy(.24f)).safeDrawingPadding()
-        .verticalScroll(rememberScrollState()).padding(vertical = 18.dp, horizontal = 8.dp),
+        .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(vertical = 18.dp, horizontal = 8.dp),
         verticalArrangement = Arrangement.Center, content = content)
     }
   }
