@@ -1,5 +1,6 @@
 package com.local.filemanager.data
 
+import com.local.filemanager.transfer.stamp
 import java.io.File
 import java.io.FilterInputStream
 import java.io.IOException
@@ -55,14 +56,59 @@ internal class ArchiveLocked(val wrong: Boolean) : IOException()
 internal object Archives {
   private val extensions = listOf(
     ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".tgz", ".tbz", ".tbz2", ".txz",
-    ".zip", ".jar", ".7z", ".gz", ".bz2", ".xz", ".rar", ".7z.001", ".zip.001",
-  )
+    ".zip", ".jar", ".aar", ".apks", ".apkm", ".xapk", ".fxv", ".7z", ".gz", ".bz2", ".xz", ".rar", ".7z.001", ".zip.001",
+  ) + ArchiveFormats.extensions
   private val partial = ConcurrentHashMap.newKeySet<String>()
   const val previewLimit = 32L * 1024 * 1024
   private const val memory = 48 * 1024
   private const val reserve = 16L * 1024 * 1024
 
   fun staging(path: String) = partial.isNotEmpty() && partial.any { path.equals(it, true) || path.startsWith("$it/", true) }
+
+  private var cleared = false
+
+  @Synchronized
+  fun scratch(cache: File): File {
+    val directory = File(cache.canonicalFile, "archive-members")
+    check(directory.canonicalFile == directory && (directory.isDirectory || directory.mkdir()))
+    if (!cleared) {
+      directory.listFiles()?.forEach { old ->
+        if (old.canonicalFile == old && old.name.startsWith("inner-")) {
+          old.listFiles()?.forEach { it.delete() }
+          old.delete()
+        } else if (old.name.startsWith("salvage") && old.name.endsWith(".part")) old.delete()
+      }
+      cleared = true
+    }
+    return directory
+  }
+
+  fun save(parent: File, name: String, directory: Boolean = false, write: (File) -> Unit): File {
+    require(parent.canonicalFile == parent && parent.isDirectory && FileOperations.isValidName(name))
+    val target = FileOperations.uniqueDestination(parent, name, directory)
+    val stage = File(parent, ".fenox-${UUID.randomUUID()}.part")
+    val identity = stamp(parent.path, true) ?: throw ArchiveChanged()
+    check(if (directory) stage.mkdir() else stage.createNewFile())
+    val owner = stamp(stage.path, true) ?: throw ArchiveChanged()
+    fun owned() = stage.canonicalFile == stage && stamp(stage.path, true) == owner &&
+      parent.canonicalFile == parent && stamp(parent.path, true) == identity
+    var committed = false
+    partial.add(stage.path)
+    try {
+      write(stage)
+      Trash.transfer(stage, target, directory, ::owned)
+      committed = true
+      return target
+    } finally {
+      if (!committed) runCatching {
+        if (owned()) {
+          if (directory) stage.listFiles()?.forEach { it.delete() }
+          stage.delete()
+        }
+      }
+      partial.remove(stage.path)
+    }
+  }
 
   fun suffix(name: String): String = extensions.firstOrNull { name.endsWith(it, true) }.orEmpty()
 
@@ -283,7 +329,8 @@ internal object Archives {
       return path.takeIf { include(it, folder, if (folder) 0 else bytes) }
     }
     when (val type = volumes.type) {
-      ".zip", ".jar", ".zip.001" -> try {
+      in ArchiveFormats.extensions -> ArchiveFormats.read(file, type, checkpoint, ::entry, consume)
+      ".zip", ".jar", ".aar", ".apks", ".apkm", ".xapk", ".zip.001" -> try {
         ZipFile(file, password).use { zip ->
           val headers = zip.fileHeaders
           require(headers.size <= 50_000)
@@ -323,6 +370,7 @@ internal object Archives {
       "" -> throw IOException()
       else -> file.inputStream().buffered().use { input ->
         val stream = when {
+          type == ".fxv" -> Portable.open(input, password)
           type.endsWith("gz") -> GZIPInputStream(input)
           type.endsWith("xz") -> XZInputStream(input, memory)
           type.endsWith("bz2") || type == ".tbz" -> BZip2CompressorInputStream(input, true)
