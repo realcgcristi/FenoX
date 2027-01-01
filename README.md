@@ -156,6 +156,27 @@ FenoX follows your phone's language. want to use a different one? go to settings
   <a href=".github/screenshots/newton-extras.webp"><img src=".github/screenshots/newton-extras.webp" width="31%" alt="Extras in dark mode"></a>
 </p>
 
+<p align="center"><b>beos tracker</b></p>
+<p align="center">
+  <a href=".github/screenshots/beos-home.webp"><img src=".github/screenshots/beos-home.webp" width="31%" alt="BeOS desktop with the Deskbar"></a>
+  <a href=".github/screenshots/beos-downloads.webp"><img src=".github/screenshots/beos-downloads.webp" width="31%" alt="Tracker window showing Downloads"></a>
+  <a href=".github/screenshots/beos-window.webp"><img src=".github/screenshots/beos-window.webp" width="31%" alt="New folder window with a yellow title tab"></a>
+</p>
+
+<p align="center"><b>nokia n95</b></p>
+<p align="center">
+  <a href=".github/screenshots/s60-home.webp"><img src=".github/screenshots/s60-home.webp" width="31%" alt="Nokia N95 menu and softkeys"></a>
+  <a href=".github/screenshots/s60-options.webp"><img src=".github/screenshots/s60-options.webp" width="31%" alt="S60 file options"></a>
+  <a href=".github/screenshots/s60-music.webp"><img src=".github/screenshots/s60-music.webp" width="31%" alt="S60 music player"></a>
+</p>
+
+<p align="center"><b>windows mobile 6.5</b></p>
+<p align="center">
+  <a href=".github/screenshots/mobile65-home.webp"><img src=".github/screenshots/mobile65-home.webp" width="31%" alt="Windows Mobile Today screen with the storage clock"></a>
+  <a href=".github/screenshots/mobile65-start.webp"><img src=".github/screenshots/mobile65-start.webp" width="31%" alt="Windows Mobile Start menu"></a>
+  <a href=".github/screenshots/mobile65-menu.webp"><img src=".github/screenshots/mobile65-menu.webp" width="31%" alt="File Explorer softkey menu in Downloads"></a>
+</p>
+
 ## stuff you can do
 
 - open a folder, tap the three dots > file tools > wi-fi drop folder. scan the code on another device and approve each file on your phone. use a trusted network, it's plain http
@@ -298,7 +319,7 @@ aqua is inspired by mac os x snow leopard and uses icons from the public domain 
 
 xmb is an unofficial playstation 3 theme with icons from [MaXMB](https://github.com/MaxiBono/MaXMB/tree/21ce8082bb941719fd82c1bd666d065cb6869208/src/assets/icons)
 
-offline photo search uses a [small tensorflow lite build](app/src/main/cpp) with the three operations the bundled model needs. [licenses](app/src/main/assets/licenses/Photo.txt)
+offline photo search uses [mobilenet v1 and imagenet labels](https://github.com/google-coral/test_data/tree/104342d2d3480b3e66203073dac24f4e2dbb4c41) with a [small tensorflow lite build](app/src/main/cpp). [licenses](app/src/main/assets/licenses/Photo.txt)
 
 audio playback uses [media3](https://github.com/androidx/media) and, when available, [put.io’s ffmpeg decoder](https://github.com/putdotio/media3-ffmpeg-decoder). ffmpeg is licensed under the lgpl. the apk includes the notices in `META-INF/media3-ffmpeg-decoder/`. [matching source and rebuild instructions](https://repo.maven.apache.org/maven2/io/put/media3-ffmpeg-decoder/1.11.2+1/media3-ffmpeg-decoder-1.11.2+1-ffmpeg-source.tar.xz)
 
