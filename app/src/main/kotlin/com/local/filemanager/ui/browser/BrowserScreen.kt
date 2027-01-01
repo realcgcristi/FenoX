@@ -486,7 +486,7 @@ internal fun BrowserScreen(
       onReset = viewModel::reset,
       onOpenFile = { entry ->
         SettingsStore.get(context).visit(entry.path)
-        scope.openFile(entry, state.entries, onEdit, onPreview, onPlayVideo, onPlayAudio, onArchive, ::open)
+        if (!context.preferred(entry.path)) scope.openFile(entry, state.entries, onEdit, onPreview, onPlayVideo, onPlayAudio, onArchive, ::open)
       },
       onEdit = {
         viewModel.clearSelection()
@@ -561,6 +561,7 @@ internal fun CoroutineScope.openFile(
     }
     return
   }
+  if (com.local.filemanager.ui.viewer.readableDocument(entry.name)) return onPreview(entry.path)
   if (Archives.suffix(entry.name).isNotEmpty()) return onArchive(entry.path)
   when (fileKindFor(entry.name)) {
     FileKind.Video -> launch {
@@ -1035,6 +1036,7 @@ internal fun BrowserContent(
   var pane by rememberSaveable { mutableStateOf(false) }
   var importing by remember { mutableStateOf(false) }
   val drop = imports(state.path, writable && !selectionMode && !searchActive, importing) { importing = false }
+    .then(if (writable && !searchActive) Modifier.landing(state.path) else Modifier)
   val screen = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
   val split = screen >= 680 * scale
   val side = if (split && pane && state.hasAccess && !state.loading && !searchActive) (screen / 3).dp else 0.dp
@@ -1078,13 +1080,22 @@ internal fun BrowserContent(
     origin = null
     preview = entry.path
   }
+  val revealVersion = LocalReveal.current
   if (commands) Commands(tabs, store, onOpenPath, { commands = false }) {
     val single = selectedEntries.singleOrNull()
+    val folder = single?.takeIf { it.isDirectory }?.path ?: state.path
+    if (com.local.filemanager.ui.viewer.repository(File(folder))) {
+      add(R.string.git_open) { panel { close -> com.local.filemanager.ui.viewer.Repository(File(folder), close) } }
+    }
+    if (!secret) add(R.string.snapshot_title) { panel { close -> Versions(folder, revealVersion, close) } }
     if (selectedEntries.isNotEmpty()) {
       if (writable) {
         add(R.string.action_rename) { single?.let(onStartRename) ?: onBatch() }
         add(R.string.action_copy, onCopySelected)
         add(R.string.action_cut, onCutSelected)
+      }
+      if (!secret) add(R.string.shelf_add) {
+        panel { close -> Shelf(selectedEntries.map { it.path }, revealVersion, close) }
       }
       add(R.string.action_properties, onShowProperties)
       if (selectedEntries.none { it.isDirectory }) add(R.string.action_share, onShareSelected)
@@ -1189,7 +1200,7 @@ internal fun BrowserContent(
 
   val path = @Composable {
     if (aqua) FinderToolbar(
-      previous ?: onBack, next, grid, covers, { searchActive = true },
+      state.folderName, previous ?: onBack, next, grid, covers, { searchActive = true },
     ) { icons, flow ->
       covers = flow
       if (grid != icons) onToggleGrid()
@@ -1829,7 +1840,9 @@ internal fun BrowserContent(
                 androidx.compose.runtime.derivedStateOf { list.firstVisibleItemIndex == index + if (hint) 1 else 0 }
               }.value
               FileRow(
-                desktop = if (!writable || ancestor != null) Modifier else Modifier.mouse(
+                desktop = if (!writable || ancestor != null) Modifier else Modifier
+                  .then(if (entry.isDirectory) Modifier.landing(entry.path) { onOpenPath(entry.path) } else Modifier)
+                  .mouse(
                   focus = { focusIndex = index }, range = { extend(index) },
                   toggle = {
                     extent = -1
@@ -2024,6 +2037,7 @@ private fun BrowserBar(
   navigationIcon: @Composable () -> Unit,
   actions: @Composable RowScope.() -> Unit,
 ) {
+  if (LocalConsole.current.windowed) return WindowBar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   if (LocalAqua.current) {
     val console = LocalConsole.current
     val top = when (console) {
@@ -2035,14 +2049,6 @@ private fun BrowserBar(
     }
     Column(Modifier.fillMaxWidth().background(top).statusBarsPadding()) {
       if (console == null || console == Style.Vita) AquaTitle(folder)
-      if (console?.classic == true && !selecting && !searching) {
-        AquaTitle {
-          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            if (console == Style.Luna) com.local.filemanager.ui.home.LunaIcon("folder", 23.dp)
-            Text(folder, maxLines = 1, overflow = TextOverflow.Ellipsis)
-          }
-        }
-      }
       if (!selecting && !searching) path()
       AquaBar {
         if (searching || selecting) {
@@ -2146,9 +2152,8 @@ private fun SelectionTitle(files: List<FileEntry>, review: () -> Unit) {
   val metro = LocalMetro.current
   val available = count > 0
   Row(
-    Modifier.outbound(files).then(if (metro) Modifier.widthIn(max = 140.dp) else Modifier)
-      .heightIn(min = 48.dp)
-      .clickable(enabled = available, role = Role.Button, onClickLabel = stringResource(R.string.selection_review), onClick = review),
+    Modifier.outbound(files, review).then(if (metro) Modifier.widthIn(max = 140.dp) else Modifier)
+      .heightIn(min = 48.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Box(Modifier.weight(1f, fill = false)) {
@@ -2280,7 +2285,7 @@ private fun SelectionActionBar(
             onClick = { run(onRename) },
           )
           TagOption(selectedEntries.map { it.path }) { expanded = false }
-          if (canShare && selectedEntries.size == 2) {
+          if (canShare && selectedEntries.size == 2 && !com.local.filemanager.ui.viewer.comparableFiles(selectedEntries)) {
             CompareOption(File(selectedEntries[0].path), File(selectedEntries[1].path)) { expanded = false }
           }
           if (canShare) SheetAction(
@@ -2775,7 +2780,7 @@ private fun BreadcrumbBar(
         }
         if (index != 0 || (!LocalGlass.current && !dots)) ChevronRightGlyph(tint = FmTextSecondary)
         Surface(
-          modifier = Modifier.padding(horizontal = if (dots) 0.dp else 4.dp),
+          modifier = Modifier.siblings(segment.path, onSegmentClick).padding(horizontal = if (dots) 0.dp else 4.dp),
           enabled = !current,
           onClick = { onSegmentClick(segment.path) },
           shape = RoundedCornerShape(24.dp),

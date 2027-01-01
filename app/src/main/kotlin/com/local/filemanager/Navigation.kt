@@ -35,6 +35,22 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
+import com.local.filemanager.ui.browser.LocalCommands
+import com.local.filemanager.ui.browser.LocalPalette
+import com.local.filemanager.ui.browser.Commands
+import com.local.filemanager.ui.browser.Command
+import com.local.filemanager.ui.browser.Shortcuts
+import com.local.filemanager.ui.browser.palette
 import androidx.compose.foundation.layout.Box
 import com.local.filemanager.ui.theme.palmFrame
 import com.local.filemanager.ui.theme.BladeMedia
@@ -64,13 +80,13 @@ import com.local.filemanager.ui.browser.LocalPanel
 import com.local.filemanager.ui.browser.LocalOpened
 import com.local.filemanager.ui.browser.LocalTags
 import com.local.filemanager.ui.browser.Collections
+import com.local.filemanager.ui.browser.preferred
 import com.local.filemanager.ui.browser.Opened
 import com.local.filemanager.ui.browser.LocalHex
 import com.local.filemanager.ui.browser.LocalReveal
 import com.local.filemanager.ui.viewer.HexViewer
 import com.local.filemanager.ui.browser.Panel
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -123,7 +139,7 @@ import com.local.filemanager.ui.editor.Editor
 fun MainNavigation(settingsStore: SettingsStore) {
   var panel by remember { mutableStateOf<Panel?>(null) }
   CompositionLocalProvider(LocalPanel provides { panel = it }) {
-    Destinations(settingsStore)
+    com.local.filemanager.ui.browser.DragDestinations { Destinations(settingsStore) }
     panel?.invoke { panel = null }
   }
 }
@@ -234,7 +250,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val console = LocalConsole.current
   val channel = androidx.compose.runtime.saveable.rememberSaveable(console) { mutableStateOf<String?>(null) }
   com.local.filemanager.ui.theme.Immersive(console != null && currentKey == Home &&
-    console != Style.Ios6 && console != Style.Sense)
+    console != Style.Ios6 && console != Style.Sense && console != Style.Holo && console != Style.TouchWiz)
   if (console != null && !independent) {
     val music by settingsStore.music.collectAsStateWithLifecycle()
     val menu = currentKey == Home || currentKey == Settings
@@ -308,6 +324,7 @@ private fun Destinations(settingsStore: SettingsStore) {
   val scope = rememberCoroutineScope()
   fun open(file: FileEntry, entries: List<FileEntry>) {
     settingsStore.visit(file.path)
+    if (context.preferred(file.path)) return
     scope.openFile(
       file, entries,
       onEdit = { backStack.add(TextFile(it)) },
@@ -334,7 +351,46 @@ private fun Destinations(settingsStore: SettingsStore) {
   val video = currentKey is VideoPlayer
   val footer = showMiniPlayer || (!video && transfers.isNotEmpty()) || showClipboard
   val area = if (console == Style.Palm && currentKey != Home && !video) Modifier.palmFrame() else Modifier
-  Column(modifier = area.fillMaxSize()) {
+  var palette by remember { mutableStateOf(false) }
+  var lowered by remember { mutableStateOf(false) }
+  if (currentKey !is Browser && !palette) Shortcuts { command ->
+    when (command) {
+      Command.Actions -> palette = true
+      else -> return@Shortcuts false
+    }
+    true
+  }
+  val global: Commands.() -> Unit = {
+    add(R.string.home) { goHome() }
+    add(R.string.internal_storage) { browse(root) }
+    add(R.string.cat_downloads) { browse(downloads.path) }
+    add(R.string.settings) { if (currentKey != Settings) backStack.add(Settings) }
+    add(R.string.style_studio) { panel { close -> com.local.filemanager.ui.settings.Studio(settingsStore, close) } }
+    add(R.string.reach_mode) { lowered = !lowered }
+    add(R.string.shortcuts) { panel { close -> com.local.filemanager.ui.browser.KeyboardHelp(close) } }
+    add(R.string.tags) { panel { close -> Collections(settingsStore, ::browse, ::open, close) } }
+    add(R.string.mount_list) { panel { close -> com.local.filemanager.ui.browser.Mounted(null, { backStack.add(Archive(it)) }, close) } }
+    add(R.string.concept_search) { panel { close -> com.local.filemanager.ui.viewer.ConceptSearch(close, ::reveal) } }
+    add(R.string.video_similar) { panel { close -> com.local.filemanager.ui.viewer.SimilarVideos(close) } }
+    add(R.string.vault_title) { panel { close -> com.local.filemanager.ui.browser.Safe(emptyList(), close) } }
+    add(R.string.automation) { panel { close -> com.local.filemanager.ui.browser.Automations(null, close) } }
+    add(R.string.shelf_title) { panel { close -> com.local.filemanager.ui.browser.Shelf(emptyList(), ::reveal, close) } }
+    add(R.string.file_handlers) { panel { close -> com.local.filemanager.ui.browser.Handlers(null, close) } }
+    add(R.string.time_machine) { panel { close -> com.local.filemanager.ui.browser.Versions(null, ::reveal, close) } }
+    add(R.string.recent_opened, recent)
+    add(R.string.cat_remote_storage) { backStack.add(Server) }
+    add(R.string.trash) { backStack.add(Bin) }
+    for (page in StoragePage.entries) add(page.title) { backStack.add(Analysis(page.name)) }
+  }
+  BoxWithConstraints(area.fillMaxSize().palette(!palette && !video) { palette = true }) {
+  val gap = if (lowered && !video && maxHeight > 550.dp) minOf(maxHeight * .3f, 245.dp) else 0.dp
+  if (gap > 0.dp) {
+    Box(Modifier.fillMaxWidth().height(gap).statusBarsPadding().clickable { lowered = false },
+      contentAlignment = Alignment.BottomCenter) {
+      Text(stringResource(R.string.reach_mode) + "  ↑", Modifier.padding(14.dp))
+    }
+  }
+  Column(modifier = Modifier.fillMaxSize().padding(top = gap)) {
     Box(
       modifier = Modifier
         .weight(1f)
@@ -345,12 +401,14 @@ private fun Destinations(settingsStore: SettingsStore) {
       CompositionLocalProvider(
         com.local.filemanager.ui.analysis.LocalSmart provides { id -> backStack.add(Analysis(StoragePage.Search.name, id)) },
         com.local.filemanager.ui.analysis.LocalSearch provides { backStack.add(Analysis(StoragePage.Search.name, query = it)) },
+        LocalCommands provides global, LocalPalette provides { palette = true },
         LocalWiiChannel provides channel,
         LocalReveal provides ::reveal,
         com.local.filemanager.ui.browser.LocalPicture provides { backStack.add(PreviewFile(it)) },
         LocalOpened provides recent, LocalTabs provides tabs, LocalHex provides { backStack.add(HexFile(it)) },
         LocalTags provides { panel { close -> Collections(settingsStore, ::browse, ::open, close) } },
       ) {
+      if (palette) Commands(tabs, settingsStore, ::browse, { palette = false }) {}
       NavDisplay(
         backStack = backStack,
         entryDecorators = listOf(
@@ -442,7 +500,9 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<HexFile> { key -> HexViewer(key.path, ::goBack) }
             entry<TextFile> { key -> Editor(key.path, ::goBack, line = key.line) }
             entry<PreviewFile> { key ->
-              Viewer(key.path, ::goBack, key.page, open = { backStack.add(PreviewFile(it)) }) { page ->
+              if (com.local.filemanager.ui.viewer.readableDocument(key.path)) {
+                com.local.filemanager.ui.viewer.DocumentReader(key.path, ::goBack)
+              } else Viewer(key.path, ::goBack, key.page, open = { backStack.add(PreviewFile(it)) }) { page ->
                 backStack.add(PdfEdit(key.path, page))
               }
             }
@@ -551,6 +611,7 @@ private fun Destinations(settingsStore: SettingsStore) {
       )
     }
   }
+  }
 }
 
 private fun TransitionMode.screenTransition(
@@ -571,6 +632,12 @@ private fun TransitionMode.screenTransition(
         val exit = slideOutHorizontally(tween(325)) { -sign * it / if (back) 1 else 3 }
         (enter togetherWith exit).apply { if (back) targetContentZIndex = -1f }
       }
+      Style.Holo, Style.TouchWiz -> (slideInHorizontally(tween(225)) { sign * it } + fadeIn(tween(140))) togetherWith
+        (slideOutHorizontally(tween(210)) { -sign * it / 3 } + fadeOut(tween(150)))
+      Style.Win11 -> (slideInVertically(tween(205)) { if (back) -it / 12 else it / 10 } + fadeIn(tween(140))) togetherWith fadeOut(tween(90))
+      Style.Xbox -> (scaleIn(tween(320), initialScale = if (back) 1.16f else .72f) + fadeIn(tween(260))) togetherWith
+        (scaleOut(tween(210), targetScale = if (back) .85f else 1.18f) + fadeOut(tween(165)))
+      Style.Platinum, Style.Winamp -> fadeIn(tween(70)) togetherWith fadeOut(tween(45))
       Style.Sense -> (slideInVertically(tween(240)) { if (back) -it / 5 else it / 5 } + fadeIn(tween(190))) togetherWith
         (slideOutVertically(tween(175)) { if (back) it / 5 else -it / 5 } + fadeOut(tween(145)))
       Style.Walkman -> (slideInHorizontally(tween(160)) { sign * it } + fadeIn(tween(110))) togetherWith
