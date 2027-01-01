@@ -343,7 +343,9 @@ internal fun LocationPicker(close: () -> Unit, open: (Location, String) -> Unit)
       text = {
         Column {
           state.message?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
-          if (state.busy) LoadingBar(Modifier.fillMaxWidth()) else Login(state, workspace = true)
+          if (state.busy) LoadingBar(Modifier.fillMaxWidth()) else Login(state, workspace = true) {
+            open(it, it.folder.lastPathSegment.orEmpty())
+          }
         }
       },
       confirmButton = { PearlButton({ connecting = false }) { Text(stringResource(R.string.delete_cancel)) } },
