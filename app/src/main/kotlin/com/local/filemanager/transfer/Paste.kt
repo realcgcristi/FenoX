@@ -6,9 +6,13 @@ import android.os.Environment
 import android.system.Os
 import android.widget.Toast
 import com.local.filemanager.R
+import com.local.filemanager.data.AnalysisCategory
+import com.local.filemanager.data.StorageItem
+import com.local.filemanager.data.duplicates
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.FileOperations
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Trash
 import com.local.filemanager.data.sameBytes
 import com.local.filemanager.ui.browser.available
@@ -106,7 +110,13 @@ internal class PastePlan(
   val bySource = entries.associateBy { it.source.path }
 }
 
+internal class Simulation(val plan: PastePlan, val moving: Boolean, val space: Space, val copies: Map<Step, File>) {
+  val answer = CompletableDeferred<Boolean?>()
+}
+
 internal object Paste {
+  private val preview = MutableStateFlow<Simulation?>(null)
+  val simulation = preview.asStateFlow()
   private val current = MutableStateFlow<Conflict?>(null)
   val conflict = current.asStateFlow()
   private val comparing = MutableStateFlow<File?>(null)
@@ -121,18 +131,50 @@ internal object Paste {
 
   fun request(
     context: Context, clipboard: FileClipboardState, destination: File, schedule: Schedule? = null,
-    limits: CopyLimits? = null,
+    limits: CopyLimits? = null, simulate: Boolean = false,
   ): Deferred<Boolean>? {
     if (!clipboard.isActive || planning?.isCompleted == false) return null
     if (schedule != null && clipboard.mode != ClipboardMode.Copy) return null
     val app = context.applicationContext
+    val token = SettingsStore.get(app).destinationToken
     return CoroutineScope(Dispatchers.Main).async {
       try {
-        val plan = withContext(Dispatchers.IO) { prepare(clipboard, destination, schedule != null) } ?: return@async false
+        var plan = withContext(Dispatchers.IO) { prepare(clipboard, destination, schedule != null) } ?: return@async false
+        val moving = clipboard.mode == ClipboardMode.Cut
+        var omitted = emptyMap<Step, File>()
+        val detect = !moving && schedule == null && app.getSharedPreferences("copy", Context.MODE_PRIVATE).getBoolean("duplicates", false)
+        if (simulate || detect) {
+          comparing.value = destination
+          val copies = if (moving) emptyMap() else withContext(Dispatchers.IO) { copies(plan) }
+          if (simulate || copies.isNotEmpty()) {
+            val space = withContext(Dispatchers.IO) { measure(destination, plan, moving) }
+            val sheet = Simulation(plan, moving, space, copies)
+            comparing.value = null
+            preview.value = sheet
+            val skip = sheet.answer.await() ?: return@async false
+            preview.value = null
+            if (skip && copies.isNotEmpty()) {
+              omitted = copies
+              val skipped = copies.keys.map { it.source.path }
+              plan = PastePlan(plan.entries.filterNot { it in copies }, plan.skipped + skipped, plan.merged)
+            }
+          }
+        }
         plan.limits = limits
+        plan.destinationToken = token
+        if (plan.entries.isNotEmpty() && !capacity(destination, plan, moving)) return@async false
+        if (omitted.isNotEmpty()) {
+          comparing.value = destination
+          withContext(Dispatchers.IO) {
+            val checked = omitted.mapValues { (step, file) -> checkNotNull(step.duplicate(file)) }
+            for ((step, file) in omitted) {
+              check(step.ready() && version(file) == checked.getValue(step) && !TransferService.inUse(file.path))
+            }
+          }
+          comparing.value = null
+        }
         val error = when {
           plan.entries.isEmpty() -> app.getString(R.string.paste_skipped, plan.skipped.size)
-          !capacity(destination, plan, clipboard.mode == ClipboardMode.Cut) -> return@async false
           schedule != null -> {
             schedule.enqueue(app, destination, plan)
             Toast.makeText(context, app.getString(R.string.transfer_scheduled) + " · " + schedule.date, Toast.LENGTH_LONG).show()
@@ -149,21 +191,77 @@ internal object Paste {
         false
       } finally {
         comparing.value = null
+        preview.value = null
         current.value = null
         warning.value = null
       }
     }.also { planning = it }
   }
 
-  private suspend fun capacity(folder: File, plan: PastePlan, moving: Boolean): Boolean {
-    val result = withContext(Dispatchers.IO) {
-      comparing.value = folder
-      val volume = Volume(folder)
-      val task = currentCoroutineContext()
-      val budget = volume.measure(plan.entries, moving) { task.ensureActive(); false }
-      plan.budget = budget
-      volume.check(budget, TransferService.queue.value)
+  private suspend fun Step.duplicate(file: File): String? {
+    currentCoroutineContext().ensureActive()
+    if (source == file || TransferService.inUse(file.path) || !file.isFile || file.canonicalFile != file || !ready()) return null
+    val before = version(file) ?: return null
+    return before.takeIf { sameBytes(source, file, source.length()) && before == version(file) && ready() }
+  }
+
+  private suspend fun copies(plan: PastePlan): Map<Step, File> {
+    val found = mutableMapOf<Step, File>()
+    val linked = plan.entries.mapNotNullTo(hashSetOf()) { it.media }
+    val replacing = plan.entries.filter { it.replace != null }.mapTo(hashSetOf()) { it.target }
+    val folders = replacing.filter { it.isDirectory }
+    val job = currentCoroutineContext()
+    val eligible = plan.entries.filter { it.media == null && it !in linked && it.replace == null && it.source.isFile }
+    for ((folder, steps) in eligible.groupBy { it.target.parentFile }) {
+      if (folder != null && folders.any { folder.startsWith(it) }) continue
+      val sizes = steps.groupBy { it.source.length() }
+      val targets = folder?.listFiles().orEmpty().filter { file ->
+        job.ensureActive()
+        !file.isHidden && file !in replacing && file.length() in sizes && file.isFile &&
+          file.canonicalFile == file && !TransferService.inUse(file.path)
+      }.groupBy { it.length() }
+      fun item(file: File) = runCatching {
+        StorageItem(file.parent!!, file.name, AnalysisCategory.Others, Os.lstat(file.path))
+      }.getOrNull()
+      for ((size, sources) in sizes) {
+        val existing = targets[size] ?: continue
+        val index = mutableMapOf<String, File>()
+        if (size > 0 && sources.size > 1) {
+          val candidates = (sources.map { it.source } + existing).distinct().mapNotNull(::item)
+          val destinations = existing.mapTo(hashSetOf()) { it.path }
+          val groups = duplicates(candidates, { TransferService.inUse(it) }) { _, _ -> }.first
+          for (group in groups) {
+            val copy = group.files.firstOrNull { it.path in destinations } ?: continue
+            for (file in group.files) index[file.path] = File(copy.path)
+          }
+        }
+        for (step in sources) {
+          job.ensureActive()
+          if (!step.ready()) continue
+          val matches = if (size == 0L || sources.size == 1) existing else listOfNotNull(index[step.source.path])
+          for (file in matches) {
+            if (step.duplicate(file) != null) {
+              found[step] = file
+              break
+            }
+          }
+        }
+      }
     }
+    return found
+  }
+
+  private suspend fun measure(folder: File, plan: PastePlan, moving: Boolean): Space {
+    val volume = Volume(folder)
+    val task = currentCoroutineContext()
+    val budget = volume.measure(plan.entries, moving) { task.ensureActive(); false }
+    plan.budget = budget
+    return volume.check(budget, TransferService.queue.value)
+  }
+
+  private suspend fun capacity(folder: File, plan: PastePlan, moving: Boolean): Boolean {
+    comparing.value = folder
+    val result = withContext(Dispatchers.IO) { measure(folder, plan, moving) }
     comparing.value = null
     if (!result.blocked && !result.uncertain) return true
     warning.value = result

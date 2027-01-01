@@ -189,7 +189,20 @@ internal fun Clipboard(
         }
       }
     }
-    if (!cut) VerifyCopies()
+    val app = LocalContext.current
+    if (!cut) {
+      VerifyCopies()
+      val prefs = remember { app.getSharedPreferences("copy", android.content.Context.MODE_PRIVATE) }
+      var detect by remember { mutableStateOf(prefs.getBoolean("duplicates", false)) }
+      ScopeButton(detect, {
+        detect = !detect
+        prefs.edit().putBoolean("duplicates", detect).apply()
+      }, label = { Text(stringResource(R.string.existing_copy)) })
+    }
+    if (folder != null && writable && !busy && blocked == null) Option(R.string.dry_run, Icons.Rounded.Preview) {
+      expanded = false
+      com.local.filemanager.transfer.Paste.request(app, clipboard, File(folder), simulate = true)
+    }
     if (!cut) TransferOptions(clipboard, folder?.takeIf { writable && !busy && blocked == null }) { expanded = false }
     TextButton(onClick = { expanded = false; picking = true }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
       Text(stringResource(if (cut) R.string.transfer_move_to else R.string.transfer_copy_to))

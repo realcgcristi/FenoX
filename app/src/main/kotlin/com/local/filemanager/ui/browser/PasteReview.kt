@@ -63,6 +63,45 @@ import kotlinx.coroutines.withContext
 
 @Composable
 internal fun PasteReview() {
+  val simulation by Paste.simulation.collectAsStateWithLifecycle()
+  simulation?.let { sheet ->
+    val plan = sheet.plan
+    val action = if (sheet.moving) R.string.move_here else R.string.copy_here
+    var skip by remember(sheet) { mutableStateOf(false) }
+    BrowserSheet(stringResource(R.string.dry_run), { sheet.answer.complete(null) }) {
+      Detail(sheet.space.message(LocalContext.current))
+      if (sheet.space.blocked) Detail(stringResource(sheet.space.title))
+      val skipped = plan.skipped.size + if (skip) sheet.copies.size else 0
+      Detail("${plan.entries.size + plan.skipped.size} · " + stringResource(R.string.paste_skipped, skipped))
+      LazyColumn(Modifier.fillMaxWidth().heightIn(max = 316.dp)) {
+        itemsIndexed(plan.entries) { _, step ->
+          val other = sheet.copies[step]
+          val verb = when {
+            skip && other != null -> R.string.paste_skip
+            step.replace != null -> R.string.editor_replace
+            step.target.name != step.source.name -> R.string.action_rename
+            sheet.moving -> R.string.move_here
+            else -> R.string.action_copy
+          }
+          Column(Modifier.fillMaxWidth().padding(10.dp)) {
+            Text(stringResource(verb) + " · " + step.source.name, style = MaterialTheme.typography.titleSmall)
+            Text(step.target.path, style = MaterialTheme.typography.bodySmall)
+            if (other != null) Text(stringResource(R.string.existing_copy) + " · " + other.name,
+              color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+          }
+        }
+        itemsIndexed(plan.skipped) { _, path -> Detail(stringResource(R.string.paste_skip) + " · " + path) }
+        itemsIndexed(plan.merged.toList()) { _, path -> Detail(stringResource(R.string.paste_merge) + " · " + path) }
+      }
+      if (sheet.copies.isNotEmpty()) Option(R.string.skip_exact, skip) { skip = it }
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        TextButton({ sheet.answer.complete(null) }) { Text(stringResource(R.string.rename_cancel)) }
+        ActionButton({ sheet.answer.complete(skip) }, enabled = !sheet.space.blocked || skip) {
+          Text(stringResource(action))
+        }
+      }
+    }
+  }
   val space by Paste.space.collectAsStateWithLifecycle()
   space?.let { check ->
     val title = stringResource(check.title)
