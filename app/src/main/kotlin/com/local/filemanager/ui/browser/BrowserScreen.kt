@@ -153,6 +153,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -1067,7 +1068,10 @@ internal fun BrowserContent(
   var importing by remember { mutableStateOf(false) }
   val drop = imports(state.path, writable && !selectionMode && !searchActive, importing) { importing = false }
     .then(if (writable && !searchActive) Modifier.landing(state.path) else Modifier)
-  val screen = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+  val screen = LocalConfiguration.current.screenWidthDp
+  val short = LocalConfiguration.current.screenHeightDp < 420 * scale.coerceAtMost(1.3f)
+  val narrow = screen < 290 * scale
+  val collapse = narrow && !aero && !aqua
   val split = screen >= 680 * scale
   val side = if (split && pane && state.hasAccess && !state.loading && !searchActive) (screen / 3).dp else 0.dp
   val ipod = if (state.hasAccess && state.error == null) com.local.filemanager.ui.home.ipodGrid(
@@ -1276,7 +1280,7 @@ internal fun BrowserContent(
       state, previous ?: onBack, next, { history = true }, onNavigateHome,
       { cancelSelection(); onOpenPath(it) }, { cancelSelection(); searchActive = true },
     )
-    if (tabs != null && tabs.entries.size > 1 && !searchActive) TabStrip(tabs)
+    if (tabs != null && tabs.entries.size > 1 && !searchActive && !short) TabStrip(tabs)
     if (xmb) XmbPath(state, onNavigateHome, onOpenPath, grid, onToggleGrid)
     else if (metro) MetroPath(state, onNavigateHome, onOpenPath, grid, onToggleGrid)
     else if (!aero && !aqua) BreadcrumbBar(
@@ -1308,7 +1312,11 @@ internal fun BrowserContent(
             metro && !searchActive -> Text(
               if (state.isRoot) stringResource(R.string.metro_phone).lowercase(resources.configuration.locales[0])
               else state.folderName,
-              style = if (compact) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displayMedium,
+              style = when {
+                short || narrow -> MaterialTheme.typography.titleLarge
+                compact -> MaterialTheme.typography.headlineLarge
+                else -> MaterialTheme.typography.displayMedium
+              },
               maxLines = 1,
               overflow = TextOverflow.MiddleEllipsis,
             )
@@ -1377,8 +1385,10 @@ internal fun BrowserContent(
                 com.local.filemanager.ui.icons.AquaIcon("details", Modifier.size(24.dp))
               }
               if (metro && !searchActive) SelectionTitle(selectedEntries) { reviewing = true }
-              TextButton(
-                enabled = !state.busy && !state.allSelected,
+              if (narrow) IconButton(onSelectAll, enabled = state.selectable && !state.allSelected) {
+                Icon(Tool.Select.icon, stringResource(R.string.select_all))
+              } else TextButton(
+                enabled = state.selectable && !state.allSelected,
                 onClick = onSelectAll,
               ) { Text(stringResource(R.string.select_all)) }
             }
@@ -1395,7 +1405,7 @@ internal fun BrowserContent(
               }
             }
             else -> {
-              if (!aero && !aqua && Tool.Search !in metroTools) IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
+              if (!aero && !aqua && !collapse && Tool.Search !in metroTools) IconButton(onClick = { searchActive = true }, modifier = Modifier.label(R.string.search)) {
                 SearchGlyph()
               }
               Box {
@@ -1403,7 +1413,7 @@ internal fun BrowserContent(
                 if (aqua) AquaTool(R.string.sort, { sortExpanded = true }, selected = sortExpanded) { SortGlyph() }
                 else if (aero) AeroChoice(R.string.sort, active = sortExpanded,
                   modifier = Modifier.widthIn(max = 108.dp).semantics { stateDescription = order }) { sortExpanded = true }
-                else if (Tool.Sort !in metroTools) IconButton(
+                else if (!collapse && Tool.Sort !in metroTools) IconButton(
                   onClick = { sortExpanded = true },
                   modifier = Modifier.label(R.string.sort).semantics { stateDescription = order },
                 ) {
@@ -1471,6 +1481,16 @@ internal fun BrowserContent(
                   MoreGlyph()
                 }
                 ActionMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                  if (collapse) {
+                    if (Tool.Search !in metroTools) DropdownMenuItem(
+                      text = { Text(stringResource(R.string.search)) }, leadingIcon = { SearchGlyph() },
+                      onClick = { moreExpanded = false; searchActive = true },
+                    )
+                    if (Tool.Sort !in metroTools) DropdownMenuItem(
+                      text = { Text(stringResource(R.string.sort)) }, leadingIcon = { SortGlyph() },
+                      onClick = { moreExpanded = false; sortExpanded = true },
+                    )
+                  }
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.home_actions)) },
                     leadingIcon = { SearchGlyph() },
@@ -1732,7 +1752,7 @@ internal fun BrowserContent(
       }
       if (aero && (selectionMode || (!searchActive && !clipboard.isActive))) {
         Column(Modifier.fillMaxWidth().background(FmCardBg).navigationBarsPadding()) {
-          if (!searchActive && state.hasAccess && !state.loading && state.error == null) {
+          if (!short && !searchActive && state.hasAccess && !state.loading && state.error == null) {
             AeroDetails(state, selectedEntries, onShowProperties)
           }
           dock()
@@ -1752,7 +1772,7 @@ internal fun BrowserContent(
       modifier = Modifier.fillMaxSize().then(drop).then(if (overlay) Modifier else Modifier.ground().padding(insets)).padding(end = side)
         .then(if (searchActive) Modifier.imePadding() else Modifier),
     ) {
-      if (!glass && !metro && !aero && !xmb && !aqua) path()
+      if (!glass && !metro && !aero && !xmb && !aqua && !(short && searchActive)) path()
       if (pager != null) FinderFlow(state.entries, pager, list, if (hint) 1 else 0, writable) { entry ->
         if (entry.isDirectory) onOpenPath(entry.path) else {
           origin = null
@@ -1840,7 +1860,7 @@ internal fun BrowserContent(
       val folders = Modifier.fillMaxSize().swipe(previous.takeIf { navigate }, next.takeIf { navigate }).aeroView(grid)
       when {
         !state.hasAccess -> Column(
-          Modifier.fillMaxSize().padding(24.dp),
+          Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
           horizontalAlignment = Alignment.CenterHorizontally,
           verticalArrangement = Arrangement.Center,
         ) {
@@ -1850,7 +1870,7 @@ internal fun BrowserContent(
         (state.loading || state.searching) && state.entries.isEmpty() ->
           Loading(if (grid) columns else 1, compact, Modifier.onSizeChanged { width = it.width })
         state.error != null -> Column(
-          Modifier.fillMaxSize().padding(24.dp),
+          Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
           horizontalAlignment = Alignment.CenterHorizontally,
           verticalArrangement = Arrangement.Center,
         ) {
@@ -1859,7 +1879,7 @@ internal fun BrowserContent(
           TextButton(modifier = Modifier.crystal(), onClick = onNavigateHome) { Text(stringResource(R.string.home)) }
         }
         state.entries.isEmpty() -> Column(
-          folders.padding(24.dp),
+          folders.verticalScroll(rememberScrollState()).padding(24.dp),
           horizontalAlignment = Alignment.CenterHorizontally,
           verticalArrangement = Arrangement.Center,
         ) {
@@ -2322,7 +2342,7 @@ private fun SelectionActionBar(
   transfer?.let { TransferTo(folder, it, { transfer = null }, onTransfer) }
   val send = if (single?.isDirectory == true) devicePicker(single.path, clear) else null
   val canShare = selectedEntries.none { it.isDirectory }
-  val chosen = picks()
+  val chosen = picks().take(slots(true))
   val images = if (Pick.Images in chosen) imageAction(selectedEntries, clear) else null
   val tags = if (Pick.Tags in chosen) tagAction(remember(selectedEntries) { selectedEntries.map { it.path } }) {} else null
   val metro = LocalMetro.current
@@ -2513,6 +2533,13 @@ private fun SelectionAction(
   destructive: Boolean = false,
   icon: @Composable () -> Unit,
 ) {
+  if (LocalDensity.current.fontScale > 1.3f || LocalConfiguration.current.screenHeightDp < 420) {
+    IconButton(onClick, Modifier.size(48.dp).semantics { contentDescription = label }, enabled = enabled) {
+      if (destructive && enabled) CompositionLocalProvider(LocalContentColor provides FmError, content = icon)
+      else icon()
+    }
+    return
+  }
   if (LocalAero.current) {
     Column(
       Modifier.widthIn(min = 60.dp).heightIn(min = 52.dp).graphicsLayer { alpha = if (enabled) 1f else .5f }
@@ -2540,7 +2567,7 @@ private fun SelectionAction(
     return
   }
   Column(
-    modifier = Modifier.widthIn(min = 60.dp).height(60.dp)
+    modifier = Modifier.widthIn(min = 60.dp).heightIn(min = 60.dp)
       .graphicsLayer { alpha = if (enabled) 1f else .4f }
       .then(if (LocalGlass.current) Modifier.padding(3.dp).clip(RoundedCornerShape(27.dp)) else Modifier.clip(RoundedCornerShape(20.dp)))
       .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
