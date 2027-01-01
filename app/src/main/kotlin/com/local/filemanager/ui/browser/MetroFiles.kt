@@ -56,7 +56,7 @@ internal fun MetroPath(
         val root = BrowserSegment(stringResource(R.string.metro_phone), Environment.getExternalStorageDirectory().path)
         for (segment in listOf(root) + state.segments.dropLast(1)) {
           TextButton(
-            onClick = { open(segment.path) },
+            onClick = { open(segment.path) }, modifier = Modifier.siblings(segment.path, open),
             shape = RectangleShape,
             contentPadding = PaddingValues(horizontal = 4.dp),
           ) {

@@ -160,10 +160,10 @@ internal fun FinderTransfers(
     Row(Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = stringResource(R.string.transfers)) { window = true }
       .padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-      AquaIcon("downloads", Modifier.size(36.dp))
+      WindowIcon("downloads", 36.dp)
       Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(progress.file, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-        FinderMeter(progress, Modifier.height(10.dp))
+        WindowMeter(progress, Modifier.height(10.dp))
         Text(listOfNotNull(status, percent, target).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
           maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
@@ -174,12 +174,12 @@ internal fun FinderTransfers(
   AquaSheet(stringResource(R.string.transfers), { window = false }) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
       verticalAlignment = Alignment.CenterVertically) {
-      AquaIcon("downloads", Modifier.size(46.dp))
+      WindowIcon("downloads", 46.dp)
       Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(status + " → " + target, style = MaterialTheme.typography.titleSmall, maxLines = 2,
           overflow = TextOverflow.MiddleEllipsis)
         Text(progress.file, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
-        FinderMeter(progress, Modifier.height(15.dp))
+        WindowMeter(progress, Modifier.height(15.dp))
         if (percent != null) Text(progress.bytes + " · " + percent,
           style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
       }
@@ -195,7 +195,7 @@ internal fun FinderTransfers(
     for (queued in transfers.drop(1)) key(queued.id) {
       HorizontalDivider()
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        AquaIcon("folder", Modifier.size(28.dp))
+        WindowIcon("folder", 28.dp)
         Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
           Text(File(queued.clipboard.paths.first()).name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
             style = MaterialTheme.typography.titleSmall)
@@ -211,6 +211,7 @@ internal fun FinderTransfers(
 
 @Composable
 internal fun FinderDock(content: @Composable RowScope.() -> Unit) {
+  if (LocalConsole.current.windowed) return WindowDock(content)
   val style = LocalConsole.current
   if (style?.classic == true) {
     val bar = when (style) {
@@ -289,6 +290,7 @@ private fun Segment(
 
 @Composable
 internal fun FinderToolbar(
+  folder: String,
   back: () -> Unit,
   next: (() -> Unit)?,
   grid: Boolean,
@@ -296,6 +298,9 @@ internal fun FinderToolbar(
   search: () -> Unit,
   view: (Boolean, Boolean) -> Unit,
 ) {
+  val style = LocalConsole.current
+  if (style?.classic == true && !style.windowed) return LibraryToolbar(style, folder, back, next, grid, covers, search, view)
+  if (LocalConsole.current.windowed) return WindowToolbar(back, next, grid, covers, search, view)
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
   val palm = LocalConsole.current == Style.Palm
   if (palm || LocalConsole.current == Style.Blades) {
@@ -396,6 +401,7 @@ internal fun FinderToolbar(
 
 @Composable
 internal fun FinderPath(state: BrowserUiState, modifier: Modifier, home: () -> Unit, open: (String) -> Unit) {
+  if (LocalConsole.current.windowed) return WindowPath(state, modifier, home, open)
   val scroll = rememberScrollState()
   LaunchedEffect(state.path, scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
   val turn = if (LocalLayoutDirection.current == LayoutDirection.Ltr) -90f else 90f
@@ -407,7 +413,7 @@ internal fun FinderPath(state: BrowserUiState, modifier: Modifier, home: () -> U
     fun part(name: String, path: String, folder: Boolean) {
       Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(17.dp).graphicsLayer { rotationZ = turn })
       val link = if (state.path == path) Modifier else Modifier.clickable(role = Role.Button) { open(path) }
-      Row(link.heightIn(min = 48.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically,
+      Row(link.siblings(path, open).heightIn(min = 48.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         if (folder) AquaIcon("folder", Modifier.size(20.dp))
         Text(name, style = MaterialTheme.typography.bodySmall, maxLines = 1)
@@ -420,6 +426,7 @@ internal fun FinderPath(state: BrowserUiState, modifier: Modifier, home: () -> U
 
 @Composable
 internal fun FinderHead(state: BrowserUiState, columns: AeroColumns, enabled: Boolean, change: (SortOption) -> Unit) {
+  if (LocalConsole.current.windowed) return WindowHead(state, columns, enabled, change)
   val style = LocalConsole.current
   val colors = MaterialTheme.colorScheme
   val metal = if (style != null) shine(colors.surface, colors.surfaceContainer) else if (AquaNight) shine(Color(0xff525252), Color(0xff363636)) else shine(Color(0xfffdfdfd), Color(0xffd5d5d5))
@@ -466,19 +473,18 @@ internal fun finderStripe(index: Int): Color = when {
 
 @Composable
 internal fun Modifier.finderSurface(grid: Boolean, striped: Boolean, selected: Boolean): Modifier {
+  if (LocalConsole.current.windowed) return windowSurface(grid, striped, selected)
   val console = LocalConsole.current
   if (console != null) {
     val frame = RoundedCornerShape(console.radius())
     val colors = MaterialTheme.colorScheme
     if (console.classic) {
+      if (console == Style.Winamp || console == Style.Xbox || console == Style.Ps2 || console == Style.Walkman) {
+        return then(com.local.filemanager.ui.home.retroFile(console, grid, selected))
+      }
       val panel = if (grid) padding(4.dp).clip(frame) else if (console == Style.Luna) this else palmLine()
       return when {
         selected -> panel.background(console.active())
-        console == Style.Ios6 || console == Style.Luna -> panel.background(colors.surface)
-        console == Style.Ps2 -> panel.background(Brush.horizontalGradient(listOf(
-          Color(0xff010426), Color(0xff091746), Color(0xff010426))))
-        console == Style.Walkman -> panel.background(Brush.horizontalGradient(listOf(
-          Color(0xff762708), Color(0xffa4420b), Color(0xff85310b))))
         else -> panel.background(colors.surface)
       }
     }

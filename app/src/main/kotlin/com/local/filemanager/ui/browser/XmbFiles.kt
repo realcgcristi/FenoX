@@ -36,7 +36,7 @@ internal fun XmbPath(
       for (part in listOf(root) + state.segments) {
         ChevronRightGlyph(Modifier.size(15.dp), Color.White.copy(.65f))
         val current = part.path == state.path
-        Text(part.name, Modifier.clickable(enabled = !current, role = Role.Button) { open(part.path) }
+        Text(part.name, Modifier.siblings(part.path, open).clickable(enabled = !current, role = Role.Button) { open(part.path) }
           .padding(horizontal = 6.dp, vertical = 13.dp), style = MaterialTheme.typography.bodyMedium,
           color = Color.White.copy(if (current) 1f else .78f), maxLines = 1)
       }

@@ -136,7 +136,7 @@ internal fun AeroPath(
           for (segment in state.segments) {
             Arrow(true)
             val link = if (segment.path == state.path) Modifier else Modifier.aeroPress({ open(segment.path) })
-            Box(link.heightIn(min = 48.dp).padding(horizontal = 5.dp), contentAlignment = Alignment.Center) {
+            Box(link.siblings(segment.path, open).heightIn(min = 48.dp).padding(horizontal = 5.dp), contentAlignment = Alignment.Center) {
               Text(segment.name, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
             }
           }
