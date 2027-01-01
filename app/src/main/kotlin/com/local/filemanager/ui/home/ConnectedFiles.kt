@@ -52,6 +52,8 @@ import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.*
 import com.local.filemanager.ui.viewer.Preview
+import com.local.filemanager.ui.viewer.NetworkGallery
+import com.local.filemanager.ui.viewer.photoImage
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -192,7 +194,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
         item.folder -> runCatching { drive.location.child(item) }.onSuccess(drive::open).onFailure {
           Toast.makeText(context, R.string.folder_unreadable, Toast.LENGTH_SHORT).show()
         }
-        else -> preview = DriveSample(drive.location, item)
+        else -> preview = DriveSample(drive.location, item, drive.page?.items.orEmpty())
       }
     }
     fun action(action: DriveUpdate, name: String) {
@@ -572,6 +574,12 @@ private fun DriveChange(request: DriveUpdate, close: () -> Unit, run: (String) -
 internal fun DrivePreview(sample: DriveSample, close: () -> Unit) {
   val context = LocalContext.current
   val item = sample.item
+  val remote = item.remote
+  if (sample.origin is Location.Server && remote != null && photoImage(item.name)) {
+    val entries = remember(sample) { sample.album.mapNotNull { it.remote } }
+    NetworkGallery(sample.origin, entries, remote, close)
+    return
+  }
   var file by remember { mutableStateOf<File?>(null) }
   var error by remember { mutableStateOf<Int?>(null) }
   LaunchedEffect(sample) {

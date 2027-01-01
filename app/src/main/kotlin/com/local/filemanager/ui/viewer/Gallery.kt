@@ -26,12 +26,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,9 +46,11 @@ import com.local.filemanager.R
 import com.local.filemanager.data.Cover
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileSharing
+import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.ThumbnailLoader
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.icons.Icon
+import com.local.filemanager.ui.browser.Destination
 import com.local.filemanager.ui.theme.*
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -54,7 +58,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private enum class Panel { Menu, Info, Compare, Edit, Read, Redact }
+private enum class Panel { Menu, Info, Compare, Edit, Read, Redact, Download }
 
 @Composable
 internal fun Gallery(path: String, onBack: () -> Unit) {
@@ -79,8 +83,9 @@ internal fun Gallery(path: String, onBack: () -> Unit) {
 }
 
 @Composable
-private fun Album(
+internal fun Album(
   files: List<FileEntry>, start: Int, viewed: (String) -> Unit, close: () -> Unit,
+  network: NetworkPhotos? = null,
   saved: (Int, FileEntry) -> Unit,
 ) {
   val context = LocalContext.current
@@ -92,6 +97,7 @@ private fun Album(
   val item = files[position]
   val file = remember(item.path) { File(item.path) }
   val local = photoLocal(item.path)
+  val ready = network == null || network.status[position] == 0
   val zoom = remember(item.path) { Zoom() }
   val enlarged by remember(zoom) { derivedStateOf { zoom.scale > 1f } }
   var panel by remember(item.path) { mutableStateOf<Panel?>(null) }
@@ -100,8 +106,18 @@ private fun Album(
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   val focus = remember { FocusRequester() }
   val many = files.size > 1
-  val details by produceState<Pair<String, Boolean>?>(null, item.path) {
+  if (network != null) {
+    LaunchedEffect(network, pager) { network.watch { pager.settledPage } }
+    LaunchedEffect(item.path, network.status[position]) {
+      if ((network.status[position] ?: 0) != 0) {
+        playing = false
+        shown = true
+      }
+    }
+  }
+  val details by produceState<Pair<String, Boolean>?>(null, item.path, ready) {
     value = null
+    if (!ready) return@produceState
     value = withContext(Dispatchers.IO) {
       runCatching { Photo(file).run {
         (dimensions + "  ·  " + formatSize(original.bytes)) to editablePhoto(file, type)
@@ -156,7 +172,9 @@ private fun Album(
     if (playing) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
       while (playing) {
         delay(4000)
-        if (!pager.isScrollInProgress) scroll((pager.settledPage + 1) % files.size)
+        if (!pager.isScrollInProgress && (network == null || network.status[pager.settledPage] == 0)) {
+          scroll((pager.settledPage + 1) % files.size)
+        }
       }
     }
   }
@@ -188,7 +206,8 @@ private fun Album(
     }
     true
   }.focusRequester(focus).focusable()
-  BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).then(keys)) {
+  val bars = if (network != null) Modifier.safeDrawingPadding() else Modifier
+  BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).then(bars).then(keys)) {
     val wide = maxWidth > maxHeight
     val edge = maxOf(constraints.maxWidth, constraints.maxHeight).coerceIn(1440, 2560)
     val lens = rememberGlass()
@@ -200,6 +219,21 @@ private fun Album(
         val source = remember(entry.path) { File(entry.path) }
         val active = index == position
         val state = if (active) zoom else remember { Zoom() }
+        if (network != null && network.status[index] != 0) {
+          val error = network.status[index]
+          Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center) {
+            if (error == null) Spinner()
+            else {
+              Text(stringResource(error), color = MaterialTheme.colorScheme.onSurface)
+              if (error != R.string.document_limit) PearlButton({ network.retry++ }) {
+                Text(stringResource(R.string.folder_retry))
+              }
+              ActionButton({ open(Panel.Download) }) { Text(stringResource(R.string.remote_download)) }
+            }
+          }
+          return@HorizontalPager
+        }
         var failed by remember(source, edge) { mutableStateOf(false) }
         val result by produceState<ImageBitmap?>(null, source, edge) {
           value = render(source, 0, edge)?.first
@@ -222,24 +256,25 @@ private fun Album(
     androidx.compose.animation.AnimatedVisibility(shown, enter = fadeIn(tween(duration)), exit = fadeOut(tween(duration))) {
       CompositionLocalProvider(LocalLens provides lens) {
         Column(Modifier.fillMaxSize().displayCutoutPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
-          PhotoHeader(item.name, details?.first, navigation = {
+          PhotoHeader(item.name, details?.first ?: if (network != null && item.sizeBytes >= 0) formatSize(item.sizeBytes) else null, navigation = {
             PhotoKey(Icons.AutoMirrored.Rounded.ArrowBack, R.string.player_back, close, header = true)
           }) {
             if (many) {
               PhotoCount(position + 1, files.size)
-              PhotoKey(Icons.Rounded.Slideshow, R.string.photo_slideshow, ::play, header = true)
+              PhotoKey(Icons.Rounded.Slideshow, R.string.photo_slideshow, ::play, ready, header = true)
             }
           }
           Spacer(Modifier.weight(1f))
           PhotoTray(Modifier.widthIn(max = 640.dp).fillMaxWidth()) {
-            if (many && !wide) Film(files, position, ::select)
+            if (many && !wide) Film(files, position, ::select, network)
             Row(Modifier.widthIn(max = 430.dp).fillMaxWidth(),
               horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
               if (local) PhotoKey(Icons.Rounded.Share, R.string.action_share, { send(true) })
-              if (local && details?.second == true) PhotoKey(Icons.Rounded.Edit, R.string.luna_edit, { open(Panel.Edit) })
+              if (network != null) PhotoKey(Icons.Rounded.Download, R.string.remote_download, { open(Panel.Download) })
+              if ((local || network != null) && ready && details?.second == true) PhotoKey(Icons.Rounded.Edit, R.string.luna_edit, { open(Panel.Edit) })
               if (enlarged) PhotoKey(Icons.Rounded.FitScreen, R.string.viewer_fit, ::resize)
-              else PhotoKey(Icons.Rounded.ZoomIn, R.string.viewer_zoom, ::resize)
-              PhotoKey(Icons.Rounded.Info, R.string.image_metadata, { open(Panel.Info) })
+              else PhotoKey(Icons.Rounded.ZoomIn, R.string.viewer_zoom, ::resize, ready)
+              PhotoKey(Icons.Rounded.Info, R.string.image_metadata, { open(Panel.Info) }, ready)
               if (local) Box {
                 PhotoKey(Icons.Rounded.MoreVert, R.string.more_options, { open(Panel.Menu) })
                 ActionMenu(panel == Panel.Menu, ::dismiss) {
@@ -260,7 +295,16 @@ private fun Album(
     }
   }
   when (panel) {
-    Panel.Edit -> key(file) { PhotoEdit(file, ::dismiss) { saved(position, it) } }
+    Panel.Edit -> key(file) {
+      PhotoEdit(file, ::dismiss, remote = network != null) {
+        if (network == null) saved(position, it)
+        dismiss()
+      }
+    }
+    Panel.Download -> if (network != null) Destination(android.os.Environment.getExternalStorageDirectory().path, ::dismiss) {
+      network.download(position, it)
+      dismiss()
+    }
     Panel.Info -> Metadata(item.path, readOnly = !local, onDismiss = ::dismiss)
     Panel.Read -> ReadText(file, 0, ::dismiss)
     Panel.Redact -> Redact(item.path, ::dismiss)
@@ -270,7 +314,7 @@ private fun Album(
 }
 
 @Composable
-private fun Film(files: List<FileEntry>, position: Int, select: (Int) -> Unit) {
+private fun Film(files: List<FileEntry>, position: Int, select: (Int) -> Unit, network: NetworkPhotos?) {
   val state = rememberLazyListState(position)
   val shape = photoShape()
   val accent = photoAccent()
@@ -284,8 +328,15 @@ private fun Film(files: List<FileEntry>, position: Int, select: (Int) -> Unit) {
       itemsIndexed(files, key = { _, file -> file.path }) { index, entry ->
         val current = index == position
         val id = ThumbnailLoader.cacheKey(entry, 132)
-        val frame by produceState(ThumbnailLoader.cached(id), id) {
-          if (value == null) value = ThumbnailLoader.load(context, entry, 132, Cover.Image)
+        val ready = network == null || network.status[index] == 0
+        val frame by produceState<ImageBitmap?>(null, id, ready) {
+          value = when {
+            !ready -> null
+            network == null && SettingsStore.get(context).recording -> ThumbnailLoader.load(context, entry, 132, Cover.Image)
+            else -> withContext(Dispatchers.IO) {
+              runCatching { ThumbnailLoader.image(File(entry.path), 132).asImageBitmap() }.getOrNull()
+            }
+          }
         }
         Box(Modifier.size(48.dp, 56.dp).semantics { selected = current }.clickable(role = Role.Button) { select(index) },
           contentAlignment = Alignment.Center) {
@@ -294,6 +345,8 @@ private fun Film(files: List<FileEntry>, position: Int, select: (Int) -> Unit) {
           Box(Modifier.size(if (current) 48.dp else 40.dp).then(border).clip(shape)
             .background(Color(0xFF2C2C2E))) {
             if (bitmap != null) Image(bitmap, entry.name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            else Text((index + 1).toString(), Modifier.align(Alignment.Center).semantics { contentDescription = entry.name },
+              style = MaterialTheme.typography.labelSmall, color = Color.White)
           }
         }
       }

@@ -53,6 +53,7 @@ import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.tagged
 import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.ui.browser.Destination
 import com.local.filemanager.ui.browser.LocalPanel
 import com.local.filemanager.ui.browser.LocalReveal
 import com.local.filemanager.ui.browser.Panel
@@ -173,11 +174,18 @@ private data class Changes(val frame: Frame, val tone: Tone = Tone(), val layers
   }
 }
 
-private suspend fun Changes.export(repo: FileRepository, photo: Photo, file: File): File {
+private fun File.approved(repo: FileRepository, remote: Boolean): Boolean {
+  if (!remote) return tagged(path) != null
+  val cache = File(repo.context.cacheDir, "nas-albums").canonicalFile
+  return canonicalFile == this && startsWith(cache) && isFile
+}
+
+private suspend fun Changes.export(repo: FileRepository, photo: Photo, file: File, destination: File?): File {
   val name = file.nameWithoutExtension + ".png"
-  fun valid() = photo.original.matches() && !TransferService.inUse(file.path) && tagged(file.path) != null
-  return repo.mediaCopy(checkNotNull(file.parentFile), name, ::valid) { stage ->
-    val source = photo.decode(file, photo.width, photo.height)
+  fun valid() = photo.original.matches() && !TransferService.inUse(file.path) && file.approved(repo, destination != null)
+  return repo.mediaCopy(destination ?: checkNotNull(file.parentFile), name, ::valid) { stage ->
+    val source = if (photo.type == "JPEG") region(file, frame.area, frame.step)
+      else photo.decode(file, photo.width, photo.height)
     val result = try {
       currentCoroutineContext().ensureActive()
       bitmap(source, photo, false)
@@ -360,7 +368,7 @@ private fun ImageOptions(photo: Photo, resize: Boolean, open: (Panel) -> Unit) {
 }
 
 @Composable
-internal fun PhotoEdit(file: File, close: () -> Unit, saved: (FileEntry) -> Unit) {
+internal fun PhotoEdit(file: File, close: () -> Unit, remote: Boolean = false, saved: (FileEntry) -> Unit) {
   val context = LocalContext.current
   val resources = LocalResources.current
   val repo = remember { FileRepository(context.applicationContext) }
@@ -376,6 +384,7 @@ internal fun PhotoEdit(file: File, close: () -> Unit, saved: (FileEntry) -> Unit
   var tone by remember { mutableStateOf<Tone?>(null) }
   var writing by remember { mutableStateOf<ImageBitmap?>(null) }
   var leaving by remember { mutableStateOf(false) }
+  var choosing by remember { mutableStateOf(false) }
   val current = history.getOrNull(index)
   val changed = current != history.firstOrNull()
   val adjusting = crop != null || tone != null
@@ -385,7 +394,7 @@ internal fun PhotoEdit(file: File, close: () -> Unit, saved: (FileEntry) -> Unit
   LaunchedEffect(file) {
     try {
       val (image, preview) = withContext(encoder) {
-        require(photoEditable(file) && tagged(file.path) != null && !TransferService.inUse(file.path))
+        require(photoEditable(file) && file.approved(repo, remote) && !TransferService.inUse(file.path))
         val image = Photo(file)
         require(editablePhoto(file, image.type))
         val scale = minOf(1f, 1440f / maxOf(image.width, image.height))
@@ -448,6 +457,14 @@ internal fun PhotoEdit(file: File, close: () -> Unit, saved: (FileEntry) -> Unit
   val active = current?.let { edit -> edit.layers.lastOrNull()?.takeIf { it.frame == edit.frame } }
   val base = if (active == null) current else current.copy(layers = current.layers.dropLast(1))
   val board = writing
+  fun save(destination: File?) {
+    if (original == null || current == null) return
+    work {
+      val copy = withContext(encoder) { current.export(repo, original, file, destination).snapshot().entry() }
+      Toast.makeText(context, resources.getString(R.string.editor_saved, copy.name), Toast.LENGTH_LONG).show()
+      saved(copy)
+    }
+  }
   val panel = resizing
   if (panel != null) {
     panel { resizing = null }
@@ -474,7 +491,7 @@ internal fun PhotoEdit(file: File, close: () -> Unit, saved: (FileEntry) -> Unit
                 { index--; error = 0 }, index > 0, header = true)
               PhotoKey(Icons.AutoMirrored.Rounded.Redo, R.string.editor_redo,
                 { index++; error = 0 }, index < history.lastIndex, header = true)
-              if (original != null && !changed) ImageOptions(original, false) { resizing = it }
+              if (!remote && original != null && !changed) ImageOptions(original, false) { resizing = it }
             }
           },
         )
@@ -489,7 +506,7 @@ internal fun PhotoEdit(file: File, close: () -> Unit, saved: (FileEntry) -> Unit
           current == null || input == null || original == null || base == null -> {
             if (error == 0) Spinner() else Column(horizontalAlignment = Alignment.CenterHorizontally) {
               Text(stringResource(error), Modifier.padding(16.dp))
-              if (original != null) ImageOptions(original, true) { resizing = it }
+              if (!remote && original != null) ImageOptions(original, true) { resizing = it }
             }
           }
           else -> {
@@ -527,13 +544,10 @@ internal fun PhotoEdit(file: File, close: () -> Unit, saved: (FileEntry) -> Unit
                     })
                   }
                   ActionButton({
-                    work {
-                      val copy = withContext(encoder) { current.export(repo, original, file).snapshot().entry() }
-                      Toast.makeText(context, resources.getString(R.string.editor_saved, copy.name), Toast.LENGTH_LONG).show()
-                      saved(copy)
-                    }
-                  }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = changed) {
-                    Text(stringResource(R.string.editor_copy))
+                    if (remote) choosing = true else save(null)
+                  }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = changed || frame.step > 1) {
+                    if (frame.step == 1) Text(stringResource(R.string.editor_copy))
+                    else Text(stringResource(R.string.images_resize) + " · ${frame.outputWidth} × ${frame.outputHeight}")
                   }
                   Text(stringResource(R.string.images_private), style = MaterialTheme.typography.bodySmall)
                 }
@@ -544,5 +558,9 @@ internal fun PhotoEdit(file: File, close: () -> Unit, saved: (FileEntry) -> Unit
       }
     }
     if (leaving) Discard({ leaving = false }, close)
+    if (choosing) Destination(repo.root.path, { choosing = false }) {
+      choosing = false
+      save(File(it))
+    }
   }
 }

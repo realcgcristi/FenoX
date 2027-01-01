@@ -117,6 +117,8 @@ import com.local.filemanager.ui.theme.LocalXmb
 import com.local.filemanager.ui.theme.Symbol
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
+import com.local.filemanager.ui.viewer.NetworkGallery
+import com.local.filemanager.ui.viewer.photoImage
 import java.net.SocketException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
@@ -353,8 +355,10 @@ internal fun RemoteScreen(
   var profile by remember { mutableStateOf(false) }
   var analysis by remember { mutableStateOf(false) }
   var editing by remember { mutableStateOf<RemoteEntry?>(null) }
+  var image by remember(state.entries) { mutableStateOf<RemoteEntry?>(null) }
   val current = state.server?.takeIf { it.streams }?.let { Location.Server(it, state.path, state.writable) }
   if (current != null) {
+    image?.let { NetworkGallery(current, state.entries, it) { image = null } }
     if (analysis) DriveUsage(current) { analysis = false; state.browse() }
     editing?.let { item -> ServerEditor(current, item) { editing = null; state.browse() } }
     if (profile) SaveServer(current) { profile = false }
@@ -383,6 +387,7 @@ internal fun RemoteScreen(
     val server = state.server ?: return
     when {
       item.directory -> state.browse(state.path + item.name)
+      current != null && photoImage(item.name) -> image = item
       !playable(item) -> save(item)
       fileKindFor(item.name) == FileKind.Audio -> {
         val audio = state.entries.filter { !it.directory && fileKindFor(it.name) == FileKind.Audio }
