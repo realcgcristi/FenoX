@@ -67,6 +67,10 @@ private fun wii(name: String) = when (name) {
 
 @Composable
 internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
+  if (style == Style.Sense) return com.local.filemanager.ui.home.SenseIcon(name, modifier)
+  if (style == Style.Holo) return com.local.filemanager.ui.home.HoloIcon(name, modifier)
+  if (style == Style.Win11) return com.local.filemanager.ui.home.Win11Icon(name, modifier)
+  if (style == Style.Platinum) return com.local.filemanager.ui.home.PlatinumIcon(name, modifier)
   if (style == Style.Ios6) return IosIcon(name, modifier)
   if (style == Style.Ps2) when (name) {
     "drive", "storage", "folder" -> return com.local.filemanager.ui.home.Ps2Card(modifier)
@@ -77,6 +81,12 @@ internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
     Style.Vita -> vita(name)
     Style.ThreeDS -> ds(name)
     Style.Wii -> wii(name)
+    Style.TouchWiz -> com.local.filemanager.ui.home.touchArt(name)
+    Style.Winamp -> com.local.filemanager.ui.home.winampArt(name)
+    Style.Xbox -> com.local.filemanager.ui.home.xboxArt(name)
+    Style.Holo -> com.local.filemanager.ui.home.holoArt(name)
+    Style.Win11 -> com.local.filemanager.ui.home.win11Art(name)
+    Style.Platinum -> com.local.filemanager.ui.home.platinumArt(name)
     Style.Walkman -> com.local.filemanager.ui.home.walkmanArt(name)
     Style.Luna -> com.local.filemanager.ui.home.lunaArt(name)
     Style.Palm -> com.local.filemanager.ui.home.palmArt(name)
@@ -85,6 +95,7 @@ internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
   }
   val area = modifier.padding(3.dp)
   when {
+    image == R.drawable.holo30_ic_doc_compressed -> com.local.filemanager.ui.home.MobileBadge(image, area)
     image != null && style == Style.Blades -> Box(area) {
       val painter = painterResource(image)
       Image(painter, null, Modifier.matchParentSize().offset(.6.dp, .9.dp), colorFilter = ColorFilter.tint(Color.Black.copy(.7f)))

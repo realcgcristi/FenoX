@@ -21,7 +21,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.Style
 
-internal val Style.dim get() = this == Style.Walkman || this == Style.Ps2 || this == Style.Sense
+internal val Style.dim get() = this == Style.Walkman || this == Style.Ps2 || this == Style.Sense ||
+  this == Style.Xbox || this == Style.Winamp || this == Style.Holo || this == Style.TouchWiz
 
 @Composable
 internal fun classicColors(style: Style, dark: Boolean, black: Boolean): androidx.compose.material3.ColorScheme {
@@ -29,6 +30,12 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
   val base = aquaColors(night, black)
   return remember(style, base, night, black) {
     val tint = when (style) {
+      Style.TouchWiz -> Color(0xff28607e)
+      Style.Winamp -> Color(0xff312f51)
+      Style.Xbox -> Color(0xff184400)
+      Style.Holo -> Color(0xff006691)
+      Style.Win11 -> Color(0xff145ca5)
+      Style.Platinum -> Color(0xff343478)
       Style.Luna -> Color(0xff1952a6)
       Style.Ios6 -> Color(0xff285286)
       Style.Walkman -> Color(0xffd84a00)
@@ -37,6 +44,12 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
     }
     val page = when {
       black -> Color.Black
+      style == Style.TouchWiz -> Color(0xff152839)
+      style == Style.Winamp -> Color(0xff171723)
+      style == Style.Xbox -> Color(0xff030903)
+      style == Style.Holo -> Color(0xff111111)
+      !night && style == Style.Win11 -> Color(0xfff5f8fc)
+      !night && style == Style.Platinum -> Color(0xffefefef)
       style == Style.Walkman -> Color(0xff672006)
       style == Style.Ps2 -> Color(0xff010525)
       style == Style.Sense -> Color(0xff101010)
@@ -44,6 +57,12 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
       else -> Color.White
     }
     val panel = when (style) {
+      Style.TouchWiz -> Color(0xff20394a)
+      Style.Winamp -> Color(0xff353452)
+      Style.Xbox -> Color(0xff11200c)
+      Style.Holo -> Color(0xff262626)
+      Style.Win11 -> if (night) Color(0xff26292f) else Color(0xffe3eaf3)
+      Style.Platinum -> if (night) Color(0xff424242) else Color(0xffcecece)
       Style.Walkman -> Color(0xff8a3109)
       Style.Ps2 -> Color(0xff101b46)
       Style.Sense -> Color(0xff282828)
@@ -87,6 +106,12 @@ private val focusSea = Brush.horizontalGradient(listOf(Color(0xff153d92), Color(
 private val focusGreen = vertical(0f to 0xff688e23, 1f to 0xff324d09)
 
 internal fun classicSelection(style: Style): Brush = when (style) {
+  Style.TouchWiz -> vertical(0f to 0xff287ebd, 1f to 0xff155688)
+  Style.Holo -> SolidColor(Color(0xff007cae))
+  Style.Winamp -> SolidColor(Color(0xff03008a))
+  Style.Xbox -> vertical(0f to 0xff659718, .56f to 0xff336900, 1f to 0xff204b03)
+  Style.Platinum -> SolidColor(Color(0xff000080))
+  Style.Win11 -> SolidColor(Color(0xff005a9e))
   Style.Luna -> SolidColor(Color(0xff316ac5))
   Style.Ios6 -> focusBlue
   Style.Walkman -> amber
@@ -96,6 +121,12 @@ internal fun classicSelection(style: Style): Brush = when (style) {
 
 internal fun face(style: Style, night: Boolean, pressed: Boolean, active: Boolean): Brush = when {
   pressed || active -> classicSelection(style)
+  style == Style.Holo -> SolidColor(Color(0xff383838))
+  style == Style.Winamp -> vertical(0f to 0xff929abe, .08f to 0xff565876, .88f to 0xff303349, 1f to 0xff171825)
+  style == Style.TouchWiz -> vertical(0f to 0xff51758d, 1f to 0xff22425d)
+  style == Style.Xbox -> vertical(0f to 0xff38601c, 1f to 0xff13220a)
+  style == Style.Platinum -> vertical(0f to 0xffffffff, .09f to 0xffe7e7e7, .93f to 0xffbbbbbb, 1f to 0xff5d5d5d)
+  style == Style.Win11 -> SolidColor(if (night) Color(0xff323337) else Color.White)
   style == Style.Ios6 -> iosKey
   style == Style.Walkman -> amber
   style == Style.Ps2 -> indigo
@@ -103,15 +134,23 @@ internal fun face(style: Style, night: Boolean, pressed: Boolean, active: Boolea
   else -> porcelain
 }
 
-internal fun Style.headerInk() = if (this == Style.Walkman) Color(0xff421800) else Color.White
+@Composable
+internal fun Style.headerInk() = when (this) {
+  Style.Walkman -> Color(0xff421800)
+  Style.Platinum, Style.Win11 -> MaterialTheme.colorScheme.onSurface
+  Style.Xbox -> Color(0xffc4ff7b)
+  Style.Winamp -> Color(0xfffaf8ca)
+  else -> Color.White
+}
 
 @Composable
 internal fun classicTitle(style: Style) = MaterialTheme.typography.titleMedium.copy(
-  color = style.headerInk(), textAlign = if (style == Style.Luna || style == Style.Sense) TextAlign.Start else TextAlign.Center,
+  color = style.headerInk(), textAlign = if (style == Style.Luna || style == Style.Sense || style == Style.Holo || style == Style.Win11 || style == Style.TouchWiz) TextAlign.Start else TextAlign.Center,
   fontWeight = when (style) {
     Style.Ps2, Style.Sense -> FontWeight.Normal
     else -> FontWeight.Bold
   }, shadow = when (style) {
+    Style.Win11, Style.Holo, Style.Platinum -> null
     Style.Ps2 -> Shadow(Color(0xff168cff), Offset(0f, 1f), 9f)
     Style.Walkman -> Shadow(Color.White.copy(.65f), Offset(0f, 1f), 1f)
     Style.Ios6 -> Shadow(Color.Black.copy(.6f), Offset(0f, -2f), 1f)
@@ -119,6 +158,12 @@ internal fun classicTitle(style: Style) = MaterialTheme.typography.titleMedium.c
   })
 
 internal fun Modifier.classicBar(style: Style, title: Boolean, dark: Boolean) = background(when (style) {
+  Style.Holo -> SolidColor(if (title) Color(0xff222222) else Color(0xff171717))
+  Style.TouchWiz -> vertical(0f to 0xff317baa, .07f to 0xff285f84, .96f to 0xff163951, 1f to 0xff101f2a)
+  Style.Winamp -> vertical(0f to 0xff6a6b93, .12f to 0xff242245, .5f to 0xff3f4060, .89f to 0xff1a1b37, 1f to 0xff77768c)
+  Style.Xbox -> Brush.horizontalGradient(listOf(Color(0xff0e2307), Color(0xff284314), Color(0xff0e2307)))
+  Style.Win11 -> SolidColor(if (dark) Color(0xff22252c) else Color(0xffe4edf8))
+  Style.Platinum -> if (dark) carbon else vertical(0f to 0xfffbfbfb, .06f to 0xffdedede, .94f to 0xffc7c7c7, 1f to 0xff707070)
   Style.Luna -> if (title) lunaBlue else if (dark) carbon else SolidColor(Color(0xffece9d8))
   Style.Ios6 -> if (title) iosBlue else if (dark) iosBlack else vertical(0f to 0xfffcfcfe, .08f to 0xffd3dbe6, 1f to 0xff9eafc5)
   Style.Ps2 -> indigo
@@ -143,6 +188,31 @@ internal fun Modifier.pinstripe(dark: Boolean) = drawWithCache {
 
 @Composable
 internal fun ClassicSwitch(style: Style, checked: Boolean) {
+  if (style == Style.Win11 || style == Style.Xbox) {
+    val thumb by animateDpAsState(if (checked) 21.dp else 0.dp,
+      if (LocalMotion.current) tween(138) else snap(), label = "toggle")
+    val shade = if (checked) style.trim() else MaterialTheme.colorScheme.outline
+    Box(Modifier.size(42.dp, 21.dp).background(if (checked) shade else Color.Transparent, CircleShape)
+      .border(1.dp, shade, CircleShape).padding(4.dp)) {
+      Box(Modifier.offset { IntOffset(thumb.roundToPx(), 0) }.size(13.dp)
+        .background(if (!checked) shade else if (style == Style.Xbox) Color.Black else Color.White, CircleShape))
+    }
+    return
+  }
+  if (style == Style.Holo || style == Style.TouchWiz || style == Style.Ps2) {
+    val slider by animateDpAsState(if (checked) 28.dp else 0.dp, if (LocalMotion.current) tween(128) else snap(), label = "slider")
+    val shape = RoundedCornerShape(if (style == Style.TouchWiz) 4.dp else 0.dp)
+    Box(Modifier.size(60.dp, 29.dp).background(Color(0xff101010), shape).border(1.dp, Color(0xff4a4b4c), shape).padding(2.dp)) {
+      Box(Modifier.offset { IntOffset(slider.roundToPx(), 0) }.size(28.dp, 25.dp)
+        .background(if (checked) style.trim() else Color(0xff696a6c), shape)
+        .border(1.dp, Color.White.copy(.28f), shape), contentAlignment = Alignment.Center) {
+        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+          repeat(3) { Spacer(Modifier.size(1.dp, 11.dp).background(Color.Black.copy(.35f))) }
+        }
+      }
+    }
+    return
+  }
   val ios = style == Style.Ios6
   val rail = if (ios) CircleShape else RoundedCornerShape(3.dp)
   val travel by animateDpAsState(if (checked) 27.dp else 0.dp,

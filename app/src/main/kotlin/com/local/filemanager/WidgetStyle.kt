@@ -99,6 +99,12 @@ internal class WidgetStyle(
       "tag" -> R.drawable.ds27_friends
       else -> R.drawable.ds27_activity
     }
+    Style.TouchWiz -> com.local.filemanager.ui.home.touchArt(symbol) ?: 0
+    Style.Winamp -> com.local.filemanager.ui.home.winampArt(symbol) ?: 0
+    Style.Xbox -> com.local.filemanager.ui.home.xboxArt(symbol) ?: 0
+    Style.Holo -> com.local.filemanager.ui.home.holoArt(symbol) ?: 0
+    Style.Win11 -> com.local.filemanager.ui.home.win11Art(symbol) ?: 0
+    Style.Platinum -> com.local.filemanager.ui.home.platinumArt(symbol) ?: 0
     Style.Walkman -> com.local.filemanager.ui.home.walkmanArt(symbol) ?: 0
     Style.Luna -> com.local.filemanager.ui.home.lunaArt(symbol) ?: 0
     Style.Palm, Style.Blades -> {
@@ -230,6 +236,12 @@ internal class WidgetStyle(
         Style.Palm -> theme(tone(0xffdfdfdf, 0xff313234), tone(0xfffdfdfd, 0xff454649), tone(0xff287eb4, 0xff90daff))
         Style.Luna -> theme(tone(0xffece9d8, 0xff172335), tone(0xffffffff, 0xff29374d), tone(0xff165bc5, 0xff86bbff))
         Style.Ios6 -> theme(tone(0xffc7cfda, 0xff222934), tone(0xffffffff, 0xff333c4a), tone(0xff254977, 0xff8fc3ff))
+        Style.TouchWiz -> theme(0xff152839.toInt(), 0xff20394a.toInt(), 0xff99d330.toInt(), white)
+        Style.Winamp -> theme(0xff171723.toInt(), 0xff353452.toInt(), 0xff5dff37.toInt(), white)
+        Style.Xbox -> theme(0xff030903.toInt(), 0xff11200c.toInt(), 0xffa1fd2f.toInt(), white)
+        Style.Holo -> theme(0xff111111.toInt(), 0xff262626.toInt(), 0xff33b5e5.toInt(), white)
+        Style.Win11 -> theme(0xfff5f8fc.toInt(), 0xffe3eaf3.toInt(), 0xff1870c6.toInt(), Color.BLACK)
+        Style.Platinum -> theme(0xffefefef.toInt(), 0xffcecece.toInt(), 0xff444499.toInt(), Color.BLACK)
         Style.Walkman -> theme(0xff692203.toInt(), 0xff85360a.toInt(), 0xffffb232.toInt(), white)
         Style.Ps2 -> theme(0xff050925.toInt(), 0xff122964.toInt(), 0xff6adeff.toInt(), white)
         Style.Sense -> theme(0xff0a0a0a.toInt(), 0xff383838.toInt(), 0xff99cf35.toInt(), white)

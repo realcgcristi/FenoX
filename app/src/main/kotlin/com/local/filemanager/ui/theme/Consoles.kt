@@ -39,6 +39,12 @@ private fun consoleFont(round: Float, weight: Int, width: Float) = Typography(
 @Composable
 internal fun consoleType(style: Style) = remember(style) {
   when (style) {
+    Style.TouchWiz -> consoleFont(0f, 450, 98f)
+    Style.Winamp -> consoleFont(0f, 510, 91f)
+    Style.Xbox -> consoleFont(0f, 505, 109f)
+    Style.Holo -> consoleFont(0f, 385, 99f)
+    Style.Win11 -> consoleFont(0f, 420, 98f)
+    Style.Platinum -> consoleFont(0f, 530, 93f)
     Style.Luna -> consoleFont(0f, 450, 94f)
     Style.Ios6 -> consoleFont(0f, 495, 98f)
     Style.Walkman -> consoleFont(12f, 485, 93f)
@@ -100,6 +106,12 @@ internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorSc
 }
 
 internal fun Style.radius() = when (this) {
+  Style.TouchWiz -> 6.dp
+  Style.Winamp -> 0.dp
+  Style.Xbox -> 18.dp
+  Style.Holo -> 0.dp
+  Style.Win11 -> 8.dp
+  Style.Platinum -> 2.dp
   Style.Luna -> 3.dp
   Style.Ios6 -> 9.dp
   Style.Walkman -> 5.dp
@@ -113,6 +125,12 @@ internal fun Style.radius() = when (this) {
 }
 
 internal fun Style.trim() = when (this) {
+  Style.TouchWiz -> Color(0xff99d330)
+  Style.Winamp -> Color(0xff5dff37)
+  Style.Xbox -> Color(0xffa1fd2f)
+  Style.Holo -> Color(0xff33b5e5)
+  Style.Win11 -> Color(0xff1870c6)
+  Style.Platinum -> Color(0xff444499)
   Style.Luna -> Color(0xFF2068DB)
   Style.Ios6 -> Color(0xFF7396C7)
   Style.Walkman -> Color(0xFFFFB133)
@@ -165,7 +183,8 @@ private val glassy = Brush.verticalGradient(0f to Color(0xFF9395A1), .42f to Col
   .52f to Color(0xFF393B4B), 1f to Color(0xFF242331))
 
 internal fun Style.active() = when (this) {
-  Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense -> classicSelection(this)
+  Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
+      Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum -> classicSelection(this)
   Style.Palm -> palmPress
   Style.Blades -> blade
   Style.Vita -> marine

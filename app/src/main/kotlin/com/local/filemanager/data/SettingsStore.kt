@@ -21,9 +21,16 @@ enum class Style(val title: String, val console: Boolean = false) {
   Material("Material 3"), Glass("Liquid Glass"), Dots("Nothing OS"), Metro("Metro"), Aero("Aero"), Xmb("XMB"), Aqua("Aqua"),
   Vita("LiveArea", true), ThreeDS("3DS HOME", true), Wii("Wii Menu", true),
   Blades("Xbox 360 Blades", true), Palm("Palm webOS", true),
-  Luna("Windows XP Luna", true), Ios6("iOS 6", true), Walkman("Walkman", true), Ps2("PlayStation 2", true), Sense("HTC Sense", true);
+  Luna("Windows XP Luna", true), Ios6("iOS 6", true), Walkman("Walkman", true), Ps2("PlayStation 2", true), Sense("HTC Sense", true),
+  TouchWiz("TouchWiz S3", true),
+  Winamp("Winamp Classic", true),
+  Xbox("Original Xbox", true),
+  Holo("Android 4.4 Holo", true),
+  Win11("Windows 11", true),
+  Platinum("Mac OS 9 Platinum", true);
 
-  val classic get() = this == Luna || this == Ios6 || this == Walkman || this == Ps2 || this == Sense
+  val classic get() = this == Luna || this == Ios6 || this == Walkman || this == Ps2 || this == Sense ||
+    this == TouchWiz || this == Winamp || this == Xbox || this == Holo || this == Win11 || this == Platinum
 }
 
 enum class ThemeMode { System, Light, Dark, Amoled }
@@ -116,7 +123,24 @@ class SettingsStore private constructor(context: Context) {
   fun style(value: Style) {
     prefs.edit().putString("style", value.name).apply()
     _style.value = value
+    _sounds.value = prefs.getBoolean(profile("interface_sounds"), defaultSounds)
+    _music.value = prefs.getBoolean(profile("menu_music"), prefs.getBoolean("menu_music", _sounds.value))
+    _transitionMode.value = readTransitionMode()
+    _typeScale.value = prefs.getInt(profile("type_scale"), 100).coerceIn(85, 130)
   }
+
+  private val _typeScale = MutableStateFlow(prefs.getInt(profile("type_scale"), 100).coerceIn(85, 130))
+  internal val typeScale = _typeScale.asStateFlow()
+
+  internal fun typeScale(scale: Int) {
+    _typeScale.value = scale.coerceIn(85, 130)
+    prefs.edit { putInt(profile("type_scale"), _typeScale.value) }
+  }
+
+  internal fun trial(style: Style) = com.local.filemanager.ui.settings.Trial(style, themeMode.value,
+    prefs.getBoolean("theme.${style.name}.interface_sounds", defaultSounds),
+    prefs.getString("theme.${style.name}.$KEY_TRANSITION", prefs.getString(KEY_TRANSITION, null)) != TransitionMode.Instant.name,
+    prefs.getInt("theme.${style.name}.type_scale", 100).coerceIn(85, 130))
 
   fun opaque(enabled: Boolean) {
     prefs.edit().putBoolean("reduce_transparency", enabled).apply()
@@ -131,22 +155,25 @@ class SettingsStore private constructor(context: Context) {
     get() = prefs.getBoolean("online_lyrics", false)
     set(value) { prefs.edit().putBoolean("online_lyrics", value).apply() }
 
-  private val _sounds = MutableStateFlow(prefs.getBoolean("interface_sounds",
-    android.provider.Settings.System.getInt(app.contentResolver, android.provider.Settings.System.SOUND_EFFECTS_ENABLED, 1) != 0))
+  private fun profile(key: String) = "theme.${_style.value.name}.$key"
+
+  private val defaultSounds = prefs.getBoolean("interface_sounds",
+    android.provider.Settings.System.getInt(app.contentResolver, android.provider.Settings.System.SOUND_EFFECTS_ENABLED, 1) != 0)
+  private val _sounds = MutableStateFlow(prefs.getBoolean(profile("interface_sounds"), defaultSounds))
   val sounds = _sounds.asStateFlow()
 
-  private val _music = MutableStateFlow(prefs.getBoolean("menu_music", _sounds.value))
+  private val _music = MutableStateFlow(prefs.getBoolean(profile("menu_music"), prefs.getBoolean("menu_music", _sounds.value)))
   val music = _music.asStateFlow()
 
   fun music(enabled: Boolean) {
-    prefs.edit { putBoolean("menu_music", enabled) }
+    prefs.edit { putBoolean(profile("menu_music"), enabled) }
     _music.value = enabled
   }
 
   fun sounds(enabled: Boolean) {
     prefs.edit {
-      putBoolean("interface_sounds", enabled)
-      putBoolean("menu_music", _music.value)
+      putBoolean(profile("interface_sounds"), enabled)
+      putBoolean(profile("menu_music"), _music.value)
     }
     _sounds.value = enabled
   }
@@ -549,7 +576,7 @@ class SettingsStore private constructor(context: Context) {
 
   fun setTransitionMode(mode: TransitionMode) {
     if (_transitionMode.value == mode) return
-    prefs.edit().putString(KEY_TRANSITION, mode.name).apply()
+    prefs.edit().putString(profile(KEY_TRANSITION), mode.name).apply()
     _transitionMode.value = mode
   }
 
@@ -623,7 +650,7 @@ class SettingsStore private constructor(context: Context) {
   }
 
   private fun readTransitionMode(): TransitionMode {
-    val stored = prefs.getString(KEY_TRANSITION, null)
+    val stored = prefs.getString(profile(KEY_TRANSITION), prefs.getString(KEY_TRANSITION, null))
     return TransitionMode.entries.firstOrNull { it.name == stored } ?: TransitionMode.Fade
   }
 
