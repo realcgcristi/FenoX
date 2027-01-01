@@ -250,8 +250,8 @@ internal suspend fun transcribe(
   }
 }
 
-private suspend fun samples(
-  context: Context, uri: android.net.Uri, receive: (ByteBuffer, MediaFormat, Long, Long) -> Unit,
+internal suspend fun samples(
+  context: Context, uri: android.net.Uri, startUs: Long = 0, receive: (ByteBuffer, MediaFormat, Long, Long) -> Unit,
 ) {
   val job = currentCoroutineContext()
   val source = MediaExtractor()
@@ -262,6 +262,7 @@ private suspend fun samples(
     }
     val track = (0 until source.trackCount).first { source.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true }
     source.selectTrack(track)
+    if (startUs > 0) source.seekTo(startUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
     val format = source.getTrackFormat(track)
     val duration = if (format.containsKey(MediaFormat.KEY_DURATION)) format.getLong(MediaFormat.KEY_DURATION) else 0
     val mime = checkNotNull(format.getString(MediaFormat.KEY_MIME))
