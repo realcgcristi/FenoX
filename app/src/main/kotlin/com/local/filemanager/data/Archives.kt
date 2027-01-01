@@ -140,8 +140,13 @@ internal object Archives {
   }
 
   fun preview(book: ArchiveIndex, path: String, output: File, password: CharArray?, checkpoint: () -> Unit) {
+    require(book.items.getValue(path).size in 0..previewLimit)
+    member(book, path, output, password, checkpoint)
+  }
+
+  fun member(book: ArchiveIndex, path: String, output: File, password: CharArray?, checkpoint: () -> Unit) {
     val item = book.items.getValue(path)
-    require(!item.folder && item.size in 0..previewLimit)
+    require(!item.folder && item.size >= 0)
     book.unchanged()
     val available = requireNotNull(output.parentFile).usableSpace - reserve
     if (item.size > available) throw ArchiveSpace()

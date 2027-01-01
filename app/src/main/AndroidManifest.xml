@@ -187,6 +187,17 @@
             </intent-filter>
         </provider>
 
+        <provider
+            android:name=".data.ArchiveProvider"
+            android:authorities="${applicationId}.archives"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
         <!-- Lets other apps read a single file picked via Share with / Open with. -->
         <provider
             android:name="androidx.core.content.FileProvider"
