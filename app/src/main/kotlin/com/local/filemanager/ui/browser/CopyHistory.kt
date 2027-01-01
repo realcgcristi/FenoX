@@ -102,6 +102,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
       history?.isFailure == true -> Detail(stringResource(R.string.paste_error_failed))
       jobs.isEmpty() -> Detail(stringResource(R.string.verify_empty))
       else -> {
+        ExportHistory(jobs, hidden)
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
           items(jobs, key = { it.id }) { job ->
             SheetAction(
