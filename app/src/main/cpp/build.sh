@@ -2,10 +2,16 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 source=$(cd "${1:?pass the path to tensorflow 2.19.0}" && pwd)
+test "$(git -C "$source" rev-parse HEAD)" = e36baa302922ea3c7131b302c2996bd2051ee5c4
+git -C "$source" diff --quiet HEAD --
 flat=$(dirname "$(command -v flatc)")
 flatc --version | grep -q '24.3.25'
 mkdir -p "$here/../../../build/photo"
 cd "$here/../../../build/photo"
+out="$here/../jniLibs"
+stage=$(mktemp -d "$here/../../../build/photo/stage.XXXXXXXX")
+trap 'if [ -d "$stage/previous" ] && [ ! -e "$out" ]; then mv "$stage/previous" "$out"; fi; rm -rf "$stage"' EXIT
+cp -R "$out" "$stage/libs"
 for abi in arm64-v8a armeabi-v7a x86_64 x86; do
   cmake -G Ninja -B "$abi" -S "$here" \
     -DTENSORFLOW="$source" \
@@ -35,6 +41,10 @@ for abi in arm64-v8a armeabi-v7a x86_64 x86; do
     -DCMAKE_POLICY_VERSION_MINIMUM=3.10 \
     -DTFLITE_HOST_TOOLS_DIR="$flat"
   cmake --build "$abi" --target photo --parallel "${JOBS:-2}"
-  mkdir -p "$here/../jniLibs/$abi"
-  cp "$abi/libphoto.so" "$here/../jniLibs/$abi/"
+  test -s "$abi/libphoto.so"
+  mkdir -p "$stage/libs/$abi"
+  cp "$abi/libphoto.so" "$stage/libs/$abi/"
 done
+(cd "$stage/libs" && sha256sum */libphoto.so) > SHA256SUMS
+mv "$out" "$stage/previous"
+mv "$stage/libs" "$out"

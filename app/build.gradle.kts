@@ -1,5 +1,3 @@
-import java.util.zip.ZipFile
-
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
@@ -61,35 +59,6 @@ kotlin {
   jvmToolchain(17)
 }
 
-abstract class PhotoModel : DefaultTask() {
-  @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
-  abstract val archive: RegularFileProperty
-  @get:OutputDirectory abstract val destination: DirectoryProperty
-
-  @TaskAction fun extract() {
-    val directory = destination.get().asFile.apply { mkdirs() }
-    fun ZipFile.copy(name: String, output: File) {
-      getInputStream(getEntry(name)).use { source -> output.outputStream().use { source.copyTo(it) } }
-    }
-    val model = directory.resolve("photo.model")
-    ZipFile(archive.get().asFile).use {
-      it.copy("assets/mlkit_label_default_model/mobile_ica_8bit_with_metadata_tflite", model)
-    }
-    ZipFile(model).use {
-      it.copy("0-labels-en.txt", directory.resolve("photo.labels"))
-      it.copy("0-score-calibration.txt", directory.resolve("photo.calibration"))
-    }
-  }
-}
-
-val images = configurations.create("photoModel") { isTransitive = false }
-androidComponents.onVariants { variant ->
-  val task = tasks.register<PhotoModel>("extract${variant.name.replaceFirstChar { it.uppercase() }}PhotoModel") {
-    archive.set(layout.file(images.elements.map { it.single().asFile }))
-  }
-  variant.sources.assets?.addGeneratedSourceDirectory(task, PhotoModel::destination)
-}
-
 dependencies {
   implementation("com.github.topjohnwu.libsu:service:6.0.0")
   implementation("dev.rikka.shizuku:api:13.1.5")
@@ -104,7 +73,6 @@ dependencies {
   implementation("org.eclipse.jgit:org.eclipse.jgit:6.10.1.202505221210-r")
   implementation("com.github.bumptech.glide:gifencoder-integration:4.16.0")
   implementation("com.google.zxing:core:3.5.3")
-  add(images.name, "com.google.mlkit:image-labeling:17.0.9@aar")
   implementation("com.google.crypto.tink:tink-android:1.24.0")
   implementation("net.lingala.zip4j:zip4j:2.11.5")
   implementation("androidx.exifinterface:exifinterface:1.4.2")

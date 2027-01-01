@@ -1,3 +1,11 @@
+MobileNet v1 1.0 224, quantized, and ImageNet labels
+https://github.com/google-coral/test_data/tree/104342d2d3480b3e66203073dac24f4e2dbb4c41
+Apache License 2.0, reproduced below
+FenoX uses the original weights and emits logits at tensor 86 instead of running the final reshape and softmax operators.
+Source: mobilenet_v1_1.0_224_quant.tflite, SHA-256 2d0ebfa2e75ae93c709e9ecc27570c9c0e49b7780733a840f82589fc1272fc3d
+Changes: the little-endian uint32 at offset 4260060 is 29, the one at 4262228 is 86, and the one at 4282768 is 3.
+Labels: imagenet_labels.txt, unmodified.
+
 tensorflow-2.19.0/LICENSE
                                  Apache License
                            Version 2.0, January 2004

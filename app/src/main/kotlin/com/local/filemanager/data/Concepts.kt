@@ -106,9 +106,6 @@ private class Labeler(private val context: Context) : Closeable {
   private fun buffer(bytes: Int) = ByteBuffer.allocateDirect(bytes).order(ByteOrder.nativeOrder())
   private fun lines(name: String) = context.assets.open(name).bufferedReader().use { it.readLines() }
   private val labels = lines("photo.labels")
-  private val calibration = lines("photo.calibration").map { line ->
-    line.takeIf { it.isNotBlank() }?.split(',')?.map { it.toDouble() }
-  }
   @androidx.annotation.Keep private val model = context.assets.open("photo.model").use { it.readBytes() }.let { bytes ->
     buffer(bytes.size).apply { put(bytes); rewind() }
   }
@@ -140,21 +137,67 @@ private class Labeler(private val context: Context) : Closeable {
     input.rewind()
     output.rewind()
     check(PhotoModel.classify(engine, input, output))
-    return labels.indices.mapNotNull { i ->
-      val curve = calibration[i] ?: return@mapNotNull null
-      val raw = ((output.get(i).toInt() and 255) - zero) * scale
-      if (curve.size > 3 && raw < curve[3]) return@mapNotNull null
-      val score = curve[0] / (1 + exp(-(curve[1] * raw + curve[2])))
-      if (score >= .57) labels[i] to score else null
-    }.sortedByDescending { it.second }.take(8).joinToString(" · ") { it.first }
+    val logits = DoubleArray(labels.size) { ((output.get(it).toInt() and 255) - zero) * scale.toDouble() }
+    val top = logits.max()
+    val total = logits.sumOf { exp(it - top) }
+    val hits = (1 until labels.size).filter { exp(logits[it] - top) >= .055 * total }
+      .sortedByDescending { logits[it] }.take(4)
+    val terms = linkedSetOf<String>()
+    for (index in hits) {
+      terms.add(labels[index].substringBefore(','))
+      when (index) {
+        in 152..269 -> terms.add("dog")
+        in 282..286 -> terms.add("cat")
+        in 8..25, in 81..101, in 128..147 -> terms.add("bird")
+        971, 973, 980 -> terms.add("mountain")
+        976 -> terms.add("lake")
+        979 -> terms.add("beach")
+        986, 990 -> terms.add("flower")
+      }
+    }
+    return terms.joinToString(" · ")
   }
 
   override fun close() = PhotoModel.release(engine)
 }
 
+private fun Bitmap.palette(): Int {
+  val counts = IntArray(9)
+  val hsv = FloatArray(3)
+  for (y in 0 until height step maxOf(1, height / 40)) {
+    for (x in 0 until width step maxOf(1, width / 40)) {
+      val pixel = getPixel(x, y)
+      if (pixel ushr 24 < 128) continue
+      android.graphics.Color.colorToHSV(pixel, hsv)
+      val slot = when {
+        hsv[2] < .16f -> 0
+        hsv[1] < .19f -> 1
+        hsv[0] < 15 || hsv[0] >= 344 -> 2
+        hsv[0] < 42 -> 3
+        hsv[0] < 68 -> 4
+        hsv[0] < 165 -> 5
+        hsv[0] < 255 -> 6
+        hsv[0] < 302 -> 7
+        else -> 8
+      }
+      counts[slot]++
+    }
+  }
+  val ratio = when {
+    width > height * 1.08 -> 10
+    height > width * 1.08 -> 11
+    else -> 9
+  }
+  var mask = 1 shl ratio
+  val total = counts.sum()
+  for (i in counts.indices.sortedByDescending { counts[it] }.take(2))
+    if (counts[i] * 6 >= total && counts[i] != 0) mask = mask or (1 shl i)
+  return mask
+}
+
 internal class Topic(
   val path: String, val size: Long, val modified: Long, val changed: Long, val inode: Long,
-  val labels: String, val tokens: IntArray, val vector: ByteArray,
+  val labels: String, val tokens: IntArray, val vector: ByteArray, val palette: Int,
 ) {
   val name get() = path.substringAfterLast('/')
   fun current(): Boolean = runCatching {
@@ -165,15 +208,17 @@ internal class Topic(
 }
 
 internal class Concepts(val folder: String, val rows: List<Topic>, val skipped: Boolean, val truncated: Boolean,
-  private val vocabulary: Vocabulary) {
-  suspend fun search(query: String): List<Topic> {
+  private val vocabulary: Vocabulary, private val settings: SettingsStore) {
+  suspend fun search(query: String, mask: Int = 0): List<Topic> {
     val job = currentCoroutineContext()
     val filters = words(query).distinct().take(10).toList()
-    if (filters.isEmpty()) return emptyList()
+    if (filters.isEmpty() && mask == 0) return emptyList()
     val vector = vocabulary.average(filters.asSequence())
     val fuzzy = filters.all { it.length > 2 && it.none(Char::isDigit) }
     return rows.asSequence().mapNotNull { row ->
       job.ensureActive()
+      if (row.palette and mask != mask || settings.omitted(row.path)) return@mapNotNull null
+      if (filters.isEmpty()) return@mapNotNull row to 1f
       val text = row.name.lowercase()
       var points = 0
       var missing = false
@@ -211,16 +256,18 @@ internal class ConceptIndex(private val context: Context) {
   private val language by lazy { Vocabulary(context) }
   private val store = AtomicFile(File(context.noBackupFilesDir, "topics.bin"))
   private val root = FileRepository(context).root
+  private val settings = SettingsStore.get(context)
 
   private fun allowed(dir: File) = dir != root && dir.startsWith(root) && dir.canonicalFile == dir &&
-    "/." !in dir.path && !Trash.reserved(dir.path) && !FileOperations.staging(dir.path)
+    !settings.omitted(dir.path) && "/." !in dir.path && !Trash.reserved(dir.path) && !FileOperations.staging(dir.path)
 
   suspend fun clear() = indexing.withLock { store.delete() }
 
   suspend fun load(): Concepts? = indexing.withLock {
     try {
       DataInputStream(store.openRead().buffered()).use { input ->
-        check(input.readInt() == 2)
+        val format = input.readInt()
+        check(format in 2..3)
         val folder = File(input.readUTF())
         check(allowed(folder) && folder.isDirectory)
         val skipped = input.readBoolean()
@@ -231,9 +278,9 @@ internal class ConceptIndex(private val context: Context) {
           check(File(path).startsWith(folder))
           Topic(path, input.readLong(), input.readLong(), input.readLong(), input.readLong(), input.readUTF(),
             IntArray(input.readInt().also { check(it in 0..384) }) { input.readInt() },
-            ByteArray(Vocabulary.width).also(input::readFully))
+            ByteArray(Vocabulary.width).also(input::readFully), if (format >= 3) input.readInt() else 0)
         }
-        Concepts(folder.path, rows, skipped, truncated, language)
+        Concepts(folder.path, rows, skipped, truncated, language, settings)
       }
     } catch (_: IOException) { null } catch (_: IllegalStateException) { null }
   }
@@ -242,7 +289,7 @@ internal class ConceptIndex(private val context: Context) {
     val file = store.startWrite()
     try {
       val out = DataOutputStream(file.buffered())
-      out.writeInt(2)
+      out.writeInt(3)
       out.writeUTF(index.folder)
       out.writeBoolean(index.skipped)
       out.writeBoolean(index.truncated)
@@ -257,6 +304,7 @@ internal class ConceptIndex(private val context: Context) {
         out.writeInt(row.tokens.size)
         row.tokens.forEach(out::writeInt)
         out.write(row.vector)
+        out.writeInt(row.palette)
       }
       out.flush()
       store.finishWrite(file)
@@ -293,11 +341,13 @@ internal class ConceptIndex(private val context: Context) {
         try {
           if (!allowed(file) || TransferService.inUse(file.path)) { skipped = true; continue }
           val cached = cache[file.path]
-          if (cached != null && cached.current()) { rows.add(cached); continue }
+          if (cached != null && (!image || cached.palette != 0) && cached.current()) { rows.add(cached); continue }
           val stat = Os.lstat(file.path)
-          val labels = if (!image) "" else {
+          var palette = 0
+          val labels = if (!image) "" else withContext(ThumbnailLoader.workers) {
             val bitmap = ThumbnailLoader.image(file, 448)
             try {
+              palette = bitmap.palette()
               checkNotNull(classifier.value).classify(bitmap)
             } finally { bitmap.recycle() }
           }
@@ -308,13 +358,13 @@ internal class ConceptIndex(private val context: Context) {
             meanings[word]?.let { terms.add(-it) }
           }
           val row = Topic(file.path, stat.st_size, stat.st_mtime, stat.st_ctime, stat.st_ino,
-            labels, terms.sorted().toIntArray(), language.average(words(file.nameWithoutExtension + " " + body)))
+            labels, terms.sorted().toIntArray(), language.average(words(file.nameWithoutExtension + " " + body)), palette)
           if (row.current()) rows.add(row) else skipped = true
         } catch (e: CancellationException) { throw e }
         catch (_: Exception) { skipped = true }
       }
       job.ensureActive()
-      val result = Concepts(path, rows, skipped, truncated, language)
+      val result = Concepts(path, rows, skipped, truncated, language, settings)
       save(result)
       result
     } finally { if (classifier.isInitialized()) classifier.value?.close() }

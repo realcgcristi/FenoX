@@ -1,6 +1,16 @@
 package com.local.filemanager.ui.viewer
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -83,11 +93,14 @@ internal fun ConceptSearch(close: () -> Unit, reveal: (String) -> Unit) {
     return
   }
   val text = query.trim()
-  var results by remember(current, text) { mutableStateOf<List<Topic>?>(null) }
-  LaunchedEffect(current, text) {
-    if (text.isNotBlank() && current != null) {
+  var color by remember(current) { mutableIntStateOf(0) }
+  var shape by remember(current) { mutableIntStateOf(0) }
+  val mask = color or shape
+  var results by remember(current, text, mask) { mutableStateOf<List<Topic>?>(null) }
+  LaunchedEffect(current, text, mask) {
+    if ((text.isNotBlank() || mask != 0) && current != null) {
       delay(230)
-      results = withContext(Dispatchers.IO) { current.search(text) }
+      results = withContext(Dispatchers.IO) { current.search(text, mask) }
     }
   }
   BrowserSheet(stringResource(R.string.concept_search), close) {
@@ -109,7 +122,32 @@ internal fun ConceptSearch(close: () -> Unit, reveal: (String) -> Unit) {
           if (current.skipped) Detail(stringResource(R.string.search_skipped))
           EntryField(query, { query = it.take(160) }, Modifier.fillMaxWidth(), singleLine = true,
             label = { Text(stringResource(R.string.search)) })
-          if (text.isNotEmpty()) {
+          if (current.rows.any { it.palette != 0 }) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+              val ink = MaterialTheme.colorScheme.onSurface
+              listOf("1:1", "16:9", "9:16").forEachIndexed { index, label ->
+                val key = 1 shl (9 + index)
+                Box(Modifier.size(52.dp, 48.dp).toggleable(shape == key) { shape = if (it) key else 0 },
+                  contentAlignment = Alignment.Center) {
+                  Text(label, Modifier.border(if (shape == key) 2.dp else 1.dp,
+                    if (shape == key) ink else ink.copy(.36f)).padding(4.dp), style = MaterialTheme.typography.labelMedium)
+                }
+              }
+              val names = listOf(R.string.markup_black, R.string.settings_theme_light, R.string.markup_red, R.string.metro_orange,
+                R.string.markup_yellow, R.string.markup_green, R.string.markup_blue, R.string.metro_purple, R.string.markup_pink)
+              listOf(0xff171717, 0xffdddddd, 0xffe14639, 0xffe78337, 0xffffce35, 0xff429948, 0xff3176d6,
+                0xff7c46c8, 0xffea579a).forEachIndexed { index, paint ->
+                val key = 1 shl index
+                val label = stringResource(names[index])
+                Box(Modifier.size(48.dp).semantics { contentDescription = label }
+                  .toggleable(color == key) { color = if (it) key else 0 }, contentAlignment = Alignment.Center) {
+                  Box(Modifier.size(32.dp).border(if (color == key) 2.dp else 1.dp,
+                    if (color == key) ink else ink.copy(.28f), CircleShape).padding(4.dp).background(Color(paint), CircleShape))
+                }
+              }
+            }
+          }
+          if (text.isNotEmpty() || mask != 0) {
             val matches = results
             when {
               matches == null -> LoadingBar(Modifier.fillMaxWidth())
