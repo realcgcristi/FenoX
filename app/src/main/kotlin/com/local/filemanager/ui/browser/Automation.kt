@@ -34,7 +34,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONObject
 
-private data class Routine(
+internal data class Routine(
   val id: String, val source: String, val ext: String, val prefix: String, val hours: Int,
   val action: Action, val preset: String,
 ) {
@@ -44,7 +44,7 @@ private data class Routine(
   fun allows(other: Routine) = source != other.action.path && other.source != action.path
 }
 
-private class Routines(private val app: Context) {
+internal class Routines(private val app: Context) {
   private val prefs = app.getSharedPreferences("routines", Context.MODE_PRIVATE)
   private val results = app.getSharedPreferences("routine_runs", Context.MODE_PRIVATE)
   private val work = WorkManager.getInstance(app)
@@ -117,7 +117,8 @@ private class Routines(private val app: Context) {
     }.sortedBy { it.name }
   }
 
-  suspend fun run(id: String) = mutex.withLock {
+  suspend fun run(id: String, ticket: String? = null) = mutex.withLock {
+    if (ticket != null && app.grants.getString(id, null) != ticket) return@withLock
     val rule = list().find { it.id == id } ?: return@withLock
     var done = 0
     var failed = 0
@@ -144,7 +145,7 @@ private class Routines(private val app: Context) {
 class AutomationWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context,params) {
   override suspend fun doWork() = withContext(Dispatchers.IO) {
     val id = inputData.getString("id") ?: return@withContext Result.failure()
-    try { Routines(applicationContext).run(id); Result.success() }
+    try { Routines(applicationContext).run(id, inputData.getString("ticket")); Result.success() }
     catch (e: CancellationException) { throw e }
     catch (_: Exception) { if (runAttemptCount == 0) Result.retry() else Result.failure() }
   }
@@ -206,6 +207,10 @@ internal fun Automations(initial: String?, close: () -> Unit) {
         Detail(listOf(interval, item.preset, item.prefix, item.ext, repo.status(item.id)).filter { it.isNotEmpty() }.joinToString(" · "))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
           TextButton({ run { repo.run(item.id) } }, Modifier.weight(1f)) { Text(stringResource(R.string.automation_run)) }
+          if (app.grants.contains(item.id)) IconButton({
+            app.revoke(item.id)
+            revision++
+          }) { Icon(Icons.Rounded.LinkOff, stringResource(R.string.provider_remove, "Tasker / MacroDroid")) }
           IconButton({ run { repo.remove(item) } }) { Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.action_delete)) }
         }
       }
