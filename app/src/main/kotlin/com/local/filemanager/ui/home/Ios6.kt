@@ -17,11 +17,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -34,6 +36,7 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.LocalTabs
 import com.local.filemanager.ui.icons.IosIcon
 import com.local.filemanager.ui.theme.Notice
+import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.classicBar
 import com.local.filemanager.ui.theme.classicSelection
 import com.local.filemanager.ui.theme.classicTitle
@@ -73,7 +76,13 @@ internal fun Ios6(
       formatSize(disk.freeBytes)) else "") { if (access) open(HomeCategory.InternalStorage) else grant() }
   val device = listOf(storage) + links.categories.filter { it.category == HomeCategory.Downloads } + listOfNotNull(links.analysis)
   val media = links.categories.filterNot { it.category == HomeCategory.Downloads }
-  val marks = links.sections.getValue(R.string.bookmarks)
+  val motion = LocalMotion.current
+  val marks = if (access) links.sections.getValue(R.string.bookmarks) else emptyList()
+  val pins = links.pinned.filter { access || it.category != null }
+  val folders = if (access) links.folders else emptyList()
+  val savedGroups = listOf(R.string.home_pinned to pins, R.string.bookmarks to marks, R.string.smart_folders to folders)
+  val homeGroups = listOf(R.string.home_pinned to pins, R.string.categories to media, R.string.home_actions to links.actions,
+    R.string.smart_folders to folders, R.string.bookmarks to marks, R.string.cat_network to links.network)
   Column(modifier.fillMaxSize().background(Color(0xff223044)).windowInsetsPadding(WindowInsets.safeDrawing)) {
     Box(Modifier.fillMaxWidth().classicBar(Style.Ios6, true, dark).heightIn(min = 45.dp).padding(horizontal = 6.dp)) {
       ButtonKey(refresh, Modifier.align(Alignment.CenterStart)) {
@@ -97,19 +106,27 @@ internal fun Ios6(
           item { Group(device, dark, remove) }
           item { drives() }
         }
-        val sections = if (saved) listOf(links.pinned, marks, links.folders, links.actions, links.network)
-          else listOf(links.pinned, media, links.actions, links.folders, marks, links.network)
-        for (group in sections) if (group.isNotEmpty()) item { Group(group, dark, remove) }
+        for ((key, group) in if (saved) savedGroups else homeGroups) if (group.isNotEmpty()) item {
+          GroupTitle(key, dark)
+          Group(group, dark, remove)
+        }
+        if (saved && savedGroups.all { it.second.isEmpty() }) item {
+          GroupTitle(R.string.bookmarks, dark)
+          Customize(links, trigger = { edit ->
+            val custom = HomeLink(null, stringResource(R.string.home_customize), Icons.Rounded.Edit, "", open = edit)
+            Group(listOf(storage, custom), dark, remove)
+          })
+        }
       }
       Notice(snackbar, Modifier.align(Alignment.BottomCenter))
     }
     Row(Modifier.fillMaxWidth().background(iosBlack).padding(2.dp)) {
       TabKey(R.string.home, Icons.Rounded.Home, !saved) {
-        if (!saved) scope.launch { state.animateScrollToItem(0) }
+        if (!saved) scope.launch { if (motion) state.animateScrollToItem(0) else state.scrollToItem(0) }
         saved = false
       }
       TabKey(R.string.bookmarks, Icons.Rounded.Star, saved) {
-        if (saved) scope.launch { library.animateScrollToItem(0) }
+        if (saved) scope.launch { if (motion) library.animateScrollToItem(0) else library.scrollToItem(0) }
         saved = true
       }
       if (tabs != null) TabKey(R.string.tabs, Icons.Rounded.FilterNone) { tabs.visible = true }
@@ -134,14 +151,32 @@ private fun ButtonKey(action: () -> Unit, modifier: Modifier, content: @Composab
 
 @Composable
 private fun RowScope.TabKey(label: Int, icon: ImageVector, selected: Boolean = false, action: () -> Unit) {
-  val color = if (selected) Color.White else Color(0xffc1c2c3)
-  Column(Modifier.weight(1f).clip(RoundedCornerShape(4.dp)).clickable(role = Role.Tab, onClick = action)
-    .background(if (selected) Color.White.copy(.16f) else Color.Transparent).padding(top = 2.dp, bottom = 1.dp),
+  val source = remember { MutableInteractionSource() }
+  val down by source.collectIsPressedAsState()
+  val lit = selected || down
+  val color = if (lit) Color.White else Color(0xffb5b5b5)
+  val ink = if (lit) listOf(Color(0xffeefaff), Color(0xff53caff), Color(0xff038fff), Color(0xff7bdeff))
+    else listOf(Color(0xffeeeeee), Color(0xffbbbbbb), Color(0xff868686))
+  Column(Modifier.weight(1f).clip(RoundedCornerShape(4.dp)).semantics { this.selected = selected }
+    .clickable(source, null, role = Role.Tab, onClick = action)
+    .background(if (lit) Color.White.copy(.16f) else Color.Transparent).padding(top = 3.dp, bottom = 2.dp),
     horizontalAlignment = Alignment.CenterHorizontally) {
-    Icon(icon, null, Modifier.size(29.dp), tint = if (selected) Color(0xff4dc3ff) else Color(0xffaaaaaa))
+    Icon(icon, null, Modifier.size(29.dp).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+      .drawWithCache {
+        val light = Brush.verticalGradient(ink)
+        onDrawWithContent { drawContent(); drawRect(light, blendMode = BlendMode.SrcIn) }
+      }, tint = Color.White)
     Text(stringResource(label), color = color, fontSize = 10.sp, lineHeight = 14.sp,
       fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
+}
+
+@Composable
+private fun GroupTitle(label: Int, dark: Boolean) {
+  val shine = if (dark) Color.Black else Color.White
+  Text(stringResource(label), Modifier.padding(start = 11.dp, bottom = 7.dp).semantics { heading() },
+    style = MaterialTheme.typography.titleMedium.copy(shadow = Shadow(shine.copy(.88f), Offset(0f, 2f), .5f)),
+    fontSize = 16.sp, fontWeight = FontWeight.Bold, color = if (dark) Color(0xffb8c5d6) else Color(0xff4c566c))
 }
 
 @Composable
