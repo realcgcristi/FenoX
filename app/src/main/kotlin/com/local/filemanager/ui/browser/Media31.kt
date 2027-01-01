@@ -53,12 +53,18 @@ internal fun MediaPicker(
   val selected = remember(folder) { mutableStateListOf<FileEntry>() }
   var count by remember { mutableIntStateOf(0) }
   var warning by remember(folder) { mutableIntStateOf(0) }
-  LaunchedEffect(folder, kind) {
+  LaunchedEffect(folder, kind, title, documents) {
     try {
       files = withContext(Dispatchers.IO) {
         val (all, skipped) = FileRepository(context).mediaFiles(folder, documents) { count = it }
         if (skipped) warning = R.string.search_skipped
-        all.filter { if (kind == null) documents || playlist(it.name) else fileKindFor(it.name) == kind }.sortedBy { it.name.lowercase() }
+        all.filter {
+          when {
+            title == R.string.video_gif -> it.name.endsWith(".gif", true) || it.name.endsWith(".webp", true)
+            kind == null -> documents || playlist(it.name)
+            else -> fileKindFor(it.name) == kind
+          }
+        }.sortedBy { it.name.lowercase() }
       }
     } catch (cancelled: CancellationException) { throw cancelled }
     catch (_: Exception) { warning = R.string.folder_unreadable }
@@ -128,6 +134,7 @@ internal fun Media31(entries: List<FileEntry>, dismiss: () -> Unit) {
     create = false
   }
   when (mode) {
+    R.string.studio_media -> Media32(entries, ::back)
     R.string.audio_similar -> SimilarAudio(folder, audio, ::back)
     R.string.audio_convert -> {
       val tracks = batch.ifEmpty { audio }
@@ -159,7 +166,7 @@ internal fun Media31(entries: List<FileEntry>, dismiss: () -> Unit) {
       if (library || audio.isNotEmpty()) Option(R.string.audio_convert, Icons.Rounded.GraphicEq) { mode = R.string.audio_convert }
       if (library || audio.size > 1) Option(R.string.audio_similar, Icons.Rounded.FindInPage) { mode = R.string.audio_similar }
       if (library || videos.isNotEmpty()) Option(R.string.video_storyboard, Icons.Rounded.Movie) { mode = R.string.video_storyboard }
-      if (!library && audio.isEmpty() && videos.isEmpty() && lists.isEmpty()) Detail(stringResource(R.string.media_empty_bucket))
+      Option(R.string.studio_media, Icons.Rounded.Tune) { mode = R.string.studio_media }
       PearlButton(dismiss, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
     }
   }
