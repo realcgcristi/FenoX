@@ -128,6 +128,7 @@ internal class Reader(
   var viewport by mutableStateOf(IntSize.Zero)
   var match by mutableStateOf<PdfMatch?>(null)
   var selection by mutableStateOf<PdfSelection?>(null)
+  var notes by mutableStateOf(false)
   var request by mutableStateOf<PdfRequest?>(null)
   enum class Picker { Pages, Bookmarks, Contents }
   var picker by mutableStateOf<Picker?>(null)

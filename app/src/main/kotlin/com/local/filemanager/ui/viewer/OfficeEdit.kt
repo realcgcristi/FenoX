@@ -152,6 +152,57 @@ private fun Publication.draft(page: Folio): OfficeDraft = ZipFile(file).use { zi
   OfficeDraft(xml, edits)
 }
 
+private fun Document.invalidate(): Boolean {
+  val root = documentElement
+  val formulas = root.elements("f").filter { it.parentNode.localName == "c" && it.namespaceURI == root.namespaceURI }
+  for (formula in formulas) {
+    val cell = formula.parentNode as Element
+    // a spilled range can contain cached values in cells without a formula
+    require(formula.getAttribute("t") !in setOf("array", "dataTable") || ':' !in formula.getAttribute("ref").orEmpty())
+    cell.elements("v").filter { it.parentNode == cell }.forEach { cell.removeChild(it) }
+  }
+  return formulas.isNotEmpty()
+}
+
+private fun Document.recalculate() {
+  val root = documentElement
+  val calc = root.elements("calcPr").firstOrNull { it.parentNode == root } ?: run {
+    val prefix = root.prefix?.let { it + ":" }.orEmpty()
+    val node = createElementNS(root.namespaceURI, prefix + "calcPr")
+    val before = setOf("fileVersion", "fileSharing", "workbookPr", "workbookProtection", "bookViews", "sheets",
+      "functionGroups", "externalReferences", "definedNames")
+    val next = generateSequence(root.firstChild) { it.nextSibling }
+      .firstOrNull { it is Element && it.localName !in before }
+    root.insertBefore(node, next)
+    node
+  }
+  calc.setAttribute("fullCalcOnLoad", "1")
+  calc.setAttribute("forceFullCalc", "1")
+  calc.setAttribute("calcCompleted", "0")
+}
+
+private fun Document.invalidateOds() {
+  for (cell in documentElement.elements("table-cell")) {
+    if (!cell.hasAttributeNS(tableNs, "formula")) continue
+    for (name in listOf("number-matrix-columns-spanned", "number-matrix-rows-spanned")) {
+      require((cell.getAttributeNS(tableNs, name)?.toIntOrNull() ?: 1) == 1)
+    }
+    for (name in listOf("value", "value-type", "string-value", "boolean-value", "date-value", "time-value", "currency")) {
+      if (cell.hasAttributeNS(office, name)) cell.removeAttributeNS(office, name)
+    }
+    val extension = "urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0"
+    if (cell.hasAttributeNS(extension, "value-type")) cell.removeAttributeNS(extension, "value-type")
+    cell.elements("p").filter { it.parentNode == cell }.forEach { cell.removeChild(it) }
+  }
+}
+
+private fun Document.writeTo(writer: ZipOutputStream) {
+  val stream = ByteArrayOutputStream()
+  TransformerFactory.newInstance().newTransformer().transform(DOMSource(this), StreamResult(stream))
+  bound(stream.size() <= 3145728)
+  stream.writeTo(writer)
+}
+
 internal suspend fun Publication.update(
   repo: FileRepository, page: Folio, changes: Map<Int, String>,
 ): File {
@@ -159,20 +210,28 @@ internal suspend fun Publication.update(
   val draft = draft(page)
   val job = currentCoroutineContext()
   for ((index, text) in changes) draft.edits[index].apply(text)
-  val stream = ByteArrayOutputStream()
-  TransformerFactory.newInstance().newTransformer().transform(DOMSource(draft.xml), StreamResult(stream))
-  bound(stream.size() <= 3145728)
+  if (type == "ods") draft.xml.invalidateOds()
   return repo.mediaCopy(checkNotNull(file.parentFile), file.name, { input.matches() && stamp(file.path) == version }) { target ->
     ZipFile(file).use { archive ->
+      val sheets = if (type == "xlsx") DocumentInput(archive, job.job).worksheets() + page.path else emptySet()
       ZipOutputStream(target.outputStream().buffered()).use { writer ->
         val buffer = ByteArray(65536)
         for (entry in archive.entries()) {
           job.ensureActive()
-          val replace = entry.name == page.path
-          val copy = if (!replace && entry.method == ZipEntry.STORED) ZipEntry(entry)
+          val replacement = when {
+            entry.name in sheets -> {
+              val edited = entry.name == page.path
+              val sheet = if (edited) draft.xml else archive.xmlPart(entry.name)
+              if (sheet.invalidate() || edited) sheet else null
+            }
+            type == "xlsx" && entry.name == "xl/workbook.xml" -> archive.xmlPart(entry.name).apply { recalculate() }
+            entry.name == page.path -> draft.xml
+            else -> null
+          }
+          val copy = if (replacement == null && entry.method == ZipEntry.STORED) ZipEntry(entry)
             else ZipEntry(entry.name).apply { time = entry.time }
           writer.putNextEntry(copy)
-          if (replace) stream.writeTo(writer)
+          if (replacement != null) replacement.writeTo(writer)
           else archive.getInputStream(entry).use { source ->
             var remaining = entry.size
             while (true) {
@@ -220,6 +279,7 @@ internal fun OfficeEdit(book: Publication, page: Folio, close: () -> Unit) {
       available.isEmpty() -> Detail(stringResource(R.string.editor_read))
       else -> {
         Detail(page.title.ifBlank { book.file.name })
+        if (book.table) Detail(stringResource(R.string.media_recalculate))
         ShortField(R.string.search, filter) { filter = it }
         val visible = remember(available, filter) {
           available.indices.filter { available[it].second.contains(filter, true) || available[it].first.contains(filter, true) }

@@ -166,10 +166,12 @@ private fun column(reference: String): Int {
 }
 
 internal fun DocumentInput.workbook(path: String): List<List<String>> {
+  pending = false
   val shared = mutableListOf<String>()
   val numberFormats = mutableListOf<Int>()
   val value = StringBuilder()
   val formula = StringBuilder()
+  var calculated = false
   var reading = false
   var epoch = false
   xml("xl/workbook.xml") { type ->
@@ -215,9 +217,13 @@ internal fun DocumentInput.workbook(path: String): List<List<String>> {
           format = numberFormats.getOrNull(attribute("s")?.toIntOrNull() ?: 0) ?: 0
           value.clear()
           formula.clear()
+          calculated = false
         }
         "t", "v" -> mode = 1
-        "f" -> mode = 2
+        "f" -> {
+          calculated = true
+          mode = 2
+        }
       }
       XmlPullParser.TEXT, XmlPullParser.CDSECT, XmlPullParser.ENTITY_REF -> when (mode) {
         1 -> value.append(text.orEmpty())
@@ -226,8 +232,10 @@ internal fun DocumentInput.workbook(path: String): List<List<String>> {
       XmlPullParser.END_TAG -> when (name) {
         "t", "v", "f" -> mode = 0
         "c" -> {
-          val display = if (value.isEmpty() && formula.isNotEmpty()) "=$formula"
-            else value.toString().value(kind, shared, format, epoch)
+          val display = if (value.isEmpty() && calculated) {
+            pending = true
+            "=" + formula.toString().ifEmpty { "…" }
+          } else value.toString().value(kind, shared, format, epoch)
           rows.append(display, position = position)
         }
         "row" -> rows.finish(index = row)
@@ -238,6 +246,7 @@ internal fun DocumentInput.workbook(path: String): List<List<String>> {
 }
 
 internal fun DocumentInput.opendocument(index: Int): List<List<String>> {
+  pending = false
   val rows = SheetRows()
   val field = StringBuilder()
   var sheet = -1
@@ -245,6 +254,7 @@ internal fun DocumentInput.opendocument(index: Int): List<List<String>> {
   var rowCount = 1
   var colCount = 1
   var value: String? = null
+  var formula: String? = null
   var reading = false
   xml("content.xml") { type ->
     if (name == "table") {
@@ -258,6 +268,7 @@ internal fun DocumentInput.opendocument(index: Int): List<List<String>> {
         "covered-table-cell", "table-cell" -> {
           colCount = attribute("number-columns-repeated")?.toIntOrNull() ?: 1
           field.clear()
+          formula = attribute("formula")
           value = attribute("value") ?: attribute("date-value") ?: attribute("boolean-value") ?: attribute("string-value")
         }
         "p" -> {
@@ -270,7 +281,13 @@ internal fun DocumentInput.opendocument(index: Int): List<List<String>> {
       XmlPullParser.TEXT, XmlPullParser.CDSECT, XmlPullParser.ENTITY_REF -> if (reading) field.append(text.orEmpty())
       XmlPullParser.END_TAG -> when (name) {
         "p" -> reading = false
-        "covered-table-cell", "table-cell" -> rows.append(field.toString().ifEmpty { value.orEmpty() }, colCount)
+        "covered-table-cell", "table-cell" -> {
+          val display = field.toString().ifEmpty { value.orEmpty() }
+          if (display.isEmpty() && formula != null) {
+            pending = true
+            rows.append("=" + formula.orEmpty().substringAfter('=').ifEmpty { "…" }, colCount)
+          } else rows.append(display, colCount)
+        }
         "table-row" -> rows.finish(rowCount)
       }
     }

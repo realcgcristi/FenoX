@@ -23,7 +23,8 @@ internal fun bound(value: Boolean) { if (!value) throw DocumentLimit() }
 
 internal class Folio(val path: String, val title: String, val index: Int = 0)
 internal class Paragraph(val text: String = "", val heading: Boolean = false, val image: String? = null)
-internal class DocumentPage(val text: List<Paragraph> = emptyList(), val rows: List<List<String>>? = null)
+internal class DocumentPage(val text: List<Paragraph> = emptyList(), val rows: List<List<String>>? = null,
+  val pending: Boolean = false)
 
 private fun expand(size: Long, limit: Int, job: Job, read: (ByteArray) -> Int): ByteArray {
   bound(size in 0..limit.toLong())
@@ -61,6 +62,7 @@ private fun resolve(source: String, link: String?): String? {
 
 internal class DocumentInput(private val zip: ZipFile, private val job: Job) {
   private var size = 0L
+  var pending = false
   fun exists(path: String) = zip.getEntry(path)?.isDirectory == false
   fun bytes(path: String, limit: Int = 12 * 1024 * 1024): ByteArray {
     val item = checkNotNull(zip.getEntry(path))
@@ -88,12 +90,15 @@ internal class DocumentInput(private val zip: ZipFile, private val job: Job) {
     }
   }
 
-  private fun relations(path: String): Map<String, String> {
+  fun worksheets() = relations("xl/workbook.xml", "worksheet").values.toSet()
+
+  private fun relations(path: String, kind: String? = null): Map<String, String> {
     val table = mutableMapOf<String, String>()
     val rels = path.substringBeforeLast('/') + "/_rels/" + path.substringAfterLast('/') + ".rels"
     if (!exists(rels)) return table
     xml(rels) { type ->
       if (type == XmlPullParser.START_TAG && name == "Relationship" && attribute("TargetMode") != "External") {
+        if (kind != null && attribute("Type")?.substringAfterLast('/') != kind) return@xml
         val target = resolve(path, attribute("Target")) ?: return@xml
         val id = attribute("Id") ?: return@xml
         bound(table.size < 10000)
@@ -350,8 +355,8 @@ internal class Publication(val file: File, val version: String, val pages: List<
       type == "csv" || type == "tsv" -> DocumentPage(rows = separated(file, type == "tsv", job))
       else -> file.openZip(job) {
         when (type) {
-          "xlsx" -> DocumentPage(rows = workbook(part.path))
-          "ods" -> DocumentPage(rows = opendocument(part.index))
+          "xlsx" -> DocumentPage(rows = workbook(part.path), pending = pending)
+          "ods" -> DocumentPage(rows = opendocument(part.index), pending = pending)
           else -> DocumentPage(prose(part, type))
         }
       }

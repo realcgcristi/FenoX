@@ -103,7 +103,7 @@ private fun xml(text: String): List<Cell> {
   return nodes
 }
 
-private fun table(text: String, separator: Char, partial: Boolean): List<List<String>> {
+internal fun table(text: String, separator: Char, partial: Boolean, limit: Int = Int.MAX_VALUE): List<List<String>> {
   val rows = mutableListOf<List<String>>()
   var row = mutableListOf<String>()
   val field = StringBuilder()
@@ -125,6 +125,7 @@ private fun table(text: String, separator: Char, partial: Boolean): List<List<St
       c == '\n' || c == '\r' -> {
         if (c == '\r' && text.getOrNull(i) == '\n') i++
         add()
+        require(rows.size < limit)
         rows.add(row)
         row = mutableListOf()
       }

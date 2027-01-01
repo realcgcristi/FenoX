@@ -201,7 +201,7 @@ private fun DocumentLeaf(book: Publication, index: Int, location: String?, text:
     when {
       error != 0 -> Text(stringResource(error), Modifier.padding(24.dp))
       page == null -> Spinner()
-      page.rows != null -> GridTable(page.rows)
+      page.rows != null -> GridTable(page.rows, page.pending)
       page.text.isEmpty() -> Text(stringResource(R.string.quick_empty))
       book.comic -> Illustration(book, checkNotNull(page.text.first().image), zoom)
       else -> {
@@ -304,7 +304,7 @@ private suspend fun order(rows: List<List<String>>, query: String, header: Boole
   }
 
 @Composable
-private fun GridTable(rows: List<List<String>>) {
+private fun GridTable(rows: List<List<String>>, pending: Boolean) {
   if (rows.isEmpty()) {
     Text(stringResource(R.string.quick_empty))
     return
@@ -325,6 +325,8 @@ private fun GridTable(rows: List<List<String>>) {
     table.scrollToItem(0)
   }
   Column(Modifier.fillMaxSize()) {
+    if (pending) Text(stringResource(R.string.media_recalculate), Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+      style = MaterialTheme.typography.bodyMedium)
     EntryField(query, { query = it.take(512) }, Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp),
       label = { Text(stringResource(R.string.search)) }, singleLine = true,
       trailingIcon = {
