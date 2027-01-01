@@ -648,7 +648,7 @@ private fun Track(state: AudioPlaybackState) {
         style = type.bodyMedium,
         color = when (style) {
           Style.Walkman, Style.Sense -> Color.White.copy(.88f)
-          Style.Luna, Style.Ps2, Style.Palm, Style.Blades -> Color(0xFFDEEBFF)
+          Style.Luna, Style.Ps2, Style.Palm, Style.Blades, Style.Beos, Style.S60, Style.Mobile65 -> Color(0xFFDEEBFF)
           Style.Metro -> MaterialTheme.colorScheme.primary
           Style.Aqua -> MaterialTheme.colorScheme.onSurface.copy(.84f)
           else -> muted

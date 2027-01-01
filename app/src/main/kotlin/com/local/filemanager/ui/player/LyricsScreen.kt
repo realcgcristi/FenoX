@@ -338,7 +338,7 @@ private fun Lines(lyrics: Lyrics, playing: Boolean, seekable: Boolean, offset: I
         val shape = RoundedCornerShape(when (style) {
           Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
-      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton -> 0.dp
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton, Style.Beos, Style.S60, Style.Mobile65 -> 0.dp
           Style.Palm -> 10.dp
           Style.Blades -> 3.dp
           else -> 20.dp

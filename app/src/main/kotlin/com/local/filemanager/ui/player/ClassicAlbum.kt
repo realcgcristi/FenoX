@@ -76,6 +76,9 @@ internal fun ClassicHeading(style: Style, state: AudioPlaybackState) {
       when (style) {
         Style.Walkman -> Image(painterResource(R.drawable.walk29_splash), null, Modifier.size(43.dp, 26.dp),
           colorFilter = ColorFilter.tint(Color.White))
+        Style.Beos -> com.local.filemanager.ui.icons.BeIcon("music", Modifier.size(25.dp))
+        Style.Mobile65 -> com.local.filemanager.ui.icons.Mobile65Icon("music", Modifier.size(25.dp))
+        Style.S60 -> com.local.filemanager.ui.icons.S60Icon("music", Modifier.size(25.dp))
         Style.Newton -> NewtonIcon("music", Modifier.size(25.dp), NewtonPaper)
         Style.Next -> Image(painterResource(R.drawable.next_music), null, Modifier.size(25.dp))
         Style.Luna -> Image(painterResource(R.drawable.luna29_music), null, Modifier.size(24.dp))
@@ -98,6 +101,8 @@ internal fun ClassicHeading(style: Style, state: AudioPlaybackState) {
 internal fun BlankAlbum(style: Style, modifier: Modifier) {
   val bg = remember(style) {
     when (style) {
+      Style.Beos -> SolidColor(Color(0xff336698))
+      Style.Mobile65, Style.S60 -> SolidColor(Color.Transparent)
       Style.Newton -> SolidColor(NewtonInk)
       Style.Ios6 -> Brush.linearGradient(listOf(Color(0xffdbdbdb), Color(0xff848484)))
       Style.Walkman -> Brush.linearGradient(listOf(Color(0xfffd891a), Color(0xffb62500)))
@@ -119,6 +124,9 @@ internal fun BlankAlbum(style: Style, modifier: Modifier) {
       Style.Luna -> Image(painterResource(R.drawable.luna29_music), null, Modifier.fillMaxSize(.62f))
       Style.Walkman -> Image(painterResource(R.drawable.walk29_splash), null, Modifier.fillMaxSize(.7f),
         colorFilter = ColorFilter.tint(Color.White))
+      Style.Beos -> com.local.filemanager.ui.icons.BeIcon("music", Modifier.fillMaxSize(.64f), large = true)
+      Style.Mobile65 -> com.local.filemanager.ui.icons.Mobile65Icon("music", Modifier.fillMaxSize(.64f))
+      Style.S60 -> com.local.filemanager.ui.icons.S60Icon("music", Modifier.fillMaxSize(.64f))
       Style.Newton -> NewtonIcon("music", Modifier.fillMaxSize(.64f), NewtonPaper)
       Style.Next -> Image(painterResource(R.drawable.next_music), null, Modifier.fillMaxSize(.64f))
       Style.Ios6 -> Icon(Icons.Filled.LibraryMusic, null, Modifier.fillMaxSize(.56f), Color.Black.copy(.43f))

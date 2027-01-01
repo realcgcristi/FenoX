@@ -40,6 +40,9 @@ internal val walkFocus = Brush.horizontalGradient(0f to Color.White, .68f to Col
 internal val walkInk = Color(0xff29162e)
 
 internal fun Style.light() = when (this) {
+  Style.Mobile65 -> Color(0xff61caff)
+  Style.S60 -> Color(0xff9edbff)
+  Style.Beos -> Color(0xffffcc00)
   Style.Luna -> Color(0xffb1ef57)
   Style.Ipod -> Color(0xff61b3ff)
   Style.Ios6 -> Color(0xffff912c)
@@ -59,6 +62,9 @@ internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
     style == Style.Win11 -> Box(modifier.background(Brush.linearGradient(listOf(Color(0xff162740), Color(0xff1a1e2b)))))
     style == Style.Ps4 -> com.local.filemanager.ui.home.Ps4Backdrop(modifier)
     style == Style.Switch -> Box(modifier.background(Color(0xff2d2d2d)))
+    style == Style.Beos -> Box(modifier.background(if (black) Color.Black else Color(0xff336698)))
+    style == Style.Mobile65 -> Box(modifier.mobile65Sky(black))
+    style == Style.S60 -> Box(modifier.s60Sky(black))
     style == Style.Newton -> Box(modifier.background(if (black) Color.Black else NewtonInk))
     style == Style.Next -> Box(modifier.background(if (black) Color.Black else Color(0xff363636)))
     style == Style.Win98 -> Box(modifier.background(Color(0xff004b4b)))
@@ -76,6 +82,10 @@ internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
 }
 
 internal fun Modifier.classicDeck(style: Style, title: Boolean = false): Modifier {
+  if (style == Style.Mobile65) return background(Brush.verticalGradient(0f to Color(0xff394b73),
+    .48f to Color(0xff172546), .51f to Color(0xff020921), 1f to Color(0xff0d1d4b)))
+  if (style == Style.S60) return s60Player(title)
+  if (style == Style.Beos) return background(if (title) Color(0xff303030) else Color(0xff545454)).beEdge(outline = true)
   if (style == Style.Newton) return background(NewtonInk).border(1.dp, NewtonPaper)
   val panel = when (style) {
     Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next,
@@ -122,6 +132,14 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
   if (embedded && !lit) return this
   val shape = RoundedCornerShape(style.radius())
   return when (style) {
+    Style.Mobile65 -> {
+      val cap = if (main) CircleShape else RoundedCornerShape(4.dp)
+      val face = if (lit || main) Brush.verticalGradient(0f to Color(0xff3fbaee), .49f to Color(0xff146db9),
+        .51f to Color(0xff003992), 1f to Color(0xff0372c4)) else ipodKeys
+      padding(3.dp).background(face, cap).border(1.dp, if (lit) Color.White else Color(0xff8caadd), cap)
+    }
+    Style.S60 -> s60Control(main, lit)
+    Style.Beos -> padding(3.dp).background(Color(if (lit) 0xff14345a else 0xff424242)).beEdge(lit, true)
     Style.Newton -> padding(3.dp).background(if (lit) Color.Black else NewtonInk, shape).border(1.5.dp, NewtonPaper, shape)
     Style.Next -> padding(3.dp).background(if (lit) Color.Black else Color(0xff484848)).stepEdge(lit)
     Style.Win98, Style.Winamp, Style.Platinum -> padding(3.dp).background(if (lit) Color(0xff313354) else Color(0xff585c70))
@@ -152,6 +170,10 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
 internal fun Style.knob(): Modifier = when (this) {
   Style.Ps4, Style.Switch, Style.Unity, Style.Holo, Style.Win11, Style.Xbox, Style.TouchWiz -> Modifier.size(18.dp).background(light().copy(.32f), CircleShape)
     .border(1.dp, light(), CircleShape).padding(5.dp).background(light(), CircleShape)
+  Style.Mobile65 -> Modifier.size(14.dp, 20.dp).background(playerBlue, RoundedCornerShape(3.dp))
+    .border(1.dp, Color(0xffa5ddff), RoundedCornerShape(3.dp))
+  Style.S60 -> s60Knob()
+  Style.Beos -> Modifier.size(14.dp, 20.dp).background(Color(0xffffcc00)).beEdge(outline = true)
   Style.Newton -> Modifier.size(13.dp).graphicsLayer { rotationZ = 45f }.background(NewtonPaper)
   Style.Next -> Modifier.size(21.dp, 16.dp).background(Color.LightGray).stepEdge()
   Style.Win98, Style.Winamp, Style.Platinum -> Modifier.size(21.dp, 14.dp).background(steelRing).border(1.dp, Color.Black)
@@ -175,6 +197,9 @@ internal fun ClassicRail(style: Style, fraction: Float, compact: Boolean) {
     else -> if (compact) 5.dp else 9.dp
   }
   val track = when (style) {
+    Style.Beos -> SolidColor(Color(0xff323232))
+    Style.Mobile65 -> SolidColor(Color(0xff101f36))
+    Style.S60 -> SolidColor(Color(0xff003677))
     Style.Newton -> SolidColor(NewtonPaper.copy(.24f))
     Style.Walkman -> SolidColor(Color(0xfff2d9c9))
     Style.Sense, Style.Ps2 -> SolidColor(Color.White.copy(.44f))
@@ -186,7 +211,7 @@ internal fun ClassicRail(style: Style, fraction: Float, compact: Boolean) {
     Style.Luna -> Brush.verticalGradient(listOf(Color(0xffceff77), Color(0xff5fb406)))
     else -> SolidColor(style.light())
   }
-  val shape = if (style == Style.Next || style == Style.Newton) RectangleShape else CircleShape
+  val shape = if (style == Style.Next || style == Style.Beos || style == Style.Newton) RectangleShape else CircleShape
   Box(Modifier.fillMaxWidth().height(height).clip(shape).background(track)) {
     Spacer(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).background(fill))
   }
