@@ -2,6 +2,7 @@ package com.local.filemanager.ui.home
 
 import android.Manifest
 import android.content.ContentResolver
+import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -36,6 +37,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.PieChart
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FolderOpen
@@ -84,7 +90,11 @@ import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.ConnectedPlace
 import com.local.filemanager.data.Location
 import com.local.filemanager.data.Remote
+import com.local.filemanager.data.Offline
 import com.local.filemanager.data.RemoteEntry
+import com.local.filemanager.transfer.RemoteCopies
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import com.local.filemanager.data.RemoteError
 import com.local.filemanager.data.VerifyKey
 import com.local.filemanager.data.formatSize
@@ -119,6 +129,8 @@ internal class Connection : ViewModel() {
   var address by mutableStateOf("")
   var username by mutableStateOf("")
   var password by mutableStateOf("")
+  var identity by mutableStateOf<ByteArray?>(null)
+  var region by mutableStateOf("us-east-1")
   var server by mutableStateOf<Remote?>(null)
     private set
   var path by mutableStateOf(emptyList<String>())
@@ -128,10 +140,58 @@ internal class Connection : ViewModel() {
   var busy by mutableStateOf(false)
     private set
   var message by mutableStateOf<Int?>(null)
-  var pending: String? = null
+  var pending: RemoteEntry? = null
+  var partials by mutableStateOf<Map<String, Long>>(emptyMap())
+    private set
+  var progress by mutableStateOf<String?>(null)
+    private set
   var verification by mutableStateOf<VerifyKey?>(null)
   var bookmark by mutableStateOf<ConnectedPlace?>(null)
   var writable by mutableStateOf(false)
+
+  fun endpoint(value: String) {
+    if (address != value) {
+      password = ""
+      identity?.fill(0)
+      identity = null
+      bookmark = null
+      writable = false
+      verification = null
+      address = value
+    }
+  }
+
+  fun key(resolver: ContentResolver, uri: Uri) = execute {
+    val bytes = withContext(Dispatchers.IO) {
+      requireNotNull(resolver.openInputStream(uri)).use { input ->
+        val buffer = java.io.ByteArrayOutputStream()
+        val block = ByteArray(4096)
+        while (true) {
+          val count = input.read(block)
+          if (count < 0) break
+          check(buffer.size() + count <= 128 * 1024)
+          buffer.write(block, 0, count)
+        }
+        check(buffer.size() > 0)
+        buffer.toByteArray()
+      }
+    }
+    password = ""
+    identity?.fill(0)
+    identity = bytes
+  }
+
+  fun restore(profile: ConnectedPlace) {
+    disconnect()
+    execute {
+      val source = withContext(Dispatchers.IO) { Offline.source(profile) as Location.Server }
+      entries = children(source.client, source.path)
+      address = source.client.address
+      username = source.client.username
+      path = source.path
+      server = source.client
+    }
+  }
 
   fun choose(place: ConnectedPlace) {
     disconnect()
@@ -143,11 +203,14 @@ internal class Connection : ViewModel() {
   fun disconnect() {
     server?.let(Streams::disconnect)
     server = null
+    identity?.fill(0)
+    identity = null
     username = ""
     password = ""
     entries = emptyList()
     path = emptyList()
     pending = null
+    partials = emptyMap()
     message = null
     verification = null
     bookmark = null
@@ -190,33 +253,68 @@ internal class Connection : ViewModel() {
 
   fun browse(target: List<String> = if (server == null) bookmark?.path ?: path else path, verified: VerifyKey? = null) = execute {
     verification = null
-    val client = server ?: Remote(address.trim(), username, password, verified?.key)
+    val client = server ?: Remote(address.trim(), username, password, verified?.key, identity?.copyOf(), region)
     val result = children(client, target)
     server = client
+    identity?.fill(0)
+    identity = null
     password = ""
     path = target
     entries = result
   }
 
-  fun download(resolver: ContentResolver, uri: Uri) = execute {
+  suspend fun interrupted(context: Context) {
+    val client = server?.takeIf { it.streams } ?: return
+    val current = path
+    val folder = Location.Server(client, current, false)
+    val items = entries
+    val result = withContext(Dispatchers.IO) { RemoteCopies(context, folder).pending(items) }
+    if (server === client && path == current) partials = result
+  }
+
+  fun discard(context: Context, item: RemoteEntry) = execute {
+    val folder = Location.Server(requireNotNull(server), path, false)
+    withContext(Dispatchers.IO) { RemoteCopies(context, folder).discard(item) }
+  }
+
+  fun download(context: Context, uri: Uri) = execute {
     val client = requireNotNull(server)
-    val target = path + requireNotNull(pending)
+    val item = requireNotNull(pending)
+    val folder = Location.Server(client, path, false)
     pending = null
-    withContext(Dispatchers.IO) {
-      requireNotNull(resolver.openOutputStream(uri)).use { client.download(target, it) }
+    try {
+      withContext(Dispatchers.IO) {
+        val resolver = context.contentResolver
+        val receiver = RemoteCopies(context, folder)
+        fun output() = requireNotNull(resolver.openOutputStream(uri, "wt"))
+        if (client.streams && receiver.possible(item)) {
+          val job = currentCoroutineContext()
+          var then = 0L
+          receiver.receive(item, { job.ensureActive() }, { bytes ->
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (now - then >= 120 || bytes == item.size) {
+              progress = formatSize(bytes) + " / " + formatSize(item.size)
+              then = now
+            }
+          }) { source -> output().use { out -> check(source.copyTo(out, 128 * 1024) == item.size) } }
+        } else output().use { client.download(path + item.name, it) }
+      }
+      message = R.string.remote_done
+    } finally {
+      progress = null
     }
-    message = R.string.remote_done
   }
 
   fun create(name: String) = change { it.mkdir(path + name) }
 
   fun upload(resolver: ContentResolver, uri: Uri) = change { client ->
     val column = OpenableColumns.DISPLAY_NAME
-    val name = resolver.query(uri, arrayOf(column), null, null, null)?.use {
-      if (it.moveToFirst()) it.getString(0) else null
+    val (name, size) = checkNotNull(resolver.query(uri, arrayOf(column, OpenableColumns.SIZE), null, null, null)).use {
+      check(it.moveToFirst())
+      it.getString(0) to if (it.isNull(1)) -1L else it.getLong(1)
     }
     require(!name.isNullOrBlank() && FileOperations.isValidName(name))
-    requireNotNull(resolver.openInputStream(uri)).use { client.upload(path + name, it) }
+    requireNotNull(resolver.openInputStream(uri)).use { client.upload(path + name, it, size) }
   }
 
   private fun change(action: (Remote) -> Unit) = execute {
@@ -243,15 +341,23 @@ internal fun RemoteScreen(
     if (uri != null && connected) state.upload(resolver, uri)
   }
   val download = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-    if (uri != null && connected) state.download(resolver, uri) else state.pending = null
+    if (uri != null && connected) state.download(context.applicationContext, uri) else state.pending = null
   }
   var creating by remember { mutableStateOf(false) }
+  var provider by remember { mutableStateOf<Location.Device?>(null) }
+  provider?.let { ConnectedFiles(it, choose = false) { provider = null } }
   var workspace by remember { mutableStateOf(false) }
   var saving by remember { mutableStateOf(false) }
   var catalog by remember { mutableStateOf(false) }
   var pairing by remember { mutableStateOf(false) }
+  var profile by remember { mutableStateOf(false) }
+  var analysis by remember { mutableStateOf(false) }
+  var editing by remember { mutableStateOf<RemoteEntry?>(null) }
   val current = state.server?.takeIf { it.streams }?.let { Location.Server(it, state.path, state.writable) }
   if (current != null) {
+    if (analysis) DriveUsage(current) { analysis = false; state.browse() }
+    editing?.let { item -> ServerEditor(current, item) { editing = null; state.browse() } }
+    if (profile) SaveServer(current) { profile = false }
     if (workspace) ConnectedFiles(current, choose = false) { workspace = false; state.browse() }
     if (catalog) com.local.filemanager.ui.browser.Catalog(listOf(current)) { catalog = false }
     if (pairing) NasSync(current, null) { pairing = false; state.browse() }
@@ -264,8 +370,12 @@ internal fun RemoteScreen(
       else -> false
     }
 
+  LaunchedEffect(state.server, state.busy, state.path) {
+    if (!state.busy) state.interrupted(context.applicationContext)
+  }
+
   fun save(item: RemoteEntry) {
-    state.pending = item.name
+    state.pending = item
     download.launch(item.name)
   }
 
@@ -293,12 +403,24 @@ internal fun RemoteScreen(
     for (segment in state.path + item.name) address.appendPath(segment)
     BrowserSheet(item.name, { options = null }) {
       if (!item.directory && item.size >= 0) Detail(formatSize(item.size))
+      if (current != null && item.editableOn(current)) Option(R.string.edit_text_file, Icons.Rounded.Edit) {
+        options = null
+        editing = item
+      }
       if (playable(item)) Option(R.string.player_play, Icons.Rounded.PlayArrow) {
         options = null
         open(item)
       }
+      val partial = state.partials[item.name]
+      if (partial != null) {
+        Detail(stringResource(R.string.copy_interrupted) + " · " + formatSize(partial))
+        Option(R.string.editor_discard, Icons.Rounded.Close) {
+          options = null
+          state.discard(context.applicationContext, item)
+        }
+      }
       Option(
-        if (item.directory) R.string.quick_open else R.string.remote_download,
+        if (item.directory) R.string.quick_open else if (partial != null) R.string.transfer_resume else R.string.remote_download,
         if (item.directory) Icons.Rounded.FolderOpen else Icons.Rounded.Download,
       ) {
         options = null
@@ -385,8 +507,11 @@ internal fun RemoteScreen(
   ) { padding ->
     Box(Modifier.fillMaxSize().padding(padding).imePadding(), contentAlignment = Alignment.TopCenter) {
       when {
-        state.busy -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-        !connected -> Login(state)
+        state.busy -> Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+          CircularProgressIndicator()
+          state.progress?.let { Text(it, Modifier.padding(12.dp)) }
+        }
+        !connected -> Login(state) { provider = it }
         else -> Column(Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
           Text(
             state.address.trimEnd('/') + "/" + state.path.joinToString("/"),
@@ -403,7 +528,9 @@ internal fun RemoteScreen(
                 Text(stringResource(R.string.connected_files))
               }
               TextButton({ catalog = true }, Modifier.crystal()) { Text(stringResource(R.string.drive_catalog)) }
-              TextButton({ pairing = true }, Modifier.crystal()) { Text(stringResource(R.string.sync_folders)) }
+              if (current.client.canMove) TextButton({ pairing = true }, Modifier.crystal()) { Text(stringResource(R.string.sync_folders)) }
+              IconButton({ analysis = true }) { Icon(Icons.Rounded.PieChart, stringResource(R.string.cat_storage_analysis)) }
+              IconButton({ profile = true }) { Icon(Icons.Rounded.Lock, stringResource(R.string.remote_login)) }
               IconButton({ saving = true }) {
                 Icon(Icons.Rounded.Add, stringResource(R.string.action_add_bookmark))
               }
@@ -453,7 +580,9 @@ internal fun RemoteScreen(
                 },
                 supportingContent = if (item.directory) null else ({
                   val size = if (item.size < 0) stringResource(R.string.unknown) else formatSize(item.size)
-                  Text(if (playable(item)) stringResource(R.string.player_play) + " · " + size else size)
+                  val offset = state.partials[item.name]
+                  if (offset != null) Text(stringResource(R.string.transfer_resume) + " · " + formatSize(offset) + " / " + size)
+                  else Text(if (playable(item)) stringResource(R.string.player_play) + " · " + size else size)
                 }),
               ) { Text(item.name, style = itemStyle(), maxLines = 1, overflow = TextOverflow.MiddleEllipsis) }
             }
@@ -516,7 +645,7 @@ internal fun VerifyServer(state: Connection) {
 }
 
 @Composable
-internal fun Login(state: Connection, workspace: Boolean = false) {
+internal fun Login(state: Connection, workspace: Boolean = false, provider: (Location.Device) -> Unit) {
   val context = LocalContext.current
   val panel = if (LocalGlass.current) Modifier.crystal(RoundedCornerShape(24.dp)).padding(16.dp) else Modifier
   Column(
@@ -529,40 +658,91 @@ internal fun Login(state: Connection, workspace: Boolean = false) {
       AquaIcon("network", Modifier.padding(end = 14.dp).size(54.dp))
       Text(stringResource(R.string.remote_connect), style = MaterialTheme.typography.titleLarge)
     }
+    val cloud = scheme == "cloud"
+    val providers = mapOf("google" to "Google Drive", "onedrive" to "OneDrive", "dropbox" to "Dropbox",
+      "box" to "Box", "pcloud" to "pCloud US", "pcloud-eu" to "pCloud EU", "yandex" to "Yandex Disk")
+    val service = address.substringAfter("://")
+    val key = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+      uri?.let { state.key(context.contentResolver, it) }
+    }
+    SavedServers(state)
     if (!workspace) ServerPlaces(state)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      for (protocol in if (workspace) listOf("https", "sftp", "smb") else listOf("https", "sftp", "smb", "ftps", "ftp")) {
+      for (protocol in listOf("https", "sftp", "smb", "s3", "cloud", "ftps", "ftp")) {
         FilterChip(
           selected = scheme == protocol,
-          onClick = { state.bookmark = null; state.address = protocol + "://" + address.substringAfter("://") },
-          label = { Text(if (protocol == "https") "WebDAV" else protocol.uppercase()) },
+          onClick = {
+            if (scheme != protocol) {
+              state.disconnect()
+              state.endpoint(if (protocol == "cloud") "cloud://google" else protocol + "://")
+            }
+          },
+          label = { Text(when (protocol) {
+            "https" -> "WebDAV"
+            "cloud" -> stringResource(R.string.cat_cloud)
+            else -> protocol.uppercase()
+          }) },
         )
       }
     }
     if (scheme.isEmpty()) Text(stringResource(R.string.remote_address_hint), style = MaterialTheme.typography.bodyLarge)
-    OutlinedTextField(
-      state.address, { state.bookmark = null; state.address = it }, Modifier.fillMaxWidth(),
-      label = { Text(stringResource(R.string.remote_address)) },
-      supportingText = if (scheme == "smb") ({ Text(stringResource(R.string.remote_smb_share)) }) else null,
-      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), singleLine = true,
-    )
+    if (cloud) {
+      FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((key, name) in providers) {
+          FilterChip(service == key, { state.endpoint("cloud://$key") }, label = { Text(name) })
+        }
+      }
+      CloudFolders(provider)
+      Text(providers[service].orEmpty() + " · OAuth 2.0", style = MaterialTheme.typography.titleMedium)
+      Authorize(state, service, providers[service].orEmpty())
+    } else {
+      OutlinedTextField(
+        state.address, { state.endpoint(it) }, Modifier.fillMaxWidth(),
+        label = { Text(stringResource(R.string.remote_address)) },
+        supportingText = when (scheme) {
+          "smb" -> ({ Text(stringResource(R.string.remote_smb_share)) })
+          "s3" -> ({ Text("s3://s3.us-east-1.amazonaws.com/bucket") })
+          else -> null
+        },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), singleLine = true,
+      )
+      Servers(scheme) { state.endpoint(it) }
+    }
     state.bookmark?.let { place ->
       Text(place.name + " · /" + place.path.joinToString("/"), style = MaterialTheme.typography.bodyMedium)
     }
-    OutlinedTextField(
+    if (scheme == "s3") OutlinedTextField(state.region, { state.region = it }, Modifier.fillMaxWidth(),
+      label = { Text("AWS_REGION") }, singleLine = true)
+    if (!cloud) OutlinedTextField(
       state.username, { state.username = it }, Modifier.fillMaxWidth(),
-      label = { Text(stringResource(R.string.remote_user)) }, singleLine = true,
+      label = { Text(if (scheme == "s3") "AWS_ACCESS_KEY_ID" else stringResource(R.string.remote_user)) }, singleLine = true,
     )
+    if (scheme == "sftp") Row(verticalAlignment = Alignment.CenterVertically) {
+      TextButton({ key.launch(arrayOf("*/*")) }) {
+        Icon(Icons.Rounded.Key, null)
+        Text(stringResource(R.string.remote_key) + if (state.identity != null) " ✓" else "", Modifier.padding(start = 8.dp))
+      }
+      if (state.identity != null) IconButton({
+        state.identity?.fill(0)
+        state.identity = null
+        state.password = ""
+      }) { Icon(Icons.Rounded.Close, stringResource(R.string.properties_close)) }
+    }
     OutlinedTextField(
       state.password, { state.password = it }, Modifier.fillMaxWidth(),
       visualTransformation = PasswordVisualTransformation(),
       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-      label = { Text(stringResource(R.string.remote_pass)) }, singleLine = true,
+      label = { Text(when {
+        scheme == "s3" -> "AWS_SECRET_ACCESS_KEY"
+        cloud -> stringResource(R.string.remote_token)
+        state.identity != null -> stringResource(R.string.remote_key) + " · " + stringResource(R.string.remote_pass)
+        else -> stringResource(R.string.remote_pass)
+      }) }, singleLine = true,
     )
     if (scheme == "ftp") {
       Text(stringResource(R.string.remote_plain), style = MaterialTheme.typography.titleMedium)
     }
-    if (scheme in setOf("https", "sftp", "smb")) FilterChip(
+    if (scheme in setOf("https", "sftp", "smb", "s3", "cloud", "ftps", "ftp")) FilterChip(
       state.writable, { state.writable = !state.writable }, label = { Text(stringResource(R.string.connected_writes)) },
     )
     if (Build.VERSION.SDK_INT >= 37) {
@@ -574,8 +754,11 @@ internal fun Login(state: Connection, workspace: Boolean = false) {
       }
     }
     val host = address.substringAfter("://")
-    val ready = host.isNotBlank() && (!workspace || scheme in setOf("https", "sftp", "smb")) && when (scheme) {
+    val ready = host.isNotBlank() && scheme in setOf("https", "sftp", "smb", "cloud", "s3", "ftps", "ftp") && when (scheme) {
       "sftp" -> state.username.isNotBlank()
+      "s3" -> host.substringAfter('/', "").isNotBlank() && state.region.isNotBlank() && state.username.isNotBlank() &&
+        state.password.isNotEmpty()
+      "cloud" -> service in providers && state.password.isNotBlank()
       "smb" -> host.substringAfter('/', "").isNotBlank() && state.username.substringAfter('\\').isNotBlank()
       else -> true
     }
