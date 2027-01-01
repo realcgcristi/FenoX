@@ -89,6 +89,12 @@ jobs:
             require("node:fs").writeFileSync("previous.apk", bytes)
             core.exportVariable("PREVIOUS_VERSION", previous.version)
             core.info(`Testing ${previous.version} to ${process.env.CANDIDATE_VERSION}`)
+      - name: check Android upgrade order
+        if: matrix.flow == 'upgrade'
+        run: |
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          code() { "$tools/aapt" dump badging "$1" | sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p"; }
+          test "$(code candidate.apk)" -gt "$(code previous.apk)"
       - name: enable kvm
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
