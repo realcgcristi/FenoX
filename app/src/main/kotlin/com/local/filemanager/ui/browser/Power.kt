@@ -244,3 +244,33 @@ internal fun Attributes(entries: List<FileEntry>, close: () -> Unit) {
     }
   }
 }
+
+@Composable
+internal fun Links(entry: FileEntry, close: () -> Unit) {
+  val source = File(entry.path)
+  var name by remember { mutableStateOf(entry.name + ".link") }
+  var hard by remember { mutableStateOf(false) }
+  val detail by produceState<String?>(null, entry.path) {
+    value = withContext(Dispatchers.IO) {
+      runCatching {
+        val stat = Os.lstat(entry.path)
+        "inode " + stat.st_ino + " · nlink " + stat.st_nlink +
+          (if (android.system.OsConstants.S_ISLNK(stat.st_mode)) "\n" + Os.readlink(entry.path) else "")
+      }.getOrNull()
+    }
+  }
+  Workshop(R.string.file_links, close) { work ->
+    Detail(entry.path)
+    detail?.let { Detail(it) }
+    ShortField(R.string.rename_label, name) { name = it }
+    if (!entry.isDirectory) Choice(R.string.hardlink, hard) { hard = it }
+    Run(R.string.file_links, FileOperations.isValidName(name)) {
+      work.run({
+        val target = File(requireNotNull(source.parentFile), name)
+        check(source.canonicalFile == source && source.exists() && !Trash.reserved(target.path))
+        if (hard) Os.link(source.path, target.path) else Os.symlink(source.path, target.path)
+        com.local.filemanager.transfer.TransferService.changed()
+      }) { close() }
+    }
+  }
+}
