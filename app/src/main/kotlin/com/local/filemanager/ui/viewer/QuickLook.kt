@@ -39,6 +39,9 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Compare
+import androidx.compose.material.icons.rounded.Difference
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.VerticalSplit
 import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Share
@@ -190,12 +193,16 @@ fun QuickLook(
   val aero = LocalAero.current
   val aqua = LocalAqua.current
   val console = LocalConsole.current
-  val pictures = remember(files, archive == null) {
-    if (archive != null) emptyList() else files.filter { viewable(it.name) && cover(it.name) == Cover.Image }
+  val candidates = remember(files, archive == null) {
+    if (archive != null) emptyList() else files.filter(::comparableFile)
   }
   var comparing by rememberSaveable { mutableStateOf(false) }
-  if (comparing && pictures.size >= 2) {
-    ComparePhotos(pictures, entry.path) { comparing = false }
+  if (comparing && candidates.size >= 2) {
+    val split = remember(candidates, entry.path, selected) {
+      val chosen = candidates.filter { it.path in selected || it.path == entry.path }
+      if (chosen.size >= 2) chosen else candidates
+    }
+    Comparison(split, entry.path, false) { comparing = false }
     return
   }
   PreviewWindow({ closing = true }) {
@@ -293,10 +300,10 @@ fun QuickLook(
             }) {
               if (archive == null) {
                 Preview(files[page], origin?.width?.roundToInt()?.coerceIn(1, 512), active = page == index && ready)
-                if (pictures.size >= 2 && page == index && cover(entry.name) == Cover.Image) {
+                if (candidates.size >= 2 && page == index && comparableFile(entry)) {
                   IconButton({ comparing = true }, Modifier.align(Alignment.TopStart).padding(12.dp)
                     .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape), enabled = ready) {
-                    Icon(Icons.Rounded.Compare, stringResource(R.string.photo_compare))
+                    Icon(Icons.Rounded.Compare, stringResource(R.string.compare_files))
                   }
                 }
               } else if (abs(page - index) <= 1) archive(files[page])
@@ -355,6 +362,17 @@ fun QuickLook(
 
 @Composable
 internal fun ComparePhotos(files: List<FileEntry>, start: String, close: () -> Unit) {
+  Comparison(files, start, true, close)
+}
+
+@Composable
+internal fun CompareFiles(entries: List<FileEntry>, close: () -> Unit) {
+  if (comparableFiles(entries)) Comparison(entries, entries.first().path, false, close)
+  else LaunchedEffect(Unit) { close() }
+}
+
+@Composable
+private fun Comparison(files: List<FileEntry>, start: String, photos: Boolean, close: () -> Unit) {
   if (files.size < 2) return
   val first = files.indexOfFirst { it.path == start }.coerceAtLeast(0)
   val a = rememberPagerState(initialPage = first) { files.size }
@@ -362,8 +380,14 @@ internal fun ComparePhotos(files: List<FileEntry>, start: String, close: () -> U
   val scope = rememberCoroutineScope()
   val motion = LocalMotion.current
   val console = LocalConsole.current
-  val title = stringResource(R.string.photo_compare)
+  val left = files[a.currentPage.coerceIn(files.indices)]
+  val right = files[b.currentPage.coerceIn(files.indices)]
+  val text = editable(left.name) && editable(right.name)
+  var changes by rememberSaveable { mutableStateOf(false) }
+  var metadata by rememberSaveable { mutableStateOf(false) }
+  val title = stringResource(if (photos) R.string.photo_compare else R.string.compare_files)
   PreviewWindow(close) {
+    if (metadata) MetadataInspector(listOf(left, right).distinctBy { it.path }) { metadata = false }
     val colors = MaterialTheme.colorScheme
     Surface(Modifier.fillMaxSize().semantics { paneTitle = title }) {
       Column(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -371,21 +395,28 @@ internal fun ComparePhotos(files: List<FileEntry>, start: String, close: () -> U
           verticalAlignment = Alignment.CenterVertically) {
           IconButton(close) { Icon(Icons.Rounded.Close, stringResource(R.string.properties_close)) }
           Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          if (text) IconButton({ changes = !changes }) {
+            Icon(if (changes) Icons.Rounded.VerticalSplit else Icons.Rounded.Difference,
+              stringResource(if (changes) R.string.photo_split else R.string.git_status))
+          }
+          IconButton({ metadata = true }) { Icon(Icons.Rounded.Info, stringResource(R.string.metadata_inspector)) }
           IconButton({
             val left = a.currentPage
             val right = b.currentPage
             scope.launch { a.scrollToPage(right); b.scrollToPage(left) }
           }) { Icon(Icons.Rounded.SwapHoriz, stringResource(R.string.compare_swap)) }
         }
-        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).background(colors.outlineVariant)) {
+        if (changes && text) TextChanges(left, right, Modifier.weight(1f))
+        else BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).background(colors.outlineVariant)) {
           val pane: @Composable (androidx.compose.foundation.pager.PagerState, Modifier) -> Unit = { pager, size ->
             Column(size.background(colors.surface), horizontalAlignment = Alignment.CenterHorizontally) {
               Text(files[pager.currentPage.coerceIn(files.indices)].name, Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                 style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-              HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f), key = { files[it].path }) { page ->
+              HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f), userScrollEnabled = files.size > 2,
+                key = { files[it].path }) { page ->
                 Preview(files[page], null, active = page == pager.currentPage && !pager.isScrollInProgress)
               }
-              Files(pager.currentPage, files.size, Modifier.widthIn(max = 280.dp)) {
+              if (files.size > 2) Files(pager.currentPage, files.size, Modifier.widthIn(max = 280.dp)) {
                 scope.launch { if (motion) pager.animateScrollToPage(it) else pager.scrollToPage(it) }
               }
             }
