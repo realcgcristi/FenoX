@@ -1210,7 +1210,8 @@ internal fun BrowserContent(
 
   val path = @Composable {
     if (aqua) FinderToolbar(
-      state.folderName, previous ?: onBack, next, grid, covers, { searchActive = true },
+      if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
+      previous ?: onBack, next, grid, covers, { searchActive = true },
     ) { icons, flow ->
       covers = flow
       if (grid != icons) onToggleGrid()
