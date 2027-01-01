@@ -208,7 +208,7 @@ internal fun Transport(
   val plate = if (style == Style.Ios6 && label == R.string.player_back) Modifier.ipodBack(lit) else when (style) {
     Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
-      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next ->
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton ->
       Modifier.classicKey(style, main, embedded, lit)
     Style.Palm -> when {
       embedded && !lit -> Modifier
@@ -299,7 +299,7 @@ internal fun Timeline(
       val handle = when (style) {
         Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
-      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next -> style.knob()
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton -> style.knob()
         Style.Palm -> Modifier.size(19.dp).shadow(2.dp, shape)
           .background(Brush.verticalGradient(listOf(Color(0xFFA6DDFF), Color(0xFF326AA4))), shape)
           .border(1.dp, Color(0xFF0F2842), shape)

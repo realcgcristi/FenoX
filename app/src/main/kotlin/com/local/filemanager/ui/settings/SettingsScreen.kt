@@ -438,6 +438,7 @@ internal val styles = listOf(
   Style.Ipod to R.drawable.style_ipod,
   Style.Unity to R.drawable.style_unity,
   Style.Next to R.drawable.style_next,
+  Style.Newton to R.drawable.style_newton,
 )
 
 @Composable

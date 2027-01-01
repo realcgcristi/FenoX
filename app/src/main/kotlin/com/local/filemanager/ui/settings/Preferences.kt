@@ -40,6 +40,8 @@ import com.local.filemanager.data.TransitionMode
 import com.local.filemanager.ui.browser.CustomizeToolbar
 import com.local.filemanager.ui.browser.KeyboardHelp
 import com.local.filemanager.ui.browser.LocalPanel
+import com.local.filemanager.ui.home.DeskItem
+import com.local.filemanager.ui.home.NewtonGrid
 import com.local.filemanager.ui.home.bladeSelection
 import com.local.filemanager.ui.home.bladeArt
 import com.local.filemanager.ui.home.silverInk
@@ -50,6 +52,17 @@ import com.local.filemanager.ui.theme.*
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   val style = LocalConsole.current
   when (style) {
+    Style.Newton -> return Column(Modifier.fillMaxWidth().statusBarsPadding()) {
+      NewtonTab(title)
+      NewtonStrip {
+        NewtonKey(R.string.navigate_up, "up", back)
+        Text(stringResource(if (root) R.string.home else R.string.settings),
+          Modifier.background(MaterialTheme.colorScheme.surface).clickable(onClick = back).padding(5.dp),
+          style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.weight(1f))
+        NewtonKey(R.string.properties_close, "close", back)
+      }
+    }
     Style.Next -> return Box(Modifier.fillMaxWidth().background(Color.Black).statusBarsPadding()) {
       StepTitle(title, R.string.navigate_up, back)
     }
@@ -419,6 +432,14 @@ internal fun Preferences(
                 ),
               )
               when (console) {
+                Style.Newton -> Column(Modifier.padding(8.dp)) {
+                  for ((section, items) in sections) {
+                    Text(stringResource(section), Modifier.fillMaxWidth().ruled(colors.onSurface).padding(5.dp)
+                      .semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                    NewtonGrid(items.map { DeskItem(stringResource(it.title), it.icon, run = it.open) })
+                  }
+                  Text(stringResource(R.string.newton_hint), Modifier.padding(8.dp), style = MaterialTheme.typography.bodyMedium)
+                }
                 Style.Next -> NextSettings(sections)
                 Style.Win98, Style.Unity -> Desktop31(console, sections)
                 Style.Ps4, Style.Switch -> Console31(console, sections)

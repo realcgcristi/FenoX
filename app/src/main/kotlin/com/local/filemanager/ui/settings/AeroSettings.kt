@@ -66,6 +66,7 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
     Style.Switch -> Color(0xffebebeb)
     Style.Ps4 -> Color(0xff073e9e)
     Style.Ipod -> Color(0xffb7bcc1)
+    Style.Newton -> Color(0xffc7d4a9)
     Style.Next -> Color(0xff777777)
     Style.Unity -> Color(0xff5a1640)
     Style.Platinum -> Color(0xff343478)
@@ -125,6 +126,18 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
       tile(14f, 5f, 70f, 46f, Color.Black.copy(.18f), 2f)
       tile(12f, 2f, 72f, 48f, Color(0xFF52617A), 1f)
       when (style) {
+        Style.Newton -> {
+          drawRect(color, origin, screen)
+          tile(13f, 3f, 70f, 5f, ink)
+          tile(50f, 5f, 30f, 5f, color, 2f)
+          tile(17f, 11f, 61f, 1f, ink)
+          repeat(4) { i ->
+            tile(18f, 15f + 6f * i, 4f, 4f, ink)
+            tile(24f, 16f + 6f * i, 23f - 3f * i, 1.6f, ink)
+          }
+          tile(13f, 40f, 70f, 9f, ink.copy(.34f))
+          repeat(7) { i -> drawCircle(color, 3f, Offset(18f + i * 10, 44f)) }
+        }
         Style.Next -> {
           tile(13f, 3f, 70f, 46f, color)
           tile(16f, 6f, 54f, 40f, Color.LightGray)

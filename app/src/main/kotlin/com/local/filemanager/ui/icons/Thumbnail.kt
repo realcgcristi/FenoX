@@ -38,6 +38,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
+import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.LocalConsole
 import com.local.filemanager.ui.theme.LocalAqua
 import com.local.filemanager.ui.theme.LocalAero
 import com.local.filemanager.ui.theme.LocalGlass
@@ -95,6 +97,7 @@ fun rememberFolder(entry: FileEntry, hidden: Boolean, revision: Int): FolderPrev
 @Composable
 fun FolderThumbnail(folder: FolderPreview?, modifier: Modifier, badge: FolderBadge) {
   val context = LocalContext.current
+  if (LocalConsole.current == Style.Newton) return NewtonIcon("folder", modifier)
   val files = folder?.files.orEmpty()
   var size by remember { mutableIntStateOf(0) }
   var bitmap by remember(files, size) { mutableStateOf<ImageBitmap?>(null) }
@@ -177,6 +180,7 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
       FileRowIcon(kind = kind)
     } else {
       val glass = LocalGlass.current
+      val newton = LocalConsole.current == Style.Newton
       val page = kind == FileKind.Document
       val aero = LocalAero.current || LocalAqua.current
       val shape = RoundedCornerShape(if (LocalMetro.current || aero) 0 else if (page) 6 else 20)
@@ -186,6 +190,7 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
           val fit = if (ratio > 1f) Modifier.fillMaxWidth() else Modifier.fillMaxHeight()
           fit.aspectRatio(ratio).border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
         }
+        newton -> Modifier.fillMaxSize().border(1.dp, MaterialTheme.colorScheme.outline)
         aero && kind != FileKind.Apk -> Modifier.fillMaxSize().border(1.dp, Color(0xFF718A9B))
           .padding(1.dp).border(2.dp, Color.White)
         glass -> Modifier.fillMaxSize().border(1.dp, Color.White.copy(0.52f), shape)
@@ -195,6 +200,7 @@ private fun Preview(kind: FileKind, preview: ImageBitmap?, modifier: Modifier) {
         bitmap = preview,
         contentDescription = null,
         modifier = frame.clip(shape),
+        colorFilter = if (newton) lcd else null,
         contentScale = if (kind == FileKind.Document || kind == FileKind.Apk) ContentScale.Fit else ContentScale.Crop,
       )
       if (kind == FileKind.Video) {

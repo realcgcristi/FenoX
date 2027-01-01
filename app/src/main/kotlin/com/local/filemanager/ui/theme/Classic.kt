@@ -139,6 +139,7 @@ internal fun classicSelection(style: Style): Brush = when (style) {
   Style.Ps4 -> vertical(0f to 0xff2a78cf, 1f to 0xff00428d)
   Style.Ipod -> vertical(0f to 0xff66baff, .07f to 0xff4aa8fa, .96f to 0xff106ed0, 1f to 0xff06519b)
   Style.Unity -> vertical(0f to 0xffe85b2a, 1f to 0xffb6390e)
+  Style.Newton -> SolidColor(NewtonInk)
   Style.Next -> SolidColor(Color(0xff222222))
   Style.Win98,
   Style.Platinum -> SolidColor(Color(0xff000080))
@@ -174,7 +175,7 @@ internal fun face(style: Style, night: Boolean, pressed: Boolean, active: Boolea
 @Composable
 internal fun Style.headerInk() = when (this) {
   Style.Walkman -> Color(0xff421800)
-  Style.Ipod, Style.Switch, Style.Platinum, Style.Win11 -> MaterialTheme.colorScheme.onSurface
+  Style.Newton, Style.Ipod, Style.Switch, Style.Platinum, Style.Win11 -> MaterialTheme.colorScheme.onSurface
   Style.Xbox -> Color(0xffc4ff7b)
   Style.Winamp -> Color(0xfffaf8ca)
   else -> Color.White
@@ -187,7 +188,7 @@ internal fun classicTitle(style: Style) = MaterialTheme.typography.titleMedium.c
     Style.Ps2, Style.Sense -> FontWeight.Normal
     else -> FontWeight.Bold
   }, shadow = when (style) {
-    Style.Next, Style.Win11, Style.Holo, Style.Platinum, Style.Switch, Style.Ipod, Style.Ps4 -> null
+    Style.Newton, Style.Next, Style.Win11, Style.Holo, Style.Platinum, Style.Switch, Style.Ipod, Style.Ps4 -> null
     Style.Ps2 -> Shadow(Color(0xff168cff), Offset(0f, 1f), 9f)
     Style.Walkman -> Shadow(Color.White.copy(.65f), Offset(0f, 1f), 1f)
     Style.Ios6 -> Shadow(Color.Black.copy(.6f), Offset(0f, -2f), 1f)
@@ -232,6 +233,7 @@ internal fun Modifier.pinstripe(dark: Boolean) = drawWithCache {
 
 @Composable
 internal fun ClassicSwitch(style: Style, checked: Boolean) {
+  if (style == Style.Newton) return NewtonMark(checked)
   if (style == Style.Win11 || style == Style.Xbox) {
     val thumb by animateDpAsState(if (checked) 21.dp else 0.dp,
       if (LocalMotion.current) tween(138) else snap(), label = "toggle")

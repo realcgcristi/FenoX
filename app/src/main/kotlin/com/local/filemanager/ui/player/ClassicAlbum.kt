@@ -30,6 +30,9 @@ import com.local.filemanager.playback.AudioPlayback
 import com.local.filemanager.playback.AudioPlaybackState
 import com.local.filemanager.ui.home.senseBody
 import com.local.filemanager.ui.home.walkShadow
+import com.local.filemanager.ui.icons.NewtonIcon
+import com.local.filemanager.ui.theme.NewtonPaper
+import com.local.filemanager.ui.theme.NewtonInk
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.flex
 import com.local.filemanager.ui.theme.stepEdge
@@ -73,6 +76,7 @@ internal fun ClassicHeading(style: Style, state: AudioPlaybackState) {
       when (style) {
         Style.Walkman -> Image(painterResource(R.drawable.walk29_splash), null, Modifier.size(43.dp, 26.dp),
           colorFilter = ColorFilter.tint(Color.White))
+        Style.Newton -> NewtonIcon("music", Modifier.size(25.dp), NewtonPaper)
         Style.Next -> Image(painterResource(R.drawable.next_music), null, Modifier.size(25.dp))
         Style.Luna -> Image(painterResource(R.drawable.luna29_music), null, Modifier.size(24.dp))
         else -> Icon(Icons.AutoMirrored.Filled.QueueMusic, null)
@@ -94,6 +98,7 @@ internal fun ClassicHeading(style: Style, state: AudioPlaybackState) {
 internal fun BlankAlbum(style: Style, modifier: Modifier) {
   val bg = remember(style) {
     when (style) {
+      Style.Newton -> SolidColor(NewtonInk)
       Style.Ios6 -> Brush.linearGradient(listOf(Color(0xffdbdbdb), Color(0xff848484)))
       Style.Walkman -> Brush.linearGradient(listOf(Color(0xfffd891a), Color(0xffb62500)))
       Style.Luna -> Brush.linearGradient(listOf(Color(0xff4676d4), Color(0xff08215c)))
@@ -114,6 +119,7 @@ internal fun BlankAlbum(style: Style, modifier: Modifier) {
       Style.Luna -> Image(painterResource(R.drawable.luna29_music), null, Modifier.fillMaxSize(.62f))
       Style.Walkman -> Image(painterResource(R.drawable.walk29_splash), null, Modifier.fillMaxSize(.7f),
         colorFilter = ColorFilter.tint(Color.White))
+      Style.Newton -> NewtonIcon("music", Modifier.fillMaxSize(.64f), NewtonPaper)
       Style.Next -> Image(painterResource(R.drawable.next_music), null, Modifier.fillMaxSize(.64f))
       Style.Ios6 -> Icon(Icons.Filled.LibraryMusic, null, Modifier.fillMaxSize(.56f), Color.Black.copy(.43f))
       else -> Icon(Icons.Filled.MusicNote, null, Modifier.fillMaxSize(.63f), Color.White)
@@ -125,6 +131,7 @@ internal fun BlankAlbum(style: Style, modifier: Modifier) {
 internal fun ClassicAlbum(style: Style, uri: String?, side: Dp) {
   val compact = side <= 60.dp
   val frame = when {
+    style == Style.Newton -> Modifier.border(1.dp, NewtonPaper).padding(3.dp)
     style == Style.Next -> Modifier.background(Color.Gray).stepEdge(true).padding(if (compact) 2.dp else 4.dp)
     style == Style.Luna -> Modifier.shadow(4.dp).background(jewel).padding(if (compact) 2.dp else 4.dp)
     style == Style.Sense && !compact -> Modifier.graphicsLayer {

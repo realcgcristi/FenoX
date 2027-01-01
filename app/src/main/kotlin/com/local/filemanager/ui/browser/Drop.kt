@@ -134,7 +134,7 @@ internal fun DragDestinations(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Drop(drag: Drag, path: String, close: () -> Unit) {
+internal fun Drop(drag: Drag, path: String, close: () -> Unit) {
   val app = LocalContext.current
   fun send(mode: ClipboardMode) {
     val source = FileClipboardState(mode, drag.files)

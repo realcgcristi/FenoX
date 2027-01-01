@@ -44,6 +44,7 @@ internal fun consoleType(style: Style) = remember(style) {
     Style.Xbox -> consoleFont(0f, 505, 109f)
     Style.Holo -> consoleFont(0f, 385, 99f)
     Style.Win11 -> consoleFont(0f, 420, 98f)
+    Style.Newton -> consoleFont(0f, 530, 93f)
     Style.Next -> consoleFont(0f, 450, 98f)
     Style.Win98 -> consoleFont(0f, 450, 90f)
     Style.Switch -> consoleFont(5f, 465, 99f)
@@ -79,6 +80,7 @@ internal fun consoleType(style: Style) = remember(style) {
 
 @Composable
 internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorScheme {
+  if (style == Style.Newton) return newtonColors(dark, black)
   if (style.classic) return classicColors(style, dark, black)
   val night = dark || style == Style.Vita
   val base = aquaColors(night, black)
@@ -130,6 +132,7 @@ internal fun Style.radius() = when (this) {
   Style.Xbox -> 18.dp
   Style.Holo -> 0.dp
   Style.Win11 -> 8.dp
+  Style.Newton -> 4.dp
   Style.Next, Style.Win98, Style.Ps4, Style.Ipod -> 0.dp
   Style.Switch -> 4.dp
   Style.Unity -> 5.dp
@@ -152,6 +155,7 @@ internal fun Style.trim() = when (this) {
   Style.Xbox -> Color(0xffa1fd2f)
   Style.Holo -> Color(0xff33b5e5)
   Style.Win11 -> Color(0xff1870c6)
+  Style.Newton -> NewtonPaper
   Style.Next -> Color(0xffd0d0d0)
   Style.Win98 -> Color(0xff000080)
   Style.Switch -> Color(0xff28f4d0)
@@ -213,7 +217,7 @@ private val glassy = Brush.verticalGradient(0f to Color(0xFF9395A1), .42f to Col
 internal fun Style.active() = when (this) {
   Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
-      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next -> classicSelection(this)
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton -> classicSelection(this)
   Style.Palm -> palmPress
   Style.Blades -> blade
   Style.Vita -> marine
@@ -322,6 +326,7 @@ internal fun BladeHeading(title: String, back: () -> Unit) {
 
 @Composable
 internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean): Modifier {
+  if (style == Style.Newton) return newtonKey(pressed || active)
   val night = AquaNight
   val shape = RoundedCornerShape(style.radius())
   val brush = when {
@@ -351,6 +356,7 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
 @Composable
 internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
   val dark = AquaNight
+  if (style == Style.Newton) return newtonRule(title)
   if (style == Style.Next) return classicBar(style, title, dark).stepEdge()
   if (style.classic) return classicBar(style, title, dark)
   if (style == Style.Palm) {
@@ -428,6 +434,12 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
   }
   if (style.classic) {
     val key = area.size(40.dp, 35.dp)
+    if (style == Style.Newton) {
+      Box(key, contentAlignment = Alignment.Center) {
+        NewtonTool(label, active, content)
+      }
+      return
+    }
     if (style == Style.Next) {
       Box(key.consoleKey(style, down, selected), contentAlignment = Alignment.Center) {
         CompositionLocalProvider(LocalContentColor provides ink, content = content)

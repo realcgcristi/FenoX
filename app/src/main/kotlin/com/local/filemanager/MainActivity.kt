@@ -115,7 +115,7 @@ abstract class FenoXActivity : ComponentActivity() {
       SideEffect {
         val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme || style == Style.Xmb || style == Style.Vita || style.dim }
         val status = when {
-          style == Style.Win98 || style == Style.Switch || style == Style.Win11 || style == Style.Platinum -> bars
+          style == Style.Newton || style == Style.Win98 || style == Style.Switch || style == Style.Win11 || style == Style.Platinum -> bars
           style == Style.Palm || style.classic -> SystemBarStyle.dark(Color.TRANSPARENT)
           else -> bars
         }

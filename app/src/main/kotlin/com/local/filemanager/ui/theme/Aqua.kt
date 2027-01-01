@@ -184,6 +184,7 @@ internal fun AquaButton(
   val down by source.collectIsPressedAsState()
   val ink = when {
     !enabled -> MaterialTheme.colorScheme.onSurface.copy(.45f)
+    LocalConsole.current == Style.Newton && (down || primary) -> MaterialTheme.colorScheme.surface
     down || primary || LocalConsole.current == Style.Ios6 -> Color.White
     else -> MaterialTheme.colorScheme.onSurface
   }
@@ -193,7 +194,7 @@ internal fun AquaButton(
       verticalAlignment = Alignment.CenterVertically) {
       CompositionLocalProvider(LocalContentColor provides ink) {
         val label = MaterialTheme.typography.labelLarge
-        ProvideTextStyle(if (primary && enabled) label.copy(shadow = Shadow(Color.Black.copy(.58f), Offset(0f, 1f), 1f)) else label) {
+        ProvideTextStyle(if (primary && enabled && LocalConsole.current != Style.Newton) label.copy(shadow = Shadow(Color.Black.copy(.58f), Offset(0f, 1f), 1f)) else label) {
           content()
         }
       }
@@ -249,6 +250,7 @@ internal fun AquaWindow(
   Dialog(onDismissRequest = dismiss, properties = properties) {
     DialogBars()
     val scheme = MaterialTheme.colorScheme
+    val newton = LocalConsole.current == Style.Newton
     val animate = LocalMotion.current
     val progress = remember { Animatable(if (animate) 0f else 1f) }
     LaunchedEffect(Unit) { if (animate) progress.animateTo(1f, tween(175)) }
@@ -260,7 +262,8 @@ internal fun AquaWindow(
         scaleY = scaleX
       }.then(modifier),
       color = scheme.surfaceVariant, contentColor = scheme.onSurface, shape = RoundedCornerShape(LocalConsole.current?.radius() ?: 8.dp),
-      border = BorderStroke(1.dp, Color.Black.copy(.48f)), shadowElevation = 18.dp,
+      border = if (newton) BorderStroke(2.dp, scheme.onSurface) else BorderStroke(1.dp, Color.Black.copy(.48f)),
+      shadowElevation = if (newton) 0.dp else 18.dp,
     ) {
       Column {
         AquaTitle(content = title)
@@ -283,7 +286,7 @@ internal fun AquaSheet(title: String, dismiss: () -> Unit, content: @Composable 
     AquaButton(dismiss, Modifier, true) { Text(stringResource(R.string.properties_close)) }
   }) {
     Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
-      .verticalScroll(rememberScrollState()).padding(horizontal = if (LocalConsole.current == Style.Ipod || LocalConsole.current == Style.Win11 || LocalConsole.current == Style.Next) 10.dp else 0.dp, vertical = 4.dp), content = content)
+      .verticalScroll(rememberScrollState()).padding(horizontal = if (LocalConsole.current == Style.Ipod || LocalConsole.current == Style.Win11 || LocalConsole.current == Style.Next || LocalConsole.current == Style.Newton) 10.dp else 0.dp, vertical = 4.dp), content = content)
   }
 }
 
@@ -400,10 +403,11 @@ internal fun AquaMenu(expanded: Boolean, dismiss: () -> Unit, content: @Composab
     return
   }
   val palm = LocalConsole.current == Style.Palm
+  val newton = LocalConsole.current == Style.Newton
   DropdownMenu(expanded, dismiss, modifier = Modifier.widthIn(min = 184.dp, max = 330.dp),
     shape = RoundedCornerShape(LocalConsole.current?.radius() ?: 6.dp), containerColor = if (palm) Color(0xf1353739) else colors.surface.copy(.985f),
-    tonalElevation = 0.dp, shadowElevation = 12.dp,
-    border = BorderStroke(1.dp, colors.outline.copy(.67f))) {
+    tonalElevation = 0.dp, shadowElevation = if (newton) 0.dp else 12.dp,
+    border = if (newton) BorderStroke(2.dp, colors.onSurface) else BorderStroke(1.dp, colors.outline.copy(.67f))) {
     if (palm) CompositionLocalProvider(LocalContentColor provides Color.White) {
       Column(Modifier.background(palmPanel), content = content)
     }
@@ -429,6 +433,7 @@ internal fun AquaCheck(
 
 @Composable
 internal fun AquaMark(checked: Boolean, partial: Boolean = false) {
+  if (LocalConsole.current == Style.Newton) return NewtonMark(checked, partial)
   Box(Modifier.size(20.dp).bezel(active = checked || partial), contentAlignment = Alignment.Center) {
     if (partial) Spacer(Modifier.size(12.dp, 3.dp).background(Color.White, CircleShape))
     else if (checked) Icon(Icons.Rounded.Check, null, Modifier.size(18.dp), tint = Color.White)
@@ -446,6 +451,15 @@ internal fun AquaRadio(
   }
   val touch = if (onClick == null) Modifier else Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
     .selectable(selected, role = Role.RadioButton, onClick = onClick)
+  if (LocalConsole.current == Style.Newton) {
+    Box(modifier.then(touch), contentAlignment = Alignment.Center) {
+      val ink = MaterialTheme.colorScheme.onSurface
+      Box(Modifier.size(18.dp).border(1.5.dp, ink, CircleShape), contentAlignment = Alignment.Center) {
+        if (selected) Spacer(Modifier.size(10.dp).background(ink, CircleShape))
+      }
+    }
+    return
+  }
   if (LocalConsole.current == Style.Next) {
     Box(modifier.then(touch), contentAlignment = Alignment.Center) {
       Box(Modifier.size(20.dp).background(Color.LightGray).stepEdge(true), contentAlignment = Alignment.Center) {

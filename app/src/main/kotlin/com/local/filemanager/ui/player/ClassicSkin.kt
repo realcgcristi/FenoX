@@ -59,6 +59,7 @@ internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
     style == Style.Win11 -> Box(modifier.background(Brush.linearGradient(listOf(Color(0xff162740), Color(0xff1a1e2b)))))
     style == Style.Ps4 -> com.local.filemanager.ui.home.Ps4Backdrop(modifier)
     style == Style.Switch -> Box(modifier.background(Color(0xff2d2d2d)))
+    style == Style.Newton -> Box(modifier.background(if (black) Color.Black else NewtonInk))
     style == Style.Next -> Box(modifier.background(if (black) Color.Black else Color(0xff363636)))
     style == Style.Win98 -> Box(modifier.background(Color(0xff004b4b)))
     style == Style.Ipod -> Box(modifier.background(Brush.verticalGradient(listOf(Color(0xff3a3b3e), Color.Black))))
@@ -75,6 +76,7 @@ internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
 }
 
 internal fun Modifier.classicDeck(style: Style, title: Boolean = false): Modifier {
+  if (style == Style.Newton) return background(NewtonInk).border(1.dp, NewtonPaper)
   val panel = when (style) {
     Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next,
     Style.Win11, Style.Platinum, Style.Xbox, Style.Winamp, Style.TouchWiz, Style.Holo -> classicBar(style, title, true)
@@ -120,6 +122,7 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
   if (embedded && !lit) return this
   val shape = RoundedCornerShape(style.radius())
   return when (style) {
+    Style.Newton -> padding(3.dp).background(if (lit) Color.Black else NewtonInk, shape).border(1.5.dp, NewtonPaper, shape)
     Style.Next -> padding(3.dp).background(if (lit) Color.Black else Color(0xff484848)).stepEdge(lit)
     Style.Win98, Style.Winamp, Style.Platinum -> padding(3.dp).background(if (lit) Color(0xff313354) else Color(0xff585c70))
       .border(1.dp, if (lit) Color.Black else Color(0xff919ab4)).padding(2.dp).border(1.dp, Color.Black)
@@ -149,6 +152,7 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
 internal fun Style.knob(): Modifier = when (this) {
   Style.Ps4, Style.Switch, Style.Unity, Style.Holo, Style.Win11, Style.Xbox, Style.TouchWiz -> Modifier.size(18.dp).background(light().copy(.32f), CircleShape)
     .border(1.dp, light(), CircleShape).padding(5.dp).background(light(), CircleShape)
+  Style.Newton -> Modifier.size(13.dp).graphicsLayer { rotationZ = 45f }.background(NewtonPaper)
   Style.Next -> Modifier.size(21.dp, 16.dp).background(Color.LightGray).stepEdge()
   Style.Win98, Style.Winamp, Style.Platinum -> Modifier.size(21.dp, 14.dp).background(steelRing).border(1.dp, Color.Black)
   Style.Ipod, Style.Ios6 -> Modifier.size(21.dp).shadow(3.dp, CircleShape).background(steelRing)
@@ -171,6 +175,7 @@ internal fun ClassicRail(style: Style, fraction: Float, compact: Boolean) {
     else -> if (compact) 5.dp else 9.dp
   }
   val track = when (style) {
+    Style.Newton -> SolidColor(NewtonPaper.copy(.24f))
     Style.Walkman -> SolidColor(Color(0xfff2d9c9))
     Style.Sense, Style.Ps2 -> SolidColor(Color.White.copy(.44f))
     else -> Brush.verticalGradient(listOf(Color.Black, Color(0xff35353a)))
@@ -181,7 +186,7 @@ internal fun ClassicRail(style: Style, fraction: Float, compact: Boolean) {
     Style.Luna -> Brush.verticalGradient(listOf(Color(0xffceff77), Color(0xff5fb406)))
     else -> SolidColor(style.light())
   }
-  val shape = if (style == Style.Next) RectangleShape else CircleShape
+  val shape = if (style == Style.Next || style == Style.Newton) RectangleShape else CircleShape
   Box(Modifier.fillMaxWidth().height(height).clip(shape).background(track)) {
     Spacer(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).background(fill))
   }

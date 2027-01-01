@@ -70,7 +70,7 @@ internal fun Locations(
           .filter { current == it || current.startsWith("$it/") }.maxByOrNull { it.length }
         val colors = MaterialTheme.colorScheme
         val aqua = LocalAqua.current
-        val railColor = if (AquaNight) Color(0xff333c49) else Color(0xffdce4ee)
+        val railColor = if (LocalConsole.current == Style.Newton) colors.surface else if (AquaNight) Color(0xff333c49) else Color(0xffdce4ee)
         Column(
           Modifier.width(rail ?: (this@BoxWithConstraints.maxWidth * 0.27f).coerceIn(184.dp, 320.dp)).fillMaxHeight()
             .then(if (aqua) Modifier.background(railColor) else Modifier.ground())

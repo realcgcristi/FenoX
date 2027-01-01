@@ -952,6 +952,7 @@ internal fun BrowserContent(
   val aero = LocalAero.current
   val xmb = LocalXmb.current
   val aqua = LocalAqua.current
+  val newton = LocalConsole.current == Style.Newton
   var covers by rememberSaveable(state.path) { mutableStateOf(false) }
   val details = if ((aero || aqua && LocalConsole.current == null) && !grid) remember(available, scale) { AeroColumns(available, scale) } else null
   val downloads = state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path
@@ -1269,7 +1270,8 @@ internal fun BrowserContent(
   }
 
   val path = @Composable {
-    if (aqua) FinderToolbar(
+    if (newton) NewtonPath(state, onNavigateHome, onOpenPath)
+    else if (aqua) FinderToolbar(
       if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
       previous ?: onBack, next, grid, covers, { searchActive = true },
     ) { icons, flow ->
@@ -1306,7 +1308,10 @@ internal fun BrowserContent(
         backdrop = backdrop,
         path = path,
         folder = if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
-        finder = { FinderPath(state, Modifier.weight(1f), onNavigateHome, onOpenPath) },
+        finder = {
+          if (newton) NewtonTitle(state.entries.size, onBack)
+          else FinderPath(state, Modifier.weight(1f), onNavigateHome, onOpenPath)
+        },
         title = {
           when {
             metro && !searchActive -> Text(
@@ -1729,6 +1734,10 @@ internal fun BrowserContent(
           )
         } else if (clipboard.isActive) {
           Clipboard(clipboard, state.path, backdrop, writable, onClearClipboard, onPasteHere)
+        } else if (newton && !searchActive && state.hasAccess) {
+          NewtonTools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
+            { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
+            ::fileTools, onDual, { sortExpanded = true }, { moreExpanded = true })
         } else if (!searchActive && state.hasAccess) {
           val recent = LocalOpened.current
           Toolbar(store, backdrop, writable, selectable = writable && state.entries.isNotEmpty(),
@@ -1900,7 +1909,9 @@ internal fun BrowserContent(
             state = list,
             columns = GridCells.Fixed(if (grid) columns else 1),
             modifier = Modifier.fillMaxSize().onSizeChanged { width = it.width }.source(backdrop)
-              .pinch { step, _ -> resize(step) }.range(list, state, inset, onRange).then(if (glass) {
+              .pinch { step, _ -> resize(step) }
+              .then(if (newton) Modifier.lasso(list, state, grid, onChoose, onCopySelected)
+                else Modifier.range(list, state, inset, onRange)).then(if (glass) {
                 if (overlay) Modifier.ground() else Modifier
               } else if (dots || metro || aero || xmb || aqua) Modifier else Modifier.background(FmCardBg)),
             verticalArrangement = Arrangement.spacedBy(when {
@@ -2029,6 +2040,11 @@ internal fun BrowserContent(
       Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.CenterEnd) {
         SidePreview(item?.takeUnless { it.isDirectory }, Modifier.width(side).fillMaxHeight(),
           { pane = false }, onOpenFile)
+      }
+    }
+    if (newton && writable && clipboard.isActive && !selectionMode && !searchActive) {
+      Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.CenterEnd) {
+        NewtonClip(clipboard, state.path)
       }
     }
   }
@@ -3173,6 +3189,9 @@ private fun FileRow(
       scaleY = size
     }
     when {
+      console == Style.Newton -> Box(scaled, contentAlignment = Alignment.Center) {
+        com.local.filemanager.ui.theme.NewtonMark(selected)
+      }
       !dots -> SelectionCheckGlyph(selected, scaled)
       !selected -> Box(scaled.border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape))
       else -> Box(scaled.background(Signal, CircleShape), contentAlignment = Alignment.Center) {
@@ -3198,14 +3217,14 @@ private fun FileRow(
           compact -> MaterialTheme.typography.titleSmall
           else -> MaterialTheme.typography.titleMedium
         },
-        color = if (blue) Color.White else FmTextPrimary,
+        color = if (blue && console == Style.Newton) MaterialTheme.colorScheme.surface else if (blue) Color.White else FmTextPrimary,
         maxLines = 1,
         overflow = TextOverflow.MiddleEllipsis,
       )
       if (detail != null) Text(
         detail,
         style = MaterialTheme.typography.bodySmall,
-        color = if (blue) Color.White.copy(.91f) else FmTextSecondary,
+        color = if (blue && console == Style.Newton) MaterialTheme.colorScheme.surface else if (blue) Color.White.copy(.91f) else FmTextSecondary,
         maxLines = 1,
         overflow = TextOverflow.MiddleEllipsis,
       )
@@ -3250,6 +3269,14 @@ private fun FileRow(
           visual()
           caption(Modifier.weight(1f))
           if (selectionMode) check()
+        }
+        return@Column
+      }
+      if (console == Style.Newton) {
+        NewtonRow(target, compact, blue, selected, enabled && included == null, label, onSelect) {
+          visual()
+          caption(Modifier.weight(1f))
+          if (wide) FileColumns(bytes, date, Modifier, LocalContentColor.current)
         }
         return@Column
       }
@@ -3325,7 +3352,7 @@ private fun FileRow(
 }
 
 @Composable
-private fun FileColumns(bytes: String?, modified: Long, modifier: Modifier) {
+private fun FileColumns(bytes: String?, modified: Long, modifier: Modifier, color: Color = FmTextSecondary) {
   val locale = LocalResources.current.configuration.locales[0]
   val stamp = remember(modified, locale) {
     DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale)
@@ -3334,9 +3361,9 @@ private fun FileColumns(bytes: String?, modified: Long, modifier: Modifier) {
   val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
   val style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum", textAlign = TextAlign.End)
   Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-    Text(bytes.orEmpty(), Modifier.width(88.dp * scale), style = style, color = FmTextSecondary,
+    Text(bytes.orEmpty(), Modifier.width(88.dp * scale), style = style, color = color,
       maxLines = 1, overflow = TextOverflow.Ellipsis)
-    Text(stamp, Modifier.width(144.dp * scale), style = style, color = FmTextSecondary,
+    Text(stamp, Modifier.width(144.dp * scale), style = style, color = color,
       maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }

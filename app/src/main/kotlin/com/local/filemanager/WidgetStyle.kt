@@ -277,6 +277,10 @@ internal class WidgetStyle(
         Style.Switch -> theme(0xffebebeb.toInt(), Color.WHITE, 0xff007074.toInt(), 0xff282828.toInt())
         Style.Ps4 -> theme(0xff073e9e.toInt(), 0xff1456b3.toInt(), 0xff7fe9ff.toInt(), Color.WHITE)
         Style.Ipod -> theme(Color.WHITE, 0xffe6e9ec.toInt(), 0xff1866ac.toInt(), Color.BLACK)
+        Style.Newton -> {
+          val pen = tone(0xff192319, 0xffc7d4a9)
+          theme(tone(0xffc7d4a9, 0xff192319), tone(0xffabb991, 0xff303c2c), pen, pen)
+        }
         Style.Next -> theme(tone(0xffaaaaaa, 0xff161616), tone(0xffc7c7c7, 0xff444444), ink)
         Style.Unity -> theme(0xfff2f1f0.toInt(), 0xffe4e0dc.toInt(), 0xffb53a0d.toInt(), Color.BLACK)
         Style.Platinum -> theme(0xffefefef.toInt(), 0xffcecece.toInt(), 0xff444499.toInt(), Color.BLACK)

@@ -220,7 +220,7 @@ internal fun FinderDock(content: @Composable RowScope.() -> Unit) {
       else -> null
     }
     val dock = if (bar == null) Modifier.alloy() else Modifier.background(bar)
-    val ink = if (style == Style.Switch || style == Style.Ipod) MaterialTheme.colorScheme.onSurface else Color.White
+    val ink = if (style == Style.Newton || style == Style.Switch || style == Style.Ipod) MaterialTheme.colorScheme.onSurface else Color.White
     CompositionLocalProvider(LocalContentColor provides ink) {
       Row(dock.fillMaxWidth().navigationBarsPadding().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically, content = content)
@@ -474,6 +474,7 @@ internal fun finderStripe(index: Int): Color = when {
 
 @Composable
 internal fun Modifier.finderSurface(grid: Boolean, striped: Boolean, selected: Boolean): Modifier {
+  if (LocalConsole.current == Style.Newton) return background(if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.surface)
   if (LocalConsole.current.windowed) return windowSurface(grid, striped, selected)
   val console = LocalConsole.current
   if (console != null) {
