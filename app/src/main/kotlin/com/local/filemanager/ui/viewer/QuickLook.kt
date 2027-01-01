@@ -202,7 +202,7 @@ fun QuickLook(
       val chosen = candidates.filter { it.path in selected || it.path == entry.path }
       if (chosen.size >= 2) chosen else candidates
     }
-    Comparison(split, entry.path, false) { comparing = false }
+    Comparison(split, entry.path, false, { comparing = false })
     return
   }
   PreviewWindow({ closing = true }) {
@@ -372,7 +372,7 @@ internal fun CompareFiles(entries: List<FileEntry>, close: () -> Unit) {
 }
 
 @Composable
-private fun Comparison(files: List<FileEntry>, start: String, photos: Boolean, close: () -> Unit) {
+internal fun Comparison(files: List<FileEntry>, start: String, photos: Boolean, close: () -> Unit, conflict: Boolean = false) {
   if (files.size < 2) return
   val first = files.indexOfFirst { it.path == start }.coerceAtLeast(0)
   val a = rememberPagerState(initialPage = first) { files.size }
@@ -399,7 +399,7 @@ private fun Comparison(files: List<FileEntry>, start: String, photos: Boolean, c
             Icon(if (changes) Icons.Rounded.VerticalSplit else Icons.Rounded.Difference,
               stringResource(if (changes) R.string.photo_split else R.string.git_status))
           }
-          IconButton({ metadata = true }) { Icon(Icons.Rounded.Info, stringResource(R.string.metadata_inspector)) }
+          if (!conflict) IconButton({ metadata = true }) { Icon(Icons.Rounded.Info, stringResource(R.string.metadata_inspector)) }
           IconButton({
             val left = a.currentPage
             val right = b.currentPage
@@ -410,8 +410,13 @@ private fun Comparison(files: List<FileEntry>, start: String, photos: Boolean, c
         else BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).background(colors.outlineVariant)) {
           val pane: @Composable (androidx.compose.foundation.pager.PagerState, Modifier) -> Unit = { pager, size ->
             Column(size.background(colors.surface), horizontalAlignment = Alignment.CenterHorizontally) {
-              Text(files[pager.currentPage.coerceIn(files.indices)].name, Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+              val entry = files[pager.currentPage.coerceIn(files.indices)]
+              val label = if (conflict) stringResource(if (entry.path == start) R.string.paste_existing else R.string.paste_incoming)
+                else entry.name
+              Text(label, Modifier.padding(horizontal = 10.dp, vertical = 5.dp), style = MaterialTheme.typography.labelLarge,
+                maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+              if (conflict) Text(entry.path, Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.bodySmall,
+                maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
               HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f), userScrollEnabled = files.size > 2,
                 key = { files[it].path }) { page ->
                 Preview(files[page], null, active = page == pager.currentPage && !pager.isScrollInProgress)

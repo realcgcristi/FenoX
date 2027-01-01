@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.paneTitle
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
+import com.local.filemanager.data.FileEntry
 import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.editor.sourceText
 import com.local.filemanager.ui.home.CompactBar
@@ -44,6 +46,8 @@ import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.DialogBars
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.viewer.snapshot
+import com.local.filemanager.ui.viewer.Comparison
+import com.local.filemanager.ui.viewer.viewable
 import java.io.File
 import java.nio.charset.CharacterCodingException
 import java.util.BitSet
@@ -157,6 +161,21 @@ private suspend fun compare(first: File, second: File): Difference = try {
 
 @Composable
 internal fun CompareOption(first: File, second: File, conflict: Boolean = false, dismiss: () -> Unit = {}) {
+  if (conflict && viewable(first.name) && viewable(second.name)) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var pair by remember(first, second) { mutableStateOf<List<FileEntry>?>(null) }
+    Option(R.string.compare_files, Icons.Rounded.Difference) {
+      scope.launch {
+        pair = withContext(Dispatchers.IO) {
+          runCatching { listOf(first.snapshot().entry(), second.snapshot().entry()) }.getOrNull()
+        }
+        if (pair == null) android.widget.Toast.makeText(context, R.string.transfer_changed, android.widget.Toast.LENGTH_LONG).show()
+      }
+    }
+    pair?.let { Comparison(it, first.path, false, { pair = null }, conflict = true) }
+    return
+  }
   fun text(file: File) = editable(file.name) || fileKindFor(file.name) == FileKind.Other
   if (!text(first) || !text(second)) return
   val show = LocalPanel.current

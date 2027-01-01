@@ -33,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.localEntry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.Choice
@@ -210,6 +211,7 @@ private fun Review(conflict: Conflict) {
   val ready = selected != Choice.Rename || (error == null && available == name)
   val aero = LocalAero.current
   val body: @Composable ColumnScope.() -> Unit = {
+    if (conflict.changed) Detail(stringResource(R.string.transfer_changed))
     Item(R.string.paste_incoming, conflict.incoming)
     Item(R.string.paste_existing, conflict.existing)
     if (conflict.comparable && conflict.matching) Detail(stringResource(R.string.paste_unmatched))
@@ -302,7 +304,9 @@ private fun Item(label: Int, file: File) {
   val entry by produceState<FileEntry?>(null, file) {
     value = withContext(Dispatchers.IO) {
       val job = currentCoroutineContext()
-      FileEntry(file.name, file.path, file.isDirectory, FileOperations.bytes(listOf(file.path)) { !job.isActive }, file.lastModified())
+      file.localEntry()?.let { entry ->
+        if (entry.isDirectory) entry.copy(sizeBytes = FileOperations.bytes(listOf(file.path)) { !job.isActive }) else entry
+      }
     }
   }
   Row(

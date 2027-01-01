@@ -39,6 +39,7 @@ internal class Conflict(
   val copying: Boolean,
   val comparable: Boolean,
   val matching: Boolean,
+  val changed: Boolean,
   val available: (String) -> Boolean,
 ) {
   val answer = CompletableDeferred<Decision?>()
@@ -171,6 +172,7 @@ internal object Paste {
   private class Candidate(val source: File, val parent: File, val root: Int, var matching: Boolean = false) {
     val original = checkNotNull(version(source))
     val parentId = checkNotNull(stamp(parent.path, true))
+    var changed = false
   }
 
   private suspend fun prepare(clipboard: FileClipboardState, directory: File, delayed: Boolean): PastePlan? {
@@ -211,6 +213,7 @@ internal object Paste {
       var replacement: String? = null
       val planned = reserved[target.path.lowercase(Locale.ROOT)]
       val existing = planned ?: target
+      if (item.changed) check(existing.isFile && source.isFile)
       if (clipboard.mode == ClipboardMode.Cut && source.parentFile == parent) {
         skipped += source.path
         continue
@@ -238,7 +241,7 @@ internal object Paste {
           return FileOperations.isValidName(name) && !Trash.reserved(file.path) &&
             file.path.lowercase(Locale.ROOT) !in reserved && !file.exists()
         }
-        val automatic = choices[kind]?.takeUnless {
+        val automatic = if (item.changed) null else choices[kind]?.takeUnless {
           when (it) {
             Choice.Newer, Choice.Larger -> !replace || folder || !source.isFile || !existing.isFile
             Choice.Replace -> !replace
@@ -258,10 +261,15 @@ internal object Paste {
         val answer = if (automatic == null) {
           comparing.value = null
           val conflict = Conflict(source, existing, File(parent, name), replace, merge,
-            pending.isNotEmpty() || merge, copying, comparable, matching, ::vacant)
+            pending.isNotEmpty() || merge, copying, comparable, matching, item.changed, ::vacant)
           current.value = conflict
           val decision = conflict.answer.await() ?: return null
           current.value = null
+          if (replace && !folder && (version(source) != original || version(existing) != before)) {
+            check(parentId == stamp(parent.path, true) && existing.isFile && source.isFile)
+            pending.addFirst(Candidate(source, parent, item.root).apply { changed = true })
+            continue
+          }
           if (decision.repeat && decision.choice != Choice.Rename && decision.choice != Choice.Identical) choices[kind] = decision.choice
           decision
         } else Decision(automatic, name, false, repeatMatching)
