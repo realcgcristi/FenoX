@@ -1,0 +1,22 @@
+FenoX console interfaces
+
+Nintendo Switch HOME
+
+The HOME glyphs use album, controllers, news, online, settings and shop SVGs from kiran kunigiri's Nintendo Switch web UI. The controller silhouette and button glyphs are from ln-north. The SVGs were rasterized for Android. The Wi-Fi symbol is from Chelny's Nintendo Switch UI.
+https://github.com/kirankunigiri/nintendo-switch-web-ui/tree/3faf5e4e3f05f5c01c785b9294f6c06a04898854/public/buttons
+https://github.com/ln-north/nintendo-switch-ui-with-css/tree/cf4f618851ae287cd23c2c92180de58139486d22/assets
+https://github.com/Chelny/nintendo-switch-ui/tree/b4fbeaab88124e239d111662da250586a6ab5ca5/web/src/images/icons
+
+Nintendo Switch UI Sounds collected by Mipaichik. The scroll1, activation and slideclose cues were converted to mono Ogg Vorbis and adjusted for playback.
+https://github.com/Mipaichik/Nintendo-Switch-UI-Steam-Deck-Sound-Pack-/tree/a36f5f44b74d37be16808806cdd48d10e5cd7000/Nintendo%20Switch%20UI%20Sounds
+
+PlayStation 4
+
+The blue system tiles and white function icons are the original theme creator resources preserved by metal-sonic-jh. The What's New symbols are from d4v1-sudo's PS4 UI. Controller prompts reuse the PlayStation glyphs in the XMB theme.
+https://github.com/metal-sonic-jh/PS4-Theme-Studio-Mobile/tree/c63ed3aa94d027a2bf09510c16c23b570e8dd49c/app/src/main/assets/original_creator
+https://github.com/d4v1-sudo/Ps4-UI/blob/bc62c9b7d1e1831fcc2c99b683983984c52ea975/assets/img/new.png
+
+The PS4 UI sounds were collected by Midnight for DeckThemes. The navigation, into_game_detail and out_of_game_detail cues were converted to mono Ogg Vorbis and adjusted for playback.
+https://deckthemes.com/themes/view?themeId=3228beea-7c1d-4c1c-9906-5da170b49443
+
+The console names, original interface artwork and sounds belong to Nintendo and Sony Interactive Entertainment respectively. FenoX is independent of both companies. The file category covers use FenoX artwork, the console glyphs above and Material Icons.
