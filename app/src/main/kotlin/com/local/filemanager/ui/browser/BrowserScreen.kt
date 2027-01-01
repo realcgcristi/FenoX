@@ -661,41 +661,53 @@ internal fun TransferBar(transfers: List<Transfer>, modifier: Modifier = Modifie
     }
     Controls(active, progress)
   }
-  if (expanded) {
-    AlertDialog(
-      modifier = Modifier.popup(MaterialTheme.shapes.extraLarge),
-      containerColor = FmCardBg.panel(),
-      onDismissRequest = { expanded = false },
-      title = { Text(stringResource(R.string.transfers)) },
-      text = {
-        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          transfers.forEachIndexed { index, transfer ->
-            if (index > 0) HorizontalDivider()
-            val current = index == 0
-            val file = if (current) progress.file else File(transfer.clipboard.paths.first()).name
-            Text(file, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
-            Text(transfer.destination.path, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
-            if (current) Meter(progress)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-              val label = when {
-                current -> status(transfer, progress)
-                transfer.cut -> stringResource(R.string.transfer_queued_move, transfer.clipboard.count)
-                else -> stringResource(R.string.transfer_queued_copy, transfer.clipboard.count)
-              }
-              val size = if (current && progress.total > 0) {
-                "\n" + progress.bytes + if (!progress.paused && progress.speed > 0L)
-                  " · " + stringResource(R.string.copy_rate, formatSize(progress.speed)) else ""
-              } else ""
-              Text(label + size, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-              Controls(transfer, progress.takeIf { current })
-            }
-          }
+  if (expanded) ActivityMenu({ expanded = false })
+}
+
+@Composable
+internal fun ActivityMenu(dismiss: () -> Unit, more: @Composable () -> Unit = {}) {
+  val queue by TransferService.queue.collectAsStateWithLifecycle()
+  val clipboard by FileClipboard.state.collectAsStateWithLifecycle()
+  val settings = SettingsStore.get(LocalContext.current)
+  val hidden by settings.hidden.collectAsStateWithLifecycle()
+  val paused by settings.paused.collectAsStateWithLifecycle()
+  val panel = LocalPanel.current
+  val recent = LocalOpened.current
+  BrowserSheet(stringResource(R.string.file_activity), dismiss) {
+    more()
+    if (clipboard.isActive) Clipboard(clipboard, embedded = true)
+    if (queue.isNotEmpty()) {
+      val progress by queue.first().progress.collectAsStateWithLifecycle()
+      Text(stringResource(R.string.transfers), style = MaterialTheme.typography.titleSmall)
+      queue.forEachIndexed { index, transfer ->
+        if (index > 0) HorizontalDivider()
+        val current = index == 0
+        val file = if (current) progress.file else File(transfer.clipboard.paths.first()).name
+        Text(file, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+        Text(transfer.destination.path, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+        if (current) Meter(progress)
+        val label = when {
+          current -> status(transfer, progress)
+          transfer.cut -> stringResource(R.string.transfer_queued_move, transfer.clipboard.count)
+          else -> stringResource(R.string.transfer_queued_copy, transfer.clipboard.count)
         }
-      },
-      confirmButton = {
-        TextButton(onClick = { expanded = false }) { Text(stringResource(R.string.properties_close)) }
-      },
-    )
+        val size = if (current && progress.total > 0) {
+          "\n" + progress.bytes + if (!progress.paused && progress.speed > 0L)
+            " · " + stringResource(R.string.copy_rate, formatSize(progress.speed)) else ""
+        } else ""
+        Text(label + size, style = MaterialTheme.typography.bodySmall)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+          Controls(transfer, progress.takeIf { current })
+        }
+      }
+    }
+    if (!paused && settings.recording) {
+      Option(R.string.clips_title, Icons.Rounded.History) { dismiss(); panel { close -> ClipHistory(close) } }
+      Option(R.string.transfer_history, Icons.Rounded.Queue) { dismiss(); panel { close -> CopyHistory(hidden, close) } }
+      Option(R.string.undo_history, Icons.AutoMirrored.Rounded.Undo) { dismiss(); panel { close -> UndoHistory(hidden, close) } }
+      if (recent !== noRecent) Option(R.string.recent_opened, Icons.Rounded.History) { dismiss(); recent() }
+    } else Detail(stringResource(R.string.find_paused))
+    if (!LocalGlass.current) TextButton(dismiss, Modifier.fillMaxWidth()) { Text(stringResource(R.string.properties_close)) }
   }
 }
 
@@ -1010,6 +1022,8 @@ internal fun BrowserContent(
   if (undoHistory) UndoHistory(hidden) { undoHistory = false }
   var copyHistory by rememberSaveable { mutableStateOf(false) }
   if (copyHistory) CopyHistory(hidden) { copyHistory = false }
+  var activity by rememberSaveable { mutableStateOf(false) }
+  if (activity) ActivityMenu({ activity = false })
   if (history) {
     History(trail, state.path, previous, next, onOpenPath) { history = false }
   }
@@ -1119,6 +1133,7 @@ internal fun BrowserContent(
   val revealVersion = LocalReveal.current
   if (commands) Commands(tabs, store, onOpenPath, { commands = false }) {
     add(R.string.power_files) { fileTools() }
+    add(R.string.file_activity) { activity = true }
     if (inbox) add(R.string.download_inbox, ::reviewDownloads)
     add(R.string.go_path) { panel { close -> Address(state.path, onOpenPath, close) } }
     if (state.entries.isNotEmpty()) {
@@ -1201,7 +1216,7 @@ internal fun BrowserContent(
   }
 
   Shortcuts { command ->
-    if (commands || preview != null || reviewing || state.busy || state.renameDialog != null || state.deleteDialog != null ||
+    if (commands || activity || preview != null || reviewing || state.busy || state.renameDialog != null || state.deleteDialog != null ||
       sortExpanded || moreExpanded || history || undoHistory || copyHistory || organizing || scanning ||
       (searchActive && command != Command.Escape)) return@Shortcuts false
     when (command) {
@@ -1580,6 +1595,11 @@ internal fun BrowserContent(
                     },
                   )
                   DropdownMenuItem(
+                    text = { Text(stringResource(R.string.file_activity)) },
+                    leadingIcon = { Icon(Icons.Rounded.Queue, null) },
+                    onClick = { moreExpanded = false; activity = true },
+                  )
+                  DropdownMenuItem(
                     text = { Text(stringResource(R.string.folder_history)) },
                     leadingIcon = { Icon(Icons.Rounded.History, null) },
                     onClick = {
@@ -1703,6 +1723,7 @@ internal fun BrowserContent(
               Tool.Select -> choosing = true
               Tool.Refresh -> onRefresh()
               Tool.Recent -> recent()
+              Tool.Activity -> activity = true
               Tool.History -> history = true
               Tool.Settings -> onOpenSettings()
             }

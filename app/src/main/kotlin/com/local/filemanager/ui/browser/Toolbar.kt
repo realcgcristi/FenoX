@@ -24,6 +24,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -51,6 +54,7 @@ internal enum class Tool(override val title: Int, override val icon: ImageVector
   Settings(R.string.settings, Icons.Rounded.Settings),
   Select(R.string.select_item, Icons.Rounded.Checklist),
   Sort(R.string.sort, Icons.Rounded.SwapVert),
+  Activity(R.string.file_activity, Icons.Rounded.Queue),
 }
 
 internal enum class Pick(override val title: Int, override val icon: ImageVector) : ToolbarItem {
@@ -91,11 +95,30 @@ internal fun tools(settings: SettingsStore): List<Tool> {
   return remember(names, metro, aero) {
     names?.mapNotNull { name -> Tool.entries.find { it.name == name } }
       ?: when {
-        metro -> listOf(Tool.Folder, Tool.Select, Tool.Sort, Tool.Search)
-        aero -> listOf(Tool.Tabs, Tool.Recent, Tool.Panes, Tool.Refresh, Tool.Settings)
-        else -> Tool.entries.take(4)
+        metro -> listOf(Tool.Folder, Tool.Select, Tool.Sort, Tool.Search, Tool.Activity)
+        aero -> listOf(Tool.Tabs, Tool.Recent, Tool.Panes, Tool.Refresh, Tool.Settings, Tool.Activity)
+        else -> Tool.entries.take(4) + Tool.Activity
       }
   }
+}
+
+@Composable
+internal fun slots(selection: Boolean): Int {
+  val density = LocalDensity.current
+  val direction = LocalLayoutDirection.current
+  val insets = WindowInsets.safeDrawing
+  val margin = (insets.getLeft(density, direction) + insets.getRight(density, direction)) / density.density
+  val width = LocalConfiguration.current.screenWidthDp - margin
+  val scale = density.fontScale.coerceAtLeast(1f)
+  val count = when {
+    LocalXmb.current -> (width - 16) / 114
+    LocalMetro.current -> (width - 92).coerceAtMost(332f) / 68
+    LocalAqua.current -> (width - 40) / 51
+    selection -> (width - 40) / (74 * scale)
+    LocalAero.current -> (width - 24) / 48
+    else -> (width - 40) / 56
+  }
+  return (count.toInt() - if (selection && !LocalMetro.current) 1 else 0).coerceAtLeast(1)
 }
 
 @Composable
@@ -135,22 +158,37 @@ internal fun Toolbar(
   more: () -> Unit,
   perform: (Tool) -> Unit,
 ) {
-  val tools = tools(settings)
-  if (tools.isEmpty()) return
+  val chosen = tools(settings)
+  if (chosen.isEmpty()) return
+  val capacity = slots(false)
+  val tools = if (chosen.size <= capacity) chosen else chosen.filterNot { it == Tool.Activity }.take(capacity - 1) + Tool.Activity
+  var expanded by rememberSaveable { mutableStateOf(false) }
   fun available(tool: Tool) = when (tool) {
     Tool.Select -> selectable
     Tool.Folder, Tool.File, Tool.Panes -> writable
     else -> true
   }
+  fun select(tool: Tool) {
+    if (tool == Tool.Activity && chosen.size > capacity) expanded = true else perform(tool)
+  }
+  if (expanded) ActivityMenu({ expanded = false }) {
+    for (tool in chosen - tools.toSet()) {
+      if (tool == Tool.Recent && settings.recording && LocalOpened.current !== noRecent) continue
+      if (available(tool)) Option(tool.title, tool.icon) {
+        expanded = false
+        perform(tool)
+      }
+    }
+  }
   if (LocalXmb.current) {
     XmbDock {
-      for (tool in tools) XmbCommand(tool, available(tool)) { perform(tool) }
+      for (tool in tools) XmbCommand(tool, available(tool)) { select(tool) }
     }
     return
   }
   if (LocalAqua.current) {
     FinderDock {
-      for (tool in tools) AquaTool(tool.title, { perform(tool) }, available(tool)) {
+      for (tool in tools) AquaTool(tool.title, { select(tool) }, available(tool)) {
         Icon(tool.icon, null, Modifier.size(21.dp))
       }
     }
@@ -159,7 +197,7 @@ internal fun Toolbar(
   if (LocalAero.current) {
     AeroToolbar {
       for (tool in tools) {
-        AeroCommand(tool.title, { perform(tool) }, available(tool)) {
+        AeroCommand(tool.title, { select(tool) }, available(tool)) {
           Icon(tool.icon, null, Modifier.size(24.dp))
         }
       }
@@ -169,7 +207,7 @@ internal fun Toolbar(
   if (LocalMetro.current) {
     MetroBar(menuOpen = menuOpen, onMore = more) {
       for (tool in tools) {
-        MetroButton(label = tool.title, onClick = { perform(tool) }, enabled = available(tool)) {
+        MetroButton(label = tool.title, onClick = { select(tool) }, enabled = available(tool)) {
           Icon(tool.icon, null, Modifier.size(20.dp))
         }
       }
@@ -187,7 +225,7 @@ internal fun Toolbar(
           val enabled = available(tool)
           val active = tool == Tool.Tabs && tabs != null && tabs.entries.any { it.tab == tabs.active }
           IconButton(
-            onClick = { perform(tool) }, enabled = enabled,
+            onClick = { select(tool) }, enabled = enabled,
             modifier = Modifier.size(48.dp), shapes = IconButtonDefaults.shapes(shape = CircleShape),
             colors = IconButtonDefaults.iconButtonColors(
               containerColor = if (active) colors.onSurface.copy(alpha = .13f) else Color.Transparent,
@@ -210,7 +248,7 @@ internal fun Toolbar(
       Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         tools.forEach { tool ->
           val enabled = available(tool)
-          IconButton(onClick = { perform(tool) }, enabled = enabled) {
+          IconButton(onClick = { select(tool) }, enabled = enabled, modifier = Modifier.size(48.dp)) {
             Icon(tool.icon, stringResource(tool.title))
           }
         }

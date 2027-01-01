@@ -34,7 +34,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-internal val LocalOpened = staticCompositionLocalOf<() -> Unit> { {} }
+internal val noRecent: () -> Unit = {}
+internal val LocalOpened = staticCompositionLocalOf { noRecent }
 
 @Composable
 internal fun Opened(

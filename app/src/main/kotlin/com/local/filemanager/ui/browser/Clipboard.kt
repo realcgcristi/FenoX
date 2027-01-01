@@ -17,6 +17,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -78,8 +80,11 @@ internal fun Clipboard(
   writable: Boolean = false,
   clear: () -> Unit = FileClipboard::clear,
   paste: () -> Unit = {},
+  embedded: Boolean = false,
 ) {
   if (!clipboard.isActive) return
+  var activity by remember { mutableStateOf(false) }
+  if (activity) ActivityMenu({ activity = false })
   var expanded by remember { mutableStateOf(false) }
   var picking by remember(clipboard) { mutableStateOf(false) }
   val queue by TransferService.queue.collectAsStateWithLifecycle()
@@ -92,8 +97,9 @@ internal fun Clipboard(
   val root = Environment.getExternalStorageDirectory()
   val count = pluralStringResource(R.plurals.items_count, clipboard.count, clipboard.count)
   val revision by TransferService.revision.collectAsStateWithLifecycle()
-  val bytes by produceState<Long?>(null, clipboard.paths, revision) {
+  val bytes by produceState<Long?>(null, clipboard.paths, revision, embedded) {
     value = null
+    if (embedded) return@produceState
     value = withContext(Dispatchers.IO) {
       val job = currentCoroutineContext()
       runCatching { FileOperations.bytes(clipboard.paths) { !job.isActive } }.getOrNull()
@@ -106,9 +112,11 @@ internal fun Clipboard(
   val xmb = LocalXmb.current
   val aqua = LocalAqua.current
   val flat = metro || aero || xmb || aqua
+  val compact = LocalConfiguration.current.screenWidthDp < 400 || LocalDensity.current.fontScale > 1.3f
   val shape = RoundedCornerShape(if (flat) 0.dp else 32.dp)
   Box(Modifier.fillMaxWidth().then(if (aero) Modifier.aeroPane() else if (aqua) Modifier.alloy() else Modifier)
-    .navigationBarsPadding().then(if (flat) Modifier else Modifier.padding(horizontal = 12.dp, vertical = 8.dp)),
+    .then(if (embedded) Modifier else Modifier.navigationBarsPadding())
+    .then(if (flat || embedded) Modifier else Modifier.padding(horizontal = 12.dp, vertical = 8.dp)),
     contentAlignment = Alignment.Center) {
     Surface(
       modifier = Modifier.widthIn(max = 530.dp).fillMaxWidth().glass(backdrop, shape),
@@ -121,7 +129,7 @@ internal fun Clipboard(
             .clickable(onClickLabel = title, role = Role.Button) { expanded = true }.padding(horizontal = 10.dp),
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-          PendingIcon(first)
+          if (!compact || embedded) PendingIcon(first)
           Column(Modifier.weight(1f)) {
             Text((if (clipboard.count == 1) first.name else count) + size, style = MaterialTheme.typography.titleSmall,
               maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
@@ -135,7 +143,14 @@ internal fun Clipboard(
               maxLines = if (blocked == null) 1 else 2, overflow = TextOverflow.MiddleEllipsis)
           }
         }
-        if (folder != null && aqua) {
+        if (!embedded) IconButton(onClick = { activity = true }) {
+          Icon(Icons.Rounded.Queue, stringResource(R.string.file_activity))
+        }
+        if (folder != null && compact) {
+          IconButton(onClick = paste, enabled = writable && blocked == null) {
+            Icon(if (cut) Icons.Rounded.DriveFileMove else Icons.Rounded.ContentPaste, action)
+          }
+        } else if (folder != null && aqua) {
           ActionButton(paste, Modifier.widthIn(max = 132.dp), writable && blocked == null) {
             Text(action, maxLines = 2, overflow = TextOverflow.Ellipsis)
           }
