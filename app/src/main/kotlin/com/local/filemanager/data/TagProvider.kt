@@ -1,6 +1,7 @@
 package com.local.filemanager.data
 
 import android.database.MatrixCursor
+import android.graphics.Point
 import android.os.Build
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
@@ -42,7 +43,7 @@ class TagProvider : DocumentsProvider() {
         Root.COLUMN_TITLE -> app.getString(R.string.app_name)
         Root.COLUMN_SUMMARY -> exposed.take(3).joinToString(" · ") { it.name }
         Root.COLUMN_MIME_TYPES -> "*/*"
-        Root.COLUMN_FLAGS -> Root.FLAG_LOCAL_ONLY
+        Root.COLUMN_FLAGS -> Root.FLAG_LOCAL_ONLY or Root.FLAG_SUPPORTS_SEARCH
         else -> null
       }
     })
@@ -53,7 +54,11 @@ class TagProvider : DocumentsProvider() {
     val type = if (stat == null) Document.MIME_TYPE_DIR else {
       FileSharing.mimeTypeFor(File(name)).let { if (it == "*/*") "application/octet-stream" else it }
     }
-    val flags = if (stat == null && Build.VERSION.SDK_INT >= 30) Document.FLAG_DIR_BLOCKS_OPEN_DOCUMENT_TREE else 0
+    val flags = when {
+      stat == null && Build.VERSION.SDK_INT >= 30 -> Document.FLAG_DIR_BLOCKS_OPEN_DOCUMENT_TREE
+      stat != null && previewable(name, stat.st_size) -> Document.FLAG_SUPPORTS_THUMBNAIL
+      else -> 0
+    }
     addRow(columnNames.map { column ->
       when (column) {
         Document.COLUMN_DOCUMENT_ID -> id
@@ -106,22 +111,62 @@ class TagProvider : DocumentsProvider() {
       for (tag in tags) cursor.document(checkNotNull(tag.picker).id, tag.name)
     } else {
       val tag = tags.find { it.picker?.id == parentDocumentId } ?: throw FileNotFoundException()
-      val previous = checkNotNull(tag.picker).files
-      val frozen = tag.id.startsWith("offline:") || tag.id.startsWith("shelf:")
-      val files = mutableMapOf<String, TaggedFile>()
-      for (path in tag.paths) {
-        val stat = Picker.stat(app, tag.id, path) ?: continue
-        val stamp = stat.stamp()
-        if (frozen && previous[path]?.stamp != stamp) continue
-        val file = previous[path]?.takeIf { it.stamp == stamp } ?: TaggedFile(UUID.randomUUID().toString(), stamp)
-        files[path] = file
-        cursor.document(file.id, File(path).name, stat)
-      }
-      if (!frozen && !store.bind(tag, files)) throw FileNotFoundException()
+      cursor.members(tag)
     }
     cursor.setNotificationUri(app.contentResolver, Documents.buildChildDocumentsUri(authority, parentDocumentId))
     return cursor
   }
+
+  private fun MatrixCursor.members(tag: Tag, term: String? = null) {
+    val previous = checkNotNull(tag.picker).files
+    val frozen = tag.id.startsWith("offline:") || tag.id.startsWith("shelf:")
+    val files = if (term == null) mutableMapOf() else previous.toMutableMap()
+    for (path in tag.paths) {
+      val name = File(path).name
+      if (term != null && !name.contains(term, true)) continue
+      val stat = Picker.stat(app, tag.id, path) ?: continue
+      val stamp = stat.stamp()
+      if (frozen && previous[path]?.stamp != stamp) continue
+      val file = previous[path]?.takeIf { it.stamp == stamp } ?: TaggedFile(UUID.randomUUID().toString(), stamp)
+      files[path] = file
+      document(file.id, name, stat)
+    }
+    if (!frozen && !store.bind(tag, files)) throw FileNotFoundException()
+  }
+
+  @Synchronized
+  override fun querySearchDocuments(rootId: String, query: String, projection: Array<out String>?): MatrixCursor {
+    if (rootId != ROOT) throw FileNotFoundException()
+    val cursor = MatrixCursor(projection ?: columns)
+    for (tag in folders()) {
+      if (tag.name.contains(query, true)) cursor.document(checkNotNull(tag.picker).id, tag.name)
+      cursor.members(tag, query)
+    }
+    cursor.setNotificationUri(app.contentResolver, Documents.buildRootsUri(authority))
+    return cursor
+  }
+
+  override fun openDocumentThumbnail(documentId: String, sizeHint: Point, signal: CancellationSignal?) =
+    resolve(documentId, folders()).let { (path, expected) ->
+      if (!previewable(path, expected.st_size)) throw FileNotFoundException()
+      thumbnail(app, sizeHint, signal, expected.st_size, {
+        resolve(documentId, folders()).second.stamp() == expected.stamp()
+      }) { temp ->
+        ParcelFileDescriptor.AutoCloseInputStream(openDocument(documentId, "r", signal)).use { input ->
+          temp.outputStream().use { out ->
+            val buffer = ByteArray(65536)
+            var left = expected.st_size
+            while (left > 0) {
+              signal?.throwIfCanceled()
+              val count = input.read(buffer, 0, minOf(buffer.size.toLong(), left).toInt())
+              check(count > 0)
+              out.write(buffer, 0, count)
+              left -= count
+            }
+          }
+        }
+      }
+    }
 
   override fun openDocument(documentId: String, mode: String, signal: CancellationSignal?): ParcelFileDescriptor {
     if (mode != "r") throw FileNotFoundException()

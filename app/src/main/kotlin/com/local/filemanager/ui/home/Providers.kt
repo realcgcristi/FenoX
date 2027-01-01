@@ -5,6 +5,10 @@ import android.content.ContentResolver
 import android.content.Intent
 import com.local.filemanager.data.GrantedPage as Page
 import com.local.filemanager.data.Location
+import com.local.filemanager.data.GrantedItem
+import com.local.filemanager.data.ConnectedPlaces
+import com.local.filemanager.data.export
+import com.local.filemanager.data.sizeOf
 import com.local.filemanager.data.granted as page
 import android.net.Uri
 import android.os.Build
@@ -76,6 +80,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.panel
+import com.local.filemanager.ui.theme.ActionButton
+import com.local.filemanager.ui.theme.PearlButton
+import com.local.filemanager.ui.theme.WindowPrompt
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.browser.BrowserSheet
 import com.local.filemanager.ui.browser.CopyPath
@@ -103,8 +110,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private fun ContentResolver.copy(source: Uri, target: Uri?, parent: Uri?) {
+private suspend fun ContentResolver.copy(source: Uri, target: Uri?, parent: Uri?, packages: android.content.pm.PackageManager) {
+  val job = kotlinx.coroutines.currentCoroutineContext()
+  val expected = sizeOf(source)
   checkNotNull(openInputStream(source)).use { input ->
+    val before = if (target == null) page(checkNotNull(parent), packages).also { check(!it.loading && it.writable) } else null
     val destination = target ?: run {
       val name = checkNotNull(query(source, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)).use {
         check(it.moveToFirst())
@@ -115,13 +125,74 @@ private fun ContentResolver.copy(source: Uri, target: Uri?, parent: Uri?) {
       checkNotNull(DocumentsContract.createDocument(this, checkNotNull(parent), type, name))
     }
     check(destination != source)
+    if (source.authority == destination.authority) {
+      check(DocumentsContract.getDocumentId(source) != DocumentsContract.getDocumentId(destination))
+    }
+    val created = if (before == null) null else {
+      check(destination.authority == parent?.authority && destination != parent && before.items.none { it.uri == destination })
+      page(parent, packages).items.single { it.uri == destination && !it.folder }
+    }
     try {
-      checkNotNull(openOutputStream(destination)).use { output -> input.copyTo(output) }
+      export(destination, input, expected, job)
     } catch (error: Exception) {
-      if (target == null) runCatching { DocumentsContract.deleteDocument(this, destination) }
+      if (created != null) runCatching {
+        val item = page(parent, packages).items.single { it.uri == destination }
+        check(item.name == created.name && !item.folder && item.flags and Document.FLAG_SUPPORTS_DELETE != 0)
+        check(DocumentsContract.deleteDocument(this, destination))
+      }
       throw error
     }
   }
+}
+
+@Composable
+internal fun Disconnect(item: GrantedItem, dismiss: () -> Unit) {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  var busy by remember { mutableStateOf(false) }
+  var error by remember { mutableIntStateOf(0) }
+  val grant = item.grant ?: return
+  fun matches(uri: Uri) = uri.authority == grant.authority && DocumentsContract.isTreeUri(uri) &&
+    DocumentsContract.getTreeDocumentId(grant) == DocumentsContract.getTreeDocumentId(uri)
+  WindowPrompt({ if (!busy) dismiss() }, title = { Text(stringResource(R.string.provider_remove, item.name)) },
+    text = {
+      Column {
+        Text(stringResource(R.string.provider_disconnect))
+        if (error != 0) Text(stringResource(error), color = MaterialTheme.colorScheme.error)
+      }
+    },
+    dismissButton = { PearlButton(dismiss, enabled = !busy) { Text(stringResource(R.string.delete_cancel)) } },
+    confirmButton = {
+      ActionButton({
+        busy = true
+        scope.launch {
+          error = withContext(Dispatchers.IO) {
+            runCatching {
+              if (TransferService.queue.value.any {
+                  it.device?.provider?.let(::matches) == true ||
+                    (it.server?.origin as? Location.Device)?.folder?.let(::matches) == true ||
+                    (it.server?.target as? Location.Device)?.folder?.let(::matches) == true
+                }) return@runCatching R.string.clipboard_busy
+              synchronized(ConnectedPlaces) {
+                for (place in ConnectedPlaces.all(context)) {
+                  if (place.server || place.hours == 0 || !matches(place.device().folder)) continue
+                  ConnectedPlaces.save(context, place.copy(hours = 0, failed = true, reason = "provider"), expected = place)
+                }
+              }
+              val resolver = context.contentResolver
+              val saved = resolver.persistedUriPermissions.single { it.uri == grant }
+              val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                (if (saved.isWritePermission) Intent.FLAG_GRANT_WRITE_URI_PERMISSION else 0)
+              resolver.releasePersistableUriPermission(grant, flags)
+              com.local.filemanager.data.FindIndex.clear(context, grant.toString())
+              0
+            }.getOrDefault(R.string.provider_unavailable)
+          }
+          busy = false
+          if (error == 0) dismiss()
+        }
+      }, enabled = !busy) { Text(stringResource(R.string.provider_remove, item.name)) }
+    })
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -150,6 +221,8 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
   if (analysis && folder != null) DriveUsage(Location.Device(path)) { analysis = false; version++ }
   server?.let { ConnectedFiles(it, choose = false) { server = null } }
   var saving by remember { mutableStateOf(false) }
+  var removing by remember { mutableStateOf<GrantedItem?>(null) }
+  removing?.let { item -> Disconnect(item) { removing = null; version++ } }
   var pending by rememberSaveable { mutableStateOf<Uri?>(null) }
   var page by remember(folder) { mutableStateOf<Page?>(null) }
   var failed by remember(folder) { mutableStateOf(false) }
@@ -195,12 +268,12 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
     copying = true
     scope.launch {
       try {
-        withContext(Dispatchers.IO) { resolver.copy(source, destination, folder) }
+        withContext(Dispatchers.IO) { resolver.copy(source, destination, folder, context.packageManager) }
         notify(R.string.provider_copied)
       } catch (error: CancellationException) {
         throw error
       } catch (_: Exception) {
-        notify(R.string.provider_copy_failed)
+        notify(R.string.export_incomplete)
       } finally {
         copying = false
         version++
@@ -232,7 +305,9 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
   val export = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
     val source = pending
     pending = null
-    if (result.resultCode == Activity.RESULT_OK && source != null) result.data?.data?.let { copy(source, it) }
+    if (result.resultCode == Activity.RESULT_OK) result.data?.data?.let {
+      if (source == null) notify(R.string.export_incomplete) else copy(source, it)
+    }
   }
   val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val backdrop = rememberGlass()
@@ -353,9 +428,7 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
             options = false
             try {
               if (item.grant != null) {
-                resolver.releasePersistableUriPermission(item.grant, permissions)
-                scope.launch(Dispatchers.IO) { runCatching { com.local.filemanager.data.FindIndex.clear(context, item.grant.toString()) } }
-                version++
+                removing = item
               } else {
                 pending = item.uri
                 export.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
