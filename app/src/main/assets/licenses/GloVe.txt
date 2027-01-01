@@ -1,0 +1,15 @@
+GloVe 6B word vectors
+
+Jeffrey Pennington, Richard Socher and Christopher D. Manning, 2014.
+GloVe: Global Vectors for Word Representation.
+https://nlp.stanford.edu/projects/glove/
+https://aclanthology.org/D14-1162/
+
+FenoX uses a 36,000-word subset of the English, 50-dimensional
+Wikipedia 2014 and Gigaword 5 vectors, centered, normalized and
+quantized to signed bytes for offline search.
+
+Source distribution
+https://github.com/piskvorky/gensim-data/releases/tag/glove-wiki-gigaword-50
+Open Data Commons Public Domain Dedication and License (PDDL) v1.0
+https://opendatacommons.org/licenses/pddl/1-0/

@@ -41,3 +41,8 @@
     public <init>();
     public java.lang.String *;
 }
+
+# ml kit discovers these constructors from the manifest
+-keep class com.google.mlkit.** implements com.google.firebase.components.ComponentRegistrar {
+    public <init>();
+}
