@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:pathData="M0,0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="20" android:endX="54" android:endY="90">
+                <item android:offset="0" android:color="#7D92AC" />
+                <item android:offset="0.5" android:color="#405171" />
+                <item android:offset="1" android:color="#182843" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#00000000" android:strokeColor="#28FFFFFF" android:strokeWidth="0.56"
+        android:pathData="M0,0H108 M0,2H108 M0,4H108 M0,6H108 M0,8H108 M0,10H108 M0,12H108 M0,14H108 M0,16H108 M0,18H108 M0,20H108 M0,22H108 M0,24H108 M0,26H108 M0,28H108 M0,30H108 M0,32H108 M0,34H108 M0,36H108 M0,38H108 M0,40H108 M0,42H108 M0,44H108 M0,46H108 M0,48H108 M0,50H108 M0,52H108 M0,54H108 M0,56H108 M0,58H108 M0,60H108 M0,62H108 M0,64H108 M0,66H108 M0,68H108 M0,70H108 M0,72H108 M0,74H108 M0,76H108 M0,78H108 M0,80H108 M0,82H108 M0,84H108 M0,86H108 M0,88H108 M0,90H108 M0,92H108 M0,94H108 M0,96H108 M0,98H108 M0,100H108 M0,102H108 M0,104H108 M0,106H108" />
+    <path android:fillColor="#00000000" android:strokeColor="#400A1934" android:strokeWidth="0.43"
+        android:pathData="M0,0V108 M1,0V108 M2,0V108 M3,0V108 M4,0V108 M5,0V108 M6,0V108 M7,0V108 M8,0V108 M9,0V108 M10,0V108 M11,0V108 M12,0V108 M13,0V108 M14,0V108 M15,0V108 M16,0V108 M17,0V108 M18,0V108 M19,0V108 M20,0V108 M21,0V108 M22,0V108 M23,0V108 M24,0V108 M25,0V108 M26,0V108 M27,0V108 M28,0V108 M29,0V108 M30,0V108 M31,0V108 M32,0V108 M33,0V108 M34,0V108 M35,0V108 M36,0V108 M37,0V108 M38,0V108 M39,0V108 M40,0V108 M41,0V108 M42,0V108 M43,0V108 M44,0V108 M45,0V108 M46,0V108 M47,0V108 M48,0V108 M49,0V108 M50,0V108 M51,0V108 M52,0V108 M53,0V108 M54,0V108 M55,0V108 M56,0V108 M57,0V108 M58,0V108 M59,0V108 M60,0V108 M61,0V108 M62,0V108 M63,0V108 M64,0V108 M65,0V108 M66,0V108 M67,0V108 M68,0V108 M69,0V108 M70,0V108 M71,0V108 M72,0V108 M73,0V108 M74,0V108 M75,0V108 M76,0V108 M77,0V108 M78,0V108 M79,0V108 M80,0V108 M81,0V108 M82,0V108 M83,0V108 M84,0V108 M85,0V108 M86,0V108 M87,0V108 M88,0V108 M89,0V108 M90,0V108 M91,0V108 M92,0V108 M93,0V108 M94,0V108 M95,0V108 M96,0V108 M97,0V108 M98,0V108 M99,0V108 M100,0V108 M101,0V108 M102,0V108 M103,0V108 M104,0V108 M105,0V108 M106,0V108 M107,0V108" />
+    <path
+        android:pathData="M0,0H108V54Q54,45 0,56Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="19" android:endX="54" android:endY="51">
+                <item android:offset="0" android:color="#95FFFFFF" />
+                <item android:offset="1" android:color="#1FFFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

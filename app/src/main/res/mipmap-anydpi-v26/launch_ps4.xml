@@ -1,0 +1,10 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/launch_ps4_bg" />
+    <foreground>
+        <inset android:insetLeft="18.056%" android:insetRight="18.056%"
+            android:insetTop="18.056%" android:insetBottom="18.056%">
+            <bitmap android:src="@drawable/ps431_library" android:gravity="fill" android:filter="true" />
+        </inset>
+    </foreground>
+    <monochrome android:drawable="@drawable/launch_ps4_mono" />
+</adaptive-icon>

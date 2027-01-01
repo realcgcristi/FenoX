@@ -1,9 +1,11 @@
 package com.local.filemanager.ui.settings
 
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -13,10 +15,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.drawable.toBitmap
 import com.local.filemanager.R
+import com.local.filemanager.alias
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Style
 import com.local.filemanager.data.ThemeMode
@@ -89,15 +96,29 @@ internal fun Studio(prefs: SettingsStore, dismiss: () -> Unit, initial: Trial? =
   val load = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { io(it, true) }
   val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { io(it, false) }
   BrowserSheet(stringResource(R.string.style_studio), dismiss) {
-    Text(state.style.title, Modifier.padding(vertical = 10.dp), style = MaterialTheme.typography.titleLarge)
+    val style = state.style
+    val resources = LocalResources.current
+    val icon by produceState<ImageBitmap?>(null, style, resources) {
+      value = withContext(Dispatchers.IO) {
+        runCatching {
+          val info = context.packageManager.getActivityInfo(style.alias(context), PackageManager.MATCH_DISABLED_COMPONENTS)
+          androidx.core.content.res.ResourcesCompat.getDrawable(resources, info.icon, null)?.toBitmap(180, 180)?.asImageBitmap()
+        }.getOrNull()
+      }
+    }
+    Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+      Box(Modifier.size(52.dp)) { icon?.let { Image(it, null, Modifier.fillMaxSize()) } }
+      Text(style.title, Modifier.padding(start = 12.dp), style = MaterialTheme.typography.titleLarge)
+    }
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       Style.entries.forEach { style ->
         ScopeButton(style == state.style, { state = prefs.trial(style) }, { Text(style.title) })
       }
     }
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-      themes.forEach { choice ->
-        ScopeButton(choice.mode == state.mode, { state = state.copy(mode = choice.mode) }, { Text(stringResource(choice.title)) })
+    val choices = themes.filter { style.appearance(it.mode) == it.mode }
+    if (choices.size > 1) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+      choices.forEach { choice ->
+        ScopeButton(choice.mode == style.appearance(state.mode), { state = state.copy(mode = choice.mode) }, { Text(stringResource(choice.title)) })
       }
     }
     @Composable fun check(label: Int, checked: Boolean, toggle: () -> Unit) {

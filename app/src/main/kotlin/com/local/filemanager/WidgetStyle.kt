@@ -149,6 +149,11 @@ internal class WidgetStyle(
       views.setInt(id, "setColorFilter", if (style == Style.Dots) glyph else Color.TRANSPARENT)
       return
     }
+    views.setInt(id, "setColorFilter", Color.TRANSPARENT)
+    views.setImageViewBitmap(id, vector(item))
+  }
+
+  private fun vector(item: WidgetItem): Bitmap {
     val shape = item.vector()
     val image = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(image)
@@ -161,8 +166,31 @@ internal class WidgetStyle(
       }
     }
     draw(shape.root)
-    views.setInt(id, "setColorFilter", Color.TRANSPARENT)
-    views.setImageViewBitmap(id, image)
+    return image
+  }
+
+  val palette get() = 31 * key + glyph
+
+  fun shortcut(context: Context, item: WidgetItem): Bitmap {
+    val bitmap = androidx.core.graphics.createBitmap(192, 192)
+    val canvas = Canvas(bitmap)
+    val color = ColorUtils.setAlphaComponent(key, 255)
+    if (Build.VERSION.SDK_INT >= 26) canvas.drawColor(color)
+    else canvas.drawCircle(96f, 96f, 96f, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color })
+    val id = artwork(item.symbol)
+    val icon = if (id == 0) null else androidx.core.content.ContextCompat.getDrawable(context, id)?.mutate()
+    if (icon == null) canvas.drawBitmap(vector(item), 48f, 48f, null)
+    else {
+      if (style == Style.Dots) icon.setTint(glyph)
+      val width = icon.intrinsicWidth.coerceAtLeast(1)
+      val height = icon.intrinsicHeight.coerceAtLeast(1)
+      val scale = 50f / maxOf(width, height)
+      val x = (scale * width).roundToInt()
+      val y = (scale * height).roundToInt()
+      icon.setBounds(96 - x, 96 - y, 96 + x, 96 + y)
+      icon.draw(canvas)
+    }
+    return bitmap
   }
 
   fun meter(filled: Int, wide: Boolean, rtl: Boolean): Bitmap {

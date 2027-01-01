@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/launch_xbox_bg" />
+    <item android:width="53dp" android:height="53dp" android:gravity="center">
+        <bitmap android:src="@drawable/xbox30_xbox4" android:gravity="fill" android:filter="true" />
+    </item>
+</layer-list>

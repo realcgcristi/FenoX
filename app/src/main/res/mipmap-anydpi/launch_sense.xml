@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/launch_sense_bg" />
+    <item android:width="39dp" android:height="39dp" android:gravity="center">
+        <bitmap android:src="@drawable/launch_sense_art" android:gravity="fill" android:filter="true" />
+    </item>
+</layer-list>

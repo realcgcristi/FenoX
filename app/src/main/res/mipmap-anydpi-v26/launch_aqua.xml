@@ -1,0 +1,10 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/launch_aqua_bg" />
+    <foreground>
+        <inset android:insetLeft="24.537%" android:insetRight="24.537%"
+            android:insetTop="24.537%" android:insetBottom="24.537%">
+            <bitmap android:src="@drawable/launch_aqua_art" android:gravity="fill" android:filter="true" />
+        </inset>
+    </foreground>
+    <monochrome android:drawable="@drawable/launch_aqua_mono" />
+</adaptive-icon>

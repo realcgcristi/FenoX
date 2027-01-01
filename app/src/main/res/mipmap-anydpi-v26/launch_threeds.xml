@@ -1,0 +1,10 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/launch_threeds_bg" />
+    <foreground>
+        <inset android:insetLeft="25.463%" android:insetRight="25.463%"
+            android:insetTop="25.463%" android:insetBottom="25.463%">
+            <bitmap android:src="@drawable/ds27_folder_close" android:gravity="fill" android:filter="true" />
+        </inset>
+    </foreground>
+    <monochrome android:drawable="@drawable/launch_threeds_mono" />
+</adaptive-icon>

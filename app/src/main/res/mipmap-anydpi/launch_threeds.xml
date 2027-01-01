@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/launch_threeds_bg" />
+    <item android:width="35dp" android:height="35dp" android:gravity="center">
+        <bitmap android:src="@drawable/ds27_folder_close" android:gravity="fill" android:filter="true" />
+    </item>
+</layer-list>

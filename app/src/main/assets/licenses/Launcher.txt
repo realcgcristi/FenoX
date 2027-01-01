@@ -1,0 +1,51 @@
+FenoX launcher artwork
+
+Material 3
+Google Material Symbols Rounded, folder_open (filled 24)
+https://github.com/google/material-design-icons/blob/master/symbols/web/folder_open/materialsymbolsrounded/folder_open_fill1_24px.svg
+Apache License 2.0, see Apache.txt
+Adapted to a two-tone Android vector and a monochrome mask.
+
+Liquid Glass
+Android vector based on Apple Files
+https://apps.apple.com/us/app/files/id1232058109
+
+Nothing OS and Metro
+Doticons 16 by Eduard-Constantin Ibinceanu, MIT, see ../Doticons-MIT.txt
+Windows Icons by Austin Andrews, cabinet.files, CC BY 3.0, see ../WindowsIcons.txt
+Adapted to Android launcher scale, contrast and colors.
+
+Mac OS X Aqua and Mac OS 9 Platinum
+Apple Finder and system folder icons, archived by WayBackMac
+https://waybackmac.com/icons/leopard/finder.png
+https://waybackmac.com/icons/os9/system-folder.png
+
+Windows XP Luna
+Explorer from the Software History Society XP icon collection
+https://github.com/softwarehistorysociety/XPIcons/blob/3887f20148463a100b2cc6fb053fc620fefd0858/XP/Explorer.png
+
+iOS 6
+iFile by Carsten Heinelt, 2011 icon via iPhoneSoft
+https://iphonesoft.fr/images/_042011/icone_ifile.png
+
+HTC Sense
+HTC File Manager 7.80.991651, HTC Corporation
+https://pool.img.aptoide.com/quarkup/c475057647924bcde8031aab2c24b157_icon.png
+
+PlayStation 2
+PS2 Memory Card by Forenti, derivative work by Alphathon, Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:PS2_Memory_Card.png
+Resized for the launcher and converted to WebP. This asset and its adaptation
+are licensed under CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+
+iPod classic
+iPod classic by Matthieu Riegler (Kyro), Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:IPod_classic.png
+Resized and converted to WebP. CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+Winamp Classic
+Winamp by Nullsoft, 256 px PNG from WinampIcon.ico
+https://github.com/alexfreud/winamp/blob/0954e03b3acbc11b6c90298598db6b6469568d72/Src/Winamp/resource/WinampIcon.ico
+
+Other launcher images reuse the in-app theme assets. See the theme notices
+in this directory. The third-party icons belong to their respective owners.

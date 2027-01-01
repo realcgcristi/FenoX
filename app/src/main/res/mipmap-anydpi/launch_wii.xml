@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/launch_wii_bg" />
+    <item android:width="27dp" android:height="34dp" android:gravity="center">
+        <bitmap android:src="@drawable/wii27_sd" android:gravity="fill" android:filter="true" />
+    </item>
+</layer-list>

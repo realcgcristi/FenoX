@@ -1,0 +1,10 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/launch_xmb_bg" />
+    <foreground>
+        <inset android:insetLeft="6.944%" android:insetRight="6.944%"
+            android:insetTop="25.463%" android:insetBottom="25.463%">
+            <bitmap android:src="@drawable/xmb_item_tex_ps3game_folder" android:gravity="fill" android:filter="true" />
+        </inset>
+    </foreground>
+    <monochrome android:drawable="@drawable/launch_xmb_mono" />
+</adaptive-icon>

@@ -1,0 +1,10 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/launch_ios6_bg" />
+    <foreground>
+        <inset android:insetLeft="26.852%" android:insetRight="26.852%"
+            android:insetTop="26.852%" android:insetBottom="26.852%">
+            <bitmap android:src="@drawable/launch_ios6_art" android:gravity="fill" android:filter="true" />
+        </inset>
+    </foreground>
+    <monochrome android:drawable="@drawable/launch_ios6_mono" />
+</adaptive-icon>

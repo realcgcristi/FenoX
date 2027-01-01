@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/launch_xmb_bg" />
+    <item android:width="62dp" android:height="35dp" android:gravity="center">
+        <bitmap android:src="@drawable/xmb_item_tex_ps3game_folder" android:gravity="fill" android:filter="true" />
+    </item>
+</layer-list>
