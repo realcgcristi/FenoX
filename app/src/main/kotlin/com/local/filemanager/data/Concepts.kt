@@ -4,10 +4,11 @@ import android.content.Context
 import android.system.Os
 import android.system.OsConstants
 import android.util.AtomicFile
-import com.google.android.gms.tasks.Tasks
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.label.ImageLabeling
-import com.google.mlkit.vision.label.defaults.ImageLabelerOptions
+import android.graphics.Bitmap
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.math.exp
+import org.tensorflow.lite.Interpreter
 import com.local.filemanager.transfer.TransferService
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.io.MemoryUsageSetting
@@ -92,6 +93,48 @@ private val meanings by lazy {
 
 private const val limit = 10000
 private val indexing = Mutex()
+
+private class Labeler(private val context: Context) : Closeable {
+  private fun buffer(bytes: Int) = ByteBuffer.allocateDirect(bytes).order(ByteOrder.nativeOrder())
+  private fun lines(name: String) = context.assets.open(name).bufferedReader().use { it.readLines() }
+  private val labels = lines("photo.labels")
+  private val calibration = lines("photo.calibration").map { line ->
+    line.takeIf { it.isNotBlank() }?.split(',')?.map { it.toDouble() }
+  }
+  private val model = context.assets.open("photo.model").use { it.readBytes() }.let { bytes ->
+    buffer(bytes.size).apply { put(bytes); rewind() }
+  }
+  private val engine = Interpreter(model, Interpreter.Options().setNumThreads(2))
+  private val quantization = engine.getOutputTensor(0).quantizationParams()
+  private val side = engine.getInputTensor(0).shape()[1]
+  private val pixels = IntArray(side * side)
+  private val input = buffer(pixels.size * 3)
+  private val output = buffer(labels.size)
+
+  fun classify(image: Bitmap): String {
+    val scaled = Bitmap.createScaledBitmap(image, side, side, true)
+    try { scaled.getPixels(pixels, 0, side, 0, 0, side, side) }
+    finally { if (scaled !== image) scaled.recycle() }
+    input.rewind()
+    for (pixel in pixels) {
+      input.put((pixel shr 16).toByte())
+      input.put((pixel shr 8).toByte())
+      input.put(pixel.toByte())
+    }
+    input.rewind()
+    output.rewind()
+    engine.run(input, output)
+    return labels.indices.mapNotNull { i ->
+      val curve = calibration[i] ?: return@mapNotNull null
+      val raw = ((output.get(i).toInt() and 255) - quantization.zeroPoint) * quantization.scale
+      if (curve.size > 3 && raw < curve[3]) return@mapNotNull null
+      val score = curve[0] / (1 + exp(-(curve[1] * raw + curve[2])))
+      if (score >= .57) labels[i] to score else null
+    }.sortedByDescending { it.second }.take(8).joinToString(" · ") { it.first }
+  }
+
+  override fun close() = engine.close()
+}
 
 internal class Topic(
   val path: String, val size: Long, val modified: Long, val changed: Long, val inode: Long,
@@ -211,9 +254,7 @@ internal class ConceptIndex(private val context: Context) {
     val job = currentCoroutineContext()
     val folder = File(path)
     check(folder.isDirectory && allowed(folder) && folder.canRead())
-    val classifier = lazy {
-      ImageLabeling.getClient(ImageLabelerOptions.Builder().setConfidenceThreshold(.57f).build())
-    }
+    val classifier = lazy { Labeler(context) }
     val cache = previous?.takeIf { it.folder == path }?.rows?.associateBy { it.path }.orEmpty()
     val rows = ArrayList<Topic>()
     var skipped = false
@@ -239,8 +280,7 @@ internal class ConceptIndex(private val context: Context) {
           val labels = if (!image) "" else {
             val bitmap = ThumbnailLoader.image(file, 448)
             try {
-              val source = InputImage.fromBitmap(bitmap, 0)
-              Tasks.await(classifier.value.process(source)).take(8).joinToString(" · ") { it.text }
+              classifier.value.classify(bitmap)
             } finally { bitmap.recycle() }
           }
           val body = if (image) labels else file.text(context)
