@@ -231,7 +231,8 @@ fun fileKindFor(name: String): FileKind {
     "csv", "xls", "xlsx", "ods" -> FileKind.Spreadsheet
     "ppt", "pptx", "odp" -> FileKind.Presentation
     "doc", "docx", "odt", "pdf", "epub", "html", "htm" -> FileKind.Document
-    "zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz", "iso", "jar" -> FileKind.Archive
+    "zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz", "iso", "jar", "cab", "deb", "rpm", "zst",
+    "lz4", "cpio", "ar", "xar", "lha", "lzh", "lzma", "aar", "fxv" -> FileKind.Archive
     "apk", "xapk", "apks" -> FileKind.Apk
     else -> FileKind.Other
   }
