@@ -5,24 +5,28 @@ import android.os.Build
 import android.system.Os
 import android.system.OsConstants
 import android.system.StructStat
+import com.local.filemanager.R
 import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.Trash
 import java.io.DataInputStream
 import java.io.File
 import java.security.MessageDigest
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicLong
 
 internal class CopySession(
   private val context: Context,
   private val plan: PastePlan,
   private val moving: Boolean,
+  private val parent: CopySession? = null,
   private val checking: (Boolean) -> Unit,
 ) {
-  val id = plan.retry?.id ?: UUID.randomUUID().toString()
-  val verify = !moving && (plan.retry?.verify ?: Receipts.verify(context))
+  val id: String = parent?.id ?: plan.retry?.id ?: UUID.randomUUID().toString()
+  val verify: Boolean = parent?.verify ?: (!moving && (plan.retry?.verify ?: Receipts.verify(context)))
   @Volatile var interrupted = false
-  @Volatile var written = 0L
-    private set
+  private val bytes: AtomicLong = parent?.bytes ?: AtomicLong()
+  val written get() = bytes.get()
   private val queued = System.currentTimeMillis()
   private val log by lazy { Receipts.get(context) }
   private var started = false
@@ -31,7 +35,7 @@ internal class CopySession(
   private val files = mutableListOf<String>()
   private class Entry(val source: File, val original: String, val copy: File, val saved: StructStat)
   private val tree = mutableListOf<Entry>()
-  private val problems = mutableMapOf<String, String>()
+  private val problems: ConcurrentHashMap<String, String> = parent?.problems ?: ConcurrentHashMap()
   private lateinit var root: File
   private var active: Partial? = null
   private var continuing = false
@@ -42,7 +46,9 @@ internal class CopySession(
     if (interrupted) log.finish(id, interrupted = true)
   }
 
-  fun prioritize() = log.prioritize(id)
+  fun fork() = CopySession(context, plan, moving, this, checking)
+
+  fun prioritize(last: Boolean) = log.prioritize(id, last)
 
   fun saved(source: File, backup: Trash.Backup) = log.saved(id, source, backup)
 
@@ -133,7 +139,7 @@ internal class CopySession(
             offset += size
           }
           written += count
-          this.written += count
+          bytes.addAndGet(count.toLong())
           transferred(source, count)
           if (written - flushed >= 64L * 1024 * 1024) {
             fd.sync()
@@ -222,7 +228,7 @@ internal class CopySession(
   }
 
   fun abandon() {
-    if (interrupted) return
+    if (interrupted || parent?.interrupted == true) return
     val part = active ?: return
     val target = plan.bySource.getValue(root.path).target
     if (part.valid(target)) Trash.move(context, listOf(part.file.path)) { part.valid(target) }
@@ -235,10 +241,16 @@ internal class CopySession(
     problems.remove(source.path)
   }
 
-  fun finish(result: PasteResult, full: Boolean) {
+  fun finish(result: PasteResult, shortage: Space?) {
     if (!started) return
+    val reason = if (shortage?.short == true) "Space" else when (shortage?.problem?.label) {
+      R.string.copy_bad_name -> "Name"
+      R.string.copy_case -> "Case"
+      R.string.copy_fat -> "FAT32"
+      else -> null
+    }
     val failed = result.failed.associate { failure ->
-      failure.path to ((problems[failure.path] ?: failure.path) to if (full) "Space" else failure.issue.name)
+      failure.path to ((problems[failure.path] ?: failure.path) to (reason ?: failure.issue.name))
     }
     log.finish(id, failed, interrupted && (result.stopped || failed.isNotEmpty()))
   }

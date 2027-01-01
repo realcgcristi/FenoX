@@ -202,12 +202,11 @@ sealed interface RenameResult {
 
 /** Pure java.io file helpers behind the browser's copy / cut / paste / rename actions. */
 object FileOperations {
-  @Volatile private var partial: String? = null
+  private val partials = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
   internal fun staging(path: String): Boolean {
     if (Archives.staging(path) || com.local.filemanager.transfer.ServerCopy.staging(path)) return true
-    val root = partial ?: return false
-    return path.equals(root, true) || path.startsWith("$root/", true)
+    return partials.any { root -> path.equals(root, true) || path.startsWith("$root/", true) }
   }
 
   private const val BUFFER_SIZE = 64 * 1024
@@ -251,7 +250,6 @@ object FileOperations {
    * moved, items already in [destinationDir] are reported as unchanged, and a
    * folder can never be moved into itself.
    */
-  @Synchronized
   internal fun paste(
     paths: List<String>,
     destinationDir: File,
@@ -360,7 +358,7 @@ object FileOperations {
       try {
         require(valid() && isValidName(name) && !Trash.reserved(File(folder, name).path))
         report(index, 0)
-        partial = stage.path
+        partials.add(stage.path)
         open(index).use { input ->
           check(stage.createNewFile())
           owned = true
@@ -385,7 +383,7 @@ object FileOperations {
         failed += PasteFailure(name, PasteIssue.Failed)
       } finally {
         if (owned) stage.delete()
-        partial = null
+        partials.remove(stage.path)
       }
     }
     return PasteResult(saved, targets, failed = failed, stopped = cancelled())
@@ -428,7 +426,7 @@ object FileOperations {
     val modified = source.lastModified()
     val temporary = session?.stage(source) ?: File(target.parentFile, ".fenox-${UUID.randomUUID()}.part")
     val created = ArrayList<File>()
-    partial = temporary.path
+    partials.add(temporary.path)
     try {
       copyEntry(source, temporary, created, cancelled, transferred, buffer, sync = cut, session = session) {
         session?.started(it)
@@ -446,7 +444,7 @@ object FileOperations {
       else for (file in created.asReversed()) runCatching { file.delete() }
       throw error
     } finally {
-      partial = null
+      partials.remove(temporary.path)
     }
     if (!cut || !source.exists()) return true
     if (!unchangedSource(source.path)) throw Changed()
