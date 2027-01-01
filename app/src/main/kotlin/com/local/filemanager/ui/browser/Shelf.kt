@@ -15,6 +15,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.PearlButton as TextButton
@@ -37,6 +39,7 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
   var paths by remember { mutableStateOf(emptyList<String>()) }
   var selected by remember { mutableStateOf(emptySet<String>()) }
   var loaded by remember { mutableStateOf(false) }
+  var checking by remember { mutableStateOf(false) }
   var failed by remember { mutableStateOf(false) }
   fun change(next: List<String>) {
     store.edit().putString("items", JSONArray(next).toString()).apply()
@@ -50,17 +53,27 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
     selected = add.toSet()
     loaded = true
   }
-  val picks = (if (selected.isEmpty()) paths else paths.filter { it in selected })
+  val picks = remember(paths, selected) { paths.filter { it in selected } }
   fun use(cut: Boolean) {
+    if (checking || picks.isEmpty()) return
+    val chosen = selected
+    checking = true
+    failed = false
     scope.launch {
       val valid = withContext(Dispatchers.IO) {
-        picks.all { path ->
-          val file = File(path)
-          file.exists() && file.canonicalFile == file && !Trash.reserved(path) && !FileOperations.staging(path)
-        }
+        try {
+          picks.all { path ->
+            ensureActive()
+            val file = File(path)
+            file.exists() && file.canonicalFile == file && !Trash.reserved(path) && !FileOperations.staging(path)
+          }
+        } catch (_: java.io.IOException) { false }
+        catch (_: SecurityException) { false }
       }
+      checking = false
+      if (chosen != selected) return@launch
       if (!valid) failed = true else {
-        rememberCopy(app, picks.toList())
+        rememberCopy(app, picks)
         if (cut) FileClipboard.cut(picks) else FileClipboard.copy(picks)
         close()
       }
@@ -72,8 +85,8 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
     if (loaded && paths.isNotEmpty()) {
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(picks.size.toString(), Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.titleMedium)
-        TextButton({ use(false) }) { Text(stringResource(R.string.action_copy)) }
-        TextButton({ use(true) }) { Text(stringResource(R.string.action_cut)) }
+        TextButton({ use(false) }, enabled = picks.isNotEmpty() && !checking) { Text(stringResource(R.string.action_copy)) }
+        TextButton({ use(true) }, enabled = picks.isNotEmpty() && !checking) { Text(stringResource(R.string.action_cut)) }
         Spacer(Modifier.weight(1f))
         IconButton({ selected = if (selected.isNotEmpty()) emptySet() else paths.toSet() }) {
           Icon(Icons.Rounded.SelectAll, stringResource(if (selected.isNotEmpty()) R.string.archive_none else R.string.select_all))
@@ -83,12 +96,13 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
         items(paths, key = { it }) { path ->
           val file = File(path)
           Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(path in selected, { selected = if (it) selected + path else selected - path })
+            Checkbox(path in selected, { selected = if (it) selected + path else selected - path },
+              Modifier.semantics { contentDescription = path })
             Column(Modifier.weight(1f).clickable(enabled = reveal != null) { close(); reveal?.invoke(path) }.padding(vertical = 8.dp)) {
               Text(file.name)
               Text(file.parent.orEmpty(), style = MaterialTheme.typography.bodySmall)
             }
-            IconButton({ change(paths - path) }) { Icon(Icons.Rounded.Close, stringResource(R.string.archive_clear)) }
+            IconButton({ change(paths - path) }) { Icon(Icons.Rounded.Close, stringResource(R.string.archive_clear) + " " + file.name) }
           }
         }
       }
