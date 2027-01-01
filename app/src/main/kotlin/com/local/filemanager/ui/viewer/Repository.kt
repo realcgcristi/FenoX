@@ -46,8 +46,8 @@ import org.eclipse.jgit.util.FS_POSIX
 
 internal fun repository(folder: File): Boolean = File(folder, ".git/HEAD").isFile
 
-private class ReadOnly : FS_POSIX() {
-  override fun newInstance() = ReadOnly()
+private class LocalFiles : FS_POSIX() {
+  override fun newInstance() = LocalFiles()
   override fun discoverGitExe(): File? = null
   override fun runInShell(cmd: String, args: Array<out String>): ProcessBuilder = throw IOException()
 }
@@ -60,7 +60,7 @@ private fun File.openRepo(): LocalRepo {
     require(part.canonicalFile == part)
   }
   require(!git.resolve("objects/info/alternates").exists())
-  return FileRepositoryBuilder().setFS(ReadOnly()).setGitDir(git).setWorkTree(this)
+  return FileRepositoryBuilder().setFS(LocalFiles()).setGitDir(git).setWorkTree(this)
     .setMustExist(true).build().also { repo ->
       // ignore external clean filters in this in-memory config only
       val config = repo.config
@@ -72,7 +72,8 @@ private fun File.openRepo(): LocalRepo {
 private enum class Layer { Staged, Work, New, History }
 private data class Delta(val name: String, val kind: String, val layer: Layer)
 private class Revision(val id: String, val author: String, val title: String, val date: String)
-private class Listing(val branch: String, val changes: List<Delta>, val history: List<Revision>, val message: String)
+private class Listing(val branch: String, val changes: List<Delta>, val history: List<Revision>, val message: String,
+  val head: String?, val index: String?)
 private const val logSize = 50
 private const val patchLimit = 384 * 1024
 
@@ -135,7 +136,7 @@ private fun LocalRepo.listing(history: Boolean, page: Int, id: String?): Listing
     }
   }
   val branch = fullBranch?.let { LocalRepo.shortenRefName(it) }.orEmpty()
-  return Listing(branch, changes, entries, message)
+  return Listing(branch, changes, entries, message, head?.name, com.local.filemanager.transfer.version(indexFile))
 }
 
 private fun LocalRepo.patch(change: Delta, id: String?): List<String>? {
@@ -180,6 +181,7 @@ private fun <T> repoData(folder: File, revision: Int, vararg keys: Any?, load: L
 @Composable
 internal fun Repository(folder: File, close: () -> Unit) {
   var revision by remember { mutableIntStateOf(0) }
+  var manage by remember { mutableStateOf(false) }
   var history by rememberSaveable { mutableStateOf(false) }
   var page by rememberSaveable { mutableIntStateOf(0) }
   var commit by rememberSaveable { mutableStateOf<String?>(null) }
@@ -195,7 +197,8 @@ internal fun Repository(folder: File, close: () -> Unit) {
     }
   }
   val branch = listing?.getOrNull()?.branch.orEmpty()
-  val subtitle = listOf("Git", branch, stringResource(R.string.drive_read_only)).filter { it.isNotBlank() }.joinToString(" · ")
+  val subtitle = listOf("Git", branch).filter { it.isNotBlank() }.joinToString(" · ")
+  if (manage) listing?.getOrNull()?.let { data -> GitChanges(folder, data) { revision++; manage = false } }
   Inspect(current?.name ?: id?.take(12) ?: folder.name, subtitle, ::back, { revision++ }) {
     if (current != null) {
       val patch = repoData(folder, revision, current, id) { patch(current, id) }
@@ -208,6 +211,7 @@ internal fun Repository(folder: File, close: () -> Unit) {
       horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
       ScopeButton(!history, { history = false }, { Text(stringResource(R.string.git_status)) })
       ScopeButton(history, { history = true }, { Text(stringResource(R.string.git_log)) })
+      if (!history && listing?.isSuccess == true) ScopeButton(false, { manage = true }, { Text("Git") })
       if (history) {
         ToolButton({ page-- }, enabled = page > 0) {
           Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.player_previous))
@@ -268,6 +272,90 @@ private fun Patch(lines: List<String>) {
         Text(line, Modifier.fillMaxWidth().background(tint).padding(horizontal = 8.dp, vertical = 2.dp),
           style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
       }
+    }
+  }
+}
+
+internal fun gitCommit(
+  folder: File, branch: String, head: String?, index: String, title: String, author: String, email: String,
+): String = folder.openRepo().use { repo ->
+  require(listOf(author, email, title).all { it.isNotBlank() && it.none(Char::isISOControl) })
+  require(listOf(author, email).none { '<' in it || '>' in it } && '@' in email)
+  check(repo.fullBranch == Constants.R_HEADS + branch && repo.repositoryState == org.eclipse.jgit.lib.RepositoryState.SAFE)
+  check(repo.resolve(Constants.HEAD)?.name == head && index == com.local.filemanager.transfer.version(repo.indexFile))
+  Git.wrap(repo).commit().setAuthor(author, email).setCommitter(author, email).setMessage(title).setAllowEmpty(false).call().name
+}
+
+@Composable
+private fun GitChanges(folder: File, data: Listing, close: () -> Unit) {
+  val branch = data.branch
+  val paths = data.changes.filter { it.layer == Layer.Work || it.layer == Layer.New }.map { it.name }
+  val staged = data.changes.filter { it.layer == Layer.Staged }.map { it.name }
+  var title by remember { mutableStateOf("") }
+  var author by remember { mutableStateOf("") }
+  var email by remember { mutableStateOf("") }
+  var name by remember { mutableStateOf("") }
+  var selected by remember { mutableStateOf(emptySet<String>()) }
+  var result by remember { mutableStateOf("") }
+  com.local.filemanager.ui.browser.Workshop(R.string.git_open, close) { work ->
+    com.local.filemanager.ui.browser.Detail(branch)
+    if (result.isNotEmpty()) {
+      com.local.filemanager.ui.browser.Detail(result)
+      com.local.filemanager.ui.browser.Run(R.string.review_done, action = close)
+    } else {
+      if (paths.isNotEmpty()) {
+        com.local.filemanager.ui.browser.ReviewRows(paths.map { (if (it in selected) "✓  " else "○  ") + it }) { i ->
+          val file = paths[i]
+          selected = if (file in selected) selected - file else selected + file
+        }
+        com.local.filemanager.ui.browser.Run(R.string.git_staged, selected.isNotEmpty()) {
+          val targets = selected.toList()
+          work.run({
+            folder.openRepo().use { repo ->
+              val add = Git(repo).add()
+              for (path in targets) {
+                val file = folder.resolve(path)
+                check(path != "." && file.startsWith(folder) && file.canonicalFile == file &&
+                  !file.isDirectory && file != folder && !file.startsWith(folder.resolve(".git")))
+                add.addFilepattern(path)
+              }
+              add.call()
+            }
+            targets.joinToString("\n")
+          }) { result = it }
+        }
+      }
+      if (staged.isNotEmpty() && data.index != null) {
+        com.local.filemanager.ui.browser.Detail(stringResource(R.string.git_staged))
+        com.local.filemanager.ui.browser.ReviewRows(staged)
+        com.local.filemanager.ui.browser.ShortField(R.string.meta_title, title) { title = it }
+        com.local.filemanager.ui.theme.EntryField(author, { author = it }, Modifier.fillMaxWidth(),
+          singleLine = true, label = { Text("user.name") })
+        com.local.filemanager.ui.theme.EntryField(email, { email = it }, Modifier.fillMaxWidth(),
+          singleLine = true, label = { Text("user.email") })
+        com.local.filemanager.ui.theme.BorderButton({
+          work.run({ gitCommit(folder, branch, data.head, data.index, title.trim(), author.trim(), email.trim()) }) { result = it }
+        }, Modifier.fillMaxWidth(), enabled = author.isNotBlank() && '@' in email && title.isNotBlank()) { Text("git commit") }
+        if (data.head != null) com.local.filemanager.ui.theme.BorderButton({
+          work.run({
+            folder.openRepo().use { repo ->
+              check(repo.resolve(Constants.HEAD)?.name == data.head && com.local.filemanager.transfer.version(repo.indexFile) == data.index)
+              val reset = Git.wrap(repo).reset()
+              staged.forEach(reset::addPath)
+              reset.call()
+            }
+            staged.joinToString("\n")
+          }) { result = it }
+        }, Modifier.fillMaxWidth()) { Text("git restore --staged") }
+      }
+      com.local.filemanager.ui.browser.ShortField(R.string.batch_name, name) { name = it.trim() }
+      val valid = name.isNotEmpty() && !name.startsWith("-") && LocalRepo.isValidRefName("refs/heads/" + name)
+      com.local.filemanager.ui.theme.BorderButton({
+        work.run({ folder.openRepo().use { repo -> Git(repo).branchCreate().setName(name).call().name } }) { result = it }
+      }, Modifier.fillMaxWidth(), enabled = valid) { Text("git branch") }
+      com.local.filemanager.ui.theme.BorderButton({
+        work.run({ folder.openRepo().use { repo -> Git(repo).tag().setName(name).setSigned(false).setAnnotated(false).call().name } }) { result = it }
+      }, Modifier.fillMaxWidth(), enabled = valid) { Text("git tag") }
     }
   }
 }
