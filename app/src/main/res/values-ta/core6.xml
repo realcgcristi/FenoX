@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">சரிபார்ப்புத் தொகையோ பகுதிகளின் பட்டியலோ இல்லை. கடைசிப் பகுதி இல்லாவிட்டால் இணைத்த கோப்பு முழுமையடையாமல் போகலாம்.</string>
+  <string name="join_anyway">சரிபார்க்காமல் இணை</string>
+  <string name="archive_per_folder">ஒவ்வொரு கோப்புறைக்கும் ஒரு ZIP</string>
+  <string name="share_again">விடுபட்ட கோப்புகளை மூலச் செயலியிலிருந்து மீண்டும் பகிரவும்.</string>
+  <string name="row_height">வரிசை உயரம்</string>
+  <string name="folder_inherit">துணைக் கோப்புறைகளில் இந்தக் காட்சியைப் பயன்படுத்து</string>
+  <string name="folder_omit">FenoX இல் மட்டும் மறை</string>
+  <string name="dual_flip">பலகங்களின் இடங்களை மாற்று</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">با حساب اصلی متصل شوید.</string>
+  <string name="offline_relink">نسخه‌ای قدیمی را به این حساب پیوند دهید یا نام تازه‌ای انتخاب کنید.</string>
+  <string name="offline_manage">پوشه‌های آفلاین</string>
+  <string name="offline_all">تازه‌سازی همه پوشه‌های متصل</string>
+  <string name="nas_recover">فقط اگر فایل مقصد وجود ندارد، نسخه قبلی تأییدشده را بازیابی کنید.</string>
+  <string name="nas_keep">فایل‌ها تغییر نکنند</string>
+  <string name="export_incomplete">مقصد را برای یافتن کپی ناقص بررسی کنید.</string>
+  <string name="trash_partial">حذف متوقف شد. فقط فایل‌های باقی‌مانده قابل بازیابی هستند.</string>
+  <string name="sync_age">حداکثر عمر (روز)</string>
+  <string name="sync_filter_hint">اگر یکی از نسخه‌ها از حد مجاز گذشت، هر دو را رد کنید.</string>
+  <string name="sync_filtered">کنارگذاشته‌شده · %1$d</string>
+  <string name="recovery_export">صدور فهرست بازیابی</string>
+  <string name="recovery_open">بازیابی از فهرست</string>
+  <string name="recovery_source">پوشه پشتیبان حاوی “%1$s” را انتخاب کنید.</string>
+  <string name="recovery_new">بازیابی در پوشه جدید</string>
+  <string name="rotation_keep">نگهداری ۴ نسخه هفتگی و ۱۲ نسخه ماهانه</string>
+  <string name="rotation_paused">تعداد فایل‌ها بیش از نصف کاهش یافت. حذف خودکار موقتاً متوقف شد.</string>
+  <string name="rotation_review">بررسی نسخه‌ها برای حذف</string>
+  <string name="rotation_resume">حذف نسخه‌های فهرست و ادامه</string>
+  <string name="remote_trash">سطل زباله سرور</string>
+  <string name="remote_recycle">فایل‌ها را در سرور پنهان و از این دستگاه بازیابی کنید.</string>
+  <string name="provider_disconnect">با قطع اتصال، تازه‌سازی متوقف و نسخه‌های آفلاین حفظ می‌شوند.</string>
+</resources>

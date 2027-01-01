@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Znova izračunajte formule v preglednici.</string>
+    <string name="media_masks">Do 1000 ujemanj. Ročno preverite optično prebrane strani in besedilo brez podatkov o položaju.</string>
+    <string name="media_interleave">Izmenično združi optično prebrane strani</string>
+    <string name="media_linear">Linearna časovna prilagoditev. Preverite reze in prekrivanja.</string>
+    <string name="media_motion">Fotografija v gibanju</string>
+    <string name="media_motion_hint">Urejene fotografije izgubijo video in zvok.</string>
+    <string name="media_soft">Posnetki fotoaparata z malo ostrimi robovi</string>
+    <string name="media_unsupported">Nepodprta kontrolna vsota</string>
+    <string name="media_gap">Največji razmik med točkami GPX</string>
+    <string name="media_gps">Zapiši koordinate GPS v kopije</string>
+    <string name="media_notes">Bralne opombe</string>
+    <string name="media_align">Ročno preverite ujemanje strani.</string>
+</resources>

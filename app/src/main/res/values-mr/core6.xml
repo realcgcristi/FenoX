@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">चेकसम किंवा भागांची यादी नाही. शेवटचा भाग नसल्यास जोडलेली फाइल अपूर्ण असू शकते.</string>
+  <string name="join_anyway">पडताळणीशिवाय जोडा</string>
+  <string name="archive_per_folder">प्रत्येक फोल्डरसाठी एक ZIP</string>
+  <string name="share_again">गहाळ फाइल्स मूळ अ‍ॅपमधून पुन्हा शेअर करा.</string>
+  <string name="row_height">ओळीची उंची</string>
+  <string name="folder_inherit">सबफोल्डरमध्ये हेच दृश्य वापरा</string>
+  <string name="folder_omit">फक्त FenoX मध्ये लपवा</string>
+  <string name="dual_flip">पॅनलची अदलाबदल करा</string>
+</resources>

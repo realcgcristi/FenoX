@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Geen kontrolesom of lys van dele nie. As die laaste deel ontbreek, kan die saamgevoegde lêer onvolledig wees.</string>
+  <string name="join_anyway">Voeg saam sonder verifikasie</string>
+  <string name="archive_per_folder">Een ZIP per vouer</string>
+  <string name="share_again">Deel die ontbrekende lêers weer vanuit die oorspronklike toepassing.</string>
+  <string name="row_height">Ryhoogte</string>
+  <string name="folder_inherit">Gebruik hierdie aansig in subvouers</string>
+  <string name="folder_omit">Versteek net in FenoX</string>
+  <string name="dual_flip">Ruil panele om</string>
+</resources>

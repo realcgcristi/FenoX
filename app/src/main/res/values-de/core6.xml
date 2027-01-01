@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Keine Prüfsumme oder Teileliste vorhanden. Fehlt der letzte Teil, kann die zusammengefügte Datei unvollständig sein.</string>
+  <string name="join_anyway">Ohne Prüfung zusammenfügen</string>
+  <string name="archive_per_folder">Eine ZIP-Datei pro Ordner</string>
+  <string name="share_again">Teile die fehlenden Dateien erneut über die ursprüngliche App.</string>
+  <string name="row_height">Zeilenhöhe</string>
+  <string name="folder_inherit">Diese Ansicht für Unterordner verwenden</string>
+  <string name="folder_omit">Nur in FenoX ausblenden</string>
+  <string name="dual_flip">Fenster tauschen</string>
+</resources>

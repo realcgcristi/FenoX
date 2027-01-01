@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">সঙ্গে থাকা লেখাটি নোট হিসেবে সেভ করুন</string>
+  <string name="share_zip">ZIP হিসেবে শেয়ার করুন</string>
+  <string name="share_zip_note">২৪ ঘণ্টা পরে ZIP ফাইলটি স্বয়ংক্রিয়ভাবে মুছে ফেলার কাজ শুরু হবে।</string>
+  <string name="widget_collection">স্বয়ংক্রিয়ভাবে আপডেট হওয়া সংগ্রহ</string>
+  <string name="widget_names">হোম স্ক্রিনে ফাইলের নাম দেখান</string>
+</resources>

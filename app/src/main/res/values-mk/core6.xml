@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Нема контролна сума ниту список на деловите. Ако недостига последниот дел, споената датотека може да биде нецелосна.</string>
+  <string name="join_anyway">Спој без проверка</string>
+  <string name="archive_per_folder">По еден ZIP за секоја папка</string>
+  <string name="share_again">Повторно споделете ги датотеките што недостигаат од изворната апликација.</string>
+  <string name="row_height">Висина на редот</string>
+  <string name="folder_inherit">Користи го овој приказ во потпапките</string>
+  <string name="folder_omit">Скриј само во FenoX</string>
+  <string name="dual_flip">Замени ги местата на панелите</string>
+</resources>

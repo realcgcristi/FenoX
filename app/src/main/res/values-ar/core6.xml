@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">لا يتوفّر مجموع تحقّق أو قائمة بالأجزاء. إذا كان الجزء الأخير مفقودًا، فقد يكون الملف المدمج ناقصًا.</string>
+  <string name="join_anyway">دمج بلا تحقّق</string>
+  <string name="archive_per_folder">ملف ZIP لكل مجلد</string>
+  <string name="share_again">شارِك الملفات المفقودة مجددًا من التطبيق الأصلي.</string>
+  <string name="row_height">ارتفاع الصف</string>
+  <string name="folder_inherit">استخدام هذا العرض في المجلدات الفرعية</string>
+  <string name="folder_omit">إخفاء في FenoX فقط</string>
+  <string name="dual_flip">تبديل موضعي اللوحتين</string>
+</resources>

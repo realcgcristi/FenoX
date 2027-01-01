@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Begleittext als Notiz speichern</string>
+  <string name="share_zip">Als ZIP teilen</string>
+  <string name="share_zip_note">Die ZIP-Datei wird nach 24 Stunden automatisch entfernt.</string>
+  <string name="widget_collection">Dynamische Sammlung</string>
+  <string name="widget_names">Dateinamen auf dem Startbildschirm anzeigen</string>
+</resources>

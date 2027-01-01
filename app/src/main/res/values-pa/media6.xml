@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">ਸਪ੍ਰੈੱਡਸ਼ੀਟ ਐਪ ਵਿੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ਮੁੜ ਗਣਨਾ ਕਰੋ।</string>
+    <string name="media_masks">ਵੱਧ ਤੋਂ ਵੱਧ 1,000 ਮੇਲ। ਸਕੈਨ ਅਤੇ ਸਥਿਤੀ ਦੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਲਿਖਤ ਦੀ ਖੁਦ ਜਾਂਚ ਕਰੋ।</string>
+    <string name="media_interleave">ਸਕੈਨ ਕੀਤੇ ਸਫ਼ੇ ਵਾਰੀ-ਵਾਰੀ ਜੋੜੋ</string>
+    <string name="media_linear">ਸਮੇਂ ਵਿੱਚ ਰੇਖਿਕ ਤਬਦੀਲੀ। ਕੱਟੇ ਅਤੇ ਇੱਕ-ਦੂਜੇ ਉੱਤੇ ਆਉਂਦੇ ਹਿੱਸਿਆਂ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
+    <string name="media_motion">ਚਲਦੀ ਫ਼ੋਟੋ</string>
+    <string name="media_motion_hint">ਸੋਧੀਆਂ ਫ਼ੋਟੋਆਂ ਵਿੱਚ ਵੀਡੀਓ ਅਤੇ ਆਡੀਓ ਨਹੀਂ ਰਹਿਣਗੇ।</string>
+    <string name="media_soft">ਘੱਟ ਸਪਸ਼ਟ ਕਿਨਾਰਿਆਂ ਵਾਲੀਆਂ ਕੈਮਰੇ ਦੀਆਂ ਫ਼ੋਟੋਆਂ</string>
+    <string name="media_unsupported">ਚੈੱਕਸਮ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ</string>
+    <string name="media_gap">GPX ਬਿੰਦੂਆਂ ਵਿਚਕਾਰ ਵੱਧ ਤੋਂ ਵੱਧ ਫ਼ਰਕ</string>
+    <string name="media_gps">ਕਾਪੀਆਂ ਵਿੱਚ GPS ਧੁਰੇ ਲਿਖੋ</string>
+    <string name="media_notes">ਪੜ੍ਹਨ ਦੇ ਨੋਟ</string>
+    <string name="media_align">ਸਫ਼ਿਆਂ ਦੇ ਮੇਲ ਦੀ ਖੁਦ ਜਾਂਚ ਕਰੋ।</string>
+</resources>

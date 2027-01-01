@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Kumonekta gamit ang orihinal na account.</string>
+  <string name="offline_relink">Iugnay ang lumang kopya sa account na ito o pumili ng bagong pangalan.</string>
+  <string name="offline_manage">Mga offline na folder</string>
+  <string name="offline_all">I-refresh ang lahat ng nakakonektang folder</string>
+  <string name="nas_recover">Ibalik lang ang nasuring dating bersyon kung wala ang file sa patutunguhan.</string>
+  <string name="nas_keep">Huwag baguhin ang mga file</string>
+  <string name="export_incomplete">Tingnan kung may kulang na kopya sa patutunguhan.</string>
+  <string name="trash_partial">Naputol ang pagtanggal. Ang mga natitirang file lang ang maibabalik.</string>
+  <string name="sync_age">Pinakamatagal na edad (araw)</string>
+  <string name="sync_filter_hint">Laktawan ang dalawang kopya kung lumampas sa limitasyon ang isa.</string>
+  <string name="sync_filtered">Hindi kasama · %1$d</string>
+  <string name="recovery_export">I-export ang listahan ng pagbawi</string>
+  <string name="recovery_open">Ibalik mula sa listahan</string>
+  <string name="recovery_source">Piliin ang backup folder na may “%1$s”.</string>
+  <string name="recovery_new">Ibalik sa bagong folder</string>
+  <string name="rotation_keep">Panatilihin ang 4 na lingguhan at 12 buwanang backup</string>
+  <string name="rotation_paused">Nabawasan nang higit sa kalahati ang mga file. Naka-pause ang awtomatikong pagtanggal.</string>
+  <string name="rotation_review">Suriin ang mga backup na tatanggalin</string>
+  <string name="rotation_resume">Tanggalin ang mga nakalistang backup at magpatuloy</string>
+  <string name="remote_trash">Basurahan sa server</string>
+  <string name="remote_recycle">Itago ang mga file sa server. Ibalik ang mga ito mula sa device na ito.</string>
+  <string name="provider_disconnect">Hihinto ang pag-refresh kapag diniskonekta at mananatili ang mga offline na kopya.</string>
+</resources>

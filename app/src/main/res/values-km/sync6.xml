@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">ភ្ជាប់ដោយប្រើគណនីដើម។</string>
+  <string name="offline_relink">ភ្ជាប់ច្បាប់ចម្លងចាស់ទៅគណនីនេះ ឬជ្រើសឈ្មោះថ្មី។</string>
+  <string name="offline_manage">ថតឯកសារក្រៅបណ្ដាញ</string>
+  <string name="offline_all">ផ្ទុកថតដែលបានភ្ជាប់ទាំងអស់ឡើងវិញ</string>
+  <string name="nas_recover">ស្ដារកំណែមុនដែលបានផ្ទៀងផ្ទាត់ លុះត្រាតែគ្មានឯកសារនៅគោលដៅ។</string>
+  <string name="nas_keep">រក្សាឯកសារដដែល</string>
+  <string name="export_incomplete">ពិនិត្យមើលថាតើមានច្បាប់ចម្លងមិនពេញលេញនៅគោលដៅឬអត់។</string>
+  <string name="trash_partial">ការលុបត្រូវបានរំខាន។ អាចស្ដារបានតែឯកសារដែលនៅសល់។</string>
+  <string name="sync_age">អាយុអតិបរមា (ថ្ងៃ)</string>
+  <string name="sync_filter_hint">រំលងច្បាប់ចម្លងទាំងពីរ បើមួយណាហួសដែនកំណត់។</string>
+  <string name="sync_filtered">បានដកចេញ · %1$d</string>
+  <string name="recovery_export">នាំចេញបញ្ជីស្ដារ</string>
+  <string name="recovery_open">ស្ដារពីបញ្ជីស្ដារ</string>
+  <string name="recovery_source">ជ្រើសថតបម្រុងទុកដែលមាន “%1$s”។</string>
+  <string name="recovery_new">ស្ដារទៅថតថ្មី</string>
+  <string name="rotation_keep">រក្សាច្បាប់បម្រុងទុកប្រចាំសប្ដាហ៍ ៤ និងប្រចាំខែ ១២</string>
+  <string name="rotation_paused">ចំនួនឯកសារថយចុះលើសពាក់កណ្ដាល។ បានផ្អាកការលុបស្វ័យប្រវត្តិ។</string>
+  <string name="rotation_review">ពិនិត្យច្បាប់បម្រុងទុកដែលត្រូវលុប</string>
+  <string name="rotation_resume">លុបច្បាប់បម្រុងទុកក្នុងបញ្ជី រួចបន្ត</string>
+  <string name="remote_trash">ធុងសំរាមពីចម្ងាយ</string>
+  <string name="remote_recycle">លាក់ឯកសារទាំងនេះលើម៉ាស៊ីនមេ។ ស្ដារពីឧបករណ៍នេះ។</string>
+  <string name="provider_disconnect">ការផ្ដាច់នឹងបញ្ឈប់ការផ្ទុកឡើងវិញ និងរក្សាច្បាប់ចម្លងក្រៅបណ្ដាញ។</string>
+</resources>

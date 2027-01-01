@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">સાથે આવેલું લખાણ નોંધ તરીકે સાચવો</string>
+  <string name="share_zip">ZIP તરીકે શેર કરો</string>
+  <string name="share_zip_note">૨૪ કલાક પછી ZIP ફાઇલ આપમેળે દૂર થવાનું શરૂ થાય છે.</string>
+  <string name="widget_collection">આપમેળે અપડેટ થતો સંગ્રહ</string>
+  <string name="widget_names">હોમ સ્ક્રીન પર ફાઇલનાં નામ બતાવો</string>
+</resources>

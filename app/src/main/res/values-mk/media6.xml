@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Повторно пресметајте ги формулите во апликација за табеларни пресметки.</string>
+    <string name="media_masks">До 1.000 совпаѓања. Рачно проверете ги скенираните страници и текстот без податоци за положба.</string>
+    <string name="media_interleave">Наизменично спој ги скенираните страници</string>
+    <string name="media_linear">Линеарно приспособување на времето. Проверете за резови и преклопувања.</string>
+    <string name="media_motion">Подвижна фотографија</string>
+    <string name="media_motion_hint">Уредените фотографии ги губат видеото и звукот.</string>
+    <string name="media_soft">Снимки од камерата со малку остри рабови</string>
+    <string name="media_unsupported">Неподдржан контролен збир</string>
+    <string name="media_gap">Најголемо растојание меѓу GPX-точките</string>
+    <string name="media_gps">Запиши ги GPS-координатите во копиите</string>
+    <string name="media_notes">Белешки при читање</string>
+    <string name="media_align">Рачно проверете го совпаѓањето на страниците.</string>
+</resources>

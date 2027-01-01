@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="share_caption">Save the accompanying text as a note</string>
+  <string name="share_zip">Share as ZIP</string>
+  <string name="share_zip_note">Automatic ZIP cleanup starts after 24 hours.</string>
+  <string name="widget_collection">Live collection</string>
+  <string name="widget_names">Show file names on the home screen</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">મૂળ એકાઉન્ટથી કનેક્ટ કરો.</string>
+  <string name="offline_relink">જૂની કૉપીને આ એકાઉન્ટ સાથે લિંક કરો અથવા નવું નામ પસંદ કરો.</string>
+  <string name="offline_manage">ઑફલાઇન ફોલ્ડર</string>
+  <string name="offline_all">જોડાયેલા બધા ફોલ્ડર રિફ્રેશ કરો</string>
+  <string name="nas_recover">ગંતવ્ય પર ફાઇલ ન હોય તો જ ચકાસેલું પહેલાનું વર્ઝન પાછું મેળવો.</string>
+  <string name="nas_keep">ફાઇલો યથાવત્ રાખો</string>
+  <string name="export_incomplete">ગંતવ્ય પર અધૂરી કૉપી છે કે નહીં તે તપાસો.</string>
+  <string name="trash_partial">કાઢી નાખવામાં વિક્ષેપ પડ્યો. ફક્ત બાકીની ફાઇલો પાછી મેળવી શકાશે.</string>
+  <string name="sync_age">મહત્તમ ઉંમર (દિવસ)</string>
+  <string name="sync_filter_hint">જો એક પણ કૉપી મર્યાદા વટાવે તો બંનેને છોડો.</string>
+  <string name="sync_filtered">બાકાત રાખેલી · %1$d</string>
+  <string name="recovery_export">પુનઃપ્રાપ્તિની સૂચિ નિકાસ કરો</string>
+  <string name="recovery_open">પુનઃપ્રાપ્તિની સૂચિમાંથી પાછું મેળવો</string>
+  <string name="recovery_source">જેમાં “%1$s” છે તે બૅકઅપ ફોલ્ડર પસંદ કરો.</string>
+  <string name="recovery_new">નવા ફોલ્ડરમાં પાછું મેળવો</string>
+  <string name="rotation_keep">4 સાપ્તાહિક અને 12 માસિક બૅકઅપ રાખો</string>
+  <string name="rotation_paused">ફાઇલોની સંખ્યા અડધાથી વધુ ઘટી ગઈ. આપમેળે કાઢી નાખવાનું થોભાવ્યું છે.</string>
+  <string name="rotation_review">કાઢી નાખવાના બૅકઅપ તપાસો</string>
+  <string name="rotation_resume">સૂચિના બૅકઅપ કાઢીને ફરી શરૂ કરો</string>
+  <string name="remote_trash">રિમોટ ટ્રૅશ</string>
+  <string name="remote_recycle">આ ફાઇલો સર્વર પર છુપાવો. આ ડિવાઇસ પરથી પાછી મેળવો.</string>
+  <string name="provider_disconnect">કનેક્શન તોડવાથી રિફ્રેશ અટકશે અને ઑફલાઇન કૉપીઓ રહેશે.</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Připojte se přes původní účet.</string>
+  <string name="offline_relink">Propojte starší kopii s tímto účtem nebo zvolte nový název.</string>
+  <string name="offline_manage">Offline složky</string>
+  <string name="offline_all">Aktualizovat všechny připojené složky</string>
+  <string name="nas_recover">Obnovit ověřenou předchozí verzi jen v případě, že cílový soubor chybí.</string>
+  <string name="nas_keep">Ponechat soubory beze změny</string>
+  <string name="export_incomplete">Zkontrolujte, zda v cíli není neúplná kopie.</string>
+  <string name="trash_partial">Mazání přerušeno. Obnovit lze jen zbývající soubory.</string>
+  <string name="sync_age">Maximální stáří (dny)</string>
+  <string name="sync_filter_hint">Přeskočit obě kopie, pokud jedna překročí limit.</string>
+  <string name="sync_filtered">Vyloučeno · %1$d</string>
+  <string name="recovery_export">Exportovat seznam pro obnovu</string>
+  <string name="recovery_open">Obnovit ze seznamu</string>
+  <string name="recovery_source">Vyberte složku zálohy obsahující “%1$s”.</string>
+  <string name="recovery_new">Obnovit do nové složky</string>
+  <string name="rotation_keep">Uchovat 4 týdenní a 12 měsíčních záloh</string>
+  <string name="rotation_paused">Počet souborů klesl o více než polovinu. Automatické mazání pozastaveno.</string>
+  <string name="rotation_review">Zkontrolovat zálohy ke smazání</string>
+  <string name="rotation_resume">Smazat uvedené zálohy a pokračovat</string>
+  <string name="remote_trash">Koš na serveru</string>
+  <string name="remote_recycle">Skrýt soubory na serveru. Obnovte je z tohoto zařízení.</string>
+  <string name="provider_disconnect">Odpojením se zastaví aktualizace a zachovají se offline kopie.</string>
+</resources>

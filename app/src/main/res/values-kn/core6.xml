@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">ಚೆಕ್‌ಸಮ್ ಅಥವಾ ಭಾಗಗಳ ಪಟ್ಟಿ ಇಲ್ಲ. ಕೊನೆಯ ಭಾಗ ಇಲ್ಲದಿದ್ದರೆ ಸೇರಿಸಿದ ಫೈಲ್ ಅಪೂರ್ಣವಾಗಿರಬಹುದು.</string>
+  <string name="join_anyway">ಪರಿಶೀಲಿಸದೆ ಸೇರಿಸಿ</string>
+  <string name="archive_per_folder">ಪ್ರತಿ ಫೋಲ್ಡರ್‌ಗೆ ಒಂದು ZIP</string>
+  <string name="share_again">ಕಾಣೆಯಾದ ಫೈಲ್‌ಗಳನ್ನು ಮೂಲ ಆ್ಯಪ್‌ನಿಂದ ಮತ್ತೊಮ್ಮೆ ಹಂಚಿಕೊಳ್ಳಿ.</string>
+  <string name="row_height">ಸಾಲಿನ ಎತ್ತರ</string>
+  <string name="folder_inherit">ಉಪಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿ ಈ ವೀಕ್ಷಣೆ ಬಳಸಿ</string>
+  <string name="folder_omit">FenoX ನಲ್ಲಿ ಮಾತ್ರ ಮರೆಮಾಡಿ</string>
+  <string name="dual_flip">ಫಲಕಗಳ ಸ್ಥಾನಗಳನ್ನು ಬದಲಿಸಿ</string>
+</resources>

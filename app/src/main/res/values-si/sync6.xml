@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">මුල් ගිණුමෙන් සම්බන්ධ වන්න.</string>
+  <string name="offline_relink">පැරණි පිටපත මේ ගිණුමට සම්බන්ධ කරන්න හෝ නව නමක් තෝරන්න.</string>
+  <string name="offline_manage">නොබැඳි ෆෝල්ඩර</string>
+  <string name="offline_all">සම්බන්ධිත සියලු ෆෝල්ඩර නැවුම් කරන්න</string>
+  <string name="nas_recover">ගමනාන්තයේ ගොනුව නැත්නම් පමණක් තහවුරු කළ පෙර අනුවාදය ප්‍රතිසාධනය කරන්න.</string>
+  <string name="nas_keep">ගොනු නොවෙනස්ව තබන්න</string>
+  <string name="export_incomplete">ගමනාන්තයේ අසම්පූර්ණ පිටපතක් තිබේදැයි බලන්න.</string>
+  <string name="trash_partial">මැකීමට බාධා විය. ඉතිරි ගොනු පමණක් යළි ලබා ගත හැක.</string>
+  <string name="sync_age">උපරිම වයස (දින)</string>
+  <string name="sync_filter_hint">එක් පිටපතක් වත් සීමාව ඉක්මවයි නම් දෙකම මඟ හරින්න.</string>
+  <string name="sync_filtered">මඟ හැරිය · %1$d</string>
+  <string name="recovery_export">ප්‍රතිසාධන ලැයිස්තුව නිර්යාත කරන්න</string>
+  <string name="recovery_open">ප්‍රතිසාධන ලැයිස්තුවෙන් යළි ලබා ගන්න</string>
+  <string name="recovery_source">“%1$s” අඩංගු උපස්ථ ෆෝල්ඩරය තෝරන්න.</string>
+  <string name="recovery_new">නව ෆෝල්ඩරයකට ප්‍රතිසාධනය කරන්න</string>
+  <string name="rotation_keep">සතිපතා උපස්ථ 4ක් හා මාසික උපස්ථ 12ක් තබන්න</string>
+  <string name="rotation_paused">ගොනු ගණන අඩකට වඩා අඩු විය. ස්වයංක්‍රීයව ඉවත් කිරීම විරාම ගන්වා ඇත.</string>
+  <string name="rotation_review">ඉවත් කරන උපස්ථ පරීක්ෂා කරන්න</string>
+  <string name="rotation_resume">ලැයිස්තුවේ උපස්ථ ඉවත් කර යළි අරඹන්න</string>
+  <string name="remote_trash">දුරස්ථ කුණු බඳුන</string>
+  <string name="remote_recycle">මෙම ගොනු සේවාදායකයේ සඟවන්න. මෙම උපාංගයෙන් යළි ලබා ගන්න.</string>
+  <string name="provider_disconnect">විසන්ධි කළ විට නැවුම් කිරීම නවතී. නොබැඳි පිටපත් ඉතිරි වේ.</string>
+</resources>

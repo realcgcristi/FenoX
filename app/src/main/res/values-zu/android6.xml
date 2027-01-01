@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Londoloza umbhalo ohambisana nefayela njengenothi</string>
+  <string name="share_zip">Yabelana njenge-ZIP</string>
+  <string name="share_zip_note">Ukususwa kwefayela le-ZIP ngokuzenzakalela kuqala ngemva kwamahora angu-24.</string>
+  <string name="widget_collection">Iqoqo elizivuselelayo</string>
+  <string name="widget_names">Bonisa amagama amafayela esikrinini sasekhaya</string>
+</resources>

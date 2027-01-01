@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Spara den medföljande texten som en anteckning</string>
+  <string name="share_zip">Dela som ZIP</string>
+  <string name="share_zip_note">Automatisk radering av ZIP-filen börjar efter 24 timmar.</string>
+  <string name="widget_collection">Dynamisk samling</string>
+  <string name="widget_names">Visa filnamn på startskärmen</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Muling kalkulahin ang mga formula sa spreadsheet app.</string>
+    <string name="media_masks">Hanggang 1,000 tugma. Manwal na suriin ang mga scan at tekstong walang datos ng posisyon.</string>
+    <string name="media_interleave">Pagsalit-salitin ang mga scan</string>
+    <string name="media_linear">Linear na pagsasaayos ng oras. Suriin ang mga putol at nagsasapawang bahagi.</string>
+    <string name="media_motion">Gumagalaw na larawan</string>
+    <string name="media_motion_hint">Mawawala ang video at audio sa mga na-edit na larawan.</string>
+    <string name="media_soft">Mga kuha ng camera na kakaunti ang malinaw na gilid</string>
+    <string name="media_unsupported">Hindi sinusuportahang checksum</string>
+    <string name="media_gap">Pinakamalaking agwat ng mga GPX point</string>
+    <string name="media_gps">Isulat ang mga coordinate ng GPS sa mga kopya</string>
+    <string name="media_notes">Mga tala sa pagbabasa</string>
+    <string name="media_align">Manwal na suriin ang pagtutugma ng mga pahina.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Enregistrer le texte joint comme note</string>
+  <string name="share_zip">Partager au format ZIP</string>
+  <string name="share_zip_note">La suppression automatique du ZIP commence après 24 heures.</string>
+  <string name="widget_collection">Collection dynamique</string>
+  <string name="widget_names">Afficher les noms des fichiers sur l’écran d’accueil</string>
+</resources>

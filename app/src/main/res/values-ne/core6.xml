@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">चेकसम वा भागहरूको सूची छैन। अन्तिम भाग छुटेमा जोडिएको फाइल अपूरो हुन सक्छ।</string>
+  <string name="join_anyway">प्रमाणीकरण नगरी जोड्नुहोस्</string>
+  <string name="archive_per_folder">प्रत्येक फोल्डरका लागि एउटा ZIP</string>
+  <string name="share_again">छुटेका फाइलहरू मूल एपबाट फेरि सेयर गर्नुहोस्।</string>
+  <string name="row_height">पङ्क्तिको उचाइ</string>
+  <string name="folder_inherit">उपफोल्डरहरूमा यही दृश्य प्रयोग गर्नुहोस्</string>
+  <string name="folder_omit">FenoX मा मात्र लुकाउनुहोस्</string>
+  <string name="dual_flip">प्यानलहरूको ठाउँ साट्नुहोस्</string>
+</resources>

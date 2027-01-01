@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Gem den medfølgende tekst som en note</string>
+  <string name="share_zip">Del som ZIP</string>
+  <string name="share_zip_note">Den automatiske oprydning af ZIP-filen starter efter 24 timer.</string>
+  <string name="widget_collection">Dynamisk samling</string>
+  <string name="widget_names">Vis filnavne på startskærmen</string>
+</resources>

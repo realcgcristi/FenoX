@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Torneu a calcular les fórmules en una aplicació de fulls de càlcul.</string>
+    <string name="media_masks">Fins a 1.000 coincidències. Reviseu manualment els escanejos i el text sense posicions.</string>
+    <string name="media_interleave">Intercala els escanejos</string>
+    <string name="media_linear">Ajust de temps lineal. Reviseu els talls i les superposicions.</string>
+    <string name="media_motion">Foto en moviment</string>
+    <string name="media_motion_hint">Les fotos editades perden el vídeo i l’àudio.</string>
+    <string name="media_soft">Fotos de càmera amb pocs contorns nítids</string>
+    <string name="media_unsupported">Suma de verificació no admesa</string>
+    <string name="media_gap">Interval màxim entre punts GPX</string>
+    <string name="media_gps">Desa les coordenades GPS a les còpies</string>
+    <string name="media_notes">Notes de lectura</string>
+    <string name="media_align">Comproveu manualment la correspondència de les pàgines.</string>
+</resources>

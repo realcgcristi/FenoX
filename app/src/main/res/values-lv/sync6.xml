@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Pievienojieties ar sākotnējo kontu.</string>
+  <string name="offline_relink">Saistiet iepriekšējo kopiju ar šo kontu vai izvēlieties citu nosaukumu.</string>
+  <string name="offline_manage">Bezsaistes mapes</string>
+  <string name="offline_all">Atsvaidzināt visas pievienotās mapes</string>
+  <string name="nas_recover">Atjaunot pārbaudīto iepriekšējo versiju tikai tad, ja trūkst mērķa faila.</string>
+  <string name="nas_keep">Atstāt failus nemainītus</string>
+  <string name="export_incomplete">Pārbaudiet, vai galamērķī nav nepilnīgas kopijas.</string>
+  <string name="trash_partial">Dzēšana pārtraukta. Var atjaunot tikai atlikušos failus.</string>
+  <string name="sync_age">Maksimālais vecums (dienas)</string>
+  <string name="sync_filter_hint">Izlaist abas kopijas, ja viena pārsniedz ierobežojumu.</string>
+  <string name="sync_filtered">Izslēgti · %1$d</string>
+  <string name="recovery_export">Eksportēt atjaunošanas sarakstu</string>
+  <string name="recovery_open">Atjaunot no saraksta</string>
+  <string name="recovery_source">Izvēlieties dublējuma mapi, kurā ir “%1$s”.</string>
+  <string name="recovery_new">Atjaunot jaunā mapē</string>
+  <string name="rotation_keep">Glabāt 4 nedēļas un 12 mēneša dublējumus</string>
+  <string name="rotation_paused">Failu skaits sarucis vairāk nekā uz pusi. Automātiskā dzēšana apturēta.</string>
+  <string name="rotation_review">Pārskatīt dzēšamos dublējumus</string>
+  <string name="rotation_resume">Dzēst norādītos dublējumus un atsākt</string>
+  <string name="remote_trash">Servera atkritne</string>
+  <string name="remote_recycle">Paslēpiet failus serverī. Atjaunojiet tos no šīs ierīces.</string>
+  <string name="provider_disconnect">Atvienojot atsvaidzināšana tiek apturēta, bezsaistes kopijas tiek saglabātas.</string>
+</resources>

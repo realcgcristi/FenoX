@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Анхны бүртгэлээрээ холбогдоно уу.</string>
+  <string name="offline_relink">Өмнөх хуулбарыг энэ бүртгэлтэй холбох эсвэл шинэ нэр сонгоно уу.</string>
+  <string name="offline_manage">Офлайн хавтаснууд</string>
+  <string name="offline_all">Холбогдсон бүх хавтсыг шинэчлэх</string>
+  <string name="nas_recover">Зорьсон файл байхгүй үед л шалгасан өмнөх хувилбарыг сэргээх.</string>
+  <string name="nas_keep">Файлуудыг хэвээр үлдээх</string>
+  <string name="export_incomplete">Зорьсон хавтаст дутуу хуулбар байгаа эсэхийг шалгана уу.</string>
+  <string name="trash_partial">Устгал тасалдсан. Зөвхөн үлдсэн файлыг сэргээх боломжтой.</string>
+  <string name="sync_age">Хамгийн их нас (хоног)</string>
+  <string name="sync_filter_hint">Аль нэг нь хязгаараас хэтэрвэл хоёр хуулбарыг алгасах.</string>
+  <string name="sync_filtered">Хассан · %1$d</string>
+  <string name="recovery_export">Сэргээх жагсаалт экспортлох</string>
+  <string name="recovery_open">Жагсаалтаас сэргээх</string>
+  <string name="recovery_source">“%1$s” агуулсан нөөц хуулбарын хавтсыг сонгоно уу.</string>
+  <string name="recovery_new">Шинэ хавтаст сэргээх</string>
+  <string name="rotation_keep">Долоо хоногийн 4, сарын 12 нөөц хуулбар хадгалах</string>
+  <string name="rotation_paused">Файлын тоо талаас илүүгээр буурлаа. Автомат устгал түр зогслоо.</string>
+  <string name="rotation_review">Устгах нөөц хуулбарыг шалгах</string>
+  <string name="rotation_resume">Жагсаасан хуулбарыг устгаад үргэлжлүүлэх</string>
+  <string name="remote_trash">Серверийн хогийн сав</string>
+  <string name="remote_recycle">Файлуудыг серверт нууна. Энэ төхөөрөмжөөс сэргээнэ үү.</string>
+  <string name="provider_disconnect">Салгахад шинэчлэлт зогсож, офлайн хуулбарууд үлдэнэ.</string>
+</resources>

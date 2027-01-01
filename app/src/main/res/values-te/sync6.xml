@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">అసలు ఖాతాతో కనెక్ట్ చేయండి.</string>
+  <string name="offline_relink">పాత కాపీని ఈ ఖాతాకు లింక్ చేయండి లేదా కొత్త పేరు ఎంచుకోండి.</string>
+  <string name="offline_manage">ఆఫ్‌లైన్ ఫోల్డర్‌లు</string>
+  <string name="offline_all">కనెక్ట్ అయిన ఫోల్డర్‌లన్నీ రిఫ్రెష్ చేయండి</string>
+  <string name="nas_recover">గమ్యస్థానంలో ఫైల్ లేనప్పుడు మాత్రమే ధృవీకరించిన మునుపటి వెర్షన్‌ను పునరుద్ధరించండి.</string>
+  <string name="nas_keep">ఫైల్‌లను అలాగే ఉంచండి</string>
+  <string name="export_incomplete">గమ్యస్థానంలో అసంపూర్ణ కాపీ ఉందేమో తనిఖీ చేయండి.</string>
+  <string name="trash_partial">తొలగింపుకు అంతరాయం కలిగింది. మిగిలిన ఫైల్‌లనే పునరుద్ధరించవచ్చు.</string>
+  <string name="sync_age">గరిష్ఠ వయస్సు (రోజులు)</string>
+  <string name="sync_filter_hint">ఏ కాపీ పరిమితి మించినా రెండింటినీ దాటవేయండి.</string>
+  <string name="sync_filtered">మినహాయించినవి · %1$d</string>
+  <string name="recovery_export">రికవరీ జాబితాను ఎగుమతి చేయండి</string>
+  <string name="recovery_open">రికవరీ జాబితా నుండి పునరుద్ధరించండి</string>
+  <string name="recovery_source">“%1$s” ఉన్న బ్యాకప్ ఫోల్డర్‌ను ఎంచుకోండి.</string>
+  <string name="recovery_new">కొత్త ఫోల్డర్‌లో పునరుద్ధరించండి</string>
+  <string name="rotation_keep">4 వారపు, 12 నెలవారీ బ్యాకప్‌లు ఉంచండి</string>
+  <string name="rotation_paused">ఫైల్‌ల సంఖ్య సగానికి పైగా తగ్గింది. ఆటోమేటిక్ తొలగింపు పాజ్ అయింది.</string>
+  <string name="rotation_review">తొలగించాల్సిన బ్యాకప్‌లను సమీక్షించండి</string>
+  <string name="rotation_resume">జాబితాలోని బ్యాకప్‌లను తీసివేసి కొనసాగించండి</string>
+  <string name="remote_trash">రిమోట్ ట్రాష్</string>
+  <string name="remote_recycle">ఈ ఫైల్‌లను సర్వర్‌లో దాచండి. ఈ పరికరం నుండి పునరుద్ధరించండి.</string>
+  <string name="provider_disconnect">డిస్‌కనెక్ట్ చేస్తే రిఫ్రెష్ ఆగిపోతుంది. ఆఫ్‌లైన్ కాపీలు అలాగే ఉంటాయి.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">লগত অহা পাঠখিনি টোকা হিচাপে ৰাখক</string>
+  <string name="share_zip">ZIP হিচাপে শ্বেয়াৰ কৰক</string>
+  <string name="share_zip_note">২৪ ঘণ্টাৰ পাছত ZIP ফাইলটো স্বয়ংক্ৰিয়ভাৱে আঁতৰোৱা আৰম্ভ হ’ব।</string>
+  <string name="widget_collection">স্বয়ংক্ৰিয়ভাৱে আপডেট হোৱা সংগ্ৰহ</string>
+  <string name="widget_names">হোম স্ক্ৰীণত ফাইলৰ নাম দেখুৱাওক</string>
+</resources>

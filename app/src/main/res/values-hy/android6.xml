@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Ուղեկցող տեքստը պահել որպես նշում</string>
+  <string name="share_zip">Համօգտագործել որպես ZIP</string>
+  <string name="share_zip_note">ZIP ֆայլի ավտոմատ ջնջումը կսկսվի 24 ժամ անց։</string>
+  <string name="widget_collection">Թարմացվող հավաքածու</string>
+  <string name="widget_names">Ցույց տալ ֆայլերի անունները հիմնական էկրանին</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">सोबतचा मजकूर टीप म्हणून जतन करा</string>
+  <string name="share_zip">ZIP म्हणून शेअर करा</string>
+  <string name="share_zip_note">२४ तासांनंतर ZIP फाइल आपोआप हटवण्याची प्रक्रिया सुरू होईल.</string>
+  <string name="widget_collection">आपोआप अपडेट होणारा संग्रह</string>
+  <string name="widget_names">होम स्क्रीनवर फाइलची नावे दाखवा</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Conéctate con la cuenta original.</string>
+  <string name="offline_relink">Vincula una copia anterior a esta cuenta o elige otro nombre.</string>
+  <string name="offline_manage">Carpetas sin conexión</string>
+  <string name="offline_all">Actualizar todas las carpetas conectadas</string>
+  <string name="nas_recover">Restaurar la versión anterior verificada solo si falta el archivo de destino.</string>
+  <string name="nas_keep">Dejar los archivos intactos</string>
+  <string name="export_incomplete">Comprueba si hay una copia incompleta en el destino.</string>
+  <string name="trash_partial">Eliminación interrumpida. Solo se pueden restaurar los archivos restantes.</string>
+  <string name="sync_age">Antigüedad máxima (días)</string>
+  <string name="sync_filter_hint">Omitir ambas copias si alguna supera un límite.</string>
+  <string name="sync_filtered">Excluidos · %1$d</string>
+  <string name="recovery_export">Exportar lista de recuperación</string>
+  <string name="recovery_open">Restaurar desde una lista</string>
+  <string name="recovery_source">Selecciona la carpeta de respaldo que contiene “%1$s”.</string>
+  <string name="recovery_new">Restaurar en una carpeta nueva</string>
+  <string name="rotation_keep">Conservar 4 copias semanales y 12 mensuales</string>
+  <string name="rotation_paused">El número de archivos se redujo a menos de la mitad. Eliminación automática en pausa.</string>
+  <string name="rotation_review">Revisar copias que se eliminarán</string>
+  <string name="rotation_resume">Eliminar las copias indicadas y reanudar</string>
+  <string name="remote_trash">Papelera remota</string>
+  <string name="remote_recycle">Oculta estos archivos en el servidor. Restáuralos desde este dispositivo.</string>
+  <string name="provider_disconnect">Al desconectar, se detienen las actualizaciones y se conservan las copias sin conexión.</string>
+</resources>

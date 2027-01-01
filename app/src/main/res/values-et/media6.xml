@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Arvuta valemid tabelarvutusrakenduses uuesti.</string>
+    <string name="media_masks">Kuni 1000 vastet. Kontrolli skanne ja asukohateabeta teksti käsitsi.</string>
+    <string name="media_interleave">Põimi skannid</string>
+    <string name="media_linear">Lineaarne ajastuse muutmine. Kontrolli lõikeid ja kattuvusi.</string>
+    <string name="media_motion">Liikuv foto</string>
+    <string name="media_motion_hint">Töödeldud fotodelt kaovad video ja heli.</string>
+    <string name="media_soft">Kaamerafotod, millel on vähe teravaid servi</string>
+    <string name="media_unsupported">Toetamata kontrollsumma</string>
+    <string name="media_gap">Suurim vahe GPX-punktide vahel</string>
+    <string name="media_gps">Kirjuta GPS-koordinaadid koopiatesse</string>
+    <string name="media_notes">Lugemismärkmed</string>
+    <string name="media_align">Kontrolli käsitsi lehekülgede vastavust.</string>
+</resources>

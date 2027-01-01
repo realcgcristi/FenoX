@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Запазване на придружаващия текст като бележка</string>
+  <string name="share_zip">Споделяне като ZIP</string>
+  <string name="share_zip_note">Автоматичното изтриване на ZIP файла започва след 24 часа.</string>
+  <string name="widget_collection">Обновяваща се колекция</string>
+  <string name="widget_names">Показване на имената на файловете на началния екран</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Prisijunkite naudodami pradinę paskyrą.</string>
+  <string name="offline_relink">Susiekite ankstesnę kopiją su šia paskyra arba pasirinkite naują pavadinimą.</string>
+  <string name="offline_manage">Aplankai neprisijungus</string>
+  <string name="offline_all">Atnaujinti visus prijungtus aplankus</string>
+  <string name="nas_recover">Atkurti patikrintą ankstesnę versiją tik jei paskirties failo nėra.</string>
+  <string name="nas_keep">Palikti failus nepakeistus</string>
+  <string name="export_incomplete">Patikrinkite, ar paskirties vietoje nėra nebaigtos kopijos.</string>
+  <string name="trash_partial">Šalinimas nutrauktas. Galima atkurti tik likusius failus.</string>
+  <string name="sync_age">Didžiausias amžius (dienomis)</string>
+  <string name="sync_filter_hint">Praleisti abi kopijas, jei viena viršija ribą.</string>
+  <string name="sync_filtered">Neįtraukta · %1$d</string>
+  <string name="recovery_export">Eksportuoti atkūrimo sąrašą</string>
+  <string name="recovery_open">Atkurti iš sąrašo</string>
+  <string name="recovery_source">Pasirinkite atsarginių kopijų aplanką, kuriame yra “%1$s”.</string>
+  <string name="recovery_new">Atkurti naujame aplanke</string>
+  <string name="rotation_keep">Saugoti 4 savaitines ir 12 mėnesinių kopijų</string>
+  <string name="rotation_paused">Failų sumažėjo daugiau nei perpus. Automatinis šalinimas pristabdytas.</string>
+  <string name="rotation_review">Peržiūrėti šalinamas kopijas</string>
+  <string name="rotation_resume">Pašalinti išvardytas kopijas ir tęsti</string>
+  <string name="remote_trash">Serverio šiukšlinė</string>
+  <string name="remote_recycle">Slėpti failus serveryje. Atkurkite juos šiame įrenginyje.</string>
+  <string name="provider_disconnect">Atjungus naujinimas sustabdomas, vietinės kopijos išsaugomos.</string>
+</resources>

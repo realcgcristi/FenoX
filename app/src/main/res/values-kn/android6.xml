@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">ಜೊತೆಗೆ ಬಂದ ಪಠ್ಯವನ್ನು ಟಿಪ್ಪಣಿಯಾಗಿ ಉಳಿಸಿ</string>
+  <string name="share_zip">ZIP ಆಗಿ ಹಂಚಿಕೊಳ್ಳಿ</string>
+  <string name="share_zip_note">24 ಗಂಟೆಗಳ ನಂತರ ZIP ಫೈಲ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಳಿಸುವ ಪ್ರಕ್ರಿಯೆ ಆರಂಭವಾಗುತ್ತದೆ.</string>
+  <string name="widget_collection">ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸುವ ಸಂಗ್ರಹ</string>
+  <string name="widget_names">ಮುಖಪುಟ ಪರದೆಯಲ್ಲಿ ಫೈಲ್ ಹೆಸರುಗಳನ್ನು ತೋರಿಸಿ</string>
+</resources>

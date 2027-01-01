@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Mit dem ursprünglichen Konto verbinden.</string>
+  <string name="offline_relink">Eine ältere Kopie mit diesem Konto verknüpfen oder einen neuen Namen wählen.</string>
+  <string name="offline_manage">Offline-Ordner</string>
+  <string name="offline_all">Alle verbundenen Ordner aktualisieren</string>
+  <string name="nas_recover">Die geprüfte Vorversion nur wiederherstellen, wenn die Zieldatei fehlt.</string>
+  <string name="nas_keep">Dateien unverändert lassen</string>
+  <string name="export_incomplete">Ziel auf eine unvollständige Kopie prüfen.</string>
+  <string name="trash_partial">Löschen unterbrochen. Nur verbleibende Dateien können wiederhergestellt werden.</string>
+  <string name="sync_age">Höchstalter (Tage)</string>
+  <string name="sync_filter_hint">Beide Kopien überspringen, wenn eine einen Grenzwert überschreitet.</string>
+  <string name="sync_filtered">Ausgeschlossen · %1$d</string>
+  <string name="recovery_export">Wiederherstellungsliste exportieren</string>
+  <string name="recovery_open">Aus Liste wiederherstellen</string>
+  <string name="recovery_source">Den Sicherungsordner mit “%1$s” auswählen.</string>
+  <string name="recovery_new">In neuem Ordner wiederherstellen</string>
+  <string name="rotation_keep">4 wöchentliche und 12 monatliche Sicherungen behalten</string>
+  <string name="rotation_paused">Dateizahl um mehr als die Hälfte gesunken. Automatisches Löschen pausiert.</string>
+  <string name="rotation_review">Zu löschende Sicherungen prüfen</string>
+  <string name="rotation_resume">Aufgelistete Sicherungen löschen und fortfahren</string>
+  <string name="remote_trash">Server-Papierkorb</string>
+  <string name="remote_recycle">Dateien auf dem Server ausblenden. Von diesem Gerät aus wiederherstellen.</string>
+  <string name="provider_disconnect">Beim Trennen enden die Aktualisierungen. Offline-Kopien bleiben erhalten.</string>
+</resources>

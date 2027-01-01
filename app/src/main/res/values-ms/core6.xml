@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Tiada hasil tambah semak atau senarai bahagian. Jika bahagian terakhir tiada, fail gabungan mungkin tidak lengkap.</string>
+  <string name="join_anyway">Gabungkan tanpa pengesahan</string>
+  <string name="archive_per_folder">Satu ZIP bagi setiap folder</string>
+  <string name="share_again">Kongsi semula fail yang tiada daripada apl asal.</string>
+  <string name="row_height">Tinggi baris</string>
+  <string name="folder_inherit">Gunakan paparan ini dalam subfolder</string>
+  <string name="folder_omit">Sembunyikan dalam FenoX sahaja</string>
+  <string name="dual_flip">Tukar kedudukan panel</string>
+</resources>

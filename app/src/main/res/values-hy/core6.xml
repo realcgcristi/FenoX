@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Չկա ստուգիչ գումար կամ մասերի ցանկ։ Եթե վերջին մասը բացակայում է, միացված ֆայլը կարող է թերի լինել։</string>
+  <string name="join_anyway">Միացնել առանց ստուգման</string>
+  <string name="archive_per_folder">Մեկ ZIP ֆայլ յուրաքանչյուր պանակի համար</string>
+  <string name="share_again">Սկզբնական հավելվածից կրկին համօգտագործեք բացակայող ֆայլերը։</string>
+  <string name="row_height">Տողի բարձրություն</string>
+  <string name="folder_inherit">Կիրառել այս տեսքը ենթապանակներում</string>
+  <string name="folder_omit">Թաքցնել միայն FenoX-ում</string>
+  <string name="dual_flip">Փոխել վահանակների տեղերը</string>
+</resources>

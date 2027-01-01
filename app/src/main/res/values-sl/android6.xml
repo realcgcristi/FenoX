@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Shrani spremno besedilo kot opombo</string>
+  <string name="share_zip">Deli kot ZIP</string>
+  <string name="share_zip_note">Samodejno brisanje datoteke ZIP se začne po 24 urah.</string>
+  <string name="widget_collection">Sproti posodobljena zbirka</string>
+  <string name="widget_names">Prikaži imena datotek na začetnem zaslonu</string>
+</resources>

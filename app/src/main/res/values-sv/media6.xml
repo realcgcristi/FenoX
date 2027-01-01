@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Beräkna om formlerna i ett kalkylprogram.</string>
+    <string name="media_masks">Upp till 1 000 träffar. Kontrollera skanningar och text utan positionsuppgifter manuellt.</string>
+    <string name="media_interleave">Sammanfoga skannade sidor växelvis</string>
+    <string name="media_linear">Linjär tidsjustering. Kontrollera klipp och överlappningar.</string>
+    <string name="media_motion">Rörligt foto</string>
+    <string name="media_motion_hint">Redigerade foton förlorar video och ljud.</string>
+    <string name="media_soft">Kamerabilder med få skarpa kanter</string>
+    <string name="media_unsupported">Kontrollsumman stöds inte</string>
+    <string name="media_gap">Största avstånd mellan GPX-punkter</string>
+    <string name="media_gps">Skriv GPS-koordinater i kopior</string>
+    <string name="media_notes">Läsanteckningar</string>
+    <string name="media_align">Kontrollera manuellt att sidorna stämmer överens.</string>
+</resources>

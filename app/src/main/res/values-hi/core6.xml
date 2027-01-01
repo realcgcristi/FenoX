@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">कोई चेकसम या हिस्सों की सूची नहीं है। आखिरी हिस्सा गायब होने पर जोड़ी गई फ़ाइल अधूरी रह सकती है।</string>
+  <string name="join_anyway">बिना पुष्टि के जोड़ें</string>
+  <string name="archive_per_folder">हर फ़ोल्डर के लिए एक ZIP</string>
+  <string name="share_again">गायब फ़ाइलों को मूल ऐप से फिर से शेयर करें।</string>
+  <string name="row_height">पंक्ति की ऊँचाई</string>
+  <string name="folder_inherit">सबफ़ोल्डर में भी यह व्यू इस्तेमाल करें</string>
+  <string name="folder_omit">सिर्फ़ FenoX में छिपाएँ</string>
+  <string name="dual_flip">पैनल की जगह बदलें</string>
+</resources>

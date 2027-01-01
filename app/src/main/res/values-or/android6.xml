@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">ସାଥିରେ ଥିବା ଲେଖାକୁ ନୋଟ୍ ଭାବେ ସେଭ୍ କରନ୍ତୁ</string>
+  <string name="share_zip">ZIP ଭାବେ ଶେୟାର କରନ୍ତୁ</string>
+  <string name="share_zip_note">୨୪ ଘଣ୍ଟା ପରେ ZIP ଫାଇଲ୍ ଆପେଆପେ ହଟିବା ଆରମ୍ଭ ହେବ।</string>
+  <string name="widget_collection">ଆପେଆପେ ଅପଡେଟ୍ ହେଉଥିବା ସଂଗ୍ରହ</string>
+  <string name="widget_names">ହୋମ୍ ସ୍କ୍ରିନରେ ଫାଇଲ୍ ନାମ ଦେଖାନ୍ତୁ</string>
+</resources>

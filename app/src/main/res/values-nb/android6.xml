@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Lagre den vedlagte teksten som et notat</string>
+  <string name="share_zip">Del som ZIP</string>
+  <string name="share_zip_note">Automatisk sletting av ZIP-filen starter etter 24 timer.</string>
+  <string name="widget_collection">Dynamisk samling</string>
+  <string name="widget_names">Vis filnavn på startskjermen</string>
+</resources>

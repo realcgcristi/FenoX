@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">حفظ النص المرافق كملاحظة</string>
+  <string name="share_zip">المشاركة بصيغة ZIP</string>
+  <string name="share_zip_note">يبدأ حذف ملف ZIP تلقائيًا بعد ٢٤ ساعة.</string>
+  <string name="widget_collection">مجموعة متجددة</string>
+  <string name="widget_names">عرض أسماء الملفات على الشاشة الرئيسية</string>
+</resources>

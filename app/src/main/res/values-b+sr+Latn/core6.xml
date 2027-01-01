@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Nema kontrolnog zbira ni spiska delova. Ako nedostaje poslednji deo, spojena datoteka može biti nepotpuna.</string>
+  <string name="join_anyway">Spoji bez provere</string>
+  <string name="archive_per_folder">Jedan ZIP po folderu</string>
+  <string name="share_again">Ponovo delite datoteke koje nedostaju iz izvorne aplikacije.</string>
+  <string name="row_height">Visina reda</string>
+  <string name="folder_inherit">Koristi ovaj prikaz u podfolderima</string>
+  <string name="folder_omit">Sakrij samo u aplikaciji FenoX</string>
+  <string name="dual_flip">Zameni mesta panelima</string>
+</resources>

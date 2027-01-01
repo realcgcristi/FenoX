@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">സ്‌പ്രെഡ്‌ഷീറ്റ് ആപ്പിൽ സൂത്രവാക്യങ്ങൾ വീണ്ടും കണക്കാക്കുക.</string>
+    <string name="media_masks">പരമാവധി 1,000 പൊരുത്തങ്ങൾ. സ്കാനുകളും സ്ഥാനവിവരമില്ലാത്ത വാചകവും നേരിട്ട് പരിശോധിക്കുക.</string>
+    <string name="media_interleave">സ്കാൻ ചെയ്ത പേജുകൾ ഇടവിട്ട് ചേർക്കുക</string>
+    <string name="media_linear">സമയം രേഖീയമായി ക്രമീകരിക്കുന്നു. മുറിച്ച ഭാഗങ്ങളും ഓവർലാപ്പുകളും പരിശോധിക്കുക.</string>
+    <string name="media_motion">ചലിക്കുന്ന ഫോട്ടോ</string>
+    <string name="media_motion_hint">എഡിറ്റ് ചെയ്ത ഫോട്ടോകളിൽ വീഡിയോയും ഓഡിയോയും നഷ്ടമാകും.</string>
+    <string name="media_soft">വ്യക്തമായ അരികുകൾ കുറവുള്ള ക്യാമറ ചിത്രങ്ങൾ</string>
+    <string name="media_unsupported">പിന്തുണയ്ക്കാത്ത ചെക്ക്സം</string>
+    <string name="media_gap">GPX പോയിന്റുകൾക്കിടയിലെ പരമാവധി അകലം</string>
+    <string name="media_gps">പകർപ്പുകളിൽ GPS കോർഡിനേറ്റുകൾ രേഖപ്പെടുത്തുക</string>
+    <string name="media_notes">വായനാക്കുറിപ്പുകൾ</string>
+    <string name="media_align">പേജുകൾ പൊരുത്തപ്പെടുന്നുണ്ടോ എന്ന് നേരിട്ട് പരിശോധിക്കുക.</string>
+</resources>

@@ -1,0 +1,3 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="pair_review">Moves and conflicts are skipped unless you choose an action. Replaced files go to Trash.</string>
+</resources>

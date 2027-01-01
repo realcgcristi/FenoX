@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Дагалдах бичвэрийг тэмдэглэл болгон хадгалах</string>
+  <string name="share_zip">ZIP хэлбэрээр хуваалцах</string>
+  <string name="share_zip_note">ZIP файлыг 24 цагийн дараа автоматаар устгаж эхэлнэ.</string>
+  <string name="widget_collection">Шинэчлэгддэг цуглуулга</string>
+  <string name="widget_names">Нүүр дэлгэцэд файлын нэрсийг харуулах</string>
+</resources>

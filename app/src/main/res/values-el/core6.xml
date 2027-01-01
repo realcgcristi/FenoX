@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Δεν υπάρχει άθροισμα ελέγχου ή λίστα τμημάτων. Αν λείπει το τελευταίο τμήμα, το ενιαίο αρχείο μπορεί να είναι ελλιπές.</string>
+  <string name="join_anyway">Συνένωση χωρίς επαλήθευση</string>
+  <string name="archive_per_folder">Ένα ZIP ανά φάκελο</string>
+  <string name="share_again">Κοινοποιήστε ξανά τα αρχεία που λείπουν από την αρχική εφαρμογή.</string>
+  <string name="row_height">Ύψος γραμμής</string>
+  <string name="folder_inherit">Χρήση αυτής της προβολής στους υποφακέλους</string>
+  <string name="folder_omit">Απόκρυψη μόνο στο FenoX</string>
+  <string name="dual_flip">Ανταλλαγή θέσης παραθύρων</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Salvează textul însoțitor ca notiță</string>
+  <string name="share_zip">Distribuie ca ZIP</string>
+  <string name="share_zip_note">Ștergerea automată a arhivei ZIP începe după 24 de ore.</string>
+  <string name="widget_collection">Colecție dinamică</string>
+  <string name="widget_names">Arată numele fișierelor pe ecranul de pornire</string>
+</resources>

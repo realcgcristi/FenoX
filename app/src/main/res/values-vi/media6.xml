@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Tính lại công thức trong ứng dụng bảng tính.</string>
+    <string name="media_masks">Tối đa 1.000 kết quả. Kiểm tra thủ công bản quét và văn bản không có dữ liệu vị trí.</string>
+    <string name="media_interleave">Xen kẽ các trang quét</string>
+    <string name="media_linear">Chỉnh thời gian tuyến tính. Kiểm tra các đoạn cắt và chồng lặp.</string>
+    <string name="media_motion">Ảnh chuyển động</string>
+    <string name="media_motion_hint">Ảnh đã chỉnh sửa sẽ mất video và âm thanh.</string>
+    <string name="media_soft">Ảnh chụp có ít đường viền sắc nét</string>
+    <string name="media_unsupported">Không hỗ trợ tổng kiểm tra</string>
+    <string name="media_gap">Khoảng cách tối đa giữa các điểm GPX</string>
+    <string name="media_gps">Ghi tọa độ GPS vào bản sao</string>
+    <string name="media_notes">Ghi chú khi đọc</string>
+    <string name="media_align">Kiểm tra thủ công xem các trang có khớp không.</string>
+</resources>

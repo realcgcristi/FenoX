@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">اتصل بالحساب الأصلي.</string>
+  <string name="offline_relink">اربط نسخة أقدم بهذا الحساب أو اختر اسمًا جديدًا.</string>
+  <string name="offline_manage">مجلدات بلا اتصال</string>
+  <string name="offline_all">تحديث كل المجلدات المتصلة</string>
+  <string name="nas_recover">استعد الإصدار السابق المتحقق منه فقط إذا غاب الملف في الوجهة.</string>
+  <string name="nas_keep">ترك الملفات كما هي</string>
+  <string name="export_incomplete">تحقق من وجود نسخة غير مكتملة في الوجهة.</string>
+  <string name="trash_partial">توقف الحذف. يمكن استعادة الملفات المتبقية فقط.</string>
+  <string name="sync_age">أقصى عمر (بالأيام)</string>
+  <string name="sync_filter_hint">تخطَّ النسختين إذا تجاوزت إحداهما حدًا.</string>
+  <string name="sync_filtered">المستبعدة · %1$d</string>
+  <string name="recovery_export">تصدير قائمة الاستعادة</string>
+  <string name="recovery_open">الاستعادة من قائمة</string>
+  <string name="recovery_source">اختر مجلد النسخ الاحتياطي الذي يحتوي على “%1$s”.</string>
+  <string name="recovery_new">الاستعادة في مجلد جديد</string>
+  <string name="rotation_keep">الاحتفاظ بـ 4 نسخ أسبوعية و12 شهرية</string>
+  <string name="rotation_paused">انخفض عدد الملفات بأكثر من النصف. تم إيقاف الحذف التلقائي مؤقتًا.</string>
+  <string name="rotation_review">مراجعة النسخ المراد حذفها</string>
+  <string name="rotation_resume">حذف النسخ المدرجة والاستئناف</string>
+  <string name="remote_trash">مهملات الخادم</string>
+  <string name="remote_recycle">أخفِ الملفات على الخادم واستعدها من هذا الجهاز.</string>
+  <string name="provider_disconnect">يوقف قطع الاتصال التحديثات ويُبقي النسخ المحلية.</string>
+</resources>

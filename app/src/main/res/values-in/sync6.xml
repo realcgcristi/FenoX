@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Hubungkan dengan akun semula.</string>
+  <string name="offline_relink">Tautkan salinan lama ke akun ini atau pilih nama baru.</string>
+  <string name="offline_manage">Folder offline</string>
+  <string name="offline_all">Muat ulang semua folder terhubung</string>
+  <string name="nas_recover">Pulihkan versi lama yang terverifikasi hanya jika file tujuan tidak ada.</string>
+  <string name="nas_keep">Biarkan file tetap sama</string>
+  <string name="export_incomplete">Periksa apakah ada salinan yang tidak lengkap di tujuan.</string>
+  <string name="trash_partial">Penghapusan terhenti. Hanya file tersisa yang dapat dipulihkan.</string>
+  <string name="sync_age">Usia maksimum (hari)</string>
+  <string name="sync_filter_hint">Lewati kedua salinan jika salah satunya melampaui batas.</string>
+  <string name="sync_filtered">Dikecualikan · %1$d</string>
+  <string name="recovery_export">Ekspor daftar pemulihan</string>
+  <string name="recovery_open">Pulihkan dari daftar</string>
+  <string name="recovery_source">Pilih folder cadangan yang berisi “%1$s”.</string>
+  <string name="recovery_new">Pulihkan ke folder baru</string>
+  <string name="rotation_keep">Simpan 4 cadangan mingguan dan 12 bulanan</string>
+  <string name="rotation_paused">Jumlah file turun lebih dari separuh. Penghapusan otomatis dijeda.</string>
+  <string name="rotation_review">Tinjau cadangan yang akan dihapus</string>
+  <string name="rotation_resume">Hapus cadangan dalam daftar dan lanjutkan</string>
+  <string name="remote_trash">Sampah server</string>
+  <string name="remote_recycle">Sembunyikan file di server. Pulihkan dari perangkat ini.</string>
+  <string name="provider_disconnect">Memutus koneksi menghentikan pemuatan ulang dan menyimpan salinan offline.</string>
+</resources>

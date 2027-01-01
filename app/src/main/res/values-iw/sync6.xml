@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">יש להתחבר עם החשבון המקורי.</string>
+  <string name="offline_relink">אפשר לקשר עותק ישן לחשבון הזה או לבחור שם חדש.</string>
+  <string name="offline_manage">תיקיות במצב לא מקוון</string>
+  <string name="offline_all">רענון כל התיקיות המחוברות</string>
+  <string name="nas_recover">שחזור הגרסה הקודמת המאומתת רק אם קובץ היעד חסר.</string>
+  <string name="nas_keep">השארת הקבצים ללא שינוי</string>
+  <string name="export_incomplete">כדאי לבדוק אם יש עותק חלקי ביעד.</string>
+  <string name="trash_partial">המחיקה הופסקה. ניתן לשחזר רק את הקבצים שנותרו.</string>
+  <string name="sync_age">גיל מרבי (ימים)</string>
+  <string name="sync_filter_hint">דילוג על שני העותקים אם אחד מהם חורג ממגבלה.</string>
+  <string name="sync_filtered">לא נכללו · %1$d</string>
+  <string name="recovery_export">ייצוא רשימת שחזור</string>
+  <string name="recovery_open">שחזור מרשימה</string>
+  <string name="recovery_source">יש לבחור את תיקיית הגיבוי שמכילה את “%1$s”.</string>
+  <string name="recovery_new">שחזור לתיקייה חדשה</string>
+  <string name="rotation_keep">שמירת 4 גיבויים שבועיים ו־12 חודשיים</string>
+  <string name="rotation_paused">מספר הקבצים ירד ביותר מחצי. המחיקה האוטומטית הושהתה.</string>
+  <string name="rotation_review">בדיקת הגיבויים למחיקה</string>
+  <string name="rotation_resume">מחיקת הגיבויים שברשימה והמשך</string>
+  <string name="remote_trash">אשפה בשרת</string>
+  <string name="remote_recycle">הסתרת הקבצים בשרת. אפשר לשחזר אותם מהמכשיר הזה.</string>
+  <string name="provider_disconnect">הניתוק עוצר את הרענון ושומר על העותקים הלא מקוונים.</string>
+</resources>

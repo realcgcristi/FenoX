@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Συνδεθείτε με τον αρχικό λογαριασμό.</string>
+  <string name="offline_relink">Συνδέστε παλιότερο αντίγραφο με αυτόν τον λογαριασμό ή επιλέξτε νέο όνομα.</string>
+  <string name="offline_manage">Φάκελοι εκτός σύνδεσης</string>
+  <string name="offline_all">Ανανέωση όλων των συνδεδεμένων φακέλων</string>
+  <string name="nas_recover">Επαναφορά της επαληθευμένης προηγούμενης έκδοσης μόνο αν λείπει το αρχείο προορισμού.</string>
+  <string name="nas_keep">Διατήρηση αρχείων χωρίς αλλαγές</string>
+  <string name="export_incomplete">Ελέγξτε για ελλιπές αντίγραφο στον προορισμό.</string>
+  <string name="trash_partial">Η διαγραφή διακόπηκε. Επαναφέρονται μόνο τα αρχεία που απομένουν.</string>
+  <string name="sync_age">Μέγιστη ηλικία (ημέρες)</string>
+  <string name="sync_filter_hint">Παράλειψη και των δύο αντιγράφων αν ένα υπερβαίνει κάποιο όριο.</string>
+  <string name="sync_filtered">Εξαιρέθηκαν · %1$d</string>
+  <string name="recovery_export">Εξαγωγή λίστας ανάκτησης</string>
+  <string name="recovery_open">Επαναφορά από λίστα</string>
+  <string name="recovery_source">Επιλέξτε τον φάκελο αντιγράφου που περιέχει “%1$s”.</string>
+  <string name="recovery_new">Επαναφορά σε νέο φάκελο</string>
+  <string name="rotation_keep">Διατήρηση 4 εβδομαδιαίων και 12 μηνιαίων αντιγράφων</string>
+  <string name="rotation_paused">Τα αρχεία μειώθηκαν πάνω από 50 τοις εκατό. Η αυτόματη διαγραφή διακόπηκε προσωρινά.</string>
+  <string name="rotation_review">Έλεγχος αντιγράφων προς διαγραφή</string>
+  <string name="rotation_resume">Διαγραφή αντιγράφων λίστας και συνέχιση</string>
+  <string name="remote_trash">Κάδος διακομιστή</string>
+  <string name="remote_recycle">Απόκρυψη αρχείων στον διακομιστή. Επαναφέρετέ τα από αυτή τη συσκευή.</string>
+  <string name="provider_disconnect">Η αποσύνδεση σταματά την ανανέωση και διατηρεί τα τοπικά αντίγραφα.</string>
+</resources>

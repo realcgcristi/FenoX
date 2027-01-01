@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Kontrollsumma ja osade loend puuduvad. Kui viimane osa on puudu, võib ühendatud fail jääda poolikuks.</string>
+  <string name="join_anyway">Ühenda kontrollimata</string>
+  <string name="archive_per_folder">Üks ZIP-fail kausta kohta</string>
+  <string name="share_again">Jaga puuduvaid faile uuesti algsest rakendusest.</string>
+  <string name="row_height">Rea kõrgus</string>
+  <string name="folder_inherit">Kasuta seda vaadet alamkaustades</string>
+  <string name="folder_omit">Peida ainult FenoXis</string>
+  <string name="dual_flip">Vaheta paanide asukohad</string>
+</resources>

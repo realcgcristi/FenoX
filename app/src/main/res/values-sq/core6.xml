@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Nuk ka shumë kontrolli ose listë pjesësh. Nëse mungon pjesa e fundit, skedari i bashkuar mund të jetë i paplotë.</string>
+  <string name="join_anyway">Bashko pa verifikim</string>
+  <string name="archive_per_folder">Një ZIP për çdo dosje</string>
+  <string name="share_again">Ndaji sërish skedarët që mungojnë nga aplikacioni i origjinës.</string>
+  <string name="row_height">Lartësia e rreshtit</string>
+  <string name="folder_inherit">Përdor këtë pamje në nëndosje</string>
+  <string name="folder_omit">Fshih vetëm në FenoX</string>
+  <string name="dual_flip">Ndërro vendet e paneleve</string>
+</resources>

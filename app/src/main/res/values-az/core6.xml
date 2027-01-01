@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Yoxlama cəmi və ya hissələrin siyahısı yoxdur. Son hissə çatışmırsa, birləşdirilmiş fayl natamam ola bilər.</string>
+  <string name="join_anyway">Yoxlamadan birləşdir</string>
+  <string name="archive_per_folder">Hər qovluq üçün bir ZIP</string>
+  <string name="share_again">Çatışmayan faylları ilkin tətbiqdən yenidən paylaşın.</string>
+  <string name="row_height">Sətrin hündürlüyü</string>
+  <string name="folder_inherit">Bu görünüşü alt qovluqlarda istifadə et</string>
+  <string name="folder_omit">Yalnız FenoX-da gizlət</string>
+  <string name="dual_flip">Panellərin yerini dəyiş</string>
+</resources>

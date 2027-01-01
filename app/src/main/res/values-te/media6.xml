@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">స్ప్రెడ్‌షీట్ యాప్‌లో సూత్రాలను మళ్లీ లెక్కించండి.</string>
+    <string name="media_masks">గరిష్ఠంగా 1,000 సరిపోలికలు. స్కాన్‌లు, స్థాన సమాచారం లేని వచనాన్ని స్వయంగా తనిఖీ చేయండి.</string>
+    <string name="media_interleave">స్కాన్ చేసిన పేజీలను ఒకటి మార్చి ఒకటి కలపండి</string>
+    <string name="media_linear">సమయాన్ని రేఖీయంగా సర్దుతుంది. కత్తిరించిన, అతివ్యాప్తి చెందిన భాగాలను తనిఖీ చేయండి.</string>
+    <string name="media_motion">కదిలే ఫోటో</string>
+    <string name="media_motion_hint">సవరించిన ఫోటోలలో వీడియో, ఆడియో ఉండవు.</string>
+    <string name="media_soft">స్పష్టమైన అంచులు తక్కువగా ఉన్న కెమెరా ఫోటోలు</string>
+    <string name="media_unsupported">చెక్‌సమ్‌కు మద్దతు లేదు</string>
+    <string name="media_gap">GPX బిందువుల మధ్య గరిష్ఠ అంతరం</string>
+    <string name="media_gps">కాపీలలో GPS కోఆర్డినేట్‌లను రాయండి</string>
+    <string name="media_notes">పఠన గమనికలు</string>
+    <string name="media_align">పేజీల సరిపోలికను స్వయంగా తనిఖీ చేయండి.</string>
+</resources>

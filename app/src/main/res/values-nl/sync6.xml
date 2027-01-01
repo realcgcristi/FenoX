@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Verbind met het oorspronkelijke account.</string>
+  <string name="offline_relink">Koppel een oudere kopie aan dit account of kies een nieuwe naam.</string>
+  <string name="offline_manage">Offline mappen</string>
+  <string name="offline_all">Alle verbonden mappen vernieuwen</string>
+  <string name="nas_recover">Herstel de gecontroleerde vorige versie alleen als het doelbestand ontbreekt.</string>
+  <string name="nas_keep">Bestanden ongewijzigd laten</string>
+  <string name="export_incomplete">Controleer de bestemming op een onvolledige kopie.</string>
+  <string name="trash_partial">Verwijderen onderbroken. Alleen resterende bestanden kunnen worden hersteld.</string>
+  <string name="sync_age">Maximale ouderdom (dagen)</string>
+  <string name="sync_filter_hint">Sla beide kopieën over als een van beide een limiet overschrijdt.</string>
+  <string name="sync_filtered">Uitgesloten · %1$d</string>
+  <string name="recovery_export">Herstellijst exporteren</string>
+  <string name="recovery_open">Herstellen via een lijst</string>
+  <string name="recovery_source">Kies de back-upmap met “%1$s”.</string>
+  <string name="recovery_new">Herstellen in een nieuwe map</string>
+  <string name="rotation_keep">Bewaar 4 wekelijkse en 12 maandelijkse back-ups</string>
+  <string name="rotation_paused">Het aantal bestanden is meer dan gehalveerd. Automatisch verwijderen is gepauzeerd.</string>
+  <string name="rotation_review">Te verwijderen back-ups bekijken</string>
+  <string name="rotation_resume">Vermelde back-ups verwijderen en hervatten</string>
+  <string name="remote_trash">Externe prullenbak</string>
+  <string name="remote_recycle">Verberg deze bestanden op de server. Herstel ze vanaf dit apparaat.</string>
+  <string name="provider_disconnect">Bij het loskoppelen stoppen updates en blijven offline kopieën behouden.</string>
+</resources>

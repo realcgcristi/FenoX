@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Lidhu me llogarinë fillestare.</string>
+  <string name="offline_relink">Lidh një kopje më të vjetër me këtë llogari ose zgjidh një emër të ri.</string>
+  <string name="offline_manage">Dosjet pa internet</string>
+  <string name="offline_all">Rifresko të gjitha dosjet e lidhura</string>
+  <string name="nas_recover">Rikthe versionin e mëparshëm të verifikuar vetëm nëse mungon skedari në destinacion.</string>
+  <string name="nas_keep">Lëri skedarët të pandryshuar</string>
+  <string name="export_incomplete">Kontrollo për kopje të paplotë në destinacion.</string>
+  <string name="trash_partial">Fshirja u ndërpre. Mund të rikthehen vetëm skedarët e mbetur.</string>
+  <string name="sync_age">Mosha maksimale (ditë)</string>
+  <string name="sync_filter_hint">Anashkalo të dyja kopjet nëse njëra tejkalon kufirin.</string>
+  <string name="sync_filtered">Përjashtuar · %1$d</string>
+  <string name="recovery_export">Eksporto listën e rikuperimit</string>
+  <string name="recovery_open">Rikthe nga një listë</string>
+  <string name="recovery_source">Zgjidh dosjen e kopjes rezervë që përmban “%1$s”.</string>
+  <string name="recovery_new">Rikthe në dosje të re</string>
+  <string name="rotation_keep">Ruaj 4 kopje javore dhe 12 mujore</string>
+  <string name="rotation_paused">Numri i skedarëve ra me më shumë se gjysmën. Fshirja automatike u pezullua.</string>
+  <string name="rotation_review">Shqyrto kopjet për fshirje</string>
+  <string name="rotation_resume">Fshi kopjet e listuara dhe vazhdo</string>
+  <string name="remote_trash">Koshi në server</string>
+  <string name="remote_recycle">Fshihi skedarët në server. Riktheji nga kjo pajisje.</string>
+  <string name="provider_disconnect">Shkëputja ndalon rifreskimin dhe ruan kopjet pa internet.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">គ្មានតម្លៃផ្ទៀងផ្ទាត់ ឬបញ្ជីផ្នែកទេ។ បើខ្វះផ្នែកចុងក្រោយ ឯកសារដែលបញ្ចូលគ្នាអាចមិនពេញលេញ។</string>
+  <string name="join_anyway">បញ្ចូលគ្នាដោយមិនផ្ទៀងផ្ទាត់</string>
+  <string name="archive_per_folder">ឯកសារ ZIP មួយសម្រាប់ថតនីមួយៗ</string>
+  <string name="share_again">ចែករំលែកឯកសារដែលខ្វះម្ដងទៀតពីកម្មវិធីដើម។</string>
+  <string name="row_height">កម្ពស់ជួរដេក</string>
+  <string name="folder_inherit">ប្រើទិដ្ឋភាពនេះក្នុងថតរង</string>
+  <string name="folder_omit">លាក់តែក្នុង FenoX</string>
+  <string name="dual_flip">ប្ដូរទីតាំងផ្ទាំងទាំងពីរ</string>
+</resources>

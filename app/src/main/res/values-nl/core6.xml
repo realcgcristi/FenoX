@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Er is geen controlesom of lijst met delen. Als het laatste deel ontbreekt, kan het samengevoegde bestand onvolledig zijn.</string>
+  <string name="join_anyway">Samenvoegen zonder controle</string>
+  <string name="archive_per_folder">Eén ZIP per map</string>
+  <string name="share_again">Deel de ontbrekende bestanden opnieuw vanuit de oorspronkelijke app.</string>
+  <string name="row_height">Rijhoogte</string>
+  <string name="folder_inherit">Deze weergave gebruiken in submappen</string>
+  <string name="folder_omit">Alleen verbergen in FenoX</string>
+  <string name="dual_flip">Deelvensters omwisselen</string>
+</resources>

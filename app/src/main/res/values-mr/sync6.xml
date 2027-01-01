@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">मूळ खात्याने कनेक्ट करा.</string>
+  <string name="offline_relink">जुनी प्रत या खात्याशी जोडा किंवा नवीन नाव निवडा.</string>
+  <string name="offline_manage">ऑफलाइन फोल्डर</string>
+  <string name="offline_all">सर्व जोडलेले फोल्डर रिफ्रेश करा</string>
+  <string name="nas_recover">गंतव्यस्थानी फाइल नसल्यासच पडताळलेली मागील आवृत्ती परत मिळवा.</string>
+  <string name="nas_keep">फाइल्स तशाच ठेवा</string>
+  <string name="export_incomplete">गंतव्यस्थानी अपूर्ण प्रत आहे का ते तपासा.</string>
+  <string name="trash_partial">हटवण्यात व्यत्यय आला. फक्त उरलेल्या फाइल्स परत मिळवता येतील.</string>
+  <string name="sync_age">कमाल वय (दिवस)</string>
+  <string name="sync_filter_hint">एका जरी प्रतीने मर्यादा ओलांडली तरी दोन्ही वगळा.</string>
+  <string name="sync_filtered">वगळलेल्या · %1$d</string>
+  <string name="recovery_export">पुनर्प्राप्ती सूची निर्यात करा</string>
+  <string name="recovery_open">पुनर्प्राप्ती सूचीतून परत मिळवा</string>
+  <string name="recovery_source">“%1$s” असलेला बॅकअप फोल्डर निवडा.</string>
+  <string name="recovery_new">नवीन फोल्डरमध्ये परत मिळवा</string>
+  <string name="rotation_keep">4 साप्ताहिक आणि 12 मासिक बॅकअप ठेवा</string>
+  <string name="rotation_paused">फाइल्सची संख्या निम्म्याहून अधिक घटली. आपोआप हटवणे थांबवले आहे.</string>
+  <string name="rotation_review">हटवायचे बॅकअप तपासा</string>
+  <string name="rotation_resume">सूचीतील बॅकअप हटवून पुन्हा सुरू करा</string>
+  <string name="remote_trash">रिमोट कचरापेटी</string>
+  <string name="remote_recycle">या फाइल्स सर्व्हरवर लपवा. त्या या डिव्हाइसवरून परत मिळवा.</string>
+  <string name="provider_disconnect">कनेक्शन तोडल्यास रिफ्रेश थांबेल आणि ऑफलाइन प्रती राहतील.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">ਕੋਈ ਚੈੱਕਸਮ ਜਾਂ ਹਿੱਸਿਆਂ ਦੀ ਸੂਚੀ ਨਹੀਂ ਹੈ। ਜੇ ਆਖ਼ਰੀ ਹਿੱਸਾ ਗੁੰਮ ਹੋਵੇ ਤਾਂ ਜੋੜੀ ਗਈ ਫ਼ਾਈਲ ਅਧੂਰੀ ਰਹਿ ਸਕਦੀ ਹੈ।</string>
+  <string name="join_anyway">ਬਿਨਾਂ ਤਸਦੀਕ ਕੀਤੇ ਜੋੜੋ</string>
+  <string name="archive_per_folder">ਹਰ ਫੋਲਡਰ ਲਈ ਇੱਕ ZIP</string>
+  <string name="share_again">ਗੁੰਮ ਫ਼ਾਈਲਾਂ ਨੂੰ ਮੂਲ ਐਪ ਤੋਂ ਮੁੜ ਸਾਂਝਾ ਕਰੋ।</string>
+  <string name="row_height">ਕਤਾਰ ਦੀ ਉਚਾਈ</string>
+  <string name="folder_inherit">ਸਬਫੋਲਡਰਾਂ ਵਿੱਚ ਵੀ ਇਹੀ ਝਲਕ ਵਰਤੋ</string>
+  <string name="folder_omit">ਸਿਰਫ਼ FenoX ਵਿੱਚ ਲੁਕਾਓ</string>
+  <string name="dual_flip">ਪੈਨਲਾਂ ਦੀ ਥਾਂ ਬਦਲੋ</string>
+</resources>

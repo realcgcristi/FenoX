@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Conéctate coa conta orixinal.</string>
+  <string name="offline_relink">Vincula unha copia anterior a esta conta ou escolle outro nome.</string>
+  <string name="offline_manage">Cartafoles sen conexión</string>
+  <string name="offline_all">Actualizar todos os cartafoles conectados</string>
+  <string name="nas_recover">Restaurar a versión anterior verificada só se falta o ficheiro de destino.</string>
+  <string name="nas_keep">Deixar os ficheiros intactos</string>
+  <string name="export_incomplete">Comproba se hai unha copia incompleta no destino.</string>
+  <string name="trash_partial">Eliminación interrompida. Só se poden restaurar os ficheiros restantes.</string>
+  <string name="sync_age">Antigüidade máxima (días)</string>
+  <string name="sync_filter_hint">Omitir ambas as copias se unha supera un límite.</string>
+  <string name="sync_filtered">Excluídos · %1$d</string>
+  <string name="recovery_export">Exportar lista de recuperación</string>
+  <string name="recovery_open">Restaurar desde unha lista</string>
+  <string name="recovery_source">Escolle o cartafol de copias de seguridade que contén “%1$s”.</string>
+  <string name="recovery_new">Restaurar nun cartafol novo</string>
+  <string name="rotation_keep">Gardar 4 copias semanais e 12 mensuais</string>
+  <string name="rotation_paused">O número de ficheiros baixou a menos da metade. Eliminación automática en pausa.</string>
+  <string name="rotation_review">Revisar as copias que se eliminarán</string>
+  <string name="rotation_resume">Eliminar as copias indicadas e retomar</string>
+  <string name="remote_trash">Papeleira remota</string>
+  <string name="remote_recycle">Agocha os ficheiros no servidor. Restáuraos desde este dispositivo.</string>
+  <string name="provider_disconnect">A desconexión detén as actualizacións e conserva as copias sen conexión.</string>
+</resources>

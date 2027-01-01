@@ -1,0 +1,3 @@
+<resources>
+  <string name="pair_review">除非你选择操作，否则会跳过移动和冲突项。被替换的文件会移到回收站。</string>
+</resources>

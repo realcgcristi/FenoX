@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Xhuma nge-akhawunti yokuqala.</string>
+  <string name="offline_relink">Xhumanisa ikhophi endala nale akhawunti noma khetha igama elisha.</string>
+  <string name="offline_manage">Amafolda angaxhunyiwe ku-inthanethi</string>
+  <string name="offline_all">Vuselela wonke amafolda axhunyiwe</string>
+  <string name="nas_recover">Buyisela inguqulo yangaphambilini eqinisekisiwe kuphela uma ifayela eliqondiwe lingekho.</string>
+  <string name="nas_keep">Shiya amafayela enjalo</string>
+  <string name="export_incomplete">Hlola ukuthi ayikho yini ikhophi engaphelele lapho kuyiwa khona.</string>
+  <string name="trash_partial">Ukususa kuphazamisekile. Kungabuyiselwa kuphela amafayela asele.</string>
+  <string name="sync_age">Ubudala obukhulu (izinsuku)</string>
+  <string name="sync_filter_hint">Yeqa womabili amakhophi uma elilodwa leqa umkhawulo.</string>
+  <string name="sync_filtered">Okukhishiwe · %1$d</string>
+  <string name="recovery_export">Khipha uhlu lokutakula</string>
+  <string name="recovery_open">Buyisela kusuka ohlwini</string>
+  <string name="recovery_source">Khetha ifolda yesipele equkethe “%1$s”.</string>
+  <string name="recovery_new">Buyisela kufolda entsha</string>
+  <string name="rotation_keep">Gcina izipele ezi-4 zamasonto nezingu-12 zezinyanga</string>
+  <string name="rotation_paused">Inani lamafayela lehle ngaphezu kwesigamu. Ukususa okuzenzakalelayo kumisiwe.</string>
+  <string name="rotation_review">Buyekeza izipele ezizosuswa</string>
+  <string name="rotation_resume">Susa izipele ezisohlwini bese uqhubeka</string>
+  <string name="remote_trash">Umgqomo wesiphakeli</string>
+  <string name="remote_recycle">Fihla la mafayela kuseva. Wabuyisele kule divayisi.</string>
+  <string name="provider_disconnect">Ukunqamula kumisa ukuvuselela futhi kugcina amakhophi angaxhunyiwe.</string>
+</resources>

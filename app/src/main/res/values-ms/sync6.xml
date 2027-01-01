@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Sambung dengan akaun asal.</string>
+  <string name="offline_relink">Pautkan salinan lama ke akaun ini atau pilih nama baharu.</string>
+  <string name="offline_manage">Folder luar talian</string>
+  <string name="offline_all">Muat semula semua folder yang disambungkan</string>
+  <string name="nas_recover">Pulihkan versi terdahulu yang disahkan hanya jika fail destinasi tiada.</string>
+  <string name="nas_keep">Kekalkan fail tanpa perubahan</string>
+  <string name="export_incomplete">Semak sama ada salinan di destinasi tidak lengkap.</string>
+  <string name="trash_partial">Pemadaman terganggu. Hanya fail yang tinggal boleh dipulihkan.</string>
+  <string name="sync_age">Usia maksimum (hari)</string>
+  <string name="sync_filter_hint">Langkau kedua-dua salinan jika satu melebihi had.</string>
+  <string name="sync_filtered">Dikecualikan · %1$d</string>
+  <string name="recovery_export">Eksport senarai pemulihan</string>
+  <string name="recovery_open">Pulihkan daripada senarai</string>
+  <string name="recovery_source">Pilih folder sandaran yang mengandungi “%1$s”.</string>
+  <string name="recovery_new">Pulihkan ke folder baharu</string>
+  <string name="rotation_keep">Simpan 4 sandaran mingguan dan 12 bulanan</string>
+  <string name="rotation_paused">Bilangan fail berkurang lebih separuh. Pemadaman automatik dijeda.</string>
+  <string name="rotation_review">Semak sandaran untuk dipadam</string>
+  <string name="rotation_resume">Padam sandaran dalam senarai dan sambung</string>
+  <string name="remote_trash">Sampah pelayan</string>
+  <string name="remote_recycle">Sembunyikan fail pada pelayan. Pulihkan daripada peranti ini.</string>
+  <string name="provider_disconnect">Pemutusan sambungan menghentikan muat semula dan mengekalkan salinan luar talian.</string>
+</resources>

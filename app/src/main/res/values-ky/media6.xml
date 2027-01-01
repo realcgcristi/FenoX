@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Формулаларды электрондук жадыбал колдонмосунда кайра эсептеңиз.</string>
+    <string name="media_masks">1 000ге чейин дал келүү. Сканерленген барактарды жана орду белгисиз текстти кол менен текшериңиз.</string>
+    <string name="media_interleave">Сканерленген барактарды кезектештирүү</string>
+    <string name="media_linear">Убакыт сызыктуу өзгөрөт. Кесилген жана кабатталган жерлерди текшериңиз.</string>
+    <string name="media_motion">Кыймылдуу сүрөт</string>
+    <string name="media_motion_hint">Түзөтүлгөн сүрөттөрдө видео жана үн жоголот.</string>
+    <string name="media_soft">Так четтери аз камера сүрөттөрү</string>
+    <string name="media_unsupported">Колдоого алынбаган текшерүү суммасы</string>
+    <string name="media_gap">GPX чекиттеринин эң чоң аралыгы</string>
+    <string name="media_gps">GPS координаттарын көчүрмөлөргө жазуу</string>
+    <string name="media_notes">Окуудагы эскертмелер</string>
+    <string name="media_align">Барактардын дал келишин кол менен текшериңиз.</string>
+</resources>

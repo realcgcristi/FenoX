@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">請使用原有帳戶連線。</string>
+  <string name="offline_relink">將較舊的副本連結至此帳戶，或選擇新名稱。</string>
+  <string name="offline_manage">離線資料夾</string>
+  <string name="offline_all">重新整理所有已連線的資料夾</string>
+  <string name="nas_recover">只在目的地沒有該檔案時還原已驗證的舊版本。</string>
+  <string name="nas_keep">保留檔案原狀</string>
+  <string name="export_incomplete">請檢查目的地是否有不完整的副本。</string>
+  <string name="trash_partial">刪除程序中斷。只能還原餘下的檔案。</string>
+  <string name="sync_age">檔案最長日數</string>
+  <string name="sync_filter_hint">如任何一份副本超出限制，便略過兩份副本。</string>
+  <string name="sync_filtered">已排除 · %1$d</string>
+  <string name="recovery_export">匯出還原清單</string>
+  <string name="recovery_open">從清單還原</string>
+  <string name="recovery_source">請選取包含“%1$s”的備份資料夾。</string>
+  <string name="recovery_new">還原至新資料夾</string>
+  <string name="rotation_keep">保留 4 份每週備份及 12 份每月備份</string>
+  <string name="rotation_paused">檔案數量減少超過一半，已暫停自動刪除。</string>
+  <string name="rotation_review">檢視要刪除的備份</string>
+  <string name="rotation_resume">刪除列出的備份並繼續</string>
+  <string name="remote_trash">遠端垃圾桶</string>
+  <string name="remote_recycle">在伺服器上隱藏這些檔案，可從此裝置還原。</string>
+  <string name="provider_disconnect">中斷連線後會停止重新整理並保留離線副本。</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">บันทึกข้อความที่แนบมาเป็นโน้ต</string>
+  <string name="share_zip">แชร์เป็นไฟล์ ZIP</string>
+  <string name="share_zip_note">ระบบจะเริ่มลบไฟล์ ZIP โดยอัตโนมัติหลังจาก 24 ชั่วโมง</string>
+  <string name="widget_collection">คอลเล็กชันที่อัปเดตอัตโนมัติ</string>
+  <string name="widget_names">แสดงชื่อไฟล์บนหน้าจอหลัก</string>
+</resources>

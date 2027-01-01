@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Ілеспе мәтінді жазба ретінде сақтау</string>
+  <string name="share_zip">ZIP ретінде бөлісу</string>
+  <string name="share_zip_note">ZIP файлын автоматты түрде жою 24 сағаттан кейін басталады.</string>
+  <string name="widget_collection">Жаңартылатын жинақ</string>
+  <string name="widget_names">Басты экранда файл атауларын көрсету</string>
+</resources>

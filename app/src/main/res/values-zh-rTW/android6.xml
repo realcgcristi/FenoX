@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">將隨附文字儲存為筆記</string>
+  <string name="share_zip">以 ZIP 格式分享</string>
+  <string name="share_zip_note">24 小時後開始自動清理 ZIP 檔案。</string>
+  <string name="widget_collection">動態集合</string>
+  <string name="widget_names">在主畫面顯示檔名</string>
+</resources>

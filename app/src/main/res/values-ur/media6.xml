@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">اسپریڈشیٹ ایپ میں فارمولوں کا دوبارہ حساب لگائیں۔</string>
+    <string name="media_masks">زیادہ سے زیادہ 1,000 مماثلتیں۔ اسکین اور مقام کی معلومات کے بغیر متن خود چیک کریں۔</string>
+    <string name="media_interleave">اسکین شدہ صفحات باری باری جوڑیں</string>
+    <string name="media_linear">وقت میں یکساں شرح سے تبدیلی۔ کٹے ہوئے اور ایک دوسرے پر آنے والے حصے چیک کریں۔</string>
+    <string name="media_motion">متحرک تصویر</string>
+    <string name="media_motion_hint">ترمیم شدہ تصاویر میں ویڈیو اور آڈیو نہیں رہیں گے۔</string>
+    <string name="media_soft">کیمرے کی ایسی تصاویر جن میں واضح کنارے کم ہیں</string>
+    <string name="media_unsupported">چیک سم تعاون یافتہ نہیں</string>
+    <string name="media_gap">GPX نقاط کے درمیان زیادہ سے زیادہ وقفہ</string>
+    <string name="media_gps">کاپیوں میں GPS کے نقاط لکھیں</string>
+    <string name="media_notes">مطالعے کے نوٹس</string>
+    <string name="media_align">صفحات کی مطابقت خود چیک کریں۔</string>
+</resources>

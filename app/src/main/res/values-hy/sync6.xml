@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Միացեք սկզբնական հաշվով։</string>
+  <string name="offline_relink">Հին պատճենը կապեք այս հաշվին կամ նոր անուն ընտրեք։</string>
+  <string name="offline_manage">Անցանց պանակներ</string>
+  <string name="offline_all">Թարմացնել բոլոր միացված պանակները</string>
+  <string name="nas_recover">Վերականգնել ստուգված նախորդ տարբերակը միայն եթե նպատակակետում ֆայլը բացակայում է։</string>
+  <string name="nas_keep">Ֆայլերը թողնել անփոփոխ</string>
+  <string name="export_incomplete">Ստուգեք՝ արդյոք նպատակակետում թերի պատճեն կա։</string>
+  <string name="trash_partial">Ջնջումն ընդհատվեց։ Կարելի է վերականգնել միայն մնացած ֆայլերը։</string>
+  <string name="sync_age">Առավելագույն ժամկետը (օր)</string>
+  <string name="sync_filter_hint">Բաց թողնել երկու պատճենն էլ, եթե մեկը գերազանցում է սահմանը։</string>
+  <string name="sync_filtered">Բացառված · %1$d</string>
+  <string name="recovery_export">Արտահանել վերականգնման ցանկը</string>
+  <string name="recovery_open">Վերականգնել ցանկից</string>
+  <string name="recovery_source">Ընտրեք “%1$s” պարունակող պահուստային պանակը։</string>
+  <string name="recovery_new">Վերականգնել նոր պանակում</string>
+  <string name="rotation_keep">Պահել 4 շաբաթական և 12 ամսական պատճեն</string>
+  <string name="rotation_paused">Ֆայլերի թիվը նվազել է կեսից ավելի։ Ինքնաշխատ ջնջումը դադարեցվել է։</string>
+  <string name="rotation_review">Դիտել ջնջվող պատճենները</string>
+  <string name="rotation_resume">Ջնջել նշված պատճենները և շարունակել</string>
+  <string name="remote_trash">Սերվերի աղբարկղ</string>
+  <string name="remote_recycle">Թաքցրեք ֆայլերը սերվերում։ Վերականգնեք դրանք այս սարքից։</string>
+  <string name="provider_disconnect">Անջատելիս թարմացումները դադարում են, անցանց պատճենները պահպանվում են։</string>
+</resources>

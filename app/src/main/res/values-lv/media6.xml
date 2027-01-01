@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Pārrēķiniet formulas izklājlapu lietotnē.</string>
+    <string name="media_masks">Līdz 1000 atbilstībām. Skenējumus un tekstu bez pozīcijas datiem pārbaudiet manuāli.</string>
+    <string name="media_interleave">Sakārtot skenējumus pamīšus</string>
+    <string name="media_linear">Lineāra laika korekcija. Pārbaudiet griezumus un pārklāšanos.</string>
+    <string name="media_motion">Kustīgs fotoattēls</string>
+    <string name="media_motion_hint">Rediģētos fotoattēlos zūd video un skaņa.</string>
+    <string name="media_soft">Kameras fotoattēli ar nedaudzām asām kontūrām</string>
+    <string name="media_unsupported">Neatbalstīta kontrolsumma</string>
+    <string name="media_gap">Maksimālā atstarpe starp GPX punktiem</string>
+    <string name="media_gps">Ierakstīt GPS koordinātas kopijās</string>
+    <string name="media_notes">Lasīšanas piezīmes</string>
+    <string name="media_align">Manuāli pārbaudiet lapu atbilstību.</string>
+</resources>

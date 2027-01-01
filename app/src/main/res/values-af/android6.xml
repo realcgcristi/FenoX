@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Stoor die meegaande teks as ’n nota</string>
+  <string name="share_zip">Deel as ZIP</string>
+  <string name="share_zip_note">Die ZIP-lêer word ná 24 uur outomaties opgeruim.</string>
+  <string name="widget_collection">Lewendige versameling</string>
+  <string name="widget_names">Wys lêername op die tuisskerm</string>
+</resources>

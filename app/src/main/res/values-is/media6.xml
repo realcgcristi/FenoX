@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Endurreiknaðu formúlur í töflureikni.</string>
+    <string name="media_masks">Allt að 1.000 samsvaranir. Farðu handvirkt yfir skannaðar síður og texta án staðsetningar.</string>
+    <string name="media_interleave">Flétta skönnuðum síðum saman</string>
+    <string name="media_linear">Línuleg tímastilling. Athugaðu klippingar og skörun.</string>
+    <string name="media_motion">Hreyfimynd</string>
+    <string name="media_motion_hint">Myndskeið og hljóð tapast þegar myndum er breytt.</string>
+    <string name="media_soft">Myndir úr myndavél með fáum skörpum brúnum</string>
+    <string name="media_unsupported">Óstudd gátsumma</string>
+    <string name="media_gap">Hámarksbil milli GPX-punkta</string>
+    <string name="media_gps">Skrifa GPS-hnit í afrit</string>
+    <string name="media_notes">Lestrarglósur</string>
+    <string name="media_align">Athugaðu handvirkt hvort síðurnar passi saman.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Хяналтын нийлбэр болон хэсгүүдийн жагсаалт алга. Сүүлийн хэсэг дутуу бол нэгтгэсэн файл бүрэн бус байж магадгүй.</string>
+  <string name="join_anyway">Шалгахгүйгээр нэгтгэх</string>
+  <string name="archive_per_folder">Хавтас бүрд нэг ZIP файл</string>
+  <string name="share_again">Дутуу файлуудыг эх аппаас дахин хуваалцана уу.</string>
+  <string name="row_height">Мөрийн өндөр</string>
+  <string name="folder_inherit">Дэд хавтаснуудад энэ харагдацыг ашиглах</string>
+  <string name="folder_omit">Зөвхөн FenoX дотор нуух</string>
+  <string name="dual_flip">Самбаруудын байрыг солих</string>
+</resources>

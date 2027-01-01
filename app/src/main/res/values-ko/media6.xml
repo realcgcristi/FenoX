@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">스프레드시트 앱에서 수식을 다시 계산하세요.</string>
+    <string name="media_masks">최대 1,000개까지 일치합니다. 스캔본과 위치 정보가 없는 텍스트는 직접 확인하세요.</string>
+    <string name="media_interleave">스캔한 페이지 번갈아 합치기</string>
+    <string name="media_linear">시간을 선형으로 조정합니다. 잘린 부분과 겹치는 부분을 확인하세요.</string>
+    <string name="media_motion">모션 포토</string>
+    <string name="media_motion_hint">사진을 편집하면 동영상과 소리가 사라집니다.</string>
+    <string name="media_soft">선명한 윤곽이 적은 카메라 사진</string>
+    <string name="media_unsupported">지원되지 않는 체크섬</string>
+    <string name="media_gap">GPX 지점 사이의 최대 간격</string>
+    <string name="media_gps">사본에 GPS 좌표 기록</string>
+    <string name="media_notes">독서 메모</string>
+    <string name="media_align">페이지가 올바르게 연결되었는지 직접 확인하세요.</string>
+</resources>

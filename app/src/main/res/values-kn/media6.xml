@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಸೂತ್ರಗಳನ್ನು ಮರುಲೆಕ್ಕ ಹಾಕಿ.</string>
+    <string name="media_masks">ಗರಿಷ್ಠ 1,000 ಹೊಂದಾಣಿಕೆಗಳು. ಸ್ಕ್ಯಾನ್‌ಗಳು ಮತ್ತು ಸ್ಥಾನದ ಮಾಹಿತಿಯಿಲ್ಲದ ಪಠ್ಯವನ್ನು ಕೈಯಾರೆ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="media_interleave">ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಪುಟಗಳನ್ನು ಪರ್ಯಾಯವಾಗಿ ಜೋಡಿಸಿ</string>
+    <string name="media_linear">ರೇಖೀಯ ಸಮಯ ಹೊಂದಾಣಿಕೆ. ಕತ್ತರಿಸಿದ ಮತ್ತು ಅತಿಕ್ರಮಿಸಿದ ಭಾಗಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="media_motion">ಚಲಿಸುವ ಫೋಟೋ</string>
+    <string name="media_motion_hint">ಎಡಿಟ್ ಮಾಡಿದ ಫೋಟೋಗಳಲ್ಲಿ ವೀಡಿಯೊ ಮತ್ತು ಆಡಿಯೊ ಇರುವುದಿಲ್ಲ.</string>
+    <string name="media_soft">ಸ್ಪಷ್ಟ ಅಂಚುಗಳು ಕಡಿಮೆ ಇರುವ ಕ್ಯಾಮರಾ ಫೋಟೋಗಳು</string>
+    <string name="media_unsupported">ಚೆಕ್‌ಸಮ್ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ</string>
+    <string name="media_gap">GPX ಬಿಂದುಗಳ ನಡುವಿನ ಗರಿಷ್ಠ ಅಂತರ</string>
+    <string name="media_gps">ಪ್ರತಿಗಳಿಗೆ GPS ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಬರೆಯಿರಿ</string>
+    <string name="media_notes">ಓದಿನ ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="media_align">ಪುಟಗಳ ಹೊಂದಾಣಿಕೆಯನ್ನು ಕೈಯಾರೆ ಪರಿಶೀಲಿಸಿ.</string>
+</resources>

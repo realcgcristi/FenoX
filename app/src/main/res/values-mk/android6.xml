@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Зачувај го придружниот текст како белешка</string>
+  <string name="share_zip">Сподели како ZIP</string>
+  <string name="share_zip_note">Автоматското бришење на ZIP-датотеката започнува по 24 часа.</string>
+  <string name="widget_collection">Збирка што се ажурира</string>
+  <string name="widget_names">Прикажи ги имињата на датотеките на почетниот екран</string>
+</resources>

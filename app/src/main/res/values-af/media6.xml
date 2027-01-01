@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Herbereken formules in ’n sigbladprogram.</string>
+    <string name="media_masks">Tot 1 000 treffers. Gaan skanderings en teks sonder posisies self na.</string>
+    <string name="media_interleave">Vleg skanderings ineen</string>
+    <string name="media_linear">Lineêre tydsberekening. Kyk vir snitte en oorvleuelings.</string>
+    <string name="media_motion">Bewegingsfoto</string>
+    <string name="media_motion_hint">Geredigeerde foto’s verloor video en klank.</string>
+    <string name="media_soft">Kamerafoto’s met min skerp rande</string>
+    <string name="media_unsupported">Kontrolesom word nie ondersteun nie</string>
+    <string name="media_gap">Maksimum gaping tussen GPX-punte</string>
+    <string name="media_gps">Skryf GPS-koördinate na kopieë</string>
+    <string name="media_notes">Leesnotas</string>
+    <string name="media_align">Kontroleer bladsybelyning self.</string>
+</resources>

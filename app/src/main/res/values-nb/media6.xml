@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Beregn formlene på nytt i et regnearkprogram.</string>
+    <string name="media_masks">Opptil 1 000 treff. Kontroller skannede sider og tekst uten posisjonsdata manuelt.</string>
+    <string name="media_interleave">Flett skannede sider vekselvis</string>
+    <string name="media_linear">Lineær tidsjustering. Se etter kutt og overlappinger.</string>
+    <string name="media_motion">Bevegelsesbilde</string>
+    <string name="media_motion_hint">Redigerte bilder mister video og lyd.</string>
+    <string name="media_soft">Kamerabilder med få skarpe kanter</string>
+    <string name="media_unsupported">Kontrollsummen støttes ikke</string>
+    <string name="media_gap">Maksimal avstand mellom GPX-punkter</string>
+    <string name="media_gps">Skriv GPS-koordinater til kopier</string>
+    <string name="media_notes">Lesenotater</string>
+    <string name="media_align">Kontroller manuelt at sidene samsvarer.</string>
+</resources>

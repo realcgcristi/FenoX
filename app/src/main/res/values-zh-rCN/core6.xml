@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">没有校验和或分卷列表。如果缺少最后一个分卷，合并后的文件可能不完整。</string>
+  <string name="join_anyway">不验证直接合并</string>
+  <string name="archive_per_folder">每个文件夹单独压缩为 ZIP</string>
+  <string name="share_again">请从原应用重新分享缺失的文件。</string>
+  <string name="row_height">行高</string>
+  <string name="folder_inherit">将此视图应用于子文件夹</string>
+  <string name="folder_omit">仅在 FenoX 中隐藏</string>
+  <string name="dual_flip">交换窗格位置</string>
+</resources>

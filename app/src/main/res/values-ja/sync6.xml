@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">元のアカウントで接続してください。</string>
+  <string name="offline_relink">以前のコピーをこのアカウントに関連付けるか、新しい名前を選んでください。</string>
+  <string name="offline_manage">オフラインフォルダ</string>
+  <string name="offline_all">接続中の全フォルダを更新</string>
+  <string name="nas_recover">保存先にファイルがない場合のみ、確認済みの旧版を復元します。</string>
+  <string name="nas_keep">ファイルを変更しない</string>
+  <string name="export_incomplete">保存先に不完全なコピーがないか確認してください。</string>
+  <string name="trash_partial">削除が中断されました。残っているファイルのみ復元できます。</string>
+  <string name="sync_age">経過日数の上限</string>
+  <string name="sync_filter_hint">一方でも制限を超えた場合は両方をスキップします。</string>
+  <string name="sync_filtered">除外 · %1$d</string>
+  <string name="recovery_export">復元リストを書き出す</string>
+  <string name="recovery_open">リストから復元</string>
+  <string name="recovery_source">“%1$s” があるバックアップフォルダを選んでください。</string>
+  <string name="recovery_new">新しいフォルダに復元</string>
+  <string name="rotation_keep">週ごとに4件、月ごとに12件のバックアップを保持</string>
+  <string name="rotation_paused">ファイル数が半分未満になったため、自動削除を一時停止しました。</string>
+  <string name="rotation_review">削除するバックアップを確認</string>
+  <string name="rotation_resume">一覧のバックアップを削除して再開</string>
+  <string name="remote_trash">サーバーのゴミ箱</string>
+  <string name="remote_recycle">サーバー上でファイルを非表示にします。この端末から復元できます。</string>
+  <string name="provider_disconnect">切断すると更新が停止し、オフラインのコピーは残ります。</string>
+</resources>

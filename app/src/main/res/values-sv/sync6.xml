@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Anslut med det ursprungliga kontot.</string>
+  <string name="offline_relink">Koppla en äldre kopia till kontot eller välj ett nytt namn.</string>
+  <string name="offline_manage">Offlinemappar</string>
+  <string name="offline_all">Uppdatera alla anslutna mappar</string>
+  <string name="nas_recover">Återställ den verifierade tidigare versionen endast om målfilen saknas.</string>
+  <string name="nas_keep">Lämna filerna oförändrade</string>
+  <string name="export_incomplete">Kontrollera om kopian på målet är ofullständig.</string>
+  <string name="trash_partial">Raderingen avbröts. Bara kvarvarande filer kan återställas.</string>
+  <string name="sync_age">Högsta ålder (dagar)</string>
+  <string name="sync_filter_hint">Hoppa över båda kopiorna om någon överskrider en gräns.</string>
+  <string name="sync_filtered">Undantagna · %1$d</string>
+  <string name="recovery_export">Exportera återställningslista</string>
+  <string name="recovery_open">Återställ från en lista</string>
+  <string name="recovery_source">Välj säkerhetskopians mapp som innehåller “%1$s”.</string>
+  <string name="recovery_new">Återställ i en ny mapp</string>
+  <string name="rotation_keep">Behåll 4 veckokopior och 12 månadskopior</string>
+  <string name="rotation_paused">Antalet filer har mer än halverats. Automatisk radering har pausats.</string>
+  <string name="rotation_review">Granska säkerhetskopior för radering</string>
+  <string name="rotation_resume">Radera listade säkerhetskopior och fortsätt</string>
+  <string name="remote_trash">Papperskorg på servern</string>
+  <string name="remote_recycle">Dölj filerna på servern. Återställ dem från den här enheten.</string>
+  <string name="provider_disconnect">Frånkoppling stoppar uppdateringar och behåller offlinekopior.</string>
+</resources>

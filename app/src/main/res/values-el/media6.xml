@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Υπολογίστε ξανά τους τύπους σε εφαρμογή υπολογιστικών φύλλων.</string>
+    <string name="media_masks">Έως 1.000 αντιστοιχίες. Ελέγξτε με μη αυτόματο τρόπο τις σαρώσεις και το κείμενο χωρίς στοιχεία θέσης.</string>
+    <string name="media_interleave">Εναλλάξ συνένωση σαρώσεων</string>
+    <string name="media_linear">Γραμμική προσαρμογή χρονισμού. Ελέγξτε για περικοπές και επικαλύψεις.</string>
+    <string name="media_motion">Κινούμενη φωτογραφία</string>
+    <string name="media_motion_hint">Οι επεξεργασμένες φωτογραφίες χάνουν το βίντεο και τον ήχο.</string>
+    <string name="media_soft">Λήψεις κάμερας με λίγα ευκρινή περιγράμματα</string>
+    <string name="media_unsupported">Μη υποστηριζόμενο άθροισμα ελέγχου</string>
+    <string name="media_gap">Μέγιστη απόσταση μεταξύ σημείων GPX</string>
+    <string name="media_gps">Εγγραφή συντεταγμένων GPS στα αντίγραφα</string>
+    <string name="media_notes">Σημειώσεις ανάγνωσης</string>
+    <string name="media_align">Ελέγξτε χειροκίνητα την αντιστοίχιση των σελίδων.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Gardar o texto adxunto como nota</string>
+  <string name="share_zip">Compartir como ZIP</string>
+  <string name="share_zip_note">O borrado automático do ZIP comeza ao cabo de 24 horas.</string>
+  <string name="widget_collection">Colección dinámica</string>
+  <string name="widget_names">Amosar os nomes dos ficheiros na pantalla de inicio</string>
+</resources>

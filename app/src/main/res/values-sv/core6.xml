@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Kontrollsumma och lista över delar saknas. Om den sista delen saknas kan den sammanfogade filen bli ofullständig.</string>
+  <string name="join_anyway">Sammanfoga utan kontroll</string>
+  <string name="archive_per_folder">En ZIP-fil per mapp</string>
+  <string name="share_again">Dela de saknade filerna igen från den ursprungliga appen.</string>
+  <string name="row_height">Radhöjd</string>
+  <string name="folder_inherit">Använd den här vyn i undermappar</string>
+  <string name="folder_omit">Dölj bara i FenoX</string>
+  <string name="dual_flip">Byt plats på panelerna</string>
+</resources>

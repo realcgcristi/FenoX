@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">સ્પ્રેડશીટ ઍપમાં ફૉર્મ્યુલાની ફરી ગણતરી કરો.</string>
+    <string name="media_masks">વધુમાં વધુ 1,000 મેળ. સ્કૅન અને સ્થાનની માહિતી વગરનું લખાણ જાતે તપાસો.</string>
+    <string name="media_interleave">સ્કૅન કરેલાં પેજ વારાફરતી ગોઠવો</string>
+    <string name="media_linear">સમયમાં રેખીય ફેરફાર. કાપેલા અને એકબીજા પર આવતાં ભાગો તપાસો.</string>
+    <string name="media_motion">ગતિશીલ ફોટો</string>
+    <string name="media_motion_hint">ફેરફાર કરેલા ફોટામાં વીડિયો અને ઑડિયો નહીં રહે.</string>
+    <string name="media_soft">ઓછી સ્પષ્ટ કિનારીઓવાળા કૅમેરા ફોટા</string>
+    <string name="media_unsupported">ચેકસમ માટે સપોર્ટ નથી</string>
+    <string name="media_gap">GPX બિંદુઓ વચ્ચે મહત્તમ અંતર</string>
+    <string name="media_gps">કૉપીઓમાં GPS નિર્દેશાંકો લખો</string>
+    <string name="media_notes">વાંચનની નોંધો</string>
+    <string name="media_align">પેજનો મેળ જાતે તપાસો.</string>
+</resources>

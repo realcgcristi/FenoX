@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Nu există o sumă de control sau o listă a părților. Dacă lipsește ultima parte, fișierul rezultat poate fi incomplet.</string>
+  <string name="join_anyway">Unește fără verificare</string>
+  <string name="archive_per_folder">Câte o arhivă ZIP pentru fiecare dosar</string>
+  <string name="share_again">Distribuie din nou fișierele lipsă din aplicația de origine.</string>
+  <string name="row_height">Înălțimea rândului</string>
+  <string name="folder_inherit">Folosește această vizualizare în subdosare</string>
+  <string name="folder_omit">Ascunde doar în FenoX</string>
+  <string name="dual_flip">Inversează panourile</string>
+</resources>

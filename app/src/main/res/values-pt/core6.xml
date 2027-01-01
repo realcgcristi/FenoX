@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Não há soma de verificação nem lista de partes. Se a última parte estiver faltando, o arquivo resultante poderá ficar incompleto.</string>
+  <string name="join_anyway">Juntar sem verificar</string>
+  <string name="archive_per_folder">Um ZIP por pasta</string>
+  <string name="share_again">Compartilhe os arquivos que faltam novamente pelo app de origem.</string>
+  <string name="row_height">Altura da linha</string>
+  <string name="folder_inherit">Usar esta visualização nas subpastas</string>
+  <string name="folder_omit">Ocultar apenas no FenoX</string>
+  <string name="dual_flip">Trocar painéis de posição</string>
+</resources>

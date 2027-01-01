@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Dastlabki hisob bilan ulaning.</string>
+  <string name="offline_relink">Eski nusxani shu hisobga ulang yoki yangi nom tanlang.</string>
+  <string name="offline_manage">Oflayn jildlar</string>
+  <string name="offline_all">Barcha ulangan jildlarni yangilash</string>
+  <string name="nas_recover">Manzilda fayl yo‘q bo‘lsagina tekshirilgan oldingi versiyani tiklash.</string>
+  <string name="nas_keep">Fayllarni o‘zgartirmaslik</string>
+  <string name="export_incomplete">Manzilda chala nusxa borligini tekshiring.</string>
+  <string name="trash_partial">O‘chirish uzildi. Faqat qolgan fayllarni tiklash mumkin.</string>
+  <string name="sync_age">Maksimal muddat (kun)</string>
+  <string name="sync_filter_hint">Biri chegaradan oshsa, ikkala nusxani ham o‘tkazib yuborish.</string>
+  <string name="sync_filtered">Istisnolar · %1$d</string>
+  <string name="recovery_export">Tiklash ro‘yxatini eksport qilish</string>
+  <string name="recovery_open">Ro‘yxatdan tiklash</string>
+  <string name="recovery_source">“%1$s” joylashgan zaxira jildini tanlang.</string>
+  <string name="recovery_new">Yangi jildga tiklash</string>
+  <string name="rotation_keep">4 ta haftalik va 12 ta oylik zaxira nusxasini saqlash</string>
+  <string name="rotation_paused">Fayllar soni yarmidan ko‘proqqa kamaydi. Avtomatik o‘chirish pauzada.</string>
+  <string name="rotation_review">O‘chiriladigan nusxalarni ko‘rish</string>
+  <string name="rotation_resume">Ro‘yxatdagi nusxalarni o‘chirish va davom etish</string>
+  <string name="remote_trash">Server savati</string>
+  <string name="remote_recycle">Fayllarni serverda yashiring. Shu qurilmadan tiklang.</string>
+  <string name="provider_disconnect">Uzilganda yangilanish to‘xtaydi, oflayn nusxalar saqlanadi.</string>
+</resources>

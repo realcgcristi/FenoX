@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Engin gátsumma eða listi yfir hluta er til staðar. Ef síðasta hlutann vantar gæti sameinaða skráin verið ófullgerð.</string>
+  <string name="join_anyway">Sameina án staðfestingar</string>
+  <string name="archive_per_folder">Ein ZIP-skrá fyrir hverja möppu</string>
+  <string name="share_again">Deildu skránum sem vantar aftur úr upprunalega forritinu.</string>
+  <string name="row_height">Hæð raðar</string>
+  <string name="folder_inherit">Nota þessa sýn í undirmöppum</string>
+  <string name="folder_omit">Fela aðeins í FenoX</string>
+  <string name="dual_flip">Víxla gluggum</string>
+</resources>

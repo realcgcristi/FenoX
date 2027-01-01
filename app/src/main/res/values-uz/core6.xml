@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Nazorat yig‘indisi yoki qismlar ro‘yxati yo‘q. Oxirgi qism yetishmasa, birlashtirilgan fayl chala bo‘lishi mumkin.</string>
+  <string name="join_anyway">Tekshirmay birlashtirish</string>
+  <string name="archive_per_folder">Har bir jild uchun bitta ZIP</string>
+  <string name="share_again">Yetishmayotgan fayllarni dastlabki ilovadan qayta ulashing.</string>
+  <string name="row_height">Qator balandligi</string>
+  <string name="folder_inherit">Bu ko‘rinishni ichki jildlarda qo‘llash</string>
+  <string name="folder_omit">Faqat FenoX ichida yashirish</string>
+  <string name="dual_flip">Panellar o‘rnini almashtirish</string>
+</resources>

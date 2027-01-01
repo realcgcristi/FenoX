@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">I-save bilang tala ang kasamang text</string>
+  <string name="share_zip">Ibahagi bilang ZIP</string>
+  <string name="share_zip_note">Magsisimula ang awtomatikong pagbura ng ZIP pagkalipas ng 24 na oras.</string>
+  <string name="widget_collection">Koleksiyong kusang nag-a-update</string>
+  <string name="widget_names">Ipakita ang mga pangalan ng file sa home screen</string>
+</resources>

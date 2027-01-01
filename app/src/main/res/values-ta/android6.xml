@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">இணைக்கப்பட்ட உரையைக் குறிப்பாகச் சேமி</string>
+  <string name="share_zip">ZIP ஆகப் பகிர்</string>
+  <string name="share_zip_note">24 மணிநேரத்திற்குப் பிறகு ZIP கோப்பு தானாக நீக்கப்படத் தொடங்கும்.</string>
+  <string name="widget_collection">தானாகப் புதுப்பிக்கப்படும் தொகுப்பு</string>
+  <string name="widget_names">முகப்புத் திரையில் கோப்புப் பெயர்களைக் காட்டு</string>
+</resources>

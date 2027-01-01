@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Ni kontrolne vsote ali seznama delov. Če manjka zadnji del, je lahko združena datoteka nepopolna.</string>
+  <string name="join_anyway">Združi brez preverjanja</string>
+  <string name="archive_per_folder">En ZIP za vsako mapo</string>
+  <string name="share_again">Manjkajoče datoteke znova delite iz izvorne aplikacije.</string>
+  <string name="row_height">Višina vrstice</string>
+  <string name="folder_inherit">Uporabi ta pogled v podmapah</string>
+  <string name="folder_omit">Skrij samo v aplikaciji FenoX</string>
+  <string name="dual_flip">Zamenjaj podokni</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">ഒപ്പമുള്ള വാചകം കുറിപ്പായി സംരക്ഷിക്കുക</string>
+  <string name="share_zip">ZIP ആയി പങ്കിടുക</string>
+  <string name="share_zip_note">24 മണിക്കൂറിന് ശേഷം ZIP ഫയൽ സ്വയമേവ നീക്കം ചെയ്യാൻ തുടങ്ങും.</string>
+  <string name="widget_collection">സ്വയം പുതുക്കുന്ന ശേഖരം</string>
+  <string name="widget_names">ഹോം സ്‌ക്രീനിൽ ഫയലുകളുടെ പേരുകൾ കാണിക്കുക</string>
+</resources>

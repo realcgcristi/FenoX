@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Opret forbindelse med den oprindelige konto.</string>
+  <string name="offline_relink">Knyt en ældre kopi til denne konto, eller vælg et nyt navn.</string>
+  <string name="offline_manage">Offlinemapper</string>
+  <string name="offline_all">Opdater alle tilsluttede mapper</string>
+  <string name="nas_recover">Gendan kun den kontrollerede tidligere version, hvis målfilen mangler.</string>
+  <string name="nas_keep">Lad filerne være uændrede</string>
+  <string name="export_incomplete">Tjek destinationen for en ufuldstændig kopi.</string>
+  <string name="trash_partial">Sletning afbrudt. Kun resterende filer kan gendannes.</string>
+  <string name="sync_age">Maksimal alder (dage)</string>
+  <string name="sync_filter_hint">Spring begge kopier over, hvis én overskrider en grænse.</string>
+  <string name="sync_filtered">Udeladt · %1$d</string>
+  <string name="recovery_export">Eksportér gendannelsesliste</string>
+  <string name="recovery_open">Gendan fra en liste</string>
+  <string name="recovery_source">Vælg sikkerhedskopimappen med “%1$s”.</string>
+  <string name="recovery_new">Gendan i en ny mappe</string>
+  <string name="rotation_keep">Behold 4 ugentlige og 12 månedlige sikkerhedskopier</string>
+  <string name="rotation_paused">Antallet af filer er faldet med mere end halvdelen. Automatisk sletning er sat på pause.</string>
+  <string name="rotation_review">Gennemgå sikkerhedskopier til sletning</string>
+  <string name="rotation_resume">Slet viste sikkerhedskopier, og fortsæt</string>
+  <string name="remote_trash">Papirkurv på serveren</string>
+  <string name="remote_recycle">Skjul filerne på serveren. Gendan dem fra denne enhed.</string>
+  <string name="provider_disconnect">Afbrydelse stopper opdateringer og bevarer offlinekopier.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">אין סכום ביקורת או רשימת חלקים. אם החלק האחרון חסר, הקובץ המחובר עלול להיות חלקי.</string>
+  <string name="join_anyway">חיבור ללא אימות</string>
+  <string name="archive_per_folder">קובץ ZIP לכל תיקייה</string>
+  <string name="share_again">יש לשתף שוב את הקבצים החסרים מאפליקציית המקור.</string>
+  <string name="row_height">גובה שורה</string>
+  <string name="folder_inherit">שימוש בתצוגה זו בתיקיות משנה</string>
+  <string name="folder_omit">הסתרה ב־FenoX בלבד</string>
+  <string name="dual_flip">החלפת מיקום החלוניות</string>
+</resources>

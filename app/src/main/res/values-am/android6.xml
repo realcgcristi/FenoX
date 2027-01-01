@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">አብሮ የመጣውን ጽሑፍ እንደ ማስታወሻ አስቀምጥ</string>
+  <string name="share_zip">እንደ ZIP አጋራ</string>
+  <string name="share_zip_note">የZIP ፋይሉ ከ24 ሰዓት በኋላ በራስ-ሰር መጽዳት ይጀምራል።</string>
+  <string name="widget_collection">የሚታደስ ስብስብ</string>
+  <string name="widget_names">የፋይል ስሞችን በመነሻ ማያ ገጹ ላይ አሳይ</string>
+</resources>

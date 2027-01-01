@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="join_unverified">No checksum or part list. A missing final part could leave the joined file incomplete.</string>
+  <string name="join_anyway">Join without verification</string>
+  <string name="archive_per_folder">One ZIP per folder</string>
+  <string name="share_again">Share missing files again from the source app.</string>
+  <string name="row_height">Row height</string>
+  <string name="folder_inherit">Use this view in subfolders</string>
+  <string name="folder_omit">Hide in FenoX only</string>
+  <string name="dual_flip">Swap panes</string>
+</resources>

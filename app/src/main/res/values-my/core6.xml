@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">စစ်ဆေးပေါင်းလဒ် သို့မဟုတ် အပိုင်းစာရင်း မရှိပါ။ နောက်ဆုံးအပိုင်း ပျောက်နေလျှင် ပေါင်းထားသည့်ဖိုင် မပြည့်စုံနိုင်ပါ။</string>
+  <string name="join_anyway">မစစ်ဆေးဘဲ ပေါင်းရန်</string>
+  <string name="archive_per_folder">ဖိုင်တွဲတစ်ခုစီအတွက် ZIP တစ်ခု</string>
+  <string name="share_again">ပျောက်နေသောဖိုင်များကို မူလအက်ပ်မှ ထပ်မံမျှဝေပါ။</string>
+  <string name="row_height">အတန်းအမြင့်</string>
+  <string name="folder_inherit">ဖိုင်တွဲခွဲများတွင် ဤမြင်ကွင်းကို သုံးရန်</string>
+  <string name="folder_omit">FenoX တွင်သာ ဝှက်ရန်</string>
+  <string name="dual_flip">အကန့်များ နေရာချင်းလဲရန်</string>
+</resources>

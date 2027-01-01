@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">ذخیرهٔ متن همراه به‌صورت یادداشت</string>
+  <string name="share_zip">اشتراک‌گذاری به‌صورت ZIP</string>
+  <string name="share_zip_note">حذف خودکار فایل ZIP پس از ۲۴ ساعت شروع می‌شود.</string>
+  <string name="widget_collection">مجموعهٔ پویا</string>
+  <string name="widget_names">نمایش نام فایل‌ها در صفحهٔ اصلی</string>
+</resources>

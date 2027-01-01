@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Przelicz formuły w arkuszu kalkulacyjnym.</string>
+    <string name="media_masks">Do 1000 trafień. Sprawdź ręcznie skany i tekst bez danych o położeniu.</string>
+    <string name="media_interleave">Przeplataj skany</string>
+    <string name="media_linear">Liniowa korekta czasu. Sprawdź cięcia i nakładające się fragmenty.</string>
+    <string name="media_motion">Ruchome zdjęcie</string>
+    <string name="media_motion_hint">Po edycji zdjęcia tracą film i dźwięk.</string>
+    <string name="media_soft">Zdjęcia z aparatu z małą liczbą ostrych krawędzi</string>
+    <string name="media_unsupported">Nieobsługiwana suma kontrolna</string>
+    <string name="media_gap">Maksymalny odstęp między punktami GPX</string>
+    <string name="media_gps">Zapisz współrzędne GPS w kopiach</string>
+    <string name="media_notes">Notatki z lektury</string>
+    <string name="media_align">Sprawdź ręcznie dopasowanie stron.</string>
+</resources>

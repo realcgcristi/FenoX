@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Tidak ada checksum atau daftar bagian. Jika bagian terakhir hilang, file gabungan mungkin tidak lengkap.</string>
+  <string name="join_anyway">Gabungkan tanpa verifikasi</string>
+  <string name="archive_per_folder">Satu ZIP per folder</string>
+  <string name="share_again">Bagikan lagi file yang hilang dari aplikasi asal.</string>
+  <string name="row_height">Tinggi baris</string>
+  <string name="folder_inherit">Gunakan tampilan ini di subfolder</string>
+  <string name="folder_omit">Sembunyikan hanya di FenoX</string>
+  <string name="dual_flip">Tukar posisi panel</string>
+</resources>

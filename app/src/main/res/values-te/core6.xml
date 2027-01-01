@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">చెక్‌సమ్ లేదా భాగాల జాబితా లేదు. చివరి భాగం లేకపోతే కలిపిన ఫైల్ అసంపూర్ణంగా ఉండవచ్చు.</string>
+  <string name="join_anyway">ధృవీకరించకుండా కలపండి</string>
+  <string name="archive_per_folder">ప్రతి ఫోల్డర్‌కు ఒక ZIP</string>
+  <string name="share_again">లేని ఫైల్‌లను అసలు యాప్ నుండి మళ్లీ షేర్ చేయండి.</string>
+  <string name="row_height">అడ్డు వరుస ఎత్తు</string>
+  <string name="folder_inherit">సబ్‌ఫోల్డర్‌లలో ఈ వీక్షణను ఉపయోగించండి</string>
+  <string name="folder_omit">FenoXలో మాత్రమే దాచండి</string>
+  <string name="dual_flip">ప్యానెల్‌ల స్థానాలను మార్చండి</string>
+</resources>

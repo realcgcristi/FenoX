@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">چیک سم یا حصوں کی فہرست موجود نہیں۔ آخری حصہ غائب ہو تو جوڑی گئی فائل نامکمل ہو سکتی ہے۔</string>
+  <string name="join_anyway">تصدیق کے بغیر جوڑیں</string>
+  <string name="archive_per_folder">ہر فولڈر کے لیے ایک ZIP</string>
+  <string name="share_again">اصل ایپ سے غائب فائلیں دوبارہ شیئر کریں۔</string>
+  <string name="row_height">قطار کی اونچائی</string>
+  <string name="folder_inherit">ذیلی فولڈرز میں یہی منظر استعمال کریں</string>
+  <string name="folder_omit">صرف FenoX میں چھپائیں</string>
+  <string name="dual_flip">پینلز کی جگہیں بدلیں</string>
+</resources>

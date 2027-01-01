@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">ບັນທຶກຂໍ້ຄວາມທີ່ແນບມາເປັນໂນ້ດ</string>
+  <string name="share_zip">ແຊເປັນ ZIP</string>
+  <string name="share_zip_note">ການລຶບໄຟລ໌ ZIP ອັດຕະໂນມັດຈະເລີ່ມຫຼັງຈາກ 24 ຊົ່ວໂມງ.</string>
+  <string name="widget_collection">ຄັງທີ່ອັບເດດອັດຕະໂນມັດ</string>
+  <string name="widget_names">ສະແດງຊື່ໄຟລ໌ໃນໜ້າຈໍຫຼັກ</string>
+</resources>

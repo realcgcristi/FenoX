@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Düsturları elektron cədvəl tətbiqində yenidən hesablayın.</string>
+    <string name="media_masks">Ən çox 1 000 uyğunluq. Skanları və mövqeyi göstərilməyən mətni əl ilə yoxlayın.</string>
+    <string name="media_interleave">Skanları növbə ilə birləşdir</string>
+    <string name="media_linear">Vaxt xətti tənzimlənir. Kəsikləri və üst-üstə düşmələri yoxlayın.</string>
+    <string name="media_motion">Hərəkətli foto</string>
+    <string name="media_motion_hint">Redaktə olunmuş fotolarda video və səs itir.</string>
+    <string name="media_soft">Kəskin kənarları az olan kamera fotoları</string>
+    <string name="media_unsupported">Yoxlama cəmi dəstəklənmir</string>
+    <string name="media_gap">GPX nöqtələri arasında maksimum fərq</string>
+    <string name="media_gps">GPS koordinatlarını nüsxələrə yaz</string>
+    <string name="media_notes">Oxu qeydləri</string>
+    <string name="media_align">Səhifələrin uyğunluğunu əl ilə yoxlayın.</string>
+</resources>

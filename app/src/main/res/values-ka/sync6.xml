@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">დაუკავშირდით საწყისი ანგარიშით.</string>
+  <string name="offline_relink">ძველი ასლი ამ ანგარიშს მიაბით ან ახალი სახელი აირჩიეთ.</string>
+  <string name="offline_manage">ოფლაინ საქაღალდეები</string>
+  <string name="offline_all">ყველა დაკავშირებული საქაღალდის განახლება</string>
+  <string name="nas_recover">შემოწმებული წინა ვერსია აღადგინეთ მხოლოდ მაშინ, თუ სამიზნე ფაილი არ არსებობს.</string>
+  <string name="nas_keep">ფაილების უცვლელად დატოვება</string>
+  <string name="export_incomplete">შეამოწმეთ, ხომ არ არის სამიზნე საქაღალდეში არასრული ასლი.</string>
+  <string name="trash_partial">წაშლა შეწყდა. აღდგება მხოლოდ დარჩენილი ფაილები.</string>
+  <string name="sync_age">მაქსიმალური ასაკი (დღე)</string>
+  <string name="sync_filter_hint">გამოტოვეთ ორივე ასლი, თუ ერთი მაინც აჭარბებს ზღვარს.</string>
+  <string name="sync_filtered">გამოტოვებული · %1$d</string>
+  <string name="recovery_export">აღდგენის სიის ექსპორტი</string>
+  <string name="recovery_open">სიიდან აღდგენა</string>
+  <string name="recovery_source">აირჩიეთ სარეზერვო საქაღალდე, რომელიც შეიცავს “%1$s”.</string>
+  <string name="recovery_new">ახალ საქაღალდეში აღდგენა</string>
+  <string name="rotation_keep">4 ყოველკვირეული და 12 ყოველთვიური ასლის შენახვა</string>
+  <string name="rotation_paused">ფაილების რაოდენობა ნახევარზე მეტად შემცირდა. ავტომატური წაშლა შეჩერდა.</string>
+  <string name="rotation_review">წასაშლელი ასლების გადახედვა</string>
+  <string name="rotation_resume">სიაში მოცემული ასლების წაშლა და გაგრძელება</string>
+  <string name="remote_trash">სერვერის სანაგვე</string>
+  <string name="remote_recycle">დამალეთ ფაილები სერვერზე. აღადგინეთ ამ მოწყობილობიდან.</string>
+  <string name="provider_disconnect">გათიშვისას განახლება შეწყდება და ოფლაინ ასლები დარჩება.</string>
+</resources>

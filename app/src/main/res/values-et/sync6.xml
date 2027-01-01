@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Ühenda algse kontoga.</string>
+  <string name="offline_relink">Seo varasem koopia selle kontoga või vali uus nimi.</string>
+  <string name="offline_manage">Võrguühenduseta kaustad</string>
+  <string name="offline_all">Värskenda kõiki ühendatud kaustu</string>
+  <string name="nas_recover">Taasta kontrollitud eelmine versioon ainult sihtfaili puudumisel.</string>
+  <string name="nas_keep">Jäta failid muutmata</string>
+  <string name="export_incomplete">Kontrolli, kas sihtkohas on poolik koopia.</string>
+  <string name="trash_partial">Kustutamine katkes. Taastada saab ainult allesjäänud faile.</string>
+  <string name="sync_age">Suurim vanus (päevades)</string>
+  <string name="sync_filter_hint">Jäta mõlemad koopiad vahele, kui üks ületab piirangu.</string>
+  <string name="sync_filtered">Välja jäetud · %1$d</string>
+  <string name="recovery_export">Ekspordi taasteloend</string>
+  <string name="recovery_open">Taasta loendist</string>
+  <string name="recovery_source">Vali varukoopiakaust, kus asub “%1$s”.</string>
+  <string name="recovery_new">Taasta uude kausta</string>
+  <string name="rotation_keep">Säilita 4 nädala- ja 12 kuukoopiat</string>
+  <string name="rotation_paused">Failide arv vähenes üle poole. Automaatne kustutamine peatati.</string>
+  <string name="rotation_review">Vaata kustutatavad varukoopiad üle</string>
+  <string name="rotation_resume">Kustuta loetletud varukoopiad ja jätka</string>
+  <string name="remote_trash">Serveri prügikast</string>
+  <string name="remote_recycle">Peida failid serveris. Taasta need sellest seadmest.</string>
+  <string name="provider_disconnect">Ühenduse katkestamine peatab värskendused ja säilitab kohalikud koopiad.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">চেকসাম বা অংশগুলির তালিকা নেই। শেষ অংশটি না থাকলে জোড়া দেওয়া ফাইলটি অসম্পূর্ণ হতে পারে।</string>
+  <string name="join_anyway">যাচাই না করে জোড়া দিন</string>
+  <string name="archive_per_folder">প্রতি ফোল্ডারে একটি ZIP</string>
+  <string name="share_again">যে ফাইলগুলি নেই সেগুলি মূল অ্যাপ থেকে আবার শেয়ার করুন।</string>
+  <string name="row_height">সারির উচ্চতা</string>
+  <string name="folder_inherit">সাবফোল্ডারেও এই ভিউ ব্যবহার করুন</string>
+  <string name="folder_omit">শুধু FenoX-এ লুকান</string>
+  <string name="dual_flip">প্যানেল দুটির জায়গা বদলান</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">ആദ്യം ഉപയോഗിച്ച അക്കൗണ്ട് വഴി കണക്റ്റ് ചെയ്യുക.</string>
+  <string name="offline_relink">പഴയ പകർപ്പ് ഈ അക്കൗണ്ടുമായി ബന്ധിപ്പിക്കുക അല്ലെങ്കിൽ പുതിയ പേര് തിരഞ്ഞെടുക്കുക.</string>
+  <string name="offline_manage">ഓഫ്‌ലൈൻ ഫോൾഡറുകൾ</string>
+  <string name="offline_all">കണക്റ്റ് ചെയ്ത എല്ലാ ഫോൾഡറുകളും പുതുക്കുക</string>
+  <string name="nas_recover">ലക്ഷ്യസ്ഥാനത്ത് ഫയൽ ഇല്ലെങ്കിൽ മാത്രം പരിശോധിച്ച മുൻ പതിപ്പ് പുനഃസ്ഥാപിക്കുക.</string>
+  <string name="nas_keep">ഫയലുകൾ അതേപടി വിടുക</string>
+  <string name="export_incomplete">ലക്ഷ്യസ്ഥാനത്ത് അപൂർണമായ പകർപ്പുണ്ടോ എന്ന് പരിശോധിക്കുക.</string>
+  <string name="trash_partial">ഇല്ലാതാക്കൽ തടസ്സപ്പെട്ടു. ശേഷിച്ച ഫയലുകൾ മാത്രമേ പുനഃസ്ഥാപിക്കാനാകൂ.</string>
+  <string name="sync_age">പരമാവധി പഴക്കം (ദിവസം)</string>
+  <string name="sync_filter_hint">ഏതെങ്കിലും പകർപ്പ് പരിധി കടന്നാൽ രണ്ടും ഒഴിവാക്കുക.</string>
+  <string name="sync_filtered">ഒഴിവാക്കിയത് · %1$d</string>
+  <string name="recovery_export">വീണ്ടെടുക്കൽ പട്ടിക എക്‌സ്‌പോർട്ട് ചെയ്യുക</string>
+  <string name="recovery_open">വീണ്ടെടുക്കൽ പട്ടികയിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക</string>
+  <string name="recovery_source">“%1$s” ഉള്ള ബാക്കപ്പ് ഫോൾഡർ തിരഞ്ഞെടുക്കുക.</string>
+  <string name="recovery_new">പുതിയ ഫോൾഡറിൽ പുനഃസ്ഥാപിക്കുക</string>
+  <string name="rotation_keep">4 പ്രതിവാര, 12 പ്രതിമാസ ബാക്കപ്പുകൾ സൂക്ഷിക്കുക</string>
+  <string name="rotation_paused">ഫയലുകളുടെ എണ്ണം പകുതിയിലേറെ കുറഞ്ഞു. സ്വയമേവ നീക്കംചെയ്യുന്നത് താൽക്കാലികമായി നിർത്തി.</string>
+  <string name="rotation_review">നീക്കം ചെയ്യേണ്ട ബാക്കപ്പുകൾ പരിശോധിക്കുക</string>
+  <string name="rotation_resume">പട്ടികയിലെ ബാക്കപ്പുകൾ നീക്കി തുടരുക</string>
+  <string name="remote_trash">റിമോട്ട് ട്രാഷ്</string>
+  <string name="remote_recycle">ഈ ഫയലുകൾ സെർവറിൽ മറയ്ക്കുക. ഈ ഉപകരണത്തിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക.</string>
+  <string name="provider_disconnect">കണക്ഷൻ വിച്ഛേദിച്ചാൽ പുതുക്കൽ നിർത്തും. ഓഫ്‌ലൈൻ പകർപ്പുകൾ നിലനിൽക്കും.</string>
+</resources>

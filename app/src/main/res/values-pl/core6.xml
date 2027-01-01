@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Brak sumy kontrolnej i listy części. Jeśli brakuje ostatniej części, połączony plik może być niekompletny.</string>
+  <string name="join_anyway">Połącz bez sprawdzania</string>
+  <string name="archive_per_folder">Jeden plik ZIP na folder</string>
+  <string name="share_again">Udostępnij ponownie brakujące pliki z aplikacji źródłowej.</string>
+  <string name="row_height">Wysokość wiersza</string>
+  <string name="folder_inherit">Użyj tego widoku w podfolderach</string>
+  <string name="folder_omit">Ukryj tylko w FenoX</string>
+  <string name="dual_flip">Zamień panele miejscami</string>
+</resources>

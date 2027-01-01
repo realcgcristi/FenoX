@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">เชื่อมต่อด้วยบัญชีเดิม</string>
+  <string name="offline_relink">เชื่อมโยงสำเนาเก่ากับบัญชีนี้หรือเลือกชื่อใหม่</string>
+  <string name="offline_manage">โฟลเดอร์ออฟไลน์</string>
+  <string name="offline_all">รีเฟรชทุกโฟลเดอร์ที่เชื่อมต่อ</string>
+  <string name="nas_recover">กู้คืนเวอร์ชันก่อนหน้าที่ตรวจสอบแล้วเฉพาะเมื่อไม่มีไฟล์ปลายทาง</string>
+  <string name="nas_keep">ไม่เปลี่ยนแปลงไฟล์</string>
+  <string name="export_incomplete">ตรวจดูว่าปลายทางมีสำเนาที่ไม่สมบูรณ์หรือไม่</string>
+  <string name="trash_partial">การลบถูกขัดจังหวะ กู้คืนได้เฉพาะไฟล์ที่เหลือ</string>
+  <string name="sync_age">อายุสูงสุด (วัน)</string>
+  <string name="sync_filter_hint">ข้ามทั้งสองสำเนาหากสำเนาใดเกินขีดจำกัด</string>
+  <string name="sync_filtered">ที่ยกเว้น · %1$d</string>
+  <string name="recovery_export">ส่งออกรายการกู้คืน</string>
+  <string name="recovery_open">กู้คืนจากรายการ</string>
+  <string name="recovery_source">เลือกโฟลเดอร์สำรองข้อมูลที่มี “%1$s”</string>
+  <string name="recovery_new">กู้คืนไปยังโฟลเดอร์ใหม่</string>
+  <string name="rotation_keep">เก็บข้อมูลสำรองรายสัปดาห์ 4 ชุดและรายเดือน 12 ชุด</string>
+  <string name="rotation_paused">จำนวนไฟล์ลดลงเกินครึ่ง หยุดการลบอัตโนมัติชั่วคราว</string>
+  <string name="rotation_review">ตรวจสอบข้อมูลสำรองที่จะลบ</string>
+  <string name="rotation_resume">ลบข้อมูลสำรองในรายการแล้วทำต่อ</string>
+  <string name="remote_trash">ถังขยะบนเซิร์ฟเวอร์</string>
+  <string name="remote_recycle">ซ่อนไฟล์บนเซิร์ฟเวอร์ กู้คืนได้จากอุปกรณ์นี้</string>
+  <string name="provider_disconnect">การตัดการเชื่อมต่อจะหยุดรีเฟรชและเก็บสำเนาออฟไลน์ไว้</string>
+</resources>

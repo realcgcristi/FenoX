@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">ቀመሮችን በተመን ሉህ መተግበሪያ እንደገና ያስሉ።</string>
+    <string name="media_masks">እስከ 1,000 ተዛማጆች። የተቃኙ ገጾችንና ቦታቸው የማይታወቅ ጽሑፎችን በእጅ ያረጋግጡ።</string>
+    <string name="media_interleave">የተቃኙ ገጾችን አፈራርቅ</string>
+    <string name="media_linear">የጊዜ ማስተካከያው መስመራዊ ነው። የተቆረጡና የተደራረቡ ክፍሎችን ያረጋግጡ።</string>
+    <string name="media_motion">ተንቀሳቃሽ ፎቶ</string>
+    <string name="media_motion_hint">የተስተካከሉ ፎቶዎች ቪዲዮና ድምፅ ያጣሉ።</string>
+    <string name="media_soft">ጥቂት ግልጽ ጠርዞች ያሏቸው የካሜራ ፎቶዎች</string>
+    <string name="media_unsupported">የማይደገፍ የማረጋገጫ ድምር</string>
+    <string name="media_gap">በGPX ነጥቦች መካከል ከፍተኛው ክፍተት</string>
+    <string name="media_gps">የGPS መጋጠሚያዎችን በቅጂዎች ላይ ጻፍ</string>
+    <string name="media_notes">የንባብ ማስታወሻዎች</string>
+    <string name="media_align">የገጾቹን አሰላለፍ በእጅ ያረጋግጡ።</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Tarkistussumma ja osaluettelo puuttuvat. Jos viimeinen osa puuttuu, yhdistetty tiedosto voi jäädä vajaaksi.</string>
+  <string name="join_anyway">Yhdistä tarkistamatta</string>
+  <string name="archive_per_folder">Yksi ZIP-tiedosto kansiota kohti</string>
+  <string name="share_again">Jaa puuttuvat tiedostot uudelleen alkuperäisestä sovelluksesta.</string>
+  <string name="row_height">Rivin korkeus</string>
+  <string name="folder_inherit">Käytä tätä näkymää alikansioissa</string>
+  <string name="folder_omit">Piilota vain FenoXissa</string>
+  <string name="dual_flip">Vaihda ruutujen paikkaa</string>
+</resources>

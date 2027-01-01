@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Kísérőszöveg mentése jegyzetként</string>
+  <string name="share_zip">Megosztás ZIP-ként</string>
+  <string name="share_zip_note">A ZIP-fájl automatikus törlése 24 óra elteltével kezdődik.</string>
+  <string name="widget_collection">Frissülő gyűjtemény</string>
+  <string name="widget_names">Fájlnevek megjelenítése a kezdőképernyőn</string>
+</resources>

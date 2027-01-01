@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">مجموع مقابله یا فهرست بخش‌ها موجود نیست. اگر بخش آخر نباشد، ممکن است فایل نهایی ناقص باشد.</string>
+  <string name="join_anyway">اتصال بدون بررسی</string>
+  <string name="archive_per_folder">یک فایل ZIP برای هر پوشه</string>
+  <string name="share_again">فایل‌های گم‌شده را دوباره از برنامهٔ مبدأ به اشتراک بگذارید.</string>
+  <string name="row_height">ارتفاع ردیف</string>
+  <string name="folder_inherit">استفاده از این نما در زیرپوشه‌ها</string>
+  <string name="folder_omit">پنهان کردن فقط در FenoX</string>
+  <string name="dual_flip">جابه‌جایی پنجره‌ها</string>
+</resources>

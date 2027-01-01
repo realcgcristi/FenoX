@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Текшерүү суммасы да, бөлүктөрдүн тизмеси да жок. Акыркы бөлүк жок болсо, бириктирилген файл толук болбой калышы мүмкүн.</string>
+  <string name="join_anyway">Текшербей бириктирүү</string>
+  <string name="archive_per_folder">Ар бир папкага бир ZIP файлы</string>
+  <string name="share_again">Жетишпеген файлдарды баштапкы колдонмодон кайра бөлүшүңүз.</string>
+  <string name="row_height">Саптын бийиктиги</string>
+  <string name="folder_inherit">Бул көрүнүштү ички папкаларда колдонуу</string>
+  <string name="folder_omit">FenoX ичинде гана жашыруу</string>
+  <string name="dual_flip">Панелдердин ордун алмаштыруу</string>
+</resources>

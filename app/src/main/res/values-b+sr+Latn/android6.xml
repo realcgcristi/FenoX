@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Sačuvaj prateći tekst kao belešku</string>
+  <string name="share_zip">Deli kao ZIP</string>
+  <string name="share_zip_note">Automatsko brisanje ZIP datoteke počinje posle 24 sata.</string>
+  <string name="widget_collection">Kolekcija koja se ažurira</string>
+  <string name="widget_names">Prikaži nazive datoteka na početnom ekranu</string>
+</resources>

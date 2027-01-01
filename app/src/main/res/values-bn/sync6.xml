@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">মূল অ্যাকাউন্ট দিয়ে সংযোগ করুন।</string>
+  <string name="offline_relink">পুরোনো কপি এই অ্যাকাউন্টে যুক্ত করুন অথবা নতুন নাম বেছে নিন।</string>
+  <string name="offline_manage">অফলাইন ফোল্ডার</string>
+  <string name="offline_all">সংযুক্ত সব ফোল্ডার রিফ্রেশ করুন</string>
+  <string name="nas_recover">গন্তব্যে ফাইলটি না থাকলেই কেবল যাচাই করা আগের সংস্করণ ফিরিয়ে আনুন।</string>
+  <string name="nas_keep">ফাইল অপরিবর্তিত রাখুন</string>
+  <string name="export_incomplete">গন্তব্যে অসম্পূর্ণ কপি আছে কি না দেখুন।</string>
+  <string name="trash_partial">মোছার সময় বাধা এসেছে। বাকি ফাইলগুলোই শুধু ফেরানো যাবে।</string>
+  <string name="sync_age">সর্বোচ্চ বয়স (দিন)</string>
+  <string name="sync_filter_hint">কোনও কপি সীমা ছাড়ালে দুটোই বাদ দিন।</string>
+  <string name="sync_filtered">বাদ দেওয়া হয়েছে · %1$d</string>
+  <string name="recovery_export">পুনরুদ্ধারের তালিকা এক্সপোর্ট করুন</string>
+  <string name="recovery_open">পুনরুদ্ধারের তালিকা থেকে ফেরান</string>
+  <string name="recovery_source">যে ব্যাকআপ ফোল্ডারে “%1$s” আছে সেটি বেছে নিন।</string>
+  <string name="recovery_new">নতুন ফোল্ডারে ফিরিয়ে আনুন</string>
+  <string name="rotation_keep">৪টি সাপ্তাহিক ও ১২টি মাসিক ব্যাকআপ রাখুন</string>
+  <string name="rotation_paused">ফাইলের সংখ্যা অর্ধেকের বেশি কমে গেছে। স্বয়ংক্রিয়ভাবে মোছা স্থগিত আছে।</string>
+  <string name="rotation_review">যে ব্যাকআপগুলো মুছবেন সেগুলো দেখুন</string>
+  <string name="rotation_resume">তালিকার ব্যাকআপ মুছে আবার শুরু করুন</string>
+  <string name="remote_trash">রিমোট ট্র্যাশ</string>
+  <string name="remote_recycle">সার্ভারে এই ফাইলগুলো লুকান। এই ডিভাইস থেকে ফিরিয়ে আনুন।</string>
+  <string name="provider_disconnect">সংযোগ বিচ্ছিন্ন হলে রিফ্রেশ বন্ধ হবে এবং অফলাইন কপিগুলো থাকবে।</string>
+</resources>

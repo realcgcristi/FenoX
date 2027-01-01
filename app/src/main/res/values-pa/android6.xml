@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">ਨਾਲ ਆਏ ਲਿਖਤ ਸੁਨੇਹੇ ਨੂੰ ਨੋਟ ਵਜੋਂ ਸੰਭਾਲੋ</string>
+  <string name="share_zip">ZIP ਵਜੋਂ ਸਾਂਝਾ ਕਰੋ</string>
+  <string name="share_zip_note">24 ਘੰਟਿਆਂ ਬਾਅਦ ZIP ਫ਼ਾਈਲ ਆਪਣੇ ਆਪ ਮਿਟਣੀ ਸ਼ੁਰੂ ਹੋਵੇਗੀ।</string>
+  <string name="widget_collection">ਆਪਣੇ ਆਪ ਅੱਪਡੇਟ ਹੋਣ ਵਾਲਾ ਸੰਗ੍ਰਹਿ</string>
+  <string name="widget_names">ਹੋਮ ਸਕ੍ਰੀਨ ਉੱਤੇ ਫ਼ਾਈਲਾਂ ਦੇ ਨਾਂ ਦਿਖਾਓ</string>
+</resources>

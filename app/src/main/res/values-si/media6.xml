@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">පැතුරුම්පත් යෙදුමකින් සූත්‍ර නැවත ගණනය කරන්න.</string>
+    <string name="media_masks">ගැළපීම් 1,000ක් දක්වා. ස්කෑන් සහ පිහිටීම් දත්ත නැති පෙළ අතින් පරීක්ෂා කරන්න.</string>
+    <string name="media_interleave">ස්කෑන් කළ පිටු මාරුවෙන් මාරුවට එක් කරන්න</string>
+    <string name="media_linear">රේඛීය කාල ගැළපීම. කැපුම් සහ අතිච්ඡාදන පරීක්ෂා කරන්න.</string>
+    <string name="media_motion">චලන ඡායාරූපය</string>
+    <string name="media_motion_hint">සංස්කරණය කළ ඡායාරූපවල වීඩියෝ සහ හඬ නැති වේ.</string>
+    <string name="media_soft">පැහැදිලි දාර අඩු කැමරා ඡායාරූප</string>
+    <string name="media_unsupported">සහාය නොදක්වන පිරික්සුම් එකතුව</string>
+    <string name="media_gap">GPX ලක්ෂ්‍ය අතර උපරිම පරතරය</string>
+    <string name="media_gps">පිටපත්වල GPS ඛණ්ඩාංක ලියන්න</string>
+    <string name="media_notes">කියවීමේ සටහන්</string>
+    <string name="media_align">පිටු ගැළපීම අතින් පරීක්ෂා කරන්න.</string>
+</resources>

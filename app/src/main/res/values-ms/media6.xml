@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Kira semula formula dalam apl hamparan.</string>
+    <string name="media_masks">Sehingga 1,000 padanan. Semak imbasan dan teks tanpa data kedudukan secara manual.</string>
+    <string name="media_interleave">Selang-selikan imbasan</string>
+    <string name="media_linear">Pelarasan masa linear. Semak potongan dan pertindihan.</string>
+    <string name="media_motion">Foto bergerak</string>
+    <string name="media_motion_hint">Foto yang diedit kehilangan video dan audio.</string>
+    <string name="media_soft">Foto kamera dengan sedikit tepi tajam</string>
+    <string name="media_unsupported">Hasil tambah semak tidak disokong</string>
+    <string name="media_gap">Jarak maksimum antara titik GPX</string>
+    <string name="media_gps">Tulis koordinat GPS pada salinan</string>
+    <string name="media_notes">Nota bacaan</string>
+    <string name="media_align">Semak padanan halaman secara manual.</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Perskaičiuokite formules skaičiuoklėje.</string>
+    <string name="media_masks">Iki 1 000 atitikmenų. Nuskaitytus puslapius ir tekstą be padėties duomenų patikrinkite rankiniu būdu.</string>
+    <string name="media_interleave">Pakaitomis sujungti nuskaitytus puslapius</string>
+    <string name="media_linear">Tiesinis laiko keitimas. Patikrinkite iškarpas ir persidengimus.</string>
+    <string name="media_motion">Judanti nuotrauka</string>
+    <string name="media_motion_hint">Redaguotos nuotraukos praranda vaizdo įrašą ir garsą.</string>
+    <string name="media_soft">Fotoaparato nuotraukos su mažai ryškių kontūrų</string>
+    <string name="media_unsupported">Nepalaikoma kontrolinė suma</string>
+    <string name="media_gap">Didžiausias tarpas tarp GPX taškų</string>
+    <string name="media_gps">Įrašyti GPS koordinates į kopijas</string>
+    <string name="media_notes">Skaitymo pastabos</string>
+    <string name="media_align">Rankiniu būdu patikrinkite, ar puslapiai atitinka.</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Баштапкы аккаунт менен туташыңыз.</string>
+  <string name="offline_relink">Эски көчүрмөнү бул аккаунтка байланыштырыңыз же жаңы ат тандаңыз.</string>
+  <string name="offline_manage">Офлайн папкалар</string>
+  <string name="offline_all">Бардык туташкан папкаларды жаңыртуу</string>
+  <string name="nas_recover">Көздөгөн жерде файл жок болсо гана текшерилген мурунку нусканы калыбына келтирүү.</string>
+  <string name="nas_keep">Файлдарды өзгөртпөө</string>
+  <string name="export_incomplete">Көздөгөн жерде толук эмес көчүрмө бар-жогун текшериңиз.</string>
+  <string name="trash_partial">Өчүрүү үзүлдү. Калган файлдарды гана калыбына келтирүүгө болот.</string>
+  <string name="sync_age">Эң узак мөөнөт (күн)</string>
+  <string name="sync_filter_hint">Бири чектен ашса, эки көчүрмөнү тең өткөрүп жиберүү.</string>
+  <string name="sync_filtered">Киргизилген жок · %1$d</string>
+  <string name="recovery_export">Калыбына келтирүү тизмесин экспорттоо</string>
+  <string name="recovery_open">Тизмеден калыбына келтирүү</string>
+  <string name="recovery_source">“%1$s” камтылган камдык көчүрмө папкасын тандаңыз.</string>
+  <string name="recovery_new">Жаңы папкага калыбына келтирүү</string>
+  <string name="rotation_keep">4 жумалык жана 12 айлык көчүрмөнү сактоо</string>
+  <string name="rotation_paused">Файлдардын саны жарымынан көбүнө азайды. Автоматтык өчүрүү тындырылды.</string>
+  <string name="rotation_review">Өчүрүлө турган көчүрмөлөрдү карап чыгуу</string>
+  <string name="rotation_resume">Тизмедеги көчүрмөлөрдү өчүрүп, улантуу</string>
+  <string name="remote_trash">Сервердеги таштанды</string>
+  <string name="remote_recycle">Файлдарды серверде жашырыңыз. Бул түзмөктөн калыбына келтириңиз.</string>
+  <string name="provider_disconnect">Ажыратканда жаңыртуу токтоп, офлайн көчүрмөлөр сакталат.</string>
+</resources>

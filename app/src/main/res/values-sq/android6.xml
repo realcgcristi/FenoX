@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Ruaj tekstin shoqërues si shënim</string>
+  <string name="share_zip">Ndaje si ZIP</string>
+  <string name="share_zip_note">Fshirja automatike e skedarit ZIP fillon pas 24 orësh.</string>
+  <string name="widget_collection">Koleksion dinamik</string>
+  <string name="widget_names">Shfaq emrat e skedarëve në ekranin bazë</string>
+</resources>

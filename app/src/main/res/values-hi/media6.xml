@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">स्प्रेडशीट ऐप में फ़ॉर्मूलों की फिर से गणना करें।</string>
+    <string name="media_masks">ज़्यादा से ज़्यादा 1,000 मिलान। स्कैन और बिना स्थिति की जानकारी वाले टेक्स्ट की जाँच खुद करें।</string>
+    <string name="media_interleave">स्कैन किए पेज बारी-बारी से जोड़ें</string>
+    <string name="media_linear">समय में रैखिक बदलाव। कट और ओवरलैप की जाँच करें।</string>
+    <string name="media_motion">मोशन फ़ोटो</string>
+    <string name="media_motion_hint">बदलाव करने पर फ़ोटो से वीडियो और ऑडियो हट जाएंगे।</string>
+    <string name="media_soft">कम स्पष्ट किनारों वाली कैमरे की फ़ोटो</string>
+    <string name="media_unsupported">चेकसम समर्थित नहीं है</string>
+    <string name="media_gap">GPX बिंदुओं के बीच अधिकतम अंतर</string>
+    <string name="media_gps">कॉपी में GPS निर्देशांक लिखें</string>
+    <string name="media_notes">पढ़ने के नोट</string>
+    <string name="media_align">पेजों का मिलान खुद जाँचें।</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Birga kelgan matnni qayd sifatida saqlash</string>
+  <string name="share_zip">ZIP sifatida ulashish</string>
+  <string name="share_zip_note">ZIP faylini avtomatik oʻchirish 24 soatdan keyin boshlanadi.</string>
+  <string name="widget_collection">Yangilanadigan toʻplam</string>
+  <string name="widget_names">Bosh ekranda fayl nomlarini koʻrsatish</string>
+</resources>

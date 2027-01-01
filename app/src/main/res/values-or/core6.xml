@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">ଚେକସମ୍ କିମ୍ବା ଅଂଶ ତାଲିକା ନାହିଁ। ଶେଷ ଅଂଶ ନଥିଲେ ଯୋଡ଼ା ହୋଇଥିବା ଫାଇଲ୍ ଅସମ୍ପୂର୍ଣ୍ଣ ରହିପାରେ।</string>
+  <string name="join_anyway">ଯାଞ୍ଚ ନକରି ଯୋଡ଼ନ୍ତୁ</string>
+  <string name="archive_per_folder">ପ୍ରତି ଫୋଲ୍ଡର ପାଇଁ ଗୋଟିଏ ZIP</string>
+  <string name="share_again">ନଥିବା ଫାଇଲଗୁଡ଼ିକ ମୂଳ ଆପରୁ ପୁଣି ସେୟାର୍ କରନ୍ତୁ।</string>
+  <string name="row_height">ଧାଡ଼ିର ଉଚ୍ଚତା</string>
+  <string name="folder_inherit">ସବଫୋଲ୍ଡରରେ ଏହି ଦୃଶ୍ୟ ବ୍ୟବହାର କରନ୍ତୁ</string>
+  <string name="folder_omit">କେବଳ FenoXରେ ଲୁଚାନ୍ତୁ</string>
+  <string name="dual_flip">ପ୍ୟାନେଲ୍ ଦୁଇଟିର ସ୍ଥାନ ବଦଳାନ୍ତୁ</string>
+</resources>

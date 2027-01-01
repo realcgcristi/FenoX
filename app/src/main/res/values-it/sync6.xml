@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Connettiti con l’account originale.</string>
+  <string name="offline_relink">Collega una copia precedente a questo account o scegli un nuovo nome.</string>
+  <string name="offline_manage">Cartelle offline</string>
+  <string name="offline_all">Aggiorna tutte le cartelle connesse</string>
+  <string name="nas_recover">Ripristina la versione precedente verificata solo se manca il file di destinazione.</string>
+  <string name="nas_keep">Lascia i file invariati</string>
+  <string name="export_incomplete">Controlla se la copia nella destinazione è incompleta.</string>
+  <string name="trash_partial">Eliminazione interrotta. Si possono ripristinare solo i file rimasti.</string>
+  <string name="sync_age">Età massima (giorni)</string>
+  <string name="sync_filter_hint">Salta entrambe le copie se una supera un limite.</string>
+  <string name="sync_filtered">Esclusi · %1$d</string>
+  <string name="recovery_export">Esporta elenco di ripristino</string>
+  <string name="recovery_open">Ripristina da un elenco</string>
+  <string name="recovery_source">Seleziona la cartella di backup che contiene “%1$s”.</string>
+  <string name="recovery_new">Ripristina in una nuova cartella</string>
+  <string name="rotation_keep">Conserva 4 backup settimanali e 12 mensili</string>
+  <string name="rotation_paused">Il numero di file si è ridotto di oltre la metà. Eliminazione automatica sospesa.</string>
+  <string name="rotation_review">Controlla i backup da eliminare</string>
+  <string name="rotation_resume">Elimina i backup elencati e riprendi</string>
+  <string name="remote_trash">Cestino remoto</string>
+  <string name="remote_recycle">Nascondi questi file sul server. Ripristinali da questo dispositivo.</string>
+  <string name="provider_disconnect">La disconnessione interrompe gli aggiornamenti e conserva le copie offline.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Nessuna somma di controllo o lista delle parti. Se manca l’ultima parte, il file ottenuto potrebbe essere incompleto.</string>
+  <string name="join_anyway">Unisci senza verifica</string>
+  <string name="archive_per_folder">Uno ZIP per cartella</string>
+  <string name="share_again">Condividi di nuovo i file mancanti dall’app di origine.</string>
+  <string name="row_height">Altezza riga</string>
+  <string name="folder_inherit">Usa questa vista nelle sottocartelle</string>
+  <string name="folder_omit">Nascondi solo in FenoX</string>
+  <string name="dual_flip">Scambia riquadri</string>
+</resources>

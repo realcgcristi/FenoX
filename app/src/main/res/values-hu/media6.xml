@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Számolja újra a képleteket egy táblázatkezelőben.</string>
+    <string name="media_masks">Legfeljebb 1000 találat. Ellenőrizze kézzel a beolvasott oldalakat és a helyadatok nélküli szöveget.</string>
+    <string name="media_interleave">Beolvasott oldalak összefésülése</string>
+    <string name="media_linear">Lineáris időzítés. Ellenőrizze a vágásokat és az átfedéseket.</string>
+    <string name="media_motion">Mozgókép</string>
+    <string name="media_motion_hint">A szerkesztett fotókból elvész a videó és a hang.</string>
+    <string name="media_soft">Kevés éles kontúrt tartalmazó kameraképek</string>
+    <string name="media_unsupported">Nem támogatott ellenőrzőösszeg</string>
+    <string name="media_gap">GPX-pontok közötti legnagyobb távolság</string>
+    <string name="media_gps">GPS-koordináták írása a másolatokba</string>
+    <string name="media_notes">Olvasási jegyzetek</string>
+    <string name="media_align">Ellenőrizze kézzel az oldalak párosítását.</string>
+</resources>

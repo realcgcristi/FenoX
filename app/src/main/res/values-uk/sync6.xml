@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Підключіться через початковий обліковий запис.</string>
+  <string name="offline_relink">Прив’яжіть старішу копію до цього облікового запису або виберіть нову назву.</string>
+  <string name="offline_manage">Автономні папки</string>
+  <string name="offline_all">Оновити всі підключені папки</string>
+  <string name="nas_recover">Відновити перевірену попередню версію лише за відсутності цільового файлу.</string>
+  <string name="nas_keep">Залишити файли без змін</string>
+  <string name="export_incomplete">Перевірте, чи немає неповної копії в місці призначення.</string>
+  <string name="trash_partial">Видалення перервано. Можна відновити лише файли, що залишилися.</string>
+  <string name="sync_age">Максимальний вік (дні)</string>
+  <string name="sync_filter_hint">Пропустити обидві копії, якщо одна перевищує ліміт.</string>
+  <string name="sync_filtered">Виключено · %1$d</string>
+  <string name="recovery_export">Експортувати список відновлення</string>
+  <string name="recovery_open">Відновити за списком</string>
+  <string name="recovery_source">Виберіть папку резервної копії, що містить “%1$s”.</string>
+  <string name="recovery_new">Відновити в нову папку</string>
+  <string name="rotation_keep">Зберігати 4 щотижневі та 12 щомісячних копій</string>
+  <string name="rotation_paused">Файлів стало менше більш ніж удвічі. Автоматичне видалення призупинено.</string>
+  <string name="rotation_review">Переглянути копії для видалення</string>
+  <string name="rotation_resume">Видалити копії зі списку й продовжити</string>
+  <string name="remote_trash">Кошик на сервері</string>
+  <string name="remote_recycle">Сховати файли на сервері. Відновити їх можна з цього пристрою.</string>
+  <string name="provider_disconnect">Після відключення оновлення зупиняться, а автономні копії залишаться.</string>
+</resources>

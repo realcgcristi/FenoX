@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">שמירת הטקסט המצורף כהערה</string>
+  <string name="share_zip">שיתוף כקובץ ZIP</string>
+  <string name="share_zip_note">המחיקה האוטומטית של קובץ ה־ZIP תתחיל אחרי 24 שעות.</string>
+  <string name="widget_collection">אוסף מתעדכן</string>
+  <string name="widget_names">הצגת שמות הקבצים במסך הבית</string>
+</resources>

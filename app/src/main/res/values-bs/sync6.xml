@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Povežite se izvornim računom.</string>
+  <string name="offline_relink">Povežite stariju kopiju s ovim računom ili izaberite novi naziv.</string>
+  <string name="offline_manage">Folderi van mreže</string>
+  <string name="offline_all">Osvježi sve povezane foldere</string>
+  <string name="nas_recover">Vrati provjerenu prethodnu verziju samo ako nedostaje odredišna datoteka.</string>
+  <string name="nas_keep">Ostavi datoteke nepromijenjene</string>
+  <string name="export_incomplete">Provjerite ima li nepotpune kopije na odredištu.</string>
+  <string name="trash_partial">Brisanje prekinuto. Mogu se vratiti samo preostale datoteke.</string>
+  <string name="sync_age">Najveća starost (dani)</string>
+  <string name="sync_filter_hint">Preskoči obje kopije ako jedna premašuje ograničenje.</string>
+  <string name="sync_filtered">Izuzeto · %1$d</string>
+  <string name="recovery_export">Izvezi spisak za oporavak</string>
+  <string name="recovery_open">Vrati sa spiska</string>
+  <string name="recovery_source">Izaberite folder sigurnosne kopije koji sadrži “%1$s”.</string>
+  <string name="recovery_new">Vrati u novi folder</string>
+  <string name="rotation_keep">Zadrži 4 sedmične i 12 mjesečnih kopija</string>
+  <string name="rotation_paused">Broj datoteka se smanjio za više od pola. Automatsko brisanje je pauzirano.</string>
+  <string name="rotation_review">Pregledaj kopije za brisanje</string>
+  <string name="rotation_resume">Izbriši navedene kopije i nastavi</string>
+  <string name="remote_trash">Korpa na serveru</string>
+  <string name="remote_recycle">Sakrij datoteke na serveru. Vratite ih s ovog uređaja.</string>
+  <string name="provider_disconnect">Prekid veze zaustavlja osvježavanje i čuva kopije van mreže.</string>
+</resources>

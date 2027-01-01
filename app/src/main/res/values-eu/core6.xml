@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Ez dago kontrol-baturarik edo zatien zerrendarik. Azken zatia falta bada, elkartutako fitxategia osatu gabe gera daiteke.</string>
+  <string name="join_anyway">Elkartu egiaztatu gabe</string>
+  <string name="archive_per_folder">ZIP bana karpeta bakoitzeko</string>
+  <string name="share_again">Partekatu berriro falta diren fitxategiak jatorrizko aplikaziotik.</string>
+  <string name="row_height">Errenkadaren altuera</string>
+  <string name="folder_inherit">Erabili ikuspegi hau azpikarpetetan</string>
+  <string name="folder_omit">Ezkutatu FenoXen soilik</string>
+  <string name="dual_flip">Trukatu panelak</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Chybí kontrolní součet i seznam částí. Pokud chybí poslední část, spojený soubor může být neúplný.</string>
+  <string name="join_anyway">Spojit bez ověření</string>
+  <string name="archive_per_folder">Jeden ZIP pro každou složku</string>
+  <string name="share_again">Znovu sdílejte chybějící soubory ze zdrojové aplikace.</string>
+  <string name="row_height">Výška řádku</string>
+  <string name="folder_inherit">Použít toto zobrazení v podsložkách</string>
+  <string name="folder_omit">Skrýt pouze ve FenoX</string>
+  <string name="dual_flip">Prohodit panely</string>
+</resources>

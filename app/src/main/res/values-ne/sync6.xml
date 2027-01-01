@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">मूल खाताबाट जडान गर्नुहोस्।</string>
+  <string name="offline_relink">पुरानो प्रतिलाई यो खातामा जोड्नुहोस् वा नयाँ नाम रोज्नुहोस्।</string>
+  <string name="offline_manage">अफलाइन फोल्डरहरू</string>
+  <string name="offline_all">जडित सबै फोल्डर रिफ्रेस गर्नुहोस्</string>
+  <string name="nas_recover">गन्तव्यमा फाइल नभए मात्र प्रमाणित अघिल्लो संस्करण पुनर्स्थापना गर्नुहोस्।</string>
+  <string name="nas_keep">फाइलहरू जस्ताको तस्तै राख्नुहोस्</string>
+  <string name="export_incomplete">गन्तव्यमा अपूरो प्रतिलिपि छ कि जाँच्नुहोस्।</string>
+  <string name="trash_partial">मेटाउँदा अवरोध भयो। बाँकी फाइलहरू मात्र पुनर्स्थापना गर्न सकिन्छ।</string>
+  <string name="sync_age">अधिकतम उमेर (दिन)</string>
+  <string name="sync_filter_hint">कुनै पनि प्रति सीमाभन्दा बढी भए दुवै छोड्नुहोस्।</string>
+  <string name="sync_filtered">छुटाइएका · %1$d</string>
+  <string name="recovery_export">पुनर्प्राप्ति सूची निर्यात गर्नुहोस्</string>
+  <string name="recovery_open">पुनर्प्राप्ति सूचीबाट पुनर्स्थापना गर्नुहोस्</string>
+  <string name="recovery_source">“%1$s” भएको ब्याकअप फोल्डर रोज्नुहोस्।</string>
+  <string name="recovery_new">नयाँ फोल्डरमा पुनर्स्थापना गर्नुहोस्</string>
+  <string name="rotation_keep">४ साप्ताहिक र १२ मासिक ब्याकअप राख्नुहोस्</string>
+  <string name="rotation_paused">फाइल सङ्ख्या आधाभन्दा बढी घट्यो। स्वतः हटाउने काम रोकिएको छ।</string>
+  <string name="rotation_review">हटाइने ब्याकअप जाँच्नुहोस्</string>
+  <string name="rotation_resume">सूचीकृत ब्याकअप हटाएर फेरि सुरु गर्नुहोस्</string>
+  <string name="remote_trash">रिमोट रद्दीटोकरी</string>
+  <string name="remote_recycle">यी फाइलहरू सर्भरमा लुकाउनुहोस्। यही डिभाइसबाट पुनर्स्थापना गर्नुहोस्।</string>
+  <string name="provider_disconnect">जडान टुटेपछि रिफ्रेस रोकिन्छ र अफलाइन प्रतिहरू रहन्छन्।</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Recalculează formulele într-o aplicație de calcul tabelar.</string>
+    <string name="media_masks">Cel mult 1.000 de rezultate. Verifică manual scanările și textul fără date de poziționare.</string>
+    <string name="media_interleave">Intercalează scanările</string>
+    <string name="media_linear">Ajustare liniară a timpului. Verifică tăieturile și suprapunerile.</string>
+    <string name="media_motion">Fotografie în mișcare</string>
+    <string name="media_motion_hint">Fotografiile editate pierd secvența video și sunetul.</string>
+    <string name="media_soft">Fotografii de la cameră cu puține contururi clare</string>
+    <string name="media_unsupported">Sumă de control neacceptată</string>
+    <string name="media_gap">Interval maxim între punctele GPX</string>
+    <string name="media_gps">Scrie coordonatele GPS în copii</string>
+    <string name="media_notes">Notițe de lectură</string>
+    <string name="media_align">Verifică manual corespondența paginilor.</string>
+</resources>

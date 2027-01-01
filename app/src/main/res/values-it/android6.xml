@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Salva il testo di accompagnamento come nota</string>
+  <string name="share_zip">Condividi come ZIP</string>
+  <string name="share_zip_note">L’eliminazione automatica dello ZIP inizia dopo 24 ore.</string>
+  <string name="widget_collection">Raccolta dinamica</string>
+  <string name="widget_names">Mostra i nomi dei file nella schermata Home</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">将附带文字保存为笔记</string>
+  <string name="share_zip">以 ZIP 格式分享</string>
+  <string name="share_zip_note">24 小时后开始自动清理 ZIP 文件。</string>
+  <string name="widget_collection">动态合集</string>
+  <string name="widget_names">在主屏幕上显示文件名</string>
+</resources>

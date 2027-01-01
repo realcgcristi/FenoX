@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">請在試算表應用程式中重新計算公式。</string>
+    <string name="media_masks">最多顯示 1,000 筆相符結果。請手動檢查掃描檔及沒有位置資訊的文字。</string>
+    <string name="media_interleave">交錯合併掃描頁面</string>
+    <string name="media_linear">線性調整時間。請檢查剪接和重疊處。</string>
+    <string name="media_motion">動態相片</string>
+    <string name="media_motion_hint">編輯後的相片會失去影片和聲音。</string>
+    <string name="media_soft">清晰輪廓較少的相機相片</string>
+    <string name="media_unsupported">不支援的檢查碼</string>
+    <string name="media_gap">GPX 點之間的最大間隔</string>
+    <string name="media_gps">將 GPS 座標寫入副本</string>
+    <string name="media_notes">閱讀筆記</string>
+    <string name="media_align">請手動檢查頁面是否對應。</string>
+</resources>

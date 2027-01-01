@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Захаваць суправаджальны тэкст як нататку</string>
+  <string name="share_zip">Абагуліць як ZIP</string>
+  <string name="share_zip_note">Аўтаматычнае выдаленне ZIP-файла пачнецца праз 24 гадзіны.</string>
+  <string name="widget_collection">Дынамічная калекцыя</string>
+  <string name="widget_names">Паказваць назвы файлаў на галоўным экране</string>
+</resources>

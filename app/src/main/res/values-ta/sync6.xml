@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">அசல் கணக்கில் இணைக்கவும்.</string>
+  <string name="offline_relink">பழைய நகலை இந்தக் கணக்குடன் இணைக்கவும் அல்லது புதிய பெயரைத் தேர்ந்தெடுக்கவும்.</string>
+  <string name="offline_manage">ஆஃப்லைன் கோப்புறைகள்</string>
+  <string name="offline_all">இணைக்கப்பட்ட எல்லாக் கோப்புறைகளையும் புதுப்பி</string>
+  <string name="nas_recover">இலக்கில் கோப்பு இல்லாவிட்டால் மட்டுமே சரிபார்த்த முந்தைய பதிப்பை மீட்டெடுக்கவும்.</string>
+  <string name="nas_keep">கோப்புகளை அப்படியே வை</string>
+  <string name="export_incomplete">இலக்கில் முழுமையற்ற நகல் உள்ளதா என்று பார்க்கவும்.</string>
+  <string name="trash_partial">நீக்குவது தடைபட்டது. மீதமுள்ள கோப்புகளை மட்டுமே மீட்டெடுக்கலாம்.</string>
+  <string name="sync_age">அதிகபட்ச வயது (நாட்கள்)</string>
+  <string name="sync_filter_hint">ஒரு நகல் வரம்பை மீறினாலும் இரண்டையும் தவிர்.</string>
+  <string name="sync_filtered">தவிர்க்கப்பட்டவை · %1$d</string>
+  <string name="recovery_export">மீட்புப் பட்டியலை ஏற்றுமதி செய்</string>
+  <string name="recovery_open">மீட்புப் பட்டியலிலிருந்து மீட்டெடு</string>
+  <string name="recovery_source">“%1$s” உள்ள காப்புக் கோப்புறையைத் தேர்ந்தெடுக்கவும்.</string>
+  <string name="recovery_new">புதிய கோப்புறையில் மீட்டெடு</string>
+  <string name="rotation_keep">4 வாராந்திர, 12 மாதாந்திரக் காப்புகளை வைத்திரு</string>
+  <string name="rotation_paused">கோப்புகளின் எண்ணிக்கை பாதிக்கும் மேல் குறைந்தது. தானாக நீக்குவது இடைநிறுத்தப்பட்டது.</string>
+  <string name="rotation_review">நீக்க வேண்டிய காப்புகளைச் சரிபார்</string>
+  <string name="rotation_resume">பட்டியலிலுள்ள காப்புகளை நீக்கித் தொடரவும்</string>
+  <string name="remote_trash">தொலைக் குப்பைத் தொட்டி</string>
+  <string name="remote_recycle">சேவையகத்தில் இந்தக் கோப்புகளை மறைக்கவும். இந்தச் சாதனத்திலிருந்து மீட்டெடுக்கவும்.</string>
+  <string name="provider_disconnect">இணைப்பைத் துண்டித்தால் புதுப்பிப்புகள் நின்றுவிடும். ஆஃப்லைன் நகல்கள் இருக்கும்.</string>
+</resources>

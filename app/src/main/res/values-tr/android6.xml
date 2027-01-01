@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Ekteki metni not olarak kaydet</string>
+  <string name="share_zip">ZIP olarak paylaş</string>
+  <string name="share_zip_note">ZIP dosyasının otomatik temizliği 24 saat sonra başlar.</string>
+  <string name="widget_collection">Dinamik koleksiyon</string>
+  <string name="widget_names">Dosya adlarını ana ekranda göster</string>
+</resources>

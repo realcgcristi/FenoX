@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Пересчитайте формулы в редакторе электронных таблиц.</string>
+    <string name="media_masks">До 1 000 совпадений. Вручную проверьте сканы и текст без данных о положении.</string>
+    <string name="media_interleave">Чередовать страницы сканов</string>
+    <string name="media_linear">Линейная коррекция времени. Проверьте места склейки и наложения.</string>
+    <string name="media_motion">Фото в движении</string>
+    <string name="media_motion_hint">После редактирования фото потеряют видео и звук.</string>
+    <string name="media_soft">Снимки с камеры с малым числом чётких контуров</string>
+    <string name="media_unsupported">Неподдерживаемая контрольная сумма</string>
+    <string name="media_gap">Максимальный интервал между точками GPX</string>
+    <string name="media_gps">Записать координаты GPS в копии</string>
+    <string name="media_notes">Заметки к чтению</string>
+    <string name="media_align">Вручную проверьте соответствие страниц.</string>
+</resources>

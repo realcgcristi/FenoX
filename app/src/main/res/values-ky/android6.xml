@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Коштомо текстти эскертме катары сактоо</string>
+  <string name="share_zip">ZIP түрүндө бөлүшүү</string>
+  <string name="share_zip_note">ZIP файлын автоматтык түрдө өчүрүү 24 сааттан кийин башталат.</string>
+  <string name="widget_collection">Жаңыртылуучу жыйнак</string>
+  <string name="widget_names">Башкы экранда файл аттарын көрсөтүү</string>
+</resources>

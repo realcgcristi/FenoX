@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Nėra kontrolinės sumos ar dalių sąrašo. Jei trūksta paskutinės dalies, sujungtas failas gali būti nepilnas.</string>
+  <string name="join_anyway">Sujungti netikrinant</string>
+  <string name="archive_per_folder">Po vieną ZIP kiekvienam aplankui</string>
+  <string name="share_again">Dar kartą bendrinkite trūkstamus failus iš pradinės programėlės.</string>
+  <string name="row_height">Eilutės aukštis</string>
+  <string name="folder_inherit">Naudoti šį rodinį poaplankiuose</string>
+  <string name="folder_omit">Slėpti tik programėlėje „FenoX“</string>
+  <string name="dual_flip">Sukeisti skydelius vietomis</string>
+</resources>

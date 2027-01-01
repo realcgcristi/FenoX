@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">ମୂଳ ଆକାଉଣ୍ଟ ସହ ସଂଯୋଗ କରନ୍ତୁ।</string>
+  <string name="offline_relink">ପୁରୁଣା କପିକୁ ଏହି ଆକାଉଣ୍ଟ ସହ ଯୋଡ଼ନ୍ତୁ କିମ୍ବା ନୂଆ ନାମ ବାଛନ୍ତୁ।</string>
+  <string name="offline_manage">ଅଫଲାଇନ୍ ଫୋଲ୍ଡର</string>
+  <string name="offline_all">ସଂଯୁକ୍ତ ସବୁ ଫୋଲ୍ଡର ରିଫ୍ରେଶ୍ କରନ୍ତୁ</string>
+  <string name="nas_recover">ଗନ୍ତବ୍ୟରେ ଫାଇଲ୍ ନଥିଲେ ହିଁ ଯାଞ୍ଚ ହୋଇଥିବା ପୂର୍ବ ସଂସ୍କରଣ ଫେରାନ୍ତୁ।</string>
+  <string name="nas_keep">ଫାଇଲଗୁଡ଼ିକ ଅପରିବର୍ତ୍ତିତ ରଖନ୍ତୁ</string>
+  <string name="export_incomplete">ଗନ୍ତବ୍ୟରେ ଅସମ୍ପୂର୍ଣ୍ଣ କପି ଅଛି କି ଦେଖନ୍ତୁ।</string>
+  <string name="trash_partial">ଲିଭାଇବାରେ ବାଧା ଆସିଲା। କେବଳ ବାକି ଫାଇଲଗୁଡ଼ିକ ଫେରାଇ ପାରିବେ।</string>
+  <string name="sync_age">ସର୍ବାଧିକ ବୟସ (ଦିନ)</string>
+  <string name="sync_filter_hint">କୌଣସି କପି ସୀମା ଟପିଲେ ଉଭୟକୁ ଛାଡ଼ନ୍ତୁ।</string>
+  <string name="sync_filtered">ବାଦ୍ ଦିଆଯାଇଛି · %1$d</string>
+  <string name="recovery_export">ପୁନରୁଦ୍ଧାର ତାଲିକା ରପ୍ତାନି କରନ୍ତୁ</string>
+  <string name="recovery_open">ପୁନରୁଦ୍ଧାର ତାଲିକାରୁ ଫେରାନ୍ତୁ</string>
+  <string name="recovery_source">“%1$s” ଥିବା ବ୍ୟାକଅପ୍ ଫୋଲ୍ଡର ବାଛନ୍ତୁ।</string>
+  <string name="recovery_new">ନୂଆ ଫୋଲ୍ଡରକୁ ଫେରାନ୍ତୁ</string>
+  <string name="rotation_keep">୪ଟି ସାପ୍ତାହିକ ଓ ୧୨ଟି ମାସିକ ବ୍ୟାକଅପ୍ ରଖନ୍ତୁ</string>
+  <string name="rotation_paused">ଫାଇଲ୍ ସଂଖ୍ୟା ଅଧାରୁ ଅଧିକ କମିଗଲା। ସ୍ୱୟଂଚାଳିତ ଭାବେ ହଟାଇବା ସ୍ଥଗିତ ରହିଛି।</string>
+  <string name="rotation_review">ହଟାଇବାକୁ ଥିବା ବ୍ୟାକଅପ୍ ଦେଖନ୍ତୁ</string>
+  <string name="rotation_resume">ତାଲିକାର ବ୍ୟାକଅପ୍ ହଟାଇ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</string>
+  <string name="remote_trash">ରିମୋଟ୍ ଟ୍ରାଶ୍</string>
+  <string name="remote_recycle">ସର୍ଭରରେ ଏହି ଫାଇଲଗୁଡ଼ିକ ଲୁଚାନ୍ତୁ। ଏହି ଡିଭାଇସରୁ ଫେରାନ୍ତୁ।</string>
+  <string name="provider_disconnect">ସଂଯୋଗ କାଟିଲେ ରିଫ୍ରେଶ୍ ବନ୍ଦ ହେବ ଓ ଅଫଲାଇନ୍ କପି ରହିବ।</string>
+</resources>

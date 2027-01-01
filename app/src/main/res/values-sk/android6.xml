@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Uložiť sprievodný text ako poznámku</string>
+  <string name="share_zip">Zdieľať ako ZIP</string>
+  <string name="share_zip_note">Automatické odstránenie súboru ZIP sa začne po 24 hodinách.</string>
+  <string name="widget_collection">Priebežne aktualizovaná kolekcia</string>
+  <string name="widget_names">Zobrazovať názvy súborov na ploche</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Əlavə mətni qeyd kimi saxla</string>
+  <string name="share_zip">ZIP kimi paylaş</string>
+  <string name="share_zip_note">ZIP faylının avtomatik silinməsi 24 saatdan sonra başlayır.</string>
+  <string name="widget_collection">Yenilənən kolleksiya</string>
+  <string name="widget_names">Fayl adlarını əsas ekranda göstər</string>
+</resources>

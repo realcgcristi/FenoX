@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Немає контрольної суми й списку частин. Якщо бракує останньої частини, об’єднаний файл може бути неповним.</string>
+  <string name="join_anyway">Об’єднати без перевірки</string>
+  <string name="archive_per_folder">Окремий ZIP для кожної папки</string>
+  <string name="share_again">Ще раз поділіться відсутніми файлами з початкового застосунку.</string>
+  <string name="row_height">Висота рядка</string>
+  <string name="folder_inherit">Застосувати цей вигляд до вкладених папок</string>
+  <string name="folder_omit">Приховати лише у FenoX</string>
+  <string name="dual_flip">Поміняти панелі місцями</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Desa el text adjunt com a nota</string>
+  <string name="share_zip">Comparteix com a ZIP</string>
+  <string name="share_zip_note">La neteja automàtica del ZIP comença al cap de 24 hores.</string>
+  <string name="widget_collection">Col·lecció dinàmica</string>
+  <string name="widget_names">Mostra els noms dels fitxers a la pantalla d’inici</string>
+</resources>

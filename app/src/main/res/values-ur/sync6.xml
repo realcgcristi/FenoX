@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">اصل اکاؤنٹ سے جڑیں۔</string>
+  <string name="offline_relink">پرانی کاپی کو اس اکاؤنٹ سے جوڑیں یا نیا نام چنیں۔</string>
+  <string name="offline_manage">آف لائن فولڈرز</string>
+  <string name="offline_all">تمام منسلک فولڈرز تازہ کریں</string>
+  <string name="nas_recover">صرف ہدف پر فائل نہ ملنے پر تصدیق شدہ پچھلا ورژن بحال کریں۔</string>
+  <string name="nas_keep">فائلیں جوں کی توں رکھیں</string>
+  <string name="export_incomplete">منزل پر نامکمل کاپی چیک کریں۔</string>
+  <string name="trash_partial">حذف کا عمل رک گیا۔ صرف باقی فائلیں بحال ہو سکتی ہیں۔</string>
+  <string name="sync_age">زیادہ سے زیادہ عمر (دن)</string>
+  <string name="sync_filter_hint">اگر ایک کاپی حد سے بڑھے تو دونوں چھوڑ دیں۔</string>
+  <string name="sync_filtered">خارج کردہ · %1$d</string>
+  <string name="recovery_export">بحالی کی فہرست برآمد کریں</string>
+  <string name="recovery_open">فہرست سے بحال کریں</string>
+  <string name="recovery_source">وہ بیک اپ فولڈر چنیں جس میں “%1$s” ہے۔</string>
+  <string name="recovery_new">نئے فولڈر میں بحال کریں</string>
+  <string name="rotation_keep">4 ہفتہ وار اور 12 ماہانہ بیک اپ رکھیں</string>
+  <string name="rotation_paused">فائلوں کی تعداد آدھی سے کم رہ گئی۔ خودکار حذف عارضی طور پر بند ہے۔</string>
+  <string name="rotation_review">حذف کیے جانے والے بیک اپ دیکھیں</string>
+  <string name="rotation_resume">درج بیک اپ حذف کر کے جاری رکھیں</string>
+  <string name="remote_trash">سرور کی ردی کی ٹوکری</string>
+  <string name="remote_recycle">فائلیں سرور پر چھپائیں۔ اس آلے سے بحال کریں۔</string>
+  <string name="provider_disconnect">کنکشن ختم کرنے پر تازہ کاری رک جاتی ہے اور آف لائن کاپیاں محفوظ رہتی ہیں۔</string>
+</resources>

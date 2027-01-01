@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">ચેકસમ કે ભાગોની સૂચિ નથી. છેલ્લો ભાગ ન હોય તો જોડેલી ફાઇલ અધૂરી રહી શકે છે.</string>
+  <string name="join_anyway">ચકાસ્યા વિના જોડો</string>
+  <string name="archive_per_folder">દરેક ફોલ્ડર માટે એક ZIP</string>
+  <string name="share_again">ખૂટતી ફાઇલો મૂળ ઍપમાંથી ફરી શેર કરો.</string>
+  <string name="row_height">પંક્તિની ઊંચાઈ</string>
+  <string name="folder_inherit">સબફોલ્ડરમાં પણ આ જ વ્યૂ વાપરો</string>
+  <string name="folder_omit">ફક્ત FenoXમાં છુપાવો</string>
+  <string name="dual_flip">પૅનલની જગ્યા અદલાબદલી કરો</string>
+</resources>

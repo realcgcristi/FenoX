@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">საკონტროლო ჯამი და ნაწილების სია არ არის. თუ ბოლო ნაწილი აკლია, გაერთიანებული ფაილი შესაძლოა არასრული იყოს.</string>
+  <string name="join_anyway">გაერთიანება შემოწმების გარეშე</string>
+  <string name="archive_per_folder">თითო ZIP ფაილი თითოეული საქაღალდისთვის</string>
+  <string name="share_again">ხელახლა გააზიარეთ გამოტოვებული ფაილები საწყისი აპიდან.</string>
+  <string name="row_height">მწკრივის სიმაღლე</string>
+  <string name="folder_inherit">ამ ხედის გამოყენება ქვესაქაღალდეებში</string>
+  <string name="folder_omit">დამალვა მხოლოდ FenoX-ში</string>
+  <string name="dual_flip">პანელების ადგილის გაცვლა</string>
+</resources>

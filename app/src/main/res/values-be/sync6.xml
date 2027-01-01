@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Падключыцеся праз зыходны ўліковы запіс.</string>
+  <string name="offline_relink">Звяжыце старую копію з гэтым уліковым запісам або выберыце новую назву.</string>
+  <string name="offline_manage">Аўтаномныя папкі</string>
+  <string name="offline_all">Абнавіць усе падключаныя папкі</string>
+  <string name="nas_recover">Аднавіць правераную папярэднюю версію, толькі калі мэтавага файла няма.</string>
+  <string name="nas_keep">Пакінуць файлы без змен</string>
+  <string name="export_incomplete">Праверце, ці няма няпоўнай копіі ў месцы прызначэння.</string>
+  <string name="trash_partial">Выдаленне спынена. Можна аднавіць толькі файлы, што засталіся.</string>
+  <string name="sync_age">Найбольшы ўзрост (дні)</string>
+  <string name="sync_filter_hint">Прапусціць абедзве копіі, калі адна перавышае ліміт.</string>
+  <string name="sync_filtered">Выключана · %1$d</string>
+  <string name="recovery_export">Экспартаваць спіс аднаўлення</string>
+  <string name="recovery_open">Аднавіць паводле спіса</string>
+  <string name="recovery_source">Выберыце папку рэзервовай копіі, якая змяшчае “%1$s”.</string>
+  <string name="recovery_new">Аднавіць у новую папку</string>
+  <string name="rotation_keep">Захоўваць 4 штотыднёвыя і 12 штомесячных копій</string>
+  <string name="rotation_paused">Файлаў стала менш больш як удвая. Аўтавыдаленне прыпынена.</string>
+  <string name="rotation_review">Праверыць копіі для выдалення</string>
+  <string name="rotation_resume">Выдаліць копіі са спіса і працягнуць</string>
+  <string name="remote_trash">Сметніца на серверы</string>
+  <string name="remote_recycle">Схаваць файлы на серверы. Аднавіць іх можна з гэтай прылады.</string>
+  <string name="provider_disconnect">Адключэнне спыніць абнаўленні і захавае аўтаномныя копіі.</string>
+</resources>

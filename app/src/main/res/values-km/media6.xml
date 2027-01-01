@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">គណនារូបមន្តឡើងវិញក្នុងកម្មវិធីសៀវភៅបញ្ជី។</string>
+    <string name="media_masks">លទ្ធផលត្រូវគ្នារហូតដល់ ១ ០០០។ ពិនិត្យទំព័រស្កេន និងអត្ថបទគ្មានទិន្នន័យទីតាំងដោយដៃ។</string>
+    <string name="media_interleave">រៀបទំព័រស្កេនឆ្លាស់គ្នា</string>
+    <string name="media_linear">កែពេលវេលាតាមបន្ទាត់ត្រង់។ ពិនិត្យការកាត់ និងការត្រួតគ្នា។</string>
+    <string name="media_motion">រូបថតមានចលនា</string>
+    <string name="media_motion_hint">រូបថតដែលបានកែនឹងបាត់វីដេអូ និងសំឡេង។</string>
+    <string name="media_soft">រូបថតពីកាមេរ៉ាដែលមានគែមច្បាស់តិច</string>
+    <string name="media_unsupported">មិនគាំទ្រផលបូកត្រួតពិនិត្យ</string>
+    <string name="media_gap">គម្លាតអតិបរមារវាងចំណុច GPX</string>
+    <string name="media_gps">សរសេរកូអរដោនេ GPS លើច្បាប់ចម្លង</string>
+    <string name="media_notes">កំណត់ត្រាអាន</string>
+    <string name="media_align">ពិនិត្យភាពត្រូវគ្នានៃទំព័រដោយដៃ។</string>
+</resources>

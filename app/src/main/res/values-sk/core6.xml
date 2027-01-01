@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Chýba kontrolný súčet aj zoznam častí. Ak chýba posledná časť, spojený súbor môže byť neúplný.</string>
+  <string name="join_anyway">Spojiť bez overenia</string>
+  <string name="archive_per_folder">Jeden ZIP pre každý priečinok</string>
+  <string name="share_again">Znova zdieľajte chýbajúce súbory zo zdrojovej aplikácie.</string>
+  <string name="row_height">Výška riadka</string>
+  <string name="folder_inherit">Použiť toto zobrazenie v podpriečinkoch</string>
+  <string name="folder_omit">Skryť iba v aplikácii FenoX</string>
+  <string name="dual_flip">Vymeniť panely</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">ಮೂಲ ಖಾತೆಯಿಂದ ಸಂಪರ್ಕಿಸಿ.</string>
+  <string name="offline_relink">ಹಳೆಯ ಪ್ರತಿಯನ್ನು ಈ ಖಾತೆಗೆ ಜೋಡಿಸಿ ಅಥವಾ ಹೊಸ ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ.</string>
+  <string name="offline_manage">ಆಫ್‌ಲೈನ್ ಫೋಲ್ಡರ್‌ಗಳು</string>
+  <string name="offline_all">ಸಂಪರ್ಕಿತ ಎಲ್ಲಾ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ</string>
+  <string name="nas_recover">ಗಮ್ಯಸ್ಥಾನದಲ್ಲಿ ಫೈಲ್ ಇಲ್ಲದಿದ್ದರೆ ಮಾತ್ರ ಪರಿಶೀಲಿಸಿದ ಹಿಂದಿನ ಆವೃತ್ತಿ ಮರುಸ್ಥಾಪಿಸಿ.</string>
+  <string name="nas_keep">ಫೈಲ್‌ಗಳನ್ನು ಹಾಗೆಯೇ ಬಿಡಿ</string>
+  <string name="export_incomplete">ಗಮ್ಯಸ್ಥಾನದಲ್ಲಿ ಅಪೂರ್ಣ ಪ್ರತಿ ಇದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.</string>
+  <string name="trash_partial">ಅಳಿಸುವಾಗ ಅಡಚಣೆಯಾಗಿದೆ. ಉಳಿದ ಫೈಲ್‌ಗಳನ್ನು ಮಾತ್ರ ಮರುಸ್ಥಾಪಿಸಬಹುದು.</string>
+  <string name="sync_age">ಗರಿಷ್ಠ ವಯಸ್ಸು (ದಿನಗಳು)</string>
+  <string name="sync_filter_hint">ಯಾವುದೇ ಪ್ರತಿ ಮಿತಿ ಮೀರಿದರೆ ಎರಡನ್ನೂ ಬಿಟ್ಟುಬಿಡಿ.</string>
+  <string name="sync_filtered">ಹೊರತುಪಡಿಸಿದವು · %1$d</string>
+  <string name="recovery_export">ಮರುಪಡೆಯುವಿಕೆ ಪಟ್ಟಿಯನ್ನು ರಫ್ತು ಮಾಡಿ</string>
+  <string name="recovery_open">ಮರುಪಡೆಯುವಿಕೆ ಪಟ್ಟಿಯಿಂದ ಮರುಸ್ಥಾಪಿಸಿ</string>
+  <string name="recovery_source">“%1$s” ಇರುವ ಬ್ಯಾಕಪ್ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ.</string>
+  <string name="recovery_new">ಹೊಸ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಮರುಸ್ಥಾಪಿಸಿ</string>
+  <string name="rotation_keep">4 ಸಾಪ್ತಾಹಿಕ ಮತ್ತು 12 ಮಾಸಿಕ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಉಳಿಸಿ</string>
+  <string name="rotation_paused">ಫೈಲ್‌ಗಳ ಸಂಖ್ಯೆ ಅರ್ಧಕ್ಕಿಂತ ಹೆಚ್ಚು ಕಡಿಮೆಯಾಗಿದೆ. ಸ್ವಯಂಚಾಲಿತ ತೆಗೆದುಹಾಕುವಿಕೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ.</string>
+  <string name="rotation_review">ತೆಗೆದುಹಾಕಬೇಕಾದ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+  <string name="rotation_resume">ಪಟ್ಟಿಯಲ್ಲಿರುವ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮುಂದುವರಿಸಿ</string>
+  <string name="remote_trash">ರಿಮೋಟ್ ಅನುಪಯುಕ್ತ ಬಿನ್</string>
+  <string name="remote_recycle">ಈ ಫೈಲ್‌ಗಳನ್ನು ಸರ್ವರ್‌ನಲ್ಲಿ ಮರೆಮಾಡಿ. ಈ ಸಾಧನದಿಂದ ಮರುಸ್ಥಾಪಿಸಿ.</string>
+  <string name="provider_disconnect">ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿದರೆ ರಿಫ್ರೆಶ್ ನಿಲ್ಲುತ್ತದೆ ಮತ್ತು ಆಫ್‌ಲೈನ್ ಪ್ರತಿಗಳು ಉಳಿಯುತ್ತವೆ.</string>
+</resources>

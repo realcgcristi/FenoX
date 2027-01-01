@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Ponovo izračunajte formule u aplikaciji za tabele.</string>
+    <string name="media_masks">Do 1.000 podudaranja. Ručno proverite skenirane stranice i tekst bez podataka o položaju.</string>
+    <string name="media_interleave">Naizmenično spoji skenirane stranice</string>
+    <string name="media_linear">Linearna korekcija vremena. Proverite rezove i preklapanja.</string>
+    <string name="media_motion">Slika u pokretu</string>
+    <string name="media_motion_hint">Izmenjene slike gube video i zvuk.</string>
+    <string name="media_soft">Snimci kamere sa malo oštrih ivica</string>
+    <string name="media_unsupported">Nepodržan kontrolni zbir</string>
+    <string name="media_gap">Najveći razmak između GPX tačaka</string>
+    <string name="media_gps">Upiši GPS koordinate u kopije</string>
+    <string name="media_notes">Beleške uz čitanje</string>
+    <string name="media_align">Ručno proverite podudaranje stranica.</string>
+</resources>

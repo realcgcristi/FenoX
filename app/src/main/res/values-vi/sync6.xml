@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Kết nối bằng tài khoản ban đầu.</string>
+  <string name="offline_relink">Liên kết bản sao cũ với tài khoản này hoặc chọn tên mới.</string>
+  <string name="offline_manage">Thư mục ngoại tuyến</string>
+  <string name="offline_all">Làm mới mọi thư mục đã kết nối</string>
+  <string name="nas_recover">Chỉ khôi phục phiên bản trước đã xác minh nếu thiếu tệp đích.</string>
+  <string name="nas_keep">Giữ nguyên tệp</string>
+  <string name="export_incomplete">Kiểm tra xem bản sao ở đích có đầy đủ không.</string>
+  <string name="trash_partial">Đã gián đoạn khi xóa. Chỉ có thể khôi phục các tệp còn lại.</string>
+  <string name="sync_age">Tuổi tệp tối đa (ngày)</string>
+  <string name="sync_filter_hint">Bỏ qua cả hai bản sao nếu một bản vượt giới hạn.</string>
+  <string name="sync_filtered">Đã loại trừ · %1$d</string>
+  <string name="recovery_export">Xuất danh sách khôi phục</string>
+  <string name="recovery_open">Khôi phục từ danh sách</string>
+  <string name="recovery_source">Chọn thư mục sao lưu chứa “%1$s”.</string>
+  <string name="recovery_new">Khôi phục vào thư mục mới</string>
+  <string name="rotation_keep">Giữ 4 bản sao lưu hằng tuần và 12 bản hằng tháng</string>
+  <string name="rotation_paused">Số tệp giảm hơn một nửa. Đã tạm dừng tự động xóa.</string>
+  <string name="rotation_review">Xem lại các bản sao lưu sẽ xóa</string>
+  <string name="rotation_resume">Xóa các bản trong danh sách và tiếp tục</string>
+  <string name="remote_trash">Thùng rác máy chủ</string>
+  <string name="remote_recycle">Ẩn tệp trên máy chủ. Khôi phục từ thiết bị này.</string>
+  <string name="provider_disconnect">Khi ngắt kết nối, quá trình làm mới sẽ dừng và các bản sao ngoại tuyến sẽ được giữ lại.</string>
+</resources>

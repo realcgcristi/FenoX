@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">ფორმულები ცხრილების აპში ხელახლა გამოთვალეთ.</string>
+    <string name="media_masks">არაუმეტეს 1 000 დამთხვევისა. დასკანერებული გვერდები და პოზიციის გარეშე ტექსტი ხელით შეამოწმეთ.</string>
+    <string name="media_interleave">დასკანერებული გვერდების მონაცვლეობით გაერთიანება</string>
+    <string name="media_linear">დროის წრფივი შესწორება. შეამოწმეთ ჭრები და გადაფარვები.</string>
+    <string name="media_motion">მოძრავი ფოტო</string>
+    <string name="media_motion_hint">რედაქტირებული ფოტოები კარგავს ვიდეოსა და ხმას.</string>
+    <string name="media_soft">კამერით გადაღებული ფოტოები მცირე რაოდენობის მკვეთრი კიდეებით</string>
+    <string name="media_unsupported">მხარდაუჭერელი საკონტროლო ჯამი</string>
+    <string name="media_gap">მაქსიმალური შუალედი GPX წერტილებს შორის</string>
+    <string name="media_gps">GPS კოორდინატების ჩაწერა ასლებში</string>
+    <string name="media_notes">კითხვის ჩანიშვნები</string>
+    <string name="media_align">ხელით შეამოწმეთ გვერდების შესაბამისობა.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">පරීක්ෂණ එකතුවක් හෝ කොටස් ලැයිස්තුවක් නැත. අවසන් කොටස නැති නම් එක් කළ ගොනුව අසම්පූර්ණ විය හැක.</string>
+  <string name="join_anyway">තහවුරු නොකර එක් කරන්න</string>
+  <string name="archive_per_folder">එක් ෆෝල්ඩරයකට ZIP ගොනුව බැගින්</string>
+  <string name="share_again">අස්ථානගත වූ ගොනු මුල් යෙදුමෙන් නැවත බෙදා ගන්න.</string>
+  <string name="row_height">පේළියේ උස</string>
+  <string name="folder_inherit">උප ෆෝල්ඩරවල මෙම දසුන භාවිත කරන්න</string>
+  <string name="folder_omit">FenoX තුළ පමණක් සඟවන්න</string>
+  <string name="dual_flip">පැනල දෙකේ පිහිටීම මාරු කරන්න</string>
+</resources>

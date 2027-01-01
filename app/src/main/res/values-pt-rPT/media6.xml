@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Recalcule as fórmulas numa aplicação de folhas de cálculo.</string>
+    <string name="media_masks">Até 1 000 correspondências. Verifique manualmente as digitalizações e o texto sem dados de posição.</string>
+    <string name="media_interleave">Intercalar digitalizações</string>
+    <string name="media_linear">Ajuste linear do tempo. Verifique os cortes e as sobreposições.</string>
+    <string name="media_motion">Foto em movimento</string>
+    <string name="media_motion_hint">As fotos editadas perdem o vídeo e o áudio.</string>
+    <string name="media_soft">Fotos da câmara com poucos contornos nítidos</string>
+    <string name="media_unsupported">Soma de verificação não suportada</string>
+    <string name="media_gap">Intervalo máximo entre pontos GPX</string>
+    <string name="media_gps">Gravar coordenadas GPS nas cópias</string>
+    <string name="media_notes">Notas de leitura</string>
+    <string name="media_align">Verifique manualmente a correspondência das páginas.</string>
+</resources>

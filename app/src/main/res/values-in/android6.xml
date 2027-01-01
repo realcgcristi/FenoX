@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Simpan teks pendamping sebagai catatan</string>
+  <string name="share_zip">Bagikan sebagai ZIP</string>
+  <string name="share_zip_note">Pembersihan ZIP otomatis dimulai setelah 24 jam.</string>
+  <string name="widget_collection">Koleksi dinamis</string>
+  <string name="widget_names">Tampilkan nama file di layar utama</string>
+</resources>

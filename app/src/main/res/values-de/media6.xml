@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Formeln in einem Tabellenkalkulationsprogramm neu berechnen.</string>
+    <string name="media_masks">Bis zu 1.000 Treffer. Scans und Text ohne Positionsangaben manuell prüfen.</string>
+    <string name="media_interleave">Scans abwechselnd zusammenfügen</string>
+    <string name="media_linear">Lineare Zeitanpassung. Schnitte und Überlappungen prüfen.</string>
+    <string name="media_motion">Bewegungsfoto</string>
+    <string name="media_motion_hint">Bearbeitete Fotos verlieren Video und Ton.</string>
+    <string name="media_soft">Kamerafotos mit wenigen scharfen Konturen</string>
+    <string name="media_unsupported">Nicht unterstützte Prüfsumme</string>
+    <string name="media_gap">Maximaler Abstand zwischen GPX-Punkten</string>
+    <string name="media_gps">GPS-Koordinaten in Kopien schreiben</string>
+    <string name="media_notes">Lesenotizen</string>
+    <string name="media_align">Seitenzuordnung manuell prüfen.</string>
+</resources>

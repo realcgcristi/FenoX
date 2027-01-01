@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">በመጀመሪያው መለያ ይገናኙ።</string>
+  <string name="offline_relink">የቆየውን ቅጂ ከዚህ መለያ ጋር ያገናኙ ወይም አዲስ ስም ይምረጡ።</string>
+  <string name="offline_manage">ከመስመር ውጭ አቃፊዎች</string>
+  <string name="offline_all">ሁሉንም የተገናኙ አቃፊዎች አድስ</string>
+  <string name="nas_recover">የመድረሻው ፋይል ከሌለ ብቻ የተረጋገጠውን የቀድሞ ስሪት መልስ።</string>
+  <string name="nas_keep">ፋይሎቹ ሳይቀየሩ ይቆዩ</string>
+  <string name="export_incomplete">መድረሻው ላይ ያልተሟላ ቅጂ ካለ ያረጋግጡ።</string>
+  <string name="trash_partial">ስረዛ ተቋርጧል። የቀሩትን ፋይሎች ብቻ መመለስ ይቻላል።</string>
+  <string name="sync_age">ከፍተኛ ዕድሜ (ቀናት)</string>
+  <string name="sync_filter_hint">አንዱ ገደብ ካለፈ ሁለቱንም ቅጂዎች ዝለል።</string>
+  <string name="sync_filtered">የተገለሉ · %1$d</string>
+  <string name="recovery_export">የመመለሻ ዝርዝር ላክ</string>
+  <string name="recovery_open">ከዝርዝር መልስ</string>
+  <string name="recovery_source">“%1$s” ያለበትን የመጠባበቂያ አቃፊ ይምረጡ።</string>
+  <string name="recovery_new">ወደ አዲስ አቃፊ መልስ</string>
+  <string name="rotation_keep">4 ሳምንታዊና 12 ወርሃዊ ቅጂዎችን አስቀምጥ</string>
+  <string name="rotation_paused">የፋይሎች ብዛት ከግማሽ በላይ ቀንሷል። ራስ-ሰር ስረዛ ቆሟል።</string>
+  <string name="rotation_review">የሚሰረዙ ቅጂዎችን ገምግም</string>
+  <string name="rotation_resume">የተዘረዘሩትን ቅጂዎች ሰርዝና ቀጥል</string>
+  <string name="remote_trash">የአገልጋይ መጣያ</string>
+  <string name="remote_recycle">ፋይሎቹን በአገልጋዩ ላይ ደብቅ። ከዚህ መሣሪያ ይመልሱ።</string>
+  <string name="provider_disconnect">ግንኙነቱን ማቋረጥ ማደስን ያቆማል፣ የመስመር ውጭ ቅጂዎችን ያቆያል።</string>
+</resources>

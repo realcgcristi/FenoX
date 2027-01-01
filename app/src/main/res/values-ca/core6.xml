@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">No hi ha cap suma de verificació ni llista de parts. Si falta l’última part, el fitxer resultant pot quedar incomplet.</string>
+  <string name="join_anyway">Uneix sense verificar</string>
+  <string name="archive_per_folder">Un ZIP per carpeta</string>
+  <string name="share_again">Torna a compartir els fitxers que falten des de l’aplicació d’origen.</string>
+  <string name="row_height">Alçada de la fila</string>
+  <string name="folder_inherit">Utilitza aquesta vista a les subcarpetes</string>
+  <string name="folder_omit">Amaga només al FenoX</string>
+  <string name="dual_flip">Intercanvia els panells</string>
+</resources>

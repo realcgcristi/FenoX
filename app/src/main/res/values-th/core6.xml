@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">ไม่มีเช็กซัมหรือรายการส่วนต่าง ๆ หากขาดส่วนสุดท้าย ไฟล์ที่รวมแล้วอาจไม่สมบูรณ์</string>
+  <string name="join_anyway">รวมโดยไม่ตรวจสอบ</string>
+  <string name="archive_per_folder">สร้าง ZIP แยกแต่ละโฟลเดอร์</string>
+  <string name="share_again">แชร์ไฟล์ที่ขาดจากแอปต้นทางอีกครั้ง</string>
+  <string name="row_height">ความสูงของแถว</string>
+  <string name="folder_inherit">ใช้มุมมองนี้ในโฟลเดอร์ย่อย</string>
+  <string name="folder_omit">ซ่อนใน FenoX เท่านั้น</string>
+  <string name="dual_flip">สลับตำแหน่งแผง</string>
+</resources>

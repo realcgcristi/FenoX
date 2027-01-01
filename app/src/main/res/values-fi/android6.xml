@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Tallenna oheisteksti muistiinpanona</string>
+  <string name="share_zip">Jaa ZIP-tiedostona</string>
+  <string name="share_zip_note">ZIP-tiedoston automaattinen poisto alkaa 24 tunnin kuluttua.</string>
+  <string name="widget_collection">Päivittyvä kokoelma</string>
+  <string name="widget_names">Näytä tiedostonimet aloitusnäytöllä</string>
+</resources>

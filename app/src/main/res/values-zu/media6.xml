@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Bala amafomula kabusha kuhlelo lwesipredishithi.</string>
+    <string name="media_masks">Okufanayo okungafika ku-1 000. Hlola mathupha amakhasi askeniwe nombhalo ongenayo imininingwane yendawo.</string>
+    <string name="media_interleave">Hlanganisa amakhasi askeniwe ngokushintshana</string>
+    <string name="media_linear">Isikhathi silungiswa ngezinga elingaguquki. Hlola izindawo ezisikiwe nezigqagqene.</string>
+    <string name="media_motion">Isithombe esinyakazayo</string>
+    <string name="media_motion_hint">Izithombe ezihleliwe zilahlekelwa yividiyo nomsindo.</string>
+    <string name="media_soft">Izithombe zekhamera ezinemiphetho embalwa ecacile</string>
+    <string name="media_unsupported">Isamba sokuqinisekisa asisekelwa</string>
+    <string name="media_gap">Igebe elikhulu phakathi kwamaphoyinti e-GPX</string>
+    <string name="media_gps">Bhala izixhumanisi ze-GPS kumakhophi</string>
+    <string name="media_notes">Amanothi okufunda</string>
+    <string name="media_align">Hlola mathupha ukuthi amakhasi ayahambisana.</string>
+</resources>

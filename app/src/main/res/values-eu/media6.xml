@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Kalkulatu berriro formulak kalkulu-orrien aplikazio batean.</string>
+    <string name="media_masks">Gehienez 1.000 bat-etortze. Egiaztatu eskuz eskaneatutako orriak eta kokapenik gabeko testua.</string>
+    <string name="media_interleave">Tartekatu eskaneatutako orriak</string>
+    <string name="media_linear">Denbora-doikuntza lineala. Egiaztatu mozketak eta gainjartzeak.</string>
+    <string name="media_motion">Argazki mugikorra</string>
+    <string name="media_motion_hint">Editatutako argazkiek bideoa eta audioa galtzen dituzte.</string>
+    <string name="media_soft">Ertz garbi gutxiko kamerako argazkiak</string>
+    <string name="media_unsupported">Onartu gabeko kontrol-batura</string>
+    <string name="media_gap">GPX puntuen arteko gehieneko tartea</string>
+    <string name="media_gps">Idatzi GPS koordenatuak kopietan</string>
+    <string name="media_notes">Irakurketa-oharrak</string>
+    <string name="media_align">Egiaztatu eskuz orriak bat datozen.</string>
+</resources>

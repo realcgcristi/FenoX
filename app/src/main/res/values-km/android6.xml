@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">រក្សាទុកអត្ថបទភ្ជាប់ជាកំណត់ចំណាំ</string>
+  <string name="share_zip">ចែករំលែកជា ZIP</string>
+  <string name="share_zip_note">ការលុបឯកសារ ZIP ដោយស្វ័យប្រវត្តិនឹងចាប់ផ្ដើមក្រោយ ២៤ ម៉ោង។</string>
+  <string name="widget_collection">បណ្ដុំដែលធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ</string>
+  <string name="widget_names">បង្ហាញឈ្មោះឯកសារលើអេក្រង់ដើម</string>
+</resources>

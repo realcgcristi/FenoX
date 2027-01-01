@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">স্প্রেডশিট অ্যাপে সূত্রগুলি আবার গণনা করুন।</string>
+    <string name="media_masks">সর্বোচ্চ ১,০০০টি মিল। স্ক্যান ও অবস্থান জানা নেই এমন লেখা নিজে যাচাই করুন।</string>
+    <string name="media_interleave">স্ক্যান করা পৃষ্ঠাগুলি পালা করে সাজান</string>
+    <string name="media_linear">সময় সরলরৈখিকভাবে বদলায়। কাটা ও ওভারল্যাপ করা অংশ যাচাই করুন।</string>
+    <string name="media_motion">চলমান ছবি</string>
+    <string name="media_motion_hint">সম্পাদিত ছবিতে ভিডিও ও অডিও থাকবে না।</string>
+    <string name="media_soft">অল্প স্পষ্ট প্রান্তযুক্ত ক্যামেরার ছবি</string>
+    <string name="media_unsupported">অসমর্থিত চেকসাম</string>
+    <string name="media_gap">GPX বিন্দুগুলির মধ্যে সর্বোচ্চ ব্যবধান</string>
+    <string name="media_gps">কপিতে GPS স্থানাঙ্ক লিখুন</string>
+    <string name="media_notes">পড়ার নোট</string>
+    <string name="media_align">পৃষ্ঠার মিল নিজে যাচাই করুন।</string>
+</resources>

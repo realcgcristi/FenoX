@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Nav kontrolsummas vai daļu saraksta. Ja trūkst pēdējās daļas, apvienotais fails var būt nepilnīgs.</string>
+  <string name="join_anyway">Apvienot bez pārbaudes</string>
+  <string name="archive_per_folder">Viens ZIP fails katrai mapei</string>
+  <string name="share_again">Vēlreiz kopīgojiet trūkstošos failus no sākotnējās lietotnes.</string>
+  <string name="row_height">Rindas augstums</string>
+  <string name="folder_inherit">Lietot šo skatu apakšmapēs</string>
+  <string name="folder_omit">Paslēpt tikai lietotnē FenoX</string>
+  <string name="dual_flip">Samainīt rūtis vietām</string>
+</resources>

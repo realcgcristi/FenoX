@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">表計算アプリで数式を再計算してください。</string>
+    <string name="media_masks">最大 1,000 件です。スキャン画像や位置情報のないテキストは目視で確認してください。</string>
+    <string name="media_interleave">スキャンしたページを交互に結合</string>
+    <string name="media_linear">時間を直線的に補正します。カットや重複を確認してください。</string>
+    <string name="media_motion">モーション フォト</string>
+    <string name="media_motion_hint">写真を編集すると動画と音声が失われます。</string>
+    <string name="media_soft">輪郭が不鮮明なカメラ写真</string>
+    <string name="media_unsupported">未対応のチェックサム</string>
+    <string name="media_gap">GPX ポイント間の最大間隔</string>
+    <string name="media_gps">コピーに GPS 座標を書き込む</string>
+    <string name="media_notes">読書メモ</string>
+    <string name="media_align">ページの対応を目視で確認してください。</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Formülleri bir e-tablo uygulamasında yeniden hesaplayın.</string>
+    <string name="media_masks">En fazla 1.000 eşleşme. Taramaları ve konumu bilinmeyen metinleri elle kontrol edin.</string>
+    <string name="media_interleave">Taramaları dönüşümlü birleştir</string>
+    <string name="media_linear">Doğrusal zaman ayarı. Kesintileri ve çakışmaları kontrol edin.</string>
+    <string name="media_motion">Hareketli fotoğraf</string>
+    <string name="media_motion_hint">Düzenlenen fotoğraflar video ve sesi kaybeder.</string>
+    <string name="media_soft">Keskin kenarı az olan kamera çekimleri</string>
+    <string name="media_unsupported">Desteklenmeyen sağlama toplamı</string>
+    <string name="media_gap">GPX noktaları arasındaki en büyük aralık</string>
+    <string name="media_gps">GPS koordinatlarını kopyalara yaz</string>
+    <string name="media_notes">Okuma notları</string>
+    <string name="media_align">Sayfaların eşleşmesini elle kontrol edin.</string>
+</resources>

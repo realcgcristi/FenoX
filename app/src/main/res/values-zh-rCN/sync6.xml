@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">请使用原账号连接。</string>
+  <string name="offline_relink">将旧副本关联到此账号，或选择新名称。</string>
+  <string name="offline_manage">离线文件夹</string>
+  <string name="offline_all">刷新所有已连接的文件夹</string>
+  <string name="nas_recover">仅当目标文件不存在时，才恢复已验证的旧版本。</string>
+  <string name="nas_keep">保持文件不变</string>
+  <string name="export_incomplete">请检查目标位置是否有不完整的副本。</string>
+  <string name="trash_partial">删除已中断。只能恢复剩余的文件。</string>
+  <string name="sync_age">文件最大龄期（天）</string>
+  <string name="sync_filter_hint">如果其中一个副本超出限制，则跳过两个副本。</string>
+  <string name="sync_filtered">已排除 · %1$d</string>
+  <string name="recovery_export">导出恢复清单</string>
+  <string name="recovery_open">从清单恢复</string>
+  <string name="recovery_source">请选择包含“%1$s”的备份文件夹。</string>
+  <string name="recovery_new">恢复到新文件夹</string>
+  <string name="rotation_keep">保留 4 份每周备份和 12 份每月备份</string>
+  <string name="rotation_paused">文件数量减少超过一半，已暂停自动删除。</string>
+  <string name="rotation_review">查看要删除的备份</string>
+  <string name="rotation_resume">删除列出的备份并继续</string>
+  <string name="remote_trash">远程回收站</string>
+  <string name="remote_recycle">在服务器上隐藏这些文件，可从此设备恢复。</string>
+  <string name="provider_disconnect">断开连接后将停止刷新并保留离线副本。</string>
+</resources>

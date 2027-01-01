@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Saglabāt pievienoto tekstu kā piezīmi</string>
+  <string name="share_zip">Kopīgot ZIP formātā</string>
+  <string name="share_zip_note">ZIP faila automātiska dzēšana sāksies pēc 24 stundām.</string>
+  <string name="widget_collection">Dinamiska kolekcija</string>
+  <string name="widget_names">Rādīt failu nosaukumus sākuma ekrānā</string>
+</resources>

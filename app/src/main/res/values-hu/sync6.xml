@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Csatlakozz az eredeti fiókkal.</string>
+  <string name="offline_relink">Kapcsold a korábbi másolatot ehhez a fiókhoz, vagy válassz új nevet.</string>
+  <string name="offline_manage">Offline mappák</string>
+  <string name="offline_all">Minden csatlakoztatott mappa frissítése</string>
+  <string name="nas_recover">Az ellenőrzött korábbi verzió visszaállítása csak hiányzó célfájl esetén.</string>
+  <string name="nas_keep">Fájlok változatlanul hagyása</string>
+  <string name="export_incomplete">Ellenőrizd, nincs-e hiányos másolat a célhelyen.</string>
+  <string name="trash_partial">A törlés megszakadt. Csak a megmaradt fájlok állíthatók vissza.</string>
+  <string name="sync_age">Legnagyobb kor (nap)</string>
+  <string name="sync_filter_hint">Mindkét másolat kihagyása, ha valamelyik túllépi a korlátot.</string>
+  <string name="sync_filtered">Kizárva · %1$d</string>
+  <string name="recovery_export">Helyreállítási lista exportálása</string>
+  <string name="recovery_open">Visszaállítás listából</string>
+  <string name="recovery_source">Válaszd ki a(z) „%1$s” elemet tartalmazó mentési mappát.</string>
+  <string name="recovery_new">Visszaállítás új mappába</string>
+  <string name="rotation_keep">4 heti és 12 havi mentés megőrzése</string>
+  <string name="rotation_paused">A fájlok száma kevesebb mint felére csökkent. Az automatikus törlés szünetel.</string>
+  <string name="rotation_review">Törlendő mentések áttekintése</string>
+  <string name="rotation_resume">Felsorolt mentések törlése és folytatás</string>
+  <string name="remote_trash">Kiszolgálói lomtár</string>
+  <string name="remote_recycle">Fájlok elrejtése a kiszolgálón. Visszaállítás erről az eszközről.</string>
+  <string name="provider_disconnect">A leválasztás leállítja a frissítést és megtartja az offline másolatokat.</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">စာရင်းဇယားအက်ပ်တွင် ဖော်မြူလာများကို ပြန်တွက်ပါ။</string>
+    <string name="media_masks">အများဆုံး ကိုက်ညီမှု ၁,၀၀၀။ စကင်ဖတ်ထားသော စာမျက်နှာများနှင့် တည်နေရာမပါသော စာသားကို ကိုယ်တိုင်စစ်ပါ။</string>
+    <string name="media_interleave">စကင်စာမျက်နှာများကို တစ်လှည့်စီ ပေါင်းပါ</string>
+    <string name="media_linear">အချိန်ကို မျဉ်းဖြောင့်ပုံစံဖြင့် ညှိပါမည်။ ဖြတ်ထားသည့်အပိုင်းနှင့် ထပ်နေသည့်အပိုင်းများကို စစ်ပါ။</string>
+    <string name="media_motion">လှုပ်ရှားဓာတ်ပုံ</string>
+    <string name="media_motion_hint">ပြင်ဆင်ထားသော ဓာတ်ပုံများတွင် ဗီဒီယိုနှင့် အသံ ပျောက်သွားပါမည်။</string>
+    <string name="media_soft">ပြတ်သားသော အနားစွန်းနည်းသည့် ကင်မရာဓာတ်ပုံများ</string>
+    <string name="media_unsupported">စစ်ဆေးပေါင်းလဒ်ကို မပံ့ပိုးပါ</string>
+    <string name="media_gap">GPX အမှတ်များကြား အများဆုံး အကွာအဝေး</string>
+    <string name="media_gps">မိတ္တူများတွင် GPS ကိုဩဒိနိတ်များ ရေးထည့်ပါ</string>
+    <string name="media_notes">ဖတ်စာမှတ်စုများ</string>
+    <string name="media_align">စာမျက်နှာများ ကိုက်ညီမှုကို ကိုယ်တိုင်စစ်ပါ။</string>
+</resources>

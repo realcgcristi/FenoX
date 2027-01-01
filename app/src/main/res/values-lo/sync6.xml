@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">ເຊື່ອມຕໍ່ດ້ວຍບັນຊີເດີມ</string>
+  <string name="offline_relink">ເຊື່ອມສຳເນົາເກົ່າກັບບັນຊີນີ້ ຫຼື ເລືອກຊື່ໃໝ່</string>
+  <string name="offline_manage">ໂຟນເດີອອບລາຍ</string>
+  <string name="offline_all">ໂຫຼດທຸກໂຟນເດີທີ່ເຊື່ອມຕໍ່ຄືນໃໝ່</string>
+  <string name="nas_recover">ກູ້ຄືນລຸ້ນກ່ອນທີ່ກວດແລ້ວ ເມື່ອບໍ່ມີໄຟລ໌ປາຍທາງເທົ່ານັ້ນ</string>
+  <string name="nas_keep">ປ່ອຍໄຟລ໌ໄວ້ຄືເກົ່າ</string>
+  <string name="export_incomplete">ກວດວ່າມີສຳເນົາບໍ່ຄົບຢູ່ປາຍທາງບໍ່</string>
+  <string name="trash_partial">ການລຶບຖືກຂັດຈັງຫວະ. ກູ້ຄືນໄດ້ສະເພາະໄຟລ໌ທີ່ເຫຼືອ</string>
+  <string name="sync_age">ອາຍຸສູງສຸດ (ມື້)</string>
+  <string name="sync_filter_hint">ຂ້າມທັງສອງສຳເນົາ ຖ້າອັນໜຶ່ງເກີນຂີດຈຳກັດ</string>
+  <string name="sync_filtered">ຍົກເວັ້ນ · %1$d</string>
+  <string name="recovery_export">ສົ່ງອອກລາຍການກູ້ຄືນ</string>
+  <string name="recovery_open">ກູ້ຄືນຈາກລາຍການ</string>
+  <string name="recovery_source">ເລືອກໂຟນເດີສຳຮອງທີ່ມີ “%1$s”</string>
+  <string name="recovery_new">ກູ້ຄືນໃສ່ໂຟນເດີໃໝ່</string>
+  <string name="rotation_keep">ເກັບສຳເນົາລາຍອາທິດ 4 ຊຸດ ແລະ ລາຍເດືອນ 12 ຊຸດ</string>
+  <string name="rotation_paused">ຈຳນວນໄຟລ໌ຫຼຸດເກີນເຄິ່ງ. ຢຸດລຶບອັດຕະໂນມັດຊົ່ວຄາວ</string>
+  <string name="rotation_review">ກວດສຳເນົາທີ່ຈະລຶບ</string>
+  <string name="rotation_resume">ລຶບສຳເນົາໃນລາຍການແລ້ວສືບຕໍ່</string>
+  <string name="remote_trash">ຖັງຂີ້ເຫຍື້ອເຊີບເວີ</string>
+  <string name="remote_recycle">ເຊື່ອງໄຟລ໌ໃນເຊີບເວີ. ກູ້ຄືນຈາກອຸປະກອນນີ້</string>
+  <string name="provider_disconnect">ຕັດການເຊື່ອມຕໍ່ແລ້ວຈະຢຸດໂຫຼດໃໝ່ ແລະ ເກັບສຳເນົາອອບລາຍໄວ້</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">İlkin hesabla qoşulun.</string>
+  <string name="offline_relink">Köhnə nüsxəni bu hesaba bağlayın və ya yeni ad seçin.</string>
+  <string name="offline_manage">Oflayn qovluqlar</string>
+  <string name="offline_all">Bütün qoşulmuş qovluqları yenilə</string>
+  <string name="nas_recover">Yoxlanmış əvvəlki versiyanı yalnız hədəf fayl olmadıqda bərpa et.</string>
+  <string name="nas_keep">Faylları dəyişmə</string>
+  <string name="export_incomplete">Hədəfdə natamam nüsxənin olub-olmadığını yoxlayın.</string>
+  <string name="trash_partial">Silmə dayandı. Yalnız qalan faylları bərpa etmək olar.</string>
+  <string name="sync_age">Maksimum müddət (gün)</string>
+  <string name="sync_filter_hint">Biri həddi keçirsə, hər iki nüsxəni ötür.</string>
+  <string name="sync_filtered">İstisnalar · %1$d</string>
+  <string name="recovery_export">Bərpa siyahısını ixrac et</string>
+  <string name="recovery_open">Siyahıdan bərpa et</string>
+  <string name="recovery_source">“%1$s” olan ehtiyat nüsxə qovluğunu seçin.</string>
+  <string name="recovery_new">Yeni qovluğa bərpa et</string>
+  <string name="rotation_keep">4 həftəlik və 12 aylıq nüsxə saxla</string>
+  <string name="rotation_paused">Faylların sayı yarıdan çox azaldı. Avtomatik silmə dayandırıldı.</string>
+  <string name="rotation_review">Silinəcək nüsxələri yoxla</string>
+  <string name="rotation_resume">Siyahıdakı nüsxələri sil və davam et</string>
+  <string name="remote_trash">Serverin zibil qutusu</string>
+  <string name="remote_recycle">Faylları serverdə gizlədin. Bu cihazdan bərpa edin.</string>
+  <string name="provider_disconnect">Bağlantı kəsiləndə yeniləmə dayanır, oflayn nüsxələr saxlanır.</string>
+</resources>

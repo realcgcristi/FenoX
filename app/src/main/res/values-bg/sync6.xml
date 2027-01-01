@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Свържете се с първоначалния профил.</string>
+  <string name="offline_relink">Свържете по-старо копие с този профил или изберете ново име.</string>
+  <string name="offline_manage">Офлайн папки</string>
+  <string name="offline_all">Опресняване на всички свързани папки</string>
+  <string name="nas_recover">Възстановяване на проверената предишна версия само ако целевият файл липсва.</string>
+  <string name="nas_keep">Оставяне на файловете без промяна</string>
+  <string name="export_incomplete">Проверете дали в местоназначението има непълно копие.</string>
+  <string name="trash_partial">Изтриването е прекъснато. Могат да се възстановят само останалите файлове.</string>
+  <string name="sync_age">Максимална възраст (дни)</string>
+  <string name="sync_filter_hint">Пропускане на двете копия, ако едното надхвърля ограничение.</string>
+  <string name="sync_filtered">Изключени · %1$d</string>
+  <string name="recovery_export">Експортиране на списък за възстановяване</string>
+  <string name="recovery_open">Възстановяване от списък</string>
+  <string name="recovery_source">Изберете папката за резервни копия, съдържаща “%1$s”.</string>
+  <string name="recovery_new">Възстановяване в нова папка</string>
+  <string name="rotation_keep">Запазване на 4 седмични и 12 месечни копия</string>
+  <string name="rotation_paused">Броят на файловете е намалял с повече от половината. Автоматичното изтриване е на пауза.</string>
+  <string name="rotation_review">Преглед на копията за изтриване</string>
+  <string name="rotation_resume">Изтриване на изброените копия и продължаване</string>
+  <string name="remote_trash">Кошче на сървъра</string>
+  <string name="remote_recycle">Скрийте файловете на сървъра. Възстановете ги от това устройство.</string>
+  <string name="provider_disconnect">Прекъсването спира опресняването и запазва офлайн копията.</string>
+</resources>

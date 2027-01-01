@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Konektatu jatorrizko kontuarekin.</string>
+  <string name="offline_relink">Lotu aurreko kopia bat kontu honi edo aukeratu beste izen bat.</string>
+  <string name="offline_manage">Lineaz kanpoko karpetak</string>
+  <string name="offline_all">Freskatu konektatutako karpeta guztiak</string>
+  <string name="nas_recover">Helburuko fitxategia falta bada soilik leheneratu egiaztatutako aurreko bertsioa.</string>
+  <string name="nas_keep">Utzi fitxategiak bere horretan</string>
+  <string name="export_incomplete">Egiaztatu kopia osatugaberik dagoen helburuan.</string>
+  <string name="trash_partial">Ezabaketa eten da. Geratzen diren fitxategiak soilik lehenera daitezke.</string>
+  <string name="sync_age">Gehieneko adina (egunak)</string>
+  <string name="sync_filter_hint">Saltatu bi kopiak bietako batek muga gainditzen badu.</string>
+  <string name="sync_filtered">Baztertuak · %1$d</string>
+  <string name="recovery_export">Esportatu leheneratze-zerrenda</string>
+  <string name="recovery_open">Leheneratu zerrenda batetik</string>
+  <string name="recovery_source">Hautatu “%1$s” duen babeskopien karpeta.</string>
+  <string name="recovery_new">Leheneratu karpeta berri batean</string>
+  <string name="rotation_keep">Gorde asteko 4 eta hileko 12 babeskopia</string>
+  <string name="rotation_paused">Fitxategi kopurua erdira baino gutxiagora jaitsi da. Ezabaketa automatikoa etenda.</string>
+  <string name="rotation_review">Berrikusi ezabatzeko babeskopiak</string>
+  <string name="rotation_resume">Ezabatu zerrendako babeskopiak eta jarraitu</string>
+  <string name="remote_trash">Zerbitzariko zakarrontzia</string>
+  <string name="remote_recycle">Ezkutatu fitxategiak zerbitzarian. Leheneratu gailu honetatik.</string>
+  <string name="provider_disconnect">Deskonektatzean eguneratzeak gelditu eta lineaz kanpoko kopiak gordetzen dira.</string>
+</resources>

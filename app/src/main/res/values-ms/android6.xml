@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Simpan teks yang disertakan sebagai nota</string>
+  <string name="share_zip">Kongsi sebagai ZIP</string>
+  <string name="share_zip_note">Pembersihan ZIP automatik bermula selepas 24 jam.</string>
+  <string name="widget_collection">Koleksi dinamik</string>
+  <string name="widget_names">Tunjukkan nama fail pada skrin utama</string>
+</resources>

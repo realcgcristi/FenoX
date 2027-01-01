@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">မူလအကောင့်ဖြင့် ချိတ်ဆက်ပါ။</string>
+  <string name="offline_relink">မိတ္တူဟောင်းကို ဤအကောင့်နှင့် ချိတ်ပါ သို့မဟုတ် အမည်အသစ် ရွေးပါ။</string>
+  <string name="offline_manage">အော့ဖ်လိုင်း ဖိုင်တွဲများ</string>
+  <string name="offline_all">ချိတ်ထားသော ဖိုင်တွဲအားလုံးကို ပြန်လည်စစ်ဆေးပါ</string>
+  <string name="nas_recover">သိမ်းမည့်နေရာတွင် ဖိုင်မရှိမှသာ အတည်ပြုပြီးသော ယခင်ဗားရှင်းကို ပြန်ယူပါ။</string>
+  <string name="nas_keep">ဖိုင်များကို မပြောင်းလဲဘဲထားပါ</string>
+  <string name="export_incomplete">သိမ်းမည့်နေရာတွင် မပြည့်စုံသော မိတ္တူရှိမရှိ စစ်ပါ။</string>
+  <string name="trash_partial">ဖျက်နေစဉ် ပြတ်တောက်သွားသည်။ ကျန်ဖိုင်များကိုသာ ပြန်ယူနိုင်သည်။</string>
+  <string name="sync_age">အများဆုံး သက်တမ်း (ရက်)</string>
+  <string name="sync_filter_hint">မိတ္တူတစ်ခုခုက ကန့်သတ်ချက်ကျော်လျှင် နှစ်ခုလုံးကို ကျော်ပါ။</string>
+  <string name="sync_filtered">ချန်လှပ်ထားသည် · %1$d</string>
+  <string name="recovery_export">ပြန်ယူရန်စာရင်းကို ထုတ်ယူပါ</string>
+  <string name="recovery_open">ပြန်ယူရန်စာရင်းမှ ပြန်ယူပါ</string>
+  <string name="recovery_source">“%1$s” ပါသည့် အရန်ဖိုင်တွဲကို ရွေးပါ။</string>
+  <string name="recovery_new">ဖိုင်တွဲအသစ်ထဲသို့ ပြန်ယူပါ</string>
+  <string name="rotation_keep">အပတ်စဉ် အရန်မိတ္တူ ၄ ခုနှင့် လစဉ် ၁၂ ခု သိမ်းထားပါ</string>
+  <string name="rotation_paused">ဖိုင်အရေအတွက် ထက်ဝက်ကျော် လျော့သွားသည်။ အလိုအလျောက် ဖျက်ခြင်းကို ခေတ္တရပ်ထားသည်။</string>
+  <string name="rotation_review">ဖျက်မည့် အရန်မိတ္တူများကို စစ်ဆေးပါ</string>
+  <string name="rotation_resume">စာရင်းပါ အရန်မိတ္တူများကို ဖျက်ပြီး ပြန်စပါ</string>
+  <string name="remote_trash">အဝေးရှိ အမှိုက်ပုံး</string>
+  <string name="remote_recycle">ဤဖိုင်များကို ဆာဗာပေါ်တွင် ဝှက်ပါ။ ဤစက်မှ ပြန်ယူပါ။</string>
+  <string name="provider_disconnect">ချိတ်ဆက်မှု ဖြုတ်ပါက ပြန်လည်စစ်ဆေးမှု ရပ်ပြီး အော့ဖ်လိုင်း မိတ္တူများ ကျန်ရှိမည်။</string>
+</resources>

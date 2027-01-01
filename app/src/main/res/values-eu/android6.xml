@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Gorde erantsitako testua ohar gisa</string>
+  <string name="share_zip">Partekatu ZIP gisa</string>
+  <string name="share_zip_note">24 ordu igarotakoan hasiko da ZIP fitxategia automatikoki ezabatzen.</string>
+  <string name="widget_collection">Bilduma dinamikoa</string>
+  <string name="widget_names">Erakutsi fitxategien izenak hasierako pantailan</string>
+</resources>

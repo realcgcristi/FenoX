@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Vuelve a calcular las fórmulas en una aplicación de hojas de cálculo.</string>
+    <string name="media_masks">Hasta 1,000 coincidencias. Revisa a mano los escaneos y el texto sin datos de posición.</string>
+    <string name="media_interleave">Intercalar escaneos</string>
+    <string name="media_linear">Ajuste de tiempo lineal. Revisa los cortes y las superposiciones.</string>
+    <string name="media_motion">Foto en movimiento</string>
+    <string name="media_motion_hint">Las fotos editadas pierden el video y el audio.</string>
+    <string name="media_soft">Fotos de la cámara con pocos bordes nítidos</string>
+    <string name="media_unsupported">Suma de verificación no compatible</string>
+    <string name="media_gap">Intervalo máximo entre puntos GPX</string>
+    <string name="media_gps">Guardar las coordenadas GPS en las copias</string>
+    <string name="media_notes">Notas de lectura</string>
+    <string name="media_align">Comprueba a mano que las páginas coincidan.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">沒有校驗和或分卷清單。如缺少最後一個分卷，合併後的檔案可能不完整。</string>
+  <string name="join_anyway">不驗證直接合併</string>
+  <string name="archive_per_folder">每個資料夾各建一個 ZIP 檔</string>
+  <string name="share_again">請從原來的應用程式重新分享缺少的檔案。</string>
+  <string name="row_height">行高</string>
+  <string name="folder_inherit">將此檢視套用至子資料夾</string>
+  <string name="folder_omit">只在 FenoX 中隱藏</string>
+  <string name="dual_flip">對調窗格</string>
+</resources>

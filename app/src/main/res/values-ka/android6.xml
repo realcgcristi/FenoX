@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">თანდართული ტექსტის შენიშვნად შენახვა</string>
+  <string name="share_zip">ZIP ფაილად გაზიარება</string>
+  <string name="share_zip_note">ZIP ფაილის ავტომატური წაშლა 24 საათის შემდეგ დაიწყება.</string>
+  <string name="widget_collection">განახლებადი კოლექცია</string>
+  <string name="widget_names">ფაილების სახელების ჩვენება მთავარ ეკრანზე</string>
+</resources>

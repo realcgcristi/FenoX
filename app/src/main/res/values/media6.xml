@@ -1,0 +1,14 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="media_recalculate">Recalculate formulas in a spreadsheet app.</string>
+    <string name="media_masks">Up to 1,000 matches. Check scans and text without positions manually.</string>
+    <string name="media_interleave">Interleave scans</string>
+    <string name="media_linear">Linear timing. Check for cuts and overlaps.</string>
+    <string name="media_motion">Motion Photo</string>
+    <string name="media_motion_hint">Edited photos lose video and audio.</string>
+    <string name="media_soft">Camera shots with few sharp edges</string>
+    <string name="media_unsupported">Unsupported checksum</string>
+    <string name="media_gap">Maximum gap between GPX points</string>
+    <string name="media_gps">Write GPS coordinates to copies</string>
+    <string name="media_notes">Reading notes</string>
+    <string name="media_align">Check page alignment manually.</string>
+</resources>

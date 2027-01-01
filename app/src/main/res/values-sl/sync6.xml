@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Povežite se s prvotnim računom.</string>
+  <string name="offline_relink">Povežite starejšo kopijo s tem računom ali izberite novo ime.</string>
+  <string name="offline_manage">Mape brez povezave</string>
+  <string name="offline_all">Osveži vse povezane mape</string>
+  <string name="nas_recover">Obnovi preverjeno prejšnjo različico le, če ciljna datoteka manjka.</string>
+  <string name="nas_keep">Pusti datoteke nespremenjene</string>
+  <string name="export_incomplete">Preverite, ali je na cilju nepopolna kopija.</string>
+  <string name="trash_partial">Brisanje prekinjeno. Obnovite lahko le preostale datoteke.</string>
+  <string name="sync_age">Največja starost (dni)</string>
+  <string name="sync_filter_hint">Preskoči obe kopiji, če ena presega omejitev.</string>
+  <string name="sync_filtered">Izključeno · %1$d</string>
+  <string name="recovery_export">Izvozi seznam za obnovitev</string>
+  <string name="recovery_open">Obnovi s seznama</string>
+  <string name="recovery_source">Izberite mapo z varnostno kopijo, ki vsebuje “%1$s”.</string>
+  <string name="recovery_new">Obnovi v novo mapo</string>
+  <string name="rotation_keep">Obdrži 4 tedenske in 12 mesečnih kopij</string>
+  <string name="rotation_paused">Število datotek se je zmanjšalo za več kot polovico. Samodejno brisanje je začasno ustavljeno.</string>
+  <string name="rotation_review">Preglej kopije za brisanje</string>
+  <string name="rotation_resume">Izbriši navedene kopije in nadaljuj</string>
+  <string name="remote_trash">Koš na strežniku</string>
+  <string name="remote_recycle">Skrij datoteke na strežniku. Obnovite jih iz te naprave.</string>
+  <string name="provider_disconnect">Prekinitev povezave ustavi osveževanje in ohrani kopije brez povezave.</string>
+</resources>

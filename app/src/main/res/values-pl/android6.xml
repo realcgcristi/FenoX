@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Zapisz dołączony tekst jako notatkę</string>
+  <string name="share_zip">Udostępnij jako ZIP</string>
+  <string name="share_zip_note">Automatyczne usuwanie pliku ZIP rozpocznie się po 24 godzinach.</string>
+  <string name="widget_collection">Dynamiczna kolekcja</string>
+  <string name="widget_names">Pokazuj nazwy plików na ekranie głównym</string>
+</resources>

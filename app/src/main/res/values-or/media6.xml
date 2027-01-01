@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">ସ୍ପ୍ରେଡସିଟ୍ ଆପରେ ସୂତ୍ରଗୁଡ଼ିକୁ ପୁଣି ଗଣନା କରନ୍ତୁ।</string>
+    <string name="media_masks">ସର୍ବାଧିକ ୧,୦୦୦ ମେଳ। ସ୍କାନ୍ ଏବଂ ଅବସ୍ଥାନ ସୂଚନା ନଥିବା ଲେଖା ନିଜେ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="media_interleave">ସ୍କାନ୍ କରାଯାଇଥିବା ପୃଷ୍ଠାଗୁଡ଼ିକୁ ପାଳି କରି ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="media_linear">ସମୟର ରୈଖିକ ସଂଶୋଧନ। କଟା ଏବଂ ଓଭରଲ୍ୟାପ୍ ହୋଇଥିବା ଅଂଶ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="media_motion">ଚଳନ୍ତା ଫଟୋ</string>
+    <string name="media_motion_hint">ସମ୍ପାଦିତ ଫଟୋରେ ଭିଡିଓ ଓ ଅଡିଓ ରହିବ ନାହିଁ।</string>
+    <string name="media_soft">ଅଳ୍ପ ସ୍ପଷ୍ଟ ଧାର ଥିବା କ୍ୟାମେରା ଫଟୋ</string>
+    <string name="media_unsupported">ଚେକସମ୍ ସମର୍ଥିତ ନୁହେଁ</string>
+    <string name="media_gap">GPX ବିନ୍ଦୁ ମଧ୍ୟରେ ସର୍ବାଧିକ ବ୍ୟବଧାନ</string>
+    <string name="media_gps">କପିରେ GPS ସ୍ଥାନାଙ୍କ ଲେଖନ୍ତୁ</string>
+    <string name="media_notes">ପଠନ ଟିପ୍ପଣୀ</string>
+    <string name="media_align">ପୃଷ୍ଠା ମେଳ ନିଜେ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+</resources>

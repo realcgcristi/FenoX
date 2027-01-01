@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Hifadhi maandishi yaliyoambatishwa kama dokezo</string>
+  <string name="share_zip">Shiriki kama ZIP</string>
+  <string name="share_zip_note">Ufutaji wa kiotomatiki wa faili ya ZIP huanza baada ya saa 24.</string>
+  <string name="widget_collection">Mkusanyiko unaosasishwa</string>
+  <string name="widget_names">Onyesha majina ya faili kwenye skrini ya kwanza</string>
+</resources>

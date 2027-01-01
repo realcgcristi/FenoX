@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Connectez-vous avec le compte d’origine.</string>
+  <string name="offline_relink">Associez une ancienne copie à ce compte ou choisissez un autre nom.</string>
+  <string name="offline_manage">Dossiers hors connexion</string>
+  <string name="offline_all">Actualiser tous les dossiers connectés</string>
+  <string name="nas_recover">Restaurer la version précédente vérifiée uniquement si le fichier de destination manque.</string>
+  <string name="nas_keep">Laisser les fichiers intacts</string>
+  <string name="export_incomplete">Vérifiez si la copie est incomplète à destination.</string>
+  <string name="trash_partial">Suppression interrompue. Seuls les fichiers restants peuvent être restaurés.</string>
+  <string name="sync_age">Ancienneté maximale (jours)</string>
+  <string name="sync_filter_hint">Ignorer les deux copies si l’une dépasse une limite.</string>
+  <string name="sync_filtered">Exclus · %1$d</string>
+  <string name="recovery_export">Exporter la liste de récupération</string>
+  <string name="recovery_open">Restaurer depuis une liste</string>
+  <string name="recovery_source">Choisissez le dossier de sauvegarde contenant “%1$s”.</string>
+  <string name="recovery_new">Restaurer dans un nouveau dossier</string>
+  <string name="rotation_keep">Conserver 4 sauvegardes hebdomadaires et 12 mensuelles</string>
+  <string name="rotation_paused">Le nombre de fichiers a diminué de plus de moitié. Suppression automatique suspendue.</string>
+  <string name="rotation_review">Vérifier les sauvegardes à supprimer</string>
+  <string name="rotation_resume">Supprimer les sauvegardes indiquées et reprendre</string>
+  <string name="remote_trash">Corbeille distante</string>
+  <string name="remote_recycle">Masquez ces fichiers sur le serveur. Restaurez-les depuis cet appareil.</string>
+  <string name="provider_disconnect">La déconnexion arrête les actualisations et conserve les copies hors connexion.</string>
+</resources>

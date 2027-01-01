@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">添付テキストをメモとして保存</string>
+  <string name="share_zip">ZIP 形式で共有</string>
+  <string name="share_zip_note">24 時間後に ZIP ファイルの自動削除が始まります。</string>
+  <string name="widget_collection">自動更新コレクション</string>
+  <string name="widget_names">ホーム画面にファイル名を表示</string>
+</resources>

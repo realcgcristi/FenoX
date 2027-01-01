@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Формулаларды электрондық кесте қолданбасында қайта есептеңіз.</string>
+    <string name="media_masks">1 000 сәйкестікке дейін. Сканерленген беттер мен орны белгісіз мәтінді қолмен тексеріңіз.</string>
+    <string name="media_interleave">Сканерленген беттерді кезектестіріп біріктіру</string>
+    <string name="media_linear">Уақытты сызықтық түзету. Қиылған және қабаттасқан бөліктерді тексеріңіз.</string>
+    <string name="media_motion">Қозғалмалы фото</string>
+    <string name="media_motion_hint">Өңделген фотолардағы бейне мен дыбыс жоғалады.</string>
+    <string name="media_soft">Анық жиектері аз камера суреттері</string>
+    <string name="media_unsupported">Қолдау көрсетілмейтін бақылау сомасы</string>
+    <string name="media_gap">GPX нүктелерінің арасындағы ең үлкен аралық</string>
+    <string name="media_gps">GPS координаттарын көшірмелерге жазу</string>
+    <string name="media_notes">Оқу жазбалары</string>
+    <string name="media_align">Беттердің сәйкестігін қолмен тексеріңіз.</string>
+</resources>

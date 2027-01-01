@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Unganisha kwa akaunti ya kwanza.</string>
+  <string name="offline_relink">Unganisha nakala ya zamani na akaunti hii au chagua jina jipya.</string>
+  <string name="offline_manage">Folda za nje ya mtandao</string>
+  <string name="offline_all">Onyesha upya folda zote zilizounganishwa</string>
+  <string name="nas_recover">Rejesha toleo la awali lililothibitishwa ikiwa tu faili lengwa halipo.</string>
+  <string name="nas_keep">Acha faili bila mabadiliko</string>
+  <string name="export_incomplete">Angalia kama kuna nakala isiyokamilika kwenye lengwa.</string>
+  <string name="trash_partial">Ufutaji ulikatizwa. Faili zilizosalia pekee zinaweza kurejeshwa.</string>
+  <string name="sync_age">Umri wa juu (siku)</string>
+  <string name="sync_filter_hint">Ruka nakala zote mbili iwapo moja inazidi kikomo.</string>
+  <string name="sync_filtered">Zilizotengwa · %1$d</string>
+  <string name="recovery_export">Hamisha orodha ya urejeshaji</string>
+  <string name="recovery_open">Rejesha kwa kutumia orodha</string>
+  <string name="recovery_source">Chagua folda ya hifadhi rudufu yenye “%1$s”.</string>
+  <string name="recovery_new">Rejesha kwenye folda mpya</string>
+  <string name="rotation_keep">Hifadhi nakala 4 za kila wiki na 12 za kila mwezi</string>
+  <string name="rotation_paused">Idadi ya faili ilipungua kwa zaidi ya nusu. Ufutaji wa kiotomatiki umesitishwa.</string>
+  <string name="rotation_review">Kagua nakala za kufuta</string>
+  <string name="rotation_resume">Futa nakala zilizoorodheshwa na uendelee</string>
+  <string name="remote_trash">Tupio la seva</string>
+  <string name="remote_recycle">Ficha faili hizi kwenye seva. Zirejeshe kutoka kifaa hiki.</string>
+  <string name="provider_disconnect">Kukata muunganisho husimamisha masasisho na kuhifadhi nakala za nje ya mtandao.</string>
+</resources>

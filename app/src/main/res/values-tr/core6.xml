@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Sağlama toplamı veya parça listesi yok. Son parça eksikse birleştirilen dosya eksik kalabilir.</string>
+  <string name="join_anyway">Doğrulamadan birleştir</string>
+  <string name="archive_per_folder">Her klasör için bir ZIP</string>
+  <string name="share_again">Eksik dosyaları kaynak uygulamadan tekrar paylaşın.</string>
+  <string name="row_height">Satır yüksekliği</string>
+  <string name="folder_inherit">Bu görünümü alt klasörlerde kullan</string>
+  <string name="folder_omit">Yalnızca FenoX’ta gizle</string>
+  <string name="dual_flip">Panellerin yerini değiştir</string>
+</resources>

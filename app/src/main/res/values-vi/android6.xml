@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Lưu văn bản đi kèm dưới dạng ghi chú</string>
+  <string name="share_zip">Chia sẻ dưới dạng ZIP</string>
+  <string name="share_zip_note">Tệp ZIP sẽ bắt đầu được tự động xóa sau 24 giờ.</string>
+  <string name="widget_collection">Bộ sưu tập tự cập nhật</string>
+  <string name="widget_names">Hiện tên tệp trên màn hình chính</string>
+</resources>

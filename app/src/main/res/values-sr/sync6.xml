@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Повежите се првобитним налогом.</string>
+  <string name="offline_relink">Повежите старију копију са овим налогом или изаберите нови назив.</string>
+  <string name="offline_manage">Офлајн фолдери</string>
+  <string name="offline_all">Освежи све повезане фолдере</string>
+  <string name="nas_recover">Врати проверену претходну верзију само ако недостаје одредишна датотека.</string>
+  <string name="nas_keep">Остави датотеке непромењене</string>
+  <string name="export_incomplete">Проверите има ли непотпуне копије на одредишту.</string>
+  <string name="trash_partial">Брисање прекинуто. Могуће је вратити само преостале датотеке.</string>
+  <string name="sync_age">Највећа старост (дани)</string>
+  <string name="sync_filter_hint">Прескочи обе копије ако једна премашује ограничење.</string>
+  <string name="sync_filtered">Изузето · %1$d</string>
+  <string name="recovery_export">Извези листу за опоравак</string>
+  <string name="recovery_open">Врати са листе</string>
+  <string name="recovery_source">Изаберите фолдер резервне копије који садржи “%1$s”.</string>
+  <string name="recovery_new">Врати у нови фолдер</string>
+  <string name="rotation_keep">Задржи 4 недељне и 12 месечних копија</string>
+  <string name="rotation_paused">Број датотека се смањио за више од пола. Аутоматско брисање је паузирано.</string>
+  <string name="rotation_review">Прегледај копије за брисање</string>
+  <string name="rotation_resume">Избриши наведене копије и настави</string>
+  <string name="remote_trash">Корпа на серверу</string>
+  <string name="remote_recycle">Сакриј датотеке на серверу. Вратите их са овог уређаја.</string>
+  <string name="provider_disconnect">Прекид везе зауставља освежавање и чува офлајн копије.</string>
+</resources>

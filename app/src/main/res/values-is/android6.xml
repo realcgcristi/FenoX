@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Vista meðfylgjandi texta sem minnispunkt</string>
+  <string name="share_zip">Deila sem ZIP-skrá</string>
+  <string name="share_zip_note">Sjálfvirk eyðing ZIP-skrárinnar hefst eftir 24 klukkustundir.</string>
+  <string name="widget_collection">Safn sem uppfærist sjálfkrafa</string>
+  <string name="widget_names">Sýna skráarheiti á heimaskjánum</string>
+</resources>

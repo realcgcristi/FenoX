@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">ບໍ່ມີຄ່າກວດສອບ ຫຼື ລາຍການສ່ວນຕ່າງໆ. ຖ້າຂາດສ່ວນສຸດທ້າຍ ໄຟລ໌ທີ່ລວມແລ້ວອາດບໍ່ສົມບູນ.</string>
+  <string name="join_anyway">ລວມໂດຍບໍ່ກວດສອບ</string>
+  <string name="archive_per_folder">ໜຶ່ງໄຟລ໌ ZIP ຕໍ່ໂຟນເດີ</string>
+  <string name="share_again">ແບ່ງປັນໄຟລ໌ທີ່ຂາດຈາກແອັບຕົ້ນທາງອີກຄັ້ງ.</string>
+  <string name="row_height">ຄວາມສູງຂອງແຖວ</string>
+  <string name="folder_inherit">ໃຊ້ມຸມມອງນີ້ໃນໂຟນເດີຍ່ອຍ</string>
+  <string name="folder_omit">ເຊື່ອງສະເພາະໃນ FenoX</string>
+  <string name="dual_flip">ສະຫຼັບຕຳແໜ່ງແຜງ</string>
+</resources>

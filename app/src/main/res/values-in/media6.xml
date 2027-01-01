@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Hitung ulang rumus di aplikasi spreadsheet.</string>
+    <string name="media_masks">Hingga 1.000 kecocokan. Periksa pindaian dan teks tanpa data posisi secara manual.</string>
+    <string name="media_interleave">Selang-selingkan hasil pindai</string>
+    <string name="media_linear">Penyesuaian waktu linear. Periksa potongan dan bagian yang tumpang tindih.</string>
+    <string name="media_motion">Foto bergerak</string>
+    <string name="media_motion_hint">Foto yang diedit kehilangan video dan audio.</string>
+    <string name="media_soft">Foto kamera dengan sedikit tepi tajam</string>
+    <string name="media_unsupported">Checksum tidak didukung</string>
+    <string name="media_gap">Jarak maksimum antartitik GPX</string>
+    <string name="media_gps">Tulis koordinat GPS ke salinan</string>
+    <string name="media_notes">Catatan bacaan</string>
+    <string name="media_align">Periksa kecocokan halaman secara manual.</string>
+</resources>

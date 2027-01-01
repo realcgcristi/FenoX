@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">सँगै आएको पाठलाई नोटका रूपमा सेभ गर्नुहोस्</string>
+  <string name="share_zip">ZIP का रूपमा सेयर गर्नुहोस्</string>
+  <string name="share_zip_note">२४ घण्टापछि ZIP फाइल आफैँ मेटिने प्रक्रिया सुरु हुन्छ।</string>
+  <string name="widget_collection">आफैँ अपडेट हुने सङ्ग्रह</string>
+  <string name="widget_names">होम स्क्रिनमा फाइलका नाम देखाउनुहोस्</string>
+</resources>

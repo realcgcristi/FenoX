@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Tengstu með upphaflega reikningnum.</string>
+  <string name="offline_relink">Tengdu eldra afrit við þennan reikning eða veldu nýtt heiti.</string>
+  <string name="offline_manage">Möppur án nettengingar</string>
+  <string name="offline_all">Uppfæra allar tengdar möppur</string>
+  <string name="nas_recover">Endurheimtu staðfesta fyrri útgáfu aðeins ef markskrána vantar.</string>
+  <string name="nas_keep">Halda skrám óbreyttum</string>
+  <string name="export_incomplete">Athugaðu hvort ófullgert afrit sé á áfangastað.</string>
+  <string name="trash_partial">Eyðing rofin. Aðeins er hægt að endurheimta skrár sem eftir eru.</string>
+  <string name="sync_age">Hámarksaldur (dagar)</string>
+  <string name="sync_filter_hint">Sleppa báðum afritum ef annað fer yfir mörk.</string>
+  <string name="sync_filtered">Undanskilið · %1$d</string>
+  <string name="recovery_export">Flytja út endurheimtarlista</string>
+  <string name="recovery_open">Endurheimta úr lista</string>
+  <string name="recovery_source">Veldu afritunarmöppuna með “%1$s”.</string>
+  <string name="recovery_new">Endurheimta í nýja möppu</string>
+  <string name="rotation_keep">Geyma 4 vikuleg og 12 mánaðarleg afrit</string>
+  <string name="rotation_paused">Skrám fækkaði um meira en helming. Sjálfvirk eyðing stöðvuð.</string>
+  <string name="rotation_review">Skoða afrit sem á að eyða</string>
+  <string name="rotation_resume">Eyða afritum á lista og halda áfram</string>
+  <string name="remote_trash">Rusl á þjóni</string>
+  <string name="remote_recycle">Fela skrárnar á þjóninum. Endurheimtu þær úr þessu tæki.</string>
+  <string name="provider_disconnect">Aftenging stöðvar uppfærslur en geymir staðbundin afrit.</string>
+</resources>

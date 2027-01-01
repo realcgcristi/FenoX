@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Αποθήκευση του συνοδευτικού κειμένου ως σημείωσης</string>
+  <string name="share_zip">Κοινοποίηση ως ZIP</string>
+  <string name="share_zip_note">Η αυτόματη διαγραφή του αρχείου ZIP ξεκινά μετά από 24 ώρες.</string>
+  <string name="widget_collection">Δυναμική συλλογή</string>
+  <string name="widget_names">Εμφάνιση ονομάτων αρχείων στην αρχική οθόνη</string>
+</resources>

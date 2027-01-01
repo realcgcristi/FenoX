@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Recalculez les formules dans un tableur.</string>
+    <string name="media_masks">Jusqu’à 1 000 résultats. Vérifiez manuellement les pages numérisées et le texte sans données de position.</string>
+    <string name="media_interleave">Intercaler les pages numérisées</string>
+    <string name="media_linear">Réglage linéaire du temps. Vérifiez les coupures et les chevauchements.</string>
+    <string name="media_motion">Photo animée</string>
+    <string name="media_motion_hint">Les photos modifiées perdent la vidéo et le son.</string>
+    <string name="media_soft">Photos de l’appareil avec peu de contours nets</string>
+    <string name="media_unsupported">Somme de contrôle non prise en charge</string>
+    <string name="media_gap">Écart maximal entre les points GPX</string>
+    <string name="media_gps">Enregistrer les coordonnées GPS dans les copies</string>
+    <string name="media_notes">Notes de lecture</string>
+    <string name="media_align">Vérifiez manuellement la correspondance des pages.</string>
+</resources>

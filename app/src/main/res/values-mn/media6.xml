@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Хүснэгтийн аппад томьёог дахин тооцоолно уу.</string>
+    <string name="media_masks">1,000 хүртэлх тохирол. Скан хийсэн хуудас болон байршлын мэдээлэлгүй бичвэрийг гараар шалгана уу.</string>
+    <string name="media_interleave">Скан хийсэн хуудсыг ээлжлэн нэгтгэх</string>
+    <string name="media_linear">Хугацааг шугаман байдлаар тохируулна. Тасалсан болон давхардсан хэсгийг шалгана уу.</string>
+    <string name="media_motion">Хөдөлгөөнт зураг</string>
+    <string name="media_motion_hint">Зургийг засахад видео, дуу нь устах болно.</string>
+    <string name="media_soft">Тод ирмэг цөөнтэй камерын зургууд</string>
+    <string name="media_unsupported">Дэмждэггүй шалгах нийлбэр</string>
+    <string name="media_gap">GPX цэгүүд хоорондын хамгийн их зай</string>
+    <string name="media_gps">Хуулбарт GPS координат бичих</string>
+    <string name="media_notes">Уншлагын тэмдэглэл</string>
+    <string name="media_align">Хуудсууд таарч буй эсэхийг гараар шалгана уу.</string>
+</resources>

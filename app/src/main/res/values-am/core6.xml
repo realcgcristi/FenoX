@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">የማረጋገጫ ድምር ወይም የክፍሎች ዝርዝር የለም። የመጨረሻው ክፍል ከጎደለ የተጣመረው ፋይል ያልተሟላ ሊሆን ይችላል።</string>
+  <string name="join_anyway">ሳያረጋግጡ ያጣምሩ</string>
+  <string name="archive_per_folder">ለእያንዳንዱ አቃፊ አንድ ZIP ፋይል</string>
+  <string name="share_again">የጎደሉትን ፋይሎች ከዋናው መተግበሪያ እንደገና ያጋሩ።</string>
+  <string name="row_height">የረድፍ ቁመት</string>
+  <string name="folder_inherit">ይህን እይታ በንዑስ አቃፊዎች ውስጥ ተጠቀም</string>
+  <string name="folder_omit">በFenoX ውስጥ ብቻ ደብቅ</string>
+  <string name="dual_flip">የፓነሎቹን ቦታ ቀይር</string>
+</resources>

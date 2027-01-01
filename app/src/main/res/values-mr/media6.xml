@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">स्प्रेडशीट ॲपमध्ये सूत्रांची पुन्हा गणना करा.</string>
+    <string name="media_masks">जास्तीत जास्त १,००० जुळण्या. स्कॅन आणि स्थानाची माहिती नसलेला मजकूर स्वतः तपासा.</string>
+    <string name="media_interleave">स्कॅन केलेली पाने आळीपाळीने जोडा</string>
+    <string name="media_linear">वेळेत रेषीय बदल. कापलेले आणि एकमेकांवर येणारे भाग तपासा.</string>
+    <string name="media_motion">गतिमान फोटो</string>
+    <string name="media_motion_hint">संपादित फोटोंमधून व्हिडिओ आणि ऑडिओ काढला जाईल.</string>
+    <string name="media_soft">कमी स्पष्ट कडा असलेले कॅमेरा फोटो</string>
+    <string name="media_unsupported">चेकसम समर्थित नाही</string>
+    <string name="media_gap">GPX बिंदूंमधील कमाल अंतर</string>
+    <string name="media_gps">प्रतींमध्ये GPS निर्देशांक लिहा</string>
+    <string name="media_notes">वाचनाच्या नोंदी</string>
+    <string name="media_align">पाने जुळतात का ते स्वतः तपासा.</string>
+</resources>

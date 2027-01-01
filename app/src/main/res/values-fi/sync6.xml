@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Yhdistä alkuperäisellä tilillä.</string>
+  <string name="offline_relink">Liitä vanha kopio tähän tiliin tai valitse uusi nimi.</string>
+  <string name="offline_manage">Offline-kansiot</string>
+  <string name="offline_all">Päivitä kaikki yhdistetyt kansiot</string>
+  <string name="nas_recover">Palauta tarkistettu edellinen versio vain, jos kohdetiedosto puuttuu.</string>
+  <string name="nas_keep">Jätä tiedostot ennalleen</string>
+  <string name="export_incomplete">Tarkista, onko kohteessa puutteellinen kopio.</string>
+  <string name="trash_partial">Poisto keskeytyi. Vain jäljellä olevat tiedostot voi palauttaa.</string>
+  <string name="sync_age">Enimmäisikä (päivää)</string>
+  <string name="sync_filter_hint">Ohita molemmat kopiot, jos toinen ylittää rajan.</string>
+  <string name="sync_filtered">Ohitettu · %1$d</string>
+  <string name="recovery_export">Vie palautusluettelo</string>
+  <string name="recovery_open">Palauta luettelosta</string>
+  <string name="recovery_source">Valitse varmuuskopiokansio, jossa on “%1$s”.</string>
+  <string name="recovery_new">Palauta uuteen kansioon</string>
+  <string name="rotation_keep">Säilytä 4 viikko- ja 12 kuukausivarmuuskopiota</string>
+  <string name="rotation_paused">Tiedostojen määrä väheni yli puoleen. Automaattinen poisto keskeytettiin.</string>
+  <string name="rotation_review">Tarkista poistettavat varmuuskopiot</string>
+  <string name="rotation_resume">Poista luetellut varmuuskopiot ja jatka</string>
+  <string name="remote_trash">Palvelimen roskakori</string>
+  <string name="remote_recycle">Piilota tiedostot palvelimella. Palauta ne tällä laitteella.</string>
+  <string name="provider_disconnect">Yhteyden katkaisu pysäyttää päivitykset ja säilyttää paikalliset kopiot.</string>
+</resources>

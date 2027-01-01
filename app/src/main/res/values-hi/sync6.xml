@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">मूल खाते से कनेक्ट करें।</string>
+  <string name="offline_relink">पुरानी कॉपी को इस खाते से जोड़ें या नया नाम चुनें।</string>
+  <string name="offline_manage">ऑफ़लाइन फ़ोल्डर</string>
+  <string name="offline_all">सभी जुड़े फ़ोल्डर रीफ़्रेश करें</string>
+  <string name="nas_recover">सत्यापित पिछला संस्करण तभी बहाल करें जब गंतव्य पर फ़ाइल न हो।</string>
+  <string name="nas_keep">फ़ाइलें जैसी हैं वैसी ही रखें</string>
+  <string name="export_incomplete">गंतव्य पर अधूरी कॉपी की जाँच करें।</string>
+  <string name="trash_partial">मिटाना अधूरा रह गया। सिर्फ़ बची हुई फ़ाइलें बहाल की जा सकती हैं।</string>
+  <string name="sync_age">अधिकतम आयु (दिन)</string>
+  <string name="sync_filter_hint">अगर कोई भी कॉपी सीमा पार करती है, तो दोनों को छोड़ दें।</string>
+  <string name="sync_filtered">बाहर रखी गईं · %1$d</string>
+  <string name="recovery_export">रिकवरी सूची निर्यात करें</string>
+  <string name="recovery_open">रिकवरी सूची से बहाल करें</string>
+  <string name="recovery_source">वह बैकअप फ़ोल्डर चुनें जिसमें “%1$s” है।</string>
+  <string name="recovery_new">नए फ़ोल्डर में बहाल करें</string>
+  <string name="rotation_keep">4 साप्ताहिक और 12 मासिक बैकअप रखें</string>
+  <string name="rotation_paused">फ़ाइलों की संख्या आधे से ज़्यादा घट गई। अपने आप हटाना रोक दिया गया है।</string>
+  <string name="rotation_review">हटाए जाने वाले बैकअप देखें</string>
+  <string name="rotation_resume">सूची के बैकअप हटाकर फिर शुरू करें</string>
+  <string name="remote_trash">रिमोट ट्रैश</string>
+  <string name="remote_recycle">ये फ़ाइलें सर्वर पर छिपाएँ। इन्हें इस डिवाइस से बहाल करें।</string>
+  <string name="provider_disconnect">डिस्कनेक्ट करने पर रीफ़्रेश रुक जाएगा और ऑफ़लाइन कॉपी बनी रहेंगी।</string>
+</resources>

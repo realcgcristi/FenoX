@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Բանաձևերը վերահաշվարկեք աղյուսակների հավելվածում։</string>
+    <string name="media_masks">Մինչև 1000 համընկնում։ Ձեռքով ստուգեք սկանավորված էջերը և դիրքի տվյալներ չունեցող տեքստը։</string>
+    <string name="media_interleave">Հերթագայել սկանավորված էջերը</string>
+    <string name="media_linear">Ժամանակի գծային ճշգրտում։ Ստուգեք կտրվածքներն ու համընկնող հատվածները։</string>
+    <string name="media_motion">Շարժվող լուսանկար</string>
+    <string name="media_motion_hint">Խմբագրված լուսանկարները կորցնում են տեսանյութը և ձայնը։</string>
+    <string name="media_soft">Տեսախցիկի լուսանկարներ՝ քիչ հստակ եզրերով</string>
+    <string name="media_unsupported">Չաջակցվող ստուգիչ գումար</string>
+    <string name="media_gap">GPX կետերի միջև առավելագույն միջակայքը</string>
+    <string name="media_gps">GPS կոորդինատները գրել պատճեններում</string>
+    <string name="media_notes">Ընթերցման նշումներ</string>
+    <string name="media_align">Ձեռքով ստուգեք էջերի համապատասխանությունը։</string>
+</resources>

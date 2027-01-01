@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">వెంట వచ్చిన వచనాన్ని నోట్‌గా సేవ్ చేయండి</string>
+  <string name="share_zip">ZIPగా షేర్ చేయండి</string>
+  <string name="share_zip_note">24 గంటల తర్వాత ZIP ఫైల్ ఆటోమేటిక్‌గా తొలగించడం మొదలవుతుంది.</string>
+  <string name="widget_collection">ఆటోమేటిక్‌గా అప్‌డేట్ అయ్యే సేకరణ</string>
+  <string name="widget_names">హోమ్ స్క్రీన్‌పై ఫైల్ పేర్లను చూపండి</string>
+</resources>

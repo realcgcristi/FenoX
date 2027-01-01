@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Kokotoa fomula upya katika programu ya lahajedwali.</string>
+    <string name="media_masks">Hadi matokeo 1,000. Kagua mwenyewe kurasa zilizochanganuliwa na maandishi yasiyo na taarifa za nafasi.</string>
+    <string name="media_interleave">Unganisha kurasa zilizochanganuliwa kwa kupishana</string>
+    <string name="media_linear">Muda hubadilika kwa mstari ulionyooka. Kagua sehemu zilizokatwa na zinazopishana.</string>
+    <string name="media_motion">Picha inayosonga</string>
+    <string name="media_motion_hint">Picha zilizohaririwa hupoteza video na sauti.</string>
+    <string name="media_soft">Picha za kamera zenye kingo chache zilizo wazi</string>
+    <string name="media_unsupported">Jumla hakikishi haitumiki</string>
+    <string name="media_gap">Nafasi ya juu kati ya sehemu za GPX</string>
+    <string name="media_gps">Andika viwianishi vya GPS kwenye nakala</string>
+    <string name="media_notes">Madokezo ya usomaji</string>
+    <string name="media_align">Kagua mwenyewe kama kurasa zinalingana.</string>
+</resources>

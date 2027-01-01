@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Nincs ellenőrzőösszeg vagy részlista. Ha az utolsó rész hiányzik, az egyesített fájl hiányos lehet.</string>
+  <string name="join_anyway">Egyesítés ellenőrzés nélkül</string>
+  <string name="archive_per_folder">Mappánként egy ZIP-fájl</string>
+  <string name="share_again">Oszd meg újra a hiányzó fájlokat az eredeti alkalmazásból.</string>
+  <string name="row_height">Sormagasság</string>
+  <string name="folder_inherit">Ez a nézet az almappákban is</string>
+  <string name="folder_omit">Elrejtés csak a FenoXban</string>
+  <string name="dual_flip">Panelek felcserélése</string>
+</resources>

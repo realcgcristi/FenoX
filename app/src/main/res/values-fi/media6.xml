@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Laske kaavat uudelleen taulukkolaskentasovelluksessa.</string>
+    <string name="media_masks">Enintään 1 000 osumaa. Tarkista skannaukset ja teksti ilman sijaintitietoja käsin.</string>
+    <string name="media_interleave">Lomita skannaukset</string>
+    <string name="media_linear">Lineaarinen ajoitus. Tarkista leikkaukset ja päällekkäisyydet.</string>
+    <string name="media_motion">Liikkuva kuva</string>
+    <string name="media_motion_hint">Muokatuista kuvista poistuvat video ja ääni.</string>
+    <string name="media_soft">Kamerakuvat, joissa on vähän teräviä reunoja</string>
+    <string name="media_unsupported">Tarkistussummaa ei tueta</string>
+    <string name="media_gap">GPX-pisteiden suurin väli</string>
+    <string name="media_gps">Kirjoita GPS-koordinaatit kopioihin</string>
+    <string name="media_notes">Lukumuistiinpanot</string>
+    <string name="media_align">Tarkista sivujen vastaavuus käsin.</string>
+</resources>

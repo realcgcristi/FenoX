@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">விரிதாள் செயலியில் சூத்திரங்களை மீண்டும் கணக்கிடவும்.</string>
+    <string name="media_masks">அதிகபட்சம் 1,000 பொருத்தங்கள். ஸ்கேன் செய்த பக்கங்களையும் இடத் தகவல் இல்லாத உரையையும் கைமுறையாகச் சரிபார்க்கவும்.</string>
+    <string name="media_interleave">ஸ்கேன் செய்த பக்கங்களை மாறி மாறி இணை</string>
+    <string name="media_linear">நேரியல் நேரச் சரிசெய்தல். வெட்டப்பட்ட, ஒன்றுடன் ஒன்று சேரும் பகுதிகளைச் சரிபார்க்கவும்.</string>
+    <string name="media_motion">இயங்கும் படம்</string>
+    <string name="media_motion_hint">திருத்திய படங்களில் வீடியோவும் ஆடியோவும் இருக்காது.</string>
+    <string name="media_soft">தெளிவான விளிம்புகள் குறைந்த கேமரா படங்கள்</string>
+    <string name="media_unsupported">ஆதரிக்கப்படாத சரிபார்ப்புத் தொகை</string>
+    <string name="media_gap">GPX புள்ளிகளுக்கு இடையிலான அதிகபட்ச இடைவெளி</string>
+    <string name="media_gps">நகல்களில் GPS ஆயங்களை எழுது</string>
+    <string name="media_notes">வாசிப்புக் குறிப்புகள்</string>
+    <string name="media_align">பக்கங்களின் பொருத்தத்தைக் கைமுறையாகச் சரிபார்க்கவும்.</string>
+</resources>

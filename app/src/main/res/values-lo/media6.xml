@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">ຄິດໄລ່ສູດຄືນໃໝ່ໃນແອັບຕາຕະລາງຄຳນວນ.</string>
+    <string name="media_masks">ກົງກັນສູງສຸດ 1,000 ລາຍການ. ກວດໜ້າທີ່ສະແກນ ແລະ ຂໍ້ຄວາມທີ່ບໍ່ມີຂໍ້ມູນຕຳແໜ່ງດ້ວຍຕົນເອງ.</string>
+    <string name="media_interleave">ລຽງໜ້າສະແກນສະຫຼັບກັນ</string>
+    <string name="media_linear">ປັບເວລາແບບເສັ້ນຊື່. ກວດສ່ວນທີ່ຕັດ ແລະ ຊ້ອນກັນ.</string>
+    <string name="media_motion">ຮູບຖ່າຍເຄື່ອນໄຫວ</string>
+    <string name="media_motion_hint">ຮູບທີ່ແກ້ໄຂຈະເສຍວິດີໂອ ແລະ ສຽງ.</string>
+    <string name="media_soft">ຮູບຈາກກ້ອງທີ່ມີຂອບຄົມຊັດໜ້ອຍ</string>
+    <string name="media_unsupported">ບໍ່ຮອງຮັບຜົນລວມກວດສອບ</string>
+    <string name="media_gap">ໄລຍະຫ່າງສູງສຸດລະຫວ່າງຈຸດ GPX</string>
+    <string name="media_gps">ບັນທຶກພິກັດ GPS ໃສ່ສຳເນົາ</string>
+    <string name="media_notes">ບັນທຶກການອ່ານ</string>
+    <string name="media_align">ກວດຄວາມກົງກັນຂອງໜ້າດ້ວຍຕົນເອງ.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">チェックサムも分割ファイルの一覧もありません。最後のファイルが欠けていると、結合後のファイルが不完全になる可能性があります。</string>
+  <string name="join_anyway">検証せずに結合</string>
+  <string name="archive_per_folder">フォルダごとに ZIP を作成</string>
+  <string name="share_again">元のアプリから不足しているファイルをもう一度共有してください。</string>
+  <string name="row_height">行の高さ</string>
+  <string name="folder_inherit">サブフォルダにもこの表示を適用</string>
+  <string name="folder_omit">FenoX でのみ非表示にする</string>
+  <string name="dual_flip">画面を入れ替える</string>
+</resources>

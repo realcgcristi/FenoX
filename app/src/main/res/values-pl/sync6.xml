@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Połącz się z pierwotnego konta.</string>
+  <string name="offline_relink">Powiąż starszą kopię z tym kontem lub wybierz nową nazwę.</string>
+  <string name="offline_manage">Foldery offline</string>
+  <string name="offline_all">Odśwież wszystkie połączone foldery</string>
+  <string name="nas_recover">Przywróć sprawdzoną wcześniejszą wersję tylko wtedy, gdy brakuje pliku docelowego.</string>
+  <string name="nas_keep">Pozostaw pliki bez zmian</string>
+  <string name="export_incomplete">Sprawdź, czy w miejscu docelowym nie ma niepełnej kopii.</string>
+  <string name="trash_partial">Przerwano usuwanie. Można przywrócić tylko pozostałe pliki.</string>
+  <string name="sync_age">Maksymalny wiek (dni)</string>
+  <string name="sync_filter_hint">Pomiń obie kopie, jeśli jedna przekracza limit.</string>
+  <string name="sync_filtered">Wykluczone · %1$d</string>
+  <string name="recovery_export">Eksportuj listę odzyskiwania</string>
+  <string name="recovery_open">Przywróć z listy</string>
+  <string name="recovery_source">Wybierz folder kopii zapasowej zawierający “%1$s”.</string>
+  <string name="recovery_new">Przywróć w nowym folderze</string>
+  <string name="rotation_keep">Zachowaj 4 kopie tygodniowe i 12 miesięcznych</string>
+  <string name="rotation_paused">Liczba plików spadła o ponad połowę. Wstrzymano automatyczne usuwanie.</string>
+  <string name="rotation_review">Sprawdź kopie do usunięcia</string>
+  <string name="rotation_resume">Usuń wymienione kopie i wznów</string>
+  <string name="remote_trash">Kosz na serwerze</string>
+  <string name="remote_recycle">Ukryj pliki na serwerze. Przywróć je z tego urządzenia.</string>
+  <string name="provider_disconnect">Odłączenie zatrzyma odświeżanie i zachowa kopie offline.</string>
+</resources>

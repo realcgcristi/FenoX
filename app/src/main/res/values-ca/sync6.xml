@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Connecta’t amb el compte original.</string>
+  <string name="offline_relink">Vincula una còpia anterior a aquest compte o tria un nom nou.</string>
+  <string name="offline_manage">Carpetes sense connexió</string>
+  <string name="offline_all">Actualitza totes les carpetes connectades</string>
+  <string name="nas_recover">Restaura la versió anterior verificada només si falta el fitxer de destinació.</string>
+  <string name="nas_keep">Deixa els fitxers intactes</string>
+  <string name="export_incomplete">Comprova si hi ha una còpia incompleta a la destinació.</string>
+  <string name="trash_partial">Supressió interrompuda. Només es poden restaurar els fitxers restants.</string>
+  <string name="sync_age">Antiguitat màxima (dies)</string>
+  <string name="sync_filter_hint">Omet totes dues còpies si una supera un límit.</string>
+  <string name="sync_filtered">Exclosos · %1$d</string>
+  <string name="recovery_export">Exporta la llista de recuperació</string>
+  <string name="recovery_open">Restaura des d’una llista</string>
+  <string name="recovery_source">Tria la carpeta de còpia de seguretat que conté “%1$s”.</string>
+  <string name="recovery_new">Restaura en una carpeta nova</string>
+  <string name="rotation_keep">Conserva 4 còpies setmanals i 12 de mensuals</string>
+  <string name="rotation_paused">El nombre de fitxers s’ha reduït a menys de la meitat. Supressió automàtica en pausa.</string>
+  <string name="rotation_review">Revisa les còpies que se suprimiran</string>
+  <string name="rotation_resume">Suprimeix les còpies indicades i reprèn el procés</string>
+  <string name="remote_trash">Paperera remota</string>
+  <string name="remote_recycle">Amaga els fitxers al servidor. Restaura’ls des d’aquest dispositiu.</string>
+  <string name="provider_disconnect">La desconnexió atura les actualitzacions i conserva les còpies fora de línia.</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">স্প্ৰেডশ্বীট এপত সূত্ৰসমূহ পুনৰ গণনা কৰক।</string>
+    <string name="media_masks">সৰ্বাধিক ১,০০০টা মিল। স্কেন আৰু অৱস্থান নথকা পাঠ নিজে পৰীক্ষা কৰক।</string>
+    <string name="media_interleave">স্কেন কৰা পৃষ্ঠাবোৰ পাল পাতি সজাওক</string>
+    <string name="media_linear">সময়ৰ সালসলনি ৰৈখিক। কটা আৰু ওপৰা-ওপৰি হোৱা অংশ পৰীক্ষা কৰক।</string>
+    <string name="media_motion">চলন্ত ফটো</string>
+    <string name="media_motion_hint">সম্পাদিত ফটোত ভিডিঅ’ আৰু অডিঅ’ নাথাকে।</string>
+    <string name="media_soft">কম স্পষ্ট প্ৰান্ত থকা কেমেৰাৰ ফটো</string>
+    <string name="media_unsupported">চেকছাম সমৰ্থিত নহয়</string>
+    <string name="media_gap">GPX বিন্দুৰ মাজৰ সৰ্বাধিক ব্যৱধান</string>
+    <string name="media_gps">প্ৰতিলিপিত GPS স্থানাংক লিখক</string>
+    <string name="media_notes">পঢ়াৰ টোকা</string>
+    <string name="media_align">পৃষ্ঠাৰ মিল নিজে পৰীক্ষা কৰক।</string>
+</resources>

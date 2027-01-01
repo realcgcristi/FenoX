@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">יש לחשב מחדש את הנוסחאות באפליקציה לגיליונות אלקטרוניים.</string>
+    <string name="media_masks">עד 1,000 התאמות. יש לבדוק ידנית סריקות וטקסט ללא נתוני מיקום.</string>
+    <string name="media_interleave">שילוב סריקות לסירוגין</string>
+    <string name="media_linear">תזמון לינארי. יש לבדוק חיתוכים וחפיפות.</string>
+    <string name="media_motion">תמונה בתנועה</string>
+    <string name="media_motion_hint">לאחר העריכה התמונות יאבדו את הסרטון ואת השמע.</string>
+    <string name="media_soft">תמונות מצלמה עם מעט קווי מתאר חדים</string>
+    <string name="media_unsupported">סכום ביקורת לא נתמך</string>
+    <string name="media_gap">מרווח מרבי בין נקודות GPX</string>
+    <string name="media_gps">כתיבת קואורדינטות GPS בעותקים</string>
+    <string name="media_notes">הערות קריאה</string>
+    <string name="media_align">יש לבדוק ידנית את התאמת העמודים.</string>
+</resources>

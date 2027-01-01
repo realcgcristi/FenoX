@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">ചെക്ക്‌സമോ ഭാഗങ്ങളുടെ പട്ടികയോ ഇല്ല. അവസാന ഭാഗം ഇല്ലെങ്കിൽ കൂട്ടിച്ചേർത്ത ഫയൽ അപൂർണമായേക്കാം.</string>
+  <string name="join_anyway">പരിശോധിക്കാതെ ചേർക്കുക</string>
+  <string name="archive_per_folder">ഓരോ ഫോൾഡറിനും ഓരോ ZIP</string>
+  <string name="share_again">കാണാത്ത ഫയലുകൾ ആദ്യം ഉപയോഗിച്ച ആപ്പിൽ നിന്ന് വീണ്ടും പങ്കിടുക.</string>
+  <string name="row_height">വരിയുടെ ഉയരം</string>
+  <string name="folder_inherit">ഉപഫോൾഡറുകളിൽ ഈ കാഴ്ച ഉപയോഗിക്കുക</string>
+  <string name="folder_omit">FenoX-ൽ മാത്രം മറയ്ക്കുക</string>
+  <string name="dual_flip">പാനലുകളുടെ സ്ഥാനം പരസ്പരം മാറ്റുക</string>
+</resources>

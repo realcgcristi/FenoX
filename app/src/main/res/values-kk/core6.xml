@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Бақылау қосындысы да, бөліктер тізімі де жоқ. Соңғы бөлік болмаса, біріктірілген файл толық болмауы мүмкін.</string>
+  <string name="join_anyway">Тексермей біріктіру</string>
+  <string name="archive_per_folder">Әр қалтаға бір ZIP файлы</string>
+  <string name="share_again">Жетіспейтін файлдарды бастапқы қолданбадан қайта бөлісіңіз.</string>
+  <string name="row_height">Жол биіктігі</string>
+  <string name="folder_inherit">Осы көріністі ішкі қалталарда қолдану</string>
+  <string name="folder_omit">Тек FenoX ішінде жасыру</string>
+  <string name="dual_flip">Панельдердің орнын ауыстыру</string>
+</resources>

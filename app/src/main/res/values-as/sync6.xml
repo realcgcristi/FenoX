@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">মূল একাউণ্টেৰে সংযোগ কৰক।</string>
+  <string name="offline_relink">পুৰণি প্ৰতিলিপি এই একাউণ্টৰ সৈতে সংযোগ কৰক বা নতুন নাম বাছক।</string>
+  <string name="offline_manage">অফলাইন ফ’ল্ডাৰসমূহ</string>
+  <string name="offline_all">সংযুক্ত সকলো ফ’ল্ডাৰ ৰিফ্ৰেছ কৰক</string>
+  <string name="nas_recover">গন্তব্যত ফাইলটো নাথাকিলেহে পৰীক্ষিত আগৰ সংস্কৰণ ঘূৰাই আনক।</string>
+  <string name="nas_keep">ফাইলসমূহ সলনি নকৰাকৈ ৰাখক</string>
+  <string name="export_incomplete">গন্তব্যত অসম্পূৰ্ণ প্ৰতিলিপি আছে নেকি পৰীক্ষা কৰক।</string>
+  <string name="trash_partial">মচোঁতে বাধা আহিল। কেৱল বাকী থকা ফাইলসমূহ ঘূৰাই আনিব পাৰিব।</string>
+  <string name="sync_age">সৰ্বাধিক বয়স (দিন)</string>
+  <string name="sync_filter_hint">যিকোনো এটা প্ৰতিলিপিয়ে সীমা অতিক্ৰম কৰিলে দুয়োটা এৰক।</string>
+  <string name="sync_filtered">বাদ দিয়া হৈছে · %1$d</string>
+  <string name="recovery_export">পুনৰুদ্ধাৰৰ তালিকা ৰপ্তানি কৰক</string>
+  <string name="recovery_open">পুনৰুদ্ধাৰৰ তালিকাৰ পৰা ঘূৰাই আনক</string>
+  <string name="recovery_source">“%1$s” থকা বেকআপ ফ’ল্ডাৰটো বাছক।</string>
+  <string name="recovery_new">নতুন ফ’ল্ডাৰলৈ ঘূৰাই আনক</string>
+  <string name="rotation_keep">৪টা সাপ্তাহিক আৰু ১২টা মাহেকীয়া বেকআপ ৰাখক</string>
+  <string name="rotation_paused">ফাইলৰ সংখ্যা আধাতকৈ বেছি কমিল। স্বয়ংক্ৰিয়ভাৱে মচা স্থগিত আছে।</string>
+  <string name="rotation_review">মচিবলগীয়া বেকআপসমূহ চাওক</string>
+  <string name="rotation_resume">তালিকাৰ বেকআপ মচি পুনৰ আৰম্ভ কৰক</string>
+  <string name="remote_trash">ৰিম’ট ট্ৰেশ্ব</string>
+  <string name="remote_recycle">ছাৰ্ভাৰত এই ফাইলসমূহ লুকুৱাওক। এই ডিভাইচৰ পৰা ঘূৰাই আনক।</string>
+  <string name="provider_disconnect">সংযোগ বিচ্ছিন্ন কৰিলে ৰিফ্ৰেছ বন্ধ হ’ব আৰু অফলাইন প্ৰতিলিপি থাকিব।</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Walang checksum o listahan ng mga bahagi. Kung wala ang huling bahagi, maaaring kulang ang pinagsamang file.</string>
+  <string name="join_anyway">Pagsamahin nang walang pag-verify</string>
+  <string name="archive_per_folder">Isang ZIP bawat folder</string>
+  <string name="share_again">Ibahaging muli ang mga nawawalang file mula sa orihinal na app.</string>
+  <string name="row_height">Taas ng row</string>
+  <string name="folder_inherit">Gamitin ang view na ito sa mga subfolder</string>
+  <string name="folder_omit">Itago sa FenoX lang</string>
+  <string name="dual_flip">Pagpalitin ang mga panel</string>
+</resources>

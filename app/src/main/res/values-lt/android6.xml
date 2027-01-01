@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Išsaugoti pridėtą tekstą kaip pastabą</string>
+  <string name="share_zip">Bendrinti kaip ZIP</string>
+  <string name="share_zip_note">Automatinis ZIP failo šalinimas prasidės po 24 valandų.</string>
+  <string name="widget_collection">Atsinaujinanti kolekcija</string>
+  <string name="widget_names">Rodyti failų pavadinimus pagrindiniame ekrane</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">ပူးတွဲစာသားကို မှတ်စုအဖြစ် သိမ်းရန်</string>
+  <string name="share_zip">ZIP အဖြစ် မျှဝေရန်</string>
+  <string name="share_zip_note">၂၄ နာရီကြာပြီးနောက် ZIP ဖိုင်ကို အလိုအလျောက် စတင်ဖျက်ပါမည်။</string>
+  <string name="widget_collection">အလိုအလျောက် မွမ်းမံသည့် စုစည်းမှု</string>
+  <string name="widget_names">ပင်မမျက်နှာပြင်တွင် ဖိုင်အမည်များ ပြရန်</string>
+</resources>

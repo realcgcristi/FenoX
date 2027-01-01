@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Salvesta kaasasolev tekst märkmena</string>
+  <string name="share_zip">Jaga ZIP-failina</string>
+  <string name="share_zip_note">ZIP-faili automaatne kustutamine algab 24 tunni pärast.</string>
+  <string name="widget_collection">Uuenev kogu</string>
+  <string name="widget_names">Kuva avakuval failinimesid</string>
+</resources>

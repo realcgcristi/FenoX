@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Rillogarit formulat në një aplikacion tabelash llogaritëse.</string>
+    <string name="media_masks">Deri në 1 000 përputhje. Kontrollo me dorë skanimet dhe tekstin pa të dhëna për pozicionin.</string>
+    <string name="media_interleave">Bashko skanimet me radhë</string>
+    <string name="media_linear">Rregullim linear i kohës. Kontrollo prerjet dhe mbivendosjet.</string>
+    <string name="media_motion">Foto në lëvizje</string>
+    <string name="media_motion_hint">Fotot e redaktuara humbin videon dhe audion.</string>
+    <string name="media_soft">Foto të kamerës me pak konture të qarta</string>
+    <string name="media_unsupported">Shuma e kontrollit nuk mbështetet</string>
+    <string name="media_gap">Hapësira maksimale mes pikave GPX</string>
+    <string name="media_gps">Shkruaj koordinatat GPS në kopje</string>
+    <string name="media_notes">Shënime leximi</string>
+    <string name="media_align">Kontrollo me dorë përputhjen e faqeve.</string>
+</resources>

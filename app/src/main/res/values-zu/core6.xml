@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Asikho isamba sokuhlola noma uhlu lwezingxenye. Uma ingxenye yokugcina ingekho, ifayela elihlanganisiwe lingase lingapheleli.</string>
+  <string name="join_anyway">Hlanganisa ngaphandle kokuqinisekisa</string>
+  <string name="archive_per_folder">Ifayela le-ZIP elilodwa kufolda ngayinye</string>
+  <string name="share_again">Yabelana futhi ngamafayela angekho ngohlelo lokusebenza lokuqala.</string>
+  <string name="row_height">Ukuphakama komugqa</string>
+  <string name="folder_inherit">Sebenzisa lokhu kubuka kumafolda angaphansi</string>
+  <string name="folder_omit">Fihla ku-FenoX kuphela</string>
+  <string name="dual_flip">Shintshanisa izindawo zamaphaneli</string>
+</resources>

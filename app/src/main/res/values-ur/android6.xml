@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">ساتھ موجود متن کو نوٹ کے طور پر محفوظ کریں</string>
+  <string name="share_zip">ZIP کے طور پر شیئر کریں</string>
+  <string name="share_zip_note">24 گھنٹے بعد ZIP فائل خودکار طور پر حذف ہونا شروع ہو گی۔</string>
+  <string name="widget_collection">خود بخود اپ ڈیٹ ہونے والا مجموعہ</string>
+  <string name="widget_names">ہوم اسکرین پر فائلوں کے نام دکھائیں</string>
+</resources>

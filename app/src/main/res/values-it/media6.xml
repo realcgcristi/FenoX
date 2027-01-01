@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Ricalcola le formule in un foglio di calcolo.</string>
+    <string name="media_masks">Fino a 1.000 corrispondenze. Controlla manualmente le scansioni e il testo senza dati sulla posizione.</string>
+    <string name="media_interleave">Alterna scansioni</string>
+    <string name="media_linear">Regolazione lineare dei tempi. Controlla tagli e sovrapposizioni.</string>
+    <string name="media_motion">Foto in movimento</string>
+    <string name="media_motion_hint">Le foto modificate perdono video e audio.</string>
+    <string name="media_soft">Scatti con pochi contorni nitidi</string>
+    <string name="media_unsupported">Somma di controllo non supportata</string>
+    <string name="media_gap">Intervallo massimo tra i punti GPX</string>
+    <string name="media_gps">Scrivi le coordinate GPS nelle copie</string>
+    <string name="media_notes">Note di lettura</string>
+    <string name="media_align">Verifica manualmente la corrispondenza delle pagine.</string>
+</resources>

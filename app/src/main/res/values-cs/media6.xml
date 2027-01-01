@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Přepočítejte vzorce v tabulkovém procesoru.</string>
+    <string name="media_masks">Až 1 000 shod. Skeny a text bez údajů o poloze zkontrolujte ručně.</string>
+    <string name="media_interleave">Proložit skeny</string>
+    <string name="media_linear">Lineární úprava časování. Zkontrolujte střihy a překryvy.</string>
+    <string name="media_motion">Pohyblivá fotka</string>
+    <string name="media_motion_hint">Upravené fotky přijdou o video a zvuk.</string>
+    <string name="media_soft">Snímky z fotoaparátu s málo ostrými hranami</string>
+    <string name="media_unsupported">Nepodporovaný kontrolní součet</string>
+    <string name="media_gap">Maximální odstup bodů GPX</string>
+    <string name="media_gps">Zapsat souřadnice GPS do kopií</string>
+    <string name="media_notes">Poznámky ke čtení</string>
+    <string name="media_align">Ručně zkontrolujte, zda si stránky odpovídají.</string>
+</resources>

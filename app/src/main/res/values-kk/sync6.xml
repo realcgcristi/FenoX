@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Бастапқы аккаунтпен қосылыңыз.</string>
+  <string name="offline_relink">Ескі көшірмені осы аккаунтқа байланыстырыңыз немесе жаңа атау таңдаңыз.</string>
+  <string name="offline_manage">Офлайн қалталар</string>
+  <string name="offline_all">Барлық қосылған қалтаны жаңарту</string>
+  <string name="nas_recover">Мақсатты файл жоқ болса ғана тексерілген алдыңғы нұсқаны қалпына келтіру.</string>
+  <string name="nas_keep">Файлдарды өзгертпеу</string>
+  <string name="export_incomplete">Мақсатты қалтада толық емес көшірме бар-жоғын тексеріңіз.</string>
+  <string name="trash_partial">Жою үзілді. Тек қалған файлдарды қалпына келтіруге болады.</string>
+  <string name="sync_age">Ең ұзақ мерзім (күн)</string>
+  <string name="sync_filter_hint">Біреуі шектен асса, екі көшірмені де өткізіп жіберу.</string>
+  <string name="sync_filtered">Ескерілмегендер · %1$d</string>
+  <string name="recovery_export">Қалпына келтіру тізімін экспорттау</string>
+  <string name="recovery_open">Тізімнен қалпына келтіру</string>
+  <string name="recovery_source">“%1$s” орналасқан сақтық көшірме қалтасын таңдаңыз.</string>
+  <string name="recovery_new">Жаңа қалтаға қалпына келтіру</string>
+  <string name="rotation_keep">4 апталық және 12 айлық көшірме сақтау</string>
+  <string name="rotation_paused">Файлдар саны екі еседен артық азайды. Автоматты жою кідіртілді.</string>
+  <string name="rotation_review">Жойылатын көшірмелерді тексеру</string>
+  <string name="rotation_resume">Тізімдегі көшірмелерді жойып, жалғастыру</string>
+  <string name="remote_trash">Сервер себеті</string>
+  <string name="remote_recycle">Файлдарды серверде жасырып, осы құрылғыдан қалпына келтіріңіз.</string>
+  <string name="provider_disconnect">Ажыратқанда жаңарту тоқтап, офлайн көшірмелер сақталады.</string>
+</resources>

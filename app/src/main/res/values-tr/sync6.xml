@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">İlk hesabınızla bağlanın.</string>
+  <string name="offline_relink">Önceki bir kopyayı bu hesaba bağlayın veya yeni bir ad seçin.</string>
+  <string name="offline_manage">Çevrimdışı klasörler</string>
+  <string name="offline_all">Tüm bağlı klasörleri yenile</string>
+  <string name="nas_recover">Doğrulanan önceki sürümü yalnızca hedef dosya yoksa geri yükle.</string>
+  <string name="nas_keep">Dosyaları değiştirme</string>
+  <string name="export_incomplete">Hedefte eksik kopya olup olmadığını kontrol edin.</string>
+  <string name="trash_partial">Silme kesildi. Yalnızca kalan dosyalar geri yüklenebilir.</string>
+  <string name="sync_age">En uzun süre (gün)</string>
+  <string name="sync_filter_hint">Biri sınırı aşarsa iki kopyayı da atla.</string>
+  <string name="sync_filtered">Hariç tutulanlar · %1$d</string>
+  <string name="recovery_export">Kurtarma listesini dışa aktar</string>
+  <string name="recovery_open">Listeden geri yükle</string>
+  <string name="recovery_source">“%1$s” öğesini içeren yedekleme klasörünü seçin.</string>
+  <string name="recovery_new">Yeni klasöre geri yükle</string>
+  <string name="rotation_keep">4 haftalık ve 12 aylık yedek sakla</string>
+  <string name="rotation_paused">Dosya sayısı yarıdan fazla azaldı. Otomatik silme duraklatıldı.</string>
+  <string name="rotation_review">Silinecek yedekleri incele</string>
+  <string name="rotation_resume">Listedeki yedekleri sil ve sürdür</string>
+  <string name="remote_trash">Sunucu çöp kutusu</string>
+  <string name="remote_recycle">Dosyaları sunucuda gizleyin. Bu cihazdan geri yükleyin.</string>
+  <string name="provider_disconnect">Bağlantı kesilince yenileme durur ve çevrimdışı kopyalar korunur.</string>
+</resources>

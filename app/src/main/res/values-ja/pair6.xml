@@ -1,0 +1,3 @@
+<resources>
+  <string name="pair_review">操作を選ばない限り、移動と競合はスキップされます。置き換えられたファイルはゴミ箱に移動します。</string>
+</resources>

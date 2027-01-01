@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Begeleidende tekst opslaan als notitie</string>
+  <string name="share_zip">Delen als ZIP</string>
+  <string name="share_zip_note">Het automatisch opruimen van het ZIP-bestand begint na 24 uur.</string>
+  <string name="widget_collection">Dynamische verzameling</string>
+  <string name="widget_names">Bestandsnamen op het startscherm tonen</string>
+</resources>

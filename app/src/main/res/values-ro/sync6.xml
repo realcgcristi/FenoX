@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Conectează-te cu contul inițial.</string>
+  <string name="offline_relink">Asociază o copie veche acestui cont sau alege un nume nou.</string>
+  <string name="offline_manage">Dosare offline</string>
+  <string name="offline_all">Actualizează toate dosarele conectate</string>
+  <string name="nas_recover">Restaurează versiunea anterioară verificată doar dacă lipsește fișierul de la destinație.</string>
+  <string name="nas_keep">Lasă fișierele neschimbate</string>
+  <string name="export_incomplete">Verifică dacă există o copie incompletă la destinație.</string>
+  <string name="trash_partial">Ștergere întreruptă. Poți restaura doar fișierele rămase.</string>
+  <string name="sync_age">Vechime maximă (zile)</string>
+  <string name="sync_filter_hint">Omite ambele copii dacă una depășește o limită.</string>
+  <string name="sync_filtered">Excluse · %1$d</string>
+  <string name="recovery_export">Exportă lista de recuperare</string>
+  <string name="recovery_open">Restaurează dintr-o listă</string>
+  <string name="recovery_source">Alege dosarul de rezervă care conține “%1$s”.</string>
+  <string name="recovery_new">Restaurează într-un dosar nou</string>
+  <string name="rotation_keep">Păstrează 4 copii săptămânale și 12 lunare</string>
+  <string name="rotation_paused">Numărul de fișiere a scăzut cu peste jumătate. Ștergerea automată a fost suspendată.</string>
+  <string name="rotation_review">Verifică ce copii vor fi șterse</string>
+  <string name="rotation_resume">Șterge copiile din listă și reia</string>
+  <string name="remote_trash">Coș de gunoi pe server</string>
+  <string name="remote_recycle">Ascunde aceste fișiere pe server. Restaurează-le de pe acest dispozitiv.</string>
+  <string name="provider_disconnect">Deconectarea oprește actualizările și păstrează copiile offline.</string>
+</resources>

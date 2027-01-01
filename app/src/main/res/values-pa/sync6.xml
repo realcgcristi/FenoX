@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">ਮੂਲ ਖਾਤੇ ਨਾਲ ਕਨੈਕਟ ਕਰੋ।</string>
+  <string name="offline_relink">ਪੁਰਾਣੀ ਕਾਪੀ ਨੂੰ ਇਸ ਖਾਤੇ ਨਾਲ ਜੋੜੋ ਜਾਂ ਨਵਾਂ ਨਾਂ ਚੁਣੋ।</string>
+  <string name="offline_manage">ਆਫ਼ਲਾਈਨ ਫੋਲਡਰ</string>
+  <string name="offline_all">ਸਾਰੇ ਜੁੜੇ ਹੋਏ ਫੋਲਡਰ ਰਿਫ੍ਰੈਸ਼ ਕਰੋ</string>
+  <string name="nas_recover">ਟਿਕਾਣੇ ’ਤੇ ਫ਼ਾਈਲ ਨਾ ਹੋਣ ’ਤੇ ਹੀ ਤਸਦੀਕ ਕੀਤਾ ਪਿਛਲਾ ਵਰਜਨ ਬਹਾਲ ਕਰੋ।</string>
+  <string name="nas_keep">ਫ਼ਾਈਲਾਂ ਜਿਵੇਂ ਹਨ ਉਵੇਂ ਰੱਖੋ</string>
+  <string name="export_incomplete">ਟਿਕਾਣੇ ’ਤੇ ਅਧੂਰੀ ਕਾਪੀ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
+  <string name="trash_partial">ਮਿਟਾਉਣ ਵਿੱਚ ਰੁਕਾਵਟ ਆਈ। ਸਿਰਫ਼ ਬਚੀਆਂ ਫ਼ਾਈਲਾਂ ਬਹਾਲ ਹੋ ਸਕਦੀਆਂ ਹਨ।</string>
+  <string name="sync_age">ਵੱਧ ਤੋਂ ਵੱਧ ਉਮਰ (ਦਿਨ)</string>
+  <string name="sync_filter_hint">ਜੇ ਕੋਈ ਵੀ ਕਾਪੀ ਹੱਦ ਤੋਂ ਵੱਧ ਹੈ ਤਾਂ ਦੋਵੇਂ ਛੱਡੋ।</string>
+  <string name="sync_filtered">ਛੱਡੀਆਂ ਗਈਆਂ · %1$d</string>
+  <string name="recovery_export">ਰਿਕਵਰੀ ਸੂਚੀ ਐਕਸਪੋਰਟ ਕਰੋ</string>
+  <string name="recovery_open">ਰਿਕਵਰੀ ਸੂਚੀ ਤੋਂ ਬਹਾਲ ਕਰੋ</string>
+  <string name="recovery_source">ਉਹ ਬੈਕਅੱਪ ਫੋਲਡਰ ਚੁਣੋ ਜਿਸ ਵਿੱਚ “%1$s” ਹੈ।</string>
+  <string name="recovery_new">ਨਵੇਂ ਫੋਲਡਰ ਵਿੱਚ ਬਹਾਲ ਕਰੋ</string>
+  <string name="rotation_keep">4 ਹਫ਼ਤਾਵਾਰੀ ਅਤੇ 12 ਮਹੀਨਾਵਾਰ ਬੈਕਅੱਪ ਰੱਖੋ</string>
+  <string name="rotation_paused">ਫ਼ਾਈਲਾਂ ਦੀ ਗਿਣਤੀ ਅੱਧ ਤੋਂ ਵੱਧ ਘਟ ਗਈ। ਆਪਣੇ-ਆਪ ਹਟਾਉਣਾ ਰੋਕਿਆ ਗਿਆ ਹੈ।</string>
+  <string name="rotation_review">ਹਟਾਏ ਜਾਣ ਵਾਲੇ ਬੈਕਅੱਪ ਵੇਖੋ</string>
+  <string name="rotation_resume">ਸੂਚੀ ਵਾਲੇ ਬੈਕਅੱਪ ਹਟਾ ਕੇ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</string>
+  <string name="remote_trash">ਰਿਮੋਟ ਰੱਦੀ</string>
+  <string name="remote_recycle">ਸਰਵਰ ’ਤੇ ਇਹ ਫ਼ਾਈਲਾਂ ਲੁਕਾਓ। ਇਸ ਡੀਵਾਈਸ ਤੋਂ ਬਹਾਲ ਕਰੋ।</string>
+  <string name="provider_disconnect">ਕਨੈਕਸ਼ਨ ਟੁੱਟਣ ’ਤੇ ਰਿਫ੍ਰੈਸ਼ ਬੰਦ ਹੋਵੇਗਾ ਅਤੇ ਆਫ਼ਲਾਈਨ ਕਾਪੀਆਂ ਰਹਿਣਗੀਆਂ।</string>
+</resources>

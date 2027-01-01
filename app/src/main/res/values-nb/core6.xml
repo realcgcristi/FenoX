@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Ingen kontrollsum eller liste over deler. Hvis den siste delen mangler, kan den sammenslåtte filen bli ufullstendig.</string>
+  <string name="join_anyway">Slå sammen uten kontroll</string>
+  <string name="archive_per_folder">Én ZIP-fil per mappe</string>
+  <string name="share_again">Del de manglende filene på nytt fra den opprinnelige appen.</string>
+  <string name="row_height">Radhøyde</string>
+  <string name="folder_inherit">Bruk denne visningen i undermapper</string>
+  <string name="folder_omit">Skjul bare i FenoX</string>
+  <string name="dual_flip">Bytt om på panelene</string>
+</resources>

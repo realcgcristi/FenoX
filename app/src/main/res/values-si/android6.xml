@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">සමඟ එන පෙළ සටහනක් ලෙස සුරකින්න</string>
+  <string name="share_zip">ZIP ලෙස බෙදා ගන්න</string>
+  <string name="share_zip_note">පැය 24කට පසු ZIP ගොනුව ස්වයංක්‍රීයව මැකීම ඇරඹේ.</string>
+  <string name="widget_collection">ස්වයංක්‍රීයව යාවත්කාලීන වන එකතුව</string>
+  <string name="widget_names">මුල් තිරයේ ගොනු නම් පෙන්වන්න</string>
+</resources>

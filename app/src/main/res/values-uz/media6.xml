@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Formulalarni elektron jadval ilovasida qayta hisoblang.</string>
+    <string name="media_masks">Ko‘pi bilan 1 000 ta moslik. Skanlar va joylashuv ma’lumoti yo‘q matnni qo‘lda tekshiring.</string>
+    <string name="media_interleave">Skanlarni navbatma-navbat birlashtirish</string>
+    <string name="media_linear">Vaqt chiziqli sozlanadi. Kesilgan va ustma-ust tushgan qismlarni tekshiring.</string>
+    <string name="media_motion">Harakatli surat</string>
+    <string name="media_motion_hint">Tahrirlangan suratlarda video va ovoz yo‘qoladi.</string>
+    <string name="media_soft">Aniq qirralari kam kamera suratlari</string>
+    <string name="media_unsupported">Nazorat yig‘indisi qo‘llab-quvvatlanmaydi</string>
+    <string name="media_gap">GPX nuqtalari orasidagi maksimal oraliq</string>
+    <string name="media_gps">GPS koordinatalarini nusxalarga yozish</string>
+    <string name="media_notes">O‘qish qaydlari</string>
+    <string name="media_align">Sahifalar mosligini qo‘lda tekshiring.</string>
+</resources>

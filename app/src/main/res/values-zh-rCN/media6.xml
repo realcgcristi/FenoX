@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">请在电子表格应用中重新计算公式。</string>
+    <string name="media_masks">最多显示 1,000 个匹配项。请手动检查扫描件和没有位置信息的文字。</string>
+    <string name="media_interleave">交错合并扫描页</string>
+    <string name="media_linear">线性调整时间。请检查剪切和重叠部分。</string>
+    <string name="media_motion">动态照片</string>
+    <string name="media_motion_hint">编辑后的照片会丢失视频和音频。</string>
+    <string name="media_soft">清晰轮廓较少的相机照片</string>
+    <string name="media_unsupported">不支持的校验和</string>
+    <string name="media_gap">GPX 点之间的最大间隔</string>
+    <string name="media_gps">将 GPS 坐标写入副本</string>
+    <string name="media_notes">阅读笔记</string>
+    <string name="media_align">请手动检查页面是否对应。</string>
+</resources>

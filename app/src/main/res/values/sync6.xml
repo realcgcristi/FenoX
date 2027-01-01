@@ -1,0 +1,24 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="offline_account">Connect with the original account.</string>
+  <string name="offline_relink">Link an older copy to this account or choose a new name.</string>
+  <string name="offline_manage">Offline folders</string>
+  <string name="offline_all">Refresh all connected folders</string>
+  <string name="nas_recover">Restore the verified previous version only if the destination is missing.</string>
+  <string name="nas_keep">Leave files unchanged</string>
+  <string name="export_incomplete">Check the destination for an incomplete copy.</string>
+  <string name="trash_partial">Deletion interrupted. Only remaining files can be restored.</string>
+  <string name="sync_age">Maximum age (days)</string>
+  <string name="sync_filter_hint">Skip both copies if either exceeds a limit.</string>
+  <string name="sync_filtered">Excluded · %1$d</string>
+  <string name="recovery_export">Export recovery list</string>
+  <string name="recovery_open">Restore from a recovery list</string>
+  <string name="recovery_source">Select the backup folder containing “%1$s”.</string>
+  <string name="recovery_new">Restore to a new folder</string>
+  <string name="rotation_keep">Keep 4 weekly and 12 monthly backups</string>
+  <string name="rotation_paused">File count fell by over half. Automatic removal paused.</string>
+  <string name="rotation_review">Review backups to remove</string>
+  <string name="rotation_resume">Remove listed backups and resume</string>
+  <string name="remote_trash">Remote Trash</string>
+  <string name="remote_recycle">Hide these files on the server. Restore them from this device.</string>
+  <string name="provider_disconnect">Disconnecting stops refreshes and keeps offline copies.</string>
+</resources>

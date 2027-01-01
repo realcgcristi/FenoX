@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">أعِد حساب الصيغ في تطبيق لجداول البيانات.</string>
+    <string name="media_masks">حتى ١٬٠٠٠ نتيجة. راجع يدويًا الصفحات الممسوحة والنصوص التي لا تتوفر لها مواضع.</string>
+    <string name="media_interleave">دمج الصفحات الممسوحة بالتناوب</string>
+    <string name="media_linear">التوقيت خطّي. تحقّق من مواضع القص والتداخل.</string>
+    <string name="media_motion">صورة متحركة</string>
+    <string name="media_motion_hint">تفقد الصور المعدّلة الفيديو والصوت.</string>
+    <string name="media_soft">صور كاميرا قليلة الحواف الواضحة</string>
+    <string name="media_unsupported">المجموع الاختباري غير مدعوم</string>
+    <string name="media_gap">أقصى فاصل بين نقاط GPX</string>
+    <string name="media_gps">كتابة إحداثيات GPS في النُسخ</string>
+    <string name="media_notes">ملاحظات القراءة</string>
+    <string name="media_align">تحقّق يدويًا من تطابق ترتيب الصفحات.</string>
+</resources>

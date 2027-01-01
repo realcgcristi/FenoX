@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Pripojte sa cez pôvodný účet.</string>
+  <string name="offline_relink">Prepojte staršiu kópiu s týmto účtom alebo vyberte nový názov.</string>
+  <string name="offline_manage">Priečinky offline</string>
+  <string name="offline_all">Obnoviť všetky pripojené priečinky</string>
+  <string name="nas_recover">Obnoviť overenú predošlú verziu len vtedy, ak cieľový súbor chýba.</string>
+  <string name="nas_keep">Ponechať súbory bez zmeny</string>
+  <string name="export_incomplete">Skontrolujte, či v cieli nie je neúplná kópia.</string>
+  <string name="trash_partial">Odstraňovanie prerušené. Obnoviť možno len zvyšné súbory.</string>
+  <string name="sync_age">Maximálny vek (dni)</string>
+  <string name="sync_filter_hint">Preskočiť obe kópie, ak jedna prekročí limit.</string>
+  <string name="sync_filtered">Vylúčené · %1$d</string>
+  <string name="recovery_export">Exportovať zoznam na obnovu</string>
+  <string name="recovery_open">Obnoviť zo zoznamu</string>
+  <string name="recovery_source">Vyberte priečinok zálohy obsahujúci “%1$s”.</string>
+  <string name="recovery_new">Obnoviť do nového priečinka</string>
+  <string name="rotation_keep">Ponechať 4 týždenné a 12 mesačných záloh</string>
+  <string name="rotation_paused">Počet súborov klesol o viac ako polovicu. Automatické odstraňovanie pozastavené.</string>
+  <string name="rotation_review">Skontrolovať zálohy na odstránenie</string>
+  <string name="rotation_resume">Odstrániť uvedené zálohy a pokračovať</string>
+  <string name="remote_trash">Kôš na serveri</string>
+  <string name="remote_recycle">Skryť súbory na serveri. Obnovte ich z tohto zariadenia.</string>
+  <string name="provider_disconnect">Odpojením sa zastavia aktualizácie a zachovajú sa offline kópie.</string>
+</resources>

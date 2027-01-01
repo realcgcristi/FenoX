@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">চেকছাম বা অংশসমূহৰ তালিকা নাই। শেষৰ অংশটো নাথাকিলে জোৰা লগোৱা ফাইলটো অসম্পূৰ্ণ হ’ব পাৰে।</string>
+  <string name="join_anyway">পৰীক্ষা নকৰাকৈ জোৰা লগাওক</string>
+  <string name="archive_per_folder">প্ৰতিটো ফ’ল্ডাৰৰ বাবে এটা ZIP</string>
+  <string name="share_again">বাদ পৰা ফাইলসমূহ মূল এপৰ পৰা পুনৰ শ্বেয়াৰ কৰক।</string>
+  <string name="row_height">শাৰীৰ উচ্চতা</string>
+  <string name="folder_inherit">উপফ’ল্ডাৰসমূহত এই দৃশ্য ব্যৱহাৰ কৰক</string>
+  <string name="folder_omit">কেৱল FenoXত লুকুৱাওক</string>
+  <string name="dual_flip">পেনেল দুখনৰ ঠাই সলাওক</string>
+</resources>

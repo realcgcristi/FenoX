@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Hakuna jumla ya ukaguzi wala orodha ya sehemu. Sehemu ya mwisho ikikosekana, faili iliyounganishwa huenda isikamilike.</string>
+  <string name="join_anyway">Unganisha bila kuthibitisha</string>
+  <string name="archive_per_folder">ZIP moja kwa kila folda</string>
+  <string name="share_again">Shiriki tena faili zinazokosekana kutoka kwenye programu asili.</string>
+  <string name="row_height">Urefu wa safu mlalo</string>
+  <string name="folder_inherit">Tumia mwonekano huu katika folda ndogo</string>
+  <string name="folder_omit">Ficha katika FenoX pekee</string>
+  <string name="dual_flip">Badilisha nafasi za paneli</string>
+</resources>

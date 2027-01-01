@@ -1,0 +1,10 @@
+<resources>
+  <string name="join_unverified">Không có tổng kiểm tra hoặc danh sách các phần. Nếu thiếu phần cuối, tệp sau khi ghép có thể không đầy đủ.</string>
+  <string name="join_anyway">Ghép mà không xác minh</string>
+  <string name="archive_per_folder">Mỗi thư mục một tệp ZIP</string>
+  <string name="share_again">Chia sẻ lại các tệp còn thiếu từ ứng dụng gốc.</string>
+  <string name="row_height">Chiều cao hàng</string>
+  <string name="folder_inherit">Dùng chế độ xem này cho thư mục con</string>
+  <string name="folder_omit">Chỉ ẩn trong FenoX</string>
+  <string name="dual_flip">Hoán đổi hai ngăn</string>
+</resources>

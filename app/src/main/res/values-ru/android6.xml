@@ -1,0 +1,7 @@
+<resources>
+  <string name="share_caption">Сохранить сопроводительный текст как заметку</string>
+  <string name="share_zip">Поделиться ZIP-архивом</string>
+  <string name="share_zip_note">Автоматическое удаление ZIP-архива начнётся через 24 часа.</string>
+  <string name="widget_collection">Обновляемая коллекция</string>
+  <string name="widget_names">Показывать имена файлов на главном экране</string>
+</resources>

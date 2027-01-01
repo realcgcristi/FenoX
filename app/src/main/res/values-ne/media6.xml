@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">स्प्रेडसिट एपमा सूत्रहरूको फेरि गणना गर्नुहोस्।</string>
+    <string name="media_masks">बढीमा १,००० मिलान। स्क्यान र स्थानको जानकारी नभएको पाठ आफैँ जाँच्नुहोस्।</string>
+    <string name="media_interleave">स्क्यान गरिएका पृष्ठहरू पालैपालो जोड्नुहोस्</string>
+    <string name="media_linear">समयमा रेखीय परिवर्तन। काटिएका र खप्टिएका भागहरू जाँच्नुहोस्।</string>
+    <string name="media_motion">चलायमान फोटो</string>
+    <string name="media_motion_hint">सम्पादित फोटोबाट भिडियो र अडियो हट्छ।</string>
+    <string name="media_soft">थोरै स्पष्ट किनारा भएका क्यामेराका फोटोहरू</string>
+    <string name="media_unsupported">चेकसम समर्थित छैन</string>
+    <string name="media_gap">GPX बिन्दुहरूबीचको अधिकतम अन्तर</string>
+    <string name="media_gps">प्रतिलिपिहरूमा GPS निर्देशाङ्क लेख्नुहोस्</string>
+    <string name="media_notes">पठन टिपोटहरू</string>
+    <string name="media_align">पृष्ठहरूको मिलान आफैँ जाँच्नुहोस्।</string>
+</resources>

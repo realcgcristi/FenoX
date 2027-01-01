@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Подключитесь через исходную учётную запись.</string>
+  <string name="offline_relink">Привяжите старую копию к этой учётной записи или выберите другое имя.</string>
+  <string name="offline_manage">Автономные папки</string>
+  <string name="offline_all">Обновить все подключённые папки</string>
+  <string name="nas_recover">Восстановить проверенную предыдущую версию, только если целевой файл отсутствует.</string>
+  <string name="nas_keep">Оставить файлы без изменений</string>
+  <string name="export_incomplete">Проверьте, нет ли в месте назначения неполной копии.</string>
+  <string name="trash_partial">Удаление прервано. Восстановить можно только оставшиеся файлы.</string>
+  <string name="sync_age">Максимальный возраст (дни)</string>
+  <string name="sync_filter_hint">Пропустить обе копии, если одна превышает лимит.</string>
+  <string name="sync_filtered">Исключено · %1$d</string>
+  <string name="recovery_export">Экспорт списка восстановления</string>
+  <string name="recovery_open">Восстановить по списку</string>
+  <string name="recovery_source">Выберите папку резервной копии, содержащую “%1$s”.</string>
+  <string name="recovery_new">Восстановить в новую папку</string>
+  <string name="rotation_keep">Хранить 4 еженедельные и 12 ежемесячных копий</string>
+  <string name="rotation_paused">Файлов стало меньше более чем вдвое. Автоудаление приостановлено.</string>
+  <string name="rotation_review">Проверить копии для удаления</string>
+  <string name="rotation_resume">Удалить копии из списка и продолжить</string>
+  <string name="remote_trash">Корзина на сервере</string>
+  <string name="remote_recycle">Скрыть файлы на сервере. Восстановить их можно с этого устройства.</string>
+  <string name="provider_disconnect">При отключении обновления прекратятся, а автономные копии сохранятся.</string>
+</resources>

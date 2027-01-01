@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">Bereken formules opnieuw in een spreadsheet-app.</string>
+    <string name="media_masks">Maximaal 1.000 overeenkomsten. Controleer scans en tekst zonder positiegegevens handmatig.</string>
+    <string name="media_interleave">Scans om en om samenvoegen</string>
+    <string name="media_linear">Lineaire tijdcorrectie. Controleer op knipmomenten en overlap.</string>
+    <string name="media_motion">Bewegingsfoto</string>
+    <string name="media_motion_hint">Bewerkte foto’s verliezen video en geluid.</string>
+    <string name="media_soft">Camerafoto’s met weinig scherpe contouren</string>
+    <string name="media_unsupported">Niet-ondersteunde controlesom</string>
+    <string name="media_gap">Maximale afstand tussen GPX-punten</string>
+    <string name="media_gps">GPS-coördinaten in kopieën opslaan</string>
+    <string name="media_notes">Leesnotities</string>
+    <string name="media_align">Controleer handmatig of de pagina’s overeenkomen.</string>
+</resources>

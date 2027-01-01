@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">فرمول‌ها را در برنامهٔ صفحه‌گسترده دوباره محاسبه کنید.</string>
+    <string name="media_masks">حداکثر ۱٬۰۰۰ نتیجه. اسکن‌ها و متن‌های بدون اطلاعات مکانی را دستی بررسی کنید.</string>
+    <string name="media_interleave">درهم‌آمیزی یک‌درمیان اسکن‌ها</string>
+    <string name="media_linear">تنظیم خطی زمان. برش‌ها و هم‌پوشانی‌ها را بررسی کنید.</string>
+    <string name="media_motion">عکس متحرک</string>
+    <string name="media_motion_hint">عکس‌های ویرایش‌شده ویدیو و صدا را از دست می‌دهند.</string>
+    <string name="media_soft">عکس‌های دوربین با لبه‌های واضح کم</string>
+    <string name="media_unsupported">مجموع مقابله‌ای پشتیبانی‌نشده</string>
+    <string name="media_gap">بیشترین فاصله بین نقاط GPX</string>
+    <string name="media_gps">ثبت مختصات GPS در نسخه‌ها</string>
+    <string name="media_notes">یادداشت‌های مطالعه</string>
+    <string name="media_align">تطابق صفحه‌ها را دستی بررسی کنید.</string>
+</resources>

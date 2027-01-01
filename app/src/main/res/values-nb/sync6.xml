@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Koble til med den opprinnelige kontoen.</string>
+  <string name="offline_relink">Knytt en eldre kopi til kontoen eller velg et nytt navn.</string>
+  <string name="offline_manage">Frakoblede mapper</string>
+  <string name="offline_all">Oppdater alle tilkoblede mapper</string>
+  <string name="nas_recover">Gjenopprett den kontrollerte forrige versjonen bare hvis målfilen mangler.</string>
+  <string name="nas_keep">La filene være uendret</string>
+  <string name="export_incomplete">Se etter en ufullstendig kopi på målet.</string>
+  <string name="trash_partial">Sletting avbrutt. Bare gjenværende filer kan gjenopprettes.</string>
+  <string name="sync_age">Maksimal alder (dager)</string>
+  <string name="sync_filter_hint">Hopp over begge kopiene hvis én overskrider en grense.</string>
+  <string name="sync_filtered">Utelatt · %1$d</string>
+  <string name="recovery_export">Eksporter gjenopprettingsliste</string>
+  <string name="recovery_open">Gjenopprett fra en liste</string>
+  <string name="recovery_source">Velg sikkerhetskopimappen med “%1$s”.</string>
+  <string name="recovery_new">Gjenopprett i en ny mappe</string>
+  <string name="rotation_keep">Behold 4 ukentlige og 12 månedlige sikkerhetskopier</string>
+  <string name="rotation_paused">Antall filer er mer enn halvert. Automatisk sletting er satt på pause.</string>
+  <string name="rotation_review">Se gjennom sikkerhetskopier som skal slettes</string>
+  <string name="rotation_resume">Slett oppførte sikkerhetskopier og fortsett</string>
+  <string name="remote_trash">Papirkurv på serveren</string>
+  <string name="remote_recycle">Skjul filene på serveren. Gjenopprett dem fra denne enheten.</string>
+  <string name="provider_disconnect">Frakobling stopper oppdateringene og beholder lokale kopier.</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="media_recalculate">คำนวณสูตรอีกครั้งในแอปสเปรดชีต</string>
+    <string name="media_masks">สูงสุด 1,000 รายการ ตรวจสอบหน้าสแกนและข้อความที่ไม่มีข้อมูลตำแหน่งด้วยตนเอง</string>
+    <string name="media_interleave">รวมหน้าสแกนสลับกัน</string>
+    <string name="media_linear">ปรับเวลาแบบเชิงเส้น ตรวจสอบส่วนที่ตัดและส่วนที่ซ้อนกัน</string>
+    <string name="media_motion">ภาพเคลื่อนไหว</string>
+    <string name="media_motion_hint">รูปที่แก้ไขจะสูญเสียวิดีโอและเสียง</string>
+    <string name="media_soft">ภาพจากกล้องที่มีขอบคมชัดน้อย</string>
+    <string name="media_unsupported">ไม่รองรับผลรวมตรวจสอบ</string>
+    <string name="media_gap">ระยะห่างสูงสุดระหว่างจุด GPX</string>
+    <string name="media_gps">เขียนพิกัด GPS ลงในสำเนา</string>
+    <string name="media_notes">บันทึกการอ่าน</string>
+    <string name="media_align">ตรวจสอบการจับคู่หน้าด้วยตนเอง</string>
+</resources>

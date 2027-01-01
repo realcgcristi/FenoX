@@ -1,0 +1,24 @@
+<resources>
+  <string name="offline_account">Koppel met die oorspronklike rekening.</string>
+  <string name="offline_relink">Koppel ’n ouer kopie aan hierdie rekening of kies ’n nuwe naam.</string>
+  <string name="offline_manage">Vanlyn vouers</string>
+  <string name="offline_all">Verfris alle gekoppelde vouers</string>
+  <string name="nas_recover">Herstel die nagegane vorige weergawe slegs as die teikenlêer ontbreek.</string>
+  <string name="nas_keep">Laat lêers onveranderd</string>
+  <string name="export_incomplete">Kyk of daar ’n onvolledige kopie by die bestemming is.</string>
+  <string name="trash_partial">Skrapping onderbreek. Net oorblywende lêers kan herstel word.</string>
+  <string name="sync_age">Maksimum ouderdom (dae)</string>
+  <string name="sync_filter_hint">Slaan albei kopieë oor as een ’n limiet oorskry.</string>
+  <string name="sync_filtered">Uitgesluit · %1$d</string>
+  <string name="recovery_export">Voer herstellys uit</string>
+  <string name="recovery_open">Herstel vanaf ’n lys</string>
+  <string name="recovery_source">Kies die rugsteunvouer met “%1$s”.</string>
+  <string name="recovery_new">Herstel in ’n nuwe vouer</string>
+  <string name="rotation_keep">Hou 4 weeklikse en 12 maandelikse rugsteune</string>
+  <string name="rotation_paused">Die lêertelling het met meer as die helfte gedaal. Outomatiese skrapping is onderbreek.</string>
+  <string name="rotation_review">Gaan rugsteune vir skrapping na</string>
+  <string name="rotation_resume">Skrap gelyste rugsteune en hervat</string>
+  <string name="remote_trash">Afgeleë asblik</string>
+  <string name="remote_recycle">Versteek hierdie lêers op die bediener. Herstel hulle vanaf hierdie toestel.</string>
+  <string name="provider_disconnect">Ontkoppeling stop opdaterings en behou vanlyn kopieë.</string>
+</resources>
