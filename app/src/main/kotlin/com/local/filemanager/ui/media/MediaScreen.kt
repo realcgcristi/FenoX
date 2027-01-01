@@ -1047,14 +1047,14 @@ private fun MediaThumbnail(
   val context = LocalContext.current
   val inspection = LocalInspectionMode.current
   val uri = item.thumbnailUri
-  val key = uri?.let { ThumbnailLoader.cacheKey(it, sizePx) }
+  val key = uri?.let { ThumbnailLoader.cacheKey(it, sizePx) + "#${item.id}:${item.generation}:${item.dateModified}:${item.sizeBytes}" }
   var bitmap by remember(key) {
     mutableStateOf(if (key != null) ThumbnailLoader.cached(key) else null)
   }
   LaunchedEffect(key, inspection) {
     // Previews (layoutlib) have no media decoders, so keep the placeholder there.
-    if (!inspection && bitmap == null && uri != null) {
-      bitmap = ThumbnailLoader.load(context, uri, sizePx)
+    if (!inspection && bitmap == null && uri != null && key != null) {
+      bitmap = ThumbnailLoader.load(context, uri, sizePx, key)
     }
   }
 

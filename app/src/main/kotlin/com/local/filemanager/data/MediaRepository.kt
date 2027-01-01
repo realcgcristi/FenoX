@@ -30,6 +30,7 @@ data class MediaItem(
   /** Audio only: performer and album names as tagged in the file. */
   val artist: String? = null,
   val album: String? = null,
+  val generation: Long = 0,
 ) {
   /** Best URI to use for a thumbnail (album art for audio, the media itself otherwise). */
   val thumbnailUri: String?
@@ -45,8 +46,8 @@ data class MediaBucket(
   val items: List<MediaItem>,
 ) {
   val count: Int get() = items.size
-  val sizeBytes: Long get() = items.sumOf { it.sizeBytes }
-  val latestModified: Long get() = items.maxOfOrNull { it.dateModified } ?: 0L
+  val sizeBytes: Long = items.sumOf { it.sizeBytes }
+  val latestModified: Long = items.maxOfOrNull { it.dateModified } ?: 0L
   /** Most recent item; items are sorted newest first. */
   val cover: MediaItem get() = items.first()
 }
@@ -106,14 +107,17 @@ class MediaRepository(private val context: Context) {
       baseColumns += MediaStore.Audio.AudioColumns.ARTIST
       baseColumns += MediaStore.Audio.AudioColumns.ALBUM
     }
+    if (android.os.Build.VERSION.SDK_INT >= 30) baseColumns += MediaStore.MediaColumns.GENERATION_MODIFIED
     val projection = baseColumns.toTypedArray()
     val sortOrder = "${MediaStore.MediaColumns.DATE_MODIFIED} DESC"
     val result = ArrayList<MediaItem>()
+    val preferences = SettingsStore.get(context)
     try {
       context.contentResolver.query(collection, projection, playable(collection), null, sortOrder)?.use { cursor ->
         val idIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
         val nameIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
         val sizeIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
+        val generation = if (android.os.Build.VERSION.SDK_INT >= 30) cursor.getColumnIndex(MediaStore.MediaColumns.GENERATION_MODIFIED) else -1
         val dateIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED)
         val mimeIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE)
         val bucketIdIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.BUCKET_ID)
@@ -130,6 +134,7 @@ class MediaRepository(private val context: Context) {
           val id = cursor.getLong(idIdx)
           val name = cursor.getString(nameIdx) ?: continue
           val dataPath = if (dataIdx >= 0 && !cursor.isNull(dataIdx)) cursor.getString(dataIdx) else null
+          if (dataPath != null && preferences.omitted(dataPath)) continue
           val bucketName = cursor.getString(bucketNameIdx)?.takeIf { it.isNotBlank() }
             ?: dataPath?.substringBeforeLast('/')?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
             ?: "Unknown"
@@ -151,6 +156,7 @@ class MediaRepository(private val context: Context) {
             bucketName = bucketName,
             sizeBytes = if (cursor.isNull(sizeIdx)) 0L else cursor.getLong(sizeIdx),
             dateModified = dateModified,
+            generation = if (generation >= 0) cursor.getLong(generation) else 0L,
             durationMs = duration,
             mimeType = if (cursor.isNull(mimeIdx)) null else cursor.getString(mimeIdx),
             albumArtUri = albumArt,

@@ -100,42 +100,34 @@ class MediaViewModel(
     }
   }
 
-  fun setQuery(query: String) {
-    val state = _uiState.value
-    _uiState.value = state.copy(
-      query = query,
-      buckets = sortBuckets(rawBuckets, state.sort, query),
-      items = state.selectedBucket?.let { sortItems(it.items, state.sort, query) } ?: emptyList(),
-    )
+  private var sorting: Job? = null
+
+  private fun display(state: MediaUiState) {
+    sorting?.cancel()
+    val source = rawBuckets
+    _uiState.value = state
+    sorting = viewModelScope.launch {
+      val (buckets, items) = withContext(Dispatchers.Default) {
+        val buckets = sortBuckets(source, state.sort, state.query)
+        val items = state.selectedBucket?.let { sortItems(it.items, state.sort, state.query) }.orEmpty()
+        buckets to items
+      }
+      _uiState.value = _uiState.value.copy(buckets = buckets, items = items)
+    }
   }
 
-  fun setSort(sort: SortOption) {
-    val state = _uiState.value
-    _uiState.value = state.copy(
-      sort = sort,
-      buckets = sortBuckets(rawBuckets, sort, state.query),
-      items = state.selectedBucket?.let { sortItems(it.items, sort, state.query) } ?: emptyList(),
-    )
-  }
+  fun setQuery(query: String) = display(_uiState.value.copy(query = query))
+
+  fun setSort(sort: SortOption) = display(_uiState.value.copy(sort = sort))
 
   fun openBucket(bucketId: String) {
     val bucket = rawBuckets.firstOrNull { it.id == bucketId } ?: return
-    val state = _uiState.value
-    _uiState.value = state.copy(
-      selectedBucket = bucket,
-      items = sortItems(bucket.items, state.sort, state.query),
-    )
+    display(_uiState.value.copy(selectedBucket = bucket, items = emptyList()))
   }
 
   fun closeBucket() {
-    val state = _uiState.value
-    if (state.selectedBucket == null) return
-    _uiState.value = state.copy(
-      selectedBucket = null,
-      items = emptyList(),
-      query = "",
-      buckets = sortBuckets(rawBuckets, state.sort, ""),
-    )
+    if (_uiState.value.selectedBucket != null)
+      display(_uiState.value.copy(selectedBucket = null, items = emptyList(), query = ""))
   }
 
   private fun load() {
@@ -146,6 +138,7 @@ class MediaViewModel(
       val hasAccess = repository.hasStorageAccess()
       _uiState.value = _uiState.value.copy(loading = true, hasAccess = hasAccess)
       if (!hasAccess) {
+        sorting?.cancel()
         rawBuckets = emptyList()
         _uiState.value = _uiState.value.copy(
           loading = false,
@@ -162,14 +155,13 @@ class MediaViewModel(
       val state = _uiState.value
       val selected = state.selectedBucket?.let { old -> buckets.firstOrNull { it.id == old.id } }
       val query = if (state.selectedBucket != null && selected == null) "" else state.query
-      _uiState.value = state.copy(
+      display(state.copy(
         query = query,
         loading = false,
         hasAccess = true,
         selectedBucket = selected,
-        buckets = sortBuckets(buckets, state.sort, query),
-        items = selected?.let { sortItems(it.items, state.sort, query) } ?: emptyList(),
-      )
+        items = if (selected == null) emptyList() else state.items,
+      ))
     }
   }
 

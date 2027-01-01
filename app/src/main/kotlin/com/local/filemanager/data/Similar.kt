@@ -18,6 +18,11 @@ internal class Photo(
   private val variance: Int,
   private val code: Long,
 ) {
+  val soft get() = file.single && file.parent.endsWith("/DCIM/Camera", ignoreCase = true) &&
+    file.name.substringAfterLast('.').lowercase() in setOf("jpg", "jpeg", "heic", "heif", "avif") &&
+    !file.name.contains("screenshot", true) && minOf(width, height) >= 512 &&
+    mean in 55..200 && variance in 100..1800 && detail < 6400
+
   fun band(index: Int) = index * 256 + ((code ushr (index * 8)).toInt() and 255)
 
   fun resembles(other: Photo): Boolean {
@@ -96,7 +101,7 @@ private fun sample(file: StorageItem): Photo? {
   )
 }
 
-internal class SimilarResult(val groups: List<List<Photo>>, val skipped: Int)
+internal class SimilarResult(val groups: List<List<Photo>>, val skipped: Int, val soft: List<Photo> = emptyList())
 
 internal class PhotoIndex {
   private val cache = LruCache<String, Photo>(8192)
@@ -113,6 +118,7 @@ internal class PhotoIndex {
       it.category == AnalysisCategory.Images && it.bytes > 0 && it.name.substringAfterLast('.').lowercase() in formats
     }.sortedByDescending { it.modified }
     val groups = mutableListOf<MutableList<Photo>>()
+    val soft = mutableListOf<Photo>()
     val bands = Array(8 * 256) { ArrayDeque<MutableList<Photo>>() }
     var next = 0L
     var skipped = 0
@@ -130,6 +136,7 @@ internal class PhotoIndex {
         val fresh = sample(file)
         if (fresh != null && file.matches()) fresh.also { cache.put(file.path, it) } else null
       } ?: continue
+      if (photo.soft) soft.add(photo)
       // bound comparisons to recent anchors sharing a band, never chain matches
       var match: MutableList<Photo>? = null
       for (band in 0 until 8) {
@@ -155,6 +162,6 @@ internal class PhotoIndex {
       job.ensureActive()
       group.sortWith(best)
     }
-    return SimilarResult(groups, skipped)
+    return SimilarResult(groups, skipped, soft.sortedBy { it.detail })
   }
 }

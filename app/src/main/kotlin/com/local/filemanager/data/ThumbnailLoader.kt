@@ -29,7 +29,7 @@ enum class Cover { Image, Video, Audio, Pdf, Apk }
 object ThumbnailLoader {
   private val budget = minOf(28 * 1024 * 1024L, Runtime.getRuntime().maxMemory() / 8).toInt()
 
-  private val workers = Dispatchers.IO.limitedParallelism(if (Build.VERSION.SDK_INT < 27) 1 else 2)
+  internal val workers = Dispatchers.IO.limitedParallelism(if (Build.VERSION.SDK_INT < 27 || budget <= 20 * 1024 * 1024) 1 else 2)
 
   private val cache = object : LruCache<String, ImageBitmap>(budget) {
     override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4

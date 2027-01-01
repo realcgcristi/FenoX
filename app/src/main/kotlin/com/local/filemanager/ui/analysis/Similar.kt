@@ -44,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -56,6 +57,8 @@ import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.Photo
 import com.local.filemanager.data.SimilarResult
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.Tags
 import com.local.filemanager.data.formatDate
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.TransferService
@@ -64,12 +67,14 @@ import com.local.filemanager.ui.icons.CheckGlyph
 import com.local.filemanager.ui.icons.SelectionCheckGlyph
 import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.theme.BackHandler
+import com.local.filemanager.ui.theme.ScopeButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.viewer.QuickLook
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
 
 @Composable
 internal fun Similar(
@@ -82,29 +87,43 @@ internal fun Similar(
   modifier: Modifier,
 ) {
   val stats = state.stats
+  val context = LocalContext.current.applicationContext
   val ready = state.hasAccess && !state.loading && !state.busy
   var result by remember(stats) { mutableStateOf<SimilarResult?>(null) }
   var progress by remember(stats) { mutableStateOf(0 to 0) }
   LaunchedEffect(stats) {
     if (stats == null) return@LaunchedEffect
     result = withContext(Dispatchers.IO) {
-      viewModel.photos.scan(stats.files, TransferService::inUse) { done, total -> progress = done to total }
+      val scan = viewModel.photos.scan(stats.files, TransferService::inUse) { done, total -> progress = done to total }
+      val store = SettingsStore.get(context)
+      val saved = Tags.get(context).all.value.flatMapTo(store.bookmarks.value.toHashSet()) { it.paths }
+      val folders = mutableMapOf<String, Boolean>()
+      val soft = scan.soft.filter { photo ->
+        val file = photo.file
+        file.path !in saved && !store.omitted(file.path) && folders.getOrPut(file.parent) {
+          generateSequence(File(file.parent)) { it.parentFile }.takeWhile { it.path.startsWith(viewModel.root) }
+            .none { it.path in saved || File(it, ".nomedia").exists() }
+        }
+      }
+      SimilarResult(scan.groups, scan.skipped, soft)
     }
   }
-  val groups = result?.groups
+  var soft by remember(result) { mutableStateOf(false) }
+  val candidates = result?.soft.orEmpty()
+  val groups = if (soft) listOf(candidates) else result?.groups
   val keepers = remember(result) { mutableStateMapOf<Photo, Photo>() }
   val selected = remember(result) { mutableStateMapOf<Photo, Photo>() }
   var pending by remember(result) { mutableStateOf<Map<Photo, Photo>?>(null) }
   var preview by remember(result) { mutableStateOf<Pair<List<Photo>, String>?>(null) }
   val picking = selected.isNotEmpty()
   fun toggle(photo: Photo, keeper: Photo) {
-    if (!ready || photo == keeper) return
+    if (!ready || (!soft && photo == keeper)) return
     if (photo in selected) selected.remove(photo) else selected[photo] = keeper
   }
   fun back() {
-    if (picking) selected.clear() else onBack()
+    if (picking) selected.clear() else if (soft) soft = false else onBack()
   }
-  BackHandler(picking) { back() }
+  BackHandler(picking || soft) { back() }
   Scaffold(
     modifier = modifier,
     snackbarHost = { SnackbarHost(snackbar) },
@@ -144,6 +163,8 @@ internal fun Similar(
       if (stats?.skipped == true || (result?.skipped ?: 0) > 0) {
         Text(stringResource(R.string.search_skipped), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall)
       }
+      if (candidates.isNotEmpty()) ScopeButton(soft, { soft = !soft },
+        { Text(stringResource(R.string.media_soft) + " · " + candidates.size) }, enabled = !picking && ready)
       Box(Modifier.widthIn(max = 760.dp).fillMaxSize(), contentAlignment = Alignment.Center) {
         when {
           !state.hasAccess -> Text(stringResource(R.string.permission_denied), Modifier.padding(24.dp))
@@ -167,12 +188,12 @@ internal fun Similar(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
           ) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
+            if (!soft) item(span = { GridItemSpan(maxLineSpan) }) {
               Text(stringResource(R.string.similar_review), style = MaterialTheme.typography.bodyMedium)
             }
             for (group in groups) {
               val first = group.first()
-              item(span = { GridItemSpan(maxLineSpan) }) {
+              if (!soft) item(span = { GridItemSpan(maxLineSpan) }) {
                 val keeper = keepers[first] ?: first
                 val all = group.all { it == keeper || it in selected }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -194,7 +215,7 @@ internal fun Similar(
               items(group, key = { it.file.path }) { photo ->
                 val keeper = keepers[first] ?: first
                 Shot(
-                  photo, ready, photo == keeper, photo in selected,
+                  photo, ready, !soft && photo == keeper, photo in selected, soft,
                   compare = { preview = group to photo.file.path },
                   toggle = { toggle(photo, keeper) },
                   keep = {
@@ -218,7 +239,7 @@ internal fun Similar(
       onDismiss = { preview = null },
       onOpen = { preview = null; onOpen(it, entries) },
       selected = group.mapNotNullTo(mutableSetOf()) { if (it in selected) it.file.path else null },
-      keeper = keeper.file.path,
+      keeper = if (soft) null else keeper.file.path,
       onSelect = if (ready) ({ path -> group.find { it.file.path == path }?.let { toggle(it, keeper) } }) else null,
     )
   }
@@ -226,7 +247,7 @@ internal fun Similar(
     Confirm(pairs.keys.map { it.file }, ready, dismiss = { pending = null }) {
       pending = null
       selected.clear()
-      viewModel.movePhotos(pairs)
+      if (soft) viewModel.move(pairs.keys.map { it.file }, null) else viewModel.movePhotos(pairs)
     }
   }
 }
@@ -237,6 +258,7 @@ private fun Shot(
   ready: Boolean,
   kept: Boolean,
   selected: Boolean,
+  soft: Boolean,
   compare: () -> Unit,
   toggle: () -> Unit,
   keep: () -> Unit,
@@ -270,6 +292,7 @@ private fun Shot(
         style = type.bodySmall, color = colors.onSurfaceVariant,
       )
     }
+    if (soft) return@Column
     val label = stringResource(if (kept) R.string.storage_kept else R.string.storage_keep)
     if (kept) {
       Row(
