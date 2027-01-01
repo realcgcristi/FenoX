@@ -1,6 +1,7 @@
 package com.local.filemanager
 
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Base64
 import android.widget.Toast
@@ -15,6 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.Dialog
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.transfer.Attachment
+import com.local.filemanager.ui.viewer.Gallery
+import com.local.filemanager.ui.viewer.photoImage
 import com.local.filemanager.ui.viewer.PdfCopy
 import com.local.filemanager.ui.viewer.Viewer
 import java.io.File
@@ -23,37 +27,94 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.*
 
+private suspend fun FenoXActivity.cache(
+  directory: File, item: Attachment, name: String, cap: Long = Long.MAX_VALUE, digest: MessageDigest? = null,
+): File {
+  check(directory.mkdirs())
+  val expired = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
+  directory.parentFile?.listFiles()?.filter { it.lastModified() < expired }?.forEach { it.deleteRecursively() }
+  val file = File(directory, name)
+  val limit = minOf(cap, directory.usableSpace / 2)
+  check(item.bytes == null || item.bytes <= limit)
+  val task = currentCoroutineContext()
+  runInterruptible {
+    checkNotNull(contentResolver.openInputStream(checkNotNull(item.uri))).use { input ->
+      file.outputStream().use { output ->
+        val buffer = ByteArray(64 * 1024)
+        var size = 0L
+        while (true) {
+          task.ensureActive()
+          val n = input.read(buffer)
+          if (n < 0) break
+          size += n
+          check(n > 0 && size <= limit)
+          digest?.update(buffer, 0, n)
+          output.write(buffer, 0, n)
+        }
+        check(size > 0 && (item.bytes == null || item.bytes == 0L || size == item.bytes))
+      }
+    }
+  }
+  return file
+}
+
+@Composable
+private fun <T : Any> FenoXActivity.temporary(load: suspend (File) -> T): T? {
+  val source by produceState<T?>(null) {
+    val directory = File(cacheDir, "attachments/${UUID.randomUUID()}")
+    try {
+      value = withContext(Dispatchers.IO) { load(directory) }
+      awaitCancellation()
+    } catch (e: CancellationException) {
+      throw e
+    } catch (_: Exception) {
+      Toast.makeText(this@temporary, R.string.viewer_failed, Toast.LENGTH_LONG).show()
+      finish()
+    } finally {
+      withContext(NonCancellable + Dispatchers.IO) { directory.deleteRecursively() }
+    }
+  }
+  if (source == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+  return source
+}
+
+class PhotoActivity : FenoXActivity() {
+  private suspend fun load(directory: File): File {
+    val uri = granted()
+    val mime = (contentResolver.getType(uri)?.takeUnless { it == "application/octet-stream" } ?: intent.type)
+      ?.substringBefore(';')?.trim()?.lowercase() ?: error("missing type")
+    val extension = when (mime) {
+      "image/jpeg" -> "jpg"
+      "image/png", "image/gif", "image/webp", "image/bmp", "image/heic", "image/heif", "image/avif" -> mime.substringAfter('/')
+      else -> error("unsupported image")
+    }
+    require(photoImage(".$extension"))
+    val item = attachment(uri)
+    val name = if (item.name.endsWith(".$extension", true) || extension == "jpg" && item.name.endsWith(".jpeg", true))
+      item.name else "${item.name.substringBeforeLast('.')}.$extension"
+    val file = cache(directory, item, name.takeIf(FileOperations::isValidName) ?: "FenoX.$extension", cap = 256L * 1024 * 1024)
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeFile(file.path, bounds)
+    require(bounds.outWidth > 0 && bounds.outHeight > 0 && bounds.outWidth.toLong() * bounds.outHeight <= 512_000_000L)
+    return file
+  }
+
+  @Composable
+  override fun Content(settings: SettingsStore) {
+    val file = temporary(::load) ?: return
+    Gallery(file.path, ::finish)
+  }
+}
+
 class PdfActivity : FenoXActivity() {
   private suspend fun load(directory: File): Pair<File, String> {
     require(intent.action == Intent.ACTION_VIEW)
     val uri = requireNotNull(intent.data)
     val item = attachment(uri)
     require((intent.type ?: contentResolver.getType(uri)).equals("application/pdf", true))
-    check(directory.mkdirs())
-    val expired = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
-    directory.parentFile?.listFiles()?.filter { it.lastModified() < expired }?.forEach { it.deleteRecursively() }
-
     val name = if (item.name.endsWith(".pdf", true)) item.name else "${item.name}.pdf"
-    val file = File(directory, name.takeIf(FileOperations::isValidName) ?: "FenoX.pdf")
-    val limit = directory.usableSpace / 2
     val digest = MessageDigest.getInstance("SHA-256")
-    // mail providers can return pipes, but the renderer needs a seekable file
-    checkNotNull(contentResolver.openInputStream(uri)).use { input ->
-      file.outputStream().use { output ->
-        val buffer = ByteArray(64 * 1024)
-        var size = 0L
-        while (true) {
-          currentCoroutineContext().ensureActive()
-          val n = input.read(buffer)
-          if (n < 0) break
-          size += n
-          check(size <= limit)
-          digest.update(buffer, 0, n)
-          output.write(buffer, 0, n)
-        }
-        check(size > 0 && (item.bytes == null || item.bytes == 0L || size == item.bytes))
-      }
-    }
+    val file = cache(directory, item, name.takeIf(FileOperations::isValidName) ?: "FenoX.pdf", digest = digest)
     return file to Base64.encodeToString(digest.digest(), Base64.NO_WRAP)
   }
 
@@ -70,27 +131,7 @@ class PdfActivity : FenoXActivity() {
 
   @Composable
   override fun Content(settings: SettingsStore) {
-    val document by produceState<Pair<File, String>?>(null) {
-      val directory = File(cacheDir, "attachments/${UUID.randomUUID()}")
-      try {
-        value = withContext(Dispatchers.IO) { load(directory) }
-        awaitCancellation()
-      } catch (e: CancellationException) {
-        throw e
-      } catch (_: Exception) {
-        Toast.makeText(this@PdfActivity, R.string.viewer_failed, Toast.LENGTH_LONG).show()
-        finish()
-      } finally {
-        withContext(NonCancellable + Dispatchers.IO) { directory.deleteRecursively() }
-      }
-    }
-    val source = document
-    if (source == null) {
-      Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-      return
-    }
-
-    val (file, key) = source
+    val (file, key) = temporary(::load) ?: return
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     fun failed() = Toast.makeText(this, R.string.provider_copy_failed, Toast.LENGTH_LONG).show()

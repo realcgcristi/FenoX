@@ -2,6 +2,7 @@ package com.local.filemanager
 
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.os.Process
 import android.widget.Toast
@@ -32,6 +33,16 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+internal fun FenoXActivity.granted(): Uri {
+  require(intent.action == Intent.ACTION_VIEW)
+  val uri = requireNotNull(intent.data)
+  val authority = requireNotNull(uri.authority)
+  require(uri.scheme == "content" && '@' !in authority && !authority.startsWith("$packageName."))
+  val read = Intent.FLAG_GRANT_READ_URI_PERMISSION
+  require(intent.flags and read != 0 && checkUriPermission(uri, Process.myPid(), Process.myUid(), read) == PackageManager.PERMISSION_GRANTED)
+  return uri
+}
+
 class MediaActivity : FenoXActivity() {
   private var restored = false
 
@@ -41,12 +52,7 @@ class MediaActivity : FenoXActivity() {
   }
 
   private fun load(): Pair<Attachment, Boolean> {
-    require(intent.action == Intent.ACTION_VIEW)
-    val uri = requireNotNull(intent.data)
-    val authority = requireNotNull(uri.authority)
-    require(uri.scheme == "content" && '@' !in authority && !authority.startsWith("$packageName."))
-    val read = Intent.FLAG_GRANT_READ_URI_PERMISSION
-    require(intent.flags and read != 0 && checkUriPermission(uri, Process.myPid(), Process.myUid(), read) == PackageManager.PERMISSION_GRANTED)
+    val uri = granted()
     val mime = (contentResolver.getType(uri)?.takeUnless { it == "application/octet-stream" } ?: intent.type)
       ?.substringBefore(';')?.lowercase()
     require(mime != null && (mime.startsWith("audio/") || mime.startsWith("video/")))

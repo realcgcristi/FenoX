@@ -7,6 +7,7 @@ import android.content.Intent
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
 import com.local.filemanager.PdfActivity
+import com.local.filemanager.PhotoActivity
 import com.local.filemanager.R
 import java.io.File
 import java.util.Locale
@@ -43,6 +44,8 @@ object FileSharing {
     "webp" to "image/webp",
     "bmp" to "image/bmp",
     "heic" to "image/heic",
+    "heif" to "image/heif",
+    "avif" to "image/avif",
     "pdf" to "application/pdf",
     "txt" to "text/plain",
     "md" to "text/plain",
@@ -78,7 +81,9 @@ object FileSharing {
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
       Intent.createChooser(target, context.getString(R.string.open_with_title)).apply {
-        putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(context, PdfActivity::class.java)))
+        putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(
+          ComponentName(context, PdfActivity::class.java), ComponentName(context, PhotoActivity::class.java),
+        ))
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
     }.getOrNull()
