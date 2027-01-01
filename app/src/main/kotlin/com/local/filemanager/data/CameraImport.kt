@@ -57,6 +57,18 @@ private val columns = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPL
 internal class CameraCard(val title: String, val volume: String, val eject: Uri?) {
   val work = "card:$volume"
 
+  fun receipt(context: Context): Pair<Long, Int>? {
+    if (!SettingsStore.get(context).recording) return null
+    val history = context.getSharedPreferences("card-verification", Context.MODE_PRIVATE)
+    val time = history.getLong(volume, 0)
+    return if (time == 0L) null else time to history.getInt("$volume-count", 0)
+  }
+
+  fun clear(context: Context) {
+    context.getSharedPreferences("card-verification", Context.MODE_PRIVATE).edit()
+      .remove(volume).remove("$volume-count").apply()
+  }
+
   companion object {
     fun find(context: Context, uri: Uri): CameraCard? {
       if (uri.authority != external || !DocumentsContract.isTreeUri(uri)) return null
@@ -91,12 +103,14 @@ internal data class CameraOriginal(val uri: Uri, val name: String, val size: Lon
 
 internal class CardPlan(
   val folder: File, val parent: String, val targets: List<Pair<CameraOriginal, File>>, val skipped: Int,
+  val conflicts: Int = 0, val groups: List<String> = emptyList(),
 ) {
   val bytes = targets.sumOf { it.first.size }
   val free = folder.usableSpace
 
   fun enqueue(context: Context, card: CameraCard): UUID {
-    val request = OneTimeWorkRequestBuilder<CardWorker>().build()
+    val token = SettingsStore.get(context).destinationToken ?: -1
+    val request = OneTimeWorkRequestBuilder<CardWorker>().setInputData(workDataOf("record" to token)).build()
     val record = planFile(context, request.id)
     val raw = record.startWrite()
     try {
@@ -238,6 +252,8 @@ internal class CameraImport(private val context: Context) {
     val scanned = HashSet<Uri>()
     pending.addLast(uri)
     var skipped = 0
+    var conflicts = 0
+    val preview = mutableListOf<String>()
     while (pending.isNotEmpty()) {
       val source = pending.removeFirst()
       if (!scanned.add(source)) continue
@@ -270,6 +286,12 @@ internal class CameraImport(private val context: Context) {
           val existing = names.indices.filter { names[it].exists() }
           if (existing.isNotEmpty() && (!fresh || existing.any { !same(group[it], names[it]) })) continue
           skipped += existing.size
+          if (attempt > 1) conflicts += names.size - existing.size
+          if (existing.size < names.size) {
+            val label = if (attempt > 1) "$key → $base" else base
+            preview.add((if (dated) directory.name + "/" else "") + label + " · " +
+              endings.indices.joinToString(" + ") { endings[it] + if (it in existing) " ✓" else "" })
+          }
           for (i in names.indices) {
             reserved.add(names[i].path.lowercase())
             if (i !in existing) targets.add(group[i] to names[i])
@@ -280,7 +302,7 @@ internal class CameraImport(private val context: Context) {
       }
     }
     check(original == stamp(folder.path, true))
-    return CardPlan(folder, original, targets, skipped)
+    return CardPlan(folder, original, targets, skipped, conflicts, preview)
   }
 
   private suspend fun copy(source: CameraOriginal, target: File, marker: AtomicFile) {
@@ -391,6 +413,12 @@ class CardWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             currentCoroutineContext().ensureActive()
           }
         }
+      }
+      currentCoroutineContext().ensureActive()
+      if (inputData.getInt("record", -1) == SettingsStore.get(app).destinationToken) {
+        val volume = DocumentsContract.getDocumentId(plan.targets.first().first.uri).substringBefore(':').lowercase()
+        app.getSharedPreferences("card-verification", Context.MODE_PRIVATE).edit()
+          .putLong(volume, System.currentTimeMillis()).putInt("$volume-count", plan.targets.size).apply()
       }
       record.delete()
       Result.success(workDataOf("count" to plan.targets.size, "skipped" to plan.skipped))

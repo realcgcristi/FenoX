@@ -136,15 +136,7 @@ private suspend fun FileRepository.renameRead(changes: List<Rename>): RenameResu
       it.source.startsWith(root) && it.source.canonicalFile == it.source && !Trash.reserved(it.source.path)
     })
     check(reviewed.distinctBy { it.target.path.lowercase(Locale.ROOT) }.size == reviewed.size)
-    val history = Undo.Recorder(Undo.Kind.Rename)
-    val result = Batch.apply(reviewed, TransferService::inUse, history)
-    val action = history.save(context)
-    val paths = result.undo.associate { it.target.path to it.source.path }
-    Tags.get(context).moved(paths)
-    SettingsStore.get(context).renamed(paths)
-    (paths.keys + paths.values).toList().chunked(256).forEach(::notifyFilesChanged)
-    TransferService.changed()
-    result.copy(action = action)
+    com.local.filemanager.data.RenameLog.run(this@renameRead, reviewed)
   }
 }
 

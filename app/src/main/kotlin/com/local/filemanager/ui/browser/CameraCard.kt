@@ -8,6 +8,8 @@ import android.provider.DocumentsContract
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
@@ -69,6 +71,9 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
   var eject by remember { mutableStateOf(false) }
   var busy by remember { mutableStateOf(false) }
   val job = jobs.firstOrNull { it.id.toString() == waiting }
+  val receipt by produceState<Pair<Long, Int>?>(null, source.volume, revision, active?.id, job?.state) {
+    value = withContext(Dispatchers.IO) { source.receipt(context) }
+  }
   LaunchedEffect(active?.id, job?.state) {
     if (active != null) waiting = active.id.toString()
     else if (job != null && job.state.isFinished) {
@@ -100,6 +105,11 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
     } else if (busy) LoadingBar(Modifier.fillMaxWidth())
     else {
       Option(R.string.card_import, Icons.Rounded.AddPhotoAlternate) { browse = true }
+      receipt?.let { (time, count) ->
+        Text(java.text.DateFormat.getDateTimeInstance().format(java.util.Date(time)) +
+          " · " + stringResource(R.string.card_done, count), style = MaterialTheme.typography.bodyMedium)
+        PearlButton({ source.clear(context); revision++ }) { Text(stringResource(R.string.clear_history)) }
+      }
       if (!occupied) {
         if (source.eject != null) Option(R.string.card_eject, Icons.Rounded.Eject) { eject = true }
         else Option(R.string.card_storage, Icons.Rounded.SdCard, ::storage)
@@ -197,17 +207,19 @@ private fun ImportReview(
           else -> {
             Text(stringResource(R.string.size_with_count, formatSize(plan.bytes), plan.targets.size),
               style = MaterialTheme.typography.titleSmall)
-            for ((_, file) in plan.targets.take(3)) {
-              Text(file.relativeTo(destination).path, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
-                style = MaterialTheme.typography.bodySmall)
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 164.dp)) {
+              items(plan.groups) { label ->
+                Text(label, Modifier.padding(vertical = 3.dp), style = MaterialTheme.typography.bodySmall)
+              }
             }
+            if (plan.conflicts > 0) Text(stringResource(R.string.paste_conflict) + " · " + plan.conflicts)
             if (plan.free < plan.bytes) {
               Text(stringResource(R.string.transfer_full), color = MaterialTheme.colorScheme.error)
               Text(stringResource(R.string.analysis_free_space, formatSize(plan.free)))
             }
           }
         }
-        if (plan != null && plan.skipped > 0) Text(stringResource(R.string.paste_skipped, plan.skipped))
+        if (plan != null && plan.skipped > 0) Text(stringResource(R.string.existing_copy) + " · " + plan.skipped)
       }
     },
     confirmButton = {

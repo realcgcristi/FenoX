@@ -1,9 +1,15 @@
 package com.local.filemanager.ui.viewer
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -76,7 +82,9 @@ private suspend fun File.verifyLocation() {
   }
 }
 
-internal suspend fun Photo.write(changes: Map<String, String>, clear: Boolean, modified: Long? = null): StorageItem {
+internal suspend fun Photo.write(
+  changes: Map<String, String>, clear: Boolean, modified: Long? = null, gps: TrackPoint? = null,
+): StorageItem {
   check(original.matches() && editable)
   val source = File(original.path)
   val folder = checkNotNull(source.parentFile)
@@ -96,12 +104,20 @@ internal suspend fun Photo.write(changes: Map<String, String>, clear: Boolean, m
     }
     val editor = Exif(stage)
     if (clear) location.forEach { editor.setAttribute(it, null) }
+    if (gps != null) {
+      location.filterNot { it == Exif.TAG_XMP }.forEach { editor.setAttribute(it, null) }
+      editor.setLatLong(gps.latitude, gps.longitude)
+    }
     changes.forEach { (key, value) -> editor.setAttribute(key, value.ifBlank { null }) }
     editor.saveAttributes()
     if (modified != null) check(stage.setLastModified(modified) && stage.lastModified() == modified)
     val copy = Photo(stage)
     check(copy.type == type && copy.width == width && copy.height == height)
     val verified = checkNotNull(copy.exif)
+    if (gps != null) {
+      val actual = checkNotNull(verified.latLong)
+      check(kotlin.math.abs(actual[0] - gps.latitude) < 0.00001 && kotlin.math.abs(actual[1] - gps.longitude) < 0.00001)
+    }
     if (clear) {
       check(verified.latLong == null && location.none(verified::hasAttribute))
       stage.verifyLocation()
@@ -119,7 +135,7 @@ internal suspend fun Photo.write(changes: Map<String, String>, clear: Boolean, m
 private val cameraDates = listOf(Exif.TAG_DATETIME_ORIGINAL, Exif.TAG_DATETIME_DIGITIZED, Exif.TAG_DATETIME)
 private val clock = Regex("""([+−-]?)(\d{1,6}):([0-5]\d):([0-5]\d)""")
 
-private suspend fun FileRepository.correct(entry: FileEntry, seconds: Long): File {
+private suspend fun FileRepository.correct(entry: FileEntry, seconds: Long, match: GeoMatch?): File {
   val source = File(entry.path)
   val before = mediaInput(entry)
   val modified = Math.addExact(source.lastModified(), seconds * 1000)
@@ -134,12 +150,14 @@ private suspend fun FileRepository.correct(entry: FileEntry, seconds: Long): Fil
     }.toMap()
     if (tags.isNotEmpty()) {
       check(before.matches() && !TransferService.inUse(entry.path))
-      val saved = photo.write(tags, false, modified)
+      check(match == null || match.source.matches())
+      val saved = photo.write(tags, false, modified, match?.point)
       notifyFilesChanged(listOf(saved.path))
       TransferService.changed()
       return File(saved.path)
     }
   }
+  check(match == null)
   return mediaCopy(checkNotNull(source.parentFile), source.name, { before.matches() && !TransferService.inUse(entry.path) }) { stage ->
     source.inputStream().use { input ->
       stage.outputStream().use { output ->
@@ -162,16 +180,26 @@ internal fun CameraClock(entries: List<FileEntry>, close: () -> Unit) {
   val repo = remember(context) { FileRepository(context) }
   val reveal = com.local.filemanager.ui.browser.LocalReveal.current
   var input by remember { mutableStateOf("+00:00:00") }
-  var files by remember(input) { mutableStateOf<List<FileEntry>?>(null) }
+  var track by remember { mutableStateOf<Uri?>(null) }
+  val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { if (it != null) track = it }
+  var gap by remember { mutableStateOf("60") }
+  var meters by remember { mutableStateOf("100") }
+  var files by remember(input, track, gap, meters) { mutableStateOf<List<FileEntry>?>(null) }
+  var matches by remember(input, track, gap, meters) { mutableStateOf<Map<String, GeoMatch>>(emptyMap()) }
+  var consent by remember(files, matches) { mutableStateOf(false) }
   var result by remember { mutableStateOf<Pair<File?, List<String>>?>(null) }
-  val seconds = clock.matchEntire(input)?.destructured?.let { (sign, hours, minutes, seconds) ->
+  val valid = clock.matchEntire(input)
+  val seconds = valid?.destructured?.let { (sign, hours, minutes, seconds) ->
     (hours.toLong() * 3600 + minutes.toLong() * 60 + seconds.toLong()) * if (sign == "-" || sign == "−") -1 else 1
   } ?: 0L
   Workshop(R.string.camera_clock, close) { work ->
     val done = result
     val photos = files
+    val uri = track
     if (done != null && photos != null) {
-      Detail(stringResource(R.string.connected_partial, photos.size - done.second.size, done.second.size))
+      val attempted = if (uri == null) photos.size else matches.size
+      Detail(stringResource(R.string.connected_partial, attempted - done.second.size, done.second.size))
+      if (attempted < photos.size) Detail(stringResource(R.string.paste_skipped, photos.size - attempted))
       done.second.take(12).forEach { Detail(it) }
       val first = done.first
       if (first != null && reveal != null) Run(R.string.open_location) { close(); reveal(first.path) }
@@ -181,22 +209,61 @@ internal fun CameraClock(entries: List<FileEntry>, close: () -> Unit) {
     Detail(stringResource(R.string.camera_help))
     ShortField(R.string.camera_offset, input) { input = it.take(13) }
     Detail(stringResource(R.string.camera_copies))
-    if (photos == null) Run(R.string.sync_preview, seconds != 0L) {
+    PearlButton({ runCatching { picker.launch(arrayOf("*/*")) }.onFailure { work.failed = true } },
+      Modifier.fillMaxWidth()) { Text("GPX · " + stringResource(R.string.file_import)) }
+    val duration = gap.toLongOrNull() ?: 0L
+    val distance = meters.toIntOrNull() ?: 0
+    if (uri != null) {
+      Detail(uri.lastPathSegment.orEmpty().substringAfterLast('/'))
+      Detail(stringResource(R.string.media_gap))
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        EntryField(gap, { gap = it.take(5) }, Modifier.weight(1f), singleLine = true, label = { Text("Δt (s)") })
+        EntryField(meters, { meters = it.take(5) }, Modifier.weight(1f), singleLine = true, label = { Text("Δd (m)") })
+      }
+      PearlButton({ track = null }) { Text(stringResource(R.string.rename_cancel) + " · GPX") }
+    }
+    val allowed = if (uri == null) seconds != 0L else duration in 1..86400 && distance in 1..99999
+    if (photos == null) Run(R.string.sync_preview, valid != null && allowed) {
       work.run({
-        entries.flatMap { entry ->
+        val selected = entries.flatMap { entry ->
           if (!entry.isDirectory) listOf(entry) else visibleFiles(repo.root, File(entry.path)) { work.status = it }
             .filter { photoImage(it.name) || it.extension.lowercase() in com.local.filemanager.data.rawExtensions }
             .map { FileEntry(it.name, it.path, false, it.length(), it.lastModified()) }
         }.distinctBy { it.path }
-      }) { files = it }
+        val points = uri?.let { checkNotNull(context.contentResolver.openInputStream(it)).use { stream -> stream.track() } }
+        val found: Map<String, GeoMatch> = if (points == null) emptyMap() else buildMap {
+          for (entry in selected) {
+            currentCoroutineContext().ensureActive()
+            work.status = entry.name
+            val match = runCatching {
+              repo.mediaInput(entry)
+              Photo(File(entry.path)).match(points, seconds, duration, distance, date)
+            }.getOrNull()
+            if (match != null) put(entry.path, match)
+          }
+        }
+        selected to found
+      }) { files = it.first; matches = it.second }
     } else {
-      Detail(stringResource(R.string.selected_count, photos.size))
+      Detail(stringResource(R.string.selected_count, if (uri == null) photos.size else matches.size))
       val format = java.text.DateFormat.getDateTimeInstance()
-      photos.take(3).forEach { photo ->
+      photos.asSequence().filter { uri == null || it.path in matches }.take(3).forEach { photo ->
         Detail(photo.name + "\n" + format.format(java.util.Date(photo.lastModified)) + " → " +
           format.format(java.util.Date(photo.lastModified + seconds * 1000)))
       }
-      Run(R.string.editor_copy, photos.isNotEmpty()) {
+      if (uri != null) {
+        Detail(stringResource(R.string.paste_skipped, photos.size - matches.size))
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 200.dp)) {
+          items(matches.values.toList()) { match ->
+            val point = match.point
+            Text(match.source.name + " · UTC" + match.zone + "\n" +
+              String.format(LocalConfiguration.current.locales[0], "%.5f, %.5f · %+.1f s · %d m", point.latitude, point.longitude,
+                match.seconds, match.distance), Modifier.padding(vertical = 5.dp))
+          }
+        }
+        if (matches.isNotEmpty()) MediaSetting(R.string.media_gps, consent, { consent = it })
+      }
+      Run(R.string.editor_copy, photos.isNotEmpty() && (uri == null || consent && matches.isNotEmpty())) {
         work.run({
           val failed = mutableListOf<String>()
           var first: File? = null
@@ -204,7 +271,9 @@ internal fun CameraClock(entries: List<FileEntry>, close: () -> Unit) {
             currentCoroutineContext().ensureActive()
             work.status = photo.name
             try {
-              val copy = repo.correct(photo, seconds)
+              val match = matches[photo.path]
+              if (uri != null && match == null) continue
+              val copy = repo.correct(photo, seconds, match)
               if (first == null) first = copy
             } catch (e: CancellationException) { throw e }
             catch (_: Exception) { failed.add(photo.name) }
