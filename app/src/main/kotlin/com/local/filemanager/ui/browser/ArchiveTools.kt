@@ -148,3 +148,132 @@ private fun Installer(files: List<File>, back: () -> Unit, close: () -> Unit) {
     PearlButton(back, Modifier.fillMaxWidth()) { Text(stringResource(R.string.player_back)) }
   }
 }
+
+@Composable
+internal fun ArchiveTools(entries: List<FileEntry>, close: () -> Unit) {
+  val context = LocalContext.current.applicationContext
+  val repo = remember(context) { FileRepository(context) }
+  var source by remember { mutableStateOf<FileEntry?>(null) }
+  var choosing by remember { mutableStateOf(false) }
+  if (choosing) {
+    Destination(repo.root.path, { choosing = false }, source = true) {
+      source = FileEntry(File(it).name, it, true, 0, 0)
+      choosing = false
+    }
+    return
+  }
+  val selection = entries.ifEmpty { listOfNotNull(source) }
+  val files = remember(selection) { selection.map { File(it.path) }.distinct() }
+  val single = selection.singleOrNull()?.takeUnless { it.isDirectory }
+  val first = files.firstOrNull { it.extension == "001" }?.takeIf { piece ->
+    files.all { it.parent == piece.parent && it.nameWithoutExtension == piece.nameWithoutExtension &&
+      it.extension.length == 3 && it.extension.all(Char::isDigit) }
+  }
+  var parent by remember(files) { mutableStateOf(files.firstOrNull()?.parentFile?.takeIf { it.startsWith(repo.root) } ?: repo.root) }
+  var picking by remember { mutableStateOf(false) }
+  var mode by remember { mutableIntStateOf(0) }
+  var saved by remember { mutableStateOf<File?>(null) }
+  var count by remember { mutableIntStateOf(0) }
+  var name by remember(files) { mutableStateOf(files.singleOrNull()?.name ?: "Archive") }
+  var vault by remember { mutableStateOf("Vault") }
+  var challenge by remember { mutableStateOf(false) }
+  var split by remember { mutableStateOf(false) }
+  var block by remember { mutableStateOf("64") }
+  var format by remember { mutableStateOf(".7z") }
+  var level by remember { mutableIntStateOf(5) }
+  fun back() {
+    if (mode == 0 || saved != null) close() else mode = 0
+  }
+  if (picking) {
+    Destination(parent.path, { picking = false }) { parent = File(it); picking = false }
+    return
+  }
+  if (mode == R.string.package_export) return Apps(::back, close)
+  if (mode == R.string.package_install) return Installer(files, ::back, close)
+  Workshop(if (mode == 0) R.string.archive_tools else mode, ::back) { work ->
+    fun finish(file: File) {
+      repo.notifyFilesChanged(listOf(file.path))
+      saved = file
+    }
+    saved?.let {
+      if (count > 0) Detail(stringResource(R.string.review_restored, count))
+      ResultPath(it, close)
+      return@Workshop
+    }
+    if (mode == 0) {
+      if (entries.isEmpty()) Option(R.string.automation_source, Icons.Rounded.FolderOpen) { choosing = true }
+      if (files.isNotEmpty()) {
+        Detail(files.joinToString(limit = 3) { it.name })
+        Option(R.string.action_compress, Icons.Rounded.FolderZip) { mode = R.string.action_compress }
+        Option(R.string.archive_portable, Icons.Rounded.Lock) { mode = R.string.archive_portable }
+        if (single != null) Option(R.string.archive_split, Icons.Rounded.ContentCut) { mode = R.string.archive_split }
+        if (first != null) Option(R.string.archive_join, Icons.Rounded.JoinFull) { mode = R.string.archive_join }
+        if (single?.name?.endsWith(".zip", true) == true)
+          Option(R.string.archive_repair, Icons.Rounded.Build) { mode = R.string.archive_repair }
+        if (files.all { it.extension.equals("apk", true) } || single != null &&
+          files.single().extension.lowercase() in listOf("apks", "apkm", "xapk"))
+          Option(R.string.package_install, Icons.Rounded.InstallMobile) { mode = R.string.package_install }
+      }
+      Option(R.string.package_export, Icons.Rounded.Apps) { mode = R.string.package_export }
+      return@Workshop
+    }
+    val jobs = ArchiveJobs(repo, parent) { work.status = it }
+    val packing = mode == R.string.action_compress
+    val portable = mode == R.string.archive_portable
+    val divisible = format == ".7z" || format == ".zip"
+    val pieces = mode == R.string.archive_split || packing && divisible && split
+    val bytes = (block.toLongOrNull()?.takeIf { it in 1..8192 } ?: 0) * 1024 * 1024
+    if (packing) {
+      FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (choice in listOf(".7z", ".zip", ".tar", ".tar.gz", ".tar.zst", ".tar.lz4")) {
+          ScopeButton(choice == format, { format = choice }, { Text(choice.removePrefix(".")) })
+        }
+      }
+      ShortField(R.string.rename_label, name) { name = it }
+      if (format == ".zip") FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (value in listOf(1, 5, 9)) ScopeButton(value == level, { level = value }, { Text("Deflate $value") })
+      }
+      if (divisible) Choice(R.string.archive_split, split) { split = it }
+    }
+    if (portable) ShortField(R.string.rename_label, vault) { vault = it }
+    if (pieces) {
+      EntryField(block, { block = it.filter(Char::isDigit).take(4) }, Modifier.fillMaxWidth(), singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        label = { Text(stringResource(R.string.properties_size) + " · MiB (1–8192)") })
+    }
+    val output = when {
+      portable -> "$vault.fxv"
+      packing -> name + format
+      first != null && mode == R.string.archive_join -> first.nameWithoutExtension
+      mode == R.string.archive_repair -> files.single().nameWithoutExtension + ".recovered.zip"
+      else -> files.single().name + ".parts"
+    }
+    val blocked = selection.any { it.isDirectory && parent.startsWith(File(it.path)) }
+    val valid = FileOperations.isValidName(output) && (!portable || vault.isNotBlank()) && (!packing || name.isNotBlank())
+    if (!valid) Detail(stringResource(R.string.rename_error_invalid))
+    if (blocked) Detail(stringResource(R.string.paste_error_into_itself))
+    val target = if (packing && pieces) File(File(parent, name), "$output.001") else File(parent, output)
+    Detail(folderLabel(target))
+    Option(R.string.archive_destination, Icons.Rounded.FolderOpen) { picking = true }
+    Run(if (portable) R.string.archive_protect else R.string.batch_start, valid && !blocked && (!pieces || bytes > 0)) {
+      when (mode) {
+        R.string.archive_split -> work.run({ jobs.split(files.single(), bytes) }, ::finish)
+        R.string.archive_join -> work.run({ jobs.join(requireNotNull(first)) }, ::finish)
+        R.string.archive_repair -> work.run({ jobs.recover(files.single()) }) { (file, n) -> count = n; finish(file) }
+        R.string.action_compress -> if (format == ".zip") challenge = true
+          else work.run({ jobs.pack(files, format, name, null, if (pieces) bytes else 0L) }, ::finish)
+        R.string.archive_portable -> challenge = true
+      }
+    }
+    PearlButton(::back, Modifier.fillMaxWidth()) { Text(stringResource(R.string.player_back)) }
+    if (challenge) ZipDialog(output, creating = true, portable = portable, dismiss = { challenge = false }) { password ->
+      challenge = false
+      work.run({
+        try {
+          if (portable) jobs.pack(files, ".fxv", vault, requireNotNull(password))
+          else jobs.pack(files, ".zip", name, password, if (pieces) bytes else 0L, level)
+        } finally { password?.fill('\u0000') }
+      }, ::finish)
+    }
+  }
+}
