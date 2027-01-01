@@ -113,6 +113,18 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
     val active = job
     if (active == null) close() else active.cancel()
   }
+  var translating by remember(file) { mutableStateOf(false) }
+  var previous by remember(file) { mutableStateOf<List<Cue>?>(null) }
+  if (translating) {
+    TranslationSheet(rows, pack.locale.language, { translating = false }) {
+      previous = rows
+      rows = it
+      saved = null
+      search = ""
+      translating = false
+    }
+    return
+  }
   editing?.let { cue ->
     var text by remember(cue) { mutableStateOf(cue.text) }
     var start by remember(cue) { mutableStateOf((cue.start / 1000.0).toString()) }
@@ -191,7 +203,7 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
           EntryField(search, { search = it }, Modifier.weight(1f).padding(6.dp),
             label = { Text(stringResource(R.string.search)) }, singleLine = true)
-          ToolButton({ player?.pause(); playing = null; rows = emptyList(); search = ""; saved = null }) {
+          ToolButton({ player?.pause(); playing = null; rows = emptyList(); search = ""; saved = null; previous = null }) {
             Icon(Icons.Rounded.Refresh, stringResource(R.string.refresh))
           }
         }
@@ -202,6 +214,15 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
             Icon(Icons.Rounded.SaveAlt, stringResource(R.string.editor_save))
             Text(format.uppercase(), Modifier.padding(start = 4.dp))
           }
+        }
+        val source = previous
+        if (source == null) Option(R.string.studio_translate, Icons.Rounded.Translate) {
+          player?.pause()
+          playing = null
+          translating = true
+        } else {
+          Option(R.string.editor_undo, Icons.Rounded.Restore) { rows = source; previous = null; saved = null }
+          Credit()
         }
         if (allow) {
           if (rows != stored) {
