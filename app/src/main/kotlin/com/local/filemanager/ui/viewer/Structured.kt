@@ -2,6 +2,7 @@ package com.local.filemanager.ui.viewer
 
 import android.util.JsonReader
 import android.util.JsonToken
+import android.util.Xml
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -24,12 +25,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
+import com.local.filemanager.ui.theme.EntryField as OutlinedTextField
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.ScopeButton
 import java.io.StringReader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import org.xmlpull.v1.XmlPullParser
 
 private data class Cell(val key: String, val value: String, val depth: Int, val next: Int)
 private class Structure(val nodes: List<Cell>? = null, val rows: List<List<String>>? = null)
@@ -64,6 +67,40 @@ private fun tree(text: String): List<Cell> = JsonReader(StringReader(text)).use 
   read("", 0)
   require(input.peek() == JsonToken.END_DOCUMENT)
   nodes
+}
+
+private fun xml(text: String): List<Cell> {
+  require(!text.contains("<!DOCTYPE", ignoreCase = true))
+  val input = Xml.newPullParser()
+  input.setFeature(XmlPullParser.FEATURE_PROCESS_DOCDECL, false)
+  input.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+  input.setInput(StringReader(text))
+  val nodes = ArrayList<Cell>()
+  val stack = ArrayDeque<Int>()
+  fun leaf(name: String, value: String) {
+    require(nodes.size < 5000 && stack.size <= 32)
+    nodes.add(Cell(name, value, stack.size, nodes.size + 1))
+  }
+  while (true) {
+    when (input.next()) {
+      XmlPullParser.START_TAG -> {
+        val index = nodes.size
+        leaf("<${input.name}>", "")
+        stack.addLast(index)
+        for (i in 0 until input.attributeCount) leaf("@" + input.getAttributeName(i), input.getAttributeValue(i))
+      }
+      XmlPullParser.TEXT -> if (!input.isWhitespace && stack.isNotEmpty()) leaf("", input.text)
+      XmlPullParser.END_TAG -> {
+        val index = stack.removeLast()
+        val tag = nodes[index]
+        val only = if (nodes.size == index + 2 && nodes.last().key.isEmpty()) nodes.removeAt(index + 1) else null
+        nodes[index] = tag.copy(value = only?.value.orEmpty(), next = nodes.size)
+      }
+      XmlPullParser.END_DOCUMENT -> break
+    }
+  }
+  require(stack.isEmpty() && nodes.isNotEmpty())
+  return nodes
 }
 
 private fun table(text: String, separator: Char, partial: Boolean): List<List<String>> {
@@ -106,15 +143,18 @@ private fun table(text: String, separator: Char, partial: Boolean): List<List<St
 @Composable
 internal fun Structured(name: String, text: String, partial: Boolean, raw: @Composable () -> Unit) {
   val type = name.substringAfterLast('.').lowercase()
-  if (type !in listOf("csv", "tsv", "json") || type == "json" && partial) {
+  val hierarchical = type in listOf("json", "xml", "svg", "xhtml")
+  if (!hierarchical && type !in listOf("csv", "tsv") || hierarchical && partial) {
     raw()
     return
   }
-  val parsed by produceState<Result<Structure>?>(null, text, type, partial) {
-    value = withContext(Dispatchers.Default) {
-      runCatching {
-        if (type == "json") Structure(nodes = tree(text))
-        else Structure(rows = table(text, if (type == "csv") ',' else '\t', partial))
+  val parsed by key(text, type, partial) {
+    produceState<Result<Structure>?>(null) {
+      value = withContext(Dispatchers.Default) {
+        runCatching {
+          if (hierarchical) Structure(nodes = if (type == "json") tree(text) else xml(text))
+          else Structure(rows = table(text, if (type == "csv") ',' else '\t', partial))
+        }
       }
     }
   }
@@ -127,7 +167,7 @@ internal fun Structured(name: String, text: String, partial: Boolean, raw: @Comp
   var source by rememberSaveable(name) { mutableStateOf(false) }
   Column(Modifier.fillMaxSize()) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      ScopeButton(!source, { source = false }, { Text(stringResource(if (type == "json") R.string.preview_tree else R.string.preview_table)) })
+      ScopeButton(!source, { source = false }, { Text(stringResource(if (hierarchical) R.string.preview_tree else R.string.preview_table)) })
       ScopeButton(source, { source = true }, { Text(stringResource(R.string.preview_raw)) })
     }
     when {
@@ -170,22 +210,46 @@ private fun Grid(rows: List<List<String>>) {
 @Composable
 private fun Branches(nodes: List<Cell>) {
   val open = remember(nodes) { mutableStateMapOf(0 to true) }
-  val visible by remember(nodes) { derivedStateOf {
+  var query by remember(nodes) { mutableStateOf("") }
+  val matches = remember(nodes, query) {
+    if (query.isBlank()) null else {
+      val include = BooleanArray(nodes.size)
+      for (i in nodes.indices.reversed()) {
+        val node = nodes[i]
+        include[i] = node.key.contains(query, true) || node.value.contains(query, true) || (i + 1 until node.next).any { include[it] }
+      }
+      include
+    }
+  }
+  val visible by remember(nodes, matches) { derivedStateOf {
     buildList {
       var i = 0
       while (i < nodes.size) {
-        add(i)
-        i = if (open[i] == true) i + 1 else nodes[i].next
+        if (matches == null || matches[i]) add(i)
+        i = if (matches != null || open[i] == true) i + 1 else nodes[i].next
       }
     }
   } }
   val colors = MaterialTheme.colorScheme
+  Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    OutlinedTextField(query, { query = it }, Modifier.weight(1f), singleLine = true,
+      label = { Text(stringResource(R.string.search)) })
+    val expanded = open.size > 1
+    ScopeButton(expanded, {
+      open.clear()
+      if (expanded) open[0] = true else for (i in nodes.indices) if (nodes[i].next > i + 1) open[i] = true
+    }, { Text(stringResource(if (expanded) R.string.preview_collapse else R.string.editor_unfold)) }, enabled = matches == null)
+  }
+  if (visible.isEmpty()) Text(stringResource(R.string.search_no_match), Modifier.padding(12.dp))
   LazyColumn(Modifier.fillMaxSize()) {
     itemsIndexed(visible, key = { _, i -> i }) { _, index ->
       val item = nodes[index]
-      val expanded = open[index] == true
+      val expanded = matches != null || open[index] == true
       val parent = item.next > index + 1
-      val action = if (parent) Modifier.clickable(role = Role.Button) { open[index] = !expanded } else Modifier
+      val action = if (parent && matches == null) Modifier.clickable(role = Role.Button) {
+        if (expanded) open.remove(index) else open[index] = true
+      } else Modifier
       Row(Modifier.fillMaxWidth().then(action).heightIn(min = if (parent) 48.dp else 36.dp)
         .padding(start = (item.depth.coerceAtMost(10) * 12 + 8).dp, end = 10.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
