@@ -55,9 +55,10 @@ internal fun Address(start: String, open: (String) -> Unit, close: () -> Unit) {
         val base = if (raw.endsWith('/')) target else target.parentFile ?: return@runCatching emptyList<File>()
         val stem = if (raw.endsWith('/')) "" else target.name
         if (!allowed(base.canonicalFile)) return@runCatching emptyList()
-        base.listFiles().orEmpty().asSequence().filter { it.name.startsWith(stem, true) &&
-          (!it.isHidden || stem.startsWith('.')) && allowed(it) }.take(40).filter { it.isDirectory }
-          .sortedBy { it.name.lowercase() }.take(12).toList()
+        base.listFiles().orEmpty().asSequence().filter {
+          ensureActive()
+          it.name.startsWith(stem, true) && (!it.isHidden || stem.startsWith('.')) && allowed(it) && it.isDirectory
+        }.take(40).sortedBy { it.name.lowercase() }.take(12).toList()
       }.getOrDefault(emptyList())
     }
   }
