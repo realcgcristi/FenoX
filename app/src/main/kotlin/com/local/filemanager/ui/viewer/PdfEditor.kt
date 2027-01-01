@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -56,6 +57,7 @@ import com.local.filemanager.data.splitPdf
 import com.local.filemanager.transfer.stamp
 import com.local.filemanager.ui.home.CompactBar
 import com.local.filemanager.ui.theme.LoadingBar
+import com.local.filemanager.ui.theme.ScopeButton
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.ActionMenu
 import com.local.filemanager.ui.theme.BackHandler
@@ -111,6 +113,10 @@ private class Draft(private val app: Application, val file: File, private val in
   private val undo = mutableStateListOf<Book>()
   private val redo = mutableStateListOf<Book>()
   var book by mutableStateOf(Book(emptyList(), 0))
+    private set
+  var backs by mutableStateOf(emptyList<Sheet>())
+    private set
+  var comparing by mutableStateOf(false)
     private set
   var dialog by mutableIntStateOf(0)
   var error by mutableIntStateOf(0)
@@ -251,6 +257,18 @@ private class Draft(private val app: Application, val file: File, private val in
     if (added.isNotEmpty()) edit(Book(book.pages + added, book.pages.size))
   }
 
+  fun stack(uri: Uri, compare: Boolean = false) = run(R.string.editor_read) {
+    backs = load(uri)
+    comparing = compare
+  }
+
+  fun interleave(mixed: Book?) {
+    val second = backs.firstOrNull()?.source?.file ?: return
+    backs = emptyList()
+    if (mixed == null) viewModelScope.launch(Dispatchers.IO) { second.delete() }
+    else edit(mixed)
+  }
+
   fun select(i: Int) {
     book = book.copy(index = i)
     if (changed) checkpoint()
@@ -326,10 +344,10 @@ private class Draft(private val app: Application, val file: File, private val in
   }
 }
 
-private val drawing = Dispatchers.IO.limitedParallelism(2)
+private val drawing = ThumbnailLoader.workers
 
 @Composable
-private fun preview(sheet: Sheet, edge: Int, marked: Boolean = true): Result<ImageBitmap>? {
+internal fun preview(sheet: Sheet, edge: Int, marked: Boolean = true): Result<ImageBitmap>? {
   var image by remember(sheet, edge, marked) { mutableStateOf<Result<ImageBitmap>?>(null) }
   LaunchedEffect(sheet, edge, marked) {
     image = withContext(drawing) { runCatching { sheet.render(edge, marked) } }
@@ -354,6 +372,12 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
   val marking = draft.marking
   val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) {
     if (it.isNotEmpty()) draft.merge(it)
+  }
+  val backs = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) {
+    if (it != null) draft.stack(it)
+  }
+  val compare = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) {
+    if (it != null) draft.stack(it, compare = true)
   }
   fun merge() {
     try {
@@ -413,6 +437,24 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
                   leadingIcon = { Icon(Icons.Rounded.LibraryAdd, null) },
                   text = { Text(stringResource(R.string.pdf_merge)) },
                   onClick = { menu = false; merge() },
+                )
+                DropdownMenuItem(
+                  leadingIcon = { Icon(Icons.Rounded.SwapVert, null) },
+                  text = { Text(stringResource(R.string.media_interleave)) },
+                  onClick = {
+                    menu = false
+                    try { backs.launch(arrayOf("application/pdf")) }
+                    catch (_: Exception) { draft.error = R.string.editor_read }
+                  },
+                )
+                DropdownMenuItem(
+                  leadingIcon = { Icon(Icons.Rounded.Compare, null) },
+                  text = { Text(stringResource(R.string.compare_files)) },
+                  onClick = {
+                    menu = false
+                    try { compare.launch(arrayOf("application/pdf")) }
+                    catch (_: Exception) { draft.error = R.string.editor_read }
+                  },
                 )
                 for ((label, icon) in listOf(
                   R.string.pdf_split to Icons.Rounded.ContentCut,
@@ -511,6 +553,10 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
     dismissButton = { TextButton({ draft.recover(false) }) { Text(stringResource(R.string.editor_discard)) } },
   )
   if (leaving) Discard({ leaving = false }) { leaving = false; draft.discard(back) }
+  if (draft.backs.isNotEmpty() && !busy) {
+    if (draft.comparing) PdfCompare(pages, draft.backs) { draft.interleave(null) }
+    else Duplex(pages, draft.backs, draft::interleave)
+  }
   if (draft.dialog != 0 && active != null) Options(draft, draft.dialog) { draft.dialog = 0 }
   if (draft.error != 0) AlertDialog(
     modifier = Modifier.popup(AlertDialogDefaults.shape), containerColor = AlertDialogDefaults.containerColor.panel(),
@@ -537,6 +583,61 @@ internal fun PdfEditor(path: String, initial: Int, back: () -> Unit, open: (Stri
       confirmButton = { ActionButton(::done) { Text(stringResource(R.string.review_done)) } },
     )
   }
+}
+
+@Composable
+private fun Duplex(fronts: List<Sheet>, backs: List<Sheet>, finish: (Book?) -> Unit) {
+  var reverse by rememberSaveable { mutableStateOf(true) }
+  var turns by rememberSaveable { mutableIntStateOf(0) }
+  var active by rememberSaveable { mutableIntStateOf(0) }
+  val mixed = remember(fronts, backs, reverse, turns) {
+    val stack = if (reverse) backs.asReversed() else backs
+    buildList {
+      for (i in 0 until maxOf(fronts.size, backs.size)) {
+        fronts.getOrNull(i)?.let { add(it) }
+        stack.getOrNull(i)?.let { page ->
+          var next = page
+          repeat(turns) { next = next.rotate() }
+          add(next)
+        }
+      }
+    }
+  }
+  val current = active.coerceIn(mixed.indices)
+  val selected = mixed[current]
+  val label = stringResource(R.string.viewer_page, current + 1, mixed.size)
+  AlertDialog(onDismissRequest = { finish(null) }, title = { Text(stringResource(R.string.media_interleave)) },
+    text = {
+      Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.pdf_pages) + " · A × ${fronts.size} + B × ${backs.size}")
+        if (fronts.size != backs.size) {
+          val first = minOf(fronts.size, backs.size) * 2 + 1
+          val range = if (first == mixed.size) first.toString() else "$first…${mixed.size}"
+          Text("⚠ " + stringResource(R.string.pdf_pages) + " $range · " +
+            if (fronts.size > backs.size) "A / ∅" else "∅ / B", color = MaterialTheme.colorScheme.error)
+        }
+        if (backs.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          ScopeButton(!reverse, { reverse = false }, { Text("B1 → B${backs.size}") })
+          ScopeButton(reverse, { reverse = true }, { Text("B${backs.size} → B1") })
+        }
+        OutlinedButton({ turns = (turns + 1) % 4 }, Modifier.fillMaxWidth()) {
+          Icon(Icons.Rounded.RotateRight, null)
+          Text(stringResource(R.string.scan_rotate) + " B · ${turns * 90}°")
+        }
+        PageStrip(mixed, current, { it.source.file.name + ":" + it.source.index },
+          { preview(it, 180)?.getOrNull() }) { active = it }
+        val source = if (selected.source.file == backs.first().source.file) "B" else "A"
+        Text("$label · $source${selected.source.index + 1}")
+        val image = preview(selected, 960)
+        Box(Modifier.fillMaxWidth().height(192.dp), contentAlignment = Alignment.Center) {
+          if (image == null) CircularProgressIndicator()
+          else if (image.isFailure) Text(stringResource(R.string.review_failed))
+          else Image(image.getOrThrow(), label, Modifier.fillMaxSize())
+        }
+      }
+    }, confirmButton = {
+      ActionButton({ finish(Book(mixed, current)) }) { Text(stringResource(R.string.pdf_merge)) }
+    }, dismissButton = { TextButton({ finish(null) }) { Text(stringResource(R.string.rename_cancel)) } })
 }
 
 private fun ranges(value: String, count: Int): List<Int>? {

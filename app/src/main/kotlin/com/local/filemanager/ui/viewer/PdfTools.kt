@@ -5,6 +5,9 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.*
@@ -20,8 +23,10 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
@@ -57,6 +62,7 @@ private fun PdfTools(file: File, forms: Boolean, initial: Int, reveal: ((String)
   var error by remember(file) { mutableIntStateOf(0) }
   val changes = remember(file) { mutableStateMapOf<String, List<String>>() }
   val masks = remember(file) { mutableStateListOf<Concealed>() }
+  var finding by remember(file) { mutableStateOf(false) }
   var saved by remember(file) { mutableStateOf<File?>(null) }
   var job by remember(file) { mutableStateOf<Job?>(null) }
   var progress by remember(file) { mutableIntStateOf(0) }
@@ -65,6 +71,7 @@ private fun PdfTools(file: File, forms: Boolean, initial: Int, reveal: ((String)
   fun dismiss() {
     when {
       job != null -> job?.cancel()
+      finding -> finding = false
       modified -> discard = true
       else -> close()
     }
@@ -81,6 +88,12 @@ private fun PdfTools(file: File, forms: Boolean, initial: Int, reveal: ((String)
     val output = saved
     Column(Modifier.fillMaxSize().imePadding()) {
       DocumentHeader(stringResource(if (forms) R.string.pdf_forms else R.string.pdf_redaction), ::dismiss) {
+        if (!forms && source != null && job == null && output == null) {
+          ToolButton({ finding = !finding }) {
+            if (finding) Icon(Icons.Rounded.Done, stringResource(R.string.review_done))
+            else Icon(Icons.Rounded.Search, stringResource(R.string.reader_find))
+          }
+        }
         if (modified && job == null) {
           if (!forms) ToolButton({ masks.removeAt(masks.lastIndex) }) {
             Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.editor_undo))
@@ -117,10 +130,10 @@ private fun PdfTools(file: File, forms: Boolean, initial: Int, reveal: ((String)
               }
             }
           }
-          else -> Blackout(source, initial, masks)
+          else -> Blackout(source, initial, masks, finding)
         }
       }
-      if (output == null && source != null && job == null && (!forms || source.inputs.isNotEmpty())) {
+      if (!finding && output == null && source != null && job == null && (!forms || source.inputs.isNotEmpty())) {
         if (error != 0) Text(stringResource(error), Modifier.padding(horizontal = 12.dp), color = MaterialTheme.colorScheme.error)
         Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -195,12 +208,47 @@ private fun Field(input: PdfInput, values: List<String>, change: (List<String>) 
   }
 }
 
+private fun PdfMatch.mask(): Concealed? {
+  if (boxes.isEmpty()) return null
+  val lines = mutableListOf<Rect>()
+  for (glyph in boxes) {
+    val box = glyph.inflate(.0025f).intersect(Rect(0f, 0f, 1f, 1f))
+    val last = lines.lastOrNull()
+    if (last == null || !last.overlaps(box)) lines.add(box)
+    else lines[lines.lastIndex] = Rect(minOf(last.left, box.left), minOf(last.top, box.top),
+      maxOf(last.right, box.right), maxOf(last.bottom, box.bottom))
+  }
+  return Concealed(page, lines.first(), lines.drop(1))
+}
+
 @Composable
-private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Concealed>) {
+private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Concealed>, finding: Boolean) {
+  val context = LocalContext.current.applicationContext
+  val keyboard = LocalFocusManager.current
+  var query by remember(finding) { mutableStateOf("") }
+  val needle = remember(query) { query.trim().replace(Regex("\\s+"), " ") }
+  var result by remember(needle) { mutableStateOf<List<PdfMatch>?>(null) }
+  var progress by remember(needle) { mutableIntStateOf(0) }
+  var issue by remember(needle) { mutableIntStateOf(0) }
+  var index by remember(needle) { mutableIntStateOf(0) }
+  val hits = result.orEmpty()
+  val current = hits.getOrNull(index)
+  val mark = remember(current) { current?.mask() }
   var page by remember(source) { mutableIntStateOf(initial.coerceIn(0, source.count - 1)) }
   var image by remember(source, page) { mutableStateOf<ImageBitmap?>(null) }
   var error by remember(source, page) { mutableIntStateOf(0) }
   var box by remember(source, page) { mutableStateOf<Rect?>(null) }
+  LaunchedEffect(needle) {
+    if (needle.isBlank()) return@LaunchedEffect
+    delay(280)
+    try {
+      val (found, readable) = source.locate(context, needle) { progress = it }
+      if (!readable) issue = R.string.ocr_none
+      result = found
+    } catch (e: CancellationException) { throw e }
+    catch (_: Exception) { issue = R.string.viewer_failed }
+  }
+  LaunchedEffect(current) { current?.let { page = it.page } }
   LaunchedEffect(source, page) {
     try {
       image = source.preview(page).asImageBitmap()
@@ -209,7 +257,46 @@ private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Conceal
     }
   }
   Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-    Text(stringResource(R.string.pdf_redact_hint), Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+    if (finding) {
+      EntryField(query, { query = it.take(256) }, Modifier.fillMaxWidth().padding(horizontal = 10.dp), singleLine = true,
+        label = { Text(stringResource(R.string.reader_find)) }, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { keyboard.clearFocus() }))
+      Text(stringResource(R.string.media_masks), Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+        style = MaterialTheme.typography.bodySmall)
+      when {
+        issue != 0 -> Text(stringResource(issue))
+        needle.isBlank() -> Unit
+        result == null -> LoadingBar(Modifier.fillMaxWidth()) { progress.toFloat() / source.count }
+        current == null -> Text(stringResource(R.string.no_search_results, needle), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        else -> Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+          fun move(step: Int) {
+            keyboard.clearFocus()
+            index = (index + step + hits.size) % hits.size
+          }
+          ToolButton({ move(-1) }, enabled = hits.size > 1) {
+            Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.editor_previous))
+          }
+          Text("${index + 1} / ${hits.size}" + if (hits.size == pdfLimit) "+" else "")
+          ToolButton({ move(1) }, enabled = hits.size > 1) {
+            Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.editor_next))
+          }
+          val active = mark != null && mark in masks
+          val ready = mark != null && image != null && current.page == page
+          Row(Modifier.weight(1f).heightIn(min = 48.dp).toggleable(active, enabled = ready, role = Role.Checkbox) {
+            if (mark != null) {
+              if (it) masks.add(mark) else masks.remove(mark)
+            }
+          }, verticalAlignment = Alignment.CenterVertically) {
+            AquaCheck(active, null, enabled = ready)
+            Column(Modifier.padding(start = 4.dp)) {
+              Text(stringResource(R.string.viewer_page, current.page + 1, source.count), style = MaterialTheme.typography.labelMedium)
+              Text(if (mark == null) stringResource(R.string.review_failed) else current.excerpt,
+                style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+          }
+        }
+      }
+    } else Text(stringResource(R.string.pdf_redact_hint), Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
       style = MaterialTheme.typography.bodySmall)
     Box(Modifier.fillMaxWidth().weight(1f).background(MaterialTheme.colorScheme.surfaceContainerHighest)
       .padding(6.dp), contentAlignment = Alignment.Center) {
@@ -238,11 +325,12 @@ private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Conceal
             drawRect(color, Offset(size.width * area.left, size.height * area.top),
               androidx.compose.ui.geometry.Size(size.width * area.width, size.height * area.height))
           }
-          for (mark in masks) if (mark.page == page) mask(mark.area, Color.Black)
+          if (mark?.page == page) for (area in mark.boxes) mask(area, Color(0x99ffbf00))
+          for (hidden in masks) if (hidden.page == page) for (area in hidden.boxes) mask(area, Color.Black)
           box?.let { mask(it, Color.Black.copy(.78f)) }
         }
       }
     }
-    if (source.count > 1) Pages(page, source.count, Modifier.fillMaxWidth(), compact = true) { page = it }
+    if (!finding && source.count > 1) Pages(page, source.count, Modifier.fillMaxWidth(), compact = true) { page = it }
   }
 }
