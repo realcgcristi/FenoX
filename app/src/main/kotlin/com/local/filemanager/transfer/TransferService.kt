@@ -113,7 +113,10 @@ internal class Transfer(
   }
 
   private val originals = CoroutineScope(Dispatchers.IO).async {
-    if (server != null) return@async null to emptyMap<String, String?>()
+    if (server != null) {
+      server.record(context)
+      return@async null to emptyMap<String, String?>()
+    }
     val target = if (device != null) null else recovery?.id ?: stamp(destination.path, true)
     if (target != null) session?.start(destination, target)
     if (device != null) device.record(context)
@@ -164,6 +167,7 @@ internal class Transfer(
   fun forget(result: PasteResult) {
     journal?.clear()
     runCatching { session?.finish(result, shortage) }
+    runCatching { server?.finish(context, if (state.value.stopping) result.copy(stopped = true) else result) }
   }
   suspend fun conclude(result: PasteResult) {
     runCatching { originals.await() }
@@ -182,6 +186,7 @@ internal class Transfer(
     if (interrupted && !state.value.stopping) {
       this.interrupted = true
       session?.interrupted = true
+      server?.interrupted = true
     }
     state.update { it.copy(stopping = true, paused = false) }
     if (device != null) CoroutineScope(Dispatchers.IO).launch { device.cancel() }
@@ -398,6 +403,7 @@ class TransferService : Service() {
       if (server == null && device == null && plan == null && incoming == null && recovery == null)
         return Paste.request(context, clipboard, destination) != null
       val current = pending.value
+      if (server?.ticket != null && current.any { it.server?.ticket == server.ticket }) return false
       if (plan?.retry != null && current.any { it.plan?.retry?.id == plan.retry.id }) return false
       if (current.firstOrNull()?.scheduled == true && clipboard.paths.any(::inUse)) return false
       if (current.all { it.scheduled } || incoming != null) {

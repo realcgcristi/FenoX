@@ -13,6 +13,7 @@ import java.io.File
 import java.io.FilterInputStream
 import java.io.InputStream
 import java.security.MessageDigest
+import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 // only the live queue holds the server sessions
@@ -21,7 +22,13 @@ internal class ServerCopy(
   val target: Location,
   val items: List<LinkedItem>,
   val label: String,
+  val backup: Boolean = false,
+  restored: String? = null,
 ) {
+  @Volatile var ticket: String? = restored
+    private set
+  @Volatile var interrupted = false
+  private val retry = restored != null
   val localTarget = target.local()
   @Volatile var budget: Budget? = null
   var throttle: ((Int) -> Unit)? = null
@@ -36,9 +43,22 @@ internal class ServerCopy(
 
   fun enqueue(context: Context): Boolean {
     if (items.isEmpty() || origin.same(target)) return false
+    val volume = if (origin.local() != null) target else if (localTarget != null) origin else null
+    if (ticket == null && volume?.archiveDrive() == true && (backup || volume is Location.Server)) {
+      ticket = UUID.randomUUID().toString()
+    }
     val paths = items.map { item -> origin.local()?.let { File(it, item.name).path } ?: item.name }
     return TransferService.enqueue(context, FileClipboardState(ClipboardMode.Copy, paths),
       localTarget ?: File(label), server = this)
+  }
+
+  fun record(context: Context) {
+    if (backup) checkNotNull(ticket)
+    if (!retry) ticket?.let { ServerLedger.get(context).register(it, this) }
+  }
+
+  fun finish(context: Context, result: PasteResult) {
+    ticket?.let { ServerLedger.get(context).finish(it, result, backup, interrupted) }
   }
 
   fun cancel() {
@@ -54,7 +74,7 @@ internal class ServerCopy(
     Toast.makeText(context, label, Toast.LENGTH_LONG).show()
   }
 
-  private data class Step(val location: Location, val item: LinkedItem)
+  private data class Step(val location: Location, val item: LinkedItem, val path: String)
 
   fun execute(context: Context, cancelled: () -> Boolean, report: (Progress) -> Unit): PasteResult {
     val session = Session(context, cancelled, report)
@@ -64,6 +84,8 @@ internal class ServerCopy(
   private inner class Session(
     val context: Context, val cancelled: () -> Boolean, val report: (Progress) -> Unit,
   ) {
+    private val ledger by lazy { ServerLedger.get(context) }
+    private var prior = emptyMap<String, String?>()
     private var done = 0L
     private var cached = false
     private var total = 0L
@@ -82,12 +104,11 @@ internal class ServerCopy(
 
     private fun ready() = check(!cancelled())
 
-    private fun scan(location: Location, item: LinkedItem, steps: MutableList<Step>, depth: Int = 0) {
+    private fun scan(location: Location, item: LinkedItem, steps: MutableList<Step>, path: String = item.name, depth: Int = 0) {
       ready()
       volume.inspect(item.name, item.bytes)
       require(FileOperations.isValidName(item.name) && depth < 96)
-      steps += Step(location, item)
-      volume.add(item.bytes, item.folder)
+      steps += Step(location, item, path)
       if (!item.folder) {
         total = if (item.bytes < 0 || total < 0) -1 else Math.addExact(total, item.bytes)
         return
@@ -95,10 +116,14 @@ internal class ServerCopy(
       val child = location.child(item)
       check(!child.same(target))
       val page = page(child)
+      if (backup && child is Location.Local) {
+        val listed = checkNotNull(child.directory.list()).filterNot { it.startsWith('.') }
+        check(listed.toSet() == page.items.mapTo(hashSetOf()) { it.name })
+      }
       val siblings = HashSet<String>()
       for (entry in page.items) volume.inspect(entry.name, entry.bytes, siblings)
       check(volume.budget().problem?.blocks != true)
-      for (entry in page.items) scan(child, entry, steps, depth + 1)
+      for (entry in page.items) scan(child, entry, steps, "$path/${entry.name}", depth + 1)
     }
 
     private fun publish(item: LinkedItem, checking: Boolean = false, force: Boolean = false) {
@@ -199,8 +224,27 @@ internal class ServerCopy(
       ready()
       publish(item, force = true)
       val page = page(folder)
-      check(page.writable && page.items.none { it.name.equals(item.name, true) })
+      check(page.writable)
       source.current(context, item)
+      val collisions = page.items.filter { it.name.equals(item.name, true) }
+      if (collisions.isNotEmpty()) {
+        val existing = collisions.single()
+        check(step.path in prior && existing.name == item.name && !existing.folder)
+        publish(item, true, true)
+        val saved = prior[step.path]
+        val guaranteed = source is Location.Server && source.client.address.startsWith("https:", true) &&
+          item.remote?.revision != null
+        val expected = if (guaranteed && saved != null) saved else source.read(context, item) { digest(it, item).serial() }
+        check(saved == null || saved == expected)
+        check(folder.read(context, existing) { digest(it, existing).serial() } == expected)
+        source.current(context, item)
+        folder.current(context, existing)
+        ledger.verified(checkNotNull(ticket), step.path, expected)
+        done += existing.bytes.coerceAtLeast(0)
+        publish(item, true, true)
+        return
+      }
+      check(prior[step.path] == null)
       var document: Uri? = null
       try {
         fun write(input: InputStream) = when (folder) {
@@ -233,7 +277,7 @@ internal class ServerCopy(
               publish(item)
             }, ::write)
           } catch (failure: Exception) {
-            if (cancelled()) runCatching { incoming.discard(remote) }
+            if (cancelled() && !interrupted) runCatching { incoming.discard(remote) }
             throw failure
           } finally {
             cached = false
@@ -244,11 +288,13 @@ internal class ServerCopy(
           val entry = folder.listing(context).items.single {
             if (document != null) it.grant?.uri == document else it.name == item.name
           }
+          if (backup) check(entry.name == item.name)
           val actual = folder.read(context, entry) { digest(it, entry) }
           check(expected.contentEquals(actual))
           document = null
         }
         source.current(context, item)
+        ticket?.let { ledger.verified(it, step.path, expected.serial()) }
       } finally {
         writing = null
         document?.let { uri ->
@@ -265,7 +311,7 @@ internal class ServerCopy(
       var retries = 0
       while (true) try {
         ready()
-        return location.listing(context)
+        return location.listing(context, hidden = !backup || location !is Location.Local)
       } catch (failure: Exception) {
         if (location !is Location.Server) throw failure
         RemoteCopies.retry(failure, retries++, ::ready)
@@ -277,6 +323,7 @@ internal class ServerCopy(
       check(destination.writable && !origin.same(target))
       val names = destination.items.associateTo(hashMapOf()) { it.name.lowercase() to it.name }
       val current = page(origin).items.toHashSet()
+      val resuming = retry && ledger.scanned(checkNotNull(ticket))
       for (item in items) {
         if (cancelled()) break
         val existing = names.put(item.name.lowercase(), item.name)
@@ -285,8 +332,10 @@ internal class ServerCopy(
             shortage = Space(0L, 0L, null, false, Obstacle(R.string.copy_case, item.name))
             return PasteResult(failed = items.map { PasteFailure(it.name, PasteIssue.Failed) })
           }
-          skipped += item.name
-          continue
+          if (!resuming) {
+            skipped += item.name
+            continue
+          }
         }
         try {
           check(item in current)
@@ -296,6 +345,16 @@ internal class ServerCopy(
         } catch (_: Exception) {
           failed += PasteFailure(item.name, PasteIssue.Changed)
         }
+      }
+      ticket?.let { id ->
+        if (failed.isNotEmpty() || cancelled() || plan.isEmpty()) {
+          return PasteResult(failed = failed, skipped = skipped, stopped = cancelled())
+        }
+        prior = ledger.manifest(id, checkNotNull(origin.local() ?: localTarget),
+          plan.values.asSequence().flatten().map { it.path to it.item })
+      }
+      for (steps in plan.values) for (step in steps) {
+        if (prior[step.path] == null) volume.add(step.item.bytes, step.item.folder)
       }
       if (target !is Location.Server || volume.budget().problem != null) {
         val cost = volume.budget()
@@ -319,7 +378,12 @@ internal class ServerCopy(
             val directory = directories.getValue(step.location)
             if (step.item.folder) {
               step.location.current(context, step.item)
-              directories[step.location.child(step.item)] = directory.create(context, step.item.name)
+              val existing = if (step.path in prior) page(directory).items.singleOrNull { it.name == step.item.name } else null
+              val next = if (existing == null) directory.create(context, step.item.name) else directory.child(existing)
+              if (backup && next is Location.Device) {
+                check(page(directory).items.single { it.grant?.uri == next.folder }.name == step.item.name)
+              }
+              directories[step.location.child(step.item)] = next
             } else copy(step, directory)
           }
           completed += root.name
