@@ -122,18 +122,29 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
           for (id in labels) parts.add(stringResource(id))
           Note(symbol, if (english) text else parts.joinToString(" · "))
         }
-        change(Icons.Rounded.DesktopWindows, "try apple newton, hold and draw a circle around the files you want", R.string.interface_style, R.string.newton_hint)
-        change(Icons.Rounded.FolderCopy, "preview a paste, skip exact copies and see what cleanup would free", R.string.dry_run, R.string.skip_exact, R.string.cleanup_preview)
-        change(Icons.Rounded.BookmarkAdd, "group files for one session and keep an eye on transfers in file activity", R.string.collections_title, R.string.file_activity)
-        change(Icons.Rounded.Dns, "let someone send a file to this folder over wifi and approve it first", R.string.wifi_drop)
-        change(Icons.Rounded.FolderZip, "pack a playlist or markdown project with its files and check archives for damage", R.string.portable_project, R.string.integrity_scan)
-        change(Icons.Rounded.PhotoCamera, "pull up a ticket or fix the clock on a batch of photos", R.string.ticket_mode, R.string.camera_clock)
-        change(Icons.Rounded.Tune, "check your backups while charging and export a searchable file list", R.string.health_weekly, R.string.inventory)
-        for (release in listOf("4.4", "3.3", "3.2", "3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.DesktopWindows, if (english) "try windows mobile 6.5, beos tracker and the nokia n95 menu"
+          else stringResource(R.string.interface_style) + " · Windows Mobile 6.5 · BeOS R5 · S60")
+        change(Icons.Rounded.FolderCopy, "swap panes, drag the divider and keep separate tabs on each side", R.string.dual_panes, R.string.dual_flip, R.string.tabs)
+        change(Icons.Rounded.Search, "find text in archives and jump to matching moments in subtitles", R.string.search_contents, R.string.search_transcripts)
+        change(Icons.Rounded.Dns, "get files back from remote trash and manage offline folders together", R.string.remote_trash, R.string.offline_manage)
+        change(Icons.Rounded.FolderZip, "make a zip per folder or send a whole folder in one go", R.string.archive_per_folder, R.string.share_zip)
+        change(Icons.Rounded.Difference, "compare two pdfs, combine double sided scans and keep reading notes", R.string.side_compare, R.string.media_interleave, R.string.media_notes)
+        change(Icons.Rounded.PhotoCamera, "match photos to a gpx track and save motion photo edits as copies", R.string.camera_clock, R.string.media_motion)
+        change(Icons.Rounded.Tune, "adjust row height and pass a folder view down to its subfolders", R.string.row_height, R.string.folder_inherit)
+        for (release in listOf("5.0", "4.4", "3.3", "3.2", "3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+          }
+          if (show && release == "5.0") {
+            change(Icons.Rounded.DesktopWindows, "try apple newton, hold and draw a circle around the files you want", R.string.interface_style, R.string.newton_hint)
+            change(Icons.Rounded.FolderCopy, "preview a paste, skip exact copies and see what cleanup would free", R.string.dry_run, R.string.skip_exact, R.string.cleanup_preview)
+            change(Icons.Rounded.BookmarkAdd, "group files for one session and keep an eye on transfers in file activity", R.string.collections_title, R.string.file_activity)
+            change(Icons.Rounded.Dns, "let someone send a file to this folder over wifi and approve it first", R.string.wifi_drop)
+            change(Icons.Rounded.FolderZip, "pack a playlist or markdown project with its files and check archives for damage", R.string.portable_project, R.string.integrity_scan)
+            change(Icons.Rounded.PhotoCamera, "pull up a ticket or fix the clock on a batch of photos", R.string.ticket_mode, R.string.camera_clock)
+            change(Icons.Rounded.Tune, "check your backups while charging and export a searchable file list", R.string.health_weekly, R.string.inventory)
           }
           if (show && release == "4.4") {
             change(Icons.Rounded.DesktopWindows, "nextstep is here, drop files on the shelf and browse folders side by side", R.string.next_viewer, R.string.shelf_title)
