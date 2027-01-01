@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">စုစုပေါင်း အရွယ်အစား ကန့်သတ်ချက်</string>
+  <string name="share_gps">GPS ကိုဩဒိနိတ်များကို ထားရှိရန်</string>
+  <string name="share_too_small">ကန့်သတ်ချက်ကို မြှင့်ပါ သို့မဟုတ် ဓာတ်ပုံ အနည်းငယ်သာ ရွေးပါ။</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Ümumi ölçü limiti</string>
+  <string name="share_gps">GPS koordinatlarını saxla</string>
+  <string name="share_too_small">Limiti artırın və ya daha az foto seçin.</string>
+</resources>

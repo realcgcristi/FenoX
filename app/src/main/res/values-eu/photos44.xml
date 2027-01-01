@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Guztizko tamainaren muga</string>
+  <string name="share_gps">Mantendu GPS koordenatuak</string>
+  <string name="share_too_small">Handitu muga edo hautatu argazki gutxiago.</string>
+</resources>

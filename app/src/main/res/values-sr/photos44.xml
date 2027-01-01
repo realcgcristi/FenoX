@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Ограничење укупне величине</string>
+  <string name="share_gps">Задржи GPS координате</string>
+  <string name="share_too_small">Повећајте ограничење или изаберите мање фотографија.</string>
+</resources>

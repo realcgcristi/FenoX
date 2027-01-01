@@ -8,6 +8,9 @@
         name="camera"
         path="scans/" />
     <cache-path
+        name="photo_shares"
+        path="photo-shares/" />
+    <cache-path
         name="redacted"
         path="redacted/" />
     <cache-path

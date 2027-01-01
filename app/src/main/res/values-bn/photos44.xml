@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">মোট আকারের সীমা</string>
+  <string name="share_gps">GPS স্থানাঙ্ক রাখুন</string>
+  <string name="share_too_small">সীমা বাড়ান অথবা কম ছবি বেছে নিন।</string>
+</resources>

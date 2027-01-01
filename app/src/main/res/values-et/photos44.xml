@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Kogumahu piirang</string>
+  <string name="share_gps">Säilita GPS-koordinaadid</string>
+  <string name="share_too_small">Suurenda piirangut või vali vähem fotosid.</string>
+</resources>

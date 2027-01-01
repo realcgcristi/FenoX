@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Maximale totale grootte</string>
+  <string name="share_gps">GPS-coördinaten behouden</string>
+  <string name="share_too_small">Verhoog de limiet of selecteer minder foto’s.</string>
+</resources>

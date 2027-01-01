@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">कुल साइज़ की सीमा</string>
+  <string name="share_gps">GPS निर्देशांक रखें</string>
+  <string name="share_too_small">सीमा बढ़ाएं या कम फ़ोटो चुनें.</string>
+</resources>

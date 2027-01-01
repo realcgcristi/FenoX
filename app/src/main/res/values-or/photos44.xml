@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">ମୋଟ ଆକାର ସୀମା</string>
+  <string name="share_gps">GPS ସ୍ଥାନାଙ୍କ ରଖନ୍ତୁ</string>
+  <string name="share_too_small">ସୀମା ବଢ଼ାନ୍ତୁ କିମ୍ବା କମ୍ ଫଟୋ ବାଛନ୍ତୁ।</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">মুঠ আকাৰৰ সীমা</string>
+  <string name="share_gps">GPS স্থানাংক ৰাখক</string>
+  <string name="share_too_small">সীমা বঢ়াওক বা কম ফটো বাছনি কৰক।</string>
+</resources>

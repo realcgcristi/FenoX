@@ -127,6 +127,7 @@ private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, c
     mutableStateOf(parent?.takeIf { selected.all { File(it.path).parentFile == parent } } ?: File(repo.root, Environment.DIRECTORY_PICTURES))
   }
   var choosing by remember { mutableStateOf(false) }
+  var sharing by remember { mutableStateOf(false) }
   var presets by remember { mutableStateOf(false) }
   var work by remember { mutableStateOf<Job?>(null) }
   var index by remember { mutableIntStateOf(0) }
@@ -210,6 +211,9 @@ private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, c
             Icon(Icons.Rounded.FolderOpen, stringResource(R.string.choose_destination))
             Text(folderLabel(folder), Modifier.padding(start = 8.dp), maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
           }
+          IconButton({ sharing = true }, Modifier.crystal()) {
+            Icon(Icons.Rounded.Share, stringResource(R.string.action_share) + " · " + stringResource(R.string.share_limit))
+          }
           ActionButton(::save, Modifier.weight(1f).heightIn(min = 50.dp)) {
             Text(if (entries.size == 1) stringResource(R.string.editor_copy) else stringResource(R.string.images_save, entries.size))
           }
@@ -239,6 +243,7 @@ private fun ImageTools(selected: List<FileEntry>, reveal: ((String) -> Unit)?, c
         }
       }
     }
+    if (sharing) PhotoShare(repo, entries, recipe) { sharing = false }
     if (presets) Presets(recipe, { presets = false }) {
       recipe = it
       presets = false

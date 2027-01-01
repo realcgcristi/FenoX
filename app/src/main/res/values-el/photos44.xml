@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Όριο συνολικού μεγέθους</string>
+  <string name="share_gps">Διατήρηση συντεταγμένων GPS</string>
+  <string name="share_too_small">Αυξήστε το όριο ή επιλέξτε λιγότερες φωτογραφίες.</string>
+</resources>

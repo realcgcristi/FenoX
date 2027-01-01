@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">საერთო ზომის ლიმიტი</string>
+  <string name="share_gps">GPS კოორდინატების შენარჩუნება</string>
+  <string name="share_too_small">გაზარდეთ ლიმიტი ან აირჩიეთ ნაკლები ფოტო.</string>
+</resources>

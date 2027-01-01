@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Bendro dydžio riba</string>
+  <string name="share_gps">Išsaugoti GPS koordinates</string>
+  <string name="share_too_small">Padidinkite ribą arba pasirinkite mažiau nuotraukų.</string>
+</resources>

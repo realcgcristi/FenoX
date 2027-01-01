@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Összméretkorlát</string>
+  <string name="share_gps">GPS-koordináták megőrzése</string>
+  <string name="share_too_small">Növeld a korlátot, vagy válassz kevesebb fotót.</string>
+</resources>

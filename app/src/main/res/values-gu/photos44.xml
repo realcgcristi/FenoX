@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">કુલ કદની મર્યાદા</string>
+  <string name="share_gps">GPS નિર્દેશાંકો રાખો</string>
+  <string name="share_too_small">મર્યાદા વધારો અથવા ઓછા ફોટા પસંદ કરો.</string>
+</resources>

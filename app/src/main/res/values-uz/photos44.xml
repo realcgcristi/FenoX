@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Umumiy hajm chegarasi</string>
+  <string name="share_gps">GPS koordinatalarini saqlash</string>
+  <string name="share_too_small">Chegarani oshiring yoki kamroq surat tanlang.</string>
+</resources>

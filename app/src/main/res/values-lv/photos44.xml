@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Kopējā lieluma ierobežojums</string>
+  <string name="share_gps">Saglabāt GPS koordinātas</string>
+  <string name="share_too_small">Palieliniet ierobežojumu vai atlasiet mazāk fotoattēlu.</string>
+</resources>

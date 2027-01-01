@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">总大小上限</string>
+  <string name="share_gps">保留 GPS 坐标</string>
+  <string name="share_too_small">请提高上限或减少所选照片的数量。</string>
+</resources>

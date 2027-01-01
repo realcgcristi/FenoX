@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">மொத்த அளவு வரம்பு</string>
+  <string name="share_gps">GPS ஆயத்தொலைவுகளை வைத்திரு</string>
+  <string name="share_too_small">வரம்பை அதிகரிக்கவும் அல்லது குறைவான படங்களைத் தேர்ந்தெடுக்கவும்.</string>
+</resources>

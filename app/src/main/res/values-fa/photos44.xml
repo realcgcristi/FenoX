@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">حداکثر حجم کل</string>
+  <string name="share_gps">حفظ مختصات GPS</string>
+  <string name="share_too_small">حداکثر حجم را افزایش دهید یا عکس‌های کمتری انتخاب کنید.</string>
+</resources>

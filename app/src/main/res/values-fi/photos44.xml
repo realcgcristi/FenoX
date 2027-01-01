@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Kokonaiskoon raja</string>
+  <string name="share_gps">Säilytä GPS-koordinaatit</string>
+  <string name="share_too_small">Nosta rajaa tai valitse vähemmän kuvia.</string>
+</resources>

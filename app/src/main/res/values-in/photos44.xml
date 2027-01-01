@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Batas ukuran total</string>
+  <string name="share_gps">Pertahankan koordinat GPS</string>
+  <string name="share_too_small">Naikkan batas atau pilih lebih sedikit foto.</string>
+</resources>

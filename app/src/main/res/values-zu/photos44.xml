@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Umkhawulo wosayizi ophelele</string>
+  <string name="share_gps">Gcina izixhumanisi ze-GPS</string>
+  <string name="share_too_small">Khuphula umkhawulo noma khetha izithombe ezimbalwa.</string>
+</resources>

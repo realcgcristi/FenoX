@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="share_limit">Total size limit</string>
+  <string name="share_gps">Keep GPS coordinates</string>
+  <string name="share_too_small">Raise the limit or choose fewer photos.</string>
+</resources>

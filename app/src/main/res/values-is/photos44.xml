@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Hámark heildarstærðar</string>
+  <string name="share_gps">Halda GPS-hnitum</string>
+  <string name="share_too_small">Hækkaðu hámarkið eða veldu færri myndir.</string>
+</resources>

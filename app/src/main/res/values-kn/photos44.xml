@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">ಒಟ್ಟು ಗಾತ್ರದ ಮಿತಿ</string>
+  <string name="share_gps">GPS ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಉಳಿಸಿ</string>
+  <string name="share_too_small">ಮಿತಿಯನ್ನು ಹೆಚ್ಚಿಸಿ ಅಥವಾ ಕಡಿಮೆ ಫೋಟೋಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+</resources>

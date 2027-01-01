@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Had jumlah saiz</string>
+  <string name="share_gps">Kekalkan koordinat GPS</string>
+  <string name="share_too_small">Tingkatkan had atau pilih lebih sedikit foto.</string>
+</resources>

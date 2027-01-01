@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">کل سائز کی حد</string>
+  <string name="share_gps">GPS کوآرڈینیٹس رکھیں</string>
+  <string name="share_too_small">حد بڑھائیں یا کم تصاویر منتخب کریں۔</string>
+</resources>

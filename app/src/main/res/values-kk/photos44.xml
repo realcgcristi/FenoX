@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Жалпы өлшем шегі</string>
+  <string name="share_gps">GPS координаттарын сақтау</string>
+  <string name="share_too_small">Шекті арттырыңыз немесе азырақ фото таңдаңыз.</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">合計サイズの上限</string>
+  <string name="share_gps">GPS 座標を保持</string>
+  <string name="share_too_small">上限を上げるか、選択する写真を減らしてください。</string>
+</resources>

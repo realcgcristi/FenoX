@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">మొత్తం పరిమాణ పరిమితి</string>
+  <string name="share_gps">GPS కోఆర్డినేట్‌లను ఉంచు</string>
+  <string name="share_too_small">పరిమితిని పెంచండి లేదా తక్కువ ఫోటోలను ఎంచుకోండి.</string>
+</resources>

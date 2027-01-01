@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">ਕੁੱਲ ਆਕਾਰ ਦੀ ਹੱਦ</string>
+  <string name="share_gps">GPS ਕੋਆਰਡੀਨੇਟ ਰੱਖੋ</string>
+  <string name="share_too_small">ਹੱਦ ਵਧਾਓ ਜਾਂ ਘੱਟ ਫ਼ੋਟੋਆਂ ਚੁਣੋ।</string>
+</resources>

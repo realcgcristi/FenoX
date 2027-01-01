@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Ընդհանուր չափի սահմանաչափ</string>
+  <string name="share_gps">Պահել GPS կոորդինատները</string>
+  <string name="share_too_small">Մեծացրեք սահմանաչափը կամ ընտրեք ավելի քիչ լուսանկարներ։</string>
+</resources>

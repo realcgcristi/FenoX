@@ -12,6 +12,7 @@ import android.system.Os
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.exifinterface.media.ExifInterface
 import com.local.filemanager.R
 import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileOperations
@@ -189,12 +190,16 @@ private fun dimensions(width: Int, height: Int): String {
   return "$width × $height · $ratio"
 }
 
-private suspend fun Recipe.encode(photo: Photo, stage: File, inspect: ((Bitmap) -> Unit)? = null): String {
+private class Encoded(val dimensions: String, val quality: Int)
+
+private suspend fun Recipe.encode(
+  photo: Photo, stage: File, cap: Long = if (format == Encoding.PNG) 0L else limit * 1024L,
+  inspect: ((Bitmap) -> Unit)? = null,
+): Encoded {
   val job = currentCoroutineContext()
   job.ensureActive()
   var bitmap = render(photo, inspect)
   val codec = format.codec
-  val cap = if (format == Encoding.PNG) 0L else limit * 1024L
   fun size(q: Int): Long {
     job.ensureActive()
     val sink = Counter()
@@ -210,7 +215,7 @@ private suspend fun Recipe.encode(photo: Photo, stage: File, inspect: ((Bitmap) 
         val scale = sqrt(cap.toDouble() / bytes) * .93
         val w = (bitmap.width * scale).roundToInt().coerceAtLeast(1)
         val h = (bitmap.height * scale).roundToInt().coerceAtLeast(1)
-        if (w == bitmap.width && h == bitmap.height) throw Issue(R.string.images_smaller)
+        if (w == bitmap.width && h == bitmap.height) throw Issue(R.string.share_too_small)
         val smaller = Bitmap.createScaledBitmap(bitmap, w, h, true)
         bitmap.recycle()
         bitmap = smaller
@@ -232,7 +237,7 @@ private suspend fun Recipe.encode(photo: Photo, stage: File, inspect: ((Bitmap) 
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeFile(stage.path, bounds)
     check(bounds.outWidth == bitmap.width && bounds.outHeight == bitmap.height)
-    return dimensions(bitmap.width, bitmap.height)
+    return Encoded(dimensions(bitmap.width, bitmap.height), q)
   } finally {
     bitmap.recycle()
   }
@@ -259,10 +264,64 @@ internal suspend fun Recipe.sample(repo: FileRepository, entry: FileEntry): Samp
     currentCoroutineContext().ensureActive()
     check(photo.original.matches())
     val image = ThumbnailLoader.image(stage, 1440, 1_500_000).asImageBitmap()
-    return Sample(image, dimensions(photo.width, photo.height), after, stage.length(), transparent)
+    return Sample(image, dimensions(photo.width, photo.height), after.dimensions, stage.length(), transparent)
   } finally {
     stage.delete()
   }
+}
+
+internal class SharedPhoto(val copy: StorageItem, val dimensions: String, val quality: Int, val gps: Boolean)
+
+internal suspend fun Recipe.attach(
+  repo: FileRepository, entries: List<FileEntry>, destination: File, total: Long, gps: Boolean, progress: (Int) -> Unit,
+): List<SharedPhoto> {
+  require(format != Encoding.PNG)
+  val weights = entries.map { sqrt(it.sizeBytes.coerceAtLeast(1L).toDouble()) }
+  var remaining = weights.sum()
+  var bytes = total
+  val results = arrayOfNulls<SharedPhoto>(entries.size)
+  // give unused space from simpler photos to the larger ones
+  for ((done, index) in entries.indices.sortedBy { weights[it] }.withIndex()) {
+    currentCoroutineContext().ensureActive()
+    progress(done)
+    val entry = entries[index]
+    val photo = entry.original(repo.root)
+    val position = photo.exif?.latLong?.takeIf { gps }
+    val count = entries.size - done
+    val portion = if (count == 1) bytes else (bytes * (.4 / count + .6 * weights[index] / remaining)).toLong()
+    val minimum = minOf(bytes / count, if (position != null) 1024L else if (format == Encoding.JPEG) 768L else 128L)
+    val cap = maxOf(minimum, portion).let { if (limit > 0) minOf(limit * 1024L, it) else it }
+    val name = entry.name.substringBeforeLast('.').trim().ifBlank { "FenoX" }
+    val leaf = "$name.${format.extension}".takeIf(FileOperations::isValidName) ?: "FenoX.${format.extension}"
+    val file = FileOperations.uniqueDestination(destination, leaf, false)
+    if (cap <= 0) throw Issue(R.string.share_too_small)
+    if (destination.usableSpace < 2 * minOf(cap, 16L * 1024 * 1024)) throw Issue(R.string.archive_space)
+    var result = encode(photo, file, cap)
+    if (position != null) {
+      val before = file.length()
+      fun locate() {
+        ExifInterface(file).apply {
+          setLatLong(position[0], position[1])
+          saveAttributes()
+        }
+      }
+      locate()
+      if (file.length() > cap) {
+        val allowance = cap - (file.length() - before)
+        if (allowance <= 0) throw Issue(R.string.share_too_small)
+        val adjusted = encode(photo, file, allowance)
+        locate()
+        result = adjusted
+      }
+      check(ExifInterface(file).latLong != null)
+    }
+    val copy = file.snapshot()
+    check(copy.bytes in 1L..cap && photo.original.matches())
+    bytes -= copy.bytes
+    remaining -= weights[index]
+    results[index] = SharedPhoto(copy, result.dimensions, result.quality, position != null)
+  }
+  return results.requireNoNulls().toList()
 }
 
 internal suspend fun Recipe.save(repo: FileRepository, entry: FileEntry, folder: File, parent: String, name: String? = null): Output {

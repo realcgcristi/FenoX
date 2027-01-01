@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">የጠቅላላ መጠን ገደብ</string>
+  <string name="share_gps">የጂፒኤስ መጋጠሚያዎችን አስቀምጥ</string>
+  <string name="share_too_small">ገደቡን ያሳድጉ ወይም ያነሱ ፎቶዎችን ይምረጡ።</string>
+</resources>

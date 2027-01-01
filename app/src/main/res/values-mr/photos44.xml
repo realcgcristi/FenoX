@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">एकूण आकाराची मर्यादा</string>
+  <string name="share_gps">GPS निर्देशांक ठेवा</string>
+  <string name="share_too_small">मर्यादा वाढवा किंवा कमी फोटो निवडा.</string>
+</resources>

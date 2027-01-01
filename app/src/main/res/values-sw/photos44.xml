@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Kikomo cha ukubwa wa jumla</string>
+  <string name="share_gps">Hifadhi viwianishi vya GPS</string>
+  <string name="share_too_small">Ongeza kikomo au uchague picha chache.</string>
+</resources>

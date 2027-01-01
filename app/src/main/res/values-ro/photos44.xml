@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Limita dimensiunii totale</string>
+  <string name="share_gps">Păstrează coordonatele GPS</string>
+  <string name="share_too_small">Mărește limita sau alege mai puține fotografii.</string>
+</resources>

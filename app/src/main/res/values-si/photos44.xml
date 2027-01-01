@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">මුළු ප්‍රමාණයේ සීමාව</string>
+  <string name="share_gps">GPS ඛණ්ඩාංක තබා ගන්න</string>
+  <string name="share_too_small">සීමාව වැඩි කරන්න හෝ ඡායාරූප අඩුවෙන් තෝරන්න.</string>
+</resources>

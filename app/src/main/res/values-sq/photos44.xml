@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Kufiri i madhësisë së përgjithshme</string>
+  <string name="share_gps">Ruaj koordinatat GPS</string>
+  <string name="share_too_small">Rrit kufirin ose zgjidh më pak fotografi.</string>
+</resources>

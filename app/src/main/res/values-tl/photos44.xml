@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Limitasyon sa kabuuang laki</string>
+  <string name="share_gps">Panatilihin ang mga coordinate ng GPS</string>
+  <string name="share_too_small">Taasan ang limitasyon o pumili ng mas kaunting larawan.</string>
+</resources>

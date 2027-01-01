@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Grense for total størrelse</string>
+  <string name="share_gps">Behold GPS-koordinater</string>
+  <string name="share_too_small">Øk grensen eller velg færre bilder.</string>
+</resources>

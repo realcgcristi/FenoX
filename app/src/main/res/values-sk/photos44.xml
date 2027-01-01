@@ -1,0 +1,5 @@
+<resources>
+  <string name="share_limit">Limit celkovej veľkosti</string>
+  <string name="share_gps">Ponechať súradnice GPS</string>
+  <string name="share_too_small">Zvýšte limit alebo vyberte menej fotiek.</string>
+</resources>
