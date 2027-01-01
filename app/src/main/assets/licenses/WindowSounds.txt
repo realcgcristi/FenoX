@@ -1,0 +1,33 @@
+Windows XP Luna and Windows 11 interface audio
+Copyright Microsoft Corporation
+
+Windows XP
+https://github.com/MCPlayer2015/all-windows-sounds/tree/main/%282001%29%20Windows%20XP
+luna30_tap  Windows XP Menu Command.wav
+luna30_open Windows XP Start.wav
+luna30_back Windows XP Minimize.wav
+
+Windows 11 build 22000
+https://winsounds.com/download-sounds-from-windows-11/
+win30_tap  Windows Menu Command.wav
+win30_open Windows Navigation Start.wav
+win30_back Windows Minimize.wav
+
+iOS 6 interface audio
+Copyright Apple Inc.
+https://ios6.tamasina.com/Sounds_Unconverted/UISounds/index.html
+ios30_tap  Tock.caf
+ios30_open unlock.caf
+ios30_back lock.caf
+
+Platinum Sounds 1.1, Mac OS 9.0
+Copyright Apple Computer, Inc. 1997-98
+https://mac-classic.com/downloads/system-sounds
+https://files.mac-attic.com/downloads/audio/sound-sets/Platinum-Sounds.hqx
+platinum30_tap    snd 517 mnui
+platinum30_open   snd 548 wopn
+platinum30_back   snd 550 wcls
+platinum30_scroll snd 210 fsel
+
+Windows and iOS samples were transcoded to Ogg Vorbis. Platinum PCM
+samples were repackaged as WAV. All trademarks belong to their owners.

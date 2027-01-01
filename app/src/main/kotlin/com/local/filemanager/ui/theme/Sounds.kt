@@ -45,6 +45,7 @@ internal class Sounds(private val view: View) : SoundEffect {
   private var done = 0
   private var hover = 0
   private var bubble = 0
+  private var gain = 1f
   private var last = 0L
   private val click = Runnable { play(tap) }
 
@@ -55,6 +56,67 @@ internal class Sounds(private val view: View) : SoundEffect {
     pool = SoundPool.Builder().setMaxStreams(2).setAudioAttributes(attributes).build()
     fun sample(id: Int) = pool.load(view.context, id, 1)
     when (style) {
+      Style.Luna -> {
+        tap = sample(R.raw.luna30_tap)
+        enter = sample(R.raw.luna30_open)
+        exit = sample(R.raw.luna30_back)
+        page = tap
+      }
+      Style.Win11 -> {
+        tap = sample(R.raw.win30_tap)
+        enter = sample(R.raw.win30_open)
+        exit = sample(R.raw.win30_back)
+        page = tap
+      }
+      Style.Ios6 -> {
+        tap = sample(R.raw.ios30_tap)
+        enter = sample(R.raw.ios30_open)
+        exit = sample(R.raw.ios30_back)
+        page = tap
+      }
+      Style.Platinum -> {
+        tap = sample(R.raw.platinum30_tap)
+        enter = sample(R.raw.platinum30_open)
+        exit = sample(R.raw.platinum30_back)
+        scroll = sample(R.raw.platinum30_scroll)
+        page = scroll
+      }
+      Style.Xbox -> {
+        tap = sample(R.raw.xbox30_tap)
+        enter = sample(R.raw.xbox30_open)
+        exit = sample(R.raw.xbox30_back)
+        scroll = sample(R.raw.xbox30_scroll)
+        page = scroll
+      }
+      Style.Ps2 -> {
+        tap = sample(R.raw.ps230_tap)
+        enter = sample(R.raw.ps230_open)
+        exit = sample(R.raw.ps230_back)
+        page = tap
+      }
+      Style.Walkman -> {
+        tap = sample(R.raw.walk30_tap)
+        enter = sample(R.raw.walk30_open)
+        exit = sample(R.raw.walk30_back)
+      }
+      Style.TouchWiz -> {
+        tap = sample(R.raw.touch30_tap)
+        enter = sample(R.raw.touch30_open)
+        exit = tap
+      }
+      Style.Holo -> {
+        tap = sample(R.raw.holo30_tap)
+        enter = tap
+        exit = tap
+      }
+      Style.Sense -> {
+        gain = 1.8f
+        tap = sample(R.raw.sense30_tap)
+        enter = sample(R.raw.sense30_open)
+        scroll = sample(R.raw.sense30_scroll)
+        page = scroll
+        exit = tap
+      }
       Style.Vita -> {
         tap = sample(R.raw.vita_tap)
         enter = sample(R.raw.vita_open)
@@ -124,7 +186,7 @@ internal class Sounds(private val view: View) : SoundEffect {
     val now = SystemClock.uptimeMillis()
     if (id == 0 || now - last < 55 || audio?.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
     last = now
-    val volume = if (id == tap) .33f else .50f
+    val volume = (if (id == tap) .33f else .50f) * gain
     pool.play(id, volume, volume, 1, 0, 1f)
   }
 
