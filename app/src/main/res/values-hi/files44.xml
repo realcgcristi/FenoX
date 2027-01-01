@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">सिर्फ़ %1$s में</string>
+  <string name="date_from">इस तारीख से</string>
+  <string name="date_until">इस तारीख तक</string>
+  <string name="minimum_size">कम से कम</string>
+  <string name="maximum_size">ज़्यादा से ज़्यादा</string>
+  <string name="download_inbox">डाउनलोड इनबॉक्स</string>
+  <string name="not_available">गायब है या बदल गया है</string>
+  <string name="fetch_on_return">फिर से कनेक्ट होने पर पाएं</string>
+  <string name="picker_snapshot">सिर्फ़ मौजूदा सूची की फ़ाइलें शेयर की जाती हैं और उन्हें केवल पढ़ा जा सकता है। ऐक्सेस रद्द करने के लिए इसे बंद करें।</string>
+  <string name="workspace_shelf">इस वर्कस्पेस के लिए अलग शेल्फ़</string>
+</resources>

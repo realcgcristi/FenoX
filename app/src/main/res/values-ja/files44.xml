@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">%1$s のみに存在</string>
+  <string name="date_from">開始日</string>
+  <string name="date_until">終了日を含む</string>
+  <string name="minimum_size">最小</string>
+  <string name="maximum_size">最大</string>
+  <string name="download_inbox">新着ダウンロード</string>
+  <string name="not_available">見つからないか変更されています</string>
+  <string name="fetch_on_return">再接続時に取得</string>
+  <string name="picker_snapshot">現在表示されているファイルのみを読み取り専用で共有します。オフにするとアクセスを取り消せます。</string>
+  <string name="workspace_shelf">このワークスペース専用のシェルフ</string>
+</resources>

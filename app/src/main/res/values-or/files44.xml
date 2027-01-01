@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">କେବଳ %1$sରେ</string>
+  <string name="date_from">ଆରମ୍ଭ ତାରିଖ</string>
+  <string name="date_until">ଶେଷ ତାରିଖ ସମେତ</string>
+  <string name="minimum_size">ସର୍ବନିମ୍ନ</string>
+  <string name="maximum_size">ସର୍ବାଧିକ</string>
+  <string name="download_inbox">ଡାଉନଲୋଡ୍ ଇନବକ୍ସ</string>
+  <string name="not_available">ନାହିଁ କିମ୍ବା ବଦଳିଛି</string>
+  <string name="fetch_on_return">ପୁଣି ସଂଯୋଗ ହେଲେ ପାଆନ୍ତୁ</string>
+  <string name="picker_snapshot">ଏବେ ତାଲିକାରେ ଥିବା ଫାଇଲଗୁଡ଼ିକ କେବଳ ପଢ଼ିବା ପାଇଁ ସେୟାର୍ ହୁଏ। ଆକ୍ସେସ୍ ରଦ୍ଦ କରିବା ପାଇଁ ଏହାକୁ ବନ୍ଦ କରନ୍ତୁ।</string>
+  <string name="workspace_shelf">ଏହି କାର୍ଯ୍ୟକ୍ଷେତ୍ର ପାଇଁ ଅଲଗା ସେଲ୍ଫ</string>
+</resources>

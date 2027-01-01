@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">কেৱল %1$sত</string>
+  <string name="date_from">আৰম্ভণিৰ তাৰিখ</string>
+  <string name="date_until">শেষৰ তাৰিখ</string>
+  <string name="minimum_size">সৰ্বনিম্ন</string>
+  <string name="maximum_size">সৰ্বাধিক</string>
+  <string name="download_inbox">ডাউনল’ডৰ ইনবক্স</string>
+  <string name="not_available">নাই বা সলনি হৈছে</string>
+  <string name="fetch_on_return">পুনৰ সংযোগ হ’লে আনক</string>
+  <string name="picker_snapshot">এতিয়া তালিকাত থকা ফাইলবোৰহে কেৱল পঢ়িব পৰাকৈ শ্বেয়াৰ কৰা হয়। প্ৰৱেশাধিকাৰ বাতিল কৰিবলৈ এইটো বন্ধ কৰক।</string>
+  <string name="workspace_shelf">এই কৰ্মক্ষেত্ৰৰ বাবে সুকীয়া শ্বেল্ফ</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Csak a(z) %1$s mappában</string>
+  <string name="date_from">Kezdő dátum</string>
+  <string name="date_until">Záró dátum</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maximum</string>
+  <string name="download_inbox">Beérkező letöltések</string>
+  <string name="not_available">Hiányzik vagy módosult</string>
+  <string name="fetch_on_return">Letöltés újracsatlakozáskor</string>
+  <string name="picker_snapshot">Csak a most felsorolt fájlok lesznek megosztva, kizárólag olvasásra. A hozzáférés visszavonásához kapcsolja ki ezt a beállítást.</string>
+  <string name="workspace_shelf">Külön polc ehhez a munkaterülethez</string>
+</resources>

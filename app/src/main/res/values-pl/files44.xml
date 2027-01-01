@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Tylko w folderze %1$s</string>
+  <string name="date_from">Od</string>
+  <string name="date_until">Do włącznie</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maksimum</string>
+  <string name="download_inbox">Nowo pobrane pliki</string>
+  <string name="not_available">Brak lub zmiana</string>
+  <string name="fetch_on_return">Pobierz po ponownym połączeniu</string>
+  <string name="picker_snapshot">Udostępniane są wyłącznie pliki z bieżącej listy i tylko do odczytu. Wyłącz tę opcję, aby cofnąć dostęp.</string>
+  <string name="workspace_shelf">Osobna półka dla tego obszaru roboczego</string>
+</resources>

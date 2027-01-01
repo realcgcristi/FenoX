@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Само в %1$s</string>
+  <string name="date_from">От</string>
+  <string name="date_until">До включително</string>
+  <string name="minimum_size">Минимум</string>
+  <string name="maximum_size">Максимум</string>
+  <string name="download_inbox">Входящи изтегляния</string>
+  <string name="not_available">Липсва или е променено</string>
+  <string name="fetch_on_return">Изтегляне при повторно свързване</string>
+  <string name="picker_snapshot">Споделят се само файловете в текущия списък с достъп само за четене. Изключете опцията, за да отмените достъпа.</string>
+  <string name="workspace_shelf">Отделен рафт за това работно пространство</string>
+</resources>

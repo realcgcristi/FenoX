@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Hanya di %1$s</string>
+  <string name="date_from">Dari</string>
+  <string name="date_until">Sampai dengan</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maksimum</string>
+  <string name="download_inbox">Kotak masuk download</string>
+  <string name="not_available">Hilang atau berubah</string>
+  <string name="fetch_on_return">Ambil saat terhubung kembali</string>
+  <string name="picker_snapshot">Hanya file yang tercantum saat ini yang dibagikan dengan akses baca saja. Nonaktifkan untuk mencabut akses.</string>
+  <string name="workspace_shelf">Rak terpisah untuk ruang kerja ini</string>
+</resources>

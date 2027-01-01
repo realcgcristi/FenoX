@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">%1$s папкасында гана</string>
+  <string name="date_from">Башталган күнү</string>
+  <string name="date_until">Аяктаган күндү кошкондо</string>
+  <string name="minimum_size">Эң азы</string>
+  <string name="maximum_size">Эң көбү</string>
+  <string name="download_inbox">Жаңы жүктөлгөндөр</string>
+  <string name="not_available">Жок же өзгөргөн</string>
+  <string name="fetch_on_return">Кайра туташканда алуу</string>
+  <string name="picker_snapshot">Учурда көрсөтүлгөн файлдар гана окуу үчүн бөлүшүлөт. Кирүү уруксатын жокко чыгаруу үчүн муну өчүрүңүз.</string>
+  <string name="workspace_shelf">Бул иш мейкиндиги үчүн өзүнчө текче</string>
+</resources>

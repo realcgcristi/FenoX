@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Tik aplanke %1$s</string>
+  <string name="date_from">Nuo</string>
+  <string name="date_until">Iki imtinai</string>
+  <string name="minimum_size">Mažiausiai</string>
+  <string name="maximum_size">Daugiausiai</string>
+  <string name="download_inbox">Gauti atsisiuntimai</string>
+  <string name="not_available">Nėra arba pakeista</string>
+  <string name="fetch_on_return">Gauti vėl prisijungus</string>
+  <string name="picker_snapshot">Bendrinami tik dabar išvardyti failai ir juos galima tik skaityti. Išjunkite šią parinktį, kad atšauktumėte prieigą.</string>
+  <string name="workspace_shelf">Atskira šios darbo srities lentyna</string>
+</resources>

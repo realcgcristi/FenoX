@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Chỉ trong %1$s</string>
+  <string name="date_from">Từ</string>
+  <string name="date_until">Đến hết</string>
+  <string name="minimum_size">Tối thiểu</string>
+  <string name="maximum_size">Tối đa</string>
+  <string name="download_inbox">Hộp thư tệp tải xuống</string>
+  <string name="not_available">Bị thiếu hoặc đã thay đổi</string>
+  <string name="fetch_on_return">Lấy khi kết nối lại</string>
+  <string name="picker_snapshot">Chỉ các tệp trong danh sách hiện tại được chia sẻ ở chế độ chỉ đọc. Tắt tùy chọn này để thu hồi quyền truy cập.</string>
+  <string name="workspace_shelf">Kệ riêng cho không gian làm việc này</string>
+</resources>

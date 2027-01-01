@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Зөвхөн %1$s фолдерт</string>
+  <string name="date_from">Эхлэх огноо</string>
+  <string name="date_until">Дуусах өдрийг оруулан</string>
+  <string name="minimum_size">Доод хэмжээ</string>
+  <string name="maximum_size">Дээд хэмжээ</string>
+  <string name="download_inbox">Шинэ таталтууд</string>
+  <string name="not_available">Байхгүй эсвэл өөрчлөгдсөн</string>
+  <string name="fetch_on_return">Дахин холбогдоход авах</string>
+  <string name="picker_snapshot">Одоогийн жагсаалтад байгаа файлуудыг зөвхөн унших эрхтэйгээр хуваалцана. Хандах эрхийг цуцлахын тулд үүнийг унтраана уу.</string>
+  <string name="workspace_shelf">Энэ ажлын талбарт тусдаа тавиур</string>
+</resources>

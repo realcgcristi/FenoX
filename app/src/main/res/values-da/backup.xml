@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Læs alle filer igen</string>
+  <string name="safe_backup">Sikkerhedskopiér og frigør plads</string>
+  <string name="proof_restore">Gendan en kopi, før du flytter originalerne til papirkurven.</string>
+  <string name="backup_skip">Skjulte filer og synkroniserede mapper medtages ikke.</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">ሁሉንም ፋይሎች እንደገና አንብብ</string>
+  <string name="safe_backup">ምትኬ ይፍጠሩ እና ቦታ ያስለቅቁ</string>
+  <string name="proof_restore">ዋናዎቹን ፋይሎች ወደ መጣያ ከማዛወርዎ በፊት ቅጂ ወደነበረበት ይመልሱ።</string>
+  <string name="backup_skip">የተደበቁ ፋይሎች እና የተሰምሩ አቃፊዎች አይካተቱም።</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Vain kansiossa %1$s</string>
+  <string name="date_from">Alkaen</string>
+  <string name="date_until">Asti (mukaan lukien)</string>
+  <string name="minimum_size">Vähintään</string>
+  <string name="maximum_size">Enintään</string>
+  <string name="download_inbox">Saapuneet lataukset</string>
+  <string name="not_available">Puuttuu tai on muuttunut</string>
+  <string name="fetch_on_return">Hae, kun yhteys palautuu</string>
+  <string name="picker_snapshot">Vain nyt luetellut tiedostot jaetaan lukuoikeudella. Peru käyttöoikeus poistamalla asetus käytöstä.</string>
+  <string name="workspace_shelf">Oma tiedostohylly tälle työtilalle</string>
+</resources>

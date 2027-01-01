@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Ainult kaustas %1$s</string>
+  <string name="date_from">Alates</string>
+  <string name="date_until">Kuni (kaasa arvatud)</string>
+  <string name="minimum_size">Miinimum</string>
+  <string name="maximum_size">Maksimum</string>
+  <string name="download_inbox">Uued allalaadimised</string>
+  <string name="not_available">Puudub või on muutunud</string>
+  <string name="fetch_on_return">Hangi ühenduse taastumisel</string>
+  <string name="picker_snapshot">Jagatakse ainult praegu loetletud faile ja neid saab vaid lugeda. Juurdepääsu tühistamiseks lülita see valik välja.</string>
+  <string name="workspace_shelf">Selle tööruumi jaoks eraldi failiriiul</string>
+</resources>

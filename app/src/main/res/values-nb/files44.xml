@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Bare i %1$s</string>
+  <string name="date_from">Fra</string>
+  <string name="date_until">Til og med</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maksimum</string>
+  <string name="download_inbox">Innboks for nedlastinger</string>
+  <string name="not_available">Mangler eller er endret</string>
+  <string name="fetch_on_return">Hent når tilkoblingen er gjenopprettet</string>
+  <string name="picker_snapshot">Bare filene som vises nå, deles med lesetilgang. Slå dette av for å trekke tilbake tilgangen.</string>
+  <string name="workspace_shelf">Egen filhylle for dette arbeidsområdet</string>
+</resources>

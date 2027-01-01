@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Läs alla filer igen</string>
+  <string name="safe_backup">Säkerhetskopiera och frigör utrymme</string>
+  <string name="proof_restore">Återställ en kopia innan du flyttar originalen till papperskorgen.</string>
+  <string name="backup_skip">Dolda filer och synkroniserade mappar utelämnas.</string>
+</resources>

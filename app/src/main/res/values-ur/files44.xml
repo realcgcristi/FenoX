@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">صرف %1$s میں</string>
+  <string name="date_from">سے</string>
+  <string name="date_until">تک بشمول</string>
+  <string name="minimum_size">کم از کم</string>
+  <string name="maximum_size">زیادہ سے زیادہ</string>
+  <string name="download_inbox">ڈاؤن لوڈ ان باکس</string>
+  <string name="not_available">غائب یا تبدیل شدہ</string>
+  <string name="fetch_on_return">دوبارہ منسلک ہونے پر حاصل کریں</string>
+  <string name="picker_snapshot">صرف موجودہ فہرست کی فائلیں صرف پڑھنے کے لیے شیئر کی جاتی ہیں۔ رسائی منسوخ کرنے کے لیے اس اختیار کو بند کریں۔</string>
+  <string name="workspace_shelf">اس کام کی جگہ کے لیے الگ شیلف</string>
+</resources>

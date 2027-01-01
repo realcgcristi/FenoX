@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Baca ulang setiap file</string>
+  <string name="safe_backup">Cadangkan dan kosongkan ruang</string>
+  <string name="proof_restore">Pulihkan satu salinan sebelum memindahkan file asli ke sampah.</string>
+  <string name="backup_skip">File tersembunyi dan folder yang disinkronkan tidak disertakan.</string>
+</resources>

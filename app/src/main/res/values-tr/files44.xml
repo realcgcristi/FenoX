@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Yalnızca %1$s klasöründe</string>
+  <string name="date_from">Başlangıç</string>
+  <string name="date_until">Bitiş dahil</string>
+  <string name="minimum_size">En az</string>
+  <string name="maximum_size">En çok</string>
+  <string name="download_inbox">İndirilenler gelen kutusu</string>
+  <string name="not_available">Eksik veya değişmiş</string>
+  <string name="fetch_on_return">Yeniden bağlanınca al</string>
+  <string name="picker_snapshot">Yalnızca şu anda listelenen dosyalar salt okunur olarak paylaşılır. Erişimi iptal etmek için bu seçeneği kapatın.</string>
+  <string name="workspace_shelf">Bu çalışma alanı için ayrı raf</string>
+</resources>

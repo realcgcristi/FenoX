@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Faqat %1$s jildida</string>
+  <string name="date_from">Boshlanish sanasi</string>
+  <string name="date_until">Tugash sanasi bilan birga</string>
+  <string name="minimum_size">Eng kam</string>
+  <string name="maximum_size">Eng koʻp</string>
+  <string name="download_inbox">Yangi yuklanmalar</string>
+  <string name="not_available">Yoʻq yoki oʻzgartirilgan</string>
+  <string name="fetch_on_return">Qayta ulanganda olish</string>
+  <string name="picker_snapshot">Faqat hozirgi roʻyxatdagi fayllar faqat oʻqish uchun ulashiladi. Ruxsatni bekor qilish uchun bu sozlamani oʻchiring.</string>
+  <string name="workspace_shelf">Bu ish maydoni uchun alohida javon</string>
+</resources>

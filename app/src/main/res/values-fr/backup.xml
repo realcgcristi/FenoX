@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Relire chaque fichier</string>
+  <string name="safe_backup">Sauvegarder et libérer de l’espace</string>
+  <string name="proof_restore">Restaurez une copie avant de placer les originaux dans la corbeille.</string>
+  <string name="backup_skip">Les fichiers masqués et les dossiers synchronisés sont exclus.</string>
+</resources>

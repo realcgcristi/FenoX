@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">في %1$s فقط</string>
+  <string name="date_from">من</string>
+  <string name="date_until">حتى</string>
+  <string name="minimum_size">الحد الأدنى</string>
+  <string name="maximum_size">الحد الأقصى</string>
+  <string name="download_inbox">وارد التنزيلات</string>
+  <string name="not_available">مفقود أو تم تغييره</string>
+  <string name="fetch_on_return">جلب عند إعادة الاتصال</string>
+  <string name="picker_snapshot">تتم مشاركة الملفات المدرجة حاليًا فقط للقراءة دون تعديل. أوقِف هذا الخيار لإلغاء الوصول.</string>
+  <string name="workspace_shelf">رفّ منفصل لمساحة العمل هذه</string>
+</resources>

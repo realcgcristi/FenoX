@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Само во %1$s</string>
+  <string name="date_from">Од</string>
+  <string name="date_until">До заклучно со</string>
+  <string name="minimum_size">Минимум</string>
+  <string name="maximum_size">Максимум</string>
+  <string name="download_inbox">Пристигнати преземања</string>
+  <string name="not_available">Недостасува или е променето</string>
+  <string name="fetch_on_return">Преземи кога повторно ќе се поврзеш</string>
+  <string name="picker_snapshot">Се споделуваат само датотеките на тековната листа и може само да се читаат. Исклучи ја опцијата за да го отповикаш пристапот.</string>
+  <string name="workspace_shelf">Посебна полица за овој работен простор</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Lue kaikki tiedostot uudelleen</string>
+  <string name="safe_backup">Varmuuskopioi ja vapauta tilaa</string>
+  <string name="proof_restore">Palauta kopio ennen kuin siirrät alkuperäiset tiedostot roskakoriin.</string>
+  <string name="backup_skip">Piilotetut tiedostot ja synkronoidut kansiot ohitetaan.</string>
+</resources>

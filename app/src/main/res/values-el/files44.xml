@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Μόνο στον φάκελο %1$s</string>
+  <string name="date_from">Από</string>
+  <string name="date_until">Έως και</string>
+  <string name="minimum_size">Ελάχιστο</string>
+  <string name="maximum_size">Μέγιστο</string>
+  <string name="download_inbox">Εισερχόμενες λήψεις</string>
+  <string name="not_available">Λείπει ή έχει αλλάξει</string>
+  <string name="fetch_on_return">Λήψη κατά την επανασύνδεση</string>
+  <string name="picker_snapshot">Κοινοποιούνται μόνο τα αρχεία της τρέχουσας λίστας και μόνο για ανάγνωση. Απενεργοποιήστε αυτή την επιλογή για ανάκληση της πρόσβασης.</string>
+  <string name="workspace_shelf">Ξεχωριστό ράφι για αυτόν τον χώρο εργασίας</string>
+</resources>

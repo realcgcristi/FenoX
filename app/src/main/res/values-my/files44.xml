@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">%1$s တွင်သာ</string>
+  <string name="date_from">စတင်ရက်</string>
+  <string name="date_until">နောက်ဆုံးရက်အပါအဝင်</string>
+  <string name="minimum_size">အနည်းဆုံး</string>
+  <string name="maximum_size">အများဆုံး</string>
+  <string name="download_inbox">ဒေါင်းလုဒ်အဝင်ပုံး</string>
+  <string name="not_available">ပျောက်နေသည် သို့မဟုတ် ပြောင်းထားသည်</string>
+  <string name="fetch_on_return">ပြန်ချိတ်ဆက်သည့်အခါ ရယူရန်</string>
+  <string name="picker_snapshot">ယခုစာရင်းရှိ ဖိုင်များကိုသာ ဖတ်ရှုခွင့်ဖြင့် မျှဝေထားသည်။ အသုံးပြုခွင့်ရုပ်သိမ်းရန် ၎င်းကိုပိတ်ပါ။</string>
+  <string name="workspace_shelf">ဤလုပ်ငန်းခွင်အတွက် သီးခြားဖိုင်စင်</string>
+</resources>

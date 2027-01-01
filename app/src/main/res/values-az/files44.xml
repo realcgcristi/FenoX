@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Yalnız %1$s qovluğunda</string>
+  <string name="date_from">Başlanğıc</string>
+  <string name="date_until">Son tarix daxil</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maksimum</string>
+  <string name="download_inbox">Yeni endirmələr</string>
+  <string name="not_available">Yoxdur və ya dəyişib</string>
+  <string name="fetch_on_return">Yenidən qoşulanda gətir</string>
+  <string name="picker_snapshot">Yalnız hazırda siyahıda olan fayllar oxumaq üçün paylaşılır. Girişi ləğv etmək üçün bunu söndürün.</string>
+  <string name="workspace_shelf">Bu iş sahəsi üçün ayrıca rəf</string>
+</resources>

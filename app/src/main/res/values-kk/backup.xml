@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Әр файлды қайта оқу</string>
+  <string name="safe_backup">Сақтық көшірме жасап, орын босату</string>
+  <string name="proof_restore">Түпнұсқаларды себетке жылжытпас бұрын көшірмені қалпына келтіріңіз.</string>
+  <string name="backup_skip">Жасырын файлдар мен синхрондалған қалталар қосылмайды.</string>
+</resources>

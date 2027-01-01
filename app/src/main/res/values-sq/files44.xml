@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Vetëm te %1$s</string>
+  <string name="date_from">Nga</string>
+  <string name="date_until">Deri më (përfshirë)</string>
+  <string name="minimum_size">Minimumi</string>
+  <string name="maximum_size">Maksimumi</string>
+  <string name="download_inbox">Shkarkimet e reja</string>
+  <string name="not_available">Mungon ose ka ndryshuar</string>
+  <string name="fetch_on_return">Merre kur të rilidhet</string>
+  <string name="picker_snapshot">Vetëm skedarët e listës aktuale ndahen për lexim, pa të drejtë ndryshimi. Çaktivizoje këtë për të hequr qasjen.</string>
+  <string name="workspace_shelf">Raft më vete për këtë hapësirë pune</string>
+</resources>

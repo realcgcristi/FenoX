@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">%1$s இல் மட்டும்</string>
+  <string name="date_from">தொடக்கத் தேதி</string>
+  <string name="date_until">இறுதித் தேதி உட்பட</string>
+  <string name="minimum_size">குறைந்தபட்சம்</string>
+  <string name="maximum_size">அதிகபட்சம்</string>
+  <string name="download_inbox">பதிவிறக்க இன்பாக்ஸ்</string>
+  <string name="not_available">இல்லை அல்லது மாற்றப்பட்டது</string>
+  <string name="fetch_on_return">மீண்டும் இணைந்ததும் பெறுக</string>
+  <string name="picker_snapshot">தற்போதைய பட்டியலில் உள்ள கோப்புகள் மட்டுமே படிக்க மட்டும் பகிரப்படும். அணுகலை ரத்துசெய்ய இதை முடக்கவும்.</string>
+  <string name="workspace_shelf">இந்தப் பணியிடத்துக்குத் தனி அலமாரி</string>
+</resources>

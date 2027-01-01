@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Hanya dalam %1$s</string>
+  <string name="date_from">Dari</string>
+  <string name="date_until">Sehingga dan termasuk</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maksimum</string>
+  <string name="download_inbox">Peti masuk muat turun</string>
+  <string name="not_available">Hilang atau berubah</string>
+  <string name="fetch_on_return">Dapatkan apabila disambungkan semula</string>
+  <string name="picker_snapshot">Hanya fail yang disenaraikan sekarang dikongsi untuk bacaan sahaja. Matikan pilihan ini untuk membatalkan akses.</string>
+  <string name="workspace_shelf">Rak berasingan untuk ruang kerja ini</string>
+</resources>

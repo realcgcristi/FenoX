@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Միայն %1$s պանակում</string>
+  <string name="date_from">Սկիզբ</string>
+  <string name="date_until">Մինչև ներառյալ</string>
+  <string name="minimum_size">Նվազագույն</string>
+  <string name="maximum_size">Առավելագույն</string>
+  <string name="download_inbox">Ներբեռնումների մուտքի արկղ</string>
+  <string name="not_available">Բացակայում է կամ փոխվել է</string>
+  <string name="fetch_on_return">Ստանալ նորից միանալիս</string>
+  <string name="picker_snapshot">Միայն տվյալ պահին ցուցակված ֆայլերն են համօգտագործվում՝ միայն կարդալու համար։ Մուտքը չեղարկելու համար անջատեք այս ընտրանքը։</string>
+  <string name="workspace_shelf">Առանձին դարակ այս աշխատանքային տարածքի համար</string>
+</resources>

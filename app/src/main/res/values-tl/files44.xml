@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Sa %1$s lang</string>
+  <string name="date_from">Mula</string>
+  <string name="date_until">Hanggang</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maximum</string>
+  <string name="download_inbox">Inbox ng mga download</string>
+  <string name="not_available">Nawawala o nagbago</string>
+  <string name="fetch_on_return">Kunin kapag nakakonekta ulit</string>
+  <string name="picker_snapshot">Ang mga file lang sa kasalukuyang listahan ang ibinabahagi at mababasa lang ang mga ito. I-off ito para bawiin ang access.</string>
+  <string name="workspace_shelf">Hiwalay na istante para sa workspace na ito</string>
+</resources>

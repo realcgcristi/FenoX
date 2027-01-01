@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">មានតែក្នុង %1$s</string>
+  <string name="date_from">ចាប់ពី</string>
+  <string name="date_until">រហូតដល់</string>
+  <string name="minimum_size">អប្បបរមា</string>
+  <string name="maximum_size">អតិបរមា</string>
+  <string name="download_inbox">ប្រអប់ឯកសារទាញយក</string>
+  <string name="not_available">បាត់ ឬបានផ្លាស់ប្ដូរ</string>
+  <string name="fetch_on_return">ទទួលពេលភ្ជាប់ឡើងវិញ</string>
+  <string name="picker_snapshot">មានតែឯកសារក្នុងបញ្ជីបច្ចុប្បន្នប៉ុណ្ណោះដែលត្រូវបានចែករំលែកសម្រាប់តែអាន។ បិទជម្រើសនេះ ដើម្បីដកសិទ្ធិចូលប្រើ។</string>
+  <string name="workspace_shelf">ធ្នើដាច់ដោយឡែកសម្រាប់កន្លែងធ្វើការនេះ</string>
+</resources>

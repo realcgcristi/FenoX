@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Baca semula setiap fail</string>
+  <string name="safe_backup">Sandarkan dan kosongkan ruang</string>
+  <string name="proof_restore">Pulihkan satu salinan sebelum mengalihkan fail asal ke sampah.</string>
+  <string name="backup_skip">Fail tersembunyi dan folder yang disegerakkan tidak disertakan.</string>
+</resources>

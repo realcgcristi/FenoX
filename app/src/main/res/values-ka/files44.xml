@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">მხოლოდ საქაღალდეში %1$s</string>
+  <string name="date_from">საწყისი თარიღი</string>
+  <string name="date_until">ბოლო თარიღის ჩათვლით</string>
+  <string name="minimum_size">მინიმუმი</string>
+  <string name="maximum_size">მაქსიმუმი</string>
+  <string name="download_inbox">ახალი ჩამოტვირთვები</string>
+  <string name="not_available">აკლია ან შეიცვალა</string>
+  <string name="fetch_on_return">მიღება ხელახლა დაკავშირებისას</string>
+  <string name="picker_snapshot">მხოლოდ მიმდინარე სიაში მოცემული ფაილები ზიარდება წასაკითხად. წვდომის გასაუქმებლად გამორთეთ ეს პარამეტრი.</string>
+  <string name="workspace_shelf">ცალკე თარო ამ სამუშაო სივრცისთვის</string>
+</resources>

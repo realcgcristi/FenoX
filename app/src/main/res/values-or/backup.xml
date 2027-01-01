@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">ପ୍ରତ୍ୟେକ ଫାଇଲ୍ ପୁଣି ପଢ଼ନ୍ତୁ</string>
+  <string name="safe_backup">ବ୍ୟାକଅପ୍ ନିଅନ୍ତୁ ଏବଂ ସ୍ଥାନ ଖାଲି କରନ୍ତୁ</string>
+  <string name="proof_restore">ମୂଳ ଫାଇଲଗୁଡ଼ିକୁ ଟ୍ରାଶକୁ ନେବା ପୂର୍ବରୁ ଏକ କପି ରିଷ୍ଟୋର୍ କରନ୍ତୁ।</string>
+  <string name="backup_skip">ଲୁଚାଯାଇଥିବା ଫାଇଲ୍ ଏବଂ ସିଙ୍କ୍ ହୋଇଥିବା ଫୋଲ୍ଡରଗୁଡ଼ିକୁ ବାଦ୍ ଦିଆଯାଏ।</string>
+</resources>

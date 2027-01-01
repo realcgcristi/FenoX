@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="only_in">Only in %1$s</string>
+  <string name="date_from">From</string>
+  <string name="date_until">Through</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maximum</string>
+  <string name="download_inbox">Download inbox</string>
+  <string name="not_available">Missing or changed</string>
+  <string name="fetch_on_return">Get when reconnected</string>
+  <string name="picker_snapshot">Only the files listed now are shared read-only. Turn this off to revoke access.</string>
+  <string name="workspace_shelf">Separate shelf for this workspace</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Лише в папці %1$s</string>
+  <string name="date_from">Від</string>
+  <string name="date_until">До включно</string>
+  <string name="minimum_size">Мінімум</string>
+  <string name="maximum_size">Максимум</string>
+  <string name="download_inbox">Нові завантаження</string>
+  <string name="not_available">Немає або змінено</string>
+  <string name="fetch_on_return">Отримати після повторного підключення</string>
+  <string name="picker_snapshot">Лише файли з поточного списку надаються для читання без права редагування. Вимкніть цю опцію, щоб скасувати доступ.</string>
+  <string name="workspace_shelf">Окрема полиця для цієї робочої області</string>
+</resources>

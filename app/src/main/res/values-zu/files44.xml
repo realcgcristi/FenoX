@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Ku-%1$s kuphela</string>
+  <string name="date_from">Kusukela</string>
+  <string name="date_until">Kuze kube</string>
+  <string name="minimum_size">Okuncane kakhulu</string>
+  <string name="maximum_size">Okukhulu kakhulu</string>
+  <string name="download_inbox">Ibhokisi lokungenayo lokulandiwe</string>
+  <string name="not_available">Akukho noma kushintshile</string>
+  <string name="fetch_on_return">Thola uma kuxhunywa futhi</string>
+  <string name="picker_snapshot">Kwabelwana ngamafayela asohlwini lwamanje kuphela ukuze afundwe kuphela. Vala le nketho ukuze uhoxise imvume yokufinyelela.</string>
+  <string name="workspace_shelf">Ishalofu elihlukile lale ndawo yokusebenza</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Aðeins í %1$s</string>
+  <string name="date_from">Frá</string>
+  <string name="date_until">Til og með</string>
+  <string name="minimum_size">Lágmark</string>
+  <string name="maximum_size">Hámark</string>
+  <string name="download_inbox">Innhólf niðurhals</string>
+  <string name="not_available">Vantar eða hefur breyst</string>
+  <string name="fetch_on_return">Sækja við endurtengingu</string>
+  <string name="picker_snapshot">Aðeins skrám á núverandi lista er deilt með lesaðgangi. Slökktu á þessu til að afturkalla aðgang.</string>
+  <string name="workspace_shelf">Sérstök skráahilla fyrir þetta vinnusvæði</string>
+</resources>

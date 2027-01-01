@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">רק בתיקייה %1$s</string>
+  <string name="date_from">מתאריך</string>
+  <string name="date_until">עד תאריך (כולל)</string>
+  <string name="minimum_size">מינימום</string>
+  <string name="maximum_size">מקסימום</string>
+  <string name="download_inbox">תיבת הורדות נכנסות</string>
+  <string name="not_available">חסר או השתנה</string>
+  <string name="fetch_on_return">קבלה לאחר חיבור מחדש</string>
+  <string name="picker_snapshot">רק הקבצים שברשימה הנוכחית משותפים לקריאה בלבד. כדי לבטל את הגישה יש להשבית את האפשרות הזו.</string>
+  <string name="workspace_shelf">מדף נפרד לסביבת העבודה הזו</string>
+</resources>

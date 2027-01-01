@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">%1$s තුළ පමණි</string>
+  <string name="date_from">ආරම්භක දිනය</string>
+  <string name="date_until">අවසන් දිනය ඇතුළුව</string>
+  <string name="minimum_size">අවම</string>
+  <string name="maximum_size">උපරිම</string>
+  <string name="download_inbox">බාගැනීම් එන ලිපි</string>
+  <string name="not_available">නැත හෝ වෙනස් වී ඇත</string>
+  <string name="fetch_on_return">යළි සම්බන්ධ වූ විට ලබාගන්න</string>
+  <string name="picker_snapshot">වත්මන් ලැයිස්තුවේ ගොනු පමණක් කියවීමට පමණක් බෙදා ගන්නා ලදී. ප්‍රවේශය අවලංගු කිරීමට මෙය අක්‍රිය කරන්න.</string>
+  <string name="workspace_shelf">මෙම වැඩබිම සඳහා වෙනම රාක්කයක්</string>
+</resources>

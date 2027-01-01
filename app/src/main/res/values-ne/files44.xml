@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">%1$s मा मात्र</string>
+  <string name="date_from">सुरुको मिति</string>
+  <string name="date_until">अन्तिम मितिसम्म</string>
+  <string name="minimum_size">न्यूनतम</string>
+  <string name="maximum_size">अधिकतम</string>
+  <string name="download_inbox">डाउनलोड इनबक्स</string>
+  <string name="not_available">हराएको वा परिवर्तन भएको छ</string>
+  <string name="fetch_on_return">फेरि जडान हुँदा प्राप्त गर्नुहोस्</string>
+  <string name="picker_snapshot">हाल सूचीमा रहेका फाइलहरू पढ्नका लागि मात्र सेयर गरिन्छन्। पहुँच रद्द गर्न यसलाई बन्द गर्नुहोस्।</string>
+  <string name="workspace_shelf">यो कार्यस्थानका लागि छुट्टै शेल्फ</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">仅在“%1$s”中</string>
+  <string name="date_from">开始日期</string>
+  <string name="date_until">结束日期（含）</string>
+  <string name="minimum_size">最小值</string>
+  <string name="maximum_size">最大值</string>
+  <string name="download_inbox">下载收件箱</string>
+  <string name="not_available">已丢失或更改</string>
+  <string name="fetch_on_return">重新连接后获取</string>
+  <string name="picker_snapshot">仅以只读方式共享当前列出的文件。关闭此选项可撤销访问权限。</string>
+  <string name="workspace_shelf">此工作区使用单独的暂存架</string>
+</resources>

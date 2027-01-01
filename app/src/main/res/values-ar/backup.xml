@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">إعادة قراءة كل ملف</string>
+  <string name="safe_backup">الاحتفاظ بنسخة احتياطية وإخلاء مساحة</string>
+  <string name="proof_restore">استعِد نسخة قبل نقل الملفات الأصلية إلى المهملات.</string>
+  <string name="backup_skip">تُستثنى الملفات المخفية والمجلدات المتزامنة.</string>
+</resources>

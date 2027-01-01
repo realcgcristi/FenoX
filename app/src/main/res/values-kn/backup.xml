@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಮತ್ತೆ ಓದಿ</string>
+  <string name="safe_backup">ಬ್ಯಾಕಪ್ ಮಾಡಿ ಮತ್ತು ಸ್ಥಳ ಖಾಲಿ ಮಾಡಿ</string>
+  <string name="proof_restore">ಮೂಲ ಫೈಲ್‌ಗಳನ್ನು ಅನುಪಯುಕ್ತಕ್ಕೆ ಸರಿಸುವ ಮೊದಲು ಒಂದು ಪ್ರತಿಯನ್ನು ಮರುಸ್ಥಾಪಿಸಿ.</string>
+  <string name="backup_skip">ಮರೆಮಾಡಿದ ಫೈಲ್‌ಗಳು ಮತ್ತು ಸಿಂಕ್ ಮಾಡಿದ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+</resources>

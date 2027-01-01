@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Nur in %1$s</string>
+  <string name="date_from">Von</string>
+  <string name="date_until">Bis einschließlich</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maximum</string>
+  <string name="download_inbox">Download-Eingang</string>
+  <string name="not_available">Fehlt oder wurde geändert</string>
+  <string name="fetch_on_return">Bei erneuter Verbindung abrufen</string>
+  <string name="picker_snapshot">Nur die jetzt aufgelisteten Dateien werden zum Lesen freigegeben. Deaktiviere diese Option, um den Zugriff zu entziehen.</string>
+  <string name="workspace_shelf">Eigene Dateiablage für diesen Arbeitsbereich</string>
+</resources>

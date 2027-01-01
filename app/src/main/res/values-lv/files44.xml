@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Tikai mapē %1$s</string>
+  <string name="date_from">No</string>
+  <string name="date_until">Līdz (ieskaitot)</string>
+  <string name="minimum_size">Minimums</string>
+  <string name="maximum_size">Maksimums</string>
+  <string name="download_inbox">Jaunās lejupielādes</string>
+  <string name="not_available">Trūkst vai ir mainīts</string>
+  <string name="fetch_on_return">Iegūt pēc atkārtotas savienošanas</string>
+  <string name="picker_snapshot">Tikai pašreizējā saraksta faili tiek kopīgoti tikai lasīšanai. Lai atsauktu piekļuvi, izslēdziet šo opciju.</string>
+  <string name="workspace_shelf">Atsevišķs plaukts šai darbvietai</string>
+</resources>

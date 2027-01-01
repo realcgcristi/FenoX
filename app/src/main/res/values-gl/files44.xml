@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Só en %1$s</string>
+  <string name="date_from">Desde</string>
+  <string name="date_until">Ata incluído</string>
+  <string name="minimum_size">Mínimo</string>
+  <string name="maximum_size">Máximo</string>
+  <string name="download_inbox">Caixa de entrada de descargas</string>
+  <string name="not_available">Falta ou cambiou</string>
+  <string name="fetch_on_return">Obter ao volver conectar</string>
+  <string name="picker_snapshot">Só se comparten os ficheiros da lista actual en modo de só lectura. Desactiva esta opción para revogar o acceso.</string>
+  <string name="workspace_shelf">Andel independente para este espazo de traballo</string>
+</resources>

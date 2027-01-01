@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Katika %1$s pekee</string>
+  <string name="date_from">Kuanzia</string>
+  <string name="date_until">Hadi na ikijumuisha</string>
+  <string name="minimum_size">Kiwango cha chini</string>
+  <string name="maximum_size">Kiwango cha juu</string>
+  <string name="download_inbox">Kikasha cha vipakuliwa</string>
+  <string name="not_available">Haipo au imebadilika</string>
+  <string name="fetch_on_return">Pata wakati wa kuunganisha tena</string>
+  <string name="picker_snapshot">Faili zilizo kwenye orodha ya sasa pekee ndizo zinazoshirikiwa kwa kusoma tu. Zima chaguo hili ili kuondoa ruhusa.</string>
+  <string name="workspace_shelf">Rafu tofauti ya eneo hili la kazi</string>
+</resources>

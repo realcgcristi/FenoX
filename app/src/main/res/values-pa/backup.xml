@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">ਹਰ ਫ਼ਾਈਲ ਨੂੰ ਦੁਬਾਰਾ ਪੜ੍ਹੋ</string>
+  <string name="safe_backup">ਬੈਕਅੱਪ ਲਓ ਅਤੇ ਜਗ੍ਹਾ ਖਾਲੀ ਕਰੋ</string>
+  <string name="proof_restore">ਅਸਲ ਫ਼ਾਈਲਾਂ ਨੂੰ ਰੱਦੀ ਵਿੱਚ ਲਿਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਕਾਪੀ ਰੀਸਟੋਰ ਕਰੋ।</string>
+  <string name="backup_skip">ਲੁਕੀਆਂ ਫ਼ਾਈਲਾਂ ਅਤੇ ਸਿੰਕ ਕੀਤੇ ਫੋਲਡਰ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ।</string>
+</resources>

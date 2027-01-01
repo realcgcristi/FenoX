@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Ponownie odczytaj każdy plik</string>
+  <string name="safe_backup">Utwórz kopię zapasową i zwolnij miejsce</string>
+  <string name="proof_restore">Przywróć kopię, zanim przeniesiesz oryginały do kosza.</string>
+  <string name="backup_skip">Ukryte pliki i synchronizowane foldery są pomijane.</string>
+</resources>

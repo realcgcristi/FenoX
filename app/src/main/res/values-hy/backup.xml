@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Կրկին կարդալ բոլոր ֆայլերը</string>
+  <string name="safe_backup">Ստեղծել պահուստային պատճեն և տեղ ազատել</string>
+  <string name="proof_restore">Վերականգնեք մի պատճեն՝ նախքան բնօրինակները աղբարկղ տեղափոխելը։</string>
+  <string name="backup_skip">Թաքնված ֆայլերը և համաժամացված պանակները չեն ներառվում։</string>
+</resources>

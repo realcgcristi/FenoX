@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">%1$s లో మాత్రమే</string>
+  <string name="date_from">ప్రారంభ తేదీ</string>
+  <string name="date_until">చివరి తేదీతో సహా</string>
+  <string name="minimum_size">కనిష్ఠం</string>
+  <string name="maximum_size">గరిష్ఠం</string>
+  <string name="download_inbox">డౌన్‌లోడ్ ఇన్‌బాక్స్</string>
+  <string name="not_available">లేదు లేదా మార్చబడింది</string>
+  <string name="fetch_on_return">మళ్లీ కనెక్ట్ అయినప్పుడు పొందండి</string>
+  <string name="picker_snapshot">ప్రస్తుత జాబితాలోని ఫైల్‌లు మాత్రమే చదవడానికి మాత్రమే షేర్ అవుతాయి. యాక్సెస్‌ను రద్దు చేయడానికి దీన్ని ఆఫ్ చేయండి.</string>
+  <string name="workspace_shelf">ఈ వర్క్‌స్పేస్ కోసం ప్రత్యేక షెల్ఫ్</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Somente em %1$s</string>
+  <string name="date_from">De</string>
+  <string name="date_until">Até (inclusive)</string>
+  <string name="minimum_size">Mínimo</string>
+  <string name="maximum_size">Máximo</string>
+  <string name="download_inbox">Caixa de entrada de downloads</string>
+  <string name="not_available">Ausente ou alterado</string>
+  <string name="fetch_on_return">Obter ao reconectar</string>
+  <string name="picker_snapshot">Somente os arquivos da lista atual são compartilhados no modo somente leitura. Desative esta opção para revogar o acesso.</string>
+  <string name="workspace_shelf">Prateleira separada para este espaço de trabalho</string>
+</resources>

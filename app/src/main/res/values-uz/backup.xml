@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Har bir faylni qayta oʻqish</string>
+  <string name="safe_backup">Zaxira nusxasini yarating va joy boʻshating</string>
+  <string name="proof_restore">Asl fayllarni chiqindiga koʻchirishdan oldin nusxani tiklang.</string>
+  <string name="backup_skip">Yashirin fayllar va sinxronlangan jildlar kiritilmaydi.</string>
+</resources>

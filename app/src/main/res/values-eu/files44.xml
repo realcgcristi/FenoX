@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">%1$s karpetan soilik</string>
+  <string name="date_from">Noiztik</string>
+  <string name="date_until">Noiz arte (barne)</string>
+  <string name="minimum_size">Gutxienekoa</string>
+  <string name="maximum_size">Gehienekoa</string>
+  <string name="download_inbox">Deskargen sarrera-ontzia</string>
+  <string name="not_available">Falta da edo aldatu da</string>
+  <string name="fetch_on_return">Eskuratu berriro konektatzean</string>
+  <string name="picker_snapshot">Uneko zerrendako fitxategiak soilik partekatzen dira, irakurtzeko moduan. Desaktibatu aukera hau sarbidea kentzeko.</string>
+  <string name="workspace_shelf">Lan-eremu honetarako aparteko apala</string>
+</resources>

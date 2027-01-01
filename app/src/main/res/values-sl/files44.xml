@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Samo v mapi %1$s</string>
+  <string name="date_from">Od</string>
+  <string name="date_until">Do vključno</string>
+  <string name="minimum_size">Najmanj</string>
+  <string name="maximum_size">Največ</string>
+  <string name="download_inbox">Novi prenosi</string>
+  <string name="not_available">Manjka ali je spremenjeno</string>
+  <string name="fetch_on_return">Pridobi ob ponovni povezavi</string>
+  <string name="picker_snapshot">V skupni rabi so samo datoteke s trenutnega seznama in na voljo so samo za branje. Izklopite to možnost, da prekličete dostop.</string>
+  <string name="workspace_shelf">Ločena polica za ta delovni prostor</string>
+</resources>

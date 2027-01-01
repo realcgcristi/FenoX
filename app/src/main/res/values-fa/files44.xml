@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">فقط در %1$s</string>
+  <string name="date_from">از</string>
+  <string name="date_until">تا پایان</string>
+  <string name="minimum_size">حداقل</string>
+  <string name="maximum_size">حداکثر</string>
+  <string name="download_inbox">صندوق بارگیری‌ها</string>
+  <string name="not_available">موجود نیست یا تغییر کرده است</string>
+  <string name="fetch_on_return">دریافت پس از اتصال مجدد</string>
+  <string name="picker_snapshot">فقط فایل‌های فهرست کنونی به‌صورت فقط‌خواندنی به اشتراک گذاشته می‌شوند. برای لغو دسترسی این گزینه را خاموش کنید.</string>
+  <string name="workspace_shelf">قفسهٔ جداگانه برای این فضای کاری</string>
+</resources>

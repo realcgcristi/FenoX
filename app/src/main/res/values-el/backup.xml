@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Νέα ανάγνωση κάθε αρχείου</string>
+  <string name="safe_backup">Δημιουργία αντιγράφου ασφαλείας και αποδέσμευση χώρου</string>
+  <string name="proof_restore">Επαναφέρετε ένα αντίγραφο πριν μετακινήσετε τα πρωτότυπα στον κάδο.</string>
+  <string name="backup_skip">Εξαιρούνται τα κρυφά αρχεία και οι συγχρονισμένοι φάκελοι.</string>
+</resources>

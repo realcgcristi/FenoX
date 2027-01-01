@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Samo u fascikli %1$s</string>
+  <string name="date_from">Od</string>
+  <string name="date_until">Do uključivo</string>
+  <string name="minimum_size">Najmanje</string>
+  <string name="maximum_size">Najviše</string>
+  <string name="download_inbox">Pristigla preuzimanja</string>
+  <string name="not_available">Nedostaje ili je promijenjeno</string>
+  <string name="fetch_on_return">Preuzmi nakon ponovnog povezivanja</string>
+  <string name="picker_snapshot">Dijele se samo trenutno navedene datoteke, i to samo za čitanje. Isključite ovu opciju da ukinete pristup.</string>
+  <string name="workspace_shelf">Zasebna polica za ovaj radni prostor</string>
+</resources>

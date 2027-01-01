@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Només a %1$s</string>
+  <string name="date_from">Des de</string>
+  <string name="date_until">Fins al dia inclòs</string>
+  <string name="minimum_size">Mínim</string>
+  <string name="maximum_size">Màxim</string>
+  <string name="download_inbox">Safata de baixades</string>
+  <string name="not_available">Falta o ha canviat</string>
+  <string name="fetch_on_return">Obtén-ho en tornar a connectar</string>
+  <string name="picker_snapshot">Només es comparteixen els fitxers de la llista actual i només es poden llegir. Desactiva aquesta opció per revocar l’accés.</string>
+  <string name="workspace_shelf">Prestatge independent per a aquest espai de treball</string>
+</resources>

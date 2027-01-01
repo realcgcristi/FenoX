@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Только в папке %1$s</string>
+  <string name="date_from">С</string>
+  <string name="date_until">По включительно</string>
+  <string name="minimum_size">Минимум</string>
+  <string name="maximum_size">Максимум</string>
+  <string name="download_inbox">Новые загрузки</string>
+  <string name="not_available">Отсутствует или изменено</string>
+  <string name="fetch_on_return">Получить при повторном подключении</string>
+  <string name="picker_snapshot">Только файлы из текущего списка доступны для чтения без права на изменение. Отключите параметр, чтобы отозвать доступ.</string>
+  <string name="workspace_shelf">Отдельная полка для этой рабочей области</string>
+</resources>

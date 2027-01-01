@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Recitește fiecare fișier</string>
+  <string name="safe_backup">Creează o copie de rezervă și eliberează spațiu</string>
+  <string name="proof_restore">Restaurează o copie înainte de a muta originalele în coșul de gunoi.</string>
+  <string name="backup_skip">Fișierele ascunse și dosarele sincronizate sunt excluse.</string>
+</resources>

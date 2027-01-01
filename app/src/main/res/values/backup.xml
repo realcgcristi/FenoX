@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="full_check">Read every file again</string>
+  <string name="safe_backup">Back up and free space</string>
+  <string name="proof_restore">Restore a copy before moving originals to Trash.</string>
+  <string name="backup_skip">Hidden files and synced folders are excluded.</string>
+</resources>

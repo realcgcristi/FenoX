@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Тек %1$s қалтасында</string>
+  <string name="date_from">Басталу күні</string>
+  <string name="date_until">Аяқталу күнін қоса</string>
+  <string name="minimum_size">Ең азы</string>
+  <string name="maximum_size">Ең көбі</string>
+  <string name="download_inbox">Кіріс жүктеп алулар</string>
+  <string name="not_available">Жоқ немесе өзгерген</string>
+  <string name="fetch_on_return">Қайта қосылғанда алу</string>
+  <string name="picker_snapshot">Тек қазіргі тізімдегі файлдар оқу үшін ғана бөлісіледі. Кіру рұқсатын қайтарып алу үшін осы параметрді өшіріңіз.</string>
+  <string name="workspace_shelf">Осы жұмыс кеңістігіне бөлек сөре</string>
+</resources>

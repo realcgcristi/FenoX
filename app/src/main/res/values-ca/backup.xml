@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Torna a llegir cada fitxer</string>
+  <string name="safe_backup">Fes una còpia de seguretat i allibera espai</string>
+  <string name="proof_restore">Restaura una còpia abans de moure els originals a la paperera.</string>
+  <string name="backup_skip">Se n’exclouen els fitxers ocults i les carpetes sincronitzades.</string>
+</resources>

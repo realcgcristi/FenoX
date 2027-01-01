@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Irakurri berriro fitxategi guztiak</string>
+  <string name="safe_backup">Egin babeskopia eta askatu lekua</string>
+  <string name="proof_restore">Leheneratu kopia bat jatorrizko fitxategiak zakarrontzira eraman aurretik.</string>
+  <string name="backup_skip">Ezkutuko fitxategiak eta sinkronizatutako karpetak kanpoan uzten dira.</string>
+</resources>

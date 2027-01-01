@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">എല്ലാ ഫയലുകളും വീണ്ടും വായിക്കുക</string>
+  <string name="safe_backup">ബാക്കപ്പ് ചെയ്ത് ഇടം സൃഷ്ടിക്കുക</string>
+  <string name="proof_restore">യഥാർത്ഥ ഫയലുകൾ ട്രാഷിലേക്ക് മാറ്റുന്നതിന് മുമ്പ് ഒരു പകർപ്പ് പുനഃസ്ഥാപിക്കുക.</string>
+  <string name="backup_skip">മറച്ച ഫയലുകളും സമന്വയിപ്പിച്ച ഫോൾഡറുകളും ഉൾപ്പെടില്ല.</string>
+</resources>

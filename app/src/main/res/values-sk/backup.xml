@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Znova prečítať každý súbor</string>
+  <string name="safe_backup">Zálohovať a uvoľniť miesto</string>
+  <string name="proof_restore">Pred presunutím originálov do koša obnovte kópiu.</string>
+  <string name="backup_skip">Skryté súbory a synchronizované priečinky sa vynechajú.</string>
+</resources>

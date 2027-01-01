@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Прочитане на всеки файл отново</string>
+  <string name="safe_backup">Архивиране и освобождаване на място</string>
+  <string name="proof_restore">Възстановете копие, преди да преместите оригиналите в кошчето.</string>
+  <string name="backup_skip">Скритите файлове и синхронизираните папки се изключват.</string>
+</resources>

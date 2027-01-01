@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Pouze ve složce %1$s</string>
+  <string name="date_from">Od</string>
+  <string name="date_until">Do včetně</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maximum</string>
+  <string name="download_inbox">Doručené soubory ke stažení</string>
+  <string name="not_available">Chybí nebo se změnilo</string>
+  <string name="fetch_on_return">Získat po opětovném připojení</string>
+  <string name="picker_snapshot">Sdílí se jen soubory na aktuálním seznamu a pouze pro čtení. Vypnutím této možnosti přístup zrušíte.</string>
+  <string name="workspace_shelf">Samostatná police pro tento pracovní prostor</string>
+</resources>

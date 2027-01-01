@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Lexo përsëri çdo skedar</string>
+  <string name="safe_backup">Krijo kopje rezervë dhe liro hapësirë</string>
+  <string name="proof_restore">Rikthe një kopje para se t’i zhvendosësh origjinalet te koshi.</string>
+  <string name="backup_skip">Skedarët e fshehur dhe dosjet e sinkronizuara përjashtohen.</string>
+</resources>

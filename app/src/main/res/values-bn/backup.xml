@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">প্রতিটি ফাইল আবার পড়ুন</string>
+  <string name="safe_backup">ব্যাকআপ নিন ও জায়গা খালি করুন</string>
+  <string name="proof_restore">আসল ফাইলগুলি ট্র্যাশে সরানোর আগে একটি কপি পুনরুদ্ধার করুন।</string>
+  <string name="backup_skip">লুকানো ফাইল এবং সিঙ্ক করা ফোল্ডার বাদ দেওয়া হয়।</string>
+</resources>

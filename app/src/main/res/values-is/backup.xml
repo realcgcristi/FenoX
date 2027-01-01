@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Lesa allar skrár aftur</string>
+  <string name="safe_backup">Taka öryggisafrit og losa um pláss</string>
+  <string name="proof_restore">Endurheimtu afrit áður en þú færir frumritin í ruslið.</string>
+  <string name="backup_skip">Faldar skrár og samstilltar möppur eru undanskildar.</string>
+</resources>

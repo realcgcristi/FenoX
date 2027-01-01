@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Kun i %1$s</string>
+  <string name="date_from">Fra</string>
+  <string name="date_until">Til og med</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maksimum</string>
+  <string name="download_inbox">Indbakke til downloads</string>
+  <string name="not_available">Mangler eller er ændret</string>
+  <string name="fetch_on_return">Hent, når forbindelsen er genoprettet</string>
+  <string name="picker_snapshot">Kun filerne på den aktuelle liste deles med skrivebeskyttelse. Slå dette fra for at tilbagekalde adgangen.</string>
+  <string name="workspace_shelf">Separat filhylde til dette arbejdsområde</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">Đọc lại từng tệp</string>
+  <string name="safe_backup">Sao lưu và giải phóng dung lượng</string>
+  <string name="proof_restore">Khôi phục một bản sao trước khi chuyển các tệp gốc vào thùng rác.</string>
+  <string name="backup_skip">Không bao gồm tệp ẩn và thư mục đã đồng bộ hoá.</string>
+</resources>

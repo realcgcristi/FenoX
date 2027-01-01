@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Endast i %1$s</string>
+  <string name="date_from">Från</string>
+  <string name="date_until">Till och med</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maximum</string>
+  <string name="download_inbox">Inkorg för hämtningar</string>
+  <string name="not_available">Saknas eller har ändrats</string>
+  <string name="fetch_on_return">Hämta vid återanslutning</string>
+  <string name="picker_snapshot">Endast filerna i den aktuella listan delas med läsbehörighet. Inaktivera detta för att återkalla åtkomsten.</string>
+  <string name="workspace_shelf">Separat filhylla för den här arbetsytan</string>
+</resources>

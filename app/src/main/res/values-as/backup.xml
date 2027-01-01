@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">প্ৰতিটো ফাইল পুনৰ পঢ়ক</string>
+  <string name="safe_backup">বেকআপ লওক আৰু স্থান খালী কৰক</string>
+  <string name="proof_restore">মূল ফাইলবোৰ ট্ৰেশ্বলৈ নিয়াৰ আগতে এটা প্ৰতিলিপি পুনৰুদ্ধাৰ কৰক।</string>
+  <string name="backup_skip">লুকুৱাই ৰখা ফাইল আৰু ছিংক কৰা ফ’ল্ডাৰ অন্তৰ্ভুক্ত নহয়।</string>
+</resources>

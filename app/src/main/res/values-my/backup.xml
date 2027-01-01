@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">ဖိုင်တိုင်းကို ပြန်ဖတ်ရန်</string>
+  <string name="safe_backup">အရန်သိမ်းပြီး နေရာလွတ်ဖန်တီးရန်</string>
+  <string name="proof_restore">မူရင်းဖိုင်များကို အမှိုက်ပုံးသို့ မရွှေ့မီ မိတ္တူတစ်ခုကို ပြန်ယူပါ။</string>
+  <string name="backup_skip">ဝှက်ထားသောဖိုင်များနှင့် စင့်ခ်လုပ်ထားသော ဖိုင်တွဲများ မပါဝင်ပါ။</string>
+</resources>

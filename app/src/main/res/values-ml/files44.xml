@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">%1$s എന്ന ഫോൾഡറിൽ മാത്രം</string>
+  <string name="date_from">തുടക്കം</string>
+  <string name="date_until">അവസാന തീയതി ഉൾപ്പെടെ</string>
+  <string name="minimum_size">കുറഞ്ഞത്</string>
+  <string name="maximum_size">പരമാവധി</string>
+  <string name="download_inbox">ഡൗൺലോഡ് ഇൻബോക്‌സ്</string>
+  <string name="not_available">കാണുന്നില്ല അല്ലെങ്കിൽ മാറിയിരിക്കുന്നു</string>
+  <string name="fetch_on_return">വീണ്ടും കണക്റ്റാകുമ്പോൾ നേടുക</string>
+  <string name="picker_snapshot">ഇപ്പോഴത്തെ പട്ടികയിലുള്ള ഫയലുകൾ മാത്രമാണ് വായിക്കാൻ മാത്രം പങ്കിടുന്നത്. ആക്‌സസ് പിൻവലിക്കാൻ ഇത് ഓഫാക്കുക.</string>
+  <string name="workspace_shelf">ഈ പ്രവർത്തനയിടത്തിനായി പ്രത്യേക ഷെൽഫ്</string>
+</resources>

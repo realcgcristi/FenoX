@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">በ%1$s ውስጥ ብቻ</string>
+  <string name="date_from">ከ</string>
+  <string name="date_until">እስከ</string>
+  <string name="minimum_size">ዝቅተኛ</string>
+  <string name="maximum_size">ከፍተኛ</string>
+  <string name="download_inbox">የውርዶች መልዕክት ሳጥን</string>
+  <string name="not_available">ጠፍቷል ወይም ተቀይሯል</string>
+  <string name="fetch_on_return">እንደገና ሲገናኝ አምጣ</string>
+  <string name="picker_snapshot">አሁን የተዘረዘሩት ፋይሎች ብቻ ለንባብ ብቻ ይጋራሉ። መዳረሻውን ለመሰረዝ ይህን ያጥፉ።</string>
+  <string name="workspace_shelf">ለዚህ የሥራ ቦታ የተለየ የፋይል መደርደሪያ</string>
+</resources>

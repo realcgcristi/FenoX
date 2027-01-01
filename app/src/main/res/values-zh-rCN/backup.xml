@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">重新读取所有文件</string>
+  <string name="safe_backup">备份并释放空间</string>
+  <string name="proof_restore">将原文件移至回收站之前，请先恢复一份副本。</string>
+  <string name="backup_skip">不包括隐藏文件和已同步的文件夹。</string>
+</resources>

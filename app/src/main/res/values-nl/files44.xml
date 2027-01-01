@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Alleen in %1$s</string>
+  <string name="date_from">Van</string>
+  <string name="date_until">Tot en met</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maximum</string>
+  <string name="download_inbox">Postvak voor downloads</string>
+  <string name="not_available">Ontbreekt of is gewijzigd</string>
+  <string name="fetch_on_return">Ophalen bij opnieuw verbinden</string>
+  <string name="picker_snapshot">Alleen de bestanden in de huidige lijst worden gedeeld met alleen-lezen-toegang. Schakel dit uit om de toegang in te trekken.</string>
+  <string name="workspace_shelf">Aparte bestandsplank voor deze werkruimte</string>
+</resources>

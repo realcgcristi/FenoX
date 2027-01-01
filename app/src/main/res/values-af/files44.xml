@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Slegs in %1$s</string>
+  <string name="date_from">Vanaf</string>
+  <string name="date_until">Tot en met</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maksimum</string>
+  <string name="download_inbox">Aflaai-inkassie</string>
+  <string name="not_available">Ontbreek of is verander</string>
+  <string name="fetch_on_return">Kry sodra dit weer verbind is</string>
+  <string name="picker_snapshot">Net die lêers wat nou gelys word, word vir lees alleen gedeel. Skakel dit af om toegang te herroep.</string>
+  <string name="workspace_shelf">Aparte lêerrak vir hierdie werkruimte</string>
+</resources>

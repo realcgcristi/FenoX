@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Iba v priečinku %1$s</string>
+  <string name="date_from">Od</string>
+  <string name="date_until">Do vrátane</string>
+  <string name="minimum_size">Minimum</string>
+  <string name="maximum_size">Maximum</string>
+  <string name="download_inbox">Nové stiahnuté súbory</string>
+  <string name="not_available">Chýba alebo sa zmenilo</string>
+  <string name="fetch_on_return">Získať po opätovnom pripojení</string>
+  <string name="picker_snapshot">Zdieľajú sa iba súbory z aktuálneho zoznamu a iba na čítanie. Vypnutím tejto možnosti zrušíte prístup.</string>
+  <string name="workspace_shelf">Samostatná polica pre tento pracovný priestor</string>
+</resources>

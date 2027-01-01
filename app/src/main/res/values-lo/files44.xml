@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">ມີສະເພາະໃນ %1$s</string>
+  <string name="date_from">ແຕ່ວັນທີ</string>
+  <string name="date_until">ເຖິງວັນທີ</string>
+  <string name="minimum_size">ຕ່ຳສຸດ</string>
+  <string name="maximum_size">ສູງສຸດ</string>
+  <string name="download_inbox">ກ່ອງຮັບດາວໂຫຼດ</string>
+  <string name="not_available">ບໍ່ພົບ ຫຼື ຖືກປ່ຽນແປງ</string>
+  <string name="fetch_on_return">ຮັບເມື່ອເຊື່ອມຕໍ່ຄືນ</string>
+  <string name="picker_snapshot">ແບ່ງປັນສະເພາະໄຟລ໌ໃນລາຍການປັດຈຸບັນໃຫ້ອ່ານໄດ້ເທົ່ານັ້ນ. ປິດຕົວເລືອກນີ້ເພື່ອຖອນສິດເຂົ້າເຖິງ.</string>
+  <string name="workspace_shelf">ຊັ້ນວາງແຍກສຳລັບພື້ນທີ່ເຮັດວຽກນີ້</string>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+  <string name="full_check">हर फ़ाइल को फिर से पढ़ें</string>
+  <string name="safe_backup">बैकअप लें और जगह खाली करें</string>
+  <string name="proof_restore">मूल फ़ाइलों को ट्रैश में ले जाने से पहले एक कॉपी बहाल करें।</string>
+  <string name="backup_skip">छिपी हुई फ़ाइलें और सिंक किए गए फ़ोल्डर शामिल नहीं हैं।</string>
+</resources>

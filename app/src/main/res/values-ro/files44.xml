@@ -1,0 +1,12 @@
+<resources>
+  <string name="only_in">Doar în %1$s</string>
+  <string name="date_from">De la</string>
+  <string name="date_until">Până la (inclusiv)</string>
+  <string name="minimum_size">Minim</string>
+  <string name="maximum_size">Maxim</string>
+  <string name="download_inbox">Descărcări noi</string>
+  <string name="not_available">Lipsește sau a fost modificat</string>
+  <string name="fetch_on_return">Preia la reconectare</string>
+  <string name="picker_snapshot">Doar fișierele din lista curentă sunt partajate și pot fi doar citite. Dezactivează această opțiune pentru a revoca accesul.</string>
+  <string name="workspace_shelf">Raft separat pentru acest spațiu de lucru</string>
+</resources>
