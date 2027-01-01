@@ -49,6 +49,7 @@ internal enum class Command(val key: Int, val title: Int, val label: String, val
 @Composable
 internal fun Shortcuts(handle: (Command) -> Boolean) {
   val window = LocalActivity.current?.window ?: return
+  val keys = remember(window) { Bindings(window.context) }
   val latest by rememberUpdatedState(handle)
   LifecycleResumeEffect(window) {
     val previous = window.callback
@@ -60,7 +61,7 @@ internal fun Shortcuts(handle: (Command) -> Boolean) {
           if (!event.isCanceled && latest(Command.Peek)) return true
         }
         if (event.action == ACTION_DOWN && event.repeatCount == 0) {
-          val command = Command.entries.firstOrNull { it.key == event.keyCode && event.hasModifiers(it.modifiers) }
+          val command = keys.match(event)
           if (command != null && latest(command)) {
             if (command == Command.Peek) previewed = event.downTime
             return true
@@ -85,7 +86,7 @@ internal fun KeyboardHelp(dismiss: () -> Unit) {
         Text(keys, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
       }
     }
-    Command.entries.forEach { shortcut(it.title, it.label) }
+    BindingsList()
     HorizontalDivider(Modifier.padding(vertical = 8.dp))
     shortcut(R.string.editor_save, "Ctrl + S")
     shortcut(R.string.editor_jump, "Ctrl + G")
