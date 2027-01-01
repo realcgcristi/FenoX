@@ -145,7 +145,7 @@ class Remote(
     }
   }
 
-  internal fun stream(path: List<String>, offset: Long): RemoteRead {
+  internal fun stream(path: List<String>, offset: Long, revision: String? = null): RemoteRead {
     require(streams && path.isNotEmpty() && path.all(::valid) && offset >= 0)
     val read = RemoteRead()
     try {
@@ -175,6 +175,7 @@ class Remote(
         }
       } else {
         val request = dav(path).header("Accept-Encoding", "identity")
+        if (revision != null) request.header("If-Match", revision)
         if (offset > 0) request.header("Range", "bytes=$offset-")
         read.accept(http.newCall(request.build()).execute(), offset)
       }

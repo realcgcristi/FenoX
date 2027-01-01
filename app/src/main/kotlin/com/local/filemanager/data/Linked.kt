@@ -141,7 +141,7 @@ internal fun <T> Location.read(context: Context, item: LinkedItem, block: (Input
       check(entry.uri.authority == folder.authority && DocumentsContract.getTreeDocumentId(entry.uri) == tree)
       checkNotNull(context.contentResolver.openInputStream(entry.uri)).use(block)
     }
-    is Location.Server -> client.stream(path + item.name, 0).use { read ->
+    is Location.Server -> client.stream(path + item.name, 0, item.remote?.revision).use { read ->
       check(read.end < 0 || read.size == read.end)
       check(item.bytes < 0 || read.size < 0 || item.bytes == read.size)
       block(read.input)

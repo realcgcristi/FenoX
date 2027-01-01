@@ -36,6 +36,8 @@ internal data class NasPair(
   val last: Long = 0L, val copied: Int = 0, val pending: Int = 0, val failed: Boolean = false, val reviewed: Boolean = false,
 ) {
   val target get() = address.trimEnd('/') + "/" + path.joinToString("/")
+  val site get() = MessageDigest.getInstance("SHA-256")
+    .digest(JSONArray(path).put(address).put(user).toString().toByteArray()).encoded()
   fun matches(server: Location.Server) =
     address == server.client.address && path == server.path && user == server.client.account()
   fun place() = ConnectedPlace(id, "NAS", address, path, login = login)
@@ -74,6 +76,8 @@ internal class Nas private constructor(private val context: Context) {
         id TEXT PRIMARY KEY, local TEXT, serial TEXT, address TEXT, path TEXT, account TEXT, hours INTEGER,
         automatic INTEGER, charging INTEGER, login TEXT, last INTEGER, copied INTEGER, pending INTEGER,
         failed INTEGER, reviewed INTEGER, UNIQUE(local,address,path,account))""")
+      execSQL("""CREATE TABLE IF NOT EXISTS scans (
+        site TEXT, path TEXT, version TEXT, hash TEXT, saved INTEGER, PRIMARY KEY(site,path))""")
       execSQL("CREATE TABLE IF NOT EXISTS matches (pair TEXT, path TEXT, hash TEXT, PRIMARY KEY(pair,path))")
     }
   }
@@ -166,18 +170,18 @@ internal class Nas private constructor(private val context: Context) {
   fun stop(pair: NasPair, forget: Boolean) {
     if (forget) db.transaction(exclusive = false) {
       delete("matches", "pair=?", arrayOf(pair.id))
+      delete("scans", "site=?", arrayOf(pair.site))
       delete("pairs", "id=?", arrayOf(pair.id))
     } else db.execSQL("UPDATE pairs SET hours=0, automatic=0, login='' WHERE id=?", arrayOf(pair.id))
     changes.update { it + 1 }
     work.cancelUniqueWork("nas/" + pair.id).result.get()
   }
 
-  private suspend fun hash(location: Location, item: LinkedItem): String {
+  private suspend fun hash(location: Location, item: LinkedItem, buffer: ByteArray = ByteArray(128 * 1024)): String {
     val job = currentCoroutineContext()
     val digest = MessageDigest.getInstance("SHA-256")
     var bytes = 0L
     location.read(context, item) { stream ->
-      val buffer = ByteArray(128 * 1024)
       while (true) {
         job.ensureActive()
         val n = stream.read(buffer)
@@ -188,58 +192,122 @@ internal class Nas private constructor(private val context: Context) {
       }
     }
     check(item.bytes < 0 || item.bytes == bytes)
+    if (location is Location.Local) location.current(context, item)
     return digest.digest().encoded()
   }
 
-  suspend fun preview(folder: File, server: Location.Server, progress: (String) -> Unit): NasPlan = mutex.withLock {
+  suspend fun preview(folder: File, server: Location.Server, full: Boolean = false,
+    progress: (String) -> Unit,
+  ): NasPlan = mutex.withLock {
     check(server.client.streams && server.writable)
     val serial = identity(folder)
     val pair = pairs().firstOrNull { it.matches(server) && it.local == folder.path }
       ?: NasPair(UUID.randomUUID().toString(), folder.path, serial, server.client.address, server.path, server.client.account())
     check(pair.identity == serial)
-    val old = db.rawQuery("SELECT path,hash FROM matches WHERE pair=?", arrayOf(pair.id)).use { rows ->
-      buildMap { while (rows.moveToNext()) put(rows.getString(0), rows.getString(1)) }
-    }
     val job = currentCoroutineContext()
     val matched = mutableMapOf<String, String>()
     val rows = mutableListOf<NasChange>()
-    var total = 0
-    fun children(location: Location?): Map<String, LinkedItem> {
+    val buffer = ByteArray(128 * 1024)
+    // only strong webdav etags can stand in for a fresh read
+    val reusable = server.client.address.startsWith("https:", true)
+    val site = pair.site
+    val pending = mutableMapOf<String, Pair<String, String>>()
+    val now = System.currentTimeMillis()
+    db.delete("scans", "saved < ?", arrayOf((now - 604_800_000L).toString()))
+    fun checkpoint() {
+      if (pending.isEmpty()) return
+      db.transaction(exclusive = false) {
+        db.compileStatement("INSERT OR REPLACE INTO scans VALUES(?,?,?,?,?)").use { insert ->
+          for ((name, value) in pending) {
+            insert.bindString(1, site)
+            insert.bindString(2, name)
+            insert.bindString(3, value.first)
+            insert.bindString(4, value.second)
+            insert.bindLong(5, now)
+            insert.executeInsert()
+          }
+        }
+      }
+      pending.clear()
+    }
+    var tick = 0L
+    fun children(location: Location?): List<LinkedItem> {
       val items = location?.listing(context, false)?.items.orEmpty().filterNot { previous.matches(it.name) }
-      val map = items.associateBy { it.name.lowercase() }
-      check(map.size == items.size)
-      return map
+        .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
+      for (i in 1 until items.size) check(!items[i].name.equals(items[i - 1].name, true))
+      return items
+    }
+    fun merge(first: List<LinkedItem>, second: List<LinkedItem>) = sequence<Pair<LinkedItem?, LinkedItem?>> {
+      var i = 0
+      var j = 0
+      while (i < first.size || j < second.size) {
+        val a = first.getOrNull(i)
+        val b = second.getOrNull(j)
+        val order = when {
+          b == null -> -1
+          a == null -> 1
+          else -> a.name.compareTo(b.name, true)
+        }
+        yield((if (order <= 0) first[i++] else null) to (if (order >= 0) second[j++] else null))
+      }
     }
     suspend fun visit(a: Location?, b: Location?, parent: String, depth: Int) {
       job.ensureActive()
       require(depth < 75)
-      val first = children(a)
-      val second = children(b)
-      for (key in first.keys + second.keys) {
+      for (page in merge(children(a), children(b)).chunked(256)) {
         job.ensureActive()
-        val local = first[key]
-        val remote = second[key]
-        val file = checkNotNull(local ?: remote)
-        require(++total <= 25000 && FileOperations.isValidName(file.name))
-        val name = parent + file.name
-        progress(name)
-        val before = old[name]
-        val blocked = local != null && remote != null && (local.name != remote.name || local.folder != remote.folder)
-        if (blocked) {
-          rows.add(NasChange(name, local, remote, null, null, before, true))
-        } else if (file.folder) {
-          val start = rows.size
-          visit(local?.let { a?.child(it) }, remote?.let { b?.child(it) }, "$name/", depth + 1)
-          if (start == rows.size && (local == null || remote == null)) rows.add(NasChange(name, local, remote, null, null, before, false))
-        } else {
-          val left = local?.let { hash(checkNotNull(a), it) }
-          val right = remote?.let { hash(checkNotNull(b), it) }
-          if (left != null && left == right) matched[name] = left
-          else rows.add(NasChange(name, local, remote, left, right, before, false))
+        val names = page.map { parent + checkNotNull(it.first ?: it.second).name }
+        val slots = names.joinToString(",") { "?" }
+        val old = db.rawQuery("SELECT path,hash FROM matches WHERE pair=? AND path IN ($slots)",
+          (listOf(pair.id) + names).toTypedArray()).use { history ->
+          buildMap { while (history.moveToNext()) put(history.getString(0), history.getString(1)) }
+        }
+        val saved = if (!reusable || full) emptyMap() else db.rawQuery(
+          "SELECT path,version,hash FROM scans WHERE site=? AND path IN ($slots)",
+          (listOf(site) + names).toTypedArray()).use { data ->
+          buildMap { while (data.moveToNext()) put(data.getString(0), data.getString(1) to data.getString(2)) }
+        }
+        for ((i, entry) in page.withIndex()) {
+          job.ensureActive()
+          val (local, remote) = entry
+          val file = checkNotNull(local ?: remote)
+          require(FileOperations.isValidName(file.name))
+          val name = names[i]
+          val time = android.os.SystemClock.elapsedRealtime()
+          if (time - tick > 120L) {
+            progress(name)
+            tick = time
+          }
+          val before = old[name]
+          val blocked = local != null && remote != null && (local.name != remote.name || local.folder != remote.folder)
+          if (blocked) {
+            rows.add(NasChange(name, local, remote, null, null, before, true))
+          } else if (file.folder) {
+            val start = rows.size
+            visit(local?.let { a?.child(it) }, remote?.let { b?.child(it) }, "$name/", depth + 1)
+            if (start == rows.size && (local == null || remote == null)) rows.add(NasChange(name, local, remote, null, null, before, false))
+          } else if (!full && (local == null || remote == null)) {
+            rows.add(NasChange(name, local, remote, null, null, before, false))
+          } else {
+            val left = local?.let { hash(checkNotNull(a), it, buffer) }
+            val right = remote?.let { item ->
+              val version = item.remote?.revision?.takeIf { reusable }?.let { tag -> "${item.bytes}:$tag" }
+              saved[name]?.takeIf { it.first == version }?.second ?: hash(checkNotNull(b), item, buffer).also {
+                if (version != null) pending[name] = version to it
+              }
+            }
+            if (left != null && left == right) matched[name] = left
+            else rows.add(NasChange(name, local, remote, left, right, before, false))
+          }
+          if (pending.size >= 32) checkpoint()
         }
       }
     }
-    visit(Location.Local(folder), server, "", 0)
+    try {
+      visit(Location.Local(folder), server, "", 0)
+    } finally {
+      checkpoint()
+    }
     NasPlan(pair, server, rows, matched)
   }
 
@@ -268,8 +336,9 @@ internal class Nas private constructor(private val context: Context) {
     val file = File(local.directory, row.relative)
     check(file.canonicalFile == file && file.startsWith(local.directory) && !TransferService.inUse(file.path))
     from.current(context, source)
-    val expected = if (upload) row.left else row.right
-    if (!source.folder) check(hash(from, source) == expected)
+    val expected = if (source.folder) null else hash(from, source)
+    val preview = if (upload) row.left else row.right
+    if (previous != null || preview != null) check(expected == preview)
     val existing = to.listing(context).items.filter { it.name.equals(source.name, true) }
     check(existing == listOfNotNull(previous))
     if (source.folder) {

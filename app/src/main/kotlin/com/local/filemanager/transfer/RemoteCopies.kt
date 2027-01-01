@@ -163,7 +163,7 @@ internal class RemoteCopies(context: Context, private val source: Location.Serve
           progress(offset)
           if (offset > 0 && offset == item.size && ranges) break
           val start = if (ranges) offset else 0
-          client.stream(path, start).use { read ->
+          client.stream(path, start, item.revision).use { read ->
             check(read.size < 0 || read.size == item.size)
             if (start < offset) {
               try {
