@@ -53,13 +53,17 @@ private fun Uri.belongs(uuid: String?): Boolean =
     uuid != null && DocumentsContract.getTreeDocumentId(this).substringBefore(':').equals(uuid, true)
 
 private fun Context.drives(): List<Drive> {
-  val volumes = getSystemService(StorageManager::class.java)?.storageVolumes.orEmpty()
+  val manager = getSystemService(StorageManager::class.java) ?: return emptyList()
+  val volumes = manager.storageVolumes
   val grants = contentResolver.persistedUriPermissions.filter { it.isReadPermission }.sortedByDescending { it.persistedTime }
   return volumes.mapNotNull { volume ->
     if (volume.isPrimary || !volume.isRemovable) return@mapNotNull null
     val readOnly = volume.state == Environment.MEDIA_MOUNTED_READ_ONLY
     if (!readOnly && volume.state != Environment.MEDIA_MOUNTED) return@mapNotNull null
-    val directory = if (Build.VERSION.SDK_INT >= 30) volume.directory else null
+    val directory = if (Build.VERSION.SDK_INT >= 30) volume.directory
+    else volume.uuid?.let { id ->
+      getExternalFilesDirs(null).firstOrNull { it != null && manager.getStorageVolume(it)?.uuid.equals(id, true) }
+    }
     val free = directory?.takeIf { it.totalSpace > 0 }?.usableSpace
     val tree = grants.firstOrNull { grant ->
       val uri = grant.uri

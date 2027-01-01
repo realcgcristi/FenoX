@@ -44,7 +44,7 @@ class AnalysisStats(
 
 class StorageAnalyzer(private val context: Context) {
   suspend fun analyze(root: File, hidden: Boolean, storage: StorageInfo, progress: (Int) -> Unit): AnalysisStats {
-    val (files, skipped, skips) = scan(root, hidden, ::categoryFor, progress)
+    val (files, skipped, skips) = scan(root, hidden, ::categoryFor, progress, null, SettingsStore.get(context).omissions.value)
     val job = currentCoroutineContext()
     val sizes = LongArray(AnalysisCategory.entries.size)
     val counts = IntArray(AnalysisCategory.entries.size)

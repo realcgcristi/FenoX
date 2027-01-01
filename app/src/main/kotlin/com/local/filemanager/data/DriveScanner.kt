@@ -27,6 +27,40 @@ internal data class DriveMatches(
   val offline: Set<String> = emptySet(), val count: Int = found.size,
 )
 
+private class Catalog(context: Context) : java.io.Closeable {
+  private val store = File.createTempFile("catalog", null, context.cacheDir).let { file ->
+    val handle = java.io.RandomAccessFile(file, "rw")
+    if (!file.delete()) {
+      handle.close()
+      throw java.io.IOException()
+    }
+    handle
+  }
+  private val output = java.io.DataOutputStream(java.nio.channels.Channels.newOutputStream(store.channel).buffered(65536))
+  private var size = 0
+
+  fun append(file: StorageItem) {
+    output.writeUTF(file.path)
+    output.writeLong(if (file.folder) -1 else file.bytes)
+    output.writeLong(file.modified)
+    output.writeUTF(file.identity.orEmpty())
+    size++
+  }
+
+  fun rows(): Sequence<IndexRow> = sequence {
+    output.flush()
+    store.seek(0)
+    val input = java.io.DataInputStream(java.nio.channels.Channels.newInputStream(store.channel).buffered(65536))
+    repeat(size) {
+      val path = input.readUTF()
+      val bytes = input.readLong()
+      yield(IndexRow(path, bytes.coerceAtLeast(0), input.readLong(), bytes < 0, input.readUTF().ifEmpty { null }))
+    }
+  }
+
+  override fun close() = store.close()
+}
+
 internal object DriveScanner {
   private const val storage = "com.android.externalstorage.documents"
 
@@ -117,6 +151,7 @@ internal object DriveScanner {
         }
         try {
           val repository = FileRepository(context)
+          val config = SettingsStore.get(context)
           if (names && drive.indexed != null) {
             val early = FindIndex.early(context, repository.root, query, filters).map { file ->
               DriveHit(drive.label, file.path, Location.Local(File(file.path.substringBeforeLast('/'))),
@@ -124,25 +159,29 @@ internal object DriveScanner {
             }
             if (early.isNotEmpty()) update(DriveMatches(found = early))
           }
-          val (files, partial, missing) = com.local.filemanager.data.scan(repository.root, hidden, StorageAnalyzer(context)::categoryFor) {
-            checked = it
+          val indexing = ticket != null && plan.local && (catalog || drive.indexed == null)
+          val stream = if (indexing) runCatching { Catalog(context) }.getOrNull() else null
+          if (indexing && stream == null && catalog) skip(drive.label, R.string.growth_incomplete)
+          stream.use { spool ->
+            var ready = spool != null
+            val (_, partial, missing) = com.local.filemanager.data.scan(repository.root, hidden,
+              StorageAnalyzer(context)::categoryFor, { report() }, { file ->
+              checked++
+              if (ready && spool != null) try { spool.append(file) } catch (_: java.io.IOException) { ready = false }
+              if (!config.omitted(file.path) && filters?.accepts(file.path, file.folder, file.bytes, file.modified) != false) {
+                if (names && file.name.contains(query, true)) result += DriveHit(drive.label, file.path,
+                  Location.Local(File(file.parent)), file.name, file.folder, file.bytes, modified = file.modified)
+                deep?.collect(drive.label, file)
+              }
+              if (checked % 128 == 0) report()
+            }, config.omissions.value)
+            for ((path, reason) in missing) skip(path, reason)
             report()
+            if (spool != null && !partial && ready) runCatching {
+              FindIndex.save(context, ticket, FindIndex.local, "", spool.rows())
+            }.onFailure { if (catalog) skip(drive.label, R.string.growth_incomplete) }
+            else if (indexing && catalog) skip(drive.label, R.string.growth_incomplete)
           }
-          checked = files.size
-          for ((path, reason) in missing) skip(path, reason)
-          for (file in files) {
-            job.ensureActive()
-            if (filters?.accepts(file.path, file.folder, file.bytes, file.modified) == false) continue
-            if (names && file.name.contains(query, true)) result += DriveHit(drive.label, file.path,
-              Location.Local(File(file.parent)), file.name, file.folder, file.bytes, modified = file.modified)
-            deep?.collect(drive.label, file)
-          }
-          report()
-          if (!partial && (catalog || drive.indexed == null)) runCatching {
-            FindIndex.save(context, ticket, FindIndex.local, "", files.asSequence().map {
-              IndexRow(it.path, it.bytes, it.modified, it.folder, it.identity)
-            })
-          }.onFailure { if (catalog) skip(drive.label, R.string.growth_incomplete) }
           job.ensureActive()
         } catch (cancelled: CancellationException) {
           throw cancelled
@@ -221,9 +260,9 @@ internal object DriveScanner {
       report()
     }
     if (deep != null) {
-      val named = result.indices.associateBy { result[it].location to result[it].focus }
+      val named = result.indices.associateBy { result[it].location to result[it].focus }.toMutableMap()
       deep.search({ hit ->
-        val index = named[hit.location to hit.focus]
+        val index = named.remove(hit.location to hit.focus)
         if (index == null) result += hit else result[index] = hit
         report()
       }, ::skip, ::report)

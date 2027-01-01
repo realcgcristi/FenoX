@@ -39,6 +39,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
 import com.local.filemanager.data.*
 import com.local.filemanager.transfer.archiveDrive
+import com.local.filemanager.transfer.serial
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.*
 import kotlinx.coroutines.CancellationException
@@ -77,7 +78,12 @@ internal fun RememberLocation(location: Location, title: String, pin: Boolean = 
   val entries by produceState<List<ConnectedPlace>?>(null) {
     value = withContext(Dispatchers.IO) { ConnectedPlaces.all(context) }
   }
-  val current = entries?.firstOrNull { it.matches(location) }
+  val match = entries?.firstOrNull { it.matches(location) }
+  val older = if (pin && location is Location.Server && match == null) entries.orEmpty().filter {
+    it.owner.isEmpty() && it.address == location.client.address && it.path == location.path
+  } else emptyList()
+  var linked by remember(location) { mutableStateOf<ConnectedPlace?>(null) }
+  val current = match ?: linked
   var name by remember(current) { mutableStateOf(current?.name ?: title.take(96)) }
   var budget by remember(current) { mutableStateOf((current?.limit ?: 256).toString()) }
   var hours by remember(current) { mutableIntStateOf(current?.hours ?: 0) }
@@ -102,7 +108,8 @@ internal fun RememberLocation(location: Location, title: String, pin: Boolean = 
           val place = when {
             current == null -> ConnectedPlace.from(label, location)
             location is Location.Device -> current.copy(name = label, path = location.trail.map { it.toString() })
-            else -> current.copy(name = label)
+            location is Location.Server -> current.copy(name = label, owner = location.client.account.serial())
+            else -> error("local")
           }
           if (pin) {
             val login = if (hours > 0 && location is Location.Server) location.client.offline(place) else ""
@@ -146,6 +153,11 @@ internal fun RememberLocation(location: Location, title: String, pin: Boolean = 
           Text(stringResource(R.string.connected_folder) + " · /" + location.path.joinToString("/"),
             style = MaterialTheme.typography.bodySmall)
           if (!pin || hours == 0) Text(stringResource(R.string.connected_bookmark), style = MaterialTheme.typography.bodySmall)
+          if (older.isNotEmpty()) {
+            Text(stringResource(R.string.offline_relink), style = MaterialTheme.typography.bodySmall)
+            for (place in older) ScopeButton(linked == place, { linked = place.takeUnless { linked == it } },
+              enabled = !busy, label = { Text(place.name) })
+          }
         }
         if (pin) {
           if (hours == 0) Text(stringResource(R.string.connected_offline_hint), style = MaterialTheme.typography.bodyMedium)
@@ -273,7 +285,7 @@ private fun PlaceLine(item: ConnectedPlace, select: (ConnectedPlace) -> Unit) {
           runCatching {
             synchronized(ConnectedPlaces) {
               val saved = ConnectedPlaces.all(context).first { it.id == item.id && it.pinned }
-              ConnectedPlaces.save(context, saved.copy(hours = 0, login = "", failed = false))
+              ConnectedPlaces.save(context, saved.copy(hours = 0, login = "", failed = false, reason = ""))
             }
           }.isSuccess
         }
@@ -314,7 +326,7 @@ private fun PlaceLine(item: ConnectedPlace, select: (ConnectedPlace) -> Unit) {
           val removed = withContext(Dispatchers.IO) {
             runCatching {
               if (item.pinned) ConnectedPlaces.save(context, item.copy(snapshot = "", bytes = 0, updated = 0,
-                hours = 0, login = "", failed = false, review = null), expected = item)
+                hours = 0, login = "", failed = false, reason = "", review = null), expected = item)
               else ConnectedPlaces.save(context, item, remove = true)
             }.isSuccess
           }
@@ -328,6 +340,7 @@ private fun PlaceLine(item: ConnectedPlace, select: (ConnectedPlace) -> Unit) {
 @Composable
 internal fun ServerPlaces(state: Connection) {
   NasSchedules { pair -> state.choose(pair.place()) }
+  OfflineFolders(state)
   val context = LocalContext.current
   val revision by ConnectedPlaces.revision.collectAsStateWithLifecycle()
   val entries by produceState(emptyList<ConnectedPlace>(), revision) {
@@ -349,6 +362,52 @@ internal fun ServerPlaces(state: Connection) {
 }
 
 @Composable
+private fun OfflineFolders(state: Connection) {
+  val context = LocalContext.current
+  val revision by ConnectedPlaces.revision.collectAsStateWithLifecycle()
+  val scope = rememberCoroutineScope()
+  var expanded by remember { mutableStateOf(false) }
+  var active by remember { mutableStateOf<String?>(null) }
+  var cached by remember { mutableStateOf<Location?>(null) }
+  val places by produceState(emptyList<ConnectedPlace>(), revision) {
+    value = withContext(Dispatchers.IO) { ConnectedPlaces.all(context).filter { it.pinned } }
+  }
+  if (places.isEmpty()) return
+  val free by produceState(0L, revision, active) {
+    value = withContext(Dispatchers.IO) { context.noBackupFilesDir.usableSpace }
+  }
+  cached?.let { ConnectedFiles(it, choose = false) { cached = null } }
+  PearlButton({ expanded = !expanded }, Modifier.fillMaxWidth().crystal()) {
+    Icon(Icons.Rounded.OfflinePin, null)
+    Text(stringResource(R.string.offline_manage) + " · " + formatSize(places.sumOf { it.bytes }),
+      Modifier.padding(horizontal = 8.dp))
+    Icon(Icons.Rounded.ArrowDropDown, null)
+  }
+  if (!expanded) return
+  Text(stringResource(R.string.analysis_free_space, formatSize(free)))
+  val available = places.filter { !it.server || it.owner.isNotEmpty() && it.login.isNotEmpty() }
+  if (available.isNotEmpty()) BorderButton({
+    scope.launch {
+      try {
+        for (place in available) {
+          active = place.name
+          withContext(Dispatchers.IO) { Offline.refresh(context, place) }
+        }
+      } catch (cancelled: CancellationException) {
+        throw cancelled
+      } catch (_: Exception) {
+        Toast.makeText(context, R.string.connected_offline_error, Toast.LENGTH_SHORT).show()
+      } finally { active = null }
+    }
+  }, enabled = active == null) { Text(active ?: stringResource(R.string.offline_all)) }
+  if (active != null) LoadingBar(Modifier.fillMaxWidth())
+  for (item in places) key(item.id) {
+    PlaceLine(item) { if (it.server) state.choose(it) else cached = it.device() }
+    OfflineButton(item) { cached = it }
+  }
+}
+
+@Composable
 private fun OfflineButton(place: ConnectedPlace, open: (Location.Local) -> Unit) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -363,7 +422,19 @@ private fun OfflineButton(place: ConnectedPlace, open: (Location.Local) -> Unit)
     Column(Modifier.padding(start = 8.dp)) {
       Text(stringResource(R.string.connected_saved) + " · " + formatSize(place.bytes))
       if (place.hours > 0) Text(stringResource(if (place.hours == 1) R.string.sync_hourly else R.string.sync_daily))
-      if (place.failed) Text(stringResource(R.string.connected_offline_error), color = MaterialTheme.colorScheme.error)
+      val problem = when {
+        place.server && place.owner.isEmpty() -> R.string.offline_account
+        !place.failed -> null
+        place.reason == "network" -> R.string.remote_local
+        place.reason == "connection" -> R.string.remote_unreachable
+        place.reason == "login" -> R.string.remote_credentials
+        place.reason == "provider" -> R.string.provider_unavailable
+        place.reason == "limit" -> R.string.connected_limit
+        place.reason == "space" -> R.string.archive_space
+        else -> R.string.connected_offline_error
+      }
+      if (problem != null) Text(stringResource(problem) + if (problem == R.string.connected_limit) " · " + place.limit else "",
+        color = MaterialTheme.colorScheme.error)
       place.review?.let { Missing(it) }
       Text(formatDate(place.updated) + if (stale) " · " + stringResource(R.string.connected_stale) else "",
         style = MaterialTheme.typography.bodySmall)
@@ -412,7 +483,8 @@ internal fun LocationPicker(
       text = {
         Column {
           state.message?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
-          if (state.busy) LoadingBar(Modifier.fillMaxWidth()) else Login(state, workspace = true, storage = backup || reconnect != null) {
+          if (state.busy) LoadingBar(Modifier.fillMaxWidth()) else Login(state, workspace = true,
+            storage = backup || reconnect?.address?.startsWith("cloud:", true) == false) {
             open(it, it.folder.lastPathSegment.orEmpty())
           }
         }

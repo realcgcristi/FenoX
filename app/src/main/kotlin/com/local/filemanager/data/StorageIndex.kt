@@ -49,14 +49,21 @@ internal class StorageRows(val items: List<StorageItem>) : AbstractList<FileEntr
 }
 
 internal suspend fun scan(
+  root: File, hidden: Boolean, category: (String) -> AnalysisCategory, progress: (Int) -> Unit,
+) = scan(root, hidden, category, progress, null)
+
+internal suspend fun scan(
   root: File,
   hidden: Boolean,
   category: (String) -> AnalysisCategory,
   progress: (Int) -> Unit,
+  visitor: ((StorageItem) -> Unit)?,
+  omitted: Set<String> = emptySet(),
 ): Triple<List<StorageItem>, Boolean, Map<String, Int>> {
   val job = currentCoroutineContext()
   val volume = Os.lstat(root.path).st_dev
   val files = ArrayList<StorageItem>()
+  var count = 0
   val pending = ArrayDeque<File>()
   val folders = HashMap<String, StorageItem>()
   var next = SystemClock.elapsedRealtime() + 400L
@@ -84,7 +91,7 @@ internal suspend fun scan(
         continue
       }
       val child = File(dir, name)
-      if (FileOperations.staging(child.path) || (dir == root && Trash.reserved(child.path))) continue
+      if (child.path in omitted || FileOperations.staging(child.path) || (dir == root && Trash.reserved(child.path))) continue
       val stat = runCatching { Os.lstat(child.path) }.getOrNull()
       if (stat == null || stat.st_dev != volume) {
         skipped = true
@@ -94,13 +101,14 @@ internal suspend fun scan(
       val folder = OsConstants.S_ISDIR(stat.st_mode)
       if (!folder && !OsConstants.S_ISREG(stat.st_mode)) continue
       val item = StorageItem(dir.path, name, if (folder) null else category(name), stat)
-      files.add(item)
+      count++
+      if (visitor == null) files.add(item) else visitor(item)
       if (folder) {
-        folders[child.path] = item
+        if (visitor == null) folders[child.path] = item
         pending.addLast(child)
       }
-      if (files.size % 128 == 0 && SystemClock.elapsedRealtime() >= next) {
-        progress(files.size)
+      if (count % 128 == 0 && SystemClock.elapsedRealtime() >= next) {
+        progress(count)
         next = SystemClock.elapsedRealtime() + 400L
       }
     }
