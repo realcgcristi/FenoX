@@ -73,6 +73,11 @@ internal fun DocumentTool(file: File, reveal: ((String) -> Unit)?, close: () -> 
 @Composable
 internal fun DocumentReader(path: String, back: () -> Unit) {
   BackHandler(onBack = back)
+  val file = remember(path) { File(path) }
+  when (file.extension.lowercase()) {
+    in specimens -> return Specimen(file, back)
+    in markupPages -> return Website(file, back)
+  }
   var book by remember(path) { mutableStateOf<Publication?>(null) }
   var error by remember(path) { mutableIntStateOf(0) }
   LaunchedEffect(path) {

@@ -109,3 +109,72 @@ internal fun Specimen(file: File, back: () -> Unit) {
     }
   }
 }
+
+private class LocalWebsite(private val root: File) : WebViewClient() {
+  override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
+
+  override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
+    val uri = request.url
+    val fallback = WebResourceResponse("text/plain", "UTF-8", ByteArrayInputStream(ByteArray(0)))
+    if (uri.scheme != "https" || uri.host != "appassets.androidplatform.net" || request.method != "GET" ||
+      request.isForMainFrame || uri.pathSegments.isEmpty() || uri.pathSegments.any { it.startsWith('.') || '/' in it }) return fallback
+    return runCatching {
+      val file = File(root, uri.pathSegments.joinToString("/"))
+      val type = when (file.extension.lowercase()) {
+        "css" -> "text/css"
+        "jpeg", "jpg" -> "image/jpeg"
+        "png", "gif", "webp" -> "image/" + file.extension.lowercase()
+        "woff", "woff2", "ttf", "otf" -> "font/" + file.extension.lowercase()
+        else -> return fallback
+      }
+      if (!file.startsWith(root) || file.canonicalFile != file || !file.isFile || file.length() > 8 * 1024 * 1024) return fallback
+      WebResourceResponse(type, if (type == "text/css") "UTF-8" else null, file.inputStream())
+    }.getOrDefault(fallback)
+  }
+}
+
+@Composable
+internal fun Website(file: File, back: () -> Unit) {
+  var edit by remember(file) { mutableStateOf(false) }
+  BackHandler(enabled = edit) { edit = false }
+  if (edit) return Editor(file.path, onBack = { edit = false })
+  var html by remember(file) { mutableStateOf<String?>(null) }
+  var failed by remember(file) { mutableStateOf(false) }
+  LaunchedEffect(file) {
+    try {
+      html = withContext(documentWork) {
+        bound(file.length() in 0L..4L * 1024 * 1024)
+        check(file.canonicalFile == file)
+        val bytes = ByteArray(file.length().toInt())
+        DataInputStream(file.inputStream()).use { it.readFully(bytes) }
+        val rules = "default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'"
+        "<meta http-equiv=\"Content-Security-Policy\" content=\"$rules\">" + String(bytes, Charsets.UTF_8)
+      }
+    } catch (e: CancellationException) { throw e }
+    catch (_: Exception) { failed = true }
+  }
+  Column(Modifier.fillMaxSize().navigationBarsPadding()) {
+    DocumentHeader(file.name, back) {
+      ToolButton({ edit = true }) { Icon(Icons.Rounded.Edit, stringResource(R.string.luna_edit)) }
+    }
+    val content = html
+    if (failed) Text(stringResource(R.string.viewer_failed), Modifier.padding(14.dp))
+    else if (content == null) Spinner()
+    else AndroidView(factory = { context ->
+      WebView(context).apply {
+        outlineProvider = android.view.ViewOutlineProvider.BOUNDS
+        clipToOutline = true
+        settings.javaScriptEnabled = false
+        settings.allowContentAccess = false
+        settings.allowFileAccess = false
+        settings.blockNetworkLoads = true
+        settings.cacheMode = WebSettings.LOAD_NO_CACHE
+        settings.builtInZoomControls = true
+        settings.displayZoomControls = false
+        setDownloadListener { _, _, _, _, _ -> }
+        webViewClient = LocalWebsite(checkNotNull(file.parentFile))
+        loadDataWithBaseURL("https://appassets.androidplatform.net/", content, "text/html", "UTF-8", null)
+      }
+    }, modifier = Modifier.fillMaxSize().clipToBounds(), onRelease = { it.stopLoading(); it.destroy() })
+  }
+}
