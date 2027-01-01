@@ -56,6 +56,7 @@ internal fun Tools(entries: List<FileEntry>, dismiss: () -> Unit) {
   if (entries.isEmpty()) return
   val show = LocalPanel.current
   val reveal = LocalReveal.current
+  FileActivity(entries, dismiss)
   SelectionActions(entries, dismiss)
   MediaActions(entries, dismiss)
   if (entries.any { it.isDirectory }) return

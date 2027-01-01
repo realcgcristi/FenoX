@@ -136,14 +136,15 @@ internal fun PickerSwitch(key: String, name: String, paths: () -> List<String>) 
 }
 
 @Composable
-internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> Unit) {
-  val app = LocalContext.current.applicationContext
+internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> Unit, temporary: Temporary? = null) {
+  val context = LocalContext.current
+  val app = context.applicationContext
   val scope = rememberCoroutineScope()
   val store = remember { app.getSharedPreferences("shelf", Context.MODE_PRIVATE) }
   val workspace = Shelves.current(app)
   var linked by remember { mutableStateOf(store.getBoolean("linked", false)) }
-  val key = Shelves.key(workspace.takeIf { linked }.orEmpty())
-  val title = stringResource(R.string.shelf_title) + if (linked) " · $workspace" else ""
+  val key = temporary?.name ?: Shelves.key(workspace.takeIf { linked }.orEmpty())
+  val title = temporary?.name ?: (stringResource(R.string.shelf_title) + if (linked) " · $workspace" else "")
   var saved by remember(key) { mutableStateOf(emptyMap<String, String>()) }
   var valid by remember(key) { mutableStateOf(emptyMap<String, FileEntry>()) }
   var selected by remember(key) { mutableStateOf(emptySet<String>()) }
@@ -156,7 +157,7 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
     scope.launch {
       try {
         val (all, available) = withContext(Dispatchers.IO) {
-          val values = Shelves.read(app, key).toMutableMap()
+          val values = (temporary?.files ?: Shelves.read(app, key)).toMutableMap()
           if (remove != null) values.remove(remove)
           for (path in additions) {
             require(Shelves.inspect(path) != null)
@@ -166,14 +167,15 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
             ensureActive()
             if (version(File(path)) == values[path]) Shelves.inspect(path) else null
           }.associateBy { it.path }
-          if (remove != null || additions.isNotEmpty() || store.getString(key, "")?.startsWith("[\"") == true) {
+          if (temporary == null && (remove != null || additions.isNotEmpty() || store.getString(key, "")?.startsWith("[\"") == true)) {
             Shelves.save(app, key, values)
           }
           values to files
         }
+        temporary?.files = all
         saved = all
         valid = available
-        selected = (selected + additions).intersect(available.keys)
+        selected = if (temporary != null && additions.isNotEmpty()) available.keys else (selected + additions).intersect(available.keys)
       } catch (e: CancellationException) { throw e }
       catch (_: Exception) { failed = true }
       finally { busy = false }
@@ -181,7 +183,7 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
   }
   LaunchedEffect(key) { update(additions = add) }
   val picks = remember(saved, selected) { saved.keys.filter { it in selected } }
-  fun use(cut: Boolean) {
+  fun use(cut: Boolean, share: Boolean = false) {
     if (busy || picks.isEmpty()) return
     busy = true
     scope.launch {
@@ -190,8 +192,18 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
       }
       busy = false
       if (!ok) { update(); return@launch }
-      rememberCopy(app, picks)
-      if (cut) FileClipboard.cut(picks) else FileClipboard.copy(picks)
+      if (share) {
+        busy = true
+        val intent = withContext(Dispatchers.IO) { FileSharing.buildShareIntent(context, picks.map(::File)) }
+        busy = false
+        if (intent == null || runCatching { context.startActivity(intent) }.isFailure) {
+          android.widget.Toast.makeText(app, R.string.share_failed, android.widget.Toast.LENGTH_SHORT).show()
+          return@launch
+        }
+      } else {
+        if (temporary == null) rememberCopy(app, picks)
+        if (cut) FileClipboard.cut(picks) else FileClipboard.copy(picks)
+      }
       close()
     }
   }
@@ -203,7 +215,14 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
     return
   }
   BrowserSheet(title, close) {
-    if (workspace.isNotEmpty() && add.isEmpty()) {
+    if (temporary == null && add.isEmpty()) {
+      val show = LocalPanel.current
+      Option(R.string.collections_title, Icons.Rounded.LibraryAdd) {
+        close()
+        show { dismiss -> Baskets(emptyList(), reveal, dismiss) }
+      }
+    }
+    if (temporary == null && workspace.isNotEmpty() && add.isEmpty()) {
       Choice(R.string.workspace_shelf, linked) {
         if (!busy) {
           val settings = SettingsStore.get(app)
@@ -218,14 +237,17 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
     }
     if (failed) Detail(stringResource(R.string.storage_failed))
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-    else if (saved.isEmpty()) Detail(stringResource(R.string.shelf_hint))
+    else if (saved.isEmpty()) Detail(stringResource(if (temporary == null) R.string.shelf_hint else R.string.collections_hint))
     else {
       Detail(formatSize(valid.values.filterNot { it.isDirectory }.sumOf { it.sizeBytes }) +
         if (valid.size == saved.size) "" else " · " + stringResource(R.string.not_available) + " (" + (saved.size - valid.size) + ")")
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(picks.size.toString(), Modifier.padding(horizontal = 10.dp), style = MaterialTheme.typography.titleMedium)
         TextButton({ use(false) }, enabled = picks.isNotEmpty()) { Text(stringResource(R.string.action_copy)) }
-        TextButton({ use(true) }, enabled = picks.isNotEmpty()) { Text(stringResource(R.string.action_cut)) }
+        if (temporary == null) TextButton({ use(true) }, enabled = picks.isNotEmpty()) { Text(stringResource(R.string.action_cut)) }
+        else TextButton({ use(false, share = true) }, enabled = picks.isNotEmpty() && picks.none { valid[it]?.isDirectory != false }) {
+          Text(stringResource(R.string.action_share))
+        }
         Spacer(Modifier.weight(1f))
         IconButton({ selected = if (selected.isNotEmpty()) emptySet() else valid.keys }) {
           Icon(Icons.Rounded.SelectAll, stringResource(if (selected.isNotEmpty()) R.string.archive_none else R.string.select_all))
@@ -253,7 +275,7 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
           }
         }
       }
-      PickerSwitch("shelf:$key", title) {
+      if (temporary == null) PickerSwitch("shelf:$key", title) {
         valid.filter { (path, entry) -> !entry.isDirectory && version(File(path)) == saved[path] }.keys.toList()
       }
     }
