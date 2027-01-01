@@ -38,7 +38,7 @@ import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.theme.popup
 import kotlinx.coroutines.CancellationException
 
-internal enum class PdfTool { Select, Links, Open, Print }
+internal enum class PdfTool { Select, Links, Open, Print, Forms, Redact }
 internal class PdfRequest(val page: Int, val tool: PdfTool, val point: Offset? = null)
 
 @Composable
@@ -53,6 +53,12 @@ internal fun PdfActions(reader: Reader, close: () -> Unit) {
     { choose(PdfTool.Select) }, leadingIcon = { Icon(Icons.Rounded.TextFields, null) })
   MenuEntry({ Text(stringResource(R.string.pdf_links)) },
     { choose(PdfTool.Links) }, leadingIcon = { Icon(Icons.Rounded.Link, null) })
+  if (reader.info.file.startsWith(android.os.Environment.getExternalStorageDirectory())) {
+    MenuEntry({ Text(stringResource(R.string.pdf_forms)) },
+      { choose(PdfTool.Forms) }, leadingIcon = { Icon(Icons.Rounded.EditNote, null) })
+    MenuEntry({ Text(stringResource(R.string.pdf_redaction)) },
+      { choose(PdfTool.Redact) }, leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) })
+  }
   MenuEntry({ Text(stringResource(R.string.pdf_print)) },
     { choose(PdfTool.Print) }, leadingIcon = { Icon(Icons.Rounded.Print, null) })
 }
@@ -102,11 +108,18 @@ internal fun BoxScope.PageTools(reader: Reader) {
     links = null
     if (link.page != null) reader.jump(link.page) else website = link.url
   }
+  if (request != null && request.tool in listOf(PdfTool.Forms, PdfTool.Redact)) {
+    val dismiss = { reader.request = null }
+    if (request.tool == PdfTool.Forms) PdfForms(reader.info.file, null, dismiss)
+    else PdfRedaction(reader.info.file, null, dismiss, request.page)
+    return
+  }
   LaunchedEffect(request) {
     if (request == null) return@LaunchedEffect
     reader.selection = null
     try {
       when (request.tool) {
+        PdfTool.Forms, PdfTool.Redact -> Unit
         PdfTool.Select -> {
           val area = reader.info.select(request.page)
           if (area == null) Toast.makeText(context, R.string.ocr_none, Toast.LENGTH_SHORT).show()

@@ -1,0 +1,248 @@
+package com.local.filemanager.ui.viewer
+
+import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.local.filemanager.R
+import com.local.filemanager.data.SignedPdf
+import com.local.filemanager.ui.icons.Icon
+import com.local.filemanager.ui.theme.*
+import java.io.File
+import kotlinx.coroutines.*
+
+@Composable
+internal fun PdfForms(file: File, reveal: ((String) -> Unit)?, close: () -> Unit) {
+  PdfTools(file, true, 0, reveal, close)
+}
+
+@Composable
+internal fun PdfRedaction(file: File, reveal: ((String) -> Unit)?, close: () -> Unit, initial: Int = 0) {
+  PdfTools(file, false, initial, reveal, close)
+}
+
+private fun problem(error: Exception, saving: Boolean): Int = when (error) {
+  is CancellationException -> throw error
+  is SignedPdf -> R.string.pdf_signed
+  is UnsupportedOperationException -> R.string.pdf_unsupported
+  is DocumentLimit -> R.string.document_limit
+  else -> if (saving) R.string.editor_failed else R.string.viewer_failed
+}
+
+@Composable
+private fun PdfTools(file: File, forms: Boolean, initial: Int, reveal: ((String) -> Unit)?, close: () -> Unit) {
+  val context = LocalContext.current.applicationContext
+  val scope = rememberCoroutineScope()
+  var origin by remember(file) { mutableStateOf<PdfOrigin?>(null) }
+  var error by remember(file) { mutableIntStateOf(0) }
+  val changes = remember(file) { mutableStateMapOf<String, List<String>>() }
+  val masks = remember(file) { mutableStateListOf<Concealed>() }
+  var saved by remember(file) { mutableStateOf<File?>(null) }
+  var job by remember(file) { mutableStateOf<Job?>(null) }
+  var progress by remember(file) { mutableIntStateOf(0) }
+  var discard by remember { mutableStateOf(false) }
+  val modified = saved == null && (changes.isNotEmpty() || masks.isNotEmpty())
+  fun dismiss() {
+    when {
+      job != null -> job?.cancel()
+      modified -> discard = true
+      else -> close()
+    }
+  }
+  LaunchedEffect(file) {
+    try {
+      origin = PdfOrigin.open(context, file, forms)
+    } catch (e: Exception) {
+      error = problem(e, false)
+    }
+  }
+  DocumentDialog(::dismiss) {
+    val source = origin
+    val output = saved
+    Column(Modifier.fillMaxSize().imePadding()) {
+      DocumentHeader(stringResource(if (forms) R.string.pdf_forms else R.string.pdf_redaction), ::dismiss) {
+        if (modified && job == null) {
+          if (!forms) ToolButton({ masks.removeAt(masks.lastIndex) }) {
+            Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.editor_undo))
+          }
+          ToolButton({ changes.clear(); masks.clear() }) {
+            Icon(Icons.Rounded.ClearAll, stringResource(R.string.archive_clear))
+          }
+        }
+      }
+      Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+        when {
+          output != null -> Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Text(stringResource(R.string.pdf_saved, output.parentFile?.name.orEmpty()), style = MaterialTheme.typography.titleLarge)
+            Text(output.name, style = MaterialTheme.typography.bodyLarge)
+            if (reveal != null) ActionButton({ close(); reveal(output.path) }) { Text(stringResource(R.string.open_location)) }
+            PearlButton(close) { Text(stringResource(R.string.review_done)) }
+          }
+          source == null && error != 0 -> Text(stringResource(error), Modifier.padding(22.dp))
+          source == null -> Spinner()
+          job != null -> Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (forms) LoadingBar(Modifier.fillMaxWidth())
+            else {
+              Text(stringResource(R.string.viewer_page, progress + 1, source.count))
+              LoadingBar(Modifier.fillMaxWidth()) { progress.toFloat() / source.count }
+            }
+            PearlButton({ job?.cancel() }) { Text(stringResource(R.string.rename_cancel)) }
+          }
+          forms && source.inputs.isEmpty() -> Text(stringResource(R.string.pdf_no_forms), Modifier.padding(22.dp))
+          forms -> LazyColumn(Modifier.widthIn(max = 720.dp).fillMaxHeight().fillMaxWidth(),
+            contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(13.dp)) {
+            items(source.inputs, key = { it.id }) { input ->
+              Field(input, changes[input.id] ?: input.values) { values ->
+                if (values == input.values) changes.remove(input.id) else changes[input.id] = values
+              }
+            }
+          }
+          else -> Blackout(source, initial, masks)
+        }
+      }
+      if (output == null && source != null && job == null && (!forms || source.inputs.isNotEmpty())) {
+        if (error != 0) Text(stringResource(error), Modifier.padding(horizontal = 12.dp), color = MaterialTheme.colorScheme.error)
+        Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp),
+          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+          Text(stringResource(R.string.pdf_original), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+          ActionButton({
+            val updates = changes.toMap()
+            val marks = masks.toList()
+            error = 0
+            progress = 0
+            job = scope.launch {
+              try {
+                saved = source.save(context, updates, marks) { progress = it }
+              } catch (e: Exception) {
+                error = problem(e, true)
+              } finally {
+                job = null
+              }
+            }
+          }, enabled = modified) { Text(stringResource(R.string.editor_copy)) }
+        }
+      }
+    }
+    if (discard) WindowPrompt(onDismissRequest = { discard = false },
+      title = { Text(stringResource(R.string.editor_unsaved)) },
+      confirmButton = { ActionButton(close) { Text(stringResource(R.string.editor_discard)) } },
+      dismissButton = { PearlButton({ discard = false }) { Text(stringResource(R.string.rename_cancel)) } })
+  }
+}
+
+@Composable
+private fun Field(input: PdfInput, values: List<String>, change: (List<String>) -> Unit) {
+  when (input.type) {
+    InputKind.Text -> EntryField(values.firstOrNull().orEmpty(), {
+      if (it.length <= 64000 && (input.limit <= 0 || it.length <= input.limit)) change(listOf(it))
+    }, Modifier.fillMaxWidth(), singleLine = !input.lines, maxLines = if (input.lines) 8 else 1,
+      label = { Text(input.label, maxLines = 2, overflow = TextOverflow.Ellipsis) })
+    InputKind.Check -> Row(Modifier.fillMaxWidth().clickable(role = Role.Checkbox) {
+      change(if (values.isEmpty()) input.options else emptyList())
+    }, verticalAlignment = Alignment.CenterVertically) {
+      AquaCheck(values.isNotEmpty(), null)
+      Text(input.label, Modifier.padding(start = 8.dp))
+    }
+    else -> {
+      var picker by remember { mutableStateOf(false) }
+      fun title(value: String) = input.titles.getOrNull(input.options.indexOf(value)) ?: value
+      Column(Modifier.fillMaxWidth()) {
+        Text(input.label, style = MaterialTheme.typography.labelLarge)
+        BorderButton({ picker = true }, Modifier.fillMaxWidth()) {
+          Text(values.joinToString { title(it) }.ifBlank { input.label }, Modifier.weight(1f), maxLines = 3,
+            overflow = TextOverflow.Ellipsis)
+          Icon(Icons.Rounded.ArrowDropDown, null)
+        }
+      }
+      if (picker) WindowPrompt(onDismissRequest = { picker = false }, title = { Text(input.label) },
+        text = {
+          LazyColumn(Modifier.fillMaxWidth().heightIn(max = 430.dp)) {
+            items(input.options.size) { i ->
+              val value = input.options[i]
+              val active = value in values
+              val multiple = input.type == InputKind.Multiple
+              Row(Modifier.fillMaxWidth().clickable {
+                if (multiple) change(if (active) values - value else values + value)
+                else { change(listOf(value)); picker = false }
+              }.heightIn(min = 45.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (multiple) AquaCheck(active, null) else AquaRadio(active, null)
+                Text(input.titles.getOrNull(i) ?: value, Modifier.weight(1f).padding(start = 8.dp))
+              }
+            }
+          }
+        }, confirmButton = { PearlButton({ picker = false }) { Text(stringResource(R.string.review_done)) } })
+    }
+  }
+}
+
+@Composable
+private fun Blackout(source: PdfOrigin, initial: Int, masks: MutableList<Concealed>) {
+  var page by remember(source) { mutableIntStateOf(initial.coerceIn(0, source.count - 1)) }
+  var image by remember(source, page) { mutableStateOf<ImageBitmap?>(null) }
+  var error by remember(source, page) { mutableIntStateOf(0) }
+  var box by remember(source, page) { mutableStateOf<Rect?>(null) }
+  LaunchedEffect(source, page) {
+    try {
+      image = source.preview(page).asImageBitmap()
+    } catch (e: Exception) {
+      error = problem(e, false)
+    }
+  }
+  Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+    Text(stringResource(R.string.pdf_redact_hint), Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+      style = MaterialTheme.typography.bodySmall)
+    Box(Modifier.fillMaxWidth().weight(1f).background(MaterialTheme.colorScheme.surfaceContainerHighest)
+      .padding(6.dp), contentAlignment = Alignment.Center) {
+      val bitmap = image
+      if (error != 0) Text(stringResource(error))
+      else if (bitmap == null) Spinner()
+      else Box(Modifier.aspectRatio(bitmap.width.toFloat() / bitmap.height).pointerInput(bitmap, page) {
+        var anchor = Offset.Zero
+        fun point(raw: Offset) = Offset((raw.x / size.width).coerceIn(0f, 1f), (raw.y / size.height).coerceIn(0f, 1f))
+        detectDragGestures(
+          onDragStart = { anchor = point(it); box = null },
+          onDragCancel = { box = null },
+          onDragEnd = {
+            box?.takeIf { it.width > 0f && it.height > 0f }?.let { masks.add(Concealed(page, it)) }
+            box = null
+          },
+        ) { change, _ ->
+          change.consume()
+          val end = point(change.position)
+          box = Rect(minOf(anchor.x, end.x), minOf(anchor.y, end.y), maxOf(anchor.x, end.x), maxOf(anchor.y, end.y))
+        }
+      }) {
+        Image(bitmap, stringResource(R.string.viewer_page, page + 1, source.count), Modifier.fillMaxSize())
+        Canvas(Modifier.matchParentSize()) {
+          fun mask(area: Rect, color: Color) {
+            drawRect(color, Offset(size.width * area.left, size.height * area.top),
+              androidx.compose.ui.geometry.Size(size.width * area.width, size.height * area.height))
+          }
+          for (mark in masks) if (mark.page == page) mask(mark.area, Color.Black)
+          box?.let { mask(it, Color.Black.copy(.78f)) }
+        }
+      }
+    }
+    if (source.count > 1) Pages(page, source.count, Modifier.fillMaxWidth(), compact = true) { page = it }
+  }
+}
