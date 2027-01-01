@@ -46,6 +46,61 @@ private fun ResultPath(file: File, close: () -> Unit) {
 }
 
 @Composable
+internal fun PortableProject(entries: List<FileEntry>, close: () -> Unit) {
+  val context = LocalContext.current.applicationContext
+  val repo = remember(context) { FileRepository(context) }
+  val source = entries.first()
+  var folder by remember { mutableStateOf(checkNotNull(File(source.path).parentFile)) }
+  var picking by remember { mutableStateOf(false) }
+  var plan by remember { mutableStateOf<ProjectBundle?>(null) }
+  var excluded by remember { mutableStateOf(emptySet<File>()) }
+  var saved by remember { mutableStateOf<File?>(null) }
+  if (picking) {
+    Destination(folder.path, { picking = false }) { folder = File(it); picking = false }
+    return
+  }
+  Workshop(R.string.portable_project, close) { work ->
+    saved?.let { ResultPath(it, close); return@Workshop }
+    Detail(stringResource(R.string.portable_review))
+    val project = plan
+    if (project == null) {
+      Run(R.string.sync_preview) {
+        work.run({ bundle(repo.root, entries) { work.status = it } }) { plan = it }
+      }
+      return@Workshop
+    }
+    if (project.skipped > 0) Detail(stringResource(R.string.portable_skipped, project.skipped))
+    if (project.parts.isEmpty()) {
+      Detail(stringResource(R.string.search_no_match))
+      Run(R.string.review_done, action = close)
+      return@Workshop
+    }
+    Detail(stringResource(R.string.project_preview))
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 280.dp)) {
+      items(project.parts, key = { it.file.path }) { part ->
+        val selected = part.file !in excluded
+        Row(Modifier.fillMaxWidth().toggleable(selected, role = Role.Checkbox) {
+          excluded = if (it) excluded - part.file else excluded + part.file
+        }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+          androidx.compose.material3.Checkbox(selected, null)
+          Column(Modifier.weight(1f).padding(start = 8.dp)) {
+            Text(part.name, style = MaterialTheme.typography.titleSmall)
+            Text(part.file.relativeTo(repo.root).path, style = MaterialTheme.typography.bodySmall)
+          }
+        }
+      }
+    }
+    Detail(stringResource(R.string.selected_count, project.parts.size - excluded.size))
+    Detail(folderLabel(folder))
+    Option(R.string.archive_destination, Icons.Rounded.FolderOpen) { picking = true }
+    Run(R.string.portable_save, project.parts.any { it.file !in excluded && projectFile(it.name) }) {
+      val base = if (source.isDirectory) source.name else source.name.substringBeforeLast('.')
+      work.run({ project.save(repo, folder, "$base.zip", excluded) { work.status = it } }) { saved = it }
+    }
+  }
+}
+
+@Composable
 internal fun ExportApk(packageName: String, close: () -> Unit) {
   val context = LocalContext.current.applicationContext
   val repo = remember(context) { FileRepository(context) }

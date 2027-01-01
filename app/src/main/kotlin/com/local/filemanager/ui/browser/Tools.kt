@@ -28,11 +28,23 @@ import kotlinx.coroutines.*
 import org.json.JSONObject
 
 @Composable
+private fun MediaActions(entries: List<FileEntry>, dismiss: () -> Unit) {
+  val show = LocalPanel.current
+  if (entries.all { it.isDirectory || projectFile(it.name) }) {
+    Option(R.string.portable_project, Icons.Rounded.FolderZip) {
+      dismiss()
+      show { close -> PortableProject(entries, close) }
+    }
+  }
+}
+
+@Composable
 internal fun Tools(entries: List<FileEntry>, dismiss: () -> Unit) {
   if (entries.isEmpty()) return
   val show = LocalPanel.current
   val reveal = LocalReveal.current
   SelectionActions(entries, dismiss)
+  MediaActions(entries, dismiss)
   if (entries.any { it.isDirectory }) return
   val item = entries.singleOrNull()
   if (entries.size > 1) {

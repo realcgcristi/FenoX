@@ -276,3 +276,128 @@ internal suspend fun references(root: File, base: File, file: File, name: String
   val project = inspectProject(root, base, rule, status)
   return Redirect(project, id)
 }
+
+private val documents = setOf("md", "mdx", "markdown", "mdown", "mkd")
+private val reference = Expression.compile(
+  """(?im)(?:\]\(\s*|^\s*\[[^]\r\n]+\]:\s*)(?:<([^>\r\n]+)>|((?:[^\s()<>]|\([^()\r\n]*\))+))|(?:src|href)\s*=\s*['"]([^'"\r\n]+)['"]"""
+)
+
+internal fun projectFile(name: String) = name.substringAfterLast('.', "").lowercase() in documents ||
+  com.local.filemanager.playback.playlist(name)
+
+private fun File.relink(resolve: (File) -> String?): String {
+  val playlist = com.local.filemanager.playback.playlist(name)
+  val text = readProject().decodeToString(throwOnInvalidSequence = true)
+  val bom = text.startsWith('\uFEFF')
+  val body = if (bom) text.substring(1) else text
+  val matcher = (if (playlist) playlistLine else reference).matcher(body)
+  val result = StringBuilder()
+  if (bom) result.append('\uFEFF')
+  var previous = 0
+  var count = 0
+  while (matcher.find()) {
+    require(++count <= 100_000)
+    val group = (1..matcher.groupCount()).first { matcher.start(it) >= 0 }
+    val raw = matcher.group(group).trimEnd()
+    val token = if (playlist) raw else raw.substringBefore('#').substringBefore('?')
+    if (token.isBlank() || token.startsWith("//") || token.length > 4096) continue
+    val path = when {
+      token.startsWith("file:///", true) -> Uri.parse(token).path ?: continue
+      scheme.containsMatchIn(token) -> continue
+      playlist -> token.replace('\\', '/')
+      else -> Uri.decode(token)
+    }
+    if (path.any(Char::isISOControl)) continue
+    val file = (if (path.startsWith('/')) File(path) else File(parentFile, path)).normalize()
+    val name = resolve(file) ?: continue
+    val start = matcher.start(group)
+    result.append(body, previous, start)
+    if (playlist) result.append("./").append(name)
+    else result.append(Uri.encode(name).replace("(", "%28").replace(")", "%29").replace("'", "%27"))
+    previous = start + token.length
+    require(result.length <= limit * 2)
+  }
+  return result.append(body, previous, body.length).toString()
+}
+
+internal class ProjectPart(val file: File, val name: String, val revision: String) {
+  fun current(root: File) = file.ordinary(root) && !TransferService.inUse(file.path) && revision == version(file)
+}
+
+internal class ProjectBundle(val parts: List<ProjectPart>, val skipped: Int) {
+  suspend fun save(repo: FileRepository, folder: File, name: String, excluded: Set<File>, status: (String) -> Unit): File {
+    val job = currentCoroutineContext()
+    val selected = parts.filterNot { it.file in excluded }.associateBy { it.file }
+    require(folder.ordinary(repo.root) && selected.isNotEmpty())
+    val output = Archives.save(folder, name) { stage ->
+      val buffer = ByteArray(128 * 1024)
+      java.util.zip.ZipOutputStream(stage.outputStream().buffered()).use { zip ->
+        for ((file, part) in selected) {
+          job.ensureActive()
+          check(part.current(repo.root))
+          status(file.name)
+          zip.putNextEntry(java.util.zip.ZipEntry(part.name).apply { time = file.lastModified() })
+          if (projectFile(file.name)) {
+            zip.write(file.relink { selected[it]?.name }.toByteArray())
+          } else file.inputStream().use { input ->
+            while (true) {
+              job.ensureActive()
+              val n = input.read(buffer)
+              if (n < 0) break
+              zip.write(buffer, 0, n)
+            }
+          }
+          zip.closeEntry()
+          check(part.current(repo.root))
+        }
+      }
+      job.ensureActive()
+    }
+    repo.notifyFilesChanged(listOf(output.path))
+    TransferService.changed()
+    return output
+  }
+}
+
+internal suspend fun bundle(root: File, entries: List<FileEntry>, status: (String) -> Unit): ProjectBundle {
+  val parts = linkedMapOf<File, ProjectPart>()
+  val pending = ArrayDeque<ProjectPart>()
+  val names = mutableSetOf<String>()
+  val job = currentCoroutineContext()
+  var skipped = 0
+  fun include(file: File): String? {
+    job.ensureActive()
+    parts[file]?.let { return it.name }
+    val path = file.path
+    val revision = runCatching {
+      if (!file.ordinary(root) || !file.isFile || !file.canRead() || TransferService.inUse(path) ||
+        "/." in path || path.startsWith("${root.path}/Android/data/", true) || path.startsWith("${root.path}/Android/obb/", true) ||
+        !FileOperations.isValidName(file.name) || file.name.getOrNull(1) == ':' || file.name.any(Char::isISOControl)) null
+      else version(file)
+    }.getOrNull()
+    if (revision == null) { skipped++; return null }
+    require(parts.size < 10_000)
+    var name = file.name
+    var number = 1
+    while (!names.add(name.lowercase())) name = FileOperations.numberedName(file.name, false, number++)
+    require(FileOperations.isValidName(name))
+    val part = ProjectPart(file, name, revision)
+    parts[file] = part
+    if (projectFile(name)) pending.add(part)
+    return name
+  }
+  for (entry in entries) {
+    val file = File(entry.path)
+    if (entry.isDirectory) visibleFiles(root, file, status).filter { projectFile(it.name) }.forEach { include(it) }
+    else check(include(file) != null)
+  }
+  while (pending.isNotEmpty()) {
+    job.ensureActive()
+    val part = pending.removeFirst()
+    status(part.file.name)
+    check(part.current(root))
+    part.file.relink(::include)
+    check(part.current(root))
+  }
+  return ProjectBundle(parts.values.toList(), skipped)
+}
