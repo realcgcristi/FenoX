@@ -3,6 +3,8 @@ package com.local.filemanager.transfer
 import android.content.Context
 import android.os.Environment
 import android.os.storage.StorageManager
+import androidx.work.CoroutineWorker
+import androidx.work.WorkerParameters
 import com.local.filemanager.data.*
 import java.io.File
 import java.io.IOException
@@ -10,8 +12,11 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.net.URI
 import java.security.MessageDigest
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 
 internal fun independent(context: Context, source: File, target: Location) {
   check(target.archiveDrive())
@@ -37,6 +42,42 @@ internal fun independent(context: Context, source: File, target: Location) {
 
 internal class BackupExists : IOException()
 
+internal data class Health(
+  val time: Long, val damaged: Int, val missing: Int, val unreadable: Int, val paths: List<String>,
+) {
+  val issues get() = damaged + missing + unreadable
+}
+
+internal suspend fun CopyRecord.verify(context: Context, server: Location.Server? = null, scheduled: Boolean = false,
+  progress: (String) -> Unit = {},
+): Health {
+  val ledger = ServerLedger.get(context)
+  val result = try {
+    val remote = if (scheduled && place.server) {
+      Offline.source(place.copy(login = checkNotNull(ledger.login(id)))) as Location.Server
+    } else server
+    Backup(context, this, remote).verify(progress)
+  } catch (cancel: CancellationException) {
+    throw cancel
+  } catch (_: Exception) {
+    Health(System.currentTimeMillis(), 0, 0, files, emptyList())
+  }
+  currentCoroutineContext().ensureActive()
+  if (!scheduled || ledger.login(id) != null) ledger.report(id, result)
+  return result
+}
+
+class HealthWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+  override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+    val id = inputData.getString("id") ?: return@withContext Result.failure()
+    val record = ServerLedger.get(applicationContext).records().singleOrNull {
+      it.id == id && it.backup && it.verified && it.weekly
+    } ?: return@withContext Result.success()
+    val health = record.verify(applicationContext, scheduled = true)
+    if (health.unreadable > 0 && runAttemptCount < 2) Result.retry() else Result.success()
+  }
+}
+
 internal fun prepareBackup(context: Context, source: File, target: Location): ServerCopy {
   check(source != Environment.getExternalStorageDirectory() && "/." !in source.path)
   check(!TransferService.inUse(source.path) && Trash.original(source.path).isDirectory)
@@ -60,6 +101,9 @@ internal class Backup(
 ) {
   private val volume = record.volume(server)
   private val ledger = ServerLedger.get(context)
+  private val buffer by lazy { ByteArray(128 * 1024) }
+  private class Missing : IOException()
+  private class Damaged : IOException()
   private var tested = false
 
   init {
@@ -79,22 +123,22 @@ internal class Backup(
 
   private fun read(input: InputStream, entry: StoredCopy, ready: () -> Unit, output: OutputStream? = null) {
     val hash = MessageDigest.getInstance("SHA-256")
-    val buffer = ByteArray(128 * 1024)
     var remaining = entry.bytes
     while (true) {
       ready()
       val n = input.read(buffer)
       if (n < 0) break
-      check(n > 0 && n <= remaining)
+      check(n > 0)
+      if (n > remaining) throw Damaged()
       remaining -= n
       hash.update(buffer, 0, n)
       output?.write(buffer, 0, n)
     }
-    check(remaining == 0L && hash.digest().serial() == entry.hash)
+    if (remaining != 0L || hash.digest().serial() != entry.hash) throw Damaged()
   }
 
   private inner class Proof(private val ready: () -> Unit) {
-    private val cache = mutableMapOf<Location, Map<String, LinkedItem>>()
+    private val cache = mutableMapOf<Location, Result<Map<String, LinkedItem>>>()
     private val used = mutableMapOf<Location, MutableSet<LinkedItem>>()
 
     fun remote(entry: StoredCopy, output: OutputStream? = null) {
@@ -104,14 +148,17 @@ internal class Backup(
         ready()
         check(FileOperations.isValidName(part))
         val page = cache.getOrPut(parent) {
-          val items = parent.listing(context).items
-          items.associateBy { it.name }.also { check(it.size == items.size) }
-        }
-        val item = page.getValue(part)
+          runCatching {
+            val items = parent.listing(context).items
+            items.associateBy { it.name }.also { check(it.size == items.size) }
+          }
+        }.getOrThrow()
+        val item = page[part] ?: throw Missing()
+        if (item.folder != (i < parts.lastIndex)) throw Damaged()
         used.getOrPut(parent) { hashSetOf() }.add(item)
         if (i < parts.lastIndex) parent = parent.child(item)
         else {
-          check(!item.folder && (item.bytes < 0 || item.bytes == entry.bytes))
+          if (item.bytes >= 0 && item.bytes != entry.bytes) throw Damaged()
           parent.read(context, item) { read(it, entry, ready, output) }
         }
       }
@@ -123,6 +170,36 @@ internal class Backup(
         check(folder.listing(context).items.toHashSet().containsAll(entries))
       }
     }
+  }
+
+  suspend fun verify(progress: (String) -> Unit): Health {
+    val job = currentCoroutineContext()
+    val proof = Proof { job.ensureActive() }
+    val files = ledger.files(record.id)
+    check(files.size == record.files)
+    var damaged = 0
+    var missing = 0
+    var unreadable = 0
+    val paths = mutableListOf<String>()
+    for (entry in files) {
+      job.ensureActive()
+      progress(entry.path)
+      try {
+        proof.remote(entry)
+        continue
+      } catch (cancel: CancellationException) {
+        throw cancel
+      } catch (_: Missing) {
+        missing++
+      } catch (_: Damaged) {
+        damaged++
+      } catch (_: Exception) {
+        unreadable++
+      }
+      if (paths.size < 12) paths.add(entry.path)
+    }
+    proof.unchanged()
+    return Health(System.currentTimeMillis(), damaged, missing, unreadable, paths)
   }
 
   suspend fun restore(group: CopySet, parent: File, progress: (String) -> Unit): File {

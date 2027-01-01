@@ -31,6 +31,7 @@ import com.local.filemanager.transfer.ServerLedger
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.transfer.archiveDrive
 import com.local.filemanager.transfer.prepareBackup
+import com.local.filemanager.transfer.verify
 import com.local.filemanager.ui.browser.Destination
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.*
@@ -96,13 +97,14 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
   var details by remember { mutableStateOf(false) }
   var removing by remember { mutableStateOf(false) }
   var failed by remember { mutableStateOf(false) }
-  var busy by remember { mutableStateOf(false) }
+  var task by remember { mutableStateOf<Job?>(null) }
+  var progress by remember { mutableStateOf<String?>(null) }
+  val busy = task != null
   val connected = !record.place.server || bound != null
   fun run(work: suspend () -> Unit) {
-    if (busy) return
-    busy = true
+    if (task != null) return
     failed = false
-    scope.launch {
+    task = scope.launch {
       try {
         work()
       } catch (cancelled: CancellationException) {
@@ -110,7 +112,8 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
       } catch (_: Exception) {
         failed = true
       } finally {
-        busy = false
+        progress = null
+        task = null
       }
     }
   }
@@ -119,19 +122,54 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
     .padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
     Text(record.first, style = type.titleMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
     Text(record.source + "\n→ " + record.target, style = type.bodySmall)
-    val status = stringResource(if (record.verified) R.string.verify_passed else R.string.transfer_interrupted)
-    Text("$status · ${record.completed}/${record.files} · ${formatSize(record.bytes)}", style = type.labelLarge)
+    val health = record.health
+    val issues = health?.issues ?: 0
+    val status = stringResource(when {
+      !record.verified -> R.string.transfer_interrupted
+      issues > 0 -> R.string.health_attention
+      else -> R.string.verify_passed
+    })
+    Text("$status · ${record.completed - issues}/${record.files}", style = type.labelLarge)
+    Text(if (record.verified) stringResource(R.string.health_originals, record.remaining, formatSize(record.bytes))
+      else formatSize(record.bytes), style = type.bodySmall)
     Text(formatDate(record.time), style = type.bodySmall)
+    if (health != null) {
+      Text(stringResource(R.string.health_checked, formatDate(health.time)), style = type.bodySmall)
+      if (issues > 0) {
+        Text(stringResource(R.string.health_issues, health.damaged, health.missing, health.unreadable),
+          color = MaterialTheme.colorScheme.error, style = type.bodyMedium)
+        if (health.paths.isNotEmpty()) Text(health.paths.joinToString("\n") +
+          if (issues > health.paths.size) "\n…" else "", style = type.bodySmall)
+      }
+    }
     if (busy) LoadingBar(Modifier.fillMaxWidth())
+    progress?.let { path ->
+      Text(path, style = type.bodySmall, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+      PearlButton({ task?.cancel() }) { Text(stringResource(R.string.delete_cancel)) }
+    }
     if (wrong) Text(stringResource(R.string.find_unavailable, record.place.address), color = MaterialTheme.colorScheme.error)
     if (failed) Text(stringResource(R.string.transfer_changed), color = MaterialTheme.colorScheme.error)
     val write = !record.verified && record.upload && record.place.server
     if (connected && write) ScopeButton(bound?.writable == true, {
       bound = bound?.copy(writable = bound?.writable != true)
     }, { Text(stringResource(R.string.connected_writes)) }, enabled = !busy)
+    if (record.verified && record.files > 0 && (connected || record.weekly)) {
+      FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (connected) PearlButton({
+          run {
+            progress = record.first
+            withContext(Dispatchers.IO) { record.verify(context, bound) { progress = it } }
+          }
+        }, enabled = !busy) { Text(stringResource(R.string.health_check)) }
+        ScopeButton(record.weekly, {
+          run { withContext(Dispatchers.IO) { ServerLedger.get(context).schedule(record, bound, !record.weekly) } }
+        }, { Text(stringResource(R.string.health_weekly)) }, enabled = !busy)
+      }
+      if (record.place.server) Text(stringResource(R.string.health_login), style = type.bodySmall)
+    }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
       if (!connected) ActionButton({ connecting = true }) { Text(stringResource(R.string.remote_connect)) }
-      else if (record.verified) ActionButton({ details = true }) { Text(stringResource(R.string.storage_reclaim)) }
+      else if (record.verified) ActionButton({ details = true }, enabled = !busy) { Text(stringResource(R.string.storage_reclaim)) }
       else ActionButton({
         run {
           val transfer = withContext(Dispatchers.IO) { record.retry(context, bound) }

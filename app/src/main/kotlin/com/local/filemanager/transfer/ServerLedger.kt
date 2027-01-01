@@ -2,11 +2,19 @@ package com.local.filemanager.transfer
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import android.net.Uri
 import android.provider.DocumentsContract
 import android.util.Base64
 import androidx.core.database.sqlite.transaction
+import androidx.work.Constraints
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.workDataOf
 import com.local.filemanager.data.*
 import java.io.File
+import java.util.concurrent.TimeUnit
 import org.json.JSONArray
 
 internal fun ByteArray.serial() = Base64.encodeToString(this, Base64.NO_WRAP)
@@ -24,7 +32,7 @@ internal fun Location.archiveDrive() = when (this) {
 internal data class CopyRecord(
   val id: String, val local: File, val identity: String, val place: ConnectedPlace, val account: String,
   val upload: Boolean, val backup: Boolean, val time: Long, val verified: Boolean, val completed: Int,
-  val files: Int, val bytes: Long, val first: String,
+  val files: Int, val bytes: Long, val first: String, val remaining: Int, val weekly: Boolean, val health: Health?,
 ) {
   val destination get() = if (place.server) place.address.trimEnd('/') + "/" + place.path.joinToString("/")
     else DocumentsContract.getDocumentId(place.device().folder)
@@ -59,7 +67,7 @@ internal data class CopyRecord(
 
 internal data class StoredCopy(val path: String, val signature: String, val bytes: Long, val hash: String, val trashed: Boolean)
 
-internal class ServerLedger private constructor(context: Context) {
+internal class ServerLedger private constructor(private val context: Context) {
   private val analyzer = StorageAnalyzer(context)
   private val db = SQLiteDatabase.openOrCreateDatabase(File(context.noBackupFilesDir, "server-copies.db"), null).apply {
     enableWriteAheadLogging()
@@ -70,6 +78,10 @@ internal class ServerLedger private constructor(context: Context) {
       job TEXT, path TEXT, signature TEXT, size INTEGER, folder INTEGER, category TEXT, hash TEXT,
       trashed INTEGER DEFAULT 0, PRIMARY KEY(job,path))""")
     execSQL("CREATE INDEX IF NOT EXISTS originals ON nodes(signature)")
+    execSQL("CREATE INDEX IF NOT EXISTS cleanup ON nodes(job) WHERE trashed=2")
+    execSQL("CREATE TABLE IF NOT EXISTS stages (job TEXT PRIMARY KEY, parent TEXT, uri TEXT, marker TEXT)")
+    execSQL("""CREATE TABLE IF NOT EXISTS health (job TEXT PRIMARY KEY, login TEXT, checked INTEGER,
+      damaged INTEGER, missing INTEGER, unreadable INTEGER, paths TEXT)""")
   }
 
   private fun insert(id: String, items: Sequence<Pair<String, LinkedItem>>) {
@@ -110,21 +122,29 @@ internal class ServerLedger private constructor(context: Context) {
   }
 
   fun records(): List<CopyRecord> {
+    reconcile()
     val active = TransferService.queue.value.mapNotNull { it.server?.ticket }.toSet()
     return db.rawQuery("""SELECT j.id, j.local, j.serial, j.address, j.trail, j.account, j.upload, j.backup, j.time,
       j.verified, count(n.hash), sum(CASE WHEN n.folder=0 THEN 1 ELSE 0 END),
       sum(CASE WHEN n.folder=0 AND n.hash IS NOT NULL AND n.trashed=0 THEN max(0,n.size) ELSE 0 END),
-      min(CASE WHEN instr(n.path,'/')=0 THEN n.path END)
-      FROM jobs j JOIN nodes n ON j.id=n.job GROUP BY j.id ORDER BY j.time DESC""", null).use { rows ->
+      min(CASE WHEN instr(n.path,'/')=0 THEN n.path END), sum(n.folder=0 AND n.trashed=0),
+      h.login IS NOT NULL,h.checked,h.damaged,h.missing,h.unreadable,h.paths
+      FROM jobs j JOIN nodes n ON j.id=n.job LEFT JOIN health h ON h.job=j.id
+      GROUP BY j.id ORDER BY j.time DESC""", null).use { rows ->
       buildList {
         while (rows.moveToNext()) {
           val id = rows.getString(0)
           if (id in active) continue
           val path = JSONArray(rows.getString(4))
           val place = ConnectedPlace(id, "FenoX", rows.getString(3), List(path.length()) { path.getString(it) })
+          val health = if (rows.isNull(16)) null else {
+            val paths = JSONArray(rows.getString(20))
+            Health(rows.getLong(16), rows.getInt(17), rows.getInt(18), rows.getInt(19),
+              List(paths.length()) { paths.getString(it) })
+          }
           add(CopyRecord(id, File(rows.getString(1)), rows.getString(2), place, rows.getString(5),
             rows.getInt(6) != 0, rows.getInt(7) != 0, rows.getLong(8), rows.getInt(9) != 0, rows.getInt(10),
-            rows.getInt(11), rows.getLong(12), rows.getString(13)))
+            rows.getInt(11), rows.getLong(12), rows.getString(13), rows.getInt(14), rows.getInt(15) == 1, health))
         }
       }
     }
@@ -171,19 +191,79 @@ internal class ServerLedger private constructor(context: Context) {
     db.execSQL("UPDATE nodes SET hash=? WHERE job=? AND path=?", arrayOf(hash, id, path))
   }
 
+  fun stage(id: String, parent: Uri, uri: Uri, marker: String) {
+    db.execSQL("INSERT OR REPLACE INTO stages VALUES(?,?,?,?)", arrayOf(id, parent.toString(), uri.toString(), marker))
+  }
+
+  fun partial(id: String): Triple<Uri, Uri, String>? =
+    db.rawQuery("SELECT parent,uri,marker FROM stages WHERE job=?", arrayOf(id)).use { rows ->
+      if (rows.moveToFirst()) Triple(Uri.parse(rows.getString(0)), Uri.parse(rows.getString(1)), rows.getString(2)) else null
+    }
+
   fun finish(id: String, result: PasteResult, backup: Boolean, interrupted: Boolean) {
     if (result.verified && backup) {
+      db.delete("stages", "job=?", arrayOf(id))
       db.execSQL("""UPDATE jobs SET verified=1,time=? WHERE id=? AND scanned=1 AND
         NOT EXISTS(SELECT 1 FROM nodes WHERE job=? AND folder=0 AND hash IS NULL)""",
         arrayOf<Any>(System.currentTimeMillis(), id, id))
     } else if (result.verified || !interrupted && (result.stopped || result.failed.isEmpty())) forget(id)
   }
 
+  @Synchronized
   fun forget(id: String) {
+    val scheduled = login(id) != null
     db.transaction(exclusive = false) {
+      delete("health", "job=?", arrayOf(id))
+      delete("stages", "job=?", arrayOf(id))
       delete("nodes", "job=?", arrayOf(id))
       delete("jobs", "id=?", arrayOf(id))
     }
+    if (scheduled) WorkManager.getInstance(context).cancelUniqueWork("health/$id")
+  }
+
+  fun login(id: String): String? = db.rawQuery("SELECT login FROM health WHERE job=?", arrayOf(id)).use {
+    if (it.moveToFirst()) it.getString(0) else null
+  }
+
+  private fun prepare(id: String) {
+    db.execSQL("""INSERT OR IGNORE INTO health(job) SELECT id FROM jobs
+      WHERE id=? AND verified=1 AND backup=1""", arrayOf(id))
+  }
+
+  @Synchronized
+  fun schedule(record: CopyRecord, server: Location.Server?, enable: Boolean) {
+    val id = record.id
+    val work = WorkManager.getInstance(context)
+    if (!enable) {
+      db.execSQL("UPDATE health SET login=NULL WHERE job=?", arrayOf(id))
+      work.cancelUniqueWork("health/$id")
+    } else {
+      val target = record.volume(server)
+      val constraints = Constraints.Builder().setRequiresCharging(true)
+      val login = if (target is Location.Server) {
+        constraints.setRequiredNetworkType(NetworkType.UNMETERED)
+        target.client.offline(record.place)
+      } else ""
+      val request = PeriodicWorkRequestBuilder<HealthWorker>(7, TimeUnit.DAYS)
+        .setInitialDelay(7, TimeUnit.DAYS).setConstraints(constraints.build())
+        .setInputData(workDataOf("id" to id)).build()
+      db.transaction(exclusive = false) {
+        prepare(id)
+        execSQL("UPDATE health SET login=? WHERE job=?", arrayOf(login, id))
+        check(this@ServerLedger.login(id) != null)
+        work.enqueueUniquePeriodicWork("health/$id", ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE, request).result.get()
+      }
+    }
+    TransferService.changed()
+  }
+
+  fun report(id: String, health: Health) {
+    db.transaction(exclusive = false) {
+      prepare(id)
+      execSQL("UPDATE health SET checked=?,damaged=?,missing=?,unreadable=?,paths=? WHERE job=?",
+        arrayOf<Any>(health.time, health.damaged, health.missing, health.unreadable, JSONArray(health.paths).toString(), id))
+    }
+    TransferService.changed()
   }
 
   fun files(id: String): List<StoredCopy> = db.rawQuery("""SELECT path,signature,size,hash,trashed FROM nodes
@@ -194,15 +274,37 @@ internal class ServerLedger private constructor(context: Context) {
     }
   }
 
-  fun trashed(id: String, entries: List<StoredCopy>) {
+  fun cleanup(id: String, entries: List<StoredCopy>) {
     db.transaction(exclusive = false) {
       check(rawQuery("SELECT 1 FROM jobs WHERE id=? AND verified=1 AND backup=1", arrayOf(id)).use { it.moveToFirst() })
-      compileStatement("""UPDATE nodes SET trashed=1 WHERE signature=? AND hash=? AND trashed=0
+      compileStatement("""UPDATE nodes SET trashed=2 WHERE signature=? AND hash=? AND trashed=0
         AND job IN (SELECT id FROM jobs WHERE verified=1)""").use { update ->
         for (entry in entries) {
           update.bindString(1, entry.signature)
           update.bindString(2, entry.hash)
           check(update.executeUpdateDelete() > 0)
+        }
+      }
+    }
+  }
+
+  // 2 records intent before the first move. a rollback can change ctime on the original inode.
+  fun reconcile() {
+    if (!db.rawQuery("SELECT 1 FROM nodes WHERE trashed=2 LIMIT 1", null).use { it.moveToFirst() }) return
+    synchronized(Trash) {
+      val pending = db.rawQuery("""SELECT DISTINCT j.local,n.path,n.signature FROM nodes n JOIN jobs j
+        ON j.id=n.job WHERE n.trashed=2""", null).use { rows ->
+        buildMap {
+          while (rows.moveToNext()) put(rows.getString(2), File(rows.getString(0), rows.getString(1)))
+        }
+      }
+      db.transaction(exclusive = false) {
+        for ((original, source) in pending) {
+          val current = stamp(source.path)
+          if (current == null && source.parentFile?.canRead() != true) continue
+          val restored = current?.substringBeforeLast(':') == original.substringBeforeLast(':')
+          execSQL("UPDATE nodes SET trashed=?,signature=? WHERE signature=? AND trashed=2",
+            arrayOf<Any>(if (restored) 0 else 1, if (restored) checkNotNull(current) else original, original))
         }
       }
     }
@@ -214,11 +316,15 @@ internal class ServerLedger private constructor(context: Context) {
     buildList { while (rows.moveToNext()) add(rows.getString(0) to (rows.getInt(1) != 0)) }
   }
 
-  fun totals(): Map<String, Pair<Long, Long>> = db.rawQuery("""SELECT category,sum(size),max(time) FROM (
+  fun totals(): Map<String, Pair<Long, Long>> {
+    reconcile()
+    return db.rawQuery("""SELECT category,sum(size),max(time) FROM (
     SELECT n.category, n.size, max(j.time) time FROM jobs j JOIN nodes n ON n.job=j.id
     WHERE j.backup=1 AND j.verified=1 AND n.folder=0 AND n.trashed=0
+    AND NOT EXISTS (SELECT 1 FROM health h WHERE h.job=j.id AND h.damaged+h.missing+h.unreadable>0)
     GROUP BY j.local || '/' || n.path) GROUP BY category""", null).use { rows ->
-    buildMap { while (rows.moveToNext()) put(rows.getString(0), rows.getLong(1) to rows.getLong(2)) }
+      buildMap { while (rows.moveToNext()) put(rows.getString(0), rows.getLong(1) to rows.getLong(2)) }
+    }
   }
 
   companion object {
