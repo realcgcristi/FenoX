@@ -1,6 +1,10 @@
 package com.local.filemanager.ui.analysis
 
 import android.widget.Toast
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -375,52 +379,91 @@ internal fun Find(
             Text("${visible.size} / ${current.found.size}", Modifier.padding(start = 8.dp), style = type.labelMedium)
           }
         }
-        LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
-          items(current.offline.toList()) {
-            Text(stringResource(R.string.find_disconnected, it), Modifier.padding(12.dp), color = colors.error)
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+          val wide = maxWidth >= 640.dp && select == null && LocalFold.current?.vertical != true
+          var chosen by remember(narrow, wide) { mutableStateOf<DriveHit?>(null) }
+          val preview = chosen?.takeIf { it in visible }
+          val list = androidx.compose.foundation.lazy.rememberLazyListState()
+          val keys = remember { FocusRequester() }
+          fun show(hit: DriveHit) {
+            if (hit.cue != null || hit.page >= 0 || hit.line > 0) exact = hit else locate(hit)
           }
-          if (!loading && visible.isEmpty()) item {
-            Text(stringResource(R.string.search_no_match), Modifier.padding(16.dp))
+          LaunchedEffect(preview) {
+            if (preview != null) {
+              keys.requestFocus()
+              val at = visible.indexOf(preview) + current.offline.size
+              if (list.layoutInfo.visibleItemsInfo.none { it.index == at }) list.scrollToItem(at)
+            }
           }
-          items(visible) { hit ->
-            val owner = hit.location
-            val name = hit.path.substringAfterLast('/')
-            val matched = hit.cue != null || hit.page >= 0 || hit.line > 0
-            val fetch = if (owner == null && !hit.folder && select == null && settings.recording)
-              Fetch(hit.driveKey, hit.drive, hit.path, hit.bytes, hit.modified).takeIf { it.valid() } else null
-            Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).crystal().clickable(enabled = owner != null || fetch != null) {
-              if (owner == null) { requestFile = fetch; return@clickable }
-              if (matched) exact = hit else locate(hit)
-            }.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-              when {
-                owner == null -> Icon(Icons.Rounded.LinkOff, null)
-                hit.folder -> FolderRowIcon()
-                else -> FileRowIcon(kind = fileKindFor(name))
+          Row(Modifier.fillMaxSize().focusRequester(keys).onPreviewKeyEvent { key ->
+            if (key.type != KeyEventType.KeyDown || preview == null) return@onPreviewKeyEvent false
+            when (key.key) {
+              Key.DirectionDown, Key.DirectionUp -> {
+                val down = key.key == Key.DirectionDown
+                val at = visible.indexOf(preview)
+                val range = if (down) (at + 1)..visible.lastIndex else (at - 1) downTo 0
+                val next = range.firstOrNull { !visible[it].folder && visible[it].location is Location.Local }
+                if (next != null) chosen = visible[next]
+                true
               }
-              Column(Modifier.weight(1f).padding(start = 10.dp)) {
-                Text(name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis, style = type.titleSmall)
-                Text(hit.drive + " · " + hit.path.substringBeforeLast('/', ""), style = type.bodySmall,
-                  color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
-                if (deep) {
-                  val reason = stringResource(hit.reason)
-                  val label = when {
-                    hit.line > 0 -> stringResource(R.string.editor_jump) + " " + hit.line
-                    hit.pages > 0 -> reason + " · " + stringResource(R.string.viewer_page, hit.page + 1, hit.pages)
-                    else -> reason
+              Key.Escape -> { chosen = null; true }
+              Key.Enter -> { show(preview); true }
+              else -> false
+            }
+          }.focusable(preview != null)) {
+            LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = list) {
+              items(current.offline.toList()) {
+                Text(stringResource(R.string.find_disconnected, it), Modifier.padding(12.dp), color = colors.error)
+              }
+              if (!loading && visible.isEmpty()) item {
+                Text(stringResource(R.string.search_no_match), Modifier.padding(16.dp))
+              }
+              items(visible) { hit ->
+                val owner = hit.location
+                val name = hit.path.substringAfterLast('/')
+                val matched = hit.cue != null || hit.page >= 0 || hit.line > 0
+                val fetch = if (owner == null && !hit.folder && select == null && settings.recording)
+                  Fetch(hit.driveKey, hit.drive, hit.path, hit.bytes, hit.modified).takeIf { it.valid() } else null
+                Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).crystal().then(if (hit == preview) Modifier.background(colors.primary.copy(.12f)) else Modifier).clickable(enabled = owner != null || fetch != null) {
+                  if (owner == null) { requestFile = fetch; return@clickable }
+                  if (wide && owner is Location.Local && !hit.folder && preview != hit) chosen = hit else show(hit)
+                }.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                  when {
+                    owner == null -> Icon(Icons.Rounded.LinkOff, null)
+                    hit.folder -> FolderRowIcon()
+                    else -> FileRowIcon(kind = fileKindFor(name))
                   }
-                  Text(label, style = type.labelMedium, color = colors.onSurfaceVariant)
-                }
-                hit.excerpt?.let { Text(it, style = type.bodyMedium, color = colors.primary,
-                  maxLines = 3, overflow = TextOverflow.Ellipsis) }
-                if (owner == null) {
-                  if (fetch != null) Text(stringResource(R.string.fetch_on_return), color = colors.primary)
-                  else Text(stringResource(R.string.find_unavailable, hit.drive), style = type.bodySmall)
-                  Text(stringResource(R.string.find_cached, scanned(hit.cached)), style = type.labelSmall)
+                  Column(Modifier.weight(1f).padding(start = 10.dp)) {
+                    Text(name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis, style = type.titleSmall)
+                    Text(hit.drive + " · " + hit.path.substringBeforeLast('/', ""), style = type.bodySmall,
+                      color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+                    if (deep) {
+                      val reason = stringResource(hit.reason)
+                      val label = when {
+                        hit.line > 0 -> stringResource(R.string.editor_jump) + " " + hit.line
+                        hit.pages > 0 -> reason + " · " + stringResource(R.string.viewer_page, hit.page + 1, hit.pages)
+                        else -> reason
+                      }
+                      Text(label, style = type.labelMedium, color = colors.onSurfaceVariant)
+                    }
+                    hit.excerpt?.let { Text(it, style = type.bodyMedium, color = colors.primary,
+                      maxLines = 3, overflow = TextOverflow.Ellipsis) }
+                    if (owner == null) {
+                      if (fetch != null) Text(stringResource(R.string.fetch_on_return), color = colors.primary)
+                      else Text(stringResource(R.string.find_unavailable, hit.drive), style = type.bodySmall)
+                      Text(stringResource(R.string.find_cached, scanned(hit.cached)), style = type.labelSmall)
+                    }
+                  }
+                  if (matched) ToolButton({ locate(hit) }) {
+                    Icon(Icons.Rounded.FolderOpen, stringResource(R.string.open_location))
+                  } else if (!hit.folder && hit.bytes >= 0) Text(formatSize(hit.bytes), style = type.bodySmall)
                 }
               }
-              if (matched) ToolButton({ locate(hit) }) {
-                Icon(Icons.Rounded.FolderOpen, stringResource(R.string.open_location))
-              } else if (!hit.folder && hit.bytes >= 0) Text(formatSize(hit.bytes), style = type.bodySmall)
+            }
+            if (preview != null) {
+              val item = FileEntry(File(preview.path).name, preview.path, false, preview.bytes, preview.modified)
+              com.local.filemanager.ui.browser.SidePreview(item, Modifier.weight(.86f).fillMaxHeight(),
+                { chosen = null }, { show(preview) })
             }
           }
         }

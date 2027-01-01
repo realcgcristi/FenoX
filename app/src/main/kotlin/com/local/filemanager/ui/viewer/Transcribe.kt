@@ -53,6 +53,9 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
   var saved by remember { mutableStateOf<File?>(null) }
   var player by remember { mutableStateOf<ExoPlayer?>(null) }
   var playing by remember { mutableStateOf<Cue?>(null) }
+  var stopAt by remember { mutableStateOf<Long?>(null) }
+  var tool by remember { mutableIntStateOf(0) }
+  var clip by remember { mutableStateOf<WaveCut?>(null) }
   LifecycleEventEffect(Lifecycle.Event.ON_STOP) { player?.pause(); playing = null }
   DisposableEffect(file) { onDispose { player?.release() } }
   fun run(error: Int, block: suspend () -> Unit) {
@@ -72,6 +75,7 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
       } finally { job = null }
     }
   }
+  var revision by remember(file) { mutableStateOf<String?>(null) }
   var stored by remember(file) { mutableStateOf(emptyList<Cue>()) }
   var sidecar by remember(file) { mutableStateOf<File?>(null) }
   var eligible by remember(file) { mutableStateOf(false) }
@@ -80,6 +84,7 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
     run(R.string.speech_error) {
       val plan = IndexPlan.read(context)
       eligible = plan.local && plan.filter(FindIndex.local)(file.path) && tagged(file.path) != null
+      revision = com.local.filemanager.transfer.version(file)
       val existing = FindIndex.speech(context, file)
       stored = existing
       rows = existing
@@ -87,7 +92,16 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
         .firstOrNull { it.isFile && it.canonicalFile == it }
     }
   }
-  fun listen(cue: Cue) {
+  LaunchedEffect(playing, stopAt) {
+    val end = stopAt ?: return@LaunchedEffect
+    val audio = player ?: return@LaunchedEffect
+    while (playing != null && audio.currentPosition < end) delay(30)
+    if (playing != null) {
+      audio.pause()
+      playing = null
+    }
+  }
+  fun listen(cue: Cue, bounded: Boolean = false) {
     val audio = player ?: ExoPlayer.Builder(context).build().also {
       player = it
       it.setAudioAttributes(AudioAttributes.DEFAULT, true)
@@ -109,6 +123,7 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
     } else {
       audio.seekTo(cue.start)
       audio.play()
+      stopAt = cue.end.takeIf { bounded }
       playing = cue
     }
   }
@@ -118,6 +133,30 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
   }
   var translating by remember(file) { mutableStateOf(false) }
   var previous by remember(file) { mutableStateOf<List<Cue>?>(null) }
+  fun stop() {
+    player?.pause()
+    playing = null
+    tool = 0
+  }
+  clip?.let { cut ->
+    WaveEditor(listOf(cut.entry), { clip = null }, cut.start..checkNotNull(cut.end))
+    return
+  }
+  if (tool != 0) CueRange(rows, tool, playing, { listen(it, true) }, ::stop,
+    trim = { start, end ->
+      stop()
+      run(R.string.editor_read) {
+        check(revision != null && com.local.filemanager.transfer.version(file) == revision)
+        clip = WaveCut(FileEntry(file.name, file.path, false, file.length(), file.lastModified()), start, end)
+      }
+    },
+    export = { adjusted, format ->
+      stop()
+      run(R.string.editor_write) {
+        check(revision != null && com.local.filemanager.transfer.version(file) == revision)
+        saved = transcript(context, file, adjusted, format)
+      }
+    })
   if (translating) {
     TranslationSheet(rows, pack.locale.language, { translating = false }) {
       previous = rows
@@ -154,7 +193,7 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
             start = (time / 1000.0).toString()
           else end = (time / 1000.0).toString()
         }
-        ToolButton({ if (a != null && b != null && valid) listen(cue.copy(start = a, end = b)) }) {
+        ToolButton({ if (a != null && b != null && valid) listen(cue.copy(start = a, end = b), true) }) {
           Text(stringResource(R.string.player_play))
         }
       }
@@ -218,6 +257,14 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
             Text(format.uppercase(), Modifier.padding(start = 4.dp))
           }
         }
+        if (rows.size > 1) Option(R.string.video_delay, Icons.Rounded.Schedule) {
+          stop()
+          tool = R.string.video_delay
+        }
+        Option(R.string.studio_wave, Icons.Rounded.ContentCut) {
+          stop()
+          tool = R.string.studio_wave
+        }
         val source = previous
         if (source == null) Option(R.string.studio_translate, Icons.Rounded.Translate) {
           player?.pause()
@@ -232,11 +279,11 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
             Detail(stringResource(R.string.subtitle_hint))
             Option(R.string.index_spoken, Icons.Rounded.Search) {
               val snapshot = rows
-              run(R.string.editor_write) { FindIndex.store(context, file, snapshot); stored = snapshot }
+              run(R.string.editor_write) { FindIndex.store(context, file, snapshot, revision); stored = snapshot }
             }
           }
           if (stored.isNotEmpty()) Option(R.string.index_remove, Icons.Rounded.DeleteOutline) {
-            run(R.string.editor_write) { FindIndex.store(context, file, emptyList()); stored = emptyList() }
+            run(R.string.editor_write) { FindIndex.store(context, file, emptyList(), revision); stored = emptyList() }
           }
         }
         saved?.let { output ->

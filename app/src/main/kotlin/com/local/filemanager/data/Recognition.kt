@@ -13,7 +13,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.tukaani.xz.XZInputStream
 
-private val recognition = Dispatchers.IO.limitedParallelism(1)
+private val recognition = ThumbnailLoader.workers.limitedParallelism(1)
 
 internal class Recognition(private val context: Context, private val language: String) {
   class Page(val text: String, val count: Int)
@@ -61,8 +61,7 @@ internal class Recognition(private val context: Context, private val language: S
 
     suspend fun read(file: File, page: Int): Page {
       currentCoroutineContext().ensureActive()
-      val stat = Os.stat(file.path)
-      val key = "$page/${stat.st_ino}/${stat.st_mtime}/${stat.st_ctime}/${stat.st_size}/${file.path}"
+      val key = "$page/${checkNotNull(com.local.filemanager.transfer.version(file))}/${file.path}"
       pages.get(key)?.let { return it }
       val reader = session()
       val (image, count) = if (file.extension.equals("pdf", true)) {

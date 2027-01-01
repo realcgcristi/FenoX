@@ -29,6 +29,7 @@ internal class Universal(
   private val transcripts: Boolean = true,
 ) {
   private val media = setOf("mp3", "m4a", "aac", "mp4", "m4v", "mkv", "webm", "ogg", "opus", "flac", "wav", "mov", "3gp")
+  private val captions = setOf("srt", "vtt")
   private val office = setOf("docx", "xlsx", "pptx", "odt", "ods", "odp")
   private val tags = if (documents) Tags.get(context).all.value.filter { it.name.contains(term, true) } else emptyList()
   private val ticket = FindIndex.token(context)
@@ -41,6 +42,7 @@ internal class Universal(
 
   private fun accepts(name: String, local: Boolean): Boolean {
     val type = name.substringAfterLast('.', "").lowercase()
+    if (type in captions && local && transcripts) return true
     if (type in media) return documents || transcripts && local
     if (viewable(name)) return documents || language != null
     return documents && (type in office || type in setOf("vtt", "srt", "lrc") ||
@@ -65,8 +67,14 @@ internal class Universal(
     if (exhausted) skip(context.getString(R.string.universal), R.string.search_truncated)
     val job = currentCoroutineContext()
     val reader = Recognition(context, language.orEmpty())
+    val priority = if (ticket != null && plan.local && plan.folders.isNotEmpty())
+      FindIndex.priority(context, term) else emptySet()
+    fun Candidate.stem() = hit.path.substringBeforeLast('.')
+    val playable = if (transcripts) pending.filter { it.local != null && it.hit.path.substringAfterLast('.').lowercase() in media }
+      .groupBy { it.stem() } else emptyMap()
     pending.sortBy { entry ->
       when {
+        entry.hit.path in priority -> -1
         entry.tag != null -> 0
         editable(entry.hit.path.substringAfterLast('/')) -> 1
         viewable(entry.hit.path) -> 3
@@ -120,13 +128,28 @@ internal class Universal(
           }
           val revision = if (other == null) checkNotNull(version(file)) else null
           val candidate = hit.copy(version = revision, linked = other)
-          if (transcripts && other == null && file.extension.lowercase() in media) {
-            val cue = FindIndex.speech(context, file, term).firstOrNull()
-            if (cue != null) {
-              check(version(file) == revision)
-              add(candidate.copy(excerpt = cue.time(cue.start, true) + " · " + cue.text, cue = cue, reason = R.string.search_transcripts))
+          if (transcripts && other == null) {
+            val sidecar = file.extension.lowercase() in captions
+            val video = if (sidecar) playable[entry.stem()]?.singleOrNull() else null
+            val target = video?.let { File(it.hit.path) } ?: file
+            val source = if (video != null) video.hit.copy(version = version(target)) else candidate
+            val cues = when {
+              video != null && video.local?.matches() == true && source.version != null && !TransferService.inUse(target.path) ->
+                try { subtitles(file).filter { it.text.contains(term, true) } }
+                catch (cancelled: CancellationException) { throw cancelled }
+                catch (_: Exception) { emptyList() }
+              file.extension.lowercase() in media -> FindIndex.speech(context, file, term)
+              else -> emptyList()
+            }
+            if (cues.isNotEmpty()) {
+              check(version(file) == revision && version(target) == source.version)
+              for (cue in cues) {
+                job.ensureActive()
+                add(source.copy(excerpt = cue.time(cue.start, true) + " · " + cue.text, cue = cue, reason = R.string.search_transcripts))
+              }
               continue
             }
+            if (sidecar && !documents) continue
           }
           val match = inspect(file, candidate) ?: entry.tag?.let { candidate.copy(excerpt = it, reason = R.string.tags) }
           if (match != null && entry.local?.matches() != false && (revision == null || version(file) == revision)) add(match)
@@ -188,7 +211,7 @@ internal class Universal(
             if (documents) match(text)?.let {
               return hit.copy(excerpt = it, reason = R.string.search_contents, page = page - 1, pages = document.numberOfPages)
             }
-            if (language != null && text.isBlank()) match(extract("ocr:$language", page) { read(file, page - 1).text })?.let {
+            if (language != null && text.count { it.isLetterOrDigit() } < 48) match(extract("ocr:$language", page) { read(file, page - 1).text })?.let {
               return hit.copy(excerpt = it, reason = R.string.ocr_search, page = page - 1, pages = document.numberOfPages)
             }
           }
@@ -218,16 +241,28 @@ internal class Universal(
           remaining -= bytes.size
           val xml = android.util.Xml.newPullParser()
           xml.setInput(bytes.inputStream(), null)
+          val paragraph = StringBuilder()
           while (xml.next() != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
-            if (xml.eventType == org.xmlpull.v1.XmlPullParser.TEXT) match(xml.text)?.let {
-              return hit.copy(excerpt = it, reason = R.string.cat_documents)
+            job.ensureActive()
+            when (xml.eventType) {
+              org.xmlpull.v1.XmlPullParser.TEXT -> if (!xml.isWhitespace || xml.text == " ") paragraph.append(xml.text)
+              org.xmlpull.v1.XmlPullParser.START_TAG -> if (xml.name == "tab" || xml.name == "br") paragraph.append(' ')
+              org.xmlpull.v1.XmlPullParser.END_TAG -> when (xml.name) {
+                "p", "si", "c", "table-cell", "h", "v" -> {
+                  match(paragraph.toString())?.let { return hit.copy(excerpt = it, reason = R.string.cat_documents) }
+                  paragraph.clear()
+                }
+              }
             }
           }
+          match(paragraph.toString())?.let { return hit.copy(excerpt = it, reason = R.string.cat_documents) }
         }
       }
       Archives.suffix(file.name).isNotEmpty() -> {
         val archive = Archives.read(file) { job.ensureActive() }
-        archive.items.keys.firstOrNull { it.contains(term, true) }?.let {
+        val found = archive.items.keys.firstOrNull { it.contains(term, true) }
+          ?: Archives.search(archive, term) { job.ensureActive() }
+        found?.let {
           return hit.copy(excerpt = it, reason = R.string.cat_archives)
         }
       }

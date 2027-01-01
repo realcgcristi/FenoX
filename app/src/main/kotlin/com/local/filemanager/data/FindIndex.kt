@@ -59,6 +59,13 @@ internal object FindIndex {
         text TEXT,folded TEXT,PRIMARY KEY(path,start))""")
       execSQL("""CREATE TABLE IF NOT EXISTS extracted(path TEXT,version TEXT,kind TEXT,page INTEGER,
         text TEXT,PRIMARY KEY(path,kind,page))""")
+      if (version < 1) transaction {
+        execSQL("ALTER TABLE spoken ADD COLUMN revision TEXT")
+        execSQL("ALTER TABLE extracted ADD COLUMN cost INTEGER NOT NULL DEFAULT 0")
+        execSQL("ALTER TABLE extracted ADD COLUMN reused INTEGER NOT NULL DEFAULT 0")
+        execSQL("UPDATE extracted SET cost=length(CAST(text AS BLOB))+length(path)+192")
+        version = 1
+      }
       opened = this
     }
   }
@@ -124,6 +131,26 @@ internal object FindIndex {
     changes.update { it + 1 }
   }
 
+  fun priority(context: Context, term: String): Set<String> {
+    if (!allowed(context) || term.isBlank() || term.length > 256) return emptySet()
+    val db = db(context)
+    return try {
+      if (db.version < 2) db.transaction {
+        if (db.version >= 2) return@transaction
+        db.execSQL("CREATE VIRTUAL TABLE phrases USING fts4(text,content='extracted',tokenize=unicode61)")
+        db.execSQL("CREATE TRIGGER remove_phrase BEFORE DELETE ON extracted BEGIN DELETE FROM phrases WHERE docid=old.rowid; END")
+        db.execSQL("CREATE TRIGGER add_phrase AFTER INSERT ON extracted BEGIN INSERT INTO phrases(docid,text) VALUES(new.rowid,new.text); END")
+        db.execSQL("INSERT INTO phrases(phrases) VALUES('rebuild')")
+        db.version = 2
+      }
+      val phrase = term.replace('"', ' ').trim()
+      db.rawQuery("""SELECT DISTINCT path FROM extracted JOIN phrases ON extracted.rowid=phrases.docid
+        WHERE phrases MATCH ? LIMIT 2048""", arrayOf("\"$phrase\"")).use { rows ->
+        buildSet { while (rows.moveToNext()) add(rows.getString(0)) }
+      }
+    } catch (_: android.database.sqlite.SQLiteException) { emptySet() }
+  }
+
   suspend fun extract(
     context: Context, mark: Long?, file: File, version: String?, kind: String, page: Int,
     read: suspend () -> String,
@@ -134,34 +161,48 @@ internal object FindIndex {
       db(context).rawQuery("SELECT text FROM extracted WHERE path=? AND kind=? AND page=? AND version=?",
         arrayOf(path, kind, page.toString(), version)).use { rows -> if (rows.moveToFirst()) rows.getString(0) else null }
     }.getOrNull()
-    if (saved != null && mark == token(context)) return saved
+    if (saved != null && mark == token(context)) {
+      runCatching { db(context).execSQL("UPDATE extracted SET reused=1 WHERE path=? AND kind=? AND page=? AND reused=0",
+        arrayOf<Any>(path, kind, page)) }
+      return saved
+    }
     val text = read()
     currentCoroutineContext().ensureActive()
     if (text.length <= 65536 && com.local.filemanager.transfer.version(file) == version) runCatching {
       val db = db(context)
       db.transaction(exclusive = false) {
         if (mark != token(context)) return@transaction
-        db.execSQL("INSERT OR REPLACE INTO extracted VALUES(?,?,?,?,?)", arrayOf<Any?>(path, version, kind, page, text))
-        db.execSQL("DELETE FROM extracted WHERE rowid <= (SELECT rowid FROM extracted ORDER BY rowid DESC LIMIT 1 OFFSET 512)")
+        db.delete("extracted", "path=? AND kind=? AND page=?", arrayOf(path, kind, page.toString()))
+        val cost = text.toByteArray().size + path.toByteArray().size + 192
+        db.execSQL("INSERT INTO extracted VALUES(?,?,?,?,?,?,0)", arrayOf<Any>(path, version, kind, page, text, cost))
+        val trim = db.rawQuery("SELECT count(*),sum(cost) FROM extracted", null).use {
+          it.moveToFirst()
+          it.getInt(0) > 8192 || it.getLong(1) > 16L * 1024 * 1024
+        }
+        if (trim) {
+          db.execSQL("DELETE FROM extracted WHERE rowid IN (SELECT rowid FROM extracted ORDER BY reused,rowid LIMIT 128)")
+          db.execSQL("UPDATE extracted SET reused=0 WHERE reused>0")
+        }
         check(mark == token(context))
       }
     }
     return text
   }
 
-  suspend fun store(context: Context, file: File, cues: List<Cue>) {
+  suspend fun store(context: Context, file: File, cues: List<Cue>, revision: String?) {
     val mark = checkNotNull(token(context))
     val task = currentCoroutineContext()
     val path = file.path
     val size = file.length()
     val changed = file.lastModified()
     val plan = IndexPlan.read(context)
+    require(cues.isEmpty() || revision != null && revision == com.local.filemanager.transfer.version(file))
     require(cues.isEmpty() || plan.local && plan.filter(local)(path) && tagged(path) != null)
     require(file.isFile && file.canonicalPath == path && "/." !in path && !Trash.reserved(path))
     val db = db(context)
     db.transaction(exclusive = false) {
       db.delete("spoken", "path=?", arrayOf(path))
-      db.compileStatement("INSERT OR REPLACE INTO spoken VALUES(?,?,?,?,?,?,?)").use { row ->
+      db.compileStatement("INSERT OR REPLACE INTO spoken VALUES(?,?,?,?,?,?,?,?)").use { row ->
         row.bindString(1, path)
         row.bindLong(2, size)
         row.bindLong(3, changed)
@@ -171,9 +212,11 @@ internal object FindIndex {
           row.bindLong(5, cue.end)
           row.bindString(6, cue.text)
           row.bindString(7, cue.text.lowercase())
+          row.bindString(8, checkNotNull(revision))
           row.executeInsert()
         }
       }
+      check(cues.isEmpty() || revision == com.local.filemanager.transfer.version(file))
       check(mark == token(context) && size == file.length() && changed == file.lastModified())
     }
   }
@@ -181,11 +224,21 @@ internal object FindIndex {
   fun speech(context: Context, file: File, term: String = ""): List<Cue> {
     if (!allowed(context) || "/." in file.path || !file.isFile || file.canonicalFile != file) return emptyList()
     val plan = IndexPlan.read(context)
-    if (!plan.local || !plan.filter(local)(file.path)) return emptyList()
-    val cap = if (term.isEmpty()) 50000 else 1
-    val args = arrayOf(file.path, file.length().toString(), file.lastModified().toString(), term.lowercase())
-    return db(context).rawQuery("""SELECT start,end,text FROM spoken WHERE path=? AND bytes=? AND modified=?
-      AND instr(folded,?)>0 ORDER BY start LIMIT $cap""", args).use { rows ->
+    if (!plan.local || !plan.filter(local)(file.path) || SettingsStore.get(context).omitted(file.path)) return emptyList()
+    val revision = com.local.filemanager.transfer.version(file) ?: return emptyList()
+    val db = db(context)
+    val args = arrayOf(file.path, revision, term.lowercase())
+    val matches = db.rawQuery("SELECT 1 FROM spoken WHERE path=? AND revision IS NULL LIMIT 1",
+      arrayOf(file.path)).use { it.moveToFirst() }
+    if (matches) {
+      val size = file.length()
+      val modified = file.lastModified()
+      if (revision != com.local.filemanager.transfer.version(file)) return emptyList()
+      db.execSQL("UPDATE spoken SET revision=? WHERE path=? AND revision IS NULL AND bytes=? AND modified=?",
+        arrayOf(revision, file.path, size, modified))
+    }
+    return db.rawQuery("""SELECT start,end,text FROM spoken WHERE path=? AND revision=?
+      AND instr(folded,?)>0 ORDER BY start LIMIT 50000""", args).use { rows ->
       buildList {
         while (rows.moveToNext()) add(Cue(rows.getLong(0), rows.getLong(1), rows.getString(2)))
       }
@@ -280,13 +333,24 @@ internal object FindIndex {
         if (key == local) {
           val threshold = alert(context).threshold
           if (threshold > 0) db.execSQL("""INSERT OR REPLACE INTO alerts
-            SELECT ?,?,?,parent,sum(ifnull(newSize,0)-ifnull(oldSize,0)) AS delta
-            FROM changes WHERE drive=? GROUP BY parent HAVING delta>=? ORDER BY delta DESC,parent LIMIT 1""",
-            arrayOf<Any>(key, threshold, now, key, threshold * 1_048_576L))
+            SELECT ?,?,?,folder,sum(growth) AS delta FROM (
+              SELECT CASE WHEN parent=? THEN parent ELSE ? || substr(rel,1,instr(rel,'/')-1) END AS folder,growth
+              FROM (SELECT parent,substr(path,?) AS rel,ifnull(newSize,0)-ifnull(oldSize,0) AS growth
+                FROM changes WHERE drive=? AND instr(path,?)=1))
+            GROUP BY folder HAVING delta>=? ORDER BY delta DESC,folder LIMIT 1""",
+            arrayOf<Any>(key, threshold, now, root.dropLast(1), root, root.length + 1, key, root, threshold * 1_048_576L))
         }
       }
       active()
-      if (key == local) db.execSQL("DELETE FROM extracted WHERE path NOT IN (SELECT path FROM incoming)")
+      if (key == local) {
+        db.execSQL("DELETE FROM extracted WHERE path NOT IN (SELECT path FROM incoming)")
+        val settings = SettingsStore.get(context)
+        val stale = db.rawQuery("""SELECT DISTINCT path FROM spoken WHERE NOT EXISTS (SELECT 1 FROM incoming n
+          WHERE n.path=spoken.path AND n.bytes=spoken.bytes AND n.modified=spoken.modified)""", null).use { rows ->
+          buildList { while (rows.moveToNext()) add(rows.getString(0)) }
+        }
+        for (path in stale) if (!settings.omitted(path)) db.delete("spoken", "path=?", arrayOf(path))
+      }
       db.delete("files", "drive=?", arrayOf(key))
       db.execSQL("INSERT INTO files SELECT ?,path,parent,folded,bytes,modified,identity FROM incoming", arrayOf(key))
       db.delete("incoming", null, null)
@@ -306,9 +370,13 @@ internal object FindIndex {
     if (ticket != null && ticket == token(context)) last = WeakReference(stats)
   }
 
-  suspend fun find(context: Context, key: String, text: String, root: String = "", filters: Natural? = null, limit: Int = Int.MAX_VALUE): List<IndexRow> {
-    if (!allowed(context) || text.isBlank() && filters == null || !IndexPlan.read(context).allows(key)) return emptyList()
+  suspend fun find(
+    context: Context, key: String, text: String, root: String = "", filters: Natural? = null, limit: Int = Int.MAX_VALUE,
+    accepts: ((IndexRow) -> Boolean)? = null,
+  ): List<IndexRow> {
+    if (!allowed(context) || text.isBlank() && filters == null && accepts == null || !IndexPlan.read(context).allows(key)) return emptyList()
     val job = currentCoroutineContext()
+    val config = SettingsStore.get(context)
     val order = when (filters?.order) {
       QueryOrder.Largest -> "bytes DESC"
       QueryOrder.Smallest -> "bytes ASC"
@@ -322,14 +390,51 @@ internal object FindIndex {
         while (cursor.moveToNext()) {
           job.ensureActive()
           val path = cursor.getString(0)
-          if (path.contains("/.")) continue
+          if (path.contains("/.") || key == local && config.omitted(path)) continue
           val row = IndexRow(path, cursor.getLong(1), cursor.getLong(2), cursor.isNull(1))
           if (filters?.accepts(path, row.folder, row.size, row.modified, key == local) == false) continue
+          if (accepts?.invoke(row) == false) continue
           add(row)
           if (size >= limit || key == local && size >= 256) break
         }
       }
     }
+  }
+
+  suspend fun locations(context: Context, text: String): List<FileEntry> {
+    val config = SettingsStore.get(context)
+    val plan = IndexPlan.read(context)
+    if (!config.recording || !plan.local || !FileRepository(context).hasStorageAccess()) return emptyList()
+    val words = text.lowercase().split(' ').filter(String::isNotBlank).take(8)
+    if (words.isEmpty()) return emptyList()
+    val included = plan.filter(local)
+    val root = Environment.getExternalStorageDirectory().path + "/"
+    val order = config.opened
+    val paths = order.toMutableSet()
+    val job = currentCoroutineContext()
+    val sql = words.filter { it.all(Char::isLowerCase) && it.all { c -> c in 'a'..'z' } }
+    val where = sql.joinToString("") { " AND instr(lower(path),?)>0" }
+    db(context).rawQuery("SELECT path FROM files WHERE drive=? AND bytes IS NULL$where ORDER BY modified DESC",
+      (listOf(local) + sql).toTypedArray()).use { rows ->
+      while (paths.size < 512 && rows.moveToNext()) {
+        job.ensureActive()
+        val path = rows.getString(0)
+        if (words.all { path.contains(it, true) }) paths.add(path)
+      }
+    }
+    return paths.asSequence().filter { path ->
+      path.startsWith(root) && !config.omitted(path) && "/." !in path && included(path) && !Trash.reserved(path) &&
+        !FileOperations.staging(path) && words.all { path.contains(it, true) }
+    }.sortedByDescending { path ->
+      val recent = order.indexOf(path)
+      val score = if (recent < 0) 0 else 40 - recent + config.frequency(path) * 4
+      score + (if (path.substringAfterLast('/').startsWith(words.last(), true)) 20 else 0)
+    }.mapNotNull { path ->
+      job.ensureActive()
+      val dir = File(path)
+      if (dir.isDirectory && runCatching { dir.canonicalPath == path }.getOrDefault(false))
+        FileEntry(dir.name, path, true, 0, dir.lastModified()) else null
+    }.take(8).toList().takeIf { config.recording }.orEmpty()
   }
 
   suspend fun early(context: Context, root: File, text: String, filters: Natural? = null): List<FileEntry> {
@@ -341,7 +446,7 @@ internal object FindIndex {
       find(context, local, text, root.path + "/", filters).mapNotNull { item ->
         job.ensureActive()
         val path = item.path
-        if (!path.startsWith("$storage/") || Trash.reserved(path) || FileOperations.staging(path) ||
+        if (!path.startsWith("$storage/") || SettingsStore.get(context).omitted(path) || Trash.reserved(path) || FileOperations.staging(path) ||
           path.startsWith("$storage/Android/data/") || path.startsWith("$storage/Android/obb/")) return@mapNotNull null
         val file = File(path)
         val stat = runCatching { Os.lstat(path) }.getOrNull() ?: return@mapNotNull null
