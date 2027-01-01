@@ -29,10 +29,59 @@ import org.json.JSONObject
 
 @Composable
 internal fun Tools(entries: List<FileEntry>, dismiss: () -> Unit) {
-  if (entries.isEmpty() || entries.any { it.isDirectory }) return
+  if (entries.isEmpty()) return
   val show = LocalPanel.current
   val reveal = LocalReveal.current
+  Option(R.string.shelf_add, Icons.Rounded.CollectionsBookmark) {
+    dismiss()
+    show { close -> Shelf(entries.map { it.path }, reveal, close) }
+  }
+  if (entries.any { it.isDirectory }) return
   val item = entries.singleOrNull()
+  if (entries.size > 1) {
+    if (comparableFiles(entries)) Option(R.string.compare_files, Icons.Rounded.Compare) {
+      dismiss()
+      show { close -> CompareFiles(entries, close) }
+    }
+    Option(R.string.metadata_inspector, Icons.Rounded.Info) {
+      dismiss()
+      show { close -> MetadataInspector(entries, close) }
+    }
+  }
+  if (item != null && item.name.endsWith(".pdf", true)) {
+    Option(R.string.pdf_forms, Icons.Rounded.EditNote) {
+      dismiss()
+      show { close -> PdfForms(File(item.path), reveal, close) }
+    }
+    Option(R.string.pdf_redaction, Icons.Rounded.VisibilityOff) {
+      dismiss()
+      show { close -> PdfRedaction(File(item.path), reveal, close) }
+    }
+  }
+  if (entries.size in 2..8 && entries.all { com.local.filemanager.ui.editor.editable(it.name) }) {
+    Option(R.string.editor_tabs, Icons.Rounded.Tab) {
+      dismiss()
+      show { close -> com.local.filemanager.ui.editor.Editor(entries.map { it.path }, close) }
+    }
+  }
+  if (item != null && Archives.suffix(item.name).isNotEmpty()) {
+    Option(R.string.mount_archive, Icons.Rounded.FolderOpen) {
+      dismiss()
+      show { close -> Mounted(File(item.path), null, close) }
+    }
+  }
+  if (item != null && readableDocument(item.name)) {
+    Option(R.string.document_reader, Icons.Rounded.MenuBook) {
+      dismiss()
+      show { close -> DocumentTool(File(item.path), reveal, close) }
+    }
+  }
+  if (item != null && database(item.name)) {
+    Option(R.string.sqlite_open, Icons.Rounded.Storage) {
+      dismiss()
+      show { close -> Database(File(item.path), close) }
+    }
+  }
   val kind = item?.let { com.local.filemanager.ui.icons.fileKindFor(it.name) }
   if (item != null && kind == com.local.filemanager.ui.icons.FileKind.Video) {
     Option(R.string.video_tools, Icons.Rounded.VideoSettings) {
@@ -52,18 +101,32 @@ internal fun Tools(entries: List<FileEntry>, dismiss: () -> Unit) {
       show { close -> Transcribe(File(item.path), reveal, close) }
     }
   }
+  Option(R.string.vault_copy, Icons.Rounded.Lock) {
+    dismiss()
+    show { close -> Safe(entries.map { it.path }, close) }
+  }
+  if (item != null) Option(R.string.file_handlers, Icons.Rounded.Apps) {
+    dismiss()
+    show { close -> Handlers(File(item.path), close) }
+  }
   Option(R.string.custom_actions, Icons.Rounded.PlaylistPlay) {
     dismiss()
     show { close -> Actions(entries, reveal, close) }
   }
 }
 
-private data class Action(
+internal data class Action(
   val path: String, val move: Boolean = false, val base: String = "", val format: Encoding? = null,
   val edge: Int = 2048, val mark: String = "", val tag: String? = null,
 ) {
   fun json() = JSONObject().put("path", path).put("move", move).put("base", base).put("format", format?.name)
     .put("edge", edge).put("mark", mark).put("tag", tag)
+
+  companion object {
+    fun read(row: JSONObject) = Action(row.getString("path"), row.getBoolean("move"), row.getString("base"),
+      row.optString("format").takeIf { it.isNotBlank() }?.let(Encoding::valueOf),
+      row.getInt("edge"), row.optString("mark"), row.optString("tag").takeIf { it.isNotEmpty() })
+  }
 
   fun name(item: FileEntry, index: Int): String {
     val name = if (base.isBlank()) item.name else Pattern(base = base, start = "001").name(item, index)
@@ -181,11 +244,8 @@ private fun Actions(entries: List<FileEntry>, reveal: ((String) -> Unit)?, close
     FileOperations.isValidName(action.name(entries.first(), 0)) &&
     !(action.move && action.format == null && action.base.isBlank() && entries.any { File(it.path).parent == action.path })
   if (presets) {
-    Presets(prefs, action, { presets = false }, { action = it; presets = false }, read = { row ->
-      Action(row.getString("path"), row.getBoolean("move"), row.getString("base"),
-        row.optString("format").takeIf { it.isNotBlank() }?.let(Encoding::valueOf),
-        row.getInt("edge"), row.optString("mark"), row.optString("tag").takeIf { it.isNotEmpty() })
-    }, write = { action.json() }, ready = ready, summary = { it.path })
+    Presets(prefs, action, { presets = false }, { action = it; presets = false },
+      read = Action::read, write = { action.json() }, ready = ready, summary = { it.path })
     return
   }
   if (folder) {

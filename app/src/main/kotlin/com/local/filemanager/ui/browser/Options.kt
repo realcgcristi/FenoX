@@ -15,6 +15,9 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Autorenew
+import androidx.compose.material.icons.rounded.Restore
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Image
@@ -68,6 +71,19 @@ internal fun StyleOption(path: String, dismiss: () -> Unit) {
   Option(R.string.checksums, Icons.Rounded.Fingerprint) {
     dismiss()
     show { close -> Checksums(path, close) }
+  }
+  val reveal = LocalReveal.current
+  Option(R.string.automation, Icons.Rounded.Autorenew) {
+    dismiss()
+    show { close -> Automations(path, close) }
+  }
+  Option(R.string.snapshot_title, Icons.Rounded.Restore) {
+    dismiss()
+    show { close -> Versions(path, reveal, close) }
+  }
+  if (com.local.filemanager.ui.viewer.repository(File(path))) Option(R.string.git_open, Icons.Rounded.Code) {
+    dismiss()
+    show { close -> com.local.filemanager.ui.viewer.Repository(File(path), close) }
   }
   Option(R.string.folder_style, Icons.Rounded.Palette) {
     dismiss()
