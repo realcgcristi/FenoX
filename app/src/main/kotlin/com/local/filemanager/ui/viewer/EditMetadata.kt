@@ -70,7 +70,7 @@ private suspend fun File.verifyLocation() {
   }
 }
 
-private suspend fun Photo.write(changes: Map<String, String>, clear: Boolean): StorageItem {
+internal suspend fun Photo.write(changes: Map<String, String>, clear: Boolean): StorageItem {
   check(original.matches() && editable)
   val source = File(original.path)
   val folder = checkNotNull(source.parentFile)
@@ -162,5 +162,69 @@ internal fun EditMetadata(photo: Photo, close: () -> Unit, saved: (StorageItem) 
       Text(stringResource(R.string.editor_copy))
     }
     PearlButton(::dismiss, Modifier.fillMaxWidth()) { Text(stringResource(R.string.rename_cancel)) }
+  }
+}
+
+@Composable
+internal fun BatchMetadata(entries: List<com.local.filemanager.data.FileEntry>, close: () -> Unit) {
+  val context = LocalContext.current.applicationContext
+  val repo = remember(context) { FileRepository(context) }
+  val keys = tags.filterKeys { it == Exif.TAG_IMAGE_DESCRIPTION || it == Exif.TAG_ARTIST ||
+    entries.none { file -> file.name.endsWith(".pdf", true) } }
+  val photos = entries.any { !it.name.endsWith(".pdf", true) }
+  val values = remember { mutableStateMapOf<String, String>() }
+  var clear by remember { mutableStateOf(false) }
+  var done by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
+  val changes = values.filterValues { it.isNotBlank() }
+  val ascii = !photos || changes.values.all { text -> text.all { it.code in 32..126 } }
+  val valid = changes[Exif.TAG_DATETIME_ORIGINAL]?.let { runCatching { LocalDateTime.parse(it, date) }.isSuccess } != false
+  com.local.filemanager.ui.browser.Workshop(R.string.meta_edit, close) { work ->
+    val result = done
+    if (result != null) {
+      val (completed, failed) = result
+      Detail(stringResource(R.string.connected_partial, completed, failed.size))
+      failed.take(12).forEach { Detail(it) }
+    } else {
+      Detail(stringResource(R.string.selected_count, entries.size))
+      Detail(stringResource(R.string.pdf_original))
+      for ((key, label) in keys) {
+        EntryField(values[key].orEmpty(), { if (it.length <= 512) values[key] = it }, Modifier.fillMaxWidth().padding(4.dp),
+          label = { Text(stringResource(label)) }, singleLine = true,
+          supportingText = if (key == Exif.TAG_DATETIME_ORIGINAL) ({ Text("YYYY:MM:DD HH:mm:ss") }) else null,
+          isError = key == Exif.TAG_DATETIME_ORIGINAL && !valid)
+      }
+      if (!ascii) Detail(stringResource(R.string.meta_invalid))
+      if (photos) MediaSetting(R.string.meta_clear, clear, { clear = it })
+      com.local.filemanager.ui.browser.Run(R.string.editor_copy, ascii && valid && (changes.isNotEmpty() || clear)) {
+        val remove = clear
+        work.run({
+          var completed = 0
+          val errors = mutableListOf<String>()
+          for (entry in entries) {
+            currentCoroutineContext().ensureActive()
+            work.status = entry.name
+            try {
+              if (entry.name.endsWith(".pdf", true)) {
+                if (changes.isEmpty()) continue
+                repo.rewritePdf(entry) { doc ->
+                  changes[Exif.TAG_IMAGE_DESCRIPTION]?.let { doc.documentInformation.title = it }
+                  changes[Exif.TAG_ARTIST]?.let { doc.documentInformation.author = it }
+                }
+              } else {
+                val photo = Photo(File(entry.path))
+                check(repo.mediaInput(entry).matches())
+                val target = photo.write(changes, remove)
+                repo.notifyFilesChanged(listOf(target.path))
+                com.local.filemanager.transfer.TransferService.changed()
+              }
+              completed++
+            } catch (e: CancellationException) { throw e }
+            catch (_: Exception) { errors.add(entry.name) }
+          }
+          completed to errors
+        }) { done = it }
+      }
+    }
+    PearlButton(close, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
   }
 }
