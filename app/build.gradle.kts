@@ -61,6 +61,8 @@ dependencies {
   implementation("com.github.topjohnwu.libsu:service:6.0.0")
   implementation("dev.rikka.shizuku:api:13.1.5")
   implementation("dev.rikka.shizuku:provider:13.1.5")
+  implementation("com.google.android.gms:play-services-cast-framework:23.0.0")
+  implementation("androidx.mediarouter:mediarouter:1.8.1")
   implementation("me.zhanghai.android.libarchive:library:1.1.7")
   implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
   implementation("androidx.work:work-runtime:2.12.0")

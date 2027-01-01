@@ -59,6 +59,9 @@
             android:exported="true"
             android:multiprocess="false"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <meta-data
+            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="com.local.filemanager.ui.viewer.ReceiverOptions" />
         <activity
             android:name=".ui.browser.RoutinePicker"
             android:label="@string/automation"
