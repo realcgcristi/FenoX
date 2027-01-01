@@ -80,3 +80,65 @@ internal fun Address(start: String, open: (String) -> Unit, close: () -> Unit) {
     }
   }
 }
+
+private fun glob(input: String) = input.split(';').joinToString("|") { value ->
+  val pattern = value.trim().ifEmpty { "*" }
+  pattern.split('*').joinToString(".*") { part -> part.split('?').joinToString(".") { Pattern.quote(it) } }
+}
+
+@Composable
+internal fun SelectPattern(entries: List<FileEntry>, select: (Set<String>) -> Unit, close: () -> Unit) {
+  var name by remember { mutableStateOf("") }
+  var regex by remember { mutableStateOf(false) }
+  var larger by remember { mutableStateOf("") }
+  var smaller by remember { mutableStateOf("") }
+  var after by remember { mutableStateOf("") }
+  var before by remember { mutableStateOf("") }
+  var folders by remember { mutableStateOf(false) }
+  val input = listOf(name, regex, larger, smaller, after, before, folders, entries)
+  val result by produceState<Result<Set<String>>?>(null, input) {
+    value = null
+    delay(90)
+    value = withContext(Dispatchers.Default) {
+      runCatching {
+        val rule = Pattern.compile(if (regex) name else glob(name), Pattern.CASE_INSENSITIVE)
+        val min = larger.takeIf { it.isNotBlank() }?.toLong() ?: 0L
+        val max = smaller.takeIf { it.isNotBlank() }?.toLong() ?: Long.MAX_VALUE
+        fun day(d: String, next: Long) = LocalDate.parse(d).plusDays(next).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val since = if (after.isBlank()) 0 else day(after, 0)
+        val end = if (before.isBlank()) Long.MAX_VALUE else day(before, 1)
+        require(min in 0..max && since < end)
+        entries.asSequence().filter {
+          it.isDirectory == folders && it.lastModified in since until end && (folders || it.sizeBytes in min..max) &&
+            (name.isBlank() || rule.matcher(it.name).let { m -> if (regex) m.find() else m.matches() })
+        }.map { it.path }.toSet()
+      }
+    }
+  }
+  BrowserSheet(stringResource(R.string.select_pattern), close) {
+    ShortField(R.string.batch_name, name) { name = it }
+    if (!regex) Detail("*.jpg; *.png; IMG_????.webp")
+    Choice(R.string.search_pattern, regex) { regex = it }
+    Choice(R.string.search_folders, folders) { folders = it }
+    if (!folders) Bounds(stringResource(R.string.properties_size) + " (B)", larger, smaller, { larger = it }, { smaller = it })
+    Bounds(stringResource(R.string.properties_modified) + " (YYYY-MM-DD)", after, before, { after = it }, { before = it })
+    val paths = result?.getOrNull()
+    if (result?.isFailure == true) Detail(when (result?.exceptionOrNull()) {
+      is com.google.re2j.PatternSyntaxException -> stringResource(R.string.search_invalid)
+      is java.time.format.DateTimeParseException -> stringResource(R.string.properties_modified) + " · YYYY-MM-DD"
+      else -> "0 ≤ min ≤ max"
+    })
+    ActionButton({ if (paths != null) { select(paths); close() } }, Modifier.fillMaxWidth(), enabled = !paths.isNullOrEmpty()) {
+      Text(stringResource(R.string.selected_count, paths?.size ?: 0))
+    }
+  }
+}
+
+@Composable
+private fun Bounds(title: String, from: String, to: String, lower: (String) -> Unit, upper: (String) -> Unit) {
+  Detail(title)
+  Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    EntryField(from, lower, Modifier.weight(1f), singleLine = true, label = { Text("≥") })
+    EntryField(to, upper, Modifier.weight(1f), singleLine = true, label = { Text("≤") })
+  }
+}

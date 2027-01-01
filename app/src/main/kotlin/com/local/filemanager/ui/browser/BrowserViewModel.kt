@@ -322,6 +322,14 @@ class BrowserViewModel(
     _uiState.update { it.copy(selectedPaths = next) }
   }
 
+  fun choose(paths: Set<String>) {
+    val state = _uiState.value
+    if (state.busy || state.searching || state.renameDialog != null || state.deleteDialog != null) return
+    val current = state.entries.mapNotNullTo(mutableSetOf()) { it.path.takeIf(paths::contains) }
+    if (state.recursive) current.removeAll { it.ancestor(current) != null }
+    _uiState.update { it.copy(selectedPaths = current) }
+  }
+
   fun selectAll() {
     val state = _uiState.value
     if (state.busy || state.renameDialog != null || state.deleteDialog != null) return
