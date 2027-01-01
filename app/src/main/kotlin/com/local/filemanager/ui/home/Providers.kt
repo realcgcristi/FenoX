@@ -34,6 +34,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.PieChart
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.FolderOpen
@@ -140,11 +142,17 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
   }
   val folder = path.lastOrNull()
   var workspace by remember { mutableStateOf(false) }
+  var version by remember { mutableIntStateOf(0) }
+  var cloud by remember { mutableStateOf(false) }
+  var analysis by remember { mutableStateOf(false) }
+  var server by remember { mutableStateOf<Location?>(null) }
+  if (cloud) CloudLogin({ cloud = false }) { cloud = false; server = it }
+  if (analysis && folder != null) DriveUsage(Location.Device(path)) { analysis = false; version++ }
+  server?.let { ConnectedFiles(it, choose = false) { server = null } }
   var saving by remember { mutableStateOf(false) }
   var pending by rememberSaveable { mutableStateOf<Uri?>(null) }
   var page by remember(folder) { mutableStateOf<Page?>(null) }
   var failed by remember(folder) { mutableStateOf(false) }
-  var version by remember { mutableIntStateOf(0) }
   if (workspace) ConnectedFiles(
     if (folder == null) Location.Local(android.os.Environment.getExternalStorageDirectory()) else Location.Device(path),
     choose = folder == null,
@@ -274,10 +282,14 @@ fun Providers(onBack: () -> Unit, initial: String? = null) {
           }
         }
         item { DeviceRetries(folder) }
+        if (folder == null) item { Option(R.string.cat_cloud, Icons.Rounded.Cloud) { cloud = true } }
         item {
           Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
               Option(R.string.connected_files, Icons.Rounded.FolderOpen) { workspace = true }
+            }
+            if (folder != null && current != null) IconButton({ analysis = true }) {
+              Icon(Icons.Rounded.PieChart, stringResource(R.string.cat_storage_analysis))
             }
             if (folder != null && current != null) IconButton({ saving = true }) {
               Icon(Icons.Rounded.Add, stringResource(R.string.action_add_bookmark))

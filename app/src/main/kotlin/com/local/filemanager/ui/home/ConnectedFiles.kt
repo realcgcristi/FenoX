@@ -92,7 +92,7 @@ private class DriveTab(initial: Location, val title: String, focus: String? = nu
 private data class DriveSelection(val drive: DriveTab, val source: Location, val files: List<LinkedItem>)
 private data class DriveTransfer(val selection: DriveSelection, val target: Location, val title: String, val move: Boolean)
 private data class DriveUpdate(val origin: Location, val items: List<LinkedItem>, val action: Int, val target: Location? = null)
-private data class DriveSample(val origin: Location, val item: LinkedItem)
+internal data class DriveSample(val origin: Location, val item: LinkedItem)
 
 @Composable
 internal fun ConnectedButton(path: String, labeled: Boolean = false) {
@@ -131,6 +131,9 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
     var preview by remember { mutableStateOf<DriveSample?>(null) }
     var rememberFolder by remember { mutableStateOf<Boolean?>(null) }
     var pairing by remember { mutableStateOf(false) }
+    var profile by remember { mutableStateOf(false) }
+    var analysis by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<Pair<Location.Server, RemoteEntry>?>(null) }
     var change by remember { mutableStateOf<DriveUpdate?>(null) }
     var send by remember { mutableStateOf<DriveTransfer?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -301,7 +304,12 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
               MenuEntry({ Text(stringResource(R.string.action_add_bookmark)) }, { expanded = false; rememberFolder = false })
               MenuEntry({ Text(stringResource(R.string.connected_offline)) }, { expanded = false; rememberFolder = true })
             }
-            if (here is Location.Server && here.client.streams) MenuEntry(
+            MenuEntry({ Text(stringResource(R.string.cat_storage_analysis)) }, { expanded = false; analysis = true })
+            if (here is Location.Server) MenuEntry({ Text(stringResource(R.string.remote_login)) }, {
+              expanded = false
+              profile = true
+            })
+            if (here is Location.Server && here.client.canMove) MenuEntry(
               { Text(stringResource(R.string.sync_folders)) }, { expanded = false; pairing = true },
             )
             if (here is Location.Server) MenuEntry(
@@ -388,6 +396,9 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
                 Text(stringResource(R.string.move_here))
               }
           } else PearlButton({ add = true }, enabled = !busy) { Text(stringResource(R.string.transfer_copy_to)) }
+          val text = files.singleOrNull()?.remote
+          if (canChange && source is Location.Server && text != null && text.editableOn(source))
+            ToolButton({ editing = source to text }) { Icon(Icons.Rounded.TextSnippet, stringResource(R.string.edit_text_file)) }
           if (canChange && files.size == 1 && files.first().supports(Document.FLAG_SUPPORTS_RENAME))
             ToolButton({ change = DriveUpdate(source, files, R.string.action_rename, source) }) {
               Icon(Icons.Rounded.Edit, stringResource(R.string.action_rename))
@@ -398,6 +409,11 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
             }
         }
       }
+    }
+    if (profile && here is Location.Server) SaveServer(here) { profile = false }
+    if (analysis) DriveUsage(here) { analysis = false; tabs.forEach { it.revision++ } }
+    editing?.let { (server, entry) ->
+      ServerEditor(server, entry) { editing = null; mark = null; tabs.forEach { it.revision++ } }
     }
     if (add) LocationPicker({ add = false }, ::append)
     if (finding) Find("", { finding = false }, tabs.map { it.location }) { location, id ->
@@ -543,7 +559,7 @@ private fun DriveChange(request: DriveUpdate, close: () -> Unit, run: (String) -
 }
 
 @Composable
-private fun DrivePreview(sample: DriveSample, close: () -> Unit) {
+internal fun DrivePreview(sample: DriveSample, close: () -> Unit) {
   val context = LocalContext.current
   val item = sample.item
   var file by remember { mutableStateOf<File?>(null) }

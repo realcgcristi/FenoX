@@ -71,7 +71,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val limit = 15
-private class Folder(val rows: StorageRows, val bytes: Long)
+internal class Blocks(val bytes: Long, val count: Int, val name: (Int) -> String, val size: (Int) -> Long)
+private class Folder(val rows: StorageRows, val bytes: Long) {
+  val blocks = Blocks(bytes, rows.size, { rows.items[it].name }, { rows.items[it].bytes })
+}
 
 private suspend fun children(stats: AnalysisStats, path: String): Folder {
   val job = currentCoroutineContext()
@@ -196,7 +199,7 @@ private fun Contents(
         Column(Modifier.fillMaxWidth().padding(horizontal = if (aqua) 12.dp else 0.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
           Text(stringResource(R.string.size_with_count, formatSize(folder.bytes), rows.size), style = MaterialTheme.typography.headlineSmall)
           if (folder.bytes > 0) Mosaic(
-            folder, Modifier.fillMaxWidth().height(height), ready, ::visit, { options = it },
+            folder.blocks, Modifier.fillMaxWidth().height(height), ready, ::visit, { options = it },
           )
           Text(
             stringResource(if (skipped) R.string.search_skipped else R.string.storage_scope),
@@ -252,8 +255,8 @@ private fun Contents(
 
 private class Cell(val index: Int, val bytes: Long, val bounds: Rect)
 
-private fun tiles(folder: Folder, width: Float, height: Float): List<Cell> {
-  val sizes = folder.rows.items.take(limit).map { it.bytes }.takeWhile { it > 0 }.toMutableList()
+private fun tiles(folder: Blocks, width: Float, height: Float): List<Cell> {
+  val sizes = List(minOf(limit, folder.count), folder.size).takeWhile { it > 0 }.toMutableList()
   val rest = folder.bytes - sizes.sum()
   if (rest > 0L) sizes.add(rest)
   val result = ArrayList<Cell>()
@@ -283,13 +286,13 @@ private fun tiles(folder: Folder, width: Float, height: Float): List<Cell> {
 }
 
 @Composable
-private fun Mosaic(folder: Folder, modifier: Modifier, enabled: Boolean, visit: (Int) -> Unit, hold: (Int) -> Unit) {
+internal fun Mosaic(folder: Blocks, modifier: Modifier, enabled: Boolean, visit: (Int) -> Unit, hold: (Int) -> Unit) {
   val colors = MaterialTheme.colorScheme
   BoxWithConstraints(modifier.clip(RoundedCornerShape(24.dp))) {
     val cells = remember(folder, maxWidth, maxHeight) { tiles(folder, maxWidth.value, maxHeight.value) }
     for (cell in cells) {
       val index = cell.index
-      val more = index == limit && folder.rows.size > limit + 1
+      val more = index == limit && folder.count > limit + 1
       val box = cell.bounds
       val (fill, ink) = when (index % 4) {
         0 -> colors.primary to colors.onPrimary
@@ -310,7 +313,7 @@ private fun Mosaic(folder: Folder, modifier: Modifier, enabled: Boolean, visit: 
         verticalArrangement = Arrangement.Center,
       ) {
         if (size >= 50) {
-          val name = if (more) stringResource(R.string.cat_others) else folder.rows.items[index].name
+          val name = if (more) stringResource(R.string.cat_others) else folder.name(index)
           val style = if (size > 95) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelMedium
           Text(name, color = ink, style = style, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
           Text(
