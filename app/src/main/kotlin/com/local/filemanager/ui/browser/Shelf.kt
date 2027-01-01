@@ -60,6 +60,7 @@ internal fun Shelf(add: List<String>, reveal: ((String) -> Unit)?, close: () -> 
         }
       }
       if (!valid) failed = true else {
+        rememberCopy(app, picks.toList())
         if (cut) FileClipboard.cut(picks) else FileClipboard.copy(picks)
         close()
       }

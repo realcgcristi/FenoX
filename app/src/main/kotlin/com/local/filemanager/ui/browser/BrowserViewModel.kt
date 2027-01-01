@@ -375,6 +375,7 @@ class BrowserViewModel(
     val entries = state.selectedEntries
     if (entries.isEmpty()) return
     val paths = entries.map { it.path }
+    rememberCopy(repository.context, paths)
     if (cut) FileClipboard.cut(paths) else FileClipboard.copy(paths)
     _uiState.update { it.copy(selectedPaths = emptySet()) }
     send(BrowserEvent.ClipboardChanged(cut = cut, count = paths.size))
