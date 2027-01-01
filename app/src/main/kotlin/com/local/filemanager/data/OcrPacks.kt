@@ -1,6 +1,7 @@
 package com.local.filemanager.data
 
 import android.content.Context
+import kotlinx.coroutines.ensureActive
 import androidx.core.content.edit
 import java.io.File
 import java.security.MessageDigest
@@ -25,8 +26,8 @@ internal class OcrPack(
   val name: String,
   val bytes: Long,
   val hash: String,
+  val bundled: Boolean,
 ) {
-  val bundled = code == "eng" || code == "ron"
   val file = "$code.traineddata"
 }
 
@@ -36,7 +37,7 @@ internal data class OcrCatalog(
   val selected: String? = null,
 ) {
   fun current(locale: Locale): OcrPack? {
-    val code = selected ?: if (locale.language == "ro") "ron" else "eng"
+    val code = selected ?: if (locale.language == "ro" && "ron" in installed) "ron" else "eng"
     return packs.find { it.code == code }
   }
 }
@@ -64,10 +65,11 @@ internal class OcrPacks private constructor(context: Context) {
 
   init {
     scope.launch {
+      val builtIn = context.assets.list("tessdata").orEmpty().toSet()
       val packs = context.assets.open("tessdata/catalog.tsv").bufferedReader().useLines { lines ->
         lines.map { line ->
           val (code, tag, name, size, hash) = line.split('\t')
-          OcrPack(code, Locale.forLanguageTag(tag), name, size.toLong(), hash)
+          OcrPack(code, Locale.forLanguageTag(tag), name, size.toLong(), hash, "$code.traineddata" in builtIn)
         }.toList()
       }
       val installed = mutableSetOf<String>()
@@ -146,6 +148,44 @@ internal class OcrPacks private constructor(context: Context) {
         output.fd.sync()
       }
     }
+  }
+
+  suspend fun install(input: java.io.InputStream): OcrPack {
+    val catalog = library.value.packs
+    check(catalog.isNotEmpty())
+    check(folder.isDirectory || folder.mkdirs())
+    val max = catalog.maxOf { it.bytes }
+    val temp = File.createTempFile("ocr", ".part", folder)
+    try {
+      val digest = MessageDigest.getInstance("SHA-256")
+      val buffer = ByteArray(64 * 1024)
+      var total = 0L
+      temp.outputStream().use { out ->
+        while (true) {
+          kotlinx.coroutines.currentCoroutineContext().ensureActive()
+          val count = input.read(buffer)
+          if (count < 0) break
+          total += count
+          check(total <= max)
+          digest.update(buffer, 0, count)
+          out.write(buffer, 0, count)
+        }
+        out.fd.sync()
+      }
+      val hash = digest.digest().toHexString()
+      val pack = catalog.single { it.bytes == total && it.hash == hash }
+      synchronized(this) {
+        val code = pack.code
+        check(code !in calls && tasks.value[code] != PackStatus.Removing)
+        if (code !in library.value.installed) {
+          check(temp.renameTo(File(folder, pack.file)))
+          library.update { it.copy(installed = it.installed + code) }
+        }
+        tasks.update { it - code }
+        select(code)
+      }
+      return pack
+    } finally { temp.delete() }
   }
 
   @Synchronized

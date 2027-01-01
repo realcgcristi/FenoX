@@ -50,7 +50,7 @@ internal class SpeechPack(val language: String, version: String, val size: Long,
     check(folder(context).deleteRecursively())
   }
 
-  suspend fun install(context: Context, progress: (Int) -> Unit) = gate.withLock {
+  suspend fun install(context: Context, source: android.net.Uri? = null, progress: (Int) -> Unit) = gate.withLock {
     if (installed(context)) return@withLock
     val job = currentCoroutineContext()
     val destination = folder(context)
@@ -62,11 +62,9 @@ internal class SpeechPack(val language: String, version: String, val size: Long,
     val buffer = ByteArray(128 * 1024)
     val digest = MessageDigest.getInstance("SHA-256")
     try {
-      val request = Request.Builder().url("https://alphacephei.com/vosk/models/$name.zip").build()
-      downloads.newCall(request).execute().use { response ->
-        check(response.code == 200)
+      fun verify(stream: java.io.InputStream) {
         var received = 0L
-        response.body.byteStream().use { input ->
+        stream.use { input ->
           file.outputStream().use { output ->
             while (true) {
               job.ensureActive()
@@ -81,6 +79,14 @@ internal class SpeechPack(val language: String, version: String, val size: Long,
           }
         }
         check(received == size && digest.digest().joinToString("") { "%02x".format(Locale.ROOT, it) } == hash)
+      }
+      if (source != null) verify(checkNotNull(context.contentResolver.openInputStream(source)))
+      else {
+        val request = Request.Builder().url("https://alphacephei.com/vosk/models/$name.zip").build()
+        downloads.newCall(request).execute().use { response ->
+          check(response.code == 200)
+          verify(response.body.byteStream())
+        }
       }
       check(stage.mkdir())
       var written = 0L
