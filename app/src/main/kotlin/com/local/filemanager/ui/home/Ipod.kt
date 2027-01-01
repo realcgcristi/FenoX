@@ -285,7 +285,9 @@ internal fun Ipod(
       0 -> "iPod"
       else -> stringResource(page)
     }
-    fun turn(step: Int) { cursor = (index + step).coerceIn(items.indices) }
+    fun turn(step: Int) {
+      cursor = (cursor.coerceIn(items.indices) + step).coerceIn(items.indices)
+    }
     fun play() {
       if (page == -1 && playback.isNotEmpty()) item.run()
       else if (AudioPlayback.state.value.hasTrack) AudioPlayback.togglePlayPause()
@@ -307,19 +309,23 @@ internal fun Ipod(
           IpodTitle(heading, if (page == 0) null else ::home)
           if (page == -1) CoverFlow(items, index, playback, ::turn)
           else Row(Modifier.fillMaxSize()) {
-            LazyColumn(Modifier.weight(1.12f), state = list) {
-              itemsIndexed(items) { i, row ->
-                val selected = index == i
-                val ink = if (selected) Color.White else Color.Black
-                Row(Modifier.fillMaxWidth().then(if (selected) Modifier.background(classicSelection(Style.Ipod)) else Modifier)
-                  .clickable { cursor = i; row.run() }.heightIn(min = 37.dp).padding(horizontal = 7.dp),
-                  verticalAlignment = Alignment.CenterVertically) {
-                  Text(row.label, Modifier.weight(1f), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp,
-                    lineHeight = 19.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                  if (selected) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(21.dp), tint = ink)
+            BoxWithConstraints(Modifier.weight(1.12f).fillMaxHeight()) {
+              val minimum = with(androidx.compose.ui.platform.LocalDensity.current) { maxOf(40.dp, 38.sp.toDp()) }
+              val height = maxOf(minimum, maxHeight / (maxHeight / minimum).toInt().coerceAtLeast(1))
+              LazyColumn(Modifier.fillMaxSize(), state = list) {
+                itemsIndexed(items) { i, row ->
+                  val selected = index == i
+                  val ink = if (selected) Color.White else Color.Black
+                  Row(Modifier.fillMaxWidth().then(if (selected) Modifier.background(classicSelection(Style.Ipod)) else Modifier)
+                    .semantics { this.selected = selected }.clickable { cursor = i; row.run() }.heightIn(min = height).padding(horizontal = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Text(row.label, Modifier.weight(1f), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp,
+                      lineHeight = 19.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    if (selected) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(21.dp), tint = ink)
+                  }
                 }
+                if (access && page == 0) item { drives() }
               }
-              if (access && page == 0) item { drives() }
             }
             VerticalDivider(color = Color(0xffa5a9ae))
             BoxWithConstraints(Modifier.weight(1f).fillMaxHeight().background(Brush.verticalGradient(

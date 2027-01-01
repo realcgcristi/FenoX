@@ -2049,12 +2049,6 @@ private fun BrowserBar(
 ) {
   if (LocalConsole.current == Style.Ps4 || LocalConsole.current == Style.Switch)
     return GameBar31(selecting, searching, path, folder, finder, title, navigationIcon, actions)
-  if (LocalConsole.current == Style.Ipod && !selecting && !searching)
-    return Column(Modifier.fillMaxWidth().background(Color.Black).statusBarsPadding().background(MaterialTheme.colorScheme.surface)) {
-      com.local.filemanager.ui.home.IpodTitle(folder)
-      path()
-      AquaBar { finder(); actions() }
-    }
   if (LocalConsole.current.windowed) return WindowBar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   if (LocalAqua.current) {
     val console = LocalConsole.current
@@ -2062,10 +2056,12 @@ private fun BrowserBar(
       Style.Luna -> Color(0xff1958cb)
       Style.Ios6 -> Color(0xff344969)
       Style.Walkman -> Color(0xff812200)
-      Style.Sense, Style.Ps2 -> Color.Black
+      Style.Sense, Style.Ps2, Style.Ipod -> Color.Black
       else -> Color.Transparent
     }
-    Column(Modifier.fillMaxWidth().background(top).statusBarsPadding()) {
+    val header = Modifier.fillMaxWidth().background(top).statusBarsPadding()
+    Column(if (console == Style.Ipod) header.background(MaterialTheme.colorScheme.surface) else header) {
+      if (console == Style.Ipod) com.local.filemanager.ui.home.IpodTitle(folder)
       if (console == null || console == Style.Vita) AquaTitle(folder)
       if (!selecting && !searching) path()
       AquaBar {
