@@ -285,7 +285,7 @@ private class Session(
         }
       } else if (partial in ids) {
         val existing = inspect(partial)
-        check(!existing.directory && existing.name.startsWith(marker))
+        check(!existing.directory && existing.name == marker)
         remove(partial)
         ids.remove(partial)
         names.remove(existing.name.lowercase())
@@ -433,6 +433,22 @@ private class Session(
     }
   }
 
+  private fun discardStages() {
+    val stages = db.rawQuery("SELECT id,parent,stage,serial FROM entries WHERE job=? AND stage IS NOT NULL AND target IS NULL",
+      arrayOf(job.id)).use { rows ->
+      buildList {
+        while (rows.moveToNext()) {
+          ready()
+          val id = rows.getLong(0)
+          val folder = loadFolder(rows.getLong(1))
+          folder.clean(rows.getString(2).toUri(), ".fenox-${job.id}-$id.part", rows.getString(3))
+          add(id)
+        }
+      }
+    }
+    for (id in stages) db.execSQL("UPDATE entries SET stage=NULL,serial=NULL WHERE id=?", arrayOf(id))
+  }
+
   private fun space(): Space {
     val volume = Volume(Destination.device(context, job.destination))
     val siblings = HashSet<String>()
@@ -523,6 +539,7 @@ private class Session(
   fun run(): PasteResult {
     return try {
       scan()
+      discardStages()
       val room = space()
       if (room.blocked) {
         job.shortage = room
