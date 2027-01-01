@@ -129,10 +129,13 @@ internal fun Locations(
           location(root.path, stringResource(R.string.internal_storage)) { StorageIcon(it) }
           location(downloads.path, stringResource(R.string.cat_downloads)) { DownloadIcon(it) }
           location(documents.path, stringResource(R.string.cat_documents)) { DocumentsIcon(it) }
-          if (saved.isNotEmpty()) {
-            Text(stringResource(R.string.bookmarks), Modifier.padding(12.dp), style = MaterialTheme.typography.titleMedium)
-            saved.forEach { path ->
-              location(path, File(path).name) { BookmarkGlyph(it, filled = true) }
+          val settings = com.local.filemanager.data.SettingsStore.get(androidx.compose.ui.platform.LocalContext.current)
+          for ((group, paths) in saved.groupBy { settings.group(it) }.toSortedMap()) {
+            Text(group.ifEmpty { stringResource(R.string.bookmarks) }, Modifier.padding(12.dp), style = MaterialTheme.typography.titleMedium)
+            paths.forEach { path ->
+              location(path, File(path).name) { icon ->
+                com.local.filemanager.ui.icons.StyledFolder(path, icon) { BookmarkGlyph(icon, filled = true) }
+              }
             }
           }
         }

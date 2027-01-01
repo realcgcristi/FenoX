@@ -229,6 +229,20 @@ class SettingsStore private constructor(context: Context) {
     editor.apply()
   }
 
+  private val groups = androidx.compose.runtime.mutableStateMapOf<String, String>().apply {
+    prefs.all.forEach { (key, value) ->
+      if (key.startsWith("group:") && value is String) put(key.removePrefix("group:"), value)
+    }
+  }
+
+  internal fun group(path: String) = groups[path].orEmpty()
+
+  internal fun group(path: String, name: String) {
+    val value = name.trim().filterNot(Char::isISOControl).take(64)
+    if (value.isEmpty()) groups.remove(path) else groups[path] = value
+    prefs.edit().putString("group:$path", value.ifEmpty { null }).apply()
+  }
+
   private val styles = androidx.compose.runtime.mutableStateMapOf<String, Int>().apply {
     prefs.all.forEach { (key, value) ->
       if (key.startsWith("style:") && value is Int) put(key.removePrefix("style:"), value)
@@ -302,7 +316,7 @@ class SettingsStore private constructor(context: Context) {
         }
       }.toList()
       val editor = prefs.edit()
-      val keys = setOf("style", "grid", "columns", "order")
+      val keys = setOf("style", "grid", "columns", "order", "group")
       for ((key, value) in prefs.all) {
         val kind = key.substringBefore(':')
         if (kind !in keys) continue
@@ -315,6 +329,10 @@ class SettingsStore private constructor(context: Context) {
           is Int -> editor.putInt(target, value)
           is Boolean -> editor.putBoolean(target, value)
           is String -> editor.putString(target, value)
+        }
+        if (kind == "group" && value is String) {
+          groups.remove(path)
+          groups[next] = value
         }
         if (kind == "style" && value is Int) {
           styles.remove(path)
@@ -641,6 +659,7 @@ class SettingsStore private constructor(context: Context) {
     val current = _bookmarks.value
     if (path !in current) return
     val updated = current - path
+    group(path, "")
     unplace(path)
     val layout = _home.value
     if (path in layout.order || path in layout.pins || path in layout.hidden) {

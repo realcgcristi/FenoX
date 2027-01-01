@@ -116,7 +116,7 @@ private fun Query.convert(path: (String) -> String, tag: (String) -> String): Qu
 private fun JSONObject.placement(layout: HomeLayout, id: String): JSONObject =
   put("pin", layout.pins.indexOf(id)).put("order", layout.order.indexOf(id)).put("hidden", id in layout.hidden)
 
-private data class Place(val pin: Int, val order: Int, val hidden: Boolean) {
+private data class Place(val pin: Int, val order: Int, val hidden: Boolean, val group: String = "") {
   constructor(row: JSONObject) : this(row.number("pin", -1..32767), row.number("order", -1..32767), row.bool("hidden"))
 }
 
@@ -212,7 +212,7 @@ internal fun Context.export(parts: Set<Section>): ByteArray {
     }
   }
   if (Section.Bookmarks in parts) out.put(Section.Bookmarks.name, JSONArray(prefs.bookmarks.value.map { path ->
-    JSONObject().put("path", relative(path)).placement(layout, path)
+    JSONObject().put("path", relative(path)).placement(layout, path).put("group", prefs.group(path).ifEmpty { null })
   }))
   if (Section.Presets in parts) out.put(Section.Presets.name, JSONArray(presets.all.map { (name, value) ->
     JSONObject().put("name", name).put("pattern", Pattern.read(JSONObject(value as String)).json())
@@ -275,8 +275,8 @@ internal class SetupFile private constructor(data: JSONObject) {
     it.text("name").label() to it.number("color", 0..7)
   }
   private val bookmarks = data.rows(Section.Bookmarks, 512).map {
-    it.keys("path", "pin", "order", "hidden")
-    local(it.text("path")) to Place(it)
+    it.keys("path", "pin", "order", "hidden", "group")
+    local(it.text("path")) to Place(it).copy(group = if (it.has("group")) it.text("group").label(64) else "")
   }
   private val drives = data.optJSONArray(Section.Drives.name)?.strings().orEmpty().map { it.label(96) }
   private val folders = data.rows(Section.Folders, 128).map {
@@ -424,6 +424,7 @@ internal class SetupFile private constructor(data: JSONObject) {
           null
         } else {
           locations[file.path] = place
+          if (place.group.isNotEmpty()) settings.group(file.path, place.group)
           file.path
         }
       }
