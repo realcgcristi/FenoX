@@ -1178,7 +1178,7 @@ internal fun BrowserContent(
         add(R.string.organize_folder) { organizing = true }
         if (clipboard.isActive && clipboard.blocked(state.path) == null) add(R.string.action_paste_here, onPasteHere)
       }
-      if (state.entries.isNotEmpty()) add(R.string.select_all, onSelectAll)
+      if (state.selectable) add(R.string.select_all, onSelectAll)
       add(R.string.refresh, onRefresh)
       add(if (isCurrentBookmarked) R.string.action_remove_bookmark else R.string.action_add_bookmark, onToggleBookmark)
       add(R.string.dual_panes, onDual)
@@ -1207,7 +1207,7 @@ internal fun BrowserContent(
       Command.Peek -> peek()
       Command.Window -> window(local, state.path, secret)
       Command.Search -> if (!selectionMode) searchActive = true
-      Command.Select -> if (!state.searching) onSelectAll()
+      Command.Select -> if (state.selectable) onSelectAll()
       Command.Copy -> if (selectionMode) onCopySelected()
       Command.Cut -> if (selectionMode) onCutSelected()
       Command.Paste -> if (writable && !selectionMode && clipboard.isActive && clipboard.blocked(state.path) == null) onPasteHere()
@@ -1533,7 +1533,7 @@ internal fun BrowserContent(
                   )
                   DropdownMenuItem(
                     text = { Text(stringResource(R.string.select_all)) },
-                    enabled = state.entries.isNotEmpty() && !state.busy,
+                    enabled = state.selectable,
                     onClick = {
                       moreExpanded = false
                       onSelectAll()

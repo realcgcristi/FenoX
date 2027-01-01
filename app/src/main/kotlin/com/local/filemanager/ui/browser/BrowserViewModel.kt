@@ -181,6 +181,8 @@ data class BrowserUiState(
 
   fun included(path: String): String? = if (recursive) path.ancestor(selectedPaths) else null
 
+  val selectable get() = !loading && !searching && !busy && !truncated && entries.isNotEmpty()
+
   val allSelected: Boolean
     get() = selectedPaths.isNotEmpty() && entries.all {
       it.path in selectedPaths || included(it.path) != null
@@ -353,7 +355,7 @@ class BrowserViewModel(
 
   fun selectAll() {
     val state = _uiState.value
-    if (state.busy || state.renameDialog != null || state.deleteDialog != null) return
+    if (!state.selectable || state.renameDialog != null || state.deleteDialog != null) return
     val paths = state.entries.mapTo(mutableSetOf()) { it.path }
     val selection = if (state.recursive) paths.filterNotTo(mutableSetOf()) { it.ancestor(paths) != null } else paths
     _uiState.update { it.copy(selectedPaths = selection) }
@@ -361,7 +363,7 @@ class BrowserViewModel(
 
   fun invert() {
     val state = _uiState.value
-    if (state.busy || state.searching || state.renameDialog != null || state.deleteDialog != null) return
+    if (!state.selectable || state.renameDialog != null || state.deleteDialog != null) return
     val excluded = state.selectedPaths.toMutableSet()
     if (state.recursive) {
       // selecting an ancestor would include the original match again
