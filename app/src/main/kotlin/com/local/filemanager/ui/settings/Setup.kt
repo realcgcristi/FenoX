@@ -26,6 +26,7 @@ import com.local.filemanager.ui.home.WindowDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.ui.home.StorageAccess
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.AquaCheck
 import com.local.filemanager.ui.theme.BorderButton
@@ -51,6 +52,7 @@ internal fun Setup(close: () -> Unit) {
   var report by remember { mutableStateOf<ImportSummary?>(null) }
   var drive by remember { mutableStateOf<String?>(null) }
   var diagnostics by remember { mutableStateOf(false) }
+  var access by remember { mutableStateOf(false) }
   val file = incoming
   val summary = report
 
@@ -72,7 +74,8 @@ internal fun Setup(close: () -> Unit) {
   }
   fun back() {
     if (busy) return
-    if (diagnostics) diagnostics = false
+    if (access) access = false
+    else if (diagnostics) diagnostics = false
     else if (file != null || summary != null) {
       selected = defaults
       incoming = null
@@ -119,6 +122,7 @@ internal fun Setup(close: () -> Unit) {
   Dialog(::back, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
     DialogBars()
     val title = when {
+      access -> R.string.access_title
       diagnostics -> R.string.setup_diagnostics
       summary != null -> R.string.setup_restored
       file != null -> R.string.setup_review
@@ -129,6 +133,7 @@ internal fun Setup(close: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
           if (busy) LoadingBar(Modifier.fillMaxWidth())
           when {
+            access -> StorageAccess()
             diagnostics -> Diagnostics(context) { notify(R.string.share_failed) }
             summary != null -> {
               if (summary.skipped > 0) Text(stringResource(R.string.setup_skipped, summary.skipped))
@@ -186,6 +191,9 @@ internal fun Setup(close: () -> Unit) {
               }
               if (file == null) {
                 HorizontalDivider()
+                PearlButton({ access = true }, Modifier.fillMaxWidth(), enabled = !busy) {
+                  Text(stringResource(R.string.access_title))
+                }
                 PearlButton({ diagnostics = true }, Modifier.fillMaxWidth(), enabled = !busy) {
                   Text(stringResource(R.string.setup_diagnostics))
                 }

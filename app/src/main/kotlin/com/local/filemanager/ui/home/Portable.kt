@@ -31,6 +31,19 @@ internal fun ContentResolver.availableFolder(uri: Uri): Boolean = runCatching {
   } == true
 }.getOrDefault(false)
 
+internal fun ContentResolver.access(uri: Uri): Int = runCatching {
+  val grant = persistedUriPermissions.firstOrNull {
+    it.isReadPermission && it.uri.authority == uri.authority && DocumentsContract.isTreeUri(it.uri) &&
+      DocumentsContract.getTreeDocumentId(it.uri) == DocumentsContract.getTreeDocumentId(uri)
+  } ?: return R.string.access_expired
+  val columns = arrayOf(Document.COLUMN_MIME_TYPE, Document.COLUMN_FLAGS)
+  checkNotNull(query(uri, columns, null, null, null)).use {
+    check(it.moveToFirst() && it.getString(0) == Document.MIME_TYPE_DIR)
+    if (grant.isWritePermission && it.getInt(1) and Document.FLAG_DIR_SUPPORTS_CREATE != 0) R.string.access_write
+    else R.string.connected_readonly
+  }
+}.getOrDefault(R.string.provider_unavailable)
+
 internal fun ContentResolver.keepTree(tree: Uri, flags: Int) {
   require(DocumentsContract.isTreeUri(tree) && flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
   val allowed = flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)

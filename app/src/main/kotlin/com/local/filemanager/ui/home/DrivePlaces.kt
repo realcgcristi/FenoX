@@ -2,8 +2,11 @@ package com.local.filemanager.ui.home
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Environment
 import android.provider.DocumentsContract
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -27,9 +30,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
 import com.local.filemanager.data.*
@@ -195,6 +200,57 @@ internal fun RememberLocation(location: Location, title: String, pin: Boolean = 
 }
 
 @Composable
+private fun Access(uri: Uri) {
+  val context = LocalContext.current
+  var refresh by remember { mutableIntStateOf(0) }
+  LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh++ }
+  val status by produceState(0, uri, refresh) {
+    value = withContext(Dispatchers.IO) { context.contentResolver.access(uri) }
+  }
+  if (status != 0) {
+    val stale = status == R.string.access_expired || status == R.string.provider_unavailable
+    Text(stringResource(status), style = MaterialTheme.typography.bodySmall,
+      color = if (stale) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+  }
+}
+
+@Composable
+internal fun StorageAccess() {
+  val context = LocalContext.current
+  var refresh by remember { mutableIntStateOf(0) }
+  LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh++ }
+  val revision by ConnectedPlaces.revision.collectAsStateWithLifecycle()
+  val access = remember(refresh) { FileRepository(context).hasStorageAccess() }
+  Text(stringResource(if (access) R.string.permission_granted else R.string.permission_title))
+  BorderButton({
+    val action = if (Build.VERSION.SDK_INT >= 30) Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION
+      else Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+    val uri = Uri.parse("package:${context.packageName}")
+    runCatching { context.startActivity(Intent(action, uri)) }.onFailure {
+      runCatching { context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri)) }
+    }
+  }) { Text(stringResource(if (access) R.string.settings else R.string.permission_grant)) }
+  val places by produceState<List<Pair<Uri, String>>?>(null, refresh, revision) {
+    value = withContext(Dispatchers.IO) {
+      val saved = ConnectedPlaces.all(context).filterNot { it.server }.map { it.device().folder to it.name }
+      val roots = runCatching { context.contentResolver.granted(null, context.packageManager).items }.getOrDefault(emptyList())
+      (saved + roots.map { it.uri to it.name }).distinctBy { it.first }
+    }
+  }
+  HorizontalDivider()
+  Text(stringResource(R.string.providers), style = MaterialTheme.typography.titleMedium)
+  if (places == null) LoadingBar(Modifier.fillMaxWidth())
+  else if (places?.isEmpty() == true) Text(stringResource(R.string.provider_hint))
+  for ((uri, name) in places.orEmpty()) key(uri, refresh) {
+    Column {
+      Text(name, style = MaterialTheme.typography.titleSmall)
+      Access(uri)
+    }
+  }
+  PearlButton({ refresh++ }) { Text(stringResource(R.string.refresh)) }
+}
+
+@Composable
 private fun PlaceLine(item: ConnectedPlace, select: (ConnectedPlace) -> Unit) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -208,6 +264,7 @@ private fun PlaceLine(item: ConnectedPlace, select: (ConnectedPlace) -> Unit) {
         Text(if (item.server) item.address.trimEnd('/') + "/" + item.path.joinToString("/")
           else item.device().folder.authority.orEmpty(), style = MaterialTheme.typography.bodySmall,
           maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+        if (!item.server) Access(item.device().folder)
       }
     }
     if (item.hours > 0) ToolButton({
@@ -406,7 +463,10 @@ internal fun LocationPicker(
         }
         items(roots.filter { !backup || Location.Device(listOf(it.uri)).archiveDrive() }) { entry ->
           PearlButton({ open(Location.Device(listOf(entry.uri)), entry.name) }, Modifier.fillMaxWidth().crystal()) {
-            Text(listOfNotNull(entry.provider, entry.name).joinToString(" · "), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Column(Modifier.fillMaxWidth()) {
+              Text(listOfNotNull(entry.provider, entry.name).joinToString(" · "), maxLines = 2, overflow = TextOverflow.Ellipsis)
+              Access(entry.uri)
+            }
           }
         }
         if (entries.isNotEmpty()) item {
