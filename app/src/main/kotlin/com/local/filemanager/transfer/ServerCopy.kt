@@ -24,6 +24,7 @@ internal class ServerCopy(
 ) {
   val localTarget = target.local()
   @Volatile var budget: Budget? = null
+  var throttle: ((Int) -> Unit)? = null
   @Volatile var shortage: Space? = null
   @Volatile private var reading: Closeable? = null
   @Volatile private var writing: Closeable? = null
@@ -67,7 +68,11 @@ internal class ServerCopy(
     private var total = 0L
     private var index = -1
     private var last = 0L
-    private val volume = localTarget?.let(::Volume)
+    private val volume = Volume(when (target) {
+      is Location.Device -> Destination.device(context, target.folder)
+      is Location.Local -> Destination(target.local())
+      is Location.Server -> Destination(null, windows = target.client.address.startsWith("smb:", true))
+    })
     private val completed = mutableListOf<String>()
     private val destinations = mutableListOf<String>()
     private val skipped = mutableListOf<String>()
@@ -78,9 +83,10 @@ internal class ServerCopy(
 
     private fun scan(location: Location, item: LinkedItem, steps: MutableList<Step>, depth: Int = 0) {
       ready()
+      volume.inspect(item.name, item.bytes)
       require(FileOperations.isValidName(item.name) && depth < 96)
       steps += Step(location, item)
-      volume?.add(item.bytes, item.folder)
+      volume.add(item.bytes, item.folder)
       if (!item.folder) {
         total = if (item.bytes < 0 || total < 0) -1 else Math.addExact(total, item.bytes)
         return
@@ -88,7 +94,9 @@ internal class ServerCopy(
       val child = location.child(item)
       check(!child.same(target))
       val page = child.listing(context)
-      check(page.items.distinctBy { it.name.lowercase() }.size == page.items.size)
+      val siblings = HashSet<String>()
+      for (entry in page.items) volume.inspect(entry.name, entry.bytes, siblings)
+      check(volume.budget().problem?.blocks != true)
       for (entry in page.items) scan(child, entry, steps, depth + 1)
     }
 
@@ -115,7 +123,10 @@ internal class ServerCopy(
             hash.update(b, off, n)
             size = Math.addExact(size, n.toLong())
             check(item.bytes < 0 || size <= item.bytes)
-            if (write != null) done += n
+            if (write != null) {
+              throttle?.invoke(n)
+              done += n
+            }
             publish(item, write == null)
           }
           return n
@@ -218,11 +229,16 @@ internal class ServerCopy(
     fun run(): PasteResult {
       val destination = target.listing(context)
       check(destination.writable && !origin.same(target))
-      val names = destination.items.mapTo(hashSetOf()) { it.name.lowercase() }
+      val names = destination.items.associateTo(hashMapOf()) { it.name.lowercase() to it.name }
       val current = origin.listing(context).items.toHashSet()
       for (item in items) {
         if (cancelled()) break
-        if (!names.add(item.name.lowercase())) {
+        val existing = names.put(item.name.lowercase(), item.name)
+        if (existing != null) {
+          if (existing != item.name) {
+            shortage = Space(0L, 0L, null, false, Obstacle(R.string.copy_case, item.name))
+            return PasteResult(failed = items.map { PasteFailure(it.name, PasteIssue.Failed) })
+          }
           skipped += item.name
           continue
         }
@@ -235,14 +251,15 @@ internal class ServerCopy(
           failed += PasteFailure(item.name, PasteIssue.Changed)
         }
       }
-      if (volume != null) {
+      if (target !is Location.Server || volume.budget().problem != null) {
         val cost = volume.budget()
         budget = cost
         val room = volume.check(cost)
-        if (room.short) {
+        if (room.blocked) {
           shortage = room
           return PasteResult(failed = items.map { PasteFailure(it.name, PasteIssue.Failed) })
         }
+        if (target is Location.Device && room.uncertain) room.warn(context)
       }
       val before = localTarget?.let { checkNotNull(stamp(it.path, true)) }
       for ((root, steps) in plan) {

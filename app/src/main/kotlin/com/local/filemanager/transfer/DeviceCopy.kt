@@ -7,7 +7,6 @@ import android.os.Build
 import android.os.CancellationSignal
 import android.os.Environment
 import android.os.SystemClock
-import android.os.storage.StorageManager
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.widget.Toast
@@ -50,6 +49,7 @@ internal data class DeviceCopy(
   val provider get() = if (importing) source else destination
   val localTarget get() = destination.primary() != null
   @Volatile var budget: Budget? = null
+  var throttle: ((Int) -> Unit)? = null
   @Volatile var written = 0L
   var shortage: Space? = null
   var fresh = false
@@ -190,7 +190,10 @@ private class Session(
       db.compileStatement("INSERT INTO entries(job,parent,source,name,dir,size,modified) VALUES(?,?,?,?,?,?,?)").use { insert ->
         fun add(parent: Long, item: Entry) {
           ready()
-          check(FileOperations.isValidName(item.name))
+          if (!FileOperations.isValidName(item.name)) {
+            job.shortage = Space(0L, 0L, null, false, Obstacle(R.string.copy_bad_name, item.name))
+            error("name")
+          }
           insert.bindString(1, job.id)
           insert.bindLong(2, parent)
           insert.bindString(3, item.uri.toString())
@@ -351,6 +354,7 @@ private class Session(
         digest.update(buffer, 0, n)
         if (output != null) {
           output.write(buffer, 0, n)
+          job.throttle?.invoke(n)
           copied += n
           job.written += n
         }
@@ -430,18 +434,17 @@ private class Session(
   }
 
   private fun space(): Space {
-    val folder = job.destination.primary() ?: runCatching {
-      if (Build.VERSION.SDK_INT < 30 || job.destination.authority != "com.android.externalstorage.documents") null
-      else {
-        val volume = DocumentsContract.getDocumentId(job.destination).substringBefore(':')
-        context.getSystemService(StorageManager::class.java)?.storageVolumes
-          ?.firstOrNull { it.uuid?.equals(volume, true) == true }?.directory
-      }
-    }.getOrNull() ?: return Space(0L, 0L, null, false)
-    val volume = Volume(folder)
-    db.rawQuery("SELECT size,dir FROM entries WHERE job=? AND target IS NULL", arrayOf(job.id)).use { rows ->
+    val volume = Volume(Destination.device(context, job.destination))
+    val siblings = HashSet<String>()
+    var parent = -1L
+    db.rawQuery("SELECT size,dir,name,parent FROM entries WHERE job=? AND target IS NULL ORDER BY parent,id", arrayOf(job.id)).use { rows ->
       while (rows.moveToNext()) {
         ready()
+        if (parent != rows.getLong(3)) {
+          parent = rows.getLong(3)
+          siblings.clear()
+        }
+        volume.inspect(rows.getString(2), rows.getLong(0), siblings)
         volume.add(rows.getLong(0), rows.getInt(1) != 0)
       }
     }
@@ -521,7 +524,7 @@ private class Session(
     return try {
       scan()
       val room = space()
-      if (room.short) {
+      if (room.blocked) {
         job.shortage = room
         return PasteResult(failed = listOf(PasteFailure(job.name, PasteIssue.Failed)))
       }
