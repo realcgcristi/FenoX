@@ -44,14 +44,15 @@ internal fun ZipDialog(
   name: String,
   creating: Boolean = false,
   wrong: Boolean = false,
+  portable: Boolean = false,
   dismiss: () -> Unit,
   submit: (CharArray?) -> Unit,
 ) {
-  var protect by remember { mutableStateOf(!creating) }
+  var protect by remember { mutableStateOf(!creating || portable) }
   var password by remember { mutableStateOf("") }
   var confirm by remember { mutableStateOf("") }
   val mismatch = confirm.isNotEmpty() && password != confirm
-  val ready = !protect || password.isNotEmpty() && (!creating || confirm == password)
+  val ready = !protect || password.isNotEmpty() && (!creating || confirm == password) && (!portable || password.length >= 12)
   fun accept() {
     if (!ready) return
     val secret = if (protect) password.toCharArray() else null
@@ -64,12 +65,12 @@ internal fun ZipDialog(
     properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
     containerColor = AlertDialogDefaults.containerColor.panel(),
     onDismissRequest = dismiss,
-    title = { Text(if (creating) stringResource(R.string.action_compress) else name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis) },
+    title = { Text(if (portable) stringResource(R.string.archive_portable) else if (creating) stringResource(R.string.action_compress) else name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis) },
     text = {
       Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (creating) {
           Text(name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
-          Row(
+          if (!portable) Row(
             Modifier.fillMaxWidth().heightIn(min = 48.dp).crystal().toggleable(protect, role = Role.Checkbox) {
               protect = it
               if (!protect) {
@@ -82,13 +83,13 @@ internal fun ZipDialog(
             Checkbox(protect, onCheckedChange = null)
             Text(stringResource(R.string.archive_protect), style = MaterialTheme.typography.titleMedium)
           }
-          if (protect) Text(stringResource(R.string.archive_aes), style = MaterialTheme.typography.bodyMedium)
+          if (protect && !portable) Text(stringResource(R.string.archive_aes), style = MaterialTheme.typography.bodyMedium)
         }
         if (protect) {
           val incorrect = wrong && password.isEmpty()
           OutlinedTextField(
             password, { password = it }, Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.remote_pass)) },
+            label = { Text(stringResource(R.string.remote_pass) + if (portable) " ≥ 12" else "") },
             singleLine = true, isError = incorrect, visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = if (creating) ImeAction.Next else ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { accept() }),

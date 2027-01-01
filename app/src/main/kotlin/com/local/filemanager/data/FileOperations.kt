@@ -595,20 +595,22 @@ object FileOperations {
     return target
   }
 
+  internal fun zipParameters(file: File, name: String, directory: Boolean, encrypted: Boolean) = ZipParameters().apply {
+    fileNameInZip = name
+    lastModifiedFileTime = file.lastModified()
+    entrySize = if (directory) 0 else file.length()
+    if (encrypted && !directory) {
+      setEncryptFiles(true)
+      encryptionMethod = EncryptionMethod.AES
+      aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
+    }
+  }
+
   private fun addToZip(zip: ZipOutputStream, file: File, entryName: String, encrypted: Boolean, checkpoint: () -> Unit) {
     checkpoint()
     val directory = file.isDirectory
     val name = if (directory) "$entryName/" else entryName
-    zip.putNextEntry(ZipParameters().apply {
-      fileNameInZip = name
-      lastModifiedFileTime = file.lastModified()
-      entrySize = if (directory) 0 else file.length()
-      if (encrypted && !directory) {
-        setEncryptFiles(true)
-        encryptionMethod = EncryptionMethod.AES
-        aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
-      }
-    })
+    zip.putNextEntry(zipParameters(file, name, directory, encrypted))
     if (directory) {
       zip.closeEntry()
       val children = file.listFiles() ?: throw IOException()
