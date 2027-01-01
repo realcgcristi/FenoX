@@ -282,7 +282,7 @@ internal fun AquaSheet(title: String, dismiss: () -> Unit, content: @Composable 
     AquaButton(dismiss, Modifier, true) { Text(stringResource(R.string.properties_close)) }
   }) {
     Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
-      .verticalScroll(rememberScrollState()).padding(vertical = 4.dp), content = content)
+      .verticalScroll(rememberScrollState()).padding(horizontal = if (LocalConsole.current == Style.Ipod || LocalConsole.current == Style.Win11) 10.dp else 0.dp, vertical = 4.dp), content = content)
   }
 }
 
