@@ -152,7 +152,11 @@ internal fun Ps2(
         }
         if (access) {
           add(Ps2Option(stringResource(R.string.home_customize), customize))
-          if (tabs != null) add(Ps2Option(stringResource(R.string.tabs)) { tabs.visible = true })
+          if (tabs != null) {
+            add(Ps2Option(stringResource(R.string.tabs)) { tabs.visible = true })
+            add(Ps2Option(stringResource(R.string.workspaces)) { tabs.workspaces = true })
+            add(Ps2Option(stringResource(R.string.new_tab)) { tabs.new() })
+          }
           if (!refreshing) add(Ps2Option(stringResource(R.string.refresh), refresh))
         }
         add(Ps2Option(stringResource(R.string.settings), settings))
@@ -199,7 +203,7 @@ internal fun Ps2(
           Pad.KEYCODE_DPAD_RIGHT -> step(1, 0)
           Pad.KEYCODE_DPAD_UP -> step(0, -1)
           Pad.KEYCODE_DPAD_DOWN -> step(0, 1)
-          Pad.KEYCODE_BUTTON_A, Pad.KEYCODE_BUTTON_START -> enter()
+          Pad.KEYCODE_BUTTON_A, Pad.KEYCODE_BUTTON_START, Pad.KEYCODE_ENTER, Pad.KEYCODE_DPAD_CENTER -> enter()
           Pad.KEYCODE_BUTTON_B, Pad.KEYCODE_ESCAPE -> if (boot) return@onPreviewKeyEvent false else back()
           Pad.KEYCODE_BUTTON_Y, Pad.KEYCODE_MENU -> more()
           Pad.KEYCODE_BUTTON_X, Pad.KEYCODE_SEARCH -> find()
@@ -208,11 +212,6 @@ internal fun Ps2(
           else -> return@onPreviewKeyEvent false
         }
         true
-      }.onKeyEvent {
-        if (it.type == KeyEventType.KeyDown && (it.key == Key.Enter || it.key == Key.DirectionCenter)) {
-          enter()
-          true
-        } else false
       }.focusRequester(focus).focusable()
       val extra = when {
         boot -> R.string.ps2_version
