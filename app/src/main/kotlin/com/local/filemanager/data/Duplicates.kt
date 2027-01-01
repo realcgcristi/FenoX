@@ -99,7 +99,9 @@ internal suspend fun identical(file: StorageItem, keep: StorageItem): Boolean {
   return sameBytes(File(file.path), File(keep.path), file.bytes) && file.matches() && keep.matches()
 }
 
-internal suspend fun sameBytes(first: File, second: File, bytes: Long): Boolean {
+internal suspend fun sameBytes(first: File, second: File, bytes: Long) = compareBytes(first, second, bytes) == true
+
+internal suspend fun compareBytes(first: File, second: File, bytes: Long): Boolean? {
   val job = currentCoroutineContext()
   val left = ByteArray(minOf(bytes, 128L * 1024).toInt())
   val right = ByteArray(left.size)
@@ -119,8 +121,8 @@ internal suspend fun sameBytes(first: File, second: File, bytes: Long): Boolean 
       }
     }
   } catch (_: IOException) {
-    false
+    null
   } catch (_: SecurityException) {
-    false
+    null
   }
 }
