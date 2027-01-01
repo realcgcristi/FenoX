@@ -6,6 +6,7 @@ import android.os.Environment
 import android.system.Os
 import android.system.OsConstants
 import android.util.Base64
+import android.util.AtomicFile
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
@@ -17,6 +18,7 @@ data class TrashItem(
   val isDirectory: Boolean,
   val deleted: Long,
   internal val snapshot: String = "",
+  internal val partial: Boolean = false,
 )
 
 object Trash {
@@ -90,8 +92,8 @@ object Trash {
   }
 
   @Synchronized
-  fun restore(context: Context, item: TrashItem, destination: File? = null): File? = runCatching {
-    check(load(item.id) == item)
+  fun restore(context: Context, item: TrashItem, destination: File? = null, allowPartial: Boolean = false): File? = runCatching {
+    check(load(item.id) == item && (!item.partial || allowPartial))
     val source = original(item.path)
     val slot = File(bin, item.id)
     val data = File(slot, "data")
@@ -114,17 +116,28 @@ object Trash {
       inspect(parent) && Os.lstat(parent.path).st_ino == directory && !FileOperations.staging(target.path)
     }
     Tags.get(context).moved(mapOf(data.path to target.path))
+    if (item.partial) journal(context, item).delete()
     cleanup(slot, item)
     target
   }.getOrNull()
 
   @Synchronized
   internal fun backup(item: TrashItem): Backup {
-    check(load(item.id) == item)
+    check(!item.partial && load(item.id) == item)
     return Backup(item.id, snapshot(File(bin, "${item.id}/data"), identity = true))
   }
 
   internal data class Backup(val id: String, val signature: String)
+
+  private fun journal(context: Context, item: TrashItem) = AtomicFile(File(context.noBackupFilesDir, "purge-" + item.id))
+
+  private fun token(file: File): ByteArray {
+    val stat = Os.lstat(file.path)
+    val version = if (OsConstants.S_ISDIR(stat.st_mode)) "dir" else
+      "${stat.st_size}:${stat.st_mtime}:${stat.st_ctime}:${file.lastModified()}"
+    return MessageDigest.getInstance("SHA-256").digest(
+      "${file.path}\u0000${stat.st_dev}:${stat.st_ino}:$version".toByteArray())
+  }
 
   @Synchronized
   internal fun exchange(
@@ -135,6 +148,7 @@ object Trash {
     unchanged: () -> Boolean,
   ) {
     val item = load(saved.id)
+    check(!item.partial)
     val slot = File(bin, item.id)
     val data = File(slot, "data")
     val parent = checkNotNull(current.parent)
@@ -171,12 +185,45 @@ object Trash {
     val slot = File(bin, item.id)
     val data = File(slot, "data")
     val entries = mutableListOf<File>()
-    check(snapshot(data, entries) == item.snapshot)
-    for (file in entries.asReversed()) {
+    val tokens = mutableListOf<ByteArray>()
+    val full = snapshot(data) { file ->
+      entries.add(file)
+      tokens.add(token(file))
+    } == item.snapshot
+    val log = journal(context, item)
+    if (item.partial) {
+      // deletion runs in reverse order, so only an unchanged prefix may remain
+      DataInputStream(log.openRead().buffered()).use { input ->
+        val saved = ByteArray(32)
+        for (value in tokens) {
+          input.readFully(saved)
+          check(value.contentEquals(saved))
+        }
+      }
+    } else {
+      check(full)
+      if (item.isDirectory) {
+        val stream = log.startWrite()
+        try {
+          val out = stream.buffered()
+          for (value in tokens) out.write(value)
+          out.flush()
+          log.finishWrite(stream)
+        } catch (failure: Exception) {
+          log.failWrite(stream)
+          throw failure
+        }
+        check(File(slot, "purge").createNewFile())
+      }
+    }
+    for (index in entries.indices.reversed()) {
+      val file = entries[index]
       inspect(file)
+      check(token(file).contentEquals(tokens[index]))
       check(file.delete())
     }
     check(!data.exists())
+    if (item.isDirectory) log.delete()
     Tags.get(context).removed(listOf(data.path))
     cleanup(slot, item)
     true
@@ -201,14 +248,14 @@ object Trash {
   internal fun signature(file: File) = snapshot(original(file.path), identity = true)
 
   // refuse permanent deletion if names, sizes or timestamps changed
-  private fun snapshot(file: File, entries: MutableList<File>? = null, identity: Boolean = false): String {
+  private fun snapshot(file: File, identity: Boolean = false, visit: ((File) -> Unit)? = null): String {
     val digest = MessageDigest.getInstance("SHA-256")
     val pending = ArrayDeque<File>()
     pending.addLast(file)
     while (pending.isNotEmpty()) {
       val node = pending.removeLast()
       val directory = inspect(node)
-      entries?.add(node)
+      visit?.invoke(node)
       val relative = node.path.removePrefix(file.path)
       digest.update("$relative\u0000".toByteArray())
       if (identity) {
@@ -250,11 +297,13 @@ object Trash {
     require(key.matches(id))
     val slot = File(bin, id)
     check(inspect(bin) && inspect(slot))
-    check(slot.list()?.toSet() == setOf("metadata", "data"))
+    val contents = checkNotNull(slot.list()).toSet()
+    val partial = "purge" in contents
+    check(contents - "purge" == setOf("metadata", "data"))
     val item = read(slot)
     original(item.path)
     check(inspect(File(slot, "data")) == item.isDirectory)
-    return item
+    return if (partial) item.copy(partial = true) else item
   }
 
   private fun read(slot: File): TrashItem {
@@ -285,8 +334,12 @@ object Trash {
 
   private fun cleanup(slot: File, item: TrashItem) {
     runCatching {
+      check(inspect(slot) && read(slot) == item.copy(partial = false))
+      val marker = File(slot, "purge")
+      if (slot.list()?.toSet() == setOf("metadata", "purge") && !inspect(marker) && marker.length() == 0L)
+        check(marker.delete())
       check(inspect(slot) && slot.list()?.singleOrNull() == "metadata")
-      if (read(slot) == item && File(slot, "metadata").delete()) slot.delete()
+      if (File(slot, "metadata").delete()) slot.delete()
     }
   }
 }

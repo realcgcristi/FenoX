@@ -346,6 +346,7 @@ object FileOperations {
     report: (Int, Int) -> Unit,
     open: (Int) -> InputStream,
     length: (Int) -> Long?,
+    imports: com.local.filemanager.transfer.Imports,
   ): PasteResult {
     val saved = mutableListOf<String>()
     val targets = mutableListOf<String>()
@@ -358,10 +359,12 @@ object FileOperations {
       try {
         require(valid() && isValidName(name) && !Trash.reserved(File(folder, name).path))
         report(index, 0)
+        val target = uniqueDestination(folder, name, false)
         partials.add(stage.path)
         open(index).use { input ->
           check(stage.createNewFile())
           owned = true
+          imports.stage(stage, target)
           stage.outputStream().use { output ->
             while (!cancelled()) {
               val count = input.read(buffer)
@@ -374,9 +377,9 @@ object FileOperations {
         if (cancelled()) break
         length(index)?.let { check(it == stage.length()) }
         check(valid())
-        val target = uniqueDestination(folder, name, false)
-        check(!target.exists() && stage.renameTo(target))
+        Trash.transfer(stage, target, false, valid)
         owned = false
+        imports.added(target)
         saved += name
         targets += target.path
       } catch (_: Exception) {
@@ -396,7 +399,13 @@ object FileOperations {
     if (!isValidName(name)) return RenameResult.InvalidName
     if (!source.exists()) return RenameResult.Failed
     val target = File(source.parentFile, name)
-    if (target.exists()) return RenameResult.AlreadyExists
+    if (target.exists()) {
+      if (!alias(source, target)) return RenameResult.AlreadyExists
+      return runCatching {
+        rename(source, target, source.isDirectory) { alias(source, target) }
+        RenameResult.Success(target)
+      }.getOrDefault(RenameResult.Failed)
+    }
     return if (source.renameTo(target)) RenameResult.Success(target) else RenameResult.Failed
   }
 

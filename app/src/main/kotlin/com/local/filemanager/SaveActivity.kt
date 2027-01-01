@@ -39,6 +39,7 @@ import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.Attachment
 import com.local.filemanager.transfer.TransferService
+import com.local.filemanager.ui.browser.Choice
 import com.local.filemanager.ui.browser.Destination
 import com.local.filemanager.ui.browser.folderLabel
 import com.local.filemanager.ui.home.CompactBar
@@ -65,7 +66,7 @@ internal fun FenoXActivity.attachment(uri: Uri, index: Int = 1): Attachment {
       name to size
     }
   }.getOrNull()
-  val name = metadata?.first?.trim()?.takeIf(::valid) ?: run {
+  val name = metadata?.first?.takeIf(::valid) ?: run {
     val type = runCatching { contentResolver.getType(uri) }.getOrNull()
     val extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(type) ?: "bin"
     "FenoX-$index.$extension"
@@ -104,7 +105,15 @@ class SaveActivity : FenoXActivity() {
     var path by rememberSaveable { mutableStateOf(File(repo.root, Environment.DIRECTORY_DOWNLOADS).path) }
     var picking by rememberSaveable { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
-    if (picking) Destination(path, { picking = false }) {
+    val note = remember(files) {
+      if (files?.firstOrNull()?.uri == null) null else runCatching {
+        (intent.getCharSequenceExtra(Intent.EXTRA_TEXT) ?: intent.clipData?.let { clip ->
+          (0 until clip.itemCount).firstNotNullOfOrNull { clip.getItemAt(it).text }
+        })?.toString()?.takeIf { it.isNotBlank() }
+      }.getOrNull()
+    }
+    var include by rememberSaveable { mutableStateOf(false) }
+    if (picking) Destination(path, { picking = false }, incoming = true) {
       path = it
       picking = false
     }
@@ -163,6 +172,10 @@ class SaveActivity : FenoXActivity() {
             Text(stringResource(if (failed) R.string.share_error else R.string.share_note),
               style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
           }
+          if (note != null) item {
+            Choice(R.string.share_caption, include) { include = it }
+            Text(note, style = MaterialTheme.typography.bodyMedium, maxLines = 4, overflow = TextOverflow.Ellipsis)
+          }
           if (batch.size > 1) items(batch) { item ->
             ListItem(
               modifier = Modifier.crystal(MaterialTheme.shapes.large),
@@ -181,9 +194,12 @@ class SaveActivity : FenoXActivity() {
               }
             } else legacy.launch(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE))
           } else {
-            val names = if (batch.size == 1) listOf(name) else batch.map { it.name }
-            val selection = FileClipboardState(ClipboardMode.Copy, names)
-            if (TransferService.enqueue(this@SaveActivity, selection, File(path), incoming = batch)) {
+            val incoming = if (batch.size == 1) mutableListOf(batch.first().copy(name = name)) else batch.toMutableList()
+            if (include && note != null) {
+              incoming += Attachment(getString(R.string.share_text), null, note.toByteArray().size.toLong(), note)
+            }
+            val selection = FileClipboardState(ClipboardMode.Copy, incoming.map { it.name })
+            if (TransferService.enqueue(this@SaveActivity, selection, File(path), incoming = incoming)) {
               setResult(RESULT_OK)
               finish()
             } else failed = true

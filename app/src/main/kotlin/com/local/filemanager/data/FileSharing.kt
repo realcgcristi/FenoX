@@ -9,6 +9,7 @@ import androidx.core.content.FileProvider
 import com.local.filemanager.PdfActivity
 import com.local.filemanager.PhotoActivity
 import com.local.filemanager.R
+import com.local.filemanager.SaveActivity
 import java.io.File
 import java.util.Locale
 
@@ -99,7 +100,12 @@ object FileSharing {
     return runCatching {
       val uris = shareable.map { FileProvider.getUriForFile(context, authority(context), it) }
       val mimeTypes = shareable.map { mimeTypeFor(it) }.distinct()
-      val mime = if (mimeTypes.size == 1) mimeTypes.first() else "*/*"
+      val families = mimeTypes.map { it.substringBefore('/') }.distinct()
+      val mime = when {
+        mimeTypes.size == 1 -> mimeTypes.first()
+        families.size == 1 -> families.first() + "/*"
+        else -> "*/*"
+      }
       val clip = ClipData.newUri(context.contentResolver, shareable.first().name, uris.first())
       for (index in 1 until uris.size) {
         clip.addItem(ClipData.Item(uris[index]))
@@ -118,6 +124,7 @@ object FileSharing {
       target.clipData = clip
       target.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       Intent.createChooser(target, context.getString(R.string.share_title)).apply {
+        putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(context, SaveActivity::class.java)))
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
     }.getOrNull()

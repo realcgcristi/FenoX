@@ -129,6 +129,7 @@ internal object DeviceCopies {
       db.delete("entries", "job=?", arrayOf(id))
       db.delete("jobs", "id=?", arrayOf(id))
     }
+    com.local.filemanager.TreeGrants.done(context, finished = id)
   }
 }
 
