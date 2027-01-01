@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Skanneverktøy</string>
+  <string name="scan_stitch">Sett sammen skjermbilder</string>
+  <string name="scan_overlap">Finn overlapp</string>
+  <string name="scan_rename">Gi nytt navn basert på tekst</string>
+  <string name="pdf_blank">Del ved tomme sider</string>
+  <string name="pdf_qr">Start en ny fil ved hver QR-kode</string>
+  <string name="pdf_keep_blanks">Behold tomme sider</string>
+</resources>

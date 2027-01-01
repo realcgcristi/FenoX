@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">فائل کا نام تعاون یافتہ نہیں ہے</string>
+    <string name="copy_case">ناموں میں صرف بڑے اور چھوٹے حروف کا فرق ہے</string>
+    <string name="copy_fat">FAT32 میں 4 GiB یا اس سے بڑی فائلیں محفوظ نہیں کی جا سکتیں</string>
+    <string name="transfer_limit">رفتار کی حد</string>
+    <string name="transfer_unlimited">لامحدود</string>
+    <string name="transfer_parallel">دو آزاد فائلیں ایک ساتھ کاپی کریں</string>
+    <string name="transfer_scheduled">شیڈول شدہ کاپیاں</string>
+    <string name="transfer_last">سب سے آخر میں چلائیں</string>
+</resources>

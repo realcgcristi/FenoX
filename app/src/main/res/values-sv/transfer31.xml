@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Filnamnet stöds inte</string>
+    <string name="copy_case">Namnen skiljer sig bara åt i fråga om stora och små bokstäver</string>
+    <string name="copy_fat">FAT32 kan inte lagra filer på 4 GiB eller mer</string>
+    <string name="transfer_limit">Hastighetsgräns</string>
+    <string name="transfer_unlimited">Obegränsad</string>
+    <string name="transfer_parallel">Kopiera två oberoende filer samtidigt</string>
+    <string name="transfer_scheduled">Schemalagda kopieringar</string>
+    <string name="transfer_last">Kör sist</string>
+</resources>

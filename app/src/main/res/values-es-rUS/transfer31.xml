@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nombre de archivo no compatible</string>
+    <string name="copy_case">Los nombres solo se diferencian por las mayúsculas y minúsculas</string>
+    <string name="copy_fat">FAT32 no admite archivos de 4 GiB o más</string>
+    <string name="transfer_limit">Límite de velocidad</string>
+    <string name="transfer_unlimited">Sin límite</string>
+    <string name="transfer_parallel">Copiar dos archivos independientes a la vez</string>
+    <string name="transfer_scheduled">Copias programadas</string>
+    <string name="transfer_last">Ejecutar al final</string>
+</resources>

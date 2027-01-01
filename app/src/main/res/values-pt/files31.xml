@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Catálogo de unidades offline</string>
+    <string name="catalog_help">Salve neste dispositivo os nomes e tamanhos dos arquivos visíveis para poder buscá-los mesmo após a desconexão. Abra uma pasta de rede para adicioná-la aqui.</string>
+    <string name="catalog_update">Catalogar esta unidade</string>
+    <string name="action_problem">Não foi possível concluir. Confira os arquivos, o espaço livre e as permissões.</string>
+    <string name="catalog_forget">Esquecer catálogo</string>
+    <string name="linked_art">Incluir legendas, letras, capas ou metadados correspondentes. Os arquivos compartilhados permanecem no lugar.</string>
+    <string name="folder_twins">Pastas duplicadas</string>
+    <string name="twins_hint">Compare o conteúdo e os caminhos dos arquivos desta pasta e das subpastas. Pastas ilegíveis e estruturas vazias são ignoradas.</string>
+    <string name="flatten_here">Reunir arquivos em uma pasta</string>
+    <string name="flatten_hint">Copie todos os arquivos visíveis para uma só pasta. Confira os nomes duplicados antes de começar. Os originais permanecem no lugar.</string>
+    <string name="templates">Modelos de pastas</string>
+    <string name="template_paths">Um caminho relativo por linha. Termine os caminhos de pastas com / e indique os nomes dos arquivos vazios a criar.</string>
+    <string name="template_name">Nome do modelo</string>
+    <string name="template_title">Nome da nova pasta</string>
+    <string name="template_save">Salvar modelo</string>
+    <string name="template_tree">Arquivos e pastas</string>
+    <string name="clips_title">Histórico da área de transferência</string>
+    <string name="clips_info">O FenoX guarda os caminhos copiados e as seleções de arquivos por 24 horas. Fixe os itens para guardá-los por mais tempo. Restaurar um item recortado sempre cria uma cópia.</string>
+    <string name="clips_enable">Lembrar cópias</string>
+    <string name="project_title">Localizar e substituir na pasta</string>
+    <string name="project_links">Corrigir links quebrados</string>
+    <string name="project_help">Revise as alterações em arquivos UTF-8 de até 2 MB. Os originais vão para a Lixeira e podem ser restaurados pelo Histórico de ações.</string>
+    <string name="project_regex">Expressão regular</string>
+    <string name="project_case">Diferenciar maiúsculas de minúsculas</string>
+    <string name="project_unique">Só é possível corrigir links com uma única correspondência nesta pasta. Toque em um arquivo para excluí-lo da seleção.</string>
+    <string name="project_save">Aplicar alterações selecionadas</string>
+    <string name="project_extension">Extensões de arquivo</string>
+    <string name="project_preview">Toque em um arquivo para incluí-lo ou excluí-lo da seleção.</string>
+</resources>

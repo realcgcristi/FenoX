@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Medieverktyg</string>
+  <string name="audio_similar">Liknande ljudfiler</string>
+  <string name="audio_listen">Jämför inspelningarna innan du flyttar en kopia till papperskorgen.</string>
+  <string name="audio_convert">Konvertera ljud</string>
+  <string name="audio_trim">Klipp bort tystnad i början och slutet</string>
+  <string name="audio_keep">Behåll taggar och omslagsbild</string>
+  <string name="audio_lists">Spellistor</string>
+  <string name="audio_repair">Reparera länkar till saknade spår</string>
+  <string name="audio_relative">Använd relativa sökvägar</string>
+  <string name="video_storyboard">Bildmanus</string>
+  <string name="clip_add">Lägg till klipp</string>
+  <string name="clip_join">Sammanfoga klipp</string>
+</resources>

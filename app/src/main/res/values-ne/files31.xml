@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ड्राइभको अफलाइन सूची</string>
+    <string name="catalog_help">देखिने फाइलका नाम र साइज यो डिभाइसमा सेभ गर्नुहोस्। यसले गर्दा जडान टुटेपछि पनि ती फाइल खोज्न सकिन्छ। यहाँ नेटवर्क फोल्डर थप्न उक्त फोल्डर खोल्नुहोस्।</string>
+    <string name="catalog_update">यो ड्राइभको सूची बनाउनुहोस्</string>
+    <string name="action_problem">कार्य पूरा गर्न सकिएन। फाइल, खाली ठाउँ र अनुमतिहरू जाँच्नुहोस्।</string>
+    <string name="catalog_forget">सूची हटाउनुहोस्</string>
+    <string name="linked_art">सम्बन्धित सबटाइटल, गीतका बोल, आवरण चित्र वा मेटाडेटा समावेश गर्नुहोस्। साझा फाइलहरू आफ्नै ठाउँमा रहने छन्।</string>
+    <string name="folder_twins">उस्तै फोल्डरहरू</string>
+    <string name="twins_hint">यो फोल्डर र यसका सबफोल्डरमा भएका फाइलको सामग्री र पाथ तुलना गर्नुहोस्। पढ्न नसकिने फोल्डर र फाइल नभएका शाखाहरू छोडिन्छन्।</string>
+    <string name="flatten_here">फाइलहरू एउटै फोल्डरमा जम्मा गर्नुहोस्</string>
+    <string name="flatten_hint">देखिने सबै फाइल एउटै फोल्डरमा कपी गर्नुहोस्। सुरु गर्नुअघि उस्तै नामहरू जाँच्नुहोस्। मूल फाइल आफ्नै ठाउँमा रहने छन्।</string>
+    <string name="templates">फोल्डरका टेम्प्लेटहरू</string>
+    <string name="template_paths">हरेक लाइनमा एउटा सापेक्ष पाथ हाल्नुहोस्। फोल्डरको पाथको अन्त्यमा / राख्नुहोस् र सुरुमा खाली फाइल बनाउन फाइलका नाम हाल्नुहोस्।</string>
+    <string name="template_name">टेम्प्लेटको नाम</string>
+    <string name="template_title">नयाँ फोल्डरको नाम</string>
+    <string name="template_save">टेम्प्लेट सेभ गर्नुहोस्</string>
+    <string name="template_tree">फाइल र फोल्डरहरू</string>
+    <string name="clips_title">क्लिपबोर्डको इतिहास</string>
+    <string name="clips_info">FenoX ले कपी गरिएका पाथ र फाइलको छनोट २४ घण्टासम्म राख्छ। अझ लामो समय राख्न पिन गर्नुहोस्। कट गरिएको वस्तु रिस्टोर गर्दा सधैँ एउटा प्रतिलिपि बन्छ।</string>
+    <string name="clips_enable">कपी गरिएका वस्तु सम्झनुहोस्</string>
+    <string name="project_title">फोल्डरमा खोज्नुहोस् र बदल्नुहोस्</string>
+    <string name="project_links">बिग्रिएका लिङ्क मर्मत गर्नुहोस्</string>
+    <string name="project_help">२ MB सम्मका UTF-8 फाइलमा गरिएका परिवर्तन समीक्षा गर्नुहोस्। मूल फाइलहरू रद्दीटोकरीमा जान्छन् र कार्यहरूको इतिहासबाट रिस्टोर गर्न सकिन्छ।</string>
+    <string name="project_regex">रेगुलर एक्सप्रेसन</string>
+    <string name="project_case">ठूला र साना अक्षर छुट्याउनुहोस्</string>
+    <string name="project_unique">यो फोल्डरमा एउटा मात्र मिल्दो नतिजा भएका लिङ्क मर्मत गर्न सकिन्छ। कुनै फाइल हटाउन त्यसमा ट्याप गर्नुहोस्।</string>
+    <string name="project_save">चयन गरिएका परिवर्तन लागू गर्नुहोस्</string>
+    <string name="project_extension">फाइल एक्स्टेन्सनहरू</string>
+    <string name="project_preview">फाइल समावेश गर्न वा छोड्न त्यसमा ट्याप गर्नुहोस्।</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK ಪರಿಶೀಲಿಸಿ</string>
+  <string name="apk_error">ಈ APK ಅನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+  <string name="apk_permissions">ಕೋರಿರುವ ಅನುಮತಿಗಳು</string>
+  <string name="apk_added">ಹೊಸ ಅನುಮತಿಗಳು</string>
+  <string name="apk_signers">ಸಹಿ ಪ್ರಮಾಣಪತ್ರಗಳು</string>
+  <string name="apk_same">ಸಹಿ ಮಾಡಿದವರು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಆ್ಯಪ್‌ಗೆ ಸಹಿ ಮಾಡಿದವರೇ ಆಗಿದ್ದಾರೆ</string>
+  <string name="apk_distinct">ಸಹಿ ಮಾಡಿದವರು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಆ್ಯಪ್‌ಗೆ ಸಹಿ ಮಾಡಿದವರಿಗಿಂತ ಬೇರೆ</string>
+  <string name="apk_rotation">ಒಂದೇ ಸಹಿ ಇತಿಹಾಸದಲ್ಲಿನ ಬೇರೆ ಬೇರೆ ಪ್ರಮಾಣಪತ್ರಗಳು</string>
+  <string name="apk_missing">ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಯಾವುದೇ ಆವೃತ್ತಿ ಕಂಡುಬಂದಿಲ್ಲ</string>
+  <string name="apk_no_native">ಸ್ಥಳೀಯ ಲೈಬ್ರರಿಗಳಿಲ್ಲ</string>
+</resources>

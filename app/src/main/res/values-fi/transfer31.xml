@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Tiedostonimeä ei tueta</string>
+    <string name="copy_case">Nimet eroavat vain kirjainkooltaan</string>
+    <string name="copy_fat">FAT32 ei voi tallentaa vähintään 4 GiB:n kokoisia tiedostoja</string>
+    <string name="transfer_limit">Nopeusrajoitus</string>
+    <string name="transfer_unlimited">Rajoittamaton</string>
+    <string name="transfer_parallel">Kopioi kaksi riippumatonta tiedostoa kerralla</string>
+    <string name="transfer_scheduled">Ajastetut kopioinnit</string>
+    <string name="transfer_last">Suorita viimeisenä</string>
+</resources>

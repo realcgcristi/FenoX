@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Disklarning oflayn katalogi</string>
+    <string name="catalog_help">Disk uzilganidan keyin ham qidira olish uchun koʻrinadigan fayllarning nomlari va hajmlarini shu qurilmada saqlang. Tarmoq jildini bu yerga qoʻshish uchun uni oching.</string>
+    <string name="catalog_update">Disk katalogini yaratish</string>
+    <string name="action_problem">Tugatib boʻlmadi. Fayllar, boʻsh joy va ruxsatlarni tekshiring.</string>
+    <string name="catalog_forget">Katalogni olib tashlash</string>
+    <string name="linked_art">Mos subtitrlar, qoʻshiq matnlari, muqovalar yoki metamaʼlumotlarni qoʻshish. Umumiy fayllar joyida qoladi.</string>
+    <string name="folder_twins">Takroriy jildlar</string>
+    <string name="twins_hint">Bu jild va ichki jildlardagi fayllarning mazmuni va yoʻllarini solishtiring. Oʻqib boʻlmaydigan jildlar va boʻsh jild daraxtlari tashlab ketiladi.</string>
+    <string name="flatten_here">Fayllarni bir jildga jamlash</string>
+    <string name="flatten_hint">Koʻrinadigan barcha fayllarni bitta jildga nusxalang. Boshlashdan oldin takroriy nomlarni tekshiring. Asl fayllar joyida qoladi.</string>
+    <string name="templates">Jild andozalari</string>
+    <string name="template_paths">Har satrga bitta nisbiy yoʻl yozing. Jild yoʻllarini / bilan tugating va yaratiladigan boʻsh fayllarning nomlarini kiriting.</string>
+    <string name="template_name">Andoza nomi</string>
+    <string name="template_title">Yangi jild nomi</string>
+    <string name="template_save">Andozani saqlash</string>
+    <string name="template_tree">Fayllar va jildlar</string>
+    <string name="clips_title">Klipbord tarixi</string>
+    <string name="clips_info">FenoX nusxalangan yoʻllar va tanlangan fayllar roʻyxatini 24 soat saqlaydi. Uzoqroq saqlash uchun mahkamlang. Kesib olingan element tiklanganda doim nusxa yaratiladi.</string>
+    <string name="clips_enable">Nusxalarni eslab qolish</string>
+    <string name="project_title">Jilddan topish va almashtirish</string>
+    <string name="project_links">Buzilgan havolalarni tuzatish</string>
+    <string name="project_help">2 MB gacha boʻlgan UTF-8 fayllaridagi oʻzgarishlarni koʻrib chiqing. Asl fayllar chiqindiga yuboriladi va ularni amallar tarixidan tiklash mumkin.</string>
+    <string name="project_regex">Muntazam ifoda</string>
+    <string name="project_case">Katta-kichik harflarni farqlash</string>
+    <string name="project_unique">Faqat shu jildda bitta moslik topilgan havolalarni tuzatish mumkin. Faylni istisno qilish uchun unga teging.</string>
+    <string name="project_save">Tanlangan oʻzgarishlarni qoʻllash</string>
+    <string name="project_extension">Fayl kengaytmalari</string>
+    <string name="project_preview">Faylni kiritish yoki istisno qilish uchun unga teging.</string>
+</resources>

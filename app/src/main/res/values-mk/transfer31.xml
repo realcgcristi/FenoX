@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Неподдржано име на датотека</string>
+    <string name="copy_case">Имињата се разликуваат само по големите и малите букви</string>
+    <string name="copy_fat">FAT32 не може да складира датотеки од 4 GiB или поголеми</string>
+    <string name="transfer_limit">Ограничување на брзината</string>
+    <string name="transfer_unlimited">Неограничено</string>
+    <string name="transfer_parallel">Копирај две независни датотеки одеднаш</string>
+    <string name="transfer_scheduled">Закажани копирања</string>
+    <string name="transfer_last">Изврши последно</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK onderzoeken</string>
+  <string name="apk_error">Kan deze APK niet lezen.</string>
+  <string name="apk_permissions">Gevraagde rechten</string>
+  <string name="apk_added">Nieuwe rechten</string>
+  <string name="apk_signers">Ondertekeningscertificaten</string>
+  <string name="apk_same">Dezelfde ondertekenaars als bij de geïnstalleerde app</string>
+  <string name="apk_distinct">Andere ondertekenaars dan bij de geïnstalleerde app</string>
+  <string name="apk_rotation">Verschillende certificaten in dezelfde ondertekeningsgeschiedenis</string>
+  <string name="apk_missing">Geen geïnstalleerde versie gevonden</string>
+  <string name="apk_no_native">Geen native bibliotheken</string>
+</resources>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Çevrimdışı sürücü kataloğu</string>
+    <string name="catalog_help">Bağlantıyı kestikten sonra bile arama yapabilmek için görünür dosyaların adlarını ve boyutlarını bu cihaza kaydedin. Bir ağ klasörünü buraya eklemek için açın.</string>
+    <string name="catalog_update">Sürücüyü kataloğa ekle</string>
+    <string name="action_problem">İşlem tamamlanamadı. Dosyaları, boş alanı ve izinleri kontrol edin.</string>
+    <string name="catalog_forget">Kataloğu unut</string>
+    <string name="linked_art">İlgili altyazıları, şarkı sözlerini, kapak resimlerini veya meta verileri dahil et. Paylaşılan dosyalar yerinde kalır.</string>
+    <string name="folder_twins">Yinelenen klasörler</string>
+    <string name="twins_hint">Bu klasör ve alt klasörlerindeki dosyaların içeriklerini ve yollarını karşılaştırın. Okunamayan klasörler ve boş klasör ağaçları atlanır.</string>
+    <string name="flatten_here">Dosyaları tek klasörde topla</string>
+    <string name="flatten_hint">Görünür dosyaların tümünü tek klasöre kopyalayın. Başlamadan önce yinelenen adları kontrol edin. Asıl dosyalar yerinde kalır.</string>
+    <string name="templates">Klasör şablonları</string>
+    <string name="template_paths">Her satıra bir göreli yol yazın. Klasör yollarını / ile bitirin ve oluşturulacak boş dosyaların adlarını girin.</string>
+    <string name="template_name">Şablon adı</string>
+    <string name="template_title">Yeni klasör adı</string>
+    <string name="template_save">Şablonu kaydet</string>
+    <string name="template_tree">Dosyalar ve klasörler</string>
+    <string name="clips_title">Pano geçmişi</string>
+    <string name="clips_info">FenoX, kopyalanan yolları ve dosya seçimlerini 24 saat saklar. Daha uzun süre saklamak için sabitleyin. Kesilen bir öğeyi geri yüklemek her zaman bir kopya oluşturur.</string>
+    <string name="clips_enable">Kopyaları hatırla</string>
+    <string name="project_title">Klasörde bul ve değiştir</string>
+    <string name="project_links">Bozuk bağlantıları onar</string>
+    <string name="project_help">En fazla 2 MB boyutundaki UTF-8 dosyalarında yapılan değişiklikleri inceleyin. Asıl dosyalar çöp kutusuna taşınır ve işlem geçmişinden geri yüklenebilir.</string>
+    <string name="project_regex">Düzenli ifade</string>
+    <string name="project_case">Büyük ve küçük harfleri eşleştir</string>
+    <string name="project_unique">Yalnızca bu klasörde tek bir eşleşmesi olan bağlantılar onarılabilir. Bir dosyayı hariç tutmak için dokunun.</string>
+    <string name="project_save">Seçili değişiklikleri uygula</string>
+    <string name="project_extension">Dosya uzantıları</string>
+    <string name="project_preview">Bir dosyayı dahil etmek veya hariç tutmak için dokunun.</string>
+</resources>

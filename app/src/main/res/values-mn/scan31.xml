@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Скан хийх хэрэгслүүд</string>
+  <string name="scan_stitch">Дэлгэцийн агшнуудыг залгах</string>
+  <string name="scan_overlap">Давхцсан хэсгийг олох</string>
+  <string name="scan_rename">Текстээр нэрийг солих</string>
+  <string name="pdf_blank">Хоосон хуудсаар хуваах</string>
+  <string name="pdf_qr">QR код бүрээс шинэ файл эхлүүлэх</string>
+  <string name="pdf_keep_blanks">Хоосон хуудсыг үлдээх</string>
+</resources>

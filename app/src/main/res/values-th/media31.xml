@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">เครื่องมือสื่อ</string>
+  <string name="audio_similar">เสียงที่คล้ายกัน</string>
+  <string name="audio_listen">เปรียบเทียบไฟล์บันทึกเสียงก่อนย้ายสำเนาไปที่ถังขยะ</string>
+  <string name="audio_convert">แปลงเสียง</string>
+  <string name="audio_trim">ตัดช่วงเงียบที่ต้นและท้าย</string>
+  <string name="audio_keep">เก็บแท็กและภาพปกไว้</string>
+  <string name="audio_lists">เพลย์ลิสต์</string>
+  <string name="audio_repair">ซ่อมลิงก์เพลงที่หายไป</string>
+  <string name="audio_relative">ใช้เส้นทางสัมพัทธ์</string>
+  <string name="video_storyboard">สตอรีบอร์ด</string>
+  <string name="clip_add">เพิ่มคลิป</string>
+  <string name="clip_join">รวมคลิป</string>
+</resources>

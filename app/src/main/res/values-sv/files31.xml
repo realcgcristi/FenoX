@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Enhetskatalog offline</string>
+    <string name="catalog_help">Spara de synliga filernas namn och storlekar på den här enheten så att du kan söka efter dem även efter frånkoppling. Öppna en nätverksmapp för att lägga till den här.</string>
+    <string name="catalog_update">Skapa katalog för den här enheten</string>
+    <string name="action_problem">Det gick inte att slutföra. Kontrollera filerna, ledigt utrymme och behörigheter.</string>
+    <string name="catalog_forget">Glöm katalog</string>
+    <string name="linked_art">Ta med tillhörande undertexter, låttexter, omslag eller metadata. Delade filer ligger kvar.</string>
+    <string name="folder_twins">Dubblettmappar</string>
+    <string name="twins_hint">Jämför innehåll och sökvägar för filer i mappen och dess undermappar. Oläsbara mappar och tomma mappträd hoppas över.</string>
+    <string name="flatten_here">Samla filer i en mapp</string>
+    <string name="flatten_hint">Kopiera alla synliga filer till en enda mapp. Kontrollera om det finns dubbla namn innan du börjar. Originalen ligger kvar.</string>
+    <string name="templates">Mappmallar</string>
+    <string name="template_paths">En relativ sökväg per rad. Avsluta mappsökvägar med / och ange filnamn för att skapa tomma filer.</string>
+    <string name="template_name">Mallnamn</string>
+    <string name="template_title">Namn på ny mapp</string>
+    <string name="template_save">Spara mall</string>
+    <string name="template_tree">Filer och mappar</string>
+    <string name="clips_title">Urklippshistorik</string>
+    <string name="clips_info">FenoX sparar kopierade sökvägar och filval i 24 timmar. Fäst dem om du vill spara dem längre. När du återställer något som klippts ut skapas alltid en kopia.</string>
+    <string name="clips_enable">Kom ihåg kopior</string>
+    <string name="project_title">Sök och ersätt i mapp</string>
+    <string name="project_links">Reparera trasiga länkar</string>
+    <string name="project_help">Granska ändringar i UTF-8-filer på upp till 2 MB. Originalen flyttas till papperskorgen och kan återställas från åtgärdshistoriken.</string>
+    <string name="project_regex">Reguljärt uttryck</string>
+    <string name="project_case">Skilj på stora och små bokstäver</string>
+    <string name="project_unique">Endast länkar med en unik träff i den här mappen kan repareras. Tryck på en fil för att utesluta den.</string>
+    <string name="project_save">Tillämpa valda ändringar</string>
+    <string name="project_extension">Filtillägg</string>
+    <string name="project_preview">Tryck på en fil för att ta med eller utesluta den.</string>
+</resources>

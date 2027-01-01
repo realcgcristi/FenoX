@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">মিডিয়াৰ সঁজুলি</string>
+  <string name="audio_similar">একে ধৰণৰ অডিঅ’</string>
+  <string name="audio_listen">এটা প্ৰতিলিপি ট্ৰেশ্বলৈ নিয়াৰ আগতে ৰেকৰ্ডিংসমূহ তুলনা কৰক।</string>
+  <string name="audio_convert">অডিঅ’ৰ ফৰ্মেট সলনি কৰক</string>
+  <string name="audio_trim">আৰম্ভণি আৰু শেষৰ নীৰৱ অংশ আঁতৰাওক</string>
+  <string name="audio_keep">টেগ আৰু প্ৰচ্ছদৰ ছবি ৰাখক</string>
+  <string name="audio_lists">প্লে’লিষ্ট</string>
+  <string name="audio_repair">হেৰোৱা ট্ৰেকৰ লিংক ঠিক কৰক</string>
+  <string name="audio_relative">আপেক্ষিক পথ ব্যৱহাৰ কৰক</string>
+  <string name="video_storyboard">ষ্ট’ৰীব’ৰ্ড</string>
+  <string name="clip_add">ক্লিপ যোগ কৰক</string>
+  <string name="clip_join">ক্লিপসমূহ জোৰা লগাওক</string>
+</resources>

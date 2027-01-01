@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Eines multimèdia</string>
+  <string name="audio_similar">Àudio similar</string>
+  <string name="audio_listen">Compara les gravacions abans de moure una còpia a la paperera.</string>
+  <string name="audio_convert">Converteix l’àudio</string>
+  <string name="audio_trim">Retalla el silenci dels dos extrems</string>
+  <string name="audio_keep">Conserva les etiquetes i la caràtula</string>
+  <string name="audio_lists">Llistes de reproducció</string>
+  <string name="audio_repair">Repara els enllaços a les pistes que falten</string>
+  <string name="audio_relative">Utilitza camins relatius</string>
+  <string name="video_storyboard">Guió gràfic</string>
+  <string name="clip_add">Afegeix un clip</string>
+  <string name="clip_join">Uneix els clips</string>
+</resources>

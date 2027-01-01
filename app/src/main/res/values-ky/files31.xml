@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Дисктердин офлайн каталогу</string>
+    <string name="catalog_help">Диск ажыратылгандан кийин да издөө үчүн көрүнгөн файлдардын аттарын жана өлчөмдөрүн бул түзмөктө сактаңыз. Тармак папкасын бул жерге кошуу үчүн аны ачыңыз.</string>
+    <string name="catalog_update">Дисктин каталогун түзүү</string>
+    <string name="action_problem">Аяктаган жок. Файлдарды, бош орунду жана уруксаттарды текшериңиз.</string>
+    <string name="catalog_forget">Каталогду өчүрүү</string>
+    <string name="linked_art">Дал келген субтитрлерди, ыр тексттерин, мукабаларды же метадайындарды кошуу. Бөлүшүлгөн файлдар ордунда калат.</string>
+    <string name="folder_twins">Кайталанган папкалар</string>
+    <string name="twins_hint">Бул папкадагы жана ички папкалардагы файлдардын мазмунун жана жолдорун салыштырыңыз. Окулбаган папкалар менен бош папка түзүмдөрү өткөрүлүп жиберилет.</string>
+    <string name="flatten_here">Файлдарды бир папкага чогултуу</string>
+    <string name="flatten_hint">Бардык көрүнгөн файлдарды бир папкага көчүрүңүз. Баштоодон мурда бирдей аттарды текшериңиз. Түпнускалар ордунда калат.</string>
+    <string name="templates">Папка калыптары</string>
+    <string name="template_paths">Ар бир сапка бир салыштырмалуу жол жазыңыз. Папканын жолун / белгиси менен аяктап, түзүлө турган бош файлдардын аттарын киргизиңиз.</string>
+    <string name="template_name">Калыптын аты</string>
+    <string name="template_title">Жаңы папканын аты</string>
+    <string name="template_save">Калыпты сактоо</string>
+    <string name="template_tree">Файлдар жана папкалар</string>
+    <string name="clips_title">Алмашуу буферинин таржымалы</string>
+    <string name="clips_info">FenoX көчүрүлгөн жолдорду жана тандалган файлдардын тизмелерин 24 саат сактайт. Узакка сактоо үчүн кадап коюңуз. Кесилген нерсени калыбына келтиргенде ар дайым көчүрмө түзүлөт.</string>
+    <string name="clips_enable">Көчүрмөлөрдү эстеп калуу</string>
+    <string name="project_title">Папкадан табуу жана алмаштыруу</string>
+    <string name="project_links">Иштебеген шилтемелерди оңдоо</string>
+    <string name="project_help">Көлөмү 2 МБга чейинки UTF-8 файлдарындагы өзгөрүүлөрдү карап чыгыңыз. Түпнускалар таштандыга түшөт, аларды артка кайтаруу таржымалынан калыбына келтирсе болот.</string>
+    <string name="project_regex">Регулярдуу туюнтма</string>
+    <string name="project_case">Баш жана кичине тамгаларды айырмалоо</string>
+    <string name="project_unique">Бул папкада бир гана дал келүү табылган шилтемелер оңдолот. Файлды чыгарып салуу үчүн аны таптаңыз.</string>
+    <string name="project_save">Тандалган өзгөртүүлөрдү колдонуу</string>
+    <string name="project_extension">Файл кеңейтүүлөрү</string>
+    <string name="project_preview">Файлды кошуу же чыгарып салуу үчүн аны таптаңыз.</string>
+</resources>

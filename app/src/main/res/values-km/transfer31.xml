@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">មិនគាំទ្រឈ្មោះឯកសារនេះទេ</string>
+    <string name="copy_case">ឈ្មោះខុសគ្នាតែអក្សរធំ និងអក្សរតូចប៉ុណ្ណោះ</string>
+    <string name="copy_fat">FAT32 មិនអាចរក្សាទុកឯកសារដែលមានទំហំ 4 GiB ឬធំជាងនេះបានទេ</string>
+    <string name="transfer_limit">កម្រិតល្បឿន</string>
+    <string name="transfer_unlimited">គ្មានកំណត់</string>
+    <string name="transfer_parallel">ចម្លងឯកសារឯករាជ្យពីរក្នុងពេលតែមួយ</string>
+    <string name="transfer_scheduled">ការចម្លងដែលបានកំណត់ពេល</string>
+    <string name="transfer_last">ដំណើរការចុងក្រោយ</string>
+</resources>

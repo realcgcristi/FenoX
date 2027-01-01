@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Instrumente media</string>
+  <string name="audio_similar">Înregistrări audio similare</string>
+  <string name="audio_listen">Compară înregistrările înainte de a muta o copie în coș.</string>
+  <string name="audio_convert">Convertește fișiere audio</string>
+  <string name="audio_trim">Elimină liniștea de la început și de la sfârșit</string>
+  <string name="audio_keep">Păstrează etichetele și coperta</string>
+  <string name="audio_lists">Liste de redare</string>
+  <string name="audio_repair">Repară legăturile către piesele lipsă</string>
+  <string name="audio_relative">Folosește căi relative</string>
+  <string name="video_storyboard">Panou de montaj</string>
+  <string name="clip_add">Adaugă un clip</string>
+  <string name="clip_join">Unește clipurile</string>
+</resources>

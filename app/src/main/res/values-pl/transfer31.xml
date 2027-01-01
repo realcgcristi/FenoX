@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nieobsługiwana nazwa pliku</string>
+    <string name="copy_case">Nazwy różnią się tylko wielkością liter</string>
+    <string name="copy_fat">W systemie FAT32 nie można zapisać plików o rozmiarze 4 GiB lub większym</string>
+    <string name="transfer_limit">Limit prędkości</string>
+    <string name="transfer_unlimited">Bez limitu</string>
+    <string name="transfer_parallel">Kopiuj dwa niezależne pliki jednocześnie</string>
+    <string name="transfer_scheduled">Zaplanowane kopiowanie</string>
+    <string name="transfer_last">Uruchom na końcu</string>
+</resources>

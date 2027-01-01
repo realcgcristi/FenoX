@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ගොනු නමට සහය නොදක්වයි</string>
+    <string name="copy_case">නම් වෙනස් වන්නේ කැපිටල් සහ සිම්පල් අකුරුවලින් පමණි</string>
+    <string name="copy_fat">4 GiB හෝ ඊට වඩා විශාල ගොනු FAT32 හි ගබඩා කළ නොහැක</string>
+    <string name="transfer_limit">වේග සීමාව</string>
+    <string name="transfer_unlimited">සීමාවක් නැත</string>
+    <string name="transfer_parallel">ස්වාධීන ගොනු දෙකක් එකවර පිටපත් කරන්න</string>
+    <string name="transfer_scheduled">කාලසටහන්ගත පිටපත්</string>
+    <string name="transfer_last">අවසන් වරට ධාවනය කරන්න</string>
+</resources>

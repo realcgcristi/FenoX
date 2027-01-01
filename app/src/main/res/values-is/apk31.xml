@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Skoða APK-skrá</string>
+  <string name="apk_error">Ekki tókst að lesa þessa APK-skrá.</string>
+  <string name="apk_permissions">Umbeðnar heimildir</string>
+  <string name="apk_added">Nýjar heimildir</string>
+  <string name="apk_signers">Undirritunarskilríki</string>
+  <string name="apk_same">Sömu undirritendur og í uppsetta forritinu</string>
+  <string name="apk_distinct">Aðrir undirritendur en í uppsetta forritinu</string>
+  <string name="apk_rotation">Mismunandi skilríki í sömu undirritunarsögu</string>
+  <string name="apk_missing">Engin uppsett útgáfa fannst</string>
+  <string name="apk_no_native">Engin kerfissértæk forritasöfn</string>
+</resources>

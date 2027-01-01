@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ფაილის სახელი მხარდაუჭერელია</string>
+    <string name="copy_case">სახელები მხოლოდ ასოების რეგისტრით განსხვავდება</string>
+    <string name="copy_fat">FAT32 ვერ ინახავს 4 GiB ან უფრო დიდი ზომის ფაილებს</string>
+    <string name="transfer_limit">სიჩქარის შეზღუდვა</string>
+    <string name="transfer_unlimited">შეუზღუდავი</string>
+    <string name="transfer_parallel">ორი დამოუკიდებელი ფაილის ერთდროულად კოპირება</string>
+    <string name="transfer_scheduled">დაგეგმილი კოპირებები</string>
+    <string name="transfer_last">ბოლოს გაშვება</string>
+</resources>

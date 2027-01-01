@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Katalog dysków offline</string>
+    <string name="catalog_help">Zapisz nazwy i rozmiary widocznych plików na tym urządzeniu, aby je wyszukiwać nawet po odłączeniu dysku. Otwórz folder sieciowy, aby go tu dodać.</string>
+    <string name="catalog_update">Utwórz katalog dysku</string>
+    <string name="action_problem">Nie udało się dokończyć operacji. Sprawdź pliki, wolne miejsce i uprawnienia.</string>
+    <string name="catalog_forget">Usuń katalog</string>
+    <string name="linked_art">Uwzględnij powiązane napisy, teksty piosenek, okładki lub metadane. Współdzielone pliki pozostaną na miejscu.</string>
+    <string name="folder_twins">Duplikaty folderów</string>
+    <string name="twins_hint">Porównaj zawartość i ścieżki plików w tym folderze i podfolderach. Nieczytelne foldery i puste drzewa folderów zostaną pominięte.</string>
+    <string name="flatten_here">Zbierz pliki w jednym folderze</string>
+    <string name="flatten_hint">Skopiuj wszystkie widoczne pliki do jednego folderu. Przed rozpoczęciem sprawdź powtarzające się nazwy. Oryginały pozostaną na miejscu.</string>
+    <string name="templates">Szablony folderów</string>
+    <string name="template_paths">Jedna ścieżka względna w wierszu. Ścieżki folderów zakończ znakiem / i podaj nazwy pustych plików do utworzenia.</string>
+    <string name="template_name">Nazwa szablonu</string>
+    <string name="template_title">Nazwa nowego folderu</string>
+    <string name="template_save">Zapisz szablon</string>
+    <string name="template_tree">Pliki i foldery</string>
+    <string name="clips_title">Historia schowka</string>
+    <string name="clips_info">FenoX przechowuje skopiowane ścieżki i zaznaczenia plików przez 24 godziny. Przypnij je, aby zachować je dłużej. Przywrócenie wyciętego elementu zawsze tworzy kopię.</string>
+    <string name="clips_enable">Zapamiętuj kopie</string>
+    <string name="project_title">Znajdź i zamień w folderze</string>
+    <string name="project_links">Napraw uszkodzone linki</string>
+    <string name="project_help">Sprawdź zmiany w plikach UTF-8 o rozmiarze do 2 MB. Oryginały trafią do kosza i można je przywrócić z historii operacji.</string>
+    <string name="project_regex">Wyrażenie regularne</string>
+    <string name="project_case">Uwzględnij wielkość liter</string>
+    <string name="project_unique">Naprawić można tylko linki z jednym dopasowaniem w tym folderze. Dotknij pliku, aby go pominąć.</string>
+    <string name="project_save">Zastosuj wybrane zmiany</string>
+    <string name="project_extension">Rozszerzenia plików</string>
+    <string name="project_preview">Dotknij pliku, aby go uwzględnić lub pominąć.</string>
+</resources>

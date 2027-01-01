@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Інструменти сканування</string>
+  <string name="scan_stitch">Склеїти знімки екрана</string>
+  <string name="scan_overlap">Знайти ділянки перекриття</string>
+  <string name="scan_rename">Перейменувати за текстом</string>
+  <string name="pdf_blank">Розділити за порожніми сторінками</string>
+  <string name="pdf_qr">Починати новий файл з кожного QR-коду</string>
+  <string name="pdf_keep_blanks">Зберегти порожні сторінки</string>
+</resources>

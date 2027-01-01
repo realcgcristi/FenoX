@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ڈرائیوز کا آف لائن کیٹلاگ</string>
+    <string name="catalog_help">نظر آنے والی فائلوں کے نام اور سائز اس آلے پر محفوظ کریں تاکہ کنکشن منقطع ہونے کے بعد بھی انہیں تلاش کر سکیں۔ نیٹ ورک فولڈر یہاں شامل کرنے کے لیے اسے کھولیں۔</string>
+    <string name="catalog_update">اس ڈرائیو کا کیٹلاگ بنائیں</string>
+    <string name="action_problem">کارروائی مکمل نہیں ہو سکی۔ فائلیں، خالی جگہ اور اجازتیں چیک کریں۔</string>
+    <string name="catalog_forget">کیٹلاگ ہٹائیں</string>
+    <string name="linked_art">متعلقہ سب ٹائٹلز، گانے کے بول، سرورق یا میٹا ڈیٹا شامل کریں۔ مشترکہ فائلیں اپنی جگہ رہیں گی۔</string>
+    <string name="folder_twins">یکساں فولڈرز</string>
+    <string name="twins_hint">اس فولڈر اور اس کے ذیلی فولڈرز میں فائلوں کے مواد اور راستوں کا موازنہ کریں۔ جو فولڈرز پڑھے نہیں جا سکتے اور جن شاخوں میں فائلیں نہیں ہیں انہیں چھوڑ دیا جاتا ہے۔</string>
+    <string name="flatten_here">فائلیں ایک فولڈر میں اکٹھی کریں</string>
+    <string name="flatten_hint">نظر آنے والی سبھی فائلیں ایک فولڈر میں کاپی کریں۔ شروع کرنے سے پہلے یکساں ناموں کا جائزہ لیں۔ اصل فائلیں اپنی جگہ رہیں گی۔</string>
+    <string name="templates">فولڈر ٹیمپلیٹس</string>
+    <string name="template_paths">ہر سطر میں ایک نسبتی راستہ لکھیں۔ فولڈر کے راستے کے آخر میں / لگائیں اور ابتدا میں خالی فائلیں بنانے کے لیے ان کے نام لکھیں۔</string>
+    <string name="template_name">ٹیمپلیٹ کا نام</string>
+    <string name="template_title">نئے فولڈر کا نام</string>
+    <string name="template_save">ٹیمپلیٹ محفوظ کریں</string>
+    <string name="template_tree">فائلیں اور فولڈرز</string>
+    <string name="clips_title">کلپ بورڈ کی سرگزشت</string>
+    <string name="clips_info">FenoX کاپی کیے گئے راستے اور منتخب فائلوں کی فہرستیں 24 گھنٹے تک محفوظ رکھتا ہے۔ زیادہ دیر کے لیے پن کریں۔ کٹ کیے گئے آئٹم کو بحال کرنے سے ہمیشہ ایک کاپی بنتی ہے۔</string>
+    <string name="clips_enable">کاپی کیے گئے آئٹمز یاد رکھیں</string>
+    <string name="project_title">فولڈر میں تلاش اور تبدیل کریں</string>
+    <string name="project_links">خراب لنکس درست کریں</string>
+    <string name="project_help">2 MB تک کی UTF-8 فائلوں میں تبدیلیوں کا جائزہ لیں۔ اصل فائلیں کوڑے دان میں جاتی ہیں اور کارروائیوں کی سرگزشت سے بحال کی جا سکتی ہیں۔</string>
+    <string name="project_regex">ریگولر ایکسپریشن</string>
+    <string name="project_case">بڑے اور چھوٹے حروف میں فرق کریں</string>
+    <string name="project_unique">صرف وہی لنکس درست کیے جا سکتے ہیں جن کا اس فولڈر میں صرف ایک مماثل نتیجہ ہو۔ فائل کو خارج کرنے کے لیے اس پر ٹیپ کریں۔</string>
+    <string name="project_save">منتخب تبدیلیاں لاگو کریں</string>
+    <string name="project_extension">فائل ایکسٹینشنز</string>
+    <string name="project_preview">فائل شامل یا خارج کرنے کے لیے اس پر ٹیپ کریں۔</string>
+</resources>

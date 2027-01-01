@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Offline meghajtókatalógus</string>
+    <string name="catalog_help">Mentsd a látható fájlok nevét és méretét erre az eszközre, hogy a meghajtó leválasztása után is kereshess bennük. Hálózati mappa hozzáadásához nyisd meg a mappát.</string>
+    <string name="catalog_update">Meghajtó katalogizálása</string>
+    <string name="action_problem">Nem sikerült befejezni. Ellenőrizd a fájlokat, a szabad helyet és az engedélyeket.</string>
+    <string name="catalog_forget">Katalógus elfelejtése</string>
+    <string name="linked_art">A kapcsolódó feliratok, dalszövegek, borítók és metaadatok felvétele. A megosztott fájlok a helyükön maradnak.</string>
+    <string name="folder_twins">Ismétlődő mappák</string>
+    <string name="twins_hint">Hasonlítsd össze a mappában és almappáiban lévő fájlok tartalmát és elérési útját. Az olvashatatlan mappák és az üres mappafák kimaradnak.</string>
+    <string name="flatten_here">Fájlok összegyűjtése egy mappába</string>
+    <string name="flatten_hint">Másold az összes látható fájlt egy mappába. Indítás előtt ellenőrizd az ismétlődő neveket. Az eredeti fájlok a helyükön maradnak.</string>
+    <string name="templates">Mappasablonok</string>
+    <string name="template_paths">Soronként egy relatív elérési út. A mappák elérési útját / jellel zárd, az üres fájlok létrehozásához pedig add meg a nevüket.</string>
+    <string name="template_name">Sablon neve</string>
+    <string name="template_title">Új mappa neve</string>
+    <string name="template_save">Sablon mentése</string>
+    <string name="template_tree">Fájlok és mappák</string>
+    <string name="clips_title">Vágólap előzményei</string>
+    <string name="clips_info">A FenoX 24 órán át őrzi a másolt útvonalakat és fájlkijelöléseket. Rögzítéssel tovább is megőrizheted őket. Kivágott elem visszaállításakor mindig másolat készül.</string>
+    <string name="clips_enable">Másolatok megjegyzése</string>
+    <string name="project_title">Keresés és csere a mappában</string>
+    <string name="project_links">Hibás hivatkozások javítása</string>
+    <string name="project_help">Nézd át a legfeljebb 2 MB méretű UTF-8-fájlok módosításait. Az eredetik a Kukába kerülnek, és a visszavonási előzményekből állíthatók vissza.</string>
+    <string name="project_regex">Reguláris kifejezés</string>
+    <string name="project_case">Kis- és nagybetűk megkülönböztetése</string>
+    <string name="project_unique">Csak azok a hivatkozások javíthatók, amelyekhez egyetlen találat van ebben a mappában. Koppints egy fájlra a kizárásához.</string>
+    <string name="project_save">Kijelölt módosítások alkalmazása</string>
+    <string name="project_extension">Fájlkiterjesztések</string>
+    <string name="project_preview">A fájlra koppintva bevonhatod vagy kizárhatod.</string>
+</resources>

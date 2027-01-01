@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APKஐ ஆய்வு செய்</string>
+  <string name="apk_error">இந்த APKஐப் படிக்க முடியவில்லை.</string>
+  <string name="apk_permissions">கோரப்பட்ட அனுமதிகள்</string>
+  <string name="apk_added">புதிய அனுமதிகள்</string>
+  <string name="apk_signers">கையொப்பச் சான்றிதழ்கள்</string>
+  <string name="apk_same">நிறுவப்பட்ட ஆப்ஸில் கையொப்பமிட்டவர்களே இதிலும் கையொப்பமிட்டுள்ளனர்</string>
+  <string name="apk_distinct">இதில் கையொப்பமிட்டவர்கள் நிறுவப்பட்ட ஆப்ஸில் கையொப்பமிட்டவர்களிலிருந்து வேறுபடுகின்றனர்</string>
+  <string name="apk_rotation">ஒரே கையொப்ப வரலாற்றில் வெவ்வேறு சான்றிதழ்கள்</string>
+  <string name="apk_missing">நிறுவப்பட்ட பதிப்பு எதுவும் கிடைக்கவில்லை</string>
+  <string name="apk_no_native">நேட்டிவ் லைப்ரரிகள் இல்லை</string>
+</resources>

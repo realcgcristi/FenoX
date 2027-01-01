@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">בדיקת APK</string>
+  <string name="apk_error">לא ניתן לקרוא את קובץ ה-APK הזה.</string>
+  <string name="apk_permissions">הרשאות מבוקשות</string>
+  <string name="apk_added">הרשאות חדשות</string>
+  <string name="apk_signers">אישורי חתימה</string>
+  <string name="apk_same">החותמים זהים לחותמים על האפליקציה המותקנת</string>
+  <string name="apk_distinct">החותמים שונים מהחותמים על האפליקציה המותקנת</string>
+  <string name="apk_rotation">אישורים שונים באותה היסטוריית חתימות</string>
+  <string name="apk_missing">לא נמצאה גרסה מותקנת</string>
+  <string name="apk_no_native">אין ספריות מקוריות</string>
+</resources>

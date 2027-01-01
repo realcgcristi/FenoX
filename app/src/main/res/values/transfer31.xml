@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="copy_bad_name">Unsupported file name</string>
+    <string name="copy_case">Names differ only by case</string>
+    <string name="copy_fat">FAT32 can’t store files of 4 GiB or larger</string>
+    <string name="transfer_limit">Speed limit</string>
+    <string name="transfer_unlimited">Unlimited</string>
+    <string name="transfer_parallel">Copy two independent files at once</string>
+    <string name="transfer_scheduled">Scheduled copies</string>
+    <string name="transfer_last">Run last</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Tarama araçları</string>
+  <string name="scan_stitch">Ekran görüntülerini birleştir</string>
+  <string name="scan_overlap">Örtüşen alanları bul</string>
+  <string name="scan_rename">Metne göre yeniden adlandır</string>
+  <string name="pdf_blank">Boş sayfalarda böl</string>
+  <string name="pdf_qr">Her QR kodunda yeni bir dosya başlat</string>
+  <string name="pdf_keep_blanks">Boş sayfaları koru</string>
+</resources>

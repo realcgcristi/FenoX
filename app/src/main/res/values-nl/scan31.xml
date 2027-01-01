@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Scantools</string>
+  <string name="scan_stitch">Schermafbeeldingen samenvoegen</string>
+  <string name="scan_overlap">Overlappingen zoeken</string>
+  <string name="scan_rename">Naam wijzigen op basis van tekst</string>
+  <string name="pdf_blank">Splitsen bij lege pagina’s</string>
+  <string name="pdf_qr">Bij elke QR-code een nieuw bestand beginnen</string>
+  <string name="pdf_keep_blanks">Lege pagina’s behouden</string>
+</resources>

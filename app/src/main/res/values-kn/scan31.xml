@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">ಸ್ಕ್ಯಾನ್ ಪರಿಕರಗಳು</string>
+  <string name="scan_stitch">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಜೋಡಿಸಿ</string>
+  <string name="scan_overlap">ಒಂದರ ಮೇಲೊಂದು ಬರುವ ಭಾಗಗಳನ್ನು ಹುಡುಕಿ</string>
+  <string name="scan_rename">ಪಠ್ಯದ ಆಧಾರದಲ್ಲಿ ಹೆಸರನ್ನು ಬದಲಿಸಿ</string>
+  <string name="pdf_blank">ಖಾಲಿ ಪುಟಗಳಲ್ಲಿ ವಿಭಜಿಸಿ</string>
+  <string name="pdf_qr">ಪ್ರತಿ QR ಕೋಡ್‌ನಲ್ಲಿ ಹೊಸ ಫೈಲ್ ಪ್ರಾರಂಭಿಸಿ</string>
+  <string name="pdf_keep_blanks">ಖಾಲಿ ಪುಟಗಳನ್ನು ಉಳಿಸಿ</string>
+</resources>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ড্রাইভের অফলাইন তালিকা</string>
+    <string name="catalog_help">সংযোগ বিচ্ছিন্ন হওয়ার পরেও খুঁজে পেতে দৃশ্যমান ফাইলগুলোর নাম ও আকার এই ডিভাইসে সেভ করুন। এখানে নেটওয়ার্ক ফোল্ডার যোগ করতে সেটি খুলুন।</string>
+    <string name="catalog_update">এই ড্রাইভের তালিকা তৈরি করুন</string>
+    <string name="action_problem">কাজটি শেষ করা যায়নি। ফাইল, খালি জায়গা ও অনুমতি পরীক্ষা করুন।</string>
+    <string name="catalog_forget">তালিকা সরান</string>
+    <string name="linked_art">মিলে যাওয়া সাবটাইটেল, গানের কথা, প্রচ্ছদ বা মেটাডেটা অন্তর্ভুক্ত করুন। শেয়ার করা ফাইলগুলো আগের জায়গাতেই থাকবে।</string>
+    <string name="folder_twins">ডুপ্লিকেট ফোল্ডার</string>
+    <string name="twins_hint">এই ফোল্ডার ও এর সাবফোল্ডারগুলোতে থাকা ফাইলের বিষয়বস্তু ও পাথ তুলনা করুন। পড়া যায় না এমন ফোল্ডার এবং ফাইলবিহীন শাখাগুলো বাদ দেওয়া হয়।</string>
+    <string name="flatten_here">একটি ফোল্ডারে ফাইলগুলো জড়ো করুন</string>
+    <string name="flatten_hint">দৃশ্যমান সব ফাইল একটি ফোল্ডারে কপি করুন। শুরু করার আগে একই নামের ফাইলগুলো দেখে নিন। মূল ফাইলগুলো আগের জায়গাতেই থাকবে।</string>
+    <string name="templates">ফোল্ডারের টেমপ্লেট</string>
+    <string name="template_paths">প্রতি লাইনে একটি আপেক্ষিক পাথ লিখুন। ফোল্ডারের পাথের শেষে / দিন এবং শুরুতেই খালি ফাইল তৈরি করতে ফাইলের নাম লিখুন।</string>
+    <string name="template_name">টেমপ্লেটের নাম</string>
+    <string name="template_title">নতুন ফোল্ডারের নাম</string>
+    <string name="template_save">টেমপ্লেট সেভ করুন</string>
+    <string name="template_tree">ফাইল ও ফোল্ডার</string>
+    <string name="clips_title">ক্লিপবোর্ডের ইতিহাস</string>
+    <string name="clips_info">FenoX কপি করা পাথ ও নির্বাচিত ফাইলের তালিকা ২৪ ঘণ্টা রাখে। আরও বেশি সময় রাখতে পিন করুন। কাট করা আইটেম ফিরিয়ে আনলে সব সময় একটি কপি তৈরি হয়।</string>
+    <string name="clips_enable">কপি করা আইটেম মনে রাখুন</string>
+    <string name="project_title">ফোল্ডারে খুঁজুন ও বদলান</string>
+    <string name="project_links">অকেজো লিঙ্ক ঠিক করুন</string>
+    <string name="project_help">২ MB পর্যন্ত আকারের UTF-8 ফাইলের পরিবর্তনগুলো দেখে নিন। মূল ফাইলগুলো ট্র্যাশে যায় এবং আগের অবস্থায় ফেরানোর ইতিহাস থেকে পুনরুদ্ধার করা যায়।</string>
+    <string name="project_regex">রেগুলার এক্সপ্রেশন</string>
+    <string name="project_case">বড় ও ছোট হাতের অক্ষর আলাদা ধরুন</string>
+    <string name="project_unique">এই ফোল্ডারে কেবল একটি মিল পাওয়া যায় এমন লিঙ্কগুলোই ঠিক করা যাবে। কোনো ফাইল বাদ দিতে সেটিতে ট্যাপ করুন।</string>
+    <string name="project_save">নির্বাচিত পরিবর্তন প্রয়োগ করুন</string>
+    <string name="project_extension">ফাইল এক্সটেনশন</string>
+    <string name="project_preview">কোনো ফাইল অন্তর্ভুক্ত করতে বা বাদ দিতে সেটিতে ট্যাপ করুন।</string>
+</resources>

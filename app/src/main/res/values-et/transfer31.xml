@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Failinime ei toetata</string>
+    <string name="copy_case">Nimed erinevad ainult suur- ja väiketähtede poolest</string>
+    <string name="copy_fat">FAT32 ei saa salvestada faile suurusega 4 GiB või rohkem</string>
+    <string name="transfer_limit">Kiirusepiirang</string>
+    <string name="transfer_unlimited">Piiranguta</string>
+    <string name="transfer_parallel">Kopeeri korraga kaks sõltumatut faili</string>
+    <string name="transfer_scheduled">Ajastatud kopeerimised</string>
+    <string name="transfer_last">Käivita viimasena</string>
+</resources>

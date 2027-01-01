@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK പരിശോധിക്കുക</string>
+  <string name="apk_error">ഈ APK വായിക്കാനായില്ല.</string>
+  <string name="apk_permissions">ആവശ്യപ്പെട്ട അനുമതികൾ</string>
+  <string name="apk_added">പുതിയ അനുമതികൾ</string>
+  <string name="apk_signers">ഒപ്പ് സർട്ടിഫിക്കറ്റുകൾ</string>
+  <string name="apk_same">ഇൻസ്റ്റാൾ ചെയ്‌ത ആപ്പിൽ ഒപ്പിട്ടവർ തന്നെയാണ് ഇതിലും ഒപ്പിട്ടത്</string>
+  <string name="apk_distinct">ഇൻസ്റ്റാൾ ചെയ്‌ത ആപ്പിൽ ഒപ്പിട്ടവരിൽ നിന്ന് വ്യത്യസ്തരാണ് ഇതിൽ ഒപ്പിട്ടവർ</string>
+  <string name="apk_rotation">ഒരേ ഒപ്പ് ചരിത്രത്തിലെ വ്യത്യസ്ത സർട്ടിഫിക്കറ്റുകൾ</string>
+  <string name="apk_missing">ഇൻസ്റ്റാൾ ചെയ്‌ത പതിപ്പ് കണ്ടെത്തിയില്ല</string>
+  <string name="apk_no_native">നേറ്റീവ് ലൈബ്രറികളില്ല</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Ֆայլի անունը չի աջակցվում</string>
+    <string name="copy_case">Անունները տարբերվում են միայն մեծատառերով ու փոքրատառերով</string>
+    <string name="copy_fat">FAT32-ը չի կարող պահել 4 GiB կամ ավելի մեծ ֆայլեր</string>
+    <string name="transfer_limit">Արագության սահմանափակում</string>
+    <string name="transfer_unlimited">Անսահմանափակ</string>
+    <string name="transfer_parallel">Միաժամանակ պատճենել երկու անկախ ֆայլ</string>
+    <string name="transfer_scheduled">Պլանավորված պատճենումներ</string>
+    <string name="transfer_last">Կատարել վերջինը</string>
+</resources>

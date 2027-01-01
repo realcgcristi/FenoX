@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">ກວດສອບ APK</string>
+  <string name="apk_error">ອ່ານໄຟລ໌ APK ນີ້ບໍ່ໄດ້.</string>
+  <string name="apk_permissions">ສິດທີ່ຮ້ອງຂໍ</string>
+  <string name="apk_added">ສິດໃໝ່</string>
+  <string name="apk_signers">ໃບຢັ້ງຢືນການລົງລາຍເຊັນ</string>
+  <string name="apk_same">ຜູ້ລົງລາຍເຊັນຄືກັນກັບແອັບທີ່ຕິດຕັ້ງແລ້ວ</string>
+  <string name="apk_distinct">ຜູ້ລົງລາຍເຊັນຕ່າງຈາກແອັບທີ່ຕິດຕັ້ງແລ້ວ</string>
+  <string name="apk_rotation">ໃບຢັ້ງຢືນຕ່າງກັນໃນປະຫວັດການລົງລາຍເຊັນດຽວກັນ</string>
+  <string name="apk_missing">ບໍ່ພົບເວີຊັນທີ່ຕິດຕັ້ງແລ້ວ</string>
+  <string name="apk_no_native">ບໍ່ມີຄັງລະຫັດເນທີບ</string>
+</resources>

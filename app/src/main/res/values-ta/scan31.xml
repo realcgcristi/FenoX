@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">ஸ்கேன் கருவிகள்</string>
+  <string name="scan_stitch">ஸ்கிரீன்ஷாட்களை இணை</string>
+  <string name="scan_overlap">ஒன்றுடன் ஒன்று பொருந்தும் பகுதிகளைக் கண்டறி</string>
+  <string name="scan_rename">உரையின் அடிப்படையில் மறுபெயரிடு</string>
+  <string name="pdf_blank">வெற்றுப் பக்கங்களில் பிரி</string>
+  <string name="pdf_qr">ஒவ்வொரு QR குறியீட்டிலும் புதிய கோப்பைத் தொடங்கு</string>
+  <string name="pdf_keep_blanks">வெற்றுப் பக்கங்களைத் தக்கவை</string>
+</resources>

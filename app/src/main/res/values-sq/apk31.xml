@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Shqyrto APK-në</string>
+  <string name="apk_error">Nuk u lexua dot kjo APK.</string>
+  <string name="apk_permissions">Lejet e kërkuara</string>
+  <string name="apk_added">Leje të reja</string>
+  <string name="apk_signers">Certifikatat e nënshkrimit</string>
+  <string name="apk_same">Të njëjtët nënshkrues si për aplikacionin e instaluar</string>
+  <string name="apk_distinct">Nënshkrues të ndryshëm nga ata të aplikacionit të instaluar</string>
+  <string name="apk_rotation">Certifikata të ndryshme në të njëjtin historik nënshkrimesh</string>
+  <string name="apk_missing">Nuk u gjet version i instaluar</string>
+  <string name="apk_no_native">Nuk ka biblioteka vendase</string>
+</resources>

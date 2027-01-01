@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Tikrinti APK</string>
+  <string name="apk_error">Nepavyko perskaityti šio APK failo.</string>
+  <string name="apk_permissions">Prašomi leidimai</string>
+  <string name="apk_added">Nauji leidimai</string>
+  <string name="apk_signers">Pasirašymo sertifikatai</string>
+  <string name="apk_same">Tie patys pasirašiusieji kaip ir įdiegtos programos</string>
+  <string name="apk_distinct">Kiti pasirašiusieji nei įdiegtos programos</string>
+  <string name="apk_rotation">Skirtingi sertifikatai toje pačioje pasirašymo istorijoje</string>
+  <string name="apk_missing">Įdiegta versija nerasta</string>
+  <string name="apk_no_native">Nėra savųjų bibliotekų</string>
+</resources>

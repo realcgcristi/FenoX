@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Herramientas multimedia</string>
+  <string name="audio_similar">Audios similares</string>
+  <string name="audio_listen">Compara las grabaciones antes de mover una copia a la papelera.</string>
+  <string name="audio_convert">Convertir audio</string>
+  <string name="audio_trim">Recortar el silencio al principio y al final</string>
+  <string name="audio_keep">Conservar las etiquetas y la portada</string>
+  <string name="audio_lists">Listas de reproducción</string>
+  <string name="audio_repair">Reparar enlaces a pistas faltantes</string>
+  <string name="audio_relative">Usar rutas relativas</string>
+  <string name="video_storyboard">Guion gráfico</string>
+  <string name="clip_add">Agregar clip</string>
+  <string name="clip_join">Unir clips</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nama fail tidak disokong</string>
+    <string name="copy_case">Nama hanya berbeza dari segi huruf besar dan kecil</string>
+    <string name="copy_fat">FAT32 tidak boleh menyimpan fail bersaiz 4 GiB atau lebih besar</string>
+    <string name="transfer_limit">Had kelajuan</string>
+    <string name="transfer_unlimited">Tanpa had</string>
+    <string name="transfer_parallel">Salin dua fail bebas serentak</string>
+    <string name="transfer_scheduled">Penyalinan berjadual</string>
+    <string name="transfer_last">Jalankan terakhir</string>
+</resources>

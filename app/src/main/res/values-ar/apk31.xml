@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">فحص ملف APK</string>
+  <string name="apk_error">تعذّرت قراءة ملف APK هذا.</string>
+  <string name="apk_permissions">الأذونات المطلوبة</string>
+  <string name="apk_added">أذونات جديدة</string>
+  <string name="apk_signers">شهادات التوقيع</string>
+  <string name="apk_same">الموقّعون هم أنفسهم موقّعو التطبيق المثبّت</string>
+  <string name="apk_distinct">الموقّعون مختلفون عن موقّعي التطبيق المثبّت</string>
+  <string name="apk_rotation">شهادات مختلفة ضمن سجل التوقيع نفسه</string>
+  <string name="apk_missing">لم يتم العثور على إصدار مثبّت</string>
+  <string name="apk_no_native">لا توجد مكتبات أصلية</string>
+</resources>

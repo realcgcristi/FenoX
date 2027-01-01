@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Katalog pogonov brez povezave</string>
+    <string name="catalog_help">Imena in velikosti vidnih datotek shranite v to napravo, da jih boste lahko iskali tudi po prekinitvi povezave. Če želite dodati omrežno mapo, jo odprite.</string>
+    <string name="catalog_update">Ustvari katalog pogona</string>
+    <string name="action_problem">Postopka ni bilo mogoče dokončati. Preverite datoteke, prostor in dovoljenja.</string>
+    <string name="catalog_forget">Odstrani katalog</string>
+    <string name="linked_art">Vključi pripadajoče podnapise, besedila pesmi, naslovnice ali metapodatke. Datoteke v skupni rabi ostanejo na mestu.</string>
+    <string name="folder_twins">Podvojene mape</string>
+    <string name="twins_hint">Primerjajte vsebino in poti datotek v tej mapi in podmapah. Neberljive mape in prazna drevesa map bodo preskočena.</string>
+    <string name="flatten_here">Zberi datoteke v eni mapi</string>
+    <string name="flatten_hint">Kopirajte vse vidne datoteke v eno mapo. Pred začetkom preverite podvojena imena. Izvirniki ostanejo na mestu.</string>
+    <string name="templates">Predloge map</string>
+    <string name="template_paths">Ena relativna pot na vrstico. Poti map zaključite z / in navedite imena praznih datotek, ki jih želite ustvariti.</string>
+    <string name="template_name">Ime predloge</string>
+    <string name="template_title">Ime nove mape</string>
+    <string name="template_save">Shrani predlogo</string>
+    <string name="template_tree">Datoteke in mape</string>
+    <string name="clips_title">Zgodovina odložišča</string>
+    <string name="clips_info">FenoX hrani kopirane poti in izbore datotek 24 ur. Pripnite jih za daljšo hrambo. Ob obnovitvi izrezanega elementa se vedno ustvari kopija.</string>
+    <string name="clips_enable">Zapomni si kopije</string>
+    <string name="project_title">Najdi in zamenjaj v mapi</string>
+    <string name="project_links">Popravi nedelujoče povezave</string>
+    <string name="project_help">Preglejte spremembe datotek UTF-8 do 2 MB. Izvirniki se premaknejo v koš in jih lahko obnovite iz zgodovine dejanj.</string>
+    <string name="project_regex">Regularni izraz</string>
+    <string name="project_case">Razlikuj velike in male črke</string>
+    <string name="project_unique">Popraviti je mogoče le povezave z enim zadetkom v tej mapi. Tapnite datoteko, da jo izključite.</string>
+    <string name="project_save">Uporabi izbrane spremembe</string>
+    <string name="project_extension">Pripone datotek</string>
+    <string name="project_preview">Tapnite datoteko, da jo vključite ali izključite.</string>
+</resources>

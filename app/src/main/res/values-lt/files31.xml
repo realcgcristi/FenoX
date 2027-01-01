@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Diskų katalogas neprisijungus</string>
+    <string name="catalog_help">Išsaugokite matomų failų pavadinimus ir dydžius šiame įrenginyje, kad galėtumėte jų ieškoti net atjungę diską. Atverkite tinklo aplanką, kad pridėtumėte jį čia.</string>
+    <string name="catalog_update">Sudaryti disko katalogą</string>
+    <string name="action_problem">Nepavyko užbaigti. Patikrinkite failus, laisvą vietą ir leidimus.</string>
+    <string name="catalog_forget">Pamiršti katalogą</string>
+    <string name="linked_art">Įtraukti susijusius subtitrus, dainų žodžius, viršelius ar metaduomenis. Bendrinami failai liks savo vietoje.</string>
+    <string name="folder_twins">Pasikartojantys aplankai</string>
+    <string name="twins_hint">Palyginkite šio aplanko ir poaplankių failų turinį bei kelius. Neperskaitomi aplankai ir tušti aplankų medžiai praleidžiami.</string>
+    <string name="flatten_here">Surinkti failus į vieną aplanką</string>
+    <string name="flatten_hint">Nukopijuokite visus matomus failus į vieną aplanką. Prieš pradėdami patikrinkite vienodus pavadinimus. Originalai liks savo vietoje.</string>
+    <string name="templates">Aplankų šablonai</string>
+    <string name="template_paths">Po vieną santykinį kelią eilutėje. Aplankų kelius baikite ženklu / ir įrašykite kuriamų tuščių failų pavadinimus.</string>
+    <string name="template_name">Šablono pavadinimas</string>
+    <string name="template_title">Naujo aplanko pavadinimas</string>
+    <string name="template_save">Išsaugoti šabloną</string>
+    <string name="template_tree">Failai ir aplankai</string>
+    <string name="clips_title">Iškarpinės istorija</string>
+    <string name="clips_info">FenoX saugo nukopijuotus kelius ir failų pasirinkimus 24 valandas. Prisekite juos, kad saugotumėte ilgiau. Atkuriant iškirptą elementą visada sukuriama kopija.</string>
+    <string name="clips_enable">Įsiminti kopijas</string>
+    <string name="project_title">Rasti ir pakeisti aplanke</string>
+    <string name="project_links">Taisyti neveikiančias nuorodas</string>
+    <string name="project_help">Peržiūrėkite iki 2 MB dydžio UTF-8 failų pakeitimus. Originalai perkeliami į šiukšliadėžę ir juos galima atkurti iš anuliuojamų veiksmų istorijos.</string>
+    <string name="project_regex">Reguliarioji išraiška</string>
+    <string name="project_case">Skirti didžiąsias ir mažąsias raides</string>
+    <string name="project_unique">Galima taisyti tik nuorodas, turinčias vieną atitiktį šiame aplanke. Palieskite failą, kad jo neįtrauktumėte.</string>
+    <string name="project_save">Taikyti pasirinktus pakeitimus</string>
+    <string name="project_extension">Failų plėtiniai</string>
+    <string name="project_preview">Palieskite failą, kad jį įtrauktumėte arba pašalintumėte iš pasirinkimo.</string>
+</resources>

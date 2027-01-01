@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Ստուգել APK-ն</string>
+  <string name="apk_error">Չհաջողվեց կարդալ այս APK ֆայլը։</string>
+  <string name="apk_permissions">Պահանջվող թույլտվություններ</string>
+  <string name="apk_added">Նոր թույլտվություններ</string>
+  <string name="apk_signers">Ստորագրման վկայագրեր</string>
+  <string name="apk_same">Ստորագրողները նույնն են, ինչ տեղադրված հավելվածինը</string>
+  <string name="apk_distinct">Ստորագրողները տարբերվում են տեղադրված հավելվածի ստորագրողներից</string>
+  <string name="apk_rotation">Տարբեր վկայագրեր միևնույն ստորագրումների պատմության մեջ</string>
+  <string name="apk_missing">Տեղադրված տարբերակ չի գտնվել</string>
+  <string name="apk_no_native">Բնիկ գրադարաններ չկան</string>
+</resources>

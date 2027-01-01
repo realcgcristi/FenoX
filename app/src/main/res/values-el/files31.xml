@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Κατάλογος μονάδων εκτός σύνδεσης</string>
+    <string name="catalog_help">Αποθηκεύστε τα ονόματα και τα μεγέθη των ορατών αρχείων σε αυτή τη συσκευή για αναζήτηση ακόμη και μετά την αποσύνδεση. Ανοίξτε έναν φάκελο δικτύου για να τον προσθέσετε εδώ.</string>
+    <string name="catalog_update">Δημιουργία καταλόγου μονάδας</string>
+    <string name="action_problem">Η ενέργεια δεν ολοκληρώθηκε. Ελέγξτε τα αρχεία, τον ελεύθερο χώρο και τις άδειες.</string>
+    <string name="catalog_forget">Κατάργηση καταλόγου</string>
+    <string name="linked_art">Συμπερίληψη σχετικών υποτίτλων, στίχων, εξωφύλλων ή μεταδεδομένων. Τα κοινόχρηστα αρχεία παραμένουν στη θέση τους.</string>
+    <string name="folder_twins">Διπλότυποι φάκελοι</string>
+    <string name="twins_hint">Συγκρίνετε το περιεχόμενο και τις διαδρομές των αρχείων σε αυτόν τον φάκελο και τους υποφακέλους του. Οι μη αναγνώσιμοι φάκελοι και τα κενά δέντρα φακέλων παραλείπονται.</string>
+    <string name="flatten_here">Συγκέντρωση αρχείων σε έναν φάκελο</string>
+    <string name="flatten_hint">Αντιγράψτε όλα τα ορατά αρχεία σε έναν φάκελο. Ελέγξτε τα διπλότυπα ονόματα πριν ξεκινήσετε. Τα πρωτότυπα παραμένουν στη θέση τους.</string>
+    <string name="templates">Πρότυπα φακέλων</string>
+    <string name="template_paths">Μία σχετική διαδρομή ανά γραμμή. Τελειώστε τις διαδρομές φακέλων με / και δώστε ονόματα για τα κενά αρχεία που θέλετε να δημιουργηθούν.</string>
+    <string name="template_name">Όνομα προτύπου</string>
+    <string name="template_title">Όνομα νέου φακέλου</string>
+    <string name="template_save">Αποθήκευση προτύπου</string>
+    <string name="template_tree">Αρχεία και φάκελοι</string>
+    <string name="clips_title">Ιστορικό προχείρου</string>
+    <string name="clips_info">Το FenoX κρατά τις αντιγραμμένες διαδρομές και τις επιλογές αρχείων για 24 ώρες. Καρφιτσώστε τις για να παραμείνουν περισσότερο. Η επαναφορά στοιχείου που αποκόπηκε δημιουργεί πάντα αντίγραφο.</string>
+    <string name="clips_enable">Απομνημόνευση αντιγράφων</string>
+    <string name="project_title">Εύρεση και αντικατάσταση στον φάκελο</string>
+    <string name="project_links">Διόρθωση ανενεργών συνδέσμων</string>
+    <string name="project_help">Ελέγξτε τις αλλαγές σε αρχεία UTF-8 έως 2 MB. Τα πρωτότυπα μεταφέρονται στον κάδο και επαναφέρονται από το ιστορικό αναίρεσης.</string>
+    <string name="project_regex">Κανονική έκφραση</string>
+    <string name="project_case">Διάκριση πεζών και κεφαλαίων</string>
+    <string name="project_unique">Διορθώνονται μόνο σύνδεσμοι με μία μοναδική αντιστοιχία σε αυτόν τον φάκελο. Πατήστε ένα αρχείο για να το εξαιρέσετε.</string>
+    <string name="project_save">Εφαρμογή επιλεγμένων αλλαγών</string>
+    <string name="project_extension">Επεκτάσεις αρχείων</string>
+    <string name="project_preview">Πατήστε ένα αρχείο για να το συμπεριλάβετε ή να το εξαιρέσετε.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ಫೈಲ್ ಹೆಸರಿಗೆ ಬೆಂಬಲವಿಲ್ಲ</string>
+    <string name="copy_case">ಹೆಸರುಗಳಲ್ಲಿ ದೊಡ್ಡಕ್ಷರ ಮತ್ತು ಸಣ್ಣಕ್ಷರಗಳ ವ್ಯತ್ಯಾಸ ಮಾತ್ರ ಇದೆ</string>
+    <string name="copy_fat">FAT32 ನಲ್ಲಿ 4 GiB ಅಥವಾ ಅದಕ್ಕಿಂತ ದೊಡ್ಡ ಫೈಲ್‌ಗಳನ್ನು ಸಂಗ್ರಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
+    <string name="transfer_limit">ವೇಗದ ಮಿತಿ</string>
+    <string name="transfer_unlimited">ಅನಿಯಮಿತ</string>
+    <string name="transfer_parallel">ಎರಡು ಸ್ವತಂತ್ರ ಫೈಲ್‌ಗಳನ್ನು ಏಕಕಾಲದಲ್ಲಿ ನಕಲಿಸಿ</string>
+    <string name="transfer_scheduled">ನಿಗದಿತ ನಕಲುಗಳು</string>
+    <string name="transfer_last">ಕೊನೆಯದಾಗಿ ರನ್ ಮಾಡಿ</string>
+</resources>

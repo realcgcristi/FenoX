@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Vegla skanimi</string>
+  <string name="scan_stitch">Bashko pamjet e ekranit</string>
+  <string name="scan_overlap">Gjej mbivendosjet</string>
+  <string name="scan_rename">Riemërto sipas tekstit</string>
+  <string name="pdf_blank">Ndaj te faqet bosh</string>
+  <string name="pdf_qr">Fillo një skedar te çdo kod QR</string>
+  <string name="pdf_keep_blanks">Ruaj faqet bosh</string>
+</resources>

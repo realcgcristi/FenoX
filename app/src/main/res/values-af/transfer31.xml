@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Lêernaam word nie ondersteun nie</string>
+    <string name="copy_case">Name verskil net in hoof- en kleinletters</string>
+    <string name="copy_fat">FAT32 kan nie lêers van 4 GiB of groter stoor nie</string>
+    <string name="transfer_limit">Spoedbeperking</string>
+    <string name="transfer_unlimited">Onbeperk</string>
+    <string name="transfer_parallel">Kopieer twee onafhanklike lêers gelyktydig</string>
+    <string name="transfer_scheduled">Geskeduleerde kopieë</string>
+    <string name="transfer_last">Voer laaste uit</string>
+</resources>

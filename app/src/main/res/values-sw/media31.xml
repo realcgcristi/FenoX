@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Zana za media</string>
+  <string name="audio_similar">Rekodi za sauti zinazofanana</string>
+  <string name="audio_listen">Linganisha rekodi kabla ya kuhamisha nakala hadi kwenye Tupio.</string>
+  <string name="audio_convert">Badilisha umbizo la sauti</string>
+  <string name="audio_trim">Ondoa ukimya mwanzoni na mwishoni</string>
+  <string name="audio_keep">Hifadhi lebo na picha ya jalada</string>
+  <string name="audio_lists">Orodha za kucheza</string>
+  <string name="audio_repair">Rekebisha viungo vya nyimbo zinazokosekana</string>
+  <string name="audio_relative">Tumia njia husiani</string>
+  <string name="video_storyboard">Ubao wa matukio</string>
+  <string name="clip_add">Ongeza klipu</string>
+  <string name="clip_join">Unganisha klipu</string>
+</resources>

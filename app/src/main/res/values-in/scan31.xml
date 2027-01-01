@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Alat pindai</string>
+  <string name="scan_stitch">Sambungkan tangkapan layar</string>
+  <string name="scan_overlap">Cari bagian yang tumpang tindih</string>
+  <string name="scan_rename">Ganti nama berdasarkan teks</string>
+  <string name="pdf_blank">Pisahkan di halaman kosong</string>
+  <string name="pdf_qr">Mulai file baru di setiap kode QR</string>
+  <string name="pdf_keep_blanks">Pertahankan halaman kosong</string>
+</resources>

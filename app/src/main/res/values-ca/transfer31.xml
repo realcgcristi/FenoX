@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nom de fitxer no admès</string>
+    <string name="copy_case">Els noms només es diferencien per les majúscules i les minúscules</string>
+    <string name="copy_fat">FAT32 no pot emmagatzemar fitxers de 4 GiB o més</string>
+    <string name="transfer_limit">Límit de velocitat</string>
+    <string name="transfer_unlimited">Sense límit</string>
+    <string name="transfer_parallel">Copia dos fitxers independents alhora</string>
+    <string name="transfer_scheduled">Còpies programades</string>
+    <string name="transfer_last">Executa al final</string>
+</resources>

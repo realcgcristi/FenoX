@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Công cụ đa phương tiện</string>
+  <string name="audio_similar">Âm thanh tương tự</string>
+  <string name="audio_listen">So sánh các bản ghi âm trước khi chuyển một bản sao vào thùng rác.</string>
+  <string name="audio_convert">Chuyển đổi âm thanh</string>
+  <string name="audio_trim">Cắt khoảng lặng ở đầu và cuối</string>
+  <string name="audio_keep">Giữ thẻ và ảnh bìa</string>
+  <string name="audio_lists">Danh sách phát</string>
+  <string name="audio_repair">Sửa liên kết đến các bản nhạc bị thiếu</string>
+  <string name="audio_relative">Dùng đường dẫn tương đối</string>
+  <string name="video_storyboard">Bảng phân cảnh</string>
+  <string name="clip_add">Thêm đoạn phim</string>
+  <string name="clip_join">Ghép các đoạn phim</string>
+</resources>

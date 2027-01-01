@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ડ્રાઇવની ઑફલાઇન સૂચિ</string>
+    <string name="catalog_help">કનેક્શન તૂટી ગયા પછી પણ શોધી શકાય તે માટે દેખાતી ફાઇલોનાં નામ અને કદ આ ડિવાઇસ પર સાચવો. અહીં નેટવર્ક ફોલ્ડર ઉમેરવા માટે તેને ખોલો.</string>
+    <string name="catalog_update">આ ડ્રાઇવની સૂચિ બનાવો</string>
+    <string name="action_problem">કામ પૂરું થઈ શક્યું નથી. ફાઇલો, ખાલી જગ્યા અને પરવાનગીઓ તપાસો.</string>
+    <string name="catalog_forget">સૂચિ દૂર કરો</string>
+    <string name="linked_art">મેળ ખાતાં સબટાઇટલ, ગીતના બોલ, કવર ચિત્ર કે મેટાડેટા શામેલ કરો. શેર કરેલી ફાઇલો તેમની જગ્યાએ જ રહેશે.</string>
+    <string name="folder_twins">ડુપ્લિકેટ ફોલ્ડર</string>
+    <string name="twins_hint">આ ફોલ્ડર અને તેનાં સબફોલ્ડરમાંની ફાઇલોની સામગ્રી અને પાથની સરખામણી કરો. વાંચી ન શકાય એવાં ફોલ્ડર અને ફાઇલ વગરની શાખાઓ છોડી દેવાય છે.</string>
+    <string name="flatten_here">ફાઇલો એક ફોલ્ડરમાં ભેગી કરો</string>
+    <string name="flatten_hint">દેખાતી બધી ફાઇલો એક ફોલ્ડરમાં કૉપિ કરો. શરૂ કરતાં પહેલાં એકસરખાં નામ તપાસો. મૂળ ફાઇલો તેમની જગ્યાએ જ રહેશે.</string>
+    <string name="templates">ફોલ્ડર ટેમ્પ્લેટ</string>
+    <string name="template_paths">દરેક લાઇનમાં એક સાપેક્ષ પાથ લખો. ફોલ્ડરના પાથના અંતે / મૂકો અને શરૂઆતમાં ખાલી ફાઇલો બનાવવા માટે ફાઇલોનાં નામ લખો.</string>
+    <string name="template_name">ટેમ્પ્લેટનું નામ</string>
+    <string name="template_title">નવા ફોલ્ડરનું નામ</string>
+    <string name="template_save">ટેમ્પ્લેટ સાચવો</string>
+    <string name="template_tree">ફાઇલો અને ફોલ્ડર</string>
+    <string name="clips_title">ક્લિપબોર્ડનો ઇતિહાસ</string>
+    <string name="clips_info">FenoX કૉપિ કરેલા પાથ અને ફાઇલોની પસંદગી ૨૪ કલાક સુધી રાખે છે. વધુ સમય રાખવા માટે પિન કરો. કટ કરેલી આઇટમ પાછી લાવવાથી હંમેશાં એક કૉપિ બને છે.</string>
+    <string name="clips_enable">કૉપિ કરેલી આઇટમ યાદ રાખો</string>
+    <string name="project_title">ફોલ્ડરમાં શોધો અને બદલો</string>
+    <string name="project_links">તૂટેલી લિંક ઠીક કરો</string>
+    <string name="project_help">૨ MB સુધીની UTF-8 ફાઇલોમાં કરેલા ફેરફારો તપાસો. મૂળ ફાઇલો ટ્રેશમાં જાય છે અને ફેરફારોને પૂર્વવત્ કરવાના ઇતિહાસમાંથી પાછી મેળવી શકાય છે.</string>
+    <string name="project_regex">રેગ્યુલર એક્સપ્રેશન</string>
+    <string name="project_case">મોટા અને નાના અક્ષરોનો ભેદ રાખો</string>
+    <string name="project_unique">ફક્ત એવી લિંક ઠીક કરી શકાય છે જેનો આ ફોલ્ડરમાં એક જ મેળ મળે. ફાઇલને બાકાત રાખવા તેના પર ટૅપ કરો.</string>
+    <string name="project_save">પસંદ કરેલા ફેરફારો લાગુ કરો</string>
+    <string name="project_extension">ફાઇલ એક્સ્ટેન્શન</string>
+    <string name="project_preview">ફાઇલને શામેલ કરવા કે બાકાત રાખવા તેના પર ટૅપ કરો.</string>
+</resources>

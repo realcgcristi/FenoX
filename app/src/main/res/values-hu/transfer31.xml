@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nem támogatott fájlnév</string>
+    <string name="copy_case">A nevek csak a kis- és nagybetűkben különböznek</string>
+    <string name="copy_fat">FAT32 fájlrendszeren nem tárolhatók 4 GiB-os vagy nagyobb fájlok</string>
+    <string name="transfer_limit">Sebességkorlát</string>
+    <string name="transfer_unlimited">Korlátlan</string>
+    <string name="transfer_parallel">Két független fájl egyidejű másolása</string>
+    <string name="transfer_scheduled">Ütemezett másolások</string>
+    <string name="transfer_last">Futtatás utolsóként</string>
+</resources>

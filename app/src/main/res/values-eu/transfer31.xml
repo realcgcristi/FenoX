@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Fitxategi-izena ez da onartzen</string>
+    <string name="copy_case">Maiuskulak eta minuskulak dira izenen arteko alde bakarra</string>
+    <string name="copy_fat">FAT32 sisteman ezin dira gorde 4 GiB-eko edo gehiagoko fitxategiak</string>
+    <string name="transfer_limit">Abiadura-muga</string>
+    <string name="transfer_unlimited">Mugarik gabe</string>
+    <string name="transfer_parallel">Kopiatu bi fitxategi independente aldi berean</string>
+    <string name="transfer_scheduled">Programatutako kopiak</string>
+    <string name="transfer_last">Exekutatu azkena</string>
+</resources>

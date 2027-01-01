@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Սկանավորման գործիքներ</string>
+  <string name="scan_stitch">Միացնել էկրանի նկարները</string>
+  <string name="scan_overlap">Գտնել համընկնող մասերը</string>
+  <string name="scan_rename">Վերանվանել ըստ տեքստի</string>
+  <string name="pdf_blank">Բաժանել դատարկ էջերի տեղում</string>
+  <string name="pdf_qr">Յուրաքանչյուր QR կոդից սկսել նոր ֆայլ</string>
+  <string name="pdf_keep_blanks">Պահել դատարկ էջերը</string>
+</resources>

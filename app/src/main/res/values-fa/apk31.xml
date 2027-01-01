@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">بررسی APK</string>
+  <string name="apk_error">خواندن این فایل APK ممکن نشد.</string>
+  <string name="apk_permissions">مجوزهای درخواستی</string>
+  <string name="apk_added">مجوزهای جدید</string>
+  <string name="apk_signers">گواهی‌های امضا</string>
+  <string name="apk_same">امضاکنندگان با امضاکنندگان برنامهٔ نصب‌شده یکسان‌اند</string>
+  <string name="apk_distinct">امضاکنندگان با امضاکنندگان برنامهٔ نصب‌شده متفاوت‌اند</string>
+  <string name="apk_rotation">گواهی‌های متفاوت با سابقهٔ امضای مشترک</string>
+  <string name="apk_missing">نسخهٔ نصب‌شده‌ای پیدا نشد</string>
+  <string name="apk_no_native">کتابخانهٔ بومی ندارد</string>
+</resources>

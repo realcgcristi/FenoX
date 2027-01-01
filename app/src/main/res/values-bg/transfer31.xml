@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Неподдържано име на файл</string>
+    <string name="copy_case">Имената се различават само по регистъра на буквите</string>
+    <string name="copy_fat">FAT32 не може да съхранява файлове с размер 4 GiB или повече</string>
+    <string name="transfer_limit">Ограничение на скоростта</string>
+    <string name="transfer_unlimited">Без ограничение</string>
+    <string name="transfer_parallel">Едновременно копиране на два независими файла</string>
+    <string name="transfer_scheduled">Планирани копирания</string>
+    <string name="transfer_last">Изпълни последно</string>
+</resources>

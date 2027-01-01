@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="apk_inspector">Inspect APK</string>
+  <string name="apk_error">Couldn’t read this APK.</string>
+  <string name="apk_permissions">Requested permissions</string>
+  <string name="apk_added">New permissions</string>
+  <string name="apk_signers">Signing certificates</string>
+  <string name="apk_same">Same signers as the installed app</string>
+  <string name="apk_distinct">Different signers from the installed app</string>
+  <string name="apk_rotation">Different certificates in the same signing history</string>
+  <string name="apk_missing">No installed version found</string>
+  <string name="apk_no_native">No native libraries</string>
+</resources>

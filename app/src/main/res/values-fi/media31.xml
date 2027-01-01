@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Mediatyökalut</string>
+  <string name="audio_similar">Samankaltaiset äänitteet</string>
+  <string name="audio_listen">Vertaa äänitteitä ennen kopion siirtämistä roskakoriin.</string>
+  <string name="audio_convert">Muunna ääni</string>
+  <string name="audio_trim">Poista hiljaisuus alusta ja lopusta</string>
+  <string name="audio_keep">Säilytä tunnisteet ja kansikuva</string>
+  <string name="audio_lists">Soittolistat</string>
+  <string name="audio_repair">Korjaa puuttuvien kappaleiden linkit</string>
+  <string name="audio_relative">Käytä suhteellisia polkuja</string>
+  <string name="video_storyboard">Kuvakäsikirjoitus</string>
+  <string name="clip_add">Lisää leike</string>
+  <string name="clip_join">Yhdistä leikkeet</string>
+</resources>

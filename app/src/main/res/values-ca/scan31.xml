@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Eines d’escaneig</string>
+  <string name="scan_stitch">Uneix captures de pantalla</string>
+  <string name="scan_overlap">Cerca superposicions</string>
+  <string name="scan_rename">Canvia el nom a partir del text</string>
+  <string name="pdf_blank">Divideix a les pàgines en blanc</string>
+  <string name="pdf_qr">Inicia un fitxer amb cada codi QR</string>
+  <string name="pdf_keep_blanks">Conserva les pàgines en blanc</string>
+</resources>

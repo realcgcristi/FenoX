@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Проверка на APK</string>
+  <string name="apk_error">Този APK файл не може да бъде прочетен.</string>
+  <string name="apk_permissions">Заявени разрешения</string>
+  <string name="apk_added">Нови разрешения</string>
+  <string name="apk_signers">Сертификати за подписване</string>
+  <string name="apk_same">Същите подписващи лица като при инсталираното приложение</string>
+  <string name="apk_distinct">Различни подписващи лица от тези на инсталираното приложение</string>
+  <string name="apk_rotation">Различни сертификати от една и съща история на подписване</string>
+  <string name="apk_missing">Не е намерена инсталирана версия</string>
+  <string name="apk_no_native">Няма собствени библиотеки за платформата</string>
+</resources>

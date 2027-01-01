@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK ଯାଞ୍ଚ କରନ୍ତୁ</string>
+  <string name="apk_error">ଏହି APK ପଢ଼ି ହେଲା ନାହିଁ।</string>
+  <string name="apk_permissions">ଅନୁରୋଧ କରାଯାଇଥିବା ଅନୁମତିଗୁଡ଼ିକ</string>
+  <string name="apk_added">ନୂଆ ଅନୁମତିଗୁଡ଼ିକ</string>
+  <string name="apk_signers">ଦସ୍ତଖତ ପ୍ରମାଣପତ୍ରଗୁଡ଼ିକ</string>
+  <string name="apk_same">ଇନଷ୍ଟଲ୍ ହୋଇଥିବା ଆପ୍ ଓ ଏହି APKର ଦସ୍ତଖତକାରୀ ସମାନ</string>
+  <string name="apk_distinct">ଇନଷ୍ଟଲ୍ ହୋଇଥିବା ଆପ୍ ଓ ଏହି APKର ଦସ୍ତଖତକାରୀ ଅଲଗା</string>
+  <string name="apk_rotation">ଗୋଟିଏ ଦସ୍ତଖତ ଇତିହାସର ଭିନ୍ନ ପ୍ରମାଣପତ୍ର</string>
+  <string name="apk_missing">ଇନଷ୍ଟଲ୍ ହୋଇଥିବା କୌଣସି ଭର୍ସନ୍ ମିଳିଲା ନାହିଁ</string>
+  <string name="apk_no_native">କୌଣସି ନେଟିଭ୍ ଲାଇବ୍ରେରୀ ନାହିଁ</string>
+</resources>

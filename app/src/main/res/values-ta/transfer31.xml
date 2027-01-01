@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ஆதரிக்கப்படாத கோப்புப் பெயர்</string>
+    <string name="copy_case">பெயர்களில் பெரிய மற்றும் சிறிய எழுத்துகள் மட்டுமே வேறுபடுகின்றன</string>
+    <string name="copy_fat">4 GiB அல்லது அதைவிடப் பெரிய கோப்புகளை FAT32 இல் சேமிக்க முடியாது</string>
+    <string name="transfer_limit">வேக வரம்பு</string>
+    <string name="transfer_unlimited">வரம்பில்லை</string>
+    <string name="transfer_parallel">தனித்தனியான இரண்டு கோப்புகளை ஒரே நேரத்தில் நகலெடு</string>
+    <string name="transfer_scheduled">திட்டமிடப்பட்ட நகலெடுப்புகள்</string>
+    <string name="transfer_last">கடைசியாக இயக்கு</string>
+</resources>

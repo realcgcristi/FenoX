@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">지원되지 않는 파일 이름</string>
+    <string name="copy_case">이름이 대소문자만 다릅니다</string>
+    <string name="copy_fat">FAT32에는 4 GiB 이상의 파일을 저장할 수 없습니다</string>
+    <string name="transfer_limit">속도 제한</string>
+    <string name="transfer_unlimited">제한 없음</string>
+    <string name="transfer_parallel">서로 독립적인 파일 두 개를 동시에 복사</string>
+    <string name="transfer_scheduled">예약된 복사</string>
+    <string name="transfer_last">마지막에 실행</string>
+</resources>

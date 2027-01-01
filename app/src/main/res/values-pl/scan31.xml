@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Narzędzia skanowania</string>
+  <string name="scan_stitch">Połącz zrzuty ekranu</string>
+  <string name="scan_overlap">Znajdź nakładające się fragmenty</string>
+  <string name="scan_rename">Zmień nazwę na podstawie tekstu</string>
+  <string name="pdf_blank">Podziel na pustych stronach</string>
+  <string name="pdf_qr">Rozpocznij nowy plik przy każdym kodzie QR</string>
+  <string name="pdf_keep_blanks">Zachowaj puste strony</string>
+</resources>

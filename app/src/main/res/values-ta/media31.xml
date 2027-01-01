@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">ஊடகக் கருவிகள்</string>
+  <string name="audio_similar">ஒத்த ஒலிப்பதிவுகள்</string>
+  <string name="audio_listen">ஒரு நகலைக் குப்பைக்கு நகர்த்துவதற்கு முன் பதிவுகளை ஒப்பிடவும்.</string>
+  <string name="audio_convert">ஆடியோவை மாற்று</string>
+  <string name="audio_trim">தொடக்கத்திலும் முடிவிலும் உள்ள அமைதியை நீக்கு</string>
+  <string name="audio_keep">குறிச்சொற்களையும் அட்டைப் படத்தையும் தக்கவை</string>
+  <string name="audio_lists">பிளேலிஸ்ட்கள்</string>
+  <string name="audio_repair">காணாத பாடல்களின் இணைப்புகளைச் சரிசெய்</string>
+  <string name="audio_relative">சார்புப் பாதைகளைப் பயன்படுத்து</string>
+  <string name="video_storyboard">காட்சிப் பலகை</string>
+  <string name="clip_add">கிளிப்பைச் சேர்</string>
+  <string name="clip_join">கிளிப்புகளை இணை</string>
+</resources>

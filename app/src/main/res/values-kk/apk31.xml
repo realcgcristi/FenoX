@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK файлын тексеру</string>
+  <string name="apk_error">Бұл APK файлын оқу мүмкін болмады.</string>
+  <string name="apk_permissions">Сұралған рұқсаттар</string>
+  <string name="apk_added">Жаңа рұқсаттар</string>
+  <string name="apk_signers">Қол қою сертификаттары</string>
+  <string name="apk_same">Қол қоюшылар орнатылған қолданбаның қол қоюшыларымен бірдей</string>
+  <string name="apk_distinct">Қол қоюшылар орнатылған қолданбаның қол қоюшыларынан өзгеше</string>
+  <string name="apk_rotation">Бір қол қою тарихындағы әртүрлі сертификаттар</string>
+  <string name="apk_missing">Орнатылған нұсқа табылмады</string>
+  <string name="apk_no_native">Платформаға тән кітапханалар жоқ</string>
+</resources>

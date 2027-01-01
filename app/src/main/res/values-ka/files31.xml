@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">დისკების ოფლაინ კატალოგი</string>
+    <string name="catalog_help">შეინახეთ ხილული ფაილების სახელები და ზომები ამ მოწყობილობაზე, რომ მათში ძიება დისკის გათიშვის შემდეგაც შეძლოთ. ქსელის საქაღალდის აქ დასამატებლად გახსენით ის.</string>
+    <string name="catalog_update">დისკის კატალოგის შექმნა</string>
+    <string name="action_problem">დასრულება ვერ მოხერხდა. შეამოწმეთ ფაილები, თავისუფალი სივრცე და ნებართვები.</string>
+    <string name="catalog_forget">კატალოგის დავიწყება</string>
+    <string name="linked_art">შესაბამისი სუბტიტრების, სიმღერების ტექსტების, გარეკანებისა თუ მეტამონაცემების დამატება. გაზიარებული ფაილები ადგილზე დარჩება.</string>
+    <string name="folder_twins">დუბლირებული საქაღალდეები</string>
+    <string name="twins_hint">შეადარეთ ამ საქაღალდესა და ქვესაქაღალდეებში არსებული ფაილების შიგთავსი და მდებარეობის ბილიკები. წაუკითხავი საქაღალდეები და ცარიელი სტრუქტურები გამოტოვებული იქნება.</string>
+    <string name="flatten_here">ფაილების ერთ საქაღალდეში თავმოყრა</string>
+    <string name="flatten_hint">დააკოპირეთ ყველა ხილული ფაილი ერთ საქაღალდეში. დაწყებამდე შეამოწმეთ განმეორებული სახელები. ორიგინალები ადგილზე დარჩება.</string>
+    <string name="templates">საქაღალდის შაბლონები</string>
+    <string name="template_paths">თითო სტრიქონზე ერთი ფარდობითი ბილიკი. საქაღალდეების ბილიკები დაასრულეთ / ნიშნით და ჩაწერეთ შესაქმნელი ცარიელი ფაილების სახელები.</string>
+    <string name="template_name">შაბლონის სახელი</string>
+    <string name="template_title">ახალი საქაღალდის სახელი</string>
+    <string name="template_save">შაბლონის შენახვა</string>
+    <string name="template_tree">ფაილები და საქაღალდეები</string>
+    <string name="clips_title">გაცვლის ბუფერის ისტორია</string>
+    <string name="clips_info">FenoX კოპირებულ ბილიკებსა და ფაილების მონიშნულ სიებს 24 საათით ინახავს. უფრო დიდხანს შესანახად მიამაგრეთ ისინი. ამოჭრილი ელემენტის აღდგენისას ყოველთვის ასლი იქმნება.</string>
+    <string name="clips_enable">ასლების დამახსოვრება</string>
+    <string name="project_title">საქაღალდეში პოვნა და ჩანაცვლება</string>
+    <string name="project_links">გაწყვეტილი ბმულების გასწორება</string>
+    <string name="project_help">გადახედეთ ცვლილებებს 2 მბ-მდე ზომის UTF-8 ფაილებში. ორიგინალები ურნაში გადავა და მათი აღდგენა მოქმედებების ისტორიიდან შეიძლება.</string>
+    <string name="project_regex">რეგულარული გამოსახულება</string>
+    <string name="project_case">რეგისტრის გათვალისწინება</string>
+    <string name="project_unique">სწორდება მხოლოდ ის ბმულები, რომლებსაც ამ საქაღალდეში ერთი შესაბამისობა აქვთ. გამოსარიცხად შეეხეთ ფაილს.</string>
+    <string name="project_save">არჩეული ცვლილებების გამოყენება</string>
+    <string name="project_extension">ფაილის გაფართოებები</string>
+    <string name="project_preview">შეეხეთ ფაილს მის ჩასართავად ან გამოსარიცხად.</string>
+</resources>

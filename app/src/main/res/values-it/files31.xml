@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Catalogo delle unità offline</string>
+    <string name="catalog_help">Salva su questo dispositivo i nomi e le dimensioni dei file visibili per cercarli anche dopo la disconnessione. Apri una cartella di rete per aggiungerla qui.</string>
+    <string name="catalog_update">Cataloga questa unità</string>
+    <string name="action_problem">Impossibile completare l’operazione. Controlla i file, lo spazio libero e le autorizzazioni.</string>
+    <string name="catalog_forget">Rimuovi catalogo</string>
+    <string name="linked_art">Includi sottotitoli, testi, copertine o metadati associati. I file condivisi rimangono al loro posto.</string>
+    <string name="folder_twins">Cartelle duplicate</string>
+    <string name="twins_hint">Confronta contenuti e percorsi dei file in questa cartella e nelle sue sottocartelle. Le cartelle illeggibili e le strutture vuote vengono ignorate.</string>
+    <string name="flatten_here">Raggruppa i file in una cartella</string>
+    <string name="flatten_hint">Copia tutti i file visibili in una sola cartella. Controlla i nomi duplicati prima di iniziare. Gli originali rimangono al loro posto.</string>
+    <string name="templates">Modelli di cartelle</string>
+    <string name="template_paths">Un percorso relativo per riga. Termina i percorsi delle cartelle con / e indica i nomi dei file vuoti da creare.</string>
+    <string name="template_name">Nome del modello</string>
+    <string name="template_title">Nome della nuova cartella</string>
+    <string name="template_save">Salva modello</string>
+    <string name="template_tree">File e cartelle</string>
+    <string name="clips_title">Cronologia degli appunti</string>
+    <string name="clips_info">FenoX conserva percorsi copiati e selezioni di file per 24 ore. Fissali per mantenerli più a lungo. Il ripristino di un elemento tagliato crea sempre una copia.</string>
+    <string name="clips_enable">Ricorda le copie</string>
+    <string name="project_title">Trova e sostituisci nella cartella</string>
+    <string name="project_links">Ripara collegamenti interrotti</string>
+    <string name="project_help">Controlla le modifiche ai file UTF-8 fino a 2 MB. Gli originali vanno nel Cestino e possono essere ripristinati dalla cronologia delle azioni.</string>
+    <string name="project_regex">Espressione regolare</string>
+    <string name="project_case">Distingui maiuscole e minuscole</string>
+    <string name="project_unique">È possibile riparare solo i collegamenti con una corrispondenza univoca in questa cartella. Tocca un file per escluderlo.</string>
+    <string name="project_save">Applica modifiche selezionate</string>
+    <string name="project_extension">Estensioni dei file</string>
+    <string name="project_preview">Tocca un file per includerlo o escluderlo.</string>
+</resources>

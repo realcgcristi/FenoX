@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Neatbalstīts faila nosaukums</string>
+    <string name="copy_case">Nosaukumi atšķiras tikai ar lielajiem un mazajiem burtiem</string>
+    <string name="copy_fat">FAT32 nevar saglabāt 4 GiB vai lielākus failus</string>
+    <string name="transfer_limit">Ātruma ierobežojums</string>
+    <string name="transfer_unlimited">Neierobežots</string>
+    <string name="transfer_parallel">Vienlaikus kopēt divus neatkarīgus failus</string>
+    <string name="transfer_scheduled">Ieplānotās kopēšanas darbības</string>
+    <string name="transfer_last">Izpildīt pēdējo</string>
+</resources>

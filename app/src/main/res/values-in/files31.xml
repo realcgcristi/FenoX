@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Katalog drive offline</string>
+    <string name="catalog_help">Simpan nama dan ukuran file yang terlihat di perangkat ini agar bisa dicari meski drive sudah terputus. Buka folder jaringan untuk menambahkannya di sini.</string>
+    <string name="catalog_update">Buat katalog drive ini</string>
+    <string name="action_problem">Tidak dapat menyelesaikan tindakan. Periksa file, ruang kosong, dan izin.</string>
+    <string name="catalog_forget">Lupakan katalog</string>
+    <string name="linked_art">Sertakan subtitel, lirik, sampul, atau metadata yang cocok. File bersama tetap di tempatnya.</string>
+    <string name="folder_twins">Folder duplikat</string>
+    <string name="twins_hint">Bandingkan isi dan jalur file di folder ini dan subfoldernya. Folder yang tidak bisa dibaca dan struktur folder kosong dilewati.</string>
+    <string name="flatten_here">Gabungkan file ke satu folder</string>
+    <string name="flatten_hint">Salin semua file yang terlihat ke satu folder. Periksa nama duplikat sebelum memulai. File asli tetap di tempatnya.</string>
+    <string name="templates">Template folder</string>
+    <string name="template_paths">Satu jalur relatif per baris. Akhiri jalur folder dengan / dan masukkan nama file kosong yang akan dibuat.</string>
+    <string name="template_name">Nama template</string>
+    <string name="template_title">Nama folder baru</string>
+    <string name="template_save">Simpan template</string>
+    <string name="template_tree">File dan folder</string>
+    <string name="clips_title">Histori papan klip</string>
+    <string name="clips_info">FenoX menyimpan jalur yang disalin dan pilihan file selama 24 jam. Sematkan untuk menyimpannya lebih lama. Pemulihan item yang dipotong selalu membuat salinan.</string>
+    <string name="clips_enable">Ingat salinan</string>
+    <string name="project_title">Cari dan ganti di folder</string>
+    <string name="project_links">Perbaiki link rusak</string>
+    <string name="project_help">Tinjau perubahan pada file UTF-8 hingga 2 MB. File asli dipindahkan ke Sampah dan bisa dipulihkan dari Riwayat tindakan.</string>
+    <string name="project_regex">Ekspresi reguler</string>
+    <string name="project_case">Cocokkan huruf besar dan kecil</string>
+    <string name="project_unique">Hanya link dengan satu kecocokan di folder ini yang bisa diperbaiki. Ketuk file untuk mengecualikannya.</string>
+    <string name="project_save">Terapkan perubahan yang dipilih</string>
+    <string name="project_extension">Ekstensi file</string>
+    <string name="project_preview">Ketuk file untuk menyertakan atau mengecualikannya.</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">כלי סריקה</string>
+  <string name="scan_stitch">חיבור צילומי מסך</string>
+  <string name="scan_overlap">איתור אזורים חופפים</string>
+  <string name="scan_rename">שינוי שם לפי הטקסט</string>
+  <string name="pdf_blank">פיצול בעמודים ריקים</string>
+  <string name="pdf_qr">התחלת קובץ חדש בכל קוד QR</string>
+  <string name="pdf_keep_blanks">שמירת עמודים ריקים</string>
+</resources>

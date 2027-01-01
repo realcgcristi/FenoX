@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ଡ୍ରାଇଭର ଅଫଲାଇନ୍ ତାଲିକା</string>
+    <string name="catalog_help">ସଂଯୋଗ ବିଚ୍ଛିନ୍ନ ହେବା ପରେ ମଧ୍ୟ ଖୋଜିବା ପାଇଁ ଦୃଶ୍ୟମାନ ଫାଇଲଗୁଡ଼ିକର ନାମ ଓ ଆକାର ଏହି ଡିଭାଇସରେ ସେଭ୍ କରନ୍ତୁ। ଏଠାରେ ନେଟୱର୍କ ଫୋଲ୍ଡର ଯୋଗ କରିବାକୁ ତାହା ଖୋଲନ୍ତୁ।</string>
+    <string name="catalog_update">ଏହି ଡ୍ରାଇଭର ତାଲିକା ତିଆରି କରନ୍ତୁ</string>
+    <string name="action_problem">କାମ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇପାରିଲା ନାହିଁ। ଫାଇଲ, ଖାଲି ସ୍ଥାନ ଓ ଅନୁମତି ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="catalog_forget">ତାଲିକା ହଟାନ୍ତୁ</string>
+    <string name="linked_art">ମେଳ ଖାଉଥିବା ସବଟାଇଟଲ, ଗୀତର ଶବ୍ଦ, ପ୍ରଚ୍ଛଦ ଚିତ୍ର କିମ୍ବା ମେଟାଡାଟା ସାମିଲ କରନ୍ତୁ। ସେୟାର୍ ହୋଇଥିବା ଫାଇଲଗୁଡ଼ିକ ନିଜ ସ୍ଥାନରେ ରହିବ।</string>
+    <string name="folder_twins">ଏକା ପ୍ରକାରର ଫୋଲ୍ଡର</string>
+    <string name="twins_hint">ଏହି ଫୋଲ୍ଡର ଓ ଏହାର ସବଫୋଲ୍ଡରରେ ଥିବା ଫାଇଲଗୁଡ଼ିକର ବିଷୟବସ୍ତୁ ଏବଂ ପାଥ୍ ତୁଳନା କରନ୍ତୁ। ପଢ଼ିହେଉନଥିବା ଫୋଲ୍ଡର ଓ ଫାଇଲ ନଥିବା ଶାଖାଗୁଡ଼ିକୁ ଛାଡ଼ି ଦିଆଯାଏ।</string>
+    <string name="flatten_here">ଗୋଟିଏ ଫୋଲ୍ଡରରେ ଫାଇଲ ଏକାଠି କରନ୍ତୁ</string>
+    <string name="flatten_hint">ସମସ୍ତ ଦୃଶ୍ୟମାନ ଫାଇଲ ଗୋଟିଏ ଫୋଲ୍ଡରକୁ କପି କରନ୍ତୁ। ଆରମ୍ଭ କରିବା ପୂର୍ବରୁ ସମାନ ନାମଗୁଡ଼ିକ ଯାଞ୍ଚ କରନ୍ତୁ। ମୂଳ ଫାଇଲ ନିଜ ସ୍ଥାନରେ ରହିବ।</string>
+    <string name="templates">ଫୋଲ୍ଡର ଟେମ୍ପଲେଟ୍</string>
+    <string name="template_paths">ପ୍ରତି ଧାଡ଼ିରେ ଗୋଟିଏ ଆପେକ୍ଷିକ ପାଥ୍ ଦିଅନ୍ତୁ। ଫୋଲ୍ଡର ପାଥ୍ ଶେଷରେ / ଦିଅନ୍ତୁ ଏବଂ ଆରମ୍ଭରେ ଖାଲି ଫାଇଲ ତିଆରି କରିବାକୁ ଫାଇଲ ନାମ ଲେଖନ୍ତୁ।</string>
+    <string name="template_name">ଟେମ୍ପଲେଟ୍ ନାମ</string>
+    <string name="template_title">ନୂଆ ଫୋଲ୍ଡର ନାମ</string>
+    <string name="template_save">ଟେମ୍ପଲେଟ୍ ସେଭ୍ କରନ୍ତୁ</string>
+    <string name="template_tree">ଫାଇଲ ଓ ଫୋଲ୍ଡର</string>
+    <string name="clips_title">କ୍ଲିପବୋର୍ଡ ଇତିହାସ</string>
+    <string name="clips_info">FenoX କପି କରାଯାଇଥିବା ପାଥ୍ ଓ ଚୟନିତ ଫାଇଲ ତାଲିକା ୨୪ ଘଣ୍ଟା ରଖେ। ଅଧିକ ସମୟ ରଖିବାକୁ ପିନ୍ କରନ୍ତୁ। କଟ୍ ହୋଇଥିବା ଆଇଟମ୍ ଫେରାଇ ଆଣିଲେ ସବୁବେଳେ ଏକ କପି ତିଆରି ହୁଏ।</string>
+    <string name="clips_enable">କପି ହୋଇଥିବା ଆଇଟମ୍ ମନେ ରଖନ୍ତୁ</string>
+    <string name="project_title">ଫୋଲ୍ଡରରେ ଖୋଜନ୍ତୁ ଓ ବଦଳାନ୍ତୁ</string>
+    <string name="project_links">ଅଚଳ ଲିଙ୍କ୍ ଠିକ୍ କରନ୍ତୁ</string>
+    <string name="project_help">୨ MB ପର୍ଯ୍ୟନ୍ତ UTF-8 ଫାଇଲର ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ଦେଖନ୍ତୁ। ମୂଳ ଫାଇଲଗୁଡ଼ିକ ଟ୍ରାଶକୁ ଯାଏ ଓ କାର୍ଯ୍ୟର ଇତିହାସରୁ ପୁନରୁଦ୍ଧାର କରିହୁଏ।</string>
+    <string name="project_regex">ରେଗୁଲାର ଏକ୍ସପ୍ରେସନ୍</string>
+    <string name="project_case">ବଡ଼ ଓ ଛୋଟ ଅକ୍ଷରର ଭେଦ ରଖନ୍ତୁ</string>
+    <string name="project_unique">ଏହି ଫୋଲ୍ଡରରେ କେବଳ ଗୋଟିଏ ମେଳ ମିଳୁଥିବା ଲିଙ୍କ୍ ଠିକ୍ କରିହେବ। ଫାଇଲ ବାଦ୍ ଦେବାକୁ ତାହା ଉପରେ ଟାପ୍ କରନ୍ତୁ।</string>
+    <string name="project_save">ଚୟନିତ ପରିବର୍ତ୍ତନ ଲାଗୁ କରନ୍ତୁ</string>
+    <string name="project_extension">ଫାଇଲ ଏକ୍ସଟେନସନ୍</string>
+    <string name="project_preview">ଫାଇଲ ସାମିଲ କରିବାକୁ କିମ୍ବା ବାଦ୍ ଦେବାକୁ ତାହା ଉପରେ ଟାପ୍ କରନ୍ତୁ।</string>
+</resources>

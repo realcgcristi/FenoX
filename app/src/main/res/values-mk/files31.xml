@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Офлајн каталог на дискови</string>
+    <string name="catalog_help">Зачувајте ги имињата и големините на видливите датотеки на овој уред за да ги пребарувате и по прекинување на врската. Отворете мрежна папка за да ја додадете овде.</string>
+    <string name="catalog_update">Направи каталог на дискот</string>
+    <string name="action_problem">Не може да се заврши. Проверете ги датотеките, слободниот простор и дозволите.</string>
+    <string name="catalog_forget">Отстрани го каталогот</string>
+    <string name="linked_art">Вклучи соодветни преводи, текстови на песни, обвивки или метаподатоци. Споделените датотеки остануваат на место.</string>
+    <string name="folder_twins">Дупликати на папки</string>
+    <string name="twins_hint">Споредете ги содржината и патеките на датотеките во оваа папка и потпапките. Нечитливите папки и празните стебла на папки се прескокнуваат.</string>
+    <string name="flatten_here">Собери ги датотеките во една папка</string>
+    <string name="flatten_hint">Копирајте ги сите видливи датотеки во една папка. Пред да почнете, проверете дали има исти имиња. Оригиналите остануваат на место.</string>
+    <string name="templates">Шаблони за папки</string>
+    <string name="template_paths">Една релативна патека во секој ред. Завршете ги патеките за папки со / и внесете имиња за празните датотеки што сакате да ги создадете.</string>
+    <string name="template_name">Име на шаблонот</string>
+    <string name="template_title">Име на новата папка</string>
+    <string name="template_save">Зачувај шаблон</string>
+    <string name="template_tree">Датотеки и папки</string>
+    <string name="clips_title">Историја на привремената меморија</string>
+    <string name="clips_info">FenoX ги чува копираните патеки и изборите на датотеки 24 часа. Закачете ги за да ги задржите подолго. При враќање на отсечена ставка секогаш се создава копија.</string>
+    <string name="clips_enable">Запомни ги копиите</string>
+    <string name="project_title">Најди и замени во папката</string>
+    <string name="project_links">Поправи неисправни врски</string>
+    <string name="project_help">Прегледајте ги промените во датотеките UTF-8 до 2 MB. Оригиналите одат во ѓубрето и може да се вратат од историјата на дејства.</string>
+    <string name="project_regex">Регуларен израз</string>
+    <string name="project_case">Разликувај големи и мали букви</string>
+    <string name="project_unique">Може да се поправат само врски со едно совпаѓање во оваа папка. Допрете датотека за да ја исклучите.</string>
+    <string name="project_save">Примени ги избраните промени</string>
+    <string name="project_extension">Наставки на датотеки</string>
+    <string name="project_preview">Допрете датотека за да ја вклучите или исклучите.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Emër skedari i pambështetur</string>
+    <string name="copy_case">Emrat ndryshojnë vetëm nga shkronjat e mëdha dhe të vogla</string>
+    <string name="copy_fat">FAT32 nuk mund të ruajë skedarë prej 4 GiB ose më të mëdhenj</string>
+    <string name="transfer_limit">Kufiri i shpejtësisë</string>
+    <string name="transfer_unlimited">Pa kufi</string>
+    <string name="transfer_parallel">Kopjo dy skedarë të pavarur njëkohësisht</string>
+    <string name="transfer_scheduled">Kopjime të planifikuara</string>
+    <string name="transfer_last">Ekzekuto në fund</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Медиа куралдары</string>
+  <string name="audio_similar">Окшош аудиожазуулар</string>
+  <string name="audio_listen">Көчүрмөнү таштандыга жылдыруудан мурун жазууларды салыштырыңыз.</string>
+  <string name="audio_convert">Аудиону айландыруу</string>
+  <string name="audio_trim">Башындагы жана аягындагы жымжырттыкты кесүү</string>
+  <string name="audio_keep">Тегдерди жана мукаба сүрөтүн сактоо</string>
+  <string name="audio_lists">Ойнотуу тизмелери</string>
+  <string name="audio_repair">Жоголгон тректердин шилтемелерин оңдоо</string>
+  <string name="audio_relative">Салыштырмалуу жолдорду колдонуу</string>
+  <string name="video_storyboard">Кадрлар планы</string>
+  <string name="clip_add">Клип кошуу</string>
+  <string name="clip_join">Клиптерди бириктирүү</string>
+</resources>

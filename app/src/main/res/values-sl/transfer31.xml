@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nepodprto ime datoteke</string>
+    <string name="copy_case">Imeni se razlikujeta samo v velikosti črk</string>
+    <string name="copy_fat">V FAT32 ni mogoče shranjevati datotek velikosti 4 GiB ali več</string>
+    <string name="transfer_limit">Omejitev hitrosti</string>
+    <string name="transfer_unlimited">Neomejeno</string>
+    <string name="transfer_parallel">Hkrati kopiraj dve neodvisni datoteki</string>
+    <string name="transfer_scheduled">Načrtovana kopiranja</string>
+    <string name="transfer_last">Zaženi nazadnje</string>
+</resources>

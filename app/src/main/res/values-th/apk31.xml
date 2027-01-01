@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">ตรวจสอบ APK</string>
+  <string name="apk_error">อ่าน APK นี้ไม่ได้</string>
+  <string name="apk_permissions">สิทธิ์ที่ขอ</string>
+  <string name="apk_added">สิทธิ์ใหม่</string>
+  <string name="apk_signers">ใบรับรองการลงนาม</string>
+  <string name="apk_same">ผู้ลงนามรายเดียวกับแอปที่ติดตั้งไว้</string>
+  <string name="apk_distinct">ผู้ลงนามต่างจากแอปที่ติดตั้งไว้</string>
+  <string name="apk_rotation">ใบรับรองต่างกันแต่อยู่ในประวัติการลงนามเดียวกัน</string>
+  <string name="apk_missing">ไม่พบเวอร์ชันที่ติดตั้งไว้</string>
+  <string name="apk_no_native">ไม่มีไลบรารีเนทีฟ</string>
+</resources>

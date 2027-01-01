@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Offline schijfcatalogus</string>
+    <string name="catalog_help">Bewaar de namen en groottes van zichtbare bestanden op dit apparaat om ze ook na het loskoppelen te kunnen zoeken. Open een netwerkmap om die hier toe te voegen.</string>
+    <string name="catalog_update">Deze schijf catalogiseren</string>
+    <string name="action_problem">Kan de bewerking niet voltooien. Controleer de bestanden, vrije ruimte en rechten.</string>
+    <string name="catalog_forget">Catalogus vergeten</string>
+    <string name="linked_art">Bijbehorende ondertitels, songteksten, hoesafbeeldingen of metagegevens meenemen. Gedeelde bestanden blijven op hun plek.</string>
+    <string name="folder_twins">Dubbele mappen</string>
+    <string name="twins_hint">Vergelijk de inhoud en paden van de bestanden in deze map en de submappen. Onleesbare mappen en lege mapstructuren worden overgeslagen.</string>
+    <string name="flatten_here">Bestanden in één map verzamelen</string>
+    <string name="flatten_hint">Kopieer alle zichtbare bestanden naar één map. Controleer dubbele namen voordat je begint. De originelen blijven op hun plek.</string>
+    <string name="templates">Mapsjablonen</string>
+    <string name="template_paths">Eén relatief pad per regel. Sluit mappaden af met / en geef de namen van de aan te maken lege bestanden op.</string>
+    <string name="template_name">Sjabloonnaam</string>
+    <string name="template_title">Naam van de nieuwe map</string>
+    <string name="template_save">Sjabloon opslaan</string>
+    <string name="template_tree">Bestanden en mappen</string>
+    <string name="clips_title">Klembordgeschiedenis</string>
+    <string name="clips_info">FenoX bewaart gekopieerde paden en bestandsselecties 24 uur. Zet ze vast om ze langer te bewaren. Een geknipt item terugzetten maakt altijd een kopie.</string>
+    <string name="clips_enable">Kopieën onthouden</string>
+    <string name="project_title">Zoeken en vervangen in map</string>
+    <string name="project_links">Verbroken koppelingen herstellen</string>
+    <string name="project_help">Bekijk wijzigingen in UTF-8-bestanden tot 2 MB. De originelen gaan naar de prullenbak en zijn via de actiegeschiedenis terug te zetten.</string>
+    <string name="project_regex">Reguliere expressie</string>
+    <string name="project_case">Hoofdlettergevoelig</string>
+    <string name="project_unique">Alleen koppelingen met één overeenkomst in deze map kunnen worden hersteld. Tik op een bestand om het uit te sluiten.</string>
+    <string name="project_save">Geselecteerde wijzigingen toepassen</string>
+    <string name="project_extension">Bestandsextensies</string>
+    <string name="project_preview">Tik op een bestand om het op te nemen of uit te sluiten.</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK’yı incele</string>
+  <string name="apk_error">Bu APK okunamadı.</string>
+  <string name="apk_permissions">İstenen izinler</string>
+  <string name="apk_added">Yeni izinler</string>
+  <string name="apk_signers">İmzalama sertifikaları</string>
+  <string name="apk_same">İmzalayanlar yüklü uygulamayla aynı</string>
+  <string name="apk_distinct">İmzalayanlar yüklü uygulamadakilerden farklı</string>
+  <string name="apk_rotation">Aynı imza geçmişine ait farklı sertifikalar</string>
+  <string name="apk_missing">Yüklü sürüm bulunamadı</string>
+  <string name="apk_no_native">Yerel kitaplık yok</string>
+</resources>

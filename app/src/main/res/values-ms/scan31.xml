@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Alat imbasan</string>
+  <string name="scan_stitch">Cantumkan tangkapan skrin</string>
+  <string name="scan_overlap">Cari bahagian bertindih</string>
+  <string name="scan_rename">Namakan semula berdasarkan teks</string>
+  <string name="pdf_blank">Pisahkan pada halaman kosong</string>
+  <string name="pdf_qr">Mulakan fail baharu pada setiap kod QR</string>
+  <string name="pdf_keep_blanks">Kekalkan halaman kosong</string>
+</resources>

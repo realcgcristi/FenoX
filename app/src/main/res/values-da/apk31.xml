@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Undersøg APK</string>
+  <string name="apk_error">Denne APK kunne ikke læses.</string>
+  <string name="apk_permissions">Anmodede tilladelser</string>
+  <string name="apk_added">Nye tilladelser</string>
+  <string name="apk_signers">Signeringscertifikater</string>
+  <string name="apk_same">Samme underskrivere som for den installerede app</string>
+  <string name="apk_distinct">Andre underskrivere end for den installerede app</string>
+  <string name="apk_rotation">Forskellige certifikater i samme signeringshistorik</string>
+  <string name="apk_missing">Ingen installeret version fundet</string>
+  <string name="apk_no_native">Ingen platformspecifikke biblioteker</string>
+</resources>

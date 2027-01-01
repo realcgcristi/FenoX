@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">أدوات الوسائط</string>
+  <string name="audio_similar">ملفات صوتية متشابهة</string>
+  <string name="audio_listen">قارن التسجيلات قبل نقل نسخة إلى سلة المهملات.</string>
+  <string name="audio_convert">تحويل الصوت</string>
+  <string name="audio_trim">قص الصمت من البداية والنهاية</string>
+  <string name="audio_keep">الاحتفاظ بالوسوم وصورة الغلاف</string>
+  <string name="audio_lists">قوائم التشغيل</string>
+  <string name="audio_repair">إصلاح روابط المقاطع المفقودة</string>
+  <string name="audio_relative">استخدام المسارات النسبية</string>
+  <string name="video_storyboard">لوحة المشاهد</string>
+  <string name="clip_add">إضافة مقطع</string>
+  <string name="clip_join">دمج المقاطع</string>
+</resources>

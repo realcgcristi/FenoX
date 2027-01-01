@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Ikhathalogi yamadrayivu engaxhunyiwe ku-inthanethi</string>
+    <string name="catalog_help">Londoloza amagama nosayizi bamafayela abonakalayo kule divayisi ukuze uwaseshe kamuva noma usunqamule uxhumano. Vula ifolda yenethiwekhi ukuze uyengeze lapha.</string>
+    <string name="catalog_update">Yenza ikhathalogi yale drayivu</string>
+    <string name="action_problem">Ayikwazanga ukuqeda. Hlola amafayela, isikhala esikhululekile nezimvume.</string>
+    <string name="catalog_forget">Susa ikhathalogi</string>
+    <string name="linked_art">Faka imibhalo engezansi, amazwi ezingoma, izithombe zekhava noma imethadatha ehambisanayo. Amafayela asetshenziswa ngokuhlanganyela ahlala endaweni yawo.</string>
+    <string name="folder_twins">Amafolda ayizimpinda</string>
+    <string name="twins_hint">Qhathanisa okuqukethwe nezindlela zamafayela kule folda nakumafolda angaphansi kwayo. Amafolda angafundeki namagatsha angenamafayela ayeqiwa.</string>
+    <string name="flatten_here">Qoqa amafayela kufolda eyodwa</string>
+    <string name="flatten_hint">Kopisha wonke amafayela abonakalayo uwafake kufolda eyodwa. Hlola amagama aphindaphindwayo ngaphambi kokuqala. Amafayela okuqala ahlala endaweni yawo.</string>
+    <string name="templates">Izifanekiso zamafolda</string>
+    <string name="template_paths">Faka indlela eyodwa esuka kufolda yamanje emugqeni ngamunye. Phetha izindlela zamafolda ngo-/ bese ufaka amagama amafayela ukuze wakhe amafayela angenalutho okuqala.</string>
+    <string name="template_name">Igama lesifanekiso</string>
+    <string name="template_title">Igama lefolda entsha</string>
+    <string name="template_save">Londoloza isifanekiso</string>
+    <string name="template_tree">Amafayela namafolda</string>
+    <string name="clips_title">Umlando webhodi lokunamathisela</string>
+    <string name="clips_info">I-FenoX igcina izindlela ezikopishiwe nohlu lwamafayela akhethiwe amahora angu-24. Phina ukuze kugcinwe isikhathi eside. Ukubuyisela into esikiwe kuhlala kwenza ikhophi.</string>
+    <string name="clips_enable">Khumbula okukopishiwe</string>
+    <string name="project_title">Thola bese ushintsha kufolda</string>
+    <string name="project_links">Lungisa izixhumanisi ezingasebenzi</string>
+    <string name="project_help">Buyekeza izinguquko kumafayela e-UTF-8 angafika ku-2 MB. Amafayela okuqala aya kudoti futhi angabuyiselwa emlandweni wezenzo.</string>
+    <string name="project_regex">Isisho esivamile</string>
+    <string name="project_case">Hlukanisa osonhlamvukazi nezinhlamvu ezincane</string>
+    <string name="project_unique">Kungalungiswa kuphela izixhumanisi ezinomphumela owodwa ohambisanayo kule folda. Thepha ifayela ukuze ulikhiphe kokukhethiwe.</string>
+    <string name="project_save">Sebenzisa izinguquko ezikhethiwe</string>
+    <string name="project_extension">Izandiso zamafayela</string>
+    <string name="project_preview">Thepha ifayela ukuze ulifake noma ulikhiphe kokukhethiwe.</string>
+</resources>

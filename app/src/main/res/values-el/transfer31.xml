@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Μη υποστηριζόμενο όνομα αρχείου</string>
+    <string name="copy_case">Τα ονόματα διαφέρουν μόνο ως προς τα πεζά και κεφαλαία</string>
+    <string name="copy_fat">Το FAT32 δεν μπορεί να αποθηκεύσει αρχεία μεγέθους 4 GiB ή μεγαλύτερα</string>
+    <string name="transfer_limit">Όριο ταχύτητας</string>
+    <string name="transfer_unlimited">Χωρίς όριο</string>
+    <string name="transfer_parallel">Ταυτόχρονη αντιγραφή δύο ανεξάρτητων αρχείων</string>
+    <string name="transfer_scheduled">Προγραμματισμένες αντιγραφές</string>
+    <string name="transfer_last">Εκτέλεση στο τέλος</string>
+</resources>

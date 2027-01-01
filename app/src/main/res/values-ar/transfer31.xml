@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">اسم الملف غير مدعوم</string>
+    <string name="copy_case">تختلف الأسماء في حالة الأحرف فقط</string>
+    <string name="copy_fat">لا يمكن لنظام FAT32 تخزين ملفات بحجم 4 غيبيبايت أو أكبر</string>
+    <string name="transfer_limit">حد السرعة</string>
+    <string name="transfer_unlimited">بلا حدود</string>
+    <string name="transfer_parallel">نسخ ملفين مستقلين في الوقت نفسه</string>
+    <string name="transfer_scheduled">عمليات النسخ المجدولة</string>
+    <string name="transfer_last">التشغيل أخيرًا</string>
+</resources>

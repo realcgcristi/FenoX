@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APKని పరిశీలించండి</string>
+  <string name="apk_error">ఈ APKని చదవలేకపోయాము.</string>
+  <string name="apk_permissions">అభ్యర్థించిన అనుమతులు</string>
+  <string name="apk_added">కొత్త అనుమతులు</string>
+  <string name="apk_signers">సంతకం సర్టిఫికెట్లు</string>
+  <string name="apk_same">ఇన్‌స్టాల్ చేసిన యాప్‌పై సంతకం చేసినవారే దీనిపై కూడా సంతకం చేశారు</string>
+  <string name="apk_distinct">దీనిపై సంతకం చేసినవారు ఇన్‌స్టాల్ చేసిన యాప్‌పై సంతకం చేసినవారి కంటే వేరు</string>
+  <string name="apk_rotation">ఒకే సంతకం చరిత్రలో వేర్వేరు సర్టిఫికెట్లు</string>
+  <string name="apk_missing">ఇన్‌స్టాల్ చేసిన వెర్షన్ ఏదీ కనుగొనబడలేదు</string>
+  <string name="apk_no_native">నేటివ్ లైబ్రరీలు లేవు</string>
+</resources>

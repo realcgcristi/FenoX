@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ಡ್ರೈವ್‌ಗಳ ಆಫ್‌ಲೈನ್ ಪಟ್ಟಿ</string>
+    <string name="catalog_help">ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡ ನಂತರವೂ ಹುಡುಕಲು, ಕಾಣುವ ಫೈಲ್‌ಗಳ ಹೆಸರು ಮತ್ತು ಗಾತ್ರವನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಿ. ನೆಟ್‌ವರ್ಕ್ ಫೋಲ್ಡರ್ ಅನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಲು ಅದನ್ನು ತೆರೆಯಿರಿ.</string>
+    <string name="catalog_update">ಈ ಡ್ರೈವ್‌ನ ಪಟ್ಟಿ ರಚಿಸಿ</string>
+    <string name="action_problem">ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ. ಫೈಲ್‌ಗಳು, ಖಾಲಿ ಜಾಗ ಮತ್ತು ಅನುಮತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="catalog_forget">ಪಟ್ಟಿ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="linked_art">ಹೊಂದಾಣಿಕೆಯಾಗುವ ಉಪಶೀರ್ಷಿಕೆಗಳು, ಹಾಡಿನ ಸಾಹಿತ್ಯ, ಮುಖಪುಟ ಚಿತ್ರಗಳು ಅಥವಾ ಮೆಟಾಡೇಟಾ ಸೇರಿಸಿ. ಹಂಚಿಕೊಂಡ ಫೈಲ್‌ಗಳು ಇದ್ದಲ್ಲೇ ಇರುತ್ತವೆ.</string>
+    <string name="folder_twins">ನಕಲಿ ಫೋಲ್ಡರ್‌ಗಳು</string>
+    <string name="twins_hint">ಈ ಫೋಲ್ಡರ್ ಮತ್ತು ಅದರ ಉಪಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿನ ಫೈಲ್‌ಗಳ ವಿಷಯ ಹಾಗೂ ಪಥಗಳನ್ನು ಹೋಲಿಸಿ. ಓದಲಾಗದ ಫೋಲ್ಡರ್‌ಗಳು ಮತ್ತು ಫೈಲ್‌ಗಳಿಲ್ಲದ ಶಾಖೆಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗುತ್ತದೆ.</string>
+    <string name="flatten_here">ಫೈಲ್‌ಗಳನ್ನು ಒಂದೇ ಫೋಲ್ಡರ್‌ಗೆ ಒಟ್ಟುಗೂಡಿಸಿ</string>
+    <string name="flatten_hint">ಕಾಣುವ ಎಲ್ಲ ಫೈಲ್‌ಗಳನ್ನು ಒಂದೇ ಫೋಲ್ಡರ್‌ಗೆ ಕಾಪಿ ಮಾಡಿ. ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ಒಂದೇ ರೀತಿಯ ಹೆಸರುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಮೂಲ ಫೈಲ್‌ಗಳು ಇದ್ದಲ್ಲೇ ಇರುತ್ತವೆ.</string>
+    <string name="templates">ಫೋಲ್ಡರ್ ಟೆಂಪ್ಲೇಟ್‌ಗಳು</string>
+    <string name="template_paths">ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ಸಾಪೇಕ್ಷ ಪಥ ನಮೂದಿಸಿ. ಫೋಲ್ಡರ್ ಪಥದ ಕೊನೆಯಲ್ಲಿ / ಹಾಕಿ. ಆರಂಭದಲ್ಲಿ ಖಾಲಿ ಫೈಲ್‌ಗಳನ್ನು ರಚಿಸಲು ಅವುಗಳ ಹೆಸರುಗಳನ್ನು ನಮೂದಿಸಿ.</string>
+    <string name="template_name">ಟೆಂಪ್ಲೇಟ್ ಹೆಸರು</string>
+    <string name="template_title">ಹೊಸ ಫೋಲ್ಡರ್ ಹೆಸರು</string>
+    <string name="template_save">ಟೆಂಪ್ಲೇಟ್ ಉಳಿಸಿ</string>
+    <string name="template_tree">ಫೈಲ್‌ಗಳು ಮತ್ತು ಫೋಲ್ಡರ್‌ಗಳು</string>
+    <string name="clips_title">ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಇತಿಹಾಸ</string>
+    <string name="clips_info">FenoX ಕಾಪಿ ಮಾಡಿದ ಪಥಗಳು ಮತ್ತು ಫೈಲ್ ಆಯ್ಕೆಗಳನ್ನು 24 ಗಂಟೆಗಳ ಕಾಲ ಉಳಿಸುತ್ತದೆ. ಹೆಚ್ಚು ಕಾಲ ಉಳಿಸಲು ಪಿನ್ ಮಾಡಿ. ಕಟ್ ಮಾಡಿದ ಐಟಂ ಮರುಸ್ಥಾಪಿಸಿದಾಗ ಯಾವಾಗಲೂ ಒಂದು ಪ್ರತಿ ರಚನೆಯಾಗುತ್ತದೆ.</string>
+    <string name="clips_enable">ಕಾಪಿ ಮಾಡಿದ ಐಟಂಗಳನ್ನು ನೆನಪಿಡಿ</string>
+    <string name="project_title">ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಹುಡುಕಿ ಮತ್ತು ಬದಲಿಸಿ</string>
+    <string name="project_links">ಕೆಟ್ಟ ಲಿಂಕ್‌ಗಳನ್ನು ಸರಿಪಡಿಸಿ</string>
+    <string name="project_help">2 MB ವರೆಗಿನ UTF-8 ಫೈಲ್‌ಗಳಲ್ಲಿನ ಬದಲಾವಣೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಮೂಲ ಫೈಲ್‌ಗಳು ಅನುಪಯುಕ್ತಕ್ಕೆ ಹೋಗುತ್ತವೆ. ರದ್ದುಮಾಡಬಹುದಾದ ಕ್ರಿಯೆಗಳ ಇತಿಹಾಸದಿಂದ ಅವುಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಬಹುದು.</string>
+    <string name="project_regex">ರೆಗ್ಯುಲರ್ ಎಕ್ಸ್‌ಪ್ರೆಶನ್</string>
+    <string name="project_case">ದೊಡ್ಡ ಮತ್ತು ಸಣ್ಣ ಅಕ್ಷರಗಳನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ</string>
+    <string name="project_unique">ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಒಂದೇ ಹೊಂದಾಣಿಕೆ ಇರುವ ಲಿಂಕ್‌ಗಳನ್ನು ಮಾತ್ರ ಸರಿಪಡಿಸಬಹುದು. ಫೈಲ್ ಹೊರಗಿಡಲು ಅದರ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="project_save">ಆಯ್ಕೆ ಮಾಡಿದ ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಿ</string>
+    <string name="project_extension">ಫೈಲ್ ವಿಸ್ತರಣೆಗಳು</string>
+    <string name="project_preview">ಫೈಲ್ ಸೇರಿಸಲು ಅಥವಾ ಹೊರಗಿಡಲು ಅದರ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+</resources>

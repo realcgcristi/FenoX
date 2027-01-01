@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Prozkoumat APK</string>
+  <string name="apk_error">Tento soubor APK nelze přečíst.</string>
+  <string name="apk_permissions">Požadovaná oprávnění</string>
+  <string name="apk_added">Nová oprávnění</string>
+  <string name="apk_signers">Podpisové certifikáty</string>
+  <string name="apk_same">Stejní podepisující jako u nainstalované aplikace</string>
+  <string name="apk_distinct">Jiní podepisující než u nainstalované aplikace</string>
+  <string name="apk_rotation">Různé certifikáty ve stejné historii podpisů</string>
+  <string name="apk_missing">Nebyla nalezena nainstalovaná verze</string>
+  <string name="apk_no_native">Žádné nativní knihovny</string>
+</resources>

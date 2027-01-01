@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Vanlyn skyfkatalogus</string>
+    <string name="catalog_help">Stoor sigbare lêers se name en groottes op hierdie toestel om later daarna te soek, selfs nadat die skyf ontkoppel is. Maak ’n netwerkvouer oop om dit hier by te voeg.</string>
+    <string name="catalog_update">Katalogiseer hierdie skyf</string>
+    <string name="action_problem">Kon nie voltooi nie. Gaan die lêers, beskikbare spasie en toestemmings na.</string>
+    <string name="catalog_forget">Vergeet katalogus</string>
+    <string name="linked_art">Sluit ooreenstemmende onderskrifte, lirieke, omslagprente of metadata in. Gedeelde lêers bly waar hulle is.</string>
+    <string name="folder_twins">Duplikaatvouers</string>
+    <string name="twins_hint">Vergelyk die inhoud en paaie van lêers in hierdie vouer en sy subvouers. Onleesbare vouers en leë vouerstrukture word oorgeslaan.</string>
+    <string name="flatten_here">Versamel lêers in een vouer</string>
+    <string name="flatten_hint">Kopieer alle sigbare lêers na een vouer. Gaan duplikaatname na voor jy begin. Die oorspronklike lêers bly waar hulle is.</string>
+    <string name="templates">Vouersjablone</string>
+    <string name="template_paths">Een relatiewe pad per reël. Eindig vouerpaaie met / en gee name vir die leë lêers wat geskep moet word.</string>
+    <string name="template_name">Sjabloonnaam</string>
+    <string name="template_title">Naam van nuwe vouer</string>
+    <string name="template_save">Stoor sjabloon</string>
+    <string name="template_tree">Lêers en vouers</string>
+    <string name="clips_title">Knipbordgeskiedenis</string>
+    <string name="clips_info">FenoX hou gekopieerde paaie en lêerkeuses vir 24 uur. Speld hulle vas om hulle langer te hou. As jy ’n geknipte item herstel, word ’n kopie altyd gemaak.</string>
+    <string name="clips_enable">Onthou kopieë</string>
+    <string name="project_title">Soek en vervang in vouer</string>
+    <string name="project_links">Herstel gebreekte skakels</string>
+    <string name="project_help">Gaan veranderings aan UTF-8-lêers van tot 2 MB na. Die oorspronklikes gaan na die Asblik en kan via die ontdoengeskiedenis herstel word.</string>
+    <string name="project_regex">Reëlmatige uitdrukking</string>
+    <string name="project_case">Onderskei hoof- en kleinletters</string>
+    <string name="project_unique">Slegs skakels met een passing in hierdie vouer kan herstel word. Tik op ’n lêer om dit uit te sluit.</string>
+    <string name="project_save">Pas gekose veranderings toe</string>
+    <string name="project_extension">Lêeruitbreidings</string>
+    <string name="project_preview">Tik op ’n lêer om dit in of uit te sluit.</string>
+</resources>

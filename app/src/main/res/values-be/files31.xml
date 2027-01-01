@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Аўтаномны каталог дыскаў</string>
+    <string name="catalog_help">Захавайце назвы і памеры бачных файлаў на гэтай прыладзе, каб шукаць іх нават пасля адключэння дыска. Адкрыйце сеткавую папку, каб дадаць яе сюды.</string>
+    <string name="catalog_update">Стварыць каталог дыска</string>
+    <string name="action_problem">Не ўдалося завяршыць дзеянне. Праверце файлы, вольнае месца і дазволы.</string>
+    <string name="catalog_forget">Выдаліць каталог</string>
+    <string name="linked_art">Уключыць адпаведныя субцітры, тэксты песень, вокладкі ці метаданыя. Агульныя файлы застануцца на месцы.</string>
+    <string name="folder_twins">Дублікаты папак</string>
+    <string name="twins_hint">Параўнайце змесціва і шляхі файлаў у гэтай папцы і падпапках. Нечытэльныя папкі і пустыя дрэвы папак прапускаюцца.</string>
+    <string name="flatten_here">Сабраць файлы ў адну папку</string>
+    <string name="flatten_hint">Скапіруйце ўсе бачныя файлы ў адну папку. Перад пачаткам праверце аднолькавыя назвы. Арыгіналы застануцца на месцы.</string>
+    <string name="templates">Шаблоны папак</string>
+    <string name="template_paths">Адзін адносны шлях у радку. У канцы шляху да папкі стаўце /, а для стварэння пустых файлаў указвайце іх назвы.</string>
+    <string name="template_name">Назва шаблону</string>
+    <string name="template_title">Назва новай папкі</string>
+    <string name="template_save">Захаваць шаблон</string>
+    <string name="template_tree">Файлы і папкі</string>
+    <string name="clips_title">Гісторыя буфера абмену</string>
+    <string name="clips_info">FenoX захоўвае скапіраваныя шляхі і спісы выбраных файлаў 24 гадзіны. Замацуйце іх, каб захоўваць даўжэй. Пры аднаўленні выразанага элемента заўсёды ствараецца копія.</string>
+    <string name="clips_enable">Запамінаць копіі</string>
+    <string name="project_title">Знайсці і замяніць у папцы</string>
+    <string name="project_links">Выправіць непрацоўныя спасылкі</string>
+    <string name="project_help">Праверце змены ў файлах UTF-8 памерам да 2 МБ. Арыгіналы трапяць у сметніцу, іх можна аднавіць з гісторыі адмены.</string>
+    <string name="project_regex">Рэгулярны выраз</string>
+    <string name="project_case">Улічваць рэгістр</string>
+    <string name="project_unique">Выправіць можна толькі спасылкі з адзіным супадзеннем у гэтай папцы. Націсніце на файл, каб выключыць яго.</string>
+    <string name="project_save">Ужыць выбраныя змены</string>
+    <string name="project_extension">Пашырэнні файлаў</string>
+    <string name="project_preview">Націсніце на файл, каб уключыць ці выключыць яго.</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="media_tools">Media tools</string>
+  <string name="audio_similar">Similar audio</string>
+  <string name="audio_listen">Compare the recordings before moving a copy to Trash.</string>
+  <string name="audio_convert">Convert audio</string>
+  <string name="audio_trim">Trim silence at both ends</string>
+  <string name="audio_keep">Keep tags and cover art</string>
+  <string name="audio_lists">Playlists</string>
+  <string name="audio_repair">Repair missing tracks</string>
+  <string name="audio_relative">Use relative paths</string>
+  <string name="video_storyboard">Storyboard</string>
+  <string name="clip_add">Add clip</string>
+  <string name="clip_join">Join clips</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">ເຄື່ອງມືສະແກນ</string>
+  <string name="scan_stitch">ຕໍ່ຮູບໜ້າຈໍ</string>
+  <string name="scan_overlap">ຊອກຫາສ່ວນທີ່ຊ້ອນກັນ</string>
+  <string name="scan_rename">ປ່ຽນຊື່ຕາມຂໍ້ຄວາມ</string>
+  <string name="pdf_blank">ແຍກທີ່ໜ້າຫວ່າງ</string>
+  <string name="pdf_qr">ເລີ່ມໄຟລ໌ໃໝ່ທີ່ທຸກລະຫັດ QR</string>
+  <string name="pdf_keep_blanks">ເກັບໜ້າຫວ່າງໄວ້</string>
+</resources>

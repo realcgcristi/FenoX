@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">أدوات المسح الضوئي</string>
+  <string name="scan_stitch">دمج لقطات الشاشة</string>
+  <string name="scan_overlap">تحديد الأجزاء المتداخلة</string>
+  <string name="scan_rename">إعادة التسمية من النص</string>
+  <string name="pdf_blank">التقسيم عند الصفحات الفارغة</string>
+  <string name="pdf_qr">بدء ملف عند كل رمز QR</string>
+  <string name="pdf_keep_blanks">الاحتفاظ بالصفحات الفارغة</string>
+</resources>

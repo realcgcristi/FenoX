@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Skannaustyökalut</string>
+  <string name="scan_stitch">Yhdistä kuvakaappaukset</string>
+  <string name="scan_overlap">Etsi päällekkäisyydet</string>
+  <string name="scan_rename">Nimeä uudelleen tekstin perusteella</string>
+  <string name="pdf_blank">Jaa tyhjien sivujen kohdalta</string>
+  <string name="pdf_qr">Aloita uusi tiedosto jokaisesta QR-koodista</string>
+  <string name="pdf_keep_blanks">Säilytä tyhjät sivut</string>
+</resources>

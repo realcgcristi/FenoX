@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">បញ្ជីថាសក្រៅបណ្ដាញ</string>
+    <string name="catalog_help">រក្សាទុកឈ្មោះ និងទំហំឯកសារដែលអាចមើលឃើញលើឧបករណ៍នេះ ដើម្បីស្វែងរកពេលក្រោយ ទោះបីផ្ដាច់ការតភ្ជាប់ហើយក៏ដោយ។ បើកថតបណ្ដាញ ដើម្បីបញ្ចូលវានៅទីនេះ។</string>
+    <string name="catalog_update">បង្កើតបញ្ជីថាសនេះ</string>
+    <string name="action_problem">មិនអាចបញ្ចប់បានទេ។ ពិនិត្យឯកសារ ទំហំទំនេរ និងការអនុញ្ញាត។</string>
+    <string name="catalog_forget">លុបបញ្ជីចេញ</string>
+    <string name="linked_art">រួមបញ្ចូលចំណងជើងរង អត្ថបទចម្រៀង រូបគម្រប ឬទិន្នន័យមេតាដែលត្រូវគ្នា។ ឯកសារដែលប្រើរួមគ្នានៅកន្លែងដដែល។</string>
+    <string name="folder_twins">ថតស្ទួន</string>
+    <string name="twins_hint">ប្រៀបធៀបខ្លឹមសារ និងផ្លូវឯកសារក្នុងថតនេះ និងថតរង។ រំលងថតដែលមិនអាចអានបាន និងសាខាដែលគ្មានឯកសារ។</string>
+    <string name="flatten_here">ប្រមូលឯកសារក្នុងថតតែមួយ</string>
+    <string name="flatten_hint">ចម្លងឯកសារដែលអាចមើលឃើញទាំងអស់ទៅក្នុងថតតែមួយ។ ពិនិត្យឈ្មោះស្ទួនមុនចាប់ផ្ដើម។ ឯកសារដើមនៅកន្លែងដដែល។</string>
+    <string name="templates">គំរូថត</string>
+    <string name="template_paths">បញ្ចូលផ្លូវធៀបមួយក្នុងមួយបន្ទាត់។ បញ្ចប់ផ្លូវថតដោយ / ហើយបញ្ចូលឈ្មោះឯកសារ ដើម្បីបង្កើតឯកសារទទេសម្រាប់ចាប់ផ្ដើម។</string>
+    <string name="template_name">ឈ្មោះគំរូ</string>
+    <string name="template_title">ឈ្មោះថតថ្មី</string>
+    <string name="template_save">រក្សាទុកគំរូ</string>
+    <string name="template_tree">ឯកសារ និងថត</string>
+    <string name="clips_title">ប្រវត្តិក្ដារតម្បៀតខ្ទាស់</string>
+    <string name="clips_info">FenoX រក្សាផ្លូវដែលបានចម្លង និងបញ្ជីឯកសារដែលបានជ្រើសរើសរយៈពេល ២៤ ម៉ោង។ ខ្ទាស់ដើម្បីទុកបានយូរជាងនេះ។ ការស្ដារធាតុដែលបានកាត់តែងតែបង្កើតច្បាប់ចម្លង។</string>
+    <string name="clips_enable">ចងចាំធាតុដែលបានចម្លង</string>
+    <string name="project_title">រក និងជំនួសក្នុងថត</string>
+    <string name="project_links">ជួសជុលតំណដែលខូច</string>
+    <string name="project_help">ពិនិត្យការផ្លាស់ប្ដូរនៅក្នុងឯកសារ UTF-8 ទំហំរហូតដល់ ២ MB។ ឯកសារដើមនឹងផ្លាស់ទៅធុងសំរាម ហើយអាចស្ដារពីប្រវត្តិសកម្មភាពបាន។</string>
+    <string name="project_regex">កន្សោមធម្មតា</string>
+    <string name="project_case">ប្រកាន់អក្សរតូចធំ</string>
+    <string name="project_unique">អាចជួសជុលបានតែតំណដែលមានលទ្ធផលត្រូវគ្នាតែមួយក្នុងថតនេះ។ ចុចលើឯកសារដើម្បីដកវាចេញពីជម្រើស។</string>
+    <string name="project_save">អនុវត្តការផ្លាស់ប្ដូរដែលបានជ្រើស</string>
+    <string name="project_extension">កន្ទុយឯកសារ</string>
+    <string name="project_preview">ចុចលើឯកសារដើម្បីរួមបញ្ចូល ឬដកវាចេញពីជម្រើស។</string>
+</resources>

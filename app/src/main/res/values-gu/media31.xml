@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">મીડિયા ટૂલ</string>
+  <string name="audio_similar">સમાન ઑડિયો</string>
+  <string name="audio_listen">નકલને ટ્રૅશમાં ખસેડતાં પહેલાં રેકોર્ડિંગની સરખામણી કરો.</string>
+  <string name="audio_convert">ઑડિયો કન્વર્ટ કરો</string>
+  <string name="audio_trim">શરૂઆત અને અંતનો શાંત ભાગ કાપો</string>
+  <string name="audio_keep">ટૅગ અને કવરનું ચિત્ર રાખો</string>
+  <string name="audio_lists">પ્લેલિસ્ટ</string>
+  <string name="audio_repair">ખૂટતા ટ્રૅકની લિંક સુધારો</string>
+  <string name="audio_relative">સાપેક્ષ પાથ વાપરો</string>
+  <string name="video_storyboard">સ્ટોરીબોર્ડ</string>
+  <string name="clip_add">ક્લિપ ઉમેરો</string>
+  <string name="clip_join">ક્લિપ જોડો</string>
+</resources>

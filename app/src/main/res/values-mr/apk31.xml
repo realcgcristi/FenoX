@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK तपासा</string>
+  <string name="apk_error">ही APK वाचता आली नाही.</string>
+  <string name="apk_permissions">विनंती केलेल्या परवानग्या</string>
+  <string name="apk_added">नवीन परवानग्या</string>
+  <string name="apk_signers">स्वाक्षरी प्रमाणपत्रे</string>
+  <string name="apk_same">स्वाक्षरी करणारे इन्स्टॉल केलेल्या अॅपवर स्वाक्षरी करणारेच आहेत</string>
+  <string name="apk_distinct">स्वाक्षरी करणारे इन्स्टॉल केलेल्या अॅपवर स्वाक्षरी करणाऱ्यांपेक्षा वेगळे आहेत</string>
+  <string name="apk_rotation">एकाच स्वाक्षरी इतिहासातील वेगवेगळी प्रमाणपत्रे</string>
+  <string name="apk_missing">इन्स्टॉल केलेली आवृत्ती आढळली नाही</string>
+  <string name="apk_no_native">नेटिव्ह लायब्ररी नाहीत</string>
+</resources>

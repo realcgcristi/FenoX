@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Granska APK</string>
+  <string name="apk_error">Det gick inte att läsa APK-filen.</string>
+  <string name="apk_permissions">Begärda behörigheter</string>
+  <string name="apk_added">Nya behörigheter</string>
+  <string name="apk_signers">Signeringscertifikat</string>
+  <string name="apk_same">Samma undertecknare som för den installerade appen</string>
+  <string name="apk_distinct">Andra undertecknare än för den installerade appen</string>
+  <string name="apk_rotation">Olika certifikat i samma signeringshistorik</string>
+  <string name="apk_missing">Ingen installerad version hittades</string>
+  <string name="apk_no_native">Inga plattformsspecifika bibliotek</string>
+</resources>

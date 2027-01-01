@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Disku bezsaistes katalogs</string>
+    <string name="catalog_help">Saglabā šajā ierīcē redzamo failu nosaukumus un lielumus, lai tos varētu meklēt arī pēc diska atvienošanas. Atver tīkla mapi, lai to pievienotu šeit.</string>
+    <string name="catalog_update">Izveidot diska katalogu</string>
+    <string name="action_problem">Neizdevās pabeigt. Pārbaudi failus, brīvo vietu un atļaujas.</string>
+    <string name="catalog_forget">Aizmirst katalogu</string>
+    <string name="linked_art">Iekļaut atbilstošos subtitrus, dziesmu vārdus, vāka attēlus vai metadatus. Kopīgotie faili paliks savā vietā.</string>
+    <string name="folder_twins">Mapju dublikāti</string>
+    <string name="twins_hint">Salīdzini failu saturu un ceļus šajā mapē un apakšmapēs. Nelasāmas mapes un tukši mapju koki tiek izlaisti.</string>
+    <string name="flatten_here">Apkopot failus vienā mapē</string>
+    <string name="flatten_hint">Kopē visus redzamos failus vienā mapē. Pirms sākšanas pārbaudi vienādus nosaukumus. Oriģināli paliks savā vietā.</string>
+    <string name="templates">Mapju veidnes</string>
+    <string name="template_paths">Katrā rindiņā viens relatīvais ceļš. Mapju ceļus pabeidz ar / un norādi izveidojamo tukšo failu nosaukumus.</string>
+    <string name="template_name">Veidnes nosaukums</string>
+    <string name="template_title">Jaunās mapes nosaukums</string>
+    <string name="template_save">Saglabāt veidni</string>
+    <string name="template_tree">Faili un mapes</string>
+    <string name="clips_title">Starpliktuves vēsture</string>
+    <string name="clips_info">FenoX 24 stundas glabā kopētos ceļus un failu atlases. Piespraud tos, lai saglabātu ilgāk. Atjaunojot izgrieztu vienumu, vienmēr izveidojas kopija.</string>
+    <string name="clips_enable">Atcerēties kopijas</string>
+    <string name="project_title">Atrast un aizstāt mapē</string>
+    <string name="project_links">Labot bojātas saites</string>
+    <string name="project_help">Pārskati izmaiņas līdz 2 MB lielos UTF-8 failos. Oriģināli nonāks atkritnē, un tos varēs atjaunot no atsaucamo darbību vēstures.</string>
+    <string name="project_regex">Regulārā izteiksme</string>
+    <string name="project_case">Ņemt vērā lielos un mazos burtus</string>
+    <string name="project_unique">Var labot tikai saites ar vienu atbilstību šajā mapē. Pieskaries failam, lai to izslēgtu.</string>
+    <string name="project_save">Lietot atlasītās izmaiņas</string>
+    <string name="project_extension">Failu paplašinājumi</string>
+    <string name="project_preview">Pieskaries failam, lai to iekļautu vai izslēgtu.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ဖိုင်အမည်ကို မပံ့ပိုးပါ</string>
+    <string name="copy_case">အမည်များသည် စာလုံးအကြီးအသေးသာ ကွာခြားသည်</string>
+    <string name="copy_fat">FAT32 တွင် 4 GiB နှင့်အထက် ဖိုင်များကို မသိမ်းနိုင်ပါ</string>
+    <string name="transfer_limit">အမြန်နှုန်း ကန့်သတ်ချက်</string>
+    <string name="transfer_unlimited">အကန့်အသတ်မရှိ</string>
+    <string name="transfer_parallel">တစ်ခုနှင့်တစ်ခု မသက်ဆိုင်သော ဖိုင်နှစ်ခုကို တစ်ပြိုင်နက် ကူးယူရန်</string>
+    <string name="transfer_scheduled">အချိန်သတ်မှတ်ထားသော ကူးယူမှုများ</string>
+    <string name="transfer_last">နောက်ဆုံးမှ လုပ်ဆောင်ရန်</string>
+</resources>

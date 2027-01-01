@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">စကင်ဖတ်ရန် ကိရိယာများ</string>
+  <string name="scan_stitch">ဖန်သားပြင်ဓာတ်ပုံများ ဆက်ရန်</string>
+  <string name="scan_overlap">ထပ်နေသော အပိုင်းများ ရှာရန်</string>
+  <string name="scan_rename">စာသားအရ အမည်ပြောင်းရန်</string>
+  <string name="pdf_blank">စာမျက်နှာအလွတ်များတွင် ခွဲရန်</string>
+  <string name="pdf_qr">QR ကုဒ်တစ်ခုစီ၌ ဖိုင်အသစ် စတင်ရန်</string>
+  <string name="pdf_keep_blanks">စာမျက်နှာအလွတ်များ ထားရန်</string>
+</resources>

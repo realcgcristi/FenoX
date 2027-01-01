@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Tutki APK-tiedostoa</string>
+  <string name="apk_error">Tätä APK-tiedostoa ei voitu lukea.</string>
+  <string name="apk_permissions">Pyydetyt käyttöoikeudet</string>
+  <string name="apk_added">Uudet käyttöoikeudet</string>
+  <string name="apk_signers">Allekirjoitusvarmenteet</string>
+  <string name="apk_same">Samat allekirjoittajat kuin asennetulla sovelluksella</string>
+  <string name="apk_distinct">Eri allekirjoittajat kuin asennetulla sovelluksella</string>
+  <string name="apk_rotation">Eri varmenteet samassa allekirjoitushistoriassa</string>
+  <string name="apk_missing">Asennettua versiota ei löytynyt</string>
+  <string name="apk_no_native">Ei natiivikirjastoja</string>
+</resources>

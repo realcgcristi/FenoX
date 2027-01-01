@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Offline katalog disků</string>
+    <string name="catalog_help">Uložte do tohoto zařízení názvy a velikosti viditelných souborů, abyste je mohli vyhledat i po odpojení disku. Síťovou složku sem přidáte otevřením.</string>
+    <string name="catalog_update">Vytvořit katalog disku</string>
+    <string name="action_problem">Operaci se nepodařilo dokončit. Zkontrolujte soubory, volné místo a oprávnění.</string>
+    <string name="catalog_forget">Odstranit katalog</string>
+    <string name="linked_art">Zahrnout související titulky, texty skladeb, obaly nebo metadata. Sdílené soubory zůstanou na místě.</string>
+    <string name="folder_twins">Duplicitní složky</string>
+    <string name="twins_hint">Porovnejte obsah a cesty souborů v této složce a jejích podsložkách. Nečitelné složky a prázdné stromy složek se přeskočí.</string>
+    <string name="flatten_here">Shromáždit soubory do jedné složky</string>
+    <string name="flatten_hint">Zkopírujte všechny viditelné soubory do jedné složky. Před spuštěním zkontrolujte duplicitní názvy. Originály zůstanou na místě.</string>
+    <string name="templates">Šablony složek</string>
+    <string name="template_paths">Na každý řádek zadejte jednu relativní cestu. Cesty ke složkám zakončete znakem / a pro vytvoření prázdných souborů zadejte jejich názvy.</string>
+    <string name="template_name">Název šablony</string>
+    <string name="template_title">Název nové složky</string>
+    <string name="template_save">Uložit šablonu</string>
+    <string name="template_tree">Soubory a složky</string>
+    <string name="clips_title">Historie schránky</string>
+    <string name="clips_info">FenoX uchovává zkopírované cesty a výběry souborů 24 hodin. Připnutím je uchováte déle. Při obnovení vyjmuté položky vždy vznikne kopie.</string>
+    <string name="clips_enable">Pamatovat si kopie</string>
+    <string name="project_title">Najít a nahradit ve složce</string>
+    <string name="project_links">Opravit nefunkční odkazy</string>
+    <string name="project_help">Zkontrolujte změny v souborech UTF-8 do 2 MB. Originály se přesunou do koše a lze je obnovit z historie pro vrácení změn.</string>
+    <string name="project_regex">Regulární výraz</string>
+    <string name="project_case">Rozlišovat velikost písmen</string>
+    <string name="project_unique">Opravit lze jen odkazy s jedinou shodou v této složce. Klepnutím na soubor jej vyřadíte.</string>
+    <string name="project_save">Použít vybrané změny</string>
+    <string name="project_extension">Přípony souborů</string>
+    <string name="project_preview">Klepnutím na soubor jej zahrnete nebo vyloučíte.</string>
+</resources>

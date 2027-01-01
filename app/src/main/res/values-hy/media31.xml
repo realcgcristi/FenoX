@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Մեդիա գործիքներ</string>
+  <string name="audio_similar">Նման ձայնագրություններ</string>
+  <string name="audio_listen">Համեմատեք ձայնագրությունները՝ նախքան պատճենը աղբարկղ տեղափոխելը։</string>
+  <string name="audio_convert">Փոխարկել ձայնը</string>
+  <string name="audio_trim">Կտրել սկզբի և վերջի լռությունը</string>
+  <string name="audio_keep">Պահել պիտակներն ու շապիկի նկարը</string>
+  <string name="audio_lists">Նվագացանկեր</string>
+  <string name="audio_repair">Ուղղել բացակայող երգերի հղումները</string>
+  <string name="audio_relative">Օգտագործել հարաբերական ուղիներ</string>
+  <string name="video_storyboard">Կադրաշար</string>
+  <string name="clip_add">Ավելացնել հատված</string>
+  <string name="clip_join">Միացնել հատվածները</string>
+</resources>

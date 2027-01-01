@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Desteklenmeyen dosya adı</string>
+    <string name="copy_case">Adlar yalnızca büyük ve küçük harf bakımından farklı</string>
+    <string name="copy_fat">FAT32, 4 GiB veya daha büyük dosyaları depolayamaz</string>
+    <string name="transfer_limit">Hız sınırı</string>
+    <string name="transfer_unlimited">Sınırsız</string>
+    <string name="transfer_parallel">İki bağımsız dosyayı aynı anda kopyala</string>
+    <string name="transfer_scheduled">Zamanlanmış kopyalamalar</string>
+    <string name="transfer_last">En son çalıştır</string>
+</resources>

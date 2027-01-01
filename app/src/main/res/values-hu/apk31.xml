@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK vizsgálata</string>
+  <string name="apk_error">Az APK-fájl nem olvasható.</string>
+  <string name="apk_permissions">Kért engedélyek</string>
+  <string name="apk_added">Új engedélyek</string>
+  <string name="apk_signers">Aláíró tanúsítványok</string>
+  <string name="apk_same">Az aláírók megegyeznek a telepített alkalmazás aláíróival</string>
+  <string name="apk_distinct">Az aláírók eltérnek a telepített alkalmazás aláíróitól</string>
+  <string name="apk_rotation">Eltérő tanúsítványok azonos aláírási előzményekkel</string>
+  <string name="apk_missing">Nem található telepített verzió</string>
+  <string name="apk_no_native">Nincsenek natív könyvtárak</string>
+</resources>

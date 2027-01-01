@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Zana za kuchanganua</string>
+  <string name="scan_stitch">Unganisha picha za skrini</string>
+  <string name="scan_overlap">Tafuta sehemu zinazopishana</string>
+  <string name="scan_rename">Badilisha jina kulingana na maandishi</string>
+  <string name="pdf_blank">Gawanya kwenye kurasa tupu</string>
+  <string name="pdf_qr">Anzisha faili mpya kwenye kila msimbo wa QR</string>
+  <string name="pdf_keep_blanks">Hifadhi kurasa tupu</string>
+</resources>

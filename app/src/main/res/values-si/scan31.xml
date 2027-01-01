@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">ස්කෑන් මෙවලම්</string>
+  <string name="scan_stitch">තිර රූ එක් කරන්න</string>
+  <string name="scan_overlap">එක මත එක වැටෙන කොටස් සොයන්න</string>
+  <string name="scan_rename">පෙළ අනුව නම වෙනස් කරන්න</string>
+  <string name="pdf_blank">හිස් පිටුවලදී වෙන් කරන්න</string>
+  <string name="pdf_qr">සෑම QR කේතයකදීම නව ගොනුවක් අරඹන්න</string>
+  <string name="pdf_keep_blanks">හිස් පිටු තබාගන්න</string>
+</resources>

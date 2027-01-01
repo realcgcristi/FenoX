@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Skandeernutsgoed</string>
+  <string name="scan_stitch">Voeg skermkiekies saam</string>
+  <string name="scan_overlap">Vind oorvleuelings</string>
+  <string name="scan_rename">Hernoem volgens teks</string>
+  <string name="pdf_blank">Verdeel by leë bladsye</string>
+  <string name="pdf_qr">Begin ’n lêer by elke QR-kode</string>
+  <string name="pdf_keep_blanks">Behou leë bladsye</string>
+</resources>

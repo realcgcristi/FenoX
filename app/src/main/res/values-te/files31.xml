@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">డ్రైవ్‌ల ఆఫ్‌లైన్ జాబితా</string>
+    <string name="catalog_help">కనెక్షన్ పోయిన తర్వాత కూడా వెతకడానికి, కనిపించే ఫైళ్ల పేర్లు, పరిమాణాలను ఈ పరికరంలో సేవ్ చేయండి. నెట్‌వర్క్ ఫోల్డర్‌ను ఇక్కడ జోడించడానికి దాన్ని తెరవండి.</string>
+    <string name="catalog_update">ఈ డ్రైవ్‌ జాబితాను రూపొందించండి</string>
+    <string name="action_problem">పూర్తి చేయలేకపోయాం. ఫైళ్లు, ఖాళీ స్థలం, అనుమతులను తనిఖీ చేయండి.</string>
+    <string name="catalog_forget">జాబితాను తీసివేయండి</string>
+    <string name="linked_art">సరిపోలే సబ్‌టైటిల్స్, పాట సాహిత్యం, కవర్ చిత్రాలు లేదా మెటాడేటాను చేర్చండి. షేర్ చేసిన ఫైళ్లు ఉన్నచోటే ఉంటాయి.</string>
+    <string name="folder_twins">డూప్లికేట్ ఫోల్డర్‌లు</string>
+    <string name="twins_hint">ఈ ఫోల్డర్, దాని సబ్‌ఫోల్డర్‌లలోని ఫైళ్ల కంటెంట్, పాత్‌లను పోల్చండి. చదవలేని ఫోల్డర్‌లు, ఫైళ్లు లేని శాఖలు దాటవేయబడతాయి.</string>
+    <string name="flatten_here">ఫైళ్లను ఒకే ఫోల్డర్‌లో చేర్చండి</string>
+    <string name="flatten_hint">కనిపించే ఫైళ్లన్నీ ఒకే ఫోల్డర్‌కు కాపీ చేయండి. ప్రారంభించే ముందు ఒకేలా ఉన్న పేర్లను తనిఖీ చేయండి. అసలు ఫైళ్లు ఉన్నచోటే ఉంటాయి.</string>
+    <string name="templates">ఫోల్డర్ టెంప్లేట్‌లు</string>
+    <string name="template_paths">ఒక్కో లైన్‌లో ఒక్కో సాపేక్ష పాత్ ఇవ్వండి. ఫోల్డర్ పాత్‌ల చివర / పెట్టండి. మొదట ఖాళీ ఫైళ్లను సృష్టించడానికి వాటి పేర్లు ఇవ్వండి.</string>
+    <string name="template_name">టెంప్లేట్ పేరు</string>
+    <string name="template_title">కొత్త ఫోల్డర్ పేరు</string>
+    <string name="template_save">టెంప్లేట్‌ను సేవ్ చేయండి</string>
+    <string name="template_tree">ఫైళ్లు, ఫోల్డర్‌లు</string>
+    <string name="clips_title">క్లిప్‌బోర్డ్ చరిత్ర</string>
+    <string name="clips_info">కాపీ చేసిన పాత్‌లను, ఎంచుకున్న ఫైళ్ల జాబితాలను FenoX 24 గంటల పాటు ఉంచుతుంది. మరింత కాలం ఉంచడానికి పిన్ చేయండి. కట్ చేసిన అంశాన్ని పునరుద్ధరించినప్పుడు ఎప్పుడూ ఒక కాపీ ఏర్పడుతుంది.</string>
+    <string name="clips_enable">కాపీ చేసిన అంశాలను గుర్తుంచుకోండి</string>
+    <string name="project_title">ఫోల్డర్‌లో కనుగొని మార్చండి</string>
+    <string name="project_links">పనిచేయని లింక్‌లను సరిచేయండి</string>
+    <string name="project_help">2 MB వరకు ఉన్న UTF-8 ఫైళ్లలో మార్పులను సమీక్షించండి. అసలు ఫైళ్లు ట్రాష్‌కి వెళ్తాయి. చర్యల చరిత్ర నుంచి వాటిని పునరుద్ధరించవచ్చు.</string>
+    <string name="project_regex">రెగ్యులర్ ఎక్స్‌ప్రెషన్</string>
+    <string name="project_case">పెద్ద, చిన్న అక్షరాలను వేరు చేయండి</string>
+    <string name="project_unique">ఈ ఫోల్డర్‌లో ఒకే సరిపోలిక ఉన్న లింక్‌లను మాత్రమే సరిచేయవచ్చు. ఫైల్‌ను మినహాయించడానికి దానిపై నొక్కండి.</string>
+    <string name="project_save">ఎంచుకున్న మార్పులను వర్తింపజేయండి</string>
+    <string name="project_extension">ఫైల్ ఎక్స్‌టెన్షన్‌లు</string>
+    <string name="project_preview">ఫైల్‌ను చేర్చడానికి లేదా మినహాయించడానికి దానిపై నొక్కండి.</string>
+</resources>

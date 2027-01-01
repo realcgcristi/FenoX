@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">మీడియా సాధనాలు</string>
+  <string name="audio_similar">ఒకే రకమైన ఆడియో</string>
+  <string name="audio_listen">కాపీని ట్రాష్‌కు తరలించే ముందు రికార్డింగ్‌లను పోల్చండి.</string>
+  <string name="audio_convert">ఆడియోను మార్చండి</string>
+  <string name="audio_trim">మొదట్లో, చివర్లో నిశ్శబ్దంగా ఉన్న భాగాలను కత్తిరించండి</string>
+  <string name="audio_keep">ట్యాగ్‌లు, కవర్ చిత్రాన్ని ఉంచండి</string>
+  <string name="audio_lists">ప్లేలిస్ట్‌లు</string>
+  <string name="audio_repair">కనిపించని ట్రాక్‌ల లింక్‌లను సరిచేయండి</string>
+  <string name="audio_relative">సాపేక్ష పాత్‌లను వాడండి</string>
+  <string name="video_storyboard">స్టోరీబోర్డ్</string>
+  <string name="clip_add">క్లిప్‌ను జోడించండి</string>
+  <string name="clip_join">క్లిప్‌లను కలపండి</string>
+</resources>

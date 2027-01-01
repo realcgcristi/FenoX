@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Multivides rīki</string>
+  <string name="audio_similar">Līdzīgi audioieraksti</string>
+  <string name="audio_listen">Pirms kopijas pārvietošanas uz atkritni salīdziniet ierakstus.</string>
+  <string name="audio_convert">Pārveidot audio</string>
+  <string name="audio_trim">Izgriezt klusumu sākumā un beigās</string>
+  <string name="audio_keep">Saglabāt tagus un vāka attēlu</string>
+  <string name="audio_lists">Atskaņošanas saraksti</string>
+  <string name="audio_repair">Labot trūkstošo ierakstu saites</string>
+  <string name="audio_relative">Izmantot relatīvos ceļus</string>
+  <string name="video_storyboard">Kadru plāns</string>
+  <string name="clip_add">Pievienot klipu</string>
+  <string name="clip_join">Apvienot klipus</string>
+</resources>

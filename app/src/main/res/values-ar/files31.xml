@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">فهرس وحدات التخزين بلا اتصال</string>
+    <string name="catalog_help">احفظ أسماء الملفات الظاهرة وأحجامها على هذا الجهاز للبحث فيها لاحقًا حتى بعد انقطاع الاتصال. افتح مجلدًا على الشبكة لإضافته هنا.</string>
+    <string name="catalog_update">فهرسة وحدة التخزين هذه</string>
+    <string name="action_problem">تعذّر إكمال العملية. تحقّق من الملفات والمساحة المتاحة والأذونات.</string>
+    <string name="catalog_forget">إزالة الفهرس</string>
+    <string name="linked_art">تضمين ملفات الترجمة أو كلمات الأغاني أو صور الأغلفة أو البيانات الوصفية المطابقة. تبقى الملفات المشتركة في مكانها.</string>
+    <string name="folder_twins">المجلدات المكررة</string>
+    <string name="twins_hint">قارِن محتويات الملفات ومساراتها داخل هذا المجلد ومجلداته الفرعية. يتم تخطّي المجلدات التي تتعذّر قراءتها وأشجار المجلدات الفارغة.</string>
+    <string name="flatten_here">جمع الملفات في مجلد واحد</string>
+    <string name="flatten_hint">انسخ كل الملفات الظاهرة إلى مجلد واحد. راجِع الأسماء المكررة قبل البدء. تبقى الملفات الأصلية في مكانها.</string>
+    <string name="templates">قوالب المجلدات</string>
+    <string name="template_paths">أدخِل مسارًا نسبيًا واحدًا في كل سطر. أنهِ مسارات المجلدات بعلامة / وأدخِل أسماء الملفات لإنشاء ملفات فارغة في البداية.</string>
+    <string name="template_name">اسم القالب</string>
+    <string name="template_title">اسم المجلد الجديد</string>
+    <string name="template_save">حفظ القالب</string>
+    <string name="template_tree">الملفات والمجلدات</string>
+    <string name="clips_title">سجلّ الحافظة</string>
+    <string name="clips_info">يحتفظ FenoX بالمسارات المنسوخة وتحديدات الملفات لمدة 24 ساعة. ثبّت العناصر للاحتفاظ بها مدة أطول. تؤدي استعادة عنصر مقصوص دائمًا إلى إنشاء نسخة منه.</string>
+    <string name="clips_enable">تذكّر العناصر المنسوخة</string>
+    <string name="project_title">البحث والاستبدال في المجلد</string>
+    <string name="project_links">إصلاح الروابط المعطّلة</string>
+    <string name="project_help">راجِع التغييرات في ملفات UTF-8 بحجم يصل إلى 2 ميغابايت. تُنقل الملفات الأصلية إلى المهملات ويمكن استعادتها من سجلّ التراجع.</string>
+    <string name="project_regex">تعبير نمطي</string>
+    <string name="project_case">مطابقة حالة الأحرف</string>
+    <string name="project_unique">يمكن إصلاح الروابط التي لها تطابق وحيد في هذا المجلد فقط. انقر على ملف لاستبعاده.</string>
+    <string name="project_save">تطبيق التغييرات المحددة</string>
+    <string name="project_extension">امتدادات الملفات</string>
+    <string name="project_preview">انقر على ملف لتضمينه أو استبعاده.</string>
+</resources>

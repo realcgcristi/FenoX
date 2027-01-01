@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Pārbaudīt APK</string>
+  <string name="apk_error">Neizdevās nolasīt šo APK failu.</string>
+  <string name="apk_permissions">Pieprasītās atļaujas</string>
+  <string name="apk_added">Jaunas atļaujas</string>
+  <string name="apk_signers">Parakstīšanas sertifikāti</string>
+  <string name="apk_same">Tie paši parakstītāji kā instalētajai lietotnei</string>
+  <string name="apk_distinct">Parakstītāji atšķiras no instalētās lietotnes parakstītājiem</string>
+  <string name="apk_rotation">Dažādi sertifikāti vienā parakstīšanas vēsturē</string>
+  <string name="apk_missing">Instalēta versija nav atrasta</string>
+  <string name="apk_no_native">Nav vietējo bibliotēku</string>
+</resources>

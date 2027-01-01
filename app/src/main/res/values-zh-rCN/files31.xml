@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">离线驱动器目录</string>
+    <string name="catalog_help">在此设备上保存可见文件的名称和大小，断开连接后也能搜索。打开网络文件夹即可将其添加到这里。</string>
+    <string name="catalog_update">为此驱动器创建目录</string>
+    <string name="action_problem">操作未完成。请检查文件、可用空间和权限。</string>
+    <string name="catalog_forget">移除目录记录</string>
+    <string name="linked_art">包含匹配的字幕、歌词、封面或元数据。共享文件保留在原处。</string>
+    <string name="folder_twins">重复文件夹</string>
+    <string name="twins_hint">比较此文件夹及其子文件夹中的文件内容和路径。跳过无法读取的文件夹和不含文件的目录树。</string>
+    <string name="flatten_here">将文件汇集到一个文件夹</string>
+    <string name="flatten_hint">将所有可见文件复制到同一文件夹。开始前请检查重名文件。原始文件保留在原处。</string>
+    <string name="templates">文件夹模板</string>
+    <string name="template_paths">每行填写一个相对路径。文件夹路径以 / 结尾。输入文件名即可创建空文件。</string>
+    <string name="template_name">模板名称</string>
+    <string name="template_title">新文件夹名称</string>
+    <string name="template_save">保存模板</string>
+    <string name="template_tree">文件和文件夹</string>
+    <string name="clips_title">剪贴板历史记录</string>
+    <string name="clips_info">FenoX 会将复制的路径和选择的文件列表保留 24 小时。置顶可延长保留时间。恢复剪切的项目时始终会创建副本。</string>
+    <string name="clips_enable">记住复制记录</string>
+    <string name="project_title">在文件夹中查找和替换</string>
+    <string name="project_links">修复失效链接</string>
+    <string name="project_help">检查对不超过 2 MB 的 UTF-8 文件所做的更改。原始文件将移至回收站，可从撤销记录中恢复。</string>
+    <string name="project_regex">正则表达式</string>
+    <string name="project_case">区分大小写</string>
+    <string name="project_unique">只能修复在此文件夹中找到唯一匹配项的链接。点按文件即可将其排除。</string>
+    <string name="project_save">应用所选更改</string>
+    <string name="project_extension">文件扩展名</string>
+    <string name="project_preview">点按文件即可将其包含在内或排除。</string>
+</resources>

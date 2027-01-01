@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Catalogue hors ligne des lecteurs</string>
+    <string name="catalog_help">Enregistrez sur cet appareil les noms et tailles des fichiers visibles pour les retrouver même après déconnexion. Ouvrez un dossier réseau pour l’ajouter ici.</string>
+    <string name="catalog_update">Cataloguer ce lecteur</string>
+    <string name="action_problem">Impossible de terminer. Vérifiez les fichiers, l’espace libre et les autorisations.</string>
+    <string name="catalog_forget">Oublier le catalogue</string>
+    <string name="linked_art">Inclure les sous-titres, paroles, pochettes ou métadonnées associés. Les fichiers partagés restent en place.</string>
+    <string name="folder_twins">Dossiers en double</string>
+    <string name="twins_hint">Comparez le contenu et les chemins des fichiers de ce dossier et de ses sous-dossiers. Les dossiers illisibles et les arborescences vides sont ignorés.</string>
+    <string name="flatten_here">Regrouper les fichiers</string>
+    <string name="flatten_hint">Copiez tous les fichiers visibles dans un seul dossier. Vérifiez les noms en double avant de commencer. Les originaux restent en place.</string>
+    <string name="templates">Modèles de dossiers</string>
+    <string name="template_paths">Un chemin relatif par ligne. Terminez les chemins des dossiers par / et indiquez les noms des fichiers vides à créer.</string>
+    <string name="template_name">Nom du modèle</string>
+    <string name="template_title">Nom du nouveau dossier</string>
+    <string name="template_save">Enregistrer le modèle</string>
+    <string name="template_tree">Fichiers et dossiers</string>
+    <string name="clips_title">Historique du presse-papiers</string>
+    <string name="clips_info">FenoX conserve les chemins copiés et les sélections de fichiers pendant 24 heures. Épinglez-les pour les garder plus longtemps. Restaurer un élément coupé crée toujours une copie.</string>
+    <string name="clips_enable">Mémoriser les copies</string>
+    <string name="project_title">Rechercher et remplacer dans le dossier</string>
+    <string name="project_links">Réparer les liens rompus</string>
+    <string name="project_help">Vérifiez les modifications des fichiers UTF-8 de 2 Mo maximum. Les originaux sont placés dans la corbeille et peuvent être restaurés depuis l’historique d’annulation.</string>
+    <string name="project_regex">Expression régulière</string>
+    <string name="project_case">Respecter la casse</string>
+    <string name="project_unique">Seuls les liens ayant une correspondance unique dans ce dossier peuvent être réparés. Touchez un fichier pour l’exclure.</string>
+    <string name="project_save">Appliquer les modifications sélectionnées</string>
+    <string name="project_extension">Extensions de fichier</string>
+    <string name="project_preview">Touchez un fichier pour l’inclure ou l’exclure.</string>
+</resources>

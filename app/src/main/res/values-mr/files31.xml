@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ड्राइव्हची ऑफलाइन सूची</string>
+    <string name="catalog_help">दिसणाऱ्या फाइलची नावे आणि आकार या डिव्हाइसवर सेव्ह करा, म्हणजे कनेक्शन तुटल्यानंतरही तुम्हाला त्या शोधता येतील. नेटवर्क फोल्डर येथे जोडण्यासाठी ते उघडा.</string>
+    <string name="catalog_update">या ड्राइव्हची सूची बनवा</string>
+    <string name="action_problem">कृती पूर्ण करता आली नाही. फाइल, मोकळी जागा आणि परवानग्या तपासा.</string>
+    <string name="catalog_forget">सूची काढा</string>
+    <string name="linked_art">संबंधित सबटायटल, गाण्याचे बोल, मुखपृष्ठ किंवा मेटाडेटा समाविष्ट करा. शेअर केलेल्या फाइल जागेवरच राहतील.</string>
+    <string name="folder_twins">डुप्लिकेट फोल्डर</string>
+    <string name="twins_hint">या फोल्डरमधील आणि त्याच्या सबफोल्डरमधील फाइलचा मजकूर आणि पाथ यांची तुलना करा. न वाचता येणारे फोल्डर आणि फाइल नसलेल्या शाखा वगळल्या जातात.</string>
+    <string name="flatten_here">फाइल एकाच फोल्डरमध्ये एकत्र करा</string>
+    <string name="flatten_hint">दिसणाऱ्या सर्व फाइल एका फोल्डरमध्ये कॉपी करा. सुरू करण्याआधी सारखी असलेली नावे तपासा. मूळ फाइल जागेवरच राहतील.</string>
+    <string name="templates">फोल्डरचे टेम्प्लेट</string>
+    <string name="template_paths">प्रत्येक ओळीत एक सापेक्ष पाथ टाका. फोल्डरच्या पाथच्या शेवटी / द्या आणि सुरुवातीला रिकाम्या फाइल तयार करण्यासाठी त्यांची नावे टाका.</string>
+    <string name="template_name">टेम्प्लेटचे नाव</string>
+    <string name="template_title">नवीन फोल्डरचे नाव</string>
+    <string name="template_save">टेम्प्लेट सेव्ह करा</string>
+    <string name="template_tree">फाइल आणि फोल्डर</string>
+    <string name="clips_title">क्लिपबोर्डचा इतिहास</string>
+    <string name="clips_info">FenoX कॉपी केलेले पाथ आणि फाइलची निवड २४ तास ठेवते. जास्त वेळ ठेवण्यासाठी पिन करा. कट केलेला आयटम रिस्टोअर केल्यावर नेहमी एक प्रत तयार होते.</string>
+    <string name="clips_enable">कॉपी केलेले आयटम लक्षात ठेवा</string>
+    <string name="project_title">फोल्डरमध्ये शोधा आणि बदला</string>
+    <string name="project_links">तुटलेले दुवे दुरुस्त करा</string>
+    <string name="project_help">२ MB पर्यंतच्या UTF-8 फाइलमधील बदल तपासा. मूळ फाइल ट्रॅशमध्ये जातात आणि कृतींच्या इतिहासातून रिस्टोअर करता येतात.</string>
+    <string name="project_regex">रेग्युलर एक्सप्रेशन</string>
+    <string name="project_case">मोठी आणि लहान अक्षरे जुळवा</string>
+    <string name="project_unique">या फोल्डरमध्ये एकच जुळणारा पर्याय असलेले दुवे दुरुस्त करता येतात. फाइल वगळण्यासाठी तिच्यावर टॅप करा.</string>
+    <string name="project_save">निवडलेले बदल लागू करा</string>
+    <string name="project_extension">फाइल एक्स्टेंशन</string>
+    <string name="project_preview">फाइल समाविष्ट करण्यासाठी किंवा वगळण्यासाठी तिच्यावर टॅप करा.</string>
+</resources>

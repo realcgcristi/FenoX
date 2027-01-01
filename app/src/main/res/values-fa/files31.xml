@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">فهرست آفلاین درایوها</string>
+    <string name="catalog_help">نام و اندازهٔ فایل‌های قابل‌مشاهده را در این دستگاه ذخیره کنید تا بعداً حتی پس از قطع اتصال بتوانید در آن‌ها جست‌وجو کنید. برای افزودن پوشهٔ شبکه به اینجا آن را باز کنید.</string>
+    <string name="catalog_update">فهرست‌برداری از این درایو</string>
+    <string name="action_problem">عملیات کامل نشد. فایل‌ها، فضای آزاد و مجوزها را بررسی کنید.</string>
+    <string name="catalog_forget">حذف فهرست</string>
+    <string name="linked_art">زیرنویس، متن آهنگ، تصویر جلد یا فرادادهٔ مرتبط را هم در نظر بگیر. فایل‌های مشترک در جای خود می‌مانند.</string>
+    <string name="folder_twins">پوشه‌های تکراری</string>
+    <string name="twins_hint">محتوا و مسیر فایل‌های داخل این پوشه و زیرپوشه‌هایش را مقایسه کنید. پوشه‌های غیرقابل‌خواندن و شاخه‌های خالی نادیده گرفته می‌شوند.</string>
+    <string name="flatten_here">گردآوری فایل‌ها در یک پوشه</string>
+    <string name="flatten_hint">همهٔ فایل‌های قابل‌مشاهده را در یک پوشه کپی کنید. پیش از شروع نام‌های تکراری را بررسی کنید. فایل‌های اصلی در جای خود می‌مانند.</string>
+    <string name="templates">الگوهای پوشه</string>
+    <string name="template_paths">در هر خط یک مسیر نسبی بنویسید. انتهای مسیر پوشه‌ها / بگذارید و برای ایجاد فایل‌های خالی اولیه نام فایل را بنویسید.</string>
+    <string name="template_name">نام الگو</string>
+    <string name="template_title">نام پوشهٔ جدید</string>
+    <string name="template_save">ذخیرهٔ الگو</string>
+    <string name="template_tree">فایل‌ها و پوشه‌ها</string>
+    <string name="clips_title">سابقهٔ کلیپ‌بورد</string>
+    <string name="clips_info">FenoX مسیرهای کپی‌شده و انتخاب‌های فایل را ۲۴ ساعت نگه می‌دارد. برای نگهداری بیشتر، آن‌ها را سنجاق کنید. بازیابی مورد برش‌خورده همیشه یک کپی ایجاد می‌کند.</string>
+    <string name="clips_enable">به‌خاطر سپردن موارد کپی‌شده</string>
+    <string name="project_title">یافتن و جایگزینی در پوشه</string>
+    <string name="project_links">تعمیر پیوندهای خراب</string>
+    <string name="project_help">تغییرات فایل‌های UTF-8 تا ۲ مگابایت را مرور کنید. فایل‌های اصلی به سطل زباله می‌روند و از سابقهٔ واگرد قابل بازیابی هستند.</string>
+    <string name="project_regex">عبارت منظم</string>
+    <string name="project_case">تمایز حروف بزرگ و کوچک</string>
+    <string name="project_unique">فقط پیوندهایی را می‌توان تعمیر کرد که در این پوشه یک مورد منطبق دارند. برای کنار گذاشتن فایل روی آن بزنید.</string>
+    <string name="project_save">اعمال تغییرات انتخاب‌شده</string>
+    <string name="project_extension">پسوندهای فایل</string>
+    <string name="project_preview">برای افزودن یا کنار گذاشتن فایل روی آن بزنید.</string>
+</resources>

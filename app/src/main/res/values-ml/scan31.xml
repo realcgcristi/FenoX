@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">സ്കാൻ ഉപകരണങ്ങൾ</string>
+  <string name="scan_stitch">സ്ക്രീൻഷോട്ടുകൾ ചേർത്തുവയ്ക്കുക</string>
+  <string name="scan_overlap">ഓവർലാപ്പ് ചെയ്യുന്ന ഭാഗങ്ങൾ കണ്ടെത്തുക</string>
+  <string name="scan_rename">ടെക്സ്റ്റ് അനുസരിച്ച് പേരുമാറ്റുക</string>
+  <string name="pdf_blank">ശൂന്യമായ പേജുകളിൽ വിഭജിക്കുക</string>
+  <string name="pdf_qr">ഓരോ QR കോഡിലും പുതിയ ഫയൽ തുടങ്ങുക</string>
+  <string name="pdf_keep_blanks">ശൂന്യമായ പേജുകൾ നിലനിർത്തുക</string>
+</resources>

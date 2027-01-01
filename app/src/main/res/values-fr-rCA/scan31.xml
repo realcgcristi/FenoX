@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Outils de numérisation</string>
+  <string name="scan_stitch">Assembler les captures d’écran</string>
+  <string name="scan_overlap">Détecter les chevauchements</string>
+  <string name="scan_rename">Renommer d’après le texte</string>
+  <string name="pdf_blank">Diviser aux pages vierges</string>
+  <string name="pdf_qr">Créer un fichier à chaque code QR</string>
+  <string name="pdf_keep_blanks">Garder les pages vierges</string>
+</resources>

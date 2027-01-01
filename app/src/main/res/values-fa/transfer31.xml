@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">نام فایل پشتیبانی نمی‌شود</string>
+    <string name="copy_case">تفاوت نام‌ها فقط در بزرگی و کوچکی حروف است</string>
+    <string name="copy_fat">FAT32 نمی‌تواند فایل‌های ۴ گیبی‌بایتی یا بزرگ‌تر را ذخیره کند</string>
+    <string name="transfer_limit">محدودیت سرعت</string>
+    <string name="transfer_unlimited">نامحدود</string>
+    <string name="transfer_parallel">کپی هم‌زمان دو فایل مستقل</string>
+    <string name="transfer_scheduled">کپی‌های زمان‌بندی‌شده</string>
+    <string name="transfer_last">اجرا در پایان</string>
+</resources>

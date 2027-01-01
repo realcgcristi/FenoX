@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Offline na katalogo ng mga drive</string>
+    <string name="catalog_help">I-save sa device na ito ang mga pangalan at laki ng nakikitang file para mahanap ang mga ito kahit madiskonekta ang drive. Magbukas ng folder sa network para idagdag ito rito.</string>
+    <string name="catalog_update">Gumawa ng katalogo ng drive</string>
+    <string name="action_problem">Hindi matapos ang gawain. Suriin ang mga file, bakanteng espasyo at pahintulot.</string>
+    <string name="catalog_forget">Alisin ang katalogo</string>
+    <string name="linked_art">Isama ang katugmang subtitle, liriko, larawan ng pabalat o metadata. Mananatili sa dati nilang lugar ang mga nakabahaging file.</string>
+    <string name="folder_twins">Mga dobleng folder</string>
+    <string name="twins_hint">Ihambing ang nilalaman at mga path ng file sa folder na ito at mga subfolder nito. Lalaktawan ang mga folder na hindi mabasa at mga istrukturang walang laman.</string>
+    <string name="flatten_here">Pagsama-samahin ang mga file</string>
+    <string name="flatten_hint">Kopyahin sa iisang folder ang lahat ng nakikitang file. Suriin ang magkakaparehong pangalan bago magsimula. Mananatili sa dati nilang lugar ang mga orihinal.</string>
+    <string name="templates">Mga template ng folder</string>
+    <string name="template_paths">Isang relatibong path bawat linya. Tapusin sa / ang mga path ng folder at ilagay ang mga pangalan ng gagawing blangkong file.</string>
+    <string name="template_name">Pangalan ng template</string>
+    <string name="template_title">Pangalan ng bagong folder</string>
+    <string name="template_save">I-save ang template</string>
+    <string name="template_tree">Mga file at folder</string>
+    <string name="clips_title">Kasaysayan ng clipboard</string>
+    <string name="clips_info">Iniimbak ng FenoX ang mga kinopyang path at pagpili ng file nang 24 na oras. I-pin ang mga ito para mas matagal itago. Palaging gumagawa ng kopya kapag ibinalik ang na-cut na item.</string>
+    <string name="clips_enable">Tandaan ang mga kopya</string>
+    <string name="project_title">Hanapin at palitan sa folder</string>
+    <string name="project_links">Ayusin ang mga sirang link</string>
+    <string name="project_help">Suriin ang mga pagbabago sa mga UTF-8 file na hanggang 2 MB. Mapupunta sa Basurahan ang mga orihinal at maibabalik sa Kasaysayan ng mga aksyon.</string>
+    <string name="project_regex">Regular na expression</string>
+    <string name="project_case">Itugma ang laki ng titik</string>
+    <string name="project_unique">Mga link lang na may iisang katugma sa folder na ito ang maaayos. I-tap ang file para hindi ito isama.</string>
+    <string name="project_save">Ilapat ang mga napiling pagbabago</string>
+    <string name="project_extension">Mga extension ng file</string>
+    <string name="project_preview">I-tap ang file para isama o hindi isama ito.</string>
+</resources>

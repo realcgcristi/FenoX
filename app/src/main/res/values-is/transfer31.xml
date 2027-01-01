@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Skráarheitið er ekki stutt</string>
+    <string name="copy_case">Heitin eru aðeins ólík hvað varðar há- og lágstafi</string>
+    <string name="copy_fat">FAT32 getur ekki geymt skrár sem eru 4 GiB eða stærri</string>
+    <string name="transfer_limit">Hraðatakmörk</string>
+    <string name="transfer_unlimited">Ótakmarkað</string>
+    <string name="transfer_parallel">Afrita tvær óháðar skrár samtímis</string>
+    <string name="transfer_scheduled">Áætlaðar afritanir</string>
+    <string name="transfer_last">Keyra síðast</string>
+</resources>

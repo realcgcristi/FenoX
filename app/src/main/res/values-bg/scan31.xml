@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Инструменти за сканиране</string>
+  <string name="scan_stitch">Съединяване на екранни снимки</string>
+  <string name="scan_overlap">Намиране на припокривания</string>
+  <string name="scan_rename">Преименуване според текста</string>
+  <string name="pdf_blank">Разделяне при празни страници</string>
+  <string name="pdf_qr">Нов файл при всеки QR код</string>
+  <string name="pdf_keep_blanks">Запазване на празните страници</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Jina la faili halitumiki</string>
+    <string name="copy_case">Majina yanatofautiana kwa herufi kubwa na ndogo pekee</string>
+    <string name="copy_fat">FAT32 haiwezi kuhifadhi faili za ukubwa wa GiB 4 au zaidi</string>
+    <string name="transfer_limit">Kikomo cha kasi</string>
+    <string name="transfer_unlimited">Bila kikomo</string>
+    <string name="transfer_parallel">Nakili faili mbili zinazojitegemea kwa wakati mmoja</string>
+    <string name="transfer_scheduled">Unakili ulioratibiwa</string>
+    <string name="transfer_last">Tekeleza mwisho</string>
+</resources>

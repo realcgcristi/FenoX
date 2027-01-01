@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Margmiðlunarverkfæri</string>
+  <string name="audio_similar">Svipaðar hljóðskrár</string>
+  <string name="audio_listen">Berðu upptökurnar saman áður en þú færir afrit í ruslið.</string>
+  <string name="audio_convert">Umbreyta hljóði</string>
+  <string name="audio_trim">Klippa þögn af báðum endum</string>
+  <string name="audio_keep">Halda merkjum og umslagsmynd</string>
+  <string name="audio_lists">Spilunarlistar</string>
+  <string name="audio_repair">Laga tengla í lög sem vantar</string>
+  <string name="audio_relative">Nota afstæðar slóðir</string>
+  <string name="video_storyboard">Myndhandrit</string>
+  <string name="clip_add">Bæta við myndskeiði</string>
+  <string name="clip_join">Sameina myndskeið</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Skenēšanas rīki</string>
+  <string name="scan_stitch">Savienot ekrānuzņēmumus</string>
+  <string name="scan_overlap">Atrast daļas, kas pārklājas</string>
+  <string name="scan_rename">Pārdēvēt pēc teksta</string>
+  <string name="pdf_blank">Sadalīt pie tukšām lappusēm</string>
+  <string name="pdf_qr">Sākt jaunu failu pie katra QR koda</string>
+  <string name="pdf_keep_blanks">Saglabāt tukšās lappuses</string>
+</resources>

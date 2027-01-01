@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Bestandsnaam wordt niet ondersteund</string>
+    <string name="copy_case">De namen verschillen alleen in hoofdletters en kleine letters</string>
+    <string name="copy_fat">FAT32 kan geen bestanden van 4 GiB of groter opslaan</string>
+    <string name="transfer_limit">Snelheidslimiet</string>
+    <string name="transfer_unlimited">Onbeperkt</string>
+    <string name="transfer_parallel">Twee onafhankelijke bestanden tegelijk kopiëren</string>
+    <string name="transfer_scheduled">Geplande kopieertaken</string>
+    <string name="transfer_last">Als laatste uitvoeren</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">میڈیا ٹولز</string>
+  <string name="audio_similar">ملتی جلتی آڈیو</string>
+  <string name="audio_listen">ایک نقل کو کوڑے دان میں منتقل کرنے سے پہلے ریکارڈنگز کا موازنہ کریں۔</string>
+  <string name="audio_convert">آڈیو کا فارمیٹ بدلیں</string>
+  <string name="audio_trim">شروع اور آخر کی خاموشی کاٹیں</string>
+  <string name="audio_keep">ٹیگز اور سرورق کی تصویر رکھیں</string>
+  <string name="audio_lists">پلے لسٹس</string>
+  <string name="audio_repair">گم شدہ ٹریکس کے لنک درست کریں</string>
+  <string name="audio_relative">نسبتی راستے استعمال کریں</string>
+  <string name="video_storyboard">اسٹوری بورڈ</string>
+  <string name="clip_add">کلپ شامل کریں</string>
+  <string name="clip_join">کلپس جوڑیں</string>
+</resources>

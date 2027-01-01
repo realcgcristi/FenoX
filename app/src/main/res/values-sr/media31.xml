@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Алатке за медије</string>
+  <string name="audio_similar">Слични аудио-снимци</string>
+  <string name="audio_listen">Упоредите снимке пре него што преместите копију у отпад.</string>
+  <string name="audio_convert">Конвертуј звук</string>
+  <string name="audio_trim">Одсеци тишину на почетку и на крају</string>
+  <string name="audio_keep">Задржи ознаке и слику омота</string>
+  <string name="audio_lists">Плејлисте</string>
+  <string name="audio_repair">Поправи везе до нумера које недостају</string>
+  <string name="audio_relative">Користи релативне путање</string>
+  <string name="video_storyboard">Књига снимања</string>
+  <string name="clip_add">Додај клип</string>
+  <string name="clip_join">Споји клипове</string>
+</resources>

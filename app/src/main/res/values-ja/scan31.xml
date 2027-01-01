@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">スキャンツール</string>
+  <string name="scan_stitch">スクリーンショットをつなぎ合わせる</string>
+  <string name="scan_overlap">重複部分を検出</string>
+  <string name="scan_rename">テキストをもとに名前を変更</string>
+  <string name="pdf_blank">白紙のページで分割</string>
+  <string name="pdf_qr">QR コードごとに新しいファイルを開始</string>
+  <string name="pdf_keep_blanks">白紙のページを残す</string>
+</resources>

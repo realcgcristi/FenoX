@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Алатки за скенирање</string>
+  <string name="scan_stitch">Спој слики од екранот</string>
+  <string name="scan_overlap">Најди преклопувања</string>
+  <string name="scan_rename">Преименувај според текстот</string>
+  <string name="pdf_blank">Подели кај празните страници</string>
+  <string name="pdf_qr">Започни нова датотека кај секој QR-код</string>
+  <string name="pdf_keep_blanks">Задржи ги празните страници</string>
+</resources>

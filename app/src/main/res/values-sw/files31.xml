@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Katalogi ya hifadhi ya kutumia nje ya mtandao</string>
+    <string name="catalog_help">Hifadhi majina na ukubwa wa faili zinazoonekana kwenye kifaa hiki ili uweze kuzitafuta baadaye hata baada ya kukata muunganisho. Fungua folda ya mtandao ili uiongeze hapa.</string>
+    <string name="catalog_update">Tengeneza katalogi ya hifadhi hii</string>
+    <string name="action_problem">Imeshindikana kukamilisha. Kagua faili, nafasi iliyo wazi na ruhusa.</string>
+    <string name="catalog_forget">Ondoa katalogi</string>
+    <string name="linked_art">Jumuisha manukuu, mashairi ya nyimbo, picha za jalada au metadata zinazolingana. Faili zinazoshirikiwa zitabaki mahali pake.</string>
+    <string name="folder_twins">Folda rudufu</string>
+    <string name="twins_hint">Linganisha maudhui na njia za faili katika folda hii na folda zake ndogo. Folda zisizosomeka na matawi yasiyo na faili yatarukwa.</string>
+    <string name="flatten_here">Kusanya faili katika folda moja</string>
+    <string name="flatten_hint">Nakili faili zote zinazoonekana katika folda moja. Kagua majina yanayojirudia kabla ya kuanza. Faili asili zitabaki mahali pake.</string>
+    <string name="templates">Violezo vya folda</string>
+    <string name="template_paths">Andika njia moja kutoka kwenye folda ya sasa kwa kila mstari. Malizia njia za folda kwa / na uandike majina ya faili ili kuunda faili tupu za kuanzia.</string>
+    <string name="template_name">Jina la kiolezo</string>
+    <string name="template_title">Jina la folda mpya</string>
+    <string name="template_save">Hifadhi kiolezo</string>
+    <string name="template_tree">Faili na folda</string>
+    <string name="clips_title">Historia ya ubao wa kunakili</string>
+    <string name="clips_info">FenoX huhifadhi njia zilizonakiliwa na orodha za faili zilizochaguliwa kwa saa 24. Bandika ili kuhifadhi kwa muda mrefu zaidi. Kurejesha kipengee kilichokatwa huunda nakala kila mara.</string>
+    <string name="clips_enable">Kumbuka vilivyonakiliwa</string>
+    <string name="project_title">Tafuta na ubadilishe kwenye folda</string>
+    <string name="project_links">Rekebisha viungo visivyofanya kazi</string>
+    <string name="project_help">Kagua mabadiliko katika faili za UTF-8 zenye ukubwa wa hadi MB 2. Faili asili huhamishwa hadi kwenye Tupio na zinaweza kurejeshwa kutoka kwenye Historia ya vitendo.</string>
+    <string name="project_regex">Kielezi cha kawaida</string>
+    <string name="project_case">Tofautisha herufi kubwa na ndogo</string>
+    <string name="project_unique">Ni viungo vilivyo na matokeo moja tu yanayolingana katika folda hii vinavyoweza kurekebishwa. Gusa faili ili kuiondoa kwenye uteuzi.</string>
+    <string name="project_save">Tekeleza mabadiliko yaliyochaguliwa</string>
+    <string name="project_extension">Viendelezi vya faili</string>
+    <string name="project_preview">Gusa faili ili kuijumuisha au kuiondoa kwenye uteuzi.</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK untersuchen</string>
+  <string name="apk_error">Diese APK konnte nicht gelesen werden.</string>
+  <string name="apk_permissions">Angeforderte Berechtigungen</string>
+  <string name="apk_added">Neue Berechtigungen</string>
+  <string name="apk_signers">Signaturzertifikate</string>
+  <string name="apk_same">Dieselben Unterzeichner wie bei der installierten App</string>
+  <string name="apk_distinct">Andere Unterzeichner als bei der installierten App</string>
+  <string name="apk_rotation">Unterschiedliche Zertifikate im selben Signaturverlauf</string>
+  <string name="apk_missing">Keine installierte Version gefunden</string>
+  <string name="apk_no_native">Keine nativen Bibliotheken</string>
+</resources>

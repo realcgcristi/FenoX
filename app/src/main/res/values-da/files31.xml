@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Offlinekatalog over drev</string>
+    <string name="catalog_help">Gem navne og størrelser på synlige filer på denne enhed, så du kan søge i dem, selv når drevet er frakoblet. Åbn en netværksmappe for at tilføje den her.</string>
+    <string name="catalog_update">Opret katalog for dette drev</string>
+    <string name="action_problem">Kunne ikke fuldføre. Tjek filer, ledig plads og tilladelser.</string>
+    <string name="catalog_forget">Glem katalog</string>
+    <string name="linked_art">Medtag tilhørende undertekster, sangtekster, omslag eller metadata. Delte filer bliver liggende.</string>
+    <string name="folder_twins">Dubletmapper</string>
+    <string name="twins_hint">Sammenlign indhold og stier for filer i denne mappe og dens undermapper. Ulæselige mapper og tomme mappetræer springes over.</string>
+    <string name="flatten_here">Saml filer i én mappe</string>
+    <string name="flatten_hint">Kopiér alle synlige filer til én mappe. Tjek for dobbelte navne, før du starter. Originalerne bliver liggende.</string>
+    <string name="templates">Mappeskabeloner</string>
+    <string name="template_paths">Én relativ sti pr. linje. Afslut mappestier med /, og skriv filnavne for at oprette tomme filer.</string>
+    <string name="template_name">Skabelonnavn</string>
+    <string name="template_title">Navn på ny mappe</string>
+    <string name="template_save">Gem skabelon</string>
+    <string name="template_tree">Filer og mapper</string>
+    <string name="clips_title">Udklipsholderhistorik</string>
+    <string name="clips_info">FenoX gemmer kopierede stier og filvalg i 24 timer. Fastgør dem for at gemme dem længere. Gendannelse af et udklippet element opretter altid en kopi.</string>
+    <string name="clips_enable">Husk kopier</string>
+    <string name="project_title">Søg og erstat i mappe</string>
+    <string name="project_links">Reparer brudte links</string>
+    <string name="project_help">Gennemgå ændringer i UTF-8-filer på op til 2 MB. Originalerne flyttes til papirkurven og kan gendannes fra fortrydelseshistorikken.</string>
+    <string name="project_regex">Regulært udtryk</string>
+    <string name="project_case">Forskel på store og små bogstaver</string>
+    <string name="project_unique">Kun links med ét match i denne mappe kan repareres. Tryk på en fil for at udelade den.</string>
+    <string name="project_save">Anvend valgte ændringer</string>
+    <string name="project_extension">Filtypenavne</string>
+    <string name="project_preview">Tryk på en fil for at medtage eller udelade den.</string>
+</resources>

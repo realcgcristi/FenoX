@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK পৰীক্ষা কৰক</string>
+  <string name="apk_error">এই APK ফাইলটো পঢ়িব পৰা নগ’ল।</string>
+  <string name="apk_permissions">বিচৰা অনুমতিসমূহ</string>
+  <string name="apk_added">নতুন অনুমতিসমূহ</string>
+  <string name="apk_signers">স্বাক্ষৰৰ প্ৰমাণপত্ৰসমূহ</string>
+  <string name="apk_same">স্বাক্ষৰকাৰীসকল ইনষ্টল কৰা এপটোৰ স্বাক্ষৰকাৰীৰ সৈতে একে</string>
+  <string name="apk_distinct">স্বাক্ষৰকাৰীসকল ইনষ্টল কৰা এপটোৰ স্বাক্ষৰকাৰীতকৈ বেলেগ</string>
+  <string name="apk_rotation">একে স্বাক্ষৰ ইতিহাসৰ বেলেগ বেলেগ প্ৰমাণপত্ৰ</string>
+  <string name="apk_missing">ইনষ্টল কৰা কোনো সংস্কৰণ পোৱা নগ’ল</string>
+  <string name="apk_no_native">কোনো নেটিভ লাইব্ৰেৰী নাই</string>
+</resources>

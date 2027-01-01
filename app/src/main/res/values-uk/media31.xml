@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Медіаінструменти</string>
+  <string name="audio_similar">Схожі аудіозаписи</string>
+  <string name="audio_listen">Порівняйте записи, перш ніж перемістити копію в кошик.</string>
+  <string name="audio_convert">Конвертувати аудіо</string>
+  <string name="audio_trim">Обрізати тишу на початку й у кінці</string>
+  <string name="audio_keep">Зберегти теги й обкладинку</string>
+  <string name="audio_lists">Списки відтворення</string>
+  <string name="audio_repair">Виправити посилання на відсутні треки</string>
+  <string name="audio_relative">Використовувати відносні шляхи</string>
+  <string name="video_storyboard">Розкадрування</string>
+  <string name="clip_add">Додати кліп</string>
+  <string name="clip_join">Об’єднати кліпи</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK کا معائنہ کریں</string>
+  <string name="apk_error">یہ APK پڑھی نہیں جا سکی۔</string>
+  <string name="apk_permissions">درخواست کردہ اجازتیں</string>
+  <string name="apk_added">نئی اجازتیں</string>
+  <string name="apk_signers">دستخط کے سرٹیفکیٹس</string>
+  <string name="apk_same">دستخط کنندگان انسٹال کردہ ایپ کے دستخط کنندگان جیسے ہیں</string>
+  <string name="apk_distinct">دستخط کنندگان انسٹال کردہ ایپ کے دستخط کنندگان سے مختلف ہیں</string>
+  <string name="apk_rotation">ایک ہی ریکارڈ میں دستخط کے مختلف سرٹیفکیٹس</string>
+  <string name="apk_missing">کوئی انسٹال کردہ ورژن نہیں ملا</string>
+  <string name="apk_no_native">کوئی نیٹو لائبریری نہیں</string>
+</resources>

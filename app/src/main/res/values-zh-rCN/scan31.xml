@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">扫描工具</string>
+  <string name="scan_stitch">拼接屏幕截图</string>
+  <string name="scan_overlap">查找重叠区域</string>
+  <string name="scan_rename">根据文字重命名</string>
+  <string name="pdf_blank">按空白页拆分</string>
+  <string name="pdf_qr">遇到二维码时新建文件</string>
+  <string name="pdf_keep_blanks">保留空白页</string>
+</resources>

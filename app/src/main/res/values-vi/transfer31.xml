@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Tên tệp không được hỗ trợ</string>
+    <string name="copy_case">Tên chỉ khác nhau về chữ hoa và chữ thường</string>
+    <string name="copy_fat">FAT32 không thể lưu tệp có kích thước từ 4 GiB trở lên</string>
+    <string name="transfer_limit">Giới hạn tốc độ</string>
+    <string name="transfer_unlimited">Không giới hạn</string>
+    <string name="transfer_parallel">Sao chép đồng thời hai tệp độc lập</string>
+    <string name="transfer_scheduled">Tác vụ sao chép đã lên lịch</string>
+    <string name="transfer_last">Chạy sau cùng</string>
+</resources>

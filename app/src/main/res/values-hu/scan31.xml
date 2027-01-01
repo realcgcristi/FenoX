@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Szkennelési eszközök</string>
+  <string name="scan_stitch">Képernyőképek összefűzése</string>
+  <string name="scan_overlap">Átfedések keresése</string>
+  <string name="scan_rename">Átnevezés a szöveg alapján</string>
+  <string name="pdf_blank">Felosztás üres oldalaknál</string>
+  <string name="pdf_qr">Új fájl kezdése minden QR-kódnál</string>
+  <string name="pdf_keep_blanks">Üres oldalak megtartása</string>
+</resources>

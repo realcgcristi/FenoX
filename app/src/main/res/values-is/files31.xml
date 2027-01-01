@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Drifaskrá án nettengingar</string>
+    <string name="catalog_help">Vistaðu nöfn og stærðir sýnilegra skráa á þessu tæki til að geta leitað að þeim eftir að drifið er aftengt. Opnaðu netmöppu til að bæta henni við hér.</string>
+    <string name="catalog_update">Skrá þetta drif</string>
+    <string name="action_problem">Ekki tókst að ljúka aðgerðinni. Athugaðu skrár, laust pláss og heimildir.</string>
+    <string name="catalog_forget">Gleyma drifaskrá</string>
+    <string name="linked_art">Taka með samsvarandi skjátexta, lagatexta, umslagsmyndir eða lýsigögn. Samnýttar skrár verða áfram á sínum stað.</string>
+    <string name="folder_twins">Tvíteknar möppur</string>
+    <string name="twins_hint">Berðu saman efni og slóðir skráa í þessari möppu og undirmöppum. Ólæsilegum möppum og tómum möpputrjám er sleppt.</string>
+    <string name="flatten_here">Safna skrám í eina möppu</string>
+    <string name="flatten_hint">Afritaðu allar sýnilegar skrár í eina möppu. Athugaðu tvítekin nöfn áður en þú byrjar. Frumritin verða áfram á sínum stað.</string>
+    <string name="templates">Möppusniðmát</string>
+    <string name="template_paths">Ein afstæð slóð í hverri línu. Ljúktu möppuslóðum með / og sláðu inn nöfn tómra skráa sem á að búa til.</string>
+    <string name="template_name">Heiti sniðmáts</string>
+    <string name="template_title">Heiti nýrrar möppu</string>
+    <string name="template_save">Vista sniðmát</string>
+    <string name="template_tree">Skrár og möppur</string>
+    <string name="clips_title">Ferill klippispjalds</string>
+    <string name="clips_info">FenoX geymir afritaðar slóðir og skráarval í 24 klukkustundir. Festu atriði til að geyma þau lengur. Þegar klippt atriði er endurheimt er alltaf búið til afrit.</string>
+    <string name="clips_enable">Muna afrit</string>
+    <string name="project_title">Finna og skipta út í möppu</string>
+    <string name="project_links">Laga rofna tengla</string>
+    <string name="project_help">Farðu yfir breytingar á UTF-8 skrám að 2 MB. Frumritin fara í ruslið og hægt er að endurheimta þau úr aðgerðaferlinum.</string>
+    <string name="project_regex">Regluleg segð</string>
+    <string name="project_case">Greina á milli há- og lágstafa</string>
+    <string name="project_unique">Aðeins er hægt að laga tengla sem eiga eina samsvörun í þessari möppu. Ýttu á skrá til að sleppa henni.</string>
+    <string name="project_save">Nota valdar breytingar</string>
+    <string name="project_extension">Skráarendingar</string>
+    <string name="project_preview">Ýttu á skrá til að taka hana með eða sleppa henni.</string>
+</resources>

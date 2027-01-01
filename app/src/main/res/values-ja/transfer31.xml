@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">サポートされていないファイル名</string>
+    <string name="copy_case">名前が大文字と小文字の違いだけで重複しています</string>
+    <string name="copy_fat">FAT32 には 4 GiB 以上のファイルを保存できません</string>
+    <string name="transfer_limit">速度制限</string>
+    <string name="transfer_unlimited">無制限</string>
+    <string name="transfer_parallel">独立した 2 つのファイルを同時にコピー</string>
+    <string name="transfer_scheduled">予約したコピー</string>
+    <string name="transfer_last">最後に実行</string>
+</resources>

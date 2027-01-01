@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Igama lefayela alisekelwe</string>
+    <string name="copy_case">Amagama ahlukene ngosonhlamvukazi nosonhlamvuncane kuphela</string>
+    <string name="copy_fat">I-FAT32 ayikwazi ukugcina amafayela angu-4 GiB noma amakhulu kunalokho</string>
+    <string name="transfer_limit">Umkhawulo wesivinini</string>
+    <string name="transfer_unlimited">Akunamkhawulo</string>
+    <string name="transfer_parallel">Kopisha amafayela amabili azimele ngesikhathi esisodwa</string>
+    <string name="transfer_scheduled">Ukukopisha okuhleliwe</string>
+    <string name="transfer_last">Qalisa ekugcineni</string>
+</resources>

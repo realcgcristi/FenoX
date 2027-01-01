@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">ସ୍କାନ୍ ଟୁଲ୍</string>
+  <string name="scan_stitch">ସ୍କ୍ରିନସଟ୍‌ଗୁଡ଼ିକ ଯୋଡ଼ନ୍ତୁ</string>
+  <string name="scan_overlap">ଓଭରଲାପ୍ ହୋଇଥିବା ଅଂଶ ଖୋଜନ୍ତୁ</string>
+  <string name="scan_rename">ଟେକ୍ସଟରୁ ନାମ ବଦଳାନ୍ତୁ</string>
+  <string name="pdf_blank">ଖାଲି ପୃଷ୍ଠାରେ ଭାଗ କରନ୍ତୁ</string>
+  <string name="pdf_qr">ପ୍ରତ୍ୟେକ QR କୋଡ୍‌ରେ ନୂଆ ଫାଇଲ୍ ଆରମ୍ଭ କରନ୍ତୁ</string>
+  <string name="pdf_keep_blanks">ଖାଲି ପୃଷ୍ଠା ରଖନ୍ତୁ</string>
+</resources>

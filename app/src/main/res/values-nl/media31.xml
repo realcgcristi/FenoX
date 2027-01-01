@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Mediatools</string>
+  <string name="audio_similar">Vergelijkbare audio</string>
+  <string name="audio_listen">Vergelijk de opnamen voordat je een kopie naar de prullenbak verplaatst.</string>
+  <string name="audio_convert">Audio converteren</string>
+  <string name="audio_trim">Stilte aan het begin en einde verwijderen</string>
+  <string name="audio_keep">Tags en hoesafbeelding behouden</string>
+  <string name="audio_lists">Afspeellijsten</string>
+  <string name="audio_repair">Koppelingen naar ontbrekende nummers herstellen</string>
+  <string name="audio_relative">Relatieve paden gebruiken</string>
+  <string name="video_storyboard">Storyboard</string>
+  <string name="clip_add">Clip toevoegen</string>
+  <string name="clip_join">Clips samenvoegen</string>
+</resources>

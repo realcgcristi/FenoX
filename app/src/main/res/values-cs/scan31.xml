@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Nástroje pro skenování</string>
+  <string name="scan_stitch">Spojit snímky obrazovky</string>
+  <string name="scan_overlap">Najít překryvy</string>
+  <string name="scan_rename">Přejmenovat podle textu</string>
+  <string name="pdf_blank">Rozdělit na prázdných stránkách</string>
+  <string name="pdf_qr">U každého QR kódu začít nový soubor</string>
+  <string name="pdf_keep_blanks">Zachovat prázdné stránky</string>
+</resources>

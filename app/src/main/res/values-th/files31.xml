@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">แคตตาล็อกไดรฟ์แบบออฟไลน์</string>
+    <string name="catalog_help">บันทึกชื่อและขนาดของไฟล์ที่มองเห็นลงในอุปกรณ์นี้เพื่อค้นหาภายหลังได้แม้ตัดการเชื่อมต่อแล้ว เปิดโฟลเดอร์เครือข่ายเพื่อเพิ่มที่นี่</string>
+    <string name="catalog_update">สร้างแคตตาล็อกของไดรฟ์นี้</string>
+    <string name="action_problem">ดำเนินการไม่สำเร็จ โปรดตรวจสอบไฟล์ พื้นที่ว่าง และสิทธิ์</string>
+    <string name="catalog_forget">ลบแคตตาล็อก</string>
+    <string name="linked_art">รวมคำบรรยาย เนื้อเพลง ภาพปก หรือข้อมูลเมตาที่ตรงกัน ไฟล์ที่ใช้ร่วมกันจะอยู่ที่เดิม</string>
+    <string name="folder_twins">โฟลเดอร์ที่ซ้ำกัน</string>
+    <string name="twins_hint">เปรียบเทียบเนื้อหาและเส้นทางของไฟล์ในโฟลเดอร์นี้และโฟลเดอร์ย่อย โดยข้ามโฟลเดอร์ที่อ่านไม่ได้และโครงสร้างโฟลเดอร์ที่ไม่มีไฟล์</string>
+    <string name="flatten_here">รวมไฟล์ไว้ในโฟลเดอร์เดียว</string>
+    <string name="flatten_hint">คัดลอกไฟล์ที่มองเห็นทั้งหมดไปยังโฟลเดอร์เดียว ตรวจสอบชื่อที่ซ้ำกันก่อนเริ่ม ไฟล์ต้นฉบับจะอยู่ที่เดิม</string>
+    <string name="templates">เทมเพลตโฟลเดอร์</string>
+    <string name="template_paths">ป้อนเส้นทางสัมพัทธ์บรรทัดละหนึ่งรายการ ลงท้ายเส้นทางโฟลเดอร์ด้วย / และป้อนชื่อไฟล์เพื่อสร้างไฟล์ว่างเริ่มต้น</string>
+    <string name="template_name">ชื่อเทมเพลต</string>
+    <string name="template_title">ชื่อโฟลเดอร์ใหม่</string>
+    <string name="template_save">บันทึกเทมเพลต</string>
+    <string name="template_tree">ไฟล์และโฟลเดอร์</string>
+    <string name="clips_title">ประวัติคลิปบอร์ด</string>
+    <string name="clips_info">FenoX เก็บเส้นทางที่คัดลอกและรายการไฟล์ที่เลือกไว้ 24 ชั่วโมง ปักหมุดเพื่อเก็บไว้นานขึ้น การกู้คืนรายการที่ตัดจะสร้างสำเนาเสมอ</string>
+    <string name="clips_enable">จดจำรายการที่คัดลอก</string>
+    <string name="project_title">ค้นหาและแทนที่ในโฟลเดอร์</string>
+    <string name="project_links">ซ่อมลิงก์เสีย</string>
+    <string name="project_help">ตรวจสอบการเปลี่ยนแปลงในไฟล์ UTF-8 ขนาดไม่เกิน 2 MB ไฟล์ต้นฉบับจะย้ายไปที่ถังขยะและกู้คืนได้จากประวัติการดำเนินการ</string>
+    <string name="project_regex">นิพจน์ทั่วไป</string>
+    <string name="project_case">แยกตัวพิมพ์เล็กและใหญ่</string>
+    <string name="project_unique">ซ่อมได้เฉพาะลิงก์ที่พบรายการตรงกันเพียงรายการเดียวในโฟลเดอร์นี้ แตะไฟล์เพื่อยกเว้น</string>
+    <string name="project_save">ใช้การเปลี่ยนแปลงที่เลือก</string>
+    <string name="project_extension">นามสกุลไฟล์</string>
+    <string name="project_preview">แตะไฟล์เพื่อรวมหรือยกเว้น</string>
+</resources>

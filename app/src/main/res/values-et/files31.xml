@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Draivide ühenduseta kataloog</string>
+    <string name="catalog_help">Salvesta nähtavate failide nimed ja suurused sellesse seadmesse, et neid ka pärast draivi lahtiühendamist otsida. Võrgukausta siia lisamiseks ava see.</string>
+    <string name="catalog_update">Koosta draivi kataloog</string>
+    <string name="action_problem">Toimingut ei saanud lõpetada. Kontrolli faile, vaba ruumi ja õigusi.</string>
+    <string name="catalog_forget">Unusta kataloog</string>
+    <string name="linked_art">Kaasa vastavad subtiitrid, laulusõnad, kaanepildid või metaandmed. Jagatud failid jäävad paigale.</string>
+    <string name="folder_twins">Duplikaatkaustad</string>
+    <string name="twins_hint">Võrdle selles kaustas ja alamkaustades olevate failide sisu ja teid. Loetamatud kaustad ja tühjad kaustapuud jäetakse vahele.</string>
+    <string name="flatten_here">Koonda failid ühte kausta</string>
+    <string name="flatten_hint">Kopeeri kõik nähtavad failid ühte kausta. Enne alustamist kontrolli korduvaid nimesid. Originaalid jäävad paigale.</string>
+    <string name="templates">Kaustamallid</string>
+    <string name="template_paths">Üks suhteline tee rea kohta. Lõpeta kaustateed märgiga / ja sisesta loodavate tühjade failide nimed.</string>
+    <string name="template_name">Malli nimi</string>
+    <string name="template_title">Uue kausta nimi</string>
+    <string name="template_save">Salvesta mall</string>
+    <string name="template_tree">Failid ja kaustad</string>
+    <string name="clips_title">Lõikelaua ajalugu</string>
+    <string name="clips_info">FenoX säilitab kopeeritud teid ja failivalikuid 24 tundi. Pikemaks säilitamiseks kinnita need. Lõigatud üksuse taastamisel luuakse alati koopia.</string>
+    <string name="clips_enable">Jäta koopiad meelde</string>
+    <string name="project_title">Otsi ja asenda kaustas</string>
+    <string name="project_links">Paranda katkised lingid</string>
+    <string name="project_help">Vaata üle kuni 2 MB suuruste UTF-8 failide muudatused. Algfailid lähevad prügikasti ja neid saab taastada tagasivõtmise ajaloost.</string>
+    <string name="project_regex">Regulaaravaldis</string>
+    <string name="project_case">Erista suur- ja väiketähti</string>
+    <string name="project_unique">Parandada saab vaid linke, millele selles kaustas leidub üks vaste. Faili välistamiseks puuduta seda.</string>
+    <string name="project_save">Rakenda valitud muudatused</string>
+    <string name="project_extension">Faililaiendid</string>
+    <string name="project_preview">Faili kaasamiseks või välistamiseks puuduta seda.</string>
+</resources>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ড্ৰাইভৰ অফলাইন তালিকা</string>
+    <string name="catalog_help">সংযোগ বিচ্ছিন্ন হোৱাৰ পাছতো বিচাৰিব পৰাকৈ দৃশ্যমান ফাইলৰ নাম আৰু আকাৰ এই ডিভাইচত ছেভ কৰক। ইয়াত নেটৱৰ্ক ফ’ল্ডাৰ যোগ কৰিবলৈ সেইটো খোলক।</string>
+    <string name="catalog_update">এই ড্ৰাইভৰ তালিকা বনাওক</string>
+    <string name="action_problem">কামটো সম্পূৰ্ণ কৰিব পৰা নগ’ল। ফাইল, খালী ঠাই আৰু অনুমতিসমূহ পৰীক্ষা কৰক।</string>
+    <string name="catalog_forget">তালিকা আঁতৰাওক</string>
+    <string name="linked_art">মিল থকা ছাবটাইটেল, গীতৰ কথা, প্ৰচ্ছদ বা মেটাডেটা অন্তৰ্ভুক্ত কৰক। শ্বেয়াৰ কৰা ফাইলবোৰ নিজ ঠাইতে থাকিব।</string>
+    <string name="folder_twins">একেধৰণৰ ফ’ল্ডাৰ</string>
+    <string name="twins_hint">এই ফ’ল্ডাৰ আৰু ইয়াৰ উপ-ফ’ল্ডাৰত থকা ফাইলৰ সমল আৰু পাথ তুলনা কৰক। পঢ়িব নোৱাৰা ফ’ল্ডাৰ আৰু ফাইল নথকা শাখাবোৰ বাদ দিয়া হয়।</string>
+    <string name="flatten_here">ফাইলবোৰ এটা ফ’ল্ডাৰত গোটাওক</string>
+    <string name="flatten_hint">দৃশ্যমান সকলো ফাইল এটা ফ’ল্ডাৰত কপি কৰক। আৰম্ভ কৰাৰ আগতে একে নামবোৰ পৰীক্ষা কৰক। মূল ফাইলবোৰ নিজ ঠাইতে থাকিব।</string>
+    <string name="templates">ফ’ল্ডাৰৰ টেমপ্লেট</string>
+    <string name="template_paths">প্ৰতিটো শাৰীত এটা আপেক্ষিক পাথ দিয়ক। ফ’ল্ডাৰৰ পাথৰ শেষত / দিয়ক আৰু আৰম্ভণিতে খালী ফাইল তৈয়াৰ কৰিবলৈ ফাইলৰ নাম লিখক।</string>
+    <string name="template_name">টেমপ্লেটৰ নাম</string>
+    <string name="template_title">নতুন ফ’ল্ডাৰৰ নাম</string>
+    <string name="template_save">টেমপ্লেট ছেভ কৰক</string>
+    <string name="template_tree">ফাইল আৰু ফ’ল্ডাৰ</string>
+    <string name="clips_title">ক্লিপব’ৰ্ডৰ ইতিহাস</string>
+    <string name="clips_info">FenoX-এ কপি কৰা পাথ আৰু ফাইলৰ বাছনি ২৪ ঘণ্টা ৰাখে। বেছি সময় ৰাখিবলৈ পিন কৰক। কাট কৰা বস্তু ঘূৰাই আনিলে সদায় এটা কপি সৃষ্টি হয়।</string>
+    <string name="clips_enable">কপি কৰা বস্তুবোৰ মনত ৰাখক</string>
+    <string name="project_title">ফ’ল্ডাৰত বিচাৰক আৰু সলনি কৰক</string>
+    <string name="project_links">নষ্ট লিংক ঠিক কৰক</string>
+    <string name="project_help">২ MB লৈকে আকাৰৰ UTF-8 ফাইলত কৰা সলনিসমূহ পৰীক্ষা কৰক। মূল ফাইলবোৰ ট্ৰেশ্বলৈ যায় আৰু সলনি ঘূৰোৱাৰ ইতিহাসৰ পৰা পুনৰুদ্ধাৰ কৰিব পাৰি।</string>
+    <string name="project_regex">নিয়মিত অভিব্যক্তি</string>
+    <string name="project_case">ডাঙৰ আৰু সৰু হাতৰ আখৰ পৃথককৈ মিলাওক</string>
+    <string name="project_unique">এই ফ’ল্ডাৰত মাত্ৰ এটা মিল পোৱা লিংকহে ঠিক কৰিব পাৰি। ফাইল এটা বাদ দিবলৈ সেইটোত টেপ কৰক।</string>
+    <string name="project_save">বাছনি কৰা সলনিসমূহ প্ৰয়োগ কৰক</string>
+    <string name="project_extension">ফাইলৰ এক্সটেনশ্বন</string>
+    <string name="project_preview">ফাইল এটা অন্তৰ্ভুক্ত কৰিবলৈ বা বাদ দিবলৈ সেইটোত টেপ কৰক।</string>
+</resources>

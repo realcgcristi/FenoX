@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ドライブのオフラインカタログ</string>
+    <string name="catalog_help">表示中のファイル名とサイズをこの端末に保存し、接続を解除した後も検索できます。ネットワークフォルダを開くと、ここに追加できます。</string>
+    <string name="catalog_update">このドライブのカタログを作成</string>
+    <string name="action_problem">完了できませんでした。ファイル、空き容量、権限を確認してください。</string>
+    <string name="catalog_forget">カタログを削除</string>
+    <string name="linked_art">対応する字幕、歌詞、アートワーク、メタデータを含めます。共有ファイルは元の場所に残ります。</string>
+    <string name="folder_twins">重複するフォルダ</string>
+    <string name="twins_hint">このフォルダとサブフォルダ内のファイルの内容とパスを比較します。読み取れないフォルダやファイルのない階層は除外されます。</string>
+    <string name="flatten_here">ファイルを 1 つのフォルダにまとめる</string>
+    <string name="flatten_hint">表示中のファイルをすべて 1 つのフォルダにコピーします。開始前に同名のファイルを確認してください。元のファイルは移動しません。</string>
+    <string name="templates">フォルダのテンプレート</string>
+    <string name="template_paths">相対パスを 1 行に 1 つずつ入力します。フォルダの末尾には / を付け、空のファイルを作成するにはファイル名を入力します。</string>
+    <string name="template_name">テンプレート名</string>
+    <string name="template_title">新しいフォルダ名</string>
+    <string name="template_save">テンプレートを保存</string>
+    <string name="template_tree">ファイルとフォルダ</string>
+    <string name="clips_title">クリップボードの履歴</string>
+    <string name="clips_info">FenoX はコピーしたパスと選択したファイルの一覧を 24 時間保存します。固定すると長く残せます。切り取った項目を復元すると、必ずコピーが作成されます。</string>
+    <string name="clips_enable">コピーを記録</string>
+    <string name="project_title">フォルダ内で検索と置換</string>
+    <string name="project_links">リンク切れを修復</string>
+    <string name="project_help">2 MB 以下の UTF-8 ファイルの変更を確認します。元のファイルはゴミ箱に移り、操作履歴から復元できます。</string>
+    <string name="project_regex">正規表現</string>
+    <string name="project_case">大文字と小文字を区別</string>
+    <string name="project_unique">このフォルダ内で一致する項目が 1 つだけのリンクを修復できます。ファイルをタップすると除外されます。</string>
+    <string name="project_save">選択した変更を適用</string>
+    <string name="project_extension">ファイル拡張子</string>
+    <string name="project_preview">ファイルをタップして対象に含めるか除外します。</string>
+</resources>

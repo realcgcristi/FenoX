@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Periksa APK</string>
+  <string name="apk_error">APK ini tidak dapat dibaca.</string>
+  <string name="apk_permissions">Izin yang diminta</string>
+  <string name="apk_added">Izin baru</string>
+  <string name="apk_signers">Sertifikat penandatanganan</string>
+  <string name="apk_same">Penanda tangan sama dengan aplikasi yang terinstal</string>
+  <string name="apk_distinct">Penanda tangan berbeda dari aplikasi yang terinstal</string>
+  <string name="apk_rotation">Sertifikat berbeda dalam riwayat penandatanganan yang sama</string>
+  <string name="apk_missing">Versi terinstal tidak ditemukan</string>
+  <string name="apk_no_native">Tidak ada pustaka native</string>
+</resources>

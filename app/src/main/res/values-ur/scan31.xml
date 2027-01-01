@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">اسکین کے ٹولز</string>
+  <string name="scan_stitch">اسکرین شاٹس جوڑیں</string>
+  <string name="scan_overlap">ایک دوسرے پر آنے والے حصے تلاش کریں</string>
+  <string name="scan_rename">متن کے مطابق نام بدلیں</string>
+  <string name="pdf_blank">خالی صفحات پر تقسیم کریں</string>
+  <string name="pdf_qr">ہر QR کوڈ پر نئی فائل شروع کریں</string>
+  <string name="pdf_keep_blanks">خالی صفحات رکھیں</string>
+</resources>

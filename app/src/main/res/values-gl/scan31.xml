@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Ferramentas de dixitalización</string>
+  <string name="scan_stitch">Unir capturas de pantalla</string>
+  <string name="scan_overlap">Atopar solapamentos</string>
+  <string name="scan_rename">Cambiar o nome segundo o texto</string>
+  <string name="pdf_blank">Dividir nas páxinas en branco</string>
+  <string name="pdf_qr">Comezar un ficheiro en cada código QR</string>
+  <string name="pdf_keep_blanks">Manter as páxinas en branco</string>
+</resources>

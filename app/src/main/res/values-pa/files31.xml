@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ਡਰਾਈਵ ਦੀ ਆਫ਼ਲਾਈਨ ਸੂਚੀ</string>
+    <string name="catalog_help">ਦਿਸਣ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ ਦੇ ਨਾਂ ਅਤੇ ਆਕਾਰ ਇਸ ਡੀਵਾਈਸ ’ਤੇ ਰੱਖਿਅਤ ਕਰੋ ਤਾਂ ਜੋ ਕਨੈਕਸ਼ਨ ਟੁੱਟਣ ਤੋਂ ਬਾਅਦ ਵੀ ਉਨ੍ਹਾਂ ਨੂੰ ਲੱਭ ਸਕੋ। ਇੱਥੇ ਨੈੱਟਵਰਕ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਉਸ ਨੂੰ ਖੋਲ੍ਹੋ।</string>
+    <string name="catalog_update">ਇਸ ਡਰਾਈਵ ਦੀ ਸੂਚੀ ਬਣਾਓ</string>
+    <string name="action_problem">ਕਾਰਵਾਈ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਫ਼ਾਈਲਾਂ, ਖਾਲੀ ਥਾਂ ਅਤੇ ਇਜਾਜ਼ਤਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
+    <string name="catalog_forget">ਸੂਚੀ ਹਟਾਓ</string>
+    <string name="linked_art">ਸੰਬੰਧਿਤ ਉਪਸਿਰਲੇਖ, ਗੀਤ ਦੇ ਬੋਲ, ਕਵਰ ਚਿੱਤਰ ਜਾਂ ਮੈਟਾਡਾਟਾ ਸ਼ਾਮਲ ਕਰੋ। ਸਾਂਝੀਆਂ ਫ਼ਾਈਲਾਂ ਆਪਣੀ ਥਾਂ ’ਤੇ ਰਹਿਣਗੀਆਂ।</string>
+    <string name="folder_twins">ਡੁਪਲੀਕੇਟ ਫੋਲਡਰ</string>
+    <string name="twins_hint">ਇਸ ਫੋਲਡਰ ਅਤੇ ਇਸ ਦੇ ਸਬਫੋਲਡਰਾਂ ਵਿਚਲੀਆਂ ਫ਼ਾਈਲਾਂ ਦੀ ਸਮੱਗਰੀ ਅਤੇ ਪਾਥ ਦੀ ਤੁਲਨਾ ਕਰੋ। ਜਿਨ੍ਹਾਂ ਫੋਲਡਰਾਂ ਨੂੰ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਅਤੇ ਜਿਨ੍ਹਾਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਫ਼ਾਈਲਾਂ ਨਹੀਂ ਹਨ, ਉਨ੍ਹਾਂ ਨੂੰ ਛੱਡ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="flatten_here">ਫ਼ਾਈਲਾਂ ਇੱਕ ਫੋਲਡਰ ਵਿੱਚ ਇਕੱਠੀਆਂ ਕਰੋ</string>
+    <string name="flatten_hint">ਦਿਸਣ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਫ਼ਾਈਲਾਂ ਇੱਕ ਫੋਲਡਰ ਵਿੱਚ ਕਾਪੀ ਕਰੋ। ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕੋ ਜਿਹੇ ਨਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ। ਅਸਲ ਫ਼ਾਈਲਾਂ ਆਪਣੀ ਥਾਂ ’ਤੇ ਰਹਿਣਗੀਆਂ।</string>
+    <string name="templates">ਫੋਲਡਰ ਟੈਮਪਲੇਟ</string>
+    <string name="template_paths">ਹਰ ਲਾਈਨ ਵਿੱਚ ਇੱਕ ਸਾਪੇਖ ਪਾਥ ਪਾਓ। ਫੋਲਡਰ ਦੇ ਪਾਥ ਦੇ ਅੰਤ ਵਿੱਚ / ਲਾਓ ਅਤੇ ਸ਼ੁਰੂ ਵਿੱਚ ਖਾਲੀ ਫ਼ਾਈਲਾਂ ਬਣਾਉਣ ਲਈ ਉਨ੍ਹਾਂ ਦੇ ਨਾਂ ਪਾਓ।</string>
+    <string name="template_name">ਟੈਮਪਲੇਟ ਦਾ ਨਾਂ</string>
+    <string name="template_title">ਨਵੇਂ ਫੋਲਡਰ ਦਾ ਨਾਂ</string>
+    <string name="template_save">ਟੈਮਪਲੇਟ ਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="template_tree">ਫ਼ਾਈਲਾਂ ਅਤੇ ਫੋਲਡਰ</string>
+    <string name="clips_title">ਕਲਿੱਪਬੋਰਡ ਇਤਿਹਾਸ</string>
+    <string name="clips_info">FenoX ਕਾਪੀ ਕੀਤੇ ਪਾਥ ਅਤੇ ਫ਼ਾਈਲਾਂ ਦੀ ਚੋਣ 24 ਘੰਟੇ ਰੱਖਦਾ ਹੈ। ਵੱਧ ਸਮੇਂ ਲਈ ਰੱਖਣ ਵਾਸਤੇ ਪਿੰਨ ਕਰੋ। ਕੱਟ ਕੀਤੀ ਆਈਟਮ ਬਹਾਲ ਕਰਨ ’ਤੇ ਹਮੇਸ਼ਾ ਇੱਕ ਕਾਪੀ ਬਣਦੀ ਹੈ।</string>
+    <string name="clips_enable">ਕਾਪੀ ਕੀਤੀਆਂ ਆਈਟਮਾਂ ਯਾਦ ਰੱਖੋ</string>
+    <string name="project_title">ਫੋਲਡਰ ਵਿੱਚ ਲੱਭੋ ਅਤੇ ਬਦਲੋ</string>
+    <string name="project_links">ਟੁੱਟੇ ਲਿੰਕ ਠੀਕ ਕਰੋ</string>
+    <string name="project_help">2 MB ਤੱਕ ਦੀਆਂ UTF-8 ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਬਦਲਾਵਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ। ਅਸਲ ਫ਼ਾਈਲਾਂ ਰੱਦੀ ਵਿੱਚ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਕਾਰਵਾਈਆਂ ਦੇ ਇਤਿਹਾਸ ਵਿੱਚੋਂ ਬਹਾਲ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ।</string>
+    <string name="project_regex">ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ</string>
+    <string name="project_case">ਵੱਡੇ ਅਤੇ ਛੋਟੇ ਅੱਖਰਾਂ ਵਿੱਚ ਫ਼ਰਕ ਰੱਖੋ</string>
+    <string name="project_unique">ਸਿਰਫ਼ ਉਹ ਲਿੰਕ ਠੀਕ ਹੋ ਸਕਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਲਈ ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਇੱਕੋ ਮੇਲ ਮਿਲਦਾ ਹੈ। ਫ਼ਾਈਲ ਨੂੰ ਬਾਹਰ ਰੱਖਣ ਲਈ ਇਸ ’ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="project_save">ਚੁਣੇ ਬਦਲਾਅ ਲਾਗੂ ਕਰੋ</string>
+    <string name="project_extension">ਫ਼ਾਈਲ ਐਕਸਟੈਂਸ਼ਨਾਂ</string>
+    <string name="project_preview">ਫ਼ਾਈਲ ਨੂੰ ਸ਼ਾਮਲ ਕਰਨ ਜਾਂ ਬਾਹਰ ਰੱਖਣ ਲਈ ਇਸ ’ਤੇ ਟੈਪ ਕਰੋ।</string>
+</resources>

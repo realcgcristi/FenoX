@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Preglej APK</string>
+  <string name="apk_error">Te datoteke APK ni bilo mogoče prebrati.</string>
+  <string name="apk_permissions">Zahtevana dovoljenja</string>
+  <string name="apk_added">Nova dovoljenja</string>
+  <string name="apk_signers">Potrdila za podpisovanje</string>
+  <string name="apk_same">Isti podpisniki kot pri nameščeni aplikaciji</string>
+  <string name="apk_distinct">Drugi podpisniki kot pri nameščeni aplikaciji</string>
+  <string name="apk_rotation">Različna potrdila v isti zgodovini podpisov</string>
+  <string name="apk_missing">Nameščene različice ni bilo mogoče najti</string>
+  <string name="apk_no_native">Ni izvornih knjižnic</string>
+</resources>

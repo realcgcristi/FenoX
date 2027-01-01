@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK を調べる</string>
+  <string name="apk_error">この APK を読み取れませんでした。</string>
+  <string name="apk_permissions">要求される権限</string>
+  <string name="apk_added">新たに要求される権限</string>
+  <string name="apk_signers">署名証明書</string>
+  <string name="apk_same">インストール済みのアプリと署名者が同じです</string>
+  <string name="apk_distinct">インストール済みのアプリと署名者が異なります</string>
+  <string name="apk_rotation">証明書は異なりますが、同じ署名履歴に含まれています</string>
+  <string name="apk_missing">インストール済みのバージョンが見つかりません</string>
+  <string name="apk_no_native">ネイティブ ライブラリなし</string>
+</resources>

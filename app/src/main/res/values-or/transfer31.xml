@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ଫାଇଲ ନାମ ସମର୍ଥିତ ନୁହେଁ</string>
+    <string name="copy_case">ନାମଗୁଡ଼ିକ ମଧ୍ୟରେ କେବଳ ବଡ଼ ଓ ଛୋଟ ଅକ୍ଷରର ପାର୍ଥକ୍ୟ ଅଛି</string>
+    <string name="copy_fat">FAT32ରେ 4 GiB ବା ତାଠାରୁ ବଡ଼ ଫାଇଲ ରଖିହେବ ନାହିଁ</string>
+    <string name="transfer_limit">ଗତି ସୀମା</string>
+    <string name="transfer_unlimited">ଅସୀମିତ</string>
+    <string name="transfer_parallel">ଦୁଇଟି ସ୍ୱତନ୍ତ୍ର ଫାଇଲ ଏକାସାଙ୍ଗରେ କପି କରନ୍ତୁ</string>
+    <string name="transfer_scheduled">ନିର୍ଦ୍ଧାରିତ କପି</string>
+    <string name="transfer_last">ସବା ଶେଷରେ ଚଲାନ୍ତୁ</string>
+</resources>

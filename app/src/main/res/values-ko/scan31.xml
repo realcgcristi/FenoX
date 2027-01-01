@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">스캔 도구</string>
+  <string name="scan_stitch">스크린샷 이어 붙이기</string>
+  <string name="scan_overlap">겹치는 부분 찾기</string>
+  <string name="scan_rename">텍스트로 이름 바꾸기</string>
+  <string name="pdf_blank">빈 페이지에서 분할</string>
+  <string name="pdf_qr">QR 코드마다 새 파일 시작</string>
+  <string name="pdf_keep_blanks">빈 페이지 유지</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Εργαλεία σάρωσης</string>
+  <string name="scan_stitch">Συνένωση στιγμιοτύπων οθόνης</string>
+  <string name="scan_overlap">Εύρεση επικαλύψεων</string>
+  <string name="scan_rename">Μετονομασία βάσει κειμένου</string>
+  <string name="pdf_blank">Διαχωρισμός στις κενές σελίδες</string>
+  <string name="pdf_qr">Νέο αρχείο σε κάθε κωδικό QR</string>
+  <string name="pdf_keep_blanks">Διατήρηση κενών σελίδων</string>
+</resources>

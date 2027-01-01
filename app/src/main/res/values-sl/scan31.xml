@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Orodja za optično branje</string>
+  <string name="scan_stitch">Združi posnetke zaslona</string>
+  <string name="scan_overlap">Poišči prekrivanja</string>
+  <string name="scan_rename">Preimenuj glede na besedilo</string>
+  <string name="pdf_blank">Razdeli pri praznih straneh</string>
+  <string name="pdf_qr">Pri vsaki kodi QR začni novo datoteko</string>
+  <string name="pdf_keep_blanks">Ohrani prazne strani</string>
+</resources>

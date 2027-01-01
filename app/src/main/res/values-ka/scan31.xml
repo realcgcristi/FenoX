@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">სკანირების ხელსაწყოები</string>
+  <string name="scan_stitch">ეკრანის ანაბეჭდების გაერთიანება</string>
+  <string name="scan_overlap">გადაფარული ნაწილების პოვნა</string>
+  <string name="scan_rename">სახელის შეცვლა ტექსტის მიხედვით</string>
+  <string name="pdf_blank">დაყოფა ცარიელ გვერდებზე</string>
+  <string name="pdf_qr">ახალი ფაილის დაწყება ყოველ QR კოდთან</string>
+  <string name="pdf_keep_blanks">ცარიელი გვერდების შენარჩუნება</string>
+</resources>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Дискілердің офлайн каталогы</string>
+    <string name="catalog_help">Диск ажыратылғаннан кейін де іздеу үшін көрінетін файлдардың атаулары мен өлшемдерін осы құрылғыда сақтаңыз. Желі қалтасын осында қосу үшін оны ашыңыз.</string>
+    <string name="catalog_update">Осы дискінің каталогын жасау</string>
+    <string name="action_problem">Аяқтау мүмкін болмады. Файлдарды, бос орынды және рұқсаттарды тексеріңіз.</string>
+    <string name="catalog_forget">Каталогты өшіру</string>
+    <string name="linked_art">Сәйкес субтитрлерді, ән мәтіндерін, мұқабаларды немесе метадеректерді қосу. Ортақ файлдар орнында қалады.</string>
+    <string name="folder_twins">Қайталанатын қалталар</string>
+    <string name="twins_hint">Осы қалта мен ішкі қалталардағы файлдардың мазмұны мен жолдарын салыстырыңыз. Оқылмайтын қалталар мен бос қалта құрылымдары өткізіледі.</string>
+    <string name="flatten_here">Файлдарды бір қалтаға жинау</string>
+    <string name="flatten_hint">Барлық көрінетін файлдарды бір қалтаға көшіріңіз. Бастамас бұрын қайталанатын атауларды тексеріңіз. Түпнұсқалар орнында қалады.</string>
+    <string name="templates">Қалта үлгілері</string>
+    <string name="template_paths">Әр жолға бір салыстырмалы жол жазыңыз. Қалта жолдарын / таңбасымен аяқтап, жасалатын бос файлдардың атауларын енгізіңіз.</string>
+    <string name="template_name">Үлгі атауы</string>
+    <string name="template_title">Жаңа қалтаның атауы</string>
+    <string name="template_save">Үлгіні сақтау</string>
+    <string name="template_tree">Файлдар мен қалталар</string>
+    <string name="clips_title">Алмасу буферінің тарихы</string>
+    <string name="clips_info">FenoX көшірілген жолдар мен таңдалған файлдар тізімдерін 24 сағат сақтайды. Ұзағырақ сақтау үшін бекітіңіз. Қиып алынған элементті қалпына келтіргенде әрқашан көшірме жасалады.</string>
+    <string name="clips_enable">Көшірмелерді есте сақтау</string>
+    <string name="project_title">Қалтада табу және ауыстыру</string>
+    <string name="project_links">Жұмыс істемейтін сілтемелерді түзету</string>
+    <string name="project_help">Көлемі 2 МБ-қа дейінгі UTF-8 файлдарындағы өзгерістерді қарап шығыңыз. Түпнұсқалар себетке жіберіледі, оларды әрекеттер тарихынан қалпына келтіруге болады.</string>
+    <string name="project_regex">Тұрақты өрнек</string>
+    <string name="project_case">Бас және кіші әріпті ажырату</string>
+    <string name="project_unique">Осы қалтада бір ғана сәйкестігі бар сілтемелерді түзетуге болады. Файлды алып тастау үшін оны түртіңіз.</string>
+    <string name="project_save">Таңдалған өзгерістерді қолдану</string>
+    <string name="project_extension">Файл кеңейтімдері</string>
+    <string name="project_preview">Файлды қосу не алып тастау үшін оны түртіңіз.</string>
+</resources>

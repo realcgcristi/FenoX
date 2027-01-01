@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK faylini tekshirish</string>
+  <string name="apk_error">Bu APK faylini oʻqib boʻlmadi.</string>
+  <string name="apk_permissions">Soʻralgan ruxsatlar</string>
+  <string name="apk_added">Yangi ruxsatlar</string>
+  <string name="apk_signers">Imzolash sertifikatlari</string>
+  <string name="apk_same">Imzolovchilar oʻrnatilgan ilovaniki bilan bir xil</string>
+  <string name="apk_distinct">Imzolovchilar oʻrnatilgan ilovanikidan farq qiladi</string>
+  <string name="apk_rotation">Bitta imzolash tarixidagi turli sertifikatlar</string>
+  <string name="apk_missing">Oʻrnatilgan versiya topilmadi</string>
+  <string name="apk_no_native">Mahalliy kutubxonalar yoʻq</string>
+</resources>

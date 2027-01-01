@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Inspeccionar o APK</string>
+  <string name="apk_error">Non se puido ler este APK.</string>
+  <string name="apk_permissions">Permisos solicitados</string>
+  <string name="apk_added">Novos permisos</string>
+  <string name="apk_signers">Certificados de sinatura</string>
+  <string name="apk_same">Os asinantes coinciden cos da aplicación instalada</string>
+  <string name="apk_distinct">Os asinantes son distintos dos da aplicación instalada</string>
+  <string name="apk_rotation">Certificados diferentes no mesmo historial de sinaturas</string>
+  <string name="apk_missing">Non se atopou ningunha versión instalada</string>
+  <string name="apk_no_native">Sen bibliotecas nativas</string>
+</resources>

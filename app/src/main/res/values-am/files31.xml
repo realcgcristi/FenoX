@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ከመስመር ውጭ የሚሠራ የድራይቭ ካታሎግ</string>
+    <string name="catalog_help">ግንኙነቱ ከተቋረጠ በኋላም ለመፈለግ እንዲችሉ የሚታዩ ፋይሎችን ስምና መጠን በዚህ መሣሪያ ላይ ያስቀምጡ። የአውታረ መረብ አቃፊ እዚህ ለመጨመር ይክፈቱት።</string>
+    <string name="catalog_update">የዚህን ድራይቭ ካታሎግ ፍጠር</string>
+    <string name="action_problem">ማጠናቀቅ አልተቻለም። ፋይሎቹን፣ ነፃ ቦታውንና ፈቃዶቹን ይፈትሹ።</string>
+    <string name="catalog_forget">ካታሎጉን አስወግድ</string>
+    <string name="linked_art">ተዛማጅ የትርጉም ጽሑፎችን፣ የዘፈን ግጥሞችን፣ የሽፋን ሥዕሎችን ወይም ሜታዳታን ያካትቱ። የጋራ ፋይሎች በቦታቸው ይቆያሉ።</string>
+    <string name="folder_twins">የተደጋገሙ አቃፊዎች</string>
+    <string name="twins_hint">በዚህ አቃፊና በንዑስ አቃፊዎቹ ያሉትን የፋይል ይዘቶችና ዱካዎች ያወዳድሩ። ሊነበቡ የማይችሉ አቃፊዎችና ፋይል የሌላቸው ቅርንጫፎች ይዘለላሉ።</string>
+    <string name="flatten_here">ፋይሎችን በአንድ አቃፊ ሰብስብ</string>
+    <string name="flatten_hint">የሚታዩትን ፋይሎች በሙሉ ወደ አንድ አቃፊ ይቅዱ። ከመጀመርዎ በፊት የተደጋገሙ ስሞችን ይፈትሹ። ዋናዎቹ ፋይሎች በቦታቸው ይቆያሉ።</string>
+    <string name="templates">የአቃፊ አብነቶች</string>
+    <string name="template_paths">በእያንዳንዱ መስመር አንድ አንጻራዊ ዱካ ያስገቡ። የአቃፊ ዱካዎችን በ / ይጨርሱ። ለመጀመሪያ ጊዜ ባዶ ፋይሎችን ለመፍጠር የፋይል ስሞችን ያስገቡ።</string>
+    <string name="template_name">የአብነት ስም</string>
+    <string name="template_title">የአዲስ አቃፊ ስም</string>
+    <string name="template_save">አብነቱን አስቀምጥ</string>
+    <string name="template_tree">ፋይሎችና አቃፊዎች</string>
+    <string name="clips_title">የቅንጥብ ሰሌዳ ታሪክ</string>
+    <string name="clips_info">FenoX የተቀዱ ዱካዎችንና የፋይል ምርጫዎችን ለ24 ሰዓታት ያቆያል። ለረጅም ጊዜ ለማቆየት ይሰኩ። የተቆረጠን ንጥል መመለስ ሁልጊዜ ቅጂ ይፈጥራል።</string>
+    <string name="clips_enable">የተቀዱ ንጥሎችን አስታውስ</string>
+    <string name="project_title">በአቃፊ ውስጥ ፈልግና ተካ</string>
+    <string name="project_links">የተበላሹ አገናኞችን ጠግን</string>
+    <string name="project_help">እስከ 2 ሜባ በሚደርሱ የUTF-8 ፋይሎች ላይ የተደረጉ ለውጦችን ይገምግሙ። ዋናዎቹ ፋይሎች ወደ መጣያ ይሄዳሉ። ከመቀልበሻ ታሪክ ሊመለሱ ይችላሉ።</string>
+    <string name="project_regex">መደበኛ አገላለጽ</string>
+    <string name="project_case">አቢይና ንዑስ ፊደላትን ለይ</string>
+    <string name="project_unique">በዚህ አቃፊ ውስጥ አንድ ተዛማጅ ብቻ ያላቸው አገናኞች ብቻ ሊጠገኑ ይችላሉ። ፋይል ለማስቀረት መታ ያድርጉት።</string>
+    <string name="project_save">የተመረጡ ለውጦችን ተግብር</string>
+    <string name="project_extension">የፋይል ቅጥያዎች</string>
+    <string name="project_preview">ፋይል ለማካተት ወይም ለማስቀረት መታ ያድርጉት።</string>
+</resources>

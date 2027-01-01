@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Offline-Laufwerkskatalog</string>
+    <string name="catalog_help">Speichere Namen und Größen sichtbarer Dateien auf diesem Gerät, um sie auch nach dem Trennen zu finden. Öffne einen Netzwerkordner, um ihn hier hinzuzufügen.</string>
+    <string name="catalog_update">Laufwerk katalogisieren</string>
+    <string name="action_problem">Vorgang fehlgeschlagen. Prüfe Dateien, freien Speicherplatz und Berechtigungen.</string>
+    <string name="catalog_forget">Katalog entfernen</string>
+    <string name="linked_art">Passende Untertitel, Liedtexte, Cover oder Metadaten einbeziehen. Gemeinsam genutzte Dateien bleiben am ursprünglichen Ort.</string>
+    <string name="folder_twins">Doppelte Ordner</string>
+    <string name="twins_hint">Vergleiche Dateiinhalte und Pfade in diesem Ordner und seinen Unterordnern. Nicht lesbare Ordner und leere Verzeichnisbäume werden übersprungen.</string>
+    <string name="flatten_here">Dateien in einem Ordner sammeln</string>
+    <string name="flatten_hint">Kopiere alle sichtbaren Dateien in einen Ordner. Prüfe doppelte Namen vor dem Start. Die Originale bleiben am ursprünglichen Ort.</string>
+    <string name="templates">Ordnervorlagen</string>
+    <string name="template_paths">Ein relativer Pfad pro Zeile. Beende Ordnerpfade mit / und gib Dateinamen für leere Dateien an.</string>
+    <string name="template_name">Vorlagenname</string>
+    <string name="template_title">Name des neuen Ordners</string>
+    <string name="template_save">Vorlage speichern</string>
+    <string name="template_tree">Dateien und Ordner</string>
+    <string name="clips_title">Verlauf der Zwischenablage</string>
+    <string name="clips_info">FenoX speichert kopierte Pfade und ausgewählte Dateien 24 Stunden lang. Hefte Einträge an, um sie länger zu behalten. Beim Wiederherstellen ausgeschnittener Elemente wird immer eine Kopie erstellt.</string>
+    <string name="clips_enable">Kopien merken</string>
+    <string name="project_title">Im Ordner suchen und ersetzen</string>
+    <string name="project_links">Defekte Verknüpfungen reparieren</string>
+    <string name="project_help">Prüfe Änderungen an UTF-8-Dateien bis 2 MB. Die Originale landen im Papierkorb und lassen sich über den Änderungsverlauf wiederherstellen.</string>
+    <string name="project_regex">Regulärer Ausdruck</string>
+    <string name="project_case">Groß- und Kleinschreibung beachten</string>
+    <string name="project_unique">Nur Verknüpfungen mit einem eindeutigen Treffer in diesem Ordner lassen sich reparieren. Tippe auf eine Datei, um sie auszuschließen.</string>
+    <string name="project_save">Ausgewählte Änderungen anwenden</string>
+    <string name="project_extension">Dateiendungen</string>
+    <string name="project_preview">Tippe auf eine Datei, um sie ein- oder auszuschließen.</string>
+</resources>

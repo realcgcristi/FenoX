@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ഫയലിന്റെ പേര് പിന്തുണയ്ക്കുന്നില്ല</string>
+    <string name="copy_case">പേരുകളിൽ വലിയക്ഷരങ്ങളും ചെറിയക്ഷരങ്ങളും മാത്രമാണ് വ്യത്യാസം</string>
+    <string name="copy_fat">4 GiB അല്ലെങ്കിൽ അതിൽ കൂടുതലുള്ള ഫയലുകൾ FAT32-ൽ സൂക്ഷിക്കാനാവില്ല</string>
+    <string name="transfer_limit">വേഗപരിധി</string>
+    <string name="transfer_unlimited">പരിധിയില്ല</string>
+    <string name="transfer_parallel">രണ്ട് സ്വതന്ത്ര ഫയലുകൾ ഒരേസമയം പകർത്തുക</string>
+    <string name="transfer_scheduled">സമയം നിശ്ചയിച്ച പകർപ്പുകൾ</string>
+    <string name="transfer_last">അവസാനമായി പ്രവർത്തിപ്പിക്കുക</string>
+</resources>

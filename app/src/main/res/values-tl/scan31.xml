@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Mga tool sa pag-scan</string>
+  <string name="scan_stitch">Pagdugtungin ang mga screenshot</string>
+  <string name="scan_overlap">Hanapin ang magkakapatong na bahagi</string>
+  <string name="scan_rename">Palitan ang pangalan batay sa teksto</string>
+  <string name="pdf_blank">Hatiin sa mga blangkong pahina</string>
+  <string name="pdf_qr">Magsimula ng bagong file sa bawat QR code</string>
+  <string name="pdf_keep_blanks">Panatilihin ang mga blangkong pahina</string>
+</resources>

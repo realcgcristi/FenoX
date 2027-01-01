@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Médiaeszközök</string>
+  <string name="audio_similar">Hasonló hangfelvételek</string>
+  <string name="audio_listen">Mielőtt a kukába helyeznél egy példányt, hasonlítsd össze a felvételeket.</string>
+  <string name="audio_convert">Hang átalakítása</string>
+  <string name="audio_trim">Csend levágása az elejéről és a végéről</string>
+  <string name="audio_keep">Címkék és borítókép megtartása</string>
+  <string name="audio_lists">Lejátszási listák</string>
+  <string name="audio_repair">Hiányzó számok hivatkozásainak javítása</string>
+  <string name="audio_relative">Relatív elérési utak használata</string>
+  <string name="video_storyboard">Képes forgatókönyv</string>
+  <string name="clip_add">Klip hozzáadása</string>
+  <string name="clip_join">Klipek egyesítése</string>
+</resources>

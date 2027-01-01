@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">メディアツール</string>
+  <string name="audio_similar">似ている音声</string>
+  <string name="audio_listen">コピーをごみ箱に移す前に、録音を聴き比べてください。</string>
+  <string name="audio_convert">音声を変換</string>
+  <string name="audio_trim">先頭と末尾の無音部分を削除</string>
+  <string name="audio_keep">タグとカバー画像を保持</string>
+  <string name="audio_lists">プレイリスト</string>
+  <string name="audio_repair">見つからない曲のリンクを修復</string>
+  <string name="audio_relative">相対パスを使用</string>
+  <string name="video_storyboard">ストーリーボード</string>
+  <string name="clip_add">クリップを追加</string>
+  <string name="clip_join">クリップを結合</string>
+</resources>

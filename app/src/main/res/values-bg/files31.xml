@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Офлайн каталог на дисковете</string>
+    <string name="catalog_help">Запазете имената и размерите на видимите файлове на това устройство, за да ги търсите и след прекъсване на връзката. Отворете мрежова папка, за да я добавите тук.</string>
+    <string name="catalog_update">Създаване на каталог на диска</string>
+    <string name="action_problem">Операцията не завърши. Проверете файловете, свободното място и разрешенията.</string>
+    <string name="catalog_forget">Премахване на каталога</string>
+    <string name="linked_art">Включете съответните субтитри, текстове на песни, обложки или метаданни. Споделените файлове остават на място.</string>
+    <string name="folder_twins">Дублирани папки</string>
+    <string name="twins_hint">Сравнете съдържанието и пътищата на файловете в тази папка и подпапките ѝ. Нечетимите папки и празните структури се пропускат.</string>
+    <string name="flatten_here">Събиране на файловете в една папка</string>
+    <string name="flatten_hint">Копирайте всички видими файлове в една папка. Преди да започнете, проверете за еднакви имена. Оригиналите остават на място.</string>
+    <string name="templates">Шаблони за папки</string>
+    <string name="template_paths">По един относителен път на ред. Завършвайте пътищата за папки с / и въведете имената на празните файлове за създаване.</string>
+    <string name="template_name">Име на шаблона</string>
+    <string name="template_title">Име на новата папка</string>
+    <string name="template_save">Запазване на шаблона</string>
+    <string name="template_tree">Файлове и папки</string>
+    <string name="clips_title">История на клипборда</string>
+    <string name="clips_info">FenoX пази копираните пътища и списъците с избрани файлове за 24 часа. Фиксирайте ги, за да ги запазите по-дълго. Възстановяването на изрязан елемент винаги създава копие.</string>
+    <string name="clips_enable">Запомняне на копията</string>
+    <string name="project_title">Търсене и замяна в папката</string>
+    <string name="project_links">Поправяне на неработещи връзки</string>
+    <string name="project_help">Прегледайте промените във файлове с кодировка UTF-8 до 2 МБ. Оригиналите се местят в кошчето и могат да се възстановят от историята на отмените.</string>
+    <string name="project_regex">Регулярен израз</string>
+    <string name="project_case">Разлика между главни и малки букви</string>
+    <string name="project_unique">Могат да се поправят само връзки с едно съвпадение в тази папка. Докоснете файл, за да го изключите.</string>
+    <string name="project_save">Прилагане на избраните промени</string>
+    <string name="project_extension">Файлови разширения</string>
+    <string name="project_preview">Докоснете файл, за да го включите или изключите.</string>
+</resources>

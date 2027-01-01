@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">የፋይሉ ስም አይደገፍም</string>
+    <string name="copy_case">ስሞቹ የሚለያዩት በአቢይና በንዑስ ፊደላት ብቻ ነው</string>
+    <string name="copy_fat">FAT32 መጠናቸው 4 GiB ወይም ከዚያ በላይ የሆኑ ፋይሎችን ማስቀመጥ አይችልም</string>
+    <string name="transfer_limit">የፍጥነት ገደብ</string>
+    <string name="transfer_unlimited">ያልተገደበ</string>
+    <string name="transfer_parallel">ሁለት ገለልተኛ ፋይሎችን በአንድ ጊዜ ቅዳ</string>
+    <string name="transfer_scheduled">የመቅዳት ጊዜ የተያዘላቸው ስራዎች</string>
+    <string name="transfer_last">መጨረሻ ላይ አሂድ</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">ابزارهای اسکن</string>
+  <string name="scan_stitch">چسباندن نماگرفت‌ها به هم</string>
+  <string name="scan_overlap">یافتن بخش‌های هم‌پوشان</string>
+  <string name="scan_rename">تغییر نام بر اساس متن</string>
+  <string name="pdf_blank">جداسازی در صفحه‌های خالی</string>
+  <string name="pdf_qr">شروع پرونده‌ای تازه در هر کد QR</string>
+  <string name="pdf_keep_blanks">نگه‌داشتن صفحه‌های خالی</string>
+</resources>

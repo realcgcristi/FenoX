@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Skönnunarverkfæri</string>
+  <string name="scan_stitch">Skella skjámyndum saman</string>
+  <string name="scan_overlap">Finna skörun</string>
+  <string name="scan_rename">Endurnefna út frá texta</string>
+  <string name="pdf_blank">Skipta við auðar síður</string>
+  <string name="pdf_qr">Hefja nýja skrá við hvern QR-kóða</string>
+  <string name="pdf_keep_blanks">Halda auðum síðum</string>
+</resources>

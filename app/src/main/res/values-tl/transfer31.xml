@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Hindi sinusuportahang pangalan ng file</string>
+    <string name="copy_case">Sa laki at liit lang ng mga titik nagkakaiba ang mga pangalan</string>
+    <string name="copy_fat">Hindi makakapag-imbak ang FAT32 ng mga file na 4 GiB o mas malaki</string>
+    <string name="transfer_limit">Limitasyon sa bilis</string>
+    <string name="transfer_unlimited">Walang limitasyon</string>
+    <string name="transfer_parallel">Kopyahin nang sabay ang dalawang magkahiwalay na file</string>
+    <string name="transfer_scheduled">Mga nakaiskedyul na pagkopya</string>
+    <string name="transfer_last">Patakbuhin sa huli</string>
+</resources>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Asemien offline-luettelo</string>
+    <string name="catalog_help">Tallenna näkyvien tiedostojen nimet ja koot tälle laitteelle, niin voit hakea niitä myös yhteyden katkaisun jälkeen. Lisää verkkokansio avaamalla se.</string>
+    <string name="catalog_update">Luetteloi tämä asema</string>
+    <string name="action_problem">Toimintoa ei voitu suorittaa. Tarkista tiedostot, vapaa tila ja käyttöoikeudet.</string>
+    <string name="catalog_forget">Unohda luettelo</string>
+    <string name="linked_art">Sisällytä vastaavat tekstitykset, sanoitukset, kansikuvat tai metatiedot. Jaetut tiedostot pysyvät paikoillaan.</string>
+    <string name="folder_twins">Kansioiden kaksoiskappaleet</string>
+    <string name="twins_hint">Vertaa tämän kansion ja sen alikansioiden tiedostojen sisältöä ja polkuja. Lukukelvottomat kansiot ja tyhjät kansiopuut ohitetaan.</string>
+    <string name="flatten_here">Kokoa tiedostot yhteen kansioon</string>
+    <string name="flatten_hint">Kopioi kaikki näkyvät tiedostot yhteen kansioon. Tarkista samannimiset tiedostot ennen aloittamista. Alkuperäiset jäävät paikoilleen.</string>
+    <string name="templates">Kansiomallit</string>
+    <string name="template_paths">Yksi suhteellinen polku riville. Päätä kansiopolut merkillä / ja anna luotavien tyhjien tiedostojen nimet.</string>
+    <string name="template_name">Mallin nimi</string>
+    <string name="template_title">Uuden kansion nimi</string>
+    <string name="template_save">Tallenna malli</string>
+    <string name="template_tree">Tiedostot ja kansiot</string>
+    <string name="clips_title">Leikepöydän historia</string>
+    <string name="clips_info">FenoX säilyttää kopioidut polut ja tiedostovalinnat 24 tuntia. Kiinnitä ne, jos haluat säilyttää ne pidempään. Leikatun kohteen palauttaminen luo aina kopion.</string>
+    <string name="clips_enable">Muista kopiot</string>
+    <string name="project_title">Etsi ja korvaa kansiossa</string>
+    <string name="project_links">Korjaa rikkinäiset linkit</string>
+    <string name="project_help">Tarkista enintään 2 Mt:n UTF-8-tiedostojen muutokset. Alkuperäiset siirretään roskakoriin, ja ne voi palauttaa kumoamishistoriasta.</string>
+    <string name="project_regex">Säännöllinen lauseke</string>
+    <string name="project_case">Huomioi kirjainkoko</string>
+    <string name="project_unique">Vain linkit, joille löytyy yksi vastine tästä kansiosta, voidaan korjata. Jätä tiedosto pois napauttamalla sitä.</string>
+    <string name="project_save">Käytä valittuja muutoksia</string>
+    <string name="project_extension">Tiedostopäätteet</string>
+    <string name="project_preview">Lisää tai poista tiedosto valinnasta napauttamalla sitä.</string>
+</resources>

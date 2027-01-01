@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">媒体工具</string>
+  <string name="audio_similar">相似音频</string>
+  <string name="audio_listen">将副本移至回收站前，请先比较录音。</string>
+  <string name="audio_convert">转换音频</string>
+  <string name="audio_trim">剪去首尾静音</string>
+  <string name="audio_keep">保留标签和封面</string>
+  <string name="audio_lists">播放列表</string>
+  <string name="audio_repair">修复丢失的曲目链接</string>
+  <string name="audio_relative">使用相对路径</string>
+  <string name="video_storyboard">分镜板</string>
+  <string name="clip_add">添加片段</string>
+  <string name="clip_join">合并片段</string>
+</resources>

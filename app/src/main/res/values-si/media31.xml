@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">මාධ්‍ය මෙවලම්</string>
+  <string name="audio_similar">සමාන ශ්‍රව්‍ය ගොනු</string>
+  <string name="audio_listen">පිටපතක් කුණු කූඩයට ගෙන යාමට පෙර පටිගත කිරීම් සසඳන්න.</string>
+  <string name="audio_convert">ශ්‍රව්‍ය පරිවර්තනය කරන්න</string>
+  <string name="audio_trim">මුල හා අග නිහඬ කොටස් කපන්න</string>
+  <string name="audio_keep">ටැග් සහ කවරයේ රූපය තබාගන්න</string>
+  <string name="audio_lists">ධාවන ලැයිස්තු</string>
+  <string name="audio_repair">අතුරුදන් ගීතවල සබැඳි නිවැරදි කරන්න</string>
+  <string name="audio_relative">සාපේක්ෂ මාර්ග භාවිත කරන්න</string>
+  <string name="video_storyboard">දර්ශන පුවරුව</string>
+  <string name="clip_add">ක්ලිපයක් එක් කරන්න</string>
+  <string name="clip_join">ක්ලිප් එක් කරන්න</string>
+</resources>

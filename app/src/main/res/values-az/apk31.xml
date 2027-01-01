@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK-nı yoxla</string>
+  <string name="apk_error">Bu APK faylını oxumaq mümkün olmadı.</string>
+  <string name="apk_permissions">Tələb olunan icazələr</string>
+  <string name="apk_added">Yeni icazələr</string>
+  <string name="apk_signers">İmzalama sertifikatları</string>
+  <string name="apk_same">İmzalayanlar quraşdırılmış tətbiqlə eynidir</string>
+  <string name="apk_distinct">İmzalayanlar quraşdırılmış tətbiqdəkilərdən fərqlidir</string>
+  <string name="apk_rotation">Eyni imza tarixçəsində fərqli sertifikatlar</string>
+  <string name="apk_missing">Quraşdırılmış versiya tapılmadı</string>
+  <string name="apk_no_native">Yerli kitabxana yoxdur</string>
+</resources>

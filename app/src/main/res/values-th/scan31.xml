@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">เครื่องมือสแกน</string>
+  <string name="scan_stitch">ต่อภาพหน้าจอ</string>
+  <string name="scan_overlap">หาส่วนที่ซ้อนกัน</string>
+  <string name="scan_rename">เปลี่ยนชื่อตามข้อความ</string>
+  <string name="pdf_blank">แยกเมื่อพบหน้าว่าง</string>
+  <string name="pdf_qr">เริ่มไฟล์ใหม่เมื่อพบรหัส QR แต่ละรหัส</string>
+  <string name="pdf_keep_blanks">เก็บหน้าว่างไว้</string>
+</resources>

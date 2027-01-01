@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Amathuluzi okuskena</string>
+  <string name="scan_stitch">Hlanganisa izithombe zesikrini</string>
+  <string name="scan_overlap">Thola izingxenye ezeqelanayo</string>
+  <string name="scan_rename">Qamba kabusha ngokombhalo</string>
+  <string name="pdf_blank">Hlukanisa emakhasini angenalutho</string>
+  <string name="pdf_qr">Qala ifayela elisha kukhodi ye-QR ngayinye</string>
+  <string name="pdf_keep_blanks">Gcina amakhasi angenalutho</string>
+</resources>

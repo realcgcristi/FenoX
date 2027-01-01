@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">שם הקובץ לא נתמך</string>
+    <string name="copy_case">השמות נבדלים רק באותיות גדולות וקטנות</string>
+    <string name="copy_fat">לא ניתן לאחסן ב־FAT32 קבצים בגודל 4 GiB ומעלה</string>
+    <string name="transfer_limit">מגבלת מהירות</string>
+    <string name="transfer_unlimited">ללא הגבלה</string>
+    <string name="transfer_parallel">העתקת שני קבצים בלתי תלויים בו־זמנית</string>
+    <string name="transfer_scheduled">העתקות מתוזמנות</string>
+    <string name="transfer_last">הפעלה בסוף</string>
+</resources>

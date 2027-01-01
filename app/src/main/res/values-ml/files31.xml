@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ഡ്രൈവുകളുടെ ഓഫ്‌ലൈൻ പട്ടിക</string>
+    <string name="catalog_help">കണക്ഷൻ വിച്ഛേദിച്ച ശേഷവും തിരയാൻ, കാണുന്ന ഫയലുകളുടെ പേരും വലുപ്പവും ഈ ഉപകരണത്തിൽ സംരക്ഷിക്കുക. നെറ്റ്‌വർക്ക് ഫോൾഡർ ഇവിടെ ചേർക്കാൻ അത് തുറക്കുക.</string>
+    <string name="catalog_update">ഈ ഡ്രൈവിന്റെ പട്ടിക തയ്യാറാക്കുക</string>
+    <string name="action_problem">പൂർത്തിയാക്കാനായില്ല. ഫയലുകൾ, ലഭ്യമായ ഇടം, അനുമതികൾ എന്നിവ പരിശോധിക്കുക.</string>
+    <string name="catalog_forget">പട്ടിക നീക്കം ചെയ്യുക</string>
+    <string name="linked_art">ചേരുന്ന സബ്‌ടൈറ്റിലുകൾ, ഗാനവരികൾ, കവർ ചിത്രങ്ങൾ അല്ലെങ്കിൽ മെറ്റാഡാറ്റ ഉൾപ്പെടുത്തുക. പങ്കിട്ട ഫയലുകൾ അതേ സ്ഥലത്ത് തുടരും.</string>
+    <string name="folder_twins">തനിപ്പകർപ്പായ ഫോൾഡറുകൾ</string>
+    <string name="twins_hint">ഈ ഫോൾഡറിലും ഇതിലെ ഉപഫോൾഡറുകളിലുമുള്ള ഫയലുകളുടെ ഉള്ളടക്കവും പാതകളും താരതമ്യം ചെയ്യുക. വായിക്കാനാകാത്ത ഫോൾഡറുകളും ഫയലുകളില്ലാത്ത ശാഖകളും ഒഴിവാക്കും.</string>
+    <string name="flatten_here">ഫയലുകൾ ഒരു ഫോൾഡറിൽ ഒന്നിപ്പിക്കുക</string>
+    <string name="flatten_hint">കാണുന്ന എല്ലാ ഫയലുകളും ഒരു ഫോൾഡറിലേക്ക് പകർത്തുക. തുടങ്ങും മുമ്പ് ആവർത്തിക്കുന്ന പേരുകൾ പരിശോധിക്കുക. യഥാർഥ ഫയലുകൾ അതേ സ്ഥലത്ത് തുടരും.</string>
+    <string name="templates">ഫോൾഡർ ടെംപ്ലേറ്റുകൾ</string>
+    <string name="template_paths">ഓരോ വരിയിലും ഓരോ ആപേക്ഷിക പാത നൽകുക. ഫോൾഡർ പാതകളുടെ അവസാനം / ചേർക്കുക. തുടക്കത്തിൽ ശൂന്യമായ ഫയലുകൾ സൃഷ്ടിക്കാൻ അവയുടെ പേരുകൾ നൽകുക.</string>
+    <string name="template_name">ടെംപ്ലേറ്റിന്റെ പേര്</string>
+    <string name="template_title">പുതിയ ഫോൾഡറിന്റെ പേര്</string>
+    <string name="template_save">ടെംപ്ലേറ്റ് സംരക്ഷിക്കുക</string>
+    <string name="template_tree">ഫയലുകളും ഫോൾഡറുകളും</string>
+    <string name="clips_title">ക്ലിപ്പ്ബോർഡ് ചരിത്രം</string>
+    <string name="clips_info">പകർത്തിയ പാതകളും തിരഞ്ഞെടുത്ത ഫയലുകളുടെ പട്ടികയും FenoX 24 മണിക്കൂർ സൂക്ഷിക്കും. കൂടുതൽ കാലം സൂക്ഷിക്കാൻ പിൻ ചെയ്യുക. കട്ട് ചെയ്ത ഇനം പുനഃസ്ഥാപിക്കുമ്പോൾ എപ്പോഴും ഒരു പകർപ്പ് ഉണ്ടാക്കും.</string>
+    <string name="clips_enable">പകർത്തിയ ഇനങ്ങൾ ഓർത്തുവയ്ക്കുക</string>
+    <string name="project_title">ഫോൾഡറിൽ കണ്ടെത്തി മാറ്റുക</string>
+    <string name="project_links">പ്രവർത്തിക്കാത്ത ലിങ്കുകൾ ശരിയാക്കുക</string>
+    <string name="project_help">2 MB വരെയുള്ള UTF-8 ഫയലുകളിലെ മാറ്റങ്ങൾ പരിശോധിക്കുക. യഥാർഥ ഫയലുകൾ ട്രാഷിലേക്ക് നീക്കും. പ്രവർത്തന ചരിത്രത്തിൽ നിന്ന് അവ പുനഃസ്ഥാപിക്കാം.</string>
+    <string name="project_regex">റെഗുലർ എക്‌സ്‌പ്രഷൻ</string>
+    <string name="project_case">വലിയക്ഷരവും ചെറിയക്ഷരവും വേർതിരിക്കുക</string>
+    <string name="project_unique">ഈ ഫോൾഡറിൽ ഒരു പൊരുത്തം മാത്രമുള്ള ലിങ്കുകളേ ശരിയാക്കാനാകൂ. ഫയൽ ഒഴിവാക്കാൻ അതിൽ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="project_save">തിരഞ്ഞെടുത്ത മാറ്റങ്ങൾ പ്രയോഗിക്കുക</string>
+    <string name="project_extension">ഫയൽ എക്സ്റ്റൻഷനുകൾ</string>
+    <string name="project_preview">ഫയൽ ഉൾപ്പെടുത്താനോ ഒഴിവാക്കാനോ അതിൽ ടാപ്പ് ചെയ്യുക.</string>
+</resources>

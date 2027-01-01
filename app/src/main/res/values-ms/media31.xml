@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Alat media</string>
+  <string name="audio_similar">Audio serupa</string>
+  <string name="audio_listen">Bandingkan rakaman sebelum mengalihkan salinan ke Sampah.</string>
+  <string name="audio_convert">Tukar format audio</string>
+  <string name="audio_trim">Pangkas bahagian senyap pada awal dan akhir</string>
+  <string name="audio_keep">Kekalkan teg dan gambar kulit</string>
+  <string name="audio_lists">Senarai main</string>
+  <string name="audio_repair">Baiki pautan lagu yang hilang</string>
+  <string name="audio_relative">Gunakan laluan relatif</string>
+  <string name="video_storyboard">Papan cerita</string>
+  <string name="clip_add">Tambah klip</string>
+  <string name="clip_join">Gabungkan klip</string>
+</resources>

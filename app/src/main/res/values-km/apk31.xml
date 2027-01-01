@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">ពិនិត្យ APK</string>
+  <string name="apk_error">មិនអាចអានឯកសារ APK នេះបានទេ។</string>
+  <string name="apk_permissions">សិទ្ធិដែលបានស្នើ</string>
+  <string name="apk_added">សិទ្ធិថ្មី</string>
+  <string name="apk_signers">វិញ្ញាបនបត្រចុះហត្ថលេខា</string>
+  <string name="apk_same">អ្នកចុះហត្ថលេខាដូចគ្នានឹងកម្មវិធីដែលបានដំឡើង</string>
+  <string name="apk_distinct">អ្នកចុះហត្ថលេខាខុសពីកម្មវិធីដែលបានដំឡើង</string>
+  <string name="apk_rotation">វិញ្ញាបនបត្រផ្សេងគ្នាក្នុងប្រវត្តិចុះហត្ថលេខាតែមួយ</string>
+  <string name="apk_missing">រកមិនឃើញកំណែដែលបានដំឡើងទេ</string>
+  <string name="apk_no_native">គ្មានបណ្ណាល័យដើម</string>
+</resources>

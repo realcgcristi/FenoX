@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Katalog pemacu luar talian</string>
+    <string name="catalog_help">Simpan nama dan saiz fail yang kelihatan pada peranti ini untuk membuat carian walaupun pemacu telah diputuskan sambungan. Buka folder rangkaian untuk menambahkannya di sini.</string>
+    <string name="catalog_update">Buat katalog pemacu ini</string>
+    <string name="action_problem">Tidak dapat diselesaikan. Semak fail, ruang kosong dan kebenaran.</string>
+    <string name="catalog_forget">Lupakan katalog</string>
+    <string name="linked_art">Sertakan sari kata, lirik, kulit album atau metadata yang sepadan. Fail yang dikongsi kekal di tempat asal.</string>
+    <string name="folder_twins">Folder pendua</string>
+    <string name="twins_hint">Bandingkan kandungan dan laluan fail dalam folder ini dan subfoldernya. Folder yang tidak boleh dibaca serta struktur folder kosong dilangkau.</string>
+    <string name="flatten_here">Kumpulkan fail dalam satu folder</string>
+    <string name="flatten_hint">Salin semua fail yang kelihatan ke satu folder. Semak nama pendua sebelum bermula. Fail asal kekal di tempatnya.</string>
+    <string name="templates">Templat folder</string>
+    <string name="template_paths">Satu laluan relatif setiap baris. Akhiri laluan folder dengan / dan masukkan nama fail kosong yang akan dibuat.</string>
+    <string name="template_name">Nama templat</string>
+    <string name="template_title">Nama folder baharu</string>
+    <string name="template_save">Simpan templat</string>
+    <string name="template_tree">Fail dan folder</string>
+    <string name="clips_title">Sejarah papan keratan</string>
+    <string name="clips_info">FenoX menyimpan laluan yang disalin dan pilihan fail selama 24 jam. Sematkan item untuk menyimpannya lebih lama. Pemulihan item yang dipotong sentiasa membuat salinan.</string>
+    <string name="clips_enable">Ingat salinan</string>
+    <string name="project_title">Cari dan ganti dalam folder</string>
+    <string name="project_links">Baiki pautan rosak</string>
+    <string name="project_help">Semak perubahan pada fail UTF-8 sehingga 2 MB. Fail asal dialihkan ke Sampah dan boleh dipulihkan daripada Sejarah buat asal.</string>
+    <string name="project_regex">Ungkapan nalar</string>
+    <string name="project_case">Padankan huruf besar dan kecil</string>
+    <string name="project_unique">Hanya pautan dengan satu padanan dalam folder ini boleh dibaiki. Ketik fail untuk mengecualikannya.</string>
+    <string name="project_save">Gunakan perubahan dipilih</string>
+    <string name="project_extension">Sambungan fail</string>
+    <string name="project_preview">Ketik fail untuk menyertakan atau mengecualikannya.</string>
+</resources>

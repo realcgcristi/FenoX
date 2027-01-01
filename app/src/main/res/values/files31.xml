@@ -1,0 +1,30 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="drive_catalog">Offline drive catalog</string>
+    <string name="catalog_help">Save visible file names and sizes on this device to search later, even after disconnecting. Open a network folder to add it here.</string>
+    <string name="catalog_update">Catalog this drive</string>
+    <string name="action_problem">Couldn’t finish. Check the files, free space and permissions.</string>
+    <string name="catalog_forget">Forget catalog</string>
+    <string name="linked_art">Include matching subtitles, lyrics, artwork or metadata. Shared files stay in place.</string>
+    <string name="folder_twins">Duplicate folders</string>
+    <string name="twins_hint">Compare file contents and paths below this folder. Unreadable folders and empty trees are skipped.</string>
+    <string name="flatten_here">Flatten folders</string>
+    <string name="flatten_hint">Copy all visible files to one folder. Review duplicate names before starting. Originals stay in place.</string>
+    <string name="templates">Folder templates</string>
+    <string name="template_paths">One relative path per line. End folders with / and use file names for empty starter files.</string>
+    <string name="template_name">Template name</string>
+    <string name="template_title">New folder name</string>
+    <string name="template_save">Save template</string>
+    <string name="template_tree">Files and folders</string>
+    <string name="clips_title">Clipboard history</string>
+    <string name="clips_info">FenoX keeps copied paths and file selections for 24 hours. Pin to keep longer. Restoring a cut always makes a copy.</string>
+    <string name="clips_enable">Remember copies</string>
+    <string name="project_title">Find and replace in folder</string>
+    <string name="project_links">Repair broken links</string>
+    <string name="project_help">Review changes to UTF-8 files up to 2 MB. Originals go to Trash and can be restored from Undo history.</string>
+    <string name="project_regex">Regular expression</string>
+    <string name="project_case">Match case</string>
+    <string name="project_unique">Only unique matches in this folder can be repaired. Tap a file to exclude it.</string>
+    <string name="project_save">Apply selected changes</string>
+    <string name="project_extension">File extensions</string>
+    <string name="project_preview">Tap a file to include or exclude it.</string>
+</resources>

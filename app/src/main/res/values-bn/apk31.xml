@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK পরীক্ষা করুন</string>
+  <string name="apk_error">এই APK পড়া যায়নি।</string>
+  <string name="apk_permissions">যেসব অনুমতি চাওয়া হয়েছে</string>
+  <string name="apk_added">নতুন অনুমতি</string>
+  <string name="apk_signers">স্বাক্ষরের শংসাপত্র</string>
+  <string name="apk_same">স্বাক্ষরকারীরা ইনস্টল করা অ্যাপের স্বাক্ষরকারীদের সঙ্গে মেলে</string>
+  <string name="apk_distinct">স্বাক্ষরকারীরা ইনস্টল করা অ্যাপের স্বাক্ষরকারীদের থেকে আলাদা</string>
+  <string name="apk_rotation">একই স্বাক্ষরের ইতিহাসে ভিন্ন শংসাপত্র</string>
+  <string name="apk_missing">ইনস্টল করা কোনও ভার্সন পাওয়া যায়নি</string>
+  <string name="apk_no_native">কোনও নেটিভ লাইব্রেরি নেই</string>
+</resources>

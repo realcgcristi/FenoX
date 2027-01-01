@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Unitateen lineaz kanpoko katalogoa</string>
+    <string name="catalog_help">Gorde ikusgai dauden fitxategien izenak eta tamainak gailu honetan, unitatea deskonektatu ondoren ere bilatu ahal izateko. Ireki sareko karpeta bat hemen gehitzeko.</string>
+    <string name="catalog_update">Katalogatu unitate hau</string>
+    <string name="action_problem">Ezin izan da amaitu. Egiaztatu fitxategiak, leku librea eta baimenak.</string>
+    <string name="catalog_forget">Ahaztu katalogoa</string>
+    <string name="linked_art">Sartu dagozkien azpitituluak, abestien hitzak, azalak edo metadatuak. Partekatutako fitxategiak bere lekuan geratuko dira.</string>
+    <string name="folder_twins">Karpeta bikoiztuak</string>
+    <string name="twins_hint">Konparatu karpeta honetako eta azpikarpetetako fitxategien edukia eta bideak. Karpeta irakurtezinak eta zuhaitz hutsak baztertuko dira.</string>
+    <string name="flatten_here">Bildu fitxategiak karpeta batean</string>
+    <string name="flatten_hint">Kopiatu ikusgai dauden fitxategi guztiak karpeta bakar batean. Berrikusi errepikatutako izenak hasi aurretik. Jatorrizkoak bere lekuan geratuko dira.</string>
+    <string name="templates">Karpeta-txantiloiak</string>
+    <string name="template_paths">Bide erlatibo bana lerroko. Amaitu karpeten bideak / ikurrarekin eta idatzi sortu nahi dituzun fitxategi hutsen izenak.</string>
+    <string name="template_name">Txantiloiaren izena</string>
+    <string name="template_title">Karpeta berriaren izena</string>
+    <string name="template_save">Gorde txantiloia</string>
+    <string name="template_tree">Fitxategiak eta karpetak</string>
+    <string name="clips_title">Arbelaren historia</string>
+    <string name="clips_info">FenoX-ek 24 orduz gordetzen ditu kopiatutako bideak eta fitxategi-hautapenak. Ainguratu luzaroago gordetzeko. Ebakitako elementu bat leheneratzean beti sortzen da kopia bat.</string>
+    <string name="clips_enable">Gogoratu kopiak</string>
+    <string name="project_title">Bilatu eta ordeztu karpetan</string>
+    <string name="project_links">Konpondu hautsitako estekak</string>
+    <string name="project_help">Berrikusi gehienez 2 MB-ko UTF-8 fitxategietako aldaketak. Jatorrizkoak zakarrontzira joango dira eta aldaketak desegiteko historiatik lehenera daitezke.</string>
+    <string name="project_regex">Adierazpen erregularra</string>
+    <string name="project_case">Bereizi maiuskulak eta minuskulak</string>
+    <string name="project_unique">Karpeta honetan bat-etortze bakarra duten estekak soilik konpon daitezke. Sakatu fitxategi bat baztertzeko.</string>
+    <string name="project_save">Aplikatu hautatutako aldaketak</string>
+    <string name="project_extension">Fitxategi-luzapenak</string>
+    <string name="project_preview">Sakatu fitxategi bat sartzeko edo baztertzeko.</string>
+</resources>

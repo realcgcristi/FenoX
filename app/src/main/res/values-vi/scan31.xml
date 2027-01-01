@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Công cụ quét</string>
+  <string name="scan_stitch">Ghép ảnh chụp màn hình</string>
+  <string name="scan_overlap">Tìm phần chồng lấp</string>
+  <string name="scan_rename">Đổi tên dựa trên văn bản</string>
+  <string name="pdf_blank">Tách tại các trang trống</string>
+  <string name="pdf_qr">Bắt đầu tệp mới tại mỗi mã QR</string>
+  <string name="pdf_keep_blanks">Giữ trang trống</string>
+</resources>

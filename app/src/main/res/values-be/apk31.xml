@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Праверыць APK</string>
+  <string name="apk_error">Не ўдалося прачытаць гэты APK.</string>
+  <string name="apk_permissions">Запытаныя дазволы</string>
+  <string name="apk_added">Новыя дазволы</string>
+  <string name="apk_signers">Сертыфікаты подпісу</string>
+  <string name="apk_same">Тыя ж падпісанты, што і ва ўсталяванай праграмы</string>
+  <string name="apk_distinct">Падпісанты адрозніваюцца ад падпісантаў усталяванай праграмы</string>
+  <string name="apk_rotation">Розныя сертыфікаты з адной гісторыі подпісаў</string>
+  <string name="apk_missing">Усталяваная версія не знойдзена</string>
+  <string name="apk_no_native">Няма натыўных бібліятэк</string>
+</resources>

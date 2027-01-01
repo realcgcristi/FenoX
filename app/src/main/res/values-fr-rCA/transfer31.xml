@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nom de fichier non pris en charge</string>
+    <string name="copy_case">Les noms ne diffèrent que par la casse</string>
+    <string name="copy_fat">FAT32 ne peut pas stocker de fichiers de 4 Gio ou plus</string>
+    <string name="transfer_limit">Limite de vitesse</string>
+    <string name="transfer_unlimited">Sans limite</string>
+    <string name="transfer_parallel">Copier deux fichiers indépendants à la fois</string>
+    <string name="transfer_scheduled">Copies planifiées</string>
+    <string name="transfer_last">Exécuter en dernier</string>
+</resources>

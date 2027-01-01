@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Файлдын аталышы колдоого алынбайт</string>
+    <string name="copy_case">Аталыштар баш жана кичине тамгалар менен гана айырмаланат</string>
+    <string name="copy_fat">FAT32 тутумуна көлөмү 4 GiB же андан чоң файлдарды сактоого болбойт</string>
+    <string name="transfer_limit">Ылдамдыктын чеги</string>
+    <string name="transfer_unlimited">Чексиз</string>
+    <string name="transfer_parallel">Эки көз карандысыз файлды бир убакта көчүрүү</string>
+    <string name="transfer_scheduled">Пландалган көчүрүүлөр</string>
+    <string name="transfer_last">Эң акырында иштетүү</string>
+</resources>

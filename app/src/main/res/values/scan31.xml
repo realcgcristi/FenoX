@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="scan_tools">Scan tools</string>
+  <string name="scan_stitch">Stitch screenshots</string>
+  <string name="scan_overlap">Find overlaps</string>
+  <string name="scan_rename">Rename from text</string>
+  <string name="pdf_blank">Split at blank pages</string>
+  <string name="pdf_qr">Start a file at each QR code</string>
+  <string name="pdf_keep_blanks">Keep blank pages</string>
+</resources>

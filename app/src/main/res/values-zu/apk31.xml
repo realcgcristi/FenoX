@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Hlola i-APK</string>
+  <string name="apk_error">Ayikwazanga ukufunda le APK.</string>
+  <string name="apk_permissions">Izimvume eziceliwe</string>
+  <string name="apk_added">Izimvume ezintsha</string>
+  <string name="apk_signers">Izitifiketi zokusayina</string>
+  <string name="apk_same">Abasayinile bayafana nabasayine uhlelo lokusebenza olufakiwe</string>
+  <string name="apk_distinct">Abasayinile bahlukile kwabasayine uhlelo lokusebenza olufakiwe</string>
+  <string name="apk_rotation">Izitifiketi ezahlukene emlandweni owodwa wokusayina</string>
+  <string name="apk_missing">Ayikho inguqulo efakiwe etholakele</string>
+  <string name="apk_no_native">Awekho amalabhulali omdabu</string>
+</resources>

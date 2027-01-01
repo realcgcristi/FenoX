@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Disklərin oflayn kataloqu</string>
+    <string name="catalog_help">Bağlantını kəsdikdən sonra da axtarış aparmaq üçün görünən faylların adlarını və ölçülərini bu cihazda saxlayın. Şəbəkə qovluğunu bura əlavə etmək üçün onu açın.</string>
+    <string name="catalog_update">Diskin kataloqunu yarat</string>
+    <string name="action_problem">Əməliyyat tamamlanmadı. Faylları, boş yeri və icazələri yoxlayın.</string>
+    <string name="catalog_forget">Kataloqu unut</string>
+    <string name="linked_art">Uyğun subtitrləri, mahnı sözlərini, üz qabıqlarını və ya metadatanı daxil et. Paylaşılan fayllar yerində qalır.</string>
+    <string name="folder_twins">Dublikat qovluqlar</string>
+    <string name="twins_hint">Bu qovluqdakı və alt qovluqlardakı faylların məzmununu və yollarını müqayisə edin. Oxunmayan qovluqlar və boş qovluq ağacları ötürülür.</string>
+    <string name="flatten_here">Faylları bir qovluğa topla</string>
+    <string name="flatten_hint">Bütün görünən faylları bir qovluğa kopyalayın. Başlamazdan əvvəl təkrarlanan adları yoxlayın. Orijinallar yerində qalır.</string>
+    <string name="templates">Qovluq şablonları</string>
+    <string name="template_paths">Hər sətirdə bir nisbi yol yazın. Qovluq yollarını / ilə bitirin və yaradılacaq boş faylların adlarını daxil edin.</string>
+    <string name="template_name">Şablonun adı</string>
+    <string name="template_title">Yeni qovluğun adı</string>
+    <string name="template_save">Şablonu saxla</string>
+    <string name="template_tree">Fayllar və qovluqlar</string>
+    <string name="clips_title">Mübadilə buferinin tarixçəsi</string>
+    <string name="clips_info">FenoX kopyalanmış yolları və fayl seçimlərini 24 saat saxlayır. Daha uzun müddət saxlamaq üçün bərkidin. Kəsilmiş elementi bərpa edəndə həmişə surət yaradılır.</string>
+    <string name="clips_enable">Surətləri yadda saxla</string>
+    <string name="project_title">Qovluqda tap və əvəz et</string>
+    <string name="project_links">İşləməyən keçidləri düzəlt</string>
+    <string name="project_help">Ölçüsü 2 MB-a qədər olan UTF-8 fayllarındakı dəyişikliklərə baxın. Orijinallar zibil qutusuna köçürülür və geri qaytarma tarixçəsindən bərpa edilə bilər.</string>
+    <string name="project_regex">Müntəzəm ifadə</string>
+    <string name="project_case">Böyük və kiçik hərfləri fərqləndir</string>
+    <string name="project_unique">Yalnız bu qovluqda bir uyğunluğu olan keçidlər düzəldilə bilər. Faylı istisna etmək üçün ona toxunun.</string>
+    <string name="project_save">Seçilmiş dəyişiklikləri tətbiq et</string>
+    <string name="project_extension">Fayl uzantıları</string>
+    <string name="project_preview">Faylı daxil etmək və ya istisna etmək üçün ona toxunun.</string>
+</resources>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Catálogo de unidades sin conexión</string>
+    <string name="catalog_help">Guarda en este dispositivo los nombres y tamaños de los archivos visibles para buscarlos incluso después de desconectarte. Abre una carpeta de red para añadirla aquí.</string>
+    <string name="catalog_update">Catalogar esta unidad</string>
+    <string name="action_problem">No se pudo completar la operación. Revisa los archivos, el espacio libre y los permisos.</string>
+    <string name="catalog_forget">Olvidar catálogo</string>
+    <string name="linked_art">Incluir subtítulos, letras, carátulas o metadatos asociados. Los archivos compartidos se quedan en su lugar.</string>
+    <string name="folder_twins">Carpetas duplicadas</string>
+    <string name="twins_hint">Compara el contenido y las rutas de los archivos de esta carpeta y sus subcarpetas. Se omiten las carpetas ilegibles y las estructuras sin archivos.</string>
+    <string name="flatten_here">Agrupar archivos en una carpeta</string>
+    <string name="flatten_hint">Copia todos los archivos visibles en una sola carpeta. Revisa los nombres duplicados antes de empezar. Los originales se quedan en su lugar.</string>
+    <string name="templates">Plantillas de carpetas</string>
+    <string name="template_paths">Una ruta relativa por línea. Termina las rutas de carpetas con / e indica los nombres de los archivos vacíos que quieras crear.</string>
+    <string name="template_name">Nombre de la plantilla</string>
+    <string name="template_title">Nombre de la nueva carpeta</string>
+    <string name="template_save">Guardar plantilla</string>
+    <string name="template_tree">Archivos y carpetas</string>
+    <string name="clips_title">Historial del portapapeles</string>
+    <string name="clips_info">FenoX guarda las rutas copiadas y las selecciones de archivos durante 24 horas. Fíjalas para conservarlas más tiempo. Restaurar un elemento cortado siempre crea una copia.</string>
+    <string name="clips_enable">Recordar copias</string>
+    <string name="project_title">Buscar y reemplazar en la carpeta</string>
+    <string name="project_links">Reparar enlaces rotos</string>
+    <string name="project_help">Revisa los cambios en archivos UTF-8 de hasta 2 MB. Los originales se envían a la papelera y se pueden restaurar desde el historial para deshacer cambios.</string>
+    <string name="project_regex">Expresión regular</string>
+    <string name="project_case">Distinguir mayúsculas y minúsculas</string>
+    <string name="project_unique">Solo se pueden reparar enlaces con una única coincidencia en esta carpeta. Toca un archivo para excluirlo.</string>
+    <string name="project_save">Aplicar cambios seleccionados</string>
+    <string name="project_extension">Extensiones de archivo</string>
+    <string name="project_preview">Toca un archivo para incluirlo o excluirlo.</string>
+</resources>

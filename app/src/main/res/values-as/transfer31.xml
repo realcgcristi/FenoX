@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ফাইলৰ নাম সমৰ্থিত নহয়</string>
+    <string name="copy_case">নামবোৰৰ পাৰ্থক্য কেৱল ডাঙৰ আৰু সৰু আখৰত</string>
+    <string name="copy_fat">FAT32-ত 4 GiB বা তাতকৈ ডাঙৰ ফাইল ৰাখিব নোৱাৰি</string>
+    <string name="transfer_limit">গতিৰ সীমা</string>
+    <string name="transfer_unlimited">সীমাহীন</string>
+    <string name="transfer_parallel">একে সময়তে দুটা স্বতন্ত্ৰ ফাইল কপি কৰক</string>
+    <string name="transfer_scheduled">সময় নিৰ্ধাৰণ কৰা কপি</string>
+    <string name="transfer_last">শেষত চলাওক</string>
+</resources>

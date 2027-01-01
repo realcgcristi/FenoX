@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">קטלוג כוננים לא מקוון</string>
+    <string name="catalog_help">אפשר לשמור במכשיר את השמות והגדלים של הקבצים הגלויים כדי לחפש בהם בהמשך, גם אחרי הניתוק. כדי להוסיף לכאן תיקייה ברשת, יש לפתוח אותה.</string>
+    <string name="catalog_update">קטלוג הכונן הזה</string>
+    <string name="action_problem">לא ניתן להשלים את הפעולה. יש לבדוק את הקבצים, השטח הפנוי וההרשאות.</string>
+    <string name="catalog_forget">הסרת הקטלוג</string>
+    <string name="linked_art">כולל כתוביות, מילות שירים, תמונות עטיפה או מטא־נתונים תואמים. קבצים משותפים יישארו במקומם.</string>
+    <string name="folder_twins">תיקיות כפולות</string>
+    <string name="twins_hint">השוואת תוכן הקבצים והנתיבים בתיקייה הזו ובתיקיות המשנה שלה. המערכת מדלגת על תיקיות שאי אפשר לקרוא ועל עצי תיקיות ריקים.</string>
+    <string name="flatten_here">ריכוז קבצים בתיקייה אחת</string>
+    <string name="flatten_hint">כל הקבצים הגלויים יועתקו לתיקייה אחת. כדאי לבדוק שמות כפולים לפני שמתחילים. הקבצים המקוריים יישארו במקומם.</string>
+    <string name="templates">תבניות לתיקיות</string>
+    <string name="template_paths">יש להזין נתיב יחסי אחד בכל שורה. יש לסיים נתיבי תיקיות בסימן / ולהזין שמות קבצים כדי ליצור קבצים ריקים בתבנית.</string>
+    <string name="template_name">שם התבנית</string>
+    <string name="template_title">שם התיקייה החדשה</string>
+    <string name="template_save">שמירת התבנית</string>
+    <string name="template_tree">קבצים ותיקיות</string>
+    <string name="clips_title">היסטוריית הלוח</string>
+    <string name="clips_info">במשך 24 שעות FenoX שומר נתיבים שהועתקו ובחירות של קבצים. אפשר להצמיד פריטים כדי לשמור אותם לזמן ארוך יותר. שחזור פריט שנגזר תמיד יוצר עותק.</string>
+    <string name="clips_enable">שמירת פריטים שהועתקו</string>
+    <string name="project_title">חיפוש והחלפה בתיקייה</string>
+    <string name="project_links">תיקון קישורים שבורים</string>
+    <string name="project_help">אפשר לבדוק את השינויים בקובצי UTF-8 בגודל של עד 2 MB. קובצי המקור יעברו לאשפה וניתן יהיה לשחזר אותם מהיסטוריית הפעולות לביטול.</string>
+    <string name="project_regex">ביטוי רגולרי</string>
+    <string name="project_case">התאמת אותיות רישיות וקטנות</string>
+    <string name="project_unique">אפשר לתקן רק קישורים עם התאמה אחת בתיקייה הזו. יש להקיש על קובץ כדי להחריג אותו.</string>
+    <string name="project_save">החלת השינויים שנבחרו</string>
+    <string name="project_extension">סיומות קבצים</string>
+    <string name="project_preview">יש להקיש על קובץ כדי לכלול או להחריג אותו.</string>
+</resources>

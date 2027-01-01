@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK පරීක්ෂා කරන්න</string>
+  <string name="apk_error">මෙම APK ගොනුව කියවීමට නොහැකි විය.</string>
+  <string name="apk_permissions">ඉල්ලූ අවසර</string>
+  <string name="apk_added">නව අවසර</string>
+  <string name="apk_signers">අත්සන් සහතික</string>
+  <string name="apk_same">ස්ථාපිත යෙදුමට අත්සන් කළ අයම මෙයටත් අත්සන් කර ඇත</string>
+  <string name="apk_distinct">අත්සන් කළ අය ස්ථාපිත යෙදුමට අත්සන් කළ අයට වඩා වෙනස්ය</string>
+  <string name="apk_rotation">එකම අත්සන් ඉතිහාසයේ වෙනස් සහතික</string>
+  <string name="apk_missing">ස්ථාපිත අනුවාදයක් හමු නොවීය</string>
+  <string name="apk_no_native">ස්වදේශීය පුස්තකාල නැත</string>
+</resources>

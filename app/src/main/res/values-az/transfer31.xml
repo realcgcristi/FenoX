@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Fayl adı dəstəklənmir</string>
+    <string name="copy_case">Adlar yalnız böyük və kiçik hərflərlə fərqlənir</string>
+    <string name="copy_fat">FAT32 ölçüsü 4 GiB və daha böyük olan faylları saxlaya bilmir</string>
+    <string name="transfer_limit">Sürət həddi</string>
+    <string name="transfer_unlimited">Limitsiz</string>
+    <string name="transfer_parallel">İki müstəqil faylı eyni vaxtda kopyala</string>
+    <string name="transfer_scheduled">Planlaşdırılmış kopyalamalar</string>
+    <string name="transfer_last">Ən sonda icra et</string>
+</resources>

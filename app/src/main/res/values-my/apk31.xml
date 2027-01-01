@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK ကို စစ်ဆေးရန်</string>
+  <string name="apk_error">ဤ APK ကို ဖတ်၍မရပါ။</string>
+  <string name="apk_permissions">တောင်းထားသော ခွင့်ပြုချက်များ</string>
+  <string name="apk_added">ခွင့်ပြုချက်အသစ်များ</string>
+  <string name="apk_signers">လက်မှတ်ထိုးခြင်းဆိုင်ရာ အသိအမှတ်ပြုလက်မှတ်များ</string>
+  <string name="apk_same">ထည့်သွင်းထားသော အက်ပ်နှင့် လက်မှတ်ထိုးသူများ တူသည်</string>
+  <string name="apk_distinct">ထည့်သွင်းထားသော အက်ပ်နှင့် လက်မှတ်ထိုးသူများ မတူပါ</string>
+  <string name="apk_rotation">လက်မှတ်ထိုးမှတ်တမ်းတစ်ခုတည်းရှိ မတူညီသော အသိအမှတ်ပြုလက်မှတ်များ</string>
+  <string name="apk_missing">ထည့်သွင်းထားသော ဗားရှင်း မတွေ့ပါ</string>
+  <string name="apk_no_native">မူရင်း ကုဒ်လိုင်ဘရီ မရှိပါ</string>
+</resources>

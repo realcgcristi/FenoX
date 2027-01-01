@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Medianutsgoed</string>
+  <string name="audio_similar">Soortgelyke oudio</string>
+  <string name="audio_listen">Vergelyk die opnames voordat jy ’n kopie na die asblik skuif.</string>
+  <string name="audio_convert">Skakel oudio om</string>
+  <string name="audio_trim">Knip stilte aan albei kante af</string>
+  <string name="audio_keep">Behou etikette en omslagkuns</string>
+  <string name="audio_lists">Snitlyste</string>
+  <string name="audio_repair">Herstel ontbrekende snitte</string>
+  <string name="audio_relative">Gebruik relatiewe paaie</string>
+  <string name="video_storyboard">Storiebord</string>
+  <string name="clip_add">Voeg snit by</string>
+  <string name="clip_join">Voeg snitte saam</string>
+</resources>

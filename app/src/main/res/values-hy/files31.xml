@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Սկավառակների անցանց կատալոգ</string>
+    <string name="catalog_help">Պահեք տեսանելի ֆայլերի անուններն ու չափերն այս սարքում՝ դրանք որոնելու համար նույնիսկ սկավառակն անջատելուց հետո։ Բացեք ցանցային պանակը՝ այն այստեղ ավելացնելու համար։</string>
+    <string name="catalog_update">Կազմել այս սկավառակի կատալոգը</string>
+    <string name="action_problem">Չհաջողվեց ավարտել։ Ստուգեք ֆայլերը, ազատ տարածքն ու թույլտվությունները։</string>
+    <string name="catalog_forget">Հեռացնել կատալոգը</string>
+    <string name="linked_art">Ներառել համապատասխան ենթագրերը, երգերի բառերը, շապիկները կամ մետատվյալները։ Համօգտագործվող ֆայլերը մնում են տեղում։</string>
+    <string name="folder_twins">Կրկնվող պանակներ</string>
+    <string name="twins_hint">Համեմատեք այս պանակի և դրա ենթապանակների ֆայլերի բովանդակությունն ու ուղիները։ Անընթեռնելի պանակներն ու դատարկ ծառերը բաց են թողնվում։</string>
+    <string name="flatten_here">Հավաքել ֆայլերը մեկ պանակում</string>
+    <string name="flatten_hint">Պատճենեք տեսանելի բոլոր ֆայլերը մեկ պանակում։ Նախ ստուգեք կրկնվող անունները։ Բնօրինակները մնում են տեղում։</string>
+    <string name="templates">Պանակների ձևանմուշներ</string>
+    <string name="template_paths">Յուրաքանչյուր տողում գրեք մեկ հարաբերական ուղի։ Պանակների ուղիներն ավարտեք / նշանով և նշեք ստեղծվող դատարկ ֆայլերի անունները։</string>
+    <string name="template_name">Ձևանմուշի անունը</string>
+    <string name="template_title">Նոր պանակի անունը</string>
+    <string name="template_save">Պահել ձևանմուշը</string>
+    <string name="template_tree">Ֆայլեր և պանակներ</string>
+    <string name="clips_title">Փոխանակման բուֆերի պատմություն</string>
+    <string name="clips_info">FenoX-ը պատճենված ուղիներն ու ֆայլերի ընտրանքները պահում է 24 ժամ։ Ամրացրեք դրանք՝ ավելի երկար պահելու համար։ Կտրված տարրը վերականգնելիս միշտ ստեղծվում է պատճեն։</string>
+    <string name="clips_enable">Հիշել պատճենները</string>
+    <string name="project_title">Գտնել և փոխարինել պանակում</string>
+    <string name="project_links">Շտկել չաշխատող հղումները</string>
+    <string name="project_help">Ստուգեք մինչև 2 ՄԲ չափով UTF-8 ֆայլերի փոփոխությունները։ Բնօրինակները տեղափոխվում են աղբարկղ և կարող են վերականգնվել հետարկման պատմությունից։</string>
+    <string name="project_regex">Կանոնավոր արտահայտություն</string>
+    <string name="project_case">Տարբերակել մեծատառերն ու փոքրատառերը</string>
+    <string name="project_unique">Հնարավոր է շտկել միայն այս պանակում մեկ համընկնում ունեցող հղումները։ Հպեք ֆայլին՝ այն բացառելու համար։</string>
+    <string name="project_save">Կիրառել ընտրված փոփոխությունները</string>
+    <string name="project_extension">Ֆայլերի ընդլայնումներ</string>
+    <string name="project_preview">Հպեք ֆայլին՝ այն ներառելու կամ բացառելու համար։</string>
+</resources>

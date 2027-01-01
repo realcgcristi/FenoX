@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Nuskaitymo įrankiai</string>
+  <string name="scan_stitch">Sujungti ekrano kopijas</string>
+  <string name="scan_overlap">Rasti persidengiančias dalis</string>
+  <string name="scan_rename">Pervadinti pagal tekstą</string>
+  <string name="pdf_blank">Skaidyti ties tuščiais puslapiais</string>
+  <string name="pdf_qr">Pradėti naują failą ties kiekvienu QR kodu</string>
+  <string name="pdf_keep_blanks">Palikti tuščius puslapius</string>
+</resources>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Каталог дискова ван мреже</string>
+    <string name="catalog_help">Сачувајте називе и величине видљивих датотека на овом уређају да бисте могли да их претражујете и после прекида везе. Отворите мрежну фасциклу да бисте је додали овде.</string>
+    <string name="catalog_update">Направи каталог диска</string>
+    <string name="action_problem">Није могуће довршити радњу. Проверите датотеке, слободан простор и дозволе.</string>
+    <string name="catalog_forget">Уклони каталог</string>
+    <string name="linked_art">Укључи одговарајуће титлове, текстове песама, омоте или метаподатке. Дељене датотеке остају на месту.</string>
+    <string name="folder_twins">Дупликати фасцикли</string>
+    <string name="twins_hint">Упоредите садржај и путање датотека у овој фасцикли и потфасциклама. Нечитљиве фасцикле и празна стабла фасцикли се прескачу.</string>
+    <string name="flatten_here">Сакупи датотеке у једну фасциклу</string>
+    <string name="flatten_hint">Копирајте све видљиве датотеке у једну фасциклу. Пре почетка проверите називе који се понављају. Оригинали остају на месту.</string>
+    <string name="templates">Шаблони фасцикли</string>
+    <string name="template_paths">Унесите једну релативну путању по реду. Путање фасцикли завршите знаком /, а за празне датотеке које желите да направите упишите називе.</string>
+    <string name="template_name">Назив шаблона</string>
+    <string name="template_title">Назив нове фасцикле</string>
+    <string name="template_save">Сачувај шаблон</string>
+    <string name="template_tree">Датотеке и фасцикле</string>
+    <string name="clips_title">Историја привремене меморије</string>
+    <string name="clips_info">FenoX чува копиране путање и изборе датотека 24 сата. Закачите их да бисте их задржали дуже. При враћању исечене ставке увек се прави копија.</string>
+    <string name="clips_enable">Памти копије</string>
+    <string name="project_title">Пронађи и замени у фасцикли</string>
+    <string name="project_links">Поправи неисправне везе</string>
+    <string name="project_help">Прегледајте измене у UTF-8 датотекама до 2 MB. Оригинали се премештају у отпад и могу се вратити из историје радњи.</string>
+    <string name="project_regex">Регуларни израз</string>
+    <string name="project_case">Разликуј велика и мала слова</string>
+    <string name="project_unique">Могу се поправити само везе са једним подударањем у овој фасцикли. Додирните датотеку да бисте је изузели.</string>
+    <string name="project_save">Примени изабране измене</string>
+    <string name="project_extension">Ознаке типова датотека</string>
+    <string name="project_preview">Додирните датотеку да бисте је уврстили или изузели.</string>
+</resources>

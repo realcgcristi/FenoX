@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Eskaneatzeko tresnak</string>
+  <string name="scan_stitch">Elkartu pantaila-argazkiak</string>
+  <string name="scan_overlap">Bilatu gainjarritako zatiak</string>
+  <string name="scan_rename">Aldatu izena testuaren arabera</string>
+  <string name="pdf_blank">Zatitu orri zurietan</string>
+  <string name="pdf_qr">Hasi fitxategi bat QR kode bakoitzean</string>
+  <string name="pdf_keep_blanks">Mantendu orri zuriak</string>
+</resources>

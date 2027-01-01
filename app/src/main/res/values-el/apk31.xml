@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Έλεγχος APK</string>
+  <string name="apk_error">Δεν ήταν δυνατή η ανάγνωση αυτού του APK.</string>
+  <string name="apk_permissions">Ζητούμενες άδειες</string>
+  <string name="apk_added">Νέες άδειες</string>
+  <string name="apk_signers">Πιστοποιητικά υπογραφής</string>
+  <string name="apk_same">Ίδιοι υπογράφοντες με την εγκατεστημένη εφαρμογή</string>
+  <string name="apk_distinct">Διαφορετικοί υπογράφοντες από την εγκατεστημένη εφαρμογή</string>
+  <string name="apk_rotation">Διαφορετικά πιστοποιητικά στο ίδιο ιστορικό υπογραφών</string>
+  <string name="apk_missing">Δεν βρέθηκε εγκατεστημένη έκδοση</string>
+  <string name="apk_no_native">Χωρίς εγγενείς βιβλιοθήκες</string>
+</resources>

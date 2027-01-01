@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">মিডিয়া টুল</string>
+  <string name="audio_similar">একই রকম অডিও</string>
+  <string name="audio_listen">একটি কপি ট্র্যাশে সরানোর আগে রেকর্ডিংগুলো তুলনা করুন।</string>
+  <string name="audio_convert">অডিও রূপান্তর করুন</string>
+  <string name="audio_trim">শুরু ও শেষের নীরব অংশ ছাঁটুন</string>
+  <string name="audio_keep">ট্যাগ ও প্রচ্ছদের ছবি রাখুন</string>
+  <string name="audio_lists">প্লেলিস্ট</string>
+  <string name="audio_repair">অনুপস্থিত ট্র্যাকের লিঙ্ক ঠিক করুন</string>
+  <string name="audio_relative">আপেক্ষিক পাথ ব্যবহার করুন</string>
+  <string name="video_storyboard">স্টোরিবোর্ড</string>
+  <string name="clip_add">ক্লিপ যোগ করুন</string>
+  <string name="clip_join">ক্লিপগুলো জোড়া দিন</string>
+</resources>

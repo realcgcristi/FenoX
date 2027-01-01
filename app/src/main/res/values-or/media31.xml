@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">ମିଡିଆ ଟୁଲ୍</string>
+  <string name="audio_similar">ସମାନ ଅଡିଓ</string>
+  <string name="audio_listen">ଏକ କପି ଟ୍ରାଶକୁ ନେବା ପୂର୍ବରୁ ରେକର୍ଡିଂଗୁଡ଼ିକ ତୁଳନା କରନ୍ତୁ।</string>
+  <string name="audio_convert">ଅଡିଓ ରୂପାନ୍ତର କରନ୍ତୁ</string>
+  <string name="audio_trim">ଆରମ୍ଭ ଓ ଶେଷର ନିରବ ଅଂଶ କାଟନ୍ତୁ</string>
+  <string name="audio_keep">ଟ୍ୟାଗ୍ ଓ କଭର୍ ଛବି ରଖନ୍ତୁ</string>
+  <string name="audio_lists">ପ୍ଲେଲିଷ୍ଟ</string>
+  <string name="audio_repair">ହଜିଥିବା ଟ୍ରାକ୍‌ର ଲିଙ୍କ୍ ଠିକ୍ କରନ୍ତୁ</string>
+  <string name="audio_relative">ଆପେକ୍ଷିକ ପାଥ୍ ବ୍ୟବହାର କରନ୍ତୁ</string>
+  <string name="video_storyboard">ଷ୍ଟୋରିବୋର୍ଡ</string>
+  <string name="clip_add">କ୍ଲିପ୍ ଯୋଡ଼ନ୍ତୁ</string>
+  <string name="clip_join">କ୍ଲିପ୍‌ଗୁଡ଼ିକ ମିଶାନ୍ତୁ</string>
+</resources>

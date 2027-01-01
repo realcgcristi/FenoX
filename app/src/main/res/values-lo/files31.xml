@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">ລາຍການໄດຣຟ໌ແບບອອບລາຍ</string>
+    <string name="catalog_help">ບັນທຶກຊື່ ແລະ ຂະໜາດຂອງໄຟລ໌ທີ່ເຫັນໄວ້ໃນອຸປະກອນນີ້ ເພື່ອຄົ້ນຫາພາຍຫຼັງໄດ້ແມ່ນແຕ່ຫຼັງຈາກຕັດການເຊື່ອມຕໍ່. ເປີດໂຟນເດີເຄືອຂ່າຍເພື່ອເພີ່ມໃສ່ບ່ອນນີ້.</string>
+    <string name="catalog_update">ສ້າງລາຍການຂອງໄດຣຟ໌ນີ້</string>
+    <string name="action_problem">ບໍ່ສາມາດດຳເນີນການໃຫ້ສຳເລັດໄດ້. ກວດເບິ່ງໄຟລ໌, ພື້ນທີ່ຫວ່າງ ແລະ ສິດອະນຸຍາດ.</string>
+    <string name="catalog_forget">ລຶບລາຍການ</string>
+    <string name="linked_art">ລວມຄຳບັນຍາຍ, ເນື້ອເພງ, ຮູບໜ້າປົກ ຫຼື ຂໍ້ມູນເມຕາທີ່ກົງກັນ. ໄຟລ໌ທີ່ໃຊ້ຮ່ວມກັນຈະຢູ່ບ່ອນເກົ່າ.</string>
+    <string name="folder_twins">ໂຟນເດີທີ່ຊ້ຳກັນ</string>
+    <string name="twins_hint">ປຽບທຽບເນື້ອຫາ ແລະ ເສັ້ນທາງຂອງໄຟລ໌ໃນໂຟນເດີນີ້ ແລະ ໂຟນເດີຍ່ອຍ. ຈະຂ້າມໂຟນເດີທີ່ອ່ານບໍ່ໄດ້ ແລະ ສາຂາທີ່ບໍ່ມີໄຟລ໌.</string>
+    <string name="flatten_here">ລວມໄຟລ໌ໃນໂຟນເດີດຽວ</string>
+    <string name="flatten_hint">ສຳເນົາທຸກໄຟລ໌ທີ່ເຫັນໄປໃສ່ໂຟນເດີດຽວ. ກວດເບິ່ງຊື່ທີ່ຊ້ຳກັນກ່ອນເລີ່ມ. ໄຟລ໌ຕົ້ນສະບັບຈະຢູ່ບ່ອນເກົ່າ.</string>
+    <string name="templates">ແມ່ແບບໂຟນເດີ</string>
+    <string name="template_paths">ປ້ອນເສັ້ນທາງຈາກໂຟນເດີປັດຈຸບັນແຖວລະໜຶ່ງລາຍການ. ລົງທ້າຍເສັ້ນທາງໂຟນເດີດ້ວຍ / ແລະ ປ້ອນຊື່ໄຟລ໌ເພື່ອສ້າງໄຟລ໌ຫວ່າງໃນຕອນເລີ່ມ.</string>
+    <string name="template_name">ຊື່ແມ່ແບບ</string>
+    <string name="template_title">ຊື່ໂຟນເດີໃໝ່</string>
+    <string name="template_save">ບັນທຶກແມ່ແບບ</string>
+    <string name="template_tree">ໄຟລ໌ ແລະ ໂຟນເດີ</string>
+    <string name="clips_title">ປະຫວັດຄລິບບອດ</string>
+    <string name="clips_info">FenoX ເກັບເສັ້ນທາງທີ່ສຳເນົາ ແລະ ລາຍການໄຟລ໌ທີ່ເລືອກໄວ້ 24 ຊົ່ວໂມງ. ປັກໝຸດເພື່ອເກັບໄວ້ດົນຂຶ້ນ. ການກູ້ຄືນລາຍການທີ່ຕັດຈະສ້າງສຳເນົາສະເໝີ.</string>
+    <string name="clips_enable">ຈື່ລາຍການທີ່ສຳເນົາ</string>
+    <string name="project_title">ຊອກຫາ ແລະ ແທນທີ່ໃນໂຟນເດີ</string>
+    <string name="project_links">ແປງລິ້ງທີ່ໃຊ້ບໍ່ໄດ້</string>
+    <string name="project_help">ກວດເບິ່ງການປ່ຽນແປງໃນໄຟລ໌ UTF-8 ຂະໜາດບໍ່ເກີນ 2 MB. ໄຟລ໌ຕົ້ນສະບັບຈະຍ້າຍໄປຖັງຂີ້ເຫຍື້ອ ແລະ ກູ້ຄືນໄດ້ຈາກປະຫວັດການຍົກເລີກ.</string>
+    <string name="project_regex">ນິພົດປົກກະຕິ</string>
+    <string name="project_case">ແຍກຕົວພິມນ້ອຍແລະໃຫຍ່</string>
+    <string name="project_unique">ແປງໄດ້ສະເພາະລິ້ງທີ່ມີຜົນກົງກັນພຽງລາຍການດຽວໃນໂຟນເດີນີ້. ແຕະໄຟລ໌ເພື່ອຍົກເວັ້ນ.</string>
+    <string name="project_save">ນຳໃຊ້ການປ່ຽນແປງທີ່ເລືອກ</string>
+    <string name="project_extension">ນາມສະກຸນໄຟລ໌</string>
+    <string name="project_preview">ແຕະໄຟລ໌ເພື່ອລວມ ຫຼື ຍົກເວັ້ນ.</string>
+</resources>

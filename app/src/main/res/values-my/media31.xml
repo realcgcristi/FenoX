@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">မီဒီယာ ကိရိယာများ</string>
+  <string name="audio_similar">ဆင်တူသော အသံဖိုင်များ</string>
+  <string name="audio_listen">မိတ္တူတစ်ခုကို အမှိုက်ပုံးသို့ မရွှေ့မီ အသံဖမ်းထားချက်များကို နှိုင်းယှဉ်ပါ။</string>
+  <string name="audio_convert">အသံဖိုင်ပုံစံ ပြောင်းရန်</string>
+  <string name="audio_trim">အစနှင့်အဆုံးရှိ အသံတိတ်ပိုင်းကို ဖြတ်ရန်</string>
+  <string name="audio_keep">တဂ်များနှင့် မျက်နှာဖုံးပုံကို သိမ်းထားရန်</string>
+  <string name="audio_lists">ဖွင့်ရန်စာရင်းများ</string>
+  <string name="audio_repair">ပျောက်နေသည့် သီချင်းလင့်ခ်များ ပြင်ရန်</string>
+  <string name="audio_relative">နှိုင်းရလမ်းကြောင်းများ သုံးရန်</string>
+  <string name="video_storyboard">ဇာတ်ကွက်ဘုတ်</string>
+  <string name="clip_add">ကလစ် ထည့်ရန်</string>
+  <string name="clip_join">ကလစ်များ ဆက်ရန်</string>
+</resources>

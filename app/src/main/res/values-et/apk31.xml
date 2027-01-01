@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Uuri APK-d</string>
+  <string name="apk_error">Seda APK-faili ei saanud lugeda.</string>
+  <string name="apk_permissions">Taotletud õigused</string>
+  <string name="apk_added">Uued õigused</string>
+  <string name="apk_signers">Allkirjastamissertifikaadid</string>
+  <string name="apk_same">Samad allkirjastajad nagu installitud rakendusel</string>
+  <string name="apk_distinct">Teised allkirjastajad kui installitud rakendusel</string>
+  <string name="apk_rotation">Erinevad sertifikaadid samas allkirjastamisajaloos</string>
+  <string name="apk_missing">Installitud versiooni ei leitud</string>
+  <string name="apk_no_native">Omateeke pole</string>
+</resources>

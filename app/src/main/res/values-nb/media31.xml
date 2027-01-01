@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Medieverktøy</string>
+  <string name="audio_similar">Lignende lydfiler</string>
+  <string name="audio_listen">Sammenlign opptakene før du flytter en kopi til papirkurven.</string>
+  <string name="audio_convert">Konverter lyd</string>
+  <string name="audio_trim">Fjern stillhet i starten og slutten</string>
+  <string name="audio_keep">Behold tagger og omslagsbilde</string>
+  <string name="audio_lists">Spillelister</string>
+  <string name="audio_repair">Reparer lenker til manglende spor</string>
+  <string name="audio_relative">Bruk relative stier</string>
+  <string name="video_storyboard">Dreiebok</string>
+  <string name="clip_add">Legg til klipp</string>
+  <string name="clip_join">Slå sammen klipp</string>
+</resources>

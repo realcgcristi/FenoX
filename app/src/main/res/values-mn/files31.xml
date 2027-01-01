@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Дискний офлайн каталог</string>
+    <string name="catalog_help">Дискийг салгасны дараа ч хайх боломжтой болгохын тулд харагдаж буй файлын нэр, хэмжээг энэ төхөөрөмжид хадгална уу. Сүлжээний хавтсыг энд нэмэхийн тулд нээнэ үү.</string>
+    <string name="catalog_update">Энэ дискний каталог үүсгэх</string>
+    <string name="action_problem">Дуусгаж чадсангүй. Файл, сул зай болон зөвшөөрлийг шалгана уу.</string>
+    <string name="catalog_forget">Каталогийг устгах</string>
+    <string name="linked_art">Холбогдох хадмал орчуулга, дууны үг, хавтасны зураг эсвэл мета өгөгдлийг оруулах. Хуваалцсан файлууд байрандаа үлдэнэ.</string>
+    <string name="folder_twins">Давхардсан хавтас</string>
+    <string name="twins_hint">Энэ хавтас болон дэд хавтасны файлын агуулга, замыг харьцуулна уу. Унших боломжгүй хавтас болон хоосон хавтасны модыг алгасана.</string>
+    <string name="flatten_here">Файлуудыг нэг хавтаст нэгтгэх</string>
+    <string name="flatten_hint">Харагдаж буй бүх файлыг нэг хавтас руу хуулна уу. Эхлэхээсээ өмнө давхардсан нэр байгаа эсэхийг шалгана уу. Эх файлууд байрандаа үлдэнэ.</string>
+    <string name="templates">Хавтасны загвар</string>
+    <string name="template_paths">Мөр бүрд нэг харьцангуй зам оруулна уу. Хавтасны замыг / тэмдгээр төгсгөж, үүсгэх хоосон файлуудын нэрийг бичнэ үү.</string>
+    <string name="template_name">Загварын нэр</string>
+    <string name="template_title">Шинэ хавтасны нэр</string>
+    <string name="template_save">Загвар хадгалах</string>
+    <string name="template_tree">Файл ба хавтас</string>
+    <string name="clips_title">Түр санах ойн түүх</string>
+    <string name="clips_info">FenoX хуулсан зам болон сонгосон файлын жагсаалтыг 24 цаг хадгална. Удаан хадгалахын тулд тогтооно уу. Огтолсон зүйлийг сэргээхэд үргэлж хуулбар үүснэ.</string>
+    <string name="clips_enable">Хуулбарыг санах</string>
+    <string name="project_title">Хавтаснаас олж солих</string>
+    <string name="project_links">Эвдэрсэн холбоосыг засах</string>
+    <string name="project_help">2 МБ хүртэлх UTF-8 файлын өөрчлөлтийг шалгана уу. Эх файлууд хогийн сав руу шилжих ба буцааж болох үйлдлүүдийн түүхээс сэргээх боломжтой.</string>
+    <string name="project_regex">Тогтмол илэрхийлэл</string>
+    <string name="project_case">Том, жижиг үсгийг ялгах</string>
+    <string name="project_unique">Энэ хавтаст ганц тохирол олдсон холбоосыг л засна. Файлыг хасахын тулд товшино уу.</string>
+    <string name="project_save">Сонгосон өөрчлөлтийг хэрэгжүүлэх</string>
+    <string name="project_extension">Файлын өргөтгөл</string>
+    <string name="project_preview">Файлыг оруулах эсвэл хасахын тулд товшино уу.</string>
+</resources>

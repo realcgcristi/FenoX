@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Catalog offline al unităților</string>
+    <string name="catalog_help">Salvează pe acest dispozitiv numele și dimensiunile fișierelor vizibile ca să le poți căuta și după deconectare. Deschide un dosar din rețea ca să-l adaugi aici.</string>
+    <string name="catalog_update">Cataloghează această unitate</string>
+    <string name="action_problem">Operația nu s-a putut finaliza. Verifică fișierele, spațiul liber și permisiunile.</string>
+    <string name="catalog_forget">Șterge catalogul</string>
+    <string name="linked_art">Include subtitrările, versurile, coperțile sau metadatele asociate. Fișierele folosite în comun rămân la locul lor.</string>
+    <string name="folder_twins">Dosare duplicate</string>
+    <string name="twins_hint">Compară conținutul și căile fișierelor din acest dosar și din subdosare. Se omit dosarele care nu pot fi citite și structurile fără fișiere.</string>
+    <string name="flatten_here">Adună fișierele într-un dosar</string>
+    <string name="flatten_hint">Copiază toate fișierele vizibile într-un singur dosar. Verifică numele duplicate înainte de a începe. Originalele rămân la locul lor.</string>
+    <string name="templates">Șabloane de dosare</string>
+    <string name="template_paths">Scrie o cale relativă pe fiecare rând. Încheie căile dosarelor cu / și scrie numele fișierelor pe care vrei să le creezi goale.</string>
+    <string name="template_name">Numele șablonului</string>
+    <string name="template_title">Numele dosarului nou</string>
+    <string name="template_save">Salvează șablonul</string>
+    <string name="template_tree">Fișiere și dosare</string>
+    <string name="clips_title">Istoricul clipboardului</string>
+    <string name="clips_info">FenoX păstrează căile copiate și selecțiile de fișiere timp de 24 de ore. Fixează-le pentru a le păstra mai mult. Restaurarea unei selecții decupate creează întotdeauna o copie.</string>
+    <string name="clips_enable">Reține copiile</string>
+    <string name="project_title">Caută și înlocuiește în dosar</string>
+    <string name="project_links">Repară legăturile nefuncționale</string>
+    <string name="project_help">Verifică modificările în fișiere UTF-8 de cel mult 2 MB. Originalele ajung în Coșul de gunoi și se pot restaura din Istoricul acțiunilor.</string>
+    <string name="project_regex">Expresie regulată</string>
+    <string name="project_case">Ține cont de majuscule</string>
+    <string name="project_unique">Se pot repara doar legăturile cu o singură potrivire în acest dosar. Atinge un fișier pentru a-l exclude.</string>
+    <string name="project_save">Aplică modificările selectate</string>
+    <string name="project_extension">Extensii de fișiere</string>
+    <string name="project_preview">Atinge un fișier pentru a-l include sau a-l exclude.</string>
+</resources>

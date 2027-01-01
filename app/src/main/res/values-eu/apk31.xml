@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Aztertu APK fitxategia</string>
+  <string name="apk_error">Ezin izan da APK fitxategi hau irakurri.</string>
+  <string name="apk_permissions">Eskatutako baimenak</string>
+  <string name="apk_added">Baimen berriak</string>
+  <string name="apk_signers">Sinadura-ziurtagiriak</string>
+  <string name="apk_same">Instalatutako aplikazioaren sinatzaile berak</string>
+  <string name="apk_distinct">Sinatzaileak ez datoz bat instalatutako aplikazioarenekin</string>
+  <string name="apk_rotation">Ziurtagiri desberdinak sinadura-historia berean</string>
+  <string name="apk_missing">Ez da instalatutako bertsiorik aurkitu</string>
+  <string name="apk_no_native">Ez dago jatorrizko liburutegirik</string>
+</resources>

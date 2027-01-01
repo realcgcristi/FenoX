@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Medya araçları</string>
+  <string name="audio_similar">Benzer ses kayıtları</string>
+  <string name="audio_listen">Bir kopyayı çöp kutusuna taşımadan önce kayıtları karşılaştırın.</string>
+  <string name="audio_convert">Sesi dönüştür</string>
+  <string name="audio_trim">Baştaki ve sondaki sessizliği kırp</string>
+  <string name="audio_keep">Etiketleri ve kapak resmini koru</string>
+  <string name="audio_lists">Çalma listeleri</string>
+  <string name="audio_repair">Eksik parça bağlantılarını onar</string>
+  <string name="audio_relative">Göreli yollar kullan</string>
+  <string name="video_storyboard">Görsel senaryo</string>
+  <string name="clip_add">Klip ekle</string>
+  <string name="clip_join">Klipleri birleştir</string>
+</resources>

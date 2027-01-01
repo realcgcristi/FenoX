@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Filnavnet understøttes ikke</string>
+    <string name="copy_case">Navnene adskiller sig kun ved store og små bogstaver</string>
+    <string name="copy_fat">FAT32 kan ikke gemme filer på 4 GiB eller derover</string>
+    <string name="transfer_limit">Hastighedsgrænse</string>
+    <string name="transfer_unlimited">Ubegrænset</string>
+    <string name="transfer_parallel">Kopiér to uafhængige filer samtidig</string>
+    <string name="transfer_scheduled">Planlagte kopieringer</string>
+    <string name="transfer_last">Kør sidst</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK ይመርምሩ</string>
+  <string name="apk_error">ይህን APK ማንበብ አልተቻለም።</string>
+  <string name="apk_permissions">የተጠየቁ ፈቃዶች</string>
+  <string name="apk_added">አዲስ ፈቃዶች</string>
+  <string name="apk_signers">የፊርማ ማረጋገጫ ሰነዶች</string>
+  <string name="apk_same">ፈራሚዎቹ ከተጫነው መተግበሪያ ፈራሚዎች ጋር አንድ ናቸው</string>
+  <string name="apk_distinct">ፈራሚዎቹ ከተጫነው መተግበሪያ ፈራሚዎች ይለያሉ</string>
+  <string name="apk_rotation">በአንድ የፊርማ ታሪክ ውስጥ ያሉ የተለያዩ የማረጋገጫ ሰነዶች</string>
+  <string name="apk_missing">የተጫነ ስሪት አልተገኘም</string>
+  <string name="apk_no_native">የመድረኩ የኮድ ቤተ መጻሕፍት የሉም</string>
+</resources>

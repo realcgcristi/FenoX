@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Skan alətləri</string>
+  <string name="scan_stitch">Ekran görüntülərini birləşdir</string>
+  <string name="scan_overlap">Üst-üstə düşən hissələri tap</string>
+  <string name="scan_rename">Mətnə əsasən adını dəyiş</string>
+  <string name="pdf_blank">Boş səhifələrdə böl</string>
+  <string name="pdf_qr">Hər QR kodunda yeni fayl başlat</string>
+  <string name="pdf_keep_blanks">Boş səhifələri saxla</string>
+</resources>

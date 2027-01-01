@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK 검사</string>
+  <string name="apk_error">이 APK를 읽을 수 없습니다.</string>
+  <string name="apk_permissions">요청한 권한</string>
+  <string name="apk_added">새로 요청한 권한</string>
+  <string name="apk_signers">서명 인증서</string>
+  <string name="apk_same">설치된 앱과 서명자가 같습니다</string>
+  <string name="apk_distinct">설치된 앱과 서명자가 다릅니다</string>
+  <string name="apk_rotation">인증서는 다르지만 같은 서명 기록에 포함됩니다</string>
+  <string name="apk_missing">설치된 버전을 찾을 수 없습니다</string>
+  <string name="apk_no_native">네이티브 라이브러리 없음</string>
+</resources>

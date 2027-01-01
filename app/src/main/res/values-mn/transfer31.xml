@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Дэмждэггүй файлын нэр</string>
+    <string name="copy_case">Нэр нь зөвхөн том, жижиг үсгээр ялгаатай</string>
+    <string name="copy_fat">FAT32 нь 4 GiB болон түүнээс том файл хадгалах боломжгүй</string>
+    <string name="transfer_limit">Хурдны хязгаар</string>
+    <string name="transfer_unlimited">Хязгааргүй</string>
+    <string name="transfer_parallel">Хоорондоо хамааралгүй хоёр файлыг зэрэг хуулах</string>
+    <string name="transfer_scheduled">Товлосон хуулалтууд</string>
+    <string name="transfer_last">Хамгийн сүүлд ажиллуулах</string>
+</resources>

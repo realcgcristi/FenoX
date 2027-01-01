@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">ឧបករណ៍ស្កេន</string>
+  <string name="scan_stitch">ភ្ជាប់រូបថតអេក្រង់</string>
+  <string name="scan_overlap">រកផ្នែកត្រួតគ្នា</string>
+  <string name="scan_rename">ប្ដូរឈ្មោះតាមអត្ថបទ</string>
+  <string name="pdf_blank">បំបែកត្រង់ទំព័រទទេ</string>
+  <string name="pdf_qr">ចាប់ផ្ដើមឯកសារថ្មីនៅរាល់កូដ QR</string>
+  <string name="pdf_keep_blanks">រក្សាទំព័រទទេ</string>
+</resources>

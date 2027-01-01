@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Katalogu jashtë linje i disqeve</string>
+    <string name="catalog_help">Ruaj emrat dhe madhësitë e skedarëve të dukshëm në këtë pajisje që t’i kërkosh edhe pas shkëputjes. Hap një dosje rrjeti për ta shtuar këtu.</string>
+    <string name="catalog_update">Krijo katalogun e diskut</string>
+    <string name="action_problem">Nuk u përfundua. Kontrollo skedarët, hapësirën e lirë dhe lejet.</string>
+    <string name="catalog_forget">Hiq katalogun</string>
+    <string name="linked_art">Përfshi titrat, tekstet e këngëve, kopertinat ose metatëdhënat përkatëse. Skedarët e përbashkët qëndrojnë në vend.</string>
+    <string name="folder_twins">Dosje të dyfishta</string>
+    <string name="twins_hint">Krahaso përmbajtjen dhe shtigjet e skedarëve në këtë dosje dhe nëndosjet e saj. Dosjet e palexueshme dhe strukturat boshe anashkalohen.</string>
+    <string name="flatten_here">Mblidh skedarët në një dosje</string>
+    <string name="flatten_hint">Kopjo të gjithë skedarët e dukshëm në një dosje të vetme. Kontrollo emrat e përsëritur para se të fillosh. Origjinalet qëndrojnë në vend.</string>
+    <string name="templates">Modele dosjesh</string>
+    <string name="template_paths">Një shteg relativ për rresht. Mbylli shtigjet e dosjeve me / dhe shkruaj emrat e skedarëve bosh që do të krijosh.</string>
+    <string name="template_name">Emri i modelit</string>
+    <string name="template_title">Emri i dosjes së re</string>
+    <string name="template_save">Ruaj modelin</string>
+    <string name="template_tree">Skedarë dhe dosje</string>
+    <string name="clips_title">Historiku i kujtesës së fragmenteve</string>
+    <string name="clips_info">FenoX i ruan shtigjet e kopjuara dhe përzgjedhjet e skedarëve për 24 orë. Fiksoji për t’i mbajtur më gjatë. Rikthimi i një elementi të prerë krijon gjithmonë një kopje.</string>
+    <string name="clips_enable">Mbaj mend kopjet</string>
+    <string name="project_title">Gjej dhe zëvendëso në dosje</string>
+    <string name="project_links">Riparo lidhjet e prishura</string>
+    <string name="project_help">Shqyrto ndryshimet në skedarë UTF-8 deri në 2 MB. Origjinalet shkojnë në kosh dhe mund të rikthehen nga historiku i veprimeve.</string>
+    <string name="project_regex">Shprehje e rregullt</string>
+    <string name="project_case">Dallo shkronjat e mëdha nga të voglat</string>
+    <string name="project_unique">Mund të riparohen vetëm lidhjet me një përputhje të vetme në këtë dosje. Prek një skedar për ta përjashtuar.</string>
+    <string name="project_save">Zbato ndryshimet e zgjedhura</string>
+    <string name="project_extension">Prapashtesat e skedarëve</string>
+    <string name="project_preview">Prek një skedar për ta përfshirë ose përjashtuar.</string>
+</resources>

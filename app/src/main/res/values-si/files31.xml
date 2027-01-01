@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">නොබැඳි ධාවක නාමාවලිය</string>
+    <string name="catalog_help">සම්බන්ධතාව විසන්ධි කළ පසුවත් සෙවීමට හැකි වන පරිදි පෙනෙන ගොනුවල නම් සහ ප්‍රමාණ මෙම උපාංගයේ සුරකින්න. ජාල ෆෝල්ඩරයක් මෙහි එක් කිරීමට එය විවෘත කරන්න.</string>
+    <string name="catalog_update">මෙම ධාවකයේ නාමාවලිය සාදන්න</string>
+    <string name="action_problem">සම්පූර්ණ කළ නොහැකි විය. ගොනු, හිස් ඉඩ සහ අවසර පරීක්ෂා කරන්න.</string>
+    <string name="catalog_forget">නාමාවලිය ඉවත් කරන්න</string>
+    <string name="linked_art">ගැළපෙන උපසිරැසි, ගී පද, කවර රූප හෝ පාරදත්ත ඇතුළත් කරන්න. හවුල් ගොනු තිබූ තැනම පවතී.</string>
+    <string name="folder_twins">අනුපිටපත් ෆෝල්ඩර</string>
+    <string name="twins_hint">මෙම ෆෝල්ඩරයේ හා එහි උපෆෝල්ඩරවල ගොනු අන්තර්ගත සහ මාර්ග සසඳන්න. කියවිය නොහැකි ෆෝල්ඩර සහ ගොනු නැති ශාඛා මඟ හරිනු ඇත.</string>
+    <string name="flatten_here">ගොනු එක ෆෝල්ඩරයකට එක් කරන්න</string>
+    <string name="flatten_hint">පෙනෙන සියලුම ගොනු එක ෆෝල්ඩරයකට පිටපත් කරන්න. ඇරඹීමට පෙර නැවත ඇති නම් පරීක්ෂා කරන්න. මුල් ගොනු තිබූ තැනම පවතී.</string>
+    <string name="templates">ෆෝල්ඩර අච්චු</string>
+    <string name="template_paths">පේළියකට එක් සාපේක්ෂ මාර්ගයක් ඇතුළත් කරන්න. ෆෝල්ඩර මාර්ග අවසානයට / යොදන්න. ආරම්භයේදී හිස් ගොනු සෑදීමට ගොනු නම් ඇතුළත් කරන්න.</string>
+    <string name="template_name">අච්චුවේ නම</string>
+    <string name="template_title">නව ෆෝල්ඩරයේ නම</string>
+    <string name="template_save">අච්චුව සුරකින්න</string>
+    <string name="template_tree">ගොනු සහ ෆෝල්ඩර</string>
+    <string name="clips_title">පසුරු පුවරු ඉතිහාසය</string>
+    <string name="clips_info">FenoX පැය 24ක් පිටපත් කළ මාර්ග හා ගොනු තේරීම් තබා ගනී. වැඩි කාලයක් තබා ගැනීමට අමුණන්න. කැපූ අයිතමයක් ප්‍රතිසාධනය කළ විට සෑම විටම පිටපතක් සෑදේ.</string>
+    <string name="clips_enable">පිටපත් කළ අයිතම මතක තබා ගන්න</string>
+    <string name="project_title">ෆෝල්ඩරය තුළ සොයා ප්‍රතිස්ථාපනය කරන්න</string>
+    <string name="project_links">බිඳුණු සබැඳි අලුත්වැඩියා කරන්න</string>
+    <string name="project_help">2 MB දක්වා වන UTF-8 ගොනුවල වෙනස්කම් සමාලෝචනය කරන්න. මුල් ගොනු කුණු කූඩයට යන අතර ක්‍රියා ඉතිහාසයෙන් ප්‍රතිසාධනය කළ හැක.</string>
+    <string name="project_regex">නිත්‍ය ප්‍රකාශනය</string>
+    <string name="project_case">කැපිටල් සහ සිම්පල් අකුරු වෙන් කර හඳුනාගන්න</string>
+    <string name="project_unique">මෙම ෆෝල්ඩරයේ එකම ගැළපීමක් ඇති සබැඳි පමණක් අලුත්වැඩියා කළ හැක. ගොනුවක් බැහැර කිරීමට එය තට්ටු කරන්න.</string>
+    <string name="project_save">තෝරාගත් වෙනස්කම් යොදන්න</string>
+    <string name="project_extension">ගොනු දිගු</string>
+    <string name="project_preview">ගොනුවක් ඇතුළත් කිරීමට හෝ බැහැර කිරීමට එය තට්ටු කරන්න.</string>
+</resources>

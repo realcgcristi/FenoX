@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Прегледај APK</string>
+  <string name="apk_error">Није могуће прочитати ову APK датотеку.</string>
+  <string name="apk_permissions">Тражене дозволе</string>
+  <string name="apk_added">Нове дозволе</string>
+  <string name="apk_signers">Сертификати за потписивање</string>
+  <string name="apk_same">Исти потписници као код инсталиране апликације</string>
+  <string name="apk_distinct">Други потписници него код инсталиране апликације</string>
+  <string name="apk_rotation">Различити сертификати у истој историји потписивања</string>
+  <string name="apk_missing">Инсталирана верзија није пронађена</string>
+  <string name="apk_no_native">Нема изворних библиотека</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK файлын текшерүү</string>
+  <string name="apk_error">Бул APK файлы окулган жок.</string>
+  <string name="apk_permissions">Суралган уруксаттар</string>
+  <string name="apk_added">Жаңы уруксаттар</string>
+  <string name="apk_signers">Кол коюу сертификаттары</string>
+  <string name="apk_same">Кол койгондор орнотулган колдонмонун кол коюучулары менен бирдей</string>
+  <string name="apk_distinct">Кол койгондор орнотулган колдонмонун кол коюучуларынан айырмаланат</string>
+  <string name="apk_rotation">Бир эле кол коюу таржымалындагы ар башка сертификаттар</string>
+  <string name="apk_missing">Орнотулган версия табылган жок</string>
+  <string name="apk_no_native">Платформага мүнөздүү китепканалар жок</string>
+</resources>

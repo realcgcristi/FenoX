@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Nástroje pro média</string>
+  <string name="audio_similar">Podobné zvukové nahrávky</string>
+  <string name="audio_listen">Než přesunete kopii do koše, porovnejte nahrávky.</string>
+  <string name="audio_convert">Převést zvuk</string>
+  <string name="audio_trim">Oříznout ticho na začátku a na konci</string>
+  <string name="audio_keep">Zachovat značky a obal alba</string>
+  <string name="audio_lists">Seznamy skladeb</string>
+  <string name="audio_repair">Opravit odkazy na chybějící skladby</string>
+  <string name="audio_relative">Používat relativní cesty</string>
+  <string name="video_storyboard">Obrázkový scénář</string>
+  <string name="clip_add">Přidat klip</string>
+  <string name="clip_join">Spojit klipy</string>
+</resources>

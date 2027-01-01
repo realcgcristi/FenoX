@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Frakoblet katalog over stasjoner</string>
+    <string name="catalog_help">Lagre navn og størrelser på synlige filer på denne enheten, slik at du kan søke etter dem selv når stasjonen er koblet fra. Åpne en nettverksmappe for å legge den til her.</string>
+    <string name="catalog_update">Lag katalog for denne stasjonen</string>
+    <string name="action_problem">Kunne ikke fullføre. Sjekk filene, ledig plass og tillatelsene.</string>
+    <string name="catalog_forget">Glem katalog</string>
+    <string name="linked_art">Ta med tilhørende undertekster, sangtekster, omslag eller metadata. Delte filer blir liggende.</string>
+    <string name="folder_twins">Dupliserte mapper</string>
+    <string name="twins_hint">Sammenlign innhold og stier for filer i denne mappen og undermappene. Uleselige mapper og tomme mappetrær hoppes over.</string>
+    <string name="flatten_here">Samle filer i én mappe</string>
+    <string name="flatten_hint">Kopier alle synlige filer til én mappe. Se etter like navn før du starter. Originalene blir liggende.</string>
+    <string name="templates">Mappemaler</string>
+    <string name="template_paths">Én relativ sti per linje. Avslutt mappestier med / og skriv inn navn på tomme filer du vil opprette.</string>
+    <string name="template_name">Malnavn</string>
+    <string name="template_title">Navn på ny mappe</string>
+    <string name="template_save">Lagre mal</string>
+    <string name="template_tree">Filer og mapper</string>
+    <string name="clips_title">Utklippstavlelogg</string>
+    <string name="clips_info">FenoX lagrer kopierte stier og filvalg i 24 timer. Fest dem for å beholde dem lenger. Gjenoppretting av et utklippet element lager alltid en kopi.</string>
+    <string name="clips_enable">Husk kopier</string>
+    <string name="project_title">Søk og erstatt i mappe</string>
+    <string name="project_links">Reparer brutte lenker</string>
+    <string name="project_help">Se gjennom endringer i UTF-8-filer på opptil 2 MB. Originalene flyttes til papirkurven og kan gjenopprettes fra angreloggen.</string>
+    <string name="project_regex">Regulært uttrykk</string>
+    <string name="project_case">Skill mellom store og små bokstaver</string>
+    <string name="project_unique">Bare lenker med ett treff i denne mappen kan repareres. Trykk på en fil for å utelate den.</string>
+    <string name="project_save">Bruk valgte endringer</string>
+    <string name="project_extension">Filendelser</string>
+    <string name="project_preview">Trykk på en fil for å ta den med eller utelate den.</string>
+</resources>

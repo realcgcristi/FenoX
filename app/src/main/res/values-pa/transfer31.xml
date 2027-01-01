@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ਫ਼ਾਈਲ ਦਾ ਨਾਂ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ</string>
+    <string name="copy_case">ਨਾਂਵਾਂ ਵਿੱਚ ਸਿਰਫ਼ ਵੱਡੇ ਤੇ ਛੋਟੇ ਅੱਖਰਾਂ ਦਾ ਫ਼ਰਕ ਹੈ</string>
+    <string name="copy_fat">FAT32 ਵਿੱਚ 4 GiB ਜਾਂ ਇਸ ਤੋਂ ਵੱਡੀਆਂ ਫ਼ਾਈਲਾਂ ਸਟੋਰ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ</string>
+    <string name="transfer_limit">ਗਤੀ ਦੀ ਸੀਮਾ</string>
+    <string name="transfer_unlimited">ਅਸੀਮਤ</string>
+    <string name="transfer_parallel">ਦੋ ਸੁਤੰਤਰ ਫ਼ਾਈਲਾਂ ਇੱਕੋ ਵੇਲੇ ਕਾਪੀ ਕਰੋ</string>
+    <string name="transfer_scheduled">ਨਿਯਤ ਕੀਤੀਆਂ ਕਾਪੀਆਂ</string>
+    <string name="transfer_last">ਸਭ ਤੋਂ ਅਖੀਰ ਵਿੱਚ ਚਲਾਓ</string>
+</resources>

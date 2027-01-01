@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Inspecciona l’APK</string>
+  <string name="apk_error">No s’ha pogut llegir aquest APK.</string>
+  <string name="apk_permissions">Permisos sol·licitats</string>
+  <string name="apk_added">Permisos nous</string>
+  <string name="apk_signers">Certificats de signatura</string>
+  <string name="apk_same">Els signants coincideixen amb els de l’aplicació instal·lada</string>
+  <string name="apk_distinct">Els signants difereixen dels de l’aplicació instal·lada</string>
+  <string name="apk_rotation">Certificats diferents dins del mateix historial de signatures</string>
+  <string name="apk_missing">No s’ha trobat cap versió instal·lada</string>
+  <string name="apk_no_native">Sense biblioteques natives</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK файлыг шалгах</string>
+  <string name="apk_error">Энэ APK файлыг уншиж чадсангүй.</string>
+  <string name="apk_permissions">Хүссэн зөвшөөрлүүд</string>
+  <string name="apk_added">Шинэ зөвшөөрлүүд</string>
+  <string name="apk_signers">Гарын үсгийн гэрчилгээнүүд</string>
+  <string name="apk_same">Суулгасан апптай ижил хүмүүс гарын үсэг зурсан</string>
+  <string name="apk_distinct">Суулгасан аппынхаас өөр хүмүүс гарын үсэг зурсан</string>
+  <string name="apk_rotation">Гарын үсгийн нэг түүхэд багтах ялгаатай гэрчилгээнүүд</string>
+  <string name="apk_missing">Суулгасан хувилбар олдсонгүй</string>
+  <string name="apk_no_native">Платформд зориулсан сан байхгүй</string>
+</resources>

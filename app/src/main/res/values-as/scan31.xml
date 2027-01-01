@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">স্কেনৰ সঁজুলি</string>
+  <string name="scan_stitch">স্ক্ৰীণশ্বটসমূহ জোৰা লগাওক</string>
+  <string name="scan_overlap">ওপৰা-ওপৰি হোৱা অংশ বিচাৰক</string>
+  <string name="scan_rename">পাঠৰ পৰা নাম সলনি কৰক</string>
+  <string name="pdf_blank">খালী পৃষ্ঠাত ভাগ কৰক</string>
+  <string name="pdf_qr">প্ৰতিটো QR ক’ডত নতুন ফাইল আৰম্ভ কৰক</string>
+  <string name="pdf_keep_blanks">খালী পৃষ্ঠা ৰাখক</string>
+</resources>

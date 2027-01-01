@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ບໍ່ຮອງຮັບຊື່ໄຟລ໌ນີ້</string>
+    <string name="copy_case">ຊື່ຕ່າງກັນສະເພາະຕົວພິມໃຫຍ່ ແລະ ຕົວພິມນ້ອຍ</string>
+    <string name="copy_fat">FAT32 ບໍ່ສາມາດເກັບໄຟລ໌ຂະໜາດ 4 GiB ຂຶ້ນໄປໄດ້</string>
+    <string name="transfer_limit">ຂີດຈຳກັດຄວາມໄວ</string>
+    <string name="transfer_unlimited">ບໍ່ຈຳກັດ</string>
+    <string name="transfer_parallel">ສຳເນົາສອງໄຟລ໌ທີ່ເປັນອິດສະຫຼະຕໍ່ກັນພ້ອມກັນ</string>
+    <string name="transfer_scheduled">ການສຳເນົາທີ່ຕັ້ງເວລາໄວ້</string>
+    <string name="transfer_last">ດຳເນີນການສຸດທ້າຍ</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nume de fișier neacceptat</string>
+    <string name="copy_case">Numele diferă doar prin folosirea literelor mari și mici</string>
+    <string name="copy_fat">FAT32 nu poate stoca fișiere de 4 GiB sau mai mari</string>
+    <string name="transfer_limit">Limită de viteză</string>
+    <string name="transfer_unlimited">Fără limită</string>
+    <string name="transfer_parallel">Copiază simultan două fișiere independente</string>
+    <string name="transfer_scheduled">Copieri programate</string>
+    <string name="transfer_last">Rulează la final</string>
+</resources>

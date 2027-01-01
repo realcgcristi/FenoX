@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nepalaikomas failo pavadinimas</string>
+    <string name="copy_case">Pavadinimai skiriasi tik raidžių dydžiu</string>
+    <string name="copy_fat">FAT32 negalima saugoti 4 GiB ar didesnių failų</string>
+    <string name="transfer_limit">Spartos ribojimas</string>
+    <string name="transfer_unlimited">Neribota</string>
+    <string name="transfer_parallel">Kopijuoti du nepriklausomus failus vienu metu</string>
+    <string name="transfer_scheduled">Suplanuoti kopijavimai</string>
+    <string name="transfer_last">Vykdyti paskiausiai</string>
+</resources>

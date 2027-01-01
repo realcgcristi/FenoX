@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Instrumente de scanare</string>
+  <string name="scan_stitch">Unește capturile de ecran</string>
+  <string name="scan_overlap">Găsește zonele suprapuse</string>
+  <string name="scan_rename">Redenumește pe baza textului</string>
+  <string name="pdf_blank">Împarte la paginile goale</string>
+  <string name="pdf_qr">Începe un fișier la fiecare cod QR</string>
+  <string name="pdf_keep_blanks">Păstrează paginile goale</string>
+</resources>

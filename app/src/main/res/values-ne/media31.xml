@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">मिडिया उपकरणहरू</string>
+  <string name="audio_similar">मिल्दोजुल्दो अडियो</string>
+  <string name="audio_listen">प्रतिलिपि रद्दीटोकरीमा सार्नुअघि रेकर्डिङहरू तुलना गर्नुहोस्।</string>
+  <string name="audio_convert">अडियोको ढाँचा बदल्नुहोस्</string>
+  <string name="audio_trim">सुरु र अन्त्यको मौन भाग काट्नुहोस्</string>
+  <string name="audio_keep">ट्याग र आवरण चित्र राख्नुहोस्</string>
+  <string name="audio_lists">प्लेलिस्टहरू</string>
+  <string name="audio_repair">हराएका ट्र्याकका लिङ्क सच्याउनुहोस्</string>
+  <string name="audio_relative">सापेक्ष पथ प्रयोग गर्नुहोस्</string>
+  <string name="video_storyboard">स्टोरीबोर्ड</string>
+  <string name="clip_add">क्लिप थप्नुहोस्</string>
+  <string name="clip_join">क्लिपहरू जोड्नुहोस्</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">ਸਕੈਨ ਟੂਲ</string>
+  <string name="scan_stitch">ਸਕ੍ਰੀਨਸ਼ਾਟ ਜੋੜੋ</string>
+  <string name="scan_overlap">ਇੱਕ ਦੂਜੇ ਉੱਤੇ ਆਉਣ ਵਾਲੇ ਹਿੱਸੇ ਲੱਭੋ</string>
+  <string name="scan_rename">ਲਿਖਤ ਮੁਤਾਬਕ ਨਾਂ ਬਦਲੋ</string>
+  <string name="pdf_blank">ਖਾਲੀ ਪੰਨਿਆਂ ਉੱਤੇ ਵੰਡੋ</string>
+  <string name="pdf_qr">ਹਰ QR ਕੋਡ ਤੋਂ ਨਵੀਂ ਫ਼ਾਈਲ ਸ਼ੁਰੂ ਕਰੋ</string>
+  <string name="pdf_keep_blanks">ਖਾਲੀ ਪੰਨੇ ਰੱਖੋ</string>
+</resources>

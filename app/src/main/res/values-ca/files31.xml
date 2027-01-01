@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Catàleg d’unitats sense connexió</string>
+    <string name="catalog_help">Desa en aquest dispositiu els noms i les mides dels fitxers visibles per cercar-los fins i tot després de desconnectar la unitat. Obre una carpeta de xarxa per afegir-la aquí.</string>
+    <string name="catalog_update">Cataloga aquesta unitat</string>
+    <string name="action_problem">No s’ha pogut acabar. Comprova els fitxers, l’espai lliure i els permisos.</string>
+    <string name="catalog_forget">Oblida el catàleg</string>
+    <string name="linked_art">Inclou els subtítols, les lletres, les portades o les metadades associats. Els fitxers compartits es queden al seu lloc.</string>
+    <string name="folder_twins">Carpetes duplicades</string>
+    <string name="twins_hint">Compara el contingut i els camins dels fitxers d’aquesta carpeta i les subcarpetes. S’ometen les carpetes il·legibles i els arbres buits.</string>
+    <string name="flatten_here">Aplega els fitxers en una carpeta</string>
+    <string name="flatten_hint">Copia tots els fitxers visibles en una sola carpeta. Revisa els noms duplicats abans de començar. Els originals es queden al seu lloc.</string>
+    <string name="templates">Plantilles de carpetes</string>
+    <string name="template_paths">Un camí relatiu per línia. Acaba els camins de les carpetes amb / i indica els noms dels fitxers buits que vols crear.</string>
+    <string name="template_name">Nom de la plantilla</string>
+    <string name="template_title">Nom de la carpeta nova</string>
+    <string name="template_save">Desa la plantilla</string>
+    <string name="template_tree">Fitxers i carpetes</string>
+    <string name="clips_title">Historial del porta-retalls</string>
+    <string name="clips_info">El FenoX conserva els camins copiats i les seleccions de fitxers durant 24 hores. Fixa els elements per conservar-los més temps. Restaurar un element retallat sempre crea una còpia.</string>
+    <string name="clips_enable">Recorda les còpies</string>
+    <string name="project_title">Cerca i substitueix a la carpeta</string>
+    <string name="project_links">Repara els enllaços trencats</string>
+    <string name="project_help">Revisa els canvis en fitxers UTF-8 de fins a 2 MB. Els originals van a la paperera i es poden restaurar des de l’historial per desfer accions.</string>
+    <string name="project_regex">Expressió regular</string>
+    <string name="project_case">Distingeix entre majúscules i minúscules</string>
+    <string name="project_unique">Només es poden reparar els enllaços amb una sola coincidència en aquesta carpeta. Toca un fitxer per excloure’l.</string>
+    <string name="project_save">Aplica els canvis seleccionats</string>
+    <string name="project_extension">Extensions de fitxer</string>
+    <string name="project_preview">Toca un fitxer per incloure’l o excloure’l.</string>
+</resources>

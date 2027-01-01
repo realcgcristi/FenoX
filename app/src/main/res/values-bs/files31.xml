@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Katalog diskova van mreže</string>
+    <string name="catalog_help">Sačuvajte nazive i veličine vidljivih datoteka na ovom uređaju da biste ih mogli pretraživati i nakon prekida veze. Otvorite mrežni folder da biste ga dodali ovdje.</string>
+    <string name="catalog_update">Napravi katalog diska</string>
+    <string name="action_problem">Nije moguće završiti radnju. Provjerite datoteke, slobodan prostor i dozvole.</string>
+    <string name="catalog_forget">Ukloni katalog</string>
+    <string name="linked_art">Uključi odgovarajuće titlove, tekstove pjesama, omote ili metapodatke. Dijeljene datoteke ostaju na mjestu.</string>
+    <string name="folder_twins">Duplikati foldera</string>
+    <string name="twins_hint">Uporedite sadržaj i putanje datoteka u ovom folderu i podfolderima. Nečitljivi folderi i prazna stabla foldera se preskaču.</string>
+    <string name="flatten_here">Sakupi datoteke u jedan folder</string>
+    <string name="flatten_hint">Kopirajte sve vidljive datoteke u jedan folder. Prije početka provjerite nazive koji se ponavljaju. Originali ostaju na mjestu.</string>
+    <string name="templates">Predlošci foldera</string>
+    <string name="template_paths">Jedna relativna putanja po redu. Putanje foldera završite znakom / i navedite nazive praznih datoteka koje želite napraviti.</string>
+    <string name="template_name">Naziv predloška</string>
+    <string name="template_title">Naziv novog foldera</string>
+    <string name="template_save">Sačuvaj predložak</string>
+    <string name="template_tree">Datoteke i folderi</string>
+    <string name="clips_title">Historija međuspremnika</string>
+    <string name="clips_info">FenoX čuva kopirane putanje i odabire datoteka 24 sata. Zakačite ih da biste ih zadržali duže. Vraćanje izrezane stavke uvijek pravi kopiju.</string>
+    <string name="clips_enable">Pamti kopije</string>
+    <string name="project_title">Pronađi i zamijeni u folderu</string>
+    <string name="project_links">Popravi neispravne linkove</string>
+    <string name="project_help">Pregledajte promjene u UTF-8 datotekama do 2 MB. Originali se premještaju u otpad i mogu se vratiti iz historije poništavanja.</string>
+    <string name="project_regex">Regularni izraz</string>
+    <string name="project_case">Razlikuj velika i mala slova</string>
+    <string name="project_unique">Mogu se popraviti samo linkovi s jednim podudaranjem u ovom folderu. Dodirnite datoteku da biste je izuzeli.</string>
+    <string name="project_save">Primijeni odabrane promjene</string>
+    <string name="project_extension">Ekstenzije datoteka</string>
+    <string name="project_preview">Dodirnite datoteku da biste je uključili ili izuzeli.</string>
+</resources>

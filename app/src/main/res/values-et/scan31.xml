@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Skannimistööriistad</string>
+  <string name="scan_stitch">Liida ekraanipildid</string>
+  <string name="scan_overlap">Leia kattuvad alad</string>
+  <string name="scan_rename">Nimeta teksti põhjal ümber</string>
+  <string name="pdf_blank">Tükelda tühjade lehtede kohalt</string>
+  <string name="pdf_qr">Alusta iga QR-koodi juures uut faili</string>
+  <string name="pdf_keep_blanks">Säilita tühjad lehed</string>
+</resources>

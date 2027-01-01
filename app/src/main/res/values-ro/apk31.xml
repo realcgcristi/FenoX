@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Inspectează APK-ul</string>
+  <string name="apk_error">Nu s-a putut citi acest APK.</string>
+  <string name="apk_permissions">Permisiuni solicitate</string>
+  <string name="apk_added">Permisiuni noi</string>
+  <string name="apk_signers">Certificate de semnare</string>
+  <string name="apk_same">Aceiași semnatari ca la aplicația instalată</string>
+  <string name="apk_distinct">Semnatari diferiți de cei ai aplicației instalate</string>
+  <string name="apk_rotation">Certificate diferite din același istoric de semnare</string>
+  <string name="apk_missing">Nu s-a găsit nicio versiune instalată</string>
+  <string name="apk_no_native">Fără biblioteci native</string>
+</resources>

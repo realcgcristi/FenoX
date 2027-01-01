@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">不支援這個檔案名稱</string>
+    <string name="copy_case">名稱僅大小寫不同</string>
+    <string name="copy_fat">FAT32 無法儲存大小等於或超過 4 GiB 的檔案</string>
+    <string name="transfer_limit">速度限制</string>
+    <string name="transfer_unlimited">不限速</string>
+    <string name="transfer_parallel">同時複製兩個互不相依的檔案</string>
+    <string name="transfer_scheduled">已排程的複製工作</string>
+    <string name="transfer_last">最後執行</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Медиа хэрэгслүүд</string>
+  <string name="audio_similar">Төстэй аудио бичлэгүүд</string>
+  <string name="audio_listen">Хуулбарыг хогийн сав руу зөөхөөс өмнө бичлэгүүдийг харьцуулна уу.</string>
+  <string name="audio_convert">Аудио хөрвүүлэх</string>
+  <string name="audio_trim">Эхлэл, төгсгөлийн чимээгүй хэсгийг тайрах</string>
+  <string name="audio_keep">Шошго болон хавтасны зургийг хадгалах</string>
+  <string name="audio_lists">Тоглуулах жагсаалтууд</string>
+  <string name="audio_repair">Олдохгүй байгаа дууны холбоосыг засах</string>
+  <string name="audio_relative">Харьцангуй зам ашиглах</string>
+  <string name="video_storyboard">Кадрын төлөвлөгөө</string>
+  <string name="clip_add">Клип нэмэх</string>
+  <string name="clip_join">Клипүүдийг нэгтгэх</string>
+</resources>

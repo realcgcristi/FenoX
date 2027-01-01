@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Medijos įrankiai</string>
+  <string name="audio_similar">Panašūs garso įrašai</string>
+  <string name="audio_listen">Prieš perkeldami kopiją į šiukšlinę, palyginkite įrašus.</string>
+  <string name="audio_convert">Konvertuoti garsą</string>
+  <string name="audio_trim">Apkirpti tylą pradžioje ir pabaigoje</string>
+  <string name="audio_keep">Išlaikyti žymas ir viršelį</string>
+  <string name="audio_lists">Grojaraščiai</string>
+  <string name="audio_repair">Taisyti trūkstamų takelių nuorodas</string>
+  <string name="audio_relative">Naudoti santykinius kelius</string>
+  <string name="video_storyboard">Kadruotė</string>
+  <string name="clip_add">Pridėti klipą</string>
+  <string name="clip_join">Sujungti klipus</string>
+</resources>

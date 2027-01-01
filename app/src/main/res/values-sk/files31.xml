@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Offline katalóg diskov</string>
+    <string name="catalog_help">Uložte do tohto zariadenia názvy a veľkosti viditeľných súborov, aby ste ich mohli vyhľadať aj po odpojení disku. Sieťový priečinok sem pridáte otvorením.</string>
+    <string name="catalog_update">Vytvoriť katalóg disku</string>
+    <string name="action_problem">Operáciu sa nepodarilo dokončiť. Skontrolujte súbory, voľné miesto a povolenia.</string>
+    <string name="catalog_forget">Odstrániť katalóg</string>
+    <string name="linked_art">Zahrnúť súvisiace titulky, texty skladieb, obaly alebo metadáta. Zdieľané súbory zostanú na mieste.</string>
+    <string name="folder_twins">Duplicitné priečinky</string>
+    <string name="twins_hint">Porovnajte obsah a cesty súborov v tomto priečinku a podpriečinkoch. Nečitateľné priečinky a prázdne stromy priečinkov sa preskočia.</string>
+    <string name="flatten_here">Zhromaždiť súbory do jedného priečinka</string>
+    <string name="flatten_hint">Skopírujte všetky viditeľné súbory do jedného priečinka. Pred spustením skontrolujte duplicitné názvy. Originály zostanú na mieste.</string>
+    <string name="templates">Šablóny priečinkov</string>
+    <string name="template_paths">Na každý riadok zadajte jednu relatívnu cestu. Cesty k priečinkom ukončite znakom / a na vytvorenie prázdnych súborov zadajte ich názvy.</string>
+    <string name="template_name">Názov šablóny</string>
+    <string name="template_title">Názov nového priečinka</string>
+    <string name="template_save">Uložiť šablónu</string>
+    <string name="template_tree">Súbory a priečinky</string>
+    <string name="clips_title">História schránky</string>
+    <string name="clips_info">FenoX uchováva skopírované cesty a výbery súborov 24 hodín. Pripnutím ich uchováte dlhšie. Pri obnovení vystrihnutej položky vždy vznikne kópia.</string>
+    <string name="clips_enable">Zapamätať si kópie</string>
+    <string name="project_title">Nájsť a nahradiť v priečinku</string>
+    <string name="project_links">Opraviť nefunkčné odkazy</string>
+    <string name="project_help">Skontrolujte zmeny v súboroch UTF-8 s veľkosťou do 2 MB. Originály sa presunú do koša a dajú sa obnoviť z histórie akcií.</string>
+    <string name="project_regex">Regulárny výraz</string>
+    <string name="project_case">Rozlišovať veľké a malé písmená</string>
+    <string name="project_unique">Opraviť možno len odkazy s jedinou zhodou v tomto priečinku. Klepnutím na súbor ho vyradíte.</string>
+    <string name="project_save">Použiť vybrané zmeny</string>
+    <string name="project_extension">Prípony súborov</string>
+    <string name="project_preview">Klepnutím na súbor ho zahrniete alebo vylúčite.</string>
+</resources>

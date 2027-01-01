@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">Multimedia-tresnak</string>
+  <string name="audio_similar">Antzeko audioak</string>
+  <string name="audio_listen">Konparatu grabazioak kopia bat zakarrontzira eraman aurretik.</string>
+  <string name="audio_convert">Bihurtu audioa</string>
+  <string name="audio_trim">Moztu hasierako eta amaierako isilunea</string>
+  <string name="audio_keep">Mantendu etiketak eta azala</string>
+  <string name="audio_lists">Erreprodukzio-zerrendak</string>
+  <string name="audio_repair">Konpondu falta diren pisten estekak</string>
+  <string name="audio_relative">Erabili bide-izen erlatiboak</string>
+  <string name="video_storyboard">Gidoi grafikoa</string>
+  <string name="clip_add">Gehitu klipa</string>
+  <string name="clip_join">Elkartu klipak</string>
+</resources>

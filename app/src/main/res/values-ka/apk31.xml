@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">APK-ის შემოწმება</string>
+  <string name="apk_error">ამ APK-ის წაკითხვა ვერ მოხერხდა.</string>
+  <string name="apk_permissions">მოთხოვნილი ნებართვები</string>
+  <string name="apk_added">ახალი ნებართვები</string>
+  <string name="apk_signers">ხელმოწერის სერტიფიკატები</string>
+  <string name="apk_same">ხელმომწერები ემთხვევა დაყენებული აპის ხელმომწერებს</string>
+  <string name="apk_distinct">ხელმომწერები განსხვავდება დაყენებული აპის ხელმომწერებისგან</string>
+  <string name="apk_rotation">სხვადასხვა სერტიფიკატი ხელმოწერების ერთ ისტორიაში</string>
+  <string name="apk_missing">დაყენებული ვერსია ვერ მოიძებნა</string>
+  <string name="apk_no_native">საკუთარი ბიბლიოთეკები არ არის</string>
+</resources>

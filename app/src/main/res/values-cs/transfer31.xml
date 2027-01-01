@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Nepodporovaný název souboru</string>
+    <string name="copy_case">Názvy se liší pouze velikostí písmen</string>
+    <string name="copy_fat">Na FAT32 nelze uložit soubory o velikosti 4 GiB a větší</string>
+    <string name="transfer_limit">Omezení rychlosti</string>
+    <string name="transfer_unlimited">Bez omezení</string>
+    <string name="transfer_parallel">Kopírovat dva nezávislé soubory současně</string>
+    <string name="transfer_scheduled">Naplánovaná kopírování</string>
+    <string name="transfer_last">Spustit jako poslední</string>
+</resources>

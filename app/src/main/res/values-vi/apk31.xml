@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Kiểm tra APK</string>
+  <string name="apk_error">Không đọc được tệp APK này.</string>
+  <string name="apk_permissions">Các quyền được yêu cầu</string>
+  <string name="apk_added">Quyền mới</string>
+  <string name="apk_signers">Chứng chỉ ký</string>
+  <string name="apk_same">Cùng bên ký với ứng dụng đã cài đặt</string>
+  <string name="apk_distinct">Khác bên ký với ứng dụng đã cài đặt</string>
+  <string name="apk_rotation">Các chứng chỉ khác nhau trong cùng lịch sử ký</string>
+  <string name="apk_missing">Không tìm thấy phiên bản đã cài đặt</string>
+  <string name="apk_no_native">Không có thư viện gốc</string>
+</resources>

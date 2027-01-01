@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">मीडिया साधने</string>
+  <string name="audio_similar">सारख्या ऑडिओ फाइल्स</string>
+  <string name="audio_listen">प्रत कचरापेटीत टाकण्यापूर्वी रेकॉर्डिंगची तुलना करा.</string>
+  <string name="audio_convert">ऑडिओ रूपांतरित करा</string>
+  <string name="audio_trim">सुरुवातीचा आणि शेवटचा शांत भाग कापा</string>
+  <string name="audio_keep">टॅग आणि मुखपृष्ठाचे चित्र ठेवा</string>
+  <string name="audio_lists">प्लेलिस्ट</string>
+  <string name="audio_repair">न सापडणाऱ्या ट्रॅकच्या लिंक दुरुस्त करा</string>
+  <string name="audio_relative">सापेक्ष पाथ वापरा</string>
+  <string name="video_storyboard">स्टोरीबोर्ड</string>
+  <string name="clip_add">क्लिप जोडा</string>
+  <string name="clip_join">क्लिप एकत्र करा</string>
+</resources>

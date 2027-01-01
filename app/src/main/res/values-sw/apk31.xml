@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Kagua APK</string>
+  <string name="apk_error">Imeshindikana kusoma APK hii.</string>
+  <string name="apk_permissions">Ruhusa zilizoombwa</string>
+  <string name="apk_added">Ruhusa mpya</string>
+  <string name="apk_signers">Vyeti vya kutia saini</string>
+  <string name="apk_same">Waliotia saini ni wale wale wa programu iliyosakinishwa</string>
+  <string name="apk_distinct">Waliotia saini ni tofauti na wa programu iliyosakinishwa</string>
+  <string name="apk_rotation">Vyeti tofauti katika historia moja ya kutia saini</string>
+  <string name="apk_missing">Hakuna toleo lililosakinishwa lililopatikana</string>
+  <string name="apk_no_native">Hakuna maktaba asilia</string>
+</resources>

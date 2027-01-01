@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">የቅኝት መሣሪያዎች</string>
+  <string name="scan_stitch">የማያ ገጽ ቅጽበታዊ ገጽ እይታዎችን አያይዝ</string>
+  <string name="scan_overlap">ተደራራቢ ክፍሎችን ፈልግ</string>
+  <string name="scan_rename">ከጽሑፉ ስም ቀይር</string>
+  <string name="pdf_blank">በባዶ ገጾች ላይ ክፈል</string>
+  <string name="pdf_qr">በእያንዳንዱ የQR ኮድ ላይ ፋይል ጀምር</string>
+  <string name="pdf_keep_blanks">ባዶ ገጾችን አቆይ</string>
+</resources>

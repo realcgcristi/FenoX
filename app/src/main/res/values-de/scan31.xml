@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Scanwerkzeuge</string>
+  <string name="scan_stitch">Screenshots zusammenfügen</string>
+  <string name="scan_overlap">Überlappungen finden</string>
+  <string name="scan_rename">Anhand von Text umbenennen</string>
+  <string name="pdf_blank">An leeren Seiten trennen</string>
+  <string name="pdf_qr">Bei jedem QR-Code eine neue Datei beginnen</string>
+  <string name="pdf_keep_blanks">Leere Seiten behalten</string>
+</resources>

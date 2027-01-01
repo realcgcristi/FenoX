@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">ఫైల్ పేరుకు మద్దతు లేదు</string>
+    <string name="copy_case">పేర్లలో పెద్ద, చిన్న అక్షరాల తేడా మాత్రమే ఉంది</string>
+    <string name="copy_fat">FAT32లో 4 GiB లేదా అంతకంటే పెద్ద ఫైల్‌లను నిల్వ చేయలేరు</string>
+    <string name="transfer_limit">వేగ పరిమితి</string>
+    <string name="transfer_unlimited">పరిమితి లేదు</string>
+    <string name="transfer_parallel">రెండు స్వతంత్ర ఫైల్‌లను ఒకేసారి కాపీ చేయండి</string>
+    <string name="transfer_scheduled">షెడ్యూల్ చేసిన కాపీలు</string>
+    <string name="transfer_last">చివరగా అమలు చేయండి</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+  <string name="apk_inspector">Suriin ang APK</string>
+  <string name="apk_error">Hindi mabasa ang APK na ito.</string>
+  <string name="apk_permissions">Mga hinihinging pahintulot</string>
+  <string name="apk_added">Mga bagong pahintulot</string>
+  <string name="apk_signers">Mga sertipiko sa paglagda</string>
+  <string name="apk_same">Pareho ang mga lumagda rito at sa naka-install na app</string>
+  <string name="apk_distinct">Iba ang mga lumagda rito sa mga lumagda sa naka-install na app</string>
+  <string name="apk_rotation">Magkaibang sertipiko sa iisang kasaysayan ng paglagda</string>
+  <string name="apk_missing">Walang nakitang naka-install na bersyon</string>
+  <string name="apk_no_native">Walang native na library</string>
+</resources>

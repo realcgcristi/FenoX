@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Catálogo de unidades sen conexión</string>
+    <string name="catalog_help">Garda neste dispositivo os nomes e tamaños dos ficheiros visibles para buscalos mesmo despois de desconectar a unidade. Abre un cartafol de rede para engadilo aquí.</string>
+    <string name="catalog_update">Catalogar esta unidade</string>
+    <string name="action_problem">Non se puido rematar. Comproba os ficheiros, o espazo libre e os permisos.</string>
+    <string name="catalog_forget">Esquecer o catálogo</string>
+    <string name="linked_art">Incluír os subtítulos, letras, portadas ou metadatos asociados. Os ficheiros compartidos quedan no seu sitio.</string>
+    <string name="folder_twins">Cartafoles duplicados</string>
+    <string name="twins_hint">Compara o contido e as rutas dos ficheiros deste cartafol e dos subcartafoles. Omítense os cartafoles ilexibles e as árbores baleiras.</string>
+    <string name="flatten_here">Xuntar os ficheiros nun cartafol</string>
+    <string name="flatten_hint">Copia todos os ficheiros visibles nun só cartafol. Revisa os nomes duplicados antes de comezar. Os orixinais quedan no seu sitio.</string>
+    <string name="templates">Modelos de cartafoles</string>
+    <string name="template_paths">Unha ruta relativa por liña. Remata as rutas de cartafoles con / e indica os nomes dos ficheiros baleiros que queres crear.</string>
+    <string name="template_name">Nome do modelo</string>
+    <string name="template_title">Nome do novo cartafol</string>
+    <string name="template_save">Gardar modelo</string>
+    <string name="template_tree">Ficheiros e cartafoles</string>
+    <string name="clips_title">Historial do portapapeis</string>
+    <string name="clips_info">FenoX garda as rutas copiadas e as seleccións de ficheiros durante 24 horas. Fíxaas para conservalas máis tempo. Restaurar un elemento cortado sempre crea unha copia.</string>
+    <string name="clips_enable">Lembrar copias</string>
+    <string name="project_title">Buscar e substituír no cartafol</string>
+    <string name="project_links">Reparar ligazóns rotas</string>
+    <string name="project_help">Revisa os cambios en ficheiros UTF-8 de ata 2 MB. Os orixinais van á papeleira e pódense restaurar desde o historial para desfacer cambios.</string>
+    <string name="project_regex">Expresión regular</string>
+    <string name="project_case">Distinguir maiúsculas de minúsculas</string>
+    <string name="project_unique">Só se poden reparar as ligazóns cunha única coincidencia neste cartafol. Toca un ficheiro para excluílo.</string>
+    <string name="project_save">Aplicar os cambios seleccionados</string>
+    <string name="project_extension">Extensións dos ficheiros</string>
+    <string name="project_preview">Toca un ficheiro para incluílo ou excluílo.</string>
+</resources>

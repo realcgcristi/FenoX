@@ -1,0 +1,9 @@
+<resources>
+  <string name="scan_tools">Скандоо куралдары</string>
+  <string name="scan_stitch">Скриншотторду бириктирүү</string>
+  <string name="scan_overlap">Кабатталган бөлүктөрдү табуу</string>
+  <string name="scan_rename">Текст боюнча атын өзгөртүү</string>
+  <string name="pdf_blank">Бош барактардан бөлүү</string>
+  <string name="pdf_qr">Ар бир QR коддон жаңы файл баштоо</string>
+  <string name="pdf_keep_blanks">Бош барактарды сактоо</string>
+</resources>

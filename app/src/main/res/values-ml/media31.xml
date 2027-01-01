@@ -1,0 +1,14 @@
+<resources>
+  <string name="media_tools">മീഡിയ ഉപകരണങ്ങൾ</string>
+  <string name="audio_similar">സമാനമായ ഓഡിയോ</string>
+  <string name="audio_listen">ഒരു പകർപ്പ് ട്രാഷിലേക്ക് നീക്കുന്നതിന് മുമ്പ് റെക്കോർഡിങ്ങുകൾ താരതമ്യം ചെയ്യുക.</string>
+  <string name="audio_convert">ഓഡിയോ പരിവർത്തനം ചെയ്യുക</string>
+  <string name="audio_trim">തുടക്കത്തിലെയും അവസാനത്തിലെയും നിശ്ശബ്ദത നീക്കുക</string>
+  <string name="audio_keep">ടാഗുകളും കവർ ചിത്രവും നിലനിർത്തുക</string>
+  <string name="audio_lists">പ്ലേലിസ്റ്റുകൾ</string>
+  <string name="audio_repair">നഷ്ടപ്പെട്ട ട്രാക്കുകളുടെ ലിങ്കുകൾ ശരിയാക്കുക</string>
+  <string name="audio_relative">ആപേക്ഷിക പാതകൾ ഉപയോഗിക്കുക</string>
+  <string name="video_storyboard">സ്റ്റോറിബോർഡ്</string>
+  <string name="clip_add">ക്ലിപ്പ് ചേർക്കുക</string>
+  <string name="clip_join">ക്ലിപ്പുകൾ യോജിപ്പിക്കുക</string>
+</resources>

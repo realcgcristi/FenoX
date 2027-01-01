@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Файл атауына қолдау көрсетілмейді</string>
+    <string name="copy_case">Атаулар тек әріп регистрімен ерекшеленеді</string>
+    <string name="copy_fat">FAT32 жүйесінде көлемі 4 GiB немесе одан үлкен файлдарды сақтау мүмкін емес</string>
+    <string name="transfer_limit">Жылдамдық шегі</string>
+    <string name="transfer_unlimited">Шектеусіз</string>
+    <string name="transfer_parallel">Екі тәуелсіз файлды қатар көшіру</string>
+    <string name="transfer_scheduled">Жоспарланған көшірулер</string>
+    <string name="transfer_last">Ең соңында іске қосу</string>
+</resources>

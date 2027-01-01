@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">離線磁碟機目錄</string>
+    <string name="catalog_help">將可見檔案的名稱和大小儲存在這部裝置上，即使中斷連線後也可搜尋。開啟網絡資料夾即可將其加入這裏。</string>
+    <string name="catalog_update">為此磁碟機建立目錄</string>
+    <string name="action_problem">無法完成操作。請檢查檔案、可用空間和權限。</string>
+    <string name="catalog_forget">移除目錄記錄</string>
+    <string name="linked_art">包括相符的字幕、歌詞、封面或中繼資料。共用檔案會留在原處。</string>
+    <string name="folder_twins">重複的資料夾</string>
+    <string name="twins_hint">比較此資料夾和子資料夾中的檔案內容及路徑。系統會略過無法讀取的資料夾和沒有檔案的目錄樹。</string>
+    <string name="flatten_here">將檔案集中到一個資料夾</string>
+    <string name="flatten_hint">將所有可見檔案複製到同一個資料夾。開始前請檢查重複的檔名。原始檔案會留在原處。</string>
+    <string name="templates">資料夾範本</string>
+    <string name="template_paths">每行輸入一個相對路徑。資料夾路徑以 / 結尾。輸入檔名即可建立空白檔案。</string>
+    <string name="template_name">範本名稱</string>
+    <string name="template_title">新資料夾名稱</string>
+    <string name="template_save">儲存範本</string>
+    <string name="template_tree">檔案和資料夾</string>
+    <string name="clips_title">剪貼簿記錄</string>
+    <string name="clips_info">FenoX 會保留複製的路徑和選取的檔案清單 24 小時。釘選項目即可保留更久。還原剪下的項目時一律會建立副本。</string>
+    <string name="clips_enable">記住複製記錄</string>
+    <string name="project_title">在資料夾中尋找及取代</string>
+    <string name="project_links">修復失效的連結</string>
+    <string name="project_help">檢查大小不超過 2 MB 的 UTF-8 檔案變更。原始檔案會移至垃圾桶，可從復原記錄還原。</string>
+    <string name="project_regex">規則運算式</string>
+    <string name="project_case">區分大小寫</string>
+    <string name="project_unique">只可修復在此資料夾中有唯一相符項目的連結。輕觸檔案即可排除。</string>
+    <string name="project_save">套用所選變更</string>
+    <string name="project_extension">副檔名</string>
+    <string name="project_preview">輕觸檔案即可加入或排除。</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="copy_bad_name">Fayl nomi qoʻllab-quvvatlanmaydi</string>
+    <string name="copy_case">Nomlar faqat katta va kichik harflar bilan farqlanadi</string>
+    <string name="copy_fat">FAT32 tizimida hajmi 4 GiB yoki undan katta fayllarni saqlab boʻlmaydi</string>
+    <string name="transfer_limit">Tezlik chegarasi</string>
+    <string name="transfer_unlimited">Cheklanmagan</string>
+    <string name="transfer_parallel">Ikkita mustaqil faylni bir vaqtda nusxalash</string>
+    <string name="transfer_scheduled">Rejalashtirilgan nusxalashlar</string>
+    <string name="transfer_last">Eng oxirida ishga tushirish</string>
+</resources>

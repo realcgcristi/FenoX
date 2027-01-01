@@ -1,0 +1,30 @@
+<resources>
+    <string name="drive_catalog">Автономний каталог дисків</string>
+    <string name="catalog_help">Збережіть на цьому пристрої назви й розміри видимих файлів, щоб шукати їх навіть після від’єднання диска. Відкрийте мережеву папку, щоб додати її сюди.</string>
+    <string name="catalog_update">Створити каталог диска</string>
+    <string name="action_problem">Не вдалося завершити дію. Перевірте файли, вільне місце й дозволи.</string>
+    <string name="catalog_forget">Видалити каталог</string>
+    <string name="linked_art">Додати пов’язані субтитри, тексти пісень, обкладинки або метадані. Спільні файли залишаться на місці.</string>
+    <string name="folder_twins">Дублікати папок</string>
+    <string name="twins_hint">Порівняйте вміст і шляхи файлів у цій папці й підпапках. Не враховуються недоступні для читання папки та порожні дерева папок.</string>
+    <string name="flatten_here">Зібрати файли в одну папку</string>
+    <string name="flatten_hint">Скопіюйте всі видимі файли в одну папку. Перед початком перевірте однакові назви. Оригінали залишаться на місці.</string>
+    <string name="templates">Шаблони папок</string>
+    <string name="template_paths">Один відносний шлях у рядку. У кінці шляху до папки додайте /, а для створення порожніх файлів укажіть їхні назви.</string>
+    <string name="template_name">Назва шаблону</string>
+    <string name="template_title">Назва нової папки</string>
+    <string name="template_save">Зберегти шаблон</string>
+    <string name="template_tree">Файли й папки</string>
+    <string name="clips_title">Історія буфера обміну</string>
+    <string name="clips_info">FenoX зберігає скопійовані шляхи та списки вибраних файлів 24 години. Закріпіть їх, щоб зберігати довше. Відновлення вирізаного елемента завжди створює копію.</string>
+    <string name="clips_enable">Запам’ятовувати копії</string>
+    <string name="project_title">Знайти й замінити в папці</string>
+    <string name="project_links">Виправити неробочі посилання</string>
+    <string name="project_help">Перегляньте зміни у файлах UTF-8 розміром до 2 МБ. Оригінали потраплять до кошика. Їх можна відновити з історії дій.</string>
+    <string name="project_regex">Регулярний вираз</string>
+    <string name="project_case">Враховувати регістр</string>
+    <string name="project_unique">Можна виправити лише посилання з єдиним збігом у цій папці. Торкніться файлу, щоб виключити його.</string>
+    <string name="project_save">Застосувати вибрані зміни</string>
+    <string name="project_extension">Розширення файлів</string>
+    <string name="project_preview">Торкніться файлу, щоб додати його до списку або вилучити зі списку.</string>
+</resources>
