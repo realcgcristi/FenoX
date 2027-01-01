@@ -2,6 +2,7 @@ package com.local.filemanager
 
 import android.appwidget.AppWidgetManager
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -61,17 +62,27 @@ class WidgetSettings : FenoXActivity() {
     if (storage == null) finish()
   }
 
-  private fun apply(form: WidgetForm, disk: Boolean) {
+  private fun apply(form: WidgetForm, disk: Boolean, trees: Map<String, String>) {
     check(WidgetForm.provider(this, id) == disk)
     val records = WidgetForm.records(this)
     val previous = records.getString(id.toString(), null)
+    val held = mutableListOf<Uri>()
     try {
+      val used = form.slots.filter { it.kind == "volume" }.map { it.key } + form.volume
+      for ((volume, value) in trees) if (volume in used) {
+        val tree = Uri.parse(value)
+        require(tree.matchesVolume(volume))
+        TreeGrants.take(this, tree, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        held += tree
+      }
       check(form.save(this, id))
       val widget = if (disk) StorageWidget() else ActionsWidget()
       widget.onUpdate(this, AppWidgetManager.getInstance(this), intArrayOf(id))
     } catch (error: Exception) {
       records.edit().putString(id.toString(), previous).commit()
       throw error
+    } finally {
+      TreeGrants.done(this, held)
     }
   }
 
@@ -86,6 +97,7 @@ class WidgetSettings : FenoXActivity() {
     var editing by rememberSaveable { mutableIntStateOf(none) }
     var browse by rememberSaveable { mutableStateOf(false) }
     var pending by rememberSaveable { mutableStateOf("") }
+    var trees by rememberSaveable { mutableStateOf(hashMapOf<String, String>()) }
     var busy by remember { mutableStateOf(false) }
     val catalog by produceState<WidgetCatalog?>(null, revision) {
       value = withContext(Dispatchers.IO) {
@@ -121,7 +133,7 @@ class WidgetSettings : FenoXActivity() {
         val uri = checkNotNull(intent.data)
         require(uri.matchesVolume(wanted))
         check(intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
-        contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        trees = HashMap(trees).apply { put(wanted, uri.toString()) }
         choose(WidgetItem("volume", wanted))
         revision++
       }.onFailure { unavailable() }
@@ -130,7 +142,7 @@ class WidgetSettings : FenoXActivity() {
     fun select(item: WidgetItem) {
       if (item.kind != "volume" || item.key == "primary") return choose(item)
       val source = catalog?.volumes?.find { it.id == item.key } ?: return unavailable()
-      if (source.tree != null) return choose(item)
+      if (source.tree != null || item.key in trees) return choose(item)
       pending = item.key
       runCatching {
         val intent = if (Build.VERSION.SDK_INT >= 29) checkNotNull(source.device).createOpenDocumentTreeIntent()
@@ -144,7 +156,7 @@ class WidgetSettings : FenoXActivity() {
       busy = true
       scope.launch {
         try {
-          withContext(Dispatchers.IO) { apply(form, disk) }
+          withContext(Dispatchers.IO) { apply(form, disk, trees) }
           setResult(RESULT_OK, reply)
           finish()
         } catch (cancelled: CancellationException) {

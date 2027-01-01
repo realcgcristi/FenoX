@@ -47,13 +47,14 @@ internal data class WidgetForm(
   val volume: String = "primary",
   val launcher: Boolean = false,
   val token: String = "",
+  val names: Boolean = false,
 ) : Serializable {
   fun choose(index: Int, item: WidgetItem) = if (index < 0) copy(volume = item.key)
     else copy(slots = slots.toMutableList().apply { set(index, item) })
 
   fun save(context: Context, id: Int): Boolean {
     val record = JSONObject().put("token", UUID.randomUUID().toString()).put("volume", volume)
-      .put("launcher", launcher).put("slots", JSONArray().apply {
+      .put("launcher", launcher).put("names", names).put("slots", JSONArray().apply {
         slots.forEach { put(JSONObject().put("type", it.kind).put("key", it.key)) }
       })
     return records(context).edit().putString(id.toString(), record.toString()).commit()
@@ -76,9 +77,12 @@ internal data class WidgetForm(
         WidgetForm(List(items.length()) {
           val item = items.getJSONObject(it)
           WidgetItem(item.getString("type"), item.getString("key"))
-        }, record.getString("volume"), record.getBoolean("launcher"), record.getString("token"))
+        }, record.getString("volume"), record.getBoolean("launcher"), record.getString("token"), record.optBoolean("names"))
       }.getOrNull()
     }
+
+    fun collection(context: Context, id: Int) = AppWidgetManager.getInstance(context).getAppWidgetInfo(id)?.provider ==
+      ComponentName(context, CollectionWidget::class.java)
 
     fun provider(context: Context, id: Int): Boolean? {
       val provider = AppWidgetManager.getInstance(context).getAppWidgetInfo(id)?.provider ?: return null
@@ -120,7 +124,7 @@ internal class WidgetCatalog(private val context: Context) {
   }
   val searches get() = settings.folders.value
   val tags get() = Tags.get(context).all.value
-  val bookmarks get() = settings.bookmarks.value.filter { it !in settings.home.value.hidden && folder(it) != null }
+  val bookmarks get() = settings.bookmarks.value.filter { !settings.omitted(it) && it !in settings.home.value.hidden && folder(it) != null }
 
   fun folder(path: String): File? = runCatching {
     File(path).takeIf { it.startsWith(root) && it.isDirectory && it.canRead() && it.canonicalFile == it &&
@@ -158,11 +162,18 @@ internal fun WidgetLaunch(
     val id = request.getIntExtra("fenoxWidget", -1)
     val slot = request.getIntExtra("slot", -1)
     val catalog = WidgetCatalog(activity)
+    val member = request.getStringExtra("member")
+    var file: FileEntry? = null
     val item = withContext(Dispatchers.IO) {
       val form = WidgetForm.read(activity, id) ?: return@withContext null
-      val storage = WidgetForm.provider(activity, id) ?: return@withContext null
+      val collection = WidgetForm.collection(activity, id)
+      val storage = if (collection) false else WidgetForm.provider(activity, id) ?: return@withContext null
       if (form.token != request.getStringExtra("token")) return@withContext null
       val target = form.slots.getOrNull(slot) ?: return@withContext null
+      if (member != null) {
+        if (!collection) return@withContext null
+        file = members(activity, form).files.find { it.member(form) == member } ?: return@withContext null
+      }
       catalog.resolved(target, form.volume.takeIf { storage })
     }
     fun unavailable() {
@@ -174,6 +185,8 @@ internal fun WidgetLaunch(
       if (volume?.tree == null) unavailable() else route(Connections(volume.tree.toString()))
     } else if (!FileRepository(activity).hasStorageAccess()) {
       Toast.makeText(activity, R.string.permission_denied, Toast.LENGTH_SHORT).show()
+    } else if (file != null) {
+      file?.let { open(it, listOf(it)) }
     } else when (item.kind) {
       "folder" -> {
         val folder = withContext(Dispatchers.IO) { catalog.folder(item.key) }

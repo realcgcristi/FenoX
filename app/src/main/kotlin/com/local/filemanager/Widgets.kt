@@ -112,6 +112,10 @@ abstract class FenoXWidget(private val storage: Boolean) : AppWidgetProvider() {
     val edit = WidgetForm.records(context).edit()
     ids.forEach { edit.remove(it.toString()) }
     edit.apply()
+    val pending = goAsync()
+    kotlin.concurrent.thread(name = "widget-grants") {
+      try { TreeGrants.done(context.applicationContext) } finally { pending?.finish() }
+    }
   }
 
   override fun onRestored(context: Context, oldIds: IntArray, newIds: IntArray) {
@@ -139,7 +143,7 @@ class ActionsWidget : FenoXWidget(false)
 
 internal fun refreshWidgets(context: Context) {
   val manager = AppWidgetManager.getInstance(context)
-  for (provider in listOf(StorageWidget(), ActionsWidget())) {
+  for (provider in listOf(StorageWidget(), ActionsWidget(), CollectionWidget())) {
     val ids = manager.getAppWidgetIds(ComponentName(context, provider.javaClass))
     if (ids.isNotEmpty()) provider.onUpdate(context, manager, ids)
   }
