@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.viewer
 
+import androidx.compose.foundation.verticalScroll
 import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -71,6 +72,18 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
       } finally { job = null }
     }
   }
+  var stored by remember(file) { mutableStateOf(emptyList<Cue>()) }
+  var sidecar by remember(file) { mutableStateOf<File?>(null) }
+  val allow = SettingsStore.get(context).recording && "/." !in file.path
+  LaunchedEffect(file) {
+    run(R.string.speech_error) {
+      val existing = FindIndex.speech(context, file)
+      stored = existing
+      rows = existing
+      sidecar = listOf("srt", "vtt", "SRT", "VTT").map { File(file.parentFile, file.nameWithoutExtension + "." + it) }
+        .firstOrNull { it.isFile && it.canonicalFile == it }
+    }
+  }
   fun listen(cue: Cue) {
     val audio = player ?: ExoPlayer.Builder(context).build().also {
       player = it
@@ -102,18 +115,42 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
   }
   editing?.let { cue ->
     var text by remember(cue) { mutableStateOf(cue.text) }
+    var start by remember(cue) { mutableStateOf((cue.start / 1000.0).toString()) }
+    var end by remember(cue) { mutableStateOf((cue.end / 1000.0).toString()) }
+    fun ms(value: String) = value.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0 }?.let { (it * 1000).toLong() }
+    val a = ms(start)
+    val b = ms(end)
+    val at = rows.indexOf(cue)
+    val wave = com.local.filemanager.ui.player.peaks(Uri.fromFile(file))
+    val valid = a != null && b != null && a >= (rows.getOrNull(at - 1)?.end ?: 0L) && a < b &&
+      b <= (rows.getOrNull(at + 1)?.start ?: wave?.length?.takeIf { it > 0 } ?: Long.MAX_VALUE)
     WindowPrompt({ editing = null }, title = {
       Text(stringResource(R.string.luna_edit) + " · " + formatDuration(cue.start))
     }, text = {
-      EntryField(text, { text = it }, Modifier.fillMaxWidth(), singleLine = true)
+      Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+        EntryField(text, { text = it }, Modifier.fillMaxWidth(), singleLine = true)
+        Detail(stringResource(R.string.subtitle_time))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          EntryField(start, { start = it }, Modifier.weight(1f), label = { Text("A") }, singleLine = true)
+          EntryField(end, { end = it }, Modifier.weight(1f), label = { Text("B") }, singleLine = true)
+        }
+        if (wave != null) com.local.filemanager.ui.player.Waveform(wave, a ?: cue.start, a, b) { time ->
+          if (kotlin.math.abs(time - (a ?: cue.start)) <= kotlin.math.abs(time - (b ?: cue.end)))
+            start = (time / 1000.0).toString()
+          else end = (time / 1000.0).toString()
+        }
+        ToolButton({ if (a != null && b != null && valid) listen(cue.copy(start = a, end = b)) }) {
+          Text(stringResource(R.string.player_play))
+        }
+      }
     }, confirmButton = {
       ActionButton({
-        val next = cue.copy(text = text.replace('\n', ' ').replace('\r', ' ').trim())
+        val next = cue.copy(start = a ?: cue.start, end = b ?: cue.end, text = text.replace('\n', ' ').replace('\r', ' ').trim())
         rows = rows.map { if (it === cue) next else it }
         if (playing == cue) playing = next
         saved = null
         editing = null
-      }, enabled = text.isNotBlank()) { Text(stringResource(R.string.editor_save)) }
+      }, enabled = valid && text.isNotBlank()) { Text(stringResource(R.string.editor_save)) }
     }, dismissButton = {
       PearlButton({ editing = null }) { Text(stringResource(R.string.rename_cancel)) }
     })
@@ -127,7 +164,12 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
         for (model in speechPacks) ScopeButton(pack == model, { pack = model; failure = 0 },
           { Text(model.locale.getDisplayLanguage(locale)) })
       }
-      if (!installed) {
+      if (rows.isEmpty()) sidecar?.let { matched ->
+        Option(R.string.subtitle_open, Icons.Rounded.Subtitles) {
+          run(R.string.speech_error) { rows = subtitles(matched) }
+        }
+      }
+      if (!installed && rows.isEmpty()) {
         ActionButton({
           run(R.string.ocr_download_error) {
             pack.install(context) { progress = it }
@@ -159,6 +201,18 @@ internal fun Transcribe(file: File, reveal: ((String) -> Unit)?, close: () -> Un
           }) {
             Icon(Icons.Rounded.SaveAlt, stringResource(R.string.editor_save))
             Text(format.uppercase(), Modifier.padding(start = 4.dp))
+          }
+        }
+        if (allow) {
+          if (rows != stored) {
+            Detail(stringResource(R.string.subtitle_hint))
+            Option(R.string.index_spoken, Icons.Rounded.Search) {
+              val snapshot = rows
+              run(R.string.editor_write) { FindIndex.store(context, file, snapshot); stored = snapshot }
+            }
+          }
+          if (stored.isNotEmpty()) Option(R.string.index_remove, Icons.Rounded.DeleteOutline) {
+            run(R.string.editor_write) { FindIndex.store(context, file, emptyList()); stored = emptyList() }
           }
         }
         saved?.let { output ->
