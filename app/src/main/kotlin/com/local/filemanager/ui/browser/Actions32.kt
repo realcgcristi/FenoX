@@ -33,7 +33,7 @@ private val actions = listOf(
   R.string.list_export, R.string.time_edit, R.string.file_links, R.string.project_title, R.string.project_links,
   R.string.references, R.string.templates, R.string.folder_twins, R.string.flatten_here, R.string.checksums,
   R.string.automation, R.string.snapshot_title, R.string.git_open, R.string.folder_style,
-  R.string.go_path, R.string.select_pattern, R.string.saved_groups, R.string.file_handlers, R.string.mtp,
+  R.string.go_path, R.string.integrity_scan, R.string.select_pattern, R.string.saved_groups, R.string.file_handlers, R.string.mtp,
   R.string.root_files, R.string.shizuku, R.string.offline_packs, R.string.merge_three, R.string.side_compare,
 )
 
@@ -143,6 +143,7 @@ internal fun FileTools(state: BrowserUiState, open: (String) -> Unit, select: (S
     Ordered {
       fun route(label: Int, icon: ImageVector, block: Panel) = add(label, icon) { tool = block }
       route(R.string.go_path, Icons.Rounded.FolderOpen) { Address(state.path, { close(); open(it) }, it) }
+      route(R.string.integrity_scan, Icons.Rounded.FactCheck) { Examine(File(state.path), it) }
       if (state.entries.isNotEmpty()) {
         route(R.string.select_pattern, Icons.Rounded.Checklist) { SelectPattern(state.entries, { select(it); close() }, it) }
         route(R.string.list_export, Icons.Rounded.List) { FileList(state.selectedEntries.ifEmpty { state.entries }, it) }
