@@ -73,7 +73,7 @@ internal class Routines(private val app: Context) {
     val folder = File(rule.source)
     val destination = File(rule.action.path)
     check(folder != root && folder.available(root) && destination.available(root) && folder != destination)
-    check(!rule.action.move && rule.hours in setOf(0, 1, 24))
+    check(!rule.action.move && rule.hours in setOf(-1, 0, 1, 24))
     check(list().filterNot { it.id == rule.id }.all(rule::allows))
     if (rule.action.tag != null) check(Tags.get(app).all.value.any { it.id == rule.action.tag })
   }
@@ -82,20 +82,25 @@ internal class Routines(private val app: Context) {
     validate(rule)
     check(prefs.edit().putString(rule.id, rule.json()).commit())
     try {
-      if (rule.hours > 0) {
-        val request = PeriodicWorkRequestBuilder<AutomationWorker>(rule.hours.toLong(), TimeUnit.HOURS)
+      if (rule.hours != 0) {
+        val minutes = if (rule.hours < 0) 15L else rule.hours * 60L
+        val request = PeriodicWorkRequestBuilder<AutomationWorker>(minutes, TimeUnit.MINUTES)
           .setInputData(workDataOf("id" to rule.id))
           .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).setRequiresStorageNotLow(true).build())
           .build()
         work.enqueueUniquePeriodicWork(name(rule.id), ExistingPeriodicWorkPolicy.UPDATE, request).result.get()
+        if (rule.hours < 0) watch(app)
       }
     } catch (e: Exception) { prefs.edit().remove(rule.id).commit(); throw e }
   }
 
   suspend fun remove(rule: Routine) {
     work.cancelUniqueWork(name(rule.id)).result.get()
+    work.cancelUniqueWork("arrival.${rule.id}").result.get()
+    app.revoke(rule.id)
     mutex.withLock {
       check(prefs.edit().remove(rule.id).commit())
+      watch(app)
       results.edit().remove(rule.id).apply()
       ledger(rule.id).edit().clear().apply()
     }
@@ -203,7 +208,7 @@ internal fun Automations(initial: String?, close: () -> Unit) {
       for (item in saved) {
         HorizontalDivider()
         Text(item.source + " → " + item.action.path, Modifier.padding(12.dp))
-        val interval = stringResource(when (item.hours) { 1 -> R.string.sync_hourly; 24 -> R.string.sync_daily; else -> R.string.sync_manual })
+        val interval = stringResource(when (item.hours) { -1 -> R.string.sync_auto; 1 -> R.string.sync_hourly; 24 -> R.string.sync_daily; else -> R.string.sync_manual })
         Detail(listOf(interval, item.preset, item.prefix, item.ext, repo.status(item.id)).filter { it.isNotEmpty() }.joinToString(" · "))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
           TextButton({ run { repo.run(item.id) } }, Modifier.weight(1f)) { Text(stringResource(R.string.automation_run)) }
@@ -233,7 +238,7 @@ internal fun Automations(initial: String?, close: () -> Unit) {
       OutlinedTextField(rule.prefix, { draft = rule.copy(prefix = it.take(128)) }, Modifier.fillMaxWidth(),
         singleLine = true, label = { Text(stringResource(R.string.rule_prefix)) })
       Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        for ((hours, label) in listOf(0 to R.string.sync_manual, 1 to R.string.sync_hourly, 24 to R.string.sync_daily))
+        for ((hours, label) in listOf(0 to R.string.sync_manual, -1 to R.string.sync_auto, 1 to R.string.sync_hourly, 24 to R.string.sync_daily))
           FilterChip(rule.hours == hours, { draft = rule.copy(hours = hours) }, { Text(stringResource(label)) })
       }
       if (rule.source == root || !rule.allows(rule) || saved.any { !rule.allows(it) }) {

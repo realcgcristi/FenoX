@@ -53,6 +53,7 @@ open class MainActivity : FenoXActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    com.local.filemanager.ui.browser.watch(this)
     if (savedInstanceState == null && intent.action == "$packageName.shortcut") shortcut.value = intent
   }
 

@@ -117,3 +117,36 @@ class RoutinePicker : FenoXActivity() {
     }
   }
 }
+
+internal fun watch(context: Context) {
+  val app = context.applicationContext
+  scope.launch {
+    synchronized(observers) {
+      val rules = runCatching { Routines(app).list() }.getOrNull()?.filter { it.hours == -1 }
+        ?.associateBy { it.id } ?: return@synchronized
+      for (id in observers.keys - rules.keys) observers.remove(id)?.stopWatching()
+      for ((id, rule) in rules) if (id !in observers) {
+        val observer = object : FileObserver(rule.source, FileObserver.CLOSE_WRITE or FileObserver.MOVED_TO) {
+          private var pending: Job? = null
+
+          @Synchronized
+          override fun onEvent(event: Int, path: String?) {
+            if (path == null || path.startsWith('.') || !path.startsWith(rule.prefix, true)) return
+            val owner = this
+            pending?.cancel()
+            pending = scope.launch arrival@{
+              delay(65_000)
+              if (synchronized(observers) { observers[id] !== owner }) return@arrival
+              val request = OneTimeWorkRequestBuilder<AutomationWorker>()
+                .setInputData(workDataOf("id" to id))
+                .setConstraints(Constraints.Builder().setRequiresStorageNotLow(true).build())
+                .build()
+              WorkManager.getInstance(app).enqueueUniqueWork("arrival.$id", ExistingWorkPolicy.KEEP, request)
+            }
+          }
+        }
+        runCatching { observer.startWatching(); observers[id] = observer }
+      }
+    }
+  }
+}
