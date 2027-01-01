@@ -24,6 +24,7 @@ private val scheme = Regex("^[A-Za-z][A-Za-z0-9+.-]*:")
 internal data class ProjectRule(
   val repair: Boolean, val query: String, val replacement: String, val regex: Boolean,
   val exact: Boolean, val extensions: String,
+  val redirect: Pair<File, File>? = null,
 ) {
   val pattern by lazy {
     if (repair || query.isEmpty()) null else runCatching {
@@ -102,14 +103,18 @@ private fun revise(file: File, bytes: ByteArray, base: File, rule: ProjectRule, 
     val absolute = decoded.startsWith('/')
     val from = checkNotNull(file.parentFile)
     val path = if (absolute) File(decoded) else File(from, decoded)
-    if (!path.normalize().startsWith(base) || path.exists()) return null
-    val target = names[path.name.lowercase()]
-    if (target == null || target == file || !target.ordinary(base) || !target.isFile) {
+    val move = rule.redirect
+    if (move != null) {
+      if (path.normalize() != move.first || file == move.first || path.canonicalFile != move.first) return null
+    } else if (!path.normalize().startsWith(base) || path.exists()) return null
+    val target = move?.second ?: names[path.name.lowercase()]
+    if (target == null || target == file || !target.ordinary(base) || move == null && !target.isFile) {
       missing++
       if (examples.size < 6) examples.add("? " + value.take(145))
       return null
     }
-    val local = if (absolute) target.path else target.relativeTo(from).path
+    val name = if (absolute) target.path else target.relativeTo(from).path
+    val local = if (ext in mediaLists && name.startsWith("#")) "./$name" else name
     val safe = if (ext in mediaLists) local else Uri.encode(local, "/").replace(")", "%29").replace("(", "%28").replace("'", "%27")
     return safe + raw.drop(token.length)
   }
@@ -133,12 +138,12 @@ private fun revise(file: File, bytes: ByteArray, base: File, rule: ProjectRule, 
         }
         append(rule.replacement, offset, rule.replacement.length)
       }
-    if (original == replacement) continue
+    if (original == replacement && rule.redirect == null) continue
     require(result.length + start - previous + replacement.length <= limit)
     result.append(message, previous, start).append(replacement)
     previous = end
     count++
-    if (examples.size < 6) examples.add(original.take(110) + " → " + replacement.take(110))
+    if (examples.size < 6) examples.add(if (original == replacement) original.take(145) else original.take(110) + " → " + replacement.take(110))
   }
   if (count == 0 && missing == 0) return null
   result.append(message, previous, message.length)
@@ -150,7 +155,7 @@ private fun revise(file: File, bytes: ByteArray, base: File, rule: ProjectRule, 
 internal suspend fun inspectProject(root: File, base: File, rule: ProjectRule, status: (String) -> Unit): Project {
   require(rule.valid)
   val files = visibleFiles(root, base, status)
-  val names = if (rule.repair) unique(files) else emptyMap()
+  val names = if (rule.repair && rule.redirect == null) unique(files) else emptyMap()
   val rows = mutableListOf<Patch>()
   var skipped = 0
   for ((index, file) in files.withIndex()) {
@@ -170,12 +175,13 @@ internal suspend fun inspectProject(root: File, base: File, rule: ProjectRule, s
 }
 
 internal suspend fun Project.apply(context: Context, selected: Set<File>, status: (String) -> Unit): Pair<Int, Undo.Action?> {
+  check(rule.redirect?.let { it.first != it.second && !it.first.exists() && it.second.isFile } != false)
   val repo = FileRepository(context)
   val job = currentCoroutineContext()
   val history = Undo.Recorder(Undo.Kind.Copy)
   val done = mutableListOf<String>()
   val tags = Tags.get(context)
-  val candidates = if (rule.repair) unique(visibleFiles(repo.root, folder, status)) else names
+  val candidates = if (rule.repair && rule.redirect == null) unique(visibleFiles(repo.root, folder, status)) else names
   try {
     for (row in rows) {
       if (row.count == 0 || row.file !in selected) continue
@@ -207,9 +213,66 @@ internal suspend fun Project.apply(context: Context, selected: Set<File>, status
       } catch (e: CancellationException) { throw e }
       catch (_: Exception) { continue }
     }
+  } catch (e: Exception) {
+    if (rule.redirect != null) history.save(context)?.let { Undo.restore(context, it) }
+    throw e
   } finally {
     history.save(context)
     if (done.isNotEmpty()) { repo.notifyFilesChanged(done); TransferService.changed() }
   }
   return done.size to history.save(context)
+}
+
+internal class Redirect(val project: Project, private val identity: String) {
+  suspend fun commit(context: Context, status: (String) -> Unit) {
+    val (source, target) = checkNotNull(project.rule.redirect)
+    val repo = FileRepository(context)
+    check(source.ordinary(project.folder) && target.ordinary(project.folder) && target.parentFile == source.parentFile)
+    check(source != target && source.isFile && !target.exists() && project.folder.ordinary(repo.root))
+    fun ready() = !TransferService.inUse(source.path) && !TransferService.inUse(target.path) && version(source) == identity
+    val paths = project.rows.map { row ->
+      currentCoroutineContext().ensureActive()
+      check(row.file.ordinary(project.folder) && !TransferService.inUse(row.file.path))
+      check(row.identity == version(row.file) && row.before.contentEquals(digest(row.file.readProject())))
+      row.file
+    }.toSet()
+    check(ready())
+    val undo = withContext(NonCancellable) {
+      rename(source, target, false, ::ready)
+      val record = Undo.Recorder(Undo.Kind.Rename).apply { add(source, target) }.save(context)
+      if (record == null) {
+        val moved = checkNotNull(version(target))
+        rename(target, source, false) { moved == version(target) }
+        error("undo")
+      }
+      val changes = mapOf(source.path to target.path)
+      Tags.get(context).moved(changes)
+      SettingsStore.get(context).renamed(changes)
+      FileClipboard.renamed(source.path, target.path)
+      repo.notifyFilesChanged(listOf(source.path, target.path))
+      TransferService.changed()
+      record
+    }
+    try {
+      val (count, edits) = project.apply(context, paths, status)
+      if (count < paths.size) {
+        if (edits != null) Undo.restore(context, edits)
+        error("links")
+      }
+    } catch (e: Exception) {
+      Undo.restore(context, undo)
+      throw e
+    }
+  }
+}
+
+internal suspend fun references(root: File, base: File, file: File, name: String, status: (String) -> Unit): Redirect {
+  check(base.ordinary(root) && file.ordinary(base) && file.isFile)
+  require(FileOperations.isValidName(name) && name.none { it.isISOControl() || it == '"' })
+  val target = File(file.parentFile, name)
+  check(target == file || !target.exists())
+  val id = checkNotNull(version(file))
+  val rule = ProjectRule(true, "", "", false, true, "", file to target)
+  val project = inspectProject(root, base, rule, status)
+  return Redirect(project, id)
 }
