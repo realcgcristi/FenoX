@@ -13,8 +13,8 @@ android {
     applicationId = "com.realcgcristi.FenoX"
     minSdk = 24
     targetSdk = 37
-    versionCode = 31
-    versionName = "3.3"
+    versionCode = 32
+    versionName = "4.4"
   }
 
   val supported = setOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")

@@ -122,18 +122,31 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
           for (id in labels) parts.add(stringResource(id))
           Note(symbol, if (english) text else parts.joinToString(" · "))
         }
-        change(Icons.Rounded.PhotoCamera, "swipe through a folder, zoom in or play a slideshow", R.string.cat_images, R.string.viewer_zoom, R.string.photo_slideshow)
-        change(Icons.Rounded.Tune, "crop, flip, adjust the colors or draw on a photo and save a copy", R.string.photo_crop, R.string.photo_flip, R.string.editor_copy)
-        change(Icons.Rounded.Palette, "change the theme and the app icon follows, preview it in the theme editor", R.string.interface_style, R.string.style_studio)
-        change(Icons.Rounded.Dashboard, "your files build the ps2 skyline, tap a tower to see what’s taking up space", R.string.cat_storage_analysis, R.string.cat_images, R.string.cat_apks)
-        change(Icons.Rounded.TouchApp, "clearer glass, more room for file names and fewer buttons on top of each other", R.string.interface_style, R.string.reduce_transparency)
-        change(Icons.Rounded.Filter, "give a selection a name and use it in another folder", R.string.select_pattern, R.string.images_save_preset)
-        change(Icons.Rounded.FolderCopy, "filter the differences between two folders and send just the files you want to the shelf", R.string.side_compare, R.string.shelf_title)
-        for (release in listOf("3.2", "3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        change(Icons.Rounded.DesktopWindows, "nextstep is here, drop files on the shelf and browse folders side by side", R.string.next_viewer, R.string.shelf_title)
+        change(Icons.Rounded.FolderCopy, "back up to a drive or nas, restore a copy and pick what goes to trash", R.string.safe_backup, R.string.proof_restore)
+        change(Icons.Rounded.Dns, "pick up a folder transfer after a disconnect or queue a file for when your drive comes back", R.string.transfer_resume, R.string.fetch_on_return)
+        change(Icons.Rounded.Downloading, "see what landed in downloads, spot exact repeats and move a batch in one go", R.string.download_inbox, R.string.storage_duplicates, R.string.transfer_move_to)
+        change(Icons.Rounded.Search, "search files, scans and transcripts together and jump to the match", R.string.find_drives, R.string.search_contents, R.string.search_transcripts)
+        change(Icons.Rounded.PhotoCamera, "swipe through photos on a server, crop a huge jpeg or set one size limit for the whole share", R.string.cat_images, R.string.photo_crop, R.string.share_limit)
+        change(Icons.Rounded.Difference, "compare both photos or pdfs before you replace anything", R.string.side_compare, R.string.cat_images)
+        change(Icons.Rounded.BookmarkAdd, "give each workspace its own shelf and choose what other apps can see in the file picker", R.string.workspace_shelf, R.string.tag_picker)
+        change(Icons.Rounded.Palette, "star your favorite styles and keep the launcher icon you like", R.string.interface_style, R.string.launcher_icon)
+        change(Icons.Rounded.Tune, "faster folders, size and date filters and a smaller apk for all four cpus", R.string.select_pattern, R.string.properties_size, R.string.properties_modified)
+        change(Icons.Rounded.DesktopWindows, "keep the original icon, use the click wheel in folders and try the new liquid glass", R.string.launcher_icon, R.string.images_original, R.string.interface_style)
+        for (release in listOf("3.3", "3.2", "3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+          }
+          if (show && release == "3.3") {
+            change(Icons.Rounded.PhotoCamera, "swipe through a folder, zoom in or play a slideshow", R.string.cat_images, R.string.viewer_zoom, R.string.photo_slideshow)
+            change(Icons.Rounded.Tune, "crop, flip, adjust the colors or draw on a photo and save a copy", R.string.photo_crop, R.string.photo_flip, R.string.editor_copy)
+            change(Icons.Rounded.Palette, "change the theme and the app icon follows, preview it in the theme editor", R.string.interface_style, R.string.style_studio)
+            change(Icons.Rounded.Dashboard, "your files build the ps2 skyline, tap a tower to see what’s taking up space", R.string.cat_storage_analysis, R.string.cat_images, R.string.cat_apks)
+            change(Icons.Rounded.TouchApp, "clearer glass, more room for file names and fewer buttons on top of each other", R.string.interface_style, R.string.reduce_transparency)
+            change(Icons.Rounded.Filter, "give a selection a name and use it in another folder", R.string.select_pattern, R.string.images_save_preset)
+            change(Icons.Rounded.FolderCopy, "filter the differences between two folders and send just the files you want to the shelf", R.string.side_compare, R.string.shelf_title)
           }
           if (show && release == "3.2") {
             change(Icons.Rounded.MusicNote, "spin the ipod wheel as far as you want in one go", R.string.menu, R.string.queue_title)
