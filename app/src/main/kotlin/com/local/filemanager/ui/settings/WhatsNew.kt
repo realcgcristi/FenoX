@@ -29,6 +29,8 @@ import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.FolderCopy
 import androidx.compose.material.icons.rounded.Search
@@ -120,20 +122,29 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
           for (id in labels) parts.add(stringResource(id))
           Note(symbol, if (english) text else parts.joinToString(" · "))
         }
-        change(Icons.Rounded.MusicNote, "spin the ipod wheel as far as you want in one go", R.string.menu, R.string.queue_title)
-        change(Icons.Rounded.FolderCopy, "compare two folders, pick files by pattern and move your favorite actions up", R.string.side_compare, R.string.select_pattern, R.string.menu_order)
-        change(Icons.Rounded.Search, "try videos over 200 mb or photos last week, even in your offline catalog", R.string.drive_catalog, R.string.search)
-        change(Icons.Rounded.Difference, "rename a file and update the playlists and pages that link to it", R.string.references, R.string.rename_title)
-        change(Icons.Rounded.DesktopWindows, "find nearby servers or connect a camera over usb", R.string.remote_nearby, R.string.mtp)
-        change(Icons.Rounded.FolderZip, "pack a portable vault, split large files and recover readable files from a damaged zip", R.string.archive_portable, R.string.archive_split, R.string.archive_repair)
-        change(Icons.Rounded.Subtitles, "cut audio on a waveform, edit a document or protect a pdf", R.string.studio_wave, R.string.studio_sheet, R.string.studio_lock)
-        change(Icons.Rounded.Filter, "merge three drafts or edit a copy of a binary file or sqlite database", R.string.merge_three, R.string.hex_viewer, R.string.sqlite_open)
-        change(Icons.AutoMirrored.Rounded.Undo, "compare snapshots and save backups to a folder you choose", R.string.snapshot_title, R.string.backup_target)
-        for (release in listOf("3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        change(Icons.Rounded.PhotoCamera, "swipe through a folder, zoom in or play a slideshow", R.string.cat_images, R.string.viewer_zoom, R.string.photo_slideshow)
+        change(Icons.Rounded.Tune, "crop, flip, adjust the colors or draw on a photo and save a copy", R.string.photo_crop, R.string.photo_flip, R.string.editor_copy)
+        change(Icons.Rounded.Palette, "change the theme and the app icon follows, preview it in the theme editor", R.string.interface_style, R.string.style_studio)
+        change(Icons.Rounded.Dashboard, "your files build the ps2 skyline, tap a tower to see what’s taking up space", R.string.cat_storage_analysis, R.string.cat_images, R.string.cat_apks)
+        change(Icons.Rounded.TouchApp, "clearer glass, more room for file names and fewer buttons on top of each other", R.string.interface_style, R.string.reduce_transparency)
+        change(Icons.Rounded.Filter, "give a selection a name and use it in another folder", R.string.select_pattern, R.string.images_save_preset)
+        change(Icons.Rounded.FolderCopy, "filter the differences between two folders and send just the files you want to the shelf", R.string.side_compare, R.string.shelf_title)
+        for (release in listOf("3.2", "3.1", "3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+          }
+          if (show && release == "3.2") {
+            change(Icons.Rounded.MusicNote, "spin the ipod wheel as far as you want in one go", R.string.menu, R.string.queue_title)
+            change(Icons.Rounded.FolderCopy, "compare two folders, pick files by pattern and move your favorite actions up", R.string.side_compare, R.string.select_pattern, R.string.menu_order)
+            change(Icons.Rounded.Search, "try videos over 200 mb or photos last week, even in your offline catalog", R.string.drive_catalog, R.string.search)
+            change(Icons.Rounded.Difference, "rename a file and update the playlists and pages that link to it", R.string.references, R.string.rename_title)
+            change(Icons.Rounded.DesktopWindows, "find nearby servers or connect a camera over usb", R.string.remote_nearby, R.string.mtp)
+            change(Icons.Rounded.FolderZip, "pack a portable vault, split large files and recover readable files from a damaged zip", R.string.archive_portable, R.string.archive_split, R.string.archive_repair)
+            change(Icons.Rounded.Subtitles, "cut audio on a waveform, edit a document or protect a pdf", R.string.studio_wave, R.string.studio_sheet, R.string.studio_lock)
+            change(Icons.Rounded.Filter, "merge three drafts or edit a copy of a binary file or sqlite database", R.string.merge_three, R.string.hex_viewer, R.string.sqlite_open)
+            change(Icons.AutoMirrored.Rounded.Undo, "compare snapshots and save backups to a folder you choose", R.string.snapshot_title, R.string.backup_target)
           }
           if (show && release == "3.1") {
             Note(Icons.Rounded.Palette, "Windows 98 SE · Nintendo Switch · PlayStation 4 · iPod classic · Ubuntu Unity")
