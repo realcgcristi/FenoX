@@ -24,6 +24,7 @@ import com.local.filemanager.data.FileClipboard
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.ancestor
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.localEntry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.RenameResult
@@ -208,6 +209,11 @@ class BrowserViewModel(
   }
   private val savedSort = settings.order(currentPath)
   private var rawEntries: List<FileEntry>? = null
+  private var ordered: Job? = null
+  private companion object {
+    data class Recent(val path: String, val sort: SortOption, val hidden: Boolean, val version: String, val rows: List<FileEntry>)
+    @Volatile var recent: Recent? = null
+  }
   private var matches: List<FileEntry>? = null
   private var lookup: Job? = null
   private var archiveJob: Job? = null
@@ -230,6 +236,10 @@ class BrowserViewModel(
 
   init {
     viewModelScope.launch { hidden.collect { reload(showLoading = true) } }
+  }
+
+  fun resume() {
+    if (!_uiState.value.loading || lookup?.isActive != true || !repository.hasStorageAccess()) refresh()
   }
 
   fun refresh() = reload(showLoading = false)
@@ -282,13 +292,24 @@ class BrowserViewModel(
     if (_uiState.value.added) arrivals(false, null)
     if (sort == _uiState.value.sort) return
     settings.layout(currentPath, _uiState.value.grid, sort.takeUnless { it == defaultSort }?.name)
+    ordered?.cancel()
     val previous = rawEntries
-    rawEntries = previous?.let { sorted(it, sort) }
-    matches = matches?.let { sorted(it, sort) }
-    _uiState.update { state ->
-      val rows = matches?.subList(0, state.entries.size)
-        ?: if (state.entries === previous) rawEntries.orEmpty() else sorted(state.entries, sort)
-      state.copy(sort = sort, entries = rows)
+    val deep = matches
+    val state = _uiState.value
+    _uiState.update { it.copy(sort = sort) }
+    ordered = viewModelScope.launch {
+      val (all, visible) = withContext(Dispatchers.Default) {
+        val all = (deep ?: previous)?.let { sorted(it, sort) }
+        val visible = when {
+          deep != null -> all.orEmpty().take(state.entries.size)
+          previous != null -> filter(all.orEmpty(), state.query, state.filters, System.currentTimeMillis())
+          else -> sorted(state.entries, sort)
+        }
+        all to visible
+      }
+      if (_uiState.value.entries !== state.entries) return@launch
+      if (deep != null) matches = all else if (previous != null) rawEntries = all
+      _uiState.update { it.copy(entries = visible) }
     }
   }
 
@@ -766,6 +787,7 @@ class BrowserViewModel(
     filters: Filters = _uiState.value.filters,
   ) {
     lookup?.cancel()
+    ordered?.cancel()
     matches = null
     val access = if (refresh) repository.hasStorageAccess() else _uiState.value.hasAccess
     val deep = access && recursive && (query.isNotBlank() || filters.active)
@@ -811,20 +833,51 @@ class BrowserViewModel(
               }
             }
           } else {
-            SearchResult(repository.listDirectory(currentPath, showHidden))
+            val initial = (reset || _uiState.value.loading) && !added && query.isBlank() && !filters.active
+            val orderNames = when {
+              !initial -> null
+              order == SortOption.NameAsc -> Comparator<String> { a, b -> names.compare(a, b).takeIf { it != 0 } ?: a.compareTo(b) }
+              order == SortOption.NameDesc -> Comparator<String> { a, b -> names.compare(b, a).takeIf { it != 0 } ?: b.compareTo(a) }
+              else -> null
+            }
+            val directory = File(currentPath)
+            val stamp = com.local.filemanager.transfer.version(directory)
+            suspend fun show(rows: List<FileEntry>) = withContext(Dispatchers.Main.immediate) {
+              if (_uiState.value.sort == order && _uiState.value.entries.isEmpty()) _uiState.update { it.copy(entries = rows) }
+            }
+            if (initial && settings.recording) recent?.takeIf {
+              it.path == currentPath && it.sort == order && it.hidden == showHidden && it.version == stamp
+            }?.let { cached ->
+              if (cached.rows.all { File(it.path).localEntry() == it }) show(cached.rows)
+            }
+            SearchResult(repository.listDirectory(currentPath, showHidden, orderNames) { batch ->
+              show(sorted(batch, order))
+            })
           }
           val loaded = if (added) repository.arrivals(currentPath, result.entries) else sorted(result.entries, order)
+          if (!deep && !added && loaded.size >= 1000 && settings.recording && !showHidden) {
+            com.local.filemanager.transfer.version(File(currentPath))?.let {
+              recent = Recent(currentPath, order, showHidden, it, loaded.take(96))
+            }
+          }
           result.copy(entries = loaded) to repository.storageInfo()
         }
-        val current = _uiState.value.sort
-        val rows = if (added || current == order) result.entries else sorted(result.entries, current)
+        var current = order
+        var rows = result.entries
+        while (!added && current != _uiState.value.sort) {
+          current = _uiState.value.sort
+          rows = withContext(Dispatchers.Default) { sorted(result.entries, current) }
+        }
         val sources = if (added) rows.mapNotNull { it.source }.distinct().sorted() else emptyList()
         if (!deep) rawEntries = rows
         if (deep && rows.size > 2048) matches = rows
         _uiState.update { state ->
           val source = state.source?.takeIf { deep || it in sources }
           val entries = matches?.subList(0, 2048) ?: if (deep) rows else filter(rows, query, filters, now, source)
-          val selected = entries.mapNotNullTo(mutableSetOf()) { it.path.takeIf(state.selectedPaths::contains) }
+          val selected = if (state.selectedPaths.isEmpty()) emptySet() else {
+            val previous = state.entries.filter { it.path in state.selectedPaths }.associateBy { it.path }
+            entries.mapNotNullTo(mutableSetOf()) { entry -> entry.path.takeIf { previous[it] == entry } }
+          }
           val unchanged = selected == state.selectedPaths
           state.copy(
             loading = false,

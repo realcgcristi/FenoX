@@ -38,7 +38,7 @@ object ThumbnailLoader {
   fun cacheKey(uri: String, sizePx: Int): String = "$uri@$sizePx"
 
   fun cacheKey(entry: FileEntry, sizePx: Int): String =
-    "${entry.path}#${entry.lastModified}:${entry.sizeBytes}@$sizePx"
+    "${entry.path}#${entry.inode}:${entry.changed}:${entry.lastModified}:${entry.sizeBytes}@$sizePx"
 
   fun cached(key: String): ImageBitmap? = cache.get(key)
 

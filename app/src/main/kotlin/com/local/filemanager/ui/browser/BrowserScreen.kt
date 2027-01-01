@@ -358,7 +358,7 @@ internal fun BrowserScreen(
     )
   }
 
-  LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
+  LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.resume() }
 
   LaunchedEffect(viewModel) {
     TransferService.revision.drop(1).collect {
@@ -877,7 +877,7 @@ internal fun BrowserContent(
   var preview by rememberSaveable(state.path) { mutableStateOf<String?>(null) }
   var origin by remember { mutableStateOf<Rect?>(null) }
   preview?.let { start ->
-    if (!state.loading && (!state.searching || state.entries.isNotEmpty())) QuickLook(
+    if (state.entries.isNotEmpty() || !state.loading && !state.searching) QuickLook(
       entries = state.entries,
       start = start,
       onDismiss = { preview = null },
@@ -1772,7 +1772,7 @@ internal fun BrowserContent(
           style = MaterialTheme.typography.bodyMedium,
         )
       }
-      if (state.busy || state.searching) {
+      if (state.busy || state.searching || state.loading && state.entries.isNotEmpty()) {
         LinearProgressIndicator(
           modifier = Modifier
             .fillMaxWidth()

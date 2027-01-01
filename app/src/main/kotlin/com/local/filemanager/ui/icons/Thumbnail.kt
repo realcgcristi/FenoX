@@ -44,6 +44,7 @@ import com.local.filemanager.ui.theme.LocalGlass
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.data.Cover
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.entry
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.ThumbnailLoader
 import java.io.File
@@ -82,7 +83,7 @@ fun rememberFolder(entry: FileEntry, hidden: Boolean, revision: Int): FolderPrev
         val path = File(entry.path, name).path
         val stat = runCatching { Os.lstat(path) }.getOrNull() ?: continue
         if (OsConstants.S_ISREG(stat.st_mode) && stat.st_size > 0) {
-          files += FileEntry(name, path, false, stat.st_size, stat.st_mtime * 1000L)
+          files += stat.entry(name, path)
         }
       }
       FolderPreview(count, files)

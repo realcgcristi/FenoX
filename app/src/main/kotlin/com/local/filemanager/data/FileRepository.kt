@@ -15,6 +15,7 @@ import android.provider.MediaStore.Files.FileColumns
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
+import android.system.StructStat
 import com.local.filemanager.R
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -57,7 +58,18 @@ data class FileEntry(
   val itemCount: Int? = null,
   val received: Long? = null,
   val source: String? = null,
+  val inode: Long = 0,
+  val changed: Long = 0,
 )
+
+internal fun StructStat.entry(name: String, path: String): FileEntry {
+  val folder = OsConstants.S_ISDIR(st_mode)
+  val modified = st_mtime * 1000L + if (Build.VERSION.SDK_INT >= 27) st_mtim.tv_nsec / 1_000_000L else 0L
+  val changed = st_ctime * 1_000_000_000L + if (Build.VERSION.SDK_INT >= 27) st_ctim.tv_nsec else 0L
+  return FileEntry(name, path, folder, if (folder) 0 else st_size, modified, inode = st_ino, changed = changed)
+}
+
+internal fun File.localEntry() = try { Os.lstat(path).entry(name, path) } catch (_: ErrnoException) { null }
 
 data class SearchResult(
   val entries: List<FileEntry>,
@@ -137,26 +149,48 @@ class FileRepository(internal val context: Context) {
     )
   }
 
-  suspend fun listDirectory(dirPath: String, hidden: Boolean = false): List<FileEntry> {
+  suspend fun listDirectory(
+    dirPath: String, hidden: Boolean = false, order: Comparator<String>? = null,
+    first: (suspend (List<FileEntry>) -> Unit)? = null,
+  ): List<FileEntry> {
     val job = currentCoroutineContext()
     val dir = File(dirPath)
-    if (FileOperations.staging(dirPath) || !dir.exists() || !dir.isDirectory) throw FileNotFoundException()
-    val children = dir.listFiles() ?: throw SecurityException()
-    return children
-      .asSequence()
-      .filter { (hidden || !it.name.startsWith(".")) && !FileOperations.staging(it.path) && (dir != root || !Trash.reserved(it.path)) }
-      .map { file ->
+    if (FileOperations.staging(dirPath) || !dir.isDirectory) throw FileNotFoundException()
+    val children = dir.list() ?: throw SecurityException()
+    val early = children.size >= 1000 && order != null && first != null
+    if (early) {
+      val firstNames = java.util.PriorityQueue(96, checkNotNull(order).reversed())
+      for (name in children) {
         job.ensureActive()
-        val isDir = file.isDirectory
-        FileEntry(
-          name = file.name,
-          path = file.absolutePath,
-          isDirectory = isDir,
-          sizeBytes = if (isDir) 0L else file.length(),
-          lastModified = file.lastModified(),
-        )
+        if (!hidden && name.startsWith('.')) continue
+        if (firstNames.size < 96) firstNames.offer(name)
+        else if (order.compare(name, firstNames.peek()) < 0) {
+          firstNames.poll()
+          firstNames.offer(name)
+        }
       }
-      .toList()
+      val batch = firstNames.toHashSet()
+      var offset = 0
+      for (i in children.indices) if (children[i] in batch) {
+        val name = children[i]
+        children[i] = children[offset]
+        children[offset++] = name
+      }
+    }
+    val entries = ArrayList<FileEntry>(children.size)
+    for (name in children) {
+      job.ensureActive()
+      if (!hidden && name.startsWith('.')) continue
+      val path = File(dir, name).absolutePath
+      if (FileOperations.staging(path) || dir == root && Trash.reserved(path)) continue
+      val stat = try { Os.lstat(path) } catch (e: ErrnoException) {
+        if (e.errno == OsConstants.ENOENT) continue
+        throw e
+      }
+      entries.add(stat.entry(name, path))
+      if (early && entries.size == 96) first?.invoke(entries.toList())
+    }
+    return entries
   }
 
   suspend fun search(
@@ -231,7 +265,7 @@ class FileRepository(internal val context: Context) {
           pending.addLast(child)
         } else if (!OsConstants.S_ISREG(stat.st_mode)) continue
         if (!name.contains(needle, ignoreCase = true)) continue
-        val entry = FileEntry(name, child.path, directory, if (directory) 0L else stat.st_size, stat.st_mtime * 1000L)
+        val entry = stat.entry(name, child.path)
         if (!matches(entry)) continue
         found.add(entry)
       }
