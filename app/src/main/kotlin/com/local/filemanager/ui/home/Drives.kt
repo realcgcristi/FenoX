@@ -61,7 +61,11 @@ private fun Context.drives(): List<Drive> {
     if (!readOnly && volume.state != Environment.MEDIA_MOUNTED) return@mapNotNull null
     val directory = if (Build.VERSION.SDK_INT >= 30) volume.directory else null
     val free = directory?.takeIf { it.totalSpace > 0 }?.usableSpace
-    val tree = grants.firstOrNull { it.uri.belongs(volume.uuid) }?.uri
+    val tree = grants.firstOrNull { grant ->
+      val uri = grant.uri
+      uri.belongs(volume.uuid) && contentResolver.availableFolder(
+        DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri)))
+    }?.uri
     Drive(volume, volume.getDescription(this), free, readOnly, tree)
   }
 }
@@ -101,11 +105,7 @@ internal fun Drives(open: (String) -> Unit) {
     runCatching {
       check(wanted == null || tree.belongs(wanted))
       check(intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
-      if (intent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION != 0) {
-        resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-      } else {
-        resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-      }
+      resolver.keepTree(tree, intent.flags)
       revision++
       open(tree.toString())
     }.onFailure { unavailable() }

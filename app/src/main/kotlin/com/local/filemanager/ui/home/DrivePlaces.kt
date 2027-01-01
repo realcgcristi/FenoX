@@ -93,7 +93,11 @@ internal fun RememberLocation(location: Location, title: String, pin: Boolean = 
     task = scope.launch {
       try {
         val saved = withContext(Dispatchers.IO) {
-          val place = current?.copy(name = label) ?: ConnectedPlace.from(label, location)
+          val place = when {
+            current == null -> ConnectedPlace.from(label, location)
+            location is Location.Device -> current.copy(name = label, path = location.trail.map { it.toString() })
+            else -> current.copy(name = label)
+          }
           if (pin) {
             val login = if (hours > 0 && location is Location.Server) location.client.offline(place) else ""
             ConnectedPlaces.refresh(context, place.copy(limit = limit, hours = hours, login = login), location,
@@ -190,13 +194,14 @@ internal fun RememberLocation(location: Location, title: String, pin: Boolean = 
 }
 
 @Composable
-private fun PlaceLine(item: ConnectedPlace, select: () -> Unit) {
+private fun PlaceLine(item: ConnectedPlace, select: (ConnectedPlace) -> Unit) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   var confirm by remember(item) { mutableStateOf(false) }
   val action = if (item.pinned) R.string.connected_remove else R.string.action_remove_bookmark
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-    PearlButton(select, Modifier.weight(1f).crystal()) {
+    val browse: () -> Unit = if (item.server) ({ select(item) }) else portable(item, select)
+    PearlButton(browse, Modifier.weight(1f).crystal()) {
       Column(Modifier.fillMaxWidth()) {
         Text(item.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(if (item.server) item.address.trimEnd('/') + "/" + item.path.joinToString("/")
@@ -264,6 +269,7 @@ private fun PlaceLine(item: ConnectedPlace, select: () -> Unit) {
 
 @Composable
 internal fun ServerPlaces(state: Connection) {
+  NasSchedules { pair -> state.choose(pair.place()) }
   val context = LocalContext.current
   val revision by ConnectedPlaces.revision.collectAsStateWithLifecycle()
   val entries by produceState(emptyList<ConnectedPlace>(), revision) {
@@ -279,7 +285,7 @@ internal fun ServerPlaces(state: Connection) {
     Icon(Icons.Rounded.ArrowDropDown, null)
   }
   if (expanded) for (item in entries) key(item.id) {
-    PlaceLine(item) { state.choose(item); expanded = false }
+    PlaceLine(item) { state.choose(it); expanded = false }
     if (item.pinned) OfflineButton(item) { cached = it }
   }
 }
@@ -353,11 +359,7 @@ internal fun LocationPicker(close: () -> Unit, open: (Location, String) -> Unit)
     if (result.resultCode == Activity.RESULT_OK) try {
       check(intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0 && DocumentsContract.isTreeUri(tree))
       val resolver = context.contentResolver
-      if (intent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION != 0) {
-        resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-      } else {
-        resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-      }
+      resolver.keepTree(tree, intent.flags)
       val uri = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
       open(Location.Device(listOf(uri)), tree.lastPathSegment.orEmpty())
     } catch (_: Exception) {
@@ -398,9 +400,9 @@ internal fun LocationPicker(close: () -> Unit, open: (Location, String) -> Unit)
           Text(stringResource(R.string.bookmarks), Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.titleSmall)
         }
         items(entries, key = { it.id }) { place ->
-          PlaceLine(place) {
-            if (place.server) { selected = place; connecting = true }
-            else open(place.device(), place.name)
+          PlaceLine(place) { resolved ->
+            if (resolved.server) { selected = resolved; connecting = true }
+            else open(resolved.device(), resolved.name)
           }
           if (place.pinned) OfflineButton(place) { open(it, place.name) }
         }

@@ -44,7 +44,7 @@ internal data class ConnectedPlace(
 
   fun matches(location: Location) = when (location) {
     is Location.Server -> location.client.address == address && location.path == path
-    is Location.Device -> !server && location.folder.toString() == path.lastOrNull()
+    is Location.Device -> !server && location.same(device())
     else -> false
   }
 
@@ -66,7 +66,8 @@ internal data class ConnectedPlace(
       val location = device()
       require(location.trail.all {
         it.scheme == "content" && DocumentsContract.isTreeUri(it) && it.authority == location.folder.authority &&
-          DocumentsContract.getTreeDocumentId(it) == location.tree && it.query == null && it.fragment == null
+          DocumentsContract.getTreeDocumentId(it) == location.tree && DocumentsContract.getDocumentId(it).isNotBlank() &&
+          it.query == null && it.fragment == null
       } && location.trail.isNotEmpty())
     }
     if (pinned) UUID.fromString(snapshot)
@@ -155,10 +156,15 @@ internal object ConnectedPlaces {
     if (!remove) require(others.none { it.name.equals(value.name, true) })
     val next = if (remove) others else listOf(value) + others
     val file = file(context)
+    val unknown = if (file.baseFile.exists()) {
+      val before = JSONArray(file.readFully().toString(Charsets.UTF_8))
+      val known = saved.mapTo(mutableSetOf()) { it.id }
+      List(before.length()) { before.get(it) }.filter { (it as? JSONObject)?.optString("id") !in known }
+    } else emptyList()
     fun store(entries: List<ConnectedPlace>) {
       val out = file.startWrite()
       try {
-        out.write(JSONArray(entries.map { it.json() }).toString().toByteArray())
+        out.write(JSONArray(entries.map { it.json() } + unknown).toString().toByteArray())
         file.finishWrite(out)
       } catch (error: Exception) {
         file.failWrite(out)
