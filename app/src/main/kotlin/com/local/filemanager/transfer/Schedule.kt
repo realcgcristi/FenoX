@@ -43,7 +43,9 @@ internal class Schedule(val time: Long, val charging: Boolean) {
     })
     val delay = time - System.currentTimeMillis()
     check(delay > 0)
+    val limits = plan.limits ?: CopyLimits.defaults(context)
     val request = OneTimeWorkRequestBuilder<CopyWorker>()
+      .setInputData(androidx.work.workDataOf("limit" to limits.rate, "workers" to limits.workers))
       .setInitialDelay(delay, TimeUnit.MILLISECONDS)
       .setConstraints(Constraints.Builder().setRequiresCharging(charging).build())
       .build()
@@ -90,6 +92,8 @@ class CopyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         return@withContext Result.retry()
       }
       val plan = log.planned(job)
+      val defaults = CopyLimits.defaults(context)
+      plan.limits = CopyLimits(inputData.getInt("limit", defaults.rate), inputData.getInt("workers", defaults.workers))
       withContext(NonCancellable + Dispatchers.Main.immediate) {
         running = TransferService.begin(applicationContext, plan)
       }

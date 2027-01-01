@@ -98,6 +98,7 @@ internal class PastePlan(
   val merged: Set<String>,
   val retry: Receipt? = null,
 ) {
+  var limits: CopyLimits? = null
   var budget: Budget? = null
   val paths = entries.map { it.source.path }
   val bySource = entries.associateBy { it.source.path }
@@ -116,13 +117,17 @@ internal object Paste {
     if (comparing.value != null) planning?.cancel()
   }
 
-  fun request(context: Context, clipboard: FileClipboardState, destination: File, schedule: Schedule? = null): Deferred<Boolean>? {
+  fun request(
+    context: Context, clipboard: FileClipboardState, destination: File, schedule: Schedule? = null,
+    limits: CopyLimits? = null,
+  ): Deferred<Boolean>? {
     if (!clipboard.isActive || planning?.isCompleted == false) return null
     if (schedule != null && clipboard.mode != ClipboardMode.Copy) return null
     val app = context.applicationContext
     return CoroutineScope(Dispatchers.Main).async {
       try {
         val plan = withContext(Dispatchers.IO) { prepare(clipboard, destination, schedule != null) } ?: return@async false
+        plan.limits = limits
         val error = when {
           plan.entries.isEmpty() -> app.getString(R.string.paste_skipped, plan.skipped.size)
           !capacity(destination, plan, clipboard.mode == ClipboardMode.Cut) -> return@async false

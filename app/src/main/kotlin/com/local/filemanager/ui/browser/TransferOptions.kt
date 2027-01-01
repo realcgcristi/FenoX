@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.transfer.CopyLimits
 import com.local.filemanager.transfer.Paste
 import com.local.filemanager.transfer.Receipt
 import com.local.filemanager.transfer.Schedule
@@ -41,8 +42,8 @@ internal fun TransferOptions(clipboard: FileClipboardState? = null, folder: Stri
   val context = LocalContext.current
   val prefs = remember(context) { context.getSharedPreferences("copy", Context.MODE_PRIVATE) }
   var expanded by remember { mutableStateOf(false) }
-  var limit by remember { mutableIntStateOf(prefs.getInt("limit", 0)) }
-  var parallel by remember { mutableStateOf(prefs.getBoolean("parallel", false)) }
+  var options by remember(clipboard, folder) { mutableStateOf(CopyLimits.defaults(context)) }
+  val individual = clipboard != null && folder != null
   val label = stringResource(R.string.transfer_limit)
   val title = if (folder == null) label else label + " · " + stringResource(R.string.sync_schedule)
   SheetAction(
@@ -50,23 +51,31 @@ internal fun TransferOptions(clipboard: FileClipboardState? = null, folder: Stri
     text = {
       Column {
         Text(title, style = MaterialTheme.typography.titleSmall)
-        Detail(rate(limit))
+        Detail(rate(options.rate))
       }
     },
     onClick = { expanded = true },
   )
   if (!expanded) return
   BrowserSheet(stringResource(R.string.transfers), { expanded = false }) {
-    SpeedLimit(limit) {
-      limit = it
-      prefs.edit().putInt("limit", it).apply()
+    SpeedLimit(options.rate) {
+      options = options.copy(rate = it)
+      if (!individual) prefs.edit().putInt("limit", it).apply()
     }
-    Toggle(R.string.transfer_parallel, parallel) {
-      parallel = it
-      prefs.edit().putBoolean("parallel", it).apply()
+    if (!individual || (clipboard?.count ?: 0) > 1) Workers(options.workers) {
+      options = options.copy(workers = it)
+      if (!individual) prefs.edit().putInt("workers", it).apply()
     }
     if (clipboard != null && folder != null) {
-      Timing(clipboard, File(folder)) {
+      ActionButton({
+        if (Paste.request(context, clipboard, File(folder), limits = options) == null)
+          Toast.makeText(context, R.string.clipboard_busy, Toast.LENGTH_SHORT).show()
+        else {
+          expanded = false
+          close()
+        }
+      }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_copy)) }
+      Timing(clipboard, File(folder), options) {
         expanded = false
         close()
       }
@@ -101,7 +110,15 @@ private fun SpeedLimit(limit: Int, change: (Int) -> Unit) {
 }
 
 @Composable
-private fun Timing(clipboard: FileClipboardState, folder: File, close: () -> Unit) {
+private fun Workers(workers: Int, change: (Int) -> Unit) {
+  Text(stringResource(R.string.parallel_files), style = MaterialTheme.typography.titleSmall)
+  FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    for (count in 1..4) ScopeButton(workers == count, { change(count) }, { Text(count.toString()) })
+  }
+}
+
+@Composable
+private fun Timing(clipboard: FileClipboardState, folder: File, options: CopyLimits, close: () -> Unit) {
   val context = LocalContext.current
   var charging by remember { mutableStateOf(false) }
   var time by remember { mutableLongStateOf(0L) }
@@ -138,7 +155,7 @@ private fun Timing(clipboard: FileClipboardState, folder: File, close: () -> Uni
   if (time > 0) {
     Toggle(R.string.sync_charging, charging) { charging = it }
     ActionButton({
-      if (Paste.request(context, clipboard, folder, schedule) == null) {
+      if (Paste.request(context, clipboard, folder, schedule, options) == null) {
         Toast.makeText(context, R.string.clipboard_busy, Toast.LENGTH_SHORT).show()
       } else close()
     }, Modifier.fillMaxWidth()) { Text(label + " · " + stringResource(R.string.action_copy)) }
@@ -158,6 +175,11 @@ internal fun ActiveOptions(transfer: Transfer) {
     if (!transfer.cut) {
       val limit by transfer.speed.limit.collectAsStateWithLifecycle()
       SpeedLimit(limit) { transfer.speed.limit.value = it }
+      val allowed by transfer.canParallel.collectAsStateWithLifecycle()
+      if (allowed) {
+        val workers by transfer.speed.workers.collectAsStateWithLifecycle()
+        Workers(workers) { transfer.speed.workers.value = it }
+      }
     }
     if (last) Option(R.string.transfer_last, Icons.Rounded.VerticalAlignBottom) {
       TransferService.last(transfer)

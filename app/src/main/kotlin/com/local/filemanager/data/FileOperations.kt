@@ -263,13 +263,13 @@ object FileOperations {
     destination: (File) -> File? = { null },
     publish: ((File, File) -> Unit)? = null,
     session: CopySession? = null,
+    buffer: ByteArray = ByteArray(BUFFER_SIZE),
   ): PasteResult {
     var stopped = false
     val completedSources = ArrayList<String>()
     val completedDestinations = ArrayList<String>()
     val unchanged = ArrayList<String>()
     val failed = ArrayList<PasteFailure>()
-    val buffer = ByteArray(BUFFER_SIZE)
 
     val destDirCanonical = canonicalOrAbsolute(destinationDir)
     if (!destinationDir.exists() || !destinationDir.isDirectory) {

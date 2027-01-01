@@ -16,6 +16,8 @@ import android.os.SystemClock
 import android.os.PowerManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -53,6 +55,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 
 internal data class Progress(
   val index: Int = 0,
@@ -86,7 +89,8 @@ internal class Transfer(
 ) {
   val cut = clipboard.mode == ClipboardMode.Cut
   val scheduled = plan?.retry?.scheduled == true
-  val speed = Speed(context)
+  val speed = Speed(plan?.limits ?: CopyLimits.defaults(context))
+  val canParallel = MutableStateFlow(false)
   var undo: Undo.Action? = null
     private set
   private val resolver = context.contentResolver
@@ -123,8 +127,15 @@ internal class Transfer(
       stamp(it)
     }
     if (target != null) journal?.save(destination, target, sources)
+    canParallel.value = independent()
     target to sources
   }
+
+  private fun independent() = plan != null && !cut && (plan.retry == null || scheduled) && plan.merged.isEmpty() && paths.size > 1 &&
+      plan.bySource.size == paths.size && plan.entries.all {
+        it.replace == null && it.media == null && it.dependency == null && it.proof == null && it.partial == null &&
+          it.source.isFile && !it.target.exists()
+      } && plan.entries.map { it.target.path.lowercase() }.toSet().size == paths.size
 
   fun reservation(): Budget? {
     if (server != null && server.localTarget == null) return null
@@ -267,14 +278,9 @@ internal class Transfer(
       )
     }
     val recorder = Undo.Recorder(if (cut) Undo.Kind.Move else Undo.Kind.Copy)
-    val parallel = plan != null && !cut && plan.retry == null && plan.merged.isEmpty() && paths.size > 1 &&
-      context.getSharedPreferences("copy", Context.MODE_PRIVATE).getBoolean("parallel", false) &&
-      plan.bySource.size == paths.size && plan.entries.all {
-        it.replace == null && it.media == null && it.dependency == null && it.proof == null && it.partial == null &&
-          it.source.isFile && !it.target.exists()
-      } && plan.entries.map { it.target.path.lowercase() }.toSet().size == paths.size
+    val parallel = canParallel.value && independent()
     var completed = 0
-    fun batch(selection: List<String>, lane: CopySession?): PasteResult {
+    fun batch(selection: List<String>, lane: CopySession?, buffer: ByteArray = ByteArray(65536)): PasteResult {
       val publish = plan?.let { prepared ->
         { source: File, staged: File ->
           prepared.bySource.getValue(source.path).publish(context, staged,
@@ -320,17 +326,33 @@ internal class Transfer(
         destination = { plan?.bySource?.get(it.path)?.target },
         publish = publish,
         session = lane,
+        buffer = buffer,
       )
     }
     val result = if (parallel && session != null) coroutineScope {
-      val second = async(Dispatchers.IO) { batch(paths.filterIndexed { i, _ -> i % 2 == 1 }, session.fork()) }
-      val left = batch(paths.filterIndexed { i, _ -> i % 2 == 0 }, session)
-      val right = second.await()
-      left.copy(
-        completedSources = left.completedSources + right.completedSources,
-        completedDestinations = left.completedDestinations + right.completedDestinations,
-        stopped = left.stopped || right.stopped,
-        failed = left.failed + right.failed,
+      val next = AtomicInteger()
+      val results = arrayOfNulls<PasteResult>(paths.size)
+      List(minOf(4, paths.size)) { slot ->
+        async(Dispatchers.IO) {
+          val lane = if (slot == 0) session else session.fork()
+          val buffer = ByteArray(65536)
+          while (next.get() < paths.size && !cancelled()) {
+            if (slot >= speed.workers.value) {
+              delay(100)
+              continue
+            }
+            val i = next.getAndIncrement()
+            if (i >= paths.size) break
+            results[i] = batch(listOf(paths[i]), lane, buffer)
+          }
+        }
+      }.awaitAll()
+      val done = results.filterNotNull()
+      PasteResult(
+        completedSources = done.flatMap { it.completedSources },
+        completedDestinations = done.flatMap { it.completedDestinations },
+        stopped = done.size != paths.size || done.any { it.stopped },
+        failed = done.flatMap { it.failed },
       )
     } else batch(paths, session)
     undo = recorder.save(context)

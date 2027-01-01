@@ -4,8 +4,21 @@ import android.content.Context
 import android.os.SystemClock
 import kotlinx.coroutines.flow.MutableStateFlow
 
-internal class Speed(context: Context) {
-  val limit = MutableStateFlow(context.getSharedPreferences("copy", Context.MODE_PRIVATE).getInt("limit", 0))
+internal data class CopyLimits(val rate: Int, val workers: Int) {
+  init { require(rate >= 0 && workers in 1..4) }
+
+  companion object {
+    fun defaults(context: Context): CopyLimits {
+      val prefs = context.getSharedPreferences("copy", Context.MODE_PRIVATE)
+      val fallback = if (prefs.getBoolean("parallel", false)) 2 else 1
+      return CopyLimits(prefs.getInt("limit", 0).coerceAtLeast(0), prefs.getInt("workers", fallback).coerceIn(1, 4))
+    }
+  }
+}
+
+internal class Speed(options: CopyLimits) {
+  val limit = MutableStateFlow(options.rate)
+  val workers = MutableStateFlow(options.workers)
   private var previous = 0
   private var deadline = 0L
 
