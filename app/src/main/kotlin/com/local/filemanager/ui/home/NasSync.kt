@@ -106,6 +106,8 @@ internal fun NasSync(server: Location.Server, initial: File?, close: () -> Unit)
   var folder by remember { mutableStateOf(initial?.takeIf { it != root }) }
   var picking by remember { mutableStateOf(false) }
   var hours by remember { mutableIntStateOf(0) }
+  var backup by remember { mutableStateOf(false) }
+  var full by remember { mutableStateOf(false) }
   var auto by remember { mutableStateOf(false) }
   var charging by remember { mutableStateOf(true) }
   var plan by remember { mutableStateOf<NasPlan?>(null) }
@@ -148,10 +150,10 @@ internal fun NasSync(server: Location.Server, initial: File?, close: () -> Unit)
       plan = null
       conflicts = false
       val next = withContext(Dispatchers.IO) {
-        store.preview(directory, server.copy(writable = true)) { progress = it }
+        store.preview(directory, server.copy(writable = true), full) { progress = it }
       }
       choices.clear()
-      for (row in next.rows) if (row.fresh) choices[row.relative] = row.local != null
+      choices.putAll(next.rows.filter { it.fresh }.associate { it.relative to (it.local != null) })
       hours = next.pair.hours
       auto = next.pair.automatic
       charging = next.pair.charging
@@ -167,6 +169,7 @@ internal fun NasSync(server: Location.Server, initial: File?, close: () -> Unit)
     }
   }
   Inspect(stringResource(R.string.sync_folders), "NAS · " + stringResource(R.string.sync_both), ::dismiss, ::preview) {
+    if (backup) Backups(server) { backup = false }
     if (picking) Destination(folder?.path ?: root.path, { picking = false }) {
       folder = File(it)
       picking = false
@@ -198,6 +201,12 @@ internal fun NasSync(server: Location.Server, initial: File?, close: () -> Unit)
             writable = !writable
             plan = null
           }, { Text(stringResource(R.string.connected_writes)) })
+          ScopeButton(full, {
+            full = !full
+            plan = null
+          }, { Text(stringResource(R.string.full_check)) })
+          if (server.client.address.substringBefore(':').lowercase() in setOf("https", "smb"))
+            PearlButton({ backup = true }) { Text(stringResource(R.string.safe_backup)) }
           NasSchedules(server) {
             folder = File(it.local)
             plan = null

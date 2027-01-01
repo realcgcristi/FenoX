@@ -30,7 +30,10 @@ import com.local.filemanager.R
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.transfer.CopyRecord
+import com.local.filemanager.transfer.ServerLedger
 import com.local.filemanager.transfer.CopyRow
+import com.local.filemanager.ui.home.PendingCopy
 import com.local.filemanager.transfer.Progress
 import com.local.filemanager.transfer.Receipt
 import com.local.filemanager.transfer.Receipts
@@ -98,6 +101,7 @@ internal fun CopyHistory(hidden: Boolean, dismiss: () -> Unit) {
   BrowserSheet(stringResource(R.string.transfer_history), dismiss) {
     VerifyCopies()
     TransferOptions()
+    com.local.filemanager.ui.home.InterruptedCopies()
     when {
       busy || history == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
       history?.isFailure == true -> Detail(stringResource(R.string.paste_error_failed))
@@ -257,6 +261,7 @@ internal fun copyRecovery(): Boolean {
   if (!access) return false
   var defer by remember(hidden) { mutableStateOf(true) }
   var jobs by remember(hidden) { mutableStateOf(emptyList<Receipt>()) }
+  var servers by remember(hidden) { mutableStateOf(emptyList<CopyRecord>()) }
   LaunchedEffect(hidden) {
     jobs = withContext(Dispatchers.IO) {
       runCatching {
@@ -265,17 +270,27 @@ internal fun copyRecovery(): Boolean {
         )
       }.getOrDefault(emptyList())
     }
-    defer = jobs.isNotEmpty()
+    servers = withContext(Dispatchers.IO) {
+      runCatching { ServerLedger.get(context).pending(hidden) }.getOrDefault(emptyList())
+    }
+    defer = false
   }
-  if (jobs.isEmpty()) return defer
-  BrowserSheet(stringResource(R.string.transfer_interrupted), { jobs = emptyList() }) {
+  if (defer || jobs.isEmpty() && servers.isEmpty()) return defer
+  fun dismiss() {
+    jobs = emptyList()
+    servers = emptyList()
+  }
+  BrowserSheet(stringResource(R.string.transfer_interrupted), ::dismiss) {
     Detail(stringResource(if (jobs.any { it.review }) R.string.transfer_review else R.string.verify_resume))
     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
       items(jobs, key = { it.id }) { job ->
         Resume(job, hidden) { jobs = jobs - job }
       }
+      items(servers, key = { "server/" + it.id }) { record ->
+        PendingCopy(record, null) { servers = servers - record }
+      }
     }
-    TextButton(onClick = { jobs = emptyList() }) { Text(stringResource(R.string.rename_cancel)) }
+    TextButton(onClick = ::dismiss) { Text(stringResource(R.string.rename_cancel)) }
   }
   return true
 }

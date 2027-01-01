@@ -78,6 +78,28 @@ internal object Companions {
     }
   }
 
+  fun groups(paths: List<String>): List<List<String>> {
+    val index = paths.associateWith(::File)
+    val owners = index.values.mapNotNull { file ->
+      if (media(file.name) == null && fileKindFor(file.name) != FileKind.Image) null
+      else file.parent.orEmpty() + "/" + file.nameWithoutExtension.lowercase()
+    }.toHashSet()
+    val numbered = Regex(""" \([1-9]\d*\)$""")
+    return paths.groupBy { path ->
+      val file = index.getValue(path)
+      val prefix = file.parent.orEmpty() + "/"
+      val name = file.name.lowercase()
+      val stem = name.substringBeforeLast('.')
+      val keys = when {
+        name.endsWith(".aae") || name.endsWith(".xmp") -> listOf(stem, stem.substringBeforeLast('.'))
+        media(name) != null || fileKindFor(name) == FileKind.Image -> listOf(stem)
+        else -> stems(name).map { it.second }
+      }
+      val owner = keys.map { prefix + it }.firstOrNull { it in owners }
+      if (owner == null) path else owner.replace(numbered, "").takeIf { it in owners }?.plus("/") ?: "$owner/"
+    }.values.toList()
+  }
+
   private suspend fun find(files: Map<File, File>, selected: Collection<String>): List<Related> {
     val job = currentCoroutineContext()
     val eligible = files.filter { (source, target) ->

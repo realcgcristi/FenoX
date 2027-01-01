@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
 import com.local.filemanager.data.*
 import com.local.filemanager.transfer.DeviceCopy
+import com.local.filemanager.transfer.archiveDrive
 import com.local.filemanager.transfer.ServerCopy
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.analysis.Find
@@ -133,6 +134,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
     var mark by remember { mutableStateOf<DriveSelection?>(null) }
     var preview by remember { mutableStateOf<DriveSample?>(null) }
     var rememberFolder by remember { mutableStateOf<Boolean?>(null) }
+    var backup by remember { mutableStateOf(false) }
     var pairing by remember { mutableStateOf(false) }
     var profile by remember { mutableStateOf(false) }
     var analysis by remember { mutableStateOf(false) }
@@ -312,6 +314,9 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
               expanded = false
               profile = true
             })
+            if (here.archiveDrive()) MenuEntry(
+              { Text(stringResource(R.string.safe_backup)) }, { expanded = false; backup = true },
+            )
             if (here is Location.Server && here.client.canMove) MenuEntry(
               { Text(stringResource(R.string.sync_folders)) }, { expanded = false; pairing = true },
             )
@@ -349,6 +354,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
           })
         }
       }
+      if (here is Location.Server) InterruptedCopies(here)
       if (busy) LoadingBar(Modifier.fillMaxWidth())
       BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
         @Composable
@@ -425,6 +431,7 @@ internal fun ConnectedFiles(initial: Location, choose: Boolean, focus: String? =
       active.highlighted = id
     }
     rememberFolder?.let { pin -> RememberLocation(here, active.label, pin) { rememberFolder = null } }
+    if (backup) Backups(here) { backup = false }
     if (pairing && here is Location.Server) NasSync(here, secondary?.location?.local()) { pairing = false }
     preview?.let { sample -> DrivePreview(sample) { preview = null } }
     change?.let { request -> DriveChange(request, { change = null }) { action(request, it) } }

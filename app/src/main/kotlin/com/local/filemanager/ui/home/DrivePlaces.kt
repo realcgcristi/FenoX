@@ -33,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
 import com.local.filemanager.data.*
+import com.local.filemanager.transfer.archiveDrive
 import com.local.filemanager.ui.icons.Icon
 import com.local.filemanager.ui.theme.*
 import kotlinx.coroutines.CancellationException
@@ -335,8 +336,9 @@ internal fun LocationPicker(
       runCatching { context.contentResolver.granted(null, context.packageManager).items }.getOrDefault(emptyList())
     }
   }
-  var connecting by remember { mutableStateOf(false) }
-  var selected by remember { mutableStateOf<ConnectedPlace?>(null) }
+  var connecting by remember { mutableStateOf(reconnect != null) }
+  var selected by remember { mutableStateOf(reconnect) }
+  fun leave() { if (reconnect == null) connecting = false else close() }
   if (connecting) {
     val owner = remember { object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() } }
     val state: Connection = viewModel(viewModelStoreOwner = owner)
@@ -347,18 +349,18 @@ internal fun LocationPicker(
       open(Location.Server(client, state.path, state.writable), state.bookmark?.name ?: state.address)
     }
     WindowPrompt(
-      onDismissRequest = { connecting = false }, modifier = Modifier.popup(AlertDialogDefaults.shape),
+      onDismissRequest = ::leave, modifier = Modifier.popup(AlertDialogDefaults.shape),
       containerColor = AlertDialogDefaults.containerColor.panel(),
       title = { Text(stringResource(R.string.remote_connect)) },
       text = {
         Column {
           state.message?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
-          if (state.busy) LoadingBar(Modifier.fillMaxWidth()) else Login(state, workspace = true) {
+          if (state.busy) LoadingBar(Modifier.fillMaxWidth()) else Login(state, workspace = true, storage = backup || reconnect != null) {
             open(it, it.folder.lastPathSegment.orEmpty())
           }
         }
       },
-      confirmButton = { PearlButton({ connecting = false }) { Text(stringResource(R.string.delete_cancel)) } },
+      confirmButton = { PearlButton(::leave) { Text(stringResource(R.string.delete_cancel)) } },
     )
     VerifyServer(state)
     return
@@ -382,11 +384,11 @@ internal fun LocationPicker(
   WindowPrompt(
     onDismissRequest = close, modifier = Modifier.popup(AlertDialogDefaults.shape),
     containerColor = AlertDialogDefaults.containerColor.panel(),
-    title = { Text(stringResource(R.string.connected_tab)) },
+    title = { Text(stringResource(if (backup) R.string.backup_target else R.string.connected_tab)) },
     text = {
       LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         item {
-          PearlButton({ open(Location.Local(Environment.getExternalStorageDirectory()), storage) }, Modifier.fillMaxWidth().crystal()) {
+          if (!backup) PearlButton({ open(Location.Local(Environment.getExternalStorageDirectory()), storage) }, Modifier.fillMaxWidth().crystal()) {
             Icon(Icons.Rounded.FolderOpen, null)
             Text(storage, Modifier.padding(start = 8.dp))
           }
@@ -402,7 +404,7 @@ internal fun LocationPicker(
           }
           Text(stringResource(R.string.provider_hint), style = MaterialTheme.typography.bodySmall)
         }
-        items(roots) { entry ->
+        items(roots.filter { !backup || Location.Device(listOf(it.uri)).archiveDrive() }) { entry ->
           PearlButton({ open(Location.Device(listOf(entry.uri)), entry.name) }, Modifier.fillMaxWidth().crystal()) {
             Text(listOfNotNull(entry.provider, entry.name).joinToString(" · "), maxLines = 2, overflow = TextOverflow.Ellipsis)
           }
@@ -411,12 +413,15 @@ internal fun LocationPicker(
           HorizontalDivider()
           Text(stringResource(R.string.bookmarks), Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.titleSmall)
         }
-        items(entries, key = { it.id }) { place ->
+        items(entries.filter {
+          !backup || if (it.server) it.address.substringBefore(':').lowercase() in setOf("https", "smb")
+            else it.device().archiveDrive()
+        }, key = { it.id }) { place ->
           PlaceLine(place) { resolved ->
             if (resolved.server) { selected = resolved; connecting = true }
             else open(resolved.device(), resolved.name)
           }
-          if (place.pinned) OfflineButton(place) { open(it, place.name) }
+          if (!backup && place.pinned) OfflineButton(place) { open(it, place.name) }
         }
       }
     },

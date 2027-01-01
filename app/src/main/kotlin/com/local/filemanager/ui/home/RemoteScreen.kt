@@ -524,6 +524,7 @@ internal fun RemoteScreen(
           FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (current != null) {
+              InterruptedCopies(current)
               TextButton({ workspace = true }, Modifier.crystal()) {
                 Text(stringResource(R.string.connected_files))
               }
@@ -645,7 +646,9 @@ internal fun VerifyServer(state: Connection) {
 }
 
 @Composable
-internal fun Login(state: Connection, workspace: Boolean = false, provider: (Location.Device) -> Unit) {
+internal fun Login(
+  state: Connection, workspace: Boolean = false, storage: Boolean = false, provider: (Location.Device) -> Unit,
+) {
   val context = LocalContext.current
   val panel = if (LocalGlass.current) Modifier.crystal(RoundedCornerShape(24.dp)).padding(16.dp) else Modifier
   Column(
@@ -665,10 +668,12 @@ internal fun Login(state: Connection, workspace: Boolean = false, provider: (Loc
     val key = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
       uri?.let { state.key(context.contentResolver, it) }
     }
+    if (!workspace) InterruptedCopies()
     SavedServers(state)
     if (!workspace) ServerPlaces(state)
+    val protocols = if (storage) listOf("https", "smb") else listOf("https", "sftp", "smb", "s3", "cloud", "ftps", "ftp")
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      for (protocol in listOf("https", "sftp", "smb", "s3", "cloud", "ftps", "ftp")) {
+      for (protocol in protocols) {
         FilterChip(
           selected = scheme == protocol,
           onClick = {
@@ -754,7 +759,7 @@ internal fun Login(state: Connection, workspace: Boolean = false, provider: (Loc
       }
     }
     val host = address.substringAfter("://")
-    val ready = host.isNotBlank() && scheme in setOf("https", "sftp", "smb", "cloud", "s3", "ftps", "ftp") && when (scheme) {
+    val ready = host.isNotBlank() && scheme in protocols && when (scheme) {
       "sftp" -> state.username.isNotBlank()
       "s3" -> host.substringAfter('/', "").isNotBlank() && state.region.isNotBlank() && state.username.isNotBlank() &&
         state.password.isNotEmpty()

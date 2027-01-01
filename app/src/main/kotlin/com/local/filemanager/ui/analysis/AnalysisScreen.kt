@@ -104,6 +104,8 @@ import kotlinx.coroutines.flow.drop
 import com.local.filemanager.data.StorageInfo
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.home.AquaMeter
+import com.local.filemanager.ui.home.Backups
+import com.local.filemanager.ui.home.verified
 import com.local.filemanager.ui.home.CatalogRow
 import com.local.filemanager.ui.home.GlassBar
 import com.local.filemanager.ui.home.itemStyle
@@ -328,6 +330,9 @@ private fun AnalysisBody(
   modifier: Modifier,
 ) {
   var moreCache by rememberSaveable { mutableStateOf(false) }
+  var backup by remember { mutableStateOf(false) }
+  val copies = verified()
+  if (backup) Backups { backup = false }
   val storage = stats.storage
   val categories = stats.categories
   val caches = if (moreCache) stats.cacheEntries else stats.cacheEntries.take(3)
@@ -418,6 +423,19 @@ private fun AnalysisBody(
         } else {
           Text(stringResource(R.string.unknown), style = type.titleMedium)
         }
+      }
+    }
+    item {
+      TextButton({ backup = true }, Modifier.fillMaxWidth(), enabled = ready) {
+        Icon(Icons.Rounded.FileCopy, null)
+        Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+          Text(stringResource(R.string.safe_backup), style = label)
+          val date = copies.values.maxOfOrNull { it.second }
+          Text(if (date == null) "USB · SD · SMB · WebDAV" else stringResource(R.string.verify_passed) + " · " +
+            formatSize(copies.values.sumOf { it.first }) + " · " + com.local.filemanager.data.formatDate(date),
+            style = type.bodySmall)
+        }
+        ChevronRightGlyph()
       }
     }
     if (!metro) item {

@@ -286,6 +286,9 @@ private fun Districts(
   if (districts.isEmpty()) return
   val fold = LocalFold.current
   val (section, group) = districts[active]
+  val saved = verified()[section.category?.name]
+  var backup by remember { mutableStateOf(false) }
+  if (backup) Backups { backup = false }
   BoxWithConstraints(Modifier.fillMaxSize()) {
     val width = if (wide) (fold?.start ?: maxWidth / 2) else maxWidth
     val height = if (wide) maxHeight else (fold?.start ?: (maxHeight * .60f).coerceAtMost(maxHeight - 170.dp)).coerceAtLeast(0.dp)
@@ -294,6 +297,11 @@ private fun Districts(
       Ps2Text(stringResource(section.title), 29, ps2Blue, Modifier.fillMaxWidth().padding(horizontal = 10.dp), true)
       val total = pluralStringResource(R.plurals.items_count, group.count, group.count)
       Ps2Text(total + " · " + formatSize(group.sizeBytes), 18, Color(0xFFCDD4ED), Modifier.padding(top = 5.dp))
+      if (saved != null && height >= 180.dp) {
+        Ps2Text(stringResource(R.string.verify_passed) + " · " + formatSize(saved.first) + " · " +
+          com.local.filemanager.data.formatDate(saved.second), 15, ps2Blue,
+          Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { backup = true })
+      }
       Skyline(districts, active, Modifier.weight(1f).fillMaxWidth()) {
         if (it == active) open(section) else select(it)
       }
