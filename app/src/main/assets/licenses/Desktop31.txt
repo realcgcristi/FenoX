@@ -1,0 +1,47 @@
+Windows 98 SE
+The Windows artwork and sound recordings belong to Microsoft Corporation.
+w98_31 icons use the original 32 px Windows shell artwork from this collection
+https://github.com/zhaotianff/Win98-Icons/tree/3a266076e77e91a5237d2eb6c128bb4e965f7392/icons
+
+The toolbar glyphs, desktop clouds and Start menu artwork come from
+https://github.com/1j01/98/tree/master/images
+browse-ui-icons.png, clouds.jpg, start-menu-side.png and start-logo.png
+
+The three Windows sounds come from the More Windows 98 scheme
+https://archive.org/details/more-windows-98
+w98_31_tap  Menu Command.wav
+w98_31_open Menu Popup.wav
+w98_31_back Minimize.wav
+Converted to mono Ogg Vorbis.
+
+Ubuntu Unity
+Ubuntu31.zip alongside this notice contains the original artwork sources for
+the launcher and icons, package notices and licenses. These assets retain their
+respective licenses. Their source packages are in the Ubuntu archive.
+
+https://old-releases.ubuntu.com/ubuntu/pool/main/u/unity/unity-common_5.10.0-0ubuntu6_all.deb
+Launcher layers, controls, search and Dash textures from Unity 5.
+Copyright 2009-2010 Canonical Ltd. GPL version 3.
+
+https://old-releases.ubuntu.com/ubuntu/pool/main/h/humanity-icon-theme/humanity-icon-theme_0.6.1_all.deb
+Humanity icons by Daniel Fore, Jonian Guveli and K. Vishnoo Charan Reddy.
+Rendered SVGs to PNG, GPL version 2. Original SVGs in Ubuntu31.zip/Humanity.
+
+https://old-releases.ubuntu.com/ubuntu/pool/main/u/ubuntu-mono/ubuntu-mono_0.0.40_all.deb
+Panel indicators from Ubuntu Mono, copyright 2004-2011 Canonical Ltd.
+Rendered SVGs to PNG under CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0/
+
+https://old-releases.ubuntu.com/ubuntu/pool/main/u/ubuntu-wallpapers/ubuntu-wallpapers_0.34.1_all.deb
+warty-final-ubuntu.png, copyright 2010 Kenneth Wimer and 2010-2012 Otto Greenslade.
+Resized and converted to WebP under CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0/
+
+https://old-releases.ubuntu.com/ubuntu/pool/main/f/fonts-ubuntu/fonts-ubuntu_0.83-4_all.deb
+Ubuntu Regular, copyright 2010-2011 Canonical Ltd. Ubuntu Font Licence 1.0.
+The unmodified Ubuntu-R.ttf is packaged as ubuntu31.ttf.
+
+https://old-releases.ubuntu.com/ubuntu/pool/main/u/ubuntu-sounds/ubuntu-sounds_0.13_all.deb
+Ubuntu sound theme by Nathaniel McCallum, copyright 2004 Canonical Ltd.
+Creative Commons Attribution-ShareAlike. Unmodified recordings.
+unity_31_tap  button-toggle-on.ogg
+unity_31_open window-slide.ogg
+unity_31_back button-toggle-off.ogg

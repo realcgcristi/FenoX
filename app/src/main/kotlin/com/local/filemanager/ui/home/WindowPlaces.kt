@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -74,6 +75,7 @@ internal fun desk(
   refresh: () -> Unit, search: () -> Unit, settings: () -> Unit, remove: (String) -> Unit,
   launch: ((FileEntry, List<FileEntry>) -> Unit)?, customize: () -> Unit,
 ): Desk {
+  val resources = LocalResources.current
   val context = LocalContext.current
   val store = SettingsStore.get(context)
   val paused by store.paused.collectAsStateWithLifecycle()
@@ -137,19 +139,19 @@ internal fun desk(
     DeskItem(stringResource(R.string.settings), "settings", run = settings), edit,
     DeskItem(stringResource(if (refreshing) R.string.loading else R.string.refresh), "refresh", run = refresh), windows, actions,
   ) { item ->
-    val commands = mutableListOf(DeskItem(context.getString(R.string.quick_open), item.picture, run = item.run))
+    val commands = mutableListOf(DeskItem(resources.getString(R.string.quick_open), item.picture, run = item.run))
     val link = item.shortcut
     if (access && link != null) {
       val layout = links.layout
       val pin = link.key !in layout.pins
-      commands += DeskItem(context.getString(if (pin) R.string.home_pin else R.string.home_unpin, link.title),
+      commands += DeskItem(resources.getString(if (pin) R.string.home_pin else R.string.home_unpin, link.title),
         if (pin) "pin" else "unpin") {
         links.save(layout.copy(pins = if (pin) layout.pins + link.key else layout.pins - link.key))
       }
-      commands += DeskItem(context.getString(R.string.home_hide, link.title), "preview") {
+      commands += DeskItem(resources.getString(R.string.home_hide, link.title), "preview") {
         links.save(layout.copy(hidden = layout.hidden + link.key))
       }
-      if (link.key.startsWith('/')) commands += DeskItem(context.getString(R.string.action_remove_bookmark), "trash") {
+      if (link.key.startsWith('/')) commands += DeskItem(resources.getString(R.string.action_remove_bookmark), "trash") {
         remove(link.key)
       }
     }
@@ -214,7 +216,7 @@ internal fun DeskMenu(items: List<DeskItem>, modifier: Modifier = Modifier,
             .hoverable(source).clickable(source, null, role = Role.Button) { shown = false; command.run() }
             .heightIn(min = 40.dp).padding(horizontal = 10.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-            if (mac) PlatinumIcon(command.picture, Modifier.size(19.dp)) else Win11Icon(command.picture, Modifier.size(20.dp))
+            com.local.filemanager.ui.icons.ConsoleIcon(LocalConsole.current ?: Style.Win11, command.picture, Modifier.size(20.dp))
             Text(command.label, Modifier.weight(1f), color = if (mac && lit) Color.White else colors.onSurface,
               style = if (mac) PlatinumPaint.label else MaterialTheme.typography.bodyMedium,
               maxLines = 2, overflow = TextOverflow.Ellipsis)
