@@ -162,15 +162,25 @@ internal fun alias(source: File, target: File): Boolean {
   return original == version(target) && (original.folder || runCatching { Os.lstat(source.path).st_nlink == 1L }.getOrDefault(false))
 }
 
+internal fun intermediate(file: File) =
+  File(file.parentFile, "FenoX-" + java.util.UUID.nameUUIDFromBytes(file.path.toByteArray()) + ".rename")
+
 internal fun rename(source: File, target: File, directory: Boolean, unchanged: () -> Boolean) {
   if (!target.exists()) return Trash.transfer(source, target, directory, unchanged)
-  // case-insensitive storage cannot reserve another spelling of the same inode
-  check(unchanged() && alias(source, target))
-  Os.rename(source.path, target.path)
-  check(target.parentFile?.list()?.contains(target.name) == true)
+  // a direct rename to the same inode can silently do nothing on android
+  val stage = intermediate(source)
+  val expected = checkNotNull(version(source))
+  Trash.transfer(source, stage, directory) { unchanged() && alias(source, target) }
+  fun ours() = version(stage)?.copy(changed = expected.changed) == expected
+  try {
+    Trash.transfer(stage, target, directory, ::ours)
+  } catch (e: Exception) {
+    if (ours() && !source.exists()) Trash.transfer(stage, source, directory, ::ours)
+    throw e
+  }
 }
 
-internal class RenamePlan(val pattern: Pattern, val rows: List<Rename>) {
+internal class RenamePlan(val pattern: Pattern, val rows: List<Rename>, val imported: Map<String, Rename>? = null) {
   val changes = rows.filter { it.changed }
   val blocked = changes.count { it.problem != null }
 }
@@ -187,12 +197,14 @@ internal object Batch {
     pattern: Pattern,
     busy: (String) -> Boolean,
     dates: RenameDates = RenameDates(),
+    imported: Map<String, Rename>? = null,
     checkpoint: () -> Unit,
   ): RenamePlan {
-    require(pattern.ready)
+    require(imported != null || pattern.ready)
     val counters = hashMapOf<String?, Int>()
     val names = entries.mapIndexed { index, entry ->
       checkpoint()
+      imported?.let { return@mapIndexed it.getValue(entry.path) }
       val source = File(entry.path)
       val snapshot = version(source)?.takeIf {
         it.folder == entry.isDirectory && (it.folder || it.size == entry.sizeBytes) &&
@@ -212,7 +224,7 @@ internal object Batch {
       val issue = row.check(busy) ?: if (counts.getValue(row.target.path.lowercase(Locale.ROOT)) > 1) NameProblem.Conflict else null
       row.copy(problem = issue)
     }
-    return RenamePlan(pattern, rows)
+    return RenamePlan(pattern, rows, imported)
   }
 
   fun apply(changes: List<Rename>, busy: (String) -> Boolean, recorder: Undo.Recorder): RenameResultSet {

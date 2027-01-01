@@ -1,6 +1,9 @@
 package com.local.filemanager.ui.browser
 
 import android.content.Context
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import com.local.filemanager.transfer.version
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -163,6 +166,50 @@ private fun Problem(problem: NameProblem) {
   Text(stringResource(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
 }
 
+private fun revision(file: File) = "v" + checkNotNull(version(file))
+
+private fun spreadsheet(context: Context, uri: android.net.Uri, entries: List<FileEntry>, write: Boolean): Map<String, Rename>? {
+  require(entries.size in 1..10000)
+  val root = File(entries.first().path).parentFile
+  val paths = entries.associateBy { "./" + File(it.path).relativeTo(checkNotNull(root)).path }
+  val columns = listOf("path", "new_name", "revision")
+  if (write) {
+    checkNotNull(context.contentResolver.openOutputStream(uri)).bufferedWriter().use { out ->
+      out.appendLine(columns.joinToString(","))
+      for ((path, entry) in paths) {
+        val name = if (entry.name.startsWith("'")) "'" + entry.name else entry.name
+        out.appendLine(listOf(csv(path), csv(name), csv(revision(File(entry.path)))).joinToString(","))
+      }
+    }
+    return null
+  }
+  val text = checkNotNull(context.contentResolver.openInputStream(uri)).use { input ->
+    val buffer = ByteArray(16384)
+    val data = java.io.ByteArrayOutputStream()
+    while (true) {
+      val n = input.read(buffer)
+      if (n < 0) break
+      require(n > 0 && data.size() + n <= 8 * 1024 * 1024)
+      data.write(buffer, 0, n)
+    }
+    data.toByteArray().decodeToString(throwOnInvalidSequence = true).removePrefix("\uFEFF")
+  }
+  val rows = com.local.filemanager.ui.viewer.table(text, ',', false, entries.size + 1)
+  require(rows.size == entries.size + 1 && rows.first() == columns)
+  val changes = mutableMapOf<String, Rename>()
+  for (row in rows.drop(1)) {
+    require(row.size == 3)
+    val entry = paths.getValue(row[0])
+    val source = File(entry.path)
+    val value = row[1].let { name ->
+      if (name.startsWith("'") && (name.startsWith("''") || csv(name.drop(1)).startsWith("\"'"))) name.drop(1) else name
+    }
+    val change = Rename(source, value)
+    require(row[2] == revision(source) && changes.put(entry.path, change) == null)
+  }
+  return changes
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun BatchSheet(
@@ -177,16 +224,37 @@ private fun BatchSheet(
   var presets by remember { mutableStateOf(false) }
   val saved = remember(presets) { prefs.all.isNotEmpty() }
   val dates = remember(entries) { RenameDates() }
+  var rows by remember(entries) { mutableStateOf<Map<String, Rename>?>(null) }
+  var reading by remember { mutableStateOf(false) }
+  var failure by remember { mutableStateOf(0) }
+  val scope = rememberCoroutineScope()
+  fun document(uri: android.net.Uri?, write: Boolean) {
+    if (uri == null) return
+    scope.launch {
+      failure = 0
+      reading = true
+      try {
+        val changes = withContext(Dispatchers.IO) { spreadsheet(context, uri, entries, write) }
+        if (!write) rows = changes
+      } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+      catch (_: Exception) { failure = if (write) R.string.export_incomplete else R.string.setup_invalid }
+      finally { reading = false }
+    }
+  }
+  val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { document(it, true) }
+  val load = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { document(it, false) }
   val input = pattern
-  val result by produceState<RenamePlan?>(null, input, entries) {
-    if (!input.ready) value = null else {
+  val imported = rows
+  val result by produceState<RenamePlan?>(null, input, entries, imported) {
+    value = null
+    if (input.ready || imported != null) {
       delay(150)
       value = withContext(Dispatchers.IO) {
-        Batch.preview(entries, input, TransferService::inUse, dates) { ensureActive() }
+        Batch.preview(entries, input, TransferService::inUse, dates, imported) { ensureActive() }
       }
     }
   }
-  val plan = result?.takeIf { it.pattern == input }
+  val plan = result?.takeIf { it.pattern == input && !reading && it.imported === imported }
   val ready = remember(plan) { plan != null && plan.changes.none { it.problem == NameProblem.Invalid } }
   val original = stringResource(R.string.batch_original)
   val date = stringResource(R.string.batch_date)
@@ -221,7 +289,23 @@ private fun BatchSheet(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(if (aqua) 1.dp else 6.dp),
       ) {
-        item {
+        if (entries.size <= 10000) item {
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = { export.launch("FenoX.csv") }, enabled = !busy && !reading) {
+              Text(stringResource(R.string.list_export) + " · CSV")
+            }
+            TextButton(onClick = {
+              failure = 0
+              if (imported == null) load.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel"))
+              else rows = null
+            }, enabled = !busy && !reading) {
+              Text(stringResource(if (imported == null) R.string.file_import else R.string.rename_cancel) + " · CSV")
+            }
+          }
+          if (reading || imported != null && plan == null) LinearProgressIndicator(Modifier.fillMaxWidth())
+          if (failure != 0) Text(stringResource(failure), color = colors.error)
+        }
+        if (imported == null) item {
           Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             if (!aqua) Text(stringResource(R.string.batch_title), Modifier.weight(1f).semantics { heading() }, style = type.titleLarge)
             TextButton(
