@@ -41,6 +41,7 @@ internal val walkInk = Color(0xff29162e)
 
 internal fun Style.light() = when (this) {
   Style.Luna -> Color(0xffb1ef57)
+  Style.Ipod -> Color(0xff61b3ff)
   Style.Ios6 -> Color(0xffff912c)
   Style.Walkman -> Color(0xffffe873)
   Style.Sense -> senseGreen
@@ -56,6 +57,11 @@ internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
     style == Style.TouchWiz -> Box(modifier.background(Brush.verticalGradient(listOf(Color(0xff153958), Color(0xff071422)))))
     style == Style.Holo -> Box(modifier.background(Color(0xff121212)))
     style == Style.Win11 -> Box(modifier.background(Brush.linearGradient(listOf(Color(0xff162740), Color(0xff1a1e2b)))))
+    style == Style.Ps4 -> com.local.filemanager.ui.home.Ps4Backdrop(modifier)
+    style == Style.Switch -> Box(modifier.background(Color(0xff2d2d2d)))
+    style == Style.Win98 -> Box(modifier.background(Color(0xff004b4b)))
+    style == Style.Ipod -> Box(modifier.background(Brush.verticalGradient(listOf(Color(0xff3a3b3e), Color.Black))))
+    style == Style.Unity -> Box(modifier.background(Brush.linearGradient(listOf(Color(0xff41022b), Color(0xff24122d)))))
     style == Style.Platinum -> Box(modifier.background(Color(0xff454545)))
     style == Style.Walkman -> WalkmanBackdrop(modifier)
     style == Style.Sense -> Box(modifier.senseFloor())
@@ -69,6 +75,7 @@ internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
 
 internal fun Modifier.classicDeck(style: Style, title: Boolean = false): Modifier {
   val panel = when (style) {
+    Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity,
     Style.Win11, Style.Platinum, Style.Xbox, Style.Winamp, Style.TouchWiz, Style.Holo -> classicBar(style, title, true)
     Style.Luna -> background(if (title) lunaBlue else playerBlue)
     Style.Ios6 -> background(ipod)
@@ -112,9 +119,9 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
   if (embedded && !lit) return this
   val shape = RoundedCornerShape(style.radius())
   return when (style) {
-    Style.Winamp, Style.Platinum -> padding(3.dp).background(if (lit) Color(0xff313354) else Color(0xff585c70))
+    Style.Win98, Style.Winamp, Style.Platinum -> padding(3.dp).background(if (lit) Color(0xff313354) else Color(0xff585c70))
       .border(1.dp, if (lit) Color.Black else Color(0xff919ab4)).padding(2.dp).border(1.dp, Color.Black)
-    Style.Holo, Style.TouchWiz, Style.Xbox, Style.Win11 -> padding(3.dp).clip(shape)
+    Style.Ps4, Style.Switch, Style.Unity, Style.Holo, Style.TouchWiz, Style.Xbox, Style.Win11 -> padding(3.dp).clip(shape)
       .background(if (lit) style.active() else face(style, true, false, false))
       .border(1.dp, if (main || lit) style.light() else Color.White.copy(.25f), shape)
     Style.Luna -> {
@@ -124,7 +131,7 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
         .background(steelRing).padding(if (main) 3.dp else 1.dp)
         .background(if (lit) playerBlue else lens, CircleShape).border(1.dp, Color(0xff192f75), CircleShape)
     }
-    Style.Ios6 -> if (!lit) this else background(Color.Black.copy(.65f)).border(.7.dp, Color.Black)
+    Style.Ipod, Style.Ios6 -> if (!lit) this else background(Color.Black.copy(.65f)).border(.7.dp, Color.Black)
     Style.Walkman -> if (lit) padding(2.dp).background(walkFocus, shape)
       else if (main) padding(4.dp).shadow(2.dp, CircleShape).background(citrus)
         .border(1.dp, Color.White.copy(.7f), CircleShape) else this
@@ -138,10 +145,10 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
 }
 
 internal fun Style.knob(): Modifier = when (this) {
-  Style.Holo, Style.Win11, Style.Xbox, Style.TouchWiz -> Modifier.size(18.dp).background(light().copy(.32f), CircleShape)
+  Style.Ps4, Style.Switch, Style.Unity, Style.Holo, Style.Win11, Style.Xbox, Style.TouchWiz -> Modifier.size(18.dp).background(light().copy(.32f), CircleShape)
     .border(1.dp, light(), CircleShape).padding(5.dp).background(light(), CircleShape)
-  Style.Winamp, Style.Platinum -> Modifier.size(21.dp, 14.dp).background(steelRing).border(1.dp, Color.Black)
-  Style.Ios6 -> Modifier.size(21.dp).shadow(3.dp, CircleShape).background(steelRing)
+  Style.Win98, Style.Winamp, Style.Platinum -> Modifier.size(21.dp, 14.dp).background(steelRing).border(1.dp, Color.Black)
+  Style.Ipod, Style.Ios6 -> Modifier.size(21.dp).shadow(3.dp, CircleShape).background(steelRing)
     .border(.75.dp, Color.White.copy(.56f), CircleShape)
   Style.Luna -> Modifier.size(11.dp, 21.dp).shadow(2.dp, RoundedCornerShape(2.dp))
     .background(steelRing).border(1.dp, Color(0xff1a427e), RoundedCornerShape(2.dp))
@@ -166,7 +173,7 @@ internal fun ClassicRail(style: Style, fraction: Float, compact: Boolean) {
     else -> Brush.verticalGradient(listOf(Color.Black, Color(0xff35353a)))
   }
   val fill = when (style) {
-    Style.Ios6 -> Brush.verticalGradient(listOf(Color(0xff89898c), Color(0xffeeeeee)))
+    Style.Ipod, Style.Ios6 -> Brush.verticalGradient(listOf(Color(0xff89898c), Color(0xffeeeeee)))
     Style.Walkman -> citrus
     Style.Luna -> Brush.verticalGradient(listOf(Color(0xffceff77), Color(0xff5fb406)))
     else -> SolidColor(style.light())
@@ -178,6 +185,6 @@ internal fun ClassicRail(style: Style, fraction: Float, compact: Boolean) {
 
 internal fun Modifier.songSelection(style: Style): Modifier = when (style) {
   Style.Walkman -> background(walkFocus)
-  Style.Ios6 -> background(ipodKeys)
+  Style.Ipod, Style.Ios6 -> background(ipodKeys)
   else -> background(classicSelection(style))
 }
