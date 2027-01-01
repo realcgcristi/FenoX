@@ -20,6 +20,7 @@ internal class Sftp(
   private val username: String,
   private val password: String,
   private val trusted: HostKey?,
+  private val identity: ByteArray?,
 ) : RemoteFiles {
   private fun <T> open(path: List<String>, read: RemoteRead? = null, block: ChannelSftp.(String) -> T): T {
     val ssh = JSch()
@@ -28,13 +29,19 @@ internal class Sftp(
     val session = ssh.getSession(username, host, if (endpoint.port == -1) 22 else endpoint.port)
     read?.keep(AutoCloseable { session.disconnect() })
     session.setConfig("StrictHostKeyChecking", "yes")
-    session.setConfig("PreferredAuthentications", "password")
+    session.setConfig("PreferredAuthentications", if (identity == null) "password" else "publickey")
     session.timeout = 30_000
     try {
       if (trusted != null) {
         val bytes = password.toByteArray()
-        session.setPassword(bytes)
-        bytes.fill(0)
+        val key = identity?.copyOf()
+        try {
+          if (key == null) session.setPassword(bytes)
+          else ssh.addIdentity("FenoX", key, null, bytes.takeIf { it.isNotEmpty() })
+        } finally {
+          bytes.fill(0)
+          key?.fill(0)
+        }
       }
       session.connect(10_000)
       val channel = session.openChannel("sftp") as ChannelSftp
@@ -57,6 +64,7 @@ internal class Sftp(
       throw error
     } finally {
       if (read == null) session.disconnect()
+      if (identity != null) runCatching { ssh.removeAllIdentity() }
     }
   }
 
@@ -65,7 +73,7 @@ internal class Sftp(
 
   override fun list(path: List<String>) = open(path) { folder ->
     ls(folder.literal()).filterNot { it.attrs.isLink }.map {
-      RemoteEntry(it.filename, it.attrs.isDir, it.attrs.size, it.attrs.getMTime().toString())
+      RemoteEntry(it.filename, it.attrs.isDir, it.attrs.size, it.attrs.getMTime().toString(), modified = it.attrs.getMTime() * 1000L)
     }
   }
 
