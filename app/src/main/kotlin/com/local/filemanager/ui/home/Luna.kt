@@ -347,7 +347,7 @@ private fun Taskbar(start: Boolean, open: () -> Unit, visible: Boolean, running:
 @Composable
 private fun Navigation(
   name: String, root: Boolean, back: () -> Unit, next: (() -> Unit)?, lookup: Command,
-  tree: Command, active: Boolean, views: List<Command>, paths: List<Command>, compact: Boolean,
+  tree: Command, active: Boolean, views: List<Command>, paths: List<Command>, compact: Boolean, refresh: () -> Unit,
 ) {
   Row(Modifier.fillMaxWidth().lunaRule().horizontalScroll(rememberScrollState()).padding(horizontal = 4.dp),
     verticalAlignment = Alignment.CenterVertically) {
@@ -398,7 +398,7 @@ private fun Navigation(
         }
       }
     }
-    LunaKey(R.string.refresh, views.last().action, Modifier.width(36.dp).height(36.dp)) {
+    LunaKey(R.string.refresh, refresh, Modifier.width(36.dp).height(36.dp)) {
       LunaIcon("refresh", 25.dp)
     }
   }
@@ -436,7 +436,8 @@ internal fun Luna(
   modifier: Modifier,
 ) {
   val tabs = LocalTabs.current
-  val paused by SettingsStore.get(LocalContext.current).paused.collectAsStateWithLifecycle()
+  val store = SettingsStore.get(LocalContext.current)
+  val paused by store.paused.collectAsStateWithLifecycle()
   val motion = LocalMotion.current
   val fold = LocalFold.current?.takeIf { it.vertical }
   var start by rememberSaveable { mutableStateOf(false) }
@@ -479,12 +480,20 @@ internal fun Luna(
   for (id in groups.keys) {
     paths += Command(stringResource(id), "folder") { section = id; forward = 0; window = Window.Full }
   }
-  val taskTabs = if (access && !paused && tabs != null) tabs.cards().flatten().map { card ->
+  val taskTabs = if (access && store.recording && !paused && tabs != null) tabs.cards().flatten().map { card ->
     val label = card.path?.let { File(it).name }?.takeUnless { card.path == tabs.root } ?: storage.title
     Command(label, "folder") { tabs.switch(card, resume = true) }
   } else emptyList()
-  val newTab = if (access && tabs != null) listOf(Command(stringResource(R.string.new_tab), "tabs") { tabs.new() },
-    Command(stringResource(R.string.tab_private), "tabs") { tabs.new(secret = true) }) else emptyList()
+  val newTab = mutableListOf<Command>()
+  if (access && tabs != null) {
+    newTab += Command(stringResource(R.string.new_tab), "tabs") { tabs.new() }
+    newTab += Command(stringResource(R.string.tab_private), "tabs") { tabs.new(secret = true) }
+    newTab += Command(stringResource(R.string.tabs), "tabs") { tabs.visible = true }
+    newTab += Command(stringResource(R.string.workspaces), "folders") { tabs.workspaces = true }
+    if (store.recording && !paused && tabs.canReopen) {
+      newTab += Command(stringResource(R.string.tab_reopen), "recent") { tabs.reopen() }
+    }
+  }
   gate(if (start) "luna/start" else null)
   BackHandler(start || current != 0 || window != Window.Full || pane == Pane.Tree) {
     when {
@@ -525,6 +534,9 @@ internal fun Luna(
           val pin = link.key !in pins
           commands += Command(resources.getString(if (pin) R.string.home_pin else R.string.home_unpin, link.title),
             "favorites") { links.save(links.layout.copy(pins = if (pin) pins + link.key else pins - link.key)) }
+          commands += Command(resources.getString(R.string.home_hide, link.title), "edit") {
+            links.save(links.layout.copy(hidden = links.layout.hidden + link.key))
+          }
           if (link.key.startsWith('/')) commands += Command(resources.getString(R.string.action_remove_bookmark),
             "trash") { remove(link.key) }
         }
@@ -582,7 +594,7 @@ internal fun Luna(
                   }
                 }
                 Navigation(title, current == 0, home.action, if (current == 0 && forward in groups)
-                  ({ section = forward; forward = 0 }) else null, lookup, tree, pane == Pane.Tree, views, paths, compact)
+                  ({ section = forward; forward = 0 }) else null, lookup, tree, pane == Pane.Tree, views, paths, compact, refresh)
                 Row(Modifier.fillMaxSize().background(LunaPaint.paper)) {
                   if (side > 0.dp) Side(pane, tasks, places, listOf(home) + all.map { it.command() }, stats, access,
                     Modifier.width(side))
