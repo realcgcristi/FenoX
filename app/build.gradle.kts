@@ -104,7 +104,6 @@ dependencies {
   implementation("com.github.bumptech.glide:gifencoder-integration:4.16.0")
   implementation("com.google.zxing:core:3.5.3")
   add(images.name, "com.google.mlkit:image-labeling:17.0.9@aar")
-  implementation("com.google.ai.edge.litert:litert:1.4.0")
   implementation("com.google.crypto.tink:tink-android:1.24.0")
   implementation("net.lingala.zip4j:zip4j:2.11.5")
   implementation("androidx.exifinterface:exifinterface:1.4.2")

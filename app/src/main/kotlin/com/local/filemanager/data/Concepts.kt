@@ -8,7 +8,6 @@ import android.graphics.Bitmap
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.exp
-import org.tensorflow.lite.Interpreter
 import com.local.filemanager.transfer.TransferService
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.io.MemoryUsageSetting
@@ -94,6 +93,15 @@ private val meanings by lazy {
 private const val limit = 10000
 private val indexing = Mutex()
 
+@androidx.annotation.Keep
+private object PhotoModel {
+  init { System.loadLibrary("photo") }
+
+  external fun open(model: ByteBuffer, info: FloatArray): Long
+  external fun classify(engine: Long, input: ByteBuffer, output: ByteBuffer): Boolean
+  external fun release(engine: Long)
+}
+
 private class Labeler(private val context: Context) : Closeable {
   private fun buffer(bytes: Int) = ByteBuffer.allocateDirect(bytes).order(ByteOrder.nativeOrder())
   private fun lines(name: String) = context.assets.open(name).bufferedReader().use { it.readLines() }
@@ -101,12 +109,20 @@ private class Labeler(private val context: Context) : Closeable {
   private val calibration = lines("photo.calibration").map { line ->
     line.takeIf { it.isNotBlank() }?.split(',')?.map { it.toDouble() }
   }
-  private val model = context.assets.open("photo.model").use { it.readBytes() }.let { bytes ->
+  @androidx.annotation.Keep private val model = context.assets.open("photo.model").use { it.readBytes() }.let { bytes ->
     buffer(bytes.size).apply { put(bytes); rewind() }
   }
-  private val engine = Interpreter(model, Interpreter.Options().setNumThreads(2))
-  private val quantization = engine.getOutputTensor(0).quantizationParams()
-  private val side = engine.getInputTensor(0).shape()[1]
+  private val info = FloatArray(4)
+  private val engine = PhotoModel.open(model, info).also {
+    check(it != 0L)
+    if (info[1].toInt() != labels.size) {
+      PhotoModel.release(it)
+      error("unexpected photo label count")
+    }
+  }
+  private val side = info[0].toInt()
+  private val zero = info[2].toInt()
+  private val scale = info[3]
   private val pixels = IntArray(side * side)
   private val input = buffer(pixels.size * 3)
   private val output = buffer(labels.size)
@@ -123,17 +139,17 @@ private class Labeler(private val context: Context) : Closeable {
     }
     input.rewind()
     output.rewind()
-    engine.run(input, output)
+    check(PhotoModel.classify(engine, input, output))
     return labels.indices.mapNotNull { i ->
       val curve = calibration[i] ?: return@mapNotNull null
-      val raw = ((output.get(i).toInt() and 255) - quantization.zeroPoint) * quantization.scale
+      val raw = ((output.get(i).toInt() and 255) - zero) * scale
       if (curve.size > 3 && raw < curve[3]) return@mapNotNull null
       val score = curve[0] / (1 + exp(-(curve[1] * raw + curve[2])))
       if (score >= .57) labels[i] to score else null
     }.sortedByDescending { it.second }.take(8).joinToString(" · ") { it.first }
   }
 
-  override fun close() = engine.close()
+  override fun close() = PhotoModel.release(engine)
 }
 
 internal class Topic(
@@ -254,7 +270,9 @@ internal class ConceptIndex(private val context: Context) {
     val job = currentCoroutineContext()
     val folder = File(path)
     check(folder.isDirectory && allowed(folder) && folder.canRead())
-    val classifier = lazy { Labeler(context) }
+    val classifier = lazy {
+      try { Labeler(context) } catch (_: LinkageError) { null } catch (_: Exception) { null }
+    }
     val cache = previous?.takeIf { it.folder == path }?.rows?.associateBy { it.path }.orEmpty()
     val rows = ArrayList<Topic>()
     var skipped = false
@@ -280,7 +298,7 @@ internal class ConceptIndex(private val context: Context) {
           val labels = if (!image) "" else {
             val bitmap = ThumbnailLoader.image(file, 448)
             try {
-              classifier.value.classify(bitmap)
+              checkNotNull(classifier.value).classify(bitmap)
             } finally { bitmap.recycle() }
           }
           val body = if (image) labels else file.text(context)
@@ -299,6 +317,6 @@ internal class ConceptIndex(private val context: Context) {
       val result = Concepts(path, rows, skipped, truncated, language)
       save(result)
       result
-    } finally { if (classifier.isInitialized()) classifier.value.close() }
+    } finally { if (classifier.isInitialized()) classifier.value?.close() }
   }
 }

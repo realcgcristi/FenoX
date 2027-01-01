@@ -280,6 +280,8 @@ aqua is inspired by mac os x snow leopard and uses icons from the public domain 
 
 xmb is an unofficial playstation 3 theme with icons from [MaXMB](https://github.com/MaxiBono/MaXMB/tree/21ce8082bb941719fd82c1bd666d065cb6869208/src/assets/icons)
 
+offline photo search uses a [small tensorflow lite build](app/src/main/cpp) with the three operations the bundled model needs. [licenses](app/src/main/assets/licenses/Photo.txt)
+
 audio playback uses [media3](https://github.com/androidx/media) and, when available, [put.io’s ffmpeg decoder](https://github.com/putdotio/media3-ffmpeg-decoder). ffmpeg is licensed under the lgpl. the apk includes the notices in `META-INF/media3-ffmpeg-decoder/`. [matching source and rebuild instructions](https://repo.maven.apache.org/maven2/io/put/media3-ffmpeg-decoder/1.11.2+1/media3-ffmpeg-decoder-1.11.2+1-ffmpeg-source.tar.xz)
 
 some translations use labels from [android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/) and [its files app](https://android.googlesource.com/platform/packages/apps/DocumentsUI/+/refs/heads/main/res/). the translations are machine-assisted. if something sounds off, [let me know](https://github.com/realcgcristi/FenoX/issues)
