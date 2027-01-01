@@ -220,7 +220,8 @@ internal fun FinderDock(content: @Composable RowScope.() -> Unit) {
       else -> null
     }
     val dock = if (bar == null) Modifier.alloy() else Modifier.background(bar)
-    CompositionLocalProvider(LocalContentColor provides Color.White) {
+    val ink = if (style == Style.Switch || style == Style.Ipod) MaterialTheme.colorScheme.onSurface else Color.White
+    CompositionLocalProvider(LocalContentColor provides ink) {
       Row(dock.fillMaxWidth().navigationBarsPadding().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically, content = content)
     }

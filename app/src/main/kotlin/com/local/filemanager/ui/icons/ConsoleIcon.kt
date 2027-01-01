@@ -70,6 +70,11 @@ internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
   if (style == Style.Sense) return com.local.filemanager.ui.home.SenseIcon(name, modifier)
   if (style == Style.Holo) return com.local.filemanager.ui.home.HoloIcon(name, modifier)
   if (style == Style.Win11) return com.local.filemanager.ui.home.Win11Icon(name, modifier)
+  if (style == Style.Win98) return com.local.filemanager.ui.home.Win98Icon(name, modifier)
+  if (style == Style.Switch) return com.local.filemanager.ui.home.SwitchIcon(name, modifier)
+  if (style == Style.Ps4) return com.local.filemanager.ui.home.Ps4Icon(name, modifier)
+  if (style == Style.Ipod) return com.local.filemanager.ui.home.IpodIcon(name, modifier)
+  if (style == Style.Unity) return com.local.filemanager.ui.home.UnityIcon(name, modifier)
   if (style == Style.Platinum) return com.local.filemanager.ui.home.PlatinumIcon(name, modifier)
   if (style == Style.Ios6) return IosIcon(name, modifier)
   if (style == Style.Ps2) when (name) {

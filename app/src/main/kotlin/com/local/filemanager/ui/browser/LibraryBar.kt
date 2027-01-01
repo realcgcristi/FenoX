@@ -107,6 +107,32 @@ internal fun LibraryToolbar(
     }
   }
 
+  if (style == Style.Switch || style == Style.Ps4 || style == Style.Ipod) {
+    val ink = colors.onSurface
+    val mark = if (style == Style.Switch && !AquaNight) Color(0xff007376) else if (style == Style.Ipod) colors.primary else accent
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).heightIn(min = 46.dp),
+      verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
+      CompositionLocalProvider(LocalContentColor provides ink) {
+        arrows()
+        for ((i, label) in cells.withIndex()) {
+          val chosenView = i == chosen
+          val format = when {
+            !chosenView -> Modifier
+            style == Style.Ipod -> Modifier.background(classicSelection(style))
+            style == Style.Switch -> Modifier.border(2.dp, mark, RoundedCornerShape(5.dp))
+            else -> Modifier.border(1.dp, mark)
+          }
+          Box(format.width(46.dp).height(44.dp).semantics { selected = chosenView }.clickable(role = Role.Tab) { view(i == 0, i == 2) },
+            contentAlignment = Alignment.Center) {
+            Icon(glyphs[i], stringResource(label), Modifier.size(23.dp),
+              tint = if (!chosenView) ink else if (style == Style.Ipod) Color.White else mark)
+          }
+        }
+        magnifier()
+      }
+    }
+    return
+  }
   if (pc) {
     WinampFrame(folder, Modifier.fillMaxWidth()) {
       Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),

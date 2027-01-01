@@ -36,7 +36,8 @@ import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.icons.IosIcon
 import com.local.filemanager.ui.theme.*
 
-internal val Style?.windowed get() = this == Style.Luna || this == Style.Ios6 || this == Style.Win11 || this == Style.Platinum
+private val Style?.desktop31 get() = this == Style.Win98 || this == Style.Unity
+internal val Style?.windowed get() = desktop31 || this == Style.Luna || this == Style.Ios6 || this == Style.Win11 || this == Style.Platinum
 
 @Composable
 private fun WindowTitle(folder: String, folded: Boolean, toggle: () -> Unit) {
@@ -96,6 +97,7 @@ internal fun WindowBar(
   title: @Composable () -> Unit, navigationIcon: @Composable () -> Unit, actions: @Composable RowScope.() -> Unit,
 ) {
   val style = LocalConsole.current
+  if (style.desktop31) return DeskBar31(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   val active = selecting || searching
   var folded by rememberSaveable(style) { mutableStateOf(false) }
   val top = when (style) {
@@ -131,6 +133,7 @@ internal fun WindowBar(
 @Composable
 internal fun WindowDock(content: @Composable RowScope.() -> Unit) {
   val style = LocalConsole.current
+  if (style.desktop31) return DeskDock31(content)
   val fill = when (style) {
     Style.Luna -> Modifier.background(LunaPaint.bar)
     Style.Ios6 -> Modifier.background(iosBlack)
@@ -195,6 +198,7 @@ internal fun WindowToolbar(
   back: () -> Unit, next: (() -> Unit)?, grid: Boolean, covers: Boolean, search: () -> Unit, view: (Boolean, Boolean) -> Unit,
 ) {
   val style = LocalConsole.current
+  if (style.desktop31) return DeskToolbar31(back, next, grid, covers, search, view)
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 0f else 180f
   BoxWithConstraints(Modifier.fillMaxWidth().windowBar(style)) {
     val wide = maxWidth > 455.dp
@@ -247,6 +251,8 @@ internal fun WindowIcon(name: String, edge: Dp) {
   when (LocalConsole.current) {
     Style.Luna -> LunaIcon(name, edge)
     Style.Ios6 -> IosIcon(name, Modifier.size(edge))
+    Style.Win98 -> com.local.filemanager.ui.home.Win98Icon(name, Modifier.size(edge))
+    Style.Unity -> com.local.filemanager.ui.home.UnityIcon(name, Modifier.size(edge))
     Style.Platinum -> PlatinumIcon(name, Modifier.size(edge))
     Style.Win11 -> Win11Icon(name, Modifier.size(edge))
     else -> AquaIcon(name, Modifier.size(edge))
@@ -256,6 +262,7 @@ internal fun WindowIcon(name: String, edge: Dp) {
 @Composable
 internal fun WindowPath(state: BrowserUiState, modifier: Modifier, home: () -> Unit, open: (String) -> Unit) {
   val style = LocalConsole.current
+  if (style.desktop31) return DeskPath31(state, modifier, home, open)
   val scroll = rememberScrollState()
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
   val colors = MaterialTheme.colorScheme
@@ -302,6 +309,7 @@ internal fun WindowPath(state: BrowserUiState, modifier: Modifier, home: () -> U
 @Composable
 internal fun WindowHead(state: BrowserUiState, columns: AeroColumns, enabled: Boolean, change: (SortOption) -> Unit) {
   val style = LocalConsole.current
+  if (style.desktop31) return DeskHead31(state, columns, enabled, change)
   val colors = MaterialTheme.colorScheme
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
     @Composable
@@ -355,6 +363,7 @@ internal fun WindowHead(state: BrowserUiState, columns: AeroColumns, enabled: Bo
 @Composable
 internal fun Modifier.windowSurface(grid: Boolean, striped: Boolean, selected: Boolean): Modifier {
   val style = LocalConsole.current
+  if (style.desktop31) return deskSurface31(grid, striped, selected)
   val panel = if (grid) padding(4.dp) else this
   return when (style) {
     Style.Platinum -> {

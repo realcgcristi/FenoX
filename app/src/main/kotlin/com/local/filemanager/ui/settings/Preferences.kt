@@ -50,6 +50,9 @@ import com.local.filemanager.ui.theme.*
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   val style = LocalConsole.current
   when (style) {
+    Style.Win98, Style.Unity -> return Desktop31Heading(style, title, back)
+    Style.Ps4, Style.Switch -> return ConsoleHeading31(style, title, back)
+    Style.Ipod -> return IpodHeading(title, back)
     Style.Luna, Style.Win11, Style.Platinum, Style.Ios6 -> return WindowHeading(style, title, back)
     Style.Winamp, Style.Xbox, Style.Ps2, Style.Walkman -> return AudioHeading(style, title, back)
     Style.Holo, Style.TouchWiz, Style.Sense -> return PhoneHeading(style, title, back)
@@ -410,6 +413,9 @@ internal fun Preferences(
                 ),
               )
               when (console) {
+                Style.Win98, Style.Unity -> Desktop31(console, sections)
+                Style.Ps4, Style.Switch -> Console31(console, sections)
+                Style.Ipod -> IpodSections(sections)
                 Style.Luna, Style.Win11, Style.Platinum, Style.Ios6 -> WindowPreferences(console, sections)
                 Style.Winamp, Style.Xbox, Style.Ps2, Style.Walkman -> AudioPreferences(console, sections)
                 Style.Holo, Style.TouchWiz, Style.Sense -> PhonePreferences(console, sections)
