@@ -53,17 +53,27 @@ internal fun Portable(close: () -> Unit) {
   var busy by remember { mutableStateOf(false) }
   val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
     val file = item
+    item = null
+    if (uri != null && (camera == null || file == null)) status = R.string.export_incomplete
     if (camera != null && file != null && uri != null) scope.launch {
       busy = true
       try {
         withContext(Dispatchers.IO) {
-          requireNotNull(app.contentResolver.openFileDescriptor(uri, "w")).use { out ->
-            synchronized(lock) { check(camera.importFile(file.objectHandle, out)) }
+          val size = synchronized(lock) {
+            val actual = checkNotNull(camera.getObjectInfo(file.objectHandle))
+            check(actual.name == file.name && actual.storageId == file.storageId &&
+              actual.dateModified == file.dateModified && actual.compressedSizeLong == file.compressedSizeLong)
+            ensureActive()
+            requireNotNull(app.contentResolver.openFileDescriptor(uri, "wt")).use { out ->
+              check(camera.importFile(file.objectHandle, out))
+            }
+            file.compressedSizeLong
           }
+          app.contentResolver.confirmExport(uri, size, coroutineContext)
         }
         status = R.string.review_done
       } catch (e: CancellationException) { throw e }
-      catch (_: Exception) { status = R.string.action_problem }
+      catch (_: Exception) { status = R.string.export_incomplete }
       finally { busy = false }
     }
   }

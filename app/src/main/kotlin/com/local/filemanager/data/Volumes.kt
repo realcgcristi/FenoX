@@ -42,8 +42,19 @@ private fun numbered(file: File): List<File> {
   return files
 }
 
+private val rarPart = Regex("""(?i)(.*\.part)([0-9]+)(\.rar)""")
+
+internal fun rarLeader(file: File): File {
+  val part = rarPart.matchEntire(file.name) ?: return file
+  val digits = part.groupValues[2]
+  val number = digits.toIntOrNull()?.takeIf { it in 2..256 } ?: return file
+  fun sibling(index: Int) = File(file.parentFile, part.groupValues[1] + index.toString().padStart(digits.length, '0') + part.groupValues[3])
+  for (i in 1 until number) if (!sibling(i).isFile) return file
+  return sibling(1)
+}
+
 private fun rar(file: File): List<File> {
-  val part = Regex("""(?i)(.*\.part)([0-9]+)(\.rar)""").matchEntire(file.name)
+  val part = rarPart.matchEntire(file.name)
   if (part != null && part.groupValues[2].toIntOrNull() != 1) throw ArchiveParts()
   return buildList {
     add(file)

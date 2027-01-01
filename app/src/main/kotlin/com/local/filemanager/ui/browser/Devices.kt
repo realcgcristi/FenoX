@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.local.filemanager.R
+import com.local.filemanager.TreeGrants
 import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.transfer.DeviceCopies
@@ -31,6 +32,7 @@ import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.Icon
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -46,20 +48,26 @@ internal fun devicePicker(path: String, clear: () -> Unit): () -> Unit {
     val file = pending?.let(::File)
     pending = null
     if (tree != null && file != null) scope.launch {
-      val job = withContext(Dispatchers.IO) {
-        runCatching {
+      val held = mutableListOf<Uri>()
+      try {
+        val job = withContext(Dispatchers.IO) {
           val resolver = context.contentResolver
-          resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
           val target = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
           val columns = arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME, DocumentsContract.Document.COLUMN_FLAGS)
           val title = checkNotNull(resolver.query(target, columns, null, null, null)).use {
             check(it.moveToFirst() && it.getInt(1) and DocumentsContract.Document.FLAG_DIR_SUPPORTS_CREATE != 0)
             it.getString(0)
           }
+          TreeGrants.take(context, tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+          held += tree
           DeviceCopy(Uri.fromFile(file), target, file.name, title)
-        }.getOrNull()
+        }
+        if (job.enqueue(context)) clear()
+      } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+      catch (_: Exception) { unavailable() }
+      finally {
+        withContext(NonCancellable + Dispatchers.IO) { TreeGrants.done(context, held) }
       }
-      if (job == null) unavailable() else if (job.enqueue(context)) clear()
     }
   }
   return {
