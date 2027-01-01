@@ -49,6 +49,11 @@ internal class Draft(private var original: String, line: Int = 0, buffer: Buffer
   val first get() = line(head)
   fun text() = content.toString()
   fun visible() = TextUtils.substring(content, head, tail)
+  fun sample(row: Int): String {
+    val begin = start(row)
+    val end = if (row + 1 == count) length else start(row + 1) - 1
+    return TextUtils.substring(content, begin, minOf(begin + 96, end))
+  }
   fun start(line: Int) = starts[line]
   fun line(offset: Int) = starts.line(offset)
 

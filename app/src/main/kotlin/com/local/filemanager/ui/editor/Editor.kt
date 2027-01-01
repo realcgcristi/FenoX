@@ -62,6 +62,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -164,7 +165,7 @@ suspend fun typescript(path: String): Boolean = withContext(Dispatchers.IO) {
 }
 
 @Composable
-fun Editor(path: String, onBack: () -> Unit, line: Int = 0) = Editor(path, null, onBack, line)
+fun Editor(path: String, onBack: () -> Unit, line: Int = 0) = Workspace(path, line, onBack)
 
 @Composable
 fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: Int = 0) {
@@ -174,6 +175,9 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
     val local = onSaved == null && !path.startsWith(context.cacheDir.path + "/")
     Session(File(path), if (local) File(context.noBackupFilesDir, "editor") else null)
   }
+  val pane = LocalPane.current
+  val splitEditor = pane?.split == true
+  if (pane != null) SideEffect { pane.sheet.session = session }
   LaunchedEffect(session) { session.load(line) }
   LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { session.flush() }
   val document = session.document
@@ -187,6 +191,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
   var language by rememberSaveable(path) { mutableStateOf(languages[file.extension.lowercase()]) }
   var wrap by rememberSaveable(path) { mutableStateOf(language == null) }
   var preview by rememberSaveable(path) { mutableStateOf(false) }
+  var minimap by rememberSaveable(path) { mutableStateOf(false) }
   val canPreview = file.extension.lowercase() in markdown
   var options by remember { mutableStateOf(false) }
   var picking by remember { mutableStateOf(false) }
@@ -215,12 +220,19 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
     }
   }
 
+  LaunchedEffect(pane?.sheet?.requested) {
+    if (pane?.sheet?.requested == true) {
+      pane.sheet.requested = false
+      back()
+    }
+  }
   if (session.large) {
     Logs(file, line, onBack, ::open)
     return
   }
 
-  BackHandler(enabled = session.busy || searching || preview || dirty || session.staged) { back() }
+  BackHandler(enabled = (pane == null || pane.book.active == pane.sheet) &&
+    (session.busy || searching || preview || dirty || session.staged)) { back() }
   LaunchedEffect(session.saved) {
     val saved = session.saved ?: return@LaunchedEffect
     session.saved = null
@@ -242,7 +254,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
   val keyboard = WindowInsets.ime
   val threshold = window.height - with(density) { 320.dp.roundToPx() }
   val short by remember(keyboard, density, threshold) { derivedStateOf { keyboard.getBottom(density) > threshold } }
-  val wide = window.width >= with(density) { 540.dp.roundToPx() }
+  val wide = !splitEditor && window.width >= with(density) { 540.dp.roundToPx() }
   val compact = wide && short
 
   @Composable
@@ -267,6 +279,8 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
       }
       when (event.key) {
         Key.S -> if (dirty) session.save()
+        Key.M -> minimap = !minimap
+        Key.L -> field?.fold()
         Key.F -> searching = !searching
         Key.P -> if (event.isShiftPressed && canPreview) preview = !preview else return@onPreviewKeyEvent false
         Key.G -> {
@@ -320,6 +334,30 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
               Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options))
             }
             ActionMenu(expanded = options, onDismissRequest = { options = false }) {
+              if (pane != null && session.local) DropdownMenuItem(
+                text = { Text(stringResource(R.string.editor_add)) },
+                enabled = !pane.book.full,
+                onClick = {
+                  options = false
+                  pane.book.picking = true
+                },
+              )
+              if (language != null) DropdownMenuItem(
+                text = { Text(stringResource(if (field?.collapsed == true) R.string.editor_unfold else R.string.editor_fold)) },
+                enabled = field?.foldable == true || field?.collapsed == true,
+                onClick = {
+                  options = false
+                  field?.fold()
+                },
+              )
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.editor_minimap)) },
+                trailingIcon = { Checkbox(minimap, onCheckedChange = null) },
+                onClick = {
+                  minimap = !minimap
+                  options = false
+                },
+              )
               DropdownMenuItem(
                 text = { Text(stringResource(R.string.editor_jump)) },
                 onClick = {
@@ -402,7 +440,11 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
           Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
       }
-      if (aqua) AquaHeader(file.name, ::back) {
+      if (splitEditor) Row(Modifier.fillMaxWidth().padding(start = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(file.name, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge,
+          maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+        Row(Modifier.horizontalScroll(rememberScrollState()), content = commands)
+      } else if (aqua) AquaHeader(file.name, ::back) {
         commands()
         if (compact || searching) androidx.compose.material3.ProvideTextStyle(MaterialTheme.typography.bodySmall, status)
       } else if (LocalAero.current) Column {
@@ -426,7 +468,7 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
       )
     },
     bottomBar = {
-      if (document != null && !searching && !compact) {
+      if (document != null && !searching && !compact && !splitEditor) {
         Row(
           if (aqua) Modifier.fillMaxWidth().alloy().navigationBarsPadding().padding(start = 12.dp, end = 4.dp)
           else Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 6.dp),
@@ -488,8 +530,11 @@ fun Editor(path: String, onSaved: ((File) -> Unit)?, onBack: () -> Unit, line: I
           BoxWithConstraints(Modifier.fillMaxSize()) {
             val sideBySide = maxWidth >= 540.dp || maxWidth >= 400.dp && maxHeight < 200.dp
             val split = Modifier.fillMaxWidth(if (sideBySide) 0.5f else 1f).fillMaxHeight(if (sideBySide) 1f else 0.5f)
-            Box(if (preview) split else Modifier.fillMaxSize()) {
-              Source(input, language, match, session.busy, colorful, wrap) { field = it }
+            Row(if (preview) split else Modifier.fillMaxSize()) {
+              Box(Modifier.weight(1f)) {
+                Source(input, language, match, session.busy, colorful, wrap) { field = it }
+              }
+              if (minimap) Minimap(input, field, Modifier.padding(vertical = 8.dp))
             }
             if (preview) key(input.page) {
               Markdown(input, split.align(Alignment.BottomEnd))
