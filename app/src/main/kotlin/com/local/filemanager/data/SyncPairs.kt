@@ -41,14 +41,19 @@ internal data class SyncPair(
   val automatic: Boolean = false,
   val budget: Long = 0,
   val retention: Long = 0,
+  val minimum: Long = 0,
+  val maximum: Long = 0,
+  val days: Int = 0,
 ) {
-  fun relevant(row: SyncChange) = forward == null || forward == row.forward || row.previous != null || row.conflict
+  fun relevant(row: SyncChange) = forward == null || forward == row.forward || row.previous != null || row.conflict || row.moved != null
 }
 
 internal enum class SyncState { Preview, Applied, Cancelled, Failed, Limited }
 internal class SyncRun(
   val time: Long, val state: SyncState, val copied: Int, val pending: Int, val skipped: Int, val bytes: Long,
+  val moved: Int,
 )
+internal class SyncTotals(val copied: Int, val moved: Int, val skipped: Int)
 internal class Revision(val item: TrashItem, val bytes: Long, val signature: String)
 internal class OverBudget : Exception()
 
@@ -60,9 +65,15 @@ internal class SyncPairs private constructor(private val context: Context) {
       hours INTEGER, charging INTEGER, unmetered INTEGER, automatic INTEGER, budget INTEGER, retention INTEGER,
       previewed INTEGER DEFAULT 0, UNIQUE(a,b))""")
     execSQL("CREATE TABLE IF NOT EXISTS matches (pair TEXT, path TEXT, hash BLOB, PRIMARY KEY(pair,path))")
+    execSQL("""CREATE TABLE IF NOT EXISTS identities (
+      pair TEXT, path TEXT, device INTEGER, a INTEGER, b INTEGER, PRIMARY KEY(pair,path))""")
     execSQL("""CREATE TABLE IF NOT EXISTS runs (
-      pair TEXT, time INTEGER, state TEXT, copied INTEGER, pending INTEGER, skipped INTEGER, bytes INTEGER)""")
+      pair TEXT, time INTEGER, state TEXT, copied INTEGER, pending INTEGER, skipped INTEGER, bytes INTEGER, moved INTEGER DEFAULT 0)""")
+    if (rawQuery("SELECT * FROM runs LIMIT 0", null).use { it.getColumnIndex("moved") < 0 }) {
+      execSQL("ALTER TABLE runs ADD COLUMN moved INTEGER DEFAULT 0")
+    }
     execSQL("CREATE TABLE IF NOT EXISTS versions (pair TEXT, backup TEXT PRIMARY KEY, bytes INTEGER, signature TEXT)")
+    execSQL("CREATE TABLE IF NOT EXISTS filters (pair TEXT PRIMARY KEY, minimum INTEGER, maximum INTEGER, days INTEGER)")
   }
   private val gate = Mutex()
   private val working = MutableStateFlow<String?>(null)
@@ -89,7 +100,7 @@ internal class SyncPairs private constructor(private val context: Context) {
 
   fun list(hidden: Boolean): List<SyncPair> = db.rawQuery(
     """SELECT a,b,hidden,id,serial,direction,exclusions,hours,charging,unmetered,automatic,budget,retention
-      FROM pairs ORDER BY rowid DESC""", null,
+      ,minimum,maximum,days FROM pairs LEFT JOIN filters ON filters.pair=pairs.id ORDER BY pairs.rowid DESC""", null,
   ).use { rows ->
     buildList {
       while (rows.moveToNext()) {
@@ -99,7 +110,7 @@ internal class SyncPairs private constructor(private val context: Context) {
         val direction = when (rows.getInt(5)) { 1 -> true; -1 -> false; else -> null }
         add(SyncPair(a, b, rows.getInt(2) != 0, rows.getString(3), rows.getString(4), direction,
           rows.getString(6), rows.getInt(7), rows.getInt(8) != 0, rows.getInt(9) != 0, rows.getInt(10) != 0,
-          rows.getLong(11), rows.getLong(12)))
+          rows.getLong(11), rows.getLong(12), rows.getLong(13), rows.getLong(14), rows.getInt(15)))
       }
     }
   }
@@ -119,16 +130,22 @@ internal class SyncPairs private constructor(private val context: Context) {
 
   suspend fun save(pair: SyncPair): SyncPair = gate.withLock {
     require(pair.hours in listOf(0, 1, 24) && pair.exclusions.length <= 4096)
+    require(pair.minimum >= 0 && (pair.maximum == 0L || pair.maximum >= pair.minimum) && pair.days >= 0)
     val serial = identity(pair)
     val previous = list(true).firstOrNull { it.first == pair.first && it.second == pair.second }
     val current = pair.copy(id = previous?.id ?: UUID.randomUUID().toString(), serial = serial,
       forward = if (pair.budget > 0) true else pair.forward)
     val direction = when (current.forward) { true -> 1; false -> -1; null -> 0 }
     db.transaction(exclusive = false) {
-      if (previous != null && previous.serial != serial) delete("matches", "pair=?", arrayOf(current.id))
+      if (previous != null && previous.serial != serial) {
+        delete("matches", "pair=?", arrayOf(current.id))
+        delete("identities", "pair=?", arrayOf(current.id))
+      }
       execSQL("INSERT OR REPLACE INTO pairs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,0)",
         arrayOf<Any>(current.id, current.first, current.second, current.hidden, serial, direction, current.exclusions,
           current.hours, current.charging, current.unmetered, current.automatic, current.budget, current.retention))
+      execSQL("INSERT OR REPLACE INTO filters VALUES (?,?,?,?)",
+        arrayOf<Any>(current.id, current.minimum, current.maximum, current.days))
     }
     schedule(current)
     changes.update { it + 1 }
@@ -144,7 +161,7 @@ internal class SyncPairs private constructor(private val context: Context) {
   suspend fun forget(pair: SyncPair) = gate.withLock {
     work.cancelUniqueWork("pair/" + pair.id)
     db.transaction(exclusive = false) {
-      for (table in listOf("versions", "runs", "matches")) delete(table, "pair=?", arrayOf(pair.id))
+      for (table in listOf("versions", "runs", "matches", "identities", "filters")) delete(table, "pair=?", arrayOf(pair.id))
       delete("pairs", "id=?", arrayOf(pair.id))
     }
     changes.update { it + 1 }
@@ -156,10 +173,10 @@ internal class SyncPairs private constructor(private val context: Context) {
   }
 
   fun history(pair: SyncPair): List<SyncRun> = db.rawQuery(
-    "SELECT time,state,copied,pending,skipped,bytes FROM runs WHERE pair=? ORDER BY rowid DESC", arrayOf(pair.id),
+    "SELECT time,state,copied,pending,skipped,bytes,moved FROM runs WHERE pair=? ORDER BY rowid DESC", arrayOf(pair.id),
   ).use { rows -> buildList {
     while (rows.moveToNext()) add(SyncRun(rows.getLong(0), SyncState.valueOf(rows.getString(1)), rows.getInt(2),
-      rows.getInt(3), rows.getInt(4), rows.getLong(5)))
+      rows.getInt(3), rows.getInt(4), rows.getLong(5), rows.getInt(6)))
   } }
 
   fun pinned(): Set<String> = db.rawQuery("SELECT backup FROM versions", null).use { rows ->
@@ -199,19 +216,34 @@ internal class SyncPairs private constructor(private val context: Context) {
       val complete = state == SyncState.Preview || state == SyncState.Applied
       if (plan != null && (complete || completed.isNotEmpty())) {
         val copied = if (complete) null else completed.mapTo(hashSetOf()) { it.path }
+        for (row in completed) {
+          if (row.mirror) copied?.add(checkNotNull(row.spare))
+          val old = row.moved ?: continue
+          delete("matches", "pair=? AND path=?", arrayOf(pair.id, old.path))
+          delete("identities", "pair=? AND path=?", arrayOf(pair.id, old.path))
+        }
         compileStatement("INSERT OR REPLACE INTO matches VALUES(?,?,?)").use { insert ->
-          insert.bindString(1, pair.id)
-          for ((path, hash) in plan.matches) {
-            if (copied != null && path !in copied) continue
-            insert.bindString(2, path)
-            insert.bindString(3, hash)
-            insert.executeInsert()
+          compileStatement("INSERT OR REPLACE INTO identities VALUES(?,?,?,?,?)").use { ids ->
+            insert.bindString(1, pair.id)
+            ids.bindString(1, pair.id)
+            for ((path, match) in plan.matches) {
+              if (copied != null && path !in copied) continue
+              insert.bindString(2, path)
+              insert.bindString(3, match.hash)
+              insert.executeInsert()
+              ids.bindString(2, path)
+              ids.bindLong(3, match.device)
+              ids.bindLong(4, match.a)
+              ids.bindLong(5, match.b)
+              ids.executeInsert()
+            }
           }
         }
       }
-      execSQL("INSERT INTO runs VALUES (?,?,?,?,?,?,?)", arrayOf<Any>(pair.id, System.currentTimeMillis(),
-        state.name, completed.size, remaining.coerceAtLeast(0), skipped + (plan?.skipped ?: 0),
-        plan?.projected(completed) ?: 0L))
+      val moved = completed.count { it.moved != null }
+      execSQL("INSERT INTO runs VALUES (?,?,?,?,?,?,?,?)", arrayOf<Any>(pair.id, System.currentTimeMillis(),
+        state.name, completed.size - moved, remaining.coerceAtLeast(0), skipped + (plan?.skipped ?: 0),
+        plan?.projected(completed) ?: 0L, moved))
       execSQL("""DELETE FROM runs WHERE pair=? AND rowid NOT IN
         (SELECT rowid FROM runs WHERE pair=? ORDER BY rowid DESC LIMIT 30)""", arrayOf(pair.id, pair.id))
     }
@@ -220,10 +252,15 @@ internal class SyncPairs private constructor(private val context: Context) {
 
   private suspend fun compare(pair: SyncPair, progress: (Int) -> Unit): Pair<FolderSync, SyncPlan> {
     if (pair.id.isNotEmpty()) check(pair in list(true) && pair.serial == identity(pair))
-    val baseline = db.rawQuery("SELECT path,hash FROM matches WHERE pair=?", arrayOf(pair.id)).use { rows ->
-      buildMap { while (rows.moveToNext()) put(rows.getString(0), rows.getString(1)) }
+    val baseline = db.rawQuery("""SELECT path,hash,device,a,b FROM matches
+      LEFT JOIN identities USING(pair,path) WHERE pair=?""", arrayOf(pair.id)).use { rows ->
+      buildMap {
+        while (rows.moveToNext()) put(rows.getString(0),
+          SyncMatch(rows.getString(1), rows.getLong(2), rows.getLong(3), rows.getLong(4)))
+      }
     }
-    val engine = FolderSync(File(pair.first), File(pair.second), pair.hidden, TransferService::inUse, baseline, pair.exclusions)
+    val engine = FolderSync(File(pair.first), File(pair.second), pair.hidden, TransferService::inUse, baseline,
+      pair.exclusions, pair.minimum, pair.maximum, pair.days)
     return engine to engine.compare(progress)
   }
 
@@ -234,7 +271,7 @@ internal class SyncPairs private constructor(private val context: Context) {
   }
 
   private suspend fun transfer(pair: SyncPair, engine: FolderSync, plan: SyncPlan, selected: List<SyncChange>,
-    progress: (Int, String) -> Unit): Int {
+    progress: (Int, String) -> Unit): SyncTotals {
     val completed = mutableListOf<SyncChange>()
     try {
       if (pair.id.isNotEmpty()) check(pair in list(true) && pair.serial == identity(pair))
@@ -246,7 +283,15 @@ internal class SyncPairs private constructor(private val context: Context) {
         if (kept + selected.sumOf { it.previous?.bytes ?: 0L } > pair.retention) throw OverBudget()
       }
       val volume = Volume(File(pair.second))
-      selected.forEach { volume.add(it.source.bytes, it.source.folder) }
+      for (row in selected) {
+        if (row.moved != null) continue
+        volume.add(row.source.bytes, row.source.folder)
+        if (row.keep) {
+          val bytes = checkNotNull(row.previous).bytes
+          volume.add(bytes)
+          if (row.mirror) volume.add(bytes)
+        }
+      }
       val space = volume.check(volume.budget(), TransferService.queue.value)
       if (space.short || space.uncertain) throw OverBudget()
       val skipped = engine.apply(selected, FileRepository(context), plan.matches, { item, bytes ->
@@ -256,7 +301,8 @@ internal class SyncPairs private constructor(private val context: Context) {
         }
       }, { completed.add(it) }, progress)
       record(pair, plan, SyncState.Applied, completed, skipped)
-      return skipped
+      val moved = completed.count { it.moved != null }
+      return SyncTotals(completed.size - moved, moved, skipped)
     } catch (failure: Exception) {
       val state = when (failure) {
         is CancellationException -> SyncState.Cancelled
@@ -286,7 +332,7 @@ internal class SyncPairs private constructor(private val context: Context) {
       val dry = db.rawQuery("SELECT previewed FROM pairs WHERE id=?", arrayOf(id)).use {
         !it.moveToFirst() || it.getInt(0) == 0
       }
-      val fresh = plan.changes.filter { !it.conflict && it.previous == null && pair.relevant(it) }
+      val fresh = plan.changes.filter { !it.conflict && it.moved == null && it.previous == null && pair.relevant(it) }
       if (dry || !pair.automatic || fresh.isEmpty() || plan.skipped != 0) {
         record(pair, plan, SyncState.Preview)
         if (plan.skipped == 0) db.execSQL("UPDATE pairs SET previewed=1 WHERE id=?", arrayOf(id))

@@ -47,6 +47,7 @@ import com.local.filemanager.data.ancestor
 import com.local.filemanager.data.FolderSync
 import com.local.filemanager.data.SyncChange
 import com.local.filemanager.data.SyncPlan
+import com.local.filemanager.data.SyncTotals
 import com.local.filemanager.data.formatSize
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.theme.ActionButton
@@ -66,6 +67,7 @@ import kotlinx.coroutines.withContext
 
 private class Review(plan: SyncPlan, direction: Boolean?) {
   val conflicts = ArrayList<SyncChange>()
+  val moves = ArrayList<SyncChange>()
   val copies = ArrayList<SyncChange>()
   var updates = 0
 
@@ -73,6 +75,7 @@ private class Review(plan: SyncPlan, direction: Boolean?) {
     for (change in plan.changes) {
       val reverse = direction != null && direction != change.forward
       when {
+        change.moved != null -> moves.add(change)
         change.conflict || reverse && change.previous != null -> conflicts.add(change)
         !reverse -> {
           copies.add(change)
@@ -121,15 +124,20 @@ private fun Comparison(pair: SyncPair, settings: (Boolean?) -> Unit, refresh: ()
   var visited by remember { mutableIntStateOf(0) }
   var direction by remember { mutableStateOf(pair.forward) }
   var replace by remember(direction) { mutableStateOf(false) }
+  var filtered by remember { mutableStateOf(false) }
   var excluded by remember(direction) { mutableStateOf(emptySet<String>()) }
   var job by remember { mutableStateOf<Job?>(null) }
   var progress by remember { mutableStateOf(0 to "") }
-  var finished by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+  var finished by remember { mutableStateOf<SyncTotals?>(null) }
   val review = remember(plan, direction) { plan?.let { Review(it, direction) } }
-  val chosen = remember(review, replace, excluded) {
+  var choices by remember(review) { mutableStateOf(emptyMap<String, SyncChange>()) }
+  fun pick(row: SyncChange, choice: SyncChange?) {
+    choices = if (choice == null) choices - row.path else choices + (row.path to choice)
+  }
+  val chosen = remember(review, replace, excluded, choices) {
     review?.copies.orEmpty().filter {
       (replace || it.previous == null) && it.path !in excluded && it.path.ancestor(excluded) == null
-    }
+    } + choices.values.filter { it.path.ancestor(excluded) == null }
   }
   val enabled = remember(chosen) { chosen.toHashSet() }
   val count = chosen.size
@@ -169,10 +177,9 @@ private fun Comparison(pair: SyncPair, settings: (Boolean?) -> Unit, refresh: ()
     if (job != null) return
     job = scope.launch {
       try {
-        val skipped = withContext(Dispatchers.IO) {
+        finished = withContext(Dispatchers.IO) {
           book.apply(pair, engine, snapshot, chosen) { index, name -> progress = index to name }
         }
-        finished = (count - skipped) to skipped
       } catch (cancel: CancellationException) {
         error = R.string.transfer_cancelled
         throw cancel
@@ -212,8 +219,8 @@ private fun Comparison(pair: SyncPair, settings: (Boolean?) -> Unit, refresh: ()
           when {
             error != 0 -> item { Text(stringResource(error)) }
             complete != null -> item {
-              Text(pluralStringResource(R.plurals.paste_copied_done, complete.first, complete.first))
-              if (complete.second > 0) Text(stringResource(R.string.storage_skipped, complete.second))
+              Text(syncCounts(complete.copied, complete.moved))
+              if (complete.skipped > 0) Text(stringResource(R.string.storage_skipped, complete.skipped))
             }
             running -> item {
               LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -245,12 +252,19 @@ private fun Comparison(pair: SyncPair, settings: (Boolean?) -> Unit, refresh: ()
                   Text(formatSize(projected) + " / " + formatSize(pair.budget), style = type.titleSmall)
                   if (full) Text(stringResource(R.string.sync_over), style = type.bodySmall, color = colors.error)
                 }
-                if (plan?.changes?.isEmpty() == true && plan?.skipped == 0) {
+                val omitted = plan?.filtered.orEmpty()
+                if (omitted.isNotEmpty()) TextButton({ filtered = !filtered }) {
+                  Text(stringResource(R.string.sync_filtered, omitted.size))
+                }
+                if (plan?.changes?.isEmpty() == true && plan?.skipped == 0 && omitted.isEmpty()) {
                   Text(stringResource(R.string.sync_equal))
                 } else {
-                  Text(stringResource(R.string.sync_review), style = type.bodySmall, color = colors.onSurfaceVariant)
+                  val manual = review.conflicts.isNotEmpty() || review.moves.isNotEmpty()
+                  Text(stringResource(if (manual) R.string.pair_review else R.string.sync_review),
+                    style = type.bodySmall, color = colors.onSurfaceVariant)
                   Text(
                     stringResource(R.string.sync_new) + " " + (review.copies.size - review.updates) +
+                      (if (review.moves.isEmpty()) "" else " · " + stringResource(R.string.timeline_moved) + " " + review.moves.size) +
                       " · " + stringResource(R.string.sync_conflicts) + " " + review.conflicts.size,
                     style = type.titleSmall, modifier = Modifier.padding(top = 8.dp),
                   )
@@ -263,6 +277,28 @@ private fun Comparison(pair: SyncPair, settings: (Boolean?) -> Unit, refresh: ()
                   }
                   val skipped = plan?.skipped ?: 0
                   if (skipped > 0) Text(stringResource(R.string.storage_skipped, skipped), style = type.bodySmall)
+                }
+              }
+              if (filtered) items(plan?.filtered.orEmpty()) { path ->
+                Text(path, style = type.bodySmall, color = colors.onSurfaceVariant)
+              }
+              if (review.moves.isNotEmpty()) item {
+                Text(stringResource(R.string.timeline_moved), style = type.titleSmall)
+              }
+              items(review.moves) { row ->
+                val old = checkNotNull(row.moved)
+                val selected = row in enabled
+                val allowed = (direction == null || direction == row.forward) && row.path.ancestor(excluded) == null
+                Column(Modifier.fillMaxWidth()) {
+                  Text(row.path, style = type.bodyMedium)
+                  Text(stringResource(R.string.growth_moved, old.path) + " · " + formatSize(row.source.bytes),
+                    style = type.bodySmall, color = colors.onSurfaceVariant)
+                  Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(!selected, { pick(row, null) }, { Text(stringResource(R.string.paste_skip)) })
+                    FilterChip(selected, { pick(row, row) }, {
+                      Text(stringResource(R.string.move_here) + if (row.forward) " · A → B" else " · B → A")
+                    }, enabled = allowed)
+                  }
                 }
               }
               items(review.copies) { row ->
@@ -299,6 +335,27 @@ private fun Comparison(pair: SyncPair, settings: (Boolean?) -> Unit, refresh: ()
                     else -> formatSize(file.bytes) + " · " + dates.format(Date(file.modified))
                   }
                   Text((if (i == 0) "A   " else "B   ") + label, style = type.bodySmall, color = colors.onSurfaceVariant)
+                }
+                val allowed = change.path.ancestor(excluded) == null
+                val choice = choices[change.path]?.takeIf { allowed }
+                val primary = direction ?: true
+                if (change.can(true) || change.can(false)) {
+                  Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(choice == null, { pick(change, null) }, { Text(stringResource(R.string.paste_skip)) })
+                    for (side in listOf(true, false)) {
+                      if (change.can(side) && (direction == null || direction == side)) FilterChip(
+                        choice != null && choice.forward == side && !choice.keep, { pick(change, change.choose(side)) },
+                        { Text(if (side) "A → B" else "B → A") }, enabled = allowed,
+                      )
+                    }
+                    if (change.spare != null) FilterChip(choice?.keep == true, {
+                      pick(change, change.choose(primary, keep = true, mirror = direction == null))
+                    }, { Text(stringResource(R.string.paste_keep)) }, enabled = allowed)
+                  }
+                  if (choice?.keep == true) {
+                    Text((if (primary) "A → " else "B → ") + change.path, style = type.bodySmall)
+                    Text((if (primary) "B → " else "A → ") + choice.spare, style = type.bodySmall)
+                  }
                 }
               }
             }

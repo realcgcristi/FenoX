@@ -1,6 +1,8 @@
 package com.local.filemanager.data
 
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -13,6 +15,8 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.jcraft.jsch.HostKey
+import com.local.filemanager.transfer.serial
+import com.local.filemanager.transfer.RemoteCopies
 import java.security.KeyStore
 import java.util.concurrent.TimeUnit
 import javax.crypto.Cipher
@@ -25,6 +29,51 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 
 internal object Offline {
+  class Limit : java.io.IOException()
+  class Space : java.io.IOException()
+
+  fun denied(context: Context) = Build.VERSION.SDK_INT >= 37 &&
+    context.checkSelfPermission(android.Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
+
+  fun local(address: String): Boolean {
+    if (address.startsWith("cloud:", true)) return false
+    val host = android.net.Uri.parse(address).host?.lowercase()?.trim('[', ']') ?: return false
+    return host.endsWith(".local") || '.' !in host && ':' !in host ||
+      host.startsWith("192.168.") || host.startsWith("10.") || host.startsWith("169.254.") ||
+      host.startsWith("172.") && (host.substringAfter('.').substringBefore('.').toIntOrNull() ?: 0) in 16..31 ||
+      ':' in host && (host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:"))
+  }
+
+  suspend fun refresh(context: Context, place: ConnectedPlace): Boolean {
+    var retry = false
+    val reason = when {
+      place.server && place.owner.isEmpty() -> "account"
+      place.server && place.login.isEmpty() -> "login"
+      place.server && denied(context) && local(place.address) -> "network"
+      else -> try {
+        ConnectedPlaces.refresh(context, place, source(place), background = true) { _, _ -> }
+        return false
+      } catch (cancelled: CancellationException) {
+        throw cancelled
+      } catch (error: Exception) {
+        retry = RemoteCopies.transient(error)
+        when {
+          error is Limit -> "limit"
+          error is Space -> "space"
+          !place.server -> "provider"
+          error is RemoteError && error.status in listOf(401, 403, 530) -> "login"
+          retry -> "connection"
+          else -> ""
+        }
+      }
+    }
+    synchronized(ConnectedPlaces) {
+      if (ConnectedPlaces.all(context).any { it == place })
+        ConnectedPlaces.save(context, place.copy(failed = true, reason = reason), expected = place)
+    }
+    return retry
+  }
+
   private const val alias = "fenox.offline"
   private const val store = "AndroidKeyStore"
 
@@ -42,13 +91,14 @@ internal object Offline {
   private fun binding(place: ConnectedPlace) = JSONArray().put(place.id).put(place.address)
     .put(JSONArray(place.path)).toString().toByteArray()
 
-  fun seal(place: ConnectedPlace, username: String, password: String, trusted: HostKey?, identity: ByteArray?, region: String): String {
+  fun seal(place: ConnectedPlace, username: String, password: String, trusted: HostKey?, identity: ByteArray?,
+    region: String, cloudScope: String? = null): String {
     val cipher = Cipher.getInstance("AES/GCM/NoPadding")
     cipher.init(Cipher.ENCRYPT_MODE, key())
     cipher.updateAAD(binding(place))
     val bytes = JSONArray().put(username).put(password).put(trusted?.host.orEmpty()).put(trusted?.key.orEmpty())
       .put(identity?.let { Base64.encodeToString(it, Base64.NO_WRAP) }.orEmpty()).put(region)
-      .toString().toByteArray()
+      .put(cloudScope.orEmpty()).toString().toByteArray()
     return try {
       check(cipher.iv.size == 12)
       Base64.encodeToString(cipher.iv + cipher.doFinal(bytes), Base64.NO_WRAP)
@@ -70,7 +120,9 @@ internal object Offline {
         HostKey(it, Base64.decode(fields.getString(3), Base64.DEFAULT))
       }
       val privateKey = fields.optString(4).takeIf { it.isNotEmpty() }?.let { Base64.decode(it, Base64.NO_WRAP) }
-      val client = Remote(place.address, fields.getString(0), fields.getString(1), host, privateKey, fields.optString(5))
+      val client = Remote(place.address, fields.getString(0), fields.getString(1), host, privateKey, fields.optString(5),
+        fields.optString(6).takeIf { it.isNotBlank() })
+      check(place.owner.isEmpty() || place.owner == client.account.serial())
       Location.Server(client, place.path, false)
     } finally {
       bytes.fill(0)
@@ -100,16 +152,6 @@ class OfflineWorker(context: Context, params: WorkerParameters) : CoroutineWorke
     val id = inputData.getString("id")
     val place = ConnectedPlaces.all(context).firstOrNull { it.id == id && it.hours > 0 && it.pinned }
       ?: return@withContext Result.success()
-    try {
-      ConnectedPlaces.refresh(context, place, Offline.source(place), background = true) { _, _ -> }
-      Result.success()
-    } catch (cancelled: CancellationException) {
-      throw cancelled
-    } catch (_: Exception) {
-      synchronized(ConnectedPlaces) {
-        if (ConnectedPlaces.all(context).any { it == place }) ConnectedPlaces.save(context, place.copy(failed = true))
-      }
-      if (runAttemptCount < 2) Result.retry() else Result.success()
-    }
+    if (Offline.refresh(context, place) && runAttemptCount < 2) Result.retry() else Result.success()
   }
 }

@@ -264,6 +264,7 @@ internal class Transfer(
       state.update { it.copy(index = index, file = name, copied = copied, total = total, speed = rate) }
     }
     if (incoming != null) {
+      val imports = Imports(context, destination, incoming.size)
       return FileOperations.receive(
         clipboard.paths, destination,
         valid = {
@@ -282,8 +283,8 @@ internal class Transfer(
           if (item.uri != null) checkNotNull(resolver.openInputStream(item.uri))
           else checkNotNull(item.text).byteInputStream()
         },
-        length = { incoming[it].bytes },
-      )
+        length = { incoming[it].bytes }, imports = imports,
+      ).also { undo = imports.finish() }
     }
     val recorder = Undo.Recorder(if (cut) Undo.Kind.Move else Undo.Kind.Copy)
     val parallel = canParallel.value && independent()

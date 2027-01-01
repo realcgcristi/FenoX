@@ -101,6 +101,10 @@ internal fun NasSync(server: Location.Server, initial: File?, close: () -> Unit)
   val context = LocalContext.current
   val root = Environment.getExternalStorageDirectory()
   val store = Nas.get(context)
+  val revision by store.revision.collectAsStateWithLifecycle()
+  val interrupted by produceState(emptyList<String>(), server, revision) {
+    value = withContext(Dispatchers.IO) { runCatching { store.interrupted(server) }.getOrDefault(emptyList()) }
+  }
   val scope = rememberCoroutineScope()
   var writable by remember { mutableStateOf(server.writable) }
   var folder by remember { mutableStateOf(initial?.takeIf { it != root }) }
@@ -213,6 +217,10 @@ internal fun NasSync(server: Location.Server, initial: File?, close: () -> Unit)
             saved = false
             preview()
           }
+          for (path in interrupted) PearlButton({
+            folder = File(path)
+            preview()
+          }, enabled = writable) { Text(stringResource(R.string.copy_interrupted) + " · " + path) }
           Row(Modifier.horizontalScroll(rememberScrollState())) {
             PearlButton({ picking = true }) { Text(stringResource(R.string.choose_destination)) }
             ActionButton(::preview, enabled = folder != null && folder != root && writable) {
@@ -226,7 +234,19 @@ internal fun NasSync(server: Location.Server, initial: File?, close: () -> Unit)
           }
         }
       }
-      if (current != null) {
+      if (current != null && current.interrupted.isNotEmpty()) {
+        items(current.interrupted) { row ->
+          Text(stringResource(R.string.nas_recover), color = colors.error)
+          Text((if (row.upload) "NAS" else stringResource(R.string.internal_storage)) + " · " +
+            row.path + "\n" + row.backup, style = type.bodySmall)
+          fun resolve(keep: Boolean) = run {
+            withContext(Dispatchers.IO) { store.recover(current, row, keep) }
+            plan = null
+          }
+          PearlButton({ resolve(false) }) { Text(stringResource(R.string.restore)) }
+          PearlButton({ resolve(true) }) { Text(stringResource(R.string.nas_keep)) }
+        }
+      } else if (current != null) {
         item {
           Column(Modifier.fillMaxWidth().background(colors.surfaceContainerHigh, MaterialTheme.shapes.medium).padding(12.dp)) {
             Text(stringResource(R.string.sync_schedule), style = type.titleSmall)

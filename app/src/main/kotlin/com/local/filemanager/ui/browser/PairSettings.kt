@@ -62,17 +62,24 @@ private fun Condition(title: Int, checked: Boolean, toggle: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun Limit(title: Int, text: String, edit: (String) -> Unit) {
+private fun Limit(title: Int, text: String, suffix: String = "", error: Boolean = false, edit: (String) -> Unit) {
   EntryField(text, { if (it.length <= 9 && it.all(Char::isDigit)) edit(it) }, Modifier.fillMaxWidth(),
-    label = { Text(stringResource(title)) }, singleLine = true,
+    label = { Text(stringResource(title) + suffix) }, singleLine = true, isError = error,
     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+}
+
+@Composable
+internal fun syncCounts(copied: Int, moved: Int): String {
+  val copies = if (copied > 0 || moved == 0) pluralStringResource(R.plurals.paste_copied_done, copied, copied) else null
+  val moves = if (moved > 0) pluralStringResource(R.plurals.paste_moved_done, moved, moved) else null
+  return listOfNotNull(copies, moves).joinToString(" · ")
 }
 
 @Composable
 private fun Summary(run: SyncRun, dates: DateFormat) {
   val state = when (run.state) {
     SyncState.Preview -> stringResource(R.string.sync_preview)
-    SyncState.Applied -> pluralStringResource(R.plurals.paste_copied_done, run.copied, run.copied)
+    SyncState.Applied -> syncCounts(run.copied, run.moved)
     SyncState.Cancelled -> stringResource(R.string.transfer_cancelled)
     SyncState.Failed -> stringResource(R.string.storage_failed)
     SyncState.Limited -> stringResource(R.string.sync_over)
@@ -111,6 +118,12 @@ internal fun PairSettings(
   fun amount(bytes: Long) = if (bytes > 0) (bytes / mib).toString() else ""
   var budget by rememberSaveable { mutableStateOf(amount(pair.budget)) }
   var retention by rememberSaveable { mutableStateOf(amount(pair.retention)) }
+  var minimum by rememberSaveable { mutableStateOf(amount(pair.minimum)) }
+  var maximum by rememberSaveable { mutableStateOf(amount(pair.maximum)) }
+  var days by rememberSaveable { mutableStateOf(pair.days.takeIf { it > 0 }?.toString().orEmpty()) }
+  val minBytes = (minimum.toLongOrNull() ?: 0L) * mib
+  val maxBytes = (maximum.toLongOrNull() ?: 0L) * mib
+  val invalid = maxBytes > 0 && minBytes > maxBytes
   val budgetBytes = (budget.toLongOrNull() ?: 0L) * mib
   val retentionBytes = (retention.toLongOrNull() ?: 0L) * mib
   val kept = versions.sumOf { it.bytes }
@@ -146,7 +159,8 @@ internal fun PairSettings(
   fun save() {
     val edited = pair.copy(forward = direction, exclusions = exclusions, hours = hours,
       charging = charging, unmetered = unmetered, automatic = hours > 0 && automatic,
-      retention = retentionBytes, budget = budgetBytes)
+      retention = retentionBytes, budget = budgetBytes, minimum = minBytes, maximum = maxBytes,
+      days = days.toIntOrNull() ?: 0)
     run({ store.save(edited) }, choose)
   }
 
@@ -187,6 +201,11 @@ internal fun PairSettings(
       EntryField(exclusions, { exclusions = it.take(4096) }, Modifier.fillMaxWidth(),
         label = { Text(stringResource(R.string.sync_exclusions)) }, maxLines = 5,
         supportingText = { Text(stringResource(R.string.sync_patterns)) })
+      Limit(R.string.properties_size, minimum, " ≥ (MiB)", invalid) { minimum = it }
+      Limit(R.string.properties_size, maximum, " ≤ (MiB)", invalid) { maximum = it }
+      Limit(R.string.sync_age, days) { days = it }
+      Text(stringResource(R.string.sync_filter_hint), style = MaterialTheme.typography.bodySmall)
+      if (invalid) Text("$minimum MiB > $maximum MiB", color = MaterialTheme.colorScheme.error)
       Text(stringResource(R.string.sync_schedule), style = MaterialTheme.typography.titleMedium)
       Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         for ((interval, label) in listOf(0 to R.string.sync_manual, 1 to R.string.sync_hourly, 24 to R.string.sync_daily)) {
@@ -207,7 +226,7 @@ internal fun PairSettings(
       if (over) Text(stringResource(R.string.sync_over), color = MaterialTheme.colorScheme.error)
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         PearlButton(onClick = dismiss) { Text(stringResource(R.string.player_back)) }
-        ActionButton(onClick = ::save, enabled = !busy && !running && !over) {
+        ActionButton(onClick = ::save, enabled = !busy && !running && !over && !invalid) {
           Text(stringResource(R.string.sync_save))
         }
       }
