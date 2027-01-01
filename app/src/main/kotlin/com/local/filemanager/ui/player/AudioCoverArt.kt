@@ -216,7 +216,7 @@ internal fun Album(uri: String?, side: Dp, radius: Dp) {
   when (val style = playerStyle()) {
     Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
-      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity -> ClassicAlbum(style, uri, side)
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next -> ClassicAlbum(style, uri, side)
     Style.Palm, Style.Blades -> {
       val pre = style == Style.Palm
       val small = side <= 60.dp

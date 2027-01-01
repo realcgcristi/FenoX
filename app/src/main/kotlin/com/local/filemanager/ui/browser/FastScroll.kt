@@ -5,6 +5,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.LocalConsole
+import com.local.filemanager.ui.theme.stepEdge
 import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
@@ -158,7 +161,8 @@ internal fun FastScroll(
         contentAlignment = Alignment.CenterEnd,
       ) {
         val handle = Modifier.size(width, 44.dp)
-        if (aqua) Box(handle.background(thumb, CircleShape).border(1.dp, Color(0xB2265284), CircleShape))
+        if (LocalConsole.current == Style.Next) Box(handle.background(MaterialTheme.colorScheme.surfaceContainer).stepEdge())
+        else if (aqua) Box(handle.background(thumb, CircleShape).border(1.dp, Color(0xB2265284), CircleShape))
         else Box(handle.background(MaterialTheme.colorScheme.onSurface.copy(alpha = if (drag != null) 1f else 0.53f), CircleShape))
       }
     }

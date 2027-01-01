@@ -37,7 +37,7 @@ import com.local.filemanager.ui.icons.IosIcon
 import com.local.filemanager.ui.theme.*
 
 private val Style?.desktop31 get() = this == Style.Win98 || this == Style.Unity
-internal val Style?.windowed get() = desktop31 || this == Style.Luna || this == Style.Ios6 || this == Style.Win11 || this == Style.Platinum
+internal val Style?.windowed get() = desktop31 || this == Style.Next || this == Style.Luna || this == Style.Ios6 || this == Style.Win11 || this == Style.Platinum
 
 @Composable
 private fun WindowTitle(folder: String, folded: Boolean, toggle: () -> Unit) {
@@ -97,6 +97,7 @@ internal fun WindowBar(
   title: @Composable () -> Unit, navigationIcon: @Composable () -> Unit, actions: @Composable RowScope.() -> Unit,
 ) {
   val style = LocalConsole.current
+  if (style == Style.Next) return StepBar(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   if (style.desktop31) return DeskBar31(selecting, searching, path, folder, finder, title, navigationIcon, actions)
   val active = selecting || searching
   var folded by rememberSaveable(style) { mutableStateOf(false) }
@@ -135,6 +136,7 @@ internal fun WindowDock(content: @Composable RowScope.() -> Unit) {
   val style = LocalConsole.current
   if (style.desktop31) return DeskDock31(content)
   val fill = when (style) {
+    Style.Next -> Modifier.alloy()
     Style.Luna -> Modifier.background(LunaPaint.bar)
     Style.Ios6 -> Modifier.background(iosBlack)
     Style.Platinum -> Modifier.background(PlatinumPaint.metal).platinumEdge()
@@ -198,6 +200,7 @@ internal fun WindowToolbar(
   back: () -> Unit, next: (() -> Unit)?, grid: Boolean, covers: Boolean, search: () -> Unit, view: (Boolean, Boolean) -> Unit,
 ) {
   val style = LocalConsole.current
+  if (style == Style.Next) return StepToolbar(back, next, grid, covers, search, view)
   if (style.desktop31) return DeskToolbar31(back, next, grid, covers, search, view)
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 0f else 180f
   BoxWithConstraints(Modifier.fillMaxWidth().windowBar(style)) {
@@ -262,6 +265,7 @@ internal fun WindowIcon(name: String, edge: Dp) {
 @Composable
 internal fun WindowPath(state: BrowserUiState, modifier: Modifier, home: () -> Unit, open: (String) -> Unit) {
   val style = LocalConsole.current
+  if (style == Style.Next) return StepPath(state, modifier, home, open)
   if (style.desktop31) return DeskPath31(state, modifier, home, open)
   val scroll = rememberScrollState()
   val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
@@ -380,6 +384,7 @@ internal fun Modifier.windowSurface(grid: Boolean, striped: Boolean, selected: B
       if (selected) tile.clip(shape).background(Color(0xff005a9e)).border(1.dp, WinPaint.blue, shape)
       else tile.clip(shape).background(WinPaint.surface)
     }
+    Style.Next -> panel.background(if (selected) Color.Black else MaterialTheme.colorScheme.surface)
     Style.Luna -> panel.background(if (selected) LunaPaint.blue else LunaPaint.paper)
     else -> {
       val colors = MaterialTheme.colorScheme
@@ -398,15 +403,17 @@ internal fun Modifier.windowSurface(grid: Boolean, striped: Boolean, selected: B
 @Composable
 internal fun WindowMeter(progress: Progress, modifier: Modifier) {
   val style = LocalConsole.current
-  if (style != Style.Luna && style != Style.Win11 && style != Style.Platinum) return FinderMeter(progress, modifier)
+  if (style != Style.Next && style != Style.Luna && style != Style.Win11 && style != Style.Platinum) return FinderMeter(progress, modifier)
   val known = progress.total > 0
   val range = if (known) Modifier.progressSemantics(progress.fraction) else Modifier.progressSemantics()
   val frame = when (style) {
+    Style.Next -> Modifier.background(MaterialTheme.colorScheme.surface).stepEdge(true)
     Style.Platinum -> Modifier.background(PlatinumPaint.tray).platinumEdge(false)
     Style.Win11 -> Modifier.background(WinPaint.hover)
     else -> Modifier.background(LunaPaint.paper).border(1.dp, Color(0xff888d98), RoundedCornerShape(3.dp))
   }
   val fill = when (style) {
+    Style.Next -> SolidColor(MaterialTheme.colorScheme.onSurface)
     Style.Platinum -> SolidColor(PlatinumPaint.selection)
     Style.Win11 -> SolidColor(if (WinPaint.dark) Color(0xff60dba2) else Color(0xff06a64e))
     else -> Brush.verticalGradient(listOf(Color(0xff9aef73), Color(0xff34c424), Color(0xff1aab09), Color(0xff77e449)))

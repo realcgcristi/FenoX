@@ -425,6 +425,7 @@ private val styles = listOf(
   Style.Ps4 to R.drawable.style_ps4,
   Style.Ipod to R.drawable.style_ipod,
   Style.Unity to R.drawable.style_unity,
+  Style.Next to R.drawable.style_next,
 )
 
 @Composable

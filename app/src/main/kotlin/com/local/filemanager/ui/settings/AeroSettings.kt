@@ -66,6 +66,7 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
     Style.Switch -> Color(0xffebebeb)
     Style.Ps4 -> Color(0xff073e9e)
     Style.Ipod -> Color(0xffb7bcc1)
+    Style.Next -> Color(0xff777777)
     Style.Unity -> Color(0xff5a1640)
     Style.Platinum -> Color(0xff343478)
     Style.Luna -> Color(0xff225ce0)
@@ -124,6 +125,21 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
       tile(14f, 5f, 70f, 46f, Color.Black.copy(.18f), 2f)
       tile(12f, 2f, 72f, 48f, Color(0xFF52617A), 1f)
       when (style) {
+        Style.Next -> {
+          tile(13f, 3f, 70f, 46f, color)
+          tile(16f, 6f, 54f, 40f, Color.LightGray)
+          tile(16f, 6f, 54f, 4f, Color.Black)
+          tile(35f, 8f, 14f, 1f, Color.White)
+          repeat(4) { i ->
+            tile(72f, 5f + 9f * i, 9f, 9f, Color.LightGray)
+            tile(74f, 7f + 9f * i, 5f, 5f, Color.DarkGray)
+          }
+          repeat(3) { i ->
+            tile(19f + i * 10, 12f, 6f, 5f, Color.DarkGray)
+            tile(18f + i * 17, 21f, 16f, 23f, Color.White)
+            repeat(4) { j -> tile(20f + i * 17, 23f + j * 4f, 9f, 1.5f, ink) }
+          }
+        }
         Style.Vita -> {
           drawRect(Brush.linearGradient(listOf(Color(0xFF071453), color, Color(0xFF20ACFD))), origin, screen)
           val tones = listOf(0xFF2BB5F3, 0xFFF56827, 0xFF91C333, 0xFFF4AE27, 0xFFCA60CC)

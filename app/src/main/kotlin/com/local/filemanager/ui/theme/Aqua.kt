@@ -282,7 +282,7 @@ internal fun AquaSheet(title: String, dismiss: () -> Unit, content: @Composable 
     AquaButton(dismiss, Modifier, true) { Text(stringResource(R.string.properties_close)) }
   }) {
     Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
-      .verticalScroll(rememberScrollState()).padding(horizontal = if (LocalConsole.current == Style.Ipod || LocalConsole.current == Style.Win11) 10.dp else 0.dp, vertical = 4.dp), content = content)
+      .verticalScroll(rememberScrollState()).padding(horizontal = if (LocalConsole.current == Style.Ipod || LocalConsole.current == Style.Win11 || LocalConsole.current == Style.Next) 10.dp else 0.dp, vertical = 4.dp), content = content)
   }
 }
 
@@ -433,6 +433,14 @@ internal fun AquaRadio(
   }
   val touch = if (onClick == null) Modifier else Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
     .selectable(selected, role = Role.RadioButton, onClick = onClick)
+  if (LocalConsole.current == Style.Next) {
+    Box(modifier.then(touch), contentAlignment = Alignment.Center) {
+      Box(Modifier.size(20.dp).background(Color.LightGray).stepEdge(true), contentAlignment = Alignment.Center) {
+        if (selected) Spacer(Modifier.size(10.dp).background(Color.Black, CircleShape))
+      }
+    }
+    return
+  }
   val brush = if (selected) LocalConsole.current?.active() ?: aquaBlue else if (AquaNight) graphite else pearl
   Box(modifier.then(touch), contentAlignment = Alignment.Center) {
     Box(Modifier.size(20.dp).border(1.dp, Color.Black.copy(.48f), CircleShape).background(brush, CircleShape),
@@ -515,17 +523,22 @@ internal fun AquaSlider(
       colors = colors, interactionSource = source)
     return
   }
+  val next = LocalConsole.current == Style.Next
   val state = key(valueRange) { rememberSliderState(value, 0, valueRange) }
   state.value = value
   Slider(
     state = state, onValueChange = onValueChange, onValueChangeFinished = onValueChangeFinished,
     modifier = modifier.alpha(if (enabled) 1f else .45f), enabled = enabled, interactionSource = source,
     thumb = {
-      Spacer(Modifier.size(20.dp).border(1.dp, Color.Black.copy(.6f), CircleShape).background(pearl, CircleShape))
+      if (next) Box(Modifier.size(21.dp, 23.dp).background(Color.LightGray).stepEdge(), contentAlignment = Alignment.Center) {
+        Spacer(Modifier.size(5.dp).background(Color.Black, CircleShape))
+      } else Spacer(Modifier.size(20.dp).border(1.dp, Color.Black.copy(.6f), CircleShape).background(pearl, CircleShape))
     },
     track = {
       val filled = ((value - valueRange.start) / (valueRange.endInclusive - valueRange.start).coerceAtLeast(.0001f)).coerceIn(0f, 1f)
-      Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(inset).border(1.dp, Color.Black.copy(.45f), CircleShape)) {
+      val track = if (next) Modifier.height(15.dp).background(Color.Gray).stepEdge(true)
+        else Modifier.height(8.dp).clip(CircleShape).background(inset).border(1.dp, Color.Black.copy(.45f), CircleShape)
+      Box(Modifier.fillMaxWidth().then(track)) {
         Spacer(Modifier.fillMaxWidth(filled).fillMaxHeight().background(LocalConsole.current?.active() ?: aquaBlue))
       }
     },
@@ -576,8 +589,10 @@ internal fun Meter(
     return
   }
   val stripes = phase()
-  Canvas(modifier.fillMaxWidth().height(11.dp).clip(CircleShape).background(LocalConsole.current?.active() ?: aquaBlue)
-    .border(1.dp, Color.Black.copy(.36f), CircleShape).progressSemantics()) {
+  val frame = if (LocalConsole.current == Style.Next) Modifier.background(Color.DarkGray).stepEdge(true)
+    else Modifier.clip(CircleShape).background(LocalConsole.current?.active() ?: aquaBlue)
+      .border(1.dp, Color.Black.copy(.36f), CircleShape)
+  Canvas(modifier.fillMaxWidth().height(11.dp).then(frame).progressSemantics()) {
     val gap = 16.dp.toPx()
     var x = (stripes() - 1f) * gap
     while (x <= size.width + size.height) {
@@ -601,8 +616,9 @@ internal fun Meter(
     return
   }
   val value = progress().coerceIn(0f, 1f)
-  Box(modifier.fillMaxWidth().height(11.dp).clip(CircleShape).background(inset)
-    .border(1.dp, Color.Black.copy(.36f), CircleShape).progressSemantics(value)) {
+  val frame = if (LocalConsole.current == Style.Next) Modifier.background(Color.Gray).stepEdge(true)
+    else Modifier.clip(CircleShape).background(inset).border(1.dp, Color.Black.copy(.36f), CircleShape)
+  Box(modifier.fillMaxWidth().height(11.dp).then(frame).progressSemantics(value)) {
     Spacer(Modifier.fillMaxHeight().fillMaxWidth(value).background(LocalConsole.current?.active() ?: aquaBlue))
   }
 }

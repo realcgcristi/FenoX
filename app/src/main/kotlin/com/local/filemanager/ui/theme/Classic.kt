@@ -42,6 +42,7 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
       Style.Xbox -> Color(0xff184400)
       Style.Holo -> Color(0xff006691)
       Style.Win11 -> Color(0xff145ca5)
+      Style.Next -> Color(0xff151515)
       Style.Win98 -> Color(0xff000080)
       Style.Switch -> Color(0xff006d71)
       Style.Ps4 -> Color(0xff1366d5)
@@ -63,6 +64,7 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
       style == Style.Ps4 -> Color(0xff073e9e)
       style == Style.Switch -> if (night) Color(0xff2d2d2d) else Color(0xffebebeb)
       style == Style.Unity -> if (night) Color(0xff302f2b) else Color(0xfff2f1f0)
+      style == Style.Next -> if (night) Color(0xff181818) else Color(0xffdedede)
       style == Style.Win98 -> if (night) Color(0xff202020) else Color.White
       style == Style.Ipod -> if (night) Color(0xff141517) else Color.White
       !night && style == Style.Win11 -> Color(0xfff5f8fc)
@@ -79,6 +81,7 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
       Style.Xbox -> Color(0xff11200c)
       Style.Holo -> Color(0xff262626)
       Style.Win11 -> if (night) Color(0xff26292f) else Color(0xffe3eaf3)
+      Style.Next -> if (night) Color(0xff3d3d3d) else Color(0xffaaaaaa)
       Style.Win98 -> if (night) Color(0xff424242) else Color(0xffc0c0c0)
       Style.Switch -> if (night) Color(0xff3f3f3f) else Color.White
       Style.Ps4 -> Color(0xff1257b6)
@@ -91,7 +94,7 @@ internal fun classicColors(style: Style, dark: Boolean, black: Boolean): android
       Style.Ios6 -> if (night) Color(0xff26303b) else Color(0xffcbd3df)
       else -> if (night) Color(0xff29374b) else Color(0xffece9d8)
     }
-    val accent = if (style.dim) style.trim() else if (night) Color(0xff9ecbff) else tint
+    val accent = if (style == Style.Next && night) Color.White else if (style.dim) style.trim() else if (night) Color(0xff9ecbff) else tint
     val selected = lerp(page, if (night) style.trim() else tint, if (night) .23f else .17f)
     val ink = if (night) Color.White else Color(0xff121419)
     val detail = lerp(ink, panel, .24f)
@@ -136,6 +139,7 @@ internal fun classicSelection(style: Style): Brush = when (style) {
   Style.Ps4 -> vertical(0f to 0xff2a78cf, 1f to 0xff00428d)
   Style.Ipod -> vertical(0f to 0xff66baff, .07f to 0xff4aa8fa, .96f to 0xff106ed0, 1f to 0xff06519b)
   Style.Unity -> vertical(0f to 0xffe85b2a, 1f to 0xffb6390e)
+  Style.Next -> SolidColor(Color(0xff222222))
   Style.Win98,
   Style.Platinum -> SolidColor(Color(0xff000080))
   Style.Win11 -> SolidColor(Color(0xff005a9e))
@@ -152,6 +156,7 @@ internal fun face(style: Style, night: Boolean, pressed: Boolean, active: Boolea
   style == Style.Winamp -> vertical(0f to 0xff929abe, .08f to 0xff565876, .88f to 0xff303349, 1f to 0xff171825)
   style == Style.TouchWiz -> vertical(0f to 0xff51758d, 1f to 0xff22425d)
   style == Style.Xbox -> vertical(0f to 0xff38601c, 1f to 0xff13220a)
+  style == Style.Next -> SolidColor(if (night) Color(0xff444444) else Color(0xffaaaaaa))
   style == Style.Win98 -> SolidColor(if (night) Color(0xff424242) else Color(0xffc0c0c0))
   style == Style.Ps4 -> SolidColor(Color(0xff1657ae))
   style == Style.Switch -> SolidColor(if (night) Color(0xff444444) else Color.White)
@@ -182,7 +187,7 @@ internal fun classicTitle(style: Style) = MaterialTheme.typography.titleMedium.c
     Style.Ps2, Style.Sense -> FontWeight.Normal
     else -> FontWeight.Bold
   }, shadow = when (style) {
-    Style.Win11, Style.Holo, Style.Platinum, Style.Switch, Style.Ipod, Style.Ps4 -> null
+    Style.Next, Style.Win11, Style.Holo, Style.Platinum, Style.Switch, Style.Ipod, Style.Ps4 -> null
     Style.Ps2 -> Shadow(Color(0xff168cff), Offset(0f, 1f), 9f)
     Style.Walkman -> Shadow(Color.White.copy(.65f), Offset(0f, 1f), 1f)
     Style.Ios6 -> Shadow(Color.Black.copy(.6f), Offset(0f, -2f), 1f)
@@ -195,6 +200,7 @@ internal fun Modifier.classicBar(style: Style, title: Boolean, dark: Boolean) = 
   Style.Winamp -> vertical(0f to 0xff6a6b93, .12f to 0xff242245, .5f to 0xff3f4060, .89f to 0xff1a1b37, 1f to 0xff77768c)
   Style.Xbox -> Brush.horizontalGradient(listOf(Color(0xff0e2307), Color(0xff284314), Color(0xff0e2307)))
   Style.Win11 -> SolidColor(if (dark) Color(0xff22252c) else Color(0xffe4edf8))
+  Style.Next -> SolidColor(if (title) Color.Black else if (dark) Color(0xff3d3d3d) else Color(0xffaaaaaa))
   Style.Win98 -> if (title) Brush.horizontalGradient(listOf(Color(0xff000080), Color(0xff1084d0)))
     else SolidColor(if (dark) Color(0xff3a3a3a) else Color(0xffc0c0c0))
   Style.Switch -> SolidColor(if (dark) Color(0xff2d2d2d) else Color(0xffebebeb))

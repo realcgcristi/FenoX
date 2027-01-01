@@ -237,12 +237,12 @@ internal class Sounds(private val view: View) : SoundEffect {
 internal fun InterfaceSounds(style: Style, enabled: Boolean, content: @Composable () -> Unit) {
   val view = LocalView.current
   val custom = style == Style.Xmb || style == Style.Metro || style == Style.Aero || style.console
-  val player = remember(view, style, enabled) { if (custom && enabled) Sounds(view) else null }
+  val player = remember(view, style, enabled) { if (custom && enabled && style != Style.Next) Sounds(view) else null }
   DisposableEffect(player) {
     player?.load(style)
     onDispose { player?.release() }
   }
-  val click = if (custom) player ?: Silent else LocalSoundEffect.current
+  val click = if (!custom || style == Style.Next && enabled) LocalSoundEffect.current else player ?: Silent
   CompositionLocalProvider(LocalSounds provides player, LocalSoundEffect provides click, content = content)
 }
 

@@ -37,6 +37,7 @@ internal val LocalLens = compositionLocalOf<LayerBackdrop?> { null }
 internal fun photoAccent(): Color {
   val console = LocalConsole.current
   return when {
+    console == Style.Next -> MaterialTheme.colorScheme.primary
     console != null -> console.trim()
     LocalDots.current -> Signal
     LocalAqua.current -> Color(0xFF1673ED)
@@ -80,6 +81,12 @@ internal fun PhotoStage() {
 private fun Glyph(symbol: ImageVector, label: Int, title: String?) {
   val style = LocalConsole.current
   val art = when (style) {
+    Style.Next -> when (label) {
+      R.string.image_metadata -> "details"
+      R.string.luna_edit, R.string.markup -> "edit"
+      R.string.viewer_zoom -> "search"
+      else -> null
+    }
     Style.TouchWiz -> when (label) {
       R.string.image_metadata -> "details"
       R.string.luna_edit -> "edit"

@@ -6,6 +6,8 @@ import androidx.compose.ui.graphics.RectangleShape
 import com.local.filemanager.ui.icons.AquaIcon
 import com.local.filemanager.ui.theme.AquaNight
 import com.local.filemanager.ui.theme.LocalAqua
+import com.local.filemanager.ui.theme.LocalConsole
+import com.local.filemanager.data.Style
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -59,7 +61,7 @@ internal fun Locations(
     val rail = hinge?.let { (if (it.rtl) maxWidth - it.end else it.start) - 8.dp }
     val wide = rail != null || maxWidth >= 720.dp || (maxWidth >= 610.dp && maxHeight < 500.dp)
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(hinge?.gap ?: 0.dp)) {
-      if (wide) {
+      if (wide && LocalConsole.current != Style.Next) {
         val root = Environment.getExternalStorageDirectory()
         val downloads = File(root, Environment.DIRECTORY_DOWNLOADS)
         val documents = File(root, Environment.DIRECTORY_DOCUMENTS)

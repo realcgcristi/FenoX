@@ -100,7 +100,7 @@ fun MiniPlayerBar(
     Style.Blades -> 7.dp
     Style.Vita, Style.ThreeDS, Style.Wii, Style.Luna, Style.Ios6, Style.Walkman, Style.Sense, Style.Ps2,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
-      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity -> style.radius()
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next -> style.radius()
     Style.Aero -> 8.dp
     Style.Aqua -> 7.dp
     Style.Xmb -> 2.dp

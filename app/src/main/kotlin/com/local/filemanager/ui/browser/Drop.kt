@@ -35,7 +35,7 @@ import kotlinx.coroutines.*
 
 internal class Drag(val files: List<String>)
 
-private class Landing(val path: String, val spring: (() -> Unit)?) {
+private class Landing(val path: String?, val spring: (() -> Unit)?, val receive: ((List<String>) -> Unit)?) {
   var bounds: LayoutCoordinates? = null
   var hover by mutableStateOf(false)
   fun area(): Rect? = bounds?.takeIf { it.isAttached }?.boundsInWindow()
@@ -46,17 +46,28 @@ private class Targets {
   fun hit(x: Float, y: Float, drag: Drag) = places.asSequence()
     .mapNotNull { item -> item.area()?.takeIf { it.contains(Offset(x,y)) }?.let { item to it.width * it.height } }
     .minByOrNull { it.second }?.first?.takeIf { item ->
-      drag.files.none { item.path == it || item.path.startsWith("$it/") }
+      item.path == null || drag.files.none { item.path == it || item.path.startsWith("$it/") }
     }
 }
 
 private val LocalTargets = staticCompositionLocalOf<Targets?> { null }
 
 @Composable
-internal fun Modifier.landing(path: String, spring: (() -> Unit)? = null): Modifier {
+internal fun Modifier.landing(path: String, spring: (() -> Unit)? = null): Modifier =
+  landing(path, spring, null)
+
+@Composable
+internal fun Modifier.shelfDrop(receive: (List<String>) -> Unit) = landing(null, null, receive)
+
+@Composable
+private fun Modifier.landing(path: String?, spring: (() -> Unit)?, receive: ((List<String>) -> Unit)?): Modifier {
   val registry = LocalTargets.current ?: return this
   val visit by rememberUpdatedState(spring)
-  val place = remember(path, spring == null) { Landing(path, if (spring != null) ({ visit?.invoke() }) else null) }
+  val accept by rememberUpdatedState(receive)
+  val place = remember(path, spring == null) {
+    Landing(path, if (spring != null) ({ visit?.invoke() }) else null,
+      if (receive != null) ({ files -> accept?.invoke(files) }) else null)
+  }
   DisposableEffect(place, registry) {
     registry.places.add(place)
     onDispose { registry.places.remove(place) }
@@ -109,7 +120,8 @@ internal fun DragDestinations(content: @Composable () -> Unit) {
           val target = registry.hit(position[0] + event.x, position[1] + event.y, payload)
           reset()
           if (target == null) return@setOnDragListener false
-          show { close -> Drop(payload, target.path, close) }
+          if (target.path == null) target.receive?.invoke(payload.files)
+          else show { close -> Drop(payload, target.path, close) }
         }
         DragEvent.ACTION_DRAG_EXITED, DragEvent.ACTION_DRAG_ENDED -> reset()
       }

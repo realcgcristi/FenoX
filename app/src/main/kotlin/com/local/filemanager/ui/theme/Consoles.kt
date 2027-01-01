@@ -44,6 +44,7 @@ internal fun consoleType(style: Style) = remember(style) {
     Style.Xbox -> consoleFont(0f, 505, 109f)
     Style.Holo -> consoleFont(0f, 385, 99f)
     Style.Win11 -> consoleFont(0f, 420, 98f)
+    Style.Next -> consoleFont(0f, 450, 98f)
     Style.Win98 -> consoleFont(0f, 450, 90f)
     Style.Switch -> consoleFont(5f, 465, 99f)
     Style.Ps4 -> consoleFont(0f, 365, 102f)
@@ -129,7 +130,7 @@ internal fun Style.radius() = when (this) {
   Style.Xbox -> 18.dp
   Style.Holo -> 0.dp
   Style.Win11 -> 8.dp
-  Style.Win98, Style.Ps4, Style.Ipod -> 0.dp
+  Style.Next, Style.Win98, Style.Ps4, Style.Ipod -> 0.dp
   Style.Switch -> 4.dp
   Style.Unity -> 5.dp
   Style.Platinum -> 2.dp
@@ -151,6 +152,7 @@ internal fun Style.trim() = when (this) {
   Style.Xbox -> Color(0xffa1fd2f)
   Style.Holo -> Color(0xff33b5e5)
   Style.Win11 -> Color(0xff1870c6)
+  Style.Next -> Color(0xffd0d0d0)
   Style.Win98 -> Color(0xff000080)
   Style.Switch -> Color(0xff28f4d0)
   Style.Ps4 -> Color(0xff91ecff)
@@ -211,7 +213,7 @@ private val glassy = Brush.verticalGradient(0f to Color(0xFF9395A1), .42f to Col
 internal fun Style.active() = when (this) {
   Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
-      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity -> classicSelection(this)
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next -> classicSelection(this)
   Style.Palm -> palmPress
   Style.Blades -> blade
   Style.Vita -> marine
@@ -342,12 +344,14 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
     style == Style.Vita -> Color(0xFF9CA0B4)
     else -> MaterialTheme.colorScheme.outlineVariant
   }
+  if (style == Style.Next) return background(brush).stepEdge(pressed || active)
   return background(brush, shape).border(if (active) 1.5.dp else 1.dp, rim, shape)
 }
 
 @Composable
 internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
   val dark = AquaNight
+  if (style == Style.Next) return classicBar(style, title, dark).stepEdge()
   if (style.classic) return classicBar(style, title, dark)
   if (style == Style.Palm) {
     return background(if (title) palmBlue else if (dark) palmDock else metal).palmLine()
@@ -424,6 +428,12 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
   }
   if (style.classic) {
     val key = area.size(40.dp, 35.dp)
+    if (style == Style.Next) {
+      Box(key.consoleKey(style, down, selected), contentAlignment = Alignment.Center) {
+        CompositionLocalProvider(LocalContentColor provides ink, content = content)
+      }
+      return
+    }
     if (style == Style.Luna && !active) {
       val art = when (label) {
         R.string.folder_previous -> "back"

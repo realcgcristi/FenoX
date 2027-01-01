@@ -1261,9 +1261,10 @@ internal fun BrowserContent(
     containerColor = if (xmb || blades) Color.Transparent else if (glass || dots || metro || aero || aqua) MaterialTheme.colorScheme.surface else FmCardBg,
     snackbarHost = { if (aqua) FinderFeedback(snackbarHostState, true) else SnackbarHost(snackbarHostState) },
     topBar = {
+      val inspecting = selectionMode && LocalConsole.current == Style.Next
       BrowserBar(
-        selecting = selectionMode && !searchActive,
-        searching = searchActive,
+        selecting = selectionMode && (!searchActive || inspecting),
+        searching = searchActive && !inspecting,
         backdrop = backdrop,
         path = path,
         folder = if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
@@ -1338,6 +1339,9 @@ internal fun BrowserContent(
         actions = {
           when {
             selectionMode -> {
+              if (LocalConsole.current == Style.Next) AquaTool(R.string.action_properties, onShowProperties, enabled = !state.busy) {
+                com.local.filemanager.ui.icons.AquaIcon("details", Modifier.size(24.dp))
+              }
               if (metro && !searchActive) SelectionTitle(selectedEntries) { reviewing = true }
               TextButton(
                 enabled = !state.busy && !state.allSelected,
@@ -1791,6 +1795,7 @@ internal fun BrowserContent(
           trackColor = FmBarTrack,
         )
       }
+      StepColumns(state, hidden, onNavigateHome, onOpenPath) {
       val navigate = !searchActive && !selectionMode && !state.busy
       val folders = Modifier.fillMaxSize().swipe(previous.takeIf { navigate }, next.takeIf { navigate }).aeroView(grid)
       when {
@@ -1956,6 +1961,7 @@ internal fun BrowserContent(
             }),
           )
         }
+      }
       }
     }
     if (side > 0.dp) {

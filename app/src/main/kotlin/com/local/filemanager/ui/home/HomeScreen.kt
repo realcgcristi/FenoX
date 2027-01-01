@@ -287,6 +287,8 @@ internal fun HomeContent(
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Win11 -> Win11(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      Style.Next -> Workspace(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Win98 -> Win98(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Switch -> SwitchHome(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,

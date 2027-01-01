@@ -32,6 +32,7 @@ import com.local.filemanager.ui.home.senseBody
 import com.local.filemanager.ui.home.walkShadow
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.stepEdge
 
 private val walkTitle = flex(23, 28, 730, 82f, 0f)
 private val walkAlbum = flex(18, 22, 425, 88f, 0f)
@@ -72,6 +73,7 @@ internal fun ClassicHeading(style: Style, state: AudioPlaybackState) {
       when (style) {
         Style.Walkman -> Image(painterResource(R.drawable.walk29_splash), null, Modifier.size(43.dp, 26.dp),
           colorFilter = ColorFilter.tint(Color.White))
+        Style.Next -> Image(painterResource(R.drawable.next_music), null, Modifier.size(25.dp))
         Style.Luna -> Image(painterResource(R.drawable.luna29_music), null, Modifier.size(24.dp))
         else -> Icon(Icons.AutoMirrored.Filled.QueueMusic, null)
       }
@@ -112,6 +114,7 @@ internal fun BlankAlbum(style: Style, modifier: Modifier) {
       Style.Luna -> Image(painterResource(R.drawable.luna29_music), null, Modifier.fillMaxSize(.62f))
       Style.Walkman -> Image(painterResource(R.drawable.walk29_splash), null, Modifier.fillMaxSize(.7f),
         colorFilter = ColorFilter.tint(Color.White))
+      Style.Next -> Image(painterResource(R.drawable.next_music), null, Modifier.fillMaxSize(.64f))
       Style.Ios6 -> Icon(Icons.Filled.LibraryMusic, null, Modifier.fillMaxSize(.56f), Color.Black.copy(.43f))
       else -> Icon(Icons.Filled.MusicNote, null, Modifier.fillMaxSize(.63f), Color.White)
     }
@@ -122,6 +125,7 @@ internal fun BlankAlbum(style: Style, modifier: Modifier) {
 internal fun ClassicAlbum(style: Style, uri: String?, side: Dp) {
   val compact = side <= 60.dp
   val frame = when {
+    style == Style.Next -> Modifier.background(Color.Gray).stepEdge(true).padding(if (compact) 2.dp else 4.dp)
     style == Style.Luna -> Modifier.shadow(4.dp).background(jewel).padding(if (compact) 2.dp else 4.dp)
     style == Style.Sense && !compact -> Modifier.graphicsLayer {
       cameraDistance = size.width.coerceAtLeast(1f) * 2.6f

@@ -106,6 +106,7 @@ internal class WidgetStyle(
     Style.Holo -> com.local.filemanager.ui.home.holoArt(symbol) ?: 0
     Style.Win11 -> com.local.filemanager.ui.home.win11Art(symbol) ?: 0
     Style.Win98 -> com.local.filemanager.ui.home.win98Art(symbol) ?: 0
+    Style.Next -> com.local.filemanager.ui.icons.nextArt(symbol)
     Style.Unity -> com.local.filemanager.ui.home.unityArt(symbol) ?: 0
     Style.Platinum -> com.local.filemanager.ui.home.platinumArt(symbol) ?: 0
     Style.Walkman -> com.local.filemanager.ui.home.walkmanArt(symbol) ?: 0
@@ -276,6 +277,7 @@ internal class WidgetStyle(
         Style.Switch -> theme(0xffebebeb.toInt(), Color.WHITE, 0xff007074.toInt(), 0xff282828.toInt())
         Style.Ps4 -> theme(0xff073e9e.toInt(), 0xff1456b3.toInt(), 0xff7fe9ff.toInt(), Color.WHITE)
         Style.Ipod -> theme(Color.WHITE, 0xffe6e9ec.toInt(), 0xff1866ac.toInt(), Color.BLACK)
+        Style.Next -> theme(tone(0xffaaaaaa, 0xff161616), tone(0xffc7c7c7, 0xff444444), ink)
         Style.Unity -> theme(0xfff2f1f0.toInt(), 0xffe4e0dc.toInt(), 0xffb53a0d.toInt(), Color.BLACK)
         Style.Platinum -> theme(0xffefefef.toInt(), 0xffcecece.toInt(), 0xff444499.toInt(), Color.BLACK)
         Style.Walkman -> theme(0xff692203.toInt(), 0xff85360a.toInt(), 0xffffb232.toInt(), white)

@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="launcher_icon">Launcher icon</string>
+    <string name="next_viewer">File Viewer</string>
+</resources>

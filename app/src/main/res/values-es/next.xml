@@ -1,0 +1,4 @@
+<resources>
+    <string name="launcher_icon">Icono de la aplicación</string>
+    <string name="next_viewer">Visor de archivos</string>
+</resources>

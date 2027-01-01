@@ -661,7 +661,7 @@ private fun TransitionMode.screenTransition(
       Style.Win11 -> (slideInVertically(tween(205)) { if (back) -it / 12 else it / 10 } + fadeIn(tween(140))) togetherWith fadeOut(tween(90))
       Style.Xbox -> (scaleIn(tween(320), initialScale = if (back) 1.16f else .72f) + fadeIn(tween(260))) togetherWith
         (scaleOut(tween(210), targetScale = if (back) .85f else 1.18f) + fadeOut(tween(165)))
-      Style.Win98, Style.Platinum, Style.Winamp -> fadeIn(tween(70)) togetherWith fadeOut(tween(45))
+      Style.Next, Style.Win98, Style.Platinum, Style.Winamp -> fadeIn(tween(70)) togetherWith fadeOut(tween(45))
       Style.Sense -> (slideInVertically(tween(240)) { if (back) -it / 5 else it / 5 } + fadeIn(tween(190))) togetherWith
         (slideOutVertically(tween(175)) { if (back) it / 5 else -it / 5 } + fadeOut(tween(145)))
       Style.Walkman -> (slideInHorizontally(tween(160)) { sign * it } + fadeIn(tween(110))) togetherWith

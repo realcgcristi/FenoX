@@ -65,8 +65,34 @@ private fun wii(name: String) = when (name) {
   else -> null
 }
 
+internal fun nextArt(name: String): Int = when (name) {
+  "home" -> R.drawable.next_home
+  "computer", "appearance" -> R.drawable.next_computer
+  "drive", "volume" -> R.drawable.next_drive
+  "storage", "analysis" -> R.drawable.next_storage
+  "network" -> R.drawable.next_network
+  "remote", "language" -> R.drawable.next_remote
+  "audio", "disc", "music" -> R.drawable.next_music
+  "video", "movies" -> R.drawable.next_movies
+  "downloads", "update" -> R.drawable.next_downloads
+  "settings", "preferences" -> R.drawable.next_preferences
+  "details" -> R.drawable.next_details
+  "camera", "pictures", "image", "scan" -> R.drawable.next_pictures
+  "shelf", "archive", "zips" -> R.drawable.next_shelf
+  "new", "latest", "bell" -> R.drawable.next_new
+  "trash" -> R.drawable.next_trash
+  "search", "smart" -> R.drawable.next_search
+  "apps", "applications" -> R.drawable.next_apps
+  "recent", "history" -> R.drawable.next_recent
+  "tag", "tags" -> R.drawable.next_tags
+  "edit" -> R.drawable.next_edit
+  "folder" -> R.drawable.next_folder
+  else -> R.drawable.next_text
+}
+
 @Composable
 internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
+  if (style == Style.Next) return Image(painterResource(nextArt(name)), null, modifier)
   if (style == Style.Sense) return com.local.filemanager.ui.home.SenseIcon(name, modifier)
   if (style == Style.Holo) return com.local.filemanager.ui.home.HoloIcon(name, modifier)
   if (style == Style.Win11) return com.local.filemanager.ui.home.Win11Icon(name, modifier)

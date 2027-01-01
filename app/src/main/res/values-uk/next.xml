@@ -1,0 +1,4 @@
+<resources>
+    <string name="launcher_icon">Значок застосунку</string>
+    <string name="next_viewer">Перегляд файлів</string>
+</resources>

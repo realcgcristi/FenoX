@@ -1,0 +1,4 @@
+<resources>
+    <string name="launcher_icon">应用图标</string>
+    <string name="next_viewer">文件查看器</string>
+</resources>

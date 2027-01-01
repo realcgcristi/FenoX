@@ -50,6 +50,9 @@ import com.local.filemanager.ui.theme.*
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   val style = LocalConsole.current
   when (style) {
+    Style.Next -> return Box(Modifier.fillMaxWidth().background(Color.Black).statusBarsPadding()) {
+      StepTitle(title, R.string.navigate_up, back)
+    }
     Style.Win98, Style.Unity -> return Desktop31Heading(style, title, back)
     Style.Ps4, Style.Switch -> return ConsoleHeading31(style, title, back)
     Style.Ipod -> return IpodHeading(title, back)
@@ -415,6 +418,7 @@ internal fun Preferences(
                 ),
               )
               when (console) {
+                Style.Next -> NextSettings(sections)
                 Style.Win98, Style.Unity -> Desktop31(console, sections)
                 Style.Ps4, Style.Switch -> Console31(console, sections)
                 Style.Ipod -> IpodSections(sections)
@@ -433,6 +437,28 @@ internal fun Preferences(
           }
         }
       }
+    }
+  }
+}
+
+@Composable
+private fun NextSettings(sections: List<Pair<Int, List<Preference>>>) {
+  val colors = MaterialTheme.colorScheme
+  Column(Modifier.fillMaxWidth().padding(10.dp)) {
+    for ((section, items) in sections) {
+      Text(stringResource(section), Modifier.fillMaxWidth().semantics { heading() }.background(Color.Black)
+        .stepEdge().padding(horizontal = 10.dp, vertical = 7.dp), color = Color.White, style = MaterialTheme.typography.titleSmall)
+      BoxWithConstraints(Modifier.fillMaxWidth().background(colors.surface).stepEdge(true).padding(5.dp)) {
+        val n = (maxWidth.value / (100f * LocalDensity.current.fontScale.coerceAtLeast(1f))).toInt().coerceIn(2, 4)
+        Column {
+          for (row in items.chunked(n)) Row(Modifier.fillMaxWidth()) {
+            for (item in row) StepItem(stringResource(item.title), item.icon,
+              Modifier.weight(1f).heightIn(min = 93.dp), click = item.open)
+            if (row.size < n) Spacer(Modifier.weight((n - row.size).toFloat()))
+          }
+        }
+      }
+      Spacer(Modifier.height(12.dp))
     }
   }
 }

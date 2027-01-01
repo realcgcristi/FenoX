@@ -195,6 +195,10 @@ internal fun DeskMenu(items: List<DeskItem>, modifier: Modifier = Modifier,
     trigger(shown) { shown = !shown }
     if (shown) Popup(Drop, { shown = false }, PopupProperties(focusable = true)) {
       val height = LocalWindowInfo.current.containerSize.height
+      if (LocalConsole.current == Style.Next) {
+        WorkspaceMenu(items, Modifier.width(232.dp).heightIn(max = with(LocalDensity.current) { (height * .64f).toDp() })) { shown = false }
+        return@Popup
+      }
       var animate by remember { mutableStateOf(motion && !mac) }
       LaunchedEffect(Unit) { animate = false }
       val amount by animateFloatAsState(if (animate) 0f else 1f, tween(125), label = "menu")
