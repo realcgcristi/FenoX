@@ -170,6 +170,7 @@ internal fun Viewer(
   val context = LocalContext.current
   val file = remember(path) { File(path) }
   if (file.extension.lowercase() in layered) return Layers(file, onBack)
+  if (photoImage(path)) return Gallery(path, onBack)
   val resources = LocalResources.current
   val metrics = resources.displayMetrics
   val edge = (maxOf(metrics.widthPixels, metrics.heightPixels) * 2).coerceIn(1600, 3072)

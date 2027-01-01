@@ -291,6 +291,8 @@ import com.local.filemanager.ui.theme.FmTextSecondary
 import com.local.filemanager.ui.editor.editable
 import com.local.filemanager.ui.editor.typescript
 import com.local.filemanager.ui.viewer.viewable
+import com.local.filemanager.ui.viewer.photoImage
+import com.local.filemanager.ui.viewer.photoViewed
 import java.io.File
 import java.text.DateFormat
 import java.util.Date
@@ -310,7 +312,7 @@ internal fun BrowserScreen(
   trail: Trail,
   previous: (() -> Unit)?,
   next: (() -> Unit)?,
-  onPreview: (String) -> Unit,
+  onPreview: (String, List<FileEntry>) -> Unit,
   onEdit: (String) -> Unit,
   hidden: Boolean,
   onToggleHidden: () -> Unit,
@@ -486,7 +488,7 @@ internal fun BrowserScreen(
       onSortChange = viewModel::setSort,
       onReset = viewModel::reset,
       onOpenFile = { entry ->
-        SettingsStore.get(context).visit(entry.path)
+        if (photoImage(entry.path)) photoViewed(context, entry.path) else SettingsStore.get(context).visit(entry.path)
         if (!context.preferred(entry.path)) scope.openFile(entry, state.entries, onEdit, onPreview, onPlayVideo, onPlayAudio, onArchive, ::open)
       },
       onEdit = {
@@ -551,7 +553,7 @@ internal fun CoroutineScope.openFile(
   entry: FileEntry,
   entries: List<FileEntry>,
   onEdit: (String) -> Unit,
-  onPreview: (String) -> Unit,
+  onPreview: (String, List<FileEntry>) -> Unit,
   onPlayVideo: (String, String) -> Unit,
   onPlayAudio: (List<AudioTrack>, Int) -> Unit,
   onArchive: (String) -> Unit,
@@ -564,7 +566,7 @@ internal fun CoroutineScope.openFile(
     }
     return
   }
-  if (com.local.filemanager.ui.viewer.readableDocument(entry.name)) return onPreview(entry.path)
+  if (com.local.filemanager.ui.viewer.readableDocument(entry.name)) return onPreview(entry.path, entries)
   if (Archives.suffix(entry.name).isNotEmpty()) return onArchive(entry.path)
   when (fileKindFor(entry.name)) {
     FileKind.Video -> launch {
@@ -581,7 +583,7 @@ internal fun CoroutineScope.openFile(
     }
     else -> when {
       editable(entry.name) -> onEdit(entry.path)
-      viewable(entry.name) -> onPreview(entry.path)
+      viewable(entry.name) -> onPreview(entry.path, entries)
       else -> open(entry)
     }
   }
@@ -3054,7 +3056,7 @@ private fun FileRow(
     } else {
       var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
       val label = stringResource(R.string.quick_look) + " · " + entry.name
-      val preview = if (enabled && !selectionMode) {
+      val preview = if (enabled && !selectionMode && !photoImage(entry.name)) {
         Modifier.onGloballyPositioned { coordinates = it }
           .semantics { contentDescription = label }
           .clip(RoundedCornerShape(if (metro || xmb) 0.dp else if (aero || aqua) 2.dp else 14.dp))

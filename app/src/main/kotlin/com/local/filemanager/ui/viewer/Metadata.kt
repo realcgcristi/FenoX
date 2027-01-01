@@ -49,7 +49,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-fun Metadata(path: String, onSaved: () -> Unit = {}, onDismiss: () -> Unit) {
+fun Metadata(path: String, onSaved: () -> Unit = {}, readOnly: Boolean = false, onDismiss: () -> Unit) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   val result by produceState<Result<Photo>?>(null, path) {
@@ -86,7 +86,7 @@ fun Metadata(path: String, onSaved: () -> Unit = {}, onDismiss: () -> Unit) {
           Value(Icons.Rounded.Tune, photo.software)
         }
       }
-      if (photo.editable && saved == null && !saving) {
+      if (!readOnly && photo.editable && saved == null && !saving) {
         TextButton({ editing = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.meta_edit)) }
       }
       when {
@@ -108,7 +108,7 @@ fun Metadata(path: String, onSaved: () -> Unit = {}, onDismiss: () -> Unit) {
             Text(stringResource(R.string.action_share), Modifier.padding(start = 8.dp))
           }
         }
-        photo.format != null -> ActionButton(
+        !readOnly && photo.format != null -> ActionButton(
           onClick = {
             saving = true
             failure = null

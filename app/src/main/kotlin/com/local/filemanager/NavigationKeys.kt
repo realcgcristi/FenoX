@@ -17,7 +17,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class PdfEdit(val path: String, val page: Int) : NavKey
 
-@Serializable data class PreviewFile(val path: String, val page: Int = -1) : NavKey
+@Serializable data class PreviewFile(val path: String, val page: Int = -1, val scoped: Boolean = false) : NavKey {
+  @kotlinx.serialization.Transient internal var photos: List<com.local.filemanager.data.FileEntry>? = null
+}
 
 @Serializable data class Connections(val tree: String? = null) : NavKey
 

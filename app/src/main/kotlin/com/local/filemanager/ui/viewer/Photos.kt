@@ -1,22 +1,108 @@
 package com.local.filemanager.ui.viewer
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.os.Build
+import android.os.Environment
 import android.system.Os
+import android.system.OsConstants
+import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
 import androidx.exifinterface.media.ExifInterface as Exif
 import com.local.filemanager.data.AnalysisCategory
+import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.FileOperations
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.Trash
+import com.local.filemanager.data.rawExtensions
+import com.local.filemanager.data.tagged
 import com.local.filemanager.data.StorageItem
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
 import java.io.OutputStream
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+
+internal val LocalPhotos = staticCompositionLocalOf<List<FileEntry>?> { null }
+private val photoRoot by lazy { Environment.getExternalStorageDirectory().path + "/" }
+
+internal fun photoImage(name: String): Boolean {
+  val type = name.substringAfterLast('.', "").lowercase()
+  return type != "pdf" && type !in layered && type !in rawExtensions && viewable(name)
+}
+
+internal fun photoLocal(path: String) = path.startsWith(photoRoot) && "/." !in path &&
+  "//" !in path && '\\' !in path && '\u0000' !in path &&
+  !path.startsWith(photoRoot + "Android/data/", true) && !path.startsWith(photoRoot + "Android/obb/", true) &&
+  !Trash.reserved(path) && !FileOperations.staging(path)
+
+internal fun photoViewed(context: Context, path: String) {
+  if (photoLocal(path)) SettingsStore.get(context).visit(path)
+}
+
+internal suspend fun neighboring(context: Context, current: FileEntry, source: List<FileEntry>?): List<FileEntry> {
+  val file = File(current.path)
+  val single = listOf(current)
+  val settings = SettingsStore.get(context)
+  if (!settings.recording || !photoImage(file.name)) return single
+  val original = tagged(current.path) ?: return single
+  val seen = HashSet<String>()
+  val directories = HashMap<String, Boolean>()
+  val photos = ArrayList<FileEntry>()
+  val task = currentCoroutineContext()
+  val readable = OsConstants.S_IRUSR or OsConstants.S_IRGRP or OsConstants.S_IROTH
+  fun include(name: String, path: String) {
+    task.ensureActive()
+    if (!photoImage(name) || !photoLocal(path)) return
+    val target = File(path)
+    val parent = target.parentFile ?: return
+    if (name != target.name || path != target.path || !seen.add(path)) return
+    if (!directories.getOrPut(parent.path) {
+        try { parent.canonicalFile == parent } catch (_: java.io.IOException) { false }
+      }) return
+    val stat = try { Os.lstat(path) } catch (_: android.system.ErrnoException) { return }
+    if (!OsConstants.S_ISREG(stat.st_mode) || stat.st_mode and readable == 0 ||
+      stat.st_dev != original.st_dev || stat.st_nlink != 1L) return
+    val millis = if (Build.VERSION.SDK_INT >= 27) stat.st_mtim.tv_nsec / 1_000_000L else 0L
+    photos.add(FileEntry(name, path, false, stat.st_size, stat.st_mtime * 1000L + millis))
+  }
+  if (source != null) {
+    for (item in source) {
+      task.ensureActive()
+      if (!item.isDirectory) include(item.name, item.path)
+    }
+  } else {
+    val directory = file.parentFile ?: return single
+    for (name in directory.list() ?: return single) include(name, "${directory.path}/$name")
+    photos.sortWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
+  }
+  if (!settings.recording || photos.none { it.path == current.path }) return single
+  return photos
+}
+
+@Composable
+internal fun photoSequence(path: String): List<FileEntry> {
+  val context = LocalContext.current.applicationContext
+  val source = LocalPhotos.current
+  val current = remember(path) { FileEntry(File(path).name, path, false, 0, 0) }
+  var photos by remember(path, source) { mutableStateOf(listOf(current)) }
+  LaunchedEffect(path, source) {
+    try {
+      photos = withContext(Dispatchers.IO) { neighboring(context, current, source) }
+    } catch (e: CancellationException) { throw e }
+    catch (_: java.io.IOException) {}
+    catch (_: SecurityException) {}
+  }
+  return photos
+}
 
 internal fun File.snapshot(): StorageItem =
   StorageItem(checkNotNull(parent), name, AnalysisCategory.Others, Os.lstat(path)).also { check(it.matches()) }

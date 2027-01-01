@@ -133,6 +133,9 @@ import com.local.filemanager.ui.settings.LanguageSettingsScreen
 import com.local.filemanager.ui.settings.SettingsScreen
 import com.local.filemanager.ui.viewer.PdfEditor
 import com.local.filemanager.ui.viewer.Viewer
+import com.local.filemanager.ui.viewer.LocalPhotos
+import com.local.filemanager.ui.viewer.photoImage
+import com.local.filemanager.ui.viewer.photoViewed
 import com.local.filemanager.ui.editor.Editor
 
 @Composable
@@ -232,7 +235,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     }
     when (currentKey) {
       is Browser -> settingsStore.visit(currentKey.path ?: root)
-      is PreviewFile -> settingsStore.visit(currentKey.path)
+      is PreviewFile -> if (!photoImage(currentKey.path)) settingsStore.visit(currentKey.path)
       is TextFile -> settingsStore.visit(currentKey.path)
       is Archive -> settingsStore.visit(currentKey.path)
       is HexFile -> settingsStore.visit(currentKey.path)
@@ -267,8 +270,9 @@ private fun Destinations(settingsStore: SettingsStore) {
   }
   review?.let { Review(it) { review = null } }
 
-  // The mini player follows the user everywhere except the full players.
-  val showMiniPlayer = playback.hasTrack && currentKey != AudioPlayer && currentKey !is VideoPlayer
+  val photo = currentKey is PreviewFile && photoImage(currentKey.path)
+  val fullscreen = currentKey is VideoPlayer || photo
+  val showMiniPlayer = playback.hasTrack && currentKey != AudioPlayer && !fullscreen
 
   fun goBack() {
     val leaving = backStack.lastOrNull()
@@ -322,14 +326,19 @@ private fun Destinations(settingsStore: SettingsStore) {
   }
 
   val scope = rememberCoroutineScope()
+  fun preview(path: String, entries: List<FileEntry>) {
+    if (photoImage(path)) backStack.add(PreviewFile(path, scoped = true).apply { photos = entries })
+    else backStack.add(PreviewFile(path))
+  }
+
   fun open(file: FileEntry, entries: List<FileEntry>) {
-    settingsStore.visit(file.path)
+    if (photoImage(file.path)) photoViewed(context, file.path) else settingsStore.visit(file.path)
     if (context.preferred(file.path)) return
     scope.openFile(
       file, entries,
       onEdit = { backStack.add(TextFile(it)) },
       onArchive = { backStack.add(Archive(it)) },
-      onPreview = { backStack.add(PreviewFile(it)) },
+      onPreview = ::preview,
       onPlayVideo = { uri, title -> backStack.add(VideoPlayer(uri, title)) },
       onPlayAudio = ::playAudio,
     ) {
@@ -348,12 +357,11 @@ private fun Destinations(settingsStore: SettingsStore) {
     Home, Settings, AudioPlayer, Bin, is Connections, is Browser, is LibraryKey, is Archive, is Analysis, is Media, Server -> true
     else -> false
   })
-  val video = currentKey is VideoPlayer
-  val footer = showMiniPlayer || (!video && transfers.isNotEmpty()) || showClipboard
-  val area = if (console == Style.Palm && currentKey != Home && !video) Modifier.palmFrame() else Modifier
+  val footer = showMiniPlayer || (!fullscreen && transfers.isNotEmpty()) || showClipboard
+  val area = if (console == Style.Palm && currentKey != Home && !fullscreen) Modifier.palmFrame() else Modifier
   var palette by remember { mutableStateOf(false) }
   var lowered by remember { mutableStateOf(false) }
-  if (currentKey !is Browser && !palette) Shortcuts { command ->
+  if (currentKey !is Browser && !photo && !palette) Shortcuts { command ->
     when (command) {
       Command.Actions -> palette = true
       else -> return@Shortcuts false
@@ -394,8 +402,8 @@ private fun Destinations(settingsStore: SettingsStore) {
     add(R.string.trash) { backStack.add(Bin) }
     for (page in StoragePage.entries) add(page.title) { backStack.add(Analysis(page.name)) }
   }
-  BoxWithConstraints(area.fillMaxSize().palette(!palette && !video) { palette = true }) {
-  val gap = if (lowered && !video && maxHeight > 550.dp) minOf(maxHeight * .3f, 245.dp) else 0.dp
+  BoxWithConstraints(area.fillMaxSize().palette(!palette && !fullscreen) { palette = true }) {
+  val gap = if (lowered && !fullscreen && maxHeight > 550.dp) minOf(maxHeight * .3f, 245.dp) else 0.dp
   if (gap > 0.dp) {
     Box(Modifier.fillMaxWidth().height(gap).statusBarsPadding().clickable { lowered = false },
       contentAlignment = Alignment.BottomCenter) {
@@ -470,7 +478,7 @@ private fun Destinations(settingsStore: SettingsStore) {
                 onReview = ::reviewMedia,
                 hidden = hidden,
                 onEdit = { backStack.add(TextFile(it)) },
-                onPreview = { backStack.add(PreviewFile(it)) },
+                onPreview = ::preview,
                 onToggleHidden = settingsStore::toggleHidden,
                 onBack = ::goBack,
                 viewModel = vm,
@@ -514,8 +522,10 @@ private fun Destinations(settingsStore: SettingsStore) {
             entry<PreviewFile> { key ->
               if (com.local.filemanager.ui.viewer.readableDocument(key.path)) {
                 com.local.filemanager.ui.viewer.DocumentReader(key.path, ::goBack)
-              } else Viewer(key.path, ::goBack, key.page, open = { backStack.add(PreviewFile(it)) }) { page ->
-                backStack.add(PdfEdit(key.path, page))
+              } else CompositionLocalProvider(LocalPhotos provides if (key.scoped) key.photos.orEmpty() else null) {
+                Viewer(key.path, ::goBack, key.page, open = { backStack.add(PreviewFile(it)) }) { page ->
+                  backStack.add(PdfEdit(key.path, page))
+                }
               }
             }
             entry<PdfEdit> { key ->
@@ -554,6 +564,7 @@ private fun Destinations(settingsStore: SettingsStore) {
               BladeMedia {
                 MediaScreen(
                   onBrowse = ::browse,
+                  onOpenImage = ::open,
                   onReview = ::reviewMedia,
                   viewModel = vm,
                   onBack = { goBack() },
@@ -600,13 +611,13 @@ private fun Destinations(settingsStore: SettingsStore) {
           },
       )
       }
-      if (!video && !aero && !aqua) SnackbarHost(feedback, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
+      if (!fullscreen && !aero && !aqua) SnackbarHost(feedback, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding())
     }
 
-    if (!video && aero) AeroFeedback(feedback, footer)
-    if (!video && aqua) FinderFeedback(feedback, footer)
+    if (!fullscreen && aero) AeroFeedback(feedback, footer)
+    if (!fullscreen && aqua) FinderFeedback(feedback, footer)
     if (showClipboard) CompositionLocalProvider(LocalTabs provides tabs) { Clipboard(clipboard) }
-    if (!video && transfers.isNotEmpty()) {
+    if (!fullscreen && transfers.isNotEmpty()) {
       TransferBar(transfers, if (showMiniPlayer) Modifier else Modifier.navigationBarsPadding())
     }
     val instant = transitionMode == TransitionMode.Instant

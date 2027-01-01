@@ -118,6 +118,7 @@ import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.ground
 import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.ui.viewer.QuickLook
+import com.local.filemanager.ui.viewer.photoImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.currentCoroutineContext
@@ -542,7 +543,7 @@ internal fun Results(
                     onOpen = {
                       when {
                         item.folder -> onBrowse(entry.path)
-                        hit != null && onMatch != null -> onMatch(entry.path, hit.line, query.ocr)
+                        hit != null && onMatch != null && !photoImage(entry.name) -> onMatch(entry.path, hit.line, query.ocr)
                         else -> onOpen(entry, rows)
                       }
                     },
@@ -653,7 +654,7 @@ private fun ResultRow(
     if (entry.isDirectory) FolderRowIcon(Modifier.size(42.dp)) else {
       val icon = Modifier.size(if (compact || aqua) 36.dp else 44.dp)
       val look = stringResource(R.string.quick_look) + " · " + entry.name
-      Thumbnail(entry, if (picking) icon else icon.clip(RoundedCornerShape(if (aqua) 2.dp else 12.dp))
+      Thumbnail(entry, if (picking || photoImage(entry.name)) icon else icon.clip(RoundedCornerShape(if (aqua) 2.dp else 12.dp))
         .semantics { contentDescription = look }
         .clickable(enabled = enabled, role = Role.Button, onClick = onPreview))
     }

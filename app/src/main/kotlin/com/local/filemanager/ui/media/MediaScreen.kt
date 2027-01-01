@@ -132,6 +132,9 @@ import com.local.filemanager.ui.theme.panel
 import com.local.filemanager.data.MediaBucket
 import com.local.filemanager.data.MediaItem
 import com.local.filemanager.data.FileEntry
+import com.local.filemanager.data.tagged
+import com.local.filemanager.ui.viewer.photoImage
+import com.local.filemanager.ui.viewer.photoLocal
 import com.local.filemanager.transfer.TransferService
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
@@ -187,13 +190,17 @@ import com.local.filemanager.ui.theme.MetroButton
 import com.local.filemanager.ui.theme.crystal
 import com.local.filemanager.ui.theme.glass
 import com.local.filemanager.ui.theme.rememberGlass
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
 fun MediaScreen(
   onBrowse: (String) -> Unit,
+  onOpenImage: (FileEntry, List<FileEntry>) -> Unit,
   onReview: (List<FileEntry>) -> Unit,
   viewModel: MediaViewModel,
   onBack: () -> Unit,
@@ -237,11 +244,33 @@ fun MediaScreen(
 
   BackHandler(enabled = state.selectedBucket != null) { viewModel.closeBucket() }
 
+  var opening by remember { mutableStateOf<Job?>(null) }
   fun open(item: MediaItem) {
-    item.path?.let(SettingsStore.get(context)::visit)
+    val path = item.path
+    if (state.kind != MediaKind.Image) path?.let(SettingsStore.get(context)::visit)
     when (state.kind) {
-      MediaKind.Image -> if (!openMedia(context, item)) {
-        scope.launch { snackbarHostState.showSnackbar(openFailed) }
+      MediaKind.Image -> {
+        if (opening?.isActive == true) return
+        val album = state.items
+        opening = scope.launch {
+          val file = if (path != null && photoLocal(path) && path.substringAfterLast('/') == item.name && photoImage(item.name)) {
+            withContext(Dispatchers.IO) {
+              val stat = tagged(path) ?: return@withContext null
+              if (item.sizeBytes > 0 && stat.st_size != item.sizeBytes) return@withContext null
+              FileEntry(item.name, path, false, stat.st_size, stat.st_mtime * 1000L)
+            }
+          } else null
+          if (state.items !== album) return@launch
+          if (file == null) {
+            if (!openMedia(context, item)) scope.launch { snackbarHostState.showSnackbar(openFailed) }
+            return@launch
+          }
+          val rows = object : AbstractList<FileEntry>() {
+            override val size get() = album.size
+            override fun get(index: Int) = album[index].let { FileEntry(it.name, it.path.orEmpty(), false, it.sizeBytes, it.dateModified) }
+          }
+          onOpenImage(file, rows)
+        }
       }
       MediaKind.Video -> onPlayVideo(item.uri, item.name)
       MediaKind.Audio -> {
