@@ -9,6 +9,8 @@ import androidx.work.*
 import com.local.filemanager.transfer.stamp
 import java.io.File
 import java.security.MessageDigest
+import java.time.Instant
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -20,6 +22,7 @@ internal data class FolderVersion(val id: Long, val path: String, val date: Long
 internal data class FileVersion(val folder: String, val date: Long, val copies: Boolean, val bytes: Long)
 internal data class RevisionFile(val name: String, val bytes: Long, val stamp: Long, val digest: String)
 internal data class RevisionChange(val before: RevisionFile?, val after: RevisionFile?)
+internal data class Rotation(val selected: List<FolderVersion>, val expiring: List<FolderVersion>, val paused: Boolean)
 
 internal data class LiveVersion(val source: File, val saved: File?, val row: RevisionFile, val now: RevisionFile?)
 
@@ -137,6 +140,49 @@ internal class Snapshots(private val context: Context) {
   fun keep(path: String, count: Int) {
     require(count in 1..90)
     prefs.edit().putInt("keep:$path", count).apply()
+  }
+
+  fun extended(path: String) = prefs.getBoolean("extended:$path", false)
+
+  fun extended(path: String, enabled: Boolean) {
+    prefs.edit().putBoolean("extended:$path", enabled).apply()
+  }
+
+  fun rotation(path: String): Rotation {
+    val ids = prefs.getStringSet("auto:$path", null).orEmpty()
+    val versions = history(path).filter { it.copies && it.id.toString() in ids }
+    val retained = versions.take(keep(path)).toMutableSet()
+    if (extended(path)) {
+      val zone = ZoneId.systemDefault()
+      val dated = versions.associateWith { Instant.ofEpochMilli(it.date).atZone(zone).toLocalDate() }
+      retained += versions.distinctBy { dated.getValue(it).with(java.time.DayOfWeek.MONDAY) }.take(4)
+      retained += versions.distinctBy { java.time.YearMonth.from(dated.getValue(it)) }.take(12)
+    }
+    return Rotation(versions, versions.filterNot { it in retained }, prefs.getBoolean("hold:$path", false))
+  }
+
+  suspend fun rotate(path: String, id: Long? = null, approved: Rotation? = null) = lock.withLock {
+    check(daily(path))
+    if (id != null) {
+      val previous = rotation(path).selected.firstOrNull()
+      check(history(path).any { it.id == id && it.copies })
+      val ids = prefs.getStringSet("auto:$path", null).orEmpty() + id.toString()
+      val update = prefs.edit().putStringSet("auto:$path", ids)
+      fun count(version: Long) = db().rawQuery("SELECT count(*) FROM entries WHERE version=? AND bytes>=0",
+        arrayOf(version.toString())).use { it.moveToFirst(); it.getLong(0) }
+      if (previous != null && count(id) * 2 < count(previous.id)) update.putBoolean("hold:$path", true)
+      check(update.commit())
+    }
+    val plan = rotation(path)
+    if (approved != null) check(approved == plan)
+    else if (plan.paused || id == null) return@withLock
+    for (old in plan.expiring) {
+      currentCoroutineContext().ensureActive()
+      check(daily(path))
+      removeLocked(old.id, true)
+    }
+    val retained = (plan.selected - plan.expiring.toSet()).mapTo(hashSetOf()) { it.id.toString() }
+    check(prefs.edit().putStringSet("auto:$path", retained).remove("hold:$path").commit())
   }
 
   private fun destination(path: String, target: File): String {
@@ -298,10 +344,12 @@ internal class Snapshots(private val context: Context) {
     } finally { purge() }
   }
 
-  suspend fun remove(id: Long, expired: Boolean = false) = lock.withLock {
+  suspend fun remove(id: Long) = lock.withLock { removeLocked(id, false) }
+
+  private fun removeLocked(id: Long, expired: Boolean) {
     val database = db()
     if (expired) exported(id)?.let { file ->
-      Trash.move(context, listOf(file.path)) { exported(id) == file }
+      check(Trash.move(context, listOf(file.path)) { exported(id) == file }.size == 1)
     }
     database.transaction {
       database.delete("exports", "version=?", arrayOf(id.toString()))
@@ -365,10 +413,7 @@ class VersionWorker(context: Context, params: WorkerParameters) : CoroutineWorke
       val prefs = applicationContext.getSharedPreferences("backups", Context.MODE_PRIVATE)
       check(source == stamp(path, true) && versions.daily(path))
       if (!prefs.contains("source:$path")) prefs.edit().putString("source:$path", source).apply()
-      val ids = (prefs.getStringSet("auto:$path", null).orEmpty().mapNotNull { it.toLongOrNull() } + id).sortedDescending()
-      val keep = versions.keep(path)
-      for (old in ids.drop(keep)) versions.remove(old, expired = true)
-      prefs.edit().putStringSet("auto:$path", ids.take(keep).map { it.toString() }.toSet()).apply()
+      versions.rotate(path, id)
       Result.success()
     } catch (e: CancellationException) { throw e }
     catch (_: Exception) { if (runAttemptCount < 2) Result.retry() else Result.failure() }

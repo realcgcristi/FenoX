@@ -1,9 +1,16 @@
 package com.local.filemanager.transfer
 
 import android.content.Context
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.pm.ServiceInfo
+import android.os.Build
 import android.os.Environment
 import android.os.storage.StorageManager
 import androidx.work.CoroutineWorker
+import androidx.work.ForegroundInfo
+import androidx.core.app.NotificationCompat
+import com.local.filemanager.R
 import androidx.work.WorkerParameters
 import com.local.filemanager.data.*
 import java.io.File
@@ -48,23 +55,31 @@ internal data class Health(
   val issues get() = damaged + missing + unreadable
 }
 
+private val checking = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
 internal suspend fun CopyRecord.verify(context: Context, server: Location.Server? = null, scheduled: Boolean = false,
   progress: (String) -> Unit = {},
 ): Health {
   val ledger = ServerLedger.get(context)
-  val result = try {
-    val remote = if (scheduled && place.server) {
-      Offline.source(place.copy(login = checkNotNull(ledger.login(id)))) as Location.Server
-    } else server
-    Backup(context, this, remote).verify(progress)
-  } catch (cancel: CancellationException) {
-    throw cancel
-  } catch (_: Exception) {
-    Health(System.currentTimeMillis(), 0, 0, files, emptyList())
+  check(checking.add(id))
+  try {
+    val result = try {
+      val remote = if (scheduled && place.server) {
+        Offline.source(place.copy(login = checkNotNull(ledger.login(id)))) as Location.Server
+      } else server
+      Backup(context, this, remote).verify(progress)
+    } catch (cancel: CancellationException) {
+      throw cancel
+    } catch (_: Exception) {
+      Health(System.currentTimeMillis(), 0, 0, files, emptyList()).also { ledger.checkpoint(id, 0, it) }
+    }
+    currentCoroutineContext().ensureActive()
+    if (result.unreadable == 0 && (!scheduled || ledger.login(id) != null)) ledger.report(id, result)
+    return result
+  } finally {
+    checking.remove(id)
+    TransferService.changed()
   }
-  currentCoroutineContext().ensureActive()
-  if (!scheduled || ledger.login(id) != null) ledger.report(id, result)
-  return result
 }
 
 class HealthWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
@@ -73,6 +88,20 @@ class HealthWorker(context: Context, params: WorkerParameters) : CoroutineWorker
     val record = ServerLedger.get(applicationContext).records().singleOrNull {
       it.id == id && it.backup && it.verified && it.weekly
     } ?: return@withContext Result.success()
+    val channel = "transfers"
+    if (Build.VERSION.SDK_INT >= 26) {
+      applicationContext.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+        NotificationChannel(channel, applicationContext.getString(R.string.transfers), NotificationManager.IMPORTANCE_LOW))
+    }
+    val notice = NotificationCompat.Builder(applicationContext, channel).setSmallIcon(android.R.drawable.stat_sys_download)
+      .setContentTitle(applicationContext.getString(R.string.health_check)).setOngoing(true).setSilent(true).build()
+    val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0
+    try {
+      setForeground(ForegroundInfo(id.hashCode() or 1, notice, type))
+    } catch (_: IllegalStateException) {
+      currentCoroutineContext().ensureActive()
+    }
+    if (id in checking) return@withContext Result.success()
     val health = record.verify(applicationContext, scheduled = true)
     if (health.unreadable > 0 && runAttemptCount < 2) Result.retry() else Result.success()
   }
@@ -97,10 +126,12 @@ internal class CopySet(val files: List<StoredCopy>) {
   val available = remaining.isNotEmpty()
 }
 
-internal class Backup(
-  private val context: Context, private val record: CopyRecord, server: Location.Server?,
+internal class Backup private constructor(
+  private val context: Context, private val source: CopyRecord?, private val volume: Location,
 ) {
-  private val volume = record.volume(server)
+  constructor(context: Context, record: CopyRecord, server: Location.Server?) : this(context, record, record.volume(server))
+  constructor(context: Context, volume: Location) : this(context, null, volume)
+  private val record get() = checkNotNull(source)
   private val ledger = ServerLedger.get(context)
   private val buffer by lazy { ByteArray(128 * 1024) }
   private class Missing : IOException()
@@ -108,12 +139,12 @@ internal class Backup(
   private var tested = false
 
   init {
-    check(record.backup && record.verified && record.upload && volume.archiveDrive())
+    check(volume.archiveDrive() && (source == null || source.backup && source.verified && source.upload))
   }
 
   fun groups(): List<CopySet> {
     val files = ledger.files(record.id).associateBy { it.path }
-    check(files.size == record.files)
+    if (source != null) check(files.size == record.files)
     return Companions.groups(files.keys.toList()).map { CopySet(it.map(files::getValue)) }
       .sortedByDescending { it.size }
   }
@@ -142,7 +173,7 @@ internal class Backup(
     private val cache = mutableMapOf<Location, Result<Map<String, LinkedItem>>>()
     private val used = mutableMapOf<Location, MutableSet<LinkedItem>>()
 
-    fun remote(entry: StoredCopy, output: OutputStream? = null) {
+    fun remote(entry: StoredCopy, output: OutputStream? = null, prior: String? = null): String? {
       var parent = volume
       val parts = entry.path.split('/')
       for ((i, part) in parts.withIndex()) {
@@ -160,9 +191,15 @@ internal class Backup(
         if (i < parts.lastIndex) parent = parent.child(item)
         else {
           if (item.bytes >= 0 && item.bytes != entry.bytes) throw Damaged()
+          val revision = item.remote?.revision?.takeIf {
+            volume is Location.Server && volume.client.address.startsWith("https:", true)
+          }
+          if (prior != null && revision == prior && output == null) return null
           parent.read(context, item) { read(it, entry, ready, output) }
+          return revision
         }
       }
+      throw Missing()
     }
 
     fun unchanged() {
@@ -173,20 +210,30 @@ internal class Backup(
     }
   }
 
-  suspend fun verify(progress: (String) -> Unit): Health {
+  suspend fun verify(progress: (String) -> Unit, manifest: List<StoredCopy>? = null): Health {
     val job = currentCoroutineContext()
     val proof = Proof { job.ensureActive() }
-    val files = ledger.files(record.id)
-    check(files.size == record.files)
+    val files = manifest ?: ledger.files(record.id)
+    val prior = if (manifest == null) ledger.proofs(record.id) else emptyMap()
+    val verified = mutableMapOf<String, String>()
+    if (manifest == null) check(files.size == record.files)
     var damaged = 0
     var missing = 0
     var unreadable = 0
     val paths = mutableListOf<String>()
-    for (entry in files) {
+    fun health() = Health(System.currentTimeMillis(), damaged, missing, unreadable, paths)
+    var next = 0L
+    for ((index, entry) in files.withIndex()) {
       job.ensureActive()
       progress(entry.path)
+      if (manifest == null && (verified.size >= 64 || android.os.SystemClock.elapsedRealtime() >= next)) {
+        ledger.checkpoint(record.id, index - unreadable, health(), verified)
+        verified.clear()
+        next = android.os.SystemClock.elapsedRealtime() + 1500L
+      }
       try {
-        proof.remote(entry)
+        val revision = proof.remote(entry, prior = prior[entry.path])
+        if (revision != null && manifest == null) verified[entry.path] = revision
         continue
       } catch (cancel: CancellationException) {
         throw cancel
@@ -200,7 +247,9 @@ internal class Backup(
       if (paths.size < 12) paths.add(entry.path)
     }
     proof.unchanged()
-    return Health(System.currentTimeMillis(), damaged, missing, unreadable, paths)
+    val result = health()
+    if (manifest == null && unreadable > 0) ledger.checkpoint(record.id, files.size - unreadable, result, verified)
+    return result
   }
 
   suspend fun restore(group: CopySet, parent: File, progress: (String) -> Unit): File {
@@ -246,6 +295,19 @@ internal class Backup(
         FileRepository(context).notifyFilesChanged(paths)
         TransferService.changed()
       } else if (stamp(folder.path, true) == id && folder.list()?.isEmpty() == true) folder.delete()
+    }
+  }
+
+  suspend fun restore(manifest: RestoreList, parent: File, progress: (String) -> Unit): File {
+    val task = currentCoroutineContext()
+    val proof = Proof { task.ensureActive() }
+    return manifest.publish(context, parent) { file, entry ->
+      progress(entry.path)
+      file.outputStream().use { out ->
+        proof.remote(entry, out)
+        out.fd.sync()
+      }
+      file.inputStream().use { read(it, entry, { task.ensureActive() }) }
     }
   }
 

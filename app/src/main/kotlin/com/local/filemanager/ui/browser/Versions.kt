@@ -44,6 +44,14 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
   var history by remember { mutableStateOf(emptyList<FolderVersion>()) }
   var daily by remember { mutableStateOf(false) }
   var retention by remember(folder) { mutableIntStateOf(7) }
+  var extended by remember(folder) { mutableStateOf(false) }
+  var review by remember(folder) { mutableStateOf<Rotation?>(null) }
+  val rotation by produceState<Rotation?>(null, folder, version, retention, extended, daily) {
+    val selected = folder
+    value = if (!daily || selected == null) null else withContext(Dispatchers.IO) {
+      runCatching { repo.rotation(selected) }.getOrNull()
+    }
+  }
   var destination by remember(folder) { mutableStateOf<String?>(null) }
   var output by remember { mutableStateOf<File?>(null) }
   var selecting by remember { mutableStateOf(false) }
@@ -87,6 +95,7 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
       daily = result.second
       if (path != null) {
         retention = repo.keep(path)
+        extended = repo.extended(path)
         destination = repo.target(path)
       }
     } catch (e: CancellationException) { throw e }
@@ -122,6 +131,20 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
     return
   }
   val path = folder
+  val plan = review
+  if (plan != null && path != null) {
+    BrowserSheet(stringResource(R.string.rotation_review), { review = null }) {
+      if (plan.paused) Detail(stringResource(R.string.rotation_paused))
+      Detail(stringResource(R.string.selected_count, plan.expiring.size))
+      for (revision in plan.expiring) Detail(format.format(Date(revision.date)) + " · " + formatSize(revision.bytes))
+      if (plan.paused) Button({
+        review = null
+        run { repo.rotate(path, approved = plan) }
+      }) { Text(stringResource(R.string.rotation_resume)) }
+      TextButton({ review = null }) { Text(stringResource(R.string.rename_cancel)) }
+    }
+    return
+  }
   if (selecting && path != null) {
     Destination(destination ?: root, { selecting = false }) {
       selecting = false
@@ -227,6 +250,14 @@ internal fun Versions(initial: String?, reveal: ((String) -> Unit)?, close: () -
               repo.keep(path, count)
               retention = count
             }, { Text(count.toString()) })
+          }
+          FilterChip(extended, {
+            repo.extended(path, !extended)
+            extended = !extended
+          }, { Text(stringResource(R.string.rotation_keep)) })
+          rotation?.let { plan ->
+            if (plan.paused) Detail(stringResource(R.string.rotation_paused))
+            Option(R.string.rotation_review, Icons.Rounded.Schedule) { review = plan }
           }
         }
       }

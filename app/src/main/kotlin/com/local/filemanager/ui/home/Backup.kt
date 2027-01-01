@@ -3,6 +3,8 @@ package com.local.filemanager.ui.home
 import android.os.Environment
 import android.provider.DocumentsContract
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -27,6 +29,9 @@ import com.local.filemanager.transfer.Backup
 import com.local.filemanager.transfer.BackupExists
 import com.local.filemanager.transfer.CopyRecord
 import com.local.filemanager.transfer.CopySet
+import com.local.filemanager.transfer.Health
+import com.local.filemanager.transfer.RestoreList
+import com.local.filemanager.transfer.ServerCopy
 import com.local.filemanager.transfer.ServerLedger
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.transfer.archiveDrive
@@ -92,6 +97,8 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
   val scope = rememberCoroutineScope()
   val type = MaterialTheme.typography
   var bound by remember(record.id, server) { mutableStateOf(server?.takeIf(record::matches)) }
+  var review by remember(record.id, bound) { mutableStateOf<ServerCopy?>(null) }
+  var problem by remember { mutableIntStateOf(R.string.transfer_changed) }
   var wrong by remember { mutableStateOf(false) }
   var connecting by remember { mutableStateOf(false) }
   var details by remember { mutableStateOf(false) }
@@ -101,6 +108,17 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
   var progress by remember { mutableStateOf<String?>(null) }
   val busy = task != null
   val connected = !record.place.server || bound != null
+  fun queue(transfer: ServerCopy, skip: Boolean? = null) {
+    review = null
+    problem = R.string.clipboard_busy
+    failed = !transfer.enqueue(context, skip)
+    if (!failed) {
+      done()
+      val names = if (skip == true) transfer.conflicts.mapTo(hashSetOf()) { it.name.lowercase() } else emptySet()
+      val count = transfer.items.count { it.name.lowercase() !in names }
+      if (count > 0) Toast.makeText(context, resources.getString(R.string.transfer_queued_copy, count), Toast.LENGTH_SHORT).show()
+    }
+  }
   fun run(work: suspend () -> Unit) {
     if (task != null) return
     failed = false
@@ -109,12 +127,24 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
         work()
       } catch (cancelled: CancellationException) {
         throw cancelled
-      } catch (_: Exception) {
+      } catch (error: Exception) {
+        problem = when {
+          error is RemoteError && error.status == 401 -> R.string.remote_credentials
+          error is RemoteError && error.status == 403 -> R.string.remote_denied
+          com.local.filemanager.transfer.RemoteCopies.transient(error) -> R.string.remote_unreachable
+          else -> R.string.transfer_changed
+        }
         failed = true
       } finally {
         progress = null
         task = null
       }
+    }
+  }
+  val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { file ->
+    if (file != null) run {
+      withContext(Dispatchers.IO) { RestoreList.export(context, record, file) }
+      Toast.makeText(context, R.string.review_done, Toast.LENGTH_SHORT).show()
     }
   }
 
@@ -126,6 +156,7 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
     val issues = health?.issues ?: 0
     val status = stringResource(when {
       !record.verified -> R.string.transfer_interrupted
+      record.incomplete != null -> R.string.health_attention
       issues > 0 -> R.string.health_attention
       else -> R.string.verify_passed
     })
@@ -133,6 +164,12 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
     Text(if (record.verified) stringResource(R.string.health_originals, record.remaining, formatSize(record.bytes))
       else formatSize(record.bytes), style = type.bodySmall)
     Text(formatDate(record.time), style = type.bodySmall)
+    record.incomplete?.let { partial ->
+      Text(stringResource(R.string.verify_pending) + " · ${record.progress ?: 0}/${record.files} · " + formatDate(record.attempted),
+        color = MaterialTheme.colorScheme.error, style = type.bodyMedium)
+      if (partial.issues > 0) Text(stringResource(R.string.health_issues, partial.damaged, partial.missing, partial.unreadable))
+      if (partial.paths.isNotEmpty()) Text(partial.paths.joinToString("\n"), style = type.bodySmall)
+    }
     if (health != null) {
       Text(stringResource(R.string.health_checked, formatDate(health.time)), style = type.bodySmall)
       if (issues > 0) {
@@ -148,7 +185,10 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
       PearlButton({ task?.cancel() }) { Text(stringResource(R.string.delete_cancel)) }
     }
     if (wrong) Text(stringResource(R.string.find_unavailable, record.place.address), color = MaterialTheme.colorScheme.error)
-    if (failed) Text(stringResource(R.string.transfer_changed), color = MaterialTheme.colorScheme.error)
+    if (failed) Text(stringResource(problem), color = MaterialTheme.colorScheme.error)
+    if (record.backup && record.verified && record.files > 0) PearlButton({
+      runCatching { export.launch(record.first.take(80) + ".fenox.json") }.onFailure { failed = true }
+    }, enabled = !busy) { Text(stringResource(R.string.recovery_export)) }
     val write = !record.verified && record.upload && record.place.server
     if (connected && write) ScopeButton(bound?.writable == true, {
       bound = bound?.copy(writable = bound?.writable != true)
@@ -173,20 +213,44 @@ internal fun PendingCopy(record: CopyRecord, server: Location.Server?, done: () 
       else ActionButton({
         run {
           val transfer = withContext(Dispatchers.IO) { record.retry(context, bound) }
-          check(transfer.enqueue(context))
-          done()
-          Toast.makeText(context, resources.getString(R.string.transfer_queued_copy, transfer.items.size), Toast.LENGTH_SHORT).show()
+          if (transfer.conflicts.isEmpty()) queue(transfer) else review = transfer
         }
       }, enabled = !busy && (!write || bound?.writable == true)) { Text(stringResource(R.string.transfer_resume)) }
       if (!record.verified) PearlButton({ details = true }, enabled = !busy) { Text(stringResource(R.string.transfer_more)) }
       PearlButton({ removing = true }, enabled = !busy) { Text(stringResource(R.string.recent_remove)) }
     }
   }
+  review?.let { transfer ->
+    WindowPrompt(onDismissRequest = { review = null }, title = { Text(stringResource(R.string.sync_conflicts)) },
+      text = {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          Text(record.target, style = type.bodySmall)
+          Text(stringResource(R.string.verify_resume))
+          LazyColumn(Modifier.fillMaxWidth().heightIn(max = 220.dp)) {
+            items(transfer.conflicts) { entry ->
+              val size = if (entry.bytes >= 0) formatSize(entry.bytes) else stringResource(R.string.unknown)
+              Text(entry.name + if (entry.folder) "/" else " · " + size, style = type.bodyMedium)
+            }
+          }
+        }
+      },
+      confirmButton = {
+        ActionButton({ queue(transfer, false) }) {
+          Text(stringResource(if (transfer.conflicts.any { it.folder }) R.string.paste_merge else R.string.transfer_resume))
+        }
+      },
+      dismissButton = {
+        FlowRow {
+          PearlButton({ queue(transfer, true) }) { Text(stringResource(R.string.paste_skip)) }
+          PearlButton({ review = null }) { Text(stringResource(R.string.delete_cancel)) }
+        }
+      })
+  }
   if (connecting) LocationPicker({ connecting = false }, { next, _ ->
     connecting = false
     bound = (next as? Location.Server)?.takeIf(record::matches)
     wrong = bound == null
-  }, reconnect = record.place)
+  }, reconnect = record.place.copy(owner = record.account))
   if (details) {
     if (record.verified) ReviewBackup(record, bound) { details = false }
     else {
@@ -252,6 +316,7 @@ internal fun Backups(initial: Location? = null, close: () -> Unit) {
       item {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(stringResource(R.string.backup_skip), style = type.bodyMedium)
+          Recovery()
           PearlButton({ local = true }, Modifier.fillMaxWidth(), enabled = !busy) {
             Icon(Icons.Rounded.FolderOpen, null)
             Text(stringResource(R.string.automation_source), Modifier.padding(start = 8.dp))
@@ -324,7 +389,7 @@ internal fun Backups(initial: Location? = null, close: () -> Unit) {
 }
 
 @Composable
-private fun BackupFolder(initial: Location, close: () -> Unit, select: (Location) -> Unit) {
+private fun BackupFolder(initial: Location, close: () -> Unit, reading: Boolean = false, select: (Location) -> Unit) {
   val scope = rememberCoroutineScope()
   var here by remember { mutableStateOf(initial) }
   var name by remember { mutableStateOf("") }
@@ -369,7 +434,7 @@ private fun BackupFolder(initial: Location, close: () -> Unit, select: (Location
         if (page?.isFailure == true) Text(stringResource(R.string.provider_unavailable), color = MaterialTheme.colorScheme.error)
         if (failed) Text(stringResource(R.string.create_failed), color = MaterialTheme.colorScheme.error)
         val server = here as? Location.Server
-        if (server != null) ScopeButton(server.writable, {
+        if (server != null && !reading) ScopeButton(server.writable, {
           here = server.copy(writable = !server.writable)
         }, { Text(stringResource(R.string.connected_writes)) }, enabled = !busy)
         FlowRow {
@@ -378,7 +443,7 @@ private fun BackupFolder(initial: Location, close: () -> Unit, select: (Location
               Icon(Icons.Rounded.ArrowUpward, stringResource(R.string.navigate_up))
             }
           }
-          if (listing?.writable == true) PearlButton({ name = ""; create = true }, enabled = !busy) {
+          if (!reading && listing?.writable == true) PearlButton({ name = ""; create = true }, enabled = !busy) {
             Icon(Icons.Rounded.CreateNewFolder, null)
             Text(stringResource(R.string.new_folder))
           }
@@ -392,10 +457,90 @@ private fun BackupFolder(initial: Location, close: () -> Unit, select: (Location
       }
     }
     ActionButton({ select(here) }, Modifier.fillMaxWidth().padding(12.dp),
-      enabled = !busy && listing != null && (here is Location.Server || listing.writable)) {
+      enabled = !busy && listing != null && (reading || here is Location.Server || listing.writable)) {
       Text(stringResource(R.string.use_folder))
     }
   }
+}
+
+@Composable
+private fun Recovery() {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  var manifest by remember { mutableStateOf<RestoreList?>(null) }
+  var drive by remember { mutableStateOf<Location?>(null) }
+  var folder by remember { mutableStateOf<Location?>(null) }
+  var choosing by remember { mutableStateOf(false) }
+  var destination by remember { mutableStateOf(false) }
+  var result by remember { mutableStateOf<File?>(null) }
+  var report by remember { mutableStateOf<Health?>(null) }
+  var task by remember { mutableStateOf<Job?>(null) }
+  var progress by remember { mutableStateOf("") }
+  var failed by remember { mutableStateOf(false) }
+  fun run(block: suspend () -> Unit) {
+    if (task != null) return
+    failed = false
+    progress = ""
+    task = scope.launch {
+      try { withContext(Dispatchers.IO) { block() } }
+      catch (cancel: CancellationException) { throw cancel }
+      catch (_: Exception) { failed = true }
+      finally { task = null }
+    }
+  }
+  val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+    if (uri != null) {
+      manifest = null
+      drive = null
+      report = null
+      result = null
+      run { manifest = RestoreList.read(context, uri) }
+    }
+  }
+  if (task != null) {
+    LoadingBar(Modifier.fillMaxWidth())
+    Text(progress, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+    PearlButton({ task?.cancel() }) { Text(stringResource(R.string.delete_cancel)) }
+    return
+  }
+  BorderButton({ runCatching { pick.launch(arrayOf("*/*")) }.onFailure { failed = true } }) {
+    Text(stringResource(R.string.recovery_open))
+  }
+  if (failed) Text(stringResource(R.string.transfer_changed), color = MaterialTheme.colorScheme.error)
+  val list = manifest ?: return
+  Text(stringResource(R.string.recovery_source, list.root), style = MaterialTheme.typography.bodyMedium)
+  Text(stringResource(R.string.selected_count, list.files.size) + " · " + formatSize(list.bytes))
+  PearlButton({ choosing = true }) { Text(stringResource(R.string.choose_destination)) }
+  if (choosing) LocationPicker({ choosing = false }, { location, _ ->
+    choosing = false
+    if (location.archiveDrive()) folder = location else failed = true
+  }, backup = true)
+  folder?.let { here ->
+    BackupFolder(here, { folder = null }, reading = true) { selected ->
+      folder = null
+      drive = selected
+      report = null
+      result = null
+      run { report = Backup(context, selected).verify({ progress = it }, list.files) }
+    }
+  }
+  val source = drive ?: return
+  Text(source.label(), style = MaterialTheme.typography.bodySmall)
+  val health = report ?: return
+  if (health.issues > 0) {
+    Text(stringResource(R.string.health_issues, health.damaged, health.missing, health.unreadable),
+      color = MaterialTheme.colorScheme.error)
+    Text(health.paths.joinToString("\n"), style = MaterialTheme.typography.bodySmall)
+    return
+  }
+  Text(stringResource(R.string.verify_passed))
+  ActionButton({ destination = true }) { Text(stringResource(R.string.recovery_new)) }
+  if (destination) Destination(Environment.getExternalStorageDirectory().path, { destination = false }) { path ->
+    destination = false
+    result = null
+    run { result = Backup(context, source).restore(list, File(path)) { progress = it } }
+  }
+  result?.let { Text(stringResource(R.string.trash_restored, it.path)) }
 }
 
 @Composable
