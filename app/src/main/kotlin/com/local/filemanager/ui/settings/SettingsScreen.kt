@@ -220,6 +220,9 @@ internal fun SettingsContent(
       dots -> Style.Dots
       else -> Style.Material
     }, prefs::style)
+    com.local.filemanager.ui.theme.BorderButton({ panel { close -> Studio(prefs, close) } }, Modifier.fillMaxWidth()) {
+      Text(stringResource(R.string.style_studio))
+    }
     Column(Modifier.padding(top = 24.dp), verticalArrangement = gap) {
       if (glass) {
         SegmentedListItem(
@@ -408,6 +411,12 @@ private val styles = listOf(
   Style.Walkman to R.drawable.style_walkman,
   Style.Ps2 to R.drawable.style_ps2,
   Style.Sense to R.drawable.style_sense,
+  Style.TouchWiz to R.drawable.style_touchwiz,
+  Style.Winamp to R.drawable.style_winamp,
+  Style.Xbox to R.drawable.style_xbox,
+  Style.Holo to R.drawable.style_holo,
+  Style.Win11 to R.drawable.style_win11,
+  Style.Platinum to R.drawable.style_platinum,
 )
 
 @Composable

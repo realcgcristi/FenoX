@@ -1,5 +1,14 @@
 package com.local.filemanager
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import com.local.filemanager.ui.settings.LocalTrial
+import com.local.filemanager.ui.settings.Trial
+import com.local.filemanager.ui.settings.TrialBar
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -83,7 +92,9 @@ abstract class FenoXActivity : ComponentActivity() {
     // player shows the current session right away.
     AudioPlayback.init(applicationContext)
     setContent {
-      val themeMode by settings.themeMode.collectAsStateWithLifecycle()
+      var trial by androidx.compose.runtime.remember { mutableStateOf<Trial?>(null) }
+      val baseMode by settings.themeMode.collectAsStateWithLifecycle()
+      val themeMode = trial?.mode ?: baseMode
       val appLanguage by settings.appLanguage.collectAsStateWithLifecycle()
       val darkTheme = when (themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
@@ -96,7 +107,8 @@ abstract class FenoXActivity : ComponentActivity() {
         if (appLanguage != attachedLanguage) recreate()
       }
 
-      val style by settings.style.collectAsStateWithLifecycle()
+      val stored by settings.style.collectAsStateWithLifecycle()
+      val style = trial?.style ?: stored
       SideEffect {
         val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme || style == Style.Xmb || style == Style.Vita || style.dim }
         val status = if (style == Style.Palm || style.classic) SystemBarStyle.dark(Color.TRANSPARENT) else bars
@@ -118,8 +130,20 @@ abstract class FenoXActivity : ComponentActivity() {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
           val motion by settings.transitionMode.collectAsStateWithLifecycle()
           val enabled by settings.sounds.collectAsStateWithLifecycle()
-          InterfaceSounds(style, enabled) {
-            BackSurface(motion != TransitionMode.Instant) { FoldLayout { Content(settings) } }
+          val type by settings.typeScale.collectAsStateWithLifecycle()
+          val base = LocalDensity.current
+          val scaled = Density(base.density, base.fontScale * (trial?.scale ?: type) / 100f)
+          CompositionLocalProvider(LocalTrial provides { trial = it }, LocalDensity provides scaled) {
+            InterfaceSounds(style, trial?.sound ?: enabled) {
+              Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f)) {
+                  BackSurface(trial?.motion ?: (motion != TransitionMode.Instant)) {
+                    com.local.filemanager.ui.theme.Arrival { FoldLayout { Content(settings) } }
+                  }
+                }
+                trial?.let { TrialBar(it, settings) { trial = null } }
+              }
+            }
           }
         }
       }
