@@ -98,7 +98,8 @@ fun MiniPlayerBar(
   val shape = RoundedCornerShape(when (style) {
     Style.Palm -> 24.dp
     Style.Blades -> 7.dp
-    Style.Vita, Style.ThreeDS, Style.Wii, Style.Luna, Style.Ios6, Style.Walkman, Style.Sense, Style.Ps2 -> style.radius()
+    Style.Vita, Style.ThreeDS, Style.Wii, Style.Luna, Style.Ios6, Style.Walkman, Style.Sense, Style.Ps2,
+      Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum -> style.radius()
     Style.Aero -> 8.dp
     Style.Aqua -> 7.dp
     Style.Xmb -> 2.dp

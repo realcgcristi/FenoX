@@ -51,6 +51,12 @@ internal fun Style.light() = when (this) {
 internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
   val black = MaterialTheme.colorScheme.background == Color.Black
   when {
+    style == Style.Xbox -> com.local.filemanager.ui.home.XboxBackdrop(modifier)
+    style == Style.Winamp -> Box(modifier.background(Color(0xff151521)))
+    style == Style.TouchWiz -> Box(modifier.background(Brush.verticalGradient(listOf(Color(0xff153958), Color(0xff071422)))))
+    style == Style.Holo -> Box(modifier.background(Color(0xff121212)))
+    style == Style.Win11 -> Box(modifier.background(Brush.linearGradient(listOf(Color(0xff162740), Color(0xff1a1e2b)))))
+    style == Style.Platinum -> Box(modifier.background(Color(0xff454545)))
     style == Style.Walkman -> WalkmanBackdrop(modifier)
     style == Style.Sense -> Box(modifier.senseFloor())
     black || style == Style.Ios6 -> Box(modifier.background(Color.Black))
@@ -63,6 +69,7 @@ internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
 
 internal fun Modifier.classicDeck(style: Style, title: Boolean = false): Modifier {
   val panel = when (style) {
+    Style.Win11, Style.Platinum, Style.Xbox, Style.Winamp, Style.TouchWiz, Style.Holo -> classicBar(style, title, true)
     Style.Luna -> background(if (title) lunaBlue else playerBlue)
     Style.Ios6 -> background(ipod)
     Style.Walkman -> background(if (title) citrus else carmine)
@@ -105,6 +112,11 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
   if (embedded && !lit) return this
   val shape = RoundedCornerShape(style.radius())
   return when (style) {
+    Style.Winamp, Style.Platinum -> padding(3.dp).background(if (lit) Color(0xff313354) else Color(0xff585c70))
+      .border(1.dp, if (lit) Color.Black else Color(0xff919ab4)).padding(2.dp).border(1.dp, Color.Black)
+    Style.Holo, Style.TouchWiz, Style.Xbox, Style.Win11 -> padding(3.dp).clip(shape)
+      .background(if (lit) style.active() else face(style, true, false, false))
+      .border(1.dp, if (main || lit) style.light() else Color.White.copy(.25f), shape)
     Style.Luna -> {
       val lens = Brush.verticalGradient(0f to Color.White, .2f to Color(0xff9dc6ff),
         .49f to Color(0xff1751c3), .71f to Color(0xff0b3094), 1f to Color(0xff529bfa))
@@ -126,6 +138,9 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
 }
 
 internal fun Style.knob(): Modifier = when (this) {
+  Style.Holo, Style.Win11, Style.Xbox, Style.TouchWiz -> Modifier.size(18.dp).background(light().copy(.32f), CircleShape)
+    .border(1.dp, light(), CircleShape).padding(5.dp).background(light(), CircleShape)
+  Style.Winamp, Style.Platinum -> Modifier.size(21.dp, 14.dp).background(steelRing).border(1.dp, Color.Black)
   Style.Ios6 -> Modifier.size(21.dp).shadow(3.dp, CircleShape).background(steelRing)
     .border(.75.dp, Color.White.copy(.56f), CircleShape)
   Style.Luna -> Modifier.size(11.dp, 21.dp).shadow(2.dp, RoundedCornerShape(2.dp))

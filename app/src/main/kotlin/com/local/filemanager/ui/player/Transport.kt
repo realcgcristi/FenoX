@@ -206,7 +206,8 @@ internal fun Transport(
       alpha = if (!enabled) .37f else if (down && !style.deck) .76f else 1f
     }
   val plate = if (style == Style.Ios6 && label == R.string.player_back) Modifier.ipodBack(lit) else when (style) {
-    Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense ->
+    Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
+      Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum ->
       Modifier.classicKey(style, main, embedded, lit)
     Style.Palm -> when {
       embedded && !lit -> Modifier
@@ -295,7 +296,8 @@ internal fun Timeline(
     modifier = modifier.alpha(if (enabled) 1f else .42f), enabled = enabled,
     thumb = {
       val handle = when (style) {
-        Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense -> style.knob()
+        Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
+      Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum -> style.knob()
         Style.Palm -> Modifier.size(19.dp).shadow(2.dp, shape)
           .background(Brush.verticalGradient(listOf(Color(0xFFA6DDFF), Color(0xFF326AA4))), shape)
           .border(1.dp, Color(0xFF0F2842), shape)
