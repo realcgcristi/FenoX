@@ -45,6 +45,10 @@ import com.local.filemanager.ui.theme.crystal
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BrowserSheet(title: String, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+  if (com.local.filemanager.ui.theme.LocalGlass.current) {
+    GlassSheet(title, dismiss, content = content)
+    return
+  }
   if (LocalAqua.current) {
     AquaSheet(title, dismiss, content)
     return

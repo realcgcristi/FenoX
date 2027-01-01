@@ -1,6 +1,10 @@
 package com.local.filemanager.ui.theme
 
 import android.os.Build
+import android.view.WindowManager
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.composed
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.GraphicsLayerScope
@@ -261,7 +265,27 @@ internal fun Modifier.popup(shape: Shape): Modifier {
   val dark = fill.luminance() < .5f
   val rim = Brush.linearGradient(listOf(Color.White.copy(if (dark) .32f else .92f),
     Color.White.copy(.06f), Color.Black.copy(.09f), Color.White.copy(if (dark) .2f else .75f)))
-  return clip(shape).background(fill.copy(if (dark) .95f else .94f)).border(1.dp, rim, shape)
+  return composed {
+    val root = LocalView.current.rootView
+    var blurred by remember(root) { mutableStateOf(false) }
+    if (Build.VERSION.SDK_INT >= 31) DisposableEffect(root) {
+      val wm = root.context.getSystemService(WindowManager::class.java)
+      val params = root.layoutParams as? WindowManager.LayoutParams
+      val popup = params != null && params.type in WindowManager.LayoutParams.FIRST_SUB_WINDOW..WindowManager.LayoutParams.LAST_SUB_WINDOW
+      val callback = java.util.function.Consumer<Boolean> { active ->
+        if (params != null && popup && root.isAttachedToWindow) {
+          blurred = active && runCatching {
+            params.flags = params.flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
+            params.setBlurBehindRadius((18 * root.resources.displayMetrics.density).toInt())
+            wm.updateViewLayout(root, params)
+          }.isSuccess
+        }
+      }
+      if (popup) wm.addCrossWindowBlurEnabledListener(callback)
+      onDispose { if (popup) wm.removeCrossWindowBlurEnabledListener(callback) }
+    }
+    clip(shape).background(if (blurred) fill.copy(.82f) else fill).border(1.dp, rim, shape)
+  }
 }
 
 @Composable

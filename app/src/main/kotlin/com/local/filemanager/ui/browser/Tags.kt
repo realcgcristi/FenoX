@@ -284,46 +284,55 @@ private fun TagDialog(
     return
   }
   val duplicate = tags.any { it.id != tag?.id && it.name.equals(name.trim(), true) }
+  val glass = com.local.filemanager.ui.theme.LocalGlass.current
+  val title = stringResource(if (tag == null) R.string.tag_new else R.string.tag_edit)
+  val form: @Composable () -> Unit = {
+    Column(if (glass) Modifier.fillMaxWidth() else Modifier.verticalScroll(rememberScrollState())) {
+      OutlinedTextField(
+        value = name,
+        onValueChange = { name = it },
+        singleLine = true,
+        label = { Text(stringResource(R.string.batch_name)) },
+        isError = duplicate,
+        modifier = Modifier.fillMaxWidth(),
+      )
+      if (duplicate) Text(stringResource(R.string.rename_error_exists, name.trim()), color = MaterialTheme.colorScheme.error)
+      Swatches(color) { color = it }
+      val shape = RoundedCornerShape(18.dp)
+      Column(
+        Modifier.fillMaxWidth().clip(shape).crystal(shape)
+          .toggleable(show, role = Role.Switch) { show = it }.padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+      ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          Text(stringResource(R.string.tag_picker), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+          Switch(checked = show, onCheckedChange = null)
+        }
+        Text(stringResource(R.string.tag_picker_hint), style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant)
+      }
+      if (tag != null) TextButton({ deleting = true }) {
+        Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
+      }
+    }
+  }
+  val apply: @Composable () -> Unit = {
+    ActionButton({ save(name.trim(), color, show) }, if (glass) Modifier.fillMaxWidth() else Modifier,
+      enabled = name.isNotBlank() && !duplicate) {
+      Text(stringResource(if (tag == null) R.string.create else R.string.editor_save))
+    }
+  }
+  if (glass) {
+    GlassSheet(title, dismiss, action = apply) { form() }
+    return
+  }
   AlertDialog(
     modifier = Modifier.popup(AlertDialogDefaults.shape),
     containerColor = AlertDialogDefaults.containerColor.panel(),
     onDismissRequest = dismiss,
-    title = { Text(stringResource(if (tag == null) R.string.tag_new else R.string.tag_edit)) },
-    text = {
-      Column(Modifier.verticalScroll(rememberScrollState())) {
-        OutlinedTextField(
-          value = name,
-          onValueChange = { name = it },
-          singleLine = true,
-          label = { Text(stringResource(R.string.batch_name)) },
-          isError = duplicate,
-          modifier = Modifier.fillMaxWidth(),
-        )
-        if (duplicate) Text(stringResource(R.string.rename_error_exists, name.trim()), color = MaterialTheme.colorScheme.error)
-        Swatches(color) { color = it }
-        val shape = RoundedCornerShape(18.dp)
-        Column(
-          Modifier.fillMaxWidth().clip(shape).crystal(shape)
-            .toggleable(show, role = Role.Switch) { show = it }.padding(12.dp),
-          verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.tag_picker), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-            Switch(checked = show, onCheckedChange = null)
-          }
-          Text(stringResource(R.string.tag_picker_hint), style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        if (tag != null) TextButton({ deleting = true }) {
-          Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
-        }
-      }
-    },
-    confirmButton = {
-      ActionButton({ save(name.trim(), color, show) }, enabled = name.isNotBlank() && !duplicate) {
-        Text(stringResource(if (tag == null) R.string.create else R.string.editor_save))
-      }
-    },
+    title = { Text(title) },
+    text = form,
+    confirmButton = apply,
     dismissButton = { TextButton(dismiss) { Text(stringResource(R.string.rename_cancel)) } },
   )
 }

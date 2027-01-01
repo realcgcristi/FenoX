@@ -81,13 +81,18 @@ internal fun Opened(
   }
   BrowserSheet(stringResource(R.string.recent_opened), dismiss) {
     var type by rememberSaveable { mutableStateOf(SearchType.Any) }
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      listOf(SearchType.Any, SearchType.Files, SearchType.Folders).forEach { option ->
-        FilterChip(
-          selected = type == option, onClick = { type = option },
-          modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = type == option),
-          label = { Text(stringResource(if (option == SearchType.Any) R.string.search_all_types else option.label)) },
-        )
+    val glass = com.local.filemanager.ui.theme.LocalGlass.current
+    if (glass) {
+      RecentSegments(type) { type = it }
+    } else {
+      Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(SearchType.Any, SearchType.Files, SearchType.Folders).forEach { option ->
+          FilterChip(
+            selected = type == option, onClick = { type = option },
+            modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = type == option),
+            label = { Text(stringResource(if (option == SearchType.Any) R.string.search_all_types else option.label)) },
+          )
+        }
       }
     }
     SnackbarHost(snackbar)
