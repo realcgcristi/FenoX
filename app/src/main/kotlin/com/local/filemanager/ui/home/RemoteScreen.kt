@@ -248,10 +248,12 @@ internal fun RemoteScreen(
   var creating by remember { mutableStateOf(false) }
   var workspace by remember { mutableStateOf(false) }
   var saving by remember { mutableStateOf(false) }
+  var catalog by remember { mutableStateOf(false) }
   var pairing by remember { mutableStateOf(false) }
   val current = state.server?.takeIf { it.streams }?.let { Location.Server(it, state.path, state.writable) }
   if (current != null) {
     if (workspace) ConnectedFiles(current, choose = false) { workspace = false; state.browse() }
+    if (catalog) com.local.filemanager.ui.browser.Catalog(listOf(current)) { catalog = false }
     if (pairing) NasSync(current, null) { pairing = false; state.browse() }
     if (saving) RememberLocation(current, state.path.lastOrNull() ?: state.address) { saving = false }
   }
@@ -400,6 +402,7 @@ internal fun RemoteScreen(
               TextButton({ workspace = true }, Modifier.crystal()) {
                 Text(stringResource(R.string.connected_files))
               }
+              TextButton({ catalog = true }, Modifier.crystal()) { Text(stringResource(R.string.drive_catalog)) }
               TextButton({ pairing = true }, Modifier.crystal()) { Text(stringResource(R.string.sync_folders)) }
               IconButton({ saving = true }) {
                 Icon(Icons.Rounded.Add, stringResource(R.string.action_add_bookmark))

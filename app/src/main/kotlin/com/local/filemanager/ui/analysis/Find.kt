@@ -134,6 +134,7 @@ internal fun Find(
   var pending by remember { mutableStateOf<Job?>(null) }
   var loading by remember { mutableStateOf(false) }
   var stopped by remember { mutableStateOf(false) }
+  var catalog by remember { mutableStateOf(false) }
   var spoken by remember { mutableStateOf<DriveHit?>(null) }
   var target by remember { mutableStateOf<DriveHit?>(null) }
   val reveal = LocalReveal.current
@@ -172,6 +173,10 @@ internal fun Find(
     }
   }
 
+  if (catalog) {
+    com.local.filemanager.ui.browser.Catalog(active) { catalog = false; revision++; result = null }
+    return
+  }
   Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
     DialogBars()
     val colors = MaterialTheme.colorScheme
@@ -182,6 +187,9 @@ internal fun Find(
         ToolButton(close) { Icon(Icons.Rounded.Close, stringResource(R.string.properties_close)) }
         Text(stringResource(if (deep) R.string.universal else R.string.find_drives), Modifier.weight(1f), style = type.titleMedium,
           maxLines = 1, overflow = TextOverflow.Ellipsis)
+        ToolButton({ catalog = true }, enabled = !loading) {
+          Icon(Icons.Rounded.Storage, stringResource(R.string.drive_catalog))
+        }
         IndexButton(!loading) { result = null; revision++ }
       }
       Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {

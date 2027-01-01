@@ -190,7 +190,7 @@ internal object FindIndex {
     if (ticket != null && ticket == token(context)) last = WeakReference(stats)
   }
 
-  suspend fun find(context: Context, key: String, text: String, root: String = "", filters: Natural? = null): List<IndexRow> {
+  suspend fun find(context: Context, key: String, text: String, root: String = "", filters: Natural? = null, limit: Int = Int.MAX_VALUE): List<IndexRow> {
     if (!allowed(context) || text.isBlank() && filters == null) return emptyList()
     val job = currentCoroutineContext()
     return db(context).rawQuery("""SELECT path,bytes,modified FROM files
@@ -204,7 +204,7 @@ internal object FindIndex {
           val row = IndexRow(path, cursor.getLong(1), cursor.getLong(2), cursor.isNull(1))
           if (filters?.accepts(path, row.folder, row.size, row.modified) == false) continue
           add(row)
-          if (key == local && size >= 256) break
+          if (size >= limit || key == local && size >= 256) break
         }
       }
     }

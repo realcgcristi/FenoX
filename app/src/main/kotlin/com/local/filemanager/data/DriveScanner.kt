@@ -79,7 +79,7 @@ internal object DriveScanner {
 
   suspend fun scan(
     context: Context, drives: List<SearchDrive>, query: String, hidden: Boolean,
-    deep: Universal? = null, filters: Natural? = null, update: (DriveMatches) -> Unit,
+    deep: Universal? = null, filters: Natural? = null, catalog: Boolean = false, update: (DriveMatches) -> Unit,
   ): DriveMatches {
     val job = currentCoroutineContext()
     val ticket = FindIndex.token(context)
@@ -134,11 +134,11 @@ internal object DriveScanner {
             else if (deep != null) deep.collect(drive.label, file)
           }
           report()
-          if (!partial && drive.indexed == null) runCatching {
+          if (!partial && (catalog || drive.indexed == null)) runCatching {
             FindIndex.save(context, ticket, FindIndex.local, "", files.asSequence().map {
               IndexRow(it.path, it.bytes, it.modified, it.folder, it.identity)
             })
-          }
+          }.onFailure { if (catalog) skip(drive.label, R.string.growth_incomplete) }
           job.ensureActive()
         } catch (cancelled: CancellationException) {
           throw cancelled
@@ -148,8 +148,9 @@ internal object DriveScanner {
         continue
       }
 
-      val snapshot = if (source is Location.Device && ticket != null &&
-        source.tree.substringAfter(':').split('/').none { it.startsWith('.') }) mutableListOf<IndexRow>() else null
+      val record = source is Location.Device && source.tree.substringAfter(':').split('/').none { it.startsWith('.') } ||
+        catalog && source is Location.Server && source.path.none { it.startsWith('.') }
+      val snapshot = if (record && ticket != null) mutableListOf<IndexRow>() else null
       val seen = hashSetOf<Uri>()
       val start = result.size
       val pending = ArrayDeque<Pair<Location, String>>()
@@ -207,7 +208,7 @@ internal object DriveScanner {
           for (row in saved) result += DriveHit(drive.label, row.path, null, row.path.substringAfterLast('/'),
             row.folder, row.size, drive.indexed.scanned)
         }
-      } else if (snapshot != null && complete && source is Location.Device) {
+      } else if (snapshot != null && complete) {
         runCatching {
           FindIndex.save(context, ticket, drive.key, drive.label, snapshot.asSequence())
         }.onFailure { skip(drive.label, R.string.growth_incomplete) }
