@@ -10,6 +10,29 @@ import kotlinx.coroutines.*
 internal fun File.ordinary(root: File) = startsWith(root) && canonicalFile == this &&
   !Trash.reserved(path) && !FileOperations.staging(path)
 
+internal suspend fun visibleFiles(root: File, base: File, progress: (String) -> Unit): List<File> {
+  check(base.ordinary(root) && base.isDirectory)
+  val task = currentCoroutineContext()
+  val result = ArrayList<File>()
+  val pending = ArrayDeque<File>()
+  pending.add(base)
+  while (pending.isNotEmpty()) {
+    task.ensureActive()
+    val folder = pending.removeFirst()
+    for (child in checkNotNull(folder.listFiles())) {
+      task.ensureActive()
+      if (child.isHidden || !child.ordinary(root)) continue
+      if (folder.parentFile == root && folder.name == "Android" && child.name in setOf("data", "obb")) continue
+      if (child.isDirectory) pending.add(child)
+      else if (child.isFile) {
+        result.add(child)
+        if (result.size % 128 == 0) progress(result.size.toString())
+      }
+    }
+  }
+  return result
+}
+
 private class Tree(val dir: File, val digest: String, val size: Long, val count: Int)
 
 internal suspend fun twins(root: File, base: File, progress: (String) -> Unit): List<List<File>> {

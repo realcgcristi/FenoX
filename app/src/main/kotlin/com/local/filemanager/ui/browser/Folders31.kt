@@ -84,3 +84,47 @@ internal fun DuplicateFolders(path: String, close: () -> Unit) {
     }
   }
 }
+
+@Composable
+internal fun Flatten(paths: List<String>, close: () -> Unit) {
+  val context = LocalContext.current.applicationContext
+  val root = remember { FileRepository(context).root }
+  var output by remember { mutableStateOf<File?>(null) }
+  var picking by remember { mutableStateOf(false) }
+  var inputs by remember { mutableStateOf<List<File>?>(null) }
+  val folder = output
+  if (picking) {
+    Destination(folder?.path ?: root.path, { picking = false }) {
+      output = File(it)
+      picking = false
+    }
+    return
+  }
+  Workshop(R.string.flatten_here, close) { work ->
+    Detail(stringResource(R.string.flatten_hint))
+    val files = inputs
+    if (files == null) {
+      Detail(paths.joinToString("\n", limit = 5))
+      Run(R.string.search) {
+        work.run({
+          paths.flatMap { visibleFiles(root, File(it)) { name -> work.status = name } }.distinct()
+        }) { inputs = it }
+      }
+    } else if (files.isEmpty()) Detail(stringResource(R.string.empty_folder))
+    else {
+      Detail(pluralStringResource(R.plurals.items_count, files.size, files.size))
+      val counts = remember(files) { files.groupingBy { it.name.lowercase() }.eachCount() }
+      val rows = remember(files) { files.sortedByDescending { counts.getValue(it.name.lowercase()) }.map {
+        (if (counts.getValue(it.name.lowercase()) > 1) "×" + counts[it.name.lowercase()] + "   " else "") + it.path
+      } }
+      ReviewRows(rows)
+      BorderButton({ picking = true }, Modifier.fillMaxWidth()) { Text(folder?.path ?: stringResource(R.string.use_folder)) }
+      val blocked = folder != null && paths.any { folder.startsWith(File(it)) }
+      if (blocked) Detail(stringResource(R.string.paste_error_into_itself))
+      Run(R.string.copy_here, folder != null && !blocked) {
+        val sources = FileClipboardState(ClipboardMode.Copy, files.map { it.path })
+        if (TransferService.enqueue(context, sources, checkNotNull(folder))) close() else work.failed = true
+      }
+    }
+  }
+}
