@@ -44,13 +44,28 @@ internal object Companions {
   private fun media(name: String) = if (photo(name)) FileKind.Image
     else fileKindFor(name).takeIf { it == FileKind.Audio || it == FileKind.Video }
 
+  private val artwork = Regex("""[. _-](poster|thumb|fanart|banner|clearlogo|landscape|cover|backdrop|discart|folder)$""")
+
   private fun stems(name: String): List<Pair<FileKind, String>> {
     val stem = name.substringBeforeLast('.')
-    return when (name.substringAfterLast('.')) {
+    val ext = name.substringAfterLast('.')
+    if (ext in listOf("png", "jpg", "jpeg", "webp", "avif", "bmp", "tbn", "nfo", "xml", "json", "cue")) {
+      val base = stem.replace(artwork, "")
+      return buildList {
+        if (ext in photos) add(FileKind.Image to stem)
+        for (prefix in listOf(base, stem).distinct()) {
+          add(FileKind.Video to prefix)
+          add(FileKind.Audio to prefix)
+          val type = media(prefix)
+          if ('.' in prefix && type != null) add(type to prefix.substringBeforeLast('.'))
+        }
+      }
+    }
+    return when (ext) {
       in photos -> listOf(FileKind.Image to stem)
       "xmp" -> listOf(FileKind.Image to if (photo(stem) && '.' in stem) stem.substringBeforeLast('.') else stem)
       "lrc", "ttml" -> listOf(FileKind.Audio to stem)
-      "srt", "vtt", "ass", "ssa" -> buildList {
+      "srt", "vtt", "ass", "ssa", "sub", "idx", "sup", "smi" -> buildList {
         add(FileKind.Video to stem)
         var prefix = stem
         repeat(2) {
@@ -86,10 +101,10 @@ internal object Companions {
           planned[folder].orEmpty().filter { media(it.name) != null }).distinct()
           .groupBy { checkNotNull(media(it.name)) to it.nameWithoutExtension.lowercase() }
       }
-      val found = keys.flatMap { index[it].orEmpty() }
+      val found = keys.flatMap { index[it].orEmpty() }.distinct()
       if (!photo(name)) return found
       val jpg = name.substringAfterLast('.').lowercase() in jpeg
-      return found.filter { (it.extension.lowercase() in jpeg) != jpg }
+      return found.filter { !photo(it.name) || (it.extension.lowercase() in jpeg) != jpg }
     }
 
     val matches = mutableListOf<Related>()

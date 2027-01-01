@@ -64,16 +64,16 @@ import kotlinx.coroutines.withContext
 internal fun PasteReview() {
   val space by Paste.space.collectAsStateWithLifecycle()
   space?.let { check ->
-    val title = stringResource(if (check.short) R.string.transfer_full else R.string.transfers)
+    val title = stringResource(check.title)
     BrowserSheet(title, { check.answer.complete(false) }) {
       Text(check.message(LocalContext.current), Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
         style = MaterialTheme.typography.bodyMedium)
       if (check.short) Detail(stringResource(R.string.archive_space))
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
         TextButton(onClick = { check.answer.complete(false) }) {
-          Text(stringResource(if (check.short) R.string.properties_close else R.string.rename_cancel))
+          Text(stringResource(if (check.blocked) R.string.properties_close else R.string.rename_cancel))
         }
-        if (!check.short) ActionButton(onClick = { check.answer.complete(true) }) {
+        if (!check.blocked) ActionButton(onClick = { check.answer.complete(true) }) {
           Text(stringResource(R.string.review_continue))
         }
       }
@@ -116,7 +116,7 @@ private fun RelatedFiles(review: RelatedReview) {
   }
   val body: @Composable ColumnScope.() -> Unit = {
     val photos = remember(rows) { rows.any { Companions.photo(it.media.name) } }
-    Text(stringResource(if (photos) R.string.companions_photo else R.string.companions_hint),
+    Text(stringResource(if (photos) R.string.companions_photo else R.string.linked_art),
       Modifier.padding(horizontal = 10.dp), style = type.bodyMedium)
     if (available.size > 1) {
       val all = selected.size == available.size
