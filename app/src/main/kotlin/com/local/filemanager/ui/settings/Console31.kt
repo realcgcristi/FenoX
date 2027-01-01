@@ -26,6 +26,7 @@ import com.local.filemanager.R
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Style
 import com.local.filemanager.ui.home.*
+import com.local.filemanager.ui.theme.appearance
 import com.local.filemanager.ui.theme.AquaNight
 import com.local.filemanager.ui.theme.LocalSounds
 
@@ -77,7 +78,7 @@ internal fun Console31(style: Style, sections: List<Pair<Int, List<Preference>>>
     val lit = item.title == selected || down
     val detail = when (item.title) {
       R.string.interface_style -> style.title
-      R.string.settings_appearance -> stringResource(themes.first { it.mode == mode }.title)
+      R.string.settings_appearance -> stringResource(themes.first { it.mode == style.appearance(mode) }.title)
       R.string.settings_language -> language.label()
       R.string.settings_about -> stringResource(R.string.settings_version, version)
       else -> null

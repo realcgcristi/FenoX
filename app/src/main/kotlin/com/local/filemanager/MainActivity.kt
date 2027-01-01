@@ -36,6 +36,7 @@ import kotlinx.coroutines.launch
 import com.local.filemanager.data.AppLanguage
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.appearance
 import com.local.filemanager.ui.theme.dim
 import com.local.filemanager.data.ThemeMode
 import com.local.filemanager.playback.AudioPlayback
@@ -95,7 +96,9 @@ abstract class FenoXActivity : ComponentActivity() {
     setContent {
       var trial by androidx.compose.runtime.remember { mutableStateOf<Trial?>(null) }
       val baseMode by settings.themeMode.collectAsStateWithLifecycle()
-      val themeMode = trial?.mode ?: baseMode
+      val stored by settings.style.collectAsStateWithLifecycle()
+      val style = trial?.style ?: stored
+      val themeMode = style.appearance(trial?.mode ?: baseMode)
       val appLanguage by settings.appLanguage.collectAsStateWithLifecycle()
       val darkTheme = when (themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
@@ -108,8 +111,6 @@ abstract class FenoXActivity : ComponentActivity() {
         if (appLanguage != attachedLanguage) recreate()
       }
 
-      val stored by settings.style.collectAsStateWithLifecycle()
-      val style = trial?.style ?: stored
       SideEffect {
         val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme || style == Style.Xmb || style == Style.Vita || style.dim }
         val status = when {

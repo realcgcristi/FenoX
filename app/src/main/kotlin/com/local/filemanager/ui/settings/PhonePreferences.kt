@@ -34,6 +34,7 @@ import com.local.filemanager.data.Style
 import com.local.filemanager.ui.browser.Bindings
 import com.local.filemanager.ui.browser.Command
 import com.local.filemanager.ui.home.*
+import com.local.filemanager.ui.theme.appearance
 import com.local.filemanager.ui.theme.classicBar
 
 private val phoneText = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 18.sp,
@@ -119,7 +120,7 @@ internal fun PhonePreferences(style: Style, sections: List<Pair<Int, List<Prefer
       for ((index, item) in items.withIndex()) {
         val detail = when (item.title) {
           R.string.interface_style -> style.title
-          R.string.settings_appearance -> stringResource(themes.first { it.mode == mode }.title)
+          R.string.settings_appearance -> stringResource(themes.first { it.mode == style.appearance(mode) }.title)
           R.string.settings_language -> language.label()
           R.string.settings_about -> stringResource(R.string.settings_version, version)
           R.string.ocr_packs -> if (sense) stringResource(R.string.ocr_search) else null

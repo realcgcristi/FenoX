@@ -22,6 +22,7 @@ import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Style
 import com.local.filemanager.data.ThemeMode
 import com.local.filemanager.ui.theme.accents
+import com.local.filemanager.ui.theme.appearance
 import com.local.filemanager.ui.theme.waves
 import kotlin.math.roundToInt
 
@@ -196,7 +197,7 @@ internal class WidgetStyle(
     fun read(context: Context, form: WidgetForm?): WidgetStyle {
       val settings = SettingsStore.get(context)
       val system = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-      val mode = settings.themeMode.value
+      val mode = settings.style.value.appearance(settings.themeMode.value)
       val dark = when {
         form == null -> true
         form.launcher || mode == ThemeMode.System -> system

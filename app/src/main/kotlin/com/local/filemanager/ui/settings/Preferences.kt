@@ -361,11 +361,13 @@ internal fun Preferences(
               Picker(prefs)
             }
             R.string.settings_appearance -> {
-              Column(Modifier.padding(14.dp).selectableGroup().background(colors.surface, RoundedCornerShape(6.dp))) {
-                for (choice in themes) {
-                  Row(Modifier.fillMaxWidth().selectable(choice.mode == mode, role = Role.RadioButton) { theme(choice.mode) },
+              val choices = themes.filter { console == null || console.appearance(it.mode) == it.mode }
+              val selected = console?.appearance(mode) ?: mode
+              if (choices.size > 1) Column(Modifier.padding(14.dp).selectableGroup().background(colors.surface, RoundedCornerShape(6.dp))) {
+                for (choice in choices) {
+                  Row(Modifier.fillMaxWidth().selectable(choice.mode == selected, role = Role.RadioButton) { theme(choice.mode) },
                     verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(choice.mode == mode, null, Modifier.padding(12.dp))
+                    RadioButton(choice.mode == selected, null, Modifier.padding(12.dp))
                     Text(stringResource(choice.title))
                   }
                 }

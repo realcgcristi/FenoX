@@ -73,7 +73,7 @@ internal fun WindowPreferences(style: Style, sections: List<Pair<Int, List<Prefe
   val version = remember(context) { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
   val values = mapOf(
     R.string.interface_style to style.title,
-    R.string.settings_appearance to stringResource(themes.first { it.mode == mode }.title),
+    R.string.settings_appearance to stringResource(themes.first { it.mode == style.appearance(mode) }.title),
     R.string.settings_language to language.label(),
     R.string.settings_about to version,
   )

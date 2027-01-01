@@ -20,9 +20,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.Style
+import com.local.filemanager.data.ThemeMode
 
 internal val Style.dim get() = this == Style.Walkman || this == Style.Ps2 || this == Style.Sense ||
   this == Style.Ps4 || this == Style.Xbox || this == Style.Winamp || this == Style.Holo || this == Style.TouchWiz
+
+internal fun Style.appearance(mode: ThemeMode): ThemeMode = when {
+  this == Style.Ps2 -> ThemeMode.Dark
+  (dim || this == Style.Vita) && mode != ThemeMode.Amoled -> ThemeMode.Dark
+  else -> mode
+}
 
 @Composable
 internal fun classicColors(style: Style, dark: Boolean, black: Boolean): androidx.compose.material3.ColorScheme {
