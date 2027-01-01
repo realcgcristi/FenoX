@@ -120,20 +120,31 @@ internal fun WhatsNew(version: String, close: () -> Unit) {
           for (id in labels) parts.add(stringResource(id))
           Note(symbol, if (english) text else parts.joinToString(" · "))
         }
-        Note(Icons.Rounded.Palette, "TouchWiz S3 · Winamp Classic · Original Xbox · Android 4.4 Holo · Windows 11 · Mac OS 9 Platinum")
-        change(Icons.Rounded.TouchApp, "two fingers down or ctrl+k opens quick actions from anywhere", R.string.home_actions, R.string.key_hint)
-        change(Icons.AutoMirrored.Rounded.Undo, "back up a folder, see what changed and bring back a copy", R.string.time_machine, R.string.snapshot_title, R.string.version_restore)
-        change(Icons.Rounded.FolderCopy, "keep a private copy in the vault or collect files on the shelf", R.string.vault_title, R.string.shelf_title)
-        change(Icons.Rounded.Search, "find a photo by what’s in it or jump to a word in a saved transcript", R.string.concept_search, R.string.index_spoken)
-        change(Icons.Rounded.FolderZip, "mount archives in the android picker and automate the boring copies", R.string.mount_list, R.string.automation)
-        change(Icons.Rounded.Dashboard, "read books and office files, compare two drafts or fill out a pdf", R.string.document_reader, R.string.compare_files, R.string.pdf_forms)
-        change(Icons.Rounded.MusicNote, "loop a section, tune the eq, edit subtitles or make a gif", R.string.sound_tools, R.string.subtitle_open, R.string.video_gif)
-        change(Icons.Rounded.Filter, "split the editor, fold code or look through a git repo or sqlite database", R.string.editor_split, R.string.git_open, R.string.sqlite_open)
-        for (release in listOf("2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
+        Note(Icons.Rounded.Palette, "Windows 98 SE · Nintendo Switch · PlayStation 4 · iPod classic · Ubuntu Unity")
+        change(Icons.Rounded.MusicNote, "yes the click wheel works, spin it and press the middle button", R.string.menu, R.string.queue_title)
+        change(Icons.Rounded.FolderCopy, "save a folder layout, find duplicate folders or copy everything into one", R.string.templates, R.string.folder_twins, R.string.flatten_here)
+        change(Icons.Rounded.Search, "unplug a drive and still search its catalog, or find a file you copied earlier", R.string.drive_catalog, R.string.clips_title)
+        change(Icons.Rounded.DocumentScanner, "stitch screenshots, name scans from the text and split a pdf at a blank page", R.string.scan_tools)
+        change(Icons.Rounded.Subtitles, "find similar songs, fix a playlist, convert audio or cut clips from a video", R.string.media_tools)
+        change(Icons.Rounded.Difference, "fix broken links and replace text across a folder with a preview and undo", R.string.project_title, R.string.project_links)
+        change(Icons.Rounded.DriveFileMove, "schedule a copy, cap its speed or copy two files at once", R.string.transfer_scheduled, R.string.transfer_limit, R.string.transfer_parallel)
+        change(Icons.Rounded.Widgets, "check an apk against the installed app before you update", R.string.apk_inspector)
+        for (release in listOf("3.0", "2.9", "2.8", "2.7.2", "2.7.1", "2.7", "2.6.1", "2.6", "2.5.1", "2.5", "2.4", "2.3", "2.2", "2.1", "2.0", "1.9", "1.8")) {
           val show = expanded == release
           TextButton({ expanded = if (show) "" else release }, Modifier.crystal()) {
             Text(stringResource(R.string.app_name) + " " + release)
             Icon(if (show) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+          }
+          if (show && release == "3.0") {
+            Note(Icons.Rounded.Palette, "TouchWiz S3 · Winamp Classic · Original Xbox · Android 4.4 Holo · Windows 11 · Mac OS 9 Platinum")
+            change(Icons.Rounded.TouchApp, "two fingers down or ctrl+k opens quick actions from anywhere", R.string.home_actions, R.string.key_hint)
+            change(Icons.AutoMirrored.Rounded.Undo, "back up a folder, see what changed and bring back a copy", R.string.time_machine, R.string.snapshot_title, R.string.version_restore)
+            change(Icons.Rounded.FolderCopy, "keep a private copy in the vault or collect files on the shelf", R.string.vault_title, R.string.shelf_title)
+            change(Icons.Rounded.Search, "find a photo by what’s in it or jump to a word in a saved transcript", R.string.concept_search, R.string.index_spoken)
+            change(Icons.Rounded.FolderZip, "mount archives in the android picker and automate the boring copies", R.string.mount_list, R.string.automation)
+            change(Icons.Rounded.Dashboard, "read books and office files, compare two drafts or fill out a pdf", R.string.document_reader, R.string.compare_files, R.string.pdf_forms)
+            change(Icons.Rounded.MusicNote, "loop a section, tune the eq, edit subtitles or make a gif", R.string.sound_tools, R.string.subtitle_open, R.string.video_gif)
+            change(Icons.Rounded.Filter, "split the editor, fold code or look through a git repo or sqlite database", R.string.editor_split, R.string.git_open, R.string.sqlite_open)
           }
           if (show && release == "2.9") {
             Note(Icons.Rounded.Palette, "Windows XP Luna · iOS 6 · Walkman · PlayStation 2 · HTC Sense")
