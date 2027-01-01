@@ -116,6 +116,7 @@ private fun ReadingRoom(book: Publication, back: () -> Unit) {
   val marked = page in marks
   var text by rememberSaveable { mutableIntStateOf(18) }
   var index by rememberSaveable { mutableStateOf(false) }
+  var editing by remember(page) { mutableStateOf(false) }
   var large by rememberSaveable { mutableStateOf(false) }
   val canRead = !book.comic && !book.table
   val selected = book.pages[page].title
@@ -129,6 +130,9 @@ private fun ReadingRoom(book: Publication, back: () -> Unit) {
   }
   Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).imePadding()) {
     DocumentHeader(selected.ifBlank { book.file.name }, back) {
+      if (book.type in officeTypes) ToolButton({ editing = true }) {
+        Icon(Icons.Rounded.Edit, stringResource(R.string.luna_edit))
+      }
       if (canRead) ToolButton({ large = !large }) { Icon(Icons.Rounded.FormatSize, stringResource(R.string.photo_size)) }
       if (book.comic) ZoomButton(zoom)
       if (count > 1 || canRead) ToolButton({
@@ -153,6 +157,7 @@ private fun ReadingRoom(book: Publication, back: () -> Unit) {
     }
     if (count > 1) Pages(page, count, Modifier.fillMaxWidth(), onPage = ::move)
   }
+  if (editing) OfficeEdit(book, book.pages[page]) { editing = false }
   if (index) {
     var only by remember { mutableStateOf(false) }
     val targets = remember(only, marks) { if (only) marks.sorted() else book.pages.indices.toList() }
