@@ -92,6 +92,9 @@ internal fun nextArt(name: String): Int = when (name) {
 
 @Composable
 internal fun ConsoleIcon(style: Style, name: String, modifier: Modifier) {
+  if (style == Style.Beos) return BeIcon(name, modifier)
+  if (style == Style.Mobile65) return Mobile65Icon(name, modifier)
+  if (style == Style.S60) return S60Icon(name, modifier)
   if (style == Style.Newton) return NewtonIcon(name, modifier)
   if (style == Style.Next) return Image(painterResource(nextArt(name)), null, modifier)
   if (style == Style.Sense) return com.local.filemanager.ui.home.SenseIcon(name, modifier)

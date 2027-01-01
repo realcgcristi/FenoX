@@ -95,6 +95,7 @@ import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.FolderSpecial
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.ArrowDropDown
@@ -402,8 +403,14 @@ internal fun BrowserScreen(
     }
   }
 
+  val sharePanel = LocalPanel.current
   fun shareSelected() {
-    val files = state.selectedEntries.filter { !it.isDirectory }.map { File(it.path) }
+    val selected = state.selectedEntries
+    if (selected.any { it.isDirectory }) {
+      sharePanel { close -> ZipShare(selected, close) { viewModel.clearSelection() } }
+      return
+    }
+    val files = selected.map { File(it.path) }
     if (files.isEmpty()) {
       showMessage(resources.getString(R.string.share_no_files))
       return
@@ -921,6 +928,7 @@ internal fun BrowserContent(
   }
   val store = SettingsStore.get(LocalContext.current)
   val compact by store.compact.collectAsStateWithLifecycle()
+  val height by store.height.collectAsStateWithLifecycle()
   val tags by Tags.get(LocalContext.current).all.collectAsStateWithLifecycle()
   val collections = LocalTags.current
   var preferred by remember(state.path) { mutableIntStateOf(store.columns(state.path)) }
@@ -953,6 +961,8 @@ internal fun BrowserContent(
   val xmb = LocalXmb.current
   val aqua = LocalAqua.current
   val newton = LocalConsole.current == Style.Newton
+  val mobile65 = LocalConsole.current == Style.Mobile65
+  val s60 = LocalConsole.current == Style.S60
   var covers by rememberSaveable(state.path) { mutableStateOf(false) }
   val details = if ((aero || aqua && LocalConsole.current == null) && !grid) remember(available, scale) { AeroColumns(available, scale) } else null
   val downloads = state.path == File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).path
@@ -1069,7 +1079,8 @@ internal fun BrowserContent(
   var importing by remember { mutableStateOf(false) }
   val drop = imports(state.path, writable && !selectionMode && !searchActive, importing) { importing = false }
     .then(if (writable && !searchActive) Modifier.landing(state.path) else Modifier)
-  val screen = LocalConfiguration.current.screenWidthDp
+  var panelWidth by remember { mutableIntStateOf(0) }
+  val screen = with(density) { panelWidth.toDp().value.toInt() }.takeIf { it > 0 } ?: LocalConfiguration.current.screenWidthDp
   val short = LocalConfiguration.current.screenHeightDp < 420 * scale.coerceAtMost(1.3f)
   val narrow = screen < 290 * scale
   val collapse = narrow && !aero && !aqua
@@ -1122,12 +1133,14 @@ internal fun BrowserContent(
   val binary = LocalHex.current
   val inbox = downloads && !secret && store.recording
   fun reviewDownloads() { panel { close -> Inbox(close) } }
-  fun peek() {
+  fun previewEntry(): FileEntry? {
     val index = (list.firstVisibleItemIndex - if (hint) 1 else 0).coerceAtLeast(0)
     val entry = if (selectionMode) selectedEntries.singleOrNull() else state.entries.getOrNull(focusIndex)
       ?: state.entries.asSequence().drop(index).firstOrNull { !it.isDirectory }
-    if (entry == null || entry.isDirectory) return
-    inspect(entry)
+    return entry?.takeUnless { it.isDirectory }
+  }
+  fun peek() {
+    previewEntry()?.let { inspect(it) }
   }
   val latest by rememberUpdatedState(state)
   fun fileTools() {
@@ -1169,7 +1182,7 @@ internal fun BrowserContent(
         panel { close -> Shelf(selectedEntries.map { it.path }, revealVersion, close) }
       }
       add(R.string.action_properties, onShowProperties)
-      if (selectedEntries.none { it.isDirectory }) add(R.string.action_share, onShareSelected)
+      add(if (selectedEntries.any { it.isDirectory }) R.string.share_zip else R.string.action_share, onShareSelected)
       if (single != null && !single.isDirectory) {
         add(R.string.quick_look) { peek() }
         add(R.string.edit_text_file) { onEdit(single.path) }
@@ -1220,26 +1233,47 @@ internal fun BrowserContent(
     add(R.string.settings, onOpenSettings)
   }
 
-  Shortcuts { command ->
+  fun enabled(command: Command): Boolean {
     if (commands || activity || preview != null || reviewing || state.busy || state.renameDialog != null || state.deleteDialog != null ||
       sortExpanded || moreExpanded || history || undoHistory || copyHistory || organizing || scanning ||
-      (searchActive && command != Command.Escape)) return@Shortcuts false
+      (searchActive && command != Command.Escape)) return false
+    return when (command) {
+      Command.ExtendUp, Command.ExtendDown -> state.entries.isNotEmpty()
+      Command.Pane -> split
+      Command.Peek -> previewEntry() != null
+      Command.Search -> !selectionMode
+      Command.Select -> state.selectable
+      Command.Copy, Command.Cut, Command.Rename, Command.Trash -> selectionMode
+      Command.Paste -> writable && !selectionMode && clipboard.isActive && clipboard.blocked(state.path) == null
+      Command.Undo -> writable
+      Command.Folder -> writable && !selectionMode
+      Command.Up -> !state.isRoot
+      Command.Forward -> next != null
+      Command.Tab, Command.Private -> tabs != null
+      Command.Close -> tabs != null && tabs.entries.any { it.tab == tabs.active }
+      Command.Reopen -> tabs?.canReopen == true
+      Command.Next, Command.Previous -> (tabs?.entries?.size ?: 0) > 1
+      else -> true
+    }
+  }
+  Shortcuts(::enabled) { command ->
+    if (!enabled(command)) return@Shortcuts false
     when (command) {
       Command.ExtendUp -> shift(-1)
       Command.ExtendDown -> shift(1)
-      Command.Pane -> if (split) pane = !pane
+      Command.Pane -> pane = !pane
       Command.Actions -> commands = true
       Command.Peek -> peek()
       Command.Window -> window(local, state.path, secret)
-      Command.Search -> if (!selectionMode) searchActive = true
-      Command.Select -> if (state.selectable) onSelectAll()
-      Command.Copy -> if (selectionMode) onCopySelected()
-      Command.Cut -> if (selectionMode) onCutSelected()
-      Command.Paste -> if (writable && !selectionMode && clipboard.isActive && clipboard.blocked(state.path) == null) onPasteHere()
-      Command.Undo -> if (writable) undoHistory = true
-      Command.Folder -> if (writable && !selectionMode) onCreate(true)
-      Command.Rename -> if (selectionMode) selectedEntries.singleOrNull()?.let(onStartRename) ?: onBatch()
-      Command.Trash -> if (selectionMode) onStartDelete()
+      Command.Search -> searchActive = true
+      Command.Select -> onSelectAll()
+      Command.Copy -> onCopySelected()
+      Command.Cut -> onCutSelected()
+      Command.Paste -> onPasteHere()
+      Command.Undo -> undoHistory = true
+      Command.Folder -> onCreate(true)
+      Command.Rename -> selectedEntries.singleOrNull()?.let(onStartRename) ?: onBatch()
+      Command.Trash -> onStartDelete()
       Command.Refresh -> onRefresh()
       Command.Up -> File(state.path).parent?.takeUnless { state.isRoot }?.let(onOpenPath)
       Command.Back -> (previous ?: onBack)()
@@ -1270,7 +1304,9 @@ internal fun BrowserContent(
   }
 
   val path = @Composable {
-    if (newton) NewtonPath(state, onNavigateHome, onOpenPath)
+    if (mobile65) Mobile65Path(state, onNavigateHome, onOpenPath)
+    else if (s60) S60Path(state, onNavigateHome, onOpenPath)
+    else if (newton) NewtonPath(state, onNavigateHome, onOpenPath)
     else if (aqua) FinderToolbar(
       if (state.isRoot) stringResource(R.string.internal_storage) else state.folderName,
       previous ?: onBack, next, grid, covers, { searchActive = true },
@@ -1533,7 +1569,7 @@ internal fun BrowserContent(
                   if (state.hasAccess) {
                     DropdownMenuItem(
                       text = { Text(stringResource(if (downloads) R.string.smart_downloads else R.string.organize_folder)) },
-                      leadingIcon = { Icon(Icons.Rounded.DriveFileMove, null) },
+                      leadingIcon = { Icon(Icons.Rounded.FolderSpecial, null) },
                       enabled = writable,
                       onClick = {
                         moreExpanded = false
@@ -1734,6 +1770,14 @@ internal fun BrowserContent(
           )
         } else if (clipboard.isActive) {
           Clipboard(clipboard, state.path, backdrop, writable, onClearClipboard, onPasteHere)
+        } else if (mobile65 && !searchActive && state.hasAccess) {
+          Mobile65Tools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
+            { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
+            ::fileTools, onDual, { sortExpanded = true }, { moreExpanded = true }, previous ?: onBack)
+        } else if (s60 && !searchActive && state.hasAccess) {
+          S60Tools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
+            { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
+            ::fileTools, onDual, { sortExpanded = true }, { moreExpanded = true }, previous ?: onBack)
         } else if (newton && !searchActive && state.hasAccess) {
           NewtonTools(state, list, writable, onOpenPath, onNavigateHome, onOpenSettings, { searchActive = true },
             { commands = true }, { undoHistory = true }, onToggleGrid, onCreate, { choosing = true },
@@ -1778,7 +1822,7 @@ internal fun BrowserContent(
       end = innerPadding.calculateEndPadding(direction),
     ) else innerPadding
     Column(
-      modifier = Modifier.fillMaxSize().then(drop).then(if (overlay) Modifier else Modifier.ground().padding(insets)).padding(end = side)
+      modifier = Modifier.fillMaxSize().onSizeChanged { panelWidth = it.width }.then(drop).then(if (overlay) Modifier else Modifier.ground().padding(insets)).padding(end = side)
         .then(if (searchActive) Modifier.imePadding() else Modifier),
     ) {
       if (!glass && !metro && !aero && !xmb && !aqua && !(short && searchActive)) path()
@@ -1993,6 +2037,7 @@ internal fun BrowserContent(
                 entry = entry,
                 grid = grid,
                 compact = compact,
+                height = height,
                 wide = !grid && available >= 490f * scale,
                 columns = details,
                 parent = if (deep) {
@@ -2371,7 +2416,7 @@ private fun SelectionActionBar(
           Pick.Copy -> onCopy
           Pick.Cut -> onCut
           Pick.Delete -> onDelete
-          Pick.Share -> onQuickShare.takeIf { canShare }
+          Pick.Share -> onQuickShare
           Pick.Rename -> onRename
           Pick.Compress -> onCompress
           Pick.Properties -> onProperties
@@ -2421,8 +2466,8 @@ private fun SelectionActionBar(
           if (canShare && selectedEntries.size == 2 && !com.local.filemanager.ui.viewer.comparableFiles(selectedEntries)) {
             CompareOption(File(selectedEntries[0].path), File(selectedEntries[1].path)) { expanded = false }
           }
-          if (canShare) SheetAction(
-            text = { Text(stringResource(R.string.action_share)) },
+          SheetAction(
+            text = { Text(stringResource(if (canShare) R.string.action_share else R.string.share_zip)) },
             leadingIcon = { ShareGlyph() },
             onClick = { run(onQuickShare) },
           )
@@ -3032,6 +3077,7 @@ private fun FileRow(
   entry: FileEntry,
   grid: Boolean,
   compact: Boolean,
+  height: Int,
   wide: Boolean,
   columns: AeroColumns?,
   parent: String?,
@@ -3104,6 +3150,7 @@ private fun FileRow(
     }
     .then(if (source != null) Modifier.clickable(source, null, enabled = enabled && included == null, onClick = onClick)
       else Modifier.clickable(enabled = enabled && included == null, onClick = onClick))
+    .heightIn(min = if (grid || height == 0) 0.dp else height.dp)
   val folder = if (entry.isDirectory) rememberFolder(entry, hidden, revision) else null
   val date = entry.received ?: entry.lastModified
   val raw = when {
@@ -3218,8 +3265,8 @@ private fun FileRow(
           else -> MaterialTheme.typography.titleMedium
         },
         color = if (blue && console == Style.Newton) MaterialTheme.colorScheme.surface else if (blue) Color.White else FmTextPrimary,
-        maxLines = 1,
-        overflow = TextOverflow.MiddleEllipsis,
+        maxLines = if (grid && !compact) 2 else 1,
+        overflow = if (grid && !compact) TextOverflow.Ellipsis else TextOverflow.MiddleEllipsis,
       )
       if (detail != null) Text(
         detail,
@@ -3268,6 +3315,24 @@ private fun FileRow(
           horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
           visual()
           caption(Modifier.weight(1f))
+          if (selectionMode) check()
+        }
+        return@Column
+      }
+      if (console == Style.Mobile65) {
+        Mobile65Row(target, compact, blue) {
+          visual()
+          caption(Modifier.weight(1f))
+          if (wide) FileColumns(bytes, date, Modifier, LocalContentColor.current)
+          if (selectionMode) check()
+        }
+        return@Column
+      }
+      if (console == Style.S60) {
+        S60Row(target, compact, blue) {
+          visual()
+          caption(Modifier.weight(1f))
+          if (wide) FileColumns(bytes, date, Modifier, LocalContentColor.current)
           if (selectionMode) check()
         }
         return@Column

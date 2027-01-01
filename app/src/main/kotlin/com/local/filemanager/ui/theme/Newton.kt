@@ -199,43 +199,49 @@ internal fun NewtonDock(
   val colors = MaterialTheme.colorScheme
   val short = LocalConfiguration.current.screenHeightDp < 490
   val size = if (short) 20.dp else 28.dp
-  val height = if (short) 60.dp else 82.dp
+  val wide = LocalConfiguration.current.screenWidthDp >= 480
+  val height = if (short) 60.dp else 72.dp
   val trim = lerp(colors.surface, colors.onSurface, .29f)
   Box(Modifier.fillMaxWidth().background(trim).drawWithCache {
     onDrawBehind { drawLine(colors.onSurface, Offset.Zero, Offset(this.size.width, 0f), 3.dp.toPx()) }
   }.navigationBarsPadding(),
     contentAlignment = Alignment.Center) {
-    Row(Modifier.widthIn(max = 540.dp).fillMaxWidth().height(height).padding(horizontal = 3.dp),
-      verticalAlignment = Alignment.CenterVertically) {
-      @Composable fun key(label: Int, name: String, click: () -> Unit) {
-        Column(Modifier.weight(1f).fillMaxHeight().clickable(role = Role.Button, onClick = click),
-          horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-          Box(Modifier.size(size + 10.dp).background(colors.surface, CircleShape), contentAlignment = Alignment.Center) {
-            NewtonIcon(name, Modifier.size(size), colors.onSurface)
-          }
-          Text(stringResource(label), Modifier.padding(top = 1.dp), fontSize = if (short) 11.sp else 13.sp,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, color = colors.onSurface, style = MaterialTheme.typography.labelMedium)
+    Column(Modifier.widthIn(max = 540.dp).fillMaxWidth()) {
+      @Composable fun RowScope.step(label: Int, icon: String, click: () -> Unit) {
+        val text = stringResource(label)
+        Box(Modifier.then(if (wide) Modifier.width(48.dp) else Modifier.weight(1f)).fillMaxHeight()
+          .semantics { contentDescription = text }.clickable(role = Role.Button, onClick = click),
+          contentAlignment = Alignment.Center) {
+          val shape = if (icon == "overview") Modifier.background(colors.surface, CircleShape) else Modifier
+          NewtonIcon(icon, Modifier.size(24.dp).then(shape), colors.onSurface)
         }
       }
-      key(R.string.newton_names, "names", names)
-      key(R.string.newton_dates, "dates", dates)
-      key(R.string.newton_extras, "extras", extras)
-      Column(Modifier.width(39.dp)) {
-        @Composable fun step(label: Int, icon: String, click: () -> Unit) {
-          val text = stringResource(label)
-          Box(Modifier.fillMaxWidth().weight(1f).semantics { contentDescription = text }
-            .clickable(role = Role.Button, onClick = click), contentAlignment = Alignment.Center) {
-            val shape = if (icon == "overview") Modifier.background(colors.surface, CircleShape) else Modifier
-            NewtonIcon(icon, Modifier.size(if (short) 17.dp else 23.dp).then(shape), colors.onSurface)
-          }
-        }
+      @Composable fun RowScope.steps() {
         step(R.string.player_previous, "up") { page(-1) }
         step(R.string.newton_overview, "overview", overview)
         step(R.string.player_next, "down") { page(1) }
       }
-      key(R.string.editor_undo, "undo", undo)
-      key(R.string.batch_find, "find", find)
-      key(R.string.newton_assist, "assist", assist)
+      if (!wide) Row(Modifier.fillMaxWidth().height(48.dp)) { steps() }
+      Row(Modifier.fillMaxWidth().height(height).padding(horizontal = 3.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        @Composable fun key(label: Int, name: String, click: () -> Unit) {
+          Column(Modifier.weight(1f).fillMaxHeight().clickable(role = Role.Button, onClick = click),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Box(Modifier.size(size + 10.dp).background(colors.surface, CircleShape), contentAlignment = Alignment.Center) {
+              NewtonIcon(name, Modifier.size(size), colors.onSurface)
+            }
+            Text(stringResource(label), Modifier.padding(top = 1.dp), fontSize = if (short) 11.sp else 13.sp,
+              maxLines = 1, overflow = TextOverflow.Ellipsis, color = colors.onSurface, style = MaterialTheme.typography.labelMedium)
+          }
+        }
+        key(R.string.newton_names, "names", names)
+        key(R.string.newton_dates, "dates", dates)
+        key(R.string.newton_extras, "extras", extras)
+        if (wide) steps()
+        key(R.string.editor_undo, "undo", undo)
+        key(R.string.batch_find, "find", find)
+        key(R.string.newton_assist, "assist", assist)
+      }
     }
   }
 }

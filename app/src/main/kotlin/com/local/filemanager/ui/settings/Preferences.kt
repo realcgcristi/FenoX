@@ -52,6 +52,9 @@ import com.local.filemanager.ui.theme.*
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   val style = LocalConsole.current
   when (style) {
+    Style.Beos -> return BeHeading(title, back)
+    Style.Mobile65 -> return Mobile65Heading(title, back)
+    Style.S60 -> return S60Heading(title, back)
     Style.Newton -> return Column(Modifier.fillMaxWidth().statusBarsPadding()) {
       NewtonTab(title)
       NewtonStrip {
@@ -347,6 +350,7 @@ internal fun Preferences(
   fun up() { if (page == 0) back() else page = 0 }
   BackHandler(page != 0) { up() }
   val console = LocalConsole.current
+  val mobile = console == Style.Mobile65 && page == 0
   val wii = console == Style.Wii && page == 0
   val vita = console == Style.Vita
   val screen = when {
@@ -362,6 +366,7 @@ internal fun Preferences(
   }) { padding ->
     key(page) {
       Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        if (mobile) Spacer(Modifier.matchParentSize().mobile65Sky(colors.surface == Color.Black).background(Color.Black.copy(.45f)))
         if (console == Style.Ios6) Spacer(Modifier.matchParentSize().pinstripe(AquaNight))
         if (console == Style.Ps2) Spacer(Modifier.matchParentSize().background(Brush.radialGradient(
           listOf(Color(0xff112862), Color(0xff020526)))))
@@ -369,7 +374,9 @@ internal fun Preferences(
           contentScale = ContentScale.FillBounds)
         if (vita) Spacer(Modifier.matchParentSize().background(Brush.verticalGradient(
           listOf(Color(0xff19280f), Color(0xff34482c), Color(0xff38552e)))))
-        Column(Modifier.widthIn(max = 690.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 20.dp)) {
+        Column(Modifier.widthIn(max = 690.dp).fillMaxWidth().then(
+          if (mobile) Modifier.fillMaxHeight() else Modifier.verticalScroll(rememberScrollState()).padding(bottom = 20.dp)
+        )) {
           when (page) {
             R.string.interface_style -> Column(Modifier.padding(14.dp)) {
               BrowseStyles(prefs)
@@ -390,6 +397,7 @@ internal fun Preferences(
                 }
               }
               Tick(R.string.compact_mode, compact, prefs::compact)
+              FileDisplay(prefs)
               com.local.filemanager.ui.player.ResumePlayback()
               if (console != null && console != Style.Winamp) {
                 val sounds by prefs.sounds.collectAsStateWithLifecycle()
@@ -432,6 +440,15 @@ internal fun Preferences(
                 ),
               )
               when (console) {
+                Style.Mobile65 -> {
+                  com.local.filemanager.ui.home.Mobile65Grid(
+                    sections.flatMap { it.second }.map { DeskItem(stringResource(it.title), it.icon, run = it.open) },
+                    Modifier.weight(1f)
+                  )
+                  Mobile65Softkeys(R.string.player_back, ::up, R.string.interface_style, { page = R.string.interface_style })
+                }
+                Style.Beos -> BeSettings(sections)
+                Style.S60 -> S60Settings(sections)
                 Style.Newton -> Column(Modifier.padding(8.dp)) {
                   for ((section, items) in sections) {
                     Text(stringResource(section), Modifier.fillMaxWidth().ruled(colors.onSurface).padding(5.dp)

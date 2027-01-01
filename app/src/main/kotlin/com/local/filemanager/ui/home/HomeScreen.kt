@@ -291,6 +291,12 @@ internal fun HomeContent(
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Newton -> Notebook(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      Style.Beos -> BeDesktop(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      Style.Mobile65 -> Mobile65Home(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
+      Style.S60 -> S60Home(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
+        onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Next -> Workspace(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,
         onTileClick, onRefresh, onSearch, onOpenSettings, onRemoveBookmark, onOpenFile, modifier)
       Style.Win98 -> Win98(stats, links, hasAccess, refreshing, snackbarHostState, drives, onGrantAccess,

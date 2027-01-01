@@ -2,6 +2,8 @@ package com.local.filemanager.ui.browser
 
 import android.view.KeyEvent
 import android.view.KeyEvent.*
+import android.view.KeyboardShortcutGroup
+import android.view.Menu
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
@@ -47,15 +49,22 @@ internal enum class Command(val key: Int, val title: Int, val label: String, val
 }
 
 @Composable
-internal fun Shortcuts(handle: (Command) -> Boolean) {
+internal fun Shortcuts(available: (Command) -> Boolean = { it == Command.Actions }, handle: (Command) -> Boolean) {
   val window = LocalActivity.current?.window ?: return
   val keys = remember(window) { Bindings(window.context) }
   val latest by rememberUpdatedState(handle)
+  val enabled by rememberUpdatedState(available)
   LifecycleResumeEffect(window) {
     val previous = window.callback
     val callback = object : Window.Callback by previous {
       private var previewed = -1L
       private var forwarded = -1L
+      override fun onProvideKeyboardShortcuts(data: MutableList<KeyboardShortcutGroup>, menu: Menu?, deviceId: Int) {
+        previous.onProvideKeyboardShortcuts(data, menu, deviceId)
+        val commands = Command.entries.filter(enabled).map { keys.shortcut(window.context, it) }
+        if (commands.isNotEmpty()) data.add(KeyboardShortcutGroup(window.context.getString(R.string.app_name), commands))
+      }
+
       override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KEYCODE_SPACE && event.hasNoModifiers()) {
           if (forwarded == event.downTime) return previous.dispatchKeyEvent(event)

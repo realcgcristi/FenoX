@@ -14,6 +14,11 @@ import androidx.compose.material3.Icon as MaterialIcon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.local.filemanager.data.Style
+import com.local.filemanager.ui.theme.LocalConsole
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -79,6 +84,62 @@ internal fun Icon(
   modifier: Modifier = Modifier,
   tint: Color = LocalContentColor.current,
 ) {
+  val style = LocalConsole.current
+  if (style == Style.S60 || style == Style.Mobile65 || style == Style.Beos) {
+    val art = when (imageVector.name.substringAfterLast('.')) {
+      "AddToDrive", "Storage", "Usb", "SdCard", "Save" -> "drive"
+      "DataUsage", "PieChart", "DonutSmall", "BarChart", "Analytics" -> "storage"
+      "Apps", "Android", "Adb", "Extension" -> "apps"
+      "AccessTime", "History", "Schedule", "RecentActors", "Update" -> "recent"
+      "DriveFileMove" -> "tools"
+      "Queue", "PendingActions" -> "list"
+      "Tag", "Label", "LocalOffer", "Sell", "LabelImportant" -> "tags"
+      "Bookmark", "BookmarkBorder", "Star", "StarBorder", "Favorite", "FavoriteBorder" -> "bookmark"
+      "AccountTree", "FolderSpecial", "RuleFolder", "AutoAwesome" -> "smart"
+      "Visibility", "Preview", "Pageview", "RemoveRedEye" -> "preview"
+      "PictureAsPdf" -> "pdf"
+      "VideoFile", "Videocam", "Movie", "VideoLibrary", "MovieFilter" -> "video"
+      "AudioFile", "Audiotrack", "LibraryMusic", "MusicNote", "Headphones" -> "audio"
+      "DocumentScanner", "CameraAlt", "PhotoCamera", "Scanner" -> "camera"
+      "Image", "Photo", "PhotoLibrary", "Collections", "Wallpaper" -> "image"
+      "Home", "HomeWork" -> "home"
+      "FileDownload", "Download", "DownloadForOffline", "MoveToInbox", "Inbox" -> "downloads"
+      "Settings", "Tune", "Build", "Handyman", "Construction" -> "settings"
+      "Bolt", "MoreTime", "FlashOn", "ElectricBolt", "AutoFixHigh", "Terminal" -> "tools"
+      "Palette", "ColorLens", "Brush", "Style" -> "appearance"
+      "Description", "Article", "TextSnippet", "InsertDriveFile" -> "documents"
+      "ContentCopy", "CopyAll", "FileCopy" -> "copy"
+      "TextFields", "DriveFileRenameOutline", "Edit", "EditNote", "EditDocument" -> "edit"
+      "CreateNewFolder", "NoteAdd", "PostAdd", "NewReleases", "FiberNew" -> "new"
+      "Folder", "FolderOpen", "DriveFolderUpload", "FolderCopy", "FolderShared" -> "folder"
+      "Compress", "FolderZip", "Archive", "Unarchive", "Inventory2" -> "archive"
+      "Tab", "TabUnselected", "WebAsset", "ViewCarousel", "OpenInNew", "AddBox" -> "tabs"
+      "ViewWeek", "ViewColumn", "ViewSidebar", "VerticalSplit", "Splitscreen" -> "panes"
+      "Sort", "SortByAlpha", "FilterList", "SwapVert" -> "sort"
+      "Wifi", "Cloud", "CloudQueue", "Language", "Public", "TravelExplore" -> "network"
+      "Lan", "Router", "Dns", "Devices", "DesktopWindows" -> "remote"
+      "GridView", "ViewModule", "Dashboard" -> "grid"
+      "List", "FormatListBulleted", "ViewList" -> "list"
+      "Undo", "Restore", "RestorePage" -> "undo"
+      "Refresh", "Sync", "Cached", "RestartAlt" -> "refresh"
+      "Search", "FindInPage", "ManageSearch", "ContentPasteSearch" -> "search"
+      "PushPin" -> "pin"
+      "Delete", "DeleteForever", "DeleteOutline", "DeleteSweep" -> "trash"
+      "Info", "Help", "HelpOutline", "InfoOutline", "ContactSupport" -> "info"
+      "SelectAll", "Checklist", "DoneAll" -> "select"
+      else -> null
+    }
+    if (art != null) {
+      val icon = modifier.size(25.dp).alpha(tint.alpha).then(if (contentDescription == null) Modifier
+        else Modifier.semantics { this.contentDescription = contentDescription })
+      when (style) {
+        Style.Mobile65 -> Mobile65Icon(art, icon)
+        Style.S60 -> S60Icon(art, icon)
+        else -> BeIcon(art, icon)
+      }
+      return
+    }
+  }
   if (LocalXmb.current) {
     val art = when (imageVector.name.substringAfterLast('.')) {
       "PlayArrow" -> R.drawable.xmb_mp_play

@@ -44,6 +44,9 @@ internal fun consoleType(style: Style) = remember(style) {
     Style.Xbox -> consoleFont(0f, 505, 109f)
     Style.Holo -> consoleFont(0f, 385, 99f)
     Style.Win11 -> consoleFont(0f, 420, 98f)
+    Style.Beos -> consoleFont(0f, 480, 95f)
+    Style.Mobile65 -> consoleFont(0f, 450, 94f)
+    Style.S60 -> consoleFont(0f, 540, 85f)
     Style.Newton -> consoleFont(0f, 530, 93f)
     Style.Next -> consoleFont(0f, 450, 98f)
     Style.Win98 -> consoleFont(0f, 450, 90f)
@@ -80,6 +83,9 @@ internal fun consoleType(style: Style) = remember(style) {
 
 @Composable
 internal fun consoleColors(style: Style, dark: Boolean, black: Boolean): ColorScheme {
+  if (style == Style.Mobile65) return mobile65Colors(dark, black)
+  if (style == Style.S60) return s60Colors(dark, black)
+  if (style == Style.Beos) return beColors(dark, black)
   if (style == Style.Newton) return newtonColors(dark, black)
   if (style.classic) return classicColors(style, dark, black)
   val night = dark || style == Style.Vita
@@ -132,6 +138,9 @@ internal fun Style.radius() = when (this) {
   Style.Xbox -> 18.dp
   Style.Holo -> 0.dp
   Style.Win11 -> 8.dp
+  Style.Beos -> 0.dp
+  Style.Mobile65 -> 1.dp
+  Style.S60 -> 3.dp
   Style.Newton -> 4.dp
   Style.Next, Style.Win98, Style.Ps4, Style.Ipod -> 0.dp
   Style.Switch -> 4.dp
@@ -155,6 +164,9 @@ internal fun Style.trim() = when (this) {
   Style.Xbox -> Color(0xffa1fd2f)
   Style.Holo -> Color(0xff33b5e5)
   Style.Win11 -> Color(0xff1870c6)
+  Style.Beos -> Color(0xff245dad)
+  Style.Mobile65 -> Mobile65Blue
+  Style.S60 -> S60Blue
   Style.Newton -> NewtonPaper
   Style.Next -> Color(0xffd0d0d0)
   Style.Win98 -> Color(0xff000080)
@@ -217,7 +229,7 @@ private val glassy = Brush.verticalGradient(0f to Color(0xFF9395A1), .42f to Col
 internal fun Style.active() = when (this) {
   Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
-      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton -> classicSelection(this)
+      Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton, Style.Beos, Style.S60, Style.Mobile65 -> classicSelection(this)
   Style.Palm -> palmPress
   Style.Blades -> blade
   Style.Vita -> marine
@@ -326,6 +338,9 @@ internal fun BladeHeading(title: String, back: () -> Unit) {
 
 @Composable
 internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean): Modifier {
+  if (style == Style.Mobile65) return mobile65Key(pressed || active)
+  if (style == Style.S60) return s60Key(pressed || active)
+  if (style == Style.Beos) return beKey(pressed || active)
   if (style == Style.Newton) return newtonKey(pressed || active)
   val night = AquaNight
   val shape = RoundedCornerShape(style.radius())
@@ -356,6 +371,12 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
 @Composable
 internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
   val dark = AquaNight
+  if (style == Style.Mobile65) return mobile65Rule(title)
+  if (style == Style.S60) {
+    if (title || dark) return s60Rule(title)
+    return background(Brush.verticalGradient(listOf(Color.White, Color(0xffdfedff), Color(0xffb3d4fc))))
+  }
+  if (style == Style.Beos) return beBar(title)
   if (style == Style.Newton) return newtonRule(title)
   if (style == Style.Next) return classicBar(style, title, dark).stepEdge()
   if (style.classic) return classicBar(style, title, dark)
@@ -434,13 +455,17 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
   }
   if (style.classic) {
     val key = area.size(40.dp, 35.dp)
-    if (style == Style.Newton) {
+    if (style == Style.Beos) return Box(key, contentAlignment = Alignment.Center) { BeTool(label, active, content) }
+    if (style == Style.S60 || style == Style.Newton) {
       Box(key, contentAlignment = Alignment.Center) {
-        NewtonTool(label, active, content)
+        if (style == Style.Newton) NewtonTool(label, active, content)
+        else Box(Modifier.s60Key(down || selected), contentAlignment = Alignment.Center) {
+          CompositionLocalProvider(LocalContentColor provides ink, content = content)
+        }
       }
       return
     }
-    if (style == Style.Next) {
+    if (style == Style.Next || style == Style.Mobile65) {
       Box(key.consoleKey(style, down, selected), contentAlignment = Alignment.Center) {
         CompositionLocalProvider(LocalContentColor provides ink, content = content)
       }
@@ -519,6 +544,7 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
 
 @Composable
 internal fun ConsoleTitle(style: Style, modifier: Modifier, content: @Composable () -> Unit) {
+  if (style == Style.Beos) return Box(modifier) { BeTitle(content) }
   val vita = style == Style.Vita
   val ink = if (style.classic) style.headerInk() else if (style == Style.Blades || style == Style.Palm) Color.White else MaterialTheme.colorScheme.onSurface
   Box(modifier.fillMaxWidth().consoleBar(style, true).heightIn(min = if (vita) 42.dp else 39.dp),

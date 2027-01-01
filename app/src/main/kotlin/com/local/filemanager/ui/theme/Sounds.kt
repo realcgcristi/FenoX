@@ -237,7 +237,7 @@ internal class Sounds(private val view: View) : SoundEffect {
 internal fun InterfaceSounds(style: Style, enabled: Boolean, content: @Composable () -> Unit) {
   val view = LocalView.current
   val custom = style == Style.Xmb || style == Style.Metro || style == Style.Aero || style.console
-  val system = style == Style.Next || style == Style.Newton
+  val system = style == Style.Next || style == Style.Newton || style == Style.S60 || style == Style.Mobile65 || style == Style.Beos
   val player = remember(view, style, enabled) { if (custom && enabled && !system) Sounds(view) else null }
   DisposableEffect(player) {
     player?.load(style)

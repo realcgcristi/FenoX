@@ -250,6 +250,7 @@ internal fun SettingsContent(
         trailingContent = { SettingSwitch(compact) },
       ) { Text(stringResource(R.string.compact_mode)) }
     }
+    FileDisplay(prefs)
     Styles(when {
       glass -> Style.Glass
       dots -> Style.Dots
@@ -357,6 +358,26 @@ internal fun SettingsContent(
   }
 }
 
+@Composable
+internal fun FileDisplay(settings: SettingsStore) {
+  val height by settings.height.collectAsStateWithLifecycle()
+  val folders by settings.omissions.collectAsStateWithLifecycle()
+  Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+    Text(stringResource(R.string.row_height) + " (dp)", style = MaterialTheme.typography.titleSmall)
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+      for (value in listOf(0, 64, 80, 96)) com.local.filemanager.ui.theme.ScopeButton(height == value,
+        { settings.height(value) }, { Text(if (value == 0) stringResource(R.string.theme_system) else value.toString()) })
+    }
+    if (folders.isNotEmpty()) {
+      Text(stringResource(R.string.home_hidden), style = MaterialTheme.typography.titleSmall)
+      for (path in folders.sorted()) com.local.filemanager.ui.theme.PearlButton({ settings.omit(path, false) }) {
+        Text(stringResource(R.string.home_show, path), maxLines = 2,
+          overflow = androidx.compose.ui.text.style.TextOverflow.MiddleEllipsis)
+      }
+    }
+  }
+}
+
 internal val rowShape = RoundedCornerShape(20.dp)
 
 @Composable
@@ -439,6 +460,9 @@ internal val styles = listOf(
   Style.Unity to R.drawable.style_unity,
   Style.Next to R.drawable.style_next,
   Style.Newton to R.drawable.style_newton,
+  Style.Beos to R.drawable.style_beos,
+  Style.Mobile65 to R.drawable.style_mobile65,
+  Style.S60 to R.drawable.style_s60,
 )
 
 @Composable

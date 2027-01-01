@@ -276,44 +276,56 @@ private fun ShortcutList(shortcuts: Shortcuts) {
         val key = link.key
         val pins = section == R.string.home_pinned
         val hidden = section == R.string.home_hidden
-        Row(
+        androidx.compose.foundation.layout.BoxWithConstraints(
           Modifier.fillMaxWidth().animateItem().then(if (aqua) Modifier.background(stripe(index))
             else Modifier.crystal(RoundedCornerShape(18.dp))).padding(start = 12.dp),
-          verticalAlignment = Alignment.CenterVertically,
         ) {
-          if (aqua) AquaIcon(link.art(), Modifier.padding(end = 7.dp).size(28.dp))
-          Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-            Text(link.title, style = MaterialTheme.typography.bodyLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)
-            if (link.category == null) {
-              Text(link.detail, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+          @Composable fun androidx.compose.foundation.layout.RowScope.name() {
+            if (aqua) AquaIcon(link.art(), Modifier.padding(end = 7.dp).size(28.dp))
+            Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+              Text(link.title, style = MaterialTheme.typography.bodyLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)
+              if (link.category == null) {
+                Text(link.detail, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+              }
             }
           }
-          if (!hidden) {
-            if (links.size > 1) {
-              IconButton(enabled = index > 0, onClick = { shortcuts.move(section, key, links[index - 1].key) }) {
-                Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.home_up, link.title))
+          @Composable fun controls() {
+            if (!hidden) {
+              if (links.size > 1) {
+                IconButton(enabled = index > 0, onClick = { shortcuts.move(section, key, links[index - 1].key) }) {
+                  Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.home_up, link.title))
+                }
+                IconButton(enabled = index < links.lastIndex, onClick = { shortcuts.move(section, key, links[index + 1].key) }) {
+                  Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.home_down, link.title))
+                }
               }
-              IconButton(enabled = index < links.lastIndex, onClick = { shortcuts.move(section, key, links[index + 1].key) }) {
-                Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.home_down, link.title))
+              IconButton(onClick = {
+                shortcuts.save(layout.copy(pins = if (pins) layout.pins - key else layout.pins + key))
+              }) {
+                Icon(
+                  if (pins) Icons.Rounded.PushPin else Icons.Outlined.PushPin,
+                  stringResource(if (pins) R.string.home_unpin else R.string.home_pin, link.title),
+                )
               }
             }
             IconButton(onClick = {
-              shortcuts.save(layout.copy(pins = if (pins) layout.pins - key else layout.pins + key))
+              val hiddenKeys = if (hidden) layout.hidden - key else layout.hidden + key
+              shortcuts.save(layout.copy(pins = layout.pins - key, hidden = hiddenKeys))
             }) {
               Icon(
-                if (pins) Icons.Rounded.PushPin else Icons.Outlined.PushPin,
-                stringResource(if (pins) R.string.home_unpin else R.string.home_pin, link.title),
+                if (hidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
+                stringResource(if (hidden) R.string.home_show else R.string.home_hide, link.title),
               )
             }
           }
-          IconButton(onClick = {
-            val hiddenKeys = if (hidden) layout.hidden - key else layout.hidden + key
-            shortcuts.save(layout.copy(pins = layout.pins - key, hidden = hiddenKeys))
-          }) {
-            Icon(
-              if (hidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
-              stringResource(if (hidden) R.string.home_show else R.string.home_hide, link.title),
-            )
+          if (!hidden && maxWidth < 390.dp && links.size > 1) {
+            Column {
+              Row(Modifier.fillMaxWidth().padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) { name() }
+              Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { controls() }
+            }
+          } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            name()
+            controls()
           }
         }
       }

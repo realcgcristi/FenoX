@@ -66,6 +66,9 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
     Style.Switch -> Color(0xffebebeb)
     Style.Ps4 -> Color(0xff073e9e)
     Style.Ipod -> Color(0xffb7bcc1)
+    Style.Beos -> Color(0xff336698)
+    Style.Mobile65 -> Color(0xff12234d)
+    Style.S60 -> Color(0xff0752b6)
     Style.Newton -> Color(0xffc7d4a9)
     Style.Next -> Color(0xff777777)
     Style.Unity -> Color(0xff5a1640)
@@ -126,6 +129,33 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
       tile(14f, 5f, 70f, 46f, Color.Black.copy(.18f), 2f)
       tile(12f, 2f, 72f, 48f, Color(0xFF52617A), 1f)
       when (style) {
+        Style.Beos -> {
+          drawRect(color, origin, screen)
+          tile(57f, 4f, 25f, 7f, Color.LightGray)
+          tile(23f, 12f, 23f, 6f, Color(0xffffcc00))
+          tile(22f, 18f, 45f, 24f, ink)
+          tile(23f, 19f, 43f, 22f, Color.White)
+          tile(23f, 19f, 43f, 5f, Color.LightGray)
+          repeat(3) { i -> tile(26f + 12f * i, 28f, 8f, 6f, Color(0xff77a3ce)) }
+        }
+        Style.Mobile65 -> {
+          drawRect(color, origin, screen)
+          tile(13f, 3f, 70f, 6f, ink)
+          tile(16f, 5f, 6f, 3f, Color(0xff72ceff))
+          tile(13f, 21f, 70f, 9f, Color(0xff5485aa))
+          repeat(5) { i -> tile(20f, 11f + i * 7f, if (i == 2) 32f else 17f, 2f, Color.White) }
+          tile(13f, 43f, 70f, 6f, Color(0xff172546))
+        }
+        Style.S60 -> {
+          drawRect(color, origin, screen)
+          tile(14f, 10f, 68f, 32f, Color(0xffe6eefb))
+          repeat(9) { i ->
+            tile(24f + 20f * (i % 3), 13f + 10f * (i / 3), 8f, 6f,
+              if (i % 2 == 0) color else Color(0xffec8c1d), 1f)
+          }
+          tile(16f, 45f, 13f, 1.5f, Color.White)
+          tile(67f, 45f, 13f, 1.5f, Color.White)
+        }
         Style.Newton -> {
           drawRect(color, origin, screen)
           tile(13f, 3f, 70f, 5f, ink)

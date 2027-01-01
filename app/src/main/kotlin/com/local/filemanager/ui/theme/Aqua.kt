@@ -247,6 +247,9 @@ internal fun AquaWindow(
   properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
   content: @Composable ColumnScope.() -> Unit,
 ) {
+  if (LocalConsole.current == Style.Beos) return BeWindow(dismiss, title, actions, modifier, properties, content)
+  if (LocalConsole.current == Style.Mobile65) return Mobile65Window(dismiss, title, actions, modifier, properties, content)
+  if (LocalConsole.current == Style.S60) return S60Window(dismiss, title, actions, modifier, properties, content)
   Dialog(onDismissRequest = dismiss, properties = properties) {
     DialogBars()
     val scheme = MaterialTheme.colorScheme
@@ -392,6 +395,9 @@ internal val selection = Brush.verticalGradient(listOf(Color(0xFF437FCE), Color(
 
 @Composable
 internal fun AquaMenu(expanded: Boolean, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+  if (LocalConsole.current == Style.Beos) return BeMenu(expanded, dismiss, content)
+  if (LocalConsole.current == Style.Mobile65) return Mobile65Menu(expanded, dismiss, content)
+  if (LocalConsole.current == Style.S60) return S60Menu(expanded, dismiss, content)
   val colors = MaterialTheme.colorScheme
   if (LocalConsole.current == Style.Ipod) {
     if (expanded) Dialog(dismiss) {
@@ -433,6 +439,7 @@ internal fun AquaCheck(
 
 @Composable
 internal fun AquaMark(checked: Boolean, partial: Boolean = false) {
+  if (LocalConsole.current == Style.Beos) return BeMark(checked, partial)
   if (LocalConsole.current == Style.Newton) return NewtonMark(checked, partial)
   Box(Modifier.size(20.dp).bezel(active = checked || partial), contentAlignment = Alignment.Center) {
     if (partial) Spacer(Modifier.size(12.dp, 3.dp).background(Color.White, CircleShape))

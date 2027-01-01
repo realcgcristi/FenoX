@@ -55,6 +55,9 @@ open class MainActivity : FenoXActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    lifecycleScope.launch(Dispatchers.IO) {
+      com.local.filemanager.data.RenameLog.recover(com.local.filemanager.data.FileRepository(applicationContext))
+    }
     com.local.filemanager.ui.browser.watch(this)
     if (savedInstanceState == null && intent.action == "$packageName.shortcut") shortcut.value = intent
   }
@@ -74,6 +77,12 @@ open class MainActivity : FenoXActivity() {
 }
 
 abstract class FenoXActivity : ComponentActivity() {
+  override fun onTrimMemory(level: Int) {
+    super.onTrimMemory(level)
+    if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW)
+      com.local.filemanager.data.ThumbnailLoader.clear()
+  }
+
   @Composable
   protected abstract fun Content(settings: SettingsStore)
 
@@ -115,11 +124,16 @@ abstract class FenoXActivity : ComponentActivity() {
       SideEffect {
         val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme || style == Style.Xmb || style == Style.Vita || style.dim }
         val status = when {
-          style == Style.Newton || style == Style.Win98 || style == Style.Switch || style == Style.Win11 || style == Style.Platinum -> bars
+          style == Style.Beos || style == Style.Newton || style == Style.Win98 || style == Style.Switch || style == Style.Win11 || style == Style.Platinum -> bars
           style == Style.Palm || style.classic -> SystemBarStyle.dark(Color.TRANSPARENT)
           else -> bars
         }
-        enableEdgeToEdge(statusBarStyle = status, navigationBarStyle = bars)
+        val dark = darkTheme || style == Style.Xmb || style == Style.Vita || style.dim || style == Style.S60 || style == Style.Mobile65
+        val nav = if (dark) SystemBarStyle.dark(Color.TRANSPARENT)
+          else SystemBarStyle.light(Color.TRANSPARENT, 0x80141414.toInt())
+        enableEdgeToEdge(statusBarStyle = status, navigationBarStyle = nav)
+        if (Build.VERSION.SDK_INT >= 26)
+          androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = !dark
       }
 
       val wave by settings.wave.collectAsStateWithLifecycle()
@@ -140,7 +154,8 @@ abstract class FenoXActivity : ComponentActivity() {
           val type by settings.typeScale.collectAsStateWithLifecycle()
           val base = LocalDensity.current
           val scaled = Density(base.density, base.fontScale * (trial?.scale ?: type) / 100f)
-          CompositionLocalProvider(LocalTrial provides { trial = it }, LocalDensity provides scaled) {
+          CompositionLocalProvider(LocalTrial provides { trial = it }, LocalDensity provides scaled,
+            com.local.filemanager.ui.settings.LocalTrialActive provides (trial != null)) {
             InterfaceSounds(style, trial?.sound ?: enabled) {
               IpodFrame(style == Style.Ipod) {
                 Column(Modifier.fillMaxSize()) {

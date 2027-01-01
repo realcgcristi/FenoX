@@ -532,6 +532,7 @@ internal fun Ipod(
                 val selected = index == i
                 val ink = if (selected) Color.White else Color.Black
                 Row(Modifier.fillMaxWidth().then(if (selected) Modifier.background(classicSelection(Style.Ipod)) else Modifier)
+                  .onFocusChanged { if (it.isFocused) cursor = i }
                   .semantics { this.selected = selected }.clickable { cursor = i; row.run() }.heightIn(min = height).padding(horizontal = 7.dp),
                   verticalAlignment = Alignment.CenterVertically) {
                   Text(row.label, Modifier.weight(1f), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp,

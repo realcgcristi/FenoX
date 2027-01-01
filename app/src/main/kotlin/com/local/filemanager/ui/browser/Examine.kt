@@ -93,6 +93,7 @@ internal fun Examine(folder: File, close: () -> Unit) {
           val analyzer = StorageAnalyzer(app)
           val (rows, partial, skips) = scan(folder, false, analyzer::categoryFor) { work.status = it.toString() }
           val problems = linkedMapOf<StorageItem, Int>()
+          val selected = if (archives) rows.mapTo(hashSetOf()) { it.path } else emptySet<String>()
           var checked = 0
           var next = 0L
           val job = currentCoroutineContext()
@@ -116,6 +117,7 @@ internal fun Examine(folder: File, close: () -> Unit) {
               continue
             }
             val file = File(row.path)
+            if (archive && file.extension.equals("rar", true) && rarLeader(file).let { it != file && it.path in selected }) continue
             checked++
             try {
               if (archive) {

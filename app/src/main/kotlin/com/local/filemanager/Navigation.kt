@@ -35,6 +35,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -151,6 +153,15 @@ fun MainNavigation(settingsStore: SettingsStore) {
 @Composable
 private fun Destinations(settingsStore: SettingsStore) {
   val backStack = rememberNavBackStack(Home)
+  val previewing = com.local.filemanager.ui.settings.LocalTrialActive.current
+  var original by remember { mutableStateOf<List<androidx.navigation3.runtime.NavKey>?>(null) }
+  LaunchedEffect(previewing) {
+    if (!previewing) original?.let { pages ->
+      backStack.clear()
+      backStack.addAll(pages)
+      original = null
+    }
+  }
   val sounds = LocalSounds.current
   LaunchedEffect(backStack, sounds) {
     if (sounds == null) return@LaunchedEffect
@@ -221,6 +232,7 @@ private fun Destinations(settingsStore: SettingsStore) {
     }
   }
   LaunchedEffect(currentKey) {
+    if (previewing || original != null) return@LaunchedEffect
     val tab = backStack.filterIsInstance<Browser>().lastOrNull()
     if (settingsStore.privacy(tabs, tab != null && tabs.isPrivate(tab.tab))) {
       trail.forward.clear()
@@ -254,8 +266,11 @@ private fun Destinations(settingsStore: SettingsStore) {
   val aqua = LocalAqua.current
   val console = LocalConsole.current
   val channel = androidx.compose.runtime.saveable.rememberSaveable(console) { mutableStateOf<String?>(null) }
-  com.local.filemanager.ui.theme.Immersive(console != null && console != Style.Ipod && console != Style.Newton && currentKey == Home &&
-    console != Style.Ios6 && console != Style.Sense && console != Style.Holo && console != Style.TouchWiz)
+  com.local.filemanager.ui.theme.Immersive(when (console) {
+    Style.Beos, Style.S60, Style.Mobile65 -> currentKey !is VideoPlayer && currentKey !is PreviewFile && currentKey != ThemePhotos
+    null, Style.Ipod, Style.Newton, Style.Ios6, Style.Sense, Style.Holo, Style.TouchWiz -> false
+    else -> currentKey == Home
+  })
   if (console != null && !independent) {
     val music by settingsStore.music.collectAsStateWithLifecycle()
     val menu = currentKey == Home || currentKey == Settings
@@ -361,6 +376,9 @@ private fun Destinations(settingsStore: SettingsStore) {
   })
   val footer = showMiniPlayer || (!fullscreen && transfers.isNotEmpty()) || showClipboard
   val area = when {
+    console == Style.Mobile65 && !fullscreen -> Modifier.background(androidx.compose.ui.graphics.Color(0xff090d35)).displayCutoutPadding()
+    console == Style.S60 && !fullscreen -> Modifier.background(androidx.compose.ui.graphics.Color(0xff082359)).displayCutoutPadding()
+    console == Style.Beos && !fullscreen -> Modifier.background(com.local.filemanager.ui.theme.Be.sky).displayCutoutPadding()
     console == Style.Newton && !fullscreen -> Modifier.newtonFrame()
     console == Style.Palm && currentKey != Home && !fullscreen -> Modifier.palmFrame()
     else -> Modifier
@@ -428,8 +446,9 @@ private fun Destinations(settingsStore: SettingsStore) {
         com.local.filemanager.ui.analysis.LocalSmart provides { id -> backStack.add(Analysis(StoragePage.Search.name, id)) },
         com.local.filemanager.ui.analysis.LocalSearch provides { backStack.add(Analysis(StoragePage.Search.name, query = it)) },
         com.local.filemanager.ui.settings.LocalSample provides { page ->
+          if (original == null) original = backStack.toList()
           when (page) {
-            R.string.cat_downloads -> browse(downloads.path)
+            R.string.cat_downloads -> backStack.add(Browser(downloads.path))
             R.string.cat_images -> backStack.add(ThemePhotos)
             else -> goHome()
           }
@@ -677,7 +696,7 @@ private fun TransitionMode.screenTransition(
       Style.Win11 -> (slideInVertically(tween(205)) { if (back) -it / 12 else it / 10 } + fadeIn(tween(140))) togetherWith fadeOut(tween(90))
       Style.Xbox -> (scaleIn(tween(320), initialScale = if (back) 1.16f else .72f) + fadeIn(tween(260))) togetherWith
         (scaleOut(tween(210), targetScale = if (back) .85f else 1.18f) + fadeOut(tween(165)))
-      Style.Newton, Style.Next, Style.Win98, Style.Platinum, Style.Winamp -> fadeIn(tween(70)) togetherWith fadeOut(tween(45))
+      Style.Beos, Style.S60, Style.Mobile65, Style.Newton, Style.Next, Style.Win98, Style.Platinum, Style.Winamp -> fadeIn(tween(70)) togetherWith fadeOut(tween(45))
       Style.Sense -> (slideInVertically(tween(240)) { if (back) -it / 5 else it / 5 } + fadeIn(tween(190))) togetherWith
         (slideOutVertically(tween(175)) { if (back) it / 5 else -it / 5 } + fadeOut(tween(145)))
       Style.Walkman -> (slideInHorizontally(tween(160)) { sign * it } + fadeIn(tween(110))) togetherWith

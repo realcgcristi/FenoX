@@ -54,6 +54,7 @@ internal data class Trial(val style: Style, val mode: ThemeMode, val sound: Bool
   }
 }
 
+internal val LocalTrialActive = staticCompositionLocalOf { false }
 internal val LocalTrial = staticCompositionLocalOf<(Trial?) -> Unit> { {} }
 
 @Composable
