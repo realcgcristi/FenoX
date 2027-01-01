@@ -279,3 +279,86 @@ internal fun SavedServers(state: Connection) {
       dismissButton = { PearlButton({ confirm = null }) { Text(stringResource(R.string.delete_cancel)) } })
   }
 }
+
+private val services = mapOf("smb" to "_smb._tcp.", "sftp" to "_sftp-ssh._tcp.", "https" to "_webdavs._tcp.",
+  "ftp" to "_ftp._tcp.")
+
+@Suppress("DEPRECATION")
+@Composable
+internal fun Servers(scheme: String, select: (String) -> Unit) {
+  val type = services[scheme] ?: return
+  val context = LocalContext.current
+  val manager = remember(context) { context.getSystemService(NsdManager::class.java) } ?: return
+  var searching by remember(type) { mutableStateOf(false) }
+  var starting by remember(type) { mutableIntStateOf(0) }
+  val found = remember(type) { mutableStateMapOf<String, NsdServiceInfo>() }
+  var failed by remember(type) { mutableStateOf(false) }
+  var picking by remember(type) { mutableStateOf(false) }
+  val scope = rememberCoroutineScope()
+  var alive by remember(type) { mutableStateOf(false) }
+  DisposableEffect(type) {
+    alive = true
+    onDispose { alive = false }
+  }
+  if (searching) {
+    DisposableEffect(manager, type, starting) {
+      var active = true
+      val events = object : NsdManager.DiscoveryListener {
+        override fun onDiscoveryStarted(kind: String) = Unit
+        override fun onDiscoveryStopped(kind: String) = Unit
+        override fun onStopDiscoveryFailed(kind: String, error: Int) = Unit
+        override fun onStartDiscoveryFailed(kind: String, error: Int) {
+          scope.launch { if (active) { failed = true; searching = false } }
+        }
+        override fun onServiceFound(info: NsdServiceInfo) {
+          scope.launch { if (active && found.size < 64) found[info.serviceName] = info }
+        }
+        override fun onServiceLost(info: NsdServiceInfo) {
+          scope.launch { if (active) found.remove(info.serviceName) }
+        }
+      }
+      runCatching { manager.discoverServices(type, NsdManager.PROTOCOL_DNS_SD, events) }
+        .onFailure { failed = true; searching = false }
+      onDispose {
+        active = false
+        runCatching { manager.stopServiceDiscovery(events) }
+      }
+    }
+    LaunchedEffect(type, starting) { delay(12_000); searching = false }
+  }
+  PearlButton({
+    if (Build.VERSION.SDK_INT >= 37 &&
+      context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
+      failed = true
+    } else {
+      failed = false
+      if (!searching) { found.clear(); starting++ }
+      searching = !searching
+    }
+  }, enabled = !picking) {
+    Icon(Icons.Rounded.Router, null)
+    Text(stringResource(if (searching) R.string.delete_cancel else R.string.remote_nearby), Modifier.padding(start = 8.dp))
+  }
+  if (searching || picking) LoadingBar(Modifier.fillMaxWidth())
+  if (failed) Text(stringResource(R.string.remote_unreachable), color = MaterialTheme.colorScheme.error)
+  else if (!searching && starting > 0 && found.isEmpty()) Text(stringResource(R.string.search_no_match))
+  for ((name, service) in found.toSortedMap()) PearlButton({
+    searching = false
+    picking = true
+    val listener = object : NsdManager.ResolveListener {
+      override fun onResolveFailed(info: NsdServiceInfo, error: Int) {
+        scope.launch { if (alive) { picking = false; failed = true } }
+      }
+      override fun onServiceResolved(info: NsdServiceInfo) {
+        scope.launch {
+          if (!alive) return@launch
+          picking = false
+          val address = info.host?.hostAddress
+          if (info.port !in 1..65535 || address == null || '%' in address) failed = true
+          else select(URI(scheme, null, address, info.port, "/", null, null).toString())
+        }
+      }
+    }
+    runCatching { manager.resolveService(service, listener) }.onFailure { failed = true; picking = false }
+  }, enabled = !picking) { Text(name, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+}
