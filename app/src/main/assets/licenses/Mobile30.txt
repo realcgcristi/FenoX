@@ -1,0 +1,117 @@
+Galaxy S III GT-I9300 (Samsung Electronics, 2012-13)
+https://archive.org/details/s3apps
+The TouchWiz resources listed below are original bitmap assets from the 4.3
+system applications archived in s3apps.zip. Application code is not included.
+The clock uses original digit sprites and the sky and landscape artwork from
+the AccuWeather widget. The information displayed below the time is local
+storage usage, not a weather report.
+
+touch30_storage.png SecNoteMyFiles.apk/res/mipmap-xxhdpi/icon_myfiles.png
+touch30_downloads.png SecDownloadProviderUi.apk/res/mipmap-sw800dp-xxhdpi/ic_launcher_download.png
+touch30_pictures.png SecDownloadProviderUi.apk/res/drawable-sw359dp-xhdpi/download_pictures.png
+touch30_music.png MusicPlayerWT.apk/res/mipmap-xxhdpi/homescreen_icon_musicplayer.png
+touch30_movies.png SecVideoList.apk/res/mipmap-xxhdpi/video.png
+touch30_remote.png SecBrowser.apk/res/mipmap-xxhdpi/ic_launcher_browser.png
+touch30_recent.png MusicPlayerWT.apk/res/drawable-nodpi/mainmenu_icon_clock.png
+touch30_drawer.png SecLauncher2.apk/res/drawable-xhdpi/ic_allapps.png
+touch30_detail.png SecNoteMyFiles.apk/res/drawable-xhdpi/ic_menu_detail.png
+touch30_settings.png SecNoteMyFiles.apk/res/drawable-xhdpi/ic_menu_settings.png
+touch30_search.png SecNoteMyFiles.apk/res/drawable-xhdpi/ic_menu_search.png
+touch30_sort.png SecNoteMyFiles.apk/res/drawable-xhdpi/ic_menu_list_by.png
+touch30_share.png SecDownloadProviderUi.apk/res/drawable-sw359dp-xhdpi/ic_menu_share.png
+touch30_delete.png SecDownloadProviderUi.apk/res/drawable-sw359dp-xhdpi/ic_menu_delete.png
+touch30_create.png SecNoteMyFiles.apk/res/drawable-xhdpi/ic_menu_create.png
+touch30_copy.png SecNoteMyFiles.apk/res/drawable-xhdpi/ic_menu_copy.png
+touch30_folder.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_folder_personal_thumb.png
+touch30_drive.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_folder_device_storage_thumb.png
+touch30_sdcard.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_folder_sdcard_thumb.png
+touch30_usb.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_folder_usb_thumb.png
+touch30_smart.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_folder_shortcut.png
+touch30_file.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_file_etc_thumb.png
+touch30_text.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_file_txt_thumb.png
+touch30_pdf.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_file_pdf_thumb.png
+touch30_documents.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_file_doc_thumb.png
+touch30_apps.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_file_apk_thumb.png
+touch30_audio.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_file_mp3_thumb.png
+touch30_video.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_file_mp4_thumb.png
+touch30_note.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_file_snb_thumb.png
+touch30_tags.png SecBrowser.apk/res/mipmap-xhdpi/ic_launcher_shortcut_browser_bookmark.png
+touch30_network.png MusicPlayerWT.apk/res/drawable-xhdpi/ic_wifi_direct_storage.png
+touch30_grid.png SecNoteMyFiles.apk/res/drawable-xhdpi/ic_menu_view_by.png
+touch30_home.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_tab_home.png
+touch30_up.png SecNoteMyFiles.apk/res/drawable-xhdpi/myfiles_tab_up.png
+touch30_edit.png SecNoteMyFiles.apk/res/drawable-xhdpi/ic_menu_rename.png
+touch30_time_0.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_0.png
+touch30_time_1.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_1.png
+touch30_time_2.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_2.png
+touch30_time_3.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_3.png
+touch30_time_4.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_4.png
+touch30_time_5.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_5.png
+touch30_time_6.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_6.png
+touch30_time_7.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_7.png
+touch30_time_8.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_8.png
+touch30_time_9.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_9.png
+touch30_time_dot.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/time_dot.png
+touch30_land.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/weather_bg_sunny_day_land.png
+touch30_sky.jpg AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/weather_bg_sunny_day_sky.jpg
+touch30_weather_widget_emboss_day.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/weather_widget_emboss_day.png
+touch30_widget_btn_refresh.png AccuweatherWidget.apk/res/drawable-sw359dp-xhdpi/widget_btn_refresh.png
+
+touch30_dandelion.jpg is the original 1280 x 1280 Galaxy S III wallpaper.
+Dandelion gone to Seed, some Seeds Fly away. Copyright artpartner-images.
+https://sammyguru.com/samsung-wallpapers/galaxy-s3/
+https://cdn.sammyguru.com/gallery/galaxy-s3/galaxy-s3-wallpaper-01-original.jpg
+
+Samsung Galaxy S III UI sounds
+https://3.onj.me/phonetones/unzipped/Samsung/Galaxy-S3/ui/
+touch30_tap.ogg    TW_Touch.ogg
+touch30_open.ogg   TW_Unlock_Glass.ogg
+
+HTC Touch Diamond UI sounds
+https://3.onj.me/phonetones/unzipped/HTC/Touch-Diamond/
+sense30_tap.wav     bioscrollhit.wav
+sense30_scroll.wav  bioscrollscroll.wav
+sense30_open.wav    MenuPop.wav
+
+Android Open Source Project, Android 4.4.4 release 2
+https://android.googlesource.com/platform/
+Apache License 2.0, see Apache.txt
+holo30_wallpaper.jpg frameworks/base/core/res/res/drawable-nodpi/default_wallpaper.jpg
+holo30_tap.ogg frameworks/base/data/sounds/effects/Effect_Tick.ogg
+holo30_app_music.png packages/apps/Music/res/drawable-hdpi/app_music.png
+holo30_app_video.png packages/apps/Music/res/drawable-hdpi/app_video.png
+holo30_ic_allapps.png packages/apps/Launcher3/res/drawable-xxhdpi/ic_allapps.png
+holo30_ic_doc_apk.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_doc_apk.png
+holo30_ic_doc_generic_am.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_doc_generic_am.png
+holo30_ic_doc_text_am.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_doc_text_am.png
+holo30_ic_doc_pdf.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_doc_pdf.png
+holo30_ic_doc_image.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_doc_image.png
+holo30_ic_doc_audio_am.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_doc_audio_am.png
+holo30_ic_doc_video_am.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_doc_video_am.png
+holo30_ic_doc_compressed.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_doc_compressed.png
+holo30_ic_grid_folder.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_grid_folder.png
+holo30_ic_root_folder_am.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_root_folder_am.png
+holo30_ic_root_usb.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_root_usb.png
+holo30_ic_root_sdcard.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_root_sdcard.png
+holo30_ic_menu_delete.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_menu_delete.png
+holo30_ic_menu_new_folder_am.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_menu_new_folder_am.png
+holo30_ic_menu_sortby_am.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_menu_sortby_am.png
+holo30_ic_menu_view_grid.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_menu_view_grid.png
+holo30_ic_menu_view_list.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_menu_view_list.png
+holo30_ic_open_am.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_open_am.png
+holo30_ic_drawer_glyph.png frameworks/base/packages/DocumentsUI/res/drawable-xhdpi/ic_drawer_glyph.png
+holo30_ic_menu_refresh.png frameworks/base/core/res/res/drawable-xhdpi/ic_menu_refresh.png
+holo30_ic_menu_share_holo_dark.png frameworks/base/core/res/res/drawable-xhdpi/ic_menu_share_holo_dark.png
+holo30_ic_menu_search_holo_dark.png frameworks/base/core/res/res/drawable-xhdpi/ic_menu_search_holo_dark.png
+holo30_ic_home_search_normal_holo.png packages/apps/Launcher3/res/drawable-xxhdpi/ic_home_search_normal_holo.png
+holo30_ic_launcher_settings.png packages/apps/Settings/res/mipmap-xhdpi/ic_launcher_settings.png
+holo30_ic_launcher_gallery.png packages/apps/Gallery2/res/mipmap-xhdpi/ic_launcher_gallery.png
+holo30_ic_launcher_camera.png packages/apps/Gallery2/res/mipmap-xhdpi/ic_launcher_camera.png
+holo30_ic_launcher_browser.png packages/apps/Browser/res/mipmap-xhdpi/ic_launcher_browser.png
+holo30_ic_launcher_shortcut_browser_bookmark.png packages/apps/Browser/res/mipmap-xhdpi/ic_launcher_shortcut_browser_bookmark.png
+holo30_ic_launcher_alarmclock.png packages/apps/DeskClock/res/mipmap-xhdpi/ic_launcher_alarmclock.png
+holo30_ic_launcher_download.png packages/providers/DownloadProvider/ui/res/mipmap-xhdpi/ic_launcher_download.png
+holo30_ic_settings_storage.png packages/apps/Settings/res/drawable-xhdpi/ic_settings_storage.png
+holo30_ic_settings_data_usage.png packages/apps/Settings/res/drawable-xhdpi/ic_settings_data_usage.png
+holo30_ic_settings_wifi.png packages/apps/Settings/res/drawable-xhdpi/ic_settings_wifi.png
+holo30_ic_settings_sync.png packages/apps/Settings/res/drawable-xhdpi/ic_settings_sync.png
