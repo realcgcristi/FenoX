@@ -149,12 +149,15 @@ object AudioPlayback {
     if (tracks.isEmpty()) return
     if (!tracks.first().uri.startsWith("fenox-stream:")) Streams.releaseAudio()
     val index = startIndex.coerceIn(0, tracks.lastIndex)
-    init(appContext ?: return)
+    val context = appContext ?: return
+    init(context)
+    val queue = if (com.local.filemanager.data.SettingsStore.get(context).recording) tracks else
+      tracks.map { it.copy(attachment = true) }
     val c = controller
     if (c != null) {
-      startQueue(c, tracks, index)
+      startQueue(c, queue, index)
     } else {
-      pendingQueue = tracks to index
+      pendingQueue = queue to index
     }
   }
 

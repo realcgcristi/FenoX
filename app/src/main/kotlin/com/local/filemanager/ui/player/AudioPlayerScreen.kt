@@ -647,7 +647,8 @@ private fun Track(state: AudioPlaybackState) {
           .joinToString(" · "),
         style = type.bodyMedium,
         color = when (style) {
-          Style.Walkman, Style.Sense, Style.Tape, Style.Inbox, Style.Silica, Style.Garmin, Style.Gear, Style.Vim -> Color.White.copy(.88f)
+          Style.Walkman, Style.Sense, Style.Tape, Style.Inbox, Style.Silica, Style.Garmin, Style.Gear, Style.Vim,
+          Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> Color.White.copy(.88f)
           Style.Luna, Style.Ps2, Style.Palm, Style.Blades, Style.Beos, Style.S60, Style.Mobile65 -> Color(0xFFDEEBFF)
           Style.Metro -> MaterialTheme.colorScheme.primary
           Style.Aqua -> MaterialTheme.colorScheme.onSurface.copy(.84f)

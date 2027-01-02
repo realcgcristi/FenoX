@@ -64,6 +64,7 @@ internal fun ResumePlayback() {
   val memory = PlaybackMemory.get(LocalContext.current)
   val enabled by memory.enabled.collectAsStateWithLifecycle()
   MediaSetting(R.string.media_resume, enabled, memory::enable, R.string.media_resume_detail)
+  MovieHistory.Forget(LocalContext.current.applicationContext)
 }
 
 @Composable
