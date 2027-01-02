@@ -141,3 +141,123 @@ internal fun Pulley(
     Box(Modifier.fillMaxSize().offset { IntOffset(0, amount.roundToInt()) }.nestedScroll(drag)) { content() }
   }
 }
+
+@Composable
+internal fun Bundles(s: Places) {
+  val p = s.p
+  val show = LocalPanel.current
+  var pinned by rememberSaveable { mutableStateOf(false) }
+  var expanded by rememberSaveable { mutableIntStateOf(0) }
+  var batchKey by remember { mutableStateOf<String?>(null) }
+  val settings = SettingsStore.get(LocalContext.current)
+  val paused by settings.paused.collectAsState()
+  val review = s.access && !paused && settings.recording
+  val batches = inbox(review && !pinned)
+  val inbox = stringResource(R.string.download_inbox)
+  val decks = s.sections.filterKeys { it != R.string.glass_device }
+  BackHandler(pinned || expanded != 0 || batchKey != null) {
+    when { pinned -> pinned = false; batchKey != null -> batchKey = null; else -> expanded = 0 }
+  }
+  Column(Modifier.fillMaxSize()) {
+    Row(Modifier.fillMaxWidth().shadow(3.dp).background(p.bar).padding(horizontal = 4.dp).heightIn(min = 57.dp),
+      verticalAlignment = Alignment.CenterVertically) {
+      IconButton(s.menu) { Icon(Icons.Rounded.Menu, stringResource(R.string.menu), tint = Color.White) }
+      Text(if (pinned) stringResource(R.string.home_pinned) else "FenoX", Modifier.weight(1f).padding(start = 9.dp),
+        style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White)
+      IconToggleButton(pinned, { pinned = it }) {
+        Box(Modifier.size(40.dp, 30.dp).background(Color.White.copy(if (pinned) 1f else .24f), CircleShape),
+          contentAlignment = Alignment.Center) {
+          Icon(Icons.Rounded.PushPin, stringResource(R.string.home_pinned), Modifier.size(19.dp).rotate(if (pinned) 0f else 42f),
+            tint = if (pinned) p.accent else Color.White)
+        }
+      }
+      IconButton(s.desk.search.run) { Icon(Icons.Rounded.Search, s.desk.search.label, tint = Color.White) }
+    }
+    Box(Modifier.fillMaxSize()) {
+      LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 84.dp)) {
+        if (!pinned) {
+          item {
+            Section(s, R.string.glass_device)
+            Column(Modifier.fillMaxWidth().background(Color.White)) {
+              Place(s, s.desk.storage)
+              s.drives()
+            }
+          }
+          if (review) {
+            item {
+              Row(Modifier.fillMaxWidth().clickable { show { close -> Inbox(close) } }.heightIn(min = 48.dp)
+                .padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(inbox, Modifier.weight(1f), color = p.accent, style = MaterialTheme.typography.labelLarge)
+                Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp), tint = p.accent)
+              }
+            }
+            items(batches.orEmpty().take(5)) { batch ->
+              val first = batch.items.first()
+              val source = batch.source ?: stringResource(R.string.cat_downloads)
+              val name = if (batch.later) stringResource(R.string.workflow_later) + " · " + source else source
+              val id = first.path
+              val active = batchKey == id
+              Column(Modifier.fillMaxWidth().background(Color.White).clickable {
+                batchKey = if (active) null else id
+                expanded = 0
+              }.padding(horizontal = 15.dp, vertical = 13.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                  StudioIcon(Style.Inbox, if (batch.later) "later" else "inbox", Modifier.size(38.dp))
+                  Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                    Text(name, color = p.ink, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (!active) Text(first.name, color = p.ink.copy(.75f), maxLines = 1, style = MaterialTheme.typography.bodySmall, overflow = TextOverflow.MiddleEllipsis)
+                  }
+                  Text(batch.items.size.toString(), color = p.accent)
+                  Icon(if (active) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = p.accent)
+                }
+                if (active) {
+                  batch.items.take(4).forEach { item ->
+                    Row(Modifier.fillMaxWidth().padding(start = 18.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                      Thumbnail(item, Modifier.size(42.dp).clip(RoundedCornerShape(3.dp)))
+                      Text(item.name, Modifier.weight(1f).padding(horizontal = 10.dp), color = p.ink,
+                        style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+                    }
+                  }
+                  TextButton({ show { close -> Inbox(close, batch) } }, Modifier.align(Alignment.End)) {
+                    Text(inbox)
+                    Icon(Icons.Rounded.OpenInNew, null, Modifier.padding(start = 8.dp).size(18.dp))
+                  }
+                } else Row(Modifier.padding(start = 52.dp, top = 7.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                  batch.items.take(4).forEach { Thumbnail(it, Modifier.size(47.dp).clip(RoundedCornerShape(3.dp))) }
+                }
+              }
+              HorizontalDivider(color = p.page)
+            }
+          }
+        }
+        if (pinned && s.desk.pins.isEmpty()) item { Place(s, s.desk.customize, Modifier.background(Color.White)) }
+        decks.forEach { (section, links) ->
+          if (!pinned || section == R.string.home_pinned) {
+            val group = section != R.string.luna_folders && section != R.string.home_pinned
+            if (!group || expanded == section) {
+              item { Box(if (group) Modifier.clickable { expanded = 0 } else Modifier) { Section(s, section) } }
+              items(links) { item ->
+                Place(s, item, Modifier.background(Color.White)) {
+                  if (section == R.string.home_pinned) Icon(Icons.Rounded.PushPin, null, Modifier.size(18.dp), tint = p.accent)
+                }
+                HorizontalDivider(Modifier.padding(start = 68.dp), color = p.page)
+              }
+            } else item {
+              val bundle = DeskItem(stringResource(section), links.first().picture, links.joinToString(", ") { it.label }) {
+                batchKey = null
+                expanded = section
+              }
+              Place(s, bundle, Modifier.background(Color.White), hold = null) { Text(links.size.toString(), color = p.accent) }
+              HorizontalDivider(color = p.page)
+            }
+          }
+        }
+      }
+      Box(Modifier.align(Alignment.BottomEnd).padding(17.dp).size(56.dp).shadow(6.dp, CircleShape)
+        .background(Color(0xffdb4437), CircleShape).clip(CircleShape).clickable(role = Role.Button, onClick = s.palette),
+        contentAlignment = Alignment.Center) {
+        Icon(Icons.Rounded.Add, stringResource(R.string.home_actions), tint = Color.White)
+      }
+    }
+  }
+}
