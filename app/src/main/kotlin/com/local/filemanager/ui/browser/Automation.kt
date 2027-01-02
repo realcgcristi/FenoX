@@ -36,10 +36,15 @@ import org.json.JSONObject
 
 internal data class Routine(
   val id: String, val source: String, val ext: String, val prefix: String, val hours: Int,
-  val action: Action, val preset: String,
+  val action: Action, val preset: String, val paused: Boolean = false,
 ) {
   fun json() = JSONObject().put("source", source).put("ext", ext).put("prefix", prefix).put("hours", hours)
-    .put("action", action.json()).put("preset", preset).toString()
+    .put("paused", paused).put("action", action.json()).put("preset", preset).toString()
+
+  fun hidden(app: Context): Boolean {
+    val settings = SettingsStore.get(app)
+    return settings.omitted(source) || settings.omitted(action.path) || "/." in source || "/." in action.path
+  }
 
   fun allows(other: Routine) = source != other.action.path && other.source != action.path
 }
@@ -58,7 +63,7 @@ internal class Routines(private val app: Context) {
     runCatching {
       val row = JSONObject(value as String)
       Routine(id, row.getString("source"), row.getString("ext"), row.getString("prefix"), row.getInt("hours"),
-        Action.read(row.getJSONObject("action")), row.getString("preset"))
+        Action.read(row.getJSONObject("action")), row.getString("preset"), row.optBoolean("paused"))
     }.getOrNull()
   }.sortedBy { it.source }
 
@@ -72,6 +77,7 @@ internal class Routines(private val app: Context) {
   private fun validate(rule: Routine) {
     val folder = File(rule.source)
     val destination = File(rule.action.path)
+    check(!rule.hidden(app))
     check(folder != root && folder.available(root) && destination.available(root) && folder != destination)
     check(!rule.action.move && rule.hours in setOf(-1, 0, 1, 24))
     check(list().filterNot { it.id == rule.id }.all(rule::allows))
@@ -79,19 +85,30 @@ internal class Routines(private val app: Context) {
   }
 
   suspend fun save(rule: Routine) = mutex.withLock {
-    validate(rule)
+    val previous = list().find { it.id == rule.id }
+    if (!rule.paused || previous?.copy(paused = true) != rule) validate(rule)
+    val changed = previous != null && previous.copy(paused = rule.paused, hours = rule.hours) != rule
     check(prefs.edit().putString(rule.id, rule.json()).commit())
     try {
-      if (rule.hours != 0) {
+      if (rule.hours != 0 && !rule.paused) {
         val minutes = if (rule.hours < 0) 15L else rule.hours * 60L
         val request = PeriodicWorkRequestBuilder<AutomationWorker>(minutes, TimeUnit.MINUTES)
           .setInputData(workDataOf("id" to rule.id))
           .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).setRequiresStorageNotLow(true).build())
           .build()
         work.enqueueUniquePeriodicWork(name(rule.id), ExistingPeriodicWorkPolicy.UPDATE, request).result.get()
-        if (rule.hours < 0) watch(app)
+      } else work.cancelUniqueWork(name(rule.id)).result.get()
+      work.cancelUniqueWork("arrival.${rule.id}").result.get()
+      if (changed) {
+        app.revoke(rule.id)
+        results.edit().remove(rule.id).apply()
+        ledger(rule.id).edit().clear().apply()
       }
-    } catch (e: Exception) { prefs.edit().remove(rule.id).commit(); throw e }
+      watch(app)
+    } catch (e: Exception) {
+      prefs.edit().putString(rule.id, previous?.json()).commit()
+      throw e
+    }
   }
 
   suspend fun remove(rule: Routine) {
@@ -110,14 +127,15 @@ internal class Routines(private val app: Context) {
     validate(rule)
     val types = rule.ext.split(',', ' ').map { it.trim().trimStart('.').lowercase() }.filter { it.isNotBlank() }.toSet()
     val cutoff = System.currentTimeMillis() - 60_000
-    val known = ledger(rule.id)
+    val known = ledger(rule.id).takeIf { list().any { it.copy(paused = rule.paused, hours = rule.hours) == rule } }
+    val settings = SettingsStore.get(app)
     return checkNotNull(File(rule.source).listFiles()).mapNotNull { file ->
       currentCoroutineContext().ensureActive()
-      if (file.name.startsWith('.') || !file.name.startsWith(rule.prefix, true) ||
+      if (settings.omitted(file.path) || file.name.startsWith('.') || !file.name.startsWith(rule.prefix, true) ||
         types.isNotEmpty() && file.extension.lowercase() !in types ||
         rule.action.format != null && (!viewable(file.name) || file.name.endsWith(".pdf", true))) return@mapNotNull null
       val stat = tagged(file.path) ?: return@mapNotNull null
-      if (file.lastModified() > cutoff || known.getString(file.name, null) == stat.stamp()) return@mapNotNull null
+      if (file.lastModified() > cutoff || known?.getString(file.name, null) == stat.stamp()) return@mapNotNull null
       FileEntry(file.name, file.path, false, stat.st_size, file.lastModified())
     }.sortedBy { it.name }
   }
@@ -125,6 +143,7 @@ internal class Routines(private val app: Context) {
   suspend fun run(id: String, ticket: String? = null) = mutex.withLock {
     if (ticket != null && app.grants.getString(id, null) != ticket) return@withLock
     val rule = list().find { it.id == id } ?: return@withLock
+    if (rule.paused || rule.hidden(app)) return@withLock
     var done = 0
     var failed = 0
     try {
@@ -168,8 +187,10 @@ internal fun Automations(initial: String?, close: () -> Unit) {
     }
   }
   var revision by remember { mutableIntStateOf(0) }
-  val saved = remember(revision) { repo.list() }
-  var draft by remember { mutableStateOf<Routine?>(null) }
+  val settings = SettingsStore.get(app)
+  val omissions by settings.omissions.collectAsState()
+  val saved = remember(revision, omissions) { repo.list() }
+  var draft by remember(omissions) { mutableStateOf<Routine?>(null) }
   var picker by remember { mutableIntStateOf(0) }
   var preview by remember(draft) { mutableStateOf<List<FileEntry>?>(null) }
   var job by remember { mutableStateOf<Job?>(null) }
@@ -207,11 +228,23 @@ internal fun Automations(initial: String?, close: () -> Unit) {
       }
       for (item in saved) {
         HorizontalDivider()
-        Text(item.source + " → " + item.action.path, Modifier.padding(12.dp))
+        val blocked = item.hidden(app)
+        Text(if (blocked) stringResource(R.string.backup_skip) else item.source + " → " + item.action.path, Modifier.padding(12.dp))
+        if (item.paused || blocked) Detail(stringResource(R.string.transfer_paused))
+        if (!blocked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+          IconButton({ draft = item }) { Icon(Icons.Rounded.Edit, stringResource(R.string.rule_edit)) }
+          IconButton({ draft = item.copy(id = UUID.randomUUID().toString(), paused = false) }) {
+            Icon(Icons.Rounded.ContentCopy, stringResource(R.string.action_copy))
+          }
+          IconButton({ run { repo.save(item.copy(paused = !item.paused)) } }) {
+            Icon(if (item.paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
+              stringResource(if (item.paused) R.string.transfer_resume else R.string.player_pause))
+          }
+        }
         val interval = stringResource(when (item.hours) { -1 -> R.string.sync_auto; 1 -> R.string.sync_hourly; 24 -> R.string.sync_daily; else -> R.string.sync_manual })
-        Detail(listOf(interval, item.preset, item.prefix, item.ext, repo.status(item.id)).filter { it.isNotEmpty() }.joinToString(" · "))
+        if (!blocked) Detail(listOf(interval, item.preset, item.prefix, item.ext, repo.status(item.id)).filter { it.isNotEmpty() }.joinToString(" · "))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-          TextButton({ run { repo.run(item.id) } }, Modifier.weight(1f)) { Text(stringResource(R.string.automation_run)) }
+          TextButton({ run { repo.run(item.id) } }, Modifier.weight(1f), enabled = !blocked && !item.paused) { Text(stringResource(R.string.automation_run)) }
           if (app.grants.contains(item.id)) IconButton({
             app.revoke(item.id)
             revision++
@@ -241,7 +274,7 @@ internal fun Automations(initial: String?, close: () -> Unit) {
         for ((hours, label) in listOf(0 to R.string.sync_manual, -1 to R.string.sync_auto, 1 to R.string.sync_hourly, 24 to R.string.sync_daily))
           FilterChip(rule.hours == hours, { draft = rule.copy(hours = hours) }, { Text(stringResource(label)) })
       }
-      if (rule.source == root || !rule.allows(rule) || saved.any { !rule.allows(it) }) {
+      if (rule.source == root || !rule.allows(rule) || saved.any { it.id != rule.id && !rule.allows(it) }) {
         Detail(stringResource(R.string.automation_conflict))
       } else {
         Option(R.string.automation_preview, Icons.Rounded.Preview) { run { preview = repo.review(rule) } }

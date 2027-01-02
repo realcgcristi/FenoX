@@ -31,6 +31,7 @@ private const val blurb = locale + "extra.BLURB"
 private const val shortcut = "android.intent.action.CREATE_SHORTCUT"
 private const val token = "fenox.ticket"
 private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+private val observed = mutableMapOf<String, Routine>()
 private val observers = mutableMapOf<String, FileObserver>()
 
 internal val Context.grants get() = getSharedPreferences("routine_triggers", Context.MODE_PRIVATE)
@@ -76,7 +77,7 @@ class RoutinePicker : FenoXActivity() {
   }
 
   private fun approve(rule: Routine) {
-    if (rule !in Routines(applicationContext).list()) return finish()
+    if (rule.paused || rule.hidden(applicationContext) || rule !in Routines(applicationContext).list()) return finish()
     val key = grants.getString(rule.id, null) ?: UUID.randomUUID().toString()
     if (!grants.edit().putString(rule.id, key).commit()) return finish()
     val title = listOf(rule.preset, File(rule.source).name, "→", File(rule.action.path).name)
@@ -94,7 +95,7 @@ class RoutinePicker : FenoXActivity() {
   @Composable
   override fun Content(settings: SettingsStore) {
     if (isFinishing || intent.action !in setOf(edit, shortcut)) return
-    val rules = remember { Routines(applicationContext).list() }
+    val rules = remember { Routines(applicationContext).list().filterNot { it.paused || it.hidden(applicationContext) } }
     var selected by remember { mutableStateOf<Routine?>(null) }
     val item = selected
     BrowserSheet(stringResource(R.string.automation), ::finish) {
@@ -122,9 +123,12 @@ internal fun watch(context: Context) {
   val app = context.applicationContext
   scope.launch {
     synchronized(observers) {
-      val rules = runCatching { Routines(app).list() }.getOrNull()?.filter { it.hours == -1 }
+      val rules = runCatching { Routines(app).list() }.getOrNull()?.filter { it.hours == -1 && !it.paused && !it.hidden(app) }
         ?.associateBy { it.id } ?: return@synchronized
-      for (id in observers.keys - rules.keys) observers.remove(id)?.stopWatching()
+      for (id in observers.keys.toList()) if (observed[id] != rules[id]) {
+        observers.remove(id)?.stopWatching()
+        observed.remove(id)
+      }
       for ((id, rule) in rules) if (id !in observers) {
         val observer = object : FileObserver(rule.source, FileObserver.CLOSE_WRITE or FileObserver.MOVED_TO) {
           private var pending: Job? = null
@@ -145,7 +149,7 @@ internal fun watch(context: Context) {
             }
           }
         }
-        runCatching { observer.startWatching(); observers[id] = observer }
+        runCatching { observer.startWatching(); observers[id] = observer; observed[id] = rule }
       }
     }
   }
