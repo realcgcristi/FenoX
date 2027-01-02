@@ -52,7 +52,7 @@ def apk(path):
                 ("vocabulary", "assets/words."), ("assets", "assets/"), ("code", "classes"),
                 ("resources", "res/"), ("resources", "resources.arsc"),
             ) if name.startswith(prefix)), "other")
-            groups["audio" if name.endswith(".flac") else group] += entry.compress_size
+            groups["audio" if name.endswith((".flac", ".ogg")) else group] += entry.compress_size
             if entry.filename.startswith("lib/") and entry.filename.endswith(".so"):
                 _, abi, name = entry.filename.split("/")
                 if name in libraries[abi] or not entry.file_size:
