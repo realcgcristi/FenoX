@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.local.filemanager.R
+import com.local.filemanager.data.Style
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.ui.theme.*
 
@@ -70,7 +71,7 @@ internal enum class Pick(override val title: Int, override val icon: ImageVector
   Path(R.string.copy_path, Icons.Rounded.Link),
 }
 
-private val Context.preferences get() = getSharedPreferences("selection_toolbar", Context.MODE_PRIVATE)
+internal val Context.preferences get() = getSharedPreferences("selection_toolbar", Context.MODE_PRIVATE)
 
 @Composable
 internal fun picks(): List<Pick> {
@@ -118,7 +119,12 @@ internal fun slots(selection: Boolean): Int {
     LocalAero.current -> (width - 24) / 48
     else -> (width - 40) / 56
   }
-  return (count.toInt() - if (selection && !LocalMetro.current) 1 else 0).coerceAtLeast(1)
+  val reserved = when {
+    !selection || LocalMetro.current -> 0
+    LocalConsole.current == Style.Gear -> 2
+    else -> 1
+  }
+  return (count.toInt() - reserved).coerceAtLeast(1)
 }
 
 @Composable
@@ -260,7 +266,8 @@ internal fun Toolbar(
 @Composable
 internal fun CustomizeToolbar(settings: SettingsStore, dismiss: () -> Unit) {
   val prefs = LocalContext.current.preferences
-  var selection by rememberSaveable { mutableStateOf(false) }
+  val fixed = LocalConsole.current in listOf(Style.S60, Style.Newton, Style.Mobile65)
+  var selection by rememberSaveable(fixed) { mutableStateOf(fixed) }
   BrowserSheet(stringResource(R.string.toolbar), dismiss) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       FilterChip(selected = !selection, onClick = { selection = false },

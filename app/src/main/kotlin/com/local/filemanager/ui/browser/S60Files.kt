@@ -86,7 +86,7 @@ internal fun S60Tools(
   state: BrowserUiState, list: LazyGridState, writable: Boolean, open: (String) -> Unit,
   home: () -> Unit, settings: () -> Unit, search: () -> Unit, commands: () -> Unit, undo: () -> Unit,
   grid: () -> Unit, create: (Boolean) -> Unit, select: () -> Unit, tools: () -> Unit, panes: () -> Unit,
-  sort: () -> Unit, more: () -> Unit, back: () -> Unit,
+  sort: () -> Unit, more: () -> Unit, back: () -> Unit, preferred: List<DeskItem>,
 ) {
   val show = LocalPanel.current
   val tabs = LocalTabs.current
@@ -115,7 +115,7 @@ internal fun S60Tools(
     DeskItem(stringResource(R.string.more_options), "more", run = more),
   )
   Box(Modifier.fillMaxWidth().background(Color(0xff052865)).navigationBarsPadding()) {
-    S60Softkeys(R.string.s60_options, { show { close -> S60Options(entries, close, menu) } }, R.string.player_back, back) {
+    S60Softkeys(R.string.s60_options, { show { close -> S60Options((preferred + entries).distinctBy { it.label }, close, menu) } }, R.string.player_back, back) {
       Box(Modifier.size(58.dp, 50.dp).clickable(role = Role.Button, onClick = search)
         .semantics { contentDescription = find }, contentAlignment = Alignment.Center) {
         S60Icon("search", Modifier.size(36.dp))

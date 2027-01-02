@@ -62,7 +62,7 @@ internal fun NewtonTools(
   state: BrowserUiState, list: LazyGridState, writable: Boolean, open: (String) -> Unit,
   home: () -> Unit, settings: () -> Unit, search: () -> Unit, commands: () -> Unit, undo: () -> Unit,
   grid: () -> Unit, create: (Boolean) -> Unit, select: () -> Unit, tools: () -> Unit, panes: () -> Unit,
-  sort: () -> Unit, more: () -> Unit,
+  sort: () -> Unit, more: () -> Unit, preferred: List<DeskItem>,
 ) {
   val show = LocalPanel.current
   val tabs = LocalTabs.current
@@ -95,7 +95,7 @@ internal fun NewtonTools(
       NewtonKey(R.string.more_options, "route", more)
     }
     NewtonDock(names = sort, dates = LocalOpened.current,
-      extras = { show { close -> NewtonDrawer(R.string.newton_extras, extras, close) } },
+      extras = { show { close -> NewtonDrawer(R.string.newton_extras, (preferred + extras).distinctBy { it.label }, close) } },
       undo = undo, find = search, assist = commands, overview = grid,
       page = { step -> scope.launch { list.scrollBy(step * list.layoutInfo.viewportSize.height * .85f) } })
   }

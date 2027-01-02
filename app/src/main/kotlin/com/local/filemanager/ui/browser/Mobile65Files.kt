@@ -118,7 +118,7 @@ internal fun Mobile65Tools(
   state: BrowserUiState, list: LazyGridState, writable: Boolean, open: (String) -> Unit,
   home: () -> Unit, settings: () -> Unit, search: () -> Unit, commands: () -> Unit, undo: () -> Unit,
   grid: () -> Unit, create: (Boolean) -> Unit, select: () -> Unit, tools: () -> Unit, panes: () -> Unit,
-  sort: () -> Unit, more: () -> Unit, back: () -> Unit,
+  sort: () -> Unit, more: () -> Unit, back: () -> Unit, preferred: List<DeskItem>,
 ) {
   val show = LocalPanel.current
   val tabs = LocalTabs.current
@@ -131,6 +131,8 @@ internal fun Mobile65Tools(
       Mobile65Menu(expanded, { expanded = false }) {
         @Composable
         fun command(label: Int, picture: String, action: () -> Unit) {
+          val name = stringResource(label)
+          if (preferred.any { it.label == name }) return
           MenuEntry({ Text(stringResource(label)) }, { expanded = false; action() },
             leadingIcon = { Mobile65Icon(picture, Modifier.size(24.dp)) })
         }
@@ -170,6 +172,10 @@ internal fun Mobile65Tools(
             command(R.string.more_options, "more", more)
           }
           else -> {
+            preferred.forEach { item ->
+              MenuEntry({ Text(item.label) }, { expanded = false; item.run() },
+                leadingIcon = { Mobile65Icon(item.picture, Modifier.size(24.dp)) })
+            }
             if (writable) {
               command(R.string.new_folder, "folder") { create(true) }
               command(R.string.new_file, "file") { create(false) }
