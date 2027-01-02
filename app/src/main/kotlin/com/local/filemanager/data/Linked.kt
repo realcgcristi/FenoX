@@ -113,7 +113,7 @@ internal fun Location.listing(context: Context, hidden: Boolean = true): Listing
       require(entries.distinctBy { it.name }.size == entries.size)
       Listing(path.lastOrNull() ?: client.address, entries.map {
         LinkedItem(it.name, it.directory, it.size, it.modified, remote = it)
-      }, writable && client.streams)
+      }, writable && client.streams && !client.readonly)
     }
   }
   return listing.copy(items = listing.items.filter { hidden || !it.name.startsWith('.') }

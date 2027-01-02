@@ -98,17 +98,24 @@ internal suspend fun twins(root: File, base: File, progress: (String) -> Unit): 
     .map { group -> group.map { it.dir } }
 }
 
-internal fun makeTemplate(context: Context, parent: File, name: String, body: String): File {
+internal fun makeTemplate(context: Context, parent: File, name: String, body: String,
+  contents: Map<String, String> = emptyMap()): File {
   val root = FileRepository(context).root
   require(parent.ordinary(root) && parent.isDirectory && FileOperations.isValidName(name))
   val target = File(parent, name)
   require(target.ordinary(root) && !target.exists() && !TransferService.inUse(target.path))
   val entries = templatePaths(body)
+  val created = java.time.LocalDate.now().toString()
+  fun expand(text: String) = text.replace("{date}", created).replace("{name}", name)
+  val expanded = templatePaths(entries.joinToString("\n") { expand(it) })
+  check(expanded.size == entries.size)
+  val owned = mutableMapOf<File, String?>()
+  var budget = 128L * 1024 * 1024
   val staging = File(parent, ".fenox-" + java.util.UUID.randomUUID())
   val made = mutableListOf<File>()
   check(staging.mkdir())
   try {
-    for (entry in entries) {
+    for ((index, entry) in expanded.withIndex()) {
       val file = File(staging, entry)
       val folder = if (entry.endsWith('/')) file else checkNotNull(file.parentFile)
       var ancestor = staging
@@ -117,14 +124,39 @@ internal fun makeTemplate(context: Context, parent: File, name: String, body: St
         check(ancestor.canonicalFile == ancestor)
         if (ancestor !in made) { check(ancestor.mkdir()); made.add(ancestor) }
       }
-      if (file != folder) { check(file.createNewFile()); made.add(file) }
+      if (file != folder) {
+        check(file.createNewFile())
+        owned[file] = stamp(file.path, true)
+        made.add(file)
+        val spec = contents[entries[index]] ?: continue
+        val source = if (spec.startsWith("uri:")) {
+          val uri = android.net.Uri.parse(spec.drop(4))
+          require(uri.scheme == "content")
+          checkNotNull(context.contentResolver.openInputStream(uri))
+        } else expand(spec.removePrefix("text:")).byteInputStream()
+        source.use { input ->
+          file.outputStream().use { output ->
+            val bytes = ByteArray(65536)
+            while (true) {
+              val n = input.read(bytes)
+              if (n < 0) break
+              budget -= n
+              check(n > 0 && budget >= 0)
+              output.write(bytes, 0, n)
+            }
+            output.fd.sync()
+          }
+        }
+        check(stamp(file.path, true) == owned[file])
+      }
     }
     Trash.transfer(staging, target, true) { parent.ordinary(root) && staging.canonicalFile == staging }
   } catch (e: Exception) {
-    for (item in made.asReversed()) if (item.canonicalFile == item && (item.isDirectory || item.length() == 0L)) item.delete()
+    for (item in made.asReversed()) if (item.canonicalFile == item && (item.isDirectory || owned[item] != null && stamp(item.path, true) == owned[item])) item.delete()
     staging.delete()
     throw e
   }
+  FileRepository(context).notifyFilesChanged(expanded.filterNot { it.endsWith('/') }.map { File(target, it).path })
   TransferService.changed()
   return target
 }

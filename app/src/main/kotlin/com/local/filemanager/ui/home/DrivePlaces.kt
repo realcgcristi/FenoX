@@ -484,7 +484,7 @@ internal fun LocationPicker(
         Column {
           state.message?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
           if (state.busy) LoadingBar(Modifier.fillMaxWidth()) else Login(state, workspace = true,
-            storage = backup || reconnect?.address?.startsWith("cloud:", true) == false) {
+            storage = backup) {
             open(it, it.folder.lastPathSegment.orEmpty())
           }
         }

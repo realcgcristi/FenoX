@@ -33,6 +33,11 @@ internal fun Workspaces(tabs: Tabs, settings: SettingsStore) {
   var name by rememberSaveable { mutableStateOf("") }
   var remove by remember { mutableStateOf<String?>(null) }
   var replace by remember { mutableStateOf<String?>(null) }
+  var offline by remember { mutableStateOf<Map<String, String?>?>(null) }
+  offline?.let { paths ->
+    Offline(paths) { offline = null }
+    return
+  }
   fun persist() {
     saved = spaces.toString()
     settings.workspaces = saved
@@ -84,6 +89,10 @@ internal fun Workspaces(tabs: Tabs, settings: SettingsStore) {
           }) { tabs.apply(item) { Shelves.activate(app, key, item.optBoolean("shelf")) } }
         }
         val linked = item.optBoolean("shelf")
+        ToolButton({
+          val included = if (linked) Shelves.read(app, Shelves.key(key)) else emptyMap()
+          offline = visible.associateWith { null as String? } + included.filterNot { settings.omitted(it.key) }
+        }) { Icon(Icons.Rounded.OfflinePin, stringResource(R.string.offline_check) + " · " + key) }
         ToolButton({
           item.put("shelf", !linked)
           if (Shelves.current(app) == key) Shelves.activate(app, key, !linked)
