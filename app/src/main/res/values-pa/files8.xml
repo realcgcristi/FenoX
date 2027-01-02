@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">ਇਸ ਫੋਲਡਰ ਅਤੇ ਇਸ ਦੇ ਸਬਫੋਲਡਰਾਂ ਵਿੱਚ ਸਿਰਫ਼ ਆਈਕਨ ਦਿਖਾਓ</string>
+  <string name="relative_paths">ਸਾਪੇਖ ਪਾਥ</string>
+  <string name="paste_file">ਫ਼ਾਈਲ ਵਜੋਂ ਪੇਸਟ ਕਰੋ</string>
+  <string name="template_note">ਸ਼ੁਰੂਆਤੀ ਲਿਖਤ</string>
+  <string name="linked_panes">ਪੈਨਲ ਜੋੜੋ</string>
+  <string name="unlinked_panes">ਪੈਨਲ ਵੱਖ ਕਰੋ</string>
+  <string name="compare_zip">ਫੋਲਡਰ ਨਾਲ ਤੁਲਨਾ ਕਰੋ</string>
+  <string name="offline_check">ਆਫ਼ਲਾਈਨ ਪਹੁੰਚ ਜਾਂਚੋ</string>
+  <string name="mark_seen">ਵੇਖਿਆ ਹੋਇਆ ਚਿੰਨ੍ਹਿਤ ਕਰੋ</string>
+  <string name="literal_query">ਫ਼ਾਈਲ ਦਾ ਹੂਬਹੂ ਨਾਮ</string>
+  <string name="affected_links">ਪ੍ਰਭਾਵਿਤ ਲਿੰਕ</string>
+  <string name="patch_invalid">ਬਾਈਨਰੀ ਫ਼ਾਈਲਾਂ, ਵੱਡੀਆਂ ਤਬਦੀਲੀਆਂ ਜਾਂ Git ਖੋਲ੍ਹਣ ਤੋਂ ਬਾਅਦ ਕੀਤੇ ਬਦਲਾਅ ਜਾਂਚੋ</string>
+  <string name="offline_stale">ਆਫ਼ਲਾਈਨ ਕਾਪੀ ਪੁਰਾਣੀ ਹੋ ਸਕਦੀ ਹੈ</string>
+  <string name="no_sidecar">ਕੋਈ ਬਾਹਰੀ ਸਬਟਾਈਟਲ ਨਹੀਂ ਮਿਲੇ</string>
+  <string name="offline_limited">ਸਕੈਨ ਦੀ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ। ਘੱਟ ਫ਼ਾਈਲਾਂ ਚੁਣੋ</string>
+  <string name="drive_uncertain">ਡਰਾਈਵ ਦਾ ਫਾਰਮੈਟ ਅਣਜਾਣ ਹੈ। ਸੁਰੱਖਿਆ ਲਈ FAT32 ਦੀਆਂ ਸੀਮਾਵਾਂ ਦਿਖਾਈਆਂ ਹਨ</string>
+  <string name="skip_conflicts">ਅਸੰਗਤ ਨਾਮ ਅਤੇ ਫ਼ਾਈਲਾਂ ਛੱਡੋ</string>
+  <string name="same_length">ਆਕਾਰ ਇੱਕੋ ਹੈ, ਸਮੱਗਰੀ ਨਹੀਂ ਜਾਂਚੀ ਗਈ</string>
+  <string name="compare_bytes">ਫ਼ਾਈਲਾਂ ਦੀ ਸਮੱਗਰੀ ਦੀ ਤੁਲਨਾ ਕਰੋ</string>
+  <string name="zip_locked">ਪਹਿਲਾਂ ਪਾਸਵਰਡ ਨਾਲ ਲੌਕ ਕੀਤੀ ZIP ਖੋਲ੍ਹੋ</string>
+  <string name="zip_limits">ਹਰ ਫ਼ਾਈਲ ਵਿੱਚ 32 MiB ਅਤੇ ਕੁੱਲ 1 GiB ਤੱਕ ਦੀ ਸਮੱਗਰੀ ਜਾਂਚੀ ਜਾਂਦੀ ਹੈ</string>
+</resources>

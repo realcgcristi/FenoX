@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Ainult ikoonid selles kaustas ja alamkaustades</string>
+  <string name="relative_paths">Suhtelised teed</string>
+  <string name="paste_file">Kleebi failina</string>
+  <string name="template_note">Algtekst</string>
+  <string name="linked_panes">Seo paanid</string>
+  <string name="unlinked_panes">Eralda paanid</string>
+  <string name="compare_zip">Võrdle kaustaga</string>
+  <string name="offline_check">Kontrolli võrguühenduseta juurdepääsu</string>
+  <string name="mark_seen">Märgi vaadatuks</string>
+  <string name="literal_query">Täpne failinimi</string>
+  <string name="affected_links">Mõjutatud lingid</string>
+  <string name="patch_invalid">Kontrolli binaarfaile, suuri muudatusi või muudatusi pärast Giti avamist</string>
+  <string name="offline_stale">Võrguühenduseta koopia võib olla aegunud</string>
+  <string name="no_sidecar">Väliseid subtiitreid ei leitud</string>
+  <string name="offline_limited">Skannimispiir käes. Vali vähem faile</string>
+  <string name="drive_uncertain">Draivi vorming on teadmata. Ohutuse huvides kuvatakse FAT32 piirangud</string>
+  <string name="skip_conflicts">Jäta sobimatud nimed ja failid vahele</string>
+  <string name="same_length">Sama suurus, sisu kontrollimata</string>
+  <string name="compare_bytes">Võrdle failide sisu</string>
+  <string name="zip_locked">Ava esmalt lukustatud ZIP parooliga</string>
+  <string name="zip_limits">Sisu kontrollitakse kuni 32 MiB faili kohta ja kokku 1 GiB</string>
+</resources>

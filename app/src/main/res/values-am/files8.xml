@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">በዚህ አቃፊ እና በንዑስ አቃፊዎቹ ውስጥ አዶዎችን ብቻ አሳይ</string>
+  <string name="relative_paths">አንጻራዊ ዱካዎች</string>
+  <string name="paste_file">እንደ ፋይል ለጥፍ</string>
+  <string name="template_note">መነሻ ጽሑፍ</string>
+  <string name="linked_panes">ፓነሎቹን አገናኝ</string>
+  <string name="unlinked_panes">ፓነሎቹን ለይ</string>
+  <string name="compare_zip">ከአቃፊ ጋር አወዳድር</string>
+  <string name="offline_check">ከመስመር ውጭ መድረስ እንደሚቻል አረጋግጥ</string>
+  <string name="mark_seen">እንደታየ ምልክት አድርግ</string>
+  <string name="literal_query">ትክክለኛው የፋይል ስም</string>
+  <string name="affected_links">የሚነኩ አገናኞች</string>
+  <string name="patch_invalid">ሁለትዮሽ ፋይሎች፣ ትልልቅ ለውጦች ወይም Git ከተከፈተ በኋላ የተደረጉ አርትዖቶች እንዳሉ ያረጋግጡ</string>
+  <string name="offline_stale">ከመስመር ውጭ ያለው ቅጂ ያረጀ ሊሆን ይችላል</string>
+  <string name="no_sidecar">ውጫዊ የትርጉም ጽሑፎች አልተገኙም</string>
+  <string name="offline_limited">የፍተሻ ገደቡ ላይ ቆሟል። ያነሱ ፋይሎችን ይምረጡ</string>
+  <string name="drive_uncertain">የድራይቩ ቅርጸት አይታወቅም። ለጥንቃቄ የFAT32 ገደቦች ይታያሉ</string>
+  <string name="skip_conflicts">የማይጣጣሙ ስሞችን እና ፋይሎችን ዝለል</string>
+  <string name="same_length">መጠኑ እኩል ነው፣ ይዘቱ አልተፈተሸም</string>
+  <string name="compare_bytes">የፋይሎችን ይዘት አወዳድር</string>
+  <string name="zip_locked">መጀመሪያ የተቆለፈውን ZIP በይለፍ ቃሉ ይክፈቱ</string>
+  <string name="zip_limits">በእያንዳንዱ ፋይል እስከ 32 MiB እና በአጠቃላይ እስከ 1 GiB ይዘት ይፈተሻል</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">فقط نمادها در این پوشه و زیرپوشه‌ها</string>
+  <string name="relative_paths">مسیرهای نسبی</string>
+  <string name="paste_file">جای‌گذاری به شکل پرونده</string>
+  <string name="template_note">متن آغازین</string>
+  <string name="linked_panes">پیوند پنل‌ها</string>
+  <string name="unlinked_panes">قطع پیوند پنل‌ها</string>
+  <string name="compare_zip">مقایسه با پوشه</string>
+  <string name="offline_check">بررسی دسترسی آفلاین</string>
+  <string name="mark_seen">علامت‌گذاری به‌عنوان دیده‌شده</string>
+  <string name="literal_query">نام دقیق پرونده</string>
+  <string name="affected_links">پیوندهای تحت تأثیر</string>
+  <string name="patch_invalid">پرونده‌های دودویی، تغییرات بزرگ یا ویرایش‌های پس از باز کردن Git را بررسی کنید</string>
+  <string name="offline_stale">ممکن است رونوشت آفلاین قدیمی باشد</string>
+  <string name="no_sidecar">زیرنویس خارجی یافت نشد</string>
+  <string name="offline_limited">بررسی به سقف رسید. پرونده‌های کمتری انتخاب کنید</string>
+  <string name="drive_uncertain">قالب درایو ناشناخته است. برای احتیاط محدودیت‌های FAT32 نشان داده می‌شود</string>
+  <string name="skip_conflicts">رد شدن از نام‌ها و پرونده‌های ناسازگار</string>
+  <string name="same_length">اندازه یکسان، محتوا بررسی نشده</string>
+  <string name="compare_bytes">مقایسهٔ محتوای پرونده‌ها</string>
+  <string name="zip_locked">ابتدا ZIP قفل‌شده را با گذرواژه‌اش باز کنید</string>
+  <string name="zip_limits">بررسی حداکثر 32 MiB برای هر پرونده و 1 GiB در مجموع</string>
+</resources>

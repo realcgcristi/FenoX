@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Ikonoak soilik karpeta honetan eta azpikarpetetan</string>
+  <string name="relative_paths">Bide erlatiboak</string>
+  <string name="paste_file">Itsatsi fitxategi gisa</string>
+  <string name="template_note">Hasierako testua</string>
+  <string name="linked_panes">Lotu panelak</string>
+  <string name="unlinked_panes">Deslotu panelak</string>
+  <string name="compare_zip">Alderatu karpetarekin</string>
+  <string name="offline_check">Egiaztatu konexiorik gabeko sarbidea</string>
+  <string name="mark_seen">Markatu ikusi gisa</string>
+  <string name="literal_query">Fitxategi-izen literala</string>
+  <string name="affected_links">Eragindako estekak</string>
+  <string name="patch_invalid">Egiaztatu fitxategi bitarrak, aldaketa handiak edo Git ireki ondoko edizioak dauden</string>
+  <string name="offline_stale">Konexiorik gabeko kopia zaharkituta egon daiteke</string>
+  <string name="no_sidecar">Ez da kanpoko azpititulurik aurkitu</string>
+  <string name="offline_limited">Eskaneatze-mugara iritsi da. Aukeratu fitxategi gutxiago</string>
+  <string name="drive_uncertain">Unitatearen formatua ezezaguna da. Segurtasunagatik FAT32ren mugak erakusten dira</string>
+  <string name="skip_conflicts">Saltatu izen eta fitxategi bateraezinak</string>
+  <string name="same_length">Tamaina bera, edukia egiaztatu gabe</string>
+  <string name="compare_bytes">Alderatu fitxategien edukia</string>
+  <string name="zip_locked">Ireki lehenik ZIP babestua pasahitzarekin</string>
+  <string name="zip_limits">Gehienez 32 MiB fitxategiko eta 1 GiB guztira egiaztatzen dira</string>
+</resources>

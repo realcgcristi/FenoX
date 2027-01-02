@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">ສະແດງແຕ່ໄອຄອນໃນໂຟນເດີນີ້ ແລະ ໂຟນເດີຍ່ອຍ</string>
+  <string name="relative_paths">ເສັ້ນທາງສຳພັນ</string>
+  <string name="paste_file">ວາງເປັນໄຟລ໌</string>
+  <string name="template_note">ຂໍ້ຄວາມເລີ່ມຕົ້ນ</string>
+  <string name="linked_panes">ເຊື່ອມແຜງ</string>
+  <string name="unlinked_panes">ຍົກເລີກການເຊື່ອມແຜງ</string>
+  <string name="compare_zip">ທຽບກັບໂຟນເດີ</string>
+  <string name="offline_check">ກວດການເຂົ້າເຖິງອອບລາຍ</string>
+  <string name="mark_seen">ໝາຍວ່າເບິ່ງແລ້ວ</string>
+  <string name="literal_query">ຊື່ໄຟລ໌ຕາມຕົວອັກສອນ</string>
+  <string name="affected_links">ລິ້ງທີ່ຖືກກະທົບ</string>
+  <string name="patch_invalid">ກວດໄຟລ໌ໄບນາຣີ, ການປ່ຽນແປງໃຫຍ່ ຫຼື ການແກ້ໄຂຫຼັງເປີດ Git</string>
+  <string name="offline_stale">ສຳເນົາອອບລາຍອາດເກົ່າແລ້ວ</string>
+  <string name="no_sidecar">ບໍ່ພົບຄຳບັນຍາຍພາຍນອກ</string>
+  <string name="offline_limited">ຮອດຂີດຈຳກັດສະແກນ. ເລືອກໄຟລ໌ໜ້ອຍລົງ</string>
+  <string name="drive_uncertain">ບໍ່ຮູ້ຮູບແບບໄດຣຟ໌. ສະແດງຂີດຈຳກັດ FAT32 ເພື່ອຄວາມປອດໄພ</string>
+  <string name="skip_conflicts">ຂ້າມຊື່ ແລະ ໄຟລ໌ທີ່ບໍ່ຮອງຮັບ</string>
+  <string name="same_length">ຂະໜາດເທົ່າກັນ ຍັງບໍ່ກວດເນື້ອຫາ</string>
+  <string name="compare_bytes">ທຽບເນື້ອຫາໄຟລ໌</string>
+  <string name="zip_locked">ເປີດ ZIP ທີ່ລັອກດ້ວຍລະຫັດຜ່ານກ່ອນ</string>
+  <string name="zip_limits">ກວດເຖິງ 32 MiB ຕໍ່ໄຟລ໌ ແລະ ລວມ 1 GiB</string>
+</resources>

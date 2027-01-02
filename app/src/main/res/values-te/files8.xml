@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">ఈ ఫోల్డర్‌లో, దీని సబ్‌ఫోల్డర్‌లలో చిహ్నాలను మాత్రమే చూపు</string>
+  <string name="relative_paths">సాపేక్ష మార్గాలు</string>
+  <string name="paste_file">ఫైల్‌గా అతికించు</string>
+  <string name="template_note">ప్రారంభ వచనం</string>
+  <string name="linked_panes">ప్యానెల్‌లను లింక్ చేయి</string>
+  <string name="unlinked_panes">ప్యానెల్‌ల లింక్ తీసివేయి</string>
+  <string name="compare_zip">ఫోల్డర్‌తో సరిపోల్చు</string>
+  <string name="offline_check">ఆఫ్‌లైన్ యాక్సెస్ తనిఖీ చేయి</string>
+  <string name="mark_seen">చూసినట్లు గుర్తు పెట్టు</string>
+  <string name="literal_query">ఫైల్ పేరు యథాతథంగా</string>
+  <string name="affected_links">ప్రభావిత లింక్‌లు</string>
+  <string name="patch_invalid">బైనరీ ఫైల్‌లు, పెద్ద మార్పులు లేదా Git తెరిచిన తర్వాత చేసిన సవరణలు ఉన్నాయేమో తనిఖీ చేయండి</string>
+  <string name="offline_stale">ఆఫ్‌లైన్ కాపీ పాతది కావచ్చు</string>
+  <string name="no_sidecar">బాహ్య సబ్‌టైటిల్‌లు కనిపించలేదు</string>
+  <string name="offline_limited">స్కాన్ పరిమితిని చేరుకుంది. తక్కువ ఫైల్‌లను ఎంచుకోండి</string>
+  <string name="drive_uncertain">డ్రైవ్ ఫార్మాట్ తెలియదు. భద్రత కోసం FAT32 పరిమితులు చూపుతున్నాం</string>
+  <string name="skip_conflicts">సరిపోని పేర్లు, ఫైల్‌లను దాటవేయి</string>
+  <string name="same_length">పరిమాణం ఒకటే, కంటెంట్‌ను తనిఖీ చేయలేదు</string>
+  <string name="compare_bytes">ఫైల్‌ల కంటెంట్‌ను సరిపోల్చు</string>
+  <string name="zip_locked">ముందుగా పాస్‌వర్డ్‌తో లాక్ చేసిన ZIP ఫైల్‌ను తెరవండి</string>
+  <string name="zip_limits">ఒక్కో ఫైల్‌కు 32 MiB వరకు, మొత్తం 1 GiB వరకు కంటెంట్‌ను తనిఖీ చేస్తాం</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">此文件夹及其子文件夹中仅显示图标</string>
+  <string name="relative_paths">相对路径</string>
+  <string name="paste_file">粘贴为文件</string>
+  <string name="template_note">初始文本</string>
+  <string name="linked_panes">关联窗格</string>
+  <string name="unlinked_panes">取消关联窗格</string>
+  <string name="compare_zip">与文件夹比较</string>
+  <string name="offline_check">检查离线访问</string>
+  <string name="mark_seen">标为已查看</string>
+  <string name="literal_query">按原样匹配文件名</string>
+  <string name="affected_links">受影响的链接</string>
+  <string name="patch_invalid">请检查是否有二进制文件、大量更改或打开 Git 后的修改</string>
+  <string name="offline_stale">离线副本可能已过期</string>
+  <string name="no_sidecar">未找到外挂字幕</string>
+  <string name="offline_limited">已达扫描上限。请减少所选文件</string>
+  <string name="drive_uncertain">驱动器格式未知。为安全起见，显示 FAT32 的限制</string>
+  <string name="skip_conflicts">跳过不兼容的名称和文件</string>
+  <string name="same_length">大小相同，未检查内容</string>
+  <string name="compare_bytes">比较文件内容</string>
+  <string name="zip_locked">请先使用密码打开加密的 ZIP 文件</string>
+  <string name="zip_limits">每个文件最多检查 32 MiB，总计最多 1 GiB</string>
+</resources>

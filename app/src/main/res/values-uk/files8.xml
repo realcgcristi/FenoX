@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Лише значки в цій папці та її підпапках</string>
+  <string name="relative_paths">Відносні шляхи</string>
+  <string name="paste_file">Вставити як файл</string>
+  <string name="template_note">Початковий текст</string>
+  <string name="linked_panes">Зв’язати панелі</string>
+  <string name="unlinked_panes">Роз’єднати панелі</string>
+  <string name="compare_zip">Порівняти з папкою</string>
+  <string name="offline_check">Перевірити доступ офлайн</string>
+  <string name="mark_seen">Позначити як переглянуте</string>
+  <string name="literal_query">Точне ім’я файлу</string>
+  <string name="affected_links">Пов’язані посилання</string>
+  <string name="patch_invalid">Перевірте наявність двійкових файлів, значних змін або правок після відкриття Git</string>
+  <string name="offline_stale">Копія офлайн може бути застарілою</string>
+  <string name="no_sidecar">Зовнішніх субтитрів не знайдено</string>
+  <string name="offline_limited">Досягнуто межі перевірки. Виберіть менше файлів</string>
+  <string name="drive_uncertain">Формат диска невідомий. Для безпеки показано обмеження FAT32</string>
+  <string name="skip_conflicts">Пропустити несумісні імена й файли</string>
+  <string name="same_length">Однаковий розмір, вміст не перевірено</string>
+  <string name="compare_bytes">Порівняти вміст файлів</string>
+  <string name="zip_locked">Спершу відкрийте захищений ZIP за допомогою пароля</string>
+  <string name="zip_limits">Перевіряється до 32 MiB на файл і 1 GiB загалом</string>
+</resources>

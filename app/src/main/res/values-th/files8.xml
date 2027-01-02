@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">แสดงเฉพาะไอคอนในโฟลเดอร์นี้และโฟลเดอร์ย่อย</string>
+  <string name="relative_paths">เส้นทางสัมพัทธ์</string>
+  <string name="paste_file">วางเป็นไฟล์</string>
+  <string name="template_note">ข้อความเริ่มต้น</string>
+  <string name="linked_panes">เชื่อมบานหน้าต่าง</string>
+  <string name="unlinked_panes">เลิกเชื่อมบานหน้าต่าง</string>
+  <string name="compare_zip">เปรียบเทียบกับโฟลเดอร์</string>
+  <string name="offline_check">ตรวจการเข้าถึงออฟไลน์</string>
+  <string name="mark_seen">ทำเครื่องหมายว่าดูแล้ว</string>
+  <string name="literal_query">ชื่อไฟล์ตามตัวอักษร</string>
+  <string name="affected_links">ลิงก์ที่ได้รับผล</string>
+  <string name="patch_invalid">ตรวจหาไฟล์ไบนารี การเปลี่ยนแปลงขนาดใหญ่ หรือการแก้ไขหลังเปิด Git</string>
+  <string name="offline_stale">สำเนาออฟไลน์อาจล้าสมัย</string>
+  <string name="no_sidecar">ไม่พบคำบรรยายภายนอก</string>
+  <string name="offline_limited">ถึงขีดจำกัดการสแกนแล้ว โปรดเลือกไฟล์ให้น้อยลง</string>
+  <string name="drive_uncertain">ไม่ทราบรูปแบบไดรฟ์ จึงแสดงขีดจำกัด FAT32 เพื่อความปลอดภัย</string>
+  <string name="skip_conflicts">ข้ามชื่อและไฟล์ที่ไม่รองรับ</string>
+  <string name="same_length">ขนาดเท่ากัน ยังไม่ได้ตรวจเนื้อหา</string>
+  <string name="compare_bytes">เปรียบเทียบเนื้อหาไฟล์</string>
+  <string name="zip_locked">เปิด ZIP ที่ล็อกไว้ด้วยรหัสผ่านก่อน</string>
+  <string name="zip_limits">ตรวจเนื้อหาสูงสุด 32 MiB ต่อไฟล์และรวม 1 GiB</string>
+</resources>

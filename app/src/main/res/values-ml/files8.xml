@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">ഈ ഫോൾഡറിലും അതിന്റെ ഉപഫോൾഡറുകളിലും ഐക്കണുകൾ മാത്രം കാണിക്കുക</string>
+  <string name="relative_paths">ആപേക്ഷിക പാതകൾ</string>
+  <string name="paste_file">ഫയലായി ഒട്ടിക്കുക</string>
+  <string name="template_note">തുടക്കത്തിലെ വാചകം</string>
+  <string name="linked_panes">പാനലുകൾ ബന്ധിപ്പിക്കുക</string>
+  <string name="unlinked_panes">പാനലുകൾ വേർപെടുത്തുക</string>
+  <string name="compare_zip">ഫോൾഡറുമായി താരതമ്യം ചെയ്യുക</string>
+  <string name="offline_check">ഓഫ്‌ലൈൻ ആക്‌സസ് പരിശോധിക്കുക</string>
+  <string name="mark_seen">കണ്ടതായി അടയാളപ്പെടുത്തുക</string>
+  <string name="literal_query">ഫയലിന്റെ പേര് അതേപടി</string>
+  <string name="affected_links">ബാധിക്കുന്ന ലിങ്കുകൾ</string>
+  <string name="patch_invalid">ബൈനറി ഫയലുകൾ, വലിയ മാറ്റങ്ങൾ അല്ലെങ്കിൽ Git തുറന്ന ശേഷം വരുത്തിയ തിരുത്തലുകൾ ഉണ്ടോ എന്ന് പരിശോധിക്കുക</string>
+  <string name="offline_stale">ഓഫ്‌ലൈൻ പകർപ്പ് പഴയതായിരിക്കാം</string>
+  <string name="no_sidecar">ബാഹ്യ സബ്‌ടൈറ്റിലുകൾ കണ്ടെത്തിയില്ല</string>
+  <string name="offline_limited">സ്കാൻ പരിധിയിലെത്തി. കുറച്ച് ഫയലുകൾ തിരഞ്ഞെടുക്കുക</string>
+  <string name="drive_uncertain">ഡ്രൈവിന്റെ ഫോർമാറ്റ് അറിയില്ല. സുരക്ഷയ്ക്കായി FAT32 പരിധികൾ കാണിക്കുന്നു</string>
+  <string name="skip_conflicts">പൊരുത്തപ്പെടാത്ത പേരുകളും ഫയലുകളും ഒഴിവാക്കുക</string>
+  <string name="same_length">വലുപ്പം ഒരുപോലെ, ഉള്ളടക്കം പരിശോധിച്ചിട്ടില്ല</string>
+  <string name="compare_bytes">ഫയലുകളുടെ ഉള്ളടക്കം താരതമ്യം ചെയ്യുക</string>
+  <string name="zip_locked">ആദ്യം പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോക്ക് ചെയ്ത ZIP തുറക്കുക</string>
+  <string name="zip_limits">ഓരോ ഫയലിലും 32 MiB വരെയും മൊത്തം 1 GiB വരെയും ഉള്ളടക്കം പരിശോധിക്കും</string>
+</resources>

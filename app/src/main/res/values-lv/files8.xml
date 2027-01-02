@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Tikai ikonas šajā mapē un apakšmapēs</string>
+  <string name="relative_paths">Relatīvie ceļi</string>
+  <string name="paste_file">Ielīmēt kā failu</string>
+  <string name="template_note">Sākuma teksts</string>
+  <string name="linked_panes">Saistīt rūtis</string>
+  <string name="unlinked_panes">Atsaistīt rūtis</string>
+  <string name="compare_zip">Salīdzināt ar mapi</string>
+  <string name="offline_check">Pārbaudīt piekļuvi bezsaistē</string>
+  <string name="mark_seen">Atzīmēt kā skatītu</string>
+  <string name="literal_query">Precīzs faila nosaukums</string>
+  <string name="affected_links">Ietekmētās saites</string>
+  <string name="patch_invalid">Pārbaudiet bināros failus, lielas izmaiņas vai labojumus kopš Git atvēršanas</string>
+  <string name="offline_stale">Bezsaistes kopija var būt novecojusi</string>
+  <string name="no_sidecar">Ārējie subtitri nav atrasti</string>
+  <string name="offline_limited">Sasniegts pārbaudes limits. Izvēlieties mazāk failu</string>
+  <string name="drive_uncertain">Nezināms diska formāts. Drošībai parādīti FAT32 ierobežojumi</string>
+  <string name="skip_conflicts">Izlaist nesaderīgus nosaukumus un failus</string>
+  <string name="same_length">Vienāds lielums, saturs nav pārbaudīts</string>
+  <string name="compare_bytes">Salīdzināt failu saturu</string>
+  <string name="zip_locked">Vispirms ar paroli atveriet slēgto ZIP failu</string>
+  <string name="zip_limits">Pārbaude aptver līdz 32 MiB vienā failā un 1 GiB kopā</string>
+</resources>

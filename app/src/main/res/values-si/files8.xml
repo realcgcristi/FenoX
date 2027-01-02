@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">මෙම ෆෝල්ඩරයේ සහ එහි උප ෆෝල්ඩරවල අයිකන පමණක් පෙන්වන්න</string>
+  <string name="relative_paths">සාපේක්ෂ මාර්ග</string>
+  <string name="paste_file">ගොනුවක් ලෙස අලවන්න</string>
+  <string name="template_note">ආරම්භක පෙළ</string>
+  <string name="linked_panes">කවුළු සම්බන්ධ කරන්න</string>
+  <string name="unlinked_panes">කවුළු වෙන් කරන්න</string>
+  <string name="compare_zip">ෆෝල්ඩරය සමඟ සසඳන්න</string>
+  <string name="offline_check">නොබැඳි ප්‍රවේශය පරීක්ෂා කරන්න</string>
+  <string name="mark_seen">බැලූ ලෙස ලකුණු කරන්න</string>
+  <string name="literal_query">ගොනුවේ හරියටම ඇති නම</string>
+  <string name="affected_links">බලපෑමට ලක්වන සබැඳි</string>
+  <string name="patch_invalid">ද්විමය ගොනු, විශාල වෙනස්කම් හෝ Git විවෘත කළ පසු කළ සංස්කරණ පරීක්ෂා කරන්න</string>
+  <string name="offline_stale">නොබැඳි පිටපත යල් පැන තිබිය හැක</string>
+  <string name="no_sidecar">බාහිර උපසිරැසි හමු නොවීය</string>
+  <string name="offline_limited">ස්කෑන් සීමාවට ළඟා විය. අඩු ගොනු ගණනක් තෝරන්න</string>
+  <string name="drive_uncertain">ධාවකයේ ආකෘතිය නොදනී. ආරක්ෂාව සඳහා FAT32 සීමා පෙන්වයි</string>
+  <string name="skip_conflicts">නොගැළපෙන නම් සහ ගොනු මඟ හරින්න</string>
+  <string name="same_length">ප්‍රමාණය සමානයි, අන්තර්ගතය පරීක්ෂා කර නැත</string>
+  <string name="compare_bytes">ගොනු අන්තර්ගතය සසඳන්න</string>
+  <string name="zip_locked">පළමුව මුරපදය යොදා අගුළු දැමූ ZIP ගොනුව විවෘත කරන්න</string>
+  <string name="zip_limits">එක් ගොනුවකට 32 MiB සහ මුළු එකතුව 1 GiB දක්වා අන්තර්ගතය පරීක්ෂා කෙරේ</string>
+</resources>

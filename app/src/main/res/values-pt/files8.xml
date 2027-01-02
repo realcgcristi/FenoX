@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Apenas ícones nesta pasta e nas subpastas</string>
+  <string name="relative_paths">Caminhos relativos</string>
+  <string name="paste_file">Colar como arquivo</string>
+  <string name="template_note">Texto inicial</string>
+  <string name="linked_panes">Vincular painéis</string>
+  <string name="unlinked_panes">Desvincular painéis</string>
+  <string name="compare_zip">Comparar com pasta</string>
+  <string name="offline_check">Verificar acesso offline</string>
+  <string name="mark_seen">Marcar como visto</string>
+  <string name="literal_query">Nome de arquivo literal</string>
+  <string name="affected_links">Links afetados</string>
+  <string name="patch_invalid">Verifique se há arquivos binários, mudanças grandes ou edições após abrir o Git</string>
+  <string name="offline_stale">A cópia offline pode estar desatualizada</string>
+  <string name="no_sidecar">Nenhuma legenda externa encontrada</string>
+  <string name="offline_limited">Limite da verificação atingido. Escolha menos arquivos</string>
+  <string name="drive_uncertain">Formato da unidade desconhecido. Limites de FAT32 exibidos por segurança</string>
+  <string name="skip_conflicts">Pular nomes e arquivos incompatíveis</string>
+  <string name="same_length">Mesmo tamanho, conteúdo não verificado</string>
+  <string name="compare_bytes">Comparar conteúdo dos arquivos</string>
+  <string name="zip_locked">Primeiro abra o ZIP protegido com a senha</string>
+  <string name="zip_limits">Verificação de até 32 MiB por arquivo e 1 GiB no total</string>
+</resources>

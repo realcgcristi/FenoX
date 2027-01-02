@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">მხოლოდ ხატულები ამ საქაღალდესა და ქვესაქაღალდეებში</string>
+  <string name="relative_paths">ფარდობითი ბილიკები</string>
+  <string name="paste_file">ფაილად ჩასმა</string>
+  <string name="template_note">საწყისი ტექსტი</string>
+  <string name="linked_panes">პანელების დაკავშირება</string>
+  <string name="unlinked_panes">პანელების განცალკევება</string>
+  <string name="compare_zip">საქაღალდესთან შედარება</string>
+  <string name="offline_check">ხაზგარეშე წვდომის შემოწმება</string>
+  <string name="mark_seen">ნანახად მონიშვნა</string>
+  <string name="literal_query">ფაილის ზუსტი სახელი</string>
+  <string name="affected_links">დაკავშირებული ბმულები</string>
+  <string name="patch_invalid">შეამოწმეთ ორობითი ფაილები, დიდი ცვლილებები ან Git-ის გახსნის შემდეგ შესწორებები</string>
+  <string name="offline_stale">ხაზგარეშე ასლი შესაძლოა მოძველდა</string>
+  <string name="no_sidecar">გარე სუბტიტრები ვერ მოიძებნა</string>
+  <string name="offline_limited">მიღწეულია სკანირების ზღვარი. აირჩიეთ ნაკლები ფაილი</string>
+  <string name="drive_uncertain">დისკის ფორმატი უცნობია. უსაფრთხოებისთვის ნაჩვენებია FAT32-ის შეზღუდვები</string>
+  <string name="skip_conflicts">შეუთავსებელი სახელებისა და ფაილების გამოტოვება</string>
+  <string name="same_length">ზომა ერთია, შიგთავსი შეუმოწმებელია</string>
+  <string name="compare_bytes">ფაილების შიგთავსის შედარება</string>
+  <string name="zip_locked">ჯერ გახსენით ჩაკეტილი ZIP მისი პაროლით</string>
+  <string name="zip_limits">მოწმდება 32 MiB-მდე თითო ფაილზე და ჯამში 1 GiB</string>
+</resources>

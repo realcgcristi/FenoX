@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">أيقونات فقط في هذا المجلد ومجلداته الفرعية</string>
+  <string name="relative_paths">مسارات نسبية</string>
+  <string name="paste_file">لصق كملف</string>
+  <string name="template_note">نص أولي</string>
+  <string name="linked_panes">ربط اللوحتين</string>
+  <string name="unlinked_panes">فصل اللوحتين</string>
+  <string name="compare_zip">مقارنة بمجلد</string>
+  <string name="offline_check">التحقق من الوصول بلا اتصال</string>
+  <string name="mark_seen">تحديد كمُشاهد</string>
+  <string name="literal_query">اسم الملف حرفيًا</string>
+  <string name="affected_links">الروابط المتأثرة</string>
+  <string name="patch_invalid">تحقق من الملفات الثنائية والتغييرات الكبيرة والتعديلات منذ فتح Git</string>
+  <string name="offline_stale">قد تكون النسخة بلا اتصال قديمة</string>
+  <string name="no_sidecar">لم يُعثر على ترجمة خارجية</string>
+  <string name="offline_limited">بلغ الفحص حده الأقصى. اختر ملفات أقل</string>
+  <string name="drive_uncertain">تنسيق القرص مجهول. تُعرض حدود FAT32 احتياطًا</string>
+  <string name="skip_conflicts">تخطي الأسماء والملفات غير المتوافقة</string>
+  <string name="same_length">الحجم نفسه، لم يُفحص المحتوى</string>
+  <string name="compare_bytes">مقارنة محتوى الملفات</string>
+  <string name="zip_locked">افتح ملف ZIP المقفل بكلمة مروره أولًا</string>
+  <string name="zip_limits">يشمل الفحص حتى 32 MiB لكل ملف وإجمالي 1 GiB</string>
+</resources>

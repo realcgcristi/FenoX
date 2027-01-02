@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">இந்தக் கோப்புறையிலும் அதன் துணைக் கோப்புறைகளிலும் ஐகான்களை மட்டும் காட்டு</string>
+  <string name="relative_paths">சார்புப் பாதைகள்</string>
+  <string name="paste_file">கோப்பாக ஒட்டு</string>
+  <string name="template_note">தொடக்க உரை</string>
+  <string name="linked_panes">பலகங்களை இணை</string>
+  <string name="unlinked_panes">பலகங்களின் இணைப்பை நீக்கு</string>
+  <string name="compare_zip">கோப்புறையுடன் ஒப்பிடு</string>
+  <string name="offline_check">ஆஃப்லைன் அணுகலைச் சரிபார்</string>
+  <string name="mark_seen">பார்த்ததாகக் குறி</string>
+  <string name="literal_query">கோப்பின் பெயர் அப்படியே</string>
+  <string name="affected_links">பாதிக்கப்படும் இணைப்புகள்</string>
+  <string name="patch_invalid">பைனரி கோப்புகள், பெரிய மாற்றங்கள் அல்லது Git திறந்த பின் செய்த திருத்தங்கள் உள்ளதா எனச் சரிபார்க்கவும்</string>
+  <string name="offline_stale">ஆஃப்லைன் நகல் பழையதாக இருக்கலாம்</string>
+  <string name="no_sidecar">வெளிப்புற வசனங்கள் எதுவும் இல்லை</string>
+  <string name="offline_limited">ஸ்கேன் வரம்பை எட்டியது. குறைவான கோப்புகளைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="drive_uncertain">இயக்கக வடிவம் தெரியவில்லை. பாதுகாப்புக்காக FAT32 வரம்புகள் காட்டப்படுகின்றன</string>
+  <string name="skip_conflicts">பொருந்தாத பெயர்களையும் கோப்புகளையும் தவிர்</string>
+  <string name="same_length">ஒரே அளவு, உள்ளடக்கம் சரிபார்க்கப்படவில்லை</string>
+  <string name="compare_bytes">கோப்புகளின் உள்ளடக்கத்தை ஒப்பிடு</string>
+  <string name="zip_locked">முதலில் கடவுச்சொல்லைக் கொண்டு பூட்டிய ZIP கோப்பைத் திறக்கவும்</string>
+  <string name="zip_limits">ஒரு கோப்புக்கு 32 MiB வரையும் மொத்தம் 1 GiB வரையும் உள்ளடக்கம் சரிபார்க்கப்படும்</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Só iconas neste cartafol e nos subcartafoles</string>
+  <string name="relative_paths">Rutas relativas</string>
+  <string name="paste_file">Pegar como ficheiro</string>
+  <string name="template_note">Texto inicial</string>
+  <string name="linked_panes">Vincular paneis</string>
+  <string name="unlinked_panes">Desvincular paneis</string>
+  <string name="compare_zip">Comparar co cartafol</string>
+  <string name="offline_check">Comprobar o acceso sen conexión</string>
+  <string name="mark_seen">Marcar como visto</string>
+  <string name="literal_query">Nome literal do ficheiro</string>
+  <string name="affected_links">Ligazóns afectadas</string>
+  <string name="patch_invalid">Revisa se hai ficheiros binarios, cambios grandes ou edicións desde que abriches Git</string>
+  <string name="offline_stale">A copia sen conexión pode estar desactualizada</string>
+  <string name="no_sidecar">Non se atoparon subtítulos externos</string>
+  <string name="offline_limited">Acadouse o límite de análise. Escolle menos ficheiros</string>
+  <string name="drive_uncertain">Formato de unidade descoñecido. Por seguridade móstranse os límites de FAT32</string>
+  <string name="skip_conflicts">Omitir nomes e ficheiros incompatibles</string>
+  <string name="same_length">Mesmo tamaño, contido sen comprobar</string>
+  <string name="compare_bytes">Comparar o contido dos ficheiros</string>
+  <string name="zip_locked">Abre primeiro o ZIP protexido co seu contrasinal</string>
+  <string name="zip_limits">A comprobación abrangue ata 32 MiB por ficheiro e 1 GiB en total</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Энэ хавтас болон дэд хавтаст зөвхөн дүрс</string>
+  <string name="relative_paths">Харьцангуй замууд</string>
+  <string name="paste_file">Файл болгон буулгах</string>
+  <string name="template_note">Эхний текст</string>
+  <string name="linked_panes">Самбаруудыг холбох</string>
+  <string name="unlinked_panes">Самбаруудыг салгах</string>
+  <string name="compare_zip">Хавтастай харьцуулах</string>
+  <string name="offline_check">Офлайн хандалтыг шалгах</string>
+  <string name="mark_seen">Үзсэн гэж тэмдэглэх</string>
+  <string name="literal_query">Файлын яг нэр</string>
+  <string name="affected_links">Нөлөөлөх холбоосууд</string>
+  <string name="patch_invalid">Хоёртын файл, том өөрчлөлт эсвэл Git нээснээс хойших засварыг шалгана уу</string>
+  <string name="offline_stale">Офлайн хуулбар хуучирсан байж магадгүй</string>
+  <string name="no_sidecar">Гаднын хадмал олдсонгүй</string>
+  <string name="offline_limited">Шалгалтын хязгаарт хүрлээ. Цөөн файл сонгоно уу</string>
+  <string name="drive_uncertain">Дискний формат тодорхойгүй. Аюулгүй байдлын үүднээс FAT32 хязгаарыг харуулж байна</string>
+  <string name="skip_conflicts">Тохирохгүй нэр, файлыг алгасах</string>
+  <string name="same_length">Хэмжээ ижил, агуулгыг шалгаагүй</string>
+  <string name="compare_bytes">Файлын агуулгыг харьцуулах</string>
+  <string name="zip_locked">Эхлээд түгжээтэй ZIP-ийг нууц үгээр нээнэ үү</string>
+  <string name="zip_limits">Файл бүрд 32 MiB хүртэл, нийт 1 GiB шалгана</string>
+</resources>

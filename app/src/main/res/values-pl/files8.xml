@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Tylko ikony w tym folderze i podfolderach</string>
+  <string name="relative_paths">Ścieżki względne</string>
+  <string name="paste_file">Wklej jako plik</string>
+  <string name="template_note">Tekst początkowy</string>
+  <string name="linked_panes">Połącz panele</string>
+  <string name="unlinked_panes">Rozłącz panele</string>
+  <string name="compare_zip">Porównaj z folderem</string>
+  <string name="offline_check">Sprawdź dostęp offline</string>
+  <string name="mark_seen">Oznacz jako wyświetlone</string>
+  <string name="literal_query">Dosłowna nazwa pliku</string>
+  <string name="affected_links">Powiązane odnośniki</string>
+  <string name="patch_invalid">Sprawdź pliki binarne, duże zmiany lub poprawki po otwarciu Git</string>
+  <string name="offline_stale">Kopia offline może być nieaktualna</string>
+  <string name="no_sidecar">Nie znaleziono zewnętrznych napisów</string>
+  <string name="offline_limited">Osiągnięto limit skanowania. Wybierz mniej plików</string>
+  <string name="drive_uncertain">Nieznany format dysku. Dla bezpieczeństwa pokazano ograniczenia FAT32</string>
+  <string name="skip_conflicts">Pomiń niezgodne nazwy i pliki</string>
+  <string name="same_length">Taki sam rozmiar, zawartość niesprawdzona</string>
+  <string name="compare_bytes">Porównaj zawartość plików</string>
+  <string name="zip_locked">Najpierw otwórz zabezpieczony ZIP za pomocą hasła</string>
+  <string name="zip_limits">Sprawdzanie obejmuje do 32 MiB na plik i 1 GiB łącznie</string>
+</resources>

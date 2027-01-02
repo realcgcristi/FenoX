@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">ଏହି ଫୋଲ୍ଡର ଏବଂ ଏହାର ସବ୍‌ଫୋଲ୍ଡରଗୁଡ଼ିକରେ କେବଳ ଆଇକନ୍ ଦେଖାନ୍ତୁ</string>
+  <string name="relative_paths">ଆପେକ୍ଷିକ ପାଥ୍</string>
+  <string name="paste_file">ଫାଇଲ୍ ଭାବେ ପେଷ୍ଟ କରନ୍ତୁ</string>
+  <string name="template_note">ପ୍ରାରମ୍ଭିକ ଲେଖା</string>
+  <string name="linked_panes">ପ୍ୟାନେଲ୍ ଯୋଡ଼ନ୍ତୁ</string>
+  <string name="unlinked_panes">ପ୍ୟାନେଲ୍ ଅଲଗା କରନ୍ତୁ</string>
+  <string name="compare_zip">ଫୋଲ୍ଡର ସହ ତୁଳନା କରନ୍ତୁ</string>
+  <string name="offline_check">ଅଫଲାଇନ୍ ଆକ୍ସେସ୍ ଯାଞ୍ଚ କରନ୍ତୁ</string>
+  <string name="mark_seen">ଦେଖାଯାଇଛି ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ</string>
+  <string name="literal_query">ଫାଇଲ୍‌ର ଅବିକଳ ନାମ</string>
+  <string name="affected_links">ପ୍ରଭାବିତ ଲିଙ୍କ୍</string>
+  <string name="patch_invalid">ବାଇନାରୀ ଫାଇଲ୍, ବଡ଼ ପରିବର୍ତ୍ତନ କିମ୍ବା Git ଖୋଲିବା ପରେ କରାଯାଇଥିବା ସମ୍ପାଦନା ଯାଞ୍ଚ କରନ୍ତୁ</string>
+  <string name="offline_stale">ଅଫଲାଇନ୍ କପି ପୁରୁଣା ହୋଇପାରେ</string>
+  <string name="no_sidecar">କୌଣସି ବାହ୍ୟ ସବଟାଇଟଲ୍ ମିଳିଲା ନାହିଁ</string>
+  <string name="offline_limited">ସ୍କାନ୍ ସୀମାରେ ଅଟକିଗଲା। କମ୍ ଫାଇଲ୍ ବାଛନ୍ତୁ</string>
+  <string name="drive_uncertain">ଡ୍ରାଇଭ୍‌ର ଫର୍ମାଟ୍ ଅଜଣା। ସୁରକ୍ଷା ପାଇଁ FAT32 ସୀମା ଦେଖାଯାଉଛି</string>
+  <string name="skip_conflicts">ଅସଙ୍ଗତ ନାମ ଓ ଫାଇଲ୍ ଛାଡ଼ନ୍ତୁ</string>
+  <string name="same_length">ଆକାର ସମାନ, ବିଷୟବସ୍ତୁ ଯାଞ୍ଚ ହୋଇନାହିଁ</string>
+  <string name="compare_bytes">ଫାଇଲ୍‌ର ବିଷୟବସ୍ତୁ ତୁଳନା କରନ୍ତୁ</string>
+  <string name="zip_locked">ପ୍ରଥମେ ପାସୱାର୍ଡ ଦେଇ ଲକ୍ ହୋଇଥିବା ZIP ଖୋଲନ୍ତୁ</string>
+  <string name="zip_limits">ପ୍ରତି ଫାଇଲ୍‌ରେ 32 MiB ଓ ମୋଟ 1 GiB ପର୍ଯ୍ୟନ୍ତ ବିଷୟବସ୍ତୁ ଯାଞ୍ଚ କରାଯାଏ</string>
+</resources>

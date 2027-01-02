@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Csak ikonok ebben a mappában és az almappáiban</string>
+  <string name="relative_paths">Relatív útvonalak</string>
+  <string name="paste_file">Beillesztés fájlként</string>
+  <string name="template_note">Kezdőszöveg</string>
+  <string name="linked_panes">Panelek összekapcsolása</string>
+  <string name="unlinked_panes">Panelek szétkapcsolása</string>
+  <string name="compare_zip">Összevetés mappával</string>
+  <string name="offline_check">Offline hozzáférés ellenőrzése</string>
+  <string name="mark_seen">Megjelölés látottként</string>
+  <string name="literal_query">Pontos fájlnév</string>
+  <string name="affected_links">Érintett hivatkozások</string>
+  <string name="patch_invalid">Ellenőrizd a bináris fájlokat, a nagy módosításokat és a Git megnyitása óta végzett szerkesztéseket</string>
+  <string name="offline_stale">Az offline másolat elavult lehet</string>
+  <string name="no_sidecar">Nincs külső felirat</string>
+  <string name="offline_limited">Elértük a vizsgálati határt. Válassz kevesebb fájlt</string>
+  <string name="drive_uncertain">Ismeretlen meghajtóformátum. Biztonságból a FAT32 korlátai látszanak</string>
+  <string name="skip_conflicts">Nem kompatibilis nevek és fájlok kihagyása</string>
+  <string name="same_length">Azonos méret, nem ellenőrzött tartalom</string>
+  <string name="compare_bytes">Fájlok tartalmának összevetése</string>
+  <string name="zip_locked">Előbb nyisd meg a zárolt ZIP-et a jelszóval</string>
+  <string name="zip_limits">Az ellenőrzés fájlonként 32 MiB, összesen 1 GiB adatot fed le</string>
+</resources>

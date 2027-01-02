@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Mga icon lang sa folder na ito at mga subfolder</string>
+  <string name="relative_paths">Mga relatibong path</string>
+  <string name="paste_file">I-paste bilang file</string>
+  <string name="template_note">Panimulang teksto</string>
+  <string name="linked_panes">Iugnay ang mga pane</string>
+  <string name="unlinked_panes">Ihiwalay ang mga pane</string>
+  <string name="compare_zip">Ihambing sa folder</string>
+  <string name="offline_check">Suriin ang offline na access</string>
+  <string name="mark_seen">Markahang nakita na</string>
+  <string name="literal_query">Eksaktong pangalan ng file</string>
+  <string name="affected_links">Mga apektadong link</string>
+  <string name="patch_invalid">Suriin kung may mga binary file, malaking pagbabago o edit mula nang buksan ang Git</string>
+  <string name="offline_stale">Maaaring luma ang offline na kopya</string>
+  <string name="no_sidecar">Walang panlabas na subtitle</string>
+  <string name="offline_limited">Naabot ang limitasyon sa pag-scan. Pumili ng mas kaunting file</string>
+  <string name="drive_uncertain">Di-tukoy na format ng drive. Ipinapakita ang mga limitasyon ng FAT32 para sa kaligtasan</string>
+  <string name="skip_conflicts">Laktawan ang mga di-tugmang pangalan at file</string>
+  <string name="same_length">Magkapareho ang laki, hindi nasuri ang laman</string>
+  <string name="compare_bytes">Ihambing ang laman ng file</string>
+  <string name="zip_locked">Buksan muna ang nakakandadong ZIP gamit ang password nito</string>
+  <string name="zip_limits">Sinusuri ang hanggang 32 MiB bawat file at 1 GiB sa kabuuan</string>
+</resources>

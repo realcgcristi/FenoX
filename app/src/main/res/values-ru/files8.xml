@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Только значки в этой папке и её подпапках</string>
+  <string name="relative_paths">Относительные пути</string>
+  <string name="paste_file">Вставить как файл</string>
+  <string name="template_note">Начальный текст</string>
+  <string name="linked_panes">Связать панели</string>
+  <string name="unlinked_panes">Разъединить панели</string>
+  <string name="compare_zip">Сравнить с папкой</string>
+  <string name="offline_check">Проверить автономный доступ</string>
+  <string name="mark_seen">Отметить как просмотренное</string>
+  <string name="literal_query">Точное имя файла</string>
+  <string name="affected_links">Затронутые ссылки</string>
+  <string name="patch_invalid">Проверьте наличие двоичных файлов, крупных изменений и правок после открытия Git</string>
+  <string name="offline_stale">Автономная копия могла устареть</string>
+  <string name="no_sidecar">Внешние субтитры не найдены</string>
+  <string name="offline_limited">Достигнут предел проверки. Выберите меньше файлов</string>
+  <string name="drive_uncertain">Формат накопителя неизвестен. Для надёжности показаны ограничения FAT32</string>
+  <string name="skip_conflicts">Пропустить несовместимые имена и файлы</string>
+  <string name="same_length">Одинаковый размер, содержимое не проверено</string>
+  <string name="compare_bytes">Сравнить содержимое файлов</string>
+  <string name="zip_locked">Сначала откройте защищённый ZIP с паролем</string>
+  <string name="zip_limits">Проверяется до 32 MiB на файл и до 1 GiB суммарно</string>
+</resources>

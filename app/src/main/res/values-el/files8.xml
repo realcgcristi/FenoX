@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Μόνο εικονίδια σε αυτόν τον φάκελο και τους υποφακέλους</string>
+  <string name="relative_paths">Σχετικές διαδρομές</string>
+  <string name="paste_file">Επικόλληση ως αρχείο</string>
+  <string name="template_note">Αρχικό κείμενο</string>
+  <string name="linked_panes">Σύνδεση παραθύρων</string>
+  <string name="unlinked_panes">Αποσύνδεση παραθύρων</string>
+  <string name="compare_zip">Σύγκριση με φάκελο</string>
+  <string name="offline_check">Έλεγχος πρόσβασης εκτός σύνδεσης</string>
+  <string name="mark_seen">Σήμανση ως προβληθέν</string>
+  <string name="literal_query">Ακριβές όνομα αρχείου</string>
+  <string name="affected_links">Σύνδεσμοι που επηρεάζονται</string>
+  <string name="patch_invalid">Ελέγξτε για δυαδικά αρχεία, μεγάλες αλλαγές ή επεξεργασίες μετά το άνοιγμα του Git</string>
+  <string name="offline_stale">Το αντίγραφο εκτός σύνδεσης μπορεί να είναι παλιό</string>
+  <string name="no_sidecar">Δεν βρέθηκαν εξωτερικοί υπότιτλοι</string>
+  <string name="offline_limited">Έφτασε το όριο σάρωσης. Επιλέξτε λιγότερα αρχεία</string>
+  <string name="drive_uncertain">Άγνωστη μορφή μονάδας. Για ασφάλεια εμφανίζονται τα όρια FAT32</string>
+  <string name="skip_conflicts">Παράλειψη ασύμβατων ονομάτων και αρχείων</string>
+  <string name="same_length">Ίδιο μέγεθος, το περιεχόμενο δεν ελέγχθηκε</string>
+  <string name="compare_bytes">Σύγκριση περιεχομένου αρχείων</string>
+  <string name="zip_locked">Ανοίξτε πρώτα το κλειδωμένο ZIP με τον κωδικό του</string>
+  <string name="zip_limits">Ο έλεγχος καλύπτει έως 32 MiB ανά αρχείο και 1 GiB συνολικά</string>
+</resources>

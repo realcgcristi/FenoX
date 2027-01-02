@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Bu klasörde ve alt klasörlerinde yalnızca simgeler</string>
+  <string name="relative_paths">Göreli yollar</string>
+  <string name="paste_file">Dosya olarak yapıştır</string>
+  <string name="template_note">Başlangıç metni</string>
+  <string name="linked_panes">Bölmeleri bağla</string>
+  <string name="unlinked_panes">Bölmelerin bağlantısını kes</string>
+  <string name="compare_zip">Klasörle karşılaştır</string>
+  <string name="offline_check">Çevrimdışı erişimi denetle</string>
+  <string name="mark_seen">Görüldü olarak işaretle</string>
+  <string name="literal_query">Dosya adını aynen ara</string>
+  <string name="affected_links">Etkilenen bağlantılar</string>
+  <string name="patch_invalid">İkili dosyaları, büyük değişiklikleri veya Git açıldıktan sonraki düzenlemeleri kontrol edin</string>
+  <string name="offline_stale">Çevrimdışı kopya güncel olmayabilir</string>
+  <string name="no_sidecar">Harici altyazı bulunamadı</string>
+  <string name="offline_limited">Tarama sınırına ulaşıldı. Daha az dosya seçin</string>
+  <string name="drive_uncertain">Sürücü biçimi bilinmiyor. Güvenlik için FAT32 sınırları gösteriliyor</string>
+  <string name="skip_conflicts">Uyumsuz adları ve dosyaları atla</string>
+  <string name="same_length">Boyut aynı, içerik denetlenmedi</string>
+  <string name="compare_bytes">Dosya içeriklerini karşılaştır</string>
+  <string name="zip_locked">Önce kilitli ZIP dosyasını parolasıyla açın</string>
+  <string name="zip_limits">Dosya başına 32 MiB ve toplam 1 GiB içerik denetlenir</string>
+</resources>

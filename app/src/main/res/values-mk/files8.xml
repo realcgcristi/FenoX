@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Само икони во оваа папка и потпапките</string>
+  <string name="relative_paths">Релативни патеки</string>
+  <string name="paste_file">Залепи како датотека</string>
+  <string name="template_note">Почетен текст</string>
+  <string name="linked_panes">Поврзи панели</string>
+  <string name="unlinked_panes">Раздвои панели</string>
+  <string name="compare_zip">Спореди со папка</string>
+  <string name="offline_check">Провери пристап без мрежа</string>
+  <string name="mark_seen">Означи како видено</string>
+  <string name="literal_query">Буквално име на датотека</string>
+  <string name="affected_links">Засегнати врски</string>
+  <string name="patch_invalid">Проверете за бинарни датотеки, големи промени или измени по отворањето на Git</string>
+  <string name="offline_stale">Копијата без мрежа можеби е застарена</string>
+  <string name="no_sidecar">Нема надворешни преводи</string>
+  <string name="offline_limited">Достигната е границата за проверка. Изберете помалку датотеки</string>
+  <string name="drive_uncertain">Непознат формат на дискот. За безбедност се прикажани ограничувањата на FAT32</string>
+  <string name="skip_conflicts">Прескокни некомпатибилни имиња и датотеки</string>
+  <string name="same_length">Иста големина, непроверена содржина</string>
+  <string name="compare_bytes">Спореди содржина на датотеки</string>
+  <string name="zip_locked">Првин отворете го заштитениот ZIP со лозинката</string>
+  <string name="zip_limits">Се проверуваат до 32 MiB по датотека и вкупно 1 GiB</string>
+</resources>

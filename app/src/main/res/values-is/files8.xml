@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Aðeins tákn í þessari möppu og undirmöppum</string>
+  <string name="relative_paths">Afstæðar slóðir</string>
+  <string name="paste_file">Líma sem skrá</string>
+  <string name="template_note">Upphafstexti</string>
+  <string name="linked_panes">Tengja svæði</string>
+  <string name="unlinked_panes">Aftengja svæði</string>
+  <string name="compare_zip">Bera saman við möppu</string>
+  <string name="offline_check">Athuga aðgang án nets</string>
+  <string name="mark_seen">Merkja sem skoðað</string>
+  <string name="literal_query">Nákvæmt skráarheiti</string>
+  <string name="affected_links">Tenglar sem verða fyrir áhrifum</string>
+  <string name="patch_invalid">Athugaðu tvíundarskrár, miklar breytingar eða breytingar frá því að Git var opnað</string>
+  <string name="offline_stale">Afrit án nets gæti verið úrelt</string>
+  <string name="no_sidecar">Engir ytri skjátextar fundust</string>
+  <string name="offline_limited">Skönnunarmörkum náð. Veldu færri skrár</string>
+  <string name="drive_uncertain">Óþekkt disksnið. FAT32-mörk sýnd til öryggis</string>
+  <string name="skip_conflicts">Sleppa ósamhæfum heitum og skrám</string>
+  <string name="same_length">Sama stærð, innihald ekki athugað</string>
+  <string name="compare_bytes">Bera saman skráarinnihald</string>
+  <string name="zip_locked">Opnaðu fyrst læstu ZIP-skrána með lykilorðinu</string>
+  <string name="zip_limits">Athugað er allt að 32 MiB á skrá og 1 GiB samtals</string>
+</resources>

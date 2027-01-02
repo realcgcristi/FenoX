@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Samo ikone u ovoj mapi i podmapama</string>
+  <string name="relative_paths">Relativne putanje</string>
+  <string name="paste_file">Zalijepi kao datoteku</string>
+  <string name="template_note">Početni tekst</string>
+  <string name="linked_panes">Poveži okna</string>
+  <string name="unlinked_panes">Razdvoji okna</string>
+  <string name="compare_zip">Uporedi s mapom</string>
+  <string name="offline_check">Provjeri pristup van mreže</string>
+  <string name="mark_seen">Označi kao viđeno</string>
+  <string name="literal_query">Doslovan naziv datoteke</string>
+  <string name="affected_links">Pogođeni linkovi</string>
+  <string name="patch_invalid">Provjerite binarne datoteke, velike promjene ili izmjene nakon otvaranja Gita</string>
+  <string name="offline_stale">Kopija van mreže je možda zastarjela</string>
+  <string name="no_sidecar">Vanjski titlovi nisu pronađeni</string>
+  <string name="offline_limited">Dostignuta je granica provjere. Izaberite manje datoteka</string>
+  <string name="drive_uncertain">Nepoznat format diska. Radi sigurnosti prikazana su ograničenja FAT32</string>
+  <string name="skip_conflicts">Preskoči nekompatibilne nazive i datoteke</string>
+  <string name="same_length">Ista veličina, sadržaj nije provjeren</string>
+  <string name="compare_bytes">Uporedi sadržaj datoteka</string>
+  <string name="zip_locked">Prvo otvorite zaštićeni ZIP lozinkom</string>
+  <string name="zip_limits">Provjera obuhvata do 32 MiB po datoteci i ukupno 1 GiB</string>
+</resources>

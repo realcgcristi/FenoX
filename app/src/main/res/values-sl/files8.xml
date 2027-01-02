@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Samo ikone v tej mapi in podmapah</string>
+  <string name="relative_paths">Relativne poti</string>
+  <string name="paste_file">Prilepi kot datoteko</string>
+  <string name="template_note">Začetno besedilo</string>
+  <string name="linked_panes">Poveži podokni</string>
+  <string name="unlinked_panes">Prekini povezavo podoken</string>
+  <string name="compare_zip">Primerjaj z mapo</string>
+  <string name="offline_check">Preveri dostop brez povezave</string>
+  <string name="mark_seen">Označi kot ogledano</string>
+  <string name="literal_query">Dobesedno ime datoteke</string>
+  <string name="affected_links">Prizadete povezave</string>
+  <string name="patch_invalid">Preverite binarne datoteke, večje spremembe ali popravke od odprtja Gita</string>
+  <string name="offline_stale">Kopija brez povezave je morda zastarela</string>
+  <string name="no_sidecar">Ni zunanjih podnapisov</string>
+  <string name="offline_limited">Dosežena je omejitev pregleda. Izberite manj datotek</string>
+  <string name="drive_uncertain">Neznan zapis pogona. Za varnost so prikazane omejitve FAT32</string>
+  <string name="skip_conflicts">Preskoči nezdružljiva imena in datoteke</string>
+  <string name="same_length">Enaka velikost, vsebina ni preverjena</string>
+  <string name="compare_bytes">Primerjaj vsebino datotek</string>
+  <string name="zip_locked">Najprej odprite zaščiteni ZIP z geslom</string>
+  <string name="zip_limits">Pregled zajema do 32 MiB na datoteko in skupaj 1 GiB</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Jen ikony v této složce a podsložkách</string>
+  <string name="relative_paths">Relativní cesty</string>
+  <string name="paste_file">Vložit jako soubor</string>
+  <string name="template_note">Výchozí text</string>
+  <string name="linked_panes">Propojit panely</string>
+  <string name="unlinked_panes">Odpojit panely</string>
+  <string name="compare_zip">Porovnat se složkou</string>
+  <string name="offline_check">Ověřit přístup offline</string>
+  <string name="mark_seen">Označit jako zobrazené</string>
+  <string name="literal_query">Přesný název souboru</string>
+  <string name="affected_links">Dotčené odkazy</string>
+  <string name="patch_invalid">Zkontrolujte binární soubory, rozsáhlé změny nebo úpravy po otevření Gitu</string>
+  <string name="offline_stale">Kopie offline může být zastaralá</string>
+  <string name="no_sidecar">Externí titulky nenalezeny</string>
+  <string name="offline_limited">Dosažen limit kontroly. Vyberte méně souborů</string>
+  <string name="drive_uncertain">Neznámý formát disku. Pro jistotu se zobrazují omezení FAT32</string>
+  <string name="skip_conflicts">Přeskočit nekompatibilní názvy a soubory</string>
+  <string name="same_length">Stejná velikost, obsah neověřen</string>
+  <string name="compare_bytes">Porovnat obsah souborů</string>
+  <string name="zip_locked">Nejprve otevřete chráněný ZIP pomocí hesla</string>
+  <string name="zip_limits">Kontrola zahrnuje až 32 MiB na soubor a celkem 1 GiB</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">ಈ ಫೋಲ್ಡರ್ ಮತ್ತು ಅದರ ಉಪಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿ ಐಕಾನ್‌ಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ</string>
+  <string name="relative_paths">ಸಾಪೇಕ್ಷ ಪಥಗಳು</string>
+  <string name="paste_file">ಫೈಲ್ ಆಗಿ ಅಂಟಿಸಿ</string>
+  <string name="template_note">ಆರಂಭಿಕ ಪಠ್ಯ</string>
+  <string name="linked_panes">ಫಲಕಗಳನ್ನು ಜೋಡಿಸಿ</string>
+  <string name="unlinked_panes">ಫಲಕಗಳನ್ನು ಬೇರ್ಪಡಿಸಿ</string>
+  <string name="compare_zip">ಫೋಲ್ಡರ್ ಜೊತೆ ಹೋಲಿಸಿ</string>
+  <string name="offline_check">ಆಫ್‌ಲೈನ್ ಪ್ರವೇಶ ಪರಿಶೀಲಿಸಿ</string>
+  <string name="mark_seen">ನೋಡಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ</string>
+  <string name="literal_query">ಫೈಲ್ ಹೆಸರು ಯಥಾವತ್ತಾಗಿ</string>
+  <string name="affected_links">ಪರಿಣಾಮ ಬೀರುವ ಲಿಂಕ್‌ಗಳು</string>
+  <string name="patch_invalid">ಬೈನರಿ ಫೈಲ್‌ಗಳು, ದೊಡ್ಡ ಬದಲಾವಣೆಗಳು ಅಥವಾ Git ತೆರೆದ ನಂತರ ಮಾಡಿದ ತಿದ್ದುಪಡಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+  <string name="offline_stale">ಆಫ್‌ಲೈನ್ ಪ್ರತಿ ಹಳೆಯದಾಗಿರಬಹುದು</string>
+  <string name="no_sidecar">ಬಾಹ್ಯ ಉಪಶೀರ್ಷಿಕೆಗಳು ಸಿಗಲಿಲ್ಲ</string>
+  <string name="offline_limited">ಸ್ಕ್ಯಾನ್ ಮಿತಿ ತಲುಪಿದೆ. ಕಡಿಮೆ ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+  <string name="drive_uncertain">ಡ್ರೈವ್ ಸ್ವರೂಪ ತಿಳಿದಿಲ್ಲ. ಸುರಕ್ಷತೆಗಾಗಿ FAT32 ಮಿತಿಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ</string>
+  <string name="skip_conflicts">ಹೊಂದಿಕೆಯಾಗದ ಹೆಸರುಗಳು ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಿ</string>
+  <string name="same_length">ಗಾತ್ರ ಒಂದೇ, ವಿಷಯವನ್ನು ಪರಿಶೀಲಿಸಿಲ್ಲ</string>
+  <string name="compare_bytes">ಫೈಲ್‌ಗಳ ವಿಷಯ ಹೋಲಿಸಿ</string>
+  <string name="zip_locked">ಮೊದಲು ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ ಲಾಕ್ ಮಾಡಿದ ZIP ತೆರೆಯಿರಿ</string>
+  <string name="zip_limits">ಪ್ರತಿ ಫೈಲ್‌ಗೆ 32 MiB ಮತ್ತು ಒಟ್ಟು 1 GiB ವರೆಗೆ ವಿಷಯ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ</string>
+</resources>

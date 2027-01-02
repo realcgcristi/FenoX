@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">ဤဖိုင်တွဲနှင့် ဖိုင်တွဲခွဲများတွင် အိုင်ကွန်သာပြရန်</string>
+  <string name="relative_paths">နှိုင်းရလမ်းကြောင်းများ</string>
+  <string name="paste_file">ဖိုင်အဖြစ် ကူးထည့်ရန်</string>
+  <string name="template_note">အစစာသား</string>
+  <string name="linked_panes">အကန့်များ ချိတ်ရန်</string>
+  <string name="unlinked_panes">အကန့်များ ဖြုတ်ရန်</string>
+  <string name="compare_zip">ဖိုင်တွဲနှင့် ယှဉ်ရန်</string>
+  <string name="offline_check">အော့ဖ်လိုင်းသုံးခွင့် စစ်ရန်</string>
+  <string name="mark_seen">ကြည့်ပြီးဟု မှတ်ရန်</string>
+  <string name="literal_query">ဖိုင်အမည် အတိအကျ</string>
+  <string name="affected_links">သက်ရောက်သည့်လင့်ခ်များ</string>
+  <string name="patch_invalid">ဘိုင်နရီဖိုင်များ၊ ကြီးမားသော အပြောင်းအလဲများ သို့မဟုတ် Git ဖွင့်ပြီးနောက် ပြင်ဆင်မှုများ စစ်ပါ</string>
+  <string name="offline_stale">အော့ဖ်လိုင်းမိတ္တူ ဟောင်းနေနိုင်သည်</string>
+  <string name="no_sidecar">ပြင်ပစာတန်းထိုး မတွေ့ပါ</string>
+  <string name="offline_limited">စကင်ကန့်သတ်ချက် ရောက်ပြီ။ ဖိုင်လျှော့ရွေးပါ</string>
+  <string name="drive_uncertain">ဒရိုက်ပုံစံ မသိပါ။ ဘေးကင်းရန် FAT32 ကန့်သတ်ချက်များ ပြထားသည်</string>
+  <string name="skip_conflicts">မကိုက်ညီသည့် အမည်နှင့် ဖိုင်များ ကျော်ရန်</string>
+  <string name="same_length">အရွယ်တူ၊ အတွင်းစာ မစစ်ရသေး</string>
+  <string name="compare_bytes">ဖိုင်အကြောင်းအရာ ယှဉ်ရန်</string>
+  <string name="zip_locked">သော့ခတ်ထားသည့် ZIP ကို စကားဝှက်ဖြင့် အရင်ဖွင့်ပါ</string>
+  <string name="zip_limits">ဖိုင်တစ်ခုလျှင် 32 MiB အထိ၊ စုစုပေါင်း 1 GiB အထိ စစ်သည်</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Vain kuvakkeet tässä kansiossa ja alikansioissa</string>
+  <string name="relative_paths">Suhteelliset polut</string>
+  <string name="paste_file">Liitä tiedostona</string>
+  <string name="template_note">Aloitusteksti</string>
+  <string name="linked_panes">Linkitä ruudut</string>
+  <string name="unlinked_panes">Poista ruutujen linkitys</string>
+  <string name="compare_zip">Vertaa kansioon</string>
+  <string name="offline_check">Tarkista offline-käyttö</string>
+  <string name="mark_seen">Merkitse nähdyksi</string>
+  <string name="literal_query">Tarkka tiedostonimi</string>
+  <string name="affected_links">Linkit, joihin tämä vaikuttaa</string>
+  <string name="patch_invalid">Tarkista binääritiedostot, suuret muutokset ja Gitin avaamisen jälkeiset muokkaukset</string>
+  <string name="offline_stale">Offline-kopio voi olla vanhentunut</string>
+  <string name="no_sidecar">Ulkoisia tekstityksiä ei löytynyt</string>
+  <string name="offline_limited">Tarkistusraja saavutettu. Valitse vähemmän tiedostoja</string>
+  <string name="drive_uncertain">Aseman muoto tuntematon. Varmuuden vuoksi näytetään FAT32-rajat</string>
+  <string name="skip_conflicts">Ohita yhteensopimattomat nimet ja tiedostot</string>
+  <string name="same_length">Sama koko, sisältöä ei tarkistettu</string>
+  <string name="compare_bytes">Vertaa tiedostojen sisältöä</string>
+  <string name="zip_locked">Avaa lukittu ZIP ensin salasanalla</string>
+  <string name="zip_limits">Tarkistus kattaa enintään 32 MiB tiedostoa kohti ja yhteensä 1 GiB</string>
+</resources>

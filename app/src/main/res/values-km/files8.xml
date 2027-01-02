@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">បង្ហាញតែរូបតំណាងក្នុងថតនេះ និងថតរង</string>
+  <string name="relative_paths">ផ្លូវធៀប</string>
+  <string name="paste_file">បិទភ្ជាប់ជាឯកសារ</string>
+  <string name="template_note">អត្ថបទដើម</string>
+  <string name="linked_panes">ភ្ជាប់ផ្ទាំង</string>
+  <string name="unlinked_panes">ផ្ដាច់ផ្ទាំង</string>
+  <string name="compare_zip">ប្រៀបធៀបនឹងថត</string>
+  <string name="offline_check">ពិនិត្យការចូលប្រើក្រៅបណ្ដាញ</string>
+  <string name="mark_seen">សម្គាល់ថាបានមើល</string>
+  <string name="literal_query">ឈ្មោះឯកសារតាមតួអក្សរ</string>
+  <string name="affected_links">តំណដែលប៉ះពាល់</string>
+  <string name="patch_invalid">ពិនិត្យឯកសារគោលពីរ ការផ្លាស់ប្ដូរធំ ឬការកែបន្ទាប់ពីបើក Git</string>
+  <string name="offline_stale">ច្បាប់ចម្លងក្រៅបណ្ដាញអាចហួសសម័យ</string>
+  <string name="no_sidecar">រកមិនឃើញចំណងជើងរងខាងក្រៅ</string>
+  <string name="offline_limited">ដល់កម្រិតស្កេន។ ជ្រើសឯកសារតិចជាងនេះ</string>
+  <string name="drive_uncertain">មិនស្គាល់ទម្រង់ដ្រាយ។ បង្ហាញកម្រិត FAT32 ដើម្បីសុវត្ថិភាព</string>
+  <string name="skip_conflicts">រំលងឈ្មោះ និងឯកសារមិនត្រូវគ្នា</string>
+  <string name="same_length">ទំហំដូចគ្នា មិនទាន់ពិនិត្យមាតិកា</string>
+  <string name="compare_bytes">ប្រៀបធៀបមាតិកាឯកសារ</string>
+  <string name="zip_locked">បើក ZIP ដែលជាប់សោដោយពាក្យសម្ងាត់ជាមុន</string>
+  <string name="zip_limits">ពិនិត្យដល់ 32 MiB ក្នុងឯកសារមួយ និងសរុប 1 GiB</string>
+</resources>

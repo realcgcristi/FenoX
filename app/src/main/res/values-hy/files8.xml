@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Միայն պատկերակներ այս պանակում և ենթապանակներում</string>
+  <string name="relative_paths">Հարաբերական ուղիներ</string>
+  <string name="paste_file">Տեղադրել որպես ֆայլ</string>
+  <string name="template_note">Սկզբնական տեքստ</string>
+  <string name="linked_panes">Կապել վահանակները</string>
+  <string name="unlinked_panes">Անջատել վահանակները</string>
+  <string name="compare_zip">Համեմատել պանակի հետ</string>
+  <string name="offline_check">Ստուգել անցանց հասանելիությունը</string>
+  <string name="mark_seen">Նշել որպես դիտված</string>
+  <string name="literal_query">Ֆայլի ճշգրիտ անուն</string>
+  <string name="affected_links">Ազդակիր հղումներ</string>
+  <string name="patch_invalid">Ստուգեք երկուական ֆայլերը, մեծ փոփոխությունները կամ Git-ը բացելուց հետո կատարված խմբագրումները</string>
+  <string name="offline_stale">Անցանց պատճենը կարող է հնացած լինել</string>
+  <string name="no_sidecar">Արտաքին ենթագրեր չեն գտնվել</string>
+  <string name="offline_limited">Սքանավորման սահմանը լրացել է։ Ընտրեք ավելի քիչ ֆայլեր</string>
+  <string name="drive_uncertain">Սկավառակի ձևաչափն անհայտ է։ Ապահովության համար ցուցադրված են FAT32 սահմանները</string>
+  <string name="skip_conflicts">Բաց թողնել անհամատեղելի անուններն ու ֆայլերը</string>
+  <string name="same_length">Նույն չափը, բովանդակությունը չի ստուգվել</string>
+  <string name="compare_bytes">Համեմատել ֆայլերի պարունակությունը</string>
+  <string name="zip_locked">Նախ բացեք կողպված ZIP-ը գաղտնաբառով</string>
+  <string name="zip_limits">Ստուգվում է մինչև 32 MiB մեկ ֆայլում և 1 GiB ընդհանուր</string>
+</resources>

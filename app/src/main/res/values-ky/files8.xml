@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Бул папкада жана ички папкаларда сүрөтчөлөр гана</string>
+  <string name="relative_paths">Салыштырмалуу жолдор</string>
+  <string name="paste_file">Файл катары чаптоо</string>
+  <string name="template_note">Баштапкы текст</string>
+  <string name="linked_panes">Панелдерди бириктирүү</string>
+  <string name="unlinked_panes">Панелдерди ажыратуу</string>
+  <string name="compare_zip">Папка менен салыштыруу</string>
+  <string name="offline_check">Офлайн мүмкүнчүлүктү текшерүү</string>
+  <string name="mark_seen">Көрүлдү деп белгилөө</string>
+  <string name="literal_query">Файлдын так аты</string>
+  <string name="affected_links">Таасир тийген шилтемелер</string>
+  <string name="patch_invalid">Бинардык файлдарды, чоң өзгөртүүлөрдү же Git ачылгандан кийинки түзөтүүлөрдү текшериңиз</string>
+  <string name="offline_stale">Офлайн көчүрмө эскирип калышы мүмкүн</string>
+  <string name="no_sidecar">Тышкы субтитр табылган жок</string>
+  <string name="offline_limited">Текшерүү чегине жетти. Азыраак файл тандаңыз</string>
+  <string name="drive_uncertain">Диск форматы белгисиз. Коопсуздук үчүн FAT32 чектери көрсөтүлөт</string>
+  <string name="skip_conflicts">Туура келбеген аттар менен файлдарды өткөрүү</string>
+  <string name="same_length">Өлчөмү бирдей, мазмуну текшерилген жок</string>
+  <string name="compare_bytes">Файлдардын мазмунун салыштыруу</string>
+  <string name="zip_locked">Адегенде кулпуланган ZIP файлын сырсөз менен ачыңыз</string>
+  <string name="zip_limits">Ар файлдан 32 MiB, жалпысынан 1 GiB чейин текшерилет</string>
+</resources>

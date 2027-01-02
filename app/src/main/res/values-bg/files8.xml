@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Само икони в тази папка и подпапките ѝ</string>
+  <string name="relative_paths">Относителни пътища</string>
+  <string name="paste_file">Поставяне като файл</string>
+  <string name="template_note">Начален текст</string>
+  <string name="linked_panes">Свързване на панелите</string>
+  <string name="unlinked_panes">Разделяне на панелите</string>
+  <string name="compare_zip">Сравнение с папка</string>
+  <string name="offline_check">Проверка на достъпа офлайн</string>
+  <string name="mark_seen">Отбелязване като видяно</string>
+  <string name="literal_query">Буквално име на файла</string>
+  <string name="affected_links">Засегнати връзки</string>
+  <string name="patch_invalid">Проверете за двоични файлове, големи промени или редакции след отварянето на Git</string>
+  <string name="offline_stale">Офлайн копието може да е остаряло</string>
+  <string name="no_sidecar">Няма външни субтитри</string>
+  <string name="offline_limited">Достигнат е лимитът за проверка. Изберете по-малко файлове</string>
+  <string name="drive_uncertain">Неизвестен формат на устройството. За безопасност са показани ограниченията на FAT32</string>
+  <string name="skip_conflicts">Пропускане на несъвместими имена и файлове</string>
+  <string name="same_length">Еднакъв размер, непроверено съдържание</string>
+  <string name="compare_bytes">Сравнение на съдържанието</string>
+  <string name="zip_locked">Първо отворете защитения ZIP с паролата му</string>
+  <string name="zip_limits">Проверяват се до 32 MiB на файл и 1 GiB общо</string>
+</resources>

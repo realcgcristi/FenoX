@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Icônes seules dans ce dossier et ses sous-dossiers</string>
+  <string name="relative_paths">Chemins relatifs</string>
+  <string name="paste_file">Coller comme fichier</string>
+  <string name="template_note">Texte initial</string>
+  <string name="linked_panes">Lier les volets</string>
+  <string name="unlinked_panes">Dissocier les volets</string>
+  <string name="compare_zip">Comparer au dossier</string>
+  <string name="offline_check">Vérifier l’accès hors connexion</string>
+  <string name="mark_seen">Marquer comme vu</string>
+  <string name="literal_query">Nom de fichier littéral</string>
+  <string name="affected_links">Liens concernés</string>
+  <string name="patch_invalid">Recherchez des fichiers binaires, des modifications importantes ou des retouches depuis l’ouverture de Git</string>
+  <string name="offline_stale">La copie hors connexion est peut-être obsolète</string>
+  <string name="no_sidecar">Aucun sous-titre externe trouvé</string>
+  <string name="offline_limited">Limite d’analyse atteinte. Choisissez moins de fichiers</string>
+  <string name="drive_uncertain">Format du lecteur inconnu. Limites FAT32 affichées par précaution</string>
+  <string name="skip_conflicts">Ignorer les noms et fichiers incompatibles</string>
+  <string name="same_length">Même taille, contenu non vérifié</string>
+  <string name="compare_bytes">Comparer le contenu des fichiers</string>
+  <string name="zip_locked">Ouvrez d’abord le ZIP protégé avec son mot de passe</string>
+  <string name="zip_limits">Vérification limitée à 32 MiB par fichier et 1 GiB au total</string>
+</resources>

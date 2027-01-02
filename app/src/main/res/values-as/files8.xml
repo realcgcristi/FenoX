@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">এই ফ’ল্ডাৰ আৰু ইয়াৰ উপফ’ল্ডাৰসমূহত কেৱল আইকন দেখুৱাওক</string>
+  <string name="relative_paths">আপেক্ষিক পাথ</string>
+  <string name="paste_file">ফাইল হিচাপে পে’ষ্ট কৰক</string>
+  <string name="template_note">আৰম্ভণিৰ পাঠ</string>
+  <string name="linked_panes">পেনেল সংযোগ কৰক</string>
+  <string name="unlinked_panes">পেনেল পৃথক কৰক</string>
+  <string name="compare_zip">ফ’ল্ডাৰৰ সৈতে তুলনা কৰক</string>
+  <string name="offline_check">অফলাইন এক্সেছ পৰীক্ষা কৰক</string>
+  <string name="mark_seen">চোৱা বুলি চিহ্নিত কৰক</string>
+  <string name="literal_query">ফাইলৰ হুবহু নাম</string>
+  <string name="affected_links">প্ৰভাৱিত লিংক</string>
+  <string name="patch_invalid">বাইনাৰী ফাইল, ডাঙৰ পৰিৱৰ্তন বা Git খোলাৰ পিছত কৰা সম্পাদনা আছে নেকি চাওক</string>
+  <string name="offline_stale">অফলাইন প্ৰতিলিপি পুৰণি হ’ব পাৰে</string>
+  <string name="no_sidecar">কোনো বাহ্যিক ছাবটাইটেল পোৱা নগ’ল</string>
+  <string name="offline_limited">স্কেনৰ সীমাত ৰৈ গ’ল। কম ফাইল বাছক</string>
+  <string name="drive_uncertain">ড্ৰাইভৰ ফৰ্মেট অজ্ঞাত। সুৰক্ষাৰ বাবে FAT32-ৰ সীমা দেখুওৱা হৈছে</string>
+  <string name="skip_conflicts">অসামঞ্জস্যপূৰ্ণ নাম আৰু ফাইল এৰি যাওক</string>
+  <string name="same_length">আকাৰ একে, বিষয়বস্তু পৰীক্ষা কৰা হোৱা নাই</string>
+  <string name="compare_bytes">ফাইলৰ বিষয়বস্তু তুলনা কৰক</string>
+  <string name="zip_locked">প্ৰথমে পাছৱৰ্ড দি লক কৰা ZIP খোলক</string>
+  <string name="zip_limits">প্ৰতি ফাইলত 32 MiB আৰু মুঠ 1 GiB লৈকে বিষয়বস্তু পৰীক্ষা কৰা হয়</string>
+</resources>

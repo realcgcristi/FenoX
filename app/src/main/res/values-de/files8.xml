@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Nur Symbole in diesem Ordner und seinen Unterordnern</string>
+  <string name="relative_paths">Relative Pfade</string>
+  <string name="paste_file">Als Datei einfügen</string>
+  <string name="template_note">Anfangstext</string>
+  <string name="linked_panes">Bereiche koppeln</string>
+  <string name="unlinked_panes">Bereiche trennen</string>
+  <string name="compare_zip">Mit Ordner vergleichen</string>
+  <string name="offline_check">Offlinezugriff prüfen</string>
+  <string name="mark_seen">Als gesehen markieren</string>
+  <string name="literal_query">Wörtlicher Dateiname</string>
+  <string name="affected_links">Betroffene Verknüpfungen</string>
+  <string name="patch_invalid">Prüfe auf Binärdateien, große Änderungen oder Bearbeitungen seit dem Öffnen von Git</string>
+  <string name="offline_stale">Die Offlinekopie ist möglicherweise veraltet</string>
+  <string name="no_sidecar">Keine externen Untertitel gefunden</string>
+  <string name="offline_limited">Prüfgrenze erreicht. Wähle weniger Dateien</string>
+  <string name="drive_uncertain">Laufwerksformat unbekannt. Vorsichtshalber gelten die angezeigten FAT32-Grenzen</string>
+  <string name="skip_conflicts">Inkompatible Namen und Dateien überspringen</string>
+  <string name="same_length">Gleiche Größe, Inhalt ungeprüft</string>
+  <string name="compare_bytes">Dateiinhalte vergleichen</string>
+  <string name="zip_locked">Öffne die geschützte ZIP-Datei zuerst mit ihrem Passwort</string>
+  <string name="zip_limits">Inhaltsprüfung bis 32 MiB pro Datei und 1 GiB insgesamt</string>
+</resources>

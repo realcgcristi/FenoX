@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Vetëm ikona në këtë dosje dhe nëndosjet e saj</string>
+  <string name="relative_paths">Shtigje relative</string>
+  <string name="paste_file">Ngjit si skedar</string>
+  <string name="template_note">Teksti fillestar</string>
+  <string name="linked_panes">Lidh panelet</string>
+  <string name="unlinked_panes">Shkëput panelet</string>
+  <string name="compare_zip">Krahaso me dosjen</string>
+  <string name="offline_check">Kontrollo qasjen jashtë linje</string>
+  <string name="mark_seen">Shëno si të parë</string>
+  <string name="literal_query">Emri i saktë i skedarit</string>
+  <string name="affected_links">Lidhjet e prekura</string>
+  <string name="patch_invalid">Kontrollo për skedarë binarë, ndryshime të mëdha ose redaktime pas hapjes së Git</string>
+  <string name="offline_stale">Kopja jashtë linje mund të jetë e vjetruar</string>
+  <string name="no_sidecar">Nuk u gjetën titra të jashtëm</string>
+  <string name="offline_limited">U arrit kufiri i skanimit. Zgjidh më pak skedarë</string>
+  <string name="drive_uncertain">Formati i diskut nuk dihet. Për siguri shfaqen kufijtë FAT32</string>
+  <string name="skip_conflicts">Anashkalo emrat dhe skedarët e papajtueshëm</string>
+  <string name="same_length">Madhësi e njëjtë, përmbajtja e pakontrolluar</string>
+  <string name="compare_bytes">Krahaso përmbajtjen e skedarëve</string>
+  <string name="zip_locked">Hap fillimisht ZIP-in e kyçur me fjalëkalimin e vet</string>
+  <string name="zip_limits">Kontrollohen deri në 32 MiB për skedar dhe 1 GiB gjithsej</string>
+</resources>

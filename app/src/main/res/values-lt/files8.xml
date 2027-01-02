@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Tik piktogramos šiame aplanke ir poaplankiuose</string>
+  <string name="relative_paths">Santykiniai keliai</string>
+  <string name="paste_file">Įklijuoti kaip failą</string>
+  <string name="template_note">Pradinis tekstas</string>
+  <string name="linked_panes">Susieti sritis</string>
+  <string name="unlinked_panes">Atsieti sritis</string>
+  <string name="compare_zip">Palyginti su aplanku</string>
+  <string name="offline_check">Tikrinti prieigą neprisijungus</string>
+  <string name="mark_seen">Pažymėti kaip peržiūrėtą</string>
+  <string name="literal_query">Tikslus failo vardas</string>
+  <string name="affected_links">Paveiktos nuorodos</string>
+  <string name="patch_invalid">Patikrinkite dvejetainius failus, didelius pakeitimus ar pataisas nuo Git atidarymo</string>
+  <string name="offline_stale">Neprisijungus pasiekiama kopija gali būti pasenusi</string>
+  <string name="no_sidecar">Nerasta išorinių subtitrų</string>
+  <string name="offline_limited">Pasiekta tikrinimo riba. Pasirinkite mažiau failų</string>
+  <string name="drive_uncertain">Nežinomas disko formatas. Dėl saugumo rodomos FAT32 ribos</string>
+  <string name="skip_conflicts">Praleisti nesuderinamus vardus ir failus</string>
+  <string name="same_length">Dydis vienodas, turinys netikrintas</string>
+  <string name="compare_bytes">Palyginti failų turinį</string>
+  <string name="zip_locked">Pirmiausia atverkite užrakintą ZIP su slaptažodžiu</string>
+  <string name="zip_limits">Tikrinama iki 32 MiB vienam failui ir 1 GiB iš viso</string>
+</resources>

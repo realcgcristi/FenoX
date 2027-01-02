@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">इस फ़ोल्डर और इसके सबफ़ोल्डर में सिर्फ़ आइकन दिखाएँ</string>
+  <string name="relative_paths">सापेक्ष पाथ</string>
+  <string name="paste_file">फ़ाइल के रूप में चिपकाएँ</string>
+  <string name="template_note">शुरुआती टेक्स्ट</string>
+  <string name="linked_panes">पैनल जोड़ें</string>
+  <string name="unlinked_panes">पैनल अलग करें</string>
+  <string name="compare_zip">फ़ोल्डर से तुलना करें</string>
+  <string name="offline_check">ऑफ़लाइन ऐक्सेस जाँचें</string>
+  <string name="mark_seen">देखा हुआ चिह्नित करें</string>
+  <string name="literal_query">फ़ाइल का नाम हूबहू</string>
+  <string name="affected_links">प्रभावित लिंक</string>
+  <string name="patch_invalid">बाइनरी फ़ाइलें, बड़े बदलाव या Git खोलने के बाद किए गए बदलाव जाँचें</string>
+  <string name="offline_stale">ऑफ़लाइन कॉपी पुरानी हो सकती है</string>
+  <string name="no_sidecar">कोई बाहरी सबटाइटल नहीं मिला</string>
+  <string name="offline_limited">स्कैन की सीमा पूरी हो गई। कम फ़ाइलें चुनें</string>
+  <string name="drive_uncertain">ड्राइव का फ़ॉर्मैट अज्ञात है। सुरक्षा के लिए FAT32 की सीमाएँ दिखाई जा रही हैं</string>
+  <string name="skip_conflicts">असंगत नाम और फ़ाइलें छोड़ें</string>
+  <string name="same_length">साइज़ एक जैसा है, सामग्री नहीं जाँची गई</string>
+  <string name="compare_bytes">फ़ाइलों की सामग्री की तुलना करें</string>
+  <string name="zip_locked">पहले पासवर्ड से लॉक की गई ZIP खोलें</string>
+  <string name="zip_limits">हर फ़ाइल में 32 MiB और कुल 1 GiB तक की सामग्री जाँची जाती है</string>
+</resources>

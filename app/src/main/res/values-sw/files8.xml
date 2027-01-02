@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Onyesha aikoni pekee katika folda hii na folda zake ndogo</string>
+  <string name="relative_paths">Njia husiani</string>
+  <string name="paste_file">Bandika kama faili</string>
+  <string name="template_note">Maandishi ya kuanzia</string>
+  <string name="linked_panes">Unganisha vidirisha</string>
+  <string name="unlinked_panes">Tenganisha vidirisha</string>
+  <string name="compare_zip">Linganisha na folda</string>
+  <string name="offline_check">Kagua ufikiaji bila mtandao</string>
+  <string name="mark_seen">Tia alama kuwa imeonwa</string>
+  <string name="literal_query">Jina halisi la faili</string>
+  <string name="affected_links">Viungo vinavyoathiriwa</string>
+  <string name="patch_invalid">Angalia kama kuna faili za jozi, mabadiliko makubwa au mabadiliko yaliyofanywa baada ya kufungua Git</string>
+  <string name="offline_stale">Huenda nakala ya nje ya mtandao imepitwa na wakati</string>
+  <string name="no_sidecar">Hakuna manukuu ya nje yaliyopatikana</string>
+  <string name="offline_limited">Kikomo cha uchanganuzi kimefikiwa. Chagua faili chache zaidi</string>
+  <string name="drive_uncertain">Umbizo la hifadhi halijulikani. Vikomo vya FAT32 vinaonyeshwa kwa tahadhari</string>
+  <string name="skip_conflicts">Ruka majina na faili zisizooana</string>
+  <string name="same_length">Ukubwa sawa, maudhui hayajakaguliwa</string>
+  <string name="compare_bytes">Linganisha maudhui ya faili</string>
+  <string name="zip_locked">Kwanza fungua ZIP iliyofungwa kwa kutumia nenosiri lake</string>
+  <string name="zip_limits">Hadi 32 MiB hukaguliwa kwa kila faili na 1 GiB kwa jumla</string>
+</resources>

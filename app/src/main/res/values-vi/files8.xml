@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Chỉ hiện biểu tượng trong thư mục này và thư mục con</string>
+  <string name="relative_paths">Đường dẫn tương đối</string>
+  <string name="paste_file">Dán thành tệp</string>
+  <string name="template_note">Văn bản ban đầu</string>
+  <string name="linked_panes">Liên kết các ngăn</string>
+  <string name="unlinked_panes">Bỏ liên kết các ngăn</string>
+  <string name="compare_zip">So sánh với thư mục</string>
+  <string name="offline_check">Kiểm tra truy cập ngoại tuyến</string>
+  <string name="mark_seen">Đánh dấu đã xem</string>
+  <string name="literal_query">Tên tệp nguyên văn</string>
+  <string name="affected_links">Liên kết bị ảnh hưởng</string>
+  <string name="patch_invalid">Kiểm tra tệp nhị phân, thay đổi lớn hoặc chỉnh sửa sau khi mở Git</string>
+  <string name="offline_stale">Bản sao ngoại tuyến có thể đã cũ</string>
+  <string name="no_sidecar">Không tìm thấy phụ đề ngoài</string>
+  <string name="offline_limited">Đã đạt giới hạn quét. Chọn ít tệp hơn</string>
+  <string name="drive_uncertain">Không rõ định dạng ổ đĩa. Hiện giới hạn FAT32 để đảm bảo an toàn</string>
+  <string name="skip_conflicts">Bỏ qua tên và tệp không tương thích</string>
+  <string name="same_length">Cùng kích thước, chưa kiểm tra nội dung</string>
+  <string name="compare_bytes">So sánh nội dung tệp</string>
+  <string name="zip_locked">Mở ZIP bị khóa bằng mật khẩu trước</string>
+  <string name="zip_limits">Kiểm tra tối đa 32 MiB mỗi tệp và tổng cộng 1 GiB</string>
+</resources>

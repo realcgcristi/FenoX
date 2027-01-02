@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">यो फोल्डर र यसका सबफोल्डरहरूमा आइकन मात्र देखाउनुहोस्</string>
+  <string name="relative_paths">सापेक्ष पाथ</string>
+  <string name="paste_file">फाइलका रूपमा टाँस्नुहोस्</string>
+  <string name="template_note">सुरुको पाठ</string>
+  <string name="linked_panes">प्यानल जोड्नुहोस्</string>
+  <string name="unlinked_panes">प्यानल छुट्याउनुहोस्</string>
+  <string name="compare_zip">फोल्डरसँग तुलना गर्नुहोस्</string>
+  <string name="offline_check">अफलाइन पहुँच जाँच्नुहोस्</string>
+  <string name="mark_seen">हेरिएको भनी चिन्ह लगाउनुहोस्</string>
+  <string name="literal_query">फाइलको हुबहु नाम</string>
+  <string name="affected_links">प्रभावित लिङ्कहरू</string>
+  <string name="patch_invalid">बाइनरी फाइल, ठूला परिवर्तन वा Git खोलेपछि गरिएका सम्पादनहरू जाँच्नुहोस्</string>
+  <string name="offline_stale">अफलाइन प्रतिलिपि पुरानो हुन सक्छ</string>
+  <string name="no_sidecar">बाह्य सबटाइटल भेटिएन</string>
+  <string name="offline_limited">स्क्यानको सीमा पुग्यो। थोरै फाइल छान्नुहोस्</string>
+  <string name="drive_uncertain">ड्राइभको ढाँचा अज्ञात छ। सुरक्षाका लागि FAT32 का सीमा देखाइएका छन्</string>
+  <string name="skip_conflicts">नमिल्ने नाम र फाइल छाड्नुहोस्</string>
+  <string name="same_length">आकार उस्तै छ, सामग्री जाँचिएको छैन</string>
+  <string name="compare_bytes">फाइलको सामग्री तुलना गर्नुहोस्</string>
+  <string name="zip_locked">पहिले पासवर्ड हालेर लक गरिएको ZIP खोल्नुहोस्</string>
+  <string name="zip_limits">हरेक फाइलमा 32 MiB र जम्मा 1 GiB सम्म सामग्री जाँचिन्छ</string>
+</resources>

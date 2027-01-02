@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">اس فولڈر اور ذیلی فولڈروں میں صرف آئیکن</string>
+  <string name="relative_paths">نسبتی راستے</string>
+  <string name="paste_file">بطور فائل پیسٹ کریں</string>
+  <string name="template_note">ابتدائی متن</string>
+  <string name="linked_panes">پینل جوڑیں</string>
+  <string name="unlinked_panes">پینل الگ کریں</string>
+  <string name="compare_zip">فولڈر سے موازنہ</string>
+  <string name="offline_check">آف لائن رسائی جانچیں</string>
+  <string name="mark_seen">دیکھا ہوا نشان زد کریں</string>
+  <string name="literal_query">فائل کا عین نام</string>
+  <string name="affected_links">متاثرہ لنکس</string>
+  <string name="patch_invalid">بائنری فائلیں، بڑی تبدیلیاں یا Git کھولنے کے بعد کی ترامیم جانچیں</string>
+  <string name="offline_stale">آف لائن کاپی پرانی ہو سکتی ہے</string>
+  <string name="no_sidecar">بیرونی سب ٹائٹل نہیں ملے</string>
+  <string name="offline_limited">اسکین کی حد پوری۔ کم فائلیں چنیں</string>
+  <string name="drive_uncertain">ڈرائیو کا فارمیٹ نامعلوم۔ احتیاطاً FAT32 کی حدیں دکھائی گئی ہیں</string>
+  <string name="skip_conflicts">غیر موافق نام اور فائلیں چھوڑیں</string>
+  <string name="same_length">سائز برابر، مواد نہیں جانچا</string>
+  <string name="compare_bytes">فائلوں کے مواد کا موازنہ</string>
+  <string name="zip_locked">پہلے مقفل ZIP کو اس کے پاس ورڈ سے کھولیں</string>
+  <string name="zip_limits">فی فائل 32 MiB اور مجموعی طور پر 1 GiB تک جانچ</string>
+</resources>

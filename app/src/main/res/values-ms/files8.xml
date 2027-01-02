@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Ikon sahaja dalam folder ini dan subfoldernya</string>
+  <string name="relative_paths">Laluan relatif</string>
+  <string name="paste_file">Tampal sebagai fail</string>
+  <string name="template_note">Teks permulaan</string>
+  <string name="linked_panes">Pautkan panel</string>
+  <string name="unlinked_panes">Nyahpaut panel</string>
+  <string name="compare_zip">Bandingkan dengan folder</string>
+  <string name="offline_check">Semak akses luar talian</string>
+  <string name="mark_seen">Tandakan sudah dilihat</string>
+  <string name="literal_query">Nama fail literal</string>
+  <string name="affected_links">Pautan terjejas</string>
+  <string name="patch_invalid">Semak fail binari, perubahan besar atau suntingan sejak membuka Git</string>
+  <string name="offline_stale">Salinan luar talian mungkin lapuk</string>
+  <string name="no_sidecar">Tiada sari kata luaran ditemui</string>
+  <string name="offline_limited">Had imbasan dicapai. Pilih lebih sedikit fail</string>
+  <string name="drive_uncertain">Format pemacu tidak diketahui. Had FAT32 dipaparkan demi keselamatan</string>
+  <string name="skip_conflicts">Langkau nama dan fail yang tidak serasi</string>
+  <string name="same_length">Saiz sama, kandungan belum disemak</string>
+  <string name="compare_bytes">Bandingkan kandungan fail</string>
+  <string name="zip_locked">Buka dahulu ZIP berkunci dengan kata laluannya</string>
+  <string name="zip_limits">Semakan sehingga 32 MiB setiap fail dan 1 GiB keseluruhan</string>
+</resources>

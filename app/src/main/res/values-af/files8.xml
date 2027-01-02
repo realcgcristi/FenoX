@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Net ikone in hierdie vouer en subvouers</string>
+  <string name="relative_paths">Relatiewe paaie</string>
+  <string name="paste_file">Plak as lêer</string>
+  <string name="template_note">Beginteks</string>
+  <string name="linked_panes">Koppel panele</string>
+  <string name="unlinked_panes">Ontkoppel panele</string>
+  <string name="compare_zip">Vergelyk met vouer</string>
+  <string name="offline_check">Gaan vanlyn toegang na</string>
+  <string name="mark_seen">Merk as gesien</string>
+  <string name="literal_query">Letterlike lêernaam</string>
+  <string name="affected_links">Geraakte skakels</string>
+  <string name="patch_invalid">Kyk vir binêre lêers, groot veranderinge of wysigings sedert Git oopgemaak is</string>
+  <string name="offline_stale">Die vanlyn afskrif is dalk verouderd</string>
+  <string name="no_sidecar">Geen eksterne onderskrifte gevind nie</string>
+  <string name="offline_limited">Skandeerperk bereik. Kies minder lêers</string>
+  <string name="drive_uncertain">Onbekende skyfformaat. FAT32-perke word vir veiligheid gewys</string>
+  <string name="skip_conflicts">Slaan onversoenbare name en lêers oor</string>
+  <string name="same_length">Dieselfde grootte, inhoud nie nagegaan nie</string>
+  <string name="compare_bytes">Vergelyk lêerinhoud</string>
+  <string name="zip_locked">Maak eers die geslote ZIP-lêer met sy wagwoord oop</string>
+  <string name="zip_limits">Inhoud word tot 32 MiB per lêer en 1 GiB altesaam nagegaan</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Alleen pictogrammen in deze map en submappen</string>
+  <string name="relative_paths">Relatieve paden</string>
+  <string name="paste_file">Plakken als bestand</string>
+  <string name="template_note">Begintekst</string>
+  <string name="linked_panes">Panelen koppelen</string>
+  <string name="unlinked_panes">Panelen ontkoppelen</string>
+  <string name="compare_zip">Vergelijken met map</string>
+  <string name="offline_check">Offlinetoegang controleren</string>
+  <string name="mark_seen">Markeren als gezien</string>
+  <string name="literal_query">Letterlijke bestandsnaam</string>
+  <string name="affected_links">Betrokken koppelingen</string>
+  <string name="patch_invalid">Controleer op binaire bestanden, grote wijzigingen of bewerkingen sinds het openen van Git</string>
+  <string name="offline_stale">De offlinekopie kan verouderd zijn</string>
+  <string name="no_sidecar">Geen externe ondertitels gevonden</string>
+  <string name="offline_limited">Scanlimiet bereikt. Kies minder bestanden</string>
+  <string name="drive_uncertain">Onbekende schijfindeling. Voor de zekerheid worden de FAT32-limieten getoond</string>
+  <string name="skip_conflicts">Niet-compatibele namen en bestanden overslaan</string>
+  <string name="same_length">Gelijke grootte, inhoud niet gecontroleerd</string>
+  <string name="compare_bytes">Bestandsinhoud vergelijken</string>
+  <string name="zip_locked">Open eerst het vergrendelde ZIP-bestand met het wachtwoord</string>
+  <string name="zip_limits">Inhoudscontrole tot 32 MiB per bestand en 1 GiB in totaal</string>
+</resources>

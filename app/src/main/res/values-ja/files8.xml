@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">このフォルダとサブフォルダではアイコンのみ表示</string>
+  <string name="relative_paths">相対パス</string>
+  <string name="paste_file">ファイルとして貼り付け</string>
+  <string name="template_note">初期テキスト</string>
+  <string name="linked_panes">ペインを連動</string>
+  <string name="unlinked_panes">ペインの連動を解除</string>
+  <string name="compare_zip">フォルダと比較</string>
+  <string name="offline_check">オフラインでのアクセスを確認</string>
+  <string name="mark_seen">確認済みにする</string>
+  <string name="literal_query">ファイル名をそのまま検索</string>
+  <string name="affected_links">影響を受けるリンク</string>
+  <string name="patch_invalid">バイナリファイル、大きな変更、Git を開いてからの編集がないか確認してください</string>
+  <string name="offline_stale">オフラインのコピーが古い可能性があります</string>
+  <string name="no_sidecar">外部字幕がありません</string>
+  <string name="offline_limited">スキャン上限に達しました。選択するファイルを減らしてください</string>
+  <string name="drive_uncertain">ドライブ形式が不明です。安全のため FAT32 の制限を表示しています</string>
+  <string name="skip_conflicts">互換性のない名前とファイルをスキップ</string>
+  <string name="same_length">サイズは同じです。内容は未確認です</string>
+  <string name="compare_bytes">ファイルの内容を比較</string>
+  <string name="zip_locked">先にパスワードで保護された ZIP を開いてください</string>
+  <string name="zip_limits">内容の確認は各ファイル 32 MiB、合計 1 GiB までです</string>
+</resources>

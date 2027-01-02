@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Bonisa izithonjana kuphela kule folda nakumafolda ayo amancane</string>
+  <string name="relative_paths">Izindlela ezihlobene</string>
+  <string name="paste_file">Namathisela njengefayela</string>
+  <string name="template_note">Umbhalo wokuqala</string>
+  <string name="linked_panes">Xhumanisa amafasitelana</string>
+  <string name="unlinked_panes">Nqamula ukuxhumana kwamafasitelana</string>
+  <string name="compare_zip">Qhathanisa nefolda</string>
+  <string name="offline_check">Hlola ukufinyelela ungaxhunyiwe ku-inthanethi</string>
+  <string name="mark_seen">Maka njengokuboniwe</string>
+  <string name="literal_query">Igama lefayela njengoba linjalo</string>
+  <string name="affected_links">Izixhumanisi ezithintekayo</string>
+  <string name="patch_invalid">Hlola amafayela kanambambili, izinguquko ezinkulu noma ukuhlela okwenziwe ngemva kokuvula i-Git</string>
+  <string name="offline_stale">Ikhophi engaxhunyiwe ku-inthanethi ingase iphelelwe isikhathi</string>
+  <string name="no_sidecar">Ayikho imibhalo engezansi yangaphandle etholakele</string>
+  <string name="offline_limited">Kufinyelelwe emkhawulweni wokuskena. Khetha amafayela ambalwa</string>
+  <string name="drive_uncertain">Ifomethi yedrayivu ayaziwa. Kuboniswa imikhawulo ye-FAT32 ukuze kuphephe</string>
+  <string name="skip_conflicts">Yeqa amagama namafayela angahambisani</string>
+  <string name="same_length">Usayizi uyafana, okuqukethwe akuhloliwe</string>
+  <string name="compare_bytes">Qhathanisa okuqukethwe kwamafayela</string>
+  <string name="zip_locked">Qala uvule i-ZIP ekhiyiwe ngephasiwedi yayo</string>
+  <string name="zip_limits">Kuhlolwa kufika ku-32 MiB ngefayela ngalinye naku-1 GiB sekukonke</string>
+</resources>

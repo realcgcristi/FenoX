@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Бұл қалта мен ішкі қалталарда тек белгішелер</string>
+  <string name="relative_paths">Салыстырмалы жолдар</string>
+  <string name="paste_file">Файл ретінде қою</string>
+  <string name="template_note">Бастапқы мәтін</string>
+  <string name="linked_panes">Панельдерді байланыстыру</string>
+  <string name="unlinked_panes">Панельдерді ажырату</string>
+  <string name="compare_zip">Қалтамен салыстыру</string>
+  <string name="offline_check">Офлайн қолжетімділікті тексеру</string>
+  <string name="mark_seen">Қаралды деп белгілеу</string>
+  <string name="literal_query">Файлдың дәл атауы</string>
+  <string name="affected_links">Өзгеріс әсер ететін сілтемелер</string>
+  <string name="patch_invalid">Екілік файлдарды, үлкен өзгерістерді немесе Git ашылғаннан кейінгі түзетулерді тексеріңіз</string>
+  <string name="offline_stale">Офлайн көшірме ескірген болуы мүмкін</string>
+  <string name="no_sidecar">Сыртқы субтитр табылмады</string>
+  <string name="offline_limited">Тексеру шегіне жетті. Азырақ файл таңдаңыз</string>
+  <string name="drive_uncertain">Диск пішімі белгісіз. Қауіпсіздік үшін FAT32 шектеулері көрсетіледі</string>
+  <string name="skip_conflicts">Үйлесімсіз атаулар мен файлдарды өткізу</string>
+  <string name="same_length">Өлшемі бірдей, мазмұны тексерілмеді</string>
+  <string name="compare_bytes">Файл мазмұнын салыстыру</string>
+  <string name="zip_locked">Алдымен құлыпталған ZIP файлын құпиясөзбен ашыңыз</string>
+  <string name="zip_limits">Әр файлдан 32 MiB, жалпы 1 GiB дейін тексеріледі</string>
+</resources>

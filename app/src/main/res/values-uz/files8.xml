@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Bu jild va ichki jildlarda faqat belgilar</string>
+  <string name="relative_paths">Nisbiy yoʻllar</string>
+  <string name="paste_file">Fayl sifatida joylash</string>
+  <string name="template_note">Boshlangʻich matn</string>
+  <string name="linked_panes">Panellarni bogʻlash</string>
+  <string name="unlinked_panes">Panellarni ajratish</string>
+  <string name="compare_zip">Jild bilan solishtirish</string>
+  <string name="offline_check">Oflayn kirishni tekshirish</string>
+  <string name="mark_seen">Koʻrilgan deb belgilash</string>
+  <string name="literal_query">Faylning aniq nomi</string>
+  <string name="affected_links">Taʼsirlangan havolalar</string>
+  <string name="patch_invalid">Ikkilik fayllarni, katta oʻzgarishlarni yoki Git ochilgandan keyingi tahrirlarni tekshiring</string>
+  <string name="offline_stale">Oflayn nusxa eskirgan boʻlishi mumkin</string>
+  <string name="no_sidecar">Tashqi subtitr topilmadi</string>
+  <string name="offline_limited">Tekshiruv chegarasiga yetildi. Kamroq fayl tanlang</string>
+  <string name="drive_uncertain">Disk formati nomaʼlum. Xavfsizlik uchun FAT32 chegaralari koʻrsatilmoqda</string>
+  <string name="skip_conflicts">Mos kelmaydigan nom va fayllarni oʻtkazish</string>
+  <string name="same_length">Hajmi bir xil, mazmuni tekshirilmagan</string>
+  <string name="compare_bytes">Fayllar mazmunini solishtirish</string>
+  <string name="zip_locked">Avval qulflangan ZIP faylini paroli bilan oching</string>
+  <string name="zip_limits">Har bir fayldan 32 MiB, jami 1 GiB gacha tekshiriladi</string>
+</resources>

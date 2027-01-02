@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Само иконе у овој фасцикли и потфасциклама</string>
+  <string name="relative_paths">Релативне путање</string>
+  <string name="paste_file">Налепи као датотеку</string>
+  <string name="template_note">Почетни текст</string>
+  <string name="linked_panes">Повежи окна</string>
+  <string name="unlinked_panes">Раздвоји окна</string>
+  <string name="compare_zip">Упореди са фасциклом</string>
+  <string name="offline_check">Провери приступ ван мреже</string>
+  <string name="mark_seen">Означи као виђено</string>
+  <string name="literal_query">Дослован назив датотеке</string>
+  <string name="affected_links">Погођени линкови</string>
+  <string name="patch_invalid">Проверите бинарне датотеке, велике промене или измене након отварања Git алата</string>
+  <string name="offline_stale">Копија ван мреже је можда застарела</string>
+  <string name="no_sidecar">Спољни титлови нису пронађени</string>
+  <string name="offline_limited">Достигнута је граница провере. Изаберите мање датотека</string>
+  <string name="drive_uncertain">Непознат формат диска. Ради безбедности приказана су ограничења FAT32</string>
+  <string name="skip_conflicts">Прескочи некомпатибилне називе и датотеке</string>
+  <string name="same_length">Иста величина, садржај није проверен</string>
+  <string name="compare_bytes">Упореди садржај датотека</string>
+  <string name="zip_locked">Прво отворите заштићени ZIP лозинком</string>
+  <string name="zip_limits">Провера обухвата до 32 MiB по датотеци и укупно 1 GiB</string>
+</resources>

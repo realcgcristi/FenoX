@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">此資料夾和子資料夾只顯示圖示</string>
+  <string name="relative_paths">相對路徑</string>
+  <string name="paste_file">貼上為檔案</string>
+  <string name="template_note">初始文字</string>
+  <string name="linked_panes">連結窗格</string>
+  <string name="unlinked_panes">取消連結窗格</string>
+  <string name="compare_zip">與資料夾比較</string>
+  <string name="offline_check">檢查離線存取</string>
+  <string name="mark_seen">標為已檢視</string>
+  <string name="literal_query">依原樣比對檔名</string>
+  <string name="affected_links">受影響的連結</string>
+  <string name="patch_invalid">請檢查是否有二進位檔案、大量變更或開啟 Git 後的編輯</string>
+  <string name="offline_stale">離線副本可能已過期</string>
+  <string name="no_sidecar">找不到外掛字幕</string>
+  <string name="offline_limited">已達掃描上限。請減少選取的檔案</string>
+  <string name="drive_uncertain">磁碟格式不明。為安全起見，顯示 FAT32 的限制</string>
+  <string name="skip_conflicts">略過不相容的名稱和檔案</string>
+  <string name="same_length">大小相同，未檢查內容</string>
+  <string name="compare_bytes">比較檔案內容</string>
+  <string name="zip_locked">請先以密碼開啟鎖定的 ZIP 檔案</string>
+  <string name="zip_limits">每個檔案最多檢查 32 MiB，共計最多 1 GiB</string>
+</resources>

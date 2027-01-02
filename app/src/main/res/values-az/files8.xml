@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Bu qovluqda və alt qovluqlarda yalnız ikonlar</string>
+  <string name="relative_paths">Nisbi yollar</string>
+  <string name="paste_file">Fayl kimi yapışdır</string>
+  <string name="template_note">İlkin mətn</string>
+  <string name="linked_panes">Panelləri əlaqələndir</string>
+  <string name="unlinked_panes">Panellərin əlaqəsini kəs</string>
+  <string name="compare_zip">Qovluqla müqayisə et</string>
+  <string name="offline_check">Oflayn girişi yoxla</string>
+  <string name="mark_seen">Baxılmış kimi işarələ</string>
+  <string name="literal_query">Faylın dəqiq adı</string>
+  <string name="affected_links">Təsirlənən keçidlər</string>
+  <string name="patch_invalid">İkili faylları, böyük dəyişiklikləri və ya Git açıldıqdan sonra düzəlişləri yoxlayın</string>
+  <string name="offline_stale">Oflayn nüsxə köhnəlmiş ola bilər</string>
+  <string name="no_sidecar">Xarici altyazı tapılmadı</string>
+  <string name="offline_limited">Skan həddinə çatıldı. Daha az fayl seçin</string>
+  <string name="drive_uncertain">Disk formatı naməlumdur. Təhlükəsizlik üçün FAT32 hədləri göstərilir</string>
+  <string name="skip_conflicts">Uyğunsuz adları və faylları ötür</string>
+  <string name="same_length">Ölçü eynidir, məzmun yoxlanılmayıb</string>
+  <string name="compare_bytes">Fayl məzmunlarını müqayisə et</string>
+  <string name="zip_locked">Əvvəl kilidli ZIP faylını parolu ilə açın</string>
+  <string name="zip_limits">Fayl başına 32 MiB, ümumilikdə 1 GiB qədər yoxlanır</string>
+</resources>

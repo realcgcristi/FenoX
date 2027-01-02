@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Doar pictograme în acest dosar și în subdosare</string>
+  <string name="relative_paths">Căi relative</string>
+  <string name="paste_file">Lipește ca fișier</string>
+  <string name="template_note">Text inițial</string>
+  <string name="linked_panes">Leagă panourile</string>
+  <string name="unlinked_panes">Dezleagă panourile</string>
+  <string name="compare_zip">Compară cu un dosar</string>
+  <string name="offline_check">Verifică accesul offline</string>
+  <string name="mark_seen">Marchează ca văzut</string>
+  <string name="literal_query">Numele exact al fișierului</string>
+  <string name="affected_links">Legături afectate</string>
+  <string name="patch_invalid">Verifică dacă există fișiere binare, modificări mari sau editări făcute după deschiderea Git</string>
+  <string name="offline_stale">Copia offline poate fi învechită</string>
+  <string name="no_sidecar">Nu s-au găsit subtitrări externe</string>
+  <string name="offline_limited">Scanare oprită la limită. Alege mai puține fișiere</string>
+  <string name="drive_uncertain">Format necunoscut al unității. Se afișează limitele FAT32 pentru siguranță</string>
+  <string name="skip_conflicts">Omite numele și fișierele incompatibile</string>
+  <string name="same_length">Aceeași dimensiune, conținut neverificat</string>
+  <string name="compare_bytes">Compară conținutul fișierelor</string>
+  <string name="zip_locked">Deschide mai întâi arhiva ZIP cu parola ei</string>
+  <string name="zip_limits">Se verifică până la 32 MiB per fișier și 1 GiB în total</string>
+</resources>

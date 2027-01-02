@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Només icones en aquesta carpeta i subcarpetes</string>
+  <string name="relative_paths">Camins relatius</string>
+  <string name="paste_file">Enganxa com a fitxer</string>
+  <string name="template_note">Text inicial</string>
+  <string name="linked_panes">Vincula els plafons</string>
+  <string name="unlinked_panes">Desvincula els plafons</string>
+  <string name="compare_zip">Compara amb una carpeta</string>
+  <string name="offline_check">Comprova l’accés sense connexió</string>
+  <string name="mark_seen">Marca com a vist</string>
+  <string name="literal_query">Nom literal del fitxer</string>
+  <string name="affected_links">Enllaços afectats</string>
+  <string name="patch_invalid">Comprova si hi ha fitxers binaris, canvis grans o edicions des que has obert Git</string>
+  <string name="offline_stale">La còpia sense connexió pot estar desactualitzada</string>
+  <string name="no_sidecar">No s’han trobat subtítols externs</string>
+  <string name="offline_limited">Límit d’anàlisi assolit. Tria menys fitxers</string>
+  <string name="drive_uncertain">Format de la unitat desconegut. Per seguretat es mostren els límits de FAT32</string>
+  <string name="skip_conflicts">Omet noms i fitxers incompatibles</string>
+  <string name="same_length">Mateixa mida, contingut sense comprovar</string>
+  <string name="compare_bytes">Compara el contingut dels fitxers</string>
+  <string name="zip_locked">Obre primer el ZIP protegit amb la contrasenya</string>
+  <string name="zip_limits">La comprovació cobreix fins a 32 MiB per fitxer i 1 GiB en total</string>
+</resources>

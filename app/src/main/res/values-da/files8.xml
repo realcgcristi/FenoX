@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Kun ikoner i denne mappe og dens undermapper</string>
+  <string name="relative_paths">Relative stier</string>
+  <string name="paste_file">Indsæt som fil</string>
+  <string name="template_note">Starttekst</string>
+  <string name="linked_panes">Forbind paneler</string>
+  <string name="unlinked_panes">Adskil paneler</string>
+  <string name="compare_zip">Sammenlign med mappe</string>
+  <string name="offline_check">Tjek offlineadgang</string>
+  <string name="mark_seen">Markér som set</string>
+  <string name="literal_query">Ordret filnavn</string>
+  <string name="affected_links">Berørte links</string>
+  <string name="patch_invalid">Tjek for binære filer, store ændringer eller redigeringer siden åbning af Git</string>
+  <string name="offline_stale">Offlinekopien kan være forældet</string>
+  <string name="no_sidecar">Ingen eksterne undertekster fundet</string>
+  <string name="offline_limited">Grænsen for scanning er nået. Vælg færre filer</string>
+  <string name="drive_uncertain">Ukendt drevformat. FAT32-grænser vises for en sikkerheds skyld</string>
+  <string name="skip_conflicts">Spring inkompatible navne og filer over</string>
+  <string name="same_length">Samme størrelse, indholdet er ikke tjekket</string>
+  <string name="compare_bytes">Sammenlign filindhold</string>
+  <string name="zip_locked">Åbn først den låste ZIP-fil med adgangskoden</string>
+  <string name="zip_limits">Indhold tjekkes op til 32 MiB pr. fil og 1 GiB i alt</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+  <string name="icons_only">Icons only in this folder and its subfolders</string>
+  <string name="relative_paths">Relative paths</string>
+  <string name="paste_file">Paste as file</string>
+  <string name="template_note">Starter text</string>
+  <string name="linked_panes">Link panes</string>
+  <string name="unlinked_panes">Unlink panes</string>
+  <string name="compare_zip">Compare with folder</string>
+  <string name="offline_check">Check offline access</string>
+  <string name="mark_seen">Mark as seen</string>
+  <string name="literal_query">Literal filename</string>
+  <string name="affected_links">Affected links</string>
+  <string name="patch_invalid">Check for binary files, large changes or edits since opening Git</string>
+  <string name="offline_stale">Offline copy may be out of date</string>
+  <string name="no_sidecar">No external subtitles found</string>
+  <string name="offline_limited">Stopped at the scan limit. Choose fewer files</string>
+  <string name="drive_uncertain">Drive format unknown. Showing FAT32 limits for safety</string>
+  <string name="skip_conflicts">Skip incompatible names and files</string>
+  <string name="same_length">Same size, contents not checked</string>
+  <string name="compare_bytes">Compare file contents</string>
+  <string name="zip_locked">Open the locked ZIP with its password first</string>
+  <string name="zip_limits">Content check covers up to 32 MiB per file and 1 GiB in total</string>
+</resources>

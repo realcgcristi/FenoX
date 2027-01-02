@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">Hanya ikon di folder dan subfolder ini</string>
+  <string name="relative_paths">Jalur relatif</string>
+  <string name="paste_file">Tempel sebagai berkas</string>
+  <string name="template_note">Teks awal</string>
+  <string name="linked_panes">Tautkan panel</string>
+  <string name="unlinked_panes">Lepas tautan panel</string>
+  <string name="compare_zip">Bandingkan dengan folder</string>
+  <string name="offline_check">Periksa akses offline</string>
+  <string name="mark_seen">Tandai sudah dilihat</string>
+  <string name="literal_query">Nama berkas apa adanya</string>
+  <string name="affected_links">Tautan terdampak</string>
+  <string name="patch_invalid">Periksa berkas biner, perubahan besar, atau suntingan sejak membuka Git</string>
+  <string name="offline_stale">Salinan offline mungkin kedaluwarsa</string>
+  <string name="no_sidecar">Tidak ada subtitel eksternal</string>
+  <string name="offline_limited">Batas pemindaian tercapai. Pilih lebih sedikit berkas</string>
+  <string name="drive_uncertain">Format drive tidak diketahui. Batas FAT32 ditampilkan demi keamanan</string>
+  <string name="skip_conflicts">Lewati nama dan berkas yang tidak kompatibel</string>
+  <string name="same_length">Ukuran sama, isi belum diperiksa</string>
+  <string name="compare_bytes">Bandingkan isi berkas</string>
+  <string name="zip_locked">Buka dulu ZIP yang terkunci dengan kata sandinya</string>
+  <string name="zip_limits">Pemeriksaan hingga 32 MiB per berkas dan total 1 GiB</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+  <string name="icons_only">סמלים בלבד בתיקייה זו ובתיקיות המשנה שלה</string>
+  <string name="relative_paths">נתיבים יחסיים</string>
+  <string name="paste_file">הדבקה כקובץ</string>
+  <string name="template_note">טקסט התחלתי</string>
+  <string name="linked_panes">קישור חלוניות</string>
+  <string name="unlinked_panes">ניתוק חלוניות</string>
+  <string name="compare_zip">השוואה לתיקייה</string>
+  <string name="offline_check">בדיקת גישה ללא חיבור</string>
+  <string name="mark_seen">סימון כנצפה</string>
+  <string name="literal_query">שם קובץ מדויק</string>
+  <string name="affected_links">קישורים מושפעים</string>
+  <string name="patch_invalid">יש לבדוק קבצים בינריים, שינויים גדולים או עריכות מאז פתיחת Git</string>
+  <string name="offline_stale">ייתכן שהעותק הלא מקוון אינו מעודכן</string>
+  <string name="no_sidecar">לא נמצאו כתוביות חיצוניות</string>
+  <string name="offline_limited">הסריקה הגיעה למגבלה. בחרו פחות קבצים</string>
+  <string name="drive_uncertain">תבנית הכונן אינה ידועה. מגבלות FAT32 מוצגות ליתר ביטחון</string>
+  <string name="skip_conflicts">דילוג על שמות וקבצים לא תואמים</string>
+  <string name="same_length">גודל זהה, התוכן לא נבדק</string>
+  <string name="compare_bytes">השוואת תוכן הקבצים</string>
+  <string name="zip_locked">יש לפתוח תחילה את קובץ ה־ZIP הנעול באמצעות הסיסמה שלו</string>
+  <string name="zip_limits">בדיקת תוכן של עד 32 MiB לקובץ ועד 1 GiB בסך הכול</string>
+</resources>
