@@ -2,6 +2,7 @@ package com.local.filemanager.ui.analysis
 
 import android.widget.Toast
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.*
@@ -203,6 +204,16 @@ internal fun Find(
   var query by remember { mutableStateOf(initial) }
   val parsed = remember(query, context) { natural(context, query) }
   var interpret by remember(query) { mutableStateOf(true) }
+  var edited by remember(query, context) { mutableStateOf<Natural?>(null) }
+  val controls = edited ?: parsed.takeIf { interpret }
+  val defaults = remember(context, query) { literal(context, query) }
+  val omissions by settings.omissions.collectAsStateWithLifecycle()
+  val picked = remember(hidden, paused, omissions) { mutableStateMapOf<String, DriveHit>() }
+  fun key(hit: DriveHit) = if (hit.location is Location.Local) hit.path else hit.driveKey + "\u0000" + hit.path
+  fun toggle(hit: DriveHit) {
+    val id = key(hit)
+    if (picked.remove(id) == null) picked[id] = hit
+  }
   var names by remember { mutableStateOf(true) }
   var documents by remember { mutableStateOf(universal) }
   var transcripts by remember { mutableStateOf(universal) }
@@ -242,7 +253,6 @@ internal fun Find(
       reveal(hit.path)
     } else target = hit
   }
-  val omissions by settings.omissions.collectAsStateWithLifecycle()
   fun reset() {
     val old = pages
     pages = null
@@ -252,12 +262,11 @@ internal fun Find(
   }
   DisposableEffect(Unit) { onDispose { reset() } }
   LaunchedEffect(hidden, paused, omissions) { reset() }
-  fun run() {
-    if (loading || query.isBlank()) return
+  fun search(filters: Natural?) {
+    if (loading || query.isBlank() && filters == null) return
     val available = drives.filter { it.key in selection }
     if (available.isEmpty()) return
-    val filters = parsed.takeIf { interpret }
-    val term = filters?.term ?: query.trim()
+    val term = filters?.term ?: defaults.term
     if (!names && term.isBlank()) return
     reset()
     loading = true
@@ -305,6 +314,8 @@ internal fun Find(
     }
   }
 
+  fun run() = search(controls)
+
   if (catalog) {
     com.local.filemanager.ui.browser.Catalog(active) { catalog = false; revision++; reset() }
     return
@@ -333,7 +344,7 @@ internal fun Find(
         }
         ToolButton({
           if (loading) pending?.cancel() else { focus.clearFocus(); run() }
-        }, Modifier.crystal(), enabled = loading || query.isNotBlank() && selection.isNotEmpty()) {
+        }, Modifier.crystal(), enabled = loading || (query.isNotBlank() || controls != null) && selection.isNotEmpty()) {
           Icon(if (loading) Icons.Rounded.Stop else Icons.Rounded.Search,
             stringResource(if (loading) R.string.delete_cancel else R.string.search))
         }
@@ -352,8 +363,17 @@ internal fun Find(
       }
       Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (parsed != null) ScopeButton(interpret, { interpret = !interpret; reset() }, enabled = !loading,
-          label = { Text(parsed.label) })
+        if (picked.isNotEmpty()) Picked(picked.values.toList(), revision) { picked.clear() }
+        if (parsed != null || edited != null) ScopeButton(!interpret && edited == null, {
+          interpret = !interpret && edited == null
+          edited = null
+          if (result == null) reset() else search(if (interpret) parsed else null)
+        }, enabled = !loading, label = { Text(stringResource(R.string.literal_query)) })
+        Facets(controls ?: defaults, !loading) { next ->
+          edited = next
+          if (result != null) search(next)
+        }
+        if (parsed != null && interpret && edited == null) Text(parsed.label, style = type.labelSmall)
         ScopeButton(names, { names = !names; reset() }, enabled = !loading && deep,
           label = { Text(stringResource(R.string.batch_name)) })
         ScopeButton(documents, { documents = !documents; reset() }, enabled = !loading && (names || transcripts || ocr),
@@ -481,11 +501,23 @@ internal fun Find(
                 val matched = hit.cue != null || hit.page >= 0 || hit.line > 0 || hit.member != null
                 val fetch = if (owner == null && !hit.folder && select == null && settings.recording)
                   Fetch(hit.driveKey, hit.drive, hit.path, hit.bytes, hit.modified).takeIf { it.valid() } else null
-                Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).crystal().then(if (hit == preview) Modifier.background(colors.primary.copy(.12f)) else Modifier).clickable(enabled = owner != null || fetch != null) {
-                  if (owner == null) { requestFile = fetch; return@clickable }
-                  if (wide && owner is Location.Local && !hit.folder && preview != hit) chosen = index else show(hit)
-                }.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                val marked = key(hit) in picked
+                Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).crystal()
+                  .then(if (marked || hit == preview) Modifier.background(colors.primary.copy(.12f)) else Modifier)
+                  .combinedClickable(
+                    enabled = select == null || owner != null || fetch != null,
+                    onLongClick = if (select != null) null else ({ toggle(hit) }),
+                    onClick = {
+                      when {
+                        picked.isNotEmpty() -> toggle(hit)
+                        owner == null -> requestFile = fetch
+                        wide && owner is Location.Local && !hit.folder && preview != hit -> chosen = index
+                        else -> show(hit)
+                      }
+                    },
+                  ).padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                   when {
+                    marked -> Icon(Icons.Rounded.CheckCircle, stringResource(R.string.selected_count, 1))
                     owner == null -> Icon(Icons.Rounded.LinkOff, null)
                     hit.folder -> FolderRowIcon()
                     else -> FileRowIcon(kind = fileKindFor(name))

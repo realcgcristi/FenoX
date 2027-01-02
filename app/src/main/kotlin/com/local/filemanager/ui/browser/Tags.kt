@@ -203,7 +203,7 @@ private fun Title(tag: Tag) {
 }
 
 @Composable
-private fun TagPicker(paths: Set<String>, pick: ((Tag) -> Unit)? = null) {
+internal fun TagPicker(paths: Set<String>, pick: ((Tag) -> Unit)? = null) {
   val store = Tags.get(LocalContext.current)
   val tags by store.all.collectAsStateWithLifecycle()
   val scope = rememberCoroutineScope()

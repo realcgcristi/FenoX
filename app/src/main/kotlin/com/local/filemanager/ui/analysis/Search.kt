@@ -222,28 +222,28 @@ internal fun Choices(
     }
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       FilterChip(
-        selected = false, modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+        selected = false,
         onClick = { universal = true }, colors = colors, label = { Text(stringResource(R.string.universal)) },
       )
       FilterChip(
-        selected = query.rules.isNotEmpty(), modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.rules.isNotEmpty()),
+        selected = query.rules.isNotEmpty(),
         onClick = { editing = true }, colors = colors,
         label = { Text(stringResource(R.string.query_rules) + if (query.rules.isEmpty()) "" else " (${query.rules.size})") },
       )
       FilterChip(
-        selected = query.contents, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.contents),
+        selected = query.contents,
         onClick = { change(query.copy(contents = !query.contents, ocr = false)) },
         colors = colors,
         label = { Text(stringResource(R.string.search_contents)) },
       )
       FilterChip(
-        selected = query.ocr, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.ocr),
+        selected = query.ocr,
         onClick = { change(query.copy(ocr = !query.ocr, contents = false)) },
         colors = colors,
         label = { Text(stringResource(R.string.ocr_search)) },
       )
       FilterChip(
-        selected = query.pattern, modifier = Modifier.crystal(RoundedCornerShape(12.dp), selected = query.pattern),
+        selected = query.pattern,
         onClick = { change(query.copy(pattern = !query.pattern)) },
         colors = colors,
         label = { Text(stringResource(R.string.search_pattern)) },

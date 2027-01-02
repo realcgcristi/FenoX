@@ -11,6 +11,8 @@ import com.local.filemanager.ui.theme.BackHandler
 import com.local.filemanager.ui.theme.LocalAqua
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,6 +54,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -124,6 +129,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+
+private fun StorageItem.stamp() = "${identity ?: path}:${bytes}:${modified}"
 
 private class Matches(
   val rows: StorageRows,
@@ -328,7 +335,24 @@ internal fun Results(
     }
     running = false
   }
-  val rows = result?.rows
+  val complete = ready && !fields && search && folder != null && !running && !stopped.get() &&
+    state.stats?.skipped == false && result?.skipped == 0 && result?.invalid == false &&
+    SettingsStore.get(context).recording
+  val raw = result?.rows
+  var onlyNew by remember(folder) { mutableStateOf(false) }
+  var marked by remember(folder) { mutableStateOf(0) }
+  var saving by remember(folder) { mutableStateOf(false) }
+  var shelf by remember(folder) { mutableStateOf(false) }
+  val scope = rememberCoroutineScope()
+  val seen = remember { context.getSharedPreferences("seen_folders", android.content.Context.MODE_PRIVATE) }
+  val changes by produceState<StorageRows?>(null, raw, folder, complete, marked) {
+    value = null
+    if (complete && raw != null && folder != null) value = withContext(Dispatchers.Default) {
+      val known = seen.getStringSet(folder.id, null) ?: return@withContext null
+      StorageRows(raw.items.filter { it.stamp() !in known })
+    }
+  }
+  val rows = if (onlyNew && complete) changes ?: raw else raw
   var selection by remember(stopped) { mutableStateOf(emptyMap<String, StorageItem>()) }
   var keepers by remember(result) { mutableStateOf(emptyMap<Copies, StorageItem>()) }
   fun keeper(file: StorageItem) = result?.groups?.get(file)?.let { keepers[it] ?: it.keep }
@@ -346,7 +370,7 @@ internal fun Results(
   BackHandler(picking) { back() }
   val aqua = LocalAqua.current
   val count = if (apps) stats?.applications?.size else rows?.size
-  val bytes = result?.bytes
+  val bytes = if (onlyNew && rows === changes) remember(rows) { rows?.items?.sumOf { it.bytes } } else result?.bytes
   Scaffold(
     modifier = modifier.imePadding(),
     snackbarHost = { SnackbarHost(snackbar) },
@@ -410,6 +434,31 @@ internal fun Results(
   ) { insets ->
     Column(Modifier.fillMaxSize().ground().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
       if (search && !picking) {
+        if (complete && folder != null && raw != null) {
+          Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            changes?.let { fresh ->
+              FilterChip(onlyNew, { onlyNew = !onlyNew; list.requestScrollToItem(0) },
+                label = { Text(stringResource(R.string.just_added) + " · " + fresh.size) })
+              if (fresh.isNotEmpty()) TextButton({ shelf = true }) { Text(stringResource(R.string.shelf_add)) }
+              if (shelf) com.local.filemanager.ui.browser.Shelf(fresh.items.map { it.path }, null, { shelf = false })
+            }
+            TextButton({
+              saving = true
+              scope.launch {
+                try {
+                  val stamps = withContext(Dispatchers.Default) { raw.items.mapTo(hashSetOf()) { it.stamp() } }
+                  if (SettingsStore.get(context).recording && raw === result?.rows &&
+                    SettingsStore.get(context).folders.value.contains(folder)) {
+                    seen.edit().putStringSet(folder.id, stamps).apply()
+                    marked++
+                    onlyNew = false
+                  }
+                } finally { saving = false }
+              }
+            }, enabled = !saving && changes?.isEmpty() != true) { Text(stringResource(R.string.mark_seen)) }
+          }
+        }
         if (fields) Choices(query, valid = result?.invalid == false, skips = stats?.skips.orEmpty(), folder = {
           Smart(query, folder) {
             if (it == null) onBack()
@@ -557,7 +606,7 @@ internal fun Results(
                 }
               }
             }
-            if (!duplicates) FastScroll(list, rows, sort, 0, Modifier.align(Alignment.TopEnd))
+            if (!duplicates) FastScroll(list, rows, sort, 0, emptyMap(), Modifier.align(Alignment.TopEnd))
           }
         }
       }
@@ -686,7 +735,7 @@ private fun ResultRow(
       }
       if (onKeep != null) {
         FilterChip(
-          selected = kept, onClick = onKeep, enabled = ready, modifier = Modifier.crystal(RoundedCornerShape(12.dp)),
+          selected = kept, onClick = onKeep, enabled = ready,
           label = { Text(stringResource(if (kept) R.string.storage_kept else R.string.storage_keep)) },
           leadingIcon = if (kept) ({ CheckGlyph() }) else null,
         )
