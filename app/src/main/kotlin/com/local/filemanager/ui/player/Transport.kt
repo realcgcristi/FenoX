@@ -209,7 +209,8 @@ internal fun Transport(
     Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
       Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton, Style.Beos, Style.S60, Style.Mobile65,
-      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim ->
+      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+      Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier ->
       Modifier.classicKey(style, main, embedded, lit)
     Style.Palm -> when {
       embedded && !lit -> Modifier
@@ -301,7 +302,8 @@ internal fun Timeline(
         Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
       Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton, Style.Beos, Style.S60, Style.Mobile65,
-      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> style.knob()
+      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+      Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> style.knob()
         Style.Palm -> Modifier.size(19.dp).shadow(2.dp, shape)
           .background(Brush.verticalGradient(listOf(Color(0xFFA6DDFF), Color(0xFF326AA4))), shape)
           .border(1.dp, Color(0xFF0F2842), shape)

@@ -101,7 +101,8 @@ fun MiniPlayerBar(
     Style.Vita, Style.ThreeDS, Style.Wii, Style.Luna, Style.Ios6, Style.Walkman, Style.Sense, Style.Ps2,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
       Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton, Style.Beos, Style.S60, Style.Mobile65,
-      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> style.radius()
+      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+      Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> style.radius()
     Style.Aero -> 8.dp
     Style.Aqua -> 7.dp
     Style.Xmb -> 2.dp

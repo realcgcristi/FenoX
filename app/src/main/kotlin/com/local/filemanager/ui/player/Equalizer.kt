@@ -26,6 +26,7 @@ import com.local.filemanager.R
 import com.local.filemanager.data.Peaks
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.playback.mediaRevision
+import com.local.filemanager.playback.local
 import com.local.filemanager.data.Style
 import com.local.filemanager.data.waveform
 import com.local.filemanager.playback.AudioPlayback
@@ -113,6 +114,13 @@ internal fun EqualizerPanel(dismiss: () -> Unit) {
   val loop by Mixer.loop.collectAsStateWithLifecycle()
   val speech by Mixer.speech.collectAsStateWithLifecycle()
   val style = LocalConsole.current
+  val current = state.queue.getOrNull(state.currentIndex)
+  var bookmarks by remember(uri) { mutableStateOf(false) }
+  val local = current?.local() == true && current.mediaId == uri?.toString()
+  if (bookmarks && local && uri != null) {
+    Moments(requireNotNull(uri), AudioPlayback.position(), state.durationMs, loop, AudioPlayback::seekTo) { bookmarks = false }
+    return
+  }
   val wave = peaks(uri)
   val playing = loop
   BrowserSheet(stringResource(R.string.sound_tools), dismiss) {
@@ -135,6 +143,7 @@ internal fun EqualizerPanel(dismiss: () -> Unit) {
         }
         ToolButton({ Mixer.loop.value = null }) { Text(stringResource(R.string.analysis_clear)) }
       }
+      if (local) BorderButton({ bookmarks = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.moments_title)) }
     }
     @Composable fun choice(label: String, on: Boolean, change: (Boolean) -> Unit) {
       Row(Modifier.fillMaxWidth().clickable { change(!on) }.heightIn(min = 50.dp).padding(horizontal = 8.dp),

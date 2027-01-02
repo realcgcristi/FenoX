@@ -34,14 +34,17 @@ import com.local.filemanager.ui.icons.NewtonIcon
 import com.local.filemanager.ui.theme.NewtonPaper
 import com.local.filemanager.ui.theme.NewtonInk
 import com.local.filemanager.ui.theme.LocalMotion
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import com.local.filemanager.ui.theme.stepEdge
+import com.local.filemanager.ui.theme.irix
+import com.local.filemanager.ui.theme.surface
+import com.local.filemanager.ui.icons.StudioIcon
 
-private val walkTitle = flex(23, 28, 730, 82f, 0f)
-private val walkAlbum = flex(18, 22, 425, 88f, 0f)
-private val podTitle = flex(15, 17, 700, 96f, 0f)
-private val podDetail = flex(13, 15, 620, 96f, 0f)
-private val phosphor = flex(19, 24, 380, 103f, 0f).copy(shadow = Shadow(Color(0xff32a1ff), Offset.Zero, 9f))
+private val walkTitle = letter(Style.Walkman, 23, 28, 730)
+private val walkAlbum = letter(Style.Walkman, 18, 22, 425)
+private val podTitle = letter(Style.Ipod, 15, 17, 700)
+private val podDetail = letter(Style.Ipod, 13, 15, 620)
+private val phosphor = letter(Style.Ps2, 19, 24, 380).copy(shadow = Shadow(Color(0xff32a1ff), Offset.Zero, 9f))
 private val jewel = Brush.linearGradient(listOf(Color.White.copy(.66f), Color(0xff7799ca), Color.White.copy(.72f)))
 private val gloss = Brush.linearGradient(0f to Color.White.copy(.17f), .45f to Color.White.copy(.04f),
   .46f to Color.Transparent, 1f to Color.Black.copy(.14f))
@@ -74,6 +77,8 @@ internal fun ClassicHeading(style: Style, state: AudioPlaybackState) {
       }
     } else {
       when (style) {
+        Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier ->
+          StudioIcon(style, "music", Modifier.size(26.dp).background(style.surface().panel))
         Style.Walkman -> Image(painterResource(R.drawable.walk29_splash), null, Modifier.size(43.dp, 26.dp),
           colorFilter = ColorFilter.tint(Color.White))
         Style.Beos -> com.local.filemanager.ui.icons.BeIcon("music", Modifier.size(25.dp))
@@ -88,7 +93,7 @@ internal fun ClassicHeading(style: Style, state: AudioPlaybackState) {
         Style.Sense -> senseBody
         Style.Ps2 -> phosphor
         Style.Walkman -> walkTitle.copy(shadow = walkShadow)
-        else -> podTitle
+        else -> if (style.collection) androidx.compose.material3.MaterialTheme.typography.titleMedium else podTitle
       }
       Text(stringResource(R.string.player_now_playing), Modifier.weight(1f, fill = false),
         style = title, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -99,6 +104,12 @@ internal fun ClassicHeading(style: Style, state: AudioPlaybackState) {
 
 @Composable
 internal fun BlankAlbum(style: Style, modifier: Modifier) {
+  if (style.collection) {
+    Box(modifier.background(style.surface().panel), contentAlignment = Alignment.Center) {
+      StudioIcon(style, "music", Modifier.fillMaxSize(.68f))
+    }
+    return
+  }
   if (style == Style.Tape) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
       if (maxWidth < 144.dp || maxHeight < 105.dp) {
@@ -153,6 +164,10 @@ internal fun BlankAlbum(style: Style, modifier: Modifier) {
 internal fun ClassicAlbum(style: Style, uri: String?, side: Dp) {
   val compact = side <= 60.dp
   val frame = when {
+    style == Style.Fsn -> Modifier.background(Color.Gray).irix(true).padding(3.dp)
+    style == Style.Courier -> Modifier.rotate(-2f).shadow(3.dp).background(Color.White).padding(if (compact) 2.dp else 7.dp)
+    style == Style.Risc || style == Style.Pebble -> Modifier.border(2.dp, Color.White).padding(2.dp)
+    style == Style.Timescape || style == Style.Arena -> Modifier.shadow(4.dp).border(1.dp, Color.White.copy(.61f))
     style == Style.Newton -> Modifier.border(1.dp, NewtonPaper).padding(3.dp)
     style == Style.Next -> Modifier.background(Color.Gray).stepEdge(true).padding(if (compact) 2.dp else 4.dp)
     style == Style.Luna -> Modifier.shadow(4.dp).background(jewel).padding(if (compact) 2.dp else 4.dp)
@@ -166,7 +181,7 @@ internal fun ClassicAlbum(style: Style, uri: String?, side: Dp) {
   }
   Box(Modifier.size(side).then(frame)) {
     AudioCoverArt(uri, Modifier.fillMaxSize(), cornerRadius = 0.dp)
-    if (style == Style.Luna || style == Style.Sense) Box(Modifier.matchParentSize().background(gloss))
+    if (style == Style.Luna || style == Style.Sense || style == Style.Timescape || style == Style.Arena) Box(Modifier.matchParentSize().background(gloss))
   }
 }
 
@@ -244,7 +259,7 @@ internal fun ClassicAudio(
             horizontalArrangement = Arrangement.Center) {
             val space = if (flank) width - 64.dp else width
             val cover = minOf(height, space).coerceAtLeast(1.dp) * when (style) {
-              Style.Ps2, Style.Luna -> .8f
+              Style.Ps2, Style.Luna, Style.Courier, Style.Arena -> .8f
               else -> 1f
             }
             Sleeve(state.artworkUri, state.currentIndex, cover, 0.dp, previous, next)

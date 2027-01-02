@@ -42,6 +42,16 @@ import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.theme.*
 import kotlin.math.*
 
+internal fun List<DeskItem>.unique() = distinctBy {
+  when {
+    it.file != null -> it.file.path
+    it.picture == "folder" && it.shortcut == null && it.note.startsWith('/') -> it.note
+    it.picture == "downloads" -> android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS).path
+    it.picture == "drive" && it.shortcut == null -> android.os.Environment.getExternalStorageDirectory().path
+    else -> it.shortcut?.key ?: it.label + it.note
+  }
+}
+
 internal class Places(
   val style: Style,
   val desk: Desk,
@@ -56,7 +66,8 @@ internal class Places(
   val sections = desk.groups.toMutableMap().apply {
     if (desk.windows.isNotEmpty()) put(R.string.tabs, desk.windows)
   }
-  val all = sections.values.flatten().distinctBy { it.shortcut?.key ?: it.file?.path ?: it.label + it.note }
+  val all = if (style.collection) sections.values.flatten().unique()
+    else sections.values.flatten().distinctBy { it.shortcut?.key ?: it.file?.path ?: it.label + it.note }
   val list = listOf(desk.storage) + desk.pins + desk.quick
 }
 
@@ -77,7 +88,7 @@ internal fun StudioHome(
     val items = listOf(space.search, space.prefs, commands, space.customize, space.refresh) + space.tabs
     val places = Places(style, space, stats, access, palette, { menu = true }, { options = it }, drives)
     val p = places.p
-    val base = if (style == Style.Inbox || style == Style.Garmin || style == Style.Tape) p.bar else MaterialTheme.colorScheme.surface
+    val base = if (style.collection || style == Style.Inbox || style == Style.Garmin || style == Style.Tape) p.bar else MaterialTheme.colorScheme.surface
     Box(modifier.fillMaxSize().background(base)) {
       CompositionLocalProvider(LocalContentColor provides p.ink) {
         Box(Modifier.fillMaxSize().safeDrawingPadding().background(MaterialTheme.colorScheme.surface)) {
@@ -88,6 +99,13 @@ internal fun StudioHome(
             Style.Garmin -> Route(places)
             Style.Gear -> Bezel(places)
             Style.Vim -> Vim(places)
+            Style.Kin -> Kin(places)
+            Style.Fsn -> Fsn(places)
+            Style.Timescape -> Timescape(places)
+            Style.Arena -> Arena(places)
+            Style.Pebble -> Pebble(places)
+            Style.Risc -> Filer(places)
+            Style.Courier -> Courier(places)
             else -> Unit
           }
           Notice(snackbar, Modifier.align(Alignment.BottomCenter))

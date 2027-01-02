@@ -28,20 +28,29 @@ import com.local.filemanager.data.Style
 import com.local.filemanager.ui.home.DeskItem
 import com.local.filemanager.ui.home.Pulley
 import com.local.filemanager.ui.theme.surface
+import com.local.filemanager.ui.theme.epoch
+import com.local.filemanager.ui.theme.plate
 
 @Composable
 internal fun StudioBar(style: Style, selecting: Boolean, searching: Boolean, path: @Composable () -> Unit,
   title: @Composable () -> Unit, navigationIcon: @Composable () -> Unit, actions: @Composable RowScope.() -> Unit,
 ) {
   val p = style.surface()
-  val ink = if (style == Style.Vim || style == Style.Silica) p.accent else p.heading
   val active = selecting || searching
+  val ink = when {
+    style == Style.Kin && !active -> p.accent
+    style == Style.Vim || style == Style.Silica -> p.accent
+    active -> Color.White
+    else -> p.heading
+  }
   Column(Modifier.fillMaxWidth().background(if (selecting) p.focus else p.bar).statusBarsPadding()) {
     CompositionLocalProvider(LocalContentColor provides ink) {
-      Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).padding(horizontal = 4.dp),
+      Row(Modifier.fillMaxWidth().then(if (style.collection) Modifier.epoch(style, true, active) else Modifier)
+        .heightIn(min = 50.dp).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
         val fieldColors = MaterialTheme.colorScheme
-        MaterialTheme(colorScheme = fieldColors.copy(onSurface = ink, primary = ink)) { navigationIcon() }
+        val keyInk = if (style.collection) p.ink else ink
+        MaterialTheme(colorScheme = fieldColors.copy(onSurface = keyInk, primary = keyInk)) { navigationIcon() }
         if (active) {
           Box(Modifier.weight(1f).padding(vertical = 5.dp).background(p.panel, RoundedCornerShape(4.dp)).padding(8.dp)) {
             CompositionLocalProvider(LocalContentColor provides p.ink) { title() }
@@ -53,7 +62,7 @@ internal fun StudioBar(style: Style, selecting: Boolean, searching: Boolean, pat
           }
         }
         val bar = this
-        if (active) MaterialTheme(colorScheme = fieldColors.copy(onSurface = Color.White, primary = Color.White)) {
+        if (active) MaterialTheme(colorScheme = fieldColors.copy(onSurface = keyInk, primary = keyInk)) {
           bar.actions()
         } else actions()
       }
@@ -71,7 +80,8 @@ internal fun StudioDock(style: Style, content: @Composable RowScope.() -> Unit) 
     else -> p.panel
   }
   CompositionLocalProvider(LocalContentColor provides if (style == Style.Garmin) Color.White else p.ink) {
-    Row(Modifier.fillMaxWidth().background(fill).navigationBarsPadding().horizontalScroll(rememberScrollState())
+    Row(Modifier.fillMaxWidth().then(if (style.collection) Modifier.epoch(style, false) else Modifier.background(fill))
+      .navigationBarsPadding().horizontalScroll(rememberScrollState())
       .padding(horizontal = 5.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.SpaceEvenly, content = content)
   }
@@ -90,7 +100,8 @@ internal fun StudioPath(style: Style, state: BrowserUiState, home: () -> Unit, o
   val vim = style == Style.Vim
   if (style == Style.Silica) Box(Modifier.fillMaxWidth().height(3.dp)
     .background(Brush.horizontalGradient(listOf(Color.Transparent, p.accent, Color.Transparent))))
-  Row(Modifier.fillMaxWidth().background(p.panel), verticalAlignment = Alignment.CenterVertically) {
+  Row(Modifier.fillMaxWidth().then(if (style.collection) Modifier.epoch(style, false) else Modifier.background(p.panel)),
+    verticalAlignment = Alignment.CenterVertically) {
     IconButton(home) { Icon(Icons.Rounded.Home, stringResource(R.string.home), tint = p.accent) }
     Row(Modifier.weight(1f).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) {
       parts.forEachIndexed { index, part ->
@@ -100,10 +111,20 @@ internal fun StudioPath(style: Style, state: BrowserUiState, home: () -> Unit, o
             drawCircle(p.focus, 6.dp.toPx())
             drawCircle(Color.White, 3.dp.toPx())
           }
-        } else if (index > 0) Text(if (vim) "/" else "›", color = p.accent)
+        } else if (index > 0) Text(when {
+          style == Style.Risc -> "."
+          style == Style.Fsn || vim -> "/"
+          style == Style.Courier -> "↦"
+          else -> "›"
+        }, color = p.accent)
         Box(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { open(part.path) }.padding(horizontal = 6.dp),
           contentAlignment = Alignment.CenterStart) {
-          Text(if (vim && index == 0) "~" else part.name, Modifier.widthIn(max = 190.dp), color = p.ink,
+          Text(when {
+            style == Style.Risc && index == 0 -> "ADFS::FenoX.$"
+            vim && index == 0 -> "~"
+            style == Style.Kin -> part.name.uppercase()
+            else -> part.name
+          }, Modifier.widthIn(max = 190.dp), color = p.ink,
             style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         }
       }
@@ -123,7 +144,13 @@ internal fun StudioRow(style: Style, entry: FileEntry, target: Modifier, compact
   val ink = if (active) Color.White else p.ink
   val gap = if (compact) 5.dp else if (style == Style.Silica) 13.dp else 9.dp
   val divider = if (style == Style.Gear || style == Style.Silica || style == Style.Vim) 0f else .14f
-  val row = target.fillMaxWidth().background(if (active) p.focus else if (style == Style.Inbox) p.panel else Color.Transparent)
+  val skin = when {
+    active -> Modifier.background(p.focus)
+    style.collection -> Modifier.plate(style, entry.isDirectory)
+    style == Style.Inbox -> Modifier.background(p.panel)
+    else -> Modifier
+  }
+  val row = target.fillMaxWidth().then(skin)
     .drawBehind {
       if (divider > 0f) drawLine(p.ink.copy(divider), Offset(if (style == Style.Inbox) 64.dp.toPx() else 0f, size.height),
         Offset(size.width, size.height), 1f)
@@ -136,7 +163,7 @@ internal fun StudioRow(style: Style, entry: FileEntry, target: Modifier, compact
       if (style == Style.Tape) Box(Modifier.size(4.dp, 28.dp).background(
         if (entry.isDirectory) Color(0xff138a9e) else Color(0xffdf693e), CircleShape))
       content()
-      if (entry.isDirectory && (style == Style.Garmin || style == Style.Gear)) Text("›", color = ink, fontSize = 23.sp)
+      if (entry.isDirectory && (style == Style.Garmin || style == Style.Gear || style == Style.Arena || style == Style.Timescape)) Text("›", color = ink, fontSize = 23.sp)
     }
   }
 }

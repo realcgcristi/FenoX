@@ -28,11 +28,11 @@ import androidx.compose.ui.unit.sp
 import com.local.filemanager.R
 import com.local.filemanager.data.Style
 import com.local.filemanager.ui.home.*
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 
 private val xboxType = TextStyle(fontFamily = xboxFont, color = Color(0xffc1ef6d),
   shadow = Shadow(Color(0xaa74d133), Offset.Zero, 6f), letterSpacing = .25.sp)
-private val handsetType = flex(19, 23, 620, 94f, 4f).copy(color = Color.White, shadow = walkShadow)
+private val handsetType = letter(Style.Walkman, 19, 23, 620).copy(color = Color.White, shadow = walkShadow)
 private val playlistType = TextStyle(color = Color(0xff00ff08), fontSize = 17.sp, fontWeight = FontWeight.Medium)
 private val amber = Brush.verticalGradient(0f to Color(0xffffd66b), .44f to Color(0xffffa31a),
   .47f to Color(0xfff98100), 1f to Color(0xffffad04))
