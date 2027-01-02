@@ -55,6 +55,7 @@ internal fun Style.light() = when (this) {
 internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
   val black = MaterialTheme.colorScheme.background == Color.Black
   when {
+    style.custom -> Box(modifier.background(style.surface().player))
     style == Style.Xbox -> com.local.filemanager.ui.home.XboxBackdrop(modifier)
     style == Style.Winamp -> Box(modifier.background(Color(0xff151521)))
     style == Style.TouchWiz -> Box(modifier.background(Brush.verticalGradient(listOf(Color(0xff153958), Color(0xff071422)))))
@@ -82,6 +83,7 @@ internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
 }
 
 internal fun Modifier.classicDeck(style: Style, title: Boolean = false): Modifier {
+  if (style.custom) return background(if (title) style.surface().player else style.surface().focus)
   if (style == Style.Mobile65) return background(Brush.verticalGradient(0f to Color(0xff394b73),
     .48f to Color(0xff172546), .51f to Color(0xff020921), 1f to Color(0xff0d1d4b)))
   if (style == Style.S60) return s60Player(title)

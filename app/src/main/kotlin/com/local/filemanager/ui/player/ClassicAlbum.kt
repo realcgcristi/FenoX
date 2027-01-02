@@ -99,6 +99,20 @@ internal fun ClassicHeading(style: Style, state: AudioPlaybackState) {
 
 @Composable
 internal fun BlankAlbum(style: Style, modifier: Modifier) {
+  if (style == Style.Tape) {
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+      if (maxWidth < 144.dp || maxHeight < 105.dp) {
+        Icon(Icons.AutoMirrored.Filled.QueueMusic, null, tint = Color(0xff12a8d7))
+      } else {
+        val audio by AudioPlayback.state.collectAsState()
+        com.local.filemanager.ui.home.Reels(audio.currentIndex.coerceAtLeast(0), audio.queue.size,
+          Modifier.height(minOf(maxHeight, maxWidth * .65f))) {
+          audio.positionMs.toFloat() / audio.durationMs.coerceAtLeast(1)
+        }
+      }
+    }
+    return
+  }
   val bg = remember(style) {
     when (style) {
       Style.Beos -> SolidColor(Color(0xff336698))
