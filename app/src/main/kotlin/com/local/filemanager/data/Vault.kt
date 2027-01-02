@@ -79,11 +79,19 @@ internal class Vault private constructor(private val context: Context, private v
       require(it.size >= 0 && FileOperations.isValidName(it.name))
     }
 
-  suspend fun list(): List<SealedFile> = checkNotNull(dir.listFiles()).filter { it.extension == "sealed" }.map { file ->
-    currentCoroutineContext().ensureActive()
-    val id = file.nameWithoutExtension
-    input(id).use { header(it, id) }
-  }.sortedBy { it.name.lowercase() }
+  suspend fun list(): Pair<List<SealedFile>, Int> {
+    val files = checkNotNull(dir.listFiles()).filter { it.extension == "sealed" }
+    val entries = files.mapNotNull { file ->
+      currentCoroutineContext().ensureActive()
+      val id = file.nameWithoutExtension
+      try {
+        check(path(id) == file)
+        input(id).use { header(it, id) }
+      } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+      catch (_: Exception) { null }
+    }.sortedBy { it.name.lowercase() }
+    return entries to (files.size - entries.size)
+  }
 
   private suspend fun copy(from: InputStream, output: OutputStream, expected: Long) {
     val task = currentCoroutineContext()
@@ -125,6 +133,26 @@ internal class Vault private constructor(private val context: Context, private v
       currentCoroutineContext().ensureActive()
       check(temp.renameTo(path(id)))
     } finally { temp.delete() }
+  }
+
+  suspend fun <T> preview(entry: SealedFile, decode: (ByteArray) -> T): T {
+    require(entry.size in 0..8L * 1024 * 1024)
+    val bytes = ByteArray(entry.size.toInt())
+    try {
+      input(entry.id).use { source ->
+        check(header(source, entry.id) == entry)
+        var offset = 0
+        while (offset < bytes.size) {
+          currentCoroutineContext().ensureActive()
+          val n = source.read(bytes, offset, minOf(65536, bytes.size - offset))
+          check(n > 0)
+          offset += n
+        }
+        check(source.read() < 0)
+      }
+      currentCoroutineContext().ensureActive()
+      return decode(bytes)
+    } finally { bytes.fill(0) }
   }
 
   suspend fun export(entry: SealedFile, output: File): File {
