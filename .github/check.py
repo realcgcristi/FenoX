@@ -37,6 +37,7 @@ def apk(path):
     size = path.stat().st_size
     print(f"{path.name}: {size:,} bytes ({size - baseline:+,} vs signed 4.4)")
     libraries = defaultdict(dict)
+    groups = defaultdict(int)
     with zipfile.ZipFile(path) as archive:
         assets(archive)
         required = {f"lib/{arch}/libphoto.so" for arch in architectures}
@@ -45,11 +46,21 @@ def apk(path):
         if missing:
             raise SystemExit("Missing photo search files: " + ", ".join(sorted(missing)))
         for entry in archive.infolist():
+            name = entry.filename
+            group = next((key for key, prefix in (
+                ("libraries", "lib/"), ("ocr", "assets/tessdata/"), ("images", "assets/photo."),
+                ("vocabulary", "assets/words."), ("assets", "assets/"), ("code", "classes"),
+                ("resources", "res/"), ("resources", "resources.arsc"),
+            ) if name.startswith(prefix)), "other")
+            groups["audio" if name.endswith(".flac") else group] += entry.compress_size
             if entry.filename.startswith("lib/") and entry.filename.endswith(".so"):
                 _, abi, name = entry.filename.split("/")
                 if name in libraries[abi] or not entry.file_size:
                     raise SystemExit(f"Duplicate or empty library {entry.filename}")
                 libraries[abi][name] = entry.compress_size
+    groups["packaging"] = size - sum(groups.values())
+    for name, count in sorted(groups.items(), key=lambda item: -item[1]):
+        print(f"{name}: {count:,} bytes")
     for abi, entries in sorted(libraries.items()):
         print(f"{abi}: {len(entries)} libraries, {sum(entries.values()):,} bytes")
     if set(libraries) != architectures:
