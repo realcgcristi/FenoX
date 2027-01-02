@@ -17,6 +17,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
@@ -192,7 +194,9 @@ private fun Expanded65(
   val motion = LocalMotion.current
   var menu by remember { mutableStateOf(false) }
   val active = pane.items.getOrElse(state.currentPage) { pane.items.first() }
-  val touch = Modifier.combinedClickable(role = Role.Button, onLongClickLabel = stringResource(R.string.menu),
+  val focus = remember { FocusRequester() }
+  LaunchedEffect(pane.label) { focus.requestFocus() }
+  val touch = Modifier.focusRequester(focus).combinedClickable(role = Role.Button, onLongClickLabel = stringResource(R.string.menu),
     onLongClick = { menu = true }, onClick = active.run)
   val white = MaterialTheme.typography.bodyLarge.copy(color = Color.White, shadow = mobile65Shadow)
   Box(Modifier.fillMaxSize().background(band).drawBehind {
@@ -364,22 +368,19 @@ internal fun Mobile65Home(
       val pages = groups[id].orEmpty()
       if (pages.isNotEmpty()) panels += Strip65(stringResource(id), pages)
     }
-    single(space.find(HomeCategory.Audio))
-    single(space.find(HomeCategory.Downloads))
-    single(space.find(HomeCategory.NewFiles))
-    single(space.find(HomeCategory.Images))
-    panels += Strip65(space.storage.label, listOf(space.storage), time = true)
-    single(space.find(HomeCategory.Documents))
-    single(space.find(HomeCategory.Video))
-    single(space.find(HomeCategory.Apps))
-    if (space.recent.isNotEmpty()) group(R.string.recent_opened) else single(space.find(HomeCategory.Opened))
+    val shortcuts = space.quick
+    val before = minOf(3, shortcuts.size)
+    shortcuts.take(before).forEach(::single)
     group(R.string.home_pinned)
+    panels += Strip65(space.storage.label, listOf(space.storage), time = true)
+    shortcuts.drop(before).forEach(::single)
+    if (space.recent.isNotEmpty()) group(R.string.recent_opened)
     group(R.string.bookmarks)
     group(R.string.smart_folders)
     group(R.string.cat_network)
-    single(space.find(HomeCategory.StorageAnalysis))
-    single(space.find(HomeCategory.Tags))
-    single(space.find(HomeCategory.Trash))
+    groups[R.string.home_actions].orEmpty().filterNot {
+      it.shortcut?.category == HomeCategory.Opened && space.recent.isNotEmpty()
+    }.forEach(::single)
     single(space.prefs)
     val softkey: () -> Unit = if (shown) ::back else space.search.run
     val left = when {
