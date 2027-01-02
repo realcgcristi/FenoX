@@ -52,7 +52,7 @@ internal fun DeskKey31(
 ) {
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   val mirror = rtl && (icon == "back" || icon == "forward")
-  DeskButton31(label, click, modifier.defaultMinSize(minWidth = 41.dp, minHeight = 40.dp), enabled, active) { pressed ->
+  DeskButton31(label, click, modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp), enabled, active) { pressed ->
     val shape = RoundedCornerShape(4.dp)
     val frame = when {
       ubuntu && pressed -> Modifier.background(if (Ambiance.dark) Color(0xff191817) else Color(0xffc7c3be), shape)

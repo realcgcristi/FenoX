@@ -282,9 +282,22 @@ private fun icon(name: String, size: Int = 32): ImageBitmap {
       line(sky, "M4,19Q14,26 28,18")
     }
     "search", "find", "smart" -> lens()
-    "tabs", "newtab", "panes", "preview", "list", "sort" -> {
+    "panes" -> {
       window()
-      if (name == "tabs" || name == "newtab" || name == "panes") {
+      draw(silver, "M4,14H28V27H4Z")
+      draw(blue, "M5,15H14V26H5Z")
+      draw(white, "M17,15H27V26H17Z")
+      line(ink, "M15,14V27M19,18H25M19,22H23")
+      line(white, "M7,18H12M7,22H10")
+    }
+    "activity" -> {
+      window()
+      draw(navy, "M4,14H28V27H4Z")
+      line(green, "M5,22H10L12,18L15,25L19,15L22,21H27")
+    }
+    "tabs", "newtab", "preview", "list", "sort" -> {
+      window()
+      if (name == "tabs" || name == "newtab") {
         canvas.translate(9f, 9f)
         canvas.scale(.72f, .72f)
         window()

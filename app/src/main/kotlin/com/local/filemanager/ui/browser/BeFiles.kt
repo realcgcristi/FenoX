@@ -99,7 +99,7 @@ internal fun BeToolbar(
       }
       Row(verticalAlignment = Alignment.CenterVertically) {
         @Composable fun button(command: DeskItem, enabled: Boolean = true, selected: Boolean = false) {
-          DeskButton31(command.label, command.run, Modifier.size(43.dp, 40.dp), enabled, selected) { down ->
+          DeskButton31(command.label, command.run, Modifier.size(48.dp), enabled, selected) { down ->
             val fill = if (down) Modifier.background(Be.blue).beEdge(sunken = true) else Modifier.beEdge()
             Box(Modifier.size(39.dp, 32.dp).then(fill), contentAlignment = Alignment.Center) {
               BeIcon(command.picture, Modifier.size(24.dp).alpha(if (enabled) 1f else .38f))
