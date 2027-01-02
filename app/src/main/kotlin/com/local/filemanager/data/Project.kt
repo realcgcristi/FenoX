@@ -25,6 +25,7 @@ internal data class ProjectRule(
   val repair: Boolean, val query: String, val replacement: String, val regex: Boolean,
   val exact: Boolean, val extensions: String,
   val redirect: Pair<File, File>? = null,
+  val moving: Pair<File, File>? = null,
 ) {
   val pattern by lazy {
     if (repair || query.isEmpty()) null else runCatching {
@@ -104,6 +105,26 @@ private fun revise(file: File, bytes: ByteArray, base: File, rule: ProjectRule, 
     val from = checkNotNull(file.parentFile)
     val path = if (absolute) File(decoded) else File(from, decoded)
     val move = rule.redirect
+    val folder = rule.moving
+    if (folder != null) {
+      val actual = path.normalize()
+      val incoming = actual.startsWith(folder.first)
+      if (!incoming && (absolute || !from.startsWith(folder.first))) return null
+      if (!actual.startsWith(base) || !actual.ordinary(base) || !actual.exists() || path.canonicalFile != actual) {
+        missing++
+        return null
+      }
+      fun relocated(item: File) = if (item.startsWith(folder.first))
+        folder.second.resolve(item.relativeTo(folder.first)).normalize() else item
+      val target = relocated(actual)
+      val relative = if (absolute) target.path else target.relativeTo(relocated(from)).path
+      if (relative == decoded || !absolute && incoming && from.startsWith(folder.first) &&
+        relocated(from).resolve(decoded).normalize() == target) return null
+      val name = if (ext in mediaLists) (if (relative.startsWith("#")) "./$relative" else relative)
+        else Uri.encode(relative, "/").replace(")", "%29").replace("(", "%28").replace("'", "%27")
+      if (name.any { it == '"' || it.isISOControl() }) return null
+      return name + raw.drop(token.length)
+    }
     if (move != null) {
       if (path.normalize() != move.first || file == move.first || path.canonicalFile != move.first) return null
     } else if (!path.normalize().startsWith(base) || path.exists()) return null
@@ -152,10 +173,10 @@ private fun revise(file: File, bytes: ByteArray, base: File, rule: ProjectRule, 
   return Edit(encoded, count, examples, missing)
 }
 
-internal suspend fun inspectProject(root: File, base: File, rule: ProjectRule, status: (String) -> Unit): Project {
+internal suspend fun inspectProject(root: File, base: File, rule: ProjectRule, exclude: (String) -> Boolean = { false }, status: (String) -> Unit): Project {
   require(rule.valid)
-  val files = visibleFiles(root, base, status)
-  val names = if (rule.repair && rule.redirect == null) unique(files) else emptyMap()
+  val files = visibleFiles(root, base, status).filterNot { exclude(it.path) }
+  val names = if (rule.repair && rule.redirect == null && rule.moving == null) unique(files) else emptyMap()
   val rows = mutableListOf<Patch>()
   var skipped = 0
   for ((index, file) in files.withIndex()) {
@@ -165,7 +186,7 @@ internal suspend fun inspectProject(root: File, base: File, rule: ProjectRule, s
     try {
       val id = checkNotNull(version(file))
       val bytes = file.readProject()
-      val edit = revise(file, bytes, base, rule, names) ?: continue
+      val edit = revise(file, bytes, if (rule.moving != null) root else base, rule, names) ?: continue
       check(version(file) == id)
       rows.add(Patch(file, id, digest(bytes), digest(edit.data), edit.count, edit.samples, edit.missing))
     } catch (e: CancellationException) { throw e }
@@ -181,7 +202,7 @@ internal suspend fun Project.apply(context: Context, selected: Set<File>, status
   val history = Undo.Recorder(Undo.Kind.Copy)
   val done = mutableListOf<String>()
   val tags = Tags.get(context)
-  val candidates = if (rule.repair && rule.redirect == null) unique(visibleFiles(repo.root, folder, status)) else names
+  val candidates = if (rule.repair && rule.redirect == null && rule.moving == null) unique(visibleFiles(repo.root, folder, status)) else names
   try {
     for (row in rows) {
       if (row.count == 0 || row.file !in selected) continue
@@ -214,7 +235,7 @@ internal suspend fun Project.apply(context: Context, selected: Set<File>, status
       catch (_: Exception) { continue }
     }
   } catch (e: Exception) {
-    if (rule.redirect != null) history.save(context)?.let { Undo.restore(context, it) }
+    if (rule.redirect != null || rule.moving != null) history.save(context)?.let { Undo.restore(context, it) }
     throw e
   } finally {
     history.save(context)
@@ -273,7 +294,7 @@ internal suspend fun references(root: File, base: File, file: File, name: String
   check(target == file || !target.exists())
   val id = checkNotNull(version(file))
   val rule = ProjectRule(true, "", "", false, true, "", file to target)
-  val project = inspectProject(root, base, rule, status)
+  val project = inspectProject(root, base, rule, status = status)
   return Redirect(project, id)
 }
 
@@ -400,4 +421,73 @@ internal suspend fun bundle(root: File, entries: List<FileEntry>, status: (Strin
     check(part.current(root))
   }
   return ProjectBundle(parts.values.toList(), skipped)
+}
+
+internal class FolderMove(
+  val edits: Project,
+  val links: List<Pair<String, String>>,
+  private val sourceId: String,
+  private val parentId: String,
+) {
+  suspend fun move(context: Context, selected: Set<File>, status: (String) -> Unit): List<Undo.Action> {
+    val (source, target) = checkNotNull(edits.rule.moving)
+    val settings = SettingsStore.get(context)
+    val root = edits.folder
+    fun ready() = source.ordinary(root) && source.isDirectory && stamp(source.path, true) == sourceId &&
+      target.ordinary(root) && stamp(target.parent!!, true) == parentId &&
+      !settings.omitted(source.path) && !settings.omitted(target.path) &&
+      !TransferService.inUse(source.path) && !TransferService.inUse(target.path)
+    check(ready() && !target.exists())
+    val paths = edits.rows.filter { it.file in selected && !settings.omitted(it.file.path) &&
+      version(it.file) == it.identity }.mapTo(hashSetOf()) { it.file }
+    check(paths.size == selected.size)
+    val (count, change) = edits.apply(context, paths, status)
+    val moved = try {
+      check(count == paths.size && (count == 0 || change != null))
+      currentCoroutineContext().ensureActive()
+      withContext(NonCancellable) {
+        check(ready() && !target.exists())
+        Trash.transfer(source, target, true, ::ready)
+        val record = Undo.moves(context, listOf(source.path to target.path))
+        if (record == null) {
+          Trash.transfer(target, source, true) { stamp(target.path, true) == sourceId }
+          error("undo")
+        }
+        record
+      }
+    } catch (error: Exception) {
+      if (change != null && stamp(source.path, true) == sourceId) Undo.restore(context, change)
+      throw error
+    }
+    withContext(NonCancellable) {
+      val changes = mapOf(source.path to target.path)
+      Tags.get(context).moved(changes)
+      settings.renamed(changes)
+      FileClipboard.renamed(source.path, target.path)
+      FileRepository(context).notifyFilesChanged(listOf(source.path, target.path))
+      TransferService.changed()
+    }
+    return listOfNotNull(moved, change)
+  }
+}
+
+internal suspend fun inspectMove(
+  context: Context, source: File, target: File, scope: File, status: (String) -> Unit,
+): FolderMove {
+  val root = FileRepository(context).root
+  val settings = SettingsStore.get(context)
+  val parent = checkNotNull(target.parentFile)
+  require(scope.ordinary(root) && source.ordinary(scope) && source != root && source.isDirectory)
+  require(parent.isDirectory && target.ordinary(root) && !target.exists() && !target.startsWith(source))
+  require(!settings.omitted(source.path) && !settings.omitted(target.path) && FileOperations.isValidName(target.name))
+  val sourceId = checkNotNull(stamp(source.path, true))
+  val parentId = checkNotNull(stamp(parent.path, true))
+  val rule = ProjectRule(true, "", "", false, true, "", moving = source to target)
+  val project = inspectProject(root, scope, rule, settings::omitted, status)
+  val links = settings.links(source.path, source.path).mapNotNull { item ->
+    val start = item.indexOf(":" + source.path)
+    if (start < 0 || settings.omitted(item.substring(start + 1))) null
+    else item.take(start) to item.substring(start + 1)
+  }
+  return FolderMove(Project(project.rows, project.skipped, rule, root, emptyMap()), links, sourceId, parentId)
 }

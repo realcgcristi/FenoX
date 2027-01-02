@@ -211,3 +211,69 @@ internal fun Folders(entries: List<FileEntry>, close: () -> Unit) {
     }
   }
 }
+
+@Composable
+internal fun Affected(source: File, target: File? = null, close: () -> Unit, complete: () -> Unit = {}) {
+  val context = LocalContext.current
+  var folder by remember { mutableStateOf(source.parentFile!!) }
+  var destination by remember { mutableStateOf(target) }
+  var choose by remember { mutableStateOf<Int?>(null) }
+  var preview by remember(folder, destination) { mutableStateOf<FolderMove?>(null) }
+  var selected by remember(preview) { mutableStateOf(emptySet<File>()) }
+  var saved by remember { mutableStateOf<List<Undo.Action>?>(null) }
+  val to = destination
+  val plan = preview
+  val records = saved
+  val done = { if (records != null) complete(); close() }
+  Workshop(R.string.affected_links, done) { work ->
+    Detail(source.path + (to?.let { "\n→ " + it.path } ?: ""))
+    if (records != null) {
+      Run(R.string.editor_undo) {
+        work.run({
+          for (record in records) check(Undo.restore(context, record) == record.changes.size)
+        }) { close() }
+      }
+      SheetDone(done)
+    } else if (plan == null || to == null) {
+      PearlButton({ choose = 1 }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.storage_scope) + " · " + folderLabel(folder)) }
+      if (target == null) PearlButton({ choose = 2 }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.move_here)) }
+      Run(R.string.sync_preview, to != null) {
+        work.run({ inspectMove(context, source, checkNotNull(to), folder) { work.status = it } }) { preview = it }
+      }
+      choose?.let { mode ->
+        Destination(source.parent!!, { choose = null }, source = true) { path ->
+          choose = null
+          if (mode == 1) folder = File(path) else destination = File(path, source.name)
+        }
+      }
+    } else {
+      val project = plan.edits
+      val skipped = project.skipped + project.rows.sumOf { it.missing }
+      if (skipped > 0) Detail(stringResource(R.string.setup_skipped, skipped))
+      Detail(stringResource(R.string.references) + " · " + (plan.links.size + project.rows.count { it.count > 0 }))
+      LazyColumn(Modifier.fillMaxWidth().heightIn(max = 308.dp)) {
+        items(plan.links) { (key, path) ->
+          val label = when {
+            key.startsWith("space/") -> stringResource(R.string.workspaces) + " · " + key.substringAfter('/').substringAfter('/').substringBefore('/')
+            key == "bookmarks" -> stringResource(R.string.bookmarks)
+            else -> stringResource(R.string.shortcuts)
+          }
+          Text(label, style = MaterialTheme.typography.titleSmall)
+          Detail(path + "\n→ " + to.path + path.removePrefix(source.path))
+        }
+        items(project.rows.filter { it.count > 0 }, { it.file.path }) { patch ->
+          val checked = patch.file in selected
+          Row(Modifier.fillMaxWidth().clickable { selected = if (checked) selected - patch.file else selected + patch.file }
+            .padding(vertical = 8.dp)) {
+            androidx.compose.material3.Checkbox(checked, null)
+            Column(Modifier.weight(1f).padding(start = 10.dp)) {
+              Text(patch.file.relativeTo(folder).path, style = MaterialTheme.typography.titleSmall)
+              Detail(patch.samples.joinToString("\n"))
+            }
+          }
+        }
+      }
+      Run(R.string.move_here) { work.run({ plan.move(context, selected) { work.status = it } }) { saved = it } }
+    }
+  }
+}
