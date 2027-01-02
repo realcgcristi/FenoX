@@ -34,7 +34,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.*
 
-private class ShareBundle(
+internal class ShareBundle(
   val entries: List<ArchiveSource>, val missing: List<String>, val omitted: Set<String>, val concealed: Int,
 ) {
   suspend fun verify(context: Context, chosen: List<ArchiveSource>) {
@@ -73,7 +73,7 @@ private class ShareBundle(
   }
 }
 
-private suspend fun prepare(context: Context, selected: List<FileEntry>, hidden: Boolean): ShareBundle {
+internal suspend fun prepareShare(context: Context, selected: List<FileEntry>, hidden: Boolean): ShareBundle {
   val repo = FileRepository(context)
   val settings = SettingsStore.get(context)
   val omissions = settings.omissions.value
@@ -271,7 +271,7 @@ internal fun ZipShare(entries: List<FileEntry>, close: () -> Unit, shared: () ->
   var resized by remember(entries) { mutableStateOf(emptyMap<String, Int>()) }
   var preview by remember(bundle) { mutableStateOf(false) }
   LaunchedEffect(entries, hidden, omissions) {
-    try { bundle = withContext(Dispatchers.IO) { prepare(context, entries, hidden) } }
+    try { bundle = withContext(Dispatchers.IO) { prepareShare(context, entries, hidden) } }
     catch (e: CancellationException) { throw e }
     catch (_: Exception) { failed = true }
   }

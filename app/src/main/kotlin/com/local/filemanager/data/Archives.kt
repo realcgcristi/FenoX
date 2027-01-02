@@ -188,6 +188,23 @@ internal object Archives {
     if (pending.isNotEmpty() || total >= 0 && done != total) throw ArchiveChanged()
   }
 
+  internal fun hashes(
+    book: ArchiveIndex, paths: Set<String>, password: CharArray?, checkpoint: () -> Unit,
+  ): Map<String, ByteArray> {
+    book.unchanged()
+    val result = hashMapOf<String, ByteArray>()
+    val buffer = ByteArray(64 * 1024)
+    val digest = java.security.MessageDigest.getInstance("SHA-256")
+    walk(book.volumes, password, checkpoint, { path, folder, size ->
+      !folder && path in paths && size in 0..previewLimit && book.items[path]?.size == size
+    }) { path, size, crc, read ->
+      write(null, size, crc, read, checkpoint, buffer, previewLimit) { digest.update(buffer, 0, it) }
+      result[path] = digest.digest()
+    }
+    book.unchanged()
+    return result
+  }
+
   fun preview(book: ArchiveIndex, path: String, output: File, password: CharArray?, checkpoint: () -> Unit) {
     require(book.items.getValue(path).size in 0..previewLimit)
     member(book, path, output, password, checkpoint)
@@ -254,12 +271,22 @@ internal object Archives {
     password: CharArray? = null,
     progress: (String, Long, Long) -> Unit = { _, _, _ -> },
     wrap: Boolean = false,
+    names: Map<String, String> = emptyMap(),
   ) {
     book.unchanged()
     val parent = requireNotNull(target.parentFile)
     require(parent.isDirectory && FileOperations.isValidName(target.name) && !target.name.startsWith('.'))
     if (target.exists()) throw ArchiveConflict()
     val remaining = book.leaves.filter { selected.isEmpty || selected[it.start] }.associateByTo(HashMap()) { it.path }
+    fun output(path: String) = names[path] ?: path
+    if (names.isNotEmpty()) {
+      val keys = hashSetOf<String>()
+      for (item in remaining.values) {
+        val path = output(item.path)
+        require(path.split('/').all(FileOperations::isValidName) && keys.add(path.lowercase()))
+        require(path.count { it == '/' } == item.path.count { it == '/' })
+      }
+    }
     val total = remaining.values.sumOf { it.size }
     val available = parent.usableSpace - reserve
     if (total > available) throw ArchiveSpace()
@@ -287,10 +314,10 @@ internal object Archives {
         val item = book.items[path] ?: throw ArchiveChanged()
         if (folder != item.folder || !folder && bytes != item.size) throw ArchiveChanged()
         val wanted = remaining.remove(path) != null
-        if (wanted && folder) directory(File(stage, path))
+        if (wanted && folder) directory(File(stage, output(path)))
         wanted && !folder
       }) { path, size, crc, read ->
-        val output = File(stage, path)
+        val output = File(stage, output(path))
         directory(requireNotNull(output.parentFile))
         check(output.canonicalFile.startsWith(root) && output.createNewFile())
         created += output
@@ -303,7 +330,7 @@ internal object Archives {
       book.unchanged()
       if (remaining.isNotEmpty()) throw ArchiveChanged()
       val single = book.single.takeUnless { wrap }
-      val source = if (single == null) stage else File(stage, single.name)
+      val source = if (single == null) stage else File(stage, output(single.name))
       try {
         Trash.transfer(source, target, single?.folder != false)
       } catch (failure: Exception) {

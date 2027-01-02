@@ -28,6 +28,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Verified
 import com.local.filemanager.ui.theme.WindowPrompt as AlertDialog
@@ -140,6 +141,9 @@ internal fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: (
   var revision by remember { mutableStateOf(0) }
   var password by remember(path) { mutableStateOf<CharArray?>(null) }
   var challenge by remember(path) { mutableStateOf<Boolean?>(null) }
+  var comparison by remember(path) { mutableStateOf(false) }
+  var mapping by remember(path) { mutableStateOf(emptyMap<String, String>()) }
+  var checking by remember(path, parent, revision) { mutableStateOf<BitSet?>(null) }
   var retry by remember(path) { mutableStateOf<Pair<File, BitSet>?>(null) }
 
   if (file.name.endsWith(".fxv", true)) {
@@ -207,7 +211,7 @@ internal fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: (
           if (output == null) Archives.test(archive, key, { ensureActive() }, ::report)
           else {
             check(output.parentFile?.available(repository.root) == true && !FileOperations.staging(output.path))
-            Archives.extract(archive, selection, output, { ensureActive() }, key, ::report)
+            Archives.extract(archive, selection, output, { ensureActive() }, key, ::report, names = mapping)
             repository.notifyFilesChanged(listOf(output.path))
           }
         }
@@ -233,6 +237,36 @@ internal fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: (
     }
   }
 
+  if (index != null && comparison) {
+    ZipCheck(file, { comparison = false }, index, secret) {
+      selected = it
+      comparison = false
+    }
+  }
+  val checkingItems = checking
+  val destinationFile = target
+  if (index != null && destinationFile != null && checkingItems != null) {
+    val plan by produceState<Result<com.local.filemanager.transfer.OutputNames>?>(null, index, checkingItems) {
+      value = withContext(Dispatchers.IO) { runCatching { index.plan(checkingItems, destinationFile) } }
+    }
+    val report = plan?.getOrNull()
+    if (report != null && report.problems.isNotEmpty()) {
+      report.extract(index, destinationFile, { checking = null }, { checking = null; picking = true }) {
+        checking = null
+        mapping = it.names
+        extract(index, it.output, it.selected)
+      }
+    } else LaunchedEffect(plan) {
+      if (plan != null) {
+        checking = null
+        if (report == null) error = R.string.archive_invalid
+        else {
+          mapping = emptyMap()
+          extract(index, destinationFile, checkingItems)
+        }
+      }
+    }
+  }
   fun toggle(item: ArchiveItem) {
     selected = (selected.clone() as BitSet).apply { set(item.start, item.end, !item.checked(selected)) }
   }
@@ -288,6 +322,9 @@ internal fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: (
       val path = if (folder.isNotEmpty()) file.name + "/" + folder else null
       val clear: @Composable RowScope.() -> Unit = {
         if (depth == 0 && index != null && index.volumes.type == ".zip" && index.volumes.parts.size == 1) {
+          IconButton(onClick = { comparison = true }, enabled = job == null) {
+            Icon(Icons.Rounded.CompareArrows, stringResource(R.string.compare_zip))
+          }
           IconButton(onClick = { editing = true }, enabled = job == null) {
             Icon(Icons.Rounded.Edit, stringResource(R.string.zip_edit))
           }
@@ -348,13 +385,13 @@ internal fun ArchiveLayer(path: String, destination: File, depth: Int, onBack: (
               folder.isNotEmpty() -> R.string.archive_folder
               else -> R.string.archive_all
             })
-            val enabled = output != null && job == null
+            val enabled = output != null && job == null && checking == null
             fun start() {
               if (output == null) return
               val chosen = if (selected.isEmpty && folder.isNotEmpty()) BitSet().apply {
                 set(current.start, current.end)
               } else selected
-              extract(index, output, chosen)
+              checking = chosen.clone() as BitSet
             }
             if (xmb) {
               TextButton(onClick = ::start, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
