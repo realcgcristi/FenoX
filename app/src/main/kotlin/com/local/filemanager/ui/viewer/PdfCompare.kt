@@ -96,9 +96,9 @@ private class Pages(val left: Int?, val right: Int?, val a: String?, val b: Stri
 }
 
 private fun matches(a: Sheet, b: Sheet): Boolean {
-  val left = a.render(192, true).asAndroidBitmap()
+  val left = a.render(visualEdge, true).asAndroidBitmap()
   try {
-    val right = b.render(192, true).asAndroidBitmap()
+    val right = b.render(visualEdge, true).asAndroidBitmap()
     try { return left.sameAs(right) } finally { right.recycle() }
   } finally { left.recycle() }
 }
@@ -127,6 +127,7 @@ private suspend fun comparePages(
     }
   }
   span(a.size, b.size)
+  var budget = 128
   return pairs.mapIndexed { n, (l, r) ->
     currentCoroutineContext().ensureActive()
     progress(n + 1)
@@ -135,10 +136,19 @@ private suspend fun comparePages(
     val status = when {
       l == null -> R.string.folder_added
       r == null -> R.string.folder_lost
-      old == null || new == null -> R.string.folder_unchecked
-      old.isBlank() || new.isBlank() -> R.string.ocr_none
-      old != new -> R.string.folder_changed
-      else -> runCatching { if (matches(a[l], b[r])) 0 else R.string.folder_changed }.getOrDefault(R.string.folder_unchecked)
+      old != null && new != null && old != new -> R.string.folder_changed
+      budget-- <= 0 -> R.string.folder_unchecked
+      else -> try {
+        when {
+          !matches(a[l], b[r]) -> R.string.folder_changed
+          old == null || new == null -> R.string.folder_unchecked
+          else -> 0
+        }
+      } catch (cancelled: CancellationException) {
+        throw cancelled
+      } catch (_: Exception) {
+        R.string.folder_unchecked
+      }
     }
     Pages(l, r, old, new, status)
   }
@@ -198,12 +208,18 @@ internal fun PdfCompare(left: List<Sheet>, right: List<Sheet>, close: () -> Unit
   var progress by remember { mutableIntStateOf(0) }
   var current by remember { mutableIntStateOf(0) }
   var only by remember { mutableStateOf(true) }
+  var visual by remember { mutableStateOf<Pages?>(null) }
   LaunchedEffect(left, right) {
     val result = withContext(ThumbnailLoader.workers) {
       comparePages(context, left, right) { progress = it }
     }
     only = result.any { it.status != 0 }
     pages = result
+  }
+  val selected = visual
+  if (selected?.left != null && selected.right != null) {
+    VisualComparison(left[selected.left], selected.left, right, selected.right) { visual = null }
+    return
   }
   WindowPrompt(close, { PearlButton(close) { Text(stringResource(R.string.properties_close)) } },
     title = { Text(stringResource(R.string.compare_files)) },
@@ -234,7 +250,7 @@ internal fun PdfCompare(left: List<Sheet>, right: List<Sheet>, close: () -> Unit
         if (review.isNotEmpty()) {
           ScopeButton(only, { current = 0; only = !only },
             { Text(stringResource(R.string.review_marked, review.size)) })
-        } else Text(stringResource(R.string.compare_equal))
+        } else Text(stringResource(R.string.documents_match, visualEdge))
         key(only) {
           LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             itemsIndexed(choices) { index, item ->
@@ -243,6 +259,9 @@ internal fun PdfCompare(left: List<Sheet>, right: List<Sheet>, close: () -> Unit
               })
             }
           }
+        }
+        if (pair.left != null && pair.right != null) {
+          PearlButton({ visual = pair }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.documents_visual)) }
         }
         if (pair.left != pair.right || pair.a != pair.b && delta?.none { !it.changed && it.text.isNotBlank() } == true)
           Text(stringResource(R.string.media_align), color = MaterialTheme.colorScheme.error)
