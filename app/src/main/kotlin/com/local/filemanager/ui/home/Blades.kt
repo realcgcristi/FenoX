@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import android.animation.ValueAnimator
 import android.os.Build
 import android.os.Environment
@@ -66,7 +67,7 @@ import com.local.filemanager.ui.theme.LocalFold
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.LocalSounds
 import com.local.filemanager.ui.theme.Notice
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import com.local.filemanager.ui.theme.ticks
 import com.local.filemanager.ui.viewer.QuickLook
 import kotlinx.coroutines.CoroutineStart
@@ -101,9 +102,9 @@ internal fun bladeArt(name: String): Int? = when (name) {
 }
 
 private val hues = listOf(Color(0xFFFFB442), Color(0xFF72DE55), Color(0xFF62B5FF), Color(0xFFBB94FA))
-private val headingType = flex(23, 27, 445, 103f, 4f)
-private val menuType = flex(17, 21, 510, 100f, 6f)
-private val keyType = flex(15, 18, 455, 99f, 6f)
+private val headingType = letter(Style.Blades, 23, 27, 445)
+private val menuType = letter(Style.Blades, 17, 21, 510)
+private val keyType = letter(Style.Blades, 15, 18, 455)
 private val relief = Shadow(Color.Black.copy(.74f), Offset(1f, 2f), 3f)
 private val silver = Color(0xFFB8BBBD)
 private val face = Color(0xFF101A18)

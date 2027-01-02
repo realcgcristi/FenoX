@@ -128,7 +128,7 @@ private fun IosNavigation(title: String, parent: String, back: () -> Unit) {
       contentAlignment = Alignment.Center) {
       Text(parent, Modifier.background(face(Style.Ios6, false, down, false), pointer)
         .border(1.dp, Color(0xff304566), pointer).padding(start = 17.dp, end = 9.dp, top = 7.dp, bottom = 7.dp),
-        style = flex(13, 17, 690, 96f, 0f).copy(shadow = Shadow(Color.Black.copy(.58f), Offset(0f, -1.5f), 1f)),
+        style = letter(Style.Ios6, 13, 17, 690).copy(shadow = Shadow(Color.Black.copy(.58f), Offset(0f, -1.5f), 1f)),
         color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
     Text(title, Modifier.fillMaxWidth().padding(horizontal = width + 3.dp, vertical = 7.dp).semantics { heading() },
@@ -147,7 +147,7 @@ private fun IosGroups(sections: Sections, values: Map<Int, String>) {
     for ((id, items) in sections) {
       Text(stringResource(if (id == R.string.settings_language) R.string.settings_languages_and_input else id),
         Modifier.padding(start = 10.dp, top = 15.dp, bottom = 5.dp).semantics { heading() },
-        style = flex(16, 20, 690, 99f, 0f).copy(shadow = Shadow(if (dark) Color.Black else Color.White,
+        style = letter(Style.Ios6, 16, 20, 690).copy(shadow = Shadow(if (dark) Color.Black else Color.White,
           Offset(0f, 1.8f), 1f)), color = if (dark) Color(0xffdee6f0) else Color(0xff45566f))
       Column(Modifier.fillMaxWidth().shadow(1.dp, shape).clip(shape)
         .background(if (dark) Color(0xff3a424c) else Color.White).border(1.dp, hairline, shape)) {
@@ -158,10 +158,10 @@ private fun IosGroups(sections: Sections, values: Map<Int, String>) {
             Row(fill.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 10.dp, vertical = 7.dp),
               horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
               IosIcon(if (item.title == R.string.toolbar) "tabs" else item.icon, Modifier.size(30.dp))
-              Text(stringResource(item.title), Modifier.weight(1f), style = flex(16, 20, 665, 99f, 0f),
+              Text(stringResource(item.title), Modifier.weight(1f), style = letter(Style.Ios6, 16, 20, 665),
                 color = if (active) Color.White else ink)
               values[item.title]?.let {
-                Text(it, Modifier.widthIn(max = 106.dp), style = flex(15, 19, 435, 98f, 0f),
+                Text(it, Modifier.widthIn(max = 106.dp), style = letter(Style.Ios6, 15, 19, 435),
                   color = if (active || dark) Color.White else Color(0xff3a5d89), maxLines = 2, overflow = TextOverflow.Ellipsis,
                   textAlign = TextAlign.End)
               }
@@ -260,7 +260,7 @@ private fun WindowsSettings(sections: Sections, values: Map<Int, String>) {
               .padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
               Sample(Style.Win11, WinPaint.blue)
               Column(Modifier.weight(1f).padding(start = 6.dp)) {
-                Text(stringResource(R.string.app_name), style = flex(19, 24, 645, 98f, 0f), color = WinPaint.ink)
+                Text(stringResource(R.string.app_name), style = letter(Style.Win11, 19, 24, 645), color = WinPaint.ink)
                 Text(stringResource(R.string.settings_version, values[about.title].orEmpty()),
                   style = WinPaint.label, color = WinPaint.detail)
               }
@@ -274,7 +274,7 @@ private fun WindowsSettings(sections: Sections, values: Map<Int, String>) {
           Column(Modifier.fillMaxWidth().clip(shape).background(WinPaint.surface.copy(.72f)).border(1.dp, WinPaint.edge, shape)) {
             Text(stringResource(if (id == R.string.settings_language) R.string.settings_languages_and_input else id),
               Modifier.padding(horizontal = 15.dp, vertical = 12.dp).semantics { heading() },
-              style = flex(16, 20, 630, 97f, 0f), color = WinPaint.ink)
+              style = letter(Style.Win11, 16, 20, 630), color = WinPaint.ink)
             for (item in items) {
               WinLine()
               Press(item) { active ->
@@ -448,7 +448,7 @@ private fun Categories(items: List<Preference>, values: Map<Int, String>) {
           val columns = (maxWidth / ((if (grid) 101.dp else 187.dp) * scale)).toInt().coerceIn(1, if (grid) 5 else 2)
           Column(Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 12.dp)) {
             if (!grid) Text(stringResource(R.string.categories), Modifier.padding(start = 4.dp, bottom = 9.dp).semantics { heading() },
-              style = flex(23, 28, 730, 99f, 0f), color = Color(0xffe6edff))
+              style = letter(Style.Ps2, 23, 28, 730), color = Color(0xffe6edff))
             for (row in items.chunked(columns)) {
               Row(Modifier.fillMaxWidth()) {
                 for (item in row) {

@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.theme
 
+import com.local.filemanager.data.Style
 import android.os.Build
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
@@ -88,3 +89,62 @@ internal val DotType = Typography(
   labelMedium = type(13, 18, 500),
   labelSmall = type(12, 16, 500),
 )
+
+private fun family(regular: Int, bold: Int? = null, light: Int? = null) = FontFamily(buildList {
+  add(Font(regular))
+  if (bold != null) add(Font(bold, FontWeight.Bold))
+  if (light != null) add(Font(light, FontWeight.Light))
+})
+
+private val segoe = family(R.font.segoe, R.font.segoeb, R.font.segoel)
+private val helvetica = family(R.font.helvetica, R.font.helveticab, R.font.helvetical)
+private val tahoma = family(R.font.tahoma, R.font.tahomab)
+private val sony = family(R.font.sst, R.font.sstb, R.font.sstl)
+private val lucida = family(R.font.lucida, R.font.lucidab)
+
+internal fun face(style: Style): FontFamily = when (style) {
+  Style.Material -> requireNotNull(body.fontFamily)
+  Style.Dots -> geist
+  Style.Glass -> family(R.font.sf, R.font.sfb)
+  Style.Aero, Style.Metro, Style.Kin, Style.Blades, Style.Courier -> segoe
+  Style.Luna, Style.Mobile65 -> tahoma
+  Style.Win11 -> family(R.font.segvar, R.font.segvarb, R.font.segvarl)
+  Style.Win98, Style.Winamp -> family(R.font.ms98, R.font.ms98b)
+  Style.Ps2, Style.Xmb, Style.Vita, Style.Walkman, Style.Ps4 -> sony
+  Style.ThreeDS -> family(R.font.seurat)
+  Style.Wii, Style.Switch -> family(R.font.rodin)
+  Style.Palm -> family(R.font.palm)
+  Style.Gear -> family(R.font.gear)
+  Style.TouchWiz -> family(R.font.samsung)
+  Style.Silica -> family(R.font.sail)
+  Style.Timescape, Style.Sense -> family(R.font.droid)
+  Style.Holo, Style.Inbox -> family(R.font.roboto, R.font.robotob)
+  Style.Tape, Style.Pebble, Style.Garmin -> family(R.font.pebble, R.font.pebbleb)
+  Style.Vim -> family(R.font.jetbrains)
+  Style.S60 -> family(R.font.nokia)
+  Style.Platinum -> family(R.font.chicago)
+  Style.Aqua, Style.Newton -> lucida
+  Style.Ipod -> family(R.font.myriad)
+  Style.Ios6, Style.Next, Style.Beos, Style.Fsn, Style.Risc, Style.Arena -> helvetica
+  Style.Unity -> family(R.font.ubuntu31)
+  Style.Xbox -> family(R.font.xbox30)
+}
+
+internal fun letter(style: Style, size: Int, line: Int, weight: Int) = TextStyle(
+  fontFamily = face(style), fontSize = size.sp, lineHeight = line.sp, fontWeight = FontWeight(weight),
+)
+
+internal fun type(style: Style, base: Typography): Typography {
+  if (style == Style.Material || style == Style.Dots) return base
+  val font = face(style)
+  fun TextStyle.change() = copy(fontFamily = font)
+  return with(base) {
+    copy(
+      displayLarge = displayLarge.change(), displayMedium = displayMedium.change(), displaySmall = displaySmall.change(),
+      headlineLarge = headlineLarge.change(), headlineMedium = headlineMedium.change(), headlineSmall = headlineSmall.change(),
+      titleLarge = titleLarge.change(), titleMedium = titleMedium.change(), titleSmall = titleSmall.change(),
+      bodyLarge = bodyLarge.change(), bodyMedium = bodyMedium.change(), bodySmall = bodySmall.change(),
+      labelLarge = labelLarge.change(), labelMedium = labelMedium.change(), labelSmall = labelSmall.change(),
+    )
+  }
+}

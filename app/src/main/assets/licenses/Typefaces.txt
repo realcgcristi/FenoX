@@ -1,0 +1,150 @@
+Theme typefaces
+
+Subsets for FenoX. Android supplies missing glyphs.
+
+Segoe UI
+© 2018 Microsoft Corporation. All Rights Reserved. 
+
+Hebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.
+https://raw.githubusercontent.com/msaulohenrique/.fonts/HEAD/segoeui.ttf
+
+Segoe UI Bold
+© 2018 Microsoft Corporation. All Rights Reserved. 
+
+Hebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.
+https://raw.githubusercontent.com/msaulohenrique/.fonts/HEAD/segoeuib.ttf
+
+Segoe UI Light
+© 2018 Microsoft Corporation. All Rights Reserved. 
+
+Hebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.
+https://raw.githubusercontent.com/msaulohenrique/.fonts/HEAD/segoeuil.ttf
+
+Tahoma
+© 2018 Microsoft Corporation. All rights reserved.
+
+Hebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.
+https://raw.githubusercontent.com/msaulohenrique/.fonts/HEAD/tahoma.ttf
+
+Tahoma Bold
+© 2018 Microsoft Corporation. All rights reserved.
+
+Hebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.
+https://raw.githubusercontent.com/msaulohenrique/.fonts/HEAD/tahomabd.ttf
+
+Verdana
+© 2016 Microsoft Corporation. All Rights Reserved.
+https://raw.githubusercontent.com/msaulohenrique/.fonts/HEAD/verdana.ttf
+
+MS W98 UI Regular
+Original font by Microsoft. Conversion by LR-Soft, 2019. Fixes, details and improvements by MARTYR X LTD 2022.
+https://raw.githubusercontent.com/MARTYR-X-LTD/ms-w98-ui/HEAD/TTF/MSW98UI-Regular.ttf
+
+MS W98 UI Bold
+Original font by Microsoft. Conversion by LR-Soft, 2019. Fixes, details and improvements by MARTYR X LTD 2022.
+https://raw.githubusercontent.com/MARTYR-X-LTD/ms-w98-ui/HEAD/TTF/MSW98UI-Bold.ttf
+
+Chicago
+© 1990-91 Apple Computer Inc. © 1990-91 Type Solutions Inc. © 1990-91 The Font Bureau Inc.
+https://raw.githubusercontent.com/nikdog/chicago-font/HEAD/Chicago%20v0.5.5.ttf
+
+Roboto Condensed Regular
+Copyright 2011 Google Inc. All Rights Reserved.
+https://raw.githubusercontent.com/coredevices/PebbleOS/HEAD/pebble/apps/normal/resources/base/ttf/Roboto-Condensed.ttf
+
+Roboto Bold
+Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
+https://raw.githubusercontent.com/coredevices/PebbleOS/HEAD/pebble/apps/normal/resources/base/ttf/Roboto-Bold.ttf
+
+Lucida Grande
+Copyright 1997 Bigelow & Holmes Inc. U.S. Pat. Des. 289,420. All rights reserved.
+https://raw.githubusercontent.com/rbanffy/fonts-1/HEAD/Lucida%20Grande.ttf
+
+Lucida Grande Bold
+Copyright 1997 Bigelow & Holmes Inc. U.S. Pat. Des. 289,420. All rights reserved.
+https://raw.githubusercontent.com/rbanffy/fonts-1/HEAD/Lucida%20Grande%20Bold.ttf
+
+Helvetica Neue Roman
+Copyrighted (c) 1981, 1997 by and the property of Linotype-Hell AG and/or its subsidiaries. All Rights Reserved. All Cyrillic characters designed by DoubleAlex. Helvetica is a registered Trademark of Linotype-Hell AG and/or its subsidiaries.
+https://raw.githubusercontent.com/EverGoebbels/HelveticaNeue/HEAD/HelveticaNeue-Roman.otf
+
+Helvetica Neue Bold
+Copyrighted (c) 1981, 1997 by and the property of Linotype-Hell AG and/or its subsidiaries. All Rights Reserved. All Cyrillic characters designed by DoubleAlex. Helvetica is a registered Trademark of Linotype-Hell AG and/or its subsidiaries.
+https://raw.githubusercontent.com/EverGoebbels/HelveticaNeue/HEAD/HelveticaNeue-Bold.otf
+
+Helvetica Neue Light
+Copyrighted (c) 1981, 1997 by and the property of Linotype-Hell AG and/or its subsidiaries. All Rights Reserved. All Cyrillic characters designed by DoubleAlex. Helvetica is a registered Trademark of Linotype-Hell AG and/or its subsidiaries.
+https://raw.githubusercontent.com/EverGoebbels/HelveticaNeue/HEAD/HelveticaNeue-Light.otf
+
+Nokia Pure Text
+Copyright © 2011 Nokia. All rights reserved.  Reproduction, transfer, distribution or storage of part or all of the contents in this document in any form without the prior written permission of Nokia is prohibited.
+https://raw.githubusercontent.com/srgtests/new-fonts/HEAD/Nokia%20Pure%20Text.ttf
+
+SF Pro Text Regular
+© 2015-2023 Apple Inc. All rights reserved.
+https://raw.githubusercontent.com/chris-short/apple-san-francisco-pro-fonts/HEAD/SF-Pro-Text-Regular.otf
+
+SF Pro Text Semibold
+© 2015-2023 Apple Inc. All rights reserved.
+https://raw.githubusercontent.com/chris-short/apple-san-francisco-pro-fonts/HEAD/SF-Pro-Text-Semibold.otf
+
+Sail Sans Pro Light
+Copyright 2010, 2012, 2014 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Modified based on SourceSanPro
+https://raw.githubusercontent.com/sailfishos/sailfish-fonts/HEAD/sail-sans-pro/SailSansPro-Light.ttf
+
+Samsung Sans Regular
+Copyright © 2013 Samsung Electronics Co., Ltd. Typeface
+https://raw.githubusercontent.com/Odrha23/samsung-sans/HEAD/SamsungSans-Regular.ttf
+
+SamsungOneKorean 400
+Copyright 2016 Samsung Electronics Co., Ltd. All Rights Reserved.
+https://raw.githubusercontent.com/acciopi/SamsungOne/HEAD/samsungone_400.ttf
+
+Roboto Regular
+Copyright 2015 Google Inc. All Rights Reserved.
+https://raw.githubusercontent.com/googlefonts/roboto/HEAD/src/hinted/Roboto-Regular.ttf
+
+Roboto Medium
+Copyright 2015 Google Inc. All Rights Reserved.
+https://raw.githubusercontent.com/googlefonts/roboto/HEAD/src/hinted/Roboto-Medium.ttf
+
+JetBrains Mono Regular
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+https://raw.githubusercontent.com/JetBrains/JetBrainsMono/HEAD/fonts/ttf/JetBrainsMono-Regular.ttf
+
+Museo Sans Medium Regular
+Copyright (c) 2008 by Jos Buivenga. All rights reserved.
+https://raw.githubusercontent.com/webosose/webos-fonts/HEAD/Museo/MuseoSans-Medium.ttf
+
+SST W20 Roman
+Copyright © 2012-2014 Linotype GmbH, www.linotype.com. All rights reserved. This font software may not be reproduced, modified, disclosed or transferred without the express written approval of Linotype GmbH. SST is a trademark of Linotype GmbH and may be registered in certain jurisdictions. This typeface is original artwork of Akira Kobayashi. The design may be protected in certain jurisdictions.
+https://www.playstation.com/limitbreak/font-stack/SST/SST-Roman-latin.ba006.woff
+
+SST W20 Bold
+Copyright © 2012-2014 Linotype GmbH, www.linotype.com. All rights reserved. This font software may not be reproduced, modified, disclosed or transferred without the express written approval of Linotype GmbH. SST is a trademark of Linotype GmbH and may be registered in certain jurisdictions. This typeface is original artwork of Akira Kobayashi. The design may be protected in certain jurisdictions.
+https://www.playstation.com/limitbreak/font-stack/SST/SST-Bold-latin.5afa0.woff
+
+SST W20 Light
+Copyright © 2012-2014 Linotype GmbH, www.linotype.com. All rights reserved. This font software may not be reproduced, modified, disclosed or transferred without the express written approval of Linotype GmbH. SST is a trademark of Linotype GmbH and may be registered in certain jurisdictions. This typeface is original artwork of Akira Kobayashi. The design may be protected in certain jurisdictions.
+https://www.playstation.com/limitbreak/font-stack/SST/SST-Light-latin.1291e.woff
+
+Droid Sans
+Digitized data copyright © 2007, Google Corporation.
+https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/gingerbread-release/data/fonts/DroidSans.ttf
+
+NewRodinPro-M
+Copyright © 2003 Fontworks Japan, Inc. All Rights Reserved.
+https://media.githubusercontent.com/media/cadinsl/Gamerella2025/HEAD/Assets/Sprites/Fonts/FOT-NewRodin%20Pro%20M.otf
+
+SeuratPro-B
+Copyright © 2002 Fontworks Japan, Inc. All Rights Reserved.
+https://media.githubusercontent.com/media/zainalthamer/ByteBots/HEAD/Assets/Art/Images/FOT-Seurat%20Pro%20B.otf
+
+Segoe UI Variable
+© 2021 Microsoft Corporation. All Rights Reserved.
+https://media.githubusercontent.com/media/sheying2013/OpenBrowser/HEAD/Browserapp/kernels/windows-x64/wayfern_fonts/win11/seguivar2_03.ttf
+
+MyriadPro-Regular
+Copyright © 2000 Adobe Systems Incorporated. All Rights Reserved. U.S. Patent Des. pending.
+https://media.githubusercontent.com/media/sheying2013/OpenBrowser/HEAD/Browserapp/kernels/windows-x64/wayfern_fonts/win11/MyriadPro-Regular.otf

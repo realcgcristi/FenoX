@@ -22,7 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.data.Style
 import com.local.filemanager.data.ThemeMode
 
-internal val Style.dim get() = this == Style.Silica || this == Style.Gear || this == Style.Vim ||
+internal val Style.dim get() = this == Style.Kin || this == Style.Timescape || this == Style.Arena ||
+  this == Style.Silica || this == Style.Gear || this == Style.Vim ||
    this == Style.Walkman || this == Style.Ps2 || this == Style.Sense ||
   this == Style.Ps4 || this == Style.Xbox || this == Style.Winamp || this == Style.Holo || this == Style.TouchWiz
 
@@ -142,7 +143,8 @@ internal fun classicSelection(style: Style): Brush = when (style) {
   Style.Ipod -> vertical(0f to 0xff66baff, .07f to 0xff4aa8fa, .96f to 0xff106ed0, 1f to 0xff06519b)
   Style.Unity -> vertical(0f to 0xffe85b2a, 1f to 0xffb6390e)
   Style.Beos -> SolidColor(Color(0xff245dad))
-  Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> SolidColor(style.surface().focus)
+  Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+  Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> SolidColor(style.surface().focus)
   Style.Mobile65 -> mobile65Selection()
   Style.S60 -> s60Selection()
   Style.Newton -> SolidColor(NewtonInk)
@@ -180,7 +182,8 @@ internal fun face(style: Style, night: Boolean, pressed: Boolean, active: Boolea
 
 @Composable
 internal fun Style.headerInk() = when (this) {
-  Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> surface().heading
+  Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+  Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> surface().heading
   Style.Walkman -> Color(0xff421800)
   Style.Beos, Style.Newton, Style.Ipod, Style.Switch, Style.Platinum, Style.Win11 -> MaterialTheme.colorScheme.onSurface
   Style.Xbox -> Color(0xffc4ff7b)

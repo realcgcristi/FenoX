@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.BatteryManager
@@ -78,7 +79,7 @@ import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.LocalFold
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Notice
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import com.local.filemanager.ui.theme.gate
 import com.local.filemanager.ui.theme.ticks
 import kotlinx.coroutines.Dispatchers
@@ -124,11 +125,11 @@ private const val find = "Palm/search"
 private const val adjust = "Palm/customize"
 private val frame = RoundedCornerShape(21.dp)
 private val corners = RoundedCornerShape(12.dp)
-private val headType = flex(17, 21, 565, 97f, 18f)
-private val prompt = flex(18, 22, 415, 97f, 18f)
-private val caption = flex(14, 17, 550, 98f, 15f)
-private val line = flex(15, 20, 450, 97f, 20f)
-private val hint = flex(13, 16, 460, 96f, 20f)
+private val headType = letter(Style.Palm, 17, 21, 565)
+private val prompt = letter(Style.Palm, 18, 22, 415)
+private val caption = letter(Style.Palm, 14, 17, 550)
+private val line = letter(Style.Palm, 15, 20, 450)
+private val hint = letter(Style.Palm, 13, 16, 460)
 private val shade = Shadow(Color(0x82000000), Offset(0f, 1f), 2.6f)
 private val arrowInk = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
   0f, 0f, 0f, 0f, 240f,

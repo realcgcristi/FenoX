@@ -51,6 +51,10 @@ internal fun consoleType(style: Style) = remember(style) {
     Style.Inbox -> consoleFont(0f, 420, 99f)
     Style.Gear -> consoleFont(28f, 425, 99f)
     Style.Vim -> terminal()
+    Style.Fsn, Style.Risc -> consoleFont(0f, 505, 95f)
+    Style.Arena, Style.Kin, Style.Timescape -> consoleFont(0f, 420, 99f)
+    Style.Pebble -> consoleFont(0f, 570, 91f)
+    Style.Courier -> consoleFont(0f, 425, 97f)
     Style.Mobile65 -> consoleFont(0f, 450, 94f)
     Style.S60 -> consoleFont(0f, 540, 85f)
     Style.Newton -> consoleFont(0f, 530, 93f)
@@ -149,7 +153,9 @@ internal fun Style.radius() = when (this) {
   Style.Gear -> 24.dp
   Style.Inbox -> 3.dp
   Style.Tape -> 5.dp
-  Style.Garmin, Style.Silica, Style.Vim -> 0.dp
+  Style.Garmin, Style.Silica, Style.Vim, Style.Kin, Style.Fsn, Style.Risc, Style.Pebble -> 0.dp
+  Style.Courier -> 2.dp
+  Style.Arena, Style.Timescape -> 6.dp
   Style.Mobile65 -> 1.dp
   Style.S60 -> 3.dp
   Style.Newton -> 4.dp
@@ -176,7 +182,8 @@ internal fun Style.trim() = when (this) {
   Style.Holo -> Color(0xff33b5e5)
   Style.Win11 -> Color(0xff1870c6)
   Style.Beos -> Color(0xff245dad)
-  Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> surface().accent
+  Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+  Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> surface().accent
   Style.Mobile65 -> Mobile65Blue
   Style.S60 -> S60Blue
   Style.Newton -> NewtonPaper
@@ -242,7 +249,8 @@ internal fun Style.active() = when (this) {
   Style.Luna, Style.Ios6, Style.Walkman, Style.Ps2, Style.Sense,
       Style.TouchWiz, Style.Winamp, Style.Xbox, Style.Holo, Style.Win11, Style.Platinum,
       Style.Win98, Style.Switch, Style.Ps4, Style.Ipod, Style.Unity, Style.Next, Style.Newton, Style.Beos, Style.S60, Style.Mobile65,
-      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> classicSelection(this)
+      Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+      Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> classicSelection(this)
   Style.Palm -> palmPress
   Style.Blades -> blade
   Style.Vita -> marine
@@ -385,7 +393,7 @@ internal fun Modifier.consoleKey(style: Style, pressed: Boolean, active: Boolean
 @Composable
 internal fun Modifier.consoleBar(style: Style, title: Boolean): Modifier {
   val dark = AquaNight
-  if (style.custom) return background(if (title) style.surface().bar else style.surface().panel)
+  if (style.custom) return epoch(style, title)
   if (style == Style.Mobile65) return mobile65Rule(title)
   if (style == Style.S60) {
     if (title || dark) return s60Rule(title)
@@ -469,7 +477,7 @@ internal fun ConsoleTool(style: Style, label: Int, down: Boolean, selected: Bool
     scaleY = scaleX
   }
   if (style.custom) return Box(area.size(48.dp).instrument(style, down, selected), contentAlignment = Alignment.Center) {
-    CompositionLocalProvider(LocalContentColor provides (if (active) Color.White else LocalContentColor.current)) { content() }
+    CompositionLocalProvider(LocalContentColor provides (if (active) Color.White else if (style.collection) style.surface().ink else LocalContentColor.current)) { content() }
   }
   if (style.classic) {
     val key = if (style == Style.Beos || style == Style.Unity || style == Style.Win98) area.size(48.dp).padding(4.dp) else area.size(40.dp, 35.dp)

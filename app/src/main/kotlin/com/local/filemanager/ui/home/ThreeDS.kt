@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import android.animation.ValueAnimator
 import android.net.ConnectivityManager
 import android.net.Network
@@ -54,7 +55,7 @@ import com.local.filemanager.data.formatSize
 import com.local.filemanager.ui.theme.LocalFold
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Notice
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import java.text.SimpleDateFormat
@@ -64,9 +65,9 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 private val mint = Color(0xFF39EDA6)
-private val readout = flex(13, 16, 580, 98f, 90f)
-private val title = flex(17, 21, 660, 102f, 96f)
-private val button = flex(19, 23, 680, 104f, 100f)
+private val readout = letter(Style.ThreeDS, 13, 16, 580)
+private val title = letter(Style.ThreeDS, 17, 21, 660)
+private val button = letter(Style.ThreeDS, 19, 23, 680)
 
 @Composable
 private fun Sprite(id: Int, x: Int, y: Int, side: Int, modifier: Modifier) {

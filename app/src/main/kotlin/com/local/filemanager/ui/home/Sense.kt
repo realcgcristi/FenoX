@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -50,15 +51,15 @@ import com.local.filemanager.ui.home.HomeCategory.*
 import com.local.filemanager.ui.theme.LocalFold
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Notice
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import com.local.filemanager.ui.theme.gate
 import com.local.filemanager.ui.theme.ticks
 import kotlinx.coroutines.launch
 import java.util.Date
 
-private val soft = flex(19, 24, 355, 98f, 0f)
-private val caption = flex(14, 17, 440, 98f, 0f)
-private val key = flex(18, 23, 410, 98f, 0f)
+private val soft = letter(Style.Sense, 19, 24, 355)
+private val caption = letter(Style.Sense, 14, 17, 440)
+private val key = letter(Style.Sense, 18, 23, 410)
 private val black = Color(0xff080808)
 private val pale = Color(0xffbdbdc0)
 

@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import android.os.Environment
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
@@ -64,7 +65,7 @@ import com.local.filemanager.ui.icons.Thumbnail
 import com.local.filemanager.ui.theme.LocalFold
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Notice
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import com.local.filemanager.ui.viewer.QuickLook
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -78,8 +79,8 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 
 private val ink = Color(0xFF454E58)
-private val channelType = flex(15, 18, 660, 99f, 85f)
-private val calendarType = flex(26, 28, 645, 98f, 76f)
+private val channelType = letter(Style.Wii, 15, 18, 660)
+private val calendarType = letter(Style.Wii, 26, 28, 645)
 private val wiiLight = Color(0xFFEDEDED)
 private const val searchKey = "Wii/search"
 private const val optionsKey = "Wii/options"

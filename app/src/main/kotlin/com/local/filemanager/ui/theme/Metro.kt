@@ -31,8 +31,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -55,11 +53,7 @@ internal val accents = listOf(
   R.string.metro_purple to Color(0xFF6A00FF),
 )
 
-private val face = FontFamily(
-  Font(R.font.selawkl, FontWeight.Light),
-  Font(R.font.selawk, FontWeight.Normal),
-  Font(R.font.selawksb, FontWeight.SemiBold),
-)
+private val face = face(com.local.filemanager.data.Style.Metro)
 
 private fun font(size: Int, line: Int, weight: Int = 400) = TextStyle(
   fontFamily = face, fontSize = size.sp, lineHeight = line.sp, fontWeight = FontWeight(weight),

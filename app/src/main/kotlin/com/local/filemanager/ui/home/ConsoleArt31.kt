@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -21,12 +22,12 @@ import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.AquaNight
 import com.local.filemanager.ui.theme.LocalMotion
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import kotlin.math.PI
 import kotlin.math.sin
 
-internal val horizonType = flex(16, 21, 510, 101f, 4f)
-internal val orbitType = flex(17, 22, 355, 97f, 0f)
+internal val horizonType = letter(Style.Switch, 16, 21, 510)
+internal val orbitType = letter(Style.Ps4, 17, 22, 355)
 internal val horizonRed = Color(0xffe60012)
 internal val orbitBlue = Color(0xff053c9d)
 internal val orbitTile = Brush.verticalGradient(0f to Color(0xff002783), .46f to Color(0xff002783),

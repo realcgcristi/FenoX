@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
@@ -28,13 +29,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import com.local.filemanager.ui.theme.LocalMotion
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-internal val senseHeading = flex(30, 37, 235, 96f, 0f)
-internal val senseBody = flex(23, 28, 295, 98f, 0f)
-internal val senseCaption = flex(16, 20, 325, 99f, 0f)
+internal val senseHeading = letter(Style.Sense, 30, 37, 235)
+internal val senseBody = letter(Style.Sense, 23, 28, 295)
+internal val senseCaption = letter(Style.Sense, 16, 20, 325)
 internal val senseGreen = Color(0xff9fce3a)
 
 internal class SenseTab(val title: String, val art: ImageVector, val link: HomeLink? = null)

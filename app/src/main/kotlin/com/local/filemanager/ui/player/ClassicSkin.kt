@@ -40,6 +40,10 @@ internal val walkFocus = Brush.horizontalGradient(0f to Color.White, .68f to Col
 internal val walkInk = Color(0xff29162e)
 
 internal fun Style.light() = when (this) {
+  Style.Pebble -> Color(0xffffaa00)
+  Style.Fsn -> Color(0xff9fefbd)
+  Style.Risc -> Color(0xfff5e358)
+  Style.Courier -> Color(0xffffd09d)
   Style.Mobile65 -> Color(0xff61caff)
   Style.S60 -> Color(0xff9edbff)
   Style.Beos -> Color(0xffffcc00)
@@ -55,6 +59,10 @@ internal fun Style.light() = when (this) {
 internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
   val black = MaterialTheme.colorScheme.background == Color.Black
   when {
+    style == Style.Timescape -> Box(modifier.background(Brush.verticalGradient(listOf(Color(0xff006ab4), Color(0xff002750), Color(0xff001025)))))
+    style == Style.Arena -> Box(modifier.background(Brush.radialGradient(listOf(Color(0xff535463), Color(0xff141416)))))
+    style == Style.Fsn -> Box(modifier.background(Brush.verticalGradient(listOf(Color(0xff163d53), Color(0xff0f3a29)))))
+    style == Style.Courier -> Box(modifier.background(style.surface().player).epoch(style, true))
     style.custom -> Box(modifier.background(style.surface().player))
     style == Style.Xbox -> com.local.filemanager.ui.home.XboxBackdrop(modifier)
     style == Style.Winamp -> Box(modifier.background(Color(0xff151521)))
@@ -83,6 +91,11 @@ internal fun ClassicBackdrop(style: Style, modifier: Modifier) {
 }
 
 internal fun Modifier.classicDeck(style: Style, title: Boolean = false): Modifier {
+  if (style.collection) return when (style) {
+    Style.Fsn -> background(Color(0xff484848)).irix()
+    Style.Risc -> background(Color(0xff353535)).border(1.dp, Color.Black)
+    else -> epoch(style, true)
+  }
   if (style.custom) return background(if (title) style.surface().player else style.surface().focus)
   if (style == Style.Mobile65) return background(Brush.verticalGradient(0f to Color(0xff394b73),
     .48f to Color(0xff172546), .51f to Color(0xff020921), 1f to Color(0xff0d1d4b)))
@@ -133,6 +146,19 @@ internal fun Modifier.ipodBack(lit: Boolean): Modifier = padding(horizontal = 3.
 internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean, lit: Boolean): Modifier {
   if (embedded && !lit) return this
   val shape = RoundedCornerShape(style.radius())
+  if (style.collection) {
+    val ink = style.light()
+    val key = padding(3.dp)
+    return when (style) {
+      Style.Fsn -> key.background(if (lit) style.surface().focus else Color(0xff555555)).irix(lit)
+      Style.Risc -> key.background(Color.Black).border(1.dp, if (lit) ink else Color.White)
+      Style.Timescape, Style.Arena -> key.clip(shape).epoch(style, true, lit)
+        .border(1.dp, if (main) ink else Color.White.copy(.4f), shape)
+      Style.Kin -> key.border(if (main) 3.dp else 1.dp, ink, CircleShape)
+      Style.Courier -> key.border(1.dp, ink, shape)
+      else -> key.border(2.dp, if (main) ink else Color.White)
+    }
+  }
   return when (style) {
     Style.Mobile65 -> {
       val cap = if (main) CircleShape else RoundedCornerShape(4.dp)
@@ -170,6 +196,8 @@ internal fun Modifier.classicKey(style: Style, main: Boolean, embedded: Boolean,
 }
 
 internal fun Style.knob(): Modifier = when (this) {
+  Style.Kin, Style.Timescape, Style.Arena -> Modifier.size(16.dp).background(light(), CircleShape).border(1.dp, Color.White, CircleShape)
+  Style.Risc, Style.Pebble, Style.Fsn, Style.Courier -> Modifier.size(11.dp, 16.dp).background(light()).border(1.dp, Color.Black)
   Style.Ps4, Style.Switch, Style.Unity, Style.Holo, Style.Win11, Style.Xbox, Style.TouchWiz -> Modifier.size(18.dp).background(light().copy(.32f), CircleShape)
     .border(1.dp, light(), CircleShape).padding(5.dp).background(light(), CircleShape)
   Style.Mobile65 -> Modifier.size(14.dp, 20.dp).background(playerBlue, RoundedCornerShape(3.dp))
@@ -213,7 +241,7 @@ internal fun ClassicRail(style: Style, fraction: Float, compact: Boolean) {
     Style.Luna -> Brush.verticalGradient(listOf(Color(0xffceff77), Color(0xff5fb406)))
     else -> SolidColor(style.light())
   }
-  val shape = if (style == Style.Next || style == Style.Beos || style == Style.Newton) RectangleShape else CircleShape
+  val shape = if (style == Style.Next || style == Style.Beos || style == Style.Newton || style == Style.Risc || style == Style.Fsn || style == Style.Pebble) RectangleShape else CircleShape
   Box(Modifier.fillMaxWidth().height(height).clip(shape).background(track)) {
     Spacer(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).background(fill))
   }

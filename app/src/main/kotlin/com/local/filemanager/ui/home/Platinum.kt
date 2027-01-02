@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -36,15 +37,15 @@ import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Notice
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import com.local.filemanager.ui.theme.gate
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 internal object PlatinumPaint {
-  val label = flex(13, 16, 645, 94f, 0f)
-  val small = flex(12, 15, 465, 97f, 0f)
-  val title = flex(14, 17, 730, 92f, 0f)
+  val label = letter(Style.Platinum, 13, 16, 645)
+  val small = letter(Style.Platinum, 12, 15, 465)
+  val title = letter(Style.Platinum, 14, 17, 730)
   val selection = Color(0xff333399)
   val dark @Composable get() = MaterialTheme.colorScheme.surface.luminance() < .5f
   val metal @Composable get() = if (dark) Color(0xff434346) else Color(0xffdddddd)

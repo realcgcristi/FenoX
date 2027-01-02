@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -30,13 +31,13 @@ import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Notice
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import com.local.filemanager.ui.theme.gate
 
 internal object WinPaint {
-  val label = flex(13, 17, 430, 98f, 0f)
-  val small = flex(12, 15, 410, 98f, 0f)
-  val title = flex(14, 18, 620, 98f, 0f)
+  val label = letter(Style.Win11, 13, 17, 430)
+  val small = letter(Style.Win11, 12, 15, 410)
+  val title = letter(Style.Win11, 14, 18, 620)
   val dark @Composable get() = MaterialTheme.colorScheme.surface.luminance() < .5f
   val surface @Composable get() = if (dark) Color(0xff191919) else Color.White
   val chrome @Composable get() = if (dark) Color(0xff262626) else Color(0xfff8f8f8)

@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.BatteryManager
@@ -26,7 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.local.filemanager.R
 import com.local.filemanager.ui.theme.LocalMotion
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import kotlinx.coroutines.delay
 import java.text.NumberFormat
 import java.util.Date
@@ -63,7 +64,7 @@ internal fun walkmanArt(name: String): Int? = when (name) {
 }
 
 internal val walkShadow = Shadow(Color(0xB55D1000), Offset(0f, 2f), 3f)
-private val clockType = flex(16, 20, 690, 91f, 5f).copy(color = Color.White, shadow = walkShadow,
+private val clockType = letter(Style.Walkman, 16, 20, 690).copy(color = Color.White, shadow = walkShadow,
   fontFeatureSettings = "tnum")
 
 @Composable

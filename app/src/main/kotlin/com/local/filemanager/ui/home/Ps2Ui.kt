@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import android.os.Build
 import android.text.format.DateFormat
 import androidx.compose.foundation.Canvas
@@ -26,13 +27,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.local.filemanager.R
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import kotlinx.coroutines.delay
 import java.util.Date
 
 internal val ps2Blue = Color(0xFF88D1FF)
-private val menuType = flex(30, 34, 485, 96f, 4f).copy(textAlign = TextAlign.Center)
-private val hudType = flex(20, 23, 570, 97f, 6f).copy(textAlign = TextAlign.Center)
+private val menuType = letter(Style.Ps2, 30, 34, 485).copy(textAlign = TextAlign.Center)
+private val hudType = letter(Style.Ps2, 20, 23, 570).copy(textAlign = TextAlign.Center)
 private val flare = Shadow(Color(0xBC3F95E5), Offset.Zero, 7f)
 
 @Composable

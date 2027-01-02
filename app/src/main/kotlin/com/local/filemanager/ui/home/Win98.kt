@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
@@ -29,7 +30,7 @@ import com.local.filemanager.data.FileEntry
 import com.local.filemanager.data.HomeStats
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Notice
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 
 @Composable
 internal fun Pane98(title: String, artwork: String, subtitle: String, wide: Boolean, modifier: Modifier = Modifier) {
@@ -43,7 +44,7 @@ internal fun Pane98(title: String, artwork: String, subtitle: String, wide: Bool
           Offset.Zero, Offset(size.width * .55f, size.height * .64f))
         onDrawWithContent { drawContent(); drawRect(mist) }
       }, contentScale = ContentScale.Crop)
-    val font = flex(21, 23, 775, 97f, 0f)
+    val font = letter(Style.Win98, 21, 23, 775)
     if (wide) Column(Modifier.fillMaxWidth().padding(top = 13.dp)) {
       Win98Icon(artwork, Modifier.padding(start = 13.dp).size(36.dp))
       Text(title, Modifier.padding(horizontal = 12.dp, vertical = 6.dp).semantics { heading() }, style = font,

@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -24,7 +25,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import com.local.filemanager.R
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 
 internal fun lunaArt(name: String): Int? = when (name) {
   "computer", "home", "launcher" -> R.drawable.luna29_computer
@@ -67,13 +68,13 @@ internal fun lunaArt(name: String): Int? = when (name) {
 }
 
 internal object LunaPaint {
-  val caption = flex(15, 20, 715, 95f, 4f).copy(
+  val caption = letter(Style.Luna, 15, 20, 715).copy(
     shadow = Shadow(Color(0xff002870), Offset(1.4f, 1.5f), 1.5f))
-  val start = flex(20, 25, 760, 94f, 5f).copy(fontStyle = FontStyle.Italic,
+  val start = letter(Style.Luna, 20, 25, 760).copy(fontStyle = FontStyle.Italic,
     shadow = Shadow(Color(0xaa163500), Offset(1.5f, 1.7f), 2f))
-  val body = flex(14, 17, 460, 95f, 0f)
-  val small = flex(12, 15, 460, 94f, 0f)
-  val section = flex(13, 16, 710, 94f, 0f)
+  val body = letter(Style.Luna, 14, 17, 460)
+  val small = letter(Style.Luna, 12, 15, 460)
+  val section = letter(Style.Luna, 13, 16, 710)
   val title = Brush.verticalGradient(0f to Color(0xff469bfe), .045f to Color(0xff69a8fd),
     .12f to Color(0xff1a78f7), .27f to Color(0xff005bed), .6f to Color(0xff0052dd),
     .87f to Color(0xff0864f3), .96f to Color(0xff0751db), 1f to Color(0xff003caf))

@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import android.os.Environment
 import android.provider.MediaStore
 import android.view.KeyEvent as AndroidKey
@@ -62,7 +63,7 @@ import com.local.filemanager.ui.theme.BackHandler
 import com.local.filemanager.ui.theme.LocalFold
 import com.local.filemanager.ui.theme.LocalMotion
 import com.local.filemanager.ui.theme.Notice
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 import com.local.filemanager.ui.theme.gate
 import com.local.filemanager.ui.theme.ticks
 import kotlinx.coroutines.Dispatchers
@@ -71,10 +72,10 @@ import java.io.File
 
 private const val optionsKey = "walkman/settings"
 private const val lookupKey = "walkman/search"
-private val titleText = flex(29, 34, 730, 92f, 4f).copy(color = Color.White, shadow = walkShadow, textAlign = TextAlign.Center)
-private val itemText = flex(16, 20, 625, 92f, 5f).copy(color = Color.White, shadow = walkShadow, textAlign = TextAlign.Center)
-private val listText = flex(21, 25, 670, 90f, 3f)
-private val softText = flex(24, 28, 730, 91f, 2f)
+private val titleText = letter(Style.Walkman, 29, 34, 730).copy(color = Color.White, shadow = walkShadow, textAlign = TextAlign.Center)
+private val itemText = letter(Style.Walkman, 16, 20, 625).copy(color = Color.White, shadow = walkShadow, textAlign = TextAlign.Center)
+private val listText = letter(Style.Walkman, 21, 25, 670)
+private val softText = letter(Style.Walkman, 24, 28, 730)
 private val ink = Color(0xFF260E19)
 private val selectFill = Brush.horizontalGradient(0f to Color.White, .42f to Color(0xFFFFF3DA),
   .80f to Color(0xFFFFC078), 1f to Color(0x02FFE0B4))

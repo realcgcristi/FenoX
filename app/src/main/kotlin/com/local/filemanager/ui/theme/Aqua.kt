@@ -530,7 +530,8 @@ internal fun ScopeButton(
   shape: Shape = FilterChipDefaults.shape, colors: SelectableChipColors = FilterChipDefaults.filterChipColors(),
   border: BorderStroke? = FilterChipDefaults.filterChipBorder(enabled, selected),
 ) {
-  if (!LocalAqua.current) {
+  val glass = LocalGlass.current
+  if (!LocalAqua.current && !glass) {
     FilterChip(selected, onClick, label, modifier, enabled, leadingIcon, trailingIcon,
       shape = shape, colors = colors, border = border)
     return
@@ -540,11 +541,18 @@ internal fun ScopeButton(
   Box(modifier.heightIn(min = 48.dp).semantics { this.selected = selected }
     .clickable(source, null, enabled, role = Role.Button, onClick = onClick)
     .alpha(if (enabled) 1f else .46f), contentAlignment = Alignment.Center) {
-    Row(Modifier.bezel(pressed = selected || down).heightIn(min = 32.dp).padding(horizontal = 10.dp, vertical = 4.dp),
+    val surface = if (glass) Modifier.crystal(CircleShape, selected || down)
+      else Modifier.bezel(pressed = selected || down)
+    Row(surface.heightIn(min = if (glass) 36.dp else 32.dp).padding(horizontal = if (glass) 14.dp else 10.dp, vertical = 4.dp),
       horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-      CompositionLocalProvider(LocalContentColor provides if (down || selected) Color.White else MaterialTheme.colorScheme.onSurface) {
+      val ink = when {
+        !down && !selected -> MaterialTheme.colorScheme.onSurface
+        glass -> MaterialTheme.colorScheme.onPrimary
+        else -> Color.White
+      }
+      CompositionLocalProvider(LocalContentColor provides ink) {
         if (leadingIcon != null) Box(Modifier.size(17.dp)) { leadingIcon() }
-        ProvideTextStyle(MaterialTheme.typography.labelMedium, label)
+        ProvideTextStyle(if (glass) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelMedium, label)
         if (trailingIcon != null) Box(Modifier.size(18.dp)) { trailingIcon() }
       }
     }

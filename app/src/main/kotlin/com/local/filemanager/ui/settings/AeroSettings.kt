@@ -67,7 +67,8 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
     Style.Ps4 -> Color(0xff073e9e)
     Style.Ipod -> Color(0xffb7bcc1)
     Style.Beos -> Color(0xff336698)
-    Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> style.surface().page
+    Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+    Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> style.surface().page
     Style.Mobile65 -> Color(0xff12234d)
     Style.S60 -> Color(0xff0752b6)
     Style.Newton -> Color(0xffc7d4a9)
@@ -139,7 +140,8 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
           tile(23f, 19f, 43f, 5f, Color.LightGray)
           repeat(3) { i -> tile(26f + 12f * i, 28f, 8f, 6f, Color(0xff77a3ce)) }
         }
-        Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> {
+        Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim,
+        Style.Kin, Style.Fsn, Style.Timescape, Style.Arena, Style.Pebble, Style.Risc, Style.Courier -> {
           val p = style.surface()
           drawRect(color, origin, screen)
           tile(13f, 3f, 70f, 9f, p.bar)

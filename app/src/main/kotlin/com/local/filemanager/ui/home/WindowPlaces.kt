@@ -101,17 +101,18 @@ internal fun desk(
   }
   val visible = links.pinned + links.actions
   val paths = if (record && visible.any { it.category == HomeCategory.Opened }) store.opened.take(12) else emptyList()
-  val files by produceState<List<FileEntry>>(emptyList(), paths, refreshing, tabs) {
+  val exclusions by store.omissions.collectAsStateWithLifecycle()
+  val files by produceState<List<FileEntry>>(emptyList(), paths, refreshing, tabs, exclusions) {
     value = withContext(Dispatchers.IO) {
       paths.mapNotNull { path ->
         val file = File(path)
-        if ("/." in path || !file.canRead() || file.isDirectory && tabs == null || !file.isDirectory && launch == null)
+        if ("/." in path || store.omitted(path) || !file.canRead() || file.isDirectory && tabs == null || !file.isDirectory && launch == null)
           return@mapNotNull null
         FileEntry(file.name, path, file.isDirectory, file.length(), file.lastModified())
       }.take(6)
     }
   }
-  val recent = if (!record) emptyList() else files.map { file ->
+  val recent = if (!record) emptyList() else files.filter { file -> exclusions.none { file.path == it || file.path.startsWith("$it/") } }.map { file ->
     val art = if (file.isDirectory) "folder" else when (fileKindFor(file.name)) {
       FileKind.Image -> "image"
       FileKind.Video -> "video"

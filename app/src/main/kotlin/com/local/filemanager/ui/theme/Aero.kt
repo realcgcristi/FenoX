@@ -37,8 +37,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -54,7 +52,7 @@ internal val glassColors = listOf(
   0xFF529BD2, 0xFF169C99, 0xFF76A341, 0xFFDC851F, 0xFFD04B39, 0xFFDD6398, 0xFF9463C9,
 ).map { Color(it) }
 
-private val shellFont = FontFamily(Font(R.font.selawk), Font(R.font.selawksb, FontWeight.SemiBold))
+private val shellFont = face(com.local.filemanager.data.Style.Aero)
 private fun shell(size: Int, line: Int, bold: Boolean = false) = TextStyle(
   fontFamily = shellFont, fontSize = size.sp, lineHeight = line.sp, letterSpacing = 0.sp,
   fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal,

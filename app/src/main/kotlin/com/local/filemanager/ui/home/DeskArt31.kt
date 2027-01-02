@@ -1,5 +1,6 @@
 package com.local.filemanager.ui.home
 
+import com.local.filemanager.data.Style
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
@@ -20,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.local.filemanager.R
-import com.local.filemanager.ui.theme.flex
+import com.local.filemanager.ui.theme.letter
 
 internal fun win98Art(name: String): Int? = when (name) {
   "home", "computer" -> R.drawable.w98_31_computer
@@ -179,9 +180,9 @@ internal object Ambiance {
 }
 
 internal object Shell98 {
-  val label = flex(13, 16, 440, 95f, 0f)
-  val small = flex(12, 15, 435, 94f, 0f)
-  val caption = flex(14, 17, 725, 97f, 0f)
+  val label = letter(Style.Win98, 13, 16, 440)
+  val small = letter(Style.Win98, 12, 15, 435)
+  val caption = letter(Style.Win98, 14, 17, 725)
   val title = Brush.horizontalGradient(listOf(Color(0xff000080), Color(0xff1084d0)))
   val active = Color(0xff000080)
   val teal = Color(0xff008080)
