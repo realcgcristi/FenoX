@@ -20,6 +20,10 @@ import com.local.filemanager.ui.icons.fileKindFor
 import com.local.filemanager.ui.theme.PearlButton
 import com.local.filemanager.ui.viewer.PdfRanges
 import com.local.filemanager.ui.viewer.ScanNames
+import com.local.filemanager.ui.viewer.ScanGrid
+import com.local.filemanager.ui.viewer.ReviewCopies
+import com.local.filemanager.ui.viewer.ContactSheet
+import com.local.filemanager.ui.viewer.Bursts
 import com.local.filemanager.ui.viewer.StitchShots
 import java.io.File
 
@@ -39,6 +43,32 @@ internal fun Scan31(entries: List<FileEntry>, close: () -> Unit) {
     picked = emptyList()
   }
   when (mode) {
+    R.string.burst_title -> Bursts(folder, photos, ::back)
+    R.string.review_outputs -> {
+      val sources = picked.ifEmpty { photos + documents }
+      if (sources.isNotEmpty()) ReviewCopies(sources, close = ::back)
+      else MediaPicker(folder, mode, null, ::back, add = { picked = it }, documents = true) { picked = listOf(it) }
+    }
+    R.string.contact_title -> {
+      val sources = picked.ifEmpty { photos }
+      if (sources.isNotEmpty()) ContactSheet(sources, false, ::back)
+      else MediaPicker(folder, mode, FileKind.Image, ::back, add = { picked = it }, documents = true,
+        minimum = 2) { picked = listOf(it) }
+    }
+    R.string.table_read, R.string.contact_lookup -> {
+      val sources = photos + documents
+      val image = picked.singleOrNull() ?: sources.singleOrNull()
+      if (image != null && mode == R.string.contact_lookup) ContactSheet(listOf(image), true, ::back)
+      else if (image != null) ScanGrid(image, ::back)
+      else if (library) MediaPicker(folder, mode, null, ::back, documents = true) { picked = listOf(it) }
+      else BrowserSheet(stringResource(mode), ::back) {
+        LazyColumn(Modifier.heightIn(max = 440.dp)) {
+          items(sources) { item ->
+            SheetAction({ Text(item.name) }, { Thumbnail(item, Modifier.size(43.dp)) }) { picked = listOf(item) }
+          }
+        }
+      }
+    }
     R.string.scan_stitch -> {
       val images = picked.ifEmpty { photos }
       if (images.size >= 2) StitchShots(images, ::back)
@@ -67,10 +97,19 @@ internal fun Scan31(entries: List<FileEntry>, close: () -> Unit) {
     else -> BrowserSheet(stringResource(R.string.scan_tools), close) {
       if (library) Detail(folder.path) else Detail(stringResource(R.string.selected_count, selected.size))
       if (library || photos.size >= 2) Option(R.string.scan_stitch, Icons.Rounded.PhotoLibrary) { mode = R.string.scan_stitch }
+      if (library || photos.size >= 2) Option(R.string.contact_title, Icons.Rounded.GridView) { mode = R.string.contact_title }
+      if (library || photos.size >= 2) Option(R.string.burst_title, Icons.Rounded.BurstMode) { mode = R.string.burst_title }
+      if (library || selected.size == 1 && (photos.isNotEmpty() || documents.isNotEmpty())) {
+        Option(R.string.contact_lookup, Icons.Rounded.Collections) { mode = R.string.contact_lookup }
+      }
       if (library || photos.isNotEmpty() || documents.isNotEmpty()) Option(R.string.scan_rename, Icons.Rounded.DocumentScanner) {
         mode = R.string.scan_rename
       }
       if (library || documents.isNotEmpty()) Option(R.string.pdf_split, Icons.Rounded.PictureAsPdf) { mode = R.string.pdf_split }
+      if (library || photos.isNotEmpty() || documents.isNotEmpty()) {
+        Option(R.string.table_read, Icons.Rounded.TableChart) { mode = R.string.table_read }
+        Option(R.string.review_outputs, Icons.Rounded.PrivacyTip) { mode = R.string.review_outputs }
+      }
       SheetDone(close)
     }
   }
