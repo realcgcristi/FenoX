@@ -111,9 +111,27 @@ internal fun Commands(
       }
     }
   }
+  val panel = LocalPanel.current
+  val appearance = com.local.filemanager.ui.settings.stylesMenu(settings)
   val commands = Commands(resources::getString, bindings).apply {
     actions()
     shared()
+    if (needle.isNotEmpty()) {
+      val gear = Icons.Rounded.Settings
+      val section = resources.getString(R.string.settings)
+      val style = settings.style.collectAsStateWithLifecycle().value
+      val icon = if (settings.original.collectAsStateWithLifecycle().value) resources.getString(R.string.images_original) else (settings.icon.collectAsStateWithLifecycle().value ?: style).title
+      place(resources.getString(R.string.launcher_icon), icon, gear, appearance)
+      place(resources.getString(R.string.interface_style), style.title, gear, appearance)
+      place(resources.getString(R.string.toolbar), section, gear) { panel { close -> CustomizeToolbar(settings, close) } }
+      place(resources.getString(R.string.ocr_packs), section, gear) {
+        panel { close -> com.local.filemanager.ui.settings.OcrLanguages(close) }
+      }
+      for (title in listOf(R.string.show_hidden, R.string.compact_mode, R.string.row_height,
+          R.string.settings_transitions, R.string.play_silence)) {
+        place(resources.getString(title), section, gear) { panel { close -> QuickSetting(settings, title, close) } }
+      }
+    }
     for (file in results) {
       if (settings.omitted(file.path)) continue
       place(file.name, File(file.path).parent.orEmpty(), if (file.isDirectory) Icons.Rounded.Folder else Icons.Rounded.Description) {
@@ -138,6 +156,7 @@ internal fun Commands(
   val terms = query.trim().split(' ').filter(String::isNotEmpty)
   val matches = commands.rows.filter { row ->
     terms.all { row.name.contains(it, true) || row.detail.contains(it, true) ||
+      row.name == resources.getString(R.string.launcher_icon) && "app icon".contains(it, true) ||
       row.name == resources.getString(R.string.extract) && ("unzip".contains(it, true) || "extract".contains(it, true)) }
   }.distinctBy { it.name to it.detail }.sortedByDescending { it.name.startsWith(needle, true) }.take(46).toMutableList()
   if (needle.isNotBlank() && lookup != null) {
@@ -184,5 +203,37 @@ internal fun Commands(
       }, { Icon(if (active) Icons.Rounded.PlayArrow else row.icon, null) }) { invoke(row) }
       }
     }
+  }
+}
+
+@Composable
+private fun QuickSetting(settings: SettingsStore, title: Int, close: () -> Unit) {
+  BrowserSheet(stringResource(R.string.settings), close) {
+    when (title) {
+      R.string.play_silence -> {
+        val mixer = com.local.filemanager.playback.Mixer
+        val current by mixer.source.collectAsStateWithLifecycle()
+        val speech by mixer.speech.collectAsStateWithLifecycle()
+        val uri = current
+        if (uri == null) {
+          Detail(stringResource(title))
+          Text(stringResource(R.string.player_nothing_playing))
+        } else Choice(title, speech == uri) { mixer.speech.value = if (it) uri else null }
+      }
+      R.string.row_height -> com.local.filemanager.ui.settings.FileDisplay(settings)
+      R.string.settings_transitions -> {
+        val active by settings.transitionMode.collectAsStateWithLifecycle()
+        Text(stringResource(title))
+        for (mode in com.local.filemanager.data.TransitionMode.entries) {
+          val fade = mode == com.local.filemanager.data.TransitionMode.Fade
+          com.local.filemanager.ui.theme.ScopeButton(active == mode, { settings.setTransitionMode(mode) }, {
+            Text(stringResource(if (fade) R.string.settings_transition_fade else R.string.settings_transition_instant))
+          })
+        }
+      }
+      R.string.compact_mode -> Choice(title, settings.compact.collectAsStateWithLifecycle().value, settings::compact)
+      R.string.show_hidden -> Choice(title, settings.hidden.collectAsStateWithLifecycle().value) { settings.toggleHidden() }
+    }
+    SheetDone(close)
   }
 }
