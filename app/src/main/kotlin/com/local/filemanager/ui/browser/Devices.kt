@@ -28,6 +28,7 @@ import com.local.filemanager.data.ClipboardMode
 import com.local.filemanager.data.FileClipboardState
 import com.local.filemanager.transfer.DeviceCopies
 import com.local.filemanager.transfer.DeviceCopy
+import com.local.filemanager.transfer.DeviceUse
 import com.local.filemanager.transfer.TransferService
 import com.local.filemanager.ui.icons.Icon
 import java.io.File
@@ -94,7 +95,8 @@ internal fun DeviceRetries(folder: Uri?) {
   val scope = rememberCoroutineScope()
   val revision by TransferService.revision.collectAsStateWithLifecycle()
   val queue by TransferService.queue.collectAsStateWithLifecycle()
-  if (folder != null) CardActions(folder, queue.any { it.device != null })
+  val ongoing by DeviceUse.active.collectAsStateWithLifecycle()
+  if (folder != null) CardActions(folder, DeviceUse.busy(folder, queue, ongoing))
   val jobs by produceState(emptyList<DeviceCopy>(), revision) {
     value = withContext(Dispatchers.IO) { runCatching { DeviceCopies.pending(context) }.getOrDefault(emptyList()) }
   }
@@ -114,6 +116,7 @@ internal fun DeviceRetries(folder: Uri?) {
             val pending = stringResource(R.string.verify_pending) + if (job.remaining > 0) " · " + job.remaining else ""
             val done = if (job.verified > 0) "    " + stringResource(R.string.verify_copied) + " · " + job.verified else ""
             Text(pending + done, style = MaterialTheme.typography.bodySmall)
+            job.partial?.let { Text(stringResource(R.string.device_partial, it), color = MaterialTheme.colorScheme.error) }
           }
           IconButton(enabled = !busy, onClick = {
             busy = true

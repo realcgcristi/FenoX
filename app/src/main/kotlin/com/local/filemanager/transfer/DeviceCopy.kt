@@ -21,6 +21,9 @@ import com.local.filemanager.data.PasteFailure
 import com.local.filemanager.data.PasteIssue
 import com.local.filemanager.data.PasteResult
 import com.local.filemanager.data.Trash
+import com.local.filemanager.data.staged
+import com.local.filemanager.data.SettingsStore
+import com.local.filemanager.data.conceals
 import com.local.filemanager.ui.browser.available
 import java.io.Closeable
 import java.io.File
@@ -44,6 +47,7 @@ private fun Uri.primary(): File? {
 internal data class DeviceCopy(
   val source: Uri, val destination: Uri, val name: String, val label: String,
   val id: String = UUID.randomUUID().toString(), val verified: Int = 0, val remaining: Int = 0,
+  val partial: String? = null,
 ) {
   val importing get() = destination.local
   val provider get() = if (importing) source else destination
@@ -78,6 +82,7 @@ internal data class DeviceCopy(
     val from = source.primary()?.path?.lowercase()
     val to = destination.primary()?.path?.lowercase()
     val error = when {
+      source.local && SettingsStore.get(context).conceals(source.file) -> R.string.hidden_copy
       from != null && to != null && (to == from || to.startsWith("$from/")) -> R.string.paste_error_into_itself
       !TransferService.enqueue(context,
         FileClipboardState(ClipboardMode.Copy, listOf(if (source.local) source.file.path else name)),
@@ -113,12 +118,13 @@ internal object DeviceCopies {
   }
 
   fun pending(context: Context): List<DeviceCopy> =
-    db(context).rawQuery("""SELECT j.source,j.destination,j.name,j.label,j.id,COUNT(e.target),COUNT(e.id)-COUNT(e.target)
+    db(context).rawQuery("""SELECT j.source,j.destination,j.name,j.label,j.id,COUNT(e.target),COUNT(e.id)-COUNT(e.target),
+      MIN(CASE WHEN e.serial LIKE 'direct:%' THEN substr(e.serial,8) END)
       FROM jobs j LEFT JOIN entries e ON j.id=e.job AND e.dir=0 GROUP BY j.id ORDER BY j.rowid DESC""", null).use { rows ->
       buildList {
         while (rows.moveToNext()) add(DeviceCopy(
           rows.getString(0).toUri(), rows.getString(1).toUri(), rows.getString(2), rows.getString(3),
-          rows.getString(4), rows.getInt(5), rows.getInt(6),
+          rows.getString(4), rows.getInt(5), rows.getInt(6), rows.getString(7),
         ))
       }
     }
@@ -216,10 +222,13 @@ private class Session(
           ready()
           last = next.first
           val folder = next.second
-          if (!folder.local) documents(folder, true) { add(last, it) }
+          fun local(file: File) {
+            if (!staged(file.name) && !FileOperations.staging(file.path)) add(last, inspect(Uri.fromFile(file)))
+          }
+          if (!folder.local) documents(folder, true) { if (!staged(it.name)) add(last, it) }
           else if (Build.VERSION.SDK_INT >= 26) Files.newDirectoryStream(folder.file.toPath()).use { files ->
-            for (path in files) add(last, inspect(Uri.fromFile(path.toFile())))
-          } else for (file in checkNotNull(folder.file.listFiles())) add(last, inspect(Uri.fromFile(file)))
+            for (path in files) local(path.toFile())
+          } else for (file in checkNotNull(folder.file.listFiles())) local(file)
         }
       }
     }
@@ -246,7 +255,13 @@ private class Session(
       check(uri.file.available(root) && (serial == null || serial == stamp(uri.file.path, true)))
     }
 
-    fun verified(target: Uri, item: Entry, identity: String?, expected: ByteArray?): Boolean {
+    fun pending(target: Uri, name: String): Boolean {
+      if (target in ids && inspect(target).name == name) return true
+      check(name.lowercase() !in names)
+      return false
+    }
+
+    fun verified(target: Uri, item: Entry, identity: String?, expected: ByteArray?, record: (ByteArray) -> Unit = {}): Boolean {
       if (uri.local) {
         checkLocal()
         if (target.file.parentFile != uri.file || !target.file.exists()) return false
@@ -261,6 +276,7 @@ private class Session(
       if (expected != null && !source.contentEquals(expected)) throw Changed()
       val matches = source.contentEquals(digest(target, existing.size))
       unchanged(item)
+      if (matches) record(source)
       return matches
     }
 
@@ -295,6 +311,7 @@ private class Session(
 
     fun renamed(stage: Uri, marker: String, name: String): Uri {
       val target = checkNotNull(DocumentsContract.renameDocument(resolver, stage, name))
+      check(target.authority == uri.authority && inspect(target).name == name)
       names.remove(marker.lowercase())
       ids.remove(stage)
       names.add(name.lowercase())
@@ -313,7 +330,8 @@ private class Session(
       }
       check(name.lowercase() !in names)
       val created = checkNotNull(DocumentsContract.createDocument(resolver, uri, type, name))
-      check(created.authority == uri.authority && ids.add(created))
+      check(created.authority == uri.authority && DocumentsContract.getTreeDocumentId(created) ==
+        DocumentsContract.getTreeDocumentId(uri) && ids.add(created))
       names.add(name.lowercase())
       return created
     }
@@ -387,7 +405,13 @@ private class Session(
     val stage = folder.create(stageName, type)
     val identity = if (stage.local) checkNotNull(stamp(stage.file.path, true)) else null
     try {
-      if (folder.staging) db.execSQL("UPDATE entries SET stage=?,serial=? WHERE id=?", arrayOf<Any?>(stage.toString(), identity, id))
+      val serial = if (folder.staging) identity else "direct:$name"
+      db.execSQL("UPDATE entries SET stage=?,serial=? WHERE id=?", arrayOf<Any?>(stage.toString(), serial, id))
+      if (!folder.staging) {
+        val actual = inspect(stage)
+        if (actual.name != name) db.execSQL("UPDATE entries SET serial=? WHERE id=?", arrayOf<Any>("direct:${actual.name}", id))
+        check(!actual.directory && actual.name == name)
+      }
       ready()
       val output = if (stage.local) stage.file.outputStream()
         else checkNotNull(resolver.openAssetFileDescriptor(stage, "w", job.signal)).createOutputStream()
@@ -414,7 +438,7 @@ private class Session(
       return folder.renamed(stage, stageName, name) to hash
     } catch (error: Exception) {
       runCatching {
-        if (!stage.local || stamp(stage.file.path, true) == identity) {
+        if (folder.staging && (if (stage.local) stamp(stage.file.path, true) == identity else inspect(stage).name == stageName)) {
           remove(stage)
           db.execSQL("UPDATE entries SET stage=NULL,serial=NULL WHERE id=?", arrayOf(id))
         }
@@ -441,7 +465,9 @@ private class Session(
         while (rows.moveToNext()) {
           ready()
           val id = rows.getLong(0)
-          val folder = loadFolder(rows.getLong(1))
+          if (rows.getString(3)?.startsWith("direct:") == true) continue
+          val parent = rows.getLong(1)
+          val folder = if (parent == 0L) loadFolder(parent) else runCatching { loadFolder(parent) }.getOrNull() ?: continue
           folder.clean(rows.getString(2).toUri(), ".fenox-${job.id}-$id.part", rows.getString(3))
           add(id)
         }
@@ -515,8 +541,18 @@ private class Session(
           }
           if (!rows.isNull(8)) {
             val partial = rows.getString(8).toUri()
-            val marker = ".fenox-${job.id}-$id.part"
-            dir.clean(partial, marker, rows.getString(9))
+            val serial = rows.getString(9)
+            if (serial?.startsWith("direct:") == true) {
+              if (dir.pending(partial, serial.removePrefix("direct:"))) {
+                check(dir.verified(partial, item, null, expected) { hash ->
+                  db.execSQL("UPDATE entries SET target=stage,stage=NULL,serial=NULL,digest=? WHERE id=?", arrayOf(hash, id))
+                })
+                copied += item.size.coerceAtLeast(0)
+                previous = copied
+                publish(true)
+                continue
+              }
+            } else dir.clean(partial, ".fenox-${job.id}-$id.part", serial)
           }
           val name = dir.name(item)
           val (target, hash) = if (item.directory) dir.create(name, Document.MIME_TYPE_DIR) to null
@@ -539,6 +575,10 @@ private class Session(
 
   fun run(): PasteResult {
     return try {
+      if (job.source.local && SettingsStore.get(context).conceals(job.source.file)) {
+        job.shortage = Space(0L, 0L, 0L, true, Obstacle(R.string.hidden_copy, ""))
+        return PasteResult(failed = listOf(PasteFailure(job.name, PasteIssue.Failed)))
+      }
       scan()
       discardStages()
       val room = space()
