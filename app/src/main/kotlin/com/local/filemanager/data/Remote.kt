@@ -109,14 +109,15 @@ class Remote(
   private val root = endpoint.path.orEmpty().trim('/').split('/').filter { it.isNotEmpty() }
 
   init {
-    require(protocol in setOf("https", "ftp", "ftps", "sftp", "smb", "cloud", "s3"))
-    require(endpoint.host != null && endpoint.userInfo == null && endpoint.query == null && endpoint.fragment == null)
+    require(protocol in setOf("https", "ftp", "ftps", "sftp", "smb", "cloud", "s3", "nfs"))
+    require(endpoint.host != null && endpoint.userInfo == null && endpoint.validMount() && endpoint.fragment == null)
     require(endpoint.port == -1 || endpoint.port in 1..65535)
     require(root.all(::valid))
     require(username.none { it.isISOControl() } && password.none { it.isISOControl() })
     require(identity == null || protocol == "sftp")
     require(protocol != "cloud" || root.isEmpty() && endpoint.port == -1)
     require(cloudScope == null || protocol == "cloud" && endpoint.host == "dropbox" && cloudScope.isNotBlank())
+    require(protocol != "nfs" || root.isNotEmpty() && username.isEmpty() && password.isEmpty())
     require(protocol != "s3" || root.isNotEmpty())
     require(protocol != "https" || ':' !in username)
     require(protocol != "sftp" || username.isNotBlank())
@@ -124,6 +125,7 @@ class Remote(
   }
 
   private val files: RemoteFiles? = when (protocol) {
+    "nfs" -> Nfs(endpoint, root)
     "sftp" -> Sftp(endpoint, username, password, trusted, identity)
     "s3" -> Bucket(endpoint, region, username, password, http)
     "cloud" -> Cloud(endpoint.host, password, http)
@@ -161,6 +163,24 @@ class Remote(
   }
 
   internal val cloud get() = files is Cloud
+  internal val sessions get() = protocol == "cloud" && endpoint.host in setOf("google", "onedrive")
+  internal val readonly get() = files is Nfs
+  private val dates = LinkedHashMap<List<String>, Pair<RemoteEntry, Int>>()
+
+  fun date(path: List<String>, saved: RemoteEntry, modified: Long): Int? {
+    if (modified < 1000 || saved.modified <= 0) return null
+    val status = if (modified / 1000 == saved.modified / 1000) com.local.filemanager.R.string.remote_date_kept
+      else com.local.filemanager.R.string.remote_date_assigned
+    synchronized(dates) {
+      dates[path + saved.name] = saved to status
+      if (dates.size > 2000) dates.remove(dates.keys.first())
+    }
+    return status
+  }
+
+  fun date(path: List<String>, item: RemoteEntry): Int? = synchronized(dates) {
+    dates[path + item.name]?.takeIf { it.first == item }?.second
+  }
   internal val account by lazy {
     val scope = if (cloudScope != null) org.json.JSONArray().put(address).put("oauth").put(cloudScope)
       else org.json.JSONArray().put(address).put(username).put(region)
@@ -171,6 +191,8 @@ class Remote(
   internal val createOnly get() = protocol in setOf("https", "s3", "smb") ||
     (files is Cloud && files.editable)
   internal val editable get() = canMove || files is Bucket || (files is Cloud && files.editable)
+  internal val shareable get() = protocol in setOf("https", "smb", "sftp", "nfs") &&
+    root.none { it.startsWith('.') || reserved(it) }
   internal val canMove get() = protocol in setOf("https", "sftp", "smb")
   internal val streams get() = files != null || protocol == "https" || protocol == "ftps" || protocol == "ftp"
 
@@ -194,7 +216,9 @@ class Remote(
     require(streams && path.isNotEmpty() && path.all(::valid) && offset >= 0)
     val read = RemoteRead()
     try {
-      if (files != null) {
+      if (files is Nfs) {
+        files.stream(root + path, offset, read, revision)
+      } else if (files != null) {
         files.stream(root + path, offset, read)
       } else if (protocol == "ftp" || protocol == "ftps") {
         ftp(path.dropLast(1), read) {
@@ -275,16 +299,25 @@ class Remote(
     }
   }
 
-  fun upload(path: List<String>, input: InputStream, size: Long = -1L) {
+  fun upload(path: List<String>, input: InputStream, size: Long = -1L) =
+    upload(path, input, size, 0L)
+
+  internal fun upload(path: List<String>, input: InputStream, size: Long, modified: Long,
+    context: android.content.Context? = null, proof: UploadProof? = null,
+  ) {
     require(path.isNotEmpty() && path.all(::valid))
     val checked = Upload(input, size)
-    send(path, checked, size)
+    send(path, checked, size, modified, context, proof)
     check(size < 0 || checked.sent == size)
   }
 
-  private fun send(path: List<String>, input: Upload, size: Long) {
+  private fun send(path: List<String>, input: Upload, size: Long, modified: Long,
+    context: android.content.Context?, proof: UploadProof?,
+  ) {
     if (files is Bucket) return files.put(root + path, input, size)
-    if (files is Cloud) return files.put(path, input, size)
+    if (files is Cloud) return files.put(path, input, size, context = context, proof = proof, modified = modified)
+    if (files is Sftp) return files.put(root + path, input, modified)
+    if (files is Smb) return files.put(root + path, input, modified)
     files?.let { return it.upload(root + path, input) }
     if (protocol == "https") {
       val body = object : RequestBody() {
@@ -295,7 +328,9 @@ class Remote(
           input.copyTo(sink.outputStream())
         }
       }
-      val request = dav(path).header("If-None-Match", "*").put(body).build()
+      val request = dav(path).header("If-None-Match", "*").apply {
+        if (modified >= 1000) header("X-OC-MTime", (modified / 1000).toString())
+      }.put(body).build()
       http.newCall(request).execute().use { response ->
         if (!response.isSuccessful) throw RemoteError(response.code)
       }
@@ -307,6 +342,11 @@ class Remote(
         try {
           verify(storeFile(temp, input))
           check(size < 0 || input.sent == size)
+          if (modified > 0) {
+            val value = java.time.format.DateTimeFormatter.ofPattern("yyyyMMddHHmmss", java.util.Locale.ROOT)
+              .withZone(java.time.ZoneOffset.UTC).format(java.time.Instant.ofEpochMilli(modified))
+            setModificationTime(temp, value)
+          }
           synchronized(publication) {
             val staged = entries(true)
             check(staged.single { it.name == temp && !it.directory }.size == input.sent)
