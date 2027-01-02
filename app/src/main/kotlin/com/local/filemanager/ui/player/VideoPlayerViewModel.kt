@@ -16,6 +16,7 @@ import com.local.filemanager.playback.Streams
 import com.local.filemanager.playback.PlaybackMemory
 import com.local.filemanager.playback.VideoMark
 import com.local.filemanager.playback.mediaPlayer
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -50,11 +51,15 @@ class VideoPlayerViewModel(
   private val attachment: Boolean = false,
 ) : ViewModel() {
 
-  private val source = Uri.parse(uri)
+  internal val source = Uri.parse(uri)
+  private val settings = com.local.filemanager.data.SettingsStore.get(context)
+  internal val local = !attachment && settings.recording && com.local.filemanager.playback.localMedia(source)
+  internal val server = if (attachment) null else MovieHistory.forStream(context.applicationContext, Streams.find(source))
   internal val streaming = source.scheme == "fenox-stream"
   internal val memory = PlaybackMemory.get(context)
   private val offset = AtomicInteger()
-  private val player = mediaPlayer(context.applicationContext, offset).build()
+  private val software = AtomicBoolean()
+  private val player = mediaPlayer(context.applicationContext, offset, software).build()
   internal val tracks = VideoTracks(context.applicationContext, player, viewModelScope, source, offset, attachment)
   private val _state = MutableStateFlow(VideoPlayerUiState())
   val state: StateFlow<VideoPlayerUiState> = _state.asStateFlow()
@@ -90,7 +95,14 @@ class VideoPlayerViewModel(
         }
       }
 
+      @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
       override fun onPlayerError(error: PlaybackException) {
+        if (error.errorCode == PlaybackException.ERROR_CODE_DECODING_FAILED &&
+          error.cause is androidx.media3.exoplayer.video.MediaCodecVideoDecoderException &&
+          software.compareAndSet(false, true)) {
+          player.prepare()
+          return
+        }
         _state.update {
           it.copy(
             error = true,
@@ -108,10 +120,11 @@ class VideoPlayerViewModel(
     started = true
     requested = autoplay
     viewModelScope.launch {
-      val mark = if (attachment || streaming) VideoMark() else memory.mark(source)
+      val mark = if (local) memory.mark(source) else VideoMark()
+      val movie = server?.restore()
       revision = mark.revision
-      tracks.offset(mark.delay)
-      player.setMediaItem(MediaItem.fromUri(source), mark.position)
+      if (streaming) tracks.reconnect(source, movie) else tracks.offset(mark.delay)
+      player.setMediaItem(MediaItem.fromUri(source), movie?.position ?: mark.position)
       player.prepare()
       player.playWhenReady = requested
       refresh()
@@ -119,10 +132,11 @@ class VideoPlayerViewModel(
   }
 
   private fun save() {
-    if (streaming || attachment || player.playerError != null || player.duration <= 0L) return
+    if (attachment || !settings.recording || player.playerError != null || player.duration <= 0L) return
     savedAt = SystemClock.elapsedRealtime()
     val position = if (player.playbackState == Player.STATE_ENDED) 0L else player.currentPosition
-    memory.mark(source, position, tracks.state.value.offset, revision)
+    if (streaming) server?.save(position, tracks.state.value)
+    else if (local) memory.mark(source, position, tracks.state.value.offset, revision)
   }
 
   fun attachSurface(view: TextureView) {

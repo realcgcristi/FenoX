@@ -101,7 +101,7 @@ internal class PlaybackMemory private constructor(private val context: Context) 
   }
 
   fun record(player: Player, changed: Boolean) {
-    if (!enabled.value) return
+    if (!enabled.value || !com.local.filemanager.data.SettingsStore.get(context).recording) return
     val current = player.currentMediaItem
     if (current == null || !current.local() || player.mediaItemCount > 10_000) {
       if (changed) clear()

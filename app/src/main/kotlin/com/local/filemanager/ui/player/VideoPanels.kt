@@ -203,11 +203,17 @@ internal fun TrackPanel(
   resize: (Int) -> Unit,
   dismiss: () -> Unit,
   chapters: (() -> Unit)?,
+  moments: (() -> Unit)?,
+  server: MovieHistory?,
+  remote: Boolean,
   browse: (Boolean) -> Unit,
 ) {
   val audio = remember(state.tracks) { state.tracks.supported(C.TRACK_TYPE_AUDIO) }
   val subtitles = remember(state.tracks) { state.tracks.supported(C.TRACK_TYPE_TEXT) }
   BrowserSheet(stringResource(R.string.video_tracks), dismiss) {
+    if (moments != null) SheetAction({ Text(stringResource(R.string.moments_title)) },
+      { Icon(Icons.Rounded.Bookmarks, null) }, moments)
+    server?.Setting()
     if (chapters != null) SheetAction({ Text(stringResource(R.string.media_chapters)) },
       { Icon(Icons.Rounded.Bookmarks, null) }, chapters)
     if (audio.size > 1) {
@@ -283,6 +289,6 @@ internal fun TrackPanel(
       )
     }
     MediaSetting(R.string.media_auto_subtitles, state.automatic, player::automatic)
-    ResumePlayback()
+    if (!remote) ResumePlayback()
   }
 }

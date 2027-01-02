@@ -86,6 +86,7 @@ internal class VideoTracks(
   private var times = emptyList<CuesWithTiming>()
   private var selecting: Job? = null
   private var chosen = false
+  private var previous: MovieMark? = null
 
   init {
     player.addListener(this)
@@ -93,7 +94,7 @@ internal class VideoTracks(
       player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
         .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
     }
-    if (!attachment) scope.launch {
+    if (!attachment && uri.scheme != "fenox-stream") scope.launch {
       val files = withContext(Dispatchers.IO) {
         try {
           nearby(uri)
@@ -104,6 +105,22 @@ internal class VideoTracks(
       if (files.isEmpty()) return@launch
       options.value = options.value.copy(files = (options.value.files + files).distinctBy { it.uri })
       if (!chosen && options.value.automatic) open(files.first().uri, files.first().name)
+    }
+  }
+
+  fun reconnect(uri: Uri, mark: MovieMark?) {
+    val files = nearby(uri)
+    options.value = options.value.copy(files = files)
+    previous = mark
+    if (mark == null) {
+      if (files.isNotEmpty() && options.value.automatic) open(files.first().uri, files.first().name)
+    } else if (mark.subtitles.isEmpty()) {
+      select(null)
+      val side = files.firstOrNull { it.key() == mark.side }
+      if (side != null) {
+        offset(mark.delay)
+        open(side.uri, side.name)
+      }
     }
   }
 
@@ -143,6 +160,21 @@ internal class VideoTracks(
 
   override fun onTracksChanged(tracks: Tracks) {
     options.value = options.value.copy(tracks = tracks, chapters = player.chapters())
+    val mark = previous ?: return
+    if (tracks.groups.isEmpty()) return
+    previous = null
+    fun apply(type: Int, key: String) {
+      if (key.isEmpty()) return
+      for (group in tracks.groups) if (group.type == type) {
+        for (i in 0 until group.length) if (group.isTrackSupported(i) && group.trackKey(i) == key) {
+          if (!group.isTrackSelected(i)) select(group, i)
+          if (type == C.TRACK_TYPE_TEXT) offset(mark.delay)
+          return
+        }
+      }
+    }
+    apply(C.TRACK_TYPE_AUDIO, mark.audio)
+    apply(C.TRACK_TYPE_TEXT, mark.subtitles)
   }
 
   override fun onCues(cueGroup: CueGroup) {

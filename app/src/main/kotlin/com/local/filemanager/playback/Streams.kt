@@ -28,6 +28,7 @@ import java.io.EOFException
 import java.io.IOException
 import java.io.InputStream
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
 // media sessions and saved navigation keys only receive opaque, process-local ids
@@ -40,7 +41,7 @@ internal class Stream(
 
   fun open(position: Long): RemoteRead {
     if (Streams.find(uri) !== this) throw IOException()
-    val read = client.stream(folder + entry.name, position)
+    val read = client.stream(folder + entry.name, position, entry.revision)
     if (entry.size > 0 && read.size >= 0 && read.size != entry.size) {
       read.close()
       throw IOException()
@@ -92,9 +93,14 @@ internal fun streamInput(uri: Uri): InputStream? =
   if (Streams.find(uri) == null) null else DataSourceInputStream(StreamSource(), DataSpec(uri))
 
 @androidx.annotation.OptIn(UnstableApi::class)
-internal fun mediaPlayer(context: Context, subtitleDelay: AtomicInteger? = null): ExoPlayer.Builder {
+internal fun mediaPlayer(context: Context, subtitleDelay: AtomicInteger? = null, software: AtomicBoolean? = null): ExoPlayer.Builder {
   val factory = DefaultDataSource.Factory(context, DataSource.Factory { StreamSource() })
   val platform = DefaultRenderersFactory(context).setEnableDecoderFallback(true)
+  if (software != null) platform.setMediaCodecSelector { mime, secure, tunnel ->
+    val codecs = androidx.media3.exoplayer.mediacodec.MediaCodecSelector.DEFAULT.getDecoderInfos(mime, secure, tunnel)
+    if (software.get() && !secure && !tunnel && mime.startsWith("video/")) codecs.sortedByDescending { it.softwareOnly }
+    else codecs
+  }
   val sources = DefaultMediaSourceFactory(factory)
   // on nougat the native library may be missing required platform symbols
   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O || FfmpegLibrary.isAvailable()) {

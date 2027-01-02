@@ -127,7 +127,7 @@ private data class DragHint(val kind: DragSide, val value: Float)
 /** Double-tap feedback, shown on the side of the screen that was tapped. */
 private data class SeekHint(val forward: Boolean, val text: String)
 
-private enum class VideoPanel { Tracks, Speed, Chapters }
+private enum class VideoPanel { Tracks, Speed, Chapters, Moments }
 
 /**
  * Built-in video player: full-screen playback with an auto-hiding HUD,
@@ -765,8 +765,11 @@ fun VideoPlayerScreen(
       when (panel) {
         VideoPanel.Speed -> SpeedPanel(state.speed, viewModel::speed, dismiss)
         VideoPanel.Chapters -> Chapters(tracks.chapters, state.positionMs, viewModel::seekTo, dismiss)
+        VideoPanel.Moments -> Moments(viewModel.source, state.positionMs, state.durationMs, null, viewModel::seekTo, dismiss)
         VideoPanel.Tracks -> TrackPanel(
           viewModel.tracks, tracks, captionSize, { captionSize = it; viewModel.memory.size = it }, dismiss,
+          server = viewModel.server, remote = viewModel.streaming,
+          moments = if (viewModel.local && state.seekable) ({ panel = VideoPanel.Moments }) else null,
           chapters = if (state.seekable && tracks.chapters.isNotEmpty()) ({ panel = VideoPanel.Chapters }) else null,
           browse = { additional ->
             dismiss()
