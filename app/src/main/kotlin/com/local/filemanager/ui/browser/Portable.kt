@@ -138,7 +138,11 @@ internal fun Portable(close: () -> Unit) {
       val drive = storage
       var folders by remember(camera) { mutableStateOf(emptyList<Pair<Int, String>>()) }
       var files by remember(camera, drive, parent) { mutableStateOf<List<MtpObjectInfo>?>(null) }
-      LaunchedEffect(camera, drive, parent) {
+      var partial by remember(camera, drive, parent) { mutableStateOf(false) }
+      var reload by remember(camera) { mutableIntStateOf(0) }
+      LaunchedEffect(camera, drive, parent, reload) {
+        partial = false
+        files = null
         try {
           withContext(Dispatchers.IO) {
             synchronized(lock) {
@@ -155,20 +159,25 @@ internal fun Portable(close: () -> Unit) {
                 files = emptyList()
               } else {
                 val handles = requireNotNull(camera.getObjectHandles(drive, 0, parent))
-                files = handles.asSequence().mapNotNull { id -> ensureActive(); camera.getObjectInfo(id) }
-                  .sortedBy { it.name.lowercase() }.toList()
+                val listed = handles.asSequence().mapNotNull { id -> ensureActive(); camera.getObjectInfo(id) }.toList()
+                partial = listed.size != handles.size
+                files = listed.sortedBy { it.name.lowercase() }
               }
             }
           }
         } catch (e: CancellationException) { throw e }
-        catch (_: Exception) { status = R.string.folder_unreadable; files = emptyList() }
+        catch (_: Exception) { partial = true; files = emptyList() }
       }
       Text((listOfNotNull(device?.productName) + stack.map { it.second }).joinToString(" / "))
+      if (partial) {
+        Detail(stringResource(R.string.skip_unreadable))
+        Option(R.string.refresh, Icons.Rounded.Refresh) { reload++ }
+      }
       if (files == null || busy) LoadingBar(Modifier.fillMaxWidth())
       else if (drive == 0) for ((id, name) in folders) {
         Text(name, Modifier.fillMaxWidth().clickable { storage = id }.padding(16.dp))
       } else {
-        if (files.isNullOrEmpty()) Detail(stringResource(R.string.empty_folder))
+        if (!partial && files.isNullOrEmpty()) Detail(stringResource(R.string.empty_folder))
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
           items(files.orEmpty()) { entry ->
             val folder = entry.format == MtpConstants.FORMAT_ASSOCIATION

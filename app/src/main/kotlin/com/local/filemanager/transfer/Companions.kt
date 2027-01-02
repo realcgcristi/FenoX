@@ -41,12 +41,12 @@ internal object Companions {
 
   fun photo(name: String) = name.substringAfterLast('.').lowercase() in photos
 
-  private fun media(name: String) = if (photo(name)) FileKind.Image
+  fun media(name: String) = if (photo(name)) FileKind.Image
     else fileKindFor(name).takeIf { it == FileKind.Audio || it == FileKind.Video }
 
   private val artwork = Regex("""[. _-](poster|thumb|fanart|banner|clearlogo|landscape|cover|backdrop|discart|folder)$""")
 
-  private fun stems(name: String): List<Pair<FileKind, String>> {
+  fun stems(name: String): List<Pair<FileKind, String>> {
     val stem = name.substringBeforeLast('.')
     val ext = name.substringAfterLast('.')
     if (ext in listOf("png", "jpg", "jpeg", "webp", "avif", "bmp", "tbn", "nfo", "xml", "json", "cue")) {
@@ -66,12 +66,16 @@ internal object Companions {
       "xmp" -> listOf(FileKind.Image to if (photo(stem) && '.' in stem) stem.substringBeforeLast('.') else stem)
       "lrc", "ttml" -> listOf(FileKind.Audio to stem)
       "srt", "vtt", "ass", "ssa", "sub", "idx", "sup", "smi" -> buildList {
-        add(FileKind.Video to stem)
+        fun MutableList<Pair<FileKind, String>>.caption(base: String) {
+          add(FileKind.Video to base)
+          if (ext == "srt" || ext == "vtt") add(FileKind.Audio to base)
+        }
+        caption(stem)
         var prefix = stem
         repeat(2) {
           prefix = prefix.substringBeforeLast('.', "")
           if (prefix.isEmpty()) return@buildList
-          if (languages.matches(name.substring(prefix.length + 1, stem.length + 1))) add(FileKind.Video to prefix)
+          if (languages.matches(name.substring(prefix.length + 1, stem.length + 1))) caption(prefix)
         }
       }
       else -> emptyList()

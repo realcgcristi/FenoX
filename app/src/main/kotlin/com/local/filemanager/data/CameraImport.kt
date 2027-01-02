@@ -23,6 +23,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.local.filemanager.R
+import com.local.filemanager.transfer.serial
 import com.local.filemanager.transfer.stamp
 import com.local.filemanager.ui.browser.available
 import java.io.DataInputStream
@@ -101,14 +102,20 @@ internal data class CameraOriginal(val uri: Uri, val name: String, val size: Lon
   }
 }
 
+internal data class CardMatch(val file: File, val token: String, val digest: String)
+
+private fun File.group() = File(parentFile, CameraOriginal(Uri.EMPTY, name, 0, 0).stem.lowercase())
+
+private val plans = Any()
+
 internal class CardPlan(
   val folder: File, val parent: String, val targets: List<Pair<CameraOriginal, File>>, val skipped: Int,
-  val conflicts: Int = 0, val groups: List<String> = emptyList(),
+  val conflicts: Int = 0, val groups: List<String> = emptyList(), val matches: List<CardMatch> = emptyList(),
 ) {
   val bytes = targets.sumOf { it.first.size }
   val free = folder.usableSpace
 
-  fun enqueue(context: Context, card: CameraCard): UUID {
+  fun enqueue(context: Context, card: CameraCard): UUID = synchronized(plans) {
     val token = SettingsStore.get(context).destinationToken ?: -1
     val request = OneTimeWorkRequestBuilder<CardWorker>().setInputData(workDataOf("record" to token)).build()
     val record = planFile(context, request.id)
@@ -116,6 +123,7 @@ internal class CardPlan(
     try {
       val crc = CRC32()
       val data = DataOutputStream(CheckedOutputStream(raw.buffered(), crc))
+      data.writeUTF("")
       data.writeUTF(folder.path)
       data.writeUTF(parent)
       data.writeInt(skipped)
@@ -126,6 +134,12 @@ internal class CardPlan(
         data.writeLong(source.size)
         data.writeLong(source.modified)
         data.writeUTF(target.path)
+      }
+      data.writeInt(matches.size)
+      for (match in matches) {
+        data.writeUTF(match.file.path)
+        data.writeUTF(match.token)
+        data.writeUTF(match.digest)
       }
       data.writeLong(crc.value)
       data.flush()
@@ -138,7 +152,7 @@ internal class CardPlan(
       val manager = WorkManager.getInstance(context)
       manager.enqueueUniqueWork(card.work, ExistingWorkPolicy.KEEP, request).result.get()
       check(manager.getWorkInfoById(request.id).get() != null)
-      return request.id
+      request.id
     } catch (error: Exception) {
       record.delete()
       throw error
@@ -148,17 +162,32 @@ internal class CardPlan(
 
 private fun planFile(context: Context, id: UUID) = AtomicFile(File(context.noBackupFilesDir, "camera-$id"))
 
+internal fun pruneCardPlans(context: Context) = synchronized(plans) {
+  val manager = WorkManager.getInstance(context)
+  for (file in context.noBackupFilesDir.listFiles().orEmpty()) {
+    if (!file.name.startsWith("camera-")) continue
+    val id = runCatching { UUID.fromString(file.name.removePrefix("camera-").removeSuffix(".new")) }.getOrNull() ?: continue
+    if (file != planFile(context, id).baseFile && file.name != "camera-$id.new") continue
+    if (manager.getWorkInfoById(id).get()?.state?.isFinished != false) planFile(context, id).delete()
+  }
+}
+
 private fun AtomicFile.plan(): CardPlan {
   val crc = CRC32()
   DataInputStream(CheckedInputStream(openRead().buffered(), crc)).use { data ->
-    val folder = File(data.readUTF())
+    val header = data.readUTF()
+    val folder = File(header.ifEmpty { data.readUTF() })
     val parent = data.readUTF()
     val skipped = data.readInt()
     val targets = List(data.readInt().also { require(it in 1..100000) }) {
       CameraOriginal(Uri.parse(data.readUTF()), data.readUTF(), data.readLong(), data.readLong()) to File(data.readUTF())
     }
+    check(header.isEmpty() || skipped == 0)
+    val matches = if (header.isNotEmpty()) emptyList() else List(data.readInt().also { require(it in 0..100000 && it <= skipped) }) {
+      CardMatch(File(data.readUTF()), data.readUTF(), data.readUTF())
+    }
     check(crc.value == data.readLong() && data.read() == -1)
-    return CardPlan(folder, parent, targets, skipped)
+    return CardPlan(folder, parent, targets, skipped, matches = matches)
   }
 }
 
@@ -208,13 +237,15 @@ internal class CameraImport(private val context: Context) {
     return hash.digest()
   }
 
-  private suspend fun same(source: CameraOriginal, file: File): Boolean {
+  private suspend fun same(source: CameraOriginal, file: File, matches: MutableList<CardMatch>? = null): Boolean {
     if (!file.isFile || file.length() != source.size || file.canonicalFile != file) return false
     val token = checkNotNull(stamp(file.path))
     val original = checkNotNull(resolver.openInputStream(source.uri)).use { digest(it, source.size) }
     val local = file.inputStream().use { digest(it, source.size) }
     unchanged(source)
-    return original.contentEquals(local) && token == stamp(file.path)
+    if (!original.contentEquals(local) || token != stamp(file.path)) return false
+    matches?.add(CardMatch(file, token, local.serial()))
+    return true
   }
 
   private fun date(group: List<CameraOriginal>): String {
@@ -248,6 +279,7 @@ internal class CameraImport(private val context: Context) {
     val original = checkNotNull(stamp(folder.path, true))
     val targets = ArrayList<Pair<CameraOriginal, File>>()
     val reserved = HashSet<String>()
+    val matches = mutableListOf<CardMatch>()
     val pending = ArrayDeque<Uri>()
     val scanned = HashSet<Uri>()
     pending.addLast(uri)
@@ -284,10 +316,12 @@ internal class CameraImport(private val context: Context) {
           require(names.all { FileOperations.isValidName(it.name) })
           if (names.any { it.path.lowercase() in reserved }) continue
           val existing = names.indices.filter { names[it].exists() }
-          if (existing.isNotEmpty() && (!fresh || existing.any { !same(group[it], names[it]) })) continue
+          val matched = mutableListOf<CardMatch>()
+          if (existing.isNotEmpty() && (!fresh || existing.any { !same(group[it], names[it], matched) })) continue
           skipped += existing.size
           if (attempt > 1) conflicts += names.size - existing.size
           if (existing.size < names.size) {
+            matches.addAll(matched)
             val label = if (attempt > 1) "$key → $base" else base
             preview.add((if (dated) directory.name + "/" else "") + label + " · " +
               endings.indices.joinToString(" + ") { endings[it] + if (it in existing) " ✓" else "" })
@@ -302,10 +336,10 @@ internal class CameraImport(private val context: Context) {
       }
     }
     check(original == stamp(folder.path, true))
-    return CardPlan(folder, original, targets, skipped, conflicts, preview)
+    return CardPlan(folder, original, targets, skipped, conflicts, preview, matches)
   }
 
-  private suspend fun copy(source: CameraOriginal, target: File, marker: AtomicFile) {
+  private suspend fun copy(source: CameraOriginal, target: File, marker: AtomicFile, matches: List<CardMatch>) {
     val directory = checkNotNull(target.parentFile)
     if (!directory.exists()) check(directory.mkdir())
     check(directory.available(root) && target.canonicalFile == target)
@@ -340,10 +374,16 @@ internal class CameraImport(private val context: Context) {
       check(expected.contentEquals(verified))
       unchanged(source)
       if (source.modified > 0) stage.setLastModified(source.modified)
+      for (match in matches) {
+        val file = match.file
+        check(file.parentFile == directory && file.canonicalFile == file && stamp(file.path) == match.token)
+        check(file.inputStream().use { digest(it, file.length()).serial() } == match.digest)
+      }
       val current = currentCoroutineContext()
       Trash.transfer(stage, target, false) {
         current.ensureActive()
-        directory.available(root) && parent == stamp(directory.path, true) && stamp(stage.path, true) == id
+        directory.available(root) && parent == stamp(directory.path, true) && stamp(stage.path, true) == id &&
+          matches.all { stamp(it.file.path) == it.token }
       }
     } finally {
       if (stamp(stage.path, true) == id) stage.delete()
@@ -362,6 +402,7 @@ internal class CameraImport(private val context: Context) {
       }
       marker.delete()
     }
+    val matches = plan.matches.groupBy { it.file.group() }
     val changed = ArrayList<String>()
     val repo = FileRepository(context)
     try {
@@ -373,7 +414,7 @@ internal class CameraImport(private val context: Context) {
         val directory = checkNotNull(target.parentFile)
         check(directory == plan.folder || directory.parentFile == plan.folder && LocalDate.parse(directory.name).toString() == directory.name)
         progress(i, plan.targets.size)
-        copy(item, target, marker)
+        copy(item, target, marker, matches[target.group()].orEmpty())
         changed.add(target.path)
         if (changed.size == 100) {
           repo.notifyFilesChanged(changed.toList())

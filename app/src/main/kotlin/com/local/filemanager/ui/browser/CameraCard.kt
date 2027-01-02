@@ -37,6 +37,8 @@ import com.local.filemanager.data.CameraCard
 import com.local.filemanager.data.CameraImport
 import com.local.filemanager.data.CardPlan
 import com.local.filemanager.data.formatSize
+import com.local.filemanager.data.pruneCardPlans
+import com.local.filemanager.transfer.DeviceUse
 import com.local.filemanager.ui.theme.ActionButton
 import com.local.filemanager.ui.theme.AquaCheck
 import com.local.filemanager.ui.theme.LoadingBar
@@ -73,6 +75,9 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
   val job = jobs.firstOrNull { it.id.toString() == waiting }
   val receipt by produceState<Pair<Long, Int>?>(null, source.volume, revision, active?.id, job?.state) {
     value = withContext(Dispatchers.IO) { source.receipt(context) }
+  }
+  LaunchedEffect(source.work, active?.id, job?.state) {
+    withContext(Dispatchers.IO) { runCatching { pruneCardPlans(context) } }
   }
   LaunchedEffect(active?.id, job?.state) {
     if (active != null) waiting = active.id.toString()
@@ -129,12 +134,15 @@ internal fun CardActions(folder: Uri, occupied: Boolean) {
             if (Build.VERSION.SDK_INT < 26) return@withContext false
             runCatching {
               check(CameraCard.find(context, folder)?.eject == source.eject)
+              if (manager.getWorkInfosForUniqueWork(source.work).get().any { !it.state.isFinished } ||
+                DeviceUse.busy(folder)) return@withContext null
               DocumentsContract.ejectRoot(context.contentResolver, checkNotNull(source.eject))
             }.isSuccess
           }
           busy = false
           revision++
-          if (!success) storage()
+          if (success == null) Toast.makeText(context, R.string.clipboard_busy, Toast.LENGTH_SHORT).show()
+          else if (!success) storage()
         }
       }) { Text(stringResource(R.string.card_eject)) }
     },

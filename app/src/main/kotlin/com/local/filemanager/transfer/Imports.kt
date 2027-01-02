@@ -2,6 +2,7 @@ package com.local.filemanager.transfer
 
 import android.content.Context
 import android.util.AtomicFile
+import com.local.filemanager.data.Delivery
 import com.local.filemanager.data.FileOperations
 import com.local.filemanager.data.SettingsStore
 import com.local.filemanager.data.Trash
@@ -23,6 +24,7 @@ internal class Imports private constructor(private val context: Context, private
   val paths get() = List(done.length()) { File(folder, done.getJSONArray(it).getString(0)).path }
   val partial get() = log.optString("stage").isNotEmpty()
   private val recorder = Undo.Recorder(Undo.Kind.Copy)
+  private val deliveries = ArrayDeque<Delivery>()
 
   private fun persist() {
     val stream = record.startWrite()
@@ -48,15 +50,22 @@ internal class Imports private constructor(private val context: Context, private
     if (log.getBoolean("history")) {
       recorder.add(file, file)
       recorder.checkpoint(context, false)
+      runCatching { Delivery.capture(context, file, log.getString("id"), true) }.getOrNull()?.let {
+        if (deliveries.size == Delivery.limit) deliveries.removeFirst()
+        deliveries.addLast(it)
+      }
     }
   }
 
-  fun finish(): Undo.Action? {
+  fun finish(token: Int? = null): Undo.Action? {
     val undo = recorder.save(context)
     if (done.length() == total || !log.getBoolean("history")) record.delete()
     else {
       log.put("finished", true)
       persist()
+    }
+    if (token != null && deliveries.isNotEmpty()) runCatching {
+      SettingsStore.get(context).deliveries.add(token, deliveries)
     }
     return undo
   }
