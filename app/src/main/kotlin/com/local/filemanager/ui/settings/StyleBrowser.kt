@@ -83,7 +83,7 @@ private fun StylesBrowser(prefs: SettingsStore, sample: (Int) -> Unit, close: ()
   val choices = remember(query, stars, starred) {
     val term = query.trim()
     styles.filter { (style, _) ->
-      (!starred || style.name in stars) && (style.title.contains(term, true) || style.name.contains(term, true))
+      (!starred || style.name in stars) && (style.title.contains(term, true) || style.name.contains(term, true) || style.aliases.contains(term, true))
     }.sortedByDescending { (style, _) -> style.name in stars }
   }
   val list = rememberLazyListState()
@@ -99,8 +99,8 @@ private fun StylesBrowser(prefs: SettingsStore, sample: (Int) -> Unit, close: ()
         Icon(if (starred) Icons.Rounded.Star else Icons.Rounded.StarBorder, stringResource(R.string.home_pinned))
       }
     }
-    Original(prefs)
-    if (!original) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    if (query.isBlank()) Original(prefs)
+    if (!original && query.isBlank()) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
       val icon = pinned ?: active
       LauncherSample(icon, Modifier.size(43.dp))
       Column(Modifier.weight(1f).padding(8.dp)) {

@@ -462,6 +462,12 @@ internal val styles = listOf(
   Style.Newton to R.drawable.style_newton,
   Style.Beos to R.drawable.style_beos,
   Style.Mobile65 to R.drawable.style_mobile65,
+  Style.Silica to R.drawable.style_silica,
+  Style.Inbox to R.drawable.style_inbox,
+  Style.Tape to R.drawable.style_tape,
+  Style.Garmin to R.drawable.style_garmin,
+  Style.Gear to R.drawable.style_gear,
+  Style.Vim to R.drawable.style_vim,
   Style.S60 to R.drawable.style_s60,
 )
 

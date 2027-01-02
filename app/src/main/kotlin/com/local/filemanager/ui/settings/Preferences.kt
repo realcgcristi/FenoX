@@ -51,6 +51,7 @@ import com.local.filemanager.ui.theme.*
 @Composable
 internal fun AquaHeading(title: String, back: () -> Unit, root: Boolean = false) {
   val style = LocalConsole.current
+  if (style != null && style.custom) return StudioHeading(style, title, back)
   when (style) {
     Style.Beos -> return BeHeading(title, back)
     Style.Mobile65 -> return Mobile65Heading(title, back)
@@ -440,6 +441,7 @@ internal fun Preferences(
                 ),
               )
               when (console) {
+                Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> StudioPrefs(requireNotNull(console), sections)
                 Style.Mobile65 -> {
                   com.local.filemanager.ui.home.Mobile65Grid(
                     sections.flatMap { it.second }.map { DeskItem(stringResource(it.title), it.icon, run = it.open) },

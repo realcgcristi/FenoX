@@ -67,6 +67,7 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
     Style.Ps4 -> Color(0xff073e9e)
     Style.Ipod -> Color(0xffb7bcc1)
     Style.Beos -> Color(0xff336698)
+    Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> style.surface().page
     Style.Mobile65 -> Color(0xff12234d)
     Style.S60 -> Color(0xff0752b6)
     Style.Newton -> Color(0xffc7d4a9)
@@ -137,6 +138,20 @@ internal fun Sample(style: Style, tint: Color, framed: Boolean = true) {
           tile(23f, 19f, 43f, 22f, Color.White)
           tile(23f, 19f, 43f, 5f, Color.LightGray)
           repeat(3) { i -> tile(26f + 12f * i, 28f, 8f, 6f, Color(0xff77a3ce)) }
+        }
+        Style.Silica, Style.Inbox, Style.Tape, Style.Garmin, Style.Gear, Style.Vim -> {
+          val p = style.surface()
+          drawRect(color, origin, screen)
+          tile(13f, 3f, 70f, 9f, p.bar)
+          tile(18f, 7f, 25f, 2f, p.heading)
+          if (style == Style.Gear) repeat(8) {
+            val a = it * Math.PI / 4
+            drawCircle(p.accent, 3.5f, Offset(48f + kotlin.math.cos(a).toFloat() * 14, 30f + kotlin.math.sin(a).toFloat() * 14))
+          } else repeat(4) { i ->
+            tile(14f, 13f + i * 9f, 68f, 8f, p.panel)
+            drawCircle(p.accent, 3f, Offset(20f, 17f + i * 9f))
+            tile(27f, 16f + i * 9f, 21f + 6f * (i % 3), 2f, p.ink)
+          }
         }
         Style.Mobile65 -> {
           drawRect(color, origin, screen)
