@@ -158,3 +158,100 @@ internal fun Bezel(s: Places) {
     }
   }
 }
+
+@Composable
+internal fun Vim(s: Places) {
+  val p = s.p
+  val large = LocalDensity.current.fontScale > 1.4f
+  val landscape = LocalConfiguration.current.screenHeightDp < 490
+  val focus = remember { FocusRequester() }
+  val list = rememberLazyListState()
+  val entries = s.all + s.desk.tabs + s.desk.customize + s.desk.prefs
+  var cursor by rememberSaveable { mutableIntStateOf(0) }
+  var expanded by rememberSaveable { mutableStateOf(true) }
+  val current = cursor.coerceIn(entries.indices)
+  val row = entries[current]
+  val green = Color(0xff9ece6a)
+  val amber = Color(0xffe0af68)
+  val cyan = Color(0xff7dcfff)
+  val fg = Color(0xffa9b1d6)
+  LaunchedEffect(Unit) { focus.requestFocus() }
+  LaunchedEffect(current) {
+    val shown = list.layoutInfo.visibleItemsInfo
+    if (shown.none { it.index == current + 1 && it.offset >= 0 && it.offset + it.size <= list.layoutInfo.viewportEndOffset }) {
+      list.scrollToItem(if (current == 0) 0 else max(0, current - 1))
+    }
+  }
+  var keyboard by remember { mutableStateOf(false) }
+  Column(Modifier.fillMaxSize().focusRequester(focus).onFocusChanged { keyboard = it.isFocused }.onPreviewKeyEvent {
+    if (!keyboard || it.type != KeyEventType.KeyDown || it.isCtrlPressed || it.isAltPressed || it.isMetaPressed) return@onPreviewKeyEvent false
+    when {
+      it.utf16CodePoint == 58 -> s.palette()
+      it.key == Key.Slash -> s.desk.search.run()
+      it.key == Key.J || it.key == Key.DirectionDown -> cursor = min(entries.lastIndex, current + 1)
+      it.key == Key.K || it.key == Key.DirectionUp -> cursor = max(0, current - 1)
+      it.key == Key.G -> cursor = if (it.isShiftPressed) entries.lastIndex else 0
+      it.key == Key.H || it.key == Key.DirectionLeft -> s.menu()
+      it.key == Key.L || it.key == Key.Enter || it.key == Key.DirectionRight -> row.run()
+      it.key == Key.Spacebar -> s.options(row)
+      else -> return@onPreviewKeyEvent false
+    }
+    true
+  }.focusable()) {
+    Row(Modifier.fillMaxWidth().background(p.bar).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+      Text(if (landscape) "~/FenoX" else if (expanded) "▾  ~/FenoX" else "▸  ~/FenoX",
+        Modifier.weight(1f).then(if (landscape) Modifier else Modifier.clickable { expanded = !expanded }).padding(9.dp, 13.dp),
+        color = p.accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      IconButton(s.desk.search.run) { Icon(Icons.Rounded.Search, s.desk.search.label, tint = cyan) }
+      IconButton(s.menu) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.menu), tint = fg) }
+    }
+    LazyColumn(Modifier.weight(1f), state = list) {
+      item {
+        if (expanded && !landscape) CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+          BoxWithConstraints(Modifier.fillMaxWidth().padding(10.dp, 16.dp), contentAlignment = Alignment.Center) {
+            val font = with(LocalDensity.current) { (maxWidth / 23f).coerceIn(8.dp, 19.dp).toSp() }
+            Text("█▀▀▀▀  █▀▀▀▀  █▄  █  ▄▀▀▄  ▀▄ ▄▀\n█▀▀    █▀▀    █ ▀▄█  █  █   ▄█▄ \n█      ▀▀▀▀▀  █   ▀  ▀▄▄▀  ▄▀ ▀▄",
+              fontSize = font, lineHeight = font, color = p.accent, softWrap = false, textAlign = TextAlign.Center)
+          }
+        }
+      }
+      itemsIndexed(entries) { index, item ->
+        val active = current == index
+        val n = index + 1
+        val folder = item.file?.isDirectory == true || item in s.list
+        Row(Modifier.fillMaxWidth().background(if (active) p.focus else Color.Transparent)
+          .semantics { selected = active }.combinedClickable(onClick = { cursor = index; item.run() },
+            onLongClick = { cursor = index; s.options(item) }).heightIn(min = 48.dp).padding(horizontal = 11.dp),
+          verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          Text(n.toString().padStart(2), color = if (active) amber else Color(0xff8a94ba), fontSize = 12.sp)
+          Text(if (folder) "▸" else "│", color = if (active) green else p.accent)
+          StudioIcon(Style.Vim, item.picture, Modifier.size(19.dp))
+          Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
+            Text(item.label + if (folder) "/" else "", maxLines = if (large) 2 else 1, overflow = TextOverflow.MiddleEllipsis,
+              color = if (active) Color.White else if (folder) p.accent else p.ink, fontSize = 14.sp)
+            if (large && item.note.isNotBlank()) Text(item.note, maxLines = 1, color = if (active) p.ink else fg,
+              fontSize = 11.sp, overflow = TextOverflow.Ellipsis)
+          }
+          if (!large && item.note.isNotBlank()) Text(item.note, Modifier.widthIn(max = 88.dp), maxLines = 1,
+            color = if (active) p.ink else fg, fontSize = 11.sp, overflow = TextOverflow.Ellipsis)
+        }
+      }
+      item { s.drives() }
+    }
+    Row(Modifier.fillMaxWidth().background(p.panel), verticalAlignment = Alignment.CenterVertically) {
+      Text(if (large) " N " else " NORMAL ", Modifier.background(p.accent).clickable(onClick = s.menu).padding(vertical = 5.dp),
+        style = MaterialTheme.typography.labelLarge, color = p.page)
+      Text("  " + row.label, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+        color = green, style = MaterialTheme.typography.labelMedium)
+      Text(" " + (current + 1) + "/" + entries.size + " ", color = cyan)
+    }
+    Row(Modifier.fillMaxWidth().background(p.bar), verticalAlignment = Alignment.CenterVertically) {
+      listOf(":" to s.palette, "/" to s.desk.search.run, "k" to { cursor = (current - 1).coerceAtLeast(0) },
+        "j" to { cursor = (current + 1).coerceAtMost(entries.lastIndex) }, "⏎" to row.run).forEach { (key, click) ->
+        Box(Modifier.weight(1f).height(48.dp).clickable(role = Role.Button, onClick = click), contentAlignment = Alignment.Center) {
+          Text(key, color = if (key == ":") amber else p.ink, fontSize = 19.sp)
+        }
+      }
+    }
+  }
+}
