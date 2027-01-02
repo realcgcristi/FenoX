@@ -185,6 +185,7 @@ class MediaViewModel(
     val comparator: Comparator<MediaBucket> = when (sort) {
       SortOption.NameAsc -> byName
       SortOption.NameDesc -> byName.reversed()
+      SortOption.Captured -> compareByDescending { it.items.maxOfOrNull { photo -> photo.taken ?: 0L } ?: 0L }
       SortOption.DateNewest -> compareByDescending { it.latestModified }
       SortOption.DateOldest -> compareBy { it.latestModified }
       SortOption.SizeLargest -> compareByDescending { it.sizeBytes }
@@ -202,6 +203,7 @@ class MediaViewModel(
     val comparator: Comparator<MediaItem> = when (sort) {
       SortOption.NameAsc -> byName
       SortOption.NameDesc -> byName.reversed()
+      SortOption.Captured -> compareByDescending { it.taken ?: 0L }
       SortOption.DateNewest -> compareByDescending { it.dateModified }
       SortOption.DateOldest -> compareBy { it.dateModified }
       SortOption.SizeLargest -> compareByDescending { it.sizeBytes }

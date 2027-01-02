@@ -36,6 +36,7 @@ data class MediaItem(
   val artist: String? = null,
   val album: String? = null,
   val generation: Long = 0,
+  val taken: Long? = null,
 ) {
   /** Best URI to use for a thumbnail (album art for audio, the media itself otherwise). */
   val thumbnailUri: String?
@@ -105,6 +106,7 @@ class MediaRepository(private val context: Context) {
       MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
       MediaStore.MediaColumns.DATA,
     )
+    if (kind != MediaKind.Audio) baseColumns += MediaStore.Images.Media.DATE_TAKEN
     if (kind != MediaKind.Image) {
       baseColumns += MediaStore.Video.Media.DURATION
     }
@@ -124,6 +126,7 @@ class MediaRepository(private val context: Context) {
         val nameIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
         val sizeIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
         val generation = if (android.os.Build.VERSION.SDK_INT >= 30) cursor.getColumnIndex(MediaStore.MediaColumns.GENERATION_MODIFIED) else -1
+        val takenIdx = if (kind == MediaKind.Audio) -1 else cursor.getColumnIndex(MediaStore.Images.Media.DATE_TAKEN)
         val dateIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED)
         val mimeIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE)
         val bucketIdIdx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.BUCKET_ID)
@@ -165,6 +168,7 @@ class MediaRepository(private val context: Context) {
             bucketName = bucketName,
             sizeBytes = if (cursor.isNull(sizeIdx)) 0L else cursor.getLong(sizeIdx),
             dateModified = dateModified,
+            taken = if (takenIdx < 0 || cursor.isNull(takenIdx)) null else cursor.getLong(takenIdx).takeIf { it > 0 },
             generation = if (generation >= 0) cursor.getLong(generation) else 0L,
             durationMs = duration,
             mimeType = if (cursor.isNull(mimeIdx)) null else cursor.getString(mimeIdx),

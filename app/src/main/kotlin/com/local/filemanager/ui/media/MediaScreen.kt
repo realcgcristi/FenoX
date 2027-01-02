@@ -396,7 +396,7 @@ internal fun MediaContent(
     SortOption.entries.filter { it != SortOption.CountMost && it != SortOption.CountLeast }
   } else {
     SortOption.entries
-  }
+  }.filterNot { it == SortOption.Captured && state.kind == MediaKind.Audio }
 
   val empty = if (inBucket) state.items.isEmpty() else state.buckets.isEmpty()
   val ipod = if (state.hasAccess) com.local.filemanager.ui.home.ipodGrid(
@@ -1047,7 +1047,9 @@ private fun MediaThumbnail(
 ) {
   val context = LocalContext.current
   val inspection = LocalInspectionMode.current
-  val uri = item.thumbnailUri
+  val store = SettingsStore.get(context)
+  val rules by store.previewRules.collectAsStateWithLifecycle()
+  val uri = remember(item, rules) { item.thumbnailUri?.takeIf { item.path?.let { store.mask(it) and 2 == 0 } ?: rules.isEmpty() } }
   val key = uri?.let { ThumbnailLoader.cacheKey(it, sizePx) + "#${item.id}:${item.generation}:${item.dateModified}:${item.sizeBytes}" }
   var bitmap by remember(key) {
     mutableStateOf(if (key != null) ThumbnailLoader.cached(key) else null)
@@ -1124,6 +1126,7 @@ private fun emptyRes(kind: MediaKind): Int = when (kind) {
 }
 
 private fun sortLabelRes(option: SortOption): Int = when (option) {
+  SortOption.Captured -> R.string.meta_taken
   SortOption.NameAsc -> R.string.sort_name_asc
   SortOption.NameDesc -> R.string.sort_name_desc
   SortOption.DateNewest -> R.string.sort_date_newest

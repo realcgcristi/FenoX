@@ -18,20 +18,21 @@ internal enum class QueryOrder(val label: Int) {
   Oldest(R.string.sort_date_oldest),
 }
 
-internal class Natural(
+internal data class Natural(
   val term: String, val label: String,
-  private val category: AnalysisCategory?, private val file: Boolean?, private val suffix: String?,
-  private val minimum: Long?, private val maximum: Long?, private val from: Long?, private val until: Long?,
-  private val inside: String?, private val analyzer: StorageAnalyzer, private val tagged: Set<String>?,
-  private val omitted: List<String>, val order: QueryOrder?,
+  val category: AnalysisCategory?, val file: Boolean?, val suffix: String?,
+  val minimum: Long?, val maximum: Long?, val from: Long?, val until: Long?,
+  val inside: String?, val analyzer: StorageAnalyzer, val tagged: Set<String>?,
+  val omitted: List<String>, val order: QueryOrder?, val excluding: String? = null,
 ) {
   fun accepts(path: String, folder: Boolean, bytes: Long, modified: Long, local: Boolean = true): Boolean {
+    if (excluding != null && (path == excluding || path.startsWith("$excluding/"))) return false
     if (tagged != null && (!local || path !in tagged)) return false
     if ((order == QueryOrder.Largest || order == QueryOrder.Smallest) && (folder || bytes < 0)) return false
     if ((order == QueryOrder.Oldest || order == QueryOrder.Newest) && modified <= 0) return false
     if (file != null && file == folder) return false
     val name = path.substringAfterLast('/')
-    if (omitted.any { name.contains(it, true) }) return false
+    if (omitted.any { name.contains(it, true) || path.contains("/$it/", true) }) return false
     if (category != null && (folder || analyzer.categoryFor(name) != category)) return false
     if (suffix != null && (folder || !name.endsWith(".$suffix", true))) return false
     if (minimum != null || maximum != null) {
@@ -73,6 +74,11 @@ private val recent = Regex("""(?<!\S)(?:in the |from the |in |from )?(?:last|pas
   RegexOption.IGNORE_CASE)
 private val location = Regex("""(?<!\S)(?:in|inside|în)\s+(?:the |my )?(?:"([^"]+)"|([^\s]+))(?=\s|$)""", RegexOption.IGNORE_CASE)
 private val separators = Regex("""\s+""")
+
+internal fun literal(context: Context, term: String) = Natural(
+  term.trim().removeSurrounding("\""), "", null, null, null, null, null, null, null,
+  null, StorageAnalyzer(context.applicationContext), null, emptyList(), null,
+)
 
 internal fun natural(context: Context, input: String): Natural? {
   val query = input.trim()
