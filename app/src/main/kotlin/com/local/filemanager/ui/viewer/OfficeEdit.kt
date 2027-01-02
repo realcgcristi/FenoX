@@ -10,6 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.local.filemanager.R
 import com.local.filemanager.data.FileRepository
 import com.local.filemanager.transfer.stamp
@@ -69,7 +71,10 @@ private fun Element.elements(tag: String): List<Element> {
 }
 
 private data class RunEdit(val label: String, val text: String, val apply: (String) -> Unit)
-private class OfficeDraft(val xml: Document, val edits: List<RunEdit>)
+private class OfficeDraft(val xml: Document, val edits: List<RunEdit>) {
+  val replaced = mutableSetOf<Int>()
+  var repeated = false
+}
 
 private fun Publication.draft(page: Folio): OfficeDraft = ZipFile(file).use { zip ->
   require(stamp(file.path) == version)
@@ -85,6 +90,7 @@ private fun Publication.draft(page: Folio): OfficeDraft = ZipFile(file).use { zi
   val xml = zip.xmlPart(page.path)
   val root = xml.documentElement
   val edits = mutableListOf<RunEdit>()
+  val draft = OfficeDraft(xml, edits)
   fun add(value: String, label: String = "", change: (String) -> Unit) {
     if (value.isBlank() || value.length > 32767) return
     bound(edits.size < 12000)
@@ -105,6 +111,7 @@ private fun Publication.draft(page: Folio): OfficeDraft = ZipFile(file).use { zi
           else -> continue
         }
         add(value, label) { replacement ->
+          if (tag == "s") draft.replaced.add(checkNotNull(content).textContent.toInt())
           if ((tag == "" || tag == "n") && replacement.toDoubleOrNull()?.isFinite() == true) {
             checkNotNull(content).textContent = replacement
           } else {
@@ -135,6 +142,17 @@ private fun Publication.draft(page: Folio): OfficeDraft = ZipFile(file).use { zi
         else -> root
       }
       fun scan(node: Node, inside: Boolean) {
+        if (node is Element && node.namespaceURI == tableNs) {
+          val repeat = when (node.localName) {
+            "table-row" -> "number-rows-repeated"
+            "table-cell" -> "number-columns-repeated"
+            else -> null
+          }
+          if (repeat != null && node.hasAttributeNS(tableNs, repeat) && node.getAttributeNS(tableNs, repeat).toIntOrNull() != 1) {
+            if (!node.textContent.isNullOrBlank()) draft.repeated = true
+            return
+          }
+        }
         val paragraph = inside || node.localName == "p" || node.localName == "h"
         if (node is Element && node.localName == "table-cell" &&
           (node.hasAttributeNS(tableNs, "formula") || node.hasAttributeNS(office, "string-value") ||
@@ -149,7 +167,43 @@ private fun Publication.draft(page: Folio): OfficeDraft = ZipFile(file).use { zi
       scan(part, false)
     }
   }
-  OfficeDraft(xml, edits)
+  draft
+}
+
+private fun Document.strings(action: (Element, Int) -> Unit) {
+  val root = documentElement
+  for (cell in root.elements("c")) {
+    if (cell.namespaceURI != root.namespaceURI || cell.getAttribute("t") != "s") continue
+    val value = cell.elements("v").singleOrNull { it.parentNode == cell } ?: continue
+    action(value, value.textContent.trim().toInt())
+  }
+}
+
+private class Dictionary(val xml: Document, val positions: IntArray)
+
+private fun ZipFile.compact(draft: OfficeDraft, path: String, sheets: Set<String>, job: Job): Dictionary {
+  val xml = xmlPart("xl/sharedStrings.xml")
+  val root = xml.documentElement
+  val entries = root.elements("si").filter { it.parentNode == root && it.namespaceURI == root.namespaceURI }
+  val positions = IntArray(entries.size)
+  val unused = draft.replaced.toMutableSet()
+  for (sheet in sheets) {
+    job.ensureActive()
+    val content = if (sheet == path) draft.xml else xmlPart(sheet)
+    content.strings { _, index ->
+      require(index in positions.indices)
+      unused.remove(index)
+    }
+  }
+  var next = 0
+  for ((index, item) in entries.withIndex()) {
+    if (index in unused) {
+      root.removeChild(item)
+      positions[index] = -1
+    } else positions[index] = next++
+  }
+  for (key in listOf("count", "uniqueCount")) if (root.hasAttribute(key)) root.removeAttribute(key)
+  return Dictionary(xml, positions)
 }
 
 private fun Document.invalidate(): Boolean {
@@ -214,6 +268,7 @@ internal suspend fun Publication.update(
   return repo.mediaCopy(checkNotNull(file.parentFile), file.name, { input.matches() && stamp(file.path) == version }) { target ->
     ZipFile(file).use { archive ->
       val sheets = if (type == "xlsx") DocumentInput(archive, job.job).worksheets() + page.path else emptySet()
+      val dictionary = if (draft.replaced.isEmpty()) null else archive.compact(draft, page.path, sheets, job.job)
       ZipOutputStream(target.outputStream().buffered()).use { writer ->
         val buffer = ByteArray(65536)
         for (entry in archive.entries()) {
@@ -222,8 +277,18 @@ internal suspend fun Publication.update(
             entry.name in sheets -> {
               val edited = entry.name == page.path
               val sheet = if (edited) draft.xml else archive.xmlPart(entry.name)
-              if (sheet.invalidate() || edited) sheet else null
+              var changed = sheet.invalidate() || edited
+              if (dictionary != null) sheet.strings { value, index ->
+                val position = dictionary.positions[index]
+                check(position >= 0)
+                if (position != index) {
+                  value.textContent = position.toString()
+                  changed = true
+                }
+              }
+              if (changed) sheet else null
             }
+            dictionary != null && entry.name == "xl/sharedStrings.xml" -> dictionary.xml
             type == "xlsx" && entry.name == "xl/workbook.xml" -> archive.xmlPart(entry.name).apply { recalculate() }
             entry.name == page.path -> draft.xml
             else -> null
@@ -252,31 +317,48 @@ internal suspend fun Publication.update(
   }
 }
 
+private class OfficeSession : ViewModel() {
+  val changes = mutableStateMapOf<Int, String>()
+  var saved by mutableStateOf<File?>(null)
+}
+
 @Composable
 internal fun OfficeEdit(book: Publication, page: Folio, close: () -> Unit) {
   val app = LocalContext.current.applicationContext
   var fields by remember(page) { mutableStateOf<List<Pair<String, String>>?>(null) }
   var failure by remember { mutableIntStateOf(0) }
-  val changes = remember(page) { mutableStateMapOf<Int, String>() }
+  val session: OfficeSession = viewModel(key = "office:${book.file.path}:${book.version}:${page.path}:${page.index}") { OfficeSession() }
+  val changes = session.changes
+  var repeated by remember(page) { mutableStateOf(false) }
   var filter by remember { mutableStateOf("") }
   var confirm by remember { mutableStateOf(false) }
-  var saved by remember { mutableStateOf<File?>(null) }
+  fun finish() {
+    session.saved = null
+    changes.clear()
+    close()
+  }
   LaunchedEffect(page) {
     try {
-      fields = withContext(documentWork) { book.draft(page).edits.map { it.label to it.text } }
+      val result = withContext(documentWork) {
+        val draft = book.draft(page)
+        draft.edits.map { it.label to it.text } to draft.repeated
+      }
+      fields = result.first
+      repeated = result.second
     } catch (e: CancellationException) { throw e }
     catch (_: DocumentLimit) { failure = R.string.document_limit }
     catch (_: Exception) { failure = R.string.editor_read }
   }
-  fun leave() { if (changes.isEmpty()) close() else confirm = true }
+  fun leave() { if (changes.isEmpty()) finish() else confirm = true }
   Workshop(R.string.luna_edit, ::leave) { work ->
     val available = fields
-    val result = saved
+    val result = session.saved
+    if (repeated && result == null) Detail(stringResource(R.string.documents_repeated))
     when {
       result != null -> Detail(stringResource(R.string.editor_saved, result.name))
       failure != 0 -> Detail(stringResource(failure))
       available == null -> LoadingBar(Modifier.fillMaxWidth())
-      available.isEmpty() -> Detail(stringResource(R.string.editor_read))
+      available.isEmpty() -> if (!repeated) Detail(stringResource(R.string.editor_read))
       else -> {
         Detail(page.title.ifBlank { book.file.name })
         if (book.table) Detail(stringResource(R.string.media_recalculate))
@@ -297,14 +379,14 @@ internal fun OfficeEdit(book: Publication, page: Folio, close: () -> Unit) {
           val snapshot = changes.toMap()
           work.run({ book.update(FileRepository(app), page, snapshot) }) {
             changes.clear()
-            saved = it
+            session.saved = it
           }
         }
       }
     }
-    PearlButton(::leave, Modifier.fillMaxWidth()) { Text(stringResource(R.string.review_done)) }
+    com.local.filemanager.ui.browser.SheetDone(::leave)
   }
   if (confirm) WindowPrompt({ confirm = false }, title = { Text(stringResource(R.string.editor_unsaved)) },
-    confirmButton = { ActionButton(close) { Text(stringResource(R.string.editor_discard)) } },
+    confirmButton = { ActionButton(::finish) { Text(stringResource(R.string.editor_discard)) } },
     dismissButton = { PearlButton({ confirm = false }) { Text(stringResource(R.string.rename_cancel)) } })
 }
